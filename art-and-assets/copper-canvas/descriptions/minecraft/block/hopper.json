@@ -1,0 +1,70 @@
+{
+  "asset": "minecraft:block/hopper",
+  "name": "Hopper",
+  "family": "mechanisms.redstone",
+  "materials": [
+    "stone",
+    "iron"
+  ],
+  "identity": "A stone-and-metal hopper: a square funnel bin with a hollow top opening, tapering down to a central outlet tube underneath. The block reads as a utilitarian transfer chute with a dark interior, a framed rim, and a single downward spout.",
+  "art_direction": {
+    "composition": "Keep the hopper’s squat square silhouette, open top, inward-sloping sides, and central lower outlet exactly where the game expects them. The four textures should stay clearly distinct: interior cavity, outer shell, top rim, and inventory icon.",
+    "palette": "Use cool mid-grey stone for the body with darker charcoal recesses and restrained iron trim in a slightly cooler, brighter grey. Let the darkest tones gather in the cavity and under the lip, with subtle worn highlights on edges.",
+    "details": "Paint the outer shell as layered stone plates or panels with dark seam lines and compact chamfers, while the inside stays a near-black funnel with only a few soft planes catching light. The top texture should read as a square rim around the opening, and the item icon should simplify the same funnel form into a compact front-on emblem.",
+    "character": "Functional, heavy, and plain, like a workshop part made to move cargo without ornament. It should feel mechanically precise and slightly worn, but not decorative.",
+    "surface_treatment": "Use a handful of bold shadow shapes and fine broken contour strokes to suggest depth in the funnel and the lower throat.",
+    "item_icon": "Make the inventory icon instantly recognisable as the hopper’s funnel body and central outlet, with no extra hardware or perspective tricks."
+  },
+  "preserve": [
+    "Square hopper silhouette with a hollow top opening.",
+    "Tapering interior funnel that narrows to a single central bottom outlet.",
+    "Distinct separate textures for inside, outside, top rim, and item icon.",
+    "No added ports, hinges, handles, or markings."
+  ],
+  "avoid": [
+    "Do not turn the hopper into a chest, pipe, or machine with extra fittings.",
+    "Do not add visible moving parts, gauges, or side openings.",
+    "Do not depict the top as a solid lid; it must remain an open mouth."
+  ],
+  "faces": {
+    "minecraft:block/hopper_inside": {
+      "part": "interior funnel",
+      "direction": "A dark square cavity with steep inward-sloping walls, nearly black in the center and slightly lighter on the upper inner slopes, with the opening framed by a thin rim of the body material."
+    },
+    "minecraft:block/hopper_outside": {
+      "part": "outer shell",
+      "direction": "A compact ring of dark grey stone and iron planes, arranged as broad wrapped bands and angled facets around the hopper’s sides, with strong dark joints and a solid, weighty lower body."
+    },
+    "minecraft:block/hopper_top": {
+      "part": "top rim and opening",
+      "direction": "A square open mouth bordered by a narrow grey frame, with the center left transparent/open and the frame painted as a clean metal-stone lip around the inlet."
+    },
+    "minecraft:item/hopper": {
+      "part": "inventory icon",
+      "direction": "A front-on emblem of the hopper’s funnel body: a wide square top narrowing to a short central outlet below, shown as a dark grey silhouette with lighter rim accents and an empty open center."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "79d810a788b6aa43c970454bd2b523be68c0182f0bc7f639a483bd6eaa1caa36",
+    "suggested_materials": [
+      "charcoal stone"
+    ],
+    "generated": {
+      "family": "7c055a1d8651cc24599ef889ba5934f9b584e8524a14e478f0828d4ecde09d06",
+      "materials": "2ce497713241749c6456013c520084635451945c0aeef0f6971ef46d9cf7ebca",
+      "identity": "254bbc07a0884c67fd2c06f84a26ddd9beabbfb2bf9dcda53e548f9e3d94c204",
+      "art_direction": "83fdead68786cec2f8417d4e08bcd09953da9cd1aea6d23e437f007096213189",
+      "preserve": "696be415a0241add9dff17074272f42c071ba1ba03473dcea4284fd92d803515",
+      "avoid": "d9058b90627771e0b8948a44496a28f785ea57e3731d9d2779f0e360c6bd5ee8",
+      "faces": "cd35ac9e01c9ba5439c5d02c7a172c248a0b83cdd65ae1f41084644a740043c9",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "asset": "coppermine:item/omni/saw_metal",
+  "name": "Saw Metal",
+  "family": "items.materials",
+  "materials": [
+    "forged_iron"
+  ],
+  "identity": "A single saw blade metal plate, shown as a flat inventory icon with a serrated outer edge and a central mounting hole. The silhouette should read as a circular saw metal insert rather than a complete tool, with the teeth and center opening kept exactly where the original places them.",
+  "art_direction": {
+    "composition": "Paint a compact circular steel-like disc with a crisp ring of teeth around the perimeter and a clean round hole at the center. Keep the form centered and symmetrical, with the edge rhythm doing most of the recognition work.",
+    "palette": "Cool graphite iron with bright worn silver on the tooth tips and rim, and deeper smoky grey in sheltered recesses. Use restrained highlights so the blade feels hard, machined, and slightly worn.",
+    "details": "Show the teeth as evenly spaced triangular bites around the rim, with small bevels and tiny scuffed edges. The center hole should stay plain and sharply cut, with no extra markings or fittings.",
+    "character": "Make it look like a precise workshop component: sharp, durable, and utilitarian, with the kind of polished wear left by repeated contact. Keep the rendering clean and mechanical rather than ornate.",
+    "surface_treatment": "Use narrow broken strokes and faceted shading to suggest rolled metal, with darker ink at overlaps and brighter edge catches on the serrations.",
+    "readability": "Preserve a strong silhouette and clear central opening so the item remains instantly recognisable at inventory size."
+  },
+  "preserve": [
+    "Circular saw blade silhouette.",
+    "Even ring of serrated teeth around the perimeter.",
+    "Single central mounting hole.",
+    "Flat front-on inventory orientation."
+  ],
+  "avoid": [
+    "Adding a handle, hub, rivets, or any extra openings.",
+    "Turning the blade into a complete tool or adding a background."
+  ],
+  "faces": {
+    "coppermine:item/omni/saw_metal": {
+      "part": "the whole item sprite",
+      "direction": "front view of the saw blade plate, including the outer serrated rim and central hole"
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "bddd941248b19565145f11a155d9a2a655b06f95db55425268c0362938dff162",
+    "suggested_materials": [
+      "steel"
+    ],
+    "generated": {
+      "family": "e88d53dd0f2c744db39f1e1f78b4f431256ef1acdae1b6a531a5ed8beca21e29",
+      "materials": "2dd9c795d65e460a202a8f58d60957f0708873dcd517ee8baac110e85fc2bfe5",
+      "identity": "8bec948bb272e6324859261504009c9900b0150e2ba219e35116a2ed54b6dfd1",
+      "art_direction": "6907e432284982b5579d24265f7024ba7f0fad9201c14a096567fd5179e72b5b",
+      "preserve": "065897e61a618f99ce222034420d0fab4aca051359e9d1f13c665bf5efed741d",
+      "avoid": "79c245f641c8526d2e8881d954d7e045dce16ec6ed07289b6c62f969c27dcd02",
+      "faces": "72db54dba9caebbbd2f549d3d51d676cff9663b94a44c9416f0a442131df0d8c",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

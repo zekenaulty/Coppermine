@@ -1,0 +1,59 @@
+{
+  "asset": "minecraft:item/recovery_compass_08",
+  "name": "Recovery Compass 08",
+  "family": "items.goods",
+  "materials": [
+    "iron",
+    "andesite_alloy",
+    "crystal"
+  ],
+  "identity": "A round recovery compass seen as a front-facing inventory icon: a dark central face set within a metallic ring, with a bright cyan sweep across the lower half and a small pale marker at the bottom. The silhouette is a compact circular instrument with no extra attachments or text.",
+  "art_direction": {
+    "composition": "Keep the compass as a clean circular device with a recessed dark core, segmented outer rim, and the same bright lower arc and bottom marker that read as its state. Give it a hand-crafted engineering feel, with crisp facets and a slightly worn, practical finish.",
+    "palette": "Cool graphite and pale alloy greys with a vivid cyan-blue band and a few brighter white highlights. The center stays deep teal-black so the luminous sweep stands out strongly.",
+    "details": "Use chunky metallic segments around the ring, with subtle bevels and contact wear on the outer edge. The cyan element should feel like a glassy or energized insert rather than paint, while the tiny lower marker stays bright and centered.",
+    "character": "Compact, precise, and slightly enigmatic, like a navigational relic built from clockwork and mineral light.",
+    "lighting": "Let the cyan portions read as the only luminous accents, with no halo beyond the object’s outline."
+  },
+  "preserve": [
+    "Circular compass silhouette and front-on inventory framing.",
+    "Dark central face with a bright horizontal cyan sweep across the lower half.",
+    "Small pale marker centered at the bottom edge.",
+    "Metal ring surrounding the core, evenly spaced and symmetrical.",
+    "No extra ports, needles, handles, or text."
+  ],
+  "avoid": [
+    "Adding a visible needle, map face, or decorative compass rose.",
+    "Turning the cyan area into a full glass window or opening.",
+    "Introducing straps, grips, or side fittings not shown in the sprite."
+  ],
+  "faces": {
+    "minecraft:item/recovery_compass_08": {
+      "part": "whole icon",
+      "direction": "A round metallic compass body with a dark recessed center, a thick segmented outer ring, a cyan band spanning the lower interior, and a small pale square marker at the bottom. The sprite is a flat front view with no background elements, and the bright portions read as energized inlays rather than openings."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "776ef1c0fe37ab3f6d4a77f2f027da60cfba2b38e2a7235a8f794ebdd932daf7",
+    "suggested_materials": [
+      "glowglass"
+    ],
+    "generated": {
+      "family": "8142ae713c28a08935652aaa62d5eb50946115cd67cc060f8a40bb7a3c0d728c",
+      "materials": "814afaaea1940c34dd9d518e05af8880e6c6093b5f2619d19f5733b543581952",
+      "identity": "f6f14262f34b526cfc56657a186258edb2dc8c94175418e80b390d0c85c20bf3",
+      "art_direction": "ae7714c6d6bcc13fe51aaae19b568cc2be0036d5d12f7fe23e6012833f739092",
+      "preserve": "72d7c97109203aee9516899c104fa53b44c15b021001aa1e9af3cf496b32ef0a",
+      "avoid": "1770a32e4de8ddb7ed9cf73421a940a9130ac3cd39f7450b9ef0a17066e22af1",
+      "faces": "3f406fabbbd15cdef3fae71bacef87fcf831ba5d7affa8c70c8b8215a38e1903",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

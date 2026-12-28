@@ -1,0 +1,54 @@
+{
+  "asset": "minecraft:item/shelter_pottery_sherd",
+  "name": "Shelter Pottery Sherd",
+  "family": "items.goods",
+  "materials": [
+    "fired_clay"
+  ],
+  "identity": "A broken pottery sherd shard for the inventory item Shelter Pottery Sherd, shown as a single irregular fragment with a jagged silhouette and no separate parts beyond its painted face. It reads as a compact clay shard with a broad upper mass, a recessed midsection, and a slightly pointed lower-right end.",
+  "art_direction": {
+    "composition": "Paint it as one flat shard with angular chipped edges and layered clay planes that step across the silhouette. Keep the shape asymmetrical and readably pottery-like, with the design abstracted into broad blocky regions rather than a full scene.",
+    "palette": "Muted terracotta, umber, and warm brown clay tones with a few darker shadow blocks and gentle midtone variation. Let the colors stay earthy and quiet, with no bright highlights.",
+    "details": "The sprite should feel like a worn sherd with coarse fired-clay texture, soft banding, and darker inked overlaps where the broken edges fold inward. Use simple geometric shadow shapes to suggest depth in the fragment while keeping the center mostly plain.",
+    "character": "Weathered and utilitarian, like a shard salvaged from a shelter-marked vessel rather than a decorative relic. It should feel sturdy, ancient, and slightly softened by age.",
+    "paint_language": "Use chunky dark contouring at the shard's edges and a few broad internal shadow steps to separate its planes.",
+    "surface": "Add faint fired-clay flecking and subtle tonal drift, but keep the face mostly solid and legible at small size."
+  },
+  "preserve": [
+    "Single inventory sherd with an irregular broken outline.",
+    "Overall warm brown pottery color and the compact shard silhouette.",
+    "No added openings, fittings, or extra parts."
+  ],
+  "avoid": [
+    "Do not add text, symbols, borders, or a full pictorial scene.",
+    "Do not make it look metallic, wooden, or glassy.",
+    "Do not regularize the shape into a clean rectangle or perfect triangle."
+  ],
+  "faces": {
+    "minecraft:item/shelter_pottery_sherd": {
+      "part": "entire shard face",
+      "direction": "A single broken clay fragment with a broad top, stepped left side, darker recessed center, and a small protruding lower-right corner, all painted in warm terracotta-brown planes."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "31f1c55d946ac0eaecbf567532c84cdc235588978cd7ee0d6679919c25bc1685",
+    "suggested_materials": [],
+    "generated": {
+      "family": "8142ae713c28a08935652aaa62d5eb50946115cd67cc060f8a40bb7a3c0d728c",
+      "materials": "f3f163973ee992972bdcbaca26f3e2b9fc2176e66498d13dbaba595bee65016b",
+      "identity": "cb011847713a9a8aacc0d840bd3e5ae2a1604cf74a0ec81d5ffdd8ae5e8e0578",
+      "art_direction": "d61014176109632e72b86afcf8e8631c3658bf937529d24be68dc4965256bd46",
+      "preserve": "acb7309cfb98806a959fc3cdaf6bf31d8a791292f6844e1d764ef4bebf59dd12",
+      "avoid": "43623c78188230655faf6e0cc705e2fe212560520b32813932b464700dc5fa4c",
+      "faces": "abc485d0194847e904464318fe6217f7a38f10324a2b77213222e218fa897244",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

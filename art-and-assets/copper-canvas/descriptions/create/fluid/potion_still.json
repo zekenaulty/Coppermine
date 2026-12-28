@@ -1,0 +1,57 @@
+{
+  "asset": "create:fluid/potion_still",
+  "name": "Potion Still",
+  "family": "architecture.glass",
+  "materials": [
+    "glass",
+    "organic"
+  ],
+  "identity": "A still potion fluid sprite: a square, semi-transparent liquid tile with no container, filling most of the cell but leaving uneven empty corners and gaps. Its shape reads as a flat pooled surface with soft highlights and a faintly banded body, meant to sit inside a bottle or tank as the static liquid state.",
+  "art_direction": {
+    "composition": "A translucent wash of fluid color spread edge to edge in broken horizontal bands, with a few brighter pooled streaks and small clear gaps that keep the sprite airy. The overall silhouette is square and compact, but the interior reads as layered liquid rather than solid glass.",
+    "palette": "Soft lilac to pink-purple with pale milky highlights and cooler lavender midtones; the brightest accents are small creamy-white glints near the upper left and across the center.",
+    "details": "Keep the liquid impression smooth and calm, with gently stepped bands and a few bright reflective patches. The empty pixels should remain part of the read, so the sprite feels see-through and floating rather than fully opaque.",
+    "character": "Delicate, magical, and quietly luminous, like a potion suspended in stillness rather than actively swirling.",
+    "transparency": "Use the empty pixels as clear space, so the sprite feels partially transparent and light-filled.",
+    "surface": "Paint the liquid as a soft, flat surface with only subtle internal variation, not bubbles or dramatic motion."
+  },
+  "preserve": [
+    "One centered still-fluid sprite with transparent empty pixels.",
+    "Uneven internal bands and soft highlight patches as the only structure.",
+    "A square inventory-like silhouette with no bottle, rim, or other container parts."
+  ],
+  "avoid": [
+    "Any glass bottle or vessel outline.",
+    "Bubbles, foam, corks, labels, or decorative markings.",
+    "Hard edges, strong perspective, or a fully opaque fill."
+  ],
+  "faces": {
+    "create:fluid/potion_still": {
+      "part": "entire fluid tile",
+      "direction": "A square pooled surface of translucent potion color with soft horizontal banding, pale reflective glints near the upper left and center, and irregular clear gaps that leave much of the square airy. No container, opening, or separate parts are shown; the whole texture is just the still liquid body."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "a2c1030020409546d4f40dc199ed91eb65bdfa2159032235a11281d75c490cfb",
+    "suggested_materials": [
+      "potion_fluid"
+    ],
+    "generated": {
+      "family": "cc20a6dcfbb432f6504c36539d8bfe6c7d03d23ca59cd7e1058c89ab0bcef9ae",
+      "materials": "87b56dbde3bc2ad9d2a6ee213028b72ed81d683d2d29438e73b6a44b35ef91a7",
+      "identity": "c347f015cc12c014d03a9f57ab807ce748de80002cd54242e992b79bde295dba",
+      "art_direction": "d66365b31d5315cd2b74e20c321942e60761e8835023ee3e182533a92d48abc7",
+      "preserve": "88b399c546362b1a19e55b487319ad94e456b27f1ada0fc4fe63685f6748b9f1",
+      "avoid": "4969228fc5156267eec5e9de813254ef716bd30920331ca2cafab380fb47da7a",
+      "faces": "c36f94df12ed5860ef7308b7e92b01d22261225bcb49a566d4fc78ed39587e79",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

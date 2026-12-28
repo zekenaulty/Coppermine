@@ -1,0 +1,61 @@
+{
+  "asset": "minecraft:block/birch_sign",
+  "name": "Birch Sign",
+  "family": "items.goods",
+  "materials": [
+    "honey_oak",
+    "paper"
+  ],
+  "identity": "A small hanging birch sign seen as an inventory icon: a pale wooden placard with a short pale support below and dark inscription marks across the face.",
+  "art_direction": {
+    "composition": "Front-on, compact and rectangular, with the signboard filling most of the sprite and the tiny hanging support centered beneath it. The face is mostly open pale wood with the dark carved lettering blocky and simple.",
+    "palette": "Soft birch-wood cream and warm straw-gold, with a few muted brown-black marks for the carved lettering and a slightly cooler pale stem below.",
+    "details": "Keep the signboard broad and lightly beveled, with the dark carved shapes arranged in two lines and the lower support just peeking out under the center. The wood should feel smooth and lightly grained, with only modest tonal variation and no extra ornament.",
+    "character": "Plain, hand-cut, and neatly made, like a workshop label carved from fresh light timber.",
+    "shadowing": "Use only a couple of small contact shadows where the carved recesses and the lower stem meet the board."
+  },
+  "preserve": [
+    "A single rectangular signboard as the main silhouette.",
+    "The short centered support beneath the board.",
+    "Dark carved lettering/mark shapes on the face.",
+    "No frame, border, or additional fittings.",
+    "Front-facing inventory-icon presentation."
+  ],
+  "avoid": [
+    "Adding chains, posts, or wall brackets.",
+    "Turning the face into a blank plank with no markings.",
+    "Introducing extra text, symbols, or decorative carving.",
+    "Making the support large or off-center."
+  ],
+  "faces": {
+    "minecraft:item/birch_sign": {
+      "part": "sign face",
+      "direction": "A pale birch-wood plank board with soft horizontal grain and two dark carved inscription lines, leaving open wood around the marks."
+    }
+  },
+  "shared": [
+    "minecraft:block/birch_planks"
+  ],
+  "uncertain": [
+    "The exact letterforms are too pixelated to read, so keep the markings as abstract carved blocks rather than legible text."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "b4592d0e9a99e25869b95b8759a140f49a535938726a00f6664ee8da7132fc6a",
+    "suggested_materials": [],
+    "generated": {
+      "family": "8142ae713c28a08935652aaa62d5eb50946115cd67cc060f8a40bb7a3c0d728c",
+      "materials": "dc29d1051754f032a9c67d46a798d394f3cae195ba0205bb2710616697ca3d50",
+      "identity": "84b8cbda31c59da42075b1d719fec8127e085c5b00dcfcf7d1926afa71f3caac",
+      "art_direction": "415c6ec64bd69ab7d2ff2573fa99e29b36bfd3bd728f0bafda618aeb2c0df385",
+      "preserve": "4c5f609f73d00d6bb04266ca61b5b64b90fabe6bceeb98d8cb996398287b680a",
+      "avoid": "1155ea615d9a0365740be7753685df224c1dfd00c37706288a9519476591a1d8",
+      "faces": "013b21c4d3bfa07d8159819ba25816f9f55ba905fc654b250c09b38e8a9cf866",
+      "shared": "5057dd0827b1fdaca0160b8211edebd5780e4019dba555552d1dc1881c1110b4",
+      "uncertain": "0ca6511b722e73ae640daa0f9bd4ff22544553a703dced6014f6364faa5f62ad"
+    }
+  }
+}

@@ -1,0 +1,58 @@
+{
+  "asset": "create:block/glass_door_top",
+  "name": "Glass Door Top",
+  "family": "architecture.glass",
+  "materials": [
+    "glass",
+    "iron"
+  ],
+  "identity": "The upper half of a two-block glass door, seen as a flat rectangular leaf with a thin frame and transparent center. It is oriented as a door-top piece and must keep its clean rectangular silhouette and the small solid frame accents at the upper-left and lower-right corners.",
+  "art_direction": {
+    "composition": "Paint the sprite as a mostly clear pane with a narrow cool-grey metal edge treatment and a few opaque frame blocks where the model needs support. Keep the large open glass field dominant, with the frame only as small corner and border accents.",
+    "palette": "Pale aqua glass with a faint cool tint, backed by soft cyan-blue frame tones and tiny darker blue-grey contact shadows.",
+    "details": "Use a see-through central field with subtle streaks and bright edge catches, then anchor it with minimal frame pieces that read as the top door half. Preserve the original asymmetry: heavier solid structure near the upper-left, a small bracket-like accent near the lower-right, and otherwise a spare, open pane.",
+    "character": "Light, delicate, and engineered, like a refined clockwork glazing panel made to disappear into the doorway while still reading clearly in play.",
+    "surface": "Keep the glass smooth and luminous, with only a few soft streaks and no decorative pattern.",
+    "edge_treatment": "Make the frame pieces crisp and angular, with restrained metal thickness so the glass remains the focus."
+  },
+  "preserve": [
+    "This is the top half of a glass door, not a full door or a window block.",
+    "Keep the largely transparent center and the small solid frame accents in their original positions.",
+    "Retain the simple rectangular silhouette and the asymmetrical corner detailing."
+  ],
+  "avoid": [
+    "Avoid adding hinges, handles, straps, locks, or extra openings.",
+    "Avoid treating the whole sprite as opaque metal or filled plankwork.",
+    "Avoid decorative leaded patterns or heavy ornament.",
+    "Avoid changing the piece into a complete door front."
+  ],
+  "faces": {
+    "create:block/glass_door_top": {
+      "part": "door leaf and frame",
+      "direction": "A mostly clear glass panel filling the square, with a pale cool frame massing at the upper-left corner and a small support accent near the lower-right edge. The rest should read as transparent pane with only faint streaks, bright rim catches, and minimal opaque edging."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The exact transparency mask is subtle in the source, so keep the open pane dominant and the frame accents modest."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "d41a89c26629e6f8978d02946a4e5e8d02389bfe980f0def8d928e7dee58839c",
+    "suggested_materials": [],
+    "generated": {
+      "family": "cc20a6dcfbb432f6504c36539d8bfe6c7d03d23ca59cd7e1058c89ab0bcef9ae",
+      "materials": "55ac163551986816adfbf754cc65e983b241014c5789429bf40a58de3bf44809",
+      "identity": "30d3b15a36172b4228ee1183e961d6aba92fde7ad73d46460e14b931aa228e7a",
+      "art_direction": "8f26cd7664d2dfc4aef834f3bc9853fd69771f0c15d6c14a3b797f8de1186ec9",
+      "preserve": "929601ac920485eabcb2e48245c5564ea1a93e39bb4c0b5957e3ab5d667d4e0c",
+      "avoid": "4f33ee4e39bd2f8fece357bdf426c6bde972373cc4ea9888c7110c0137653d65",
+      "faces": "c3b24df8a9f713e55a4dde0dbc2284deb0948c9ce6ac10942fd8a34f54238bed",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "5463cbfe3953175a1848c1bf0f3dc2569f78f8a6474f93476a95f5e55aa50556"
+    }
+  }
+}

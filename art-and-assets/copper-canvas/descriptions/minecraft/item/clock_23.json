@@ -1,0 +1,61 @@
+{
+  "asset": "minecraft:item/clock_23",
+  "name": "Clock 23",
+  "family": "items.goods",
+  "materials": [
+    "gold",
+    "iron",
+    "andesite_alloy"
+  ],
+  "identity": "A round pocket clock face with a gold rim and a dark central hub, showing a grey hand crossing into a blue field on the right and a small black shadowed segment on the left. It reads as a compact mechanical timepiece icon with no case beyond the circular bezel.",
+  "art_direction": {
+    "composition": "Paint the clock as a near-perfect circle with a thick golden bezel, a darker lower rim, and a compact interior dial split into simple angular time sectors. Keep the handwork centered and readable, with the right side carrying the cooler blue tone and the left side holding the shadowed dark mass.",
+    "palette": "Rich yellow gold with amber shadows, muted blue-grey for the moving face, and charcoal-black for the central hub and inner contrast. Use bright rim light on the bezel and keep the interior flatter and quieter.",
+    "details": "Use chunky faceted shapes rather than a smooth photographic dial, with crisp ink outlines at overlaps and small worn highlights on the metal edge. The face should feel like a precise mechanical instrument, but remain abstract enough to read instantly at inventory scale.",
+    "character": "A sturdy brass-and-iron clockwork charm, polished in front and a little soot-dark in the recesses. It should feel antique, useful, and slightly whimsical, like a navigator’s pocket instrument from a brass age workshop.",
+    "shape": "Preserve the circular silhouette and the centered needle-like hand crossing the dial.",
+    "readability": "Keep the left dark sector, the right blue sector, and the gold outer ring clearly separated at small size."
+  },
+  "preserve": [
+    "Circular clock silhouette",
+    "Gold outer rim",
+    "Central dark hub",
+    "Grey hand-like pointer crossing the face",
+    "Blue right-side dial segment",
+    "Black left-side shadowed segment"
+  ],
+  "avoid": [
+    "Adding numbers, markings, or ticks not present in the sprite",
+    "Turning it into a full watch case with crown or strap",
+    "Changing the dial into a square or rectangular object"
+  ],
+  "faces": {
+    "minecraft:item/clock_23": {
+      "part": "inventory icon face",
+      "direction": "A round gold-rimmed clock dial with a dark central core, a grey pointer shape leaning across the middle, a bright blue sector on the right, and a black shadowed sector on the left; the whole sprite is an opaque circular emblem with no text or numerals."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "b6c53a9068c7335359f8bd3b1473e786eb8578888206c4e5328dc2e8ef755a34",
+    "suggested_materials": [
+      "steel"
+    ],
+    "generated": {
+      "family": "8142ae713c28a08935652aaa62d5eb50946115cd67cc060f8a40bb7a3c0d728c",
+      "materials": "c4b89635276a69a208c636d5326088c1a6ac5a18c220b9609ea4cb7bafd3522c",
+      "identity": "447e39c7e618941739e4066c075b6b36e3210baf16a5928ed27b8bb1892ebccc",
+      "art_direction": "54355c898eec83905a546885d986ab6e21497b28d7137630df57c73c168cbbd4",
+      "preserve": "c078c4c41700fb0a5427a4a445e32c9363e0aa5a4edb862ed77729f2224896a4",
+      "avoid": "5948e66094f2d7b6e0b2b597849b453257db6528de0d8e7674a23a64c2f2a681",
+      "faces": "0d72b130f62f6841f593019f5e5d2cb6b0e04d29f9dca2f88ba64f95608890ac",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

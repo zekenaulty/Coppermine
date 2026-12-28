@@ -1,0 +1,54 @@
+{
+  "asset": "minecraft:block/white_terracotta",
+  "name": "White Terracotta",
+  "family": "architecture.masonry",
+  "materials": [
+    "fired_clay"
+  ],
+  "identity": "A plain white terracotta block: a simple full cube with no openings, frames, seams, or hardware, and no visible state changes. Its whole texture is an even, softly mottled surface meant to read as solid fired clay from any side.",
+  "art_direction": {
+    "composition": "Use a near-uniform pale cream-beige field with only subtle cloudy variation and a few faint specks, keeping the block visually calm and monolithic. Let the surface feel slightly matte and compact, with almost no edge emphasis or directional patterning.",
+    "palette": "Soft warm ivory, blush-beige, and a whisper of muted peach, all very close in value. Keep contrast extremely low so the block stays quiet and neutral in a build.",
+    "details": "Paint a barely variegated clay face with soft, blended patches and occasional tiny flecks, avoiding any repeating motif or strong grain. The texture should feel hand-finished and kiln-fired, but remain almost perfectly even at a glance.",
+    "character": "Understated, clean, and architectural, like a refined ceramic infill block used to calm busier materials nearby. It should feel dense and dependable rather than decorative.",
+    "surface": "Keep the texture flat and evenly lit, with only delicate tonal drift and no obvious directional light treatment.",
+    "readability": "At block scale it should remain plainly white terracotta, not stone, plaster, or cloth."
+  },
+  "preserve": [
+    "Simple solid cube silhouette with no cutouts, fittings, or relief details.",
+    "Single unbroken terracotta surface on all visible faces.",
+    "Very low-contrast, lightly mottled appearance."
+  ],
+  "avoid": [
+    "Stripes, tiles, cracks, glaze, embossing, or panel lines.",
+    "Any border, frame, inset, or hardware detail.",
+    "Strong shadows, bright highlights, or dirty staining."
+  ],
+  "faces": {
+    "minecraft:block/white_terracotta": {
+      "part": "entire block face",
+      "direction": "A full, quiet field of pale fired clay with soft cloudy variation and a few faint freckles, filling the square evenly to every edge."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "74133dc62bef5c9390fdc12201c293cd1b3078b7f956fcf556b3294cc0b4b6da",
+    "suggested_materials": [],
+    "generated": {
+      "family": "87b90911a81fefaedf4db215bb65e87d301d5122c4a7e013a3279aef77b72022",
+      "materials": "f3f163973ee992972bdcbaca26f3e2b9fc2176e66498d13dbaba595bee65016b",
+      "identity": "01910e87634fa2e1684e056f1e97701e96c7ba513906ac7b8995196c49f314fc",
+      "art_direction": "c33d03b24a0e9358fea6c0c1c098925ad84e55c0582628dd8c7f7a46f714b6ff",
+      "preserve": "473f532af4d55d0148070d6c12c4f709c30eb78de0f4ee7c4d28a1453abc1129",
+      "avoid": "eb2080f696f9be20fe234a15653e0785caca4f6352b2094d2d305e8da4621f7a",
+      "faces": "01695ccee6ac9e282c7c3109a9552998f65e1d18441e99964ef57f7b3f322e6f",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

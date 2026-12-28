@@ -1,0 +1,76 @@
+{
+  "asset": "create:block/deployer",
+  "name": "Deployer",
+  "family": "machinery.create",
+  "materials": [
+    "andesite_alloy",
+    "brass",
+    "forged_iron",
+    "honey_oak",
+    "stone",
+    "leather"
+  ],
+  "identity": "Create deployer: a compact clockwork block with a square front socket, a recessed brown wooden chamber, and a narrow grey metal arm running down one side. It reads as a mounted mechanical hand that can extend outward, with the opening and the side arm kept in their exact positions.",
+  "art_direction": {
+    "composition": "Build the body as a squat andesite-alloy machine shell wrapped around a central wooden mechanism, with a darker inner cavity on the face and slim metal trim on the edges. Keep the side-mounted arm and the small top and bottom caps visually separate so the silhouette stays readable.",
+    "palette": "Pale grey-green alloy, warm honey oak, muted brass-brown wood tones, and a deep charcoal inner socket, with restrained contrast and soft midtone shading.",
+    "details": "The main faces should feel like an enclosed box with a framed recess, while the front face keeps the round dark opening centered inside a square wooden surround. The side piece is a thin vertical metal run with a small cross-like joint, all rendered with crisp rivets, chamfers, and light wear on exposed edges.",
+    "character": "A precise, industrious deployer with a sturdy workshop feel rather than a delicate device, as if built for reliable repetitive motion. It should look hand-assembled, slightly worn, and mechanically confident.",
+    "surface_language": "Use broad flat planes with small contact shadows and a few broken strokes for wear, especially where metal meets wood.",
+    "mechanical_emphasis": "Let the front socket feel like the working end, while the side arm reads as the actuator or guide rather than a decorative bracket."
+  },
+  "preserve": [
+    "Square, compact machine body with the same overall block silhouette.",
+    "Centered dark circular opening on the front face inside the framed recess.",
+    "Vertical side arm/rod positioned on the same side as the original.",
+    "Top and bottom faces remain distinct capped surfaces, not open holes.",
+    "No extra ports, handles, or attachments beyond what the sprite already shows."
+  ],
+  "avoid": [
+    "Do not add new vents, bolts, gauges, or moving joints that are not present.",
+    "Do not turn the front socket into a pipe, lens, or decorative emblem.",
+    "Do not blur the separation between the main body and the slim side arm."
+  ],
+  "faces": {
+    "create:block/deployer": {
+      "part": "main framed body",
+      "direction": "A square andesite-alloy housing with a brown wooden inset on the visible faces, a dark central recess on the front, and clean grey edging around the perimeter."
+    }
+  },
+  "shared": [
+    "create:block/andesite_casing_piston",
+    "create:block/andesite_casing_short",
+    "create:block/axis",
+    "create:block/axis_top",
+    "create:block/gearbox",
+    "create:block/gearbox_top",
+    "create:block/mechanical_press_head",
+    "create:block/mechanical_press_pole",
+    "create:block/piston_bottom",
+    "create:block/piston_inner"
+  ],
+  "uncertain": [
+    "The exact function of the small grey cross-shaped detail on the side is unclear; keep it as a simple mechanical joint or bracket without exaggerating it."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "585684a7e3e6f1941a2439b71bcb43184f0129b2aa38d16661dfebeaa302eb20",
+    "suggested_materials": [
+      "aged copper"
+    ],
+    "generated": {
+      "family": "61fc734af76956d332587ffa16d1e4a9541cfec0fa2f5eff9505e5b03370f584",
+      "materials": "eb30a4300be7ac0858477226f84224c1cbeda387e24ab8a81db98e5bf12dda5a",
+      "identity": "47610886f78b84f27c3af8e680b92ec1b1b6a21b714c9bd63db7795a2fef315f",
+      "art_direction": "e6ca7882fddee12ba7e6a50143c9515ae6259aa60ed0270cd52fbc40772b6f83",
+      "preserve": "0291258aa8a221a20a984af1c15332e5018e2f96df70568b2d01ef50d13534a1",
+      "avoid": "c9fd343456e0bedfb71f1476d15b9ccc5b757d70a0779689d7a931d89011edf3",
+      "faces": "e02777dcad0bef5a898f51296968570005719ded76fd15fd79a10609139d6872",
+      "shared": "36672626024a45a23c0eaf24d94c27684a454ef36aba66fe715dcf888364746a",
+      "uncertain": "5188585ca9c4daf2da568c1d6f5ecd778b3994ab30ffc8cc2028a5990ccef2a1"
+    }
+  }
+}

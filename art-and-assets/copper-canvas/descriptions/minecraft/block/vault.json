@@ -1,0 +1,123 @@
+{
+  "asset": "minecraft:block/vault",
+  "name": "Vault",
+  "family": "architecture.furnishing",
+  "materials": [
+    "andesite_alloy",
+    "iron",
+    "copper",
+    "brass",
+    "redstone"
+  ],
+  "identity": "A reinforced vault block with a square cage-like frame, a dark central front panel, and a distinct top, bottom, and side treatment that changes between closed, ready, and ejecting states. The front keeps a narrow vertical opening in the ejecting state and a sealed central slit or seam otherwise, while the sides remain framed and symmetrical.",
+  "art_direction": {
+    "composition": "Build it as a compact clockwork cage: a cool alloy frame around a deep blue-black inner body, with bright accent bands and a single vertical slot that appears only on the ejecting front. Keep the silhouette square and robust, with the top and bottom reading as separate metal caps and the side faces as framed panels.",
+    "palette": "Use slate-blue and graphite for the body, pale alloy for the outer frame, and state accents in hot copper, brass, or cyan-red glow rather than broad color fields. Let the ominous versions shift the highlight color toward harsher crimson-magenta tones while keeping the same structural layout.",
+    "details": "The frame should feel machined and heavy, with crisp chamfers, a few rivets, and dark joint shadows where the outer cage overlaps the inner core. The front face needs clear state readability: one version sealed, one with a central dark slot, and one with the opening visually emphasized by brighter trim and a stronger inner void.",
+    "character": "A sealed prize vault from a clever foundry, equal parts industrial lockbox and ceremonial machine, with a slightly ominous charged feel in its alternate states. It should look engineered to hold treasure behind a disciplined metal restraint rather than like a decorative chest.",
+    "state_accents": "Keep the different front and side variants readable through accent-color changes and the front opening, not by changing the overall structure.",
+    "surface_treatment": "Use restrained wear on touch points and edges, but leave most planes clean and flat so the block reads clearly at game distance."
+  },
+  "preserve": [
+    "Square vault silhouette with a surrounding outer frame and an inset inner body.",
+    "Front face variants must keep the same central layout, including the narrow opening/seam placement and side accent bars.",
+    "Side faces stay symmetrical framed panels, and the top and bottom remain separate cap-like textures.",
+    "No extra ports, handles, hinges, or decorative openings beyond what the original layout shows."
+  ],
+  "avoid": [
+    "Do not turn the front into a door, grate, or chest lid.",
+    "Do not add new vents, bolts, pipes, or latches that change the recognisable block state.",
+    "Do not introduce perspective, scene lighting, or background elements."
+  ],
+  "faces": {
+    "minecraft:block/vault_bottom": {
+      "part": "bottom cap",
+      "direction": "A square underside plate with a dark central field, a pale outer border, and a concentric framed inset that reads like a sealed mechanical base."
+    },
+    "minecraft:block/vault_bottom_ominous": {
+      "part": "bottom cap, ominous",
+      "direction": "The same underside layout as the regular bottom, but with the inner tones pushed colder and harsher so the central plate feels more charged and foreboding."
+    },
+    "minecraft:block/vault_front_ejecting": {
+      "part": "front cage and opening",
+      "direction": "A dark frontal panel inside a heavy frame, with bright side bands and a narrow vertical central slot opened into a deep black void; the lower accent bar glows warm orange."
+    },
+    "minecraft:block/vault_front_ejecting_ominous": {
+      "part": "front cage and opening, ominous",
+      "direction": "The same front opening layout, but the accent bar and small highlights shift to a colder cyan-red ominous read while the slot remains a tall black void."
+    },
+    "minecraft:block/vault_front_off": {
+      "part": "front sealed panel",
+      "direction": "A closed frontal panel with the same frame and side bands, but the center is sealed and the lower accent bar is orange rather than open; the top area stays dark and compact."
+    },
+    "minecraft:block/vault_front_off_ominous": {
+      "part": "front sealed panel, ominous",
+      "direction": "The sealed front again, with the same central layout and side bands, but the accent tones turn toward red-magenta and the panel reads more severe."
+    },
+    "minecraft:block/vault_front_on": {
+      "part": "front active panel",
+      "direction": "A closed but activated front with the same framed cage, bright side bars, and a cool pale lower accent strip that replaces the orange state color."
+    },
+    "minecraft:block/vault_front_on_ominous": {
+      "part": "front active panel, ominous",
+      "direction": "The active front layout with the same sealed center and bright side bars, but the lower strip and highlights shift into a more alarming red-tinged palette."
+    },
+    "minecraft:block/vault_side_off": {
+      "part": "side cage panel",
+      "direction": "A symmetrical side panel with a dark central rectangle, pale outer frame, and two vivid horizontal magenta bars bridging the inner body; the bottom strip is cool and pale."
+    },
+    "minecraft:block/vault_side_off_ominous": {
+      "part": "side cage panel, ominous",
+      "direction": "The same side panel structure, but the upper accents tilt toward red and the magenta bars feel more electric against the dark core."
+    },
+    "minecraft:block/vault_side_on": {
+      "part": "side cage panel, active",
+      "direction": "A side panel with the same framed dark core and horizontal bars, but the lower strip changes to a cool cyan glow instead of the pale idle tone."
+    },
+    "minecraft:block/vault_side_on_ominous": {
+      "part": "side cage panel, active, ominous",
+      "direction": "The active side layout with the same bars and framing, but the cyan strip and upper highlights are pushed into a more threatening red-leaning version."
+    },
+    "minecraft:block/vault_top": {
+      "part": "top cap",
+      "direction": "A flat square top plate with a pale border, darker inset center, and a recessed square frame that makes the cap feel locked and reinforced."
+    },
+    "minecraft:block/vault_top_ejecting": {
+      "part": "top cap, ejecting",
+      "direction": "The same top plate layout, but the center reads more open and charged, with the cap feeling mechanically engaged rather than sealed."
+    },
+    "minecraft:block/vault_top_ejecting_ominous": {
+      "part": "top cap, ejecting, ominous",
+      "direction": "The ejecting top cap in a harsher ominous palette, keeping the same square framing and recessed center while the colors darken and sharpen."
+    },
+    "minecraft:block/vault_top_ominous": {
+      "part": "top cap, ominous",
+      "direction": "The same square top cap as the regular version, but with colder and more severe tones in the inset and border to match the ominous state."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "Whether the front opening is intended as a literal slot or a recessed seam in the non-ejecting states; keep it visually narrow and centered either way."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "b97e89c9a6a030fcb64dcde844d5af013fadc78694246e47c8ef5e2ea90d82b8",
+    "suggested_materials": [
+      "darkened_copper"
+    ],
+    "generated": {
+      "family": "61fc734af76956d332587ffa16d1e4a9541cfec0fa2f5eff9505e5b03370f584",
+      "materials": "14860fd2b7646fee0ad7bee69baf76998d9ae1073cfd4a99e1dec5ed98f031df",
+      "identity": "0c47be27ebc4746f850c9a8a23224e05ae24ce78a0269e2c3a34280b69b13905",
+      "art_direction": "661e5d4b97bddd8133fb69981f4803c1fee1dc71571690b8c63ff0e82e535f0e",
+      "preserve": "638bf9f5b6b450e7e99ba88c75a5f72e00ebb9130fdb3d62ca8f293869a69f6f",
+      "avoid": "055647345439dd8a31f0756a7203bbb12ed7a9242c60cbea862c805ddd829069",
+      "faces": "6d55e7960db5956b9f4739c1c6bafa54a1a104d0dd8d445b8625fdb782e43878",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "85b19533eb503bb730fad9314a9b3640c6b25908b200ec46aeef04aecd49a7ec"
+    }
+  }
+}

@@ -1,0 +1,59 @@
+{
+  "asset": "minecraft:item/crossbow",
+  "name": "Crossbow",
+  "family": "items.tools",
+  "materials": [
+    "honey_oak",
+    "forged_iron",
+    "leather"
+  ],
+  "identity": "A crossbow held at rest, shown diagonally with the stock and grip at the lower left, the bow limbs at the upper right, and a taut loaded string across the front. The silhouette must stay slim and angular, with the central body, trigger grip, front bow arm, and rear stock clearly readable as a ready-but-unfired weapon.",
+  "art_direction": {
+    "composition": "Paint it as a compact hand-held mechanism with a warm wooden body, dark metal bow arms and fittings, and a few leather wraps at the grip and joint areas. Keep the form crisp and functional, with strong diagonal thrust and separated masses for stock, arm, and trigger housing.",
+    "palette": "Use warm honey browns for the stock, graphite iron for the working parts, and a small amount of dark leather brown in the grip and bindings. Add restrained edge highlights and deep contact shadows so the weapon reads clearly without looking glossy.",
+    "details": "Emphasise the layered construction: squared wooden body, inset darker mechanical core, and angular front limbs that step outward from the centre. The string should read as a thin taut line, and the metal ends should feel forged and slightly worn at the contact points.",
+    "character": "A practical frontier weapon with a sturdy handmade feel, precise and mechanical rather than ornate. It should feel dependable, compact, and a little tense, as if primed for a shot.",
+    "rendering": "Keep the sprite flat and front-facing with clean pixel separation, no background and no perspective foreshortening beyond the item's diagonal pose.",
+    "wear": "Show subtle use on the metal edges and wood corners, but keep the object intact and ready, not damaged."
+  },
+  "preserve": [
+    "Diagonal crossbow silhouette with the stock low-left and limbs high-right.",
+    "Central body, rear grip/stock, front bow arms, and taut string must remain clearly identifiable.",
+    "The loaded standby state must stay visible, with no bolt added.",
+    "Keep all parts compact and within the original item outline."
+  ],
+  "avoid": [
+    "Do not add extra mechanisms, sights, hooks, or decorative carvings not present in the original shape.",
+    "Do not make the limbs bulky, curved like a bow, or turn the stock into a gun-like form.",
+    "Do not place openings, ports, or moving parts that the sprite does not show."
+  ],
+  "faces": {
+    "minecraft:item/crossbow_standby": {
+      "part": "full item icon",
+      "direction": "A compact diagonal crossbow with a honey-wood stock on the left, a darker mechanical centre, and a cross-arm of iron-toned limbs extending to the upper right. The unloaded space around the string stays clear, and the loaded standing pose should read as a taut, ready weapon rather than a fired one."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "7eb0eb4da85e690536b63212e811723a35cb6e782ccb975fbabfb5f604c6bfe7",
+    "suggested_materials": [
+      "dark wood"
+    ],
+    "generated": {
+      "family": "1dc3bb4c3611f87f2cc2b447a9844fdf7dea7005da1d7eb0a3de11d7afb17c55",
+      "materials": "70b3ff692471ba92396fe2a5d7c47f3971c9d36b25a63d7d124752182544da2c",
+      "identity": "78c183eb83c25155a0fb6ac383c5de77895b2f60982a8bff480af1ff2e09c41b",
+      "art_direction": "3520dca0d22954748876a014064043a52a1a4fa1c384cd86b5e4b43fc23c0b5f",
+      "preserve": "8259a63cf494c7b4043e2bb984a340e55bd71632284e9dee2afcd6c96442f481",
+      "avoid": "505093ac1c16ca2a7ac4d1968cc5c77006b409216af59d753a4ed51b9370d485",
+      "faces": "cafdacc296ecfb579cc636daef2b074fa0766619acfac215f6e049c58cb7b453",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

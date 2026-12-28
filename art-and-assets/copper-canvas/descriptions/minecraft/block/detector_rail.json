@@ -1,0 +1,61 @@
+{
+  "asset": "minecraft:block/detector_rail",
+  "name": "Detector Rail",
+  "family": "mechanisms.redstone",
+  "materials": [
+    "iron",
+    "redstone",
+    "andesite_alloy"
+  ],
+  "identity": "A flat detector rail segment with a square center sensor plate between two parallel rail lines, shown in its idle and powered states.",
+  "art_direction": {
+    "composition": "Keep the long straight rail silhouette with two grey rails at the edges, cross ties between them, and a centered square detector pad. The on-state keeps the same layout but swaps the middle pad to a lit redder core with a brighter contact face.",
+    "palette": "Cool iron greys and muted alloy browns, with a vivid red powered center on the active version and a darker, dormant center on the idle version. Use restrained highlights and small local shadows so the rail reads clearly on a flat plane.",
+    "details": "The outer rails are slim metallic strips with evenly spaced tie blocks, and the central detector square sits directly between them. The powered version should glow only in the middle pad, not as a halo, while the rest stays mechanically subdued.",
+    "character": "Functional and compact, like a precise redstone component made for a clockwork workshop floor. It should feel engineered, readable, and slightly worn at the contact surfaces.",
+    "idle_state": "Make the center plate look inert and dim, with the metal frame and tie rhythm doing most of the visual work.",
+    "powered_state": "Shift the center plate to a stronger red signal core with a brighter inner face while preserving the exact same geometry."
+  },
+  "preserve": [
+    "Two parallel rail edges running the full length of the sprite.",
+    "A central square detector pad positioned between the rails.",
+    "The distinction between unpowered and powered states as the only state change.",
+    "The rail segment's thin, straight, low-profile silhouette."
+  ],
+  "avoid": [
+    "Adding switches, levers, lamps, or new openings.",
+    "Changing the object into a full track junction or curved rail.",
+    "Putting any glow outside the central powered pad."
+  ],
+  "faces": {
+    "minecraft:block/detector_rail": {
+      "part": "rail bed and detector core",
+      "direction": "A straight two-rail strip with pale metal side rails, darker tie blocks between them, and a centered square detector plate in a muted dormant tone."
+    },
+    "minecraft:block/detector_rail_on": {
+      "part": "powered rail bed and detector core",
+      "direction": "The same straight two-rail strip, but the center square is a brighter energized pad in red tones while the rails and ties stay mechanically identical."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "9577f0f59ae1174c27a6467736e431ae73f2decdb81adc903b7ba0cda7d8c6b6",
+    "suggested_materials": [],
+    "generated": {
+      "family": "7c055a1d8651cc24599ef889ba5934f9b584e8524a14e478f0828d4ecde09d06",
+      "materials": "53ba9c40eb60a5f316257973d7d177950085a466990af0420e1c9ad3b0dc4776",
+      "identity": "6680703d051aa21a38e7e17d1dde80de1839b014b2ad6332b941cd338018154c",
+      "art_direction": "cbff9948dadd059d647d24a4a9f84072b9be660302588d99f6d9d5582a698155",
+      "preserve": "2e7dd9cf3c4c4d4ee4e4fd8855e8075e7ca022148c3f706b3443877e451bd8fa",
+      "avoid": "386a80f6a3849bf5e6e279aab4ec3e0fc821061e19d5ef01fc23d284e7297304",
+      "faces": "e192226390939fc098bf06dfbf80e7a077fff4430a5c66c7742294104a083bad",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

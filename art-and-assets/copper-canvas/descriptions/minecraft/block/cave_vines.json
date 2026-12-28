@@ -1,0 +1,60 @@
+{
+  "asset": "minecraft:block/cave_vines",
+  "name": "Cave Vines",
+  "family": "flora.plants",
+  "materials": [
+    "foliage",
+    "organic"
+  ],
+  "identity": "A hanging cave vine: a dense column of olive leaf clusters on two or three brown stems, hanging from the top and filling most of the square's width. The lit version is the same vine with glowing berries on it.",
+  "art_direction": {
+    "composition": "Paint a full hanging column of chunky olive leaf clusters around brown stems, as broad and as leafy as the shape shows, covering it nearly edge to edge with only small gaps between the leaves.",
+    "palette": "Muted olive and moss greens for the vine mass, with darker shadow greens in overlaps; the lit version adds small warm yellow-orange lights that sit inside the same plant forms.",
+    "details": "Use crisp cut-out edges and darker overlap strokes to separate leaves and stems. The glow berries are round amber bulbs tucked among the leaves rather than a separate light source.",
+    "character": "Quiet cave growth, slightly scruffy and organic, with a subtle harvested-or-not state hinted by the glowing fruit points.",
+    "lighting": "For the lit texture, place the warm highlights only on the existing dangling nodes and keep the rest of the plant unchanged.",
+    "silhouette": "Keep the broad leafy column: leaves and stems as wide as the shape shows, every stem at least one sprite pixel wide, never thin threads."
+  },
+  "preserve": [
+    "A dense hanging column of leaf clusters on brown stems, as broad as the original",
+    "Single sprite silhouette used for all sides of the block",
+    "Lit version keeps the same layout as the unlit version",
+    "Glowing berries on the lit texture only where the original shows them"
+  ],
+  "avoid": [
+    "Flowers, roots, pots, or a canopy wider than the shape",
+    "Thin wiry strands, or scattered leaves with wide open space between them",
+    "New openings, tools, or attached hardware"
+  ],
+  "faces": {
+    "minecraft:block/cave_vines": {
+      "part": "main vine cluster",
+      "direction": "A dense hanging column of olive-green leaf clusters on brown stems, filling the shape, with darker shadowed overlaps."
+    },
+    "minecraft:block/cave_vines_lit": {
+      "part": "main vine cluster with lit fruit",
+      "direction": "The same leafy hanging column, with warm amber-orange glowing berries set among the leaves where the shape shows them."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "887db4c4ae58fe855a72e3ded9f01188aa122297f1a85d8389d948339505e66f",
+    "suggested_materials": [],
+    "generated": {
+      "family": "f617b09d96a69b974775be3dbff4764fd6d54f7767c4fa8844dab519b1f83f4d",
+      "materials": "846ee0d219dd87982d45c5a2fecc5fbc9080b350c4f085a14f8c847346d7807c",
+      "identity": "fbb6e9f2fef0098f03e781e4d26ed818ae55836e9f2961581470cd8c7654c922",
+      "art_direction": "a8f269ca615e187d5a64c776d31eff2a8404685325a0330b7e42d4d6b3161e0b",
+      "preserve": "e8d756e6939e9537ecc533b2df16d344b2da2951220db152a93d1969ff5b44d3",
+      "avoid": "6816da50367020bd96deb99e0c294659ce5164a73d8e86d8bef376bab8a25403",
+      "faces": "43ddcfc33f7de4524c5d7800b2c649f905db31b2b398a60d82fd6509d8cc28ff",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

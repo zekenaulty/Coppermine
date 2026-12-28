@@ -1,0 +1,65 @@
+{
+  "asset": "minecraft:item/clock_52",
+  "name": "Clock 52",
+  "family": "items.goods",
+  "materials": [
+    "gold",
+    "iron",
+    "paper"
+  ],
+  "identity": "A round pocket clock with a gold bezel and a blue face, centered on a small brown hanging nub at the top and bottom. The dial is split by a dark vertical band on the right and a bright yellow hand shape on the left, so the clock reads as an ornamental timepiece rather than a block part.",
+  "art_direction": {
+    "composition": "Paint it as a compact circular medallion with a thick metal rim, a flat face, and a tiny mount at top and bottom. Keep the high-contrast clock hand and dark internal segment clearly readable inside the round frame.",
+    "palette": "Rich gold and amber for the case, clear cobalt blue for the face, warm yellow for the hand, and a near-black accent for the dark sector. Use small bright highlights on the rim and restrained shadows inside the dial.",
+    "details": "The bezel should feel polished and slightly chunky, with the face sunk neatly inside it. Preserve the simple icon read of one bright hand against a darker divided dial, with no extra numbers, ticks, or fittings.",
+    "character": "A cheerful, jewel-like clock with a crafted brass-and-enamel look, half toy and half precision instrument. It should feel compact, elegant, and slightly magical.",
+    "surface_treatment": "Use smooth painted planes with a few crisp edge highlights rather than busy texture.",
+    "readability": "Keep the dial split and hand silhouette bold enough to read instantly at inventory size."
+  },
+  "preserve": [
+    "Circular clock silhouette",
+    "Gold outer rim",
+    "Blue inner face",
+    "Dark right-side dial segment",
+    "Yellow hand-like shape on the left",
+    "Small brown nub at top and bottom",
+    "Transparent background"
+  ],
+  "avoid": [
+    "Extra numbers or minute marks",
+    "Needles, gears, or moving parts outside the dial",
+    "A square or rectangular casing",
+    "Additional straps, chains, or handles"
+  ],
+  "faces": {
+    "minecraft:item/clock_52": {
+      "part": "front inventory icon",
+      "direction": "A round gold-rimmed clock face with a blue field, a dark vertical sector on the right, a bright yellow hand shape on the left, and small brown nub mounts at the top and bottom; the open background remains transparent."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The exact function of the small brown nub elements is unclear; keep them as tiny attached mounts only."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "431d5a045740e9f1b105ce16810fa448abe56c47512b332d1525c6f3b33c32ec",
+    "suggested_materials": [
+      "enamel"
+    ],
+    "generated": {
+      "family": "8142ae713c28a08935652aaa62d5eb50946115cd67cc060f8a40bb7a3c0d728c",
+      "materials": "2b03807dcd702612b2058e9a14ada174cfee9d83955f894f72e5aa1a9e689df7",
+      "identity": "ae664b08ea528d1278fbf38137f1a97b5b87beb130002451c3fb6b7ceebf74be",
+      "art_direction": "6242f2ce6ba526362ef803d27741900b98b345ecb4be44bf4c72b28babebe426",
+      "preserve": "814ac68918114d9d168da07a8300df598a0ffc4c58eefcfd1b114da617c958dd",
+      "avoid": "152aa481f7ce6a7cf39e4d286ee5a35211dbe17a62d7dee8712534e84d2625b3",
+      "faces": "03a51fae1533a556bb2d1a4927f84326ba6a5f86681d849e18cfb814368b4509",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "5c415b321bc993c7542617159cc9109b38ecfe6040b62119d6c4ffef87fd7ecc"
+    }
+  }
+}

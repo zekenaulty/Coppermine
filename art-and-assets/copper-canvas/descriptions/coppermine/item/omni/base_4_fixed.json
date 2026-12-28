@@ -1,0 +1,60 @@
+{
+  "asset": "coppermine:item/omni/base_4_fixed",
+  "name": "Base 4 Fixed",
+  "family": "machinery.coppermine",
+  "materials": [
+    "copper",
+    "andesite_alloy",
+    "forged_iron"
+  ],
+  "identity": "A small fixed metal base or mount with a diagonal shaft, shown as a single inventory sprite. It has a compact head at the upper-right and a narrower handle-like extension running down toward the lower-left, with transparent background around it.",
+  "art_direction": {
+    "composition": "Paint it as a simple mechanical fitting built from a chunky central socket or head and a slimmer attached stem, both angled diagonally from lower-left to upper-right. Keep the silhouette sparse and readable, with the mass concentrated in the upper-right and the tail tapering away.",
+    "palette": "Use salmon copper, pale alloy grey, dark graphite iron and a few warm brass-gold notes, with muted turquoise oxidation only in tiny seams. The object should feel worn but cleanly maintained, against full transparency.",
+    "details": "The upper-right head should read as a layered metal cap with a pale grey top edge, darker mid-body and a small brown-copper core. The shaft below it should be thinner, alternating dull alloy and copper segments, with a tiny darker terminal at the lower-left tip and a couple of crisp edge highlights.",
+    "character": "Compact, utilitarian and slightly handcrafted, like a fixed anchor part from a clockwork assembly. Give it a sturdy frontier-engineering feel rather than a decorative one.",
+    "lighting": "Use even neutral light with small contact shadows where the pieces overlap, and let the metal planes turn with simple facet changes rather than glossy shine.",
+    "silhouette": "Preserve the exact diagonal lean and the stepped enlargement toward the upper-right so the item remains instantly recognisable in inventory."
+  },
+  "preserve": [
+    "Single isolated mechanical object on transparent background.",
+    "Diagonal orientation from lower-left to upper-right.",
+    "Chunky upper-right head with a narrower attached lower-left shaft.",
+    "Small dark tip or end piece at the lower-left end.",
+    "No extra openings, labels, ports or side fittings."
+  ],
+  "avoid": [
+    "Turning it into a tool, weapon or creature shape.",
+    "Adding bolts, holes or sockets that are not already implied by the sprite.",
+    "Making the form symmetrical or vertical."
+  ],
+  "faces": {
+    "coppermine:item/omni/base_4_fixed": {
+      "part": "The whole item sprite, including the upper-right head and the lower-left shaft.",
+      "direction": "This single atlas texture shows the entire object as one compact diagonal fitting; paint the head as a layered metal cap, and the shaft as a thinner continuation with darker joints and worn edges."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The sprite is very small, so the exact function is unclear; it may be a base, bracket or fixed connector."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "7e0f74477fca4e0e3adbf0cff9a021d1dad04fb0db11aded88e542473bf9bc37",
+    "suggested_materials": [],
+    "generated": {
+      "family": "da35141abd735555f698d6fca75fff7fe2615fcd730cae3d5114a3c84e6b8473",
+      "materials": "7415a247e08eb9671e2ee6b36bbda78616d41fb7e01e8e92cec75148236eff82",
+      "identity": "68b1096f6fb65cae477d8b2f10dba9917c18c2281686803d3d6065cf79ed40d4",
+      "art_direction": "eb754527882732c70a423aca49615451a1c213c367f22498e1b8394ec714084c",
+      "preserve": "f9e5b1cdd8eeee289e9d299c05b98a55bdf89e3d3ea11a8af8b126084a23c244",
+      "avoid": "7d1789065ff0ad9171a0419b0e0e6695c84234c1d1052425197ddad86853543a",
+      "faces": "5a859e380de61d1cccb805d7682c3070d0560a8d6b86a0f6c09ff33fc7b0465b",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "025061ed24d60e1719ca10807b69d048cb64d9b530204eb40f48fdfa5a2181cf"
+    }
+  }
+}

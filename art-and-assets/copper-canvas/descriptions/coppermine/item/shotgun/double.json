@@ -1,0 +1,62 @@
+{
+  "asset": "coppermine:item/shotgun/double",
+  "name": "Double",
+  "family": "items.tools",
+  "materials": [
+    "iron",
+    "andesite_alloy"
+  ],
+  "identity": "A compact double-barrel shotgun icon, shown as a small diagonal metal firearm with two side-by-side barrels and a short stock/receiver mass. It is angled up-right and occupies only a small area of the sprite, with the rest transparent.",
+  "art_direction": {
+    "composition": "Paint it as a tiny, weighty industrial gun with a pale metal barrel cluster and a darker, sturdier body tucked behind it. Keep the silhouette compact and slightly tilted, with the barrels reading clearly as the front end.",
+    "palette": "Cool grey metal with a muted pale alloy body, darker graphite shadows, and small bright edge hits on the upper-right catches.",
+    "details": "Use simple stepped facets and a few crisp contour breaks to suggest the paired barrels, the receiver block, and the short grip/stock without adding extra hardware. Leave the image mostly empty around the object so the icon reads cleanly at inventory size.",
+    "character": "Practical, rugged, and utilitarian, with a frontier workshop feel rather than ornate gunmaking.",
+    "lighting": "Keep the highlights small and concentrated on the upper edges, with one or two darker contact shadows under the barrel mass."
+  },
+  "preserve": [
+    "Small diagonal shotgun silhouette.",
+    "Two-barrel front clearly readable as a double form.",
+    "Compact body behind the barrels with no extra attachments.",
+    "Transparent empty space around the weapon."
+  ],
+  "avoid": [
+    "Long perspective foreshortening.",
+    "Scope, drum, or other attachments not present in the sprite.",
+    "Wooden furniture details or ornate engraving.",
+    "Any background or frame."
+  ],
+  "faces": {
+    "coppermine:item/shotgun/double": {
+      "part": "The whole inventory icon, including the twin barrel end, receiver, and short rear grip/stock mass.",
+      "direction": "Game asset art for the Coppermine Minecraft mod's Copper & Canvas resource pack, one inventory sprite: show the front pair of barrels as a small pale-grey metal cluster with a darker block attached behind it, using stepped facets and tiny edge highlights to keep the double-barrel shape legible.",
+      "alone": true,
+      "individual": true
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "Whether the rear grip/stock should read as fully metal or as a darker wrapped component in the original icon."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "7b640b84f53ad7baa361332f778f475b0237963a1556d8bed7adf61dcb498cd2",
+    "suggested_materials": [
+      "blackened_steel"
+    ],
+    "generated": {
+      "family": "1dc3bb4c3611f87f2cc2b447a9844fdf7dea7005da1d7eb0a3de11d7afb17c55",
+      "materials": "532011347486758a892b74f17f00dddc2c4f1b1d62e70d1899d34f61bfa848d5",
+      "identity": "9cbec44075493f6666d83819dbf1f73ac1bc91c1f5126943138779e440879edd",
+      "art_direction": "18eed91082036f9d7db0e359c0914a9597244f8aec0724e32d89858c4b19927f",
+      "preserve": "22ef7825ce716459d981b96bd5742341c6c869e111af01d303ba700fee358ca2",
+      "avoid": "d1a89c38bd27706e2c65678cf6f1b4a897d60081614161984649ea85237090a9",
+      "faces": "a3918b55f2a76f5ea97c7ca7057f086cbef300d7ef73cbc4c1d7a15242aebf37",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "a71c2f34ce08083801cf3f17bb285867cb54c56b000db90c1b097edf81d42e4e"
+    }
+  }
+}

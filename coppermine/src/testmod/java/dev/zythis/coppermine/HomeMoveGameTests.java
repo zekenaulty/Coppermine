@@ -23,7 +23,9 @@ import net.minecraft.world.entity.decoration.ItemFrame;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.ShulkerBoxBlock;
 import net.minecraft.world.level.block.entity.ChestBlockEntity;
+import net.minecraft.world.level.block.entity.ShulkerBoxBlockEntity;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.gametest.GameTestHolder;
@@ -123,6 +125,189 @@ public final class HomeMoveGameTests {
         var origin = h.absolutePos(new BlockPos(3, 2, 3));
         var failure = HomeRelocation.move(level, UUID.randomUUID(), origin, origin, origin, origin.east(3), null);
         h.assertTrue(failure.isPresent() && failure.get().contains("chunk"), "a move off the chunk grid was allowed");
+        h.succeed();
+    }
+
+    @GameTest(template = "test_room", batch = "home_move_requester")
+    public static void requesterKeepsOffsetAndAngledRespawnAcrossBothTrips(GameTestHelper h) throws IOException {
+        var level = h.getLevel();
+        var player = CopperlineGameTests.actor(level, new com.mojang.authlib.GameProfile(UUID.randomUUID(), "Mover"));
+        var origin = h.absolutePos(new BlockPos(3, 2, 3));
+        var min = origin.offset(-2, -1, -2);
+        var max = origin.offset(2, 1, 2);
+        var site = HomeRelocation.box(min, max);
+        var feet = Vec3.atBottomCenterOf(origin.east());
+        var spawn = origin.north();
+        var shift = new BlockPos(0, 3, 0);
+        var target = origin.offset(shift);
+        player.setPos(feet);
+        player.setYRot(62);
+        player.setXRot(13);
+        player.setRespawnPosition(level.dimension(), spawn, 37, true, false);
+        var visits = new java.util.concurrent.atomic.AtomicInteger();
+        for (int direction : new int[]{1, -1}) {
+            var from = direction == 1 ? site : site.move(shift);
+            var delta = shift.multiply(direction);
+            var expected = direction == 1 ? shift : BlockPos.ZERO;
+            var arrival = HomeRelocation.arrivalAfterSwap(player, level, from, visits::incrementAndGet);
+            HomeRelocation.carryPlayer(player, level, from, delta);
+            arrival.run();
+            h.assertTrue(visits.get() == 0, "requester took a second home trip");
+            h.assertTrue(player.position().equals(feet.add(Vec3.atLowerCornerOf(expected)))
+                    && player.getYRot() == 62 && player.getXRot() == 13, "requester lost position or facing");
+            h.assertTrue(spawn.offset(expected).equals(player.getRespawnPosition())
+                    && player.isRespawnForced() && player.getRespawnAngle() == 37, "forced respawn overwritten");
+        }
+        // Just outside the exclusive upper bound. Keep the separate home trip available.
+        var outside = feet.add(1.5, 0, 0);
+        player.setPos(outside);
+        var arrival = HomeRelocation.arrivalAfterSwap(player, level, site, visits::incrementAndGet);
+        HomeRelocation.carryPlayer(player, level, site, shift);
+        arrival.run();
+        h.assertTrue(visits.get() == 1, "outside requester lost the home trip");
+        h.assertTrue(player.position().equals(outside) && spawn.offset(shift).equals(player.getRespawnPosition()),
+            "player and respawn must be checked independently");
+
+        // The feet travel, but the player's side overlaps terrain just beyond the copied edge.
+        var edge = outside.add(-0.125, 0, 0);
+        var top = max.offset(shift);
+        var room = HomeRelocation.Region.capture(level, min, top.east());
+        player.setPos(edge);
+        var move = HomeRelocation.arrivalAfterSwap(player, level, site, visits::incrementAndGet);
+        level.setBlockAndUpdate(target.east(3), Blocks.STONE.defaultBlockState());
+        HomeRelocation.carryPlayer(player, level, site, shift);
+        move.run();
+        h.assertTrue(visits.get() == 2, "move ignored a blocked shoulder at the edge");
+
+        // A hole dug after the move disappears when the original ground is restored.
+        player.setPos(feet.add(Vec3.atLowerCornerOf(shift)));
+        var undo = HomeRelocation.arrivalAfterSwap(player, level, site.move(shift), visits::incrementAndGet);
+        level.setBlockAndUpdate(origin.east().above(), Blocks.STONE.defaultBlockState());
+        HomeRelocation.carryPlayer(player, level, site.move(shift), shift.multiply(-1));
+        undo.run();
+        h.assertTrue(visits.get() == 3, "undo ignored restored stone at head height");
+
+        // Only the copied entrance is blocked. Looking at the untouched destination would allow the move.
+        var owner = HubContent.owner(player);
+        var registry = HubContent.Registry.of(level.getServer());
+        var wilds = HubContent.Home.WILDS;
+        var file = HomeRelocation.file(level.getServer(), owner);
+        registry.register(owner, wilds, origin);
+        registry.setArrival(owner, wilds, origin.west());
+        var original = registry.get(owner, wilds);
+        for (var floor : BlockPos.betweenClosed(origin.west().below(), origin.east(2).below())) {
+            level.setBlockAndUpdate(floor, Blocks.COPPER_BLOCK.defaultBlockState());
+            level.setBlockAndUpdate(floor.offset(shift), Blocks.DIRT.defaultBlockState());
+        }
+        level.setBlockAndUpdate(origin.west().above(), Blocks.STONE.defaultBlockState());
+        player.setPos(edge);
+        var before = states(level, min, top);
+        var failure = HomeRelocation.move(level, owner, origin, min, max, target, null, player);
+        h.assertTrue(failure.orElse("").contains("both blocked"), "unsafe move was not refused: " + failure);
+        h.assertTrue(original.equals(registry.get(owner, wilds)) && !Files.exists(file)
+                && states(level, min, top).equals(before) && player.position().equals(edge)
+                && spawn.equals(player.getRespawnPosition()), "refused move changed the sites, player or undo");
+
+        // An exterior shulker's lid reaches into the paste even when the closed cube misses the player.
+        var boxPos = target.east(3);
+        var boxState = Blocks.SHULKER_BOX.defaultBlockState().setValue(ShulkerBoxBlock.FACING, Direction.WEST);
+        level.setBlockAndUpdate(boxPos, boxState);
+        var box = (ShulkerBoxBlockEntity) level.getBlockEntity(boxPos);
+        var inset = outside.add(-0.4, 0, 0);
+        player.setPos(inset);
+        var body = player.getBoundingBox().move(shift);
+        h.assertTrue(body.maxX < boxPos.getX() && level.noBlockCollision(player, body), "closed box blocked the offset");
+        box.triggerEvent(1, 1);
+        for (int tick = 0; tick < 10; tick++) ShulkerBoxBlockEntity.tick(level, boxPos, boxState, box);
+        h.assertTrue(box.getProgress(1) == 1 && !level.noBlockCollision(player, body), "open lid missed the offset");
+        failure = HomeRelocation.move(level, owner, origin, min, max, target, null, player);
+        h.assertTrue(failure.orElse("").contains("both blocked") && !Files.exists(file)
+                && original.equals(registry.get(owner, wilds)) && states(level, min, top).equals(before)
+                && player.position().equals(inset), "move ignored the exterior lid or changed the base: " + failure);
+
+        // Both entrance cells are air, but the open lid also intersects the centered fallback.
+        registry.setArrival(owner, wilds, origin.east(2));
+        var besideLid = registry.get(owner, wilds);
+        var entrance = target.east(2);
+        var centered = player.getBoundingBox().move(Vec3.atBottomCenterOf(entrance).subtract(player.position()));
+        h.assertTrue(besideLid.pos().equals(origin.east(2)) && HubContent.safeHome(level, entrance)
+                && HubContent.safeHome(level, besideLid.pos()) && !level.noBlockCollision(player, centered),
+            "open lid should reach the centered body across clear entrance cells");
+        failure = HomeRelocation.move(level, owner, origin, min, max, target, null, player);
+        h.assertTrue(failure.orElse("").contains("both blocked") && !Files.exists(file)
+                && besideLid.equals(registry.get(owner, wilds)) && states(level, min, top).equals(before)
+                && player.position().equals(inset) && spawn.equals(player.getRespawnPosition()),
+            "move missed the centered obstruction or changed the sites: " + failure + ", undo=" + Files.exists(file));
+        box.triggerEvent(1, 0);
+        for (int tick = 0; tick < 10; tick++) ShulkerBoxBlockEntity.tick(level, boxPos, boxState, box);
+        h.assertTrue(level.noBlockCollision(player, centered) && level.noBlockCollision(player, body),
+            "closing only the lid should clear both positions");
+        failure = HomeRelocation.move(level, owner, origin, min, max, target, null, player);
+        h.assertTrue(failure.isEmpty() && registry.get(owner, wilds).pos().equals(entrance),
+            "could not retry after closing only the lid: " + failure);
+        failure = HomeRelocation.revert(level, owner, player);
+        h.assertTrue(failure.isEmpty() && !Files.exists(file) && states(level, min, top).equals(before),
+            "could not restore the closed-lid control: " + failure);
+        registry.setArrival(owner, wilds, original.pos());
+
+        // A clear offset still permits a move even though the entrance remains blocked.
+        level.removeBlock(boxPos, false);
+        failure = HomeRelocation.move(level, owner, origin, min, max, target, null, player);
+        h.assertTrue(failure.isEmpty(), "clear offset could not retry the move: " + failure);
+        var moved = registry.get(owner, wilds);
+        var saved = Files.readAllBytes(file);
+        // The actor isn't in the server's player list. Carry it as the server would, then dig out both columns.
+        HomeRelocation.carryPlayer(player, level, site, shift);
+        level.removeBlock(target.east().above(), false);
+        level.removeBlock(target.west().above(), false);
+        var hole = Vec3.atBottomCenterOf(target.east());
+        player.setPos(hole);
+        h.assertTrue(moved.pos().equals(target.west()) && HubContent.safeHome(level, moved.pos())
+                && HubContent.safeHome(level, original.pos()), "both live entrances should be clear");
+        var edited = states(level, min, top);
+        failure = HomeRelocation.revert(level, owner, player);
+        h.assertTrue(failure.orElse("").contains("both blocked"), "undo ignored the saved obstruction: " + failure);
+        h.assertTrue(moved.equals(registry.get(owner, wilds)) && java.util.Arrays.equals(saved, Files.readAllBytes(file))
+                && states(level, min, top).equals(edited) && player.position().equals(hole)
+                && spawn.offset(shift).equals(player.getRespawnPosition()), "refused undo changed edits, player or snapshot");
+
+        player.setPos(Vec3.atBottomCenterOf(target));
+        failure = HomeRelocation.revert(level, owner, player);
+        h.assertTrue(failure.isEmpty() && original.equals(registry.get(owner, wilds)) && !Files.exists(file)
+                && states(level, min, top).equals(before), "clear retry did not restore both sites: " + failure);
+
+        // A safe saved entrance still permits both trips with a blocked offset, even after a live edit.
+        level.removeBlock(origin.west().above(), false);
+        level.setBlockAndUpdate(origin, boxState);
+        level.setBlockAndUpdate(target, boxState);
+        level.setBlockAndUpdate(target.east(3), Blocks.STONE.defaultBlockState());
+        player.setPos(edge);
+        failure = HomeRelocation.move(level, owner, origin, min, max, target, null, player);
+        h.assertTrue(failure.isEmpty(), "move refused the clear entrance: " + failure);
+        level.removeBlock(target.east().above(), false);
+        level.setBlockAndUpdate(target.west().above(), Blocks.STONE.defaultBlockState());
+        player.setPos(hole);
+        // A matching shulker inside the paste keeps its live lid. Its saved data omits animation progress.
+        var retained = (ShulkerBoxBlockEntity) level.getBlockEntity(origin);
+        retained.triggerEvent(1, 1);
+        for (int tick = 0; tick < 10; tick++) ShulkerBoxBlockEntity.tick(level, origin, boxState, retained);
+        var fallback = player.getBoundingBox().move(Vec3.atBottomCenterOf(original.pos()).subtract(player.position()));
+        h.assertTrue(HubContent.safeHome(level, original.pos()) && !level.noBlockCollision(player, fallback),
+            "retained lid should reach the saved entrance");
+        var pending = Files.readAllBytes(file);
+        var prior = states(level, min, top);
+        failure = HomeRelocation.revert(level, owner, player);
+        h.assertTrue(failure.orElse("").contains("both blocked") && moved.equals(registry.get(owner, wilds))
+                && states(level, min, top).equals(prior) && player.position().equals(hole)
+                && java.util.Arrays.equals(pending, Files.readAllBytes(file)),
+            "undo missed the retained lid: " + failure + ", undo=" + Files.exists(file)
+                + ", live entrance obstructed=" + !level.noBlockCollision(player, fallback));
+        retained.triggerEvent(1, 0);
+        for (int tick = 0; tick < 10; tick++) ShulkerBoxBlockEntity.tick(level, origin, boxState, retained);
+        failure = HomeRelocation.revert(level, owner, player);
+        h.assertTrue(failure.isEmpty() && HubContent.safeHome(level, original.pos()) && !Files.exists(file),
+            "undo refused the saved clear entrance: " + failure);
+        room.place(level, min);
         h.succeed();
     }
 

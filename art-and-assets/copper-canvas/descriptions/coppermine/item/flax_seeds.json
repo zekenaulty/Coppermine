@@ -1,0 +1,53 @@
+{
+  "asset": "coppermine:item/flax_seeds",
+  "name": "Flax Seeds",
+  "family": "items.goods",
+  "materials": [
+    "organic"
+  ],
+  "identity": "A small loose pile of flax seeds, shown as several tiny angled seed kernels floating on transparent background. The sprite reads as a scattered seed item with no container or stem, just the seeds themselves.",
+  "art_direction": {
+    "composition": "Arrange the seeds as a compact scattered cluster with each kernel kept separate and slightly offset, preserving the original diagonal, floating layout. Paint each seed as a simple faceted grain with one light side, one dark side, and a small warm highlight.",
+    "palette": "Muted olive-brown and dark umber with pale wheat-gold highlights, keeping the overall look dry and natural. Use a few tiny warm cream accents so the seeds read as ripe and sunlit without becoming glossy.",
+    "details": "Keep the cut-out transparency around the seeds completely empty, and retain the loose spacing between kernels. The forms should stay tiny, angular, and irregular, with crisp edges and only minimal shading.",
+    "character": "Plain agricultural seed item with a hand-painted, slightly rustic feel. It should read instantly as flax seed: humble, dry, and ready to sow.",
+    "rendering": "Use chunky but delicate pixel shading with stronger dark contour on the lower edges and a restrained highlight on the upper faces."
+  },
+  "preserve": [
+    "Several separate flax seeds rather than one pile or pod.",
+    "The diagonal, scattered arrangement and small scale of each kernel.",
+    "Transparent empty background around and between the seeds."
+  ],
+  "avoid": [
+    "Adding stems, husks, pods, or any planting tool.",
+    "Making the seeds into a uniform pattern or a single merged shape.",
+    "Adding text, borders, or a container."
+  ],
+  "faces": {
+    "coppermine:item/flax_seeds": {
+      "part": "each seed kernel",
+      "direction": "all views visible in the icon"
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "5183a37cb742df0a0d8766dc8c83e96ff548339e4ca01ee2d4e89d8f2a2801c7",
+    "suggested_materials": [],
+    "generated": {
+      "family": "8142ae713c28a08935652aaa62d5eb50946115cd67cc060f8a40bb7a3c0d728c",
+      "materials": "2ad15e2361d7e15e21eea0c46223c7ed112e77afa6196affed26e0d8bd363dc7",
+      "identity": "36397679900db6f9eb5102bb78e1b9fd740399d926043bf4903a1ed04f476f94",
+      "art_direction": "499f2f094eaf928be0a8a1b71cd625c57b351114f88777151dc108cd68991c4a",
+      "preserve": "b41728a79b692408bf0172a31702795e70af9f1b573e891ef4ccbec721f19170",
+      "avoid": "75f6d3ca2f17f06af9aa24a5a1f38076863b33f1e18c2f7687c1d654dafb6c65",
+      "faces": "91f3efc78a2d7f6b8c66d2f3a4f8f4df0efbfe1811b6f4b0433195407097cc88",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

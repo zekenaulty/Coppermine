@@ -1,0 +1,55 @@
+{
+  "asset": "coppermine:item/gold_fines_pile",
+  "name": "Pile of Gold Fines",
+  "family": "items.materials",
+  "materials": [
+    "gold"
+  ],
+  "identity": "A small pile of loose gold fines, gathered into a low angular mound with an irregular outline and scattered tiny protrusions. It reads as a single inventory item with no container, no handle, and no hidden parts.",
+  "art_direction": {
+    "composition": "Compact clustered grains and flakes stacked into a squat heap, with the brightest faces catching the top light and darker gold tucked into the lower overlaps. The silhouette stays broken and uneven so the pile feels granular rather than solid.",
+    "palette": "Rich yellow gold with amber shadows, bright highlights, and a few muted olive-brown contact tones where flakes overlap. Keep the colour warm and metallic without turning it into a polished ingot.",
+    "details": "Paint it as dense fines and dust clumping into small layered shards, with a few larger glittering pieces breaking the surface. Use sharp faceted highlights, dark local overlaps, and open magenta-free transparent background around the pile.",
+    "character": "A concentrated, valuable little spill of gold that feels freshly sifted and slightly rough, not finished or ornamental. It should look lightweight, granular, and hand-collected.",
+    "finish": "Use crisp metallic facets on the upper grains and softer subdued gold in shadowed pockets, with no engraved pattern or crafted geometry."
+  },
+  "preserve": [
+    "Single compact pile centered in the sprite area.",
+    "Irregular mound silhouette with small protruding clumps.",
+    "Loose granular appearance made of many tiny gold pieces.",
+    "Transparent background around the pile."
+  ],
+  "avoid": [
+    "Any container, sack, tray, or hand.",
+    "Coins, nuggets, bars, or a solid ingot shape.",
+    "Symmetry or a neatly stacked arrangement.",
+    "Non-gold materials or decorative markings."
+  ],
+  "faces": {
+    "coppermine:item/gold_fines_pile": {
+      "part": "The whole inventory icon of the piled fines",
+      "direction": "A compact heap of gold dust and tiny flakes, with bright upper facets, deeper amber lower overlaps, and a few scattered grains jutting beyond the mound. The sprite should show only the pile itself on transparency, with no frame, tool, or vessel."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "bf809796e4355e987c994d15412ff363e170d52697619cd62f81a7e4c4fe2cd8",
+    "suggested_materials": [],
+    "generated": {
+      "family": "e88d53dd0f2c744db39f1e1f78b4f431256ef1acdae1b6a531a5ed8beca21e29",
+      "materials": "ffa94ea444e5ac43a3b31aa2c17b81a8dc115dda4ca18f7748bfe7533b2079fd",
+      "identity": "bbb990eda64c8ad0bf38acc3aa0749ad4dd7474cd41c60366d92e82f117a11bf",
+      "art_direction": "0e301828cd0f4eb490bc066fddd863738bc2058f571e98bde2938846968c4c9d",
+      "preserve": "a822e659104969288c0b0784d4ed19d90bcf5cd4b0b306d9e4145175d145432b",
+      "avoid": "ed0b55588689615fa16a755b306d2a8cd2e4f7fc8c84595553e11a467cda43e3",
+      "faces": "d1f3e3c23b19c585a73d2e0ec1b90736026d1da67663e2d40eae370af41b4d12",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

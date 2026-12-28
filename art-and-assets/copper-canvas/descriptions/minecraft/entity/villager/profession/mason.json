@@ -1,0 +1,59 @@
+{
+  "asset": "minecraft:entity/villager/profession/mason",
+  "name": "Mason",
+  "family": "creatures.folk",
+  "materials": [
+    "skin",
+    "wool",
+    "stone"
+  ],
+  "identity": "Villager mason profession layer: a dark robe with folded forearms and clasped hands shown as a front-on skin overlay for the villager model.",
+  "art_direction": {
+    "composition": "Use a tall dark robe silhouette as the dominant mass, with the folded arms crossing the upper torso and the hands tucked low at the front. Keep the overlay compact and readable, with the robe carrying most of the visual weight and the arms and hands separated by clear shape breaks.",
+    "palette": "Deep charcoal and brown-black for the robe, with muted stone-grey and pale beige accents on the folded arms. Keep the palette low-key and earthy, with only slight warm variation in the lighter forearm areas.",
+    "details": "The robe should read as a heavy work garment with broad flat shadow shapes and a few crisp contour breaks, while the folded arms stay lighter and the hands are the darkest accent. Preserve the compact centered layout and the clear front-facing villager-profession anatomy, with all painted pieces belonging only to the overlay layer.",
+    "character": "Practical, stonemason-like and slightly austere, with a solid workshop feel rather than ornament. The silhouette should feel sturdy and grounded, as if the villager is standing at rest with hands folded in front.",
+    "surface_treatment": "Paint the robe with matte, near-monochrome planes and subtle fabric variation instead of visible patterning.",
+    "arms_and_hands": "Make the folded forearms read as pale wrapped sleeves or work-worn sleeves, and keep the hands compact, dark, and clasped low."
+  },
+  "preserve": [
+    "This is the mason profession layer for a villager skin.",
+    "The overlay must keep the folded arms, robe, and folded hands in their observed positions and proportions.",
+    "The rest of the body outside these painted parts stays empty in the overlay texture.",
+    "Front-on villager skin layout and clear profession readability must be preserved."
+  ],
+  "avoid": [
+    "Do not add tools, pouches, belts, badges, or masonry symbols that are not present.",
+    "Do not invent new openings, seams, or hardware.",
+    "Do not turn the layer into a full body skin; it is only the profession overlay."
+  ],
+  "faces": {
+    "minecraft:entity/villager/profession/mason": {
+      "part": "folded arms region",
+      "direction": "A pale grey-beige wrapped forearm mass with blocky sleeve shapes and a little darker edging, sitting across the upper front of the torso. By part: folded arms: A work-worn forearm layer in muted stone-grey and beige, reading like wrapped sleeves or pale sleeves crossing the chest; robe: A heavy dark robe in charcoal and brown-black, plain and practical with broad flat shading; folded hands: A small dark clasped-hand shape at the front, nearly black with slight grey-brown facet variation."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "b40d66307ac429bbd7915e5ff443054f3ea26a39b70c894a61429dcd2819728d",
+    "suggested_materials": [
+      "linen"
+    ],
+    "generated": {
+      "family": "8c6cfbe9005638c555a2ae2fb007d583396ec618959c09c5b9060d6dfcd3c63a",
+      "materials": "ffe4eed8f1c5d0728bc448aa6938ad3e5e632ef61d598924039c8812879693c0",
+      "identity": "230f0b9a1db48fe5e2bbf12bfb2e47079c6e2e376e8da139ee551b7caaf5675e",
+      "art_direction": "232339ecdd5ec859e1c0584125d9de76be21622c84a89ba79437b5ca6e53bb13",
+      "preserve": "a41950e2b45224eaf3b0fbf0531abfb16a113a9259e8fbce8bed1da1c3987320",
+      "avoid": "a0ec6418fe4274c913bb7639e57f415f8aea0046459435754e1afd3a29ce8b19",
+      "faces": "b545726831bc6e9a660d0f44baa0b93d3c596ea807c446df59f071b22c9b30b2",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

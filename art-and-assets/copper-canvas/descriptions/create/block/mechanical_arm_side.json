@@ -1,0 +1,54 @@
+{
+  "asset": "create:block/mechanical_arm_side",
+  "name": "Mechanical Arm Side",
+  "family": "machinery.create",
+  "materials": [
+    "brass",
+    "andesite_alloy"
+  ],
+  "identity": "Side panel texture for Create's mechanical arm, showing the arm's upper housing as a short horizontal band with a central vertical seam and darker blocky side modules. The lower half is transparent in the sprite, so only the top mechanical strip is painted and the rest remains empty alpha.",
+  "art_direction": {
+    "composition": "Paint a compact rectangular metal assembly with a warm brass cap across the top and darker side housings flanking a slightly lighter central section. Keep the silhouette simple and mechanical, with the visible body occupying only the upper portion of the square.",
+    "palette": "Warm brass gold, pale alloy grey, and deep brown shadowed metal accents, with subtle muted highlights on the upper rims.",
+    "details": "Use crisp chamfered edges, tiny rivet-like marks, and broad flat shadow shapes to suggest layered metal plates without adding extra fixtures. Keep the bottom three quarters fully transparent and unpainted.",
+    "character": "Sturdy, engineered, and slightly polished, like a compact actuator housing built for repeated motion.",
+    "contrast": "Push the top band slightly brighter than the side blocks so the form reads clearly at a glance.",
+    "finish": "Let the darker sections feel oil-worn and recessed, while the upper strip has smoother hand-polished wear."
+  },
+  "preserve": [
+    "Only the upper horizontal arm housing is visible; the lower area stays transparent.",
+    "The center is a lighter vertical section between two darker side sections.",
+    "No new openings, sockets, hinges, or attachments may be added."
+  ],
+  "avoid": [
+    "Adding any full-height body below the visible top strip.",
+    "Turning the texture into a pictorial icon or separate object."
+  ],
+  "faces": {
+    "create:block/mechanical_arm_side": {
+      "part": "upper housing strip",
+      "direction": "A short metal band with a warm brass top edge, a lighter central block, and darker side blocks forming the arm's visible side casing."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "5b32d7541e9e430bc05c87fe44a3267262448d277e6304ca805d97bc31447acb",
+    "suggested_materials": [],
+    "generated": {
+      "family": "61fc734af76956d332587ffa16d1e4a9541cfec0fa2f5eff9505e5b03370f584",
+      "materials": "052af85fb4675680dc666b0e17dd04b1249378003ca53c0aff39178e7b980742",
+      "identity": "daafa4f4632cc3dddbe89106f0ac45b4b6df0c146f9a6abfa1f6c2cc372d6bfd",
+      "art_direction": "a763696d93906a32f863b5f7ed456c724a3025488321bdc4b368253b2983b704",
+      "preserve": "47850f9aa140fac991b34b029e731ecc8544d0f055732f04427219fc1981979e",
+      "avoid": "686e37947ed5213f1d77b043a7b5a36cf7d7569a113f4cc01a0b8e33a7efba1a",
+      "faces": "21a1d38c5eef0dbb0dd28d69758c38200ce152156b7cfebea4ff545ab45e0524",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

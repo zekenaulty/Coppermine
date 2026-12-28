@@ -1,0 +1,56 @@
+{
+  "asset": "coppermine:item/omni/mode_shear_fixed",
+  "name": "Mode Shear Fixed",
+  "family": "machinery.coppermine",
+  "materials": [
+    "stone",
+    "iron",
+    "andesite_alloy"
+  ],
+  "identity": "A small fixed mode-shear control icon for a Coppermine machine, shown as a compact three-step blocky switch with one vertical stem and two offset square lobes. Its silhouette is sparse and asymmetric, with transparent empty space around the part and no extra fittings or labels.",
+  "art_direction": {
+    "composition": "Paint it as a tiny mechanical selector assembled from stacked square plates, with the upper block slightly raised over a central grey joint and a lower-right square forming the third step. Keep the form crisp, compact and clearly tool-like, with flat orthographic shading and no surrounding context.",
+    "palette": "Cool grey stone and iron with a pale alloy highlight, restrained dark seams, and a small warm-tinged neutral accent only where the original sprite suggests a distinct material change.",
+    "details": "Use angular facets, neat edge highlights and a little darker contact shading where the pieces meet, while leaving most of the sprite open and uncluttered. The main read should be a fixed mechanical mode indicator rather than a container or lever.",
+    "character": "Precise, utilitarian and slightly industrial, like a tiny selector plate from a workshop machine.",
+    "opacity": "Respect the transparency outside the object; only the small clustered parts should be painted."
+  },
+  "preserve": [
+    "Three connected square-like parts arranged as a compact stepped shape.",
+    "The upper piece sits above the central piece, with a lower-right piece extending to the side.",
+    "No added moving handle, opening, socket, text or ornament."
+  ],
+  "avoid": [
+    "Do not turn it into a full tool, button panel or large machine component.",
+    "Do not add perspective, background, glow or extra metal fittings."
+  ],
+  "faces": {
+    "coppermine:item/omni/mode_shear_fixed": {
+      "part": "the upper cap and central body of the fixed selector",
+      "direction": "front view of the small stepped metal block, with the top square slightly offset above the middle joint"
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The exact function is inferred from the name; the sprite itself is extremely minimal and abstract."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "c0db1284f02c7ffff3ef753d03a5b3527d514311c71625fdf99b5828099626c9",
+    "suggested_materials": [],
+    "generated": {
+      "family": "da35141abd735555f698d6fca75fff7fe2615fcd730cae3d5114a3c84e6b8473",
+      "materials": "c6eaceb5dbd006cc55b2d82ae42f07a336f78230aa59d7609e7e68acfcb0b254",
+      "identity": "03e98f78028e3158505b523afb2b2abe9da31a4ee8e03422fbf10c5c37d02c0d",
+      "art_direction": "a34c55247012184cd65a8fe054e815b43dec30e696b5839396509eeafc5d2f1b",
+      "preserve": "08e317dabcd61ff1cca555bc9e3e9b084e6f06924dac58d2d4d83122659ef1bb",
+      "avoid": "9d2fa421e1e8ef7ea911b89f7cf04cd50c51e9c24498762a35a52d3364256393",
+      "faces": "e64db3cd38d0d6e4d1fdf48bb0d2c66d43224d0d87f1ec335fee8a9d826627dc",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "ab97a3144e36eae3db72d4801652a97c4a0d984fdf90cf9b1c3c30e086533644"
+    }
+  }
+}

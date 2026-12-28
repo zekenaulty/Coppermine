@@ -1,0 +1,59 @@
+{
+  "asset": "minecraft:item/netherite_boots",
+  "name": "Netherite Boots",
+  "family": "items.wearables",
+  "materials": [
+    "iron",
+    "slate",
+    "forged_iron"
+  ],
+  "identity": "A pair of Netherite boots shown as a single inventory icon, split into left and right boots standing upright with the toe at the bottom and the leg opening at the top. The silhouette is chunky and angular, with a low ankle cuff, a curved instep, and a wider sole/heel mass that makes the pair read instantly as heavy boots.",
+  "art_direction": {
+    "composition": "Paint the boots as compact forged plate footwear with a dark, weighty body and slightly lighter worn planes on the outer front and upper edges. Keep the two boots separate and symmetrical in overall placement, with clear inner gaps and strong blocky contours.",
+    "palette": "Deep charcoal, blue-black iron, and muted gunmetal with small silvery worn accents on corners and exposed edges. Keep highlights restrained and cold, with only a faint softer midtone to separate the panels.",
+    "details": "Show each boot as stacked armor segments: a tall leg opening, a narrower ankle, and a broad boot body that flares into the sole and heel. Use crisp overlap shadows, small chamfered edges, and a few subtle polished scuffs to suggest hard use without adding straps, laces, or seams the sprite does not show.",
+    "character": "Heavy, utilitarian, and forged for endurance rather than ornament, like resilient clockwork armor for rough terrain. The pair should feel dense and engineered, with a blunt, steadfast profile.",
+    "surface_treatment": "Let the upper sections read as matte forged metal with slightly lighter worn faces on the corners and a darker recessed core.",
+    "readability": "Preserve the clear separation between the two boots and the distinct boot opening at the top of each one."
+  },
+  "preserve": [
+    "Two separate boots in one icon.",
+    "Upright orientation with openings at the top and soles at the bottom.",
+    "Chunky armored silhouette with broad feet and narrower ankles.",
+    "Dark netherite-like value range and readable inner gap between the boots."
+  ],
+  "avoid": [
+    "Adding laces, buckles, straps, or extra seams not present in the sprite.",
+    "Turning the boots into a single merged object or changing their stance.",
+    "Bright coloration, glowing parts, or decorative ornamentation."
+  ],
+  "faces": {
+    "minecraft:item/netherite_boots": {
+      "part": "left boot",
+      "direction": "A compact dark armored boot with a tall opening, narrow shaft, and a broader foot that thickens into a blocky heel and sole. The front plane is slightly lighter than the sides, with simple stacked facets and no added hardware."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "28649370b72323ceccf152ba4ad57a10615ce3822522d697fbc1a52439508c8f",
+    "suggested_materials": [
+      "netherite alloy"
+    ],
+    "generated": {
+      "family": "103f7b3004ce74de2560201db235fcfa4ff148c297e21cc9bf2ace145c284740",
+      "materials": "a6481eaf1555cbfe7781df82bf1d6eef04cb0e2b55092de8ce19156696471ab1",
+      "identity": "03a5c9b57f7445369575b17bca94d8a6ae0a9486fb51c25aa2e1eea30afdb023",
+      "art_direction": "6a0c4c3657bc4be5d40159d89b98adf9d0826383d09e2e62d6389bceb5f0b79e",
+      "preserve": "9ac959b54eb69bc2af88d6b04ca98a04d4723b7eb882af7b2803b43d3d56a536",
+      "avoid": "7d9726c63aefb184fb74bbdafa309c43a773ead0c1fe9a80baca19f02e4ae161",
+      "faces": "9e9109752480a748c62e214281f4046f8b29cd64932a7f92d592205d98ac5c55",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

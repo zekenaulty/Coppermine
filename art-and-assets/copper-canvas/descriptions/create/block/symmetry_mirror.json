@@ -1,0 +1,60 @@
+{
+  "asset": "create:block/symmetry_mirror",
+  "name": "Symmetry Mirror",
+  "family": "machinery.create",
+  "materials": [
+    "andesite_alloy",
+    "glass"
+  ],
+  "identity": "A compact square symmetry mirror with a pale central reflective panel and a thicker white border, read as a Create-style decorative machine block. The silhouette is a near-perfect square with softly stepped inner shapes and no openings or moving parts.",
+  "art_direction": {
+    "composition": "Keep the object front-on and symmetrical, with a bright frame surrounding a lighter central mirror field and a few inset geometric bands to suggest layered construction. Let the form feel engineered but simple, with crisp edge geometry and only subtle depth in the inner steps.",
+    "palette": "Cool off-white, light grey, and pale glassy highlights with slightly darker grey structure lines. Use quiet tonal shifts rather than strong contrast, keeping the mirror luminous but subdued.",
+    "details": "Paint the border as a solid fitted frame with clean chamfers and small stepped corners, while the centre reads as a smooth reflective plate with faint cloudy variation. Preserve the blocky mirror motif and the nested rectangular structure, but keep it abstract and hand-painted rather than literally reflective.",
+    "character": "Precise, calm, and slightly ceremonial, like a polished workshop emblem or calibration mirror. It should feel more like a crafted optical device than a plain stone block.",
+    "surface_treatment": "Use soft panel transitions and restrained highlights so the centre feels glassy without becoming transparent.",
+    "style": "Emphasise symmetry and engineered cleanliness, with only light wear on the edges."
+  },
+  "preserve": [
+    "Square block silhouette.",
+    "Central mirror-like field surrounded by a thicker frame.",
+    "Nested stepped rectangular structure and overall symmetry.",
+    "No openings, handles, ports, or attached hardware."
+  ],
+  "avoid": [
+    "Literal face-like features.",
+    "Heavy grime, damage, or ornate filigree.",
+    "Transparent cutouts or visible internal mechanisms."
+  ],
+  "faces": {
+    "create:block/symmetry_mirror": {
+      "part": "whole block face",
+      "direction": "A symmetrical square plate with a thick pale frame around a lighter inner mirror field, built from nested rectangular steps and soft grey shading."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "Whether the original intends the centre as a true mirror, a framed crystal insert, or a stylised reflective plate."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "586b06a1e9df39e8cfe2a595e55fb081324ff27e4c55edd0ab75f5657abbff6e",
+    "suggested_materials": [
+      "polished quartz"
+    ],
+    "generated": {
+      "family": "61fc734af76956d332587ffa16d1e4a9541cfec0fa2f5eff9505e5b03370f584",
+      "materials": "329aed2c84a87955667cc905397aac0c9ff75d6e1e6546b31f0f509e8517af82",
+      "identity": "f04019ddaa56bf7a9d9a4ea34444305884b7e43928a0623af3c885838ad48680",
+      "art_direction": "6432be6bc698c78122e6cb0dd8da73fcbba3b4b4a7d34782bd1b275563fc3e1c",
+      "preserve": "c6097f7dee21610b72de6c855ca145fb852e6e380930fa7ef4a71fda29d56cce",
+      "avoid": "5374e1ec85523cb754475f890ea3047e3a23de6e22f4c381dc6ea3d9c08e44a5",
+      "faces": "a65c1e5af96516884e29dd759c90ff68d7a3502b83a66124c09ca28309f9034e",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "42479ff9e8006041513d22a5e7d51047ae887c6ce0e5d28d0dc6e1efbe767981"
+    }
+  }
+}

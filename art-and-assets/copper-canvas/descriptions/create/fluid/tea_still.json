@@ -1,0 +1,56 @@
+{
+  "asset": "create:fluid/tea_still",
+  "name": "Tea Still",
+  "family": "architecture.glass",
+  "materials": [
+    "copper"
+  ],
+  "identity": "Still tea fluid surface, shown as a full square fill with no visible container, rim, bubbles or opening; it reads as a flat liquid tile that can animate in place.",
+  "art_direction": {
+    "composition": "A single uninterrupted liquid field fills the 16x16 sprite edge to edge, with only tiny tonal shifts to keep the surface alive. Keep it abstract and seamless so it can tile cleanly as a still fluid texture.",
+    "palette": "Warm tea-orange and copper-peach, with slightly darker amber patches and a few softer lighter flecks for depth.",
+    "details": "Paint it as a calm opaque surface with gentle hand-painted variation rather than texture lines or foam. The look should feel glossy-warm but subdued, like steeped tea catching even light across a still pool.",
+    "character": "Quiet, warm, and smooth, with a clockwork-world sense of refined brewed liquid rather than a wild natural puddle.",
+    "animation_feel": "Suggest a subtle living shimmer through restrained value shifts, not ripples or waves that would break the flat surface."
+  },
+  "preserve": [
+    "Fill the entire square with liquid color.",
+    "Keep the sprite free of any vessel, border, opening, label or separate object.",
+    "Maintain a still, seamless surface suitable for animation frames."
+  ],
+  "avoid": [
+    "Do not add bubbles, steam, foam, reflections of a room, or visible depth at the edges.",
+    "Do not introduce leaves, teaware, particles, or any container shape."
+  ],
+  "faces": {
+    "create:fluid/tea_still": {
+      "part": "entire fluid tile",
+      "direction": "A full-square still liquid surface in warm tea-orange, with subtle mottling and a few slightly lighter patches drifting across the field; nothing else is visible and there is no opening or edge detail."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The original sprite is extremely minimal, so the exact surface texture is inferred as a soft uniform liquid fill."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "5aeb34b14ac6c4148a8eac278a663c37e13a514d8b731e55787492abed0e7c6e",
+    "suggested_materials": [
+      "tea"
+    ],
+    "generated": {
+      "family": "cc20a6dcfbb432f6504c36539d8bfe6c7d03d23ca59cd7e1058c89ab0bcef9ae",
+      "materials": "82ebc6ebc158ec3750ae434f3e5405d72f48ab4f25f5648e33bd646acd54bc2e",
+      "identity": "645d756100d662947be1c41b55cff11d55b1211dc6b8e706baf535ea25c6dadc",
+      "art_direction": "94bc80f9898682763722100db33ca9a4713817f5b3f8f40fd9c5f35686c83d54",
+      "preserve": "d6dd5b5082f1cc006dbc39d6cfd43eb9da18c1b235303beb057802559d6e9dd1",
+      "avoid": "86c3b49f303f141efd794d24f800d4233439deaa68e5362cb7e02bbd1a7917b5",
+      "faces": "670e8505ab907094b54b13f7264df64199f63b461e7531f501bd4cc9e849255c",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "7dfa1514021e45cdbae1e4addc13e87da6afe141910c489f0ad8f7e4474355bc"
+    }
+  }
+}

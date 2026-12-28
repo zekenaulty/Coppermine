@@ -1,0 +1,62 @@
+{
+  "asset": "minecraft:block/red_sandstone",
+  "name": "Red Sandstone",
+  "family": "architecture.masonry",
+  "materials": [
+    "sand",
+    "stone"
+  ],
+  "identity": "A cut red sandstone building block with no openings or fittings, read as a solid cube with three matching face textures. The bottom face is its own variant, while the side and top variants are close in structure but differ in tone and grain placement.",
+  "art_direction": {
+    "composition": "Blocky, stratified stone mass with soft rectangular mottling and subtle layered sediment suggested by the pixel shapes. Keep the surfaces calm and quarry-like, with the faces distinguished by slight value shifts rather than strong pattern.",
+    "palette": "Warm desert ochre through burnt orange, with muted clay-brown shadow shapes and a few lighter sandy notes. The bottom reads a little flatter and dustier; the top can feel slightly cleaner and more sun-touched.",
+    "details": "Use broad, broken block-shadows and quiet patchwork variation, avoiding any repeated motif or carved ornament. The texture should feel compacted and mineral, with only gentle faceting and faint sediment depth.",
+    "character": "Dry, sun-baked, and sturdy, like a quarried block from an arid ruin. It should feel heavy and old without looking chipped into a shape beyond a plain cube.",
+    "surface_treatment": "Paint the three variants as closely related sandstone skins, each with only modest shifts in brightness and grain emphasis.",
+    "readability": "Keep the cube immediately legible as plain red sandstone at block scale, with no seams, borders, or decorative lines."
+  },
+  "preserve": [
+    "Solid full cube with no holes, straps, trims, or carved openings.",
+    "Separate top, bottom, and general side textures.",
+    "Overall red sandstone identity and warm orange-red stone tone."
+  ],
+  "avoid": [
+    "Do not add brick courses, engraved panels, or visible masonry joints.",
+    "Do not introduce moss, cracks, veins, ores, or any built fittings."
+  ],
+  "faces": {
+    "minecraft:block/red_sandstone": {
+      "part": "general cube sides",
+      "direction": "A warm orange-red sandstone field with soft rectangular mottling, darker blocky patches, and quiet mineral variation across the face."
+    },
+    "minecraft:block/red_sandstone_bottom": {
+      "part": "bottom face",
+      "direction": "A slightly flatter, dustier sandstone field with similar patchwork but a more even, subdued tone and less contrast."
+    },
+    "minecraft:block/red_sandstone_top": {
+      "part": "top face",
+      "direction": "A cleaner sandstone field with the same soft blocky mottling, reading a touch brighter and less worn than the bottom."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "8c9f2bf7d2ad917ebab5da2c03be0b60425a2c82fa667c95828d87f8ab909c48",
+    "suggested_materials": [],
+    "generated": {
+      "family": "87b90911a81fefaedf4db215bb65e87d301d5122c4a7e013a3279aef77b72022",
+      "materials": "6c272b15f24e826d5c73162a3fa7473fbf10679b328b53ae5b3bacd6dfc0477a",
+      "identity": "68ce6fad715f76efe2d836723eeec791e5b740c08223b54ab7c05faa7e348452",
+      "art_direction": "06c7a0042e189ced8b7933e45ca51a68ef77e721447aea67bc9f1b6fdb1c2c17",
+      "preserve": "c0a06d10d022b19b848b50a51326cb9494b37731c5e003e3335e7f01513981df",
+      "avoid": "0c78c9b8cc2e8c31bab053d292e87e0f1fdee3a6d947486a80d9a32fb81188b1",
+      "faces": "ff5ea3d65a1ff406393c58b5f559c8fc162824a806e1c74ff497b02ecf45632f",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

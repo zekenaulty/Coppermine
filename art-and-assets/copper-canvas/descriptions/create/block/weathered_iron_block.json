@@ -1,0 +1,61 @@
+{
+  "asset": "create:block/weathered_iron_block",
+  "name": "Block of Weathered Iron",
+  "family": "architecture.metal",
+  "materials": [
+    "iron",
+    "forged_iron"
+  ],
+  "identity": "A solid weathered iron block with a flat framed face and a matching vertical-grain top, read as a heavy metal storage or construction block. Its silhouette is a plain cube with no openings, and the two textures keep the block's layered iron framing and inner panels clearly legible.",
+  "art_direction": {
+    "composition": "Build the faces from broad iron planes with darker edge bands, keeping the block squared off and weighty. Use simple inset paneling and frame-like borders rather than any added hardware or cutouts.",
+    "palette": "Cool grey-brown iron with muted olive weathering in seams, darker brown shadow masses, and small pale worn highlights on exposed edges. The overall look should be subdued and industrial, with only a few lifted specular notes.",
+    "details": "Give the surface a hammered, slightly laminated metal read, with broad overlapping plates and soft oxidation staining gathered near the edges. Keep the face orderly and geometric, with the center panel quieter than the border and the corners slightly worn.",
+    "character": "Sturdy, aged, and utilitarian, like a well-used iron block from a frontier machine shop. It should feel dense and dependable rather than decorative.",
+    "lighting": "Use even flat light with restrained contact shadows only where the plates overlap.",
+    "weathering": "Suggest weathered use through subdued discoloration and edge wear, not rust flakes or dramatic damage."
+  },
+  "preserve": [
+    "Solid cube block identity.",
+    "Front face with an outer border frame around a central inset panel.",
+    "Top texture with vertical bands and a centered inset area.",
+    "No openings, ports, hinges, or moving parts.",
+    "Overall weathered iron read and heavy industrial silhouette."
+  ],
+  "avoid": [
+    "Do not add grilles, bolts that read as separate mechanisms, or hollow cavities.",
+    "Do not make it look like wood, stone, or leather.",
+    "Do not introduce high-contrast rust patches or bright copper coloration."
+  ],
+  "faces": {
+    "create:block/weathered_iron_block": {
+      "part": "main side face",
+      "direction": "A square iron face with a darker border frame, a slightly recessed central panel, and muted weathered staining in the corners and seams."
+    },
+    "create:block/weathered_iron_block_top": {
+      "part": "top cap",
+      "direction": "A top surface of vertical iron bands around a central field, with worn edges and faint laminated shading that keeps the block feeling solid and planar."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "a9d6650c80fdbfd7846c5a465b3d4d22678ae6ae7c68683cf6183d920b279d08",
+    "suggested_materials": [],
+    "generated": {
+      "family": "23e1e3d8a77796d09f8c1cee376379cdc5aad19d13283131117c67701db738ed",
+      "materials": "50fe5f5fe3e0001953e4d8f91af8adcb2f7128880b3b23bf4d34158879c6da00",
+      "identity": "0e6ffb3e74a675f17c546a65b0f119c13aff614c67f7a5f09988e032048da4b2",
+      "art_direction": "b7329180f0bc4538a2b55c1f460fdec58e0ccff4c666c7ee34252c14baff4b66",
+      "preserve": "c80bccebe438bdcb6c1b77237fb0cde1d6bf60be4edc4c024b9a50452ff16e89",
+      "avoid": "9f5038b8c0c8f1b50b9a872c5feca21e3b385f3285268d412b9bba9b1b9429bc",
+      "faces": "419f5c254c749f92086f26dd624e281401f7c567495055fa3713d5de10b37bdd",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

@@ -1,0 +1,58 @@
+{
+  "asset": "create:block/raw_zinc_block",
+  "name": "Block of Raw Zinc",
+  "family": "terrain.ore",
+  "materials": [
+    "stone"
+  ],
+  "identity": "A raw zinc ore-like mineral block: a compact chunk of rough zinc-bearing stone with no openings or fittings, meant to read as an unrefined resource block. Its surface is an all-over broken mineral mass with scattered pale metallic flecks rather than any constructed form.",
+  "art_direction": {
+    "composition": "Use a dense field of angular stone planes broken by irregular zinc inclusions, keeping the block visually heavy and mineral rather than manufactured. Let the brighter zinc patches sit as embedded clusters across the whole square, with no strong border or central emblem.",
+    "palette": "Cool grey-green stone with muted sage and pale silver zinc flecks, plus a few chalky off-whites for the brightest chips. Keep contrast modest and natural, with the mineral highlights reading as dull metal rather than glow.",
+    "details": "Paint the block as a rough, quarried mineral face with soft faceted breaks, tiny pits, and uneven seams where the zinc shows through. The lighter inclusions should feel scattered and embedded at varying sizes, with heavier dark contours only where planes overlap.",
+    "character": "Solid, raw, and utilitarian, like an unfinished industrial mineral pulled straight from the rock. It should feel dense and quietly valuable, not shiny or decorative.",
+    "surface_rhythm": "Vary the speckling so the block avoids a tiled look; cluster a few brighter flecks together, then leave quieter stone stretches between them.",
+    "lighting": "Use even flat illumination with small contact shadows in recesses only, preserving the readable block silhouette."
+  },
+  "preserve": [
+    "It is a single full block with a square silhouette and no openings, seams, handles, or hardware.",
+    "The surface reads as raw zinc-bearing mineral rather than processed metal.",
+    "Scattered pale zinc flecks are distributed across the whole sprite, with no large empty center or framed motif."
+  ],
+  "avoid": [
+    "Avoid a polished ingot look or any sign of crafted metal panels.",
+    "Avoid bright neon highlights, lava-like glow, or visible cracks that imply a different block type.",
+    "Avoid regular repeating dots or stripes that would make the texture feel patterned rather than natural."
+  ],
+  "faces": {
+    "create:block/raw_zinc_block": {
+      "part": "full block face",
+      "direction": "A rough mineral surface of grey-green stone packed with scattered pale zinc inclusions, shown as irregular angular patches and small flecks across the square."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The source sprite is very subdued in contrast, so the exact balance between stone and zinc flecks may vary slightly in-game."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "5e395a76dee08559321ce6b9123f903874cbfbcaebcb5134285fe8b7f126082f",
+    "suggested_materials": [
+      "zinc"
+    ],
+    "generated": {
+      "family": "32c8e5002cb26ed0da685d0d6b2e95450065e6a2d4f85dc8a0a08c93f5a77801",
+      "materials": "1bde171c31aaeefaa4e2e9c0a64cd97e1841de254ef6ca4eaf41c326868b1e50",
+      "identity": "5e5fa5c3cce9ff9d632bd6d254754b2c16e2afbbc844198cb4117eff16bd1f2e",
+      "art_direction": "8eecacda0089b1d23492d29155770a466e3fc3bfbd7c2778c2b9325cae1832a9",
+      "preserve": "1d4a739cbb98e9a677f3efc18f3cfc279a1dd7a44fc90be5021b5753df1d3bdc",
+      "avoid": "c915227d8d99f81e9375c2cd44045d3b0b3ad9eee8c5072341835573c74643ce",
+      "faces": "97a97b26ebf16bc95678b61e866fafad4dbf0007670ca1247762f9f47063a180",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "994e195937b49e85a99bba8bb3e856ad1ce3496189735e88d62ab1ffad302ed8"
+    }
+  }
+}

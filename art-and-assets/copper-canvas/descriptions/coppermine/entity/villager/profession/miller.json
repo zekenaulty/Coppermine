@@ -1,0 +1,60 @@
+{
+  "asset": "coppermine:entity/villager/profession/miller",
+  "name": "Miller",
+  "family": "creatures.folk",
+  "materials": [
+    "wool",
+    "paper"
+  ],
+  "identity": "A villager profession skin for the miller, showing only a pale cloth hat layer and a pale robe layer over the base villager body.",
+  "art_direction": {
+    "composition": "Flat unfolded skin layer with two painted clothing parts on transparent ground: a small hat piece and a larger robe piece. The forms are simple and blocky, with soft shading and only a few restrained fold shadows.",
+    "palette": "Very light cream and parchment beige, with muted warm grey-beige shading and a tiny bright highlight; overall soft, dusty, and understated.",
+    "details": "The hat reads as a simple miller cap with a light crown and a slightly darker banding/edge treatment. The robe is a plain long garment panel, mostly empty pale cloth with gentle tonal variation and no emblem or trim.",
+    "character": "Quiet, practical, and humble, like workwear kept clean in a flour-dusted mill.",
+    "lighting": "Keep the fabric evenly lit with just small contact shadows at seams and edges; no dramatic folds or strong contrast.",
+    "finish": "Use soft felted cloth and parchment-like paint handling, with crisp but minimal outlines and broad calm planes."
+  },
+  "preserve": [
+    "Keep the layer-over villager profession skin structure.",
+    "Keep the hat as the smaller separate clothing part near the head area.",
+    "Keep the robe as the larger clothing part covering the torso and lower body regions.",
+    "Keep the texture transparent everywhere the clothing pieces do not paint."
+  ],
+  "avoid": [
+    "Do not add tools, sacks, flour, grain, belts, buttons, or any emblem.",
+    "Do not invent extra garments, body parts, or facial features.",
+    "Do not turn the pale cloth into wood, metal, or stone."
+  ],
+  "faces": {
+    "coppermine:entity/villager/profession/miller": {
+      "part": "hat piece",
+      "direction": "A small pale head covering with a cream top and slightly darker beige edging, painted as a simple cloth cap with only a few tiny shaded facets. By part: hat: The hat is a simple miller cap in pale cloth, with a cream body and faintly darker trim, kept modest and clean; robe: The robe is a plain loose garment in very light cream cloth, softly shaded with warm beige folds and no decoration."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The sprite is extremely sparse, so the exact hat and robe seam shapes are subtle and may need gentle interpretation."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "f64c3df819770aa7ea04742a04f2087f7152d2a59a0e5382ccfd12db05172a41",
+    "suggested_materials": [
+      "linen"
+    ],
+    "generated": {
+      "family": "8c6cfbe9005638c555a2ae2fb007d583396ec618959c09c5b9060d6dfcd3c63a",
+      "materials": "fd8e8eb82edb8a1c3b1ae287cda9e703553d26e6d79159f21458301ea4967491",
+      "identity": "f378eaee01bc7cc15958cffbbc3bb43ac20da2d6f74a31bf03fa89100d8afbbf",
+      "art_direction": "821e7fef85e390af2f861f2ae027f5b6a05bf240d6fd9525163fe7eb4b0b0b3b",
+      "preserve": "febe03de68d2577e330c014552af5335b263ceaa80e7d1aadb2070bb829a4264",
+      "avoid": "e0fd43c03eea58ed15b18a85f9597d5faf249de54f03a6c9e74b2bcab745ea2c",
+      "faces": "708a6684b8f9889d1b1b51c41c70c900d359c357ac824906aa6a93cf71ee9651",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "a34dec676073a62547a37c89a43f43fc3e630849e2354ce778dab04e69cdf541"
+    }
+  }
+}

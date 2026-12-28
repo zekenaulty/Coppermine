@@ -1,0 +1,56 @@
+{
+  "asset": "create:block/copper_casing",
+  "name": "Copper Casing",
+  "family": "machinery.create",
+  "materials": [
+    "copper",
+    "andesite_alloy"
+  ],
+  "identity": "A square copper machine casing panel with a salmon-copper border framing a darker central inset of vertical grey mechanical ribs, reading as a solid industrial block face. The only clear structure is the outer copper frame and the recessed inner field; no openings, handles, or fittings appear.",
+  "art_direction": {
+    "composition": "Flat orthographic panel with a strong copper perimeter, a centered darker inset, and simple symmetrical ribbing to keep the block readable at a glance. Use chunky beveled edges and a restrained inner pattern so the face feels engineered rather than decorative.",
+    "palette": "Warm salmon copper around a deep charcoal-grey core, with muted peach highlights on the frame and pale grey-green accents in the mechanical ribs. Keep contrast moderate and the surface evenly lit, with just a few bright edge catches and darker seam shadows.",
+    "details": "Paint the frame as a continuous copper shell with slightly brighter corner pads, then place the inner mechanical field as broad vertical bands and narrow inset strips. Let the ribs feel machined and worn, with subtle chamfers and tiny tonal shifts rather than busy ornament.",
+    "character": "Sturdy and precise, like a compact machine housing from a well-maintained workshop. It should feel clean, heavy, and hand-built, with controlled wear on contact edges.",
+    "surface_treatment": "Keep the copper surface smooth and slightly polished at the corners, with darker protected recesses and small worn highlights along the edges.",
+    "readability": "Preserve the simple framed silhouette and the centered inset so the block remains legible when tiled beside other casing pieces."
+  },
+  "preserve": [
+    "Square casing silhouette with a full copper border around the edge.",
+    "Dark central inset with vertical rib-like structure.",
+    "No openings, slots, or extruding parts."
+  ],
+  "avoid": [
+    "Extra bolts, pipes, vents, or seams not present in the sprite.",
+    "Perspective shading, background, or any decorative emblem."
+  ],
+  "faces": {
+    "create:block/copper_casing": {
+      "part": "the whole face as drawn on the south side, with the same image used for the top and bottom surfaces",
+      "direction": "A continuous copper outer frame wraps the square, while the center is a darker recessed mechanical panel with two broad vertical rib shapes and smaller inset bars. Paint the border as copper plating and the center as a heavy machine insert with crisp seam lines and faint wear on the raised edges."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "dafa4656cef381c3939ef54b9559eea7e295d6a8d957fa4eb3026dc8f7cb1b99",
+    "suggested_materials": [
+      "bronze"
+    ],
+    "generated": {
+      "family": "61fc734af76956d332587ffa16d1e4a9541cfec0fa2f5eff9505e5b03370f584",
+      "materials": "08666c782f01409405e954cd8e4259593fa5ffce83f1e63f6c4fdcd4e517f04e",
+      "identity": "6502655b0ace101b1c8eded91b49c3c56913c155017d90cab2840cee557d90e6",
+      "art_direction": "bd63f441ec1b878ecc77a5e66cac16df6b90cb61052e4c2fdddd61855dd45994",
+      "preserve": "4f13b2372b69d78a6bd4d9864c6459a3f9d9f6f1e69cb4cd65b6841e128b3f26",
+      "avoid": "56ccad5ad451764dc71d9b9394078c3554a3c531f5750b1352b5d2e5698a99de",
+      "faces": "bb9cd4c8bbeba2ec6a81301ed5517559ef5cf06ebae0437b1dc21e764a9d9479",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

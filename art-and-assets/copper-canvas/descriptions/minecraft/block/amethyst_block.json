@@ -1,0 +1,53 @@
+{
+  "asset": "minecraft:block/amethyst_block",
+  "name": "Block of Amethyst",
+  "family": "terrain.ore",
+  "materials": [
+    "crystal"
+  ],
+  "identity": "A solid amethyst block: a single closed mineral cube with no openings, fittings, or separate parts. Its surface reads as a clustered crystal mass rather than individual pointed geodes, and the full sprite is filled edge to edge.",
+  "art_direction": {
+    "composition": "Paint it as an even repeating crystal-stone field of angular amethyst facets, with irregular blocky patches suggesting interlocked crystal faces. Keep the silhouette plain and fully filled, using larger facet shapes and a few bright nuclei to imply depth without turning it into a geode.",
+    "palette": "Predominantly violet and lavender, with deeper plum in the recesses and a few pale lilac highlights. The overall impression should be cool, luminous, and gemlike rather than metallic or smoky.",
+    "details": "Use chunky, faceted patches with dark seams between them and a handful of brighter crystal spots to break up the surface. Keep the texture abstract and mineral, with no veins, cracks, or distinct crystal points.",
+    "character": "Opulent but restrained, like a polished decorative mineral block in a clockwork vault. It should feel precious, cool, and quietly radiant.",
+    "surface_rhythm": "Vary the crystal patches so the block does not tile too obviously; alternate broader midtone facets with smaller bright glints.",
+    "lighting": "Use soft internal luminosity in the highlights, but keep shadows small and local with no glow beyond the block's edges."
+  },
+  "preserve": [
+    "Single full block texture with no openings or attached parts.",
+    "Overall amethyst identity: a purple crystal block with faceted mineral breakup across the whole sprite.",
+    "Flat, centered, edge-to-edge fill suitable for a cube face."
+  ],
+  "avoid": [
+    "Geode cavities, transparent windows, or clustered stalactite crystals.",
+    "Metallic sheen, wood grain, masonry joints, or any non-mineral ornament."
+  ],
+  "faces": {
+    "minecraft:block/amethyst_block": {
+      "part": "block surface",
+      "direction": "A dense field of interlocking amethyst facets in varied violet tones, with scattered brighter lilac crystal patches and darker plum seams between them. The surface should read as a continuous mineral face with no openings, framed only by the edge of the cube."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "2ca4c331b8701d15416a66ffa94934216824019784f60d2b235fe0d1d67c5635",
+    "suggested_materials": [],
+    "generated": {
+      "family": "32c8e5002cb26ed0da685d0d6b2e95450065e6a2d4f85dc8a0a08c93f5a77801",
+      "materials": "96a6d31d28f715d7ac8a4eb0cc07f36bda0b7d4408f6d1bf33c989a85c62cbc8",
+      "identity": "12fe2f2c7ceaa7a187cd8ed32fa2896aacfc6f96d9c73d58a3474d9295953695",
+      "art_direction": "54e2f7134dbfa271e5564ecbece3bf1596fe20387b52fa94f3568f53b3239ec6",
+      "preserve": "74dac94560999336a488b022191d6796d72a80aed9b3de558ffea41c8aaddae4",
+      "avoid": "3c98685d81a455d4e20e345bb13bf39f69b7191ea2ac300eca93c41bdcf4cdf7",
+      "faces": "072b128739846f65d378710a70ecff62e193efea0316645c3f46f6699b142203",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

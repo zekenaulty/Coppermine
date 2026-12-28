@@ -1,0 +1,57 @@
+{
+  "asset": "minecraft:item/blaze_rod",
+  "name": "Blaze Rod",
+  "family": "items.materials",
+  "materials": [
+    "gold",
+    "copper"
+  ],
+  "identity": "A slender diagonal blaze rod, shown as a broken golden ember staff made of linked segments. It runs from lower left to upper right and is tapered by the staggered placement of its bright sections.",
+  "art_direction": {
+    "composition": "Paint it as a compact chain of small, blocky segments with the same diagonal climb and spacing, keeping the simple rod silhouette and the tiny stepped end caps. Give each segment a faceted metallic body with warm glow at the highlights, while the gaps stay clean and readable.",
+    "palette": "Hot gold and amber with a few copper-orange notes, contrasted against transparent empty space.",
+    "details": "Use chunky angular facets and crisp broken contour strokes so the rod feels forged and magical rather than organic. Keep the segments distinct, with stronger brightness near the upper end and a slightly darker, heavier base.",
+    "character": "A volatile relic of furnace-fire, restrained and elegant rather than smoky, like a precision-made ember wand.",
+    "lighting": "Suggest internal heat with bright yellow-gold planes and deeper orange midtones, but do not add flame tongues or a halo."
+  },
+  "preserve": [
+    "Single diagonal rod silhouette from lower left to upper right.",
+    "Discrete stepped segments along the shaft.",
+    "Tapered, slightly broader upper end and narrower lower end.",
+    "Transparent empty background around the rod."
+  ],
+  "avoid": [
+    "Any extra handle, gem, wrap, or branch-like form.",
+    "Any flame plume, smoke, sparks, or surrounding glow beyond the rod shape.",
+    "Round organic shaping that would make it look wooden or bone-like."
+  ],
+  "faces": {
+    "minecraft:item/blaze_rod": {
+      "part": "whole rod sprite",
+      "direction": "A diagonal chain of small gold and amber segments stepping upward from lower left to upper right, with the top end slightly broader and brighter and the lower end narrower."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "1114698ed3a00d1ee999064a3f93b43270d86604d3e71e80a0f48e9399f014e7",
+    "suggested_materials": [
+      "ember-glass"
+    ],
+    "generated": {
+      "family": "e88d53dd0f2c744db39f1e1f78b4f431256ef1acdae1b6a531a5ed8beca21e29",
+      "materials": "aeaf15053822b5f17e85fe2bd397094a22220bfe115c027660c7161d7cd622c3",
+      "identity": "937c2e7dad739fd07c97230652075b0fab1b32012497032c3286afb627e2b851",
+      "art_direction": "48a597ff5740821bf3ba41a84e62b41c07acb930dcb8f70a940be25becccc8f0",
+      "preserve": "e9898153e5c8f0fa49c6c3f65947b51065e0acbec0b0901d4e1fdde252892ecf",
+      "avoid": "444c37d242519af109f64452ee76ca5ae62baa4c01cecd9f75674a1a84537065",
+      "faces": "0ba0b1b1246073d75e6a1bac6969c528dab942b6af411c6ddcf2f8cec04015a6",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

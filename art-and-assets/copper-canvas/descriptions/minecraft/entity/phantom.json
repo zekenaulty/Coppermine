@@ -1,0 +1,56 @@
+{
+  "asset": "minecraft:entity/phantom",
+  "name": "Phantom",
+  "family": "creatures.monsters",
+  "materials": [
+    "skin",
+    "bone"
+  ],
+  "identity": "Phantom, a flying hostile creature with a narrow head, compact body, long paired wing bases, a slim tail base and pale tail tip. Its sprite layout is a full unfolded skin with all parts painted, and the wing tips are only partly filled, leaving the original empty corners intact.",
+  "art_direction": {
+    "composition": "Angular nocturnal bat-dragon silhouette with a dark indigo core, cooler blue-violet wing structures and a pale bone-like tail tip. Use bold shadow blocks and crisp contour breaks to keep the body readable against the spread wings.",
+    "palette": "Deep blue-black, blue-violet and muted steel-blue dominate, with a small pale beige-grey tail end and slightly warmer mauve notes in the body. Keep the contrast cool and nocturnal, with subdued midtones and sharp dark overlaps.",
+    "details": "The head reads as a compact dark hood with cool blue facets, the body as a thicker central mass with layered violet-blue planes, and the wing bases as long structural bars extending outward. The wing tips should feel broad but airy where the original leaves transparent space, and the tail ends in a noticeably lighter, almost bony point.",
+    "character": "Lean, eerie and predatory, like a silent night glider rather than a bulky monster. Keep it sleek and tense, with a ghostly but physical presence.",
+    "forms": "Emphasize the long horizontal wing spread and the thin tail line so the creature stays instantly recognizable at distance.",
+    "surface": "Paint the darker sections with heavy ink overlap and the lighter tail tip with chalkier, paler planes for a cold spectral accent."
+  },
+  "preserve": [
+    "Full phantom skin layout with all six body parts represented.",
+    "Head, body, wing bases, tail base and pale tail tip in the original positions.",
+    "Wing tips remain partially painted with empty cut-out areas exactly as the original sprite uses them.",
+    "Overall long-winged flying silhouette and slim trailing tail."
+  ],
+  "avoid": [
+    "Adding extra eyes, markings, armor, flames or decorative patterns.",
+    "Turning the wings into solid filled panels where the original has transparent empty space.",
+    "Making the creature look fluffy, feathery or insect-like."
+  ],
+  "faces": {
+    "minecraft:entity/phantom": {
+      "part": "head",
+      "direction": "A compact dark head hood with layered blue-black and indigo planes, slightly brighter along the lower edge and around the facial block-out; no openings or accessories. By part: head: The head is a compact monster skull-like hood or face block, dark blue-black with cool violet highlights and a tight, predatory shape; body: The body is the main torso mass, broader than the head and painted in layered blue-violet planes with deeper shaded hollows; left wing base + right wing base: These are the inner wing roots, strong connecting sections that anchor the wings to the body and are painted as dark structural membranes and bars; tail base: The tail base is a thin trailing segment, dark and narrow, bridging the body to the lighter tail end; left wing tip + right wing tip: These are the outer wing tips, broad but partially transparent in the sprite layout, with only the visible membrane areas painted in cool blue tones; tail tip: The tail tip is the small terminal piece, pale and bone-like, reading as a distinct lighter end cap."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "605db8ff953d7701e357d8f50de5c7a91762c40fd2dfa9c9a47a851b47cd0b89",
+    "suggested_materials": [],
+    "generated": {
+      "family": "e5f8ce66c0d19993ab67e25ae679d3c9b92c2316490b7370b577fd016e8489f1",
+      "materials": "66ca4de76675fd47e5d6d1b26162018f214676ab488407243e20e9ff98bef130",
+      "identity": "0e031b9ec73063b5b72a18ad7e02ffae0eb33682b473230fc8dfc02bf39188dc",
+      "art_direction": "f23faa9cfb369414a584d475b4e55bfd8bb27ce0f590abe0d1cda86fe022fdc2",
+      "preserve": "6d9f3c891605fdcd21bcc967f9028edf67965bada20a4b93ccd0aedef11dbde7",
+      "avoid": "303722e0f2ee15a2d9e430ba69fa5dc48c66dd46e0954a908945c934103638d5",
+      "faces": "39864de43fcbbb178876c06f2aabb454619e2d23941980c97fe154b96e5de377",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

@@ -1,0 +1,59 @@
+{
+  "asset": "coppermine:item/omni/mode_till_fixed",
+  "name": "Mode Till Fixed",
+  "family": "items.goods",
+  "materials": [
+    "iron",
+    "andesite_alloy",
+    "gold"
+  ],
+  "identity": "A small metal till-mode indicator icon: a compact grey mechanism fragment with a pale top face and a short dark stem hanging beneath its right side. It reads as a fixed state marker rather than a full tool, with empty space around most of the sprite.",
+  "art_direction": {
+    "composition": "Paint a tiny, isolated mechanical glyph in the upper half of the sprite, with a pale cap, darker grey body, and a short vertical drop on the lower-right edge. Keep the silhouette simple and blocky, with crisp separations between the top plate, the central body, and the small hanging piece.",
+    "palette": "Cool grey metal with a pale cream highlight and a small muted gold accent, all against transparent space.",
+    "details": "Use hammered iron planes and a slightly lighter alloy-like cap, with one bright edge catching the top and a deeper shadow under the body. The lower-right stem should be narrow, dark, and squared off, as if it is a fixed latch or indicator peg.",
+    "character": "Functional, spare, and slightly industrial, like a tiny clockwork status emblem.",
+    "readability": "Keep the object clustered near the top-center/right of the canvas and preserve the large negative space around it.",
+    "surface": "Give the metal a hand-finished, lightly worn look rather than a glossy or polished one."
+  },
+  "preserve": [
+    "Small compact icon occupying only the upper portion of the texture.",
+    "Main body as a grey metal block with a lighter top face.",
+    "Short dark vertical projection on the lower-right side.",
+    "Transparent background with no extra parts or markings."
+  ],
+  "avoid": [
+    "Adding screws, text, symbols, glow, or ornamental flourishes.",
+    "Making it resemble a full tool, weapon, or machine housing.",
+    "Filling the empty magenta key area with any drawn material."
+  ],
+  "faces": {
+    "coppermine:item/omni/mode_till_fixed": {
+      "part": "the main body and cap of the indicator",
+      "direction": "front view of the small metal head, with the pale top plate above the darker block beneath it"
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The exact in-world function of the icon is unclear from the sprite alone."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "d6b89b0bb045cfc778b57f811c40a19a3f626b4970d58cfc497c55493e67ab71",
+    "suggested_materials": [],
+    "generated": {
+      "family": "8142ae713c28a08935652aaa62d5eb50946115cd67cc060f8a40bb7a3c0d728c",
+      "materials": "3c6fc6417a320743a105155a9883188faff9f36c56fb0c4ac7f05b67ba9e983d",
+      "identity": "0b727a43eda99015c91360b159fa66f5c6bbc756bcb5a062693de34601413f37",
+      "art_direction": "533fbe3973f73efbd434f429fae4504e205b24edcc35faf4f2995ea11854486c",
+      "preserve": "a74d22bb53d826063623a6ecc3b13280f87658a32e2d3f77180aa4e83a9db0ba",
+      "avoid": "a62d309b9e9e4b5d3cd5981f6c4ac4bf5f8b951b3c5c29c56f5aae69cdcfcc04",
+      "faces": "d7525cc1bec97461fdad44f6e3a23a7c3d96b714a926dc404aa29bff20fc8357",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "f1c1f111c611b19d173001e71db92c387c378f4177c328d1374487baac72aecb"
+    }
+  }
+}

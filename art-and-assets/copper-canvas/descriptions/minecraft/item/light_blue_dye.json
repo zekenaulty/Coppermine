@@ -1,0 +1,56 @@
+{
+  "asset": "minecraft:item/light_blue_dye",
+  "name": "Light Blue Dye",
+  "family": "items.materials",
+  "materials": [
+    "crystal"
+  ],
+  "identity": "A small clump of light blue dye powder, shown as a single inventory item with an irregular rounded pile and translucent edge pixels. It has no container, label, or separate parts beyond the pigment mass itself.",
+  "art_direction": {
+    "composition": "Paint it as a compact crystalline pigment nugget with soft broken facets and uneven edges, reading as loose dye rather than a crafted object. Keep the silhouette simple and compact, with a slightly broader base and a lumpy top.",
+    "palette": "Use pale sky blue, medium cornflower blue, and deeper blue-violet shadows, with a few lighter icy highlights near the upper ridges. Let the colour feel airy and saturated, while the outline stays clean and readable.",
+    "details": "Build the shape from small overlapping facets and soft shadow pockets, with a few brighter patches that suggest ground mineral sparkle. Leave the background fully transparent and avoid any text, bottle, or spill effects.",
+    "character": "Fresh, cool, and mineral-like, as if made from finely milled enchanted stone pigment. The finish should feel crisp but soft-edged, with a calm luminous quality.",
+    "readability": "Keep the item instantly legible as a dye pile at inventory scale, with a compact central mass and no extra accessories."
+  },
+  "preserve": [
+    "Single inventory item only.",
+    "Irregular rounded dye pile silhouette.",
+    "Light blue overall hue with darker blue shadowing.",
+    "Transparent background and no added vessel or marking."
+  ],
+  "avoid": [
+    "Do not turn it into a bottle, dust bag, crystal, or flower.",
+    "Do not add text, symbol, or border.",
+    "Do not introduce a hard geometric gem shape or liquid sheen."
+  ],
+  "faces": {
+    "minecraft:item/light_blue_dye": {
+      "part": "inventory icon",
+      "direction": "A single compact mound of dye powder with uneven scalloped edges, a lighter blue center, and darker blue side masses; no opening, hardware, or secondary object is shown."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "b6098e3b2c541408dc94f79e74512df45c80b24781a87b7d0e0b39ac7e8a024d",
+    "suggested_materials": [
+      "pigment"
+    ],
+    "generated": {
+      "family": "e88d53dd0f2c744db39f1e1f78b4f431256ef1acdae1b6a531a5ed8beca21e29",
+      "materials": "96a6d31d28f715d7ac8a4eb0cc07f36bda0b7d4408f6d1bf33c989a85c62cbc8",
+      "identity": "cfdc66fea8c862357ca3253f713cc76f993ef5a21763e1036b669b7ed5958a67",
+      "art_direction": "ca7dbbe26ef3bc806e8c4c0db51342fafcfb9ecaedc2c7f771889c9204d5777d",
+      "preserve": "18ad32ac7de690a91b196d2094e7d680dc36c63a47a7409c8d7bc9ece8acfb43",
+      "avoid": "bce7d299536e9cb76420019da95a0b263567658bd6850363d1970e66d5f01dfe",
+      "faces": "0c1aa0d17fa0e98ad797516dc7632594ae6cc33629a9f0a3df83d39c4afcc1e1",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

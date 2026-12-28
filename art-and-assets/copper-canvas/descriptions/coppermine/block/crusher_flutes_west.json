@@ -1,0 +1,57 @@
+{
+  "asset": "coppermine:block/crusher_flutes_west",
+  "name": "Crusher Flutes West",
+  "family": "machinery.coppermine",
+  "materials": [
+    "copper",
+    "andesite_alloy",
+    "forged_iron"
+  ],
+  "identity": "A fluted crusher drum segment for a coppermine machine, seen as a wide rounded metal roller with two pale vertical wear bands and darker side shoulders. Its silhouette reads as a mechanical cylinder section rather than a blocky solid, with the central flutes and west-facing roll parts kept in place.",
+  "art_direction": {
+    "composition": "Build the surface as a heavy copper-and-iron roller with broad vertical flute ridges and recessed grooves, letting the bright worn lanes run straight down the face. Keep the outer edges dark and reinforced, with the central area more polished and worked smooth by contact.",
+    "palette": "Salmon copper, pale grey-green alloy, graphite iron, and muted teal patina, with warm amber wear on the lower edge and soft cream highlights in the flute wear.",
+    "details": "Use crisp industrial contouring and alternating bands of worn sheen and matte shadow to make the fluted drum read instantly. The face should feel machined and durable, with the pale vertical strips suggesting polished contact surfaces rather than decoration.",
+    "character": "Sturdy, frontier-industrial, and slightly weathered, like a crusher part used hard in a noisy workshop.",
+    "surface_treatment": "Keep the flutes cleanly separated with dark channels and brighter ridges, using only a few bold shadow masses.",
+    "wear": "Emphasize rubbed metal on the two pale lanes and small edge scuffs along the top and bottom rims."
+  },
+  "preserve": [
+    "The object is a crusher flutes component for the west-facing side.",
+    "The sprite reads as a vertical fluted rolling drum section with two pale central wear bands and darker side margins.",
+    "Keep the overall rectangular sprite layout and the sense of a rounded mechanical roller surface."
+  ],
+  "avoid": [
+    "Do not add openings, sockets, handles, vents, or extra fittings.",
+    "Do not turn it into a flat panel, grille, or separate pipe piece."
+  ],
+  "faces": {
+    "coppermine:block/crusher_flutes_west": {
+      "part": "The full face of the fluted roller segment, including the central raised flute zones and the darker outer shoulders.",
+      "direction": "West-facing drum surface shown straight on; paint the two pale vertical wear bands as the most polished contact lanes, with darker copper-and-iron structure surrounding them."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The exact 3D extent of the drum beyond this texture is not visible, so the brief keeps the form generic as a fluted roller segment."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "390cfc21de8c48db29b0c85222d218099cdaedbad831e50ec23fce5546aad290",
+    "suggested_materials": [],
+    "generated": {
+      "family": "da35141abd735555f698d6fca75fff7fe2615fcd730cae3d5114a3c84e6b8473",
+      "materials": "7415a247e08eb9671e2ee6b36bbda78616d41fb7e01e8e92cec75148236eff82",
+      "identity": "674dd92468793520ed7c8bb6ba65159c1772fa3fd34471dd4fda675f1aab3054",
+      "art_direction": "0c2d0b948f3b8fd9bc1f5c7e9ca73c8c5d498b696b830f8e062ab319151130e3",
+      "preserve": "0c6d5945dec22c692864a0061cc23485c348205163ce755a29a569703eea4a66",
+      "avoid": "bb002d698f21687336d191be94077660ba961d4465b67880b99d122168baa57d",
+      "faces": "535b0a8bcb985fba1805069d5aacf9ed7973da803466d199ad497babb7642df8",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "c825315a39d4703100b286eb5e08aae095730f5726ea15058fe5f9832c05fe9d"
+    }
+  }
+}

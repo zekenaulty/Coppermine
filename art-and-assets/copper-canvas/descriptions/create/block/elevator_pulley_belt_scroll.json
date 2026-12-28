@@ -1,0 +1,58 @@
+{
+  "asset": "create:block/elevator_pulley_belt_scroll",
+  "name": "Elevator Pulley Belt Scroll",
+  "family": "machinery.create",
+  "materials": [
+    "forged_iron",
+    "stained_timber"
+  ],
+  "identity": "A narrow hanging pulley belt strip for the elevator mechanism, read as a tall vertical band with two repeated metal clasp blocks on a dark flexible strap. It is a simple single-part scroll-like belt element, not a full machine body.",
+  "art_direction": {
+    "composition": "Keep the sprite as a slender straight vertical strip filling the 16x32 canvas, with the dark belt running continuously top to bottom and the metal clasp details placed in two stacked positions. Preserve the symmetrical read and the plain central strap with little else breaking the silhouette.",
+    "palette": "Deep brown-black strap with muted grey metal fittings, using subtle pale wear on the metal and a restrained warm-brown undertone in the belt. The contrast should stay modest and mechanical rather than flashy.",
+    "details": "Paint the belt as a worn flexible strip with fine vertical texture and darker edge seams, while the square fittings read as small hammered iron blocks with soft highlights. Keep the marks simple and utilitarian, with only light contact wear where the clasps meet the strap.",
+    "character": "Practical, compact, and industrial, like a service part in a clockwork elevator system. It should feel sturdy and slightly aged, not decorative.",
+    "surface_treatment": "Use bold dark local-color contours around the fittings and softer broken strokes inside the strap to suggest woven or layered material.",
+    "wear": "Add slight polishing on the clasp faces and faint scuffing on the belt edges, but keep the overall silhouette clean and readable."
+  },
+  "preserve": [
+    "Tall narrow vertical silhouette.",
+    "Two metal clasp blocks on the strap, one in the upper half and one in the lower half.",
+    "Continuous belt running through the full height of the texture.",
+    "Simple mechanical read with no added openings, joints, or extra hardware."
+  ],
+  "avoid": [
+    "Any suggestion of a whole machine, frame, or moving pulley wheel.",
+    "Extra straps, buckles, holes, text, labels, or decorative emblems.",
+    "Perspective, cast shadow, or background elements."
+  ],
+  "faces": {
+    "create:block/elevator_pulley_belt_scroll": {
+      "part": "upper belt section",
+      "direction": "A dark vertical strap segment with a small square grey iron clasp sitting across it, centered within the upper third of the strip."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "13d3a395b39162be0896751638818231beb91d7b532f8c5f9a034bf8f3efba12",
+    "suggested_materials": [
+      "rubber"
+    ],
+    "generated": {
+      "family": "61fc734af76956d332587ffa16d1e4a9541cfec0fa2f5eff9505e5b03370f584",
+      "materials": "6b5996f65113ecf12a39e0e526276093868d7fd85e3bce2876d4b9947802ac2b",
+      "identity": "e8cad61e970eabc4bf22b1cd5f6ff32c1f8236b6a0639f273834baac103f0db0",
+      "art_direction": "cb5c153ad34dd720c66dd111dc4479f09a93512b21f973f8caf4bd98e5851c73",
+      "preserve": "f35bdd1f280688460d29c02503382ab6426f8e50f1b774f96ac9bf877b6cf590",
+      "avoid": "0509fc4fc1aaa5ab73b3573259734a9ca7ebaf905943a51420716595ecde0712",
+      "faces": "ec40306b4e2ebbbaf83fe8495907837f07a43585f7079c259ce5693f526683de",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

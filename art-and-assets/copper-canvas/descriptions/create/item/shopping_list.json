@@ -1,0 +1,58 @@
+{
+  "asset": "create:item/shopping_list",
+  "name": "Shopping List",
+  "family": "items.goods",
+  "materials": [
+    "paper",
+    "iron"
+  ],
+  "identity": "A rolled shopping list sheet, shown as a small inventory icon with a curled top edge and a short lower tail. It reads as a paper list with stacked horizontal item lines, seen front-on and centered.",
+  "art_direction": {
+    "composition": "Paint the sheet as a compact irregular page with a broad pale body, a darker rolled shadow along the upper-right curl, and a separate lower flap that steps left before ending in a blunt point. Keep the silhouette simple and readable, with the written lines implied by banded shapes rather than legible text.",
+    "palette": "Cream paper, cool grey-violet shadows, and a few near-white highlights for the folded edges. The overall look should feel lightly worn, with crisp contrast but no bright colour accents.",
+    "details": "Show the list as an off-white page with three to four thick horizontal bands suggesting entries, each band unevenly broken by the paper fold. The edges are slightly shaded and squared off, with the top roll and bottom tail making the object feel loosely curled rather than flat.",
+    "character": "Plain, useful, and slightly shabby, like a well-handled note kept in a pocket. It should feel practical and hand-made rather than decorative.",
+    "shape_language": "Use chunky stepped edges and simple blocky shadows so the page stays legible at small size.",
+    "surface": "Add faint fibre grain and a few soft scuffs, but keep the sheet mostly clean and uncluttered."
+  },
+  "preserve": [
+    "Single paper note as an inventory icon.",
+    "Curled top section with a darker rolled shadow on the upper-right.",
+    "Lower paper tail extending leftward beneath the main body.",
+    "Stacked horizontal entry bands across the page.",
+    "Front-on icon silhouette with transparent background."
+  ],
+  "avoid": [
+    "Do not add binding, clip, seal, or extra tools.",
+    "Do not turn the list into a book, scroll, or folded map.",
+    "Do not add readable text, numbers, or symbols.",
+    "Do not change the object into a framed UI element or a multi-page stack."
+  ],
+  "faces": {
+    "create:item/shopping_list": {
+      "part": "entire icon",
+      "direction": "A single pale paper sheet fills the sprite, with a curled upper section, a stepped lower tail, and several thick horizontal bands across the middle and lower area. The paper is shaded in cool grey-violet tones with soft white highlights on the fold and darker blocks where the curl tucks under, and it shows no hardware, opening, or glass."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "2111eda71dc900e14f86396facc3cf5b3c440c97435e81da933d81cdffa7ea86",
+    "suggested_materials": [],
+    "generated": {
+      "family": "8142ae713c28a08935652aaa62d5eb50946115cd67cc060f8a40bb7a3c0d728c",
+      "materials": "921ec55ad8d14a9d0b2e22399e6ad4a5bd5ce6b70edb738ddf4cb873043ff842",
+      "identity": "176129272756c45ee86fdebb7f1b69dc214d14f31c8fe904a6255204fed8a1d8",
+      "art_direction": "dfdeb3802965f444a0757167bad2203784d76d94779a98997c5343c848048ead",
+      "preserve": "896db6e991ce1d684818d1e13a66560e75bfe19acefa38b5b5b8d042c91ec32c",
+      "avoid": "8528ec9c53443cecf9d6498b39c27eef6e54a4e44551e6649ff7e3e020fc1aa2",
+      "faces": "df1b263472279d6120f2c76f8eda4a0ac07e2c387086828224a68ee3f04e3923",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

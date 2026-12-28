@@ -1,0 +1,58 @@
+{
+  "asset": "minecraft:block/bamboo_stage0",
+  "name": "Bamboo Stage0",
+  "family": "flora.plants",
+  "materials": [
+    "bark",
+    "foliage",
+    "organic"
+  ],
+  "identity": "A young bamboo stalk in its earliest stage, shown as a single upright plant with a thin segmented stem and small side shoots. The silhouette is narrow and tapering, with the lower section thicker and the upper section ending in a short green tip.",
+  "art_direction": {
+    "composition": "Paint it as a cut-out plant sprite with the stem centered and slightly leaning, using blocky joint bands and a few offset leaf-sheaths to suggest growth. Keep the form simple and readable, with the thicker base anchoring the sprite and the top resolving into a small fresh shoot.",
+    "palette": "Use muted bamboo greens, olive and yellow-green on the upper growth, with warm brown culm segments and dusky shadow bands. Keep the colours earthy and slightly desaturated, with only a modest highlight on the newest tip.",
+    "details": "The sprite shows a short juvenile bamboo stem with stacked nodes, a heavier brown lower culm, and a narrow green upper shoot. Small leaf-sheath shapes cling near the joints, while the background remains empty and transparent.",
+    "character": "Fresh, sprouting, and slightly weathered like a small plant just starting to rise, with a handcrafted comic-book clarity rather than botanical realism.",
+    "shape_language": "Emphasise the segmented joints and the contrast between the stout base and the slender top so it reads instantly as bamboo.",
+    "surface_treatment": "Use clean dark contouring at overlaps and soft blocky shading inside each segment, leaving some plain areas for the pack’s calm lighting."
+  },
+  "preserve": [
+    "A single upright bamboo sprout with a narrow tapering silhouette.",
+    "The lower portion must remain the thicker brown stem, with green growth concentrated higher up.",
+    "Keep the sprite as a transparent plant cut-out with no pot, ground, or extra structure."
+  ],
+  "avoid": [
+    "Do not add roots, flowers, or a cluster of multiple stalks.",
+    "Do not turn it into a mature cane or leafy bamboo grove.",
+    "Do not add any background scene, border, or text."
+  ],
+  "faces": {
+    "minecraft:block/bamboo_stage0": {
+      "part": "whole sprout",
+      "direction": "A single vertical juvenile bamboo plant with a brown segmented lower culm, a small olive-green midsection, and a fresh green top shoot, all arranged as one cut-out sprite on transparent space."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "629076866abeeb0c2246c31e53ef8b104baca217d999dc91b734bfa90b8a0a94",
+    "suggested_materials": [
+      "young_bamboo"
+    ],
+    "generated": {
+      "family": "f617b09d96a69b974775be3dbff4764fd6d54f7767c4fa8844dab519b1f83f4d",
+      "materials": "afccd7b340260ff493bb5c38fff8b4d43ca614c2decb07f7fa8653d7465e1b9e",
+      "identity": "947de2920914328b17c3933c1e8494a3b523154b727b7c23cb8d36fb2064eaf9",
+      "art_direction": "eccec2fe93363bb585907f9b8815e541136f9e30f503954ffdef874a888692ef",
+      "preserve": "e3f9db30b4e736f4fa783ad42fec8db660ca18cfc0adb698cbfcb981a9e36ca7",
+      "avoid": "007d8d86d4dbe5f8e32000a0be4b013e86138ffe7648dc411ac72ccb4035280d",
+      "faces": "28744023e588a0508ea42f2642d3a868f7254ecd826d10a35ecba6d6f18eb740",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

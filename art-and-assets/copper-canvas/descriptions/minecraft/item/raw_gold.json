@@ -1,0 +1,54 @@
+{
+  "asset": "minecraft:item/raw_gold",
+  "name": "Raw Gold",
+  "family": "items.materials",
+  "materials": [
+    "gold"
+  ],
+  "identity": "A single raw gold nugget, irregular and lumpy, with no holes or extra parts; it reads as a chunky mineral chunk rather than a finished ingot. Its silhouette is compact and rounded, with bright top facets and darker underhangs that keep the item legible in inventory.",
+  "art_direction": {
+    "composition": "Paint it as one broken mineral lump made of overlapping faceted chunks, with a few angular planes catching light and a couple of lower edges tucked into shadow. Keep the form asymmetrical and compact, with the brightest mass slightly above center.",
+    "palette": "Rich yellow gold with buttery highlights, amber-gold midtones, and a few deeper orange-brown shadows; tiny white-hot glints only where the facets turn sharply toward the light.",
+    "details": "Use chunky, broken polygonal planes and bold local shadows to suggest a rough nugget with an uneven surface. Leave the overall read simple and iconic, with just enough variation to separate top, side, and underside masses.",
+    "character": "Precious, heavy, and freshly broken from ore, with a bright treasure-like presence rather than a polished finish.",
+    "highlighting": "Place the strongest highlights on the upper-left and upper-center facets, with darker undersides and a small bright chip near the lower-right to keep the item lively.",
+    "surface": "Let the gold feel soft and dense, with smooth metallic transitions instead of scratchy texture; keep edges crisp but not knife-sharp."
+  },
+  "preserve": [
+    "One isolated raw gold item only; no added tools, settings, or container.",
+    "Irregular nugget silhouette with compact, uneven lobes and no openings.",
+    "Bright gold body with darker lower edges and a few small high-value glints."
+  ],
+  "avoid": [
+    "Do not make it look like an ingot, coin, ore block, or jewelry.",
+    "Do not add seams, engravings, text, handles, or holes.",
+    "Do not introduce non-gold materials or strong surface patterning."
+  ],
+  "faces": {
+    "minecraft:item/raw_gold": {
+      "part": "inventory icon",
+      "direction": "A compact raw gold nugget with a bright upper mass, darker lower lobes, and a few hard facet turns that define its irregular mineral shape."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "bb3b0e6f4387b690fcb5389bde9f0453967c7ac7f884496e6f57309bdbd89426",
+    "suggested_materials": [],
+    "generated": {
+      "family": "e88d53dd0f2c744db39f1e1f78b4f431256ef1acdae1b6a531a5ed8beca21e29",
+      "materials": "ffa94ea444e5ac43a3b31aa2c17b81a8dc115dda4ca18f7748bfe7533b2079fd",
+      "identity": "6b5b819e26247510b4b862468ca69faf6f363a3763ea2b0c7352e1b3c5148b1c",
+      "art_direction": "410ed272a37e6a4f7e53380cc8c9389c7116f9f024d3aac110be31b5a7436fc2",
+      "preserve": "8fdc2294ebc63153c56477d91f6f7a7b0b386dbef5d68f992b0a90d04b9b8534",
+      "avoid": "e682cf41391ff9d9250cd64047008d31ab720106b9dec686362c9b7f2f03799d",
+      "faces": "2964d2a6cd3e7de3e9f27f012b5211573d699dee16372597e2056100843c241d",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

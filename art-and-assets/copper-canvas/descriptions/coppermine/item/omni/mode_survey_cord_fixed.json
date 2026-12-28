@@ -1,0 +1,57 @@
+{
+  "asset": "coppermine:item/omni/mode_survey_cord_fixed",
+  "name": "Mode Survey Cord Fixed",
+  "family": "items.goods",
+  "materials": [
+    "leather",
+    "honey_oak"
+  ],
+  "identity": "A small fixed survey cord segment, shown as a short diagonal run of cord with a few chunky square knots or stop beads. It is an isolated inventory item with no container, metal fittings, or extra attachments.",
+  "art_direction": {
+    "composition": "A compact diagonal cord fragment stepping from upper left toward lower right, with three small connected blocks that read as a simple tied section. Keep the silhouette sparse and floating, with the cord mass strongest in the center and tapering ends.",
+    "palette": "Warm tan and honey-brown with slightly darker brown in the tied section, plus soft pale highlights on the upper edges. The overall read should stay earthy and restrained against transparency.",
+    "details": "Paint the cord as a single woven or braided strip with a few angular knot-like bulges, using crisp dark contour accents and tiny facet shifts to suggest tension and thickness. Leave the rest fully transparent, with no background, frame, label, or extra hardware.",
+    "character": "Practical and field-used, like a rugged measuring line that has been cut and kept ready for surveying work.",
+    "shape": "Preserve the same short stepped diagonal placement and the small cluster of three connected segments.",
+    "surface": "Use subtle fiber grain and mild wear on the raised edges, but keep the form clean and legible at small size."
+  },
+  "preserve": [
+    "Short diagonal cord shape running from upper left to lower right.",
+    "Three small connected segments with a thicker central knot-like section.",
+    "Transparent surrounding canvas with no other object parts."
+  ],
+  "avoid": [
+    "Metal clips, hooks, reels, or other hardware.",
+    "Any text, emblem, or background scene.",
+    "A long loose rope silhouette or coiled cord."
+  ],
+  "faces": {
+    "coppermine:item/omni/mode_survey_cord_fixed": {
+      "part": "The whole item sprite",
+      "direction": "all directions"
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "Whether the middle segment should read as braided cord or a tight knot cluster."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "9c267c519f2d0b2761c9a1fd03184c06bdd29c451b770751fc9101a8e95dbc61",
+    "suggested_materials": [],
+    "generated": {
+      "family": "8142ae713c28a08935652aaa62d5eb50946115cd67cc060f8a40bb7a3c0d728c",
+      "materials": "33a05f4a9c5532b08fb520caaab2f1e0df3d21b21e8520421adb740e6eed6e41",
+      "identity": "67011d3ceb0d07804a8cb2feb2d70965853502b3c99d9b7cac9f4c0fed929c47",
+      "art_direction": "ced7a42b03303b84481282894ca31b4865d010951e33a8db769fb449ace132d5",
+      "preserve": "3c3c237ac183ef876af968b762cfa49815842662900fad4cb05b157d023b6fbf",
+      "avoid": "08ea8452ed57b6efddffe7c7dd5c70d4073d59e02108bceb7da920b487851161",
+      "faces": "dc97cbc6092298d7f573e6ed8c198dc3d33811a8984b4fd627f8ac7f9805e06a",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "54beb6e4cc20d9b09d4058cee1018c9c6ba6d4f9a51a79e7bce088b98684967a"
+    }
+  }
+}

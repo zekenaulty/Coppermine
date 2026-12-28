@@ -1,0 +1,55 @@
+{
+  "asset": "minecraft:block/packed_mud",
+  "name": "Packed Mud",
+  "family": "terrain.soil",
+  "materials": [
+    "soil"
+  ],
+  "identity": "A compact packed mud block with no openings or fittings, reading as a solid earthen cube surface on all visible faces. Its identity is the flat, compacted mud material itself, with the same quiet surface treatment repeating across the block.",
+  "art_direction": {
+    "composition": "Build the face from interlocking, blocky mud patches with soft-edged transitions and a few darker recesses, keeping the surface evenly compact and square-bound. Let the whole tile feel dense and pressed, with no separate stones or roots breaking the silhouette.",
+    "palette": "Muted umber, clay-brown, and warm sienna with slightly darker brown joints and a few subdued ochre notes. Keep the colour low-contrast and earthy, with only gentle variation across the surface.",
+    "details": "Use broad irregular clumps and small pixel-scale checks to suggest compressed damp earth, but keep the pattern calm and non-repeating at a glance. Add only tiny tonal shifts and a few darker seam-like patches so the block feels packed rather than loose.",
+    "character": "Heavy, practical, and slightly damp, like mud that has been stomped flat and left to dry in place. It should feel utilitarian and natural, with a handmade rustic calm rather than any carved or manufactured look.",
+    "surface_rhythm": "Break the tile into chunky mud masses with soft corners and occasional darker pockets, avoiding any strong directional grain.",
+    "lighting": "Keep the illumination even and neutral, with only mild contact-shadow variation between clumps."
+  },
+  "preserve": [
+    "Solid block with no openings, hardware, or cutout details.",
+    "Earthy packed-mud silhouette and compact, tile-wide coverage.",
+    "Quiet, repeating soil-like texture that remains readable when tiled."
+  ],
+  "avoid": [
+    "Wood grain, bricks, stone chips, or planted debris.",
+    "High-contrast marbling, wet shine, or visible cracks that would make it read as broken earth."
+  ],
+  "faces": {
+    "minecraft:block/packed_mud": {
+      "part": "full block surface",
+      "direction": "A dense, all-over mud face made of squat interlocking earth patches, with slightly darker seams and soft mottled clay-brown variation across the square."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "7a8ca9d60e4b573f108f2feb266fa97f99f5846b99f862b27c3b169fa97d88ba",
+    "suggested_materials": [
+      "packed_mud"
+    ],
+    "generated": {
+      "family": "117ed0fb8f54d5f97e062c0ec44acddb84a4f9d2d3d0f55b84d130f6113f814e",
+      "materials": "7a3c3998935fca0f1a275c62d91677413fc4b4b145a454676240955f19f79478",
+      "identity": "0f4755da0e595777d14bfb629f2578dace086bf411bcfb2a0f652174b6532f6b",
+      "art_direction": "e500f2b257c96911a08d284d812382865a44b653c081e298260a24d58fa00de5",
+      "preserve": "f8c416bd6504de8a47abbacc89a0246febf8602f8aa8dc80415113a51725d4e1",
+      "avoid": "30ae24241a53603ce0933ea8aadaa3c0fac2158539bf13ef5d19657c23f823e8",
+      "faces": "24d84f4746057d4e01087f994da36b437a4710b47e489067a8eec7885cfec2e0",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

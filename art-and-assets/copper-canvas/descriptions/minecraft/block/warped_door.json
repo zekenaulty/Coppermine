@@ -1,0 +1,66 @@
+{
+  "asset": "minecraft:block/warped_door",
+  "name": "Warped Door",
+  "family": "architecture.doors",
+  "materials": [
+    "stained_timber"
+  ],
+  "identity": "A two-block-tall warped door with a hinged leaf split into a lower half and upper half, each texture carrying the same broad plank layout but with different panel divisions. The item sprite shows the full door silhouette as a flat object with the same teal wood pattern and transparent background.",
+  "art_direction": {
+    "composition": "Paint it as an alien-stained wooden door made of vertical boards with crisp panel seams, keeping the broad central planks and side rails readable on both halves. Give it a slightly irregular, hand-finished rhythm in the boards while preserving the exact door geometry and the split between upper and lower textures.",
+    "palette": "Deep teal and blue-green wood tones with darker sea-green joints, lighter aqua planes, and a few muted shadow notes; keep the overall value range medium and calm. Use subtle shifts between turquoise, jade, and dark teal so the door feels otherworldly but still wooden.",
+    "details": "The lower half should emphasize the heavier base boards and the vertical seam structure, while the upper half repeats the same plank language with a slightly lighter, airier balance. The item icon should show the full door shape clearly, with the magenta transparency left empty around it and the door itself centered and readable.",
+    "character": "An ancient, enchanted door from a damp clockwork grove, elegant but sturdy, with a cool bioluminescent wood feel rather than normal timber. It should feel crafted and utilitarian, not ornate, with a clean silhouette and subtle weathering in the grain.",
+    "surface_treatment": "Use long straight grain, restrained panel shading, and a few sharp faceted highlights on the plank faces to echo polished carved wood without adding metal fittings.",
+    "readability": "Keep the top and bottom halves visually related but distinct enough that the door reads correctly in world, with the seam and board alignment easy to parse at a glance."
+  },
+  "preserve": [
+    "Two separate block textures: bottom half and top half.",
+    "A hinged door leaf spanning two blocks, with the same vertical plank structure continuing across the split.",
+    "The item sprite is a full door icon with transparent background.",
+    "No added windows, handles, hinges, straps, or extra openings beyond what the original door shows."
+  ],
+  "avoid": [
+    "Do not turn it into metal, glass, or a framed windowed door.",
+    "Do not add knobs, latches, decorative emblems, or new cutouts.",
+    "Do not change the silhouette or the two-part top/bottom structure."
+  ],
+  "faces": {
+    "minecraft:block/warped_door_bottom": {
+      "part": "lower door half",
+      "direction": "A flat lower door panel of vertical teal boards, with darker side rails and a central seam pattern that reads as sturdy planking. The sprite shows only wooden surface structure and no opening or glass.",
+      "linked": "minecraft:block/warped_door_top"
+    },
+    "minecraft:block/warped_door_top": {
+      "part": "upper door half",
+      "direction": "A flat upper door panel continuing the same teal wood language, with vertical boards, narrow joints, and slightly lighter planes for the upper portion. The sprite shows only the door surface and no opening, glass, or separate hardware."
+    },
+    "minecraft:item/warped_door": {
+      "part": "inventory icon",
+      "direction": "A full door silhouette on a transparent background, showing the same teal plank pattern and the split between upper and lower halves compressed into one icon. The sprite shows the object only, with empty transparency around it and no extra elements."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The original sprite is very low-detail and the exact plank edges are subtle, so the grain direction and panel seams may be interpreted with some artistic flexibility."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "cb6526d82678d8a5eadfc7f6392078b974263021eea38d69cad3ddd806293d65",
+    "suggested_materials": [],
+    "generated": {
+      "family": "4ee92eea3ddf485778edf1ce562c585b4af38114afdbc3ef1c8fa80cc8d98868",
+      "materials": "4f945b0b6509bb275419ace872fd50f6fe11fc1edc007c12cbc58f8c142d2039",
+      "identity": "643388da14038264cc3d915e81dc0154bc7b9ab7e30468a5bd102e6e47c74ba1",
+      "art_direction": "9f6a326e5d00328b3a8ac23a6ab57f17de2f5e5c01e770c080eb3e0cefdcd4e1",
+      "preserve": "12ca01ea6ff790d0cfdf7203ca1100258d8101f70edd9bf8926cfd585c1d4084",
+      "avoid": "757fb2fcb05ba4eabfee44ab6a52f24a6686e9fc283a77cd67f0742d4920a37a",
+      "faces": "ef6dfb1403fa01f5a220db017e631ce7fedb9f7668594990f35fdf45e9b228ce",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "0b7ef2f7a0c7f2a34c75e8ce8242e742b9934bbe50cb96ea9c3ac95d1839c21e"
+    }
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "asset": "minecraft:block/spruce_trapdoor",
+  "name": "Spruce Trapdoor",
+  "family": "architecture.planks",
+  "materials": [
+    "honey_oak",
+    "iron"
+  ],
+  "identity": "A spruce trapdoor: a single square wooden panel made of vertical plank strips with darker seams and small metal hinge/fastener dots implied by the texture layout. It reads as a flat hinged barrier panel with no openings or cutouts in this sprite.",
+  "art_direction": {
+    "composition": "Paint the whole 16×16 tile as a close-up of three vertical spruce-toned boards, each slightly different in tone, with narrow dark joints and a few darker cross-grain breaks to keep the panel from feeling uniform. Let the texture feel rigid and carpentered, with the hinge/attachment hints kept subtle and integrated into the board pattern.",
+    "palette": "Deep spruce browns, warm chestnut mids, and muted olive-brown shadows, with tiny cool grey metal accents and restrained highlights along board edges.",
+    "details": "Use chunky plank facets and broken ink strokes to suggest sawn wood grain, with the darkest lines collecting where boards meet. Keep the surface evenly lit and flat, with the wood texture carrying all the form rather than perspective or bevel tricks.",
+    "character": "Solid, practical, and slightly weathered, like a dependable workshop hatch in a clockwork village.",
+    "surface_rhythm": "Break up the boards with irregular grain bands and a few small knot-like marks, but keep the repeats quiet enough that the panel still reads as one trapdoor.",
+    "metal_cues": "If you indicate fasteners, keep them as tiny restrained cool-grey touches near the board edges rather than obvious hardware."
+  },
+  "preserve": [
+    "Single square trapdoor panel texture with full coverage across the tile.",
+    "Vertical plank board layout with dark seams between boards.",
+    "Wooden, hinged-barrier read; no openings, windows, or extra cutouts in the sprite."
+  ],
+  "avoid": [
+    "Do not add visible holes, handles, latch plates, or diagonal bracing that the sprite does not show.",
+    "Do not turn it into a framed door or a patterned crate front; keep it as a plain trapdoor panel."
+  ],
+  "faces": {
+    "minecraft:block/spruce_trapdoor": {
+      "part": "full panel face",
+      "direction": "A flat square of vertical spruce plank boards fills the tile, with darker seams running between the boards and subtle grain flowing lengthwise. Small cool-grey fastener hints sit near the board intersections, but the face remains mostly wood and reads as a hinged trapdoor leaf."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "a84e1afa62415839dd6e39b9262e9784aedcfed7b2fb4a4be122c8afc38f12de",
+    "suggested_materials": [
+      "spruce_wood"
+    ],
+    "generated": {
+      "family": "bd011e4fee56b9c08adb29cc010306e56190ea401c633c780622e2a95c6c9f3f",
+      "materials": "be3a9c207cc639d5ba7ed6c64e0e38e318674d47b90465803c9b558607f57fae",
+      "identity": "ea2e3b5f2e256c2ee9d5fdf8e0db715b1f90a34846422571f877595c64aab2a2",
+      "art_direction": "ef382f0715880caf21fd3ea6cc7ef5bbc15bd19353be490b58b0afaa314d0039",
+      "preserve": "b93fb6caf44f7beb7011888dec7a720545c6fd310b81936a657262b580c03b4e",
+      "avoid": "f941ade303241bc19caed9fa4cb8d8fff2383ca631f8c8a8b107ab321d10df7e",
+      "faces": "4f28bd27e5e48c31c4b712b30dce823d2e83dbca39aee3a4b3e80189df102dc2",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

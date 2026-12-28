@@ -1,0 +1,54 @@
+{
+  "asset": "minecraft:block/white_wool",
+  "name": "White Wool",
+  "family": "architecture.cloth",
+  "materials": [
+    "wool"
+  ],
+  "identity": "A plain block of white wool, read as a soft fibrous cube with no seams, openings, or hardware. All six faces use the same evenly repeating wool texture.",
+  "art_direction": {
+    "composition": "Soft felted white fibres arranged in quiet, blocky bands with slight irregular tufts and no visible motif or directional feature. Keep the surface calm and uniform so the cube reads as wool at a glance.",
+    "palette": "Near-white with faint cool grey shading and a few slightly warmer off-white flecks; overall very light and matte.",
+    "details": "Paint the texture as a simple wool weave of rounded fibre clumps and soft horizontal-leaning striations, with tiny tonal breaks to suggest texture rather than pattern. Avoid strong contrast, borders, or any element that would turn it into fabric with a weave repeat.",
+    "character": "Clean, airy, and utilitarian, like a neatly spun block in a clockwork world. It should feel soft and quiet rather than plush or fluffy.",
+    "surface_rhythm": "Use scattered, irregular fibre clusters and soft banding to keep the face alive without creating a repeating motif.",
+    "lighting": "Keep the shading minimal and even, with only gentle contact-darkening between fibre masses."
+  },
+  "preserve": [
+    "A seamless cube made of wool on all six faces.",
+    "No openings, fittings, or separate parts.",
+    "The texture must tile cleanly across every face and remain recognisable as white wool."
+  ],
+  "avoid": [
+    "Buttons, stitching, seams, hems, or knitted loops.",
+    "Large-scale stripes, floral motifs, or decorative embroidery.",
+    "Any hard edge, frame, or board-like structure."
+  ],
+  "faces": {
+    "minecraft:block/white_wool": {
+      "part": "The entire cube surface on all six sides",
+      "direction": "All faces show the same woolen field, with soft fibre tufts and faint layered bands filling the square evenly from edge to edge."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "d92709b7a1ff36b9c92f259d4bbe3dc98184c62f1b28ca0c6f1b0eb8269ebbdc",
+    "suggested_materials": [],
+    "generated": {
+      "family": "241630097185f43f9b116f6d3405095cbc80d5be595ddac1fa8448d392bc3266",
+      "materials": "3d3222707171738e85aacb6e316b1f413169d8937bf7e40250fd7884e9814d8e",
+      "identity": "332b00e0bb4eaad319cc7f063395d7bb1689df050295f33ef4f0905b6b445921",
+      "art_direction": "525c9069af101b2e0174bc97da7aaf2435131823276f164becbb2af4db7977e9",
+      "preserve": "23bdbc63aaa1d716a665a0d5f2fe1945ecdc2631596399ed299332b0730d262a",
+      "avoid": "d1074f74431ef364f71cc549479f8dc854294c2dacf7470e03920a1fa3040ea8",
+      "faces": "b8bf51f8e885ae86db5acc4919db04ec3b55fea58fe48ae2607c403702430cca",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

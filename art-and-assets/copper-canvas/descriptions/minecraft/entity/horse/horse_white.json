@@ -1,0 +1,57 @@
+{
+  "asset": "minecraft:entity/horse/horse_white",
+  "name": "Horse White",
+  "family": "creatures.beasts",
+  "materials": [
+    "hide",
+    "leather"
+  ],
+  "identity": "A white horse skin with a brown leather saddle set, shown as a full creature atlas with head, body, legs, tail, mane, mouth wrap and tack laid out in the usual Minecraft horse arrangement.",
+  "art_direction": {
+    "composition": "Paint the horse as a pale grey-white hide with soft form shading and crisp anatomical placement, then add the tack as dark brown leather pieces that read clearly as separate straps and pads. Keep the silhouette compact and readable, with the mane and tail narrow and the muzzle, ears and legs positioned exactly as the game expects.",
+    "palette": "Cool white and silver-grey horse coat with faint warm shadows; dark saddle leather in umber, cocoa and chestnut browns; small graphite accents in the nostrils and strap seams.",
+    "details": "The horse’s coat is mostly white with gentle grey modelling, a slightly darker muzzle, and subtle darker shading in the joints and belly. The saddle is a simple brown leather set with a visible seat, headpiece and lines, and the mane and tail are pale and shaggy rather than sharply striped.",
+    "character": "A sturdy, calm white riding horse with a practical worn saddle, clean and readable at a glance, more field animal than ornate steed.",
+    "surface_treatment": "Use broad soft highlights on the coat and heavier ink at overlaps like the jaw, belly, legs and tack junctions.",
+    "saddle_look": "Make the leather feel hand-used and matte, with slightly darker folds and straps where it wraps around the horse.",
+    "mane_and_tail": "Keep the mane and tail airy but full, with simple clustered strands and pale grey-to-white variation."
+  },
+  "preserve": [
+    "White horse body proportions and all standard horse parts in their usual positions.",
+    "Separate saddle, head tack, mouth wrap and side straps where the sprite places them.",
+    "Mane and tail remain pale and attached in the same layout.",
+    "No added gear, symbols, harness hardware or openings beyond the original tack."
+  ],
+  "avoid": [
+    "Do not turn the saddle into metal armor or add decorative trim the sprite does not show.",
+    "Do not change the horse into another breed, colour pattern or fantasy creature.",
+    "Do not add reins, bags, blankets, weapons or extra buckles not present in the texture."
+  ],
+  "faces": {
+    "minecraft:entity/horse/horse_white": {
+      "part": "mouth saddle wrap",
+      "direction": "A small dark brown leather wrap around the muzzle, with compact stitched shading and a rounded strap shape that sits over the nose area. By part: mouth saddle wrap: The leather nose wrap around the muzzle, dark brown and snug, with compact stitched shading and a rounded horse-bridle shape; saddle: The main riding saddle on the back, a brown leather seat with worn folds and a blocky, practical outline; head saddle: The leather headpiece over the forehead and crown, a small brown tack section that anchors the bridle; left saddle line + right saddle line: The two hanging saddle straps, narrow dark leather lines that drop straight down from the saddle; left saddle mouth + right saddle mouth: The paired mouth fittings by the muzzle, small grey bridle hardware pieces kept short and simple; head: The horse’s head, painted as pale white hide with a soft muzzle, cheek volume and darkened nose; left ear + right ear: The two upright ears, slender pale ears with slightly darker bases and rounded tips; left front baby leg + left front leg + left hind baby leg + left hind leg + right front baby leg + right front leg + right hind baby leg + right hind leg: The four legs across their unfolded boxes, built as pale sturdy limbs with soft shading at the joints and darker hooves; upper mouth: The upper snout and nose bridge, a pale muzzle section with a darker nostril shadow; body: The torso and barrel of the horse, broad white-grey hide with gentle rounded shading and a lighter back; head parts: The remaining head-facing sections that complete the skull, cheek and neck transition, all in matching pale hide; tail: The tail, a narrow pale plume with clustered strands and a soft tapered end; mane: The mane, a short pale ridge of tufted hair running along the crest of the neck."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "61e9057026a96366c5370858a1d345acfdc15aafa7b35bce62d5e695542b235d",
+    "suggested_materials": [],
+    "generated": {
+      "family": "a4d1af5678d290dd9740c18ac9340239288fc545c1303b06f291c5569d5febd5",
+      "materials": "e1985150216120a64bcdb0f2b0ff9db43054e0ee7d34310e112cadae0242848a",
+      "identity": "a3dd13a380c18cfeec2d98a080d3e08e3db041cc6cb3d81151871bbe68770d9e",
+      "art_direction": "72518986915817397130d5f2dd372e5245c9b88e3308e0eb135a8fb22f58cc49",
+      "preserve": "424c28dffb34f719b7d04c41991bd4ceed6dcc21a32629969ad81609a66d3d05",
+      "avoid": "bc29ea83065ef2dae7800a328d2525c99182b58f931edbb270fc47bf32577b2c",
+      "faces": "40472a0e23a20133d45b046f9b4c58b03f1d7cfb270aa072a6109ff227db7ca8",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

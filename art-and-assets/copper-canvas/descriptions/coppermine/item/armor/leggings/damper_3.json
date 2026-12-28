@@ -1,0 +1,57 @@
+{
+  "asset": "coppermine:item/armor/leggings/damper_3",
+  "name": "Damper 3",
+  "family": "items.wearables",
+  "materials": [
+    "andesite_alloy"
+  ],
+  "identity": "Front-view leggings armor icon for the Damper 3 set, shown as a mostly empty transparent sprite with only a small solid detail near the lower-right quadrant. The object reads as a wearable lower-body piece rather than a block, with no visible straps, joints, or openings beyond the icon silhouette.",
+  "art_direction": {
+    "composition": "Keep the sprite sparse and centered on its wearable silhouette, using the available detail as a small mechanical accent rather than a full-body surface. Let the rest remain clear alpha space so the icon stays readable and lightweight.",
+    "palette": "Pale alloy cream against transparency, with a faint warm tint and very restrained shading on the single visible part. Use clean neutral highlights and a tiny amount of darker edge definition.",
+    "details": "The only visible painted area is a compact vertical rectangular element near the lower-right side, with a lighter upper section and a slightly darker lower section. Treat it as a small metal component or padded insert on the leggings, not as a separate item, emblem, or opening.",
+    "character": "Minimal, engineered, and deliberately understated, like a maintenance-grade garment component in a clockwork world. It should feel precise and utilitarian rather than ornate.",
+    "silhouette": "Preserve the large transparent negative space and the tiny placed detail exactly where it appears.",
+    "surface": "Give the visible element a smooth manufactured finish with a subtle alloy sheen, not fabric weave."
+  },
+  "preserve": [
+    "One wearable leggings icon only.",
+    "A tiny rectangular detail positioned in the lower-right area.",
+    "Large transparent empty space across the sprite.",
+    "Front-on inventory-icon readability."
+  ],
+  "avoid": [
+    "Adding pockets, straps, seams, legs, or armor plating not present in the sprite.",
+    "Filling the canvas with a full garment shape.",
+    "Any text, insignia, or decorative motif."
+  ],
+  "faces": {
+    "coppermine:item/armor/leggings/damper_3": {
+      "part": "The single visible lower-right rectangular element of the leggings icon.",
+      "direction": "front-on inventory view; paint it as a small alloy-toned component with a pale upper half and slightly warmer lower half, leaving the rest transparent."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The sprite is nearly blank, so the intended full armor detailing may be intentionally absent or hidden by transparency."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "f57c3cb46355b2c4505120e45ff3de5e858ab340a4727448f90d0cd325986b57",
+    "suggested_materials": [],
+    "generated": {
+      "family": "103f7b3004ce74de2560201db235fcfa4ff148c297e21cc9bf2ace145c284740",
+      "materials": "106a78296b07d54bd9aa2e0eeeaa00a7e567d866ef9d1494d87a13a858320d32",
+      "identity": "5942e9b015d56b9e1bbf69a98c506edce2ef3acfd1d7d9dfd23fac7ed933c45d",
+      "art_direction": "6f4a20a2b9fa49822dcca0a0e5b1cf5c51852cd33eef99c483d9d33a591e4f33",
+      "preserve": "ce7ea00c233fdafaf1182a03129d689a1d3ecc6a30f14282cf819f73891eb38f",
+      "avoid": "b1255c0b59004abec1ceba528e1a77387f585ba0c12b006135d6fb2860f3c777",
+      "faces": "accf46f6f35dabddfa949a823fd0451445ee9afd2ece2f60a727a09bc1c55909",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "81ccbaa090b82e39a03433bdc9e21c27cf12a30753543328eb0689b5bee1bdc8"
+    }
+  }
+}

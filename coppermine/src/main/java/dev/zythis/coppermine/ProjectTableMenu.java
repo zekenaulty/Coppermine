@@ -811,8 +811,11 @@ public final class ProjectTableMenu extends StationInventoryMenu implements Belt
         Slot source = slots.get(index);
         if(!source.mayPickup(p))return ItemStack.EMPTY;
         if(source instanceof DrawerSlot d){
-            if(playerInventory.showingBelt()&&playerInventory.sameAsHost())return ItemStack.EMPTY;
-            var key=d.getItem();int n=Math.min(key.getCount(),playerRoom(key));
+            boolean toBelt=playerInventory.showingBelt();
+            if(toBelt&&playerInventory.sameAsHost())return ItemStack.EMPTY;
+            var key=d.getItem();
+            int room=toBelt?playerInventory.beltRoom(key,!portable()&&!hasPlant()):playerRoom(key);
+            int n=Math.min(key.getCount(),room);
             if(key.isEmpty()||n<=0)return ItemStack.EMPTY;
             var paid=draw(d.ordinal,n);var before=paid.copy();
             moveToPlayerArea(paid);

@@ -1,0 +1,56 @@
+{
+  "asset": "minecraft:block/fire_coral_block",
+  "name": "Fire Coral Block",
+  "family": "flora.leaves",
+  "materials": [
+    "organic"
+  ],
+  "identity": "A fire coral block: a compact, irregular coral mass with no openings, fittings, or directional parts, read as a dense living block with a softly uneven silhouette implied by clustered surface patches.",
+  "art_direction": {
+    "composition": "Build it as a tight mosaic of overlapping coral lobes, with chunky angular patches and a few darker recesses to suggest depth without any readable stems or branches. Keep the surface fully filled and blocklike, letting the texture read as a small-scale reef cluster rather than a single frond.",
+    "palette": "Deep coral red through crimson and wine, with slightly darker burgundy seams and a few warmer cherry highlights.",
+    "details": "Use broad, irregular blotches and soft-edged polygonal facets to imply the coral’s organic lumps, with darker contact shadows tucked between clusters. The finish should feel moist and alive, but still flat and readable as a repeating block texture.",
+    "character": "Vibrant, reef-bright, and slightly rough, like a dense living mineral bloom.",
+    "surface_rhythm": "Keep the marks non-repeating at a glance, but evenly distributed so the block tiles without obvious seams.",
+    "lighting": "Use only modest tonal stepping between patches; avoid glow, translucency, or any glasslike effect."
+  },
+  "preserve": [
+    "Dense red coral block with an all-over organic surface and no openings.",
+    "No functional parts, handles, sockets, or hollow spaces.",
+    "Block should remain visually full and recognisable as fire coral in every orientation."
+  ],
+  "avoid": [
+    "Do not add branches, flower petals, or leaf veins.",
+    "Do not introduce a frame, trunk, or mechanical structure.",
+    "Do not make it look like wool, brick, or a painted stone block."
+  ],
+  "faces": {
+    "minecraft:block/fire_coral_block": {
+      "part": "full block surface",
+      "direction": "A dense field of irregular coral lobes and chunky patches, packed edge to edge with darker seams between forms and no distinct separate elements."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "e25788f70b19ef6781978dcf4a0307b2fb26bacf0d6c289f33ccccd57e64fe2e",
+    "suggested_materials": [
+      "coral"
+    ],
+    "generated": {
+      "family": "ed49d1394511895c8dbce720082c3183dcbde63ee6d1827c24ba986053d3e641",
+      "materials": "2ad15e2361d7e15e21eea0c46223c7ed112e77afa6196affed26e0d8bd363dc7",
+      "identity": "15cb4609fd75db9665d6bc6d384222a893210c0fe08d9e64dbad2db24b91b363",
+      "art_direction": "b119080a15bd3f11f0392bcdbcca6845a29845c92494c92d67325af879c7b183",
+      "preserve": "d876ee691b036522c46cef1f921a7e09f0d74013911f3b39317bbe3aaad2ab9e",
+      "avoid": "f6f976b01a0906a6ebf42743e8e62bbef7d7305345aca4dd3b527c59d0908c14",
+      "faces": "ab59277025c2920f68c8d20d4ab85e8bbf08af4d5faed648f48a0c806f855d9e",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

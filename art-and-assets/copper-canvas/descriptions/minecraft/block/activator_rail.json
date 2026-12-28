@@ -1,0 +1,62 @@
+{
+  "asset": "minecraft:block/activator_rail",
+  "name": "Activator Rail",
+  "family": "mechanisms.redstone",
+  "materials": [
+    "iron",
+    "redstone",
+    "honey_oak"
+  ],
+  "identity": "A flat activator rail segment: two parallel metal rails linked by a central wooden or insulated tie strip, with short connector tabs projecting from both long sides. The lit state keeps the same layout but marks the center strip with a brighter powered core.",
+  "art_direction": {
+    "composition": "Paint it as a compact top-down mechanical strip with a strict left-to-right rhythm and strong symmetry. Keep the two rail lines parallel, the central bridge narrow, and the side contacts evenly spaced along the edges.",
+    "palette": "Cool grey rails, a muted brown bridge, and a powered accent in deep red with a small brighter scarlet note in the active version.",
+    "details": "Use crisp hammered metal on the rails, with darker joints and tiny worn edges where the bars bend around the ends. The unlit sprite should feel dormant and dark in the center; the lit sprite should swap that center accent to a vivid powered red without changing the shape.",
+    "character": "Neat, utilitarian, and clockwork-adjacent, like a precision track component for a steam-driven rail system.",
+    "state_difference": "On the powered texture, brighten only the central conduction strip and keep all rail hardware in the same positions.",
+    "edge_treatment": "Let the side tabs read as short metal contacts, slightly darker than the rails and aligned in a strict row."
+  },
+  "preserve": [
+    "Two parallel rails running across the sprite.",
+    "A narrow central strip between the rails.",
+    "Short connector tabs on both long edges at regular intervals.",
+    "The powered and unpowered textures must share the same silhouette and layout."
+  ],
+  "avoid": [
+    "Do not add curves, switches, bolts, labels, or extra machinery parts.",
+    "Do not change the rail spacing or place the powered color anywhere except the center strip."
+  ],
+  "faces": {
+    "minecraft:block/activator_rail": {
+      "part": "unlit rail strip",
+      "direction": "A top-down rail segment with two long brownish-grey metal bands, a darker central bridge, and small pale side contacts repeating along both edges."
+    },
+    "minecraft:block/activator_rail_on": {
+      "part": "powered rail strip",
+      "direction": "The same rail segment layout, but the central bridge is marked with a brighter red powered core while the twin rails and side contacts stay in place."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "bfef71c9536bd5b16028e8ddd652ce5276634dd061d13528364d2012f1bf7888",
+    "suggested_materials": [
+      "dark_oak"
+    ],
+    "generated": {
+      "family": "7c055a1d8651cc24599ef889ba5934f9b584e8524a14e478f0828d4ecde09d06",
+      "materials": "c23bb7cd8bfb51a256f9cc2df87ff66c0f0d159469fce35b37c1d4c5af202077",
+      "identity": "72e81505e0d9410ea91e8a2faf74de0c9770a165ee332fa653928a76644516b8",
+      "art_direction": "d5deff467c9bd3e220251e591b77b98435a903b1e5f5e40bc47e80a9e11434c0",
+      "preserve": "46a5be390477552133991cdb0a95953eb4a4e35c73852ff374a500d5a5493a06",
+      "avoid": "d20be89236abba3b22d6079f93df908f58ed5c414b6b16e3d8d560ed78c45dcb",
+      "faces": "38a169753a11fdfeca746ac7eac6617a11c4a36df460580ee7ec82aa396e9512",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

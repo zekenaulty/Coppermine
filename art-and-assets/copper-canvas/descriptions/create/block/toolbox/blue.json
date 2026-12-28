@@ -1,0 +1,62 @@
+{
+  "asset": "create:block/toolbox/blue",
+  "name": "Blue",
+  "family": "machinery.create",
+  "materials": [
+    "brass",
+    "andesite_alloy",
+    "honey_oak",
+    "iron"
+  ],
+  "identity": "A compact blue toolbox from Create, shown as a squat metal-and-wood carry case with a darker lid, a central body, and a small front latch/lock detail. Its silhouette is a simple rectangular box with visible seam lines and a few bright brass fittings, kept in the same positions so players read it as the toolbox item/block.",
+  "art_direction": {
+    "composition": "Use a dark blue-grey alloy shell as the main body, with warmer brown wooden paneling on the storage face and bright brass corner hardware and latch accents. Keep the form blocky and practical, with slightly chamfered edges and crisp joined panels rather than ornate decoration.",
+    "palette": "Muted indigo, charcoal blue, warm brown wood, and small flashes of polished brass. Shadows should sit in two or three compact shapes, with gentle worn highlights on handled edges and fittings.",
+    "details": "The front reads as a shallow inset panel with a lighter brown insert on the left and a narrow vertical hardware strip on the right, while the upper section is darker and more uniform. Let the brass elements feel like functional clamps and corner caps, and keep the body matte with subtle contact wear rather than glossy paint.",
+    "character": "Practical, sturdy, and workshop-made, with a slightly refined clockwork feel. It should look reliable and well-used, not delicate.",
+    "surface_finish": "Paint the main shell as matte dark metal with soft planar shifts, and reserve brighter shine for the brass hardware and exposed edges.",
+    "wood_treatment": "Give the wooden panel a straight-grain, hand-finished look with a few darker knots and clean rectangular borders."
+  },
+  "preserve": [
+    "Rectangular toolbox silhouette with top lid and lower body separation.",
+    "Brass fittings remain in the same places, including the small front lock/handle detail and corner accents.",
+    "The left/front wooden panel and the darker vertical side strip stay distinct and readable.",
+    "Overall blue-dominant industrial color balance with compact hardware highlights."
+  ],
+  "avoid": [
+    "Extra hinges, ports, vents, labels, or decorative emblems.",
+    "Rounded suitcase styling or soft fabric shapes.",
+    "Large surface rust, glowing parts, or added openings."
+  ],
+  "faces": {
+    "create:block/toolbox/blue": {
+      "part": "upper lid panel",
+      "direction": "A dark blue-grey top section with a narrow brass cap at the corners and a clean seam line suggesting the lid edge."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The sprite reads as a toolbox or carry case; the exact in-world opening state is not shown, so keep it closed and sealed."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "39dba5971d5c89c558b44f2946cc5c8ca20e3d1092a242c186097cf8e7431f0f",
+    "suggested_materials": [
+      "dark_blue_painted_metal"
+    ],
+    "generated": {
+      "family": "61fc734af76956d332587ffa16d1e4a9541cfec0fa2f5eff9505e5b03370f584",
+      "materials": "cd4ac859294701014fc9e6d01d7d90b6e748325f33c4f0f1cf45ead65ba44d52",
+      "identity": "6ddc35bfe15a1223bbe9586eb24115715ec4948ca98957b0350c3b3ac0157af9",
+      "art_direction": "049a73bcdbcb16cebd8f180b864e23de520f6fee629f98edc27269ecebb3a983",
+      "preserve": "46cb822459fff0ae965481ef3ae095e00f2ad0a0ed84a66c4cde2f438da6a645",
+      "avoid": "e06238b81d2d4989e25f7f050c0e242c20eee51f29bdb4869f9e1e3fe4773a2c",
+      "faces": "a380d5af45d36d7cd5dc0506b15de4dbaa1a655d0c9a293cdccf69d0041d0c11",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "50b3c3ab02f204a235c649c573bb84ed808e0ac38038ed51b1183a9fe8d7d64e"
+    }
+  }
+}
