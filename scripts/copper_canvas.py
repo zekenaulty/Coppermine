@@ -218,11 +218,12 @@ class Sources:
             self._json[name] = json.loads(self.raw(name)) if name in self.index else None
         return self._json[name]
 
-    def uses(self, namespace):
+    def uses(self, namespace, *, with_rotation=False):
         """{texture: [(part, side, uv)]}: every element face with an explicit uv in NAMESPACE's models, by the
-        texture it draws. Built once per namespace; regions() reads it for each texture."""
+        texture it draws. Description facts also need the face's UV rotation, as a fourth field."""
+        key = namespace, with_rotation
         with self._lock:
-            if namespace not in self._uses:
+            if key not in self._uses:
                 found = {}
                 prefix = f"assets/{namespace}/models/"
                 for name in self.index:
@@ -237,9 +238,12 @@ class Sources:
                                 value, depth = slots.get(value[1:]), depth + 1
                             if isinstance(value, str) and "uv" in face:
                                 texture = value if ":" in value else "minecraft:" + value
-                                found.setdefault(texture, []).append((part, side, face["uv"]))
-                self._uses[namespace] = found
-            return self._uses[namespace]
+                                use = (part, side, face["uv"])
+                                if with_rotation:
+                                    use += (face.get("rotation", 0),)
+                                found.setdefault(texture, []).append(use)
+                self._uses[key] = found
+            return self._uses[key]
 
     def tinted(self):
         """Vanilla textures a model face draws with a tintindex: the game colours them (leaves, grass, stems).
@@ -296,18 +300,19 @@ class Sources:
                 found.add(value if ":" in value else "minecraft:" + value)
         return found
 
-    def regions(self, texture):
+    def regions(self, texture, *, describe_turns=False):
         """The rectangles of a texture that its namespace's models sample, from their elements' face UVs, as
         [((x0, y0, x1, y1), "Element faces; ...")] in the texture's pixels, largest first. Faces sharing a
         rectangle are merged. Faces with no explicit uv (sampled by position) are left out."""
         namespace = texture.split(":", 1)[0]
-        width = self.image(texture).width
+        # UVs span 0..16 independently on each axis of one displayed frame.
+        width, height = self.image(texture).size
         found = {}
-        for part, side, uv in self.uses(namespace).get(texture, []):
-            u0, v0, u1, v1 = (round(c * width / 16) for c in uv)
+        for part, side, uv, turn in self.uses(namespace, with_rotation=True).get(texture, []):
+            u0, v0, u1, v1 = (round(c * size / 16) for c, size in zip(uv, (width, height, width, height), strict=True))
             rect = (min(u0, u1), min(v0, v1), max(u0, u1), max(v0, v1))
             if rect[2] > rect[0] and rect[3] > rect[1]:
-                found.setdefault(rect, {}).setdefault(part, set()).add(side)
+                found.setdefault(rect, {}).setdefault(part, set()).add((side, turn))
         # Models that share a texture often sample the same surface a pixel apart: merge mostly-overlapping rectangles.
         area = lambda r: (r[2] - r[0]) * (r[3] - r[1])
         merged = True
@@ -332,7 +337,17 @@ class Sources:
                 if merged:
                     break
         order = ["up", "down", "north", "south", "east", "west"]
-        return [(rect, "; ".join(f"{part} {', '.join(sorted(sides, key=order.index))}"
+
+        def face_labels(sides):
+            # Keep the old image guide wording and numbering. Describe all observed
+            # turns together when multiple faces share or overlap a rectangle.
+            for side in sorted({direction for direction, _ in sides}, key=order.index):
+                angles = sorted(turn for direction, turn in sides if direction == side)
+                if describe_turns and any(angles):
+                    side += " (UV " + "/".join(f"{angle}°" for angle in angles) + ")"
+                yield side
+
+        return [(rect, "; ".join(f"{part} {', '.join(face_labels(sides))}"
                                  for part, sides in sorted(parts.items())))
                 for rect, parts in sorted(found.items(), key=lambda kv: (-area(kv[0]), kv[0]))]
 
