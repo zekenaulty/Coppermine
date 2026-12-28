@@ -1022,7 +1022,7 @@ public final class NearbyWildsHomes {
                     // Same tick as the checks above: the destination is still exactly the terrain that was verified.
                     var arrival = HomeRelocation.arrivalAfterSwap(player, level, HomeRelocation.box(cloneMin, cloneMax),
                         () -> HubContent.goHome(player, HubContent.Home.WILDS, false));
-                    var failure = HomeRelocation.move(level, owner, cloneOrigin, cloneMin, cloneMax, home, bell);
+                    var failure = HomeRelocation.move(level, owner, cloneOrigin, cloneMin, cloneMax, home, bell, player);
                     if (failure.isPresent()) {
                         tell("Wilds base move stopped. " + failure.get());
                         return "Move failed";

@@ -127,14 +127,17 @@ public final class HomeMoveGameTests {
     }
 
     @GameTest(template = "test_room", batch = "home_move_requester")
-    public static void requesterKeepsOffsetAndAngledRespawnAcrossBothTrips(GameTestHelper h) {
+    public static void requesterKeepsOffsetAndAngledRespawnAcrossBothTrips(GameTestHelper h) throws IOException {
         var level = h.getLevel();
         var player = CopperlineGameTests.actor(level, new com.mojang.authlib.GameProfile(UUID.randomUUID(), "Mover"));
         var origin = h.absolutePos(new BlockPos(3, 2, 3));
-        var site = HomeRelocation.box(origin.offset(-2, -1, -2), origin.offset(2, 2, 2));
+        var min = origin.offset(-2, -1, -2);
+        var max = origin.offset(2, 1, 2);
+        var site = HomeRelocation.box(min, max);
         var feet = Vec3.atBottomCenterOf(origin.east());
         var spawn = origin.north();
-        var shift = new BlockPos(0, 10, 0);
+        var shift = new BlockPos(0, 3, 0);
+        var target = origin.offset(shift);
         player.setPos(feet);
         player.setYRot(62);
         player.setXRot(13);
@@ -164,9 +167,12 @@ public final class HomeMoveGameTests {
             "player and respawn must be checked independently");
 
         // The feet travel, but the player's side overlaps terrain just beyond the copied edge.
-        player.setPos(outside.add(-0.125, 0, 0));
+        var edge = outside.add(-0.125, 0, 0);
+        var top = max.offset(shift);
+        var room = HomeRelocation.Region.capture(level, min, top.east());
+        player.setPos(edge);
         var move = HomeRelocation.arrivalAfterSwap(player, level, site, visits::incrementAndGet);
-        level.setBlockAndUpdate(origin.east(3).offset(shift), Blocks.STONE.defaultBlockState());
+        level.setBlockAndUpdate(target.east(3), Blocks.STONE.defaultBlockState());
         HomeRelocation.carryPlayer(player, level, site, shift);
         move.run();
         h.assertTrue(visits.get() == 2, "move ignored a blocked shoulder at the edge");
@@ -178,6 +184,67 @@ public final class HomeMoveGameTests {
         HomeRelocation.carryPlayer(player, level, site.move(shift), shift.multiply(-1));
         undo.run();
         h.assertTrue(visits.get() == 3, "undo ignored restored stone at head height");
+
+        // Only the copied entrance is blocked. Looking at the untouched destination would allow the move.
+        var owner = HubContent.owner(player);
+        var registry = HubContent.Registry.of(level.getServer());
+        var wilds = HubContent.Home.WILDS;
+        var file = HomeRelocation.file(level.getServer(), owner);
+        registry.register(owner, wilds, origin);
+        registry.setArrival(owner, wilds, origin.west());
+        var original = registry.get(owner, wilds);
+        for (var floor : BlockPos.betweenClosed(origin.west().below(), origin.east(2).below())) {
+            level.setBlockAndUpdate(floor, Blocks.COPPER_BLOCK.defaultBlockState());
+            level.setBlockAndUpdate(floor.offset(shift), Blocks.DIRT.defaultBlockState());
+        }
+        level.setBlockAndUpdate(origin.west().above(), Blocks.STONE.defaultBlockState());
+        player.setPos(edge);
+        var before = states(level, min, top);
+        var failure = HomeRelocation.move(level, owner, origin, min, max, target, null, player);
+        h.assertTrue(failure.orElse("").contains("both blocked"), "unsafe move was not refused: " + failure);
+        h.assertTrue(original.equals(registry.get(owner, wilds)) && !Files.exists(file)
+                && states(level, min, top).equals(before) && player.position().equals(edge)
+                && spawn.equals(player.getRespawnPosition()), "refused move changed the sites, player or undo");
+
+        // Clearing only the shoulder permits a retry even though the entrance remains blocked.
+        level.removeBlock(target.east(3), false);
+        failure = HomeRelocation.move(level, owner, origin, min, max, target, null, player);
+        h.assertTrue(failure.isEmpty(), "clear offset could not retry the move: " + failure);
+        var moved = registry.get(owner, wilds);
+        var saved = Files.readAllBytes(file);
+        // The actor isn't in the server's player list. Carry it as the server would, then dig out both columns.
+        HomeRelocation.carryPlayer(player, level, site, shift);
+        level.removeBlock(target.east().above(), false);
+        level.removeBlock(target.west().above(), false);
+        var hole = Vec3.atBottomCenterOf(target.east());
+        player.setPos(hole);
+        h.assertTrue(moved.pos().equals(target.west()) && HubContent.safeHome(level, moved.pos())
+                && HubContent.safeHome(level, original.pos()), "both live entrances should be clear");
+        var edited = states(level, min, top);
+        failure = HomeRelocation.revert(level, owner, player);
+        h.assertTrue(failure.orElse("").contains("both blocked"), "undo ignored the saved obstruction: " + failure);
+        h.assertTrue(moved.equals(registry.get(owner, wilds)) && java.util.Arrays.equals(saved, Files.readAllBytes(file))
+                && states(level, min, top).equals(edited) && player.position().equals(hole)
+                && spawn.offset(shift).equals(player.getRespawnPosition()), "refused undo changed edits, player or snapshot");
+
+        player.setPos(Vec3.atBottomCenterOf(target));
+        failure = HomeRelocation.revert(level, owner, player);
+        h.assertTrue(failure.isEmpty() && original.equals(registry.get(owner, wilds)) && !Files.exists(file)
+                && states(level, min, top).equals(before), "clear retry did not restore both sites: " + failure);
+
+        // A safe saved entrance still permits both trips with a blocked offset, even after a live edit.
+        level.removeBlock(origin.west().above(), false);
+        level.setBlockAndUpdate(target.east(3), Blocks.STONE.defaultBlockState());
+        player.setPos(edge);
+        failure = HomeRelocation.move(level, owner, origin, min, max, target, null, player);
+        h.assertTrue(failure.isEmpty(), "move refused the clear entrance: " + failure);
+        level.removeBlock(target.east().above(), false);
+        level.setBlockAndUpdate(target.west().above(), Blocks.STONE.defaultBlockState());
+        player.setPos(hole);
+        failure = HomeRelocation.revert(level, owner, player);
+        h.assertTrue(failure.isEmpty() && HubContent.safeHome(level, original.pos()) && !Files.exists(file),
+            "undo refused the saved clear entrance: " + failure);
+        room.place(level, min);
         h.succeed();
     }
 
