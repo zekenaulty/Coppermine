@@ -1948,6 +1948,8 @@
   "gui.coppermine.toolmaking.status.43": "Make room for %s stacks of change",
   "gui.coppermine.toolmaking.status.43.one": "Make room for 1 stack of change",
   "gui.coppermine.toolmaking.status.43.short": "Make room for change",
+  "gui.coppermine.toolmaking.armor.no_gain": "No stat or core gain from this metal. Check other materials.",
+  "gui.coppermine.toolmaking.armor.no_gain_short": "No gain • Check other metals",
   "gui.coppermine.toolmaking.status.44": "Nothing to mend \u00b7 this only repairs",
   "item.coppermine.flintlock_cartridge": "Flintlock Cartridge",
   "item.coppermine.flintlock_barrel": "Reinforced Barrel",
