@@ -1,0 +1,56 @@
+{
+  "asset": "minecraft:block/brain_coral_block",
+  "name": "Brain Coral Block",
+  "family": "flora.blocks",
+  "materials": [
+    "organic"
+  ],
+  "identity": "A solid brain coral block: an irregular living mass with no openings, fittings or separate parts, read as a single cube-like terrain block. Its surface is an all-over organic coral lattice of rounded lobes and channels that continues across the full texture.",
+  "art_direction": {
+    "composition": "Build a dense, repeating coral surface from chunky rounded patches that interlock like swollen ridges and shallow grooves, keeping the block visually continuous on all sides. The painting should feel soft-edged but still angular enough to read in voxel form, with the forms shifting subtly rather than repeating mechanically.",
+    "palette": "Use saturated coral magenta and pinks, with darker raspberry shadows in recesses and lighter warm pink highlights on raised lobes. Keep the colour lively and tropical, with only small value changes so the block stays vivid and readable at game distance.",
+    "details": "Paint the texture as an even field of fleshy coral knobs and branching seams, with no distinct symbol or focal motif. Let the darker shapes tuck into the channels between lobes, while the brighter planes catch the top edges and rounded crowns.",
+    "character": "Fresh, living, and slightly plush in character, like a vibrant reef growth viewed very close up. It should feel organic and wet without looking glossy or slimy.",
+    "surface_rhythm": "Vary the coral lobes across the tile so the mass feels natural and grown, not tiled or patterned.",
+    "shadowing": "Group shadows into a few soft, bold shapes lodged in the grooves, leaving the upper planes bright and open."
+  },
+  "preserve": [
+    "A single solid cube-like block with no openings, ports, or attached hardware.",
+    "An all-over organic coral surface that reads as brain coral rather than stone or fabric.",
+    "Magenta-pink coloration and a soft, rounded reef texture across the full sprite."
+  ],
+  "avoid": [
+    "Hard mechanical edges, seams, boards, bricks, or any manufactured look.",
+    "Clear holes, sockets, eyes, faces, or protruding limbs.",
+    "Large contrasting motifs, stripes, or repeating wallpaper patterns."
+  ],
+  "faces": {
+    "minecraft:block/brain_coral_block": {
+      "part": "full block surface",
+      "direction": "A continuous coral skin of rounded lobes, shallow channels, and nested folds spreads edge to edge, with brighter pink crowns and deeper magenta recesses."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "ddb0a199a02c74288db717ab97fdda800098d6f271ed2e13daa39c87b91cf4bd",
+    "suggested_materials": [
+      "coral"
+    ],
+    "generated": {
+      "family": "f617b09d96a69b974775be3dbff4764fd6d54f7767c4fa8844dab519b1f83f4d",
+      "materials": "2ad15e2361d7e15e21eea0c46223c7ed112e77afa6196affed26e0d8bd363dc7",
+      "identity": "b56add43fc8fe7c10126e6a8e3d778f49f9b8de2eb8b417244e4b73317897b4b",
+      "art_direction": "e9922b8d9a9d08e50f3b0764cc270f4746b9bc0ca82f09c6d27169db91f977af",
+      "preserve": "84148dfa0ec19364842090486f705d1760011fb4a0034b447aa60a130108e009",
+      "avoid": "68c5ad471e76b20b26002683dfcbdff492910856916a69824dc7fea5721ff2db",
+      "faces": "0d49a1e8c64220d09e071c6a0453ee1034f9e01f4428498d8154732d4914fd5c",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

@@ -1,0 +1,70 @@
+{
+  "asset": "minecraft:block/cherry_door",
+  "name": "Cherry Door",
+  "family": "architecture.doors",
+  "materials": [
+    "honey_oak",
+    "paper",
+    "glass"
+  ],
+  "identity": "A cherry wood door in two stacked halves, with the lower panel carrying the handle and the upper panel carrying the glazed opening. It reads as a hinged full-height leaf with a pale cherry frame, central boards, and a small rectangular window cutout in the top half.",
+  "art_direction": {
+    "composition": "Paint the leaf as a flat, front-on timber door with softly faceted cherry boards, a lighter frame, and the same panel structure continuing cleanly from top to bottom. Keep the upper window opening and its inner glazing distinct, and let the lower half stay solid except for the small centered handle area.",
+    "palette": "Use pale cherry pinks and blush beige for the wood, with slightly warmer rose shadows in the board seams and a soft creamy highlight on raised edges. The window should stay light and translucent rather than bright, with only a restrained cool tint.",
+    "details": "The lower texture shows uninterrupted vertical boards with a narrow central handle inset and subtle edge framing. The upper texture shows the door’s small rectangular glazed opening near the upper center, surrounded by matching cherry boards and frame pieces that align with the lower half.",
+    "character": "Delicate and refined, like polished blossom wood with a light artisan finish. Keep it calm and domestic rather than ornate, with crisp join lines and gentle wear at edges.",
+    "wood_grain": "Suggest fine, vertical grain and faint plank joins without heavy knots, so the surface feels smooth and newly made.",
+    "glazing": "Treat the top opening as a pale glass inset with soft streaks and a clean rectangular rim, not a deep recess.",
+    "metal_fittings": "Keep any latch or handle tiny and understated, centered on the lower half, with no extra straps or hardware."
+  },
+  "preserve": [
+    "Two separate textures: lower half and upper half of one full door.",
+    "A rectangular window opening in the upper half, positioned near the center.",
+    "A small handle area on the lower half, centered below the midline.",
+    "Vertical door orientation and a flat, readable silhouette for a two-block-tall leaf.",
+    "Matching frame and panel language continuing from the upper half into the lower half."
+  ],
+  "avoid": [
+    "Adding extra windows, extra panels, or additional openings.",
+    "Turning the door into a double-door pair or changing the placement of the existing handle or opening.",
+    "Heavy metal straps, hinges, or decorative hardware that the original does not show."
+  ],
+  "faces": {
+    "minecraft:block/cherry_door_bottom": {
+      "part": "lower door half",
+      "direction": "A front-on lower panel of pale cherry wood with vertical boards, a centered handle area, and the continuing frame around the edges; it is solid wood with no opening.",
+      "linked": "minecraft:block/cherry_door_top"
+    },
+    "minecraft:block/cherry_door_top": {
+      "part": "upper door half",
+      "direction": "A front-on upper panel of pale cherry wood with the matching frame and a small rectangular glazed opening near the center, surrounded by solid boards."
+    },
+    "minecraft:item/cherry_door": {
+      "part": "inventory icon",
+      "direction": "A compact full-door icon showing the pale cherry frame and panels with the upper rectangular opening and lower solid section, simplified for item display."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The item sprite is very simplified and may represent the door as an inventory icon rather than a full assembled view."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "dbb5ea1afd03c56678a8107e1d7e3ff8e1879ce78d4f83f159ba6ee0b66bac3f",
+    "suggested_materials": [],
+    "generated": {
+      "family": "4ee92eea3ddf485778edf1ce562c585b4af38114afdbc3ef1c8fa80cc8d98868",
+      "materials": "ce5aa17df9faa11ec9c62a715caeb587ed0b50f4a8dc0902091e2f0bc4f905df",
+      "identity": "5f3867cbcdb460ab1c5bc36412f71d1fd38c705e3990e3000453860aa0ef78a3",
+      "art_direction": "27719fbf831a0823c87292748d57f0950755ad2749c5890414734113ff2950cd",
+      "preserve": "330bf401f3fcc710eafb0e33f283b177871b83e39e1757d49d91b440bb801c4c",
+      "avoid": "c595f4cf35bfe06a0a16e14ee36c1dc6f2702305e15765438c3536309cb7ac68",
+      "faces": "1e727b85523a60ced07cc00aa30d1b81f1c0336fc35a645ca81868ff8839e121",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "ac9ca678081a63f252b6829c87b5b780319e798e4129332151994c17a5cffa0a"
+    }
+  }
+}

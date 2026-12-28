@@ -1,0 +1,59 @@
+{
+  "asset": "minecraft:block/purple_glazed_terracotta",
+  "name": "Purple Glazed Terracotta",
+  "family": "architecture.masonry",
+  "materials": [
+    "fired_clay"
+  ],
+  "identity": "A glazed terracotta block in a purple ceramic pattern, meant to read as a continuous decorative tile when placed on any face. The sprite is a single square atlas texture used for all six sides, with no openings, hardware, or separate parts.",
+  "art_direction": {
+    "composition": "Build a bold, rotationally balanced ceramic motif from angular purple bands and inset dark joints, keeping the design flat and tile-like rather than pictorial. Use clean mirrored geometry with one central figure and corner turns so the face reads as a seamless ornamental block.",
+    "palette": "Deep violet and amethyst dominate, with lavender highlights and near-black charcoal seams for contrast. Keep the palette saturated but slightly muted by matte clay depth.",
+    "details": "Paint broad interlocking purple shapes with crisp edges, broken by dark cross-shaped recesses and lighter lavender facets. The surface should feel glazed yet subdued, with subtle hand-painted variation and no literal scene elements.",
+    "character": "Regal and geometric, like a ceremonial tile from an arcane workshop or temple floor. It should feel precise, ornamented, and slightly mechanical in its symmetry.",
+    "surface": "Keep the pattern evenly distributed to all sides, as a repeating ceramic ornament rather than a directional image.",
+    "finish": "Suggest a soft glazed sheen only through gentle value shifts and bright facets, not through reflections or shine streaks."
+  },
+  "preserve": [
+    "Single 16x16 texture used on all six faces.",
+    "Continuous purple glazed terracotta pattern with dark interlocking seams.",
+    "No openings, frames, fittings, or separate mechanical parts."
+  ],
+  "avoid": [
+    "Do not turn the tile into fabric, stone brick, metal paneling, or a pictorial emblem.",
+    "Do not add borders, text, cracks as damage, or any face-specific opening."
+  ],
+  "faces": {
+    "minecraft:block/purple_glazed_terracotta": {
+      "part": "full tile face",
+      "direction": "A seamless ceramic surface of angular purple bands and blocks, with a dark central cross-like seam and lighter lavender patches stepping around it. The whole 16x16 square reads as one glazed fired-clay ornament with no opening, glass, or fire.",
+      "preserve": [
+        "Smooth painted curves and diagonals: where the guide shows a staircase of squares, paint the curve, swirl or slanted edge it stands for, in the same place and meeting the edges at the same points"
+      ],
+      "avoid": [
+        "Squares or stair-steps copied from the guide's pixels"
+      ]
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "657e6733c2c77345c6444f0f29ac3fd7a05b300bd25de67c2b94b920e7618ed5",
+    "suggested_materials": [],
+    "generated": {
+      "family": "87b90911a81fefaedf4db215bb65e87d301d5122c4a7e013a3279aef77b72022",
+      "materials": "f3f163973ee992972bdcbaca26f3e2b9fc2176e66498d13dbaba595bee65016b",
+      "identity": "19d2d9c5ef6c21e8e1fcad425748ba14a0236888d610545a4f962bdb032b8e82",
+      "art_direction": "e7636b9aa32f700a9cfe442419d19a5063d162ba90345c5ed6ff794a8546647c",
+      "preserve": "d625655521339b2a82eee7916d5c7a465cb1ae8f4da58d8bec64e92885917eab",
+      "avoid": "b8bc08588eb6944711a8b062adb55674d0025c0eeee6d5f77c0c5f9579880c46",
+      "faces": "5005fb9cd645ec6b707e415bb6bb8593e065ca167a428f01489fa35db79dcc14",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

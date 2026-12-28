@@ -1,0 +1,59 @@
+{
+  "asset": "minecraft:entity/zombie_villager/profession/toolsmith",
+  "name": "Toolsmith",
+  "family": "creatures.folk",
+  "materials": [
+    "leather",
+    "wool",
+    "skin"
+  ],
+  "identity": "Zombie villager profession layer for the toolsmith, showing only the robe and its work gear accents over the base zombie villager skin.",
+  "art_direction": {
+    "composition": "A compact dark robe layer with a broad chest panel and a low hanging hem, painted as an overlay that leaves the rest of the body empty. The silhouette is heavy and practical, with small squared shoulder and sleeve forms that read as a smith’s work garment.",
+    "palette": "Mostly near-black umber and deep brown, with muted chestnut highlights and a few pale grey-beige metal-like trim notes.",
+    "details": "The robe should feel worn and functional rather than decorative, with blocky folds, simple seam breaks, and subtle darker overlap shadows at the shoulders and torso. Keep the layer small and readable, like an apprentice’s apron-robe for a village smith.",
+    "character": "Sturdy, utilitarian, and a little soot-darkened, as if meant for hot workshops and heavy tools rather than ceremony.",
+    "overlay_handling": "Paint only the robe layer pieces; everything not covered by the layer stays transparent so the underlying zombie villager body can show through.",
+    "surface_treatment": "Use soft hand-painted shading with chunky angular folds and a few bright worn edges, but avoid any added symbols or ornament."
+  },
+  "preserve": [
+    "This is the toolsmith profession layer for a zombie villager.",
+    "Only the robe overlay is present in this texture; the rest of the skin is not painted here.",
+    "The robe has a short, blocky silhouette centered on the torso with small shoulder and sleeve projections."
+  ],
+  "avoid": [
+    "Do not add pockets, belts, buttons, logos, tools, or extra straps that are not visible in the sprite.",
+    "Do not turn the overlay into a full outfit covering body parts it does not own."
+  ],
+  "faces": {
+    "minecraft:entity/zombie_villager/profession/toolsmith": {
+      "part": "robe overlay",
+      "direction": "A compact dark robe/apron layer with a broad torso mass, short sleeve shapes, and a low hem, all painted as separate overlay pieces on transparent background. By part: robe: A work robe or apron layer in dark cloth tones, with simple folded massing and a few muted trim accents, leaving the underlying body untouched elsewhere."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The small pale trim on one side may be a cuff, seam highlight, or metallic toolsmith accent; keep it understated and non-specific."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "99196167de2438e59afc172617ae9acc82ba22b606c972768cc090c2ae607c04",
+    "suggested_materials": [
+      "dark cloth"
+    ],
+    "generated": {
+      "family": "8c6cfbe9005638c555a2ae2fb007d583396ec618959c09c5b9060d6dfcd3c63a",
+      "materials": "49934c2adc8b6295484aaf23b7d88a52e69dd42dd8fee326676edc05289f65a5",
+      "identity": "23e7f004df7844f53becd1e3f6203c93e2c34242d326e1bd24937bb9b4af4b5e",
+      "art_direction": "3d55faa3dc4b977ebb5a62ae7830415716b7691fb08e736bf5ba5ed73422eadf",
+      "preserve": "7dd181b3b9353cb969f5e6758b1088b4c930b52a70564a358cdee4c0c81e4b9a",
+      "avoid": "11736c333254caa1e8b5c261725c059be7dcfd5c1031ce52a2a96c3f778009f5",
+      "faces": "8210bafa743a4dadb6eddc1564f7ca4aa6edb03e4ba4bb1e0f670d7d5fc0359f",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "b750b9250584d8492d3ed4d56b838c9fb16f55966f0dd6fd452cdc2dda74d56b"
+    }
+  }
+}

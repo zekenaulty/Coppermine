@@ -1,0 +1,56 @@
+{
+  "asset": "minecraft:entity/chest/normal_left",
+  "name": "Normal Left",
+  "family": "architecture.models",
+  "materials": [
+    "honey_oak",
+    "forged_iron"
+  ],
+  "identity": "Left half of a standard chest, shown as a two-part lid-over-body furniture texture with the latch offset toward the right edge. It has a broad upper lid, a smaller lower chest body, and a small metal lock area on the front.",
+  "art_direction": {
+    "composition": "A compact front-on chest skin with a two-block-tall silhouette implied by the lid on top and the body below, plus a narrow central lock strip and the left-side hinge/lid split preserved in place. The artist should keep the strong rectangular chest outline, the visible seam between lid and base, and the rightward lock position that identifies this as the left chest half.",
+    "palette": "Warm honey oak boards dominate, with darker brown shadow planes and thin black-brown seam lines. The lock is cool grey iron with slightly brighter worn edges, giving a restrained mechanical contrast.",
+    "details": "Paint the lid as darker, more shaded oak than the base, with broad plank faces and a narrow top band. The body should read as slightly lighter oak with simple panel divisions, while the lock is a small squared metal insert with a subdued graphite core and pale highlights.",
+    "character": "Solid, utilitarian, and a little aged, like a well-used storage chest in a workshop or attic. Keep the wood plain and sturdy rather than ornate, with only modest wear at joints and corners.",
+    "lighting": "Use even orthographic lighting with only small contact shadows under the lid seam and around the lock.",
+    "surface_treatment": "Let the wood grain be visible but restrained, with board edges and joints doing most of the reading."
+  },
+  "preserve": [
+    "Chest as a storage block half, not a barrel or crate.",
+    "Upper lid over lower body arrangement.",
+    "Small metal lock positioned on the front-right area of the left chest half.",
+    "Rectangular, blocky silhouette with the original seam and panel layout."
+  ],
+  "avoid": [
+    "Adding new handles, straps, hinges, or extra openings.",
+    "Turning the lock into a large decorative plate.",
+    "Changing the part into a full single chest or a different container."
+  ],
+  "faces": {
+    "minecraft:entity/chest/normal_left": {
+      "part": "lid",
+      "direction": "A dark honey-oak lid with two broad board sections, a narrow darker seam band, and a slightly heavier shaded front edge; the wood reads as the top opening piece with no extra fittings. By part: lid: The lid is the upper wooden chest shell, painted as dark honey oak boards with a sturdy, slightly shadowed top face; lock: The lock is the small iron latch fitting, shown as a compact grey metal piece with darker core shading and worn highlights; bottom: The bottom is the lower wooden storage body, painted as plain honey-oak planks with darker seams and a heavier base edge."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "89486be99a78d125818f10c03a88eb36207ebdc463c1cbd4ef71674f6a733404",
+    "suggested_materials": [],
+    "generated": {
+      "family": "ce3c7fe53f8ce5a9de11a0c8a7cecc39a27d88fd447c072d6413db182e3b8857",
+      "materials": "2cbaf6a817c70b8f5c6bfa3ccaf2734d0e9143348b2d26e7dc2a887d0860db65",
+      "identity": "c36f9b4764ae0158841d53a58eee03aae8b390d02d9e023decd9d51f82d8503d",
+      "art_direction": "bcc342c8629cf07c459556bbe0ad1a7499617169be536686069d02f5b13b1d49",
+      "preserve": "b4ef8b02f17a232b414bb6cfce7b2831f68be7f33b07f2a94ffc8cf4e7512715",
+      "avoid": "5563b91b75f5c82ba7e1d0a66cc76f378f75bdcde6cac18a8232244fc6026e82",
+      "faces": "63e0080e2eac4816c3deba4dd25e983e27a572f274b099963a5433cc8062bae4",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

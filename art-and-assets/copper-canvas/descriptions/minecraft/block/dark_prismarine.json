@@ -1,0 +1,55 @@
+{
+  "asset": "minecraft:block/dark_prismarine",
+  "name": "Dark Prismarine",
+  "family": "architecture.masonry",
+  "materials": [
+    "stone"
+  ],
+  "identity": "A dark prismarine block: a full cube of dense, sea-toned masonry with no openings, fittings, or directional features. The same mottled surface covers every face, so the block reads as a uniform solid when repeated.",
+  "art_direction": {
+    "composition": "Build it as a compact, repeating stone-like cube with broad broken facets and uneven tile-like patches, keeping the surface busy but not patterned into visible seams. Use chunky angular shapes and subtle block-edge breakup so it feels carved and mineral rather than painted.",
+    "palette": "Deep teal-green and blue-green with muted dark sea shadows, balanced by a few slightly lighter jade patches and very restrained black-green recesses.",
+    "details": "The sprite shows an all-over mosaic of irregular rectangular stone patches with soft-edged transitions and dark seams, evenly filling the square. Keep the look heavy, wet-cold, and mineral, with no emblem, frame, vent, or inset feature.",
+    "character": "A fortified abyssal stone with a quiet, ancient, underwater feel—dense, engineered, and slightly alien, but still clearly a block of dressed masonry.",
+    "surface_rhythm": "Vary the patch sizes subtly so the face feels hand-laid and weathered, not tiled by a strict grid.",
+    "lighting": "Let the lighter facets catch just enough inked highlight to break the darkness, while keeping the overall value low and calm."
+  },
+  "preserve": [
+    "A single solid cube with no openings, borders, hardware, or relief features.",
+    "The same texture reading on all six faces.",
+    "The overall dark teal-green prismarine identity and mottled blocky surface."
+  ],
+  "avoid": [
+    "Do not add cracks large enough to imply damage stages or separate bricks.",
+    "Do not introduce seams, symbols, or underwater motifs beyond the existing mineral mottling."
+  ],
+  "faces": {
+    "minecraft:block/dark_prismarine": {
+      "part": "all-over cube face",
+      "direction": "A dense field of dark teal stone patches and seams fills the entire square, with irregular blocky mottling and a few slightly lighter facets breaking the surface. It reads as a continuous mineral skin with no opening, frame, or special inset."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "53814408006c1f1688705c3104c7905a72edce35d906c6648343bc4dffe3c7f1",
+    "suggested_materials": [
+      "prismarine"
+    ],
+    "generated": {
+      "family": "87b90911a81fefaedf4db215bb65e87d301d5122c4a7e013a3279aef77b72022",
+      "materials": "055ef6a5030cff1d5ab2e6a20bebad1cbc2e59179318e9d5b78d9f1140ac1360",
+      "identity": "98dd43119fa0598e5003a7fa9caf0e7915418ad260b4fdfdfa2ab5b672346464",
+      "art_direction": "273c622ad6716a929fbdbf38bf97194af85f4bded4542d80d9e0fab4eefee1be",
+      "preserve": "c81674903b4b7f2384ee18d977cfc1133515debf55324c4f8ad89e3cbc0d6ef8",
+      "avoid": "704d33f5f435ebf6e5820d4cb0af81a41bb049e6ac37ae38d45f1d02f506bbf2",
+      "faces": "8cb783bde57f466c1d67d5d76eee3566bd737847d4567f9c5f0150f3a0a7e958",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

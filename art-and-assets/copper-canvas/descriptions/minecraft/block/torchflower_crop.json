@@ -1,0 +1,61 @@
+{
+  "asset": "minecraft:block/torchflower_crop",
+  "name": "Torchflower Crop",
+  "family": "flora.plants",
+  "materials": [
+    "organic",
+    "foliage"
+  ],
+  "identity": "A tiny torchflower crop sprout, seen as a cut-out plant sprite that stays low and centered with a short stem and, in the later stage, a small flower bud and side leaves. Its silhouette is sparse and vertical, with the plant occupying only the lower middle of the square and transparent space everywhere else.",
+  "art_direction": {
+    "composition": "Paint it as a simple voxel plant with one compact stem cluster and a few angular leaves that spread a little wider in the mature stage. Keep the growth readable at a glance: stage 0 is mostly stem and leaf mass, while stage 1 adds a pale blossom bud atop the stem.",
+    "palette": "Use deep garden greens for the stem and leaves, then introduce a soft torchflower yellow at the top in the later stage, with subtle teal-green shading and a little darker green in overlaps.",
+    "details": "The sprite is transparent around the plant, with no pot, soil patch, or ground tile. The mature version adds a small upright flower head while preserving the same low, cut-out growth shape.",
+    "character": "Make it feel like a carefully tended clockwork-garden sprout: neat, clean, and slightly stylised rather than wild. The forms should be crisp and youthful, with a gentle luminous quality in the blossom stage.",
+    "shading": "Use compact shadow shapes under overlapping leaves and at the stem base, with brighter upper edges on the leaf planes.",
+    "growth_contrast": "Stage 0 should look like an unopened seedling; stage 1 should read as the same plant with a clearly emerged yellow flower tip."
+  },
+  "preserve": [
+    "A single small plant occupying only the lower center of the tile.",
+    "Transparent empty space around the plant.",
+    "The same basic stem-and-leaf silhouette across both stages, with stage 1 adding the bloom."
+  ],
+  "avoid": [
+    "Any pot, dirt mound, or background tile.",
+    "Large blossoms, extra buds, or sprawling vines.",
+    "Repeated decorative motifs or scene elements."
+  ],
+  "faces": {
+    "minecraft:block/torchflower_crop_stage0": {
+      "part": "full cut-out sprout",
+      "direction": "A tiny young plant with a short dark-green stem and a few compact leaves clustered near the base, filling only the lower middle of the square and leaving the rest transparent."
+    },
+    "minecraft:block/torchflower_crop_stage1": {
+      "part": "full cut-out sprout with bloom",
+      "direction": "A slightly taller young plant with the same green stem and leaves, now topped by a small pale yellow flower bud that sits just above the leaf cluster."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The exact botanical species details beyond a torchflower-like crop sprout."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "4ba53442c61ef3eef3e490a9ab76a9243feed49641e30297417db028d410a69c",
+    "suggested_materials": [],
+    "generated": {
+      "family": "f617b09d96a69b974775be3dbff4764fd6d54f7767c4fa8844dab519b1f83f4d",
+      "materials": "775fe30ab48965955a57556ae62654eed960bb25eb0b207e5f33df86c1a26de3",
+      "identity": "6bd2c8f6474f615b410f22a9811d8b93df5c4d411c63b42534c36c3461328892",
+      "art_direction": "160588d4ad534b67446336baf8400795152d73a3cb4c54b98b0f0d6f7b636247",
+      "preserve": "f7dfa050e45472ff7bb1944b0347c11b316e8d2ac0eabec14e8de7b3d990a2a9",
+      "avoid": "cedda9d12d5d21398fe7a8b60ec09ca2a0c5d194e462feb0acf4930f0412c130",
+      "faces": "03ed11baaec017d26013570dcc599c5981db6fd4e101f94512ed9b1ff5410206",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "a4030a83add91e3fe82c3fbae37db879796433fb8a30f0b854b2a98a79b3f652"
+    }
+  }
+}

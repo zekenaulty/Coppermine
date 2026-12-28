@@ -1,0 +1,59 @@
+{
+  "asset": "lootr:chest",
+  "name": "Chest",
+  "family": "architecture.models",
+  "materials": [
+    "honey_oak",
+    "gold"
+  ],
+  "identity": "A loot chest: a hinged wooden storage box with a lifted lid, a centered front lock, and a lower body wrapped in darker trim. The texture must keep the chest’s boxy silhouette, the lid-and-base split, and the latch placed at the front center.",
+  "art_direction": {
+    "composition": "Paint it as a compact hand-built chest of honey oak boards with darkened seams and a bright brass binding strip that reads across the lid and body. Keep the lid broad and top-heavy, the lower half squat and sturdy, and the lock as the strongest focal point on the front face.",
+    "palette": "A bright polished gold band frames every edge of the lid and body: that gold frame is how a player knows the chest still holds loot, so it stays bright, clean and unmistakable at a distance, against the pack's warm chest wood.",
+    "details": "The lid should read as a separate top section with wood grain running across its panels and a thin brass edge band tying it to the base. The lock is a small bright brass fitting at the front center, and the lower body should feel heavier and darker, with tidy joints and worn corners.",
+    "character": "Sturdy, well-kept, and slightly old-fashioned, like frontier storage hardware with polished working metal and smoke-darkened wood. It should feel practical rather than decorative, with a compact mechanical charm.",
+    "surface_finish": "Use hand-painted wood grain with angular facet shading and only small contact shadows under the lid edge, trim, and lock.",
+    "metal_treatment": "Make the brass fittings bright on raised edges and warmer-duller in recesses, but keep them slim and functional."
+  },
+  "preserve": [
+    "Chest-shaped storage box silhouette.",
+    "Distinct lid on top and lower body beneath it.",
+    "Front-center lock placement and scale.",
+    "Brass banding that continues visually across the lid and body.",
+    "No new openings, handles, or side fittings."
+  ],
+  "avoid": [
+    "Adding decorative carvings, labels, or extra straps.",
+    "Changing the chest into a barrel, crate, or cabinet.",
+    "Moving the lock or turning it into a keyhole-only detail."
+  ],
+  "faces": {
+    "lootr:chest": {
+      "part": "lid and upper rim",
+      "direction": "A broad dark-wood lid with a central darker panel, lighter amber edging, and thin brass trim crossing the front edge; the lid reads as hinged and slightly lifted from the base, with no opening cut through it. By part: lid: Upper storage lid: a hinged wooden top panel with darker center boards and brass edging, painted as the chest’s top section; lock: Front latch: a small bright brass lock assembly centered on the front, the sharpest metal feature; bottom: Lower chest body: the heavy wooden base with darker plank faces, worn corners, and brass trim around its edges."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The exact in-world opening state is read through the lid separation rather than visible hinges; preserve the existing lid geometry without inventing hinge hardware."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "0311eab1f520a3d5c8c11ed118d330090b9d2cc784356639a1178cc11499ea40",
+    "suggested_materials": [],
+    "generated": {
+      "family": "ce3c7fe53f8ce5a9de11a0c8a7cecc39a27d88fd447c072d6413db182e3b8857",
+      "materials": "a107e1ee9a1fb20afed96d2fac15fb6f13681cbd50add598ec52b81ad42f2faf",
+      "identity": "7428cbf29a2de2d44c65efdedde338334793876a05e1a786ac8d1371da8b9625",
+      "art_direction": "75203a87c2c956738fce1aaf8a98b02c9db6a09709508bd136a293e882506e46",
+      "preserve": "bffa589d34181c731e25447a9067aadcde642f2c3e7a5b5c5fc5579fc28d5114",
+      "avoid": "90d4204473c419bba39e89c7a955b7234df6aca667d515ced6cb4ece650f5df1",
+      "faces": "ea3d5fe2bffab36fbb2fd8bbbba512725148b3aeb4ec786ebe3673f060ca4797",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "a6e40485b0cd53a631f150384bdfe3a8e362ed1c784b118b6528d16869ccb338"
+    }
+  }
+}

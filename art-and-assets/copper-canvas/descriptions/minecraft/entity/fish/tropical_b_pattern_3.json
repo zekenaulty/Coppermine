@@ -1,0 +1,58 @@
+{
+  "asset": "minecraft:entity/fish/tropical_b_pattern_3",
+  "name": "Tropical B Pattern 3",
+  "family": "creatures.beasts",
+  "materials": [
+    "organic"
+  ],
+  "identity": "A tropical fish pattern layer for the tropical fish model, with a compact pale body, a small top fin, a larger forked tail, and a little bottom fin. It must read as a white-and-light-grey ornamental fish skin laid onto the base tropical_b fish shape, with the parts staying in the same places and proportions the game expects.",
+  "art_direction": {
+    "composition": "Paint the fish as a small, bright pale body with the tail sweeping to the right and the fins tucked close to the silhouette. Keep the form simple and readable, using the model’s existing fish-part layout rather than adding any new markings or structure.",
+    "palette": "Mostly chalk white and cool light grey, with only soft tonal shifts and a faintly luminous aquarium feel. Let the palette stay clean and light so the pattern reads clearly against the base fish layer.",
+    "details": "Use gentle grey shading to separate the body from the fins and to give the tail a slightly fuller, softer edge. The pattern should feel crisp and ornamental, but still like a real fish body rather than a graphic emblem.",
+    "character": "Delicate, pale, and slightly elegant, like a light-reflecting tropical reef fish seen in clear water.",
+    "readability": "Keep the fins small and distinct, and preserve the fish’s compact silhouette so the pattern is instantly recognisable in-game.",
+    "surface": "Use subtle hand-painted shading only; no speckles, stripes, or extra motifs beyond the observed pale patchwork."
+  },
+  "preserve": [
+    "The object is a tropical fish pattern layer for the tropical fish model.",
+    "Keep the top fin, tail, body, and bottom fin in their original positions and proportions.",
+    "Preserve the fish’s compact silhouette and the rightward tail flow.",
+    "Leave the rest of the layer empty outside the painted fish parts."
+  ],
+  "avoid": [
+    "Adding any new fins, eyes, stripes, spots, or decorative marks not shown.",
+    "Turning the pattern into a whole fish icon or a background image.",
+    "Changing the placement of the fins or tail."
+  ],
+  "faces": {
+    "minecraft:entity/fish/tropical_b_pattern_3": {
+      "part": "top fin",
+      "direction": "A small pale fin segment with mostly white paint and a little cool grey shading, narrow and tucked close to the fish’s upper outline. By part: top fin: The small upper fin, painted as a narrow pale blade with subtle grey form shading; tail: The forked tail fin, broadest at the base and lighter at the tips, with soft grey separation in the split; body: The main body of the fish, compact and rounded, mostly pale white with light grey shaping; bottom fin: The lower fin, a small bright white accent that keeps the fish’s underside readable.",
+      "tint": true
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "448758c3c76a8d042e2a62303312eec9ef993e75c4e8b85795c4dd593a9ef4c9",
+    "suggested_materials": [
+      "glass"
+    ],
+    "generated": {
+      "family": "a4d1af5678d290dd9740c18ac9340239288fc545c1303b06f291c5569d5febd5",
+      "materials": "2ad15e2361d7e15e21eea0c46223c7ed112e77afa6196affed26e0d8bd363dc7",
+      "identity": "62adbdae835484cf54ce1e59b1862d9773da8240b5826c75b35cd48d4c09df3e",
+      "art_direction": "987999d2a80c32de18559fe7c058992ffef89a573328ca085205075b501c8de7",
+      "preserve": "8c3fbbc79798ec533b2ea35766c8b82b5b6941c3cd5c49040c448df0d6e75473",
+      "avoid": "e8df04b66c985d5e9a39b9fa96a3e5bbbc65d44f464c179483c17da0deedf536",
+      "faces": "666830b3d529bdea0fed562a4b9313bf95e4e535c173609cc5bbe655302ac522",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

@@ -1,0 +1,68 @@
+{
+  "asset": "minecraft:block/ancient_debris",
+  "name": "Ancient Debris",
+  "family": "terrain.ore",
+  "materials": [
+    "netherrack",
+    "stone"
+  ],
+  "identity": "Ancient debris is a dense, broken mineral block of dark reddish-brown rubble with pale metallic flecks, reading as a compact chunk of ruined ore rather than a clean-cut stone. It has two distinct textures: a rough side face with scattered bright fragments and a top face with a more layered, banded pattern.",
+  "art_direction": {
+    "composition": "Keep the block as a compact, irregular mineral mass with chunky fractured planes and embedded lighter shards. The side should feel more chaotic and splintered, while the top should read as a flattened cross-section with concentric, striated strata.",
+    "palette": "Use deep oxblood, maroon, umber, and rusty brown for the host material, with muted grey-beige and pale stone flecks for the inclusions. Highlights should stay restrained and chalky rather than shiny, with only small bright breaks at sharp fracture edges.",
+    "details": "The side texture should show broad broken plates and isolated pale mineral chips distributed unevenly, with darker seams sinking between them. The top texture should preserve the square spiral-like banding and central cavity impression, rendered as layered sediment or compacted slag rather than a literal carved symbol.",
+    "character": "Make it feel ancient, heat-scarred, and heavy, like a fossilized remnant from a deep forge or buried ruin. It should look valuable but inert, with a rugged, almost volcanic dignity.",
+    "surface_treatment": "Use chunky angular facets and a few bold shadow shapes, but keep the overall look matte and mineral, not glossy.",
+    "age": "Let the lighter inclusions appear weathered and embedded, as if exposed by long burial and pressure rather than polished."
+  },
+  "preserve": [
+    "Two separate textures only: one for the sides and one for the top.",
+    "The side face must stay a rough, mottled field of dark reddish-brown rock with scattered light flecks.",
+    "The top face must keep its layered, concentric banding and central square-like depression impression.",
+    "No openings, fittings, seams, or added ornament beyond the natural fracture pattern.",
+    "The block must remain instantly recognisable as ancient debris when repeated in a cube."
+  ],
+  "avoid": [
+    "Do not make it look like brick, wood, metal plating, or polished gemstone.",
+    "Do not add glowing lava, fire, crystals, or mechanical details.",
+    "Do not turn the top pattern into a literal symbol, frame, or carved inset."
+  ],
+  "faces": {
+    "minecraft:block/ancient_debris_side": {
+      "part": "side rubble face",
+      "direction": "A rough, mottled field of dark maroon mineral with scattered pale grey-beige shards and a few deeper brown seams, broken into chunky irregular planes with no opening or hardware.",
+      "avoid": [
+        "Wood grain, knots or planks: this is a heavy scorched mineral with swirled whorl lines"
+      ]
+    },
+    "minecraft:block/ancient_debris_top": {
+      "part": "top cross-section",
+      "direction": "A layered square spiral of reddish-brown strata around a darker center, with pale fractured bands stepping inward and outward like compressed mineral rings, matte and stone-like with no opening."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The top texture may be read as stratified impact layers or compacted slag; either reading is acceptable as long as the banded layout remains clear."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "c4465d062428493f0be8d942c19cc4b4e610e4a8d0189c7012a95566e4e2035c",
+    "suggested_materials": [
+      "slag"
+    ],
+    "generated": {
+      "family": "32c8e5002cb26ed0da685d0d6b2e95450065e6a2d4f85dc8a0a08c93f5a77801",
+      "materials": "f0e243c4125b1320a86483b8964b0bce86733d2fa7cd30c4d6c631124dbb97b1",
+      "identity": "40f25216f7192e77d6d162087d1b9f321b1758742f93538ed2af44bbb9203c8a",
+      "art_direction": "c9b6ca3af4fff040eeae3574203e854e7c5be609e6daedd87cab4ee68b31029a",
+      "preserve": "5e20f6990774e48e55f059edf4c0ad91c9b35e83edbca4db7aa232dd3f008b40",
+      "avoid": "dc41cf2690dab4f0c6f6fe3bbde32b2d333030bd83ce8c357c2f994fbd090ba1",
+      "faces": "52a6bd1f831d2b4c82ec2f91d540e3947e3eae5f6d2c09b5a7531a7a7c07611a",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "f605caedcdab8be1e249ed37a58cbdec25f9dc42a86c95eb5bb38083c98c2901"
+    }
+  }
+}

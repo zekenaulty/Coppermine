@@ -1,0 +1,58 @@
+{
+  "asset": "create:block/placard",
+  "name": "Placard",
+  "family": "architecture.furnishing",
+  "materials": [
+    "honey_oak",
+    "paper",
+    "forged_iron"
+  ],
+  "identity": "A small rectangular placard with a warm wood-like frame around a pale writable center and a narrow dark mounting strip on one side. It keeps a tiny top peg, a thin side strip, and the compact hanging silhouette players read as a signboard.",
+  "art_direction": {
+    "composition": "Use a sturdy honey-oak frame with slightly uneven hand-cut corners, enclosing a quiet cream paper panel that fills most of the face. Keep the metal support as a slim dark side strip and tiny peg, with simple, graphic shadows and no extra ornament.",
+    "palette": "Warm honey browns, pale cream, and a deep iron-grey accent, with softer amber highlights and muted joints. The center should feel lightly sunlit and blank, while the frame carries the richer wood tone.",
+    "details": "The frame should read as one continuous wooden border with the inner panel inset and slightly lighter than the wood. Keep the side mounting strip narrow and functional, and make the surface clean enough to accept future text without adding any lettering here.",
+    "character": "Practical and neatly made, like a workshop label board built for clear visibility. It should feel humble, hand-crafted, and lightly worn rather than decorative.",
+    "surface_treatment": "Give the wood gentle grain and softened edges, and keep the paper center smooth with only faint fibre variation.",
+    "metal_hardware": "Treat the dark strip as forged iron with a restrained matte sheen and crisp edge highlights, not a bulky bracket."
+  },
+  "preserve": [
+    "Rectangular placard silhouette.",
+    "Large central pale panel framed on all sides by wood.",
+    "A thin dark vertical strip along one side.",
+    "A tiny peg-like detail at the top edge.",
+    "No extra openings, fittings, or text."
+  ],
+  "avoid": [
+    "Adding decorative motifs or borders inside the panel.",
+    "Making the metal support into a large hinge or bracket.",
+    "Introducing perspective, scene elements, or drop shadows outside the sprite."
+  ],
+  "faces": {
+    "create:block/placard": {
+      "part": "main placard face",
+      "direction": "A broad square-ish board with a honey-oak outer frame wrapping a pale cream paper center, the frame thicker at the edges and the inner field left mostly blank and even."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "332af3520a76992c89a1649af5042bba8c7b1834da1d0464b8042415f83fd236",
+    "suggested_materials": [],
+    "generated": {
+      "family": "17837a35074f38e88a6859f21b9b105f5018f21b9c7dc14030f62dc2ee160480",
+      "materials": "0421ebed645f85ffb9a952ed0621ec09bd897d07d39ecf1b398a402d2425267a",
+      "identity": "445fb1ddc74d2c8455d1832a9ddac1093bdb2eedaa1d96d389183ae36d8ad6fa",
+      "art_direction": "3c9305c1dbd0f489d7821abaf71f1f957778f8a8ea94027b436f1b294091ee86",
+      "preserve": "f7fa7ec63cd1d483398d1d9a122cd32fb3bbecade226e956134f3320427ae2d8",
+      "avoid": "82515d84150c81c94bcfd0e63188969c071a64b1f10df4f06dca24ed587bdb0c",
+      "faces": "28cf9e7d09109a91de647eaa79ebbd755512a982450a7202a7f89732e9d4c4a0",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

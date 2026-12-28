@@ -1,0 +1,59 @@
+{
+  "asset": "coppermine:item/spring_anklet",
+  "name": "Spring Anklet",
+  "family": "items.wearables",
+  "materials": [
+    "brass",
+    "forged_iron"
+  ],
+  "identity": "A small spring anklet: a square-ish golden ring bracelet with a dark inner band and a visible coil/spring clasp on the left side. It reads as a single wearable loop with an openable mechanism, centered on transparent space.",
+  "art_direction": {
+    "composition": "Paint it as a compact rounded-square band with bright outer brass faces and a darker inner strip, plus a chunky left-side clasp block that suggests a spring tension point. Keep the silhouette simple, looped, and slightly squared rather than perfectly circular.",
+    "palette": "Warm golden brass with amber shadowing, contrasted by cool graphite iron for the clasp and inner hardware. Use small polished highlights on the outer edges and deeper muted brown-gold in the recesses.",
+    "details": "Show a continuous ring with thicker corners, a darker top span, and a left clasp section that breaks the symmetry. The metal should feel smooth and worn at the edges, with only minimal seam lines and no extra ornaments.",
+    "character": "Practical and elegant, like a sturdy clockwork accessory made for quick fastening. It should feel light, precise, and slightly mechanical rather than jeweled.",
+    "shading": "Use two or three bold shadow shapes to define the inside edge, lower edge, and clasp recess, with fine broken strokes only where the metal turns.",
+    "finish": "Give the brass a hand-polished look with subtle unevenness, while the iron part stays cooler, flatter, and more utilitarian."
+  },
+  "preserve": [
+    "Single wearable anklet/bracelet loop.",
+    "Square-round ring silhouette with open center.",
+    "Dark clasp/spring element on the left side.",
+    "Brighter brass outer band with darker inner hardware.",
+    "Transparent background around the item."
+  ],
+  "avoid": [
+    "Adding gems, engravings, charms, or extra fasteners.",
+    "Turning it into a chain, belt, or hoop with multiple segments.",
+    "Making it look like a full legguard or armor piece."
+  ],
+  "faces": {
+    "coppermine:item/spring_anklet": {
+      "part": "The whole item silhouette, including the ring body and left-side clasp.",
+      "direction": "A single flat inventory icon showing the anklet front-on: a rounded-square brass band encircling an empty center, with the clasp block attached at the left edge and the upper and lower spans visible as one continuous loop."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "3cb88851a856ba1ed5de9830287a551e209679f8517529888e4e27b7f3c22de4",
+    "suggested_materials": [
+      "spring steel"
+    ],
+    "generated": {
+      "family": "103f7b3004ce74de2560201db235fcfa4ff148c297e21cc9bf2ace145c284740",
+      "materials": "837f10184c74330d7f13c2d164cc98c61c1ff1714f04fce434a7c1ca9ab13c6d",
+      "identity": "0d8764f67495af3829843ab31ce3ae8666762fbfe2eaaa8b322b067ca2f9b9ad",
+      "art_direction": "93565984603f00414e209a355587481c2091daf53f09217ef04c38de9b6f28e3",
+      "preserve": "b9a093093c88934561ffd602aeac6613fcc8dbe76efb86e4fbc72d94684fa609",
+      "avoid": "7a79e3ea9a649123c558b0d34cd86d21c44278d69a6544f16789bdeb8a8e7f71",
+      "faces": "b6e3f5a3e801b8603248a563bc1a7da4ddd8c2f5590c8a953f7292d7ef027bb8",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

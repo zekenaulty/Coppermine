@@ -1,0 +1,63 @@
+{
+  "asset": "minecraft:item/clock_27",
+  "name": "Clock 27",
+  "family": "items.goods",
+  "materials": [
+    "gold",
+    "iron",
+    "stone",
+    "paper"
+  ],
+  "identity": "A round pocket clock with a gold body and a dark central face, shown as a single inventory icon. It has a chunky circular bezel, a pale yellow lower half, and a small warm-brown hanging or mounting tab at the bottom.",
+  "art_direction": {
+    "composition": "Keep the coin-like circular silhouette with the dark inner face offset slightly upward and the small bottom tab intact. Paint it as a compact mechanical timepiece with layered ring construction and a simple window-like face, not a full watch or alarm clock.",
+    "palette": "Rich yellow gold, amber brown, pale cream highlights, and a deep charcoal/indigo clock face with a small blue-violet accent on one quadrant.",
+    "details": "Use bold gold segments around the rim with darker inner shadow shapes that make the face read as recessed. The lower half should feel heavier and brighter, while the top carries the darker dial mass and a small angular highlight that suggests a glassy sheen.",
+    "character": "Precise, sturdy, and a little archaic, like a brass clockwork token from a frontier engineer's kit.",
+    "lighting": "Keep the highlights graphic and localized, with no glow; let the gold read as polished metal rather than luminous light.",
+    "surface": "Use crisp pixel facets and small tonal shifts within the gold instead of smooth gradients, preserving the bold icon readability."
+  },
+  "preserve": [
+    "Circular clock silhouette",
+    "Dark central dial area",
+    "Small bottom tab",
+    "Upward-offset dark face composition",
+    "Gold outer body with bright lower section"
+  ],
+  "avoid": [
+    "Hands, numerals, or tick marks that are not visible in the source",
+    "Extra protrusions, knobs, or side attachments",
+    "A full scene or background element"
+  ],
+  "faces": {
+    "minecraft:item/clock_27": {
+      "part": "main clock body",
+      "direction": "A round gold case with a thick outer rim, a dark recessed upper face, and a bright pale lower disk, all packed into one compact icon shape. The sprite also shows a small warm-brown bottom tab and a faint blue-violet accent inside the dial area, with no visible numerals or hands."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The exact function of the small bottom tab is unclear; it may be a mount, stem, or decorative base."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "bd3b049665dab843c85ac077f3b746c2db72b5b3d297e5cce829e779a8b10ac0",
+    "suggested_materials": [
+      "bronze"
+    ],
+    "generated": {
+      "family": "8142ae713c28a08935652aaa62d5eb50946115cd67cc060f8a40bb7a3c0d728c",
+      "materials": "5ff835b2107a97e868c98aa09362d2466bba714b4f50cb224dd8a90995c26131",
+      "identity": "a6b74397cbfe68d6a9c17d44d6ea381228338871fe28404d5bc0fe2d15f453c4",
+      "art_direction": "ce99090e8033aaf1039804da0da9cb4120efb1f12f96daecae9f150c0a03df1f",
+      "preserve": "44a97d1356755a88480d8288da1d8c400430cfc09d215310904d3b4c2a203ae8",
+      "avoid": "e0be67ec175b010f339adce6e756b3a13b9602c36f899200e5321a2156159ca3",
+      "faces": "321af9806c87d5f601bb2465916230f55048bcb28d49951810192ce373639f8d",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "89533239326dcf038820bd0ead198843dbe944bac7fc20e41e50838c5d764bde"
+    }
+  }
+}

@@ -1,0 +1,55 @@
+{
+  "asset": "minecraft:item/nether_brick",
+  "name": "Nether Brick",
+  "family": "items.materials",
+  "materials": [
+    "netherrack"
+  ],
+  "identity": "A single small nether brick ingot-like item, a compact dark red-brown rectangular lump with slightly uneven, stepped top and bottom edges and no openings or attached parts.",
+  "art_direction": {
+    "composition": "Paint it as one solid crafted piece with blocky chamfered facets and a few darker seam planes, keeping the silhouette chunky and simple. Let the form read as a dense brick fragment rather than a smooth nugget.",
+    "palette": "Deep maroon, smoked plum, and very dark brown-red, with muted wine-toned midsections and a few soft shadow planes. Keep the value range tight and earthy, with only a little lighter warmth on the upper edges.",
+    "details": "Use broad facet breaks and short broken contour strokes to imply baked, hard mineral mass. Add subtle unevenness and a slightly handmade feel, but no symbols, cracks that divide it, or any metallic shine.",
+    "character": "Heavy, scorched, and old-forged, as if it was pressed from hot volcanic residue and cooled into a compact trade good.",
+    "lighting": "Keep the lighting even and inventory-flat, with only small local shadows defining the blocky relief."
+  },
+  "preserve": [
+    "Single isolated item with one compact silhouette.",
+    "Dark brick-like lump shape with slightly stepped top and bottom edges.",
+    "No holes, ports, handles, seams that separate into multiple pieces, or added markings."
+  ],
+  "avoid": [
+    "Metallic gloss or bright highlights.",
+    "Random runes, emblems, or decorative embossing.",
+    "Thin shard-like silhouette or rounded pebble form."
+  ],
+  "faces": {
+    "minecraft:item/nether_brick": {
+      "part": "inventory icon body",
+      "direction": "A small solid brick fragment with uneven stepped edges and a broad dark central mass, painted as one continuous mineral piece with a few darker planar breaks."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "c5e94a43ea5f27ef8b4ce74b8fd34af06bad4d4a613067c185738ef5904c5064",
+    "suggested_materials": [
+      "nether_brick"
+    ],
+    "generated": {
+      "family": "e88d53dd0f2c744db39f1e1f78b4f431256ef1acdae1b6a531a5ed8beca21e29",
+      "materials": "6298e63beadec1c4286ebaee45ef37f221d6272d2b2556c489f30e889ae1d0c8",
+      "identity": "ce28c7d06c2c4384caf3087c4147e95a20cfb670c0de1d3c0b094168df94f41c",
+      "art_direction": "c83d6e6a5f53413c8e0dbbf9994187d2c9f8aa89204c7ab3106349034c296676",
+      "preserve": "78719e0f0babcdf5a0f05d6bce37a1258596a318198f9c8209c8d30ed49f69d4",
+      "avoid": "939c2bf602bf29c73df1e687f959e33203bcf92a1c18321996fe4e2811f85323",
+      "faces": "f3a08f3c6983c0019b4a5afe3f71d41db835aef4b9a424a269fdb3e97c61a43d",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

@@ -1,0 +1,59 @@
+{
+  "asset": "minecraft:item/clock_42",
+  "name": "Clock 42",
+  "family": "items.goods",
+  "materials": [
+    "gold",
+    "iron",
+    "stone_brick"
+  ],
+  "identity": "A round pocket clock with a bright gold bezel, a dark central face, and four prominent wedge-like hands or sector shapes inside the dial. It reads as a compact hand-held timepiece rather than a wall clock, with the face filling most of the silhouette and the outer rim visible all the way around.",
+  "art_direction": {
+    "composition": "Paint it as a circular instrument with a thick golden case, a dark recessed dial, and simple angular hand shapes arranged around the center. Keep the silhouette perfectly round and the face structure bold and readable at inventory size.",
+    "palette": "Rich buttery gold dominates the rim and lower body, with a near-black dial, a cool blue hand accent, and a muted violet-grey hand accent. Use bright highlights on the bezel and restrained shadow shapes inside the face.",
+    "details": "The outer ring should feel like polished metal with a few chunky facets, while the interior stays flat and graphic, divided into large dark wedges and a small central pivot. Preserve the clear contrast between the bright case and the dark clockwork face, with no extra markings or numerals.",
+    "character": "A sturdy clockwork trinket with a ceremonial, slightly antique look—more brass instrument than modern watch. It should feel precise, collectible, and a little mysterious.",
+    "surface_handling": "Use crisp inked edges on the rim and let the dial read as a few bold, simplified shapes rather than fine detail.",
+    "lighting": "Keep the gold lively with small warm highlights, but leave the face mostly matte and shadowed for clarity."
+  },
+  "preserve": [
+    "Round clock silhouette with a continuous outer rim.",
+    "Dark central dial occupying most of the interior.",
+    "Four large inner hand/sector shapes arranged around the center.",
+    "Strong visual contrast between bright bezel and dark face."
+  ],
+  "avoid": [
+    "Numerals, tick marks, or readable text.",
+    "Extra buttons, lugs, chains, or other added hardware.",
+    "Making the face open, transparent, or glass-like."
+  ],
+  "faces": {
+    "minecraft:item/clock_42": {
+      "part": "inventory icon",
+      "direction": "A round gold-cased clock with a thick outer bezel, a dark central dial, and four angular inner hand shapes in yellow, blue, and violet-grey. The lower arc is brightest gold, while the upper interior is mostly black with strong blocky contrast and no numbers or extra fittings."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The exact mechanism type is unclear from the sprite; treat the inner colored wedges as stylized hands or sectors rather than literal gears."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "952a825cf9d96fbd4a6f6e5dfa6920a59ff6c4386341739e1b6575ed234649c8",
+    "suggested_materials": [],
+    "generated": {
+      "family": "8142ae713c28a08935652aaa62d5eb50946115cd67cc060f8a40bb7a3c0d728c",
+      "materials": "d3be053fa60645a76e376b0c285adc15f8380e6cd3a7292d76423e69c9c521cb",
+      "identity": "f5c6ed6283a940f23bde5a917c2603e28f9e44cd9f4b7375e343665bb6db2264",
+      "art_direction": "cebc33488d9f4b4ac8bc4dbcb455c570abbd999fc08c0fd64d412faa1ca433c8",
+      "preserve": "b98f35ce59ef1ae6995b010ab05704ce700c49080b90dd29749c25383e45e057",
+      "avoid": "adb6e72462828f5e729e84fe547396379d6659b360d3944e80c3be4807651e7c",
+      "faces": "6953c711c3d9f0ed3ddde9b6604f2c659b1eaeae153a4977a1ac8d65292fa5c1",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "60487382a76b61e341bdf4c15668e3cef24c2ccba095d9e1de653042ff8123c0"
+    }
+  }
+}

@@ -1,0 +1,124 @@
+{
+  "asset": "minecraft:block/light",
+  "name": "Light",
+  "family": "architecture.lighting",
+  "materials": [
+    "glass",
+    "iron",
+    "brass",
+    "copper"
+  ],
+  "identity": "A glowing hanging light block with a small suspension piece and a central lamp body, shown as an inventory icon in multiple lit states.",
+  "art_direction": {
+    "composition": "Keep the icon as a compact hanging lamp silhouette: a small top suspension tab, a rounded lamp body beneath it, and a narrow darker lower stem. The different textures should read as the same lamp in different brightness or material states, not as different objects.",
+    "palette": "Use a warm lantern palette that shifts from cool pale glow through amber and brass to deeper coppery orange, with a darker iron stem and soft pale highlights on the lit core.",
+    "details": "The lamp body is a simple rounded form with a bright center and darker rim, while the top mount and lower stem stay crisp and mechanical. Preserve the flat cut-out outline and the small dangling lower piece, with the brightest color concentrated inside the body only.",
+    "character": "Make it feel like a compact clockwork beacon: practical, slightly ornate, and softly radiant without a halo beyond its shape.",
+    "lighting": "Treat each variant as a different emission level or material tint, from cool pale illumination to warm amber glow, while keeping the same lamp silhouette.",
+    "finish": "Use clean comic-ink edges and small polished catches on the metal, with gentle painted transitions across the glowing body."
+  },
+  "preserve": [
+    "Small hanging lamp silhouette with a top attachment piece and a narrow lower stem.",
+    "Rounded central light body with a bright inner area and darker surrounding rim.",
+    "No added openings, tools, chains, or decorative parts beyond the original outline.",
+    "All variants must remain recognizable as the same light block icon."
+  ],
+  "avoid": [
+    "Do not turn the icon into a candle, torch, or lantern cage with extra hardware.",
+    "Do not place glow outside the object’s silhouette or add a background scene.",
+    "Do not invent vents, ports, handles, or flame shapes that are not present in the sprite."
+  ],
+  "faces": {
+    "minecraft:item/light": {
+      "part": "full icon, neutral state",
+      "direction": "A compact hanging lamp with a small top tab, a rounded pale body, and a short darker lower stem, with the brightest area centered inside the lamp shape."
+    },
+    "minecraft:item/light_00": {
+      "part": "full icon, cool-tinted state",
+      "direction": "The same lamp silhouette, with a cooler blue-grey glow in the body and a dark iron-like stem beneath it."
+    },
+    "minecraft:item/light_01": {
+      "part": "full icon, warm state",
+      "direction": "The same lamp silhouette, now with a warmer amber body and a slightly brighter golden edge around the lighted core."
+    },
+    "minecraft:item/light_02": {
+      "part": "full icon, warm-bright state",
+      "direction": "The same lamp silhouette, with the rounded body shifting brighter and more orange, while the mount and stem stay dark and mechanical."
+    },
+    "minecraft:item/light_03": {
+      "part": "full icon, bright state",
+      "direction": "The same lamp silhouette, with a fuller yellow glow in the center and copper-brass tones at the edges."
+    },
+    "minecraft:item/light_04": {
+      "part": "full icon, bright state",
+      "direction": "The same lamp silhouette, with a stronger warm fill and crisp pale highlights on the upper curve and side edge."
+    },
+    "minecraft:item/light_05": {
+      "part": "full icon, muted bright state",
+      "direction": "The same lamp silhouette, with a softer cream-yellow light body and subdued metal around the top and bottom."
+    },
+    "minecraft:item/light_06": {
+      "part": "full icon, neutral warm state",
+      "direction": "The same lamp silhouette, with a beige-brass body and a lightly glowing center, keeping the dark stem clearly visible."
+    },
+    "minecraft:item/light_07": {
+      "part": "full icon, amber state",
+      "direction": "The same lamp silhouette, with richer brown-gold outer planes and a small pale highlight on the lit core."
+    },
+    "minecraft:item/light_08": {
+      "part": "full icon, deepest warm state",
+      "direction": "The same lamp silhouette, with a saturated orange-gold glow, a pale hot center, and the same narrow darker stem anchored below."
+    },
+    "minecraft:item/light_09": {
+      "part": "full icon, variation state",
+      "direction": "The same lamp silhouette, shifted toward a stronger brass-orange look, with the glow contained tightly inside the lamp body."
+    },
+    "minecraft:item/light_10": {
+      "part": "full icon, variation state",
+      "direction": "The same lamp silhouette, with a fuller golden body and clearer contrast between the bright center and the darker edge band."
+    },
+    "minecraft:item/light_11": {
+      "part": "full icon, variation state",
+      "direction": "The same lamp silhouette, with a more muted tan-brass body and a small bright highlight near the upper face."
+    },
+    "minecraft:item/light_12": {
+      "part": "full icon, variation state",
+      "direction": "The same lamp silhouette, with a pale warm shell and a restrained luminous core, keeping the mechanical stem unchanged."
+    },
+    "minecraft:item/light_13": {
+      "part": "full icon, variation state",
+      "direction": "The same lamp silhouette, with a slightly darker bronze body and a warm glow peeking through the center."
+    },
+    "minecraft:item/light_14": {
+      "part": "full icon, variation state",
+      "direction": "The same lamp silhouette, with a deeper honey-brown body and a pale yellow-lit center, still framed by the same hard-edged outline."
+    },
+    "minecraft:item/light_15": {
+      "part": "full icon, variation state",
+      "direction": "The same lamp silhouette, with the richest warm glow of the set, bright in the center and amber toward the edges, while the lower stem stays dark."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The exact in-game state mapping for the different texture variants is unclear, so treat them as visually distinct brightness/material states rather than named functional parts."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "b1c361a745d8ba2b1e32e1457191c906fe00a4613bdfec077cc0d1073fc2ffdf",
+    "suggested_materials": [],
+    "generated": {
+      "family": "faea15d55113c772ecafd0c889197bb1807bd80f92c5ad60f5b08c57150801bf",
+      "materials": "94b2a1c13e3be9c9a99ca1566b1596f416bf30aee3844f2e19c03acb5bc0e9ec",
+      "identity": "389205e28105915f85175ad5542a0c925fff21c7b6ee5e5334deee814cefc7c8",
+      "art_direction": "ee9d61c09641433d8915847a6b5382cb3f35c1e10e30de6c0c2561efb5a24877",
+      "preserve": "4ac4684167695c578d50e63650d2e48e85fc64fcf9fb189d97b746ce63d7a808",
+      "avoid": "5c6b249c6a899967b13a88abc25cf5a3434de777676bd19481ea558ad3d50594",
+      "faces": "3f582e23fefeb03cf7b4cbd6c4326650a34652ae9338fdfc09ba10f7a5ecef3d",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "301c413b942259e3aadaa58139528bf858cca4db81d5314c8ca38191cd6832f4"
+    }
+  }
+}

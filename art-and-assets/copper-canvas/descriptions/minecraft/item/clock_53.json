@@ -1,0 +1,63 @@
+{
+  "asset": "minecraft:item/clock_53",
+  "name": "Clock 53",
+  "family": "items.goods",
+  "materials": [
+    "brass",
+    "gold",
+    "iron"
+  ],
+  "identity": "An inventory clock with a round brass case and a face divided by a blue upper segment, a yellow-left segment, and a dark right segment around a small pale center. It reads as a simple circular watch-like icon with no hands drawn.",
+  "art_direction": {
+    "composition": "Paint it as a compact circular medallion with a thick warm metal rim and a simple clock face set flush inside. Keep the blocky quartered layout and central hub clear, but give the metal a more crafted, hand-finished look.",
+    "palette": "Rich brass and gold with muted blue accents, a bright yellow face area, and a deep charcoal-dark sector for the shaded side. Use warm amber highlights and small cool grey touches at the rim.",
+    "details": "The face should stay very graphic and emblematic, with the top blue mass, left yellow-blue block, right dark block, and pale lower center preserved in position. Add gentle metal wear on the rim and a slightly burnished inner ring without introducing hands, numerals, or extra fittings.",
+    "character": "A sturdy, old-world navigator’s clock, like a polished workshop instrument that has been carried and handled often.",
+    "surface_finish": "Use crisp edge highlights and a few tiny scuffs on the rim, while keeping the interior flat and readable at small size.",
+    "paint_handling": "Let the coloured face areas sit in bold, simple shapes with minimal blending so the icon stays instantly legible."
+  },
+  "preserve": [
+    "Circular clock silhouette",
+    "Thick outer rim",
+    "Blue upper face region",
+    "Yellow left face region",
+    "Dark right face region",
+    "Small pale center",
+    "No hands or numerals",
+    "No additional openings or controls"
+  ],
+  "avoid": [
+    "Dial markings",
+    "Needles or hands",
+    "3D perspective",
+    "Extra ornaments",
+    "Text or labels"
+  ],
+  "faces": {
+    "minecraft:item/clock_53": {
+      "part": "inventory icon",
+      "direction": "A round brass clock case with a broad gold rim, a blue cap-like upper segment, a yellow left segment, a dark right segment, and a small pale center set inside the face."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "de1ce0c64ced399fddc200a256c733cfec341d5dd84022662345a24ef2dbd202",
+    "suggested_materials": [],
+    "generated": {
+      "family": "8142ae713c28a08935652aaa62d5eb50946115cd67cc060f8a40bb7a3c0d728c",
+      "materials": "b7c0b1a3cb33d04a614ea2c699bc50d29bb63d4f739dec2e58d07dfb43d4af3c",
+      "identity": "09ed2e2fd527b1fbc4e2e0af5d09990dd46958882f162efd7fc59cee606bdeaa",
+      "art_direction": "18b835899a509c760387c764e9585b2b4936a7830179a66c953ced5dd6b5762e",
+      "preserve": "8a0b24accf5002abbc7fcdeae5c8abe856d9ba6d49626cff7af11ca0a6b2295b",
+      "avoid": "309a451174be99540de043989d0ca7f56606e60a3c3c140b25bd8e0131dcc1c9",
+      "faces": "2e28cbee7752e9e25a99f1c824c168c1054949ba13c20274ec468acf49fdd3b5",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

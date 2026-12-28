@@ -1,0 +1,58 @@
+{
+  "asset": "coppermine:item/gold_mesh",
+  "name": "Gold Mesh",
+  "family": "items.goods",
+  "materials": [
+    "gold",
+    "iron"
+  ],
+  "identity": "A compact square gold mesh item, seen as a flat woven-looking panel with a bright gold border and a pale metallic lattice inside. The center reads as an open grid rather than a solid plate, with a few brighter knot-like intersections.",
+  "art_direction": {
+    "composition": "Keep the square silhouette and the ringed border, with a thicker golden frame around a lighter crosshatched center. Paint the inner mesh as interlaced metal strands with a few darker recesses so the opening reads clearly at inventory scale.",
+    "palette": "Rich warm gold on the rim, muted pale grey metal in the weave, with a few darker bronze-brown shadow notes and tiny pink-magenta stray highlights from the sprite.",
+    "details": "Use chunky, angular facets on the outer rim and thinner broken strokes in the lattice to suggest woven wire. Let the center stay airy and regular, with small square gaps and no extra emblem or hardware.",
+    "character": "Precise and mechanical, like a decorative woven filter or screen made from precious metal. It should feel sturdy, bright, and slightly worn at the edges.",
+    "lighting": "Keep the lighting even and front-on, with only small contact shadows where the strands overlap.",
+    "surface_rhythm": "Make the lattice read as repeating interwoven bars, not chain links or cloth."
+  },
+  "preserve": [
+    "Square item silhouette with a thick golden outer frame.",
+    "Central mesh opening/lattice visible through the middle.",
+    "Gray metallic weave with darker intersections and a few bright accent pixels.",
+    "No added holes, handles, hinges, or separate fasteners."
+  ],
+  "avoid": [
+    "Do not turn it into fabric, chain, or a full basket shape.",
+    "Do not add symbols, labels, or decorative motifs.",
+    "Do not make the center solid; the open grid must remain readable."
+  ],
+  "faces": {
+    "coppermine:item/gold_mesh": {
+      "part": "Entire item face",
+      "direction": "front-on sprite view; the outer rim is the gold frame and the interior is the woven mesh opening."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "e297d89731f9a4ca476e4a515732c096e1feec469c63b86a0983c7d63fe056b5",
+    "suggested_materials": [
+      "electrum"
+    ],
+    "generated": {
+      "family": "8142ae713c28a08935652aaa62d5eb50946115cd67cc060f8a40bb7a3c0d728c",
+      "materials": "4e490c2eff8d31f7a6190b1eba63d7ec3c4e58470b9321247fd91de09f9d5e71",
+      "identity": "2d8260a70cc5742c90faf9d56af5540b4ec7861571ce36c6a417d4965c6e42c4",
+      "art_direction": "5554f87527451d38bbb366563587488f633dcbb716c226e091b4d319b63038ec",
+      "preserve": "5eb930b60036be7b66173ff3ece5663d16cc0b426799529b7aaebde893db0a4f",
+      "avoid": "44346cc79977e3106d99e55a4dc17103c1ccde79788c6fe2028b1a673551eafe",
+      "faces": "4cf57534c07619725a82d03014a388c73f949e8da9f6df940937eaa2ce94f983",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

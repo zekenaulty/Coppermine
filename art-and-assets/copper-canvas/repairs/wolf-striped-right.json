@@ -1,0 +1,8 @@
+{
+  "about": "After wolf-head-sides-2, the striped wolf's right head side kept a dark ear wedge at its top corner.",
+  "words": "The selected cell is the right side of the striped wolf's head. The dark wedge in its upper corner is a leftover ear: paint over it. Paint the whole side as plain tawny striped fur that continues the colours, markings and lighting of its own top and front cells and of its clean left side, with no ear, ear tip, dark wedge, eye or second face: the wolf's ears are separate small boxes standing on top of its head.",
+  "pieces": [
+    {"target": "minecraft:entity/wolf/wolf_striped", "label": "wolf striped",
+     "faces": ["real head right"], "show": ["real head top", "real head right", "real head front", "real head left"]}
+  ]
+}

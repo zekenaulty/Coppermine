@@ -1,0 +1,54 @@
+{
+  "asset": "minecraft:block/copper_block",
+  "name": "Block of Copper",
+  "family": "architecture.metal",
+  "materials": [
+    "copper"
+  ],
+  "identity": "A solid copper storage block: a single seamless cube of worked metal with no openings, fittings, or inset panels. It reads as a plain placed block from every side, with the same broad square face and no state change to preserve.",
+  "art_direction": {
+    "composition": "Keep the sprite as a flat, full-cube metal surface with broad diagonal facets and soft tonal shifts instead of any constructed parts. Let the face feel like hammered sheet metal or a cast ingot skin, with only subtle plane changes to imply volume.",
+    "palette": "Warm salmon copper with peachy highlights, muted rose midtones, and slightly deeper brown-copper shading in the low planes. A few restrained turquoise traces in seams or softened corners are acceptable, but the overall read should stay rich and metallic.",
+    "details": "Paint a gently faceted metal face with large blocky planes, quiet contact shading at the edges, and a few fine worn specks where light catches. The surface should feel polished enough to glow softly, but not mirror-bright or highly reflective.",
+    "character": "Solid, sturdy, and industrial, with a clean clockwork-foundry dignity rather than ornate decoration. It should feel handled and manufactured, but still heavy and uniform.",
+    "surface_rhythm": "Use chunky geometric shading that breaks the cube into a few broad copper planes, with darker overlap strokes only where the forms turn.",
+    "finish": "Keep the center mostly calm and even, reserving the strongest contrast for edges and slight tonal seams so the block remains readable at a glance."
+  },
+  "preserve": [
+    "Single opaque cube with no cutouts, sockets, seams that separate faces, or attached hardware.",
+    "Uniform copper block silhouette and full-block coverage on all sides.",
+    "Plain, recognisable metal block state with no lighting, flames, glass, or moving parts."
+  ],
+  "avoid": [
+    "Do not add panels, rivets, bolts, grilles, vents, bands, or decorative embossing.",
+    "Do not turn it into a patinated statue, crate, machine casing, or ore-speckled stone block.",
+    "Do not introduce strong gradients, noisy texture, or any nonmetal material."
+  ],
+  "faces": {
+    "minecraft:block/copper_block": {
+      "part": "whole block face",
+      "direction": "A seamless square of copper metal fills the sprite, built from broad faceted planes with warmer highlights and slightly deeper shaded areas toward the lower and side turns. It has no openings, inserts, markings, or separate frame; just a solid worked-metal surface that reads as a full cube face."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "0865fb3d07a9b596a052de3cf040222a5843d5e3a6e4cec638f993bc769d2f62",
+    "suggested_materials": [],
+    "generated": {
+      "family": "23e1e3d8a77796d09f8c1cee376379cdc5aad19d13283131117c67701db738ed",
+      "materials": "82ebc6ebc158ec3750ae434f3e5405d72f48ab4f25f5648e33bd646acd54bc2e",
+      "identity": "54bf6c4e84bf1fd9fbf886616292fc45709c7b98ebfc62e32989e2d4833db3c5",
+      "art_direction": "2f2596a393d9e435f3b37adb1247bad8e5d204db013fbc47a3d2bb9171c5c4f3",
+      "preserve": "8cb292b71013787cac7081cd077b29a0aeda458cbbc10fb7778d91e165450d1c",
+      "avoid": "a245cf6048110b72d3199f57b67dd6414e6b85df6e35f2180d0cf1d608eedd96",
+      "faces": "3436f8c87bd995729989bb8bb9f6b1de3c9826923339a062311b1ce2662176cb",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

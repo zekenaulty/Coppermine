@@ -1,0 +1,54 @@
+{
+  "asset": "minecraft:block/stone_bricks",
+  "name": "Stone Bricks",
+  "family": "architecture.masonry",
+  "materials": [
+    "stone_brick"
+  ],
+  "identity": "A standard stone brick block: a full cube of dressed masonry with no openings, fittings or special state. Its silhouette is unchanged across all faces, and the surface reads as tightly fitted rectangular blocks.",
+  "art_direction": {
+    "composition": "Square-cut masonry laid in a small repeating brick pattern, with uneven but orderly block sizes and dark mortar seams separating the courses. Keep the texture flat and legible, with subtle chipped edges and quiet variation rather than heavy damage.",
+    "palette": "Cool mid-grey stone with slightly darker joints, faint blue-grey shadows, and a few lighter worn edges for contrast. The overall read should stay neutral and stony, not bright or warm.",
+    "details": "Paint crisp mortar lines and softened chips along the block edges, with a few irregular brick faces breaking up the repeat. The texture should feel engineered and clean, but still hand-laid and weathered by use.",
+    "character": "Solid, dependable masonry with a restrained handmade finish, like a carefully dressed city wall block. It should feel sturdy and plain, not ornate or ancient.",
+    "surface_rhythm": "Keep the brick pattern regular enough to read as a repeating building block, but vary the individual stone faces so the tile does not look mechanical or tiled like a grid.",
+    "wear": "Add only light wear: tiny nicks, soft edge rounding, and a few darker recesses in the joints, with no cracks that would suggest damage or ruin."
+  },
+  "preserve": [
+    "A full cube with the same stone-brick material on every side.",
+    "The visible brick-and-mortar layout as a stone masonry block, with no openings, trims, or hardware.",
+    "The plain, neutral block silhouette needed to read instantly as stone bricks."
+  ],
+  "avoid": [
+    "Any wood, metal, glass, or decorative ornament.",
+    "Large cracks, moss, vines, carvings, or broken edges that change the block into ruins.",
+    "Directional features or face-specific elements; the block should remain uniformly masonry on all sides."
+  ],
+  "faces": {
+    "minecraft:block/stone_bricks": {
+      "part": "entire cube face",
+      "direction": "A flat masonry face of tightly fitted stone bricks, with staggered rectangular blocks, dark joints, and lightly chipped edges; no opening or insert is present."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "194e73c7ff64072cf0a403d45a93ff2e39f917e73ccae95a324ef001373c4bdb",
+    "suggested_materials": [],
+    "generated": {
+      "family": "87b90911a81fefaedf4db215bb65e87d301d5122c4a7e013a3279aef77b72022",
+      "materials": "4f661fe145b275e3064dbd956dac20dc8a4f00563df7405d2d2742a0a34d22da",
+      "identity": "cd3d4ba41e3de98ad2b4bdc8429f7348b1a15b6e2fd760b9c3754e96cfbd7036",
+      "art_direction": "bb5146d98b6ccdaadb74d8e5d1340dfaf55da6e0413480385f89c5fda63007f4",
+      "preserve": "79e9ca4eb9793de8fd944de066cdc7f5ea80fba4cecb028f39dc8aed33e2f188",
+      "avoid": "015d06d580273890f2f2b16a49cc33784fb6acc2a0591f6eb488d898ed3d9641",
+      "faces": "7b9e1a2d6f877c4946c55b9cf9cfa28ff7f837ed5a71dedb791f3cc53cedeab0",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

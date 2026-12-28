@@ -1,0 +1,59 @@
+{
+  "asset": "create:block/valve_closed",
+  "name": "Valve Closed",
+  "family": "machinery.create",
+  "materials": [
+    "andesite_alloy",
+    "brass",
+    "copper",
+    "iron"
+  ],
+  "identity": "A closed circular valve plate set into a square mount, read as a central valve face rather than a full machine block. The sprite only shows the valve center on the north/south faces, with a cream disk crossed by a vertical red strip and a dark horizontal band through the middle.",
+  "art_direction": {
+    "composition": "Paint it as a compact, flat mechanical emblem with a pale square surround framing the round valve body. Keep the center bold and symmetrical, with the cross-band and red vertical stripe as the main read.",
+    "palette": "Creamy pale metal, deep forest-green shadow band, and a saturated red accent at the center. Use muted warm neutrals around the edges with a small amount of peachy metal warmth.",
+    "details": "The face should feel like a bolted machine plate with a clear circular core inside the square sprite boundary. Emphasize crisp edges, simple geometric division, and subtle worn metal shading rather than exposed mechanism.",
+    "character": "Orderly, engineered, and slightly stout, like a shut pressure valve on a precise workshop machine.",
+    "surface_finish": "Use smooth metal planes with a few restrained worn flecks and clean contact-darkening where the bands meet the center.",
+    "readability": "Keep the vertical red stripe and horizontal dark band highly legible at a glance so the closed state reads immediately."
+  },
+  "preserve": [
+    "Single square valve-face sprite with the active design centered inside it.",
+    "Cream central body with a vertical red stripe through the middle.",
+    "Dark horizontal band across the center.",
+    "No extra openings, handles, or side fittings beyond what the sprite shows."
+  ],
+  "avoid": [
+    "Adding a visible hole, pipe socket, or rotating handle.",
+    "Turning the central mark into a full emblem, gauge, or panel with extra text or bolts."
+  ],
+  "faces": {
+    "create:block/valve_closed": {
+      "part": "valve center face",
+      "direction": "A cream square plate frames the central valve body, with a dark horizontal band across the middle and a red vertical stripe running from top to bottom through the center."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "247e471ed34fa1d2282a9734b2ff6b829699a1c0c0a830d8f6eedc0062651e21",
+    "suggested_materials": [
+      "bronze"
+    ],
+    "generated": {
+      "family": "61fc734af76956d332587ffa16d1e4a9541cfec0fa2f5eff9505e5b03370f584",
+      "materials": "9ee7676a550df8c9be01601438b1621da6621e2dce3329bfb099ff8eb96a09b1",
+      "identity": "4da69bb025af6324020fa0c66414e71700687aa40dc63c2f0cef6f4c239dc15d",
+      "art_direction": "220020966ac5103f97ceaca2841236f33d3e49b21f5887f04d8531dd25c31475",
+      "preserve": "0d017f2220af0c45801d2ace370ab2011d9a50e72edce11fc04d53a8e8cad455",
+      "avoid": "d8456447b880c4de5fa8860561c3949291a7a12aaab87ca47fc876eab2f50af3",
+      "faces": "ec0ff13df10561446ec94ae23a61e70ee7a1e36323edadfd1836946cd452e092",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

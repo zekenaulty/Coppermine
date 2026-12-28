@@ -1,0 +1,59 @@
+{
+  "asset": "create:block/bogey/frame",
+  "name": "Frame",
+  "family": "machinery.create",
+  "materials": [
+    "forged_iron",
+    "gold",
+    "andesite_alloy"
+  ],
+  "identity": "A compact Create-style bogey frame: a square metal housing with a dark central void, a gold-toned upper and lower band, and side plates broken by square socket openings at the upper right and lower left. The silhouette is boxy and mechanical, with the openings and pale edge highlights staying exactly where they define the part's read.",
+  "art_direction": {
+    "composition": "Paint it as a flat, front-facing mechanical component built from dark iron panels wrapped by bright brass/gold edging, with small chamfers and inset seams that keep the square frame feeling rigid and engineered. Let the voids read as deep black cutouts, while the solid plates carry the weight and wear of a machine part.",
+    "palette": "Deep graphite and charcoal for the body, warm gold for the trim, with a few pale alloy highlights and restrained warm reflections. Keep the contrast high at edges and openings, but let the broad planes stay muted and heavy.",
+    "details": "The sprite shows a central dark cavity framed by a thick square ring, with bright horizontal bands across the top and lower middle and a smaller gold block near the lower right. Include the little pale corner glints, the magenta edge pixels at the right-side seams, and the tiny inset square apertures exactly where they appear.",
+    "character": "Sturdy and engineered, like a compact drivetrain housing that has seen use but remains clean and precise. It should feel weighty, practical, and slightly refined rather than decorative.",
+    "lighting": "Use soft contact shadows only inside the recesses and along overlaps; no glow, no cast shadow, and no perspective tilt.",
+    "surface_treatment": "Keep the metal planar and crisply edged, with subtle worn highlights on contact faces and darker oil-like shading in sheltered corners."
+  },
+  "preserve": [
+    "Square, box-like bogey frame silhouette.",
+    "Large central opening/void in the middle.",
+    "Upper-right square opening and lower-left square opening.",
+    "Bright gold bands and trim in the same relative positions.",
+    "Dark side plates and internal frame structure.",
+    "Flat orthographic read with no added fittings or extra apertures."
+  ],
+  "avoid": [
+    "Do not add pipes, bolts, gauges, or hinges that are not present.",
+    "Do not turn the openings into windows or glass parts.",
+    "Do not introduce rounded framing or a tapered weapon-like silhouette."
+  ],
+  "faces": {
+    "create:block/bogey/frame": {
+      "part": "The full atlas sprite for the frame component",
+      "direction": "Front-facing UV layout of the bogey frame, showing the central dark cavity, the upper and lower gold bands, the left and right dark plates, and the small square cutouts and seam accents placed around them."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "f6616c25258343e204b80957105125353b65ab614ff3f55350a655d7d0e4c1a9",
+    "suggested_materials": [],
+    "generated": {
+      "family": "61fc734af76956d332587ffa16d1e4a9541cfec0fa2f5eff9505e5b03370f584",
+      "materials": "668815b0bf7671978b6563aede66737a8a24f017bb2e9bce7d4e1615dae7e283",
+      "identity": "8bec7db380584750c806332c604656c58e46e1f1771d22cccf6aa6803a720d28",
+      "art_direction": "0968ee734aa4135e6ba6d8c7028be54ff75cb8cabf4b2a4bc9f344483daa1fc0",
+      "preserve": "f7e5f8d46054422f7ff96d50c8055c92090168da64189b6e698ece922ce5f3ab",
+      "avoid": "8607e91dac25a971d013469e386e03779528ab157e21e37ac02a2ed6a917b0d5",
+      "faces": "1e037629bc67e3ee4f1f6aa7e1b303e2c7fc0a9a7e2f4ae3be6ff7948b9a03dd",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

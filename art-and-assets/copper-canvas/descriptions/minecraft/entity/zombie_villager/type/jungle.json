@@ -1,0 +1,64 @@
+{
+  "asset": "minecraft:entity/zombie_villager/type/jungle",
+  "name": "Jungle",
+  "family": "creatures.folk",
+  "materials": [
+    "skin",
+    "zombie_flesh",
+    "leather"
+  ],
+  "identity": "The jungle biome's clothing layer, worn over the zombie villager's own skin: dark, rotted earthy cloth over the body, arms and legs, with nothing drawn on the head and no face or flesh anywhere.",
+  "art_direction": {
+    "composition": "Keep the zombie villager's UV placement, with torso, arms, legs and robe layer in their original regions, painted as muted, earthy jungle cloth with a damaged, desaturated finish.",
+    "palette": "Near-black shadowed cloth and dim jungle-brown robe tones with a few warmer ochre highlights; subdued, dry and dusk-lit, with no skin tones on this layer.",
+    "details": "The clothing reads as a rotted jungle garment: worn brown-gold cloth, with heavier shading on the robe.",
+    "character": "A weary, shambling jungle undead with stripped-down village clothing and a sun-baked, forest-browed feel. The mood is grim, earthy and weathered, with no bright ceremonial detail.",
+    "surface_treatment": "Use bold shadow blocks and broken contour strokes to separate the parts, but keep most areas simple and flat so the cloth stays readable in-game.",
+    "robe_mood": "Let the robe feel like faded field cloth or rough hide, not ornate fabric, with only subtle tonal variation and no repeating motif."
+  },
+  "preserve": [
+    "Keep the humanoid zombie villager proportions and the exact UV separation of head/body, arms, legs and robe layer.",
+    "Keep the robe layer only on its own painted regions, leaving the rest of the base skin visible where the model expects it.",
+    "Keep the overall undead villager read: damaged skin, dark clothing, and a jungle-associated earthy wardrobe.",
+    "Keep the texture fully flat-UV and front-facing, with no perspective or background."
+  ],
+  "avoid": [
+    "Do not add extra accessories, tools, jewelry, masks, or new garment pieces.",
+    "Do not turn any area into a hood, belt, boots, or other clothing item the original layout does not show.",
+    "Do not use bright tropical colors or lush leaf motifs that would compete with the villager read.",
+    "Do not copy the source pixels exactly; reinterpret the arrangement and materials in Copper & Canvas style.",
+    "A face, eyes, nose or skin anywhere on this layer: the villager's own skin carries the face, and the legs are cloth."
+  ],
+  "faces": {
+    "minecraft:entity/zombie_villager/type/jungle": {
+      "part": "base head and torso paint",
+      "direction": "The jungle biome's clothing layer, worn over the zombie villager's own skin: dark, rotted earthy cloth over the body, arms and legs, with nothing drawn on the head and no face or flesh anywhere. By part: body: The torso and head are the undead villager body: mostly black-green skin and shadow, with a tired, sunken, decayed look; left leg + right leg: plain trouser cloth on every face of each leg, the same cloth all round, with no face, eyes, nose or hat on it (the leg's unwrap only looks like a head's); Both legs are the lower body and read as dark, worn undead legs under the robe, with muted brown-black cloth and age-worn shading; left arm + right arm: Both arms are the upper limbs, painted as dark, grimy zombie-villager arms with subdued jungle-brown and olive shadows; robe: The robe is the outer clothing layer, a faded jungle garment in brown-gold cloth tones with rough fold shading and a dry, worn finish."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The source sprite is very dark, so the exact separation of face features and robe folds is only partially legible; keep those shapes conservative.",
+    "Some lower-area tan markings may be robe ornament or worn cloth detail; treat them as rough cloth variation rather than a distinct emblem."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "a88c578268f2d41ea3b56463fb08238ebd7f0dfc50a0858ebec74c648189eac1",
+    "suggested_materials": [
+      "faded_cloth"
+    ],
+    "generated": {
+      "family": "8c6cfbe9005638c555a2ae2fb007d583396ec618959c09c5b9060d6dfcd3c63a",
+      "materials": "42dfab4786087096a8bd3c40e2f8a28ebed004f9c0fa44c48a78fcf778e04fc7",
+      "identity": "389d9d9966cf454a3266e9478c66cd4826f7197ef6d0d42bcc5911d6925a76d1",
+      "art_direction": "4d36cc5951b3f3115696b2f66207c878d3800e909619157d7fb0fa27bcee5150",
+      "preserve": "39ad4a45ec913493c7624360cdd14d96ac819865cb823abd5246aa3ddc8d17a1",
+      "avoid": "1d018d5dadb89a5a15670f39f2bc1fc422380edbf800951b6ea3b072802f4b0e",
+      "faces": "f579beae260b64f306e28374454498c66acdac375ff88b819991de643ae28f76",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "bdef3d88ed86d45fcc39151d1d2fdecc23353a76f0d1237d44cb3e2e0c328261"
+    }
+  }
+}

@@ -1,0 +1,57 @@
+{
+  "asset": "create:block/chocolate",
+  "name": "Chocolate",
+  "family": "terrain.soil",
+  "materials": [
+    "soil",
+    "organic"
+  ],
+  "identity": "A still chocolate fluid block, read as a full square of opaque liquid with no rim, container, foam, or surface opening. It is a simple fill texture for the whole block and should read as a calm, level chocolate mass.",
+  "art_direction": {
+    "composition": "A nearly uniform field of cocoa-brown liquid broken by a few slightly warmer blocks of tone, with the whole sprite filled edge to edge. Keep the surface flat and placid, with only subtle pixel-scale variation for a soft poured look.",
+    "palette": "Deep cocoa brown with muted reddish umber, a few slightly lighter caramel-brown flecks, and restrained darkened depth in the low spots.",
+    "details": "Use broad, quiet planes instead of glossy shine, with the animation able to shift the tonal patches while keeping the surface smooth and still. No bubbles, chunks, label, vessel, or edge treatment should appear.",
+    "character": "Rich, dense, and appetising, but visually restrained like a freshly stirred dessert sauce seen from above.",
+    "surface_read": "Treat the entire square as the liquid body itself; the sprite should never imply a separate container or a floating top skin.",
+    "motion_feel": "The animated shimmer can drift softly across the fill, but the still frame should remain evenly calm and opaque."
+  },
+  "preserve": [
+    "A full-square 16x16 chocolate fill with no empty pixels.",
+    "No borders, openings, or vessel parts.",
+    "A smooth, level liquid read with only slight tonal variation."
+  ],
+  "avoid": [
+    "Foam, splashes, ripples, drips, or bubbles.",
+    "A cup, basin, block frame, or visible edge.",
+    "Glossy highlights or hard specular shine."
+  ],
+  "faces": {
+    "create:fluid/chocolate_still": {
+      "part": "whole fluid fill",
+      "direction": "The sprite is a complete square of opaque chocolate-brown liquid, nearly uniform with a few soft, warmer patches scattered through the field and no visible container or surface break."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "5c132fb3ddd671733d07015bdbe442e72b9948b7168c0d4bbacc6138421fdfa4",
+    "suggested_materials": [
+      "cocoa"
+    ],
+    "generated": {
+      "family": "117ed0fb8f54d5f97e062c0ec44acddb84a4f9d2d3d0f55b84d130f6113f814e",
+      "materials": "1e12b0c3e1eb049513d2172de234d879f6638c17bf97508e73b5fe33b2797ddf",
+      "identity": "2c92db0f5a1349932cdc430bf09f5ea4abd2d1eac2945d7a08b2c35f3adb8035",
+      "art_direction": "fcc7ea1b03038f752bf37feb21e8a05d760bd2c7a4121f4a4d17780c916976de",
+      "preserve": "69ab74a72c4fd217ff3433f7b99e413d274f6c4d3228fe5e08ed54d4be10b806",
+      "avoid": "9aeaab1e8f1d8b36b693a58fb4cef90f72ff8e37009d0a8c7b661cce058c5779",
+      "faces": "c1b8c9909c2ee55b1b333163bcae88bbdd236ed0c7bff1a114388ad057db2b61",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

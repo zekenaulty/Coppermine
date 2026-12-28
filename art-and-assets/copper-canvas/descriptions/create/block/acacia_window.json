@@ -1,0 +1,60 @@
+{
+  "asset": "create:block/acacia_window",
+  "name": "Acacia Window",
+  "family": "architecture.glass",
+  "materials": [
+    "glass",
+    "honey_oak"
+  ],
+  "identity": "A square acacia window panel with a warm wooden frame and clear opening divisions, built as a simple create-style block insert. The glass area is split into narrow vertical panes by wooden muntins, and the texture reads as one compact framed window rather than a full wall opening.",
+  "art_direction": {
+    "composition": "Keep the block as a flat square window face with a broad wooden border and three narrow vertical glazing bays inside. The frame should stay visually dominant around the edges, while the clear panes remain centered and regular.",
+    "palette": "Use honeyed acacia browns against pale transparent glass with soft cool streaks, with slightly darker joints and a few brighter edge catches on the frame. Keep the wood lively but restrained, and let the glass stay quiet and lightly tinted.",
+    "details": "Paint the frame as simple acacia timber with straight grain and squared edges, then divide the opening into slender vertical panes with thin muntins. Show only the window structure itself: no handles, shutters, extra hardware, or extra openings.",
+    "character": "Neat, workshop-made, and lightly ornate in a clockwork frontier way, with a sturdy timber surround and clean glazing. It should feel practical and crafted, not decorative or domestic.",
+    "surface_treatment": "Use crisp contour lines on the frame and soft translucent planes in the glass, with small contact shadows where muntins meet the border.",
+    "style": "Make the wood slightly faceted and hand-painted, with gentle tonal variation rather than busy knots or heavy wear."
+  },
+  "preserve": [
+    "Square window silhouette with a wooden perimeter frame.",
+    "Three narrow vertical glazing sections separated by wooden muntins.",
+    "Clear central opening look with no added fittings or moving parts.",
+    "Original layout of the frame and pane divisions."
+  ],
+  "avoid": [
+    "Do not add hinges, handles, latches, shutters, or extra metal fittings.",
+    "Do not turn the panes into a lattice, arch, or multi-story window.",
+    "Do not place hardware or openings where the original sprite shows only frame or glass."
+  ],
+  "faces": {
+    "create:block/palettes/acacia_window": {
+      "part": "east, west",
+      "direction": "The broad outer frame and the two left and right glass bays drawn on the east/west regions."
+    }
+  },
+  "shared": [
+    "minecraft:block/acacia_planks"
+  ],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "4e83a92f3cea6a9f2987ed0796489071e8000628c108c13d9a118b9c1be61781",
+    "suggested_materials": [
+      "acacia_wood"
+    ],
+    "generated": {
+      "family": "cc20a6dcfbb432f6504c36539d8bfe6c7d03d23ca59cd7e1058c89ab0bcef9ae",
+      "materials": "a9d95f3be74ee4ef831c5aab2fa44d17550989e7b3f84c59a306e3bf8b954089",
+      "identity": "769fb9d6516a913c2a942ce444b1285b0458dbf74d291c93c271f04c28299171",
+      "art_direction": "787506ad861dc417375d49a9e86032509aa94c0d87868d76da3332f41880a0ad",
+      "preserve": "0d3ee2951b08e478d5491abcfbe89e59c908f61582e7e3a39651cae321fd77dc",
+      "avoid": "7a2ee4167626bc43a1cebf7ddd1cff6b14fdb4f799b3220a264860a340884d6c",
+      "faces": "674ad54752ae7d33e8d3d82e282621b0c5999454a7c48c00dd9d837682f96e16",
+      "shared": "50df4f32c05b1decf4e3df40f721e52c2f5d7931b782e80233aaa64dc68baf09",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

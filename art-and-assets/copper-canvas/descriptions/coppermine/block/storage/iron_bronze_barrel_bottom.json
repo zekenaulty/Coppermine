@@ -1,0 +1,60 @@
+{
+  "asset": "coppermine:block/storage/iron_bronze_barrel_bottom",
+  "name": "Iron Bronze Barrel Bottom",
+  "family": "architecture.metal",
+  "materials": [
+    "forged_iron",
+    "brass"
+  ],
+  "identity": "The underside of a storage barrel: a square wooden bottom framed by a darker metal band at the edges, with the center treated as an empty transparent area in the sprite. It reads as the barrel’s bottom face only, flat and front-on, with corner caps and no extra openings.",
+  "art_direction": {
+    "composition": "A compact square plate with a broad inner field and a thick border, keeping the barrel-bottom silhouette clean and symmetrical. Let the frame feel assembled from strapped metal and the center remain visually open/transparent in the atlas.",
+    "palette": "Deep brown iron, warm bronze-gold accents, and pale tan highlights at the corners, with a clear empty center region.",
+    "details": "Paint the border as four joined metal runs with slightly heavier corners and small bright wear on the edges. Keep the middle area unpainted/transparent-looking, since the sprite uses alpha for the barrel opening space.",
+    "character": "Sturdy frontier hardware, practical and heavy, with a hand-made cast-iron-and-brass look rather than polished luxury.",
+    "edge_treatment": "Emphasize crisp chamfers and tiny worn nicks on the frame corners only.",
+    "surface_feel": "Keep the central field visually empty and calm, so the frame reads as the real object boundary."
+  },
+  "preserve": [
+    "Square barrel-bottom silhouette.",
+    "Dark outer border with reinforced corners.",
+    "Large transparent/empty center area.",
+    "Flat straight-on orientation with no perspective."
+  ],
+  "avoid": [
+    "Adding an interior panel, hatch, or circular bung.",
+    "Introducing visible text, bolts in the center, or any new openings.",
+    "Turning the transparent center into a painted surface."
+  ],
+  "faces": {
+    "coppermine:block/storage/iron_bronze_barrel_bottom": {
+      "part": "The whole underside face of the barrel bottom, including the surrounding frame and corner caps.",
+      "direction": "Front-on atlas view; paint the outer band as the metal rim and the pale corner blocks as reinforced fasteners, while leaving the central square transparent/empty as the barrel’s open interior space in the sprite."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "Whether the border should read more as iron with bronze trim or bronze with iron staining."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "47492cc20ed252afba9e706509483dbdd566cf22a6eedc2063bff2c893cf1048",
+    "suggested_materials": [
+      "bronze"
+    ],
+    "generated": {
+      "family": "23e1e3d8a77796d09f8c1cee376379cdc5aad19d13283131117c67701db738ed",
+      "materials": "064e0562415c7e99779f0fd484e26bff56ef010ce5626c5ed5fb75581faaf0c6",
+      "identity": "c7a036e486cd814be0b2a7f49f5b43c03a4ad40a0e2f1adb2e8f5fa6a14ab96d",
+      "art_direction": "eb8cd0e33c167ce66111ab4e39f6aaef99dace6bd823390d54492300a7f0ea90",
+      "preserve": "e0ef7f7f35ba4da0c8d687e7b7aa84eb1d1a1f8b47c29342a5b8b8a00fa03fd8",
+      "avoid": "d217ee951c7fbc79f3b44e14c0fdb65de0346ef810b6dc50e2392f9cc0da43ba",
+      "faces": "8262e9605c2b6493be10355134a95ef0a0b02e21b760ad37a5447286bd9c37bf",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "e67c0693a6b807f2e0b4f29adf667d98820b17d0688ea4aba4b0bfd56e278e06"
+    }
+  }
+}

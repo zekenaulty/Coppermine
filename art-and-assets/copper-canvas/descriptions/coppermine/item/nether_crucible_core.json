@@ -1,0 +1,58 @@
+{
+  "asset": "coppermine:item/nether_crucible_core",
+  "name": "Nether Crucible Core",
+  "family": "machinery.coppermine",
+  "materials": [
+    "copper",
+    "iron"
+  ],
+  "identity": "A small square crucible core, seen front-on as a dark recessed central disk set into a warm coppery frame with four corner mounts. Its silhouette is a compact rounded-square tile with a visible hollow center and no extra fittings.",
+  "art_direction": {
+    "composition": "Paint it as a centered metal core with a darker inner chamber and a lighter, heat-swept outer rim. Keep the four corner anchors distinct and the middle reading as a deep opening rather than a solid plate.",
+    "palette": "Salmon copper, soot-brown recesses, muted peach highlights, and small pale grey iron accents at the corners.",
+    "details": "Use bold dark shadow shapes to describe the inner cavity and the stepped ring around it, with subtle hot-metal variation across the frame. The corners should read as compact metal clamps or studs, each catching a small light edge.",
+    "character": "A furnace-hardened, frontier-engineering component with a restrained glowless severity, like a core meant to survive heat and pressure.",
+    "surface_feel": "Give the metal a worn hand-finished look, with softened edges and slight discoloration near the center from heat.",
+    "structure": "Keep the composition symmetrical and mechanically simple, so the core reads instantly at inventory size."
+  },
+  "preserve": [
+    "Square 16x16 item silhouette.",
+    "Dark central opening/recess with a lighter core highlight inside it.",
+    "Four pale corner mounts visible at the corners of the frame."
+  ],
+  "avoid": [
+    "Adding pipes, vents, labels, chains, or flame halos.",
+    "Turning the center into a solid gem or lens; it should still read as a hollow crucible core."
+  ],
+  "faces": {
+    "coppermine:item/nether_crucible_core": {
+      "part": "The whole inventory icon, including the frame and central recess.",
+      "direction": "Front view of the core: a copper outer square ring surrounding a dark square opening with a pale inner highlight, plus small iron-toned corner clamps."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "Whether the inner pale shapes represent stacked highlights or a small inset plug; keep them as abstract inner metal form."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "f65e43a95de8ef669302090eb16e3fa166a1dddb18265916d6c55590c798f35a",
+    "suggested_materials": [
+      "obsidian"
+    ],
+    "generated": {
+      "family": "da35141abd735555f698d6fca75fff7fe2615fcd730cae3d5114a3c84e6b8473",
+      "materials": "1564d6052d23209e71b7c5fc6b822b32ecbdfd14f5d8c4c561a7bd104c40ad53",
+      "identity": "eb0588c586765895bf890e524f16891c58004a9265a64514003e7a5159eb8ebc",
+      "art_direction": "8252522bedfb9122e4a9e950c1a3c71e9fb8dd8eca9125a01138769e4177269d",
+      "preserve": "96b15e459229e7a15171652dad59c6ef593f0156d1b53be66613d63ef8b4b32b",
+      "avoid": "0d3daac48862bf54226ca806a40233aa99f07f859460be4bbd4e836dbcc7f155",
+      "faces": "0a6f09508b1377f59c31592a72c2e8e4a378547367cb529c8ddd1e12d2d49a52",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "2a1c91060c5b637f9259bfe2a3b866c6c6ba594bfc856f5c8e65763b6a885ce9"
+    }
+  }
+}

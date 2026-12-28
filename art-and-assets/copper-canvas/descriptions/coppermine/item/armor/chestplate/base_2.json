@@ -1,0 +1,66 @@
+{
+  "asset": "coppermine:item/armor/chestplate/base_2",
+  "name": "Base 2",
+  "family": "items.wearables",
+  "materials": [
+    "leather",
+    "forged_iron",
+    "andesite_alloy",
+    "gold"
+  ],
+  "identity": "A front-facing chestplate armor icon with a broad shoulder spread, a central torso plate, and a short lower skirt tapering into a bottom point. It reads as a wearable chest armor piece rather than a block, with the second texture supplying a tiny detached metal highlight used by the model.",
+  "art_direction": {
+    "composition": "Keep the silhouette squat and symmetrical, with layered shoulder caps, a narrow neck notch, and a heavier central chest mass that narrows toward the waist. Paint the surfaces as flat plated armor with a few inset seams and beveled overlaps, using clear dark overlap lines and two or three compact shadow shapes.",
+    "palette": "Use muted grey-blue metal, brown leather, and small warm brass-gold accents, with darker graphite joints and pale worn edges. The metal sub-sprite should stay almost entirely pale and spare, like a tiny bright insert rather than a full ornament.",
+    "details": "The main sprite should show the chestplate body with broad upper corners, a recessed center, and darker edge bands that imply stacked plates. The metal sprite is only a small isolated bright bar/pixel cluster, treated as a separate metal accent with no additional form invented.",
+    "character": "Sturdy frontier armor, practical and slightly weathered, with a hand-made clockwork-world feel rather than polished knightly shine. It should feel compact, rugged, and engineered.",
+    "finish": "Use restrained highlights and worn edge glints, not mirror polish.",
+    "model_readability": "Preserve the clean chestplate silhouette and the separation between the main body sprite and the tiny metal sub-sprite."
+  },
+  "preserve": [
+    "Front-facing wearable chestplate icon.",
+    "Broad shoulder spread with a narrower waist and bottom point.",
+    "Central torso mass and symmetrical left-right balance.",
+    "Separate tiny metal-only sprite as a detached accent."
+  ],
+  "avoid": [
+    "Adding straps, buckles, or openings not present in the sprite.",
+    "Turning the metal sub-sprite into a full object.",
+    "Embellishments that break the simple armor read or change the silhouette."
+  ],
+  "faces": {
+    "coppermine:item/armor/chestplate/base_2": {
+      "part": "front view",
+      "direction": "Front chestplate body, including the shoulder caps and lower taper."
+    },
+    "coppermine:item/armor/chestplate/base_2_metal": {
+      "part": "front view",
+      "direction": "A tiny detached metal accent used by the armor model, rendered as a small bright insert."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The exact in-world material mix is ambiguous; the sprite reads as mixed armor with a warm brown core and cool metal edging."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "c2534ae1448941d77349329ba7537e89a8be5c0de9bf6bea70967369cd657fe1",
+    "suggested_materials": [
+      "bronze"
+    ],
+    "generated": {
+      "family": "103f7b3004ce74de2560201db235fcfa4ff148c297e21cc9bf2ace145c284740",
+      "materials": "68ecf241854b1b9a6865ef93c813afc6a5d10675cef0af339caf56a92d63f9b3",
+      "identity": "2abe31ca0418d821fead7de07fa225e83a7b52e67f50ea93e4e3c55de66cebeb",
+      "art_direction": "efdb07823fa5c89567c2eeb71ec3f31ba682d3a45b2cb12caf2ca0faebf1026a",
+      "preserve": "30d3698f14180bb35551609625c842e1793a84cd38d69790eeadece403b10fdc",
+      "avoid": "2bbbc6a14079b6c9bf53b694bbd2adfe43c6be9b95d6d6a896e00ed55cdfba26",
+      "faces": "8ea89031f4005374ff924ed1a17bd1a114c360ba1b3dc9946c4d432a5d63f962",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "225fbe0325915a992774bf1774f002b3a2f0c045a5de15f6a45d93648f2e0d30"
+    }
+  }
+}

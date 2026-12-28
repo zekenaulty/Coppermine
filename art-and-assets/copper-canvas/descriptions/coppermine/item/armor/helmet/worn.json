@@ -1,0 +1,61 @@
+{
+  "asset": "coppermine:item/armor/helmet/worn",
+  "name": "Worn",
+  "family": "items.wearables",
+  "materials": [
+    "copper",
+    "forged_iron"
+  ],
+  "identity": "A front-facing worn helmet icon with only a tiny central forehead plate visible and the rest cut away by transparency.",
+  "art_direction": {
+    "composition": "Keep the sprite almost entirely empty, with one small centered dark metal patch slightly below mid-height and nothing else drawn around it.",
+    "palette": "Use a hot magenta key-colour transparency field with a single compact charcoal-grey metal accent, edged by a faint muted copper tint.",
+    "details": "The visible shape is a tiny faceted worn-plate mark, like a scuffed helmet crown or brow piece, with crisp angular edges and no straps, horns, visor or side pieces. Let it read as a minimal damaged wearable silhouette rather than a full helmet form.",
+    "character": "Severely depleted and battle-worn, almost erased, with a stark isolated remnant of metal in the center.",
+    "edge_treatment": "Use hard pixel corners and a slightly uneven worn finish on the tiny visible plate.",
+    "finish": "Keep the remaining metal matte with a subtle oily sheen only on the brightest edge."
+  },
+  "preserve": [
+    "Single tiny centered visible element.",
+    "Large transparent empty sprite with no additional parts.",
+    "Front-on wearable icon orientation.",
+    "Overall worn helmet identity."
+  ],
+  "avoid": [
+    "Do not add a full helmet outline.",
+    "Do not add straps, vents, horns, visor slits or decorations.",
+    "Do not fill the sprite with texture beyond the small central remnant."
+  ],
+  "faces": {
+    "coppermine:item/armor/helmet/worn": {
+      "part": "The sprite field is mostly transparent, with one tiny worn metal remnant centered slightly below the midpoint as the only visible helmet detail.",
+      "direction": "Front view; paint the remnant as a small battered plate, with the rest left empty."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The original appears to use a solid magenta transparency key rather than visible painted content.",
+    "The visible remnant may represent a single central brow/forehead plate rather than the whole helmet shell."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "aebcc9a97eaeb5a579443cfc5c238a5adff271de895ed5082dd1d75d17449a94",
+    "suggested_materials": [
+      "oxidized_copper"
+    ],
+    "generated": {
+      "family": "103f7b3004ce74de2560201db235fcfa4ff148c297e21cc9bf2ace145c284740",
+      "materials": "2c4deea166cdcf623e3ebe526b373844e3a6571918ef4aa2fbc923c02b0eb6cd",
+      "identity": "ab7910acd0e003b44888c28ae62d6258a677f4b211114fa8398bf6fbeda1c62f",
+      "art_direction": "d20d2c24376981de14e89bab6e569a51b12c5c1339c65587b2ea8d7a68417517",
+      "preserve": "c127e0918c1d8895bfdcb310dab2d0b554acb0ca1421cad57b644e36d2182f2d",
+      "avoid": "709ab8a01a1fd7b6fca1ccda43111890791c76659b13c326d8b0e870746ec91c",
+      "faces": "0a82697858509684b1f0fa1ea0a23217d84bc0e2b76d0325092b128c2770c060",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "dd95b8beb4a2896b2e95b461903e9984bbbaafc6f476de9004c928c8b371993e"
+    }
+  }
+}

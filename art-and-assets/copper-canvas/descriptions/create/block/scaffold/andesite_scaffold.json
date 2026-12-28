@@ -1,0 +1,57 @@
+{
+  "asset": "create:block/scaffold/andesite_scaffold",
+  "name": "Andesite Scaffold",
+  "family": "machinery.create",
+  "materials": [
+    "andesite_alloy"
+  ],
+  "identity": "Create andesite scaffold: a flat, open lattice frame of andesite-alloy rails with a broad central void and a small stepped crossbar pattern around it. It reads as a scaffold block from all sides, with the same open square silhouette and top opening preserved.",
+  "art_direction": {
+    "composition": "Build it as a chunky clockwork support frame with squared beams, crisp chamfers, and a clear hollow center. Keep the outer rim heavier than the inner braces so the open core stays legible at a glance.",
+    "palette": "Muted pale grey-green alloy with darker graphite seams and a few brighter worn edges. Use quiet tonal shifts rather than strong contrast, keeping the center opening visually clean.",
+    "details": "The sprite shows an outer rectangular frame, four thick corner posts, and a stepped inner bridge pattern that leaves a large magenta transparent void in the middle. Paint the metal as matte and slightly granular, with small edge chips and restrained rivet-like articulation where beams meet.",
+    "character": "Functional and sturdy, like a workshop support piece cut from engineered stone-metal rather than polished decor. It should feel compact, utilitarian, and precise.",
+    "transparency": "Preserve the large transparent center and the smaller cutouts around the braces so the scaffold remains airy rather than solid.",
+    "edge_treatment": "Give the beams crisp chamfered edges and subtle contact wear on exposed corners, with darker seams only where parts overlap."
+  },
+  "preserve": [
+    "Open scaffold block with a large central void",
+    "Square outer frame with thick corner posts",
+    "Stepped crossbar/brace pattern around the opening",
+    "Same readable silhouette from all sides and on the top"
+  ],
+  "avoid": [
+    "Adding planks, straps, ladders, ropes, or hooks",
+    "Turning the opening into a window with glass",
+    "Introducing new functional fittings or decorative motifs"
+  ],
+  "faces": {
+    "create:block/scaffold/andesite_scaffold": {
+      "part": "all scaffold faces",
+      "direction": "A repeating arrangement of pale alloy bars and corner posts framing a large empty center, with a stepped brace crossing the middle on each visible side. The sprite should read as open structural metal with transparent gaps, not as a solid block."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "503febbc2d65221a87c9175f4939cf22acf0d694e62d0550447db638dadd3419",
+    "suggested_materials": [
+      "andesite"
+    ],
+    "generated": {
+      "family": "61fc734af76956d332587ffa16d1e4a9541cfec0fa2f5eff9505e5b03370f584",
+      "materials": "106a78296b07d54bd9aa2e0eeeaa00a7e567d866ef9d1494d87a13a858320d32",
+      "identity": "4c559e457e5072b0157a9914d84ca4e556a8bbe4c4568639a2405f1dcf04f372",
+      "art_direction": "9b2e1b8d2450b1b76e06cddf2acf1b9c453bb5b0942dfdd7c16013558861a94e",
+      "preserve": "213f32bfc492d50377da507ef7c4cefd10f642abe3c0d530aedfbb6085a16a79",
+      "avoid": "3ccc1a9d9ee18a530cf8a259f0c2ba4a56acb0d46547c5d0853edd8a9c0efed4",
+      "faces": "4564b4047e81023597a95b645d4d619386e09f89e6ecd83627d01b609da724aa",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

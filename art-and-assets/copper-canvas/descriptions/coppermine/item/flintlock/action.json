@@ -1,0 +1,58 @@
+{
+  "asset": "coppermine:item/flintlock/action",
+  "name": "Action",
+  "family": "machinery.coppermine",
+  "materials": [
+    "forged_iron",
+    "brass"
+  ],
+  "identity": "The flintlock action assembly shown as a tiny detached component, reduced to a small stepped metal form with one brighter upper block and a shorter lower block offset beneath it.",
+  "art_direction": {
+    "composition": "A compact two-part silhouette with a larger pale metal mass above and a smaller base or linkage below, kept centered with plenty of empty transparency around it.",
+    "palette": "Muted grey-green metal with a warm brass highlight, using flat midtones and a single darker contact shadow to separate the two parts.",
+    "details": "Paint the upper piece as the main action body and the lower offset piece as a connected block or arm, with crisp edges and a slight worn sheen on the working faces. Keep the form minimal and readable at inventory scale, with no extra fittings or markings.",
+    "character": "Functional and mechanical, like a finely made frontier gun part with just enough polish to suggest use.",
+    "rendering": "Keep the sprite isolated on transparency, with no background, glow or perspective, and preserve the small stepped profile exactly."
+  },
+  "preserve": [
+    "Single detached action component, not a full weapon.",
+    "Large upper block with a smaller lower offset block beneath/left of it.",
+    "Overall compact stepped silhouette and transparent empty space around it."
+  ],
+  "avoid": [
+    "Do not add a barrel, grip, trigger guard, screws or decorative engraving.",
+    "Do not turn it into a full gun or any other tool-like object."
+  ],
+  "faces": {
+    "coppermine:item/flintlock/action": {
+      "part": "The main action body and attached lower arm as one inventory icon, with the upper block painted as the dominant mass and the lower offset block as the connected underside piece.",
+      "direction": "Front-on icon view, showing the larger upper face and the smaller lower protrusion in a simple stepped arrangement."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The exact mechanical function of the lower offset piece is unclear from the tiny sprite, so keep it as a simple attached arm/block.",
+    "The original reads more as a minimal icon than a detailed model part."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "847e8bd192c2ed4734cf91c222d713d71e96b0b44ac093c6c51ee3fefa0727f1",
+    "suggested_materials": [
+      "pale_steel"
+    ],
+    "generated": {
+      "family": "da35141abd735555f698d6fca75fff7fe2615fcd730cae3d5114a3c84e6b8473",
+      "materials": "064e0562415c7e99779f0fd484e26bff56ef010ce5626c5ed5fb75581faaf0c6",
+      "identity": "892b807c64c922628964fcdfc7f08160ba8b7c8e201d7556b2fb1b3739c4f5b6",
+      "art_direction": "0dbcc8b14d9a0e8f9753042aece71d685bfdaeeeed6029dad55e2ec9874c5cfa",
+      "preserve": "f1c22e460c7443f2b33a2a2c5a77067da5077b0f1f2942664535805ecb937fea",
+      "avoid": "9cf339d05480ee6311bfe2138fa1acb514523aa83d3a1c8e40f64e075bc14fad",
+      "faces": "add9964018877450c2d13b5b680c2a3026db2fc93310a8b114ded1d37a5ad1dc",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "2465ae2ff7d35a69b0df122379ce8649e281d7b6c27f4f0e34ea483b1fef2fbb"
+    }
+  }
+}

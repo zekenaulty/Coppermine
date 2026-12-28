@@ -1,0 +1,67 @@
+{
+  "asset": "minecraft:block/cherry_log",
+  "name": "Cherry Log",
+  "family": "flora.wood",
+  "materials": [
+    "bark"
+  ],
+  "identity": "A cherry log block with dark bark on the side texture and a pale pink circular growth-ring end on the top texture.",
+  "art_direction": {
+    "composition": "Keep the side face as a continuous bark wrap with horizontal banding and soft blocky patches, and the top face as a flat cut end with concentric rings centered in the square. The silhouette stays a simple cube, with the log direction readable only from the distinct end grain versus bark sides.",
+    "palette": "Use deep plum-brown bark with muted cherry shadows on the side, and pale blush pinks with slightly warmer inner rings on the cut end. The contrast should be gentle but clear, like sapwood and heartwood filtered through a stylised spring bloom.",
+    "details": "On the bark face, suggest irregular vertical log furrows through broad dark patches and lighter mauve streaks, without adding knots or extra seams. On the top end, paint the growth rings as soft nested squares/circles with a small central pith and a pale outer sapwood band.",
+    "character": "Fresh, ornamental cherry wood with a calm, slightly satiny woodland feel rather than rough forest timber.",
+    "surface_finish": "Keep the bark matte and quiet, with only a few lighter worn edges and no glossy lacquer.",
+    "ring_clarity": "Make the top rings legible at a glance, but soften them enough to feel hand-painted rather than diagrammatic."
+  },
+  "preserve": [
+    "Cube log block with two distinct textures: bark on the sides and cut end grain on the top and bottom.",
+    "Top/bottom face shows centered growth rings and pale sapwood band.",
+    "Side face reads as wrapped bark with no openings, fittings, or extra parts."
+  ],
+  "avoid": [
+    "Do not add leaves, blossoms, branches, knots, scars, or bark peeling.",
+    "Do not turn the top face into a flat painted target; it must still read as a cut log end."
+  ],
+  "faces": {
+    "minecraft:block/cherry_log": {
+      "part": "side bark wrap",
+      "direction": "A continuous bark surface with dark plum-brown plate-like patches and softer mauve banding, laid in blocky horizontal sections that imply vertical furrowed bark rather than visible rings.",
+      "avoid": [
+        "A sawn end, growth rings, ring-shaped knots or a cap at the top or bottom: this face is the trunk's length, edge to edge, and stacks seamlessly with the block above and below",
+        "Any magenta or pink that is not the wood's own colour: this texture is solid with no empty space"
+      ],
+      "alone": true,
+      "preserve": [
+        "Bark furrows and plates painted from scratch along the guide's light and dark stripes, with painted, irregular edges, never square blocks"
+      ]
+    },
+    "minecraft:block/cherry_log_top": {
+      "part": "cut log end",
+      "direction": "A pale pink sawn end with concentric growth rings centered in the square, a soft sapwood border around the edge, and a slightly darker pith at the middle."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "ae4b6abd5da6e01e2a514a324fe7c50c0a53c929272a8e918ee21370e76ac68c",
+    "suggested_materials": [
+      "cherry_wood"
+    ],
+    "generated": {
+      "family": "ea3afdc24acc2ee25cfee65326aef519bae973def88e73a648e26d689b60ea40",
+      "materials": "0106980df8faab33322068539b8921c0d851aa0d309e60026247943662866261",
+      "identity": "97bb37bae9a5c679a048ebb22af7315de23c582a709b09067db038f298f6ac3c",
+      "art_direction": "bc74b27392562d7b4d0f372a4deaa7140cbdd9a833e9f3d691119f51304e7bb8",
+      "preserve": "6b21dc7b25369b126c2c5aeae156a183fdb905235336000407b9481d6f7aab29",
+      "avoid": "e10101e88341a5469916bccdb1d70aa01bbcf5b4a2247dda4ed337d13a24cbd5",
+      "faces": "4c3f0fcd37e01b5cafeb4593b050fba5bfd432219b88e8ce4171d6b912ce3e71",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

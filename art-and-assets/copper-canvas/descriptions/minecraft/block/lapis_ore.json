@@ -1,0 +1,57 @@
+{
+  "asset": "minecraft:block/lapis_ore",
+  "name": "Lapis Lazuli Ore",
+  "family": "terrain.ore",
+  "materials": [
+    "stone",
+    "crystal"
+  ],
+  "identity": "A grey stone ore block scattered with bright blue lapis flecks, the mineral embedded across the face in irregular clusters. It reads as a solid mined stone surface rather than a loose crystal vein.",
+  "art_direction": {
+    "composition": "Use a quiet grey host rock with scattered lapis clusters that break the surface in uneven angular patches. Keep the ore distribution irregular and readable, with the blue mineral grouped in a few larger specks and short streaks rather than an even sprinkle.",
+    "palette": "Cool mid-grey stone with saturated cobalt-to-lapis blue mineral flashes and a few pale highlights. Let the blue feel vivid and jewel-like against the subdued rock.",
+    "details": "Paint the host rock as chipped, slightly varied stone planes with small dark fractures and soft mineral speckling. The lapis should look embedded within the stone, not sitting on top, with crisp faceted blue shapes and a few darker blue depths.",
+    "character": "Hard, ancient, and valuable, with a restrained mining feel and a strong contrast between dull rock and electric mineral. The overall mood should be compact and geological, not flashy.",
+    "surface_rhythm": "Keep the stone field calm and the lapis clusters as the main visual beats, so the ore remains legible at a glance.",
+    "shape_language": "Use angular, blocky mineral patches with sharp edges and tiny stepped transitions, matching the voxel geometry."
+  },
+  "preserve": [
+    "It must remain a single ore block with grey stone as the host material and blue lapis mineral embedded throughout.",
+    "Keep the ore flecks distributed across the face as irregular clusters, not as a border, ring, or panel.",
+    "Preserve the clear contrast between the neutral stone and the vivid blue ore."
+  ],
+  "avoid": [
+    "Do not add cracks that imply a different block type or a mined-out cavity.",
+    "Do not turn the lapis into liquid, glow, or glassy gemstones sitting above the surface.",
+    "Avoid repeating patterns, symmetry, or decorative framing."
+  ],
+  "faces": {
+    "minecraft:block/lapis_ore": {
+      "part": "full block face",
+      "direction": "A grey stone surface with scattered embedded lapis ore clusters, shown as irregular blue mineral patches and short streaks within the rock. The face has no opening, fire, or glass, only solid stone with visible mineral inclusions."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "d16b6ffde6caee0adb32b66a8733806da246ee1e1a7bb8fedbe89c3a9a774f34",
+    "suggested_materials": [
+      "lapis"
+    ],
+    "generated": {
+      "family": "32c8e5002cb26ed0da685d0d6b2e95450065e6a2d4f85dc8a0a08c93f5a77801",
+      "materials": "2cdf6966311a96785316a50fa54630954e2bbcb4cd43ff6b5d94d8f8c9e420da",
+      "identity": "4f711303cb00a78cc14859613d3bc8cb15cc9df8bc23461aa14f6d5da70f70ea",
+      "art_direction": "94bc0295525a098b4d2063a9699d5a117ae9c7aadee145231c9319a65f790278",
+      "preserve": "cd6206d82694d97e94be0fb54182ab3d2caf03df750c7fad9069ae61665a08a8",
+      "avoid": "56103abe3084428ec026e5f0a38e5e6bf2149d471c9427444fa1e23f24e98f31",
+      "faces": "585629c60018d954f9147ce53327dbb0a15e7c4db8feb7a43e5be272ee3897bf",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

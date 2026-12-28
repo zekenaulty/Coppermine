@@ -1,0 +1,59 @@
+{
+  "asset": "create:block/hat_test",
+  "name": "Hat Test",
+  "family": "items.goods",
+  "materials": [
+    "leather",
+    "brass",
+    "copper"
+  ],
+  "identity": "A simple flat hat-like test object with four atlas regions for the block’s horizontal sides, arranged as two mirrored pairs. It reads as a compact, low-profile piece with a long band-like profile and no openings or moving parts.",
+  "art_direction": {
+    "composition": "Paint it as a restrained mechanical trinket: a dark leather base band carrying small warm metal accents and a few clipped colour inserts. Keep the silhouette simple and readable, with the atlas regions feeling like separate wrapped faces rather than one continuous illustration.",
+    "palette": "Deep brown leather against warm brass and copper, with small muted teal patina notes and a few amber highlights. Use strong dark contours at overlaps, then broad calm midtones and only tiny bright edge catches.",
+    "details": "The two larger side regions should look like the long wrap of the band, with one pair emphasizing a darker leather run and the other adding a few inset metal accents. The narrow lower regions should stay simpler and flatter, like the underside or rear strip of the same object, with only minimal trim and seam indication.",
+    "character": "Plain, sturdy and workshop-made, with a slightly hand-finished feel rather than a decorative one. It should look like a utilitarian sample object designed to be instantly legible in inventory.",
+    "surface_treatment": "Use crisp inked separations where the material changes, but keep the fill areas broad and quiet so the sprite remains easy to parse at small scale.",
+    "metal_accents": "Let the brass and copper touches be sparse and blocky, as if riveted or stitched onto the leather rather than forming a full frame."
+  },
+  "preserve": [
+    "Four separate atlas regions only, corresponding to the horizontal side faces shown by the texture layout.",
+    "A long band-like silhouette with mirrored left/right and north/south treatments.",
+    "No added openings, straps, handles, windows or functional ports."
+  ],
+  "avoid": [
+    "Turning the object into a helmet, chest, or container.",
+    "Adding face-specific details across all regions when they only belong on one atlas rectangle."
+  ],
+  "faces": {
+    "create:block/hat_test": {
+      "part": "east-west band region, upper strip",
+      "direction": "A long dark leather-like strip with a small central brass insert and a muted copper patch, broken into blocky segments with a few teal-green accents."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The sprite is very abstract, so the exact real-world function is unclear; keep the interpretation generic and utilitarian."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "94c08ad12a6543d094d4212ee5c9ef52a9378f7fb6dcf85d1589dd5195cad0b3",
+    "suggested_materials": [
+      "teal_patina"
+    ],
+    "generated": {
+      "family": "8142ae713c28a08935652aaa62d5eb50946115cd67cc060f8a40bb7a3c0d728c",
+      "materials": "c798df5b415ef91a46555858d1cc1543eed44255ecb02a3421572ef180aed37f",
+      "identity": "07d87b4b7feec5762fa4f358e2a9b8d96464ff9e6f699e26efc9e8d37eec0609",
+      "art_direction": "95ffa9dddb0239e8d4050e5792713362cfd15601aea0561936bd3ef42da1fa75",
+      "preserve": "607e50841a2d4bbe9fdc138a8213e357ec7c8f06bf9975ebab72ceee96c8fe10",
+      "avoid": "b53242f724e67a4a11fb74525432c95e7c8f030893d97c324c7f9cabc25c18c4",
+      "faces": "5e5fb7409b8f09670b94e9c09f51562d26c7602a506341507e0c9bed3a006a0a",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "aec7df7914a3c4e377667a19a9deeb9e54b52e6bcb16f370fada999caa4517d3"
+    }
+  }
+}

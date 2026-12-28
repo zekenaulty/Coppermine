@@ -1,0 +1,61 @@
+{
+  "asset": "minecraft:block/redstone_torch",
+  "name": "Redstone Torch",
+  "family": "architecture.lighting",
+  "materials": [
+    "redstone",
+    "stained_timber"
+  ],
+  "identity": "A thin redstone torch: a short vertical stick with a small capped head, shown as one centered sprite with transparent space around it. The lit version has a bright glowing top segment and the unlit version has a dark cap, while the shaft stays straight and narrow.",
+  "art_direction": {
+    "composition": "Paint it as a simple, upright mechanical beacon with a slim wooden shaft and a compact mineral-tipped head. Keep the silhouette spare and readable, with the top as the only state-bearing area.",
+    "palette": "Deep brown shaft, muted red-brown body, and a hot ember cap for the lit version; the unlit version shifts to dark maroon and sootier crimson. Use a small warm highlight on the bright state and keep the rest subdued and matte.",
+    "details": "The sprite is mostly a single vertical column with a slightly wider top, tapering visually by value rather than shape. Let the shaft read as worn timber or stick-like stock, with the top treated as a dense redstone cap that changes colour between lit and unlit states.",
+    "character": "Lean, utilitarian, and a little magical-engineering in feel, like a compact power marker rather than a decorative lamp. The lit state should feel warm and active without adding any halo beyond the object itself.",
+    "lighting_state": "For the lit texture, make the top blocky cap vivid red-orange with a bright inner square and darker edge, while the shaft remains a steady brown-red."
+  },
+  "preserve": [
+    "One narrow upright torch silhouette centered in the 16x16 canvas.",
+    "A small top cap above a longer straight shaft.",
+    "The lit and unlit versions must keep the same shape and only differ in state colouring.",
+    "No extra attachments, sockets, flames, or side ornaments."
+  ],
+  "avoid": [
+    "Do not add a wide base, bracket, or holder.",
+    "Do not paint a separate flame shape or halo outside the torch silhouette.",
+    "Do not introduce any visible wiring or mounting hardware."
+  ],
+  "faces": {
+    "minecraft:block/redstone_torch": {
+      "part": "entire torch sprite",
+      "direction": "A single slim upright torch with a bright red-orange cap at the top and a darker brown-red shaft below; the object is centered and isolated on transparency."
+    },
+    "minecraft:block/redstone_torch_off": {
+      "part": "entire torch sprite",
+      "direction": "A single slim upright torch with a dark maroon cap at the top and a muted brown-red shaft below; the object is centered and isolated on transparency."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "a76dac39ae774b9a4961e615e7fca30eedfa77b37afbca57e45c9c8b5df6b3f0",
+    "suggested_materials": [
+      "charcoal"
+    ],
+    "generated": {
+      "family": "faea15d55113c772ecafd0c889197bb1807bd80f92c5ad60f5b08c57150801bf",
+      "materials": "608331de08157ab139860a9e5e888d66e1eaba472ee323b2e76698fdc0675c72",
+      "identity": "c49b6cdb2bf6e018f80927130c4cd6851e900791d47256a701bdfb1dae65c1a1",
+      "art_direction": "63400036e8a029e6b3ba0833be91fec57bad477e90679d8f4c2a954cfb74db7c",
+      "preserve": "57d56df848c1f75ed343f4bc69de92c6adc0dfe06b8517d4483a35e54fde9e2a",
+      "avoid": "1b1580049467c67f5107bf1ac87eb2ee0530f6a99c1cb11c857fc08bd80a9ba7",
+      "faces": "3e6bbf6624ab53ffc0b96a63abc2a23e53015a81b505c1142f6fbf957c08ca86",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

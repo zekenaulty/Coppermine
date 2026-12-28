@@ -1,0 +1,76 @@
+{
+  "asset": "minecraft:block/bee_nest",
+  "name": "Bee Nest",
+  "family": "flora.blocks",
+  "materials": [
+    "honey_oak",
+    "organic"
+  ],
+  "identity": "A carved bee nest block made of stacked honeycomb-like wooden rings, with a recessed circular-looking front opening on one face and a plain underside. The nest reads as a compact hollow hive with a framed front, banded sides, and a square top seen from above.",
+  "art_direction": {
+    "composition": "Build it from concentric, blocky bands of warm honey wood around a darker central cavity, keeping the front opening centered and the top and bottom as flat framed caps. Let the front-honey state swap in bright honey seepage only around the opening, without changing the silhouette or the nest's ringed structure.",
+    "palette": "Use honeyed amber, tan, and warm brown with a brighter golden accent for the honeyed state. Keep the wood saturated but matte, with darker brown seams and soft tonal steps between the bands.",
+    "details": "The front face shows a square-framed opening with a darker inner recess and a small central knot-like mark, while the honeyed version adds bright sticky honey along the opening edges and a drip near one corner. The sides are horizontal bark-like bands with gentle grain, and the top and bottom are framed ring patterns rather than flat plank boards.",
+    "character": "Make it feel like a natural hive crafted from cut wood and waxy resin, sturdy but alive with warm sweetness. The style should be rustic, tidy, and slightly whimsical rather than realistic.",
+    "surface_treatment": "Use chunky faceted planes and broken ink contours to suggest carved wood fibers and waxy buildup, with only small contact shadows inside seams.",
+    "honey_state": "On the honey version, place the glow only in the exposed opening and a thin spill at the edge; do not add extra drips or change the rest of the nest."
+  },
+  "preserve": [
+    "A single blocky hive nest with a centered front opening on one face.",
+    "The top is a framed concentric-ring pattern, and the bottom is a simpler framed inset.",
+    "The side texture is made of horizontal bands, not vertical planks.",
+    "The honeyed variant keeps the same layout and only adds visible honey at the opening."
+  ],
+  "avoid": [
+    "Do not add extra holes, vents, handles, straps, or hardware.",
+    "Do not make the nest cylindrical, woven, or covered in visible bees.",
+    "Do not turn the bottom into a different object or add markings that imply a separate lid."
+  ],
+  "faces": {
+    "minecraft:block/bee_nest_bottom": {
+      "part": "underside cap",
+      "direction": "A square framed inset of warm brown wood with a lighter border and a small central knot-like dot, laid out as a flat bottom panel."
+    },
+    "minecraft:block/bee_nest_front": {
+      "part": "front nest opening",
+      "direction": "A stacked honey-wood face with a dark recessed opening near the upper right and a darker lower-left cavity mark, while the rest stays in horizontal bands."
+    },
+    "minecraft:block/bee_nest_front_honey": {
+      "part": "front nest opening with honey",
+      "direction": "The same front face, but the opening is rimmed with bright golden honey and a small sticky drip glows from the lower-left cavity edge."
+    },
+    "minecraft:block/bee_nest_side": {
+      "part": "side bands",
+      "direction": "Horizontal layered bands of warm wood and pale honey tones, with no opening, showing the nest's wrapped body as a flat banded side."
+    },
+    "minecraft:block/bee_nest_top": {
+      "part": "top cap",
+      "direction": "A concentric square ring pattern in honey-brown wood, with a framed center and darker inner square suggesting the nest's capped crown."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The opening shape is slightly softened by the sprite style; keep it read as a recessed nest entrance rather than a literal round tunnel."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "b9b02f4b54ec96717940a93c9e86b37cb35d365fbb6ed0b0dc50cf171151b31a",
+    "suggested_materials": [
+      "wax"
+    ],
+    "generated": {
+      "family": "f617b09d96a69b974775be3dbff4764fd6d54f7767c4fa8844dab519b1f83f4d",
+      "materials": "fae13cfe4210404fafe2a5016b4e08466cde300c2a9b6fea387e5a4c57c507ff",
+      "identity": "0d8939a03ee1b1a981500ad8ab6f2d1e2db46be8ffbb0d714da3f9ff4c70ebbc",
+      "art_direction": "94532e84662733eede5244cb855720805a18069f587a6c0c33b58787c4e7b2db",
+      "preserve": "f3bcb619029b8e6a159e49458c4b1343a0274775d3afbf8d3d3ae096963b17f1",
+      "avoid": "fd3384e47f36ce41f80079846b3cff309e97a73fecf5420cb96d8fd4e0f748bd",
+      "faces": "1b56fb86662875ee5443bb4f18e57f82caf2e1d0cc3f191bc27c311a4e676da2",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "f2acd13d740e25d59c18bdc9adb54ac3a1a28a110cc319ae509c679f073fa505"
+    }
+  }
+}

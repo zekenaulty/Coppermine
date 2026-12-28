@@ -1,0 +1,57 @@
+{
+  "asset": "minecraft:item/mace",
+  "name": "Mace",
+  "family": "items.tools",
+  "materials": [
+    "iron",
+    "forged_iron",
+    "andesite_alloy"
+  ],
+  "identity": "A heavy spiked mace with a short dark handle and a chunky metal head on a diagonal inventory pose. The head sits near the upper right and the handle trails down-left, with the silhouette relying on the bulbous top, darker lower mass, and a small grip end.",
+  "art_direction": {
+    "composition": "Build the mace as a compact weighted head with faceted iron planes and a simple shaft that recedes into shadow toward the grip. Keep the diagonal inventory angle, the rounded head volume, and the short handle length clearly readable at a glance.",
+    "palette": "Cool grey metal with pale highlights, charcoal recesses, and a muted blue-grey shaft; use a few tiny bright accents on edges to suggest worn impact surfaces.",
+    "details": "The head should read as a dense forged lump with angular facets and darker underside shadows, while the shaft is slimmer, straighter, and visibly simpler than the head. Keep the overall surface matte and workmanlike, with restrained wear rather than decorative ornament.",
+    "character": "A brutal frontier tool-weapon, practical and weighty, with a hand-forged feel and a blunt clockwork-world ruggedness.",
+    "shading": "Group the shadows into a couple of bold shapes under the head and around the lower grip, leaving the midtones broad and clean.",
+    "finish": "Suggest hammered metal and chipped edges without adding studs, runes, or extra mechanical parts."
+  },
+  "preserve": [
+    "Diagonal item orientation with the head upper right and the handle extending down-left.",
+    "Large rounded mace head and short narrow handle.",
+    "Clear separation between the weighted head and the shaft.",
+    "Simple compact silhouette that reads immediately as a mace."
+  ],
+  "avoid": [
+    "Adding straps, chains, spikes beyond the implied mace mass, or any ornamental haft fittings.",
+    "Turning it into a hammer, club, or morning star with a different head shape.",
+    "Adding openings, sockets, or hollow parts."
+  ],
+  "faces": {
+    "minecraft:item/mace": {
+      "part": "weapon head",
+      "direction": "The upper-right mass shows a rounded, faceted iron head with darker lower planes, pale grey highlights, and a compact, heavy silhouette; paint it as hammered metal with no opening."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "087e7530e6f9706e27c59851742b6e7f637981334c5d6179fefbfb1fd145844e",
+    "suggested_materials": [],
+    "generated": {
+      "family": "1dc3bb4c3611f87f2cc2b447a9844fdf7dea7005da1d7eb0a3de11d7afb17c55",
+      "materials": "6533a29c55d9e88595a9e3a3a88e2716589bc5c2f9ac2de5d09115781a15aee9",
+      "identity": "fddadf0185cd06daca5855bae7604c139d99042d2400bca41416d219a4063df3",
+      "art_direction": "39e3b51ecc47e55e925b46d5a5cbb8d7139cbc3ef3c114b2ea3c3e0b68eeb0af",
+      "preserve": "30f9d06606d767f8a655b03b88570ed95e5c5eb478b93bc2b296b85b67bcf8fd",
+      "avoid": "ae1d2235cbd4635be31ff45707c40d28a8bd233ecebc69f1adbdf739757c3314",
+      "faces": "19d7dda354fe476e88b66c48d099f3afeecbc36bef6699107708a4e3353b405a",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

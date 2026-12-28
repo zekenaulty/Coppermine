@@ -1,0 +1,56 @@
+{
+  "asset": "minecraft:block/chiseled_deepslate",
+  "name": "Chiseled Deepslate",
+  "family": "architecture.masonry",
+  "materials": [
+    "slate",
+    "stone"
+  ],
+  "identity": "A carved deepslate building block with a square, symmetrical chiseled relief: a central dark vertical recess, a narrower top cap, and stepped side and lower bands that read like a stamped stone emblem. Its silhouette stays a plain cube face with the carving centered and framed by solid stone.",
+  "art_direction": {
+    "composition": "Keep the face as a tight, geometric stone carving with heavy outer frame and a recessed center channel. Use crisp chipped edges and shallow relief so the pattern reads cleanly at a glance on a repeated block surface.",
+    "palette": "Deep blue-black slate, charcoal shadows, and cool mid-grey fracture highlights with only slight tonal variation. The carving should be darker in the cut recesses and a little lighter on worn ridges.",
+    "details": "The sprite shows a symmetrical carved panel rather than loose brickwork, with four corner masses, a horizontal top bar, and a dark central slot. Paint the cut planes as slightly smoother and more polished than the surrounding rock, with fine chipped edges and subdued mineral speckling.",
+    "character": "Heavy, ancient, and machine-made at the same time, like a precise stone stamp worn by age. It should feel austere and solid, not ornate or decorative.",
+    "surface": "Give the raised frame a subtly worn, faceted stone finish, while the recessed channels stay darker and smoother.",
+    "readability": "Preserve the strong symmetry and the clear central void so the block is instantly recognizable in a stack."
+  },
+  "preserve": [
+    "Square full-block face with a centered carved motif.",
+    "Symmetrical relief with a dark central vertical recess.",
+    "Top bar, side masses, and lower band in the same positions as the original.",
+    "No openings, hardware, or extra ornament beyond the chiseled stone pattern."
+  ],
+  "avoid": [
+    "Breaking the symmetry or shifting the central recess.",
+    "Adding bricks, seams, runes, or metallic fittings.",
+    "Making it look like a framed tile or a separate emblem pasted onto stone."
+  ],
+  "faces": {
+    "minecraft:block/chiseled_deepslate": {
+      "part": "full block face",
+      "direction": "A symmetrical carved deepslate panel with a dark central vertical slot, a narrower top cap, stepped side blocks, and a lower band that closes the composition at the bottom. The relief is all stone, with the recesses deeper and darker than the surrounding slate, and no glass, fire, or opening beyond the carved channel."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "f995522ce51655a40f7552f86ab5172ebff38afde93834e7e2a50878b37eda27",
+    "suggested_materials": [],
+    "generated": {
+      "family": "87b90911a81fefaedf4db215bb65e87d301d5122c4a7e013a3279aef77b72022",
+      "materials": "57f4abbbc1ded044bab5e7079d10d24ab7c090ccdd2785131efcb98494bb881a",
+      "identity": "6765019c01ef8ed4a4f8615ef5f8c9a74739074867bf25789f8268b6a9f01df7",
+      "art_direction": "f59cc52b5385af23fd19c10340a44e48b3279039e6fecce134e32d035772d7d7",
+      "preserve": "ec2a8e4c3efbc3440652ee5533a66fa8d39baaa2e644a4a4d179eb87da43be3f",
+      "avoid": "e22e8c77c084d818bc7ba1a326dfa70562783d1afb784f6504d875f05f1895f0",
+      "faces": "d76c067f7a93b2e9b64ddadf160398169d5d54c66a254d5c4678685b81b7164e",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

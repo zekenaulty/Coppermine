@@ -1,0 +1,58 @@
+{
+  "asset": "coppermine:item/seed_patty",
+  "name": "Seed Patty",
+  "family": "items.food",
+  "materials": [
+    "organic",
+    "sand"
+  ],
+  "identity": "A small round seed patty, like a compact cookie or pressed cake made of mixed grains and seeds. It is a single inventory item with an uneven circular silhouette and no separate parts, openings, or attachments.",
+  "art_direction": {
+    "composition": "Paint it as a squat, hand-pressed disc with a slightly irregular rim and a gently domed top. Keep the form simple and appetising, with chunky voxel facets and a few darker embedded seed-like flecks.",
+    "palette": "Warm biscuit tan, pale oatmeal cream, muted beige, and a few olive-brown seed specks. Use soft golden highlights and a deeper toasted underside shadow.",
+    "details": "The top face should read as a clustered grain surface with irregular lighter patches and small darker inclusions, while the edge is a browned baked ring. Give it a dry, crumbly baked texture with subtle variation rather than a smooth pastry finish.",
+    "character": "Homespun and rustic, like a trail ration or workshop snack made from coarse seeds and meal. It should feel sturdy, plain, and wholesome rather than sweet.",
+    "lighting": "Use even front lighting with only small contact shadows under the rim and in shallow dimples.",
+    "silhouette": "Preserve the compact circular outline and slightly lumpy edge so it remains instantly read as a small baked patty."
+  },
+  "preserve": [
+    "single round patty shape",
+    "slightly irregular outer edge",
+    "top surface covered in mixed seed/grain patches",
+    "darker toasted lower edge and underside",
+    "no handle, no container, no extra garnish"
+  ],
+  "avoid": [
+    "glossy icing",
+    "a flat perfectly smooth biscuit",
+    "visible plate or wrapper",
+    "holes, seams, or mechanical fittings"
+  ],
+  "faces": {
+    "coppermine:item/seed_patty": {
+      "part": "entire item icon",
+      "direction": "front view inventory sprite showing the full patty silhouette"
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "d5aba0d7f17feb471c6bcfbf60921d0d81f1717500953f556d0d439fea791cf7",
+    "suggested_materials": [],
+    "generated": {
+      "family": "eb328c80b2b4dc64099bf4dd055eb8b728ef6b2b590117e117bea7673a0a96d1",
+      "materials": "cdb71cadf8f0a193ce20d7d2cacd90f33cc0fc8949db58f13eeed5a0653715d0",
+      "identity": "0bdacf1ba578ba80c26f072256bd40807080e26eaf4dc9d9924a43ed6ef8d795",
+      "art_direction": "0da9faff1608a33d2fe444120d30d0acf71171dac70c7c48ce9424001fbe1ec5",
+      "preserve": "df2b4bf66b11d4a20a9aec9aaa62be3c627ea45a71fd2be4d43320d7e5e14781",
+      "avoid": "7efeb5dac51cad82f626c187da3118c8d8243a88e9972b2b5a2bc621de9e103c",
+      "faces": "6755b03f7b2fd7f9df0b936059c18f8b777dc2583808fdfbe1a91c62420ea22a",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

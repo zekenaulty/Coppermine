@@ -1,0 +1,69 @@
+{
+  "asset": "minecraft:block/scaffolding",
+  "name": "Scaffolding",
+  "family": "architecture.planks",
+  "materials": [
+    "honey_oak",
+    "bark"
+  ],
+  "identity": "A block of scaffolding: a light bamboo-like lattice frame with a central open square on the side sprites and a solid cross-braced top view. The bottom texture is a plain underside ring with a large empty middle; the side textures keep the open square and thin frame layout that players read as scaffold. ",
+  "art_direction": {
+    "composition": "Paint it as a lightweight timber scaffold with pale sun-bleached rails and darker lashings at the joints, keeping the airy open center and square frame. Let the wood read as thin slats and poles rather than heavy boards, with crisp straight edges and only small contact shadows.",
+    "palette": "Warm honey golds and soft tan wood tones, with slightly darker brown bindings and muted pale highlights for the worn edges. Keep the overall value range bright and dry, so the open spaces stay legible.",
+    "details": "Use broken grain, faint cut fibres, and a few darker seam accents to suggest bundled poles and lashings. The underside should stay simple and mostly uninterrupted, while the side faces can carry a tighter woven rhythm around the opening.",
+    "character": "Dry, practical, and handcrafted, like a temporary timber platform assembled quickly but neatly. It should feel light, functional, and a little weathered, not ornamental.",
+    "material_read": "Read the frame as bamboo-timber or split wood poles, with the edges slightly rounded by wear.",
+    "state_clarity": "Preserve the large square void and the narrow surrounding border so the block remains instantly recognisable as scaffolding."
+  },
+  "preserve": [
+    "The object is scaffolding, not a solid crate or fence.",
+    "Keep the large central opening on the side sprites.",
+    "Keep the thin surrounding frame and the square, ladder-like silhouette.",
+    "Keep the bottom as a simple underside texture with an open middle; do not add new holes, straps, or hardware."
+  ],
+  "avoid": [
+    "Do not turn the opening into a window with glass.",
+    "Do not add metal brackets, ropes, or extra crossbars not present in the sprite.",
+    "Do not make it look like a chest, crate, or fence gate."
+  ],
+  "faces": {
+    "minecraft:block/scaffolding_bottom": {
+      "part": "underside ring",
+      "direction": "A plain pale wooden underside with a wide empty center and a simple square border around it, mostly flat with soft edge wear.",
+      "kind": "guided"
+    },
+    "minecraft:block/scaffolding_side": {
+      "part": "side frame and vertical supports",
+      "direction": "A narrow timber lattice with a large open square in the middle; the frame reads as thin rails and bundled joints, with the upper band continuing into the lower band and no added fittings.",
+      "kind": "guided"
+    },
+    "minecraft:block/scaffolding_top": {
+      "part": "top deck",
+      "direction": "A close woven grid of slats and poles seen from above, with a denser central weave and the wood pattern filling the full square surface.",
+      "kind": "guided"
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "3d755983ed6cd210fd4ef743677fab3206b455346a0aaa4d2b84dd7c051199ef",
+    "suggested_materials": [
+      "bamboo"
+    ],
+    "generated": {
+      "family": "bd011e4fee56b9c08adb29cc010306e56190ea401c633c780622e2a95c6c9f3f",
+      "materials": "882ec5ce35932b77fb152568ec5246897f3cc0de87066881f11ffa8932bc481f",
+      "identity": "f1316c47743aed7b51ba6d9f38e390135761a90219c12926a11b4cc025cca4a3",
+      "art_direction": "00876264377662671aef711b4bc03c8ccff32047c04a1ec0097c7476c97cf78c",
+      "preserve": "c90de0213d308e921d4c4c293643ed554ce05995896efd08680d9af4d6e0ede6",
+      "avoid": "610a0ca44c2fedf61aa2494b62a81bc10d157446bf846d488966caa47235e446",
+      "faces": "a583e01558598db403c3b5ef880cf8066c22895b2d043b669d11672ebcff005a",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

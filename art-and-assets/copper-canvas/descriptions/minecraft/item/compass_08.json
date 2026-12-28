@@ -1,0 +1,60 @@
+{
+  "asset": "minecraft:item/compass_08",
+  "name": "Compass 08",
+  "family": "items.materials",
+  "materials": [
+    "iron",
+    "redstone"
+  ],
+  "identity": "A small round compass seen as an inventory icon, with a dark metal body and a bright red needle inside a grey rim. The silhouette is a compact disc with a slightly flattened top and bottom, and the needle remains centered as the object’s key readout.",
+  "art_direction": {
+    "composition": "Paint it as a tiny mechanical compass with a dark iron housing, lighter grey rim segments, and a red directional needle crossing the face. Keep the form tight, centered, and object-like, with no extra background or scene.",
+    "palette": "Cool charcoal and graphite with pale steel greys, accented by a single vivid red needle and a small white highlight on the lower-left interior.",
+    "details": "Use chunky comic-shadow shapes to separate the upper cap, side rim, and inner dial, while keeping the face mostly flat and readable. The lower-left white wedge should feel like a bright reflection or inset marker, not a separate part.",
+    "character": "Precise, utilitarian, and slightly worn, like a trustworthy navigation tool from a clockwork workshop.",
+    "surface_treatment": "Give the dark body a matte iron feel with tiny chipped edges and restrained wear on the rim.",
+    "needle": "Make the red needle crisp and angular, with a strong horizontal reach and a small central pivot impression."
+  },
+  "preserve": [
+    "Round compass silhouette with a compact, centered disc shape.",
+    "Dark outer housing with a lighter grey rim around the face.",
+    "Red needle spanning the upper interior and a pale white highlight in the lower-left interior.",
+    "No handle, chain, or external fittings; only the compass body and face are visible."
+  ],
+  "avoid": [
+    "Do not turn it into a pocket watch, clock, or device with extra buttons.",
+    "Do not add labels, numbers, cardinal letters, or a visible glass dome.",
+    "Do not place any opening or socket that the sprite does not already show."
+  ],
+  "faces": {
+    "minecraft:item/compass_08": {
+      "part": "inventory icon face",
+      "direction": "A small circular compass body with a dark iron outer shell, a medium-grey inner ring, a bright red needle across the upper interior, and a pale white highlight at the lower-left; no text, glass dome, or extra fittings."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The exact real-world material could read as iron or steel; use iron as the main call."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "ca82c82a57f4a22da5e7ff6597f19f838c36a2f0aa88a122463938aa3537633d",
+    "suggested_materials": [
+      "steel"
+    ],
+    "generated": {
+      "family": "e88d53dd0f2c744db39f1e1f78b4f431256ef1acdae1b6a531a5ed8beca21e29",
+      "materials": "c13af300818715b454cacba2119c059ec4799fc2efee0fd5b08551d2c2b1103d",
+      "identity": "b0d2877efb03a2c4c47d48579b34ef1e632e2d4c862f53b009a66fe430b18308",
+      "art_direction": "64e22ec42b805dcc9472f67c79aa2e1089494fb5f770a7ee7d9ad8c5f25450ed",
+      "preserve": "35f878d970d02101fcae4f82b7d7c44652e360b70a4e71852cee30846109828a",
+      "avoid": "6c0f282e7f34f2b66b9c317a55d4ff201d5006fca3e971ed59e36ad269568d97",
+      "faces": "b4cb53094c8ca8d3c350aa6ae8e690ebc1063e65769e0e7bb945a99e8f5bc597",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "74706980cfb54ea5940b74fc48da43cff464743d4b3101bfa07bbb8e51129a68"
+    }
+  }
+}

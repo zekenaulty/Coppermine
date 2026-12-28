@@ -1,0 +1,55 @@
+{
+  "asset": "create:block/palettes/mossy",
+  "name": "Mossy",
+  "family": "effects.overlay",
+  "materials": [
+    "foliage",
+    "stone"
+  ],
+  "identity": "A mossy overlay sprite for a block palette, reading as irregular patches of moss spread across a square tile. It has no frame, object silhouette, or separate parts beyond the scattered coverage pattern.",
+  "art_direction": {
+    "composition": "Scatter the moss in broken, organic islands over the tile, with the underlying surface left visible in between. Keep the shapes chunky and uneven, avoiding any repeatable motif or centered emblem.",
+    "palette": "Muted natural greens against cool grey stone tones, with soft value shifts and a slightly damp look. Let the moss read darker and fuller in clustered areas, while the exposed ground stays pale and quiet.",
+    "details": "The sprite should feel like a surface contamination layer: clinging, irregular, and patchy, with soft-edged clumps and a few sharper nooks where the moss breaks apart. Preserve generous empty gaps so the pattern can tile cleanly without forming a border.",
+    "character": "Old, damp, and overgrown, like moss that has crept into sheltered stone over time. It should suggest weathering rather than a decorative motif.",
+    "tiling": "Design the patches so they can repeat seamlessly without creating seams, borders, or any large recognizable figure."
+  },
+  "preserve": [
+    "Irregular moss coverage on a square overlay tile.",
+    "Visible gaps of the base surface between patches.",
+    "No added frame, hardware, or functional openings.",
+    "Overall patchy distribution rather than a full fill."
+  ],
+  "avoid": [
+    "Do not turn it into a leaf cluster, vine, or plant silhouette.",
+    "Do not add edges, corners, text, symbols, or a contained object form.",
+    "Do not make it a full solid square of color."
+  ],
+  "faces": {
+    "create:block/palettes/mossy": {
+      "part": "overlay coverage",
+      "direction": "A scattered map of moss patches and exposed stone gaps, with the moss forming irregular rounded islands and broken edges across the tile."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "b47f0f53c49b247bf4f41ced12b825a3b7a6793b9b7b7060f8a36e3fc5480623",
+    "suggested_materials": [],
+    "generated": {
+      "family": "cdf8029dbf584b6200a824c8edf254fcf0668eb1da350fb4df05a9d22d11487d",
+      "materials": "3c7a8a3ebfce203de43895b4cee564154a510f0f35d8fc565415898584bb2b4e",
+      "identity": "394fc50e78917193d1a02ab89e83256efd77c66beed1cc75c89a8cfeae29ad7c",
+      "art_direction": "04e487fd0237eb5f397f2c2e541a8deca15919d4e16a28fda707e045db34afcf",
+      "preserve": "7f5ef7ee997e22234c08eb43465ab0de6aaecd88bb6fbeb340696d10842f0115",
+      "avoid": "bfe458394c78fbfbda0813f779fd3b5153d9149ed3c3ef3119e52d32d084aa25",
+      "faces": "866b85c5d90d1431fc590fb888103eebf105db198a6b41ec9fdd9dc71e69c294",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

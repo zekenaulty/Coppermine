@@ -1,0 +1,61 @@
+{
+  "asset": "create:block/post_box/post_box_black_closed",
+  "name": "Post Box Black Closed",
+  "family": "architecture.metal",
+  "materials": [
+    "iron",
+    "forged_iron"
+  ],
+  "identity": "A closed black post box or mailbox front, read as a compact upright metal cabinet with a recessed central mail slot area and a darker front panel. The silhouette is square with a slightly inset face and a narrow lighter border around the body.",
+  "art_direction": {
+    "composition": "Keep the form as a flat-fronted metal box with a strong dark body, lighter edge framing, and one small central fitting that reads as the closed mail slot detail. Use bold edge shading and a few subdued planar highlights to suggest rolled sheet metal and a shallow inset face.",
+    "palette": "Near-black charcoal and graphite with cool grey edge wear, very restrained brown-grey accents in the center fitting, and minimal bright metallic glints.",
+    "details": "The front should feel solid and shut, with no visible opening, only the central closed feature and the inset panel around it. Let the face read as worn at the edges and smoother in the middle, with the darkest tones in the recesses.",
+    "character": "Sturdy, municipal, and utilitarian, with a slightly old-fashioned engineered look rather than a decorative one.",
+    "lighting": "Use small, controlled highlights on the rim and a dim central accent so the object reads as metal without looking glossy."
+  },
+  "preserve": [
+    "Closed front state with no visible opening",
+    "Square upright post box silhouette",
+    "Dark framed face with a lighter outer rim",
+    "Single small central front fitting",
+    "Inset front panel and compact cabinet proportions"
+  ],
+  "avoid": [
+    "Any open slot or exposed interior",
+    "Extra handles, hinges, labels, locks, or badges not shown",
+    "Rounded bottle-like or chimney-like silhouette",
+    "Bright saturated colours"
+  ],
+  "faces": {
+    "create:block/post_box/post_box_black_closed": {
+      "part": "front panel",
+      "direction": "A nearly black rectangular metal face with a thinner grey border, a recessed inner panel, and one small brownish-grey central fitting. The surface is flat and closed, with no opening or glass, and the edges read as slightly worn metal."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The small central fitting may be a latch, plaque, or the closed slot detail; keep it understated and centered."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "6b6e64d207333ac4064b4e92128cbabb0a2d15eb9b9b2e5b800994063c69239d",
+    "suggested_materials": [
+      "darkened iron"
+    ],
+    "generated": {
+      "family": "23e1e3d8a77796d09f8c1cee376379cdc5aad19d13283131117c67701db738ed",
+      "materials": "50fe5f5fe3e0001953e4d8f91af8adcb2f7128880b3b23bf4d34158879c6da00",
+      "identity": "c4c695480557ee0484a2fd4c7495899da667e55d25aa933484377f81b556697c",
+      "art_direction": "e3e27072ea8863cbdddc55a54a60fc7a6737eac058a16d383f52d5126758721d",
+      "preserve": "244b3562a7635e33fe98da2e06d86d972b0bb4b2e69fd09af47ea28b7bcbecbe",
+      "avoid": "e17a2dde8279977afa6921c82e73f1841dacfe5ed3c4cf6f2f311790ef46e9ed",
+      "faces": "47ae93dfbe45a583e3abaea5e3ee55e3a3a223e3d50b314b9f79fdb90b1562e9",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "f1f79511f4b50b5a482574b8d60ac8ae9b6b878247845475a2605e2076b5252e"
+    }
+  }
+}

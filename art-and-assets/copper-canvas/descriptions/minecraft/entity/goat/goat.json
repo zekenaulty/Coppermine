@@ -1,0 +1,62 @@
+{
+  "asset": "minecraft:entity/goat/goat",
+  "name": "Goat",
+  "family": "creatures.beasts",
+  "materials": [
+    "hide",
+    "organic",
+    "bone"
+  ],
+  "identity": "A goat skin, shown as the unfolded body, head, legs, nose and curved horns in the game’s standard layout.",
+  "art_direction": {
+    "composition": "A compact farm goat with a pale cream coat, darker tan shading on the body and legs, a brownish muzzle, and dark curved horns. The texture keeps the Minecraft skin layout clear, with each body part painted as its own unfolded box.",
+    "palette": "Soft milk-white, warm beige, faint pinkish cream, muted tan, brown-grey muzzle, and near-charcoal horn tones, all kept bright and clean with gentle shaded planes.",
+    "details": "The coat is mostly light and even, with subtle patchy shading and a few warmer beige transitions around joints and the head. The horns are short, dark, and slightly banded-looking, while the nose and muzzle are darker and more compact to read clearly at a distance.",
+    "character": "Calm, sturdy, and slightly rustic, with a neat hand-painted coat and a clean silhouette that reads instantly as a goat.",
+    "surface_treatment": "Keep the fur soft and tidy rather than shaggy, with small clustered shading that follows the body planes.",
+    "readability": "Preserve the goat’s distinct horn placement, muzzle block, and leg proportions so the creature remains unmistakable in motion."
+  },
+  "preserve": [
+    "Goat body shape and proportions",
+    "Separate head, body, legs, nose, and horn pieces in the standard Minecraft skin layout",
+    "Dark curved horns",
+    "Brown-grey muzzle",
+    "Light cream overall coat",
+    "Clear front and hind leg distinction"
+  ],
+  "avoid": [
+    "Adding antlers, tufts, straps, or harness parts",
+    "Turning the muzzle into a full-face mask or adding extra facial markings",
+    "Changing the goat into a woolly sheep look",
+    "Adding openings, gear, or non-existent appendages"
+  ],
+  "faces": {
+    "minecraft:entity/goat/goat": {
+      "part": "body",
+      "direction": "The main torso shows a pale cream goat flank and back, with soft beige shading along the underside and edges, and a slightly warmer transition where the body turns around the chest and haunches. By part: body: The main torso is a pale cream goat body with soft beige shading, broad and rounded but still compact and sturdy; right front leg: A slim cream foreleg with muted tan shading, straight and narrow with a clean hoof-end silhouette; left front leg: A matching slim foreleg, similarly pale and neatly shaded, keeping the stance even; body 2: The secondary body section covers the lower torso and underside in lighter cream and peach-beige tones, softening the goat’s belly and flank; left hind leg: A rear leg with a slightly warmer cream-and-tan coat, sturdy at the joint and consistent with the body’s short-furred look; right hind leg: The other rear leg mirrors the same pale hide and warm joint shading, helping the goat read as balanced from behind; nose: The muzzle is a darker brown-grey nose piece with a compact snout shape and a crisp transition from the lighter face fur; head 3: This head-side section carries the cream fur and warmer edge shading around the skull and cheek, forming the goat’s face volume; left horn + right horn: The paired horns are short, dark, and curved, with a hard mineral-like look that contrasts sharply against the fur; head + head 2: The front head section is the bright pale face of the goat, with soft cream fur and gentle shading that keeps the expression clear and calm."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "5bc04ed6d67db1447f2df2af94f5c87f90ddf3fa9b60b38f9edda878681ec60c",
+    "suggested_materials": [
+      "fur"
+    ],
+    "generated": {
+      "family": "a4d1af5678d290dd9740c18ac9340239288fc545c1303b06f291c5569d5febd5",
+      "materials": "1313867fe2324e14ff220d545d81bc9493d4dce71092b7a36d57eea51bd40ed7",
+      "identity": "15a66ed5f2db546526bf574be3713fd826c2254661183e205bd52366bed602d9",
+      "art_direction": "cf87c95f59a5102be5355830a5fecaf1ebbbad4e85b79cfb705c8dfc96fca99b",
+      "preserve": "93f3e34f8dcf808b53c36e58a6901c15be237a8f9cf0b69f2725554fdf53cfed",
+      "avoid": "529f5eac1cc13ed763ee9060a0be67d2b468ccf4ddb42afcc00178f3686935b2",
+      "faces": "441e697509c82afee72ecf57560fde28ad2583529dd58ef3231fe4f230f620c6",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

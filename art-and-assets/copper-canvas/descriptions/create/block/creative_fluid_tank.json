@@ -1,0 +1,73 @@
+{
+  "asset": "create:block/creative_fluid_tank",
+  "name": "Creative Fluid Tank",
+  "family": "machinery.create",
+  "materials": [
+    "brass",
+    "copper",
+    "glass",
+    "andesite_alloy"
+  ],
+  "identity": "A compact creative fluid tank with a squared metal body, a recessed top lid, and a large central window that reads as a bright fluid chamber. The tank keeps a blocky, symmetrical silhouette with a framed glass face and no extra ports or fittings.",
+  "art_direction": {
+    "composition": "Use a stout framed tank form with heavy top and bottom bands, a flat central body, and a bright inset window area that dominates the front-facing read. Keep the metal trim crisp and mechanical, with the transparent chamber feeling boxed in by a precise casing.",
+    "palette": "Deep plum and violet metal with turquoise-cool framing on the window pieces, contrasted by vivid magenta fill inside the chamber. Use darker purple shadows in the recesses, lighter lavender planes on raised edges, and a small amount of metallic sheen rather than bright glare.",
+    "details": "The tank should feel polished but utilitarian, with clean bevels, layered bands, and a sealed glass reservoir that looks full of energetic fluid. Preserve the strong frame, the square opening/window layout, and the flat, readable modular look across all three textures.",
+    "character": "A neat, arcane-industrial reservoir with a laboratory feel: precise, costly, and slightly luminous without becoming ornate. It should suggest contained power and fluid pressure through color and framing rather than extra machinery.",
+    "surface_treatment": "Paint the casing with broad calm planes broken by darker overlap shadows and a few crisp highlight edges, so the body reads as machined metal rather than painted wood or stone.",
+    "window_treatment": "Make the window textures feel like a transparent insert or illuminated fluid pane, with the magenta mass filling the opening and a cooler border framing it cleanly.",
+    "silhouette": "Keep the strong square profile and centered chamber read intact, so the object remains immediately recognizable as a fluid tank at a glance."
+  },
+  "preserve": [
+    "Squared tank body with a centered front window area.",
+    "Recessed top band and lower base band framing the chamber.",
+    "Window textures as transparent or fluid-filled panes, not solid panels.",
+    "No new openings, spouts, valves, handles, or external attachments."
+  ],
+  "avoid": [
+    "Round vessel shapes or barrel staves.",
+    "Extra gauges, pipes, taps, or labels.",
+    "Heavy weathering that would obscure the clean Create-style geometry."
+  ],
+  "faces": {
+    "create:block/creative_fluid_tank": {
+      "part": "The main tank body and its wraparound casing regions, including the top lid and side bands laid out across the full sprite.",
+      "direction": "Show the tank as a layered metal shell with dark purple planes, lighter plum highlights, and a bright horizontal band suggesting the contained chamber’s midsection. Keep all regions as structural surfaces of the tank, with no openings except the implied central window area by texture contrast."
+    },
+    "create:block/creative_fluid_tank_window": {
+      "part": "The framed window assembly across the full sprite, where the border and interior window surfaces are split into separate model regions.",
+      "direction": "Paint the border as a cool pale metal frame around a vivid magenta transparent panel, with the inner area reading as a full window or fluid reservoir face. Preserve the clear rectangular aperture feel and the thin structural edge around it."
+    },
+    "create:block/creative_fluid_tank_window_single": {
+      "part": "The smaller single-window panel used for the one-piece window variant.",
+      "direction": "Render this as one compact square transparent pane with a slim pale frame and a deep magenta interior filling the opening. Keep it simple and legible, like a smaller inspection window or sight glass."
+    }
+  },
+  "shared": [
+    "create:block/creative_casing"
+  ],
+  "uncertain": [
+    "Whether the central magenta area is intended as visible fluid or an energy glow; keep it bright and contained either way."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "2baf6d4cf4b8c9db460d6dedb39875f1c9590e8c0ecaa12b213b42ea493f776e",
+    "suggested_materials": [
+      "glowing_fluid"
+    ],
+    "generated": {
+      "family": "61fc734af76956d332587ffa16d1e4a9541cfec0fa2f5eff9505e5b03370f584",
+      "materials": "3bcc2fe70c13f685200f9203d33a93dc08a7270a1167edb21596656a043ec3b5",
+      "identity": "cf112ddef6a7a9e6a4faa499a261c983c79697f68e2a0d924f9fcc438fd96e4b",
+      "art_direction": "301cf435d4fb00f85858297664380e86c60706357191b97b52f1ef2e030b3a41",
+      "preserve": "c4586493c51e47f330ec7f661ea0ce99390fe269577293e8d1b555cdfb8e00d7",
+      "avoid": "ba0a04ed5da9778a3745501ded0dc1f39aafad91f7eec0b5cfefc069da656011",
+      "faces": "188bcd0d3af4c70588b5f9d6ec417aada9cba22ebd3f2794376c30cd651ae0ba",
+      "shared": "ca11d77be95043b606833b30d82123372032c067d1bd5478018fed8ff4c3a7ad",
+      "uncertain": "1517c2c5937e1180ea58fdfbd4245f5f8b52c87b5d73b3d76f799e15e00d8a6e"
+    }
+  }
+}

@@ -1,0 +1,60 @@
+{
+  "asset": "minecraft:block/kelp",
+  "name": "Kelp",
+  "family": "flora.plants",
+  "materials": [
+    "organic"
+  ],
+  "identity": "A kelp frond: a broad seaweed blade with a stepped outline and a small offshoot near its upper half. The block texture is one repeating 16x16 segment tiled along the plant's length, while the item icon shows one broad kelp blade lying diagonally.",
+  "art_direction": {
+    "composition": "Keep the frond vertical and as broad as the shape shows, with the tile reading as a continuous midrib-and-blade segment that can stack cleanly when repeated. The item icon is one broad blade lying diagonally across the square, as wide as its shape, with the same pointed tip and small side nub.",
+    "palette": "Use layered ocean greens from deep olive shadow through moss and bright fresh green, with a few darker seam accents and no extra colours beyond subtle natural variation.",
+    "details": "Paint the kelp as a simple cut-out plant with blocky stepped edges, a thicker lower stem, and a narrower pointed top. Keep the animation-friendly surface readable as organic leaf tissue with soft tonal shifts rather than hard vein lines.",
+    "character": "Fresh underwater vegetation, slightly supple and buoyant, with a simple utilitarian shape and gentle asymmetry.",
+    "motion_feel": "Let the blade feel lightly swaying through the colour breakup and silhouette, not through added motion lines.",
+    "surface_treatment": "Use soft hand-painted patches and quiet shadow blocks to suggest thickness along the center without making it look woody or fibrous."
+  },
+  "preserve": [
+    "A single kelp blade as broad as the original",
+    "Block texture must tile as a repeated plant segment without changing the plant's identity.",
+    "Item icon must remain one broad kelp blade lying diagonally.",
+    "Small side nub/branch and pointed top end stay in place."
+  ],
+  "avoid": [
+    "Do not add flowers, roots, pots, or a base block.",
+    "Do not turn it into a vine, coral, or leafy bush.",
+    "Do not add visible water, bubbles, or background.",
+    "Do not add extra openings, hardware, or unrelated markings."
+  ],
+  "faces": {
+    "minecraft:block/kelp": {
+      "part": "repeating plant segment",
+      "direction": "A tall 16x16 kelp section with a dark lower edge, a greener central blade, and a stepped upper outline that suggests the frond continuing upward, as broad as the shape shows."
+    },
+    "minecraft:item/kelp": {
+      "part": "inventory sprig",
+      "direction": "One broad kelp blade lying diagonally across the square, as wide as its shape, thicker and darker at the lower end and tapering to a pointed tip, with a small side nub and no extra props."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "7880c430bc02888251cb23e9cf6b68934ddac3f068eb248506f1058e9f8d2ea9",
+    "suggested_materials": [],
+    "generated": {
+      "family": "f617b09d96a69b974775be3dbff4764fd6d54f7767c4fa8844dab519b1f83f4d",
+      "materials": "2ad15e2361d7e15e21eea0c46223c7ed112e77afa6196affed26e0d8bd363dc7",
+      "identity": "62875fb386f368e73c3d5bde68d2fc6a233d0caa5b56783b1d205433d06c937f",
+      "art_direction": "0557bd5b7a3c2e11b6d16f3f7e7b10423d23779cde5d4e298f5c2f164fe013fa",
+      "preserve": "162c65c77ac0a96a0c36f99d9b30fe2931a37041c6989a7e0a0b8cfa1502e9d3",
+      "avoid": "13ff9c3580b066e680e83dfa5b7e76f744b5af9e4436f6f1b4b0904390c462f7",
+      "faces": "6923eec2486c48af4474210adc67e4368ab3af06182c1e5e0b5905f458376435",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

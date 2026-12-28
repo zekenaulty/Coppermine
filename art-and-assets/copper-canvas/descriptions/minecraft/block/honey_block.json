@@ -1,0 +1,65 @@
+{
+  "asset": "minecraft:block/honey_block",
+  "name": "Honey Block",
+  "family": "items.materials",
+  "materials": [
+    "organic",
+    "glass",
+    "honey_oak"
+  ],
+  "identity": "A translucent honey block, a full cube of viscous amber-like gel with a distinct top, side, and bottom face.",
+  "art_direction": {
+    "composition": "Paint it as a soft, gelatinous cube with gently pooled centers and slightly darker edges, keeping the block silhouette perfectly square. The faces should read as thick honey seen through a smooth surface, with subtle internal clouding rather than separate parts or markings.",
+    "palette": "Use warm peach, apricot, and salmon tones with a brighter pale honey sheen and deeper pink-orange mass in the body. Keep the look luminous but not glowing, with soft contrast and a wet, syrupy finish.",
+    "details": "The top and bottom are simpler, broad fields of glossy honey with only mild tonal pooling and a faint rim. The side face should feel a little more layered and viscous, with softly banded flow and darker vertical depth near the edges.",
+    "character": "Sticky, buoyant, and sweet-looking, like a solidified glob of honey that still feels alive with slow motion.",
+    "surface": "Use smooth translucent shading with a few broad, irregular lighter patches that suggest thickness and refraction.",
+    "edge_treatment": "Let the perimeter be slightly darker and denser, so the cube reads as a contained mass rather than flat slime."
+  },
+  "preserve": [
+    "Keep the object as a single cube block with no cutouts, hinges, seams, or extra attachments.",
+    "Keep separate textures for top, side, and bottom, each filling its face as a solid translucent material.",
+    "Preserve the simple, unobstructed silhouette and the clear distinction between the brighter top, warmer side, and slightly different bottom face."
+  ],
+  "avoid": [
+    "Do not add bubbles, drips, eyes, labels, or crystalline facets.",
+    "Do not introduce any openings, containers, or mechanical details."
+  ],
+  "faces": {
+    "minecraft:block/honey_block_bottom": {
+      "part": "underside face",
+      "direction": "A mostly even magenta-pink honey plane with soft cloudy variation and a faintly darker border around the square edge, reading as the block's bottom surface."
+    },
+    "minecraft:block/honey_block_side": {
+      "part": "side wall",
+      "direction": "A warm orange-peach honey wall with soft internal banding and slightly deeper shading toward the edges, suggesting thick translucent depth on the vertical face."
+    },
+    "minecraft:block/honey_block_top": {
+      "part": "top face",
+      "direction": "A brighter apricot honey surface with gentle pooled light patches and subtle tonal swirls, making the upper face feel glossy and slightly more illuminated."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "3f6d3468205f7108b3bc258819b84df389bfb6fab658098310571a6afe52f799",
+    "suggested_materials": [
+      "honey"
+    ],
+    "generated": {
+      "family": "e88d53dd0f2c744db39f1e1f78b4f431256ef1acdae1b6a531a5ed8beca21e29",
+      "materials": "0747bacd4f4064a493eb54c8e556210af70452dc42872ddf313314e40329660f",
+      "identity": "0f7c2374342fe08ddff3a7cbf40571912e0688f38427f3c18456d0ba5a0cb72d",
+      "art_direction": "ebe5c2b6664f7743bf17747517efab840a50dfa2e47d770e27307808c315dd76",
+      "preserve": "02494b2f0621e1f4be9de01a90607c531619a663ed630369d5b8d38233ff724e",
+      "avoid": "1bdfff0a50e67f5acd190c19b8bebe1b085fa96205002f8088060d8f78e16a35",
+      "faces": "e0b9c271d5cbbe941aacdaf4c4977f78e40bb78dfc6996665bb5ecdeb56751f1",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

@@ -1,0 +1,59 @@
+{
+  "asset": "create:block/threshold_switch/level_1",
+  "name": "Level 1",
+  "family": "mechanisms.redstone",
+  "materials": [
+    "brass",
+    "forged_iron",
+    "redstone"
+  ],
+  "identity": "Create threshold switch, level 1: a compact rectangular machine face with a pale brass-like upper housing, a dark lower body, and a centered vertical red indicator slot running through the middle. The silhouette stays blocky and symmetrical, with the bright top band and bottom lip framing the darker core.",
+  "art_direction": {
+    "composition": "Keep the face front-on and evenly balanced, with the upper half reading as a warm metal cap and the lower half as a darker machine base. Use bold inset shadow shapes to separate the central indicator from the surrounding plates.",
+    "palette": "Warm gold and honey-brass above, deep brown-black iron below, with a saturated red core glow in the center. Small highlights should stay bright and controlled, with no broad bloom.",
+    "details": "The top section is a smooth brass panel with a darker central inset; the bottom section is a shadowed metal block with a brighter red window or powered strip near its center. Preserve the clean horizontal banding and the strong vertical red element that makes the switch state readable.",
+    "character": "A sturdy, utilitarian Create component with a precise industrial feel and a restrained glow. It should look engineered, reliable, and slightly worn at the contact faces, not decorative.",
+    "surface_finish": "Paint the brass with subtle hand-polished wear on the raised edges and keep the darker body matte, with crisp overlap lines and a few tiny scratches.",
+    "glow": "Let the red center read as powered material contained within the form, strongest at the lower middle and darker toward the surrounding casing."
+  },
+  "preserve": [
+    "Front-facing square 16x16 icon with a centered vertical red element",
+    "Bright warm top band, dark lower body, and lighter bottom edge",
+    "Symmetrical machine face with no extra openings or fittings",
+    "Level 1 state should remain visually simple and readable"
+  ],
+  "avoid": [
+    "Adding knobs, screws, or vents not present in the sprite",
+    "Turning the red center into a full lantern glow or halo",
+    "Introducing perspective, bevel-heavy 3D depth, or side-view parts"
+  ],
+  "faces": {
+    "create:block/threshold_switch/level_1": {
+      "part": "entire switch face",
+      "direction": "A single flat square panel with a warm golden upper block, a dark brown lower block, and a narrow central red vertical strip that drops through the middle. The top and bottom edges are capped by thinner pale bands, while the center reads as a powered insert rather than an opening."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "Whether the upper housing is intended as brass or another warm alloy; brass is the closest fit from the sprite's color and sheen."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "759239d5180becedc8f804e93295fc65f81ebbc53da5f98ff706fbefdcf1973d",
+    "suggested_materials": [],
+    "generated": {
+      "family": "7c055a1d8651cc24599ef889ba5934f9b584e8524a14e478f0828d4ecde09d06",
+      "materials": "b951592cbe7c1a94e0bff7e1c7cab88c087431a72a8020da816e4983dd7e3d4e",
+      "identity": "533331628d196d45a962179caf2ad230ca12c8fbddd4410e0cdf1c3a6b5ca851",
+      "art_direction": "bf3f3cabcc71ce56b2849ce102593c86881921a4eb024d9f3ea37314b5c94009",
+      "preserve": "d7fe98cce7593090a8ffa08a6a859f263588784d79d38ee048fbf3c20ff4f280",
+      "avoid": "38403b7cc14a49e9357dcbeba45ad1b62d9ffa9873174b625958f55ad8cb5528",
+      "faces": "a864bd5a0891ca18606b235d380c833ae8bdb0aba9978d00225df0230fed2c45",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "a5da3b2a258af472b124d68f4dee0d08d69d4b977c4d65549c3b9b38596bff9e"
+    }
+  }
+}

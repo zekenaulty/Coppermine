@@ -1,0 +1,62 @@
+{
+  "asset": "create:block/palettes/weathered_iron_window_3_connected",
+  "name": "Weathered Iron Window 3 Connected",
+  "family": "architecture.glass",
+  "materials": [
+    "iron",
+    "glass"
+  ],
+  "identity": "A three-panel connected iron window, read as a flat 3-block-wide glazing unit with a continuous weathered frame and three vertical bays separated by iron mullions. The openings are filled with pale glass panes, and the whole piece is a straight-on architectural window with no extra fittings.",
+  "art_direction": {
+    "composition": "Keep the long rectangular silhouette, the top and bottom iron rails, and the three narrow window bays divided by the central supports. Preserve the connected 3-wide layout and the see-through pale glazing in each bay.",
+    "palette": "Weathered graphite iron, soft pale glass, and muted mauve-lilac reflections with a few cream highlights in the panes. Use restrained contrast so the frame reads heavy and the glass reads gently luminous.",
+    "details": "Paint the iron frame as hammered rolled metal with chipped edges, darker joints, and subtle rust-muted wear along the rails and mullions. Let the panes vary slightly from bay to bay with soft streaks and a few brighter opaque glints, while keeping the openings legible and aligned.",
+    "character": "A sturdy frontier workshop window with timeworn metal and calm, dusty light. It should feel practical, slightly aged, and mechanically precise rather than ornate.",
+    "surface_rhythm": "Use repeated vertical pane divisions and blocky iron bars, but keep the glass fields alive with small tonal shifts so the window does not read as a flat pattern.",
+    "wear": "Emphasize wear on the metal edges and at the crossbars, not on the center of the glass, so the frame carries the age."
+  },
+  "preserve": [
+    "Three connected vertical window sections in one 3-block-wide unit.",
+    "Top and bottom continuous iron framing with vertical separators between bays.",
+    "Clear glazing present in the window openings; no added shutters, handles, or hinges.",
+    "Straight-on orthographic silhouette with the original rectangular proportions."
+  ],
+  "avoid": [
+    "Adding new openings, latches, hinges, or decorative tracery.",
+    "Turning the panes opaque or replacing them with solid metal.",
+    "Changing the object into a separate freestanding frame or a multi-block structure with extra depth."
+  ],
+  "faces": {
+    "create:block/palettes/weathered_iron_window_3_connected": {
+      "part": "full window sprite",
+      "direction": "A connected three-bay window made of dark weathered iron rails and mullions with pale glass panes between them, the frame running continuously across the width and the openings staying aligned in three vertical sections.",
+      "avoid": [
+        "Pink, purple or magenta glass: the glass is pale clear grey-green, see-through",
+        "Books, shelves or coloured spines: every cell of this sheet is the same iron-framed window of pale glass"
+      ]
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "33abeb93fb177e5b462c107089e727f5a55f1ab571d7f2a06fc9919192424ab5",
+    "suggested_materials": [
+      "weathered_iron"
+    ],
+    "generated": {
+      "family": "cc20a6dcfbb432f6504c36539d8bfe6c7d03d23ca59cd7e1058c89ab0bcef9ae",
+      "materials": "df9db0d584f143a8a38810dd6bc380ef2ea74369168a7c95b85dc4c23d15dbdd",
+      "identity": "2733102a5d4fa242cd03c0c3b818e3b9a7f2de19c116e2906ca5a7779ecd3853",
+      "art_direction": "eb161f99dd951bc4fa7eb686ce51c5ec93988f738a0793ee2b09a32718ab1a5d",
+      "preserve": "c9db66fff8622ee4a04f94991bd3b4e9813f8bb665a45d9fd818c1078c92580e",
+      "avoid": "233eb57b30856e2c3578e74348fcac186d84d830bb3f56ca7a600560f54df04c",
+      "faces": "312bdaa027f33ea09c4d6842f971ada80f6e5dd794585b47def573bb83d950a4",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

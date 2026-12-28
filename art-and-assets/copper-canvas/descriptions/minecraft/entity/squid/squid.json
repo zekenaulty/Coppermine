@@ -1,0 +1,57 @@
+{
+  "asset": "minecraft:entity/squid/squid",
+  "name": "Squid",
+  "family": "creatures.monsters",
+  "materials": [
+    "skin"
+  ],
+  "identity": "A squid body skin with a compact rounded torso and eight long tentacles hanging beneath it, seen front-on in the standard Minecraft box layout. The body reads as a simple oval mantle with small side eyes on the forward face; the tentacles are separate narrow strips arranged in a row below.",
+  "art_direction": {
+    "composition": "Paint the mantle as a smooth, rounded marine body with broad faceted shading and a darker underside, keeping the simple side-set eyes and the clean silhouette of the hanging tentacles. Make the tentacles read as slim dark tapering strips with minimal detail and strong separation from the body.",
+    "palette": "Muted deep blue-grey skin with darker indigo shadow planes and a few cooler grey-blue highlights; the eyes stay pale and stark against the face.",
+    "details": "Use chunky angular shading rather than soft gradients, with the torso’s volume carried by two or three bold shadow shapes. Keep the design readable and plain, with no extra markings beyond the squid’s small eyes and natural tonal shifts.",
+    "character": "A calm, deep-sea clockwork-animal feel: sturdy, quiet, and slightly mysterious rather than cute or monstrous.",
+    "surface_finish": "Let the mantle have a slightly satin, damp look through controlled highlights, while the tentacles stay flatter and more matte.",
+    "readability": "Preserve the simple front-face eye placement and the long, dangling tentacle shapes so the creature is instantly recognizable in game."
+  },
+  "preserve": [
+    "Rounded squid mantle body occupying the main torso box",
+    "Small pale eyes on the front face of the body",
+    "Eight separate tentacles extending downward",
+    "Dark overall silhouette with a lighter blue-grey upper body and darker lower body",
+    "Standard Minecraft squid proportions and box layout"
+  ],
+  "avoid": [
+    "Adding fins, armor, suckers, scars, or decorative markings",
+    "Turning the tentacles into a single merged mass",
+    "Changing the creature into an octopus or fish",
+    "Adding openings, mouth details, or extra appendages"
+  ],
+  "faces": {
+    "minecraft:entity/squid/squid": {
+      "part": "body",
+      "direction": "The mantle is painted as a rounded blue-grey torso with a lighter upper front, darker lower planes, and small pale eyes set on the forward face; the side faces stay plain and smooth with the same aquatic shading. By part: body: Main mantle body of the squid, painted as a smooth rounded torso with cool blue-grey shading and the small forward eyes; tentacle0 + tentacle1 + tentacle2 + tentacle3 + tentacle4 + tentacle5 + tentacle6 + tentacle7: Eight long dangling tentacles, each a narrow dark strip with slight taper and minimal form shading."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "0b1b59e5e644137a11d5963e7c5ca7400b59cb848dfcf1c2fc0413ebf2f2a188",
+    "suggested_materials": [],
+    "generated": {
+      "family": "e5f8ce66c0d19993ab67e25ae679d3c9b92c2316490b7370b577fd016e8489f1",
+      "materials": "d1d5235f42ff53844612aa045e14c96e88a6d782ae06ac0612bb68a453030335",
+      "identity": "ea2f3859bd56862f14c6c2f814d09a87e4e3a9c60033c39eac17800cbd8505d6",
+      "art_direction": "b2b07b8ce161be449e027adfbb41533b80c860fe2a7ae68111e07b2990984eea",
+      "preserve": "0e950c20c441fbbbd5e40c4b625d95252b75ad43419a7cbd594a46aac1948de5",
+      "avoid": "a5b97784b2db5004f468de367e1eee31e983c289ccba14b7d71a7f844f8ad732",
+      "faces": "e0669e67c3195ead103b8f2b764d7afd02e5d8627c111514a7a07c07c743e8c7",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

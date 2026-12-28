@@ -1,0 +1,58 @@
+{
+  "asset": "minecraft:item/recovery_compass_17",
+  "name": "Recovery Compass 17",
+  "family": "items.goods",
+  "materials": [
+    "iron",
+    "glass",
+    "copper"
+  ],
+  "identity": "A compact recovery compass seen as a round metal-framed instrument with a dark glassy face and a bright cyan core/needle at the center. It reads as a hand-held navigation device, with the frame forming a complete ring around the dial.",
+  "art_direction": {
+    "composition": "Center the dark dial inside a thick circular rim, with the luminous cyan indicator kept small and sharp at the middle. Let the ring feel slightly faceted and machined, with the lower edge carrying the strongest cool highlight.",
+    "palette": "Deep charcoal and black for the face, cool iron greys for the bezel, and a vivid cyan-blue glow at the center with a few pale white accents. A faint coppery-teal tint can live in the rim shadows for a clockwork feel.",
+    "details": "Keep the circular silhouette clean and legible, with the outer ring broken by a few chunky metallic facets rather than decorative motifs. The face should stay mostly opaque and quiet, with only the center reading as active or lit.",
+    "character": "A precise, slightly mysterious navigator’s compass with a restrained mechanical finish and a concentrated pulse of recovered location light.",
+    "surface_finish": "Paint the bezel with brushed metal planes and tiny worn edges, while the inner field stays smooth and glasslike.",
+    "light_behavior": "Make the cyan center the only bright note, contained tightly within the dial with no spill beyond the object."
+  },
+  "preserve": [
+    "Circular compass silhouette with a full surrounding rim.",
+    "Dark central face with a bright cyan mark at the center.",
+    "Thin metallic framing around the dial, evenly centered in the sprite."
+  ],
+  "avoid": [
+    "Adding extra hands, needles that extend to the edge, or compass markings not visible in the original.",
+    "Turning it into a paper map, pocket watch, or any object with a visible hinge or casing opening."
+  ],
+  "faces": {
+    "minecraft:item/recovery_compass_17": {
+      "part": "entire inventory icon",
+      "direction": "A round dark dial fills the middle, surrounded by a chunky grey metal ring with angular facets and a brighter lower arc. The center holds a small cyan-blue glowing core against the black face, with a few pale highlights on the rim and no visible text or extra hardware."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The exact material of the central glow is ambiguous; it may be a lit mineral or glassy energy element.",
+    "The rim may read as iron with slight copper tint rather than a pure single metal."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "f8e23d3f6078ad0df72db7beb25e54c0af56c1925c9e4b8795a3c2d4c2896eb4",
+    "suggested_materials": [],
+    "generated": {
+      "family": "8142ae713c28a08935652aaa62d5eb50946115cd67cc060f8a40bb7a3c0d728c",
+      "materials": "f20c3abd15617ff9fdb6b7811b5af97af2e84a37ba730771b7430191c35a327d",
+      "identity": "13f7fa369983b65f9304598abedafea5f28f5e8ef159233f7d86699d60cc2818",
+      "art_direction": "e222ab0a0fb4d3a7d177459f629a20c8e540d7fcf17853006c1937e1216e9a31",
+      "preserve": "2883b0cbfa34a587e102e721b7684c73b706b59547af71cee307fb36b0ef8c0f",
+      "avoid": "79c5be016ba39d95835e27ef1df4ebe7785dfd139582bf25bc10db613a58f139",
+      "faces": "84a3c910584391384f94d22eda38621abd77b6be27b8901f3edd0eb2ac8b057d",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "a10d321711904431d04be69df7ae85062f369d97d58a93a67b1afeb54f75c36a"
+    }
+  }
+}
