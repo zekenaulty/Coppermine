@@ -1,0 +1,29 @@
+PICKUP775 ready
+PICKUP775 B 89377 menu=1 slot=108 button=0 packet=1 server=1 active=true source=Red28/1/6 cursor=Red28/4/6 predicted=Red28/1/6 changes=1 projectedSlot=Red28/4/6 decision=observe
+PICKUP775 A 89512 menu=1 slot=108 button=0 packet=1 server=2 active=true source=Red28/4/6 cursor=empty predicted=Red28/1/6 changes=1 projectedSlot=empty decision=baseline
+[06:21:24] [Server thread/INFO] [de.zy.co.StationInventoryMenu/]: INVENTORY FULL (#250) ProjectTableMenu menu=1 state=3 in 4499 us
+PICKUP775 A 89980 menu=2 slot=108 button=0 packet=1 server=1 active=true source=empty cursor=Red28/4/6 predicted=empty changes=1 projectedSlot=Red28/4/6 decision=observe
+PICKUP775 B 90027 menu=2 slot=108 button=0 packet=2 server=2 active=true source=Red28/4/6 cursor=Red28/1/6 predicted=Red28/4/6 changes=1 projectedSlot=Red28/1/6 decision=observe
+PICKUP775 A 90177 menu=2 slot=108 button=0 packet=2 server=2 active=true source=Red28/1/6 cursor=empty predicted=Red28/1/6 changes=1 projectedSlot=empty decision=continue
+PICKUP775 A 90473 menu=3 slot=108 button=0 packet=1 server=1 active=true source=empty cursor=Red28/1/6 predicted=empty changes=1 projectedSlot=Red28/1/6 decision=observe
+PICKUP775 B 90599 menu=3 slot=108 button=1 packet=2 server=2 active=true source=Red28/1/6 cursor=empty predicted=Red28/1/3 changes=1 projectedSlot=Red28/1/3 decision=observe
+PICKUP775 A 90731 menu=3 slot=108 button=0 packet=1 server=2 active=true source=Red28/1/3 cursor=empty predicted=Red28/1/6 changes=1 projectedSlot=empty decision=continue
+[06:22:25] [Server thread/INFO] [de.zy.co.StationInventoryMenu/]: INVENTORY FULL (#250) ProjectTableMenu menu=3 state=3 in 3958 us
+PICKUP775 A 91071 menu=4 slot=108 button=0 packet=1 server=1 active=true source=empty cursor=Red28/1/3 predicted=empty changes=1 projectedSlot=Red28/1/3 decision=observe
+PICKUP775 B 91113 menu=4 slot=108 button=0 packet=2 server=2 active=true source=Red28/1/3 cursor=Red28/1/3 predicted=empty changes=1 projectedSlot=Red28/1/6 decision=observe
+PICKUP775 B 91273 menu=4 slot=108 button=0 packet=2 server=2 active=true source=Red28/1/6 cursor=Red28/4/6 predicted=Red28/1/6 changes=1 projectedSlot=Red28/4/6 decision=observe
+PICKUP775 A 91408 menu=4 slot=108 button=0 packet=2 server=3 active=true source=Red28/4/6 cursor=empty predicted=Red28/1/6 changes=1 projectedSlot=empty decision=refuse
+[06:22:59] [Server thread/INFO] [de.zy.co.StationInventoryMenu/]: INVENTORY FULL (#250) ProjectTableMenu menu=4 state=4 in 2008 us
+PICKUP775 A 91515 menu=4 slot=108 button=0 packet=4 server=4 active=true source=Red28/4/6 cursor=empty predicted=Red28/4/6 changes=1 projectedSlot=empty decision=continue
+PICKUP775 A 91831 menu=5 slot=108 button=0 packet=1 server=1 active=true source=empty cursor=Red28/4/6 predicted=empty changes=1 projectedSlot=Red28/4/6 decision=observe
+PICKUP775 B 91871 menu=5 slot=108 button=0 packet=2 server=2 active=true source=Red28/4/6 cursor=Red28/1/6 predicted=Red28/4/6 changes=1 projectedSlot=Red28/1/6 decision=observe
+PICKUP775 B 92048 menu=5 slot=108 button=0 packet=2 server=2 active=true source=Red28/1/6 cursor=Red29/1/6 predicted=Red28/1/6 changes=1 projectedSlot=Red29/1/6 decision=observe
+PICKUP775 A 92185 menu=5 slot=108 button=0 packet=2 server=3 active=true source=Red29/1/6 cursor=empty predicted=Red28/1/6 changes=1 projectedSlot=empty decision=refuse
+[06:23:37] [Server thread/INFO] [de.zy.co.StationInventoryMenu/]: INVENTORY FULL (#250) ProjectTableMenu menu=5 state=4 in 2413 us
+PICKUP775 A 92290 menu=5 slot=108 button=0 packet=4 server=4 active=true source=Red29/1/6 cursor=empty predicted=Red29/1/6 changes=1 projectedSlot=empty decision=continue
+PICKUP775 A 92602 menu=6 slot=108 button=0 packet=1 server=1 active=true source=empty cursor=Red29/1/6 predicted=empty changes=1 projectedSlot=Red29/1/6 decision=observe
+PICKUP775 B 92638 menu=6 slot=108 button=0 packet=2 server=2 active=true source=Red29/1/6 cursor=Red28/1/6 predicted=Red29/1/6 changes=1 projectedSlot=Red28/1/6 decision=observe
+PICKUP775 B 92809 menu=6 slot=108 button=0 packet=2 server=2 active=true source=Red28/1/6 cursor=Blue29/3/4 predicted=Red28/1/6 changes=1 projectedSlot=Blue29/3/4 decision=observe
+PICKUP775 A 92938 menu=6 slot=108 button=0 packet=2 server=3 active=true source=Blue29/3/4 cursor=empty predicted=Red28/1/6 changes=1 projectedSlot=empty decision=refuse
+[06:24:15] [Server thread/INFO] [de.zy.co.StationInventoryMenu/]: INVENTORY FULL (#250) ProjectTableMenu menu=6 state=4 in 1478 us
+PICKUP775 A 93120 menu=6 slot=108 button=0 packet=4 server=4 active=true source=Blue29/3/4 cursor=empty predicted=Blue29/3/4 changes=1 projectedSlot=empty decision=continue
