@@ -39,7 +39,7 @@ The instrument compares `saveWithFullMetadata` on the block entity. It does not 
 
 ## Third pair · what did the player see?
 
-[Client and server hand samples](hand.jsonl) · [Server observations](repeat-events.jsonl) · [Saved records](repeat-files.json). Fresh pair with the second observer and the same settings. During the first flush the server reported a 35.2 second delay and the client timed out. No placement had started. After checking the setup in the saved files we rejoined once, verified zero uses and the aim, and resumed before the first Use. The scenario includes this recovery for the issued checkpoint only.
+[Client and server hand samples](hand.jsonl) · [Server observations](repeat-events.jsonl) · [Saved records](repeat-files.json). Fresh pair with the second observer and the same settings. During the first flush the server reported a 35.2 second delay and the client timed out. No placement had started. After checking the setup in the saved files we rejoined once, verified zero uses and the aim, and resumed before the first Use. That run allowed this recovery only at the issued checkpoint. The current scenario stops on a disconnect during the save.
 
 | Observation | Client slot 0 | Server hand |
 | --- | --- | --- |
