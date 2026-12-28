@@ -4,7 +4,11 @@
 
 The dungeon, hub, ocean, sky, stone and wild gates all draw `minecraft:block/respawn_anchor_top`. A charged respawn anchor shares that texture. The uncharged top, Proving Gate, Wilds Home Gate and Nether portal use other textures.
 
-## Try the overlay
+## Integrated pack
+
+Current [Copper & Canvas builds](../../../art-and-assets/copper-canvas/README.md#gate-tops) include the continuous repair for the reviewed strips. Disable the trial overlay when using a rebuilt edition. The instructions below reproduce the original comparison on Test 28.
+
+## Original overlay trial
 
 Put **one** ZIP above Copper & Canvas and any other pack that supplies this texture. Disable it to restore the original. Each ZIP contains only a format 34 pack header, the charged top and its animation metadata.
 
