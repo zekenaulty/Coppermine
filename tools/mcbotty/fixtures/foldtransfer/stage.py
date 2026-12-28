@@ -48,7 +48,7 @@ def stage():
             local.write_text((staged / path).read_text().replace("dev.zythis.coppermine", "transferprobe"))
             units.append(local)
         subprocess.run(["javac", "-proc:none", "-cp", os.pathsep.join(cp), "-d", out,
-                        *units, HERE / "TransferProbe.java"], check=True)
+                        *units, HERE / "TransferProbe.java", HERE / "PartyTrial.java"], check=True)
         subprocess.run(["jar", "cf", build / target.name, "-C", out, "."], check=True)
         shutil.copyfile(build / target.name, target)
     marker.write_text("transfer396\n")
