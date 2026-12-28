@@ -1,0 +1,53 @@
+{
+  "asset": "minecraft:item/golden_shovel",
+  "name": "Golden Shovel",
+  "family": "items.tools",
+  "materials": [
+    "gold",
+    "honey_oak"
+  ],
+  "identity": "A golden shovel seen as a single diagonal inventory icon: a slim dark handle with a small gold spade head at the upper right, all on transparent background. The silhouette and angle must stay readable as a shovel, with the shaft tapering to a blunt end and the blade set slightly offset from it.",
+  "art_direction": {
+    "composition": "Keep the tool compact and slightly chunky, with the handle running from lower left to upper right and the blade clustered at the top end. Use broad flat planes and a few crisp edge breaks so the gold head and darker shaft read instantly at icon size.",
+    "palette": "Warm buttery gold for the blade with amber depth in shadowed facets, paired with a dark brown wooden handle and lighter worn accents at the grip and joins. Let the gold dominate visually while the shaft stays subdued and earthy.",
+    "details": "Paint the shovel head as a small rounded diamond/spade shape with a simple neck into the handle, using bright gold on the raised face and deeper golden brown in the recess. The handle should be a straight, slightly uneven wooden rod with subtle grain and a small worn tip at the lower end.",
+    "character": "Make it feel like a practical treasure tool: sturdy, cheerful, and a little ceremonial from the precious metal. The finish should be clean and readable rather than ornate, with just enough wear to suggest use.",
+    "lighting": "Use one strong top-left highlight and a couple of darker contact shadows where the head meets the shaft, keeping the rest evenly lit."
+  },
+  "preserve": [
+    "Single diagonal shovel icon with the blade at the upper right and the handle descending to the lower left.",
+    "Transparent background with no extra parts, text, or scene.",
+    "Readable golden spade head, narrow shaft, and blunt handle end."
+  ],
+  "avoid": [
+    "Do not add side gems, a second blade, straps, or any mechanical fittings.",
+    "Do not turn it into a ceremonial axe, spoon, or fantasy staff."
+  ],
+  "faces": {
+    "minecraft:item/golden_shovel": {
+      "part": "shovel head",
+      "direction": "A compact gold spade blade with a faceted front face, bright upper highlight, and darker amber shading toward the lower edge and neck; no opening or cutout."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "b33d5763a20edc58f592fc7c52732a1b9b5ed93dbae1e507a599075fc5cf2f1e",
+    "suggested_materials": [],
+    "generated": {
+      "family": "1dc3bb4c3611f87f2cc2b447a9844fdf7dea7005da1d7eb0a3de11d7afb17c55",
+      "materials": "400db11f97453129fb0c4257db28581431f56fdcea1635d38d17ae6419f64a25",
+      "identity": "7e9559e88988ca9a4ed84af5b320f62341722ed4c8ed23d5e87d69b3fe2bd108",
+      "art_direction": "af5bf50a79fe09210580065b39fb2af367f3e688c7cd25b2c4c587919d3736a7",
+      "preserve": "c42d7b820529d6810f676efb6babfa5a112c8279d8203d80bf6761cc4e7fa9fb",
+      "avoid": "db5840012ce562cb70d21f52a510f13eb928cfa91972a6be997d2f461e9cd8cc",
+      "faces": "aad777ffc07a3b68805e8bae8a7b3a1bec970e7988a8421d764538abe296fa12",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

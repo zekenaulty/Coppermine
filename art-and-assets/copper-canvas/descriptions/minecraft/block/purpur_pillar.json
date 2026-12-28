@@ -1,0 +1,63 @@
+{
+  "asset": "minecraft:block/purpur_pillar",
+  "name": "Purpur Pillar",
+  "family": "architecture.masonry",
+  "materials": [
+    "stone"
+  ],
+  "identity": "A purpur pillar block: a tall square stone pillar with a vertically fluted shaft and a separate cap/end texture for the top and bottom. Its silhouette stays perfectly cubic, with the side face reading as a repeating vertical column and the end face reading as a framed square surface.",
+  "art_direction": {
+    "composition": "Paint it as a carved alien masonry block with crisp, stepped facets and a ceremonial, monolithic presence. Keep the side texture as a strong vertical rhythm, while the end texture feels like a recessed framed panel with four corner accents and a centered square field.",
+    "palette": "Muted lavender, mauve, and dusty plum with gentle shifts between pale lilac highlights and deeper purple shadows. Keep the tones cool and mineral-like rather than gem-bright.",
+    "details": "The side sprite shows alternating vertical bands and blocky stepped highlights that suggest a fluted pillar around the full height. The top/bottom sprite shows a symmetrical square cap with a central inset panel and four darker corner blocks, all in the same purple stone family.",
+    "character": "Elegant, ancient, and slightly magical, like carved temple stone from an otherworldly ruin. It should feel smooth but monumental, with precise geometric chiseling rather than organic wear.",
+    "surface_treatment": "Use soft planar shading and crisp edges so the block reads cleanly in-game, with only subtle noise in the stone.",
+    "structure": "Emphasize the repeated column flutes on the long face and the framed, centered geometry on the end face."
+  },
+  "preserve": [
+    "Square block silhouette with no openings or hardware.",
+    "Side face is a continuous vertical pillar pattern running the full height.",
+    "Top/bottom face is a centered square cap pattern with four corner accents.",
+    "Overall purple stone coloration and carved masonry feel."
+  ],
+  "avoid": [
+    "Do not add cracks, runes, metal bands, or decorative motifs that would change the block’s plain recognition.",
+    "Do not imply any hollow space, opening, or separate attachable part."
+  ],
+  "faces": {
+    "minecraft:block/purpur_pillar": {
+      "part": "pillar shaft",
+      "direction": "A tall vertical banded surface with alternating lilac and plum stone strips, stepped fluting, and narrow shadowed grooves running straight down the length."
+    },
+    "minecraft:block/purpur_pillar_top": {
+      "part": "top and bottom cap",
+      "direction": "A symmetrical square stone end with a lighter central panel, darker purple border bands, and four small corner blocks framing the middle like a carved seal.",
+      "avoid": [
+        "Pillar flutes, columns or any side view below the cap: this face is only the pillar's flat end seen straight on, the framed square filling the whole texture"
+      ]
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "0c3c78b733a3d648a19996700dca7a854d2930f3eb650e7ca72bef8f0ae5cf5f",
+    "suggested_materials": [
+      "purpur stone"
+    ],
+    "generated": {
+      "family": "87b90911a81fefaedf4db215bb65e87d301d5122c4a7e013a3279aef77b72022",
+      "materials": "055ef6a5030cff1d5ab2e6a20bebad1cbc2e59179318e9d5b78d9f1140ac1360",
+      "identity": "fc430c2b8f30a05f339e81c0483f4b39140f0077807bd4b9bd6d4c1e2db2324d",
+      "art_direction": "02bd57330d3429d6e9b49348cf9e8100d5de5b4493bc006c165fbc7d7195976d",
+      "preserve": "49cc441a35559ffc927634f9e42b1f66d6e62ed02f5e64d67dcfddc56d0acf90",
+      "avoid": "3c4f9a2215d137d87fd1f81ac8ce1124e7d0374a63ae7d384313af9d972d979d",
+      "faces": "96481e9d2fc1fd30e1febaecff33b788a522236cb3188c2f93809faaa8bc2f4a",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

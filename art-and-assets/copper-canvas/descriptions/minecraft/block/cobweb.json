@@ -1,0 +1,56 @@
+{
+  "asset": "minecraft:block/cobweb",
+  "name": "Cobweb",
+  "family": "flora.plants",
+  "materials": [
+    "wool",
+    "glass"
+  ],
+  "identity": "A cobweb: a flat net of white silk spun across the block, with threads radiating from the middle to the corners and edges and rings of thread crossing them, as the game's web shows; a cut-out with empty holes between the threads.",
+  "art_direction": {
+    "composition": "Follow the grey shape thread for thread: every spoke and ring of the game's web is a thread here, unbroken from end to end and as thick as the shape's threads, so the web reads clearly in game. The holes between the threads stay empty.",
+    "palette": "Pale chalk-white strands over cool grey-blue shadows, with a few slightly brighter highlights on exposed crossings and a faint translucent feel.",
+    "details": "Soft white silk with faint cool-grey shading where threads cross, and a few small bright highlights at the crossings.",
+    "character": "Fragile, light, and slightly untidy, like an abandoned corner web catching a little ambient light.",
+    "readability": "The spokes and rings read at a glance, dense enough to fill the block like the game's web, never a faint scatter of hairs.",
+    "edge_treatment": "Let several strands fade away into nothing at the cut-out edges rather than forming a hard border."
+  },
+  "preserve": [
+    "The radial web of the game's texture: spokes to the corners and edges, rings across them, open holes between.",
+    "Continuous threads as broad as the game's, filling the whole block."
+  ],
+  "avoid": [
+    "Do not add a wooden support, dust clumps, a spider or any attached creature parts.",
+    "Do not turn the web into a patterned cloth, a net with square mesh, or a circular nest.",
+    "No broken, dashed or hair-thin threads."
+  ],
+  "faces": {
+    "minecraft:block/cobweb": {
+      "part": "whole web sprite",
+      "direction": "The whole web: white silk threads radiating from the middle to the corners and edges, crossed by rings, each thread continuous and as broad as the game's, with empty holes between."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "a0f0e5548251eebb6a93e67f43b38273b180bc65118790061626cfddfda597e0",
+    "suggested_materials": [
+      "silk"
+    ],
+    "generated": {
+      "family": "f617b09d96a69b974775be3dbff4764fd6d54f7767c4fa8844dab519b1f83f4d",
+      "materials": "6e49793b9d4a78b85633e037dbe95c45cb9a5bb79f16b4f674aa9297fa4c2120",
+      "identity": "7d98ba6b56e65df9844d67bde119d66a786e0f45ee51a06e7d07b7135793e4e5",
+      "art_direction": "1912a72cbb1fc3a8749a9daacbe25e55fec9274588e47b653592487bf7ce4459",
+      "preserve": "53fb875a912a4842682fb13fc2b6876cecb2e92779024d88d03758963374b928",
+      "avoid": "0d9514587a2483b844bbc5c38778f99de453ed702569a07e4eedfe19ccc4c7cc",
+      "faces": "e924aec19d840f0646b009552c37c09656ad96423680db694e397091c51bf540",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

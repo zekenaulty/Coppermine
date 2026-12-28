@@ -1,0 +1,58 @@
+{
+  "asset": "coppermine:item/bronze_ingot",
+  "name": "Bronze Ingot",
+  "family": "items.materials",
+  "materials": [
+    "copper",
+    "gold"
+  ],
+  "identity": "A small bronze ingot, a single tapered bar with slanted chamfered ends and a chunky rectangular body. It reads as a portable metal material icon, oriented diagonally from lower left to upper right.",
+  "art_direction": {
+    "composition": "Paint it as a compact cast ingot with faceted planes, one brighter upper ridge and a darker underside to show weight. Keep the silhouette blocky but slightly irregular, with the ends cut at opposing angles.",
+    "palette": "Warm bronze built from amber gold, peachy copper highlights, and deeper brown-orange shadows, with tiny muted olive hints of aged alloy in recesses. Keep the brightest light on the upper-left facets and the darkest tones under the lower-right edge.",
+    "details": "Show a smooth hammered-cast surface with a few broad planar facets rather than fine texture, and a subtle polished gleam along the top edge. Let the corners feel softened by wear, with no markings, seams, or holes.",
+    "character": "Solid, valuable, and slightly old-world, like a foundry bar ready for trade or crafting. It should feel heavy and useful rather than decorative.",
+    "lighting": "Use a single clean highlight band and two bold shadow masses to sell the ingot's volume.",
+    "surface": "Keep the metal mostly smooth, with only slight pitting and grain variation to avoid looking like a perfect mirror."
+  },
+  "preserve": [
+    "A single bronze ingot shape with no extra parts.",
+    "Diagonal orientation from lower left to upper right.",
+    "Angular chamfered ends and a compact rectangular silhouette.",
+    "Readable item-icon clarity at small size."
+  ],
+  "avoid": [
+    "No embossed symbols, rivets, or stamped text.",
+    "No holes, handles, straps, or layered components.",
+    "No bright green corrosion or fantasy gems."
+  ],
+  "faces": {
+    "coppermine:item/bronze_ingot": {
+      "part": "The whole item silhouette, including the upper ridge and both angled ends.",
+      "direction": "All visible faces of the ingot sprite; paint the top plane as the brightest bronze, the lower plane as a deeper brown-orange, and the end facets as short angled cuts."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "a920bb7154573a86dcccad7c48a4694396c96fa24ee74755e52c3907e494c98f",
+    "suggested_materials": [
+      "bronze"
+    ],
+    "generated": {
+      "family": "e88d53dd0f2c744db39f1e1f78b4f431256ef1acdae1b6a531a5ed8beca21e29",
+      "materials": "ca51d96becb896b15f08ee62170ee32c165a5615b17188c763c7e0fe2af264ad",
+      "identity": "ff8cf34ad396e0afd251ee24eedc5d97045f925194ea3b043f61d0a6181e214d",
+      "art_direction": "ee6aab746db8009b0b89a1eb46f8058ba22d8fd7c5ac7cf9d9841076a3ca4c7c",
+      "preserve": "f475ce6defcfc2c641e8165542e8ca3669487463c18877a4f06de3920fb752c0",
+      "avoid": "16b56b21e1e0a077b1cf47814f4d6316d944969fca6e5e50e51c0547767a480c",
+      "faces": "f22db0ba5d8ef3e26ae279704b8570d9e7db96fa212f6b79c5f989024c04f9f2",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

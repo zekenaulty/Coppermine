@@ -1,0 +1,58 @@
+{
+  "asset": "minecraft:block/dried_kelp_bottom",
+  "name": "Dried Kelp Bottom",
+  "family": "flora.blocks",
+  "materials": [
+    "organic"
+  ],
+  "identity": "The bottom texture for a dried kelp block: a flat square of bundled kelp strands seen straight on, with a pale cross-like banding structure through the centre and darker vertical leaf-streaks around it. It reads as the underside face of the block, not an item, with no openings or separate fittings.",
+  "art_direction": {
+    "composition": "Paint it as a dense woven mat of kelp blades, with the central pale seams forming a simple cross and the rest of the surface made from long dark green strands laid mostly vertical. Keep the silhouette fully filled and blocky, with the banding aligned to the sprite edges and the texture feeling fibrous rather than leafy.",
+    "palette": "Deep olive and black-green overall, with muted moss and yellow-green highlights in the cross-band and a few dull pale-green stalk streaks. Let the colours stay earthy and subdued, with only slight tonal variation between strands.",
+    "details": "Use chunky vertical blade shapes and a few wider pale fibers to suggest dried layers pressed together. The centre band should be the clearest structural element, but it should remain part of the plant mass rather than a metal or wood seam.",
+    "character": "Dry, rough, and slightly brittle, like sun-cured seaweed flattened into a block. The mood is organic and utilitarian, with no gloss and only a faint damp sheen in the darker recesses.",
+    "surface_rhythm": "Repeat narrow vertical strand marks at irregular widths so the face feels bundled and natural, not tiled like planks.",
+    "lighting": "Use only small contact shadows between strands and around the pale cross-band; keep the face evenly lit overall."
+  },
+  "preserve": [
+    "A square, fully filled sprite with no transparency.",
+    "The central cross-like pale banding and the surrounding vertical strand layout.",
+    "The dried kelp read of dark green organic material."
+  ],
+  "avoid": [
+    "Any openings, holes, seams, handles, or mechanical parts.",
+    "A glossy wet look or a leafy canopy silhouette.",
+    "Wood grain, stone blocks, or repeating plank boards."
+  ],
+  "faces": {
+    "minecraft:block/dried_kelp_bottom": {
+      "part": "bottom face",
+      "direction": "A flat square of tightly packed dried kelp blades, with a pale cross of compressed fibers through the middle and darker green strands running vertically across the rest of the sprite."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "Whether the pale central band represents pressed stem fibers or the underside ribs of the kelp stack."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "25d3d32f5b26bfc9efd1febd447526b71a8e0a716b3e03b4e4d8ef704f64daa4",
+    "suggested_materials": [
+      "dried_seaweed"
+    ],
+    "generated": {
+      "family": "f617b09d96a69b974775be3dbff4764fd6d54f7767c4fa8844dab519b1f83f4d",
+      "materials": "2ad15e2361d7e15e21eea0c46223c7ed112e77afa6196affed26e0d8bd363dc7",
+      "identity": "530838238db91a8cafc2bfdaaa7c55c597c4fc293ee2f655518366f7792f58e3",
+      "art_direction": "ee4c4888bdad1be74ff33b04183f885ecac052bd67331c2d32b4a1e35d6faa96",
+      "preserve": "f31ed5939fb94faab04a77465dd79b8432c108db4ed626592f8aded745e7a42d",
+      "avoid": "d1357c0941729eafaa4cf98712aeb080f1af6b0f4a2b20504ce2c6ad496d109b",
+      "faces": "d281d557f65c0ea1fa5938598fb75b04379b93468c628d1dbad0ff12ec5da152",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "f0c27c3eebf364dcf3ce3f03e7511caa91e912882fc82287a2b26e589c784b0b"
+    }
+  }
+}

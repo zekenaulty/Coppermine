@@ -1,0 +1,58 @@
+{
+  "asset": "coppermine:item/flintlock/mastery_3",
+  "name": "Mastery 3",
+  "family": "items.goods",
+  "materials": [
+    "copper"
+  ],
+  "identity": "A tiny mastery marker sprite for the flintlock, shown as a mostly transparent field with a couple of small square coppery marks. It reads as a minimal progression emblem rather than a full object, with no added tools, openings, or mechanical parts.",
+  "art_direction": {
+    "composition": "Keep the sprite almost entirely empty, with just two isolated square accents placed far apart in the canvas. Treat them as deliberate status marks floating in transparent space, not as a shaped object.",
+    "palette": "Use a vivid magenta-transparent field with small warm copper-orange squares that feel like polished metal accents. The marks should be bright, simple, and highly legible against the empty background.",
+    "details": "Paint the two marks as crisp, flat little metal tiles with slightly varied copper tone and a clean pixel edge. No shadows, borders, or extra ornament should be introduced beyond those isolated accents.",
+    "character": "Sparse, emblematic, and technical, like a workshop rank stamp. It should feel precise and unobtrusive, with the confidence of a small mastered detail.",
+    "transparency": "Leave the vast majority of the canvas fully empty/transparent so the sprite remains a light overlay-like sign rather than a filled icon.",
+    "mark_placement": "Preserve the two separated square positions exactly, keeping their distance and scale as the main visual rhythm."
+  },
+  "preserve": [
+    "Two small square accents only",
+    "Large transparent empty area around them",
+    "16x16 sprite scale and sparse layout"
+  ],
+  "avoid": [
+    "Adding a full flintlock silhouette",
+    "Adding text, symbols, or a frame",
+    "Turning the marks into a connected shape or surface pattern"
+  ],
+  "faces": {
+    "coppermine:item/flintlock/mastery_3": {
+      "part": "The upper square mark and its tiny surrounding pixels",
+      "direction": "Floating mastery accent, not a physical face; paint as a small copper-toned status tile."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "Whether the squares are intended as literal metal details or purely abstract mastery indicators"
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "a9ab80b2300ee3861f748f3ad3ef24440ffb80ce644421157c5ec3346a1184dd",
+    "suggested_materials": [
+      "bright copper"
+    ],
+    "generated": {
+      "family": "8142ae713c28a08935652aaa62d5eb50946115cd67cc060f8a40bb7a3c0d728c",
+      "materials": "82ebc6ebc158ec3750ae434f3e5405d72f48ab4f25f5648e33bd646acd54bc2e",
+      "identity": "ac8c9ba5ecefb1a4228b14d3adc90fe07c45cecbac27230c0f50744acf53b401",
+      "art_direction": "f60d4a8000299ebf3eea1ff9ab25024455810ddd1e670bc63c3de53b70f89c2e",
+      "preserve": "f816881e2fa842a40ee18896f6464432dec5e739501c83386f2e0e65beb087c7",
+      "avoid": "ed29865191ef022960555505bf041e040690897bb54511fdc0f6e8d57994395b",
+      "faces": "b32a1b606af08d720aa24851b2b39e72f24429a7ea7b125b8b2d17f91f95d174",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "7a3b01bc93efe6d45501254f8fa5cb4ea403f4586b6295cee77d6bdc58288be3"
+    }
+  }
+}

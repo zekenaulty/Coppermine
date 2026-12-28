@@ -1,0 +1,59 @@
+{
+  "asset": "coppermine:item/washed_zinc_grain",
+  "name": "Washed Zinc Grain",
+  "family": "items.materials",
+  "materials": [
+    "andesite_alloy",
+    "iron"
+  ],
+  "identity": "A small heap of washed zinc grain, shown as a loose diagonal scatter of metallic pellets with a few separate stray pieces around it.",
+  "art_direction": {
+    "composition": "Keep the object as a compact diagonal cluster of chunky grains, with a clear main row and a few detached pellets to one side and below. Use strong pixel separation and irregular spacing so it reads as poured material rather than a solid tool or ingot.",
+    "palette": "Pale grey-green and cool grey with bright whitish highlights, deep charcoal shadow chips, and one muted yellow-tinted grain for variation.",
+    "details": "Paint each grain as a small faceted metal lump with hard edges, bright worn faces and darker undersides. The sprite should stay airy with transparent gaps around and between the pieces, and no container, label, or base.",
+    "character": "Cleanly washed, utilitarian, and slightly industrial, like refined ore prepared for workshop use.",
+    "surface_finish": "Give the grains a matte metal body with a few brighter rubbed planes, as if rinsed clean and lightly polished.",
+    "layout": "Preserve the exact diagonal flow of the main cluster and the two loose offshoot grains, since that silhouette is what makes it identifiable."
+  },
+  "preserve": [
+    "Single inventory item with transparent background.",
+    "Main diagonal chain of grains from lower left toward upper right.",
+    "Two separate smaller grains offset to the right/below the main cluster.",
+    "No added vessel, scoop, frame, or text."
+  ],
+  "avoid": [
+    "Do not turn it into a nugget bar, pile of sand, or a container of material.",
+    "Do not add steam, glow, corrosion, or decorative markings."
+  ],
+  "faces": {
+    "coppermine:item/washed_zinc_grain": {
+      "part": "The full inventory sprite, consisting of the main diagonal run of washed zinc grains and the two loose pellets nearby.",
+      "direction": "Show each grain as a separate faceted metal pebble with pale grey-green bodies, bright top-lit faces, and darker gap shadows between pieces."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "Whether the yellowish grain is intended as a highlight or a distinct impurity piece."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "b58449dd1a988d3b19238e765f28677e6e22049e25692ce6659a43fa51563436",
+    "suggested_materials": [
+      "zinc"
+    ],
+    "generated": {
+      "family": "e88d53dd0f2c744db39f1e1f78b4f431256ef1acdae1b6a531a5ed8beca21e29",
+      "materials": "f7f7c596788a6897b17feafd1abd98007a26765e57739f8948dbb4281a8d3580",
+      "identity": "0682e5a0eac1df3a4c9cb42145d0e6b40758a1a508fa56d6cc5acfd5fdfab36a",
+      "art_direction": "b68747971c0c550e9a14c3c348d91483d83c3a4afd1cbd8fd921269e9e7dc656",
+      "preserve": "f9b2aa619fdb37fc356e7e364af84081974da21fc70be191b69c213bc55080e2",
+      "avoid": "df3cdc90e32de7f505fe3ed335ee9f00ff6cb702259f272097da8a656474eaf1",
+      "faces": "4372cb177336ee5b94db4ac10e94b08d34a16c63ea704efa5ed01c54275d0982",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "dfd35e94ffde99150f040204832e5a4bfb6f9c0a440776a71c34abe30d3bba2c"
+    }
+  }
+}

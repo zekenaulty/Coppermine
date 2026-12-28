@@ -1,0 +1,61 @@
+{
+  "asset": "create:block/belt/brass_belt_casing",
+  "name": "Brass Belt Casing",
+  "family": "machinery.create",
+  "materials": [
+    "brass",
+    "forged_iron",
+    "honey_oak"
+  ],
+  "identity": "A brass belt casing module from Create, a compact rectangular frame with a central belt opening and a few small inset fittings around it. Its silhouette is a flat mechanical housing with a dark void at the belt path and brass trim defining the edges.",
+  "art_direction": {
+    "composition": "Paint the casing as a layered brass frame with dark inner cutouts, using thin iron-like clamps and small inset panels to break up the large flat areas. Keep the central opening and the small side fittings exactly where the sprite places them, with the brass body reading as a sturdy mounted machine part.",
+    "palette": "Warm polished brass against deep charcoal openings, with muted brown wood accents and small blackened metal details. Use bright edge highlights and slightly darker protected recesses, but keep the overall tone rich and warm.",
+    "details": "The sprite shows a brass border system, a square dark opening near the lower center, several narrow iron clamps or slots, and a few wood-toned inset panels on the lower half. Let the top and side bands read as continuous casing strips, while the lower areas carry the blocky panel structure and the open belt socket.",
+    "character": "A tidy frontier-engineering part, precise and expensive-looking, with a little wear only on the contact edges. It should feel machined, reliable, and slightly ornate rather than bulky or industrial.",
+    "surface_treatment": "Use chunky angular facets and crisp contour lines, with brass faces softly modeled by two or three bold shadow shapes rather than noisy texture.",
+    "wear": "Add gentle polish on the exposed brass edges and tiny darkened seams at joints, but keep the opening and fittings clean and readable."
+  },
+  "preserve": [
+    "The object is a belt casing assembly, not a full machine or decorative box.",
+    "The dark belt opening stays in the same place and remains clearly open.",
+    "The small fittings and inset rectangles keep their original positions and proportions.",
+    "The overall form stays a compact rectangular housing with brass framing around the edges."
+  ],
+  "avoid": [
+    "Do not add new ports, vents, levers, or extra holes.",
+    "Do not turn the lower panel areas into grilles or windows.",
+    "Do not change the object into a hinged container or a standalone chest-like block."
+  ],
+  "faces": {
+    "create:block/belt/brass_belt_casing": {
+      "part": "up",
+      "direction": "The upper face of the casing frame and its raised brass border, including the small central inset detail near the top edge. Paint it as a warm brass plate with darker recesses and bright worn rims."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The tiny dark fittings may be clamps or fasteners rather than separate components; keep them small and metallic either way."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "ed7ed70ce764b2d01a6bc446a9b2c69d8afbc13e5aef4cced4839bf18f6e1e28",
+    "suggested_materials": [
+      "none"
+    ],
+    "generated": {
+      "family": "61fc734af76956d332587ffa16d1e4a9541cfec0fa2f5eff9505e5b03370f584",
+      "materials": "1ee7e630c049e6b33516387e3531123cf4ccd60f504a654b7a1220b8f0f657f8",
+      "identity": "222ae89c02ce0c1a925ad0d957f1e4f3e0b82005f41942d3948302fdf9424f29",
+      "art_direction": "257909bd3375ce235515f271fd8d22256c94d501f7a33ab0f7fa786f9aec79fa",
+      "preserve": "d75563da14deca1dddcfa917915cb0a8689852db8aac1e65947b62717fe3bd97",
+      "avoid": "36b273a5f40f64795746798fef70906d133f057273f28d55c1c2a4ff38f0adf5",
+      "faces": "6da2e4096647ccc696a5b9e64ec360d9d6f69af635429d86650926ce6d677421",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "15e2531675bbc17b7585112aff4522b040a80ba820dc7a597b812ad954d2cca4"
+    }
+  }
+}

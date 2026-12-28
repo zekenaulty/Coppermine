@@ -1,0 +1,54 @@
+{
+  "asset": "minecraft:block/cracked_deepslate_tiles",
+  "name": "Cracked Deepslate Tiles",
+  "family": "architecture.masonry",
+  "materials": [
+    "slate"
+  ],
+  "identity": "A cracked deepslate tile block, seen as a single repeating stone surface with dark tile fields and irregular fracture seams. It reads as a built masonry block rather than raw rock, with the cracks breaking up the tile pattern without changing the square silhouette.",
+  "art_direction": {
+    "composition": "Arrange broad deepslate tile planes in a staggered masonry rhythm, then break them with jagged crack networks that cut across the surfaces and joints. Keep the block feeling flat and evenly lit, with the cracks as the main visual interruption rather than heavy relief.",
+    "palette": "Deep charcoal, blue-black slate, and cool grey fracture edges, with slightly lighter worn planes catching the eye. The overall look should stay subdued and mineral, avoiding bright contrast.",
+    "details": "Use crisp mortar-like divisions and chipped tile corners to suggest dressed stone under stress. Let the crack lines branch unevenly and open into darker recesses, but keep the surface coherent and tile-like at a glance.",
+    "character": "Severe, weathered, and industrial, like a load-bearing stone block that has endured heat and pressure. The texture should feel sturdy and aged rather than shattered.",
+    "surface_rhythm": "Balance large quiet tile areas against a few bold crack shapes so the pattern repeats cleanly without becoming noisy.",
+    "wear": "Emphasize worn edges and hairline fractures more than deep voids, preserving the block’s solid masonry identity."
+  },
+  "preserve": [
+    "Square full-block silhouette with no openings or fittings.",
+    "Dark cracked deepslate tile pattern with visible fracture seams across the face.",
+    "Stone-like, masonry reading rather than a loose rubble or ore surface."
+  ],
+  "avoid": [
+    "Any wood, metal, or decorative hardware.",
+    "Large missing chunks, holes, or rubble debris that would change the block’s solid form.",
+    "Bright colors or glossy mineral veining."
+  ],
+  "faces": {
+    "minecraft:block/cracked_deepslate_tiles": {
+      "part": "full tile face",
+      "direction": "A dark deepslate masonry surface made of staggered square tiles, with irregular crack lines crossing the blocks and slightly lighter worn planes on the raised areas."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "d67998d03f541ed55d7a8de5c8d6578df5aaf19c47368b4c53e558deb4af14e6",
+    "suggested_materials": [],
+    "generated": {
+      "family": "87b90911a81fefaedf4db215bb65e87d301d5122c4a7e013a3279aef77b72022",
+      "materials": "d114b25d9519e3f126b03ccf68e83f35eb370af8075ddd40226c571080c49873",
+      "identity": "9c9f1e60a03c01e2ea389414094a0e11bc21b1d8e061e19a48623b1d1ea95b83",
+      "art_direction": "6cd62cf55d331344108dfe10229718aa722796b0a710d684e48d4406118bd6d8",
+      "preserve": "42ba6b3cd4d32175b39fe3fb9ead1e4850cb104ab7d10ca98828f0468f54b1d4",
+      "avoid": "4b26958065772d1f2946bbb11e7a83945958e67a4abf12362d31faac1706ccb3",
+      "faces": "0a132142091d45f1be2a01a8ffea02baef5f36b4fad74fdc2f4f08ed7b1d086b",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

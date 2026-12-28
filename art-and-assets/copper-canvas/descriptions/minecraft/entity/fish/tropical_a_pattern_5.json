@@ -1,0 +1,58 @@
+{
+  "asset": "minecraft:entity/fish/tropical_a_pattern_5",
+  "name": "Tropical A Pattern 5",
+  "family": "creatures.beasts",
+  "materials": [
+    "organic"
+  ],
+  "identity": "A tropical fish pattern skin for a small fish, with the body, tail, top fin, and paired side fins laid out as a creature atlas. The pattern reads as a pale fish with a few black accents, preserving the creature’s fin and body placement and its clear open empty pixels around the silhouette.",
+  "art_direction": {
+    "composition": "Paint the fish as a compact, side-on naturalist plate with clean white massing, sparse dark markings, and crisp fin edges. Keep the silhouette readable and airy, with the pattern broken into separate shapes rather than a full-body fill.",
+    "palette": "Mostly bright white with a faint cool-grey cast, touched by a few tiny black marks and soft grey transitions from the biome tint.",
+    "details": "Use small, irregular dark accents to suggest patterning without turning the fish into a stripe or spot motif. Let the fins stay light and delicate, and keep the body the visual anchor with the tail and fins simpler.",
+    "character": "A bright, minimal ornamental fish pattern, clean and almost porcelain-like, with just enough contrast to stay legible at distance.",
+    "readability": "Preserve the fish’s exact body, tail, and fin placement so the pattern still reads instantly as the same tropical fish variant.",
+    "surface": "Keep the white areas broad and calm, with the black marks as tiny punctuation rather than heavy outlines."
+  },
+  "preserve": [
+    "Fish body centered in the atlas with the tail attached behind it.",
+    "Top fin, left fin, and right fin in their original positions and proportions.",
+    "Sparse black accent marks and mostly white coloration.",
+    "Empty transparent pixels around the fish shape, with no added parts or openings."
+  ],
+  "avoid": [
+    "Adding stripes, large patches, or dense speckling.",
+    "Changing fin placement or inventing extra fins, eyes, or markings.",
+    "Filling the empty background pixels around the fish."
+  ],
+  "faces": {
+    "minecraft:entity/fish/tropical_a_pattern_5": {
+      "part": "tail",
+      "direction": "A small pale tail section painted nearly solid white, with soft biome-tinted grey and no heavy marking, kept narrow and simple at the rear of the fish. By part: tail: The rear tail is a compact pale white caudal fin, simple and clean with only the faintest cool tint; top fin: The dorsal fin is a narrow pale ridge with subtle grey-white banding, airy and restrained; body: The body is the main ornamented mass, mostly bright white with a few tiny black marks for contrast; left fin: The left fin is a small flat white side fin, plain and readable; right fin: The right fin is a matching flat white side fin, plain and readable.",
+      "tint": true
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "33a8a18a1c216555611b1c153544e61eb8f5a1e1aba5b07e0aa31e4d8f02b286",
+    "suggested_materials": [
+      "pearl"
+    ],
+    "generated": {
+      "family": "a4d1af5678d290dd9740c18ac9340239288fc545c1303b06f291c5569d5febd5",
+      "materials": "2ad15e2361d7e15e21eea0c46223c7ed112e77afa6196affed26e0d8bd363dc7",
+      "identity": "d785640df0e643571b3347eb9d7184c859cdbde3aaa7035ea1f4e1afa777786a",
+      "art_direction": "21921f7bf896b5d7eda6a437e0b491f3f702dbc542658e67e4e163c2acf00cb4",
+      "preserve": "6e429b748efc2b8fef7c8852683c905e67e2d1b266198f36b70e6b1991fc3df3",
+      "avoid": "a5d65fdb6e681ffe7212e34eddda32f0ca5b2c7f5a72a1401685ae23245bd76a",
+      "faces": "346bffc980c79ac803a38a564083d68247b6a7c9c22783316985ef56477b3fd5",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

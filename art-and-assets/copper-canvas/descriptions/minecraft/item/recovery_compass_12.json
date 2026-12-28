@@ -1,0 +1,60 @@
+{
+  "asset": "minecraft:item/recovery_compass_12",
+  "name": "Recovery Compass 12",
+  "family": "items.goods",
+  "materials": [
+    "iron",
+    "redstone",
+    "glass"
+  ],
+  "identity": "A compact handheld compass with a dark circular casing, a bright metallic rim, and a cyan navigation needle suspended over a black face.",
+  "art_direction": {
+    "composition": "Keep the round icon centered and slightly cropped by the square sprite, with the outer ring thicker at the top and bottom and the needle crossing the face on a diagonal. Preserve the clear layered read: dark body, bright rim, pale glassy highlights, and a luminous cyan inner pointer.",
+    "palette": "Cool graphite black and iron grey with small white highlights, a teal-to-cyan signal accent, and a few pale blue glints against the dark center.",
+    "details": "Paint the rim as segmented metal with crisp worn edges and a few bright catches, while the center remains a deep, nearly featureless void to emphasize the instrument’s depth. Let the cyan pointer feel like an inset beacon or magnetic indicator rather than a full decorative motif.",
+    "character": "Practical, precise, and slightly futuristic, like a rugged navigational tool tuned by clockwork engineers.",
+    "lighting": "Use a restrained internal glow only on the cyan needle and a few specular flashes on the rim; keep the rest matte and subdued."
+  },
+  "preserve": [
+    "Round compass silhouette with a dark central disc and metallic outer ring",
+    "Cyan needle/marker angled across the face",
+    "Bright top and bottom highlights that help read the instrument at small size",
+    "No extra buttons, markings, or added attachments"
+  ],
+  "avoid": [
+    "Text, symbols, numbers, or map-like graphics",
+    "Adding a visible hinge, chain, or clasp that the sprite does not show",
+    "Turning the center into a fully reflective lens or glass dome"
+  ],
+  "faces": {
+    "minecraft:item/recovery_compass_12": {
+      "part": "inventory icon",
+      "direction": "A small round compass seen front-on, with a dark central face, a thick grey iron-like ring around it, and a cyan directional needle cutting across the middle. The sprite also shows bright white highlights at the top and lower center, plus a few teal glints along the ring; no text, port, or external fitting is present."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The exact function of the lighter cyan patches near the lower edge is ambiguous; treat them as part of the indicator glow or reflected highlights."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "5759247cdda9b2c4d80545ea07ccd3b90b2706f9c8824d90bb7e1cc8233c072a",
+    "suggested_materials": [
+      "magnetite"
+    ],
+    "generated": {
+      "family": "8142ae713c28a08935652aaa62d5eb50946115cd67cc060f8a40bb7a3c0d728c",
+      "materials": "e6a07ea73e7de647c276d520b096791a146e7fada0dc7916708fdede6ce207c1",
+      "identity": "a7394e0d2741f2648ff24513b46a518a47e00f7a277eed77b2a7c339a88ef79a",
+      "art_direction": "d0f84ac5b39494acf78c79f3638db6f3b7634e3aff91e50d23f9f79572b0b49c",
+      "preserve": "64f265e1000856725a9008119b6bf10b2b03d24555089e3ec42ed9b027d7b4bd",
+      "avoid": "aa3f8daa75e7e97b1b2c17b5f227b971f605fa5cdb48cd38f8e7e5dc3a4ecf5d",
+      "faces": "500a3fb5fcc271c1c3c558f6c959f74d3096614d00d950aaf34c650ba8f58562",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "ed1a1c89307cf03376b54f4cddc0ff11c6efae3f2d1afcda59df73a5337bca2d"
+    }
+  }
+}

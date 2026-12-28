@@ -1,0 +1,72 @@
+{
+  "asset": "minecraft:block/sweet_berry_bush",
+  "name": "Sweet Berry Bush",
+  "family": "flora.plants",
+  "materials": [
+    "foliage",
+    "organic"
+  ],
+  "identity": "A sweet berry bush in four growth stages, read as a small loose tuft of leaves that gets denser and then gains berries. It is a cut-out plant sprite used on the north, south, east, and west faces, with no pot, stem base, or ground attached.",
+  "art_direction": {
+    "composition": "Build it as an irregular little cross of layered leaf clusters, starting sparse and low in stage 0 and becoming fuller, broader, and more tangled by stage 3. Keep the silhouette airy and patchy with transparent gaps around the leaves, so the bush reads as a compact wild shrub rather than a solid ball.",
+    "palette": "Use layered greens from deep forest shadow to mid moss and lighter leaf-green highlights, then add ripe berry notes from dark maroon to bright red in the later stages. Keep the background fully transparent and let the colored leaves carry most of the shape.",
+    "details": "The bush should stay a low, asymmetric clump with overlapping leaf blades and a few small berry dots appearing only in the later stages. Stage 0 is mostly leaves; stage 1 is fuller; stage 2 introduces several visible berries; stage 3 is the heaviest and most fruit-laden, with berries distributed around the outer and upper parts of the clump.",
+    "character": "A tidy but wild woodland shrub, slightly brambly and fruitful, with a hand-painted, game-readable clarity.",
+    "silhouette": "Keep the outline compact and organic, with small protruding leaf tips and no hard geometric symmetry.",
+    "growth_staging": "Make each stage clearly denser than the last, but preserve the same general bush identity and placement of the plant mass.",
+    "surface_treatment": "Use chunky pixel facets and gentle tonal shifts rather than fine linework; berries should read as simple rounded red clusters nested in the leaves."
+  },
+  "preserve": [
+    "A single small bush sprite with transparent background",
+    "The same overall plant position and facing on all four stage textures",
+    "Sparse to dense progression from stage 0 through stage 3",
+    "Berry presence only in the later growth stages"
+  ],
+  "avoid": [
+    "Any visible soil, pot, or rooted stalk",
+    "Hard-edged geometric shapes or a trimmed hedge look",
+    "Extra flowers, thorns, fruit stems, or decorative markings",
+    "Turning the sprite into a full top-down canopy or a flat grass patch"
+  ],
+  "faces": {
+    "minecraft:block/sweet_berry_bush_stage0": {
+      "part": "young bush clump",
+      "direction": "A small loose tuft of dark and mid-green leaves, with a few protruding leaf tips and large transparent gaps around the edges. No berries are visible; the form is low and sparse, like a young sprig starting to fill out."
+    },
+    "minecraft:block/sweet_berry_bush_stage1": {
+      "part": "juvenile bush clump",
+      "direction": "A fuller green shrublet made of overlapping leaf clusters, broader than stage 0 and still airy in the corners. The leaves pack inward toward the center, but there are still no berries."
+    },
+    "minecraft:block/sweet_berry_bush_stage2": {
+      "part": "fruiting bush clump",
+      "direction": "A denser green bush with several bright red berries embedded among the leaves, especially around the mid and outer areas. The foliage still dominates, but the fruit now punctuates the clump clearly."
+    },
+    "minecraft:block/sweet_berry_bush_stage3": {
+      "part": "ripe berry bush clump",
+      "direction": "The fullest sprite, with a thick tangle of green leaves and multiple red berry clusters spread across the upper and side portions. The fruit is most prominent here, while the leaf mass remains irregular and open enough to read as a bush."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "de7b033e1023a61e9973d292856842434c2f82ebb3490e8e58bd82ca5117070f",
+    "suggested_materials": [
+      "none"
+    ],
+    "generated": {
+      "family": "f617b09d96a69b974775be3dbff4764fd6d54f7767c4fa8844dab519b1f83f4d",
+      "materials": "846ee0d219dd87982d45c5a2fecc5fbc9080b350c4f085a14f8c847346d7807c",
+      "identity": "87909b271fb3da3d5d2de499056a3e96313330679a4d780416afc509610373df",
+      "art_direction": "3b0493a0ab58ed2860db2903c668999626accb84de029d22e7514875d3b932cb",
+      "preserve": "f492dc979b2ad84cebb1d7e6b7f65748a162b97f5b40bab5875d59b34907b641",
+      "avoid": "8b6a955f280c7c08dafc0a18e26b8e9e5483e00f8fc68e3fa385d9c530dccd36",
+      "faces": "464bcbd1bcfcfaaf0df48ba4bcda3d161d290295e040ca24f4c3a4b6bfe87bf5",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

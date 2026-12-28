@@ -1,0 +1,64 @@
+{
+  "asset": "coppermine:item/armor/boots/base_3",
+  "name": "Base 3",
+  "family": "items.wearables",
+  "materials": [
+    "leather",
+    "forged_iron",
+    "andesite_alloy"
+  ],
+  "identity": "A pair of compact armor boots with a high cuff and a forward shoe, shown as a front-facing inventory icon. The silhouette stays chunky and asymmetric, with the opening at the top and the sole curving under the foot.",
+  "art_direction": {
+    "composition": "Paint the boot as a dark leather body with a firmer cuff and layered trim, then set the metal highlights as small, clipped plates and fasteners along the upper edge and outer seams. Keep the form readable as protective footwear, with the toe and heel separated by the boot’s angular bend rather than by extra parts.",
+    "palette": "Deep blue-black leather, muted teal and blue-grey shadows, with small pale alloy and iron accents that read as worn hardware. Use a few warm olive-brown notes in the body to keep the surface lively without brightening it.",
+    "details": "Emphasize the stitched seam lines, padded collar, and the stepped transition from shaft to foot. Keep the shading in two or three bold blocks so the boot reads clearly at small size, with only tiny edge wear on the metal.",
+    "character": "Sturdy frontier work-gear with a worn, practical feel; more utilitarian than elegant, and slightly heavy in the ankle.",
+    "material_finish": "Let the leather stay matte and dense, while the metal trims catch a little harder light and sharper edges.",
+    "readability": "Preserve the boot’s broad top opening, forward toe mass, and the dark lower sole shape so the item remains instantly legible."
+  },
+  "preserve": [
+    "Front-facing boot icon with a single pair-like silhouette and a clear top opening.",
+    "Dark body with lighter metal accents placed only where the sprite already suggests hardware.",
+    "The compact, blocky outline and the separated foot/shaft structure."
+  ],
+  "avoid": [
+    "Adding laces, buckles, straps, or extra openings not present in the sprite.",
+    "Turning the boots into tall greaves, shoes, or fully symmetrical footwear.",
+    "Decorative motifs or seams that would make the item look ornate."
+  ],
+  "faces": {
+    "coppermine:item/armor/boots/base_3": {
+      "part": "The main boot body and trim, including the dark shaft, toe, heel, and the small colored accent blocks that mark seams and edges.",
+      "direction": "Front icon view: a chunky leather boot form with angular teal-blue panels, darker lower sections, and a few warm brown and gold-tan touches for worn edges and seam breaks."
+    },
+    "coppermine:item/armor/boots/base_3_metal": {
+      "part": "The metal overlay pieces that sit on the boot’s hardware and reinforced edges.",
+      "direction": "Front icon view: a sparse set of pale alloy plates and fastener shapes, kept small and clipped, with one broader pale block and a thinner bar-like accent to suggest rigid reinforcement."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The sprite is very small, so the exact subdivision of stitching and hardware is approximate."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "f8ded9bb18317feb1637059d02dcf791d91d75008e72663244792b6ee0bea79c",
+    "suggested_materials": [
+      "tarred_leather"
+    ],
+    "generated": {
+      "family": "103f7b3004ce74de2560201db235fcfa4ff148c297e21cc9bf2ace145c284740",
+      "materials": "d2555bcc6b995cc3ddbf3bd6468b6402addfae280251a7a62fd6d1f20cb812e7",
+      "identity": "86b78593a979a4c983a5be9071b495afacbf79d46ea562274bd5aeb8b9e644e1",
+      "art_direction": "e28c5db1fdac63989984061bc80ce4b781217208592c340512a4f9b175c18165",
+      "preserve": "dd7e29043017073df1665c7a931f2382ea7b028073df4f645d74b59faaf5cc45",
+      "avoid": "13729e459677319433e9d01fbc39b67a9e415faa11483f8aad0bac9f472d3eab",
+      "faces": "06ee5d4c2630fbd431451bcb08e4eec74b2e5f21c2b48cc5e98ee2a599b4b19d",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "d9d55485d261b957d185c15e11c08abf56d67403877c44c2b3dc32f16ec718ef"
+    }
+  }
+}

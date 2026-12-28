@@ -1,0 +1,60 @@
+{
+  "asset": "create:item/cardboard_sword_in_hand",
+  "name": "Cardboard Sword In Hand",
+  "family": "items.tools",
+  "materials": [
+    "paper"
+  ],
+  "identity": "A handmade cardboard sword held in hand, shown as a slim flat blade with a small squared hilt and a simple short grip section. The sprite is an inventory icon with transparent background, and the recognisable state is the full sword silhouette rather than a world model.",
+  "art_direction": {
+    "composition": "Keep the blade as a narrow rectangular strip with a slightly stepped tip and a compact handle block below it. Paint it like layered cardboard and taped paperboard, with the blade and grip reading as separate cut pieces but still one lightweight toy weapon.",
+    "palette": "Warm tan cardboard, muted beige paper, and a deeper brown for the central grip/shadow areas, with restrained darker ink in the seams. Use soft sunlit midtones and only a few small contact shadows so it feels flat, dry, and lightly worn.",
+    "details": "The blade body is mostly plain cardboard with subtle panel breaks and edge layering, while the hilt area is a darker wrapped or reinforced section. Preserve the simple vertical orientation, the small blocky guard-like transition between blade and handle, and the see-through transparent background.",
+    "character": "Make it look improvised, playful, and slightly brittle, like a craft fair prop made from corrugated stock rather than a real weapon. It should still read instantly as a sword from its silhouette and proportions.",
+    "surface_treatment": "Suggest corrugation, taped seams, and small scuffs on the cardboard faces, but keep the forms clean and graphic rather than messy.",
+    "shading": "Use bold but minimal shadow shapes to separate blade, grip, and edge layers, with the darkest tone reserved for the handle seam and the inner cut lines."
+  },
+  "preserve": [
+    "Vertical sword silhouette with a long narrow blade and short handle.",
+    "Small stepped transition between blade and grip as seen in the sprite layout.",
+    "Transparent background around the item.",
+    "No added ornament, gem, guard flare, or extra fittings."
+  ],
+  "avoid": [
+    "Metal shine, sharpened steel cues, or realistic weapon damage.",
+    "Extra openings, straps, or hardware not present in the sprite.",
+    "Complex patterning that would read as a printed logo or decoration."
+  ],
+  "faces": {
+    "create:item/cardboard_sword_in_hand": {
+      "part": "blade side strip",
+      "direction": "A tall flat blade panel with a pale tan cardboard face, subtle vertical grain, and darker edge seams running the full height.",
+      "avoid": [
+        "An inventory icon, or the whole object drawn on a backdrop: this is the unfolded texture sheet of a 3D model, so paint each region of the guide flat and in place"
+      ]
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "fa273ae975c0109bcefc346833032b8628c5410469f8b49ec66cbb4abe274629",
+    "suggested_materials": [
+      "cardboard"
+    ],
+    "generated": {
+      "family": "1dc3bb4c3611f87f2cc2b447a9844fdf7dea7005da1d7eb0a3de11d7afb17c55",
+      "materials": "552fbe6e7d47cc8e1dfbb2fd6544e588bf97f76778bb074c17a4e9610a889a4b",
+      "identity": "91bc4bf92c683d470891a320a360f130573b475f8300829587c01554519e5e37",
+      "art_direction": "16ea7b0bf635b9c73f214a58133aba31056ccf13613fd2d63d92e9fedee2c4de",
+      "preserve": "7da627ffe1db78c8bf464c825e311331c6b9a4503768960f2ade0f3163ca691d",
+      "avoid": "c14e4ec469319a79473f186fcc34cabac03f0b85f6205343f74440cc8012882f",
+      "faces": "968a4fdac2733011cf1da6ac74850c96ad8468c58c1991b915eb9b2d7870006c",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

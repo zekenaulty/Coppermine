@@ -4,6 +4,9 @@ import com.simibubi.create.AllBlocks;
 import dev.zythis.coppermine.StationExplorerClipboard.Reply;
 import dev.zythis.coppermine.StationExplorerClipboard.Request;
 import dev.zythis.coppermine.StationExplorerClipboard.Settings;
+import dev.zythis.coppermine.StationExplorerEdit.Apply;
+import dev.zythis.coppermine.StationExplorerEdit.Field;
+import dev.zythis.coppermine.StationExplorerEdit.Verdict;
 import io.netty.buffer.Unpooled;
 import java.util.List;
 import java.util.function.Consumer;
@@ -46,7 +49,11 @@ public final class StationClipboardGameTests {
         }).thenExecute(() -> edits.accept(new Rig(h))).thenSucceed();
     }
 
-    private record Selection(long view, int node, int rule) {}
+    private record Selection(long view, int node, int rule) {
+        Apply edit(ProjectTableMenu menu, Field field, int value) {
+            return new Apply(menu.containerId, view, node, rule, field, value);
+        }
+    }
 
     private static final class Rig {
         final GameTestHelper h;
@@ -238,11 +245,51 @@ public final class StationClipboardGameTests {
             var other = r.bench.viewer("Peer");
             var menu = r.sides(other);
             var peer = r.read(other, menu);
-            var edit = new StationExplorerEdit.Apply(menu.containerId, peer.view(), peer.node(), peer.rule(), false, 14);
-            h.assertTrue(menu.explorer.edits.apply(other, menu, edit, r.tracked) == StationExplorerEdit.Verdict.APPLIED,
+            var edit = peer.edit(menu, Field.TO, 14);
+            h.assertTrue(menu.explorer.edits.apply(other, menu, edit, r.tracked) == Verdict.APPLIED,
                     "peer channel edit failed");
             r.expected.putByte("InsertChannel", (byte)14);
             r.reject(r.send(token, ALL));
+            r.check(true);
+        });
+    }
+
+    @GameTest(template = "test_room", batch = BATCH)
+    public static void restoringPriorityDoesNotReviveAnEarlierClipboardPreview(GameTestHelper h) {
+        onEditTick(h, 10, r -> {
+            long token = r.ready();
+            var peer = r.bench.viewer("Peer");
+            var menu = r.sides(peer);
+            for (int value : new int[]{14, -9}) {
+                var edit = r.read(peer, menu).edit(menu, Field.PRIORITY, value);
+                h.assertTrue(menu.explorer.edits.apply(peer, menu, edit, r.tracked) == Verdict.APPLIED
+                        && r.target.priority == value, "peer did not set priority " + value);
+            }
+            long revision = r.pipe.portRevision();
+            h.assertTrue(r.send(token, PRIORITY).status() == STALE && r.pipe.portRevision() == revision,
+                    "restored priority revived a stale clipboard preview");
+            r.check(true);
+        });
+    }
+
+    @GameTest(template = "test_room", batch = BATCH)
+    public static void clipboardPriorityWinsUntilTheOtherEditorRefreshes(GameTestHelper h) {
+        onEditTick(h, 11, r -> {
+            var peer = r.bench.viewer("Peer");
+            var menu = r.sides(peer);
+            var old = r.read(peer, menu).edit(menu, Field.PRIORITY, -42);
+            long token = r.ready();
+            h.assertTrue(r.send(token, PRIORITY).status() == APPLIED, "clipboard priority refused");
+            r.expected.putInt("Priority", 23);
+            long revision = r.pipe.portRevision();
+            h.assertTrue(menu.explorer.edits.apply(peer, menu, old, r.tracked) == Verdict.STALE
+                    && r.pipe.portRevision() == revision, "stale priority overrode a clipboard edit");
+            r.check(true);
+            var fresh = r.read(peer, menu).edit(menu, Field.PRIORITY, -42);
+            h.assertTrue(fresh.view() != old.view()
+                    && menu.explorer.edits.apply(peer, menu, fresh, r.tracked) == Verdict.APPLIED,
+                    "fresh priority refused after competing edit");
+            r.expected.putInt("Priority", -42);
             r.check(true);
         });
     }

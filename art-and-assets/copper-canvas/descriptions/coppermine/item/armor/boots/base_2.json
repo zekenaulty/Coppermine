@@ -1,0 +1,65 @@
+{
+  "asset": "coppermine:item/armor/boots/base_2",
+  "name": "Base 2",
+  "family": "items.wearables",
+  "materials": [
+    "leather",
+    "andesite_alloy",
+    "iron"
+  ],
+  "identity": "A pair of boot armor sprites for the lower leg and foot, shown as a compact front-facing wearable with a toe, shaft, and a slight heel/sole mass. The first texture carries the full boot body, while the second supplies the small metal accents and trim pieces that sit over it.",
+  "art_direction": {
+    "composition": "Keep the boot silhouette chunky and vertical, with the shaft broad above and the foot tapering forward into a rounded toe. Paint the main body as layered leather panels with simple seams, and place the metal accents as small inset plates and edge fittings rather than large separate mechanisms.",
+    "palette": "Use muted brown leather, cool grey metal, and a little pale highlight for worn edges. Let the leather read warm and earthy, while the metal stays clean, cold, and lightly reflective.",
+    "details": "The main sprite should read as a single boot form with clear front-on symmetry, a darker sole, and a few panel breaks that suggest structure without adding extra openings. The metal sprite should be sparse and functional, showing only small bright trim fragments and plate-like highlights that align with the boot’s existing edges.",
+    "character": "Practical frontier gear: sturdy, worn, and built for work rather than elegance. Give it a hand-made clockwork-world feel, with tidy construction and restrained decorative contrast.",
+    "surface_treatment": "Use broad leather planes with subtle grain and stitched seam hints, then reserve the strongest ink for overlaps around the ankle and sole.",
+    "metal_treatment": "Paint the metal as chamfered, slightly battered hardware with small bright edges and darker sheltered corners, never as heavy armor plating."
+  },
+  "preserve": [
+    "Front-facing boot silhouette with a broad shaft and narrower foot.",
+    "Distinct separation between the main boot body and the small metal accent texture.",
+    "Existing overall compact proportions and wearable boot readability.",
+    "No added straps, buckles, laces, vents, or openings beyond what the sprite already shows."
+  ],
+  "avoid": [
+    "Long repeating patterns or ornate fantasy trim.",
+    "Bulky extra hardware that changes the boot outline.",
+    "Transparent or glass-like areas."
+  ],
+  "faces": {
+    "coppermine:item/armor/boots/base_2": {
+      "part": "The full boot body: shaft, ankle, foot, and sole areas laid out as the main wearable shape.",
+      "direction": "front-facing boot surface with leather panels, darker seam lines, and a grounded sole band; show the boot’s body without adding openings or extra fittings."
+    },
+    "coppermine:item/armor/boots/base_2_metal": {
+      "part": "The small hardware accents that sit on the boot, including trim pieces and edge highlights.",
+      "direction": "small metal fittings and plate fragments, painted as pale worn alloy shapes with clean edges and no independent opening or mechanism."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "Whether the lower dark block is intended as sole material or a shadowed leather section, so keep that area visually grounded but restrained."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "613fbba0701a4cab987805689533c4db4953e91cd474e40e1284fb9d197c7545",
+    "suggested_materials": [
+      "rubber"
+    ],
+    "generated": {
+      "family": "103f7b3004ce74de2560201db235fcfa4ff148c297e21cc9bf2ace145c284740",
+      "materials": "ef03fb638372910e8e0fc5c10b495e50a0d48ffc1c518cac8d4862c5f25318cd",
+      "identity": "f17f677ee764188c2ae59970910be43354ab29d69df52d6cf648f408ae10e0c3",
+      "art_direction": "843b70eb842463e5eb61a629b99d6ea5e51994e9115322e142ac42235a00723b",
+      "preserve": "74058926f412984c9909a89078d382dacdfedb75922e7dcdd9b870de3c86cf50",
+      "avoid": "185779777bed71e38e74844d1ef04fd7c6f7bfe2cf7aa795948438331d03ad75",
+      "faces": "c16693c8030d7ea9e3b35a7dc0329a9e3e9d0f086a1b11c46f04673bb3525ab5",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "61dce042b119939a94e1cf51584c81f60385e809669c893911639b68d386a424"
+    }
+  }
+}

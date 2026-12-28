@@ -1,0 +1,62 @@
+{
+  "asset": "minecraft:entity/villager/type/desert",
+  "name": "Desert",
+  "family": "creatures.folk",
+  "materials": [
+    "wool",
+    "leather"
+  ],
+  "identity": "A desert villager's clothing layer, drawn over the base villager: headwrap, tunic, sleeves and robe for a hot, sandy biome.",
+  "art_direction": {
+    "composition": "Paint it as a warm desert garb with a wrapped hood, layered tunic and loose robe panels, using broad cloth-like shapes and simple seam breaks. Keep the figure front-facing and readable in the skin layout, with the clothing forms flat and carefully mirrored across matching limbs.",
+    "palette": "Sun-baked beige, sand cream, muted tan, olive-brown accents and a few small touches of warm orange. Shadows should stay soft and earthy, with slightly darker folds under the hood, along sleeves and at the robe hems.",
+    "details": "The head and hood area should read as a covered desert villager face with only the standard facial placement implied, while the hat layer becomes a rounded cloth hood with a decorated band. The robe layer should show a wrapped collar, folded sleeves, and a long loose garment with sparse stitch-like accents and clean empty spaces around the uncovered skin areas.",
+    "character": "Quiet, practical and desert-worn, like travel clothing made for heat and dust rather than ceremony. Give it a humble craft feel, with careful folds and tidy edges rather than ornate symbols.",
+    "cloth_treatment": "Use flat woven cloth masses with gentle hand-painted fold shading and a few darker seam lines, avoiding busy patterning.",
+    "desert_motif": "Suggest desert warmth through sandy tones and weathered edges, but keep the design original and simple, not decorative or emblematic."
+  },
+  "preserve": [
+    "Keep the standard villager skin layout with separate head, hat, body, legs, arms and robe-layer rectangles in their original positions.",
+    "Keep the folded arm and folded hand placements where the model expects them.",
+    "Keep the robe layer only on its own clothing areas, leaving the rest transparent.",
+    "Preserve the desert villager identity as a covered villager variant, not a different profession or creature."
+  ],
+  "avoid": [
+    "Do not add new accessories, tools, belts or pockets that change the model's silhouette.",
+    "Do not invent face markings, insignia or text on the clothing.",
+    "Do not paint the base body inside the overlay layer.",
+    "Do not turn the hood into metal, leather armor or a hard helmet."
+  ],
+  "faces": {
+    "minecraft:entity/villager/type/desert": {
+      "part": "headwrap, tunic and robe",
+      "direction": "A pale sand headwrap with a small amber gem at the front and a gold and orange band; a dark green tunic open at the chest over sun-browned skin, with orange-banded cuffs on the folded arms; and a long sand-coloured robe with a bright orange sash at the waist and soft folds at the hem. Only where the guide shows clothing."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The source sprite is heavily flattened by the atlas preview, so the exact ornament placement is difficult to verify from the image alone.",
+    "The base villager layer is not included here, so only the desert clothing overlay can be described with confidence."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "390b8a91110343c74a87f056bab8aacf4c6fb66d45fb023823808699f356debe",
+    "suggested_materials": [
+      "linen"
+    ],
+    "generated": {
+      "family": "8c6cfbe9005638c555a2ae2fb007d583396ec618959c09c5b9060d6dfcd3c63a",
+      "materials": "6c87f41afa88f6d796190a9d4a39a44eb0f301f1da51f069b8c22a6c5df7ece2",
+      "identity": "ed46e55b0b0293793daa637a71047863c65969e903e2d23d7acb85e7428940f6",
+      "art_direction": "f155bad0af848229a3b9cc5c80607244387faa2f60f9781d98a0ab89e5ff47d3",
+      "preserve": "aee3f471d636c0cf4f6e762ca170c45ecaa7a1d04159f681bc45367451638673",
+      "avoid": "f520199f2c83a7dc90e8bf5e395441ac0d4010cbe775fb125b54833a7490c36a",
+      "faces": "ed43a2e5af7308a2458ad18587b9a447026ddd48e934a27d52e600f570e8134f",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "015066b06ad614d0e0d771b52add05720aa9fcf67dfb4d8b2a200063b18a3ae7"
+    }
+  }
+}

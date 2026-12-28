@@ -1,0 +1,56 @@
+{
+  "asset": "minecraft:item/ender_pearl",
+  "name": "Ender Pearl",
+  "family": "items.materials",
+  "materials": [
+    "crystal"
+  ],
+  "identity": "A single floating ender pearl, rendered as a compact translucent orb with a dark central core and a brighter ringed edge. It reads as a simple circular gem-like projectile with no fittings or extra parts.",
+  "art_direction": {
+    "composition": "Paint it as a round faceted sphere with a darker hollow-looking center and a brighter teal rim, keeping the silhouette tight and centered. Let the surface shift in small angular planes rather than smooth gradients, so it feels cut and magical rather than glassy.",
+    "palette": "Deep teal and blue-green with a near-black core, lighter aquamarine highlights, and a crisp translucent glow against empty space.",
+    "details": "Keep the orb perfectly isolated on transparency, with the inner void-like center clearly visible and the outer edge slightly thicker and brighter on one side. Use only a few bold highlight shapes and soft internal shading to suggest depth without adding any extra marks.",
+    "character": "Alien, precious, and unstable, like a contained bit of warped space. It should feel cool, rare, and slightly ominous rather than decorative.",
+    "lighting": "Use a gentle inner luminosity and a brighter rim, but no spill or aura beyond the pearl’s silhouette."
+  },
+  "preserve": [
+    "Single centered pearl with transparent background.",
+    "Circular orb silhouette with a dark central opening-like core.",
+    "Brighter outer ring around the core and darker teal body around the edges.",
+    "No handle, mount, capsule, or additional markings."
+  ],
+  "avoid": [
+    "Any face-like expression or visible crack pattern.",
+    "A realistic marble look or hard metallic shine.",
+    "Extra particles, trail effects, or surrounding glow outside the pearl."
+  ],
+  "faces": {
+    "minecraft:item/ender_pearl": {
+      "part": "inventory icon",
+      "direction": "A single round pearl with a dark teal center, a brighter aquamarine inner ring, and deeper teal outer mass around the edge. The sprite shows one compact translucent orb with no hardware, no text, and no separate components; the center reads as a hollow-like dark core within the gem."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "de2e1a2d0acd007013da458df0b29cdb3fc2c13ff29284d79006ea712327c452",
+    "suggested_materials": [
+      "aether_glass"
+    ],
+    "generated": {
+      "family": "e88d53dd0f2c744db39f1e1f78b4f431256ef1acdae1b6a531a5ed8beca21e29",
+      "materials": "96a6d31d28f715d7ac8a4eb0cc07f36bda0b7d4408f6d1bf33c989a85c62cbc8",
+      "identity": "94a0c2e781d079db255df816838bceb74712821ef684e901c130b0af163eb721",
+      "art_direction": "8e13838113071291ff00bbeda2d2294fc4deb9fc808aaccdea6bb83536e7d59e",
+      "preserve": "c3f7344c852f8b619db924c1637c8a7bc19eb445885fd843f6dd7ff16f48dcce",
+      "avoid": "d3bda4b665d49fbe4ef0c1341ec931c035b2ab52f2eaa5f9397c266fda31d28c",
+      "faces": "512e7b961af7878984ff3fdaec61fcf04b5adc9e9029753d3a6051dd792222a8",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

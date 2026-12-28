@@ -1,0 +1,60 @@
+{
+  "asset": "coppermine:item/omni/engineering_fixed",
+  "name": "Engineering Fixed",
+  "family": "machinery.create",
+  "materials": [
+    "andesite_alloy",
+    "forged_iron",
+    "brass"
+  ],
+  "identity": "A small mechanical fastening piece: a short central body with two offset side tabs, like a fixed engineering connector or clip. It reads as a compact metal fitting rather than a tool, with one pale central block and darker protrusions around it.",
+  "art_direction": {
+    "composition": "Keep the object compact and asymmetrical, with the pale central mass slightly taller than the side pieces and the darker tabs projecting from left and right. Shape it as a clean flat icon with crisp edges and only minimal bevels or wear.",
+    "palette": "Muted pale grey-green metal, charcoal grey shadow pieces, and a restrained warm brass accent in the center. Use strong local contrast but keep the overall tone subdued and industrial.",
+    "details": "The sprite shows a central square-ish fitting with a darker cap above and a small darker support below-left, plus a darker rectangular nub on the right. Preserve the blocky silhouette and the small offset arrangement exactly, with no extra holes, bolts, or labels.",
+    "character": "Tidy, utilitarian, and slightly heavy, like a precision workshop part made for reliable locking or alignment. It should feel engineered and practical rather than decorative.",
+    "finish": "Use crisp contact shadows under the overhanging pieces and a few tiny worn highlights on the edges, but keep the surfaces mostly flat and clean.",
+    "reading": "Make the central pale portion the visual anchor so the part remains legible at inventory icon size."
+  },
+  "preserve": [
+    "One compact fitting with a central body and offset side protrusions.",
+    "The darker top piece, darker lower-left support, and darker right-side nub in their observed positions.",
+    "Flat isolated icon with transparent background and no added components."
+  ],
+  "avoid": [
+    "Any new openings, sockets, screws, or moving parts.",
+    "Symmetry that would erase the original offset silhouette.",
+    "Text, framing, or extra mechanical detail not present in the sprite."
+  ],
+  "faces": {
+    "coppermine:item/omni/engineering_fixed": {
+      "part": "Entire inventory icon",
+      "direction": "front view"
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The exact function of the fitting is unclear; it may be a generic fixed connector or clamp component."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "450c666e16159bd71670b4c893e6b3d2d189a1bb794f0c8a7988f5fd5f3164da",
+    "suggested_materials": [
+      "brass"
+    ],
+    "generated": {
+      "family": "61fc734af76956d332587ffa16d1e4a9541cfec0fa2f5eff9505e5b03370f584",
+      "materials": "8dcacf6ec544ff399deb5851ced1bf43d6473eda8d6403fab8652712f696b69d",
+      "identity": "2be1d585cbf8a2e11e892b1c68e4bcc21fa37d4c03f3cfa0179b1fa7a9d27b15",
+      "art_direction": "c453cacbafc8cc5e81159af4c4d24c09ce2140ee75bfa1a73e55ad987cd47196",
+      "preserve": "1346f7d84c43655765d97d03fa7cfea24280bab5e4cf1f5f7eef9f9cf1b1441a",
+      "avoid": "e6884f640967eaf0392411be271b794327d1760f4944698fa8c3657a2166da1b",
+      "faces": "9fd71e4d67f105148c93cd742227e5a83bf7d029f6aa93627efb56a6cdc2b4a8",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "7887afeeaaa72ad48443b4803c6959fe1079164812adeeb6c247782d8007ef3f"
+    }
+  }
+}

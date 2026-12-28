@@ -1,0 +1,57 @@
+{
+  "asset": "minecraft:item/diamond_pickaxe",
+  "name": "Diamond Pickaxe",
+  "family": "items.tools",
+  "materials": [
+    "andesite_alloy",
+    "brass",
+    "leather"
+  ],
+  "identity": "A diamond pickaxe, a compact diagonal tool with a brown handle and a teal faceted head made of a short top bar and a hooked, descending pick. The sprite is isolated on transparency and the silhouette must read instantly as a pickaxe.",
+  "art_direction": {
+    "composition": "Keep the tool angled from lower left to upper right, with a long handle leading into a small blocky head. Let the head feel heavier than the shaft, with crisp joints and a clear one-piece tool silhouette.",
+    "palette": "Use deep brown handle tones, cool teal-green mineral metal for the head, and darker shaded accents at the overlaps. Small highlights can read as polished edges, with the body staying mostly matte and compact.",
+    "details": "Shape the head with a short horizontal bar, a central neck, and a single curved pick arm dropping on the right, all in chunky angular facets. Keep the handle slim and straight, slightly darker where it meets the head, with simple worn shading rather than ornament.",
+    "character": "Practical, sturdy, and slightly mechanical, like a well-made frontier tool rather than a gem trophy. The overall feel should be crisp, readable, and lightly worn.",
+    "readability": "Preserve the exact diagonal balance and the clear separation between wooden haft and mineral head.",
+    "surface": "Paint the teal head with faceted planes and small edge highlights so it still feels mineral but not glossy."
+  },
+  "preserve": [
+    "Single pickaxe silhouette with the head at the upper right and the handle extending to the lower left.",
+    "The head’s blocky top bar, short neck, and descending right-side pick shape.",
+    "No added parts, sockets, straps, or extra hardware."
+  ],
+  "avoid": [
+    "Turning the head into a broad axe or hammer.",
+    "Adding extra gems, runes, or decorative bands."
+  ],
+  "faces": {
+    "minecraft:item/diamond_pickaxe": {
+      "part": "entire icon",
+      "direction": "A diagonal pickaxe rendered as one clear object: a brown handle running up from the lower left into a teal, faceted head at the upper right, with the head’s horizontal top bar and downward right pick kept distinct and readable."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "2be5ff1a6e891bced562e738a8243e618fcf9460cfafe5850ba9b2f151cc17ba",
+    "suggested_materials": [
+      "diamond"
+    ],
+    "generated": {
+      "family": "1dc3bb4c3611f87f2cc2b447a9844fdf7dea7005da1d7eb0a3de11d7afb17c55",
+      "materials": "a08bc5eaf9a39a3b5188126b9d0bd832c98bffe0871aacae7b8483ca242a0d65",
+      "identity": "48f6394148adf557826078297a9b013ee3e9b7c110d47c1f555e0cbb52360f9e",
+      "art_direction": "c9d494b31442f9a96838731edf0aa6da1243602914c2e5f55576cdee0508cea9",
+      "preserve": "274385def41da65c0815c1f6aeb10820c4bb6bfa5420db4392c53098c856c604",
+      "avoid": "ce2bb002eb76bc50c2e5c11d8864ff7fdf30ab66d4e3b7f511bb572d9e0c6a74",
+      "faces": "b5455507a6330783a2cd90335c36db88207e615a0a1ac77e20e61f622017d323",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

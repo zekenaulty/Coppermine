@@ -1,0 +1,57 @@
+{
+  "asset": "minecraft:entity/decorated_pot/blade_pottery_pattern",
+  "name": "Blade Pottery Pattern",
+  "family": "architecture.models",
+  "materials": [
+    "fired_clay"
+  ],
+  "identity": "The blade pattern of a decorated pot: one whole terracotta side panel with the blade motif pressed into the clay. The panel is solid clay edge to edge, never a motif on its own.",
+  "art_direction": {
+    "composition": "Warm terracotta clay fills the whole face edge to edge, with the lighter clay bands along its top and bottom edges as on the plain pot side, and the blade motif sits in the middle, pressed into the clay in darker maroon-brown.",
+    "palette": "Muted terracotta and umber with a deeper wine-brown blade mark, plus a few warmer clay notes at the edges.",
+    "details": "The design should feel like a hand-painted pottery stencil: crisp, simple, and slightly weathered, with chunky voxel edges and no extra symbols. Keep the motif isolated and readable, leaving the transparent areas untouched.",
+    "character": "A sturdy, old-world craft mark with a forged, weapon-like silhouette, more emblematic than literal.",
+    "surface_treatment": "Use flat painted clay with subtle pigment variation and a softly brushed, fired finish.",
+    "clarity": "Keep the blade shape bold and centered so it reads immediately on the decorated pot side."
+  },
+  "preserve": [
+    "Single decorated-pot overlay layer only; transparent pixels must remain empty.",
+    "One centered blade-like emblem with its vertical, slightly angled core shape and lower spur.",
+    "Top and bottom framing bands as part of the pattern layout.",
+    "No added openings, hardware, text, or extra symbols."
+  ],
+  "avoid": [
+    "Turning the motif into a full pot body illustration.",
+    "Adding metallic shine, perspective, or unrelated weapon details.",
+    "Filling the transparent background or changing the motif's placement."
+  ],
+  "faces": {
+    "minecraft:entity/decorated_pot/blade_pottery_pattern": {
+      "part": "pot side pattern",
+      "direction": "The whole pot side panel, painted edge to edge in fired terracotta: lighter clay bands along the top and bottom, the blade motif pressed into the clay in the middle in darker maroon-brown. No part of the panel is empty, black, dark or glowing."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "108d01187c39869f43b99d4831408444417cb9fe570e69a92caad2b1bd3dc5c9",
+    "suggested_materials": [
+      "terracotta"
+    ],
+    "generated": {
+      "family": "ce3c7fe53f8ce5a9de11a0c8a7cecc39a27d88fd447c072d6413db182e3b8857",
+      "materials": "f3f163973ee992972bdcbaca26f3e2b9fc2176e66498d13dbaba595bee65016b",
+      "identity": "402dd7c163e4af071174b3744baea63bbbdf720df1d5c7b1acd43dd0a429c3af",
+      "art_direction": "e36c06307a2a187afa49a7122625823dc49a4aeb1f1068c2ecc1545b48e78a2a",
+      "preserve": "bfb16d4d7c579572dfc739cfbdf63f8e3c78245864dab9ae80eaafd1841658d6",
+      "avoid": "7d0a68bca9168d95a5983a3cc60a2985135e65ec4901b813c7bf8836ea84d16a",
+      "faces": "4b32912c285de006d3320cfc4408e23002288b12670911d8bef7bfd81edb1d95",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

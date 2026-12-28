@@ -1,0 +1,60 @@
+{
+  "asset": "create:block/pipes",
+  "name": "Pipes",
+  "family": "machinery.create",
+  "materials": [
+    "copper",
+    "forged_iron"
+  ],
+  "identity": "A Create-style pipe block with a central hollow tube, four small side connectors, and separate end-cap pieces laid out as a modular plumbing assembly. The main body is a straight cylindrical run with rimmed openings on its ends and short branch sockets positioned around it.",
+  "art_direction": {
+    "composition": "Paint the pipe as a compact clockwork plumbing unit: warm copper tubing for the body, with darker forged-iron collars, rims, and connector housings. Keep the silhouette blocky and readable, with the separate atlas pieces clearly differentiated by their openings, caps, and branch segments.",
+    "palette": "Salmon copper, oxidised brown shadows, and cool iron accents, with a few darker recessed areas to separate the tube from the fittings. Use bright edge catches on the metal and deep maroon-brown in the hollow openings.",
+    "details": "The main tube should read as a hollow metal conduit with circular rims at each end and a slightly faceted midsection. The smaller connector pieces should feel like stubby branch sockets and junction caps, each with crisp bevels and a darker interior where the pipe opens.",
+    "character": "Practical and engineered, with a sturdy frontier-machinery feel rather than ornate decoration. The surfaces should feel handled and assembled, slightly worn at contact points but still clean and precise.",
+    "surface_treatment": "Use chunky angular facets and strong local shading, with the tube’s curves suggested by flat planes and narrow highlight bands.",
+    "readability": "Make each atlas region distinct at a glance: the end pieces should look like open pipe mouths or capped fittings, while the small squares and strips read as branch attachments, not random panels."
+  },
+  "preserve": [
+    "Central pipe body with a clear hollow opening at the end faces.",
+    "Separate connector parts around the pipe, including the small top, side, and corner attachments.",
+    "The modular atlas layout with distinct regions for the main tube, end pieces, and branch connectors.",
+    "A compact, mechanical silhouette that still reads unmistakably as Create pipes."
+  ],
+  "avoid": [
+    "Adding valves, gauges, seams, or extra ports not present in the original layout.",
+    "Turning any connector region into a full standalone machine part or decorative grille.",
+    "Making the pipe look wooden, stone, or glass instead of metal."
+  ],
+  "faces": {
+    "create:block/pipes": {
+      "part": "main tube and rimmed mouth",
+      "direction": "A hollow copper conduit with a darker interior opening and a brighter rim around the end, painted as a straight metal cylinder with subtle faceting and a forged-iron collar feel at the edge."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "Whether the small connector regions are meant to read as open branch mouths or capped joiners in all states."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "5daefba8a32867d444c79c00fa3d83155e923955f1598229f8ee8c3cf71e423f",
+    "suggested_materials": [
+      "copper_alloy"
+    ],
+    "generated": {
+      "family": "61fc734af76956d332587ffa16d1e4a9541cfec0fa2f5eff9505e5b03370f584",
+      "materials": "2c4deea166cdcf623e3ebe526b373844e3a6571918ef4aa2fbc923c02b0eb6cd",
+      "identity": "bec222acae647d84f630e5eb49015a1f63783ce83f1de97488b5a6ece73cae9f",
+      "art_direction": "57209ad0e82e6c6422b9262bc8d05eaa64ff389487890d8608653529cfcf6b8d",
+      "preserve": "c4aacfd83c81dc20fc74cdd4a5aa3c3e1441e27e3290dc90bb33e0c1c87747bc",
+      "avoid": "ce226a947c61117ba70d23b0e4f0068bea3b9be5009f2feebc29a12a62228ee0",
+      "faces": "7cac6c413b25d0c0d80abda9a542dd07d8a79b4f0d0bf592a5579c5c172b8b2a",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "418e34f9c9706ecd8ba0125f3605a6d921a268c674b93efe94e614b404ec7054"
+    }
+  }
+}

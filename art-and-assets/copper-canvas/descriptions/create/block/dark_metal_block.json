@@ -1,0 +1,54 @@
+{
+  "asset": "create:block/dark_metal_block",
+  "name": "Dark Metal Block",
+  "family": "architecture.metal",
+  "materials": [
+    "iron"
+  ],
+  "identity": "A solid dark metal block with a square, inset spiral-like paneling pattern on its visible face, reading as a heavy mechanical block rather than a container or machine with openings.",
+  "art_direction": {
+    "composition": "Paint it as a flat square slab with a slightly recessed central field and a stepped border, using broad angular planes and a subtle diagonal turn in the inner pattern to echo cast-metal tooling.",
+    "palette": "Deep charcoal grey with cooler mid-grey highlights, softer graphite shadows, and only a faint silvery wear on the raised edges.",
+    "details": "The single shown face should keep the outer square frame, the darker inset field, and the blocky zigzag/spiral arrangement of panels exactly in place. Make the surface feel forged and machined, with crisp seams and a few broken specular edges, but no extra vents, bolts, or openings.",
+    "character": "Sturdy, utilitarian, and industrial, like a dense machine housing or cast iron plate worked into a decorative technical motif.",
+    "surface_treatment": "Use chunky faceted shading and restrained worn highlights so the pattern remains legible at a glance.",
+    "tone": "Keep it cold and weighty rather than glossy, with the geometry doing most of the visual work."
+  },
+  "preserve": [
+    "Single 16x16 square block texture.",
+    "One visible face with a square border and nested angular inset pattern.",
+    "No openings, ports, seams that imply function, or added hardware."
+  ],
+  "avoid": [
+    "Glossy chrome shine.",
+    "Rivets, handles, grates, or vents.",
+    "Organic wear, rust, or decorative embossing outside the shown geometry."
+  ],
+  "faces": {
+    "create:block/dark_metal_block": {
+      "part": "south",
+      "direction": "The entire south face, including the outer frame and the recessed inner spiral-like panel."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "04a1b44d9c5725761a2b99387eea1a0d0e5cd3ff8b6ddd3cb014b6d941702236",
+    "suggested_materials": [],
+    "generated": {
+      "family": "23e1e3d8a77796d09f8c1cee376379cdc5aad19d13283131117c67701db738ed",
+      "materials": "856432cc663923a7e5e5abc4d782bd6060925d6329e1c77787faa31ba9388e6d",
+      "identity": "4f1cc8b4f98e1c4548e328bd75bd734b57733d05dccf378628c1d0196effd727",
+      "art_direction": "2ea8538614d79ffa018b2c6a8bd98ecb415a8e5249dfc44f39dad9cae0da9380",
+      "preserve": "db76a35afe8a66e426a565af708a293d846732f1b2f40bff221a8dc9e3a8991d",
+      "avoid": "f1841be887c92a8b4a0ef6e50ae39e0acc5f0a1bc0b00adffd72247f2d1648b5",
+      "faces": "a1e33c84b94b43498e400a629d1d537d793c870c995ce25dfc835279fad21e37",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

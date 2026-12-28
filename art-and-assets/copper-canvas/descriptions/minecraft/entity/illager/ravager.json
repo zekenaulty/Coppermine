@@ -1,0 +1,62 @@
+{
+  "asset": "minecraft:entity/illager/ravager",
+  "name": "Ravager",
+  "family": "creatures.monsters",
+  "materials": [
+    "iron",
+    "stone",
+    "skin",
+    "organic",
+    "chitin"
+  ],
+  "identity": "A Ravager, the hulking illager beast with a blocky head, short neck, heavy body, four thick legs and two forward-curving horns. Keep the split head structure, the muzzle strip, the small glowing eyes, the squat torso, and the exact creature-skin layout that maps each body part to its unfolded rectangles.",
+  "art_direction": {
+    "composition": "Paint it as a brutal clockwork war-beast with dark iron-grey hide panels, soot-black recesses and a few colder steel-green notes in worn plates and straps. Keep the silhouette broad and heavy, with chunky angular forms and compact horn curves rather than a sleek or shaggy profile.",
+    "palette": "Mostly deep charcoal, warm grey-brown and dim green-grey, with small pale metal glints and a restrained orange-brown warmth in the muzzle and inner joints. Shadows should gather in two or three bold shapes, leaving broad calm planes on the body and legs.",
+    "details": "Give the head a mask-like front with a thick brow, a squared snout and tiny bright eyes set low and close together. The horns read as short horn-plates or reinforced tusks, the neck as a thick collar, and the legs as sturdy pillar-like supports with slightly lighter worn edges.",
+    "character": "Massive, armored and intimidating, but still readable as a beast rather than a machine. The finish should feel like a weathered illager war mount: disciplined, heavy and dangerous, with a blunt mechanical ferocity.",
+    "surface_treatment": "Use matte hide-like planes broken by hard, plate-like facets and subtle metal wear, as if the creature’s skin has been reinforced with forged sections.",
+    "expression": "Keep the face stern and aggressive, with the eye slits small and focused and the muzzle projecting a blunt, stubborn menace."
+  },
+  "preserve": [
+    "Keep the ravager’s overall proportions: huge head, narrow neck, barrel body, four sturdy legs and two horns.",
+    "Preserve the split-head arrangement, the mouth strip, the horn positions, and the placement of the eyes and facial features as the game expects.",
+    "Keep each texture region aligned to its original body part; do not add extra openings, markings or attachments."
+  ],
+  "avoid": [
+    "No extra saddles, harnesses, spikes, glowing runes or mechanical vents.",
+    "No furry mane, hooves changed into paws, or a leaner deer-like silhouette.",
+    "Do not turn the horns into antlers or make the face smoother than the original layout implies."
+  ],
+  "faces": {
+    "minecraft:entity/illager/ravager": {
+      "part": "head",
+      "direction": "The main head mass with a broad dark forehead, mottled grey-brown facial planes, a squared muzzle front and the small eye area tucked low beneath the brow, with the face shape dominating most of the rectangle. By part: head: The main head is a broad, heavy beast head with a low brow, squared snout, tiny bright eyes and dark mottled hide broken by hard shadow shapes; head 2: The secondary head section is a darker skull-cap panel, nearly black with simple contrast bands and no facial features, keeping the split-head layout intact; left front leg + right front leg: The front legs are two stout support columns, painted as dark hide with pale worn scuffs and muted steel-green accents along the lower forms; left hind leg + right hind leg: The hind legs are two matching sturdy rear columns, slightly darker and more muted, with blocky shading and worn pale edges; mouth: The mouth is a long narrow snout-and-jaw strip, dark and compressed, with the mouth line implied by a strong central shadow; body: The body is the main barrel torso, broad and heavy with charcoal hide planes and restrained green-grey wear in the recesses; left horn + right horn: The horns are a paired set of short curved horn-plates, dark at the roots and pale along the worn bends, like reinforced tusks; neck: The neck is a thick collar between head and torso, almost solid dark iron-hide with tight form shading; body 2: The secondary body section is the rear torso and underside, darker and more compressed, finishing the bulk of the beast without adding new anatomy."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The sprite suggests a few small pale highlights on the leg and body wraps; their exact material read is ambiguous, so treat them as worn metal or pale hide accents rather than distinct hardware."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "31bdff4e013a615e073b485ee254a9a2780f1087880ad09194d9ab5dbc749b22",
+    "suggested_materials": [
+      "charcoal_hide"
+    ],
+    "generated": {
+      "family": "e5f8ce66c0d19993ab67e25ae679d3c9b92c2316490b7370b577fd016e8489f1",
+      "materials": "aaf01499420b95945a8541a48c05cd9d4ef74e3b48de1981725c36e920f2c267",
+      "identity": "dfc574cf605f5eb3e5c7e81c8d44388b8019d230789599c0e34b3795d06dbc6a",
+      "art_direction": "f4565a57f3b4805897111bcc0859da3a134724b925b38e9339cc3cc3956c94ef",
+      "preserve": "9370ba9558dfd3a4b1c2ae389de8c04c0376ac1cf689a08e2271ee9bc75120b1",
+      "avoid": "279124d44503d71c637cdcf1730a1c6c593b5b231e151cc2a739d430d769c2e9",
+      "faces": "bdfc2431e7f4700cabc30c36be39d9fd9ed06448ecfa229b725557e97f79916f",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "c55bd51730df3943ab4e94220c63e8e31eb6e3b200273ef1d8641bf9046ee4d6"
+    }
+  }
+}

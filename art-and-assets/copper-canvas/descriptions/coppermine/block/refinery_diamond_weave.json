@@ -1,0 +1,57 @@
+{
+  "asset": "coppermine:block/refinery_diamond_weave",
+  "name": "Refinery Diamond Weave",
+  "family": "machinery.coppermine",
+  "materials": [
+    "copper",
+    "andesite_alloy"
+  ],
+  "identity": "A removable refinery sorting tray seen from above, with a fitted diamond-weave grid filling the square and a solid frame around it.",
+  "art_direction": {
+    "composition": "Keep the tray strictly flat and square, with the weave centered and the border enclosing it on all sides. Let the fitted lattice read as a sturdy industrial insert rather than a decorative pattern.",
+    "palette": "Weathered salmon copper, pale grey-green alloy, muted teal oxidation, and dark charcoal recesses.",
+    "details": "Paint the lattice as interlocking diagonal bands forming diamond cells, with darker gaps at the crossings and small worn highlights on the raised edges. The outer rim should stay heavier and darker than the weave, with slight corner wear and a few cold alloy accents.",
+    "character": "Practical, refined refinery hardware with a clockwork-industrial feel, crisp and utilitarian but carefully finished.",
+    "surface_finish": "Use bright wear only on the most touched ridges and keep the recesses oily and dark.",
+    "readability": "Make the diamond structure immediately legible at a glance, with clear repeating geometry and no extra ornament."
+  },
+  "preserve": [
+    "Square tray silhouette.",
+    "Central diamond-weave lattice.",
+    "Solid surrounding border/frame.",
+    "Top-down orthographic layout.",
+    "No openings, ports, or added fittings."
+  ],
+  "avoid": [
+    "Loose organic patterning.",
+    "Raised knobs, handles, or fasteners not present in the sprite.",
+    "Perspective, bevel exaggeration, or background elements."
+  ],
+  "faces": {
+    "coppermine:block/refinery_diamond_weave": {
+      "part": "The whole tray surface, including the fitted weave and the enclosing rim.",
+      "direction": "Draw the removable tray top as a diamond mesh of copper and alloy bands, with dark square recesses between the crossed strips and a heavier frame around the edge. Keep the corners slightly brighter and worn, as if the insert is regularly handled and slid in and out."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "06d13fda95479b131acb7756dc00396f5864a48f63ec9acba697117b51a2468f",
+    "suggested_materials": [],
+    "generated": {
+      "family": "da35141abd735555f698d6fca75fff7fe2615fcd730cae3d5114a3c84e6b8473",
+      "materials": "08666c782f01409405e954cd8e4259593fa5ffce83f1e63f6c4fdcd4e517f04e",
+      "identity": "d970199880e021e9606fb6667f1b95b8f4377a0ed7017bb9f02165ce204d2386",
+      "art_direction": "91e4de725abf04f9250eeebf1beef3e1eee8a73ab99b345d04acfcb1e3f9fbaa",
+      "preserve": "a12ca18c2dfe6d26e9e952ba7baa95ee8654880e2ec981806cedf377519f5baf",
+      "avoid": "4378096f9148221d899fa13b82891dcbdb250024db0d9c4ca775786ebc59b28c",
+      "faces": "4c8091b5617a3230ce94058b73d70d0dc9afe2c0219f2cd800e6d549eeb3f723",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

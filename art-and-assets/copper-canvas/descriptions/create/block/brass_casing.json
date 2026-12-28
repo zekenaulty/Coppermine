@@ -1,0 +1,56 @@
+{
+  "asset": "create:block/brass_casing",
+  "name": "Brass Casing",
+  "family": "machinery.create",
+  "materials": [
+    "brass",
+    "stained_timber"
+  ],
+  "identity": "A square brass machine casing with a bright border frame around a dark inset center, read as a compact block face rather than a door or panel. The sprite is one flat atlas texture for the casing and keeps the same outer square silhouette and inner recessed field.",
+  "art_direction": {
+    "composition": "Paint the casing as a rigid golden frame enclosing a darker central recess, with the border, corner turns, and inner edge all staying crisp and mechanical. Keep the center subdivided by the modeled regions into broad vertical wood-like planes and narrow structural strips, with no extra openings or hardware added.",
+    "palette": "Warm brass gold against deep brown timber tones, with brighter highlights on exposed edges and muted amber shadows tucked into seams. The overall read should feel polished but workworn, with a restrained contrast and a little sunlit warmth.",
+    "details": "Use bold chamfered brass edges, small rivet heads, and slight wear on corners and contact lines. The inset field should show straight and slightly wavy wood grain with darker joint lines and subtle panel separation, all kept flat and evenly lit.",
+    "character": "It should feel like a sturdy clockwork casing from a refined workshop, more elegant than industrial and less ornate than decorative furniture. Give it a precise, engineered dignity with hand-finished warmth.",
+    "edge_treatment": "Let the brass frame read as a continuous band with crisp inner and outer borders, slightly brighter on exposed rims and darker where it turns into corners.",
+    "surface_finish": "Keep the inner brown surfaces subdued and planar, with grain variation and soft tonal shifts rather than deep carving or dramatic gloss."
+  },
+  "preserve": [
+    "Square casing silhouette with a brass outer frame and darker inset center.",
+    "No openings, ports, handles, or moving parts beyond the visible frame and rivet-like fittings.",
+    "The texture must remain a single flat atlas with all regions painted in place for the model faces."
+  ],
+  "avoid": [
+    "Do not turn the center into a window, grate, or hollow cavity.",
+    "Do not add extra ornament, labels, glyphs, or complex mechanisms not present in the sprite."
+  ],
+  "faces": {
+    "create:block/brass_casing": {
+      "part": "Base down and the broad casing surfaces mapped to it",
+      "direction": "Straight-on block face: a bright chamfered brass frame on all four sides around a recessed field of dark stained timber boards running horizontally, with darker seams between the boards."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 2,
+    "inputs_sha256": "b4ef35513196edd9617122ad3b29171511a4adf563b306464c4d0aa9e4d3c3fe",
+    "suggested_materials": [
+      "dark_oak"
+    ],
+    "generated": {
+      "family": "61fc734af76956d332587ffa16d1e4a9541cfec0fa2f5eff9505e5b03370f584",
+      "materials": "fc6758775a9cc7df30622b3927d93a414ee2443142bcb98d6607189c77d8a799",
+      "identity": "be4cdde70b8a7269f7e4f7f2862a58304e23e7c16fa35797afe70b9c0f83018f",
+      "art_direction": "8de246c49b8d6b76f754a80c0ab8b46aac88847684ae269c44055b131c9ac7e8",
+      "preserve": "45a30fc5f286e74777cf9b6c01f4b3eab091907a850611ae46684911dd91d611",
+      "avoid": "2c6335b188daf4c9fee05e2c84d3f49b07b15bf6bbd800f31421a7b308d1a1a1",
+      "faces": "fb8738072dcaddda77e771aaeb2d75d2139018b2459bb6d2a5dce7422ae26456",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

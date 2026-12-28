@@ -1,0 +1,57 @@
+{
+  "asset": "minecraft:entity/phantom_eyes",
+  "name": "Phantom Eyes",
+  "family": "creatures.monsters",
+  "materials": [
+    "organic"
+  ],
+  "identity": "Glowing phantom eye layer for the phantom’s head, reduced to two tiny paired eye marks placed high and slightly apart on the face. It is an overlay only, with the rest of the layer empty.",
+  "art_direction": {
+    "composition": "Two minute eye glints, each a compact bright block with a neon green body and a slightly darker green companion tone. They sit as a left-right pair with vast empty space around them, so the model reads as a sparse eye overlay rather than a full head texture.",
+    "palette": "Electric lime and vivid spring green, with a crisp high-contrast glow against empty transparency.",
+    "details": "Keep the eyes very small, sharply separated, and placed exactly where the phantom’s eye sockets read on the head. Their shape should feel like clean luminous pixels, with no extra facial features, borders, or fill beyond the two eye marks.",
+    "character": "A cold, uncanny bioluminescent stare: minimal, floating, and predatory without adding any mouth or head detail.",
+    "glow": "Make the green feel self-lit and piercing, but keep the glow contained within the eye marks themselves.",
+    "simplicity": "Leave all other pixels empty; the texture should read at a glance as only the phantom’s eyes."
+  },
+  "preserve": [
+    "Two separate eye marks only.",
+    "Eye marks positioned high on the head area and spaced apart.",
+    "Transparent empty rest of the texture.",
+    "Overlay behaviour on the phantom layer, not a full body texture."
+  ],
+  "avoid": [
+    "Any mouth, nose, horn, feather, or head-shape detail.",
+    "Any halo or spill outside the eye marks.",
+    "Any additional markings, pupils, or facial features."
+  ],
+  "faces": {
+    "minecraft:entity/phantom_eyes": {
+      "part": "head eye overlay",
+      "direction": "A sparse translucent head overlay showing only two tiny bright eye marks, each a compact neon green pixel cluster with a slightly darker green companion tone; everything else in the square remains empty. By part: head: Only the eyes are painted on the phantom head overlay: two small luminous green eye marks, left and right, with no other head features visible."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "8939b80f629ca54957b87b215590ad0a95ddb680e4e7152192d6aa07632c6f6e",
+    "suggested_materials": [
+      "glow"
+    ],
+    "generated": {
+      "family": "e5f8ce66c0d19993ab67e25ae679d3c9b92c2316490b7370b577fd016e8489f1",
+      "materials": "2ad15e2361d7e15e21eea0c46223c7ed112e77afa6196affed26e0d8bd363dc7",
+      "identity": "9e319543eb5295e51fac1c47fb1e8aa8bcc8291799aca635080254857dc68e66",
+      "art_direction": "1dc976ad84bed37a7a92bfeccc356c7a27110a17b5852ce9a79e08fba2eda92c",
+      "preserve": "7b4f05156e0ea6d9995ddfe2650edab7753130b25711c9c48a0574a9f7a68d5e",
+      "avoid": "04eb4621a7a65fc6d4792a0f9b88a8272c950150759358206eb309439af95978",
+      "faces": "5f9676ea2ce6ec84d021c87c2f3c29490a647829e194956daef254d42b0c82de",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

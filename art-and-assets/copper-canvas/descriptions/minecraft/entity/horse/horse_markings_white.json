@@ -1,0 +1,56 @@
+{
+  "asset": "minecraft:entity/horse/horse_markings_white",
+  "name": "Horse Markings White",
+  "family": "creatures.beasts",
+  "materials": [
+    "wool"
+  ],
+  "identity": "White horse marking layer for the horse skin, a sparse set of pale markings placed on the head, upper mouth and all four legs, with the rest of the overlay left empty.",
+  "art_direction": {
+    "composition": "A minimal overlay of white markings broken into small patches and short bars, with one larger streak for the legs and tiny accents on the head and muzzle. The shapes are simple and flat, meant to sit over the base horse coat without changing the body silhouette.",
+    "palette": "Near-white markings with a faint cool softness, clean against empty transparent space.",
+    "details": "The sprite is mostly empty, with three separate marking clusters: a small head patch, a tiny muzzle mark, and a longer pale band for the legs. Keep the edges crisp and compact so the markings read clearly without turning into a full-face mask or wrapping band.",
+    "character": "Quiet, clean, and understated, like natural white dapples catching light on a calm horse.",
+    "layer_behavior": "Paint only the marking shapes; everything else stays transparent so the brown horse base shows through.",
+    "readability": "Preserve the scattered placement and small scale of the markings so the layer still feels like a light coat pattern, not a solid blanket."
+  },
+  "preserve": [
+    "Separate markings on the head, upper mouth, and legs",
+    "Large transparent empty areas",
+    "The overlay nature of the texture"
+  ],
+  "avoid": [
+    "Any added markings outside the observed clusters",
+    "Full-face coverage or a continuous body stripe",
+    "Opaque filling beyond the marking shapes"
+  ],
+  "faces": {
+    "minecraft:entity/horse/horse_markings_white": {
+      "part": "head marking",
+      "direction": "A small, isolated white patch for the top/front of the head, with soft rectangular edges and lots of transparent space around it. By part: head: A small white facial marking on the horse head, kept compact and isolated so the base coat remains visible; left front baby leg + left front leg + left hind baby leg + left hind leg + right front baby leg + right front leg + right hind baby leg + right hind leg: A pale marking band on the legs, drawn as a simple horizontal streak that wraps the limb areas without filling them completely; upper mouth: A tiny white muzzle accent, a short bright mark placed only on the upper mouth area."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "91d581db0a39b7414b1b28d8fdbdd28a3887b1c36ec9d7dec0d89739d2504e92",
+    "suggested_materials": [
+      "white wool"
+    ],
+    "generated": {
+      "family": "a4d1af5678d290dd9740c18ac9340239288fc545c1303b06f291c5569d5febd5",
+      "materials": "3d3222707171738e85aacb6e316b1f413169d8937bf7e40250fd7884e9814d8e",
+      "identity": "22ff5b72353797acca2416b86719b20e6e284da9adba253c0c336c014730792c",
+      "art_direction": "b599d1acdbcf936dca1829f84cbfa194fe1dfb41867dd18d73735001aa46a72b",
+      "preserve": "bdcbfe0f0750af42fdf33cc45700aaf4ca297aca5d0820edfd463d5b2d349d54",
+      "avoid": "9d236c5ba73a74b05e69a76f3421b818a44b1e6c5729efdfaa32cb21c3852a36",
+      "faces": "d61a8a96d2f69487df78472c651f8f941d2d3650266540f09cd0aaebc82973cd",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

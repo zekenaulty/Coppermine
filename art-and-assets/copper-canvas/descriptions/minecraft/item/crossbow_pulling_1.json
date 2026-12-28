@@ -1,0 +1,60 @@
+{
+  "asset": "minecraft:item/crossbow_pulling_1",
+  "name": "Crossbow Pulling 1",
+  "family": "items.tools",
+  "materials": [
+    "honey_oak",
+    "forged_iron"
+  ],
+  "identity": "A crossbow in its first pulling state, shown diagonally with the stock to the lower left, the limbs arcing up and right, and the string drawn back into a central notch. The silhouette must stay slim and mechanical, with the central body, front limb ends, rear grip, and pulled string all clearly readable.",
+  "art_direction": {
+    "composition": "Keep the weapon compact and diagonally angled, with a warm wooden body carrying the main mass and dark iron parts defining the limbs, fittings, and pulled mechanism. Use strong overlap shadows where the stock, limb, and string cross, but leave broad flat planes on the wood so the shape stays crisp at inventory size.",
+    "palette": "Honey oak browns and amber wood tones against deep graphite iron, with a few muted grey highlights on metal edges. Overall it should feel sturdy and workshop-made, with darker accents at joints and under overlaps.",
+    "details": "Show the pulled-string state with the string visibly taut and displaced back toward the center, and keep the front arm/limb shape bent forward from the body. The metal can be slightly worn and angular, while the wood should carry subtle grain and a few blocky facets without extra ornament.",
+    "character": "A practical clockwork crossbow: sturdy, compact, and utilitarian, with a hand-made feel rather than decoration. It should read as a ready-to-fire mechanism under tension.",
+    "shape_language": "Use chunky, angular facets and a neat Victorian engineering feel, with crisp edges where the iron meets the wood.",
+    "lighting": "Keep the shading minimal and graphic, with small contact shadows only; the pulled string and limb overlaps should be the darkest accents."
+  },
+  "preserve": [
+    "Diagonal crossbow silhouette and overall compact inventory shape.",
+    "Pulled-back string state, visibly under tension.",
+    "Wooden stock/body, forward limbs, and metal fittings in their original relative positions.",
+    "Clear separation between the central body, front bow arms, and rear grip/handle area.",
+    "Transparent background with the object isolated to its own sprite bounds."
+  ],
+  "avoid": [
+    "Adding bolts, arrows, scopes, sights, extra straps, or decorative engravings.",
+    "Turning the weapon into a fully different firearm-like shape or a front-on icon.",
+    "Making the string disappear or connect to the wrong anchor points.",
+    "Inventing openings, ports, or moving parts not present in the original sprite."
+  ],
+  "faces": {
+    "minecraft:item/crossbow_pulling_1": {
+      "part": "entire inventory sprite",
+      "direction": "A diagonally oriented crossbow with a brown wooden body and dark iron limbs and fittings, the string pulled back and visible as a taut line across the center. The sprite has no background and no extra elements, only the isolated weapon silhouette with a few tiny highlight pixels on worn edges."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The exact metal alloy is ambiguous at sprite scale; treat the dark components as forged iron unless the broader pack wants a slightly lighter alloy reading."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "6771cd34a60d2352a4c4aeffa0784343940e6ac157b0802a2013fc064d8c18d1",
+    "suggested_materials": [],
+    "generated": {
+      "family": "1dc3bb4c3611f87f2cc2b447a9844fdf7dea7005da1d7eb0a3de11d7afb17c55",
+      "materials": "367af44cb9404f41c0a1940bc98372f3b5b7425f1174b9fa03313553f4ffc07b",
+      "identity": "6b8a20403233b420da5b2eebf104c8827d26ab9956898387e653b5221ec06cb5",
+      "art_direction": "f6f43c25d547b59c5c76fac7b265271704476144aafda19bc066b8c9475b0e6b",
+      "preserve": "8f46e20ffb479b3b27dc3173619dd234cd9aaebaff8da6a998e160e6bc257c07",
+      "avoid": "0113b7f2839a955b900f9a9a0399f5005786b67f84954f3215141f3e83981a49",
+      "faces": "43dbaf966b0818acfe7c9ec34acfd88aa131cfed4dd85fdb2cb80ba8366fd570",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "e3fb832adff9d47900548b2e877c80bb457579461a9873bbfe911a60ed3d8b3b"
+    }
+  }
+}

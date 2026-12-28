@@ -1,0 +1,54 @@
+{
+  "asset": "minecraft:item/glistering_melon_slice",
+  "name": "Glistering Melon Slice",
+  "family": "items.food",
+  "materials": [
+    "organic",
+    "gold"
+  ],
+  "identity": "A single glistering melon slice, shown as a curved triangular wedge with a rind along the outer arc and a pale cut edge on the inner side. It reads as an inventory food icon with no extra parts beyond the fruit flesh, rind and embedded shimmering bits.",
+  "art_direction": {
+    "composition": "Paint it as a chunky voxel fruit wedge, angled diagonally with the rind forming the thicker outer contour and the cut face tapering to a pointed end. Keep the silhouette crisp and simple, with the glossy spark-like inclusions interrupting the flesh in a few bright spots.",
+    "palette": "Warm melon reds and oranges against a pale creamy interior and olive-gold rind, with small saturated gold glints for the enchanted bits. Use soft hand-painted shading and a few darker contact planes to keep the slice readable at icon size.",
+    "details": "The flesh should be glossy and juicy with blocky red-to-orange facets, while the rind stays thicker, yellow-green and slightly rougher at the edges. Scatter a few bright golden cubes or shards within the fruit to suggest the glistering effect, but keep them embedded rather than floating.",
+    "character": "Appetising and magical, like a fruit slice made precious by alchemy. It should feel fresh, sweet and slightly jewel-like rather than metallic.",
+    "lighting": "Use gentle even light with tiny bright highlights on the glossy flesh and gold inclusions, and only small local shadows where the rind overlaps the cut face."
+  },
+  "preserve": [
+    "Single melon slice silhouette with a curved outer rind and pointed wedge shape.",
+    "Pale inner cut edge and thicker green-gold rind around the outside.",
+    "Embedded glinting golden pieces within the flesh.",
+    "No stems, seeds, plate, hands or added garnish."
+  ],
+  "avoid": [
+    "Do not turn it into a whole melon, a block, or a plated serving.",
+    "Do not add extra leaves, visible seeds, or any functional hardware-like detail."
+  ],
+  "faces": {
+    "minecraft:item/glistering_melon_slice": {
+      "part": "whole slice icon",
+      "direction": "A diagonal wedge of melon with a pale creamy cut face, red-orange flesh, a thick yellow-green rind along the outer curve, and a few bright golden glints embedded in the fruit."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "9e0c1e1462d20847e4627e5f367568a6aab2afe90b8da572df24e4fbea5463e7",
+    "suggested_materials": [],
+    "generated": {
+      "family": "eb328c80b2b4dc64099bf4dd055eb8b728ef6b2b590117e117bea7673a0a96d1",
+      "materials": "331bc3319636d854ed97f76e9f6b39f588f3e11c6ee5905341ac2322339556c0",
+      "identity": "9403c57fe6d755ac18d1e34a13d74733e7703598aab1f6c5726cb45bc6798799",
+      "art_direction": "54fef2de8cc2081d24737fb53b3970149e27386857a12ce8b91c4f3d3504a06b",
+      "preserve": "7fa9f0bab499a79503d268ccec4a1c9d25e232d1e1b66317f4b1488b4bbd72bb",
+      "avoid": "8aec9f8907fa032dfdd57be59d5721d1c9de684dca2258ea27d21f017d35e65f",
+      "faces": "ae65dc7d37d22b1be6971fc40cabb5db933ec058941c2cea01af04e7833ba825",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

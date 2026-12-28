@@ -1,0 +1,61 @@
+{
+  "asset": "minecraft:item/clock_34",
+  "name": "Clock 34",
+  "family": "items.goods",
+  "materials": [
+    "gold",
+    "brass",
+    "iron"
+  ],
+  "identity": "A round pocket clock face with a golden rim and a dark dial, shown as a small inventory icon with a single centered hand/marker and a compact hanging loop at the top.",
+  "art_direction": {
+    "composition": "Keep the object as a nearly circular medallion: a thick warm-metal bezel, a dark inner face, and a narrow top fitting that reads as the clock's suspension point. The face should stay simple and readable at inventory scale, with the central indicator slightly offset by the minute hand layout.",
+    "palette": "Rich gold and amber for the rim, deep charcoal and midnight grey for the dial, with a small cool blue accent on the left side and a thin pale highlight on the upper fitting.",
+    "details": "Use chunky comic shadows to separate the rim from the dial, and keep the inner markings sparse so the time remains legible at a glance. Preserve the square sprite silhouette and the tiny top loop while making the metal feel hand-painted and slightly worn.",
+    "character": "A sturdy, old-world navigational clock with a polished yet practical brass-and-gold finish, faintly mechanical rather than jewel-like.",
+    "surface_treatment": "Give the rim a softly hammered metallic sheen with brighter wear on the upper edges and darker recesses under the lip.",
+    "dial": "Paint the inner circle as a smooth, almost ink-black instrument face with minimal detail and one clear hand cluster near the center."
+  },
+  "preserve": [
+    "Circular clock silhouette inside the square sprite",
+    "Golden outer bezel around the dial",
+    "Dark inner face with a single central time indicator",
+    "Small top loop/fitting attached to the bezel"
+  ],
+  "avoid": [
+    "Adding numbers, text, or ornate hour markers",
+    "Turning it into a wall clock or a flat disc with no bezel",
+    "Adding extra straps, hands, or openings not present in the original"
+  ],
+  "faces": {
+    "minecraft:item/clock_34": {
+      "part": "inventory icon body",
+      "direction": "A circular brass-and-gold bezel surrounds a dark clock face, with a small top fitting and a compact blue accent on the left side of the dial."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The exact meaning of the blue accent on the left side of the dial is unclear; treat it as a small reflected inset or decorative sector rather than a separate part."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "16e6ed18b6e2f2ee9641d5745d3e8efa6103e52d958bb40d26be00ccbc8fbf34",
+    "suggested_materials": [
+      "glowglass"
+    ],
+    "generated": {
+      "family": "8142ae713c28a08935652aaa62d5eb50946115cd67cc060f8a40bb7a3c0d728c",
+      "materials": "03d2e830871752aca5da90d80ae2320e49acb8c43e0c1a959bc8d356242a8941",
+      "identity": "6554065149b4a378a76da425cb18e424971d996dfe824ba14248ca7c16993e66",
+      "art_direction": "c5f8a18958c6cc22fd532a28a2d1c115f8e716ba3afe32e9dec116afad7635de",
+      "preserve": "f46fdb8e4f40608636c117b8a3aa1e79b7f8b6160b16fd64a49ca3df0462cb1d",
+      "avoid": "032a238ddbe02f265a50a2b23534bdb2e83603aa6d834da401718b88f1aafcf3",
+      "faces": "b57b553b57aa5a678d6a062cad26405ff4cda547a83fc2484f9d695e512a85db",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "9c2a72faedbfa95082510e4e7d9e54c3dec56d2ba701bc76e4b61ed8da32ea9b"
+    }
+  }
+}

@@ -1,0 +1,1315 @@
+{
+ "note": "The #504 layer graph: faces the game draws as another face (base) plus a layer. At pack time each face in 'layers' is its base's edition with only its own layer on top (canvas_guides.layer_over; method paint, region, shade, tint or same), so an ore's stone is our stone. Found from the game's own pixels (faces sharing at least 30% of their texels exactly, and losing that when shifted, so the share is by design), then curated: families ore, moss, crack, soil, stone and suspicious by hand; 'state' is one block's states the variant name rule missed (sharing at least 75%); 'same' is two faces the game draws alike. 'review' holds pairs left as painted until looked at (a machine's front on its casing). Rebuild the candidates with the notes/layers.md recipe; curate by hand.",
+ "layers": {
+  "minecraft:block/budding_amethyst": {
+   "base": "minecraft:block/amethyst_block",
+   "method": "region",
+   "family": "ore"
+  },
+  "minecraft:block/gilded_blackstone": {
+   "base": "minecraft:block/blackstone",
+   "method": "paint",
+   "family": "ore",
+   "key": [
+    230,
+    170,
+    40
+   ],
+   "follows": false
+  },
+  "create:block/deepslate_zinc_ore": {
+   "base": "minecraft:block/deepslate",
+   "method": "paint",
+   "family": "ore"
+  },
+  "minecraft:block/deepslate_coal_ore": {
+   "base": "minecraft:block/deepslate",
+   "method": "region",
+   "family": "ore"
+  },
+  "minecraft:block/deepslate_copper_ore": {
+   "base": "minecraft:block/deepslate",
+   "method": "paint",
+   "family": "ore"
+  },
+  "minecraft:block/deepslate_diamond_ore": {
+   "base": "minecraft:block/deepslate",
+   "method": "paint",
+   "family": "ore"
+  },
+  "minecraft:block/deepslate_emerald_ore": {
+   "base": "minecraft:block/deepslate",
+   "method": "paint",
+   "family": "ore"
+  },
+  "minecraft:block/deepslate_gold_ore": {
+   "base": "minecraft:block/deepslate",
+   "method": "paint",
+   "family": "ore"
+  },
+  "minecraft:block/deepslate_iron_ore": {
+   "base": "minecraft:block/deepslate",
+   "method": "paint",
+   "family": "ore"
+  },
+  "minecraft:block/deepslate_lapis_ore": {
+   "base": "minecraft:block/deepslate",
+   "method": "paint",
+   "family": "ore"
+  },
+  "minecraft:block/deepslate_redstone_ore": {
+   "base": "minecraft:block/deepslate",
+   "method": "paint",
+   "family": "ore"
+  },
+  "minecraft:block/nether_gold_ore": {
+   "base": "minecraft:block/netherrack",
+   "method": "paint",
+   "family": "ore"
+  },
+  "minecraft:block/nether_quartz_ore": {
+   "base": "minecraft:block/netherrack",
+   "method": "paint",
+   "family": "ore"
+  },
+  "minecraft:block/crying_obsidian": {
+   "base": "minecraft:block/obsidian",
+   "method": "paint",
+   "family": "ore",
+   "key": [
+    150,
+    40,
+    230
+   ],
+   "follows": false
+  },
+  "create:block/zinc_ore": {
+   "base": "minecraft:block/stone",
+   "method": "paint",
+   "family": "ore"
+  },
+  "minecraft:block/coal_ore": {
+   "base": "minecraft:block/stone",
+   "method": "paint",
+   "family": "ore"
+  },
+  "minecraft:block/copper_ore": {
+   "base": "minecraft:block/stone",
+   "method": "paint",
+   "family": "ore"
+  },
+  "minecraft:block/diamond_ore": {
+   "base": "minecraft:block/stone",
+   "method": "paint",
+   "family": "ore"
+  },
+  "minecraft:block/emerald_ore": {
+   "base": "minecraft:block/stone",
+   "method": "paint",
+   "family": "ore"
+  },
+  "minecraft:block/gold_ore": {
+   "base": "minecraft:block/stone",
+   "method": "paint",
+   "family": "ore"
+  },
+  "minecraft:block/iron_ore": {
+   "base": "minecraft:block/stone",
+   "method": "paint",
+   "family": "ore"
+  },
+  "minecraft:block/lapis_ore": {
+   "base": "minecraft:block/stone",
+   "method": "paint",
+   "family": "ore"
+  },
+  "minecraft:block/redstone_ore": {
+   "base": "minecraft:block/stone",
+   "method": "paint",
+   "family": "ore"
+  },
+  "minecraft:block/mossy_cobblestone": {
+   "base": "minecraft:block/cobblestone",
+   "method": "paint",
+   "family": "moss"
+  },
+  "minecraft:block/mossy_stone_bricks": {
+   "base": "minecraft:block/stone_bricks",
+   "method": "paint",
+   "family": "moss"
+  },
+  "minecraft:block/cracked_deepslate_bricks": {
+   "base": "minecraft:block/deepslate_bricks",
+   "method": "shade",
+   "family": "crack"
+  },
+  "minecraft:block/cracked_deepslate_tiles": {
+   "base": "minecraft:block/deepslate_tiles",
+   "method": "shade",
+   "family": "crack"
+  },
+  "minecraft:block/cracked_nether_bricks": {
+   "base": "minecraft:block/nether_bricks",
+   "method": "shade",
+   "family": "crack"
+  },
+  "minecraft:block/cracked_polished_blackstone_bricks": {
+   "base": "minecraft:block/polished_blackstone_bricks",
+   "method": "shade",
+   "family": "crack"
+  },
+  "minecraft:block/cracked_stone_bricks": {
+   "base": "minecraft:block/stone_bricks",
+   "method": "shade",
+   "family": "crack"
+  },
+  "minecraft:block/coarse_dirt": {
+   "base": "minecraft:block/dirt",
+   "method": "tint",
+   "family": "soil"
+  },
+  "minecraft:block/grass_block_side": {
+   "base": "minecraft:block/dirt",
+   "method": "paint",
+   "family": "soil"
+  },
+  "minecraft:block/grass_block_snow": {
+   "base": "minecraft:block/dirt",
+   "method": "paint",
+   "family": "soil"
+  },
+  "minecraft:block/mycelium_side": {
+   "base": "minecraft:block/dirt",
+   "method": "region",
+   "family": "soil"
+  },
+  "minecraft:block/podzol_side": {
+   "base": "minecraft:block/dirt",
+   "method": "region",
+   "family": "soil"
+  },
+  "minecraft:block/rooted_dirt": {
+   "base": "minecraft:block/dirt",
+   "method": "tint",
+   "family": "soil",
+   "depth": 0.7
+  },
+  "minecraft:block/muddy_mangrove_roots_side": {
+   "base": "minecraft:block/mud",
+   "method": "region",
+   "family": "soil"
+  },
+  "minecraft:block/crimson_nylium_side": {
+   "base": "minecraft:block/netherrack",
+   "method": "paint",
+   "family": "soil"
+  },
+  "minecraft:block/warped_nylium_side": {
+   "base": "minecraft:block/netherrack",
+   "method": "paint",
+   "family": "soil"
+  },
+  "minecraft:block/red_sandstone_bottom": {
+   "base": "minecraft:block/red_sandstone",
+   "method": "region",
+   "family": "stone"
+  },
+  "minecraft:block/sandstone_bottom": {
+   "base": "minecraft:block/sandstone",
+   "method": "region",
+   "family": "stone"
+  },
+  "minecraft:block/smooth_stone_slab_side": {
+   "base": "minecraft:block/smooth_stone",
+   "method": "region",
+   "family": "stone"
+  },
+  "minecraft:block/suspicious_gravel_0": {
+   "base": "minecraft:block/gravel",
+   "method": "tint",
+   "family": "suspicious"
+  },
+  "minecraft:block/suspicious_gravel_1": {
+   "base": "minecraft:block/gravel",
+   "method": "tint",
+   "family": "suspicious"
+  },
+  "minecraft:block/suspicious_gravel_2": {
+   "base": "minecraft:block/gravel",
+   "method": "tint",
+   "family": "suspicious"
+  },
+  "minecraft:block/suspicious_gravel_3": {
+   "base": "minecraft:block/gravel",
+   "method": "tint",
+   "family": "suspicious"
+  },
+  "minecraft:block/suspicious_sand_0": {
+   "base": "minecraft:block/sand",
+   "method": "tint",
+   "family": "suspicious"
+  },
+  "minecraft:block/suspicious_sand_1": {
+   "base": "minecraft:block/sand",
+   "method": "tint",
+   "family": "suspicious"
+  },
+  "minecraft:block/suspicious_sand_2": {
+   "base": "minecraft:block/sand",
+   "method": "tint",
+   "family": "suspicious"
+  },
+  "minecraft:block/suspicious_sand_3": {
+   "base": "minecraft:block/sand",
+   "method": "tint",
+   "family": "suspicious"
+  },
+  "create:block/tunnel/andesite_tunnel_top": {
+   "base": "create:block/andesite_block",
+   "method": "region",
+   "family": "state"
+  },
+  "create:block/andesite_casing_short": {
+   "base": "create:block/andesite_casing_piston",
+   "method": "region",
+   "family": "state"
+  },
+  "create:block/cart_assembler_top": {
+   "base": "create:block/bearing_top",
+   "method": "region",
+   "family": "state"
+  },
+  "create:block/blaze_active": {
+   "base": "create:block/blaze_idle",
+   "method": "region",
+   "family": "state"
+  },
+  "create:block/tunnel/brass_tunnel_top": {
+   "base": "create:block/brass_block",
+   "method": "region",
+   "family": "state"
+  },
+  "create:block/bound_cardboard_block_front": {
+   "base": "create:block/cardboard_block_front",
+   "method": "region",
+   "family": "state"
+  },
+  "create:block/bound_cardboard_block_top": {
+   "base": "create:block/cardboard_block_top",
+   "method": "region",
+   "family": "state"
+  },
+  "create:block/chute_smart_powered": {
+   "base": "create:block/chute_smart",
+   "method": "region",
+   "family": "state"
+  },
+  "create:block/clutch_off": {
+   "base": "create:block/clutch_on",
+   "method": "region",
+   "family": "state"
+  },
+  "create:block/contact_front": {
+   "base": "create:block/contact_back",
+   "method": "region",
+   "family": "state"
+  },
+  "create:block/diodes/amethyst_diode_base": {
+   "base": "create:block/diodes/brass_diode_base",
+   "method": "region",
+   "family": "state"
+  },
+  "create:block/diodes/powered_latch/powering": {
+   "base": "create:block/diodes/powered_latch/idle",
+   "method": "region",
+   "family": "state"
+  },
+  "create:block/diodes/powered_toggle_latch/idle": {
+   "base": "create:block/diodes/powered_latch/idle",
+   "method": "region",
+   "family": "state"
+  },
+  "create:block/diodes/powered_toggle_latch/powering": {
+   "base": "create:block/diodes/powered_latch/powering",
+   "method": "region",
+   "family": "state"
+  },
+  "create:block/diodes/powered_toggle_latch/powered": {
+   "base": "create:block/diodes/powered_toggle_latch/idle",
+   "method": "region",
+   "family": "state"
+  },
+  "create:block/diodes/powered_toggle_latch/powered_powering": {
+   "base": "create:block/diodes/powered_toggle_latch/powering",
+   "method": "region",
+   "family": "state"
+  },
+  "create:block/diodes/pulse_extender/powered": {
+   "base": "create:block/diodes/pulse_extender/idle",
+   "method": "region",
+   "family": "state"
+  },
+  "create:block/diodes/pulse_extender/powering": {
+   "base": "create:block/diodes/pulse_extender/idle",
+   "method": "region",
+   "family": "state"
+  },
+  "create:block/diodes/pulse_extender/powered_powering": {
+   "base": "create:block/diodes/pulse_extender/powering",
+   "method": "region",
+   "family": "state"
+  },
+  "create:block/diodes/pulse_extender/idle": {
+   "base": "create:block/diodes/pulse_repeater/idle",
+   "method": "region",
+   "family": "state"
+  },
+  "create:block/diodes/pulse_repeater/powered": {
+   "base": "create:block/diodes/pulse_repeater/idle",
+   "method": "region",
+   "family": "state"
+  },
+  "create:block/diodes/pulse_repeater/powering": {
+   "base": "create:block/diodes/pulse_repeater/idle",
+   "method": "region",
+   "family": "state"
+  },
+  "create:block/diodes/pulse_extender/item": {
+   "base": "create:block/diodes/pulse_repeater/item",
+   "method": "region",
+   "family": "state"
+  },
+  "create:block/diodes/pulse_repeater/idle": {
+   "base": "create:block/diodes/pulse_repeater/item",
+   "method": "region",
+   "family": "state"
+  },
+  "create:block/diodes/pulse_repeater/powered_powering": {
+   "base": "create:block/diodes/pulse_repeater/powered",
+   "method": "region",
+   "family": "state"
+  },
+  "create:block/diodes/pulse_timer/powered": {
+   "base": "create:block/diodes/pulse_timer/idle",
+   "method": "region",
+   "family": "state"
+  },
+  "create:block/diodes/pulse_timer/powering": {
+   "base": "create:block/diodes/pulse_timer/idle",
+   "method": "region",
+   "family": "state"
+  },
+  "create:block/diodes/pulse_repeater/item": {
+   "base": "create:block/diodes/pulse_timer/item",
+   "method": "region",
+   "family": "state"
+  },
+  "create:block/diodes/pulse_timer/idle": {
+   "base": "create:block/diodes/pulse_timer/item",
+   "method": "region",
+   "family": "state"
+  },
+  "create:block/diodes/pulse_timer/powered_powering": {
+   "base": "create:block/diodes/pulse_timer/powered",
+   "method": "region",
+   "family": "state"
+  },
+  "create:block/encased_chain_drive_middle": {
+   "base": "create:block/encased_chain_drive_end",
+   "method": "region",
+   "family": "state"
+  },
+  "create:block/gearshift_off": {
+   "base": "create:block/gearshift_on",
+   "method": "region",
+   "family": "state"
+  },
+  "create:block/mechanical_saw_top_no_slot": {
+   "base": "create:block/mechanical_saw_top",
+   "method": "region",
+   "family": "state"
+  },
+  "create:block/palettes/stone_types/brick/andesite_cut_brick": {
+   "base": "create:block/palettes/stone_types/slab/andesite_cut_slab",
+   "method": "region",
+   "family": "state"
+  },
+  "create:block/palettes/stone_types/polished/andesite_cut_polished": {
+   "base": "create:block/palettes/stone_types/slab/andesite_cut_slab",
+   "method": "region",
+   "family": "state"
+  },
+  "create:block/mechanical_press_bottom": {
+   "base": "create:block/piston_inner",
+   "method": "region",
+   "family": "state"
+  },
+  "create:block/railway_casing_side": {
+   "base": "create:block/railway_casing",
+   "method": "region",
+   "family": "state"
+  },
+  "create:block/chain_signal_box": {
+   "base": "create:block/signal_box",
+   "method": "region",
+   "family": "state"
+  },
+  "create:block/chain_signal_box_top": {
+   "base": "create:block/signal_box_top",
+   "method": "region",
+   "family": "state"
+  },
+  "create:block/train_observer_top": {
+   "base": "create:block/signal_box_top",
+   "method": "region",
+   "family": "state"
+  },
+  "create:block/smart_observer_side": {
+   "base": "create:block/smart_observer",
+   "method": "region",
+   "family": "state"
+  },
+  "create:block/threshold_switch/level_0": {
+   "base": "create:block/threshold_switch/level_1",
+   "method": "region",
+   "family": "state"
+  },
+  "create:block/railway_casing": {
+   "base": "create:block/train_trapdoor",
+   "method": "region",
+   "family": "state"
+  },
+  "minecraft:block/bee_nest_front_honey": {
+   "base": "minecraft:block/bee_nest_front",
+   "method": "region",
+   "family": "state"
+  },
+  "minecraft:block/stripped_cherry_log_top": {
+   "base": "minecraft:block/cherry_log_top",
+   "method": "region",
+   "family": "state"
+  },
+  "minecraft:block/chorus_flower_dead": {
+   "base": "minecraft:block/chorus_plant",
+   "method": "region",
+   "family": "state"
+  },
+  "minecraft:block/copper_bulb_lit_powered": {
+   "base": "minecraft:block/copper_bulb_lit",
+   "method": "region",
+   "family": "state"
+  },
+  "minecraft:block/crafter_east_crafting": {
+   "base": "minecraft:block/crafter_east",
+   "method": "region",
+   "family": "state"
+  },
+  "minecraft:block/crafter_east_triggered": {
+   "base": "minecraft:block/crafter_east",
+   "method": "region",
+   "family": "state"
+  },
+  "minecraft:block/crafter_north_crafting": {
+   "base": "minecraft:block/crafter_north",
+   "method": "region",
+   "family": "state"
+  },
+  "minecraft:block/crafter_top_triggered": {
+   "base": "minecraft:block/crafter_top",
+   "method": "region",
+   "family": "state"
+  },
+  "minecraft:block/crafter_west_crafting": {
+   "base": "minecraft:block/crafter_west",
+   "method": "region",
+   "family": "state"
+  },
+  "minecraft:block/crafter_west_triggered": {
+   "base": "minecraft:block/crafter_west",
+   "method": "region",
+   "family": "state"
+  },
+  "minecraft:block/crafting_table_front": {
+   "base": "minecraft:block/crafting_table_side",
+   "method": "region",
+   "family": "state"
+  },
+  "create:block/smooth_dark_log_top": {
+   "base": "minecraft:block/dark_oak_log_top",
+   "method": "region",
+   "family": "state"
+  },
+  "minecraft:block/dispenser_front": {
+   "base": "minecraft:block/dropper_front",
+   "method": "region",
+   "family": "state"
+  },
+  "minecraft:block/dispenser_front_vertical": {
+   "base": "minecraft:block/dropper_front_vertical",
+   "method": "region",
+   "family": "state"
+  },
+  "minecraft:block/jigsaw_bottom": {
+   "base": "minecraft:block/jigsaw_lock",
+   "method": "region",
+   "family": "state"
+  },
+  "minecraft:block/stripped_jungle_log_top": {
+   "base": "minecraft:block/jungle_log_top",
+   "method": "region",
+   "family": "state"
+  },
+  "minecraft:block/stripped_mangrove_log_top": {
+   "base": "minecraft:block/mangrove_log_top",
+   "method": "region",
+   "family": "state"
+  },
+  "minecraft:block/stripped_oak_log_top": {
+   "base": "minecraft:block/oak_log_top",
+   "method": "region",
+   "family": "state"
+  },
+  "create:block/contact_side": {
+   "base": "minecraft:block/observer_side",
+   "method": "region",
+   "family": "state"
+  },
+  "minecraft:block/observer_back": {
+   "base": "minecraft:block/observer_side",
+   "method": "region",
+   "family": "state"
+  },
+  "minecraft:block/piston_bottom": {
+   "base": "minecraft:block/piston_inner",
+   "method": "region",
+   "family": "state"
+  },
+  "minecraft:block/quartz_block_bottom": {
+   "base": "minecraft:block/quartz_block_side",
+   "method": "region",
+   "family": "state"
+  },
+  "minecraft:block/comparator": {
+   "base": "minecraft:block/repeater",
+   "method": "region",
+   "family": "state"
+  },
+  "minecraft:block/respawn_anchor_side0": {
+   "base": "minecraft:block/respawn_anchor_side1",
+   "method": "region",
+   "family": "state"
+  },
+  "minecraft:block/sculk_sensor_bottom": {
+   "base": "minecraft:block/sculk_catalyst_top",
+   "method": "region",
+   "family": "state"
+  },
+  "minecraft:block/structure_block_data": {
+   "base": "minecraft:block/structure_block",
+   "method": "region",
+   "family": "state"
+  },
+  "minecraft:block/structure_block_load": {
+   "base": "minecraft:block/structure_block",
+   "method": "region",
+   "family": "state"
+  },
+  "minecraft:block/structure_block_corner": {
+   "base": "minecraft:block/structure_block_load",
+   "method": "region",
+   "family": "state"
+  },
+  "minecraft:block/trial_spawner_top_active_ominous": {
+   "base": "minecraft:block/trial_spawner_top_active",
+   "method": "region",
+   "family": "state"
+  },
+  "minecraft:block/trial_spawner_top_inactive_ominous": {
+   "base": "minecraft:block/trial_spawner_top_active",
+   "method": "region",
+   "family": "state"
+  },
+  "minecraft:block/trial_spawner_top_ejecting_reward_ominous": {
+   "base": "minecraft:block/trial_spawner_top_ejecting_reward",
+   "method": "region",
+   "family": "state"
+  },
+  "minecraft:block/vault_top_ejecting_ominous": {
+   "base": "minecraft:block/vault_top_ejecting",
+   "method": "region",
+   "family": "state"
+  },
+  "minecraft:block/stripped_warped_stem_top": {
+   "base": "minecraft:block/warped_stem_top",
+   "method": "region",
+   "family": "state"
+  },
+  "coppermine:block/crusher_flutes_west": {
+   "base": "coppermine:block/crusher_flutes_east",
+   "method": "same",
+   "family": "same"
+  },
+  "create:block/bogey/belt": {
+   "base": "create:block/belt",
+   "method": "same",
+   "family": "same"
+  },
+  "create:block/fluid_tank_inner": {
+   "base": "create:block/copper_underside",
+   "method": "same",
+   "family": "same"
+  },
+  "minecraft:block/chiseled_copper": {
+   "base": "create:block/fluid_tank_top",
+   "method": "same",
+   "family": "same"
+  },
+  "create:block/palettes/stone_types/small_brick/andesite_cut_small_brick": {
+   "base": "create:block/palettes/stone_types/alternatives/andesite_cut_herring",
+   "method": "same",
+   "family": "same"
+  },
+  "minecraft:block/bamboo_fence_gate_particle": {
+   "base": "minecraft:block/bamboo_fence_particle",
+   "method": "same",
+   "family": "same"
+  },
+  "create:block/copper/copper_roof_top": {
+   "base": "minecraft:block/copper_block",
+   "method": "same",
+   "family": "same"
+  },
+  "minecraft:block/respawn_anchor_bottom": {
+   "base": "minecraft:block/crying_obsidian",
+   "method": "same",
+   "family": "same"
+  },
+  "minecraft:block/cauldron_inner": {
+   "base": "minecraft:block/hopper_inside",
+   "method": "same",
+   "family": "same"
+  },
+  "minecraft:block/jukebox_side": {
+   "base": "minecraft:block/note_block",
+   "method": "same",
+   "family": "same"
+  },
+  "minecraft:block/enchanting_table_bottom": {
+   "base": "minecraft:block/obsidian",
+   "method": "same",
+   "family": "same"
+  },
+  "minecraft:block/quartz_block_top": {
+   "base": "minecraft:block/quartz_block_side",
+   "method": "same",
+   "family": "same"
+  },
+  "minecraft:block/sculk_shrieker_bottom": {
+   "base": "minecraft:block/sculk_sensor_bottom",
+   "method": "same",
+   "family": "same"
+  },
+  "minecraft:block/vault_bottom_ominous": {
+   "base": "minecraft:block/vault_bottom",
+   "method": "same",
+   "family": "same"
+  }
+ },
+ "review": {
+  "coppermine:block/refinery_netherite_weave": {
+   "base": "coppermine:block/refinery_diamond_weave",
+   "share": 0.64,
+   "kind": "guided"
+  },
+  "create:block/andesite_casing_piston": {
+   "base": "create:block/andesite_casing",
+   "share": 0.32,
+   "kind": "guided"
+  },
+  "create:block/andesite_door_bottom": {
+   "base": "create:block/andesite_casing",
+   "share": 0.39,
+   "kind": "door"
+  },
+  "create:block/gearbox": {
+   "base": "create:block/andesite_casing",
+   "share": 0.44,
+   "kind": "guided"
+  },
+  "create:block/linear_chassis_end_sticky": {
+   "base": "create:block/andesite_casing",
+   "share": 0.31,
+   "kind": "guided"
+  },
+  "create:block/piston_bottom": {
+   "base": "create:block/andesite_casing",
+   "share": 0.44,
+   "kind": "guided"
+  },
+  "create:block/train_controller_base": {
+   "base": "create:block/andesite_casing",
+   "share": 0.51,
+   "kind": "guided"
+  },
+  "create:block/mechanical_bearing_side": {
+   "base": "create:block/andesite_casing_piston",
+   "share": 0.38,
+   "kind": "guided"
+  },
+  "create:block/andesite_casing_very_short": {
+   "base": "create:block/andesite_casing_short",
+   "share": 0.58,
+   "kind": "guided"
+  },
+  "create:block/belt_offset": {
+   "base": "create:block/belt",
+   "share": 0.32,
+   "kind": "guided"
+  },
+  "create:block/brass_casing": {
+   "base": "create:block/brass_block",
+   "share": 0.35,
+   "kind": "guided"
+  },
+  "create:block/chute_smart": {
+   "base": "create:block/brass_block",
+   "share": 0.34,
+   "kind": "guided"
+  },
+  "create:block/smart_observer_top": {
+   "base": "create:block/brass_block",
+   "share": 0.64,
+   "kind": "guided"
+  },
+  "create:block/threshold_switch_back": {
+   "base": "create:block/brass_block",
+   "share": 0.33,
+   "kind": "guided"
+  },
+  "create:block/brass_gearbox": {
+   "base": "create:block/brass_casing",
+   "share": 0.44,
+   "kind": "guided"
+  },
+  "create:block/train_trapdoor": {
+   "base": "create:block/brass_casing",
+   "share": 0.36,
+   "kind": "guided"
+  },
+  "create:block/bound_cardboard_block_side": {
+   "base": "create:block/cardboard_block_side",
+   "share": 0.48,
+   "kind": "guided"
+  },
+  "create:block/cardboard_block_front": {
+   "base": "create:block/cardboard_block_side",
+   "share": 0.57,
+   "kind": "guided"
+  },
+  "minecraft:block/piston_side": {
+   "base": "create:block/contact_back",
+   "share": 0.31,
+   "kind": "guided"
+  },
+  "create:block/copper_underside": {
+   "base": "create:block/copper/copper_roof_top",
+   "share": 0.47,
+   "kind": "guided"
+  },
+  "create:block/fluid_tank_top": {
+   "base": "create:block/copper/copper_roof_top",
+   "share": 0.41,
+   "kind": "guided"
+  },
+  "minecraft:block/copper_bulb": {
+   "base": "create:block/copper/copper_roof_top",
+   "share": 0.48,
+   "kind": "guided"
+  },
+  "create:block/flap_display_inside": {
+   "base": "create:block/dark_metal_block",
+   "share": 0.4,
+   "kind": "guided"
+  },
+  "minecraft:block/smooth_stone": {
+   "base": "create:block/diodes/brass_diode_base",
+   "share": 0.39,
+   "kind": "guided"
+  },
+  "minecraft:block/repeater": {
+   "base": "create:block/diodes/powered_toggle_latch/idle",
+   "share": 0.39,
+   "kind": "guided"
+  },
+  "create:block/diodes/pulse_timer/item": {
+   "base": "create:block/diodes/powered_toggle_latch/powering",
+   "share": 0.43,
+   "kind": "guided"
+  },
+  "create:block/elevator_contact_side_dim": {
+   "base": "create:block/elevator_contact_side",
+   "share": 0.65,
+   "kind": "guided"
+  },
+  "create:block/adjustable_chain_gearshift": {
+   "base": "create:block/encased_chain_drive",
+   "share": 0.72,
+   "kind": "guided"
+  },
+  "create:block/copper_casing": {
+   "base": "create:block/encased_pipe",
+   "share": 0.41,
+   "kind": "guided"
+  },
+  "create:block/gantry_shaft_flipped": {
+   "base": "create:block/gantry_shaft",
+   "share": 0.5,
+   "kind": "guided"
+  },
+  "create:block/gantry_shaft_powered_flipped": {
+   "base": "create:block/gantry_shaft_powered",
+   "share": 0.5,
+   "kind": "guided"
+  },
+  "create:block/encased_chain_drive_end": {
+   "base": "create:block/gearbox",
+   "share": 0.5,
+   "kind": "guided"
+  },
+  "create:block/andesite_casing": {
+   "base": "create:block/gearbox_top",
+   "share": 0.5,
+   "kind": "guided"
+  },
+  "minecraft:block/stripped_spruce_log_top": {
+   "base": "create:block/gearbox_top",
+   "share": 0.56,
+   "kind": "guided"
+  },
+  "create:block/industrial_iron_block_top": {
+   "base": "create:block/industrial_iron_block",
+   "share": 0.38,
+   "kind": "guided"
+  },
+  "create:block/chute_hole": {
+   "base": "create:block/industrial_iron_block_top",
+   "share": 0.42,
+   "kind": "guided"
+  },
+  "create:block/radial_chassis_end": {
+   "base": "create:block/linear_chassis_side",
+   "share": 0.33,
+   "kind": "guided"
+  },
+  "create:block/secondary_linear_chassis_side": {
+   "base": "create:block/linear_chassis_side",
+   "share": 0.5,
+   "kind": "guided"
+  },
+  "create:block/windmill_bearing_side": {
+   "base": "create:block/mechanical_bearing_side",
+   "share": 0.5,
+   "kind": "guided"
+  },
+  "create:block/bogey/particle": {
+   "base": "create:block/observer_box",
+   "share": 0.36,
+   "kind": "guided"
+  },
+  "create:block/palettes/stone_types/alternatives/andesite_cut_herring": {
+   "base": "create:block/palettes/stone_types/alternatives/andesite_cut_basketweave",
+   "share": 0.72,
+   "kind": "guided"
+  },
+  "create:block/palettes/stone_types/alternatives/andesite_cut_basketweave": {
+   "base": "create:block/palettes/stone_types/alternatives/andesite_cut_indented",
+   "share": 0.5,
+   "kind": "guided"
+  },
+  "create:block/palettes/stone_types/alternatives/andesite_cut_bond": {
+   "base": "create:block/palettes/stone_types/alternatives/andesite_cut_indented",
+   "share": 0.72,
+   "kind": "guided"
+  },
+  "create:block/palettes/stone_types/cap/andesite_cut_cap": {
+   "base": "create:block/palettes/stone_types/alternatives/andesite_cut_indented",
+   "share": 0.5,
+   "kind": "guided"
+  },
+  "create:block/palettes/stone_types/polished/scoria_cut_polished": {
+   "base": "create:block/palettes/stone_types/brick/scoria_cut_brick",
+   "share": 0.7,
+   "kind": "guided"
+  },
+  "create:block/palettes/stone_types/slab/andesite_cut_slab": {
+   "base": "create:block/palettes/stone_types/cap/andesite_cut_cap",
+   "share": 0.62,
+   "kind": "guided"
+  },
+  "create:block/palettes/stone_types/polished/veridium_cut_polished": {
+   "base": "create:block/palettes/stone_types/cut/veridium_cut",
+   "share": 0.62,
+   "kind": "guided"
+  },
+  "create:block/palettes/stone_types/natural/asurine_0": {
+   "base": "create:block/palettes/stone_types/natural/asurine_1",
+   "share": 0.76,
+   "kind": "tile"
+  },
+  "create:block/palettes/stone_types/natural/crimsite_0": {
+   "base": "create:block/palettes/stone_types/natural/crimsite_1",
+   "share": 0.9,
+   "kind": "tile"
+  },
+  "create:block/palettes/stone_types/natural/ochrum_0": {
+   "base": "create:block/palettes/stone_types/natural/ochrum_1",
+   "share": 0.95,
+   "kind": "tile"
+  },
+  "create:block/palettes/stone_types/natural/veridium_0": {
+   "base": "create:block/palettes/stone_types/natural/veridium_1",
+   "share": 0.79,
+   "kind": "tile"
+  },
+  "create:block/palettes/stone_types/small_brick/scoria_cut_small_brick": {
+   "base": "create:block/palettes/stone_types/polished/scoria_cut_polished",
+   "share": 0.46,
+   "kind": "guided"
+  },
+  "create:block/palettes/stone_types/layered/andesite_cut_layered": {
+   "base": "create:block/palettes/stone_types/slab/andesite_cut_slab",
+   "share": 0.6,
+   "kind": "guided"
+  },
+  "create:block/mechanical_press_top": {
+   "base": "create:block/piston_bottom",
+   "share": 0.53,
+   "kind": "guided"
+  },
+  "create:block/radial_chassis_side_sticky": {
+   "base": "create:block/radial_chassis_side",
+   "share": 0.4,
+   "kind": "guided"
+  },
+  "create:block/elevator_contact_side": {
+   "base": "create:block/rose_quartz_lamp",
+   "share": 0.63,
+   "kind": "guided"
+  },
+  "create:block/rose_quartz_lamp_dim": {
+   "base": "create:block/rose_quartz_lamp",
+   "share": 0.52,
+   "kind": "guided"
+  },
+  "create:block/rose_quartz_lamp_powered": {
+   "base": "create:block/rose_quartz_lamp",
+   "share": 0.43,
+   "kind": "guided"
+  },
+  "create:block/elevator_contact_side_powered": {
+   "base": "create:block/rose_quartz_lamp_powered",
+   "share": 0.63,
+   "kind": "guided"
+  },
+  "create:block/observer_box": {
+   "base": "create:block/signal_box",
+   "share": 0.7,
+   "kind": "guided"
+  },
+  "create:block/smart_observer_front": {
+   "base": "create:block/smart_observer",
+   "share": 0.64,
+   "kind": "guided"
+  },
+  "create:block/threshold_switch_front": {
+   "base": "create:block/threshold_switch_back",
+   "share": 0.5,
+   "kind": "guided"
+  },
+  "create:block/diodes/brass_diode_base": {
+   "base": "create:block/tunnel/brass_tunnel_top",
+   "share": 0.38,
+   "kind": "guided"
+  },
+  "create:block/weathered_iron_block_top": {
+   "base": "create:block/weathered_iron_block",
+   "share": 0.36,
+   "kind": "guided"
+  },
+  "minecraft:block/flowering_azalea_top": {
+   "base": "minecraft:block/azalea_top",
+   "share": 0.78,
+   "kind": "tile"
+  },
+  "minecraft:block/barrel_top_open": {
+   "base": "minecraft:block/barrel_top",
+   "share": 0.48,
+   "kind": "guided"
+  },
+  "minecraft:block/bee_nest_front": {
+   "base": "minecraft:block/bee_nest_side",
+   "share": 0.43,
+   "kind": "guided"
+  },
+  "minecraft:block/beehive_front_honey": {
+   "base": "minecraft:block/beehive_front",
+   "share": 0.91,
+   "kind": "layout"
+  },
+  "minecraft:block/beehive_front": {
+   "base": "minecraft:block/beehive_side",
+   "share": 0.58,
+   "kind": "layout"
+  },
+  "minecraft:block/blast_furnace_front": {
+   "base": "minecraft:block/blast_furnace_side",
+   "share": 0.54,
+   "kind": "guided"
+  },
+  "minecraft:block/cartography_table_side1": {
+   "base": "minecraft:block/cartography_table_side2",
+   "share": 0.5,
+   "kind": "guided"
+  },
+  "minecraft:block/chiseled_bookshelf_occupied": {
+   "base": "minecraft:block/chiseled_bookshelf_empty",
+   "share": 0.39,
+   "kind": "layout"
+  },
+  "minecraft:block/beehive_end": {
+   "base": "minecraft:block/chiseled_bookshelf_top",
+   "share": 0.4,
+   "kind": "layout"
+  },
+  "minecraft:block/chiseled_tuff_bricks": {
+   "base": "minecraft:block/chiseled_tuff",
+   "share": 0.39,
+   "kind": "guided"
+  },
+  "minecraft:block/chorus_flower": {
+   "base": "minecraft:block/chorus_plant",
+   "share": 0.33,
+   "kind": "guided"
+  },
+  "minecraft:block/copper_bulb_lit": {
+   "base": "minecraft:block/copper_bulb",
+   "share": 0.58,
+   "kind": "guided"
+  },
+  "minecraft:block/crafter_west": {
+   "base": "minecraft:block/crafter_east",
+   "share": 0.35,
+   "kind": "guided"
+  },
+  "minecraft:block/crafter_south_triggered": {
+   "base": "minecraft:block/crafter_east_crafting",
+   "share": 0.33,
+   "kind": "guided"
+  },
+  "minecraft:block/crafter_north": {
+   "base": "minecraft:block/crafter_south",
+   "share": 0.48,
+   "kind": "guided"
+  },
+  "minecraft:block/crafter_top_crafting": {
+   "base": "minecraft:block/crafter_top",
+   "share": 0.72,
+   "kind": "guided"
+  },
+  "minecraft:block/crimson_door_bottom": {
+   "base": "minecraft:block/crimson_door_top",
+   "share": 0.49,
+   "kind": "door"
+  },
+  "minecraft:block/stripped_crimson_stem_top": {
+   "base": "minecraft:block/crimson_stem_top",
+   "share": 0.74,
+   "kind": "guided"
+  },
+  "minecraft:block/chiseled_red_sandstone": {
+   "base": "minecraft:block/cut_red_sandstone",
+   "share": 0.6,
+   "kind": "guided"
+  },
+  "minecraft:block/chiseled_sandstone": {
+   "base": "minecraft:block/cut_sandstone",
+   "share": 0.39,
+   "kind": "guided"
+  },
+  "minecraft:block/dark_oak_door_bottom": {
+   "base": "minecraft:block/dark_oak_door_top",
+   "share": 0.54,
+   "kind": "door"
+  },
+  "minecraft:block/daylight_detector_inverted_top": {
+   "base": "minecraft:block/daylight_detector_top",
+   "share": 0.44,
+   "kind": "guided"
+  },
+  "minecraft:block/reinforced_deepslate_side": {
+   "base": "minecraft:block/deepslate",
+   "share": 0.35,
+   "kind": "guided"
+  },
+  "minecraft:block/furnace_front": {
+   "base": "minecraft:block/dispenser_front",
+   "share": 0.37,
+   "kind": "guided"
+  },
+  "minecraft:block/furnace_top": {
+   "base": "minecraft:block/dropper_front_vertical",
+   "share": 0.52,
+   "kind": "guided"
+  },
+  "minecraft:block/fletching_table_front": {
+   "base": "minecraft:block/fletching_table_side",
+   "share": 0.54,
+   "kind": "guided"
+  },
+  "minecraft:block/dropper_front": {
+   "base": "minecraft:block/furnace_side",
+   "share": 0.53,
+   "kind": "guided"
+  },
+  "minecraft:block/dropper_front_vertical": {
+   "base": "minecraft:block/furnace_side",
+   "share": 0.45,
+   "kind": "guided"
+  },
+  "minecraft:block/smoker_bottom": {
+   "base": "minecraft:block/furnace_top",
+   "share": 0.7,
+   "kind": "guided"
+  },
+  "minecraft:block/glow_item_frame": {
+   "base": "minecraft:block/item_frame",
+   "share": 0.56,
+   "kind": "guided"
+  },
+  "minecraft:block/carved_pumpkin": {
+   "base": "minecraft:block/jack_o_lantern",
+   "share": 0.59,
+   "kind": "guided"
+  },
+  "minecraft:block/jigsaw_lock": {
+   "base": "minecraft:block/jigsaw_side",
+   "share": 0.53,
+   "kind": "guided"
+  },
+  "minecraft:block/jigsaw_side": {
+   "base": "minecraft:block/jigsaw_top",
+   "share": 0.46,
+   "kind": "guided"
+  },
+  "minecraft:block/muddy_mangrove_roots_top": {
+   "base": "minecraft:block/mud",
+   "share": 0.3,
+   "kind": "guided"
+  },
+  "minecraft:block/mycelium_top": {
+   "base": "minecraft:block/mycelium_side",
+   "share": 0.34,
+   "kind": "tile"
+  },
+  "create:block/radial_chassis_side": {
+   "base": "minecraft:block/oak_planks",
+   "share": 0.48,
+   "kind": "guided"
+  },
+  "minecraft:block/crafting_table_side": {
+   "base": "minecraft:block/oak_planks",
+   "share": 0.69,
+   "kind": "guided"
+  },
+  "minecraft:block/lectern_base": {
+   "base": "minecraft:block/oak_planks",
+   "share": 0.4,
+   "kind": "guided"
+  },
+  "minecraft:block/observer_front": {
+   "base": "minecraft:block/observer_side",
+   "share": 0.35,
+   "kind": "guided"
+  },
+  "minecraft:block/piston_inner": {
+   "base": "minecraft:block/piston_side",
+   "share": 0.52,
+   "kind": "guided"
+  },
+  "minecraft:block/piston_top_sticky": {
+   "base": "minecraft:block/piston_top",
+   "share": 0.43,
+   "kind": "guided"
+  },
+  "minecraft:block/chiseled_quartz_block": {
+   "base": "minecraft:block/quartz_block_bottom",
+   "share": 0.51,
+   "kind": "guided"
+  },
+  "minecraft:block/quartz_bricks": {
+   "base": "minecraft:block/quartz_block_side",
+   "share": 0.56,
+   "kind": "guided"
+  },
+  "minecraft:block/reinforced_deepslate_bottom": {
+   "base": "minecraft:block/reinforced_deepslate_top",
+   "share": 0.65,
+   "kind": "guided"
+  },
+  "minecraft:block/sculk_catalyst_side": {
+   "base": "minecraft:block/sculk_catalyst_top",
+   "share": 0.4,
+   "kind": "guided"
+  },
+  "minecraft:block/smithing_table_front": {
+   "base": "minecraft:block/smithing_table_side",
+   "share": 0.7,
+   "kind": "guided"
+  },
+  "minecraft:block/smoker_top": {
+   "base": "minecraft:block/smoker_bottom",
+   "share": 0.6,
+   "kind": "guided"
+  },
+  "minecraft:block/smoker_front": {
+   "base": "minecraft:block/smoker_side",
+   "share": 0.52,
+   "kind": "guided"
+  },
+  "minecraft:block/spruce_door_bottom": {
+   "base": "minecraft:block/spruce_door_top",
+   "share": 0.39,
+   "kind": "door"
+  },
+  "minecraft:block/stonecutter_top": {
+   "base": "minecraft:block/stone",
+   "share": 0.59,
+   "kind": "guided"
+  },
+  "minecraft:block/structure_block_save": {
+   "base": "minecraft:block/structure_block",
+   "share": 0.73,
+   "kind": "guided"
+  },
+  "minecraft:block/target_side": {
+   "base": "minecraft:block/target_top",
+   "share": 0.48,
+   "kind": "guided"
+  },
+  "minecraft:block/trial_spawner_top_ejecting_reward": {
+   "base": "minecraft:block/trial_spawner_top_active",
+   "share": 0.59,
+   "kind": "guided"
+  },
+  "minecraft:block/vault_top_ejecting": {
+   "base": "minecraft:block/vault_top",
+   "share": 0.48,
+   "kind": "guided"
+  },
+  "minecraft:block/vault_top_ominous": {
+   "base": "minecraft:block/vault_top",
+   "share": 0.42,
+   "kind": "guided"
+  }
+ }
+}

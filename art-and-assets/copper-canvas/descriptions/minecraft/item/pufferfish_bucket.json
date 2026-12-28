@@ -1,0 +1,57 @@
+{
+  "asset": "minecraft:item/pufferfish_bucket",
+  "name": "Bucket of Pufferfish",
+  "family": "items.goods",
+  "materials": [
+    "iron",
+    "organic",
+    "glass"
+  ],
+  "identity": "A metal bucket holding a pufferfish, seen as a compact inventory icon with the fish peeking over the rim. The bucket is upright and centered, with a visible handle band and the fish filling the opening at the top.",
+  "art_direction": {
+    "composition": "Keep the tall bucket silhouette with a bright top rim, grey body, and the fish mass rising from inside the opening. Paint the fish as the main focal shape, with the bucket reading clearly as a container beneath it.",
+    "palette": "Cool iron greys and blue-grey shadows for the bucket, with a warm yellow-orange fish, pale cream highlights, and a few dark blue accents. Use a small amount of muted peach and olive-tan variation to keep the fish lively without turning it cartoony.",
+    "details": "The bucket should read as a plain metal pail with a rounded lip, slightly tapered body, and a pale vertical highlight down the front. The pufferfish should have a rounded, blocky head and body peeking above the rim, with simple fins and darker facial accents, but no extra bubbles or water surface.",
+    "character": "Friendly and slightly awkward, like a small dangerous creature crammed into a practical container. The contrast between utilitarian metal and lively fish should make it instantly readable at inventory scale.",
+    "shape_language": "Use chunky pixel facets and clean contour breaks so the bucket feels sturdy while the fish feels soft and protruding.",
+    "surface_treatment": "Give the metal a matte, lightly worn finish with brighter edge catches, while the fish gets smoother, more organic colour transitions."
+  },
+  "preserve": [
+    "One upright bucket containing a single pufferfish.",
+    "The fish must emerge from the top opening and remain clearly visible above the rim.",
+    "Keep the simple container silhouette and readable inventory-icon framing."
+  ],
+  "avoid": [
+    "Do not add extra tools, labels, lids, or straps that the object does not have.",
+    "Do not show the fish outside the bucket or introduce a water splash scene."
+  ],
+  "faces": {
+    "minecraft:item/pufferfish_bucket": {
+      "part": "bucket body and fish top",
+      "direction": "A grey metal pail with a bright rim and handle band, holding a yellow-orange pufferfish that rises from the open top and fills the opening."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "7ddefd19cd8286cc244236c6ec0afae3e7607117e9be9cd4ec01bb4bcb4d2343",
+    "suggested_materials": [
+      "none"
+    ],
+    "generated": {
+      "family": "8142ae713c28a08935652aaa62d5eb50946115cd67cc060f8a40bb7a3c0d728c",
+      "materials": "b1da49fd1b03350c9eb3f4dbb513052e5f1a3623fe13c455d9ba5a927d49af8e",
+      "identity": "1749ee4c3c45279d3b340e6c840704cbe785496f3c853d4c6851e27cf29bc192",
+      "art_direction": "1d8a9d610657bb5d41e966e622e15aeae28ee379bf6e72dd33c0fb23dd60a63b",
+      "preserve": "3b79ed8dcc4af6079eb2698257c1b5cbd061db0f7978045021035e280d2fbcf0",
+      "avoid": "32774944768ee3168baf287d63325be2dc13959df74a43dfa2a4dd2cdfeb9372",
+      "faces": "8e3380f1294d8ac937b559c2057c8dee66bcfaae4f46e4f1434e7d8a154a7693",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

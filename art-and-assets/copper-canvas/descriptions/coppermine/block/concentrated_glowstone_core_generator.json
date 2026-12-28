@@ -1,0 +1,73 @@
+{
+  "asset": "coppermine:block/concentrated_glowstone_core_generator",
+  "name": "Concentrated Glowstone Core Generator",
+  "family": "machinery.coppermine",
+  "materials": [
+    "brass",
+    "copper",
+    "stone",
+    "iron"
+  ],
+  "identity": "A compact copper-and-brass power generator block built around a concentrated glowstone core, with a horizontal band texture and a separate shell texture for its body. Its readable state comes from the core/window area and the surrounding trim, not from extra openings or fittings.",
+  "art_direction": {
+    "composition": "Use a sturdy squared housing with a wrapped central band and a recessed core area set into the front faces. Keep the generator as a tight mechanical block with clean edges, layered trim, and no new vents or sockets.",
+    "palette": "Warm brass and copper dominate, with darker brown-gold shadow bands and a cool blue-toned shell accent for contrast. The lit core should read as bright yellow-white glow against rich amber metal.",
+    "details": "The band texture should read as alternating golden strap lanes and darker separators, like a polished power collar cinching the body. The shell texture should feel like a smooth copper panel with a small inset core recess, and the lit version should replace that recess with a bright concentrated glow.",
+    "character": "Precise, industrial, and ceremonial, as if a refined workshop machine is holding a captured sun in a compact frame.",
+    "surface": "Paint the metal with crisp chamfered highlights and small worn edges where hands would touch, while keeping the larger planes calm and flat.",
+    "glow": "Let the lit core feel contained and engineered, with bright internal light only inside the central window rather than spilling outward."
+  },
+  "preserve": [
+    "A compact generator block with two distinct owned textures: a banded wrapping surface and a smoother shell surface.",
+    "The shell has a centered recessed core/window area on the visible face, and the lit state fills that same area with bright glow.",
+    "The band texture is made of horizontal wrapped stripes across the full square, with no extra openings, knobs, or ports.",
+    "The object remains a straight-on flat sprite with no perspective and no added silhouette changes."
+  ],
+  "avoid": [
+    "Do not add pipes, screws, vents, dials, handles, or side openings that are not shown.",
+    "Do not turn the band texture into a generic cloth pattern or the shell into plain stone.",
+    "Do not spread the glow outside the central recess or make it a halo around the block."
+  ],
+  "faces": {
+    "coppermine:block/power/concentrated_glowstone_core_generator_band": {
+      "part": "The wrapped body band, shown as horizontal metallic stripes with alternating warm gold and darker brown-gold lanes across the square.",
+      "direction": "Paint it as a continuous band of polished brass-copper wrapping around the generator, with crisp stripe transitions and no opening."
+    },
+    "coppermine:block/power/concentrated_glowstone_core_generator_shell": {
+      "part": "The outer shell panel, shown as a warm coppery face with a small centered recessed core window that is dark when unlit and bright when powered.",
+      "direction": "Paint the shell as a smooth copper plate with a shallow inset in the middle; the lit version replaces that inset with a concentrated white-yellow glow."
+    }
+  },
+  "shared": [
+    "coppermine:block/power/glow_core",
+    "coppermine:block/power/glow_core_lit",
+    "coppermine:block/power/glow_window",
+    "coppermine:block/power/glow_window_lit",
+    "coppermine:block/power/power_trim"
+  ],
+  "uncertain": [
+    "Whether the shell is meant to feel more like copper plate or painted alloy beyond the visible warm metal framing.",
+    "Whether the non-lit core recess is fully dark or only partially shadowed in the original layout."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "dccee4a21334165898d9533b16ab3ef271544f47671c1105ddfa5aefd20da280",
+    "suggested_materials": [
+      "glowstone"
+    ],
+    "generated": {
+      "family": "da35141abd735555f698d6fca75fff7fe2615fcd730cae3d5114a3c84e6b8473",
+      "materials": "3e0aad9decee7f7403ee830e219bac9d5b941c6a890fcd0002bd7b23e557ace2",
+      "identity": "333453b127b0dd3747ca7b6815431386b6b568fffa9315d31f6e7aa1231df123",
+      "art_direction": "9b11758907026132f6e3dde6f2a707f9bedb1f082de23d7b32a683758e46c6df",
+      "preserve": "8b4368dfd702c1f01293b2345a50c78702df5dbc130e7ae3cb6a9052e181d8b5",
+      "avoid": "d99517e3232fbc7e274185be4bb6e41df9b2efb14c75c46f568a748580cb8b54",
+      "faces": "5d9986b337296d555c719ea3e9f69d34e36504c74783451ea613dcb1ddcb9a21",
+      "shared": "9574057deab260f48d45a04959af199d3aeb703fbd74e8c6ccad49c9bc34fb2b",
+      "uncertain": "aebba97c123151c875e1c4127ae1ae42917af60e58a55fd66e43ca9d4dbbb2be"
+    }
+  }
+}

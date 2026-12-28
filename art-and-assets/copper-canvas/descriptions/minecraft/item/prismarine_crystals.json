@@ -1,0 +1,55 @@
+{
+  "asset": "minecraft:item/prismarine_crystals",
+  "name": "Prismarine Crystals",
+  "family": "items.materials",
+  "materials": [
+    "crystal"
+  ],
+  "identity": "A small loose cluster of prismarine crystals, shown as a single inventory item with three faceted crystal lumps stacked into one compact pile. It is an irregular, rounded shard cluster with no container, handle, or added fittings.",
+  "art_direction": {
+    "composition": "Build the sprite as three overlapping faceted crystal masses: a higher back cluster, a central body, and a lower front base, all merged into one compact item silhouette. Keep the shape chunky and asymmetrical with crisp bright planes and a few darker internal seams between the lumps.",
+    "palette": "Pale seafoam and mint crystal with cooler teal-grey shadows, bright chalky highlights, and slightly deeper cyan in the inner folds. Keep the colour airy and luminous rather than saturated.",
+    "details": "Let the material read as translucent mineral with sharp, glassy facets and soft internal depth, but without full glass transparency. Use broken highlight planes and small shadow wedges to separate the three crystals while preserving the simple game-item readability.",
+    "character": "Make it feel rare, cool, and lightly magical, like a refined alchemical mineral rather than raw ore. The form should look hand-cut and precious, but still natural and slightly uneven.",
+    "silhouette": "Keep the overall item compact and blocky with a stepped upper point and a wider base, so the cluster reads instantly at inventory size.",
+    "surface": "Paint the faces with simple angular planes and a few softened transitions, avoiding speckling or busy surface noise."
+  },
+  "preserve": [
+    "Single inventory item icon only; no background or extra objects.",
+    "Three clustered crystal masses arranged in one compact pile.",
+    "Irregular faceted silhouette with a higher back crystal, central mass, and lower front base.",
+    "Clear magenta transparency around the item shape must remain empty."
+  ],
+  "avoid": [
+    "Do not turn it into a gem, ingot, bottle, or ore block.",
+    "Do not add metal settings, stems, or any container shape.",
+    "Do not add repeated patterning, text, or hard-edged mechanical parts."
+  ],
+  "faces": {
+    "minecraft:item/prismarine_crystals": {
+      "part": "whole crystal cluster icon",
+      "direction": "A compact pile of three faceted crystal lumps, with the upper crystal rising behind and the lower mass spreading across the base. The sprite shows pale mint and seafoam planes with darker teal-grey seams, bright highlights on the left-facing facets, and a soft translucent mineral feel without any visible opening."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "0ce481330e9b89ceeae9b667f7a93b4c142388c9393e219508808072b354a031",
+    "suggested_materials": [],
+    "generated": {
+      "family": "e88d53dd0f2c744db39f1e1f78b4f431256ef1acdae1b6a531a5ed8beca21e29",
+      "materials": "96a6d31d28f715d7ac8a4eb0cc07f36bda0b7d4408f6d1bf33c989a85c62cbc8",
+      "identity": "8afa3124a35cc496ec52cdd36c96f68e4978f36b996c2dc1159b9ad2a19bc1ee",
+      "art_direction": "6b68e9a19b8881df876639bb28089ed04c98800d3c34082dc3b4d175b10f0026",
+      "preserve": "411525d73803a18f6aaf60af2f46f935f7c6e69e04c01326ac03d2fbe92175d9",
+      "avoid": "2436e2f49e9e08570b8637c2a08e00be23975f08cf39f44d411c0986ecc3a528",
+      "faces": "25e1c34a96f011a3a02fbd71e7e874d09eecd3a667c70e5f7092cec25bb29f7f",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

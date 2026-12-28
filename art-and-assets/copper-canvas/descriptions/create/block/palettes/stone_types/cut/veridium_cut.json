@@ -1,0 +1,55 @@
+{
+  "asset": "create:block/palettes/stone_types/cut/veridium_cut",
+  "name": "Veridium Cut",
+  "family": "architecture.masonry",
+  "materials": [
+    "stone"
+  ],
+  "identity": "A cut veridium stone block with a flat, banded mineral face covering the whole cube. It reads as a seamless all-around block surface with no openings, fixtures, or directional state.",
+  "art_direction": {
+    "composition": "Paint a simple square-cut stone face in horizontal strata, using broad layered bands and slightly broken edges to suggest mined stone. Keep it flat, solid, and repeating-friendly, with only subtle tonal shifts and no carved detail.",
+    "palette": "Cool teal-green stone with darker blue-green seams and muted mid-green planes, balanced by a few quieter cyan-leaning bands.",
+    "details": "Use long horizontal mineral layers across the full sprite, with soft irregular transitions and a few slightly darker break lines to keep the cut-stone feel. Preserve the clean block silhouette and the sense of a dense, worked mineral slab.",
+    "character": "Sturdy, mineral-rich, and quietly refined, like a decorative cut stone from a clockwork quarry.",
+    "surface_rhythm": "Let the horizontal bands feel natural but ordered, as if the stone was sawn and polished enough to expose internal layering.",
+    "rendering": "Keep contrast modest and the lighting even, with the texture doing the work instead of strong shadows or highlights."
+  },
+  "preserve": [
+    "Full 16x16 face covers the entire block texture.",
+    "All six block faces share this same surface treatment.",
+    "No openings, seams, fittings, or directional state visible."
+  ],
+  "avoid": [
+    "Any carved pattern, emblem, or crack that implies a different block type.",
+    "Strong perspective, bevelled frame, or separate top/bottom treatment."
+  ],
+  "faces": {
+    "create:block/palettes/stone_types/cut/veridium_cut": {
+      "part": "whole block face",
+      "direction": "A continuous cut-stone surface of horizontal teal-green mineral bands runs edge to edge, with subtle darker seams and no separate features or openings."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "046e48e8ba73c5bf683af08087e7b9a552f22b12fa3bfe293917731d81728a1b",
+    "suggested_materials": [
+      "veridium"
+    ],
+    "generated": {
+      "family": "87b90911a81fefaedf4db215bb65e87d301d5122c4a7e013a3279aef77b72022",
+      "materials": "055ef6a5030cff1d5ab2e6a20bebad1cbc2e59179318e9d5b78d9f1140ac1360",
+      "identity": "847a71dc974a08d6d5c3bb4f052dca211efa4e76546be3c013c582c762a3aaa3",
+      "art_direction": "9b8140f7ac249333c113a1cb66435265cdb2c1ff1c1c4afb8faa6fb30097e78c",
+      "preserve": "666610331e3f881d7f71a9520d671fffcae27a4dd37f2bfaa8157ced7271e3d7",
+      "avoid": "ef1ef36299c3c06ceedb89e6655791eeeb493a66184f55f3d8294603c7bdb02f",
+      "faces": "cc0a40aee532a1d7e62a8049bfb6922818ba06109081ff4a8c4d61ddce425c09",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

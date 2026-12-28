@@ -1,0 +1,60 @@
+{
+  "asset": "create:block/refined_radiance_casing",
+  "name": "Radiant Casing",
+  "family": "machinery.create",
+  "materials": [
+    "andesite_alloy",
+    "iron",
+    "glass"
+  ],
+  "identity": "A refined radiance casing block: a square metal machine casing with a bright inset center, framed by a pale border and four light corner mounts. It reads as a sealed mechanical block with no openings or moving parts.",
+  "art_direction": {
+    "composition": "Front-on square plate with a recessed central panel, a thin border, and four lighter corner pads anchoring the silhouette. Keep the block symmetrical and compact, with the middle surface visually set back from the edge frame.",
+    "palette": "Pale grey alloy and cool iron with a soft luminous blue-grey center, crisp white corner highlights, and restrained dark joints. The overall mood should be clean, refined, and slightly radiant without strong glow spill.",
+    "details": "Paint the frame as a chamfered metal surround with neat seams and a few worn edges, while the center stays smoother and lighter as if polished. Use small contact shadows under the frame lips and around the corner mounts, but keep the face evenly lit and uncluttered.",
+    "character": "Precise, elegant, and engineered, like a polished machine part meant to feel advanced rather than heavy. The surface should suggest refined craftsmanship and quiet power.",
+    "surface_treatment": "Let the center panel feel subtly brighter and smoother than the border, with gentle tonal layering rather than a hard emblem.",
+    "edge_language": "Keep the corners as pale anchor blocks and make the perimeter read as a sturdy containment frame, not a decorative trim."
+  },
+  "preserve": [
+    "Square block silhouette with a fully framed face.",
+    "Four pale corner mounts at the corners.",
+    "A distinct recessed central panel inside the border.",
+    "No holes, ports, handles, hinges, or extra fittings."
+  ],
+  "avoid": [
+    "Any visible opening, socket, or vent.",
+    "Complex ornament, symbols, or text.",
+    "Heavy rust, grime, or industrial soot.",
+    "Strong emissive bloom spilling beyond the block shape."
+  ],
+  "faces": {
+    "create:block/refined_radiance_casing": {
+      "part": "main casing face",
+      "direction": "A square pale metal face with a recessed central plate, a thin surrounding frame, and four bright corner pads; the middle is calmer and slightly brighter than the border."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "99207a50347bec738531f700890bee21e4643dc45e6b95c1671afa303e81d39d",
+    "suggested_materials": [
+      "luminescent alloy"
+    ],
+    "generated": {
+      "family": "61fc734af76956d332587ffa16d1e4a9541cfec0fa2f5eff9505e5b03370f584",
+      "materials": "3d8e68d95d6ced43a38f7a0e05cf2eb55c897b626fca92b6b7a536b1463f9898",
+      "identity": "eed1761e4dd1cdbbbde6d69b0c42d2e13d11fd7e238038b62b77638e33a4b18f",
+      "art_direction": "bfff1417aa0c04dc2e33dafb0ff36d71e33565c6def9c2d11408086d00bce7c9",
+      "preserve": "3982396ab30e39f01389e3bbf2829e8a5c17e85ab9d974ec7cbef07f4f30ad46",
+      "avoid": "24db503d44c9c5141ef877b5316c16f3681265f82b0e45d123e0b08a6d595089",
+      "faces": "a0e5af9809568fc8d644e3d161004f919b4ed0a41101712547cfcfd659f04adb",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

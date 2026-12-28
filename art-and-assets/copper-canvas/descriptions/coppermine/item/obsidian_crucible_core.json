@@ -1,0 +1,60 @@
+{
+  "asset": "coppermine:item/obsidian_crucible_core",
+  "name": "Obsidian Crucible Core",
+  "family": "machinery.coppermine",
+  "materials": [
+    "copper",
+    "brass",
+    "iron",
+    "stone"
+  ],
+  "identity": "A compact square core or inset module for an obsidian crucible, seen front-on as a dark central cavity framed by a thick metal rim. The silhouette is a simple blocky square with a hollow-looking center and bright corner fittings.",
+  "art_direction": {
+    "composition": "Keep the square frame heavy and centered, with the dark inner recess taking most of the face and a small vertical glowing element running through its middle. Let the border read as a plated frame with reinforced corners, while the center stays open, shadowed and mechanical.",
+    "palette": "Warm brass and copper around a deep obsidian-black core, with turquoise oxidation accents and a small cyan glow in the center. Use muted darks for the cavity and bright metallic edges for contrast.",
+    "details": "Paint the rim as a sturdy crucible collar with corner plates and a slightly inset inner opening. The middle should feel like a lit core or energy channel inside a deep black chamber, with only a few bright highlights and no extra attachments.",
+    "character": "Severe and industrial, like a furnace component built to contain heat and pressure. It should feel precise, weighty and ancient rather than ornate.",
+    "surface_treatment": "Use hammered metallic planes and crisp edge highlights, with darker contact shadows where the frame meets the inner void.",
+    "glow": "Keep the cyan light confined to the central column, as a contained internal brilliance rather than an external halo."
+  },
+  "preserve": [
+    "Square front-facing core inset with a thick surrounding frame.",
+    "Dark central recess with a narrow vertical cyan-lit element in the middle.",
+    "Bright corner accents and a reinforced metallic border.",
+    "No side openings, handles, vents or added fittings."
+  ],
+  "avoid": [
+    "Any round crucible shape or vessel lip.",
+    "Extra pipes, bolts, gauges or decorative runes.",
+    "Outer glow spilling beyond the object silhouette."
+  ],
+  "faces": {
+    "coppermine:item/obsidian_crucible_core": {
+      "part": "the full front face of the core inset",
+      "direction": "front view showing a square metal frame around a deep black opening with a narrow cyan-lit vertical core at center"
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "ae745f677f4bf656c18935f8287599892323654fd12647339d53e96ae97ad629",
+    "suggested_materials": [
+      "obsidian"
+    ],
+    "generated": {
+      "family": "da35141abd735555f698d6fca75fff7fe2615fcd730cae3d5114a3c84e6b8473",
+      "materials": "808ef95a90f1637fc99b46edbcec1814247f9c3eb1422682c991ebcd950c52ab",
+      "identity": "c784eea49dc5ed529bdecce389d25e34c3715512c7e67731cc60edd8e95529a4",
+      "art_direction": "1aeac170d342e1cd6e53e1ca76b6f7de92163a2a4eea3456cc3008ac91963006",
+      "preserve": "01454c90d8b394bfec3547367621be3412465fc33ed74b2d72c001d9a2cc6453",
+      "avoid": "495c5c4a174112d46f0627555fcc0c621530cd4655667be8186f56f6ae9c2de5",
+      "faces": "aae083c61a42f22a07c9fe88b0e1634c92b453bccece513a8c4b9b676ce602db",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

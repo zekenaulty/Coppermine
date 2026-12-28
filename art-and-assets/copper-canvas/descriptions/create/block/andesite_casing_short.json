@@ -1,0 +1,58 @@
+{
+  "asset": "create:block/andesite_casing_short",
+  "name": "Andesite Casing Short",
+  "family": "machinery.create",
+  "materials": [
+    "andesite_alloy",
+    "honey_oak",
+    "stained_timber"
+  ],
+  "identity": "A compact andesite machine casing with a pale alloy frame and a recessed brown wooden core, arranged as a short blocky housing with a darker band through the middle.",
+  "art_direction": {
+    "composition": "Keep the heavy square frame tightly enclosing the center, with the top and bottom reading as separate pale metal zones and the middle as a shallower inset panel. The silhouette should stay simple and industrial, with the recessed core clearly centered inside the casing.",
+    "palette": "Muted pale grey-green alloy against warm brown timber, with a dark seam band and slightly deeper shadows in the inset. Use restrained contrast, letting the metal read matte and worn while the wood sits warmer and flatter.",
+    "details": "Paint the frame as broad chamfered alloy bands with small chips at edges and a darker strip running across the midline. The center panel should look like a neatly inset wooden plate with subtle grain and blocky tonal variation, not a decorative carving.",
+    "character": "Sturdy, compact, and utilitarian, like a precision-built machine shell that has seen regular handling.",
+    "surface_treatment": "Use crisp edge lines and a few worn contact highlights on the alloy, with soft shadow breaks where the frame overlaps the inset.",
+    "readability": "Make the central recessed area distinct at a glance, so the block reads as a casing with a wooden core rather than a solid metal block."
+  },
+  "preserve": [
+    "Short cubic casing silhouette with a pale outer frame and a brown inset center.",
+    "Dark horizontal band separating the upper and lower portions of the casing.",
+    "No added openings, ports, hinges, labels, or protruding fittings."
+  ],
+  "avoid": [
+    "Round industrial details or pipes.",
+    "Visible screws, vents, or grilles not present in the sprite.",
+    "Any perspective, scene, or background elements."
+  ],
+  "faces": {
+    "create:block/andesite_casing_short": {
+      "part": "Upper, lower, and surrounding casing frame",
+      "direction": "all outer sides and top/bottom regions in the atlas slice"
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "9beb283c41cc6635a00e12a19626e11ccee7d87d56cbe10d5a650b00fd042f5b",
+    "suggested_materials": [
+      "stained_timber"
+    ],
+    "generated": {
+      "family": "61fc734af76956d332587ffa16d1e4a9541cfec0fa2f5eff9505e5b03370f584",
+      "materials": "a89bf4e808a1da781bc2578f7609df562e1395d7458792131fd47316ca30bde6",
+      "identity": "f2d4bdffe9a78abb7194f42d02fcc393a56ba1c19c30c8c3530137f4c21e85f9",
+      "art_direction": "26584b67bce5a21c4ef2f158e579b4fa07de38f8e04c39d8565c32d2ebb94e02",
+      "preserve": "18432588a8eabc630c14b73cf2d85454e34952218cc3928c3095509df5f0efd5",
+      "avoid": "7c79b2d4930250bada90cc06bbd504d86b369cf9c53686344a8565ab8420bed9",
+      "faces": "ac6d467c2e9991847733cc4f3670a652d7c2d34dd39fd15948d91a6a702f8b4a",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

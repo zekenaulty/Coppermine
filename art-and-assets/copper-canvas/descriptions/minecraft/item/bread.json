@@ -1,0 +1,57 @@
+{
+  "asset": "minecraft:item/bread",
+  "name": "Bread",
+  "family": "items.food",
+  "materials": [
+    "organic",
+    "soil"
+  ],
+  "identity": "A single loaf of bread, shown as a compact, slightly tapered baked loaf in inventory icon form. It reads as one whole piece with rounded ends and a subtle diagonal rise across the top.",
+  "art_direction": {
+    "composition": "Keep the loaf as one solid object with a squat oval silhouette and a gently stepped top ridge. Preserve the simple, blocky shading that makes the upper crust, side mass, and undersides read clearly at small size.",
+    "palette": "Use warm baked ochres and toasted brown shadows, with a slightly darker crust along the lower edge and one or two lighter wheat-gold planes on top. The overall feel should be appetising, matte, and rustic rather than glossy.",
+    "details": "Paint the surface as a baked crust with soft, angular facets and a few broad browned patches that suggest oven heat. Keep the loaf plain, with no seeds, scoring, filling, slice gaps, or wrapper.",
+    "character": "Homespun and hearty, like a simple rustic loaf freshly baked for a frontier kitchen.",
+    "lighting": "Use a small, even highlight across the upper ridges and quiet shadowing under the loaf to keep its form readable without sheen."
+  },
+  "preserve": [
+    "One plain loaf of bread.",
+    "Compact, slightly diagonal silhouette with rounded ends.",
+    "Single inventory icon with transparent background.",
+    "No added toppings, cuts, wrapper, or separate pieces."
+  ],
+  "avoid": [
+    "Do not turn it into a sliced loaf or bun.",
+    "Do not add visible seeds, flour dust, or decorative scoring.",
+    "Do not add plate, table, basket, or scene elements."
+  ],
+  "faces": {
+    "minecraft:item/bread": {
+      "part": "whole loaf",
+      "direction": "A single baked loaf with a rounded, slightly tapered body and a stepped top ridge running across the upper mass. The sprite shows toasted crust planes in warm brown-gold with darker shading tucked under the lower left and lower right edges, and no openings or glass."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "80261c884c09d451a3cc9278bfb752705b2d177840d8ab8ddca0e03bd1fe153b",
+    "suggested_materials": [
+      "grain"
+    ],
+    "generated": {
+      "family": "eb328c80b2b4dc64099bf4dd055eb8b728ef6b2b590117e117bea7673a0a96d1",
+      "materials": "45a52f64de575d169b5616b1cb5fe777a535e578f13822b79833304538b430e6",
+      "identity": "a992c140ca412419a63d396d533ec55ad02d670b25ebf494d1cce20b792c417f",
+      "art_direction": "7465daeac538b52f89dbebdb42cbd63d3d1c8ef7fad31bc55304e1cdaa36f66f",
+      "preserve": "4d966e2624e1d5711b941dcb246570e92cfb831c3ccb9c8bb415cd39a4354daa",
+      "avoid": "b63de0781b02c6054fc8fd3374ca16029d290c8c287b5c54825be639dba22f24",
+      "faces": "50c0f49ad411d4480b48a6d1676a0e80470f53c3ca0dc1189a14ee60358d5f60",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

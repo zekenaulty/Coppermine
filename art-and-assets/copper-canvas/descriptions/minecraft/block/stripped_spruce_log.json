@@ -1,0 +1,71 @@
+{
+  "asset": "minecraft:block/stripped_spruce_log",
+  "name": "Stripped Spruce Log",
+  "family": "flora.wood",
+  "materials": [
+    "bark",
+    "honey_oak"
+  ],
+  "identity": "A stripped spruce log block, shown as one barkless timber pillar with long side grain and a circular cut end on the top/bottom texture. The side remains a vertical wood surface, while the end face reads as concentric rings around a small dark heart.",
+  "art_direction": {
+    "composition": "Paint the side as a tall field of straight, slightly wavering grain bands running vertically, with a few subtle knot traces and darker seasonal streaks. Paint the end as tight concentric growth rings centered on a dark core, with a pale sapwood band around the outer edge.",
+    "palette": "Warm spruce-brown and honeyed tan, with deeper umber grain lines and a restrained dark brown core; keep the overall value medium and earthy.",
+    "details": "Use fine, confident wood-grain strokes and quiet tonal shifts rather than heavy contrast. The side should feel stripped smooth, while the end grain should be crisply ringed and clearly circular.",
+    "character": "Weathered but well-kept timber, dry and sturdy, with the calm utility of a cut log ready for building.",
+    "surface_rhythm": "Let the side grain feel continuous and lengthwise, while the end grain stays tightly radial and centered.",
+    "markings": "Keep knot marks small and sparse, so the object still reads as a stripped log rather than a plank or sawn board."
+  },
+  "preserve": [
+    "A full log silhouette with no added fittings, seams, or openings.",
+    "Vertical barkless side texture for the long faces.",
+    "Concentric growth rings on the cut end texture.",
+    "Clear separation between side grain and end grain."
+  ],
+  "avoid": [
+    "Do not add bark plates, straps, nails, or carved details.",
+    "Do not turn the side into boards or a plank stack.",
+    "Do not place knots or ring centers where they would break the block's simple recognizability."
+  ],
+  "faces": {
+    "minecraft:block/stripped_spruce_log": {
+      "part": "side grain",
+      "direction": "A barkless vertical wood face with long brown grain bands, faint darker seams, and a smooth stripped finish; no opening or hardware.",
+      "avoid": [
+        "A sawn end, growth rings, ring-shaped knots or a cap at the top or bottom: this face is the trunk's length, edge to edge, and stacks seamlessly with the block above and below",
+        "Any magenta or pink: this texture is solid with no empty space"
+      ],
+      "alone": true,
+      "preserve": [
+        "Smooth stripped grain painted from scratch along the guide's light and dark stripes, with painted, irregular edges, never square blocks"
+      ]
+    },
+    "minecraft:block/stripped_spruce_log_top": {
+      "part": "cut end",
+      "direction": "A circular end-grain face with tight concentric rings around a dark center, ringed by a pale outer band and soft wood-toned variation; no opening or hardware."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The exact orientation of the in-game placement may vary, but the top/end texture should remain a circular cut face.",
+    "The side texture is shared across the log's vertical faces and should stay broadly uniform."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "c576ed4abdb935fe2567277c5f3166b32aafbab14493d902b7e8f71d2ceaef83",
+    "suggested_materials": [],
+    "generated": {
+      "family": "ea3afdc24acc2ee25cfee65326aef519bae973def88e73a648e26d689b60ea40",
+      "materials": "ca91efd50e789f10e9934d911bcc2c9f0a5394e1b4943b60f0bd28542ed0224b",
+      "identity": "c4cdf9792be5c0fde082b406afaa54177362dbb4474b0dc27ce31515679019bc",
+      "art_direction": "5f1747758011d5346fc0998286f88a18df97eb78aa70490ec1bde49c341138d5",
+      "preserve": "db9b94177404f57afdba60f773f627b57a98b898cac800b54f52de4e5aaa4ce8",
+      "avoid": "112551345dbc78a19a7905a96216f677dbb00b5df187f133fe1264b2bf98fa82",
+      "faces": "300a616944290a35d760d3158f4d6bf12000d6322530fdb87c86f7d748efe8a5",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "a4ea41dc8e1afcd7478c8e43a115972428de357b241af6fdd7f4cba8c8598f9f"
+    }
+  }
+}

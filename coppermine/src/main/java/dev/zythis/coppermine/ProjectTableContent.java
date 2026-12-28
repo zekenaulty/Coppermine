@@ -78,16 +78,24 @@ public final class ProjectTableContent {
                 // #232 adds a navigation cursor to both directions. Reject incompatible peers before play.
                 .versioned("4")
                 .playToServer(StationExplorer.Request.TYPE,StationExplorer.Request.CODEC,StationExplorer.Request::handle)
+                // #232 only the scene and direct proposal changed. Older editors interpret the field as a boolean.
+                .versioned("5")
                 .playToClient(StationExplorer.Snapshot.TYPE,StationExplorer.Snapshot.CODEC,StationExplorer.Snapshot::handle)
+                .versioned("4")
                 .playToServer(StationExplorerSupply.Cancel.TYPE,StationExplorerSupply.Cancel.CODEC,StationExplorerSupply.Cancel::handle)
                 .playToClient(StationExplorerSupply.Report.TYPE,StationExplorerSupply.Report.CODEC,StationExplorerSupply.Report::handle)
-                .versioned("2")
+                .versioned("3")
                 .playToServer(StationExplorerEdit.Apply.TYPE,StationExplorerEdit.Apply.CODEC,StationExplorerEdit.Apply::handle)
+                .versioned("2")
                 .playToClient(StationExplorerEdit.Result.TYPE,StationExplorerEdit.Result.CODEC,StationExplorerEdit.Result::handle)
                 .versioned("1")
                 .playToServer(StationExplorerClipboard.Request.TYPE,StationExplorerClipboard.Request.CODEC,StationExplorerClipboard.Request::handle)
                 .playToClient(StationExplorerClipboard.Reply.TYPE,StationExplorerClipboard.Reply.CODEC,StationExplorerClipboard.Reply::handle)
+                // #750 extends the Equipment screen's native station inventory layout. Reject mismatched peers
+                // before opening a menu with more slots and data than an older client can address.
+                .versioned("2")
                 .playToClient(DrawerCountsPayload.TYPE,DrawerCountsPayload.CODEC,DrawerCountsPayload::handle)
+                .versioned("1")
                 .playToServer(DrawerReserveViewPayload.TYPE,DrawerReserveViewPayload.CODEC,DrawerReserveViewPayload::handle)
                 .playToServer(DrawerReservePayload.TYPE,DrawerReservePayload.CODEC,DrawerReservePayload::handle)
                 .playToServer(StationChannelsMenu.Label.TYPE,StationChannelsMenu.Label.CODEC,StationChannelsMenu.Label::handle)

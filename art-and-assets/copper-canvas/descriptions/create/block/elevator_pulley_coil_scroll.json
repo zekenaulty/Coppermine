@@ -1,0 +1,60 @@
+{
+  "asset": "create:block/elevator_pulley_coil_scroll",
+  "name": "Elevator Pulley Coil Scroll",
+  "family": "machinery.create",
+  "materials": [
+    "brass",
+    "forged_iron",
+    "paper"
+  ],
+  "identity": "A narrow hanging coil scroll for the elevator pulley, shown as a tall vertical strip with a dark central wound band and two small pale clasp-like blocks set along it. It reads as a mechanical scroll or coil component rather than a full device, with open transparent margins around the object.",
+  "art_direction": {
+    "composition": "Keep the sprite as a slender vertical assembly, with the central coil column running straight down the middle and the lighter fittings breaking it at two points. Let the silhouette stay tight and rectangular, with the transparent area left empty around it.",
+    "palette": "Deep brown-black body with muted bronze and iron accents, plus small pale parchment or paper-grey highlights on the fittings. Use restrained warm metal sheen and a little soft tonal variation, but keep the overall value range compact and industrial.",
+    "details": "Paint the coil as layered dark wraps or ribs, with the two pale rectangular fasteners reading as metal clamps or anchor tabs on the front. Add subtle wear on the edges and a few darker joint shadows where the coil compresses around the fittings.",
+    "character": "A compact, utilitarian Create machine part with a disciplined, workshop-made look. It should feel precise, slightly worn, and engineered for tension rather than decoration.",
+    "surface_rhythm": "Use repeating narrow bands and soft step-like shadows to suggest a wound pulley coil without introducing any extra hardware.",
+    "finish": "Keep the light fittings crisp and slightly brighter than the body so the mechanism remains readable at inventory size."
+  },
+  "preserve": [
+    "Single tall 16x32 vertical sprite with transparent surroundings.",
+    "Dark central coil running vertically through the object.",
+    "Two small pale rectangular fittings aligned on the coil, one above the other.",
+    "No added openings, ports, handles, or side attachments."
+  ],
+  "avoid": [
+    "Do not turn it into a full scroll, banner, or paper document.",
+    "Do not add text, symbols, gears, chains, or extra clamps not present in the sprite."
+  ],
+  "faces": {
+    "create:block/elevator_pulley_coil_scroll": {
+      "part": "full coil scroll",
+      "direction": "A tall narrow column with a dark wound core and two small pale rectangular fittings spaced down the center, all framed by transparent empty margins."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "Whether the pale fittings are metal brackets or paper-like inserts is unclear; treat them as small light mechanical tabs."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "51f8362f67e2ccc071eac8d6c3a513ad3cd9bde5f550306ac881f785ac53308f",
+    "suggested_materials": [
+      "aged_paper"
+    ],
+    "generated": {
+      "family": "61fc734af76956d332587ffa16d1e4a9541cfec0fa2f5eff9505e5b03370f584",
+      "materials": "7705eade66262df8db266759146cf53a0fc66f8ee6ff0aa283b1954277e2c9c6",
+      "identity": "46f02dbb391432ee4e582d58684ea56ecde16ab397bdf27f440e39d356ca5ea1",
+      "art_direction": "6b1f910c081602bc995e322eeca4b9d90f012041daeb849a4c36a0c266be4564",
+      "preserve": "0c0ef0156493099dccfa3bace0a4e163f4da981c426ad2f3c6cb55791adf6c61",
+      "avoid": "fdb8d8f124da36f2bf08d17ee1cd892a9e997faade2bf1a4f4f0e8887981702f",
+      "faces": "c82e2fa66882321e95e82bdaa0f31644749a5e5558193e68ff3c30000f27b2fb",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "d3b7eb553e11e54e603d03eebf97011e4afbc8163c1fba40548613ddd960fbf2"
+    }
+  }
+}

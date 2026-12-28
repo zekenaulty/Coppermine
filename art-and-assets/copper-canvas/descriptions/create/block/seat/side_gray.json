@@ -1,0 +1,62 @@
+{
+  "asset": "create:block/seat/side_gray",
+  "name": "Side Gray",
+  "family": "architecture.furnishing",
+  "materials": [
+    "andesite_alloy",
+    "honey_oak",
+    "iron"
+  ],
+  "identity": "A low, rectangular seat side panel for a Create-style bench or chair, read as a compact horizontal block with a dark upper band and a lighter wooden strip through the middle. The sprite is one flat side region with a transparent upper half and a small lower edge detail, keeping the object simple and seat-like.",
+  "art_direction": {
+    "composition": "Keep the silhouette as a short horizontal slab-like side with a dark metal top band, a muted midsection, and a warm wood rail across the lower middle. Use clean angular facets and a few crisp seam breaks so it feels machined but still hand-finished.",
+    "palette": "Cool slate and charcoal above, with subdued honey-oak brown in the center and tiny pale grey metal accents at the ends. The overall tone should be restrained and industrial, with only modest warmth in the wood.",
+    "details": "Make the upper band read as a solid dark fitted cap, the middle as a broad plain side plane, and the lower strip as a narrow wooden brace with slight wear. Preserve the simple, opaque lower corner blocks and the transparent open space above, with no extra fittings or symbols.",
+    "character": "Sturdy, utilitarian, and lightly worn, like a workshop seat part made to match Create machinery. It should feel practical and engineered rather than ornate.",
+    "surface_treatment": "Use broad flat shadow shapes and subtle material variation instead of busy texture, letting the dark top and warm lower rail do most of the recognition work.",
+    "edge_language": "Sharpen the outer corners slightly with chamfered ink lines, but keep the face calm and readable at a glance."
+  },
+  "preserve": [
+    "One flat 16x16 side-region texture with transparency in the upper area.",
+    "A dark horizontal upper section spanning the width of the sprite.",
+    "A lighter brown horizontal band across the lower middle.",
+    "Small pale grey end accents near the bottom left and right.",
+    "No added openings, controls, or decorative hardware."
+  ],
+  "avoid": [
+    "Repeating wood grain across the whole sprite.",
+    "Turning the transparent upper area into a filled panel.",
+    "Adding bolts, hinges, or carved ornament that the original does not show."
+  ],
+  "faces": {
+    "create:block/seat/side_gray": {
+      "part": "single side region",
+      "direction": "A flat side panel with a dark charcoal upper band, a muted mid-lip, and a warm honey-oak strip running horizontally across the lower middle, plus small pale grey blocks at the bottom corners; the upper portion stays transparent/open and there are no visible ports or openings. The whole sprite should feel like one piece of furniture side trim rather than a full object illustration."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The exact real-world furniture type is ambiguous; it reads most like the side of a Create seat or bench component."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "a2eb0206f6fc8658b69bc7d5b074b1c39771edb6ee0e78d6eede6c62d478d3f8",
+    "suggested_materials": [
+      "charcoal wood"
+    ],
+    "generated": {
+      "family": "17837a35074f38e88a6859f21b9b105f5018f21b9c7dc14030f62dc2ee160480",
+      "materials": "cb695fff2dc49b14c47be79515ad81d4a8a6198d3be78750ae3ef0b2aa62da0d",
+      "identity": "adb688c00aec9e989e0cc577cb8dded88d4d9d730fee73dee518f7229945512c",
+      "art_direction": "dd1f34cc35e0ca1dbedd396efbeb354806da1f29a7f3ed106265bba79cf7d46f",
+      "preserve": "09855a3b62dcd48499702e5c473a72e171067681f912760ed808a9e212234685",
+      "avoid": "84031874d71de3d8963893186b25855dcfac1aac2fa4a1cfb70053789d0f1f0f",
+      "faces": "d728c213c43b17af142058b025f03bededdc770481d9eaecd6df26e006a4b0a3",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "47cf906d7d1ce9d07691b824c82dde4e6e84bdb970d2e1590d264a5aca9ce9ec"
+    }
+  }
+}
