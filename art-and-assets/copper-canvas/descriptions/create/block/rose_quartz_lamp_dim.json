@@ -1,0 +1,56 @@
+{
+  "asset": "create:block/rose_quartz_lamp_dim",
+  "name": "Rose Quartz Lamp Dim",
+  "family": "architecture.lighting",
+  "materials": [
+    "crystal",
+    "andesite_alloy"
+  ],
+  "identity": "A dim Rose Quartz Lamp from Create, a small square glowing block with a bright rose-quartz core and a dark metal-like outer frame. Its 16x16 atlas is split into a central square and four surrounding border strips, all flat and orthographic.",
+  "art_direction": {
+    "composition": "Paint it as a compact inset lamp: a soft faceted pink core held inside a square chamfered frame. Keep the center distinct from the border strips, with the frame wrapping cleanly around the core on all four sides.",
+    "palette": "Deep raspberry and magenta in the lit quartz, with muted mauve shadows and a cooler grey-green frame. Use bright warm highlights only on the inner crystal faces and restrained dark contours at the overlaps.",
+    "details": "The center region reads as a solid rose crystal block with a darker inner cross of shadow and brighter angular facets around it. The outer strips read as the lamp’s surrounding frame, with each edge band carrying the same square ring geometry and a few chipped, metallic-looking corners.",
+    "character": "Dim, contained and elegant, with a quiet ember-like glow rather than a strong lantern flare. It should feel jewel-like but mechanically housed, matching a refined clockwork workshop.",
+    "lighting": "Keep the light subdued and internal, strongest in the center and falling off toward the frame, with no halo outside the object.",
+    "surface": "Use crisp faceting and slight pigment variation so the crystal feels cut and polished, while the frame stays flatter and heavier."
+  },
+  "preserve": [
+    "Square lamp silhouette with a centered inner crystal and a surrounding border frame.",
+    "All four border strips staying aligned to the original atlas layout.",
+    "No added openings, sockets, hooks, or protruding fittings.",
+    "The dim-lit state and its contained glow."
+  ],
+  "avoid": [
+    "Making it look like a lantern with glass panes or hanging hardware.",
+    "Adding flames, smoke, or an external glow aura.",
+    "Turning the frame into wood, stone, or ornate filigree."
+  ],
+  "faces": {
+    "create:block/rose_quartz_lamp_dim": {
+      "part": "center crystal",
+      "direction": "The 12x12 center reads as a rose-quartz core with faceted pink planes, darker magenta recesses, and a soft cross-shaped shadow through the middle."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "e1160bd98044daeb34ad968af5f16aaae80457aaccf11664f07d13d9d5c4c866",
+    "suggested_materials": [],
+    "generated": {
+      "family": "faea15d55113c772ecafd0c889197bb1807bd80f92c5ad60f5b08c57150801bf",
+      "materials": "96ef49eb2aa9d678af4becc4738492ce8cd9abffa38e75fd297f0d9cc37d3b60",
+      "identity": "844747abb48dbb5455176117070c2e56283ecd0f8efe5a1e2dcedd404c84df89",
+      "art_direction": "b6d5b70f91712f0dbf3383faaef811673bf66e7f91250954e22ad34c03b0361d",
+      "preserve": "2e0ed4b7b32a45a3d3855e45b9f701f27fda131c0b8fbb6177888ea8df3008b1",
+      "avoid": "3533c6d5bac6387009b78c19ab1292626f0a5d9c3d85e83623926f8ccbafe746",
+      "faces": "91bd4998a3f6a390d40a114970686c7c4a0b26a3bc2a6502191bd55809ce0aba",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

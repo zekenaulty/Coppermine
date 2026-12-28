@@ -1,0 +1,61 @@
+{
+  "asset": "coppermine:item/deepslate_crucible_core",
+  "name": "Deepslate Crucible Core",
+  "family": "machinery.coppermine",
+  "materials": [
+    "copper",
+    "forged_iron",
+    "slate"
+  ],
+  "identity": "A compact crucible core: a square, dark central mass set inside a coppery housing, with a visibly open, recessed center and bright corner fittings. It reads as a machine insert or heart-piece rather than a full container, with the outer frame enclosing the void-like middle on all sides.",
+  "art_direction": {
+    "composition": "A square frame surrounds a deep black interior block, with warm copper forming the outer body and a thin, darker inner lip around the opening. Small pale metal caps sit at the corners and the center keeps a stacked, crucible-like silhouette rather than a flat plate.",
+    "palette": "Warm salmon copper against soot-black and cool grey metal, with a few muted tan and slate shadows; the contrast should feel hot-worked but compact and technical.",
+    "details": "Paint the copper as hammered and slightly worn, with crisp edge highlights and darker seams where the frame folds inward. The center should feel like a solid dark core with a pale grey cross of facets or a vertical stacked highlight, not a glowing fire.",
+    "character": "Sturdy, furnace-built and a little austere, like a reusable machine heart made for heat and pressure.",
+    "readability": "Keep the square border, dark center, and bright corner details distinct at a glance so the core remains recognizable in inventory size.",
+    "surface": "Use compact contact wear on edges and corners only; leave the main copper faces smooth and heavy rather than cluttered."
+  },
+  "preserve": [
+    "Square, centered crucible-core silhouette with a framed outer body.",
+    "Deep recessed dark center surrounded by a visible inner lip.",
+    "Bright corner fittings at all four corners.",
+    "No extra ports, handles, seams, or attachments beyond the shown frame.",
+    "Single-item inventory view with transparent background.",
+    "Alpha cutout around the object."
+  ],
+  "avoid": [
+    "Do not turn it into a full cauldron, bowl, or lantern.",
+    "Do not add flames, liquid, steam, or glowing spill beyond the core.",
+    "Do not introduce new openings, side spouts, or decorative symbols."
+  ],
+  "faces": {
+    "coppermine:item/deepslate_crucible_core": {
+      "part": "Front-facing inventory sprite of the core block",
+      "direction": "front and all visible faces in the icon: a copper outer frame, a dark recessed center, and small pale corner caps"
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The exact metal mix of the inner corner caps is ambiguous at sprite scale; treat them as pale forged metal accents with a cool grey tone."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "e84b490e2b6ef6b558d7b3adb28c9b286bbd2a6a1f9a27744e1d97b780a13402",
+    "suggested_materials": [],
+    "generated": {
+      "family": "da35141abd735555f698d6fca75fff7fe2615fcd730cae3d5114a3c84e6b8473",
+      "materials": "ad076982abe0a2a22434f8cd09f48a9f1dbaa24b78d9a5c95dc909f780c43e06",
+      "identity": "5551084a517da7e2a02198f24969a7e812314a87abd9d7ce2c5acc7e832eab73",
+      "art_direction": "f72a7fe85e926e60b75b3c618f74255f7109e904d35dd7c91add015482aa503a",
+      "preserve": "5f78f6d46f5303826f060900e974d77b79a94f7ebd0cdd113f0a305c938067f9",
+      "avoid": "f3a01e56f3e118f81fdfc27c424fe78469bef7300b0bd99dac5c46b2b14d7de2",
+      "faces": "90b2b9ee60eef2384238d6d85acfe2b23f58be9f8e1ec8d0a157524ee52c5e04",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "c2674c2e363f1d043c4064418f66744d2ee1397dd6d45b7887a94da079abbb6d"
+    }
+  }
+}

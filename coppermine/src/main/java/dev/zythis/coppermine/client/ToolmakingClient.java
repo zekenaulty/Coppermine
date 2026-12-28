@@ -49,6 +49,8 @@ public final class ToolmakingClient {
         private StationNavigation capabilities;
         @Override protected StationNavigation navigation() { return capabilities; }
         private Button coreWork, placed, equipped, previousTarget, nextTarget, reselectTarget, apply;
+        private int shownSequence,renderedRevision;
+        private boolean shownReady,shownShift;
 
         public Bench(ToolmakingMenu m,Inventory inv,Component title){
             super(m,inv,title);imageWidth=184;imageHeight=224;inventoryLabelY=130; // a gutter for the belt tab's scrollbar (#242)
@@ -72,10 +74,15 @@ public final class ToolmakingClient {
             nextTarget=addRenderableWidget(new TargetArrow(leftPos+150,topPos+38,"›",b->selectNeighbour(1)));
             reselectTarget=addRenderableWidget(StationUi.button(Component.empty(),b->select(menu.selectedTarget()))
                     .bounds(leftPos+30,topPos+38,116,18).build());
-            coreWork=addRenderableWidget(StationUi.button(Component.empty(),b->send(
-                    menu.investingCore()?ToolmakingMenu.CHOOSE_REPAIR:ToolmakingMenu.CHOOSE_INVEST))
+            coreWork=addRenderableWidget(StationUi.button(Component.empty(),b->{
+                if(menu.quoteReady()&&renderedRevision==menu.quoteRevision()&&menu.canChooseCoreWork())
+                    send(menu.investingCore()?ToolmakingMenu.CHOOSE_REPAIR:ToolmakingMenu.CHOOSE_INVEST);
+            })
                     .bounds(leftPos+8,topPos+108,78,16).build());
-            apply=addRenderableWidget(StationUi.button(Component.empty(),b->send(menu.action(hasShiftDown())))
+            apply=addRenderableWidget(StationUi.button(Component.empty(),b->{
+                boolean bulk=hasShiftDown();
+                if(menu.canApply()&&menu.canConfirm(renderedRevision,bulk))send(menu.action(bulk));
+            })
                     .bounds(leftPos+90,topPos+108,78,16).primary().build());
             syncChoice();
         }
@@ -125,6 +132,7 @@ public final class ToolmakingClient {
         }
 
         private void syncChoice(){
+            shownSequence=menu.displaySequence();shownReady=menu.quoteReady();shownShift=hasShiftDown();
             boolean wearing=menu.equippedMode(),emptyCursor=menu.getCarried().isEmpty();
             var choices=menu.availableTargets();
             StationUi.select(placed,!wearing);StationUi.select(equipped,wearing);
@@ -141,14 +149,14 @@ public final class ToolmakingClient {
             reselectTarget.setTooltip(Tooltip.create(Component.empty().append(targetName(menu.selectedTarget())).append("\n")
                     .append(text("target.changed_help","The selected item changed. Choose this slot again to work on its current item."))));
 
-            coreWork.visible=menu.canChooseCoreWork();
+            coreWork.visible=shownReady&&menu.canChooseCoreWork();
             coreWork.active=coreWork.visible&&emptyCursor;
             coreWork.setMessage(Component.translatable(menu.investingCore()?"gui.coppermine.toolmaking.choose_repair":"gui.coppermine.toolmaking.choose_invest"));
             coreWork.setTooltip(Tooltip.create(text("core_choice_help",
                     "Choose whether this material repairs the worn core or counts toward a material investment.")));
-            apply.visible=wearing;apply.active=wearing&&emptyCursor&&menu.canApply();
-            int cost=menu.cost(hasShiftDown());
-            apply.setMessage(menu.status()==ToolmakingMenu.REPAIR
+            apply.visible=wearing;apply.active=wearing&&emptyCursor&&menu.canApply()&&!menu.preview(shownShift).isEmpty();
+            int cost=shownReady?menu.cost(shownShift):0;
+            apply.setMessage(shownReady&&menu.status()==ToolmakingMenu.REPAIR
                     ?text("repair_cost","Repair · %s",cost)
                     :cost>0?text("apply_cost","Apply · %s",cost):text("apply","Apply"));
             apply.setTooltip(Tooltip.create(operationHelp(true)));
@@ -181,7 +189,8 @@ public final class ToolmakingClient {
         @Override protected void slotClicked(Slot slot,int slotId,int mouseButton,ClickType type){
             if(menu.equippedMode()&&(slotId==ToolmakingMenu.TOOL||slotId==ToolmakingMenu.TARGET_VIEW||slotId==ToolmakingMenu.RESULT))return;
             if(slotId==ToolmakingMenu.RESULT&&(type==ClickType.PICKUP||type==ClickType.QUICK_MOVE)){
-                if(!menu.preview().isEmpty())send(menu.action(type==ClickType.QUICK_MOVE));
+                boolean bulk=type==ClickType.QUICK_MOVE;
+                if(menu.canConfirm(renderedRevision,bulk))send(menu.action(bulk));
                 return;
             }
             super.slotClicked(slot,slotId,mouseButton,type);
@@ -217,9 +226,9 @@ public final class ToolmakingClient {
             g.drawString(font,Component.translatable("gui.coppermine.toolmaking.tool"),27,96,StationUi.INK,false);
             g.drawString(font,Component.translatable("gui.coppermine.toolmaking.material"),62,96,StationUi.INK,false);
             StationUi.line(g,font,menu.equippedMode()?text("preview","Preview"):text("result","Result"),120,96,48,StationUi.INK);
-            var line=hasShiftDown()&&!menu.preview().isEmpty()&&menu.status()!=ToolmakingMenu.REPAIR
+            var line=hasShiftDown()&&!menu.preview(true).isEmpty()&&menu.status()!=ToolmakingMenu.REPAIR
                 ?Component.literal("Batch • Uses "+menu.cost(true)+(menu.change(true)>0?" • Returns "+menu.change(true):"")):statusLine();
-            if(menu.status()==ToolmakingMenu.CHANGE_NEEDS_ROOM)line=text("status.43.short","Make room for change");
+            if(menu.quoteReady()&&menu.status()==ToolmakingMenu.CHANGE_NEEDS_ROOM)line=text("status.43.short","Make room for change");
             StationUi.line(g,font,line,8,60,imageWidth-16,menu.preview().isEmpty()?StationUi.MUTED:0xff315f40);
             if(!menu.equippedMode()){
                 int x=coreWork.visible?94:8;
@@ -230,6 +239,9 @@ public final class ToolmakingClient {
         }
 
         private Component statusLine(){
+            if(!menu.quoteReady())return text("updating","Updating preview…");
+            if(hasShiftDown()&&!menu.preview().isEmpty()&&menu.preview(true).isEmpty())
+                return text("status.43.short","Make room for change");
             if(menu.status()==ToolmakingMenu.CHANGE_NEEDS_ROOM&&menu.detail()==1)
                 return text("status.43.one","Make room for 1 stack of change");
             if(menu.status()==ToolmakingMenu.NEEDS_ROOM&&EquipmentProgress.is(menu.workpiece()))
@@ -278,24 +290,26 @@ public final class ToolmakingClient {
             boolean bulk=hasShiftDown();
             var material=menu.getSlot(ToolmakingMenu.MATERIAL).getItem();
             var lines=new ArrayList<Component>();
-            if(menu.preview().isEmpty()){lines.add(statusLine());return lines;}
-            var output=menu.preview(bulk);
-            lines.addAll(EquipmentGuide.comparison(menu.workpiece(),output,material,menu.status()==ToolmakingMenu.REPAIR));
-            if(lines.isEmpty()||Metalwork.payment(material)==null&&OmniTreatment.of(material)==null)lines.addFirst(statusLine());
-            lines.add(menu.cost(bulk)==0?text("cost.none","Uses no materials.")
-                :Component.literal("Costs "+menu.cost(bulk)+" × ").append(material.getHoverName()));
+            if(menu.preview(bulk).isEmpty()){lines.add(statusLine());return lines;}
+            var payment=Metalwork.payment(material);
             long back=menu.change(bulk);
             int bits=menu.changeNuggets(bulk);
-            var nugget=Metalwork.payment(material)==null?null:Metalwork.nugget(Metalwork.payment(material).item());
+            if((back>0||bits>0)&&payment==null)return List.of(text("updating","Updating preview…"));
+            var output=menu.preview(bulk);
+            lines.addAll(EquipmentGuide.comparison(menu.workpiece(),output,material,menu.status()==ToolmakingMenu.REPAIR));
+            if(lines.isEmpty()||payment==null&&OmniTreatment.of(material)==null)lines.addFirst(statusLine());
+            lines.add(menu.cost(bulk)==0?text("cost.none","Uses no materials.")
+                :Component.literal("Costs "+menu.cost(bulk)+" × ").append(material.getHoverName()));
+            var nugget=payment==null?null:Metalwork.nugget(payment.item());
             if(back>0||bits>0&&nugget!=null){
                 var returns=Component.literal("Returns ");
-                if(back>0)returns.append(String.format(java.util.Locale.US,"%,d",back)+" × ").append(Metalwork.payment(material).item().getDescription());
+                if(back>0)returns.append(String.format(java.util.Locale.US,"%,d",back)+" × ").append(payment.item().getDescription());
                 // A block repair is priced to the nugget and hands back the nuggets it didn't spend too (#379).
                 if(bits>0&&nugget!=null)returns.append((back>0?" and ":"")+bits+" × ").append(nugget.getDescription());
                 lines.add(returns);
                 // Change from a compressed or ordinary block comes back in the fewest items of its family (#379).
                 var stacks=Metalwork.change(material,back);
-                if(back>0&&(stacks.size()>1||!stacks.getFirst().is(Metalwork.payment(material).item()))){
+                if(!stacks.isEmpty()&&(stacks.size()>1||!stacks.getFirst().is(payment.item()))){
                     var parts=Component.literal("as ");
                     for(int i=0;i<stacks.size();i++)
                         parts.append((i>0?", ":"")+stacks.get(i).getCount()+" × ").append(stacks.get(i).getHoverName());
@@ -309,7 +323,7 @@ public final class ToolmakingClient {
         }
 
         private Component operationHelp(boolean wearing){
-            if(menu.preview().isEmpty())return statusLine();
+            if(menu.preview(hasShiftDown()).isEmpty())return statusLine();
             var help=Component.empty();
             for(var line:quoteLines())help.append(line).append("\n");
             return help.append(wearing?text("apply_help","Apply the work to the selected item while it remains equipped.")
@@ -318,6 +332,7 @@ public final class ToolmakingClient {
 
         @Override protected List<Component> getTooltipFromContainerItem(ItemStack stack){
             boolean result=hoveredSlot!=null&&hoveredSlot.index==ToolmakingMenu.RESULT;
+            if(result&&menu.preview(hasShiftDown()).isEmpty())return List.of(statusLine());
             var lines=new ArrayList<>(super.getTooltipFromContainerItem(result?menu.preview(hasShiftDown()):stack));
             if(hoveredSlot!=null&&hoveredSlot.index==ToolmakingMenu.TARGET_VIEW){
                 lines.add(text("target.worn","Equipped in %s. The item stays equipped.",menu.selectedTarget().label()));
@@ -355,7 +370,12 @@ public final class ToolmakingClient {
                 g.renderTooltip(font,font.split(operationHelp(menu.equippedMode()),Math.min(210,width-28)),x,y);
         }
 
-        @Override public void render(GuiGraphics g,int mx,int my,float dt){super.render(g,mx,my,dt);renderTooltip(g,mx,my);}
+        @Override public void render(GuiGraphics g,int mx,int my,float dt){
+            // Predicted clicks and slot updates can both arrive between ticks. Refresh the cached Apply tooltip too.
+            if(shownSequence!=menu.displaySequence()||shownReady!=menu.quoteReady()||shownShift!=hasShiftDown())syncChoice();
+            super.render(g,mx,my,dt);renderTooltip(g,mx,my);
+            renderedRevision=menu.quoteReady()?menu.quoteRevision():0;
+        }
 
         /** Keep full slot names in native keyboard narration while drawing compact direction glyphs. */
         private static final class TargetArrow extends StationUi.StationButton{

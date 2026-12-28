@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "id": "compare-partial-pickup-deltas",
+  "scope": "coppermine",
+  "kind": "practice",
+  "status": "accepted",
+  "recorded_on": "2026-12-27",
+  "title": "Measure what moved on partial pickup and full refusal",
+  "trigger": "Minecraft NeoForge ItemEntityPickupEvent Pre Post, partial pickup, full inventory, merged drop, thrower, delivery receipt, custody",
+  "guidance": "Give a Survival recipient one matching space for a pair, then retry the remaining single with a full bag. Compare slot changes and the surviving item count and identity at both contacts. In this fixture one unit moved on the first and none on the second. Both fired Pre once and skipped Post. A gifted single also disappeared into a mined pair before contact. Check actual saved destinations after restart. A missing event or vanished UUID cannot justify a refund.",
+  "evidence": [
+    {
+      "kind": "live_test",
+      "reference": "docs/evidence/conduit-pickup-638/README.md",
+      "revision": "0b0b7f88",
+      "note": "Two sequential personal teams on an isolated server. Directed playerTouch for the limited and full contacts, automatic contact for the merged three. Four ordinary stops."
+    },
+    {
+      "kind": "live_test",
+      "reference": "docs/evidence/conduit-player-save-638/README.md",
+      "revision": "7b37311e",
+      "note": "Separate injected player save advanced one inventory while the stored chunk still reported the fitted stage. Recheck write generations before relying on a summed count."
+    }
+  ],
+  "recheck": "Repeat with the target mod set after changes to ItemEntity.playerTouch, Inventory.add, merge eligibility, pickup handlers, stack components or save order. Check actual ownership in the bounded fixture. Clean stops do not establish crash safety.",
+  "tags": [
+    "custody",
+    "inventory",
+    "neoforge",
+    "pickup",
+    "merge",
+    "drop",
+    "receipt",
+    "recovery"
+  ]
+}

@@ -1,0 +1,57 @@
+{
+  "asset": "create:block/sail/canvas_lime",
+  "name": "Canvas Lime",
+  "family": "architecture.cloth",
+  "materials": [
+    "wool"
+  ],
+  "identity": "A lime canvas sail panel stretched on a square frame, read as a single taut sheet with the same cloth surface continuing across all six drawn regions. Its shape is an even 16x16 square with a slightly darker framed edge and a broad uninterrupted center.",
+  "art_direction": {
+    "composition": "Paint it as a plain sailcloth square with gentle tension, a softly darker perimeter, and a calmer lighter center. Keep the surface flat and readable, with no seams, emblems, ropes, or hardware beyond the subtle edge framing.",
+    "palette": "Bright lime green with a few slightly cooler and warmer shifts, plus muted olive shadows in the border and corners. Use a mostly even cloth tone so the sail reads cleanly at a glance.",
+    "details": "The cloth should feel tightly stretched, with the center largely uninterrupted and the edge areas carrying the only noticeable tonal structure. Let the texture show very light fibrous variation and small blocky shadow masses rather than visible weave patterning.",
+    "character": "Cheerful and utilitarian, like a well-kept work sail catching light in a clockwork harbor. The look should stay simple, bold, and legible from a distance.",
+    "surface": "Use broad, flat colour planes with only mild fibre noise and a few restrained darker contact shapes near the margins.",
+    "edge_treatment": "Make the perimeter slightly more shaded and structured than the center so the sail’s tension reads without adding extra parts."
+  },
+  "preserve": [
+    "Square sail panel silhouette.",
+    "Single continuous cloth surface across up, down, north, south, east, and west regions.",
+    "Slightly darker border framing the lighter center.",
+    "No openings, fittings, seams, or printed markings."
+  ],
+  "avoid": [
+    "Adding ropes, grommets, stitching patterns, patches, or decorative symbols.",
+    "Introducing folds that break the flat sail silhouette.",
+    "Turning any region into a separate object or hardware piece."
+  ],
+  "faces": {
+    "create:block/sail/canvas_lime": {
+      "part": "entire sail panel",
+      "direction": "A uniform lime cloth field fills the whole sprite, with a subtly darker outer band and corner shading around a lighter central expanse."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "e70403d647f9f633d78b905aac1a69606724b4b657ea9cfe0a2fb5f5d75985e2",
+    "suggested_materials": [
+      "linen"
+    ],
+    "generated": {
+      "family": "241630097185f43f9b116f6d3405095cbc80d5be595ddac1fa8448d392bc3266",
+      "materials": "3d3222707171738e85aacb6e316b1f413169d8937bf7e40250fd7884e9814d8e",
+      "identity": "ca1e1de3fa09858044fc37a03fe86318aca89f1f06b4b89167355edefe090377",
+      "art_direction": "e34bd51487d407fdc43df951c500eda01f089b504f62603b0115d58ed5f7d7e9",
+      "preserve": "4b510625d0a650218007756cca1600dfd9247b58df0cd9d9de352bced7122c5c",
+      "avoid": "c916333386538e6b84fc92faa93ab43901d8395493d488630d6fa06648fc322a",
+      "faces": "4acc3321edc5f059fb76575e3c2f8063861d172bdb3ede58a49d1d73bdd6d874",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

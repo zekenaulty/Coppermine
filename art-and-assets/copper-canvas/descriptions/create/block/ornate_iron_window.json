@@ -1,0 +1,59 @@
+{
+  "asset": "create:block/ornate_iron_window",
+  "name": "Ornate Iron Window",
+  "family": "architecture.metal",
+  "materials": [
+    "iron"
+  ],
+  "identity": "An ornate wrought-iron window with a square outer frame and a central opening, shown as a decorative grille rather than glass. The layout must keep the wide side strips and the narrower middle strip, with the opening centered and the corners wrapped in iron ornament.",
+  "art_direction": {
+    "composition": "Build it as a flat, symmetrical iron frame with a hollow center and dense corner scrollwork. Keep the outer border thick, the inner void clean, and the mid-strip read as a separate narrow brace.",
+    "palette": "Cool grey iron with darker soot in recesses, bright worn rims on exposed edges, and a stark luminous center where the opening shows through. Let the metal sit in muted midtones with only small sharp highlights.",
+    "details": "The frame should feel forged, heavy, and decorative, with small chamfers and crisp overlaps at the corners. Preserve the window’s clear square silhouette and the distinction between the wider side members and the thinner central member.",
+    "character": "Elegant but industrial, like a refined workshop casting made to look ceremonial. It should read as sturdy ironwork with a tidy, almost heraldic balance.",
+    "surface_treatment": "Use hammered planes and fine edge wear, with darker settled shadow in the inner turns of the ornament.",
+    "open_center": "Keep the center an empty cut-through; do not fill it with glass or a pane."
+  },
+  "preserve": [
+    "Square iron window frame with an open center.",
+    "Thick outer border and decorative corner ironwork.",
+    "Three-part layout with wider side regions and a narrow middle brace.",
+    "Alpha transparency around the object and through the central opening."
+  ],
+  "avoid": [
+    "Adding glass or glazing.",
+    "Adding hinges, latches, handles, or extra openings.",
+    "Changing the square silhouette or the brace placement."
+  ],
+  "faces": {
+    "create:block/palettes/ornate_iron_window": {
+      "part": "outer frame and side bars",
+      "direction": "A tall iron border with dark inner recesses and lighter worn outer edges, plus the narrow central brace running vertically through the opening. The sprite shows the frame’s decorative ironwork and the open center as transparent space."
+    },
+    "create:block/palettes/ornate_iron_window_end": {
+      "part": "end cap face",
+      "direction": "A mirrored iron face for the window’s end view, with the same square border, corner ornament, and centered empty opening. It reads as the capped profile of the same wrought frame, not a separate object."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "7b168d835986e67ba5648e373800fbdbccb9ada51564192784e81b60171f222f",
+    "suggested_materials": [],
+    "generated": {
+      "family": "23e1e3d8a77796d09f8c1cee376379cdc5aad19d13283131117c67701db738ed",
+      "materials": "856432cc663923a7e5e5abc4d782bd6060925d6329e1c77787faa31ba9388e6d",
+      "identity": "b1abf9e486fc65921d429c160cba73edb9a0b1a62725b8e172f602c352df88f0",
+      "art_direction": "4b2f4038dd1f4248309809c2a9a9ab025ba5bc77e0f3d06a876a6099db365e79",
+      "preserve": "fae000e3c9a48191de0ae45f773f7c7fab95872f740918e8eab8efb1bdea61a2",
+      "avoid": "2d61c2eba1cc23cfa12ca5233ce9ae32462e2790735bcce48f54f924d08a14a0",
+      "faces": "43d66ec6ba1c0678f41f67d0c9ce7c1fdfe24be97d7b1def328e644fbaf6c54b",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

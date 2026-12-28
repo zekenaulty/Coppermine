@@ -1,0 +1,55 @@
+{
+  "asset": "minecraft:item/glass_bottle",
+  "name": "Glass Bottle",
+  "family": "items.goods",
+  "materials": [
+    "glass"
+  ],
+  "identity": "A small empty glass bottle seen as an inventory icon, with a narrow neck, rounded shoulder and wider body tapering to a flat base. The sprite is transparent in the glass and leaves the magenta background showing through, with the mouth/opening at the top and no label, cap or contents.",
+  "art_direction": {
+    "composition": "A slim clear bottle with a short neck, a flared shoulder and a squat oval body, drawn front-on as a simple readable icon. Keep the silhouette airy and delicate, with only the glass outline and a few pale internal highlights to separate the form.",
+    "palette": "Pale cool glass with faint blue-grey streaks and a brighter rim on exposed edges, kept very light so the background reads through the bottle. Use minimal shading, reserving stronger contrast only for the lip, shoulder and base.",
+    "details": "Paint the bottle as a clean transparent container with a thin opening, soft curved shoulders and a rounded lower bulb. Let the glass edge lines and tiny highlight blocks do most of the work, with no decorative embossing or extra fittings.",
+    "character": "A plain utilitarian vial, fragile and precise, suited to alchemy or collection. It should feel light, clear and slightly reflective rather than heavy or ornate.",
+    "readability": "Preserve the bottle’s narrow neck, open mouth and wider lower chamber so it is instantly legible at small size.",
+    "lighting": "Use small local highlight shapes and gentle edge contrast, not a glossy shine or strong cast shadow."
+  },
+  "preserve": [
+    "Transparent glass silhouette with visible empty interior",
+    "Open mouth at the top",
+    "Narrow neck above a wider rounded body",
+    "Flat base and compact inventory-icon proportions"
+  ],
+  "avoid": [
+    "Adding a cork, stopper, handle or label",
+    "Turning it into a filled potion bottle",
+    "Opaque glass or heavy metal trim"
+  ],
+  "faces": {
+    "minecraft:item/glass_bottle": {
+      "part": "whole bottle icon",
+      "direction": "A slender clear bottle outlined by pale glass edges, with the mouth open at the top, a short neck, a rounded shoulder and a wider lower body tapering to a flat base. The sprite shows only the bottle form and internal transparency, with no cap or contents."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "74a78031ec15c53f1c5624395a4423dc8d98bb8765912e10e814542523b028be",
+    "suggested_materials": [],
+    "generated": {
+      "family": "8142ae713c28a08935652aaa62d5eb50946115cd67cc060f8a40bb7a3c0d728c",
+      "materials": "aa4ba403ec64a6d050346d7da04ebb3a89bad28b6c0260f77fcfb30e0ddf671a",
+      "identity": "3a58aba71496063c8f835f1e13cadc74a98bd65e7dbed606090a64328df85a20",
+      "art_direction": "bdf24c114e743115594ca6cdd31f56a8aff7fa34a18851aa428b8d8a0285eb7d",
+      "preserve": "16e395d862a89fc3fde3856f3c73416a3cc36be3532b5a056539e31cc122e122",
+      "avoid": "2cb43bd91dd711e37bf8b3631a165679d07a878f0ccb8461996c650246d6460a",
+      "faces": "2df30b6d8a444566d018cb641386334de35be183c3c532ab9277397454c9c73a",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

@@ -1,0 +1,57 @@
+{
+  "asset": "minecraft:entity/squid/glow_squid",
+  "name": "Glow Squid",
+  "family": "creatures.monsters",
+  "materials": [
+    "organic",
+    "skin"
+  ],
+  "identity": "A glow squid skin with a rounded central body and eight short tentacles arranged beneath it, plus the glowing side spots and eye-like highlights the creature relies on for recognition. The body is viewed front-on in its unfolded skin layout, with the tentacles spread as separate narrow strips around the lower half.",
+  "art_direction": {
+    "composition": "Compact aquatic body in deep teal with luminous aqua highlights, built from soft rounded planes and narrow dangling tentacles. The layout keeps the squat torso dominant and the lower appendages evenly spaced and readable.",
+    "palette": "Dark blue-green base with medium teal form planes and bright mint-cyan glow accents, all subdued by the pack’s even hand-painted lighting. Use richer glow on the marked spots and cooler shadow in the body folds.",
+    "details": "Paint the body as a smooth, bulbous squid torso with darker underside shading and brighter teal edges where light catches. Keep the tentacles short, cylindrical, and slightly tapered, with a few glowing flecks or bands that make them feel bioluminescent rather than glossy.",
+    "character": "Quietly eerie and deep-sea luminous, with a calm floating silhouette and a soft mechanical clarity to the glow markings. The result should feel readable at a glance in water, more elegant than monstrous.",
+    "glow_treatment": "Let the mint-cyan accents read as internal bioluminescence embedded in the body and tentacles, not as painted stripes sitting on top.",
+    "shape_language": "Keep the forms rounded, compact, and slightly chunky, with no sharp fins or extra appendages beyond the eight tentacles."
+  },
+  "preserve": [
+    "One central squid body with eight tentacles below it.",
+    "Front-on skin layout with each tentacle kept as a separate narrow strip.",
+    "Glow-squid recognition cues: dark teal body, bright aqua glow patches, and the overall compact octopus-like silhouette."
+  ],
+  "avoid": [
+    "Adding fins, armor, shell plates, or extra limbs.",
+    "Turning the glow into halos outside the body shape or adding face features that are not present.",
+    "Making the tentacles long, thin, or tangled beyond the original compact layout."
+  ],
+  "faces": {
+    "minecraft:entity/squid/glow_squid": {
+      "part": "body",
+      "direction": "The body is a rounded teal torso painted across all six faces of the box, with darker blue-green mass in the shaded areas and brighter aqua on the upper and side planes; the face openings are only the creature’s implied front features and there are no hard shell edges. By part: body: The main squid body is a smooth rounded mass in deep teal, with soft form shading and bright bioluminescent patches that make it feel alive in dark water; tentacle0 + tentacle1 + tentacle2 + tentacle3 + tentacle4 + tentacle5 + tentacle6 + tentacle7: The eight tentacles are short dangling limbs, each a narrow painted strip with darker teal sides and small mint-cyan glow accents, kept evenly spaced and clearly separate."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "f45f2bb085bf3edd4968ee77fed2a2c7599391ce1b098732e844dece10a837bc",
+    "suggested_materials": [
+      "bioluminescent_organic"
+    ],
+    "generated": {
+      "family": "e5f8ce66c0d19993ab67e25ae679d3c9b92c2316490b7370b577fd016e8489f1",
+      "materials": "36b7989ebaf56267cacf468825ea73bf2ff5a89a4970bbff52ff0030333dcebf",
+      "identity": "a3e85639d96228fff113d987448784ff8c5dd7873ef0c956a26957f3a25949f2",
+      "art_direction": "e6df1814f66702ff1a0c4c3a7b5ca532e7a6fcf6ddb1813a1f481617ab911c1f",
+      "preserve": "a1c8a84b2b2f613b1326c1f2342a697d0ea497ff6f770fe01aced840d81f4f42",
+      "avoid": "e58696748b119dd0f14e8a5c912290575851bc3e63817cbbf0586f6c906507e2",
+      "faces": "f09607b1a5cdc2fa831990fa7d2289363c1965f21b96ce9894936276d17b163a",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

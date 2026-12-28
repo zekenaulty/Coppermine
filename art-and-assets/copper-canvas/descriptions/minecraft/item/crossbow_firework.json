@@ -1,0 +1,62 @@
+{
+  "asset": "minecraft:item/crossbow_firework",
+  "name": "Crossbow Firework",
+  "family": "items.tools",
+  "materials": [
+    "honey_oak",
+    "forged_iron",
+    "paper",
+    "redstone"
+  ],
+  "identity": "A small inventory icon of a loaded crossbow with a firework bolt, shown diagonally with the stock at lower left, the bow at upper right, and the firework nestled along the front. The weapon keeps its compact silhouette, dark central limb, pale loaded strip, and the short protruding bolt that identifies the fired-ready state.",
+  "art_direction": {
+    "composition": "Paint it as a tight diagonal tool icon with a warm wooden stock and pale metal fittings framing a dark crossbow body. Keep the firework load readable as a small attached bundle at the front rather than a separate object floating nearby.",
+    "palette": "Deep brown wood, cool graphite iron, off-white paper wrap, and a small red accent for the firework tip. Use strong contrast in the center and quieter midtones on the stock so the loaded state pops at thumbnail size.",
+    "details": "The sprite reads as a crossbow with a curved upper limb, a central body, and a short forward bolt carrying the firework charge. Preserve the dark diagonal spine, the lighter grip and stock areas, and the small square-ish load at the front edge.",
+    "character": "Utilitarian and slightly rugged, like a field-modified weapon with a clever mechanical payload. Give it crisp engineering lines and a few worn highlights, but keep the object compact and instantly legible.",
+    "shadowing": "Use two bold shadow masses to separate the crossbow body from the stock and limb, with only small contact shadows around the load and joints.",
+    "surface_treatment": "Let the wood show straight grain and slight planed facets, while the iron parts stay matte with sharp worn edges and tiny dark seam lines."
+  },
+  "preserve": [
+    "Diagonal crossbow silhouette and compact inventory-icon framing.",
+    "Firework-loaded state with the attached projectile at the front.",
+    "Dark central body with lighter wood framing and a pale wrapped/loading strip.",
+    "The short protruding front bolt and the visible separation between stock, limb, and load."
+  ],
+  "avoid": [
+    "Adding strings, sights, or extra mechanisms not present in the sprite.",
+    "Turning the firework into a halo, explosion cloud, or detached projectile.",
+    "Changing the loaded orientation or widening the weapon into a full-screen object."
+  ],
+  "faces": {
+    "minecraft:item/crossbow_firework": {
+      "part": "inventory icon",
+      "direction": "A diagonal crossbow seen in flat icon form, with a brown wooden stock and grip at the left-lower area, a dark iron-like body running through the center, and the bow/limb reaching toward the upper right. A small pale firework load sits on the front section with a short bolt protrusion, and the sprite includes tiny bright pixels for wear and separation between pieces."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "Whether the front load is meant to read as a wrapped firework or a bundled bolt tip at thumbnail scale."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "820cdc217926f5bbf54424d98ccb75b5167344eaf620e036bf843e774a68ec37",
+    "suggested_materials": [
+      "paper-wrapped firework casing"
+    ],
+    "generated": {
+      "family": "1dc3bb4c3611f87f2cc2b447a9844fdf7dea7005da1d7eb0a3de11d7afb17c55",
+      "materials": "4e6e7dbbc7cb1adf4bc7b4c5c39e5e6d40c81b52a5ebe3196d5fb80e1153d404",
+      "identity": "bb32d4f7731b02eddfb1a6d7c00b157b3187a8deef2321b2726f43e17feebc85",
+      "art_direction": "34ef61dff694a8c646b2a258747fa6e3fe8724bbdd8acbca348543c5b9553655",
+      "preserve": "0051176ddfdf8515666ac4c67510ba4752c2b0313c9d84e494618b1c7f221be2",
+      "avoid": "0063a7c244478f767198dc12bbe20588f1e6cd18466303329145cf3fb56bc115",
+      "faces": "8e1a2b6d701462cb6c00b4d7d167af6a6ccd90f14bf44a7d470d7df6726759a6",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4a91a3df2d71ae0f8ddfc213bccc47dd7691a05368d8d3e18b734b3540a3f70b"
+    }
+  }
+}

@@ -1,0 +1,57 @@
+{
+  "asset": "minecraft:entity/villager/profession_level/emerald",
+  "name": "Emerald",
+  "family": "creatures.folk",
+  "materials": [
+    "crystal",
+    "organic"
+  ],
+  "identity": "A villager profession badge icon shaped as a tiny emerald, used as the villager's career-level emblem. It is a small, isolated gem sprite with transparent empty space around it and no other parts or markings.",
+  "art_direction": {
+    "composition": "A single small faceted gem with a compact angular silhouette, painted front-on as an icon rather than a block or item. Keep it visually centered as a tiny badge element with the rest of the texture empty.",
+    "palette": "Bright emerald green with a cool pale mint highlight and a lighter aquamarine edge sparkle, set against transparency.",
+    "details": "The gem should read as a polished emerald with a few crisp facets and a simple shaded body. The icon stays minimal, with no frame, text, border, or extra ornament beyond the tiny jewel shape.",
+    "character": "Neat, bright, and prestigious, like a tiny career insignia for a village professional.",
+    "finish": "Use clean faceted highlights and a slightly darker green core to give the gem a cut-stone look.",
+    "space": "Leave the sprite otherwise empty, preserving the large transparent area around the icon."
+  },
+  "preserve": [
+    "A single small emerald-shaped emblem.",
+    "Transparent empty space around the emblem.",
+    "The icon-like scale and isolated placement."
+  ],
+  "avoid": [
+    "Any additional symbols, borders, or lettering.",
+    "Turning it into a full block, item stack, or wearable piece.",
+    "Adding metal settings or a container around the gem."
+  ],
+  "faces": {
+    "minecraft:entity/villager/profession_level/emerald": {
+      "part": "emblem gem",
+      "direction": "A tiny faceted emerald icon with a bright green body, pale mint highlight, and a small light edge sparkle, sitting alone in the lower-left area of the canvas. By part: robe: A tiny career emblem gem on the robe layer, shown as a polished emerald badge with bright green facets and a pale highlight; everything else in the layer remains empty."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "b353015dc33b0e193e9e0a97b0242c772fb44688ae953057ab9c3e1a00a28649",
+    "suggested_materials": [
+      "crystal"
+    ],
+    "generated": {
+      "family": "8c6cfbe9005638c555a2ae2fb007d583396ec618959c09c5b9060d6dfcd3c63a",
+      "materials": "c6cf2d9332fe5d0ca287c4064cf8d6b5a02d606816f15f878d30dd2a4e54c2b3",
+      "identity": "6ddad73a1f18cda36a4ea84d2bf376362c118b27abd7e200de692f0c7eead905",
+      "art_direction": "a5858097c37ae02b39f1752ce44af1c7cd94e45d6835ae62d99c047dcdbcede4",
+      "preserve": "4400dc4d3890a1ac65c41357f672078546472a7738df10353f9fd4f3450ce0ff",
+      "avoid": "d3db7afa77fa31529e35b669f7d19714f4b453f7cbccffe62900abba27d38ac6",
+      "faces": "53e9b62ecde4c6b6d50c3aa79aa2d0a8995b151700640d300ec6040da86deb36",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

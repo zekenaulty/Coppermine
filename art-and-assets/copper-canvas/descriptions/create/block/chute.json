@@ -1,0 +1,70 @@
+{
+  "asset": "create:block/chute",
+  "name": "Chute",
+  "family": "machinery.create",
+  "materials": [
+    "forged_iron"
+  ],
+  "identity": "A Create chute: a square metal funnel block with a hollow opening and tapered sides, plus a larger chute variant with a broader top and visible side panel structure. The small hole texture is a plain centered square opening, while the large version keeps the same chute silhouette with the opening implied by its frame layout.",
+  "art_direction": {
+    "composition": "Build it as a compact square metal funnel with a dark central void, framed by thick iron edging and slimmer ribbed side bands. Keep the small chute as a tight inset ring and the large chute as a broader faceted casing with a flatter face and heavier lower body.",
+    "palette": "Cool graphite and charcoal iron with pale worn edges, soft mid-grey highlights, and deep black interior voids; keep the tones restrained and mechanical rather than bright. Use only slight value shifts to separate frame, ribs, and opening.",
+    "details": "The main chute texture shows a square frame around a deep black center on the dedicated hole sprite, and the block texture wraps a boxed metal shell around that opening. The large chute adds a broader upper cap, darker side bands, and a stronger lower face, all in crisp industrial iron.",
+    "character": "Sturdy, utilitarian, and slightly worn, like a hand-built factory funnel made for moving items cleanly between machines.",
+    "surface_handling": "Paint flat hammered planes with thin chamfers and a few small edge nicks; keep shadows as simple blocky shapes, not heavy grime.",
+    "opening": "Make the opening read as a clean, straight-sided void with a hard rim, never as a pipe or socket."
+  },
+  "preserve": [
+    "Square chute form with a centered hollow opening.",
+    "Small chute and large chute remain clearly distinct in size and silhouette.",
+    "The frame, side bands, and lower body keep the same positions as the original layout.",
+    "No extra ports, hinges, handles, or markings."
+  ],
+  "avoid": [
+    "Do not turn the opening into a grate or mesh.",
+    "Do not add bolts, labels, warning stripes, or decorative trim.",
+    "Do not soften the silhouette into a rounded tube."
+  ],
+  "faces": {
+    "create:block/chute": {
+      "part": "up, down",
+      "direction": "The chute’s top and bottom appear as a square rim around the hollow center, with the frame tightening neatly around the opening and reading as a recessed funnel mouth."
+    },
+    "create:block/chute_hole": {
+      "part": "up, down",
+      "direction": "This sprite is the exposed chute opening itself: a plain centered black square cut into a thin grey iron rim, with no extra hardware."
+    },
+    "create:block/chute_large": {
+      "part": "up, down",
+      "direction": "The large chute’s top and bottom show a broader square face with a central recessed area, framed by a heavier iron border and a more substantial block-like casing."
+    }
+  },
+  "shared": [
+    "create:block/industrial_iron_block",
+    "create:block/industrial_iron_block_top"
+  ],
+  "uncertain": [
+    "The shared industrial iron block textures may supply the metal family’s broader surface language, but the chute itself should remain visually distinct and simpler."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "47d219c28d2848da565ab85fd10d067706d04a4763da2ff53f769f12f6822a6a",
+    "suggested_materials": [
+      "cast_steel"
+    ],
+    "generated": {
+      "family": "61fc734af76956d332587ffa16d1e4a9541cfec0fa2f5eff9505e5b03370f584",
+      "materials": "2dd9c795d65e460a202a8f58d60957f0708873dcd517ee8baac110e85fc2bfe5",
+      "identity": "b06269472322591c2691d44a4d1011229cc12e07ca943643dfcf9f6a634ad125",
+      "art_direction": "53c02437299943306710fefbea6ef8453efe9151c9df870b4cf37244236d95bd",
+      "preserve": "fe738b10bdac53cd46e5eadf831b245ed891b46fddce9ea3200594a99b5f8da7",
+      "avoid": "c05432958e71971fc985fedae58fe4279de5b97c937f4fbed8f8ac93a4052a5d",
+      "faces": "0651364c9e8290336278b584dc08962a5704a8d376d07492befb9b5464a4b230",
+      "shared": "30ecb3ed153a55647ac0579f250f9f22efc3da7f00954524eadcae15902fddde",
+      "uncertain": "1ef6da93544a1881ef274f1f5e75799763cd6092da66c3b0eb311f848bbd185f"
+    }
+  }
+}

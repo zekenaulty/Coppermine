@@ -1,0 +1,68 @@
+{
+  "asset": "create:block/veridium",
+  "name": "Veridium",
+  "family": "terrain.rock",
+  "materials": [
+    "stone"
+  ],
+  "identity": "A natural veridium stone block, read as a mottled mineral surface rather than a shaped machine part or crafted ornament. It is a full cube texture family with no openings, hardware, or directional features beyond subtle tonal variation.",
+  "art_direction": {
+    "composition": "Evenly distributed angular stone patches in a compact mosaic, with soft blocky clusters and scattered lighter chips. Each variant should stay abstract and repeating, with no strong motif or edge emphasis.",
+    "palette": "Deep teal-green stone with cooler blue-green shadows and small pale mint highlights. Keep the overall value close and muted, with only gentle contrast between stone fragments.",
+    "details": "Use quiet chipped facets, irregular pixel clusters, and a few brighter mineral flecks to suggest a hardy green rock. The four textures should feel like closely related random stone variants, each distinct only in the placement and size of its lighter inclusions.",
+    "character": "Solid, cool, and mineral-rich, like weathered underwater stone or oxidized bedrock. It should feel natural and usable as a terrain block, not decorative.",
+    "surface_rhythm": "Break the surface into small uneven plates with soft seams and occasional larger patches, avoiding any obvious repeating stripe or ring.",
+    "variant_separation": "Make the four sprites differ only by shuffled cluster placement and slight shifts in highlight density, while preserving the same overall palette and roughness."
+  },
+  "preserve": [
+    "A plain full-block natural stone look with no carved features, openings, or borders.",
+    "The teal-green veridium color family and its mottled, mineral-speckled appearance.",
+    "The four texture variants as closely related stone surfaces rather than different materials."
+  ],
+  "avoid": [
+    "Any metallic shine, crystals, seams, or crafted paneling.",
+    "Large-scale patterning, symbols, veins that read as a specific shape, or high-contrast noise.",
+    "Adding edges, corners, or hardware that would make the block feel engineered."
+  ],
+  "faces": {
+    "create:block/palettes/stone_types/natural/veridium_0": {
+      "part": "stone surface variant A",
+      "direction": "An even mottled mineral rock face with dark teal ground, scattered lighter green chips, and a few soft blocky patches of pale mint. No openings, no glass, and no separate frame or inset element."
+    },
+    "create:block/palettes/stone_types/natural/veridium_1": {
+      "part": "stone surface variant B",
+      "direction": "A similarly dense green stone mosaic with slightly different cluster placement, including a few brighter flecks and broader dark patches. It stays a flat natural rock texture with no functional features."
+    },
+    "create:block/palettes/stone_types/natural/veridium_2": {
+      "part": "stone surface variant C",
+      "direction": "A mottled veridium stone face with irregular square-ish chunks, subdued shadowing, and sparse pale mineral highlights. The sprite remains purely geological, with no openings or hardware."
+    },
+    "create:block/palettes/stone_types/natural/veridium_3": {
+      "part": "stone surface variant D",
+      "direction": "A final closely related green rock pattern with shuffled mineral patches and slightly calmer contrast than the others. It should read as the same natural stone family, plain and uninterrupted."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "5ee3ad113b60b507335c5a91d526f45b6eb407e9e2fec348af2a8d212baf068c",
+    "suggested_materials": [
+      "veridium"
+    ],
+    "generated": {
+      "family": "add9af30e553a96e1e8123e64fe634a18e826222871306fe5128db4339de9f24",
+      "materials": "055ef6a5030cff1d5ab2e6a20bebad1cbc2e59179318e9d5b78d9f1140ac1360",
+      "identity": "f521fadd6dfdcf9615f84a4888936fec65ef4ba8116ed8f9907bafb96de256cd",
+      "art_direction": "f4960bb6adce3e59abbcd382253ed1fd955509c6461b038033df408ed2d8f0a2",
+      "preserve": "3a51a1aee990c4a00a369764cf679aabbb44146d17762906fc58d16149395d36",
+      "avoid": "6856549a33ddcea173d84bec9404a6be709473672e7b6ea686954aa746da2b98",
+      "faces": "fe021f9bef5b7371c87a2915689f4ee371d876e81514d87fcbde0743642357bd",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "asset": "minecraft:entity/wolf/wolf_armor_crackiness_medium",
+  "name": "Wolf Armor Crackiness Medium",
+  "family": "effects.overlay",
+  "materials": [
+    "iron"
+  ],
+  "identity": "Wolf armor crackiness medium: a thin overlay layer of worn damage marks for the wolf armor skin, with scattered fractured spots and no full body shape of its own. It reads as a sparse medium-crack state, mostly empty with a few broken clusters placed on the wolf-armor pieces.",
+  "art_direction": {
+    "composition": "A nearly empty overlay with small angular crack clusters and a few isolated specks, arranged to sit on the wolf armor without changing its silhouette. The marks are irregular and broken, with open space dominating the sprite.",
+    "palette": "Flat dark charcoal cracks against the transparent field, with a few lighter grey chips and edges for worn fracture highlights.",
+    "details": "Keep the crack marks sparse, jagged, and mechanically crisp, with the medium damage state clearly readable at a glance. Let the clusters feel like stressed metal or hard shell fracture lines, not dirt or camouflage.",
+    "character": "Functional and damaged, like a precise workshop coating that has been stressed and flaked along impact points. The look should be cold, tough, and readable rather than decorative.",
+    "marking_shape": "Use small branching crack clusters with angular bends and tiny separated flecks, leaving large stretches of empty space between them.",
+    "readability": "Preserve the original medium-crack distribution and density so the armor state remains instantly recognizable."
+  },
+  "preserve": [
+    "The sprite is an overlay made only of crack marks on transparency.",
+    "The medium crack density and sparse placement of the fracture clusters.",
+    "The overall silhouette remains empty except for the marks themselves."
+  ],
+  "avoid": [
+    "Any full armor body, wolf anatomy, or added hardware.",
+    "Dense coverage, decorative patterns, or large filled regions.",
+    "Changing the crack marks into text, symbols, or seams."
+  ],
+  "faces": {
+    "minecraft:entity/wolf/wolf_armor_crackiness_medium": {
+      "part": "damage overlay",
+      "direction": "Sparse crack clusters and isolated chips scattered across the square, with jagged charcoal fracture lines and a few pale grey stress flecks, all on transparent empty background; no opening, glass, or fire. By part: real head: The head portion of the overlay has only a few tiny fracture marks, thin and broken, leaving most of the area empty; upper body: The upper body portion carries a small cluster of medium cracks with dark central splits and lighter chipped edges; body: The body portion shows the densest crack cluster in the layer, still sparse overall, with branching fracture marks and scattered specks."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "9329ba095d9cb1390752858ee2975b79c1c6ae95d009cd1120d956ff48304d1b",
+    "suggested_materials": [
+      "darkened_steel"
+    ],
+    "generated": {
+      "family": "cdf8029dbf584b6200a824c8edf254fcf0668eb1da350fb4df05a9d22d11487d",
+      "materials": "856432cc663923a7e5e5abc4d782bd6060925d6329e1c77787faa31ba9388e6d",
+      "identity": "04af6047a6b296fc207c367d268f726cea8198bee0ef3204f8b80fa2f9d8df1d",
+      "art_direction": "1ff0764404a33cf0ed2e775607d461ef642e56cefc927d1cae8828d35a652047",
+      "preserve": "53f574bea31a209f294fcf5210c156b9089ab414289918a6232d386366841af1",
+      "avoid": "b055d2cad828d3690ed9a14f15fa5092e49f28a2c4e08db3e361cc8165075042",
+      "faces": "e05169bd7166a990063e0b6047d460be9b0596928f58349b9b60701baec0c62b",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

@@ -1,0 +1,58 @@
+{
+  "asset": "coppermine:item/tin_fines_pile",
+  "name": "Pile of Tin Fines",
+  "family": "items.materials",
+  "materials": [
+    "iron",
+    "andesite_alloy"
+  ],
+  "identity": "A small piled heap of tin fines, shown as an irregular mound of tiny metallic fragments with a little higher crest near the upper center and loose broken edges all around. It reads as a single inventory pile with transparent background, no container and no attached parts.",
+  "art_direction": {
+    "composition": "Build the pile as overlapping angular specks and chips that cluster into a compact mound, with a few brighter top facets and darker tucked-under pieces to suggest depth. Keep the silhouette soft and uneven, not a neat cone, so it feels like loose granular stock.",
+    "palette": "Pale cool tin-grey with slate-blue shadows, soft off-white highlights, and a few muted darker graphite notes in the recesses.",
+    "details": "Use crisp faceted shards and fine broken strokes to imply many small metal grains catching light at different angles. Let the center mass be slightly brighter than the outer ring, with small contact shadows only where fragments overlap.",
+    "character": "Cold, utilitarian, and slightly dusty-looking despite the metallic sheen; a modest workshop material rather than a precious metal.",
+    "lighting": "Keep the lighting even and front-facing, with only tiny shadow wedges between chips and no glow or sparkle."
+  },
+  "preserve": [
+    "Single loose heap of tin fines with no added tools, vessel, label, or border.",
+    "Irregular mound silhouette with a higher central crest and scattered lower edges.",
+    "Transparent background and a single inventory-style sprite."
+  ],
+  "avoid": [
+    "Do not turn the pile into nuggets, ingots, ore chunks, or a poured liquid.",
+    "Do not add a bowl, sack, tray, or any other container.",
+    "Do not introduce text, symbols, or decorative trim."
+  ],
+  "faces": {
+    "coppermine:item/tin_fines_pile": {
+      "part": "The entire sprite is the loose heap itself, with the upper facets forming the top of the mound and the lower fragments tapering into the edge.",
+      "direction": "As a flat inventory icon, paint the pile as a clustered mass of tiny tin chips and powdery fragments, with brighter exposed faces on top and darker packed pieces underneath. Leave the background empty and do not imply a container or surface."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "Whether the brightest upper chip is a highlight or a slightly warmer tin-tarnish note."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "981bda8707826243edbe647b32811dc9f9e26cf3ed76608d0ea69a97c3e93837",
+    "suggested_materials": [
+      "tin"
+    ],
+    "generated": {
+      "family": "e88d53dd0f2c744db39f1e1f78b4f431256ef1acdae1b6a531a5ed8beca21e29",
+      "materials": "532011347486758a892b74f17f00dddc2c4f1b1d62e70d1899d34f61bfa848d5",
+      "identity": "9d86a95eae3cc20786ab483695baf76c74d50505b9015b6e6620db2c160fdb9b",
+      "art_direction": "67c0a1aba51502bb1bad5920561ab23e1b5dc17bc1d8a1fada61003d263b1b6e",
+      "preserve": "7eacf698bf67f874c0d26b2ef0e254194ef06a49c5d49de8c9b14f3895be524b",
+      "avoid": "5cc43d79f64be741d3c70f6e64f7a05e0f2f42843fe84a2ca374ca1eb19b4a80",
+      "faces": "f87ce93d84441acbf9a336495f43a4a09e76d40ca1223b1ebb66b45b594fbc2b",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "6034d0ce0a378964f3f836592e6751a9fd674d338669cecedabddf017b672d38"
+    }
+  }
+}

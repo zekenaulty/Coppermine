@@ -1,0 +1,57 @@
+{
+  "asset": "minecraft:entity/zombie_villager/profession/librarian",
+  "name": "Librarian",
+  "family": "creatures.folk",
+  "materials": [
+    "skin",
+    "wool",
+    "paper"
+  ],
+  "identity": "A zombie villager librarian skin layer with a red cap and a pale librarian robe/apron accent.",
+  "art_direction": {
+    "composition": "Paint the hat as a compact red cloth cap with a darker band and small pale trim accents, keeping the blocky folded shape and its separate little top and side panels. Paint the robe as a light librarian garment with cream and grey folds, leaving the underlying zombie villager body to show through elsewhere.",
+    "palette": "Use deep brick red, wine red, and muted maroon for the hat, then soft parchment cream, ash grey, and a little cool beige for the robe. Keep the finish matte with gentle shaded planes and small bright edges on folds.",
+    "details": "The hat should read as a simple square-headed cap with a narrow brim-like band and tiny light highlights on the fold edges. The robe should feel like a tidy library garment, with restrained vertical and diagonal cloth folds and a slightly heavier lower hem.",
+    "character": "Quiet, scholarly, and a little worn, like a zombified bookkeeper who still keeps his hat straight.",
+    "shape_language": "Keep the silhouettes blocky and legible, with crisp corners and only a few folded cloth breaks.",
+    "paint_treatment": "Use bold shadow shapes under overlaps, then soften them with subtle midtone shifts so the cloth still feels hand-painted."
+  },
+  "preserve": [
+    "The object is the librarian profession skin layer for a zombie villager.",
+    "The hat is the upper head piece and the robe is the torso garment layer.",
+    "No new openings, tools, or extra wearable parts should be added."
+  ],
+  "avoid": [
+    "Do not turn the robe into a book, satchel, or patterned garment.",
+    "Do not add symbols, text, buttons, or trim that is not implied by the sprite layout."
+  ],
+  "faces": {
+    "minecraft:entity/zombie_villager/profession/librarian": {
+      "part": "hat",
+      "direction": "A compact red cloth headpiece with a darker lower band, pale folded highlights, and a few small separated panels that suggest the cap’s top and side wrap. By part: hat: The hat is the librarian’s red cloth cap, painted as a worn, squared head covering with a darker band and light fold edges; robe: The robe is the librarian’s pale garment layer, painted as a simple hanging cloth with soft folds and a restrained lower hem."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "60f30b62174ada5116402810b05d94e05366c42da9a12da26c41b92e6b897538",
+    "suggested_materials": [
+      "linen"
+    ],
+    "generated": {
+      "family": "8c6cfbe9005638c555a2ae2fb007d583396ec618959c09c5b9060d6dfcd3c63a",
+      "materials": "f7cc4ff24eb0f5a95009042da249841d579d7e78058a176e35e8562b4fe90348",
+      "identity": "0b9a23b508daddcbfe2c012d8b8df7d26235d0e42ebfb76805e61a2b7011b1ac",
+      "art_direction": "ab1ae8ef3176e1bca67e7dcd24923b6d10e4079587f98e4a97d54c0dbde16af2",
+      "preserve": "c77f09b915f4740f4ea4c1a887c7c1f1e8c54900143bef1c3ca99d4df9cecab2",
+      "avoid": "15cd68d89aede63d08d43fab965720c63860832a2a47e24f78452562f3056c61",
+      "faces": "fae6f66126dfb6db052fa3b695b622b5f913ab9e9043eee5d031a5bf8b7230f5",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

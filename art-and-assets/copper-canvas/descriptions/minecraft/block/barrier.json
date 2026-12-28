@@ -1,0 +1,58 @@
+{
+  "asset": "minecraft:block/barrier",
+  "name": "Barrier",
+  "family": "items.goods",
+  "materials": [
+    "redstone",
+    "iron"
+  ],
+  "identity": "A barrier sign: a hollow square-red frame with a diagonal inner slash, floating on a transparent field. Its silhouette is a crisp 16x16 warning glyph with no other parts, and the center must remain empty/see-through.",
+  "art_direction": {
+    "composition": "Keep the flat emblem centered and bold, with the outer square ring and the inner diagonal stroke drawn as separate graphic shapes. Use chunky angular facets and a clean outline so the mark reads instantly at inventory scale.",
+    "palette": "Deep red with hot scarlet accents, a little darker in overlaps and corners, against full transparency. Keep the colour vivid and simple, with only slight variation inside the strokes.",
+    "details": "Paint the outer frame as a thick red square border and the inner slash as a smaller stepped diagonal band, both with clean pixel corners. Leave the middle and all surrounding space empty so the sprite reads as a pure barrier symbol.",
+    "character": "Tense, alert, and mechanical, like a hazard glyph stamped in powered red metal. It should feel rigid and unmistakable rather than decorative.",
+    "edge_treatment": "Give the red strokes a subtle beveled look through darker inner seams and brighter outer edges, but keep the shape flat and icon-like.",
+    "transparency": "The transparent center must stay fully open, with no fill, haze, or background block."
+  },
+  "preserve": [
+    "A single centered square-loop barrier emblem.",
+    "The diagonal inner slash crossing the hollow center.",
+    "Transparent cutout around and inside the symbol.",
+    "Overall red warning-glyph silhouette and proportions."
+  ],
+  "avoid": [
+    "Any extra letters, runes, bolts, or frame hardware.",
+    "Turning it into a solid block or filling the center.",
+    "Perspective, shadowed background, or scene elements."
+  ],
+  "faces": {
+    "minecraft:item/barrier": {
+      "part": "entire icon",
+      "direction": "A hollow red square ring with a stepped diagonal slash inside, all isolated on transparency; the sprite shows only the warning mark and empty cutout space."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "4be379ebaba66a3960337691c205e34c5c825ee04c8f9bcc378ba782815aaac3",
+    "suggested_materials": [
+      "glowing_redstone"
+    ],
+    "generated": {
+      "family": "8142ae713c28a08935652aaa62d5eb50946115cd67cc060f8a40bb7a3c0d728c",
+      "materials": "31d759a771773d85ed904cf3d376c6976e47e2899f8c0762b7806266a4a7dbb9",
+      "identity": "4d3618c60742a2737253cba064de705d0a888f2324bc33931caf69e87b77364b",
+      "art_direction": "8fdff20f1b15d2c57459f5435e5f284609855b0812e172b437998d0a75107b5b",
+      "preserve": "35fe6f48e47bab512bd69cdf9f26c3466e928064ce88cde89c45eb89794554ee",
+      "avoid": "c39652a12ff69316a24d55ede56d31e6cdf1b76c869c63d3b7d8d0f9a53bc28c",
+      "faces": "4077af4eb82e7f02cedf97a8101148fd3d144e52bdc6ba98f7446d95ff9142e6",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

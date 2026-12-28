@@ -1,0 +1,58 @@
+{
+  "asset": "minecraft:block/raw_iron_block",
+  "name": "Block of Raw Iron",
+  "family": "terrain.ore",
+  "materials": [
+    "stone",
+    "iron"
+  ],
+  "identity": "A block of raw iron: an irregular mineral block made of mottled iron-bearing lumps with no openings, fittings, or separate parts. Its silhouette is a full cube-like block texture that reads as packed ore rather than finished metal.",
+  "art_direction": {
+    "composition": "Paint it as a dense field of earthy host rock interrupted by scattered pale iron nuggets and larger raw clumps, all packed edge to edge with no patterning beyond the natural scatter. Keep the surface chunky and mineral, with softly faceted blotches and small shadowed gaps between deposits.",
+    "palette": "Warm brown host tones with salmon-peach raw iron highlights and a few muted tan and grey notes, under even neutral light. The iron spots should feel brighter and slightly cleaner than the surrounding matrix, but still rough and unrefined.",
+    "details": "Preserve the blocky, evenly tiled mineral scatter and the impression of a solid ore mass with no frame, seams, or mechanical parts. Let the clumps vary subtly in size and shape so the block reads as natural raw iron embedded in rock.",
+    "character": "Rough, heavy, and newly unearthed, like a chunk of ore washed free of soil but not yet refined. It should feel valuable and geological rather than polished or manufactured.",
+    "surface_treatment": "Use chunky angular facets and a few bold shadow shapes to separate the larger raw iron lumps from the darker matrix.",
+    "readability": "Keep the brightest pale deposits distinct enough to read at a glance from gameplay distance, while avoiding a noisy speckle texture."
+  },
+  "preserve": [
+    "Solid cube block with no hollow areas.",
+    "Irregular scattered raw-iron clumps across the whole texture.",
+    "Earthy mineral body surrounding the clumps.",
+    "No added hardware, seams, labels, or openings."
+  ],
+  "avoid": [
+    "Do not make it look like a metal ingot, machine part, or polished block.",
+    "Do not introduce repeating motifs, rings, or crystalline geometry.",
+    "Do not add cracks that imply a breakable overlay or a separate casing."
+  ],
+  "faces": {
+    "minecraft:block/raw_iron_block": {
+      "part": "full block surface",
+      "direction": "A dense mosaic of brown mineral matrix with scattered pale salmon raw-iron lumps and a few larger cloudy deposits, painted as an even ore field with soft faceted edges and small dark separations between clumps."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "ff62d575b62dc20d64027e4f82c1a0d98eea4e87295466da61a2f9ed61201046",
+    "suggested_materials": [
+      "raw_iron"
+    ],
+    "generated": {
+      "family": "32c8e5002cb26ed0da685d0d6b2e95450065e6a2d4f85dc8a0a08c93f5a77801",
+      "materials": "2ce497713241749c6456013c520084635451945c0aeef0f6971ef46d9cf7ebca",
+      "identity": "324bc321854719d76b43ffc8aaf0ed8b4962093524b9065327ad5ab1312595ff",
+      "art_direction": "6e3ee86854a2e646db08d2616782454466eaffbe0f292e3ae0d7d77324ebd46b",
+      "preserve": "c42e4b80ac6a03cfa75a31e21564bedeac9a7ad0f6a3f612518d46fbd7f517e5",
+      "avoid": "458ae3cdacba47a1311f6e3918f2c63063d069aefae430a45b96e8413f2fdd62",
+      "faces": "86208dcb9b4bf481af35ecab50228ddadd5845ef1825c341e91d779ce6da1490",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

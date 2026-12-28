@@ -1,0 +1,60 @@
+{
+  "asset": "minecraft:block/tripwire_hook",
+  "name": "Tripwire Hook",
+  "family": "mechanisms.redstone",
+  "materials": [
+    "andesite_alloy",
+    "honey_oak"
+  ],
+  "identity": "A single tripwire hook: a small square metal head with a central hole, mounted on a short vertical wooden shank, read front-on as one compact hanging fixture.",
+  "art_direction": {
+    "composition": "Keep the silhouette simple and mechanical: a pale alloy ring head above a straight wooden stem, with the hook treated as a sturdy little clockwork fitting rather than a decorative ornament. Preserve the square opening in the center and the clear separation between the metal top and the wood below.",
+    "palette": "Use matte pale grey-green alloy for the head and warm honey oak for the shaft, with restrained darker joints and a few brighter worn edges. Let the metal feel cool and precise while the wood stays softly grained and slightly aged.",
+    "details": "The head should read as a square frame with a smaller square void punched through the center, with chunky chamfered corners and a compact, weighty profile. The shaft is narrow, straight, and slightly darker toward the lower end, with a clean join into the head and no extra fittings.",
+    "character": "Make it feel like a practical workshop latch component: solid, useful, and a little heavy, with crisp engineering and minimal flourish.",
+    "surface_treatment": "Use small polished wear marks on the head edges and gentle grain variation in the wood, but keep the overall form plain and readable."
+  },
+  "preserve": [
+    "Square metal head with a centered square opening.",
+    "Short vertical wooden stem directly beneath the head.",
+    "Front-facing, compact silhouette with no added parts.",
+    "Single object with the hole remaining clear and open."
+  ],
+  "avoid": [
+    "Do not add screws, straps, spikes, or extra brackets.",
+    "Do not change the object into a lantern, key, or full frame assembly.",
+    "Do not close the central opening or move the wood off-center."
+  ],
+  "faces": {
+    "minecraft:block/tripwire_hook": {
+      "part": "hook head and shank",
+      "direction": "A small square alloy head with a centered square cutout, rendered as a thick grey frame with chamfered corners, and a straight honey-oak stem extending down from the middle. The opening stays empty and the metal/wood join is crisp, with no extra hardware."
+    }
+  },
+  "shared": [
+    "minecraft:block/oak_planks",
+    "minecraft:block/tripwire"
+  ],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "a06dae55c5152aadf8da3d4a2ae306662a187f94732fdedc4d2d184d5a0c6743",
+    "suggested_materials": [
+      "darkwood"
+    ],
+    "generated": {
+      "family": "61fc734af76956d332587ffa16d1e4a9541cfec0fa2f5eff9505e5b03370f584",
+      "materials": "c25b5d219caa2639fea366a5f1c4967f379e348ee6072da87c36fb79d2931841",
+      "identity": "8396e8ef659d100b66bb803b5e519d3b8e85d3c8c61b0e569498116f63eab16d",
+      "art_direction": "1ff388aa3adea647191687040610ce62a28e792eddd9d1a8132a6e3c5c472852",
+      "preserve": "c7e93be96077e110b17599d57a0b9a819c941b1d4d08a77ee865510a612576e7",
+      "avoid": "07df5a655bf32ae618e73e47f6f4df105e89e748c2a061ad3b4474ada5497b0d",
+      "faces": "d71dd760f6d170c88c5bb88a23fd704bcbe65a418bb40d557ec506cd3fbb8a0c",
+      "shared": "d45b2d373170d1c594741e9b312029ea9a35cbdb4cfa039fadc488c91c192acc",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

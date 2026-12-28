@@ -1,0 +1,54 @@
+{
+  "asset": "create:block/axis_top",
+  "name": "Axis Top",
+  "family": "machinery.create",
+  "materials": [
+    "andesite_alloy",
+    "iron"
+  ],
+  "identity": "A square central axle cap or shaft hub for a Create machine, shown as a small metal end piece centered in the sprite with transparent magenta around it. The only visible part is the compact square face of the axle, with no openings, markings or side hardware.",
+  "art_direction": {
+    "composition": "Paint it as a tight square block of layered metal with a circular machined hub centered inside the square. Keep the silhouette strictly square and centered, with the face reading as a solid mechanical cap rather than a hollow part.",
+    "palette": "Use cool grey iron with a pale alloy cast, darker graphite shadows in the ring grooves, and bright worn rims on the outer edges. Keep the tones subdued and utilitarian, with just enough contrast to read the concentric machining.",
+    "details": "Show concentric turned-metal rings or spiral machining marks in the center, fading into flatter square corners. Let the outer frame feel chamfered and slightly worn, with crisp ink at overlaps and a few subtle scratches.",
+    "character": "Compact, precise, and engineered, like a small rotating connector polished by contact. It should feel sturdy and symmetrical, with a calm industrial presence.",
+    "surface_treatment": "Use a circular brushed-metal pattern inside the square, with the brightest wear on the central high points and the rim edges.",
+    "shape_language": "Keep the piece visually read as a centered axle end: solid, flat, and mechanically symmetric, with no added depth beyond the painted bevels."
+  },
+  "preserve": [
+    "Square 16x16 atlas texture with a single centered 4x4-ish model region for the axle end.",
+    "Centered mechanical hub appearance with a square outline and circular machined face.",
+    "Transparent empty space outside the part, with no extra fittings or openings."
+  ],
+  "avoid": [
+    "Do not add bolts, sockets, vents, or holes that are not present in the original sprite.",
+    "Do not turn the part into a full block face, gear, or wheel; it must remain a small centered axle-cap texture."
+  ],
+  "faces": {
+    "create:block/axis_top": {
+      "part": "top",
+      "direction": "The entire visible region is the axle’s top end: a square metal cap with a circular machined center and softened chamfered edges."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "72310d542fe1513d2b465f3e66f1371b09fefa33310e436a7d5d98f49f63d4c2",
+    "suggested_materials": [],
+    "generated": {
+      "family": "61fc734af76956d332587ffa16d1e4a9541cfec0fa2f5eff9505e5b03370f584",
+      "materials": "f7f7c596788a6897b17feafd1abd98007a26765e57739f8948dbb4281a8d3580",
+      "identity": "fcbb1e07ae5ea5423103f15e13e152056478936fec8a43f795cf550a0216de49",
+      "art_direction": "0fc7c2cef7c7f13a0207012003533fb4a04c35e7c3552afc57a4b13be39cf0ec",
+      "preserve": "5ddc32ba7c9adb0dcf6ac30a410f89e346849da5bb8ca7d60c4cb438aac22179",
+      "avoid": "592bdb5f1539e1a2e667dd7d6776e3050451ab083d0660df8a2af4b70ddc05d3",
+      "faces": "d87e4af6be799baaf2a85f96829b8cba10950b1d1e6d243d22772a2f16c9f125",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

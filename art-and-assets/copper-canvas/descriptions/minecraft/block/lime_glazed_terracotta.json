@@ -1,0 +1,62 @@
+{
+  "asset": "minecraft:block/lime_glazed_terracotta",
+  "name": "Lime Glazed Terracotta",
+  "family": "architecture.masonry",
+  "materials": [
+    "fired_clay"
+  ],
+  "identity": "A lime glazed terracotta block: a solid decorative ceramic cube with a bright lime-green field and an abstract glazed pattern that wraps across every face. It reads as a repeated ornamental tile, not a directional machine or container.",
+  "art_direction": {
+    "composition": "Flat ceramic surfaces with a bold flowing glaze motif of pale yellow-green bands and warmer yellow accents crossing the tile diagonally. Keep the design abstract and seamless so each face can repeat as part of a larger ornamental block.",
+    "palette": "Vivid lime green with lighter mint highlights, olive shadow patches, and small warm yellow glaze flashes. The overall feel should be bright, fresh, and glossy but still matte-ceramic in body.",
+    "details": "Use chunky, angular glaze shapes with soft-edged transitions and a few darker green islands to keep the pattern legible at game scale. The surface should feel hand-painted and slightly irregular, with no frame, seam hardware, or inset parts.",
+    "character": "Playful and ornamental, like a sunlit ceramic pattern tile from a clockwork garden floor. It should feel decorative, vivid, and a little old-world rather than technological.",
+    "repeatability": "Design the motif so adjacent blocks line up naturally without creating a strong center or border on any one face."
+  },
+  "preserve": [
+    "Solid cube silhouette with no openings, hinges, or attached parts.",
+    "Abstract glazed terracotta pattern covering the full face area.",
+    "Bright lime-green dominant color with yellow glaze accents.",
+    "Same general tile design on all six faces, suitable for a repeating block."
+  ],
+  "avoid": [
+    "Any carved relief, cracks, or bevels that imply a different block type.",
+    "Readable symbols, flowers, faces, or mechanical markings.",
+    "Metal fittings, wood grain, glass, or visible depth from separate components."
+  ],
+  "faces": {
+    "minecraft:block/lime_glazed_terracotta": {
+      "part": "tile face",
+      "direction": "A full-face ceramic glaze pattern with lime-green ground, pale yellow-green bands, and small warmer yellow accents arranged as an abstract crossing motif.",
+      "preserve": [
+        "Smooth painted curves and diagonals: where the guide shows a staircase of squares, paint the curve, swirl or slanted edge it stands for, in the same place and meeting the edges at the same points"
+      ],
+      "avoid": [
+        "Squares or stair-steps copied from the guide's pixels"
+      ]
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "29e217a522cda4f57f753529e1858814cc2cc1116a1720c41882c73fcdbedc47",
+    "suggested_materials": [
+      "glazed_clay"
+    ],
+    "generated": {
+      "family": "87b90911a81fefaedf4db215bb65e87d301d5122c4a7e013a3279aef77b72022",
+      "materials": "f3f163973ee992972bdcbaca26f3e2b9fc2176e66498d13dbaba595bee65016b",
+      "identity": "249c54974fe6056b9a2ade44da1577db3dd721bbe99a162595b39e6a3420426a",
+      "art_direction": "f35be859537d25310afdc94afa0e8c0915382bfebf08179874f6ab48e29f58c4",
+      "preserve": "a5b339e6e8aa9cb909ef5cc1f1260bdeee9d308b36f61dc43f333abe01cc6261",
+      "avoid": "741a4ed894383f0bbf4bf172a8107713bba781dff65a69ada4fda17c7fd43aea",
+      "faces": "892abcb8c72dbad518d585edebb7ab2b1aab2df63ad579df32f26010178d5925",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

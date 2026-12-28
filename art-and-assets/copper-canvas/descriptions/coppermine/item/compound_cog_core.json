@@ -1,0 +1,59 @@
+{
+  "asset": "coppermine:item/compound_cog_core",
+  "name": "Compound Cog Core",
+  "family": "items.materials",
+  "materials": [
+    "brass",
+    "iron",
+    "andesite_alloy"
+  ],
+  "identity": "A compact mechanical cog core, seen front-on as a circular gear-like hub with a dark center and alternating metal teeth around the rim. It reads as a single inventory icon for a compound cog assembly.",
+  "art_direction": {
+    "composition": "A round layered core with a small dark inner hub, a pale metal ring around it, and evenly spaced outer teeth alternating between warm brass and cool grey metal. The silhouette stays strongly circular with small squared protrusions at the tooth tips.",
+    "palette": "Warm brass golds against pale grey alloy and deep charcoal shadows, with a few muted cream highlights and restrained dark blue-grey accents. Keep the center darker than the rim so the mechanism feels nested and inward-facing.",
+    "details": "Paint the hub with a shaded central recess, then step outward into a banded ring that alternates light and dark segments like interlocked gear parts. Use crisp edges, tiny bevels, and a few worn bright spots on the tooth faces to suggest a handled, precision-made component.",
+    "character": "Tight, engineered, and slightly ornate, like a refined clockwork core made for a frontier machine. It should feel weighty and functional rather than decorative.",
+    "readability": "Keep the outer teeth clearly separated so the object reads immediately as a cog-like component at inventory scale.",
+    "surface": "Use small metallic wear on corners and overlaps, but avoid rust or heavy grime."
+  },
+  "preserve": [
+    "Circular cog silhouette with evenly spaced outer teeth.",
+    "Dark central opening/recess in the middle.",
+    "Alternating light and dark tooth segments around the rim.",
+    "Single centered inventory icon with no extra parts or attachments."
+  ],
+  "avoid": [
+    "Adding shafts, bolts, handles, or a visible background object.",
+    "Turning the core into a full machine block or a three-dimensional scene.",
+    "Introducing symbols, labels, or decorative filigree that changes the gear reading."
+  ],
+  "faces": {
+    "coppermine:item/compound_cog_core": {
+      "part": "The whole icon face of the cog core, including the central hub, inner ring, and outer teeth.",
+      "direction": "Front view; show the dark inner recess at center, the pale metallic ring around it, and the alternating brass and grey teeth around the edge as one compact assembled mechanism."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "881d87e341de475a932e0ef5f2f1e965a56ecb49e582340a9d8037f6dbf96cde",
+    "suggested_materials": [
+      "blackened_iron"
+    ],
+    "generated": {
+      "family": "e88d53dd0f2c744db39f1e1f78b4f431256ef1acdae1b6a531a5ed8beca21e29",
+      "materials": "7c3e8cf0d368827e0346ec4136d5b6023b7c396ae66d25f13afb3fbf8432327d",
+      "identity": "2fb38405abee5691aa7c17914e285c9df26ee48062f200ad05f8d4db28134e10",
+      "art_direction": "60f8e9ea104a26327da60cd37dddc3b3956602085fbd3660a8f924f3260fa80a",
+      "preserve": "2414bbd47f88aecd9ee54c0f04d76cf6a37b5133216f23879bb49e2a2dcb4b60",
+      "avoid": "ecf2784ea58739889e6a4c5f5b330a130a31aafdb42fab54144b63d31dc4c99f",
+      "faces": "17863342cc7605dbb74fc6ac146d2bb3e0aebb49ce4337856289c2e13f848988",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

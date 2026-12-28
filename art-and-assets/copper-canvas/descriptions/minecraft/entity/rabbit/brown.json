@@ -1,0 +1,59 @@
+{
+  "asset": "minecraft:entity/rabbit/brown",
+  "name": "Brown",
+  "family": "creatures.beasts",
+  "materials": [
+    "hide",
+    "organic"
+  ],
+  "identity": "A brown rabbit creature skin with the standard small body, upright head, two long ears, a tiny tail, short front legs, larger haunches, and narrow hind feet in the usual Minecraft rabbit layout.",
+  "art_direction": {
+    "composition": "Paint the rabbit as a compact, side-lit field animal with warm brown hide and soft, blocky form shading; keep the proportions and each body part exactly where the skin lays them out. The nose is a tiny pale pink patch, while the tail and feet read as lighter and darker brown accents against the main coat.",
+    "palette": "Use a muted rabbit-brown range of tan, taupe, umber and deep brown, with a small pale pink nose and slightly lighter cream-brown highlights on raised planes. Shadows should stay broad and gentle, with darker ink at overlaps and under the haunches, ears and feet.",
+    "details": "Keep the head, body, ears, tail, nose, front legs, haunches and hind feet distinct and readable, with matching fur tones across neighbouring faces and the ears slender and upright. The coat should have subtle directional fur shading rather than patterns, and the tiny tail should remain a small pale nub behind the body.",
+    "character": "A calm, natural brown rabbit with a soft woodland look, sturdy little legs and alert ears, painted plainly but with enough warmth to feel alive.",
+    "rendering": "Make the fur read as short and velvety, with quiet tonal variation rather than visible stripes or spots.",
+    "facial_accent": "Keep the nose as the only noticeably pink detail, small and centered on the snout."
+  },
+  "preserve": [
+    "Small rabbit silhouette with upright head and two long ears",
+    "Tiny tail placed at the rear of the body",
+    "Four legs with shorter front legs and larger haunches",
+    "Small pale pink nose on the face",
+    "Standard Minecraft rabbit skin layout and part placement"
+  ],
+  "avoid": [
+    "Adding harnesses, markings, accessories or extra facial features",
+    "Changing the rabbit into a different animal or a cartoon-styled pose",
+    "Introducing openings, armor, or any new parts not present in the skin"
+  ],
+  "faces": {
+    "minecraft:entity/rabbit/brown": {
+      "part": "body",
+      "direction": "The body is a full wrapped hide panel in mottled warm brown, with darker underside and overlap shading and lighter tan planes on the flanks and back. By part: body: The body is the main brown torso, broad and compact, shaded with warm tan and umber hide; head: The head is a small rounded rabbit head with gentle brown fur planes and a short muzzle; right ear: The right ear is a long upright ear strip in brown fur with subtle tonal banding; left ear: The left ear is the matching long upright ear strip, similarly shaded in brown; tail: The tail is a tiny pale tuft at the rear, lighter than the rest of the coat; nose: The nose is a very small pale pink snout tip placed at the front of the face; right front leg: The right front leg is a short narrow foreleg in darker brown fur; left front leg: The left front leg is the matching short narrow foreleg with similar shading; right haunch: The right haunch is the larger hindquarter mass, rounded and fuller than the foreleg; left haunch: The left haunch is the other hindquarter mass, equally rounded and slightly lighter on top; right hind foot: The right hind foot is a narrow dark foot at the bottom of the leg; left hind foot: The left hind foot is the matching narrow dark foot, small and grounded."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "95d27d02a4d0abe7ec096a7b8c70758b883518d615ec00185b810f43af4652a5",
+    "suggested_materials": [
+      "fur"
+    ],
+    "generated": {
+      "family": "a4d1af5678d290dd9740c18ac9340239288fc545c1303b06f291c5569d5febd5",
+      "materials": "bdafd78901135279d7f4f6f06a01acdf12973e46077053fa3b1d875982d22a63",
+      "identity": "1f0435b051e113e7ecf1a3ef9ad7a1efab72f4ed9e463d113ca77c36cd3c589c",
+      "art_direction": "70581f3cf2348f718e81fd49749dfc6bb9e57884d06a134696664d357b590a45",
+      "preserve": "746889437d9b139699ff5e2a83b1136ad612f4741fe86cef396054f4f2f1e4f9",
+      "avoid": "6f06fa5310282fd7a114e92cff1dc3de8fbb597a403f55e6d99695bdd12bf843",
+      "faces": "070054555d4fc1f481dff7dc9538e249a8d54c79598545c926ce554b74fd301e",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

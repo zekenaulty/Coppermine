@@ -1,0 +1,58 @@
+{
+  "asset": "minecraft:block/oak_trapdoor",
+  "name": "Oak Trapdoor",
+  "family": "architecture.planks",
+  "materials": [
+    "honey_oak"
+  ],
+  "identity": "A single oak trapdoor panel made of four square planked sections arranged in a 2x2 grid, with a narrow frame around the outside and a central cross-shaped brace dividing the openings. The sprite is the whole closed leaf, flat and front-on, with no separate hardware shown.",
+  "art_direction": {
+    "composition": "Build it as a compact wooden lattice: four inset panel openings separated by a thicker central stile-and-rail cross, all enclosed by a slightly darker outer rim. Keep the silhouette square and the panel spacing even, so the trapdoor reads instantly as a hinged wooden cover.",
+    "palette": "Warm honey-oak browns with darker edge shadows and slightly lighter worn faces, using muted amber highlights rather than orange. Let the wood feel sunlit but sober, with clear tonal separation between frame, braces, and inset panels.",
+    "details": "Paint the frame with thicker dark joints at the corners and along the brace intersections, and give each of the four inset squares a shallow recessed look with simple plank grain. Keep the bright magenta transparency areas as empty cutouts in the sprite, not as visible material.",
+    "character": "A tidy, practical village-made hatch with a sturdy hand-crafted feel and mild wear at the edges. It should read as plain oakwork rather than ornate carpentry.",
+    "surface_feel": "Use subtle grain variation and a few soft nicks, but keep the planks clean and blocky with confident straight edges.",
+    "lighting": "Use only small contact shadows inside the joins and around the inset squares; no dramatic shading or bevel depth."
+  },
+  "preserve": [
+    "One square trapdoor leaf filling the full 16x16 texture.",
+    "Four inset square openings arranged evenly in a 2x2 layout.",
+    "A continuous outer wooden frame with a central cross brace.",
+    "Flat orthographic presentation with clear cutout transparency where the openings are.",
+    "No added hinges, latch, handle, or extra hardware in the texture."
+  ],
+  "avoid": [
+    "Round fittings or metal straps.",
+    "Diagonal boards or asymmetrical paneling.",
+    "Carved ornament, knots that dominate the face, or repeating decorative motifs.",
+    "Any extra opening beyond the four square cutouts already present."
+  ],
+  "faces": {
+    "minecraft:block/oak_trapdoor": {
+      "part": "entire trapdoor leaf",
+      "direction": "A square oak lattice with a darker outer border, a central cross-shaped brace, and four evenly spaced square cutouts that read as transparent openings. The wood around the openings is plain planking with soft grain and slightly darker joints, while the cutout areas are empty alpha.",
+      "kind": "guided"
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "721275851e0df01c9e0c4838dea684467619b5f17a58e93d2f3b4826ebe58952",
+    "suggested_materials": [],
+    "generated": {
+      "family": "bd011e4fee56b9c08adb29cc010306e56190ea401c633c780622e2a95c6c9f3f",
+      "materials": "14b7261e92f4b559fa582cbe61e7a67cfb57a92da9d95b0739c12e0e0f3a349e",
+      "identity": "7141ed4801eaec96597ddb71b24998a4283954cfb9cc59cf050d76502c091cd8",
+      "art_direction": "a8d74fa4cf3f64f9ed6be24d08d5e2064ea16ee72660b20d9fbd18b6f71bace7",
+      "preserve": "df599b8e2e42109fdf08e0314e4ae525599443b8fd8e6603f08f1320afa09093",
+      "avoid": "a78b7880ba7ae1cb093c9eaa169c7fb35ddf9f2c6593e444fb4009a5384bb32f",
+      "faces": "ea70681c95268223bb9dacbc6adc17f4f2d59ea882431c4e5763ebbf8899b259",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

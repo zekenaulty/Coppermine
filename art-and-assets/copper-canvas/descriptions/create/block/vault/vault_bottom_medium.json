@@ -1,0 +1,58 @@
+{
+  "asset": "create:block/vault/vault_bottom_medium",
+  "name": "Vault Bottom Medium",
+  "family": "machinery.create",
+  "materials": [
+    "iron",
+    "andesite_alloy"
+  ],
+  "identity": "Bottom-half vault panel for the Create vault block, shown as a narrow mechanical face with vertical framing members on both sides and a central open slot rendered as transparency. The silhouette is a rectangular lower section with solid outer structure and a clear middle gap, with no extra ports or fittings.",
+  "art_direction": {
+    "composition": "Paint the left and right thirds as matched vertical metal frame assemblies, each built from slim dark-grey uprights and inset bars around a central clear opening. Keep the middle wide transparent void clean and uninterrupted, and let the lower edge carry the heavier crossbar structure that anchors the panel.",
+    "palette": "Muted graphite and pale alloy greys with restrained blue-green undertones, plus a bright magenta transparent center reserved for the cutout area in the atlas preview. Use low-contrast highlights and compact shadow shapes so the metal reads as dense, precise and slightly worn.",
+    "details": "The side frames should feel layered and mechanical, with thin ribbing, beveled edges and small contact wear where parts meet. The lower band is a sturdier bridge of metal, while the open center stays empty and see-through rather than filled.",
+    "character": "Compact, engineered and austere, like a heavy vault component made to slide or lock in a clockwork mechanism. It should feel precise and utilitarian, with just enough wear to suggest repeated motion.",
+    "surface_treatment": "Use crisp inked contours, dark overlap lines and small polished edge catches on the metal rails, but keep the overall surface flat and graphic.",
+    "transparency": "Treat the central magenta area as the atlas's transparent opening region, not as painted substance; it should read as cut-out space in the final object."
+  },
+  "preserve": [
+    "Rectangular lower vault piece with solid left and right frames.",
+    "Wide central opening/transparent slot preserved exactly in position and proportion.",
+    "Vertical structural members and lower crossbar remain where the original places them.",
+    "No added handles, sockets, hinges or decorative markings."
+  ],
+  "avoid": [
+    "Adding any new opening besides the central transparent slot.",
+    "Turning the open center into glass, grille or solid panel.",
+    "Introducing wood, stone or ornament that is not part of the vault's metal construction."
+  ],
+  "faces": {
+    "create:block/vault/vault_bottom_medium": {
+      "part": "left frame assembly",
+      "direction": "A dark metal side section with two narrow vertical rails, inset striping and a slim lower brace around the open center; paint it as worked iron with subtle alloy edge wear."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The atlas preview is very low-detail, so the exact internal bar subdivision may be approximate as long as the frame-and-opening layout stays correct."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "51d0479852f2cd4ef39924f66a5d2194495f5321ef2185f362630a9b28d59ce3",
+    "suggested_materials": [],
+    "generated": {
+      "family": "61fc734af76956d332587ffa16d1e4a9541cfec0fa2f5eff9505e5b03370f584",
+      "materials": "532011347486758a892b74f17f00dddc2c4f1b1d62e70d1899d34f61bfa848d5",
+      "identity": "7ec1efb14835d6fe0cf8dd2bc8f92a114eb2a72d0c1b5a2d18f6d205e5073ca5",
+      "art_direction": "4e1a502220e8a3d1a7c0437a700ddd2387e97be24d669adfa202458cf6460ba7",
+      "preserve": "3be500e1ad065780151e75d1814dc631b50825b14537c0c43370c46adf5f15a9",
+      "avoid": "649326699da03fc2fc6403e8630812e439cf8d7a037cb4d7b6799c893c3f7925",
+      "faces": "d3a8f5e23e5952bba2eb96c3d8af752aee885da392790d966022e8eb0834b061",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "2d6554daa79ff1fec2ac18369ce27071ad435ae2d067330cc9771203fc22850b"
+    }
+  }
+}

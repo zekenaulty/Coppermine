@@ -1,0 +1,59 @@
+{
+  "asset": "coppermine:item/armor/leggings/laminate_2",
+  "name": "Laminate 2",
+  "family": "items.wearables",
+  "materials": [
+    "andesite_alloy",
+    "brass",
+    "copper"
+  ],
+  "identity": "A front-on pair of leggings armor, shaped as two separated leg tubes with a central crotch gap and a stepped waistline above. The silhouette is compact and symmetrical, with each leg tapering downward and the inner edges cut away around the opening.",
+  "art_direction": {
+    "composition": "Paint it as a compact laminated leg guard built from pale alloy plates with copper bodywork and brass trim accents. Keep the two-leg separation, the central notch, and the small stepped geometry at the top and lower cuffs exactly where they read in the sprite.",
+    "palette": "Cool pale grey-green base with warm salmon-copper panels and restrained brass highlights, kept muted and mechanical rather than flashy. Use small darker seams and worn edge accents to separate the layers.",
+    "details": "The sprite shows a simple layered cuirass-like pattern for leggings: broad plate fields broken by one dark central divide and small pale inset areas near the lower legs. Any highlights should stay crisp and angular, with only minimal shading to suggest overlap and thickness.",
+    "character": "Precise, utilitarian clockwork armour with a clean laminate feel, sturdy but elegant and lightly worn at the edges.",
+    "surface_treatment": "Use hard-edged panel breaks and tiny rivet-like notes only where the sprite implies layered construction, with no extra straps or ornament.",
+    "wear": "Add subtle polish on the most exposed edges and slightly darker recesses in the inner seams to suggest use without damage."
+  },
+  "preserve": [
+    "It is leggings armour, not a chestpiece or boots.",
+    "Two separate leg forms remain visible with a central gap between them.",
+    "The top edge stays stepped and blocky, and the lower ends remain short and squared rather than flared.",
+    "No new openings, straps, buckles, or protrusions are introduced beyond the sprite's simple laminate layout."
+  ],
+  "avoid": [
+    "Do not turn the shape into pants with cloth folds or a skirt.",
+    "Do not add knee caps, dangling tabs, or long side guards.",
+    "Do not place any emblem, text, or decorative motif across the surface."
+  ],
+  "faces": {
+    "coppermine:item/armor/leggings/laminate_2": {
+      "part": "The front-facing leggings silhouette, including both thigh-and-shin sections and the central gap.",
+      "direction": "Show the front laminate plates as two separated armored legs with angular copper panels, pale alloy highlights, and a small stepped waist detail at the top."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "33e2626dba5c9b7d586eab7c64fbc149bba2507fe73b11fc0c0ca6eabb908a21",
+    "suggested_materials": [
+      "none"
+    ],
+    "generated": {
+      "family": "103f7b3004ce74de2560201db235fcfa4ff148c297e21cc9bf2ace145c284740",
+      "materials": "0fa5f9f81b95a4008bda4f35394900a30800089b12d33a2f08f21376a0b16c9c",
+      "identity": "ec6fc75e9d9574da147abdb8183d10efc2eb3ceb5e34ff07b33f14a189656484",
+      "art_direction": "8bdc1869ddb7e8fbdad5d42b30091d56fcd59e48a517f93a95a4908de138a522",
+      "preserve": "ed392654b8eab09802fd4dd0c54f4bea00894b40237f6f3169f45fd82bd98a52",
+      "avoid": "735b6df60bd7e5074c7eb520b99575ed5d3538fa6b3231392c67fb2aba6ea6bb",
+      "faces": "98cf411003b07bbf424a2661c60dc00f4061d15a1a317787c8b4cefb3dd47ce3",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

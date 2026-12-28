@@ -1,0 +1,55 @@
+{
+  "asset": "minecraft:item/raw_copper",
+  "name": "Raw Copper",
+  "family": "items.materials",
+  "materials": [
+    "copper"
+  ],
+  "identity": "A rough raw copper nugget, irregular and chunky, shown as a single inventory item with no separate parts or openings.",
+  "art_direction": {
+    "composition": "Paint it as one compact mineral lump with blocky broken facets and a slightly asymmetrical silhouette, keeping the larger mass centered and the little protrusions and clipped corners where the sprite already places them.",
+    "palette": "Use warm salmon copper with peachy highlights, darker rust-brown shadow planes, and a few muted teal-green verdigris accents tucked into creases.",
+    "details": "Keep the surface fractured and uneven, with faceted planes that catch light on the top and edges and deeper, earthier recesses underneath. The item should read as a natural metallic ore chunk rather than a forged object.",
+    "character": "Solid, raw, and slightly weathered, like an unrefined scrap freshly broken from a vein.",
+    "lighting": "Reserve the brightest copper on the upper-right and central facets, with heavier shadowing on the lower-left and between overlapping chunks."
+  },
+  "preserve": [
+    "Single raw copper item silhouette with its lumpy, irregular outline.",
+    "Main copper mass broken into several angular protrusions and inset facets.",
+    "Bright highlight spots and darker inner planes in the same general positions as the sprite."
+  ],
+  "avoid": [
+    "Any polished ingot or manufactured shape.",
+    "Adding tools, handles, seams, engravings, or gem-like cuts.",
+    "Turning it into a flat coin, ore block, or storage item."
+  ],
+  "faces": {
+    "minecraft:item/raw_copper": {
+      "part": "entire item sprite",
+      "direction": "A single irregular copper nugget with chunky facet planes, warm highlight patches, and darker rusted recesses; small verdigris flecks sit in a few seams, and there are no openings or glass-like areas."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "2cd1da50b35cda3c6a38742e52bdcc617738628a337d65bf608a22937566ad4d",
+    "suggested_materials": [
+      "raw_copper_ore"
+    ],
+    "generated": {
+      "family": "e88d53dd0f2c744db39f1e1f78b4f431256ef1acdae1b6a531a5ed8beca21e29",
+      "materials": "82ebc6ebc158ec3750ae434f3e5405d72f48ab4f25f5648e33bd646acd54bc2e",
+      "identity": "c1cdc88d83eeb32a5725c1f559c76358c4e04698ca7378b3ee7eb633908ecc3d",
+      "art_direction": "448ee4e2d521ad5d50e6547c75a8548fb57900a48b21f395e9d69532d853bbdc",
+      "preserve": "727d4ab16c2f1bcd937757214de3e28ca34304fd6900f18a46a22cbd76c04c10",
+      "avoid": "562b90291ccf9baa775ed389de3e14301bad4b19ebdcf11174b410e4dbb3e942",
+      "faces": "a82324ff82f5d44aaed4186fda0d19edaeaf8e9aec4b19602773328d4bb276cd",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

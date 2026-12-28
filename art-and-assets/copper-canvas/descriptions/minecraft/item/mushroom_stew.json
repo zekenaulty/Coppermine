@@ -1,0 +1,60 @@
+{
+  "asset": "minecraft:item/mushroom_stew",
+  "name": "Mushroom Stew",
+  "family": "items.food",
+  "materials": [
+    "organic",
+    "stone"
+  ],
+  "identity": "A front-facing bowl of mushroom stew seen as a single inventory icon, with a rounded brown bowl under a pale creamy surface and a small mushroom cap peeking from the top. The silhouette is compact and shallow, with the stew filling the bowl nearly to the rim.",
+  "art_direction": {
+    "composition": "Keep the icon centered and low, with the bowl forming the lower mass and the stew surface as a smooth horizontal band across the top. Preserve the simple two-tier read: dark container below, lighter food above, with the tiny mushroom detail breaking the rim line.",
+    "palette": "Deep earthy browns for the bowl, a warm tan-cream stew surface, and a muted cocoa accent for the mushroom piece. Use soft, appetising midtones with only a few darker contact shadows under the rim.",
+    "details": "Paint the bowl as a simple rounded container with a darker underside and slightly brighter rim edges. The stew surface should be smooth and creamy, with one small mushroom cap or stem shape visible near the upper left of center as the recognisable ingredient.",
+    "character": "Plain, hearty, and rustic, with a hand-painted kitchen feel rather than gloss. It should read as warm comfort food, sturdy and unadorned.",
+    "lighting": "Keep the highlight gentle and even, with the brightest area on the stew surface and no hard shine.",
+    "shadow": "Use one compact shadow mass under the stew lip and around the lower bowl to give it depth without making it look heavy."
+  },
+  "preserve": [
+    "Single stew bowl icon with a visible filled top surface.",
+    "Brown bowl occupies the lower half, with the food surface spanning the upper half.",
+    "Small mushroom detail remains visible on the stew surface.",
+    "No extra props, handles, steam, or garnish are added."
+  ],
+  "avoid": [
+    "Do not turn it into a soup cauldron, mug, or plate.",
+    "Do not add visible tableware, background, text, or decorative patterning.",
+    "Do not introduce multiple mushrooms or chunky ingredients beyond the single clear readable detail."
+  ],
+  "faces": {
+    "minecraft:item/mushroom_stew": {
+      "part": "inventory icon",
+      "direction": "A shallow rounded bowl fills the lower shape in dark earthy brown, with a flat creamy stew surface across the top and one small mushroom accent breaking the rim line. The form is compact and centered, with simple shaded sides and no handle or extra fittings."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The exact vessel shape is simplified in the sprite; it may be read as a bowl or small pot, but should stay low and rounded."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "1e49e84509ec006aa703fc752165923997e96c9f44e6db355f7aafaeaefecead",
+    "suggested_materials": [
+      "ceramic"
+    ],
+    "generated": {
+      "family": "eb328c80b2b4dc64099bf4dd055eb8b728ef6b2b590117e117bea7673a0a96d1",
+      "materials": "1df95194c86296838e88537bb8aef0f7fc1f47b17133f0292466d5e7eb765a79",
+      "identity": "a53d44d2d26e9aec9ef9b634ef6396ca3b06742329d0c2e2dbcb556af76457b7",
+      "art_direction": "e50fa2adc8b1441cc25b1bfebdf186229006187f4cb10ce662d004d4063a5ffb",
+      "preserve": "2d5712b2174e2ab6457b2b8ef2fd20fa1b25a311bc63b1511fcf4e37aba3a1b5",
+      "avoid": "ea39fcacd9571971b1144b5d1ccd246273d0b8a9039acbbd6aa1ce6a37d08e4a",
+      "faces": "374d1a4fde2108d139e3a7074ecf196843adf4d42a0ab6c358fc3c2e678b0a5c",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "f890c685fffd759594babc2ec217281b95a59025b622eade55def29ad62b11e6"
+    }
+  }
+}

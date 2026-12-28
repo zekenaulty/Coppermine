@@ -1,0 +1,57 @@
+{
+  "asset": "coppermine:item/omni_tool_handle",
+  "name": "Omni Tool Handle",
+  "family": "items.tools",
+  "materials": [
+    "honey_oak",
+    "leather"
+  ],
+  "identity": "A compact diagonal tool handle, shown as a short stepped shaft made of connected square segments from lower left to upper right. It has no head, guard, ferrule, socket, or other fittings; the silhouette is just the handle body.",
+  "art_direction": {
+    "composition": "Paint it as a small, cleanly segmented grip with three brown shaft sections and a lighter central section, all arranged on the same diagonal. Keep the form simple and readable, with slight tapering implied by the stepped pixels rather than extra parts.",
+    "palette": "Warm brown wood tones with a single lighter honey-oak accent in the middle, shaded by the pack's crisp dark contour and modest contact-shadow logic. The mood should be practical and hand-worn rather than ornate.",
+    "details": "Emphasize a wrapped or reinforced handgrip feel through subtle value shifts between the blocks, but do not add straps, metal bands, or knobs. Keep the edges squared and the overall piece compact and utility-driven.",
+    "character": "A sturdy frontier tool handle with a handmade, workmanlike feel, as if meant for swappable clockwork heads.",
+    "readability": "Preserve the simple diagonal stepping exactly so the item reads instantly as a handle in inventory scale."
+  },
+  "preserve": [
+    "Single diagonal handle body from lower left to upper right.",
+    "Stepped square-segment silhouette with no attached tool head.",
+    "One lighter middle section between darker brown sections.",
+    "Transparent background around the handle."
+  ],
+  "avoid": [
+    "Any axe, pickaxe, shovel, hoe, sword, or wrench head.",
+    "Ferrules, rings, caps, sockets, straps, or fasteners not shown.",
+    "Rounded cylindrical shaping that breaks the pixel-stepped look."
+  ],
+  "faces": {
+    "coppermine:item/omni_tool_handle": {
+      "part": "the handle shaft",
+      "direction": "entire sprite"
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "db8db90b1b68b1417f73f747fe0fc27e9e74b77965c5e666e1ed26349282c8a8",
+    "suggested_materials": [
+      "wrapped fiber"
+    ],
+    "generated": {
+      "family": "1dc3bb4c3611f87f2cc2b447a9844fdf7dea7005da1d7eb0a3de11d7afb17c55",
+      "materials": "21590bcd67add8f575a317678061e99bafb6b4c9d6623acbb057a6a4fbd6f250",
+      "identity": "f19fec1ec96cd8e6a3b625ccfc949ec408b98a6bbb35cc5bff71f3be122b3ef7",
+      "art_direction": "406fe1421bff7021efd17d61961cfaf525f1f3965f4e6e45ef281d6da4c69487",
+      "preserve": "3d6f1950dbdb01d84bf1fff1b74d7ffc0e32e2bf24980e401d1e6ff911406488",
+      "avoid": "5741027bfa22432a683caf9d3c274f1746bb2403865c59935ef8931e01eaf1d7",
+      "faces": "37aa5a24025a1ca88c10aae3ea19f9bf2adb4820f3838fd65ddf06a5fd2387bf",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

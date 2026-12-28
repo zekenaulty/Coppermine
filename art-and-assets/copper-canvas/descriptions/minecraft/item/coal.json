@@ -1,0 +1,56 @@
+{
+  "asset": "minecraft:item/coal",
+  "name": "Coal",
+  "family": "items.materials",
+  "materials": [
+    "stone",
+    "netherrack"
+  ],
+  "identity": "A single lump of coal, irregular and jagged, shown as one compact inventory item with no attached parts or openings.",
+  "art_direction": {
+    "composition": "Keep the sprite as one clustered chunk with a slightly stepped silhouette and a few angular facets catching light. Make the mass feel dense and brittle, with dark planes and small sharp breaks rather than rounded curves.",
+    "palette": "Near-black charcoal with cool graphite greys, a few muted brown-red undertones in the recesses, and tiny soft highlights on exposed edges.",
+    "details": "Use blocky broken facets and subtle tonal variation to suggest layered carbon rather than a smooth stone nugget. Preserve the simple, solitary silhouette and the uneven, faceted top-and-bottom lumps that make it read instantly as coal.",
+    "character": "Stark, heavy, and utilitarian, like a raw fuel piece cut from a seam.",
+    "lighting": "Keep the highlight minimal and local, with no glow; the item should look cold and matte, not burning or magical."
+  },
+  "preserve": [
+    "One isolated coal lump filling the item frame.",
+    "Irregular jagged silhouette with no handles, seams, or extra components.",
+    "Dark, faceted mineral mass with small angular protrusions and shallow notches."
+  ],
+  "avoid": [
+    "Any ember glow, flame, smoke, or fiery orange accents.",
+    "Rounded pebble symmetry or polished gem-like shine.",
+    "Adding cracks that imply an ore block or a split open core."
+  ],
+  "faces": {
+    "minecraft:item/coal": {
+      "part": "entire lump",
+      "direction": "A compact faceted coal chunk with a broad dark upper mass, stepped side planes, and a small lower protrusion; paint it as dense charcoal with a few cool grey catches on the sharpest edges."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "89f061ed9ef6c8c16e38267dada48a6e56c4d8b3d00efc1fa5ee76171cc0f6cd",
+    "suggested_materials": [
+      "graphite"
+    ],
+    "generated": {
+      "family": "e88d53dd0f2c744db39f1e1f78b4f431256ef1acdae1b6a531a5ed8beca21e29",
+      "materials": "c6e8c7eb05dc03be3122a3db0cc36e591828114fb5625d735c1584bbc99f7dbc",
+      "identity": "175cddbad41553559fa5e90f1d9e53100ea59e0403a52d6bf57cda389319a0e8",
+      "art_direction": "03c6df3c88784be268492ab73fffeeaeabf7a2e981888cdf0ca0400c752ff702",
+      "preserve": "3bd8245866cc0dc22dcb510b707fe2a0129c1a88e06a3ce027cb585e4e2c5124",
+      "avoid": "7ad3816d8f05e2b0e4b0f2f71fa8624fcfa909df150e170028c3de8c6ced54fb",
+      "faces": "b24477525bb29b8e44130f93b4a49e7c8d3c47dc343bfb4542511425d92f5c48",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

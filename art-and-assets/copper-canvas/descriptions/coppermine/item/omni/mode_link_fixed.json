@@ -1,0 +1,60 @@
+{
+  "asset": "coppermine:item/omni/mode_link_fixed",
+  "name": "Mode Link Fixed",
+  "family": "machinery.coppermine",
+  "materials": [
+    "copper",
+    "glass",
+    "andesite_alloy"
+  ],
+  "identity": "A small fixed mode-link emblem or node, read as a compact angled metal-and-glass control token with a tiny stepped head in the upper-right and open empty space around it.",
+  "art_direction": {
+    "composition": "Keep the sprite mostly empty, with only the little clustered form in the upper-right corner and a single diagonal suggestion of linked segments. The shape should feel like a precise workshop marker rather than a full machine.",
+    "palette": "Use vivid magenta transparency as the background in the source layout, with the object built from pale greenish alloy, muted brass-copper warmth, soft cream highlights, and one darker olive-grey accent. The painted result should feel small, bright, and technical, with only a few compact shadow shapes.",
+    "details": "The visible form is a tiny stepped blocky linkage: a pale vertical segment beside a small top cap, then a warmer yellowish middle step, ending in a darker lower-right block. Preserve the sparse silhouette and the fact that the piece occupies only the upper-right area of the canvas.",
+    "character": "Make it feel like a calibrated copperwork indicator, neat and slightly cryptic, as if it locks a machine mode in place. It should read as functional, delicate, and intentionally minimal.",
+    "edge_treatment": "Use crisp chamfered edges and a few tiny worn corners, with darker ink under overlaps and a restrained hand-painted sheen.",
+    "surface_finish": "Let the pale parts read as matte alloy while the warmer pieces suggest polished copper/brass touches on contact surfaces."
+  },
+  "preserve": [
+    "The object occupies only a small cluster in the upper-right of the 16x16 texture.",
+    "A stepped, angular silhouette with a pale upper segment, warmer middle segment, and darker lower-right segment.",
+    "No added sockets, ports, labels, or extra parts beyond the original compact form."
+  ],
+  "avoid": [
+    "Do not expand the object into the center or left side of the sprite.",
+    "Do not add text, symbols, mechanisms, or decorative ornament not implied by the tiny form.",
+    "Do not turn the empty canvas into background scenery; keep the rest transparent/blank."
+  ],
+  "faces": {
+    "coppermine:item/omni/mode_link_fixed": {
+      "part": "The upper-right cluster shows the whole item as a compact stepped linkage or fixed mode marker, with a pale vertical piece, a warmer central step, and a darker lower-right block.",
+      "direction": "front view on a single inventory icon texture; paint each tiny segment as a separate physical piece with crisp edges and small contact shadows, leaving the rest of the canvas empty."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "Whether the tiny shape represents a literal connector, indicator, or simplified linkage is not clear from the sprite alone."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "7530647cd7150cf04d090dfacb12f39ee0f38d397b7b373b77d46b58241618f4",
+    "suggested_materials": [
+      "verdigris-coated copper"
+    ],
+    "generated": {
+      "family": "da35141abd735555f698d6fca75fff7fe2615fcd730cae3d5114a3c84e6b8473",
+      "materials": "628b61566547945c362e75297f3b4e071f5cc7dd10e2348348d2d894c9f2211b",
+      "identity": "311d10326cc93a0684a5f437fc7ea9eb16e8dca612ca350fb33f7ec6c7e2d416",
+      "art_direction": "f62c78bc46852ae08096f9469e05b62ee9a1773f701c24a30c9672ecef6e40cc",
+      "preserve": "4b6b65bc47a84f591aaeca65fc3a18b83ed39ffa06c4f4a87bfc1d6a462e03ef",
+      "avoid": "b3e8125b8bb8dfc991e8b8c2da8258f9721b68c3e1b7ab732cc64742a413248f",
+      "faces": "b3c382155723e8684e8230e9008fa58bb41c220d6a4ef16fd781e296f9d17406",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "fa3154d157c2d0d7df989b3f7f35ba7b3c072c6b38bed1b79d653b39010c48d7"
+    }
+  }
+}

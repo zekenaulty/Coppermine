@@ -1,0 +1,61 @@
+{
+  "asset": "coppermine:item/workshop_coordinator",
+  "name": "Workshop Coordinator",
+  "family": "machinery.coppermine",
+  "materials": [
+    "copper",
+    "andesite_alloy",
+    "gold"
+  ],
+  "identity": "A small square workshop coordinator device or charm with a thick copper-brown outer frame and a dark central display inset. It reads as a compact mechanical badge with two tiny top tabs and a low, flat base, with the content centered inside the frame.",
+  "art_direction": {
+    "composition": "Keep the object as a front-facing, centered square icon with the thick frame, two top protrusions, and the recessed inner panel exactly where they are. Preserve the flat silhouette and the clear separation between the border and the darker interior field.",
+    "palette": "Warm copper browns, dark charcoal shadow, muted teal-green accents, and a small pale gold highlight at the center. Use heavy edge contrast on the frame and softer midtones within the inset.",
+    "details": "Paint the outer border as a chunky copper housing with slightly brighter worn edges and darker seam corners. Inside, keep the display-like face dark with two small teal-lit forms near the upper half and a pale gold vertical mark near the lower center, all appearing as inlaid controls or indicators rather than text.",
+    "character": "Sturdy, orderly, and slightly arcane, like a manager’s badge or control token for a frontier workshop. It should feel compact and functional, with a calm mechanical presence rather than decorative flourish.",
+    "surface_treatment": "Give the frame crisp chamfers and a gently polished wear pattern, while the inset stays flatter and more matte.",
+    "lighting": "Let the teal and gold accents read as subdued internal indicators, not a glow that escapes the object."
+  },
+  "preserve": [
+    "Square icon silhouette with a thick surrounding frame",
+    "Two small top tabs/protrusions",
+    "Dark recessed interior panel",
+    "Teal accents in the upper half of the inset",
+    "Small pale gold mark near the lower center",
+    "No extra ports, handles, or openings beyond what is shown"
+  ],
+  "avoid": [
+    "Adding perspective or any background context",
+    "Turning the inner panel into a readable screen with text or symbols",
+    "Adding new buttons, screws, hinges, or sockets"
+  ],
+  "faces": {
+    "coppermine:item/workshop_coordinator": {
+      "part": "entire sprite",
+      "direction": "front icon: a square copper housing around a recessed control face with two small top tabs"
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "9b185edda0114adc5ccb881d0227bf6b0af2c3a1247377b4ff6ef91f5e1844da",
+    "suggested_materials": [
+      "turquoise glass"
+    ],
+    "generated": {
+      "family": "da35141abd735555f698d6fca75fff7fe2615fcd730cae3d5114a3c84e6b8473",
+      "materials": "e8d4a8fcb201b893c44a02d4e51b3524c08eb97ad70292f0513e7c2f6a1c5894",
+      "identity": "6144300fbb395013444b432fd22d54c683d8ef4d41532bb1d5778361c61c83e3",
+      "art_direction": "66bd1342ba6828d60d111b0c3f169778fa8ea6c2bd4e67340bde89994add1b91",
+      "preserve": "1e9beefa032e64d1132e101d8cede30cc9a4e71454c6dd92d5593bbc9b8e7662",
+      "avoid": "eb77b0a68b8d7d3b4243d53f06cbff4cf475de3cff693576bdbbef7323ac6c1f",
+      "faces": "2d818c6eb2a5bf3152c569226a5448a9457b296842a751950811105499a4d510",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

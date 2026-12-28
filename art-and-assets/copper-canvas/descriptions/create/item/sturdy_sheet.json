@@ -1,0 +1,56 @@
+{
+  "asset": "create:item/sturdy_sheet",
+  "name": "Sturdy Sheet",
+  "family": "items.materials",
+  "materials": [
+    "iron",
+    "andesite_alloy"
+  ],
+  "identity": "A small rectangular metal sheet or plate, shown as a single inventory icon with an irregular, slightly skewed silhouette and a few darker notches around the edges. It reads as a sturdy cut component rather than a complete tool, with no holes, handles, or markings.",
+  "art_direction": {
+    "composition": "Paint it as a compact slab of layered metal with a chunky, beveled profile and a slightly uneven outline. Keep the form flat and readable, with heavier ink at overlaps and a few broad faceted planes to suggest thickness.",
+    "palette": "Cool grey metal with muted blue-grey shadows and tiny pale worn edges, keeping the overall tone subdued and industrial. A few darker charcoal accents can define the cut edges and recesses.",
+    "details": "The sprite shows a broad central plate broken into several angular facets, with darker border masses around the lower and side edges. Use simple hard-edged shading to imply a pressed or forged sheet, not a delicate foil.",
+    "character": "Utilitarian, heavy, and workshop-made, with a restrained clockwork-industrial feel. It should look like a tough component meant for assembly or reinforcement.",
+    "shading": "Group the shadows into two or three bold shapes rather than many small gradients.",
+    "surface": "Give the top a slightly mottled, hand-worked finish so it feels forged and durable."
+  },
+  "preserve": [
+    "Single item silhouette with a squat, irregular rectangular profile.",
+    "No openings, sockets, handles, or separate attachments.",
+    "Dark border and corner notches remain visible as part of the shape.",
+    "Readable flat inventory icon orientation, centered in the square."
+  ],
+  "avoid": [
+    "Making it look like a full block, plate armor, or a tool head.",
+    "Adding rivets, engravings, or mechanical fittings not present in the sprite.",
+    "Introducing a hole, frame, or transparent area."
+  ],
+  "faces": {
+    "create:item/sturdy_sheet": {
+      "part": "inventory icon",
+      "direction": "A compact dark-metal sheet with a broken, faceted outline and a brighter grey central mass, edged by darker corners and small notches."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "1b542eec48a1707a415a348e982eea984ec9c50af176e78bf0e477c2086c5a17",
+    "suggested_materials": [],
+    "generated": {
+      "family": "e88d53dd0f2c744db39f1e1f78b4f431256ef1acdae1b6a531a5ed8beca21e29",
+      "materials": "532011347486758a892b74f17f00dddc2c4f1b1d62e70d1899d34f61bfa848d5",
+      "identity": "a72b9c4972ea4b08d16ead9ad7ca8890814b2d67965062319b123e477b155c98",
+      "art_direction": "44f982a04cf0de95bdaa2e6485e0ccae27d60e0436e30e22207ce00da4744a32",
+      "preserve": "286770cd993b96e70b6f5790e082374ae5e6018454724313beaa7694da360318",
+      "avoid": "32b5cb9a55809a54095fcc8c2061c46ff8b650d5481b4c8b4d1aaece7f497be0",
+      "faces": "c24e207d344be6999ab89977c9d065eab5eacff9576c8940457a498b1a9d6726",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

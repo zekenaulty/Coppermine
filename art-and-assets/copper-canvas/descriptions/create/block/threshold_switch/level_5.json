@@ -1,0 +1,60 @@
+{
+  "asset": "create:block/threshold_switch/level_5",
+  "name": "Level 5",
+  "family": "mechanisms.redstone",
+  "materials": [
+    "gold",
+    "stained_timber",
+    "redstone"
+  ],
+  "identity": "A threshold switch set to level 5, read as a small block face with a warm upper plate, a dark lower body, and a vertical red indication down the centre. The silhouette stays square and flat, with the level marker occupying the middle from top to bottom.",
+  "art_direction": {
+    "composition": "A simple two-tone plate design: a pale golden upper field, a darker brown lower field, and a central red column that links the two. Keep the mass symmetrical and blocky, with strong separation between the upper cap and lower housing.",
+    "palette": "Warm gold and honeyed ochre above, deep umber and walnut brown below, with a saturated red centre as the only vivid accent. Shadows stay compact and graphic, with soft hand-painted shifts inside each colour block.",
+    "details": "Paint the top as a bright framed panel with a lighter inner band and a darker outer rim, while the lower half reads as sturdy timber-like segments. The middle red strip should feel like an active indicator or channel, bold and vertical, with no extra fittings or openings.",
+    "character": "Compact, utilitarian, and a little ceremonial, like a machine control with a clear on-state reading. It should feel engineered and legible rather than decorative.",
+    "edge_treatment": "Use crisp contour lines and small beveled value shifts so the square face reads cleanly at a glance.",
+    "surface_handling": "Keep the gold and brown areas mostly flat, with only subtle painted grain or plate variation to preserve readability."
+  },
+  "preserve": [
+    "Square 16x16 face with a centered vertical red element.",
+    "Two-part arrangement with lighter upper section and darker lower section.",
+    "No openings, handles, hinges, or extra protrusions.",
+    "Level 5 state should read as a distinct active setting on the face."
+  ],
+  "avoid": [
+    "Do not add text, symbols, gauges, screws, or mechanical arms.",
+    "Do not turn the red centre into a window, hole, or separate object."
+  ],
+  "faces": {
+    "create:block/threshold_switch/level_5": {
+      "part": "single switch face",
+      "direction": "A square front plate with a pale golden upper band, a darker brown lower housing, and a vertical red centre strip running between them. The surface is flat and symmetrical, with the red element as the strongest visual signal and no other apertures or fittings."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "Whether the dark lower band represents wood, casing, or another material is not explicit; treat it as a dark structural housing."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "1f4d4dfcd03078cf06203392871937fc87861d89e0434c1d8b0126198289c92d",
+    "suggested_materials": [
+      "Dark wood or dark composite housing material"
+    ],
+    "generated": {
+      "family": "7c055a1d8651cc24599ef889ba5934f9b584e8524a14e478f0828d4ecde09d06",
+      "materials": "a1535c86b95d7d98600aefce6717033ab732204d147af27dda1d65a457fc8d7d",
+      "identity": "6a61573b1032556a4eb4cf2d947b979275ff5968e45abd54ae7f2c782ab36b7d",
+      "art_direction": "47b865bd8f89fe9e3ddf955ad144b9a7fa54951356ea6901a376e74f877c3400",
+      "preserve": "10e32aaa6dcb4c699362f74300053139b4aeb5acf8c48bf7d6f60f72999ad182",
+      "avoid": "b9e3bb083bad706b44159603efd40eed480ab2c32bc8fcf383e4f1264698e2bb",
+      "faces": "13c6b8cd5ab05e67322402b60c4e5a409e7eba89c9bea3df35a7e279e20b9e07",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "5d27e41df2451f47da335684a2b7323e511688542b41cb1565ae866fe8c1d438"
+    }
+  }
+}

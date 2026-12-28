@@ -1,0 +1,58 @@
+{
+  "asset": "minecraft:item/prismarine_shard",
+  "name": "Prismarine Shard",
+  "family": "items.materials",
+  "materials": [
+    "crystal"
+  ],
+  "identity": "A small faceted prismarine shard, a single irregular crystal fragment seen as an inventory icon. It reads as a tapered sliver with a pointed lower end and broader broken top, with translucent-looking body planes and stepped pixel facets.",
+  "art_direction": {
+    "composition": "Paint it as one compact shard angled from upper left to lower right, with overlapping polygonal facets that step inward toward the tip. Keep the silhouette jagged and asymmetric, like a chipped mineral splinter rather than a polished gem.",
+    "palette": "Use sea-glass greens and pale aquas, with a darker teal shadow along the lower-left edge and brighter mint planes on the upper-right catchlights. Let the core stay slightly denser and cooler than the rim so it feels mineral and wetly luminous.",
+    "details": "Build the shard from a few large facet shapes, each with crisp inked edges and soft interior transitions. Preserve the chunky, pixel-stepped outline and the sense of semi-translucent depth without adding any setting, handle, or markings.",
+    "character": "Give it a cool oceanic, ancient-ruin character: calm, mineral, and a little magical, like a broken piece of submerged architecture. It should feel cleanly cut by fracture rather than carved into a regular gem.",
+    "shading": "Group the shadows into two or three bold shapes, heavier on the lower-left and under the central ridge, with small bright planes on the upper-right facets.",
+    "surface": "Use subtle pigment variation across the body so the shard breathes between blue-green and mint, but keep it monochrome enough to read as one mineral."
+  },
+  "preserve": [
+    "Single isolated shard with no extra parts or mounting.",
+    "Diagonal orientation from upper left to lower right.",
+    "Jagged asymmetric silhouette with a broader broken end and narrower pointed end.",
+    "Translucent crystal-like body with faceted planes.",
+    "Inventory-icon scale and plain empty background."
+  ],
+  "avoid": [
+    "Adding metal, wood, sockets, inscriptions, or a frame.",
+    "Turning it into a cluster, pile, or multi-part object.",
+    "Making it round, symmetrical, or polished like a cut jewel."
+  ],
+  "faces": {
+    "minecraft:item/prismarine_shard": {
+      "part": "whole shard",
+      "direction": "A single angular crystal fragment with a wider broken end at the upper left, stepping down through two or three facet bands to a pointed lower-right tip; paint the planes as sea-green translucent mineral with darker edge facets and brighter central catches."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "cefb6a23caaf65d7eed45973893454ab8639d855a6adc630c7fc6e4e3ada28d0",
+    "suggested_materials": [
+      "prismarine_crystal"
+    ],
+    "generated": {
+      "family": "e88d53dd0f2c744db39f1e1f78b4f431256ef1acdae1b6a531a5ed8beca21e29",
+      "materials": "96a6d31d28f715d7ac8a4eb0cc07f36bda0b7d4408f6d1bf33c989a85c62cbc8",
+      "identity": "2514032d3750f1704b058ea09d9d359406dd8f833e2d124e38d2ff37c7268662",
+      "art_direction": "dea09a99dc47882a1ac8fd80d928a19dbd8dfa25605d372ae62734f88efc7234",
+      "preserve": "85102e8e225d22558eccca577f9cbff9c9af617430bbd2aedb4ac4d2d2c1a95f",
+      "avoid": "4318eaacf5ecf95301c3c8fd595aff411535eda66af7dadefac039582690ccc7",
+      "faces": "d53d57b381b51deac7e21c374599ed10fb3df479e3eb189fd7ea906755d6ba47",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

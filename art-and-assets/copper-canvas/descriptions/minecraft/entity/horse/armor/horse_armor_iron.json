@@ -1,0 +1,57 @@
+{
+  "asset": "minecraft:entity/horse/armor/horse_armor_iron",
+  "name": "Horse Armor Iron",
+  "family": "creatures.beasts",
+  "materials": [
+    "iron"
+  ],
+  "identity": "Iron horse armor, an equine tack layer that wraps the horse’s head, neck, chest, sides and legs while leaving the base horse visible beneath it. It keeps the horse’s silhouette readable, with separate painted pieces for the hood, ear caps, mouth guard, body armor, leg guards and crest.",
+  "art_direction": {
+    "composition": "Front-on unfolded horse-armor skin with six wearable pieces and clear empty space between them, painted as a fitted metal harness rather than a full horse body. The form reads as segmented protective plates with narrow straps and small cutouts for the ears and mouth.",
+    "palette": "Cool iron grey with pale highlights, darker graphite shadows and a few muted warm-grey midtones; restrained, mechanical, and slightly worn.",
+    "details": "Use crisp hammered iron planes with chamfered edges, tiny scratches, and darker overlap shadows where the armor folds around the horse. Keep the design symmetrical and utilitarian, with only a thin red accent already present in the source layout, and let the rest stay calm, flat, and evenly lit.",
+    "character": "Sturdy frontier barding: practical, heavy, and disciplined, with a restrained clockwork-world elegance instead of ornament.",
+    "surface": "Paint the plates as rolled and forged iron with soft bevels, brighter wear on edges, and deeper soot-grey in recesses.",
+    "fit": "Show the armor as a snug fitted harness that follows the horse’s contours without adding new buckles, studs, or openings.",
+    "readability": "Preserve the separate visual identity of the head piece, ear guards, mouth piece, chest/body shell, leg guards, and narrow mane strip."
+  },
+  "preserve": [
+    "This is iron horse armor, not a saddle or full horse skin.",
+    "Keep the fitted armor pieces in their original positions and proportions.",
+    "Preserve the ear cutouts, mouth guard, body shell, leg guards, and narrow mane strip.",
+    "Do not add any new functional parts, straps, buckles, ports, or openings."
+  ],
+  "avoid": [
+    "Do not turn the armor into leather, cloth, brass, or decorated ceremonial gear.",
+    "Do not merge the separate armor pieces into one continuous sheet.",
+    "Do not add horse anatomy that is not part of the armor layer.",
+    "Do not copy exact pixel patterns from the source sprite."
+  ],
+  "faces": {
+    "minecraft:entity/horse/armor/horse_armor_iron": {
+      "part": "head hood",
+      "direction": "A compact iron hood for the horse’s forehead and cheeks, mostly mid-grey plates with darker inner shadows and brighter edge wear, shaped to leave the face readable and to frame the ear openings rather than cover them. By part: head: The horse’s armored head hood, a compact iron shell with cool grey planes and darker hollows that keeps the muzzle and forehead clearly horse-like; left ear + right ear: Two small ear caps in pale iron grey, separate from the hood and shaped as tiny protective sleeves over the ears; left front baby leg + left front leg + left hind baby leg + left hind leg + right front baby leg + right front leg + right hind baby leg + right hind leg: Four slim matching leg guards for the horse’s legs, each painted as a narrow iron sleeve with bright wear on the edges and darker shading in the folds; upper mouth: The short mouth plate or muzzle guard, a compact iron piece across the upper snout with a darker center and brighter rim; body: The main horse body armor, a broad fitted shell over the chest and sides with dark iron mass and pale edge highlights; head parts: The cheek and jaw armor pieces that continue the head harness around the sides of the face, kept narrow and mechanical; mane: A thin iron strip along the mane line, minimal and segmented, reading as a narrow protective ridge over the neck."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "bfcd9bddb31856d24587f68106b727085fe8f55338b6d26ea1685cd783ef9391",
+    "suggested_materials": [],
+    "generated": {
+      "family": "a4d1af5678d290dd9740c18ac9340239288fc545c1303b06f291c5569d5febd5",
+      "materials": "856432cc663923a7e5e5abc4d782bd6060925d6329e1c77787faa31ba9388e6d",
+      "identity": "243929cda9366b727d499aadc03ea7854c3174a573886b10b0abd27aaa317bd4",
+      "art_direction": "2763f60c13b2e0af247286b4f3c9c5130f35944995fc8200fcf6a05e3e0c0290",
+      "preserve": "e88ee9ede15606a7f249fece1289dc3e50523630f9fbfb5cb8489f0db6891577",
+      "avoid": "257c889b61f60d20af2a875b3f1efca420c58b2d338b7c1884fbf4b217d3f617",
+      "faces": "46290fa624febab71725dcc148fb2ee893c50bb9b172cb2858b877f956a77351",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

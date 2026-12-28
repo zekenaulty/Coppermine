@@ -1,0 +1,63 @@
+{
+  "asset": "coppermine:block/index_inverse",
+  "name": "Index Inverse",
+  "family": "architecture.metal",
+  "materials": [
+    "copper",
+    "andesite_alloy",
+    "glass"
+  ],
+  "identity": "A square copper-framed index tile with a centered turquoise insert, drawn as a single flat panel. The same sprite serves both the up and down model regions, so the image reads as one face repeated on the block.",
+  "art_direction": {
+    "composition": "A thick warm copper border encloses a recessed square field, with a dark inner lip and a lighter band along the top of the central inset. Keep the silhouette rigid and blocky, with the frame clearly thicker at the edges than the center.",
+    "palette": "Salmon copper, dark brown shadow, pale warm cream, and blue-green glassy turquoise with a few lighter facet patches.",
+    "details": "Paint the border as hammered copper with darker seams at the corners and a slightly brighter worn rim on the outer edge. The center should feel like a flat inset plate or glazed panel, mostly turquoise with a pale strip near the top and muted darker edging around it.",
+    "character": "Solid, practical, and slightly ceremonial, like a machine label or control plate made to survive heavy use.",
+    "surface_rhythm": "Use broad quiet planes in the center and stronger contour contrast only around the frame and inner lip.",
+    "wear": "Add subtle edge wear and tiny tonal variation, but keep the face clean and readable from a distance."
+  },
+  "preserve": [
+    "Square 16x16 sprite with a centered inset inside a continuous outer frame.",
+    "Top and bottom model regions share this same full-face texture.",
+    "Thick copper border around all four sides.",
+    "Dark inner border/lip around the inset.",
+    "Pale lighter strip across the upper portion of the central field.",
+    "Overall blocky, framed tile silhouette with no added openings, hinges, or text."
+  ],
+  "avoid": [
+    "Do not turn the center into a literal screen, window, or hollow opening.",
+    "Do not add extra hardware, bolts, or symbols that are not visible in the sprite.",
+    "Do not soften the frame into rounded or organic shapes."
+  ],
+  "faces": {
+    "coppermine:block/index_inverse": {
+      "part": "up and down model regions",
+      "direction": "A square framed face: the outer perimeter is a copper border, the middle is a recessed turquoise inset, and the top edge of that inset carries a pale cream band. Paint it as a flat decorative or mechanical plate, not as a cutaway or opening."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The central turquoise field may represent glazed metal, glass, or enamel; keep it visually smooth and slightly reflective without committing to one mechanism."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "945e9eb9820ef520ca3e9cb2c3aa7b4b2e943c9fc7dd544634dd1d0ca2738c00",
+    "suggested_materials": [
+      "enamel"
+    ],
+    "generated": {
+      "family": "23e1e3d8a77796d09f8c1cee376379cdc5aad19d13283131117c67701db738ed",
+      "materials": "0ec4080f03d9d23529f6dc63feba490b0161716198c1e41f7e0d8f7cc59f5e5f",
+      "identity": "437e81e7fa1c4034664d5addc332c9947ac503f16e5b8d05fc066cccd0d2055b",
+      "art_direction": "b51555621780d452dcfe1b52bfb27cac0921dac69548e4838960acd2c9b008a4",
+      "preserve": "632824b05c04bc487775e12d203b74d1f091f5a7cc68d52377e9ee043c0c9358",
+      "avoid": "96df86dcf90d9356b9bb67e1f312f499f4880e245a48fd09efa4657b2b0e26d6",
+      "faces": "09bc1dfa294ffa9158d4155417ed8ba2669db404f77827cba12d50c8072fc99e",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "7ef1deb785f8b33d5ab336db6e0151a17c33c1d2cf56f737c742d6a9d33396de"
+    }
+  }
+}

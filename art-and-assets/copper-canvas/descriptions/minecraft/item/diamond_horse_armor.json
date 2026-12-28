@@ -1,0 +1,56 @@
+{
+  "asset": "minecraft:item/diamond_horse_armor",
+  "name": "Diamond Horse Armor",
+  "family": "items.wearables",
+  "materials": [
+    "crystal",
+    "gold"
+  ],
+  "identity": "Diamond horse armor as a single inventory icon: a turquoise-blue armored horse covering with a central gold-toned chest plate and a raised right-side neck/shoulder section. It reads as a fitted protective harness silhouette with transparent background.",
+  "art_direction": {
+    "composition": "Keep the compact, blocky horse-armor silhouette with a broad lower body band, a squared central plate, and a smaller raised upper extension to the right. Paint it as a stylized fitted harness with crisp faceted surfaces and a clear cutout around the empty background.",
+    "palette": "Bright aqua crystal with pale mint highlights, deeper cyan shadows, and a warm muted gold center plate; use clean contrast and a few cool white edge catches.",
+    "details": "Show the armor as smooth gem-like panels with angular facets, tiny highlight breaks, and a simple metallic-looking center piece. Preserve the transparent negative space around the shape and the stepped pixel contours that make it instantly read as horse armor.",
+    "character": "Polished, precious, and slightly ceremonial, like a crafted royal tack piece made from enchanted mineral plating.",
+    "lighting": "Use a flat even light with small bright edge catches and modest shadow blocks to separate the plate areas.",
+    "material_read": "Make the turquoise areas feel like cut crystal or gem armor rather than cloth or leather, while the center remains a solid gold fitting."
+  },
+  "preserve": [
+    "Single horse-armor icon silhouette with the lower broad band and upper right extension.",
+    "Central gold-toned plate positioned in the middle of the body area.",
+    "Transparent background and no added straps, buckles, spikes, or extra fittings."
+  ],
+  "avoid": [
+    "Do not turn it into a full horse, saddle, helmet, or chestplate.",
+    "Do not add seams, runes, gems, or ornament that changes the recognizable vanilla layout."
+  ],
+  "faces": {
+    "minecraft:item/diamond_horse_armor": {
+      "part": "whole icon",
+      "direction": "A compact turquoise horse-armor harness with a broad lower band, a square gold center plate, and a smaller raised upper-right section ending in a short neck curve. The sprite shows only the armor shape on transparent ground, with no visible openings or extra hardware."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "51c068b4aa9b5fc34cbcf86d3b7fe11db1ad9a0742a3c05c765af43e784b8355",
+    "suggested_materials": [
+      "none"
+    ],
+    "generated": {
+      "family": "103f7b3004ce74de2560201db235fcfa4ff148c297e21cc9bf2ace145c284740",
+      "materials": "0054fa33083ec170f40ef5e3eb232a751ed035329220c81b211ae4cef9c8886b",
+      "identity": "4ce7423bd5c3ad2c585f43e1bd2f8c909f82898e13708025181d3d8d64113f41",
+      "art_direction": "a3e93c9b8dc98391d109aed9f7a11c98b028c1ec06e1b6d570e5cd8b71e03514",
+      "preserve": "cec6d2d66dbba481098b19debf590503ce6179a6933fa72ea92fa940d0178399",
+      "avoid": "a6830c67781ea2656b66afb3bff9391c89749eab5e91f005070421723ed77ba5",
+      "faces": "df51305d68faee2723d144da0a1295ff6e1cf7ff9855c30c7ab4b9157792df31",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

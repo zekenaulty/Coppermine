@@ -1,0 +1,61 @@
+{
+  "asset": "minecraft:entity/llama/brown",
+  "name": "Brown",
+  "family": "creatures.beasts",
+  "materials": [
+    "hide",
+    "leather",
+    "wool"
+  ],
+  "identity": "A brown llama skin for the creature model, with a pale cream muzzle and face, a darker brown neck and torso, tan legs, and two side chests strapped to the body. It must keep the llama’s long head, blocky body, four legs, and the paired chest attachments in their original positions and proportions.",
+  "art_direction": {
+    "composition": "Paint the llama as a sturdy, softly modelled pack animal with broad, readable colour blocks and gentle form shading. Keep the face lighter than the body, the legs slimmer and slightly darker, and the chest gear distinctly separate from the hide so the load reads at a glance.",
+    "palette": "Warm brown hide in layered ochres and umbers, with creamy beige on the muzzle and face centre, and near-black leather on the chest straps and fittings. Use small shifts between sandy tan, cinnamon brown, and deep chestnut to suggest worn fur and sunlit volume.",
+    "details": "Give the head a pale face mask with a lighter snout and cream throat patch, while the body stays a denser medium brown with subtle darker shading along the underside and rear. The side chests should read as compact leather packs with strap bands and panel seams, darker than the coat and clearly mounted on both flanks.",
+    "character": "Plain, dependable, and workmanlike, like a caravan beast bred for hauling rather than show. The finish should feel calm and practical, with just enough softness in the fur to keep the llama friendly and recognisable.",
+    "fur_treatment": "Suggest short, plush fur with soft directional brushing rather than long shaggy fleece.",
+    "chest_gear": "Make the twin chest packs look like simple strapped cargo panniers, not decorative saddlebags."
+  },
+  "preserve": [
+    "Keep the llama silhouette, with the long head, short body, and four legs exactly where the model expects them.",
+    "Preserve the pale face and muzzle contrasted against the darker brown neck and body.",
+    "Preserve both side chests and their placement on the left and right sides of the torso.",
+    "Do not add any new openings, markings, harness parts, or ornaments not shown by the sprite."
+  ],
+  "avoid": [
+    "Avoid turning the coat into woolly alpaca fleece or adding patterning that is not in the source.",
+    "Avoid extra tack, reins, bells, or facial markings beyond the observed pale face area.",
+    "Avoid changing the chest packs into a single saddle or adding missing gear."
+  ],
+  "faces": {
+    "minecraft:entity/llama/brown": {
+      "part": "head",
+      "direction": "A pale cream llama face with a lighter muzzle, soft beige cheeks, and warm tan shading around the eyes and forehead; the head stays broad and blocky with no added fittings or openings. By part: head: The llama’s head, painted as a pale cream face with a lighter muzzle and warm beige-to-brown shading around the edges; head 3 + head 4: The small rear and side head pieces, showing darker brown hide for the ears and back-of-head surfaces; body: The main torso, painted as dense medium-brown hide with soft shadowing and a clean pack animal silhouette; head 2: The lower head and neck section, in darker brown hide transitioning up into the face; right chest: The right-side cargo pannier, a dark leather chest pack with straps and simple seams; left front leg + left hind leg + right front leg + right hind leg: All four legs, each a slim brown hide limb with understated joint shading; left chest: The left-side cargo pannier, matching the opposite pack with dark leather panels and strap details."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The sprite’s chest straps are small and low-resolution, so the exact seam layout should stay simple and readable rather than overly detailed."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "fb2db065d7d5cf2f317331a1d781acd9c4ff699e3abe768f186711f53c98e286",
+    "suggested_materials": [
+      "alpaca_fiber"
+    ],
+    "generated": {
+      "family": "a4d1af5678d290dd9740c18ac9340239288fc545c1303b06f291c5569d5febd5",
+      "materials": "68ec9a439003875b510660cea438c4c57aa4033a00c76d20efacf57c9364928d",
+      "identity": "7298b4afee6da57a073b4a10d2505c4c3bb0eada37014087b7f3f75343ed981b",
+      "art_direction": "d91628fec297d892d50ea9edec9af24ff82a94e81b95ce11edd5094eb81fc625",
+      "preserve": "172edc201d8b77e5e808f760815b935b0a949a1432c9ad761a9f76080ba3b26b",
+      "avoid": "144595edef9bb34a45ab3cc5d0d9b1c034140683824cf1181164620e292ea9bd",
+      "faces": "da4e7c3505c974966435babd536b355d95c2ef53bf297242f868c9d6d577a96f",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "60cd0955bfa115e08fab3674653bd3792baf5e54880d67fb88c5e9c45bb2809e"
+    }
+  }
+}

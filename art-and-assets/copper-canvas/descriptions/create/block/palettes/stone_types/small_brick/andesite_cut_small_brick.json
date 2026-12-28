@@ -1,0 +1,56 @@
+{
+  "asset": "create:block/palettes/stone_types/small_brick/andesite_cut_small_brick",
+  "name": "Andesite Cut Small Brick",
+  "family": "architecture.masonry",
+  "materials": [
+    "andesite_alloy",
+    "stone"
+  ],
+  "identity": "A small-cut andesite brick block for a Create stone palette, built from irregular rectangular stone pieces with the usual block silhouette preserved. The texture reads as a compact masonry tile with no openings, hardware, or special state.",
+  "art_direction": {
+    "composition": "Paint it as a tight, repeating patchwork of small cut stone blocks with slight size variation and staggered seams. Keep the overall block evenly filled, with the joints and chipped edges doing the visual work rather than strong patterning.",
+    "palette": "Cool blue-grey and pale grey-green stone tones, with darker seam lines and a few lighter chipped faces. Keep the contrast restrained and mineral, with soft hand-painted variation rather than strong color shifts.",
+    "details": "Use crisp mortar-like joints and beveled cut edges to make the brickwork read as dressed andesite. Give the faces subtle chipped corners, faint mineral speckling, and a few broader shadow shapes where bricks overlap in the pattern.",
+    "character": "Quiet, workmanlike masonry with a slightly refined industrial feel, suitable for a clockwork stone palette. It should feel cut, fitted, and durable rather than rough or natural.",
+    "surface_rhythm": "Let the small bricks step unevenly across the tile so it feels hand-laid, but keep the surface calm enough to tile cleanly at a distance.",
+    "lighting": "Use only small local shadows at seams and overlaps; avoid any directional lighting effect or strong vignette."
+  },
+  "preserve": [
+    "Single square block texture filling the full 16x16 canvas.",
+    "No openings, fittings, markings, or state-dependent features.",
+    "A masonry surface made of many small cut stone bricks with irregular seams across the whole face."
+  ],
+  "avoid": [
+    "Large smooth slabs or monolithic stone planes.",
+    "Obvious cracks, ruin, moss, or heavy weathering.",
+    "Any metal, wood, glass, or decorative trim.",
+    "Perspective, scene elements, text, or border framing."
+  ],
+  "faces": {
+    "create:block/palettes/stone_types/small_brick/andesite_cut_small_brick": {
+      "part": "full block face",
+      "direction": "A tiled field of small cut andesite bricks packed edge to edge, with staggered seams, squared chips, and slightly varied rectangular stones in muted grey-blue stone."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "6b4de535d80a21169832415605c9e3325a44fc68d3b9e8f88f222a411b03cbc9",
+    "suggested_materials": [],
+    "generated": {
+      "family": "87b90911a81fefaedf4db215bb65e87d301d5122c4a7e013a3279aef77b72022",
+      "materials": "2c27b97c4cb8558384294495e4f801a6eb43e34f275f9c05837c1876050b7019",
+      "identity": "7058f66b882cb4a09619ec24aa74a45280cc3bc2b397f2a40ed2e1b60bf884ee",
+      "art_direction": "0bf043c34158c3b39d9c82f57bdc9b38c04aae4491794d26fcb7833cb5eebf90",
+      "preserve": "ff992de0181b591db784bc665336f76ffdd7fbd5140f2322ef12c6f75271a186",
+      "avoid": "bf6acbdf8ab3ef56ac201f5b88c7d4c2fd10501d654506566efe9ea60ad50179",
+      "faces": "43541eb6e9c88cd151f8157dd3d357654c4d6b0a9de067cdab50e3663bad3c5f",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

@@ -10,7 +10,9 @@ import java.util.WeakHashMap;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.Blocks;
 
 /**
  * Sixteen colour channels per connected conduit network. An input face reads the signal of the block beside it
@@ -24,6 +26,10 @@ import net.minecraft.world.level.Level;
  */
 public final class ConduitRedstone {
     static final int LIMIT = 1024;
+    // Bound each additional menu read, including on a full 64-key order.
+    private static final int MAX_CHECKS = 64;
+
+    private record Input(BlockPos at, int color, Direction target) {}
 
     private static final class Net {
         final List<BlockPos> members = new ArrayList<>();
@@ -34,6 +40,10 @@ public final class ConduitRedstone {
         final List<Direction> stationSides = new ArrayList<>();
         /** Whether any member has a redstone port, so the conduits keep the network current every tick. */
         boolean ports;
+        // Topology only. Do not cache a world, block entity or power value between menu reads.
+        boolean incomplete;
+        final List<Input> inputs = new ArrayList<>();
+        List<BlockPos> chunks;
         /** Whether any channel was on at the last refresh, so one more refresh is due when it ends. */
         boolean live;
         /** Inputs other than stations; the strongest station and its level; the runner-up station's level. */
@@ -70,13 +80,28 @@ public final class ConduitRedstone {
             if (!(l.getBlockEntity(p) instanceof CopperlineConduitEntity c) || !c.supportsDomain(ConduitDomain.REDSTONE)) continue;
             net.members.add(p);
             var remote = RemotePair.peer(c);
-            if (remote != null && byPos.putIfAbsent(remote, net) == null) todo.add(remote);
+            if (remote != null) {
+                var known = byPos.putIfAbsent(remote, net);
+                if (known == null) todo.add(remote);
+                else if (known != net) net.incomplete = true;
+            }
             for (var d : Direction.values()) {
-                for (var port : c.routes(ConduitDomain.REDSTONE, d)) if (port.active()) net.ports = true;
+                for (var port : c.routes(ConduitDomain.REDSTONE, d)) {
+                    if (port.active()) net.ports = true;
+                    if (port.extract && !port.insert && !c.isSideClosed(d) && net.inputs.size() <= MAX_CHECKS)
+                        net.inputs.add(new Input(p.relative(d), port.extractChannel, port.target));
+                }
                 if (c.isSideClosed(d)) continue;
                 var next = p.relative(d);
-                if (byPos.containsKey(next) || !l.isLoaded(next)) continue;
+                var known = byPos.get(next);
+                if (known == net || !l.isLoaded(next)) continue;
                 var be = l.getBlockEntity(next);
+                if (known != null) {
+                    // A second search can reach the fringe queued by a LIMIT-sized search.
+                    if (be instanceof CopperlineConduitEntity o && o.supportsDomain(ConduitDomain.REDSTONE)
+                            && !o.isSideClosed(d.getOpposite())) net.incomplete = true;
+                    continue;
+                }
                 if (be instanceof CopperlineConduitEntity o && o.supportsDomain(ConduitDomain.REDSTONE) && !o.isSideClosed(d.getOpposite())) {
                     byPos.put(next.immutable(), net);
                     todo.add(next.immutable());
@@ -86,6 +111,7 @@ public final class ConduitRedstone {
                 }
             }
         }
+        if (!todo.isEmpty()) net.incomplete = true;
         return net;
     }
 
@@ -102,13 +128,75 @@ public final class ConduitRedstone {
         return true;
     }
 
-    /** Observe without refreshing or emitting. An idle network with no possible inputs reads zero
-     * even between scheduled pulls. A potentially driven network needs a current sample. */
+    /** Read for a stage exchange only. A current stamp fixes the poll time, not the inputs:
+     * a switch may have changed since the start of this tick. Never refresh or emit here. */
     static int sampledLevel(ServerLevel level, BlockPos pos, int channel) {
-        if (!channelLoaded(level, pos)) return -1;
         var net = net(level, pos);
-        if (net.stamp == level.getGameTime()) return net.levels[channel & 15];
-        return !net.ports && net.stations.isEmpty() ? 0 : -1;
+        if (net.incomplete || net.members.isEmpty() || net.inputs.size() + net.stations.size() > MAX_CHECKS) return -1;
+        boolean current = net.stamp == level.getGameTime();
+        if (net.ports && !current) return -1;
+        if (net.chunks == null) net.chunks = signalChunks(net);
+        if (net.chunks.size() > MAX_CHECKS) return -1;
+        for (var point : net.chunks) if (!Postmark.loaded(level, point)) return -1;
+        channel &= 15;
+        int peak = 0;
+        for (var input : net.inputs) {
+            int value = checkInput(level, input, channel);
+            if (value < 0) return -1;
+            peak = Math.max(peak, value);
+        }
+        for (int i = 0; i < net.stations.size(); i++) {
+            var at = net.stations.get(i);
+            var side = net.stationSides.get(i);
+            var be = level.getBlockEntity(at);
+            var station = StationChannels.of(be);
+            if (station == null) {
+                // The table may have been mined since the topology was built.
+                if (be instanceof StationSignalHost || be instanceof AdvancedRefineryEntity
+                        || be == null && level.getBlockState(at).hasBlockEntity()) return -1;
+                continue;
+            }
+            if (!(level.getBlockEntity(at.relative(side)) instanceof CopperlineConduitEntity c)
+                    || c.isRemoved() || c.isSideClosed(side.getOpposite())) return -1;
+            int drive = station.checkedDrive(station.face(side), channel);
+            if (drive < 0) return -1;
+            peak = Math.max(peak, drive);
+        }
+        // Stations publish even when an otherwise idle network is between extraction polls.
+        return !current || net.levels[channel] == peak ? peak : -1;
+    }
+
+    // Same four corners as signalAreaLoaded. Recheck availability, once per distinct chunk.
+    private static List<BlockPos> signalChunks(Net net) {
+        var chunks = new HashMap<Long, BlockPos>();
+        for (var p : net.members) {
+            for (int x = -2; x <= 2; x += 4) for (int z = -2; z <= 2; z += 4) {
+                var corner = p.offset(x, 0, z);
+                chunks.putIfAbsent(ChunkPos.asLong(corner), corner);
+            }
+            if (chunks.size() > MAX_CHECKS) break;
+        }
+        return List.copyOf(chunks.values());
+    }
+
+    /** Mirror refresh on one channel. Never call an unknown provider a second time from a menu. */
+    private static int checkInput(ServerLevel level, Input input, int channel) {
+        var at = input.at();
+        var be = level.getBlockEntity(at);
+        if (be instanceof CopperlineConduitEntity || StationChannels.of(be) != null) return 0;
+        var state = level.getBlockState(at);
+        if (state.getBlock() instanceof ChannelSwitchBlock)
+            return be instanceof ChannelSwitchEntity panel && !panel.isRemoved() ? panel.level(channel) : -1;
+        if (state.getBlock() instanceof ChannelSource) return -1;
+        if (input.color() != channel) return 0;
+        // A virtual output may occupy an air cell. Use the same query face as refresh.
+        if (state.getBlock() instanceof RedAlloyWireBlock) {
+            if (!(be instanceof RedAlloyWireEntity wire) || wire.isRemoved()) return -1;
+            if (!wire.acceptsChannel(channel)) return 0;
+        } else if (!state.is(Blocks.AIR) && !state.is(Blocks.CAVE_AIR) && !state.is(Blocks.VOID_AIR)
+                && !state.is(Blocks.LEVER) && !state.is(Blocks.REDSTONE_BLOCK)
+                && !(state.getBlock() instanceof LogicBlock)) return -1;
+        return level.getSignal(at, input.target().getOpposite());
     }
 
     /** A channel's level on the network of the conduit at {@code pos}. */

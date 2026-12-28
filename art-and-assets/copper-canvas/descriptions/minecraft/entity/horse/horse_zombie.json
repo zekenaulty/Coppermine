@@ -1,0 +1,64 @@
+{
+  "asset": "minecraft:entity/horse/horse_zombie",
+  "name": "Horse Zombie",
+  "family": "creatures.beasts",
+  "materials": [
+    "skin",
+    "hide",
+    "leather",
+    "organic"
+  ],
+  "identity": "Undead horse skin with a strapped saddle harness, green-decayed hide, black mane and tail, and the horse’s muzzle, ears, torso and four legs kept in the usual Minecraft horse layout. The saddle straps sit across the head and body exactly where they are in the sprite, with the muzzle wrap and chest opening areas preserved as the readable state markers.",
+  "art_direction": {
+    "composition": "Paint the horse as a compact, front-facing creature skin with broad green body planes, darker recesses, and the saddle built from brown leather straps and pads that read cleanly against the corpse-like hide. Keep the silhouette readable and blocky, with the mane and tail as dark, heavy shapes and the legs as separate vertical forms.",
+    "palette": "Sallow zombie green with cool mossy midtones, deeper olive and shadow-green folds, brown leather straps, and near-black mane and tail. Use small warm tan and grey accents only in the saddle hardware and wrap so the harness reads clearly without becoming metallic.",
+    "details": "Give the hide a dry, mottled, bruised look with uneven green patches and darker hollows, while keeping the face and legs distinct and horse-like. The saddle should feel worn and stitched, with simple brown panels and straps crossing the chest and head, and the mane and tail should be dense, almost black masses with only slight texture.",
+    "character": "A dead, swamp-soured draft horse, heavy and weary, with the saddle still fastened as if it had been left in service. It should feel eerie but practical, more decayed work animal than monster, with readable anatomy and a strong silhouette.",
+    "readability": "Preserve the horse’s clear head, body, four legs, ears, mane and tail arrangement, and keep the saddle straps anchored exactly where the original sprite places them.",
+    "surface": "Use layered blotches and soft form shading to suggest rotten hide without adding gore, tears or exposed bone.",
+    "harness": "Keep the saddle as a separate brown leather system over the body, with the lighter muzzle wrap and side straps staying confined to their original regions."
+  },
+  "preserve": [
+    "Horse anatomy and pose as a standard Minecraft horse skin.",
+    "Saddle harness placement on head and body.",
+    "Dark mane and tail regions.",
+    "Visible muzzle wrap and strap structure.",
+    "Readable front-facing body and leg layout."
+  ],
+  "avoid": [
+    "Do not add wounds, blood, bones, or exposed organs.",
+    "Do not invent new tack parts, buckles, bags or reins beyond what the sprite already shows.",
+    "Do not turn the horse into a skeletal or zombie-villager hybrid form."
+  ],
+  "faces": {
+    "minecraft:entity/horse/horse_zombie": {
+      "part": "mouth saddle wrap",
+      "direction": "A small brown wrap around the muzzle area, with grey worn fitting accents and darker leather shading, sitting tightly over the horse’s mouth region. By part: mouth saddle wrap: The muzzle wrap and front harness band, painted as worn brown leather with a few dull grey fittings, tightly hugging the horse’s mouth area; saddle: The main saddle pad and seat harness, a brown leather block with darker stitched folds and worn contact edges; head saddle: The top-of-head harness cap, a small brown leather piece with seam lines and slight scuffing; left saddle line + right saddle line: The two side straps of the harness, narrow brown leather bands dropping along the body with darker edges; left saddle mouth + right saddle mouth: The mouth-piece fittings of the bridle, small pale grey worn hardware shapes set at the muzzle; head: The horse’s head, painted in mottled zombie green hide with dark hollows and a dry decayed finish; left ear + right ear: The pair of ears, short green hide forms with darker inner shading and crisp upright points; left front baby leg + left front leg + left hind baby leg + left hind leg + right front baby leg + right front leg + right hind baby leg + right hind leg: All four legs and their baby-leg variants, shown as stout green limbs with darker joints and hooves implied by the lower shading; upper mouth: The upper muzzle plane, a darkened green-brown area that anchors the horse face and its rotten look; body: The torso and flank, broad green hide with mottled decay and subtle form shading across the barrel; head parts: The remaining facial side planes and cheek transitions, all in layered green hide with darker recesses; tail: The tail, a compact black hanging tuft with almost no colour variation; mane: The mane, a narrow black strip of coarse hair that reads as a dense dark ridge."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The small grey saddle hardware areas read as worn leather or metal-like fittings; keep them subdued and minimal."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "a1620b9e5853ef417f8833a0aa24085e79acdb540d6d97c7aa923bd17b10d041",
+    "suggested_materials": [
+      "rotted_leather"
+    ],
+    "generated": {
+      "family": "a4d1af5678d290dd9740c18ac9340239288fc545c1303b06f291c5569d5febd5",
+      "materials": "2f03bc183095803e2f4a0a076743f1d8bf2c4c6991166f68c503d129b6808cf1",
+      "identity": "f0ac7b67be8cc8b3d858b428fab3c16511eace53b3c86f510bd0cf0993bf7f3f",
+      "art_direction": "52c8e9c7c074d59a5c909e66abc3e1a4cd242de7da550f2c906908ced3e38603",
+      "preserve": "bd724307152020c503238fec126f1caa316a78c36fecbd1cd5f0b30a54196ef0",
+      "avoid": "6cc0d064af2011bf97ed74e11239725ca0ef3f4724d80735adb1a4f834c4801c",
+      "faces": "b092fede1193724a641488505891998e224efa239745766fd68123aa559738d6",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "414599c791700d446bd87c3ea04f8de31756100f95b0a467dae1a8bc40cd672a"
+    }
+  }
+}

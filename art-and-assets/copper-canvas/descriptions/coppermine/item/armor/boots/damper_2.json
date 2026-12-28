@@ -1,0 +1,58 @@
+{
+  "asset": "coppermine:item/armor/boots/damper_2",
+  "name": "Damper 2",
+  "family": "items.wearables",
+  "materials": [
+    "brass"
+  ],
+  "identity": "A single small boot-like damper component, shown as one compact horizontal piece with a central body and a lighter square pad at the right end.",
+  "art_direction": {
+    "composition": "Paint it as a tiny mechanical foot-shaped damper: a short rounded body with one end slightly blockier, all centered in the sprite with wide empty transparency around it.",
+    "palette": "Use warm brass with a pale highlight on the right-end pad, plus slightly darker brass in the body and seams.",
+    "details": "Keep the silhouette simple and readable, with the right end reading as a distinct terminal cap or pad rather than a hole or opening. Let the metal feel lightly worn and hand-finished, with crisp contour lines and a small shadowed underside.",
+    "character": "Compact, sturdy, and engineered rather than organic, like a little protective boot tip from a clockwork suit.",
+    "lighting": "Use a clean bright top-light with only a small contact shadow under the body and a slightly stronger highlight on the right cap."
+  },
+  "preserve": [
+    "One small isolated component on transparent background.",
+    "Horizontal orientation with the main body extending left-to-right.",
+    "A lighter square element fixed at the right end.",
+    "No extra openings, straps, buckles, or moving parts."
+  ],
+  "avoid": [
+    "Any copied pixel pattern from the source image.",
+    "Adding toes, laces, stitching, or a full shoe outline.",
+    "Turning the right-end square into a hole or socket."
+  ],
+  "faces": {
+    "coppermine:item/armor/boots/damper_2": {
+      "part": "The whole sprite: a compact boot-damper body with a small squared end cap on the right.",
+      "direction": "Draw the central body as the main metal mass, and make the rightmost square read as the terminal pad or fitted cap, not a separate attachment."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "Whether the item is meant to read strictly as a boot damper or a boot-adjacent mechanical shoe tip."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "b6fd36bf1d21d8ba9bb27a1345fe833d8a3f6ddb3b14570b8525d8de483e9c43",
+    "suggested_materials": [
+      "pale brass"
+    ],
+    "generated": {
+      "family": "103f7b3004ce74de2560201db235fcfa4ff148c297e21cc9bf2ace145c284740",
+      "materials": "8e17127ace5be44abcf90870ed40934c3e5f85ecca742b29004be4ab85bfca07",
+      "identity": "a9dd9191c6e5fff53f869ac1f4cede931e193f44d7c8db7f3d7da68b11d7bd77",
+      "art_direction": "ae984d69303e81ff2d8d44a6a1944e7db54330db9760971ff6f27f0f1f0deda4",
+      "preserve": "8a75fde6ec711d02f429032b0fd425e3c24889fee79d7df99d75799970d461de",
+      "avoid": "a8ac008175f90582a44035a099409ed705fa34ed34ef9f771b8c07e5589d0b18",
+      "faces": "6dee2a41e9c7022ab44f7aa8ed662a299350e20acc7c75762be3506fd917b0da",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "9c59634231ec17bae5b20f8fd45ff81ddf375dc5f0460704a4ff830301c241da"
+    }
+  }
+}

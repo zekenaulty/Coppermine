@@ -1,0 +1,68 @@
+{
+  "asset": "create:block/mechanical_arm",
+  "name": "Mechanical Arm",
+  "family": "machinery.create",
+  "materials": [
+    "brass",
+    "forged_iron",
+    "andesite_alloy"
+  ],
+  "identity": "A Create mechanical arm: a compact brass-and-iron articulated machine with a square base, stacked joint blocks, and a long segmented arm ending in a small claw assembly.",
+  "art_direction": {
+    "composition": "Build it as a crisp, blocky industrial arm with clear separations between the base, shoulder joint, upper arm, elbow joint, forearm, and claw end. Keep the silhouette chunky and mechanical, with the arm extending vertically and the smaller working parts clustered toward the top and front.",
+    "palette": "Use warm polished brass for the main machine body, dark graphite iron for braces, joints, and structural plates, and pale alloy accents for small mechanical inserts. Preserve the strong contrast between bright brass faces and darker mechanical recesses, with restrained wear on edges and contact points.",
+    "details": "Show the arm as a practical factory manipulator: beveled brass plates, iron struts, and small riveted fittings with dark seams in the joints. Keep the model readable at a glance with bold planar shading, thin inked overlaps, and only modest highlights where moving parts would rub.",
+    "character": "Precise, sturdy, and clockwork-invented, with a slightly ceremonial brass finish but clearly built for work rather than decoration.",
+    "surface_treatment": "Paint the brass in broad luminous panels with subtle tonal variation and only a few darker shadow blocks under overlaps.",
+    "mechanical_wear": "Add tiny polished scuffs on edges, especially around joints and gripping parts, but avoid heavy grime or rust.",
+    "readability": "Keep the arm's segments visually distinct, with the claw and joint blocks clearly separated from the long shaft and base."
+  },
+  "preserve": [
+    "The object is a mechanical arm with a compact base and an articulated vertical structure.",
+    "It must keep the stacked joint-and-arm silhouette, with the smaller working end at the top/front and the larger mounting base below.",
+    "The texture is a single 32x32 atlas for one object, with separate regions for base, arm sections, and joints exactly where the sprite layout places them.",
+    "No new openings, ports, buttons, or extra appendages should be introduced."
+  ],
+  "avoid": [
+    "Do not turn it into a humanoid arm or add fingers beyond the original claw-like end.",
+    "Do not add hoses, wires, screens, vents, or extra mechanisms that are not present in the sprite layout.",
+    "Do not soften it into a rounded fantasy machine; keep the hard-edged Create-style geometry."
+  ],
+  "faces": {
+    "create:block/mechanical_arm": {
+      "part": "base block and lower mount",
+      "direction": "A square brass-faced mounting block with iron-grey structural bands and a darker inset section, laid out as the machine's grounded support. The sprite shows a broad frontal panel with clean edge framing and no opening."
+    }
+  },
+  "shared": [
+    "create:block/brass_block",
+    "create:block/brass_casing",
+    "create:block/elevator_pulley",
+    "create:block/flywheel",
+    "create:block/hat_test"
+  ],
+  "uncertain": [
+    "The tiny top-end assembly reads as a claw or gripper, but its exact internal role is not fully clear from the sprite alone."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "f2399ca2e69df9d10078b9dd205a8e9335c8bd2524a5dd58c9aeff023e06a9c4",
+    "suggested_materials": [
+      "blackened_iron"
+    ],
+    "generated": {
+      "family": "61fc734af76956d332587ffa16d1e4a9541cfec0fa2f5eff9505e5b03370f584",
+      "materials": "42a974720503cde5412f30109bd05ba59f0ccb26d085c166e16660c4ae4cefd1",
+      "identity": "d721e999e31f174d620d5f402e89fc60301e6d03c8b195317bac308fd268d238",
+      "art_direction": "49c86b06e50b7830e57b590eaf5f749f10fa6e362bd35cc3c9f4a86a425fdd07",
+      "preserve": "e3c7937610cb7b441fb4a4919c584b3fbe4d172f5878dc7901c20ff930c47a78",
+      "avoid": "165a4b5246c68d370fa38e4d4956b8887dadb4c8271b6bfcf714cd50fa06ae43",
+      "faces": "f533d842333d4aaf745c24758019ed1d5cfa45fd63323e758913556f1a382d00",
+      "shared": "3b05134ddc41a15cfdcffe9ec787b1b1647cd484a4d473e92360aa8b01f10f83",
+      "uncertain": "cf16fb41e4bdeae8863c7847fef22fb7f01b7dd07dea0329af7f752bd7d7cf3b"
+    }
+  }
+}

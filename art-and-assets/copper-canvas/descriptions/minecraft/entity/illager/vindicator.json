@@ -1,0 +1,63 @@
+{
+  "asset": "minecraft:entity/illager/vindicator",
+  "name": "Vindicator",
+  "family": "creatures.folk",
+  "materials": [
+    "skin",
+    "iron",
+    "wool",
+    "stained_timber"
+  ],
+  "identity": "Vindicator illager skin: a grey head with a long central nose, dark brows and eyes set low on the face, a dark torso with a pale shirt front, squared arms, sturdy legs, and a short robe/apron layer over the lower body.",
+  "art_direction": {
+    "composition": "Flat unfolded character skin with the head at top, body beneath, arms to the sides, and legs at the bottom. The robe layer only covers the torso and lower body pieces it is assigned to, leaving the rest of the skin as the base figure.",
+    "palette": "Muted illager greys with soot-black shadows, a deep maroon-brown body, and cool teal-green trousers, all under even neutral light.",
+    "details": "Give the head a pale stone-grey face with heavy dark eye sockets and a blunt charcoal nose, keeping the expression stern and narrow. The robe and clothing should feel rough and official, with simple blocky shading and restrained metallic-grey accents on the lower layer.",
+    "character": "Severe, disciplined, and bluntly martial, like a grim village enforcer rather than a decorative uniform.",
+    "overall_finish": "Use bold comic shadows in a few clear shapes, but keep the surfaces matte and readable with soft hand-painted variation.",
+    "robe_treatment": "Paint the robe as a dark, practical layer with only modest trim and no extra symbols or ornament."
+  },
+  "preserve": [
+    "Head is a full cube with the face centered on the front and the nose projecting from the middle.",
+    "The nose must remain long, rectangular, and centered on the face.",
+    "Arms stay folded across the chest in the model layout.",
+    "The robe layer only covers the clothing regions it is assigned to; do not add new gear or openings.",
+    "Legs remain separate straight blocks with the same bottom placement and silhouette."
+  ],
+  "avoid": [
+    "Do not add hats, shoulder pads, weapons, belts, insignia, or extra facial features.",
+    "Do not turn the robe into a cape, coat, or open coat with new openings.",
+    "Do not change the creature into a monster or armored character; keep it a villager kin skin."
+  ],
+  "faces": {
+    "minecraft:entity/illager/vindicator": {
+      "part": "head cube",
+      "direction": "A square grey head with a darker top and sides, small dark eyes under heavy brows, and a centered blunt nose on the front face. By part: head: Grey illager head with a stern face, heavy brows, and a long central nose; nose: The protruding blunt nose, painted as a short dark rectangular block; body: A dark maroon-brown torso tunic with a pale grey front panel; left leg + right leg: Two straight trouser legs in cool teal-green tones with dark seams; folded arms: Crossed dark sleeves and forearms held tight across the chest; robe: A short dark outer robe or apron layer over the lower torso and upper legs; folded hands: Small pale grey hands tucked together at the fold; left arm + right arm: The full sleeve-and-forearm shapes extending from the shoulders, kept dark and squared."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The exact meaning of the pale grey lower-arm and hand accents is unclear, so keep them as simple glove-like cuffs or hand highlights without inventing tools."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "9473157c9875e084e227debc281cc89d78b7e546ab41e159efaca293d704711a",
+    "suggested_materials": [
+      "cloth"
+    ],
+    "generated": {
+      "family": "8c6cfbe9005638c555a2ae2fb007d583396ec618959c09c5b9060d6dfcd3c63a",
+      "materials": "ead868a499cb80d743576884be2b1004312051291dcd20df6ff89f3cb60522ff",
+      "identity": "1e992631c66c602b6c10c474e273cb13e31188a8256f24e931fc9a3c18fb7ea0",
+      "art_direction": "9a4579f54b0e25801a93baadf4844fb63e08ab938f2fb0300a062df605bfb894",
+      "preserve": "5627b8808f988d50936140b60a3b7f93e6e41158a41d27d28194cc2fa6891eeb",
+      "avoid": "8f1553d08864093b5c98e73f85a2a40f26ac05a52ba9b106d2078d9d63389eca",
+      "faces": "17b366e578ba1ed67658517fa06e403dd6039b765fabd21b6007d0a6ccbd13bd",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4908c755e997400383c0d18cbe15fb25f6fdfcd8f66d69082e21d4c80fbf9a71"
+    }
+  }
+}

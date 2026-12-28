@@ -1,0 +1,56 @@
+{
+  "asset": "minecraft:item/stone_pickaxe",
+  "name": "Stone Pickaxe",
+  "family": "items.tools",
+  "materials": [
+    "stone",
+    "honey_oak"
+  ],
+  "identity": "A stone pickaxe, shown as a small inventory icon with a diagonal wooden handle and a compact stone head at the upper right. The head has the usual pick shape with two short prongs and a darker binding where it meets the shaft.",
+  "art_direction": {
+    "composition": "Keep the diagonal silhouette and the clear separation between handle, neck, and head. Paint the tool as a hand-carved miner’s implement with chunky facets and crisp edge shadows, using the pack’s comic-clean, hand-painted finish.",
+    "palette": "Muted grey stone against warm honey-brown wood, with darker brown binding and a few lighter worn edges on the shaft. Use cool stone greys and subtle amber wood tones, avoiding high contrast beyond the tool’s own outline.",
+    "details": "Give the stone head a faceted, chipped look with a blunt working edge and slightly darker underside. The wooden shaft should read as a straight, worn pole with a small brown wrap or ferrule at the join, and the handle end should taper gently.",
+    "character": "Plain, sturdy, and practical, like a reliable frontier mining tool. It should feel handmade rather than machined, with modest wear and no ornament.",
+    "shading": "Use two or three bold shadow shapes to define the underside of the head and the inside angle of the shaft, with smaller worn highlights along exposed edges.",
+    "silhouette": "Preserve the recognizable pickaxe outline: long diagonal handle, horizontal head, and the offset vertical drop of the back end."
+  },
+  "preserve": [
+    "Diagonal inventory-icon orientation.",
+    "Stone head fixed at the upper-right end of the handle.",
+    "Short twin-pronged pick head with a darker join to the shaft.",
+    "Straight wooden handle extending down-left to the lower-left corner."
+  ],
+  "avoid": [
+    "Adding metal parts, straps, or extra sockets.",
+    "Changing the tool into a shovel, axe, or hammer silhouette.",
+    "Text, symbols, or decorative carving."
+  ],
+  "faces": {
+    "minecraft:item/stone_pickaxe": {
+      "part": "tool icon",
+      "direction": "A small diagonal pickaxe with a stone head on the upper right, a brown wooden handle running down-left, and a darker binding where the head mounts to the shaft."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "879f28d49227dab6ad5407c2e87c0b1cf2294134e45e993cd966e848b2cc5bbc",
+    "suggested_materials": [],
+    "generated": {
+      "family": "1dc3bb4c3611f87f2cc2b447a9844fdf7dea7005da1d7eb0a3de11d7afb17c55",
+      "materials": "cd7de2173cded837e55d31f55df2273a56b88915a816bde2d83b9da12e043097",
+      "identity": "b2802f39bd24e845232d04c00b2a296ef2f1e739beb54805ffecd8dd2f8e5141",
+      "art_direction": "c6d096d8f8e4c001ad581e5b77a6fbc8e5fad3a281acd8c126f14c134f02293e",
+      "preserve": "79eb24d3a62d197769a926872fb761cb6853ffcc738fbc51e33ba3fa1f5c7280",
+      "avoid": "c3bde195656c80da0d74fc137680f7421ec3a61608c184ba7279a4cdcf067a06",
+      "faces": "3a27c4531a9092af88a0bb4284ec75bfe942453dc5026186157c988a2db9e7e0",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

@@ -1,0 +1,57 @@
+{
+  "asset": "minecraft:block/sea_lantern",
+  "name": "Sea Lantern",
+  "family": "architecture.lighting",
+  "materials": [
+    "glass",
+    "ice"
+  ],
+  "identity": "A glowing sea lantern block with a square, softly rounded-looking core and a darker aqua border framing all four edges. The center reads as one bright luminous face, with no openings, seams, or hardware.",
+  "art_direction": {
+    "composition": "A compact cubic light block with a pale radiant center and a cooler teal rim, painted as a single flat face that fills the sprite edge to edge. Keep the silhouette perfectly square and the glow strongest in the middle, easing into a calmer border.",
+    "palette": "Milky sea-glass whites and pale mint glow in the core, shifting to cool aqua and seafoam at the edges with gentle blue-green shadowing.",
+    "details": "Use broad luminous planes rather than busy patterning, with just enough soft inner gradation to suggest the lamp's depth. Preserve the clean framed look and the even, calm light-emitting read.",
+    "character": "A tranquil undersea beacon, clean and refined, like polished glass lit from within.",
+    "lighting": "Make the center feel internally lit and slightly opalescent, with the border cooler and denser so the block reads as a contained lamp rather than a plain mineral cube."
+  },
+  "preserve": [
+    "Square block silhouette",
+    "Bright central light area",
+    "Cooler aqua border on all sides",
+    "No visible openings, fittings, or cutouts"
+  ],
+  "avoid": [
+    "Adding seams, vents, grilles, or mechanical parts",
+    "Making it look like metal or stone",
+    "Strong directional shadow or heavy surface noise"
+  ],
+  "faces": {
+    "minecraft:block/sea_lantern": {
+      "part": "full block face",
+      "direction": "A nearly white luminous square fills most of the sprite, wrapped by a soft aqua frame that darkens slightly toward the edges and corners; the surface reads as a glowing translucent block with no openings or added structures."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "897af595edf00452ff7ceeed11829d8fea5a89f51aa9068e27b1845af5fcd8f2",
+    "suggested_materials": [
+      "prism_glass"
+    ],
+    "generated": {
+      "family": "faea15d55113c772ecafd0c889197bb1807bd80f92c5ad60f5b08c57150801bf",
+      "materials": "5837779fce5fe5d54a64175d32ef6753f7fc69528c41d80e5644a1dd056d1ee7",
+      "identity": "778d9dfdc70556bcdc430a729cce4e270915ea2439521f2457cc6e5b2f5f22d3",
+      "art_direction": "e5ab519d2c9ba504a29059fd921c2b710aebd9943606b3088b3b0e656c5dbba1",
+      "preserve": "403b7226e32d777e47400940834b12e2d7ea769da9da8e71025d0aa45a3921ad",
+      "avoid": "6e7417dfcfa97e3ab7544dee559d6e1ca65abb191976c967b820b206306e6e96",
+      "faces": "ae78bb3c7281779ef3d3dfe795fd7c652725a10a6045530e3233060b7cb2f09d",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}
