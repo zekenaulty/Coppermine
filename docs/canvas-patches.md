@@ -1,5 +1,8 @@
 # Try one Copper & Canvas texture offline
 
+For a new illustration of a flat item, [extract a selection from a transparent PNG](canvas-items.md).
+For a block or an approved master, start below.
+
 Keep a verified baseline ZIP and record its SHA-256. Work outside the game and source trees.
 Use Python 3.12 with the [pinned dependencies](../scripts/canvas-requirements.txt).
 Follow the [checkpoint checklist](../.agents/skills/copperline-retexture/references/copper-canvas-checkpoint.md)

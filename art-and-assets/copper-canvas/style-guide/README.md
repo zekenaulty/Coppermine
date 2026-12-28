@@ -44,6 +44,10 @@ reference only when that image is supplied and permitted.
 
 ## Check the result
 
+For a held tool, follow the [transparent item brief](../../../docs/canvas-items.md). Paint the
+outer contour as carefully as the grain. Check where a player's hand will meet the grip, where
+two overlapping parts need a darker join and which openings must stay clear even at 16×.
+
 Inspect a single face at game size, a repeated surface and the assembled object from play distance.
 For an animation, watch at normal speed through the loop boundary. The images here show a single
 square per texture and cannot establish timing. Compare [the workshop gallery](../../../docs/evidence/504-gallery-test-28/)

@@ -36,6 +36,12 @@ To pick a repair, run `python -m art.face_audit --pack ZIP --out DIR` from `scri
 
 Reference images go out as labelled layout guides or style anchors, never as a base to retouch. Third-party packs are never sent.
 
+For a flat Copper & Canvas item, [try a transparent sheet offline](../../../docs/canvas-items.md).
+Start from a fresh illustration and keep its outline at the destination resolution. Give each item
+its own brief, source hash and cell. Inspect the inventory, grip and dropped model. Keep block
+seams, animated textures and layered models on their own paths. A sheet experiment is a private
+overlay. It leaves approved masters and the separate Copperline collection alone.
+
 **Something in the pack looks wrong?** Follow the [symptom routes](references/copper-canvas-routes.md) before repainting. Check the selected code revision for the tools, notes and tests you need.
 
 ## Find the right collection
