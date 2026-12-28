@@ -120,6 +120,10 @@ public final class StationExplorerEditGameTests {
         return new Apply(selection.menuId(), selection.view(), selection.node(), selection.rule(), Field.PRIORITY, value);
     }
 
+    private static Apply routing(Apply selection, int value) {
+        return new Apply(selection.menuId(), selection.view(), selection.node(), selection.rule(), Field.ROUTING, value);
+    }
+
     /** One unbranched run folded into test_room. The first 31 conduits fill the page with the station. */
     static final class LongRun {
         final ProjectTableGameTests.Bench bench;
@@ -405,8 +409,8 @@ public final class StationExplorerEditGameTests {
             // Each version applies to all following registrations until the next version change.
             Map<CustomPacketPayload.Type<?>, String> expected = Map.ofEntries(
                     Map.entry(DrawerViewPayload.TYPE, "1"), Map.entry(Request.TYPE, "4"),
-                    Map.entry(Snapshot.TYPE, "5"), Map.entry(StationExplorerSupply.Cancel.TYPE, "4"),
-                    Map.entry(StationExplorerSupply.Report.TYPE, "4"), Map.entry(Apply.TYPE, "3"),
+                    Map.entry(Snapshot.TYPE, "6"), Map.entry(StationExplorerSupply.Cancel.TYPE, "4"),
+                    Map.entry(StationExplorerSupply.Report.TYPE, "4"), Map.entry(Apply.TYPE, "4"),
                     Map.entry(Result.TYPE, "2"), Map.entry(StationExplorerClipboard.Request.TYPE, "1"),
                     Map.entry(StationExplorerClipboard.Reply.TYPE, "1"), Map.entry(DrawerCountsPayload.TYPE, "2"),
                     Map.entry(DrawerReserveViewPayload.TYPE, "1"), Map.entry(DrawerReservePayload.TYPE, "1"),
@@ -437,9 +441,10 @@ public final class StationExplorerEditGameTests {
         var rules = new ArrayList<Rule>();
         var filters = Filter.values();
         for (int i = 0; i < StationExplorer.MAX_RULES; i++) {
-            // Cover all sixteen filter pairs, both channel limits and a disabled direction.
+            // Cover all sixteen filter pairs, both routing modes, both channel limits and a disabled direction.
             rules.add(new Rule(EAST, i < 16 ? ConduitDomain.ITEM : ConduitDomain.FLUID, Direction.UP, i & 15,
-                    i & 15, filters[i & 3], i == 0 ? -1 : 15, filters[(i >> 2) & 3], (i & 1) == 0 ? -99 : 99));
+                    i & 15, filters[i & 3], i == 0 ? -1 : 15, filters[(i >> 2) & 3], (i & 1) == 0 ? -99 : 99,
+                    i % 3 != 0, i == 15));
         }
         var page = fullPage(rules);
         var buf = new RegistryFriendlyByteBuf(Unpooled.buffer(), h.getLevel().registryAccess());
@@ -453,25 +458,26 @@ public final class StationExplorerEditGameTests {
                     "unexpected full scene size " + size + " with overhead " + overhead);
             // The last rule precedes exits, cursor, view and the 32 edit masks.
             int settings = size - (4 + 8 + 8 + 32 * 4) - 2;
-            h.assertTrue(buf.getUnsignedByte(settings) == (Filter.STOCK.ordinal() | Filter.ALLOW.ordinal() << 2)
-                    && buf.getByte(settings + 1) == 99, "incorrect packed filter order or priority byte");
+            h.assertTrue(buf.getUnsignedByte(settings) == (Filter.STOCK.ordinal() | Filter.ALLOW.ordinal() << 2 | 16)
+                    && buf.getByte(settings + 1) == 99, "incorrect packed filters, routing or priority");
             var decoded = Snapshot.CODEC.decode(buf);
             h.assertTrue(page.equals(decoded) && decoded.canEdit(31, 23) && !buf.isReadable(),
                     "maximum scene lost a rule, setting or mask bit");
-            for (int i = 0; i < 2; i++) {
-                int previous = buf.getByte(settings + i);
-                buf.setByte(settings + i, i == 0 ? 16 : -100);
-                buf.readerIndex(0);
-                boolean refused = false;
-                try { Snapshot.CODEC.decode(buf); } catch (IllegalArgumentException expected) { refused = true; }
-                h.assertTrue(refused, "accepted malformed rule setting " + i);
-                buf.setByte(settings + i, previous);
-            }
+            // The first rule in this row has extraction off. Its routing bit must be zero.
+            for (int flags : new int[]{32, 64, 128}) checkBadSetting(h, buf, settings, flags);
+            checkBadSetting(h, buf, settings + 1, -100);
+            for (int flags : new int[]{16, 32}) checkBadSetting(h, buf, settings - 23 * 8, flags);
             for (int value : new int[]{-99, 99}) {
                 var edit = new Apply(page.request().menuId(), page.view(), 31, 23, Field.PRIORITY, value);
                 buf.clear();
                 Apply.CODEC.encode(buf, edit);
                 h.assertTrue(edit.equals(Apply.CODEC.decode(buf)) && !buf.isReadable(), "lost signed priority " + value);
+            }
+            for (int value : new int[]{0, 1}) {
+                var edit = new Apply(page.request().menuId(), page.view(), 31, 23, Field.ROUTING, value);
+                buf.clear();
+                Apply.CODEC.encode(buf, edit);
+                h.assertTrue(edit.equals(Apply.CODEC.decode(buf)) && !buf.isReadable(), "lost routing " + value);
             }
             rules.add(rules.getFirst());
             buf.clear();
@@ -481,6 +487,16 @@ public final class StationExplorerEditGameTests {
             h.assertTrue(refused, "accepted 25 rules on one node");
         } finally { buf.release(); }
         h.succeed();
+    }
+
+    private static void checkBadSetting(GameTestHelper h, RegistryFriendlyByteBuf buf, int index, int value) {
+        int original = buf.getByte(index);
+        buf.setByte(index, value);
+        buf.readerIndex(0);
+        boolean refused = false;
+        try { Snapshot.CODEC.decode(buf); } catch (IllegalArgumentException expected) { refused = true; }
+        h.assertTrue(refused, "accepted malformed rule setting " + value);
+        buf.setByte(index, original);
     }
 
     @GameTest(template = "test_room", batch = "explorer_edits")
@@ -598,6 +614,271 @@ public final class StationExplorerEditGameTests {
     }
 
     @GameTest(template = "test_room", batch = "explorer_edits")
+    public static void routingNeedsAnActiveExtractionAndAChangedBinaryChoice(GameTestHelper h) {
+        onEditTick(h, 14, () -> {
+            var rig = new Rig(h);
+            var registries = h.getLevel().registryAccess();
+            rig.item.extract = false;
+            rig.pipe.portsChanged();
+            var item = rig.item.save(registries);
+            var fluid = rig.fluid.save(registries);
+            var revision = rig.pipe.portRevision();
+            var page = rig.read();
+            var receiver = rig.change(page, false);
+            var rule = page.scene().nodes().get(receiver.node()).rules().get(receiver.rule());
+            h.assertTrue(!rule.supportsRouting() && !rule.roundRobin()
+                    && rig.submit(routing(receiver, 1)) == Verdict.DENIED && rig.submit(receiver) == Verdict.STALE,
+                    "insertion exposed routing or kept its consumed proposal");
+            for (var domain : List.of(ConduitDomain.ENERGY, ConduitDomain.REDSTONE)) {
+                var port = new ConduitPort(domain);
+                port.extract = true;
+                var other = Rule.of(EAST, port);
+                h.assertTrue(!other.supportsRouting() && !other.roundRobin(), "unexpected routing for " + domain);
+            }
+            for (int value : new int[]{-128, -1, 1, 2, 127, 256}) {
+                var selection = rig.change(rig.read(), true);
+                h.assertTrue(rig.submit(routing(selection, value)) == Verdict.DENIED
+                        && rig.submit(routing(selection, 0)) == Verdict.STALE, "invalid or reusable routing " + value);
+            }
+            h.assertTrue(rig.pipe.portRevision() == revision && item.equals(rig.item.save(registries))
+                    && fluid.equals(rig.fluid.save(registries)), "invalid request mutated a port");
+        });
+    }
+
+    @GameTest(template = "test_room", batch = "explorer_edits")
+    public static void routingChangesOnlyTheChosenItemOrFluidRuleThroughReload(GameTestHelper h) {
+        onEditTick(h, 15, () -> {
+            var rig = new Rig(h);
+            var registries = h.getLevel().registryAccess();
+            rig.item.signalChannel = 9;
+            rig.item.extractFilter.items[0] = ProjectTableGameTests.marked(Items.PAPER, "invoice", 1);
+            rig.item.extractFilter.deny = true;
+            rig.fluid.selfFeed = true;
+            rig.fluid.extractChannel = 11;
+            rig.fluid.roundRobin = false;
+            rig.pipe.portsChanged();
+            rig.item.cursor = 7;
+            rig.fluid.cursor = 13;
+            var sibling = rig.pipe.port(ConduitDomain.ITEM, EAST).save(registries);
+            var item = rig.item.save(registries);
+            var fluid = rig.fluid.save(registries);
+            long revision = rig.pipe.portRevision();
+            var page = rig.read();
+            var a = routing(rig.change(page, false), 0);
+            h.assertTrue(rig.read().view() == page.view() && rig.item.roundRobin && !rig.fluid.roundRobin
+                    && rig.pipe.portRevision() == revision, "inspection spent a proposal or changed a mode");
+            item.putBoolean("RoundRobin", false);
+            h.assertTrue(rig.submit(a) == Verdict.APPLIED && rig.submit(a) == Verdict.STALE
+                    && rig.pipe.portRevision() == revision + 1 && item.equals(rig.item.save(registries))
+                    && fluid.equals(rig.fluid.save(registries)), "wrong item edit or notification count");
+            var b = routing(rig.change(rig.read(), true), 1);
+            fluid.remove("RoundRobin");
+            h.assertTrue(rig.submit(b) == Verdict.APPLIED && rig.submit(b) == Verdict.STALE
+                    && rig.pipe.portRevision() == revision + 2 && fluid.equals(rig.fluid.save(registries)),
+                    "wrong fluid edit or notification count");
+            var old = routing(rig.change(rig.read(), true), 0);
+            rig.pipe.loadWithComponents(rig.pipe.saveWithFullMetadata(registries), registries);
+            var saved = rig.pipe.routes(ConduitDomain.ITEM, EAST).stream()
+                    .filter(p -> p.target == Direction.UP && p.rule == 3).findFirst().orElseThrow();
+            var liquid = rig.pipe.port(ConduitDomain.FLUID, Direction.SOUTH);
+            h.assertTrue(rig.submit(old) == Verdict.STALE && item.equals(saved.save(registries))
+                    && fluid.equals(liquid.save(registries)) && saved.cursor == 7 && liquid.cursor == 13
+                    && sibling.equals(rig.pipe.port(ConduitDomain.ITEM, EAST).save(registries)),
+                    "reload changed traffic, settings or sibling, or retained the old edit");
+            var fresh = rig.read();
+            var rules = fresh.scene().nodes().get(a.node()).rules();
+            h.assertTrue(!rules.get(rig.change(fresh, false).rule()).roundRobin()
+                    && rules.get(rig.change(fresh, true).rule()).roundRobin(), "reloaded scene has stale routing");
+        });
+    }
+
+    @GameTest(template = "test_room", batch = "explorer_edits")
+    public static void routingRequiresAUniqueAddressAndSameLoadedEndpoint(GameTestHelper h) {
+        onEditTick(h, 16, () -> {
+            var rig = new Rig(h);
+            // Two live entries with the same address even before the first scan.
+            var routes = rig.pipe.routes(ConduitDomain.ITEM, EAST);
+            var duplicate = new ConduitPort(ConduitDomain.ITEM, Direction.UP, 3, false);
+            duplicate.extract = true;
+            routes.add(duplicate);
+            var revision = rig.pipe.portRevision();
+            var ambiguous = routing(rig.change(rig.read(), false), 0);
+            h.assertTrue(rig.submit(ambiguous) == Verdict.STALE && duplicate.roundRobin && rig.item.roundRobin
+                    && rig.pipe.portRevision() == revision, "selected the first of two identical addresses");
+            routes.remove(duplicate);
+            var lost = routing(rig.change(rig.read(), false), 0);
+            h.assertTrue(rig.menu.explorer.edits.apply(rig.player, rig.menu, lost, pos -> !pos.equals(rig.barrel))
+                    == Verdict.STALE && rig.submit(lost) == Verdict.STALE, "untracked endpoint retained write access");
+            var replaced = routing(rig.change(rig.read(), false), 0);
+            var level = h.getLevel();
+            level.setBlockAndUpdate(rig.barrel, Blocks.AIR.defaultBlockState());
+            level.setBlockAndUpdate(rig.barrel, Blocks.BARREL.defaultBlockState());
+            h.assertTrue(rig.submit(replaced) == Verdict.STALE && rig.item.roundRobin,
+                    "applied routing to a replacement endpoint");
+        });
+    }
+
+    @GameTest(template = "test_room", batch = "explorer_edits")
+    public static void routingPastFollowRevalidatesEvenTheHiddenPrefix(GameTestHelper h) {
+        onEditTick(h, 17, () -> {
+            var run = new LongRun(h, 32);
+            var edits = run.menu.explorer.edits;
+            var owner = run.bench.p;
+            var lost = routing(run.change(run.follow(run.read(0, -1))), 0);
+            long revision = run.pivot.portRevision();
+            h.assertTrue(edits.apply(owner, run.menu, lost, pos -> !pos.equals(run.root.getBlockPos())) == Verdict.STALE,
+                    "lost prefix allowed remote routing");
+            var old = routing(run.change(run.follow(run.read(0, -1))), 0);
+            run.root.setSideClosed(EAST, true);
+            run.root.setSideClosed(EAST, false);
+            h.assertTrue(edits.apply(owner, run.menu, old, pos -> true) == Verdict.STALE
+                    && run.item.roundRobin && run.pivot.portRevision() == revision, "reconnection revived a stale edit");
+            var next = run.follow(run.read(0, -1));
+            var change = routing(run.change(next), 0);
+            h.assertTrue(edits.apply(owner, run.menu, change, pos -> true) == Verdict.APPLIED
+                    && !run.item.roundRobin && run.pivot.portRevision() == revision + 1
+                    && run.item.extractChannel == 11 && run.item.priority == 7, "fresh remote edit failed");
+            var reread = run.read(next.cursor(), -1);
+            h.assertTrue(!reread.scene().nodes().getFirst().rules().get(run.rule(reread)).roundRobin(),
+                    "remote reread lost nearest first");
+        });
+    }
+
+    @GameTest(template = "test_room", batch = "explorer_claim")
+    public static void routingCannotReconfigureAnOwnedNozzleFeed(GameTestHelper h) {
+        onEditTick(h, 5, () -> checkNozzleFeed(h));
+    }
+
+    private static void checkNozzleFeed(GameTestHelper h) {
+        var rig = new Rig(h);
+        var at = rig.pipe.getBlockPos();
+        var owner = ConduitWorldGameTests.actor(h, rig.bench.at.south());
+        var level = h.getLevel();
+        level.setBlockAndUpdate(at.south(), Blocks.BARREL.defaultBlockState());
+        var feed = rig.pipe.port(ConduitDomain.ITEM, Direction.SOUTH);
+        feed.insert = feed.extract = true;
+        rig.pipe.portsChanged();
+        level.setBlockAndUpdate(at, SolarThermalContent.CONDUIT.get().computeArms(level, at, rig.pipe.getBlockState()));
+        var menu = rig.sides(owner);
+        var before = rig.read(owner, menu);
+        var node = before.scene().at(at.subtract(rig.bench.at));
+        int n = before.scene().nodes().indexOf(node);
+        int r = node.rules().indexOf(Rule.of(Direction.SOUTH, feed));
+        h.assertTrue(before.canEdit(n, r) && node.rules().get(r).supportsRouting(), "ordinary feed not editable");
+        var stale = new Apply(menu.containerId, before.view(), n, r, Field.ROUTING, 0);
+        h.assertTrue(ConduitWorld.install(owner, rig.pipe, Direction.NORTH, true), "nozzle setup failed");
+        long revision = rig.pipe.portRevision();
+        var edits = menu.explorer.edits;
+        h.assertTrue(edits.apply(owner, menu, stale, pos -> true) == Verdict.STALE, "draft survived nozzle fitting");
+        var page = rig.read(owner, menu);
+        var shown = page.scene().nodes().get(n).rules().get(r);
+        h.assertTrue(page.canEdit(n, r) && shown.roundRobin() && !shown.supportsRouting(),
+                "owner lost channel access or saw Routing");
+        var forged = new Apply(menu.containerId, page.view(), n, r, Field.ROUTING, 0);
+        h.assertTrue(edits.apply(owner, menu, forged, pos -> true) == Verdict.DENIED
+                && edits.apply(owner, menu, forged, pos -> true) == Verdict.STALE
+                && rig.pipe.portRevision() == revision && feed.roundRobin, "changed the feed behind a nozzle");
+        var other = rig.read();
+        h.assertTrue(!other.canEdit(n, r) && !other.scene().nodes().get(n).rules().get(r).routingBlocked(),
+                "another viewer could edit the feed or see its hidden fitting");
+        var channel = new Apply(menu.containerId, rig.read(owner, menu).view(), n, r, Field.FROM, 4);
+        h.assertTrue(edits.apply(owner, menu, channel, pos -> true) == Verdict.APPLIED
+                && feed.extractChannel == 4 && feed.roundRobin && rig.pipe.portRevision() == revision + 1,
+                "routing restriction blocked channel edits");
+    }
+
+    /** Real scheduled pulls from Rig's barrel to two equal-channel receivers one pipe apart. */
+    private static final class ReceiverPair {
+        final Rig rig;
+        final CopperlineConduitEntity end;
+        final net.minecraft.world.Container source, near, far;
+        int time;
+
+        ReceiverPair(Rig rig, int pulls) {
+            this.rig = rig;
+            var level = rig.bench.h.getLevel();
+            var pos = rig.pipe.getBlockPos();
+            var block = SolarThermalContent.CONDUIT.get();
+            level.setBlockAndUpdate(pos.north(), Blocks.BARREL.defaultBlockState());
+            level.setBlockAndUpdate(pos.above().north(), Blocks.BARREL.defaultBlockState());
+            level.setBlockAndUpdate(pos.above(), block.defaultBlockState());
+            end = (CopperlineConduitEntity)level.getBlockEntity(pos.above());
+            for (var pipe : List.of(rig.pipe, end)) {
+                var port = pipe.port(ConduitDomain.ITEM, Direction.NORTH);
+                port.insert = true;
+                port.insertChannel = rig.item.extractChannel;
+                pipe.portsChanged();
+                level.setBlockAndUpdate(pipe.getBlockPos(), block.computeArms(level, pipe.getBlockPos(), pipe.getBlockState()));
+            }
+            source = (net.minecraft.world.Container)level.getBlockEntity(rig.barrel);
+            near = (net.minecraft.world.Container)level.getBlockEntity(pos.north());
+            far = (net.minecraft.world.Container)level.getBlockEntity(pos.above().north());
+            // Two eight-item offers must pay one sixteen-item turn, even with two rules.
+            for (int i = 0; i < 2 * pulls; i++) source.setItem(i, new ItemStack(Items.IRON_INGOT, 8));
+        }
+
+        void pull(int nearCount, int farCount, int cursor) {
+            var h = rig.bench.h;
+            int before = source.countItem(Items.IRON_INGOT);
+            rig.pipe.port(ConduitDomain.ITEM, EAST).schedule.pull(h.getLevel(), rig.pipe, EAST, time);
+            time += 20;
+            int left = source.countItem(Items.IRON_INGOT);
+            int a = near.countItem(Items.IRON_INGOT), b = far.countItem(Items.IRON_INGOT);
+            h.assertTrue(before - left == 16 && a == nearCount && b == farCount && rig.item.cursor == cursor,
+                    "source " + before + " -> " + left + ", near/far " + a + "/" + b + ", cursor " + rig.item.cursor);
+        }
+    }
+
+    @GameTest(template = "test_room", batch = "explorer_edits")
+    public static void routingKeepsTheTurnPaidDuringPreviewAndRespectsPriority(GameTestHelper h) {
+        onEditTick(h, 20, () -> {
+            var rig = new Rig(h);
+            var pair = new ReceiverPair(rig, 4);
+            var nearest = routing(rig.change(rig.read(), false), 0);
+            pair.pull(16, 0, 1);
+            h.assertTrue(rig.submit(nearest) == Verdict.APPLIED && rig.item.cursor == 1,
+                    "delivery invalidated the draft or Apply rewound a paid turn");
+            pair.pull(32, 0, 1);
+            var distant = pair.end.port(ConduitDomain.ITEM, Direction.NORTH);
+            distant.priority = 1;
+            pair.end.portsChanged();
+            pair.pull(32, 16, 1);
+            distant.priority = 0;
+            pair.end.portsChanged();
+            h.assertTrue(rig.submit(routing(rig.change(rig.read(), false), 1)) == Verdict.APPLIED,
+                    "could not resume round robin");
+            pair.pull(32, 32, 2);
+        });
+    }
+
+    @GameTest(template = "test_room", batch = "explorer_edits")
+    public static void routingSplitsAndRejoinsDuplicatePullsWithoutBuyingExtraService(GameTestHelper h) {
+        onEditTick(h, 21, () -> {
+            var rig = new Rig(h);
+            var copy = rig.pipe.rule(ConduitDomain.ITEM, EAST, Direction.UP, 4);
+            copy.extract = true;
+            copy.speed = rig.item.speed;
+            copy.extractChannel = rig.item.extractChannel;
+            var pair = new ReceiverPair(rig, 6);
+            pair.pull(16, 0, 1);
+            h.assertTrue(copy.cursor == 1 && copy.ruleRank == rig.item.ruleRank, "expected one shared pull");
+            h.assertTrue(rig.submit(routing(rig.change(rig.read(), false), 0)) == Verdict.APPLIED
+                    && !rig.item.roundRobin && copy.roundRobin && copy.ruleRank != rig.item.ruleRank,
+                    "routing did not split the two rules on the same channel");
+            // The rules alternate. Only the rotating sibling advances the shared turn.
+            pair.pull(32, 0, 1);
+            pair.pull(32, 16, 2);
+            pair.pull(48, 16, 2);
+            pair.pull(64, 16, 3);
+            h.assertTrue(rig.submit(routing(rig.change(rig.read(), false), 1)) == Verdict.APPLIED
+                    && copy.roundRobin && copy.cursor == 3 && copy.ruleRank == rig.item.ruleRank,
+                    "rejoining the duplicate lost service or kept a second queue entry");
+            pair.pull(64, 32, 4);
+            h.assertTrue(copy.cursor == 4, "duplicate missed the resumed far turn");
+        });
+    }
+
+    @GameTest(template = "test_room", batch = "explorer_edits")
     public static void explorerRejectsMalformedClosedAndRevokedEdits(GameTestHelper h) {
         var rig = new Rig(h);
         for (int i = 0; i < 6; i++) {
@@ -659,9 +940,11 @@ public final class StationExplorerEditGameTests {
         var rig = new Rig(h);
         var neighbor = rig.bench.viewer("Neighbor");
         var peer = rig.bench.viewer("Peer");
+        var sender = rig.bench.viewer("Sender");
         CommissionRewardGameTests.login(rig.player);
         CommissionRewardGameTests.login(neighbor);
         CommissionRewardGameTests.login(peer);
+        CommissionRewardGameTests.login(sender);
         var manager = FTBChunksAPI.api().getManager();
         var teams = (TeamManagerImpl) FTBTeamsAPI.api().getManager();
         var level = h.getLevel();
@@ -672,18 +955,23 @@ public final class StationExplorerEditGameTests {
             var a = rig.change(rig.read(), false);
             var menu = rig.sides(peer);
             var b = priority(rig.change(rig.read(peer, menu), false), 32);
+            var sourceMenu = rig.sides(sender);
+            var c = routing(rig.change(rig.read(sender, sourceMenu), false), 0);
             var before = rig.item.save(level.registryAccess());
             h.assertTrue(manager.getOrCreateData(neighbor).claim(source, chunk, false).isSuccess(), "neighbor claim failed");
             long revision = rig.pipe.portRevision();
             var channel = rig.submit(a);
             var priority = menu.explorer.edits.apply(peer, menu, b, pos -> true);
+            var routing = sourceMenu.explorer.edits.apply(sender, sourceMenu, c, pos -> true);
             h.assertTrue((channel == Verdict.STALE || channel == Verdict.DENIED)
                     && (priority == Verdict.STALE || priority == Verdict.DENIED)
+                    && (routing == Verdict.STALE || routing == Verdict.DENIED)
                     && before.equals(rig.item.save(level.registryAccess())) && rig.pipe.portRevision() == revision,
-                    "new claim did not protect both edits: " + channel + ", " + priority);
+                    "new claim did not protect all edits: " + channel + ", " + priority + ", " + routing);
         } finally {
             var claim = manager.getChunk(chunk);
             if (claim != null) claim.unclaim(source, true);
+            teams.playerLoggedOut(sender);
             teams.playerLoggedOut(peer);
             teams.playerLoggedOut(rig.player);
             teams.playerLoggedOut(neighbor);

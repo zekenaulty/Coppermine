@@ -29,7 +29,7 @@ public final class StationExplorerEdit {
     private Result received;
 
     public enum Verdict { APPLIED, STALE, DENIED, BUSY }
-    public enum Field { TO, FROM, PRIORITY }
+    public enum Field { TO, FROM, PRIORITY, ROUTING }
 
     public record Apply(int menuId, long view, int node, int rule, Field field, int value)
             implements CustomPacketPayload {
@@ -116,7 +116,7 @@ public final class StationExplorerEdit {
                                 Predicate<BlockPos> tracked) {
         var level = player.serverLevel();
         var origin = menu.pos();
-        var scene = StationExplorer.scan(level, origin, path, tracked, pos -> Copperline.canUse(player, pos, HAND));
+        var scene = StationExplorer.scan(level, origin, path, tracked, pos -> Copperline.canUse(player, pos, HAND), player);
         var identities = new ArrayList<Identity>();
         var modifiable = new HashSet<BlockPos>();
         if (scene.continued()) {
@@ -246,7 +246,8 @@ public final class StationExplorerEdit {
         ConduitPort found = null;
         for (var port : conduit.routes(rule.domain(), rule.arm())) {
             if (port.target != rule.target() || port.rule != rule.number()) continue;
-            if (found != null || !rule.equals(Rule.of(rule.arm(), port))) return new Target(Verdict.STALE);
+            if (found != null || !rule.equals(Rule.of(rule.arm(), port, conduit.nozzle(rule.arm().getOpposite()))))
+                return new Target(Verdict.STALE);
             found = port;
         }
         return found == null ? new Target(Verdict.STALE) : new Target(conduit, found, rule, null);
@@ -258,6 +259,7 @@ public final class StationExplorerEdit {
         if (menu.containerId != a.menuId || !view.snapshot.canEdit(a.node, a.rule)) return Verdict.DENIED;
         var rule = view.snapshot.scene().nodes().get(a.node).rules().get(a.rule);
         boolean valid = switch (a.field) {
+            case ROUTING -> rule.supportsRouting() && a.value == (rule.roundRobin() ? 0 : 1);
             case PRIORITY -> rule.insert() >= 0 && a.value >= ConduitPort.MIN_PRIORITY
                     && a.value <= ConduitPort.MAX_PRIORITY && a.value != rule.priority();
             case TO, FROM -> {
@@ -268,8 +270,17 @@ public final class StationExplorerEdit {
         if (!valid) return Verdict.DENIED;
         var target = resolve(player, menu, view, a.node, a.rule, view.expires, tracked);
         if (target.refusal != null) return target.refusal;
-        if (a.field == Field.PRIORITY) target.port.priority = a.value;
-        else ConduitMenu.setChannel(target.port, a.field == Field.FROM, a.value);
+        switch (a.field) {
+            case ROUTING -> {
+                // As for clipboard routing, never reconfigure a world nozzle's feed here.
+                if (!target.conduit.supportsDomain(rule.domain())
+                        || rule.domain() == ConduitDomain.ITEM && target.conduit.nozzle(rule.arm().getOpposite()))
+                    return Verdict.DENIED;
+                target.port.roundRobin = a.value == 1;
+            }
+            case PRIORITY -> target.port.priority = a.value;
+            case TO, FROM -> ConduitMenu.setChannel(target.port, a.field == Field.FROM, a.value);
+        }
         target.conduit.portsChanged();
         return Verdict.APPLIED;
     }

@@ -9,6 +9,7 @@ import dev.zythis.coppermine.StationExplorerEdit.Field;
 import dev.zythis.coppermine.StationExplorerEdit.Verdict;
 import io.netty.buffer.Unpooled;
 import java.util.List;
+import java.util.function.BiConsumer;
 import java.util.function.Consumer;
 import java.util.function.Predicate;
 import net.minecraft.core.BlockPos;
@@ -42,11 +43,15 @@ public final class StationClipboardGameTests {
     // Rooms can start on different ticks. Reserve a separate tick before previewing,
     // then run the whole case once within the shared four-scan allowance.
     private static void onEditTick(GameTestHelper h, int delay, Consumer<Rig> edits) {
+        onEditTick(h, delay, () -> edits.accept(new Rig(h, false)));
+    }
+
+    private static void onEditTick(GameTestHelper h, int delay, Runnable edits) {
         h.startSequence().thenIdle(delay).thenWaitUntil(() -> {
             int tick = h.getLevel().getServer().getTickCount();
             h.assertTrue(tick != lastEditTick, "waiting for a separate Explorer clipboard tick");
             lastEditTick = tick;
-        }).thenExecute(() -> edits.accept(new Rig(h))).thenSucceed();
+        }).thenExecute(edits).thenSucceed();
     }
 
     private record Selection(long view, int node, int rule) {
@@ -72,7 +77,7 @@ public final class StationClipboardGameTests {
         Selection selection;
         int serial;
 
-        Rig(GameTestHelper h) {
+        Rig(GameTestHelper h, boolean secondStation) {
             this.h = h;
             bench = new ProjectTableGameTests.Bench(h);
             player = bench.p;
@@ -84,6 +89,10 @@ public final class StationClipboardGameTests {
             level.setBlockAndUpdate(at, block.defaultBlockState());
             pipe = (CopperlineConduitEntity)level.getBlockEntity(at);
             pipe.port(ITEM, WEST).extract = true;
+            if (secondStation) {
+                level.setBlockAndUpdate(at.south(), ProjectTableContent.BLOCK.get().defaultBlockState());
+                pipe.port(ITEM, SOUTH).extract = true;
+            }
             pipe.port(ITEM, EAST).insert = true;
             sibling = pipe.rule(ITEM, EAST, UP, 3);
             sibling.insert = true;
@@ -144,9 +153,11 @@ public final class StationClipboardGameTests {
         }
 
         Selection read(ServerPlayer who, ProjectTableMenu opened, StationExplorer.Rule wanted) {
-            var request = new StationExplorer.Request(opened.containerId, ++serial, opened.front(), EAST);
+            var branch = opened.pos().equals(bench.at) ? EAST : NORTH;
+            var request = new StationExplorer.Request(opened.containerId, ++serial, opened.front(), branch);
             var page = opened.explorer.edits.open(who, opened, request, tracked);
-            var node = page.scene().at(BlockPos.ZERO.east());
+            var node = page.scene().at(BlockPos.ZERO.relative(branch));
+            h.assertTrue(node != null, "station could not reach the shared pipe");
             int n = page.scene().nodes().indexOf(node);
             int i = node.rules().indexOf(wanted);
             h.assertTrue(page.view() != 0 && i >= 0 && page.canEdit(n, i), "missing writable rule " + wanted);
@@ -187,6 +198,101 @@ public final class StationClipboardGameTests {
                     && (changed ? pipe.portRevision() > revision : pipe.portRevision() == revision),
                     "wrong field, sibling, cursor, hardware or revision " + target.save(registry));
         }
+    }
+
+    private record Editor(Rig rig, ServerPlayer player, ProjectTableMenu menu) {
+        Apply propose(Field field, int value) {
+            return rig.read(player, menu).edit(menu, field, value);
+        }
+
+        Verdict submit(Apply edit) {
+            return menu.explorer.edits.apply(player, menu, edit, rig.tracked);
+        }
+    }
+
+    // Two station addresses and two views of the same east arm, north target, rule 3.
+    private static void onRoutingTick(GameTestHelper h, int delay, BiConsumer<Rig, Editor> race) {
+        onEditTick(h, delay, () -> {
+            var r = new Rig(h, true);
+            var barrel = (BarrelBlockEntity)h.getLevel().getBlockEntity(r.barrel);
+            var stock = ProjectTableGameTests.marked(Items.IRON_INGOT, "source", 17);
+            barrel.setItem(0, stock.copy());
+            var at = r.pipe.getBlockPos().south();
+            var peer = r.bench.viewer("Peer");
+            var menu = new ProjectTableMenu(2, peer.getInventory(), (ProjectTableEntity)h.getLevel().getBlockEntity(at));
+            peer.containerMenu = menu;
+            menu.broadcastChanges();
+            h.assertTrue(menu.clickMenuButton(peer, ProjectTableMenu.SIDES), "second station could not enter Item sides");
+            race.accept(r, new Editor(r, peer, menu));
+            r.check(true);
+            h.assertTrue(ItemStack.matches(stock, barrel.getItem(0)), "editing routing changed the barrel stock");
+        });
+    }
+
+    @GameTest(template = "test_room", batch = BATCH)
+    public static void directRoutingRevokesClipboardAtAnotherStation(GameTestHelper h) {
+        onRoutingTick(h, 12, (r, peer) -> {
+            long token = r.ready();
+            var spent = r.selection.edit(r.menu, Field.ROUTING, 0);
+            h.assertTrue(r.menu.explorer.edits.apply(r.player, r.menu, spent, r.tracked) == Verdict.STALE,
+                    "clipboard preview left a direct edit right");
+            var nearest = peer.propose(Field.ROUTING, 0);
+            h.assertTrue(peer.submit(nearest) == Verdict.APPLIED, "direct routing refused");
+            r.expected.putBoolean("RoundRobin", false);
+            h.assertTrue(peer.submit(nearest) == Verdict.STALE && r.send(token, ROUTING | SELF_FEED).status() == STALE
+                    && r.pipe.portRevision() == r.revision + 1, "replay or stale clipboard changed the winner");
+        });
+    }
+
+    @GameTest(template = "test_room", batch = BATCH)
+    public static void clipboardRoutingWinsUntilTheOtherStationRefreshes(GameTestHelper h) {
+        onRoutingTick(h, 13, (r, peer) -> {
+            var old = peer.propose(Field.ROUTING, 0);
+            long token = r.ready();
+            h.assertTrue(r.send(token, ROUTING).status() == APPLIED, "clipboard routing refused");
+            r.expected.putBoolean("RoundRobin", false);
+            h.assertTrue(peer.submit(old) == Verdict.STALE && r.pipe.portRevision() == r.revision + 1,
+                    "stale routing accepted after clipboard commit");
+            r.check(true);
+            var fresh = peer.propose(Field.ROUTING, 1);
+            h.assertTrue(fresh.view() != old.view() && peer.submit(fresh) == Verdict.APPLIED
+                    && peer.submit(old) == Verdict.STALE && r.pipe.portRevision() == r.revision + 2,
+                    "fresh round robin refused after clipboard commit");
+            r.expected.remove("RoundRobin");
+        });
+    }
+
+    @GameTest(template = "test_room", batch = BATCH)
+    public static void insertionChangesInvalidatePendingRoutingOnTheSameRule(GameTestHelper h) {
+        onRoutingTick(h, 14, (r, peer) -> {
+            var local = new Editor(r, r.player, r.menu);
+            var old = peer.propose(Field.ROUTING, 0);
+            h.assertTrue(local.submit(local.propose(Field.TO, 14)) == Verdict.APPLIED
+                    && peer.submit(old) == Verdict.STALE, "channel edit did not revoke routing");
+            r.expected.putByte("InsertChannel", (byte)14);
+            r.check(true);
+            var refreshed = peer.propose(Field.ROUTING, 0);
+            h.assertTrue(local.submit(local.propose(Field.PRIORITY, 42)) == Verdict.APPLIED
+                    && peer.submit(refreshed) == Verdict.STALE && r.pipe.portRevision() == r.revision + 2,
+                    "priority edit did not revoke routing");
+            r.expected.putInt("Priority", 42);
+        });
+    }
+
+    @GameTest(template = "test_room", batch = BATCH)
+    public static void restoringRoutingDoesNotReviveChannelOrPriorityEdits(GameTestHelper h) {
+        onRoutingTick(h, 15, (r, peer) -> {
+            var local = new Editor(r, r.player, r.menu);
+            var other = r.bench.viewer("Other");
+            var second = new Editor(r, other, r.sides(other));
+            var channel = local.propose(Field.TO, 14);
+            var priority = second.propose(Field.PRIORITY, 42);
+            h.assertTrue(peer.submit(peer.propose(Field.ROUTING, 0)) == Verdict.APPLIED && !r.target.roundRobin
+                    && peer.submit(peer.propose(Field.ROUTING, 1)) == Verdict.APPLIED && r.target.roundRobin,
+                    "could not change and restore routing");
+            h.assertTrue(local.submit(channel) == Verdict.STALE && second.submit(priority) == Verdict.STALE
+                    && r.pipe.portRevision() == r.revision + 2, "restoring routing revived an old edit");
+        });
     }
 
     @GameTest(template = "test_room", batch = BATCH)

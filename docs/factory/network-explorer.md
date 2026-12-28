@@ -1,6 +1,6 @@
 # Exploring the network from a station
 
-## Inspect a branch and edit a channel or priority · [#232](https://github.com/zekenaulty/Coppermine/issues/232)
+## Inspect a branch and edit one rule · [#232](https://github.com/zekenaulty/Coppermine/issues/232)
 
 From **Station → Item sides** on a placed table or refinery, select the tile for a conduit with an open arm connected to the station. Choose **Explore** with an empty cursor. **Back** or Esc returns to the same open menu. Belts and companions have no explorer.
 
@@ -13,6 +13,7 @@ From **Station → Item sides** on a placed table or refinery, select the tile f
 - Select a connected machine and its contact face. Cycle **Rule** to an active item or fluid rule. Check the machine coordinates, physical face, target face and rule number. **Edit** appears when you can change that connection. Inspection still works with use permission alone.
 - Choose **To** for the insertion channel or **From** for the extraction channel. Each direction must already be enabled. Use **−** and **+** to compare the proposed color with the current one.
 - With insertion enabled, choose **Priority** to change where this receiver stands among matching destinations. Use **−** or **+** from −99 through +99. Higher numbers go first. For example, raising a barrel from −1 to +1 puts it ahead of a barrel at 0. When the preferred barrel fills, the other can still receive. Filters, channels, stock and the source's transfer rate still apply. [Two-barrel trial](../evidence/explorer-priority-232/)
+- With extraction enabled, choose **Routing** on the source. Click the **New** button to switch the preview between **Nearest first** and **Round robin**. Higher priorities still go first. Among receivers of equal priority, Nearest first favors the closer one and Round robin shares turns. An idle or blocked pull spends no turn. Nearest first keeps the saved position so Round robin can resume even after a restart.
 - Switching fields resets the proposal. **Apply** saves one changed setting and rereads the server state. Reopen **Edit → Priority** to check the saved number. **Cancel**, changing the selection or leaving the screen discards the unsent proposal.
 - For example, if the source extracts on yellow and a barrel accepts copper on light blue, change the barrel’s **To** channel to yellow. Check both inventories. The filter still applies and the source, reverse direction and other rules keep their settings.
 - If the view changes, check the refreshed connection and propose the change again. Someone else may have edited a filter, replaced the machine or closed an arm. If a save is unconfirmed, check the current value before retrying. The server rechecks your station session, route, permissions, machine identity and settings on Apply.
