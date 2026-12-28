@@ -850,6 +850,37 @@ class GuidesTest(unittest.TestCase):
         self.assertEqual(legend.size, (1024, 1024))
         self.assertEqual(legend.getpixel((900, 900)), guides.MAGENTA)
 
+        # Verify what the builder actually attaches, not just the standalone legend.
+        entry = dict(target="t:block/cog", kind="guided", brief="Timber", reference=False)
+        words = copper_canvas.style()
+        plain, _, _ = copper_canvas.build(entry, None, sources, words)
+        guided, _, _ = copper_canvas.build(dict(entry, regions=True), None, sources, words)
+        self.assertEqual(guided.images, plain.images + [("region legend of t:block/cog", canvas.png(legend))])
+        self.assertIn("2 = Gear up, down (pixels 14,12 to 32,15)", guided.prompt)
+        self.assertNotEqual(guided.name(), plain.name())
+
+    def test_box_legend_follows_layout_before_style_reference(self):
+        target, source = "t:entity/test", texture(size=32)
+        sources = FakeSources({target: source})
+        boxes = [("head", 0, 0, 4, 4, 4)]
+        entry = dict(target=target, kind="guided", brief="Paint the head", boxes=boxes)
+        words = copper_canvas.style()
+        with mock.patch.object(copper_canvas, "reference_image", return_value=b"style"):
+            job, _, _ = copper_canvas.build(entry, None, sources, words)
+        self.assertEqual(job.images[0][0], "layout of " + target)
+        self.assertEqual(job.images[1], ("face legend of " + target, canvas.png(guides.uv_legend(source, boxes))))
+        self.assertEqual(job.images[2][1], b"style")
+        self.assertIn(words["legend"], job.prompt)
+        self.assertIn(words["reference"].format(n=3), job.prompt)
+
+    def test_screen_uses_layout_without_slots(self):
+        target, source = "t:gui/screen", texture(size=64)
+        entry = dict(target=target, kind="screen", brief="Frame", reference=False)
+        words = copper_canvas.style()
+        job, _, _ = copper_canvas.build(entry, None, FakeSources({target: source}), words)
+        self.assertEqual(job.images, [("layout of " + target, canvas.png(guides.enlarged(guides.without_slots(source))))])
+        self.assertIn(words["kinds"]["screen"], job.prompt)
+
     def test_rejected_plan_entries_are_never_painted(self):
         plan = {"jobs": [{"target": "create:block/cogwheel", "kind": "guided", "brief": "x", "rejected": "cog icons"},
                          {"target": "minecraft:block/stone", "kind": "tile", "brief": "y"}]}

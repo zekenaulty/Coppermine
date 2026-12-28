@@ -451,8 +451,6 @@ def build(entry, library, sources, words, art=None):
         parts[1] = words["kinds"]["facesheet"].format(columns=columns, rows=rows, cell=cell, count=count, cells=cells)
     elif kind == "guided":
         images.append((f"layout of {target}", canvas.png(guides.enlarged(source))))
-    elif kind == "screen":  # painted without its slots; the pack puts its one socket in each (interface_pass)
-        images.append((f"layout of {target}", canvas.png(guides.enlarged(guides.without_slots(source)))))
         if entry.get("boxes"):
             images.append((f"face legend of {target}", canvas.png(guides.uv_legend(source, entry["boxes"]))))
             parts.append(words["legend"])
@@ -463,6 +461,8 @@ def build(entry, library, sources, words, art=None):
             listing = "; ".join(f"{n} = {label} (pixels {r[0]},{r[1]} to {r[2]},{r[3]})"
                                 for n, (r, label) in enumerate(found, 1))
             parts.append(words["regions"].format(n=len(images), regions=listing))
+    elif kind == "screen":  # painted without its slots; the pack puts its one socket in each (interface_pass)
+        images.append((f"layout of {target}", canvas.png(guides.enlarged(guides.without_slots(source)))))
     elif kind == "silhouette":
         images.append((f"silhouette of {target}", canvas.png(guides.silhouette(source))))
     elif kind == "door":
