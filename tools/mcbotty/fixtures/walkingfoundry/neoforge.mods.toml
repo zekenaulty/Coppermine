@@ -13,3 +13,10 @@ type="required"
 versionRange="[2101.1.24,2102)"
 ordering="AFTER"
 side="SERVER"
+
+[[dependencies.walkingpilot]]
+modId="create"
+type="required"
+versionRange="[6.0.10,6.1)"
+ordering="AFTER"
+side="SERVER"

@@ -1,0 +1,38 @@
+{"b":1452,"a":1470,"op":"survey 9 -58 7","result":["Straight route","Unbound"]}
+{"b":2775,"a":2793,"op":"survey 9 -58 7","result":["Bent route","Unbound"]}
+{"b":3083,"a":3101,"op":"line 9 -58 7","result":["Hold: disconnected selection | Unbound"]}
+{"b":3102,"a":3121,"op":"line 9 -58 7","result":["Deck 0/16 | 30 blocks | 0 steps | stopped | bend | READY | presses 0 deliveries 0"]}
+{"b":4206,"a":4224,"op":"advance","result":["Deck 0/16 | 30 blocks | 0 steps | stopped | bend | INGOT | presses 0 deliveries 0"]}
+{"b":4247,"a":4265,"op":"line 9 -58 7","result":["Hold: one installation per world | Deck 0/16 | 30 blocks | 0 steps | stopped | bend | INGOT | presses 0 deliveries 0"]}
+{"b":4265,"a":4283,"op":"out","result":["Hold: use advance for press | Deck 0/16 | 30 blocks | 0 steps | stopped | bend | INGOT | presses 0 deliveries 0"]}
+{"b":4410,"a":4428,"op":"advance","result":["Deck 1/16 | 30 blocks | 1 steps | stopped | bend | INGOT | presses 0 deliveries 0"]}
+{"b":4449,"a":4467,"op":"advance","result":["Hold: extra route tile | Deck 1/16 | 30 blocks | 1 steps | stopped | bend | INGOT | presses 0 deliveries 0"]}
+{"b":4578,"a":4596,"op":"advance","result":["Hold: extra route tile | Deck 1/16 | 30 blocks | 1 steps | stopped | bend | INGOT | presses 0 deliveries 0"]}
+{"b":4611,"a":4629,"op":"advance","result":["Deck 2/16 | 30 blocks | 2 steps | stopped | bend | INGOT | presses 0 deliveries 0"]}
+{"b":4650,"a":4668,"op":"advance","result":["Deck 2/16 | 30 blocks | 2 steps | stopped | bend | DOWN | presses 1 deliveries 0"]}
+{"b":4689,"a":4707,"op":"advance","result":["Deck 2/16 | 30 blocks | 2 steps | stopped | bend | PRESSED | presses 1 deliveries 0"]}
+{"b":4998,"a":5016,"op":"advance","result":["Deck 3/16 | 30 blocks | 3 steps | stopped | bend | PRESSED | presses 1 deliveries 0"]}
+{"b":5051,"a":5069,"op":"advance","result":["Deck 4/16 | 30 blocks | 4 steps | stopped | bend | PRESSED | presses 1 deliveries 0"]}
+{"b":5090,"a":5108,"op":"advance","result":["Deck 5/16 | 30 blocks | 5 steps | stopped | bend | PRESSED | presses 1 deliveries 0"]}
+{"b":5130,"a":5148,"op":"advance","result":["Deck 6/16 | 30 blocks | 6 steps | stopped | bend | PRESSED | presses 1 deliveries 0"]}
+{"b":5353,"a":5371,"op":"advance","result":["Deck 7/16 | 30 blocks | 7 steps | stopped | bend | PRESSED | presses 1 deliveries 0"]}
+{"b":5372,"a":5390,"op":"advance","result":["Deck 8/16 | 30 blocks | 8 steps | stopped | bend | PRESSED | presses 1 deliveries 0"]}
+{"b":5391,"a":5409,"op":"advance","result":["Deck 9/16 | 30 blocks | 9 steps | stopped | bend | PRESSED | presses 1 deliveries 0"]}
+{"b":5433,"a":5451,"op":"advance","result":["Deck 10/16 | 30 blocks | 10 steps | stopped | bend | PRESSED | presses 1 deliveries 0"]}
+{"b":5452,"a":5470,"op":"advance","result":["Deck 11/16 | 30 blocks | 11 steps | stopped | bend | PRESSED | presses 1 deliveries 0"]}
+{"b":5471,"a":5489,"op":"advance","result":["Deck 12/16 | 30 blocks | 12 steps | stopped | bend | PRESSED | presses 1 deliveries 0"]}
+{"b":5510,"a":5528,"op":"advance","result":["Hold: receiver full | Deck 12/16 | 30 blocks | 12 steps | stopped | bend | PRESSED | presses 1 deliveries 0"]}
+{"b":5751,"a":5769,"op":"advance","result":["Hold: receiver full | Deck 12/16 | 30 blocks | 12 steps | stopped | bend | PRESSED | presses 1 deliveries 0"]}
+{"b":6320,"a":6338,"op":"advance","result":["Hold: receiver full | Deck 12/16 | 30 blocks | 12 steps | stopped | bend | PRESSED | presses 1 deliveries 0"]}
+{"b":6360,"a":6378,"op":"advance","result":["Hold: blocked or protected tray | Deck 12/16 | 30 blocks | 12 steps | stopped | bend | PRESSED | presses 1 deliveries 0"]}
+{"b":6618,"a":6636,"op":"advance","result":["Hold: missing or ambiguous tray at 24, -57, 12 | Deck 12/16 | 30 blocks | 12 steps | stopped | bend | PRESSED | presses 1 deliveries 0"]}
+{"b":6645,"a":6663,"op":"advance","result":["Hold: replaced tray | Deck 12/16 | 30 blocks | 12 steps | stopped | bend | PRESSED | presses 1 deliveries 0"]}
+{"b":6815,"a":6833,"op":"advance","result":["Deck 12/16 | 30 blocks | 12 steps | stopped | bend | DELIVERED | presses 1 deliveries 1"]}
+{"b":6855,"a":6873,"op":"advance","result":["Deck 13/16 | 30 blocks | 13 steps | stopped | bend | DELIVERED | presses 1 deliveries 1"]}
+{"b":6894,"a":6912,"op":"advance","result":["Deck 14/16 | 30 blocks | 14 steps | stopped | bend | DELIVERED | presses 1 deliveries 1"]}
+{"b":6913,"a":6931,"op":"advance","result":["Deck 15/16 | 30 blocks | 15 steps | stopped | bend | DELIVERED | presses 1 deliveries 1"]}
+{"b":6932,"a":6950,"op":"advance","result":["Deck 16/16 | 30 blocks | 16 steps | stopped | bend | DELIVERED | presses 1 deliveries 1"]}
+{"b":6970,"a":6988,"op":"advance","result":["Hold: delivery complete | Deck 16/16 | 30 blocks | 16 steps | stopped | bend | DELIVERED | presses 1 deliveries 1"]}
+{"b":7585,"a":7603,"op":"advance","result":["Hold: delivery complete | Deck 16/16 | 30 blocks | 16 steps | stopped | bend | DELIVERED | presses 1 deliveries 1"]}
+{"b":7604,"a":7622,"op":"back","result":["Hold: use advance for press | Deck 16/16 | 30 blocks | 16 steps | stopped | bend | DELIVERED | presses 1 deliveries 1"]}
+{"b":7623,"a":7641,"op":"line 9 -58 7","result":["Hold: one installation per world | Deck 16/16 | 30 blocks | 16 steps | stopped | bend | DELIVERED | presses 1 deliveries 1"]}

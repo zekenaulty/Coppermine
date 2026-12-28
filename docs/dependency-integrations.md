@@ -102,6 +102,12 @@ On upgrade check `GalleryHungerMixin` against Player.tick, causeFoodExhaustion a
 
 Recheck the vanilla `GalleryInputMixin` on `ServerGamePacketListenerImpl.shouldHandleMessage` when upgrading Minecraft or NeoForge. Inventory, interaction and custom payload requests must stay blocked during a visit, including from an unmodified client. Keep movement, connection acknowledgements and `/coppermine unfold` working. The empty-shell tests require both FTB managers, a real connection fixture and native dimension changes.
 
+### Foldstone workshop transfer probe (#396)
+
+The [isolated transfer fixture](../tools/mcbotty/fixtures/foldtransfer/) listens to FTB Teams 2101.1.12 `TeamEvent.PLAYER_CHANGED` and compares `getTeamForPlayerID` with FTB Chunks 2101.1.24 claim ownership at the callback and first server post-tick. On upgrade check event order against claim migration, cached personal rank and membership, reservation timestamps and the NeoForge `ftbchunks:default` ticking entity entries. Repeat the test with an actual party change. Cached rank can still say owner while the effective team has changed. Keep the test listener in the disposable server only.
+
+Check `FTBChunksExpectedImpl.getPlatformSpecificProperties` as well. On NeoForge it registers `BLOCK_EDIT_MODE` and `BLOCK_INTERACT_MODE` separately. The probe requires both server-side checks on the exterior in addition to room permission and route consent. That conservative fixture rule establishes no general policy for automation.
+
 ## Dependency Integration Matrix
 
 All 22 locked JARs from `coppermine/mods.lock.json`, plus 7 embedded JarInJar libraries (the client renderers' own Fabric API and shader-parsing libraries are not listed):
@@ -277,6 +283,8 @@ The [two-visit check](../tools/mcbotty/expert_hub.md) depends on Minecraft 1.21.
 ### Walking Foundry fixture (#719)
 
 The [disposable server trial](../tools/mcbotty/fixtures/walkingfoundry/) reads FTB Chunks 2101.1.24 through `FTBChunksAPI.isManagerLoaded`, `getManager().getChunk(ChunkDimPos)` and `FTBChunksWorldConfig.noWilderness`. It refuses every claim, including the builder's own. On upgrades, recompile the separate Java 21 jar with the pinned server classpath and check a foreign boundary, release, player authority, loaded entities and a stopped reload. Check the independent reader against vanilla English command replies. The release mod never loads the pilot.
+
+The [one-ingot extension](../tools/mcbotty/fixtures/walkingfoundry/PressRun.java) uses Create 6.0.10's live `create:pressing/copper_ingot` recipe. Verify its single dry, unheated input, guaranteed result and `rollResults` before repeating the bent path. Minecraft 1.21.1 stores each upward fixed glow frame's stack in `Item`. Check frame identity, anchor, rendering across a chunk boundary, a blocked reload and a spent retry with the [stopped reader](../tools/mcbotty/fixtures/walkingfoundry/verify_press.py). The fixture drives the stroke by hand and supplies no Create kinetic network.
 
 ### McBotty's own rules
 - **Matching locks.** A tested revision must match the launching checkout's `pack.lock.json` and `coppermine/mods.lock.json`, because `-PcopperPlay` takes its other mods from that checkout.
