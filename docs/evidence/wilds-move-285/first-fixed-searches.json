@@ -311,7 +311,64 @@
         "1088,-21": "party",
         "1088,-20": "free",
         "1088,-19": "free"
-      }
+      },
+      "slowClockSamples": [
+        {
+          "time": "2026-12-27T22:12:08.679",
+          "delay": 3.04,
+          "frames": [
+            "at net.minecraft.server.level.ServerChunkCache.getChunk(minecraft@1.21.1/ServerChunkCache.java:159)",
+            "at net.minecraft.world.level.Level.getChunk(minecraft@1.21.1/Level.java:202)",
+            "at net.minecraft.world.level.LevelReader.getChunk(minecraft@1.21.1/LevelReader.java:134)",
+            "at net.minecraft.world.level.Level.getChunk(minecraft@1.21.1/Level.java:196)",
+            "at net.minecraft.world.level.Level.getBlockState(minecraft@1.21.1/Level.java:382)",
+            "at net.minecraft.world.level.Level.updateNeighbourForOutputSignal(minecraft@1.21.1/Level.java:1076)",
+            "at net.minecraft.world.level.block.entity.BlockEntity.setChanged(minecraft@1.21.1/BlockEntity.java:200)",
+            "at net.minecraft.world.level.block.entity.vault.VaultBlockEntity.access$000(minecraft@1.21.1/VaultBlockEntity.java:48)",
+            "at net.minecraft.world.level.block.entity.vault.VaultBlockEntity$Server.tick(minecraft@1.21.1/VaultBlockEntity.java:159)",
+            "at net.minecraft.world.level.block.VaultBlock.lambda$getTicker$0(minecraft@1.21.1/VaultBlock.java:77)",
+            "at net.minecraft.world.level.chunk.LevelChunk$BoundTickingBlockEntity.tick(minecraft@1.21.1/LevelChunk.java:711)",
+            "at net.minecraft.world.level.Level.tickBlockEntities(minecraft@1.21.1/Level.java:565)",
+            "at net.minecraft.server.level.ServerLevel.tick(minecraft@1.21.1/ServerLevel.java:428)"
+          ]
+        },
+        {
+          "time": "2026-12-27T22:12:12.295",
+          "delay": 6.54,
+          "frames": [
+            "at net.minecraft.server.level.ServerChunkCache.getChunk(minecraft@1.21.1/ServerChunkCache.java:159)",
+            "at net.minecraft.world.level.Level.getChunk(minecraft@1.21.1/Level.java:202)",
+            "at net.minecraft.world.level.LevelReader.getChunk(minecraft@1.21.1/LevelReader.java:134)",
+            "at net.minecraft.world.level.Level.getChunk(minecraft@1.21.1/Level.java:196)",
+            "at net.minecraft.world.level.Level.getBlockState(minecraft@1.21.1/Level.java:382)",
+            "at net.minecraft.world.level.Level.updateNeighbourForOutputSignal(minecraft@1.21.1/Level.java:1076)",
+            "at net.minecraft.world.level.block.entity.BlockEntity.setChanged(minecraft@1.21.1/BlockEntity.java:200)",
+            "at net.minecraft.world.level.block.entity.vault.VaultBlockEntity.access$000(minecraft@1.21.1/VaultBlockEntity.java:48)",
+            "at net.minecraft.world.level.block.entity.vault.VaultBlockEntity$Server.tick(minecraft@1.21.1/VaultBlockEntity.java:159)",
+            "at net.minecraft.world.level.block.VaultBlock.lambda$getTicker$0(minecraft@1.21.1/VaultBlock.java:77)",
+            "at net.minecraft.world.level.chunk.LevelChunk$BoundTickingBlockEntity.tick(minecraft@1.21.1/LevelChunk.java:711)",
+            "at net.minecraft.world.level.Level.tickBlockEntities(minecraft@1.21.1/Level.java:565)",
+            "at net.minecraft.server.level.ServerLevel.tick(minecraft@1.21.1/ServerLevel.java:428)"
+          ]
+        }
+      ]
     }
-  ]
+  ],
+  "stopped": {
+    "fromTick": 6307,
+    "toTick": 23270,
+    "states": 112896,
+    "changed": [],
+    "blockEntities": 7,
+    "changedBlockEntities": 0,
+    "playerSlotsPreserved": true,
+    "beltsPreserved": true,
+    "addedEquipmentKeys": [
+      "Travel",
+      "TravelRemainder",
+      "Id"
+    ],
+    "liveInventoryEqualsStopped": true,
+    "undo": 0
+  }
 }
