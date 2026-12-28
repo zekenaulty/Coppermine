@@ -33,6 +33,23 @@ def fixture():
     return "127.0.0.1:" + props["server-port"]
 
 
+def verify_changes(edges):
+    require(len(edges) == 4, "expected a callback and a post-tick at each team change")
+    for start, old, new in ((0, "personal", "party"), (2, "party", "personal")):
+        event, post = edges[start:start + 2]
+        require(event["when"] == "change" and event["claim"] == old and not event["claimChanged"]
+                and event["accepted"] == -1 and not event["preview"], "missed the split decision")
+        require(post["when"] == "first-post" and post["tick"] == event["tick"] + 1
+                and post["claim"] == new and post["claimChanged"] and post["member"]
+                and post["accepted"] == 0 and not post["preview"], "first post-tick mismatch")
+        for row in (event, post):
+            live = row is event and new == "party"
+            require(row["team"] == row["changeTo"] == new and row["effectiveChanged"]
+                    and row["sameClaim"] and row["sameFlag"] and row["oldOwner"] and row["oldMember"]
+                    and row["tickets"] == {"ticket": int(live), "foreign": 0, "plain": 0}
+                    and row["ticking"] == live, "authority or ticket sequence changed")
+
+
 class Trial:
     def __init__(self, evidence):
         self.address = fixture()
@@ -102,7 +119,7 @@ class Trial:
     def station(self, v, phase):
         team = "party" if phase == "party" else "personal"
         require(v["phase"] == phase and v["players"] == 1 and v["chunk"] == 56 and v["56"]["ticking"]
-                and v["member"] and v["team"] == v["claim"] == team
+                and v["member"] and v["matched"] and not v["offline"] and v["team"] == v["claim"] == team
                 and v["claims"] == v["flags"] == 1 and v["max"] == 25, f"unexpected authority in {phase}")
         require(v["stock"] == ([12, 4] if phase == "done" else [16, 0]), f"unexpected transfer in {phase}")
 
@@ -117,7 +134,7 @@ class Trial:
         end = self.wait(phase + "-end", elapsed)
         ticks = end["tick"] - start["tick"]
         # A missing remote ticket after transfer is an observation, not a reason to revisit the rig.
-        expected = ("24", "56") if phase == "armed" else ("56",)
+        expected = ("24", "56") if phase in ("armed", "held") else ("56",)
         for x in expected:
             delta = end[x]["out"] - start[x]["out"]
             require(ticks // 8 <= delta <= (ticks + 7) // 8, f"hopper cadence at {x} in {phase}")
@@ -153,6 +170,7 @@ class Trial:
         self.player_command("leave", "ftbteams party leave")
         self.wait("left-party", lambda v: v["phase"] == "returned" and v["claim"] == "personal")
         back = self.observe("returned")
+        verify_changes(back["edges"])
         if not back["ticket"] or not back["ready"]:
             self.s.disconnect()
             self.wait("logout", lambda v: not v["players"])
@@ -181,6 +199,7 @@ def stopped(evidence):
     last = json.loads((evidence / "events.jsonl").read_text().splitlines()[-1])
     require(last["step"] == "departed" and last["phase"] == "done" and not last["players"]
             and last["claims"] == last["flags"] == last["ticket"] == 0, "incomplete run")
+    verify_changes(last["edges"])
     teams = list((WORLD / "ftbchunks").glob("*.snbt"))
     require(teams and all("chunks: { }" in [s.strip() for s in p.read_text().splitlines()] for p in teams),
             "expected empty saved claims")

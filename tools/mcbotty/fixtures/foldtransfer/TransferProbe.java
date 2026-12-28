@@ -25,6 +25,7 @@ import net.minecraft.commands.Commands;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.GlobalPos;
+import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.NbtUtils;
 import net.minecraft.nbt.Tag;
 import net.minecraft.network.chat.Component;
@@ -54,14 +55,14 @@ public final class TransferProbe {
     static final Gson JSON = new Gson();
     final List<Edge> edges = new ArrayList<>();
     String phase = "idle";
-    String next;
+    Team next;
     ServerLevel level;
     ClaimedChunk original;
     ChunkTeamData personal;
     long claimed, reserved;
     FoldRoomInput input;
     FoldRoomInput.Route consent;
-    FoldRoomInput.Offer first, returning, delayed;
+    FoldRoomInput.Offer first, returning, delayed, prePickup;
     InvWrapper receiver;
     BarrelBlockEntity endpoint;
     boolean open = true;
@@ -79,10 +80,19 @@ public final class TransferProbe {
             if (input == null || !event.getPlayerId().equals(consent.writer())) return;
             input.invalidate();
             if (event.getPreviousTeam().isEmpty()) return;
-            if (phase.equals("armed") && event.getTeam().isPartyTeam()) next = "party";
-            else if (phase.equals("party") && event.getTeam().isPlayerTeam()) next = "returned";
-            else return;
-            record("change", -1, false);
+            if (!(phase.equals("armed") && event.getTeam().isPartyTeam()
+                    || phase.equals("party") && event.getTeam().isPlayerTeam())) return;
+            try {
+                check(next == null, "unobserved team transition");
+                next = event.getTeam();
+                // Ask again now, even though the *previous* claim can still tick.
+                boolean fresh = preview().isPresent();
+                record("change", -1, fresh);
+                check(!fresh, "grant survived a team switch");
+            } catch (RuntimeException ex) {
+                fail(ex);
+                next = null;
+            }
         });
     }
 
@@ -100,12 +110,12 @@ public final class TransferProbe {
         var forced = level.getDataStorage().get(ForcedChunksSavedData.factory(), ForcedChunksSavedData.FILE_ID);
         int own = 0, other = 0, plain = 0;
         if (forced != null) {
-            var tag = forced.save(new net.minecraft.nbt.CompoundTag(), level.registryAccess());
+            var tag = forced.save(new CompoundTag(), level.registryAccess());
             for (var controller : tag.getList("ModForced", Tag.TAG_COMPOUND)) {
-                var group = (net.minecraft.nbt.CompoundTag) controller;
+                var group = (CompoundTag) controller;
                 if (!group.getString("Controller").equals("ftbchunks:default")) continue;
                 for (var entry : group.getList("ModForced", Tag.TAG_COMPOUND)) {
-                    var chunk = (net.minecraft.nbt.CompoundTag) entry;
+                    var chunk = (CompoundTag) entry;
                     if (chunk.getLong("Chunk") != SITE.chunkPos().toLong()) continue;
                     for (var id : chunk.getList("TickingEntities", Tag.TAG_INT_ARRAY)) {
                         if (NbtUtils.loadUUID(id).equals(expected)) own++;
@@ -178,6 +188,7 @@ public final class TransferProbe {
         var live = current();
         if (live.team == null || live.owner == null || !live.owner.isValid() || live.claim != original
                 || live.claim.getTimeClaimed() != claimed || !live.claim.isForceLoaded()
+                || live.claim.getForceLoadedTime() != reserved
                 || live.claim.hasForceLoadExpired(System.currentTimeMillis())) return null;
         var owner = live.owner.getId();
         var data = live.claim.getTeamData();
@@ -245,29 +256,37 @@ public final class TransferProbe {
         return accepted;
     }
 
-    record Edge(String when, long tick, String team, String claim, boolean oldOwner, boolean oldMember,
-                boolean sameClaim, boolean sameFlag, Tickets tickets, boolean ticking, int accepted, boolean preview) {}
+    record Edge(String when, long tick, String changeTo, String team, String claim, boolean effectiveChanged,
+                boolean claimChanged, boolean member, boolean oldOwner, boolean oldMember, boolean sameClaim,
+                boolean sameFlag, Tickets tickets, boolean ticking, int accepted, boolean preview) {}
 
     void record(String when, int accepted, boolean fresh) {
         var v = current();
-        edges.add(new Edge(when, level.getGameTime(), kind(v.team), kind(v.owner),
+        var id = next.getId();
+        edges.add(new Edge(when, level.getGameTime(), kind(next), kind(v.team), kind(v.owner),
+                v.team != null && id.equals(v.team.getId()), v.owner != null && id.equals(v.owner.getId()), v.member,
                 personal.getTeam().getRankForPlayer(consent.writer()).isOwner(), personal.isTeamMember(consent.writer()),
-                original == v.claim, v.claim != null && v.claim.getForceLoadedTime() == reserved,
+                original == v.claim && v.claim.getTimeClaimed() == claimed,
+                v.claim != null && v.claim.isForceLoaded() && v.claim.getForceLoadedTime() == reserved,
                 v.tickets, rig(24).ticking, accepted, fresh));
+    }
+
+    void fail(RuntimeException ex) {
+        phase = "failed";
+        ex.printStackTrace();
     }
 
     void post(ServerTickEvent.Post event) {
         if (next == null) return;
         try {
-            boolean party = next.equals("party");
+            boolean party = next.isPartyTeam();
             int accepted = send(party ? first : returning);
             var fresh = preview();
             record("first-post", accepted, fresh.isPresent());
             check(accepted == 0 && (!party || fresh.isEmpty()), "old route admitted");
-            phase = next;
+            phase = party ? "party" : "returned";
         } catch (RuntimeException ex) {
-            phase = "failed";
-            ex.printStackTrace();
+            fail(ex);
         } finally {
             next = null;
         }
@@ -276,6 +295,8 @@ public final class TransferProbe {
     void hold() {
         check(phase.equals("returned") && send(delayed) == 0, "lost custody");
         var pending = preview().orElseThrow();
+        prePickup = preview().orElseThrow();
+        input.invalidate();
         open = false;
         check(send(pending) == 0 && preview().isEmpty(), "pickup admitted");
         phase = "held";
@@ -284,6 +305,7 @@ public final class TransferProbe {
     void finish() {
         check(phase.equals("held") && preview().isEmpty(), "resumed without decision");
         open = true;
+        check(send(prePickup) == 0, "pre-pickup offer survived reopening");
         var fresh = preview().orElseThrow();
         check(send(fresh) == 4 && send(fresh) == 0, "fresh delivery or replay");
         phase = "done";
@@ -304,6 +326,8 @@ public final class TransferProbe {
         values.put("team", kind(v.team));
         values.put("claim", kind(v.owner));
         values.put("member", v.member);
+        values.put("matched", v.team != null && v.owner != null && v.team.getId().equals(v.owner.getId()));
+        values.put("offline", v.claim != null && v.claim.getTeamData().canDoOfflineForceLoading());
         values.put("max", v.claim == null ? -1 : v.claim.getTeamData().getMaxForceLoadChunks());
         values.put("ticket", v.tickets.ticket);
         values.put("foreign", v.tickets.foreign);
@@ -331,8 +355,7 @@ public final class TransferProbe {
                         case "finish" -> finish();
                     }
                 } catch (RuntimeException ex) {
-                    phase = "failed";
-                    ex.printStackTrace();
+                    fail(ex);
                 }
                 ctx.getSource().sendSuccess(() -> Component.literal(status()), false);
                 return 1;
