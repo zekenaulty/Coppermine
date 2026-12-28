@@ -37,16 +37,24 @@ public final class VillageSchematics {
             return state.setValue(property, property.getValue(value).orElseThrow());
         }
 
-        boolean matches(ServerLevel level, BlockPos origin, Rotation rotation) {
+        boolean matches(net.minecraft.world.level.Level level, BlockPos origin, Rotation rotation) {
             var actual = level.getBlockState(at(origin, offset, rotation));
             var expected = state().rotate(rotation);
-            if (!actual.is(expected.getBlock())) return false;
-            for (var key : properties.keySet()) {
-                var field = expected.getBlock().getStateDefinition().getProperty(key);
-                if (!actual.getValue(field).equals(expected.getValue(field))) return false;
-            }
-            return true;
+            return VillageSchematics.matches(actual, expected, properties.keySet());
         }
+    }
+
+    static boolean matches(BlockState actual, BlockState expected, java.util.Set<String> properties) {
+        if (!actual.is(expected.getBlock())) return false;
+        for (String key : properties) {
+            var field = expected.getBlock().getStateDefinition().getProperty(key);
+            if (!actual.getValue(field).equals(expected.getValue(field))) return false;
+        }
+        return true;
+    }
+
+    public static Direction facing(Rotation rotation) {
+        return rotation.rotate(Direction.SOUTH);
     }
 
     public record Proof(BlockPos offset, String stage) {}

@@ -5,6 +5,7 @@ import java.util.OptionalInt;
 import java.util.UUID;
 import java.util.function.Consumer;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.nbt.CompoundTag;
@@ -22,6 +23,8 @@ import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.npc.Villager;
 import net.minecraft.world.entity.npc.VillagerProfession;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.levelgen.structure.BoundingBox;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.Rotation;
 import net.neoforged.neoforge.gametest.GameTestHolder;
@@ -168,5 +171,234 @@ public final class VillageBoardGameTests {
             farmer.discard();
             helper.succeed();
         });
+    }
+
+    private static Village footpath(GameTestHelper helper, String name) {
+        var v = village(helper, name);
+        resident(helper.getLevel(), v.floor.north().above(), VillagerProfession.FARMER);
+        return v;
+    }
+
+    @GameTest(template = "test_room", batch = "construction_blueprints")
+    public static void physicalPaperCanBeRecoveredButNeverDuplicated(GameTestHelper helper) {
+        var v = footpath(helper, "PlanBearer");
+        var p = v.player;
+        var level = helper.getLevel();
+        helper.runAfterDelay(3, () -> {
+            var data = VillageCommissions.ledger(p);
+            var ground = v.floor;
+            level.setBlock(ground, Blocks.GRASS_BLOCK.defaultBlockState(), 3);
+            helper.assertTrue(VillageBoard.accept(p, v.board, "walk"), "missing board offer");
+            var ticket = data.getCompound(VillageBoard.PENDING);
+            var paper = Blueprints.find(p, ticket);
+            var original = paper.copy();
+            helper.assertTrue(!paper.isEmpty() && !VillageBoard.accept(p, v.board, "walk")
+                && !Blueprints.place(p, paper, ground.east(50), Direction.EAST)
+                && !paper.isEmpty(), "duplicate acceptance or failed attempt consumed the only copy");
+            helper.assertTrue(Blueprints.place(p, paper, ground, Direction.NORTH) && paper.isEmpty()
+                && !Blueprints.place(p, original.copy(), ground, Direction.SOUTH)
+                && level.getBlockState(ground).is(Blocks.GRASS_BLOCK), "placement changed terrain or opened two plots");
+            level.setBlock(ground, Blocks.AIR.defaultBlockState(), 3);
+            level.setBlock(ground.east(), Blocks.BIRCH_PLANKS.defaultBlockState(), 3);
+            Copperline.data(p).put("VillageCommissions", data.copy());
+            var restored = VillageCommissions.ledger(p);
+            helper.assertTrue(Blueprints.ground(restored.getCompound(VillageCommissions.PROJECT)).equals(ground)
+                && Blueprints.recover(p) == 1 && Blueprints.recover(p) == 0
+                && ItemStack.matches(original, Blueprints.find(p, ticket))
+                && level.isEmptyBlock(ground) && level.getBlockState(ground.east()).is(Blocks.BIRCH_PLANKS),
+                "reloading moved the datum or recovery lost work or paper");
+            helper.assertTrue(VillageBoard.cancel(p) == 1 && !Blueprints.place(p, original, ground, Direction.WEST)
+                && restored.getCompound(Blueprints.LEARNED).isEmpty() && p.totalExperience == 0, "canceled paper remained valid or earned credit");
+            helper.succeed();
+        });
+    }
+
+    @GameTest(template = "test_room", batch = "construction_blueprints")
+    public static void lostSheetExpiresAndPrintingIsPersonal(GameTestHelper helper) {
+        var v = footpath(helper, "PlanPrinter");
+        helper.runAfterDelay(3, () -> {
+            var p = v.player;
+            var data = VillageCommissions.ledger(p);
+            helper.getLevel().setBlock(v.floor, Blocks.GRASS_BLOCK.defaultBlockState(), 3);
+            helper.assertTrue(VillageBoard.accept(p, v.board, "walk"), "missing offer");
+            var original = Blueprints.find(p, data.getCompound(VillageBoard.PENDING)).copyAndClear();
+            helper.assertTrue(VillageBoard.accept(p, v.board, "walk")
+                && !Blueprints.place(p, original, v.floor, Direction.SOUTH), "lost copy still starts a plot");
+            var fresh = Blueprints.find(p, data.getCompound(VillageBoard.PENDING));
+            var other = viewer(helper.getLevel(), "OtherBuilder");
+            other.setPos(p.position());
+            helper.assertTrue(!Blueprints.place(other, fresh, v.floor, Direction.SOUTH)
+                && !fresh.isEmpty() && !VillageCommissions.ledger(other).contains(VillageCommissions.PROJECT),
+                "another builder borrowed commission authority");
+            var table = v.floor.east(2).above();
+            helper.getLevel().setBlock(table, SurveyContent.TABLE.get().defaultBlockState(), 3);
+            other.getInventory().add(new ItemStack(Items.PAPER));
+            other.getInventory().add(new ItemStack(Items.INK_SAC));
+            helper.assertTrue(!SchematicShelf.act(other, table, "print", "walk").startsWith("Personal blueprint")
+                && other.getInventory().countItem(Items.PAPER) == 1 && other.getInventory().countItem(Items.INK_SAC) == 1,
+                "unlearned designs must not print or spend supplies");
+            helper.succeed();
+        });
+    }
+
+    private static void pave(ServerLevel level, BlockPos ground, Direction direction, boolean stone) {
+        for (var cell : VillageBlueprint.WALK.cells(ground.above(), direction)) {
+            var block = switch (cell.symbol()) {
+                case 'F' -> stone ? Blocks.COBBLESTONE : Blocks.BIRCH_PLANKS;
+                case 'P' -> stone ? Blocks.COBBLESTONE_WALL : Blocks.SPRUCE_FENCE;
+                case 'L' -> stone ? Blocks.SOUL_LANTERN : Blocks.LANTERN;
+                default -> Blocks.AIR;
+            };
+            level.setBlock(cell.pos(), block.defaultBlockState(), 3);
+        }
+    }
+
+    @GameTest(template = "test_room", batch = "construction_blueprints")
+    public static void finishedWorkTeachesOnceAndPersonalCopiesAllowAlternatives(GameTestHelper helper) {
+        var v = footpath(helper, "PlanBuilder");
+        var level = helper.getLevel();
+        var p = v.player;
+        helper.runAfterDelay(3, () -> {
+            var data = VillageCommissions.ledger(p);
+            helper.assertTrue(VillageBoard.accept(p, v.board, "walk") && VillageBoard.start(p) == 1, "no active plan");
+            var project = data.getCompound(VillageCommissions.PROJECT);
+            pave(level, v.floor, Direction.SOUTH, true);
+            var passage = v.floor.west(2).above();
+            level.setBlock(passage, Blocks.STONE.defaultBlockState(), 3);
+            Blueprints.refresh(p, project);
+            helper.assertTrue(!project.getBoolean("Built"), "blocked passage passed");
+            level.setBlock(passage.below(), Blocks.AIR.defaultBlockState(), 3);
+            level.setBlock(passage, Blocks.AIR.defaultBlockState(), 3);
+            Blueprints.refresh(p, project);
+            helper.assertTrue(!project.getBoolean("Built"), "removed floor still counted");
+            level.setBlock(passage.below(), Blocks.COBBLESTONE.defaultBlockState(), 3);
+            Blueprints.refresh(p, project);
+            helper.assertTrue(project.getBoolean("Built") && !project.contains("OriginalSheet") && Blueprints.recover(p) == 0
+                && data.getCompound(Blueprints.LEARNED).isEmpty(), "structure check skipped inspection or refunded paper");
+            level.setBlock(passage, Blocks.STONE.defaultBlockState(), 3);
+            Blueprints.refresh(p, project);
+            helper.assertTrue(!project.getBoolean("Built") && Blueprints.recover(p) == 0, "repair failed to resume or duplicated paper");
+            level.setBlock(passage, Blocks.AIR.defaultBlockState(), 3);
+            Blueprints.refresh(p, project);
+            var menu = new VillageBoardMenu(8, p.getInventory(), v.board);
+            p.containerMenu = menu;
+            menu.clickMenuButton(p, VillageBoardMenu.PLAN);
+            level.getServer().getCommands().performPrefixedCommand(p.createCommandSourceStack(), "coppermine village inspect");
+            helper.assertTrue(!data.contains(VillageCommissions.PROJECT) && p.totalExperience == 384
+                && data.getCompound(Blueprints.LEARNED).getBoolean("walk"), "inspection did not grant one payout and unlock");
+            Blueprints.learn(p, "WALK", "Footpath lanterns");
+            Copperline.data(p).put("VillageCommissions", data.copy());
+            var restored = VillageCommissions.ledger(p);
+            var table = v.floor.east(2).above();
+            level.setBlock(table, SurveyContent.TABLE.get().defaultBlockState(), 3);
+            helper.assertTrue(SchematicShelf.catalog(p).getList("Rows", 10).size() == 1
+                && SchematicShelf.catalog(viewer(level, "Unrelated")).getList("Rows", 10).isEmpty(), "shared or duplicate unlock");
+            p.getInventory().add(new ItemStack(Items.PAPER, 2));
+            helper.assertTrue(!SchematicShelf.act(p, table, "print", "walk").startsWith("Personal blueprint")
+                && p.getInventory().countItem(Items.PAPER) == 2, "printed without ink");
+            p.getInventory().add(new ItemStack(Items.INK_SAC, 2));
+            var target = v.floor.east(3);
+            level.setBlock(target, Blocks.GRASS_BLOCK.defaultBlockState(), 3);
+            for (int i = 0; i < 2; i++) {
+                helper.assertTrue(SchematicShelf.act(p, table, "print", "walk").startsWith("Personal blueprint")
+                    && p.getInventory().countItem(Items.PAPER) == 1 - i && p.getInventory().countItem(Items.INK_SAC) == 1 - i,
+                    "printing failed or charged incorrectly");
+                if (i == 1) break;
+                var sheet = p.getInventory().items.stream().filter(s -> s.is(VillageBoardContent.BLUEPRINT.get())).findFirst().orElseThrow();
+                helper.assertTrue(Blueprints.place(p, sheet, target, Direction.NORTH), "personal placement failed");
+                pave(level, target, Direction.NORTH, false);
+                Blueprints.refresh(p, restored.getCompound(Blueprints.PERSONAL));
+                helper.assertTrue(!Blueprints.occupied(restored) && restored.getCompound(Blueprints.ISSUED).isEmpty()
+                    && p.totalExperience == 384 && p.getInventory().countItem(VillageBoardContent.BLUEPRINT.get()) == 0,
+                    "personal build denied alternatives or granted credit");
+            }
+            helper.succeed();
+        });
+    }
+
+    @GameTest(template = "test_room", batch = "construction_blueprints")
+    public static void surveyedRoadKeepsItsBuriedBaseAndAirAboveTheClickedDatum(GameTestHelper helper) {
+        var v = village(helper, "SurveyBuilder");
+        var p = v.player;
+        var level = helper.getLevel();
+        var source = v.floor.south(4);
+        var target = v.floor;
+        var table = source.north(2).above();
+        level.setBlock(source.below(), Blocks.STONE.defaultBlockState(), 3);
+        level.setBlock(source, Blocks.STONE_BRICKS.defaultBlockState(), 3);
+        level.setBlock(source.above(), Blocks.AIR.defaultBlockState(), 3);
+        SurveyContent.frame(level, BoundingBox.fromCorners(source.below(), source.above()), source.getY() + 1, "road");
+        SurveyContent.table(level, table, source.north().west().above());
+        var data = VillageCommissions.ledger(p);
+        var message = SurveyContent.act(p, table, "archive", "", 0, 0, false);
+        helper.assertTrue(message.startsWith("Survey saved"), "could not archive road: " + message);
+        var design = data.getCompound(SchematicShelf.SURVEYS).getCompound("coppermine:road");
+        var road = ConstructionPlan.read(level, design);
+        var datum = new BlockPos(40, 64, 12);
+        for (var dir : Direction.Plane.HORIZONTAL) {
+            var heights = road.oriented(dir).stream().map(c -> datum.offset(c.offset()).getY()).sorted().toList();
+            helper.assertTrue(heights.equals(java.util.List.of(63, 64, 65)), "rotation shifted height: " + heights);
+        }
+        p.getInventory().add(new ItemStack(Items.PAPER));
+        p.getInventory().add(new ItemStack(Items.INK_SAC));
+        helper.assertTrue(SurveyContent.act(p, table, "print", "coppermine:road", 0, 0, false).startsWith("Personal blueprint"),
+            "could not print survey");
+        level.setBlock(source, Blocks.GOLD_BLOCK.defaultBlockState(), 3);
+        SchematicShelf.save(p, table);
+        level.setBlock(target.below(), Blocks.DIRT.defaultBlockState(), 3);
+        level.setBlock(target, Blocks.GRASS_BLOCK.defaultBlockState(), 3);
+        level.setBlock(target.east(), Blocks.DIAMOND_BLOCK.defaultBlockState(), 3);
+        var paper = p.getInventory().items.stream().filter(s -> s.is(VillageBoardContent.BLUEPRINT.get())).findFirst().orElseThrow();
+        var serial = Blueprints.copy(paper, p.getUUID());
+        helper.assertTrue(Blueprints.place(p, paper, target, Direction.WEST) && level.getBlockState(target).is(Blocks.GRASS_BLOCK),
+            "placing a personal blueprint changed terrain");
+        level.setBlock(target, Blocks.AIR.defaultBlockState(), 3);
+        helper.assertTrue(Blueprints.recover(p) == 1 && !data.contains(Blueprints.PERSONAL), "survey recovery failed");
+        var replacement = Blueprints.find(p, data.getCompound(Blueprints.ISSUED).getCompound(serial.toString()));
+        helper.assertTrue(!Blueprints.place(p, replacement, target, Direction.EAST) && !replacement.isEmpty(),
+            "air was a valid corner or cost the print");
+        level.setBlock(target, Blocks.GRASS_BLOCK.defaultBlockState(), 3);
+        helper.assertTrue(Blueprints.place(p, replacement, target, Direction.EAST), "lost survey on recovery");
+        var plot = data.getCompound(Blueprints.PERSONAL);
+        level.setBlock(target, Blocks.AIR.defaultBlockState(), 3);
+        level.setBlock(target.above(), Blocks.STONE_BRICKS.defaultBlockState(), 3);
+        Blueprints.refresh(p, plot);
+        helper.assertTrue(Blueprints.ground(plot).equals(target) && data.contains(Blueprints.PERSONAL), "road on top passed");
+        level.setBlock(target, Blocks.STONE_BRICKS.defaultBlockState(), 3);
+        level.setBlock(target.below(), Blocks.STONE.defaultBlockState(), 3);
+        Blueprints.refresh(p, plot);
+        helper.assertTrue(data.contains(Blueprints.PERSONAL), "ignored clearance");
+        level.setBlock(target.above(), Blocks.AIR.defaultBlockState(), 3);
+        Blueprints.refresh(p, plot);
+        helper.assertTrue(!Blueprints.occupied(data) && level.getBlockState(target.east()).is(Blocks.DIAMOND_BLOCK)
+            && data.getCompound(Blueprints.LEARNED).isEmpty() && p.totalExperience == 0, "survey changed after re-edit, affected neighbors or paid");
+        helper.succeed();
+    }
+
+    @GameTest(template = "test_room", batch = "construction_blueprints")
+    public static void projectionsUseTheOriginalOrientedCommissionRules(GameTestHelper helper) {
+        for (var dir : Direction.Plane.HORIZONTAL) {
+            for (var plan : VillageBlueprint.values()) {
+                var cells = ConstructionPlan.preset(plan.name(), false, false).oriented(dir);
+                var actual = plan.cells(BlockPos.ZERO.above(), dir);
+                helper.assertTrue(actual.size() == cells.size(), "wrong public works count");
+                for (int i = 0; i < cells.size(); i++)
+                    helper.assertTrue(cells.get(i).offset().equals(actual.get(i).pos()) && cells.get(i).symbol() == actual.get(i).symbol(),
+                        "wrong ground or symbol for " + plan + " " + dir);
+            }
+            for (var contract : VillageIndustry.CONTRACTS) {
+                var plan = contract.plan();
+                var cells = ConstructionPlan.preset(contract.key(), false, false).oriented(dir);
+                var rotation = VillageSchematics.rotation(dir);
+                helper.assertTrue(cells.size() == plan.cells().size(), "wrong industrial count");
+                for (int i = 0; i < cells.size(); i++) {
+                    var original = plan.cells().get(i);
+                    helper.assertTrue(cells.get(i).offset().equals(VillageSchematics.at(BlockPos.ZERO, original.offset(), rotation))
+                        && cells.get(i).sample().equals(original.state().rotate(rotation))
+                        && cells.get(i).properties().equals(original.properties().keySet()), "wrong industrial projection " + contract.key());
+                }
+            }
+        }
+        helper.succeed();
     }
 }

@@ -155,7 +155,7 @@ final class VillageIndustry {
             var blocker = gate(player, resident, village, entry);
             if (blocker.isEmpty()) {
                 VillageCommissions.action(player, "[" + entry.plan().title() + " · " + entry.xp + " XP · " + entry.marks
-                    + " " + entry.skill + "]", "industry accept " + entry.key);
+                    + " " + entry.skill + "]", "board take " + entry.key);
             } else Copperline.say(player, entry.plan().title() + " · Requires " + blocker);
         }
         return false;
@@ -187,7 +187,7 @@ final class VillageIndustry {
 
     private static VillageSchematics.Plan recognizePlan(ServerPlayer player, Contract entry, CompoundTag project) {
         var plan = selectedPlan(entry, project);
-        if (here(player, project)) {
+        if (!project.contains(Blueprints.PAPER) && here(player, project)) {
             var complete = VillageSchematics.matchingPlan(player.serverLevel(), entry.key, origin(project), rotation(project));
             if (complete != null) plan = complete;
         }
@@ -214,9 +214,17 @@ final class VillageIndustry {
     }
 
     static int accept(ServerPlayer player, Contract entry) {
+        if (VillageCommissions.ledger(player).contains(VillageBoard.PENDING)) {
+            Copperline.say(player, "Use your accepted blueprint or set it aside at the board.");
+            return 0;
+        }
+        return acceptAt(player, entry, player.blockPosition().below(), player.getDirection());
+    }
+
+    static int acceptAt(ServerPlayer player, Contract entry, BlockPos origin, net.minecraft.core.Direction facing) {
         var ledger = VillageCommissions.ledger(player);
         Villager giver = VillageCommissions.contact(player, ledger, 48);
-        if (!VillageCommissions.mayBuild(player) || giver == null || active(player) || ledger.contains("ActiveProject")) {
+        if (!VillageCommissions.mayBuild(player) || giver == null || Blueprints.occupied(ledger)) {
             Copperline.say(player, "Talk to a specialist and finish or cancel your active village work first.");
             return 0;
         }
@@ -229,9 +237,9 @@ final class VillageIndustry {
             Copperline.say(player, "Requires " + need + ".");
             return 0;
         }
-        BlockPos origin = player.blockPosition().below();
-        Rotation rotation = VillageSchematics.rotation(player.getDirection());
-        var existing = VillageSchematics.matchingPlan(player.serverLevel(), entry.key, origin, rotation);
+        Rotation rotation = VillageSchematics.rotation(facing);
+        var existing = ledger.getCompound(VillageBoard.PENDING).hasUUID("Copy") ? null
+            : VillageSchematics.matchingPlan(player.serverLevel(), entry.key, origin, rotation);
         var plan = existing == null ? entry.plan() : existing;
         if (!allowed(player, plan, origin, rotation)) return 0;
         var registry = VillageCommissions.Villages.in(player.serverLevel());
@@ -259,7 +267,7 @@ final class VillageIndustry {
             Copperline.child(project, "Baseline").putLong(stage.stage(), VillageSchematics.completed(machine, stage.stage()));
             Copperline.child(project, "Machines").putString(stage.stage(), VillageSchematics.machineStamp(machine));
         }
-        return describe(player);
+        return ledger.contains(VillageBoard.PENDING) ? 1 : describe(player);
     }
 
     private static String planInventory(VillageSchematics.Plan plan) {
@@ -291,7 +299,7 @@ final class VillageIndustry {
         if (!plan.proof().isEmpty())
             Copperline.say(player, "Demonstrate fresh work in each stage · " + String.join(", ", plan.proof().stream()
                 .map(VillageSchematics.Proof::stage).toList()));
-        if (here(player, project)) paint(player, plan, anchor, rotation(project));
+        if (!project.contains(Blueprints.PAPER) && here(player, project)) paint(player, plan, anchor, rotation(project));
         return 1;
     }
 
@@ -381,6 +389,7 @@ final class VillageIndustry {
         Copperline.record(player, entry.fact());
         Copperline.say(player, plan.title() + " accepted · +" + entry.xp + " XP · +" + project.getInt("Marks")
             + " " + entry.skill + " marks · +" + civic + " village XP and reputation · +" + job + " job XP and trust.");
+        Blueprints.learn(player, entry.key(), entry.plan().title());
         ledger.remove(ACTIVE);
         offerBoard(player, giver, village);
         guidance.ifPresent(player::sendSystemMessage);

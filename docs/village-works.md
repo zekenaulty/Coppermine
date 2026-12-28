@@ -2,7 +2,7 @@
 
 Crouch-use an adult villager near a meeting bell to open commissions. A normal right-click opens its native trade menu. The villager keeps its profession, regular offers and work schedule. Working residents carry an additional parcel. Farmers sell flax seeds, leatherworkers and cartographers sell Work Belts, and masons and toolsmiths sell Barrel Drawers. Existing cartographer Field Bag offers become Work Belt offers without changing their prices, demand or remaining trades.
 
-Stand at the near left corner of an available plot and face into it before accepting a commission from chat. The plan gives its coordinates, orientation, materials and reward. Use `/coppermine village plan` to recall it. The rows extend away from the corner, and the columns extend to your right. Dots leave the cell to your design.
+A resident's offer and a noticeboard job both issue a handheld blueprint. Keep a slot open. No table, markers or printing supplies are required. The resident still inspects the work.
 
 | Commission | Matching supply | Vanilla XP | Base skill marks | Village reputation / resident trust |
 | --- | --- | ---: | --- | ---: |
@@ -23,7 +23,7 @@ A **Village Noticeboard** pins up every job a village offers in one place. Craft
 
 Use the board to open its notices. Each notice shows the following:
 
-- **Tier and kind.** The four Village Works commissions here are tier I, except the receiving depot, which is tier II. A [Village on the Clock](village-industry.md) contract's tier is the village level it needs. Its kind is its district: Industry, Agriculture, Logistics, Civic or Works.
+- **Tier and kind.** The Village Works commissions here are tier I, except the receiving depot, which is tier II. A [Village on the Clock](village-industry.md) contract's tier is the village level it needs. Its kind is its district: Industry, Agriculture, Logistics, Civic or Works.
 - **Requester and contact.** Any resident can issue a Works commission, and the board picks the nearest. A contract comes from its specialist, and the board picks the one here with the highest job level.
 - **Objective and pay.** What to build, and what the job pays: the supply parcel, vanilla XP, trade marks with your rank bonus, village reputation and resident trust.
 - **Status.**
@@ -34,24 +34,21 @@ Use the board to open its notices. Each notice shows the following:
 
 Filter the notices by tier, kind and status. Scroll the list, and the chosen notice, with the mouse wheel. Hover over a locked notice to see what it needs.
 
-**Accept** takes an open job. Its requester becomes your contact, just as if you had crouch-used them, but nothing is built or claimed yet. Then go to your plot:
+**Accept** gives you one blueprint. The board remembers the requester. **Replace lost** invalidates the previous sheet. **Set aside** cancels the accepted job. You may have one anchored plan at a time.
 
-- For a Village Works commission, stand at its near left corner facing into it.
-- For a contract, stand at one corner of the site facing its length.
+Hold the sheet and look at the near corner. Face into the plot and rotate until the footprint fits. Use it on the ground block itself. That block sets Y zero even after you dig it out. The plan stays put as you change tools, leave, or rejoin. Stay within 40 blocks of your contact (48 for industry) or on their village island. All cells must be loaded and within your building access.
 
-Select **[Start the plot here]** in chat, or run `/coppermine village board start`. The commission then starts exactly as it would from the resident, with the same plot checks. Your contact must be within 40 blocks (48 for a contract). Speaking to another resident in between doesn't change who issued the job. **Set aside** forgets an accepted job before its plot is started.
+- **Blue** shows missing blocks. **Gold** marks replacements. **Red** marks obstructed passages. Small surface squares indicate work below ground. Aim at the column to see the height and accepted materials.
+- Dig and build by hand. Correct cells disappear. An unfinished plan can be moved by crouch-using an empty hand on a block within two blocks of the corner, or choosing **Recover** at the noticeboard. You get the same sheet back. Your construction stays put.
+- A complete structure uses up its blueprint. Return to the resident and choose **Inspect and claim**, or use **Inspect** at the board within reach of your contact. Specialist jobs still require their production and delivery checks. Disturbing the structure before inspection brings the repair guide back. **Cancel job** requires two clicks and grants no design.
 
-While a commission is active, its notice shows the plot and how much of it matches the plan. **Show plan** prints the plan in chat and marks the plot. **Cancel job**, clicked twice, cancels it. As before, you show the finished work to a resident of the village (for a contract, the specialist who commissioned it), and they inspect it and pay you once.
+### Personal blueprints
 
-The board keeps no quest state of its own. It reads your village ledger, the village's level and the residents nearby, and it accepts and cancels through the commissions' own paths. Its first use records the quest book's *The village noticeboard* card.
+Payment teaches the original design, with its material choices. Open **Blueprints** at a Schematic Table to inspect your private collection. Each personal copy costs one paper and one ink sac from your inventory. It uses the same guide and recovery, with no commission, reward or new unlock.
 
-These village jobs are not on the board:
+To add your own design, frame a build with Survey Markers and link the table. The block underneath the lowest marker is ground zero. Extend the frame down for foundations. Save the frame settings and a name, then choose **Blueprints → Save survey** and confirm. Reframe and save under the same name to update future copies. Air must stay clear. Structure void skips a cell. Only block states are recorded. No inventory, commands or block entity data are copied. The existing export and publication controls are separate.
 
-- Villager trades and town parcels: trade with the resident as usual.
-- Material deliveries apart from a contract's golem cargo.
-- Requests from individual villagers.
-
-Your quest book lists the chapter quests.
+A private survey may cover up to 4,096 cells with up to 256 block states. The shelf holds 16 named surveys in addition to learned jobs. Keep at most 16 outstanding personal sheets.
 
 ## Work Belt
 

@@ -137,6 +137,7 @@ public final class SurveyClient {
 
             int row = top + 132;
             if (state.table()) {
+                button("Blueprints", "library", left + 180, top + 1, 80);
                 button("Save", "save", left, row, 62);
                 button("Link markers", "link", left + 66, row, 80);
                 button("Select", "select", left + 150, row, 52);

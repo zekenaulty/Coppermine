@@ -27,11 +27,14 @@ public final class VillageBoardContent {
     public static final DeferredHolder<MenuType<?>, MenuType<VillageBoardMenu>> MENU = MENUS.register("village_noticeboard",
         () -> IMenuTypeExtension.create(VillageBoardMenu::new));
 
+    public static final DeferredHolder<Item, Item> BLUEPRINT = ITEMS.register("construction_blueprint", Blueprints.Sheet::new);
+
     private VillageBoardContent() {}
 
     static void register(IEventBus bus) {
         BLOCKS.register(bus);
         ITEMS.register(bus);
+        Blueprints.register(bus);
         MENUS.register(bus);
         bus.addListener((BuildCreativeModeTabContentsEvent event) -> {
             if (event.getTabKey() == CreativeModeTabs.FUNCTIONAL_BLOCKS) event.accept(BOARD_ITEM.get());

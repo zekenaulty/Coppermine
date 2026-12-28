@@ -72,8 +72,15 @@ public final class VillageBoardMenu extends AbstractContainerMenu {
         var ledger = VillageCommissions.ledger(sp);
         boolean done = switch (button) {
             case CANCEL_ACCEPTED -> VillageBoard.cancel(sp) > 0;
-            case PLAN -> run(sp, ledger.contains(VillageCommissions.PROJECT) ? "coppermine village plan"
-                : ledger.contains(VillageIndustry.ACTIVE) ? "coppermine village industry plan" : "");
+            case PLAN -> {
+                var project = ledger.getCompound(ledger.contains(VillageCommissions.PROJECT)
+                    ? VillageCommissions.PROJECT : VillageIndustry.ACTIVE);
+                if (project.getBoolean("Built")) yield run(sp, ledger.contains(VillageCommissions.PROJECT)
+                    ? "coppermine village inspect" : "coppermine village industry inspect");
+                if (project.contains(Blueprints.PAPER)) yield Blueprints.recover(sp) > 0;
+                yield run(sp, ledger.contains(VillageCommissions.PROJECT) ? "coppermine village plan"
+                    : ledger.contains(VillageIndustry.ACTIVE) ? "coppermine village industry plan" : "");
+            }
             case CANCEL_ACTIVE -> run(sp, ledger.contains(VillageCommissions.PROJECT) ? "coppermine village cancel"
                 : ledger.contains(VillageIndustry.ACTIVE) ? "coppermine village industry cancel" : "");
             default -> {

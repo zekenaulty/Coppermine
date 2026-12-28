@@ -253,7 +253,7 @@ public final class WrenchPreviewClient {
     private static Vec3 unit(Direction d) { return Vec3.atLowerCornerOf(d.getNormal()); }
 
     /** Scales every vertex's alpha; the model renderer always writes opaque colours. */
-    private record FadedVertexConsumer(VertexConsumer delegate, float alpha) implements VertexConsumer {
+    record FadedVertexConsumer(VertexConsumer delegate, float alpha) implements VertexConsumer {
         @Override public VertexConsumer addVertex(float x, float y, float z) {
             delegate.addVertex(x, y, z);
             return this;

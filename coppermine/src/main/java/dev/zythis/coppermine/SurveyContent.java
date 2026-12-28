@@ -498,6 +498,8 @@ public final class SurveyContent {
         var level = player.serverLevel();
         if (!player.canInteractWithBlock(pos, 4) || !(level.getBlockEntity(pos) instanceof MarkerEntity || level.getBlockEntity(pos) instanceof TableEntity))
             return "";
+        if (action.equals("library") || action.equals("archive") || action.equals("print") || action.equals("void_lost"))
+            return SchematicShelf.act(player, pos, action, name);
         String message = run(player, pos, action, name, down, height, auto);
         if (level.getBlockEntity(pos) instanceof TableEntity table && !message.isEmpty()) {
             table.last = message;
