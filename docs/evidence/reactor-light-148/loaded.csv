@@ -1,0 +1,10 @@
+game_tick,reactor_lit,credit_J,observer_powered,comparator_output,repeater_powered,dust_at_15
+3251,True,11568000,False,15,True,True
+3260,False,11568000,False,15,True,True
+3262,False,11568000,True,0,True,True
+3264,False,11568000,False,0,False,False
+3271,False,11568000,False,0,False,False
+3301,True,11532000,False,15,True,True
+3533,False,11532000,False,0,False,False
+3591,True,11460000,False,15,True,True
+3787,False,11460000,False,0,False,False

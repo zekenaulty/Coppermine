@@ -1,0 +1,4 @@
+flush_tick,controller_saved_tick,reader_saved_tick,reactor_lit,credit_J,missed_mask,output_due,observer_powered,observer_saved_delay,comparator_output,camera_block_light
+3445,3361,3361,false,11532000,8,3312,false,-49,15,0
+3474,3474,3361,false,11532000,8,3312,false,,15,0
+3715,3701,3701,false,11460000,,,false,-99,0,0
