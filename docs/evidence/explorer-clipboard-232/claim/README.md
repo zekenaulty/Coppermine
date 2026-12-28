@@ -39,3 +39,5 @@ python3 -B tools/mcbotty/scenarios/explorer_claim.py \
 ```
 
 Inspect the actual frames for coordinates, warning text, controls and counts. The [offline checks](../../../../tools/mcbotty/explorer_claim_test.py) replay the recorded ledger and exercise negative controls for misleading timing, claim, tracking and stock evidence. The checks cover one listed item source and one ordinary barrel. Local Copy, other domains, team leadership changes and purchase activation are outside this trial.
+
+Before reading stopped saves, use the [same shutdown checks as the unload trial](../unload/#reproduce). The scenario disconnects its RCON reader and leaves the game running for inspection.
