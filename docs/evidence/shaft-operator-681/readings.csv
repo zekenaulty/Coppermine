@@ -1,0 +1,63 @@
+start_tick,read_tick,event,source_mB,burn_left,supply,engine_RPM,main_SU,main_cap_SU,pump_RPM,pump_SU,pump_cap_SU,drill_RPM,first_roll_RPM,held_coal,detail
+5804,5808,valve,,,,,,,,,,,,,run pump
+5868,5868,run-calibration,215392,0,16,-16,0,2048,-32,128,1024,0,0,,
+5908,5908,end-calibration,214752,0,16,-16,0,2048,-32,128,1024,0,0,,
+5916,5919,valve,,,,,,,,,,,,,stop pump
+,5938,after-calibration,214608,0,,,,,,,,,,3,shaft count N/hand/S 0/1/0
+6429,6430,passive-expired,214608,0,0,0,0,0,0,0,0,0,0,,
+8886,8887,staged,214608,0,0,0,0,0,0,0,0,0,0,,
+,8887,staged,214608,0,,,,,,,,,,3,shaft count N/hand/S 1/0/0
+8904,8905,feed-intent,214608,0,,,,,,,,,,3,
+8906,8906,lit,214608,1600,,,,,,,,,,2,
+8911,8911,feed-intent,214608,1595,,,,,,,,,,2,
+8921,8921,lit,214608,3185,,,,,,,,,,1,
+8926,8926,feed-intent,214608,3180,,,,,,,,,,1,
+8927,8927,lit,214608,4779,,,,,,,,,,0,
+8942,8944,valve,,,,,,,,,,,,,run pump
+8973,8973,connected,214512,4733,9,-64,1024,16384,-32,128,1024,-256,0,,
+,9236,aim-check,210304,4470,,,,,,,,,,0,shaft count N/hand/S 1/0/0
+9236,9237,drill-check,210304,4470,16,-64,1024,16384,-32,128,1024,-256,0,,
+9449,9449,rock,206896,4257,,,,,,,,,,,39 rocks + 2816 work
+9740,9740,rock,202240,3966,,,,,,,,,,,64 rocks + 512 work
+10510,10510,rock,189920,3196,,,,,,,,,,,128 rocks + 1024 work
+11281,11281,rock,177584,2425,,,,,,,,,,,192 rocks + 1792 work
+11978,11978,rock,166432,1728,,,,,,,,,,,250 rocks + 2048 work
+,12054,recovered,165216,1652,,,,,,,,,,0,shaft count N/hand/S 0/1/0
+12054,12054,stopped-drill,165216,1652,,,,,,,,,,,256 ready by 12042 / north clear and shaft held by 12046 / 512 work
+,12092,reconnected,164608,1614,,,,,,,,,,0,shaft count N/hand/S 0/0/1
+12092,12093,power-to-rolls,164608,1613,16,-64,16384,16384,-32,128,1024,0,-256,,separate reads at 12092 / all four rolls -256 RPM
+12157,12157,withdrew-rock,163568,1549,,,,,,,,,,,cobbled_deepslate held 256
+12194,12195,fed,162960,1512,,,,,,,,,,,cobbled_deepslate held 192
+12206,12207,fed,162784,1500,,,,,,,,,,,cobbled_deepslate held 128
+12218,12218,fed,162592,1488,,,,,,,,,,,cobbled_deepslate held 64
+12228,12228,fed,162432,1478,,,,,,,,,,,cobbled_deepslate held 0
+12229,12229,charging,162416,1477,,,,,,,,,,,cobbled_deepslate
+12324,12324,collected-by-chutes,160896,1382,,,,,,,,,,,cobbled_deepslate
+12367,12367,withdrew-gravel,160208,1339,,,,,,,,,,,gravel held 64
+12394,12394,withdrew-gravel,159776,1312,,,,,,,,,,,gravel held 128
+12421,12421,withdrew-gravel,159344,1285,,,,,,,,,,,gravel held 192
+12447,12447,withdrew-gravel,158928,1259,,,,,,,,,,,gravel held 256
+12459,12459,fed,158736,1247,,,,,,,,,,,gravel held 192
+12474,12474,fed,158496,1232,,,,,,,,,,,gravel held 128
+12488,12488,fed,158272,1218,,,,,,,,,,,gravel held 64
+12500,12500,fed,158080,1206,,,,,,,,,,,gravel held 0
+12501,12501,charging,158064,1205,,,,,,,,,,,gravel
+12620,12620,collected-by-chutes,156160,1086,,,,,,,,,,,gravel
+12661,12661,withdrew-dust,155504,1045,,,,,,,,,,,coal_dust held 51
+12808,12808,banked,153152,898,,,,,,,,,,,3 coal + 27 dust on player
+12823,12823,feed-intent,152912,883,,,,,,,,,,3,
+12826,12826,refilled,152864,2480,,,,,,,,,,2,
+12831,12831,topped-up,152784,2475,16,-64,16384,16384,-32,128,1024,0,-256,,
+12842,12843,valve,,,,,,,,,,,,,stop pump
+,12844,after-valve,152592,2462,,,,,,,,,,2,shaft count N/hand/S 0/0/1
+12902,12902,unpowered,152592,2404,0,0,0,0,0,0,0,0,0,,
+,12903,end,152592,2403,,,,,,,,,,2,shaft count N/hand/S 0/0/1
+13215,13215,after-order,152592,2091,0,0,0,0,0,0,0,0,0,,
+,13215,after-order-shaft,152592,2091,,,,,,,,,,2,shaft count N/hand/S 0/0/1
+,13314,final-walk,152592,1992,,,,,,,,,,2,shaft count N/hand/S 0/0/1
+13510,13510,cooldown,152592,1796,0,0,0,0,0,0,0,0,0,,
+15304,15304,near-zero,,2,,,,,,,,,,,
+15305,15305,near-zero,,1,,,,,,,,,,,
+15306,15306,near-zero,,0,,,,,,,,,,,
+15320,15320,expired,152592,0,0,0,0,0,0,0,0,0,0,,
+,15321,stopped-stock,152592,0,,,,,,,,,,2,shaft count N/hand/S 0/0/1

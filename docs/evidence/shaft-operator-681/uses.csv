@@ -1,0 +1,24 @@
+client_before_tick,use_key
+8904,feed seed coal
+8910,feed seed coal
+8926,feed seed coal
+8942,run pump
+12043,recover north shaft
+12083,place south shaft
+12113,open drill
+12191,load rock into pair 1
+12205,load rock into pair 2
+12216,load rock into pair 3
+12226,load rock into pair 4
+12335,open gravel barrel 1
+12374,open gravel barrel 2
+12400,open gravel barrel 3
+12427,open gravel barrel 4
+12456,load gravel into pair 1
+12471,load gravel into pair 2
+12485,load gravel into pair 3
+12498,load gravel into pair 4
+12629,open dust barrel 1
+12693,open workbench
+12824,feed earned coal
+12841,stop pump
