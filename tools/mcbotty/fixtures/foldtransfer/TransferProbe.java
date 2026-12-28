@@ -67,6 +67,7 @@ public final class TransferProbe {
     BarrelBlockEntity endpoint;
     boolean open = true;
     int moved;
+    PartyTrial party;
 
     public TransferProbe() throws IOException {
         var here = Path.of("").toRealPath();
@@ -76,6 +77,7 @@ public final class TransferProbe {
         NeoForge.EVENT_BUS.addListener(this::commands);
         NeoForge.EVENT_BUS.addListener(this::post);
         NeoForge.EVENT_BUS.addListener(this::logout);
+        party = new PartyTrial(this);
         TeamEvent.PLAYER_CHANGED.register(event -> {
             if (input == null || !event.getPlayerId().equals(consent.writer())) return;
             input.invalidate();
@@ -102,6 +104,7 @@ public final class TransferProbe {
 
     void logout(PlayerEvent.PlayerLoggedOutEvent event) {
         if (input != null) input.invalidate();
+        party.logout();
     }
 
     record Tickets(int ticket, int foreign, int plain) {}
@@ -343,8 +346,9 @@ public final class TransferProbe {
         values.put("56", rig(56));
         values.put("stock", stock());
         values.put("edges", edges);
+        party.describe(values);
         var now = input == null ? null : inspect();
-        values.put("ready", now != null && now.member() && now.claimsAllow() && now.open()
+        if (input != null) values.put("ready", now != null && now.member() && now.claimsAllow() && now.open()
                 && consent.team().equals(now.effectiveTeam()) && consent.team().equals(now.claimTeam())
                 && now.plan().producing().contains(consent.door().binding().room()));
         return JSON.toJson(values);
@@ -352,7 +356,8 @@ public final class TransferProbe {
 
     void commands(RegisterCommandsEvent event) {
         var root = Commands.literal("transferprobe").requires(s -> s.hasPermission(4) && s.getEntity() == null);
-        for (var action : List.of("now", "arm", "hold", "finish")) {
+        for (var action : List.of("now", "arm", "hold", "finish", "prime", "handover", "back",
+                "beforekick", "lost", "restored", "finishparty")) {
             root.then(Commands.literal(action).executes(ctx -> {
                 level = ctx.getSource().getServer().overworld();
                 try {
@@ -360,6 +365,8 @@ public final class TransferProbe {
                         case "arm" -> arm();
                         case "hold" -> hold();
                         case "finish" -> finish();
+                        case "now" -> {}
+                        default -> party.step(action);
                     }
                 } catch (RuntimeException ex) {
                     fail(ex);

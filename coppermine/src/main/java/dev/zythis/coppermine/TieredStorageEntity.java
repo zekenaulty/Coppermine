@@ -5,6 +5,7 @@ import net.minecraft.core.HolderLookup;
 import net.minecraft.core.NonNullList;
 import net.minecraft.core.component.DataComponentMap;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.nbt.Tag;
 import net.minecraft.network.Connection;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.protocol.Packet;
@@ -32,6 +33,10 @@ import net.neoforged.neoforge.client.model.data.ModelProperty;
  */
 public final class TieredStorageEntity extends RandomizableContainerBlockEntity implements LidBlockEntity {
     private NonNullList<ItemStack> items;
+    static final String MATRIX_TAG = "TieredMatrix";
+    private TieredStorageStock stock;
+    private CompoundTag recovery;
+    private boolean clientFitted;
     private long galleryLifetime;
     long galleryLifetime() { return galleryLifetime; }
 
@@ -84,11 +89,91 @@ public final class TieredStorageEntity extends RandomizableContainerBlockEntity 
         if (level != null && !level.isClientSide) level.sendBlockUpdated(worldPosition, getBlockState(), getBlockState(), Block.UPDATE_CLIENTS);
     }
 
-    @Override public int getContainerSize() { return items.size(); }
+    int slots() { return tier().slots(); }
+    TieredStorageStock stock() { return stock; }
+    public boolean protectedStock() { return stock != null || recovery != null || clientFitted; }
+
+    ItemStack display(int slot) {
+        if (stock != null) return stock.view(slot);
+        return protectedStock() ? ItemStack.EMPTY : items.get(slot);
+    }
+
+    int quantity(int slot) { return stock == null ? display(slot).getCount() : stock.count(slot); }
+
+    boolean available() {
+        return !isRemoved() && level != null && !level.isClientSide && level.hasChunkAt(worldPosition)
+                && level.getBlockEntity(worldPosition) == this && !StorageUpgrade.changing(level, worldPosition);
+    }
+
+    /** Convert the whole list before detaching any vanilla slot. The caller charges the accepted count. */
+    int fit(ItemStack payment) {
+        if (!available() || getLootTable() != null || recovery != null || StorageUpgrade.inUse(level, this)) return 0;
+        var candidate = stock == null ? TieredStorageStock.from(tier(), items).orElse(null) : stock;
+        if (candidate == null) return 0;
+        int paid = candidate.install(payment);
+        if (paid == 0) return 0;
+        if (stock == null) {
+            items = NonNullList.withSize(slots(), ItemStack.EMPTY);
+            changeStorage(candidate);
+        } else stockChanged();
+        return paid;
+    }
+
+    /** Used only by in-place replacement, including the detached candidate before publication. */
+    boolean adopt(TieredStorageStock candidate) {
+        if (candidate == null || candidate.size() != slots() || candidate.highestGrade() < 0 || isRemoved()
+                || getLootTable() != null || protectedStock() || items.stream().anyMatch(s -> !s.isEmpty())) return false;
+        changeStorage(candidate);
+        return true;
+    }
+
+    ItemStack refund() {
+        if (!available() || stock == null || stock.refundBlockedSlot() >= 0) return ItemStack.EMPTY;
+        var fitting = stock.eject();
+        if (stock.highestGrade() < 0) changeStorage(null);
+        else stockChanged();
+        return fitting;
+    }
+
+    private void changeStorage(TieredStorageStock next) {
+        stock = next;
+        galleryLifetime++;
+        if (level != null) {
+            level.invalidateCapabilities(worldPosition);
+            level.sendBlockUpdated(worldPosition, getBlockState(), getBlockState(), Block.UPDATE_CLIENTS);
+            stockChanged();
+        }
+    }
+
+    void stockChanged() { setChanged(); }
+
+    int signal() {
+        if (stock == null) return 0;
+        double filled = 0;
+        for (int i = 0; i < slots(); i++) {
+            if (stock.count(i) > 0) filled += (double) stock.count(i) / stock.capacity(stock.view(i));
+        }
+        return filled > 0 ? 1 + (int) (14 * filled / slots()) : 0;
+    }
+
+    // A vanilla hopper can fall back to Container after its handler refuses. It assumes that mutating
+    // getItem in place is an accepted delivery. Never expose a counted display stack on that path.
+    private boolean raw() { return !protectedStock() && !isRemoved() && !StorageUpgrade.changing(level, worldPosition); }
+    @Override public int getContainerSize() { return raw() ? items.size() : 0; }
+    @Override public ItemStack getItem(int i) { return raw() ? super.getItem(i) : ItemStack.EMPTY; }
+    @Override public ItemStack removeItem(int i, int n) { return raw() ? super.removeItem(i, n) : ItemStack.EMPTY; }
+    @Override public ItemStack removeItemNoUpdate(int i) { return raw() ? super.removeItemNoUpdate(i) : ItemStack.EMPTY; }
+    @Override public void setItem(int i, ItemStack s) { if (raw()) super.setItem(i, s); }
+    @Override public void clearContent() { if (raw()) super.clearContent(); }
+    @Override public boolean canPlaceItem(int i, ItemStack s) { return raw() && super.canPlaceItem(i, s); }
+    @Override public boolean canTakeItem(net.minecraft.world.Container to, int i, ItemStack s) {
+        return raw() && super.canTakeItem(to, i, s);
+    }
     @Override protected NonNullList<ItemStack> getItems() { return items; }
 
     /** Keeps this tier's size whatever list arrives, so contents can never land past the last slot. */
     @Override protected void setItems(NonNullList<ItemStack> next) {
+        if (protectedStock()) return;
         for (int i = 0; i < items.size(); i++) items.set(i, i < next.size() ? next.get(i) : ItemStack.EMPTY);
     }
 
@@ -97,14 +182,28 @@ public final class TieredStorageEntity extends RandomizableContainerBlockEntity 
     }
 
     @Override protected AbstractContainerMenu createMenu(int id, Inventory inventory) {
+        if (recovery != null) return null;
         return new TieredStorageMenu(id, inventory, this);
     }
 
     @Override protected void loadAdditional(CompoundTag tag, HolderLookup.Provider registries) {
         galleryLifetime++;
         super.loadAdditional(tag, registries);
-        items = NonNullList.withSize(tier().slots(), ItemStack.EMPTY);
-        if (!tryLoadLootTable(tag)) ContainerHelper.loadAllItems(tag, items, registries);
+        stock = null;
+        recovery = null;
+        items = NonNullList.withSize(slots(), ItemStack.EMPTY);
+        if (tag.contains(MATRIX_TAG)) {
+            if (!tag.contains("Items") && !tag.contains("LootTable") && tag.contains(MATRIX_TAG, Tag.TAG_COMPOUND))
+                stock = TieredStorageStock.load(tier(), tag.getCompound(MATRIX_TAG), registries).orElse(null);
+            if (stock == null) {
+                // Preserve every conflicting stock representation, including its original tag type.
+                recovery = new CompoundTag();
+                for (String key : new String[]{MATRIX_TAG, "Items", "LootTable", "LootTableSeed"}) {
+                    if (tag.contains(key)) recovery.put(key, tag.get(key).copy());
+                }
+            }
+        } else if (!tryLoadLootTable(tag)) ContainerHelper.loadAllItems(tag, items, registries);
+        if (level != null) level.invalidateCapabilities(worldPosition);
         finish = readFinish(tag);
     }
 
@@ -114,7 +213,9 @@ public final class TieredStorageEntity extends RandomizableContainerBlockEntity 
 
     @Override protected void saveAdditional(CompoundTag tag, HolderLookup.Provider registries) {
         super.saveAdditional(tag, registries);
-        if (!trySaveLootTable(tag)) ContainerHelper.saveAllItems(tag, items, registries);
+        if (recovery != null) tag.merge(recovery.copy());
+        else if (stock != null) tag.put(MATRIX_TAG, stock.save(registries));
+        else if (!trySaveLootTable(tag)) ContainerHelper.saveAllItems(tag, items, registries);
         if (finish != null) tag.putString(FINISH_TAG, finish.id());
     }
 
@@ -132,12 +233,14 @@ public final class TieredStorageEntity extends RandomizableContainerBlockEntity 
     @SuppressWarnings("deprecation")
     @Override public void removeComponentsFromTag(CompoundTag tag) {
         super.removeComponentsFromTag(tag);
+        tag.remove(MATRIX_TAG);
         tag.remove(FINISH_TAG);
     }
 
     // Clients see only the finish: contents stay on the server, as for vanilla chests.
     @Override public CompoundTag getUpdateTag(HolderLookup.Provider registries) {
         var tag = new CompoundTag();
+        if (protectedStock()) tag.putBoolean("Fitted", true);
         if (finish != null) tag.putString(FINISH_TAG, finish.id());
         return tag;
     }
@@ -145,11 +248,12 @@ public final class TieredStorageEntity extends RandomizableContainerBlockEntity 
     @Override public Packet<ClientGamePacketListener> getUpdatePacket() { return ClientboundBlockEntityDataPacket.create(this); }
 
     @Override public void handleUpdateTag(CompoundTag tag, HolderLookup.Provider registries) {
+        clientFitted = tag.getBoolean("Fitted");
         repaint(readFinish(tag));
     }
 
     @Override public void onDataPacket(Connection connection, ClientboundBlockEntityDataPacket packet, HolderLookup.Provider registries) {
-        repaint(readFinish(packet.getTag()));
+        handleUpdateTag(packet.getTag(), registries);
     }
 
     /** A barrel's hoops come from its block model's data, so a new finish needs fresh data and the block redrawn. */

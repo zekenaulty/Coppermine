@@ -11,6 +11,10 @@ The Compact Reactor is the first playable step of [#148](https://github.com/zeke
 5. Remove shells from **Spent**. Recycling a shell takes two flecks and one amethyst shard. Route cartridges in and shells and bonus flecks out with hoppers or item conduits on any side. Fit an optional Cog Core by hand. Clear product slots when full so the next cartridge can open.
 6. Click **Disable** to stop. A redstone signal pauses an enabled reactor. Removing that signal releases the pause. A comparator reads 15 during delivery and 0 at rest. Mined reactors retain supplies, fitted core, fuel and mastery. They return disabled when placed. A normal world reload preserves the local switch and checks power again.
 
+If part of the line unloads, the controller can stop delivering heat while its comparator is asleep. That reader can still store 15 on disk. When its chunk can tick again, a connected comparator checks the current output. You can read the controller directly or through one solid block. A comparator that has been turned away or separated by a gap no longer reads that controller. An observer pulses on a change to the controller block. Use a comparator for a sustained running signal.
+
+See the [shutdown and restart checks](evidence/reactor-signals-148/) for timing and limits at a chunk boundary.
+
 ## Read a service stop
 
 An enabled reactor can have fuel left and still need help. At the lowest setting each receiver needs 1,500 J every half second. Three receivers need at least 4,500 J together. With only 3,000 J left in the open cartridge and no other heat, all three go cold. The fuel stays in the reactor. Pause one receiver to finish the cartridge on the other two, or service the line.

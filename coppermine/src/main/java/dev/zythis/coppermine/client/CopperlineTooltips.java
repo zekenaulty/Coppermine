@@ -142,8 +142,8 @@ public final class CopperlineTooltips {
             int start=payment.value()>1?3:2;
             for(var line:info.subList(start,info.size()))lines.add(line.copy().withStyle(ChatFormatting.AQUA));
         }
-        lines.add(Component.literal("Armor • 32 investments   Flintlock • 16").withStyle(ChatFormatting.GRAY));
-        lines.add(Component.literal("Shift-click to buy every useful upgrade you can afford.").withStyle(ChatFormatting.GRAY));
+        lines.add(Component.literal("Armor • Per material   Flintlock • 16").withStyle(ChatFormatting.GRAY));
+        lines.add(Component.literal("Hold Shift to preview a batch. Shift-click to buy it.").withStyle(ChatFormatting.GRAY));
     }
 
     static void treatment(ItemStack s,List<Component> lines){
