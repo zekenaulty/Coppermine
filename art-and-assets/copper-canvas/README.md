@@ -112,6 +112,13 @@ supply an anchor to another job in the same run. When replaying an approved repa
 every recorded response and mask from the private library first. Missing or damaged inputs
 stop the refinish before it overwrites that repaired master.
 
+For saved sheets, `finish` uses each cell’s recorded request and crop, even after the plan
+regroups cells. Animation sheets follow the same rule for each new frame. Retained frames
+in a later sheet are references only. A frame set without records can be rebuilt from exact
+cached requests. Restore a partially missing set of frame records before continuing.
+Refinishing keeps the original painting rules. It cannot certify old pixels against new
+words. Check for stale descriptions again after replay.
+
 For inventory art see [one tool or a whole sheet](../../docs/canvas-items.md). For a block,
 follow the steps below from the list of its textures to the block in game.
 

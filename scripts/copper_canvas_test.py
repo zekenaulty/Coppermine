@@ -1232,6 +1232,149 @@ class FrameSheetTest(unittest.TestCase):
         self.assertEqual(strip.getpixel((2, 70))[3], 0)  # the game's cut-away stays clear in every frame
 
 
+class RefinishTest(unittest.TestCase):
+    """Offline replay of a private job library. Every response here is a synthetic fixture."""
+
+    def setUp(self):
+        root = Path(tempfile.mkdtemp())
+        self.addCleanup(shutil.rmtree, root)
+        self.library = canvas.Library(root)
+        self.art = copper_canvas.Art(root / "art")
+        self.plan = root / "reordered.json"
+        for part in ("styles", "families", "materials"):
+            (self.art.root / part).mkdir(parents=True)
+        shutil.copy(copper_canvas.ART / "profiles.json", self.art.root)
+        self.style = self.art.layer_path("styles", copper_canvas.DEFAULT_STYLE)
+        self.style.write_text('{"text":"original"}')
+        self.words = copper_canvas.style(art=self.art)
+
+    def store(self, job, finish, sources, seed):
+        folder = self.library.folder(job)
+        folder.mkdir(parents=True)
+        (folder / "request.json").write_bytes(canvas.encode(job.record()))
+        data = canvas.png(texture(64, seed=seed))
+        (folder / "raw.png").write_bytes(data)
+        with contextlib.redirect_stdout(io.StringIO()):
+            copper_canvas.keep(finish(data), job, "original.json", self.library, sources, self.words, self.art, "fixture")
+
+    def replay(self, jobs, sources, expected=0):
+        self.plan.write_text(json.dumps({"jobs": jobs}))
+        with mock.patch.object(canvas, "Library", return_value=self.library), \
+                mock.patch.object(copper_canvas, "Art", return_value=self.art), \
+                mock.patch.object(copper_canvas, "Sources", wraps=copper_canvas.Sources, return_value=sources), \
+                mock.patch.object(self.library, "paint") as paint, contextlib.redirect_stdout(io.StringIO()) as out:
+            result = copper_canvas.main(["finish", str(self.plan)])
+        paint.assert_not_called()
+        self.assertEqual(result, expected, out.getvalue())
+        return out.getvalue()
+
+    def record(self, target):
+        return json.loads(self.library.master_path(target).with_suffix(".json").read_text())
+
+    def test_frame_replay_rebuilds_from_requests_then_uses_recorded_frames_after_anchor_changes(self):
+        texture_id = "minecraft:block/nether_portal"
+        sources = FrameSources(texture_id, 6)
+        plan = [{"target": texture_id, "kind": "guided", "brief": "pilot", "calibrate": 0}]
+        targets = [f"{texture_id}@{n:02d}" for n in range(6)]
+        with mock.patch.dict(copper_canvas.FRAME_SHEET, grid="2x2", canvas="128x128", overlap=2):
+            for i, batch in enumerate(copper_canvas.frame_batches(plan, sources)):
+                job, finish = copper_canvas.prepare(None, [batch], self.library, sources, self.words, self.art)
+                self.store(job, finish, sources, 10 + i)
+            original = {t: self.record(t) for t in targets}
+            self.assertEqual(original[targets[4]]["cell"], 3)  # two retained cells on the second sheet
+            (self.library.root / "masters").rename(self.library.root / "original")
+            self.assertEqual(self.replay(plan, sources).count("finished "), 6)
+            for target in targets:
+                self.assertEqual(self.record(target)["sha256"], original[target]["sha256"])
+            # A new finish changes every anchor. Recomputing the second request from it would miss the old cache.
+            plan[0].update(calibrate=0.85, sheet="now-shared", brief="different words")
+            self.style.write_text('{"text":"edited"}')
+            self.library.master_path(targets[-1]).unlink()
+            self.assertEqual(self.replay(plan, sources).count("finished "), 6)
+            self.assertFalse(self.library.master_path(texture_id).exists())
+            for target in targets:
+                record = self.record(target)
+                self.assertNotEqual(record["sha256"], original[target]["sha256"])
+                for field in ("texture", "frame", "cell", "crop", "layout", "anchors", "target", "sheet",
+                              "job", "prompt_sha256", "rules"):
+                    self.assertEqual(record[field], original[target][field])
+            (self.library.folder(job) / "raw.png").unlink()
+            self.assertIn("missing saved response", self.replay(plan, sources, expected=1))
+            self.assertEqual(self.record(targets[-1]), record)
+
+    def test_changed_rules_stay_stale_on_reordered_and_individually_repainted_cells(self):
+        targets = ["t:item/" + name for name in ("a", "b", "c", "removed")]
+        sources = FakeSources({t: texture() for t in targets})
+        material = self.art.layer_path("materials", "brass")
+        material.write_text('{"text":"old brass"}')
+        self.art.layer_path("families", "tools").write_text('{"text":"tools"}')
+        entries = []
+        for t in targets:
+            path = self.art.record_path(t)
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_text(json.dumps({"identity": "tool", "art_direction": {}, "materials": ["brass"],
+                                        "family": "tools", "faces": {t: {"direction": "old face"}}}))
+            entries.append({"kind": "guided", "target": t, "object": t, "sheet": "one", "grid": "2x2",
+                            "canvas": "128x128"})
+        job, info = copper_canvas.build_sheet("one", entries, self.library, sources, self.words, self.art)
+        self.store(job, lambda raw: copper_canvas.finish_sheet("one", entries, raw, info, self.library, sources),
+                   sources, 8)
+        single, finish = copper_canvas.alone("one", entries[1], info[1][2], info[1][3], self.library, sources,
+                                             self.words, self.art)
+        self.store(single, finish, sources, 9)
+        legacy = self.record(targets[2])
+        for field in ("rules", "style", "object", "prompt_sha256", "origin", "target", "plan", "layout", "anchors"):
+            legacy.pop(field)
+        self.library.master_path(targets[2]).with_suffix(".json").write_text(json.dumps(legacy))
+        saved = [self.record(t) for t in targets]
+        self.assertEqual([self.art.stale(r) for r in saved], [[]] * 4)
+        material.write_text('{"text":"new brass"}')
+        self.style.write_text('{"text":"edited"}')
+        profiles = self.art.root / "profiles.json"
+        words = json.loads(profiles.read_text())
+        words["kinds"]["guided"] += " New guide."
+        words["sheet"]["text"] += " New sheet."
+        profiles.write_text(json.dumps(words))
+        desc = self.art.record_path(targets[0])
+        desc.write_text(desc.read_text().replace("old face", "new face"))
+        stale = [self.art.stale(r) for r in saved]
+        self.assertIn("profiles.json#sheet", stale[0])
+        self.assertIn("profiles.json#guided", stale[1])
+        log = self.replay([dict(e, sheet="two") for e in reversed(entries[:3])], sources)
+        self.assertEqual(log.count("finished "), 3)
+        entries[1].pop("sheet")  # an individually repainted cell moved off the shared sheet
+        self.assertEqual(self.replay(entries[1:2], sources).count("finished "), 1)
+        for t, old, warnings in zip(targets, saved, stale):
+            current = self.record(t)
+            self.assertEqual(self.art.stale(current), warnings)
+            self.assertEqual(dict(current, saved=old["saved"]), old)
+
+    def test_mismatched_request_or_replaced_master_record_cannot_be_relabelled(self):
+        target = "t:item/cog"
+        entry = {"kind": "guided", "target": target, "brief": "cog", "sheet": "one", "canvas": "192x128"}
+        sources = FakeSources({target: texture()})
+        job, finish = copper_canvas.prepare("one", [entry], self.library, sources, self.words, self.art)
+        self.store(job, finish, sources, 10)
+        path = self.library.master_path(target)
+        original = path.read_bytes()
+        request = self.library.folder(job) / "request.json"
+        inputs = request.read_bytes()
+        changed = json.loads(inputs)
+        changed["params"]["prompt"] += " wrong job"
+        request.write_text(json.dumps(changed))
+        with self.assertRaisesRegex(ValueError, "does not match job"):
+            self.replay([entry], sources)
+        request.write_bytes(inputs)
+        found, _ = copper_canvas.painted_units("one", [entry], self.library, sources, self.words, self.art)
+        saved, replay = found[0]
+        path.with_suffix(".json").write_text(json.dumps(dict(self.record(target), job="a" * 64)))
+        with self.assertRaisesRegex(ValueError, "record changed"):
+            copper_canvas.keep(replay(self.library.raw(saved)), saved, "one", self.library, sources, self.words,
+                               self.art, "finished")
+        self.assertEqual(path.read_bytes(), original)
+        self.assertEqual(self.record(target)["job"], "a" * 64)
+
+
 class PlanTest(unittest.TestCase):
     def setUp(self):
         self.root = Path(tempfile.mkdtemp())

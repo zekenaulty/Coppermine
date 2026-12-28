@@ -884,15 +884,40 @@ def alone(name, entry, digest, reference_sha, library, sources, words, art):
 
 
 class Painted:
-    """A request already painted, read back from its job folder: its name and prompt, all keep() records."""
+    """An existing request and the master records that identify its selected cells."""
 
-    def __init__(self, library, name):
+    def __init__(self, library, name, cells):
+        if not isinstance(name, str) or len(name) != 64 or any(c not in "0123456789abcdef" for c in name):
+            raise ValueError("Invalid saved job digest")
         self._name = name
         request = json.loads((library.root / "jobs" / name / "request.json").read_text(encoding="utf-8"))
+        if canvas.digest(canvas.encode({k: request[k] for k in ("params", "images")})) != name:
+            raise ValueError(f"Saved request does not match job {name[:12]}")
         self.prompt = request["params"]["prompt"]
+        self.transparent = request["params"].get("background") == "transparent"
+        digest = sha(self.prompt.encode("utf-8"))
+        targets = (request.get("tags") or {}).get("targets")
+        self.records = {}
+        for entry, old in cells:
+            resource = entry.get("save_as", entry["target"])
+            if (old.get("resource") != resource or old.get("prompt_sha256", digest) != digest
+                    or (targets and (entry["target"] not in targets or not old.get("crop")))
+                    or (old.get("canvas") and old["canvas"] != request["params"]["size"])):
+                raise ValueError(f"Saved painting does not match {resource} and job {name[:12]}")
+            self.records[resource] = old
 
     def name(self):
         return self._name
+
+    def provenance(self, library, resource):
+        # Finishing changes the image and its checks. It cannot change the words that painted it or fill in
+        # unrecorded history. In particular, leave missing rules absent and changed rules visibly stale.
+        old = self.records.get(resource)
+        path = library.master_path(resource).with_suffix(".json")
+        if not old or json.loads(path.read_text(encoding="utf-8")) != old:
+            raise ValueError(f"Master record changed during refinish of {resource}")
+        return {k: old[k] for k in ("job", "origin", "plan", "style", "object", "target", "prompt_sha256",
+                                    "resource", "rules", "anchors", "layout", "texture", "frame") if k in old}
 
 
 def painted_units(name, entries, library, sources, words, art):
@@ -902,28 +927,37 @@ def painted_units(name, entries, library, sources, words, art):
     ([(job, finisher)], notes); a cell with no master is noted."""
     by_job, notes = {}, []
     for entry in entries:
-        path = library.master_path(entry["target"]).with_suffix(".json")
+        path = library.master_path(entry.get("save_as", entry["target"])).with_suffix(".json")
         record = json.loads(path.read_text(encoding="utf-8")) if path.is_file() else {}
         if not record.get("job"):
             notes.append(f"not painted: {entry['target']}")
             continue
-        by_job.setdefault(record["job"], []).append((entry, record))
+        if "frame" in entry and (record.get("frame") != entry["frame"] or record.get("texture") != entry["texture"]):
+            raise ValueError(f"Wrong frame record for {entry['target']}")
+        if ("frame" in entry or "cell" in record) and not record.get("crop"):
+            raise ValueError(f"Missing recorded crop for {entry['target']}")
+        by_job.setdefault(record["job"], []).append((dict(entry, kind=record.get("kind", entry["kind"])), record))
     found = []
     for painted, cells in by_job.items():
-        def finisher(raw, cells=cells):
+        job = Painted(library, painted, cells)
+
+        def finisher(raw, cells=cells, transparent=job.transparent):
             done = []
-            image = Image.open(io.BytesIO(raw)).convert("RGBA" if cells[0][0].get("sprite") else "RGB")
+            image = Image.open(io.BytesIO(raw)).convert("RGBA" if transparent else "RGB")
             for entry, old in cells:
+                entry = dict(entry, sprite=transparent)
                 source = sources.image(entry["target"])
                 keep_cell = {k: old[k] for k in ("sheet", "cell", "cell_sha256", "reference_sha256", "grid", "canvas",
                                                  "returned", "crop") if k in old}
                 if old.get("crop"):  # cut from a sheet, as finish_sheet did when it was painted
                     size = tuple(int(v) for v in old["canvas"].split("x")) if old.get("canvas") else image.size
+                    x0, y0, x1, y1 = old["crop"]
+                    if not (0 <= x0 < x1 <= size[0] and 0 <= y0 < y1 <= size[1]):
+                        raise ValueError(f"Invalid recorded crop for {entry['target']}")
                     sheet = image if image.size == size else image.resize(size, Image.LANCZOS)
                     master, record = finish_one(entry, sheet.crop(tuple(old["crop"])), source, old.get("tint", False),
                                                 library, size=None)
-                    record.update(kind=entry["kind"], anchors=[],
-                                  layout=layout_source(entry, entry["target"], sources), **keep_cell)
+                    record.update(kind=entry["kind"], **keep_cell)
                     done.append((master, record, entry["target"], entry))
                 else:  # painted alone
                     for master, record, resource, e in [d + (entry,) for d in finish(
@@ -931,7 +965,7 @@ def painted_units(name, entries, library, sources, words, art):
                         record.update(keep_cell)
                         done.append((master, record, resource, e))
             return done
-        found.append((Painted(library, painted), finisher))
+        found.append((job, finisher))
     return found, notes
 
 
@@ -1145,10 +1179,15 @@ def keep(done, job, plan_name, library, sources, words, art, verb, out=None):
             library.save_master(resource, master, record)  # retain the existing sidecar format
             continue
         resource = entry.get("save_as", resource)  # an alternative painting keeps its own master beside the texture's
-        record.update(job=job.name(), origin=sources.origin(entry["target"]) if sources.has(entry["target"]) else None,
-                      plan=plan_name, style=words["style_id"], object=entry.get("object"), target=entry["target"],
-                      prompt_sha256=sha(job.prompt.encode("utf-8")), resource=resource,
-                      rules=recorded_rules(entry, words, art, on_sheet="cell" in record))
+        if isinstance(job, Painted):
+            record.pop("anchors", None)
+            record.pop("layout", None)
+            record.update(job.provenance(library, resource))
+        else:
+            record.update(job=job.name(), origin=sources.origin(entry["target"]) if sources.has(entry["target"]) else None,
+                          plan=plan_name, style=words["style_id"], object=entry.get("object"), target=entry["target"],
+                          prompt_sha256=sha(job.prompt.encode("utf-8")), resource=resource,
+                          rules=recorded_rules(entry, words, art, on_sheet="cell" in record))
         if out is None:
             master = keep_repairs(master, record, resource, library, sources)
             path = library.save_master(resource, master, record)
@@ -1487,23 +1526,43 @@ def refinish(args):
     plan = json.loads(Path(args.plan).read_text(encoding="utf-8"))
     words = style(plan.get("style", DEFAULT_STYLE), art)
     retire_rejected(plan, library, art, plan_name=Path(args.plan).name)
-    for name, group in units(selected(plan, args.only, art)):
+    incomplete = False
+
+    def was_on_sheet(entry):
+        path = library.master_path(entry.get("save_as", entry["target"])).with_suffix(".json")
+        return path.is_file() and json.loads(path.read_text(encoding="utf-8")).get("sheet")
+
+    for name, group in units(frame_batches(selected(plan, args.only, art), sources)):
+        entry = group[0]
+        label = name or entry["target"]
         try:
-            if name is None:
-                found, notes = [prepare(name, group, library, sources, words, art)], []
-            else:  # a sheet's cells may have been painted by several requests: finish each from its own
+            # Later frame jobs depend on earlier paintings. A new finish can change those anchors and therefore
+            # the request hash. Use the recorded job and crop for each new frame, never its retained neighbours.
+            if entry["kind"] == "frames" and any(library.master_path(r).with_suffix(".json").is_file()
+                                                for r in unit_resources(group)):
+                cells = [dict(entry, kind=entry["cell_kind"], frame=n, target=f"{entry['texture']}@{n:02d}")
+                         for n in entry["frames"]]
+                found, notes = painted_units(name, cells, library, sources, words, art)
+                if notes:
+                    raise ValueError(f"Incomplete frame records for {label}. Restore the matching records first.")
+            elif name is not None or was_on_sheet(entry):  # a cell can change sheets or move off one entirely
                 found, notes = painted_units(name, group, library, sources, words, art)
-        except FileNotFoundError:
+            else:  # includes rebuilding frame masters from the exact original request when no records exist
+                found, notes = [prepare(name, group, library, sources, words, art)], []
+        except FileNotFoundError as exc:
+            print(f"missing input for {label}: {exc.filename}")
+            incomplete = True
             continue
         for note in notes:
             print(note)
         for job, finisher in found:
             saved = library.raw(job)
             if saved is None:
-                print(f"not painted: {name or group[0]['target']}")
+                print(f"missing saved response for {label} ({job.name()[:12]})")
+                incomplete |= isinstance(job, Painted) or entry["kind"] == "frames"
                 continue
             keep(finisher(saved), job, Path(args.plan).name, library, sources, words, art, "finished")
-    return 0
+    return int(incomplete)
 
 
 def animated(resource, sources):
