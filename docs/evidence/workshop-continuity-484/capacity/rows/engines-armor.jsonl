@@ -1,0 +1,5 @@
+{"phase": "original", "screen": "AdvancedWorksClient$PlantScreen", "menu": 16, "head": "diamond", "other": "iron", "where": "hotbar.2", "belt": [484, 77, 128, 1], "sand134": 112, "arrows": [["\u2039", true], ["\u203a", false]]}
+{"phase": "iron-up", "screen": "AdvancedWorksClient$PlantScreen", "menu": 16, "head": "diamond", "other": "iron", "where": "player.cursor", "belt": [484, 77, 128, 1], "sand134": 112, "arrows": [["\u2039", false], ["\u203a", false]]}
+{"phase": "diamond-up", "screen": "AdvancedWorksClient$PlantScreen", "menu": 16, "head": "iron", "other": "diamond", "where": "player.cursor", "belt": [484, 77, 128, 1], "sand134": 112, "arrows": [["\u2039", false], ["\u203a", false]]}
+{"phase": "parked", "screen": "AdvancedWorksClient$PlantScreen", "menu": 16, "head": "iron", "other": "diamond", "where": "hotbar.2", "belt": [484, 77, 128, 1], "sand134": 112, "arrows": [["\u2039", true], ["\u203a", false]]}
+{"phase": "returned", "screen": "AdvancedWorksClient$PlantScreen", "menu": 16, "head": "diamond", "other": "iron", "where": "hotbar.2", "belt": [484, 77, 128, 1], "sand134": 112, "arrows": [["\u2039", true], ["\u203a", false]]}

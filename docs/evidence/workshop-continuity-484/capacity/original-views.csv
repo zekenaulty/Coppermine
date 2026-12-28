@@ -1,0 +1,66 @@
+configuration,entry,entry_pass,view,screen,bag,hotbar,gear_pane,belt_tab,find,overlaps
+none,InventoryScreen,True,entry only,,,,,,,
+offhand,InventoryScreen,True,entry only,,,,,,,
+starter,BeltScreen,True,Supplies,BeltScreen,yes,yes,yes,no,no,0
+table,ProjectTableScreen,True,Workbench,ProjectTableScreen,yes,yes,yes,no,yes,0
+table,ProjectTableScreen,True,Equipment,ToolmakingClient$Bench,yes,yes,yes,yes,no,0
+table,ProjectTableScreen,True,Components,StationComponentsScreen,yes,yes,yes,yes,no,0
+table,ProjectTableScreen,True,Channels,StationChannelsScreen,yes,yes,yes,yes,no,0
+table,ProjectTableScreen,True,Reserves,DrawerReserveScreen,no,no,no,no,no,0
+magnet,BeltScreen,True,Supplies,BeltScreen,yes,yes,yes,no,no,0
+magnet,BeltScreen,True,Belt,BeltScreen,yes,yes,yes,yes,no,0
+refinery,ProjectTableScreen,True,Workbench,ProjectTableScreen,yes,yes,yes,no,yes,0
+refinery,ProjectTableScreen,True,Belt,BeltScreen,yes,yes,yes,yes,no,0
+refinery,ProjectTableScreen,True,Refine,AdvancedWorksClient$PlantScreen,yes,yes,yes,yes,no,0
+refinery,ProjectTableScreen,True,Smelt,AdvancedWorksClient$PlantScreen,yes,yes,yes,yes,no,0
+refinery,ProjectTableScreen,True,Golems,BeltDockScreen,yes,yes,yes,yes,no,0
+refinery,ProjectTableScreen,True,Golem page,ProcessGolemScreen,yes,yes,no,no,no,0
+refinery,ProjectTableScreen,True,Orders,CoordinatorScreen,no,yes,no,no,no,0
+refinery,ProjectTableScreen,True,Equipment,ToolmakingClient$Bench,yes,yes,yes,yes,no,0
+refinery,ProjectTableScreen,True,Components,StationComponentsScreen,yes,yes,yes,yes,no,0
+refinery,ProjectTableScreen,True,Channels,StationChannelsScreen,yes,yes,yes,yes,no,0
+refinery,ProjectTableScreen,True,Reserves,DrawerReserveScreen,no,no,no,no,no,0
+refinery,ProjectTableScreen,True,Fluids,AdvancedWorksClient$PlantScreen,yes,yes,yes,yes,no,0
+refinery,ProjectTableScreen,True,Engines,AdvancedWorksClient$PlantScreen,yes,yes,yes,yes,no,0
+placed_table,ProjectTableScreen,True,Workbench,ProjectTableScreen,yes,yes,yes,yes,yes,0
+placed_table,ProjectTableScreen,True,Equipment,ToolmakingClient$Bench,yes,yes,yes,yes,no,0
+placed_table,ProjectTableScreen,True,Components,StationComponentsScreen,yes,yes,yes,yes,no,0
+placed_table,ProjectTableScreen,True,Item sides,ProjectTableScreen,yes,yes,yes,yes,no,1
+placed_table,ProjectTableScreen,True,Channels,StationChannelsScreen,yes,yes,yes,yes,no,0
+placed_table,ProjectTableScreen,True,Reserves,DrawerReserveScreen,no,no,no,no,no,0
+placed_refinery,ProjectTableScreen,True,Workbench,ProjectTableScreen,yes,yes,yes,yes,yes,0
+placed_refinery,ProjectTableScreen,True,Refine,AdvancedWorksClient$PlantScreen,yes,yes,yes,yes,no,0
+placed_refinery,ProjectTableScreen,True,Smelt,AdvancedWorksClient$PlantScreen,yes,yes,yes,yes,no,0
+placed_refinery,ProjectTableScreen,True,Equipment,ToolmakingClient$Bench,yes,yes,yes,yes,no,0
+placed_refinery,ProjectTableScreen,True,Components,StationComponentsScreen,yes,yes,yes,yes,no,0
+placed_refinery,ProjectTableScreen,True,Item sides,ProjectTableScreen,yes,yes,yes,yes,no,1
+placed_refinery,ProjectTableScreen,True,Channels,StationChannelsScreen,yes,yes,yes,yes,no,0
+placed_refinery,ProjectTableScreen,True,Reserves,DrawerReserveScreen,no,no,no,no,no,0
+placed_refinery,ProjectTableScreen,True,Fluids,AdvancedWorksClient$PlantScreen,yes,yes,yes,yes,no,0
+placed_refinery,ProjectTableScreen,True,Engines,AdvancedWorksClient$PlantScreen,yes,yes,yes,yes,no,0
+full,ProjectTableScreen,True,Workbench,ProjectTableScreen,yes,yes,yes,no,yes,0
+full,ProjectTableScreen,True,Belt,BeltScreen,yes,yes,yes,yes,no,0
+full,ProjectTableScreen,True,Refine,AdvancedWorksClient$PlantScreen,yes,yes,yes,yes,no,0
+full,ProjectTableScreen,True,Smelt,AdvancedWorksClient$PlantScreen,yes,yes,yes,yes,no,0
+full,ProjectTableScreen,True,Craft grid,GridCraftingClient$GridScreen,yes,yes,yes,yes,no,0
+full,ProjectTableScreen,True,Golems,BeltDockScreen,yes,yes,yes,yes,no,0
+full,ProjectTableScreen,True,Golem page,ProcessGolemScreen,yes,yes,no,no,no,0
+full,ProjectTableScreen,True,Orders,CoordinatorScreen,no,yes,no,no,no,0
+full,ProjectTableScreen,True,Equipment,ToolmakingClient$Bench,yes,yes,yes,yes,no,0
+full,ProjectTableScreen,True,Components,StationComponentsScreen,yes,yes,yes,yes,no,0
+full,ProjectTableScreen,True,Channels,StationChannelsScreen,yes,yes,yes,yes,no,0
+full,ProjectTableScreen,True,Reserves,DrawerReserveScreen,no,no,no,no,no,0
+full,ProjectTableScreen,True,Fluids,AdvancedWorksClient$PlantScreen,yes,yes,yes,yes,no,0
+full,ProjectTableScreen,True,Engines,AdvancedWorksClient$PlantScreen,yes,yes,yes,yes,no,0
+full,ProjectTableScreen,True,Production,CoordinatorScreen,no,yes,no,no,no,0
+held,ProjectTableScreen,True,Workbench,ProjectTableScreen,yes,yes,yes,no,yes,0
+held,ProjectTableScreen,True,Belt,BeltScreen,yes,yes,yes,no,no,0
+held,ProjectTableScreen,True,Refine,AdvancedWorksClient$PlantScreen,yes,yes,yes,no,no,0
+held,ProjectTableScreen,True,Smelt,AdvancedWorksClient$PlantScreen,yes,yes,yes,no,no,0
+held,ProjectTableScreen,True,Equipment,ToolmakingClient$Bench,yes,yes,yes,no,no,0
+held,ProjectTableScreen,True,Components,StationComponentsScreen,yes,yes,yes,no,no,0
+held,ProjectTableScreen,True,Channels,StationChannelsScreen,yes,yes,yes,no,no,0
+held,ProjectTableScreen,True,Reserves,DrawerReserveScreen,no,no,no,no,no,0
+held,ProjectTableScreen,True,Fluids,AdvancedWorksClient$PlantScreen,yes,yes,yes,no,no,0
+held,ProjectTableScreen,True,Engines,AdvancedWorksClient$PlantScreen,yes,yes,yes,no,no,0
+creative,CreativeModeInventoryScreen,True,entry only,,,,,,,
