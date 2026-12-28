@@ -1,0 +1,80 @@
+{
+  "alpha": false,
+  "anchors": [],
+  "calibrate": 0.6,
+  "checks": {
+    "dark_intrusion": 0.0015,
+    "grid": 1.02,
+    "magenta": 0.0
+  },
+  "job": "6ebbcac667893f97f0143fb18f806953b87b7e656165a0875ffdeaf6deb6799c",
+  "kind": "tile",
+  "layout": "none",
+  "object": "create:block/scorchia",
+  "origin": "create-1.21.1-6.0.10.jar",
+  "plan": "create-block.json",
+  "prompt_sha256": "9ee709816ffe2847ac59cf677da6d9ee3dc7c2dbfefab3abc738ff1431e9d3dd",
+  "resource": "create:block/palettes/stone_types/scorchia",
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#tile",
+      "4fa125ed97729cd7f3771356a2c41b57d564bc0ac6b6017c3423ebdc9077694b"
+    ],
+    [
+      "material",
+      "materials/stone.json",
+      "9cc35d0428ad8bf0c2bc84b261fc7c89c9757f4251f243abce25e0fd00e4d516"
+    ],
+    [
+      "material",
+      "materials/netherrack.json",
+      "71a9d14dc41a6a95858707eec1399edb40a58cf469a19ee0bc77cd3338e09546"
+    ],
+    [
+      "material",
+      "materials/slate.json",
+      "74ae63240dd73d6d03b8dc88e27246aae9b43db6d9ff929239b7ac1e9009af45"
+    ],
+    [
+      "family",
+      "families/terrain.rock.json",
+      "05845010b149614d775c23b15285042ed41fe81f7b576d5428e38d0196f8cf1f"
+    ],
+    [
+      "object",
+      "descriptions/create/block/scorchia.json",
+      "c8146a6934688376d90f5dcb8c792af4bb9644ce48efca1583b7305c2f9081e4"
+    ],
+    [
+      "face",
+      "descriptions/create/block/scorchia.json",
+      "d85c3349ad1dd773fc0abbbeccfe398e5a5295702b7e372c8cce990ec7a7da18"
+    ],
+    [
+      "preserve",
+      "descriptions/create/block/scorchia.json",
+      "0edb9e0f323d4f28ee62520dd0653495e20ab3965f61c0eb0b03f15bf2e72a02"
+    ],
+    [
+      "avoid",
+      "descriptions/create/block/scorchia.json",
+      "e007297cd2c1523c464fe023220006d8d760e0680a77c2173806aa319b5ead46"
+    ]
+  ],
+  "saved": "2026-12-23T15:41:21",
+  "sha256": "74fe53fb1f425376b2b9ffaccc55b299b0b3cb3fcfc9c85a0f58ab486aa4a9db",
+  "size": [
+    896,
+    896
+  ],
+  "style": "copper-canvas",
+  "target": "create:block/palettes/stone_types/scorchia",
+  "tint": false,
+  "wrap": true
+}

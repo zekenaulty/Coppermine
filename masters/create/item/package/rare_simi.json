@@ -1,0 +1,91 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "canvas": "2048x2048",
+  "cell": 9,
+  "cell_sha256": "763f8149c821b96998f8bac640c0103f469cefc22f753978b5d2332d55ac6125",
+  "checks": {
+    "dark_intrusion": 0.0004,
+    "grid": 1.64,
+    "magenta": 0.004
+  },
+  "crop": [
+    1385,
+    1385,
+    2025,
+    2025
+  ],
+  "grid": "3x3",
+  "job": "d38f71b88519712a0bbf37aadb9ecef1d7463e9c51d715e92b465661cbd9dbb2",
+  "kind": "guided",
+  "layout": "traced: enlarged create:item/package/rare_simi from create-1.21.1-6.0.10.jar",
+  "object": "create:item/package/rare_simi",
+  "origin": "create-1.21.1-6.0.10.jar",
+  "plan": "create-item.json",
+  "prompt_sha256": "0c6cdfc1f8c363ec2071401361efc91256e425cf7cb767348eb0869df0f82366",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "create:item/package/rare_simi",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/paper.json",
+      "fc6587d65701466ae5e33bb4fceaa91f298f3b254c4f9a31fda2434f82c8e02f"
+    ],
+    [
+      "material",
+      "materials/organic.json",
+      "3f65a9e51304f74fc3789e2ec15919faa3f857d4358f4325303ca1fb5de6adf2"
+    ],
+    [
+      "family",
+      "families/items.goods.json",
+      "fe38228cf4e4ad37b7834be5edbae2daa6dca16654cdb88f0f900aab11ca3756"
+    ],
+    [
+      "object",
+      "descriptions/create/item/package/rare_simi.json",
+      "7889721b9b6f0f07259f52479cb381bc70a8785c6bc284dd2148e6b6c4208e5c"
+    ],
+    [
+      "face",
+      "descriptions/create/item/package/rare_simi.json",
+      "140ae0437b9af83f139117a744c38b690e85986af06967c43e8817c90b1d762e"
+    ],
+    [
+      "preserve",
+      "descriptions/create/item/package/rare_simi.json",
+      "54a4548b51ae5bea1db4a81e24b1b029ce6301d1da3e88b4666fc6d4a325f27f"
+    ],
+    [
+      "avoid",
+      "descriptions/create/item/package/rare_simi.json",
+      "afecd65fcdf1eba765516555c5416703ba293d98d8b6d6110f710ebbeb5267fb"
+    ]
+  ],
+  "saved": "2026-12-23T16:15:48",
+  "sha256": "8b9cffb1d36eac9bd5d3969f4b5db71e9c2616292cda3601e42099ffdca4564c",
+  "sheet": "create-item-items.goods-guided-001",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "create:item/package/rare_simi",
+  "tint": false,
+  "wrap": false
+}

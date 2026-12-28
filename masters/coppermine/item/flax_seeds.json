@@ -1,0 +1,86 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.0,
+  "canvas": "2048x2048",
+  "cell": 3,
+  "cell_sha256": "6ef71de213ffacd820cf2f63330aed0adf3611d1bd0f448736ccd04269a4fc61",
+  "checks": {
+    "dark_intrusion": 0.004,
+    "grid": 0.98,
+    "magenta": 0.0
+  },
+  "crop": [
+    1385,
+    21,
+    2025,
+    661
+  ],
+  "grid": "3x3",
+  "job": "e5c4678c98816bef464cd7c3c660e02eaec03926c9705d0e26250bf24ba2258c",
+  "kind": "silhouette",
+  "layout": "shape only: alpha of coppermine:item/flax_seeds from coppermine",
+  "object": "coppermine:item/flax_seeds",
+  "origin": "coppermine",
+  "plan": "coppermine-item.json",
+  "prompt_sha256": "dadc4f7b3a533d82a6fcc76b57af30da3c0535e0534c6e2ad530840c21613a6f",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "coppermine:item/flax_seeds",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/organic.json",
+      "3f65a9e51304f74fc3789e2ec15919faa3f857d4358f4325303ca1fb5de6adf2"
+    ],
+    [
+      "family",
+      "families/items.goods.json",
+      "fe38228cf4e4ad37b7834be5edbae2daa6dca16654cdb88f0f900aab11ca3756"
+    ],
+    [
+      "object",
+      "descriptions/coppermine/item/flax_seeds.json",
+      "3f6d52bf5e725179f1c716afc1e9ea70074a57bcf3fbff50aef916053958e6f8"
+    ],
+    [
+      "face",
+      "descriptions/coppermine/item/flax_seeds.json",
+      "3d023b23a042b73cb77afb23dbdc771ddd48545472dae7f90f4d7daef5d3280d"
+    ],
+    [
+      "preserve",
+      "descriptions/coppermine/item/flax_seeds.json",
+      "b41728a79b692408bf0172a31702795e70af9f1b573e891ef4ccbec721f19170"
+    ],
+    [
+      "avoid",
+      "descriptions/coppermine/item/flax_seeds.json",
+      "75f6d3ca2f17f06af9aa24a5a1f38076863b33f1e18c2f7687c1d654dafb6c65"
+    ]
+  ],
+  "saved": "2026-12-23T16:00:48",
+  "sha256": "57652652de40f6a7e1cceb372d0d95e3727ced3d75e58d5766276030f1e2a92e",
+  "sheet": "coppermine-item-items.goods-silhouette-002",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "coppermine:item/flax_seeds",
+  "tint": false,
+  "wrap": false
+}

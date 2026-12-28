@@ -1,0 +1,70 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "checks": {
+    "dark_intrusion": 0.0028,
+    "grid": 1.09,
+    "magenta": 0.0
+  },
+  "job": "63063a7dbb0262b6d7e77344059d45f90a3774a65da65aaaa23d03c71b034b0a",
+  "kind": "guided",
+  "layout": "traced: enlarged minecraft:block/composter_ready from minecraft_1.21.1_client.jar",
+  "object": "minecraft:block/composter",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-block.json",
+  "prompt_sha256": "eefdf3250fe255e43c4a83da3c461a48da4cc03ee069675099623c59d3db4725",
+  "resource": "minecraft:block/composter_ready",
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#guided",
+      "3f57f47f239a113544ec42e3dd07019791f21122994a3e420e15028c64f8c95c"
+    ],
+    [
+      "material",
+      "materials/honey_oak.json",
+      "da69e63520ac56dfcbf1c043d784b4164fdea0fbe13552fd5d06217a5379c88a"
+    ],
+    [
+      "material",
+      "materials/organic.json",
+      "3f65a9e51304f74fc3789e2ec15919faa3f857d4358f4325303ca1fb5de6adf2"
+    ],
+    [
+      "family",
+      "families/architecture.planks.json",
+      "5479b9891f9b4cd95c956c27971501eb7c2ac1a5dad1cf9dfc825b330147121f"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/block/composter.json",
+      "de57587fcd6ecb6875c8530ee30ab8dd99f822f860388f1b9eb129888b970980"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/block/composter.json",
+      "b005226fa8b476c9c809b22986539539426ddf3b19571be5060005f3868161db"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/block/composter.json",
+      "a793e1b871a124d53595c6683a30788ea4956c5e05647cba4273e7482564a4ac"
+    ]
+  ],
+  "saved": "2026-12-24T13:00:53",
+  "sha256": "ad9617fd18b06c11516274ee586a49caceebeb5ba4feb8d7a16a73ad912099ce",
+  "size": [
+    1024,
+    1024
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:block/composter_ready",
+  "tint": false,
+  "wrap": false
+}

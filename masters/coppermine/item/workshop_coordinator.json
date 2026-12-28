@@ -1,0 +1,96 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.0,
+  "canvas": "2048x2048",
+  "cell": 2,
+  "cell_sha256": "e5963362410128c8a9d60c54cbf038a0fc99387c0748ebdeea92efb809cc7588",
+  "checks": {
+    "dark_intrusion": 0.0103,
+    "grid": 0.98,
+    "magenta": 0.0
+  },
+  "crop": [
+    703,
+    21,
+    1343,
+    661
+  ],
+  "grid": "3x3",
+  "job": "4e6baff37d7de638988c5fa2918fc80f54956f0764a25579d032abacdb33fd0f",
+  "kind": "silhouette",
+  "layout": "shape only: alpha of coppermine:item/workshop_coordinator from coppermine",
+  "object": "coppermine:item/workshop_coordinator",
+  "origin": "coppermine",
+  "plan": "coppermine-item.json",
+  "prompt_sha256": "950c4fce14cf817a8af060e147863924ff696d4bdd565fd7650c1bf5862a0efb",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "coppermine:item/workshop_coordinator",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/copper.json",
+      "11cdc0138aafca9f29cfa4e3bd57747be637ee9d6fa6a784d16d8dd0fb8269bd"
+    ],
+    [
+      "material",
+      "materials/andesite_alloy.json",
+      "9e630f713954d004f41b5a320b8c5ad8e560d5ecff1d574123218370e16201cf"
+    ],
+    [
+      "material",
+      "materials/gold.json",
+      "232afbfb7dbbad948613f6d9028fa93c20896f933cd7dd8304086c84c57090d0"
+    ],
+    [
+      "family",
+      "families/machinery.coppermine.json",
+      "488a55c9ae595f3bb1669245ce8a7f18ed9da43fe9570c2dc5840dfa693782ef"
+    ],
+    [
+      "object",
+      "descriptions/coppermine/item/workshop_coordinator.json",
+      "011f89eb7bcf92ddd67c9948ba7f27659955b52c2dd3b99bd727e10d78aa4826"
+    ],
+    [
+      "face",
+      "descriptions/coppermine/item/workshop_coordinator.json",
+      "9d6955eeffe53013f76ac5ff4ec669e494a7816bf93b627bba06865ac239352a"
+    ],
+    [
+      "preserve",
+      "descriptions/coppermine/item/workshop_coordinator.json",
+      "1e9beefa032e64d1132e101d8cede30cc9a4e71454c6dd92d5593bbc9b8e7662"
+    ],
+    [
+      "avoid",
+      "descriptions/coppermine/item/workshop_coordinator.json",
+      "eb77b0a68b8d7d3b4243d53f06cbff4cf475de3cff693576bdbbef7323ac6c1f"
+    ]
+  ],
+  "saved": "2026-12-23T16:02:24",
+  "sha256": "815a9248af331ac1b4a6eb022a434f5ac2398ab5a0a3aee5a5ff0035f45b747c",
+  "sheet": "coppermine-item-machinery.coppermine-silhouette-003",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "coppermine:item/workshop_coordinator",
+  "tint": false,
+  "wrap": false
+}

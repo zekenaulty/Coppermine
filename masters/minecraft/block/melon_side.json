@@ -1,0 +1,86 @@
+{
+  "alpha": false,
+  "anchors": [],
+  "calibrate": 0.6,
+  "canvas": "2048x2048",
+  "cell": 5,
+  "cell_sha256": "95da0555fc68a4c3d6cc715bfb4e05534a88b794c5503ae0caff35cc7dc4a576",
+  "checks": {
+    "dark_intrusion": 0.0004,
+    "grid": 2.26,
+    "magenta": 0.0
+  },
+  "crop": [
+    703,
+    703,
+    1343,
+    1343
+  ],
+  "grid": "3x3",
+  "job": "a11c7616ee0826d5022245b27a4d12d98d90b3c1451ef04f41f22ec34aec793f",
+  "kind": "guided",
+  "layout": "traced: enlarged minecraft:block/melon_side from minecraft_1.21.1_client.jar",
+  "object": "minecraft:block/melon",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-block.json",
+  "prompt_sha256": "1bdb94d85e4fa81e44c278f542acd74c347a030d008ca731c8168876d461bf6f",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "minecraft:block/melon_side",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/organic.json",
+      "3f65a9e51304f74fc3789e2ec15919faa3f857d4358f4325303ca1fb5de6adf2"
+    ],
+    [
+      "family",
+      "families/items.food.json",
+      "0957e04d17d4178bfb5041bd29febb30aad78e93d330e9b8f674bd4de7f81724"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/block/melon.json",
+      "b09810e4e3665c7a02bca89c612b19d867e51aa90077b942c146f24b45d12c0f"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/block/melon.json",
+      "9ab580ed0eb5e8c33b0e95fff89ba4f2eaa4838cecba66d0a92c22843af47a53"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/block/melon.json",
+      "5e15d386019c2dd71c5ab085a88b00b9a89771800b474ab2d81bddd044e0600a"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/block/melon.json",
+      "fbfa871cf803c5cc21a474f7109f733f625bd3440e7bc71828d214f3c76e397e"
+    ]
+  ],
+  "saved": "2026-12-24T15:35:20",
+  "sha256": "594340b7a1335c813a8db8cd16a6f4f3448138e841d99708419a6cb661fd99af",
+  "sheet": "minecraft-block-items.food-guided-001",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:block/melon_side",
+  "tint": false,
+  "wrap": false
+}

@@ -1,0 +1,96 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "canvas": "2048x2048",
+  "cell": 1,
+  "cell_sha256": "99576f56d81af28589d1f86e33da2fdb3be2667ea07bd48a0dceeb8a6dda43d3",
+  "checks": {
+    "dark_intrusion": 0.0001,
+    "grid": 2.25,
+    "magenta": 0.0068
+  },
+  "crop": [
+    21,
+    21,
+    661,
+    661
+  ],
+  "grid": "3x3",
+  "job": "9495172956e6bcb473684ec92db07755fca65515e79675691bfc3acba8e0199b",
+  "kind": "guided",
+  "layout": "traced: enlarged minecraft:block/sniffer_egg_not_cracked_bottom from minecraft_1.21.1_client.jar",
+  "object": "minecraft:block/sniffer_egg",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-block.json",
+  "prompt_sha256": "6b92c86d3c6fe662769e8888b29028da79107b2a8cc39a20c9d7be28b523b624",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "minecraft:block/sniffer_egg_not_cracked_bottom",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/organic.json",
+      "3f65a9e51304f74fc3789e2ec15919faa3f857d4358f4325303ca1fb5de6adf2"
+    ],
+    [
+      "material",
+      "materials/foliage.json",
+      "cd67f409b3b28669f05f8d21407f5b49cb541c62ecbf99162de49ee11c4ac836"
+    ],
+    [
+      "material",
+      "materials/stone.json",
+      "9cc35d0428ad8bf0c2bc84b261fc7c89c9757f4251f243abce25e0fd00e4d516"
+    ],
+    [
+      "family",
+      "families/items.goods.json",
+      "fe38228cf4e4ad37b7834be5edbae2daa6dca16654cdb88f0f900aab11ca3756"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/block/sniffer_egg.json",
+      "45580329150e0f7e545d1534bebc9d4ae0290c74209c9cfab0d300cb3d506487"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/block/sniffer_egg.json",
+      "05c0bf8ad581dc58b10ed9056b797fbc8dc2c958abbb6baabbc13e5f6cdd5a6c"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/block/sniffer_egg.json",
+      "0bb9af1debd6b73a6dcaec585eab8fb312f1754fac2ff582a5de39612d49a8ca"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/block/sniffer_egg.json",
+      "bc0ea039f9014468a13c66f4e5a6b01b02b6c8068b3dfda350cce029caf725fd"
+    ]
+  ],
+  "saved": "2026-12-24T15:35:24",
+  "sha256": "df00299f47a69a5d3260852b32d729463c5bd611b0a1f3ce6d15196dff4b92f1",
+  "sheet": "minecraft-block-items.goods-guided-001",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:block/sniffer_egg_not_cracked_bottom",
+  "tint": false,
+  "wrap": false
+}

@@ -1,0 +1,86 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.0,
+  "canvas": "2048x2048",
+  "cell": 7,
+  "cell_sha256": "848070f1b32226dedc812a1af75bb533df664efc543c240f9a1f11d83e22f7fb",
+  "checks": {
+    "dark_intrusion": 0.019,
+    "grid": 1.47,
+    "magenta": 0.0
+  },
+  "crop": [
+    21,
+    1385,
+    661,
+    2025
+  ],
+  "grid": "3x3",
+  "job": "fb5b08a8adac7a884f73d8568611235643003564c6e1f01f3ee09ef8f036f9e9",
+  "kind": "silhouette",
+  "layout": "shape only: alpha of coppermine:item/flintlock/sight from coppermine",
+  "object": "coppermine:item/flintlock/sight",
+  "origin": "coppermine",
+  "plan": "coppermine-item.json",
+  "prompt_sha256": "a4d756abd20bc10529fc043fd3064b79edee20f8b2c4c8fe25d3dc99e7e698fb",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "coppermine:item/flintlock/sight",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/forged_iron.json",
+      "5f37adbc6eb5eac70f7d392fa67fe2ffe724f1e4074a74facb3db9e632442468"
+    ],
+    [
+      "family",
+      "families/items.tools.json",
+      "8cf230c1e5f9265dee78f9ff918d6b4d7a562110c4259fe448297c70a5dd6d68"
+    ],
+    [
+      "object",
+      "descriptions/coppermine/item/flintlock/sight.json",
+      "ef08330c08c4b0e278bd8dd26e586a17f030f770001b3ffb392f8646639cb2cf"
+    ],
+    [
+      "face",
+      "descriptions/coppermine/item/flintlock/sight.json",
+      "25a7a1b8fcab84365bee1dd4b3ddc3bbb8c61727a625cdae952827554750be00"
+    ],
+    [
+      "preserve",
+      "descriptions/coppermine/item/flintlock/sight.json",
+      "5f84b85468843d2f4029442e1472627602702ccb51d89a7591af8efcdc87d791"
+    ],
+    [
+      "avoid",
+      "descriptions/coppermine/item/flintlock/sight.json",
+      "8ebaa9e0a10a239b08dbbf0c6b9ba6827658acee933d310c4bca55584bc3883b"
+    ]
+  ],
+  "saved": "2026-12-23T16:01:37",
+  "sha256": "aa75eb3750aae112130cdd5debc1b80c9c19d948d763b1c2543e2b226fea02f9",
+  "sheet": "coppermine-item-items.tools-silhouette-001",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "coppermine:item/flintlock/sight",
+  "tint": false,
+  "wrap": false
+}

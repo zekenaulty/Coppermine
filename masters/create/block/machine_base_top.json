@@ -1,0 +1,95 @@
+{
+  "alpha": false,
+  "anchors": [],
+  "calibrate": 0.5,
+  "canvas": "2048x2048",
+  "cell": 4,
+  "cell_sha256": "8e4d024b9aaf8bf5457f63f580a82773501af1e2cba42db1916af2f4b3be6f2c",
+  "checks": {
+    "dark_intrusion": 0.0097,
+    "magenta": 0.0
+  },
+  "crop": [
+    21,
+    703,
+    661,
+    1343
+  ],
+  "grid": "3x3",
+  "job": "09abb7137f19efd8d09267ba9ad901ff98ccb0bfded2c2aa14f0600d05365d8c",
+  "kind": "guided",
+  "layout": "traced: enlarged create:block/machine_base_top from create-1.21.1-6.0.10.jar",
+  "object": "create:block/machine_base_top",
+  "origin": "create-1.21.1-6.0.10.jar",
+  "plan": "create-block.json",
+  "prompt_sha256": "ebb46e99f229484ac8390c1391fb4fdd14c702637bdda665ac2dcd49fe21a38b",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "create:block/machine_base_top",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/andesite_alloy.json",
+      "9e630f713954d004f41b5a320b8c5ad8e560d5ecff1d574123218370e16201cf"
+    ],
+    [
+      "material",
+      "materials/forged_iron.json",
+      "5f37adbc6eb5eac70f7d392fa67fe2ffe724f1e4074a74facb3db9e632442468"
+    ],
+    [
+      "material",
+      "materials/copper.json",
+      "11cdc0138aafca9f29cfa4e3bd57747be637ee9d6fa6a784d16d8dd0fb8269bd"
+    ],
+    [
+      "family",
+      "families/machinery.create.json",
+      "3f47bc5351c05e1d916dc482f2c20c0346b12ff5a69e7636f55d15e1095f4cd8"
+    ],
+    [
+      "object",
+      "descriptions/create/block/machine_base_top.json",
+      "dd176d80ca047a791a61504be0cf1108611637d3546e9d1d13be1a68af03bd11"
+    ],
+    [
+      "face",
+      "descriptions/create/block/machine_base_top.json",
+      "ba14976529f4045fb899b8ac61e7820a5564d53026fe10cd68dacc7ceb8f6155"
+    ],
+    [
+      "preserve",
+      "descriptions/create/block/machine_base_top.json",
+      "5035bae8b8896e36ed3ee2c1e8cafa1f3a416b066d9cc18dafb5956b347b5c3f"
+    ],
+    [
+      "avoid",
+      "descriptions/create/block/machine_base_top.json",
+      "75fd0eb589d6ebedb910a248c3ced7d63ce1f0abbba745c58bee5c736f046953"
+    ]
+  ],
+  "saved": "2026-12-23T13:50:46",
+  "sha256": "d474172ea1edbf51d23c07ec67118562d621dc31d52b3edc235e4c40f5a6b453",
+  "sheet": "create-block-machinery.create-guided-020",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "create:block/machine_base_top",
+  "tint": false,
+  "wrap": false
+}

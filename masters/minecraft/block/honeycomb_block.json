@@ -1,0 +1,63 @@
+{
+  "alpha": false,
+  "anchors": [],
+  "calibrate": 0.6,
+  "cell_sha256": "3fe0c03c37262c4f3118f97071c7fdbfdded71caf07bcbd5080750d3e765f578",
+  "checks": {
+    "dark_intrusion": 0.0,
+    "grid": 1.01,
+    "magenta": 0.0
+  },
+  "job": "ee71cc6e3962eab68795fa66317f47e7ed53181bd8251661f433f1c73d3c041f",
+  "kind": "guided",
+  "layout": "traced: enlarged minecraft:block/honeycomb_block from minecraft_1.21.1_client.jar",
+  "object": "minecraft:block/honeycomb_block",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-block.json",
+  "prompt_sha256": "b2fd2b522c64276b54690fcc41b62e2ceac25067f80342317fb8aedfbb510c86",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "minecraft:block/honeycomb_block",
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#guided",
+      "3f57f47f239a113544ec42e3dd07019791f21122994a3e420e15028c64f8c95c"
+    ],
+    [
+      "material",
+      "materials/organic.json",
+      "3f65a9e51304f74fc3789e2ec15919faa3f857d4358f4325303ca1fb5de6adf2"
+    ],
+    [
+      "family",
+      "families/architecture.furnishing.json",
+      "b4fac39c09db5467cd04cdf7daa44bf66bae816da821c394fedfab45daed63b1"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/block/honeycomb_block.json",
+      "a93773cd9574dd6e4ad46a6aa5331b0ee88797c08ffca6b55f91d5f5ef2c0edd"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/block/honeycomb_block.json",
+      "0070fb5296e9b4e5c4b972525a61a0c87e65b60832c4f781be1b222d923746d7"
+    ]
+  ],
+  "saved": "2026-12-25T09:53:00",
+  "sha256": "d4352e0d189d87580d1c1a95b4a8643a9c9ec1d21dc451a27cc5ad485884a0d4",
+  "sheet": "minecraft-block-architecture.furnishing-guided-004",
+  "size": [
+    1024,
+    1024
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:block/honeycomb_block",
+  "tint": false,
+  "wrap": false
+}

@@ -1,0 +1,100 @@
+{
+  "alpha": false,
+  "anchors": [],
+  "calibrate": 0.5,
+  "canvas": "2048x2048",
+  "cell": 7,
+  "cell_sha256": "27a4e463beaf5def49d00649bd1a9c0245b916e0a124a393f333efe1fd80992d",
+  "checks": {
+    "dark_intrusion": 0.0123,
+    "magenta": 0.0
+  },
+  "crop": [
+    21,
+    1385,
+    661,
+    2025
+  ],
+  "grid": "3x3",
+  "job": "579d3772a95ac2428ffe5dd5ac3c3ced11778976fb319f4375c37f17e204b6ba",
+  "kind": "guided",
+  "layout": "traced: enlarged coppermine:block/power/radiant_solar_generator_side from coppermine",
+  "object": "coppermine:block/radiant_solar_generator",
+  "origin": "coppermine",
+  "plan": "coppermine-block.json",
+  "prompt_sha256": "94bc5f23d4f56df4a5beed08d7c98eab8d8947d143dbd45abf43ab20f8b44f53",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "coppermine:block/power/radiant_solar_generator_side",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/andesite_alloy.json",
+      "9e630f713954d004f41b5a320b8c5ad8e560d5ecff1d574123218370e16201cf"
+    ],
+    [
+      "material",
+      "materials/copper.json",
+      "11cdc0138aafca9f29cfa4e3bd57747be637ee9d6fa6a784d16d8dd0fb8269bd"
+    ],
+    [
+      "material",
+      "materials/brass.json",
+      "7cd984435f6cf55e65b262703adee9b44398d34dac67680a30edf5db7e502123"
+    ],
+    [
+      "material",
+      "materials/iron.json",
+      "a15bb43c4222acad11863976ba055ffc1dc1ff647170932a9b47be609a42c90e"
+    ],
+    [
+      "family",
+      "families/machinery.create.json",
+      "3f47bc5351c05e1d916dc482f2c20c0346b12ff5a69e7636f55d15e1095f4cd8"
+    ],
+    [
+      "object",
+      "descriptions/coppermine/block/radiant_solar_generator.json",
+      "560796bb182f9f91f5d22ebd53c4f7fe2b4c6773586146f557d7011adc6b5e44"
+    ],
+    [
+      "face",
+      "descriptions/coppermine/block/radiant_solar_generator.json",
+      "a4c26dd83a80d37ed1e974d0f696bd005e32360f7b2ef56c90787213094106f6"
+    ],
+    [
+      "preserve",
+      "descriptions/coppermine/block/radiant_solar_generator.json",
+      "d12988e6e63a8e4969d74bf5e26cead507b11244b5bee1191b42a67920c4ff64"
+    ],
+    [
+      "avoid",
+      "descriptions/coppermine/block/radiant_solar_generator.json",
+      "06b9b7c0741300cc1767eeded30e6cb0beb325cf61744a73423566fa3a0505bd"
+    ]
+  ],
+  "saved": "2026-12-23T10:02:09",
+  "sha256": "87859509de55daf36b23dcfd69584c1c58998bde6fb2035f746218ba9ebd1e48",
+  "sheet": "coppermine-block-machinery.create-guided-001",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "coppermine:block/power/radiant_solar_generator_side",
+  "tint": false,
+  "wrap": false
+}

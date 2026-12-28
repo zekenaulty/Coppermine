@@ -1,0 +1,91 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "canvas": "2048x2048",
+  "cell": 1,
+  "cell_sha256": "0ab5a74f26963b15b7609d3a94f2f3aa8beb45f48faca4f5b2b66d06a11e87ec",
+  "checks": {
+    "dark_intrusion": 0.0049,
+    "grid": 1.18,
+    "magenta": 0.0
+  },
+  "crop": [
+    21,
+    21,
+    661,
+    661
+  ],
+  "grid": "3x3",
+  "job": "d0cba0d05ffdcb10b2e6a9e947c33926a2eac7ca68032d5d4495fa48f11c0870",
+  "kind": "silhouette",
+  "layout": "shape only: alpha of create:item/bar_of_chocolate from create-1.21.1-6.0.10.jar",
+  "object": "create:item/bar_of_chocolate",
+  "origin": "create-1.21.1-6.0.10.jar",
+  "plan": "create-item.json",
+  "prompt_sha256": "b495bcdc499a8546268f3fc00e34f381cc851d7f8f0dae4300ab2891e2d8315c",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "create:item/bar_of_chocolate",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/organic.json",
+      "3f65a9e51304f74fc3789e2ec15919faa3f857d4358f4325303ca1fb5de6adf2"
+    ],
+    [
+      "material",
+      "materials/fired_clay.json",
+      "b9b024f72620a2bbc780eef4c87b2933929fc39eebeed9978cc8c9d7c77e5e51"
+    ],
+    [
+      "family",
+      "families/items.food.json",
+      "0957e04d17d4178bfb5041bd29febb30aad78e93d330e9b8f674bd4de7f81724"
+    ],
+    [
+      "object",
+      "descriptions/create/item/bar_of_chocolate.json",
+      "04b50af10e74d9a8f52fdf1932cb572c3586033c0a8c8f6d0ec6d80e926e0d45"
+    ],
+    [
+      "face",
+      "descriptions/create/item/bar_of_chocolate.json",
+      "3af316af1a9135eec9730873475a7bf2e86c5772ffb994fdc95046984e82ad6f"
+    ],
+    [
+      "preserve",
+      "descriptions/create/item/bar_of_chocolate.json",
+      "6ea909f5f40922b2b97ec89824c3c8df5b770d6e75b391dcefc6dddfd7ed4d4f"
+    ],
+    [
+      "avoid",
+      "descriptions/create/item/bar_of_chocolate.json",
+      "517940c39f2b17bf7fbeda549e12b66d58f7e56060a48b3f4304e938e7e21daf"
+    ]
+  ],
+  "saved": "2026-12-23T16:12:21",
+  "sha256": "573fddb6c2a4d06f9b68a5ac20f3057586487cd46c6db832938e56cc49aa7366",
+  "sheet": "create-item-items.food-silhouette-001",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "create:item/bar_of_chocolate",
+  "tint": false,
+  "wrap": false
+}

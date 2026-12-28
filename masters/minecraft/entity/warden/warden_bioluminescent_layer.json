@@ -1,0 +1,71 @@
+{
+  "alpha": true,
+  "anchors": [
+    "minecraft:entity/warden/warden"
+  ],
+  "calibrate": 0.6,
+  "checks": {
+    "dark_intrusion": 0.0,
+    "magenta": 0.0
+  },
+  "job": "49c1e1b931dcbe39c4171227199282d99ea2ad47ef2444154298f6582fb5ea20",
+  "kind": "guided",
+  "layout": "traced: enlarged minecraft:entity/warden/warden_bioluminescent_layer from minecraft_1.21.1_client.jar",
+  "object": "minecraft:entity/warden/warden_bioluminescent_layer",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-entity.json",
+  "prompt_sha256": "ce736c0f6c29a81b539b046c0068a24362acd9d988dc95ea14fd3c8079ea24a0",
+  "resource": "minecraft:entity/warden/warden_bioluminescent_layer",
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#guided",
+      "3f57f47f239a113544ec42e3dd07019791f21122994a3e420e15028c64f8c95c"
+    ],
+    [
+      "material",
+      "materials/organic.json",
+      "3f65a9e51304f74fc3789e2ec15919faa3f857d4358f4325303ca1fb5de6adf2"
+    ],
+    [
+      "family",
+      "families/creatures.monsters.json",
+      "800daf232129ff5f33ca00380ecc0e2222d1944b793eb13d2c1d7da796fda0c7"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/entity/warden/warden_bioluminescent_layer.json",
+      "818049e5342b00b3c75fadfc20080c6c0ce3cc545dda44f1ca7f18f1068637f5"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/entity/warden/warden_bioluminescent_layer.json",
+      "4692a53f8185f580fb4e78ec311c7fef701bcf015f76f3c18a141a87c1462f1a"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/entity/warden/warden_bioluminescent_layer.json",
+      "1620287483e27a8b2dde967b646221d36c3b8860dbe1f595ab85a04b96797928"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/entity/warden/warden_bioluminescent_layer.json",
+      "1cee339ae50e2fc95bc071e7dd04386385c6d817f7383ee8ed2fd4f9c638ccec"
+    ]
+  ],
+  "saved": "2026-12-25T03:29:59",
+  "sha256": "14ae5fbfbb165d985ad0cc37bda1bcd021aefc5f7614b765f4455d0a6eaefceb",
+  "size": [
+    1024,
+    1024
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:entity/warden/warden_bioluminescent_layer",
+  "tint": false,
+  "wrap": false
+}

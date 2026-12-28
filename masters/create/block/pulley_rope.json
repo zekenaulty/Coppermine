@@ -1,0 +1,86 @@
+{
+  "alpha": false,
+  "anchors": [],
+  "calibrate": 0.5,
+  "canvas": "2048x2048",
+  "cell": 1,
+  "cell_sha256": "9eaede8b949cd48b335d3d47891cc3196f706e46d3b4f2d33a0541cd1446aa82",
+  "checks": {
+    "dark_intrusion": 0.0009,
+    "grid": 1.03,
+    "magenta": 0.0
+  },
+  "crop": [
+    21,
+    21,
+    661,
+    661
+  ],
+  "grid": "3x3",
+  "job": "cbf9f062d86bd43c01d5c165a029991d54ef057e733706ef7c35ede7a3982228",
+  "kind": "guided",
+  "layout": "traced: enlarged create:block/pulley_rope from create-1.21.1-6.0.10.jar",
+  "object": "create:block/pulley_rope",
+  "origin": "create-1.21.1-6.0.10.jar",
+  "plan": "create-block.json",
+  "prompt_sha256": "9c393746790165f87fd1af86f7d208912da8143d23cae33969be2a7f4989ff22",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "create:block/pulley_rope",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/leather.json",
+      "6cf481dbffede4207a65c52e0d076062e4d97ab6b3ef1265a7f700592181c1b3"
+    ],
+    [
+      "family",
+      "families/machinery.create.json",
+      "3f47bc5351c05e1d916dc482f2c20c0346b12ff5a69e7636f55d15e1095f4cd8"
+    ],
+    [
+      "object",
+      "descriptions/create/block/pulley_rope.json",
+      "e5cdb569bfaaee065f57d98cef01ca207286d3cc29a1fc637df4868173f9559b"
+    ],
+    [
+      "face",
+      "descriptions/create/block/pulley_rope.json",
+      "30755c0ba10433b02d29647f952eee2b0e326421f2342cf14b6fd3c7e9889ea0"
+    ],
+    [
+      "preserve",
+      "descriptions/create/block/pulley_rope.json",
+      "ce2a0297dd0c887adb9e53dc48b8674d8632b08c2ca925376ef716b1c8f5daf7"
+    ],
+    [
+      "avoid",
+      "descriptions/create/block/pulley_rope.json",
+      "7ba99c5f4ca6d112971753908a8e0128f11b2dcc561544da96ec52bce8ea32f4"
+    ]
+  ],
+  "saved": "2026-12-23T15:44:23",
+  "sha256": "1a4e12f9ec6c00f41210f03dbae0fe11127bf5f46bb853e3db006a6819b06fb1",
+  "sheet": "create-block-machinery.create-guided-025",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "create:block/pulley_rope",
+  "tint": false,
+  "wrap": false
+}

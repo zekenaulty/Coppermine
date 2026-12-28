@@ -1,0 +1,75 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "checks": {
+    "dark_intrusion": 0.0002,
+    "grid": 1.65,
+    "magenta": 0.0
+  },
+  "job": "74e8f14325b27b4d35d42c1a71b7a8e11378e0eb5fecdc0bf1de144ebdae9dbb",
+  "kind": "guided",
+  "layout": "traced: enlarged minecraft:block/mangrove_trapdoor from minecraft_1.21.1_client.jar",
+  "object": "minecraft:block/mangrove_trapdoor",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-block.json",
+  "prompt_sha256": "68185fad275d6ef4531c0db2584e462cb25c10a7d58d6cd570a3d4da9b94f4bf",
+  "resource": "minecraft:block/mangrove_trapdoor",
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#guided",
+      "3f57f47f239a113544ec42e3dd07019791f21122994a3e420e15028c64f8c95c"
+    ],
+    [
+      "material",
+      "materials/bark.json",
+      "8b92b511c8b5e286307731781c29f2ff4f0524fb4796af0170ef4da597ac3b92"
+    ],
+    [
+      "material",
+      "materials/honey_oak.json",
+      "da69e63520ac56dfcbf1c043d784b4164fdea0fbe13552fd5d06217a5379c88a"
+    ],
+    [
+      "family",
+      "families/architecture.doors.json",
+      "0a917ceeb7cd9783f9c8877a0e00198f55039c0befbe31c939802b02e076acf2"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/block/mangrove_trapdoor.json",
+      "e0c3ba0b461c3d1d02ac21d6c4c58f5111d01877d60551c07402fb6b3e83ab21"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/block/mangrove_trapdoor.json",
+      "a084b054bfdcd23b2e5ae0dad1fe998f36ce90a9082beb910f318bd06443e473"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/block/mangrove_trapdoor.json",
+      "8676b9e6754cdc829c1509e8afca4ff384cb0ac52a1d8053ff4b25907c29066b"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/block/mangrove_trapdoor.json",
+      "d1f81eab35712ac109d02837f6e6075349a3c7db64f88959436b96480f9444e8"
+    ]
+  ],
+  "saved": "2026-12-24T13:47:31",
+  "sha256": "6395153d9194a622646650da8cc5a0bc30cc9564d7b6783550970711050ea6a2",
+  "size": [
+    1024,
+    1024
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:block/mangrove_trapdoor",
+  "tint": false,
+  "wrap": false
+}

@@ -1,0 +1,91 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.0,
+  "canvas": "2048x2048",
+  "cell": 5,
+  "cell_sha256": "cafeb51bbb8c4160d0e11add8cf00c4f9e7bf1f08f6ce4a26d40c92701c1c808",
+  "checks": {
+    "dark_intrusion": 0.0084,
+    "grid": 1.18,
+    "magenta": 0.0
+  },
+  "crop": [
+    703,
+    703,
+    1343,
+    1343
+  ],
+  "grid": "3x3",
+  "job": "0b43f1890f196bd8dbdae93dbd53cb1f8f499265f649a1b3de42213c74031b7c",
+  "kind": "silhouette",
+  "layout": "shape only: alpha of coppermine:item/omni/tilling_metal from coppermine",
+  "object": "coppermine:item/omni/tilling_metal",
+  "origin": "coppermine",
+  "plan": "coppermine-item.json",
+  "prompt_sha256": "bb6ff8fe29f9eb02bdb547bb76aea6d93d73eb06e8862d7ee9109dc6efbf3ef1",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "coppermine:item/omni/tilling_metal",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/forged_iron.json",
+      "5f37adbc6eb5eac70f7d392fa67fe2ffe724f1e4074a74facb3db9e632442468"
+    ],
+    [
+      "material",
+      "materials/andesite_alloy.json",
+      "9e630f713954d004f41b5a320b8c5ad8e560d5ecff1d574123218370e16201cf"
+    ],
+    [
+      "family",
+      "families/items.materials.json",
+      "107e0f7a7ddf955e0cffa23af6cda7b90806cc68bdf57684f43850e7cf123506"
+    ],
+    [
+      "object",
+      "descriptions/coppermine/item/omni/tilling_metal.json",
+      "46cf371e16a9d6319760587347fccc7f8afd55f4937b0e584cdeed2e06aca703"
+    ],
+    [
+      "face",
+      "descriptions/coppermine/item/omni/tilling_metal.json",
+      "3bb21ba7934e378f229687423a3608e5fe00efcaf2650bfb39c71e43b73c9166"
+    ],
+    [
+      "preserve",
+      "descriptions/coppermine/item/omni/tilling_metal.json",
+      "7d101521cd80223b9162cfa8b3570b07b19fec132321798805543f2cecc64119"
+    ],
+    [
+      "avoid",
+      "descriptions/coppermine/item/omni/tilling_metal.json",
+      "a6be5882fa299e4e7b89badd393d7a1018790f00c464c2e1fcef90ed359d12b5"
+    ]
+  ],
+  "saved": "2026-12-23T16:01:17",
+  "sha256": "2303607a2a4e08a1d1c94cb67da96a32d69b874f6b3068aaea04394312ce3cb1",
+  "sheet": "coppermine-item-items.materials-silhouette-006",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "coppermine:item/omni/tilling_metal",
+  "tint": true,
+  "wrap": false
+}

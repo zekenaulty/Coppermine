@@ -1,0 +1,85 @@
+{
+  "alpha": true,
+  "anchors": [
+    "minecraft:entity/skeleton/bogged"
+  ],
+  "calibrate": 0.6,
+  "checks": {
+    "dark_intrusion": 0.0019,
+    "face": {
+      "head": [
+        0.698,
+        0.698,
+        0,
+        0
+      ]
+    },
+    "grid": 1.14,
+    "magenta": 0.01
+  },
+  "job": "320312d9cac0750f8a203974c9eab36aa3ca546987f04e6b732e156b6c46f049",
+  "kind": "guided",
+  "layout": "traced: enlarged minecraft:entity/skeleton/bogged_overlay from minecraft_1.21.1_client.jar",
+  "object": "minecraft:entity/skeleton/bogged_overlay",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-entity.json",
+  "prompt_sha256": "834eb4cbdc13ff2ba8f06b579b475251146f122e9c69ee913ce51b9c63517756",
+  "resource": "minecraft:entity/skeleton/bogged_overlay",
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#guided",
+      "3f57f47f239a113544ec42e3dd07019791f21122994a3e420e15028c64f8c95c"
+    ],
+    [
+      "material",
+      "materials/organic.json",
+      "3f65a9e51304f74fc3789e2ec15919faa3f857d4358f4325303ca1fb5de6adf2"
+    ],
+    [
+      "material",
+      "materials/bone.json",
+      "0fecea32195e8761337ace73dae71f3bafd00385133932f777bf739257af517d"
+    ],
+    [
+      "family",
+      "families/creatures.monsters.json",
+      "800daf232129ff5f33ca00380ecc0e2222d1944b793eb13d2c1d7da796fda0c7"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/entity/skeleton/bogged_overlay.json",
+      "af1f7fbba36ded9bae2faddf7992076ba679f23461956d082a60278e57e4b75d"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/entity/skeleton/bogged_overlay.json",
+      "25752a77659a9e3e93249041b31f63ea1774dcd7edaa9eb4b7ad5e640f56f71c"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/entity/skeleton/bogged_overlay.json",
+      "b194f5cbdcd4675de6f5724f99182e9e34b50f9fe7669fca6f7d13a2256513ca"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/entity/skeleton/bogged_overlay.json",
+      "d7221f228715ac9753024917d7ad49a769c38fe0f7516cc988e9d1f817b7612d"
+    ]
+  ],
+  "saved": "2026-12-25T03:29:08",
+  "sha256": "8fbd89c31bc42f47daf6fbc5db9535c7e34f241e9e706839271ef7334e02c3be",
+  "size": [
+    1024,
+    1024
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:entity/skeleton/bogged_overlay",
+  "tint": false,
+  "wrap": false
+}

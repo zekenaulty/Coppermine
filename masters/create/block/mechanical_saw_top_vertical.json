@@ -1,0 +1,96 @@
+{
+  "alpha": false,
+  "anchors": [],
+  "calibrate": 0.5,
+  "canvas": "2048x2048",
+  "cell": 7,
+  "cell_sha256": "61f6c75610691c4e2252be45a259b314d49cc485e989fd761aa3f92a1638880f",
+  "checks": {
+    "dark_intrusion": 0.0246,
+    "grid": 1.88,
+    "magenta": 0.0
+  },
+  "crop": [
+    21,
+    1385,
+    661,
+    2025
+  ],
+  "grid": "3x3",
+  "job": "467c0671cb729215a4637883904ed1c6fdbc1c5dd6fb2ce989f95ff29cac9046",
+  "kind": "guided",
+  "layout": "traced: enlarged create:block/mechanical_saw_top_vertical from create-1.21.1-6.0.10.jar",
+  "object": "create:block/mechanical_saw_top_vertical",
+  "origin": "create-1.21.1-6.0.10.jar",
+  "plan": "create-block.json",
+  "prompt_sha256": "1336137d13b3eb807b1ca09eafe55265c03c681438079d0db43a0c54caee4739",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "create:block/mechanical_saw_top_vertical",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/honey_oak.json",
+      "da69e63520ac56dfcbf1c043d784b4164fdea0fbe13552fd5d06217a5379c88a"
+    ],
+    [
+      "material",
+      "materials/forged_iron.json",
+      "5f37adbc6eb5eac70f7d392fa67fe2ffe724f1e4074a74facb3db9e632442468"
+    ],
+    [
+      "material",
+      "materials/andesite_alloy.json",
+      "9e630f713954d004f41b5a320b8c5ad8e560d5ecff1d574123218370e16201cf"
+    ],
+    [
+      "family",
+      "families/machinery.create.json",
+      "3f47bc5351c05e1d916dc482f2c20c0346b12ff5a69e7636f55d15e1095f4cd8"
+    ],
+    [
+      "object",
+      "descriptions/create/block/mechanical_saw_top_vertical.json",
+      "d00fcb0c3cd6cb23df9442e0e8293904e0a054a1daeda751f2cf3dd29afb0620"
+    ],
+    [
+      "face",
+      "descriptions/create/block/mechanical_saw_top_vertical.json",
+      "67e185c6eace2728bf8a91193035de3465795fbe9ec84f44565e6a66e2d4e959"
+    ],
+    [
+      "preserve",
+      "descriptions/create/block/mechanical_saw_top_vertical.json",
+      "40bddc3e693539e7ed50fc47dd80e4f2030f40eba77cddffee31b50685e742b6"
+    ],
+    [
+      "avoid",
+      "descriptions/create/block/mechanical_saw_top_vertical.json",
+      "6b394cc201dc4675e313a577c3e816db1f9281000e42ccc6cf5d315da6e5ecea"
+    ]
+  ],
+  "saved": "2026-12-23T15:44:14",
+  "sha256": "ba0f072d52d3edc963b0fb822e764ae14bf5f3df6056c2f112f3af8c614f2a33",
+  "sheet": "create-block-machinery.create-guided-021",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "create:block/mechanical_saw_top_vertical",
+  "tint": false,
+  "wrap": false
+}

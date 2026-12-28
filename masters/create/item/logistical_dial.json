@@ -1,0 +1,91 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "canvas": "2048x2048",
+  "cell": 1,
+  "cell_sha256": "51f13bc679a65cd1c7fff3e94dc47cc11f38d2709852374d7cf822aad7a59dd6",
+  "checks": {
+    "dark_intrusion": 0.0126,
+    "grid": 1.01,
+    "magenta": 0.0
+  },
+  "crop": [
+    21,
+    21,
+    661,
+    661
+  ],
+  "grid": "3x3",
+  "job": "ee3ce4c89760bc10ca3f98de539272df4e3be22f1eec2ddfdb269df27861869b",
+  "kind": "silhouette",
+  "layout": "shape only: alpha of create:item/logistical_dial from create-1.21.1-6.0.10.jar",
+  "object": "create:item/logistical_dial",
+  "origin": "create-1.21.1-6.0.10.jar",
+  "plan": "create-item.json",
+  "prompt_sha256": "2a3c2b7239edaaa018755b8bbe83717c64bfbf2997878ac59b65af778a548458",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "create:item/logistical_dial",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/andesite_alloy.json",
+      "9e630f713954d004f41b5a320b8c5ad8e560d5ecff1d574123218370e16201cf"
+    ],
+    [
+      "material",
+      "materials/iron.json",
+      "a15bb43c4222acad11863976ba055ffc1dc1ff647170932a9b47be609a42c90e"
+    ],
+    [
+      "family",
+      "families/mechanisms.redstone.json",
+      "3c5cd321feec61eb2db3dfe00bfbbda18566113eefe8ee6f5a7023bc8d837c9c"
+    ],
+    [
+      "object",
+      "descriptions/create/item/logistical_dial.json",
+      "a4e3e9d5482c33a0d4af2463230107fae4e1457b4223546a0b889b7325ef7d6e"
+    ],
+    [
+      "face",
+      "descriptions/create/item/logistical_dial.json",
+      "cf0082417d4c47ba18334414fab578c85806c74e0b814947ac8280cf4769ea4d"
+    ],
+    [
+      "preserve",
+      "descriptions/create/item/logistical_dial.json",
+      "a730c71af907590203242f79f406f26ba977cd353e3f8541d5a717e4c2842dca"
+    ],
+    [
+      "avoid",
+      "descriptions/create/item/logistical_dial.json",
+      "55b7dada62afedabad973d35ad5ceb8e6525309054eb69863e39fe6851f4ecc2"
+    ]
+  ],
+  "saved": "2026-12-23T16:12:57",
+  "sha256": "64da64b5371338ccd1e37c15e2becc45adf1f614f8e25b8c40fde22d681dd6fc",
+  "sheet": "create-item-mechanisms.redstone-silhouette-001",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "create:item/logistical_dial",
+  "tint": false,
+  "wrap": false
+}

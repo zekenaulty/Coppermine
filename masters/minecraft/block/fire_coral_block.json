@@ -1,0 +1,86 @@
+{
+  "alpha": false,
+  "anchors": [],
+  "calibrate": 0.6,
+  "canvas": "2048x2048",
+  "cell": 6,
+  "cell_sha256": "32d704927a2d895241de90172027f6a4279f4b6c1f282460fbeb23137232bc24",
+  "checks": {
+    "dark_intrusion": 0.0,
+    "grid": 0.91,
+    "magenta": 0.0
+  },
+  "crop": [
+    1385,
+    703,
+    2025,
+    1343
+  ],
+  "grid": "3x3",
+  "job": "1032a1b649527e62789918692a62fd9d53dabb384c5b4776719165d390876de8",
+  "kind": "tile",
+  "layout": "none",
+  "object": "minecraft:block/fire_coral_block",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-block.json",
+  "prompt_sha256": "0ad3dea4e8de192b2d7ba3ccc34c56292d31d2ac314004a4fc63e59f2c6fffbb",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "minecraft:block/fire_coral_block",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/organic.json",
+      "3f65a9e51304f74fc3789e2ec15919faa3f857d4358f4325303ca1fb5de6adf2"
+    ],
+    [
+      "family",
+      "families/flora.leaves.json",
+      "057478bb241e601bc751bb4e6ff609667f85daa3cde1c84b184e549cf13748e0"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/block/fire_coral_block.json",
+      "e6dbd6c0bc1b9faf7f9a206d30ccd771d4d5331ca32375ba693c59bc912d870b"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/block/fire_coral_block.json",
+      "8fae0fa066b092fcbad88d7517ca57149da09b26239864e4cb83e672d02bcf24"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/block/fire_coral_block.json",
+      "d876ee691b036522c46cef1f921a7e09f0d74013911f3b39317bbe3aaad2ab9e"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/block/fire_coral_block.json",
+      "f6f976b01a0906a6ebf42743e8e62bbef7d7305345aca4dd3b527c59d0908c14"
+    ]
+  ],
+  "saved": "2026-12-24T15:35:11",
+  "sha256": "c8f7961746791962a3fffbca6635019db57236272a1ee0d39a01f6fe88fe6330",
+  "sheet": "minecraft-block-flora.leaves-tile-001",
+  "size": [
+    560,
+    560
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:block/fire_coral_block",
+  "tint": false,
+  "wrap": true
+}

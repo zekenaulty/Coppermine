@@ -1,0 +1,86 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "canvas": "2048x2048",
+  "cell": 9,
+  "cell_sha256": "c495c3bd54940dac67f128aa604110276895ad4b43e82cf03b1fd03f8710480c",
+  "checks": {
+    "dark_intrusion": 0.0114,
+    "grid": 2.02,
+    "magenta": 0.0
+  },
+  "crop": [
+    1385,
+    1385,
+    2025,
+    2025
+  ],
+  "grid": "3x3",
+  "job": "207cda739be45c94d101912df8bbad21ca7cfb956eaaf17379502a21c7fd47a5",
+  "kind": "silhouette",
+  "layout": "shape only: alpha of minecraft:item/empty_armor_slot_helmet from minecraft_1.21.1_client.jar",
+  "object": "minecraft:item/empty_armor_slot_helmet",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-item.json",
+  "prompt_sha256": "23a7adb204ad8b0e5b54563cde121c0a6b5d45be3a3d76fdc767616f14694587",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "minecraft:item/empty_armor_slot_helmet",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/paper.json",
+      "fc6587d65701466ae5e33bb4fceaa91f298f3b254c4f9a31fda2434f82c8e02f"
+    ],
+    [
+      "family",
+      "families/items.goods.json",
+      "fe38228cf4e4ad37b7834be5edbae2daa6dca16654cdb88f0f900aab11ca3756"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/item/empty_armor_slot_helmet.json",
+      "7ff51d202cd442e59eb3331928df37ecfd50d9a06a4a02627d662ffac31eceb5"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/item/empty_armor_slot_helmet.json",
+      "e0bbaca3a5e129638d2a72f83166c5598751d8f5649fe84f0d02d54331bdede2"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/item/empty_armor_slot_helmet.json",
+      "1c081bbea79c7da2dc7e276ed359348882907682085715f4e91e27e78dba202c"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/item/empty_armor_slot_helmet.json",
+      "d9e544c7d6b2378e111572699c87d7d1447289946c7bcb43d6385f00a76f7178"
+    ]
+  ],
+  "saved": "2026-12-24T06:51:15",
+  "sha256": "a5e860f28906810a83b9588f742037a8cc4d96a67aba0561b571593309048c98",
+  "sheet": "minecraft-item-items.goods-silhouette-013",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:item/empty_armor_slot_helmet",
+  "tint": true,
+  "wrap": false
+}

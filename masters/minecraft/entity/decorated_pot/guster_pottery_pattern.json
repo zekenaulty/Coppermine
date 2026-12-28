@@ -1,0 +1,72 @@
+{
+  "alpha": true,
+  "anchors": [
+    "minecraft:entity/decorated_pot/decorated_pot_side"
+  ],
+  "calibrate": 0.6,
+  "checks": {
+    "dark_intrusion": 0.0,
+    "grid": 3.78,
+    "magenta": 0.0
+  },
+  "job": "74af352688273537a7364c6a4b33a9d9d9c28d0ab4d9baae3b485c53cae90077",
+  "kind": "guided",
+  "layout": "traced: enlarged minecraft:entity/decorated_pot/guster_pottery_pattern from minecraft_1.21.1_client.jar",
+  "object": "minecraft:entity/decorated_pot/guster_pottery_pattern",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-entity.json",
+  "prompt_sha256": "eb42dbb06b5cbc7bed4f8db7c2becad260c989e4fd7ad9a5db4301089261c445",
+  "resource": "minecraft:entity/decorated_pot/guster_pottery_pattern",
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#guided",
+      "3f57f47f239a113544ec42e3dd07019791f21122994a3e420e15028c64f8c95c"
+    ],
+    [
+      "material",
+      "materials/fired_clay.json",
+      "b9b024f72620a2bbc780eef4c87b2933929fc39eebeed9978cc8c9d7c77e5e51"
+    ],
+    [
+      "family",
+      "families/architecture.models.json",
+      "9b853edef624dcfe71a726f25365e4561a1baae2a2cfd9216b02727bfd6e30e0"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/entity/decorated_pot/guster_pottery_pattern.json",
+      "510ef6b7fe22e51a89f02863f58dae60c8e6721d7de60ee31e709209b158a096"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/entity/decorated_pot/guster_pottery_pattern.json",
+      "3098531b3ae17158edf4bcf563845da103a377321f176c3ffe14529d5b1aeb4c"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/entity/decorated_pot/guster_pottery_pattern.json",
+      "f1523c1a0827b922398a6b02ef0ef6c333f770b1e05761154d69feb4d3172c19"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/entity/decorated_pot/guster_pottery_pattern.json",
+      "f8cbfafe25f73b39fb00906d13dd69f353fc640cd43ec03214643c04a03979ae"
+    ]
+  ],
+  "saved": "2026-12-24T01:12:45",
+  "sha256": "865e72b6b6176875ff0d599be82748f7fae0485fc7fb5ad71f6fde0e3c8099a8",
+  "size": [
+    1024,
+    1024
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:entity/decorated_pot/guster_pottery_pattern",
+  "tint": false,
+  "wrap": false
+}

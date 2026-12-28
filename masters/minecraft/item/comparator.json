@@ -1,0 +1,101 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "canvas": "2048x2048",
+  "cell": 1,
+  "cell_sha256": "7bda5826b379988a91374ec76afe72df7e820fc4b9c77bd39e3568813515cc16",
+  "checks": {
+    "dark_intrusion": 0.0123,
+    "grid": 1.11,
+    "magenta": 0.0
+  },
+  "crop": [
+    21,
+    21,
+    661,
+    661
+  ],
+  "grid": "3x3",
+  "job": "d3f802ad69d0379ce65627443839ae7b6d735e0892ed602bd68569841f32870d",
+  "kind": "silhouette",
+  "layout": "shape only: alpha of minecraft:item/comparator from minecraft_1.21.1_client.jar",
+  "object": "minecraft:block/comparator",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-block.json",
+  "prompt_sha256": "d6e2a04aaf524a98f5127bd18a842395ea5df9fcc314a0187862cdec1090526f",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "minecraft:item/comparator",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/stone.json",
+      "9cc35d0428ad8bf0c2bc84b261fc7c89c9757f4251f243abce25e0fd00e4d516"
+    ],
+    [
+      "material",
+      "materials/forged_iron.json",
+      "5f37adbc6eb5eac70f7d392fa67fe2ffe724f1e4074a74facb3db9e632442468"
+    ],
+    [
+      "material",
+      "materials/redstone.json",
+      "2a32cbff77877b3957547ed0dc7c29cf6eb8f5c701435fc885568bb32892712a"
+    ],
+    [
+      "material",
+      "materials/brass.json",
+      "7cd984435f6cf55e65b262703adee9b44398d34dac67680a30edf5db7e502123"
+    ],
+    [
+      "family",
+      "families/mechanisms.redstone.json",
+      "3c5cd321feec61eb2db3dfe00bfbbda18566113eefe8ee6f5a7023bc8d837c9c"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/block/comparator.json",
+      "d145c380bb325b442e77654b428310f355ea0a8e63d1fd480405cb5657209ff9"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/block/comparator.json",
+      "dddbf37c4b0496ece6141959372ce593459ae71a32ace677f45ce8245a0b4383"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/block/comparator.json",
+      "96709f5891683128e2155d940d951b8348946817b4bce6be66484e2c9f614a48"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/block/comparator.json",
+      "619f66a9c5be19a214491d8c6fd67dd87b25199ddad271ebdb5d874f7ce69b33"
+    ]
+  ],
+  "saved": "2026-12-24T15:36:06",
+  "sha256": "94752a31fe0313ea51d6ede9adccdc4c7694de70ecee4d7f992d7a63ecc56857",
+  "sheet": "minecraft-block-mechanisms.redstone-silhouette-001",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:item/comparator",
+  "tint": false,
+  "wrap": false
+}

@@ -1,0 +1,86 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "canvas": "2048x2048",
+  "cell": 3,
+  "cell_sha256": "7205f31a0aa527afd534fa14bda6c282fce330a35eff4675a04751fe8a495527",
+  "checks": {
+    "dark_intrusion": 0.0004,
+    "grid": 1.64,
+    "magenta": 0.0
+  },
+  "crop": [
+    1385,
+    21,
+    2025,
+    661
+  ],
+  "grid": "3x3",
+  "job": "2af9e14de11d5f310e38e0263e653b01daaf62de835fe720e4dd8cc3f5f8dbbd",
+  "kind": "guided",
+  "layout": "traced: enlarged create:block/indicator/2 from create-1.21.1-6.0.10.jar",
+  "object": "create:block/indicator/2",
+  "origin": "create-1.21.1-6.0.10.jar",
+  "plan": "create-block.json",
+  "prompt_sha256": "33c0f6e60f6fc301875cc474124c28d255facc05a2713839f430a841911a665e",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "create:block/indicator/2",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/redstone.json",
+      "2a32cbff77877b3957547ed0dc7c29cf6eb8f5c701435fc885568bb32892712a"
+    ],
+    [
+      "family",
+      "families/mechanisms.redstone.json",
+      "3c5cd321feec61eb2db3dfe00bfbbda18566113eefe8ee6f5a7023bc8d837c9c"
+    ],
+    [
+      "object",
+      "descriptions/create/block/indicator/2.json",
+      "a2330234370c2a92f107068c6863a9dea34a2b0ebae9927a9d1058acc872b32e"
+    ],
+    [
+      "face",
+      "descriptions/create/block/indicator/2.json",
+      "01c8b6e6f65dd036d5efb75533f020a90d45d6c31626d2c1ec30cfca7c555807"
+    ],
+    [
+      "preserve",
+      "descriptions/create/block/indicator/2.json",
+      "a28d8b8a0190fb16c8b5176ead842af4e6de65149493d18632bfc76c21c858ea"
+    ],
+    [
+      "avoid",
+      "descriptions/create/block/indicator/2.json",
+      "b56aae9de13e15c9ba03c84de7913dd001ddf3d00d8d3acc99c4f67aa47009d7"
+    ]
+  ],
+  "saved": "2026-12-23T15:44:56",
+  "sha256": "dea063c36172c6a917c6041d8816c3a8018d7c492df7bf40098808331175516a",
+  "sheet": "create-block-mechanisms.redstone-guided-003",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "create:block/indicator/2",
+  "tint": false,
+  "wrap": false
+}

@@ -1,0 +1,70 @@
+{
+  "alpha": false,
+  "anchors": [],
+  "calibrate": 0.6,
+  "checks": {
+    "dark_intrusion": 0.0,
+    "grid": 2.49,
+    "magenta": 0.0
+  },
+  "job": "3a47dbddc7714680d322ad887a0a50a17fba60e5ae8dcf4b711a78f5982dd99b",
+  "kind": "guided",
+  "layout": "traced: enlarged minecraft:block/stripped_crimson_stem_top from minecraft_1.21.1_client.jar",
+  "object": "minecraft:block/stripped_crimson_stem",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-block.json",
+  "prompt_sha256": "6721c99b79f9c979757283ef04ea57879ed645014b85d58f64285f3609c46d31",
+  "resource": "minecraft:block/stripped_crimson_stem_top",
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#guided",
+      "3f57f47f239a113544ec42e3dd07019791f21122994a3e420e15028c64f8c95c"
+    ],
+    [
+      "material",
+      "materials/organic.json",
+      "3f65a9e51304f74fc3789e2ec15919faa3f857d4358f4325303ca1fb5de6adf2"
+    ],
+    [
+      "family",
+      "families/flora.wood.json",
+      "b01f1b0eadca96dbadcb371bb79218aa172bf9a9924ff0e68200b55725d308ea"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/block/stripped_crimson_stem.json",
+      "225eb48b8abc1830a33ed781529d2427221d86acc67270be4e4fc9787c59c37a"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/block/stripped_crimson_stem.json",
+      "7026d1e87a1dd820ae225abdb444eea4d0a6cbd079257021d1fcbffb4441b996"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/block/stripped_crimson_stem.json",
+      "591b0a72bb542041d09cbf34e6e2c94ddc37aa81c908f56f1d5f209608b944c6"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/block/stripped_crimson_stem.json",
+      "ee5de231874c5ef6a743a4a4358a7b34179f5428eb2797c0b63fbe8ace95b1a1"
+    ]
+  ],
+  "saved": "2026-12-24T14:50:01",
+  "sha256": "5313e860f377acb749d0254fe4ba8f041bfa8d4f0e1e6b3a2fa44c049feb55b3",
+  "size": [
+    1024,
+    1024
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:block/stripped_crimson_stem_top",
+  "tint": false,
+  "wrap": false
+}

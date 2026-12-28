@@ -1,0 +1,96 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.0,
+  "canvas": "2048x2048",
+  "cell": 5,
+  "cell_sha256": "e9ca39ac3c1e0d1fc8920d3caa4b46d003c6ee61d08bedcf55ec0c28b3704ea6",
+  "checks": {
+    "dark_intrusion": 0.0109,
+    "grid": 0.8,
+    "magenta": 0.0
+  },
+  "crop": [
+    703,
+    703,
+    1343,
+    1343
+  ],
+  "grid": "3x3",
+  "job": "62dcb8fa58cb1895c26ab81eb28db1834540d90016dc030e13487dd360844a18",
+  "kind": "silhouette",
+  "layout": "shape only: alpha of coppermine:item/omni/mode_survey_compass_fixed from coppermine",
+  "object": "coppermine:item/omni/mode_survey_compass_fixed",
+  "origin": "coppermine",
+  "plan": "coppermine-item.json",
+  "prompt_sha256": "fcda5e59c0748d5226210220fd55d9828aae5d3edb2fce16d41ed13b3dc66fef",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "coppermine:item/omni/mode_survey_compass_fixed",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/brass.json",
+      "7cd984435f6cf55e65b262703adee9b44398d34dac67680a30edf5db7e502123"
+    ],
+    [
+      "material",
+      "materials/glass.json",
+      "313036c94a87301ce184c808fb3aceab8d705b0443b6d847d34d976d57330865"
+    ],
+    [
+      "material",
+      "materials/andesite_alloy.json",
+      "9e630f713954d004f41b5a320b8c5ad8e560d5ecff1d574123218370e16201cf"
+    ],
+    [
+      "family",
+      "families/items.goods.json",
+      "fe38228cf4e4ad37b7834be5edbae2daa6dca16654cdb88f0f900aab11ca3756"
+    ],
+    [
+      "object",
+      "descriptions/coppermine/item/omni/mode_survey_compass_fixed.json",
+      "f84cb7069687eb9de9ee8e0bb9f3e5cdae7062f88ec5a7308abc13355ee0135b"
+    ],
+    [
+      "face",
+      "descriptions/coppermine/item/omni/mode_survey_compass_fixed.json",
+      "8158ad5856787326b16d97daf39674b4cb3bac1078462d2829a28b35d68c6cf9"
+    ],
+    [
+      "preserve",
+      "descriptions/coppermine/item/omni/mode_survey_compass_fixed.json",
+      "00aef42b41149b3ac8003781aa2df45b4ae88a3a9d7d781efe82b95011984781"
+    ],
+    [
+      "avoid",
+      "descriptions/coppermine/item/omni/mode_survey_compass_fixed.json",
+      "90658a5138f0d3d833646dd179fe06d0b4f105c701e7d64e4309e062cd4aa31d"
+    ]
+  ],
+  "saved": "2026-12-23T16:00:55",
+  "sha256": "511c658711028a0439d5ea126fa31cb9ae20043feaa0ecbc3e9fbef75ffb0f2b",
+  "sheet": "coppermine-item-items.goods-silhouette-004",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "coppermine:item/omni/mode_survey_compass_fixed",
+  "tint": false,
+  "wrap": false
+}

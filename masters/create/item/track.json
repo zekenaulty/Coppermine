@@ -1,0 +1,87 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "cell_sha256": "7da3227c8ee3b5229b850228e2d8413a943f36afb77480566af87de64b03eec7",
+  "checks": {
+    "dark_intrusion": 0.0414,
+    "magenta": 0.0
+  },
+  "job": "a655994a84d8f5184792ae98c04fcde45ebd5dc6091f347c9a5f62554646fe15",
+  "kind": "silhouette",
+  "layout": "shape only: alpha of create:item/track from create-1.21.1-6.0.10.jar",
+  "object": "create:block/track",
+  "origin": "create-1.21.1-6.0.10.jar",
+  "plan": "create-block.json",
+  "prompt_sha256": "a9631cf088ecf4b3c6f40b45427973303e3898007b929aa957cf40f8a9276d98",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "create:item/track",
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#silhouette",
+      "22c2c27e0e11e7b66cb0e124b911e1a4cb34a2c7320eac7053bae8260ee878a8"
+    ],
+    [
+      "material",
+      "materials/iron.json",
+      "a15bb43c4222acad11863976ba055ffc1dc1ff647170932a9b47be609a42c90e"
+    ],
+    [
+      "material",
+      "materials/honey_oak.json",
+      "da69e63520ac56dfcbf1c043d784b4164fdea0fbe13552fd5d06217a5379c88a"
+    ],
+    [
+      "material",
+      "materials/stained_timber.json",
+      "cc836f05ee98d210d80549aee51a5fa64954063a4a68d7028560dd6ff1fe588b"
+    ],
+    [
+      "material",
+      "materials/andesite_alloy.json",
+      "9e630f713954d004f41b5a320b8c5ad8e560d5ecff1d574123218370e16201cf"
+    ],
+    [
+      "family",
+      "families/architecture.metal.json",
+      "706fdc5c9446522813eee648cc041f72419913c43f43328c42678e30b4ef7c02"
+    ],
+    [
+      "object",
+      "descriptions/create/block/track.json",
+      "3c8ddbaccd57d5f7d8525e861ad963f778999fff7794e51670ecf55ffeffc5e0"
+    ],
+    [
+      "face",
+      "descriptions/create/block/track.json",
+      "78831a925c65950129d459697495aaab14b8f34b341773d09fff645fcc240b93"
+    ],
+    [
+      "preserve",
+      "descriptions/create/block/track.json",
+      "7095fa44e463973c47d74108ae351f9a3b83db04f9523848ef0e280dff8a6c5f"
+    ],
+    [
+      "avoid",
+      "descriptions/create/block/track.json",
+      "60f6fed51fb15a04b4ed1f6c14bd92366517733d744e36b91fa5965ff98d89c7"
+    ]
+  ],
+  "saved": "2026-12-23T13:49:16",
+  "sha256": "072a3c8f788925b72cf540121e8a4e69e322ffec6127ff262712abde94f1be95",
+  "sheet": "create-block-architecture.metal-silhouette-001",
+  "size": [
+    1024,
+    1024
+  ],
+  "style": "copper-canvas",
+  "target": "create:item/track",
+  "tint": false,
+  "wrap": false
+}

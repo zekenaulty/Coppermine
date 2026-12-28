@@ -1,0 +1,70 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "checks": {
+    "dark_intrusion": 0.0068,
+    "grid": 1.36,
+    "magenta": 0.0
+  },
+  "job": "a0ce278c90b469809e8436507da5fff2e96dad3fd42cd2a58da227fcfb98b9c6",
+  "kind": "guided",
+  "layout": "traced: enlarged minecraft:entity/creeper/creeper from minecraft_1.21.1_client.jar",
+  "object": "minecraft:entity/creeper/creeper",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-entity.json",
+  "prompt_sha256": "bea2deae8986e58e7362cee40e67f1c4dd7ecda995c1549e0f076dfdb052c591",
+  "resource": "minecraft:entity/creeper/creeper",
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#guided",
+      "3f57f47f239a113544ec42e3dd07019791f21122994a3e420e15028c64f8c95c"
+    ],
+    [
+      "material",
+      "materials/organic.json",
+      "3f65a9e51304f74fc3789e2ec15919faa3f857d4358f4325303ca1fb5de6adf2"
+    ],
+    [
+      "family",
+      "families/creatures.monsters.json",
+      "800daf232129ff5f33ca00380ecc0e2222d1944b793eb13d2c1d7da796fda0c7"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/entity/creeper/creeper.json",
+      "28ac832761ae7a5510c2ffaa37ba7b355e77b165600045b9bb55f9cbcfffc0bc"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/entity/creeper/creeper.json",
+      "71e89037c9f512601526e895ed885b11824059c849fc20c5546573bf814375cf"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/entity/creeper/creeper.json",
+      "fb4f1885d6fd5c24c6939a276f765979fea430fe6d1ff059e87d4e1c106a84db"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/entity/creeper/creeper.json",
+      "55b508577f4eee2160335d35d46ce59d8823622246d04aeb7d595f196a07c46d"
+    ]
+  ],
+  "saved": "2026-12-24T01:09:15",
+  "sha256": "31077c33656ca5c9ac1e2e8add23b1a7c520b9fab6a14460d84b1086e2527aad",
+  "size": [
+    1024,
+    1024
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:entity/creeper/creeper",
+  "tint": false,
+  "wrap": false
+}

@@ -1,0 +1,78 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.5,
+  "cell_sha256": "8521a3dc5a84480fc9918fd2b3e2874da5bc8d92ace18ea67f8a558e0d2f0730",
+  "checks": {
+    "dark_intrusion": 0.0057,
+    "grid": 1.68,
+    "magenta": 0.0
+  },
+  "job": "e4cb646740ba8bdda18446b909c9e42a11890f482a391f5783c5ff2de626876b",
+  "kind": "guided",
+  "layout": "traced: enlarged create:block/bell_anim from create-1.21.1-6.0.10.jar",
+  "object": "create:block/bell_anim",
+  "origin": "create-1.21.1-6.0.10.jar",
+  "plan": "create-block.json",
+  "prompt_sha256": "13ce340b2c28a0d70fd4da46c03c5ede39d2222c270d1f612c47213bb0de70ac",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "create:block/bell_anim",
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#guided",
+      "3f57f47f239a113544ec42e3dd07019791f21122994a3e420e15028c64f8c95c"
+    ],
+    [
+      "material",
+      "materials/brass.json",
+      "7cd984435f6cf55e65b262703adee9b44398d34dac67680a30edf5db7e502123"
+    ],
+    [
+      "material",
+      "materials/forged_iron.json",
+      "5f37adbc6eb5eac70f7d392fa67fe2ffe724f1e4074a74facb3db9e632442468"
+    ],
+    [
+      "family",
+      "families/machinery.create.json",
+      "3f47bc5351c05e1d916dc482f2c20c0346b12ff5a69e7636f55d15e1095f4cd8"
+    ],
+    [
+      "object",
+      "descriptions/create/block/bell_anim.json",
+      "84ec5f421887e4bfd2cd2e1382c220d7a7180eae681dc880c142b238c82610dc"
+    ],
+    [
+      "face",
+      "descriptions/create/block/bell_anim.json",
+      "382b4705ce77221bb07290a736a10abc598d063922ca225ad7112f1cf46e973f"
+    ],
+    [
+      "preserve",
+      "descriptions/create/block/bell_anim.json",
+      "a3b9df08bd831fb0ba421037ec852642803dccd4bc9d71cf6766f3851e21635e"
+    ],
+    [
+      "avoid",
+      "descriptions/create/block/bell_anim.json",
+      "f73d81c9b5fada16e350ff160334f4fc8757f5abbdca60b5b433b6ac1e3e6d6d"
+    ]
+  ],
+  "saved": "2026-12-25T09:41:51",
+  "sha256": "3524a1411d3c8e51d674455921463cefeb05be2e58601df34acdec29e287bb46",
+  "sheet": "create-block-machinery.create-guided-002",
+  "size": [
+    1024,
+    1024
+  ],
+  "style": "copper-canvas",
+  "target": "create:block/bell_anim",
+  "tint": false,
+  "wrap": false
+}

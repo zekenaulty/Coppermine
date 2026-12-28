@@ -1,0 +1,88 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "checks": {
+    "dark_intrusion": 0.0,
+    "face": {
+      "head": [
+        0.368,
+        0.739,
+        0,
+        -1
+      ]
+    },
+    "grid": 1.1,
+    "magenta": 0.0
+  },
+  "job": "957808aed5cbc3f1d26ba7ab55de41156c667a51e1470e6611f3394222ddd009",
+  "kind": "guided",
+  "layout": "traced: enlarged minecraft:entity/fox/snow_fox from minecraft_1.21.1_client.jar",
+  "object": "minecraft:entity/fox/snow_fox",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-entity.json",
+  "prompt_sha256": "b2eeabea7615f0dfc23b5f3a501a773a2d521f31709f1f9f18a4f3f87ffc3606",
+  "resource": "minecraft:entity/fox/snow_fox",
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#guided",
+      "3f57f47f239a113544ec42e3dd07019791f21122994a3e420e15028c64f8c95c"
+    ],
+    [
+      "material",
+      "materials/wool.json",
+      "98d4179516d36221fdae925a0a0605cbfa0b8b3b3e80c29becde701123ee67b4"
+    ],
+    [
+      "material",
+      "materials/hide.json",
+      "c855671f1338fd5f37ffa47d3ed9063059b5fc63df32cd063879e86298c0740a"
+    ],
+    [
+      "material",
+      "materials/organic.json",
+      "3f65a9e51304f74fc3789e2ec15919faa3f857d4358f4325303ca1fb5de6adf2"
+    ],
+    [
+      "family",
+      "families/creatures.beasts.json",
+      "c0573554242d6511c23f307f4912a1c23ce6a30873ec076928e625082489c60f"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/entity/fox/snow_fox.json",
+      "cf5934e4fe0e212c642e080f695c800b5e82412723f3c510433559cde5cfbc1d"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/entity/fox/snow_fox.json",
+      "9c3db2cdaa1b5fc57f073e7c7c437a1b2cb0b479e90350d6f0a55b0c5722d71d"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/entity/fox/snow_fox.json",
+      "e520cd8522f25e4a69074e0151f478aa7189e544d315ed81cd4ef91f26d8c2ae"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/entity/fox/snow_fox.json",
+      "4caa2053962afbfbacd93b710d56dad6e45d92cc4be774427ba35af6c7c18f84"
+    ]
+  ],
+  "saved": "2026-12-25T02:32:15",
+  "sha256": "779512befc617fce3881c5731257e4da39295e70daba39651fb2c2a0b8c49e86",
+  "size": [
+    1024,
+    1024
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:entity/fox/snow_fox",
+  "tint": false,
+  "wrap": false
+}

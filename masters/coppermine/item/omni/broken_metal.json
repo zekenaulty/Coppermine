@@ -1,0 +1,96 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.0,
+  "canvas": "2048x2048",
+  "cell": 9,
+  "cell_sha256": "7f09dd087a0aec2541959e1d52b9e1b8ca3ee55b6554f1882b28fcea8f4b3805",
+  "checks": {
+    "dark_intrusion": 0.0,
+    "grid": 1.0,
+    "magenta": 0.0
+  },
+  "crop": [
+    1385,
+    1385,
+    2025,
+    2025
+  ],
+  "grid": "3x3",
+  "job": "3f72532054a46161b12d6e2191672846e4ec56438f263af87553f13421c05e0a",
+  "kind": "silhouette",
+  "layout": "shape only: alpha of coppermine:item/omni/broken_metal from coppermine",
+  "object": "coppermine:item/omni/broken_metal",
+  "origin": "coppermine",
+  "plan": "coppermine-item.json",
+  "prompt_sha256": "ed2340f0ccfaa4a0f96d13c7db014aba557131ee67f54def78922227c4a08dc1",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "coppermine:item/omni/broken_metal",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/iron.json",
+      "a15bb43c4222acad11863976ba055ffc1dc1ff647170932a9b47be609a42c90e"
+    ],
+    [
+      "material",
+      "materials/copper.json",
+      "11cdc0138aafca9f29cfa4e3bd57747be637ee9d6fa6a784d16d8dd0fb8269bd"
+    ],
+    [
+      "material",
+      "materials/andesite_alloy.json",
+      "9e630f713954d004f41b5a320b8c5ad8e560d5ecff1d574123218370e16201cf"
+    ],
+    [
+      "family",
+      "families/items.goods.json",
+      "fe38228cf4e4ad37b7834be5edbae2daa6dca16654cdb88f0f900aab11ca3756"
+    ],
+    [
+      "object",
+      "descriptions/coppermine/item/omni/broken_metal.json",
+      "fe042566e1eb34bc2ccfa8f9fba55eac6002924af7e9b498c4b3889756d2e4e4"
+    ],
+    [
+      "face",
+      "descriptions/coppermine/item/omni/broken_metal.json",
+      "022a3f2631edca678f8190dbf55db777ee2baee3ae7a4b3987c0b31a79c0caa6"
+    ],
+    [
+      "preserve",
+      "descriptions/coppermine/item/omni/broken_metal.json",
+      "185dbe3b3a29c9492962592b6b799dab2995a6255c27853d3c4bca7de43f429f"
+    ],
+    [
+      "avoid",
+      "descriptions/coppermine/item/omni/broken_metal.json",
+      "f7be6122b4510cc231a25bed0a5abf06bbbba79a4647be894e5ca4b55b557d65"
+    ]
+  ],
+  "saved": "2026-12-23T16:00:54",
+  "sha256": "93c2cd30e3ee30486f44bfc77023d0a0013530d07053bc360720ecef11c7954a",
+  "sheet": "coppermine-item-items.goods-silhouette-003",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "coppermine:item/omni/broken_metal",
+  "tint": true,
+  "wrap": false
+}

@@ -1,0 +1,70 @@
+{
+  "alpha": false,
+  "anchors": [],
+  "calibrate": 0.6,
+  "checks": {
+    "dark_intrusion": 0.0215,
+    "grid": 1.02,
+    "magenta": 0.0
+  },
+  "job": "c70fbcba05878a3745c8b9ead7ae827cf294515aa205a8f3bf556a5e2376233e",
+  "kind": "guided",
+  "layout": "traced: enlarged minecraft:block/red_nether_bricks from minecraft_1.21.1_client.jar",
+  "object": "minecraft:block/red_nether_bricks",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-block.json",
+  "prompt_sha256": "bd60d5f44ee0b1c42fcda3ba250c05b558765d013f3170bbae67063b18109e49",
+  "resource": "minecraft:block/red_nether_bricks",
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#guided",
+      "3f57f47f239a113544ec42e3dd07019791f21122994a3e420e15028c64f8c95c"
+    ],
+    [
+      "material",
+      "materials/netherrack.json",
+      "71a9d14dc41a6a95858707eec1399edb40a58cf469a19ee0bc77cd3338e09546"
+    ],
+    [
+      "family",
+      "families/architecture.masonry.json",
+      "048b1eccf3bc28a4501cd60ef9d892e3d83fe09271bd7504a2aabf0b1f9ec5dd"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/block/red_nether_bricks.json",
+      "353157690f0519e71b159454e23d2a02e26e63b7c55323f123f4a2eb601c88de"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/block/red_nether_bricks.json",
+      "eb7ee008745abbf85c88e9eac95ca796ff7139d190be59b9c9ae31b7499c0dde"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/block/red_nether_bricks.json",
+      "5da6449d4565f6147422f365e16ce2dcd49d16241949bd4039af59861b81fe44"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/block/red_nether_bricks.json",
+      "134113898733cb9ce85753c479fa74b1cc72aae58518e6187480e1b378f7b719"
+    ]
+  ],
+  "saved": "2026-12-24T14:33:59",
+  "sha256": "c79b3cf656630a06f6bff0de78b0c775fb0dda61aaabbe01607eb14930076815",
+  "size": [
+    1024,
+    1024
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:block/red_nether_bricks",
+  "tint": false,
+  "wrap": false
+}

@@ -1,0 +1,110 @@
+{
+  "alpha": false,
+  "anchors": [],
+  "calibrate": 0.0,
+  "checks": {
+    "dark_intrusion": 0.0038,
+    "grid": 1.69,
+    "magenta": 0.0
+  },
+  "job": "46c11ee5552936ba9430a0c320889cf885a5b3958410705af9f52351ebfce105",
+  "kind": "guided",
+  "layout": "traced: enlarged coppermine:item/flintlock/atlas from coppermine",
+  "object": "coppermine:item/flintlock/atlas",
+  "origin": "coppermine",
+  "plan": "coppermine-item.json",
+  "prompt_sha256": "0acc5501ab515c3932333424e303d5933591af2be9257024b2d4c3ccfdca34ab",
+  "resource": "coppermine:item/flintlock/atlas",
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#guided",
+      "3f57f47f239a113544ec42e3dd07019791f21122994a3e420e15028c64f8c95c"
+    ],
+    [
+      "material",
+      "materials/paper.json",
+      "fc6587d65701466ae5e33bb4fceaa91f298f3b254c4f9a31fda2434f82c8e02f"
+    ],
+    [
+      "material",
+      "materials/honey_oak.json",
+      "da69e63520ac56dfcbf1c043d784b4164fdea0fbe13552fd5d06217a5379c88a"
+    ],
+    [
+      "material",
+      "materials/stone.json",
+      "9cc35d0428ad8bf0c2bc84b261fc7c89c9757f4251f243abce25e0fd00e4d516"
+    ],
+    [
+      "material",
+      "materials/iron.json",
+      "a15bb43c4222acad11863976ba055ffc1dc1ff647170932a9b47be609a42c90e"
+    ],
+    [
+      "material",
+      "materials/brass.json",
+      "7cd984435f6cf55e65b262703adee9b44398d34dac67680a30edf5db7e502123"
+    ],
+    [
+      "material",
+      "materials/copper.json",
+      "11cdc0138aafca9f29cfa4e3bd57747be637ee9d6fa6a784d16d8dd0fb8269bd"
+    ],
+    [
+      "material",
+      "materials/gold.json",
+      "232afbfb7dbbad948613f6d9028fa93c20896f933cd7dd8304086c84c57090d0"
+    ],
+    [
+      "material",
+      "materials/glass.json",
+      "313036c94a87301ce184c808fb3aceab8d705b0443b6d847d34d976d57330865"
+    ],
+    [
+      "material",
+      "materials/redstone.json",
+      "2a32cbff77877b3957547ed0dc7c29cf6eb8f5c701435fc885568bb32892712a"
+    ],
+    [
+      "family",
+      "families/items.materials.json",
+      "107e0f7a7ddf955e0cffa23af6cda7b90806cc68bdf57684f43850e7cf123506"
+    ],
+    [
+      "object",
+      "descriptions/coppermine/item/flintlock/atlas.json",
+      "4e59023d2cd8d696cb347687c8da2d353ad666c2aff04f17868b79e8b88eef72"
+    ],
+    [
+      "face",
+      "descriptions/coppermine/item/flintlock/atlas.json",
+      "a1b84b1d506622d369a451e572919336e78369f0497407b96fb91b9cc9b2fec4"
+    ],
+    [
+      "preserve",
+      "descriptions/coppermine/item/flintlock/atlas.json",
+      "b7e643213b828bc91fc951a9ee9f36e57495b1b3a3f7870c1ecfcf722d439b03"
+    ],
+    [
+      "avoid",
+      "descriptions/coppermine/item/flintlock/atlas.json",
+      "c40114e0e37750aff668690a7bef0342635bf51fbf2d1395f45df54f8480e4f4"
+    ]
+  ],
+  "saved": "2026-12-23T16:04:07",
+  "sha256": "c3890691916fbc95dcf0137eab1045bebeb12b278c5bb5bca5939333db0ba4fe",
+  "size": [
+    1024,
+    1024
+  ],
+  "style": "copper-canvas",
+  "target": "coppermine:item/flintlock/atlas",
+  "tint": false,
+  "wrap": false
+}

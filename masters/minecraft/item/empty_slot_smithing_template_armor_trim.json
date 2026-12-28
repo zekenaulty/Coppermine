@@ -1,0 +1,86 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "canvas": "2048x2048",
+  "cell": 6,
+  "cell_sha256": "25c46318a45667f5530f79e851ea4a27e2e5c2b2f6463b6e83b1d2e4b182277b",
+  "checks": {
+    "dark_intrusion": 0.0028,
+    "grid": 2.05,
+    "magenta": 0.0
+  },
+  "crop": [
+    1385,
+    703,
+    2025,
+    1343
+  ],
+  "grid": "3x3",
+  "job": "9dcebf02f413ec1663f44ec9b32768914516e61ee56c7a6af910dac22c1a4635",
+  "kind": "silhouette",
+  "layout": "shape only: alpha of minecraft:item/empty_slot_smithing_template_armor_trim from minecraft_1.21.1_client.jar",
+  "object": "minecraft:item/empty_slot_smithing_template_armor_trim",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-item.json",
+  "prompt_sha256": "e1b8be8405b83fd890b0d136732395aa4077432a8098529c7176d832f1ad79e5",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "minecraft:item/empty_slot_smithing_template_armor_trim",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/paper.json",
+      "fc6587d65701466ae5e33bb4fceaa91f298f3b254c4f9a31fda2434f82c8e02f"
+    ],
+    [
+      "family",
+      "families/items.goods.json",
+      "fe38228cf4e4ad37b7834be5edbae2daa6dca16654cdb88f0f900aab11ca3756"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/item/empty_slot_smithing_template_armor_trim.json",
+      "0580654f0d4bb5422c36ead35e27f30a8b19a8c11ae81e7aa79e72fce17c0899"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/item/empty_slot_smithing_template_armor_trim.json",
+      "ead1c02ce3203f9fb62281e41049e06260ad6ed52a681b441fc49aeebbc283cd"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/item/empty_slot_smithing_template_armor_trim.json",
+      "e667beb46c7910bc5d468382eff77042d272cf262ec4f6e11e3217c91156e7a1"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/item/empty_slot_smithing_template_armor_trim.json",
+      "4f13a95379092ce0bce6232bbdfe40405c67edb9f92188e155c5212552047765"
+    ]
+  ],
+  "saved": "2026-12-24T06:51:17",
+  "sha256": "029714aa7b457deeeec4ad507ccdb51c3e39b13143a50cd4a2eb088e0075bd21",
+  "sheet": "minecraft-item-items.goods-silhouette-014",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:item/empty_slot_smithing_template_armor_trim",
+  "tint": true,
+  "wrap": false
+}

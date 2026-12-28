@@ -1,0 +1,96 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.0,
+  "canvas": "2048x2048",
+  "cell": 5,
+  "cell_sha256": "281435bb8dbc9702b114c200ef96018e83d7676c0f56d2584156adda3e59c4df",
+  "checks": {
+    "dark_intrusion": 0.0214,
+    "grid": 1.16,
+    "magenta": 0.0
+  },
+  "crop": [
+    703,
+    703,
+    1343,
+    1343
+  ],
+  "grid": "3x3",
+  "job": "3975fb359baf3cd0e6a66eeabed4578b008a3954984e30c96d65c909b34da3f0",
+  "kind": "silhouette",
+  "layout": "shape only: alpha of coppermine:item/five_stage_gear_train from coppermine",
+  "object": "coppermine:item/five_stage_gear_train",
+  "origin": "coppermine",
+  "plan": "coppermine-item.json",
+  "prompt_sha256": "201d74f7531ff3334dc05a5e8406686f57d8c305a2a766d840ac0dce7327fd85",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "coppermine:item/five_stage_gear_train",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/copper.json",
+      "11cdc0138aafca9f29cfa4e3bd57747be637ee9d6fa6a784d16d8dd0fb8269bd"
+    ],
+    [
+      "material",
+      "materials/forged_iron.json",
+      "5f37adbc6eb5eac70f7d392fa67fe2ffe724f1e4074a74facb3db9e632442468"
+    ],
+    [
+      "material",
+      "materials/andesite_alloy.json",
+      "9e630f713954d004f41b5a320b8c5ad8e560d5ecff1d574123218370e16201cf"
+    ],
+    [
+      "family",
+      "families/machinery.coppermine.json",
+      "488a55c9ae595f3bb1669245ce8a7f18ed9da43fe9570c2dc5840dfa693782ef"
+    ],
+    [
+      "object",
+      "descriptions/coppermine/item/five_stage_gear_train.json",
+      "4e6fbf835668aa6076b50a561cbcd8def06f25ed380a0ca1a43192d5798b1773"
+    ],
+    [
+      "face",
+      "descriptions/coppermine/item/five_stage_gear_train.json",
+      "5149b7f80df107eda90d853b891a7f1dd0daf245ca1b1b88e4b8e5ecc876bef7"
+    ],
+    [
+      "preserve",
+      "descriptions/coppermine/item/five_stage_gear_train.json",
+      "7247e11a5b6774cd7b6724aee5d11ced6c6f7c515ed3531652ef421da7dff5c3"
+    ],
+    [
+      "avoid",
+      "descriptions/coppermine/item/five_stage_gear_train.json",
+      "f10965014d6f4b35f827ea923f70c8813b48610f528217cc55e686885afabeb3"
+    ]
+  ],
+  "saved": "2026-12-23T16:02:18",
+  "sha256": "4e339c55b290973a050a75f2c1cfd948fe6cfc9711b2b12ea28f7277d04004a6",
+  "sheet": "coppermine-item-machinery.coppermine-silhouette-001",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "coppermine:item/five_stage_gear_train",
+  "tint": false,
+  "wrap": false
+}

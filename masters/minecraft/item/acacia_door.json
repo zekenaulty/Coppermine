@@ -1,0 +1,75 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "checks": {
+    "dark_intrusion": 0.0042,
+    "grid": 1.06,
+    "magenta": 0.0
+  },
+  "job": "82152793c17eaf49e0a2fd8bc2c29ab827df81b995f5abc3b971e143f7b66c57",
+  "kind": "silhouette",
+  "layout": "shape only: alpha of minecraft:item/acacia_door from minecraft_1.21.1_client.jar",
+  "object": "minecraft:block/acacia_door",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-block.json",
+  "prompt_sha256": "ea9543c758ac206fc1ace00053846adc0912d23ad17ffcb33ba62485ce606639",
+  "resource": "minecraft:item/acacia_door",
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#silhouette",
+      "22c2c27e0e11e7b66cb0e124b911e1a4cb34a2c7320eac7053bae8260ee878a8"
+    ],
+    [
+      "material",
+      "materials/honey_oak.json",
+      "da69e63520ac56dfcbf1c043d784b4164fdea0fbe13552fd5d06217a5379c88a"
+    ],
+    [
+      "material",
+      "materials/stone.json",
+      "9cc35d0428ad8bf0c2bc84b261fc7c89c9757f4251f243abce25e0fd00e4d516"
+    ],
+    [
+      "family",
+      "families/architecture.doors.json",
+      "0a917ceeb7cd9783f9c8877a0e00198f55039c0befbe31c939802b02e076acf2"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/block/acacia_door.json",
+      "ec06f56019e9cc657ea356410483b12bc72ea90b6215a58e0105a708171d2bee"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/block/acacia_door.json",
+      "84e9aaadf9f2f8241c9ef8ff5cdf133cd0b48b0b184e091ba658c705d7be5f8f"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/block/acacia_door.json",
+      "5b311a4e77af5a5cfdc689ce90311bddffe07cdd187a3e52aa4da3074c97d1e0"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/block/acacia_door.json",
+      "507a8f6e399dd2d1b146da49dca8300db7e575ac0c6564a9c11b2300de168fb4"
+    ]
+  ],
+  "saved": "2026-12-24T12:16:49",
+  "sha256": "73a80f758b51baad72ab4e263249f3bd11870ba23d0a718116d41da1d5d3034a",
+  "size": [
+    1024,
+    1024
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:item/acacia_door",
+  "tint": false,
+  "wrap": false
+}

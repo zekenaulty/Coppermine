@@ -1,0 +1,100 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.5,
+  "canvas": "2048x2048",
+  "cell": 1,
+  "cell_sha256": "58a3bf2361ce7e9bde781790d87e6c028f4b14b41406fcc7768e1c5be6ff9d02",
+  "checks": {
+    "dark_intrusion": 0.0093,
+    "magenta": 0.0
+  },
+  "crop": [
+    21,
+    21,
+    661,
+    661
+  ],
+  "grid": "3x3",
+  "job": "1a349537784d9d7ab9ae280371e270494836356658760265bd007909e4b441a7",
+  "kind": "guided",
+  "layout": "traced: enlarged create:block/valve_closed from create-1.21.1-6.0.10.jar",
+  "object": "create:block/valve_closed",
+  "origin": "create-1.21.1-6.0.10.jar",
+  "plan": "create-block.json",
+  "prompt_sha256": "ae7a512164e90cfe53ebc30e20623290830cd6fd963251b24cf48bfc1e803ea4",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "create:block/valve_closed",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/andesite_alloy.json",
+      "9e630f713954d004f41b5a320b8c5ad8e560d5ecff1d574123218370e16201cf"
+    ],
+    [
+      "material",
+      "materials/brass.json",
+      "7cd984435f6cf55e65b262703adee9b44398d34dac67680a30edf5db7e502123"
+    ],
+    [
+      "material",
+      "materials/copper.json",
+      "11cdc0138aafca9f29cfa4e3bd57747be637ee9d6fa6a784d16d8dd0fb8269bd"
+    ],
+    [
+      "material",
+      "materials/iron.json",
+      "a15bb43c4222acad11863976ba055ffc1dc1ff647170932a9b47be609a42c90e"
+    ],
+    [
+      "family",
+      "families/machinery.create.json",
+      "3f47bc5351c05e1d916dc482f2c20c0346b12ff5a69e7636f55d15e1095f4cd8"
+    ],
+    [
+      "object",
+      "descriptions/create/block/valve_closed.json",
+      "7b7fdb39658d814e2cf0c7e01b14b9a61249af151c4a3b0a2a05ba4bd156c0bd"
+    ],
+    [
+      "face",
+      "descriptions/create/block/valve_closed.json",
+      "3e800fff26c587e026d58c3d0f9054241a8117022fc097793fac90abaf0c0bb5"
+    ],
+    [
+      "preserve",
+      "descriptions/create/block/valve_closed.json",
+      "0d017f2220af0c45801d2ace370ab2011d9a50e72edce11fc04d53a8e8cad455"
+    ],
+    [
+      "avoid",
+      "descriptions/create/block/valve_closed.json",
+      "d8456447b880c4de5fa8860561c3949291a7a12aaab87ca47fc876eab2f50af3"
+    ]
+  ],
+  "saved": "2026-12-23T13:51:45",
+  "sha256": "878e67719eef8c31b5c89308a0a0130b2853f6ac490fe748de967d6827502abc",
+  "sheet": "create-block-machinery.create-guided-033",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "create:block/valve_closed",
+  "tint": false,
+  "wrap": false
+}

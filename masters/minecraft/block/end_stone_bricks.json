@@ -1,0 +1,75 @@
+{
+  "alpha": false,
+  "anchors": [],
+  "calibrate": 0.6,
+  "checks": {
+    "dark_intrusion": 0.0,
+    "grid": 1.18,
+    "magenta": 0.0
+  },
+  "job": "077861b7ea2d16867b2c2c80ac9aa4baca6c1a54e2d986cc1051991cc58cc840",
+  "kind": "guided",
+  "layout": "traced: enlarged minecraft:block/end_stone_bricks from minecraft_1.21.1_client.jar",
+  "object": "minecraft:block/end_stone_bricks",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-block.json",
+  "prompt_sha256": "dc119de4c8f1e3ab2a6cc00c5b10e2a10616483ba428f2f4b4b85dc248f8a862",
+  "resource": "minecraft:block/end_stone_bricks",
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#guided",
+      "3f57f47f239a113544ec42e3dd07019791f21122994a3e420e15028c64f8c95c"
+    ],
+    [
+      "material",
+      "materials/end_stone.json",
+      "834407206f863eb1865c7a3c0821fec90061a64db87ae1b37b4f64942694a5f7"
+    ],
+    [
+      "material",
+      "materials/stone_brick.json",
+      "27f369476e7d918e65393d64a3fd46fb078abe289c806cf4dbe4ba3e97531de1"
+    ],
+    [
+      "family",
+      "families/architecture.masonry.json",
+      "048b1eccf3bc28a4501cd60ef9d892e3d83fe09271bd7504a2aabf0b1f9ec5dd"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/block/end_stone_bricks.json",
+      "0fbbacd578cc05be7f19c27355077084fa6f0f7a404100390ae03963e57e5bb0"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/block/end_stone_bricks.json",
+      "e4e277a004db136c328787838f88966aa0754a11398dece5237b3c472fd0b3ca"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/block/end_stone_bricks.json",
+      "5b88fd4323ce820965665716ceb73afbd56d57530cc48ec90af735f121076393"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/block/end_stone_bricks.json",
+      "24ba977f019389342d22cdc7a69a215c5307310bc05af2eedcd29c91aca87a6f"
+    ]
+  ],
+  "saved": "2026-12-24T13:27:06",
+  "sha256": "653f55db7ecec524526657d3aac24d9d53cd6901c8178083110e85137d6c3a33",
+  "size": [
+    1024,
+    1024
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:block/end_stone_bricks",
+  "tint": false,
+  "wrap": false
+}

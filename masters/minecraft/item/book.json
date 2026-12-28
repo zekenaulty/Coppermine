@@ -1,0 +1,91 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "canvas": "2048x2048",
+  "cell": 3,
+  "cell_sha256": "bc2bfc879090e0d5ae5367a5c93c2696893e5251dee9f61aa65b2082d9c184e2",
+  "checks": {
+    "dark_intrusion": 0.0002,
+    "grid": 1.06,
+    "magenta": 0.0
+  },
+  "crop": [
+    1385,
+    21,
+    2025,
+    661
+  ],
+  "grid": "3x3",
+  "job": "736913fab137acb4ff6db8ed3819570b808f554cb580d8ec53e86769c6686701",
+  "kind": "silhouette",
+  "layout": "shape only: alpha of minecraft:item/book from minecraft_1.21.1_client.jar",
+  "object": "minecraft:item/book",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-item.json",
+  "prompt_sha256": "0ca601d1d1f9f0decd76098e0193ecff06751846ec8fa6479dc6d84ea89a7f41",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "minecraft:item/book",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/paper.json",
+      "fc6587d65701466ae5e33bb4fceaa91f298f3b254c4f9a31fda2434f82c8e02f"
+    ],
+    [
+      "material",
+      "materials/leather.json",
+      "6cf481dbffede4207a65c52e0d076062e4d97ab6b3ef1265a7f700592181c1b3"
+    ],
+    [
+      "family",
+      "families/items.goods.json",
+      "fe38228cf4e4ad37b7834be5edbae2daa6dca16654cdb88f0f900aab11ca3756"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/item/book.json",
+      "1a567107c445a9c0b228b7770605942792b2c6910dda4d2a4c9048b4a0962971"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/item/book.json",
+      "1b524aedb81ee81ff1f4827c8e4b08bf837836b61734f690db2667a4c06c9fba"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/item/book.json",
+      "06f73bd4f6641aa8b15f6b88039fef905d16511a21c47a4ceb1b94333fb482dc"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/item/book.json",
+      "c9e36a3432b386817518ec94dac6a0e7f03b7d53e424b18de7c41c3370c85b5f"
+    ]
+  ],
+  "saved": "2026-12-24T06:50:25",
+  "sha256": "ee29f669e36b8de81dae11db3dd4eb0fd16907e0b1e0dbf96a2aa549a57763dc",
+  "sheet": "minecraft-item-items.goods-silhouette-002",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:item/book",
+  "tint": false,
+  "wrap": false
+}

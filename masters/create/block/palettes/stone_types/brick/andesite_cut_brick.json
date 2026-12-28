@@ -1,0 +1,70 @@
+{
+  "alpha": false,
+  "anchors": [],
+  "calibrate": 0.6,
+  "checks": {
+    "dark_intrusion": 0.0003,
+    "grid": 1.37,
+    "magenta": 0.0
+  },
+  "job": "1409536f1a9288c7c19744eb4e7795636537a77d92799789f3cd88928260c894",
+  "kind": "guided",
+  "layout": "traced: enlarged create:block/palettes/stone_types/brick/andesite_cut_brick from create-1.21.1-6.0.10.jar",
+  "object": "create:block/palettes/stone_types/brick/andesite_cut_brick",
+  "origin": "create-1.21.1-6.0.10.jar",
+  "plan": "create-block.json",
+  "prompt_sha256": "23a039d70a4bd198265c5b08ddb9d57699b59e09f3c35a8e68fad4cf9c384c31",
+  "resource": "create:block/palettes/stone_types/brick/andesite_cut_brick",
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#guided",
+      "3f57f47f239a113544ec42e3dd07019791f21122994a3e420e15028c64f8c95c"
+    ],
+    [
+      "material",
+      "materials/stone.json",
+      "9cc35d0428ad8bf0c2bc84b261fc7c89c9757f4251f243abce25e0fd00e4d516"
+    ],
+    [
+      "family",
+      "families/architecture.masonry.json",
+      "048b1eccf3bc28a4501cd60ef9d892e3d83fe09271bd7504a2aabf0b1f9ec5dd"
+    ],
+    [
+      "object",
+      "descriptions/create/block/palettes/stone_types/brick/andesite_cut_brick.json",
+      "ca76d3e344b7e2a9229d02aea805862e47f3e9135a9765daba3627275a03faa9"
+    ],
+    [
+      "face",
+      "descriptions/create/block/palettes/stone_types/brick/andesite_cut_brick.json",
+      "a45a322ed4ca595f307823e26065e8c260b969d2be91c3a84d2321ec0cbcb775"
+    ],
+    [
+      "preserve",
+      "descriptions/create/block/palettes/stone_types/brick/andesite_cut_brick.json",
+      "3bb0caf84dac9b442fc6c66b2b447dec9c65d197885ed32529e8d42846a63648"
+    ],
+    [
+      "avoid",
+      "descriptions/create/block/palettes/stone_types/brick/andesite_cut_brick.json",
+      "a1ad91875dd25212cfede3bd273d1b70bc33d3fc4842396d5ff8e0876dd68c22"
+    ]
+  ],
+  "saved": "2026-12-23T15:40:13",
+  "sha256": "4ac8e206cee66cd81cea0fe22dda17970460cbed1ccc0eaf3ed5f8bbfcf2654d",
+  "size": [
+    1024,
+    1024
+  ],
+  "style": "copper-canvas",
+  "target": "create:block/palettes/stone_types/brick/andesite_cut_brick",
+  "tint": false,
+  "wrap": false
+}

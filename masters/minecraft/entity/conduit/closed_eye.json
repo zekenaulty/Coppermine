@@ -1,0 +1,72 @@
+{
+  "alpha": true,
+  "anchors": [
+    "minecraft:entity/conduit/base"
+  ],
+  "calibrate": 0.6,
+  "checks": {
+    "dark_intrusion": 0.0052,
+    "grid": 6.5,
+    "magenta": 0.0
+  },
+  "job": "827465cfdacc2cee8c573c8b927ed1c3c15e0c653451de00976855f5bd225adc",
+  "kind": "guided",
+  "layout": "face-work sheet: faces of minecraft:entity/conduit/closed_eye from minecraft_1.21.1_client.jar, packed back to their UVs",
+  "object": "minecraft:entity/conduit/closed_eye",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-entity.json",
+  "prompt_sha256": "db145db94a92a13761dab58ac5eb302414b75a34c18d06354b4cd12f0491b61b",
+  "resource": "minecraft:entity/conduit/closed_eye",
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#facesheet",
+      "634de95f650ecf3c24ed29a2c3dd3814dd4cfd7e93f980c1f73717930b8ed071"
+    ],
+    [
+      "material",
+      "materials/crystal.json",
+      "830df3c362afe37f2fc0fb71c7b6f6d723b1dedb456305ee41b9aeb46ba4e59d"
+    ],
+    [
+      "family",
+      "families/architecture.models.json",
+      "9b853edef624dcfe71a726f25365e4561a1baae2a2cfd9216b02727bfd6e30e0"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/entity/conduit/closed_eye.json",
+      "3d971366f19b7ec1d21e46376f4cf23e91364b7c5a4f9b0ac2099b35622982b7"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/entity/conduit/closed_eye.json",
+      "d4e2dbe780f879a6ebc1373ad5fa6edbfa37c1916cfb8db827b0c8aa367bcf15"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/entity/conduit/closed_eye.json",
+      "24dfa7cf946255cf907e0a83cf45ae1fd4c9e944524382b57110b54ae73e6e06"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/entity/conduit/closed_eye.json",
+      "a527551178087ea639769b92a9b3bb19cd25dd2778657fba99f1ed2008ea4e65"
+    ]
+  ],
+  "saved": "2026-12-24T01:10:30",
+  "sha256": "34f1900783f0b153aa6d5fc350d15c7638705f5252fb7450b1fbd3b93fa93744",
+  "size": [
+    1024,
+    1024
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:entity/conduit/closed_eye",
+  "tint": false,
+  "wrap": false
+}

@@ -1,0 +1,86 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "canvas": "2048x2048",
+  "cell": 8,
+  "cell_sha256": "12ae36ed111232726811fe41150b3e056ac5605b943b7236bfded782db9a0e4a",
+  "checks": {
+    "dark_intrusion": 0.0017,
+    "grid": 1.38,
+    "magenta": 0.0
+  },
+  "crop": [
+    703,
+    1385,
+    1343,
+    2025
+  ],
+  "grid": "3x3",
+  "job": "207cda739be45c94d101912df8bbad21ca7cfb956eaaf17379502a21c7fd47a5",
+  "kind": "silhouette",
+  "layout": "shape only: alpha of minecraft:item/egg from minecraft_1.21.1_client.jar",
+  "object": "minecraft:item/egg",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-item.json",
+  "prompt_sha256": "23a7adb204ad8b0e5b54563cde121c0a6b5d45be3a3d76fdc767616f14694587",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "minecraft:item/egg",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/organic.json",
+      "3f65a9e51304f74fc3789e2ec15919faa3f857d4358f4325303ca1fb5de6adf2"
+    ],
+    [
+      "family",
+      "families/items.goods.json",
+      "fe38228cf4e4ad37b7834be5edbae2daa6dca16654cdb88f0f900aab11ca3756"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/item/egg.json",
+      "1a6b02a9f5cd7368287098f96b318abfc0f69f8de23c07e23d6b8bcb65c48730"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/item/egg.json",
+      "71df4e512e3df3975dc126bb230f45fae2b02a2ac0e7286eebbe843da32f97f9"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/item/egg.json",
+      "4ef32e8a17ccbe044a622b508d307c30e8e0640fdd016da0fd831e345dcf40d7"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/item/egg.json",
+      "6ff3edc24f4798d0547b9e556efb7f17671aa77a93b786f41711918559140bdb"
+    ]
+  ],
+  "saved": "2026-12-24T06:51:15",
+  "sha256": "eefcaa3ff4ea611d390f14c0cea083624e9db4be55e7d2a63665157e7fdc80ab",
+  "sheet": "minecraft-item-items.goods-silhouette-013",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:item/egg",
+  "tint": false,
+  "wrap": false
+}

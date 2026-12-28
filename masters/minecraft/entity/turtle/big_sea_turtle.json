@@ -1,0 +1,87 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "checks": {
+    "dark_intrusion": 0.0023,
+    "face": {
+      "head": [
+        0.363,
+        0.521,
+        -3,
+        0
+      ]
+    },
+    "magenta": 0.0
+  },
+  "job": "f1b342344a48a41540f0bcf8a6bcea34e938e39a088519e18820c7a213a2bf92",
+  "kind": "guided",
+  "layout": "traced: enlarged minecraft:entity/turtle/big_sea_turtle from minecraft_1.21.1_client.jar",
+  "object": "minecraft:entity/turtle/big_sea_turtle",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-entity.json",
+  "prompt_sha256": "1a528e28a0a12a88c9880ad880b5adffbdc5ced7e98d90b71710ae23df7b3400",
+  "resource": "minecraft:entity/turtle/big_sea_turtle",
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#guided",
+      "3f57f47f239a113544ec42e3dd07019791f21122994a3e420e15028c64f8c95c"
+    ],
+    [
+      "material",
+      "materials/hide.json",
+      "c855671f1338fd5f37ffa47d3ed9063059b5fc63df32cd063879e86298c0740a"
+    ],
+    [
+      "material",
+      "materials/organic.json",
+      "3f65a9e51304f74fc3789e2ec15919faa3f857d4358f4325303ca1fb5de6adf2"
+    ],
+    [
+      "material",
+      "materials/bone.json",
+      "0fecea32195e8761337ace73dae71f3bafd00385133932f777bf739257af517d"
+    ],
+    [
+      "family",
+      "families/creatures.beasts.json",
+      "c0573554242d6511c23f307f4912a1c23ce6a30873ec076928e625082489c60f"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/entity/turtle/big_sea_turtle.json",
+      "dc3b8072bea4dbdf324049f41c805b730ab6a910f058ffd661666c42c4d6df04"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/entity/turtle/big_sea_turtle.json",
+      "696b8d0ce7fcbe9b3414936933ab00e0499d5c833861fc0dfa53aeeecdd98f1e"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/entity/turtle/big_sea_turtle.json",
+      "d2a02c51dcc56e7520ee74e347b1c6ea236d93825caea1abba2f650ada08def1"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/entity/turtle/big_sea_turtle.json",
+      "8f91eb29debfe7a4d43d4e1e4d286ee75531220874261913096ab5c018992704"
+    ]
+  ],
+  "saved": "2026-12-25T03:05:04",
+  "sha256": "1666d293a503b78c6ebbde864b3f88c9b2a26dbb01649853472482b2f29f2f6d",
+  "size": [
+    1024,
+    1024
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:entity/turtle/big_sea_turtle",
+  "tint": false,
+  "wrap": false
+}

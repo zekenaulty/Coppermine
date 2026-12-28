@@ -1,0 +1,91 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "canvas": "2048x2048",
+  "cell": 6,
+  "cell_sha256": "7b16c7ebe50f61eff579e7f26fcb973b296ce1a873602e5f1b04d5934ece4aba",
+  "checks": {
+    "dark_intrusion": 0.0001,
+    "grid": 1.2,
+    "magenta": 0.0
+  },
+  "crop": [
+    1385,
+    703,
+    2025,
+    1343
+  ],
+  "grid": "3x3",
+  "job": "b10b7f7dd7737524006924b9d480b4fd9f619d7da9f4930fc74fcd57468119bc",
+  "kind": "silhouette",
+  "layout": "shape only: alpha of minecraft:item/host_armor_trim_smithing_template from minecraft_1.21.1_client.jar",
+  "object": "minecraft:item/host_armor_trim_smithing_template",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-item.json",
+  "prompt_sha256": "f5abd88b02c745c9039d48e56be258515a88d51e49fa2fc50acff2a16ada059b",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "minecraft:item/host_armor_trim_smithing_template",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/forged_iron.json",
+      "5f37adbc6eb5eac70f7d392fa67fe2ffe724f1e4074a74facb3db9e632442468"
+    ],
+    [
+      "material",
+      "materials/copper.json",
+      "11cdc0138aafca9f29cfa4e3bd57747be637ee9d6fa6a784d16d8dd0fb8269bd"
+    ],
+    [
+      "family",
+      "families/items.goods.json",
+      "fe38228cf4e4ad37b7834be5edbae2daa6dca16654cdb88f0f900aab11ca3756"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/item/host_armor_trim_smithing_template.json",
+      "1e4a997d367620db7a858995319bc8b30a0e0bda71b6871751fa0f7a4c519705"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/item/host_armor_trim_smithing_template.json",
+      "d17a874b35b047c84844e3d4837421c777e7d64fc8de13ff1fb7bee0095bf31d"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/item/host_armor_trim_smithing_template.json",
+      "6be384331251d1640d85acd00ceea0c007feac0633877ad255184f31e025cac3"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/item/host_armor_trim_smithing_template.json",
+      "ea3d912bec7ed2101a4cf9dd260d30f21f170950675ee101e9cffcc7a8cfcdef"
+    ]
+  ],
+  "saved": "2026-12-24T06:51:30",
+  "sha256": "ed72dc1d03321a241fa089bbbdedd951299e43e058106128b8b5580221e7ae5e",
+  "sheet": "minecraft-item-items.goods-silhouette-017",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:item/host_armor_trim_smithing_template",
+  "tint": false,
+  "wrap": false
+}

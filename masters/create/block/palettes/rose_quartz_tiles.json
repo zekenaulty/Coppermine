@@ -1,0 +1,75 @@
+{
+  "alpha": false,
+  "anchors": [],
+  "calibrate": 0.6,
+  "checks": {
+    "dark_intrusion": 0.0,
+    "grid": 1.04,
+    "magenta": 0.0
+  },
+  "job": "5d8844b0267735a33c25e81c07b1c641853fec363641fbd8ec251fe1610e18a4",
+  "kind": "guided",
+  "layout": "traced: enlarged create:block/palettes/rose_quartz_tiles from create-1.21.1-6.0.10.jar",
+  "object": "create:block/rose_quartz_tiles",
+  "origin": "create-1.21.1-6.0.10.jar",
+  "plan": "create-block.json",
+  "prompt_sha256": "3f9f0e894c6d4cf743fa8fb0d4a082d191611bd615c3d3d4f263aa23cb2d74c1",
+  "resource": "create:block/palettes/rose_quartz_tiles",
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#guided",
+      "3f57f47f239a113544ec42e3dd07019791f21122994a3e420e15028c64f8c95c"
+    ],
+    [
+      "material",
+      "materials/crystal.json",
+      "830df3c362afe37f2fc0fb71c7b6f6d723b1dedb456305ee41b9aeb46ba4e59d"
+    ],
+    [
+      "material",
+      "materials/stone_brick.json",
+      "27f369476e7d918e65393d64a3fd46fb078abe289c806cf4dbe4ba3e97531de1"
+    ],
+    [
+      "family",
+      "families/architecture.masonry.json",
+      "048b1eccf3bc28a4501cd60ef9d892e3d83fe09271bd7504a2aabf0b1f9ec5dd"
+    ],
+    [
+      "object",
+      "descriptions/create/block/rose_quartz_tiles.json",
+      "28afedc688f06a6000082d2bf1b74b04d93afd3805366347206e3cdec0e5c174"
+    ],
+    [
+      "face",
+      "descriptions/create/block/rose_quartz_tiles.json",
+      "8e2865d2faa27584e2532bc7c271cffabfbb06ffb791373d16ec35093805cc80"
+    ],
+    [
+      "preserve",
+      "descriptions/create/block/rose_quartz_tiles.json",
+      "f4880459842400698e91e17131d4ef45944dfd067feaa14bae24bc657e461de6"
+    ],
+    [
+      "avoid",
+      "descriptions/create/block/rose_quartz_tiles.json",
+      "edb4a8318539d5891d9cd80db9930048096bc46376a065b9838dc7efd2e906a7"
+    ]
+  ],
+  "saved": "2026-12-23T15:41:14",
+  "sha256": "e80c3cf9d191d5d53cbecd3825e6392d9ac74d9ef2c6ee1dff49f3f0cdc8619b",
+  "size": [
+    1024,
+    1024
+  ],
+  "style": "copper-canvas",
+  "target": "create:block/palettes/rose_quartz_tiles",
+  "tint": false,
+  "wrap": false
+}

@@ -1,0 +1,75 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "checks": {
+    "dark_intrusion": 0.0003,
+    "grid": 0.5,
+    "magenta": 0.1058
+  },
+  "job": "d8c9ec04b1544468bf65ac2f392b77011c59f77e4a4428feba3a611c7e4f0257",
+  "kind": "guided",
+  "layout": "traced: enlarged minecraft:block/composter_top from minecraft_1.21.1_client.jar",
+  "object": "minecraft:block/composter",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-block.json",
+  "prompt_sha256": "5957f95a38eb8cbf2d52176829759b0e4713f063f68855cd33ffe8c15b370e2f",
+  "resource": "minecraft:block/composter_top",
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#guided",
+      "3f57f47f239a113544ec42e3dd07019791f21122994a3e420e15028c64f8c95c"
+    ],
+    [
+      "material",
+      "materials/honey_oak.json",
+      "da69e63520ac56dfcbf1c043d784b4164fdea0fbe13552fd5d06217a5379c88a"
+    ],
+    [
+      "material",
+      "materials/organic.json",
+      "3f65a9e51304f74fc3789e2ec15919faa3f857d4358f4325303ca1fb5de6adf2"
+    ],
+    [
+      "family",
+      "families/architecture.planks.json",
+      "5479b9891f9b4cd95c956c27971501eb7c2ac1a5dad1cf9dfc825b330147121f"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/block/composter.json",
+      "09b5197d3ce867f56f8ea0c55d096c6432490e92361571716d3f5d34b159d0bb"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/block/composter.json",
+      "e2f019c1807371824aad3f240017293c243a186ed6387904e8c93266fb9f516b"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/block/composter.json",
+      "17ad6b9fdffcc47a0549f0d7569a1e5423918aa369dacaea42a1759283745e3e"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/block/composter.json",
+      "b2b845626378539afb50c6f0cf9174a80ad608cd97ed4dc5bc8b3f2258a75363"
+    ]
+  ],
+  "saved": "2026-12-24T13:01:04",
+  "sha256": "c08b5599ee6510c9230558c9c4f6afeffd7b7ee383e98320b345a6e1c3b3908a",
+  "size": [
+    1024,
+    1024
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:block/composter_top",
+  "tint": false,
+  "wrap": false
+}

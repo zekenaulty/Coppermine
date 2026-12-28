@@ -1,0 +1,86 @@
+{
+  "alpha": false,
+  "anchors": [],
+  "calibrate": 0.6,
+  "canvas": "2048x2048",
+  "cell": 5,
+  "cell_sha256": "7a1d49d0fa0ef83af579340ff078acaa0ec5964b5bc280820d0fdf5161896ad3",
+  "checks": {
+    "dark_intrusion": 0.0002,
+    "grid": 0.77,
+    "magenta": 0.0
+  },
+  "crop": [
+    703,
+    703,
+    1343,
+    1343
+  ],
+  "grid": "3x3",
+  "job": "1dabf85f551e63157c7b4929d74233de772503a3fa2b997829c5aa98a726c450",
+  "kind": "silhouette",
+  "layout": "shape only: alpha of minecraft:block/redstone_block from minecraft_1.21.1_client.jar",
+  "object": "minecraft:block/redstone_block",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-block.json",
+  "prompt_sha256": "bf7c864bef0216f1f6fa4e00aedb8aa38663b5177cb19a4a5cbfb9256ee0b399",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "minecraft:block/redstone_block",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/redstone.json",
+      "2a32cbff77877b3957547ed0dc7c29cf6eb8f5c701435fc885568bb32892712a"
+    ],
+    [
+      "family",
+      "families/items.materials.json",
+      "107e0f7a7ddf955e0cffa23af6cda7b90806cc68bdf57684f43850e7cf123506"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/block/redstone_block.json",
+      "089e3ee808ae04825256b675115d3d6d69cc6d355ad4250e1e9445932f0d84f6"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/block/redstone_block.json",
+      "379a340ab48102faf99837d06bf69a18212e80921e5e5257915561f102adca7a"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/block/redstone_block.json",
+      "b38726260c57b491131bbf030a95a14f1c4d374390c25b39a92954b83cfd83b9"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/block/redstone_block.json",
+      "5a3426adf810eba7cf859d5bb852f301df3d15cc378571a2dab52186e6e2e6e4"
+    ]
+  ],
+  "saved": "2026-12-24T15:35:35",
+  "sha256": "f5ac78c29a347f0fad1649a5a68692ae2202b99797b027aa246c6d0e55fdcf22",
+  "sheet": "minecraft-block-items.materials-silhouette-001",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:block/redstone_block",
+  "tint": false,
+  "wrap": false
+}

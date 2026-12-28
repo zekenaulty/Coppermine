@@ -1,0 +1,70 @@
+{
+  "alpha": false,
+  "anchors": [],
+  "calibrate": 0.6,
+  "checks": {
+    "dark_intrusion": 0.0034,
+    "grid": 1.02,
+    "magenta": 0.0
+  },
+  "job": "27ec78b20828a203614bd74945d51700791b550ab254a26efe5ed6706e2d0054",
+  "kind": "tile",
+  "layout": "none",
+  "object": "minecraft:block/podzol",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-block.json",
+  "prompt_sha256": "3287a4598fccea7ee8b601ab0e48b010ade11b4d8e5647554f3b5e4b0d80f063",
+  "resource": "minecraft:block/podzol_top",
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#tile",
+      "4fa125ed97729cd7f3771356a2c41b57d564bc0ac6b6017c3423ebdc9077694b"
+    ],
+    [
+      "material",
+      "materials/soil.json",
+      "e37bf869b65a2d2413945c6c52227b9886b220dd5a8d8793c50d1273df0383b1"
+    ],
+    [
+      "material",
+      "materials/organic.json",
+      "3f65a9e51304f74fc3789e2ec15919faa3f857d4358f4325303ca1fb5de6adf2"
+    ],
+    [
+      "family",
+      "families/terrain.soil.json",
+      "d35b627759e97ce118c0b32909b9dcbbdfcd6f92e9048492bd65ded9e3b9f4b4"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/block/podzol.json",
+      "97e5b468cb2f0880693c68851585eb654da254c428809420c79db162de18570d"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/block/podzol.json",
+      "faaa9cfe3d01bb4ac2de72e0c64268c32c23e4611a08fbf6ea0e1d652a94537d"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/block/podzol.json",
+      "1b1d989bdfb7c19ec396303a57df95c3a124493f11229bcee52a1a3267d64f3a"
+    ]
+  ],
+  "saved": "2026-12-24T14:22:41",
+  "sha256": "8cd9fa8ecad5f5484678d5ad9e80a36b1c578fa12265f6962648fa4993694477",
+  "size": [
+    896,
+    896
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:block/podzol_top",
+  "tint": false,
+  "wrap": true
+}

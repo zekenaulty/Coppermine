@@ -1,0 +1,77 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "checks": {
+    "cover": 0.821,
+    "dark_intrusion": 0.0076,
+    "grid": 1.07,
+    "magenta": 0.0
+  },
+  "job": "8691ec9a0984964290263f70e6059b935ce8db40954048f49ac77fe232ade259",
+  "kind": "silhouette",
+  "layout": "shape only: alpha of minecraft:block/spruce_sapling from minecraft_1.21.1_client.jar",
+  "object": "minecraft:block/spruce_sapling",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-block.json",
+  "prompt_sha256": "a5a5d1c9dac3e131c1fe42f2c5fba17a2f548f259b4264f8b54d7b1f79575c82",
+  "resource": "minecraft:block/spruce_sapling",
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#silhouette",
+      "22c2c27e0e11e7b66cb0e124b911e1a4cb34a2c7320eac7053bae8260ee878a8"
+    ],
+    [
+      "material",
+      "materials/organic.json",
+      "3f65a9e51304f74fc3789e2ec15919faa3f857d4358f4325303ca1fb5de6adf2"
+    ],
+    [
+      "material",
+      "materials/foliage.json",
+      "cd67f409b3b28669f05f8d21407f5b49cb541c62ecbf99162de49ee11c4ac836"
+    ],
+    [
+      "family",
+      "families/flora.plants.json",
+      "c627ca4b7b2aae1f7cb1ba376ae57b44248b860c13ed221521cc6c6b14973d3c"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/block/spruce_sapling.json",
+      "1cf7ed7f95c057fe72f23add7aa9f0cfbc25a3589be07507f730b7bd26041a12"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/block/spruce_sapling.json",
+      "13f5bc16649cd016ecb194b7aac37fa1663bd822fdb494ea3897c8bb70b18bf3"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/block/spruce_sapling.json",
+      "6bc8f61c7ff504c2c450338d2f86fe4642de7a8f33a76464f57432c095ae8083"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/block/spruce_sapling.json",
+      "6d94b3bcbbc230e6f54dfde5e53136267bbb2814d4c4241c9621b62476c890af"
+    ]
+  ],
+  "saved": "2026-12-24T14:49:40",
+  "sha256": "389b6b859225d37dcd8abc1919f5160ad8578864e7e5abadce2bdfc0b650d64d",
+  "size": [
+    1024,
+    1024
+  ],
+  "sprite": true,
+  "style": "copper-canvas",
+  "target": "minecraft:block/spruce_sapling",
+  "tint": false,
+  "wrap": false
+}

@@ -1,0 +1,70 @@
+{
+  "alpha": false,
+  "anchors": [],
+  "calibrate": 0.6,
+  "checks": {
+    "dark_intrusion": 0.0021,
+    "grid": 1.27,
+    "magenta": 0.0
+  },
+  "job": "1eae46097e28a28d59bc73b5a633a5de16b858683e648cbc26a0a866b1255843",
+  "kind": "guided",
+  "layout": "traced: enlarged minecraft:block/cracked_deepslate_tiles from minecraft_1.21.1_client.jar",
+  "object": "minecraft:block/cracked_deepslate_tiles",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-block.json",
+  "prompt_sha256": "7a1c30961a98a6ccca73c5d1390e05721bc387292efedc6d2fe2c6d61b11652a",
+  "resource": "minecraft:block/cracked_deepslate_tiles",
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#guided",
+      "3f57f47f239a113544ec42e3dd07019791f21122994a3e420e15028c64f8c95c"
+    ],
+    [
+      "material",
+      "materials/slate.json",
+      "74ae63240dd73d6d03b8dc88e27246aae9b43db6d9ff929239b7ac1e9009af45"
+    ],
+    [
+      "family",
+      "families/architecture.masonry.json",
+      "048b1eccf3bc28a4501cd60ef9d892e3d83fe09271bd7504a2aabf0b1f9ec5dd"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/block/cracked_deepslate_tiles.json",
+      "14baf7e291404feee79fa4005b9a91839d93f252812f2e8f0dcb9ec8af2593a1"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/block/cracked_deepslate_tiles.json",
+      "083b974f00ae73c96a19565147862d7df91eaabe68baf9e163e4f2c16731b804"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/block/cracked_deepslate_tiles.json",
+      "42ba6b3cd4d32175b39fe3fb9ead1e4850cb104ab7d10ca98828f0468f54b1d4"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/block/cracked_deepslate_tiles.json",
+      "4b26958065772d1f2946bbb11e7a83945958e67a4abf12362d31faac1706ccb3"
+    ]
+  ],
+  "saved": "2026-12-24T13:02:38",
+  "sha256": "3a5c8c550dcbcd9bb5dbb139d817b6d72f47d12e47695c1dd5e91ae98a59ee96",
+  "size": [
+    1024,
+    1024
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:block/cracked_deepslate_tiles",
+  "tint": false,
+  "wrap": false
+}

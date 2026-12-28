@@ -1,0 +1,72 @@
+{
+  "alpha": true,
+  "anchors": [
+    "minecraft:entity/zombie_villager/zombie_villager"
+  ],
+  "calibrate": 0.6,
+  "checks": {
+    "dark_intrusion": 0.0002,
+    "grid": 1.65,
+    "magenta": 0.0
+  },
+  "job": "eb34403606a2c10f7e81f92f972e94c41ea7d2c83cbfa4201d4be0be8d471e7a",
+  "kind": "guided",
+  "layout": "traced: enlarged minecraft:entity/zombie_villager/profession/leatherworker from minecraft_1.21.1_client.jar",
+  "object": "minecraft:entity/zombie_villager/profession/leatherworker",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-entity.json",
+  "prompt_sha256": "ac50d5bb65ccf201d8793b86e9fd8b3d7f357dc906c8b9d4e2a6ffd8ed3849ba",
+  "resource": "minecraft:entity/zombie_villager/profession/leatherworker",
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#guided",
+      "3f57f47f239a113544ec42e3dd07019791f21122994a3e420e15028c64f8c95c"
+    ],
+    [
+      "material",
+      "materials/leather.json",
+      "6cf481dbffede4207a65c52e0d076062e4d97ab6b3ef1265a7f700592181c1b3"
+    ],
+    [
+      "family",
+      "families/creatures.folk.json",
+      "f4485cf37334f0033bbad18bc576427624b6ee3fe29f72c7de58647d916793e7"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/entity/zombie_villager/profession/leatherworker.json",
+      "6d1edb29c3b2f6e7d58ff3e0382eaaa955601d1dba8210cff78e4e806b1760ba"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/entity/zombie_villager/profession/leatherworker.json",
+      "2d0c43f44c7d529121aefb592deea321c5de912a954b62f69c8c29d0540b7d23"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/entity/zombie_villager/profession/leatherworker.json",
+      "42db0031e638792c6b048f91055c8e000188b86aa5ceadcdba8105975b42b955"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/entity/zombie_villager/profession/leatherworker.json",
+      "b08a4514aa860c8f985f966bd2df6175e50ec84ca4e98456cb96019d2c998103"
+    ]
+  ],
+  "saved": "2026-12-24T01:11:42",
+  "sha256": "690b7befa31e1249e65f70f94ee29cff02c0fa2dfd377ad713740b1b2bf92cde",
+  "size": [
+    1024,
+    1024
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:entity/zombie_villager/profession/leatherworker",
+  "tint": false,
+  "wrap": false
+}

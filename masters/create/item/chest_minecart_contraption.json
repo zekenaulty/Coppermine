@@ -1,0 +1,96 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.5,
+  "canvas": "2048x2048",
+  "cell": 2,
+  "cell_sha256": "7c1423ed3949353e68e8f20a82cc7a6aee0a630570d8af7f9554d521cc698eea",
+  "checks": {
+    "dark_intrusion": 0.0422,
+    "grid": 1.15,
+    "magenta": 0.0
+  },
+  "crop": [
+    703,
+    21,
+    1343,
+    661
+  ],
+  "grid": "3x3",
+  "job": "4f71870371e97641f0a45f987a8d61e0fbf1432f22184e06a77af63677e0f968",
+  "kind": "silhouette",
+  "layout": "shape only: alpha of create:item/chest_minecart_contraption from create-1.21.1-6.0.10.jar",
+  "object": "create:item/chest_minecart_contraption",
+  "origin": "create-1.21.1-6.0.10.jar",
+  "plan": "create-item.json",
+  "prompt_sha256": "09520949a3cba65cf09cbe9b84f2fd516a95845b3bcbe9cfb1e49f77d7cbdfa2",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "create:item/chest_minecart_contraption",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/stained_timber.json",
+      "cc836f05ee98d210d80549aee51a5fa64954063a4a68d7028560dd6ff1fe588b"
+    ],
+    [
+      "material",
+      "materials/iron.json",
+      "a15bb43c4222acad11863976ba055ffc1dc1ff647170932a9b47be609a42c90e"
+    ],
+    [
+      "material",
+      "materials/andesite_alloy.json",
+      "9e630f713954d004f41b5a320b8c5ad8e560d5ecff1d574123218370e16201cf"
+    ],
+    [
+      "family",
+      "families/machinery.create.json",
+      "3f47bc5351c05e1d916dc482f2c20c0346b12ff5a69e7636f55d15e1095f4cd8"
+    ],
+    [
+      "object",
+      "descriptions/create/item/chest_minecart_contraption.json",
+      "0ee27239cddea10a8ab63cff61d93a638fa543684a42db74b2d079b21f4a673f"
+    ],
+    [
+      "face",
+      "descriptions/create/item/chest_minecart_contraption.json",
+      "19eafd1b4e31c712ab9468f3bf5263957d5db3c811ffc08966b70c2c31f8bfc9"
+    ],
+    [
+      "preserve",
+      "descriptions/create/item/chest_minecart_contraption.json",
+      "246c91206f519c2b7f28952d57dab306445a70ff881887f7a9903a4f0672854d"
+    ],
+    [
+      "avoid",
+      "descriptions/create/item/chest_minecart_contraption.json",
+      "c28189e8407860106791dbb9db23a357e73f8d2b24259f2bf14b9e1a5e8b2d24"
+    ]
+  ],
+  "saved": "2026-12-23T16:12:55",
+  "sha256": "d254e193b8da9487e2ef0a246ee8620164a002e362403ec5732868f05d5ee9c6",
+  "sheet": "create-item-machinery.create-silhouette-001",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "create:item/chest_minecart_contraption",
+  "tint": false,
+  "wrap": false
+}

@@ -1,0 +1,91 @@
+{
+  "alpha": false,
+  "anchors": [],
+  "calibrate": 0.5,
+  "canvas": "2048x2048",
+  "cell": 4,
+  "cell_sha256": "871d48489aad53bb8692750196aaaadad6e37f97d57f796412c58d9b5ec74d16",
+  "checks": {
+    "dark_intrusion": 0.0018,
+    "grid": 0.88,
+    "magenta": 0.0
+  },
+  "crop": [
+    21,
+    703,
+    661,
+    1343
+  ],
+  "grid": "3x3",
+  "job": "f76b1861741c7669bf4f55031ad8b96d42988864eb5ce1763ec6f0752f725e2a",
+  "kind": "guided",
+  "layout": "traced: enlarged create:block/contact_side_powered from create-1.21.1-6.0.10.jar",
+  "object": "create:block/contact_side_powered",
+  "origin": "create-1.21.1-6.0.10.jar",
+  "plan": "create-block.json",
+  "prompt_sha256": "a57a395f34bb1057cd3f603a3fcd87505f06d703bcaf8cc13fa7cef4509ce776",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "create:block/contact_side_powered",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/iron.json",
+      "a15bb43c4222acad11863976ba055ffc1dc1ff647170932a9b47be609a42c90e"
+    ],
+    [
+      "material",
+      "materials/redstone.json",
+      "2a32cbff77877b3957547ed0dc7c29cf6eb8f5c701435fc885568bb32892712a"
+    ],
+    [
+      "family",
+      "families/machinery.create.json",
+      "3f47bc5351c05e1d916dc482f2c20c0346b12ff5a69e7636f55d15e1095f4cd8"
+    ],
+    [
+      "object",
+      "descriptions/create/block/contact_side_powered.json",
+      "14930bfab53afcb2e0ea0aa9ac535e24adcf96b19d08eaea1413975fd8064781"
+    ],
+    [
+      "face",
+      "descriptions/create/block/contact_side_powered.json",
+      "d99224bafc434ca35365eae97f8794fce811e73d403c274b4181fbb359e8a073"
+    ],
+    [
+      "preserve",
+      "descriptions/create/block/contact_side_powered.json",
+      "f27c4f96b0e2815fb9655a290c10ba9c5c2cd4583ff7feb9ff7b8be5f5001ca5"
+    ],
+    [
+      "avoid",
+      "descriptions/create/block/contact_side_powered.json",
+      "1e1e31b11f0c1b314e59dadcf84fb0608058719abc91940251b4887d82107042"
+    ]
+  ],
+  "saved": "2026-12-23T15:43:20",
+  "sha256": "75c1f0d53ffb93a92356c0ba6b4849a99bd8ad5445cf7522948919203652b451",
+  "sheet": "create-block-machinery.create-guided-007",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "create:block/contact_side_powered",
+  "tint": false,
+  "wrap": false
+}

@@ -1,0 +1,86 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.0,
+  "canvas": "2048x2048",
+  "cell": 2,
+  "cell_sha256": "34d7878602f9e68f14175d8582eddcad77ce29ad1acdf10eb44f285375772114",
+  "checks": {
+    "dark_intrusion": 0.0,
+    "grid": 0.97,
+    "magenta": 0.0
+  },
+  "crop": [
+    703,
+    21,
+    1343,
+    661
+  ],
+  "grid": "3x3",
+  "job": "0b43f1890f196bd8dbdae93dbd53cb1f8f499265f649a1b3de42213c74031b7c",
+  "kind": "silhouette",
+  "layout": "shape only: alpha of coppermine:item/omni/mode_strip_metal from coppermine",
+  "object": "coppermine:item/omni/mode_strip_metal",
+  "origin": "coppermine",
+  "plan": "coppermine-item.json",
+  "prompt_sha256": "bb6ff8fe29f9eb02bdb547bb76aea6d93d73eb06e8862d7ee9109dc6efbf3ef1",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "coppermine:item/omni/mode_strip_metal",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/copper.json",
+      "11cdc0138aafca9f29cfa4e3bd57747be637ee9d6fa6a784d16d8dd0fb8269bd"
+    ],
+    [
+      "family",
+      "families/items.materials.json",
+      "107e0f7a7ddf955e0cffa23af6cda7b90806cc68bdf57684f43850e7cf123506"
+    ],
+    [
+      "object",
+      "descriptions/coppermine/item/omni/mode_strip_metal.json",
+      "b151ae63beedeb9b0c3356bafd16deaf6aac52ed5e6648dfef9c3ceb46c42607"
+    ],
+    [
+      "face",
+      "descriptions/coppermine/item/omni/mode_strip_metal.json",
+      "507af6e7c8ee4dee4649501e3c41f7e82b195e0e261bfd738cf0adde58c8f7b8"
+    ],
+    [
+      "preserve",
+      "descriptions/coppermine/item/omni/mode_strip_metal.json",
+      "ea520d4af5dbebc8f43928cec1253ba8e28647a99f13ba7f0ce32256eddb8561"
+    ],
+    [
+      "avoid",
+      "descriptions/coppermine/item/omni/mode_strip_metal.json",
+      "989cc9696487c73c698e64a8c905832ba84a82074f62cbfa828e6d5f71c0998e"
+    ]
+  ],
+  "saved": "2026-12-23T16:01:17",
+  "sha256": "6e48f4f4881991a338a148a2ef4c1b7938b522cc8f3be0497673dbe0059d3b4b",
+  "sheet": "coppermine-item-items.materials-silhouette-006",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "coppermine:item/omni/mode_strip_metal",
+  "tint": true,
+  "wrap": false
+}

@@ -1,0 +1,86 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.5,
+  "canvas": "2048x2048",
+  "cell": 3,
+  "cell_sha256": "a00cd9a61b62c9603b11ab90b3d1a7ffa6d98a2312388a086eebbb6ee8b118c3",
+  "checks": {
+    "dark_intrusion": 0.0175,
+    "grid": 1.61,
+    "magenta": 0.0
+  },
+  "crop": [
+    1385,
+    21,
+    2025,
+    661
+  ],
+  "grid": "3x3",
+  "job": "bfc076a2b5c0655940d45ba170b4762ef6326090743fc0e70f171d085934ae9e",
+  "kind": "guided",
+  "layout": "traced: enlarged create:block/scaffold/brass_scaffold from create-1.21.1-6.0.10.jar",
+  "object": "create:block/scaffold/brass_scaffold",
+  "origin": "create-1.21.1-6.0.10.jar",
+  "plan": "create-block.json",
+  "prompt_sha256": "c44f19e5e440981c40a0b246fddd98e0b4e3dd14eaf0f505af7d427d5b6eeda4",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "create:block/scaffold/brass_scaffold",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/brass.json",
+      "7cd984435f6cf55e65b262703adee9b44398d34dac67680a30edf5db7e502123"
+    ],
+    [
+      "family",
+      "families/machinery.create.json",
+      "3f47bc5351c05e1d916dc482f2c20c0346b12ff5a69e7636f55d15e1095f4cd8"
+    ],
+    [
+      "object",
+      "descriptions/create/block/scaffold/brass_scaffold.json",
+      "836e36bc3767847bf7f08650dc322d4d9d37bba9c34c6da3987403ee150b3401"
+    ],
+    [
+      "face",
+      "descriptions/create/block/scaffold/brass_scaffold.json",
+      "9ba8ddb1bc50276c25b704dc5baf7106aef80b4761f3b6be7cfa44813bf310dc"
+    ],
+    [
+      "preserve",
+      "descriptions/create/block/scaffold/brass_scaffold.json",
+      "4b3c245a7fdd2b0488035c4bda9eb52e1f0eedca293bab1664242a9bfee700b4"
+    ],
+    [
+      "avoid",
+      "descriptions/create/block/scaffold/brass_scaffold.json",
+      "26c9553b3fc6e780315cff5b7ac452ab7fab9491f6bc92ae5742de6d0c8821d4"
+    ]
+  ],
+  "saved": "2026-12-23T15:44:33",
+  "sha256": "862e47ee3122a9301bbe6853492a56f6fe209d7695667fb0cf318f064107ca63",
+  "sheet": "create-block-machinery.create-guided-027",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "create:block/scaffold/brass_scaffold",
+  "tint": false,
+  "wrap": false
+}

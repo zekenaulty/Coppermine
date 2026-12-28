@@ -1,0 +1,77 @@
+{
+  "alpha": true,
+  "anchors": [
+    "minecraft:entity/villager/villager"
+  ],
+  "calibrate": 0.0,
+  "checks": {
+    "dark_intrusion": 0.0059,
+    "grid": 3.02,
+    "magenta": 0.0
+  },
+  "job": "7c622c1231d38a1ee22585e05d5e5a7f517331777127aca94af9047da2895c85",
+  "kind": "guided",
+  "layout": "face-work sheet: faces of coppermine:entity/villager/profession/washer from coppermine, packed back to their UVs",
+  "object": "coppermine:entity/villager/profession/washer",
+  "origin": "coppermine",
+  "plan": "coppermine-entity.json",
+  "prompt_sha256": "2389a1fd902dde10d376aac324fd9a93d7ee85f457b4569be4d463f4f40da44f",
+  "resource": "coppermine:entity/villager/profession/washer",
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#facesheet",
+      "634de95f650ecf3c24ed29a2c3dd3814dd4cfd7e93f980c1f73717930b8ed071"
+    ],
+    [
+      "material",
+      "materials/wool.json",
+      "98d4179516d36221fdae925a0a0605cbfa0b8b3b3e80c29becde701123ee67b4"
+    ],
+    [
+      "material",
+      "materials/skin.json",
+      "97e26b5a507ba683d0bd343c80fe027304d29fd138460352e32a4239960fab1c"
+    ],
+    [
+      "family",
+      "families/creatures.folk.json",
+      "f4485cf37334f0033bbad18bc576427624b6ee3fe29f72c7de58647d916793e7"
+    ],
+    [
+      "object",
+      "descriptions/coppermine/entity/villager/profession/washer.json",
+      "34a5df3696812cf58362e43e39affd463fae52ceec65b9b5021f9fe675b75378"
+    ],
+    [
+      "face",
+      "descriptions/coppermine/entity/villager/profession/washer.json",
+      "38ebc4cb797677ced106c10ec5abe205f32fb1eed66919ff2cd7ace73ec45c14"
+    ],
+    [
+      "preserve",
+      "descriptions/coppermine/entity/villager/profession/washer.json",
+      "026882dc4e9b5e97e1e59a8a6131bc91ed7b234d23a3060e0dc39f840aebea04"
+    ],
+    [
+      "avoid",
+      "descriptions/coppermine/entity/villager/profession/washer.json",
+      "cc33aa645da6d6f76dd954e3488af24ffb499342089691bca3a19d5a2d6d31f9"
+    ]
+  ],
+  "saved": "2026-12-23T22:12:48",
+  "sha256": "cfae81ed5b0c87f0a8d4861346a2244f1521b4c0148b35bb9be64fad69199d94",
+  "size": [
+    1024,
+    1024
+  ],
+  "style": "copper-canvas",
+  "target": "coppermine:entity/villager/profession/washer",
+  "tint": false,
+  "wrap": false
+}

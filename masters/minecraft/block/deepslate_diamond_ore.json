@@ -1,0 +1,75 @@
+{
+  "alpha": false,
+  "anchors": [],
+  "calibrate": 0.6,
+  "checks": {
+    "dark_intrusion": 0.0004,
+    "grid": 0.98,
+    "magenta": 0.0
+  },
+  "job": "e53701263515609eb712a06d91873593bbfad817ece9acc9b91ce31e20fe18a5",
+  "kind": "guided",
+  "layout": "traced: enlarged minecraft:block/deepslate_diamond_ore from minecraft_1.21.1_client.jar",
+  "object": "minecraft:block/deepslate_diamond_ore",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-block.json",
+  "prompt_sha256": "fd9ed44746b54592dfff2c6f34a5f684f63d88d8b2315bacbb2ca92f58b32fae",
+  "resource": "minecraft:block/deepslate_diamond_ore",
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#guided",
+      "3f57f47f239a113544ec42e3dd07019791f21122994a3e420e15028c64f8c95c"
+    ],
+    [
+      "material",
+      "materials/slate.json",
+      "74ae63240dd73d6d03b8dc88e27246aae9b43db6d9ff929239b7ac1e9009af45"
+    ],
+    [
+      "material",
+      "materials/crystal.json",
+      "830df3c362afe37f2fc0fb71c7b6f6d723b1dedb456305ee41b9aeb46ba4e59d"
+    ],
+    [
+      "family",
+      "families/terrain.ore.json",
+      "ca5914b94996b19ec79a6d07d7cb38c986370a58067aa3a9371141aaaf971449"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/block/deepslate_diamond_ore.json",
+      "3cd90be8aba146b4b7312cdbfb8d539547cb2dc4959bd62a129a68c755a7cde7"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/block/deepslate_diamond_ore.json",
+      "204c874b35adb5976e92ead6ee03f98f357b6388ce757fca563f0d69dd59f48f"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/block/deepslate_diamond_ore.json",
+      "d0441ccfc051b773de225226685cc43c31581555fcdb5ff47c6a304e9c2e3c0a"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/block/deepslate_diamond_ore.json",
+      "c35036607858ff9a20be2f50eb17912dabb5d95dc5c99537649d04ec3bb46936"
+    ]
+  ],
+  "saved": "2026-12-24T13:26:14",
+  "sha256": "6e723f54befa1a2c5168d3f9a0b480c8b6903249c457abbaac8698ff6975358f",
+  "size": [
+    1024,
+    1024
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:block/deepslate_diamond_ore",
+  "tint": false,
+  "wrap": false
+}

@@ -1,0 +1,72 @@
+{
+  "alpha": true,
+  "anchors": [
+    "minecraft:entity/horse/horse_brown"
+  ],
+  "calibrate": 0.6,
+  "checks": {
+    "dark_intrusion": 0.0,
+    "grid": 1.08,
+    "magenta": 0.0
+  },
+  "job": "2cb950141cb926a918bb1c2b1877a1305aa53f47dd920da152140150ee012af7",
+  "kind": "guided",
+  "layout": "traced: enlarged minecraft:entity/horse/horse_markings_whitefield from minecraft_1.21.1_client.jar",
+  "object": "minecraft:entity/horse/horse_markings_whitefield",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-entity.json",
+  "prompt_sha256": "7064be42eccbe5ca6ca730f425074eee821287bc2e57da319a1d9952b553a447",
+  "resource": "minecraft:entity/horse/horse_markings_whitefield",
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#guided",
+      "3f57f47f239a113544ec42e3dd07019791f21122994a3e420e15028c64f8c95c"
+    ],
+    [
+      "material",
+      "materials/organic.json",
+      "3f65a9e51304f74fc3789e2ec15919faa3f857d4358f4325303ca1fb5de6adf2"
+    ],
+    [
+      "family",
+      "families/creatures.beasts.json",
+      "c0573554242d6511c23f307f4912a1c23ce6a30873ec076928e625082489c60f"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/entity/horse/horse_markings_whitefield.json",
+      "b5584710bd36ae4ac75be2d6346f0dc65601f771eb653bde50ff65d2067069fc"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/entity/horse/horse_markings_whitefield.json",
+      "bf35a221b4e280db94ac897e06435c1f0b37c73ef9694e5845d2b752e4a51a1e"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/entity/horse/horse_markings_whitefield.json",
+      "7e2d9213af534a61daa284fdf87eaf0909dccfe086a7348140d01244ad1ed5ce"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/entity/horse/horse_markings_whitefield.json",
+      "8450eff66b087e42649532b7de08892b78c9ed1280682791edd351258a7f804e"
+    ]
+  ],
+  "saved": "2026-12-25T03:26:45",
+  "sha256": "1a70b36402c160869b35327e12c1143e5dd21b4a6f136fdccbd681e10d36daed",
+  "size": [
+    1024,
+    1024
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:entity/horse/horse_markings_whitefield",
+  "tint": false,
+  "wrap": false
+}

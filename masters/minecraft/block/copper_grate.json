@@ -1,0 +1,86 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "canvas": "2048x2048",
+  "cell": 5,
+  "cell_sha256": "b8bde4bf5618e2cb5316b7f22616a8aa299169236bb26c21f9eb89cb8a1fc6eb",
+  "checks": {
+    "dark_intrusion": 0.0009,
+    "grid": 1.1,
+    "magenta": 0.0
+  },
+  "crop": [
+    703,
+    703,
+    1343,
+    1343
+  ],
+  "grid": "3x3",
+  "job": "3d1dc58f54a50fc9a9b6ffb121c4df7ff4009fcb1db39386cc2dbcfb9333cd49",
+  "kind": "guided",
+  "layout": "traced: enlarged minecraft:block/copper_grate from minecraft_1.21.1_client.jar",
+  "object": "minecraft:block/copper_grate",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-block.json",
+  "prompt_sha256": "995bfe8fe407568868d760ae336933fc72af4d6fbb95ee9f712f31a81ab1b9f2",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "minecraft:block/copper_grate",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/copper.json",
+      "11cdc0138aafca9f29cfa4e3bd57747be637ee9d6fa6a784d16d8dd0fb8269bd"
+    ],
+    [
+      "family",
+      "families/architecture.metal.json",
+      "706fdc5c9446522813eee648cc041f72419913c43f43328c42678e30b4ef7c02"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/block/copper_grate.json",
+      "b5b4fc67b2271512fae1479ee50b29b1656da05ba0c83e4a67a8b51e3135516f"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/block/copper_grate.json",
+      "924c6888a316e7978fcd1db3ecc028dc4caf02a15e00de014c9b3c05298b408d"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/block/copper_grate.json",
+      "ae69f4374cdb9873231e7cd448064b4c9156fc5c2ac575062fff93d95450820b"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/block/copper_grate.json",
+      "8ba35fe8b43e6c0283279cf73aa1aba921460d950b6431189cae93c7d292b551"
+    ]
+  ],
+  "saved": "2026-12-24T15:33:33",
+  "sha256": "d99f252fb1942cd2b1d8166a522a27893f37c46f8b4029fefc7eb1f8e0b032a4",
+  "sheet": "minecraft-block-architecture.metal-guided-002",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:block/copper_grate",
+  "tint": false,
+  "wrap": false
+}

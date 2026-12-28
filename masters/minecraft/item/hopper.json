@@ -1,0 +1,91 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "canvas": "2048x2048",
+  "cell": 2,
+  "cell_sha256": "ec6262169511ac4caf0835a134077d15dedb44ad1cdc6d99c95f45a2f4748802",
+  "checks": {
+    "dark_intrusion": 0.0141,
+    "grid": 1.19,
+    "magenta": 0.0
+  },
+  "crop": [
+    703,
+    21,
+    1343,
+    661
+  ],
+  "grid": "3x3",
+  "job": "d3f802ad69d0379ce65627443839ae7b6d735e0892ed602bd68569841f32870d",
+  "kind": "silhouette",
+  "layout": "shape only: alpha of minecraft:item/hopper from minecraft_1.21.1_client.jar",
+  "object": "minecraft:block/hopper",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-block.json",
+  "prompt_sha256": "d6e2a04aaf524a98f5127bd18a842395ea5df9fcc314a0187862cdec1090526f",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "minecraft:item/hopper",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/stone.json",
+      "9cc35d0428ad8bf0c2bc84b261fc7c89c9757f4251f243abce25e0fd00e4d516"
+    ],
+    [
+      "material",
+      "materials/iron.json",
+      "a15bb43c4222acad11863976ba055ffc1dc1ff647170932a9b47be609a42c90e"
+    ],
+    [
+      "family",
+      "families/mechanisms.redstone.json",
+      "3c5cd321feec61eb2db3dfe00bfbbda18566113eefe8ee6f5a7023bc8d837c9c"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/block/hopper.json",
+      "f13978dcef75e3d5cf76857b3001bf05f8a3a9df073b9da264422277f88f8a97"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/block/hopper.json",
+      "6bb796a5bebfe8535781e382e54167c06c42aa251040b8c1d74720b4a39b697c"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/block/hopper.json",
+      "696be415a0241add9dff17074272f42c071ba1ba03473dcea4284fd92d803515"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/block/hopper.json",
+      "d9058b90627771e0b8948a44496a28f785ea57e3731d9d2779f0e360c6bd5ee8"
+    ]
+  ],
+  "saved": "2026-12-24T15:36:07",
+  "sha256": "070f442e1ff582646c0107c3b58c9509359e2227e125611bb5518ac49499d5c4",
+  "sheet": "minecraft-block-mechanisms.redstone-silhouette-001",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:item/hopper",
+  "tint": false,
+  "wrap": false
+}

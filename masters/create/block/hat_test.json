@@ -1,0 +1,96 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "canvas": "2048x2048",
+  "cell": 2,
+  "cell_sha256": "5105aed6679b5136cdc55a1be3a7f6bc6b995f38a3200ab11e7f986340981c85",
+  "checks": {
+    "dark_intrusion": 0.0151,
+    "grid": 1.18,
+    "magenta": 0.0
+  },
+  "crop": [
+    703,
+    21,
+    1343,
+    661
+  ],
+  "grid": "3x3",
+  "job": "21ab663f8d77f8ff89418502f94ed92b6a687b2924b461e85ebf4f17b1d57790",
+  "kind": "silhouette",
+  "layout": "shape only: alpha of create:block/hat_test from create-1.21.1-6.0.10.jar",
+  "object": "create:block/hat_test",
+  "origin": "create-1.21.1-6.0.10.jar",
+  "plan": "create-block.json",
+  "prompt_sha256": "4054e9d6df275416bbb60819443f51d09d5fb7cc507ead103c5c911694853133",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "create:block/hat_test",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/leather.json",
+      "6cf481dbffede4207a65c52e0d076062e4d97ab6b3ef1265a7f700592181c1b3"
+    ],
+    [
+      "material",
+      "materials/brass.json",
+      "7cd984435f6cf55e65b262703adee9b44398d34dac67680a30edf5db7e502123"
+    ],
+    [
+      "material",
+      "materials/copper.json",
+      "11cdc0138aafca9f29cfa4e3bd57747be637ee9d6fa6a784d16d8dd0fb8269bd"
+    ],
+    [
+      "family",
+      "families/items.goods.json",
+      "fe38228cf4e4ad37b7834be5edbae2daa6dca16654cdb88f0f900aab11ca3756"
+    ],
+    [
+      "object",
+      "descriptions/create/block/hat_test.json",
+      "78fcccedf9a4978b703792c41487c66515804daa2e78cfaf7be91200a7f7ca3f"
+    ],
+    [
+      "face",
+      "descriptions/create/block/hat_test.json",
+      "5562af769d11b0ed07ba52726040113d257e8805aa6c4fdfc06db9931cca2f86"
+    ],
+    [
+      "preserve",
+      "descriptions/create/block/hat_test.json",
+      "607e50841a2d4bbe9fdc138a8213e357ec7c8f06bf9975ebab72ceee96c8fe10"
+    ],
+    [
+      "avoid",
+      "descriptions/create/block/hat_test.json",
+      "b53242f724e67a4a11fb74525432c95e7c8f030893d97c324c7f9cabc25c18c4"
+    ]
+  ],
+  "saved": "2026-12-23T15:42:53",
+  "sha256": "67978467264da6c6a87293cc78d6e0e375c9210100f47386e552d3d7d55175bc",
+  "sheet": "create-block-items.goods-silhouette-001",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "create:block/hat_test",
+  "tint": false,
+  "wrap": false
+}

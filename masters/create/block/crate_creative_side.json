@@ -1,0 +1,95 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "canvas": "2048x2048",
+  "cell": 7,
+  "cell_sha256": "d86849e85ea638b7d263b3093d38d4abdfb96f29cb4fc20d7894674ac057aa10",
+  "checks": {
+    "dark_intrusion": 0.0087,
+    "magenta": 0.0002
+  },
+  "crop": [
+    21,
+    1385,
+    661,
+    2025
+  ],
+  "grid": "3x3",
+  "job": "025cfab4d279532d51639350383813c72788f98724a6b66fe4eaafec35f36b30",
+  "kind": "guided",
+  "layout": "traced: enlarged create:block/crate_creative_side from create-1.21.1-6.0.10.jar",
+  "object": "create:block/crate_creative_side",
+  "origin": "create-1.21.1-6.0.10.jar",
+  "plan": "create-block.json",
+  "prompt_sha256": "7012e9cb7b1b1e023452d449639eedbd03b55bae3ad12f627ce5111ab7bdd34b",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "create:block/crate_creative_side",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/stained_timber.json",
+      "cc836f05ee98d210d80549aee51a5fa64954063a4a68d7028560dd6ff1fe588b"
+    ],
+    [
+      "material",
+      "materials/iron.json",
+      "a15bb43c4222acad11863976ba055ffc1dc1ff647170932a9b47be609a42c90e"
+    ],
+    [
+      "material",
+      "materials/wool.json",
+      "98d4179516d36221fdae925a0a0605cbfa0b8b3b3e80c29becde701123ee67b4"
+    ],
+    [
+      "family",
+      "families/architecture.furnishing.json",
+      "b4fac39c09db5467cd04cdf7daa44bf66bae816da821c394fedfab45daed63b1"
+    ],
+    [
+      "object",
+      "descriptions/create/block/crate_creative_side.json",
+      "d282ae5f115b1851774b52e8f6f92dee9f158f037c32ce862cad9c207669cfd2"
+    ],
+    [
+      "face",
+      "descriptions/create/block/crate_creative_side.json",
+      "f4a240451e73ff1f3766f9762ebbeb67cdc7fab3fe98aab35af183c862412a8b"
+    ],
+    [
+      "preserve",
+      "descriptions/create/block/crate_creative_side.json",
+      "5aacb0464022ebecfc61175ee3fd7d14db7477b068f6ade7be1cf5e1684472db"
+    ],
+    [
+      "avoid",
+      "descriptions/create/block/crate_creative_side.json",
+      "e83a9f95a90c245a2415628af15d766eb22c4a8fcbbc2dcac693371e6b64bfc5"
+    ]
+  ],
+  "saved": "2026-12-23T13:48:01",
+  "sha256": "e697aaf52a136c45669ac89e4b63fbfbfa14fa1bf900b365d7ec8ee3c20489c8",
+  "sheet": "create-block-architecture.furnishing-guided-001",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "create:block/crate_creative_side",
+  "tint": false,
+  "wrap": false
+}

@@ -1,0 +1,96 @@
+{
+  "alpha": false,
+  "anchors": [],
+  "calibrate": 0.6,
+  "canvas": "2048x2048",
+  "cell": 2,
+  "cell_sha256": "5b9171dfd3febca9b4f968bc36d5632326c5335dbfd23fbfe0c708cdede6b5c8",
+  "checks": {
+    "dark_intrusion": 0.0134,
+    "grid": 1.4,
+    "magenta": 0.0
+  },
+  "crop": [
+    703,
+    21,
+    1343,
+    661
+  ],
+  "grid": "3x3",
+  "job": "e8bcd2ca48474fdea3669469ff2262369a390df0c7064297e470cea817ab428e",
+  "kind": "guided",
+  "layout": "traced: enlarged minecraft:block/piston_top from minecraft_1.21.1_client.jar",
+  "object": "minecraft:block/piston",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-block.json",
+  "prompt_sha256": "f0341bb08813d95972387a484c65042f065deb7c94c6a6abf99224c08eae59f1",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "minecraft:block/piston_top",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/stone.json",
+      "9cc35d0428ad8bf0c2bc84b261fc7c89c9757f4251f243abce25e0fd00e4d516"
+    ],
+    [
+      "material",
+      "materials/iron.json",
+      "a15bb43c4222acad11863976ba055ffc1dc1ff647170932a9b47be609a42c90e"
+    ],
+    [
+      "material",
+      "materials/honey_oak.json",
+      "da69e63520ac56dfcbf1c043d784b4164fdea0fbe13552fd5d06217a5379c88a"
+    ],
+    [
+      "family",
+      "families/mechanisms.redstone.json",
+      "3c5cd321feec61eb2db3dfe00bfbbda18566113eefe8ee6f5a7023bc8d837c9c"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/block/piston.json",
+      "7935ff39f97b1eeb2223563dafba41567d4b00dc92240275698dedd34f81ffbe"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/block/piston.json",
+      "2ea5745e24600352c1e768277f2d83380ae2bf76c438ed1941e20f415cf6dd64"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/block/piston.json",
+      "c719a355881256fb597b245f91def1551d57a030ffec44754a34aa4147166de0"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/block/piston.json",
+      "285eef60c2d8b3d7ceeef72b3ed9fdcce283b02280bc26e68fbf235c9c7e7ad8"
+    ]
+  ],
+  "saved": "2026-12-24T15:35:57",
+  "sha256": "4d58a958575a28904d428d7abc5d981ce71020285a318f0111226e522994b4c0",
+  "sheet": "minecraft-block-mechanisms.redstone-guided-006",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:block/piston_top",
+  "tint": false,
+  "wrap": false
+}

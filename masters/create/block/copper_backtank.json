@@ -1,0 +1,96 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.5,
+  "canvas": "2048x2048",
+  "cell": 6,
+  "cell_sha256": "2e6e282024d193adc9bc03e6eb5a938647575716e3624dcf58fad6d21f2f992c",
+  "checks": {
+    "dark_intrusion": 0.0031,
+    "grid": 1.31,
+    "magenta": 0.0
+  },
+  "crop": [
+    1385,
+    703,
+    2025,
+    1343
+  ],
+  "grid": "3x3",
+  "job": "06b40eb0b6d2218a99ff0b98fa528a7452595592e1e00aebad3e604aa2d13d03",
+  "kind": "guided",
+  "layout": "traced: enlarged create:block/copper_backtank from create-1.21.1-6.0.10.jar",
+  "object": "create:block/copper_backtank",
+  "origin": "create-1.21.1-6.0.10.jar",
+  "plan": "create-block.json",
+  "prompt_sha256": "1e01679960b6675bbd3c808c8dd50365596ee2eb6a3f0e0f5f0abdd93752a76f",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "create:block/copper_backtank",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/copper.json",
+      "11cdc0138aafca9f29cfa4e3bd57747be637ee9d6fa6a784d16d8dd0fb8269bd"
+    ],
+    [
+      "material",
+      "materials/iron.json",
+      "a15bb43c4222acad11863976ba055ffc1dc1ff647170932a9b47be609a42c90e"
+    ],
+    [
+      "material",
+      "materials/andesite_alloy.json",
+      "9e630f713954d004f41b5a320b8c5ad8e560d5ecff1d574123218370e16201cf"
+    ],
+    [
+      "family",
+      "families/machinery.create.json",
+      "3f47bc5351c05e1d916dc482f2c20c0346b12ff5a69e7636f55d15e1095f4cd8"
+    ],
+    [
+      "object",
+      "descriptions/create/block/copper_backtank.json",
+      "2d44f68b68891b6844f63f88b9d95cbd324b2400b4454e43ffe00d60e670306a"
+    ],
+    [
+      "face",
+      "descriptions/create/block/copper_backtank.json",
+      "6a0a976acf152c45c73c83a18694dddb03dc8fdb9faf32cbe40112d044bba1cf"
+    ],
+    [
+      "preserve",
+      "descriptions/create/block/copper_backtank.json",
+      "04504b91bc4e1a405195aa28ae912d824cc2f67d3508e60f1ef0fb945f85d6c5"
+    ],
+    [
+      "avoid",
+      "descriptions/create/block/copper_backtank.json",
+      "50a30b6752a1bf5c18285bc6fd098b4cf601ef09725fe5c2f2b33d6823b3e1eb"
+    ]
+  ],
+  "saved": "2026-12-23T15:43:25",
+  "sha256": "2db5f2cfc730e4a05f7256549d96921982850fbbefe7a99d83425a070730f37b",
+  "sheet": "create-block-machinery.create-guided-008",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "create:block/copper_backtank",
+  "tint": false,
+  "wrap": false
+}

@@ -1,0 +1,74 @@
+{
+  "alpha": false,
+  "anchors": [],
+  "calibrate": 0.0,
+  "checks": {
+    "dark_intrusion": 0.0003,
+    "magenta": 0.0
+  },
+  "job": "be987a2a17b9a5b443480b0e9c3f3d53004a617e1ac8936b028ead3a2b97873b",
+  "kind": "guided",
+  "layout": "traced: enlarged coppermine:block/conduit_fluid from coppermine",
+  "object": "coppermine:block/conduit_fluid",
+  "origin": "coppermine",
+  "plan": "coppermine-block.json",
+  "prompt_sha256": "725b034b29ead78790454ae30b34e10ab8e57b5cbe3a00f765f8e73ae52c4832",
+  "resource": "coppermine:block/conduit_fluid",
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#guided",
+      "3f57f47f239a113544ec42e3dd07019791f21122994a3e420e15028c64f8c95c"
+    ],
+    [
+      "material",
+      "materials/glass.json",
+      "313036c94a87301ce184c808fb3aceab8d705b0443b6d847d34d976d57330865"
+    ],
+    [
+      "material",
+      "materials/crystal.json",
+      "830df3c362afe37f2fc0fb71c7b6f6d723b1dedb456305ee41b9aeb46ba4e59d"
+    ],
+    [
+      "family",
+      "families/architecture.glass.json",
+      "daf76209d5ce622c9dd0ed9903745d72de68f594e41f09766bdbf1d30fcca558"
+    ],
+    [
+      "object",
+      "descriptions/coppermine/block/conduit_fluid.json",
+      "16c42762eefc2b5ec430b7fafe64f240193d50378387b33aa57273946b85c98b"
+    ],
+    [
+      "face",
+      "descriptions/coppermine/block/conduit_fluid.json",
+      "48421a1912d3ee2fc1b3f6d82faaf85fdee09b0af65c00e4ac194c20537ced58"
+    ],
+    [
+      "preserve",
+      "descriptions/coppermine/block/conduit_fluid.json",
+      "53c1cab899233c4c6fbaa8198218545f354ed82f47637907ba42951942817282"
+    ],
+    [
+      "avoid",
+      "descriptions/coppermine/block/conduit_fluid.json",
+      "78fe507ed45f9cea1d717485c60fe8d0e04785db94cd70d252762a43283ebb1e"
+    ]
+  ],
+  "saved": "2026-12-24T11:59:25",
+  "sha256": "66af7c2de49fcc79f451dbffe7e4b2c1a8245300ccd589c3314dab1697fa1554",
+  "size": [
+    1024,
+    1024
+  ],
+  "style": "copper-canvas",
+  "target": "coppermine:block/conduit_fluid",
+  "tint": false,
+  "wrap": false
+}

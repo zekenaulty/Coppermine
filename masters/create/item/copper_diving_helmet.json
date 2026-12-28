@@ -1,0 +1,95 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "canvas": "2048x2048",
+  "cell": 5,
+  "cell_sha256": "ee7a5199b151d8dbfd872c3e2ad92e2b90d5ba55004903bf62826f9248b0393b",
+  "checks": {
+    "dark_intrusion": 0.0033,
+    "magenta": 0.0
+  },
+  "crop": [
+    703,
+    703,
+    1343,
+    1343
+  ],
+  "grid": "3x3",
+  "job": "1fbd5df9e195c999772874b81f1240a7e55d55b2b0f9f233ade684e26673f776",
+  "kind": "silhouette",
+  "layout": "shape only: alpha of create:item/copper_diving_helmet from create-1.21.1-6.0.10.jar",
+  "object": "create:item/copper_diving_helmet",
+  "origin": "create-1.21.1-6.0.10.jar",
+  "plan": "create-item.json",
+  "prompt_sha256": "68fe1be92c24ebb33eb3cc4dcee8882c9e197c2356a681c5b16be75bfec45f82",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "create:item/copper_diving_helmet",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/copper.json",
+      "11cdc0138aafca9f29cfa4e3bd57747be637ee9d6fa6a784d16d8dd0fb8269bd"
+    ],
+    [
+      "material",
+      "materials/glass.json",
+      "313036c94a87301ce184c808fb3aceab8d705b0443b6d847d34d976d57330865"
+    ],
+    [
+      "material",
+      "materials/brass.json",
+      "7cd984435f6cf55e65b262703adee9b44398d34dac67680a30edf5db7e502123"
+    ],
+    [
+      "family",
+      "families/items.wearables.json",
+      "158247b0675dbbe9b8158d2936a1c8b7a9e54adc48a312845c01b7722c99c2c2"
+    ],
+    [
+      "object",
+      "descriptions/create/item/copper_diving_helmet.json",
+      "4b6f14904bddc6beee14c7f710090a29c8dd2b52ced72cd20f52eea44e7b33b8"
+    ],
+    [
+      "face",
+      "descriptions/create/item/copper_diving_helmet.json",
+      "96b5dadd47c63473ecc102dd9c15c73246026544ab040944fe3eae325e31a110"
+    ],
+    [
+      "preserve",
+      "descriptions/create/item/copper_diving_helmet.json",
+      "43bf75b3ebbf18883f3db3a17989775190dfd9fa677849e47ec20974c313210a"
+    ],
+    [
+      "avoid",
+      "descriptions/create/item/copper_diving_helmet.json",
+      "00494fbb1f83a2727ce02c51fa3adcc248da411b9f2ecb5f1a50194f773ffac1"
+    ]
+  ],
+  "saved": "2026-12-23T13:53:16",
+  "sha256": "b936139b43c07f591cc054f168522f52f4225d4c97e9617598fc40a54e1a6796",
+  "sheet": "create-item-items.wearables-silhouette-001",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "create:item/copper_diving_helmet",
+  "tint": false,
+  "wrap": false
+}

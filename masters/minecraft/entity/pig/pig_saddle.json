@@ -1,0 +1,82 @@
+{
+  "alpha": true,
+  "anchors": [
+    "minecraft:entity/pig/pig"
+  ],
+  "calibrate": 0.6,
+  "checks": {
+    "dark_intrusion": 0.0006,
+    "grid": 1.24,
+    "magenta": 0.0
+  },
+  "job": "633075988f081c3bfc8ffb960a38fbe40f82fdabb93495e013dde0a80bc8e818",
+  "kind": "guided",
+  "layout": "traced: enlarged minecraft:entity/pig/pig_saddle from minecraft_1.21.1_client.jar",
+  "object": "minecraft:entity/pig/pig_saddle",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-entity.json",
+  "prompt_sha256": "5d34ee5a1a3951fc7b33e722f2de69aed335b373374236e2a099e14e7ae364ee",
+  "resource": "minecraft:entity/pig/pig_saddle",
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#guided",
+      "3f57f47f239a113544ec42e3dd07019791f21122994a3e420e15028c64f8c95c"
+    ],
+    [
+      "material",
+      "materials/leather.json",
+      "6cf481dbffede4207a65c52e0d076062e4d97ab6b3ef1265a7f700592181c1b3"
+    ],
+    [
+      "material",
+      "materials/hide.json",
+      "c855671f1338fd5f37ffa47d3ed9063059b5fc63df32cd063879e86298c0740a"
+    ],
+    [
+      "material",
+      "materials/organic.json",
+      "3f65a9e51304f74fc3789e2ec15919faa3f857d4358f4325303ca1fb5de6adf2"
+    ],
+    [
+      "family",
+      "families/creatures.beasts.json",
+      "c0573554242d6511c23f307f4912a1c23ce6a30873ec076928e625082489c60f"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/entity/pig/pig_saddle.json",
+      "605d9e21b4309a9d821706f1d9934c44507f3cb5cd24dd8bc1746d6b2d8d7af6"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/entity/pig/pig_saddle.json",
+      "34d3f0f04bfdad6cbe91a6c7f242f3ac0cd1549be5508813a3fef3f58fb135b4"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/entity/pig/pig_saddle.json",
+      "0e042fd120b3013ac93023cb8b8c2ed1a39a4a980ece5aac250e47953893106b"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/entity/pig/pig_saddle.json",
+      "827a68f607a3acdb8522f84de7dda139fa94c7b7810e84c5caf51c25d2fba2bd"
+    ]
+  ],
+  "saved": "2026-12-24T01:10:36",
+  "sha256": "2b51d179b3bc0bb6c86e4ba25ab7a7e910b11062555415829539057d8103eeef",
+  "size": [
+    1024,
+    1024
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:entity/pig/pig_saddle",
+  "tint": false,
+  "wrap": false
+}

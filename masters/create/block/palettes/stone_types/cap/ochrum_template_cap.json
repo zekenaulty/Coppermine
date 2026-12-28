@@ -1,0 +1,80 @@
+{
+  "alpha": false,
+  "anchors": [],
+  "calibrate": 0.6,
+  "checks": {
+    "dark_intrusion": 0.0,
+    "grid": 1.26,
+    "magenta": 0.0
+  },
+  "job": "1b93bc73cc8f88a922be35a7014467c2ab0ea54ac27a38c6a97a0ff9159ec333",
+  "kind": "guided",
+  "layout": "traced: enlarged create:block/palettes/stone_types/cap/ochrum_template_cap from create-1.21.1-6.0.10.jar",
+  "object": "create:block/palettes/stone_types/cap/ochrum_template_cap",
+  "origin": "create-1.21.1-6.0.10.jar",
+  "plan": "create-block.json",
+  "prompt_sha256": "defe8f07100c5c44df447453d592b52dba16ce18c14c4abb6fa3130c179af790",
+  "resource": "create:block/palettes/stone_types/cap/ochrum_template_cap",
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#guided",
+      "3f57f47f239a113544ec42e3dd07019791f21122994a3e420e15028c64f8c95c"
+    ],
+    [
+      "material",
+      "materials/stone.json",
+      "9cc35d0428ad8bf0c2bc84b261fc7c89c9757f4251f243abce25e0fd00e4d516"
+    ],
+    [
+      "material",
+      "materials/sand.json",
+      "0ca29ea5fd4391e6a158de791cef12630f995d1bbc1aebf26b2d76697585936a"
+    ],
+    [
+      "material",
+      "materials/gold.json",
+      "232afbfb7dbbad948613f6d9028fa93c20896f933cd7dd8304086c84c57090d0"
+    ],
+    [
+      "family",
+      "families/architecture.masonry.json",
+      "048b1eccf3bc28a4501cd60ef9d892e3d83fe09271bd7504a2aabf0b1f9ec5dd"
+    ],
+    [
+      "object",
+      "descriptions/create/block/palettes/stone_types/cap/ochrum_template_cap.json",
+      "503915605779b2a13a045d3bd32e4ce84a5a99576b7289bb509e174b5c72f803"
+    ],
+    [
+      "face",
+      "descriptions/create/block/palettes/stone_types/cap/ochrum_template_cap.json",
+      "3c05deef95878150e235c9c22e64bb89a6c9baf3031a231b821bbf6e2cc7d772"
+    ],
+    [
+      "preserve",
+      "descriptions/create/block/palettes/stone_types/cap/ochrum_template_cap.json",
+      "505fff1213a05fe3fed271eeeac623ea93e1688e1b871fa456758ef87139a093"
+    ],
+    [
+      "avoid",
+      "descriptions/create/block/palettes/stone_types/cap/ochrum_template_cap.json",
+      "3d3a42592336c242392c90060aceda1bf88477501e05d26103140a9ba384e104"
+    ]
+  ],
+  "saved": "2026-12-23T15:40:16",
+  "sha256": "0fcf8d0fe0071f4ce557d236107625c27412653beccada5d77bbb194d6aa788d",
+  "size": [
+    1024,
+    1024
+  ],
+  "style": "copper-canvas",
+  "target": "create:block/palettes/stone_types/cap/ochrum_template_cap",
+  "tint": false,
+  "wrap": false
+}

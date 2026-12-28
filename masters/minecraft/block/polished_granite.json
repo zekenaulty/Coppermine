@@ -1,0 +1,70 @@
+{
+  "alpha": false,
+  "anchors": [],
+  "calibrate": 0.6,
+  "checks": {
+    "dark_intrusion": 0.0,
+    "grid": 1.11,
+    "magenta": 0.0
+  },
+  "job": "dd64fa968ad9f7cd4b21cbf925ab0bb86ce288548003ca4d6d5a839dd06396fb",
+  "kind": "guided",
+  "layout": "traced: enlarged minecraft:block/polished_granite from minecraft_1.21.1_client.jar",
+  "object": "minecraft:block/polished_granite",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-block.json",
+  "prompt_sha256": "5b012239a9ec8c97a8aa779e66f09d63faf730e43e22cddf44b5b25cf85d5f07",
+  "resource": "minecraft:block/polished_granite",
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#guided",
+      "3f57f47f239a113544ec42e3dd07019791f21122994a3e420e15028c64f8c95c"
+    ],
+    [
+      "material",
+      "materials/stone.json",
+      "9cc35d0428ad8bf0c2bc84b261fc7c89c9757f4251f243abce25e0fd00e4d516"
+    ],
+    [
+      "family",
+      "families/terrain.rock.json",
+      "05845010b149614d775c23b15285042ed41fe81f7b576d5428e38d0196f8cf1f"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/block/polished_granite.json",
+      "779b842e6e215aa8fb209645e1096ebc0a914f7412c40da1c35a396486708d55"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/block/polished_granite.json",
+      "b73fa8d5851538d4a4db2b3f624e33b17fdf011f0eea805a8279016ab4960d27"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/block/polished_granite.json",
+      "ac6d9dd6a28a9fb0af6436087db2a16e7e60b9097b69e8d70b94bf8d11fc725f"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/block/polished_granite.json",
+      "e59d0ad9b3b139e4b8a8020f822bcb6bf29f9fc2bb4e519ce0f756e8372f5b18"
+    ]
+  ],
+  "saved": "2026-12-24T14:23:16",
+  "sha256": "0cf053141315992783cd1671435e4a388d7d182d9c79a3aabbcd5979d2a79eb3",
+  "size": [
+    1024,
+    1024
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:block/polished_granite",
+  "tint": false,
+  "wrap": false
+}

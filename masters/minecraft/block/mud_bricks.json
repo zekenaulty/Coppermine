@@ -1,0 +1,75 @@
+{
+  "alpha": false,
+  "anchors": [],
+  "calibrate": 0.6,
+  "checks": {
+    "dark_intrusion": 0.0,
+    "grid": 1.06,
+    "magenta": 0.0
+  },
+  "job": "9ff3ceab82be1a4815a65f7cea18eefb6fa1c0279b37fb0d9efed3938076374d",
+  "kind": "guided",
+  "layout": "traced: enlarged minecraft:block/mud_bricks from minecraft_1.21.1_client.jar",
+  "object": "minecraft:block/mud_bricks",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-block.json",
+  "prompt_sha256": "12120fdcdc540e2727b35b1fa924a2150dd55dbbd485347e15f168efcccfd7d8",
+  "resource": "minecraft:block/mud_bricks",
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#guided",
+      "3f57f47f239a113544ec42e3dd07019791f21122994a3e420e15028c64f8c95c"
+    ],
+    [
+      "material",
+      "materials/fired_clay.json",
+      "b9b024f72620a2bbc780eef4c87b2933929fc39eebeed9978cc8c9d7c77e5e51"
+    ],
+    [
+      "material",
+      "materials/soil.json",
+      "e37bf869b65a2d2413945c6c52227b9886b220dd5a8d8793c50d1273df0383b1"
+    ],
+    [
+      "family",
+      "families/architecture.masonry.json",
+      "048b1eccf3bc28a4501cd60ef9d892e3d83fe09271bd7504a2aabf0b1f9ec5dd"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/block/mud_bricks.json",
+      "6f99a21dac94dfdbf28670a441fc8f6c595fe66b2098d98f62d898c11c0b7f7c"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/block/mud_bricks.json",
+      "ef29b4a80e0b7c196af315e812c3a0563efc55e67350c6aa28dc7e6d66862deb"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/block/mud_bricks.json",
+      "8a386e0801b59061014972076a6e80ea428c248c017cb40cc6cff0854226bc8c"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/block/mud_bricks.json",
+      "9a772ee506b84b4ad811aa5523653d39557dd2f58bc6c432f2f3ace1a2cd4efb"
+    ]
+  ],
+  "saved": "2026-12-24T13:49:12",
+  "sha256": "9dd4c90789b2fd6f0318fb8f10c63e94874655aa33c2a5c75b7ef91023ab1dd9",
+  "size": [
+    1024,
+    1024
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:block/mud_bricks",
+  "tint": false,
+  "wrap": false
+}

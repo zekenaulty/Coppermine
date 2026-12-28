@@ -1,0 +1,101 @@
+{
+  "alpha": false,
+  "anchors": [],
+  "calibrate": 0.6,
+  "canvas": "2048x2048",
+  "cell": 2,
+  "cell_sha256": "204f466145769faa8cb24b0823ccfd0d73761d88e9f5ee8d07510c61ab807c22",
+  "checks": {
+    "dark_intrusion": 0.0031,
+    "grid": 0.92,
+    "magenta": 0.0
+  },
+  "crop": [
+    703,
+    21,
+    1343,
+    661
+  ],
+  "grid": "3x3",
+  "job": "19dae1362a88076ad39ef33a4ccdb111ac046f47ad89305895d1fde03aef2f6b",
+  "kind": "guided",
+  "layout": "traced: enlarged minecraft:block/brewing_stand_base from minecraft_1.21.1_client.jar",
+  "object": "minecraft:block/brewing_stand",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-block.json",
+  "prompt_sha256": "326736ec1c2f41945ef79220af28b91484f848d3bbcd80db69fc6544444ed738",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "minecraft:block/brewing_stand_base",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/brass.json",
+      "7cd984435f6cf55e65b262703adee9b44398d34dac67680a30edf5db7e502123"
+    ],
+    [
+      "material",
+      "materials/andesite_alloy.json",
+      "9e630f713954d004f41b5a320b8c5ad8e560d5ecff1d574123218370e16201cf"
+    ],
+    [
+      "material",
+      "materials/iron.json",
+      "a15bb43c4222acad11863976ba055ffc1dc1ff647170932a9b47be609a42c90e"
+    ],
+    [
+      "material",
+      "materials/copper.json",
+      "11cdc0138aafca9f29cfa4e3bd57747be637ee9d6fa6a784d16d8dd0fb8269bd"
+    ],
+    [
+      "family",
+      "families/architecture.furnishing.json",
+      "b4fac39c09db5467cd04cdf7daa44bf66bae816da821c394fedfab45daed63b1"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/block/brewing_stand.json",
+      "45d02bf6a96aabd28ea3e2c4cad75cccdffa60188e63cfb0e166fa6d3d9ab530"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/block/brewing_stand.json",
+      "4887da34c1c55e8e20432234d5e8168764dd71431d23828695d33995f703cb21"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/block/brewing_stand.json",
+      "82cca58582d4f7855f9fd0323117a2a687c19dafcaa7d33da1c8afa1799d47cf"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/block/brewing_stand.json",
+      "ea6cfddd983e342a2f62ec2af42f5f22e86fb3bc91ea25a7bf7b6d0d8d13c09a"
+    ]
+  ],
+  "saved": "2026-12-24T15:32:21",
+  "sha256": "46cbe2500d012b576a5054accbd6231f2770b2ac4349cc1ab6f50c75b15dd440",
+  "sheet": "minecraft-block-architecture.furnishing-guided-002",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:block/brewing_stand_base",
+  "tint": false,
+  "wrap": false
+}

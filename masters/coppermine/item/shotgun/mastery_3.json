@@ -1,0 +1,91 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.0,
+  "canvas": "2048x2048",
+  "cell": 5,
+  "cell_sha256": "c004f49910da3f7994e2f3532b89843b3fbf4b51e8ed1d53d1de0f9709e3efbc",
+  "checks": {
+    "dark_intrusion": 0.0025,
+    "grid": 1.28,
+    "magenta": 0.0
+  },
+  "crop": [
+    703,
+    703,
+    1343,
+    1343
+  ],
+  "grid": "3x3",
+  "job": "b790f92f282099e05a326b9fda97b1bf78c8ee7882ff3f472e71cef82f91590f",
+  "kind": "silhouette",
+  "layout": "shape only: alpha of coppermine:item/shotgun/mastery_3 from coppermine",
+  "object": "coppermine:item/shotgun/mastery_3",
+  "origin": "coppermine",
+  "plan": "coppermine-item.json",
+  "prompt_sha256": "7a756f7191a01cb09ad82265dbc42fba0f7b50de972f96e994a9da36dd559a18",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "coppermine:item/shotgun/mastery_3",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/gold.json",
+      "232afbfb7dbbad948613f6d9028fa93c20896f933cd7dd8304086c84c57090d0"
+    ],
+    [
+      "material",
+      "materials/brass.json",
+      "7cd984435f6cf55e65b262703adee9b44398d34dac67680a30edf5db7e502123"
+    ],
+    [
+      "family",
+      "families/items.goods.json",
+      "fe38228cf4e4ad37b7834be5edbae2daa6dca16654cdb88f0f900aab11ca3756"
+    ],
+    [
+      "object",
+      "descriptions/coppermine/item/shotgun/mastery_3.json",
+      "23e4f302ff19749be46b428e127bb3be83580da7cd59228071c367c42b144879"
+    ],
+    [
+      "face",
+      "descriptions/coppermine/item/shotgun/mastery_3.json",
+      "4182254c8cc17cdda20ec22b629f79cb445b18ee63bcc7ce18eb5fafa339ce11"
+    ],
+    [
+      "preserve",
+      "descriptions/coppermine/item/shotgun/mastery_3.json",
+      "68d8ff8f42d0b6328a0ed996824ce221afb1b91fbac9d4cb9def5dff7a6c8c7c"
+    ],
+    [
+      "avoid",
+      "descriptions/coppermine/item/shotgun/mastery_3.json",
+      "9aec0dc249330a2be9cbecce4c6f6e954137552d25ef4b05ffc428a94f9979ea"
+    ]
+  ],
+  "saved": "2026-12-23T16:00:59",
+  "sha256": "4a73705b1ee3f002be851c09e5454310f5cb67456724071d02081e3fc524df9a",
+  "sheet": "coppermine-item-items.goods-silhouette-005",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "coppermine:item/shotgun/mastery_3",
+  "tint": false,
+  "wrap": false
+}

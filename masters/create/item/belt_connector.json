@@ -1,0 +1,96 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.5,
+  "canvas": "2048x2048",
+  "cell": 1,
+  "cell_sha256": "882a832a622875e609eec0299960db739178fbf39d2d0438acb2570c8d06ac82",
+  "checks": {
+    "dark_intrusion": 0.0103,
+    "grid": 1.17,
+    "magenta": 0.0
+  },
+  "crop": [
+    21,
+    21,
+    661,
+    661
+  ],
+  "grid": "3x3",
+  "job": "4f71870371e97641f0a45f987a8d61e0fbf1432f22184e06a77af63677e0f968",
+  "kind": "silhouette",
+  "layout": "shape only: alpha of create:item/belt_connector from create-1.21.1-6.0.10.jar",
+  "object": "create:item/belt_connector",
+  "origin": "create-1.21.1-6.0.10.jar",
+  "plan": "create-item.json",
+  "prompt_sha256": "09520949a3cba65cf09cbe9b84f2fd516a95845b3bcbe9cfb1e49f77d7cbdfa2",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "create:item/belt_connector",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/andesite_alloy.json",
+      "9e630f713954d004f41b5a320b8c5ad8e560d5ecff1d574123218370e16201cf"
+    ],
+    [
+      "material",
+      "materials/iron.json",
+      "a15bb43c4222acad11863976ba055ffc1dc1ff647170932a9b47be609a42c90e"
+    ],
+    [
+      "material",
+      "materials/brass.json",
+      "7cd984435f6cf55e65b262703adee9b44398d34dac67680a30edf5db7e502123"
+    ],
+    [
+      "family",
+      "families/machinery.create.json",
+      "3f47bc5351c05e1d916dc482f2c20c0346b12ff5a69e7636f55d15e1095f4cd8"
+    ],
+    [
+      "object",
+      "descriptions/create/item/belt_connector.json",
+      "85b21d6b32349c1d73a7c346d38ad21bda3059859ec39ba974b9d44d5930c23a"
+    ],
+    [
+      "face",
+      "descriptions/create/item/belt_connector.json",
+      "6238966bf1c98013a9fdcdf4a36b59d42adfcb6d89dc54329efaf5547483cb4d"
+    ],
+    [
+      "preserve",
+      "descriptions/create/item/belt_connector.json",
+      "fbafcff281731f3ce630beaf6a51a79569658ae5312a23310fb412389f87a534"
+    ],
+    [
+      "avoid",
+      "descriptions/create/item/belt_connector.json",
+      "27b4b9db54d18c4cc16b7d9ff09c984af2b535875692a47e3f2664ac6761d3e9"
+    ]
+  ],
+  "saved": "2026-12-23T16:12:54",
+  "sha256": "a93a1a338f4ec4551d82397a48ea844c7a3a551e3c2881ee5e4ecef178d54b25",
+  "sheet": "create-item-machinery.create-silhouette-001",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "create:item/belt_connector",
+  "tint": false,
+  "wrap": false
+}

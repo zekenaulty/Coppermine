@@ -1,0 +1,95 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "canvas": "2048x2048",
+  "cell": 1,
+  "cell_sha256": "e00ea2e6e2a144572a4523bfbf9032799a3c7be8d14d472833a65ef2245fc28a",
+  "checks": {
+    "dark_intrusion": 0.0032,
+    "magenta": 0.0
+  },
+  "crop": [
+    21,
+    21,
+    661,
+    661
+  ],
+  "grid": "3x3",
+  "job": "312c3921b32528e794d44ff9ca1844fc3fd2b2626e4a24684e9fd80eed88a119",
+  "kind": "silhouette",
+  "layout": "shape only: alpha of minecraft:item/lava_bucket from minecraft_1.21.1_client.jar",
+  "object": "minecraft:item/lava_bucket",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-item.json",
+  "prompt_sha256": "42ee2d425ab54818ece2a2ef2c21783d8c841ac6ff7f9ae90049bc1932a40176",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "minecraft:item/lava_bucket",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/iron.json",
+      "a15bb43c4222acad11863976ba055ffc1dc1ff647170932a9b47be609a42c90e"
+    ],
+    [
+      "material",
+      "materials/netherrack.json",
+      "71a9d14dc41a6a95858707eec1399edb40a58cf469a19ee0bc77cd3338e09546"
+    ],
+    [
+      "material",
+      "materials/copper.json",
+      "11cdc0138aafca9f29cfa4e3bd57747be637ee9d6fa6a784d16d8dd0fb8269bd"
+    ],
+    [
+      "family",
+      "families/items.goods.json",
+      "fe38228cf4e4ad37b7834be5edbae2daa6dca16654cdb88f0f900aab11ca3756"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/item/lava_bucket.json",
+      "a131a1c0997f87a7a99a04d537415fc9cf802566772f651ae25f48b1950ab410"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/item/lava_bucket.json",
+      "50040e7232790b60b89c65661ee528fa90e9cd8240a46c1f5523acee3571f455"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/item/lava_bucket.json",
+      "d84766adc405e65c2eaedbe8fa9f0c5499a42844e6d7c074b96aad4932c407f0"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/item/lava_bucket.json",
+      "f650c39b9791dd285d6cda06d6edf8884a3d7ec014edded6024694cdb22a85aa"
+    ]
+  ],
+  "saved": "2026-12-23T12:59:52",
+  "sha256": "3f0ef9f00075f7ba142f0cfb6b5bdb7b13ab8fad756038c73fe8fbc4fba3861b",
+  "sheet": "minecraft-item-items.goods-silhouette-018",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:item/lava_bucket",
+  "tint": false,
+  "wrap": false
+}

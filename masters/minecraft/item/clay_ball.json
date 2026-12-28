@@ -1,0 +1,86 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "canvas": "2048x2048",
+  "cell": 3,
+  "cell_sha256": "383e4416f098e1c1b85334d120ca0b9f99c9175425132d6e6733350b9c488351",
+  "checks": {
+    "dark_intrusion": 0.0012,
+    "grid": 1.21,
+    "magenta": 0.0
+  },
+  "crop": [
+    1385,
+    21,
+    2025,
+    661
+  ],
+  "grid": "3x3",
+  "job": "5fc386c5d32deb9abe75978ba3b18b4b0f38c93b490a5174d43217514e265d96",
+  "kind": "silhouette",
+  "layout": "shape only: alpha of minecraft:item/clay_ball from minecraft_1.21.1_client.jar",
+  "object": "minecraft:item/clay_ball",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-item.json",
+  "prompt_sha256": "5d4ef386ac8a0d67acd6bd719564cf7054bd44ba129fa008bb4ba42763241b4a",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "minecraft:item/clay_ball",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/fired_clay.json",
+      "b9b024f72620a2bbc780eef4c87b2933929fc39eebeed9978cc8c9d7c77e5e51"
+    ],
+    [
+      "family",
+      "families/items.materials.json",
+      "107e0f7a7ddf955e0cffa23af6cda7b90806cc68bdf57684f43850e7cf123506"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/item/clay_ball.json",
+      "36b4b446cb25a3e4036dc32adbe46ddacc90bcf2b27a33af98b52d04fa1da9ce"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/item/clay_ball.json",
+      "9377b707a09fe7a94a48fc55c7280dca5a3ed8b08ecfdb211c776cd3ea4a9d22"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/item/clay_ball.json",
+      "0a6f9621449792517391d9da2dbb0a1f22df90a01d21d7abcddd4f3e3ffa0bc0"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/item/clay_ball.json",
+      "31ac2865be4475a0c0286c3b71155c82045835777f7df4727f58e103026c3398"
+    ]
+  ],
+  "saved": "2026-12-24T06:52:16",
+  "sha256": "e09b54e225fe8c3f854ca3a4e4b1e19f77be4c290817562a6ee6fe0af9a596a4",
+  "sheet": "minecraft-item-items.materials-silhouette-002",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:item/clay_ball",
+  "tint": false,
+  "wrap": false
+}

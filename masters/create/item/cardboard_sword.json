@@ -1,0 +1,85 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "canvas": "2048x2048",
+  "cell": 1,
+  "cell_sha256": "f36cbbd4f4ec2abb5c2a781af70eea5dd9c80594db28720d02f31a090b9a45aa",
+  "checks": {
+    "dark_intrusion": 0.005,
+    "magenta": 0.0
+  },
+  "crop": [
+    21,
+    21,
+    661,
+    661
+  ],
+  "grid": "3x3",
+  "job": "f99e7603e9aa952ce8627ba8aaadc30b188aa2a971d4e775b434e41d271516ae",
+  "kind": "silhouette",
+  "layout": "shape only: alpha of create:item/cardboard_sword from create-1.21.1-6.0.10.jar",
+  "object": "create:item/cardboard_sword",
+  "origin": "create-1.21.1-6.0.10.jar",
+  "plan": "create-item.json",
+  "prompt_sha256": "b9d92833c75fea88f682cf26aef6c844b3dd348ab8dce9d7fd889aae5d068a8f",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "create:item/cardboard_sword",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/paper.json",
+      "fc6587d65701466ae5e33bb4fceaa91f298f3b254c4f9a31fda2434f82c8e02f"
+    ],
+    [
+      "family",
+      "families/items.tools.json",
+      "8cf230c1e5f9265dee78f9ff918d6b4d7a562110c4259fe448297c70a5dd6d68"
+    ],
+    [
+      "object",
+      "descriptions/create/item/cardboard_sword.json",
+      "0dd1fa7cd4470e218204ed4df73f942f5a8ab2e33ed6378b7a5e5147f603d95a"
+    ],
+    [
+      "face",
+      "descriptions/create/item/cardboard_sword.json",
+      "bd7598aceda8090506cd89f768ca320d956016717fbcb85917bdb0105f971fee"
+    ],
+    [
+      "preserve",
+      "descriptions/create/item/cardboard_sword.json",
+      "cd6f98c93e61ed2e592df2e295f872edf3acd7e9f8f1a22abbf7430632338887"
+    ],
+    [
+      "avoid",
+      "descriptions/create/item/cardboard_sword.json",
+      "013d343f01268fafb8a1710bb9d1b10e1a054a3300b5f82bcc97e12d400ff2c7"
+    ]
+  ],
+  "saved": "2026-12-23T13:53:10",
+  "sha256": "1b4064d2aaa89e3154ab91fa1f8556a081ccc6eae35ad24d0689860102eec4f9",
+  "sheet": "create-item-items.tools-silhouette-001",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "create:item/cardboard_sword",
+  "tint": false,
+  "wrap": false
+}

@@ -1,0 +1,88 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "checks": {
+    "dark_intrusion": 0.0149,
+    "face": {
+      "head": [
+        0.896,
+        0.896,
+        0,
+        0
+      ]
+    },
+    "grid": 2.02,
+    "magenta": 0.0
+  },
+  "job": "ce1cbc1b6e0c631e08aba06b692cc130e077a8a4beb3f4924964409d7246e33c",
+  "kind": "guided",
+  "layout": "traced: enlarged minecraft:entity/illager/evoker from minecraft_1.21.1_client.jar",
+  "object": "minecraft:entity/illager/evoker",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-entity.json",
+  "prompt_sha256": "a20fcb04ccef6058ca34e46fab75d71f19ad58c9c07f8e5ff5a35bb9a7007254",
+  "resource": "minecraft:entity/illager/evoker",
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#guided",
+      "3f57f47f239a113544ec42e3dd07019791f21122994a3e420e15028c64f8c95c"
+    ],
+    [
+      "material",
+      "materials/iron.json",
+      "a15bb43c4222acad11863976ba055ffc1dc1ff647170932a9b47be609a42c90e"
+    ],
+    [
+      "material",
+      "materials/slate.json",
+      "74ae63240dd73d6d03b8dc88e27246aae9b43db6d9ff929239b7ac1e9009af45"
+    ],
+    [
+      "material",
+      "materials/gold.json",
+      "232afbfb7dbbad948613f6d9028fa93c20896f933cd7dd8304086c84c57090d0"
+    ],
+    [
+      "family",
+      "families/creatures.monsters.json",
+      "800daf232129ff5f33ca00380ecc0e2222d1944b793eb13d2c1d7da796fda0c7"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/entity/illager/evoker.json",
+      "9ff1969993d4ef76fb9288f40201ea7f70e30d6f44f96d939bb221e8920c0741"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/entity/illager/evoker.json",
+      "e9c0a0b23f72835e0d4d27023e725a50fc3cfa6807884a84461a376fb130b44a"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/entity/illager/evoker.json",
+      "fa0e39f043630101fd6b0377018e428a261f9f02e245b531001b7397ecf659eb"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/entity/illager/evoker.json",
+      "661f9fca993c8abc31f543e0906b6f6a631f4194fb3b59c4351dce884a2aedf5"
+    ]
+  ],
+  "saved": "2026-12-25T02:43:11",
+  "sha256": "645a2f0f869d809c0766a9352ed9bf04e9e6a003757b884c0bccdf64817c98ca",
+  "size": [
+    1024,
+    1024
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:entity/illager/evoker",
+  "tint": false,
+  "wrap": false
+}

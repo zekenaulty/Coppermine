@@ -1,0 +1,91 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "canvas": "2048x2048",
+  "cell": 4,
+  "cell_sha256": "b54575d059581d345d7a89f8584682d6cfe9b98637dfd1d7cc505cc7eeb69996",
+  "checks": {
+    "dark_intrusion": 0.2714,
+    "grid": 1.1,
+    "magenta": 0.0
+  },
+  "crop": [
+    21,
+    703,
+    661,
+    1343
+  ],
+  "grid": "3x3",
+  "job": "568c7c2e7accf7973630b99d87ae5ef27e08c1b6a427b40c5cfde9f9ee7114cb",
+  "kind": "silhouette",
+  "layout": "shape only: alpha of minecraft:item/crossbow_arrow from minecraft_1.21.1_client.jar",
+  "object": "minecraft:item/crossbow_arrow",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-item.json",
+  "prompt_sha256": "29b634a81b273f0353602e5814e77171a5fb43f9488394e7b71b9ef28ffa6063",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "minecraft:item/crossbow_arrow",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/iron.json",
+      "a15bb43c4222acad11863976ba055ffc1dc1ff647170932a9b47be609a42c90e"
+    ],
+    [
+      "material",
+      "materials/honey_oak.json",
+      "da69e63520ac56dfcbf1c043d784b4164fdea0fbe13552fd5d06217a5379c88a"
+    ],
+    [
+      "family",
+      "families/items.tools.json",
+      "8cf230c1e5f9265dee78f9ff918d6b4d7a562110c4259fe448297c70a5dd6d68"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/item/crossbow_arrow.json",
+      "3face650a716fe94113508658956163d75ac0d154083d59fac11e44a0861a6ba"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/item/crossbow_arrow.json",
+      "7f2e49a5e62fdc46c8378fc6c9e00dfda5f9e7bf71a7140eeea1773c8ca176a5"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/item/crossbow_arrow.json",
+      "f88c67d46f4e0689ad26817d85b9ef0b8ec12c98c0ff8d2d2de80614860e7e74"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/item/crossbow_arrow.json",
+      "278e9bbefe3a8f99ade848b7e371b5241e8bc0fa3a3e9af74af2efa716930094"
+    ]
+  ],
+  "saved": "2026-12-24T06:52:51",
+  "sha256": "9a2668bef88a92fd9a9c92548a1375f989eb456c8bafa450d7cdbe45f9e882cf",
+  "sheet": "minecraft-item-items.tools-silhouette-002",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:item/crossbow_arrow",
+  "tint": false,
+  "wrap": false
+}

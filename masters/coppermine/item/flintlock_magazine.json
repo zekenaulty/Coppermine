@@ -1,0 +1,70 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.5,
+  "checks": {
+    "dark_intrusion": 0.0089,
+    "grid": 1.1,
+    "magenta": 0.0
+  },
+  "job": "13bc63cff3b145c5ddd50f2f1217c80464db8df7f6063b93390d3b0f4f17e3e7",
+  "kind": "silhouette",
+  "layout": "shape only: alpha of coppermine:item/flintlock_magazine from coppermine",
+  "object": "coppermine:item/flintlock_magazine",
+  "origin": "coppermine",
+  "plan": "trial-magazine.json",
+  "prompt_sha256": "a57e6747f328ee7b8b04ce3164825cd739432027da1a50dc1474c6ceb0859f91",
+  "resource": "coppermine:item/flintlock_magazine",
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#silhouette",
+      "22c2c27e0e11e7b66cb0e124b911e1a4cb34a2c7320eac7053bae8260ee878a8"
+    ],
+    [
+      "material",
+      "materials/iron.json",
+      "a15bb43c4222acad11863976ba055ffc1dc1ff647170932a9b47be609a42c90e"
+    ],
+    [
+      "material",
+      "materials/brass.json",
+      "7cd984435f6cf55e65b262703adee9b44398d34dac67680a30edf5db7e502123"
+    ],
+    [
+      "material",
+      "materials/andesite_alloy.json",
+      "9e630f713954d004f41b5a320b8c5ad8e560d5ecff1d574123218370e16201cf"
+    ],
+    [
+      "family",
+      "families/machinery.create.json",
+      "3f47bc5351c05e1d916dc482f2c20c0346b12ff5a69e7636f55d15e1095f4cd8"
+    ],
+    [
+      "face",
+      "descriptions/coppermine/item/flintlock_magazine.json",
+      "fa12a7f602ed13fe88c2b2e7bc5ae7824999997855abc457cef45d05a2e1edec"
+    ],
+    [
+      "avoid",
+      "descriptions/coppermine/item/flintlock_magazine.json",
+      "d9590f1d0239c63e98905f2d659b1e01156b6d35a60223b46afd6aa6553a136f"
+    ]
+  ],
+  "saved": "2026-12-23T16:07:55",
+  "sha256": "7e82ad05cceb338a2bc31d6bd5d64365a4ebdb7f7fafa9969371100fc4335143",
+  "size": [
+    1024,
+    1024
+  ],
+  "style": "copper-canvas",
+  "target": "coppermine:item/flintlock_magazine",
+  "tint": false,
+  "wrap": false
+}

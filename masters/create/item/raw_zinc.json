@@ -1,0 +1,91 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "canvas": "2048x2048",
+  "cell": 7,
+  "cell_sha256": "b96159788796e6c6e5edd11952c4f96efa2936835e74120cd1bb78c6574f66b6",
+  "checks": {
+    "dark_intrusion": 0.0031,
+    "grid": 1.31,
+    "magenta": 0.0
+  },
+  "crop": [
+    21,
+    1385,
+    661,
+    2025
+  ],
+  "grid": "3x3",
+  "job": "0ca75f314e6ca45a63ee7413be86e0f6d5c5956d3bde677c4e7a73003ecd1a9e",
+  "kind": "silhouette",
+  "layout": "shape only: alpha of create:item/raw_zinc from create-1.21.1-6.0.10.jar",
+  "object": "create:item/raw_zinc",
+  "origin": "create-1.21.1-6.0.10.jar",
+  "plan": "create-item.json",
+  "prompt_sha256": "aeb37c4e4f55c9382a920bc7af1ff53c7f91d86229bea983b9f283228ebaa8a3",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "create:item/raw_zinc",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/crystal.json",
+      "830df3c362afe37f2fc0fb71c7b6f6d723b1dedb456305ee41b9aeb46ba4e59d"
+    ],
+    [
+      "material",
+      "materials/andesite_alloy.json",
+      "9e630f713954d004f41b5a320b8c5ad8e560d5ecff1d574123218370e16201cf"
+    ],
+    [
+      "family",
+      "families/items.materials.json",
+      "107e0f7a7ddf955e0cffa23af6cda7b90806cc68bdf57684f43850e7cf123506"
+    ],
+    [
+      "object",
+      "descriptions/create/item/raw_zinc.json",
+      "3e7781f327cb71deaa365dbee97601d812e317583739606f80308fd8f335f3d8"
+    ],
+    [
+      "face",
+      "descriptions/create/item/raw_zinc.json",
+      "03cf9adcfbfc3eac587c8fc0b6fc397f5c4b40e9ba2ea853e7374f6980c3b23f"
+    ],
+    [
+      "preserve",
+      "descriptions/create/item/raw_zinc.json",
+      "b9c566d2af546fb3d821e7607649aac734b496e250d9320ffd6d566cce482e5d"
+    ],
+    [
+      "avoid",
+      "descriptions/create/item/raw_zinc.json",
+      "53a00ca81f5b360b869b34aec726589169c87431e9ac831bf28c4a071b5cecfa"
+    ]
+  ],
+  "saved": "2026-12-23T16:12:47",
+  "sha256": "c62f0941168c666b7e5a525041fcbb7250441afd90b8785f6eba33086ac020ae",
+  "sheet": "create-item-items.materials-silhouette-004",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "create:item/raw_zinc",
+  "tint": false,
+  "wrap": false
+}

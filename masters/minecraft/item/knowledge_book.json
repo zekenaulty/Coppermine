@@ -1,0 +1,91 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "canvas": "2048x2048",
+  "cell": 9,
+  "cell_sha256": "0e9293b6fe1455449b2d451a886a5f7ee1091c6e914ccc5b72eefb6adf71c4cc",
+  "checks": {
+    "dark_intrusion": 0.001,
+    "grid": 1.21,
+    "magenta": 0.0
+  },
+  "crop": [
+    1385,
+    1385,
+    2025,
+    2025
+  ],
+  "grid": "3x3",
+  "job": "b10b7f7dd7737524006924b9d480b4fd9f619d7da9f4930fc74fcd57468119bc",
+  "kind": "silhouette",
+  "layout": "shape only: alpha of minecraft:item/knowledge_book from minecraft_1.21.1_client.jar",
+  "object": "minecraft:item/knowledge_book",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-item.json",
+  "prompt_sha256": "f5abd88b02c745c9039d48e56be258515a88d51e49fa2fc50acff2a16ada059b",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "minecraft:item/knowledge_book",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/paper.json",
+      "fc6587d65701466ae5e33bb4fceaa91f298f3b254c4f9a31fda2434f82c8e02f"
+    ],
+    [
+      "material",
+      "materials/organic.json",
+      "3f65a9e51304f74fc3789e2ec15919faa3f857d4358f4325303ca1fb5de6adf2"
+    ],
+    [
+      "family",
+      "families/items.goods.json",
+      "fe38228cf4e4ad37b7834be5edbae2daa6dca16654cdb88f0f900aab11ca3756"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/item/knowledge_book.json",
+      "26c0fd89ccb8c25ea6d32ce715ae44184e2727c5edfc083c646ee043ed8b8c76"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/item/knowledge_book.json",
+      "c76dafaa20c6fceeeba681c413382f93b83cd2435bfb475b3e2f37c7c7adf563"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/item/knowledge_book.json",
+      "bd96e22cd6b14ee9d4cbb52820cb9ad4a224ab18671608a0bff309ff5f57cf09"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/item/knowledge_book.json",
+      "700f2d8fd800d5845f4f38310f3a74eec6c35a1fb60e6d8b4f34ef5f4ac3987a"
+    ]
+  ],
+  "saved": "2026-12-24T06:51:31",
+  "sha256": "a5ef04ac3cfdf88a5004f8f2fff52f5bf12cd6f6dc625d22ab9075d069c225b9",
+  "sheet": "minecraft-item-items.goods-silhouette-017",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:item/knowledge_book",
+  "tint": false,
+  "wrap": false
+}

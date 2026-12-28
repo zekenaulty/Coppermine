@@ -1,0 +1,207 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "checks": {
+    "dark_intrusion": 0.0049,
+    "face": {
+      "head": [
+        0.537,
+        0.537,
+        0,
+        0
+      ],
+      "head 2": [
+        0.956,
+        0.956,
+        0,
+        0
+      ],
+      "head 3": [
+        1.0,
+        1.0,
+        0,
+        0
+      ],
+      "head 4": [
+        1.0,
+        1.0,
+        1,
+        0
+      ]
+    },
+    "grid": 2.02,
+    "magenta": 0.0
+  },
+  "job": "31c1ae3023159d7683dc76116aecb74350ff49e3410db95df8add330830cf0fe",
+  "kind": "guided",
+  "layout": "traced: enlarged minecraft:entity/piglin/piglin from minecraft_1.21.1_client.jar",
+  "object": "minecraft:entity/piglin/piglin",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-entity.json",
+  "prompt_sha256": "2158f73db3c8a2e6822ac644e858a17195ce2f19b42be9f40b9ba7b716610393",
+  "repairs": [
+    {
+      "cells": [
+        [
+          "piglin cloak right",
+          [
+            0,
+            2,
+            2,
+            34
+          ],
+          [
+            912,
+            420,
+            11,
+            180
+          ]
+        ],
+        [
+          "piglin cloak front",
+          [
+            2,
+            2,
+            12,
+            34
+          ],
+          [
+            74,
+            624,
+            56,
+            180
+          ]
+        ],
+        [
+          "piglin cloak back",
+          [
+            14,
+            2,
+            24,
+            34
+          ],
+          [
+            278,
+            624,
+            56,
+            180
+          ]
+        ],
+        [
+          "piglin head right",
+          [
+            0,
+            8,
+            8,
+            16
+          ],
+          [
+            420,
+            624,
+            180,
+            180
+          ]
+        ],
+        [
+          "piglin head front",
+          [
+            8,
+            8,
+            18,
+            16
+          ],
+          [
+            624,
+            642,
+            180,
+            144
+          ]
+        ],
+        [
+          "piglin head left",
+          [
+            18,
+            8,
+            26,
+            16
+          ],
+          [
+            828,
+            624,
+            180,
+            180
+          ]
+        ]
+      ],
+      "job": "02c6f6be9255af2c02ad3ed886582aa13ec5e63e3383d0006ed746d308ae7fc0",
+      "mask": "0b3fcaecc14577e5ad47151997b6d3cc33f48f987d26ac2554bf6b018198e4a4",
+      "spec": "small-heads-2",
+      "time": "2026-12-25T09:16:57",
+      "words": "The cod's body ends in a head block (cod head) and a small nose block (cod nose) in front of it. In the cod nose front cell paint the blunt tip of the fish's snout, scaled olive-tan with a small mouth, and no eye. In each cod head right and head left cell paint one round dark fish eye with a pale rim near the front of the side, on the cod's speckled tan scales. Each piglin's ears are separate flaps fixed to the sides of its head, so in each piglin head right and head left cell paint the plain side of its pig-like head, the same skin colour, texture and lighting as its front cell, with no ear, ear flap or ear outline."
+    }
+  ],
+  "resource": "minecraft:entity/piglin/piglin",
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#guided",
+      "3f57f47f239a113544ec42e3dd07019791f21122994a3e420e15028c64f8c95c"
+    ],
+    [
+      "material",
+      "materials/skin.json",
+      "97e26b5a507ba683d0bd343c80fe027304d29fd138460352e32a4239960fab1c"
+    ],
+    [
+      "material",
+      "materials/leather.json",
+      "6cf481dbffede4207a65c52e0d076062e4d97ab6b3ef1265a7f700592181c1b3"
+    ],
+    [
+      "material",
+      "materials/gold.json",
+      "232afbfb7dbbad948613f6d9028fa93c20896f933cd7dd8304086c84c57090d0"
+    ],
+    [
+      "family",
+      "families/creatures.monsters.json",
+      "800daf232129ff5f33ca00380ecc0e2222d1944b793eb13d2c1d7da796fda0c7"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/entity/piglin/piglin.json",
+      "bfcb5f1502a458c4ae5ddff8dbae94affec5afc491970e60c3bf5c30742488da"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/entity/piglin/piglin.json",
+      "490d8d827091d82b20bb8366d52a3204fab35c329f5b4e28ba88afc91cf58436"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/entity/piglin/piglin.json",
+      "1c7a30a59931ed911374b8f33f736906e3c5c38690ec67a158b325bdbfc2c759"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/entity/piglin/piglin.json",
+      "66490bbea01e04fec4b83b8c5f04e3cdf8821467356c1c450a2dfab3ef5fa458"
+    ]
+  ],
+  "saved": "2026-12-25T09:16:58",
+  "sha256": "948b1d4ce25e5fd5285e76703ceee2c8efb7c61adb4a157bfcca64c2f00d2896",
+  "size": [
+    1024,
+    1024
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:entity/piglin/piglin",
+  "tint": false,
+  "wrap": false
+}

@@ -1,0 +1,230 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "checks": {
+    "dark_intrusion": 0.0003,
+    "face": {
+      "real head": [
+        -0.061,
+        0.057,
+        -3,
+        -2
+      ],
+      "real head 4": [
+        0.94,
+        0.94,
+        0,
+        0
+      ]
+    },
+    "grid": 3.5,
+    "magenta": 0.0035
+  },
+  "job": "0e6a82c109813c12cffdeecb8468975cafd68af2e63504214dc006d11f8feb3e",
+  "kind": "guided",
+  "layout": "face-work sheet: faces of minecraft:entity/wolf/wolf_black from minecraft_1.21.1_client.jar, packed back to their UVs",
+  "object": "minecraft:entity/wolf/wolf_black",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-entity.json",
+  "prompt_sha256": "c85eab81b9522b12d5a826fab07ea15a6420006312522421ab66cce334627d52",
+  "repairs": [
+    {
+      "cells": [
+        [
+          "wolf black real head top",
+          [
+            4,
+            0,
+            10,
+            4
+          ],
+          [
+            15,
+            821,
+            225,
+            150
+          ]
+        ],
+        [
+          "wolf black real head right",
+          [
+            0,
+            4,
+            4,
+            10
+          ],
+          [
+            309,
+            783,
+            150,
+            225
+          ]
+        ],
+        [
+          "wolf black real head front",
+          [
+            4,
+            4,
+            10,
+            10
+          ],
+          [
+            527,
+            783,
+            225,
+            225
+          ]
+        ],
+        [
+          "wolf black real head left",
+          [
+            10,
+            4,
+            14,
+            10
+          ],
+          [
+            821,
+            783,
+            150,
+            225
+          ]
+        ]
+      ],
+      "job": "09ce1690e850e6d6e8b32bd7914c0a838a60e36adde68b9154ea91e029827ed3",
+      "mask": "86dd009845ad71f5d2419f654f285ceca68af9d4351b2e6ce69ef1594c220818",
+      "spec": "wolf-head-sides-2",
+      "time": "2026-12-25T08:22:24",
+      "words": "In each wolf's real head top, real head right and real head left cells, paint the top and sides of that wolf's head as plain fur that continues the colours, markings and lighting of its own front cell, with no ear, ear tip, inner-ear pink, eye or second face on them: each wolf's ears are separate small boxes standing on top of its head. Keep every wolf's own coat."
+    },
+    {
+      "cells": [
+        [
+          "wolf black real head top",
+          [
+            4,
+            0,
+            10,
+            4
+          ],
+          [
+            624,
+            246,
+            180,
+            120
+          ]
+        ],
+        [
+          "wolf black real head right",
+          [
+            0,
+            4,
+            4,
+            10
+          ],
+          [
+            858,
+            216,
+            120,
+            180
+          ]
+        ],
+        [
+          "wolf black real head front",
+          [
+            4,
+            4,
+            10,
+            10
+          ],
+          [
+            12,
+            420,
+            180,
+            180
+          ]
+        ],
+        [
+          "wolf black real head left",
+          [
+            10,
+            4,
+            14,
+            10
+          ],
+          [
+            246,
+            420,
+            120,
+            180
+          ]
+        ]
+      ],
+      "job": "db9a52ca7523fa19952fbdbd47d9fe690aac34a051e7af05f0971f2ade04b8ad",
+      "mask": "9bfaa312d18f53926e5f0bf5673db4b82700a8ed79cada4e37a5e4524d7f31d7",
+      "spec": "wolf-front-ears-1",
+      "time": "2026-12-25T09:07:48",
+      "words": "In each wolf's real head front cell only the top two texel rows are selected: paint them as that wolf's forehead fur, continuing the fur, markings and lighting of the face below and of its head top cell, with no ear, ear tip, ear outline or inner-ear pink. A wolf's ears are separate small boxes standing on top of its head, so the face must not show a second pair. The eyes, brow and muzzle below the selection stay as they are."
+    },
+    {
+      "kind": "deterministic",
+      "spec": "wolf-side-mirror",
+      "time": "2026-12-25T11:23:24",
+      "words": "head right cell (0,4)-(4,10) replaced by the head left cell (10,4)-(14,10) mirrored: the left side still carried a painted ear after wolf-head-sides-2; the right side was clean fur"
+    }
+  ],
+  "resource": "minecraft:entity/wolf/wolf_black",
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#facesheet",
+      "634de95f650ecf3c24ed29a2c3dd3814dd4cfd7e93f980c1f73717930b8ed071"
+    ],
+    [
+      "material",
+      "materials/hide.json",
+      "c855671f1338fd5f37ffa47d3ed9063059b5fc63df32cd063879e86298c0740a"
+    ],
+    [
+      "family",
+      "families/creatures.beasts.json",
+      "c0573554242d6511c23f307f4912a1c23ce6a30873ec076928e625082489c60f"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/entity/wolf/wolf_black.json",
+      "2731074153e40415711ee3064eaaa46ad99c62675a0b6b10fbb487fc4096973a"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/entity/wolf/wolf_black.json",
+      "0598f9c210ec0953b6d2d4be29ff69e7d8de735542f421170c0575ed3ddfcb6d"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/entity/wolf/wolf_black.json",
+      "85912a516cab591955cdb95ce3b899b2165f4607cb17cb8c3bbb53a6b2790442"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/entity/wolf/wolf_black.json",
+      "cfb2ed45521b44217d8ff3e49f1218fa0138091f821df04de8714c09e24c8b07"
+    ]
+  ],
+  "saved": "2026-12-25T11:23:24",
+  "sha256": "a9cfeebd1e2fee2c5b176743dbde8814c29ed61fcfc79489276e6f408d9f73f4",
+  "size": [
+    1024,
+    1024
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:entity/wolf/wolf_black",
+  "tint": false,
+  "wrap": false
+}

@@ -1,0 +1,85 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "canvas": "2048x2048",
+  "cell": 9,
+  "cell_sha256": "f9b2226d397f328a3b3c0d79df84e1c95960f31559460f7d9332b23c52407477",
+  "checks": {
+    "dark_intrusion": 0.0028,
+    "magenta": 0.0
+  },
+  "crop": [
+    1385,
+    1385,
+    2025,
+    2025
+  ],
+  "grid": "3x3",
+  "job": "312c3921b32528e794d44ff9ca1844fc3fd2b2626e4a24684e9fd80eed88a119",
+  "kind": "silhouette",
+  "layout": "shape only: alpha of minecraft:item/miner_pottery_sherd from minecraft_1.21.1_client.jar",
+  "object": "minecraft:item/miner_pottery_sherd",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-item.json",
+  "prompt_sha256": "42ee2d425ab54818ece2a2ef2c21783d8c841ac6ff7f9ae90049bc1932a40176",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "minecraft:item/miner_pottery_sherd",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/fired_clay.json",
+      "b9b024f72620a2bbc780eef4c87b2933929fc39eebeed9978cc8c9d7c77e5e51"
+    ],
+    [
+      "family",
+      "families/items.goods.json",
+      "fe38228cf4e4ad37b7834be5edbae2daa6dca16654cdb88f0f900aab11ca3756"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/item/miner_pottery_sherd.json",
+      "7a89377c9148c4bee85afcbfad33cc14b31c2f8676498e5c693e05fde91f0819"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/item/miner_pottery_sherd.json",
+      "e5aa09870ff81dafa221bcb9acc2065028a8972e7f5967f870fada94c48f3d06"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/item/miner_pottery_sherd.json",
+      "4cb8a7e981e55a9ace899bcbce5bfae97c6dc56d40e0d3cd1e74b33e8d2a95b6"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/item/miner_pottery_sherd.json",
+      "529652e86a9367af70d139417f324cea7c470d690b145abe3c89484de6f93d2a"
+    ]
+  ],
+  "saved": "2026-12-23T12:59:54",
+  "sha256": "d8b6e6d459767b5622f060fa61248852d1abdaa02da69ef02734d0dd8a8b983c",
+  "sheet": "minecraft-item-items.goods-silhouette-018",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:item/miner_pottery_sherd",
+  "tint": false,
+  "wrap": false
+}

@@ -1,0 +1,75 @@
+{
+  "alpha": false,
+  "anchors": [],
+  "calibrate": 0.6,
+  "checks": {
+    "dark_intrusion": 0.0001,
+    "grid": 1.34,
+    "magenta": 0.0
+  },
+  "job": "d4ff2c3e69e23ba63ce42d256ffe47577caf27412a45a6f093fa34af612005d2",
+  "kind": "guided",
+  "layout": "traced: enlarged minecraft:block/bamboo_fence_gate_particle from minecraft_1.21.1_client.jar",
+  "object": "minecraft:block/bamboo_fence_gate",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-block.json",
+  "prompt_sha256": "87bbf4da84bd7cf0c449869bbac341c86ff489942019c5a0970cc71c91c82cc5",
+  "resource": "minecraft:block/bamboo_fence_gate_particle",
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#guided",
+      "3f57f47f239a113544ec42e3dd07019791f21122994a3e420e15028c64f8c95c"
+    ],
+    [
+      "material",
+      "materials/honey_oak.json",
+      "da69e63520ac56dfcbf1c043d784b4164fdea0fbe13552fd5d06217a5379c88a"
+    ],
+    [
+      "material",
+      "materials/bark.json",
+      "8b92b511c8b5e286307731781c29f2ff4f0524fb4796af0170ef4da597ac3b92"
+    ],
+    [
+      "family",
+      "families/architecture.doors.json",
+      "0a917ceeb7cd9783f9c8877a0e00198f55039c0befbe31c939802b02e076acf2"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/block/bamboo_fence_gate.json",
+      "adcf3102f26bd3f4431bfeb1a73421718ea61b0737cf1c6ccca7e0f863fddf88"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/block/bamboo_fence_gate.json",
+      "c2c5ec3d655b0f33feb63e28185d27fa5dac66dae1734e5a6e34950bb92331ec"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/block/bamboo_fence_gate.json",
+      "65beaf2a7aa980f1d9353298f20238497bbe90e212cdddfacedb6efbeb16d5fc"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/block/bamboo_fence_gate.json",
+      "9290fb3b87f19f7b04a65e65b3928a2e40ee66c45d2daa510874bebe6d9b981d"
+    ]
+  ],
+  "saved": "2026-12-24T12:27:40",
+  "sha256": "6832f5a5e55c44a5777dc2b5708148f451d93710eaea17021dc5368fa841fbf7",
+  "size": [
+    1024,
+    1024
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:block/bamboo_fence_gate_particle",
+  "tint": false,
+  "wrap": false
+}

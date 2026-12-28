@@ -1,0 +1,101 @@
+{
+  "alpha": false,
+  "anchors": [],
+  "calibrate": 0.0,
+  "canvas": "2048x2048",
+  "cell": 3,
+  "cell_sha256": "b58c80ae39ca044fc75520d870c3ace4bdd9f468e6dec81ee549a4e34c21b932",
+  "checks": {
+    "dark_intrusion": 0.0015,
+    "grid": 2.44,
+    "magenta": 0.0
+  },
+  "crop": [
+    1385,
+    21,
+    2025,
+    661
+  ],
+  "grid": "3x3",
+  "job": "b05013b8d29e3a416882ca3fb6dab7861a0e3513d33773d5c349c32c961983f2",
+  "kind": "guided",
+  "layout": "traced: enlarged coppermine:block/advanced_compact_water_mill_rim from coppermine",
+  "object": "coppermine:block/advanced_compact_water_mill",
+  "origin": "coppermine",
+  "plan": "coppermine-block.json",
+  "prompt_sha256": "e0de138ce305cae6229040e4ddb664e54fe76c0361d22c861a9b9eb6032175e9",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "coppermine:block/advanced_compact_water_mill_rim",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/copper.json",
+      "11cdc0138aafca9f29cfa4e3bd57747be637ee9d6fa6a784d16d8dd0fb8269bd"
+    ],
+    [
+      "material",
+      "materials/brass.json",
+      "7cd984435f6cf55e65b262703adee9b44398d34dac67680a30edf5db7e502123"
+    ],
+    [
+      "material",
+      "materials/forged_iron.json",
+      "5f37adbc6eb5eac70f7d392fa67fe2ffe724f1e4074a74facb3db9e632442468"
+    ],
+    [
+      "material",
+      "materials/honey_oak.json",
+      "da69e63520ac56dfcbf1c043d784b4164fdea0fbe13552fd5d06217a5379c88a"
+    ],
+    [
+      "family",
+      "families/machinery.coppermine.json",
+      "488a55c9ae595f3bb1669245ce8a7f18ed9da43fe9570c2dc5840dfa693782ef"
+    ],
+    [
+      "object",
+      "descriptions/coppermine/block/advanced_compact_water_mill.json",
+      "b8e8ddd32479ff0d2c949551a84a75c554533c2596cb9aead131a12c985cbe2c"
+    ],
+    [
+      "face",
+      "descriptions/coppermine/block/advanced_compact_water_mill.json",
+      "57a4eb103fc5e982c4ceb0346190899a9a030ef36e24948d9e8f69f1d8a3f0fd"
+    ],
+    [
+      "preserve",
+      "descriptions/coppermine/block/advanced_compact_water_mill.json",
+      "f665d4b1a2552b480633fb770b81851df4e4cf780d544b9dcc3721fbf95704fc"
+    ],
+    [
+      "avoid",
+      "descriptions/coppermine/block/advanced_compact_water_mill.json",
+      "1d0fcca97211fa96d44d3614e5d795d90fa1c9202621bd8ddbc3c5c48cf6808d"
+    ]
+  ],
+  "saved": "2026-12-24T11:59:34",
+  "sha256": "da646d51bcf54a9c1c5c6616207a6604ccd5d55a18c04097b3a0cc4d65c2ff52",
+  "sheet": "coppermine-block-machinery.coppermine-guided-001",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "coppermine:block/advanced_compact_water_mill_rim",
+  "tint": false,
+  "wrap": false
+}

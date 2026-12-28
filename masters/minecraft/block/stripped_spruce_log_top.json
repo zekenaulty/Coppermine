@@ -1,0 +1,75 @@
+{
+  "alpha": false,
+  "anchors": [],
+  "calibrate": 0.6,
+  "checks": {
+    "dark_intrusion": 0.0,
+    "grid": 3.83,
+    "magenta": 0.0
+  },
+  "job": "c5a036fe9298034a555b3550b727763a231c640abb36674c503a92aa4168be27",
+  "kind": "guided",
+  "layout": "traced: enlarged minecraft:block/stripped_spruce_log_top from minecraft_1.21.1_client.jar",
+  "object": "minecraft:block/stripped_spruce_log",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-block.json",
+  "prompt_sha256": "205ad5acddd65b724deaca3ff42454569a21f9f283a6b85bf623133ba9cb9ad5",
+  "resource": "minecraft:block/stripped_spruce_log_top",
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#guided",
+      "3f57f47f239a113544ec42e3dd07019791f21122994a3e420e15028c64f8c95c"
+    ],
+    [
+      "material",
+      "materials/bark.json",
+      "8b92b511c8b5e286307731781c29f2ff4f0524fb4796af0170ef4da597ac3b92"
+    ],
+    [
+      "material",
+      "materials/honey_oak.json",
+      "da69e63520ac56dfcbf1c043d784b4164fdea0fbe13552fd5d06217a5379c88a"
+    ],
+    [
+      "family",
+      "families/flora.wood.json",
+      "b01f1b0eadca96dbadcb371bb79218aa172bf9a9924ff0e68200b55725d308ea"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/block/stripped_spruce_log.json",
+      "fda12a65e0ab70466ba7475ccd79894697810420cb4386f638ac833892d34657"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/block/stripped_spruce_log.json",
+      "8c894641d3e7207ff9b819f80d324cedf7efb5f8f006fff33f93b88bc7b6515c"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/block/stripped_spruce_log.json",
+      "db9b94177404f57afdba60f773f627b57a98b898cac800b54f52de4e5aaa4ce8"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/block/stripped_spruce_log.json",
+      "112551345dbc78a19a7905a96216f677dbb00b5df187f133fe1264b2bf98fa82"
+    ]
+  ],
+  "saved": "2026-12-24T14:50:09",
+  "sha256": "79ef4644936d27964785d1ec72cff7862b511147f4bee0149f7e6b47a5858776",
+  "size": [
+    1024,
+    1024
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:block/stripped_spruce_log_top",
+  "tint": false,
+  "wrap": false
+}

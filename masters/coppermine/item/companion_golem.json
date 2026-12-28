@@ -1,0 +1,101 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.0,
+  "canvas": "2048x2048",
+  "cell": 6,
+  "cell_sha256": "6be519b19b105de7c1a37fac2916801fb5ac9219393dc9d66dfc5a0e85318518",
+  "checks": {
+    "dark_intrusion": 0.0205,
+    "grid": 1.22,
+    "magenta": 0.0
+  },
+  "crop": [
+    1385,
+    703,
+    2025,
+    1343
+  ],
+  "grid": "3x3",
+  "job": "686c8acd674da6b57af0433c4b3d7e9cddca15b13163ca8f9fc81087d381fe9a",
+  "kind": "silhouette",
+  "layout": "shape only: alpha of coppermine:item/companion_golem from coppermine",
+  "object": "coppermine:item/companion_golem",
+  "origin": "coppermine",
+  "plan": "coppermine-item.json",
+  "prompt_sha256": "09ca625c5fbcf2e736e6e3dd04dbc01617963e554b522270956c8bc3874dcaf8",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "coppermine:item/companion_golem",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/iron.json",
+      "a15bb43c4222acad11863976ba055ffc1dc1ff647170932a9b47be609a42c90e"
+    ],
+    [
+      "material",
+      "materials/copper.json",
+      "11cdc0138aafca9f29cfa4e3bd57747be637ee9d6fa6a784d16d8dd0fb8269bd"
+    ],
+    [
+      "material",
+      "materials/brass.json",
+      "7cd984435f6cf55e65b262703adee9b44398d34dac67680a30edf5db7e502123"
+    ],
+    [
+      "material",
+      "materials/crystal.json",
+      "830df3c362afe37f2fc0fb71c7b6f6d723b1dedb456305ee41b9aeb46ba4e59d"
+    ],
+    [
+      "family",
+      "families/items.goods.json",
+      "fe38228cf4e4ad37b7834be5edbae2daa6dca16654cdb88f0f900aab11ca3756"
+    ],
+    [
+      "object",
+      "descriptions/coppermine/item/companion_golem.json",
+      "f3f54a36ea7ca1577fab68e42f666c150d9f7c3aa483c7f4d794e8b11d4144f0"
+    ],
+    [
+      "face",
+      "descriptions/coppermine/item/companion_golem.json",
+      "837f31ded1620a7c4e55ce183fe52e958f3487fe4f4c7f5629cd8839bdc70f30"
+    ],
+    [
+      "preserve",
+      "descriptions/coppermine/item/companion_golem.json",
+      "6ca8c39ddbb919575d1ff33aef88daf7a3a14a146e13d8ffc81675e371d6a6aa"
+    ],
+    [
+      "avoid",
+      "descriptions/coppermine/item/companion_golem.json",
+      "93b486e5aa822087830589bbe685b12926390f546dcecdcb4a0e0cdb8f679a98"
+    ]
+  ],
+  "saved": "2026-12-23T16:00:45",
+  "sha256": "91773a64e1815eb78922ba1241f603e73c1329ac2632e0f7d60031b9a75fcddf",
+  "sheet": "coppermine-item-items.goods-silhouette-001",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "coppermine:item/companion_golem",
+  "tint": false,
+  "wrap": false
+}

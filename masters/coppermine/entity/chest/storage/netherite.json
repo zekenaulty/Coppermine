@@ -1,0 +1,77 @@
+{
+  "alpha": true,
+  "anchors": [
+    "minecraft:entity/chest/normal"
+  ],
+  "calibrate": 0.0,
+  "checks": {
+    "dark_intrusion": 0.0264,
+    "grid": 1.42,
+    "magenta": 0.0
+  },
+  "job": "ac1b89b30071b96cb65565b624a62c9fe48048d18e5d10acbbb9840babc08f52",
+  "kind": "guided",
+  "layout": "traced: enlarged coppermine:entity/chest/storage/netherite from coppermine",
+  "object": "coppermine:entity/chest/storage/netherite",
+  "origin": "coppermine",
+  "plan": "coppermine-entity.json",
+  "prompt_sha256": "040104ac9ee21a551541fab3ac53c5568d28381345e4255d4d582147b7c1881c",
+  "resource": "coppermine:entity/chest/storage/netherite",
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#guided",
+      "3f57f47f239a113544ec42e3dd07019791f21122994a3e420e15028c64f8c95c"
+    ],
+    [
+      "material",
+      "materials/forged_iron.json",
+      "5f37adbc6eb5eac70f7d392fa67fe2ffe724f1e4074a74facb3db9e632442468"
+    ],
+    [
+      "material",
+      "materials/slate.json",
+      "74ae63240dd73d6d03b8dc88e27246aae9b43db6d9ff929239b7ac1e9009af45"
+    ],
+    [
+      "family",
+      "families/architecture.models.json",
+      "9b853edef624dcfe71a726f25365e4561a1baae2a2cfd9216b02727bfd6e30e0"
+    ],
+    [
+      "object",
+      "descriptions/coppermine/entity/chest/storage/netherite.json",
+      "2678f2b5ce3ad471f219665fbe67a151809cc2449849a0c91567c115b5ccf32f"
+    ],
+    [
+      "face",
+      "descriptions/coppermine/entity/chest/storage/netherite.json",
+      "3984228e007506bd42826e2e7c4d7b0b6443830aaccd48310a484c81f528d1ff"
+    ],
+    [
+      "preserve",
+      "descriptions/coppermine/entity/chest/storage/netherite.json",
+      "298e07ec609b4f2482b7128d2c3431290b740377671692c614b6177f70af3493"
+    ],
+    [
+      "avoid",
+      "descriptions/coppermine/entity/chest/storage/netherite.json",
+      "dc29ce3850fb1531c61401d969b5f6dc67ac3b6aea3ede0a35a7bc1e2de99f1b"
+    ]
+  ],
+  "saved": "2026-12-23T22:20:01",
+  "sha256": "3024b11ca1eb551c57bab81d5a8a4980eb9f11af1ff4a4a5fc8ae69e53e909e1",
+  "size": [
+    1024,
+    1024
+  ],
+  "style": "copper-canvas",
+  "target": "coppermine:entity/chest/storage/netherite",
+  "tint": false,
+  "wrap": false
+}

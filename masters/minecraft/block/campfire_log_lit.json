@@ -1,0 +1,85 @@
+{
+  "alpha": false,
+  "anchors": [],
+  "calibrate": 0.6,
+  "checks": {
+    "dark_intrusion": 0.0034,
+    "grid": 1.08,
+    "magenta": 0.0
+  },
+  "job": "6b7329c2974209237ca239fa12414df6038ce406afb1bd1ce03ea4c2abfa946f",
+  "kind": "layout",
+  "layout": "own guide planks",
+  "object": "minecraft:block/campfire",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-block.json",
+  "prompt_sha256": "2193fbc5c82adff12ea125d95880d653cb876e0e440a42bc1a4698ac5963a339",
+  "resource": "minecraft:block/campfire_log_lit",
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#layout",
+      "283e30bcb16b89f3804edf4a012ace948796037d4b8e248b46af2ae82a48409b"
+    ],
+    [
+      "material",
+      "materials/honey_oak.json",
+      "da69e63520ac56dfcbf1c043d784b4164fdea0fbe13552fd5d06217a5379c88a"
+    ],
+    [
+      "material",
+      "materials/stained_timber.json",
+      "cc836f05ee98d210d80549aee51a5fa64954063a4a68d7028560dd6ff1fe588b"
+    ],
+    [
+      "material",
+      "materials/organic.json",
+      "3f65a9e51304f74fc3789e2ec15919faa3f857d4358f4325303ca1fb5de6adf2"
+    ],
+    [
+      "material",
+      "materials/gold.json",
+      "232afbfb7dbbad948613f6d9028fa93c20896f933cd7dd8304086c84c57090d0"
+    ],
+    [
+      "family",
+      "families/architecture.planks.json",
+      "5479b9891f9b4cd95c956c27971501eb7c2ac1a5dad1cf9dfc825b330147121f"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/block/campfire.json",
+      "df9e78f847c707f3a0ab291ca2cf6e246742fcb2b80af21bf3925b9aafc80a26"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/block/campfire.json",
+      "a382a73395c1a406d06e8484770b559f9a648708ef283ed6e98d8a893575666a"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/block/campfire.json",
+      "8714539e558bf8afe15f19861878f260d6b07e0b968f1a2aecf0e899ead2d859"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/block/campfire.json",
+      "791efdb81b8443810f94e2cec015d4885189f7483626864462bbeafb29a24289"
+    ]
+  ],
+  "saved": "2026-12-25T09:32:01",
+  "sha256": "f9504c631058649d4df3e8d2505553e104475100e6ace6b3cd089c0eb61c91db",
+  "size": [
+    1024,
+    1024
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:block/campfire_log_lit",
+  "tint": false,
+  "wrap": true
+}

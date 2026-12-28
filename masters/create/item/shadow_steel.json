@@ -1,0 +1,86 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "canvas": "2048x2048",
+  "cell": 2,
+  "cell_sha256": "6853f62b6040fa83d6b9cd3bcfc494c9ab391242a7713959fe80b37018b31ec0",
+  "checks": {
+    "dark_intrusion": 0.0005,
+    "grid": 1.08,
+    "magenta": 0.0
+  },
+  "crop": [
+    703,
+    21,
+    1343,
+    661
+  ],
+  "grid": "3x3",
+  "job": "fd80442ecd03f041a45f6d814df995434b0dbfe14cbfe4325d9cfa2bd09fe6d7",
+  "kind": "silhouette",
+  "layout": "shape only: alpha of create:item/shadow_steel from create-1.21.1-6.0.10.jar",
+  "object": "create:item/shadow_steel",
+  "origin": "create-1.21.1-6.0.10.jar",
+  "plan": "create-item.json",
+  "prompt_sha256": "3933c306d706eaeda36cfb722565211514d17e51311f53b5df95a215d7fd360a",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "create:item/shadow_steel",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/iron.json",
+      "a15bb43c4222acad11863976ba055ffc1dc1ff647170932a9b47be609a42c90e"
+    ],
+    [
+      "family",
+      "families/items.materials.json",
+      "107e0f7a7ddf955e0cffa23af6cda7b90806cc68bdf57684f43850e7cf123506"
+    ],
+    [
+      "object",
+      "descriptions/create/item/shadow_steel.json",
+      "e4e49bbed63b7edb0415f4372c1032412331d117a3c87c892ad880df54982169"
+    ],
+    [
+      "face",
+      "descriptions/create/item/shadow_steel.json",
+      "a325b181e0d3813641523e5c7b2315ca2a73f97fd1a44ec9a97c136f88e49dbc"
+    ],
+    [
+      "preserve",
+      "descriptions/create/item/shadow_steel.json",
+      "377924a7031d14e93d04d5097724fb27292f4e0a73e0743431137f9e6d101949"
+    ],
+    [
+      "avoid",
+      "descriptions/create/item/shadow_steel.json",
+      "a4a88b1b1c5552d0a2d92c6dc0d2d2d4023e35cdb81476c6df7b5c118353efd9"
+    ]
+  ],
+  "saved": "2026-12-23T16:12:50",
+  "sha256": "b46800b9ea8976297978f4b7bdc1aea6ceebb82f2b74bd2038a58e7502c08bc9",
+  "sheet": "create-item-items.materials-silhouette-005",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "create:item/shadow_steel",
+  "tint": false,
+  "wrap": false
+}

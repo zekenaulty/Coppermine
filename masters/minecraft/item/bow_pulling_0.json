@@ -1,0 +1,96 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "canvas": "2048x2048",
+  "cell": 3,
+  "cell_sha256": "dc0ed0775275519a110126670c9e5d346aef22f6e5cba85caa6d8718f23c58ae",
+  "checks": {
+    "dark_intrusion": 0.0277,
+    "grid": 1.01,
+    "magenta": 0.0
+  },
+  "crop": [
+    1385,
+    21,
+    2025,
+    661
+  ],
+  "grid": "3x3",
+  "job": "53a8febc98701aa2bed8eeffa42e4a96af7e9f5a2927f985b462c55fe42a0f9a",
+  "kind": "silhouette",
+  "layout": "shape only: alpha of minecraft:item/bow_pulling_0 from minecraft_1.21.1_client.jar",
+  "object": "minecraft:item/bow_pulling_0",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-item.json",
+  "prompt_sha256": "c36a6e4a1df104a0c19d3ddc1c77762e5e8d82b2a9246562efdc98c11e6a93ba",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "minecraft:item/bow_pulling_0",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/honey_oak.json",
+      "da69e63520ac56dfcbf1c043d784b4164fdea0fbe13552fd5d06217a5379c88a"
+    ],
+    [
+      "material",
+      "materials/leather.json",
+      "6cf481dbffede4207a65c52e0d076062e4d97ab6b3ef1265a7f700592181c1b3"
+    ],
+    [
+      "material",
+      "materials/stone.json",
+      "9cc35d0428ad8bf0c2bc84b261fc7c89c9757f4251f243abce25e0fd00e4d516"
+    ],
+    [
+      "family",
+      "families/items.tools.json",
+      "8cf230c1e5f9265dee78f9ff918d6b4d7a562110c4259fe448297c70a5dd6d68"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/item/bow_pulling_0.json",
+      "f7add957b1b7c13bbf4b6c3bc99f0c5bf8d9e223b4ceaf8c1807475b75e0f09c"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/item/bow_pulling_0.json",
+      "c35e5cb0f022e69a11ee34b8dcf1e15a4a6c9ff6f939b46caaf42d8ab55b166a"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/item/bow_pulling_0.json",
+      "67215f58d786545ec734cec19481c9fd98d9d4ca9965c8e796a6d17717a60f72"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/item/bow_pulling_0.json",
+      "1f344f7bd796c924b982cec2072d1fecd2c61f3ade6d3cc0877afbd66526ee7f"
+    ]
+  ],
+  "saved": "2026-12-24T06:52:46",
+  "sha256": "c41bbc6d5a4a8f8d676a19be0a476e823ba17d7483b70a4cbf4cee0022095d28",
+  "sheet": "minecraft-item-items.tools-silhouette-001",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:item/bow_pulling_0",
+  "tint": false,
+  "wrap": false
+}

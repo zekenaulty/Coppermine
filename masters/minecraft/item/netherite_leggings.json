@@ -1,0 +1,86 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "canvas": "2048x2048",
+  "cell": 9,
+  "cell_sha256": "439502f9e776da3a4c6fd9d17de3df26fb5a7a6de8d4383c558b8b2c6d37381d",
+  "checks": {
+    "dark_intrusion": 0.0031,
+    "grid": 1.83,
+    "magenta": 0.0
+  },
+  "crop": [
+    1385,
+    1385,
+    2025,
+    2025
+  ],
+  "grid": "3x3",
+  "job": "176c13fe755f7057ac8fdeaed7080e0c060330c37b1eb500396bc3a49f713695",
+  "kind": "silhouette",
+  "layout": "shape only: alpha of minecraft:item/netherite_leggings from minecraft_1.21.1_client.jar",
+  "object": "minecraft:item/netherite_leggings",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-item.json",
+  "prompt_sha256": "a986ad8939bde4c5a07f7a5677ac3cedcb2f00ecf3e85fe1a512b3f153ea42a2",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "minecraft:item/netherite_leggings",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/forged_iron.json",
+      "5f37adbc6eb5eac70f7d392fa67fe2ffe724f1e4074a74facb3db9e632442468"
+    ],
+    [
+      "family",
+      "families/items.wearables.json",
+      "158247b0675dbbe9b8158d2936a1c8b7a9e54adc48a312845c01b7722c99c2c2"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/item/netherite_leggings.json",
+      "3a87bd30005e8bec7fa3ccfda28bae4f60fbe6cf699bcec5998123d1794634f8"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/item/netherite_leggings.json",
+      "4e2ccaf3d3c4c29f45fc83fdee6650f2b2b3952eeb971b777afe55122170ad8d"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/item/netherite_leggings.json",
+      "6818346f96eac7244465df2d70e2db41dee1de3cc3840a21018850fa719e19d7"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/item/netherite_leggings.json",
+      "11f517ee298446217bc2055963b4116a67a02acd064c2f766c07749983e10f99"
+    ]
+  ],
+  "saved": "2026-12-24T06:53:17",
+  "sha256": "a5dbc10e78b09f841bdcf5bbf214f30805764b2c5693c8e1e794110e916f0f50",
+  "sheet": "minecraft-item-items.wearables-silhouette-004",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:item/netherite_leggings",
+  "tint": false,
+  "wrap": false
+}

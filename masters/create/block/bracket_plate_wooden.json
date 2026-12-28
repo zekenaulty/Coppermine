@@ -1,0 +1,75 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "checks": {
+    "dark_intrusion": 0.0023,
+    "grid": 1.69,
+    "magenta": 0.0
+  },
+  "job": "9f3f73be4b2ab47a8a7e197843c9c4f1248d8f3339ea488f7d63a7a83112be4d",
+  "kind": "guided",
+  "layout": "traced: enlarged create:block/bracket_plate_wooden from create-1.21.1-6.0.10.jar",
+  "object": "create:block/bracket_plate_wooden",
+  "origin": "create-1.21.1-6.0.10.jar",
+  "plan": "create-block.json",
+  "prompt_sha256": "7703058ce5639ae36a1b1d298a8238c4a0606d7ce0eb037eed06311139f2ccf1",
+  "resource": "create:block/bracket_plate_wooden",
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#guided",
+      "3f57f47f239a113544ec42e3dd07019791f21122994a3e420e15028c64f8c95c"
+    ],
+    [
+      "material",
+      "materials/honey_oak.json",
+      "da69e63520ac56dfcbf1c043d784b4164fdea0fbe13552fd5d06217a5379c88a"
+    ],
+    [
+      "material",
+      "materials/forged_iron.json",
+      "5f37adbc6eb5eac70f7d392fa67fe2ffe724f1e4074a74facb3db9e632442468"
+    ],
+    [
+      "family",
+      "families/architecture.planks.json",
+      "5479b9891f9b4cd95c956c27971501eb7c2ac1a5dad1cf9dfc825b330147121f"
+    ],
+    [
+      "object",
+      "descriptions/create/block/bracket_plate_wooden.json",
+      "f0699ce1319a422e6c948c28394fffbdf8d4bfd233cc765f0a737c5a27d7fe69"
+    ],
+    [
+      "face",
+      "descriptions/create/block/bracket_plate_wooden.json",
+      "efdf0b71701b1b555e28a857c1059ca650447a2680f3b281f72cf5ed9e40981f"
+    ],
+    [
+      "preserve",
+      "descriptions/create/block/bracket_plate_wooden.json",
+      "694417627ab512f91a2b73d441325bb93fa4ada4a2ee1bac682ce87afa931ebc"
+    ],
+    [
+      "avoid",
+      "descriptions/create/block/bracket_plate_wooden.json",
+      "9fb8635f8013d6160d96730e44c16660bb35ea2e55ba705e57b6563850768eb3"
+    ]
+  ],
+  "saved": "2026-12-23T15:38:33",
+  "sha256": "aade7efdc3a8abf8ae96ecf39d16d06e080fa0e9d913098ae73165fb9bc1c718",
+  "size": [
+    1024,
+    1024
+  ],
+  "style": "copper-canvas",
+  "target": "create:block/bracket_plate_wooden",
+  "tint": false,
+  "wrap": false
+}

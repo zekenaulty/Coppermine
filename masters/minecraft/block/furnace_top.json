@@ -1,0 +1,80 @@
+{
+  "alpha": false,
+  "anchors": [],
+  "calibrate": 0.6,
+  "checks": {
+    "dark_intrusion": 0.0,
+    "grid": 0.8,
+    "magenta": 0.0
+  },
+  "job": "c978d80ad6b578b00ebee140d9660582dba2c72680c29e2a2428930ec643c67a",
+  "kind": "guided",
+  "layout": "traced: enlarged minecraft:block/furnace_top from minecraft_1.21.1_client.jar",
+  "object": "minecraft:block/furnace",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-block.json",
+  "prompt_sha256": "57d24ffe67d59a3b30a92233a7e871d4c2762446e40f0497f34918bd6fa19402",
+  "resource": "minecraft:block/furnace_top",
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#guided",
+      "3f57f47f239a113544ec42e3dd07019791f21122994a3e420e15028c64f8c95c"
+    ],
+    [
+      "material",
+      "materials/stone.json",
+      "9cc35d0428ad8bf0c2bc84b261fc7c89c9757f4251f243abce25e0fd00e4d516"
+    ],
+    [
+      "material",
+      "materials/stone_brick.json",
+      "27f369476e7d918e65393d64a3fd46fb078abe289c806cf4dbe4ba3e97531de1"
+    ],
+    [
+      "material",
+      "materials/iron.json",
+      "a15bb43c4222acad11863976ba055ffc1dc1ff647170932a9b47be609a42c90e"
+    ],
+    [
+      "family",
+      "families/architecture.masonry.json",
+      "048b1eccf3bc28a4501cd60ef9d892e3d83fe09271bd7504a2aabf0b1f9ec5dd"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/block/furnace.json",
+      "c9ab9245bcd3bb7bf6b127c90a4bc57d6b30c4194acec7310b5b4fc6d00e2c26"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/block/furnace.json",
+      "1f879c5ac268b3ded1959814589397884c5bd88545751593696c1e61adef2c8e"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/block/furnace.json",
+      "b57351714cc3e40ef3c23acba4c5867c871e77a29219d3e37a64147741ec9e99"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/block/furnace.json",
+      "994600e7dfd46630f26a84136d73ac58b838d458cdaa041a54d927496d7420c8"
+    ]
+  ],
+  "saved": "2026-12-24T13:31:34",
+  "sha256": "12dc03dbf59d3ffe544c031809e5fc49ff01d97a28d764eb06b3c0a69033784b",
+  "size": [
+    1024,
+    1024
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:block/furnace_top",
+  "tint": false,
+  "wrap": false
+}

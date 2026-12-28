@@ -1,0 +1,91 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.0,
+  "canvas": "2048x2048",
+  "cell": 1,
+  "cell_sha256": "ced3135c1bcc0ebf0bb1ba28ea5b6ddaffb2c1bbb23280d802af6721390a5ef0",
+  "checks": {
+    "dark_intrusion": 0.0036,
+    "grid": 1.07,
+    "magenta": 0.0
+  },
+  "crop": [
+    21,
+    21,
+    661,
+    661
+  ],
+  "grid": "3x3",
+  "job": "87afa81a1f26c55196c0b1c5bedac370146757faeb97eb485caf08fe213f4a52",
+  "kind": "silhouette",
+  "layout": "shape only: alpha of coppermine:item/rose_gold_nugget from coppermine",
+  "object": "coppermine:item/rose_gold_nugget",
+  "origin": "coppermine",
+  "plan": "coppermine-item.json",
+  "prompt_sha256": "0e32ffbc3f9d66df8de089c0480d8704efd72c4b6deeb53b358c58536e52f52d",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "coppermine:item/rose_gold_nugget",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/gold.json",
+      "232afbfb7dbbad948613f6d9028fa93c20896f933cd7dd8304086c84c57090d0"
+    ],
+    [
+      "material",
+      "materials/copper.json",
+      "11cdc0138aafca9f29cfa4e3bd57747be637ee9d6fa6a784d16d8dd0fb8269bd"
+    ],
+    [
+      "family",
+      "families/items.materials.json",
+      "107e0f7a7ddf955e0cffa23af6cda7b90806cc68bdf57684f43850e7cf123506"
+    ],
+    [
+      "object",
+      "descriptions/coppermine/item/rose_gold_nugget.json",
+      "fd94e8772da64a60f571f8e6bd7c1848bd34c50f0d9803877914f8ae7b3ef00d"
+    ],
+    [
+      "face",
+      "descriptions/coppermine/item/rose_gold_nugget.json",
+      "e9a4136227140600c3326e369b83e6ae6651949965a7f1a265bedb97f89cc3d1"
+    ],
+    [
+      "preserve",
+      "descriptions/coppermine/item/rose_gold_nugget.json",
+      "2f7541020598177ecf67807c95b5cebe62bb6c7491fea5bff6bfcfa94fa8cb29"
+    ],
+    [
+      "avoid",
+      "descriptions/coppermine/item/rose_gold_nugget.json",
+      "b7a6ddb539c033e92e11ef10ebb5d5c2b351ce9d1ef1db948d3171f41d63c214"
+    ]
+  ],
+  "saved": "2026-12-23T16:01:20",
+  "sha256": "3e2faab4969bbefe479d5a8d471df12174c00d6dc5147a11b5a10a8f2e2decfa",
+  "sheet": "coppermine-item-items.materials-silhouette-007",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "coppermine:item/rose_gold_nugget",
+  "tint": false,
+  "wrap": false
+}

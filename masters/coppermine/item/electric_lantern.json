@@ -1,0 +1,87 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.0,
+  "cell_sha256": "b52d1c92cc72a52fbffadf2617a51fea7c846d1af05bc0a14f8ec5b220859e55",
+  "checks": {
+    "dark_intrusion": 0.0017,
+    "magenta": 0.0
+  },
+  "job": "88e821ee70592024a87f379502c266913d4ad5d9b6e856e9b5753a83f1c4516c",
+  "kind": "silhouette",
+  "layout": "shape only: alpha of coppermine:item/electric_lantern from coppermine",
+  "object": "coppermine:block/electric_lantern",
+  "origin": "coppermine",
+  "plan": "coppermine-block.json",
+  "prompt_sha256": "577a09443d295474aabaab6247440174f9e72e469adacb17145b6f8ca88106c2",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "coppermine:item/electric_lantern",
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#silhouette",
+      "22c2c27e0e11e7b66cb0e124b911e1a4cb34a2c7320eac7053bae8260ee878a8"
+    ],
+    [
+      "material",
+      "materials/copper.json",
+      "11cdc0138aafca9f29cfa4e3bd57747be637ee9d6fa6a784d16d8dd0fb8269bd"
+    ],
+    [
+      "material",
+      "materials/glass.json",
+      "313036c94a87301ce184c808fb3aceab8d705b0443b6d847d34d976d57330865"
+    ],
+    [
+      "material",
+      "materials/brass.json",
+      "7cd984435f6cf55e65b262703adee9b44398d34dac67680a30edf5db7e502123"
+    ],
+    [
+      "material",
+      "materials/iron.json",
+      "a15bb43c4222acad11863976ba055ffc1dc1ff647170932a9b47be609a42c90e"
+    ],
+    [
+      "family",
+      "families/architecture.lighting.json",
+      "5f62fde051aabdea6e4cd96ac268562ea9a9b4a407a30f934e06036e039864da"
+    ],
+    [
+      "object",
+      "descriptions/coppermine/block/electric_lantern.json",
+      "9ec92671179ccc8232645a6b94a7ff8f952f15e53d4f34ec3cd4738625326818"
+    ],
+    [
+      "face",
+      "descriptions/coppermine/block/electric_lantern.json",
+      "d7776429fc9cb80414acf4ea1c2fdc66c6278d8f793a72881a56a07f8084b2d4"
+    ],
+    [
+      "preserve",
+      "descriptions/coppermine/block/electric_lantern.json",
+      "cf37a03d3aeda0b3268bbbf8e9ffb8169aea58998d598544c466a3732152d897"
+    ],
+    [
+      "avoid",
+      "descriptions/coppermine/block/electric_lantern.json",
+      "5ea71f7e0f6a1eb533e2395ce7b57f8cc342409015e02bb4f695a3c6e09ae3f6"
+    ]
+  ],
+  "saved": "2026-12-23T09:47:19",
+  "sha256": "090b24f51543238bf5c1573549c49b575f0cd189820bca133bf8f8a06338ef8f",
+  "sheet": "coppermine-block-architecture.lighting-silhouette-001",
+  "size": [
+    1024,
+    1024
+  ],
+  "style": "copper-canvas",
+  "target": "coppermine:item/electric_lantern",
+  "tint": false,
+  "wrap": false
+}

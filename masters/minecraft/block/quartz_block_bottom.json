@@ -1,0 +1,70 @@
+{
+  "alpha": false,
+  "anchors": [],
+  "calibrate": 0.6,
+  "checks": {
+    "dark_intrusion": 0.0,
+    "grid": 1.07,
+    "magenta": 0.0
+  },
+  "job": "1797ac815cf4ea51997417e0007caeaf7e494f4224a862eb4bccb90fc23638e5",
+  "kind": "guided",
+  "layout": "traced: enlarged minecraft:block/quartz_block_bottom from minecraft_1.21.1_client.jar",
+  "object": "minecraft:block/quartz_block_bottom",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-block.json",
+  "prompt_sha256": "28df206d1edfd795d76342e58633e75071c4ffad20ebad7e97aa39d8ba345951",
+  "resource": "minecraft:block/quartz_block_bottom",
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#guided",
+      "3f57f47f239a113544ec42e3dd07019791f21122994a3e420e15028c64f8c95c"
+    ],
+    [
+      "material",
+      "materials/stone.json",
+      "9cc35d0428ad8bf0c2bc84b261fc7c89c9757f4251f243abce25e0fd00e4d516"
+    ],
+    [
+      "family",
+      "families/architecture.masonry.json",
+      "048b1eccf3bc28a4501cd60ef9d892e3d83fe09271bd7504a2aabf0b1f9ec5dd"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/block/quartz_block_bottom.json",
+      "020293ba72e778f813d7a29db640483f13ea2de027001d398c93ca41abcd6c64"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/block/quartz_block_bottom.json",
+      "cb90e33a7c732cd84ad7d6c98b486bae39de4e83f608dda2a0ad009a9e2dd0ea"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/block/quartz_block_bottom.json",
+      "cfd75e14c8400ee2878651033a3ab589e0a3ba00d64dfd2c8ca155cd69516228"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/block/quartz_block_bottom.json",
+      "ad88c160869045f21885f81f4c57d86e7086ec96e700bbdfd058638c1408feb0"
+    ]
+  ],
+  "saved": "2026-12-24T14:32:17",
+  "sha256": "32a0e007eeebe6bf427369c2072857818e6cfc5db842724eee7bfae8cc61c1fe",
+  "size": [
+    1024,
+    1024
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:block/quartz_block_bottom",
+  "tint": false,
+  "wrap": false
+}

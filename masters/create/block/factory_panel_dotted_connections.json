@@ -1,0 +1,90 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.5,
+  "canvas": "2048x2048",
+  "cell": 9,
+  "cell_sha256": "2b5c42160f3b8cda7df3a693e2884cdb96f3b4741300561a49b21ed80389b2ea",
+  "checks": {
+    "dark_intrusion": 0.0219,
+    "magenta": 0.0
+  },
+  "crop": [
+    1385,
+    1385,
+    2025,
+    2025
+  ],
+  "grid": "3x3",
+  "job": "b060d3dae4a3882e302f8831f8ae8df33cf2ca90d1a2a627e337f9bc95d85bc9",
+  "kind": "guided",
+  "layout": "traced: enlarged create:block/factory_panel_dotted_connections from create-1.21.1-6.0.10.jar",
+  "object": "create:block/factory_panel_dotted_connections",
+  "origin": "create-1.21.1-6.0.10.jar",
+  "plan": "create-block.json",
+  "prompt_sha256": "43af8131bb87c78f71ec0e9efa2d9fe754bdb6847d55f17dce86852e476d6e58",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "create:block/factory_panel_dotted_connections",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/andesite_alloy.json",
+      "9e630f713954d004f41b5a320b8c5ad8e560d5ecff1d574123218370e16201cf"
+    ],
+    [
+      "material",
+      "materials/iron.json",
+      "a15bb43c4222acad11863976ba055ffc1dc1ff647170932a9b47be609a42c90e"
+    ],
+    [
+      "family",
+      "families/machinery.create.json",
+      "3f47bc5351c05e1d916dc482f2c20c0346b12ff5a69e7636f55d15e1095f4cd8"
+    ],
+    [
+      "object",
+      "descriptions/create/block/factory_panel_dotted_connections.json",
+      "e03a09b2b6a95e11727f908a75c89998a878a27e01933a9cac1e569ea3eed10f"
+    ],
+    [
+      "face",
+      "descriptions/create/block/factory_panel_dotted_connections.json",
+      "d9154d168da213be4d1b588277fc9a70771285982c14903264e3d0d7984d79cf"
+    ],
+    [
+      "preserve",
+      "descriptions/create/block/factory_panel_dotted_connections.json",
+      "88c1033f06548cbe0d57d96c46df81bebfcec85ad4f82ae05f5e9f75a4061216"
+    ],
+    [
+      "avoid",
+      "descriptions/create/block/factory_panel_dotted_connections.json",
+      "891e10dc23c4df5c568f61c9c9ec2464e7969f5823cc1f82ba0bac2e0babc537"
+    ]
+  ],
+  "saved": "2026-12-23T13:50:14",
+  "sha256": "ef2bed8a734a1515c6f802c5ba10dbd8126be9b617706f4fb1e9c934da78ba2a",
+  "sheet": "create-block-machinery.create-guided-012",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "create:block/factory_panel_dotted_connections",
+  "tint": false,
+  "wrap": false
+}

@@ -1,0 +1,86 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "canvas": "2048x2048",
+  "cell": 1,
+  "cell_sha256": "1fe1630f52ade4206b9921893d285a2b0fe307c7798196cbaf48a3f00333cab1",
+  "checks": {
+    "dark_intrusion": 0.1087,
+    "grid": 1.76,
+    "magenta": 0.0
+  },
+  "crop": [
+    21,
+    21,
+    661,
+    661
+  ],
+  "grid": "3x3",
+  "job": "6d74d8842c1e47271717f7c8c81e2c00f201a18410e4807d2c4783755941d611",
+  "kind": "guided",
+  "layout": "traced: enlarged create:block/signal_glow from create-1.21.1-6.0.10.jar",
+  "object": "create:block/signal_glow",
+  "origin": "create-1.21.1-6.0.10.jar",
+  "plan": "create-block.json",
+  "prompt_sha256": "c2cd37b766ccb222e7822b9e8d4882e52560b0549f66efecc1970d4dd96b8f10",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "create:block/signal_glow",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/glass.json",
+      "313036c94a87301ce184c808fb3aceab8d705b0443b6d847d34d976d57330865"
+    ],
+    [
+      "family",
+      "families/architecture.lighting.json",
+      "5f62fde051aabdea6e4cd96ac268562ea9a9b4a407a30f934e06036e039864da"
+    ],
+    [
+      "object",
+      "descriptions/create/block/signal_glow.json",
+      "d48583614ce47bec217958173c7d27d003820c80dca423c2bc95f9e94419ee07"
+    ],
+    [
+      "face",
+      "descriptions/create/block/signal_glow.json",
+      "a484f1f3c8c4da75b3c3b8257e8fb3feaa9019fbd1d38d2f9d1ecc53a91a304c"
+    ],
+    [
+      "preserve",
+      "descriptions/create/block/signal_glow.json",
+      "f29c3bf4f68f9be376ec0cc0d17b0644773987a3f47e4c564b0a823ed75e7556"
+    ],
+    [
+      "avoid",
+      "descriptions/create/block/signal_glow.json",
+      "f372f4f53f9f5d6cdba5715927bcba2108e8bc85dfd65fcf78b326f0f8040fbc"
+    ]
+  ],
+  "saved": "2026-12-25T09:57:43",
+  "sha256": "131ef400b4cd4aa6918f894d2860dcc1eeb6e2965f3faf7a9708d3231ef72efb",
+  "sheet": "create-block-architecture.lighting-guided-001",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "create:block/signal_glow",
+  "tint": false,
+  "wrap": false
+}

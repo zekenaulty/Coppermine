@@ -1,0 +1,70 @@
+{
+  "alpha": false,
+  "anchors": [],
+  "calibrate": 0.6,
+  "checks": {
+    "dark_intrusion": 0.0,
+    "grid": 1.0,
+    "magenta": 0.0
+  },
+  "job": "a6f1db18adbdc4e980564959c34aa181a55bee287384cf075b9c0a867c31ce3b",
+  "kind": "tile",
+  "layout": "none",
+  "object": "minecraft:block/prismarine",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-block.json",
+  "prompt_sha256": "f8b7db977e14aeeb8c46c517cbf116f0c6bde53dae5772e75a232204993c3445",
+  "resource": "minecraft:block/prismarine",
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#tile",
+      "4fa125ed97729cd7f3771356a2c41b57d564bc0ac6b6017c3423ebdc9077694b"
+    ],
+    [
+      "material",
+      "materials/stone.json",
+      "9cc35d0428ad8bf0c2bc84b261fc7c89c9757f4251f243abce25e0fd00e4d516"
+    ],
+    [
+      "family",
+      "families/terrain.rock.json",
+      "05845010b149614d775c23b15285042ed41fe81f7b576d5428e38d0196f8cf1f"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/block/prismarine.json",
+      "7bb19933dcfbb14c519047acf7134b4e01185cdde9f8ec6069f8197ea4fbd655"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/block/prismarine.json",
+      "1120010b890ed188c27ea00a1c8aec4028faadcfd809f661fb46562a01e93197"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/block/prismarine.json",
+      "fb6041ef922c20e6353898e610639012b0903fea4918ae1e833a8ea2c5edb688"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/block/prismarine.json",
+      "8933babaf8faf47eea62a1454b32c4aa21ad9c07ecbd3e11e24f8a539bec4d2e"
+    ]
+  ],
+  "saved": "2026-12-25T04:15:08",
+  "sha256": "a687fe28fb5bbfd5e7afff30369bcef01fb6b1eb7b4e8497661ad9b8e984f0d4",
+  "size": [
+    896,
+    896
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:block/prismarine",
+  "tint": false,
+  "wrap": true
+}

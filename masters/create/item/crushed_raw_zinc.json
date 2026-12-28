@@ -1,0 +1,91 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "canvas": "2048x2048",
+  "cell": 8,
+  "cell_sha256": "5b17ab3c3f6c0300294d40e3d2fdd56541681e79e481058cc8d7ea3f601a8204",
+  "checks": {
+    "dark_intrusion": 0.0017,
+    "grid": 1.14,
+    "magenta": 0.0
+  },
+  "crop": [
+    703,
+    1385,
+    1343,
+    2025
+  ],
+  "grid": "3x3",
+  "job": "d8b17fedb950edbfc9b4b5bc5bedc579ce7827f05fc2b2729ed0a2fdfa69157b",
+  "kind": "silhouette",
+  "layout": "shape only: alpha of create:item/crushed_raw_zinc from create-1.21.1-6.0.10.jar",
+  "object": "create:item/crushed_raw_zinc",
+  "origin": "create-1.21.1-6.0.10.jar",
+  "plan": "create-item.json",
+  "prompt_sha256": "341b8da895655d7730263b443a0a87bce2cd443471d7ca122535edb9a596d835",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "create:item/crushed_raw_zinc",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/stone.json",
+      "9cc35d0428ad8bf0c2bc84b261fc7c89c9757f4251f243abce25e0fd00e4d516"
+    ],
+    [
+      "material",
+      "materials/andesite_alloy.json",
+      "9e630f713954d004f41b5a320b8c5ad8e560d5ecff1d574123218370e16201cf"
+    ],
+    [
+      "family",
+      "families/items.materials.json",
+      "107e0f7a7ddf955e0cffa23af6cda7b90806cc68bdf57684f43850e7cf123506"
+    ],
+    [
+      "object",
+      "descriptions/create/item/crushed_raw_zinc.json",
+      "4463fa7863626c6c1509dc0aaaa6134ab0ef64000f80d44c18d6399fb347bdc2"
+    ],
+    [
+      "face",
+      "descriptions/create/item/crushed_raw_zinc.json",
+      "0aad73152578729223e64669e3e89f298f357efb33e0edaba524e89ac1273b5d"
+    ],
+    [
+      "preserve",
+      "descriptions/create/item/crushed_raw_zinc.json",
+      "13bca0b7ac2f29a6e8366a326415abc3f9fe1f1cac7f459d10f33413ae89704e"
+    ],
+    [
+      "avoid",
+      "descriptions/create/item/crushed_raw_zinc.json",
+      "bd228e510934d366a597124d986cf835809cd1a029738ad90190b93d5c425ed4"
+    ]
+  ],
+  "saved": "2026-12-23T16:12:43",
+  "sha256": "e1c7977b6ae4cebd2905171089bfdc6c6450d4cb710b54bf6000b0d1cad5d5a7",
+  "sheet": "create-item-items.materials-silhouette-003",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "create:item/crushed_raw_zinc",
+  "tint": false,
+  "wrap": false
+}

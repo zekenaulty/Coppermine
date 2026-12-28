@@ -1,0 +1,72 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "checks": {
+    "cover": 1.127,
+    "dark_intrusion": 0.0015,
+    "grid": 1.15,
+    "magenta": 0.0
+  },
+  "job": "9dfa85bded47962fbb89941e8f2d11a29020009636a1f21ca5ffa3e2da6be92a",
+  "kind": "silhouette",
+  "layout": "shape only: alpha of minecraft:block/brown_mushroom from minecraft_1.21.1_client.jar",
+  "object": "minecraft:block/brown_mushroom",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-block.json",
+  "prompt_sha256": "0be6c64b39d040590bca92a914d962dc299eb8f779d839a31141aad2dc492ce4",
+  "resource": "minecraft:block/brown_mushroom",
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#silhouette",
+      "22c2c27e0e11e7b66cb0e124b911e1a4cb34a2c7320eac7053bae8260ee878a8"
+    ],
+    [
+      "material",
+      "materials/organic.json",
+      "3f65a9e51304f74fc3789e2ec15919faa3f857d4358f4325303ca1fb5de6adf2"
+    ],
+    [
+      "family",
+      "families/flora.plants.json",
+      "c627ca4b7b2aae1f7cb1ba376ae57b44248b860c13ed221521cc6c6b14973d3c"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/block/brown_mushroom.json",
+      "17307fee80c13e954d067c09df045a5b0fd1bf2ee32d1a19cd1a15b85cd1c36b"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/block/brown_mushroom.json",
+      "455b6ce78325936fe8a0a1cc1b94954d7b1e813065e7f6e44f4e25e6efafe60c"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/block/brown_mushroom.json",
+      "fb9a7112147fe5ac3f7ae3d162100304f2e4351c662144e10a4cd776739e0fb0"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/block/brown_mushroom.json",
+      "20b448a3dc09b8a5b499845b13db9267f0c6197bb96f3db4312c30686ca1a0a7"
+    ]
+  ],
+  "saved": "2026-12-24T12:48:03",
+  "sha256": "00dd2a893e3b9ccaa5df0b196862f6b5657b116b5c10cbcb4b5aefbe30f6a662",
+  "size": [
+    1024,
+    1024
+  ],
+  "sprite": true,
+  "style": "copper-canvas",
+  "target": "minecraft:block/brown_mushroom",
+  "tint": false,
+  "wrap": false
+}

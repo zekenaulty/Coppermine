@@ -1,0 +1,82 @@
+{
+  "alpha": true,
+  "anchors": [
+    "minecraft:entity/zombie_villager/zombie_villager"
+  ],
+  "calibrate": 0.6,
+  "checks": {
+    "dark_intrusion": 0.005,
+    "grid": 1.48,
+    "magenta": 0.0
+  },
+  "job": "9bbe849ff2464e14981d4b02cbd7bec6249a81a82b5e2437206df91d5db59641",
+  "kind": "guided",
+  "layout": "traced: enlarged minecraft:entity/zombie_villager/type/swamp from minecraft_1.21.1_client.jar",
+  "object": "minecraft:entity/zombie_villager/type/swamp",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-entity.json",
+  "prompt_sha256": "439f111843238fe4a923cb1a197c73058a6f24a4d64075086d9841927902f133",
+  "resource": "minecraft:entity/zombie_villager/type/swamp",
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#guided",
+      "3f57f47f239a113544ec42e3dd07019791f21122994a3e420e15028c64f8c95c"
+    ],
+    [
+      "material",
+      "materials/zombie_flesh.json",
+      "15136ae61a46e9bfdc116d5aed24b7c42a7e228dcd87e540839963a163de21b5"
+    ],
+    [
+      "material",
+      "materials/organic.json",
+      "3f65a9e51304f74fc3789e2ec15919faa3f857d4358f4325303ca1fb5de6adf2"
+    ],
+    [
+      "material",
+      "materials/wool.json",
+      "98d4179516d36221fdae925a0a0605cbfa0b8b3b3e80c29becde701123ee67b4"
+    ],
+    [
+      "family",
+      "families/creatures.folk.json",
+      "f4485cf37334f0033bbad18bc576427624b6ee3fe29f72c7de58647d916793e7"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/entity/zombie_villager/type/swamp.json",
+      "9413a915aaaa318b041d3dc291a55c5f887a33db7d833a8b8765c0d09f2bb9f3"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/entity/zombie_villager/type/swamp.json",
+      "122e5fcefc4f774ae54d4453dac60211a9f50305192450635a3527fb1f7d828f"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/entity/zombie_villager/type/swamp.json",
+      "4e5067d123677d8d6fa332750e232e2503a60ff09f7c055e73caabe9540f6416"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/entity/zombie_villager/type/swamp.json",
+      "bc4e3718d1e83cc1dc9809b3501110551d09ba73e2e5fed145761f04b9d6a764"
+    ]
+  ],
+  "saved": "2026-12-24T01:12:24",
+  "sha256": "c1fd9ac1966eb1066471eaf8c4bfb643417996c4ca8600823931ed8af812fd32",
+  "size": [
+    1024,
+    1024
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:entity/zombie_villager/type/swamp",
+  "tint": false,
+  "wrap": false
+}

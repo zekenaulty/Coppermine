@@ -1,0 +1,72 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "checks": {
+    "cover": 0.909,
+    "dark_intrusion": 0.0001,
+    "grid": 1.28,
+    "magenta": 0.0
+  },
+  "job": "85fcba52c4a2a5ffb45a40133197215d48775ec9559884bc6bf9fcf9de047773",
+  "kind": "silhouette",
+  "layout": "shape only: alpha of minecraft:block/tube_coral_fan from minecraft_1.21.1_client.jar",
+  "object": "minecraft:block/tube_coral_fan",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-block.json",
+  "prompt_sha256": "d0e0f259921b84b473efc6aea5d4e84da00200d81b90b41f5ea1c962167dbc4a",
+  "resource": "minecraft:block/tube_coral_fan",
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#silhouette",
+      "22c2c27e0e11e7b66cb0e124b911e1a4cb34a2c7320eac7053bae8260ee878a8"
+    ],
+    [
+      "material",
+      "materials/organic.json",
+      "3f65a9e51304f74fc3789e2ec15919faa3f857d4358f4325303ca1fb5de6adf2"
+    ],
+    [
+      "family",
+      "families/flora.plants.json",
+      "c627ca4b7b2aae1f7cb1ba376ae57b44248b860c13ed221521cc6c6b14973d3c"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/block/tube_coral_fan.json",
+      "124c76831ff22a6087f2c7bebc5b0f39683c402b0d1a77568beb5db2aa8b1842"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/block/tube_coral_fan.json",
+      "dfad711c76e864a391a69f9ccf652842e6c79f18143f80203213ce2b8cc9129a"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/block/tube_coral_fan.json",
+      "2ddc7a473dbab0218347505ec6a0e52ee0c55dda6adc72be8b6376686c6c1662"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/block/tube_coral_fan.json",
+      "15394f91d1fb62f711d896f6151e968fdab20880c9825610fe027963bf50f585"
+    ]
+  ],
+  "saved": "2026-12-24T15:09:37",
+  "sha256": "37e5a747fe859cf7c064684f2c39c872e11acebdeb1fe5e7cfe7699e745aa2bb",
+  "size": [
+    1024,
+    1024
+  ],
+  "sprite": true,
+  "style": "copper-canvas",
+  "target": "minecraft:block/tube_coral_fan",
+  "tint": false,
+  "wrap": false
+}

@@ -1,0 +1,91 @@
+{
+  "alpha": false,
+  "anchors": [],
+  "calibrate": 0.5,
+  "canvas": "2048x2048",
+  "cell": 9,
+  "cell_sha256": "63e79781a823c4a316ba7bdc043046a1f92b604db8c75e79bb8bbb96915cd45f",
+  "checks": {
+    "dark_intrusion": 0.0075,
+    "grid": 1.85,
+    "magenta": 0.0
+  },
+  "crop": [
+    1385,
+    1385,
+    2025,
+    2025
+  ],
+  "grid": "3x3",
+  "job": "cdc2bfece73bc4f7055dcc56a7d7cacb529870aee636e6ffde92bfbb201d5923",
+  "kind": "guided",
+  "layout": "traced: enlarged create:block/industrial_iron_block from create-1.21.1-6.0.10.jar",
+  "object": "create:block/industrial_iron_block",
+  "origin": "create-1.21.1-6.0.10.jar",
+  "plan": "create-block.json",
+  "prompt_sha256": "cc0d1d009423904efbe6f42d24c89a9706c4601deadba61b0d70f6bc626e3b2e",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "create:block/industrial_iron_block",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/iron.json",
+      "a15bb43c4222acad11863976ba055ffc1dc1ff647170932a9b47be609a42c90e"
+    ],
+    [
+      "material",
+      "materials/andesite_alloy.json",
+      "9e630f713954d004f41b5a320b8c5ad8e560d5ecff1d574123218370e16201cf"
+    ],
+    [
+      "family",
+      "families/machinery.create.json",
+      "3f47bc5351c05e1d916dc482f2c20c0346b12ff5a69e7636f55d15e1095f4cd8"
+    ],
+    [
+      "object",
+      "descriptions/create/block/industrial_iron_block.json",
+      "724853ba1bc061f9628dfab49f89882fd3da60c4b90ea1f3451e5adf3335f454"
+    ],
+    [
+      "face",
+      "descriptions/create/block/industrial_iron_block.json",
+      "33b95bd92db5c5138ab592476bfada5af054854582c7df6349840f3c16f1e59a"
+    ],
+    [
+      "preserve",
+      "descriptions/create/block/industrial_iron_block.json",
+      "0beb5adc7484cc19b3f6ecdce75b762b57974c836fa396da46ce438a7672aeb2"
+    ],
+    [
+      "avoid",
+      "descriptions/create/block/industrial_iron_block.json",
+      "6fe509dad3a6831b0d925bf1b3e7a217dade78fab71f505bf202c0281ad9d1ae"
+    ]
+  ],
+  "saved": "2026-12-23T15:44:05",
+  "sha256": "2c60d9f3c74cf50dc30221309ce21ba58e7fbc80d37ad02a67231de0355c5e3c",
+  "sheet": "create-block-machinery.create-guided-018",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "create:block/industrial_iron_block",
+  "tint": false,
+  "wrap": false
+}

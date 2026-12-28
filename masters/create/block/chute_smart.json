@@ -1,0 +1,96 @@
+{
+  "alpha": false,
+  "anchors": [],
+  "calibrate": 0.5,
+  "canvas": "2048x2048",
+  "cell": 4,
+  "cell_sha256": "d16422b748026ac285aaff41671cbe5967658c0cf5b4903f8bfd1e38a2d69d10",
+  "checks": {
+    "dark_intrusion": 0.0173,
+    "grid": 2.01,
+    "magenta": 0.0
+  },
+  "crop": [
+    21,
+    703,
+    661,
+    1343
+  ],
+  "grid": "3x3",
+  "job": "6929332d8b29d26000b36997b7de328deeaf729b68c66fc937f4a1bff1b69839",
+  "kind": "guided",
+  "layout": "traced: enlarged create:block/chute_smart from create-1.21.1-6.0.10.jar",
+  "object": "create:block/chute_smart",
+  "origin": "create-1.21.1-6.0.10.jar",
+  "plan": "create-block.json",
+  "prompt_sha256": "1e172193f2d14db909fa594561a9048e14fd70bfb766d75a44759bbe0b92ed2c",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "create:block/chute_smart",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/copper.json",
+      "11cdc0138aafca9f29cfa4e3bd57747be637ee9d6fa6a784d16d8dd0fb8269bd"
+    ],
+    [
+      "material",
+      "materials/andesite_alloy.json",
+      "9e630f713954d004f41b5a320b8c5ad8e560d5ecff1d574123218370e16201cf"
+    ],
+    [
+      "material",
+      "materials/iron.json",
+      "a15bb43c4222acad11863976ba055ffc1dc1ff647170932a9b47be609a42c90e"
+    ],
+    [
+      "family",
+      "families/machinery.create.json",
+      "3f47bc5351c05e1d916dc482f2c20c0346b12ff5a69e7636f55d15e1095f4cd8"
+    ],
+    [
+      "object",
+      "descriptions/create/block/chute_smart.json",
+      "de8cf606b0c820707cf9caeca1bf093f0606b61f0fd50c68fd7c8a09e65a0629"
+    ],
+    [
+      "face",
+      "descriptions/create/block/chute_smart.json",
+      "c54cfeffbd6fc913fd40eb42a735559ae5c2dfed7ef1c151a77277bf69b783fc"
+    ],
+    [
+      "preserve",
+      "descriptions/create/block/chute_smart.json",
+      "f80a1a08eb8993807af4e1b1ecfcc5dd5a372a0a0105b456b28f29446472b1b4"
+    ],
+    [
+      "avoid",
+      "descriptions/create/block/chute_smart.json",
+      "b531c50133b6bfc7a5154667d55cc3277d4bcf11bcbe73b70e201e22b3b83d1f"
+    ]
+  ],
+  "saved": "2026-12-23T15:43:16",
+  "sha256": "b04e72fb7d9ee6a7ff713b4869c313f6a017e770bd1ad5cab760d7b470bd0f7a",
+  "sheet": "create-block-machinery.create-guided-006",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "create:block/chute_smart",
+  "tint": false,
+  "wrap": false
+}

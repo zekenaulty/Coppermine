@@ -1,0 +1,101 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.5,
+  "canvas": "2048x2048",
+  "cell": 1,
+  "cell_sha256": "249de8549e82fe2723515a2f256308575d488aa9fe39f5dc03a97fbd6ef6a82a",
+  "checks": {
+    "dark_intrusion": 0.006,
+    "grid": 1.67,
+    "magenta": 0.0
+  },
+  "crop": [
+    21,
+    21,
+    661,
+    661
+  ],
+  "grid": "3x3",
+  "job": "06b40eb0b6d2218a99ff0b98fa528a7452595592e1e00aebad3e604aa2d13d03",
+  "kind": "guided",
+  "layout": "traced: enlarged create:block/controls from create-1.21.1-6.0.10.jar",
+  "object": "create:block/controls",
+  "origin": "create-1.21.1-6.0.10.jar",
+  "plan": "create-block.json",
+  "prompt_sha256": "1e01679960b6675bbd3c808c8dd50365596ee2eb6a3f0e0f5f0abdd93752a76f",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "create:block/controls",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/honey_oak.json",
+      "da69e63520ac56dfcbf1c043d784b4164fdea0fbe13552fd5d06217a5379c88a"
+    ],
+    [
+      "material",
+      "materials/brass.json",
+      "7cd984435f6cf55e65b262703adee9b44398d34dac67680a30edf5db7e502123"
+    ],
+    [
+      "material",
+      "materials/forged_iron.json",
+      "5f37adbc6eb5eac70f7d392fa67fe2ffe724f1e4074a74facb3db9e632442468"
+    ],
+    [
+      "material",
+      "materials/stone.json",
+      "9cc35d0428ad8bf0c2bc84b261fc7c89c9757f4251f243abce25e0fd00e4d516"
+    ],
+    [
+      "family",
+      "families/machinery.create.json",
+      "3f47bc5351c05e1d916dc482f2c20c0346b12ff5a69e7636f55d15e1095f4cd8"
+    ],
+    [
+      "object",
+      "descriptions/create/block/controls.json",
+      "f9c36d782e4e38043270971c5af5c9155638a3ec4f9475d8c2aa571f9c1ea7a4"
+    ],
+    [
+      "face",
+      "descriptions/create/block/controls.json",
+      "a1f8aeb2ff535c451600c996345ef0e42beafe6631c4588e465447965fddf7b3"
+    ],
+    [
+      "preserve",
+      "descriptions/create/block/controls.json",
+      "f9110b2f5aec324d2ececd3632ead025a639b4748f6fdc7ff8a0e4bcab4839e9"
+    ],
+    [
+      "avoid",
+      "descriptions/create/block/controls.json",
+      "23487a8f33adf1c49b75af9839ad7853d1e78636e12680026aefe006822f849a"
+    ]
+  ],
+  "saved": "2026-12-23T15:43:24",
+  "sha256": "b42194cd3caa3f9df0752b51d1b80155ca60e08ae92b591b637cf430bf5ffa00",
+  "sheet": "create-block-machinery.create-guided-008",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "create:block/controls",
+  "tint": false,
+  "wrap": false
+}

@@ -1,0 +1,86 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "canvas": "2048x2048",
+  "cell": 1,
+  "cell_sha256": "a070e68009e07b91e2f52be1d96d2e96df6e82620e904a8b7bcfe1aa27da5827",
+  "checks": {
+    "dark_intrusion": 0.0,
+    "grid": 1.17,
+    "magenta": 0.0
+  },
+  "crop": [
+    21,
+    21,
+    661,
+    661
+  ],
+  "grid": "3x3",
+  "job": "fd80442ecd03f041a45f6d814df995434b0dbfe14cbfe4325d9cfa2bd09fe6d7",
+  "kind": "silhouette",
+  "layout": "shape only: alpha of create:item/rose_quartz from create-1.21.1-6.0.10.jar",
+  "object": "create:item/rose_quartz",
+  "origin": "create-1.21.1-6.0.10.jar",
+  "plan": "create-item.json",
+  "prompt_sha256": "3933c306d706eaeda36cfb722565211514d17e51311f53b5df95a215d7fd360a",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "create:item/rose_quartz",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/crystal.json",
+      "830df3c362afe37f2fc0fb71c7b6f6d723b1dedb456305ee41b9aeb46ba4e59d"
+    ],
+    [
+      "family",
+      "families/items.materials.json",
+      "107e0f7a7ddf955e0cffa23af6cda7b90806cc68bdf57684f43850e7cf123506"
+    ],
+    [
+      "object",
+      "descriptions/create/item/rose_quartz.json",
+      "3bd5c205b424611fa15b036266f759b4dc24f24bdbdfea7d903aa1726165a69c"
+    ],
+    [
+      "face",
+      "descriptions/create/item/rose_quartz.json",
+      "ca071dc5540c8d300e44952f66604e99c49c20e075f696490042778e2ec8d10d"
+    ],
+    [
+      "preserve",
+      "descriptions/create/item/rose_quartz.json",
+      "b6d3411c0c64d4a62603884062984f0a1770ee003c448bdb6ef169de397cdb3c"
+    ],
+    [
+      "avoid",
+      "descriptions/create/item/rose_quartz.json",
+      "a0af2c15f404cf9638062f90a7c376d04a782610001cf1bb77870a801c387653"
+    ]
+  ],
+  "saved": "2026-12-23T16:12:49",
+  "sha256": "1b8649aea29795b369e5e78328f1c07f381a63a79b0198168bbd62ed7606efba",
+  "sheet": "create-item-items.materials-silhouette-005",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "create:item/rose_quartz",
+  "tint": false,
+  "wrap": false
+}

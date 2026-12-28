@@ -1,0 +1,70 @@
+{
+  "alpha": false,
+  "anchors": [],
+  "calibrate": 0.5,
+  "checks": {
+    "dark_intrusion": 0.0074,
+    "grid": 2.36,
+    "magenta": 0.0
+  },
+  "job": "db6b0b14d8caeb344f29549499cb17ffe4309df166172c413f8f4df6cd9a6dc3",
+  "kind": "guided",
+  "layout": "traced: enlarged create:block/belt/black_scroll from create-1.21.1-6.0.10.jar",
+  "object": "create:block/belt/black_scroll",
+  "origin": "create-1.21.1-6.0.10.jar",
+  "plan": "create-block.json",
+  "prompt_sha256": "d8dc48213639af4b5c214349f60fcdb84f121449bf1ae88672b9f330c9440d89",
+  "resource": "create:block/belt/black_scroll",
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#guided",
+      "3f57f47f239a113544ec42e3dd07019791f21122994a3e420e15028c64f8c95c"
+    ],
+    [
+      "material",
+      "materials/leather.json",
+      "6cf481dbffede4207a65c52e0d076062e4d97ab6b3ef1265a7f700592181c1b3"
+    ],
+    [
+      "family",
+      "families/machinery.create.json",
+      "3f47bc5351c05e1d916dc482f2c20c0346b12ff5a69e7636f55d15e1095f4cd8"
+    ],
+    [
+      "object",
+      "descriptions/create/block/belt/black_scroll.json",
+      "50df3e9b4025c0388cd0feaccca1d45cefef91648106b60aa3967cac0c610bdd"
+    ],
+    [
+      "face",
+      "descriptions/create/block/belt/black_scroll.json",
+      "0623072348bf6a22f233f58279ea65da75faca8b519c18756321981c48909173"
+    ],
+    [
+      "preserve",
+      "descriptions/create/block/belt/black_scroll.json",
+      "e72b1cec321ba720b53795f86c47222549b841645e45f897c61e45547840279f"
+    ],
+    [
+      "avoid",
+      "descriptions/create/block/belt/black_scroll.json",
+      "df09ee24f3afc6aabe447a701e68ac02767901604054383855942ceeb492823d"
+    ]
+  ],
+  "saved": "2026-12-23T15:38:26",
+  "sha256": "f337bc14622891466dfbcf7d9ccc69e3cfabf6c069f1dca95dbb9f4bdab0064e",
+  "size": [
+    1024,
+    1024
+  ],
+  "style": "copper-canvas",
+  "target": "create:block/belt/black_scroll",
+  "tint": false,
+  "wrap": false
+}

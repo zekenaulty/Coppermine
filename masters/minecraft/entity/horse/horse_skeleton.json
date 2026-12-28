@@ -1,0 +1,211 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "checks": {
+    "dark_intrusion": 0.0053,
+    "grid": 1.32,
+    "magenta": 0.0
+  },
+  "job": "962b43511a6f09716b1ccd3f8a178da826a3253c713056528c317e1a0c75e613",
+  "kind": "guided",
+  "layout": "traced: enlarged minecraft:entity/horse/horse_skeleton from minecraft_1.21.1_client.jar",
+  "object": "minecraft:entity/horse/horse_skeleton",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-entity.json",
+  "prompt_sha256": "9a9acba79e31edb1310f8e99dce015f36d9a3b48c5dccb3d0f02ad8d99d3911b",
+  "repairs": [
+    {
+      "cells": [
+        [
+          "skeleton horse head top",
+          [
+            7,
+            13,
+            13,
+            20
+          ],
+          [
+            31,
+            15,
+            193,
+            225
+          ]
+        ],
+        [
+          "skeleton horse head right",
+          [
+            0,
+            20,
+            7,
+            25
+          ],
+          [
+            271,
+            47,
+            225,
+            161
+          ]
+        ],
+        [
+          "skeleton horse head front",
+          [
+            7,
+            20,
+            13,
+            25
+          ],
+          [
+            527,
+            34,
+            225,
+            188
+          ]
+        ],
+        [
+          "skeleton horse head left",
+          [
+            13,
+            20,
+            20,
+            25
+          ],
+          [
+            783,
+            47,
+            225,
+            161
+          ]
+        ],
+        [
+          "skeleton horse upper mouth top",
+          [
+            5,
+            25,
+            9,
+            30
+          ],
+          [
+            38,
+            271,
+            180,
+            225
+          ]
+        ],
+        [
+          "skeleton horse upper mouth right",
+          [
+            0,
+            30,
+            5,
+            35
+          ],
+          [
+            271,
+            271,
+            225,
+            225
+          ]
+        ],
+        [
+          "skeleton horse upper mouth front",
+          [
+            5,
+            30,
+            9,
+            35
+          ],
+          [
+            550,
+            271,
+            180,
+            225
+          ]
+        ],
+        [
+          "skeleton horse upper mouth left",
+          [
+            9,
+            30,
+            14,
+            35
+          ],
+          [
+            783,
+            271,
+            225,
+            225
+          ]
+        ]
+      ],
+      "job": "0fbe6d22de4160eba1bf78019c9298009d04ed76123dca3d780c9bd5ac5932e3",
+      "mask": "a5a82b7f1093e5fdda2fa4e2fa8ca5ce37ac432da0f678324796c32d9f26727a",
+      "spec": "horse-tack-5",
+      "time": "2026-12-25T09:14:29",
+      "words": "Each horse's head is a block (head) with a shorter muzzle block (upper mouth) below its front. Its ears are separate small boxes standing on top of the head, and its halter and bridle are separate pieces the game draws only when it is saddled. In the selected texels paint that horse's own bare head: its coat colour, markings, fur and lighting continuing from the unselected parts, with no leather strap, browband, cheek strap, noseband, buckle, ring, bit or metal anywhere, and no ear shapes on the head top (a lock of its mane may fall over the forehead). The upper mouth front keeps two soft nostrils above the lips. Keep each horse's eyes exactly where they are."
+    }
+  ],
+  "resource": "minecraft:entity/horse/horse_skeleton",
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#guided",
+      "3f57f47f239a113544ec42e3dd07019791f21122994a3e420e15028c64f8c95c"
+    ],
+    [
+      "material",
+      "materials/bone.json",
+      "0fecea32195e8761337ace73dae71f3bafd00385133932f777bf739257af517d"
+    ],
+    [
+      "material",
+      "materials/leather.json",
+      "6cf481dbffede4207a65c52e0d076062e4d97ab6b3ef1265a7f700592181c1b3"
+    ],
+    [
+      "material",
+      "materials/hide.json",
+      "c855671f1338fd5f37ffa47d3ed9063059b5fc63df32cd063879e86298c0740a"
+    ],
+    [
+      "family",
+      "families/creatures.beasts.json",
+      "c0573554242d6511c23f307f4912a1c23ce6a30873ec076928e625082489c60f"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/entity/horse/horse_skeleton.json",
+      "4f6e2ee535e2cd947e75c8d265c252d2b9104d6ca05519a97fc5b110dcdaa17f"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/entity/horse/horse_skeleton.json",
+      "2efbe4e2eeb1e70ece3a4e18b41cd741bab4d08cf47479954642a4869ce882c6"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/entity/horse/horse_skeleton.json",
+      "870c82b11044a86b19147b22e598fd02c0464508b5eca2605a5bf3be5c0df94d"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/entity/horse/horse_skeleton.json",
+      "beb421d4f02f26203061009d71974a7868c011b85ee86b18525c4a7dcd91d7c9"
+    ]
+  ],
+  "saved": "2026-12-25T09:14:30",
+  "sha256": "508b8d0f9cd0b50b6d039302a519103729317dc878ed8e224410a5cd47e2d240",
+  "size": [
+    1024,
+    1024
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:entity/horse/horse_skeleton",
+  "tint": false,
+  "wrap": false
+}

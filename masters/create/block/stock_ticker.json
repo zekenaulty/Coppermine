@@ -1,0 +1,100 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.5,
+  "canvas": "2048x2048",
+  "cell": 7,
+  "cell_sha256": "196d38f4a2d69fd9651c0dca75c4e59531e8330a48a8aec2888b87f677fe90be",
+  "checks": {
+    "dark_intrusion": 0.0297,
+    "magenta": 0.0
+  },
+  "crop": [
+    21,
+    1385,
+    661,
+    2025
+  ],
+  "grid": "3x3",
+  "job": "718a9f2a56f198a337e49998bcbaee98537079faf1c1b63b13679680ea55457a",
+  "kind": "guided",
+  "layout": "traced: enlarged create:block/stock_ticker from create-1.21.1-6.0.10.jar",
+  "object": "create:block/stock_ticker",
+  "origin": "create-1.21.1-6.0.10.jar",
+  "plan": "create-block.json",
+  "prompt_sha256": "95d6753b825738b7d5ea882a7a893793b7c21ca951fb7fc0182defe0afd88736",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "create:block/stock_ticker",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/andesite_alloy.json",
+      "9e630f713954d004f41b5a320b8c5ad8e560d5ecff1d574123218370e16201cf"
+    ],
+    [
+      "material",
+      "materials/stained_timber.json",
+      "cc836f05ee98d210d80549aee51a5fa64954063a4a68d7028560dd6ff1fe588b"
+    ],
+    [
+      "material",
+      "materials/brass.json",
+      "7cd984435f6cf55e65b262703adee9b44398d34dac67680a30edf5db7e502123"
+    ],
+    [
+      "material",
+      "materials/iron.json",
+      "a15bb43c4222acad11863976ba055ffc1dc1ff647170932a9b47be609a42c90e"
+    ],
+    [
+      "family",
+      "families/machinery.create.json",
+      "3f47bc5351c05e1d916dc482f2c20c0346b12ff5a69e7636f55d15e1095f4cd8"
+    ],
+    [
+      "object",
+      "descriptions/create/block/stock_ticker.json",
+      "31bd7819d8c00973ee76a3907045f52ba790fe77fbd773a50e7d69e6f822eb0c"
+    ],
+    [
+      "face",
+      "descriptions/create/block/stock_ticker.json",
+      "3a18858742af9b28b447fdc54bd552bb8c9c6d864af540b45ffb21b7854c3246"
+    ],
+    [
+      "preserve",
+      "descriptions/create/block/stock_ticker.json",
+      "f25d25ea485156dc2e3c4ea53594793dccdc06379bf03c126781fdea1a6b4b4d"
+    ],
+    [
+      "avoid",
+      "descriptions/create/block/stock_ticker.json",
+      "db3cc5ef0552f303d1829fcb064545ef7c1415e21853f22d7c6fe87c8bbbf456"
+    ]
+  ],
+  "saved": "2026-12-23T13:51:34",
+  "sha256": "294a109afba9a69996fbb40e1ba5bb8904f157825d8d740ba5cfd487efb57ad1",
+  "sheet": "create-block-machinery.create-guided-030",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "create:block/stock_ticker",
+  "tint": false,
+  "wrap": false
+}

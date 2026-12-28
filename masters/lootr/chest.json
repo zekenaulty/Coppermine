@@ -1,0 +1,77 @@
+{
+  "alpha": true,
+  "anchors": [
+    "minecraft:entity/chest/normal"
+  ],
+  "calibrate": 0.0,
+  "checks": {
+    "dark_intrusion": 0.0115,
+    "grid": 2.15,
+    "magenta": 0.0
+  },
+  "job": "2776082a3db9c64c87ee06b788952f54cc13bb4a2700c5b61ee80cdb92f91bed",
+  "kind": "guided",
+  "layout": "traced: enlarged lootr:chest from lootr-neoforge-1.21.1-1.11.38.127.jar",
+  "object": "lootr:chest",
+  "origin": "lootr-neoforge-1.21.1-1.11.38.127.jar",
+  "plan": "lootr-entity.json",
+  "prompt_sha256": "5d7df9348290e0a10d89bba6cad8dffdcb2ed4dee519d1f1a3a81aa914521d94",
+  "resource": "lootr:chest",
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#guided",
+      "3f57f47f239a113544ec42e3dd07019791f21122994a3e420e15028c64f8c95c"
+    ],
+    [
+      "material",
+      "materials/honey_oak.json",
+      "da69e63520ac56dfcbf1c043d784b4164fdea0fbe13552fd5d06217a5379c88a"
+    ],
+    [
+      "material",
+      "materials/gold.json",
+      "232afbfb7dbbad948613f6d9028fa93c20896f933cd7dd8304086c84c57090d0"
+    ],
+    [
+      "family",
+      "families/architecture.models.json",
+      "9b853edef624dcfe71a726f25365e4561a1baae2a2cfd9216b02727bfd6e30e0"
+    ],
+    [
+      "object",
+      "descriptions/lootr/chest.json",
+      "628dd96b7de92819c26431eb51708ef2a59a6a0b331a28094396ea519a901f75"
+    ],
+    [
+      "face",
+      "descriptions/lootr/chest.json",
+      "3577240f08af11b307a656024dd17b50d2be27b615dd41a694039a707a21ca67"
+    ],
+    [
+      "preserve",
+      "descriptions/lootr/chest.json",
+      "bffa589d34181c731e25447a9067aadcde642f2c3e7a5b5c5fc5579fc28d5114"
+    ],
+    [
+      "avoid",
+      "descriptions/lootr/chest.json",
+      "90d4204473c419bba39e89c7a955b7234df6aca667d515ced6cb4ece650f5df1"
+    ]
+  ],
+  "saved": "2026-12-23T23:59:33",
+  "sha256": "6b0865347a4e73437f2c8a6294c4d808cb8431434bf749115aaf491999933e71",
+  "size": [
+    1024,
+    1024
+  ],
+  "style": "copper-canvas",
+  "target": "lootr:chest",
+  "tint": false,
+  "wrap": false
+}

@@ -1,0 +1,86 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "canvas": "2048x2048",
+  "cell": 7,
+  "cell_sha256": "cff97fab1418aff984f3fe81e9d86e1244cd1b7bbef85db1f20e10726998042b",
+  "checks": {
+    "dark_intrusion": 0.0001,
+    "grid": 1.29,
+    "magenta": 0.0
+  },
+  "crop": [
+    21,
+    1385,
+    661,
+    2025
+  ],
+  "grid": "3x3",
+  "job": "5a95dbedaadf042b77a3e8b5fcb3f69aed358a674e96871e193b3944592c1d97",
+  "kind": "silhouette",
+  "layout": "shape only: alpha of minecraft:item/turtle_scute from minecraft_1.21.1_client.jar",
+  "object": "minecraft:item/turtle_scute",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-item.json",
+  "prompt_sha256": "7ee22ee8c12753a8e5b95e125474ad994e9df9bc18b12de6e92c3f6cc4dbbaec",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "minecraft:item/turtle_scute",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/organic.json",
+      "3f65a9e51304f74fc3789e2ec15919faa3f857d4358f4325303ca1fb5de6adf2"
+    ],
+    [
+      "family",
+      "families/items.goods.json",
+      "fe38228cf4e4ad37b7834be5edbae2daa6dca16654cdb88f0f900aab11ca3756"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/item/turtle_scute.json",
+      "bc6ed0259e0b5116131554964f933efb8507d94ec7b37747732990dc5cf6ddad"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/item/turtle_scute.json",
+      "156a45594bf057ae2b4ade7383f2477117b8b31f501d48713f63cfff1fd46633"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/item/turtle_scute.json",
+      "0d0427add912d87e8f193fe485d4d25d7b46d7ee9a8fbf6eb076166f995de467"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/item/turtle_scute.json",
+      "80a87a11e188fc5abe0edb04efbfc6eba81055ddc435962c4748f440bfcd3ff6"
+    ]
+  ],
+  "saved": "2026-12-24T06:52:04",
+  "sha256": "2c93594691ae00281308db328854153e8bab1b8b67e3f0b66bb4cd0534b284a3",
+  "sheet": "minecraft-item-items.goods-silhouette-029",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:item/turtle_scute",
+  "tint": false,
+  "wrap": false
+}

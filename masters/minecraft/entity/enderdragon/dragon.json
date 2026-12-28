@@ -1,0 +1,84 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "checks": {
+    "dark_intrusion": 0.0037,
+    "magenta": 0.0019
+  },
+  "job": "e848cf19114b68f8c6a91d3b35af8c8c8d4442ac822bcbcf8bba7623853cff98",
+  "kind": "guided",
+  "layout": "traced: enlarged minecraft:entity/enderdragon/dragon from minecraft_1.21.1_client.jar",
+  "object": "minecraft:entity/enderdragon/dragon",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-entity.json",
+  "prompt_sha256": "42cbeba5a5771acd6ee2b94ff1f9c15c6802c282ee60117daeef0decf2fa17ee",
+  "resource": "minecraft:entity/enderdragon/dragon",
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#guided",
+      "3f57f47f239a113544ec42e3dd07019791f21122994a3e420e15028c64f8c95c"
+    ],
+    [
+      "material",
+      "materials/bone.json",
+      "0fecea32195e8761337ace73dae71f3bafd00385133932f777bf739257af517d"
+    ],
+    [
+      "material",
+      "materials/leather.json",
+      "6cf481dbffede4207a65c52e0d076062e4d97ab6b3ef1265a7f700592181c1b3"
+    ],
+    [
+      "material",
+      "materials/chitin.json",
+      "e4ae6ed2faf4e8ac22cb9eb79eccf3502babde86b8c1836123a814a27fbf680b"
+    ],
+    [
+      "material",
+      "materials/crystal.json",
+      "830df3c362afe37f2fc0fb71c7b6f6d723b1dedb456305ee41b9aeb46ba4e59d"
+    ],
+    [
+      "family",
+      "families/creatures.monsters.json",
+      "800daf232129ff5f33ca00380ecc0e2222d1944b793eb13d2c1d7da796fda0c7"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/entity/enderdragon/dragon.json",
+      "a3266ac6fe8049d79655ec471623563e86ab755893dae7ca689119197fc7713a"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/entity/enderdragon/dragon.json",
+      "42165e5c5b9e56253414ece1f013c36914113b8d5a64cdb36d77f6ee8c00be8b"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/entity/enderdragon/dragon.json",
+      "74865e53f206952fdd1c28b01fc35548e6b0120e84e39e76b12c5888f4e445ac"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/entity/enderdragon/dragon.json",
+      "9d037b79767d18a9320cca0f0fb4ff4d3ff983d3108e5c67751d70750bda85d6"
+    ]
+  ],
+  "saved": "2026-12-25T02:27:30",
+  "sha256": "df5d42bee3cc2311770a1e57298551bad0f36a3f62a23d9e415c6de6c4d2f8f6",
+  "size": [
+    1024,
+    1024
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:entity/enderdragon/dragon",
+  "tint": false,
+  "wrap": false
+}

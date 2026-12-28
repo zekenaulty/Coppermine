@@ -1,0 +1,86 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "canvas": "2048x2048",
+  "cell": 9,
+  "cell_sha256": "82bdb533e6760dd466f4f46f184c5b50a7188af6d167337ca1c58701e4e3f755",
+  "checks": {
+    "dark_intrusion": 0.0,
+    "grid": 0.97,
+    "magenta": 0.3225
+  },
+  "crop": [
+    1385,
+    1385,
+    2025,
+    2025
+  ],
+  "grid": "3x3",
+  "job": "05454addd8d050c849a50ddb95e125bc911a6cc6a7b633a75cb011408ed7d331",
+  "kind": "silhouette",
+  "layout": "shape only: alpha of minecraft:item/purple_dye from minecraft_1.21.1_client.jar",
+  "object": "minecraft:item/purple_dye",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-item.json",
+  "prompt_sha256": "f865edfa26672b4f1a3da07be19fe6906e71dedda3e78860ac4c5684301b05a5",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "minecraft:item/purple_dye",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/paper.json",
+      "fc6587d65701466ae5e33bb4fceaa91f298f3b254c4f9a31fda2434f82c8e02f"
+    ],
+    [
+      "family",
+      "families/items.materials.json",
+      "107e0f7a7ddf955e0cffa23af6cda7b90806cc68bdf57684f43850e7cf123506"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/item/purple_dye.json",
+      "5437ab58a1b85d9e327e9b6ea2c70a17c3f5682d8c2b3cc376068ce6722c5fca"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/item/purple_dye.json",
+      "2610c5dbfd6c620b28e7c2d113583c6689071dba9bd877c817ee9127e2c018f4"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/item/purple_dye.json",
+      "e08e384d1c8e9964b59363994a3257cd9b52430739484101f52e7d429811c204"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/item/purple_dye.json",
+      "c6d902ed3f5521d5af2a7ddb4d3d6d618657505fa705e064ae9324448a28b701"
+    ]
+  ],
+  "saved": "2026-12-24T06:52:35",
+  "sha256": "93514c37e3ae16f8d7099b8b4e2e23de30fed97108069fd69b2dec840434108a",
+  "sheet": "minecraft-item-items.materials-silhouette-006",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:item/purple_dye",
+  "tint": false,
+  "wrap": false
+}

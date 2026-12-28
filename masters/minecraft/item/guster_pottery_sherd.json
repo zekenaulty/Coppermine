@@ -1,0 +1,86 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "canvas": "2048x2048",
+  "cell": 1,
+  "cell_sha256": "b988fd68c596270665c76501ae7bdadb3aab24b05ea05989eccd22a745c89639",
+  "checks": {
+    "dark_intrusion": 0.0,
+    "grid": 1.39,
+    "magenta": 0.0
+  },
+  "crop": [
+    21,
+    21,
+    661,
+    661
+  ],
+  "grid": "3x3",
+  "job": "b10b7f7dd7737524006924b9d480b4fd9f619d7da9f4930fc74fcd57468119bc",
+  "kind": "silhouette",
+  "layout": "shape only: alpha of minecraft:item/guster_pottery_sherd from minecraft_1.21.1_client.jar",
+  "object": "minecraft:item/guster_pottery_sherd",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-item.json",
+  "prompt_sha256": "f5abd88b02c745c9039d48e56be258515a88d51e49fa2fc50acff2a16ada059b",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "minecraft:item/guster_pottery_sherd",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/fired_clay.json",
+      "b9b024f72620a2bbc780eef4c87b2933929fc39eebeed9978cc8c9d7c77e5e51"
+    ],
+    [
+      "family",
+      "families/items.goods.json",
+      "fe38228cf4e4ad37b7834be5edbae2daa6dca16654cdb88f0f900aab11ca3756"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/item/guster_pottery_sherd.json",
+      "cf687ed1998781b3fb10c1e3db9f1486f65c147c1db028591ccca69c5628ce16"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/item/guster_pottery_sherd.json",
+      "18c9cd8c1d3bd9ef2e6025235f071a01ec07550f6c97e3e8dc434d701436c11f"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/item/guster_pottery_sherd.json",
+      "c3dcb33c83371db43e2454de4d019ee6773a8f1fccc2f358fb85937615e47caf"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/item/guster_pottery_sherd.json",
+      "009c8d982b1b702b5656908135b6a8c60295ede11bdafa42d748b3be884a11c4"
+    ]
+  ],
+  "saved": "2026-12-24T06:51:29",
+  "sha256": "cef9cb88be266c82c9361dd9482716a93653f843c7f78c3f13b69fa368135a04",
+  "sheet": "minecraft-item-items.goods-silhouette-017",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:item/guster_pottery_sherd",
+  "tint": false,
+  "wrap": false
+}

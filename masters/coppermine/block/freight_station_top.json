@@ -1,0 +1,87 @@
+{
+  "alpha": false,
+  "anchors": [],
+  "calibrate": 0.0,
+  "cell_sha256": "6d786badb5f81000b9bb3837bf539f8e7c96e2f3e646ae3abc4a4cf7b76e6bf4",
+  "checks": {
+    "dark_intrusion": 0.0055,
+    "magenta": 0.0
+  },
+  "job": "380ef57808d1fb653b6ceb94f590938ede9050efa233b27680afce3bd258cfa2",
+  "kind": "guided",
+  "layout": "traced: enlarged coppermine:block/freight_station_top from coppermine",
+  "object": "coppermine:block/freight_station",
+  "origin": "coppermine",
+  "plan": "coppermine-block.json",
+  "prompt_sha256": "be0a69568db4b0cf24fe97aaaf580ed4d4e1322a61940d1dc70ea2040ce36ad6",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "coppermine:block/freight_station_top",
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#guided",
+      "3f57f47f239a113544ec42e3dd07019791f21122994a3e420e15028c64f8c95c"
+    ],
+    [
+      "material",
+      "materials/copper.json",
+      "11cdc0138aafca9f29cfa4e3bd57747be637ee9d6fa6a784d16d8dd0fb8269bd"
+    ],
+    [
+      "material",
+      "materials/andesite_alloy.json",
+      "9e630f713954d004f41b5a320b8c5ad8e560d5ecff1d574123218370e16201cf"
+    ],
+    [
+      "material",
+      "materials/honey_oak.json",
+      "da69e63520ac56dfcbf1c043d784b4164fdea0fbe13552fd5d06217a5379c88a"
+    ],
+    [
+      "material",
+      "materials/iron.json",
+      "a15bb43c4222acad11863976ba055ffc1dc1ff647170932a9b47be609a42c90e"
+    ],
+    [
+      "family",
+      "families/machinery.coppermine.json",
+      "488a55c9ae595f3bb1669245ce8a7f18ed9da43fe9570c2dc5840dfa693782ef"
+    ],
+    [
+      "object",
+      "descriptions/coppermine/block/freight_station.json",
+      "a828cd9ec4fd121674415f4bbda21dd8e914027aa8ec4001c30d99d0d965c3e6"
+    ],
+    [
+      "face",
+      "descriptions/coppermine/block/freight_station.json",
+      "8754069d71d6477d2a899435acc85531e3fc1efea527931d1f7f342b28517b62"
+    ],
+    [
+      "preserve",
+      "descriptions/coppermine/block/freight_station.json",
+      "8c0f8aebb7eafcf55a2520883e9488a4c7b69c5596149ec4408be94ea2d16a0a"
+    ],
+    [
+      "avoid",
+      "descriptions/coppermine/block/freight_station.json",
+      "a9211db78a3f406fe7d5fdfefd40d6365b5cfac86a3291c183703213c8849e3a"
+    ]
+  ],
+  "saved": "2026-12-23T10:12:45",
+  "sha256": "199fb0a09fa2cfaa942b06707ada5d8dc679c77a6943beb6ced07c66f5b2b5bc",
+  "sheet": "coppermine-block-machinery.coppermine-guided-004",
+  "size": [
+    1024,
+    1024
+  ],
+  "style": "copper-canvas",
+  "target": "coppermine:block/freight_station_top",
+  "tint": false,
+  "wrap": false
+}

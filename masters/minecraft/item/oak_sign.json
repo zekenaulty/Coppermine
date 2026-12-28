@@ -1,0 +1,86 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "canvas": "2048x2048",
+  "cell": 6,
+  "cell_sha256": "da6299559b5f177814fe3a5527ee6bae07cf1c1a15c38407dbb8d914bcaebe23",
+  "checks": {
+    "dark_intrusion": 0.0012,
+    "grid": 1.32,
+    "magenta": 0.0
+  },
+  "crop": [
+    1385,
+    703,
+    2025,
+    1343
+  ],
+  "grid": "3x3",
+  "job": "e151da237e55ef8448a445fe972162defd2169aeda27767bb63bc9269e41d9e4",
+  "kind": "silhouette",
+  "layout": "shape only: alpha of minecraft:item/oak_sign from minecraft_1.21.1_client.jar",
+  "object": "minecraft:block/oak_sign",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-block.json",
+  "prompt_sha256": "79ba27a1475c424a351f19583c8a1597d59f4cebafd454331a0c9a895fe69925",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "minecraft:item/oak_sign",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/honey_oak.json",
+      "da69e63520ac56dfcbf1c043d784b4164fdea0fbe13552fd5d06217a5379c88a"
+    ],
+    [
+      "family",
+      "families/items.goods.json",
+      "fe38228cf4e4ad37b7834be5edbae2daa6dca16654cdb88f0f900aab11ca3756"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/block/oak_sign.json",
+      "63da86056f41d3062b76a8a39851463c29de6f449c6b787b0dd154113f56e870"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/block/oak_sign.json",
+      "dae4fbf1d517e0d218821b62316fb30246125d4a83509c6b171a7cf0e1a3fbac"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/block/oak_sign.json",
+      "e10e79e3d9fb9b568c04134082594de08c85337a35a05953805fb801d5b5b12b"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/block/oak_sign.json",
+      "624ac7f0bb7d3beb3ccc5aae443694ed135174b3abd8b038f13a8ddeae8cd0cb"
+    ]
+  ],
+  "saved": "2026-12-24T03:37:15",
+  "sha256": "98e825075c5b1e507cf8963549ac96f67d3830defe4e7b071e890efa806cb955",
+  "sheet": "minecraft-block-items.goods-silhouette-003",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:item/oak_sign",
+  "tint": false,
+  "wrap": false
+}

@@ -1,0 +1,91 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "canvas": "2048x2048",
+  "cell": 2,
+  "cell_sha256": "f5199bd9d6a565516dadeece0369b4ea59eeecd379b55ea22755324129c4724b",
+  "checks": {
+    "dark_intrusion": 0.0005,
+    "grid": 1.27,
+    "magenta": 0.0
+  },
+  "crop": [
+    703,
+    21,
+    1343,
+    661
+  ],
+  "grid": "3x3",
+  "job": "bc92232d2674e13d72bda7c115303935c11f170c6d5c411194df813abc4aa81c",
+  "kind": "silhouette",
+  "layout": "shape only: alpha of minecraft:item/cookie from minecraft_1.21.1_client.jar",
+  "object": "minecraft:item/cookie",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-item.json",
+  "prompt_sha256": "4c887d7a59321a03bad6172474c36a47f6ba937b0a633cc2c3e99a2451264fa8",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "minecraft:item/cookie",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/organic.json",
+      "3f65a9e51304f74fc3789e2ec15919faa3f857d4358f4325303ca1fb5de6adf2"
+    ],
+    [
+      "material",
+      "materials/fired_clay.json",
+      "b9b024f72620a2bbc780eef4c87b2933929fc39eebeed9978cc8c9d7c77e5e51"
+    ],
+    [
+      "family",
+      "families/items.food.json",
+      "0957e04d17d4178bfb5041bd29febb30aad78e93d330e9b8f674bd4de7f81724"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/item/cookie.json",
+      "fd255747053641c3c3d7fb1f17ecab39a6197214c99e0c08fac5b0301144fb8e"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/item/cookie.json",
+      "52871649adaf923ccff873cae83285dfccf6e0ba3472d08f721b6a405871b79e"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/item/cookie.json",
+      "78140cacbcee25f4978b5e7d04d13a2bdfcc993a03923a1d6ba698330ecfe11d"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/item/cookie.json",
+      "e25f897474fa4ba1ecd11bee06044f91d81f3c129e9b91d61aad463c361f9f1a"
+    ]
+  ],
+  "saved": "2026-12-24T06:50:08",
+  "sha256": "c18ea9d2844b7c8a2c9841c5358d522d703408cfa2795f335d853fc0f6556124",
+  "sheet": "minecraft-item-items.food-silhouette-003",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:item/cookie",
+  "tint": false,
+  "wrap": false
+}

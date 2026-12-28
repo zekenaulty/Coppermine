@@ -1,0 +1,86 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "canvas": "2048x2048",
+  "cell": 4,
+  "cell_sha256": "e51b30a47bd1f21d1e4d3cd2ad518caba6e44ce0761e62773a4291423b582a72",
+  "checks": {
+    "dark_intrusion": 0.0001,
+    "grid": 1.02,
+    "magenta": 0.0
+  },
+  "crop": [
+    21,
+    703,
+    661,
+    1343
+  ],
+  "grid": "3x3",
+  "job": "b0f6ec744a51c68370de22e6c7bb051db64eb34602467eb51dae8a04134e1d3d",
+  "kind": "silhouette",
+  "layout": "shape only: alpha of minecraft:item/gold_ingot from minecraft_1.21.1_client.jar",
+  "object": "minecraft:item/gold_ingot",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-item.json",
+  "prompt_sha256": "b4dcf5506e9cb921956d0765bd80ba597b328dd14296ad66b13215ea4606aea2",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "minecraft:item/gold_ingot",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/gold.json",
+      "232afbfb7dbbad948613f6d9028fa93c20896f933cd7dd8304086c84c57090d0"
+    ],
+    [
+      "family",
+      "families/items.materials.json",
+      "107e0f7a7ddf955e0cffa23af6cda7b90806cc68bdf57684f43850e7cf123506"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/item/gold_ingot.json",
+      "aebe489e5c1aeb8f702cf49342c101b933e576a7f02de1d56c476ecab134bdda"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/item/gold_ingot.json",
+      "3243b2ed0eea70f99c534d28834c28501ca12e851232dd3b9c7e21c6148ffc0f"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/item/gold_ingot.json",
+      "c9b759474683d38eca7606b2bd9f1facf823fef715c5b58a513b4ef5160ed03a"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/item/gold_ingot.json",
+      "4340f53b0d5636adbd0ed086796eb1016983ad8344d1a816d033a0caa89c2d2b"
+    ]
+  ],
+  "saved": "2026-12-24T06:52:25",
+  "sha256": "623dbb127b0aff0463584ab925adb657d6a3b5be38931f989406c61859861237",
+  "sheet": "minecraft-item-items.materials-silhouette-004",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:item/gold_ingot",
+  "tint": false,
+  "wrap": false
+}

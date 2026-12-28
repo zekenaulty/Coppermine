@@ -1,0 +1,70 @@
+{
+  "alpha": false,
+  "anchors": [],
+  "calibrate": 0.6,
+  "checks": {
+    "dark_intrusion": 0.0004,
+    "grid": 0.99,
+    "magenta": 0.0
+  },
+  "job": "5a3d2c2b93a77dd82d036f0a0e8e4ffaea62e1fd6c31f626438271ad2ae3f0a2",
+  "kind": "guided",
+  "layout": "traced: enlarged minecraft:block/birch_log_top from minecraft_1.21.1_client.jar",
+  "object": "minecraft:block/birch_log",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-block.json",
+  "prompt_sha256": "73c302a58591656949025e818824dfc39d3ef27cd85c37d49c641e91eda3b603",
+  "resource": "minecraft:block/birch_log_top",
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#guided",
+      "3f57f47f239a113544ec42e3dd07019791f21122994a3e420e15028c64f8c95c"
+    ],
+    [
+      "material",
+      "materials/bark.json",
+      "8b92b511c8b5e286307731781c29f2ff4f0524fb4796af0170ef4da597ac3b92"
+    ],
+    [
+      "material",
+      "materials/honey_oak.json",
+      "da69e63520ac56dfcbf1c043d784b4164fdea0fbe13552fd5d06217a5379c88a"
+    ],
+    [
+      "family",
+      "families/flora.wood.json",
+      "b01f1b0eadca96dbadcb371bb79218aa172bf9a9924ff0e68200b55725d308ea"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/block/birch_log.json",
+      "b7ccd8c6070c7e3daaeb974de03c8b7b893b784f46014d1aa8423cae26aa396a"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/block/birch_log.json",
+      "6ff76cdd33e1098de587e89212129b6722d2eacf6f774dfbe5bb8839e57a8f5b"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/block/birch_log.json",
+      "bfea174d68bb3f8e92e0a4d097bfdfe8112d78083defd6710273b3b533b1700f"
+    ]
+  ],
+  "saved": "2026-12-24T12:40:08",
+  "sha256": "ab051d8aff185655de760e6bd58e3f6daeb847ac4a578fe029507c96e8cce508",
+  "size": [
+    1024,
+    1024
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:block/birch_log_top",
+  "tint": false,
+  "wrap": false
+}

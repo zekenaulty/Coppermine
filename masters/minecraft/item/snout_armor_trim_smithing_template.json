@@ -1,0 +1,95 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "canvas": "2048x2048",
+  "cell": 2,
+  "cell_sha256": "438bf13e64fdfe2991b0687182a91b0c130abadd882e115653c75b7b284869c7",
+  "checks": {
+    "dark_intrusion": 0.0015,
+    "magenta": 0.0
+  },
+  "crop": [
+    703,
+    21,
+    1343,
+    661
+  ],
+  "grid": "3x3",
+  "job": "7cb6415e1741ced0554c6ac725965ea8b93e3fe84894e87007de291aa39ec494",
+  "kind": "silhouette",
+  "layout": "shape only: alpha of minecraft:item/snout_armor_trim_smithing_template from minecraft_1.21.1_client.jar",
+  "object": "minecraft:item/snout_armor_trim_smithing_template",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-item.json",
+  "prompt_sha256": "dd8003f5bb2bb186e3d4f0107333a8774eb7ccabf47663c0046f86475f297e79",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "minecraft:item/snout_armor_trim_smithing_template",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/iron.json",
+      "a15bb43c4222acad11863976ba055ffc1dc1ff647170932a9b47be609a42c90e"
+    ],
+    [
+      "material",
+      "materials/crystal.json",
+      "830df3c362afe37f2fc0fb71c7b6f6d723b1dedb456305ee41b9aeb46ba4e59d"
+    ],
+    [
+      "material",
+      "materials/slate.json",
+      "74ae63240dd73d6d03b8dc88e27246aae9b43db6d9ff929239b7ac1e9009af45"
+    ],
+    [
+      "family",
+      "families/items.goods.json",
+      "fe38228cf4e4ad37b7834be5edbae2daa6dca16654cdb88f0f900aab11ca3756"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/item/snout_armor_trim_smithing_template.json",
+      "d02d33a9e69320288a1c62ff5fad197771eb0020603fadba154b471bb016461a"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/item/snout_armor_trim_smithing_template.json",
+      "3b462bfafe17c2905e486fd5a02a90f596362211d2c55211788efb3c383454b7"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/item/snout_armor_trim_smithing_template.json",
+      "b1165cf3f88d998cad27152fed6e24dc86c2a3d851aa0a59bf6dfeaedce23c2b"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/item/snout_armor_trim_smithing_template.json",
+      "0c979b1191bfad235e3e11ccee7c7897eb2aea960945d9a574740f0cfb4f121b"
+    ]
+  ],
+  "saved": "2026-12-23T13:04:28",
+  "sha256": "f9ea7cbd84538bcc1036121b6f0ac637d1d7c24832d3d6fb6b7f60c3fc2b60e6",
+  "sheet": "minecraft-item-items.goods-silhouette-028",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:item/snout_armor_trim_smithing_template",
+  "tint": false,
+  "wrap": false
+}

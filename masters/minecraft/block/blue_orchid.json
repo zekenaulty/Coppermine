@@ -1,0 +1,77 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "checks": {
+    "cover": 1.071,
+    "dark_intrusion": 0.0,
+    "grid": 1.14,
+    "magenta": 0.0
+  },
+  "job": "0b20fa89d336abd555a46adf281b9d78a95efc106c67f15db4f12b60d7128f89",
+  "kind": "silhouette",
+  "layout": "shape only: alpha of minecraft:block/blue_orchid from minecraft_1.21.1_client.jar",
+  "object": "minecraft:block/blue_orchid",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-block.json",
+  "prompt_sha256": "555bef958ab29b59d24172bd7dd4d12be225b350aaff73f82ab70d5f2bd4b2d9",
+  "resource": "minecraft:block/blue_orchid",
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#silhouette",
+      "22c2c27e0e11e7b66cb0e124b911e1a4cb34a2c7320eac7053bae8260ee878a8"
+    ],
+    [
+      "material",
+      "materials/organic.json",
+      "3f65a9e51304f74fc3789e2ec15919faa3f857d4358f4325303ca1fb5de6adf2"
+    ],
+    [
+      "material",
+      "materials/foliage.json",
+      "cd67f409b3b28669f05f8d21407f5b49cb541c62ecbf99162de49ee11c4ac836"
+    ],
+    [
+      "family",
+      "families/flora.plants.json",
+      "c627ca4b7b2aae1f7cb1ba376ae57b44248b860c13ed221521cc6c6b14973d3c"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/block/blue_orchid.json",
+      "96e30a10807964faeec552d75d9cd62b0daefb3bf87f038100cc5cdfb11577c9"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/block/blue_orchid.json",
+      "5a0b5dfde55c432e0a7f84d59ccdb000cbf3ca9f6c462cc414afb424d545e456"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/block/blue_orchid.json",
+      "753c951384b5a512b1aade77a972cb9d398da1c893a11e15f5446e8deff0517d"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/block/blue_orchid.json",
+      "69851ff5a50e5596fe3d555f24a574d1a23dbe6eeb4a12b7348c09f51ba9a31f"
+    ]
+  ],
+  "saved": "2026-12-24T12:43:31",
+  "sha256": "79773702692396ec6b3134d3e38f4ff848e9cd6eb7f8efae919999f3f287b7da",
+  "size": [
+    1024,
+    1024
+  ],
+  "sprite": true,
+  "style": "copper-canvas",
+  "target": "minecraft:block/blue_orchid",
+  "tint": false,
+  "wrap": false
+}

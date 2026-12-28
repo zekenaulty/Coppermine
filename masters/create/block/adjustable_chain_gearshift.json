@@ -1,0 +1,101 @@
+{
+  "alpha": false,
+  "anchors": [],
+  "calibrate": 0.5,
+  "canvas": "2048x2048",
+  "cell": 1,
+  "cell_sha256": "0983b3ef1f7820879dbf6319698c95799a22aaf5e9ba97ec3a88453e23b2158d",
+  "checks": {
+    "dark_intrusion": 0.0184,
+    "grid": 1.56,
+    "magenta": 0.0
+  },
+  "crop": [
+    21,
+    21,
+    661,
+    661
+  ],
+  "grid": "3x3",
+  "job": "8ada85b8d31065461476b043cfad6be94eaf427751b0e1abf5a268e92f4454d8",
+  "kind": "guided",
+  "layout": "traced: enlarged create:block/adjustable_chain_gearshift from create-1.21.1-6.0.10.jar",
+  "object": "create:block/adjustable_chain_gearshift",
+  "origin": "create-1.21.1-6.0.10.jar",
+  "plan": "create-block.json",
+  "prompt_sha256": "b5d9440e52694f2635996247f327dcb3667e2b65d7fa7763b0257ee40b4fb6e1",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "create:block/adjustable_chain_gearshift",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/honey_oak.json",
+      "da69e63520ac56dfcbf1c043d784b4164fdea0fbe13552fd5d06217a5379c88a"
+    ],
+    [
+      "material",
+      "materials/andesite_alloy.json",
+      "9e630f713954d004f41b5a320b8c5ad8e560d5ecff1d574123218370e16201cf"
+    ],
+    [
+      "material",
+      "materials/iron.json",
+      "a15bb43c4222acad11863976ba055ffc1dc1ff647170932a9b47be609a42c90e"
+    ],
+    [
+      "material",
+      "materials/redstone.json",
+      "2a32cbff77877b3957547ed0dc7c29cf6eb8f5c701435fc885568bb32892712a"
+    ],
+    [
+      "family",
+      "families/machinery.create.json",
+      "3f47bc5351c05e1d916dc482f2c20c0346b12ff5a69e7636f55d15e1095f4cd8"
+    ],
+    [
+      "object",
+      "descriptions/create/block/adjustable_chain_gearshift.json",
+      "3692c2357bfdca79cb3a986afec343778c3056b46ef02c49b5d968105f27618b"
+    ],
+    [
+      "face",
+      "descriptions/create/block/adjustable_chain_gearshift.json",
+      "d62aca89a7d423c9e5211c02e7f8e6d2a0ddd5039f7ebb19f5802e577ed75bc3"
+    ],
+    [
+      "preserve",
+      "descriptions/create/block/adjustable_chain_gearshift.json",
+      "262aab6d3f2eb539eaeb8fd544f2059390d09a2dae48b0f3a3e51a26f4890938"
+    ],
+    [
+      "avoid",
+      "descriptions/create/block/adjustable_chain_gearshift.json",
+      "fdc7cd399d527d01002e14cefe99374d75b2c02bcb7958e1bb4b3c34dda17063"
+    ]
+  ],
+  "saved": "2026-12-23T15:42:57",
+  "sha256": "0688acfa67e2bf234a07b81c506416aa01ce32c935e80654681b54386758ecab",
+  "sheet": "create-block-machinery.create-guided-001",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "create:block/adjustable_chain_gearshift",
+  "tint": false,
+  "wrap": false
+}

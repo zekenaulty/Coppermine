@@ -1,0 +1,72 @@
+{
+  "alpha": true,
+  "anchors": [
+    "minecraft:entity/zombie_villager/zombie_villager"
+  ],
+  "calibrate": 0.6,
+  "checks": {
+    "dark_intrusion": 0.0033,
+    "grid": 7.72,
+    "magenta": 0.0
+  },
+  "job": "bdb59d60962b5770c80d7d846cfc0d39852468b5b96e3b9c93e12557a573412f",
+  "kind": "guided",
+  "layout": "face-work sheet: faces of minecraft:entity/zombie_villager/profession_level/stone from minecraft_1.21.1_client.jar, packed back to their UVs",
+  "object": "minecraft:entity/zombie_villager/profession_level/stone",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-entity.json",
+  "prompt_sha256": "fbd1ffa223d191d0480981ff5113354f274515e3e9b8ad73150999100393f241",
+  "resource": "minecraft:entity/zombie_villager/profession_level/stone",
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#facesheet",
+      "634de95f650ecf3c24ed29a2c3dd3814dd4cfd7e93f980c1f73717930b8ed071"
+    ],
+    [
+      "material",
+      "materials/stone.json",
+      "9cc35d0428ad8bf0c2bc84b261fc7c89c9757f4251f243abce25e0fd00e4d516"
+    ],
+    [
+      "family",
+      "families/creatures.folk.json",
+      "f4485cf37334f0033bbad18bc576427624b6ee3fe29f72c7de58647d916793e7"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/entity/zombie_villager/profession_level/stone.json",
+      "0315b7ddbc9590aacb6686a43f4a9168919d49389fa56f59b7b5c4b4d278aa5c"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/entity/zombie_villager/profession_level/stone.json",
+      "e0743392b3b789bacdea962e3fa1ee907164b54f07462603e28776e30a36b7fb"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/entity/zombie_villager/profession_level/stone.json",
+      "c05bc4713d987b09a3c6803b657f6aa2e9a0149643861d606fb592d4433b3cd0"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/entity/zombie_villager/profession_level/stone.json",
+      "f6fc24e1ca6af280ab0155202078f1275874e414ac9d3bdfd752413006b7ae62"
+    ]
+  ],
+  "saved": "2026-12-24T01:12:14",
+  "sha256": "1c5caceba63b90c7cab3a81e2a0946c97117e49e3eabc672c9adbb786265a89d",
+  "size": [
+    1024,
+    1024
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:entity/zombie_villager/profession_level/stone",
+  "tint": false,
+  "wrap": false
+}

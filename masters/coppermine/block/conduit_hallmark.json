@@ -1,0 +1,80 @@
+{
+  "alpha": false,
+  "anchors": [],
+  "calibrate": 0.5,
+  "checks": {
+    "dark_intrusion": 0.0071,
+    "grid": 1.13,
+    "magenta": 0.0
+  },
+  "job": "b1709613eb12d1888e42e40f3f4b1202c588e9dc2e47dbbaa45a28aafff102c0",
+  "kind": "guided",
+  "layout": "traced: enlarged coppermine:block/conduit_hallmark from coppermine",
+  "object": "coppermine:block/conduit_hallmark",
+  "origin": "coppermine",
+  "plan": "coppermine-block.json",
+  "prompt_sha256": "21e2c215c31f9b930ad6f7e776aeba9cdca17d4e948913b8b373e6a2d6d3b089",
+  "resource": "coppermine:block/conduit_hallmark",
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#guided",
+      "3f57f47f239a113544ec42e3dd07019791f21122994a3e420e15028c64f8c95c"
+    ],
+    [
+      "material",
+      "materials/brass.json",
+      "7cd984435f6cf55e65b262703adee9b44398d34dac67680a30edf5db7e502123"
+    ],
+    [
+      "material",
+      "materials/copper.json",
+      "11cdc0138aafca9f29cfa4e3bd57747be637ee9d6fa6a784d16d8dd0fb8269bd"
+    ],
+    [
+      "material",
+      "materials/glass.json",
+      "313036c94a87301ce184c808fb3aceab8d705b0443b6d847d34d976d57330865"
+    ],
+    [
+      "family",
+      "families/machinery.create.json",
+      "3f47bc5351c05e1d916dc482f2c20c0346b12ff5a69e7636f55d15e1095f4cd8"
+    ],
+    [
+      "object",
+      "descriptions/coppermine/block/conduit_hallmark.json",
+      "6f65662d8bb13bb343c85153f972955e35599a86799d2043ebd50c19fe903a98"
+    ],
+    [
+      "face",
+      "descriptions/coppermine/block/conduit_hallmark.json",
+      "72a6f3bbcf9982211d3e1da6e5ddebfd570f356a2ee02309f1a18e155224d7de"
+    ],
+    [
+      "preserve",
+      "descriptions/coppermine/block/conduit_hallmark.json",
+      "6766102b6f994f0333c2e0c6061ac462a47562a035e0a365425608828d11bc7b"
+    ],
+    [
+      "avoid",
+      "descriptions/coppermine/block/conduit_hallmark.json",
+      "a8d67ad53ea5de2e2693378da609aa5668f2c198b8138e08793b2d3127d7da91"
+    ]
+  ],
+  "saved": "2026-12-26T16:05:50",
+  "sha256": "7dd710836de0ec45e4baf9df23ffe4c504fab25df1e954b8c21b9211f4050ea4",
+  "size": [
+    1024,
+    1024
+  ],
+  "style": "copper-canvas",
+  "target": "coppermine:block/conduit_hallmark",
+  "tint": false,
+  "wrap": false
+}

@@ -1,0 +1,91 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "canvas": "2048x2048",
+  "cell": 2,
+  "cell_sha256": "46126135ac4266defbd18a9bab968b59501ddd22d4531c78f044df95726848a1",
+  "checks": {
+    "dark_intrusion": 0.0314,
+    "grid": 0.97,
+    "magenta": 0.0
+  },
+  "crop": [
+    703,
+    21,
+    1343,
+    661
+  ],
+  "grid": "3x3",
+  "job": "9c0924fbe208dfae4ab3c7f74bee5fbed3264d76748cd158bbc14814b9572f00",
+  "kind": "guided",
+  "layout": "traced: enlarged minecraft:block/black_candle_lit from minecraft_1.21.1_client.jar",
+  "object": "minecraft:block/black_candle",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-block.json",
+  "prompt_sha256": "fd4313d92c7ae536b94a5b8a5d5c0a68d0501afeffcfcf09e30932cb07a5dd01",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "minecraft:block/black_candle_lit",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/wool.json",
+      "98d4179516d36221fdae925a0a0605cbfa0b8b3b3e80c29becde701123ee67b4"
+    ],
+    [
+      "material",
+      "materials/stone.json",
+      "9cc35d0428ad8bf0c2bc84b261fc7c89c9757f4251f243abce25e0fd00e4d516"
+    ],
+    [
+      "family",
+      "families/architecture.lighting.json",
+      "5f62fde051aabdea6e4cd96ac268562ea9a9b4a407a30f934e06036e039864da"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/block/black_candle.json",
+      "854d252d0bc1d1214005267654394955f21f19757e7c579e75f3dda2a11b5edf"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/block/black_candle.json",
+      "a4928defc3b6804f74e9f348b96184c12a66646dd35bfca096ac649a266e5920"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/block/black_candle.json",
+      "c8cd9e48e8d20355509c9533aa1cd0667af3a8f5f675f2fc35f856f3f72011df"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/block/black_candle.json",
+      "a4678e39c887963b40d0220b3f7f6dcb9d9585345c95dc1ff3568d40a0651cd5"
+    ]
+  ],
+  "saved": "2026-12-24T15:32:56",
+  "sha256": "27051837d6819983fced766a66d57bd588eb3907ec1d4491d1a511ebf45e2e27",
+  "sheet": "minecraft-block-architecture.lighting-guided-001",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:block/black_candle_lit",
+  "tint": false,
+  "wrap": false
+}

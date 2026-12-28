@@ -1,0 +1,91 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "canvas": "2048x2048",
+  "cell": 3,
+  "cell_sha256": "127591c3ebaad1da47e455b44efe41c4965b493c7511ca5482a996424e1dc703",
+  "checks": {
+    "dark_intrusion": 0.0385,
+    "grid": 0.9,
+    "magenta": 0.0
+  },
+  "crop": [
+    1385,
+    21,
+    2025,
+    661
+  ],
+  "grid": "3x3",
+  "job": "9c0924fbe208dfae4ab3c7f74bee5fbed3264d76748cd158bbc14814b9572f00",
+  "kind": "guided",
+  "layout": "traced: enlarged minecraft:block/brown_candle from minecraft_1.21.1_client.jar",
+  "object": "minecraft:block/brown_candle",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-block.json",
+  "prompt_sha256": "fd4313d92c7ae536b94a5b8a5d5c0a68d0501afeffcfcf09e30932cb07a5dd01",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "minecraft:block/brown_candle",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/organic.json",
+      "3f65a9e51304f74fc3789e2ec15919faa3f857d4358f4325303ca1fb5de6adf2"
+    ],
+    [
+      "material",
+      "materials/stained_timber.json",
+      "cc836f05ee98d210d80549aee51a5fa64954063a4a68d7028560dd6ff1fe588b"
+    ],
+    [
+      "family",
+      "families/architecture.lighting.json",
+      "5f62fde051aabdea6e4cd96ac268562ea9a9b4a407a30f934e06036e039864da"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/block/brown_candle.json",
+      "397f418a328fc035a7496962d98ea85fd8eb87ba44773e365ce0bafe88033a48"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/block/brown_candle.json",
+      "4db82b5568993ff9f1401fd71cce673a52b41736be8d549d9f03d22cbfde0396"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/block/brown_candle.json",
+      "97c3c0d0c31e95faae9406072d497bd673ccbbb02818ef55435d951363b53681"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/block/brown_candle.json",
+      "c92c3d26f20686c86908ee026021b6cae78e720c5ea6b00b0127795e56c1476d"
+    ]
+  ],
+  "saved": "2026-12-24T15:32:56",
+  "sha256": "096f156dd0b3aced8626484eb0297242c6e419e9773f89c6087d233c36f664b9",
+  "sheet": "minecraft-block-architecture.lighting-guided-001",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:block/brown_candle",
+  "tint": false,
+  "wrap": false
+}

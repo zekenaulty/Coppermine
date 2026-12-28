@@ -1,0 +1,91 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.5,
+  "canvas": "2048x2048",
+  "cell": 6,
+  "cell_sha256": "252b23beecaaf325ae5511ed9260ebe843399bb2320eb0cbfd37828dee05b988",
+  "checks": {
+    "dark_intrusion": 0.0072,
+    "grid": 0.94,
+    "magenta": 0.0
+  },
+  "crop": [
+    1385,
+    703,
+    2025,
+    1343
+  ],
+  "grid": "3x3",
+  "job": "5ac9f8ea72c54e2ea272ac7b9953a9aa7a866856b44f61b99274b1d3cf9b3318",
+  "kind": "guided",
+  "layout": "traced: enlarged create:block/ladder_copper_hoop from create-1.21.1-6.0.10.jar",
+  "object": "create:block/ladder_copper_hoop",
+  "origin": "create-1.21.1-6.0.10.jar",
+  "plan": "create-block.json",
+  "prompt_sha256": "ce3c292f4aebe29c4e2d3d7fdd6d8f823510c82c279644b96628c6c3ab9fbad3",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "create:block/ladder_copper_hoop",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/copper.json",
+      "11cdc0138aafca9f29cfa4e3bd57747be637ee9d6fa6a784d16d8dd0fb8269bd"
+    ],
+    [
+      "material",
+      "materials/andesite_alloy.json",
+      "9e630f713954d004f41b5a320b8c5ad8e560d5ecff1d574123218370e16201cf"
+    ],
+    [
+      "family",
+      "families/machinery.create.json",
+      "3f47bc5351c05e1d916dc482f2c20c0346b12ff5a69e7636f55d15e1095f4cd8"
+    ],
+    [
+      "object",
+      "descriptions/create/block/ladder_copper_hoop.json",
+      "4568e312a79eadfd89c9f63bce5d58ff74a43282f39cb335c9f33ba7d3486fde"
+    ],
+    [
+      "face",
+      "descriptions/create/block/ladder_copper_hoop.json",
+      "77b3ebb69c52c5d19d97d2b7deb7e1e9603e9e9ec64edb4d4fc67df7f9e0cb38"
+    ],
+    [
+      "preserve",
+      "descriptions/create/block/ladder_copper_hoop.json",
+      "438fa5a92556c695edaaa710ee4849bc43704d4e23af8a4b7678590c68479793"
+    ],
+    [
+      "avoid",
+      "descriptions/create/block/ladder_copper_hoop.json",
+      "be2fa2c93413471643e407d2a2167dfe1d9c518c271918958490201237db0910"
+    ]
+  ],
+  "saved": "2026-12-23T15:44:09",
+  "sha256": "04cdbf9c0d33fce8cfa47fdecfcd9c8ccccc7d9c880b8099b36281cfc36f925b",
+  "sheet": "create-block-machinery.create-guided-019",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "create:block/ladder_copper_hoop",
+  "tint": false,
+  "wrap": false
+}

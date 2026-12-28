@@ -1,0 +1,75 @@
+{
+  "alpha": false,
+  "anchors": [],
+  "calibrate": 0.0,
+  "checks": {
+    "dark_intrusion": 0.0026,
+    "grid": 1.37,
+    "magenta": 0.0
+  },
+  "job": "bc9d3f3763114b2084034d678790172213cba6084685d951d09dc8dddcbed354",
+  "kind": "guided",
+  "layout": "traced: enlarged coppermine:block/crucible_stone from coppermine",
+  "object": "coppermine:block/crucible_stone",
+  "origin": "coppermine",
+  "plan": "coppermine-block.json",
+  "prompt_sha256": "5610f50c9a5b64c2e41c1245a13ae6aa54af3bc17c14e896491995713f853ac4",
+  "resource": "coppermine:block/crucible_stone",
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#guided",
+      "3f57f47f239a113544ec42e3dd07019791f21122994a3e420e15028c64f8c95c"
+    ],
+    [
+      "material",
+      "materials/stone.json",
+      "9cc35d0428ad8bf0c2bc84b261fc7c89c9757f4251f243abce25e0fd00e4d516"
+    ],
+    [
+      "material",
+      "materials/slate.json",
+      "74ae63240dd73d6d03b8dc88e27246aae9b43db6d9ff929239b7ac1e9009af45"
+    ],
+    [
+      "family",
+      "families/architecture.masonry.json",
+      "048b1eccf3bc28a4501cd60ef9d892e3d83fe09271bd7504a2aabf0b1f9ec5dd"
+    ],
+    [
+      "object",
+      "descriptions/coppermine/block/crucible_stone.json",
+      "cd05245c0f1d24c5c5347f8d859e1ef03e5374435ede7a51592e453d2ae7b223"
+    ],
+    [
+      "face",
+      "descriptions/coppermine/block/crucible_stone.json",
+      "0b89bf8d8bcbd30e75088be9fccd19b01db6dd4250cd94b3a4a9b49b6ceeaf07"
+    ],
+    [
+      "preserve",
+      "descriptions/coppermine/block/crucible_stone.json",
+      "0639a6ab0ad919c44ee8073c7d4d02b9bace7fb752971d7375138a553eb72dce"
+    ],
+    [
+      "avoid",
+      "descriptions/coppermine/block/crucible_stone.json",
+      "ed21a9d871aeadb5a02e241baa0965d540e6ef41fd9f93495bb5ba7c9202dc71"
+    ]
+  ],
+  "saved": "2026-12-24T11:59:27",
+  "sha256": "ba432571b85d7c14ac5269e0fcdce47f01571614694922cc5cacac0230446567",
+  "size": [
+    1024,
+    1024
+  ],
+  "style": "copper-canvas",
+  "target": "coppermine:block/crucible_stone",
+  "tint": false,
+  "wrap": false
+}

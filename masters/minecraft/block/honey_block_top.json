@@ -1,0 +1,96 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "canvas": "2048x2048",
+  "cell": 3,
+  "cell_sha256": "39f1be5e0d4a510175e283daabcf10d9a9db079df1840d0eaa87bf1179dfc802",
+  "checks": {
+    "dark_intrusion": 0.0,
+    "grid": 0.64,
+    "magenta": 0.0
+  },
+  "crop": [
+    1385,
+    21,
+    2025,
+    661
+  ],
+  "grid": "3x3",
+  "job": "1dabf85f551e63157c7b4929d74233de772503a3fa2b997829c5aa98a726c450",
+  "kind": "silhouette",
+  "layout": "shape only: alpha of minecraft:block/honey_block_top from minecraft_1.21.1_client.jar",
+  "object": "minecraft:block/honey_block",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-block.json",
+  "prompt_sha256": "bf7c864bef0216f1f6fa4e00aedb8aa38663b5177cb19a4a5cbfb9256ee0b399",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "minecraft:block/honey_block_top",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/organic.json",
+      "3f65a9e51304f74fc3789e2ec15919faa3f857d4358f4325303ca1fb5de6adf2"
+    ],
+    [
+      "material",
+      "materials/glass.json",
+      "313036c94a87301ce184c808fb3aceab8d705b0443b6d847d34d976d57330865"
+    ],
+    [
+      "material",
+      "materials/honey_oak.json",
+      "da69e63520ac56dfcbf1c043d784b4164fdea0fbe13552fd5d06217a5379c88a"
+    ],
+    [
+      "family",
+      "families/items.materials.json",
+      "107e0f7a7ddf955e0cffa23af6cda7b90806cc68bdf57684f43850e7cf123506"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/block/honey_block.json",
+      "0e479c576cf165425664124b6b4ff81b125551ff76d7f60c0dcc5507634e7835"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/block/honey_block.json",
+      "5ef58c1ad96b3c81e7ac42f8fa92a4af0f306ddf87cbe459711dc4bb2f11be7b"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/block/honey_block.json",
+      "02494b2f0621e1f4be9de01a90607c531619a663ed630369d5b8d38233ff724e"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/block/honey_block.json",
+      "1bdfff0a50e67f5acd190c19b8bebe1b085fa96205002f8088060d8f78e16a35"
+    ]
+  ],
+  "saved": "2026-12-24T15:35:34",
+  "sha256": "5322203fe0e40e63d760a31f693b65ab3ecefc330df9d09455a89202ee18ed53",
+  "sheet": "minecraft-block-items.materials-silhouette-001",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:block/honey_block_top",
+  "tint": false,
+  "wrap": false
+}

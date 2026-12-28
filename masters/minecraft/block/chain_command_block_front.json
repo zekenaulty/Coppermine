@@ -1,0 +1,96 @@
+{
+  "alpha": false,
+  "anchors": [],
+  "calibrate": 0.6,
+  "canvas": "2048x2048",
+  "cell": 3,
+  "cell_sha256": "c30fe0136f5240a3255b0e2cc3489f93befc7d1623120a6e9fed446121946f36",
+  "checks": {
+    "dark_intrusion": 0.0266,
+    "grid": 1.09,
+    "magenta": 0.0
+  },
+  "crop": [
+    1385,
+    21,
+    2025,
+    661
+  ],
+  "grid": "3x3",
+  "job": "e96d08f3b16f1adadc8ac47ca9a81564662b961187df8faef98366d53d371c46",
+  "kind": "guided",
+  "layout": "traced: enlarged minecraft:block/chain_command_block_front from minecraft_1.21.1_client.jar",
+  "object": "minecraft:block/chain_command_block",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-block.json",
+  "prompt_sha256": "fc267a66842406a9ab3c7c98ba0be30120148af07bf5d1ab53d8dafce50209cd",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "minecraft:block/chain_command_block_front",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/andesite_alloy.json",
+      "9e630f713954d004f41b5a320b8c5ad8e560d5ecff1d574123218370e16201cf"
+    ],
+    [
+      "material",
+      "materials/iron.json",
+      "a15bb43c4222acad11863976ba055ffc1dc1ff647170932a9b47be609a42c90e"
+    ],
+    [
+      "material",
+      "materials/redstone.json",
+      "2a32cbff77877b3957547ed0dc7c29cf6eb8f5c701435fc885568bb32892712a"
+    ],
+    [
+      "family",
+      "families/mechanisms.redstone.json",
+      "3c5cd321feec61eb2db3dfe00bfbbda18566113eefe8ee6f5a7023bc8d837c9c"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/block/chain_command_block.json",
+      "3e582afcc7b94084492d488ae5a52a96817c413a19393c04584a5acaa056b634"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/block/chain_command_block.json",
+      "298328c846215716b1eb2c98fe8913b160f9f1a6692fb460437b537f5faa879e"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/block/chain_command_block.json",
+      "c26c50e68ed3c67ecc6739ae4f951ca94ccfae4daf01da89ff68d92f7fef6dda"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/block/chain_command_block.json",
+      "a028b84beae4b395873c771838913bea8b3ed06d62f30397c5531b08ef0cbd71"
+    ]
+  ],
+  "saved": "2026-12-25T09:40:05",
+  "sha256": "2e434e895f43a736fd629e3f89cb5f6b78ad69a6d299942080ad102ae6a4cb05",
+  "sheet": "minecraft-block-mechanisms.redstone-guided-001",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:block/chain_command_block_front",
+  "tint": false,
+  "wrap": false
+}

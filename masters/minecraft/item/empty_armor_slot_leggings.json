@@ -1,0 +1,86 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "canvas": "2048x2048",
+  "cell": 4,
+  "cell_sha256": "06c3a9c8350f0d1daf3b98fc994faf50a5db0af9fbc076e5171e79c52d4b70a6",
+  "checks": {
+    "dark_intrusion": 0.0008,
+    "grid": 3.03,
+    "magenta": 0.0
+  },
+  "crop": [
+    21,
+    703,
+    661,
+    1343
+  ],
+  "grid": "3x3",
+  "job": "deca2906386a8f6d23f3f36fca592bac806d5742c086662a8e6e6b900b34883f",
+  "kind": "silhouette",
+  "layout": "shape only: alpha of minecraft:item/empty_armor_slot_leggings from minecraft_1.21.1_client.jar",
+  "object": "minecraft:item/empty_armor_slot_leggings",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-item.json",
+  "prompt_sha256": "36265e033ee3240e02bfa178e5f40d069a928d70aed70aa08926326f42b8a324",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "minecraft:item/empty_armor_slot_leggings",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/iron.json",
+      "a15bb43c4222acad11863976ba055ffc1dc1ff647170932a9b47be609a42c90e"
+    ],
+    [
+      "family",
+      "families/items.wearables.json",
+      "158247b0675dbbe9b8158d2936a1c8b7a9e54adc48a312845c01b7722c99c2c2"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/item/empty_armor_slot_leggings.json",
+      "f500746f17a52e6db15951b987a4e45ed1ab1cb1c09dd1f4f16872a28ee74f72"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/item/empty_armor_slot_leggings.json",
+      "2945129962595e8a10b60f4e189c61e45817716abe8c135a5913deed3232bef0"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/item/empty_armor_slot_leggings.json",
+      "7e8c6f0934b75dbb075cb547c3204b5ac7b54e3acf2adedfd2c84684ceef45c0"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/item/empty_armor_slot_leggings.json",
+      "31a264f32ac5d9a725ccabc4548fccb0b820d3802f14d22ac024bd97418c3e06"
+    ]
+  ],
+  "saved": "2026-12-24T06:53:11",
+  "sha256": "60690587a197b610ba51d89700dc0ff12c6e67dc78092b5523e702cdc9db17f3",
+  "sheet": "minecraft-item-items.wearables-silhouette-002",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:item/empty_armor_slot_leggings",
+  "tint": true,
+  "wrap": false
+}

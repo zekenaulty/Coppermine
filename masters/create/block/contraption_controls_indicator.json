@@ -1,0 +1,101 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.5,
+  "canvas": "2048x2048",
+  "cell": 9,
+  "cell_sha256": "173b5b37dd7e3c9041d82653fac8b6291e71d85b9612687c8e292077f1bdae64",
+  "checks": {
+    "dark_intrusion": 0.0095,
+    "grid": 1.57,
+    "magenta": 0.0
+  },
+  "crop": [
+    1385,
+    1385,
+    2025,
+    2025
+  ],
+  "grid": "3x3",
+  "job": "f76b1861741c7669bf4f55031ad8b96d42988864eb5ce1763ec6f0752f725e2a",
+  "kind": "guided",
+  "layout": "traced: enlarged create:block/contraption_controls_indicator from create-1.21.1-6.0.10.jar",
+  "object": "create:block/contraption_controls",
+  "origin": "create-1.21.1-6.0.10.jar",
+  "plan": "create-block.json",
+  "prompt_sha256": "a57a395f34bb1057cd3f603a3fcd87505f06d703bcaf8cc13fa7cef4509ce776",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "create:block/contraption_controls_indicator",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/andesite_alloy.json",
+      "9e630f713954d004f41b5a320b8c5ad8e560d5ecff1d574123218370e16201cf"
+    ],
+    [
+      "material",
+      "materials/honey_oak.json",
+      "da69e63520ac56dfcbf1c043d784b4164fdea0fbe13552fd5d06217a5379c88a"
+    ],
+    [
+      "material",
+      "materials/iron.json",
+      "a15bb43c4222acad11863976ba055ffc1dc1ff647170932a9b47be609a42c90e"
+    ],
+    [
+      "material",
+      "materials/redstone.json",
+      "2a32cbff77877b3957547ed0dc7c29cf6eb8f5c701435fc885568bb32892712a"
+    ],
+    [
+      "family",
+      "families/machinery.create.json",
+      "3f47bc5351c05e1d916dc482f2c20c0346b12ff5a69e7636f55d15e1095f4cd8"
+    ],
+    [
+      "object",
+      "descriptions/create/block/contraption_controls.json",
+      "1faee604c2bffcce0541c8efe34cebae0d5d27bcb519849a5e4151750e2b7210"
+    ],
+    [
+      "face",
+      "descriptions/create/block/contraption_controls.json",
+      "4a3fdbf8c43733371c5f5ad6ff7113b1545c477f8d67fef19a54e61452fe30a6"
+    ],
+    [
+      "preserve",
+      "descriptions/create/block/contraption_controls.json",
+      "97f16b0489da529cee069e055bdc3517214a61a9767ac67c0b9747e86530e8d1"
+    ],
+    [
+      "avoid",
+      "descriptions/create/block/contraption_controls.json",
+      "b5e4a81d552256e0788cd4dc0884f57d1f440dfd28fd810b2e99a1767d4d8a04"
+    ]
+  ],
+  "saved": "2026-12-23T15:43:21",
+  "sha256": "728221514e1e44ac4ca880e6033683a5824eb1b32cecc4ad986e8cf91ca34557",
+  "sheet": "create-block-machinery.create-guided-007",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "create:block/contraption_controls_indicator",
+  "tint": false,
+  "wrap": false
+}

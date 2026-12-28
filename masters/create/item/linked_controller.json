@@ -1,0 +1,96 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "canvas": "2048x2048",
+  "cell": 1,
+  "cell_sha256": "01ac26535538aba5b011b3480d0853a561575a7d0f6a59fee3094266fca2d8d7",
+  "checks": {
+    "dark_intrusion": 0.012,
+    "grid": 2.19,
+    "magenta": 0.0
+  },
+  "crop": [
+    21,
+    21,
+    661,
+    661
+  ],
+  "grid": "3x3",
+  "job": "d38f71b88519712a0bbf37aadb9ecef1d7463e9c51d715e92b465661cbd9dbb2",
+  "kind": "guided",
+  "layout": "traced: enlarged create:item/linked_controller from create-1.21.1-6.0.10.jar",
+  "object": "create:item/linked_controller",
+  "origin": "create-1.21.1-6.0.10.jar",
+  "plan": "create-item.json",
+  "prompt_sha256": "0c6cdfc1f8c363ec2071401361efc91256e425cf7cb767348eb0869df0f82366",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "create:item/linked_controller",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/stained_timber.json",
+      "cc836f05ee98d210d80549aee51a5fa64954063a4a68d7028560dd6ff1fe588b"
+    ],
+    [
+      "material",
+      "materials/iron.json",
+      "a15bb43c4222acad11863976ba055ffc1dc1ff647170932a9b47be609a42c90e"
+    ],
+    [
+      "material",
+      "materials/redstone.json",
+      "2a32cbff77877b3957547ed0dc7c29cf6eb8f5c701435fc885568bb32892712a"
+    ],
+    [
+      "family",
+      "families/items.goods.json",
+      "fe38228cf4e4ad37b7834be5edbae2daa6dca16654cdb88f0f900aab11ca3756"
+    ],
+    [
+      "object",
+      "descriptions/create/item/linked_controller.json",
+      "c532e06bbae2931b9fb7fe40300c48c896f823df73afaec3f6d09486027343f4"
+    ],
+    [
+      "face",
+      "descriptions/create/item/linked_controller.json",
+      "a9b121f16d4c534b7277a94811f2686821ccea94db49b8ca8a2e7b44ebc8ca1d"
+    ],
+    [
+      "preserve",
+      "descriptions/create/item/linked_controller.json",
+      "5e50ecb22b53eae6ff021fcd8dde8009990cb9d9c4bc28716e2476072e2f30c4"
+    ],
+    [
+      "avoid",
+      "descriptions/create/item/linked_controller.json",
+      "70ccbc01fef054d4bf581c4cfa046a7a72f1c18a68d6dc654779683734dce885"
+    ]
+  ],
+  "saved": "2026-12-23T16:15:46",
+  "sha256": "c455b9276c9ab7bb484b617f873356b72adf212622c921b05e068745dec798be",
+  "sheet": "create-item-items.goods-guided-001",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "create:item/linked_controller",
+  "tint": false,
+  "wrap": false
+}

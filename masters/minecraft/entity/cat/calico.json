@@ -1,0 +1,84 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "checks": {
+    "dark_intrusion": 0.0001,
+    "face": {
+      "head": [
+        0.731,
+        0.731,
+        0,
+        0
+      ],
+      "head 2": [
+        0.526,
+        0.688,
+        1,
+        -1
+      ]
+    },
+    "grid": 2.61,
+    "magenta": 0.0
+  },
+  "job": "5387a49a7fbfc296521f48f2013be3907c85edb501f6722a0b5d2f1824ce3782",
+  "kind": "guided",
+  "layout": "face-work sheet: faces of minecraft:entity/cat/calico from minecraft_1.21.1_client.jar, packed back to their UVs",
+  "object": "minecraft:entity/cat/calico",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-entity.json",
+  "prompt_sha256": "861d3367ed24cbdf0dcf91475d266ea21e6f7643079c0b40dfc5f136fbdb87a7",
+  "resource": "minecraft:entity/cat/calico",
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#facesheet",
+      "634de95f650ecf3c24ed29a2c3dd3814dd4cfd7e93f980c1f73717930b8ed071"
+    ],
+    [
+      "material",
+      "materials/hide.json",
+      "c855671f1338fd5f37ffa47d3ed9063059b5fc63df32cd063879e86298c0740a"
+    ],
+    [
+      "family",
+      "families/creatures.beasts.json",
+      "c0573554242d6511c23f307f4912a1c23ce6a30873ec076928e625082489c60f"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/entity/cat/calico.json",
+      "3e4f14e2aadbbed3fda43308b39bef9f73806afb0f49efdb107e701d449c382e"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/entity/cat/calico.json",
+      "01cffd34c3d4bbeb186314f960ac9f0058b09720af505840e35ebee80f201661"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/entity/cat/calico.json",
+      "bd409bd7fb4379415d4dfb69923f4f0f3a82f5a9d6e9aa2bcc9cda5c54044cf8"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/entity/cat/calico.json",
+      "e67a3dcf7eeb534b8b136de0d24ed5d1318522c32e27d8c4e7b6bfe5a474c619"
+    ]
+  ],
+  "saved": "2026-12-25T03:57:41",
+  "sha256": "5c10f62d6ef52841d7df8b1e974da84d46b8a70e404e306a1894257c11c73ea3",
+  "size": [
+    1024,
+    1024
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:entity/cat/calico",
+  "tint": false,
+  "wrap": false
+}

@@ -1,0 +1,91 @@
+{
+  "alpha": false,
+  "anchors": [],
+  "calibrate": 0.6,
+  "canvas": "2048x2048",
+  "cell": 1,
+  "cell_sha256": "3e80ac9336e7052e065e8c02a18fddb7f5bbcaf619eea7a246e01d0a2d9fdff4",
+  "checks": {
+    "dark_intrusion": 0.0116,
+    "grid": 0.73,
+    "magenta": 0.0
+  },
+  "crop": [
+    21,
+    21,
+    661,
+    661
+  ],
+  "grid": "3x3",
+  "job": "61a62dc128cea6d83925c3c5db525f9376e540a13cbda380f03182c20e092086",
+  "kind": "guided",
+  "layout": "traced: enlarged create:block/vault/vault_side_small from create-1.21.1-6.0.10.jar",
+  "object": "create:block/vault/vault_side_small",
+  "origin": "create-1.21.1-6.0.10.jar",
+  "plan": "create-block.json",
+  "prompt_sha256": "adec120351134712a57165b24f96d715aadc3a6e4cc61a158d00cfe3bfe3ec7c",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "create:block/vault/vault_side_small",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/iron.json",
+      "a15bb43c4222acad11863976ba055ffc1dc1ff647170932a9b47be609a42c90e"
+    ],
+    [
+      "material",
+      "materials/andesite_alloy.json",
+      "9e630f713954d004f41b5a320b8c5ad8e560d5ecff1d574123218370e16201cf"
+    ],
+    [
+      "family",
+      "families/architecture.metal.json",
+      "706fdc5c9446522813eee648cc041f72419913c43f43328c42678e30b4ef7c02"
+    ],
+    [
+      "object",
+      "descriptions/create/block/vault/vault_side_small.json",
+      "f3549e74121c24e12ead22d51c5010862e5020d9f5f2470e6a9216671f8b9b3e"
+    ],
+    [
+      "face",
+      "descriptions/create/block/vault/vault_side_small.json",
+      "8f6dab98b7b27b7af124b82b2648e1422ea977d498eeb04c82ebc1a057a67039"
+    ],
+    [
+      "preserve",
+      "descriptions/create/block/vault/vault_side_small.json",
+      "b0231b5c16beef46dd6207dbbe131c95522808910fb484f783e3638d3892ad21"
+    ],
+    [
+      "avoid",
+      "descriptions/create/block/vault/vault_side_small.json",
+      "5eb84184215f96f233625326962e55361ee804dc8a45ff73ff0897423d3bbf76"
+    ]
+  ],
+  "saved": "2026-12-23T15:42:48",
+  "sha256": "612b1e38204e107d74bea5e33fbf02c8ef03f5b2c0a0613c8594c13626314630",
+  "sheet": "create-block-architecture.metal-guided-006",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "create:block/vault/vault_side_small",
+  "tint": false,
+  "wrap": false
+}

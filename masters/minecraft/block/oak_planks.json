@@ -1,0 +1,70 @@
+{
+  "alpha": false,
+  "anchors": [],
+  "calibrate": 0.6,
+  "checks": {
+    "dark_intrusion": 0.0003,
+    "grid": 1.08,
+    "magenta": 0.0
+  },
+  "job": "fda0686c7edeb96cda4ef00d75a2777129bbbcfdcee150b45f8b3376608b3ea9",
+  "kind": "layout",
+  "layout": "own guide planks",
+  "object": "minecraft:block/oak_planks",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-block.json",
+  "prompt_sha256": "9040e3353e6f5dd3973e2a9754aace477e8afef9da72b45368d4d1b9176f5eee",
+  "resource": "minecraft:block/oak_planks",
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#layout",
+      "283e30bcb16b89f3804edf4a012ace948796037d4b8e248b46af2ae82a48409b"
+    ],
+    [
+      "material",
+      "materials/honey_oak.json",
+      "da69e63520ac56dfcbf1c043d784b4164fdea0fbe13552fd5d06217a5379c88a"
+    ],
+    [
+      "family",
+      "families/architecture.planks.json",
+      "5479b9891f9b4cd95c956c27971501eb7c2ac1a5dad1cf9dfc825b330147121f"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/block/oak_planks.json",
+      "432e5cdb070f533ae053b4b276e4c993534af206895bf462eaef5bb2a06a23a8"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/block/oak_planks.json",
+      "20a6a45a7c828440b89f3381d423e60fab1132cd3b49cdd219f196200a4fb05c"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/block/oak_planks.json",
+      "16fbbd9c66c77912b9af60125ac56dbc6ac0dca47cb3517592ad7c7ab84c1d54"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/block/oak_planks.json",
+      "fa1d73ed768b825b07644052c7029ad69988827317088714ccec3c50f3f750c9"
+    ]
+  ],
+  "saved": "2026-12-24T13:58:35",
+  "sha256": "bf13800e521a33fc0bc9d3e1b5611d6103389844fcf4869b86e47a1191d70692",
+  "size": [
+    1024,
+    1024
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:block/oak_planks",
+  "tint": false,
+  "wrap": true
+}

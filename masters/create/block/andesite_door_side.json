@@ -1,0 +1,80 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "checks": {
+    "dark_intrusion": 0.0417,
+    "grid": 3.14,
+    "magenta": 0.0
+  },
+  "job": "9437503801d9c92b06fb956753f4836aaf308ebebc243e8e2a3621aa6052f1df",
+  "kind": "guided",
+  "layout": "traced: enlarged create:block/andesite_door_side from create-1.21.1-6.0.10.jar",
+  "object": "create:block/andesite_door",
+  "origin": "create-1.21.1-6.0.10.jar",
+  "plan": "create-block.json",
+  "prompt_sha256": "af175d4407c8d656838c5b336f3ae7b29ee31b1cc6188435a7d6282ed5190e59",
+  "resource": "create:block/andesite_door_side",
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#guided",
+      "3f57f47f239a113544ec42e3dd07019791f21122994a3e420e15028c64f8c95c"
+    ],
+    [
+      "material",
+      "materials/andesite_alloy.json",
+      "9e630f713954d004f41b5a320b8c5ad8e560d5ecff1d574123218370e16201cf"
+    ],
+    [
+      "material",
+      "materials/stained_timber.json",
+      "cc836f05ee98d210d80549aee51a5fa64954063a4a68d7028560dd6ff1fe588b"
+    ],
+    [
+      "material",
+      "materials/iron.json",
+      "a15bb43c4222acad11863976ba055ffc1dc1ff647170932a9b47be609a42c90e"
+    ],
+    [
+      "material",
+      "materials/glass.json",
+      "313036c94a87301ce184c808fb3aceab8d705b0443b6d847d34d976d57330865"
+    ],
+    [
+      "family",
+      "families/architecture.doors.json",
+      "0a917ceeb7cd9783f9c8877a0e00198f55039c0befbe31c939802b02e076acf2"
+    ],
+    [
+      "face",
+      "descriptions/create/block/andesite_door.json",
+      "33ad5be16cd09f1a898f21ebee71352b25412a263b2fe949f4a5d24c9b697294"
+    ],
+    [
+      "preserve",
+      "descriptions/create/block/andesite_door.json",
+      "b60b6f032954c9a2e66afc31dd2bfd66d436679c1842f6ec1002629296a93720"
+    ],
+    [
+      "avoid",
+      "descriptions/create/block/andesite_door.json",
+      "acf54fcbaa0b2756dab3f35406e98ea32243b4f4d3856c5bb1f591df357165fc"
+    ]
+  ],
+  "saved": "2026-12-23T15:47:06",
+  "sha256": "4d3fbc8cd8bbe41d4884a6d388277acb0e7d90068ce60d234aede1aff2c6f5df",
+  "size": [
+    1024,
+    1024
+  ],
+  "style": "copper-canvas",
+  "target": "create:block/andesite_door_side",
+  "tint": false,
+  "wrap": false
+}

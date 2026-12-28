@@ -1,0 +1,70 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "checks": {
+    "dark_intrusion": 0.0048,
+    "grid": 1.72,
+    "magenta": 0.0
+  },
+  "job": "982dedd38735fea4bd5d78dab4c742a8d848bc3df63dcf78d7208ec06685f4c6",
+  "kind": "guided",
+  "layout": "traced: enlarged minecraft:entity/skeleton/wither_skeleton from minecraft_1.21.1_client.jar",
+  "object": "minecraft:entity/skeleton/wither_skeleton",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-entity.json",
+  "prompt_sha256": "4c545d8b43388a24810b4af2c5365ddd6f4fbaec48a0ab4a6f605f4ac76ba709",
+  "resource": "minecraft:entity/skeleton/wither_skeleton",
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#guided",
+      "3f57f47f239a113544ec42e3dd07019791f21122994a3e420e15028c64f8c95c"
+    ],
+    [
+      "material",
+      "materials/bone.json",
+      "0fecea32195e8761337ace73dae71f3bafd00385133932f777bf739257af517d"
+    ],
+    [
+      "family",
+      "families/creatures.monsters.json",
+      "800daf232129ff5f33ca00380ecc0e2222d1944b793eb13d2c1d7da796fda0c7"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/entity/skeleton/wither_skeleton.json",
+      "9db2a84c6410239363235625aad74ef70c6bd2e7fa25825564f0b74f2b02973b"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/entity/skeleton/wither_skeleton.json",
+      "5d43df54518b7136d503003c0df373582baf30a5eff5aa5676dfec9a0fb423c3"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/entity/skeleton/wither_skeleton.json",
+      "5389cc83566d2be8cfdd0d955db22fd34ea2fe9cf25726d565dfadee9a401c41"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/entity/skeleton/wither_skeleton.json",
+      "9e74fbf0a39b8942d863b69f6ccb9c7f81aa78cb55f0b0c20147b8f0c1a68187"
+    ]
+  ],
+  "saved": "2026-12-24T01:09:49",
+  "sha256": "dd9062d39366d7357f9aa83d0121a5e6a2f6a343214e2485c470e13a43339d60",
+  "size": [
+    1024,
+    1024
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:entity/skeleton/wither_skeleton",
+  "tint": false,
+  "wrap": false
+}

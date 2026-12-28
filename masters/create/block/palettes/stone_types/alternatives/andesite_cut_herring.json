@@ -1,0 +1,75 @@
+{
+  "alpha": false,
+  "anchors": [],
+  "calibrate": 0.6,
+  "checks": {
+    "dark_intrusion": 0.0,
+    "grid": 0.99,
+    "magenta": 0.0
+  },
+  "job": "1caaf3fae2305a6634a701fbe5c2c44419b6f8bf3179ea75325918faa647f423",
+  "kind": "guided",
+  "layout": "traced: enlarged create:block/palettes/stone_types/alternatives/andesite_cut_herring from create-1.21.1-6.0.10.jar",
+  "object": "create:block/palettes/stone_types/alternatives/andesite_cut_herring",
+  "origin": "create-1.21.1-6.0.10.jar",
+  "plan": "create-block.json",
+  "prompt_sha256": "6036c27b97833e52d4f754aefcff0ecbb75b70106a93144e2b9e6f2bdfd1dddb",
+  "resource": "create:block/palettes/stone_types/alternatives/andesite_cut_herring",
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#guided",
+      "3f57f47f239a113544ec42e3dd07019791f21122994a3e420e15028c64f8c95c"
+    ],
+    [
+      "material",
+      "materials/andesite_alloy.json",
+      "9e630f713954d004f41b5a320b8c5ad8e560d5ecff1d574123218370e16201cf"
+    ],
+    [
+      "material",
+      "materials/stone.json",
+      "9cc35d0428ad8bf0c2bc84b261fc7c89c9757f4251f243abce25e0fd00e4d516"
+    ],
+    [
+      "family",
+      "families/architecture.masonry.json",
+      "048b1eccf3bc28a4501cd60ef9d892e3d83fe09271bd7504a2aabf0b1f9ec5dd"
+    ],
+    [
+      "object",
+      "descriptions/create/block/palettes/stone_types/alternatives/andesite_cut_herring.json",
+      "df574b6a7faee973c4c68ee22f5bb2d4253e965a7724288c16aa003382db609c"
+    ],
+    [
+      "face",
+      "descriptions/create/block/palettes/stone_types/alternatives/andesite_cut_herring.json",
+      "3a2ee70cbb3d5b3bb5c3ebfd1f15b908bd79b47988963e24c9f188bc1cf8bf8f"
+    ],
+    [
+      "preserve",
+      "descriptions/create/block/palettes/stone_types/alternatives/andesite_cut_herring.json",
+      "c9186262925f76b6fecf72d8faf9fcce20460a658b357064d826a36dd04ff927"
+    ],
+    [
+      "avoid",
+      "descriptions/create/block/palettes/stone_types/alternatives/andesite_cut_herring.json",
+      "4f7ae48332265a80b4869463a264c93645a31f26392ee3494801c3f1a79bebfb"
+    ]
+  ],
+  "saved": "2026-12-23T15:40:11",
+  "sha256": "0c44ae4a867eef6bfac7380021a506e0c8003a76909f53b725d8326c6519c00f",
+  "size": [
+    1024,
+    1024
+  ],
+  "style": "copper-canvas",
+  "target": "create:block/palettes/stone_types/alternatives/andesite_cut_herring",
+  "tint": false,
+  "wrap": false
+}

@@ -1,0 +1,95 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "canvas": "2048x2048",
+  "cell": 4,
+  "cell_sha256": "28a26e38ff0b41b268e90ef7b5f005fa315b780ee8077b28586da2b253821409",
+  "checks": {
+    "dark_intrusion": 0.0057,
+    "magenta": 0.0
+  },
+  "crop": [
+    21,
+    703,
+    661,
+    1343
+  ],
+  "grid": "3x3",
+  "job": "777d4af5e811ba49358d7210299cf4593865550880a47877db57514d47c625ea",
+  "kind": "silhouette",
+  "layout": "shape only: alpha of create:item/schematic_and_quill from create-1.21.1-6.0.10.jar",
+  "object": "create:item/schematic_and_quill",
+  "origin": "create-1.21.1-6.0.10.jar",
+  "plan": "create-item.json",
+  "prompt_sha256": "10b7af8286517a702ebfac66e8726f4ec951aea0470abb32edee670aea8f25b2",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "create:item/schematic_and_quill",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/paper.json",
+      "fc6587d65701466ae5e33bb4fceaa91f298f3b254c4f9a31fda2434f82c8e02f"
+    ],
+    [
+      "material",
+      "materials/iron.json",
+      "a15bb43c4222acad11863976ba055ffc1dc1ff647170932a9b47be609a42c90e"
+    ],
+    [
+      "material",
+      "materials/slate.json",
+      "74ae63240dd73d6d03b8dc88e27246aae9b43db6d9ff929239b7ac1e9009af45"
+    ],
+    [
+      "family",
+      "families/items.goods.json",
+      "fe38228cf4e4ad37b7834be5edbae2daa6dca16654cdb88f0f900aab11ca3756"
+    ],
+    [
+      "object",
+      "descriptions/create/item/schematic_and_quill.json",
+      "138efa19d4b4f5ba7ad04ffdcd72ce07293db764044acb43ab2e1290b39f93d4"
+    ],
+    [
+      "face",
+      "descriptions/create/item/schematic_and_quill.json",
+      "e9842443fd7be05b13c1a3dfe5b8988ad15314bcdc8f663a7b2c2d9b9b434a92"
+    ],
+    [
+      "preserve",
+      "descriptions/create/item/schematic_and_quill.json",
+      "e0300de3ec58605913c45d6b260feb904d7a88d5d80abc822165eb040254ded9"
+    ],
+    [
+      "avoid",
+      "descriptions/create/item/schematic_and_quill.json",
+      "799c7bd551c9b066d5a0e5bc5faf91a410ebfee7e7f17a10f4c4aeee5b5e5618"
+    ]
+  ],
+  "saved": "2026-12-23T13:52:47",
+  "sha256": "78091042d96943d6c96817d53fea692889e29b5ff0b9145fa8acfcec5bc9608e",
+  "sheet": "create-item-items.goods-silhouette-004",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "create:item/schematic_and_quill",
+  "tint": false,
+  "wrap": false
+}

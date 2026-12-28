@@ -1,0 +1,96 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.5,
+  "canvas": "2048x2048",
+  "cell": 9,
+  "cell_sha256": "b02914c26378e9c382e06318b42936d9283857c9ddf7615b6129b04cf7791e33",
+  "checks": {
+    "dark_intrusion": 0.0157,
+    "grid": 1.48,
+    "magenta": 0.0
+  },
+  "crop": [
+    1385,
+    1385,
+    2025,
+    2025
+  ],
+  "grid": "3x3",
+  "job": "8ada85b8d31065461476b043cfad6be94eaf427751b0e1abf5a268e92f4454d8",
+  "kind": "guided",
+  "layout": "traced: enlarged create:block/andesite_encased_cogwheel_side from create-1.21.1-6.0.10.jar",
+  "object": "create:block/andesite_encased_cogwheel",
+  "origin": "create-1.21.1-6.0.10.jar",
+  "plan": "create-block.json",
+  "prompt_sha256": "b5d9440e52694f2635996247f327dcb3667e2b65d7fa7763b0257ee40b4fb6e1",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "create:block/andesite_encased_cogwheel_side",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/andesite_alloy.json",
+      "9e630f713954d004f41b5a320b8c5ad8e560d5ecff1d574123218370e16201cf"
+    ],
+    [
+      "material",
+      "materials/honey_oak.json",
+      "da69e63520ac56dfcbf1c043d784b4164fdea0fbe13552fd5d06217a5379c88a"
+    ],
+    [
+      "material",
+      "materials/stained_timber.json",
+      "cc836f05ee98d210d80549aee51a5fa64954063a4a68d7028560dd6ff1fe588b"
+    ],
+    [
+      "family",
+      "families/machinery.create.json",
+      "3f47bc5351c05e1d916dc482f2c20c0346b12ff5a69e7636f55d15e1095f4cd8"
+    ],
+    [
+      "object",
+      "descriptions/create/block/andesite_encased_cogwheel.json",
+      "27c614209ff3fd351e9a2b8bfab734eb31cb77f0b93819e0fe2d3621d87ae166"
+    ],
+    [
+      "face",
+      "descriptions/create/block/andesite_encased_cogwheel.json",
+      "30fa2221f24703a1abcf656fcb81d1c4d4a90857c8b5d55cbf0097653963e92d"
+    ],
+    [
+      "preserve",
+      "descriptions/create/block/andesite_encased_cogwheel.json",
+      "f2bbedd117f9966a5ecc7affc2e469df3bd73b1cd76d551c5215a64c053822cd"
+    ],
+    [
+      "avoid",
+      "descriptions/create/block/andesite_encased_cogwheel.json",
+      "dbbbd6d516d403779a90259b87de95fb4a7eb31340d35b4eb358e74ac1543974"
+    ]
+  ],
+  "saved": "2026-12-23T15:42:58",
+  "sha256": "2ad9bae61b64961d756f74342af4163e9a32fbebf5d2eacb392089ce69733aa7",
+  "sheet": "create-block-machinery.create-guided-001",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "create:block/andesite_encased_cogwheel_side",
+  "tint": false,
+  "wrap": false
+}

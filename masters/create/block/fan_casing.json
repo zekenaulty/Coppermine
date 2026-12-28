@@ -1,0 +1,86 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.5,
+  "canvas": "2048x2048",
+  "cell": 3,
+  "cell_sha256": "f68caaaaaabf0fde8a44f5795fa6aea38aaf19f73198ec1b61e4b3a1488103ff",
+  "checks": {
+    "dark_intrusion": 0.0163,
+    "grid": 1.15,
+    "magenta": 0.0
+  },
+  "crop": [
+    1385,
+    21,
+    2025,
+    661
+  ],
+  "grid": "3x3",
+  "job": "19fd8ea6f967833f1c6a62a1416d73cdb5bcb7ab93a3cd2dfd3d9069d2ec1c43",
+  "kind": "guided",
+  "layout": "traced: enlarged create:block/fan_casing from create-1.21.1-6.0.10.jar",
+  "object": "create:block/fan_casing",
+  "origin": "create-1.21.1-6.0.10.jar",
+  "plan": "create-block.json",
+  "prompt_sha256": "ec0b2842066faa06fb50a337c4c518eab9824ea4e7c03ce8230d9bbe1a32c221",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "create:block/fan_casing",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/andesite_alloy.json",
+      "9e630f713954d004f41b5a320b8c5ad8e560d5ecff1d574123218370e16201cf"
+    ],
+    [
+      "family",
+      "families/machinery.create.json",
+      "3f47bc5351c05e1d916dc482f2c20c0346b12ff5a69e7636f55d15e1095f4cd8"
+    ],
+    [
+      "object",
+      "descriptions/create/block/fan_casing.json",
+      "0f1852d3af918d23d41260d3901c77651b44454174b44dcec73db79cc7e31ecb"
+    ],
+    [
+      "face",
+      "descriptions/create/block/fan_casing.json",
+      "ffffad022bf4a01b4a7620a86dceb03532f30333c6b87b0fd461fa3482062a60"
+    ],
+    [
+      "preserve",
+      "descriptions/create/block/fan_casing.json",
+      "8882fc77b0a8e408e7796b25a328a63ec99239e2245b8d596ea19a7bb763e8cf"
+    ],
+    [
+      "avoid",
+      "descriptions/create/block/fan_casing.json",
+      "3a7ec6a6f45cf16eebe7e66d520813b6178dd025619281a7abaa27a42bd88a9d"
+    ]
+  ],
+  "saved": "2026-12-23T15:43:43",
+  "sha256": "5dfa13551146c54249f296708613ec046a3c779b96b64a87f4339a839cc061e0",
+  "sheet": "create-block-machinery.create-guided-013",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "create:block/fan_casing",
+  "tint": false,
+  "wrap": false
+}

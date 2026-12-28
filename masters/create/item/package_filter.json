@@ -1,0 +1,85 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "canvas": "2048x2048",
+  "cell": 9,
+  "cell_sha256": "802118b6930339195ed3a0dd8164876e42ef0205758f16d47e0bf9c2a9fa7e08",
+  "checks": {
+    "dark_intrusion": 0.001,
+    "magenta": 0.0
+  },
+  "crop": [
+    1385,
+    1385,
+    2025,
+    2025
+  ],
+  "grid": "3x3",
+  "job": "c927f6e95340383dd0fd0c16776d37bb167b70acad98b894d7f337d753fa725e",
+  "kind": "silhouette",
+  "layout": "shape only: alpha of create:item/package_filter from create-1.21.1-6.0.10.jar",
+  "object": "create:item/package_filter",
+  "origin": "create-1.21.1-6.0.10.jar",
+  "plan": "create-item.json",
+  "prompt_sha256": "bafc391da61836d7a13dd6bfcc0017035042308e10f601478e6fe11be49fda0d",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "create:item/package_filter",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/paper.json",
+      "fc6587d65701466ae5e33bb4fceaa91f298f3b254c4f9a31fda2434f82c8e02f"
+    ],
+    [
+      "family",
+      "families/items.goods.json",
+      "fe38228cf4e4ad37b7834be5edbae2daa6dca16654cdb88f0f900aab11ca3756"
+    ],
+    [
+      "object",
+      "descriptions/create/item/package_filter.json",
+      "8f26172b803441ddc4e2878750aeec107f1c037b6b86f31db551d00188e74572"
+    ],
+    [
+      "face",
+      "descriptions/create/item/package_filter.json",
+      "76d7bd8151726a497d7d0586f59a078ae9bb5f77cd16e7540354e6e2240f7da8"
+    ],
+    [
+      "preserve",
+      "descriptions/create/item/package_filter.json",
+      "296f23790ad7785d3e727f8b4d5ec73eeeed26b65279a0c5f63190376f76b72f"
+    ],
+    [
+      "avoid",
+      "descriptions/create/item/package_filter.json",
+      "2da01c109b6b3b8a3c97528e65975da160e3a1f2a99b0ca1a2cfdb0097ee1f8b"
+    ]
+  ],
+  "saved": "2026-12-23T13:52:44",
+  "sha256": "aa58688f86e0ce8f7f019d33b6c0b1dded7f2914c23d90b4cbae0954f569909f",
+  "sheet": "create-item-items.goods-silhouette-003",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "create:item/package_filter",
+  "tint": false,
+  "wrap": false
+}

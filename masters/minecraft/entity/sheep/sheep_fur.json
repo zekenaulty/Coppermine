@@ -1,0 +1,72 @@
+{
+  "alpha": true,
+  "anchors": [
+    "minecraft:entity/sheep/sheep"
+  ],
+  "calibrate": 0.6,
+  "checks": {
+    "dark_intrusion": 0.0001,
+    "grid": 1.58,
+    "magenta": 0.0
+  },
+  "job": "17ada5039a69b8f7be9de1ebd3d2be24c2c807fbaf1c00eac383c06c9d7fed69",
+  "kind": "guided",
+  "layout": "traced: enlarged minecraft:entity/sheep/sheep_fur from minecraft_1.21.1_client.jar",
+  "object": "minecraft:entity/sheep/sheep_fur",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-entity.json",
+  "prompt_sha256": "b3244b9a4e9b26eccb348fa3b1fe2f0c54060e2322d582ba586ba9f3c3e102fe",
+  "resource": "minecraft:entity/sheep/sheep_fur",
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#guided",
+      "3f57f47f239a113544ec42e3dd07019791f21122994a3e420e15028c64f8c95c"
+    ],
+    [
+      "material",
+      "materials/wool.json",
+      "98d4179516d36221fdae925a0a0605cbfa0b8b3b3e80c29becde701123ee67b4"
+    ],
+    [
+      "family",
+      "families/creatures.beasts.json",
+      "c0573554242d6511c23f307f4912a1c23ce6a30873ec076928e625082489c60f"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/entity/sheep/sheep_fur.json",
+      "3c3a2cfb45bebcd0c37cf4af6845d53b6f09dfa504f078e9a05c89ada9fca3c8"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/entity/sheep/sheep_fur.json",
+      "95e0202e513cc6127e4cc2b2341e29a47cecbcf000ed65b4c2d2af6d6455e5a0"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/entity/sheep/sheep_fur.json",
+      "6f7b3f5ccdbceae3290a9dccff4cbc2f9c9cadc4eb5cd261b8f2508f332e0d93"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/entity/sheep/sheep_fur.json",
+      "adfb9b61b1ede8e43d90bd6b8f38148cf04bf38b8ae8c05b823948567b55acbc"
+    ]
+  ],
+  "saved": "2026-12-25T03:28:32",
+  "sha256": "35f80d00a9b7d58d5347c5247cc6266ec612696e772ad21d32637e43fbe0137c",
+  "size": [
+    1024,
+    1024
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:entity/sheep/sheep_fur",
+  "tint": true,
+  "wrap": false
+}

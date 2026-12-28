@@ -1,0 +1,95 @@
+{
+  "alpha": false,
+  "anchors": [],
+  "calibrate": 0.0,
+  "canvas": "2048x2048",
+  "cell": 2,
+  "cell_sha256": "8d1e192bc806118b26e98749649408fb61c155178bbdd96b8712b81cf7cc1b3d",
+  "checks": {
+    "dark_intrusion": 0.0139,
+    "magenta": 0.0
+  },
+  "crop": [
+    703,
+    21,
+    1343,
+    661
+  ],
+  "grid": "3x3",
+  "job": "12aa61d4d546170dba78553b5a8b6e2a68050eef22be2d9a330b4f536b05eeb2",
+  "kind": "guided",
+  "layout": "traced: enlarged coppermine:block/crusher_drive_plate_active from coppermine",
+  "object": "coppermine:block/crusher_drive_plate_active",
+  "origin": "coppermine",
+  "plan": "coppermine-block.json",
+  "prompt_sha256": "31b1568bbbc7f30a237cbfc4ec5621814e762799a283886b9061499cfc57dd14",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "coppermine:block/crusher_drive_plate_active",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/copper.json",
+      "11cdc0138aafca9f29cfa4e3bd57747be637ee9d6fa6a784d16d8dd0fb8269bd"
+    ],
+    [
+      "material",
+      "materials/andesite_alloy.json",
+      "9e630f713954d004f41b5a320b8c5ad8e560d5ecff1d574123218370e16201cf"
+    ],
+    [
+      "material",
+      "materials/glass.json",
+      "313036c94a87301ce184c808fb3aceab8d705b0443b6d847d34d976d57330865"
+    ],
+    [
+      "family",
+      "families/machinery.coppermine.json",
+      "488a55c9ae595f3bb1669245ce8a7f18ed9da43fe9570c2dc5840dfa693782ef"
+    ],
+    [
+      "object",
+      "descriptions/coppermine/block/crusher_drive_plate_active.json",
+      "fffde0695bd67855782b3cf8f2593c1866529ca6fb228c13e9c398e2c26cd52b"
+    ],
+    [
+      "face",
+      "descriptions/coppermine/block/crusher_drive_plate_active.json",
+      "7f4447eb24d7e3d6f01ea3496186b1593505c1e43123f9b5dc5172dc48982329"
+    ],
+    [
+      "preserve",
+      "descriptions/coppermine/block/crusher_drive_plate_active.json",
+      "db309afe060b55f9fd7949705842fdc06dbe9122f914a0223a3580014c2d7b47"
+    ],
+    [
+      "avoid",
+      "descriptions/coppermine/block/crusher_drive_plate_active.json",
+      "7098dfc7b349bdc2896b6cc99442824765ab9e9c749bb670775c0e0cbba1f9bd"
+    ]
+  ],
+  "saved": "2026-12-23T10:12:50",
+  "sha256": "3659c2d7e606cb05613a69ff5bd6be1e910fa6cd43883a07488f9fd356bd92d2",
+  "sheet": "coppermine-block-machinery.coppermine-guided-003",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "coppermine:block/crusher_drive_plate_active",
+  "tint": false,
+  "wrap": false
+}

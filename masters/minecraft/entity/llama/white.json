@@ -1,0 +1,259 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "checks": {
+    "dark_intrusion": 0.0011,
+    "face": {
+      "head": [
+        0.484,
+        0.497,
+        3,
+        0
+      ],
+      "head 2": [
+        0.699,
+        0.699,
+        0,
+        0
+      ],
+      "head 3 + head 4": [
+        0.477,
+        0.721,
+        2,
+        0
+      ]
+    },
+    "magenta": 0.0
+  },
+  "job": "ed30d3ab53eff6813097b66081ce06108e3490114de80c6f67ab00202cf06473",
+  "kind": "guided",
+  "layout": "traced: enlarged minecraft:entity/llama/white from minecraft_1.21.1_client.jar",
+  "object": "minecraft:entity/llama/white",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-entity.json",
+  "prompt_sha256": "d827519a6a5132b7d7081cea842df7e33b9723a22c974e75f4e031972824fa37",
+  "repairs": [
+    {
+      "cells": [
+        [
+          "white llama head top",
+          [
+            9,
+            0,
+            13,
+            9
+          ],
+          [
+            470,
+            420,
+            80,
+            180
+          ]
+        ],
+        [
+          "white llama head bottom",
+          [
+            13,
+            0,
+            17,
+            9
+          ],
+          [
+            674,
+            420,
+            80,
+            180
+          ]
+        ],
+        [
+          "white llama head right",
+          [
+            0,
+            9,
+            9,
+            13
+          ],
+          [
+            828,
+            470,
+            180,
+            80
+          ]
+        ],
+        [
+          "white llama head front",
+          [
+            9,
+            9,
+            13,
+            13
+          ],
+          [
+            12,
+            624,
+            180,
+            180
+          ]
+        ],
+        [
+          "white llama head left",
+          [
+            13,
+            9,
+            22,
+            13
+          ],
+          [
+            216,
+            674,
+            180,
+            80
+          ]
+        ],
+        [
+          "white llama head 2 front",
+          [
+            6,
+            20,
+            14,
+            38
+          ],
+          [
+            470,
+            624,
+            80,
+            180
+          ]
+        ]
+      ],
+      "job": "a91b43f89ecbbf7b06c1a467557c77d8315603a2ee9c45af14a25eb8afc887e2",
+      "mask": "fda41be8e4174161cf090705329c52dc56aaf20e7587c43c88a4e7248997e4fb",
+      "spec": "llama-snouts",
+      "time": "2026-12-25T09:10:11",
+      "words": "Each llama's head is built from boxes: a long muzzle block (llama head) jutting forward from the top of a tall head-and-neck block (llama head 2). Its ears are separate small boxes on top of the tall block and its eyes are painted on the front of the tall block beside the muzzle (llama head 2 front, which stays as it is). In each llama's head top, head bottom, head right and head left cell, paint plain llama fur along the muzzle in that llama's own coat colour and lighting: no ear, inner-ear pink, eye or eyelash. Only the muzzle's front end (llama head front, unchanged) carries the nose and mouth. In the brown llama head 2 top cell paint the top of its head block as plain brown fur with no ears."
+    },
+    {
+      "cells": [
+        [
+          "white llama head top",
+          [
+            9,
+            0,
+            13,
+            9
+          ],
+          [
+            104,
+            702,
+            133,
+            300
+          ]
+        ],
+        [
+          "white llama head bottom",
+          [
+            13,
+            0,
+            17,
+            9
+          ],
+          [
+            445,
+            702,
+            133,
+            300
+          ]
+        ],
+        [
+          "white llama head right",
+          [
+            0,
+            9,
+            9,
+            13
+          ],
+          [
+            702,
+            786,
+            300,
+            133
+          ]
+        ]
+      ],
+      "job": "9443f069e1fdcc128276b91b194ecbc6ea4e5ec6e8b1ff0e370c1ddfe7235cb1",
+      "mask": "79e8159bea0f892f602b1ba4bab3e3655cf8f71ea4ac6d84e2ef27be5fc96f82",
+      "spec": "llama-muzzle-strips",
+      "time": "2026-12-25T09:17:57",
+      "words": "Each llama head top and llama head bottom cell is one long narrow strip: the upper side or the underside of that llama's muzzle, seen straight on. Fill each strip with plain, even llama fur in that llama's own coat colour, the strands running along the strip's length from one end to the other, lit like its head right cell, the same fur from edge to edge."
+    }
+  ],
+  "resource": "minecraft:entity/llama/white",
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#guided",
+      "3f57f47f239a113544ec42e3dd07019791f21122994a3e420e15028c64f8c95c"
+    ],
+    [
+      "material",
+      "materials/wool.json",
+      "98d4179516d36221fdae925a0a0605cbfa0b8b3b3e80c29becde701123ee67b4"
+    ],
+    [
+      "material",
+      "materials/leather.json",
+      "6cf481dbffede4207a65c52e0d076062e4d97ab6b3ef1265a7f700592181c1b3"
+    ],
+    [
+      "material",
+      "materials/hide.json",
+      "c855671f1338fd5f37ffa47d3ed9063059b5fc63df32cd063879e86298c0740a"
+    ],
+    [
+      "material",
+      "materials/organic.json",
+      "3f65a9e51304f74fc3789e2ec15919faa3f857d4358f4325303ca1fb5de6adf2"
+    ],
+    [
+      "family",
+      "families/creatures.beasts.json",
+      "c0573554242d6511c23f307f4912a1c23ce6a30873ec076928e625082489c60f"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/entity/llama/white.json",
+      "ec066aa3e9c45e67f65412c9a72a0028052a4642337f97f38e4b1bbb1fcea40b"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/entity/llama/white.json",
+      "8d4b3159a41ae992cc331db2c4cbcfedb8e2fed886b2131146b5d54d6c24479b"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/entity/llama/white.json",
+      "9091b8e9c02ed61f17799d8f386c970b41bc114698739af5cd7fc1def6442f27"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/entity/llama/white.json",
+      "31987142dc29ae020d177ac81fc4becbd238c29198f03818cc4ddd56281313ec"
+    ]
+  ],
+  "saved": "2026-12-25T09:17:58",
+  "sha256": "096407dbc4ad2f38f0b20ed223a9242e14b80f0c718d1209ce7928c5aaec9831",
+  "size": [
+    1024,
+    1024
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:entity/llama/white",
+  "tint": false,
+  "wrap": false
+}

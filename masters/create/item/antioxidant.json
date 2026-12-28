@@ -1,0 +1,96 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "canvas": "2048x2048",
+  "cell": 2,
+  "cell_sha256": "e5a8a93dfac946f6d743fc3291572640fd6fffb4456402a7a31448354b97ee74",
+  "checks": {
+    "dark_intrusion": 0.0002,
+    "grid": 1.23,
+    "magenta": 0.0
+  },
+  "crop": [
+    703,
+    21,
+    1343,
+    661
+  ],
+  "grid": "3x3",
+  "job": "9b82858a321994df24f466b7fd233dcacef11ef10ea2d754890b1cc21355a618",
+  "kind": "silhouette",
+  "layout": "shape only: alpha of create:item/antioxidant from create-1.21.1-6.0.10.jar",
+  "object": "create:item/antioxidant",
+  "origin": "create-1.21.1-6.0.10.jar",
+  "plan": "create-item.json",
+  "prompt_sha256": "75e47d49e732dae076b78a5c191b1a3388456ec19d62a32d6116c55aef0d3ba0",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "create:item/antioxidant",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/crystal.json",
+      "830df3c362afe37f2fc0fb71c7b6f6d723b1dedb456305ee41b9aeb46ba4e59d"
+    ],
+    [
+      "material",
+      "materials/organic.json",
+      "3f65a9e51304f74fc3789e2ec15919faa3f857d4358f4325303ca1fb5de6adf2"
+    ],
+    [
+      "material",
+      "materials/stone.json",
+      "9cc35d0428ad8bf0c2bc84b261fc7c89c9757f4251f243abce25e0fd00e4d516"
+    ],
+    [
+      "family",
+      "families/items.materials.json",
+      "107e0f7a7ddf955e0cffa23af6cda7b90806cc68bdf57684f43850e7cf123506"
+    ],
+    [
+      "object",
+      "descriptions/create/item/antioxidant.json",
+      "5090aa8d897c6c1445dda8fb2fd55277b749307a9971a4e1f4563e3929a810bb"
+    ],
+    [
+      "face",
+      "descriptions/create/item/antioxidant.json",
+      "fc83693946ea19780f94012c3f8a9e2d220621540290f532591ea27ebaeba54c"
+    ],
+    [
+      "preserve",
+      "descriptions/create/item/antioxidant.json",
+      "ed4ffed337f7dfe977aa3820f8031673f5d0657e74c833ae907048638e03b318"
+    ],
+    [
+      "avoid",
+      "descriptions/create/item/antioxidant.json",
+      "2032dada6052d39e043350ca53d171297601c7134cbda46a46e186f5a9d78abf"
+    ]
+  ],
+  "saved": "2026-12-23T16:12:32",
+  "sha256": "320c4271f350eac8b098df6f10614ec8eefc55a29d5e7e3063c107fbbb0bff60",
+  "sheet": "create-item-items.materials-silhouette-001",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "create:item/antioxidant",
+  "tint": false,
+  "wrap": false
+}

@@ -1,0 +1,86 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.0,
+  "canvas": "2048x2048",
+  "cell": 6,
+  "cell_sha256": "1cd87a08660fe74753d2d3bfc71eb43c92bb8db5fdc93e953d59221bbefdfdf3",
+  "checks": {
+    "dark_intrusion": 0.5675,
+    "grid": 1.93,
+    "magenta": 0.0
+  },
+  "crop": [
+    1385,
+    703,
+    2025,
+    1343
+  ],
+  "grid": "3x3",
+  "job": "d03ecfae04aed83d8af4e3d830f9cf90f1f538a738b758382e13e7d60f45c756",
+  "kind": "silhouette",
+  "layout": "shape only: alpha of coppermine:item/armor/chestplate/damper_3 from coppermine",
+  "object": "coppermine:item/armor/chestplate/damper_3",
+  "origin": "coppermine",
+  "plan": "coppermine-item.json",
+  "prompt_sha256": "296e313b28ce1590d9ff0f2a50054cc0b31315458d36e556be47fa393030b232",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "coppermine:item/armor/chestplate/damper_3",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/paper.json",
+      "fc6587d65701466ae5e33bb4fceaa91f298f3b254c4f9a31fda2434f82c8e02f"
+    ],
+    [
+      "family",
+      "families/items.wearables.json",
+      "158247b0675dbbe9b8158d2936a1c8b7a9e54adc48a312845c01b7722c99c2c2"
+    ],
+    [
+      "object",
+      "descriptions/coppermine/item/armor/chestplate/damper_3.json",
+      "82470af51ba89eadc3f3e8aa2c6a1108ce37578c2c34fa7321773a4fffa3d630"
+    ],
+    [
+      "face",
+      "descriptions/coppermine/item/armor/chestplate/damper_3.json",
+      "e5a98ea3048d8cc582031849db24206add19f51a5b3fa88ae83201c6a12997e3"
+    ],
+    [
+      "preserve",
+      "descriptions/coppermine/item/armor/chestplate/damper_3.json",
+      "67396dae336f52fddc8d07a0c0d1474faabb28770f1e74cf872b92e63b12656c"
+    ],
+    [
+      "avoid",
+      "descriptions/coppermine/item/armor/chestplate/damper_3.json",
+      "b94662fba4dbf197091cef564f350c6d0af4c9a6c053b21ea2c10e9cd3db0c0c"
+    ]
+  ],
+  "saved": "2026-12-23T16:01:50",
+  "sha256": "cc31b1cb457aabbb814b9bda470e435757644a27722571b83de66662866df5de",
+  "sheet": "coppermine-item-items.wearables-silhouette-004",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "coppermine:item/armor/chestplate/damper_3",
+  "tint": false,
+  "wrap": false
+}

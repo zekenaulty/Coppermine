@@ -1,0 +1,70 @@
+{
+  "alpha": false,
+  "anchors": [],
+  "calibrate": 0.6,
+  "checks": {
+    "dark_intrusion": 0.0,
+    "grid": 3.16,
+    "magenta": 0.0
+  },
+  "job": "462c229c644542c3f5990a05bb54f0b010d55264d09aabf99d3b80b2af04df4e",
+  "kind": "guided",
+  "layout": "traced: enlarged create:block/palettes/small_rose_quartz_tiles from create-1.21.1-6.0.10.jar",
+  "object": "create:block/small_rose_quartz_tiles",
+  "origin": "create-1.21.1-6.0.10.jar",
+  "plan": "create-block.json",
+  "prompt_sha256": "211f172ab6602941793ec4270726e2429137435c135f3b91aa8ed0f3261d2a6b",
+  "resource": "create:block/palettes/small_rose_quartz_tiles",
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#guided",
+      "3f57f47f239a113544ec42e3dd07019791f21122994a3e420e15028c64f8c95c"
+    ],
+    [
+      "material",
+      "materials/crystal.json",
+      "830df3c362afe37f2fc0fb71c7b6f6d723b1dedb456305ee41b9aeb46ba4e59d"
+    ],
+    [
+      "family",
+      "families/architecture.masonry.json",
+      "048b1eccf3bc28a4501cd60ef9d892e3d83fe09271bd7504a2aabf0b1f9ec5dd"
+    ],
+    [
+      "object",
+      "descriptions/create/block/small_rose_quartz_tiles.json",
+      "4c21b719c20e848cf08735809a129dca700443f8444ee0c351f438aed864a2f4"
+    ],
+    [
+      "face",
+      "descriptions/create/block/small_rose_quartz_tiles.json",
+      "749ca8639cfad3532b03789a31b3999a1fd963aba032f6f2efa4f5c44e72d000"
+    ],
+    [
+      "preserve",
+      "descriptions/create/block/small_rose_quartz_tiles.json",
+      "75563b31fe614cb0ce380e39baa07d588cdb159bce9e08285ae905efed2eb9cb"
+    ],
+    [
+      "avoid",
+      "descriptions/create/block/small_rose_quartz_tiles.json",
+      "4f0c87f576398f865ac0a050f894eb4ace17ca98d61148677e075324cadee1d1"
+    ]
+  ],
+  "saved": "2026-12-23T15:41:28",
+  "sha256": "455002ef4832f0571b83ef2ef07bc677f0fc48e3d80dd82eff60fe4e7e1607d5",
+  "size": [
+    1024,
+    1024
+  ],
+  "style": "copper-canvas",
+  "target": "create:block/palettes/small_rose_quartz_tiles",
+  "tint": false,
+  "wrap": false
+}

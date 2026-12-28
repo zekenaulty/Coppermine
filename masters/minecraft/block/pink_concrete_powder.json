@@ -1,0 +1,75 @@
+{
+  "alpha": false,
+  "anchors": [],
+  "calibrate": 0.6,
+  "checks": {
+    "dark_intrusion": 0.0,
+    "grid": 1.0,
+    "magenta": 0.0
+  },
+  "job": "a09f8433cca334de77e994738aca028d2a672fbccab14a2df80c030c69135d32",
+  "kind": "tile",
+  "layout": "none",
+  "object": "minecraft:block/pink_concrete_powder",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-block.json",
+  "prompt_sha256": "c7db72e06d120334080af837b39123dddd028e859b8f5bc4ad34c5a515c8119b",
+  "resource": "minecraft:block/pink_concrete_powder",
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#tile",
+      "4fa125ed97729cd7f3771356a2c41b57d564bc0ac6b6017c3423ebdc9077694b"
+    ],
+    [
+      "material",
+      "materials/fired_clay.json",
+      "b9b024f72620a2bbc780eef4c87b2933929fc39eebeed9978cc8c9d7c77e5e51"
+    ],
+    [
+      "material",
+      "materials/sand.json",
+      "0ca29ea5fd4391e6a158de791cef12630f995d1bbc1aebf26b2d76697585936a"
+    ],
+    [
+      "family",
+      "families/terrain.loose.json",
+      "6bec83fc8da219b6ecfe61e8f390c585e163d35a99f7dbbeac818b84e71d1d6d"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/block/pink_concrete_powder.json",
+      "b365fb8ee76a13ac3b32794948e9c5465f39ed97a7234030359c8909fe025b82"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/block/pink_concrete_powder.json",
+      "bdd47250e0bed6ac0d735980ee43c80515ebc2a6dfee98f462bd75ad0a519821"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/block/pink_concrete_powder.json",
+      "c761522247fc8931656c56596269860d96b214d9302a81d3555114add51fa852"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/block/pink_concrete_powder.json",
+      "3434bc32da6612f7e9610c6fff1d9d45461d4b938f0dce4b48481450a96082ad"
+    ]
+  ],
+  "saved": "2026-12-24T14:07:52",
+  "sha256": "de1c3dec0c42b42b95c979e38de529f1c6ca686f91e76ce70a35a5a5c172e8bf",
+  "size": [
+    896,
+    896
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:block/pink_concrete_powder",
+  "tint": false,
+  "wrap": true
+}

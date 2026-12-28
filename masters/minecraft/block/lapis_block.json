@@ -1,0 +1,75 @@
+{
+  "alpha": false,
+  "anchors": [],
+  "calibrate": 0.6,
+  "checks": {
+    "dark_intrusion": 0.0,
+    "grid": 3.19,
+    "magenta": 0.0
+  },
+  "job": "8eb44dbf5b08760bbb3082c0324d612eebe97a97b131eeac14c6b5bde277da3c",
+  "kind": "guided",
+  "layout": "traced: enlarged minecraft:block/lapis_block from minecraft_1.21.1_client.jar",
+  "object": "minecraft:block/lapis_block",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-block.json",
+  "prompt_sha256": "1689e7b305424aa95cfb0ff40eb022b230f9614e806f1e274d8caafdfaf8758a",
+  "resource": "minecraft:block/lapis_block",
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#guided",
+      "3f57f47f239a113544ec42e3dd07019791f21122994a3e420e15028c64f8c95c"
+    ],
+    [
+      "material",
+      "materials/crystal.json",
+      "830df3c362afe37f2fc0fb71c7b6f6d723b1dedb456305ee41b9aeb46ba4e59d"
+    ],
+    [
+      "material",
+      "materials/stone.json",
+      "9cc35d0428ad8bf0c2bc84b261fc7c89c9757f4251f243abce25e0fd00e4d516"
+    ],
+    [
+      "family",
+      "families/terrain.ore.json",
+      "ca5914b94996b19ec79a6d07d7cb38c986370a58067aa3a9371141aaaf971449"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/block/lapis_block.json",
+      "004ed12139b3b45c7209bf74fb9b6a4617950139af3f5ccff11f30579268b0ac"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/block/lapis_block.json",
+      "c6c18227fa7f99b61508520c7de95f788223d3ac092aa54519bb802e3aedc7f3"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/block/lapis_block.json",
+      "1889fb060eb566648bea8c11c564e090ce3c3fa2c91c27cc83d6f9b20cb5836b"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/block/lapis_block.json",
+      "709b5d153b5ebf7589c5da7669eac58ca7af9bf877427624af932b733c2b8b9b"
+    ]
+  ],
+  "saved": "2026-12-24T13:38:01",
+  "sha256": "09ecb17aa77fd0759427aef3d1ab123aef1f303dc2763c4f462dad10bed29cb2",
+  "size": [
+    1024,
+    1024
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:block/lapis_block",
+  "tint": false,
+  "wrap": false
+}

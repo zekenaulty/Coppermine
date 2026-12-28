@@ -1,0 +1,77 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "checks": {
+    "cover": 0.592,
+    "dark_intrusion": 0.0,
+    "grid": 1.02,
+    "magenta": 0.0
+  },
+  "job": "ceef1f260c836325bdd99ad2729f4dcce12dc8e6fe63ce52ff79c8d51f45e408",
+  "kind": "silhouette",
+  "layout": "shape only: alpha of minecraft:item/seagrass from minecraft_1.21.1_client.jar",
+  "object": "minecraft:block/seagrass",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-block.json",
+  "prompt_sha256": "5161d51b8631015512f43e8968f867c92dde061466d082689155f4c79b207692",
+  "resource": "minecraft:item/seagrass",
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#silhouette",
+      "22c2c27e0e11e7b66cb0e124b911e1a4cb34a2c7320eac7053bae8260ee878a8"
+    ],
+    [
+      "material",
+      "materials/foliage.json",
+      "cd67f409b3b28669f05f8d21407f5b49cb541c62ecbf99162de49ee11c4ac836"
+    ],
+    [
+      "material",
+      "materials/organic.json",
+      "3f65a9e51304f74fc3789e2ec15919faa3f857d4358f4325303ca1fb5de6adf2"
+    ],
+    [
+      "family",
+      "families/flora.plants.json",
+      "c627ca4b7b2aae1f7cb1ba376ae57b44248b860c13ed221521cc6c6b14973d3c"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/block/seagrass.json",
+      "58734bde12a23ef69f0267fa6730078c5a2b90861e782313cf8936e155d6e6f2"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/block/seagrass.json",
+      "6348e8629a9d3993822f12a25a9e479ac559788a87f0e989719c011886f95c18"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/block/seagrass.json",
+      "4fd0f8f64e6ea6b1b39612d770f49dd004c6a4e3ad1e2daaeb6dc59510bba4f8"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/block/seagrass.json",
+      "6b976193e3bbcca420aef010151505d111f58cae835addecc00df1c15134b658"
+    ]
+  ],
+  "saved": "2026-12-24T14:42:02",
+  "sha256": "230d6843c6b34573b121176dab2925b12c571682d985abba4ec5c798e95f9979",
+  "size": [
+    1024,
+    1024
+  ],
+  "sprite": true,
+  "style": "copper-canvas",
+  "target": "minecraft:item/seagrass",
+  "tint": false,
+  "wrap": false
+}

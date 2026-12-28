@@ -1,0 +1,91 @@
+{
+  "alpha": false,
+  "anchors": [],
+  "calibrate": 0.6,
+  "canvas": "2048x2048",
+  "cell": 3,
+  "cell_sha256": "a88b51b0c7b662c048250ffe3f377615bf75c340cfc145c078afbf0cb50fe698",
+  "checks": {
+    "dark_intrusion": 0.0016,
+    "grid": 1.01,
+    "magenta": 0.0
+  },
+  "crop": [
+    1385,
+    21,
+    2025,
+    661
+  ],
+  "grid": "3x3",
+  "job": "32ec8ad2303a1831c1fcd8510e48fd1a260200199bf94ee950780a170cf2cb8e",
+  "kind": "guided",
+  "layout": "traced: enlarged minecraft:block/barrel_top from minecraft_1.21.1_client.jar",
+  "object": "minecraft:block/barrel",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-block.json",
+  "prompt_sha256": "b9787d55f0149c41a72723f67c46ae1c2c91d77bf93224e1658676b17bb6ff6e",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "minecraft:block/barrel_top",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/honey_oak.json",
+      "da69e63520ac56dfcbf1c043d784b4164fdea0fbe13552fd5d06217a5379c88a"
+    ],
+    [
+      "material",
+      "materials/forged_iron.json",
+      "5f37adbc6eb5eac70f7d392fa67fe2ffe724f1e4074a74facb3db9e632442468"
+    ],
+    [
+      "family",
+      "families/architecture.furnishing.json",
+      "b4fac39c09db5467cd04cdf7daa44bf66bae816da821c394fedfab45daed63b1"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/block/barrel.json",
+      "32156b86bfd6eed1f942e467f4ff181ebc327b79950701bcf599392993e5cda4"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/block/barrel.json",
+      "ececcb1473e1cf8b399ebbd2dd03ded11efdf3b83c2dfc24f7040558baea157f"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/block/barrel.json",
+      "b623db1e0757cee05c2a5e46d3345d287e41f19896840a26cde48afa1d2add75"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/block/barrel.json",
+      "32871b0fe8bb7dd6688b67c751ea54bec17e9e7cdf775dda3e3d58effae09553"
+    ]
+  ],
+  "saved": "2026-12-24T15:32:17",
+  "sha256": "8af7c838ddfbb17fff86145be43a523e9ea0540fa16955965ec5ea198559b53a",
+  "sheet": "minecraft-block-architecture.furnishing-guided-001",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:block/barrel_top",
+  "tint": false,
+  "wrap": false
+}

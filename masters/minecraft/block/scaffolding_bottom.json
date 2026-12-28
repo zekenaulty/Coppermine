@@ -1,0 +1,75 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "checks": {
+    "dark_intrusion": 0.0021,
+    "grid": 0.57,
+    "magenta": 0.0
+  },
+  "job": "8fecdffd7b02b91030344fd0a24b80e2148e03a405e3fac951306ba4ae25e2ba",
+  "kind": "guided",
+  "layout": "traced: enlarged minecraft:block/scaffolding_bottom from minecraft_1.21.1_client.jar",
+  "object": "minecraft:block/scaffolding",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-block.json",
+  "prompt_sha256": "8f6ee953594510413cac033a09bd4b9614cb63072825d783c9e26118e23f7a33",
+  "resource": "minecraft:block/scaffolding_bottom",
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#guided",
+      "3f57f47f239a113544ec42e3dd07019791f21122994a3e420e15028c64f8c95c"
+    ],
+    [
+      "material",
+      "materials/honey_oak.json",
+      "da69e63520ac56dfcbf1c043d784b4164fdea0fbe13552fd5d06217a5379c88a"
+    ],
+    [
+      "material",
+      "materials/bark.json",
+      "8b92b511c8b5e286307731781c29f2ff4f0524fb4796af0170ef4da597ac3b92"
+    ],
+    [
+      "family",
+      "families/architecture.planks.json",
+      "5479b9891f9b4cd95c956c27971501eb7c2ac1a5dad1cf9dfc825b330147121f"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/block/scaffolding.json",
+      "7535cdea7c443958d4ee7d1bd36f24b7b03524aad25979655506df047c36e8a7"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/block/scaffolding.json",
+      "6b685b104640f82ac9eb1ea5c1c4735665361573c55ef939451d47787cd7f08d"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/block/scaffolding.json",
+      "c90de0213d308e921d4c4c293643ed554ce05995896efd08680d9af4d6e0ede6"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/block/scaffolding.json",
+      "610a0ca44c2fedf61aa2494b62a81bc10d157446bf846d488966caa47235e446"
+    ]
+  ],
+  "saved": "2026-12-24T14:38:42",
+  "sha256": "926ba7a5bffa859d69e58bb39799299a2a5c1a745204a890b90f25ba6b2fbfa5",
+  "size": [
+    1024,
+    1024
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:block/scaffolding_bottom",
+  "tint": false,
+  "wrap": false
+}

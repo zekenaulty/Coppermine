@@ -1,0 +1,100 @@
+{
+  "alpha": false,
+  "anchors": [],
+  "calibrate": 0.0,
+  "canvas": "2048x2048",
+  "cell": 4,
+  "cell_sha256": "20e217155cecbff475b3f39c99fb3e771a4b68431049fe3ea4edfca7924f9d39",
+  "checks": {
+    "dark_intrusion": 0.0096,
+    "magenta": 0.0
+  },
+  "crop": [
+    21,
+    703,
+    661,
+    1343
+  ],
+  "grid": "3x3",
+  "job": "3d146f0c9a01d94fb483179dfed821fc5fb12d731d90b5744461694c2fdd3b60",
+  "kind": "guided",
+  "layout": "traced: enlarged coppermine:block/thermal_exchanger_shell from coppermine",
+  "object": "coppermine:block/thermal_exchanger",
+  "origin": "coppermine",
+  "plan": "coppermine-block.json",
+  "prompt_sha256": "5a87bc1fc9739932c6625366da64799e9bedfbadfb6d9ea45df995288e6bf239",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "coppermine:block/thermal_exchanger_shell",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/copper.json",
+      "11cdc0138aafca9f29cfa4e3bd57747be637ee9d6fa6a784d16d8dd0fb8269bd"
+    ],
+    [
+      "material",
+      "materials/andesite_alloy.json",
+      "9e630f713954d004f41b5a320b8c5ad8e560d5ecff1d574123218370e16201cf"
+    ],
+    [
+      "material",
+      "materials/forged_iron.json",
+      "5f37adbc6eb5eac70f7d392fa67fe2ffe724f1e4074a74facb3db9e632442468"
+    ],
+    [
+      "material",
+      "materials/glass.json",
+      "313036c94a87301ce184c808fb3aceab8d705b0443b6d847d34d976d57330865"
+    ],
+    [
+      "family",
+      "families/machinery.coppermine.json",
+      "488a55c9ae595f3bb1669245ce8a7f18ed9da43fe9570c2dc5840dfa693782ef"
+    ],
+    [
+      "object",
+      "descriptions/coppermine/block/thermal_exchanger.json",
+      "34a0bf60c9487ff7fccdcfa6afa21326f47da79b4f53323a48b1661ff20f91e2"
+    ],
+    [
+      "face",
+      "descriptions/coppermine/block/thermal_exchanger.json",
+      "adc57c0771b745ed8d52434f15a55147caab73770bff4a78acd36271b6dd1799"
+    ],
+    [
+      "preserve",
+      "descriptions/coppermine/block/thermal_exchanger.json",
+      "9006801b2c916b9b3d65e5e82312d534416f5741594fe311988478715dab712c"
+    ],
+    [
+      "avoid",
+      "descriptions/coppermine/block/thermal_exchanger.json",
+      "b96d50f6661373452876f1087f50b19879d2d844fb0a2cb898bea4fa8ac05539"
+    ]
+  ],
+  "saved": "2026-12-23T10:01:56",
+  "sha256": "2ae5143c1c0e4fbce6a4dbd4de7e7914d4052de3cedbc2464d0a6dfb46bd345f",
+  "sheet": "coppermine-block-machinery.coppermine-guided-012",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "coppermine:block/thermal_exchanger_shell",
+  "tint": false,
+  "wrap": false
+}

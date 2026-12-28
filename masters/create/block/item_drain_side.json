@@ -1,0 +1,91 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.5,
+  "canvas": "2048x2048",
+  "cell": 2,
+  "cell_sha256": "85c5a6d3960b74e04484e2e47cbeb34b08802e3422afaaeb437d718d7671e5f8",
+  "checks": {
+    "dark_intrusion": 0.0092,
+    "grid": 1.64,
+    "magenta": 0.0
+  },
+  "crop": [
+    703,
+    21,
+    1343,
+    661
+  ],
+  "grid": "3x3",
+  "job": "5ac9f8ea72c54e2ea272ac7b9953a9aa7a866856b44f61b99274b1d3cf9b3318",
+  "kind": "guided",
+  "layout": "traced: enlarged create:block/item_drain_side from create-1.21.1-6.0.10.jar",
+  "object": "create:block/item_drain",
+  "origin": "create-1.21.1-6.0.10.jar",
+  "plan": "create-block.json",
+  "prompt_sha256": "ce3c292f4aebe29c4e2d3d7fdd6d8f823510c82c279644b96628c6c3ab9fbad3",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "create:block/item_drain_side",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/copper.json",
+      "11cdc0138aafca9f29cfa4e3bd57747be637ee9d6fa6a784d16d8dd0fb8269bd"
+    ],
+    [
+      "material",
+      "materials/andesite_alloy.json",
+      "9e630f713954d004f41b5a320b8c5ad8e560d5ecff1d574123218370e16201cf"
+    ],
+    [
+      "family",
+      "families/machinery.create.json",
+      "3f47bc5351c05e1d916dc482f2c20c0346b12ff5a69e7636f55d15e1095f4cd8"
+    ],
+    [
+      "object",
+      "descriptions/create/block/item_drain.json",
+      "c3d3975ae8d36f3fe3488d5566775049169058da6cfa70ff7b45352183a5da85"
+    ],
+    [
+      "face",
+      "descriptions/create/block/item_drain.json",
+      "28e500536e5d5324417d1bef6c0e69e0d3c70244230d401ac987d413c3b31c6b"
+    ],
+    [
+      "preserve",
+      "descriptions/create/block/item_drain.json",
+      "29aa6ef2636c3f5c1b2ab78392f2ce267fda434578fe83f16af5499798ed955f"
+    ],
+    [
+      "avoid",
+      "descriptions/create/block/item_drain.json",
+      "ff057870aa627b0c3c6284f24548e6c8c95be075959255a77c204b19ff6689f9"
+    ]
+  ],
+  "saved": "2026-12-23T15:44:07",
+  "sha256": "1a91f80d04b12144e8c7779d7430b0926788299711acb9de9f4da7ef254badb7",
+  "sheet": "create-block-machinery.create-guided-019",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "create:block/item_drain_side",
+  "tint": false,
+  "wrap": false
+}

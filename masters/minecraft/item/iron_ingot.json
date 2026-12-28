@@ -1,0 +1,86 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "canvas": "2048x2048",
+  "cell": 1,
+  "cell_sha256": "1982bc623de737fa5f26ae3d6f5f75b214ce9eb710c24912da7032941b553aed",
+  "checks": {
+    "dark_intrusion": 0.0001,
+    "grid": 1.01,
+    "magenta": 0.0
+  },
+  "crop": [
+    21,
+    21,
+    661,
+    661
+  ],
+  "grid": "3x3",
+  "job": "906c841218241d0f57bac28fa32c90c024bafab71a5217f450b2fc99d54ef7b9",
+  "kind": "silhouette",
+  "layout": "shape only: alpha of minecraft:item/iron_ingot from minecraft_1.21.1_client.jar",
+  "object": "minecraft:item/iron_ingot",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-item.json",
+  "prompt_sha256": "553525bba4202191eab91ce5a6c060222969bf1ef4be546acc7677a1388beb44",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "minecraft:item/iron_ingot",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/iron.json",
+      "a15bb43c4222acad11863976ba055ffc1dc1ff647170932a9b47be609a42c90e"
+    ],
+    [
+      "family",
+      "families/items.materials.json",
+      "107e0f7a7ddf955e0cffa23af6cda7b90806cc68bdf57684f43850e7cf123506"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/item/iron_ingot.json",
+      "350a455f8494c794bc4bdcb7edfc95ba916238a79c487364ac78ba35d78ad346"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/item/iron_ingot.json",
+      "bb4d0d67300a51e03065ef2cf721cd59d20817f08c6817840b098b42e3dd4933"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/item/iron_ingot.json",
+      "551e4ccd9a1bd8714d41dbde45edb9df991cdb100a043f5b7511742fb2d744e5"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/item/iron_ingot.json",
+      "e0cc303b03794461bca0ba4607b8e20f38c00153584d56892c28465aef3a578c"
+    ]
+  ],
+  "saved": "2026-12-24T06:52:28",
+  "sha256": "6d95ad05a7b1378d86f2d05b335f3530416bd0316ae8bbfee59889094fd70189",
+  "sheet": "minecraft-item-items.materials-silhouette-005",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:item/iron_ingot",
+  "tint": true,
+  "wrap": false
+}

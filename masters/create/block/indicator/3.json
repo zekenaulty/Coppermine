@@ -1,0 +1,86 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "canvas": "2048x2048",
+  "cell": 2,
+  "cell_sha256": "29e2bc1940dc5153e135f82932a54f787c8b33e57afb20c935f57563aac635a3",
+  "checks": {
+    "dark_intrusion": 0.0,
+    "grid": 0.99,
+    "magenta": 0.0202
+  },
+  "crop": [
+    703,
+    21,
+    1343,
+    661
+  ],
+  "grid": "3x3",
+  "job": "d0ea6e08a449536b8459cf68998a5b7916d8ac95a5bb4f38cf0ffd3cf12a669a",
+  "kind": "guided",
+  "layout": "traced: enlarged create:block/indicator/3 from create-1.21.1-6.0.10.jar",
+  "object": "create:block/indicator/3",
+  "origin": "create-1.21.1-6.0.10.jar",
+  "plan": "create-block.json",
+  "prompt_sha256": "64c84a6d7ce4aa3193da5e3d3f32a159574bae6eae2260d98a263aebd5b9132b",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "create:block/indicator/3",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/redstone.json",
+      "2a32cbff77877b3957547ed0dc7c29cf6eb8f5c701435fc885568bb32892712a"
+    ],
+    [
+      "family",
+      "families/effects.overlay.json",
+      "64e6d500912b31fbd835baeab4e726a3ff973447feca8d373a80f7dc0fb88e1c"
+    ],
+    [
+      "object",
+      "descriptions/create/block/indicator/3.json",
+      "d2248b8e5a8193d30cff4bad73306976e2d05643675c698bf28c8e2240e66c1d"
+    ],
+    [
+      "face",
+      "descriptions/create/block/indicator/3.json",
+      "8f8c6ec27a218a0dc30638dd4de5d3579808688e4e35cdea22185420aaac5675"
+    ],
+    [
+      "preserve",
+      "descriptions/create/block/indicator/3.json",
+      "09278aaa11ceedf2ec12d8b6c6f960efb0d971a6f3a549639234c892a8c6e5b2"
+    ],
+    [
+      "avoid",
+      "descriptions/create/block/indicator/3.json",
+      "80a7a1ace285e090eb18cc20b744199e2d0fa4ad6d2bbc088453e76dc6426276"
+    ]
+  ],
+  "saved": "2026-12-23T15:53:19",
+  "sha256": "43153754c1a3b473c666020a4f7d9d57e239af6ad2caafcff8e21cbeb97bad85",
+  "sheet": "create-block-effects.overlay-guided-001",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "create:block/indicator/3",
+  "tint": false,
+  "wrap": false
+}

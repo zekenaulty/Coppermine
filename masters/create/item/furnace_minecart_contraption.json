@@ -1,0 +1,96 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.5,
+  "canvas": "2048x2048",
+  "cell": 6,
+  "cell_sha256": "52ae4bcfb88d2e9e43661ff005af700e68c6ea44a65c92b81589744e9e8b476f",
+  "checks": {
+    "dark_intrusion": 0.0345,
+    "grid": 1.15,
+    "magenta": 0.0
+  },
+  "crop": [
+    1385,
+    703,
+    2025,
+    1343
+  ],
+  "grid": "3x3",
+  "job": "4f71870371e97641f0a45f987a8d61e0fbf1432f22184e06a77af63677e0f968",
+  "kind": "silhouette",
+  "layout": "shape only: alpha of create:item/furnace_minecart_contraption from create-1.21.1-6.0.10.jar",
+  "object": "create:item/furnace_minecart_contraption",
+  "origin": "create-1.21.1-6.0.10.jar",
+  "plan": "create-item.json",
+  "prompt_sha256": "09520949a3cba65cf09cbe9b84f2fd516a95845b3bcbe9cfb1e49f77d7cbdfa2",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "create:item/furnace_minecart_contraption",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/stained_timber.json",
+      "cc836f05ee98d210d80549aee51a5fa64954063a4a68d7028560dd6ff1fe588b"
+    ],
+    [
+      "material",
+      "materials/iron.json",
+      "a15bb43c4222acad11863976ba055ffc1dc1ff647170932a9b47be609a42c90e"
+    ],
+    [
+      "material",
+      "materials/stone.json",
+      "9cc35d0428ad8bf0c2bc84b261fc7c89c9757f4251f243abce25e0fd00e4d516"
+    ],
+    [
+      "family",
+      "families/machinery.create.json",
+      "3f47bc5351c05e1d916dc482f2c20c0346b12ff5a69e7636f55d15e1095f4cd8"
+    ],
+    [
+      "object",
+      "descriptions/create/item/furnace_minecart_contraption.json",
+      "18e2eb3e93ab900851e3aa8e11422a2b59755bcec2b1257e45ff06caacab036d"
+    ],
+    [
+      "face",
+      "descriptions/create/item/furnace_minecart_contraption.json",
+      "8874e7240fca51f478c4b0ea2d31c6837f458f6e911c3ddee1239f71089af49c"
+    ],
+    [
+      "preserve",
+      "descriptions/create/item/furnace_minecart_contraption.json",
+      "1d4f28f8b02361de14a00acc9e56417c26e13604ca129f0587e6d3fb58006ff7"
+    ],
+    [
+      "avoid",
+      "descriptions/create/item/furnace_minecart_contraption.json",
+      "692b2acef6d40a54bef1f7601919512b3d0f6dbbbcb0873102176cc9b580d500"
+    ]
+  ],
+  "saved": "2026-12-23T16:12:56",
+  "sha256": "c8d742e6ccc21d1fb03049f56c5525266ecf8009bdaf1f25b7064fd8acc7fdcd",
+  "sheet": "create-item-machinery.create-silhouette-001",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "create:item/furnace_minecart_contraption",
+  "tint": false,
+  "wrap": false
+}

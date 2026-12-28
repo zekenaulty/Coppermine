@@ -1,0 +1,91 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "canvas": "2048x2048",
+  "cell": 4,
+  "cell_sha256": "797c2974411d0b00dfc8dea5eef88e29ee3f1104b69ffad0df5fc86eefa5dfae",
+  "checks": {
+    "dark_intrusion": 0.002,
+    "grid": 1.58,
+    "magenta": 0.0
+  },
+  "crop": [
+    21,
+    703,
+    661,
+    1343
+  ],
+  "grid": "3x3",
+  "job": "d38f71b88519712a0bbf37aadb9ecef1d7463e9c51d715e92b465661cbd9dbb2",
+  "kind": "guided",
+  "layout": "traced: enlarged create:item/package/rare_creeper from create-1.21.1-6.0.10.jar",
+  "object": "create:item/package/rare_creeper",
+  "origin": "create-1.21.1-6.0.10.jar",
+  "plan": "create-item.json",
+  "prompt_sha256": "0c6cdfc1f8c363ec2071401361efc91256e425cf7cb767348eb0869df0f82366",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "create:item/package/rare_creeper",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/paper.json",
+      "fc6587d65701466ae5e33bb4fceaa91f298f3b254c4f9a31fda2434f82c8e02f"
+    ],
+    [
+      "material",
+      "materials/organic.json",
+      "3f65a9e51304f74fc3789e2ec15919faa3f857d4358f4325303ca1fb5de6adf2"
+    ],
+    [
+      "family",
+      "families/items.goods.json",
+      "fe38228cf4e4ad37b7834be5edbae2daa6dca16654cdb88f0f900aab11ca3756"
+    ],
+    [
+      "object",
+      "descriptions/create/item/package/rare_creeper.json",
+      "d91f3db56215085c8d4ac181b2070d9b3f82edf216aac4b59378239fc89c1dcc"
+    ],
+    [
+      "face",
+      "descriptions/create/item/package/rare_creeper.json",
+      "c41ac9424192df8fd0334bec4d229c830312ea7f54a1b324b2aa90cdaab76ab1"
+    ],
+    [
+      "preserve",
+      "descriptions/create/item/package/rare_creeper.json",
+      "bef27acb5f703eac07b7141752a5d3367074f86667f50a81ab15e1f20f93a911"
+    ],
+    [
+      "avoid",
+      "descriptions/create/item/package/rare_creeper.json",
+      "75fe06864304728e40e05754513c67b49d0f20dc3b5f5c51cfeddc29198ab391"
+    ]
+  ],
+  "saved": "2026-12-23T16:15:47",
+  "sha256": "c2d406445994829b5826298ae6be58b89e32949b0c5425a152a1c85e1f340617",
+  "sheet": "create-item-items.goods-guided-001",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "create:item/package/rare_creeper",
+  "tint": false,
+  "wrap": false
+}

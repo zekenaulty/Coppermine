@@ -1,0 +1,75 @@
+{
+  "alpha": false,
+  "anchors": [],
+  "calibrate": 0.6,
+  "checks": {
+    "dark_intrusion": 0.0,
+    "grid": 1.0,
+    "magenta": 0.0
+  },
+  "job": "815501149608d7a3d09c5b2a2fa09780c594f706654d92480610a12ff8889716",
+  "kind": "tile",
+  "layout": "none",
+  "object": "minecraft:block/powder_snow",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-block.json",
+  "prompt_sha256": "f320a698ffe614bebf7d5be1363e38161934db3d31b99874d3a332bf97731aa3",
+  "resource": "minecraft:block/powder_snow",
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#tile",
+      "4fa125ed97729cd7f3771356a2c41b57d564bc0ac6b6017c3423ebdc9077694b"
+    ],
+    [
+      "material",
+      "materials/ice.json",
+      "4829591348dc81a4074e6d16003a9921f3c7614f7499c9190e8bacdf59c47467"
+    ],
+    [
+      "material",
+      "materials/wool.json",
+      "98d4179516d36221fdae925a0a0605cbfa0b8b3b3e80c29becde701123ee67b4"
+    ],
+    [
+      "family",
+      "families/terrain.loose.json",
+      "6bec83fc8da219b6ecfe61e8f390c585e163d35a99f7dbbeac818b84e71d1d6d"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/block/powder_snow.json",
+      "0ddb45c0316afe5828d7ca040d2b4558db6ebd0558a7a4ed70de60ad25b3095f"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/block/powder_snow.json",
+      "ff0076fa0eeefcb7c9ec8c78aa5ea0a51774dd5f1966701f56b0b7f4cda2f22b"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/block/powder_snow.json",
+      "0a097695a75c0f2dc732bf262af748a3461beabe966e84150019f998b576bdf5"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/block/powder_snow.json",
+      "78cdd8cda3c8968e1677e0e6abefbdf51345c41696e089bddf732b1315c3dcce"
+    ]
+  ],
+  "saved": "2026-12-24T14:30:34",
+  "sha256": "5e2aa904091942ee1821f3afa878877af78231bf723fef520f5b828c76d2f8bb",
+  "size": [
+    896,
+    896
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:block/powder_snow",
+  "tint": false,
+  "wrap": true
+}

@@ -1,0 +1,90 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.0,
+  "canvas": "2048x2048",
+  "cell": 5,
+  "cell_sha256": "23dd940eb47f59bc596de4d0aebe5ef0e997d0df62fa8b48ce904ec70c54a872",
+  "checks": {
+    "dark_intrusion": 0.0176,
+    "magenta": 0.0
+  },
+  "crop": [
+    703,
+    703,
+    1343,
+    1343
+  ],
+  "grid": "3x3",
+  "job": "1a61723b9ff8581ff9dad2fcbfaa2f55376040fa3979d9e80882379da41a641a",
+  "kind": "guided",
+  "layout": "traced: enlarged coppermine:block/power/electric_torch from coppermine",
+  "object": "coppermine:block/electric_torch",
+  "origin": "coppermine",
+  "plan": "coppermine-block.json",
+  "prompt_sha256": "f6dc6d932f0833afe1b2bebb27332c78f327f7ab469f6b09ed7d9407e064e9d7",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "coppermine:block/power/electric_torch",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/iron.json",
+      "a15bb43c4222acad11863976ba055ffc1dc1ff647170932a9b47be609a42c90e"
+    ],
+    [
+      "material",
+      "materials/copper.json",
+      "11cdc0138aafca9f29cfa4e3bd57747be637ee9d6fa6a784d16d8dd0fb8269bd"
+    ],
+    [
+      "family",
+      "families/architecture.lighting.json",
+      "5f62fde051aabdea6e4cd96ac268562ea9a9b4a407a30f934e06036e039864da"
+    ],
+    [
+      "object",
+      "descriptions/coppermine/block/electric_torch.json",
+      "cc2e95df1a4eb5cef82a4bd0155c167380e6096f5032403abcbb2f02f36bc55d"
+    ],
+    [
+      "face",
+      "descriptions/coppermine/block/electric_torch.json",
+      "8d5624c49d7afdaf27690f02795eb0c6f89ab2fb076f82c014c8aeb0c0d37f35"
+    ],
+    [
+      "preserve",
+      "descriptions/coppermine/block/electric_torch.json",
+      "8af7e27de7ed91e0a2984754e6324364212078df9afd2319eeb0834867cdd9d6"
+    ],
+    [
+      "avoid",
+      "descriptions/coppermine/block/electric_torch.json",
+      "9c2ea3bf53add43fe8ea512e789def2dd851e70a0d33014a636cbdae579baf7a"
+    ]
+  ],
+  "saved": "2026-12-23T09:47:17",
+  "sha256": "7b5c26713b0b8e034c109b1329e674a1d4ad81d72fb2a303a716a7cc338e7968",
+  "sheet": "coppermine-block-architecture.lighting-guided-001",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "coppermine:block/power/electric_torch",
+  "tint": false,
+  "wrap": false
+}

@@ -1,0 +1,86 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "canvas": "2048x2048",
+  "cell": 2,
+  "cell_sha256": "7b46b1a9ad73601c0068fedb44ecc907b10c44319292c8851c54b17cd51fd7f0",
+  "checks": {
+    "dark_intrusion": 0.0006,
+    "grid": 0.9,
+    "magenta": 0.0
+  },
+  "crop": [
+    703,
+    21,
+    1343,
+    661
+  ],
+  "grid": "3x3",
+  "job": "1032a1b649527e62789918692a62fd9d53dabb384c5b4776719165d390876de8",
+  "kind": "tile",
+  "layout": "none",
+  "object": "minecraft:block/azalea_leaves",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-block.json",
+  "prompt_sha256": "0ad3dea4e8de192b2d7ba3ccc34c56292d31d2ac314004a4fc63e59f2c6fffbb",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "minecraft:block/azalea_leaves",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/foliage.json",
+      "cd67f409b3b28669f05f8d21407f5b49cb541c62ecbf99162de49ee11c4ac836"
+    ],
+    [
+      "family",
+      "families/flora.leaves.json",
+      "057478bb241e601bc751bb4e6ff609667f85daa3cde1c84b184e549cf13748e0"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/block/azalea_leaves.json",
+      "6d42e1dd8a53f452592e31fcc45fd99babe7c87dd825d7857d1be27527fd6f2f"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/block/azalea_leaves.json",
+      "8fc170a19305d294c90840f23c6169c4e73bcb0be27525aa0c7cd5319e38895f"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/block/azalea_leaves.json",
+      "4713ec674aef4e38bd72f5a21059693aab4dd52e1340881d5c5a247cf1a72758"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/block/azalea_leaves.json",
+      "aaee06e51e09f5410e0c7f9eb32fd0d060f5b2f5fa8a880466253bae01f2d960"
+    ]
+  ],
+  "saved": "2026-12-24T15:35:11",
+  "sha256": "16a350c2ca2c2bb625385f3aa6bb0834d8fc4e162676a36d192096f5203acb06",
+  "sheet": "minecraft-block-flora.leaves-tile-001",
+  "size": [
+    560,
+    560
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:block/azalea_leaves",
+  "tint": false,
+  "wrap": true
+}

@@ -1,0 +1,90 @@
+{
+  "alpha": false,
+  "anchors": [],
+  "calibrate": 0.0,
+  "canvas": "2048x2048",
+  "cell": 5,
+  "cell_sha256": "29892cca4d609b8a9e866fd3242bafa18f17013fec0d4fc3afb5776f291af42e",
+  "checks": {
+    "dark_intrusion": 0.002,
+    "magenta": 0.0
+  },
+  "crop": [
+    703,
+    703,
+    1343,
+    1343
+  ],
+  "grid": "3x3",
+  "job": "7fe86f93321954eec14fbb983b068ddb117c4fd3b185f2d52f5cf80ced1d561b",
+  "kind": "guided",
+  "layout": "traced: enlarged coppermine:block/power/glow_window_lit from coppermine",
+  "object": "coppermine:block/power/glow_window_lit",
+  "origin": "coppermine",
+  "plan": "coppermine-block.json",
+  "prompt_sha256": "5f714d69641f25317c9972727954566984113a545ad6371dde6c4f10317f58b2",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "coppermine:block/power/glow_window_lit",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/copper.json",
+      "11cdc0138aafca9f29cfa4e3bd57747be637ee9d6fa6a784d16d8dd0fb8269bd"
+    ],
+    [
+      "material",
+      "materials/glass.json",
+      "313036c94a87301ce184c808fb3aceab8d705b0443b6d847d34d976d57330865"
+    ],
+    [
+      "family",
+      "families/architecture.glass.json",
+      "daf76209d5ce622c9dd0ed9903745d72de68f594e41f09766bdbf1d30fcca558"
+    ],
+    [
+      "object",
+      "descriptions/coppermine/block/power/glow_window_lit.json",
+      "9c6e7a8474f86cb48375dd534b09f45b754dca4b7ee8679015bff801b5cde176"
+    ],
+    [
+      "face",
+      "descriptions/coppermine/block/power/glow_window_lit.json",
+      "0028c74f7c1bb9bd7ea65646f70c8a2c180f596678ce08a41425a21ba9c95777"
+    ],
+    [
+      "preserve",
+      "descriptions/coppermine/block/power/glow_window_lit.json",
+      "2a499f1a51c9dc712b9596d675de9aa46d750084b20fb3d85d1289e48cb72511"
+    ],
+    [
+      "avoid",
+      "descriptions/coppermine/block/power/glow_window_lit.json",
+      "7a554ec310bfd21a53f556c7b947ebb3758b5efc38be7e60a1b76d87459f8740"
+    ]
+  ],
+  "saved": "2026-12-23T09:47:24",
+  "sha256": "15b59e026ddffb8ce721305920df8678e30ec381c641fde8673f564c51fdf419",
+  "sheet": "coppermine-block-architecture.glass-guided-001",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "coppermine:block/power/glow_window_lit",
+  "tint": false,
+  "wrap": false
+}

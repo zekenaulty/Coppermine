@@ -1,0 +1,101 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "canvas": "2048x2048",
+  "cell": 5,
+  "cell_sha256": "e5acbb350032c3582ddbf039a5785e81a846f4f54d753a91d1bf03b6a37d4f24",
+  "checks": {
+    "dark_intrusion": 0.0035,
+    "grid": 1.13,
+    "magenta": 0.0
+  },
+  "crop": [
+    703,
+    703,
+    1343,
+    1343
+  ],
+  "grid": "3x3",
+  "job": "38778008c68f04d37710aea36d3ff0cd509f72bbbb0f8b5609d50b6f284d743e",
+  "kind": "silhouette",
+  "layout": "shape only: alpha of create:item/clipboard_and_quill from create-1.21.1-6.0.10.jar",
+  "object": "create:item/clipboard_and_quill",
+  "origin": "create-1.21.1-6.0.10.jar",
+  "plan": "create-item.json",
+  "prompt_sha256": "78b47d55bd90800a643ea02a67a9391409c0d268ff13c3a69416e72f7039bf29",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "create:item/clipboard_and_quill",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/paper.json",
+      "fc6587d65701466ae5e33bb4fceaa91f298f3b254c4f9a31fda2434f82c8e02f"
+    ],
+    [
+      "material",
+      "materials/honey_oak.json",
+      "da69e63520ac56dfcbf1c043d784b4164fdea0fbe13552fd5d06217a5379c88a"
+    ],
+    [
+      "material",
+      "materials/stained_timber.json",
+      "cc836f05ee98d210d80549aee51a5fa64954063a4a68d7028560dd6ff1fe588b"
+    ],
+    [
+      "material",
+      "materials/iron.json",
+      "a15bb43c4222acad11863976ba055ffc1dc1ff647170932a9b47be609a42c90e"
+    ],
+    [
+      "family",
+      "families/items.goods.json",
+      "fe38228cf4e4ad37b7834be5edbae2daa6dca16654cdb88f0f900aab11ca3756"
+    ],
+    [
+      "object",
+      "descriptions/create/item/clipboard_and_quill.json",
+      "6026a979adbef8fb9efb81fb82d4f3904f9b30a89435b184737e28f199c21d61"
+    ],
+    [
+      "face",
+      "descriptions/create/item/clipboard_and_quill.json",
+      "26ba27b8ea9eb1746cfb13fb1400c15fda812701cfd38e4be17f28b953b1e7dc"
+    ],
+    [
+      "preserve",
+      "descriptions/create/item/clipboard_and_quill.json",
+      "79d0c6efec9ff6f1c41e484e2aae157107268cddd0d9a165bb0eeec33cc202f8"
+    ],
+    [
+      "avoid",
+      "descriptions/create/item/clipboard_and_quill.json",
+      "e4ccb41ea0c248d0d37491292d537ea8bbb4479d30b4f87ef954a7b03a6c6043"
+    ]
+  ],
+  "saved": "2026-12-23T16:12:28",
+  "sha256": "8214054826d292aae063b3a4f3355ffcea2a33a4d112c852294d57acc6859b8d",
+  "sheet": "create-item-items.goods-silhouette-001",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "create:item/clipboard_and_quill",
+  "tint": false,
+  "wrap": false
+}

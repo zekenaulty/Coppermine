@@ -1,0 +1,33 @@
+{
+  "alpha": false,
+  "anchors": [
+    "minecraft:block/stone",
+    "minecraft:block/oak_planks"
+  ],
+  "calibrate": 0.0,
+  "job": "f1a552b54edf8293aee251bf961138fa68454ddae656a01d0c9172f8442ca6fd",
+  "kind": "panorama",
+  "layout": "none",
+  "object": null,
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "menu-panorama.json",
+  "prompt_sha256": "085a4f4368a4f6fef8af6659bd08cc1a5d25bf9d4ebcee741ae6cf2a73b16dea",
+  "resource": "minecraft:gui/title/background/panorama_0",
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas-v1.json",
+      "b5b64b96c14c55f1a4253f18cb32d577f3731c078386231a4dfd284bd21efd58"
+    ]
+  ],
+  "saved": "2026-12-23T08:16:39",
+  "sha256": "3127635a0cf28b7f72c4ddc08787a72ecf5903bf26e735f5ad6ba942b0931f4e",
+  "size": [
+    1024,
+    1024
+  ],
+  "style": "copper-canvas-v1",
+  "target": "minecraft:gui/title/background/panorama_0",
+  "tint": false,
+  "wrap": false
+}

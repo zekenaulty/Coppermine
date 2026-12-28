@@ -1,0 +1,70 @@
+{
+  "alpha": false,
+  "anchors": [],
+  "calibrate": 0.6,
+  "checks": {
+    "dark_intrusion": 0.0,
+    "grid": 0.94,
+    "magenta": 0.0
+  },
+  "job": "7d2b61c5b44b53b9eebd400b4692697c73de7dfa7e6d4568a96ef82f853b2638",
+  "kind": "guided",
+  "layout": "traced: enlarged minecraft:block/raw_copper_block from minecraft_1.21.1_client.jar",
+  "object": "minecraft:block/raw_copper_block",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-block.json",
+  "prompt_sha256": "a3ff18b5a241d75db5d508f813c9c6527955cd3f0bc4818b58025c0f2de3aaf8",
+  "resource": "minecraft:block/raw_copper_block",
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#guided",
+      "3f57f47f239a113544ec42e3dd07019791f21122994a3e420e15028c64f8c95c"
+    ],
+    [
+      "material",
+      "materials/copper.json",
+      "11cdc0138aafca9f29cfa4e3bd57747be637ee9d6fa6a784d16d8dd0fb8269bd"
+    ],
+    [
+      "family",
+      "families/terrain.ore.json",
+      "ca5914b94996b19ec79a6d07d7cb38c986370a58067aa3a9371141aaaf971449"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/block/raw_copper_block.json",
+      "a58d292feafe68d3a9d5484c4a976b1ff07e650a11ab3bf9ebc691601db5eca6"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/block/raw_copper_block.json",
+      "3db8d0ca967a53a2d7ed7c756c38311d3572b736340d55afe51b4fccb327443c"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/block/raw_copper_block.json",
+      "cdabfe79bea833439675043a504dd598c4ea2afbc390c648cd41c3a4f4c49cb5"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/block/raw_copper_block.json",
+      "7ebe24b709eda9b1da634de1fd0c38ee9b82fb6ff4c5dd6b7ee2771777117310"
+    ]
+  ],
+  "saved": "2026-12-24T14:32:21",
+  "sha256": "b516c0a77bd686044245eb2dfe526b37db7b90bf6aab802e68f9d20e8ab4796c",
+  "size": [
+    1024,
+    1024
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:block/raw_copper_block",
+  "tint": false,
+  "wrap": false
+}

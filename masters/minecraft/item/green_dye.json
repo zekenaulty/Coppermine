@@ -1,0 +1,86 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "canvas": "2048x2048",
+  "cell": 7,
+  "cell_sha256": "dd515440bddd7e7e847166069c4cadea0e86cfe5bd6ed067646f7864a86ebb1b",
+  "checks": {
+    "dark_intrusion": 0.0032,
+    "grid": 0.98,
+    "magenta": 0.0
+  },
+  "crop": [
+    21,
+    1385,
+    661,
+    2025
+  ],
+  "grid": "3x3",
+  "job": "b0f6ec744a51c68370de22e6c7bb051db64eb34602467eb51dae8a04134e1d3d",
+  "kind": "silhouette",
+  "layout": "shape only: alpha of minecraft:item/green_dye from minecraft_1.21.1_client.jar",
+  "object": "minecraft:item/green_dye",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-item.json",
+  "prompt_sha256": "b4dcf5506e9cb921956d0765bd80ba597b328dd14296ad66b13215ea4606aea2",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "minecraft:item/green_dye",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/organic.json",
+      "3f65a9e51304f74fc3789e2ec15919faa3f857d4358f4325303ca1fb5de6adf2"
+    ],
+    [
+      "family",
+      "families/items.materials.json",
+      "107e0f7a7ddf955e0cffa23af6cda7b90806cc68bdf57684f43850e7cf123506"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/item/green_dye.json",
+      "c47f6dbd1cf43227c80cec6d0a40916e145e33b039c5cfa5acde74528293ea3c"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/item/green_dye.json",
+      "c3ff081267415333981be9684e9447093cb23f09b3c236cf1136e5bfd929e6d3"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/item/green_dye.json",
+      "f4f15789ffe2c3b0fb55eea33402a3d93a0779d23bcf837cd8a7361e44c0d2be"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/item/green_dye.json",
+      "565b209fe11670fd018072de055da5ceea432422a9470d29cca14fec41f748e1"
+    ]
+  ],
+  "saved": "2026-12-24T06:52:26",
+  "sha256": "1927b5ee5857441691e11c02160c0c7f44a4912249634ada9ae487653336e3bd",
+  "sheet": "minecraft-item-items.materials-silhouette-004",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:item/green_dye",
+  "tint": false,
+  "wrap": false
+}

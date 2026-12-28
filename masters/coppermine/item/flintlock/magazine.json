@@ -1,0 +1,65 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.5,
+  "checks": {
+    "dark_intrusion": 0.01,
+    "grid": 1.33,
+    "magenta": 0.0
+  },
+  "job": "ec85124d03ecfa7f17aed3fcf31db25f0bdf36765fc5ea456695dd1a4cf0e370",
+  "kind": "silhouette",
+  "layout": "shape only: alpha of coppermine:item/flintlock/magazine from coppermine",
+  "object": "coppermine:item/flintlock/magazine",
+  "origin": "coppermine",
+  "plan": "coppermine-item.json",
+  "prompt_sha256": "4c40ccfb3830c40145ad43cb168659bf08caf7ce5bc93b8c9038ca735eb388e1",
+  "resource": "coppermine:item/flintlock/magazine",
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#silhouette",
+      "22c2c27e0e11e7b66cb0e124b911e1a4cb34a2c7320eac7053bae8260ee878a8"
+    ],
+    [
+      "material",
+      "materials/andesite_alloy.json",
+      "9e630f713954d004f41b5a320b8c5ad8e560d5ecff1d574123218370e16201cf"
+    ],
+    [
+      "material",
+      "materials/iron.json",
+      "a15bb43c4222acad11863976ba055ffc1dc1ff647170932a9b47be609a42c90e"
+    ],
+    [
+      "family",
+      "families/machinery.create.json",
+      "3f47bc5351c05e1d916dc482f2c20c0346b12ff5a69e7636f55d15e1095f4cd8"
+    ],
+    [
+      "face",
+      "descriptions/coppermine/item/flintlock/magazine.json",
+      "5c89edb423a6d2e8d9b415212849acc8e4502a3f642bf0d2d471fa1a820d78fa"
+    ],
+    [
+      "avoid",
+      "descriptions/coppermine/item/flintlock/magazine.json",
+      "57d870207a18a91646b1d32fdbee30e010cded089caf7653dd79911f91d3d79f"
+    ]
+  ],
+  "saved": "2026-12-23T16:00:28",
+  "sha256": "c7938d3f07cbc257857f6ba00c04a1efd1ee85a816ab771aff89455aeb41e448",
+  "size": [
+    1024,
+    1024
+  ],
+  "style": "copper-canvas",
+  "target": "coppermine:item/flintlock/magazine",
+  "tint": false,
+  "wrap": false
+}

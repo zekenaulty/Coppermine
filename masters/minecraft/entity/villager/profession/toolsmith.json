@@ -1,0 +1,82 @@
+{
+  "alpha": true,
+  "anchors": [
+    "minecraft:entity/villager/villager"
+  ],
+  "calibrate": 0.6,
+  "checks": {
+    "dark_intrusion": 0.0005,
+    "grid": 1.23,
+    "magenta": 0.0
+  },
+  "job": "a81b4d568ea3a85d5225054ed81f80de21dab83eb6175d0888956a5409c52dd6",
+  "kind": "guided",
+  "layout": "traced: enlarged minecraft:entity/villager/profession/toolsmith from minecraft_1.21.1_client.jar",
+  "object": "minecraft:entity/villager/profession/toolsmith",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-entity.json",
+  "prompt_sha256": "cea20fd0e59af7c0548112ac6dd38fb311e01786d04194706996d52827bf7388",
+  "resource": "minecraft:entity/villager/profession/toolsmith",
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#guided",
+      "3f57f47f239a113544ec42e3dd07019791f21122994a3e420e15028c64f8c95c"
+    ],
+    [
+      "material",
+      "materials/leather.json",
+      "6cf481dbffede4207a65c52e0d076062e4d97ab6b3ef1265a7f700592181c1b3"
+    ],
+    [
+      "material",
+      "materials/iron.json",
+      "a15bb43c4222acad11863976ba055ffc1dc1ff647170932a9b47be609a42c90e"
+    ],
+    [
+      "material",
+      "materials/brass.json",
+      "7cd984435f6cf55e65b262703adee9b44398d34dac67680a30edf5db7e502123"
+    ],
+    [
+      "family",
+      "families/creatures.folk.json",
+      "f4485cf37334f0033bbad18bc576427624b6ee3fe29f72c7de58647d916793e7"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/entity/villager/profession/toolsmith.json",
+      "54072ad700044c288d4015dd4bbf66cb0426e5e38e12d2f9dd214cc03ccc31f4"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/entity/villager/profession/toolsmith.json",
+      "5e72f843e24f246ff3a8cd7ad04bc5ed303b53d85491974c9366578129bd2b8c"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/entity/villager/profession/toolsmith.json",
+      "d58c279a92b02a82bda28cf255ddd1a8785bc0b8f7910b0a006a79d3231c2e1a"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/entity/villager/profession/toolsmith.json",
+      "8cefbb11ce05d74a9f570d41fd6b763981305447b118054d84b4a747d3e66086"
+    ]
+  ],
+  "saved": "2026-12-24T01:11:09",
+  "sha256": "a4ac716132dd0761dcc18a0e0555f3af9b7dd448a0ade627ec55cf90f4ec8242",
+  "size": [
+    1024,
+    1024
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:entity/villager/profession/toolsmith",
+  "tint": false,
+  "wrap": false
+}

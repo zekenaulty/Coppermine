@@ -1,0 +1,75 @@
+{
+  "alpha": false,
+  "anchors": [],
+  "calibrate": 0.6,
+  "checks": {
+    "dark_intrusion": 0.0006,
+    "grid": 0.95,
+    "magenta": 0.0
+  },
+  "job": "333561e2b1f0547b5f1c1e9b6abfd38021669bf39a96054b8834cd70ea479a09",
+  "kind": "tile",
+  "layout": "none",
+  "object": "minecraft:block/blackstone",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-block.json",
+  "prompt_sha256": "1c3cf770ae243d450341982de632ab480c9a661881ffd040f8c6a3cf73a9fc49",
+  "resource": "minecraft:block/blackstone",
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#tile",
+      "4fa125ed97729cd7f3771356a2c41b57d564bc0ac6b6017c3423ebdc9077694b"
+    ],
+    [
+      "material",
+      "materials/netherrack.json",
+      "71a9d14dc41a6a95858707eec1399edb40a58cf469a19ee0bc77cd3338e09546"
+    ],
+    [
+      "material",
+      "materials/stone.json",
+      "9cc35d0428ad8bf0c2bc84b261fc7c89c9757f4251f243abce25e0fd00e4d516"
+    ],
+    [
+      "family",
+      "families/terrain.rock.json",
+      "05845010b149614d775c23b15285042ed41fe81f7b576d5428e38d0196f8cf1f"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/block/blackstone.json",
+      "45f8610202b52a045631c75e0d441295fbdec09ca638a228954a043c00e5e034"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/block/blackstone.json",
+      "ff10ebbe65728b0710a88c13ab786666cd2f5e63d77617193f8c86571f47e736"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/block/blackstone.json",
+      "07f539b8dad21f77eacd54aa1e9cd2a672a816fcb44e3012af3eccce480b77af"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/block/blackstone.json",
+      "5c7726a7e83b535ef36674efabcdbb0d803b50cce98f09f383ab245755e2fc44"
+    ]
+  ],
+  "saved": "2026-12-24T12:41:47",
+  "sha256": "eb09dee5b8012b56354060df8e89af9aacd0d9de3a159f5b5bb1a23a9bdfcd62",
+  "size": [
+    896,
+    896
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:block/blackstone",
+  "tint": false,
+  "wrap": true
+}

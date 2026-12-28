@@ -1,0 +1,96 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.5,
+  "canvas": "2048x2048",
+  "cell": 2,
+  "cell_sha256": "c7a8467707e8ea9ed09a7fe07d9685b320a89777fb1413368f2521809536f227",
+  "checks": {
+    "dark_intrusion": 0.0284,
+    "grid": 1.3,
+    "magenta": 0.0
+  },
+  "crop": [
+    703,
+    21,
+    1343,
+    661
+  ],
+  "grid": "3x3",
+  "job": "1ec73fb6a46c747737a328095dfd5a8a25bade569492457ef9a7eac2425250c3",
+  "kind": "guided",
+  "layout": "traced: enlarged create:block/tunnel/brass_tunnel_top_window from create-1.21.1-6.0.10.jar",
+  "object": "create:block/brass_tunnel",
+  "origin": "create-1.21.1-6.0.10.jar",
+  "plan": "create-block.json",
+  "prompt_sha256": "f5a67dfb6ee975d81b556d62c77d05437fe3f2be1cc1f73d6337bb813a889c03",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "create:block/tunnel/brass_tunnel_top_window",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/brass.json",
+      "7cd984435f6cf55e65b262703adee9b44398d34dac67680a30edf5db7e502123"
+    ],
+    [
+      "material",
+      "materials/glass.json",
+      "313036c94a87301ce184c808fb3aceab8d705b0443b6d847d34d976d57330865"
+    ],
+    [
+      "material",
+      "materials/iron.json",
+      "a15bb43c4222acad11863976ba055ffc1dc1ff647170932a9b47be609a42c90e"
+    ],
+    [
+      "family",
+      "families/machinery.create.json",
+      "3f47bc5351c05e1d916dc482f2c20c0346b12ff5a69e7636f55d15e1095f4cd8"
+    ],
+    [
+      "object",
+      "descriptions/create/block/brass_tunnel.json",
+      "de132b2aad09e5460b9ed3311b977223ff6e2d4655805729172e7c1bdcca8c95"
+    ],
+    [
+      "face",
+      "descriptions/create/block/brass_tunnel.json",
+      "05ab41cfffa1f990545b65e8169f6bf8c6dbc7ff1c3062fb82efa0b1ea5d45e7"
+    ],
+    [
+      "preserve",
+      "descriptions/create/block/brass_tunnel.json",
+      "c103efc5eca59a658ac6989137d592fc3b231370cb56354b7dedb7561218b558"
+    ],
+    [
+      "avoid",
+      "descriptions/create/block/brass_tunnel.json",
+      "e275ef864d27e4c1a65a8e493f24b354758801e3c853d757017688f2c3bcb81a"
+    ]
+  ],
+  "saved": "2026-12-23T15:57:47",
+  "sha256": "c07e7dbe53bd95df4560652a47ef9ae746e42857d5cd31950194934dd113e9bf",
+  "sheet": "create-block-machinery.create-guided-032",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "create:block/tunnel/brass_tunnel_top_window",
+  "tint": false,
+  "wrap": false
+}

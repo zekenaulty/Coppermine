@@ -1,0 +1,95 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.0,
+  "canvas": "2048x2048",
+  "cell": 4,
+  "cell_sha256": "29e871eca538503a8e5524988d1a4e38951f215d3a4bef21f2368d9408e09b43",
+  "checks": {
+    "dark_intrusion": 0.0132,
+    "magenta": 0.0
+  },
+  "crop": [
+    21,
+    703,
+    661,
+    1343
+  ],
+  "grid": "3x3",
+  "job": "f616c0086a04753246cfbe8ed653fd8db4876a40f12becab8c7d5663dc1b6af9",
+  "kind": "silhouette",
+  "layout": "shape only: alpha of coppermine:item/survey_lens from coppermine",
+  "object": "coppermine:item/survey_lens",
+  "origin": "coppermine",
+  "plan": "coppermine-item.json",
+  "prompt_sha256": "d0a3832708b6af68689aa7d9361e6b89ae48f4e9b12fbfd77e0630522eb1a5e2",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "coppermine:item/survey_lens",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/crystal.json",
+      "830df3c362afe37f2fc0fb71c7b6f6d723b1dedb456305ee41b9aeb46ba4e59d"
+    ],
+    [
+      "material",
+      "materials/brass.json",
+      "7cd984435f6cf55e65b262703adee9b44398d34dac67680a30edf5db7e502123"
+    ],
+    [
+      "material",
+      "materials/forged_iron.json",
+      "5f37adbc6eb5eac70f7d392fa67fe2ffe724f1e4074a74facb3db9e632442468"
+    ],
+    [
+      "family",
+      "families/items.tools.json",
+      "8cf230c1e5f9265dee78f9ff918d6b4d7a562110c4259fe448297c70a5dd6d68"
+    ],
+    [
+      "object",
+      "descriptions/coppermine/item/survey_lens.json",
+      "3d5dcdffc3b3216dace443de871bd70859d306728cd3f189625aeb95bc0178e4"
+    ],
+    [
+      "face",
+      "descriptions/coppermine/item/survey_lens.json",
+      "3a9df28be376c88e48148aa99316eb687a5dfe8ffc851d6402af87fe138ca688"
+    ],
+    [
+      "preserve",
+      "descriptions/coppermine/item/survey_lens.json",
+      "bb4632da31a9d139d754c0c8fcf587c47dbce6be1c1584090a859474900c5f63"
+    ],
+    [
+      "avoid",
+      "descriptions/coppermine/item/survey_lens.json",
+      "9b764cf21b70ca19f276785aee6a3a30936f8c50871467c95881f182a1b95581"
+    ]
+  ],
+  "saved": "2026-12-23T13:40:10",
+  "sha256": "ea5da6cc0bbdd0b2759aa82102f0ba868cf2b14f6e6c161b4568f7d18f109a70",
+  "sheet": "coppermine-item-items.tools-silhouette-005",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "coppermine:item/survey_lens",
+  "tint": false,
+  "wrap": false
+}

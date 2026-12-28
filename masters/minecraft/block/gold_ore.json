@@ -1,0 +1,75 @@
+{
+  "alpha": false,
+  "anchors": [],
+  "calibrate": 0.6,
+  "checks": {
+    "dark_intrusion": 0.0,
+    "grid": 1.0,
+    "magenta": 0.0
+  },
+  "job": "34c980e9986cff971afbe6ea1e32e092de8a3f78baf303ea95dfa62a5a9e8332",
+  "kind": "guided",
+  "layout": "traced: enlarged minecraft:block/gold_ore from minecraft_1.21.1_client.jar",
+  "object": "minecraft:block/gold_ore",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-block.json",
+  "prompt_sha256": "332dbb294d01153f6d9b6d9fe52ad68d014e36f1469c69b4fff993f6f3bde711",
+  "resource": "minecraft:block/gold_ore",
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#guided",
+      "3f57f47f239a113544ec42e3dd07019791f21122994a3e420e15028c64f8c95c"
+    ],
+    [
+      "material",
+      "materials/stone.json",
+      "9cc35d0428ad8bf0c2bc84b261fc7c89c9757f4251f243abce25e0fd00e4d516"
+    ],
+    [
+      "material",
+      "materials/gold.json",
+      "232afbfb7dbbad948613f6d9028fa93c20896f933cd7dd8304086c84c57090d0"
+    ],
+    [
+      "family",
+      "families/terrain.ore.json",
+      "ca5914b94996b19ec79a6d07d7cb38c986370a58067aa3a9371141aaaf971449"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/block/gold_ore.json",
+      "8ec1f8ee5b54a80448d89ecf1933d326bbb9af5e68f9ed1e881034cbb864b941"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/block/gold_ore.json",
+      "f70cd8b77b24cdae7b6c20a6e0a5a64260e91376648c3cbd53a99bb50ccc1577"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/block/gold_ore.json",
+      "93f577bc18736fc620b9c31e3d860fe898eb0da7583062dc41942891a894b85c"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/block/gold_ore.json",
+      "035273c7b86e26bb2b9fd29dd794bad448411a5f3765adb7b9ddebc81d8e1136"
+    ]
+  ],
+  "saved": "2026-12-24T13:31:40",
+  "sha256": "af8d7b570ac2b3e3ff3107da2ff6f0ebcb75b9aae0daae8eeb810b74d6b54053",
+  "size": [
+    1024,
+    1024
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:block/gold_ore",
+  "tint": false,
+  "wrap": false
+}

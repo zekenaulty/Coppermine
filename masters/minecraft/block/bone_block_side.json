@@ -1,0 +1,70 @@
+{
+  "alpha": false,
+  "anchors": [],
+  "calibrate": 0.6,
+  "checks": {
+    "dark_intrusion": 0.0,
+    "grid": 1.04,
+    "magenta": 0.0
+  },
+  "job": "d71b8ff251e3881f443cd5b4df1adbca83b7c1d62c7055f05970a832d8d626db",
+  "kind": "tile",
+  "layout": "none",
+  "object": "minecraft:block/bone_block",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-block.json",
+  "prompt_sha256": "31cf0cb1b386b04b489e7034eabd8afb81a7e992c3b475cf104c972b9b79967a",
+  "resource": "minecraft:block/bone_block_side",
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#tile",
+      "4fa125ed97729cd7f3771356a2c41b57d564bc0ac6b6017c3423ebdc9077694b"
+    ],
+    [
+      "material",
+      "materials/organic.json",
+      "3f65a9e51304f74fc3789e2ec15919faa3f857d4358f4325303ca1fb5de6adf2"
+    ],
+    [
+      "family",
+      "families/terrain.rock.json",
+      "05845010b149614d775c23b15285042ed41fe81f7b576d5428e38d0196f8cf1f"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/block/bone_block.json",
+      "836d448795f64ae8eb3a194b56b18c3899519c1d03319ddb56ac6aa2478ca318"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/block/bone_block.json",
+      "29518bf31654c5844724da160e0e8621a312e98e8b9ff35392a3e32e30b72fbc"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/block/bone_block.json",
+      "9a3702c6463cf8e0b52c1db51eaf6bc01487db1e4cb7b2316905c1849bdcf897"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/block/bone_block.json",
+      "332c458145ea9820f58a7207f305bc07d2e20ccdaa6fb6c0e56248f217fe2a32"
+    ]
+  ],
+  "saved": "2026-12-24T12:43:36",
+  "sha256": "a570613b05402b5b778bb8a209a352624152231b3e0684cb462360468d479474",
+  "size": [
+    896,
+    896
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:block/bone_block_side",
+  "tint": false,
+  "wrap": true
+}

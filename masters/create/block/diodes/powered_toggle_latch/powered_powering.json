@@ -1,0 +1,91 @@
+{
+  "alpha": false,
+  "anchors": [],
+  "calibrate": 0.6,
+  "canvas": "2048x2048",
+  "cell": 9,
+  "cell_sha256": "9e2debc23b09ca1e211f68b02399211a9c57b11df9cc610464e78cd780a7b9d2",
+  "checks": {
+    "dark_intrusion": 0.0102,
+    "grid": 1.16,
+    "magenta": 0.0
+  },
+  "crop": [
+    1385,
+    1385,
+    2025,
+    2025
+  ],
+  "grid": "3x3",
+  "job": "dfb102c522e590087863ee82a63dd4a3b165c2b581134709b8912910ce6e58d9",
+  "kind": "guided",
+  "layout": "traced: enlarged create:block/diodes/powered_toggle_latch/powered_powering from create-1.21.1-6.0.10.jar",
+  "object": "create:block/diodes/powered_toggle_latch/powered_powering",
+  "origin": "create-1.21.1-6.0.10.jar",
+  "plan": "create-block.json",
+  "prompt_sha256": "45c99e51de54d50bf07699ea07ad15aa44983707e4a1f99546824611753469d4",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "create:block/diodes/powered_toggle_latch/powered_powering",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/iron.json",
+      "a15bb43c4222acad11863976ba055ffc1dc1ff647170932a9b47be609a42c90e"
+    ],
+    [
+      "material",
+      "materials/redstone.json",
+      "2a32cbff77877b3957547ed0dc7c29cf6eb8f5c701435fc885568bb32892712a"
+    ],
+    [
+      "family",
+      "families/mechanisms.redstone.json",
+      "3c5cd321feec61eb2db3dfe00bfbbda18566113eefe8ee6f5a7023bc8d837c9c"
+    ],
+    [
+      "object",
+      "descriptions/create/block/diodes/powered_toggle_latch/powered_powering.json",
+      "ed27736e3ecc49c4a947d58e1b59b66cafb2fa804227f4df013a0de39601d13d"
+    ],
+    [
+      "face",
+      "descriptions/create/block/diodes/powered_toggle_latch/powered_powering.json",
+      "815f45fa587c2b388fcee398868b693aac4fefca625feaf0fd846232bbb9b736"
+    ],
+    [
+      "preserve",
+      "descriptions/create/block/diodes/powered_toggle_latch/powered_powering.json",
+      "760bf26944a687b2cbc439d68ffdc0d342162a3d524894a453d6c63662e65bfc"
+    ],
+    [
+      "avoid",
+      "descriptions/create/block/diodes/powered_toggle_latch/powered_powering.json",
+      "a4d4e9772ee8fd64f7cdf61b7a04662f2cbd223ab91ddf46b76b0fcd4b5d6655"
+    ]
+  ],
+  "saved": "2026-12-23T15:44:49",
+  "sha256": "f3b0b9f56328b07c4051280372c592841e4958bc0a219b5ed05cbc796b28f688",
+  "sheet": "create-block-mechanisms.redstone-guided-001",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "create:block/diodes/powered_toggle_latch/powered_powering",
+  "tint": false,
+  "wrap": false
+}

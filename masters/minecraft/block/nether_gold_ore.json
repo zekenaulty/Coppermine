@@ -1,0 +1,75 @@
+{
+  "alpha": false,
+  "anchors": [],
+  "calibrate": 0.6,
+  "checks": {
+    "dark_intrusion": 0.0,
+    "grid": 1.91,
+    "magenta": 0.0
+  },
+  "job": "a7044e457378ffcee891119f4aaf5fb6548c65b39e451906262a34d8cf1c1242",
+  "kind": "guided",
+  "layout": "traced: enlarged minecraft:block/nether_gold_ore from minecraft_1.21.1_client.jar",
+  "object": "minecraft:block/nether_gold_ore",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-block.json",
+  "prompt_sha256": "f81686d9f2b702e1657258c7ffecfd1619ccee3fb692f29f76a4ecbfc41d0d6d",
+  "resource": "minecraft:block/nether_gold_ore",
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#guided",
+      "3f57f47f239a113544ec42e3dd07019791f21122994a3e420e15028c64f8c95c"
+    ],
+    [
+      "material",
+      "materials/netherrack.json",
+      "71a9d14dc41a6a95858707eec1399edb40a58cf469a19ee0bc77cd3338e09546"
+    ],
+    [
+      "material",
+      "materials/gold.json",
+      "232afbfb7dbbad948613f6d9028fa93c20896f933cd7dd8304086c84c57090d0"
+    ],
+    [
+      "family",
+      "families/terrain.ore.json",
+      "ca5914b94996b19ec79a6d07d7cb38c986370a58067aa3a9371141aaaf971449"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/block/nether_gold_ore.json",
+      "1f97f5b78242eed5b62b6d2122a6b694b26bcc6724f641f223e015df661bdf6c"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/block/nether_gold_ore.json",
+      "28c8429c8df13febcb95dc211b47f215453c8eaaaa88741073ae6629a7767c5a"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/block/nether_gold_ore.json",
+      "2fbc7b513d7b57117d3b805a154e3178229e3f42c82a9b8757b459a0e9a277ad"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/block/nether_gold_ore.json",
+      "28bd4ae58d6e4cf89d5b66adb165de9d24a1be2cfa75b49894f6b744f92b9978"
+    ]
+  ],
+  "saved": "2026-12-24T13:49:28",
+  "sha256": "99f122254f4cf7f87ac6bd1c64d361cfd0bf9a9dc396c08987cd99b42227d66d",
+  "size": [
+    1024,
+    1024
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:block/nether_gold_ore",
+  "tint": false,
+  "wrap": false
+}

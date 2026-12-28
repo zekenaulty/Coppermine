@@ -1,0 +1,86 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "canvas": "2048x2048",
+  "cell": 8,
+  "cell_sha256": "47eaee7cdd4ade34c01cdfc9c8028eab38daee499a8449df4847ef0a89316184",
+  "checks": {
+    "dark_intrusion": 0.0005,
+    "grid": 0.99,
+    "magenta": 0.0
+  },
+  "crop": [
+    703,
+    1385,
+    1343,
+    2025
+  ],
+  "grid": "3x3",
+  "job": "5fc386c5d32deb9abe75978ba3b18b4b0f38c93b490a5174d43217514e265d96",
+  "kind": "silhouette",
+  "layout": "shape only: alpha of minecraft:item/cyan_dye from minecraft_1.21.1_client.jar",
+  "object": "minecraft:item/cyan_dye",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-item.json",
+  "prompt_sha256": "5d4ef386ac8a0d67acd6bd719564cf7054bd44ba129fa008bb4ba42763241b4a",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "minecraft:item/cyan_dye",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/crystal.json",
+      "830df3c362afe37f2fc0fb71c7b6f6d723b1dedb456305ee41b9aeb46ba4e59d"
+    ],
+    [
+      "family",
+      "families/items.materials.json",
+      "107e0f7a7ddf955e0cffa23af6cda7b90806cc68bdf57684f43850e7cf123506"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/item/cyan_dye.json",
+      "2daba42fda5ed9ad88f46e4e0cde5bd2e93bbd87c76903d1ceed832521649f41"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/item/cyan_dye.json",
+      "9990c8e090990bb99060198455209b15096847b5e69ffb9ff563584e9e8ca7ea"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/item/cyan_dye.json",
+      "d0685ea7557690a248caf5a52715972b5bb4d93c4a36008dd73235b6a7ca223c"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/item/cyan_dye.json",
+      "1ff4483af7ba9713ccd6fe0a5cab82a395a6e428aadc310a0783e8ccc64e983d"
+    ]
+  ],
+  "saved": "2026-12-24T06:52:17",
+  "sha256": "54ca71ad4db564ffe712730687a2b81d11cbc3bdefbd03ccc912d396a3c0f6c6",
+  "sheet": "minecraft-item-items.materials-silhouette-002",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:item/cyan_dye",
+  "tint": false,
+  "wrap": false
+}

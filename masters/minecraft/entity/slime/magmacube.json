@@ -1,0 +1,75 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "checks": {
+    "dark_intrusion": 0.0001,
+    "grid": 1.23,
+    "magenta": 0.0
+  },
+  "job": "14b916a9ac0716c4df337e5483ca1929f4aab05ff5b1c101048f5cf1988a500b",
+  "kind": "guided",
+  "layout": "traced: enlarged minecraft:entity/slime/magmacube from minecraft_1.21.1_client.jar",
+  "object": "minecraft:entity/slime/magmacube",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-entity.json",
+  "prompt_sha256": "5ff250e85aa3d69c32a3598b49d6f0c0a0d34d943dca2bccf751f936a7d8edea",
+  "resource": "minecraft:entity/slime/magmacube",
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#guided",
+      "3f57f47f239a113544ec42e3dd07019791f21122994a3e420e15028c64f8c95c"
+    ],
+    [
+      "material",
+      "materials/netherrack.json",
+      "71a9d14dc41a6a95858707eec1399edb40a58cf469a19ee0bc77cd3338e09546"
+    ],
+    [
+      "material",
+      "materials/organic.json",
+      "3f65a9e51304f74fc3789e2ec15919faa3f857d4358f4325303ca1fb5de6adf2"
+    ],
+    [
+      "family",
+      "families/creatures.monsters.json",
+      "800daf232129ff5f33ca00380ecc0e2222d1944b793eb13d2c1d7da796fda0c7"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/entity/slime/magmacube.json",
+      "14c6e828c71a53f7c33994242c083b1ab07adc398dd0e3115c6bdacadd5fddfd"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/entity/slime/magmacube.json",
+      "a98f3d7ad16156e9d781df02973ce76213ad90f96aaa8d697c105572f2368259"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/entity/slime/magmacube.json",
+      "b4cfb8af97ecefa5bc5e5be9dd8b06f753a648fb74f3077333aae401b818cddf"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/entity/slime/magmacube.json",
+      "31881e33272aabd0fb7a1b551dbf871166ae6263c424b0728d4be5e995986de3"
+    ]
+  ],
+  "saved": "2026-12-25T03:01:06",
+  "sha256": "4ac62897bf75ca90bd14c2e9b998efc4590e0f413bf04394bfe2d2aba964e4ae",
+  "size": [
+    1024,
+    1024
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:entity/slime/magmacube",
+  "tint": false,
+  "wrap": false
+}

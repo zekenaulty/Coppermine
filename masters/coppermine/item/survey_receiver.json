@@ -1,0 +1,101 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.0,
+  "canvas": "2048x2048",
+  "cell": 1,
+  "cell_sha256": "920d274032f8db0a1e9733472b872f8673514665d1daef24b3857742be44b002",
+  "checks": {
+    "dark_intrusion": 0.0149,
+    "grid": 0.86,
+    "magenta": 0.0
+  },
+  "crop": [
+    21,
+    21,
+    661,
+    661
+  ],
+  "grid": "3x3",
+  "job": "4e6baff37d7de638988c5fa2918fc80f54956f0764a25579d032abacdb33fd0f",
+  "kind": "silhouette",
+  "layout": "shape only: alpha of coppermine:item/survey_receiver from coppermine",
+  "object": "coppermine:item/survey_receiver",
+  "origin": "coppermine",
+  "plan": "coppermine-item.json",
+  "prompt_sha256": "950c4fce14cf817a8af060e147863924ff696d4bdd565fd7650c1bf5862a0efb",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "coppermine:item/survey_receiver",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/copper.json",
+      "11cdc0138aafca9f29cfa4e3bd57747be637ee9d6fa6a784d16d8dd0fb8269bd"
+    ],
+    [
+      "material",
+      "materials/forged_iron.json",
+      "5f37adbc6eb5eac70f7d392fa67fe2ffe724f1e4074a74facb3db9e632442468"
+    ],
+    [
+      "material",
+      "materials/glass.json",
+      "313036c94a87301ce184c808fb3aceab8d705b0443b6d847d34d976d57330865"
+    ],
+    [
+      "material",
+      "materials/stone.json",
+      "9cc35d0428ad8bf0c2bc84b261fc7c89c9757f4251f243abce25e0fd00e4d516"
+    ],
+    [
+      "family",
+      "families/machinery.coppermine.json",
+      "488a55c9ae595f3bb1669245ce8a7f18ed9da43fe9570c2dc5840dfa693782ef"
+    ],
+    [
+      "object",
+      "descriptions/coppermine/item/survey_receiver.json",
+      "0a4cb9c34b400b133b48b8d13de4f5adb83501b846643807e363c57f740d1be5"
+    ],
+    [
+      "face",
+      "descriptions/coppermine/item/survey_receiver.json",
+      "d5bedcec73d5530b46066f77f3f24baac5c444ac54dbd6d3e68f4f4334cf3b16"
+    ],
+    [
+      "preserve",
+      "descriptions/coppermine/item/survey_receiver.json",
+      "999e72ac84d49493e1279713a590151e281e45df4c9abffe5063f47c37633565"
+    ],
+    [
+      "avoid",
+      "descriptions/coppermine/item/survey_receiver.json",
+      "4f46dfcfe1d05bd15d26858303069e8c208a709de24ab30b18e791b163de3918"
+    ]
+  ],
+  "saved": "2026-12-23T16:02:24",
+  "sha256": "444ccc799a8f292060d74fd38168869135179607bf9daf5ddb687d963ec14e18",
+  "sheet": "coppermine-item-machinery.coppermine-silhouette-003",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "coppermine:item/survey_receiver",
+  "tint": false,
+  "wrap": false
+}

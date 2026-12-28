@@ -1,0 +1,95 @@
+{
+  "alpha": false,
+  "anchors": [],
+  "calibrate": 0.5,
+  "canvas": "2048x2048",
+  "cell": 7,
+  "cell_sha256": "c7960a34016a501a71de7d8a5157f9272985287d57e044a6b3827cb87ea1cb1a",
+  "checks": {
+    "dark_intrusion": 0.0107,
+    "magenta": 0.0
+  },
+  "crop": [
+    21,
+    1385,
+    661,
+    2025
+  ],
+  "grid": "3x3",
+  "job": "dabd8f6167e1a13a7eaf38734876a90214cf9ace4d2beb7101af82cfc8747ced",
+  "kind": "guided",
+  "layout": "traced: enlarged create:block/gearbox_top from create-1.21.1-6.0.10.jar",
+  "object": "create:block/gearbox_top",
+  "origin": "create-1.21.1-6.0.10.jar",
+  "plan": "create-block.json",
+  "prompt_sha256": "10406f739ad6d6fd7eaa55c508d40483c2beed0b1ab23df587e7df1e361af62f",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "create:block/gearbox_top",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/honey_oak.json",
+      "da69e63520ac56dfcbf1c043d784b4164fdea0fbe13552fd5d06217a5379c88a"
+    ],
+    [
+      "material",
+      "materials/iron.json",
+      "a15bb43c4222acad11863976ba055ffc1dc1ff647170932a9b47be609a42c90e"
+    ],
+    [
+      "material",
+      "materials/andesite_alloy.json",
+      "9e630f713954d004f41b5a320b8c5ad8e560d5ecff1d574123218370e16201cf"
+    ],
+    [
+      "family",
+      "families/machinery.create.json",
+      "3f47bc5351c05e1d916dc482f2c20c0346b12ff5a69e7636f55d15e1095f4cd8"
+    ],
+    [
+      "object",
+      "descriptions/create/block/gearbox_top.json",
+      "adf2df3b2a663e8f26e727565f1bb4effe2e1d1cda2c5c6dd86754944a76e750"
+    ],
+    [
+      "face",
+      "descriptions/create/block/gearbox_top.json",
+      "528ca707ceedac20b3f42b6b25188cbf7bff7be25745a5e9ae5d4cc52372e162"
+    ],
+    [
+      "preserve",
+      "descriptions/create/block/gearbox_top.json",
+      "df14a44fa68df1de99657e215dda9ab37fe1467031c68e3d5ede177472ec1d31"
+    ],
+    [
+      "avoid",
+      "descriptions/create/block/gearbox_top.json",
+      "de7066df1e1b6cf2e393e109e9a8d8020b3ad6089850faf97279c28838f2519e"
+    ]
+  ],
+  "saved": "2026-12-23T13:50:35",
+  "sha256": "40e08b711ad2a88c832f42ea28d820ab8d5de8e9dd1e518482dfca73adeeff5e",
+  "sheet": "create-block-machinery.create-guided-017",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "create:block/gearbox_top",
+  "tint": false,
+  "wrap": false
+}

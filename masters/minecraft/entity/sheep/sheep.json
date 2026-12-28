@@ -1,0 +1,83 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "checks": {
+    "dark_intrusion": 0.0,
+    "face": {
+      "head": [
+        0.515,
+        0.515,
+        0,
+        0
+      ]
+    },
+    "grid": 1.73,
+    "magenta": 0.0181
+  },
+  "job": "f647f55645ff9be2ec1f4ac019e3bc7858843324904a7843a9baab257c1d11f0",
+  "kind": "guided",
+  "layout": "face-work sheet: faces of minecraft:entity/sheep/sheep from minecraft_1.21.1_client.jar, packed back to their UVs",
+  "object": "minecraft:entity/sheep/sheep",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-entity.json",
+  "prompt_sha256": "52b2e74b5496f3be65fab52f6fa2bdadec0e60a92ccf04f967f9ab98ab2cc1cb",
+  "resource": "minecraft:entity/sheep/sheep",
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#facesheet",
+      "634de95f650ecf3c24ed29a2c3dd3814dd4cfd7e93f980c1f73717930b8ed071"
+    ],
+    [
+      "material",
+      "materials/wool.json",
+      "98d4179516d36221fdae925a0a0605cbfa0b8b3b3e80c29becde701123ee67b4"
+    ],
+    [
+      "material",
+      "materials/hide.json",
+      "c855671f1338fd5f37ffa47d3ed9063059b5fc63df32cd063879e86298c0740a"
+    ],
+    [
+      "family",
+      "families/creatures.beasts.json",
+      "c0573554242d6511c23f307f4912a1c23ce6a30873ec076928e625082489c60f"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/entity/sheep/sheep.json",
+      "d7874fc175471e999c7b8fa23fe319025188cd709bd97d338571f2c5973ec979"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/entity/sheep/sheep.json",
+      "b0fa2a66cbba38e23c965fa8183dc36b51d8f1437bc4031744073ccfae1b7750"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/entity/sheep/sheep.json",
+      "664cde7ceb1b4d1120386403c4504b7d895187e00a0ea2e3f348d05dbd40d78c"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/entity/sheep/sheep.json",
+      "42715de9b47026d758e9a73f9231c2435c19fa280edfdd4d93718a2ed7f08af6"
+    ]
+  ],
+  "saved": "2026-12-25T03:44:29",
+  "sha256": "7aea24337906e5d27fc63e20f27fad9919bb6a0ac6f6db7c117edda1283a4ce1",
+  "size": [
+    1024,
+    1024
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:entity/sheep/sheep",
+  "tint": false,
+  "wrap": false
+}

@@ -1,0 +1,86 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "canvas": "2048x2048",
+  "cell": 4,
+  "cell_sha256": "e5f8919a28453064164f3650b52bc22b7b015b5c107e0768cbe643753ecbc4ad",
+  "checks": {
+    "dark_intrusion": 0.0004,
+    "grid": 1.13,
+    "magenta": 0.0
+  },
+  "crop": [
+    21,
+    703,
+    661,
+    1343
+  ],
+  "grid": "3x3",
+  "job": "518ee1b51d023c03ec7cf50d5bd1036a021db6f0c1b9c3df2d3ad648b8a12d56",
+  "kind": "silhouette",
+  "layout": "shape only: alpha of minecraft:item/popped_chorus_fruit from minecraft_1.21.1_client.jar",
+  "object": "minecraft:item/popped_chorus_fruit",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-item.json",
+  "prompt_sha256": "c281d2ad7538c003bfccde9fdf796d204562e1a1856d6b9c4bd3d04c2c08fbd9",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "minecraft:item/popped_chorus_fruit",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/organic.json",
+      "3f65a9e51304f74fc3789e2ec15919faa3f857d4358f4325303ca1fb5de6adf2"
+    ],
+    [
+      "family",
+      "families/items.food.json",
+      "0957e04d17d4178bfb5041bd29febb30aad78e93d330e9b8f674bd4de7f81724"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/item/popped_chorus_fruit.json",
+      "9242711813c5560f671bb6d50ef6cfe7e98081522eac72280c4f41d6ec38c81f"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/item/popped_chorus_fruit.json",
+      "41dee33a362e3d66732a397a62469f2b65ed5956067dc8dab13a1879d8f84b1e"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/item/popped_chorus_fruit.json",
+      "1fa62472507c7dc90e0326aebbe0c675316eee0210ec4824ab790ad59f08ff25"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/item/popped_chorus_fruit.json",
+      "20d8328dfec36bfbb77cd1c728cb33ea8cc5fe8c9775352479d3199b3118b451"
+    ]
+  ],
+  "saved": "2026-12-24T06:50:13",
+  "sha256": "98484b6b6cc7d4347984b36fa9a2b48d25e3ba6240b0838e8de0fdc4323b2e99",
+  "sheet": "minecraft-item-items.food-silhouette-004",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:item/popped_chorus_fruit",
+  "tint": false,
+  "wrap": false
+}

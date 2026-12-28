@@ -1,0 +1,91 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "canvas": "2048x2048",
+  "cell": 7,
+  "cell_sha256": "486ba193fef0be5b5f2b2f82bfa7e2e6159e24937a74a057a6848605545c8ea9",
+  "checks": {
+    "dark_intrusion": 0.0478,
+    "grid": 1.07,
+    "magenta": 0.0
+  },
+  "crop": [
+    21,
+    1385,
+    661,
+    2025
+  ],
+  "grid": "3x3",
+  "job": "568c7c2e7accf7973630b99d87ae5ef27e08c1b6a427b40c5cfde9f9ee7114cb",
+  "kind": "silhouette",
+  "layout": "shape only: alpha of minecraft:item/crossbow_pulling_1 from minecraft_1.21.1_client.jar",
+  "object": "minecraft:item/crossbow_pulling_1",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-item.json",
+  "prompt_sha256": "29b634a81b273f0353602e5814e77171a5fb43f9488394e7b71b9ef28ffa6063",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "minecraft:item/crossbow_pulling_1",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/honey_oak.json",
+      "da69e63520ac56dfcbf1c043d784b4164fdea0fbe13552fd5d06217a5379c88a"
+    ],
+    [
+      "material",
+      "materials/forged_iron.json",
+      "5f37adbc6eb5eac70f7d392fa67fe2ffe724f1e4074a74facb3db9e632442468"
+    ],
+    [
+      "family",
+      "families/items.tools.json",
+      "8cf230c1e5f9265dee78f9ff918d6b4d7a562110c4259fe448297c70a5dd6d68"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/item/crossbow_pulling_1.json",
+      "cff8d179bb49f1c40ba2d3d56b46cbe56c1c9ef6e7653b15af1467dabef29768"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/item/crossbow_pulling_1.json",
+      "913fd719bc807bfb07208720698c9acc9791e2fc915e64b540ce43ca90e9aa5e"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/item/crossbow_pulling_1.json",
+      "8f46e20ffb479b3b27dc3173619dd234cd9aaebaff8da6a998e160e6bc257c07"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/item/crossbow_pulling_1.json",
+      "0113b7f2839a955b900f9a9a0399f5005786b67f84954f3215141f3e83981a49"
+    ]
+  ],
+  "saved": "2026-12-24T06:52:52",
+  "sha256": "8c61a1527d7d0e688bfc5e2e4db2cd3c3be13463900e5dac5186e3723cfba611",
+  "sheet": "minecraft-item-items.tools-silhouette-002",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:item/crossbow_pulling_1",
+  "tint": false,
+  "wrap": false
+}

@@ -1,0 +1,95 @@
+{
+  "alpha": false,
+  "anchors": [],
+  "calibrate": 0.0,
+  "canvas": "2048x2048",
+  "cell": 1,
+  "cell_sha256": "61ebd845f8426c0ef281c6f323af851351c54bb56edab9aa833f11f1233f6a00",
+  "checks": {
+    "dark_intrusion": 0.0425,
+    "magenta": 0.0
+  },
+  "crop": [
+    21,
+    21,
+    661,
+    661
+  ],
+  "grid": "3x3",
+  "job": "dc77af6f4fddf4add232471790a302bd7850895af07ba29b284dff09b472d436",
+  "kind": "guided",
+  "layout": "traced: enlarged coppermine:block/power/industrial_battery_band from coppermine",
+  "object": "coppermine:block/industrial_battery",
+  "origin": "coppermine",
+  "plan": "coppermine-block.json",
+  "prompt_sha256": "41066f4abb118a5e2ab11b9ec6bf6259103ba921eba387b3c634373f2242968c",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "coppermine:block/power/industrial_battery_band",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/iron.json",
+      "a15bb43c4222acad11863976ba055ffc1dc1ff647170932a9b47be609a42c90e"
+    ],
+    [
+      "material",
+      "materials/copper.json",
+      "11cdc0138aafca9f29cfa4e3bd57747be637ee9d6fa6a784d16d8dd0fb8269bd"
+    ],
+    [
+      "material",
+      "materials/andesite_alloy.json",
+      "9e630f713954d004f41b5a320b8c5ad8e560d5ecff1d574123218370e16201cf"
+    ],
+    [
+      "family",
+      "families/machinery.coppermine.json",
+      "488a55c9ae595f3bb1669245ce8a7f18ed9da43fe9570c2dc5840dfa693782ef"
+    ],
+    [
+      "object",
+      "descriptions/coppermine/block/industrial_battery.json",
+      "abcd98c0cd99eb4ca9234b5157a6446d4f5d2aaa70bcb6f7f03d449d69b356ed"
+    ],
+    [
+      "face",
+      "descriptions/coppermine/block/industrial_battery.json",
+      "7d89295e1f8468508873460273ba276ee76a779390cab130e808365bf3b31e72"
+    ],
+    [
+      "preserve",
+      "descriptions/coppermine/block/industrial_battery.json",
+      "c0a997c1e303da6a0cd4ee80f7e7bab02418571a2b812ecac94ed5e587a06637"
+    ],
+    [
+      "avoid",
+      "descriptions/coppermine/block/industrial_battery.json",
+      "2378b0723e9b155a95e92ebfa9770d6d42a689fbc2e3ad76e02ccf1965e1809c"
+    ]
+  ],
+  "saved": "2026-12-23T10:14:23",
+  "sha256": "e7769f2a41bdafd5078409aa7d322ba36cfb4a619cf5f18cba7e1726a9d8d752",
+  "sheet": "coppermine-block-machinery.coppermine-guided-008",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "coppermine:block/power/industrial_battery_band",
+  "tint": false,
+  "wrap": false
+}

@@ -1,0 +1,91 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "canvas": "2048x2048",
+  "cell": 8,
+  "cell_sha256": "b4a3d4e38dc27a5f272cd165187005fd2cf8e9554fa842265e992affd9cbf15e",
+  "checks": {
+    "dark_intrusion": 0.0,
+    "grid": 1.57,
+    "magenta": 0.0
+  },
+  "crop": [
+    703,
+    1385,
+    1343,
+    2025
+  ],
+  "grid": "3x3",
+  "job": "0ca75f314e6ca45a63ee7413be86e0f6d5c5956d3bde677c4e7a73003ecd1a9e",
+  "kind": "silhouette",
+  "layout": "shape only: alpha of create:item/red_sand_paper from create-1.21.1-6.0.10.jar",
+  "object": "create:item/red_sand_paper",
+  "origin": "create-1.21.1-6.0.10.jar",
+  "plan": "create-item.json",
+  "prompt_sha256": "aeb37c4e4f55c9382a920bc7af1ff53c7f91d86229bea983b9f283228ebaa8a3",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "create:item/red_sand_paper",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/sand.json",
+      "0ca29ea5fd4391e6a158de791cef12630f995d1bbc1aebf26b2d76697585936a"
+    ],
+    [
+      "material",
+      "materials/paper.json",
+      "fc6587d65701466ae5e33bb4fceaa91f298f3b254c4f9a31fda2434f82c8e02f"
+    ],
+    [
+      "family",
+      "families/items.materials.json",
+      "107e0f7a7ddf955e0cffa23af6cda7b90806cc68bdf57684f43850e7cf123506"
+    ],
+    [
+      "object",
+      "descriptions/create/item/red_sand_paper.json",
+      "fec7bdff89039cd07e4b694889b174b58ba237770c94442946eec7d60f57a96e"
+    ],
+    [
+      "face",
+      "descriptions/create/item/red_sand_paper.json",
+      "abc8644196da4ecfe53f0d52ec3b36a692e3ad9a906ba86e4313dd58cd3534c7"
+    ],
+    [
+      "preserve",
+      "descriptions/create/item/red_sand_paper.json",
+      "a5101056ee631892c0696968d95b290c7121cacef4e9cb43bf7b26b7327391d6"
+    ],
+    [
+      "avoid",
+      "descriptions/create/item/red_sand_paper.json",
+      "1a2647894a2943c4e5399cfb8c75bf74fb17893021f3ce95209d1bf9f64a6173"
+    ]
+  ],
+  "saved": "2026-12-23T16:12:47",
+  "sha256": "a970e4488e680d48ca7408bb0a64e3ca983e8f056b19db677d9a519b0e1a9c08",
+  "sheet": "create-item-items.materials-silhouette-004",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "create:item/red_sand_paper",
+  "tint": false,
+  "wrap": false
+}

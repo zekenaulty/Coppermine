@@ -1,0 +1,86 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "canvas": "2048x2048",
+  "cell": 3,
+  "cell_sha256": "4adde91dd1af00579b2c3664a583cf62502c5272510b50bbbe407151b9191747",
+  "checks": {
+    "dark_intrusion": 0.0076,
+    "grid": 2.74,
+    "magenta": 0.0
+  },
+  "crop": [
+    1385,
+    21,
+    2025,
+    661
+  ],
+  "grid": "3x3",
+  "job": "deca2906386a8f6d23f3f36fca592bac806d5742c086662a8e6e6b900b34883f",
+  "kind": "silhouette",
+  "layout": "shape only: alpha of minecraft:item/empty_armor_slot_chestplate from minecraft_1.21.1_client.jar",
+  "object": "minecraft:item/empty_armor_slot_chestplate",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-item.json",
+  "prompt_sha256": "36265e033ee3240e02bfa178e5f40d069a928d70aed70aa08926326f42b8a324",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "minecraft:item/empty_armor_slot_chestplate",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/paper.json",
+      "fc6587d65701466ae5e33bb4fceaa91f298f3b254c4f9a31fda2434f82c8e02f"
+    ],
+    [
+      "family",
+      "families/items.wearables.json",
+      "158247b0675dbbe9b8158d2936a1c8b7a9e54adc48a312845c01b7722c99c2c2"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/item/empty_armor_slot_chestplate.json",
+      "29ff3307cbff6cd1cb19e7cea89728fbae27fc9c766082960d463494c690b561"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/item/empty_armor_slot_chestplate.json",
+      "670bf639eae9d2cb2a02391dc0dd4c0acb3ef9813d3a5e9fabdc7542ad44425d"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/item/empty_armor_slot_chestplate.json",
+      "4547d68edb38057ec78775877150fe1deb9ae2e83b1ba52282efd995037fd528"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/item/empty_armor_slot_chestplate.json",
+      "4e120f625643bcdbfc50cb68c5ad544d5334bd63c875db8aefcbb79ed5400771"
+    ]
+  ],
+  "saved": "2026-12-24T06:53:10",
+  "sha256": "367f7f48d2c2f168c1a11c1343f6307d503f4595921d85b517f644e1084084af",
+  "sheet": "minecraft-item-items.wearables-silhouette-002",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:item/empty_armor_slot_chestplate",
+  "tint": true,
+  "wrap": false
+}

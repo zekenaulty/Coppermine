@@ -1,0 +1,72 @@
+{
+  "alpha": true,
+  "anchors": [
+    "minecraft:entity/horse/horse_brown"
+  ],
+  "calibrate": 0.6,
+  "checks": {
+    "dark_intrusion": 0.0366,
+    "grid": 1.33,
+    "magenta": 0.0
+  },
+  "job": "d72afae25acffb9a20be997c20da1a935bb929a88f5706191fc7d99c451ed150",
+  "kind": "guided",
+  "layout": "traced: enlarged minecraft:entity/horse/armor/horse_armor_iron from minecraft_1.21.1_client.jar",
+  "object": "minecraft:entity/horse/armor/horse_armor_iron",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-entity.json",
+  "prompt_sha256": "56908f01f97ba50f60ab18f1b6ac9fcabe72f6be403216a9640346bd925bdac4",
+  "resource": "minecraft:entity/horse/armor/horse_armor_iron",
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#guided",
+      "3f57f47f239a113544ec42e3dd07019791f21122994a3e420e15028c64f8c95c"
+    ],
+    [
+      "material",
+      "materials/iron.json",
+      "a15bb43c4222acad11863976ba055ffc1dc1ff647170932a9b47be609a42c90e"
+    ],
+    [
+      "family",
+      "families/creatures.beasts.json",
+      "c0573554242d6511c23f307f4912a1c23ce6a30873ec076928e625082489c60f"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/entity/horse/armor/horse_armor_iron.json",
+      "eaafea29c538a02848e2a328ad7ce7d086eb2724bdf70e6543c1a1c6d4f429f7"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/entity/horse/armor/horse_armor_iron.json",
+      "4c0a8fd0ce4a9c14b1310dc2716532445fb064db0905fc2bc55549813785ee76"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/entity/horse/armor/horse_armor_iron.json",
+      "e88ee9ede15606a7f249fece1289dc3e50523630f9fbfb5cb8489f0db6891577"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/entity/horse/armor/horse_armor_iron.json",
+      "257c889b61f60d20af2a875b3f1efca420c58b2d338b7c1884fbf4b217d3f617"
+    ]
+  ],
+  "saved": "2026-12-25T03:24:40",
+  "sha256": "85dce6dbbcc1d361f71fbf97fefee01898369300d648a42ee48a125975bab279",
+  "size": [
+    1024,
+    1024
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:entity/horse/armor/horse_armor_iron",
+  "tint": false,
+  "wrap": false
+}

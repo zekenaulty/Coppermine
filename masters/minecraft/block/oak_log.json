@@ -1,0 +1,70 @@
+{
+  "alpha": false,
+  "anchors": [],
+  "calibrate": 0.6,
+  "checks": {
+    "dark_intrusion": 0.0001,
+    "grid": 0.98,
+    "magenta": 0.0
+  },
+  "job": "a2c4faf7849218d39ba8d8af8b612bdcbd2d8f4322343e242b0f97a0e4e3cf88",
+  "kind": "guided",
+  "layout": "traced: enlarged minecraft:block/oak_log from minecraft_1.21.1_client.jar",
+  "object": "minecraft:block/oak_log",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-block.json",
+  "prompt_sha256": "46ef90d8c73e45767d7a74aea985fc53265605d88a1113555e11bb1474e7fe0d",
+  "resource": "minecraft:block/oak_log",
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#guided",
+      "3f57f47f239a113544ec42e3dd07019791f21122994a3e420e15028c64f8c95c"
+    ],
+    [
+      "material",
+      "materials/bark.json",
+      "8b92b511c8b5e286307731781c29f2ff4f0524fb4796af0170ef4da597ac3b92"
+    ],
+    [
+      "material",
+      "materials/honey_oak.json",
+      "da69e63520ac56dfcbf1c043d784b4164fdea0fbe13552fd5d06217a5379c88a"
+    ],
+    [
+      "family",
+      "families/flora.wood.json",
+      "b01f1b0eadca96dbadcb371bb79218aa172bf9a9924ff0e68200b55725d308ea"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/block/oak_log.json",
+      "ae8569ab7f69cbdcd1c23f2cd438f2e86145b58429710f53dcf13df05f071baf"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/block/oak_log.json",
+      "ca603027f821a65e5d498e2575ba78a6b66196ed36e561fff7aedfe68dc48145"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/block/oak_log.json",
+      "42db8657d62d4f65b56e498295fd83fd001170f1685b8d6e0f4d58dfdf48e8a6"
+    ]
+  ],
+  "saved": "2026-12-24T13:58:28",
+  "sha256": "0877fa91de9bcec8bf8622e4251dc00d92a9f55e9e717ab6feef061c88293e3f",
+  "size": [
+    1024,
+    1024
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:block/oak_log",
+  "tint": false,
+  "wrap": false
+}

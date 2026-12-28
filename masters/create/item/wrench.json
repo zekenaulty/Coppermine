@@ -1,0 +1,75 @@
+{
+  "alpha": false,
+  "anchors": [],
+  "calibrate": 0.6,
+  "checks": {
+    "dark_intrusion": 0.0017,
+    "grid": 3.42,
+    "magenta": 0.0
+  },
+  "job": "19655a73361e98d81989b7fbbda3295dc271028923c39127da53fa778dd6b20d",
+  "kind": "guided",
+  "layout": "traced: enlarged create:item/wrench from create-1.21.1-6.0.10.jar",
+  "object": "create:item/wrench",
+  "origin": "create-1.21.1-6.0.10.jar",
+  "plan": "review-repairs.json",
+  "prompt_sha256": "d4ad19fc3e0dac333750673012198641dc2f5fbd8bffd9de0e7d3c056f11fe63",
+  "resource": "create:item/wrench",
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#guided",
+      "3f57f47f239a113544ec42e3dd07019791f21122994a3e420e15028c64f8c95c"
+    ],
+    [
+      "material",
+      "materials/forged_iron.json",
+      "5f37adbc6eb5eac70f7d392fa67fe2ffe724f1e4074a74facb3db9e632442468"
+    ],
+    [
+      "material",
+      "materials/brass.json",
+      "7cd984435f6cf55e65b262703adee9b44398d34dac67680a30edf5db7e502123"
+    ],
+    [
+      "material",
+      "materials/copper.json",
+      "11cdc0138aafca9f29cfa4e3bd57747be637ee9d6fa6a784d16d8dd0fb8269bd"
+    ],
+    [
+      "family",
+      "families/items.tools.json",
+      "8cf230c1e5f9265dee78f9ff918d6b4d7a562110c4259fe448297c70a5dd6d68"
+    ],
+    [
+      "face",
+      "descriptions/create/item/wrench.json",
+      "a96c7dc60a35436c8dde5a0160ecc2491e4153614bf6a87a71f8f96b81f6600b"
+    ],
+    [
+      "preserve",
+      "descriptions/create/item/wrench.json",
+      "3f997511ea9132c361e648ef9a600e845fa2f523185d0122342e12abd3887432"
+    ],
+    [
+      "avoid",
+      "descriptions/create/item/wrench.json",
+      "31b0ac522a86b1a57196c6b82d137023a2035698503734eb94bd11a133432494"
+    ]
+  ],
+  "saved": "2026-12-23T16:55:40",
+  "sha256": "40773ec594d487b9932148fcaa85d2ad633fb4fc70d79611785fc0d3f3b441ea",
+  "size": [
+    1024,
+    1024
+  ],
+  "style": "copper-canvas",
+  "target": "create:item/wrench",
+  "tint": false,
+  "wrap": false
+}

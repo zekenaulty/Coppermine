@@ -1,0 +1,78 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "cell_sha256": "ccc10e2e5d8a34f3ceb253a15a92cd9a71ecdeb5ea2b14c57380f1156f319e8a",
+  "checks": {
+    "dark_intrusion": 0.0063,
+    "grid": 1.72,
+    "magenta": 0.0
+  },
+  "job": "744d8bd2be11b8de398d9a880128a64375138b828e86baaed746c02f83edcc58",
+  "kind": "guided",
+  "layout": "traced: enlarged create:block/valve_handle/valve_handle_lime from create-1.21.1-6.0.10.jar",
+  "object": "create:block/valve_handle/valve_handle_lime",
+  "origin": "create-1.21.1-6.0.10.jar",
+  "plan": "create-block.json",
+  "prompt_sha256": "abe6bb550bdc2ffbe3af065c157106e423a3512aa0dbc1b03c5df8d66e39d798",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "create:block/valve_handle/valve_handle_lime",
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#guided",
+      "3f57f47f239a113544ec42e3dd07019791f21122994a3e420e15028c64f8c95c"
+    ],
+    [
+      "material",
+      "materials/andesite_alloy.json",
+      "9e630f713954d004f41b5a320b8c5ad8e560d5ecff1d574123218370e16201cf"
+    ],
+    [
+      "material",
+      "materials/iron.json",
+      "a15bb43c4222acad11863976ba055ffc1dc1ff647170932a9b47be609a42c90e"
+    ],
+    [
+      "family",
+      "families/mechanisms.redstone.json",
+      "3c5cd321feec61eb2db3dfe00bfbbda18566113eefe8ee6f5a7023bc8d837c9c"
+    ],
+    [
+      "object",
+      "descriptions/create/block/valve_handle/valve_handle_lime.json",
+      "6faaa324e51eb77e2c2548eb34aaa37f8f97c746555f5beda6b126d7dbca7f33"
+    ],
+    [
+      "face",
+      "descriptions/create/block/valve_handle/valve_handle_lime.json",
+      "dc17f5cfa3f80cd11d03016dc8d40f0798f095218b0610016e9c955b2cabddfe"
+    ],
+    [
+      "preserve",
+      "descriptions/create/block/valve_handle/valve_handle_lime.json",
+      "253f772117a2e368e82ae7fae86db474a041676478c95545c45ed98af557fb61"
+    ],
+    [
+      "avoid",
+      "descriptions/create/block/valve_handle/valve_handle_lime.json",
+      "63ecf8d7e5a79493a59531f77d531411e973b876aedae7e13eb893f8a3fa97ff"
+    ]
+  ],
+  "saved": "2026-12-23T15:57:56",
+  "sha256": "5bdb51140c82e94600a1ec9160008285a9e4fb1177708b418df5397a0040434f",
+  "sheet": "create-block-mechanisms.redstone-guided-005",
+  "size": [
+    1024,
+    1024
+  ],
+  "style": "copper-canvas",
+  "target": "create:block/valve_handle/valve_handle_lime",
+  "tint": false,
+  "wrap": false
+}

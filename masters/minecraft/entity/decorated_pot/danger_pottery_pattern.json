@@ -1,0 +1,72 @@
+{
+  "alpha": true,
+  "anchors": [
+    "minecraft:entity/decorated_pot/decorated_pot_side"
+  ],
+  "calibrate": 0.6,
+  "checks": {
+    "dark_intrusion": 0.0,
+    "grid": 3.78,
+    "magenta": 0.0
+  },
+  "job": "a4035ac15fb6783fa3173b8ce8d73b6aa0be67d7a86e15ea7738ce261554561f",
+  "kind": "guided",
+  "layout": "traced: enlarged minecraft:entity/decorated_pot/danger_pottery_pattern from minecraft_1.21.1_client.jar",
+  "object": "minecraft:entity/decorated_pot/danger_pottery_pattern",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-entity.json",
+  "prompt_sha256": "06962bcb1dbe78a21da0a763eca332e165ad32da327d32196a28615b9d69f9c2",
+  "resource": "minecraft:entity/decorated_pot/danger_pottery_pattern",
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#guided",
+      "3f57f47f239a113544ec42e3dd07019791f21122994a3e420e15028c64f8c95c"
+    ],
+    [
+      "material",
+      "materials/fired_clay.json",
+      "b9b024f72620a2bbc780eef4c87b2933929fc39eebeed9978cc8c9d7c77e5e51"
+    ],
+    [
+      "family",
+      "families/architecture.models.json",
+      "9b853edef624dcfe71a726f25365e4561a1baae2a2cfd9216b02727bfd6e30e0"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/entity/decorated_pot/danger_pottery_pattern.json",
+      "1749b99ef57fbc43948bbadcc2fb210923cf6033bfbeec5480ee5f4df933dbe4"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/entity/decorated_pot/danger_pottery_pattern.json",
+      "84e9698ca5a1bceaa19853d7b594a9d513af64cf17935a2eff68f392ab5ff8d1"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/entity/decorated_pot/danger_pottery_pattern.json",
+      "6978fc396730a34da34682e0b721eeb3419c412c4e202ed162e9676ab8e86a34"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/entity/decorated_pot/danger_pottery_pattern.json",
+      "1e94dfba3dacee9c04b76a61f3d076956431496c6e972bd2ef6732e189607cd6"
+    ]
+  ],
+  "saved": "2026-12-24T01:12:38",
+  "sha256": "8d85a0d3f82c1aac785ccbf75511c4f1ebe647c268e778483f46d7de2627b083",
+  "size": [
+    1024,
+    1024
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:entity/decorated_pot/danger_pottery_pattern",
+  "tint": false,
+  "wrap": false
+}

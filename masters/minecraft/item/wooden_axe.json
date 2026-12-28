@@ -1,0 +1,78 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "cell_sha256": "863b017ecb86d4c636804a0e32f103c210533570d321157a269a923d3d2f5027",
+  "checks": {
+    "dark_intrusion": 0.0032,
+    "grid": 1.08,
+    "magenta": 0.0
+  },
+  "job": "4a80680cb97b63142fab96dce3487fa8cd4c594779860e1a4cec3f1fcfdd9b29",
+  "kind": "silhouette",
+  "layout": "shape only: alpha of minecraft:item/wooden_axe from minecraft_1.21.1_client.jar",
+  "object": "minecraft:item/wooden_axe",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-item.json",
+  "prompt_sha256": "6b26a7ba2bfc06b6db8722f4fafaf01ed7eee8a834b9be7a759d7eabd54f05ab",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "minecraft:item/wooden_axe",
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#silhouette",
+      "22c2c27e0e11e7b66cb0e124b911e1a4cb34a2c7320eac7053bae8260ee878a8"
+    ],
+    [
+      "material",
+      "materials/honey_oak.json",
+      "da69e63520ac56dfcbf1c043d784b4164fdea0fbe13552fd5d06217a5379c88a"
+    ],
+    [
+      "material",
+      "materials/stone.json",
+      "9cc35d0428ad8bf0c2bc84b261fc7c89c9757f4251f243abce25e0fd00e4d516"
+    ],
+    [
+      "family",
+      "families/items.tools.json",
+      "8cf230c1e5f9265dee78f9ff918d6b4d7a562110c4259fe448297c70a5dd6d68"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/item/wooden_axe.json",
+      "ad69d0f466e982d174a17afb61cda703dd4d880d55849eadf9122b27b566ee1c"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/item/wooden_axe.json",
+      "2ec7507a31868cd9093553f6e2e3dd045bfc79ccb4b42387b8c759aaff5ad726"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/item/wooden_axe.json",
+      "4f97d4d60c33f0d98cf63d16837ef7a7963e2b27d56ac9e21c5cf4bba33af64b"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/item/wooden_axe.json",
+      "b1bd58e173b13819815ca11706a5eb858e85893c09f1520aeaef487493db65c7"
+    ]
+  ],
+  "saved": "2026-12-23T16:11:58",
+  "sha256": "3c1bc55d56e46dca17ad6a68dc129b1cb34931fd13bd5c3ca758742e798041de",
+  "sheet": "minecraft-item-items.tools-silhouette-007",
+  "size": [
+    1024,
+    1024
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:item/wooden_axe",
+  "tint": false,
+  "wrap": false
+}

@@ -1,0 +1,91 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "canvas": "2048x2048",
+  "cell": 8,
+  "cell_sha256": "fe3aa27ac086cb7197db8f369c155fa7cd4f50d5e03c9c8e07eba9d9ec565fa6",
+  "checks": {
+    "dark_intrusion": 0.0013,
+    "grid": 1.14,
+    "magenta": 0.0
+  },
+  "crop": [
+    703,
+    1385,
+    1343,
+    2025
+  ],
+  "grid": "3x3",
+  "job": "48bd0cd54034968ee7a5a7b6b419fb0ca9b07aacfebfea6780d8d0939f95c48a",
+  "kind": "silhouette",
+  "layout": "shape only: alpha of minecraft:item/flow_armor_trim_smithing_template from minecraft_1.21.1_client.jar",
+  "object": "minecraft:item/flow_armor_trim_smithing_template",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-item.json",
+  "prompt_sha256": "b7990072f0c89c83bd00fff0a8a166df6e83581e7527cf8972c63ac1f3c9be1a",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "minecraft:item/flow_armor_trim_smithing_template",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/paper.json",
+      "fc6587d65701466ae5e33bb4fceaa91f298f3b254c4f9a31fda2434f82c8e02f"
+    ],
+    [
+      "material",
+      "materials/crystal.json",
+      "830df3c362afe37f2fc0fb71c7b6f6d723b1dedb456305ee41b9aeb46ba4e59d"
+    ],
+    [
+      "family",
+      "families/items.goods.json",
+      "fe38228cf4e4ad37b7834be5edbae2daa6dca16654cdb88f0f900aab11ca3756"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/item/flow_armor_trim_smithing_template.json",
+      "075de711a543a88d5b2f5565dd3c6b02e1ea140aa11d77eb708effdadeb7ef19"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/item/flow_armor_trim_smithing_template.json",
+      "74f6cf74b586f6c29d789209c84cacca0aa27e70db050ff88a278795a976e6d9"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/item/flow_armor_trim_smithing_template.json",
+      "46aa50ac72aaf4e928a1b0f45188c2bcf4d7587edae06d31faa016b58b9503d5"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/item/flow_armor_trim_smithing_template.json",
+      "894c60b1401a3fe4e3b11877e2dceaf3946e6535997c3c7fe2be3f5525d8bb8d"
+    ]
+  ],
+  "saved": "2026-12-24T06:51:22",
+  "sha256": "379d303fb76795001f83ef794039d4b34774ea412daa1fe7d5538be98045d37c",
+  "sheet": "minecraft-item-items.goods-silhouette-015",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:item/flow_armor_trim_smithing_template",
+  "tint": false,
+  "wrap": false
+}

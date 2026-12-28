@@ -1,0 +1,70 @@
+{
+  "alpha": false,
+  "anchors": [],
+  "calibrate": 0.6,
+  "checks": {
+    "dark_intrusion": 0.0031,
+    "grid": 1.09,
+    "magenta": 0.0
+  },
+  "job": "ec8042cae8898a10f64ff6b7f757b5f8f8725f4021c2840ae347b1127dc74b3d",
+  "kind": "guided",
+  "layout": "traced: enlarged minecraft:block/chiseled_tuff_bricks_top from minecraft_1.21.1_client.jar",
+  "object": "minecraft:block/chiseled_tuff_bricks",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-block.json",
+  "prompt_sha256": "2921c0d3662ef515cc14682903f93b005dbf2b94f86c343e577c9e689e8ab58b",
+  "resource": "minecraft:block/chiseled_tuff_bricks_top",
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#guided",
+      "3f57f47f239a113544ec42e3dd07019791f21122994a3e420e15028c64f8c95c"
+    ],
+    [
+      "material",
+      "materials/stone.json",
+      "9cc35d0428ad8bf0c2bc84b261fc7c89c9757f4251f243abce25e0fd00e4d516"
+    ],
+    [
+      "family",
+      "families/architecture.masonry.json",
+      "048b1eccf3bc28a4501cd60ef9d892e3d83fe09271bd7504a2aabf0b1f9ec5dd"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/block/chiseled_tuff_bricks.json",
+      "828a9ff1c1ba0c856b54e5d1d8cab8ddff1666af2968cf71a2441b28712b2712"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/block/chiseled_tuff_bricks.json",
+      "656b3ef16f98fa0bc1f7a02541ce3b6f9005ecc52c8c346353924a300d9a7166"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/block/chiseled_tuff_bricks.json",
+      "fc04d90c178984a1646870bb93827b94e240a5ea98c8ec28b160db0e3aa0d968"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/block/chiseled_tuff_bricks.json",
+      "b264fb79532756e34a10be1f0bb986c0f73b69eb712732a70b524fa281accaa2"
+    ]
+  ],
+  "saved": "2026-12-24T12:58:54",
+  "sha256": "05f2b2b9c7705d713ea19fb47a9109419ce2c0a880740289e38530b6be5aca1b",
+  "size": [
+    1024,
+    1024
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:block/chiseled_tuff_bricks_top",
+  "tint": false,
+  "wrap": false
+}

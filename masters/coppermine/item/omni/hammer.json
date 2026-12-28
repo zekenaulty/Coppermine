@@ -1,0 +1,78 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.0,
+  "cell_sha256": "b0ee3bb9c39feb8798bd932bb01574370c7b458893ff77b45eb4a1d16f8de064",
+  "checks": {
+    "dark_intrusion": 0.0038,
+    "grid": 3.26,
+    "magenta": 0.001
+  },
+  "job": "9971bc41a64940ccf5222fb16a0b6ca2e21f1d539959c914272577e980c1ad26",
+  "kind": "guided",
+  "layout": "traced: enlarged coppermine:item/omni/hammer from coppermine",
+  "object": "coppermine:item/omni/hammer",
+  "origin": "coppermine",
+  "plan": "coppermine-item.json",
+  "prompt_sha256": "07bf947e04a56d5018971aec5d68669813f04318654037c26bc6ee0042be3c0f",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "coppermine:item/omni/hammer",
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#guided",
+      "3f57f47f239a113544ec42e3dd07019791f21122994a3e420e15028c64f8c95c"
+    ],
+    [
+      "material",
+      "materials/forged_iron.json",
+      "5f37adbc6eb5eac70f7d392fa67fe2ffe724f1e4074a74facb3db9e632442468"
+    ],
+    [
+      "material",
+      "materials/copper.json",
+      "11cdc0138aafca9f29cfa4e3bd57747be637ee9d6fa6a784d16d8dd0fb8269bd"
+    ],
+    [
+      "family",
+      "families/items.tools.json",
+      "8cf230c1e5f9265dee78f9ff918d6b4d7a562110c4259fe448297c70a5dd6d68"
+    ],
+    [
+      "object",
+      "descriptions/coppermine/item/omni/hammer.json",
+      "affd54fa6833b76ece48099f6a18c3df755e7d56411e866f449b229e807f4329"
+    ],
+    [
+      "face",
+      "descriptions/coppermine/item/omni/hammer.json",
+      "09057ef29fc6509b823a20e3c808bca12efe698d320fa33c93cd77b34e8830c1"
+    ],
+    [
+      "preserve",
+      "descriptions/coppermine/item/omni/hammer.json",
+      "849503279deff4e8a7a646c0e6e50e6b03694fb0b28f60510acdd39068bc538b"
+    ],
+    [
+      "avoid",
+      "descriptions/coppermine/item/omni/hammer.json",
+      "ad73e9f6b5159479cdaa9ea59255ae28b6cc05f61397ecbb55e8c5c824e0deb7"
+    ]
+  ],
+  "saved": "2026-12-23T16:04:47",
+  "sha256": "51988760d237c392fe5d42db81df98ad02819e24d8470b6fb1099be92e68fa8b",
+  "sheet": "coppermine-item-items.tools-guided-001",
+  "size": [
+    1024,
+    1024
+  ],
+  "style": "copper-canvas",
+  "target": "coppermine:item/omni/hammer",
+  "tint": false,
+  "wrap": false
+}

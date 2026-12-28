@@ -1,0 +1,80 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "checks": {
+    "dark_intrusion": 0.0028,
+    "grid": 1.1,
+    "magenta": 0.0
+  },
+  "job": "59fa02d190ebc96fb8346efbb99abfc6ef754635df1069879e0780f336c33a7b",
+  "kind": "door",
+  "layout": "traced: enlarged minecraft:block/oak_door_top from minecraft_1.21.1_client.jar",
+  "object": "minecraft:block/oak_door",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-block.json",
+  "prompt_sha256": "ed17f4ff496b38d6aef8130ce2240886f5d0b7ccd84f1b97bde837e878ac3417",
+  "resource": "minecraft:block/oak_door_top",
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#door_guided",
+      "f546cc0c873719958523cf3d30b9c54eb4f938f15b6908886151b48c7b06ff76"
+    ],
+    [
+      "material",
+      "materials/honey_oak.json",
+      "da69e63520ac56dfcbf1c043d784b4164fdea0fbe13552fd5d06217a5379c88a"
+    ],
+    [
+      "material",
+      "materials/forged_iron.json",
+      "5f37adbc6eb5eac70f7d392fa67fe2ffe724f1e4074a74facb3db9e632442468"
+    ],
+    [
+      "family",
+      "families/architecture.doors.json",
+      "0a917ceeb7cd9783f9c8877a0e00198f55039c0befbe31c939802b02e076acf2"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/block/oak_door.json",
+      "d1a5eeb40ff51b13fdaf3ba94e3cf0a53353795542a1596853f2b3371cbc1ed2"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/block/oak_door.json",
+      "c718aa58520eaa68596a9dd2c0a3eaac59bd80ed93242a8a503fc5adc87d131f"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/block/oak_door.json",
+      "4f9f97441271ec4ffbe76385f7d073ea777d31861f4489862788853b10a6e3e2"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/block/oak_door.json",
+      "415ccb546185ab354ce0aadb3ab6c08f92684a59abdaaf8a6390d8a4d2660ae6"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/block/oak_door.json",
+      "65a216b86da44320900d2c8bce650a2aa28c70d9615d0fa15b8c45b399b27c5a"
+    ]
+  ],
+  "saved": "2026-12-24T13:58:24",
+  "sha256": "6793a9cad6f75d440e4c2a8333a7db7d9319d87e242b147eae6fe308b730825e",
+  "size": [
+    1024,
+    1024
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:block/oak_door_top",
+  "tint": false,
+  "wrap": false
+}

@@ -1,0 +1,70 @@
+{
+  "alpha": false,
+  "anchors": [],
+  "calibrate": 0.5,
+  "checks": {
+    "dark_intrusion": 0.0007,
+    "grid": 0.9,
+    "magenta": 0.0
+  },
+  "job": "d71e777c7315cda471b2040f383e71c7a41b50724e1a892c37acc4ddae938bf0",
+  "kind": "guided",
+  "layout": "traced: enlarged create:block/bogey/belt_scroll from create-1.21.1-6.0.10.jar",
+  "object": "create:block/bogey/belt_scroll",
+  "origin": "create-1.21.1-6.0.10.jar",
+  "plan": "create-block.json",
+  "prompt_sha256": "b664b6f7a1bb210af090c5569322c17d6360e1f82d0f73cac75e0fd35a44b91e",
+  "resource": "create:block/bogey/belt_scroll",
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#guided",
+      "3f57f47f239a113544ec42e3dd07019791f21122994a3e420e15028c64f8c95c"
+    ],
+    [
+      "material",
+      "materials/leather.json",
+      "6cf481dbffede4207a65c52e0d076062e4d97ab6b3ef1265a7f700592181c1b3"
+    ],
+    [
+      "family",
+      "families/machinery.create.json",
+      "3f47bc5351c05e1d916dc482f2c20c0346b12ff5a69e7636f55d15e1095f4cd8"
+    ],
+    [
+      "object",
+      "descriptions/create/block/bogey/belt_scroll.json",
+      "f6e5fa5536b630511391c578950be2114e334b2fd90249e400492eceb971eae8"
+    ],
+    [
+      "face",
+      "descriptions/create/block/bogey/belt_scroll.json",
+      "fda779c476b15967ed36d44edfecc45fe050fdb4111f7efd368c2647f24a5aa3"
+    ],
+    [
+      "preserve",
+      "descriptions/create/block/bogey/belt_scroll.json",
+      "e72b1cec321ba720b53795f86c47222549b841645e45f897c61e45547840279f"
+    ],
+    [
+      "avoid",
+      "descriptions/create/block/bogey/belt_scroll.json",
+      "df09ee24f3afc6aabe447a701e68ac02767901604054383855942ceeb492823d"
+    ]
+  ],
+  "saved": "2026-12-23T15:38:32",
+  "sha256": "f2652a48ab849db7f0d7d9b3c987daf06f15fcc74fe41a2ca89c976ce0d1f892",
+  "size": [
+    1024,
+    1024
+  ],
+  "style": "copper-canvas",
+  "target": "create:block/bogey/belt_scroll",
+  "tint": false,
+  "wrap": false
+}

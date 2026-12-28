@@ -1,0 +1,95 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "canvas": "2048x2048",
+  "cell": 8,
+  "cell_sha256": "63af44d72386d61b32f4d10215efb08e13e644af591842d1b5342d4b0c778941",
+  "checks": {
+    "dark_intrusion": 0.0112,
+    "magenta": 0.0
+  },
+  "crop": [
+    703,
+    1385,
+    1343,
+    2025
+  ],
+  "grid": "3x3",
+  "job": "436b30c56e02a5cc48b955ddf6a158dd4f0fb7f5564d65b9ae797de8218f84d5",
+  "kind": "guided",
+  "layout": "traced: enlarged create:block/toolbox/orange from create-1.21.1-6.0.10.jar",
+  "object": "create:block/toolbox/orange",
+  "origin": "create-1.21.1-6.0.10.jar",
+  "plan": "create-block.json",
+  "prompt_sha256": "6b0a58befe245ec7d1a9e4efbc58fd859e5341a52d5f2486f839ba7c3b6fd0b1",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "create:block/toolbox/orange",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/honey_oak.json",
+      "da69e63520ac56dfcbf1c043d784b4164fdea0fbe13552fd5d06217a5379c88a"
+    ],
+    [
+      "material",
+      "materials/stained_timber.json",
+      "cc836f05ee98d210d80549aee51a5fa64954063a4a68d7028560dd6ff1fe588b"
+    ],
+    [
+      "material",
+      "materials/brass.json",
+      "7cd984435f6cf55e65b262703adee9b44398d34dac67680a30edf5db7e502123"
+    ],
+    [
+      "family",
+      "families/architecture.furnishing.json",
+      "b4fac39c09db5467cd04cdf7daa44bf66bae816da821c394fedfab45daed63b1"
+    ],
+    [
+      "object",
+      "descriptions/create/block/toolbox/orange.json",
+      "1866b819fb660e7f3674f9fb92c5058bf34f57aef3e17df65323c5344cf0ee10"
+    ],
+    [
+      "face",
+      "descriptions/create/block/toolbox/orange.json",
+      "77e179ea1f1f9b5cb1bf24c83cb780e9d67be0e8dc33399e35a46e1a6a32685e"
+    ],
+    [
+      "preserve",
+      "descriptions/create/block/toolbox/orange.json",
+      "fa0d5d1cf10d87443f16e3c3444a9d4e5417691027696e30137acb4b28b28b92"
+    ],
+    [
+      "avoid",
+      "descriptions/create/block/toolbox/orange.json",
+      "cdf9dd5402eae507f7cde0252f53c8e7668787aebd625733db65a00411cf973e"
+    ]
+  ],
+  "saved": "2026-12-23T13:48:14",
+  "sha256": "da579811278d02282b41c6d5a04d4560a25535ef3cffd98712119d82c5bb5c47",
+  "sheet": "create-block-architecture.furnishing-guided-004",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "create:block/toolbox/orange",
+  "tint": false,
+  "wrap": false
+}

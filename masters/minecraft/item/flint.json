@@ -1,0 +1,86 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "canvas": "2048x2048",
+  "cell": 1,
+  "cell_sha256": "5c606ccfb887cfec4453fbe0c8298ee64379420c5d853d7513466727ae7fc1bd",
+  "checks": {
+    "dark_intrusion": 0.004,
+    "grid": 1.03,
+    "magenta": 0.0
+  },
+  "crop": [
+    21,
+    21,
+    661,
+    661
+  ],
+  "grid": "3x3",
+  "job": "b0f6ec744a51c68370de22e6c7bb051db64eb34602467eb51dae8a04134e1d3d",
+  "kind": "silhouette",
+  "layout": "shape only: alpha of minecraft:item/flint from minecraft_1.21.1_client.jar",
+  "object": "minecraft:item/flint",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-item.json",
+  "prompt_sha256": "b4dcf5506e9cb921956d0765bd80ba597b328dd14296ad66b13215ea4606aea2",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "minecraft:item/flint",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/stone.json",
+      "9cc35d0428ad8bf0c2bc84b261fc7c89c9757f4251f243abce25e0fd00e4d516"
+    ],
+    [
+      "family",
+      "families/items.materials.json",
+      "107e0f7a7ddf955e0cffa23af6cda7b90806cc68bdf57684f43850e7cf123506"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/item/flint.json",
+      "4b09862a034d53aa01ec844347c6e1f57715a402831042d57a8471687d69b484"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/item/flint.json",
+      "93c0755eb51f17151ad6e4d0f7327fe5da127906170972c4f34f6aec5af2ac8d"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/item/flint.json",
+      "9876dd5a2555ee4233c348097c7f7fa26ae2a0790bddc1570f15903400a9f9e3"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/item/flint.json",
+      "841881d434390268b15cabba0b336598deec94f37121945b335fc25bc6b96eec"
+    ]
+  ],
+  "saved": "2026-12-24T06:52:24",
+  "sha256": "98ed3844dd47fb3a7793323b446de7740985c0549bb11d44ce3d7138c4cac704",
+  "sheet": "minecraft-item-items.materials-silhouette-004",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:item/flint",
+  "tint": false,
+  "wrap": false
+}

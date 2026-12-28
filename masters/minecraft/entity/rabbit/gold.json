@@ -1,0 +1,83 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "checks": {
+    "dark_intrusion": 0.0,
+    "face": {
+      "head": [
+        0.943,
+        0.943,
+        0,
+        0
+      ]
+    },
+    "grid": 1.74,
+    "magenta": 0.0113
+  },
+  "job": "cde2b716a1180e05aabed51ea9374be75ae7a9aff2eaa69c722259d9efb07d5b",
+  "kind": "guided",
+  "layout": "traced: enlarged minecraft:entity/rabbit/gold from minecraft_1.21.1_client.jar",
+  "object": "minecraft:entity/rabbit/gold",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-entity.json",
+  "prompt_sha256": "d80a237293c923f58111a998fb0808d21917470ff96e90e63ec795d25c7ae453",
+  "resource": "minecraft:entity/rabbit/gold",
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#guided",
+      "3f57f47f239a113544ec42e3dd07019791f21122994a3e420e15028c64f8c95c"
+    ],
+    [
+      "material",
+      "materials/gold.json",
+      "232afbfb7dbbad948613f6d9028fa93c20896f933cd7dd8304086c84c57090d0"
+    ],
+    [
+      "material",
+      "materials/organic.json",
+      "3f65a9e51304f74fc3789e2ec15919faa3f857d4358f4325303ca1fb5de6adf2"
+    ],
+    [
+      "family",
+      "families/creatures.beasts.json",
+      "c0573554242d6511c23f307f4912a1c23ce6a30873ec076928e625082489c60f"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/entity/rabbit/gold.json",
+      "1fea4a755defbc91ea79785bec6f6e025ce8a0ad6b2197ab74e98f7e245f15af"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/entity/rabbit/gold.json",
+      "cf415ba3f30a9a074f42f998d6372bb0a1600be9d30e29a54e77d7ede5c7749f"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/entity/rabbit/gold.json",
+      "8227337947ff1d4f4b853c74a52bfa57e629f594830f33ed328efc74780c1b0c"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/entity/rabbit/gold.json",
+      "bc5d90b47cf982d7faa5adb0ed64c0910685f05f5fec35c1457d4fa45c23cbf0"
+    ]
+  ],
+  "saved": "2026-12-25T02:57:22",
+  "sha256": "0ee6a2f216bd777c28c8ab02a73dc0208bd1b64cb6f035815b8e7651b3b4f025",
+  "size": [
+    1024,
+    1024
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:entity/rabbit/gold",
+  "tint": false,
+  "wrap": false
+}

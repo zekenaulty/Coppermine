@@ -1,0 +1,70 @@
+{
+  "alpha": false,
+  "anchors": [],
+  "calibrate": 0.6,
+  "checks": {
+    "dark_intrusion": 0.0,
+    "grid": 0.95,
+    "magenta": 0.0
+  },
+  "job": "5480cf5d5b074e41267fe43167d1f77afb74bc7b59897bb301b7f806b6ecc054",
+  "kind": "tile",
+  "layout": "none",
+  "object": "minecraft:block/light_blue_concrete_powder",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-block.json",
+  "prompt_sha256": "5af3aac19fbf6e53b26c951245beda439e938a0bb991ea58d30da179b81c9636",
+  "resource": "minecraft:block/light_blue_concrete_powder",
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#tile",
+      "4fa125ed97729cd7f3771356a2c41b57d564bc0ac6b6017c3423ebdc9077694b"
+    ],
+    [
+      "material",
+      "materials/fired_clay.json",
+      "b9b024f72620a2bbc780eef4c87b2933929fc39eebeed9978cc8c9d7c77e5e51"
+    ],
+    [
+      "family",
+      "families/terrain.loose.json",
+      "6bec83fc8da219b6ecfe61e8f390c585e163d35a99f7dbbeac818b84e71d1d6d"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/block/light_blue_concrete_powder.json",
+      "73dc7b2795bf365f9b3b58a60e5416082dc1bf9c36579f7729077fdcb4b23213"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/block/light_blue_concrete_powder.json",
+      "0635b18d5e02b277f0913f1a215a1b97a7eecdf1ccff4cd215e17b3396502635"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/block/light_blue_concrete_powder.json",
+      "b08a7fbbd4f3e542e21d5bbe65883df0a6b709709fd441b64b4a0974d153704c"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/block/light_blue_concrete_powder.json",
+      "64851525ed3d6bbaeb23da23a43d269cc21a7f0e69920357966f9b739c029f85"
+    ]
+  ],
+  "saved": "2026-12-24T13:40:57",
+  "sha256": "705fbff05d1d75110d4b88b71fed0dba9a98157f0585c6d78a79ca49f157694e",
+  "size": [
+    896,
+    896
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:block/light_blue_concrete_powder",
+  "tint": false,
+  "wrap": true
+}

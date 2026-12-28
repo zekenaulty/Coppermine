@@ -1,0 +1,86 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "canvas": "2048x2048",
+  "cell": 3,
+  "cell_sha256": "abd4a1a53a247245cbc6e5039999edb1b594e1f7b9b6a81a18e79c4c09eb7b93",
+  "checks": {
+    "dark_intrusion": 0.0046,
+    "grid": 1.14,
+    "magenta": 0.0
+  },
+  "crop": [
+    1385,
+    21,
+    2025,
+    661
+  ],
+  "grid": "3x3",
+  "job": "4a893b0399c375bfb049aed348d708a637fc612166a3de94933fe33ab9b5bc0a",
+  "kind": "silhouette",
+  "layout": "shape only: alpha of minecraft:item/flower_pot from minecraft_1.21.1_client.jar",
+  "object": "minecraft:block/flower_pot",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-block.json",
+  "prompt_sha256": "c42b34035fc22b36b487378b483d9f17319aa07bfbcad5dd713d8f6b9ef9b604",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "minecraft:item/flower_pot",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/fired_clay.json",
+      "b9b024f72620a2bbc780eef4c87b2933929fc39eebeed9978cc8c9d7c77e5e51"
+    ],
+    [
+      "family",
+      "families/architecture.furnishing.json",
+      "b4fac39c09db5467cd04cdf7daa44bf66bae816da821c394fedfab45daed63b1"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/block/flower_pot.json",
+      "7b4001cac8c9ce5b7724d216d62c307733e77505ae0a756a33f24d03abc7c671"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/block/flower_pot.json",
+      "a7642b8e7f5965df5c890a1b9d81e67f2863d9a1398db26dcf1b9676cf74ecdd"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/block/flower_pot.json",
+      "5122c00150a7333cfc80d13651996ebfc339cc716019a52b94c823943901676b"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/block/flower_pot.json",
+      "9788692e5760749aeccc0e9c2ae53f3e0625a0fbd2f4708b1e92b1b2ccc50131"
+    ]
+  ],
+  "saved": "2026-12-23T17:16:39",
+  "sha256": "1dcec17982f23fec799266447dd24416398d53737d64aac5905bc01ecd6dd7cb",
+  "sheet": "minecraft-block-architecture.furnishing-silhouette-001",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:item/flower_pot",
+  "tint": false,
+  "wrap": false
+}

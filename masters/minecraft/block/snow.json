@@ -1,0 +1,75 @@
+{
+  "alpha": false,
+  "anchors": [],
+  "calibrate": 0.6,
+  "checks": {
+    "dark_intrusion": 0.0,
+    "grid": 0.99,
+    "magenta": 0.0
+  },
+  "job": "62edd0b2473eda1486f6c9b81a2074277ebeddef719fe3cd011cbba9f9a75cd5",
+  "kind": "tile",
+  "layout": "none",
+  "object": "minecraft:block/snow",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-block.json",
+  "prompt_sha256": "d21f95e88069b359f962c21dee436176f89548316180ffa669470ea7850d6888",
+  "resource": "minecraft:block/snow",
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#tile",
+      "4fa125ed97729cd7f3771356a2c41b57d564bc0ac6b6017c3423ebdc9077694b"
+    ],
+    [
+      "material",
+      "materials/ice.json",
+      "4829591348dc81a4074e6d16003a9921f3c7614f7499c9190e8bacdf59c47467"
+    ],
+    [
+      "material",
+      "materials/wool.json",
+      "98d4179516d36221fdae925a0a0605cbfa0b8b3b3e80c29becde701123ee67b4"
+    ],
+    [
+      "family",
+      "families/terrain.loose.json",
+      "6bec83fc8da219b6ecfe61e8f390c585e163d35a99f7dbbeac818b84e71d1d6d"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/block/snow.json",
+      "f2cc4355aa60cd7ca1908d967a501582b90c855d424ac335a5ab7903c68f8d7a"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/block/snow.json",
+      "d4f8b9d3b0d0c48cc7cbf8746d5214d4c04bff58c76be37be0f5dae5221c1e7f"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/block/snow.json",
+      "0ae77a95f2e24c2823eafad2c9a7e68c44e0ebd95674bcdfb8c44b14a3e54d77"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/block/snow.json",
+      "92f5b8d9f7d8935624816e676ee5c068fbbf7b6f7ad1ee8b8d0c7a8361b3697a"
+    ]
+  ],
+  "saved": "2026-12-24T14:46:36",
+  "sha256": "20fe7b7d02925b5d826a9610737867b55e49ba897449ba7e2876643124a500ab",
+  "size": [
+    896,
+    896
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:block/snow",
+  "tint": false,
+  "wrap": true
+}

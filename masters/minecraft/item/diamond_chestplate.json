@@ -1,0 +1,91 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "canvas": "2048x2048",
+  "cell": 6,
+  "cell_sha256": "7003f47b7bd7efcd9f5c59606eb368296667765ceaebb512bdf987d547847df1",
+  "checks": {
+    "dark_intrusion": 0.0002,
+    "grid": 1.24,
+    "magenta": 0.0
+  },
+  "crop": [
+    1385,
+    703,
+    2025,
+    1343
+  ],
+  "grid": "3x3",
+  "job": "bf0562485a366e75d1c5f4caa16e97f8b0a0aa320ee13e2e7e1a3c66b03ef647",
+  "kind": "silhouette",
+  "layout": "shape only: alpha of minecraft:item/diamond_chestplate from minecraft_1.21.1_client.jar",
+  "object": "minecraft:item/diamond_chestplate",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-item.json",
+  "prompt_sha256": "4312720c8b9aa3771f3a17ce50e29037e93b629a5a99fbcdfb9968230bb75e13",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "minecraft:item/diamond_chestplate",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/crystal.json",
+      "830df3c362afe37f2fc0fb71c7b6f6d723b1dedb456305ee41b9aeb46ba4e59d"
+    ],
+    [
+      "material",
+      "materials/iron.json",
+      "a15bb43c4222acad11863976ba055ffc1dc1ff647170932a9b47be609a42c90e"
+    ],
+    [
+      "family",
+      "families/items.wearables.json",
+      "158247b0675dbbe9b8158d2936a1c8b7a9e54adc48a312845c01b7722c99c2c2"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/item/diamond_chestplate.json",
+      "f755ecccb17a356ea141a46a0e61f3630a4e5b3bf4f8ae68f1c6fafb4d6392b7"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/item/diamond_chestplate.json",
+      "a6a7e8ae5bcaa207f259c6a1812b9595095334751259af23d5a02718b3a9fb75"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/item/diamond_chestplate.json",
+      "ead6206c09cf36d588b8a6fafff3815ba68d91dbf436f21e234cc0ea707cd985"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/item/diamond_chestplate.json",
+      "a48b663e0cb8e4df5ffdbf21f3527fe47d842faa7ab2e061d8a57a4cbfff8f74"
+    ]
+  ],
+  "saved": "2026-12-24T06:53:07",
+  "sha256": "f8c213d94b99ccb5ed2772fbb2da55ee79e5bebe92dff5091aa6361588e961be",
+  "sheet": "minecraft-item-items.wearables-silhouette-001",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:item/diamond_chestplate",
+  "tint": false,
+  "wrap": false
+}

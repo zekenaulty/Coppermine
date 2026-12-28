@@ -1,0 +1,105 @@
+{
+  "alpha": false,
+  "anchors": [],
+  "calibrate": 0.5,
+  "canvas": "2048x2048",
+  "cell": 2,
+  "cell_sha256": "9b9c9d8729f486716b731ee9630367a57ed81f43532be7366effb1527aec4e8c",
+  "checks": {
+    "dark_intrusion": 0.0156,
+    "magenta": 0.0
+  },
+  "crop": [
+    703,
+    21,
+    1343,
+    661
+  ],
+  "grid": "3x3",
+  "job": "579d3772a95ac2428ffe5dd5ac3c3ced11778976fb319f4375c37f17e204b6ba",
+  "kind": "guided",
+  "layout": "traced: enlarged coppermine:block/advanced_heavy_water_mill_plate from coppermine",
+  "object": "coppermine:block/advanced_heavy_water_mill",
+  "origin": "coppermine",
+  "plan": "coppermine-block.json",
+  "prompt_sha256": "94bc5f23d4f56df4a5beed08d7c98eab8d8947d143dbd45abf43ab20f8b44f53",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "coppermine:block/advanced_heavy_water_mill_plate",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/andesite_alloy.json",
+      "9e630f713954d004f41b5a320b8c5ad8e560d5ecff1d574123218370e16201cf"
+    ],
+    [
+      "material",
+      "materials/brass.json",
+      "7cd984435f6cf55e65b262703adee9b44398d34dac67680a30edf5db7e502123"
+    ],
+    [
+      "material",
+      "materials/copper.json",
+      "11cdc0138aafca9f29cfa4e3bd57747be637ee9d6fa6a784d16d8dd0fb8269bd"
+    ],
+    [
+      "material",
+      "materials/forged_iron.json",
+      "5f37adbc6eb5eac70f7d392fa67fe2ffe724f1e4074a74facb3db9e632442468"
+    ],
+    [
+      "material",
+      "materials/stained_timber.json",
+      "cc836f05ee98d210d80549aee51a5fa64954063a4a68d7028560dd6ff1fe588b"
+    ],
+    [
+      "family",
+      "families/machinery.create.json",
+      "3f47bc5351c05e1d916dc482f2c20c0346b12ff5a69e7636f55d15e1095f4cd8"
+    ],
+    [
+      "object",
+      "descriptions/coppermine/block/advanced_heavy_water_mill.json",
+      "c1eba8c4804ff2ffb17cf3d4be3d143e1ba62a6b58459fecad2c5f6ec4d34d51"
+    ],
+    [
+      "face",
+      "descriptions/coppermine/block/advanced_heavy_water_mill.json",
+      "48b1e163a156b0e56724be06dbec5815c3f68c94e2a567cafe58a4fca652f60e"
+    ],
+    [
+      "preserve",
+      "descriptions/coppermine/block/advanced_heavy_water_mill.json",
+      "a46841c291a32d7d9ba4da89fc76300f4f8a979e71207f543fdf618fb8c058cf"
+    ],
+    [
+      "avoid",
+      "descriptions/coppermine/block/advanced_heavy_water_mill.json",
+      "0bb4c7340cba9974570cd208d074220e8f48a225c03ea677b8a17e2b9c359c63"
+    ]
+  ],
+  "saved": "2026-12-23T10:02:09",
+  "sha256": "21ba43739ca8ebbc0293cdb4fd2e02b88ba59b55163d91871e50aafe2f9563c3",
+  "sheet": "coppermine-block-machinery.create-guided-001",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "coppermine:block/advanced_heavy_water_mill_plate",
+  "tint": false,
+  "wrap": false
+}

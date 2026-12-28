@@ -1,0 +1,96 @@
+{
+  "alpha": false,
+  "anchors": [],
+  "calibrate": 0.5,
+  "canvas": "2048x2048",
+  "cell": 8,
+  "cell_sha256": "636ba7340e1d537626aec4ee3e3baf9a7d1330c75b5f5992b432832bb318cbf7",
+  "checks": {
+    "dark_intrusion": 0.0178,
+    "grid": 1.81,
+    "magenta": 0.0
+  },
+  "crop": [
+    703,
+    1385,
+    1343,
+    2025
+  ],
+  "grid": "3x3",
+  "job": "8ada85b8d31065461476b043cfad6be94eaf427751b0e1abf5a268e92f4454d8",
+  "kind": "guided",
+  "layout": "traced: enlarged create:block/andesite_casing_very_short from create-1.21.1-6.0.10.jar",
+  "object": "create:block/andesite_casing_very_short",
+  "origin": "create-1.21.1-6.0.10.jar",
+  "plan": "create-block.json",
+  "prompt_sha256": "b5d9440e52694f2635996247f327dcb3667e2b65d7fa7763b0257ee40b4fb6e1",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "create:block/andesite_casing_very_short",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/andesite_alloy.json",
+      "9e630f713954d004f41b5a320b8c5ad8e560d5ecff1d574123218370e16201cf"
+    ],
+    [
+      "material",
+      "materials/stone.json",
+      "9cc35d0428ad8bf0c2bc84b261fc7c89c9757f4251f243abce25e0fd00e4d516"
+    ],
+    [
+      "material",
+      "materials/forged_iron.json",
+      "5f37adbc6eb5eac70f7d392fa67fe2ffe724f1e4074a74facb3db9e632442468"
+    ],
+    [
+      "family",
+      "families/machinery.create.json",
+      "3f47bc5351c05e1d916dc482f2c20c0346b12ff5a69e7636f55d15e1095f4cd8"
+    ],
+    [
+      "object",
+      "descriptions/create/block/andesite_casing_very_short.json",
+      "64badd709f305f665325e81860a2799218dd490c2037316590820978722b0612"
+    ],
+    [
+      "face",
+      "descriptions/create/block/andesite_casing_very_short.json",
+      "b6e29a6340c40bca2004fdcf9a30383e41d6382b0dfcbe4c021ea7536af9bdbc"
+    ],
+    [
+      "preserve",
+      "descriptions/create/block/andesite_casing_very_short.json",
+      "9b24bb0ac24cba7d23253244304bd1c60e83e1f4935d483acaa2c5905b7dee03"
+    ],
+    [
+      "avoid",
+      "descriptions/create/block/andesite_casing_very_short.json",
+      "be0ac8d859c159f9e9bee28bdc5c6f58c0afce44e10013fa9f84781d92cc9b2b"
+    ]
+  ],
+  "saved": "2026-12-23T15:42:58",
+  "sha256": "49513d4d2cdaa55f5d658278088487aece4de890cbc7b785b3d85b8bd7bfe5b2",
+  "sheet": "create-block-machinery.create-guided-001",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "create:block/andesite_casing_very_short",
+  "tint": false,
+  "wrap": false
+}

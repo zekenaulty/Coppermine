@@ -1,0 +1,91 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "canvas": "2048x2048",
+  "cell": 4,
+  "cell_sha256": "6bfa32c3c046faa3f2fd181e3ef1704ed8826cae0e9a27557c2b541918faa077",
+  "checks": {
+    "dark_intrusion": 0.0002,
+    "grid": 1.03,
+    "magenta": 0.0
+  },
+  "crop": [
+    21,
+    703,
+    661,
+    1343
+  ],
+  "grid": "3x3",
+  "job": "ce1833e3f54e49996257c36f938a67d465893285ae52f2aa480296b12890baa9",
+  "kind": "silhouette",
+  "layout": "shape only: alpha of minecraft:item/white_dye from minecraft_1.21.1_client.jar",
+  "object": "minecraft:item/white_dye",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-item.json",
+  "prompt_sha256": "c6db789fe602e34dfb45e2b57b47d38985c66aad23226da642d14d872ca805d8",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "minecraft:item/white_dye",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/paper.json",
+      "fc6587d65701466ae5e33bb4fceaa91f298f3b254c4f9a31fda2434f82c8e02f"
+    ],
+    [
+      "material",
+      "materials/stone.json",
+      "9cc35d0428ad8bf0c2bc84b261fc7c89c9757f4251f243abce25e0fd00e4d516"
+    ],
+    [
+      "family",
+      "families/items.materials.json",
+      "107e0f7a7ddf955e0cffa23af6cda7b90806cc68bdf57684f43850e7cf123506"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/item/white_dye.json",
+      "e869f503179d5623e9fd18f8ba6ec0fef8c92ee04693234f80d2a8967dcf178e"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/item/white_dye.json",
+      "879a1b8150457d419f6eea07c5991ec1ede2ae3344054aff79ab394aaec41591"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/item/white_dye.json",
+      "55636b7ea094d271c5ba110668873936b9917631dfd2d07fa03927612d701fb9"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/item/white_dye.json",
+      "8a7f94508e60cf62b94100a2cbd6918d9a4ab157345c2d958873602d88a455b0"
+    ]
+  ],
+  "saved": "2026-12-24T06:52:42",
+  "sha256": "29a5c4c363e7eeff4f2fbe4c19368611d37df814763bc19a64d2f59f94b3b29b",
+  "sheet": "minecraft-item-items.materials-silhouette-008",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:item/white_dye",
+  "tint": false,
+  "wrap": false
+}

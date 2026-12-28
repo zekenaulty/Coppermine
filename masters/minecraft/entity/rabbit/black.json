@@ -1,0 +1,78 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "checks": {
+    "dark_intrusion": 0.0008,
+    "face": {
+      "head": [
+        0.615,
+        0.615,
+        0,
+        0
+      ]
+    },
+    "grid": 4.66,
+    "magenta": 0.0054
+  },
+  "job": "3b419506950f16398149b63b897fe67155961fb963d2b62c6d1a32fbb8da76ea",
+  "kind": "guided",
+  "layout": "face-work sheet: faces of minecraft:entity/rabbit/black from minecraft_1.21.1_client.jar, packed back to their UVs",
+  "object": "minecraft:entity/rabbit/black",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-entity.json",
+  "prompt_sha256": "6534ac6cdb1284aa5e5dac546e0cd9fdf900e263e4ba225ed749d714ed4060b3",
+  "resource": "minecraft:entity/rabbit/black",
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#facesheet",
+      "634de95f650ecf3c24ed29a2c3dd3814dd4cfd7e93f980c1f73717930b8ed071"
+    ],
+    [
+      "material",
+      "materials/hide.json",
+      "c855671f1338fd5f37ffa47d3ed9063059b5fc63df32cd063879e86298c0740a"
+    ],
+    [
+      "family",
+      "families/creatures.beasts.json",
+      "c0573554242d6511c23f307f4912a1c23ce6a30873ec076928e625082489c60f"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/entity/rabbit/black.json",
+      "5f7e5a9022add7200a5d8689fb38aba7b96f51c9d01dbd3e28a8de0ee5e5d62a"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/entity/rabbit/black.json",
+      "a82d3a4cb87be32fcab6b9b77618f3cfde49aa3ed30414e02481392b9ff67f2a"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/entity/rabbit/black.json",
+      "f32327c374847888510e918c14383628b7bf6abf3eac80e99ba401c8cc8bda44"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/entity/rabbit/black.json",
+      "a38a3fc4a84022dc30a5f7cb41a808b105e75b506394ea4f24cbad75a16f43ec"
+    ]
+  ],
+  "saved": "2026-12-25T04:03:08",
+  "sha256": "190cbd59ef21f6bed01c9205c6488daebe5ce614d0fe1f929b81ad8ca4bcff74",
+  "size": [
+    1024,
+    1024
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:entity/rabbit/black",
+  "tint": false,
+  "wrap": false
+}

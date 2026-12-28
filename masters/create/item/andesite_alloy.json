@@ -1,0 +1,86 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "canvas": "2048x2048",
+  "cell": 1,
+  "cell_sha256": "ef57fd5d5cd2260b920d942374ac956217a118700658203ca076e27541a97f49",
+  "checks": {
+    "dark_intrusion": 0.0002,
+    "grid": 1.2,
+    "magenta": 0.0
+  },
+  "crop": [
+    21,
+    21,
+    661,
+    661
+  ],
+  "grid": "3x3",
+  "job": "9b82858a321994df24f466b7fd233dcacef11ef10ea2d754890b1cc21355a618",
+  "kind": "silhouette",
+  "layout": "shape only: alpha of create:item/andesite_alloy from create-1.21.1-6.0.10.jar",
+  "object": "create:item/andesite_alloy",
+  "origin": "create-1.21.1-6.0.10.jar",
+  "plan": "create-item.json",
+  "prompt_sha256": "75e47d49e732dae076b78a5c191b1a3388456ec19d62a32d6116c55aef0d3ba0",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "create:item/andesite_alloy",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/andesite_alloy.json",
+      "9e630f713954d004f41b5a320b8c5ad8e560d5ecff1d574123218370e16201cf"
+    ],
+    [
+      "family",
+      "families/items.materials.json",
+      "107e0f7a7ddf955e0cffa23af6cda7b90806cc68bdf57684f43850e7cf123506"
+    ],
+    [
+      "object",
+      "descriptions/create/item/andesite_alloy.json",
+      "91850ad67eb2040ffb4994d17bf4e823f9a9a3b8fa8e4457f80ea801edf3a4d7"
+    ],
+    [
+      "face",
+      "descriptions/create/item/andesite_alloy.json",
+      "04b9e06e063e9b9026888216259c225075358066998f086a594e3d76c088ec88"
+    ],
+    [
+      "preserve",
+      "descriptions/create/item/andesite_alloy.json",
+      "24ded6a99dd34890c8b1aeaee1b5ca286913140bfae72e580effcdcf278b4daa"
+    ],
+    [
+      "avoid",
+      "descriptions/create/item/andesite_alloy.json",
+      "fdde9acb52840a5e84473a9d9c61c4b1cd0580d08daf8879e754bf0ff371dbcd"
+    ]
+  ],
+  "saved": "2026-12-23T16:12:32",
+  "sha256": "461a46eee851845c025c8f37d0df41f34d66e7d50000f981bb6759251d2cb47a",
+  "sheet": "create-item-items.materials-silhouette-001",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "create:item/andesite_alloy",
+  "tint": false,
+  "wrap": false
+}

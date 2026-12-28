@@ -1,0 +1,160 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "checks": {
+    "dark_intrusion": 0.0001,
+    "face": {
+      "head": [
+        0.174,
+        0.381,
+        1,
+        -1
+      ],
+      "head 2": [
+        0.994,
+        0.994,
+        0,
+        0
+      ]
+    },
+    "grid": 2.05,
+    "magenta": 0.0258
+  },
+  "job": "af97be5d016343c43a624e552c5d59c81f22f8cc7c0ba7adf7720ea8d338de0e",
+  "kind": "guided",
+  "layout": "face-work sheet: faces of minecraft:entity/cat/red from minecraft_1.21.1_client.jar, packed back to their UVs",
+  "object": "minecraft:entity/cat/red",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-entity.json",
+  "prompt_sha256": "81714973286a6cb54d169f2e4fa40d200b96c4aaf3502323d44186fe63618f98",
+  "repairs": [
+    {
+      "cells": [
+        [
+          "red head top",
+          [
+            5,
+            0,
+            10,
+            5
+          ],
+          [
+            828,
+            12,
+            180,
+            180
+          ]
+        ],
+        [
+          "red head right",
+          [
+            0,
+            5,
+            5,
+            9
+          ],
+          [
+            12,
+            234,
+            180,
+            144
+          ]
+        ],
+        [
+          "red head front",
+          [
+            5,
+            5,
+            10,
+            9
+          ],
+          [
+            216,
+            234,
+            180,
+            144
+          ]
+        ],
+        [
+          "red head left",
+          [
+            10,
+            5,
+            15,
+            9
+          ],
+          [
+            420,
+            234,
+            180,
+            144
+          ]
+        ]
+      ],
+      "job": "8e567423dcdbe137805cc9b81e806d8aa28eef0cd22341d13031570474ee2641",
+      "mask": "50082a2aba38ab72601619db788736a4434d9b876b804bf95ce899e61ba73874",
+      "spec": "cat-head-sides",
+      "time": "2026-12-25T08:20:44",
+      "words": "In each cat's head top, head right and head left cells, paint the top and sides of that cat's head as plain fur that continues the colours, markings and lighting of its own front cell, with no ear, ear tip, inner-ear pink, eye or second face on them: each cat's ears are separate small boxes standing on top of its head. Keep every cat's own coat."
+    }
+  ],
+  "resource": "minecraft:entity/cat/red",
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#facesheet",
+      "634de95f650ecf3c24ed29a2c3dd3814dd4cfd7e93f980c1f73717930b8ed071"
+    ],
+    [
+      "material",
+      "materials/hide.json",
+      "c855671f1338fd5f37ffa47d3ed9063059b5fc63df32cd063879e86298c0740a"
+    ],
+    [
+      "material",
+      "materials/organic.json",
+      "3f65a9e51304f74fc3789e2ec15919faa3f857d4358f4325303ca1fb5de6adf2"
+    ],
+    [
+      "family",
+      "families/creatures.beasts.json",
+      "c0573554242d6511c23f307f4912a1c23ce6a30873ec076928e625082489c60f"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/entity/cat/red.json",
+      "eb6ea75374676632d6617a0e32ebe45db06d68a71e213566a8896c32a5b43189"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/entity/cat/red.json",
+      "60fdf1102ba66a9b4d8a7266585fcfdf8fc47b72c89c4fd013fd1573d8059377"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/entity/cat/red.json",
+      "2cfa6df44ce5c2e9b7e8fc929ea7c000751740017f495aff08f34b08a44645d3"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/entity/cat/red.json",
+      "943fce602785de139f3ee8837a3a5b435cf09ccd95fbcc1d46e3a15d41b17eda"
+    ]
+  ],
+  "saved": "2026-12-25T08:20:44",
+  "sha256": "3fbdd3441b43fd15352a6fdae6d6911b24374593128389c43558ed9561906694",
+  "size": [
+    1024,
+    1024
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:entity/cat/red",
+  "tint": false,
+  "wrap": false
+}

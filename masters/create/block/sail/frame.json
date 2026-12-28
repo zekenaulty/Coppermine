@@ -1,0 +1,70 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "checks": {
+    "dark_intrusion": 0.0009,
+    "grid": 1.41,
+    "magenta": 0.0
+  },
+  "job": "304d06c08741e5e01cc3e9dded7102dfe4cd0d8a26ed8eb627cd093654584e8f",
+  "kind": "guided",
+  "layout": "traced: enlarged create:block/sail/frame from create-1.21.1-6.0.10.jar",
+  "object": "create:block/sail/frame",
+  "origin": "create-1.21.1-6.0.10.jar",
+  "plan": "create-block.json",
+  "prompt_sha256": "93e2ee345874702b3aebae2e909fa8ad76be4a1da935e0e042dac1d088e8f711",
+  "resource": "create:block/sail/frame",
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#guided",
+      "3f57f47f239a113544ec42e3dd07019791f21122994a3e420e15028c64f8c95c"
+    ],
+    [
+      "material",
+      "materials/honey_oak.json",
+      "da69e63520ac56dfcbf1c043d784b4164fdea0fbe13552fd5d06217a5379c88a"
+    ],
+    [
+      "family",
+      "families/architecture.planks.json",
+      "5479b9891f9b4cd95c956c27971501eb7c2ac1a5dad1cf9dfc825b330147121f"
+    ],
+    [
+      "object",
+      "descriptions/create/block/sail/frame.json",
+      "5600399d95f693f86510f4051ba92a325322f193d6299ba1cef265a6f6dcb0fb"
+    ],
+    [
+      "face",
+      "descriptions/create/block/sail/frame.json",
+      "bac16bd96cd46fbdb993e463ab55dbfe320113549868790b710c21a0e8b94c02"
+    ],
+    [
+      "preserve",
+      "descriptions/create/block/sail/frame.json",
+      "9a3466902efcdf468c9d47158787c13e1b9520bbda1b48ba57168c0e59641f7f"
+    ],
+    [
+      "avoid",
+      "descriptions/create/block/sail/frame.json",
+      "c93cc120dc2187cd4eeeb22051924fa7a4e75e1902dcac043265e0b0e777f059"
+    ]
+  ],
+  "saved": "2026-12-23T15:41:16",
+  "sha256": "efe1f248e1cd23d19c925c9f31896eaae5e46d2b26e3fdfb852253801a78a84d",
+  "size": [
+    1024,
+    1024
+  ],
+  "style": "copper-canvas",
+  "target": "create:block/sail/frame",
+  "tint": false,
+  "wrap": false
+}

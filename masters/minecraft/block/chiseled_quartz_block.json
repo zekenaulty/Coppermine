@@ -1,0 +1,70 @@
+{
+  "alpha": false,
+  "anchors": [],
+  "calibrate": 0.6,
+  "checks": {
+    "dark_intrusion": 0.0,
+    "grid": 1.73,
+    "magenta": 0.0
+  },
+  "job": "0e2286f406f5f87190dc6ad7cfd4911b603b2aa1224bd55f6ad1b22c203e07db",
+  "kind": "guided",
+  "layout": "traced: enlarged minecraft:block/chiseled_quartz_block from minecraft_1.21.1_client.jar",
+  "object": "minecraft:block/chiseled_quartz_block",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-block.json",
+  "prompt_sha256": "1633d508ba595f792a21c12fdecacf54dee6f2fd20c7c4e228a2f2359ad770db",
+  "resource": "minecraft:block/chiseled_quartz_block",
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#guided",
+      "3f57f47f239a113544ec42e3dd07019791f21122994a3e420e15028c64f8c95c"
+    ],
+    [
+      "material",
+      "materials/stone.json",
+      "9cc35d0428ad8bf0c2bc84b261fc7c89c9757f4251f243abce25e0fd00e4d516"
+    ],
+    [
+      "family",
+      "families/architecture.masonry.json",
+      "048b1eccf3bc28a4501cd60ef9d892e3d83fe09271bd7504a2aabf0b1f9ec5dd"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/block/chiseled_quartz_block.json",
+      "72f5dc0d07d0128fefd79b046bc3e5c1ebb2519a562e942a3225e77995a5e6f5"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/block/chiseled_quartz_block.json",
+      "2cc0bcbb3f2adb7e197f47bee01afe2b6d7103f896740da3ea9b6af5a18b9508"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/block/chiseled_quartz_block.json",
+      "b27e9376e5885b9653d1886215ea91d34990a0b0586d3b5a25633c28f8381193"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/block/chiseled_quartz_block.json",
+      "03547389113035cf3f7609b6c92724acc2003080d515a05870697fd10943f111"
+    ]
+  ],
+  "saved": "2026-12-24T12:58:46",
+  "sha256": "2d3019902fabe7551e65586891d465a2a687761b38964912672f97eb49c1dee9",
+  "size": [
+    1024,
+    1024
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:block/chiseled_quartz_block",
+  "tint": false,
+  "wrap": false
+}

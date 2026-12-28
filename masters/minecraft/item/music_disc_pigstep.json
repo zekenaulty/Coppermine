@@ -1,0 +1,96 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "canvas": "2048x2048",
+  "cell": 6,
+  "cell_sha256": "26274577ff666d74bbe413a206dfdeb6a61c27ddbc68f7a3a516f4ea16694fc7",
+  "checks": {
+    "dark_intrusion": 0.0003,
+    "grid": 0.99,
+    "magenta": 0.0
+  },
+  "crop": [
+    1385,
+    703,
+    2025,
+    1343
+  ],
+  "grid": "3x3",
+  "job": "64862f4be3a7270bbff8706d48e38d9cb8f0d630bdd082722c5b1df9a026437b",
+  "kind": "silhouette",
+  "layout": "shape only: alpha of minecraft:item/music_disc_pigstep from minecraft_1.21.1_client.jar",
+  "object": "minecraft:item/music_disc_pigstep",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-item.json",
+  "prompt_sha256": "e1a5566e4bf6b3f7555a6d14229092c09ca1b0b0d0a105475d41ce4e0278f198",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "minecraft:item/music_disc_pigstep",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/leather.json",
+      "6cf481dbffede4207a65c52e0d076062e4d97ab6b3ef1265a7f700592181c1b3"
+    ],
+    [
+      "material",
+      "materials/gold.json",
+      "232afbfb7dbbad948613f6d9028fa93c20896f933cd7dd8304086c84c57090d0"
+    ],
+    [
+      "material",
+      "materials/iron.json",
+      "a15bb43c4222acad11863976ba055ffc1dc1ff647170932a9b47be609a42c90e"
+    ],
+    [
+      "family",
+      "families/items.goods.json",
+      "fe38228cf4e4ad37b7834be5edbae2daa6dca16654cdb88f0f900aab11ca3756"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/item/music_disc_pigstep.json",
+      "80a61a0525da107b31ac3f79bfa77e05e26557c1674b7860bdbd6ba9ddb34854"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/item/music_disc_pigstep.json",
+      "905273057b030345bdd04b300c5009df45eb1d62878b276450b419b04764a304"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/item/music_disc_pigstep.json",
+      "a467d937df015d88d5248928617c3fceb90ad360c482df03cd61b8b215d922a7"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/item/music_disc_pigstep.json",
+      "4ced6a5aeb82cecab0b90066c11e031900ccbde37cb2b095f6ec5b49757a7a3e"
+    ]
+  ],
+  "saved": "2026-12-24T06:51:35",
+  "sha256": "cb184d8fa1d22f1094999ed1a8c1fc5ae33453cceae0511813838c3017cb6010",
+  "sheet": "minecraft-item-items.goods-silhouette-020",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:item/music_disc_pigstep",
+  "tint": false,
+  "wrap": false
+}

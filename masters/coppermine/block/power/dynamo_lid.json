@@ -1,0 +1,90 @@
+{
+  "alpha": false,
+  "anchors": [],
+  "calibrate": 0.0,
+  "canvas": "2048x2048",
+  "cell": 6,
+  "cell_sha256": "b07ee966d55a90e7b38cd9d8c1f4a6f613ef61522c4a9f7d2173758b14f02d35",
+  "checks": {
+    "dark_intrusion": 0.0078,
+    "magenta": 0.0
+  },
+  "crop": [
+    1385,
+    703,
+    2025,
+    1343
+  ],
+  "grid": "3x3",
+  "job": "469e5752e2128db7d4e07fc0b9b52f22bb08484bb8c697653f1629ffbc1de6fd",
+  "kind": "guided",
+  "layout": "traced: enlarged coppermine:block/power/dynamo_lid from coppermine",
+  "object": "coppermine:block/power/dynamo_lid",
+  "origin": "coppermine",
+  "plan": "coppermine-block.json",
+  "prompt_sha256": "1f5c0e797251eba19180e2d452daddb2141f078ed665da97eaa5024e07be33b2",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "coppermine:block/power/dynamo_lid",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/copper.json",
+      "11cdc0138aafca9f29cfa4e3bd57747be637ee9d6fa6a784d16d8dd0fb8269bd"
+    ],
+    [
+      "material",
+      "materials/forged_iron.json",
+      "5f37adbc6eb5eac70f7d392fa67fe2ffe724f1e4074a74facb3db9e632442468"
+    ],
+    [
+      "family",
+      "families/machinery.coppermine.json",
+      "488a55c9ae595f3bb1669245ce8a7f18ed9da43fe9570c2dc5840dfa693782ef"
+    ],
+    [
+      "object",
+      "descriptions/coppermine/block/power/dynamo_lid.json",
+      "b49990707d56ed723c9c3c5346aa51b74069b7327807a021348cb91d9a4214af"
+    ],
+    [
+      "face",
+      "descriptions/coppermine/block/power/dynamo_lid.json",
+      "b0b2069f9f91fdf77bc2840b52edac9b4a41dab65e6c77fa4824ba21ca986b9d"
+    ],
+    [
+      "preserve",
+      "descriptions/coppermine/block/power/dynamo_lid.json",
+      "f339625a0a026f7677b666f0d9c12b2acfec34f29a501de68c5ede62b7454d5c"
+    ],
+    [
+      "avoid",
+      "descriptions/coppermine/block/power/dynamo_lid.json",
+      "e2f844ea4418fdb3eb202186ed54ccc2a179603a07a7b201b0309ce6b6ae6b7a"
+    ]
+  ],
+  "saved": "2026-12-23T09:59:23",
+  "sha256": "a2dccfb4b4f2a87717d8e70ae30a0777c3f2d5d0779854f19a88dbfd84707a3c",
+  "sheet": "coppermine-block-machinery.coppermine-guided-007",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "coppermine:block/power/dynamo_lid",
+  "tint": false,
+  "wrap": false
+}

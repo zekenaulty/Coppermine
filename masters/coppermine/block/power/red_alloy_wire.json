@@ -1,0 +1,82 @@
+{
+  "alpha": false,
+  "anchors": [],
+  "calibrate": 0.0,
+  "cell_sha256": "d73ba9d4388405316de960ad53dcf62df34896d612e1c508a6feaa537a904caf",
+  "checks": {
+    "dark_intrusion": 0.0,
+    "magenta": 0.0
+  },
+  "job": "ce1fb4f523a17eebb2143da8b662bf9bd44afdd23f8d10ce94ff784b79090b01",
+  "kind": "guided",
+  "layout": "traced: enlarged coppermine:block/power/red_alloy_wire from coppermine",
+  "object": "coppermine:block/red_alloy_wire",
+  "origin": "coppermine",
+  "plan": "coppermine-block.json",
+  "prompt_sha256": "ed91e60fc0985b000db20151e268c35b80c481a1fe6d44946accefab2955fe28",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "coppermine:block/power/red_alloy_wire",
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#guided",
+      "3f57f47f239a113544ec42e3dd07019791f21122994a3e420e15028c64f8c95c"
+    ],
+    [
+      "material",
+      "materials/redstone.json",
+      "2a32cbff77877b3957547ed0dc7c29cf6eb8f5c701435fc885568bb32892712a"
+    ],
+    [
+      "material",
+      "materials/brass.json",
+      "7cd984435f6cf55e65b262703adee9b44398d34dac67680a30edf5db7e502123"
+    ],
+    [
+      "material",
+      "materials/gold.json",
+      "232afbfb7dbbad948613f6d9028fa93c20896f933cd7dd8304086c84c57090d0"
+    ],
+    [
+      "family",
+      "families/mechanisms.redstone.json",
+      "3c5cd321feec61eb2db3dfe00bfbbda18566113eefe8ee6f5a7023bc8d837c9c"
+    ],
+    [
+      "object",
+      "descriptions/coppermine/block/red_alloy_wire.json",
+      "e0e43b696d0ae24547868d04357e535ef6355cf65c0b685d85455a90ded38bcd"
+    ],
+    [
+      "face",
+      "descriptions/coppermine/block/red_alloy_wire.json",
+      "927da50602424ff77d0d0bf54ed0fb960fa773e7607931b48a5f80f92bbe6faa"
+    ],
+    [
+      "preserve",
+      "descriptions/coppermine/block/red_alloy_wire.json",
+      "4b3b733d399819366dfb205767289302adae9545d30406ce93c43f034ae3dd64"
+    ],
+    [
+      "avoid",
+      "descriptions/coppermine/block/red_alloy_wire.json",
+      "7b7211d480c9f8046be10c057141f1694bba21baa6ec4e3e1a07e96e20c9743e"
+    ]
+  ],
+  "saved": "2026-12-23T10:03:39",
+  "sha256": "45f9d7274bfaf987d59ce1a497de2052c17b728ed5ee66a28717a12d49c70637",
+  "sheet": "coppermine-block-mechanisms.redstone-guided-001",
+  "size": [
+    1024,
+    1024
+  ],
+  "style": "copper-canvas",
+  "target": "coppermine:block/power/red_alloy_wire",
+  "tint": false,
+  "wrap": false
+}

@@ -1,0 +1,91 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "canvas": "2048x2048",
+  "cell": 2,
+  "cell_sha256": "e64dc4cc17c73685b166d0754715fa3ba370feeb9934331d2649bcfcc6951cb3",
+  "checks": {
+    "dark_intrusion": 0.0297,
+    "grid": 0.94,
+    "magenta": 0.0
+  },
+  "crop": [
+    703,
+    21,
+    1343,
+    661
+  ],
+  "grid": "3x3",
+  "job": "d93c5bd547dcf9ca122e90bec3bdc8c052b0021e037d58285509aaafec3a1b98",
+  "kind": "tile",
+  "layout": "none",
+  "object": "minecraft:block/oak_leaves",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-block.json",
+  "prompt_sha256": "65c8977436db69860110e45f6fb84847a9870707875f0e3755f794cdbec361c2",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "minecraft:block/oak_leaves",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/foliage.json",
+      "cd67f409b3b28669f05f8d21407f5b49cb541c62ecbf99162de49ee11c4ac836"
+    ],
+    [
+      "material",
+      "materials/organic.json",
+      "3f65a9e51304f74fc3789e2ec15919faa3f857d4358f4325303ca1fb5de6adf2"
+    ],
+    [
+      "family",
+      "families/flora.leaves.json",
+      "057478bb241e601bc751bb4e6ff609667f85daa3cde1c84b184e549cf13748e0"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/block/oak_leaves.json",
+      "9315a20ac52d34071596e290edee8d6d87a9d51f1ea7f090026d1cae378faa9f"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/block/oak_leaves.json",
+      "0b8e95cd1ee15a392d228240f6a0b008648f94c58b271ea0b3e9169a3114b86e"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/block/oak_leaves.json",
+      "642702b19029c14cd71263f5eccd9c978348061947c4af877f82e7a5941f3694"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/block/oak_leaves.json",
+      "9f76bd7ff04444bd5f26d93430e2a823431961bbe7aa09390c718dfdac11ab0c"
+    ]
+  ],
+  "saved": "2026-12-24T15:35:16",
+  "sha256": "08fae6c03b8d6f96db7a7d6e476da1b24883673fd3a09fcb071cfbe7244e432b",
+  "sheet": "minecraft-block-flora.leaves-tile-002",
+  "size": [
+    560,
+    560
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:block/oak_leaves",
+  "tint": true,
+  "wrap": true
+}

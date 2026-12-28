@@ -1,0 +1,78 @@
+{
+  "alpha": false,
+  "anchors": [],
+  "calibrate": 0.6,
+  "cell_sha256": "6fe474434863408d4435a6222fa403edcde55d8ac3e734902a974f63986b47e1",
+  "checks": {
+    "dark_intrusion": 0.0003,
+    "grid": 0.82,
+    "magenta": 0.0
+  },
+  "job": "f38deb6ef73259f51fd90f4dcfc6383d022f11ee1ebe6233b18b703d661396b8",
+  "kind": "guided",
+  "layout": "traced: enlarged minecraft:block/sea_lantern from minecraft_1.21.1_client.jar",
+  "object": "minecraft:block/sea_lantern",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-block.json",
+  "prompt_sha256": "7c739f7f709f517af921a4059eb576b6db07b387e66ffe10ee211a5d0c282d30",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "minecraft:block/sea_lantern",
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#guided",
+      "3f57f47f239a113544ec42e3dd07019791f21122994a3e420e15028c64f8c95c"
+    ],
+    [
+      "material",
+      "materials/glass.json",
+      "313036c94a87301ce184c808fb3aceab8d705b0443b6d847d34d976d57330865"
+    ],
+    [
+      "material",
+      "materials/ice.json",
+      "4829591348dc81a4074e6d16003a9921f3c7614f7499c9190e8bacdf59c47467"
+    ],
+    [
+      "family",
+      "families/architecture.lighting.json",
+      "5f62fde051aabdea6e4cd96ac268562ea9a9b4a407a30f934e06036e039864da"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/block/sea_lantern.json",
+      "3f238ea1738c4f09785c567a606b0772b819cd0375c34b32984587f8b6540f33"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/block/sea_lantern.json",
+      "4a969d7da7dcfe30ee28c8e3e321958e8a3122551c05288b6d73eedc10a96f87"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/block/sea_lantern.json",
+      "403b7226e32d777e47400940834b12e2d7ea769da9da8e71025d0aa45a3921ad"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/block/sea_lantern.json",
+      "6e7417dfcfa97e3ab7544dee559d6e1ca65abb191976c967b820b206306e6e96"
+    ]
+  ],
+  "saved": "2026-12-25T04:18:58",
+  "sha256": "8aa4e5070965dc32b34be88b90a08339d24a95f41a108f0ce34c2b25a0626e24",
+  "sheet": "minecraft-block-architecture.lighting-guided-005",
+  "size": [
+    1024,
+    1024
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:block/sea_lantern",
+  "tint": false,
+  "wrap": false
+}

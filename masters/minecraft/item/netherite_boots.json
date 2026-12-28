@@ -1,0 +1,96 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "canvas": "2048x2048",
+  "cell": 6,
+  "cell_sha256": "17c422e02cbd0355dccade582798230cfee415b3b81acab5d8fe4370b1eb00b8",
+  "checks": {
+    "dark_intrusion": 0.0035,
+    "grid": 1.88,
+    "magenta": 0.0
+  },
+  "crop": [
+    1385,
+    703,
+    2025,
+    1343
+  ],
+  "grid": "3x3",
+  "job": "176c13fe755f7057ac8fdeaed7080e0c060330c37b1eb500396bc3a49f713695",
+  "kind": "silhouette",
+  "layout": "shape only: alpha of minecraft:item/netherite_boots from minecraft_1.21.1_client.jar",
+  "object": "minecraft:item/netherite_boots",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-item.json",
+  "prompt_sha256": "a986ad8939bde4c5a07f7a5677ac3cedcb2f00ecf3e85fe1a512b3f153ea42a2",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "minecraft:item/netherite_boots",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/iron.json",
+      "a15bb43c4222acad11863976ba055ffc1dc1ff647170932a9b47be609a42c90e"
+    ],
+    [
+      "material",
+      "materials/slate.json",
+      "74ae63240dd73d6d03b8dc88e27246aae9b43db6d9ff929239b7ac1e9009af45"
+    ],
+    [
+      "material",
+      "materials/forged_iron.json",
+      "5f37adbc6eb5eac70f7d392fa67fe2ffe724f1e4074a74facb3db9e632442468"
+    ],
+    [
+      "family",
+      "families/items.wearables.json",
+      "158247b0675dbbe9b8158d2936a1c8b7a9e54adc48a312845c01b7722c99c2c2"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/item/netherite_boots.json",
+      "ea98c8d5d63d7ed45d6ef889255a99191282750f289ca00dd40de74e9b75f3a8"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/item/netherite_boots.json",
+      "32e295a52599b9608ddf4c65fdcd3018cca0607f29be3683fffd8e2d097f1f57"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/item/netherite_boots.json",
+      "9ac959b54eb69bc2af88d6b04ca98a04d4723b7eb882af7b2803b43d3d56a536"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/item/netherite_boots.json",
+      "7d9726c63aefb184fb74bbdafa309c43a773ead0c1fe9a80baca19f02e4ae161"
+    ]
+  ],
+  "saved": "2026-12-24T06:53:17",
+  "sha256": "524e3b6e792f245ea141361978b50eb89a585fb7d450f72a8ef6e6af2c044e12",
+  "sheet": "minecraft-item-items.wearables-silhouette-004",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:item/netherite_boots",
+  "tint": false,
+  "wrap": false
+}

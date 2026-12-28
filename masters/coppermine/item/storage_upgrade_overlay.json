@@ -1,0 +1,90 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.5,
+  "canvas": "2048x2048",
+  "cell": 6,
+  "cell_sha256": "31976372f49a7412b2f601de8761769aed7e1733de6bf9746a464f38050fc99f",
+  "checks": {
+    "dark_intrusion": 0.0035,
+    "magenta": 0.0
+  },
+  "crop": [
+    1385,
+    703,
+    2025,
+    1343
+  ],
+  "grid": "3x3",
+  "job": "88e442ef258ec90ec28a94bbae3af028913082e12528a756247e8568a3fade0b",
+  "kind": "silhouette",
+  "layout": "shape only: alpha of coppermine:item/storage_upgrade_overlay from coppermine",
+  "object": "coppermine:item/storage_upgrade_overlay",
+  "origin": "coppermine",
+  "plan": "coppermine-item.json",
+  "prompt_sha256": "717019674cc6383591e1d1c6998b5bf7b6bf945929e9e933f1953ba8c848eca0",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "coppermine:item/storage_upgrade_overlay",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/andesite_alloy.json",
+      "9e630f713954d004f41b5a320b8c5ad8e560d5ecff1d574123218370e16201cf"
+    ],
+    [
+      "material",
+      "materials/stone_brick.json",
+      "27f369476e7d918e65393d64a3fd46fb078abe289c806cf4dbe4ba3e97531de1"
+    ],
+    [
+      "family",
+      "families/machinery.create.json",
+      "3f47bc5351c05e1d916dc482f2c20c0346b12ff5a69e7636f55d15e1095f4cd8"
+    ],
+    [
+      "object",
+      "descriptions/coppermine/item/storage_upgrade_overlay.json",
+      "aa85d00dd10a92eb06ddc0b3a62672a32f0203941a484fb2dcb44d8444a457d5"
+    ],
+    [
+      "face",
+      "descriptions/coppermine/item/storage_upgrade_overlay.json",
+      "313523c383562ae5a36530db7f49728c57ce7480db8e2a5ef61b442ce52ad40a"
+    ],
+    [
+      "preserve",
+      "descriptions/coppermine/item/storage_upgrade_overlay.json",
+      "7fbff38e2298b518e2823e9df886543be96aac3a6c019ab6214f7669067e8c82"
+    ],
+    [
+      "avoid",
+      "descriptions/coppermine/item/storage_upgrade_overlay.json",
+      "1e8089e9df4333c9a6cdcad4909d46d03d5000022cd98c0a0ca0e8fb4f7630f8"
+    ]
+  ],
+  "saved": "2026-12-23T13:41:02",
+  "sha256": "22b58cd6cd06e2722f63b9675328826f8fc0554aff001d7af456f0316ee3928d",
+  "sheet": "coppermine-item-machinery.create-silhouette-002",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "coppermine:item/storage_upgrade_overlay",
+  "tint": false,
+  "wrap": false
+}

@@ -1,0 +1,75 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "checks": {
+    "dark_intrusion": 0.0166,
+    "grid": 3.07,
+    "magenta": 0.0
+  },
+  "job": "4f671342e2ba3e38af74eb531b1024d548540f33e3f49e43fe4600acf0831ae4",
+  "kind": "guided",
+  "layout": "traced: enlarged create:block/brass_door_side from create-1.21.1-6.0.10.jar",
+  "object": "create:block/brass_door",
+  "origin": "create-1.21.1-6.0.10.jar",
+  "plan": "create-block.json",
+  "prompt_sha256": "bed5409ff82b1f3af49607969331ae2c08a9666f53b4732b1d9d972cd5c2bac1",
+  "resource": "create:block/brass_door_side",
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#guided",
+      "3f57f47f239a113544ec42e3dd07019791f21122994a3e420e15028c64f8c95c"
+    ],
+    [
+      "material",
+      "materials/brass.json",
+      "7cd984435f6cf55e65b262703adee9b44398d34dac67680a30edf5db7e502123"
+    ],
+    [
+      "material",
+      "materials/honey_oak.json",
+      "da69e63520ac56dfcbf1c043d784b4164fdea0fbe13552fd5d06217a5379c88a"
+    ],
+    [
+      "material",
+      "materials/glass.json",
+      "313036c94a87301ce184c808fb3aceab8d705b0443b6d847d34d976d57330865"
+    ],
+    [
+      "family",
+      "families/architecture.doors.json",
+      "0a917ceeb7cd9783f9c8877a0e00198f55039c0befbe31c939802b02e076acf2"
+    ],
+    [
+      "face",
+      "descriptions/create/block/brass_door.json",
+      "a707a9b8d97aeb94de45b65c6712bc3cbd45d487c6c39ca326a65db5601dbd7c"
+    ],
+    [
+      "preserve",
+      "descriptions/create/block/brass_door.json",
+      "b60b6f032954c9a2e66afc31dd2bfd66d436679c1842f6ec1002629296a93720"
+    ],
+    [
+      "avoid",
+      "descriptions/create/block/brass_door.json",
+      "586fd5aac247b4bf1223da0dba1b8dab3921955d2bcbcc7b3f24321304c9e8b9"
+    ]
+  ],
+  "saved": "2026-12-23T15:47:58",
+  "sha256": "fdd188c52c8eb48c70566d730d47aff89eae3eab4590dd2dd4cec6f652dd1585",
+  "size": [
+    1024,
+    1024
+  ],
+  "style": "copper-canvas",
+  "target": "create:block/brass_door_side",
+  "tint": false,
+  "wrap": false
+}

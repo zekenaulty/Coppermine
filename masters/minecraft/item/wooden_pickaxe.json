@@ -1,0 +1,85 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "canvas": "2048x2048",
+  "cell": 3,
+  "cell_sha256": "e9b13c99865906cbdf44b62969d02e1b4b168ed9bb7bea1a297c5a484be52738",
+  "checks": {
+    "dark_intrusion": 0.0018,
+    "magenta": 0.0
+  },
+  "crop": [
+    1385,
+    21,
+    2025,
+    661
+  ],
+  "grid": "3x3",
+  "job": "483817de2ab38994dd85950fc5a9d11bb73c4f8a5af4d2000b17c247cfc87a4a",
+  "kind": "silhouette",
+  "layout": "shape only: alpha of minecraft:item/wooden_pickaxe from minecraft_1.21.1_client.jar",
+  "object": "minecraft:item/wooden_pickaxe",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-item.json",
+  "prompt_sha256": "9c21d94d67e291d401115b37f0df9b41946e18d5e385387be89c16214cbbd4fa",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "minecraft:item/wooden_pickaxe",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/honey_oak.json",
+      "da69e63520ac56dfcbf1c043d784b4164fdea0fbe13552fd5d06217a5379c88a"
+    ],
+    [
+      "family",
+      "families/items.tools.json",
+      "8cf230c1e5f9265dee78f9ff918d6b4d7a562110c4259fe448297c70a5dd6d68"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/item/wooden_pickaxe.json",
+      "e188e9df12b8c811df2a70ac0c13dcaeee4dfb2f565b92f96399add06efabbaa"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/item/wooden_pickaxe.json",
+      "a787e786d44e8c879c215aacb72c60d97c39439267719cf322b54a29b661ffe8"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/item/wooden_pickaxe.json",
+      "a515a8044a3038024cd7e6a3018adf88ced7861cfd8647e3a4abdb4d18e21642"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/item/wooden_pickaxe.json",
+      "dbcaf6744140e1e8b2d6909eebb757a91da09ceb74a770171feeae50c12930d8"
+    ]
+  ],
+  "saved": "2026-12-23T13:09:38",
+  "sha256": "9814eae4a5590599e517ee882fa98c6443a6e1b268013c026f4df6dc498fd076",
+  "sheet": "minecraft-item-items.tools-silhouette-008",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:item/wooden_pickaxe",
+  "tint": false,
+  "wrap": false
+}

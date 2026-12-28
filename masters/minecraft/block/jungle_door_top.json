@@ -1,0 +1,80 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "checks": {
+    "dark_intrusion": 0.0035,
+    "grid": 0.93,
+    "magenta": 0.0
+  },
+  "job": "800653e1901079e73743ee8f32e06acd913583745395530b09b60285dfff638f",
+  "kind": "door",
+  "layout": "shape only: alpha of minecraft:block/jungle_door_top from minecraft_1.21.1_client.jar",
+  "object": "minecraft:block/jungle_door",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-block.json",
+  "prompt_sha256": "f708d0819eed3fa4c41f947073ceffb904853ad22a02fa966e476bc57d861423",
+  "resource": "minecraft:block/jungle_door_top",
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#door_silhouette",
+      "aecad09e58b4aa24553d52efc9d256eff6536d1aae84f69ce9f45ffecdd3bad4"
+    ],
+    [
+      "material",
+      "materials/honey_oak.json",
+      "da69e63520ac56dfcbf1c043d784b4164fdea0fbe13552fd5d06217a5379c88a"
+    ],
+    [
+      "material",
+      "materials/forged_iron.json",
+      "5f37adbc6eb5eac70f7d392fa67fe2ffe724f1e4074a74facb3db9e632442468"
+    ],
+    [
+      "family",
+      "families/architecture.doors.json",
+      "0a917ceeb7cd9783f9c8877a0e00198f55039c0befbe31c939802b02e076acf2"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/block/jungle_door.json",
+      "188bc9d4d36bcdf97684c82723d1a7249f452666f98a7070438a6e5f4a5c9891"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/block/jungle_door.json",
+      "7a71e19a78244b5b70ab8c948f1b445cf6dee15c2dc0a0a690714a34abdb9461"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/block/jungle_door.json",
+      "5b0338182d11e28b7b9e96aadb25c9bd98426515a2fff82801d5bd3757291367"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/block/jungle_door.json",
+      "0c4ac0def15ef1af49fa9e98c53dd135e1b4a8b83a9cc95c5a30f3c9dfb903e3"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/block/jungle_door.json",
+      "986a9d5c513e709ed613e2bba9c898b060aeb66d327b66b93913f1337e775d37"
+    ]
+  ],
+  "saved": "2026-12-24T13:35:10",
+  "sha256": "d119fba533db38b4577260f919398bd41fbcbcb2a7a8dea8ccf89161497e8488",
+  "size": [
+    1024,
+    1024
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:block/jungle_door_top",
+  "tint": false,
+  "wrap": false
+}

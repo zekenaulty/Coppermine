@@ -1,0 +1,95 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.0,
+  "canvas": "2048x2048",
+  "cell": 9,
+  "cell_sha256": "cc85f2d8e31bf8f81be7bcf8c61a830a2511d643d2b05274b9f047f64afe8cd0",
+  "checks": {
+    "dark_intrusion": 0.0177,
+    "magenta": 0.0
+  },
+  "crop": [
+    1385,
+    1385,
+    2025,
+    2025
+  ],
+  "grid": "3x3",
+  "job": "b9c0515f127723f826b8d8d53e351451e063909a5a92a03691b5df43f096c35d",
+  "kind": "silhouette",
+  "layout": "shape only: alpha of coppermine:item/shotgun/action from coppermine",
+  "object": "coppermine:item/shotgun/action",
+  "origin": "coppermine",
+  "plan": "coppermine-item.json",
+  "prompt_sha256": "f007707a0bdced7a31bcea46d1a7997e2e5ccb5d1048b407388d77e7c2d14266",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "coppermine:item/shotgun/action",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/forged_iron.json",
+      "5f37adbc6eb5eac70f7d392fa67fe2ffe724f1e4074a74facb3db9e632442468"
+    ],
+    [
+      "material",
+      "materials/leather.json",
+      "6cf481dbffede4207a65c52e0d076062e4d97ab6b3ef1265a7f700592181c1b3"
+    ],
+    [
+      "material",
+      "materials/organic.json",
+      "3f65a9e51304f74fc3789e2ec15919faa3f857d4358f4325303ca1fb5de6adf2"
+    ],
+    [
+      "family",
+      "families/items.tools.json",
+      "8cf230c1e5f9265dee78f9ff918d6b4d7a562110c4259fe448297c70a5dd6d68"
+    ],
+    [
+      "object",
+      "descriptions/coppermine/item/shotgun/action.json",
+      "44e5b066dc620362b65b6d80132bd378cc9c52de2358f016a6c3f984c6baa71e"
+    ],
+    [
+      "face",
+      "descriptions/coppermine/item/shotgun/action.json",
+      "531d599207dc5e51091756b540d25fb750e374d950fa38be2b8d1ee441ef0e9a"
+    ],
+    [
+      "preserve",
+      "descriptions/coppermine/item/shotgun/action.json",
+      "dc24f4bfc8bc47ef24be2ff99bc2e64a24c7ac3eca1d4005019c141f8c72ba3a"
+    ],
+    [
+      "avoid",
+      "descriptions/coppermine/item/shotgun/action.json",
+      "46413de9d9d48cfd328ff77f604923e8b598766bf2d5c89eca3b50825ba282c5"
+    ]
+  ],
+  "saved": "2026-12-23T13:40:08",
+  "sha256": "14f5f012b5a8a7b491c812aed7daa143dcfe5c5b620b0af48a99325dc77db655",
+  "sheet": "coppermine-item-items.tools-silhouette-003",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "coppermine:item/shotgun/action",
+  "tint": false,
+  "wrap": false
+}

@@ -1,0 +1,70 @@
+{
+  "alpha": false,
+  "anchors": [],
+  "calibrate": 0.6,
+  "checks": {
+    "dark_intrusion": 0.0026,
+    "grid": 0.99,
+    "magenta": 0.0
+  },
+  "job": "59b00bc2da4635b38c618f18ec31e20d2b32252eb34d84a4bedc4f1d884876a3",
+  "kind": "guided",
+  "layout": "traced: enlarged minecraft:block/dark_prismarine from minecraft_1.21.1_client.jar",
+  "object": "minecraft:block/dark_prismarine",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-block.json",
+  "prompt_sha256": "3d57ce33c455e2340b92931049452618477aed3dfd26d8c6b871d79b64c2a5fe",
+  "resource": "minecraft:block/dark_prismarine",
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#guided",
+      "3f57f47f239a113544ec42e3dd07019791f21122994a3e420e15028c64f8c95c"
+    ],
+    [
+      "material",
+      "materials/stone.json",
+      "9cc35d0428ad8bf0c2bc84b261fc7c89c9757f4251f243abce25e0fd00e4d516"
+    ],
+    [
+      "family",
+      "families/architecture.masonry.json",
+      "048b1eccf3bc28a4501cd60ef9d892e3d83fe09271bd7504a2aabf0b1f9ec5dd"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/block/dark_prismarine.json",
+      "31a48e05bffd181814ab9789d1f536485b5736d31323dd33ef6100634f90ecf1"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/block/dark_prismarine.json",
+      "0c7436038e7bb1e9b887097fcbd00fd89eb5715893ca493a4f7e26206161e572"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/block/dark_prismarine.json",
+      "c81674903b4b7f2384ee18d977cfc1133515debf55324c4f8ad89e3cbc0d6ef8"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/block/dark_prismarine.json",
+      "704d33f5f435ebf6e5820d4cb0af81a41bb049e6ac37ae38d45f1d02f506bbf2"
+    ]
+  ],
+  "saved": "2026-12-24T13:10:26",
+  "sha256": "bcef5e5135b0d4f1ffb1d5fdeb14beab550a6fd42862df841c81079a398f13e7",
+  "size": [
+    1024,
+    1024
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:block/dark_prismarine",
+  "tint": false,
+  "wrap": false
+}

@@ -1,0 +1,86 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "canvas": "1536x1024",
+  "cell": 6,
+  "checks": {
+    "dark_intrusion": 0.0,
+    "grid": 1.49,
+    "magenta": 0.0
+  },
+  "crop": [
+    352,
+    352,
+    671,
+    671
+  ],
+  "frame": 5,
+  "grid": "4x3",
+  "job": "24537b3af6d31b74486aec43889d15123a54faca925df4bee8be9a60e4002198",
+  "kind": "guided",
+  "layout": "frame 5 of minecraft:block/water_still from minecraft_1.21.1_client.jar",
+  "object": "minecraft:block/water",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-block.json",
+  "prompt_sha256": "dc4c8cae476845604ab369051bce6db1a419f392ed0a8d627c50e20c6d01804d",
+  "resource": "minecraft:block/water_still@05",
+  "returned": [
+    1536,
+    1024
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#frames",
+      "1be8a8eacd04b46a03d54b6a25430b65c0506afab12606877e130f98c18706d3"
+    ],
+    [
+      "material",
+      "materials/glass.json",
+      "313036c94a87301ce184c808fb3aceab8d705b0443b6d847d34d976d57330865"
+    ],
+    [
+      "family",
+      "families/effects.overlay.json",
+      "64e6d500912b31fbd835baeab4e726a3ff973447feca8d373a80f7dc0fb88e1c"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/block/water.json",
+      "530ae8330cc52d38962e8f54ce66310f2513b2f03ac42f3c076bafef8d31e351"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/block/water.json",
+      "d3d3db8d8901a4d28dadfb74904db1ed01839245e12f2df9bb2a20000c345abd"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/block/water.json",
+      "a0ef61e34e06f59fd6bb1b4e35230512072e1142b8b80764314fc612506bc830"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/block/water.json",
+      "3280063b24616da093c98cac4979e694fca4a7dc5f2620073c779b4cc4e55cee"
+    ]
+  ],
+  "saved": "2026-12-25T04:28:39",
+  "sha256": "ce4fb6789c206edcf214a470f947c436556b0b1692e45da600605cedc8088a68",
+  "sheet": "minecraft:block/water_still frames 1",
+  "size": [
+    319,
+    319
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:block/water_still@00",
+  "texture": "minecraft:block/water_still",
+  "tint": true,
+  "wrap": false
+}

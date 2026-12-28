@@ -1,0 +1,75 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "checks": {
+    "dark_intrusion": 0.0001,
+    "grid": 1.07,
+    "magenta": 0.0
+  },
+  "job": "89f852759af91f6ad800e40f4febe5fd94ceb608457d070fd02fe7ecb908db3d",
+  "kind": "guided",
+  "layout": "traced: enlarged minecraft:block/acacia_trapdoor from minecraft_1.21.1_client.jar",
+  "object": "minecraft:block/acacia_trapdoor",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-block.json",
+  "prompt_sha256": "0a90d18c035cc70d154c71ed6c6629bd2e90a25bf5f6035be0e11789e2eafb05",
+  "resource": "minecraft:block/acacia_trapdoor",
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#guided",
+      "3f57f47f239a113544ec42e3dd07019791f21122994a3e420e15028c64f8c95c"
+    ],
+    [
+      "material",
+      "materials/honey_oak.json",
+      "da69e63520ac56dfcbf1c043d784b4164fdea0fbe13552fd5d06217a5379c88a"
+    ],
+    [
+      "material",
+      "materials/stone.json",
+      "9cc35d0428ad8bf0c2bc84b261fc7c89c9757f4251f243abce25e0fd00e4d516"
+    ],
+    [
+      "family",
+      "families/architecture.planks.json",
+      "5479b9891f9b4cd95c956c27971501eb7c2ac1a5dad1cf9dfc825b330147121f"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/block/acacia_trapdoor.json",
+      "28dd4c12fe29cb000a6ae830fc3a5edd83497e5399a33c3a5e34b00fa721643d"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/block/acacia_trapdoor.json",
+      "1a911ffcd4ace6943e0b510fdc53499332986570a46d453d13fa3d964f7970d6"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/block/acacia_trapdoor.json",
+      "b0a901b9bda5ba87b956cb6466b15492caad3c9f82e4177a045e8c0c48203f1a"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/block/acacia_trapdoor.json",
+      "b01f24d5fd2def57079cd0428f4f7a00749de155ed100dc4e9e83eac0ad10dc1"
+    ]
+  ],
+  "saved": "2026-12-24T12:18:14",
+  "sha256": "736a0b2dafadb61954f8482b122f93f406f61c13d33d769271d610ca89f48d3f",
+  "size": [
+    1024,
+    1024
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:block/acacia_trapdoor",
+  "tint": false,
+  "wrap": false
+}

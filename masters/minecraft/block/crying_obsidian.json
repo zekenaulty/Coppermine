@@ -1,0 +1,75 @@
+{
+  "alpha": false,
+  "anchors": [],
+  "calibrate": 0.6,
+  "checks": {
+    "dark_intrusion": 0.1089,
+    "grid": 1.03,
+    "magenta": 0.0078
+  },
+  "job": "f91b8b37b7d80b393cbeb2e3a1c83d7236342603a2d3392a3bb9751b1433d464",
+  "kind": "tile",
+  "layout": "none",
+  "object": "minecraft:block/crying_obsidian",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-block.json",
+  "prompt_sha256": "0f1c3fb9eeeed8ace5db0abbfe9adc219e6c0c97ec2003ca4eb3ba9b0e30bd86",
+  "resource": "minecraft:block/crying_obsidian",
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#tile",
+      "4fa125ed97729cd7f3771356a2c41b57d564bc0ac6b6017c3423ebdc9077694b"
+    ],
+    [
+      "material",
+      "materials/crystal.json",
+      "830df3c362afe37f2fc0fb71c7b6f6d723b1dedb456305ee41b9aeb46ba4e59d"
+    ],
+    [
+      "material",
+      "materials/netherrack.json",
+      "71a9d14dc41a6a95858707eec1399edb40a58cf469a19ee0bc77cd3338e09546"
+    ],
+    [
+      "family",
+      "families/terrain.rock.json",
+      "05845010b149614d775c23b15285042ed41fe81f7b576d5428e38d0196f8cf1f"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/block/crying_obsidian.json",
+      "e86d3f1d84b924daf2d8bafbfa2a9042480653289aca0727977cc30c696ea1e5"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/block/crying_obsidian.json",
+      "601b4a8c1bbd2b35793f3f197f62dfbdc1307f3312b5873d2cad3fac829ee0d6"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/block/crying_obsidian.json",
+      "449e3a609f5e96e15af7860523ac915a7b6ced452007876cbe6d72b7f316a20e"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/block/crying_obsidian.json",
+      "891e73dd1a0ba9401d09aae3162e537e35f68bd8181b161bd8ac92b16fb3c2fd"
+    ]
+  ],
+  "saved": "2026-12-24T13:07:15",
+  "sha256": "7bdac4feaadf63d1721071ab8809f6e6b5196eb15412fff80862a11e950d3ce8",
+  "size": [
+    896,
+    896
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:block/crying_obsidian",
+  "tint": false,
+  "wrap": true
+}

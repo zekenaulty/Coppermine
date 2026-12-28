@@ -1,0 +1,95 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.5,
+  "canvas": "2048x2048",
+  "cell": 8,
+  "cell_sha256": "9056aef67a0bc463f77e65c0f149a2730028ecae16a8a052eb4e09f76b230ec5",
+  "checks": {
+    "dark_intrusion": 0.0088,
+    "magenta": 0.0
+  },
+  "crop": [
+    703,
+    1385,
+    1343,
+    2025
+  ],
+  "grid": "3x3",
+  "job": "d1094e29382626beb03c138cb70f3458ebf1200202d542a26103da3b536f0763",
+  "kind": "guided",
+  "layout": "traced: enlarged create:block/bogey/frame from create-1.21.1-6.0.10.jar",
+  "object": "create:block/bogey/frame",
+  "origin": "create-1.21.1-6.0.10.jar",
+  "plan": "create-block.json",
+  "prompt_sha256": "3c9cd95e35fdbaf92b06385777fde3d5bbb7477e67e56f6bede82c9573f76785",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "create:block/bogey/frame",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/forged_iron.json",
+      "5f37adbc6eb5eac70f7d392fa67fe2ffe724f1e4074a74facb3db9e632442468"
+    ],
+    [
+      "material",
+      "materials/gold.json",
+      "232afbfb7dbbad948613f6d9028fa93c20896f933cd7dd8304086c84c57090d0"
+    ],
+    [
+      "material",
+      "materials/andesite_alloy.json",
+      "9e630f713954d004f41b5a320b8c5ad8e560d5ecff1d574123218370e16201cf"
+    ],
+    [
+      "family",
+      "families/machinery.create.json",
+      "3f47bc5351c05e1d916dc482f2c20c0346b12ff5a69e7636f55d15e1095f4cd8"
+    ],
+    [
+      "object",
+      "descriptions/create/block/bogey/frame.json",
+      "853e4e3e26958a591fb123097cf2d4731cd7d7313fdc0906de093b7fc999f635"
+    ],
+    [
+      "face",
+      "descriptions/create/block/bogey/frame.json",
+      "415abaf895ce6798c5ec0ddf2714da6545df2b24b5638c45944b98fdc7cb8ad3"
+    ],
+    [
+      "preserve",
+      "descriptions/create/block/bogey/frame.json",
+      "f7e5f8d46054422f7ff96d50c8055c92090168da64189b6e698ece922ce5f3ab"
+    ],
+    [
+      "avoid",
+      "descriptions/create/block/bogey/frame.json",
+      "8607e91dac25a971d013469e386e03779528ab157e21e37ac02a2ed6a917b0d5"
+    ]
+  ],
+  "saved": "2026-12-23T13:49:39",
+  "sha256": "117e6cf4e3610d7bc59b954a2cc3093ff894b8cec7fade2449d811ee2b7d7580",
+  "sheet": "create-block-machinery.create-guided-003",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "create:block/bogey/frame",
+  "tint": false,
+  "wrap": false
+}

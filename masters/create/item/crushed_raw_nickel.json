@@ -1,0 +1,91 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "canvas": "2048x2048",
+  "cell": 1,
+  "cell_sha256": "0bc7cbee4c616fa97ae53e67092cab5cc85da8dd58250cbe6038b3074b0eda7a",
+  "checks": {
+    "dark_intrusion": 0.0027,
+    "grid": 1.25,
+    "magenta": 0.0
+  },
+  "crop": [
+    21,
+    21,
+    661,
+    661
+  ],
+  "grid": "3x3",
+  "job": "d8b17fedb950edbfc9b4b5bc5bedc579ce7827f05fc2b2729ed0a2fdfa69157b",
+  "kind": "silhouette",
+  "layout": "shape only: alpha of create:item/crushed_raw_nickel from create-1.21.1-6.0.10.jar",
+  "object": "create:item/crushed_raw_nickel",
+  "origin": "create-1.21.1-6.0.10.jar",
+  "plan": "create-item.json",
+  "prompt_sha256": "341b8da895655d7730263b443a0a87bce2cd443471d7ca122535edb9a596d835",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "create:item/crushed_raw_nickel",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/crystal.json",
+      "830df3c362afe37f2fc0fb71c7b6f6d723b1dedb456305ee41b9aeb46ba4e59d"
+    ],
+    [
+      "material",
+      "materials/stone.json",
+      "9cc35d0428ad8bf0c2bc84b261fc7c89c9757f4251f243abce25e0fd00e4d516"
+    ],
+    [
+      "family",
+      "families/items.materials.json",
+      "107e0f7a7ddf955e0cffa23af6cda7b90806cc68bdf57684f43850e7cf123506"
+    ],
+    [
+      "object",
+      "descriptions/create/item/crushed_raw_nickel.json",
+      "c14063a4731a1962ba6e283dc7d88cff6035fd720e7aaaddf1bc96abfc0c9813"
+    ],
+    [
+      "face",
+      "descriptions/create/item/crushed_raw_nickel.json",
+      "96f6a0395fdce7b69b2e95a95b1175cd0e20053ad24fefb2280d9ab5095aa5cf"
+    ],
+    [
+      "preserve",
+      "descriptions/create/item/crushed_raw_nickel.json",
+      "3fb203f8141d6105c3b99c0ba7820fa75f9d16ea31f05e29288c112ef33ab57c"
+    ],
+    [
+      "avoid",
+      "descriptions/create/item/crushed_raw_nickel.json",
+      "d780c2b62e94d51fd877e4cd805eb08d190ef16ed981dc17aa75184a6b819ae6"
+    ]
+  ],
+  "saved": "2026-12-23T16:12:41",
+  "sha256": "48aec74a23f512d7c2f7f1b2a8234b7de3e1a68d5c05e65a56572d59df2b1d1d",
+  "sheet": "create-item-items.materials-silhouette-003",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "create:item/crushed_raw_nickel",
+  "tint": false,
+  "wrap": false
+}

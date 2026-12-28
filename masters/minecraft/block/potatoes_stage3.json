@@ -1,0 +1,77 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "checks": {
+    "cover": 0.771,
+    "dark_intrusion": 0.0027,
+    "grid": 1.11,
+    "magenta": 0.0
+  },
+  "job": "153a7aa2289587db1dcd668137fe63e64236e66b330bd22de1acbe4e6ee0f53d",
+  "kind": "silhouette",
+  "layout": "shape only: alpha of minecraft:block/potatoes_stage3 from minecraft_1.21.1_client.jar",
+  "object": "minecraft:block/potatoes",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-block.json",
+  "prompt_sha256": "37d7e7e151e21ebb6ebdc3951e88e09d0c7e1e65afcfc548a4a02827a6ccf4ed",
+  "resource": "minecraft:block/potatoes_stage3",
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#silhouette",
+      "22c2c27e0e11e7b66cb0e124b911e1a4cb34a2c7320eac7053bae8260ee878a8"
+    ],
+    [
+      "material",
+      "materials/foliage.json",
+      "cd67f409b3b28669f05f8d21407f5b49cb541c62ecbf99162de49ee11c4ac836"
+    ],
+    [
+      "material",
+      "materials/soil.json",
+      "e37bf869b65a2d2413945c6c52227b9886b220dd5a8d8793c50d1273df0383b1"
+    ],
+    [
+      "family",
+      "families/flora.plants.json",
+      "c627ca4b7b2aae1f7cb1ba376ae57b44248b860c13ed221521cc6c6b14973d3c"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/block/potatoes.json",
+      "5db700a721c8df170cdb0e32168d79464771400432e7ecc948507323a219d724"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/block/potatoes.json",
+      "0fa1632965ac40f9be85e12a160a68c5cc63c877830f645a9354ecc8a2377dfb"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/block/potatoes.json",
+      "492b68d4639dbb045c33fac9adbd595d8f77b7a84c8edbdf1f3fe2c8ebe9f2bf"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/block/potatoes.json",
+      "1222ca60a6353586dbc86d73ed95cdde649784a05cd197f72229b2357ce2d1f9"
+    ]
+  ],
+  "saved": "2026-12-24T14:30:29",
+  "sha256": "a8a58b0137bdb37f9d05055a3f20967a3241238f7abdaff1f50b25bfb9fbc91a",
+  "size": [
+    1024,
+    1024
+  ],
+  "sprite": true,
+  "style": "copper-canvas",
+  "target": "minecraft:block/potatoes_stage3",
+  "tint": false,
+  "wrap": false
+}

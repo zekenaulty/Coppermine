@@ -1,0 +1,86 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "canvas": "2048x2048",
+  "cell": 8,
+  "cell_sha256": "f23b549c4d5a6d1a5de5191fd198187319598a8c3204e1ce371eff4b49abed5d",
+  "checks": {
+    "dark_intrusion": 0.0,
+    "grid": 2.29,
+    "magenta": 0.0
+  },
+  "crop": [
+    703,
+    1385,
+    1343,
+    2025
+  ],
+  "grid": "3x3",
+  "job": "e8bcd2ca48474fdea3669469ff2262369a390df0c7064297e470cea817ab428e",
+  "kind": "guided",
+  "layout": "traced: enlarged minecraft:block/redstone_dust_dot from minecraft_1.21.1_client.jar",
+  "object": "minecraft:block/redstone_dust_dot",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-block.json",
+  "prompt_sha256": "f0341bb08813d95972387a484c65042f065deb7c94c6a6abf99224c08eae59f1",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "minecraft:block/redstone_dust_dot",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/redstone.json",
+      "2a32cbff77877b3957547ed0dc7c29cf6eb8f5c701435fc885568bb32892712a"
+    ],
+    [
+      "family",
+      "families/mechanisms.redstone.json",
+      "3c5cd321feec61eb2db3dfe00bfbbda18566113eefe8ee6f5a7023bc8d837c9c"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/block/redstone_dust_dot.json",
+      "110e0d01b2dc9b2e4ec6e03ae8d2b480ebe2e76e3bfa4f0c8f52b7b1d1440cf0"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/block/redstone_dust_dot.json",
+      "8411cfa31cff081146ad0f66965081a0a94901d062fc4045eeb19f470e0650b3"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/block/redstone_dust_dot.json",
+      "f3e15d9369986438959b05124218cdc1602c3e7617abaeb989af343e5c8ac46d"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/block/redstone_dust_dot.json",
+      "8074ba4643042d0208d949c378c78864437a1b335dd1403a0c5db7ae31f0a11a"
+    ]
+  ],
+  "saved": "2026-12-24T15:35:59",
+  "sha256": "f9b3ff5fe29499d2c061fa5a21a5f52aadb593a54c45ddc33523fb5051bbb6ff",
+  "sheet": "minecraft-block-mechanisms.redstone-guided-006",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:block/redstone_dust_dot",
+  "tint": false,
+  "wrap": false
+}

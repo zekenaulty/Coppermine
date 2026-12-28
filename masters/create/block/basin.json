@@ -1,0 +1,91 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.5,
+  "canvas": "2048x2048",
+  "cell": 3,
+  "cell_sha256": "28a422f5539086f798953d5793f8e922814cfe38e17c61ee888aed6fd7464b90",
+  "checks": {
+    "dark_intrusion": 0.0145,
+    "grid": 0.97,
+    "magenta": 0.0
+  },
+  "crop": [
+    1385,
+    21,
+    2025,
+    661
+  ],
+  "grid": "3x3",
+  "job": "4906fb7a9be87404fb2923f22052d7449f45cdd119db3a572a5ebe0190435aa8",
+  "kind": "guided",
+  "layout": "traced: enlarged create:block/basin from create-1.21.1-6.0.10.jar",
+  "object": "create:block/basin",
+  "origin": "create-1.21.1-6.0.10.jar",
+  "plan": "create-block.json",
+  "prompt_sha256": "44c1eb66b42e467d4b6bbaac22bcc87dbe46342cc2d4ec6991f8b40c0cb3baec",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "create:block/basin",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/iron.json",
+      "a15bb43c4222acad11863976ba055ffc1dc1ff647170932a9b47be609a42c90e"
+    ],
+    [
+      "material",
+      "materials/andesite_alloy.json",
+      "9e630f713954d004f41b5a320b8c5ad8e560d5ecff1d574123218370e16201cf"
+    ],
+    [
+      "family",
+      "families/machinery.create.json",
+      "3f47bc5351c05e1d916dc482f2c20c0346b12ff5a69e7636f55d15e1095f4cd8"
+    ],
+    [
+      "object",
+      "descriptions/create/block/basin.json",
+      "9e319ff4defdd885c1807638071045757a0c3b028e9f154c688f40ef9166103e"
+    ],
+    [
+      "face",
+      "descriptions/create/block/basin.json",
+      "c0e7ea65952e06a4e39f42e26ff95d982383d2f90b526d6b1685984cad3628da"
+    ],
+    [
+      "preserve",
+      "descriptions/create/block/basin.json",
+      "37bc8c5d69b415363634d7ea9444dd688c363f8120d0eef3ea9c65d5b0a334b5"
+    ],
+    [
+      "avoid",
+      "descriptions/create/block/basin.json",
+      "73f2254acf61d34c0a57ec0c9803b2f34d2c6e570498ee4b7224d1b3445056c1"
+    ]
+  ],
+  "saved": "2026-12-23T15:43:02",
+  "sha256": "8b3b29d15de350989e570c78134c11052d970651e5fbb13f0dac70ed715f5be7",
+  "sheet": "create-block-machinery.create-guided-002",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "create:block/basin",
+  "tint": false,
+  "wrap": false
+}

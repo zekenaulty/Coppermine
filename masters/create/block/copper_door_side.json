@@ -1,0 +1,75 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "checks": {
+    "dark_intrusion": 0.0123,
+    "grid": 3.64,
+    "magenta": 0.0
+  },
+  "job": "0129ae28d2c06171c6813cf0d889e545a7ed0d2d00f2bac0e1a72df137dae1c7",
+  "kind": "guided",
+  "layout": "traced: enlarged create:block/copper_door_side from create-1.21.1-6.0.10.jar",
+  "object": "create:block/copper_door",
+  "origin": "create-1.21.1-6.0.10.jar",
+  "plan": "create-block.json",
+  "prompt_sha256": "004de3f970e10d5c92da424f80d80db48a42a7d07262c571e088c66b8a35507f",
+  "resource": "create:block/copper_door_side",
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#guided",
+      "3f57f47f239a113544ec42e3dd07019791f21122994a3e420e15028c64f8c95c"
+    ],
+    [
+      "material",
+      "materials/copper.json",
+      "11cdc0138aafca9f29cfa4e3bd57747be637ee9d6fa6a784d16d8dd0fb8269bd"
+    ],
+    [
+      "material",
+      "materials/glass.json",
+      "313036c94a87301ce184c808fb3aceab8d705b0443b6d847d34d976d57330865"
+    ],
+    [
+      "material",
+      "materials/forged_iron.json",
+      "5f37adbc6eb5eac70f7d392fa67fe2ffe724f1e4074a74facb3db9e632442468"
+    ],
+    [
+      "family",
+      "families/architecture.doors.json",
+      "0a917ceeb7cd9783f9c8877a0e00198f55039c0befbe31c939802b02e076acf2"
+    ],
+    [
+      "face",
+      "descriptions/create/block/copper_door.json",
+      "88dbc3c60fcdaef45a0134d0cda599dfd8a9450bc404d7ae906123da6cd6add7"
+    ],
+    [
+      "preserve",
+      "descriptions/create/block/copper_door.json",
+      "b60b6f032954c9a2e66afc31dd2bfd66d436679c1842f6ec1002629296a93720"
+    ],
+    [
+      "avoid",
+      "descriptions/create/block/copper_door.json",
+      "9b03452728336edf6f44c54bc69a5264302976b25a8f8f23bd0ed00acf523783"
+    ]
+  ],
+  "saved": "2026-12-23T15:47:45",
+  "sha256": "24e6f4263ba44e4d51564250d25c23033dbe362c4054fb2c69edeed41732d51f",
+  "size": [
+    1024,
+    1024
+  ],
+  "style": "copper-canvas",
+  "target": "create:block/copper_door_side",
+  "tint": false,
+  "wrap": false
+}

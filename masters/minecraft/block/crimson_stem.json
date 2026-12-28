@@ -1,0 +1,70 @@
+{
+  "alpha": false,
+  "anchors": [],
+  "calibrate": 0.6,
+  "checks": {
+    "dark_intrusion": 0.0002,
+    "grid": 1.02,
+    "magenta": 0.0
+  },
+  "job": "65e26b273f8f62a4d295696b629f4cfac655b77e2e4ed5aa4791a764346c3d49",
+  "kind": "guided",
+  "layout": "traced: enlarged minecraft:block/crimson_stem from minecraft_1.21.1_client.jar",
+  "object": "minecraft:block/crimson_stem",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-block.json",
+  "prompt_sha256": "2792f1bac10560c69aa134c9f6d85f0594b9813645a16a5045122d085dfe063d",
+  "resource": "minecraft:block/crimson_stem",
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#guided",
+      "3f57f47f239a113544ec42e3dd07019791f21122994a3e420e15028c64f8c95c"
+    ],
+    [
+      "material",
+      "materials/organic.json",
+      "3f65a9e51304f74fc3789e2ec15919faa3f857d4358f4325303ca1fb5de6adf2"
+    ],
+    [
+      "material",
+      "materials/netherrack.json",
+      "71a9d14dc41a6a95858707eec1399edb40a58cf469a19ee0bc77cd3338e09546"
+    ],
+    [
+      "family",
+      "families/flora.wood.json",
+      "b01f1b0eadca96dbadcb371bb79218aa172bf9a9924ff0e68200b55725d308ea"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/block/crimson_stem.json",
+      "5b35ff883d01534961846564aa9465fa804fd07ccadf33b08f9cc4e2646d2825"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/block/crimson_stem.json",
+      "320f97d9d0b4e81fe4d1145fd1f684ef3da1540c554c087b80d203ab0daa43e1"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/block/crimson_stem.json",
+      "94acbdeb644d671c4a54c1576e6a785b2131d8d1b7197e33f73864d6d6f0e4e2"
+    ]
+  ],
+  "saved": "2026-12-25T09:32:59",
+  "sha256": "a3c5bbd62167d01fceb7eb693afaf929d46617d7be154ec00e60f170b6c47516",
+  "size": [
+    1024,
+    1024
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:block/crimson_stem",
+  "tint": false,
+  "wrap": false
+}

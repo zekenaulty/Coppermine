@@ -1,0 +1,70 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.5,
+  "checks": {
+    "dark_intrusion": 0.0045,
+    "grid": 1.21,
+    "magenta": 0.0
+  },
+  "job": "7c92824266488e7808fc4ea8ce7de9778424860cfff822e3fb43140b245dfc7b",
+  "kind": "guided",
+  "layout": "traced: enlarged create:block/large_cogwheel from create-1.21.1-6.0.10.jar",
+  "object": "create:block/large_cogwheel",
+  "origin": "create-1.21.1-6.0.10.jar",
+  "plan": "create-block.json",
+  "prompt_sha256": "d1e1c259704fc224e364e6ec75abdff202ae817761c45d9d3d455380a8b5389c",
+  "resource": "create:block/large_cogwheel",
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#guided",
+      "3f57f47f239a113544ec42e3dd07019791f21122994a3e420e15028c64f8c95c"
+    ],
+    [
+      "material",
+      "materials/honey_oak.json",
+      "da69e63520ac56dfcbf1c043d784b4164fdea0fbe13552fd5d06217a5379c88a"
+    ],
+    [
+      "family",
+      "families/machinery.create.json",
+      "3f47bc5351c05e1d916dc482f2c20c0346b12ff5a69e7636f55d15e1095f4cd8"
+    ],
+    [
+      "object",
+      "descriptions/create/block/large_cogwheel.json",
+      "b101d5e0f4b2b668234728a0f579811791a42ed8cbf548e3ebc552f4c20f0ab9"
+    ],
+    [
+      "face",
+      "descriptions/create/block/large_cogwheel.json",
+      "5ee96ee04a77bd2134888e1c173d593fa83b765d41f3e86919a046b44524c467"
+    ],
+    [
+      "preserve",
+      "descriptions/create/block/large_cogwheel.json",
+      "31e0b113647291ae2b834a4d45a9a887945c817bbbf2fba77af8178f5111ede9"
+    ],
+    [
+      "avoid",
+      "descriptions/create/block/large_cogwheel.json",
+      "d45e325f363befced74589f94504a7e77b210b3f5d659481dcc9f41ab8984bcc"
+    ]
+  ],
+  "saved": "2026-12-23T15:39:34",
+  "sha256": "cec763d3bc3b19ddea1475bd78f38e47f68dcabb7adf7f1c7e1262ad8540ee66",
+  "size": [
+    1024,
+    1024
+  ],
+  "style": "copper-canvas",
+  "target": "create:block/large_cogwheel",
+  "tint": false,
+  "wrap": false
+}

@@ -1,0 +1,72 @@
+{
+  "alpha": true,
+  "anchors": [
+    "minecraft:entity/decorated_pot/decorated_pot_side"
+  ],
+  "calibrate": 0.6,
+  "checks": {
+    "dark_intrusion": 0.0,
+    "grid": 4.32,
+    "magenta": 0.0
+  },
+  "job": "fad8d9a7d53f14f0524fcb9f7f25bed63f816675ed395946c2d627a631c68096",
+  "kind": "guided",
+  "layout": "traced: enlarged minecraft:entity/decorated_pot/snort_pottery_pattern from minecraft_1.21.1_client.jar",
+  "object": "minecraft:entity/decorated_pot/snort_pottery_pattern",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-entity.json",
+  "prompt_sha256": "4184636a0eb9124c15b5ff4be4e4afac35a364c4cb78dc360db5720f8b9cc6ab",
+  "resource": "minecraft:entity/decorated_pot/snort_pottery_pattern",
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#guided",
+      "3f57f47f239a113544ec42e3dd07019791f21122994a3e420e15028c64f8c95c"
+    ],
+    [
+      "material",
+      "materials/fired_clay.json",
+      "b9b024f72620a2bbc780eef4c87b2933929fc39eebeed9978cc8c9d7c77e5e51"
+    ],
+    [
+      "family",
+      "families/architecture.models.json",
+      "9b853edef624dcfe71a726f25365e4561a1baae2a2cfd9216b02727bfd6e30e0"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/entity/decorated_pot/snort_pottery_pattern.json",
+      "287648c924a0d1debe0c645a416fee9518148e548b4b95ad7e9f1b5e172b6d90"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/entity/decorated_pot/snort_pottery_pattern.json",
+      "506687defdcd9df47ed65bdb2772354803d2782ba336e896bc9178fd6cf1682e"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/entity/decorated_pot/snort_pottery_pattern.json",
+      "7234b32315e892ba8a377a40856a4764b3ee51936027cb9aa504e33fae6d1853"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/entity/decorated_pot/snort_pottery_pattern.json",
+      "3cca453f8fe8bbef7b5affd5835410c42b50e00c8bf544c53b4f98a4882c1bb9"
+    ]
+  ],
+  "saved": "2026-12-24T01:13:04",
+  "sha256": "f64c240c2d5a098cf5dbc203c0429b9adf30a6d78dc32c51a8bbd35fbebd6110",
+  "size": [
+    1024,
+    1024
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:entity/decorated_pot/snort_pottery_pattern",
+  "tint": false,
+  "wrap": false
+}

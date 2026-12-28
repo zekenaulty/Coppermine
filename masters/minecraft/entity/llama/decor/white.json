@@ -1,0 +1,76 @@
+{
+  "alpha": true,
+  "anchors": [
+    "minecraft:entity/llama/creamy"
+  ],
+  "calibrate": 0.6,
+  "checks": {
+    "dark_intrusion": 0.0001,
+    "magenta": 0.0
+  },
+  "job": "fb608a67b01a5e9a716fabcfcf75aa2256ad8356384c4f0312bbd5b739be22d5",
+  "kind": "guided",
+  "layout": "traced: enlarged minecraft:entity/llama/decor/white from minecraft_1.21.1_client.jar",
+  "object": "minecraft:entity/llama/decor/white",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-entity.json",
+  "prompt_sha256": "231cc0eea6381b6b9045b7d85860687e9602e0b867aed09da76ddb1c36e5c390",
+  "resource": "minecraft:entity/llama/decor/white",
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#guided",
+      "3f57f47f239a113544ec42e3dd07019791f21122994a3e420e15028c64f8c95c"
+    ],
+    [
+      "material",
+      "materials/wool.json",
+      "98d4179516d36221fdae925a0a0605cbfa0b8b3b3e80c29becde701123ee67b4"
+    ],
+    [
+      "material",
+      "materials/organic.json",
+      "3f65a9e51304f74fc3789e2ec15919faa3f857d4358f4325303ca1fb5de6adf2"
+    ],
+    [
+      "family",
+      "families/creatures.beasts.json",
+      "c0573554242d6511c23f307f4912a1c23ce6a30873ec076928e625082489c60f"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/entity/llama/decor/white.json",
+      "50c5b7afcedf0035a6d57285e9fa142ed97de6a75fb8dad87920716eadf300ea"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/entity/llama/decor/white.json",
+      "3a118d403a9f8a26ed100d6e807c16740eaa4d8fdea213fe88d2a9144ada245e"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/entity/llama/decor/white.json",
+      "7606110a7ca2fd615722ae73881592baa23da8e616743f01f29dfd6cd0e8b4c9"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/entity/llama/decor/white.json",
+      "dd81d1bc3f4585571be9dd85d6b9405ac38635958c6e56985928927e4050a525"
+    ]
+  ],
+  "saved": "2026-12-25T03:27:38",
+  "sha256": "4e1374adcc34a062de95ea10275d58762aa6f12a4c2098e5e366100d30db0000",
+  "size": [
+    1024,
+    1024
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:entity/llama/decor/white",
+  "tint": false,
+  "wrap": false
+}

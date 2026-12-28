@@ -1,0 +1,58 @@
+{
+  "alpha": true,
+  "anchors": [
+    "minecraft:block/kelp_plant@00"
+  ],
+  "calibrate": 0.6,
+  "canvas": "1536x1024",
+  "cell": 6,
+  "checks": {
+    "dark_intrusion": 0.0063,
+    "grid": 1.07,
+    "magenta": 0.0
+  },
+  "crop": [
+    352,
+    352,
+    671,
+    671
+  ],
+  "frame": 15,
+  "grid": "4x3",
+  "job": "6ac6e28b35828d15979a04ac20f33fad82e0dd74952bbef69350d22f20d14ce0",
+  "kind": "guided",
+  "layout": "frame 15 of minecraft:block/kelp_plant from minecraft_1.21.1_client.jar",
+  "object": null,
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "animated.json",
+  "prompt_sha256": "c49dba5fa0cdfb65c1e394ad321f9d7876fbfcf332ed9b8c233e14b47a9920ac",
+  "resource": "minecraft:block/kelp_plant@15",
+  "returned": [
+    1536,
+    1024
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#frames",
+      "a5c9e8e79e05cf9b44a45d6b3569dbb421233bcbd187a32e940085ec502ef4ac"
+    ]
+  ],
+  "saved": "2026-12-26T17:46:31",
+  "sha256": "f12aac9911c3c128fff1b61135afb2d9aae6c0f2f7c648b09e44de6e122debb2",
+  "sheet": "minecraft:block/kelp_plant frames 2",
+  "size": [
+    319,
+    319
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:block/kelp_plant@12",
+  "texture": "minecraft:block/kelp_plant",
+  "tint": false,
+  "wrap": false
+}

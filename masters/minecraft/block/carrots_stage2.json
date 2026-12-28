@@ -1,0 +1,77 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "checks": {
+    "cover": 0.947,
+    "dark_intrusion": 0.0012,
+    "grid": 1.09,
+    "magenta": 0.0
+  },
+  "job": "867c095eefd60eb30c0c00a5454df07afacc32aa00f3049aa2c84cbd28229553",
+  "kind": "silhouette",
+  "layout": "shape only: alpha of minecraft:block/carrots_stage2 from minecraft_1.21.1_client.jar",
+  "object": "minecraft:block/carrots",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-block.json",
+  "prompt_sha256": "da5267afe2e4e6d5506ae816ebe401517b4ed779e715531eea74820f4bed9d4f",
+  "resource": "minecraft:block/carrots_stage2",
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#silhouette",
+      "22c2c27e0e11e7b66cb0e124b911e1a4cb34a2c7320eac7053bae8260ee878a8"
+    ],
+    [
+      "material",
+      "materials/organic.json",
+      "3f65a9e51304f74fc3789e2ec15919faa3f857d4358f4325303ca1fb5de6adf2"
+    ],
+    [
+      "material",
+      "materials/foliage.json",
+      "cd67f409b3b28669f05f8d21407f5b49cb541c62ecbf99162de49ee11c4ac836"
+    ],
+    [
+      "family",
+      "families/flora.plants.json",
+      "c627ca4b7b2aae1f7cb1ba376ae57b44248b860c13ed221521cc6c6b14973d3c"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/block/carrots.json",
+      "23500194ca85fd02626004fe3c02d4f807892d20f61b64d9cd22ba299edddec6"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/block/carrots.json",
+      "4a7aba6ff0519c1c5dbd1eec49f7bbd8671a211ab0d4826205fa89ee9733a46d"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/block/carrots.json",
+      "2ac043bf54bd20411bf4135ab04b25f558a1cca1a674d5e430b13c91f6c8c294"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/block/carrots.json",
+      "cb2bcf1ebd16d47c963e93f40177e2338af541a219171d492b9a9a193c1bde97"
+    ]
+  ],
+  "saved": "2026-12-24T12:55:38",
+  "sha256": "4b7c1e6f6ed80cd95ec1c9c3d63b29f35a38d2d31d836408d05a2be4ab5690e8",
+  "size": [
+    1024,
+    1024
+  ],
+  "sprite": true,
+  "style": "copper-canvas",
+  "target": "minecraft:block/carrots_stage2",
+  "tint": false,
+  "wrap": false
+}

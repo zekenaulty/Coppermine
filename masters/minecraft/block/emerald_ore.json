@@ -1,0 +1,75 @@
+{
+  "alpha": false,
+  "anchors": [],
+  "calibrate": 0.6,
+  "checks": {
+    "dark_intrusion": 0.0,
+    "grid": 1.08,
+    "magenta": 0.0
+  },
+  "job": "fac23deeb11d7e003b90093f773dacee9f6aacc844a2eee4e4f0e21feb688f05",
+  "kind": "guided",
+  "layout": "traced: enlarged minecraft:block/emerald_ore from minecraft_1.21.1_client.jar",
+  "object": "minecraft:block/emerald_ore",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-block.json",
+  "prompt_sha256": "fd956850ac58232dda43204b37312902801b9d2a30c556c88d8f0e6c0623ec4a",
+  "resource": "minecraft:block/emerald_ore",
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#guided",
+      "3f57f47f239a113544ec42e3dd07019791f21122994a3e420e15028c64f8c95c"
+    ],
+    [
+      "material",
+      "materials/stone.json",
+      "9cc35d0428ad8bf0c2bc84b261fc7c89c9757f4251f243abce25e0fd00e4d516"
+    ],
+    [
+      "material",
+      "materials/crystal.json",
+      "830df3c362afe37f2fc0fb71c7b6f6d723b1dedb456305ee41b9aeb46ba4e59d"
+    ],
+    [
+      "family",
+      "families/terrain.ore.json",
+      "ca5914b94996b19ec79a6d07d7cb38c986370a58067aa3a9371141aaaf971449"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/block/emerald_ore.json",
+      "301af31be37fde6ffb802232e9d816bfe1c21d869b4d7d54ea5de1eb31236883"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/block/emerald_ore.json",
+      "025ec64ed2b1af01536f4d64a2b32e80ea89ad37a192accbc95fa853d0b94a68"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/block/emerald_ore.json",
+      "b832da665e15fdcbf6b1f07409615f5bf886d6a044b00a5f445d532bc0abcd9a"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/block/emerald_ore.json",
+      "885c2d3cdaf2b487c351006aa17ae159f5d7ac2c9e756f65dcbf7854f5198fb7"
+    ]
+  ],
+  "saved": "2026-12-24T13:26:56",
+  "sha256": "ce0ea9f93888af162d2a9c0d3c0de5ace737e9bc61e3f8c00ae1686dcfcc42ae",
+  "size": [
+    1024,
+    1024
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:block/emerald_ore",
+  "tint": false,
+  "wrap": false
+}

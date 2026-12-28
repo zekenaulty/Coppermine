@@ -1,0 +1,96 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "canvas": "2048x2048",
+  "cell": 9,
+  "cell_sha256": "25ce536dbd2719c16c126f38bf49d6e4a51adaa962ee76093db8f7158fc78ecc",
+  "checks": {
+    "dark_intrusion": 0.0754,
+    "grid": 0.98,
+    "magenta": 0.0
+  },
+  "crop": [
+    1385,
+    1385,
+    2025,
+    2025
+  ],
+  "grid": "3x3",
+  "job": "568c7c2e7accf7973630b99d87ae5ef27e08c1b6a427b40c5cfde9f9ee7114cb",
+  "kind": "silhouette",
+  "layout": "shape only: alpha of minecraft:item/crossbow_standby from minecraft_1.21.1_client.jar",
+  "object": "minecraft:item/crossbow",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-item.json",
+  "prompt_sha256": "29b634a81b273f0353602e5814e77171a5fb43f9488394e7b71b9ef28ffa6063",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "minecraft:item/crossbow_standby",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/honey_oak.json",
+      "da69e63520ac56dfcbf1c043d784b4164fdea0fbe13552fd5d06217a5379c88a"
+    ],
+    [
+      "material",
+      "materials/forged_iron.json",
+      "5f37adbc6eb5eac70f7d392fa67fe2ffe724f1e4074a74facb3db9e632442468"
+    ],
+    [
+      "material",
+      "materials/leather.json",
+      "6cf481dbffede4207a65c52e0d076062e4d97ab6b3ef1265a7f700592181c1b3"
+    ],
+    [
+      "family",
+      "families/items.tools.json",
+      "8cf230c1e5f9265dee78f9ff918d6b4d7a562110c4259fe448297c70a5dd6d68"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/item/crossbow.json",
+      "fb5e939af25f1940dfce39a8d02b98ea96386bf2539263aef365647adcecc7ac"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/item/crossbow.json",
+      "a7ba076a376d1fe75116dbb75c710ee95486b8069055dc50ccef98de1f2466bf"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/item/crossbow.json",
+      "8259a63cf494c7b4043e2bb984a340e55bd71632284e9dee2afcd6c96442f481"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/item/crossbow.json",
+      "505093ac1c16ca2a7ac4d1968cc5c77006b409216af59d753a4ed51b9370d485"
+    ]
+  ],
+  "saved": "2026-12-24T06:52:53",
+  "sha256": "f8f6b14cdd58555447f70c51147b285bb29e5c1abfde3f3c0a7f05a001726b74",
+  "sheet": "minecraft-item-items.tools-silhouette-002",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:item/crossbow_standby",
+  "tint": false,
+  "wrap": false
+}

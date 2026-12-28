@@ -1,0 +1,86 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "canvas": "2048x2048",
+  "cell": 9,
+  "cell_sha256": "6a3ce7f291e19b71849caff61e0e10b62340c1ed84c4f24838471b2c6727f31d",
+  "checks": {
+    "dark_intrusion": 0.0025,
+    "grid": 1.2,
+    "magenta": 0.0
+  },
+  "crop": [
+    1385,
+    1385,
+    2025,
+    2025
+  ],
+  "grid": "3x3",
+  "job": "38778008c68f04d37710aea36d3ff0cd509f72bbbb0f8b5609d50b6f284d743e",
+  "kind": "silhouette",
+  "layout": "shape only: alpha of create:item/empty_schematic from create-1.21.1-6.0.10.jar",
+  "object": "create:item/empty_schematic",
+  "origin": "create-1.21.1-6.0.10.jar",
+  "plan": "create-item.json",
+  "prompt_sha256": "78b47d55bd90800a643ea02a67a9391409c0d268ff13c3a69416e72f7039bf29",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "create:item/empty_schematic",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/paper.json",
+      "fc6587d65701466ae5e33bb4fceaa91f298f3b254c4f9a31fda2434f82c8e02f"
+    ],
+    [
+      "family",
+      "families/items.goods.json",
+      "fe38228cf4e4ad37b7834be5edbae2daa6dca16654cdb88f0f900aab11ca3756"
+    ],
+    [
+      "object",
+      "descriptions/create/item/empty_schematic.json",
+      "5048ed5716a7768c96b8f2a9a300368c06da0a59f14d63473492c9ee09808d3b"
+    ],
+    [
+      "face",
+      "descriptions/create/item/empty_schematic.json",
+      "2536dc42d1eb8b9fb522a86e97579669ca94a1e100ed54c8fbca6124b52bcbf4"
+    ],
+    [
+      "preserve",
+      "descriptions/create/item/empty_schematic.json",
+      "724d06c9124b974d1603062a1ec6624060c0b65b0f163541601a0cdaa38278eb"
+    ],
+    [
+      "avoid",
+      "descriptions/create/item/empty_schematic.json",
+      "cf5ece0cb3c6ed639121ab7c6f2af8c3d2c7fddf6f82c00a23c656a84b2413c3"
+    ]
+  ],
+  "saved": "2026-12-23T16:12:29",
+  "sha256": "37e2515ff0adfa750f8e39eef24eee10c0b0e6ba4fd4853b9ff4115512c69e5f",
+  "sheet": "create-item-items.goods-silhouette-001",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "create:item/empty_schematic",
+  "tint": false,
+  "wrap": false
+}

@@ -1,0 +1,70 @@
+{
+  "alpha": false,
+  "anchors": [],
+  "calibrate": 0.6,
+  "checks": {
+    "dark_intrusion": 0.0002,
+    "grid": 1.25,
+    "magenta": 0.0
+  },
+  "job": "da2f663d04fa80f98655524efe54591a167f10ea7551880676face2fc8b0fdd1",
+  "kind": "guided",
+  "layout": "traced: enlarged create:block/palettes/stone_types/cut/veridium_cut from create-1.21.1-6.0.10.jar",
+  "object": "create:block/palettes/stone_types/cut/veridium_cut",
+  "origin": "create-1.21.1-6.0.10.jar",
+  "plan": "create-block.json",
+  "prompt_sha256": "5e932dce10ebed716376e8c150c7663b8fbe4caa8e3556f2a1029e0c40ee9b7d",
+  "resource": "create:block/palettes/stone_types/cut/veridium_cut",
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#guided",
+      "3f57f47f239a113544ec42e3dd07019791f21122994a3e420e15028c64f8c95c"
+    ],
+    [
+      "material",
+      "materials/stone.json",
+      "9cc35d0428ad8bf0c2bc84b261fc7c89c9757f4251f243abce25e0fd00e4d516"
+    ],
+    [
+      "family",
+      "families/architecture.masonry.json",
+      "048b1eccf3bc28a4501cd60ef9d892e3d83fe09271bd7504a2aabf0b1f9ec5dd"
+    ],
+    [
+      "object",
+      "descriptions/create/block/palettes/stone_types/cut/veridium_cut.json",
+      "88894adcc6ec51b23a1b46464dc903e134478419a3d0d667321caa44392259de"
+    ],
+    [
+      "face",
+      "descriptions/create/block/palettes/stone_types/cut/veridium_cut.json",
+      "b3b9d2266122d18bb694b2c47f4c4921ec72c37ba323ba994dfadff288c66d40"
+    ],
+    [
+      "preserve",
+      "descriptions/create/block/palettes/stone_types/cut/veridium_cut.json",
+      "666610331e3f881d7f71a9520d671fffcae27a4dd37f2bfaa8157ced7271e3d7"
+    ],
+    [
+      "avoid",
+      "descriptions/create/block/palettes/stone_types/cut/veridium_cut.json",
+      "ef1ef36299c3c06ceedb89e6655791eeeb493a66184f55f3d8294603c7bdb02f"
+    ]
+  ],
+  "saved": "2026-12-23T15:40:58",
+  "sha256": "3210f5f3990a2609b2f63d1a705aece96d2bf1497b8d32de89a397098034d8ec",
+  "size": [
+    1024,
+    1024
+  ],
+  "style": "copper-canvas",
+  "target": "create:block/palettes/stone_types/cut/veridium_cut",
+  "tint": false,
+  "wrap": false
+}

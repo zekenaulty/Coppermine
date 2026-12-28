@@ -1,0 +1,86 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "canvas": "2048x2048",
+  "cell": 7,
+  "cell_sha256": "ceb88a59dc9d532c446665a01f8c9034c333c04d33867be0e184a7e05342ff25",
+  "checks": {
+    "dark_intrusion": 0.0,
+    "grid": 1.13,
+    "magenta": 0.0
+  },
+  "crop": [
+    21,
+    1385,
+    661,
+    2025
+  ],
+  "grid": "3x3",
+  "job": "05454addd8d050c849a50ddb95e125bc911a6cc6a7b633a75cb011408ed7d331",
+  "kind": "silhouette",
+  "layout": "shape only: alpha of minecraft:item/prismarine_crystals from minecraft_1.21.1_client.jar",
+  "object": "minecraft:item/prismarine_crystals",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-item.json",
+  "prompt_sha256": "f865edfa26672b4f1a3da07be19fe6906e71dedda3e78860ac4c5684301b05a5",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "minecraft:item/prismarine_crystals",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/crystal.json",
+      "830df3c362afe37f2fc0fb71c7b6f6d723b1dedb456305ee41b9aeb46ba4e59d"
+    ],
+    [
+      "family",
+      "families/items.materials.json",
+      "107e0f7a7ddf955e0cffa23af6cda7b90806cc68bdf57684f43850e7cf123506"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/item/prismarine_crystals.json",
+      "a7b25188c156dba0d8f1e33bc0767f32fa1d1cc74e366feaeccf7a9f6bc80e0e"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/item/prismarine_crystals.json",
+      "954e96e1c83b84bcdc4294cf63e026fccdeacede77076c452cdbbc40b7c5905c"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/item/prismarine_crystals.json",
+      "411525d73803a18f6aaf60af2f46f935f7c6e69e04c01326ac03d2fbe92175d9"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/item/prismarine_crystals.json",
+      "2436e2f49e9e08570b8637c2a08e00be23975f08cf39f44d411c0986ecc3a528"
+    ]
+  ],
+  "saved": "2026-12-24T06:52:35",
+  "sha256": "7b18c42542314c1f3525315d79f7eaf5bf22fd984e1ceb314f9ab79478803253",
+  "sheet": "minecraft-item-items.materials-silhouette-006",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:item/prismarine_crystals",
+  "tint": false,
+  "wrap": false
+}

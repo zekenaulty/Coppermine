@@ -1,0 +1,75 @@
+{
+  "alpha": false,
+  "anchors": [],
+  "calibrate": 0.6,
+  "checks": {
+    "dark_intrusion": 0.0,
+    "grid": 1.45,
+    "magenta": 0.0
+  },
+  "job": "b8eaa05b33d3da743e9f8bac9cfaacba986e9be85ab290290973fbc3a5ed6c7e",
+  "kind": "guided",
+  "layout": "traced: enlarged minecraft:block/lapis_ore from minecraft_1.21.1_client.jar",
+  "object": "minecraft:block/lapis_ore",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-block.json",
+  "prompt_sha256": "d4d4df18c89dbf3966383f45b11fb6acf79d76d107cab2dd3ae06db778bb30bf",
+  "resource": "minecraft:block/lapis_ore",
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#guided",
+      "3f57f47f239a113544ec42e3dd07019791f21122994a3e420e15028c64f8c95c"
+    ],
+    [
+      "material",
+      "materials/stone.json",
+      "9cc35d0428ad8bf0c2bc84b261fc7c89c9757f4251f243abce25e0fd00e4d516"
+    ],
+    [
+      "material",
+      "materials/crystal.json",
+      "830df3c362afe37f2fc0fb71c7b6f6d723b1dedb456305ee41b9aeb46ba4e59d"
+    ],
+    [
+      "family",
+      "families/terrain.ore.json",
+      "ca5914b94996b19ec79a6d07d7cb38c986370a58067aa3a9371141aaaf971449"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/block/lapis_ore.json",
+      "3d33468b519bc75d86dcb67bdfb630dbd69d4c6663388d30b8df78891cab1df9"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/block/lapis_ore.json",
+      "59233b8606f2ea7d1349bc6d01cd2b0b7d9e37a637d0cda175dae3b15609e1bf"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/block/lapis_ore.json",
+      "cd6206d82694d97e94be0fb54182ab3d2caf03df750c7fad9069ae61665a08a8"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/block/lapis_ore.json",
+      "56103abe3084428ec026e5f0a38e5e6bf2149d471c9427444fa1e23f24e98f31"
+    ]
+  ],
+  "saved": "2026-12-24T13:38:02",
+  "sha256": "9f3ab95f0052fb21b2d97b5a63492b87591d36e8a83a9f9cc3e14b377e16d0b7",
+  "size": [
+    1024,
+    1024
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:block/lapis_ore",
+  "tint": false,
+  "wrap": false
+}

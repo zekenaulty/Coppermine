@@ -1,0 +1,77 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.0,
+  "cell_sha256": "ab3fc6d6204b6bbc1fbc4a6232f4bfeff6351e3dcdda590b2a656a3d15be1460",
+  "checks": {
+    "dark_intrusion": 0.0119,
+    "magenta": 0.0
+  },
+  "job": "7601eeec2ae5fe1154e0d96b1447c70e9f70b0783377b296691923c325aac0fc",
+  "kind": "silhouette",
+  "layout": "shape only: alpha of coppermine:item/iron_mesh from coppermine",
+  "object": "coppermine:item/iron_mesh",
+  "origin": "coppermine",
+  "plan": "coppermine-item.json",
+  "prompt_sha256": "b2b86867adc3f66512f743be298940eebe969f2090ac7311212fd951a4366134",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "coppermine:item/iron_mesh",
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#silhouette",
+      "22c2c27e0e11e7b66cb0e124b911e1a4cb34a2c7320eac7053bae8260ee878a8"
+    ],
+    [
+      "material",
+      "materials/iron.json",
+      "a15bb43c4222acad11863976ba055ffc1dc1ff647170932a9b47be609a42c90e"
+    ],
+    [
+      "material",
+      "materials/andesite_alloy.json",
+      "9e630f713954d004f41b5a320b8c5ad8e560d5ecff1d574123218370e16201cf"
+    ],
+    [
+      "family",
+      "families/architecture.metal.json",
+      "706fdc5c9446522813eee648cc041f72419913c43f43328c42678e30b4ef7c02"
+    ],
+    [
+      "object",
+      "descriptions/coppermine/item/iron_mesh.json",
+      "02fe3b2cc17d96057968119e68c282ac3a91a43e78ddf4ce122261777319f382"
+    ],
+    [
+      "face",
+      "descriptions/coppermine/item/iron_mesh.json",
+      "2a593f56ce2cf639f381b6f9b9facbe2c94a65caf23f6661f5bb7b664dc6204e"
+    ],
+    [
+      "preserve",
+      "descriptions/coppermine/item/iron_mesh.json",
+      "763d8d25a52a3f8f159743bda363ad705bbe83b3d85b741e6539c11532b57d45"
+    ],
+    [
+      "avoid",
+      "descriptions/coppermine/item/iron_mesh.json",
+      "f10521c023fd53175e568c6f44c0edfe8cf7837d5300ef1a9618298e79a8999d"
+    ]
+  ],
+  "saved": "2026-12-23T13:43:03",
+  "sha256": "f5c15f92b58f4cab073902c43c7ff17148434b029639dbfba359550cfee00417",
+  "sheet": "coppermine-item-architecture.metal-silhouette-001",
+  "size": [
+    1024,
+    1024
+  ],
+  "style": "copper-canvas",
+  "target": "coppermine:item/iron_mesh",
+  "tint": false,
+  "wrap": false
+}

@@ -1,0 +1,70 @@
+{
+  "alpha": false,
+  "anchors": [],
+  "calibrate": 0.6,
+  "checks": {
+    "dark_intrusion": 0.0,
+    "grid": 1.3,
+    "magenta": 0.0
+  },
+  "job": "d8e8812db89da4707ee4682ab3466029e9dd05cdf14c871264df7088c041f487",
+  "kind": "guided",
+  "layout": "traced: enlarged minecraft:block/light_blue_glazed_terracotta from minecraft_1.21.1_client.jar",
+  "object": "minecraft:block/light_blue_glazed_terracotta",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-block.json",
+  "prompt_sha256": "af0ec6b9825e02e6d93fe80d38312748259dfcaffe9e47533b92601852ccedd9",
+  "resource": "minecraft:block/light_blue_glazed_terracotta",
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#guided",
+      "3f57f47f239a113544ec42e3dd07019791f21122994a3e420e15028c64f8c95c"
+    ],
+    [
+      "material",
+      "materials/fired_clay.json",
+      "b9b024f72620a2bbc780eef4c87b2933929fc39eebeed9978cc8c9d7c77e5e51"
+    ],
+    [
+      "family",
+      "families/architecture.masonry.json",
+      "048b1eccf3bc28a4501cd60ef9d892e3d83fe09271bd7504a2aabf0b1f9ec5dd"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/block/light_blue_glazed_terracotta.json",
+      "0fa8d13279512289edbd7c5d2feea32b03f3801ab63edf9c54fba34f55816fb7"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/block/light_blue_glazed_terracotta.json",
+      "70af9b341b03977b6186fe0ba8c19fcbdad1f60ab3e0b34329afd17f3825d0da"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/block/light_blue_glazed_terracotta.json",
+      "ff546d29b33f7ab2b2bd08f41fbef1d92a029a5ef582fc7be403d732cf81dfa1"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/block/light_blue_glazed_terracotta.json",
+      "eb3688f92371e9c727a378ad7041ce2577fb480aaff5a89273fe63c6f51ecfc4"
+    ]
+  ],
+  "saved": "2026-12-24T13:40:58",
+  "sha256": "52433cac6041bc9a44ae5db2bd75f1bfb93d70048124b0cf68d40f57cd826845",
+  "size": [
+    1024,
+    1024
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:block/light_blue_glazed_terracotta",
+  "tint": false,
+  "wrap": false
+}

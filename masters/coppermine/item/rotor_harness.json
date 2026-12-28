@@ -1,0 +1,101 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.0,
+  "canvas": "2048x2048",
+  "cell": 3,
+  "cell_sha256": "1466c1d869f3a9f0476a9961a2116e0a032da94fc251231d419daf354c1825bf",
+  "checks": {
+    "dark_intrusion": 0.0417,
+    "grid": 1.01,
+    "magenta": 0.0
+  },
+  "crop": [
+    1385,
+    21,
+    2025,
+    661
+  ],
+  "grid": "3x3",
+  "job": "9397ac9376e5a2746d1db8d2ea10dbc5f357c4b38f0ed0197c73caea7af3c356",
+  "kind": "silhouette",
+  "layout": "shape only: alpha of coppermine:item/rotor_harness from coppermine",
+  "object": "coppermine:item/rotor_harness",
+  "origin": "coppermine",
+  "plan": "coppermine-item.json",
+  "prompt_sha256": "df53b48ec116a8f0d00cb4e461747277c82c200f451ce3b8668f657be797ce12",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "coppermine:item/rotor_harness",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/forged_iron.json",
+      "5f37adbc6eb5eac70f7d392fa67fe2ffe724f1e4074a74facb3db9e632442468"
+    ],
+    [
+      "material",
+      "materials/honey_oak.json",
+      "da69e63520ac56dfcbf1c043d784b4164fdea0fbe13552fd5d06217a5379c88a"
+    ],
+    [
+      "material",
+      "materials/leather.json",
+      "6cf481dbffede4207a65c52e0d076062e4d97ab6b3ef1265a7f700592181c1b3"
+    ],
+    [
+      "material",
+      "materials/brass.json",
+      "7cd984435f6cf55e65b262703adee9b44398d34dac67680a30edf5db7e502123"
+    ],
+    [
+      "family",
+      "families/architecture.furnishing.json",
+      "b4fac39c09db5467cd04cdf7daa44bf66bae816da821c394fedfab45daed63b1"
+    ],
+    [
+      "object",
+      "descriptions/coppermine/item/rotor_harness.json",
+      "07c7e2201b0d3de56fd6065c0dd74e1a5d1b5e6e1568df60370263068c2a5169"
+    ],
+    [
+      "face",
+      "descriptions/coppermine/item/rotor_harness.json",
+      "a5fefd4be7883f14c619f34f74d49505b2e0bfbcaf8a070432af10faa94cc830"
+    ],
+    [
+      "preserve",
+      "descriptions/coppermine/item/rotor_harness.json",
+      "d0f1940e8dc1871f261334de72763ef4e7c92e4d2d97607ed3e4248a81a8c40f"
+    ],
+    [
+      "avoid",
+      "descriptions/coppermine/item/rotor_harness.json",
+      "62e879d79c695cdcf9e1016016304e4fc6a9fab51b8bbffdf40a924f5c8e14cb"
+    ]
+  ],
+  "saved": "2026-12-23T16:00:39",
+  "sha256": "1167d0a96232cfce201049fd69f32ed39e2dc65fc58ad990a87fefc7fe499574",
+  "sheet": "coppermine-item-architecture.furnishing-silhouette-001",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "coppermine:item/rotor_harness",
+  "tint": false,
+  "wrap": false
+}

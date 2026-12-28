@@ -1,0 +1,80 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "checks": {
+    "dark_intrusion": 0.0088,
+    "grid": 2.29,
+    "magenta": 0.0334
+  },
+  "job": "6ed5d2bed8e5d1fe77a20b8b5ed2befd441d3cbebe844042f0e51b832201d693",
+  "kind": "guided",
+  "layout": "traced: enlarged minecraft:entity/silverfish from minecraft_1.21.1_client.jar",
+  "object": "minecraft:entity/silverfish",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-entity.json",
+  "prompt_sha256": "121b0bdca69f57a038e4bc6c35efa6343f21eaa4cefa2664d5f1cf98aea7e07d",
+  "resource": "minecraft:entity/silverfish",
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#guided",
+      "3f57f47f239a113544ec42e3dd07019791f21122994a3e420e15028c64f8c95c"
+    ],
+    [
+      "material",
+      "materials/stone.json",
+      "9cc35d0428ad8bf0c2bc84b261fc7c89c9757f4251f243abce25e0fd00e4d516"
+    ],
+    [
+      "material",
+      "materials/iron.json",
+      "a15bb43c4222acad11863976ba055ffc1dc1ff647170932a9b47be609a42c90e"
+    ],
+    [
+      "material",
+      "materials/zombie_flesh.json",
+      "15136ae61a46e9bfdc116d5aed24b7c42a7e228dcd87e540839963a163de21b5"
+    ],
+    [
+      "family",
+      "families/creatures.monsters.json",
+      "800daf232129ff5f33ca00380ecc0e2222d1944b793eb13d2c1d7da796fda0c7"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/entity/silverfish.json",
+      "c10af19d0f4ef8268ebff89ca003b765928f0d08f0770b5b670929f6f705d383"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/entity/silverfish.json",
+      "70098a221e93fecb82daa7421126e46ba61a2b1c514f331bd8d5e8ead0a2fe3b"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/entity/silverfish.json",
+      "56306d4803e3b6c26f61a946263c07c56654d94b86f3efc067685c9646b28e45"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/entity/silverfish.json",
+      "c80864076bfcfd7bd85c5ca84e682f5bd774ca330c7c8b2c003f406401887fec"
+    ]
+  ],
+  "saved": "2026-12-25T03:00:11",
+  "sha256": "fad43e3449f97ac9b879eac68590e8a9610a03f0641d48dee79fd96ab0142ef1",
+  "size": [
+    1024,
+    1024
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:entity/silverfish",
+  "tint": false,
+  "wrap": false
+}

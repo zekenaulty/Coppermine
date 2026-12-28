@@ -1,0 +1,95 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.5,
+  "canvas": "2048x2048",
+  "cell": 8,
+  "cell_sha256": "a1f2b16652d02b66ea6806ccaa9bfda1dbbcfb13cea4d3213c6df1ea740c3597",
+  "checks": {
+    "dark_intrusion": 0.0187,
+    "magenta": 0.0
+  },
+  "crop": [
+    703,
+    1385,
+    1343,
+    2025
+  ],
+  "grid": "3x3",
+  "job": "88e442ef258ec90ec28a94bbae3af028913082e12528a756247e8568a3fade0b",
+  "kind": "silhouette",
+  "layout": "shape only: alpha of coppermine:item/toolmaking_module from coppermine",
+  "object": "coppermine:item/toolmaking_module",
+  "origin": "coppermine",
+  "plan": "coppermine-item.json",
+  "prompt_sha256": "717019674cc6383591e1d1c6998b5bf7b6bf945929e9e933f1953ba8c848eca0",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "coppermine:item/toolmaking_module",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/andesite_alloy.json",
+      "9e630f713954d004f41b5a320b8c5ad8e560d5ecff1d574123218370e16201cf"
+    ],
+    [
+      "material",
+      "materials/brass.json",
+      "7cd984435f6cf55e65b262703adee9b44398d34dac67680a30edf5db7e502123"
+    ],
+    [
+      "material",
+      "materials/iron.json",
+      "a15bb43c4222acad11863976ba055ffc1dc1ff647170932a9b47be609a42c90e"
+    ],
+    [
+      "family",
+      "families/machinery.create.json",
+      "3f47bc5351c05e1d916dc482f2c20c0346b12ff5a69e7636f55d15e1095f4cd8"
+    ],
+    [
+      "object",
+      "descriptions/coppermine/item/toolmaking_module.json",
+      "ca357158d955a087ce0591545135f7a4cfbc984da6eadd2e577f1ffc729337b4"
+    ],
+    [
+      "face",
+      "descriptions/coppermine/item/toolmaking_module.json",
+      "fe7e5aa39616e3129c0f7eab64e21bf8724f04a5d36cd6904e6414e3bb6b966f"
+    ],
+    [
+      "preserve",
+      "descriptions/coppermine/item/toolmaking_module.json",
+      "c1e643fd5fdac7e2463131b2c8f2b0ca7545caeca8ef7d5c387240fcd40088f3"
+    ],
+    [
+      "avoid",
+      "descriptions/coppermine/item/toolmaking_module.json",
+      "f35b62ad09b873b7de16393f9b12b7921d7cfa99f11c91d935190937e8b79d30"
+    ]
+  ],
+  "saved": "2026-12-23T13:41:03",
+  "sha256": "330c4a12eaba469a6a85adf9ad60ef26460eb2593f3f2ab1af8e558987eabd12",
+  "sheet": "coppermine-item-machinery.create-silhouette-002",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "coppermine:item/toolmaking_module",
+  "tint": false,
+  "wrap": false
+}

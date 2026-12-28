@@ -1,0 +1,70 @@
+{
+  "alpha": false,
+  "anchors": [],
+  "calibrate": 0.6,
+  "checks": {
+    "dark_intrusion": 0.0,
+    "grid": 1.1,
+    "magenta": 0.0
+  },
+  "job": "98b6646d711afa2f636ca1d07548a898b7987eb63f1d62b60cde77db0711c4bb",
+  "kind": "guided",
+  "layout": "traced: enlarged create:block/raw_zinc_block from create-1.21.1-6.0.10.jar",
+  "object": "create:block/raw_zinc_block",
+  "origin": "create-1.21.1-6.0.10.jar",
+  "plan": "create-block.json",
+  "prompt_sha256": "bb44996cd51075445d7236f70ca0eb4687ac96a4cba3431ee6ef8e97be216359",
+  "resource": "create:block/raw_zinc_block",
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#guided",
+      "3f57f47f239a113544ec42e3dd07019791f21122994a3e420e15028c64f8c95c"
+    ],
+    [
+      "material",
+      "materials/stone.json",
+      "9cc35d0428ad8bf0c2bc84b261fc7c89c9757f4251f243abce25e0fd00e4d516"
+    ],
+    [
+      "family",
+      "families/terrain.ore.json",
+      "ca5914b94996b19ec79a6d07d7cb38c986370a58067aa3a9371141aaaf971449"
+    ],
+    [
+      "object",
+      "descriptions/create/block/raw_zinc_block.json",
+      "056d71aa90be169dce968267020a35f64a55bca7f4a9058b5a5883fe839a613d"
+    ],
+    [
+      "face",
+      "descriptions/create/block/raw_zinc_block.json",
+      "ae9805fbc9b28616eb07097b45b81d8a268aece2222c9083a9cbf324c1f620f8"
+    ],
+    [
+      "preserve",
+      "descriptions/create/block/raw_zinc_block.json",
+      "1d4a739cbb98e9a677f3efc18f3cfc279a1dd7a44fc90be5021b5753df1d3bdc"
+    ],
+    [
+      "avoid",
+      "descriptions/create/block/raw_zinc_block.json",
+      "c915227d8d99f81e9375c2cd44045d3b0b3ad9eee8c5072341835573c74643ce"
+    ]
+  ],
+  "saved": "2026-12-23T15:41:11",
+  "sha256": "622fd5ad3b152c4097117feb6fb3352d98ad2098eecddbfd45d2edf4e01e8d71",
+  "size": [
+    1024,
+    1024
+  ],
+  "style": "copper-canvas",
+  "target": "create:block/raw_zinc_block",
+  "tint": false,
+  "wrap": false
+}

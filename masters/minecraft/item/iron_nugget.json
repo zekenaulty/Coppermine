@@ -1,0 +1,86 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "canvas": "2048x2048",
+  "cell": 2,
+  "cell_sha256": "2a9a620829e9db50c3b80fd52b2f6efe3b3ce3eaa7d3945a21ddec52b5c931e1",
+  "checks": {
+    "dark_intrusion": 0.0002,
+    "grid": 1.15,
+    "magenta": 0.0
+  },
+  "crop": [
+    703,
+    21,
+    1343,
+    661
+  ],
+  "grid": "3x3",
+  "job": "906c841218241d0f57bac28fa32c90c024bafab71a5217f450b2fc99d54ef7b9",
+  "kind": "silhouette",
+  "layout": "shape only: alpha of minecraft:item/iron_nugget from minecraft_1.21.1_client.jar",
+  "object": "minecraft:item/iron_nugget",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-item.json",
+  "prompt_sha256": "553525bba4202191eab91ce5a6c060222969bf1ef4be546acc7677a1388beb44",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "minecraft:item/iron_nugget",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/iron.json",
+      "a15bb43c4222acad11863976ba055ffc1dc1ff647170932a9b47be609a42c90e"
+    ],
+    [
+      "family",
+      "families/items.materials.json",
+      "107e0f7a7ddf955e0cffa23af6cda7b90806cc68bdf57684f43850e7cf123506"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/item/iron_nugget.json",
+      "0d1d4a2e59b492b11b4f1b72dfbe64cf377cff575b156faa7d3cec4986c3f5a0"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/item/iron_nugget.json",
+      "8f927b3903d0ac6458bbca86df362a0692b783327ba9c829210a85997baf7955"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/item/iron_nugget.json",
+      "fd1734c41a4c92028a700ebbc282cca66c8dc4e7587f9b16d48bee8a7de7dea2"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/item/iron_nugget.json",
+      "858d15a6467034ea0079ae75e8e9b0090d70c0ee7e39f815c4e87193da5ffe2e"
+    ]
+  ],
+  "saved": "2026-12-24T06:52:28",
+  "sha256": "4bd5493a2480b8acae44dd27b602b9e7dd6514b85efed88c1f9e9a490efe057d",
+  "sheet": "minecraft-item-items.materials-silhouette-005",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:item/iron_nugget",
+  "tint": false,
+  "wrap": false
+}

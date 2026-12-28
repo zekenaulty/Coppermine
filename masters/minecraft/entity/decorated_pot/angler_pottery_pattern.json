@@ -1,0 +1,72 @@
+{
+  "alpha": true,
+  "anchors": [
+    "minecraft:entity/decorated_pot/decorated_pot_side"
+  ],
+  "calibrate": 0.6,
+  "checks": {
+    "dark_intrusion": 0.0,
+    "grid": 3.9,
+    "magenta": 0.0
+  },
+  "job": "bbae38273acded4178e1686c3287785e41fd5e4348675cf379e6d4f5a4012ef2",
+  "kind": "guided",
+  "layout": "traced: enlarged minecraft:entity/decorated_pot/angler_pottery_pattern from minecraft_1.21.1_client.jar",
+  "object": "minecraft:entity/decorated_pot/angler_pottery_pattern",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-entity.json",
+  "prompt_sha256": "32b3897377c6d5a44472d7e730effe7e7e0759f79a8f5298e38be505a456da07",
+  "resource": "minecraft:entity/decorated_pot/angler_pottery_pattern",
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#guided",
+      "3f57f47f239a113544ec42e3dd07019791f21122994a3e420e15028c64f8c95c"
+    ],
+    [
+      "material",
+      "materials/fired_clay.json",
+      "b9b024f72620a2bbc780eef4c87b2933929fc39eebeed9978cc8c9d7c77e5e51"
+    ],
+    [
+      "family",
+      "families/architecture.models.json",
+      "9b853edef624dcfe71a726f25365e4561a1baae2a2cfd9216b02727bfd6e30e0"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/entity/decorated_pot/angler_pottery_pattern.json",
+      "01012f9a52f208cd30e3e87374a73e16dffb5bc0ba9bfe1a9b1a7d421d801b73"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/entity/decorated_pot/angler_pottery_pattern.json",
+      "86469480e993b796f80702fcab6909f10b40642a4d41d38667b04b5a70fb0f1c"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/entity/decorated_pot/angler_pottery_pattern.json",
+      "144f36a1ac00661fee16b494ac0d284a60a96f2b0d55cac957feb875c2001ea7"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/entity/decorated_pot/angler_pottery_pattern.json",
+      "6a9fac46034656a1a5f7935bdad01174c41011599e123a737f7d21ba0f9ef052"
+    ]
+  ],
+  "saved": "2026-12-24T01:12:27",
+  "sha256": "e71d7e67e4b11776d823a180ad0bcb8b31481a4440514945ffc74d5df0fcffa6",
+  "size": [
+    1024,
+    1024
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:entity/decorated_pot/angler_pottery_pattern",
+  "tint": false,
+  "wrap": false
+}

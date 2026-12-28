@@ -1,0 +1,86 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "canvas": "2048x2048",
+  "cell": 7,
+  "cell_sha256": "e384894256b8fd10ed1cd63f0c178ccb8f5ce37ca19bdb96c4cdd0dea4d97b04",
+  "checks": {
+    "dark_intrusion": 0.0005,
+    "grid": 1.0,
+    "magenta": 0.0
+  },
+  "crop": [
+    21,
+    1385,
+    661,
+    2025
+  ],
+  "grid": "3x3",
+  "job": "e832a9d1330cb055427fb529fcd6547e637e2ebd4aa26f794721335ade5eb4b0",
+  "kind": "silhouette",
+  "layout": "shape only: alpha of create:item/crushed_raw_gold from create-1.21.1-6.0.10.jar",
+  "object": "create:item/crushed_raw_gold",
+  "origin": "create-1.21.1-6.0.10.jar",
+  "plan": "create-item.json",
+  "prompt_sha256": "f833b9c895a16ad985b893681025c7605bde1298c080b3de3425ea3934cabdee",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "create:item/crushed_raw_gold",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/gold.json",
+      "232afbfb7dbbad948613f6d9028fa93c20896f933cd7dd8304086c84c57090d0"
+    ],
+    [
+      "family",
+      "families/items.materials.json",
+      "107e0f7a7ddf955e0cffa23af6cda7b90806cc68bdf57684f43850e7cf123506"
+    ],
+    [
+      "object",
+      "descriptions/create/item/crushed_raw_gold.json",
+      "c02b33cd6af505dc586462f96f166210e7e689078390b06061f6660c36d2dc85"
+    ],
+    [
+      "face",
+      "descriptions/create/item/crushed_raw_gold.json",
+      "8805bf4965c6979185a78a8d0fadac9dbe6622ef9cb1e04ab05d38b5c18e076a"
+    ],
+    [
+      "preserve",
+      "descriptions/create/item/crushed_raw_gold.json",
+      "9a205f9186eee8c8927a876e17ca048f58154ad63746769ce48946a5ca2f4b2a"
+    ],
+    [
+      "avoid",
+      "descriptions/create/item/crushed_raw_gold.json",
+      "597b77b872361b33e8686cb7e522a49f8db626d31fa8091cae891f9c81003dd2"
+    ]
+  ],
+  "saved": "2026-12-23T16:12:38",
+  "sha256": "01373cbc694dd1c7d2ad450354b8adb65aba2c2edad74396a2dc0e2106120f3a",
+  "sheet": "create-item-items.materials-silhouette-002",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "create:item/crushed_raw_gold",
+  "tint": false,
+  "wrap": false
+}

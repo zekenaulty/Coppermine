@@ -1,0 +1,91 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.5,
+  "canvas": "2048x2048",
+  "cell": 6,
+  "cell_sha256": "310281f892112b0176f2df152652cbde52bddb4494b1b4ba377e8104f49fa7f4",
+  "checks": {
+    "dark_intrusion": 0.0004,
+    "grid": 1.2,
+    "magenta": 0.0
+  },
+  "crop": [
+    1385,
+    703,
+    2025,
+    1343
+  ],
+  "grid": "3x3",
+  "job": "4906fb7a9be87404fb2923f22052d7449f45cdd119db3a572a5ebe0190435aa8",
+  "kind": "guided",
+  "layout": "traced: enlarged create:block/bell_frame from create-1.21.1-6.0.10.jar",
+  "object": "create:block/bell_frame",
+  "origin": "create-1.21.1-6.0.10.jar",
+  "plan": "create-block.json",
+  "prompt_sha256": "44c1eb66b42e467d4b6bbaac22bcc87dbe46342cc2d4ec6991f8b40c0cb3baec",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "create:block/bell_frame",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/honey_oak.json",
+      "da69e63520ac56dfcbf1c043d784b4164fdea0fbe13552fd5d06217a5379c88a"
+    ],
+    [
+      "material",
+      "materials/stained_timber.json",
+      "cc836f05ee98d210d80549aee51a5fa64954063a4a68d7028560dd6ff1fe588b"
+    ],
+    [
+      "family",
+      "families/machinery.create.json",
+      "3f47bc5351c05e1d916dc482f2c20c0346b12ff5a69e7636f55d15e1095f4cd8"
+    ],
+    [
+      "object",
+      "descriptions/create/block/bell_frame.json",
+      "424ce572240c747176f50626bc84c18d9bfbd024e389e6ddce51cbae5651d409"
+    ],
+    [
+      "face",
+      "descriptions/create/block/bell_frame.json",
+      "f15ce3a157ec03613b7a4852414faa48837c8d980dacc1a478ffd0c9f438f1fe"
+    ],
+    [
+      "preserve",
+      "descriptions/create/block/bell_frame.json",
+      "6ca47174a85dd48ea394e895d8c102daa771ebfeea944532b177595e19891751"
+    ],
+    [
+      "avoid",
+      "descriptions/create/block/bell_frame.json",
+      "669dc6e2210fb6e64c1169d0c1aba85ac92861d9b07a67ab7e63e5e19e2c3a86"
+    ]
+  ],
+  "saved": "2026-12-23T15:43:02",
+  "sha256": "e5baa2a53cadbed5f5a5974effcb2e98afca311cd7ed5147348843b09fbb8456",
+  "sheet": "create-block-machinery.create-guided-002",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "create:block/bell_frame",
+  "tint": false,
+  "wrap": false
+}

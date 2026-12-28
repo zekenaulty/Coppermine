@@ -1,0 +1,75 @@
+{
+  "alpha": false,
+  "anchors": [],
+  "calibrate": 0.6,
+  "checks": {
+    "dark_intrusion": 0.0208,
+    "grid": 3.19,
+    "magenta": 0.0
+  },
+  "job": "07b1b8b649489f7b6ba9685c08545b7ff804cc24e2bc5f0938c8f2aa01b5acc4",
+  "kind": "guided",
+  "layout": "traced: enlarged minecraft:block/polished_blackstone_bricks from minecraft_1.21.1_client.jar",
+  "object": "minecraft:block/polished_blackstone_bricks",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-block.json",
+  "prompt_sha256": "127532b7a7b8bf8f18313137e1ec11822d915dec28d379892aa6a1f450384d3e",
+  "resource": "minecraft:block/polished_blackstone_bricks",
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#guided",
+      "3f57f47f239a113544ec42e3dd07019791f21122994a3e420e15028c64f8c95c"
+    ],
+    [
+      "material",
+      "materials/slate.json",
+      "74ae63240dd73d6d03b8dc88e27246aae9b43db6d9ff929239b7ac1e9009af45"
+    ],
+    [
+      "material",
+      "materials/stone_brick.json",
+      "27f369476e7d918e65393d64a3fd46fb078abe289c806cf4dbe4ba3e97531de1"
+    ],
+    [
+      "family",
+      "families/architecture.masonry.json",
+      "048b1eccf3bc28a4501cd60ef9d892e3d83fe09271bd7504a2aabf0b1f9ec5dd"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/block/polished_blackstone_bricks.json",
+      "6cd8eb0265e2f59ab06435c855b1978f6a69c998e78df897408ad33f9f99c614"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/block/polished_blackstone_bricks.json",
+      "132b4de5535f0d6a2c6ecdf2e6fd0523407b2052c74567b1b8d0daeed1d24afa"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/block/polished_blackstone_bricks.json",
+      "e9835c0e206e59831e287cc4792bdee3764b4722eac0ccfbf9ce3152ba922efc"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/block/polished_blackstone_bricks.json",
+      "3d5dadbc749584bc9878f0e441d8b8419c4d69cc8a0b3c23d8d17415cbdcbfa9"
+    ]
+  ],
+  "saved": "2026-12-24T14:23:13",
+  "sha256": "ba1aa1211fb5cdb8365056c86d02c9e3ef53b41a6057f0b15b9d40c2b8bb2863",
+  "size": [
+    1024,
+    1024
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:block/polished_blackstone_bricks",
+  "tint": false,
+  "wrap": false
+}

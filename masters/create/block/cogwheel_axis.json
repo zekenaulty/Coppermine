@@ -1,0 +1,86 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.5,
+  "canvas": "2048x2048",
+  "cell": 9,
+  "cell_sha256": "febfa908b7b5f1f866e47d4b6e8bcd90e016d5b139d235eb50b45718824b264b",
+  "checks": {
+    "dark_intrusion": 0.0357,
+    "grid": 1.56,
+    "magenta": 0.0
+  },
+  "crop": [
+    1385,
+    1385,
+    2025,
+    2025
+  ],
+  "grid": "3x3",
+  "job": "6929332d8b29d26000b36997b7de328deeaf729b68c66fc937f4a1bff1b69839",
+  "kind": "guided",
+  "layout": "traced: enlarged create:block/cogwheel_axis from create-1.21.1-6.0.10.jar",
+  "object": "create:block/cogwheel",
+  "origin": "create-1.21.1-6.0.10.jar",
+  "plan": "create-block.json",
+  "prompt_sha256": "1e172193f2d14db909fa594561a9048e14fd70bfb766d75a44759bbe0b92ed2c",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "create:block/cogwheel_axis",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/honey_oak.json",
+      "da69e63520ac56dfcbf1c043d784b4164fdea0fbe13552fd5d06217a5379c88a"
+    ],
+    [
+      "family",
+      "families/machinery.create.json",
+      "3f47bc5351c05e1d916dc482f2c20c0346b12ff5a69e7636f55d15e1095f4cd8"
+    ],
+    [
+      "object",
+      "descriptions/create/block/cogwheel.json",
+      "f7e61f199a5c2ddeb1c46fe8d4afa2420af52e6a73a7a7261453cd46ee61206d"
+    ],
+    [
+      "face",
+      "descriptions/create/block/cogwheel.json",
+      "2d63b6761c827c9a78886a48e845cc085841d42d9d006463ec4bee09301e1430"
+    ],
+    [
+      "preserve",
+      "descriptions/create/block/cogwheel.json",
+      "31e0b113647291ae2b834a4d45a9a887945c817bbbf2fba77af8178f5111ede9"
+    ],
+    [
+      "avoid",
+      "descriptions/create/block/cogwheel.json",
+      "2d8e5151873a82001ad96f8a6efd68aa38dcf83d3db361512734a4cc6219665f"
+    ]
+  ],
+  "saved": "2026-12-23T15:43:17",
+  "sha256": "d8b72657bfd46f57783467275b6249e2bd15abb54d0dc95a98f86152bf2f9f05",
+  "sheet": "create-block-machinery.create-guided-006",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "create:block/cogwheel_axis",
+  "tint": false,
+  "wrap": false
+}

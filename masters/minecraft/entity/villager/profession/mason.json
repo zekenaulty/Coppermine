@@ -1,0 +1,82 @@
+{
+  "alpha": true,
+  "anchors": [
+    "minecraft:entity/villager/villager"
+  ],
+  "calibrate": 0.6,
+  "checks": {
+    "dark_intrusion": 0.0017,
+    "grid": 2.03,
+    "magenta": 0.0
+  },
+  "job": "5889373ac2be8c8a7df0e54d0b035e341015f0ea566c001dcfe1ae0a091e3981",
+  "kind": "guided",
+  "layout": "traced: enlarged minecraft:entity/villager/profession/mason from minecraft_1.21.1_client.jar",
+  "object": "minecraft:entity/villager/profession/mason",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-entity.json",
+  "prompt_sha256": "6a6211f910ef40be28ea7ed225b018b69caf5ea3b54aa90a316f2f36bd1dcae2",
+  "resource": "minecraft:entity/villager/profession/mason",
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#guided",
+      "3f57f47f239a113544ec42e3dd07019791f21122994a3e420e15028c64f8c95c"
+    ],
+    [
+      "material",
+      "materials/skin.json",
+      "97e26b5a507ba683d0bd343c80fe027304d29fd138460352e32a4239960fab1c"
+    ],
+    [
+      "material",
+      "materials/wool.json",
+      "98d4179516d36221fdae925a0a0605cbfa0b8b3b3e80c29becde701123ee67b4"
+    ],
+    [
+      "material",
+      "materials/stone.json",
+      "9cc35d0428ad8bf0c2bc84b261fc7c89c9757f4251f243abce25e0fd00e4d516"
+    ],
+    [
+      "family",
+      "families/creatures.folk.json",
+      "f4485cf37334f0033bbad18bc576427624b6ee3fe29f72c7de58647d916793e7"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/entity/villager/profession/mason.json",
+      "6ed368626caab19b21e7469be215ff9e0fe504164d2f8337964291d11ee5d16b"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/entity/villager/profession/mason.json",
+      "4928bedd6e8a71b46992312fbe90f7a251de1823e03a915b1e856ff7aa430e3f"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/entity/villager/profession/mason.json",
+      "a41950e2b45224eaf3b0fbf0531abfb16a113a9259e8fbce8bed1da1c3987320"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/entity/villager/profession/mason.json",
+      "a0ec6418fe4274c913bb7639e57f415f8aea0046459435754e1afd3a29ce8b19"
+    ]
+  ],
+  "saved": "2026-12-24T01:11:03",
+  "sha256": "c34325c2bb99aa56b6caa7777441ec6004ba881db7d305e58b5e7c8e8f67addc",
+  "size": [
+    1024,
+    1024
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:entity/villager/profession/mason",
+  "tint": false,
+  "wrap": false
+}

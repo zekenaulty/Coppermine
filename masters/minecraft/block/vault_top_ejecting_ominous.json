@@ -1,0 +1,106 @@
+{
+  "alpha": false,
+  "anchors": [],
+  "calibrate": 0.6,
+  "canvas": "2048x2048",
+  "cell": 4,
+  "cell_sha256": "c4110626692bfc67de008ed67e7f68e14d104b446226110069ffc0c4c4bb0656",
+  "checks": {
+    "dark_intrusion": 0.0201,
+    "grid": 0.93,
+    "magenta": 0.0
+  },
+  "crop": [
+    21,
+    703,
+    661,
+    1343
+  ],
+  "grid": "3x3",
+  "job": "4e13ed782444ced98430797b4657d261437985bb653e21ddf75978084dc1740a",
+  "kind": "guided",
+  "layout": "traced: enlarged minecraft:block/vault_top_ejecting_ominous from minecraft_1.21.1_client.jar",
+  "object": "minecraft:block/vault",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-block.json",
+  "prompt_sha256": "5ccb4b2c683cb3a747808a7fc1cd31cdcad71dfdfc8a9ec7ed6ee5622ed9186a",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "minecraft:block/vault_top_ejecting_ominous",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/andesite_alloy.json",
+      "9e630f713954d004f41b5a320b8c5ad8e560d5ecff1d574123218370e16201cf"
+    ],
+    [
+      "material",
+      "materials/iron.json",
+      "a15bb43c4222acad11863976ba055ffc1dc1ff647170932a9b47be609a42c90e"
+    ],
+    [
+      "material",
+      "materials/copper.json",
+      "11cdc0138aafca9f29cfa4e3bd57747be637ee9d6fa6a784d16d8dd0fb8269bd"
+    ],
+    [
+      "material",
+      "materials/brass.json",
+      "7cd984435f6cf55e65b262703adee9b44398d34dac67680a30edf5db7e502123"
+    ],
+    [
+      "material",
+      "materials/redstone.json",
+      "2a32cbff77877b3957547ed0dc7c29cf6eb8f5c701435fc885568bb32892712a"
+    ],
+    [
+      "family",
+      "families/architecture.furnishing.json",
+      "b4fac39c09db5467cd04cdf7daa44bf66bae816da821c394fedfab45daed63b1"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/block/vault.json",
+      "9613872d04e9cb428a37296f6efc60adf3d4f9606d84322ea4e76693b277bfa3"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/block/vault.json",
+      "9c2aa710e906da0a011ad1ceac16db743067594eff4d8dcd93cd17edc2fbf988"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/block/vault.json",
+      "638bf9f5b6b450e7e99ba88c75a5f72e00ebb9130fdb3d62ca8f293869a69f6f"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/block/vault.json",
+      "055647345439dd8a31f0756a7203bbb12ed7a9242c60cbea862c805ddd829069"
+    ]
+  ],
+  "saved": "2026-12-24T15:32:48",
+  "sha256": "e1767bd50324ba158354f507e1c802e25e18d9018e176a04a40997b3bcc262b8",
+  "sheet": "minecraft-block-architecture.furnishing-guided-009",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:block/vault_top_ejecting_ominous",
+  "tint": false,
+  "wrap": false
+}

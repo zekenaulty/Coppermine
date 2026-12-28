@@ -1,0 +1,91 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.0,
+  "canvas": "2048x2048",
+  "cell": 3,
+  "cell_sha256": "8299e621735319dc00e863eadc1b9095f4ecde8948d85d3419ad1c66602590a1",
+  "checks": {
+    "dark_intrusion": 0.0006,
+    "grid": 1.04,
+    "magenta": 0.0
+  },
+  "crop": [
+    1385,
+    21,
+    2025,
+    661
+  ],
+  "grid": "3x3",
+  "job": "d6afe7be4841f8c7af3b6a4f578e60d9bfadb439aae8c6b99ffc912d0c7656d8",
+  "kind": "silhouette",
+  "layout": "shape only: alpha of coppermine:item/steel_ingot from coppermine",
+  "object": "coppermine:item/steel_ingot",
+  "origin": "coppermine",
+  "plan": "coppermine-item.json",
+  "prompt_sha256": "37e319c1d5612e6e081d9fee836f9ff61f9c6a0cea028d08ada3487552e81987",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "coppermine:item/steel_ingot",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/iron.json",
+      "a15bb43c4222acad11863976ba055ffc1dc1ff647170932a9b47be609a42c90e"
+    ],
+    [
+      "material",
+      "materials/andesite_alloy.json",
+      "9e630f713954d004f41b5a320b8c5ad8e560d5ecff1d574123218370e16201cf"
+    ],
+    [
+      "family",
+      "families/items.materials.json",
+      "107e0f7a7ddf955e0cffa23af6cda7b90806cc68bdf57684f43850e7cf123506"
+    ],
+    [
+      "object",
+      "descriptions/coppermine/item/steel_ingot.json",
+      "e879c1251dec30c756ea2955fd00d6646c1e36a1fd86d4bf6cddd7d59d0353d0"
+    ],
+    [
+      "face",
+      "descriptions/coppermine/item/steel_ingot.json",
+      "b529c7cfef8f07c8056825699cd3458b5f98b2c425e04f7a0af9e22b01eddd20"
+    ],
+    [
+      "preserve",
+      "descriptions/coppermine/item/steel_ingot.json",
+      "4b6c8bb09da7a46ba630f4f4d89b87c2b81fc88a1f7002233eb88a3969cb4ec1"
+    ],
+    [
+      "avoid",
+      "descriptions/coppermine/item/steel_ingot.json",
+      "314f040621da728b9883d3d03916e4da9f3e8dcb2079cd755aab405c28f4a63c"
+    ]
+  ],
+  "saved": "2026-12-23T16:01:24",
+  "sha256": "055b17a87214210e73f1020cba1aab82b3a9c027a555394dbad611a39c4922b1",
+  "sheet": "coppermine-item-items.materials-silhouette-008",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "coppermine:item/steel_ingot",
+  "tint": false,
+  "wrap": false
+}

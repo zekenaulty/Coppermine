@@ -1,0 +1,75 @@
+{
+  "alpha": false,
+  "anchors": [],
+  "calibrate": 0.6,
+  "checks": {
+    "dark_intrusion": 0.002,
+    "grid": 1.14,
+    "magenta": 0.0
+  },
+  "job": "64aca0888172dd4be0b295f8dc1e82b95bacc55c1c8839ea672a84e67cc0c2ed",
+  "kind": "guided",
+  "layout": "traced: enlarged minecraft:block/ancient_debris_top from minecraft_1.21.1_client.jar",
+  "object": "minecraft:block/ancient_debris",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-block.json",
+  "prompt_sha256": "4dd7bd33f9cd0aa98b078bb582505daf0b70dae539977e5b4f2c56dfa6575089",
+  "resource": "minecraft:block/ancient_debris_top",
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#guided",
+      "3f57f47f239a113544ec42e3dd07019791f21122994a3e420e15028c64f8c95c"
+    ],
+    [
+      "material",
+      "materials/netherrack.json",
+      "71a9d14dc41a6a95858707eec1399edb40a58cf469a19ee0bc77cd3338e09546"
+    ],
+    [
+      "material",
+      "materials/stone.json",
+      "9cc35d0428ad8bf0c2bc84b261fc7c89c9757f4251f243abce25e0fd00e4d516"
+    ],
+    [
+      "family",
+      "families/terrain.ore.json",
+      "ca5914b94996b19ec79a6d07d7cb38c986370a58067aa3a9371141aaaf971449"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/block/ancient_debris.json",
+      "7ad58d80aa8e3aa6ec4fc71bda62144f7fc930fc08a6ebda77df7b604f2ee0ad"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/block/ancient_debris.json",
+      "e1c89ea57cee40e02a52c2a2edd42bd17f119cd1bd03c2a589a727a8d964a74d"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/block/ancient_debris.json",
+      "5e20f6990774e48e55f059edf4c0ad91c9b35e83edbca4db7aa232dd3f008b40"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/block/ancient_debris.json",
+      "dc41cf2690dab4f0c6f6fe3bbde32b2d333030bd83ce8c357c2f994fbd090ba1"
+    ]
+  ],
+  "saved": "2026-12-24T12:19:47",
+  "sha256": "ba66a3d576c181a54b794b8b435ece31e7891b5f3779d008fef0d13ac4623cc5",
+  "size": [
+    1024,
+    1024
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:block/ancient_debris_top",
+  "tint": false,
+  "wrap": false
+}

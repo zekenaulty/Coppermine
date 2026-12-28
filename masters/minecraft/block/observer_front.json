@@ -1,0 +1,96 @@
+{
+  "alpha": false,
+  "anchors": [],
+  "calibrate": 0.6,
+  "canvas": "2048x2048",
+  "cell": 5,
+  "cell_sha256": "442ee241ec9d2c2c685e452d4af89f13044f9069f9a80093303fb4cc86dc73ec",
+  "checks": {
+    "dark_intrusion": 0.0038,
+    "grid": 3.58,
+    "magenta": 0.0
+  },
+  "crop": [
+    703,
+    703,
+    1343,
+    1343
+  ],
+  "grid": "3x3",
+  "job": "41ec30ca05fe321d0e0c5803f73ccda293489ff8f6c3f81182ff9f3e11cc66aa",
+  "kind": "guided",
+  "layout": "traced: enlarged minecraft:block/observer_front from minecraft_1.21.1_client.jar",
+  "object": "minecraft:block/observer",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-block.json",
+  "prompt_sha256": "646ea44dea5f9719074355e0254035be7a74e6d96a6e4feec60b63936b46c7e1",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "minecraft:block/observer_front",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/stone.json",
+      "9cc35d0428ad8bf0c2bc84b261fc7c89c9757f4251f243abce25e0fd00e4d516"
+    ],
+    [
+      "material",
+      "materials/iron.json",
+      "a15bb43c4222acad11863976ba055ffc1dc1ff647170932a9b47be609a42c90e"
+    ],
+    [
+      "material",
+      "materials/redstone.json",
+      "2a32cbff77877b3957547ed0dc7c29cf6eb8f5c701435fc885568bb32892712a"
+    ],
+    [
+      "family",
+      "families/mechanisms.redstone.json",
+      "3c5cd321feec61eb2db3dfe00bfbbda18566113eefe8ee6f5a7023bc8d837c9c"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/block/observer.json",
+      "769c82f66f3f89b127984d6c2f92769dc248336f45dac3a7ec8a696a64229bd5"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/block/observer.json",
+      "3e8c7419b61274bf77227abc01e053d00c32d59952cc6a34a86b5602bdb93f6c"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/block/observer.json",
+      "9dd16ed290f4d24f7b10008639ba41c6f7b9dd9ffb6845d31166c1bad2d30e27"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/block/observer.json",
+      "eb099f48067babaee458c3421fc6d99e7802fed30c5c062b06a3ff76e2497b06"
+    ]
+  ],
+  "saved": "2026-12-24T15:35:54",
+  "sha256": "5bb85cdb449751f950538c63be8f5b4e26376b155fd804e6d43ff8fdedb28e85",
+  "sheet": "minecraft-block-mechanisms.redstone-guided-005",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:block/observer_front",
+  "tint": false,
+  "wrap": false
+}

@@ -1,0 +1,101 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.5,
+  "canvas": "2048x2048",
+  "cell": 7,
+  "cell_sha256": "a0e7e83db72118729b0c8ab4a2aa3d5ae3d2900674182ad7696c7471e6f0b307",
+  "checks": {
+    "dark_intrusion": 0.0111,
+    "grid": 1.53,
+    "magenta": 0.0
+  },
+  "crop": [
+    21,
+    1385,
+    661,
+    2025
+  ],
+  "grid": "3x3",
+  "job": "12170282e52e02de00de55829e26ca9c436da986a9231433fc55bda636f3f533",
+  "kind": "guided",
+  "layout": "traced: enlarged create:block/fluid_valve from create-1.21.1-6.0.10.jar",
+  "object": "create:block/fluid_valve",
+  "origin": "create-1.21.1-6.0.10.jar",
+  "plan": "create-block.json",
+  "prompt_sha256": "7062337178666eff1cc04983c3c875f98038a9e1cc8a3737aef78ad985c8221e",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "create:block/fluid_valve",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/copper.json",
+      "11cdc0138aafca9f29cfa4e3bd57747be637ee9d6fa6a784d16d8dd0fb8269bd"
+    ],
+    [
+      "material",
+      "materials/andesite_alloy.json",
+      "9e630f713954d004f41b5a320b8c5ad8e560d5ecff1d574123218370e16201cf"
+    ],
+    [
+      "material",
+      "materials/brass.json",
+      "7cd984435f6cf55e65b262703adee9b44398d34dac67680a30edf5db7e502123"
+    ],
+    [
+      "material",
+      "materials/iron.json",
+      "a15bb43c4222acad11863976ba055ffc1dc1ff647170932a9b47be609a42c90e"
+    ],
+    [
+      "family",
+      "families/machinery.create.json",
+      "3f47bc5351c05e1d916dc482f2c20c0346b12ff5a69e7636f55d15e1095f4cd8"
+    ],
+    [
+      "object",
+      "descriptions/create/block/fluid_valve.json",
+      "f3df6fabc72b1ad78c2d9a0d1237ea5813f7d29977500a659dbfd1d615462a2e"
+    ],
+    [
+      "face",
+      "descriptions/create/block/fluid_valve.json",
+      "01d20a47fb7e91db3a09171b841cba493afa907a606d05cc33f76a672538cf18"
+    ],
+    [
+      "preserve",
+      "descriptions/create/block/fluid_valve.json",
+      "c96245c5b7d2c3c76d57c0f45ba0b8610834ece26e530a0025bb01965bd2433c"
+    ],
+    [
+      "avoid",
+      "descriptions/create/block/fluid_valve.json",
+      "f0e25fd847c601738f7cbb85650682864ce6ecb7fd86c5153fe3732529802c9a"
+    ]
+  ],
+  "saved": "2026-12-23T15:43:48",
+  "sha256": "3e423f14ed98f8bb06d914a9fb7d0ab13432a156a3ca5026018b9d48500dedf9",
+  "sheet": "create-block-machinery.create-guided-014",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "create:block/fluid_valve",
+  "tint": false,
+  "wrap": false
+}

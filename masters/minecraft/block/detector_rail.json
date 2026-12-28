@@ -1,0 +1,96 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "canvas": "2048x2048",
+  "cell": 7,
+  "cell_sha256": "92f80b47973b09a3ea91075508c858755753150d7f3a3f2714404ff3dbba6cb1",
+  "checks": {
+    "dark_intrusion": 0.0318,
+    "grid": 1.78,
+    "magenta": 0.0
+  },
+  "crop": [
+    21,
+    1385,
+    661,
+    2025
+  ],
+  "grid": "3x3",
+  "job": "69f72f51c74681de0090d497b556c51c48660062c2d8d9973a67ecb06b738d5a",
+  "kind": "guided",
+  "layout": "traced: enlarged minecraft:block/detector_rail from minecraft_1.21.1_client.jar",
+  "object": "minecraft:block/detector_rail",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-block.json",
+  "prompt_sha256": "f7feb58e8401567c251ec84e0c66923e888ca3ed6d8d1a1993b506de00cbdfd5",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "minecraft:block/detector_rail",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/iron.json",
+      "a15bb43c4222acad11863976ba055ffc1dc1ff647170932a9b47be609a42c90e"
+    ],
+    [
+      "material",
+      "materials/redstone.json",
+      "2a32cbff77877b3957547ed0dc7c29cf6eb8f5c701435fc885568bb32892712a"
+    ],
+    [
+      "material",
+      "materials/andesite_alloy.json",
+      "9e630f713954d004f41b5a320b8c5ad8e560d5ecff1d574123218370e16201cf"
+    ],
+    [
+      "family",
+      "families/mechanisms.redstone.json",
+      "3c5cd321feec61eb2db3dfe00bfbbda18566113eefe8ee6f5a7023bc8d837c9c"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/block/detector_rail.json",
+      "183d4c6781aa317d3b793b71d154cbb6d07dd40c2203b8670eeb3a95cce477dc"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/block/detector_rail.json",
+      "a7758c042dd8d910a8a92a9d0cf7600bae0cb09ba707f23b7c54380788ee1f2e"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/block/detector_rail.json",
+      "2e7dd9cf3c4c4d4ee4e4fd8855e8075e7ca022148c3f706b3443877e451bd8fa"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/block/detector_rail.json",
+      "386a80f6a3849bf5e6e279aab4ec3e0fc821061e19d5ef01fc23d284e7297304"
+    ]
+  ],
+  "saved": "2026-12-24T15:35:46",
+  "sha256": "c4d5d2c6807668bda185bf93b9db8e97c4bf412fd1563b00cfece374419ce545",
+  "sheet": "minecraft-block-mechanisms.redstone-guided-003",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:block/detector_rail",
+  "tint": false,
+  "wrap": false
+}

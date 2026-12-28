@@ -1,0 +1,70 @@
+{
+  "alpha": false,
+  "anchors": [],
+  "calibrate": 0.6,
+  "checks": {
+    "dark_intrusion": 0.0004,
+    "grid": 1.2,
+    "magenta": 0.0
+  },
+  "job": "9763b7f37daed2bc1d1fb2a199f852b3f3079898f69c96255ff329afad1fca9d",
+  "kind": "guided",
+  "layout": "traced: enlarged minecraft:block/dark_oak_log from minecraft_1.21.1_client.jar",
+  "object": "minecraft:block/dark_oak_log",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-block.json",
+  "prompt_sha256": "99f46e1fb21db91ff75a96085d623e376d93db91165b7d44cdf14b73ca34ea07",
+  "resource": "minecraft:block/dark_oak_log",
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#guided",
+      "3f57f47f239a113544ec42e3dd07019791f21122994a3e420e15028c64f8c95c"
+    ],
+    [
+      "material",
+      "materials/bark.json",
+      "8b92b511c8b5e286307731781c29f2ff4f0524fb4796af0170ef4da597ac3b92"
+    ],
+    [
+      "material",
+      "materials/honey_oak.json",
+      "da69e63520ac56dfcbf1c043d784b4164fdea0fbe13552fd5d06217a5379c88a"
+    ],
+    [
+      "family",
+      "families/flora.wood.json",
+      "b01f1b0eadca96dbadcb371bb79218aa172bf9a9924ff0e68200b55725d308ea"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/block/dark_oak_log.json",
+      "74d5f7f0e216cc800cabf8af369277647f93a0f12c465c65549d9053497dd4d8"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/block/dark_oak_log.json",
+      "eb89b465b9e6e21f53e6f7830b1327c79105c89219e355a931f858c3baee4e0c"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/block/dark_oak_log.json",
+      "3d63f00c8c7f4735ceff9f4cfe7b19f343b04213da5c31066237366041663849"
+    ]
+  ],
+  "saved": "2026-12-24T13:08:56",
+  "sha256": "221224e04eadf8f44e7a324fdc9ec2512be8ed84b2359c381ad9d55a1cd86850",
+  "size": [
+    1024,
+    1024
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:block/dark_oak_log",
+  "tint": false,
+  "wrap": false
+}

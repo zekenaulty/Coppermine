@@ -1,0 +1,75 @@
+{
+  "alpha": false,
+  "anchors": [],
+  "calibrate": 0.6,
+  "checks": {
+    "dark_intrusion": 0.0134,
+    "grid": 2.67,
+    "magenta": 0.0
+  },
+  "job": "54db7830a632763d762e6adde6d86bad44736061ca59722d1cea00862619997c",
+  "kind": "guided",
+  "layout": "traced: enlarged minecraft:block/tnt_top from minecraft_1.21.1_client.jar",
+  "object": "minecraft:block/tnt",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-block.json",
+  "prompt_sha256": "5904d6e1776456e586bfa8dff0ff85e0e763d0f371e2f3382b1353ce29484a5f",
+  "resource": "minecraft:block/tnt_top",
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#guided",
+      "3f57f47f239a113544ec42e3dd07019791f21122994a3e420e15028c64f8c95c"
+    ],
+    [
+      "material",
+      "materials/fired_clay.json",
+      "b9b024f72620a2bbc780eef4c87b2933929fc39eebeed9978cc8c9d7c77e5e51"
+    ],
+    [
+      "material",
+      "materials/stone.json",
+      "9cc35d0428ad8bf0c2bc84b261fc7c89c9757f4251f243abce25e0fd00e4d516"
+    ],
+    [
+      "family",
+      "families/architecture.masonry.json",
+      "048b1eccf3bc28a4501cd60ef9d892e3d83fe09271bd7504a2aabf0b1f9ec5dd"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/block/tnt.json",
+      "06477ed01625f44cbc87b6b242d8e1fc38dc449269936b8284082d5b99bfd80f"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/block/tnt.json",
+      "11d9fb8ed96d2ecbf803335445dedfdc6d58305d1b82e74bb7323291a895e50d"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/block/tnt.json",
+      "740ecb135ba0e4e0d9fec9690d40ef8b38b886abb7afe846795bd8471126f6a6"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/block/tnt.json",
+      "34a7a74a54f3e3c92d27049556207aebd8fe433fd513d3bbfb55599f63c1414d"
+    ]
+  ],
+  "saved": "2026-12-24T15:02:19",
+  "sha256": "6227141e8b12af4e070a5bc0dc6e60cb738b0f57909fe929e65a434e8c9afa55",
+  "size": [
+    1024,
+    1024
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:block/tnt_top",
+  "tint": false,
+  "wrap": false
+}

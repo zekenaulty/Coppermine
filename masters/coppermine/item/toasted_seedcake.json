@@ -1,0 +1,91 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.0,
+  "canvas": "2048x2048",
+  "cell": 3,
+  "cell_sha256": "136d21ed21f9063e285027fb0ecdab276d90714a86db369410666f76d3e458fc",
+  "checks": {
+    "dark_intrusion": 0.0021,
+    "grid": 1.08,
+    "magenta": 0.0
+  },
+  "crop": [
+    1385,
+    21,
+    2025,
+    661
+  ],
+  "grid": "3x3",
+  "job": "b18535d08a0549e534d2f61706c3131ee2e35fe5ae093a00696570cd8f7e8593",
+  "kind": "silhouette",
+  "layout": "shape only: alpha of coppermine:item/toasted_seedcake from coppermine",
+  "object": "coppermine:item/toasted_seedcake",
+  "origin": "coppermine",
+  "plan": "coppermine-item.json",
+  "prompt_sha256": "e6d7088d5eb90ca825bb6cad2c1b828689f6b2fce837336d412435f14547b3e4",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "coppermine:item/toasted_seedcake",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/organic.json",
+      "3f65a9e51304f74fc3789e2ec15919faa3f857d4358f4325303ca1fb5de6adf2"
+    ],
+    [
+      "material",
+      "materials/fired_clay.json",
+      "b9b024f72620a2bbc780eef4c87b2933929fc39eebeed9978cc8c9d7c77e5e51"
+    ],
+    [
+      "family",
+      "families/items.food.json",
+      "0957e04d17d4178bfb5041bd29febb30aad78e93d330e9b8f674bd4de7f81724"
+    ],
+    [
+      "object",
+      "descriptions/coppermine/item/toasted_seedcake.json",
+      "227642d0590f5c64b9faeddc805a9046e8fd745f0f44d4946f2a50efce02c51d"
+    ],
+    [
+      "face",
+      "descriptions/coppermine/item/toasted_seedcake.json",
+      "33f0ef47aec6ce6eaf0d7ee6aadf35b62d95d30c50f668be9e398f2cfb04c35b"
+    ],
+    [
+      "preserve",
+      "descriptions/coppermine/item/toasted_seedcake.json",
+      "761922f6d38cc0977776b188146bccbde7d1d78dd88d0efd367060c8f142ec57"
+    ],
+    [
+      "avoid",
+      "descriptions/coppermine/item/toasted_seedcake.json",
+      "196c06d95cde71303114960f3ea95a53e00192060300df091f5c0d903af2a192"
+    ]
+  ],
+  "saved": "2026-12-23T16:00:43",
+  "sha256": "098e76737b60f72d324ad8ec2c02e9642b24cd0926b89b9df3ae30352c6e402f",
+  "sheet": "coppermine-item-items.food-silhouette-001",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "coppermine:item/toasted_seedcake",
+  "tint": false,
+  "wrap": false
+}

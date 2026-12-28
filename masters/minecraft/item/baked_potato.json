@@ -1,0 +1,86 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "canvas": "2048x2048",
+  "cell": 2,
+  "cell_sha256": "fc92d120308f0db1372eabacb8173da3c602c3ee35ba8f8ec4e0994616db1a57",
+  "checks": {
+    "dark_intrusion": 0.0007,
+    "grid": 1.07,
+    "magenta": 0.0
+  },
+  "crop": [
+    703,
+    21,
+    1343,
+    661
+  ],
+  "grid": "3x3",
+  "job": "a3202ca84ea161d9cfdd70aa1aaad20a3f3222be7c1c4d332ec1f771a371b139",
+  "kind": "silhouette",
+  "layout": "shape only: alpha of minecraft:item/baked_potato from minecraft_1.21.1_client.jar",
+  "object": "minecraft:item/baked_potato",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-item.json",
+  "prompt_sha256": "9a270cd8014f5a319704b31967e85b4b088665224749a5d197aee0a8badcde0f",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "minecraft:item/baked_potato",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/organic.json",
+      "3f65a9e51304f74fc3789e2ec15919faa3f857d4358f4325303ca1fb5de6adf2"
+    ],
+    [
+      "family",
+      "families/items.food.json",
+      "0957e04d17d4178bfb5041bd29febb30aad78e93d330e9b8f674bd4de7f81724"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/item/baked_potato.json",
+      "2404bde40c942cd16d83b9668dc541c0cb9c92f331ff705365cc91ac115abeef"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/item/baked_potato.json",
+      "267ab397281e8f9b6fca231b9e0ff06b3aebe2acf87f93bf81ba6357975a73ba"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/item/baked_potato.json",
+      "935b3ec299da77b1f93d61b6924fd5c07877bdeb56295da2b83554130b5f3c62"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/item/baked_potato.json",
+      "7f0e8e657c70a7a989681a463dfb698e5ac519289ff6b338b1667a0867868577"
+    ]
+  ],
+  "saved": "2026-12-24T06:49:58",
+  "sha256": "d3e0ff59501f13e6549dad28fb389b985e0c8f5f8a40afa99e7130c81c36151f",
+  "sheet": "minecraft-item-items.food-silhouette-001",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:item/baked_potato",
+  "tint": false,
+  "wrap": false
+}

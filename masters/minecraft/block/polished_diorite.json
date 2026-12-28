@@ -1,0 +1,70 @@
+{
+  "alpha": false,
+  "anchors": [],
+  "calibrate": 0.6,
+  "checks": {
+    "dark_intrusion": 0.0,
+    "grid": 1.37,
+    "magenta": 0.0
+  },
+  "job": "d6811b1ae35504613ae6bb9515201fd3486f53365c681d34fc6147d97d9768ab",
+  "kind": "guided",
+  "layout": "traced: enlarged minecraft:block/polished_diorite from minecraft_1.21.1_client.jar",
+  "object": "minecraft:block/polished_diorite",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-block.json",
+  "prompt_sha256": "1378b4ffdb6584d109246df0375b542c8539cce45b7d9ba6eaf6d6a8ae2d3860",
+  "resource": "minecraft:block/polished_diorite",
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#guided",
+      "3f57f47f239a113544ec42e3dd07019791f21122994a3e420e15028c64f8c95c"
+    ],
+    [
+      "material",
+      "materials/stone.json",
+      "9cc35d0428ad8bf0c2bc84b261fc7c89c9757f4251f243abce25e0fd00e4d516"
+    ],
+    [
+      "family",
+      "families/terrain.rock.json",
+      "05845010b149614d775c23b15285042ed41fe81f7b576d5428e38d0196f8cf1f"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/block/polished_diorite.json",
+      "4c2d364b7383d1b593f143fda6fee1f32c4443c778ef0cc41b01a01fa11cf2b9"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/block/polished_diorite.json",
+      "c045d062cd185ff07a197f3109cc071c71fc7138b3643b2eaf51c29fa343b24b"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/block/polished_diorite.json",
+      "d45a0213547e9910e9416f6f50da05d7fa73cc5413e9527c42b1a410654c345d"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/block/polished_diorite.json",
+      "591fe466f85cf2f8aaa0c9e30f14e48385d6c55adbec68ed46ffb2b87e2162e2"
+    ]
+  ],
+  "saved": "2026-12-24T14:23:15",
+  "sha256": "2795f4c4c86aea56fe6229ebd46762ce334ea9012a11ed391f47b5219c2dbec0",
+  "size": [
+    1024,
+    1024
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:block/polished_diorite",
+  "tint": false,
+  "wrap": false
+}

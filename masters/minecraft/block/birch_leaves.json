@@ -1,0 +1,86 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "canvas": "2048x2048",
+  "cell": 3,
+  "cell_sha256": "ac72e97fdf1443c5add65b2a991548c85884587cac859bc878d52f4370690d14",
+  "checks": {
+    "dark_intrusion": 0.001,
+    "grid": 0.95,
+    "magenta": 0.0
+  },
+  "crop": [
+    1385,
+    21,
+    2025,
+    661
+  ],
+  "grid": "3x3",
+  "job": "1032a1b649527e62789918692a62fd9d53dabb384c5b4776719165d390876de8",
+  "kind": "tile",
+  "layout": "none",
+  "object": "minecraft:block/birch_leaves",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-block.json",
+  "prompt_sha256": "0ad3dea4e8de192b2d7ba3ccc34c56292d31d2ac314004a4fc63e59f2c6fffbb",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "minecraft:block/birch_leaves",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/foliage.json",
+      "cd67f409b3b28669f05f8d21407f5b49cb541c62ecbf99162de49ee11c4ac836"
+    ],
+    [
+      "family",
+      "families/flora.leaves.json",
+      "057478bb241e601bc751bb4e6ff609667f85daa3cde1c84b184e549cf13748e0"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/block/birch_leaves.json",
+      "d6ea98c9c385ec10e55c59d1bada960b04fe3c50d865e4ce4b3a733bbf3f64c3"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/block/birch_leaves.json",
+      "3687126ca393fc522973b5ee83aeb2876201045a0d36e30930ef91af871bf40f"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/block/birch_leaves.json",
+      "0b66abc29f092f3f9511190348012bdf28a837ce5ef65ead35c2e11539a8a3ef"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/block/birch_leaves.json",
+      "7e9980932dd3487afb23635fa46acdda5052b30618fd73f2e740e083802e1f3b"
+    ]
+  ],
+  "saved": "2026-12-24T15:35:11",
+  "sha256": "625ea3fb4eb7d6d1e6af80c0805e1f7dd328b87fd33d7e1ba67dfb157132eb67",
+  "sheet": "minecraft-block-flora.leaves-tile-001",
+  "size": [
+    560,
+    560
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:block/birch_leaves",
+  "tint": true,
+  "wrap": true
+}

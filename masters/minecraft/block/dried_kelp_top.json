@@ -1,0 +1,91 @@
+{
+  "alpha": false,
+  "anchors": [],
+  "calibrate": 0.6,
+  "canvas": "2048x2048",
+  "cell": 3,
+  "cell_sha256": "c53313769b484e972cadf259644190402cc594435bd01eeb7430aeeaba2fb1e4",
+  "checks": {
+    "dark_intrusion": 0.0032,
+    "grid": 0.99,
+    "magenta": 0.001
+  },
+  "crop": [
+    1385,
+    21,
+    2025,
+    661
+  ],
+  "grid": "3x3",
+  "job": "1cb6f3dbd2da76d4cb5bc4040ade6fff27c72bb27d26fc33d4b5cb65415517f9",
+  "kind": "guided",
+  "layout": "traced: enlarged minecraft:block/dried_kelp_top from minecraft_1.21.1_client.jar",
+  "object": "minecraft:block/dried_kelp_top",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-block.json",
+  "prompt_sha256": "9e3f11bdd4f2fe11f8bc12d994997405f813b3eee181478d27c6a12890a334f7",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "minecraft:block/dried_kelp_top",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/organic.json",
+      "3f65a9e51304f74fc3789e2ec15919faa3f857d4358f4325303ca1fb5de6adf2"
+    ],
+    [
+      "material",
+      "materials/paper.json",
+      "fc6587d65701466ae5e33bb4fceaa91f298f3b254c4f9a31fda2434f82c8e02f"
+    ],
+    [
+      "family",
+      "families/flora.blocks.json",
+      "89fa0c4ce0cfc4144418614e37bde1e14ca9a168a49a7ceec01ccc1573f84435"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/block/dried_kelp_top.json",
+      "f741decacf114cdc2e54ba042f8b13945bab44588a84ceaff983ed211f0e04a2"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/block/dried_kelp_top.json",
+      "324b5b084bdfd1482dc660da626f30b83dfe3dd5672123429e258db6323cf5c2"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/block/dried_kelp_top.json",
+      "bded8bf7072aba03d22de541e11412aabcd25c3cc772cdaf15167918bcd0fc23"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/block/dried_kelp_top.json",
+      "66ed79270e1ac7a1d414d86d940eee873295526d5c8c3de7e934af84358dd342"
+    ]
+  ],
+  "saved": "2026-12-24T15:34:56",
+  "sha256": "feaede53c9bc11c66a936e9cb3904af7baa12efddca1b03df6f37ca0403cda29",
+  "sheet": "minecraft-block-flora.blocks-guided-003",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:block/dried_kelp_top",
+  "tint": false,
+  "wrap": false
+}

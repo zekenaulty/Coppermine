@@ -1,0 +1,90 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "canvas": "2048x2048",
+  "cell": 7,
+  "cell_sha256": "bf55ddc21664da32dad1b92cea7864c8771e4b00067948c0676a275f1d78d7ec",
+  "checks": {
+    "dark_intrusion": 0.0027,
+    "magenta": 0.0
+  },
+  "crop": [
+    21,
+    1385,
+    661,
+    2025
+  ],
+  "grid": "3x3",
+  "job": "4365e4cf5985ab0050e4dd8577fc6c2ef45366a4d8cc8e126e155c11a8bf2b09",
+  "kind": "guided",
+  "layout": "traced: enlarged create:block/palettes/bamboo_window from create-1.21.1-6.0.10.jar",
+  "object": "create:block/bamboo_window",
+  "origin": "create-1.21.1-6.0.10.jar",
+  "plan": "create-block.json",
+  "prompt_sha256": "949afd64ca71472378767d417925a24d03b94c05699b4c69175a2a2899c70370",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "create:block/palettes/bamboo_window",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/glass.json",
+      "313036c94a87301ce184c808fb3aceab8d705b0443b6d847d34d976d57330865"
+    ],
+    [
+      "material",
+      "materials/honey_oak.json",
+      "da69e63520ac56dfcbf1c043d784b4164fdea0fbe13552fd5d06217a5379c88a"
+    ],
+    [
+      "family",
+      "families/architecture.glass.json",
+      "daf76209d5ce622c9dd0ed9903745d72de68f594e41f09766bdbf1d30fcca558"
+    ],
+    [
+      "object",
+      "descriptions/create/block/bamboo_window.json",
+      "d792a21f03be9ec23e5dfb0c095ca371f04c6535b89c147fe9f0fa2f1da70d9a"
+    ],
+    [
+      "face",
+      "descriptions/create/block/bamboo_window.json",
+      "e2423b21eedd1ad284a1e1476d09d8991fbfa86a642526dd940694274dd8055b"
+    ],
+    [
+      "preserve",
+      "descriptions/create/block/bamboo_window.json",
+      "631ea07ab0dd2599cc88284705462f57ee7e2c4035ac93fb80c2a47384b73793"
+    ],
+    [
+      "avoid",
+      "descriptions/create/block/bamboo_window.json",
+      "ff5432a14b630f6b400c24d35352d135f95cf698073d07b0a53c0c8df85648a3"
+    ]
+  ],
+  "saved": "2026-12-23T13:48:20",
+  "sha256": "4297ae06faa81979643614a192012c1130c664df1d425b907ce4e549debc5748",
+  "sheet": "create-block-architecture.glass-guided-001",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "create:block/palettes/bamboo_window",
+  "tint": false,
+  "wrap": false
+}

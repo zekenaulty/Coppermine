@@ -1,0 +1,110 @@
+{
+  "alpha": false,
+  "anchors": [],
+  "calibrate": 0.5,
+  "canvas": "2048x2048",
+  "cell": 8,
+  "cell_sha256": "2efe852e376057934a849eef0add97afd76263b4c05edca527b18af5901e97b1",
+  "checks": {
+    "dark_intrusion": 0.0124,
+    "magenta": 0.0
+  },
+  "crop": [
+    703,
+    1385,
+    1343,
+    2025
+  ],
+  "grid": "3x3",
+  "job": "dabd8f6167e1a13a7eaf38734876a90214cf9ace4d2beb7101af82cfc8747ced",
+  "kind": "guided",
+  "layout": "traced: enlarged create:block/gearshift_off from create-1.21.1-6.0.10.jar",
+  "object": "create:block/gearshift",
+  "origin": "create-1.21.1-6.0.10.jar",
+  "plan": "create-block.json",
+  "prompt_sha256": "10406f739ad6d6fd7eaa55c508d40483c2beed0b1ab23df587e7df1e361af62f",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "create:block/gearshift_off",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/andesite_alloy.json",
+      "9e630f713954d004f41b5a320b8c5ad8e560d5ecff1d574123218370e16201cf"
+    ],
+    [
+      "material",
+      "materials/brass.json",
+      "7cd984435f6cf55e65b262703adee9b44398d34dac67680a30edf5db7e502123"
+    ],
+    [
+      "material",
+      "materials/forged_iron.json",
+      "5f37adbc6eb5eac70f7d392fa67fe2ffe724f1e4074a74facb3db9e632442468"
+    ],
+    [
+      "material",
+      "materials/honey_oak.json",
+      "da69e63520ac56dfcbf1c043d784b4164fdea0fbe13552fd5d06217a5379c88a"
+    ],
+    [
+      "material",
+      "materials/redstone.json",
+      "2a32cbff77877b3957547ed0dc7c29cf6eb8f5c701435fc885568bb32892712a"
+    ],
+    [
+      "material",
+      "materials/stained_timber.json",
+      "cc836f05ee98d210d80549aee51a5fa64954063a4a68d7028560dd6ff1fe588b"
+    ],
+    [
+      "family",
+      "families/machinery.create.json",
+      "3f47bc5351c05e1d916dc482f2c20c0346b12ff5a69e7636f55d15e1095f4cd8"
+    ],
+    [
+      "object",
+      "descriptions/create/block/gearshift.json",
+      "df9496c2d3ced96f4b733cf796561e95724769a15edd59b9917d224e5d5894cb"
+    ],
+    [
+      "face",
+      "descriptions/create/block/gearshift.json",
+      "3bd63982b3832fb0b0417a9b62fad66c47014cff80bd731b5671ea1fba8a9176"
+    ],
+    [
+      "preserve",
+      "descriptions/create/block/gearshift.json",
+      "741adac7b86a823b33b729a0b6c2c2c282feb0ef0cf5791404f7f2060cc15d42"
+    ],
+    [
+      "avoid",
+      "descriptions/create/block/gearshift.json",
+      "d37cd220acf20681fa848b2bbd6c50d733687df30110166afc97506ccc60c234"
+    ]
+  ],
+  "saved": "2026-12-23T13:50:35",
+  "sha256": "de7c46b01231cd3a2074a521057ac32606feb0d4aa6d43cf42340eec17059f36",
+  "sheet": "create-block-machinery.create-guided-017",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "create:block/gearshift_off",
+  "tint": false,
+  "wrap": false
+}

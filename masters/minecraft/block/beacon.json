@@ -1,0 +1,91 @@
+{
+  "alpha": false,
+  "anchors": [],
+  "calibrate": 0.6,
+  "canvas": "2048x2048",
+  "cell": 1,
+  "cell_sha256": "ef30099f95ee7050faaef1b3ba9dd41da85eee0f95b24a18315b5295767a2031",
+  "checks": {
+    "dark_intrusion": 0.0002,
+    "grid": 1.04,
+    "magenta": 0.0
+  },
+  "crop": [
+    21,
+    21,
+    661,
+    661
+  ],
+  "grid": "3x3",
+  "job": "94d956731941bd2df0a4b836f9e13dea8f0ca698efe383ff218954f6ef8ab479",
+  "kind": "guided",
+  "layout": "traced: enlarged minecraft:block/beacon from minecraft_1.21.1_client.jar",
+  "object": "minecraft:block/beacon",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-block.json",
+  "prompt_sha256": "bd142d7bd6808eefbcbfeda71e6cb6da067f3c08f013966afc837aa8575bc28c",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "minecraft:block/beacon",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/glass.json",
+      "313036c94a87301ce184c808fb3aceab8d705b0443b6d847d34d976d57330865"
+    ],
+    [
+      "material",
+      "materials/crystal.json",
+      "830df3c362afe37f2fc0fb71c7b6f6d723b1dedb456305ee41b9aeb46ba4e59d"
+    ],
+    [
+      "family",
+      "families/architecture.glass.json",
+      "daf76209d5ce622c9dd0ed9903745d72de68f594e41f09766bdbf1d30fcca558"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/block/beacon.json",
+      "66a781a99fe14e65b80c4bee68f50e6d1e99354012235c2235ade04346825ec2"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/block/beacon.json",
+      "f9538dbd4e2c512dc7f6d0b665055a9495e7b1f35b20a389cafbb32cd17ffbda"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/block/beacon.json",
+      "ddcee4bfac03193ae73aa34318a038037bd7d9c96192cdb3165a64a214c4cc4e"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/block/beacon.json",
+      "6dbfeb9391fdda242e4bc5bb4f86b8aceab211a9912ea6de5856b8f5a2e7fac8"
+    ]
+  ],
+  "saved": "2026-12-24T15:32:51",
+  "sha256": "a969b18c3b35edc04d775b63d18ba529b79a88018c90ae9a7a6f80ad8d5cb3e2",
+  "sheet": "minecraft-block-architecture.glass-guided-001",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:block/beacon",
+  "tint": false,
+  "wrap": false
+}

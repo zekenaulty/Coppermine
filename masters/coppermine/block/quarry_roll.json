@@ -1,0 +1,95 @@
+{
+  "alpha": false,
+  "anchors": [],
+  "calibrate": 0.0,
+  "canvas": "2048x2048",
+  "cell": 7,
+  "cell_sha256": "349a9498675f6f6132351727c93a8cab5c641cc47009742f0bbd05e1e4f187fb",
+  "checks": {
+    "dark_intrusion": 0.003,
+    "magenta": 0.0
+  },
+  "crop": [
+    21,
+    1385,
+    661,
+    2025
+  ],
+  "grid": "3x3",
+  "job": "3929b62d21cdb7479fe1aecc5779c85b3347eec15afc8c64a7977057f7575801",
+  "kind": "guided",
+  "layout": "traced: enlarged coppermine:block/quarry_roll from coppermine",
+  "object": "coppermine:block/quarry_roll",
+  "origin": "coppermine",
+  "plan": "coppermine-block.json",
+  "prompt_sha256": "274390917541c54af4f654b710c3019eb7cca1d52ba32a47c60b1ef72f75059e",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "coppermine:block/quarry_roll",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/copper.json",
+      "11cdc0138aafca9f29cfa4e3bd57747be637ee9d6fa6a784d16d8dd0fb8269bd"
+    ],
+    [
+      "material",
+      "materials/stone.json",
+      "9cc35d0428ad8bf0c2bc84b261fc7c89c9757f4251f243abce25e0fd00e4d516"
+    ],
+    [
+      "material",
+      "materials/forged_iron.json",
+      "5f37adbc6eb5eac70f7d392fa67fe2ffe724f1e4074a74facb3db9e632442468"
+    ],
+    [
+      "family",
+      "families/machinery.coppermine.json",
+      "488a55c9ae595f3bb1669245ce8a7f18ed9da43fe9570c2dc5840dfa693782ef"
+    ],
+    [
+      "object",
+      "descriptions/coppermine/block/quarry_roll.json",
+      "3580655cd0458e22a4431ca056e48fde9332b77242a072bfd6a46b58ec228d76"
+    ],
+    [
+      "face",
+      "descriptions/coppermine/block/quarry_roll.json",
+      "93cc443a4fc89cdee66e3acc0833ec969efa31f7adc8319eaeb37500d3808268"
+    ],
+    [
+      "preserve",
+      "descriptions/coppermine/block/quarry_roll.json",
+      "1bfebcf24fbc91615be1869cf234b047c605579b0bea9ce555f4519fe4bdb96b"
+    ],
+    [
+      "avoid",
+      "descriptions/coppermine/block/quarry_roll.json",
+      "af892e2ba182e2616a497059b34054ee6da7a5f81b4980b919fdff72baa5d8b0"
+    ]
+  ],
+  "saved": "2026-12-23T10:01:03",
+  "sha256": "ed007781797f5c68aa174d74e5b65a78c67d5fb8668572a675f612936dad0e31",
+  "sheet": "coppermine-block-machinery.coppermine-guided-010",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "coppermine:block/quarry_roll",
+  "tint": false,
+  "wrap": false
+}

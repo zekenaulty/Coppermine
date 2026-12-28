@@ -1,0 +1,96 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "canvas": "2048x2048",
+  "cell": 2,
+  "cell_sha256": "d7cf889c09db1c534ff2dc26c4cf62a398a22c20a2ee9a4c038ac202c4d624d0",
+  "checks": {
+    "dark_intrusion": 0.0072,
+    "grid": 1.17,
+    "magenta": 0.0
+  },
+  "crop": [
+    703,
+    21,
+    1343,
+    661
+  ],
+  "grid": "3x3",
+  "job": "ab1bea734008c50b45ad13ecbc6d5d206d148bef3f7b9dc553848b87a78f4c9f",
+  "kind": "silhouette",
+  "layout": "shape only: alpha of minecraft:item/wayfinder_armor_trim_smithing_template from minecraft_1.21.1_client.jar",
+  "object": "minecraft:item/wayfinder_armor_trim_smithing_template",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-item.json",
+  "prompt_sha256": "582a2f83d94fa930cbf25cda0248101599cc4f1602ca46b0011434cc2da4dcd4",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "minecraft:item/wayfinder_armor_trim_smithing_template",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/paper.json",
+      "fc6587d65701466ae5e33bb4fceaa91f298f3b254c4f9a31fda2434f82c8e02f"
+    ],
+    [
+      "material",
+      "materials/leather.json",
+      "6cf481dbffede4207a65c52e0d076062e4d97ab6b3ef1265a7f700592181c1b3"
+    ],
+    [
+      "material",
+      "materials/crystal.json",
+      "830df3c362afe37f2fc0fb71c7b6f6d723b1dedb456305ee41b9aeb46ba4e59d"
+    ],
+    [
+      "family",
+      "families/items.goods.json",
+      "fe38228cf4e4ad37b7834be5edbae2daa6dca16654cdb88f0f900aab11ca3756"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/item/wayfinder_armor_trim_smithing_template.json",
+      "3fdcca6a703d55ee0ef66cf46b64026bad0a2416cb6823fd08d0079b0a9ec266"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/item/wayfinder_armor_trim_smithing_template.json",
+      "92c4844e069cf4f2fe67d463cb3d997defe2c3f88aa9b8abdf4ce9601662834b"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/item/wayfinder_armor_trim_smithing_template.json",
+      "651c4c3ae47c38bf1a5c1325456f57cf813905f7ee66383c5abce8fa01fd3d38"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/item/wayfinder_armor_trim_smithing_template.json",
+      "3f11230bda683d7ecf138ce85f5f1db7e252aa5e5ff1bcb724d3881833849402"
+    ]
+  ],
+  "saved": "2026-12-24T06:52:07",
+  "sha256": "ac3046c402322a2bd0892fa6edd442993581efc119dca88ca2b51aed04372530",
+  "sheet": "minecraft-item-items.goods-silhouette-030",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:item/wayfinder_armor_trim_smithing_template",
+  "tint": false,
+  "wrap": false
+}

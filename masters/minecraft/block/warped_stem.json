@@ -1,0 +1,70 @@
+{
+  "alpha": false,
+  "anchors": [],
+  "calibrate": 0.6,
+  "checks": {
+    "dark_intrusion": 0.0072,
+    "grid": 1.5,
+    "magenta": 0.0
+  },
+  "job": "5573b3fd7839ca7e9fec19a78657b3194def707164f431186fd13384060613a4",
+  "kind": "guided",
+  "layout": "traced: enlarged minecraft:block/warped_stem from minecraft_1.21.1_client.jar",
+  "object": "minecraft:block/warped_stem",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-block.json",
+  "prompt_sha256": "9a14053e2951042fa3d2c200bec8b7a10beacfe755c28beaa8d07b8b8daaee62",
+  "resource": "minecraft:block/warped_stem",
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#guided",
+      "3f57f47f239a113544ec42e3dd07019791f21122994a3e420e15028c64f8c95c"
+    ],
+    [
+      "material",
+      "materials/organic.json",
+      "3f65a9e51304f74fc3789e2ec15919faa3f857d4358f4325303ca1fb5de6adf2"
+    ],
+    [
+      "material",
+      "materials/crystal.json",
+      "830df3c362afe37f2fc0fb71c7b6f6d723b1dedb456305ee41b9aeb46ba4e59d"
+    ],
+    [
+      "family",
+      "families/flora.wood.json",
+      "b01f1b0eadca96dbadcb371bb79218aa172bf9a9924ff0e68200b55725d308ea"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/block/warped_stem.json",
+      "5a98f74b3586e5f5051e85c0abff450381cb6969846c12a8cc65a46c4841754f"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/block/warped_stem.json",
+      "320f97d9d0b4e81fe4d1145fd1f684ef3da1540c554c087b80d203ab0daa43e1"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/block/warped_stem.json",
+      "a71cd7be4eb4f1518022ef22c543b20682133d7f254fc58dd5ddcbe97323d5bf"
+    ]
+  ],
+  "saved": "2026-12-25T09:36:09",
+  "sha256": "4ddda6937d59047fc5022c85bd33da078d377d41ff0b18b9137d2b110c49df19",
+  "size": [
+    1024,
+    1024
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:block/warped_stem",
+  "tint": false,
+  "wrap": false
+}

@@ -1,0 +1,90 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "canvas": "2048x2048",
+  "cell": 9,
+  "cell_sha256": "b05746f9154ace48c86382099e08fbcd95c277cb8cf5bec9d157ca924d2c65a3",
+  "checks": {
+    "dark_intrusion": 0.0001,
+    "magenta": 0.0
+  },
+  "crop": [
+    1385,
+    1385,
+    2025,
+    2025
+  ],
+  "grid": "3x3",
+  "job": "4365e4cf5985ab0050e4dd8577fc6c2ef45366a4d8cc8e126e155c11a8bf2b09",
+  "kind": "guided",
+  "layout": "traced: enlarged create:block/palettes/cherry_window from create-1.21.1-6.0.10.jar",
+  "object": "create:block/cherry_window",
+  "origin": "create-1.21.1-6.0.10.jar",
+  "plan": "create-block.json",
+  "prompt_sha256": "949afd64ca71472378767d417925a24d03b94c05699b4c69175a2a2899c70370",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "create:block/palettes/cherry_window",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/glass.json",
+      "313036c94a87301ce184c808fb3aceab8d705b0443b6d847d34d976d57330865"
+    ],
+    [
+      "material",
+      "materials/honey_oak.json",
+      "da69e63520ac56dfcbf1c043d784b4164fdea0fbe13552fd5d06217a5379c88a"
+    ],
+    [
+      "family",
+      "families/architecture.glass.json",
+      "daf76209d5ce622c9dd0ed9903745d72de68f594e41f09766bdbf1d30fcca558"
+    ],
+    [
+      "object",
+      "descriptions/create/block/cherry_window.json",
+      "0d8b3d04f2e4e13d6139d0197c88beb15d87151747d6e6ec98306b68e9c4fc2d"
+    ],
+    [
+      "face",
+      "descriptions/create/block/cherry_window.json",
+      "2e5e742a137ef70e7dd514096ba71515f0a546038028d9fc4d6454c1b7c60391"
+    ],
+    [
+      "preserve",
+      "descriptions/create/block/cherry_window.json",
+      "4c725c9b3d72315a8b08a7ff006e1e3063906e55d0a068f5ce7c39009e21cfc5"
+    ],
+    [
+      "avoid",
+      "descriptions/create/block/cherry_window.json",
+      "ed2987624050f2b80714145026eed35408af2f6b53f6eb7571914b3f988178a2"
+    ]
+  ],
+  "saved": "2026-12-23T13:48:21",
+  "sha256": "f93dff6a560421d2bc2782e365264734451f713b693be8970172adcc011af4e5",
+  "sheet": "create-block-architecture.glass-guided-001",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "create:block/palettes/cherry_window",
+  "tint": false,
+  "wrap": false
+}

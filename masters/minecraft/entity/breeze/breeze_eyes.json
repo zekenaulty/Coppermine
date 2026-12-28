@@ -1,0 +1,75 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "checks": {
+    "dark_intrusion": 0.0,
+    "grid": 1.56,
+    "magenta": 0.0
+  },
+  "job": "95927a84438dd3dc49b21512b1c2b4b97612152cc4edfb818baff8f5bcaca12b",
+  "kind": "guided",
+  "layout": "traced: enlarged minecraft:entity/breeze/breeze_eyes from minecraft_1.21.1_client.jar",
+  "object": "minecraft:entity/breeze/breeze_eyes",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-entity.json",
+  "prompt_sha256": "5c8829799f2a8bd6071ca03855cffcea83f45787c382ae00341c069480cf6f7d",
+  "resource": "minecraft:entity/breeze/breeze_eyes",
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#guided",
+      "3f57f47f239a113544ec42e3dd07019791f21122994a3e420e15028c64f8c95c"
+    ],
+    [
+      "material",
+      "materials/glass.json",
+      "313036c94a87301ce184c808fb3aceab8d705b0443b6d847d34d976d57330865"
+    ],
+    [
+      "material",
+      "materials/gold.json",
+      "232afbfb7dbbad948613f6d9028fa93c20896f933cd7dd8304086c84c57090d0"
+    ],
+    [
+      "family",
+      "families/creatures.monsters.json",
+      "800daf232129ff5f33ca00380ecc0e2222d1944b793eb13d2c1d7da796fda0c7"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/entity/breeze/breeze_eyes.json",
+      "e4901d9557e11675014ad07d7c2dbeaf88f4000447c606aff09e377514e7340b"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/entity/breeze/breeze_eyes.json",
+      "99edd0833de4bf4a2dfba734fa6ef7bb1c23865f0349cc04572735c1ac995aee"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/entity/breeze/breeze_eyes.json",
+      "7e265da21238c264a14802832c9196695c096217e1d22e642e87a99a517ff4e2"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/entity/breeze/breeze_eyes.json",
+      "23b915498bdbd979d3a882154e4f67399df70f99a7dc00f951b01437a40f9998"
+    ]
+  ],
+  "saved": "2026-12-25T02:17:13",
+  "sha256": "f7728f352c7f1044a477d5d213aa65c745d45878ff90e368edafb2896b9c5f27",
+  "size": [
+    1024,
+    1024
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:entity/breeze/breeze_eyes",
+  "tint": false,
+  "wrap": false
+}

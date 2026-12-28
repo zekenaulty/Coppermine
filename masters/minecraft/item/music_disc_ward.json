@@ -1,0 +1,91 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "canvas": "2048x2048",
+  "cell": 3,
+  "cell_sha256": "6615e8c51ae8304faf393e32b0572a3895f95c04bb0ec863d355a0b28bcadcd8",
+  "checks": {
+    "dark_intrusion": 0.0194,
+    "grid": 1.02,
+    "magenta": 0.0
+  },
+  "crop": [
+    1385,
+    21,
+    2025,
+    661
+  ],
+  "grid": "3x3",
+  "job": "a10db685c9d411d79513e7f34d3be85c76006508172269da863bce3daff559e1",
+  "kind": "silhouette",
+  "layout": "shape only: alpha of minecraft:item/music_disc_ward from minecraft_1.21.1_client.jar",
+  "object": "minecraft:item/music_disc_ward",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-item.json",
+  "prompt_sha256": "3db9dccfa1ac9e819aae059396517e661491aa388cd66f9aee7742cfacfef0bc",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "minecraft:item/music_disc_ward",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/iron.json",
+      "a15bb43c4222acad11863976ba055ffc1dc1ff647170932a9b47be609a42c90e"
+    ],
+    [
+      "material",
+      "materials/redstone.json",
+      "2a32cbff77877b3957547ed0dc7c29cf6eb8f5c701435fc885568bb32892712a"
+    ],
+    [
+      "family",
+      "families/items.goods.json",
+      "fe38228cf4e4ad37b7834be5edbae2daa6dca16654cdb88f0f900aab11ca3756"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/item/music_disc_ward.json",
+      "b5900a6d3a816f7bf9fb450044365b8619ea499d5d9185acb98f04556318b1b2"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/item/music_disc_ward.json",
+      "52077cb8fc4adb6a33b1276d728afa89460baa2146b944ee90ec83818056ae23"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/item/music_disc_ward.json",
+      "8407c8957179e86593f5c06e133fc4536b6d3f7311c3307abf0cc88d1c6a3e2b"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/item/music_disc_ward.json",
+      "56e8fe71adf5162166fa563d8bbccd73e8693a0215513631811021e3eb030779"
+    ]
+  ],
+  "saved": "2026-12-23T16:10:30",
+  "sha256": "cfe30fd3670471101a8dadf861a3bd72a1e678968070e9d6a79dd76503dfc14c",
+  "sheet": "minecraft-item-items.goods-silhouette-021",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:item/music_disc_ward",
+  "tint": false,
+  "wrap": false
+}

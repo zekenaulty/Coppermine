@@ -1,0 +1,95 @@
+{
+  "alpha": false,
+  "anchors": [],
+  "calibrate": 0.0,
+  "canvas": "2048x2048",
+  "cell": 9,
+  "cell_sha256": "f45f16a18871c56090849b3a4831a827633d6123c881b824df925d1c92fb0380",
+  "checks": {
+    "dark_intrusion": 0.0123,
+    "magenta": 0.0
+  },
+  "crop": [
+    1385,
+    1385,
+    2025,
+    2025
+  ],
+  "grid": "3x3",
+  "job": "469e5752e2128db7d4e07fc0b9b52f22bb08484bb8c697653f1629ffbc1de6fd",
+  "kind": "guided",
+  "layout": "traced: enlarged coppermine:block/power/glowstone_core_generator_band from coppermine",
+  "object": "coppermine:block/glowstone_core_generator",
+  "origin": "coppermine",
+  "plan": "coppermine-block.json",
+  "prompt_sha256": "1f5c0e797251eba19180e2d452daddb2141f078ed665da97eaa5024e07be33b2",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "coppermine:block/power/glowstone_core_generator_band",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/copper.json",
+      "11cdc0138aafca9f29cfa4e3bd57747be637ee9d6fa6a784d16d8dd0fb8269bd"
+    ],
+    [
+      "material",
+      "materials/stone.json",
+      "9cc35d0428ad8bf0c2bc84b261fc7c89c9757f4251f243abce25e0fd00e4d516"
+    ],
+    [
+      "material",
+      "materials/brass.json",
+      "7cd984435f6cf55e65b262703adee9b44398d34dac67680a30edf5db7e502123"
+    ],
+    [
+      "family",
+      "families/machinery.coppermine.json",
+      "488a55c9ae595f3bb1669245ce8a7f18ed9da43fe9570c2dc5840dfa693782ef"
+    ],
+    [
+      "object",
+      "descriptions/coppermine/block/glowstone_core_generator.json",
+      "98fab2cff930de11a05ae81bb5fbd45629e30b75801043476a1f88b379fcca0e"
+    ],
+    [
+      "face",
+      "descriptions/coppermine/block/glowstone_core_generator.json",
+      "16db38752d80064f933a391259bc26a9579a547aaf003acc1a9222db82806423"
+    ],
+    [
+      "preserve",
+      "descriptions/coppermine/block/glowstone_core_generator.json",
+      "bdfb2b59fc7b8540f912a46417f9bd09981132d2c16af85121dd745794f32151"
+    ],
+    [
+      "avoid",
+      "descriptions/coppermine/block/glowstone_core_generator.json",
+      "842a33fc2ee6be4ab32fa8d17fd755e17b4fa4522d45cc8d2061ac1f711e4492"
+    ]
+  ],
+  "saved": "2026-12-23T09:59:23",
+  "sha256": "eebe73cf2a0bd98675f83dcfa394ba71ba7dfd7e5514bda0fad4f12050a70626",
+  "sheet": "coppermine-block-machinery.coppermine-guided-007",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "coppermine:block/power/glowstone_core_generator_band",
+  "tint": false,
+  "wrap": false
+}

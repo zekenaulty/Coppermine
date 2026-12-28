@@ -1,0 +1,106 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.0,
+  "canvas": "2048x2048",
+  "cell": 1,
+  "cell_sha256": "bde924a23562167635f25ab346ef00dd7a46899cce90ba4db6d03d1fe1c7f875",
+  "checks": {
+    "dark_intrusion": 0.0197,
+    "grid": 1.09,
+    "magenta": 0.0
+  },
+  "crop": [
+    21,
+    21,
+    661,
+    661
+  ],
+  "grid": "3x3",
+  "job": "fb5b08a8adac7a884f73d8568611235643003564c6e1f01f3ee09ef8f036f9e9",
+  "kind": "silhouette",
+  "layout": "shape only: alpha of coppermine:item/clockwork_blade from coppermine",
+  "object": "coppermine:item/clockwork_blade",
+  "origin": "coppermine",
+  "plan": "coppermine-item.json",
+  "prompt_sha256": "a4d756abd20bc10529fc043fd3064b79edee20f8b2c4c8fe25d3dc99e7e698fb",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "coppermine:item/clockwork_blade",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/iron.json",
+      "a15bb43c4222acad11863976ba055ffc1dc1ff647170932a9b47be609a42c90e"
+    ],
+    [
+      "material",
+      "materials/gold.json",
+      "232afbfb7dbbad948613f6d9028fa93c20896f933cd7dd8304086c84c57090d0"
+    ],
+    [
+      "material",
+      "materials/brass.json",
+      "7cd984435f6cf55e65b262703adee9b44398d34dac67680a30edf5db7e502123"
+    ],
+    [
+      "material",
+      "materials/copper.json",
+      "11cdc0138aafca9f29cfa4e3bd57747be637ee9d6fa6a784d16d8dd0fb8269bd"
+    ],
+    [
+      "material",
+      "materials/andesite_alloy.json",
+      "9e630f713954d004f41b5a320b8c5ad8e560d5ecff1d574123218370e16201cf"
+    ],
+    [
+      "family",
+      "families/items.tools.json",
+      "8cf230c1e5f9265dee78f9ff918d6b4d7a562110c4259fe448297c70a5dd6d68"
+    ],
+    [
+      "object",
+      "descriptions/coppermine/item/clockwork_blade.json",
+      "1b67cf7727b137cbf16625f403a604d9f19615eebb566b2155f84318b78ee35a"
+    ],
+    [
+      "face",
+      "descriptions/coppermine/item/clockwork_blade.json",
+      "0a0a373bb30223d5e672e71963ba20534d8c5d746e6c396b3b415ed9bf969e57"
+    ],
+    [
+      "preserve",
+      "descriptions/coppermine/item/clockwork_blade.json",
+      "764eafc0a4e51b0ffae3e125bf8f9e6e38c10e1f72990241e2decdc3f0447217"
+    ],
+    [
+      "avoid",
+      "descriptions/coppermine/item/clockwork_blade.json",
+      "efdf681037ea633dc34479ee27ee5a93636f8932322feff1309c5d5789bd4ea6"
+    ]
+  ],
+  "saved": "2026-12-23T16:01:34",
+  "sha256": "ea01d79d5944aa0d187bba0746a1d677e6dac7dd399f5b23f21aa0313993f5d9",
+  "sheet": "coppermine-item-items.tools-silhouette-001",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "coppermine:item/clockwork_blade",
+  "tint": false,
+  "wrap": false
+}

@@ -1,0 +1,86 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "canvas": "2048x2048",
+  "cell": 4,
+  "cell_sha256": "eb23b8f262ef4503d12593f0fd4f3c1018b7f8140d602355fbecec345b9a6473",
+  "checks": {
+    "dark_intrusion": 0.0,
+    "grid": 0.92,
+    "magenta": 0.0
+  },
+  "crop": [
+    21,
+    703,
+    661,
+    1343
+  ],
+  "grid": "3x3",
+  "job": "9799a09d89e814d1517aee974d2edbfea22f39ff79805685c0e74dca778291c5",
+  "kind": "guided",
+  "layout": "traced: enlarged create:block/copper/copper_tiles_top_connected from create-1.21.1-6.0.10.jar",
+  "object": "create:block/copper/copper_tiles_top_connected",
+  "origin": "create-1.21.1-6.0.10.jar",
+  "plan": "create-block.json",
+  "prompt_sha256": "80918c50942c83e92924437f9d8a8734b1e6350a59f8ba4c959c099ba4565a93",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "create:block/copper/copper_tiles_top_connected",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/copper.json",
+      "11cdc0138aafca9f29cfa4e3bd57747be637ee9d6fa6a784d16d8dd0fb8269bd"
+    ],
+    [
+      "family",
+      "families/architecture.metal.json",
+      "706fdc5c9446522813eee648cc041f72419913c43f43328c42678e30b4ef7c02"
+    ],
+    [
+      "object",
+      "descriptions/create/block/copper/copper_tiles_top_connected.json",
+      "024af88a440f086d7dff13dcca7a7105de0d9651cc83d55242f06a6c725d2e4c"
+    ],
+    [
+      "face",
+      "descriptions/create/block/copper/copper_tiles_top_connected.json",
+      "423cc358e4efd45dc30aca804a7eef44bf8008593f787130cb44b912d5ed3154"
+    ],
+    [
+      "preserve",
+      "descriptions/create/block/copper/copper_tiles_top_connected.json",
+      "60062a4e1695f60a5e02612520d4a51efd07cd7b37f43d741a4b402c022d6fc3"
+    ],
+    [
+      "avoid",
+      "descriptions/create/block/copper/copper_tiles_top_connected.json",
+      "fd654f0be6797278e44546b17db7f4a772d84f911501f72508fe2e35e0d507d4"
+    ]
+  ],
+  "saved": "2026-12-23T15:42:38",
+  "sha256": "9ad5539f525dda2b61a75dba284ed3cc0a120a58bdfd060b7990020a8f3b77d7",
+  "sheet": "create-block-architecture.metal-guided-002",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "create:block/copper/copper_tiles_top_connected",
+  "tint": false,
+  "wrap": false
+}

@@ -1,0 +1,95 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "canvas": "2048x2048",
+  "cell": 6,
+  "cell_sha256": "1c00ec123636841986d5f0add3d63e27bfde9275c5a6b30a35539e1be44e18f2",
+  "checks": {
+    "dark_intrusion": 0.0076,
+    "magenta": 0.0
+  },
+  "crop": [
+    1385,
+    703,
+    2025,
+    1343
+  ],
+  "grid": "3x3",
+  "job": "1fbd5df9e195c999772874b81f1240a7e55d55b2b0f9f233ade684e26673f776",
+  "kind": "silhouette",
+  "layout": "shape only: alpha of create:item/goggles from create-1.21.1-6.0.10.jar",
+  "object": "create:item/goggles",
+  "origin": "create-1.21.1-6.0.10.jar",
+  "plan": "create-item.json",
+  "prompt_sha256": "68fe1be92c24ebb33eb3cc4dcee8882c9e197c2356a681c5b16be75bfec45f82",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "create:item/goggles",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/leather.json",
+      "6cf481dbffede4207a65c52e0d076062e4d97ab6b3ef1265a7f700592181c1b3"
+    ],
+    [
+      "material",
+      "materials/glass.json",
+      "313036c94a87301ce184c808fb3aceab8d705b0443b6d847d34d976d57330865"
+    ],
+    [
+      "material",
+      "materials/gold.json",
+      "232afbfb7dbbad948613f6d9028fa93c20896f933cd7dd8304086c84c57090d0"
+    ],
+    [
+      "family",
+      "families/items.wearables.json",
+      "158247b0675dbbe9b8158d2936a1c8b7a9e54adc48a312845c01b7722c99c2c2"
+    ],
+    [
+      "object",
+      "descriptions/create/item/goggles.json",
+      "787a1df0dcd5a64038961f34379e0cd9bc085422b964687ba6d59b991cefb89a"
+    ],
+    [
+      "face",
+      "descriptions/create/item/goggles.json",
+      "585169f5093b878853eff18fd02caba1dfd6a55a9366f2e2ac1abfaa7a308835"
+    ],
+    [
+      "preserve",
+      "descriptions/create/item/goggles.json",
+      "191c9ef0b5d90177bc47411db8ff87e56d8773bcaa79f9a7ee73d29ab0b95d08"
+    ],
+    [
+      "avoid",
+      "descriptions/create/item/goggles.json",
+      "3f8e7c49c362c3d69ba5a7b5ba01110f920d854ff959d4c6be09097a5cb32657"
+    ]
+  ],
+  "saved": "2026-12-23T13:53:16",
+  "sha256": "1d99538c8d91d8c74aa165429fa51aae9d6993230e35c7a8689dd00581f2a916",
+  "sheet": "create-item-items.wearables-silhouette-001",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "create:item/goggles",
+  "tint": false,
+  "wrap": false
+}

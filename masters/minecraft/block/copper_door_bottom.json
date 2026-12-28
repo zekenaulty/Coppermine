@@ -1,0 +1,85 @@
+{
+  "alpha": false,
+  "anchors": [],
+  "calibrate": 0.6,
+  "checks": {
+    "dark_intrusion": 0.0057,
+    "grid": 0.79,
+    "magenta": 0.0
+  },
+  "job": "a7ed68a846b047d582817e692f9423dc9618baf76469b12a4918e89b1e5ae547",
+  "kind": "door",
+  "layout": "shape only: alpha of minecraft:block/copper_door_bottom from minecraft_1.21.1_client.jar",
+  "object": "minecraft:block/copper_door",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-block.json",
+  "prompt_sha256": "30aaedbbfe94f97feb58f8d253184708fc995918aeea4788df305a6a55491ac4",
+  "resource": "minecraft:block/copper_door_bottom",
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#door_silhouette",
+      "aecad09e58b4aa24553d52efc9d256eff6536d1aae84f69ce9f45ffecdd3bad4"
+    ],
+    [
+      "material",
+      "materials/copper.json",
+      "11cdc0138aafca9f29cfa4e3bd57747be637ee9d6fa6a784d16d8dd0fb8269bd"
+    ],
+    [
+      "material",
+      "materials/brass.json",
+      "7cd984435f6cf55e65b262703adee9b44398d34dac67680a30edf5db7e502123"
+    ],
+    [
+      "material",
+      "materials/iron.json",
+      "a15bb43c4222acad11863976ba055ffc1dc1ff647170932a9b47be609a42c90e"
+    ],
+    [
+      "family",
+      "families/architecture.doors.json",
+      "0a917ceeb7cd9783f9c8877a0e00198f55039c0befbe31c939802b02e076acf2"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/block/copper_door.json",
+      "17ced68803dfab0f2818a2516b6aa556529c76081cf1782dd0e67a10d310aad3"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/block/copper_door.json",
+      "62f6c8fa41ccfbe5c316696655ed3395edda08999574b07f7fbf47ca04c6725b"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/block/copper_door.json",
+      "41d79660e2cefd3c17116f0dade43ea4c73cbc5c36e6b4702c02f303208d96a1"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/block/copper_door.json",
+      "5f35db9e8d81abb708124e527d77fba92b9549b4c8dd3084547ce83ed77eccab"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/block/copper_door.json",
+      "378832f77347f7ee4c0db5165645227422eb132c4f8c71b4af917876503c1025"
+    ]
+  ],
+  "saved": "2026-12-24T13:01:07",
+  "sha256": "16952001450cd34832f54334e82f43551537e9ce0f9879515ebe354ecbedf681",
+  "size": [
+    1024,
+    1024
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:block/copper_door_top",
+  "tint": false,
+  "wrap": false
+}

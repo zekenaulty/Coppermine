@@ -1,0 +1,83 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "cell_sha256": "902cba3dbcd8b58a57b58a5cd55530c899a82d119767dc94ca4f99adf484e86a",
+  "checks": {
+    "dark_intrusion": 0.0158,
+    "grid": 1.67,
+    "magenta": 0.0
+  },
+  "job": "47ebd21bcc458e0b0ef18ea842092dbf55d5077cba2b4d600abd4b04757575d3",
+  "kind": "guided",
+  "layout": "traced: enlarged minecraft:block/lantern from minecraft_1.21.1_client.jar",
+  "object": "minecraft:block/lantern",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-block.json",
+  "prompt_sha256": "2fb21df78d4c33ff3f3307b978963032dbca9946f4274427e97b2bc02f2c7c99",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "minecraft:block/lantern",
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#guided",
+      "3f57f47f239a113544ec42e3dd07019791f21122994a3e420e15028c64f8c95c"
+    ],
+    [
+      "material",
+      "materials/iron.json",
+      "a15bb43c4222acad11863976ba055ffc1dc1ff647170932a9b47be609a42c90e"
+    ],
+    [
+      "material",
+      "materials/glass.json",
+      "313036c94a87301ce184c808fb3aceab8d705b0443b6d847d34d976d57330865"
+    ],
+    [
+      "material",
+      "materials/copper.json",
+      "11cdc0138aafca9f29cfa4e3bd57747be637ee9d6fa6a784d16d8dd0fb8269bd"
+    ],
+    [
+      "family",
+      "families/architecture.lighting.json",
+      "5f62fde051aabdea6e4cd96ac268562ea9a9b4a407a30f934e06036e039864da"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/block/lantern.json",
+      "65ffeaac394bae1c72cca51931ca45d45b52bb4750176ae229470ec078acbbfc"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/block/lantern.json",
+      "5cab031523cefca5fe5de1ff816953b785357ecf83bb06b5aa7bc83c527e7494"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/block/lantern.json",
+      "4b40cb2912ca433ac0df24ba841b3781c2c88a9d3e9dd7f87fde1796fc4e6568"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/block/lantern.json",
+      "cfee31b5b49734917435321539ea4d2036cb066c02cf7df5d48cf40b8bf3d7a3"
+    ]
+  ],
+  "saved": "2026-12-25T04:17:58",
+  "sha256": "3fe561abef7ac79ecb990c1be9cdb598397edb2b2c8b2cd41d22eaf931ff00a5",
+  "sheet": "minecraft-block-architecture.lighting-guided-003",
+  "size": [
+    1024,
+    1024
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:block/lantern",
+  "tint": false,
+  "wrap": false
+}

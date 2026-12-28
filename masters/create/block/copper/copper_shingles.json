@@ -1,0 +1,86 @@
+{
+  "alpha": false,
+  "anchors": [],
+  "calibrate": 0.5,
+  "canvas": "2048x2048",
+  "cell": 5,
+  "cell_sha256": "5a180efdb29f080921e591ac781ff7b2599a77c0f83004ffbac56e05ac114a4c",
+  "checks": {
+    "dark_intrusion": 0.0024,
+    "grid": 1.16,
+    "magenta": 0.0
+  },
+  "crop": [
+    703,
+    703,
+    1343,
+    1343
+  ],
+  "grid": "3x3",
+  "job": "06b40eb0b6d2218a99ff0b98fa528a7452595592e1e00aebad3e604aa2d13d03",
+  "kind": "guided",
+  "layout": "traced: enlarged create:block/copper/copper_shingles from create-1.21.1-6.0.10.jar",
+  "object": "create:block/copper_shingles",
+  "origin": "create-1.21.1-6.0.10.jar",
+  "plan": "create-block.json",
+  "prompt_sha256": "1e01679960b6675bbd3c808c8dd50365596ee2eb6a3f0e0f5f0abdd93752a76f",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "create:block/copper/copper_shingles",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/copper.json",
+      "11cdc0138aafca9f29cfa4e3bd57747be637ee9d6fa6a784d16d8dd0fb8269bd"
+    ],
+    [
+      "family",
+      "families/machinery.create.json",
+      "3f47bc5351c05e1d916dc482f2c20c0346b12ff5a69e7636f55d15e1095f4cd8"
+    ],
+    [
+      "object",
+      "descriptions/create/block/copper_shingles.json",
+      "240928846944e621dff924c5c68d452850e061c4607b9932d2bbc3192ab8dbb6"
+    ],
+    [
+      "face",
+      "descriptions/create/block/copper_shingles.json",
+      "952ed288b2be3121b1f8acf73c0d7d1b92494fa6d33703ea0d4532dea484b954"
+    ],
+    [
+      "preserve",
+      "descriptions/create/block/copper_shingles.json",
+      "8006e41fa5af1346f847fb636527fd7545defded7e81f44660d4c7b73abe686e"
+    ],
+    [
+      "avoid",
+      "descriptions/create/block/copper_shingles.json",
+      "0e60ad712f2af5eca897a660397b08e1af9e206ed6f64580429290b3373ed641"
+    ]
+  ],
+  "saved": "2026-12-23T15:43:25",
+  "sha256": "4a755e214936d11ffd3997c2dbfdaf89ce1a4b966016ed92ef2c6f03ef85ecae",
+  "sheet": "create-block-machinery.create-guided-008",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "create:block/copper/copper_shingles",
+  "tint": false,
+  "wrap": false
+}

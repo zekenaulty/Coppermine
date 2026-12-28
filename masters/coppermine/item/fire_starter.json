@@ -1,0 +1,96 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.0,
+  "canvas": "2048x2048",
+  "cell": 4,
+  "cell_sha256": "ed658702ec09f3b2ef582cd402cea0e8299719a7b203e7bb0d6bacaa66f935af",
+  "checks": {
+    "dark_intrusion": 0.0083,
+    "grid": 1.15,
+    "magenta": 0.0
+  },
+  "crop": [
+    21,
+    703,
+    661,
+    1343
+  ],
+  "grid": "3x3",
+  "job": "fb5b08a8adac7a884f73d8568611235643003564c6e1f01f3ee09ef8f036f9e9",
+  "kind": "silhouette",
+  "layout": "shape only: alpha of coppermine:item/fire_starter from coppermine",
+  "object": "coppermine:item/fire_starter",
+  "origin": "coppermine",
+  "plan": "coppermine-item.json",
+  "prompt_sha256": "a4d756abd20bc10529fc043fd3064b79edee20f8b2c4c8fe25d3dc99e7e698fb",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "coppermine:item/fire_starter",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/honey_oak.json",
+      "da69e63520ac56dfcbf1c043d784b4164fdea0fbe13552fd5d06217a5379c88a"
+    ],
+    [
+      "material",
+      "materials/brass.json",
+      "7cd984435f6cf55e65b262703adee9b44398d34dac67680a30edf5db7e502123"
+    ],
+    [
+      "material",
+      "materials/forged_iron.json",
+      "5f37adbc6eb5eac70f7d392fa67fe2ffe724f1e4074a74facb3db9e632442468"
+    ],
+    [
+      "family",
+      "families/items.tools.json",
+      "8cf230c1e5f9265dee78f9ff918d6b4d7a562110c4259fe448297c70a5dd6d68"
+    ],
+    [
+      "object",
+      "descriptions/coppermine/item/fire_starter.json",
+      "0ec3e9b6280026ca07e1a1154cc88039afdbe2277c0305226ad4e11b8dbca648"
+    ],
+    [
+      "face",
+      "descriptions/coppermine/item/fire_starter.json",
+      "1d67f674994103f77b1e779a6a6c424240cb77dce7df20f9b3bed51a7b7ddebd"
+    ],
+    [
+      "preserve",
+      "descriptions/coppermine/item/fire_starter.json",
+      "f39cb294549934936b64984975e5ca96495f7723a5665ae74a4d49aa8c6264ad"
+    ],
+    [
+      "avoid",
+      "descriptions/coppermine/item/fire_starter.json",
+      "5fb01391b3a26ba3b41326084a031cf4d8541b7ff238408f1fd5112819902bae"
+    ]
+  ],
+  "saved": "2026-12-23T16:01:35",
+  "sha256": "3ca188c4b1462520f6ab733b59e9ccbbf2eb548ef3c3169cc4f6b84b8f94eff4",
+  "sheet": "coppermine-item-items.tools-silhouette-001",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "coppermine:item/fire_starter",
+  "tint": false,
+  "wrap": false
+}

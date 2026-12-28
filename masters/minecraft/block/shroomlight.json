@@ -1,0 +1,86 @@
+{
+  "alpha": false,
+  "anchors": [],
+  "calibrate": 0.6,
+  "canvas": "2048x2048",
+  "cell": 7,
+  "cell_sha256": "a4ef7043e124c20629d5a17712c3308bf991de62fcd8353ccd06dbb49267c0db",
+  "checks": {
+    "dark_intrusion": 0.0,
+    "grid": 1.53,
+    "magenta": 0.0
+  },
+  "crop": [
+    21,
+    1385,
+    661,
+    2025
+  ],
+  "grid": "3x3",
+  "job": "582911c0fc3810469139c9a173a099e8f2ce9c0a590b5c9ea1b4b085d3f7058f",
+  "kind": "guided",
+  "layout": "traced: enlarged minecraft:block/shroomlight from minecraft_1.21.1_client.jar",
+  "object": "minecraft:block/shroomlight",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-block.json",
+  "prompt_sha256": "0c55af54389845212136f3423329771a28759dc8eab818a68cd6bac7551c5481",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "minecraft:block/shroomlight",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/organic.json",
+      "3f65a9e51304f74fc3789e2ec15919faa3f857d4358f4325303ca1fb5de6adf2"
+    ],
+    [
+      "family",
+      "families/architecture.lighting.json",
+      "5f62fde051aabdea6e4cd96ac268562ea9a9b4a407a30f934e06036e039864da"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/block/shroomlight.json",
+      "405806af7232d3db462d9ee6f4fc95ba0f6128ef8c4dbbaff8185fd70eb35383"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/block/shroomlight.json",
+      "d5b999ff02582fd4095b0feec8ec69caf256f5030848b523e1e42b3fac7f36e9"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/block/shroomlight.json",
+      "0881adc48db92a1e1e47b8f0ecdb3e69de66a40d7b43a5a96ed2dcda5403d3d7"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/block/shroomlight.json",
+      "ba0c0daaa71bf44208d22120f84ebc3efad21dfdf2da6ca38b6d008bea790f0a"
+    ]
+  ],
+  "saved": "2026-12-24T15:33:05",
+  "sha256": "70ecc7535a292fdc7f925ccfa7a8ebd094be8246c1fce7b9cca176b74dcaa1f7",
+  "sheet": "minecraft-block-architecture.lighting-guided-004",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:block/shroomlight",
+  "tint": false,
+  "wrap": false
+}

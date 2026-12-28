@@ -1,0 +1,72 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "checks": {
+    "cover": 0.748,
+    "dark_intrusion": 0.0001,
+    "grid": 1.1,
+    "magenta": 0.1088
+  },
+  "job": "bf6db1462fbbe55f7b312851f0d320500a7106e1220f4aa03ecb8e0fe983d1f1",
+  "kind": "silhouette",
+  "layout": "shape only: alpha of minecraft:block/bubble_coral from minecraft_1.21.1_client.jar",
+  "object": "minecraft:block/bubble_coral",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-block.json",
+  "prompt_sha256": "feb0ec577deb703000356f03b76c22b03801bc3e1458be7a0e8cae9f603ee8d5",
+  "resource": "minecraft:block/bubble_coral",
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#silhouette",
+      "22c2c27e0e11e7b66cb0e124b911e1a4cb34a2c7320eac7053bae8260ee878a8"
+    ],
+    [
+      "material",
+      "materials/organic.json",
+      "3f65a9e51304f74fc3789e2ec15919faa3f857d4358f4325303ca1fb5de6adf2"
+    ],
+    [
+      "family",
+      "families/flora.plants.json",
+      "c627ca4b7b2aae1f7cb1ba376ae57b44248b860c13ed221521cc6c6b14973d3c"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/block/bubble_coral.json",
+      "41621281296b37db9d0b60347823c282ff70f1e51f7a801fe884647a1cc87b5c"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/block/bubble_coral.json",
+      "9ff3710c420d10295467d13065aaa71da7bcc36120642a40a2c445ca188019fa"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/block/bubble_coral.json",
+      "e8f3a2e4d365dbe779d30e460c592ab19b648966ecdfdd62ddf299c47409d631"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/block/bubble_coral.json",
+      "e25db17b6967eec41795a4243647b7f33039a247859fd0579844c583cc2137a1"
+    ]
+  ],
+  "saved": "2026-12-24T12:49:29",
+  "sha256": "297ecdc8151ffbc55bf65bffde86b470e3338bd881a5ae8e53072ec8f2c3fd2f",
+  "size": [
+    1024,
+    1024
+  ],
+  "sprite": true,
+  "style": "copper-canvas",
+  "target": "minecraft:block/bubble_coral",
+  "tint": false,
+  "wrap": false
+}

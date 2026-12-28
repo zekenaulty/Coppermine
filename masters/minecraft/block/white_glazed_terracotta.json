@@ -1,0 +1,70 @@
+{
+  "alpha": false,
+  "anchors": [],
+  "calibrate": 0.6,
+  "checks": {
+    "dark_intrusion": 0.0,
+    "grid": 0.93,
+    "magenta": 0.0
+  },
+  "job": "5fa8a333d9ae93ea45ed394d4b6f711a88d1fd4e497c8e5854a61705ce35b16f",
+  "kind": "guided",
+  "layout": "traced: enlarged minecraft:block/white_glazed_terracotta from minecraft_1.21.1_client.jar",
+  "object": "minecraft:block/white_glazed_terracotta",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-block.json",
+  "prompt_sha256": "b74a561ff1bd61f74cfdb93532392f7e9866c63fbc3933b94b3a4c25207e00bc",
+  "resource": "minecraft:block/white_glazed_terracotta",
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#guided",
+      "3f57f47f239a113544ec42e3dd07019791f21122994a3e420e15028c64f8c95c"
+    ],
+    [
+      "material",
+      "materials/fired_clay.json",
+      "b9b024f72620a2bbc780eef4c87b2933929fc39eebeed9978cc8c9d7c77e5e51"
+    ],
+    [
+      "family",
+      "families/architecture.masonry.json",
+      "048b1eccf3bc28a4501cd60ef9d892e3d83fe09271bd7504a2aabf0b1f9ec5dd"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/block/white_glazed_terracotta.json",
+      "09c82ea08dcad18873430148204475f0871095a8a79c23783f8422d451f38d72"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/block/white_glazed_terracotta.json",
+      "a26d40fcc08ef28326a5690f21eeabb9eed0cd75694bb7f29e21dfdaf29a8d65"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/block/white_glazed_terracotta.json",
+      "72cbb7ecf7c2af3387027a2bfffb3dd74a64b3c65d6e4d71eeee2a68bad33a9e"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/block/white_glazed_terracotta.json",
+      "6c79922d9e009ad46959852a3d1f2971aab770168e7cc73d67c60e294b09ecb4"
+    ]
+  ],
+  "saved": "2026-12-24T15:28:52",
+  "sha256": "98c7ff87f8f20a5fbe5f19701adbeab83ff361f607ea4a456f78ed0f97aea57d",
+  "size": [
+    1024,
+    1024
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:block/white_glazed_terracotta",
+  "tint": false,
+  "wrap": false
+}

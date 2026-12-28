@@ -1,0 +1,75 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "checks": {
+    "dark_intrusion": 0.0082,
+    "grid": 1.29,
+    "magenta": 0.0
+  },
+  "job": "11f73f45ead6cac2b9a449f0a84af00e8674ba4773d2edf27524593e98885e45",
+  "kind": "guided",
+  "layout": "traced: enlarged minecraft:entity/bed/white from minecraft_1.21.1_client.jar",
+  "object": "minecraft:entity/bed/white",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-entity.json",
+  "prompt_sha256": "29637d2573bc80b411da5e4613635c45c3ee7c497b6af183ec5fe35750d2bb3f",
+  "resource": "minecraft:entity/bed/white",
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#guided",
+      "3f57f47f239a113544ec42e3dd07019791f21122994a3e420e15028c64f8c95c"
+    ],
+    [
+      "material",
+      "materials/wool.json",
+      "98d4179516d36221fdae925a0a0605cbfa0b8b3b3e80c29becde701123ee67b4"
+    ],
+    [
+      "material",
+      "materials/honey_oak.json",
+      "da69e63520ac56dfcbf1c043d784b4164fdea0fbe13552fd5d06217a5379c88a"
+    ],
+    [
+      "family",
+      "families/architecture.furnishing.json",
+      "b4fac39c09db5467cd04cdf7daa44bf66bae816da821c394fedfab45daed63b1"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/entity/bed/white.json",
+      "8b2468def4805c0d8989367de537c43c15ade3f0f1389fd96fd6d6c6f27493a2"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/entity/bed/white.json",
+      "6ccd6c22c1b1645f7f5c66221c2e183bcf31c672fb99c8aed28863af38f1f55f"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/entity/bed/white.json",
+      "05ffeb488b8d685def1246e6a3cace9cd7d39a8b635f8b3bedf5309e1f58a13c"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/entity/bed/white.json",
+      "becbc8b5543504959412d10310949e8b301cfae9741611ebb0ffd32a1771fe58"
+    ]
+  ],
+  "saved": "2026-12-24T01:08:57",
+  "sha256": "25354c767d56615b1756a89864992dc76b1466300e5282d89943b2d5a7a928b3",
+  "size": [
+    1024,
+    1024
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:entity/bed/white",
+  "tint": false,
+  "wrap": false
+}

@@ -1,0 +1,86 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.0,
+  "canvas": "2048x2048",
+  "cell": 7,
+  "cell_sha256": "8ea528d2c36e5b04cb81d512882d5e6cb9631d215d8873dcb011182a9bc837a8",
+  "checks": {
+    "dark_intrusion": 0.0006,
+    "grid": 1.05,
+    "magenta": 0.0
+  },
+  "crop": [
+    21,
+    1385,
+    661,
+    2025
+  ],
+  "grid": "3x3",
+  "job": "d6afe7be4841f8c7af3b6a4f578e60d9bfadb439aae8c6b99ffc912d0c7656d8",
+  "kind": "silhouette",
+  "layout": "shape only: alpha of coppermine:item/tin_ingot from coppermine",
+  "object": "coppermine:item/tin_ingot",
+  "origin": "coppermine",
+  "plan": "coppermine-item.json",
+  "prompt_sha256": "37e319c1d5612e6e081d9fee836f9ff61f9c6a0cea028d08ada3487552e81987",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "coppermine:item/tin_ingot",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/iron.json",
+      "a15bb43c4222acad11863976ba055ffc1dc1ff647170932a9b47be609a42c90e"
+    ],
+    [
+      "family",
+      "families/items.materials.json",
+      "107e0f7a7ddf955e0cffa23af6cda7b90806cc68bdf57684f43850e7cf123506"
+    ],
+    [
+      "object",
+      "descriptions/coppermine/item/tin_ingot.json",
+      "42fcc002e96216753933d5080aff0e651344ffb01c75fe492ed55afaf25be7b4"
+    ],
+    [
+      "face",
+      "descriptions/coppermine/item/tin_ingot.json",
+      "aa55f7bac5bb0ce71975acbe55a4708dd3081a517a46b21038059b4a05327ad3"
+    ],
+    [
+      "preserve",
+      "descriptions/coppermine/item/tin_ingot.json",
+      "786d6a5217e5e62f4fc2d07325a0c0f7f9b4842a7b085a678edc81ad083a7860"
+    ],
+    [
+      "avoid",
+      "descriptions/coppermine/item/tin_ingot.json",
+      "b45ebad4c6da87415b81f631ea2e172b9180fef2315c279c0d68345e1f977019"
+    ]
+  ],
+  "saved": "2026-12-23T16:01:26",
+  "sha256": "566ad213621e9b2b2031ab03a4d475b742de850f85a2d3f9586731caa5f7d80f",
+  "sheet": "coppermine-item-items.materials-silhouette-008",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "coppermine:item/tin_ingot",
+  "tint": false,
+  "wrap": false
+}

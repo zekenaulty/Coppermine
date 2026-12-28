@@ -1,0 +1,101 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.5,
+  "canvas": "2048x2048",
+  "cell": 8,
+  "cell_sha256": "1ef14581221d538f69862f24b654308c413074518ef1a4c126d037b6bca6151f",
+  "checks": {
+    "dark_intrusion": 0.0103,
+    "grid": 1.36,
+    "magenta": 0.0
+  },
+  "crop": [
+    703,
+    1385,
+    1343,
+    2025
+  ],
+  "grid": "3x3",
+  "job": "12170282e52e02de00de55829e26ca9c436da986a9231433fc55bda636f3f533",
+  "kind": "guided",
+  "layout": "traced: enlarged create:block/flywheel from create-1.21.1-6.0.10.jar",
+  "object": "create:block/flywheel",
+  "origin": "create-1.21.1-6.0.10.jar",
+  "plan": "create-block.json",
+  "prompt_sha256": "7062337178666eff1cc04983c3c875f98038a9e1cc8a3737aef78ad985c8221e",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "create:block/flywheel",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/stained_timber.json",
+      "cc836f05ee98d210d80549aee51a5fa64954063a4a68d7028560dd6ff1fe588b"
+    ],
+    [
+      "material",
+      "materials/stone_brick.json",
+      "27f369476e7d918e65393d64a3fd46fb078abe289c806cf4dbe4ba3e97531de1"
+    ],
+    [
+      "material",
+      "materials/iron.json",
+      "a15bb43c4222acad11863976ba055ffc1dc1ff647170932a9b47be609a42c90e"
+    ],
+    [
+      "material",
+      "materials/gold.json",
+      "232afbfb7dbbad948613f6d9028fa93c20896f933cd7dd8304086c84c57090d0"
+    ],
+    [
+      "family",
+      "families/machinery.create.json",
+      "3f47bc5351c05e1d916dc482f2c20c0346b12ff5a69e7636f55d15e1095f4cd8"
+    ],
+    [
+      "object",
+      "descriptions/create/block/flywheel.json",
+      "d8cfbf84f14ce03bbee1bfcb7f38ce7113b4315a16f455af348d9e1222d4cf14"
+    ],
+    [
+      "face",
+      "descriptions/create/block/flywheel.json",
+      "235a79459ab69326a8274288e1be24fade2fee2593ec29de53fd0cd63a41347e"
+    ],
+    [
+      "preserve",
+      "descriptions/create/block/flywheel.json",
+      "bff1c33311422de132c0a94fbfca926e3d96069368d9bf27e4ef3f14c21a9fd0"
+    ],
+    [
+      "avoid",
+      "descriptions/create/block/flywheel.json",
+      "21d86d4c5df6567c044e93fcb0ba5a22c322c4502aaa5c2cef56b52eb3d95cd4"
+    ]
+  ],
+  "saved": "2026-12-23T15:43:49",
+  "sha256": "ed77179e6ab49e1cc7eb4e2a42c41144fa258f0fb7eb57bf1a9ad7994d9dfb10",
+  "sheet": "create-block-machinery.create-guided-014",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "create:block/flywheel",
+  "tint": false,
+  "wrap": false
+}

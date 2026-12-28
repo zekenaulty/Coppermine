@@ -1,0 +1,96 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.5,
+  "canvas": "2048x2048",
+  "cell": 2,
+  "cell_sha256": "1936297b547623c788600796967bb9f296759ebda8cfc44ae2c8faa96093bd2b",
+  "checks": {
+    "dark_intrusion": 0.0023,
+    "grid": 1.24,
+    "magenta": 0.0
+  },
+  "crop": [
+    703,
+    21,
+    1343,
+    661
+  ],
+  "grid": "3x3",
+  "job": "cbf9f062d86bd43c01d5c165a029991d54ef057e733706ef7c35ede7a3982228",
+  "kind": "guided",
+  "layout": "traced: enlarged create:block/pump from create-1.21.1-6.0.10.jar",
+  "object": "create:block/pump",
+  "origin": "create-1.21.1-6.0.10.jar",
+  "plan": "create-block.json",
+  "prompt_sha256": "9c393746790165f87fd1af86f7d208912da8143d23cae33969be2a7f4989ff22",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "create:block/pump",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/copper.json",
+      "11cdc0138aafca9f29cfa4e3bd57747be637ee9d6fa6a784d16d8dd0fb8269bd"
+    ],
+    [
+      "material",
+      "materials/andesite_alloy.json",
+      "9e630f713954d004f41b5a320b8c5ad8e560d5ecff1d574123218370e16201cf"
+    ],
+    [
+      "material",
+      "materials/forged_iron.json",
+      "5f37adbc6eb5eac70f7d392fa67fe2ffe724f1e4074a74facb3db9e632442468"
+    ],
+    [
+      "family",
+      "families/machinery.create.json",
+      "3f47bc5351c05e1d916dc482f2c20c0346b12ff5a69e7636f55d15e1095f4cd8"
+    ],
+    [
+      "object",
+      "descriptions/create/block/pump.json",
+      "e0db8a6329652debc89a57fa73e2c34511d4308bffaf2ff71b0252eaf1a79b06"
+    ],
+    [
+      "face",
+      "descriptions/create/block/pump.json",
+      "f7ddf9bac9cbc8666ba6d7387ce45adc3e8b52b5a80c9c3db6df4ee53f214d75"
+    ],
+    [
+      "preserve",
+      "descriptions/create/block/pump.json",
+      "84d4f12bb36263744f33c87aefb863da873754e9c3dd14377e5af7f665d63943"
+    ],
+    [
+      "avoid",
+      "descriptions/create/block/pump.json",
+      "4c6fb9dd87a7d82726c7484004554ad913a4708869c453182457a747a0a19f4b"
+    ]
+  ],
+  "saved": "2026-12-23T15:44:24",
+  "sha256": "928a3874f19dd93e109c64063fd6cfbd5dba6fc96999aa126a6919e3cb4cd5d2",
+  "sheet": "create-block-machinery.create-guided-025",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "create:block/pump",
+  "tint": false,
+  "wrap": false
+}

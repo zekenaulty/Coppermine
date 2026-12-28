@@ -1,0 +1,70 @@
+{
+  "alpha": false,
+  "anchors": [],
+  "calibrate": 0.6,
+  "checks": {
+    "dark_intrusion": 0.0,
+    "grid": 0.99,
+    "magenta": 0.0
+  },
+  "job": "452cc374b7a8e65573e14cee50db47b2154383b5fdebc21eb5f239c3d810c4ef",
+  "kind": "guided",
+  "layout": "traced: enlarged create:block/palettes/stone_types/cut/tuff_cut from create-1.21.1-6.0.10.jar",
+  "object": "create:block/palettes/stone_types/cut/tuff_cut",
+  "origin": "create-1.21.1-6.0.10.jar",
+  "plan": "create-block.json",
+  "prompt_sha256": "158b123932faa200216b5febad2307c0a3154fa0097e6713a493dd89d0173c19",
+  "resource": "create:block/palettes/stone_types/cut/tuff_cut",
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#guided",
+      "3f57f47f239a113544ec42e3dd07019791f21122994a3e420e15028c64f8c95c"
+    ],
+    [
+      "material",
+      "materials/stone.json",
+      "9cc35d0428ad8bf0c2bc84b261fc7c89c9757f4251f243abce25e0fd00e4d516"
+    ],
+    [
+      "family",
+      "families/architecture.masonry.json",
+      "048b1eccf3bc28a4501cd60ef9d892e3d83fe09271bd7504a2aabf0b1f9ec5dd"
+    ],
+    [
+      "object",
+      "descriptions/create/block/palettes/stone_types/cut/tuff_cut.json",
+      "4c9d39fb9c72ff076be594b2d2eb146f83c6d83a3ffae836d218fb396fdd8d66"
+    ],
+    [
+      "face",
+      "descriptions/create/block/palettes/stone_types/cut/tuff_cut.json",
+      "1a23fe2157a32190278b432be9a13956b16f57cc1d84330398a41c33aa949c19"
+    ],
+    [
+      "preserve",
+      "descriptions/create/block/palettes/stone_types/cut/tuff_cut.json",
+      "707307866837f3b03dfc53eca22fced531c06955a7efc2a79dbe35022bb90e26"
+    ],
+    [
+      "avoid",
+      "descriptions/create/block/palettes/stone_types/cut/tuff_cut.json",
+      "c158b58acb3353657e49d4b68c1c527835999cec10dc7928cea6d3a7bc929b9f"
+    ]
+  ],
+  "saved": "2026-12-23T15:40:57",
+  "sha256": "de5f78be91949809765b1a1bde82b183a3051c7a80437d3bf268fbed212dc38a",
+  "size": [
+    1024,
+    1024
+  ],
+  "style": "copper-canvas",
+  "target": "create:block/palettes/stone_types/cut/tuff_cut",
+  "tint": false,
+  "wrap": false
+}

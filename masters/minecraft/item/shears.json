@@ -1,0 +1,90 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "canvas": "2048x2048",
+  "cell": 6,
+  "cell_sha256": "0808b838000662c982fc0393f83a7c34d607f29c95729c18d326c2a76e342a96",
+  "checks": {
+    "dark_intrusion": 0.0377,
+    "magenta": 0.0
+  },
+  "crop": [
+    1385,
+    703,
+    2025,
+    1343
+  ],
+  "grid": "3x3",
+  "job": "27026686a9e093dd89c01b625056d67b79bfd5cfdee05043ae6d267dbf0b52aa",
+  "kind": "silhouette",
+  "layout": "shape only: alpha of minecraft:item/shears from minecraft_1.21.1_client.jar",
+  "object": "minecraft:item/shears",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-item.json",
+  "prompt_sha256": "c610226b0fe02a56b6eb0802c4cf74d6006ef477727c772584f7e0d2a965131a",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "minecraft:item/shears",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/forged_iron.json",
+      "5f37adbc6eb5eac70f7d392fa67fe2ffe724f1e4074a74facb3db9e632442468"
+    ],
+    [
+      "material",
+      "materials/copper.json",
+      "11cdc0138aafca9f29cfa4e3bd57747be637ee9d6fa6a784d16d8dd0fb8269bd"
+    ],
+    [
+      "family",
+      "families/items.tools.json",
+      "8cf230c1e5f9265dee78f9ff918d6b4d7a562110c4259fe448297c70a5dd6d68"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/item/shears.json",
+      "c171e0bee00116175d74cf97eee5effb28aa697649a7bea960f93aed48966a55"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/item/shears.json",
+      "6489838f4a206b14f793e4ad0f1e0364ae950d04f419986363c9f5b8319bfcf5"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/item/shears.json",
+      "a0a950c32b07b0885beb9ac31d40dd263c57469a16ac8d11f81bf3a306d93cc1"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/item/shears.json",
+      "0f8c9a9ffe508b524e1914e5c3147e5fe4a0e2f27406d968cfa89887b2feb114"
+    ]
+  ],
+  "saved": "2026-12-23T13:08:50",
+  "sha256": "baf7d669108bfa5502a7af2f505164c8a5b22a67bbf4dfa71a94731b6d094bf5",
+  "sheet": "minecraft-item-items.tools-silhouette-006",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:item/shears",
+  "tint": false,
+  "wrap": false
+}

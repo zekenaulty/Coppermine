@@ -1,0 +1,86 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.0,
+  "canvas": "2048x2048",
+  "cell": 9,
+  "cell_sha256": "7969733c5f424d2aea3e8682d3c9eb56bfa1b589ec3aabf9c83e4f661a6e9eef",
+  "checks": {
+    "dark_intrusion": 0.2857,
+    "grid": 0.98,
+    "magenta": 0.0
+  },
+  "crop": [
+    1385,
+    1385,
+    2025,
+    2025
+  ],
+  "grid": "3x3",
+  "job": "61fedd61a5d1502598c9ebe5d1e3425d70565785faf378c50213d84718ea8608",
+  "kind": "silhouette",
+  "layout": "shape only: alpha of coppermine:item/flintlock/core_diamond from coppermine",
+  "object": "coppermine:item/flintlock/core_diamond",
+  "origin": "coppermine",
+  "plan": "coppermine-item.json",
+  "prompt_sha256": "6778c94f89de30188b39a4bca4790ee15c17234c6e588160d64cb5320b34b777",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "coppermine:item/flintlock/core_diamond",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/crystal.json",
+      "830df3c362afe37f2fc0fb71c7b6f6d723b1dedb456305ee41b9aeb46ba4e59d"
+    ],
+    [
+      "family",
+      "families/items.materials.json",
+      "107e0f7a7ddf955e0cffa23af6cda7b90806cc68bdf57684f43850e7cf123506"
+    ],
+    [
+      "object",
+      "descriptions/coppermine/item/flintlock/core_diamond.json",
+      "e692ffe613668ab138b6ffe8edfba9511789981283f1f77d7ab93dccfd64c670"
+    ],
+    [
+      "face",
+      "descriptions/coppermine/item/flintlock/core_diamond.json",
+      "a03561e9bcd5a2b79ee021ebd4edd545eee21cf2c68edf80960974a14afbafc4"
+    ],
+    [
+      "preserve",
+      "descriptions/coppermine/item/flintlock/core_diamond.json",
+      "e09632d43b8b2ab76e67beb53368294dd6f8ec8f2f123f1549d0d7af04eecdc0"
+    ],
+    [
+      "avoid",
+      "descriptions/coppermine/item/flintlock/core_diamond.json",
+      "9190007a0d8877e67a797db4f2ba520c046e901cf9b18b2378e88da54e108586"
+    ]
+  ],
+  "saved": "2026-12-23T16:01:09",
+  "sha256": "9c58517fe1ec3655739bb89ae30d9c4bd1e9c8189aa9cb6e0398acc79c2585a4",
+  "sheet": "coppermine-item-items.materials-silhouette-002",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "coppermine:item/flintlock/core_diamond",
+  "tint": false,
+  "wrap": false
+}

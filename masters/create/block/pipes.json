@@ -1,0 +1,90 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.5,
+  "canvas": "2048x2048",
+  "cell": 7,
+  "cell_sha256": "9bc7ed071c908fa1f90d3d57dfc48fc8f92666bbee34b9413f1eade80f03fb87",
+  "checks": {
+    "dark_intrusion": 0.0034,
+    "magenta": 0.0
+  },
+  "crop": [
+    21,
+    1385,
+    661,
+    2025
+  ],
+  "grid": "3x3",
+  "job": "f4f16207ea85f8d910ae2f7aa920e3bd2374d27065b15d67906de655cb57fddb",
+  "kind": "guided",
+  "layout": "traced: enlarged create:block/pipes from create-1.21.1-6.0.10.jar",
+  "object": "create:block/pipes",
+  "origin": "create-1.21.1-6.0.10.jar",
+  "plan": "create-block.json",
+  "prompt_sha256": "fc2b82487b28c265b2eaf2cbb8aae59c9800c4ad642b04d123b5349a51beaf5c",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "create:block/pipes",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/copper.json",
+      "11cdc0138aafca9f29cfa4e3bd57747be637ee9d6fa6a784d16d8dd0fb8269bd"
+    ],
+    [
+      "material",
+      "materials/forged_iron.json",
+      "5f37adbc6eb5eac70f7d392fa67fe2ffe724f1e4074a74facb3db9e632442468"
+    ],
+    [
+      "family",
+      "families/machinery.create.json",
+      "3f47bc5351c05e1d916dc482f2c20c0346b12ff5a69e7636f55d15e1095f4cd8"
+    ],
+    [
+      "object",
+      "descriptions/create/block/pipes.json",
+      "b0edfc1d0d1c8828c28f5a84c6946499c33eb7a4a94b267c070392155bc5d288"
+    ],
+    [
+      "face",
+      "descriptions/create/block/pipes.json",
+      "cd653eb6e89aebe06a584e033657a15267d101355db6ea0de22c885b0013d925"
+    ],
+    [
+      "preserve",
+      "descriptions/create/block/pipes.json",
+      "c4aacfd83c81dc20fc74cdd4a5aa3c3e1441e27e3290dc90bb33e0c1c87747bc"
+    ],
+    [
+      "avoid",
+      "descriptions/create/block/pipes.json",
+      "ce226a947c61117ba70d23b0e4f0068bea3b9be5009f2feebc29a12a62228ee0"
+    ]
+  ],
+  "saved": "2026-12-23T13:51:01",
+  "sha256": "ed667341bfbef6bf5aa1b6d0912b10b060d909ebbb8ac071cd5f54a9d8092fe0",
+  "sheet": "create-block-machinery.create-guided-023",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "create:block/pipes",
+  "tint": false,
+  "wrap": false
+}

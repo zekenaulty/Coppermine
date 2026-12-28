@@ -1,0 +1,70 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "checks": {
+    "dark_intrusion": 0.0,
+    "grid": 1.04,
+    "magenta": 0.0002
+  },
+  "job": "a228171420ff0809016df42be1dc59e9b0e72c3ab639892c550ea0b1df0b5201",
+  "kind": "guided",
+  "layout": "traced: enlarged minecraft:block/amethyst_cluster from minecraft_1.21.1_client.jar",
+  "object": "minecraft:block/amethyst_cluster",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-block.json",
+  "prompt_sha256": "5fad660f5009368a67ccfdb586a70da925de3591bd5b602f697fb01efbcbb59c",
+  "resource": "minecraft:block/amethyst_cluster",
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#guided",
+      "3f57f47f239a113544ec42e3dd07019791f21122994a3e420e15028c64f8c95c"
+    ],
+    [
+      "material",
+      "materials/crystal.json",
+      "830df3c362afe37f2fc0fb71c7b6f6d723b1dedb456305ee41b9aeb46ba4e59d"
+    ],
+    [
+      "family",
+      "families/terrain.ore.json",
+      "ca5914b94996b19ec79a6d07d7cb38c986370a58067aa3a9371141aaaf971449"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/block/amethyst_cluster.json",
+      "67387bec5094079055371d71ad8a99639f5da8788d205abe0faa16c5689fd64f"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/block/amethyst_cluster.json",
+      "3444601f2aa3f10b91f4f3621a0b48b27bcee27d7fbca0663fd987aba798e5f0"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/block/amethyst_cluster.json",
+      "38b2663cd66fe8cd9f99e60e5854024f13ba83fa9ac33f554d738a1725486753"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/block/amethyst_cluster.json",
+      "1bc308fdc57f883277117d2753bb0c1cfcb55b4db0ba3390cb32cf1cb4476b4e"
+    ]
+  ],
+  "saved": "2026-12-24T12:19:45",
+  "sha256": "4b79e94edb70300d2bdb61b04796da67a9f698a56b29d872c0a006308374ba72",
+  "size": [
+    1024,
+    1024
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:block/amethyst_cluster",
+  "tint": false,
+  "wrap": false
+}

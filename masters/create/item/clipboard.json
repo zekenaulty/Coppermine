@@ -1,0 +1,87 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "cell_sha256": "73cd1d87be312cb4c1d41bae898e66672f7db24f147528cdaa01fbee86814b1f",
+  "checks": {
+    "dark_intrusion": 0.0124,
+    "magenta": 0.0
+  },
+  "job": "cc722cd37353fabd6d6d31066eb08417f88c7affc5d8178014f5021c36ed7fa8",
+  "kind": "silhouette",
+  "layout": "shape only: alpha of create:item/clipboard from create-1.21.1-6.0.10.jar",
+  "object": "create:block/clipboard",
+  "origin": "create-1.21.1-6.0.10.jar",
+  "plan": "create-block.json",
+  "prompt_sha256": "7331ddf97e2243b961476bc2820a78a3024ab59d220d05a6b7d3d543b42ba327",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "create:item/clipboard",
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#silhouette",
+      "22c2c27e0e11e7b66cb0e124b911e1a4cb34a2c7320eac7053bae8260ee878a8"
+    ],
+    [
+      "material",
+      "materials/honey_oak.json",
+      "da69e63520ac56dfcbf1c043d784b4164fdea0fbe13552fd5d06217a5379c88a"
+    ],
+    [
+      "material",
+      "materials/forged_iron.json",
+      "5f37adbc6eb5eac70f7d392fa67fe2ffe724f1e4074a74facb3db9e632442468"
+    ],
+    [
+      "material",
+      "materials/paper.json",
+      "fc6587d65701466ae5e33bb4fceaa91f298f3b254c4f9a31fda2434f82c8e02f"
+    ],
+    [
+      "material",
+      "materials/iron.json",
+      "a15bb43c4222acad11863976ba055ffc1dc1ff647170932a9b47be609a42c90e"
+    ],
+    [
+      "family",
+      "families/architecture.furnishing.json",
+      "b4fac39c09db5467cd04cdf7daa44bf66bae816da821c394fedfab45daed63b1"
+    ],
+    [
+      "object",
+      "descriptions/create/block/clipboard.json",
+      "df40875cb0875cbaae80a458363bee09f70bf1e8d2cab6b120026f3928ea5338"
+    ],
+    [
+      "face",
+      "descriptions/create/block/clipboard.json",
+      "c0aa2fea1724f82d4672ce8468d4eb9844b8650a668ba7952335f8a3bb16d194"
+    ],
+    [
+      "preserve",
+      "descriptions/create/block/clipboard.json",
+      "eebac373405601d800eb9c3bd313b299c7701fb9018bb6880516adf95c3c02b6"
+    ],
+    [
+      "avoid",
+      "descriptions/create/block/clipboard.json",
+      "4261e860d39fdb3e0055788e8c7bc3a3b63797f1d11554871b467951615c3dd7"
+    ]
+  ],
+  "saved": "2026-12-23T13:48:16",
+  "sha256": "760e5aac9e8747b78c595b597b86bccaf393a1a02c68027b37afb4efa995198d",
+  "sheet": "create-block-architecture.furnishing-silhouette-001",
+  "size": [
+    1024,
+    1024
+  ],
+  "style": "copper-canvas",
+  "target": "create:item/clipboard",
+  "tint": false,
+  "wrap": false
+}

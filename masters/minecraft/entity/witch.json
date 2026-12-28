@@ -1,0 +1,92 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "checks": {
+    "dark_intrusion": 0.0011,
+    "face": {
+      "head": [
+        0.677,
+        0.677,
+        0,
+        0
+      ]
+    },
+    "magenta": 0.0
+  },
+  "job": "dbd1e61d867cfe9d8104d0e600fb7c41214bc09bc9a64211bb1d0bc5da5a38a6",
+  "kind": "guided",
+  "layout": "face-work sheet: faces of minecraft:entity/witch from minecraft_1.21.1_client.jar, packed back to their UVs",
+  "object": "minecraft:entity/witch",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-entity.json",
+  "prompt_sha256": "e14ecb907fa6e3218852870be520b1fe61643c8e11fc855fbdb277a152588a3e",
+  "resource": "minecraft:entity/witch",
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#facesheet",
+      "634de95f650ecf3c24ed29a2c3dd3814dd4cfd7e93f980c1f73717930b8ed071"
+    ],
+    [
+      "material",
+      "materials/skin.json",
+      "97e26b5a507ba683d0bd343c80fe027304d29fd138460352e32a4239960fab1c"
+    ],
+    [
+      "material",
+      "materials/leather.json",
+      "6cf481dbffede4207a65c52e0d076062e4d97ab6b3ef1265a7f700592181c1b3"
+    ],
+    [
+      "material",
+      "materials/wool.json",
+      "98d4179516d36221fdae925a0a0605cbfa0b8b3b3e80c29becde701123ee67b4"
+    ],
+    [
+      "material",
+      "materials/organic.json",
+      "3f65a9e51304f74fc3789e2ec15919faa3f857d4358f4325303ca1fb5de6adf2"
+    ],
+    [
+      "family",
+      "families/creatures.folk.json",
+      "f4485cf37334f0033bbad18bc576427624b6ee3fe29f72c7de58647d916793e7"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/entity/witch.json",
+      "e95c6d6454efc2adecada2e9ff89eae01c4b1cc5e42b2bf4ef66dcf9b756477f"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/entity/witch.json",
+      "466e0dc72ecf2bcd329c3da206ab58333521750a2eaca33fdc35674585721ac0"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/entity/witch.json",
+      "f91b78974011c2080e8bac8894ed50b70df94425ba693c34b8a123a6652a3e33"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/entity/witch.json",
+      "fc9f79dcab20f59a14f4cacdc70566e6c1a5b17a217c798500eb68e81dca82a3"
+    ]
+  ],
+  "saved": "2026-12-25T03:45:31",
+  "sha256": "e9bed9b30c772a5a3f4e01d48162e9ccc0c5acac3314500da2b96e830fe33299",
+  "size": [
+    1024,
+    1024
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:entity/witch",
+  "tint": false,
+  "wrap": false
+}

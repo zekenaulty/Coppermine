@@ -1,0 +1,96 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.5,
+  "canvas": "2048x2048",
+  "cell": 4,
+  "cell_sha256": "9efb5052e462b3ed5937c737392146cc1fb91b7963cbc0f8a4accf5d8ed7c971",
+  "checks": {
+    "dark_intrusion": 0.0471,
+    "grid": 1.18,
+    "magenta": 0.0
+  },
+  "crop": [
+    21,
+    703,
+    661,
+    1343
+  ],
+  "grid": "3x3",
+  "job": "4f71870371e97641f0a45f987a8d61e0fbf1432f22184e06a77af63677e0f968",
+  "kind": "silhouette",
+  "layout": "shape only: alpha of create:item/factory_panel_connector from create-1.21.1-6.0.10.jar",
+  "object": "create:item/factory_panel_connector",
+  "origin": "create-1.21.1-6.0.10.jar",
+  "plan": "create-item.json",
+  "prompt_sha256": "09520949a3cba65cf09cbe9b84f2fd516a95845b3bcbe9cfb1e49f77d7cbdfa2",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "create:item/factory_panel_connector",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/andesite_alloy.json",
+      "9e630f713954d004f41b5a320b8c5ad8e560d5ecff1d574123218370e16201cf"
+    ],
+    [
+      "material",
+      "materials/iron.json",
+      "a15bb43c4222acad11863976ba055ffc1dc1ff647170932a9b47be609a42c90e"
+    ],
+    [
+      "material",
+      "materials/glass.json",
+      "313036c94a87301ce184c808fb3aceab8d705b0443b6d847d34d976d57330865"
+    ],
+    [
+      "family",
+      "families/machinery.create.json",
+      "3f47bc5351c05e1d916dc482f2c20c0346b12ff5a69e7636f55d15e1095f4cd8"
+    ],
+    [
+      "object",
+      "descriptions/create/item/factory_panel_connector.json",
+      "df7dea09ecb9d7a7bce19847c9ac05893acf3190ce47c7b8cbc55aaa12920cf5"
+    ],
+    [
+      "face",
+      "descriptions/create/item/factory_panel_connector.json",
+      "eba5778837605500c5557ddf79c89239429f46d73bdd475110bc088e88b6896b"
+    ],
+    [
+      "preserve",
+      "descriptions/create/item/factory_panel_connector.json",
+      "c23d5f5d89d1c50e602f90766a34850ba18af7db01b14390e3913a356b5ecbf1"
+    ],
+    [
+      "avoid",
+      "descriptions/create/item/factory_panel_connector.json",
+      "39e7432b6b50b077054d2a5841542c57940c11f712499911ca3c5057721ecb5a"
+    ]
+  ],
+  "saved": "2026-12-23T16:12:55",
+  "sha256": "21ca753f6549f13064702915f6a61b2a6f7e20471c48a1fd90237a3224a83ca9",
+  "sheet": "create-item-machinery.create-silhouette-001",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "create:item/factory_panel_connector",
+  "tint": false,
+  "wrap": false
+}

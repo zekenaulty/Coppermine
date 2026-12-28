@@ -1,0 +1,86 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "canvas": "2048x2048",
+  "cell": 4,
+  "cell_sha256": "45726547822f4b2690d0347974cc23b70cc8bca248b8f73968f7bc11f29ae51a",
+  "checks": {
+    "dark_intrusion": 0.0,
+    "grid": 0.97,
+    "magenta": 0.0
+  },
+  "crop": [
+    21,
+    703,
+    661,
+    1343
+  ],
+  "grid": "3x3",
+  "job": "753ac3ab74019f5d2da6afb1937531d8cd64d8578067314de4048e4f1e300e8c",
+  "kind": "guided",
+  "layout": "traced: enlarged minecraft:block/redstone_dust_overlay from minecraft_1.21.1_client.jar",
+  "object": "minecraft:block/redstone_dust_overlay",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-block.json",
+  "prompt_sha256": "fc1734791c5f276b985f07664b6ce78752dc92c31d5ce4d7c265c1cdeb80775a",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "minecraft:block/redstone_dust_overlay",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/redstone.json",
+      "2a32cbff77877b3957547ed0dc7c29cf6eb8f5c701435fc885568bb32892712a"
+    ],
+    [
+      "family",
+      "families/effects.overlay.json",
+      "64e6d500912b31fbd835baeab4e726a3ff973447feca8d373a80f7dc0fb88e1c"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/block/redstone_dust_overlay.json",
+      "461baa6de8c32d20028d8a74f62ba9d46ca68de1f976b8be1aa7445a39c6bb63"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/block/redstone_dust_overlay.json",
+      "274dcc4e96ead5e73781eb99109aff7ce515e754261d469af6827623fd2800da"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/block/redstone_dust_overlay.json",
+      "47860e0f7fda3cbb865f822230ec559e26bf7620fabb52e9c94fdc9f11bf9b3b"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/block/redstone_dust_overlay.json",
+      "3425bd870841247a9b786446b893e1654ae23697a6206cec283600a8229469a6"
+    ]
+  ],
+  "saved": "2026-12-24T15:34:49",
+  "sha256": "d5bd921008e29d98a8935f4fb433244d495b70762abc415db2a18698cb1051c2",
+  "sheet": "minecraft-block-effects.overlay-guided-002",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:block/redstone_dust_overlay",
+  "tint": false,
+  "wrap": false
+}

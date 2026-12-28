@@ -1,0 +1,86 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "canvas": "2048x2048",
+  "cell": 5,
+  "cell_sha256": "6a61015fbed25c81f3dce778268c182eec6672145b3f91c9a7292ffe8207aebf",
+  "checks": {
+    "dark_intrusion": 0.0073,
+    "grid": 1.0,
+    "magenta": 0.0
+  },
+  "crop": [
+    703,
+    703,
+    1343,
+    1343
+  ],
+  "grid": "3x3",
+  "job": "b312b8d077fb5d6c088b78938dd4c38c8c2cd225a004cd084d5b244c7c856c73",
+  "kind": "silhouette",
+  "layout": "shape only: alpha of minecraft:item/cooked_chicken from minecraft_1.21.1_client.jar",
+  "object": "minecraft:item/cooked_chicken",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-item.json",
+  "prompt_sha256": "50f464dbf9e3425dfb915e6f0c574370634407fec0e5fbd03df136e983e1bf5a",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "minecraft:item/cooked_chicken",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/organic.json",
+      "3f65a9e51304f74fc3789e2ec15919faa3f857d4358f4325303ca1fb5de6adf2"
+    ],
+    [
+      "family",
+      "families/items.food.json",
+      "0957e04d17d4178bfb5041bd29febb30aad78e93d330e9b8f674bd4de7f81724"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/item/cooked_chicken.json",
+      "828d8ec4259ba030dba8a465038bb36418773a21a1c2843f93418071227476de"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/item/cooked_chicken.json",
+      "7d1e2b643cd0383432375c0e9da49dd1d17ab89223d89358ddd45243ed891818"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/item/cooked_chicken.json",
+      "74613da184791bdc4bccf23d8f162227cbb4bf641ba1501232a738a4425f6aa4"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/item/cooked_chicken.json",
+      "3be03fcf9b9dfbc2a45217490acb855b9e30983aa88c9dd69831c6a61c007486"
+    ]
+  ],
+  "saved": "2026-12-24T06:50:04",
+  "sha256": "daa30127ce74aa744066b22f4f8bf9aafd22f57a5d37ee235beff3ca903829ed",
+  "sheet": "minecraft-item-items.food-silhouette-002",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:item/cooked_chicken",
+  "tint": false,
+  "wrap": false
+}

@@ -1,0 +1,91 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "canvas": "2048x2048",
+  "cell": 6,
+  "cell_sha256": "77f13fcb3d8922d6558dff017ea07208776a78c5149d24e87e5b97ec0ebe9e0e",
+  "checks": {
+    "dark_intrusion": 0.0029,
+    "grid": 1.2,
+    "magenta": 0.0
+  },
+  "crop": [
+    1385,
+    703,
+    2025,
+    1343
+  ],
+  "grid": "3x3",
+  "job": "d0cba0d05ffdcb10b2e6a9e947c33926a2eac7ca68032d5d4495fa48f11c0870",
+  "kind": "silhouette",
+  "layout": "shape only: alpha of create:item/creative_blaze_cake from create-1.21.1-6.0.10.jar",
+  "object": "create:item/creative_blaze_cake",
+  "origin": "create-1.21.1-6.0.10.jar",
+  "plan": "create-item.json",
+  "prompt_sha256": "b495bcdc499a8546268f3fc00e34f381cc851d7f8f0dae4300ab2891e2d8315c",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "create:item/creative_blaze_cake",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/organic.json",
+      "3f65a9e51304f74fc3789e2ec15919faa3f857d4358f4325303ca1fb5de6adf2"
+    ],
+    [
+      "material",
+      "materials/fired_clay.json",
+      "b9b024f72620a2bbc780eef4c87b2933929fc39eebeed9978cc8c9d7c77e5e51"
+    ],
+    [
+      "family",
+      "families/items.food.json",
+      "0957e04d17d4178bfb5041bd29febb30aad78e93d330e9b8f674bd4de7f81724"
+    ],
+    [
+      "object",
+      "descriptions/create/item/creative_blaze_cake.json",
+      "f5bf3b5b9947c033f8635dd85d7f413af6bc2f475bc6f3bb55290684dae54468"
+    ],
+    [
+      "face",
+      "descriptions/create/item/creative_blaze_cake.json",
+      "8aaacf374670273f4548d66a62077eb67617e88d84a43f7869719b97fd11edf0"
+    ],
+    [
+      "preserve",
+      "descriptions/create/item/creative_blaze_cake.json",
+      "60e8e9a75761568ba6d11c8337c2a2907b09c2c5dc721a3563bb0f6400c07aa5"
+    ],
+    [
+      "avoid",
+      "descriptions/create/item/creative_blaze_cake.json",
+      "ba21e3500e9b2b8c4d70d2251554157a88c56368ef9588beaece2077dc284136"
+    ]
+  ],
+  "saved": "2026-12-23T16:12:22",
+  "sha256": "f44edc9752da9f251d7c18a64e99b786aad142861822c530be57c4ba76d36553",
+  "sheet": "create-item-items.food-silhouette-001",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "create:item/creative_blaze_cake",
+  "tint": false,
+  "wrap": false
+}

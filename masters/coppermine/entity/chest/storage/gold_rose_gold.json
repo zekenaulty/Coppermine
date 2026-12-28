@@ -1,0 +1,77 @@
+{
+  "alpha": true,
+  "anchors": [
+    "minecraft:entity/chest/normal"
+  ],
+  "calibrate": 0.0,
+  "checks": {
+    "dark_intrusion": 0.0064,
+    "grid": 1.58,
+    "magenta": 0.0
+  },
+  "job": "416e2e9d5f110fe5b9536d294cdbae9dfe1aef2f18d01552a5a5f254c2612285",
+  "kind": "guided",
+  "layout": "traced: enlarged coppermine:entity/chest/storage/gold_rose_gold from coppermine",
+  "object": "coppermine:entity/chest/storage/gold_rose_gold",
+  "origin": "coppermine",
+  "plan": "coppermine-entity.json",
+  "prompt_sha256": "603fdfe84a3af64469711d6d30f2d79adc39620cd93467e9a92ffd7e0ac3f127",
+  "resource": "coppermine:entity/chest/storage/gold_rose_gold",
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#guided",
+      "3f57f47f239a113544ec42e3dd07019791f21122994a3e420e15028c64f8c95c"
+    ],
+    [
+      "material",
+      "materials/gold.json",
+      "232afbfb7dbbad948613f6d9028fa93c20896f933cd7dd8304086c84c57090d0"
+    ],
+    [
+      "material",
+      "materials/copper.json",
+      "11cdc0138aafca9f29cfa4e3bd57747be637ee9d6fa6a784d16d8dd0fb8269bd"
+    ],
+    [
+      "family",
+      "families/architecture.models.json",
+      "9b853edef624dcfe71a726f25365e4561a1baae2a2cfd9216b02727bfd6e30e0"
+    ],
+    [
+      "object",
+      "descriptions/coppermine/entity/chest/storage/gold_rose_gold.json",
+      "94735f344ba015516192f7b5b70b7a4333ffb09c60d0b15c4b5005554bdab2a3"
+    ],
+    [
+      "face",
+      "descriptions/coppermine/entity/chest/storage/gold_rose_gold.json",
+      "31c44562b9152c7922da593b4b97d797de29f72c9ca89afbd641f984536368f6"
+    ],
+    [
+      "preserve",
+      "descriptions/coppermine/entity/chest/storage/gold_rose_gold.json",
+      "0e01d3420eb0e9291abfb34f4f05ae11e57337ac11ae8bb09f4b1f42533b3709"
+    ],
+    [
+      "avoid",
+      "descriptions/coppermine/entity/chest/storage/gold_rose_gold.json",
+      "9deb325796c1e0c26d522ef7ebe2b1e4630deeed1f4966407423db91365e15a3"
+    ]
+  ],
+  "saved": "2026-12-23T22:16:54",
+  "sha256": "ad17e35f1e88431a086c65b268e947dcddc6c8821301c6be07ea58edbc43f440",
+  "size": [
+    1024,
+    1024
+  ],
+  "style": "copper-canvas",
+  "target": "coppermine:entity/chest/storage/gold_rose_gold",
+  "tint": false,
+  "wrap": false
+}

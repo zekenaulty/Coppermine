@@ -1,0 +1,91 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "canvas": "2048x2048",
+  "cell": 3,
+  "cell_sha256": "399059e2df0d5e0bc018e4aedf52d4b5871fd857f4279c7308a2d74d1538a8dd",
+  "checks": {
+    "dark_intrusion": 0.0028,
+    "grid": 1.17,
+    "magenta": 0.0
+  },
+  "crop": [
+    1385,
+    21,
+    2025,
+    661
+  ],
+  "grid": "3x3",
+  "job": "d8b17fedb950edbfc9b4b5bc5bedc579ce7827f05fc2b2729ed0a2fdfa69157b",
+  "kind": "silhouette",
+  "layout": "shape only: alpha of create:item/crushed_raw_platinum from create-1.21.1-6.0.10.jar",
+  "object": "create:item/crushed_raw_platinum",
+  "origin": "create-1.21.1-6.0.10.jar",
+  "plan": "create-item.json",
+  "prompt_sha256": "341b8da895655d7730263b443a0a87bce2cd443471d7ca122535edb9a596d835",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "create:item/crushed_raw_platinum",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/forged_iron.json",
+      "5f37adbc6eb5eac70f7d392fa67fe2ffe724f1e4074a74facb3db9e632442468"
+    ],
+    [
+      "material",
+      "materials/andesite_alloy.json",
+      "9e630f713954d004f41b5a320b8c5ad8e560d5ecff1d574123218370e16201cf"
+    ],
+    [
+      "family",
+      "families/items.materials.json",
+      "107e0f7a7ddf955e0cffa23af6cda7b90806cc68bdf57684f43850e7cf123506"
+    ],
+    [
+      "object",
+      "descriptions/create/item/crushed_raw_platinum.json",
+      "47b02b88ad2a43458b5b31ddbaab65d78d4d170041a6854afb9ca2a8ff6ab99e"
+    ],
+    [
+      "face",
+      "descriptions/create/item/crushed_raw_platinum.json",
+      "cfbcef652986f6b9058124a5a244e3c42e5226c69d2327ba5561c7f37b78ce7e"
+    ],
+    [
+      "preserve",
+      "descriptions/create/item/crushed_raw_platinum.json",
+      "bc27beab473070862d01eecf47a0ba7e572ac0a0647135881f9deecfef703a63"
+    ],
+    [
+      "avoid",
+      "descriptions/create/item/crushed_raw_platinum.json",
+      "a44eea4053c3c7b7c222bd51280dfbf073f70cb8a5e6251350e6ab21598f6069"
+    ]
+  ],
+  "saved": "2026-12-23T16:12:42",
+  "sha256": "d8af31a708d088505d9ba9d3d302a8dda06a2fc01ed963970908520f3c9e2d63",
+  "sheet": "create-item-items.materials-silhouette-003",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "create:item/crushed_raw_platinum",
+  "tint": false,
+  "wrap": false
+}

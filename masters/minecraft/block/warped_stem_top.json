@@ -1,0 +1,75 @@
+{
+  "alpha": false,
+  "anchors": [],
+  "calibrate": 0.6,
+  "checks": {
+    "dark_intrusion": 0.0135,
+    "grid": 2.46,
+    "magenta": 0.0
+  },
+  "job": "10baeb6da9dae0b77044e7652fa8d0290a503acacd83cecf605d34f7cd31a9b9",
+  "kind": "guided",
+  "layout": "traced: enlarged minecraft:block/warped_stem_top from minecraft_1.21.1_client.jar",
+  "object": "minecraft:block/warped_stem",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-block.json",
+  "prompt_sha256": "7e38418c0a0e5cbaf4108cb863037552266fa6d3d15e95a4162b09cfec4b4911",
+  "resource": "minecraft:block/warped_stem_top",
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#guided",
+      "3f57f47f239a113544ec42e3dd07019791f21122994a3e420e15028c64f8c95c"
+    ],
+    [
+      "material",
+      "materials/organic.json",
+      "3f65a9e51304f74fc3789e2ec15919faa3f857d4358f4325303ca1fb5de6adf2"
+    ],
+    [
+      "material",
+      "materials/crystal.json",
+      "830df3c362afe37f2fc0fb71c7b6f6d723b1dedb456305ee41b9aeb46ba4e59d"
+    ],
+    [
+      "family",
+      "families/flora.wood.json",
+      "b01f1b0eadca96dbadcb371bb79218aa172bf9a9924ff0e68200b55725d308ea"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/block/warped_stem.json",
+      "520c7ef12c96284c93069b82a24f7214a3c6488cf5547252976d058838edba5c"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/block/warped_stem.json",
+      "21ea6186975fce86f8950087c9b750fbb6af92cf787779db66ac7cd79a999c03"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/block/warped_stem.json",
+      "843571a4431ba87efa408183f7c3f1bd34006379568eb1223704f88dd79f8d4c"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/block/warped_stem.json",
+      "9a6a12c86c7b491c31633ee2e4e96a098b4457684170f95c366294cdd1dfecd7"
+    ]
+  ],
+  "saved": "2026-12-24T15:15:31",
+  "sha256": "1d1090db2da110102b2e272c9fbf1424f1aaa05c36e59599fdf82aea1df1456b",
+  "size": [
+    1024,
+    1024
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:block/warped_stem_top",
+  "tint": false,
+  "wrap": false
+}

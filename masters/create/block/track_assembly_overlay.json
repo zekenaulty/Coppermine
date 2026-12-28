@@ -1,0 +1,90 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "canvas": "2048x2048",
+  "cell": 4,
+  "cell_sha256": "599997f861c0544d86d7a62b406379ca699e848ee9642ccf3d599822dc1db377",
+  "checks": {
+    "dark_intrusion": 0.0183,
+    "magenta": 0.0
+  },
+  "crop": [
+    21,
+    703,
+    661,
+    1343
+  ],
+  "grid": "3x3",
+  "job": "5c8862b919ea93ded1292a2d4826e2cde1ad34153292ab4e33884daf0cbe8e7c",
+  "kind": "guided",
+  "layout": "traced: enlarged create:block/track_assembly_overlay from create-1.21.1-6.0.10.jar",
+  "object": "create:block/track_assembly_overlay",
+  "origin": "create-1.21.1-6.0.10.jar",
+  "plan": "create-block.json",
+  "prompt_sha256": "1619b79659f1e3f65738cde2c704fdb50f1e124d814b3b12dd854c5810ad1554",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "create:block/track_assembly_overlay",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/iron.json",
+      "a15bb43c4222acad11863976ba055ffc1dc1ff647170932a9b47be609a42c90e"
+    ],
+    [
+      "material",
+      "materials/andesite_alloy.json",
+      "9e630f713954d004f41b5a320b8c5ad8e560d5ecff1d574123218370e16201cf"
+    ],
+    [
+      "family",
+      "families/mechanisms.redstone.json",
+      "3c5cd321feec61eb2db3dfe00bfbbda18566113eefe8ee6f5a7023bc8d837c9c"
+    ],
+    [
+      "object",
+      "descriptions/create/block/track_assembly_overlay.json",
+      "d91b1649b71b257b3455bbf9e51667ac90c14ba9f20dbaae99bfeabe76adbdb0"
+    ],
+    [
+      "face",
+      "descriptions/create/block/track_assembly_overlay.json",
+      "f72cccce8ae9a6965bbd0a2d2ef95a20368d3f3d48475c85a7eb0efe582e2e13"
+    ],
+    [
+      "preserve",
+      "descriptions/create/block/track_assembly_overlay.json",
+      "c514f1f478c227db2dc370c22d85b95f8af92241971a3a1ffacc0a6115fa2280"
+    ],
+    [
+      "avoid",
+      "descriptions/create/block/track_assembly_overlay.json",
+      "19bec21b6329128552b9292350b0946cc5ef9c292b1724d317fc1619ccc3012b"
+    ]
+  ],
+  "saved": "2026-12-23T13:52:13",
+  "sha256": "92dfeb7587a6d412f6e59caac20fc5d9fd1a92a1f4877f8cb680169f59c3bc4a",
+  "sheet": "create-block-mechanisms.redstone-guided-005",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "create:block/track_assembly_overlay",
+  "tint": false,
+  "wrap": false
+}

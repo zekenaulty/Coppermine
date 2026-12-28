@@ -1,0 +1,65 @@
+{
+  "alpha": false,
+  "anchors": [],
+  "calibrate": 0.6,
+  "checks": {
+    "dark_intrusion": 0.0,
+    "grid": 0.99,
+    "magenta": 0.0
+  },
+  "job": "20524b631ca2f08e60dc63699c8e48ad277871ab7ae363bc726a182453457a89",
+  "kind": "guided",
+  "layout": "traced: enlarged minecraft:block/stripped_cherry_log from minecraft_1.21.1_client.jar",
+  "object": "minecraft:block/stripped_cherry_log",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-block.json",
+  "prompt_sha256": "1760686f8c47807213af6fcf7c515f72fb1c5f964f43c958b57b4423fd97d9a1",
+  "resource": "minecraft:block/stripped_cherry_log",
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#guided",
+      "3f57f47f239a113544ec42e3dd07019791f21122994a3e420e15028c64f8c95c"
+    ],
+    [
+      "material",
+      "materials/organic.json",
+      "3f65a9e51304f74fc3789e2ec15919faa3f857d4358f4325303ca1fb5de6adf2"
+    ],
+    [
+      "family",
+      "families/flora.wood.json",
+      "b01f1b0eadca96dbadcb371bb79218aa172bf9a9924ff0e68200b55725d308ea"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/block/stripped_cherry_log.json",
+      "ec6a7ade5d4be12ad73c9030b565483dbbbd01ec61ae9abad701aae8c33fcf0d"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/block/stripped_cherry_log.json",
+      "c5bfb0e5ef91f863b7a13d35c8c7fba03ebe7dcec8b47ffe96bf9e571f2a65f8"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/block/stripped_cherry_log.json",
+      "b488143fe8f14b9a58a09dd9223cd9735e7d3ecdaf5c5b3ee7d0220e08222038"
+    ]
+  ],
+  "saved": "2026-12-24T14:49:58",
+  "sha256": "32debbc48e3e1f9bfe6e1cb17a67f08a6644d0b6eb380909cd4f416d0aeba2d2",
+  "size": [
+    1024,
+    1024
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:block/stripped_cherry_log",
+  "tint": false,
+  "wrap": false
+}

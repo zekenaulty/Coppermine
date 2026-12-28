@@ -1,0 +1,72 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "checks": {
+    "cover": 1.072,
+    "dark_intrusion": 0.0001,
+    "grid": 1.06,
+    "magenta": 0.0
+  },
+  "job": "e1a9b901e0d82c6cacff7d82df9abe2f0ba1565455c37389dedc277a047d595e",
+  "kind": "silhouette",
+  "layout": "shape only: alpha of minecraft:block/dead_brain_coral_fan from minecraft_1.21.1_client.jar",
+  "object": "minecraft:block/dead_brain_coral_fan",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-block.json",
+  "prompt_sha256": "cee30f905b2f6fe5892658e61feec09b5433b39e3943d61f99b846d006029e5c",
+  "resource": "minecraft:block/dead_brain_coral_fan",
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#silhouette",
+      "22c2c27e0e11e7b66cb0e124b911e1a4cb34a2c7320eac7053bae8260ee878a8"
+    ],
+    [
+      "material",
+      "materials/organic.json",
+      "3f65a9e51304f74fc3789e2ec15919faa3f857d4358f4325303ca1fb5de6adf2"
+    ],
+    [
+      "family",
+      "families/flora.plants.json",
+      "c627ca4b7b2aae1f7cb1ba376ae57b44248b860c13ed221521cc6c6b14973d3c"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/block/dead_brain_coral_fan.json",
+      "6dd063ba9704eded66662bd990e813a572546d19598004e050960e43cea87b18"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/block/dead_brain_coral_fan.json",
+      "a979c37b2c0d9bad1df8320ee2dfa1055eefd9660e402e7867a230fa375c2aff"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/block/dead_brain_coral_fan.json",
+      "a54882533d1915a7ae3272991a0474e30e95d43fd2f2cf3b2a0ad100cc92ea1e"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/block/dead_brain_coral_fan.json",
+      "cc5fe966eb8b12271b20e510a02853c495bca54645c97d8e5fa6e0079bb1b5e2"
+    ]
+  ],
+  "saved": "2026-12-24T13:13:15",
+  "sha256": "f91e97a62c2c2265cefdac3861c6844fa4027a70ff8bd26ceaaffadf6ce48f79",
+  "size": [
+    1024,
+    1024
+  ],
+  "sprite": true,
+  "style": "copper-canvas",
+  "target": "minecraft:block/dead_brain_coral_fan",
+  "tint": false,
+  "wrap": false
+}

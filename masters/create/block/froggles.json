@@ -1,0 +1,82 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "cell_sha256": "b925e5e97c53882acf03072cdda25aa0eb2bc2f72e173a36a08af72072fcca38",
+  "checks": {
+    "dark_intrusion": 0.1799,
+    "magenta": 0.0
+  },
+  "job": "b9ab5c8d98119fa50f14eb84bbc772b6f3d18b841410e2086c12221d7a1d56a5",
+  "kind": "silhouette",
+  "layout": "shape only: alpha of create:block/froggles from create-1.21.1-6.0.10.jar",
+  "object": "create:block/froggles",
+  "origin": "create-1.21.1-6.0.10.jar",
+  "plan": "create-block.json",
+  "prompt_sha256": "788951ae346d16ed7e3eb80570f7a2de1ffd45a9c51ac998cad2708685d5a143",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "create:block/froggles",
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#silhouette",
+      "22c2c27e0e11e7b66cb0e124b911e1a4cb34a2c7320eac7053bae8260ee878a8"
+    ],
+    [
+      "material",
+      "materials/leather.json",
+      "6cf481dbffede4207a65c52e0d076062e4d97ab6b3ef1265a7f700592181c1b3"
+    ],
+    [
+      "material",
+      "materials/glass.json",
+      "313036c94a87301ce184c808fb3aceab8d705b0443b6d847d34d976d57330865"
+    ],
+    [
+      "material",
+      "materials/gold.json",
+      "232afbfb7dbbad948613f6d9028fa93c20896f933cd7dd8304086c84c57090d0"
+    ],
+    [
+      "family",
+      "families/items.wearables.json",
+      "158247b0675dbbe9b8158d2936a1c8b7a9e54adc48a312845c01b7722c99c2c2"
+    ],
+    [
+      "object",
+      "descriptions/create/block/froggles.json",
+      "ec95c0302625ae4cba7d93fd2c26f646a590c971b8e5571c1ee757c512632c80"
+    ],
+    [
+      "face",
+      "descriptions/create/block/froggles.json",
+      "04c1e371d6a28bca662749925ddd3f3cb07979448b78c8ba221d0f0f007eb8f6"
+    ],
+    [
+      "preserve",
+      "descriptions/create/block/froggles.json",
+      "fa850fbdea4e4a8dd196039a9504b7f46ade699f0d4519790f4d1d2a5087108a"
+    ],
+    [
+      "avoid",
+      "descriptions/create/block/froggles.json",
+      "2079f13f0270a57e93a69dfaf1abcc480db5b4ac5144a8d55c4e0284e9a0e2a1"
+    ]
+  ],
+  "saved": "2026-12-23T13:49:28",
+  "sha256": "cccac5b5bd0c20b4c05e5cca9a9cc4482ed708463c1d6eb6416a76c9f8987f25",
+  "sheet": "create-block-items.wearables-silhouette-001",
+  "size": [
+    1024,
+    1024
+  ],
+  "style": "copper-canvas",
+  "target": "create:block/froggles",
+  "tint": false,
+  "wrap": false
+}

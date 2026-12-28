@@ -1,0 +1,95 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "canvas": "2048x2048",
+  "cell": 4,
+  "cell_sha256": "db715b2dd33b1c8386f55aacee79e8bf9d9a9ee2e26ae0d0daab2bfce1368346",
+  "checks": {
+    "dark_intrusion": 0.0126,
+    "magenta": 0.0
+  },
+  "crop": [
+    21,
+    703,
+    661,
+    1343
+  ],
+  "grid": "3x3",
+  "job": "233d2df4cd127758ecea768a1dda0bdb2c5b34860f974c8883a516f6d39ceb19",
+  "kind": "guided",
+  "layout": "traced: enlarged create:block/schematic_table_side from create-1.21.1-6.0.10.jar",
+  "object": "create:block/schematic_table",
+  "origin": "create-1.21.1-6.0.10.jar",
+  "plan": "create-block.json",
+  "prompt_sha256": "45e9161639e8d84ffad221a936255e7ebf7b42d85139e786831d44c8fb7855d1",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "create:block/schematic_table_side",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/stained_timber.json",
+      "cc836f05ee98d210d80549aee51a5fa64954063a4a68d7028560dd6ff1fe588b"
+    ],
+    [
+      "material",
+      "materials/stone.json",
+      "9cc35d0428ad8bf0c2bc84b261fc7c89c9757f4251f243abce25e0fd00e4d516"
+    ],
+    [
+      "material",
+      "materials/andesite_alloy.json",
+      "9e630f713954d004f41b5a320b8c5ad8e560d5ecff1d574123218370e16201cf"
+    ],
+    [
+      "family",
+      "families/architecture.furnishing.json",
+      "b4fac39c09db5467cd04cdf7daa44bf66bae816da821c394fedfab45daed63b1"
+    ],
+    [
+      "object",
+      "descriptions/create/block/schematic_table.json",
+      "01b0bb72c932ac8a88b5922cb12802465f8d3620df8c9680386c03efb184c5f3"
+    ],
+    [
+      "face",
+      "descriptions/create/block/schematic_table.json",
+      "51c208f42b48d7c08895ca62f26a58c2cc9598770b2f25f47757f5cf68281146"
+    ],
+    [
+      "preserve",
+      "descriptions/create/block/schematic_table.json",
+      "20deaa7d585e1ee70ebb70217810eb4e75c11bc9d309ac3aa3bc50ccf0d8f8b9"
+    ],
+    [
+      "avoid",
+      "descriptions/create/block/schematic_table.json",
+      "2e85f029fb9ba6d1575b78aafe5ebc6195d52e2387526e0ec98f998d3497a556"
+    ]
+  ],
+  "saved": "2026-12-23T13:48:04",
+  "sha256": "1d6f64faf9ab44a9c7c99ba737efb8eddebfbfab4e9046a0c999cf4d25fb2a9e",
+  "sheet": "create-block-architecture.furnishing-guided-002",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "create:block/schematic_table_side",
+  "tint": false,
+  "wrap": false
+}

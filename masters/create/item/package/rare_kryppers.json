@@ -1,0 +1,96 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "canvas": "2048x2048",
+  "cell": 8,
+  "cell_sha256": "80182c9b098b4c2e07f69a52aff4c633a6e6be005293c04a38266fe020db58eb",
+  "checks": {
+    "dark_intrusion": 0.0039,
+    "grid": 1.76,
+    "magenta": 0.0
+  },
+  "crop": [
+    703,
+    1385,
+    1343,
+    2025
+  ],
+  "grid": "3x3",
+  "job": "d38f71b88519712a0bbf37aadb9ecef1d7463e9c51d715e92b465661cbd9dbb2",
+  "kind": "guided",
+  "layout": "traced: enlarged create:item/package/rare_kryppers from create-1.21.1-6.0.10.jar",
+  "object": "create:item/package/rare_kryppers",
+  "origin": "create-1.21.1-6.0.10.jar",
+  "plan": "create-item.json",
+  "prompt_sha256": "0c6cdfc1f8c363ec2071401361efc91256e425cf7cb767348eb0869df0f82366",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "create:item/package/rare_kryppers",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/honey_oak.json",
+      "da69e63520ac56dfcbf1c043d784b4164fdea0fbe13552fd5d06217a5379c88a"
+    ],
+    [
+      "material",
+      "materials/paper.json",
+      "fc6587d65701466ae5e33bb4fceaa91f298f3b254c4f9a31fda2434f82c8e02f"
+    ],
+    [
+      "material",
+      "materials/leather.json",
+      "6cf481dbffede4207a65c52e0d076062e4d97ab6b3ef1265a7f700592181c1b3"
+    ],
+    [
+      "family",
+      "families/items.goods.json",
+      "fe38228cf4e4ad37b7834be5edbae2daa6dca16654cdb88f0f900aab11ca3756"
+    ],
+    [
+      "object",
+      "descriptions/create/item/package/rare_kryppers.json",
+      "f9f9be467b59615ebe34674110a42018aed272c75da1656136eee85a8db07ec2"
+    ],
+    [
+      "face",
+      "descriptions/create/item/package/rare_kryppers.json",
+      "10928a5b95ffad116c1befebb673087e9cda8d4e69bae4652d563725cb03f898"
+    ],
+    [
+      "preserve",
+      "descriptions/create/item/package/rare_kryppers.json",
+      "0b586f0590653504de2cae79374f2d816ff43b664f494653fe3b8177d9bf6a3e"
+    ],
+    [
+      "avoid",
+      "descriptions/create/item/package/rare_kryppers.json",
+      "f7363f7fbe35913e4bcf61e6d4eef31d164321669652565c9c71bb5733d20f13"
+    ]
+  ],
+  "saved": "2026-12-23T16:15:48",
+  "sha256": "3676d60c7a4f76c83aa403c34d5651595b939970e8a3e64ab4b5ac1c87dd5bc5",
+  "sheet": "create-item-items.goods-guided-001",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "create:item/package/rare_kryppers",
+  "tint": false,
+  "wrap": false
+}

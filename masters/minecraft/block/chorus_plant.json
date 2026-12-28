@@ -1,0 +1,91 @@
+{
+  "alpha": false,
+  "anchors": [],
+  "calibrate": 0.6,
+  "canvas": "2048x2048",
+  "cell": 5,
+  "cell_sha256": "7af192ee94a536bf1a1fb4c85ec6cff0f75a3e30c17d180fafe168d9bf308731",
+  "checks": {
+    "dark_intrusion": 0.0001,
+    "grid": 1.07,
+    "magenta": 0.0
+  },
+  "crop": [
+    703,
+    703,
+    1343,
+    1343
+  ],
+  "grid": "3x3",
+  "job": "8eb0697a599279b6025b6cc089555de561e56268fd15d83f5f6a2820969c8e18",
+  "kind": "guided",
+  "layout": "traced: enlarged minecraft:block/chorus_plant from minecraft_1.21.1_client.jar",
+  "object": "minecraft:block/chorus_plant",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-block.json",
+  "prompt_sha256": "d0cd98303383f54beef861090e82283629322fa5f797d613d9d35fcd5fe625f0",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "minecraft:block/chorus_plant",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/organic.json",
+      "3f65a9e51304f74fc3789e2ec15919faa3f857d4358f4325303ca1fb5de6adf2"
+    ],
+    [
+      "material",
+      "materials/crystal.json",
+      "830df3c362afe37f2fc0fb71c7b6f6d723b1dedb456305ee41b9aeb46ba4e59d"
+    ],
+    [
+      "family",
+      "families/flora.blocks.json",
+      "89fa0c4ce0cfc4144418614e37bde1e14ca9a168a49a7ceec01ccc1573f84435"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/block/chorus_plant.json",
+      "022fef65a4f771a4178d7802a29ce75647f7caf58fe4e3d95f6ce3d2ef58b532"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/block/chorus_plant.json",
+      "4e1d2522914f7014bde4836defe1ee5eb61bc2a63dc6c34180abdde225ca0517"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/block/chorus_plant.json",
+      "80c6a247c323221c67ccd94a99d56739fa9870dc7207c50b4c64c0c697615b91"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/block/chorus_plant.json",
+      "b405a53cd4a66cf3e799df0ef884083ff77463fe9e990458b844fd9acf74ed4e"
+    ]
+  ],
+  "saved": "2026-12-23T17:19:09",
+  "sha256": "66a598266ec66c57a16af8b9944a62eea2e19b695340b2d42eff256790adb549",
+  "sheet": "minecraft-block-flora.blocks-guided-002",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:block/chorus_plant",
+  "tint": false,
+  "wrap": false
+}

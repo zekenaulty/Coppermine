@@ -1,0 +1,75 @@
+{
+  "alpha": false,
+  "anchors": [],
+  "calibrate": 0.6,
+  "checks": {
+    "dark_intrusion": 0.0,
+    "grid": 2.75,
+    "magenta": 0.0
+  },
+  "job": "76707747bc6e3a40d2df0cedfdf43cbf65dc3bc3d8b86651cacd64ee122f1db6",
+  "kind": "guided",
+  "layout": "traced: enlarged minecraft:block/prismarine_bricks from minecraft_1.21.1_client.jar",
+  "object": "minecraft:block/prismarine_bricks",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-block.json",
+  "prompt_sha256": "bb4b0d6fdda7ed7d35b0776673afe1a0582712b6f15bca44cd65e6bf291b9dcc",
+  "resource": "minecraft:block/prismarine_bricks",
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#guided",
+      "3f57f47f239a113544ec42e3dd07019791f21122994a3e420e15028c64f8c95c"
+    ],
+    [
+      "material",
+      "materials/stone.json",
+      "9cc35d0428ad8bf0c2bc84b261fc7c89c9757f4251f243abce25e0fd00e4d516"
+    ],
+    [
+      "material",
+      "materials/crystal.json",
+      "830df3c362afe37f2fc0fb71c7b6f6d723b1dedb456305ee41b9aeb46ba4e59d"
+    ],
+    [
+      "family",
+      "families/architecture.masonry.json",
+      "048b1eccf3bc28a4501cd60ef9d892e3d83fe09271bd7504a2aabf0b1f9ec5dd"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/block/prismarine_bricks.json",
+      "2c6ccd12fee3d09802b036af824c244ca97d4bff59bc4c13883aa42a0e9f469d"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/block/prismarine_bricks.json",
+      "af7bae60a6e06096cac6e36c9d94663116b3b0afa1aaf3fa1199e572b88f15db"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/block/prismarine_bricks.json",
+      "fb0e6e4bdba771bdc19befe48251d93fa46d4154f5cd582a009c16b313405bf5"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/block/prismarine_bricks.json",
+      "618454d638d0eab525315e3790f0fe518f1f521ba2485c7896788f646a2077dc"
+    ]
+  ],
+  "saved": "2026-12-24T14:30:35",
+  "sha256": "a8ca7130ce71892bf947a368fb7c425129f467b2f23850e683a7c8c906017833",
+  "size": [
+    1024,
+    1024
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:block/prismarine_bricks",
+  "tint": false,
+  "wrap": false
+}

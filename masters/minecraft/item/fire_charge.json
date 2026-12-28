@@ -1,0 +1,96 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "canvas": "2048x2048",
+  "cell": 7,
+  "cell_sha256": "1e856b801eb6f6004b7078f2f1e998f1bf00325b13c91834f1f674bbbc185ab3",
+  "checks": {
+    "dark_intrusion": 0.0013,
+    "grid": 1.34,
+    "magenta": 0.0
+  },
+  "crop": [
+    21,
+    1385,
+    661,
+    2025
+  ],
+  "grid": "3x3",
+  "job": "272aa415c2c474b0b890a7d28f0bda7cd5c00c9e86ef2ceeb0770b9d7c997de4",
+  "kind": "silhouette",
+  "layout": "shape only: alpha of minecraft:item/fire_charge from minecraft_1.21.1_client.jar",
+  "object": "minecraft:item/fire_charge",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-item.json",
+  "prompt_sha256": "76acb1f0fb36293f32b0659fc0257722c99c7f1d35b215f6fccbc3d4908307c1",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "minecraft:item/fire_charge",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/netherrack.json",
+      "71a9d14dc41a6a95858707eec1399edb40a58cf469a19ee0bc77cd3338e09546"
+    ],
+    [
+      "material",
+      "materials/copper.json",
+      "11cdc0138aafca9f29cfa4e3bd57747be637ee9d6fa6a784d16d8dd0fb8269bd"
+    ],
+    [
+      "material",
+      "materials/gold.json",
+      "232afbfb7dbbad948613f6d9028fa93c20896f933cd7dd8304086c84c57090d0"
+    ],
+    [
+      "family",
+      "families/items.materials.json",
+      "107e0f7a7ddf955e0cffa23af6cda7b90806cc68bdf57684f43850e7cf123506"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/item/fire_charge.json",
+      "2a1eb1c9be3afbc90501815afb57187b2f993daf5867577ce13667ee67d2f897"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/item/fire_charge.json",
+      "8c2ac624f14ede5f2788ed5f5dc11d6a0b93a3c5d873c67d449a83b8a892ca3e"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/item/fire_charge.json",
+      "bd2dfb042fbd3c187c5510fbceb6daeee84eaf34126a6219eb644e7ba69722f7"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/item/fire_charge.json",
+      "93c552e6341016c308be6538801fce260e8fdccc1f561fc1b3d528c92bd924fa"
+    ]
+  ],
+  "saved": "2026-12-24T06:52:21",
+  "sha256": "c49d574e552c177996fc1d0cb09914b5ba0008b491f1ddfece079dca95002470",
+  "sheet": "minecraft-item-items.materials-silhouette-003",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:item/fire_charge",
+  "tint": false,
+  "wrap": false
+}

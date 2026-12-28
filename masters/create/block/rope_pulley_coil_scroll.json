@@ -1,0 +1,75 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.5,
+  "checks": {
+    "dark_intrusion": 0.0116,
+    "grid": 1.18,
+    "magenta": 0.0137
+  },
+  "job": "3da0ee25f8d2b0b42f8a456fa797673970998f59d94252dbe9b16a5e61009e8e",
+  "kind": "guided",
+  "layout": "traced: enlarged create:block/rope_pulley_coil_scroll from create-1.21.1-6.0.10.jar",
+  "object": "create:block/rope_pulley_coil_scroll",
+  "origin": "create-1.21.1-6.0.10.jar",
+  "plan": "create-block.json",
+  "prompt_sha256": "5a4d5c4cd3cf9c1801b40572cd7e2220f678c9623357c468b0a9efca939b2aee",
+  "resource": "create:block/rope_pulley_coil_scroll",
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#guided",
+      "3f57f47f239a113544ec42e3dd07019791f21122994a3e420e15028c64f8c95c"
+    ],
+    [
+      "material",
+      "materials/organic.json",
+      "3f65a9e51304f74fc3789e2ec15919faa3f857d4358f4325303ca1fb5de6adf2"
+    ],
+    [
+      "material",
+      "materials/bark.json",
+      "8b92b511c8b5e286307731781c29f2ff4f0524fb4796af0170ef4da597ac3b92"
+    ],
+    [
+      "family",
+      "families/machinery.create.json",
+      "3f47bc5351c05e1d916dc482f2c20c0346b12ff5a69e7636f55d15e1095f4cd8"
+    ],
+    [
+      "object",
+      "descriptions/create/block/rope_pulley_coil_scroll.json",
+      "d28a2ab02da023e3722389c67cdcecad76c6571f503209dc1498467aa958d78b"
+    ],
+    [
+      "face",
+      "descriptions/create/block/rope_pulley_coil_scroll.json",
+      "d41b92bdf6c3216ff259399c239b1a6c28de6da5039861f969316d2fea994d52"
+    ],
+    [
+      "preserve",
+      "descriptions/create/block/rope_pulley_coil_scroll.json",
+      "cabd0c53c5c155e0014b0983a0be754ae812822d1ec5be2cdae28329d7529383"
+    ],
+    [
+      "avoid",
+      "descriptions/create/block/rope_pulley_coil_scroll.json",
+      "2db9e8e99e24801ab6513349da8bd4ac644d79838bb2ecb40c21733eb3eec3fa"
+    ]
+  ],
+  "saved": "2026-12-23T15:41:13",
+  "sha256": "d1533608e94f443deea2cc303c2ea17342a9db7223fced3932e54442696399e3",
+  "size": [
+    1024,
+    1024
+  ],
+  "style": "copper-canvas",
+  "target": "create:block/rope_pulley_coil_scroll",
+  "tint": false,
+  "wrap": false
+}

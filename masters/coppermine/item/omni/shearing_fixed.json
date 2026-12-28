@@ -1,0 +1,85 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.0,
+  "canvas": "2048x2048",
+  "cell": 4,
+  "cell_sha256": "5def742d7f9d98244e6175653190594dfc1aeaec2c959656f938b17b7eb82311",
+  "checks": {
+    "dark_intrusion": 0.0067,
+    "magenta": 0.0
+  },
+  "crop": [
+    21,
+    703,
+    661,
+    1343
+  ],
+  "grid": "3x3",
+  "job": "b9c0515f127723f826b8d8d53e351451e063909a5a92a03691b5df43f096c35d",
+  "kind": "silhouette",
+  "layout": "shape only: alpha of coppermine:item/omni/shearing_fixed from coppermine",
+  "object": "coppermine:item/omni/shearing_fixed",
+  "origin": "coppermine",
+  "plan": "coppermine-item.json",
+  "prompt_sha256": "f007707a0bdced7a31bcea46d1a7997e2e5ccb5d1048b407388d77e7c2d14266",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "coppermine:item/omni/shearing_fixed",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/forged_iron.json",
+      "5f37adbc6eb5eac70f7d392fa67fe2ffe724f1e4074a74facb3db9e632442468"
+    ],
+    [
+      "family",
+      "families/items.tools.json",
+      "8cf230c1e5f9265dee78f9ff918d6b4d7a562110c4259fe448297c70a5dd6d68"
+    ],
+    [
+      "object",
+      "descriptions/coppermine/item/omni/shearing_fixed.json",
+      "a12bcd186d7f3c088dda187c657fa149d4d5c57b0aadf7c3098044d48400a212"
+    ],
+    [
+      "face",
+      "descriptions/coppermine/item/omni/shearing_fixed.json",
+      "ff606f9b20eeedff44571d821f9efbce533531539321254dc0a50fd380d79fce"
+    ],
+    [
+      "preserve",
+      "descriptions/coppermine/item/omni/shearing_fixed.json",
+      "98cbcadbbdc126125540b0378cdd77adb2801de6c4ef48f14554f4aa198e6865"
+    ],
+    [
+      "avoid",
+      "descriptions/coppermine/item/omni/shearing_fixed.json",
+      "6b2e76f9b0827202cda17999e93b3c2c043bb63e57daa170638befee625e3f9d"
+    ]
+  ],
+  "saved": "2026-12-23T13:40:06",
+  "sha256": "e0aaa246a79d6651ba3f0ed4e3766c5f6f3c474e68a55530141d6d08ae02a84d",
+  "sheet": "coppermine-item-items.tools-silhouette-003",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "coppermine:item/omni/shearing_fixed",
+  "tint": false,
+  "wrap": false
+}

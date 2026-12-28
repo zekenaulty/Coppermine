@@ -1,0 +1,91 @@
+{
+  "alpha": false,
+  "anchors": [],
+  "calibrate": 0.6,
+  "canvas": "2048x2048",
+  "cell": 5,
+  "cell_sha256": "b43da353c119498e7fef0a0fe34aabf139bb1d5f6a599875e5121c24522286cb",
+  "checks": {
+    "dark_intrusion": 0.0003,
+    "grid": 1.04,
+    "magenta": 0.0
+  },
+  "crop": [
+    703,
+    703,
+    1343,
+    1343
+  ],
+  "grid": "3x3",
+  "job": "20b8b162056302428fb44153e6bd2354884cd16e0abcb8946a555351d130141b",
+  "kind": "guided",
+  "layout": "traced: enlarged minecraft:block/glowstone from minecraft_1.21.1_client.jar",
+  "object": "minecraft:block/glowstone",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-block.json",
+  "prompt_sha256": "5458ddf4700db86caa8c120f08d284dade682c9d14c71dabb9532e3651843d63",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "minecraft:block/glowstone",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/crystal.json",
+      "830df3c362afe37f2fc0fb71c7b6f6d723b1dedb456305ee41b9aeb46ba4e59d"
+    ],
+    [
+      "material",
+      "materials/stone.json",
+      "9cc35d0428ad8bf0c2bc84b261fc7c89c9757f4251f243abce25e0fd00e4d516"
+    ],
+    [
+      "family",
+      "families/architecture.lighting.json",
+      "5f62fde051aabdea6e4cd96ac268562ea9a9b4a407a30f934e06036e039864da"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/block/glowstone.json",
+      "0152b001c68283b09d6961b93d69c81965211282780a41a4e2770546cd4eeb7b"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/block/glowstone.json",
+      "b49e9b7f9348f401c9e0b39cfbaa05d834516156c943a017c72d83da87e50efa"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/block/glowstone.json",
+      "643dda1a2538eca87e694a29f01667c2b4c70635b0d8746b450bfc52cb4b2c84"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/block/glowstone.json",
+      "c7a97d00fd0bd9b1f40131b3d492ce64f0848daa868eed5d4e47600620a3de8a"
+    ]
+  ],
+  "saved": "2026-12-24T15:33:00",
+  "sha256": "34f38d6888be51dacc1d2afcb792f0722f4ce9ebd4de8feee6e1308779768bf0",
+  "sheet": "minecraft-block-architecture.lighting-guided-002",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:block/glowstone",
+  "tint": false,
+  "wrap": false
+}

@@ -1,0 +1,229 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "checks": {
+    "dark_intrusion": 0.0001,
+    "face": {
+      "real head": [
+        0.037,
+        0.255,
+        1,
+        -2
+      ],
+      "real head 4": [
+        0.935,
+        0.935,
+        0,
+        0
+      ]
+    },
+    "grid": 2.42,
+    "magenta": 0.0032
+  },
+  "job": "a560b3602668ba866d4eda03d3536c1a4809a051e1de148dccf6df32ab576e4a",
+  "kind": "guided",
+  "layout": "face-work sheet: faces of minecraft:entity/wolf/wolf_snowy from minecraft_1.21.1_client.jar, packed back to their UVs",
+  "object": "minecraft:entity/wolf/wolf_snowy",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-entity.json",
+  "prompt_sha256": "bc1201a843553eaf10467929896c404e34e55df426bc3b07d5d52108b52ca822",
+  "repairs": [
+    {
+      "cells": [
+        [
+          "wolf snowy real head top",
+          [
+            4,
+            0,
+            10,
+            4
+          ],
+          [
+            15,
+            821,
+            225,
+            150
+          ]
+        ],
+        [
+          "wolf snowy real head right",
+          [
+            0,
+            4,
+            4,
+            10
+          ],
+          [
+            309,
+            783,
+            150,
+            225
+          ]
+        ],
+        [
+          "wolf snowy real head front",
+          [
+            4,
+            4,
+            10,
+            10
+          ],
+          [
+            527,
+            783,
+            225,
+            225
+          ]
+        ],
+        [
+          "wolf snowy real head left",
+          [
+            10,
+            4,
+            14,
+            10
+          ],
+          [
+            821,
+            783,
+            150,
+            225
+          ]
+        ]
+      ],
+      "job": "25ddb4cd5981b4e95a3aae03aa6993d93d9c9ace48850a51d18c5c7940260679",
+      "mask": "86dd009845ad71f5d2419f654f285ceca68af9d4351b2e6ce69ef1594c220818",
+      "spec": "wolf-head-sides-1",
+      "time": "2026-12-25T08:21:35",
+      "words": "In each wolf's real head top, real head right and real head left cells, paint the top and sides of that wolf's head as plain fur that continues the colours, markings and lighting of its own front cell, with no ear, ear tip, inner-ear pink, eye or second face on them: each wolf's ears are separate small boxes standing on top of its head. Keep every wolf's own coat."
+    },
+    {
+      "cells": [
+        [
+          "wolf snowy real head top",
+          [
+            4,
+            0,
+            10,
+            4
+          ],
+          [
+            15,
+            53,
+            225,
+            150
+          ]
+        ],
+        [
+          "wolf snowy real head right",
+          [
+            0,
+            4,
+            4,
+            10
+          ],
+          [
+            309,
+            15,
+            150,
+            225
+          ]
+        ],
+        [
+          "wolf snowy real head front",
+          [
+            4,
+            4,
+            10,
+            10
+          ],
+          [
+            527,
+            15,
+            225,
+            225
+          ]
+        ],
+        [
+          "wolf snowy real head left",
+          [
+            10,
+            4,
+            14,
+            10
+          ],
+          [
+            821,
+            15,
+            150,
+            225
+          ]
+        ]
+      ],
+      "job": "61c871fa09ad91037e0f7d6efa798b30a1e38dabaab805a5ec7942de53366788",
+      "mask": "9bfaa312d18f53926e5f0bf5673db4b82700a8ed79cada4e37a5e4524d7f31d7",
+      "spec": "wolf-front-ears-2",
+      "time": "2026-12-25T09:08:34",
+      "words": "In each wolf's real head front cell only the top two texel rows are selected: paint them as that wolf's forehead fur, continuing the fur, markings and lighting of the face below and of its head top cell, with no ear, ear tip, ear outline or inner-ear pink. A wolf's ears are separate small boxes standing on top of its head, so the face must not show a second pair. The eyes, brow and muzzle below the selection stay as they are."
+    }
+  ],
+  "resource": "minecraft:entity/wolf/wolf_snowy",
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#facesheet",
+      "634de95f650ecf3c24ed29a2c3dd3814dd4cfd7e93f980c1f73717930b8ed071"
+    ],
+    [
+      "material",
+      "materials/hide.json",
+      "c855671f1338fd5f37ffa47d3ed9063059b5fc63df32cd063879e86298c0740a"
+    ],
+    [
+      "material",
+      "materials/wool.json",
+      "98d4179516d36221fdae925a0a0605cbfa0b8b3b3e80c29becde701123ee67b4"
+    ],
+    [
+      "family",
+      "families/creatures.beasts.json",
+      "c0573554242d6511c23f307f4912a1c23ce6a30873ec076928e625082489c60f"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/entity/wolf/wolf_snowy.json",
+      "4859eab99509960bb2656acfded4035e47406bcbfd6eade0abc6891f7d8ac406"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/entity/wolf/wolf_snowy.json",
+      "12db55505b81dccf77006d858d0ee3b2dba9a6e5c7409c8e35a02f664d5508e6"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/entity/wolf/wolf_snowy.json",
+      "c9b1a71608f8a55a342103ae34441fabb852d75fa4565d68bcd6f94ae35cac35"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/entity/wolf/wolf_snowy.json",
+      "793b10941e051402aa0bfacd98bffa72e5b573338d4fafc9b70cd55545091da8"
+    ]
+  ],
+  "saved": "2026-12-25T09:08:34",
+  "sha256": "67a5cb4f6b9bb85d87c0eb304f160e74ecca521ca60376e8424d432850f10961",
+  "size": [
+    1024,
+    1024
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:entity/wolf/wolf_snowy",
+  "tint": false,
+  "wrap": false
+}

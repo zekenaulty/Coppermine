@@ -1,0 +1,86 @@
+{
+  "alpha": false,
+  "anchors": [],
+  "calibrate": 0.6,
+  "canvas": "2048x2048",
+  "cell": 8,
+  "cell_sha256": "c4df1d6cf671f7416d549dbb43c9623135f480139dbe9be82b0bb9f7832bb386",
+  "checks": {
+    "dark_intrusion": 0.0,
+    "grid": 0.97,
+    "magenta": 0.0
+  },
+  "crop": [
+    703,
+    1385,
+    1343,
+    2025
+  ],
+  "grid": "3x3",
+  "job": "8eb0697a599279b6025b6cc089555de561e56268fd15d83f5f6a2820969c8e18",
+  "kind": "guided",
+  "layout": "traced: enlarged minecraft:block/dead_fire_coral_block from minecraft_1.21.1_client.jar",
+  "object": "minecraft:block/dead_fire_coral_block",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-block.json",
+  "prompt_sha256": "d0cd98303383f54beef861090e82283629322fa5f797d613d9d35fcd5fe625f0",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "minecraft:block/dead_fire_coral_block",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/organic.json",
+      "3f65a9e51304f74fc3789e2ec15919faa3f857d4358f4325303ca1fb5de6adf2"
+    ],
+    [
+      "family",
+      "families/flora.blocks.json",
+      "89fa0c4ce0cfc4144418614e37bde1e14ca9a168a49a7ceec01ccc1573f84435"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/block/dead_fire_coral_block.json",
+      "ea579ff9747cafea5f6fdc2950de811889e628c18a02bc991a72d24d162bf62b"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/block/dead_fire_coral_block.json",
+      "d0ad582080e466d0ef614cb5181e8f7eedda5df022223fb74cda0697de36294e"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/block/dead_fire_coral_block.json",
+      "9f692fb992778aefdeb2b5072c3797e6dc9664b66c6af91f453b7b8fb99e31cb"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/block/dead_fire_coral_block.json",
+      "fc133fa7f008ee168618ffa50a08f5fa5d9767ab86e7248a780c941862c279ec"
+    ]
+  ],
+  "saved": "2026-12-23T17:19:09",
+  "sha256": "978724c678a1dcfbbb3fb09e73b96116bab2359ea1d74b2acf37f8b6d9dd154c",
+  "sheet": "minecraft-block-flora.blocks-guided-002",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:block/dead_fire_coral_block",
+  "tint": false,
+  "wrap": false
+}

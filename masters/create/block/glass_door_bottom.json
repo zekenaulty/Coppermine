@@ -1,0 +1,90 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "canvas": "2048x2048",
+  "cell": 1,
+  "cell_sha256": "d1b1996397a89e081d4eed687654a9e7944f0881a00bb96f7a22d1920b3d812a",
+  "checks": {
+    "dark_intrusion": 0.0063,
+    "magenta": 0.0
+  },
+  "crop": [
+    21,
+    21,
+    661,
+    661
+  ],
+  "grid": "3x3",
+  "job": "4365e4cf5985ab0050e4dd8577fc6c2ef45366a4d8cc8e126e155c11a8bf2b09",
+  "kind": "guided",
+  "layout": "traced: enlarged create:block/glass_door_bottom from create-1.21.1-6.0.10.jar",
+  "object": "create:block/glass_door_bottom",
+  "origin": "create-1.21.1-6.0.10.jar",
+  "plan": "create-block.json",
+  "prompt_sha256": "949afd64ca71472378767d417925a24d03b94c05699b4c69175a2a2899c70370",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "create:block/glass_door_bottom",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/glass.json",
+      "313036c94a87301ce184c808fb3aceab8d705b0443b6d847d34d976d57330865"
+    ],
+    [
+      "material",
+      "materials/iron.json",
+      "a15bb43c4222acad11863976ba055ffc1dc1ff647170932a9b47be609a42c90e"
+    ],
+    [
+      "family",
+      "families/architecture.glass.json",
+      "daf76209d5ce622c9dd0ed9903745d72de68f594e41f09766bdbf1d30fcca558"
+    ],
+    [
+      "object",
+      "descriptions/create/block/glass_door_bottom.json",
+      "e5be281fbff1302cfb69b024aa8cc66c512c6a0d4644ab14716d2c4ed8b5d0e0"
+    ],
+    [
+      "face",
+      "descriptions/create/block/glass_door_bottom.json",
+      "01286fdb93b75cdb05457f295eb55132c6a6b05c3e7910ef6c234b0781050b42"
+    ],
+    [
+      "preserve",
+      "descriptions/create/block/glass_door_bottom.json",
+      "fb96328a93dceb0f768de01b0f020e8e1e5a4a24576e5220fe5518ae4ff1682c"
+    ],
+    [
+      "avoid",
+      "descriptions/create/block/glass_door_bottom.json",
+      "538a00cf042193b7787bbab65669dfa08b278b2ec1227c440460d5d9781e21ff"
+    ]
+  ],
+  "saved": "2026-12-23T13:48:19",
+  "sha256": "dccd79907bf6038ef322cfd4fab267fa7e6db39b5cbfa1732087a80a013b0c20",
+  "sheet": "create-block-architecture.glass-guided-001",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "create:block/glass_door_bottom",
+  "tint": false,
+  "wrap": false
+}

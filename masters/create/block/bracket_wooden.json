@@ -1,0 +1,75 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "checks": {
+    "dark_intrusion": 0.003,
+    "grid": 1.44,
+    "magenta": 0.0
+  },
+  "job": "0a6b0c09f8e378a412e3cebca3f89d2c01c4c060b0e1c044caab62f404b9a515",
+  "kind": "guided",
+  "layout": "traced: enlarged create:block/bracket_wooden from create-1.21.1-6.0.10.jar",
+  "object": "create:block/bracket_wooden",
+  "origin": "create-1.21.1-6.0.10.jar",
+  "plan": "create-block.json",
+  "prompt_sha256": "8aaf876807ebee564b417bec9d3eee4fa85caa27ec9ea9ecdccedd1132576f11",
+  "resource": "create:block/bracket_wooden",
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#guided",
+      "3f57f47f239a113544ec42e3dd07019791f21122994a3e420e15028c64f8c95c"
+    ],
+    [
+      "material",
+      "materials/honey_oak.json",
+      "da69e63520ac56dfcbf1c043d784b4164fdea0fbe13552fd5d06217a5379c88a"
+    ],
+    [
+      "material",
+      "materials/iron.json",
+      "a15bb43c4222acad11863976ba055ffc1dc1ff647170932a9b47be609a42c90e"
+    ],
+    [
+      "family",
+      "families/architecture.planks.json",
+      "5479b9891f9b4cd95c956c27971501eb7c2ac1a5dad1cf9dfc825b330147121f"
+    ],
+    [
+      "object",
+      "descriptions/create/block/bracket_wooden.json",
+      "d914768e2e994f8bafdf3b59aee197355094094d740dd6ee9d391253284604c8"
+    ],
+    [
+      "face",
+      "descriptions/create/block/bracket_wooden.json",
+      "a177cb9d8cfda549dbccfe9a85178bf0060106473802179d9d41f4878123ac25"
+    ],
+    [
+      "preserve",
+      "descriptions/create/block/bracket_wooden.json",
+      "56706939f1b0dcca74fc8398f4abd912814b74ac248a8448f4ddfd11836a523d"
+    ],
+    [
+      "avoid",
+      "descriptions/create/block/bracket_wooden.json",
+      "8fbf4067a737a9f44b23d626746b5339f1238d0d39d4e1dc3d113af4ede006dd"
+    ]
+  ],
+  "saved": "2026-12-23T15:38:34",
+  "sha256": "fa0c461f100e18d15439180abc5e23e46e1e57d7476d4ba9f5b435afb5555f76",
+  "size": [
+    1024,
+    1024
+  ],
+  "style": "copper-canvas",
+  "target": "create:block/bracket_wooden",
+  "tint": false,
+  "wrap": false
+}

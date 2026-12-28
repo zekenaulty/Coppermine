@@ -1,0 +1,95 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "checks": {
+    "dark_intrusion": 0.0043,
+    "face": {
+      "head": [
+        0.933,
+        0.933,
+        0,
+        0
+      ],
+      "head 2": [
+        0.933,
+        0.933,
+        0,
+        0
+      ],
+      "head 3 + head 4": [
+        0.534,
+        0.566,
+        1,
+        0
+      ]
+    },
+    "grid": 1.49,
+    "magenta": 0.0
+  },
+  "job": "1296011a930b2568291b0bc635008cd310c5f467c6e86a5fae7fdabb0629bc46",
+  "kind": "guided",
+  "layout": "traced: enlarged minecraft:entity/panda/panda from minecraft_1.21.1_client.jar",
+  "object": "minecraft:entity/panda/panda",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-entity.json",
+  "prompt_sha256": "e9fd4d596e644e6358485fbe41de4a1a502aec060ecccbcf3a7c52ba59daf73a",
+  "resource": "minecraft:entity/panda/panda",
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#guided",
+      "3f57f47f239a113544ec42e3dd07019791f21122994a3e420e15028c64f8c95c"
+    ],
+    [
+      "material",
+      "materials/wool.json",
+      "98d4179516d36221fdae925a0a0605cbfa0b8b3b3e80c29becde701123ee67b4"
+    ],
+    [
+      "material",
+      "materials/hide.json",
+      "c855671f1338fd5f37ffa47d3ed9063059b5fc63df32cd063879e86298c0740a"
+    ],
+    [
+      "family",
+      "families/creatures.beasts.json",
+      "c0573554242d6511c23f307f4912a1c23ce6a30873ec076928e625082489c60f"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/entity/panda/panda.json",
+      "d8677d94bd4aa824afc2a882a6c63b909341d2021037033fa6ea6bc5266a9679"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/entity/panda/panda.json",
+      "50d1739fc14ddb37231ec170a97465396ad95b0962beb385b18d5533daf99df4"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/entity/panda/panda.json",
+      "2e3506cf4b5da0b191d36fb65400af9e54bbf070441051a7961aa1e041a69188"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/entity/panda/panda.json",
+      "6a4369e6ada797c8b6582f0c378559aa29f5eba5d7b91f1329c9b02b1a9f1d21"
+    ]
+  ],
+  "saved": "2026-12-25T02:51:13",
+  "sha256": "59eaad80bd31ed9768de224816ee8647798ecfc916acf78fdd42d949d9a0e5e8",
+  "size": [
+    1024,
+    1024
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:entity/panda/panda",
+  "tint": false,
+  "wrap": false
+}

@@ -1,0 +1,75 @@
+{
+  "alpha": false,
+  "anchors": [],
+  "calibrate": 0.6,
+  "checks": {
+    "dark_intrusion": 0.0,
+    "grid": 0.96,
+    "magenta": 0.0
+  },
+  "job": "994a8027367d6d04d6e6613b9ce9485211a939d171d7135a6ecb9f113c638c93",
+  "kind": "tile",
+  "layout": "none",
+  "object": "minecraft:block/dragon_egg",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-block.json",
+  "prompt_sha256": "75ddc46d28529d6aaa93322e96e0362275dc188891d66b6394cb443e9cbc629f",
+  "resource": "minecraft:block/dragon_egg",
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#tile",
+      "4fa125ed97729cd7f3771356a2c41b57d564bc0ac6b6017c3423ebdc9077694b"
+    ],
+    [
+      "material",
+      "materials/stone.json",
+      "9cc35d0428ad8bf0c2bc84b261fc7c89c9757f4251f243abce25e0fd00e4d516"
+    ],
+    [
+      "material",
+      "materials/crystal.json",
+      "830df3c362afe37f2fc0fb71c7b6f6d723b1dedb456305ee41b9aeb46ba4e59d"
+    ],
+    [
+      "family",
+      "families/terrain.rock.json",
+      "05845010b149614d775c23b15285042ed41fe81f7b576d5428e38d0196f8cf1f"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/block/dragon_egg.json",
+      "ac908529227d4210d610a5a04228313811fdbf65872723438db6b3f3f4db6e84"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/block/dragon_egg.json",
+      "8838c51bfb9b7737c566d77b14db2e347503afb324db14bbfe6ab66ce2680b90"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/block/dragon_egg.json",
+      "8fab0ceb82455b4943bb72a50220c7b299e006d383a867ac848e6a0a92844718"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/block/dragon_egg.json",
+      "70746651b9bf4b5aaa3fbc6225e9c16be6c0aff9717f286161cca15083e80022"
+    ]
+  ],
+  "saved": "2026-12-24T13:26:49",
+  "sha256": "fdefd856d3099727ddf4fef3222acb06c7bf31a118d2c32ca49e74f85ca15af5",
+  "size": [
+    896,
+    896
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:block/dragon_egg",
+  "tint": false,
+  "wrap": true
+}

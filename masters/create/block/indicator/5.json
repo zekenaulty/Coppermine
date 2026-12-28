@@ -1,0 +1,86 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "canvas": "2048x2048",
+  "cell": 3,
+  "cell_sha256": "c988076bd8cc07e6a34686651d59add497e75ecf9937d929d3ccb13e2a63a4ab",
+  "checks": {
+    "dark_intrusion": 0.0002,
+    "grid": 0.95,
+    "magenta": 0.0
+  },
+  "crop": [
+    1385,
+    21,
+    2025,
+    661
+  ],
+  "grid": "3x3",
+  "job": "21ab663f8d77f8ff89418502f94ed92b6a687b2924b461e85ebf4f17b1d57790",
+  "kind": "silhouette",
+  "layout": "shape only: alpha of create:block/indicator/5 from create-1.21.1-6.0.10.jar",
+  "object": "create:block/indicator/5",
+  "origin": "create-1.21.1-6.0.10.jar",
+  "plan": "create-block.json",
+  "prompt_sha256": "4054e9d6df275416bbb60819443f51d09d5fb7cc507ead103c5c911694853133",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "create:block/indicator/5",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/paper.json",
+      "fc6587d65701466ae5e33bb4fceaa91f298f3b254c4f9a31fda2434f82c8e02f"
+    ],
+    [
+      "family",
+      "families/items.goods.json",
+      "fe38228cf4e4ad37b7834be5edbae2daa6dca16654cdb88f0f900aab11ca3756"
+    ],
+    [
+      "object",
+      "descriptions/create/block/indicator/5.json",
+      "e871020c29128aff3776c3f7999f2cc781a621a8286977b583f433bc1be23f00"
+    ],
+    [
+      "face",
+      "descriptions/create/block/indicator/5.json",
+      "1263cca948b822bd732e0045d378f41436894db2b032d16db97acb852a409966"
+    ],
+    [
+      "preserve",
+      "descriptions/create/block/indicator/5.json",
+      "32846e093ae39a215f3ad25338008a0a0252d45df53b1a3a61eb4a156b2ae516"
+    ],
+    [
+      "avoid",
+      "descriptions/create/block/indicator/5.json",
+      "63463605dd5f7ff867c2a7ee04db654ce3ac2c466c8569e5fe8575fe0f2560a6"
+    ]
+  ],
+  "saved": "2026-12-23T15:42:54",
+  "sha256": "e07fb4c0501eeddd11aff27dc5917ca0e3f64900dbb5113a78110d4dc6d11cb8",
+  "sheet": "create-block-items.goods-silhouette-001",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "create:block/indicator/5",
+  "tint": false,
+  "wrap": false
+}

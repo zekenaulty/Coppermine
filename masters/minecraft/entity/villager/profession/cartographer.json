@@ -1,0 +1,77 @@
+{
+  "alpha": true,
+  "anchors": [
+    "minecraft:entity/villager/villager"
+  ],
+  "calibrate": 0.6,
+  "checks": {
+    "dark_intrusion": 0.0004,
+    "grid": 2.77,
+    "magenta": 0.0
+  },
+  "job": "35ba247fc73a81f61989b6cabf3b7563d15f4c3a8a16af80f28a73fbdc37f2ba",
+  "kind": "guided",
+  "layout": "face-work sheet: faces of minecraft:entity/villager/profession/cartographer from minecraft_1.21.1_client.jar, packed back to their UVs",
+  "object": "minecraft:entity/villager/profession/cartographer",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-entity.json",
+  "prompt_sha256": "2c91ff90c96048fb0d955f9350371021ca7b8330d0bdacb09f6cb5109587b3ed",
+  "resource": "minecraft:entity/villager/profession/cartographer",
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#facesheet",
+      "634de95f650ecf3c24ed29a2c3dd3814dd4cfd7e93f980c1f73717930b8ed071"
+    ],
+    [
+      "material",
+      "materials/wool.json",
+      "98d4179516d36221fdae925a0a0605cbfa0b8b3b3e80c29becde701123ee67b4"
+    ],
+    [
+      "material",
+      "materials/leather.json",
+      "6cf481dbffede4207a65c52e0d076062e4d97ab6b3ef1265a7f700592181c1b3"
+    ],
+    [
+      "family",
+      "families/creatures.folk.json",
+      "f4485cf37334f0033bbad18bc576427624b6ee3fe29f72c7de58647d916793e7"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/entity/villager/profession/cartographer.json",
+      "dc91b0c72f905ff1200154883aa486a9196fbf1a05c08c5aff4d77367ee73186"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/entity/villager/profession/cartographer.json",
+      "7b4df369fd6bb85091d8d4241ab82cc94902394ed3379177b341870da78db1d0"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/entity/villager/profession/cartographer.json",
+      "37e86d300e91f18d3eead2bbddd3cc09029c4834602ccf7b5a3b4a4f1b30946a"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/entity/villager/profession/cartographer.json",
+      "6dfaaaa36c0f93c0cd0dc75d5c61313e1d0a9e79c6da3dc8ef1ca3d0d104ef97"
+    ]
+  ],
+  "saved": "2026-12-24T01:10:49",
+  "sha256": "78f755d40dec94a6bbd814cb934338c37d5c5b627c21c76c028a2cebfb953721",
+  "size": [
+    1024,
+    1024
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:entity/villager/profession/cartographer",
+  "tint": false,
+  "wrap": false
+}

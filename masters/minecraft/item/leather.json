@@ -1,0 +1,85 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "canvas": "2048x2048",
+  "cell": 3,
+  "cell_sha256": "592949e715711f37fcbce228dc3337906f2ee2b4c7a2db77d814267a9f98a98e",
+  "checks": {
+    "dark_intrusion": 0.0042,
+    "magenta": 0.0
+  },
+  "crop": [
+    1385,
+    21,
+    2025,
+    661
+  ],
+  "grid": "3x3",
+  "job": "312c3921b32528e794d44ff9ca1844fc3fd2b2626e4a24684e9fd80eed88a119",
+  "kind": "silhouette",
+  "layout": "shape only: alpha of minecraft:item/leather from minecraft_1.21.1_client.jar",
+  "object": "minecraft:item/leather",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-item.json",
+  "prompt_sha256": "42ee2d425ab54818ece2a2ef2c21783d8c841ac6ff7f9ae90049bc1932a40176",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "minecraft:item/leather",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/leather.json",
+      "6cf481dbffede4207a65c52e0d076062e4d97ab6b3ef1265a7f700592181c1b3"
+    ],
+    [
+      "family",
+      "families/items.goods.json",
+      "fe38228cf4e4ad37b7834be5edbae2daa6dca16654cdb88f0f900aab11ca3756"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/item/leather.json",
+      "3df1ab3936b1f211e2216d29beaab0f732a95d8b2b3bf5b06f4c57e509fe3f8f"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/item/leather.json",
+      "2cdc596ac70b7a73f0e898cec06bec0887b20a32379285371ae9e7ad681d5a78"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/item/leather.json",
+      "cffe3b7d9135c372340661da128b04566fba81ddd49e65ed3c3e52f5972b7183"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/item/leather.json",
+      "aa35026fee0b934a4a5a32f05df44d4ee3a563a24d0f158a9ef6c4dfb68470d5"
+    ]
+  ],
+  "saved": "2026-12-23T12:59:52",
+  "sha256": "5e3aba12fcc34f2de3eebc19680aeedad451afee25a34e1c4196620b7cfaca8e",
+  "sheet": "minecraft-item-items.goods-silhouette-018",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:item/leather",
+  "tint": false,
+  "wrap": false
+}

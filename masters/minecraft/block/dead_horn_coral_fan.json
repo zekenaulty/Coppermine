@@ -1,0 +1,72 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "checks": {
+    "cover": 0.775,
+    "dark_intrusion": 0.0,
+    "grid": 1.06,
+    "magenta": 0.0
+  },
+  "job": "abab54bb5f122381e0c38299ab4e352ca0f47fc3e022142be64eef84195a4bb2",
+  "kind": "silhouette",
+  "layout": "shape only: alpha of minecraft:block/dead_horn_coral_fan from minecraft_1.21.1_client.jar",
+  "object": "minecraft:block/dead_horn_coral_fan",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-block.json",
+  "prompt_sha256": "8d766dfe21a1f8f41191b2b1b945b5aedf9100fb058269452cb7e00e7a3f0ec4",
+  "resource": "minecraft:block/dead_horn_coral_fan",
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#silhouette",
+      "22c2c27e0e11e7b66cb0e124b911e1a4cb34a2c7320eac7053bae8260ee878a8"
+    ],
+    [
+      "material",
+      "materials/stone.json",
+      "9cc35d0428ad8bf0c2bc84b261fc7c89c9757f4251f243abce25e0fd00e4d516"
+    ],
+    [
+      "family",
+      "families/flora.plants.json",
+      "c627ca4b7b2aae1f7cb1ba376ae57b44248b860c13ed221521cc6c6b14973d3c"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/block/dead_horn_coral_fan.json",
+      "b70cda6d8d99bdf1c98c4f656609314f71a057e632529a48c9d1fec42c55a220"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/block/dead_horn_coral_fan.json",
+      "aab2e1c43246a22b379246a383720555e7e06e2bcaf4498add27fb1006f79573"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/block/dead_horn_coral_fan.json",
+      "c0c0d45b6cd2222ad4a40432ed2aaa4eb02996f7575261cb149c7c818dc676d4"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/block/dead_horn_coral_fan.json",
+      "dda254257f997de1828d5f41a99b2ceb69091b8fb59a4911ee6f27f97b426add"
+    ]
+  ],
+  "saved": "2026-12-24T13:23:06",
+  "sha256": "568d9e01e684ba646df5fc8c35a16f278628bbb182e5c480d321405fe2ae1e81",
+  "size": [
+    1024,
+    1024
+  ],
+  "sprite": true,
+  "style": "copper-canvas",
+  "target": "minecraft:block/dead_horn_coral_fan",
+  "tint": false,
+  "wrap": false
+}

@@ -1,0 +1,96 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.5,
+  "canvas": "2048x2048",
+  "cell": 8,
+  "cell_sha256": "c3888620ffe7b12f0100eddafaf91cc9fb036548d517b94d46cd7e49cbc92b2b",
+  "checks": {
+    "dark_intrusion": 0.0285,
+    "grid": 1.13,
+    "magenta": 0.0
+  },
+  "crop": [
+    703,
+    1385,
+    1343,
+    2025
+  ],
+  "grid": "3x3",
+  "job": "467c0671cb729215a4637883904ed1c6fdbc1c5dd6fb2ce989f95ff29cac9046",
+  "kind": "guided",
+  "layout": "traced: enlarged create:block/millstone from create-1.21.1-6.0.10.jar",
+  "object": "create:block/millstone",
+  "origin": "create-1.21.1-6.0.10.jar",
+  "plan": "create-block.json",
+  "prompt_sha256": "1336137d13b3eb807b1ca09eafe55265c03c681438079d0db43a0c54caee4739",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "create:block/millstone",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/stone.json",
+      "9cc35d0428ad8bf0c2bc84b261fc7c89c9757f4251f243abce25e0fd00e4d516"
+    ],
+    [
+      "material",
+      "materials/stained_timber.json",
+      "cc836f05ee98d210d80549aee51a5fa64954063a4a68d7028560dd6ff1fe588b"
+    ],
+    [
+      "material",
+      "materials/andesite_alloy.json",
+      "9e630f713954d004f41b5a320b8c5ad8e560d5ecff1d574123218370e16201cf"
+    ],
+    [
+      "family",
+      "families/machinery.create.json",
+      "3f47bc5351c05e1d916dc482f2c20c0346b12ff5a69e7636f55d15e1095f4cd8"
+    ],
+    [
+      "object",
+      "descriptions/create/block/millstone.json",
+      "c8b3d9bdf4ee0bf4138d7055eb49f11cb8e87f48f44e1d5dc92d0195aff258b1"
+    ],
+    [
+      "face",
+      "descriptions/create/block/millstone.json",
+      "01c9b1d676870c27e3bc38af76bf56dfbdccb41e3d428a8cee8075a2372d37b1"
+    ],
+    [
+      "preserve",
+      "descriptions/create/block/millstone.json",
+      "4a896dd9986d79eaf32d4c01be6d3fa03e3c0818019bfd23f5dcb5ab80a9ad3e"
+    ],
+    [
+      "avoid",
+      "descriptions/create/block/millstone.json",
+      "14bd566d3b4ecf5bfeb099e72bd90c32a009c5bcf5d42cc6c9e6911795c8615f"
+    ]
+  ],
+  "saved": "2026-12-23T15:44:14",
+  "sha256": "12a5e38ed9476651cbddf6ae2ca806b8216c3d7442aa87c8305cae1c0618365d",
+  "sheet": "create-block-machinery.create-guided-021",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "create:block/millstone",
+  "tint": false,
+  "wrap": false
+}

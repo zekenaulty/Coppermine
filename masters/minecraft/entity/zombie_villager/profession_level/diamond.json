@@ -1,0 +1,72 @@
+{
+  "alpha": true,
+  "anchors": [
+    "minecraft:entity/zombie_villager/zombie_villager"
+  ],
+  "calibrate": 0.6,
+  "checks": {
+    "dark_intrusion": 0.0,
+    "grid": 8.38,
+    "magenta": 0.0
+  },
+  "job": "cb13b7cc48d9a958de740f230399926455f51f20df1cac52b7dec0b9110a7356",
+  "kind": "guided",
+  "layout": "face-work sheet: faces of minecraft:entity/zombie_villager/profession_level/diamond from minecraft_1.21.1_client.jar, packed back to their UVs",
+  "object": "minecraft:entity/zombie_villager/profession_level/diamond",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-entity.json",
+  "prompt_sha256": "26ba6695f29b0f044fdcc0041f6b55595037698fb215566a9c0f486b2d086cf1",
+  "resource": "minecraft:entity/zombie_villager/profession_level/diamond",
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#facesheet",
+      "634de95f650ecf3c24ed29a2c3dd3814dd4cfd7e93f980c1f73717930b8ed071"
+    ],
+    [
+      "material",
+      "materials/wool.json",
+      "98d4179516d36221fdae925a0a0605cbfa0b8b3b3e80c29becde701123ee67b4"
+    ],
+    [
+      "family",
+      "families/creatures.folk.json",
+      "f4485cf37334f0033bbad18bc576427624b6ee3fe29f72c7de58647d916793e7"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/entity/zombie_villager/profession_level/diamond.json",
+      "ae623b91532f406fe893564213572b23e81c248c78b05d87d14388a6acb36198"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/entity/zombie_villager/profession_level/diamond.json",
+      "d2fbe474018880024afe7051eaf80c8de9387b8a62ba4ab26ab2e16a362bac47"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/entity/zombie_villager/profession_level/diamond.json",
+      "8de7ec09800d7d787d7b8e628617aa90f771c50cd73e7c487c828e925772d5fe"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/entity/zombie_villager/profession_level/diamond.json",
+      "fa7318006d545d7f1ea71dc579b78c8d140749632dad4561c987ee2443d96a64"
+    ]
+  ],
+  "saved": "2026-12-24T01:12:10",
+  "sha256": "880c58addc73a4f2f4739b976cc4d99ed88bcce89399679afd0d8b7efc7c02ea",
+  "size": [
+    1024,
+    1024
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:entity/zombie_villager/profession_level/diamond",
+  "tint": false,
+  "wrap": false
+}

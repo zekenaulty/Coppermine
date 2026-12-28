@@ -1,0 +1,70 @@
+{
+  "alpha": false,
+  "anchors": [],
+  "calibrate": 0.6,
+  "checks": {
+    "dark_intrusion": 0.0,
+    "grid": 4.26,
+    "magenta": 0.0
+  },
+  "job": "7097be2903eccc84004b0f03bb1c8f03dd45e3db47cae1668f4ad466ae36ee34",
+  "kind": "guided",
+  "layout": "traced: enlarged minecraft:block/stripped_bamboo_block from minecraft_1.21.1_client.jar",
+  "object": "minecraft:block/stripped_bamboo_block",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-block.json",
+  "prompt_sha256": "4f2b8fc379ee7089b0ae8a918f482e04bf1aad8c07d02c256695682871930b77",
+  "resource": "minecraft:block/stripped_bamboo_block",
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#guided",
+      "3f57f47f239a113544ec42e3dd07019791f21122994a3e420e15028c64f8c95c"
+    ],
+    [
+      "material",
+      "materials/honey_oak.json",
+      "da69e63520ac56dfcbf1c043d784b4164fdea0fbe13552fd5d06217a5379c88a"
+    ],
+    [
+      "material",
+      "materials/bark.json",
+      "8b92b511c8b5e286307731781c29f2ff4f0524fb4796af0170ef4da597ac3b92"
+    ],
+    [
+      "family",
+      "families/flora.wood.json",
+      "b01f1b0eadca96dbadcb371bb79218aa172bf9a9924ff0e68200b55725d308ea"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/block/stripped_bamboo_block.json",
+      "534f44f2bef41edc9e18e07d72e94348431ec581e7e8fae8f691e95b9c0b7ee3"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/block/stripped_bamboo_block.json",
+      "c5bfb0e5ef91f863b7a13d35c8c7fba03ebe7dcec8b47ffe96bf9e571f2a65f8"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/block/stripped_bamboo_block.json",
+      "1c400f78bf430aa42255ec554e98dac16d311f3e55d2dc9ee53458220fdc02be"
+    ]
+  ],
+  "saved": "2026-12-24T14:49:55",
+  "sha256": "17878780bb29357631fc1ac8728b3a93c200ece70c663a730ce92aa1105e9625",
+  "size": [
+    1024,
+    1024
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:block/stripped_bamboo_block",
+  "tint": false,
+  "wrap": false
+}

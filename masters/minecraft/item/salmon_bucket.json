@@ -1,0 +1,91 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "canvas": "2048x2048",
+  "cell": 2,
+  "cell_sha256": "5c3409a7a9ffc5f37e9b2b6acc8440031fcafee8f5c68e77e3e418875ca2f9bf",
+  "checks": {
+    "dark_intrusion": 0.0062,
+    "grid": 1.11,
+    "magenta": 0.0
+  },
+  "crop": [
+    703,
+    21,
+    1343,
+    661
+  ],
+  "grid": "3x3",
+  "job": "dc47672ee8c1e2b90c69c1323b1e72e535fbda5d992ad49f10ca213562bec9d9",
+  "kind": "silhouette",
+  "layout": "shape only: alpha of minecraft:item/salmon_bucket from minecraft_1.21.1_client.jar",
+  "object": "minecraft:item/salmon_bucket",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-item.json",
+  "prompt_sha256": "154bd7c633b0453efcb3b58cc51446e355e339ea788f4acf2861d1d6df4dcc9a",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "minecraft:item/salmon_bucket",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/iron.json",
+      "a15bb43c4222acad11863976ba055ffc1dc1ff647170932a9b47be609a42c90e"
+    ],
+    [
+      "material",
+      "materials/organic.json",
+      "3f65a9e51304f74fc3789e2ec15919faa3f857d4358f4325303ca1fb5de6adf2"
+    ],
+    [
+      "family",
+      "families/items.goods.json",
+      "fe38228cf4e4ad37b7834be5edbae2daa6dca16654cdb88f0f900aab11ca3756"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/item/salmon_bucket.json",
+      "25ae36ce1a474cf2b45ef9599bb57de8695a16b353b271ffceee56f06f755e50"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/item/salmon_bucket.json",
+      "197d699508b18740641ebbcc0faae3a47d08d2fafea177da44e46eca2cc6db21"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/item/salmon_bucket.json",
+      "6a465ce0106f6fa177ee82a63300c13e83286f5fcd18429742504f1e76911e7c"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/item/salmon_bucket.json",
+      "652179890a14ea19bfbfc2dadc8345da0be4c2012ae6c760091f9eb79c2abf42"
+    ]
+  ],
+  "saved": "2026-12-24T06:51:58",
+  "sha256": "ce06120da3e1bcb4e21eaa539ce78cf7f5b6330918ba1d85742137391bd67a95",
+  "sheet": "minecraft-item-items.goods-silhouette-027",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:item/salmon_bucket",
+  "tint": false,
+  "wrap": false
+}

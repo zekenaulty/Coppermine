@@ -1,0 +1,75 @@
+{
+  "alpha": false,
+  "anchors": [],
+  "calibrate": 0.6,
+  "checks": {
+    "dark_intrusion": 0.0002,
+    "grid": 2.46,
+    "magenta": 0.0
+  },
+  "job": "ddf659c42e98b273a1415b8276bf3bf58223073a838c7e414e0645474c0e9da7",
+  "kind": "guided",
+  "layout": "traced: enlarged minecraft:block/cracked_stone_bricks from minecraft_1.21.1_client.jar",
+  "object": "minecraft:block/cracked_stone_bricks",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-block.json",
+  "prompt_sha256": "c25ba7a41b1a5687e477f257f0153da86ab7f6a6d836e83ab7f593cb31ebf516",
+  "resource": "minecraft:block/cracked_stone_bricks",
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#guided",
+      "3f57f47f239a113544ec42e3dd07019791f21122994a3e420e15028c64f8c95c"
+    ],
+    [
+      "material",
+      "materials/stone_brick.json",
+      "27f369476e7d918e65393d64a3fd46fb078abe289c806cf4dbe4ba3e97531de1"
+    ],
+    [
+      "material",
+      "materials/stone.json",
+      "9cc35d0428ad8bf0c2bc84b261fc7c89c9757f4251f243abce25e0fd00e4d516"
+    ],
+    [
+      "family",
+      "families/architecture.masonry.json",
+      "048b1eccf3bc28a4501cd60ef9d892e3d83fe09271bd7504a2aabf0b1f9ec5dd"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/block/cracked_stone_bricks.json",
+      "77cd1173f37b0cd003fa34cea8dcd3a3292652eb37645183805e76786113f6fc"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/block/cracked_stone_bricks.json",
+      "d45eba4a91f607750b32f527fdf9cb3d110c852586efb8039402467fd9a07dd0"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/block/cracked_stone_bricks.json",
+      "55bac2efbf5efb0b41bb1b442cf9ded2bf9c22dabbae9a457b0af678fab4479f"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/block/cracked_stone_bricks.json",
+      "d95709e01e2bf9575ef6bae6d590bfba9b7d36f18c360feac1da83ccd251d2f9"
+    ]
+  ],
+  "saved": "2026-12-24T13:02:42",
+  "sha256": "252d5aebe9a0bb16f4983c0c0d5d6913eef55c40537f9ab22f39f6ae42fa82e6",
+  "size": [
+    1024,
+    1024
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:block/cracked_stone_bricks",
+  "tint": false,
+  "wrap": false
+}

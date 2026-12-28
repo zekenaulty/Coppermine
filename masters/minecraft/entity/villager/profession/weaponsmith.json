@@ -1,0 +1,77 @@
+{
+  "alpha": true,
+  "anchors": [
+    "minecraft:entity/villager/villager"
+  ],
+  "calibrate": 0.6,
+  "checks": {
+    "dark_intrusion": 0.0141,
+    "grid": 1.35,
+    "magenta": 0.0
+  },
+  "job": "d3a566f78e631563241e5521edacf34a50cfb887241f94e45e8038099809cd76",
+  "kind": "guided",
+  "layout": "traced: enlarged minecraft:entity/villager/profession/weaponsmith from minecraft_1.21.1_client.jar",
+  "object": "minecraft:entity/villager/profession/weaponsmith",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-entity.json",
+  "prompt_sha256": "983ae1ee28918c29091c70970153e40e0c52b1ff08b06441769dc21a2f8fbdd7",
+  "resource": "minecraft:entity/villager/profession/weaponsmith",
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#guided",
+      "3f57f47f239a113544ec42e3dd07019791f21122994a3e420e15028c64f8c95c"
+    ],
+    [
+      "material",
+      "materials/leather.json",
+      "6cf481dbffede4207a65c52e0d076062e4d97ab6b3ef1265a7f700592181c1b3"
+    ],
+    [
+      "material",
+      "materials/skin.json",
+      "97e26b5a507ba683d0bd343c80fe027304d29fd138460352e32a4239960fab1c"
+    ],
+    [
+      "family",
+      "families/creatures.folk.json",
+      "f4485cf37334f0033bbad18bc576427624b6ee3fe29f72c7de58647d916793e7"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/entity/villager/profession/weaponsmith.json",
+      "411f9458d8364021f3bd0455fb1d9b27271751caa24a34a6c2b4a9862b880155"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/entity/villager/profession/weaponsmith.json",
+      "807c7c1c789c4c76deb17ce33887c4224bb88312cdbbdd20737eed724fbfc71b"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/entity/villager/profession/weaponsmith.json",
+      "68300e8df42522b1d664556929cc0adfd4cdfb75c3a7302c2d48af69cf1671ae"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/entity/villager/profession/weaponsmith.json",
+      "3f9b2354f66c27d389468d5aa37d98eb54443c3f5017cbae5ba83a4d47ca9916"
+    ]
+  ],
+  "saved": "2026-12-24T01:11:11",
+  "sha256": "2806d6fd55e29cbc5930f572bf3d0e4b98a642f9cde47fe5e35fe397d5d26702",
+  "size": [
+    1024,
+    1024
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:entity/villager/profession/weaponsmith",
+  "tint": false,
+  "wrap": false
+}

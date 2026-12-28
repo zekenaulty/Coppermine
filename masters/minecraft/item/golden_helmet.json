@@ -1,0 +1,86 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "canvas": "2048x2048",
+  "cell": 7,
+  "cell_sha256": "983445213fea04e3d4b2874c56164cec406c1e41c50e113f0aa85b8e78929778",
+  "checks": {
+    "dark_intrusion": 0.0053,
+    "grid": 1.39,
+    "magenta": 0.0
+  },
+  "crop": [
+    21,
+    1385,
+    661,
+    2025
+  ],
+  "grid": "3x3",
+  "job": "deca2906386a8f6d23f3f36fca592bac806d5742c086662a8e6e6b900b34883f",
+  "kind": "silhouette",
+  "layout": "shape only: alpha of minecraft:item/golden_helmet from minecraft_1.21.1_client.jar",
+  "object": "minecraft:item/golden_helmet",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-item.json",
+  "prompt_sha256": "36265e033ee3240e02bfa178e5f40d069a928d70aed70aa08926326f42b8a324",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "minecraft:item/golden_helmet",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/gold.json",
+      "232afbfb7dbbad948613f6d9028fa93c20896f933cd7dd8304086c84c57090d0"
+    ],
+    [
+      "family",
+      "families/items.wearables.json",
+      "158247b0675dbbe9b8158d2936a1c8b7a9e54adc48a312845c01b7722c99c2c2"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/item/golden_helmet.json",
+      "1035e0ecba184bc4f47f8c8773fce18038e329101a1d33a57dba7387d6cef17e"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/item/golden_helmet.json",
+      "f009b57e891c65330fbe13283c7ff3e957a71c4d362322e36b88d4d90ac8b64c"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/item/golden_helmet.json",
+      "7cf1c6adfdceea8e4807d412860d394139beadc5f682c94dbca866eb8102cd84"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/item/golden_helmet.json",
+      "8f61310f2414cad9f80b21e542fbeedd1f6ca8260150d712ef6e5865ff6f829c"
+    ]
+  ],
+  "saved": "2026-12-24T06:53:11",
+  "sha256": "fb62400301cd784509cce11f412b9697eae8895712827df54a712d8616fc41bd",
+  "sheet": "minecraft-item-items.wearables-silhouette-002",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:item/golden_helmet",
+  "tint": false,
+  "wrap": false
+}

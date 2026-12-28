@@ -1,0 +1,87 @@
+{
+  "alpha": true,
+  "anchors": [
+    "minecraft:entity/zombie_villager/zombie_villager"
+  ],
+  "calibrate": 0.6,
+  "checks": {
+    "dark_intrusion": 0.0067,
+    "grid": 1.81,
+    "magenta": 0.0
+  },
+  "job": "41af635dd3e434f1fb48d9ede26971f6adffc271fc1902541cf103220e7b4893",
+  "kind": "guided",
+  "layout": "traced: enlarged minecraft:entity/zombie_villager/type/snow from minecraft_1.21.1_client.jar",
+  "object": "minecraft:entity/zombie_villager/type/snow",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-entity.json",
+  "prompt_sha256": "fe788a8c8c203c14adb6bd08120fc156894b88a63b74977ebcef311f4bfb02b6",
+  "resource": "minecraft:entity/zombie_villager/type/snow",
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#guided",
+      "3f57f47f239a113544ec42e3dd07019791f21122994a3e420e15028c64f8c95c"
+    ],
+    [
+      "material",
+      "materials/skin.json",
+      "97e26b5a507ba683d0bd343c80fe027304d29fd138460352e32a4239960fab1c"
+    ],
+    [
+      "material",
+      "materials/wool.json",
+      "98d4179516d36221fdae925a0a0605cbfa0b8b3b3e80c29becde701123ee67b4"
+    ],
+    [
+      "material",
+      "materials/leather.json",
+      "6cf481dbffede4207a65c52e0d076062e4d97ab6b3ef1265a7f700592181c1b3"
+    ],
+    [
+      "material",
+      "materials/organic.json",
+      "3f65a9e51304f74fc3789e2ec15919faa3f857d4358f4325303ca1fb5de6adf2"
+    ],
+    [
+      "family",
+      "families/creatures.folk.json",
+      "f4485cf37334f0033bbad18bc576427624b6ee3fe29f72c7de58647d916793e7"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/entity/zombie_villager/type/snow.json",
+      "fd25897562f6bec13331baf66fedddc633664724be5e3d1b3659641a5f3a562e"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/entity/zombie_villager/type/snow.json",
+      "e6829860094944da39ac05caf5d1c645cd2cc812ae72810e62ea747a84f25daa"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/entity/zombie_villager/type/snow.json",
+      "6e5609a12ada033fa2e65ef8c359c8d3fcbb72769962f14230becac59399381b"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/entity/zombie_villager/type/snow.json",
+      "d0303a6b0367eaa2fe588de006c5bfcc8f35b1888294c5df0b643b8e039c8322"
+    ]
+  ],
+  "saved": "2026-12-24T01:12:22",
+  "sha256": "e666ce9264a9a648bf83c3c24f40a0d8d8fa35bb80eb8fe224b2929e7b353c3f",
+  "size": [
+    1024,
+    1024
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:entity/zombie_villager/type/snow",
+  "tint": false,
+  "wrap": false
+}

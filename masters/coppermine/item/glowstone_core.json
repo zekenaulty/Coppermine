@@ -1,0 +1,96 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.0,
+  "canvas": "2048x2048",
+  "cell": 6,
+  "cell_sha256": "431ec8f35cd4390aea193fbe79d464a6236d9a95acbde37d79d45184416388e6",
+  "checks": {
+    "dark_intrusion": 0.0044,
+    "grid": 1.06,
+    "magenta": 0.0
+  },
+  "crop": [
+    1385,
+    703,
+    2025,
+    1343
+  ],
+  "grid": "3x3",
+  "job": "5fd79f16e1d34f27b7913667b8a625d3db8dca5d6cbca7064a3ea3ac699ccbdf",
+  "kind": "silhouette",
+  "layout": "shape only: alpha of coppermine:item/glowstone_core from coppermine",
+  "object": "coppermine:item/glowstone_core",
+  "origin": "coppermine",
+  "plan": "coppermine-item.json",
+  "prompt_sha256": "5fff9d8f4fcb5b0c11799d0ea9ec223b9b4ce9a5a5db4fd75915140cc0070142",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "coppermine:item/glowstone_core",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/gold.json",
+      "232afbfb7dbbad948613f6d9028fa93c20896f933cd7dd8304086c84c57090d0"
+    ],
+    [
+      "material",
+      "materials/copper.json",
+      "11cdc0138aafca9f29cfa4e3bd57747be637ee9d6fa6a784d16d8dd0fb8269bd"
+    ],
+    [
+      "material",
+      "materials/crystal.json",
+      "830df3c362afe37f2fc0fb71c7b6f6d723b1dedb456305ee41b9aeb46ba4e59d"
+    ],
+    [
+      "family",
+      "families/items.materials.json",
+      "107e0f7a7ddf955e0cffa23af6cda7b90806cc68bdf57684f43850e7cf123506"
+    ],
+    [
+      "object",
+      "descriptions/coppermine/item/glowstone_core.json",
+      "6ca0f382f8924c9da71199f27dfee5f6a3b84b7ec76de218b24443be58dbf0fc"
+    ],
+    [
+      "face",
+      "descriptions/coppermine/item/glowstone_core.json",
+      "dc534457608999cdf3e4bd02d873dc3b4c862b8f7c5d0d87f6d1c23ab3d536c6"
+    ],
+    [
+      "preserve",
+      "descriptions/coppermine/item/glowstone_core.json",
+      "b534916976c164adb2d2693b410ea2a165e14e0798adfc3f687657de07678ec3"
+    ],
+    [
+      "avoid",
+      "descriptions/coppermine/item/glowstone_core.json",
+      "3043fd8bbc3e727ee547553a02982949a33e4e1c670b74cd64444c6172e7e45b"
+    ]
+  ],
+  "saved": "2026-12-23T16:05:01",
+  "sha256": "36f564faabc36fb92560447bc60ae1ebda4621eb05f8fcfbdd19821967755e75",
+  "sheet": "coppermine-item-items.materials-silhouette-003",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "coppermine:item/glowstone_core",
+  "tint": false,
+  "wrap": false
+}

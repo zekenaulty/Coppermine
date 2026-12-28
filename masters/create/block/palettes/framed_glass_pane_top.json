@@ -1,0 +1,91 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "canvas": "2048x2048",
+  "cell": 4,
+  "cell_sha256": "82a8647197d09b52e898fcca5fb31aa3abe761dfbb5f90297ad764222ef6b878",
+  "checks": {
+    "dark_intrusion": 0.0001,
+    "grid": 1.29,
+    "magenta": 0.0
+  },
+  "crop": [
+    21,
+    703,
+    661,
+    1343
+  ],
+  "grid": "3x3",
+  "job": "cb74855e6ad77e3613bdc2f068f63fb62a18727fa18268ffadfd14a0b61767ad",
+  "kind": "guided",
+  "layout": "traced: enlarged create:block/palettes/framed_glass_pane_top from create-1.21.1-6.0.10.jar",
+  "object": "create:block/framed_glass_pane",
+  "origin": "create-1.21.1-6.0.10.jar",
+  "plan": "create-block.json",
+  "prompt_sha256": "636a2f8bd1d095fb07698712078cccd1f7d94898edd901b48352b41528aa1087",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "create:block/palettes/framed_glass_pane_top",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/glass.json",
+      "313036c94a87301ce184c808fb3aceab8d705b0443b6d847d34d976d57330865"
+    ],
+    [
+      "material",
+      "materials/iron.json",
+      "a15bb43c4222acad11863976ba055ffc1dc1ff647170932a9b47be609a42c90e"
+    ],
+    [
+      "family",
+      "families/architecture.glass.json",
+      "daf76209d5ce622c9dd0ed9903745d72de68f594e41f09766bdbf1d30fcca558"
+    ],
+    [
+      "object",
+      "descriptions/create/block/framed_glass_pane.json",
+      "d9d7048c29b0ade7776e3758c0df9423fb785fda41245d3f9f8b2557bd5a40ea"
+    ],
+    [
+      "face",
+      "descriptions/create/block/framed_glass_pane.json",
+      "07a2a37d2ed5fe7e96ea6e49bd1bcfa454163d29b1bb2e1dff8d69de7c328c40"
+    ],
+    [
+      "preserve",
+      "descriptions/create/block/framed_glass_pane.json",
+      "35463078e1a61aa8536d8f55adfba9fbcc9159c0deff5b5a378dcb4be5ab548f"
+    ],
+    [
+      "avoid",
+      "descriptions/create/block/framed_glass_pane.json",
+      "87d241a7399fbd42f75f47233c75924320cca15491dc7d9c3dd98a8d578b2261"
+    ]
+  ],
+  "saved": "2026-12-23T15:42:26",
+  "sha256": "6f3b9b62455c50e6aa96603f92bfb0c6294dd620b7dae04ca4938bc9872c656a",
+  "sheet": "create-block-architecture.glass-guided-002",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "create:block/palettes/framed_glass_pane_top",
+  "tint": false,
+  "wrap": false
+}

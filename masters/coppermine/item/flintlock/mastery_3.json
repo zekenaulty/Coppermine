@@ -1,0 +1,86 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.0,
+  "canvas": "2048x2048",
+  "cell": 7,
+  "cell_sha256": "de135e46f22904348179d9e3a5ba17283a361b5f779f5b187f9ed7f8cf022954",
+  "checks": {
+    "dark_intrusion": 0.0003,
+    "grid": 2.13,
+    "magenta": 0.0
+  },
+  "crop": [
+    21,
+    1385,
+    661,
+    2025
+  ],
+  "grid": "3x3",
+  "job": "e5c4678c98816bef464cd7c3c660e02eaec03926c9705d0e26250bf24ba2258c",
+  "kind": "silhouette",
+  "layout": "shape only: alpha of coppermine:item/flintlock/mastery_3 from coppermine",
+  "object": "coppermine:item/flintlock/mastery_3",
+  "origin": "coppermine",
+  "plan": "coppermine-item.json",
+  "prompt_sha256": "dadc4f7b3a533d82a6fcc76b57af30da3c0535e0534c6e2ad530840c21613a6f",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "coppermine:item/flintlock/mastery_3",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/copper.json",
+      "11cdc0138aafca9f29cfa4e3bd57747be637ee9d6fa6a784d16d8dd0fb8269bd"
+    ],
+    [
+      "family",
+      "families/items.goods.json",
+      "fe38228cf4e4ad37b7834be5edbae2daa6dca16654cdb88f0f900aab11ca3756"
+    ],
+    [
+      "object",
+      "descriptions/coppermine/item/flintlock/mastery_3.json",
+      "acf8201335b061fdf4f9887c0ccc8f33aafbbc17b69294b91580617df1ab2345"
+    ],
+    [
+      "face",
+      "descriptions/coppermine/item/flintlock/mastery_3.json",
+      "f9fc90fb2c8de2251a3c2be17386ba02a707bcd3ac5ca0ce49be6fb821012d2b"
+    ],
+    [
+      "preserve",
+      "descriptions/coppermine/item/flintlock/mastery_3.json",
+      "f816881e2fa842a40ee18896f6464432dec5e739501c83386f2e0e65beb087c7"
+    ],
+    [
+      "avoid",
+      "descriptions/coppermine/item/flintlock/mastery_3.json",
+      "ed29865191ef022960555505bf041e040690897bb54511fdc0f6e8d57994395b"
+    ]
+  ],
+  "saved": "2026-12-23T16:00:50",
+  "sha256": "b187c19bf4be4ebe40ad9e3c37f6974bd6d347ba5a5e76f28a945c01a4d06293",
+  "sheet": "coppermine-item-items.goods-silhouette-002",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "coppermine:item/flintlock/mastery_3",
+  "tint": false,
+  "wrap": false
+}

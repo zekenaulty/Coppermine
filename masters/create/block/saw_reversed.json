@@ -1,0 +1,73 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "cell_sha256": "6d0b40e585f8715762c89662679e121c4bd76689b36030c6a89c7e81ecf5c0fe",
+  "checks": {
+    "dark_intrusion": 0.0002,
+    "grid": 1.16,
+    "magenta": 0.0
+  },
+  "job": "48b4c726ea4ffad0708f9dbbde0d00ad1ba822a80a50275613e8786b7a7f9e1e",
+  "kind": "silhouette",
+  "layout": "shape only: alpha of create:block/saw_reversed from create-1.21.1-6.0.10.jar",
+  "object": "create:block/saw_reversed",
+  "origin": "create-1.21.1-6.0.10.jar",
+  "plan": "create-block.json",
+  "prompt_sha256": "8c4c3e9d210780cf5743c9ea8f66a3a1035a0123a7e022d360ceacca7e93563d",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "create:block/saw_reversed",
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#silhouette",
+      "22c2c27e0e11e7b66cb0e124b911e1a4cb34a2c7320eac7053bae8260ee878a8"
+    ],
+    [
+      "material",
+      "materials/iron.json",
+      "a15bb43c4222acad11863976ba055ffc1dc1ff647170932a9b47be609a42c90e"
+    ],
+    [
+      "family",
+      "families/items.tools.json",
+      "8cf230c1e5f9265dee78f9ff918d6b4d7a562110c4259fe448297c70a5dd6d68"
+    ],
+    [
+      "object",
+      "descriptions/create/block/saw_reversed.json",
+      "e96d566085522b14f6f3a1030f6709c849ce13065176308c4db76d2c797b4696"
+    ],
+    [
+      "face",
+      "descriptions/create/block/saw_reversed.json",
+      "7d6bc9827b71e01d1f9bd9b26bb00a0a35ab6d794c3d563968cfd7dcf56ec6cd"
+    ],
+    [
+      "preserve",
+      "descriptions/create/block/saw_reversed.json",
+      "3f1d3737989d6678f552bab813f4f7f76244d7dce1e5f0c206576be1b8aab46c"
+    ],
+    [
+      "avoid",
+      "descriptions/create/block/saw_reversed.json",
+      "f91ff2abfd7297a3dd1b6e3e70b65b0e60ff14f50e37f0601385b67337f36bbd"
+    ]
+  ],
+  "saved": "2026-12-25T09:40:57",
+  "sha256": "445900db6297b4a96feaaa49a37e2c8a32eaea206abccfb77bee4f34569a1363",
+  "sheet": "create-block-items.tools-silhouette-001",
+  "size": [
+    1024,
+    1024
+  ],
+  "style": "copper-canvas",
+  "target": "create:block/saw_reversed",
+  "tint": true,
+  "wrap": false
+}

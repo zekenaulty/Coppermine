@@ -1,0 +1,96 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "canvas": "2048x2048",
+  "cell": 7,
+  "cell_sha256": "8d7c9f40622386b03df7a031d0649cc7b056f2bf3034853fbf1a7e63fd52a774",
+  "checks": {
+    "dark_intrusion": 0.0103,
+    "grid": 1.08,
+    "magenta": 0.0
+  },
+  "crop": [
+    21,
+    1385,
+    661,
+    2025
+  ],
+  "grid": "3x3",
+  "job": "3cc2f22c6c2486cd6f09bb34225a2641fc3d038fcc7a3d8d411e89d5c3f22f9d",
+  "kind": "silhouette",
+  "layout": "shape only: alpha of minecraft:item/compass_24 from minecraft_1.21.1_client.jar",
+  "object": "minecraft:item/compass_24",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-item.json",
+  "prompt_sha256": "a5d9d3c15e776e4766e124b5bee924da5e0e072b4d5757d041fdb92a33c22b00",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "minecraft:item/compass_24",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/iron.json",
+      "a15bb43c4222acad11863976ba055ffc1dc1ff647170932a9b47be609a42c90e"
+    ],
+    [
+      "material",
+      "materials/stone.json",
+      "9cc35d0428ad8bf0c2bc84b261fc7c89c9757f4251f243abce25e0fd00e4d516"
+    ],
+    [
+      "material",
+      "materials/gold.json",
+      "232afbfb7dbbad948613f6d9028fa93c20896f933cd7dd8304086c84c57090d0"
+    ],
+    [
+      "family",
+      "families/items.goods.json",
+      "fe38228cf4e4ad37b7834be5edbae2daa6dca16654cdb88f0f900aab11ca3756"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/item/compass_24.json",
+      "a242c8144460638cd06b9a3802406945e5bccc3e86a0aecdbed07e81085ce4b7"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/item/compass_24.json",
+      "ec644d7ff6c92538450e01692094314fea2bdac325e48d1e5e8678f3b15102df"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/item/compass_24.json",
+      "294ff29445ed0bcd9fb0dfff4cd73d0a934de60f5aff1f972930463afa9f25d2"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/item/compass_24.json",
+      "6ad736e6e9bc434b1ce8b8503e6d3f65c0f81ef9dc679d03d3026f468e97fe0c"
+    ]
+  ],
+  "saved": "2026-12-24T06:51:11",
+  "sha256": "abd4f1b1f759012a386da9fd848c9e1e8eea6ba9c814511cf7cf3f8dd3557639",
+  "sheet": "minecraft-item-items.goods-silhouette-012",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:item/compass_24",
+  "tint": false,
+  "wrap": false
+}

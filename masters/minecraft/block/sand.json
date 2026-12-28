@@ -1,0 +1,70 @@
+{
+  "alpha": false,
+  "anchors": [],
+  "calibrate": 0.6,
+  "checks": {
+    "dark_intrusion": 0.0,
+    "grid": 1.02,
+    "magenta": 0.0
+  },
+  "job": "71e8101e4294f57c8e7f626e559016f6a5da5c6b2f991ead816b34b966c6c725",
+  "kind": "tile",
+  "layout": "none",
+  "object": "minecraft:block/sand",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-block.json",
+  "prompt_sha256": "323b7bb5f8bbd74504b4e3ec76128ca1301dd146a119221e1cd846941b78d6ce",
+  "resource": "minecraft:block/sand",
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#tile",
+      "4fa125ed97729cd7f3771356a2c41b57d564bc0ac6b6017c3423ebdc9077694b"
+    ],
+    [
+      "material",
+      "materials/sand.json",
+      "0ca29ea5fd4391e6a158de791cef12630f995d1bbc1aebf26b2d76697585936a"
+    ],
+    [
+      "family",
+      "families/terrain.loose.json",
+      "6bec83fc8da219b6ecfe61e8f390c585e163d35a99f7dbbeac818b84e71d1d6d"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/block/sand.json",
+      "f722d40b059706ab9eb6af3503b40c405b05c1b51d2a03196342b3a8ab998ad5"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/block/sand.json",
+      "254c76c6467a958f07c67ac606109b21e67e7cbf90a99ca365e2ecaad6c18811"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/block/sand.json",
+      "028bc606ecf6d5452eb4e0c96f6e822af386b2cf8b4aba73e927c1dfa18c294d"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/block/sand.json",
+      "781f99551953bbb4820194dc0f201bf0688938f438e40cb9b490f50d381049df"
+    ]
+  ],
+  "saved": "2026-12-24T14:38:37",
+  "sha256": "7a7111b89308d8e49b6882778ad75238586a28452eac51db145cdec5efb98ae2",
+  "size": [
+    896,
+    896
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:block/sand",
+  "tint": false,
+  "wrap": true
+}

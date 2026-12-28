@@ -1,0 +1,77 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "checks": {
+    "cover": 0.6,
+    "dark_intrusion": 0.0,
+    "grid": 0.99,
+    "magenta": 0.0
+  },
+  "job": "02fb5c2a15e98be2253b69937146d550c33a655f26702cef8b40f8dbf62014c9",
+  "kind": "silhouette",
+  "layout": "shape only: alpha of minecraft:block/weeping_vines_plant from minecraft_1.21.1_client.jar",
+  "object": "minecraft:block/weeping_vines",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-block.json",
+  "prompt_sha256": "25ee07653eff0d08751bdc1edb0bb980fac27228d313fca426c9f01f90f1e997",
+  "resource": "minecraft:block/weeping_vines_plant",
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#silhouette",
+      "22c2c27e0e11e7b66cb0e124b911e1a4cb34a2c7320eac7053bae8260ee878a8"
+    ],
+    [
+      "material",
+      "materials/organic.json",
+      "3f65a9e51304f74fc3789e2ec15919faa3f857d4358f4325303ca1fb5de6adf2"
+    ],
+    [
+      "material",
+      "materials/foliage.json",
+      "cd67f409b3b28669f05f8d21407f5b49cb541c62ecbf99162de49ee11c4ac836"
+    ],
+    [
+      "family",
+      "families/flora.plants.json",
+      "c627ca4b7b2aae1f7cb1ba376ae57b44248b860c13ed221521cc6c6b14973d3c"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/block/weeping_vines.json",
+      "28e54783e3d9dccd31c2148417cd224156e60f9ddd2a10abc6cafe8535acecf0"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/block/weeping_vines.json",
+      "f7b34db0d3f985ef3f646646e3bbfdbd8fe1e8eae21b229fb808e04b2b2fc89d"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/block/weeping_vines.json",
+      "123e9a17d70e865339fbf1a7d0fc9ecb99a8daf1d5b91b096b5d0676cfa4338c"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/block/weeping_vines.json",
+      "2725a5cd15a852e0b15d42d51ecf8bcaf2e6a8d8039b3635a0d6a00a907bf866"
+    ]
+  ],
+  "saved": "2026-12-24T16:07:12",
+  "sha256": "1aed6fcf85b28b820a3da3b76b0a58cb44fe5da07587805292bf664618ae663f",
+  "size": [
+    1024,
+    1024
+  ],
+  "sprite": true,
+  "style": "copper-canvas",
+  "target": "minecraft:block/weeping_vines_plant",
+  "tint": false,
+  "wrap": false
+}

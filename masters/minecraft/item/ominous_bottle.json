@@ -1,0 +1,90 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "canvas": "2048x2048",
+  "cell": 9,
+  "cell_sha256": "da7403b66bf7743d2ae8e4a4ed89c2aa2d68ad72d1a10fc2e92cde6cbb2a4ba7",
+  "checks": {
+    "dark_intrusion": 0.0021,
+    "magenta": 0.0004
+  },
+  "crop": [
+    1385,
+    1385,
+    2025,
+    2025
+  ],
+  "grid": "3x3",
+  "job": "ce6e80c10e1bac5ce670450927e1bf82e66a1d9722a2924a05731bb16a1a4589",
+  "kind": "silhouette",
+  "layout": "shape only: alpha of minecraft:item/ominous_bottle from minecraft_1.21.1_client.jar",
+  "object": "minecraft:item/ominous_bottle",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-item.json",
+  "prompt_sha256": "6f2c4c6b673b01c6b6e1e221a30d0493043ec345ef6322fb68c1c87defc57c71",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "minecraft:item/ominous_bottle",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/glass.json",
+      "313036c94a87301ce184c808fb3aceab8d705b0443b6d847d34d976d57330865"
+    ],
+    [
+      "material",
+      "materials/organic.json",
+      "3f65a9e51304f74fc3789e2ec15919faa3f857d4358f4325303ca1fb5de6adf2"
+    ],
+    [
+      "family",
+      "families/items.goods.json",
+      "fe38228cf4e4ad37b7834be5edbae2daa6dca16654cdb88f0f900aab11ca3756"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/item/ominous_bottle.json",
+      "dd42f3ecb3a551bbed6690a20d1110c4f81fdc4bf1e02673f6d0a1252c30d152"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/item/ominous_bottle.json",
+      "eb0a25ba5bd7a2585ece725882cf8f54d975f50d27195187671b58bf8bb1f327"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/item/ominous_bottle.json",
+      "21bc832fea3b899218fae9b90b5bda61ddb6023b0afffd46fc6a0e2bfeb648db"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/item/ominous_bottle.json",
+      "f5c7b7ec7723f3ecadf269d09f75ee88f907249c568490116a82c81abb5112e0"
+    ]
+  ],
+  "saved": "2026-12-23T13:00:54",
+  "sha256": "9ad6a4305d1e3fb04901c356c8a88a7c2dccd1323198fb8fc226df2aee47c23c",
+  "sheet": "minecraft-item-items.goods-silhouette-021",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:item/ominous_bottle",
+  "tint": false,
+  "wrap": false
+}

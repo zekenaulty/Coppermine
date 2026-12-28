@@ -1,0 +1,86 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.0,
+  "canvas": "2048x2048",
+  "cell": 3,
+  "cell_sha256": "08246f37e4b3c3678acfcc8901f8322fe406463a67d448211790ca11f6e3516b",
+  "checks": {
+    "dark_intrusion": 0.0,
+    "grid": 1.02,
+    "magenta": 0.0
+  },
+  "crop": [
+    1385,
+    21,
+    2025,
+    661
+  ],
+  "grid": "3x3",
+  "job": "0b43f1890f196bd8dbdae93dbd53cb1f8f499265f649a1b3de42213c74031b7c",
+  "kind": "silhouette",
+  "layout": "shape only: alpha of coppermine:item/omni/saw_metal from coppermine",
+  "object": "coppermine:item/omni/saw_metal",
+  "origin": "coppermine",
+  "plan": "coppermine-item.json",
+  "prompt_sha256": "bb6ff8fe29f9eb02bdb547bb76aea6d93d73eb06e8862d7ee9109dc6efbf3ef1",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "coppermine:item/omni/saw_metal",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/forged_iron.json",
+      "5f37adbc6eb5eac70f7d392fa67fe2ffe724f1e4074a74facb3db9e632442468"
+    ],
+    [
+      "family",
+      "families/items.materials.json",
+      "107e0f7a7ddf955e0cffa23af6cda7b90806cc68bdf57684f43850e7cf123506"
+    ],
+    [
+      "object",
+      "descriptions/coppermine/item/omni/saw_metal.json",
+      "f449d60056cec92534fa264266cdd71a8d2d2882c97d87a6ad3436833dcd3df7"
+    ],
+    [
+      "face",
+      "descriptions/coppermine/item/omni/saw_metal.json",
+      "a7a1b9817cfb03ae910edb3ff924b4f4998014be030801e7d1a525ba2f1de4bf"
+    ],
+    [
+      "preserve",
+      "descriptions/coppermine/item/omni/saw_metal.json",
+      "065897e61a618f99ce222034420d0fab4aca051359e9d1f13c665bf5efed741d"
+    ],
+    [
+      "avoid",
+      "descriptions/coppermine/item/omni/saw_metal.json",
+      "79c245f641c8526d2e8881d954d7e045dce16ec6ed07289b6c62f969c27dcd02"
+    ]
+  ],
+  "saved": "2026-12-23T16:01:17",
+  "sha256": "6ca4094136b7ae9430ace5e6dadcbd92e430ab06b9611f9f4db34ac9751e8cd8",
+  "sheet": "coppermine-item-items.materials-silhouette-006",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "coppermine:item/omni/saw_metal",
+  "tint": true,
+  "wrap": false
+}

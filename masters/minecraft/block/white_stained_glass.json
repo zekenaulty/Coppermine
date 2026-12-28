@@ -1,0 +1,86 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "canvas": "2048x2048",
+  "cell": 9,
+  "cell_sha256": "faa6cc91e3c5e2453af0023b4832b4635f4909820bded9b66d02322632162a11",
+  "checks": {
+    "dark_intrusion": 0.0,
+    "grid": 0.47,
+    "magenta": 0.0
+  },
+  "crop": [
+    1385,
+    1385,
+    2025,
+    2025
+  ],
+  "grid": "3x3",
+  "job": "94d956731941bd2df0a4b836f9e13dea8f0ca698efe383ff218954f6ef8ab479",
+  "kind": "guided",
+  "layout": "traced: enlarged minecraft:block/white_stained_glass from minecraft_1.21.1_client.jar",
+  "object": "minecraft:block/white_stained_glass",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-block.json",
+  "prompt_sha256": "bd142d7bd6808eefbcbfeda71e6cb6da067f3c08f013966afc837aa8575bc28c",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "minecraft:block/white_stained_glass",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/glass.json",
+      "313036c94a87301ce184c808fb3aceab8d705b0443b6d847d34d976d57330865"
+    ],
+    [
+      "family",
+      "families/architecture.glass.json",
+      "daf76209d5ce622c9dd0ed9903745d72de68f594e41f09766bdbf1d30fcca558"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/block/white_stained_glass.json",
+      "e89135edbda4af6fbdc3cde8da9167a16162379585d8764c4ca800b9ebad7ddf"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/block/white_stained_glass.json",
+      "46bd7896cbbd18fd56e0c69effd3060fe3fbbb7d3ceb1924f912371aba921f1e"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/block/white_stained_glass.json",
+      "b40a58e1eed7356e46fa763caef4b444828c8ea99620367c8dd82b0783f86ae5"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/block/white_stained_glass.json",
+      "e21c5750bc1f6d90c084d1aaa8adb64cd4d75af720e0844a63484249163eb5de"
+    ]
+  ],
+  "saved": "2026-12-24T15:32:53",
+  "sha256": "6ae4551c0538ed659c6ed5476c9df661f5dcbb6dc66924ff21f66fba8bec7757",
+  "sheet": "minecraft-block-architecture.glass-guided-001",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:block/white_stained_glass",
+  "tint": false,
+  "wrap": false
+}

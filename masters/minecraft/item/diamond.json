@@ -1,0 +1,86 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "canvas": "2048x2048",
+  "cell": 9,
+  "cell_sha256": "fb5dda93451e35fa006438892f3856c45c4ba1497c257fbb9e72eaf80179e030",
+  "checks": {
+    "dark_intrusion": 0.0,
+    "grid": 1.06,
+    "magenta": 0.0
+  },
+  "crop": [
+    1385,
+    1385,
+    2025,
+    2025
+  ],
+  "grid": "3x3",
+  "job": "5fc386c5d32deb9abe75978ba3b18b4b0f38c93b490a5174d43217514e265d96",
+  "kind": "silhouette",
+  "layout": "shape only: alpha of minecraft:item/diamond from minecraft_1.21.1_client.jar",
+  "object": "minecraft:item/diamond",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-item.json",
+  "prompt_sha256": "5d4ef386ac8a0d67acd6bd719564cf7054bd44ba129fa008bb4ba42763241b4a",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "minecraft:item/diamond",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/crystal.json",
+      "830df3c362afe37f2fc0fb71c7b6f6d723b1dedb456305ee41b9aeb46ba4e59d"
+    ],
+    [
+      "family",
+      "families/items.materials.json",
+      "107e0f7a7ddf955e0cffa23af6cda7b90806cc68bdf57684f43850e7cf123506"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/item/diamond.json",
+      "5b17491d6bbbb6aff3809c0db97ac22c47a2f92922313000e94db26598104030"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/item/diamond.json",
+      "e06f1813fea15529237913128d6e82f13c27a4001447267fd634235c36617c61"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/item/diamond.json",
+      "e9bfc147d060065bbe67612785680a2da3e8fbd699ab079c5d669b5a481fb60c"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/item/diamond.json",
+      "895594fc4416fa85bc4839b1e341ef18ead87252d18c9aede72a8317739f177d"
+    ]
+  ],
+  "saved": "2026-12-24T06:52:17",
+  "sha256": "6009eeeeaaccf3a73a3600d4c4ccda496efd0759f1d6f6773390509d12170fea",
+  "sheet": "minecraft-item-items.materials-silhouette-002",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:item/diamond",
+  "tint": false,
+  "wrap": false
+}

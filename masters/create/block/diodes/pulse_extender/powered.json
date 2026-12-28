@@ -1,0 +1,101 @@
+{
+  "alpha": false,
+  "anchors": [],
+  "calibrate": 0.6,
+  "canvas": "2048x2048",
+  "cell": 3,
+  "cell_sha256": "1a1284dae9cfbe562b6549392a8e8cd2ba0ec33d4d30f30d91dd2b8b832396ee",
+  "checks": {
+    "dark_intrusion": 0.0308,
+    "grid": 2.38,
+    "magenta": 0.0
+  },
+  "crop": [
+    1385,
+    21,
+    2025,
+    661
+  ],
+  "grid": "3x3",
+  "job": "fd5913021638ece52d85790a796cf9b486f5098257f5f4356b7514eaf62b8c9e",
+  "kind": "guided",
+  "layout": "traced: enlarged create:block/diodes/pulse_extender/powered from create-1.21.1-6.0.10.jar",
+  "object": "create:block/diodes/pulse_extender/powered",
+  "origin": "create-1.21.1-6.0.10.jar",
+  "plan": "create-block.json",
+  "prompt_sha256": "671027cf435ec59122be619e3c473536934a3487e7e2be2326279e2c18a7f559",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "create:block/diodes/pulse_extender/powered",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/stone.json",
+      "9cc35d0428ad8bf0c2bc84b261fc7c89c9757f4251f243abce25e0fd00e4d516"
+    ],
+    [
+      "material",
+      "materials/iron.json",
+      "a15bb43c4222acad11863976ba055ffc1dc1ff647170932a9b47be609a42c90e"
+    ],
+    [
+      "material",
+      "materials/gold.json",
+      "232afbfb7dbbad948613f6d9028fa93c20896f933cd7dd8304086c84c57090d0"
+    ],
+    [
+      "material",
+      "materials/redstone.json",
+      "2a32cbff77877b3957547ed0dc7c29cf6eb8f5c701435fc885568bb32892712a"
+    ],
+    [
+      "family",
+      "families/mechanisms.redstone.json",
+      "3c5cd321feec61eb2db3dfe00bfbbda18566113eefe8ee6f5a7023bc8d837c9c"
+    ],
+    [
+      "object",
+      "descriptions/create/block/diodes/pulse_extender/powered.json",
+      "e327d172547c77358ec02bb8a8732c415c2e4c50509a6b6671a6a313f9db3ab4"
+    ],
+    [
+      "face",
+      "descriptions/create/block/diodes/pulse_extender/powered.json",
+      "2f2d1910d3cc29ed42526732d1860abdfd9e110b6c2ded54b8e281d023a6eb09"
+    ],
+    [
+      "preserve",
+      "descriptions/create/block/diodes/pulse_extender/powered.json",
+      "42719cbfba4664a9d8474f915b5cc422a6eec35a0783ed806962667bee3fc528"
+    ],
+    [
+      "avoid",
+      "descriptions/create/block/diodes/pulse_extender/powered.json",
+      "8b98abb51c9df89bab732768fde6d6ac58001dbd889954d63e3c67f4a42c48ea"
+    ]
+  ],
+  "saved": "2026-12-23T15:44:52",
+  "sha256": "4c4b96c038a859012293139589b4885366a31d972750b6bc2a03d335dc89314d",
+  "sheet": "create-block-mechanisms.redstone-guided-002",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "create:block/diodes/pulse_extender/powered",
+  "tint": false,
+  "wrap": false
+}

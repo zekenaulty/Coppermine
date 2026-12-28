@@ -1,0 +1,95 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.5,
+  "canvas": "2048x2048",
+  "cell": 5,
+  "cell_sha256": "214f4bfcb4bc47aa9a354064f551490feed903229456e6c1471cdab257daf2d8",
+  "checks": {
+    "dark_intrusion": 0.0027,
+    "magenta": 0.0
+  },
+  "crop": [
+    703,
+    703,
+    1343,
+    1343
+  ],
+  "grid": "3x3",
+  "job": "50d1088ffc36333ff9ea3a639346ebfc79eec5a5f247a8b971c83a273908ebbb",
+  "kind": "guided",
+  "layout": "traced: enlarged create:block/smart_pipe_2 from create-1.21.1-6.0.10.jar",
+  "object": "create:block/smart_pipe_2",
+  "origin": "create-1.21.1-6.0.10.jar",
+  "plan": "create-block.json",
+  "prompt_sha256": "555af7bf0bc7aa44e10ede9b915ee36e5f3c0ec4a00dffe95383ba49f199e8db",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "create:block/smart_pipe_2",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/copper.json",
+      "11cdc0138aafca9f29cfa4e3bd57747be637ee9d6fa6a784d16d8dd0fb8269bd"
+    ],
+    [
+      "material",
+      "materials/brass.json",
+      "7cd984435f6cf55e65b262703adee9b44398d34dac67680a30edf5db7e502123"
+    ],
+    [
+      "material",
+      "materials/andesite_alloy.json",
+      "9e630f713954d004f41b5a320b8c5ad8e560d5ecff1d574123218370e16201cf"
+    ],
+    [
+      "family",
+      "families/machinery.create.json",
+      "3f47bc5351c05e1d916dc482f2c20c0346b12ff5a69e7636f55d15e1095f4cd8"
+    ],
+    [
+      "object",
+      "descriptions/create/block/smart_pipe_2.json",
+      "31d4bba84f1190d66859c6dc4b3bb39191c87a697a4d0b671601a5b88bc13a4e"
+    ],
+    [
+      "face",
+      "descriptions/create/block/smart_pipe_2.json",
+      "ca03a54a40ef4aa88a93050fef28c9a9e69135a56945de3d12d104316da1901d"
+    ],
+    [
+      "preserve",
+      "descriptions/create/block/smart_pipe_2.json",
+      "3f495aa8d1f740175576f42c4ff01e57c05780d417912d15aa63c915cb1e5e25"
+    ],
+    [
+      "avoid",
+      "descriptions/create/block/smart_pipe_2.json",
+      "e44a03052ca579f653e373d5b13c3ea542cff6a08c453a4226455460397ae1dd"
+    ]
+  ],
+  "saved": "2026-12-23T13:51:29",
+  "sha256": "fce2e9a8eb326a348bfff21386cb7571fc2da7b5a196048477b308eb6ffd4dc2",
+  "sheet": "create-block-machinery.create-guided-029",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "create:block/smart_pipe_2",
+  "tint": false,
+  "wrap": false
+}

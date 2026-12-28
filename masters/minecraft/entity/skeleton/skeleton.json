@@ -1,0 +1,171 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "checks": {
+    "dark_intrusion": 0.0008,
+    "grid": 1.23,
+    "magenta": 0.0
+  },
+  "job": "9bb4a7b50ba1fe2d562c5c30e2a08decc5f5d3642b946ba4b28110d1f0e377f8",
+  "kind": "guided",
+  "layout": "traced: enlarged minecraft:entity/skeleton/skeleton from minecraft_1.21.1_client.jar",
+  "object": "minecraft:entity/skeleton/skeleton",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-entity.json",
+  "prompt_sha256": "c065225609ff1772c992650e4a26b4286ee32f73751f118b0b8473ee91a57724",
+  "repairs": [
+    {
+      "cells": [
+        [
+          "entity/skeleton/skeleton head top",
+          [
+            8,
+            0,
+            16,
+            8
+          ],
+          [
+            15,
+            15,
+            225,
+            225
+          ]
+        ],
+        [
+          "entity/skeleton/skeleton head bottom",
+          [
+            16,
+            0,
+            24,
+            8
+          ],
+          [
+            271,
+            15,
+            225,
+            225
+          ]
+        ],
+        [
+          "entity/skeleton/skeleton head right",
+          [
+            0,
+            8,
+            8,
+            16
+          ],
+          [
+            527,
+            15,
+            225,
+            225
+          ]
+        ],
+        [
+          "entity/skeleton/skeleton head front",
+          [
+            8,
+            8,
+            16,
+            16
+          ],
+          [
+            783,
+            15,
+            225,
+            225
+          ]
+        ],
+        [
+          "entity/skeleton/skeleton head left",
+          [
+            16,
+            8,
+            24,
+            16
+          ],
+          [
+            15,
+            271,
+            225,
+            225
+          ]
+        ],
+        [
+          "entity/skeleton/skeleton head back",
+          [
+            24,
+            8,
+            32,
+            16
+          ],
+          [
+            271,
+            271,
+            225,
+            225
+          ]
+        ]
+      ],
+      "job": "a094ea44bbcb587d8bd17b0ac6e775ff82c037a8e6f0bcc0138ac22992c20c87",
+      "mask": "5e001c84df3392d77d0419d48f2586ae08eab225b13f7cbb29b36fc46d17f288",
+      "spec": "skeleton-heads",
+      "time": "2026-12-25T08:18:25",
+      "words": "In the skeleton head bottom cell, the selected ring is the underside of the same pale, weathered bone skull as its other faces: plain bone, no purple, pink or other tint. In the stray head right and stray head left cells, paint the sides of its frost-crusted hood: the same pale icy-blue layered frost as its top and back cells, with no skull, bone, eye socket or teeth on them; the stray's skull shows only on its front face."
+    }
+  ],
+  "resource": "minecraft:entity/skeleton/skeleton",
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#guided",
+      "3f57f47f239a113544ec42e3dd07019791f21122994a3e420e15028c64f8c95c"
+    ],
+    [
+      "material",
+      "materials/bone.json",
+      "0fecea32195e8761337ace73dae71f3bafd00385133932f777bf739257af517d"
+    ],
+    [
+      "family",
+      "families/creatures.monsters.json",
+      "800daf232129ff5f33ca00380ecc0e2222d1944b793eb13d2c1d7da796fda0c7"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/entity/skeleton/skeleton.json",
+      "7dae6e358d8c0a5c58601989580630de050184653170dbc5fa7c6b3c33b45e1c"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/entity/skeleton/skeleton.json",
+      "1e7c5c5e1d214a6fb286c5237489eacb3fd6c7921d01fb76ad1bbb8265f6d239"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/entity/skeleton/skeleton.json",
+      "f86ef95926a3957318f1f4c58d507b7ec3e8d4b44d0b8a73c013eccab285bfa4"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/entity/skeleton/skeleton.json",
+      "453bbcf4ff1d2bff8a04d747138bb2b0be36300619898764fab2c4b2ba0175a4"
+    ]
+  ],
+  "saved": "2026-12-25T08:18:26",
+  "sha256": "4777bd0680f06871ae810f0810aa6d7d6f0599591fb1f47b4add02b7b62541a1",
+  "size": [
+    1024,
+    1024
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:entity/skeleton/skeleton",
+  "tint": false,
+  "wrap": false
+}

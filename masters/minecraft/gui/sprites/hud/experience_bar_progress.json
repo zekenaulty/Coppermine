@@ -1,0 +1,55 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.0,
+  "canvas": "1536x1024",
+  "cell": 5,
+  "cell_sha256": "ce3bae6f55e4621541bfaf5fb08dbf46da67c992a106f21d8266de3562a257d2",
+  "checks": {
+    "dark_intrusion": 0.0216,
+    "magenta": 0.0
+  },
+  "crop": [
+    6,
+    897,
+    1530,
+    939
+  ],
+  "grid": "1x5",
+  "job": "e67f552594aa1a92420408a371fec79fc0ce1c8628dafad976bb000dd3f62cb4",
+  "kind": "widget",
+  "layout": "none",
+  "object": null,
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "interface-pilot.json",
+  "prompt_sha256": "f98288f0d19cb8717bb565d1ff2c48db7fdf9148368857749f4f9de421205fea",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "minecraft:gui/sprites/hud/experience_bar_progress",
+  "returned": [
+    1536,
+    1024
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "9d198db5df49ee9c924da067fa8931c84a80f1a656b26d383824895f288730ed"
+    ]
+  ],
+  "saved": "2026-12-25T17:43:31",
+  "sha256": "4ccca8adc61790efff78efb58c63713bee254d1f132a445385f4cad43a746d19",
+  "sheet": "ui-widgets-1",
+  "size": [
+    1524,
+    42
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:gui/sprites/hud/experience_bar_progress",
+  "tint": false,
+  "wrap": false
+}

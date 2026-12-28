@@ -1,0 +1,95 @@
+{
+  "alpha": false,
+  "anchors": [],
+  "calibrate": 0.6,
+  "canvas": "2048x2048",
+  "cell": 1,
+  "cell_sha256": "a25b33f696a3df55d7561d3be16dce5421417a8a39f01e1ed1beb02c65fa8954",
+  "checks": {
+    "dark_intrusion": 0.0055,
+    "magenta": 0.0
+  },
+  "crop": [
+    21,
+    21,
+    661,
+    661
+  ],
+  "grid": "3x3",
+  "job": "5c8862b919ea93ded1292a2d4826e2cde1ad34153292ab4e33884daf0cbe8e7c",
+  "kind": "guided",
+  "layout": "traced: enlarged create:block/threshold_switch/level_0 from create-1.21.1-6.0.10.jar",
+  "object": "create:block/threshold_switch/level_0",
+  "origin": "create-1.21.1-6.0.10.jar",
+  "plan": "create-block.json",
+  "prompt_sha256": "1619b79659f1e3f65738cde2c704fdb50f1e124d814b3b12dd854c5810ad1554",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "create:block/threshold_switch/level_0",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/brass.json",
+      "7cd984435f6cf55e65b262703adee9b44398d34dac67680a30edf5db7e502123"
+    ],
+    [
+      "material",
+      "materials/redstone.json",
+      "2a32cbff77877b3957547ed0dc7c29cf6eb8f5c701435fc885568bb32892712a"
+    ],
+    [
+      "material",
+      "materials/stained_timber.json",
+      "cc836f05ee98d210d80549aee51a5fa64954063a4a68d7028560dd6ff1fe588b"
+    ],
+    [
+      "family",
+      "families/mechanisms.redstone.json",
+      "3c5cd321feec61eb2db3dfe00bfbbda18566113eefe8ee6f5a7023bc8d837c9c"
+    ],
+    [
+      "object",
+      "descriptions/create/block/threshold_switch/level_0.json",
+      "bb3d11828ad4bfc89249b691e94e60e953c34cb2afcd24c4df3402152d7b9f83"
+    ],
+    [
+      "face",
+      "descriptions/create/block/threshold_switch/level_0.json",
+      "2d0b261bc32f949788e33edf098a2180832d22380e6ccc687069e06c0c6f44a1"
+    ],
+    [
+      "preserve",
+      "descriptions/create/block/threshold_switch/level_0.json",
+      "1aaf15ed894a6a465ec72826192327f357c4df9ede5dedd1660e0753f91debeb"
+    ],
+    [
+      "avoid",
+      "descriptions/create/block/threshold_switch/level_0.json",
+      "d57c9840c37190ca7b9d461a9085f4b83b11fdd9f7bdef42e7138f6f8144e3e9"
+    ]
+  ],
+  "saved": "2026-12-23T13:52:12",
+  "sha256": "2816d665e23cfe47d5c32e61a322e399efcdd4b7c8c9a78737836aab23615eca",
+  "sheet": "create-block-mechanisms.redstone-guided-005",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "create:block/threshold_switch/level_0",
+  "tint": false,
+  "wrap": false
+}

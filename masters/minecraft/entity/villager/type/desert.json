@@ -1,0 +1,77 @@
+{
+  "alpha": true,
+  "anchors": [
+    "minecraft:entity/villager/villager"
+  ],
+  "calibrate": 0.6,
+  "checks": {
+    "dark_intrusion": 0.002,
+    "grid": 1.65,
+    "magenta": 0.0
+  },
+  "job": "ecf7734abd7863640e1152e85dfd2df59cd5d21de1dbd01e7b033d9f0df0d4fa",
+  "kind": "guided",
+  "layout": "traced: enlarged minecraft:entity/villager/type/desert from minecraft_1.21.1_client.jar",
+  "object": "minecraft:entity/villager/type/desert",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-entity.json",
+  "prompt_sha256": "7af62faa35f7721baf1098fcdcd4fdd52f3874da4f344eeb06f66beca76d1a43",
+  "resource": "minecraft:entity/villager/type/desert",
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#guided",
+      "3f57f47f239a113544ec42e3dd07019791f21122994a3e420e15028c64f8c95c"
+    ],
+    [
+      "material",
+      "materials/wool.json",
+      "98d4179516d36221fdae925a0a0605cbfa0b8b3b3e80c29becde701123ee67b4"
+    ],
+    [
+      "material",
+      "materials/leather.json",
+      "6cf481dbffede4207a65c52e0d076062e4d97ab6b3ef1265a7f700592181c1b3"
+    ],
+    [
+      "family",
+      "families/creatures.folk.json",
+      "f4485cf37334f0033bbad18bc576427624b6ee3fe29f72c7de58647d916793e7"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/entity/villager/type/desert.json",
+      "7ccfe7439d3f72580a0f0e6fad6fb2962d2518ea36a7cdcee97f56b00cb08527"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/entity/villager/type/desert.json",
+      "f8d1806bbf9284b609984bcb2f0ca5d3b6301c6da58f4b2c87527f3d6d495da8"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/entity/villager/type/desert.json",
+      "aee3f471d636c0cf4f6e762ca170c45ecaa7a1d04159f681bc45367451638673"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/entity/villager/type/desert.json",
+      "f520199f2c83a7dc90e8bf5e395441ac0d4010cbe775fb125b54833a7490c36a"
+    ]
+  ],
+  "saved": "2026-12-24T01:11:13",
+  "sha256": "2b35ae5ff6e51f142b5241fff8389d017df8145f758c2fbcea36d7a9f00ff580",
+  "size": [
+    1024,
+    1024
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:entity/villager/type/desert",
+  "tint": false,
+  "wrap": false
+}

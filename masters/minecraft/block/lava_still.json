@@ -1,0 +1,75 @@
+{
+  "alpha": false,
+  "anchors": [],
+  "calibrate": 0.6,
+  "checks": {
+    "dark_intrusion": 0.0,
+    "grid": 0.99,
+    "magenta": 0.0
+  },
+  "job": "66003120b4dbdb99979de1248e691ae08f70f9b966aa85e30e7f12345214fee7",
+  "kind": "tile",
+  "layout": "none",
+  "object": "minecraft:block/lava",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-block.json",
+  "prompt_sha256": "b17b8487f4c05e667021ed26c001e6a969bc52c4d3198aaefc27752301e89214",
+  "resource": "minecraft:block/lava_still",
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#tile",
+      "4fa125ed97729cd7f3771356a2c41b57d564bc0ac6b6017c3423ebdc9077694b"
+    ],
+    [
+      "material",
+      "materials/netherrack.json",
+      "71a9d14dc41a6a95858707eec1399edb40a58cf469a19ee0bc77cd3338e09546"
+    ],
+    [
+      "material",
+      "materials/gold.json",
+      "232afbfb7dbbad948613f6d9028fa93c20896f933cd7dd8304086c84c57090d0"
+    ],
+    [
+      "family",
+      "families/terrain.rock.json",
+      "05845010b149614d775c23b15285042ed41fe81f7b576d5428e38d0196f8cf1f"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/block/lava.json",
+      "32fd1bb7e80fefc05e47e8565b06a810e2f15c42e215159d1cdf887d32ef7c66"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/block/lava.json",
+      "56707a70fe9a9b914a6eefb5312856e5a90e4bf6c6176f9d346a69e13c83fec1"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/block/lava.json",
+      "b27ee4d6589b0dd50578da85e26c7a5a0de90e930b6c78e5ed8d6363eed7f1b3"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/block/lava.json",
+      "76f90c707e590e604993d644e533aa2084564e3697694f7bf5e19191509a691e"
+    ]
+  ],
+  "saved": "2026-12-25T09:21:27",
+  "sha256": "07e255aa1274749be879ad70fde8afcdacd187e5ba31b6666086356fa812ed23",
+  "size": [
+    896,
+    896
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:block/lava_still",
+  "tint": false,
+  "wrap": true
+}

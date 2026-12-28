@@ -1,0 +1,91 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "canvas": "2048x2048",
+  "cell": 8,
+  "cell_sha256": "c48415745ea16244d12e0f3c9fc2c9fea19b9ef41de4972101476cf2358dffb8",
+  "checks": {
+    "dark_intrusion": 0.0315,
+    "grid": 1.02,
+    "magenta": 0.0
+  },
+  "crop": [
+    703,
+    1385,
+    1343,
+    2025
+  ],
+  "grid": "3x3",
+  "job": "9c677f5adaa1bdcdd6556ad2df1f5014d6253ed686e687fbb84e6c3ee3f94489",
+  "kind": "silhouette",
+  "layout": "shape only: alpha of minecraft:item/bamboo_raft from minecraft_1.21.1_client.jar",
+  "object": "minecraft:item/bamboo_raft",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-item.json",
+  "prompt_sha256": "4ed4c4dcba05a9de0500a4407114055be521453543760f224d471e60fbb6778d",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "minecraft:item/bamboo_raft",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/honey_oak.json",
+      "da69e63520ac56dfcbf1c043d784b4164fdea0fbe13552fd5d06217a5379c88a"
+    ],
+    [
+      "material",
+      "materials/bark.json",
+      "8b92b511c8b5e286307731781c29f2ff4f0524fb4796af0170ef4da597ac3b92"
+    ],
+    [
+      "family",
+      "families/items.goods.json",
+      "fe38228cf4e4ad37b7834be5edbae2daa6dca16654cdb88f0f900aab11ca3756"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/item/bamboo_raft.json",
+      "0591eed0b985f524079c88bdeb9f3304928c595d08f8287d0398e90937a8aa08"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/item/bamboo_raft.json",
+      "ca9e6c7768eac3d96bac20d2b6b26e998968235f7434cb0090510b36e38c3b05"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/item/bamboo_raft.json",
+      "4ce0d1badf5e937152f5c8c3c1411979161f6298ef751e73386b59e22480b2aa"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/item/bamboo_raft.json",
+      "e1810b58867a277eafa4f4e6d816e2ce60ceb9acc6d6efd780853c19c7b3d8b8"
+    ]
+  ],
+  "saved": "2026-12-24T06:50:22",
+  "sha256": "a6a71e38eca049316e3bd2c8a514383f85ae09108e19ec914806c4dca25780ff",
+  "sheet": "minecraft-item-items.goods-silhouette-001",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:item/bamboo_raft",
+  "tint": false,
+  "wrap": false
+}

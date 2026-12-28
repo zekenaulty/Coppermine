@@ -1,0 +1,86 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "canvas": "2048x2048",
+  "cell": 9,
+  "cell_sha256": "10dbab8a832fc67e29c4ec52230386887c08c427bec81ba63312f8bd2535bd54",
+  "checks": {
+    "dark_intrusion": 0.0,
+    "grid": 1.13,
+    "magenta": 0.0
+  },
+  "crop": [
+    1385,
+    1385,
+    2025,
+    2025
+  ],
+  "grid": "3x3",
+  "job": "d12079c78b1fcd46fc57ca9b4f3cb9d636e00d9a5e18a6383758b6f51e4740e0",
+  "kind": "silhouette",
+  "layout": "shape only: alpha of minecraft:block/big_dripleaf_side from minecraft_1.21.1_client.jar",
+  "object": "minecraft:block/big_dripleaf",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-block.json",
+  "prompt_sha256": "4fbead907d245df8adf37438635cdf0a6a7e2becb39890f868c64060d6fe49a1",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "minecraft:block/big_dripleaf_side",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/foliage.json",
+      "cd67f409b3b28669f05f8d21407f5b49cb541c62ecbf99162de49ee11c4ac836"
+    ],
+    [
+      "family",
+      "families/flora.plants.json",
+      "c627ca4b7b2aae1f7cb1ba376ae57b44248b860c13ed221521cc6c6b14973d3c"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/block/big_dripleaf.json",
+      "6756767188e727832ad315a9a543f47cdb40c73c8ba47a1b93f640608ddaa2ed"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/block/big_dripleaf.json",
+      "cec4a20fc0ce1cf80dd175216acd9e071ec37d1290792c9afa79ff2b02db0831"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/block/big_dripleaf.json",
+      "056dc2f557da69cc36c0d88fe3cd30193bc7b385227ed787d7d2e7f69f6bb2ab"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/block/big_dripleaf.json",
+      "2630fd9025c9b45272f8ef489e8669658accaf9bbdb45313239c3fa03ad63176"
+    ]
+  ],
+  "saved": "2026-12-24T00:59:55",
+  "sha256": "e0cde3b64373dbed5a754ab1620ddc9c064f274b22b325410e1228dbca96acc3",
+  "sheet": "minecraft-block-flora.plants-silhouette-002",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:block/big_dripleaf_side",
+  "tint": false,
+  "wrap": false
+}

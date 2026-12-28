@@ -1,0 +1,91 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "canvas": "2048x2048",
+  "cell": 1,
+  "cell_sha256": "a9407584a6421d39c313727f2b3f50dcb30abd8f8574134219a3773cbdc0dcc4",
+  "checks": {
+    "dark_intrusion": 0.0006,
+    "grid": 1.51,
+    "magenta": 0.0
+  },
+  "crop": [
+    21,
+    21,
+    661,
+    661
+  ],
+  "grid": "3x3",
+  "job": "e151da237e55ef8448a445fe972162defd2169aeda27767bb63bc9269e41d9e4",
+  "kind": "silhouette",
+  "layout": "shape only: alpha of minecraft:item/bamboo_sign from minecraft_1.21.1_client.jar",
+  "object": "minecraft:block/bamboo_sign",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-block.json",
+  "prompt_sha256": "79ba27a1475c424a351f19583c8a1597d59f4cebafd454331a0c9a895fe69925",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "minecraft:item/bamboo_sign",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/honey_oak.json",
+      "da69e63520ac56dfcbf1c043d784b4164fdea0fbe13552fd5d06217a5379c88a"
+    ],
+    [
+      "material",
+      "materials/stained_timber.json",
+      "cc836f05ee98d210d80549aee51a5fa64954063a4a68d7028560dd6ff1fe588b"
+    ],
+    [
+      "family",
+      "families/items.goods.json",
+      "fe38228cf4e4ad37b7834be5edbae2daa6dca16654cdb88f0f900aab11ca3756"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/block/bamboo_sign.json",
+      "bec680b9873a49fb3f6e336d7957d18aa14a18d3025006825e85a06eea4a75b7"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/block/bamboo_sign.json",
+      "4b8bbff02d709046504af1573b09ede7b5c984303489edc562638a292052ea99"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/block/bamboo_sign.json",
+      "23858f7419c7602beee5e075c1426428b4f056308972bf9e8268e8739e629279"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/block/bamboo_sign.json",
+      "1f801043f63fdfddfbf9992d76b79beeec91fdd2a38b514bb49c6807cd3ef990"
+    ]
+  ],
+  "saved": "2026-12-24T03:37:13",
+  "sha256": "894364d7170404adcd556500934026a8d4899c4d99efa4d9bc5b315ecd5eeb1a",
+  "sheet": "minecraft-block-items.goods-silhouette-003",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:item/bamboo_sign",
+  "tint": false,
+  "wrap": false
+}

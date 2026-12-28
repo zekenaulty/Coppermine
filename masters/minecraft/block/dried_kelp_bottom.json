@@ -1,0 +1,86 @@
+{
+  "alpha": false,
+  "anchors": [],
+  "calibrate": 0.6,
+  "canvas": "2048x2048",
+  "cell": 1,
+  "cell_sha256": "e11c696bdaf6515cc3a91d62395a03fa37f45edc66e4396a39c161dfcbb55ca1",
+  "checks": {
+    "dark_intrusion": 0.0018,
+    "grid": 1.23,
+    "magenta": 0.0025
+  },
+  "crop": [
+    21,
+    21,
+    661,
+    661
+  ],
+  "grid": "3x3",
+  "job": "1cb6f3dbd2da76d4cb5bc4040ade6fff27c72bb27d26fc33d4b5cb65415517f9",
+  "kind": "guided",
+  "layout": "traced: enlarged minecraft:block/dried_kelp_bottom from minecraft_1.21.1_client.jar",
+  "object": "minecraft:block/dried_kelp_bottom",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-block.json",
+  "prompt_sha256": "9e3f11bdd4f2fe11f8bc12d994997405f813b3eee181478d27c6a12890a334f7",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "minecraft:block/dried_kelp_bottom",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/organic.json",
+      "3f65a9e51304f74fc3789e2ec15919faa3f857d4358f4325303ca1fb5de6adf2"
+    ],
+    [
+      "family",
+      "families/flora.blocks.json",
+      "89fa0c4ce0cfc4144418614e37bde1e14ca9a168a49a7ceec01ccc1573f84435"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/block/dried_kelp_bottom.json",
+      "f415efd5514c49c253175d3edee1ae3f15f05a870d619c0f6c7bd85aad8c8bba"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/block/dried_kelp_bottom.json",
+      "8ef03481edb7bb51d3808ed82610ba2f23f5912cbbf5b8b1289e20803c12a1b8"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/block/dried_kelp_bottom.json",
+      "f31ed5939fb94faab04a77465dd79b8432c108db4ed626592f8aded745e7a42d"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/block/dried_kelp_bottom.json",
+      "d1357c0941729eafaa4cf98712aeb080f1af6b0f4a2b20504ce2c6ad496d109b"
+    ]
+  ],
+  "saved": "2026-12-24T15:34:56",
+  "sha256": "ac5af979d1b985be3f846d130404ebddd85aa0827512836ae094a2d0439e7266",
+  "sheet": "minecraft-block-flora.blocks-guided-003",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:block/dried_kelp_bottom",
+  "tint": false,
+  "wrap": false
+}

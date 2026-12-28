@@ -1,0 +1,83 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "checks": {
+    "dark_intrusion": 0.0005,
+    "face": {
+      "head": [
+        0.713,
+        0.713,
+        0,
+        0
+      ]
+    },
+    "grid": 3.07,
+    "magenta": 0.0
+  },
+  "job": "d3d4d8fff97ab1abea4eab8ba7d734d8a283531eeec06a83bce95cbe04981c59",
+  "kind": "guided",
+  "layout": "face-work sheet: faces of minecraft:entity/rabbit/white_splotched from minecraft_1.21.1_client.jar, packed back to their UVs",
+  "object": "minecraft:entity/rabbit/white_splotched",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-entity.json",
+  "prompt_sha256": "1106b6fa9c4257cc97fc02dedae4dbee60991ae172fde6310dfa10fae71213b0",
+  "resource": "minecraft:entity/rabbit/white_splotched",
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#facesheet",
+      "634de95f650ecf3c24ed29a2c3dd3814dd4cfd7e93f980c1f73717930b8ed071"
+    ],
+    [
+      "material",
+      "materials/wool.json",
+      "98d4179516d36221fdae925a0a0605cbfa0b8b3b3e80c29becde701123ee67b4"
+    ],
+    [
+      "material",
+      "materials/hide.json",
+      "c855671f1338fd5f37ffa47d3ed9063059b5fc63df32cd063879e86298c0740a"
+    ],
+    [
+      "family",
+      "families/creatures.beasts.json",
+      "c0573554242d6511c23f307f4912a1c23ce6a30873ec076928e625082489c60f"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/entity/rabbit/white_splotched.json",
+      "73edb26cea5e41fe3519d78bce6a639a474ed7cde72a4930963339dea4b8bc50"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/entity/rabbit/white_splotched.json",
+      "32c648b7f41aefb05dd3547465baa2b73fb4148df512fe5a1cc830a76412000a"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/entity/rabbit/white_splotched.json",
+      "c0074718e33317d27aa5899336dec3baeefb59fffed7e2ab8a9cb062a2def6d9"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/entity/rabbit/white_splotched.json",
+      "5f0a7a48f7dee14642ae5238458fda47c5585dc6181573f65b3e3d418762febe"
+    ]
+  ],
+  "saved": "2026-12-25T04:04:52",
+  "sha256": "ee5ad55a7f5f8da6c1c161c4a44d320c3b9a67174723b4e71cd00072d9a90e69",
+  "size": [
+    1024,
+    1024
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:entity/rabbit/white_splotched",
+  "tint": false,
+  "wrap": false
+}

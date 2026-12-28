@@ -1,0 +1,91 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "canvas": "2048x2048",
+  "cell": 9,
+  "cell_sha256": "d14b31e157dab68c05f006f762c893cf06dd90e9f352739f5f3b5a70d5bd19a7",
+  "checks": {
+    "dark_intrusion": 0.0028,
+    "grid": 0.97,
+    "magenta": 0.0
+  },
+  "crop": [
+    1385,
+    1385,
+    2025,
+    2025
+  ],
+  "grid": "3x3",
+  "job": "e832a9d1330cb055427fb529fcd6547e637e2ebd4aa26f794721335ade5eb4b0",
+  "kind": "silhouette",
+  "layout": "shape only: alpha of create:item/crushed_raw_lead from create-1.21.1-6.0.10.jar",
+  "object": "create:item/crushed_raw_lead",
+  "origin": "create-1.21.1-6.0.10.jar",
+  "plan": "create-item.json",
+  "prompt_sha256": "f833b9c895a16ad985b893681025c7605bde1298c080b3de3425ea3934cabdee",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "create:item/crushed_raw_lead",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/stone.json",
+      "9cc35d0428ad8bf0c2bc84b261fc7c89c9757f4251f243abce25e0fd00e4d516"
+    ],
+    [
+      "material",
+      "materials/iron.json",
+      "a15bb43c4222acad11863976ba055ffc1dc1ff647170932a9b47be609a42c90e"
+    ],
+    [
+      "family",
+      "families/items.materials.json",
+      "107e0f7a7ddf955e0cffa23af6cda7b90806cc68bdf57684f43850e7cf123506"
+    ],
+    [
+      "object",
+      "descriptions/create/item/crushed_raw_lead.json",
+      "da86f9d456f49780dee107cc6b6fdc7a5a189bc76978ff03fb5d04d8a1e3fe41"
+    ],
+    [
+      "face",
+      "descriptions/create/item/crushed_raw_lead.json",
+      "ec8d55022b0c9a467f8333a1acbfbb55e87abb3b63d2fb0d2fd6f829f7169892"
+    ],
+    [
+      "preserve",
+      "descriptions/create/item/crushed_raw_lead.json",
+      "f59e55454b29c89f7bf6e3c57793082593dd60c8b97a51d3ccaa37b284a8b0f8"
+    ],
+    [
+      "avoid",
+      "descriptions/create/item/crushed_raw_lead.json",
+      "967a2d0048e26e9087a4c5d5ef6828030cd8ef8d7c1675ab5b26d75505f6d3d0"
+    ]
+  ],
+  "saved": "2026-12-23T16:12:39",
+  "sha256": "a9e37354946e3cbe3cfcfd4048fb059b2b6035dde12d7cbe08f9b8c90d13001b",
+  "sheet": "create-item-items.materials-silhouette-002",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "create:item/crushed_raw_lead",
+  "tint": false,
+  "wrap": false
+}

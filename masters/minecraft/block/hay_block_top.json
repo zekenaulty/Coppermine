@@ -1,0 +1,91 @@
+{
+  "alpha": false,
+  "anchors": [],
+  "calibrate": 0.6,
+  "canvas": "2048x2048",
+  "cell": 5,
+  "cell_sha256": "2ef0a69261367cbdf2268c3692af7bac4c30e67de33d4d360078e69214d2ca19",
+  "checks": {
+    "dark_intrusion": 0.0,
+    "grid": 1.04,
+    "magenta": 0.0
+  },
+  "crop": [
+    703,
+    703,
+    1343,
+    1343
+  ],
+  "grid": "3x3",
+  "job": "1cb6f3dbd2da76d4cb5bc4040ade6fff27c72bb27d26fc33d4b5cb65415517f9",
+  "kind": "guided",
+  "layout": "traced: enlarged minecraft:block/hay_block_top from minecraft_1.21.1_client.jar",
+  "object": "minecraft:block/hay_block",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-block.json",
+  "prompt_sha256": "9e3f11bdd4f2fe11f8bc12d994997405f813b3eee181478d27c6a12890a334f7",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "minecraft:block/hay_block_top",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/organic.json",
+      "3f65a9e51304f74fc3789e2ec15919faa3f857d4358f4325303ca1fb5de6adf2"
+    ],
+    [
+      "material",
+      "materials/stained_timber.json",
+      "cc836f05ee98d210d80549aee51a5fa64954063a4a68d7028560dd6ff1fe588b"
+    ],
+    [
+      "family",
+      "families/flora.blocks.json",
+      "89fa0c4ce0cfc4144418614e37bde1e14ca9a168a49a7ceec01ccc1573f84435"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/block/hay_block.json",
+      "f21f35a3b64323ba0f0ed3072bb01cd908db5820325024f301e9e39ffd6d2d9c"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/block/hay_block.json",
+      "52c9a848616d18de65615c3ce7efba5161036e60f1ea7e8dd77fa6a6752648fc"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/block/hay_block.json",
+      "090e20a040bd43d3956493d0eb3e1111e97401c95b33b43606a5bff572b9a829"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/block/hay_block.json",
+      "2ba198fa9f0c9b1e1a1760910b310270ed5ccf6d27958fb7b634eab3a45ae929"
+    ]
+  ],
+  "saved": "2026-12-24T15:34:57",
+  "sha256": "4ff287f0cf2f2bb257df0ac1af59ce325782bfb4d1d571f6a420d81f43b33b50",
+  "sheet": "minecraft-block-flora.blocks-guided-003",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:block/hay_block_top",
+  "tint": false,
+  "wrap": false
+}

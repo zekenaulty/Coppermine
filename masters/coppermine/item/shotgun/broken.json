@@ -1,0 +1,65 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.0,
+  "checks": {
+    "dark_intrusion": 0.0046,
+    "grid": 1.01,
+    "magenta": 0.0
+  },
+  "job": "5c44944e9f23598d29b840ea32d5d3ce78ce29bdfbe69347f248cabc3e34b8bc",
+  "kind": "silhouette",
+  "layout": "shape only: alpha of coppermine:item/shotgun/broken from coppermine",
+  "object": "coppermine:item/shotgun/broken",
+  "origin": "coppermine",
+  "plan": "coppermine-item.json",
+  "prompt_sha256": "b5237792d1fe75c1394ffca492c3a14c4b6f2dbb77e65336d0a90e60d3daad1d",
+  "resource": "coppermine:item/shotgun/broken",
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#silhouette",
+      "22c2c27e0e11e7b66cb0e124b911e1a4cb34a2c7320eac7053bae8260ee878a8"
+    ],
+    [
+      "material",
+      "materials/forged_iron.json",
+      "5f37adbc6eb5eac70f7d392fa67fe2ffe724f1e4074a74facb3db9e632442468"
+    ],
+    [
+      "material",
+      "materials/leather.json",
+      "6cf481dbffede4207a65c52e0d076062e4d97ab6b3ef1265a7f700592181c1b3"
+    ],
+    [
+      "family",
+      "families/items.tools.json",
+      "8cf230c1e5f9265dee78f9ff918d6b4d7a562110c4259fe448297c70a5dd6d68"
+    ],
+    [
+      "face",
+      "descriptions/coppermine/item/shotgun/broken.json",
+      "edee1a4a2f90c6648e13e6d91ce22d8255edaff5f2e3d75d3ddb22e42f1b6ac5"
+    ],
+    [
+      "avoid",
+      "descriptions/coppermine/item/shotgun/broken.json",
+      "c8d9b6624d425f7702e78dca5033269354f9058197a789c5071df63f607b573a"
+    ]
+  ],
+  "saved": "2026-12-23T16:00:33",
+  "sha256": "0093634e7c7c68426139a45ea41f3613e5b31519db44905b6fabd86fc5be67eb",
+  "size": [
+    1024,
+    1024
+  ],
+  "style": "copper-canvas",
+  "target": "coppermine:item/shotgun/broken",
+  "tint": false,
+  "wrap": false
+}

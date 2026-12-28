@@ -1,0 +1,86 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "canvas": "2048x2048",
+  "cell": 6,
+  "cell_sha256": "1aa47c6f4ef40a001fa692ff1c527d9b18138ee55b079d925fd09fb8c9904564",
+  "checks": {
+    "dark_intrusion": 0.0,
+    "grid": 1.25,
+    "magenta": 0.0
+  },
+  "crop": [
+    1385,
+    703,
+    2025,
+    1343
+  ],
+  "grid": "3x3",
+  "job": "9b82858a321994df24f466b7fd233dcacef11ef10ea2d754890b1cc21355a618",
+  "kind": "silhouette",
+  "layout": "shape only: alpha of create:item/brass_sheet from create-1.21.1-6.0.10.jar",
+  "object": "create:item/brass_sheet",
+  "origin": "create-1.21.1-6.0.10.jar",
+  "plan": "create-item.json",
+  "prompt_sha256": "75e47d49e732dae076b78a5c191b1a3388456ec19d62a32d6116c55aef0d3ba0",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "create:item/brass_sheet",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/brass.json",
+      "7cd984435f6cf55e65b262703adee9b44398d34dac67680a30edf5db7e502123"
+    ],
+    [
+      "family",
+      "families/items.materials.json",
+      "107e0f7a7ddf955e0cffa23af6cda7b90806cc68bdf57684f43850e7cf123506"
+    ],
+    [
+      "object",
+      "descriptions/create/item/brass_sheet.json",
+      "db02359aff30882498be12db4dfb3c6d2aa7d11259c2f71d87197cb66720bc86"
+    ],
+    [
+      "face",
+      "descriptions/create/item/brass_sheet.json",
+      "1eb9d017cc42deb5a68509ccc30fc733da79a4b0e6caeb534c3db94a46528da7"
+    ],
+    [
+      "preserve",
+      "descriptions/create/item/brass_sheet.json",
+      "250f9edd657f8b5b38ba3bafcfb5238c15d6689d2e0a549eb366057b2cc0586d"
+    ],
+    [
+      "avoid",
+      "descriptions/create/item/brass_sheet.json",
+      "eabbd1e9b044c7e2eba63bcbbd18ac22ba89a1fde45683d29c3bfa295ea2a572"
+    ]
+  ],
+  "saved": "2026-12-23T16:12:33",
+  "sha256": "fc33883ab16bec53ced7f09fe69562c67a0fe8b036ef5f007f44bd5a74c68ff2",
+  "sheet": "create-item-items.materials-silhouette-001",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "create:item/brass_sheet",
+  "tint": false,
+  "wrap": false
+}

@@ -1,0 +1,75 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "checks": {
+    "dark_intrusion": 0.001,
+    "grid": 1.02,
+    "magenta": 0.002
+  },
+  "job": "1b3e75869e6e55c08134ca742765623cfcdfae13b0430d76e0b147b10b544a4e",
+  "kind": "silhouette",
+  "layout": "shape only: alpha of minecraft:item/pointed_dripstone from minecraft_1.21.1_client.jar",
+  "object": "minecraft:block/pointed_dripstone",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-block.json",
+  "prompt_sha256": "7c71e7356d82cbcac765a3db354727c1f18963d6ac2072ee8d8af1940e7ff768",
+  "resource": "minecraft:item/pointed_dripstone",
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#silhouette",
+      "22c2c27e0e11e7b66cb0e124b911e1a4cb34a2c7320eac7053bae8260ee878a8"
+    ],
+    [
+      "material",
+      "materials/stone.json",
+      "9cc35d0428ad8bf0c2bc84b261fc7c89c9757f4251f243abce25e0fd00e4d516"
+    ],
+    [
+      "material",
+      "materials/soil.json",
+      "e37bf869b65a2d2413945c6c52227b9886b220dd5a8d8793c50d1273df0383b1"
+    ],
+    [
+      "family",
+      "families/terrain.rock.json",
+      "05845010b149614d775c23b15285042ed41fe81f7b576d5428e38d0196f8cf1f"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/block/pointed_dripstone.json",
+      "a8e33fabe57d9172679f92503b254a1bfb810d3fa7b3a7ee67550f67be85c3b0"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/block/pointed_dripstone.json",
+      "e9cabb796d0d1b55d9f77e2ce8f6f34fffe688ce5d36853990d3fccc39ec4d53"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/block/pointed_dripstone.json",
+      "7d78e9005bed0f97b06b3650092e19ee8b015d1b35a24349e50086bc26cb7469"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/block/pointed_dripstone.json",
+      "2241fb3900a11e651cbacdd73244670e90e29f2e6e5ff9af8cc4aad07d0d69ee"
+    ]
+  ],
+  "saved": "2026-12-24T14:22:59",
+  "sha256": "738aa4167c4f9ef4b3f9fd0b80aa7ae37aacb02a19fa48eb2b25cf3fbfec0745",
+  "size": [
+    1024,
+    1024
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:item/pointed_dripstone",
+  "tint": false,
+  "wrap": false
+}

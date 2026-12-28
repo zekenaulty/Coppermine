@@ -1,0 +1,77 @@
+{
+  "alpha": true,
+  "anchors": [
+    "minecraft:entity/chest/normal"
+  ],
+  "calibrate": 0.6,
+  "checks": {
+    "dark_intrusion": 0.0051,
+    "grid": 1.17,
+    "magenta": 0.0
+  },
+  "job": "817ab8d115ed6d0f544b82fc5c74921883f78e1deb5cbae8f5b37a778bd9f857",
+  "kind": "guided",
+  "layout": "traced: enlarged minecraft:entity/chest/normal_left from minecraft_1.21.1_client.jar",
+  "object": "minecraft:entity/chest/normal_left",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-entity.json",
+  "prompt_sha256": "b22418e9c0022956a0aa41adbbf4f27c4adbe8023c08f5987c7bd154b8b5a31a",
+  "resource": "minecraft:entity/chest/normal_left",
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#guided",
+      "3f57f47f239a113544ec42e3dd07019791f21122994a3e420e15028c64f8c95c"
+    ],
+    [
+      "material",
+      "materials/honey_oak.json",
+      "da69e63520ac56dfcbf1c043d784b4164fdea0fbe13552fd5d06217a5379c88a"
+    ],
+    [
+      "material",
+      "materials/forged_iron.json",
+      "5f37adbc6eb5eac70f7d392fa67fe2ffe724f1e4074a74facb3db9e632442468"
+    ],
+    [
+      "family",
+      "families/architecture.models.json",
+      "9b853edef624dcfe71a726f25365e4561a1baae2a2cfd9216b02727bfd6e30e0"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/entity/chest/normal_left.json",
+      "d3d29b1b1aeb2b445dd1114c45bb71a3823c30c8d31deb2411e5631ae978e957"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/entity/chest/normal_left.json",
+      "b79f0888f887a5468223137b853685960aba26265b521367f79923af6a4bd509"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/entity/chest/normal_left.json",
+      "b4ef8b02f17a232b414bb6cfce7b2831f68be7f33b07f2a94ffc8cf4e7512715"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/entity/chest/normal_left.json",
+      "5563b91b75f5c82ba7e1d0a66cc76f378f75bdcde6cac18a8232244fc6026e82"
+    ]
+  ],
+  "saved": "2026-12-24T01:10:08",
+  "sha256": "c45aebc92bbec60e2e5f088f365b311c4f3dce9c7c82097b2e997b37cccf25ac",
+  "size": [
+    1024,
+    1024
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:entity/chest/normal_left",
+  "tint": false,
+  "wrap": false
+}

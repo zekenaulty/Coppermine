@@ -1,0 +1,96 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "canvas": "2048x2048",
+  "cell": 4,
+  "cell_sha256": "47e71336529c86c649a0ca0e32235324a4ccb7a7511943aeff6218795d746eec",
+  "checks": {
+    "dark_intrusion": 0.0014,
+    "grid": 1.13,
+    "magenta": 0.0
+  },
+  "crop": [
+    21,
+    703,
+    661,
+    1343
+  ],
+  "grid": "3x3",
+  "job": "fd80442ecd03f041a45f6d814df995434b0dbfe14cbfe4325d9cfa2bd09fe6d7",
+  "kind": "silhouette",
+  "layout": "shape only: alpha of create:item/unprocessed_obsidian_sheet from create-1.21.1-6.0.10.jar",
+  "object": "create:item/unprocessed_obsidian_sheet",
+  "origin": "create-1.21.1-6.0.10.jar",
+  "plan": "create-item.json",
+  "prompt_sha256": "3933c306d706eaeda36cfb722565211514d17e51311f53b5df95a215d7fd360a",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "create:item/unprocessed_obsidian_sheet",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/stone.json",
+      "9cc35d0428ad8bf0c2bc84b261fc7c89c9757f4251f243abce25e0fd00e4d516"
+    ],
+    [
+      "material",
+      "materials/slate.json",
+      "74ae63240dd73d6d03b8dc88e27246aae9b43db6d9ff929239b7ac1e9009af45"
+    ],
+    [
+      "material",
+      "materials/andesite_alloy.json",
+      "9e630f713954d004f41b5a320b8c5ad8e560d5ecff1d574123218370e16201cf"
+    ],
+    [
+      "family",
+      "families/items.materials.json",
+      "107e0f7a7ddf955e0cffa23af6cda7b90806cc68bdf57684f43850e7cf123506"
+    ],
+    [
+      "object",
+      "descriptions/create/item/unprocessed_obsidian_sheet.json",
+      "f0294cb6ba74c1b6dddaac43bd15dee423f6bd45523113f78216ae7d953ec0e6"
+    ],
+    [
+      "face",
+      "descriptions/create/item/unprocessed_obsidian_sheet.json",
+      "f21306381b0729e2550992530d0f74a23f7a6587a7c2bff54da6f9b1f316922f"
+    ],
+    [
+      "preserve",
+      "descriptions/create/item/unprocessed_obsidian_sheet.json",
+      "229b5adb0e0f53664f10c1235f6de99f0aca62ae9d8837abed78810a23db22dd"
+    ],
+    [
+      "avoid",
+      "descriptions/create/item/unprocessed_obsidian_sheet.json",
+      "c2888718c20f3ce92b4910f8a9ab0b3c117e002d569c49461de8df03a1a06e48"
+    ]
+  ],
+  "saved": "2026-12-23T16:12:50",
+  "sha256": "7518fdcf2b617b8bb6fc618f92f06b09e9d803ee5294897af0cde88c0f064036",
+  "sheet": "create-item-items.materials-silhouette-005",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "create:item/unprocessed_obsidian_sheet",
+  "tint": false,
+  "wrap": false
+}

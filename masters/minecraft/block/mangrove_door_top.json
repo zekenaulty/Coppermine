@@ -1,0 +1,85 @@
+{
+  "alpha": false,
+  "anchors": [],
+  "calibrate": 0.6,
+  "checks": {
+    "dark_intrusion": 0.0136,
+    "grid": 0.77,
+    "magenta": 0.0
+  },
+  "job": "5dbbe212589db3d4efac9f8207047a42b1e865d4889fe047d9117ed02e65bc8d",
+  "kind": "door",
+  "layout": "shape only: alpha of minecraft:block/mangrove_door_top from minecraft_1.21.1_client.jar",
+  "object": "minecraft:block/mangrove_door",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-block.json",
+  "prompt_sha256": "218ea54996361425f82749ed61b71f6fb39a13dbe8e5d5f6bee87c5c5afae64f",
+  "resource": "minecraft:block/mangrove_door_top",
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#door_silhouette",
+      "aecad09e58b4aa24553d52efc9d256eff6536d1aae84f69ce9f45ffecdd3bad4"
+    ],
+    [
+      "material",
+      "materials/honey_oak.json",
+      "da69e63520ac56dfcbf1c043d784b4164fdea0fbe13552fd5d06217a5379c88a"
+    ],
+    [
+      "material",
+      "materials/stained_timber.json",
+      "cc836f05ee98d210d80549aee51a5fa64954063a4a68d7028560dd6ff1fe588b"
+    ],
+    [
+      "material",
+      "materials/forged_iron.json",
+      "5f37adbc6eb5eac70f7d392fa67fe2ffe724f1e4074a74facb3db9e632442468"
+    ],
+    [
+      "family",
+      "families/architecture.doors.json",
+      "0a917ceeb7cd9783f9c8877a0e00198f55039c0befbe31c939802b02e076acf2"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/block/mangrove_door.json",
+      "09bce04c293b6a4e469e801baa9d3f3e4bff4217cdd65112b5a710774279d6d2"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/block/mangrove_door.json",
+      "4abcbd52964ac20448c7de162d8603e8034ae5c3d00a9d0013000680d786defe"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/block/mangrove_door.json",
+      "5d72c061870f1dc25831ef4779adc9747a435d0b9183f298714d1f1f5c87c748"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/block/mangrove_door.json",
+      "f10717cd562131226e3ab04dba3eea3044705d7a12f29571b9bb42ac751692a6"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/block/mangrove_door.json",
+      "825a972277b4d1dcc9d4b66ca2a5f3605e5a8c6021cf02947c4b23d73d16df7a"
+    ]
+  ],
+  "saved": "2026-12-24T13:45:58",
+  "sha256": "49c1f44a58c9b29c3470f6208100c0a12ae1fdbf8a44959eaa7a069adb422b43",
+  "size": [
+    1024,
+    1024
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:block/mangrove_door_top",
+  "tint": false,
+  "wrap": false
+}

@@ -1,0 +1,91 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "canvas": "2048x2048",
+  "cell": 1,
+  "cell_sha256": "99c62a3db8159b9f96f48330813b63f25bb5028073d33116a22e130e990e45e7",
+  "checks": {
+    "dark_intrusion": 0.0183,
+    "grid": 1.25,
+    "magenta": 0.0
+  },
+  "crop": [
+    21,
+    21,
+    661,
+    661
+  ],
+  "grid": "3x3",
+  "job": "cb74855e6ad77e3613bdc2f068f63fb62a18727fa18268ffadfd14a0b61767ad",
+  "kind": "guided",
+  "layout": "traced: enlarged create:block/palettes/crimson_window from create-1.21.1-6.0.10.jar",
+  "object": "create:block/crimson_window",
+  "origin": "create-1.21.1-6.0.10.jar",
+  "plan": "create-block.json",
+  "prompt_sha256": "636a2f8bd1d095fb07698712078cccd1f7d94898edd901b48352b41528aa1087",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "create:block/palettes/crimson_window",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/glass.json",
+      "313036c94a87301ce184c808fb3aceab8d705b0443b6d847d34d976d57330865"
+    ],
+    [
+      "material",
+      "materials/honey_oak.json",
+      "da69e63520ac56dfcbf1c043d784b4164fdea0fbe13552fd5d06217a5379c88a"
+    ],
+    [
+      "family",
+      "families/architecture.glass.json",
+      "daf76209d5ce622c9dd0ed9903745d72de68f594e41f09766bdbf1d30fcca558"
+    ],
+    [
+      "object",
+      "descriptions/create/block/crimson_window.json",
+      "f98853c838c5fc1661a2692c84c0eaec5121554ef55e26b97070c308eeba3c35"
+    ],
+    [
+      "face",
+      "descriptions/create/block/crimson_window.json",
+      "035d04317ec37e6595c32f0dd2353a4a8f051fb6ac39564085c6f4a059b32759"
+    ],
+    [
+      "preserve",
+      "descriptions/create/block/crimson_window.json",
+      "4fbb52edfa3fc09c3bbd78bb7d0f4abb9f4e4550a54741ada2d2d90698b337cd"
+    ],
+    [
+      "avoid",
+      "descriptions/create/block/crimson_window.json",
+      "2ad1d868d3f1b4877fc9a73e79fc56eaf593fdef6c67e4c94eb37a3225886705"
+    ]
+  ],
+  "saved": "2026-12-23T15:42:25",
+  "sha256": "cd4cdd540ffb6936ea700dfd15ab48611f25889c4dd8d80de25c0d244db8ecc2",
+  "sheet": "create-block-architecture.glass-guided-002",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "create:block/palettes/crimson_window",
+  "tint": false,
+  "wrap": false
+}

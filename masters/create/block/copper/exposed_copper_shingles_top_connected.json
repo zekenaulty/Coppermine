@@ -1,0 +1,91 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "canvas": "2048x2048",
+  "cell": 5,
+  "cell_sha256": "b1c539fc99171e7df0713fc9c663dbbc14f8888deb0b7c2f1cfc6e64f0f239dd",
+  "checks": {
+    "dark_intrusion": 0.0,
+    "grid": 1.01,
+    "magenta": 0.0
+  },
+  "crop": [
+    703,
+    703,
+    1343,
+    1343
+  ],
+  "grid": "3x3",
+  "job": "9799a09d89e814d1517aee974d2edbfea22f39ff79805685c0e74dca778291c5",
+  "kind": "guided",
+  "layout": "traced: enlarged create:block/copper/exposed_copper_shingles_top_connected from create-1.21.1-6.0.10.jar",
+  "object": "create:block/copper/exposed_copper_shingles_top_connected",
+  "origin": "create-1.21.1-6.0.10.jar",
+  "plan": "create-block.json",
+  "prompt_sha256": "80918c50942c83e92924437f9d8a8734b1e6350a59f8ba4c959c099ba4565a93",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "create:block/copper/exposed_copper_shingles_top_connected",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/copper.json",
+      "11cdc0138aafca9f29cfa4e3bd57747be637ee9d6fa6a784d16d8dd0fb8269bd"
+    ],
+    [
+      "material",
+      "materials/andesite_alloy.json",
+      "9e630f713954d004f41b5a320b8c5ad8e560d5ecff1d574123218370e16201cf"
+    ],
+    [
+      "family",
+      "families/architecture.metal.json",
+      "706fdc5c9446522813eee648cc041f72419913c43f43328c42678e30b4ef7c02"
+    ],
+    [
+      "object",
+      "descriptions/create/block/copper/exposed_copper_shingles_top_connected.json",
+      "887ae2384e8e5e356a13fbf7ded5bdee4b6a5f2532b6c127bd121707f278f622"
+    ],
+    [
+      "face",
+      "descriptions/create/block/copper/exposed_copper_shingles_top_connected.json",
+      "9e586f1eba34174d81dcd883dc5d99b606a7c97118749521de9f90779db8f845"
+    ],
+    [
+      "preserve",
+      "descriptions/create/block/copper/exposed_copper_shingles_top_connected.json",
+      "84516e7d60597c7fe4ef7dfb97deb0e8c7ee54f4d9856cb8774728229389db0d"
+    ],
+    [
+      "avoid",
+      "descriptions/create/block/copper/exposed_copper_shingles_top_connected.json",
+      "cd05959050d111a4de295ab138fb0335a897a12287a0f4b5a10fbbdfa3613e28"
+    ]
+  ],
+  "saved": "2026-12-23T15:42:39",
+  "sha256": "9ebda71ae80b06bf3f5b8da3515f3b8946f2210370a5fea5e8456bf0228d9637",
+  "sheet": "create-block-architecture.metal-guided-002",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "create:block/copper/exposed_copper_shingles_top_connected",
+  "tint": false,
+  "wrap": false
+}

@@ -1,0 +1,70 @@
+{
+  "alpha": false,
+  "anchors": [],
+  "calibrate": 0.6,
+  "checks": {
+    "dark_intrusion": 0.0,
+    "grid": 1.27,
+    "magenta": 0.0
+  },
+  "job": "d4cfbccde38638d0a7b60f40ad813aeebc63da6571c00a89aad8a3e5b8b0fb8f",
+  "kind": "guided",
+  "layout": "traced: enlarged create:block/palettes/stone_types/cap/andesite_cut_cap from create-1.21.1-6.0.10.jar",
+  "object": "create:block/palettes/stone_types/cap/andesite_cut_cap",
+  "origin": "create-1.21.1-6.0.10.jar",
+  "plan": "create-block.json",
+  "prompt_sha256": "ea72b19df3af25b9bcc119ef233e9565dbb8b12fa4b03a2b2ed6ec4bafe36736",
+  "resource": "create:block/palettes/stone_types/cap/andesite_cut_cap",
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#guided",
+      "3f57f47f239a113544ec42e3dd07019791f21122994a3e420e15028c64f8c95c"
+    ],
+    [
+      "material",
+      "materials/stone.json",
+      "9cc35d0428ad8bf0c2bc84b261fc7c89c9757f4251f243abce25e0fd00e4d516"
+    ],
+    [
+      "family",
+      "families/architecture.masonry.json",
+      "048b1eccf3bc28a4501cd60ef9d892e3d83fe09271bd7504a2aabf0b1f9ec5dd"
+    ],
+    [
+      "object",
+      "descriptions/create/block/palettes/stone_types/cap/andesite_cut_cap.json",
+      "91e4548d0848485e80b0833127794440303818607eb486a284dc502b6ae0c0ae"
+    ],
+    [
+      "face",
+      "descriptions/create/block/palettes/stone_types/cap/andesite_cut_cap.json",
+      "b1f5599b63f478037fca12c926addd46e9a25b0b428323435d170dc9988428e6"
+    ],
+    [
+      "preserve",
+      "descriptions/create/block/palettes/stone_types/cap/andesite_cut_cap.json",
+      "936023311cbbbca4e5f43a6becd832d9ac32823e828c3f6fdfd90e9cefc3c3eb"
+    ],
+    [
+      "avoid",
+      "descriptions/create/block/palettes/stone_types/cap/andesite_cut_cap.json",
+      "cd17fc202511a1151eab740eff4032763edd09076291791736bc9249785c67de"
+    ]
+  ],
+  "saved": "2026-12-23T15:40:15",
+  "sha256": "eb7453fc4d0801fecfc1d6fdcc0fd3bed6c6cb06c9c005f75f755c457d86ef31",
+  "size": [
+    1024,
+    1024
+  ],
+  "style": "copper-canvas",
+  "target": "create:block/palettes/stone_types/cap/andesite_cut_cap",
+  "tint": false,
+  "wrap": false
+}

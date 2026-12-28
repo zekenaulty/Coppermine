@@ -1,0 +1,91 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "canvas": "2048x2048",
+  "cell": 3,
+  "cell_sha256": "e87eb4a6b6252ff2e6712aef573f7c3f804b700d2499a643f6db57a7d2091a72",
+  "checks": {
+    "dark_intrusion": 0.0257,
+    "grid": 1.18,
+    "magenta": 0.0
+  },
+  "crop": [
+    1385,
+    21,
+    2025,
+    661
+  ],
+  "grid": "3x3",
+  "job": "176c13fe755f7057ac8fdeaed7080e0c060330c37b1eb500396bc3a49f713695",
+  "kind": "silhouette",
+  "layout": "shape only: alpha of minecraft:item/leather_horse_armor from minecraft_1.21.1_client.jar",
+  "object": "minecraft:item/leather_horse_armor",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-item.json",
+  "prompt_sha256": "a986ad8939bde4c5a07f7a5677ac3cedcb2f00ecf3e85fe1a512b3f153ea42a2",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "minecraft:item/leather_horse_armor",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/leather.json",
+      "6cf481dbffede4207a65c52e0d076062e4d97ab6b3ef1265a7f700592181c1b3"
+    ],
+    [
+      "material",
+      "materials/iron.json",
+      "a15bb43c4222acad11863976ba055ffc1dc1ff647170932a9b47be609a42c90e"
+    ],
+    [
+      "family",
+      "families/items.wearables.json",
+      "158247b0675dbbe9b8158d2936a1c8b7a9e54adc48a312845c01b7722c99c2c2"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/item/leather_horse_armor.json",
+      "ac67c52efe6d72261cc51a22afa469d13a2297d52baeb25f0cf296fd762d7a83"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/item/leather_horse_armor.json",
+      "8baae847e1cda92a6d59515b9d7ae9866b43c6475b73d9bd107a77fe5d39c81a"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/item/leather_horse_armor.json",
+      "5690995f9d6075b5f7d2286eda2c28e82afcabd9a4a5f97534e2a5df152f73af"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/item/leather_horse_armor.json",
+      "63f23021874dab5f12b39c7c3569cb463426c395f22d0a4baee788938d383422"
+    ]
+  ],
+  "saved": "2026-12-24T06:53:16",
+  "sha256": "068bffba8b14af67eba99029f35ebe606f265bc1d88fd4b6e1c4b7cb11dcf658",
+  "sheet": "minecraft-item-items.wearables-silhouette-004",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:item/leather_horse_armor",
+  "tint": false,
+  "wrap": false
+}

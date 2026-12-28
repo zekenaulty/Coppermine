@@ -1,0 +1,77 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "checks": {
+    "cover": 1.433,
+    "dark_intrusion": 0.0004,
+    "grid": 0.95,
+    "magenta": 0.0
+  },
+  "job": "530f118742527ed33bbe5783e87cb4bc98e926a76853d682d984edd9f8ac210d",
+  "kind": "silhouette",
+  "layout": "shape only: alpha of minecraft:block/beetroots_stage0 from minecraft_1.21.1_client.jar",
+  "object": "minecraft:block/beetroots",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-block.json",
+  "prompt_sha256": "7cac0f13fa3256b97c556a051668ba949dc98349447338fe5edb36c3b4eb643f",
+  "resource": "minecraft:block/beetroots_stage0",
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#silhouette",
+      "22c2c27e0e11e7b66cb0e124b911e1a4cb34a2c7320eac7053bae8260ee878a8"
+    ],
+    [
+      "material",
+      "materials/foliage.json",
+      "cd67f409b3b28669f05f8d21407f5b49cb541c62ecbf99162de49ee11c4ac836"
+    ],
+    [
+      "material",
+      "materials/organic.json",
+      "3f65a9e51304f74fc3789e2ec15919faa3f857d4358f4325303ca1fb5de6adf2"
+    ],
+    [
+      "family",
+      "families/flora.plants.json",
+      "c627ca4b7b2aae1f7cb1ba376ae57b44248b860c13ed221521cc6c6b14973d3c"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/block/beetroots.json",
+      "09d8a34a108de1be8e400b8086034ddf83d7e5caf015062256591280f4608793"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/block/beetroots.json",
+      "48b05f51fad73c6c4480ed870726fe98638975ce73190752045f0f6de12b8c00"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/block/beetroots.json",
+      "76c5ca7a062a1042c8a4eac87520e205569ee5a12caca45deacc32612fd84968"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/block/beetroots.json",
+      "7c5c1e3df539e3eda28826cf5894963d1feee971715f4156c4640f36006127d6"
+    ]
+  ],
+  "saved": "2026-12-24T12:32:55",
+  "sha256": "25214f2ac0109c2d0ca45bcd91e8340c8a8cadf0f304391c9ccdea36cd6de932",
+  "size": [
+    1024,
+    1024
+  ],
+  "sprite": true,
+  "style": "copper-canvas",
+  "target": "minecraft:block/beetroots_stage0",
+  "tint": false,
+  "wrap": false
+}

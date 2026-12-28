@@ -1,0 +1,70 @@
+{
+  "alpha": false,
+  "anchors": [],
+  "calibrate": 0.6,
+  "checks": {
+    "dark_intrusion": 0.0,
+    "grid": 1.42,
+    "magenta": 0.0
+  },
+  "job": "7d25c484ea2448675f3e585cee39ee5c192756075b20076f5c5c21b2f8c4e2ea",
+  "kind": "guided",
+  "layout": "traced: enlarged create:block/palettes/stone_types/alternatives/andesite_cut_indented from create-1.21.1-6.0.10.jar",
+  "object": "create:block/palettes/stone_types/alternatives/andesite_cut_indented",
+  "origin": "create-1.21.1-6.0.10.jar",
+  "plan": "create-block.json",
+  "prompt_sha256": "deb5431d71a19ee8bf5e0d1cb8c9dbef17c2fb8cea9ea299812fc322e52896d0",
+  "resource": "create:block/palettes/stone_types/alternatives/andesite_cut_indented",
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#guided",
+      "3f57f47f239a113544ec42e3dd07019791f21122994a3e420e15028c64f8c95c"
+    ],
+    [
+      "material",
+      "materials/stone.json",
+      "9cc35d0428ad8bf0c2bc84b261fc7c89c9757f4251f243abce25e0fd00e4d516"
+    ],
+    [
+      "family",
+      "families/architecture.masonry.json",
+      "048b1eccf3bc28a4501cd60ef9d892e3d83fe09271bd7504a2aabf0b1f9ec5dd"
+    ],
+    [
+      "object",
+      "descriptions/create/block/palettes/stone_types/alternatives/andesite_cut_indented.json",
+      "5c91e3f255ae73120b3242267f1008feb74c9e13a56543bd2866040e64761923"
+    ],
+    [
+      "face",
+      "descriptions/create/block/palettes/stone_types/alternatives/andesite_cut_indented.json",
+      "11aecb3beec50cc660ff5ccb61a0f5d0e3f207d2fea4ee19a67694286ef56f64"
+    ],
+    [
+      "preserve",
+      "descriptions/create/block/palettes/stone_types/alternatives/andesite_cut_indented.json",
+      "160c8ad5231dbc46d0a0cf3cea2c06c5446ff58d1350851410d0ce756351de71"
+    ],
+    [
+      "avoid",
+      "descriptions/create/block/palettes/stone_types/alternatives/andesite_cut_indented.json",
+      "30fb0097da41d2f4be4b206a53dc8cb4f1637a287a5804d09df34509aca32df3"
+    ]
+  ],
+  "saved": "2026-12-23T15:40:12",
+  "sha256": "14cbd2b3042b1cf6d28dceefce0769503737e05a65847d81fc3acda1d7ae5b4a",
+  "size": [
+    1024,
+    1024
+  ],
+  "style": "copper-canvas",
+  "target": "create:block/palettes/stone_types/alternatives/andesite_cut_indented",
+  "tint": false,
+  "wrap": false
+}

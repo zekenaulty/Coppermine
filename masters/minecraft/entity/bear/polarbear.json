@@ -1,0 +1,180 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "checks": {
+    "dark_intrusion": 0.0,
+    "face": {
+      "head": [
+        0.677,
+        0.695,
+        0,
+        -1
+      ],
+      "head 2": [
+        0.436,
+        0.748,
+        2,
+        0
+      ],
+      "head 3 + head 4": [
+        0.891,
+        0.918,
+        -1,
+        0
+      ]
+    },
+    "magenta": 0.0007
+  },
+  "job": "ce4369e2fe22ea2dcb4e7f3244d0de1d3d7baf3e41475185c351ade4022088eb",
+  "kind": "guided",
+  "layout": "traced: enlarged minecraft:entity/bear/polarbear from minecraft_1.21.1_client.jar",
+  "object": "minecraft:entity/bear/polarbear",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-entity.json",
+  "prompt_sha256": "b2a93c6df00328d5e439987afa1782801604ebcc5b6c6ac036aa8dd35cbf6509",
+  "repairs": [
+    {
+      "cells": [
+        [
+          "polar bear head front",
+          [
+            7,
+            7,
+            14,
+            14
+          ],
+          [
+            420,
+            420,
+            180,
+            180
+          ]
+        ],
+        [
+          "polar bear head 2 top",
+          [
+            3,
+            44,
+            8,
+            47
+          ],
+          [
+            624,
+            456,
+            180,
+            108
+          ]
+        ],
+        [
+          "polar bear head 2 right",
+          [
+            0,
+            47,
+            3,
+            50
+          ],
+          [
+            828,
+            420,
+            180,
+            180
+          ]
+        ],
+        [
+          "polar bear head 2 front",
+          [
+            3,
+            47,
+            8,
+            50
+          ],
+          [
+            12,
+            660,
+            180,
+            108
+          ]
+        ],
+        [
+          "polar bear head 2 left",
+          [
+            8,
+            47,
+            11,
+            50
+          ],
+          [
+            216,
+            624,
+            180,
+            180
+          ]
+        ]
+      ],
+      "job": "51cfde1fe8d96d9441a7ba3aace506356e8d6fa05644664f5b2c2e49a2d6ac9e",
+      "mask": "e16d9868c0507c564cc348b3240208abcec51f4e3d0240d30a13dda3ec514a2a",
+      "spec": "small-heads-1",
+      "time": "2026-12-25T09:16:11",
+      "words": "Each axolotl's gills are separate boxes fixed to its head, so its head is plain: in the selected axolotl head cells paint smooth axolotl skin in that axolotl's own colour and lighting, continuing its front cell, with no gills, feathery fronds or fan (keep the one small eye already at the front edge of a side, if present). The polar bear's muzzle is a small block (polar bear head 2) jutting from the front of its head: in its front cell paint the end of a bear's snout, white fur with a black nose at the top and a short mouth line below, with no claws, toes, pads or paw; its other cells are plain white fur."
+    }
+  ],
+  "resource": "minecraft:entity/bear/polarbear",
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#guided",
+      "3f57f47f239a113544ec42e3dd07019791f21122994a3e420e15028c64f8c95c"
+    ],
+    [
+      "material",
+      "materials/organic.json",
+      "3f65a9e51304f74fc3789e2ec15919faa3f857d4358f4325303ca1fb5de6adf2"
+    ],
+    [
+      "material",
+      "materials/hide.json",
+      "c855671f1338fd5f37ffa47d3ed9063059b5fc63df32cd063879e86298c0740a"
+    ],
+    [
+      "family",
+      "families/creatures.beasts.json",
+      "c0573554242d6511c23f307f4912a1c23ce6a30873ec076928e625082489c60f"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/entity/bear/polarbear.json",
+      "3f86130683256c70249a1c5a9c9be977d883cb66a43a15952eedb5b5606aee53"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/entity/bear/polarbear.json",
+      "ac147941d24d3cd72c19ca57f0f260d15784db52c093b7aba156bf5512f52ee7"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/entity/bear/polarbear.json",
+      "60cd2e3e4a4756b3b73457182f2682b046592de02dcfdf601e949a9c724c50b2"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/entity/bear/polarbear.json",
+      "7088388b279e098aff223406ee766354111a3bc17ea7a9490789a8dc71f029ab"
+    ]
+  ],
+  "saved": "2026-12-25T09:16:12",
+  "sha256": "64f7c934cfb610bec24534f349781a189a70dcd827a56bc572a4b188d9778949",
+  "size": [
+    1024,
+    1024
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:entity/bear/polarbear",
+  "tint": false,
+  "wrap": false
+}

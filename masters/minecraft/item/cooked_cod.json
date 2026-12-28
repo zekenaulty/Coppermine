@@ -1,0 +1,86 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "canvas": "2048x2048",
+  "cell": 6,
+  "cell_sha256": "d39d9beb7fd9deeaf2084cd3bdb724e8d303454d9d781a530e73b7a4aa9fb333",
+  "checks": {
+    "dark_intrusion": 0.0003,
+    "grid": 1.0,
+    "magenta": 0.0
+  },
+  "crop": [
+    1385,
+    703,
+    2025,
+    1343
+  ],
+  "grid": "3x3",
+  "job": "b312b8d077fb5d6c088b78938dd4c38c8c2cd225a004cd084d5b244c7c856c73",
+  "kind": "silhouette",
+  "layout": "shape only: alpha of minecraft:item/cooked_cod from minecraft_1.21.1_client.jar",
+  "object": "minecraft:item/cooked_cod",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-item.json",
+  "prompt_sha256": "50f464dbf9e3425dfb915e6f0c574370634407fec0e5fbd03df136e983e1bf5a",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "minecraft:item/cooked_cod",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/organic.json",
+      "3f65a9e51304f74fc3789e2ec15919faa3f857d4358f4325303ca1fb5de6adf2"
+    ],
+    [
+      "family",
+      "families/items.food.json",
+      "0957e04d17d4178bfb5041bd29febb30aad78e93d330e9b8f674bd4de7f81724"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/item/cooked_cod.json",
+      "f889ed5dee5259b1780fefa3d3a4a855bd946b7507716bf2714e272acfd8e067"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/item/cooked_cod.json",
+      "c30a8ee88d1964e9757c0c1a258887965cdd3420a5090bb49377bc811223cd50"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/item/cooked_cod.json",
+      "edcd9d457c37c17d2ec3d7ba3f724b39bca9265b405c65b8781916614cfb2c57"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/item/cooked_cod.json",
+      "e5e12f303564735e609810453fa14ec713b1ae15520cd799f417ec90ed575a26"
+    ]
+  ],
+  "saved": "2026-12-24T06:50:04",
+  "sha256": "921c876c01ca60b95733e3762f2320b72e72969a996fc4be8eb44360f02c2307",
+  "sheet": "minecraft-item-items.food-silhouette-002",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:item/cooked_cod",
+  "tint": false,
+  "wrap": false
+}

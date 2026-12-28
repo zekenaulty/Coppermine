@@ -1,0 +1,70 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.0,
+  "checks": {
+    "dark_intrusion": 0.0011,
+    "grid": 1.23,
+    "magenta": 0.0
+  },
+  "job": "d4ed0fe2a6d1c391dfa943a414480b7f948492877ed2c8c1739715d012e09c75",
+  "kind": "silhouette",
+  "layout": "shape only: alpha of coppermine:item/shotgun/body from coppermine",
+  "object": "coppermine:item/shotgun/body",
+  "origin": "coppermine",
+  "plan": "coppermine-item.json",
+  "prompt_sha256": "a998e7b6440b322268450dbfdb53cef128c9b830a78b6f4ed7ac580144593a3d",
+  "resource": "coppermine:item/shotgun/body",
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#silhouette",
+      "22c2c27e0e11e7b66cb0e124b911e1a4cb34a2c7320eac7053bae8260ee878a8"
+    ],
+    [
+      "material",
+      "materials/honey_oak.json",
+      "da69e63520ac56dfcbf1c043d784b4164fdea0fbe13552fd5d06217a5379c88a"
+    ],
+    [
+      "material",
+      "materials/forged_iron.json",
+      "5f37adbc6eb5eac70f7d392fa67fe2ffe724f1e4074a74facb3db9e632442468"
+    ],
+    [
+      "material",
+      "materials/copper.json",
+      "11cdc0138aafca9f29cfa4e3bd57747be637ee9d6fa6a784d16d8dd0fb8269bd"
+    ],
+    [
+      "family",
+      "families/items.tools.json",
+      "8cf230c1e5f9265dee78f9ff918d6b4d7a562110c4259fe448297c70a5dd6d68"
+    ],
+    [
+      "face",
+      "descriptions/coppermine/item/shotgun/body.json",
+      "59f3fd67b6a26f034a28d3266cb101f2f60c08415deff6f1aa7888f7a8940dbc"
+    ],
+    [
+      "avoid",
+      "descriptions/coppermine/item/shotgun/body.json",
+      "43994f65376a285819f35ecc44170c685603ccb5c605fe596535bd78df88e5c7"
+    ]
+  ],
+  "saved": "2026-12-23T16:00:32",
+  "sha256": "03237f6067c099381f8f567ecf5784272659cc5f4ddea800ebd46d45eecca3ec",
+  "size": [
+    1024,
+    1024
+  ],
+  "style": "copper-canvas",
+  "target": "coppermine:item/shotgun/body",
+  "tint": false,
+  "wrap": false
+}

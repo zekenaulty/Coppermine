@@ -1,0 +1,86 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "canvas": "2048x2048",
+  "cell": 2,
+  "cell_sha256": "8d37a9d7854276abed984e0eadc7bf4d33d8a3e88a66fc4fafd6b28683f2d335",
+  "checks": {
+    "dark_intrusion": 0.0022,
+    "grid": 1.24,
+    "magenta": 0.0
+  },
+  "crop": [
+    703,
+    21,
+    1343,
+    661
+  ],
+  "grid": "3x3",
+  "job": "463bdc99f2ed3a5d2b615fcbcfbbabccae428d714457423bbf19ea2309ce0342",
+  "kind": "silhouette",
+  "layout": "shape only: alpha of minecraft:block/lily_pad from minecraft_1.21.1_client.jar",
+  "object": "minecraft:block/lily_pad",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-block.json",
+  "prompt_sha256": "cbc3ba8739570a904a957ad1f84b18a9a0d1695c36cc16ffb08275bcf2dcd2ea",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "minecraft:block/lily_pad",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/foliage.json",
+      "cd67f409b3b28669f05f8d21407f5b49cb541c62ecbf99162de49ee11c4ac836"
+    ],
+    [
+      "family",
+      "families/flora.plants.json",
+      "c627ca4b7b2aae1f7cb1ba376ae57b44248b860c13ed221521cc6c6b14973d3c"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/block/lily_pad.json",
+      "1c7e743f4b189b72b5347caa54d2ef2061b81669c43b8f47a9d739b3eef86715"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/block/lily_pad.json",
+      "3136140ce34b93b55daf089d2e43722f9124545bcedccca6df3f344acd6ce67e"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/block/lily_pad.json",
+      "c87468ab18907f9334ba24f9e0488358db325606b6e22e31a33084895a5bde97"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/block/lily_pad.json",
+      "3277981ea82b43e875b9f10ba65395c6deff90ab949abeff1d2192670ee60da8"
+    ]
+  ],
+  "saved": "2026-12-24T01:00:32",
+  "sha256": "facdb165d6a84c79debef397fe69ba6a2af093aa23f8ab098aedd37c1b9403f2",
+  "sheet": "minecraft-block-flora.plants-silhouette-009",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:block/lily_pad",
+  "tint": true,
+  "wrap": false
+}

@@ -1,0 +1,86 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "canvas": "2048x2048",
+  "cell": 3,
+  "cell_sha256": "8f21d69e92491a2f313548b48c32f33dda4b5a2a1b71ab77c59fd376a04033c8",
+  "checks": {
+    "dark_intrusion": 0.0002,
+    "grid": 1.26,
+    "magenta": 0.0
+  },
+  "crop": [
+    1385,
+    21,
+    2025,
+    661
+  ],
+  "grid": "3x3",
+  "job": "9c677f5adaa1bdcdd6556ad2df1f5014d6253ed686e687fbb84e6c3ee3f94489",
+  "kind": "silhouette",
+  "layout": "shape only: alpha of minecraft:item/armadillo_scute from minecraft_1.21.1_client.jar",
+  "object": "minecraft:item/armadillo_scute",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-item.json",
+  "prompt_sha256": "4ed4c4dcba05a9de0500a4407114055be521453543760f224d471e60fbb6778d",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "minecraft:item/armadillo_scute",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/organic.json",
+      "3f65a9e51304f74fc3789e2ec15919faa3f857d4358f4325303ca1fb5de6adf2"
+    ],
+    [
+      "family",
+      "families/items.goods.json",
+      "fe38228cf4e4ad37b7834be5edbae2daa6dca16654cdb88f0f900aab11ca3756"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/item/armadillo_scute.json",
+      "2ac2bd6113e6dcc830f86e963ec1d3148f04cdb06bec2e58e5506d15fa6d8662"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/item/armadillo_scute.json",
+      "e24138f5541034742c2b105faf1e6f061ab5922bf4da5a878853527956cf7bd3"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/item/armadillo_scute.json",
+      "68c2991de27b597aa8099daa05e39d11f8fb7e539fdf66a66036d799de2c8483"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/item/armadillo_scute.json",
+      "175e775c6e97f1973efa949207db1f2d9fa0fc136056a44608c2420dde0615e5"
+    ]
+  ],
+  "saved": "2026-12-24T06:50:20",
+  "sha256": "bb6a9ac56119be39ee899a9148d3d8a75b223672c66c976547fee160b3f847ee",
+  "sheet": "minecraft-item-items.goods-silhouette-001",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:item/armadillo_scute",
+  "tint": false,
+  "wrap": false
+}

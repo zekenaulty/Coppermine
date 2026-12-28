@@ -1,0 +1,91 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "canvas": "2048x2048",
+  "cell": 6,
+  "cell_sha256": "6e8df3b526f4aabf457cdcc4f7a47741e4f591be3c219d46fe4a8588bfd424cd",
+  "checks": {
+    "dark_intrusion": 0.0103,
+    "grid": 3.44,
+    "magenta": 0.0
+  },
+  "crop": [
+    1385,
+    703,
+    2025,
+    1343
+  ],
+  "grid": "3x3",
+  "job": "44ac104390d0444c7304796d33d8d68aadd639a512abd80978c753529256cd1b",
+  "kind": "silhouette",
+  "layout": "shape only: alpha of minecraft:item/empty_slot_axe from minecraft_1.21.1_client.jar",
+  "object": "minecraft:item/empty_slot_axe",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-item.json",
+  "prompt_sha256": "3f10e60b52040cc405d6372788915b04f282e53179cedea4a5fe891d8d705bff",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "minecraft:item/empty_slot_axe",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/paper.json",
+      "fc6587d65701466ae5e33bb4fceaa91f298f3b254c4f9a31fda2434f82c8e02f"
+    ],
+    [
+      "material",
+      "materials/stone.json",
+      "9cc35d0428ad8bf0c2bc84b261fc7c89c9757f4251f243abce25e0fd00e4d516"
+    ],
+    [
+      "family",
+      "families/items.tools.json",
+      "8cf230c1e5f9265dee78f9ff918d6b4d7a562110c4259fe448297c70a5dd6d68"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/item/empty_slot_axe.json",
+      "1880a6b81374fd4f5e9834c30ebf58b7205b06041c87d5152ca58ecde1f4e259"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/item/empty_slot_axe.json",
+      "ebc3e5316bb4ef728f1531a02b4e22ee42e503b3e8d6c37189b8effb71c653ed"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/item/empty_slot_axe.json",
+      "c538d0464b671786a791d779837438db6fa49b50861eae33515156ca4fea4c74"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/item/empty_slot_axe.json",
+      "e9ff9e7c333d1cc67c47e8714eec78a6ec4ed8b49fd21324447a3e884e3a5fdd"
+    ]
+  ],
+  "saved": "2026-12-24T06:52:55",
+  "sha256": "8d3f000cf24de2b58769bb10c94803a6bbf2681aa82d0caacf0f61914d7007a7",
+  "sheet": "minecraft-item-items.tools-silhouette-003",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:item/empty_slot_axe",
+  "tint": true,
+  "wrap": false
+}

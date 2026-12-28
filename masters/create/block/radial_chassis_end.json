@@ -1,0 +1,96 @@
+{
+  "alpha": false,
+  "anchors": [],
+  "calibrate": 0.5,
+  "canvas": "2048x2048",
+  "cell": 3,
+  "cell_sha256": "96c2fa537eddd29191888cf62708bcc2c2c17cceb706e0ea85a3f6323c8058cc",
+  "checks": {
+    "dark_intrusion": 0.0011,
+    "grid": 1.77,
+    "magenta": 0.0
+  },
+  "crop": [
+    1385,
+    21,
+    2025,
+    661
+  ],
+  "grid": "3x3",
+  "job": "cbf9f062d86bd43c01d5c165a029991d54ef057e733706ef7c35ede7a3982228",
+  "kind": "guided",
+  "layout": "traced: enlarged create:block/radial_chassis_end from create-1.21.1-6.0.10.jar",
+  "object": "create:block/radial_chassis",
+  "origin": "create-1.21.1-6.0.10.jar",
+  "plan": "create-block.json",
+  "prompt_sha256": "9c393746790165f87fd1af86f7d208912da8143d23cae33969be2a7f4989ff22",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "create:block/radial_chassis_end",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/stained_timber.json",
+      "cc836f05ee98d210d80549aee51a5fa64954063a4a68d7028560dd6ff1fe588b"
+    ],
+    [
+      "material",
+      "materials/andesite_alloy.json",
+      "9e630f713954d004f41b5a320b8c5ad8e560d5ecff1d574123218370e16201cf"
+    ],
+    [
+      "material",
+      "materials/organic.json",
+      "3f65a9e51304f74fc3789e2ec15919faa3f857d4358f4325303ca1fb5de6adf2"
+    ],
+    [
+      "family",
+      "families/machinery.create.json",
+      "3f47bc5351c05e1d916dc482f2c20c0346b12ff5a69e7636f55d15e1095f4cd8"
+    ],
+    [
+      "object",
+      "descriptions/create/block/radial_chassis.json",
+      "f0345a5805463dd10dfcccb81b4be5929fab74ca90ffa58f881429f2887a7286"
+    ],
+    [
+      "face",
+      "descriptions/create/block/radial_chassis.json",
+      "4e60540c3567c14410da6e2d74d64e9a4954e43a42249877f64fe2500581c70e"
+    ],
+    [
+      "preserve",
+      "descriptions/create/block/radial_chassis.json",
+      "be422bac54af94c293d9967d8ddae778e807f1ffd0f222b79fa10c82620a5512"
+    ],
+    [
+      "avoid",
+      "descriptions/create/block/radial_chassis.json",
+      "0594259774063bd3720ae0dee8cf48005822f955e08a434f0eef4fe328087a87"
+    ]
+  ],
+  "saved": "2026-12-23T15:44:24",
+  "sha256": "2834dd9b700306325928c0c6cef3accba31af6e5b0611dd72c5161c9bf8ede84",
+  "sheet": "create-block-machinery.create-guided-025",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "create:block/radial_chassis_end",
+  "tint": false,
+  "wrap": false
+}

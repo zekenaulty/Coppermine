@@ -1,0 +1,95 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "canvas": "2048x2048",
+  "cell": 2,
+  "cell_sha256": "b5a7dea4bf6df5c7fbe2c6bcd22fa05dded106f454d536a6d5df1919690714cb",
+  "checks": {
+    "dark_intrusion": 0.0236,
+    "magenta": 0.0
+  },
+  "crop": [
+    703,
+    21,
+    1343,
+    661
+  ],
+  "grid": "3x3",
+  "job": "8e9fd5d6725ba4f20af00f244c03c2b0e0901e4673ac611d9d957857e5235740",
+  "kind": "silhouette",
+  "layout": "shape only: alpha of create:item/integrated_circuit from create-1.21.1-6.0.10.jar",
+  "object": "create:item/integrated_circuit",
+  "origin": "create-1.21.1-6.0.10.jar",
+  "plan": "create-item.json",
+  "prompt_sha256": "243742f3a8ca8f49982f02acc880af49bb37b054a72e3b9fda043614267727cf",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "create:item/integrated_circuit",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/iron.json",
+      "a15bb43c4222acad11863976ba055ffc1dc1ff647170932a9b47be609a42c90e"
+    ],
+    [
+      "material",
+      "materials/copper.json",
+      "11cdc0138aafca9f29cfa4e3bd57747be637ee9d6fa6a784d16d8dd0fb8269bd"
+    ],
+    [
+      "material",
+      "materials/brass.json",
+      "7cd984435f6cf55e65b262703adee9b44398d34dac67680a30edf5db7e502123"
+    ],
+    [
+      "family",
+      "families/items.goods.json",
+      "fe38228cf4e4ad37b7834be5edbae2daa6dca16654cdb88f0f900aab11ca3756"
+    ],
+    [
+      "object",
+      "descriptions/create/item/integrated_circuit.json",
+      "9f0b9f07247b4b8ffd0cb9d39f19e996875905183a92c42156bf201680c2ef28"
+    ],
+    [
+      "face",
+      "descriptions/create/item/integrated_circuit.json",
+      "dc72d1049049552c86f9c7a714d3fa84e7d9c409704435cd46447ac965628fea"
+    ],
+    [
+      "preserve",
+      "descriptions/create/item/integrated_circuit.json",
+      "30e051b2db6849edd854dde8c9ccb267d5387988f2d9659540184343a6e1d35c"
+    ],
+    [
+      "avoid",
+      "descriptions/create/item/integrated_circuit.json",
+      "f51c7ecd5108dbea7c09cca7b8f68c430425ea79d8fcdefa8bcfde1f755d26ab"
+    ]
+  ],
+  "saved": "2026-12-23T13:52:38",
+  "sha256": "8ede557f25cfcc7155f6e5a39a827d3ff7b67d9402c38885b89ebf50a3a5a933",
+  "sheet": "create-item-items.goods-silhouette-002",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "create:item/integrated_circuit",
+  "tint": false,
+  "wrap": false
+}

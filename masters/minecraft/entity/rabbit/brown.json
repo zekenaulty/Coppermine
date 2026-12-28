@@ -1,0 +1,83 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "checks": {
+    "dark_intrusion": 0.0,
+    "face": {
+      "head": [
+        0.87,
+        0.87,
+        0,
+        0
+      ]
+    },
+    "grid": 1.62,
+    "magenta": 0.0
+  },
+  "job": "6b29c60de54c91448183bff255c01115808aab9e15dc1569474570f752d7dbf0",
+  "kind": "guided",
+  "layout": "traced: enlarged minecraft:entity/rabbit/brown from minecraft_1.21.1_client.jar",
+  "object": "minecraft:entity/rabbit/brown",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-entity.json",
+  "prompt_sha256": "1458b833568aa3abe739972ad89627215faf99f642788bc802ead9eb0fe1fb7b",
+  "resource": "minecraft:entity/rabbit/brown",
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#guided",
+      "3f57f47f239a113544ec42e3dd07019791f21122994a3e420e15028c64f8c95c"
+    ],
+    [
+      "material",
+      "materials/hide.json",
+      "c855671f1338fd5f37ffa47d3ed9063059b5fc63df32cd063879e86298c0740a"
+    ],
+    [
+      "material",
+      "materials/organic.json",
+      "3f65a9e51304f74fc3789e2ec15919faa3f857d4358f4325303ca1fb5de6adf2"
+    ],
+    [
+      "family",
+      "families/creatures.beasts.json",
+      "c0573554242d6511c23f307f4912a1c23ce6a30873ec076928e625082489c60f"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/entity/rabbit/brown.json",
+      "ef44794d920693d2d173ae584efd14cbe0321a1fae94e2e28b31f1b4372ba3e8"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/entity/rabbit/brown.json",
+      "888bb073883056e06324e4423c82a406e67d430c0ef7d01b5a7823177de242a5"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/entity/rabbit/brown.json",
+      "746889437d9b139699ff5e2a83b1136ad612f4741fe86cef396054f4f2f1e4f9"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/entity/rabbit/brown.json",
+      "6f06fa5310282fd7a114e92cff1dc3de8fbb597a403f55e6d99695bdd12bf843"
+    ]
+  ],
+  "saved": "2026-12-25T02:56:41",
+  "sha256": "8748aa05502aa5c8cde5f695f2c1209436e0d568a453e3be7fa65df337a73792",
+  "size": [
+    1024,
+    1024
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:entity/rabbit/brown",
+  "tint": false,
+  "wrap": false
+}

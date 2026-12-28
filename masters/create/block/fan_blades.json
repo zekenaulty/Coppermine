@@ -1,0 +1,91 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.5,
+  "canvas": "2048x2048",
+  "cell": 2,
+  "cell_sha256": "98e6fe68613b33bbb8778593428b501cc9eb2ae8cf61e088b8e97726a7fb686f",
+  "checks": {
+    "dark_intrusion": 0.0102,
+    "grid": 1.5,
+    "magenta": 0.0
+  },
+  "crop": [
+    703,
+    21,
+    1343,
+    661
+  ],
+  "grid": "3x3",
+  "job": "19fd8ea6f967833f1c6a62a1416d73cdb5bcb7ab93a3cd2dfd3d9069d2ec1c43",
+  "kind": "guided",
+  "layout": "traced: enlarged create:block/fan_blades from create-1.21.1-6.0.10.jar",
+  "object": "create:block/fan_blades",
+  "origin": "create-1.21.1-6.0.10.jar",
+  "plan": "create-block.json",
+  "prompt_sha256": "ec0b2842066faa06fb50a337c4c518eab9824ea4e7c03ce8230d9bbe1a32c221",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "create:block/fan_blades",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/andesite_alloy.json",
+      "9e630f713954d004f41b5a320b8c5ad8e560d5ecff1d574123218370e16201cf"
+    ],
+    [
+      "material",
+      "materials/iron.json",
+      "a15bb43c4222acad11863976ba055ffc1dc1ff647170932a9b47be609a42c90e"
+    ],
+    [
+      "family",
+      "families/machinery.create.json",
+      "3f47bc5351c05e1d916dc482f2c20c0346b12ff5a69e7636f55d15e1095f4cd8"
+    ],
+    [
+      "object",
+      "descriptions/create/block/fan_blades.json",
+      "e6f36b44c80108dedf17de388c21a5b83283ddc11b2d7d431eaf28f0f9ae3813"
+    ],
+    [
+      "face",
+      "descriptions/create/block/fan_blades.json",
+      "4e122222da4d24210bf8f6a21fb8810a0363941a680f587f9076cf087d1f99e8"
+    ],
+    [
+      "preserve",
+      "descriptions/create/block/fan_blades.json",
+      "d6731b81c7ca033fd6bbc94f13b1993bcb25a0db59c06591f2c6181129fc87ff"
+    ],
+    [
+      "avoid",
+      "descriptions/create/block/fan_blades.json",
+      "475d99111d2cfd54f6029c34da4977d875a3162bb07c151325cc03332be8644a"
+    ]
+  ],
+  "saved": "2026-12-23T15:43:43",
+  "sha256": "0d807412b1e7e3b464240e04131beccaacf508fb7e68f5912f2681dc6b20994d",
+  "sheet": "create-block-machinery.create-guided-013",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "create:block/fan_blades",
+  "tint": false,
+  "wrap": false
+}

@@ -1,0 +1,91 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "canvas": "2048x2048",
+  "cell": 4,
+  "cell_sha256": "45c27f5e0e85ed6940e60881669b15ad32eecc67df592471443f8fcb0cb46c51",
+  "checks": {
+    "dark_intrusion": 0.0001,
+    "grid": 0.69,
+    "magenta": 0.0
+  },
+  "crop": [
+    21,
+    703,
+    661,
+    1343
+  ],
+  "grid": "3x3",
+  "job": "20b8b162056302428fb44153e6bd2354884cd16e0abcb8946a555351d130141b",
+  "kind": "guided",
+  "layout": "traced: enlarged minecraft:block/end_rod from minecraft_1.21.1_client.jar",
+  "object": "minecraft:block/end_rod",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-block.json",
+  "prompt_sha256": "5458ddf4700db86caa8c120f08d284dade682c9d14c71dabb9532e3651843d63",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "minecraft:block/end_rod",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/glass.json",
+      "313036c94a87301ce184c808fb3aceab8d705b0443b6d847d34d976d57330865"
+    ],
+    [
+      "material",
+      "materials/andesite_alloy.json",
+      "9e630f713954d004f41b5a320b8c5ad8e560d5ecff1d574123218370e16201cf"
+    ],
+    [
+      "family",
+      "families/architecture.lighting.json",
+      "5f62fde051aabdea6e4cd96ac268562ea9a9b4a407a30f934e06036e039864da"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/block/end_rod.json",
+      "31daf7808e5fac58f42778a6feb02aeab885838cf8ed4693ab0f2b47437d4348"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/block/end_rod.json",
+      "7ab025913d796ecef5f32827f0e4b9e234b8a38f214aa290e6cd644e460ffcad"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/block/end_rod.json",
+      "7fef9c6efa6ba1c9ad80dab98e8681b2cc1bb8d6f1e99e925fec82eb35a1bc98"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/block/end_rod.json",
+      "73ff585f758d5ff25371f745df1386786a2c3027f3717dd4b06d4c5f1b59eff7"
+    ]
+  ],
+  "saved": "2026-12-24T15:33:00",
+  "sha256": "8a6718e03f850ea1839cddb92967b68e7886a8d6c371fa79996c06134160f4ba",
+  "sheet": "minecraft-block-architecture.lighting-guided-002",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:block/end_rod",
+  "tint": false,
+  "wrap": false
+}

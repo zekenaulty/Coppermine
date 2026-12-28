@@ -1,0 +1,91 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.0,
+  "canvas": "2048x2048",
+  "cell": 2,
+  "cell_sha256": "4a3c884aa41e33f4970584f2e368f9a56d246489dc8a3bfac33794d1aa2c5eab",
+  "checks": {
+    "dark_intrusion": 0.0286,
+    "grid": 1.02,
+    "magenta": 0.0
+  },
+  "crop": [
+    703,
+    21,
+    1343,
+    661
+  ],
+  "grid": "3x3",
+  "job": "e464d702bd905788e79e01df5aed98684cffd4efafbca8cd4cb4cc5316f8f51b",
+  "kind": "silhouette",
+  "layout": "shape only: alpha of coppermine:item/nether_crucible_core from coppermine",
+  "object": "coppermine:item/nether_crucible_core",
+  "origin": "coppermine",
+  "plan": "coppermine-item.json",
+  "prompt_sha256": "a71d32b6206fad3ca6811a353099ade4ab66003077a505317c7ae6e669600e37",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "coppermine:item/nether_crucible_core",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/copper.json",
+      "11cdc0138aafca9f29cfa4e3bd57747be637ee9d6fa6a784d16d8dd0fb8269bd"
+    ],
+    [
+      "material",
+      "materials/iron.json",
+      "a15bb43c4222acad11863976ba055ffc1dc1ff647170932a9b47be609a42c90e"
+    ],
+    [
+      "family",
+      "families/machinery.coppermine.json",
+      "488a55c9ae595f3bb1669245ce8a7f18ed9da43fe9570c2dc5840dfa693782ef"
+    ],
+    [
+      "object",
+      "descriptions/coppermine/item/nether_crucible_core.json",
+      "a810fbb69dd9b7af7244a302030fd24226714a7f37e44b92b29abeaad5b664e2"
+    ],
+    [
+      "face",
+      "descriptions/coppermine/item/nether_crucible_core.json",
+      "23b41c02f63c5ff488206ebe213c224e26c476f72d6a0424fc704392add2e37f"
+    ],
+    [
+      "preserve",
+      "descriptions/coppermine/item/nether_crucible_core.json",
+      "96b15e459229e7a15171652dad59c6ef593f0156d1b53be66613d63ef8b4b32b"
+    ],
+    [
+      "avoid",
+      "descriptions/coppermine/item/nether_crucible_core.json",
+      "0d3daac48862bf54226ca806a40233aa99f07f859460be4bbd4e836dbcc7f155"
+    ]
+  ],
+  "saved": "2026-12-23T16:02:21",
+  "sha256": "a512ab0456b784eabaab5265bb95832f4b5461605259f697c10f6a274832318f",
+  "sheet": "coppermine-item-machinery.coppermine-silhouette-002",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "coppermine:item/nether_crucible_core",
+  "tint": false,
+  "wrap": false
+}

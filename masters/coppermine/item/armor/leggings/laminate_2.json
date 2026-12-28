@@ -1,0 +1,96 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.0,
+  "canvas": "2048x2048",
+  "cell": 3,
+  "cell_sha256": "475112d29b221d3b666a25451a2befe450377dbf3bea54ee395ba8332f41800f",
+  "checks": {
+    "dark_intrusion": 0.0,
+    "grid": 1.05,
+    "magenta": 0.0
+  },
+  "crop": [
+    1385,
+    21,
+    2025,
+    661
+  ],
+  "grid": "3x3",
+  "job": "b32616f888d87d7f645703593507bee761b136125f4b54f11aae541c3d856f0e",
+  "kind": "silhouette",
+  "layout": "shape only: alpha of coppermine:item/armor/leggings/laminate_2 from coppermine",
+  "object": "coppermine:item/armor/leggings/laminate_2",
+  "origin": "coppermine",
+  "plan": "coppermine-item.json",
+  "prompt_sha256": "db47bd76789c92876ecbba8b495d56ffed0534a32f82b2a8ee1b7b1c7ea5bda4",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "coppermine:item/armor/leggings/laminate_2",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/andesite_alloy.json",
+      "9e630f713954d004f41b5a320b8c5ad8e560d5ecff1d574123218370e16201cf"
+    ],
+    [
+      "material",
+      "materials/brass.json",
+      "7cd984435f6cf55e65b262703adee9b44398d34dac67680a30edf5db7e502123"
+    ],
+    [
+      "material",
+      "materials/copper.json",
+      "11cdc0138aafca9f29cfa4e3bd57747be637ee9d6fa6a784d16d8dd0fb8269bd"
+    ],
+    [
+      "family",
+      "families/items.wearables.json",
+      "158247b0675dbbe9b8158d2936a1c8b7a9e54adc48a312845c01b7722c99c2c2"
+    ],
+    [
+      "object",
+      "descriptions/coppermine/item/armor/leggings/laminate_2.json",
+      "fffc76b3ad37f98604bb6096c44d5828882f952c4d8c4fd3d7acf1aab6529a32"
+    ],
+    [
+      "face",
+      "descriptions/coppermine/item/armor/leggings/laminate_2.json",
+      "a59f4bb3a7a94eb4066867254943099b1a18e773c2501138055b0f747da5973c"
+    ],
+    [
+      "preserve",
+      "descriptions/coppermine/item/armor/leggings/laminate_2.json",
+      "ed392654b8eab09802fd4dd0c54f4bea00894b40237f6f3169f45fd82bd98a52"
+    ],
+    [
+      "avoid",
+      "descriptions/coppermine/item/armor/leggings/laminate_2.json",
+      "735b6df60bd7e5074c7eb520b99575ed5d3538fa6b3231392c67fb2aba6ea6bb"
+    ]
+  ],
+  "saved": "2026-12-23T16:02:14",
+  "sha256": "d7433fe7727583bf5f2acffdd8e0acdfa52ff26fb82e83abe09ed7debbc71f6a",
+  "sheet": "coppermine-item-items.wearables-silhouette-009",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "coppermine:item/armor/leggings/laminate_2",
+  "tint": false,
+  "wrap": false
+}

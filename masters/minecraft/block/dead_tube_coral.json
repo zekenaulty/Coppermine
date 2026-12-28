@@ -1,0 +1,72 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "checks": {
+    "cover": 0.994,
+    "dark_intrusion": 0.0002,
+    "grid": 1.09,
+    "magenta": 0.0
+  },
+  "job": "d98a26ea47018f8f5ed1e6700d0c7c34750e0d1dbbfa73e75e880874e802d75e",
+  "kind": "silhouette",
+  "layout": "shape only: alpha of minecraft:block/dead_tube_coral from minecraft_1.21.1_client.jar",
+  "object": "minecraft:block/dead_tube_coral",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-block.json",
+  "prompt_sha256": "4e6454e61825bdd79ab23f1f35dcc480fc3336e936bd67b98dbee017c907aa3e",
+  "resource": "minecraft:block/dead_tube_coral",
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#silhouette",
+      "22c2c27e0e11e7b66cb0e124b911e1a4cb34a2c7320eac7053bae8260ee878a8"
+    ],
+    [
+      "material",
+      "materials/organic.json",
+      "3f65a9e51304f74fc3789e2ec15919faa3f857d4358f4325303ca1fb5de6adf2"
+    ],
+    [
+      "family",
+      "families/flora.plants.json",
+      "c627ca4b7b2aae1f7cb1ba376ae57b44248b860c13ed221521cc6c6b14973d3c"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/block/dead_tube_coral.json",
+      "99e518431824fe22ed8c44d8c4a3d30e99339a744cb79f7b0ff129e364bb78a3"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/block/dead_tube_coral.json",
+      "52493e43a4ddcd158bdaefe73c192898c81659311111e30bf1f168087fd68667"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/block/dead_tube_coral.json",
+      "c3b40ab7e5d6c09334177d25483432f0ed64778971bd9f24c32c397f074a3562"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/block/dead_tube_coral.json",
+      "c454fa7a98b9c59da07f3f41cfdc763dfcef3584d6875cdf6dfa41d984d73c15"
+    ]
+  ],
+  "saved": "2026-12-24T13:24:28",
+  "sha256": "ae2ad7f4ec0034d5c5a357e9edc80d50081ce9dfaf3987472fcace2e2605641b",
+  "size": [
+    1024,
+    1024
+  ],
+  "sprite": true,
+  "style": "copper-canvas",
+  "target": "minecraft:block/dead_tube_coral",
+  "tint": false,
+  "wrap": false
+}

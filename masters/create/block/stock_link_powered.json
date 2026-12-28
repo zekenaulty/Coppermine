@@ -1,0 +1,90 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.5,
+  "canvas": "2048x2048",
+  "cell": 5,
+  "cell_sha256": "0036b7d3802a66b43818e17475b7acff85d7ce8db9577a7328a6f332d339160c",
+  "checks": {
+    "dark_intrusion": 0.0417,
+    "magenta": 0.0
+  },
+  "crop": [
+    703,
+    703,
+    1343,
+    1343
+  ],
+  "grid": "3x3",
+  "job": "718a9f2a56f198a337e49998bcbaee98537079faf1c1b63b13679680ea55457a",
+  "kind": "guided",
+  "layout": "traced: enlarged create:block/stock_link_powered from create-1.21.1-6.0.10.jar",
+  "object": "create:block/stock_link_powered",
+  "origin": "create-1.21.1-6.0.10.jar",
+  "plan": "create-block.json",
+  "prompt_sha256": "95d6753b825738b7d5ea882a7a893793b7c21ca951fb7fc0182defe0afd88736",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "create:block/stock_link_powered",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/iron.json",
+      "a15bb43c4222acad11863976ba055ffc1dc1ff647170932a9b47be609a42c90e"
+    ],
+    [
+      "material",
+      "materials/redstone.json",
+      "2a32cbff77877b3957547ed0dc7c29cf6eb8f5c701435fc885568bb32892712a"
+    ],
+    [
+      "family",
+      "families/machinery.create.json",
+      "3f47bc5351c05e1d916dc482f2c20c0346b12ff5a69e7636f55d15e1095f4cd8"
+    ],
+    [
+      "object",
+      "descriptions/create/block/stock_link_powered.json",
+      "1a7a1302c924ba8c772aa748abb55f5497d04fd5a0614922c2ae48cb3fddedab"
+    ],
+    [
+      "face",
+      "descriptions/create/block/stock_link_powered.json",
+      "577d7bc0e05dc700e81e9d53887a8627387c7288b45d027a9e7af8ff7272a3b7"
+    ],
+    [
+      "preserve",
+      "descriptions/create/block/stock_link_powered.json",
+      "b94eba92415ecf7207d09dd06ef01ae8e97a3c45ccef03f8a44a2f789f5d53e1"
+    ],
+    [
+      "avoid",
+      "descriptions/create/block/stock_link_powered.json",
+      "85d73cf9e26606a8b5293a8f43d8f06a2b9900cf28319a99ef40221b0bb12189"
+    ]
+  ],
+  "saved": "2026-12-23T13:51:34",
+  "sha256": "06e9c03ecf4d0fc244c71b9c9f1363aa5cf2553c8c1b3eaa48e8cb62b09b7ac6",
+  "sheet": "create-block-machinery.create-guided-030",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "create:block/stock_link_powered",
+  "tint": false,
+  "wrap": false
+}

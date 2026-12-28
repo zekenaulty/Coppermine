@@ -1,0 +1,91 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.5,
+  "canvas": "2048x2048",
+  "cell": 3,
+  "cell_sha256": "3d55b152b33bb711144cd9328264cbb3a31c869f881eb6144b3e64110b7a93a7",
+  "checks": {
+    "dark_intrusion": 0.0305,
+    "grid": 1.24,
+    "magenta": 0.0
+  },
+  "crop": [
+    1385,
+    21,
+    2025,
+    661
+  ],
+  "grid": "3x3",
+  "job": "cdc2bfece73bc4f7055dcc56a7d7cacb529870aee636e6ffde92bfbb201d5923",
+  "kind": "guided",
+  "layout": "traced: enlarged create:block/harvester from create-1.21.1-6.0.10.jar",
+  "object": "create:block/harvester",
+  "origin": "create-1.21.1-6.0.10.jar",
+  "plan": "create-block.json",
+  "prompt_sha256": "cc0d1d009423904efbe6f42d24c89a9706c4601deadba61b0d70f6bc626e3b2e",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "create:block/harvester",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/andesite_alloy.json",
+      "9e630f713954d004f41b5a320b8c5ad8e560d5ecff1d574123218370e16201cf"
+    ],
+    [
+      "material",
+      "materials/iron.json",
+      "a15bb43c4222acad11863976ba055ffc1dc1ff647170932a9b47be609a42c90e"
+    ],
+    [
+      "family",
+      "families/machinery.create.json",
+      "3f47bc5351c05e1d916dc482f2c20c0346b12ff5a69e7636f55d15e1095f4cd8"
+    ],
+    [
+      "object",
+      "descriptions/create/block/harvester.json",
+      "0bf1356c11db9e554886da9cf3896e7cb2934abff185dbd66e33b23ed414f218"
+    ],
+    [
+      "face",
+      "descriptions/create/block/harvester.json",
+      "4205554df5fdb6db1b7dcabd6e3de95b0fecca3a00ba0ad9cef075281812dffa"
+    ],
+    [
+      "preserve",
+      "descriptions/create/block/harvester.json",
+      "86b47ca14e1340417ab153a17e6364d92096a4e735f9d286dd61dd51634c664e"
+    ],
+    [
+      "avoid",
+      "descriptions/create/block/harvester.json",
+      "d8e5370deb29e5e06a8e19f886ec17345117c294f1d1d18ae0ce5218df202c1c"
+    ]
+  ],
+  "saved": "2026-12-23T15:44:03",
+  "sha256": "b983cffaed0fed91538d002dc0db55fe8a8547f8987e09dd2cfbc0395c019623",
+  "sheet": "create-block-machinery.create-guided-018",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "create:block/harvester",
+  "tint": false,
+  "wrap": false
+}

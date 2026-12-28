@@ -1,0 +1,117 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "canvas": "2048x2048",
+  "cell": 8,
+  "cell_sha256": "0c079494252112ca0eab08debd902920f6a495418fa6fb1ef791e02382a8c22a",
+  "checks": {
+    "dark_intrusion": 0.0005,
+    "grid": 1.16,
+    "magenta": 0.0055
+  },
+  "crop": [
+    703,
+    1385,
+    1343,
+    2025
+  ],
+  "grid": "3x3",
+  "job": "75ccbb7170e63c5f0f04420603df7294033482908b7df4380af4ce69d21b62ca",
+  "kind": "silhouette",
+  "layout": "shape only: alpha of minecraft:block/cocoa_stage2 from minecraft_1.21.1_client.jar",
+  "object": "minecraft:block/cocoa",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-block.json",
+  "prompt_sha256": "45aeb34350584791bb2be8352bd53ac9bd6c322fbf668ad4d2df33986f58af7a",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "repairs": [
+    {
+      "cells": [
+        [
+          "ripe pod (the whole texture)",
+          [
+            0,
+            0,
+            16,
+            16
+          ],
+          [
+            30,
+            542,
+            451,
+            451
+          ]
+        ]
+      ],
+      "job": "b0bf2a827b4968277f85ed5fcffe4ffac9c618eec8d27a1efd53649c2ef31a11",
+      "mask": "91a4902a19b8cad6ab82e208af5086948f384d543276de681999352909246503",
+      "spec": "cocoa-tops",
+      "time": "2026-12-25T09:59:15",
+      "words": "Each cocoa texture is one pod: its side faces on the right and its top face in the top-left corner. The selected corner is the pod's top face, seen from above where the pod hangs from its stem: a rounded square cap in the pod's own colour, olive green for the young pod, tan for the half-grown pod and warm orange-brown for the ripe pod, lit like the pod's sides, with a small darker dimple in the middle where the stem joins. The same colours and brushwork as that pod's sides."
+    }
+  ],
+  "resource": "minecraft:block/cocoa_stage2",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/organic.json",
+      "3f65a9e51304f74fc3789e2ec15919faa3f857d4358f4325303ca1fb5de6adf2"
+    ],
+    [
+      "material",
+      "materials/bark.json",
+      "8b92b511c8b5e286307731781c29f2ff4f0524fb4796af0170ef4da597ac3b92"
+    ],
+    [
+      "family",
+      "families/flora.plants.json",
+      "c627ca4b7b2aae1f7cb1ba376ae57b44248b860c13ed221521cc6c6b14973d3c"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/block/cocoa.json",
+      "1086ca9857a8b2300883d4783c602a81524ee9b39a1983a47a6b847fe1d3ee45"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/block/cocoa.json",
+      "7ea803128b67b1790792273482580d2c51203d4836e49de6324ea2f3fe248efa"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/block/cocoa.json",
+      "d376944d9701c6594c1930f0b9bde7ee9f283f6b94d4be57cc3951d26649aa93"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/block/cocoa.json",
+      "9d94bb1b0dcd873a8d8ee71f56425d9f0274043f0216799c509c22e3ac4f0885"
+    ]
+  ],
+  "saved": "2026-12-25T09:59:16",
+  "sha256": "7b8669373ee8eb4aba798c68cd99a5c857738c10e24c06d5e68fd26b0253c233",
+  "sheet": "minecraft-block-flora.plants-silhouette-005",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:block/cocoa_stage2",
+  "tint": false,
+  "wrap": false
+}

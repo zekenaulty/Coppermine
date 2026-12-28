@@ -1,0 +1,86 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.5,
+  "canvas": "2048x2048",
+  "cell": 6,
+  "cell_sha256": "55f4e5de8a34c62630c3a7fd6e5235879d1a988595a5675c7d10faf01234765a",
+  "checks": {
+    "dark_intrusion": 0.0,
+    "grid": 1.15,
+    "magenta": 0.0
+  },
+  "crop": [
+    1385,
+    703,
+    2025,
+    1343
+  ],
+  "grid": "3x3",
+  "job": "38139be347519cb9e8ebe222a18599ae1f0757abc9ed8e1057c89e0684c4a641",
+  "kind": "guided",
+  "layout": "traced: enlarged create:block/brass_belt_cover from create-1.21.1-6.0.10.jar",
+  "object": "create:block/brass_belt_cover",
+  "origin": "create-1.21.1-6.0.10.jar",
+  "plan": "create-block.json",
+  "prompt_sha256": "12b758f7ee628bd9ea715ad6a18d62b0c716d64d21f9641afb9766daa71317c2",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "create:block/brass_belt_cover",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/brass.json",
+      "7cd984435f6cf55e65b262703adee9b44398d34dac67680a30edf5db7e502123"
+    ],
+    [
+      "family",
+      "families/machinery.create.json",
+      "3f47bc5351c05e1d916dc482f2c20c0346b12ff5a69e7636f55d15e1095f4cd8"
+    ],
+    [
+      "object",
+      "descriptions/create/block/brass_belt_cover.json",
+      "aeaaf9f3da813e515c00eaef9fa5892f51979444a5aea0d7bb11da2f676b0fd9"
+    ],
+    [
+      "face",
+      "descriptions/create/block/brass_belt_cover.json",
+      "ab9b04ccb5794d17dd84096ed97013feb3994cfaf7ae3db841daaab8d20bf067"
+    ],
+    [
+      "preserve",
+      "descriptions/create/block/brass_belt_cover.json",
+      "c0938e0190134382fba61954e4897a397180477b42881e94958c3be40495e1df"
+    ],
+    [
+      "avoid",
+      "descriptions/create/block/brass_belt_cover.json",
+      "d3dc061cd8f08a1c09fefa40c6ccf5ce0daf36b1d8bc42951ffa05adb1bd3651"
+    ]
+  ],
+  "saved": "2026-12-23T15:43:08",
+  "sha256": "508ac50cb42cc6076bec24b503b2880225ac533bb0f6ccce6add6add3ea30c13",
+  "sheet": "create-block-machinery.create-guided-004",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "create:block/brass_belt_cover",
+  "tint": false,
+  "wrap": false
+}

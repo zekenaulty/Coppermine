@@ -1,0 +1,149 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "checks": {
+    "dark_intrusion": 0.0,
+    "face": {
+      "head": [
+        0.6,
+        0.6,
+        0,
+        0
+      ]
+    },
+    "grid": 1.82,
+    "magenta": 0.0
+  },
+  "job": "9b96c49e2d7b03a9fcad783f19ae2e8cc2a6c086c1c86e5f2c155fcc07fe389d",
+  "kind": "guided",
+  "layout": "traced: enlarged minecraft:entity/axolotl/axolotl_gold from minecraft_1.21.1_client.jar",
+  "object": "minecraft:entity/axolotl/axolotl_gold",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-entity.json",
+  "prompt_sha256": "42ea7d2b13b9a88a7520fee6f12e142da131cc06aad0f0ef3cd9ab7f4d9a5b01",
+  "repairs": [
+    {
+      "cells": [
+        [
+          "gold axolotl head top",
+          [
+            5,
+            1,
+            13,
+            6
+          ],
+          [
+            624,
+            250,
+            180,
+            112
+          ]
+        ],
+        [
+          "gold axolotl head right",
+          [
+            0,
+            6,
+            5,
+            11
+          ],
+          [
+            828,
+            216,
+            180,
+            180
+          ]
+        ],
+        [
+          "gold axolotl head front",
+          [
+            5,
+            6,
+            13,
+            11
+          ],
+          [
+            12,
+            454,
+            180,
+            112
+          ]
+        ],
+        [
+          "gold axolotl head left",
+          [
+            13,
+            6,
+            18,
+            11
+          ],
+          [
+            216,
+            420,
+            180,
+            180
+          ]
+        ]
+      ],
+      "job": "51cfde1fe8d96d9441a7ba3aace506356e8d6fa05644664f5b2c2e49a2d6ac9e",
+      "mask": "088359a152f66168f415317c072c684c9c1bdae7ee4f73256d49c2d3404f58e2",
+      "spec": "small-heads-1",
+      "time": "2026-12-25T09:16:10",
+      "words": "Each axolotl's gills are separate boxes fixed to its head, so its head is plain: in the selected axolotl head cells paint smooth axolotl skin in that axolotl's own colour and lighting, continuing its front cell, with no gills, feathery fronds or fan (keep the one small eye already at the front edge of a side, if present). The polar bear's muzzle is a small block (polar bear head 2) jutting from the front of its head: in its front cell paint the end of a bear's snout, white fur with a black nose at the top and a short mouth line below, with no claws, toes, pads or paw; its other cells are plain white fur."
+    }
+  ],
+  "resource": "minecraft:entity/axolotl/axolotl_gold",
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#guided",
+      "3f57f47f239a113544ec42e3dd07019791f21122994a3e420e15028c64f8c95c"
+    ],
+    [
+      "material",
+      "materials/organic.json",
+      "3f65a9e51304f74fc3789e2ec15919faa3f857d4358f4325303ca1fb5de6adf2"
+    ],
+    [
+      "family",
+      "families/creatures.beasts.json",
+      "c0573554242d6511c23f307f4912a1c23ce6a30873ec076928e625082489c60f"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/entity/axolotl/axolotl_gold.json",
+      "fbade216507ca76827a03ba23285a25646331daa03f546dcb6cf9309bed7de32"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/entity/axolotl/axolotl_gold.json",
+      "a934143c4f0dac746e887f172a4beee7347cf217b55e03cffbd8e113efa9db44"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/entity/axolotl/axolotl_gold.json",
+      "731df0065b369023a00ae3ca86de447275bdfe272a66e3b9fe9831cc3319bb5d"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/entity/axolotl/axolotl_gold.json",
+      "f615b5a647da99c4e75325ca1dcc0320baa7e5e7dd2231a9dd1b07479b4c8461"
+    ]
+  ],
+  "saved": "2026-12-25T09:16:11",
+  "sha256": "aa582aae71ac8ddd05b1e8d1c006be38ad29c6699a39f6bf6644f58011e0d411",
+  "size": [
+    1024,
+    1024
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:entity/axolotl/axolotl_gold",
+  "tint": false,
+  "wrap": false
+}

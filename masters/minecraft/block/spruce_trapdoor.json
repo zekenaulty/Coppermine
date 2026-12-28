@@ -1,0 +1,75 @@
+{
+  "alpha": false,
+  "anchors": [],
+  "calibrate": 0.6,
+  "checks": {
+    "dark_intrusion": 0.005,
+    "grid": 0.88,
+    "magenta": 0.0
+  },
+  "job": "7ced340aa01f3213f52e6a85a8fbefe6e92eeb6dbfec3259bd30f1ca4f98192b",
+  "kind": "layout",
+  "layout": "own guide planks",
+  "object": "minecraft:block/spruce_trapdoor",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-block.json",
+  "prompt_sha256": "ee883375de99cab428b98aea889e2f7f2111214f5a9ede0758d1a8a9a41efdeb",
+  "resource": "minecraft:block/spruce_trapdoor",
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#layout",
+      "283e30bcb16b89f3804edf4a012ace948796037d4b8e248b46af2ae82a48409b"
+    ],
+    [
+      "material",
+      "materials/honey_oak.json",
+      "da69e63520ac56dfcbf1c043d784b4164fdea0fbe13552fd5d06217a5379c88a"
+    ],
+    [
+      "material",
+      "materials/iron.json",
+      "a15bb43c4222acad11863976ba055ffc1dc1ff647170932a9b47be609a42c90e"
+    ],
+    [
+      "family",
+      "families/architecture.planks.json",
+      "5479b9891f9b4cd95c956c27971501eb7c2ac1a5dad1cf9dfc825b330147121f"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/block/spruce_trapdoor.json",
+      "c27317517674dcee4fcf42c3537ea8553c931cd6e723711308c66ed6a99e64e5"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/block/spruce_trapdoor.json",
+      "53a31a9677a7106fbc90c84027ba821b220b638c870e450ce6f820c132dab730"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/block/spruce_trapdoor.json",
+      "b93fb6caf44f7beb7011888dec7a720545c6fd310b81936a657262b580c03b4e"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/block/spruce_trapdoor.json",
+      "f941ade303241bc19caed9fa4cb8d8fff2383ca631f8c8a8b107ab321d10df7e"
+    ]
+  ],
+  "saved": "2026-12-24T14:49:46",
+  "sha256": "3cb76b7694821619be1b94a423cf0e02b861640743c21afe1210b55c237d0597",
+  "size": [
+    1024,
+    1024
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:block/spruce_trapdoor",
+  "tint": false,
+  "wrap": true
+}

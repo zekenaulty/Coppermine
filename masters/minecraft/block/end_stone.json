@@ -1,0 +1,70 @@
+{
+  "alpha": false,
+  "anchors": [],
+  "calibrate": 0.6,
+  "checks": {
+    "dark_intrusion": 0.0,
+    "grid": 1.0,
+    "magenta": 0.0
+  },
+  "job": "64c8ee4ec10e77054fb4e229f91fa98851a34ddf2d04422626bc8f135875ee1e",
+  "kind": "tile",
+  "layout": "none",
+  "object": "minecraft:block/end_stone",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-block.json",
+  "prompt_sha256": "8feb8047c1650fd8bee9e28c192bbcf8acee90c91908a8a3891b2d9ca44a79a5",
+  "resource": "minecraft:block/end_stone",
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#tile",
+      "4fa125ed97729cd7f3771356a2c41b57d564bc0ac6b6017c3423ebdc9077694b"
+    ],
+    [
+      "material",
+      "materials/end_stone.json",
+      "834407206f863eb1865c7a3c0821fec90061a64db87ae1b37b4f64942694a5f7"
+    ],
+    [
+      "family",
+      "families/terrain.rock.json",
+      "05845010b149614d775c23b15285042ed41fe81f7b576d5428e38d0196f8cf1f"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/block/end_stone.json",
+      "c86c3fa5926b65d34a99324f5942fb912a1a78fb2d6987eed3e6222f572b76e9"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/block/end_stone.json",
+      "3db91d360e2cb9ad476d5fced504b9c08bdbac9fbb961ae6203d857f92c362bd"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/block/end_stone.json",
+      "efaee0efc1098aebe4090e00a57e91d2727446f0d4e0275b20dc0e52fc42b924"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/block/end_stone.json",
+      "a01575cc39bfd35d574d09bcb3b1846edd3b321c27a2c74737425ee6f31757e9"
+    ]
+  ],
+  "saved": "2026-12-24T13:27:05",
+  "sha256": "ed6d1a3c372bff8032c27dd0b8ef16dec4363cb524cc2cfeee785beb80a1a916",
+  "size": [
+    896,
+    896
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:block/end_stone",
+  "tint": false,
+  "wrap": true
+}

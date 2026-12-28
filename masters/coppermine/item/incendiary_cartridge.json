@@ -1,0 +1,101 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.0,
+  "canvas": "2048x2048",
+  "cell": 5,
+  "cell_sha256": "efaa417a82312f179074ab7bcdcd49089cab6951d98bbbdef43af26f62f04c0c",
+  "checks": {
+    "dark_intrusion": 0.0086,
+    "grid": 1.29,
+    "magenta": 0.0
+  },
+  "crop": [
+    703,
+    703,
+    1343,
+    1343
+  ],
+  "grid": "3x3",
+  "job": "3f72532054a46161b12d6e2191672846e4ec56438f263af87553f13421c05e0a",
+  "kind": "silhouette",
+  "layout": "shape only: alpha of coppermine:item/incendiary_cartridge from coppermine",
+  "object": "coppermine:item/incendiary_cartridge",
+  "origin": "coppermine",
+  "plan": "coppermine-item.json",
+  "prompt_sha256": "ed2340f0ccfaa4a0f96d13c7db014aba557131ee67f54def78922227c4a08dc1",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "coppermine:item/incendiary_cartridge",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/iron.json",
+      "a15bb43c4222acad11863976ba055ffc1dc1ff647170932a9b47be609a42c90e"
+    ],
+    [
+      "material",
+      "materials/copper.json",
+      "11cdc0138aafca9f29cfa4e3bd57747be637ee9d6fa6a784d16d8dd0fb8269bd"
+    ],
+    [
+      "material",
+      "materials/stone.json",
+      "9cc35d0428ad8bf0c2bc84b261fc7c89c9757f4251f243abce25e0fd00e4d516"
+    ],
+    [
+      "material",
+      "materials/redstone.json",
+      "2a32cbff77877b3957547ed0dc7c29cf6eb8f5c701435fc885568bb32892712a"
+    ],
+    [
+      "family",
+      "families/items.goods.json",
+      "fe38228cf4e4ad37b7834be5edbae2daa6dca16654cdb88f0f900aab11ca3756"
+    ],
+    [
+      "object",
+      "descriptions/coppermine/item/incendiary_cartridge.json",
+      "484517440e054109979b787f7bdbf5e547b3980a95ee7ee74b4fab4e47562564"
+    ],
+    [
+      "face",
+      "descriptions/coppermine/item/incendiary_cartridge.json",
+      "562cdfdea0c8791c1fae66dbbe286ce9be1a40773832f2c537c6206e2e14d859"
+    ],
+    [
+      "preserve",
+      "descriptions/coppermine/item/incendiary_cartridge.json",
+      "205819b40fadeb8dcf1e06531b34e121da181cf38dd296647c5d4046185b452c"
+    ],
+    [
+      "avoid",
+      "descriptions/coppermine/item/incendiary_cartridge.json",
+      "c6197dbe9c10ccb910f6a411bf9a4c315c5eae6cb55a1ddf69ad2712b27535f4"
+    ]
+  ],
+  "saved": "2026-12-23T16:00:53",
+  "sha256": "27c1d8a615ab4fd33569588b090596ec5a388b2b2a17afaa361651c2a3478483",
+  "sheet": "coppermine-item-items.goods-silhouette-003",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "coppermine:item/incendiary_cartridge",
+  "tint": false,
+  "wrap": false
+}

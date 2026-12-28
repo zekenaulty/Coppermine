@@ -1,0 +1,70 @@
+{
+  "alpha": false,
+  "anchors": [],
+  "calibrate": 0.6,
+  "checks": {
+    "dark_intrusion": 0.0,
+    "grid": 1.02,
+    "magenta": 0.0
+  },
+  "job": "8999de6f70c5c2fe6ed7ff5b50e82cf2ae3ad803dc3cd587cf373e744d423afb",
+  "kind": "tile",
+  "layout": "none",
+  "object": "create:fluid/milk_still",
+  "origin": "create-1.21.1-6.0.10.jar",
+  "plan": "create-block.json",
+  "prompt_sha256": "7bad852121934992f38e07c5e955ed6665a39c46dd01457eb9db8a886a03f9ea",
+  "resource": "create:fluid/milk_still",
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#tile",
+      "4fa125ed97729cd7f3771356a2c41b57d564bc0ac6b6017c3423ebdc9077694b"
+    ],
+    [
+      "material",
+      "materials/organic.json",
+      "3f65a9e51304f74fc3789e2ec15919faa3f857d4358f4325303ca1fb5de6adf2"
+    ],
+    [
+      "family",
+      "families/items.food.json",
+      "0957e04d17d4178bfb5041bd29febb30aad78e93d330e9b8f674bd4de7f81724"
+    ],
+    [
+      "object",
+      "descriptions/create/fluid/milk_still.json",
+      "66ab67c91b5514d7a27d4ad4d689c44471d46d8d2493bc904e3682582874aec5"
+    ],
+    [
+      "face",
+      "descriptions/create/fluid/milk_still.json",
+      "281a6b38f522a2484b7dd8f7ef0ab89d6e873b352fb009f5492f44c4292db995"
+    ],
+    [
+      "preserve",
+      "descriptions/create/fluid/milk_still.json",
+      "c1428e08b43e8c2b7381ea0fd5ec9841c194be4e2b7e731fa48274b8748ec4b2"
+    ],
+    [
+      "avoid",
+      "descriptions/create/fluid/milk_still.json",
+      "0059905763c4abcda665e2d7c35cd2d275329a87758fcc2143d137c5811b5267"
+    ]
+  ],
+  "saved": "2026-12-25T09:24:10",
+  "sha256": "4b8762bb98641ac23f6b90588d39a431eb4761f3be510822df8b923ea55c3a15",
+  "size": [
+    896,
+    896
+  ],
+  "style": "copper-canvas",
+  "target": "create:fluid/milk_still",
+  "tint": false,
+  "wrap": true
+}

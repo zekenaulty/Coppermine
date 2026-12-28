@@ -1,0 +1,91 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.5,
+  "canvas": "2048x2048",
+  "cell": 9,
+  "cell_sha256": "e33d28c6dff37ff31ddec5576a1ccc484878f926d448e6a7742aedbbe7c1d14f",
+  "checks": {
+    "dark_intrusion": 0.0261,
+    "grid": 1.13,
+    "magenta": 0.0
+  },
+  "crop": [
+    1385,
+    1385,
+    2025,
+    2025
+  ],
+  "grid": "3x3",
+  "job": "4f71870371e97641f0a45f987a8d61e0fbf1432f22184e06a77af63677e0f968",
+  "kind": "silhouette",
+  "layout": "shape only: alpha of create:item/precision_mechanism from create-1.21.1-6.0.10.jar",
+  "object": "create:item/precision_mechanism",
+  "origin": "create-1.21.1-6.0.10.jar",
+  "plan": "create-item.json",
+  "prompt_sha256": "09520949a3cba65cf09cbe9b84f2fd516a95845b3bcbe9cfb1e49f77d7cbdfa2",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "create:item/precision_mechanism",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/brass.json",
+      "7cd984435f6cf55e65b262703adee9b44398d34dac67680a30edf5db7e502123"
+    ],
+    [
+      "material",
+      "materials/forged_iron.json",
+      "5f37adbc6eb5eac70f7d392fa67fe2ffe724f1e4074a74facb3db9e632442468"
+    ],
+    [
+      "family",
+      "families/machinery.create.json",
+      "3f47bc5351c05e1d916dc482f2c20c0346b12ff5a69e7636f55d15e1095f4cd8"
+    ],
+    [
+      "object",
+      "descriptions/create/item/precision_mechanism.json",
+      "c1cbbb4b10231a1bb4c6b2d270461d249dbe1d2512862542fbb43f9ff35735e3"
+    ],
+    [
+      "face",
+      "descriptions/create/item/precision_mechanism.json",
+      "c4d99117620f6084e0ff4b9b79e879087ecfd2f3f6d94a07c9351cf5e495e672"
+    ],
+    [
+      "preserve",
+      "descriptions/create/item/precision_mechanism.json",
+      "387b34687421d21836891e2b3e325b8624fcaea5c8dbb5dcc42803d5099a47d6"
+    ],
+    [
+      "avoid",
+      "descriptions/create/item/precision_mechanism.json",
+      "b1e46a2fa5c79741ba531ab1c1b208ada2d275e3c1ed9838e5b3a96a62624a89"
+    ]
+  ],
+  "saved": "2026-12-23T16:12:56",
+  "sha256": "36d9ee63545e54da160f3cd17b56a2b86ae0ba23c2ea4813df1cf7d088c0d9fc",
+  "sheet": "create-item-machinery.create-silhouette-001",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "create:item/precision_mechanism",
+  "tint": false,
+  "wrap": false
+}

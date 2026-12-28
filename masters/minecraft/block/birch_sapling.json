@@ -1,0 +1,77 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "checks": {
+    "cover": 1.243,
+    "dark_intrusion": 0.0014,
+    "grid": 1.03,
+    "magenta": 0.0
+  },
+  "job": "f0b1ab6a8b5cf0376f2e3824e884566f866f6367a5c0af8056f1877f2fb5ecd4",
+  "kind": "silhouette",
+  "layout": "shape only: alpha of minecraft:block/birch_sapling from minecraft_1.21.1_client.jar",
+  "object": "minecraft:block/birch_sapling",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-block.json",
+  "prompt_sha256": "b1354106ac893744876c4ee30f922005d6a379e64bb0c3fbc5d8d6b1eb6b7b21",
+  "resource": "minecraft:block/birch_sapling",
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#silhouette",
+      "22c2c27e0e11e7b66cb0e124b911e1a4cb34a2c7320eac7053bae8260ee878a8"
+    ],
+    [
+      "material",
+      "materials/foliage.json",
+      "cd67f409b3b28669f05f8d21407f5b49cb541c62ecbf99162de49ee11c4ac836"
+    ],
+    [
+      "material",
+      "materials/organic.json",
+      "3f65a9e51304f74fc3789e2ec15919faa3f857d4358f4325303ca1fb5de6adf2"
+    ],
+    [
+      "family",
+      "families/flora.plants.json",
+      "c627ca4b7b2aae1f7cb1ba376ae57b44248b860c13ed221521cc6c6b14973d3c"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/block/birch_sapling.json",
+      "6bbcd520122536af9e4bbfea91becaaf31a5e31a7e328235a3e7d62b30184625"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/block/birch_sapling.json",
+      "fd6707625dcea7a4ce80d6629e656076f727a44e5e144a2f8ccf39ec0b9d63b7"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/block/birch_sapling.json",
+      "7f3752c182f1248bd74f861f06d7bb89e944cb6ca79822ef232eb6a6b013b336"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/block/birch_sapling.json",
+      "3f139f3bca8bf915d93dfac279fdb8fa09ff222f557ff933fbb5b2e958852a1e"
+    ]
+  ],
+  "saved": "2026-12-25T01:31:54",
+  "sha256": "4c064f118eb5b58103133a213cdf6372353c439946ea716a0bd4a37769cc3eb2",
+  "size": [
+    1024,
+    1024
+  ],
+  "sprite": true,
+  "style": "copper-canvas",
+  "target": "minecraft:block/birch_sapling",
+  "tint": false,
+  "wrap": false
+}

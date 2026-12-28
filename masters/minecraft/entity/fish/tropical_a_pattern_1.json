@@ -1,0 +1,72 @@
+{
+  "alpha": true,
+  "anchors": [
+    "minecraft:entity/fish/tropical_a"
+  ],
+  "calibrate": 0.6,
+  "checks": {
+    "dark_intrusion": 0.0265,
+    "grid": 2.02,
+    "magenta": 0.0
+  },
+  "job": "78e24696a6e5a1877aa0ffe743873babf8a7d82cafc39855ce0f62b6bfe3245a",
+  "kind": "guided",
+  "layout": "traced: enlarged minecraft:entity/fish/tropical_a_pattern_1 from minecraft_1.21.1_client.jar",
+  "object": "minecraft:entity/fish/tropical_a_pattern_1",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-entity.json",
+  "prompt_sha256": "98ab12e49abb07d19843c78b1c1da814508d50675e3a4523d740abfaa6144d79",
+  "resource": "minecraft:entity/fish/tropical_a_pattern_1",
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#guided",
+      "3f57f47f239a113544ec42e3dd07019791f21122994a3e420e15028c64f8c95c"
+    ],
+    [
+      "material",
+      "materials/wool.json",
+      "98d4179516d36221fdae925a0a0605cbfa0b8b3b3e80c29becde701123ee67b4"
+    ],
+    [
+      "family",
+      "families/creatures.beasts.json",
+      "c0573554242d6511c23f307f4912a1c23ce6a30873ec076928e625082489c60f"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/entity/fish/tropical_a_pattern_1.json",
+      "73831dcff571816ab1e02f87e1166e90159b26260478228be876f0444bd60d93"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/entity/fish/tropical_a_pattern_1.json",
+      "12d7da81b97413e5d7ff988cc3c720e1bb892de8abc9a5230b9fd372ad722ef8"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/entity/fish/tropical_a_pattern_1.json",
+      "8629e2fca5e335885aa14f2e916f2747103461aaa4e1e2c4b9f6b391fc7d9f47"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/entity/fish/tropical_a_pattern_1.json",
+      "7f9e6e61d12930ea449bb46079b36391019102dedd4acb1097b6e2d27dd8804e"
+    ]
+  ],
+  "saved": "2026-12-25T03:18:29",
+  "sha256": "28d954d201de58ca7f54314a87b0a9cd25a4da9ff9cdb1cb4beb4f13d51ee9a2",
+  "size": [
+    1024,
+    1024
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:entity/fish/tropical_a_pattern_1",
+  "tint": true,
+  "wrap": false
+}

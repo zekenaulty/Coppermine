@@ -1,0 +1,82 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "cell_sha256": "ae83483187bf54b9867b2ff11df3c5c65b0e7dc307b71cda5ae3058c8d60661b",
+  "checks": {
+    "dark_intrusion": 0.0102,
+    "magenta": 0.0
+  },
+  "job": "9cd61fe3cad42caffd84c3f0acca6361dee7a2e65fd4c13c9f35b164f0699e9f",
+  "kind": "silhouette",
+  "layout": "shape only: alpha of minecraft:item/chest_minecart from minecraft_1.21.1_client.jar",
+  "object": "minecraft:item/chest_minecart",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-item.json",
+  "prompt_sha256": "5ae50f4143f4c7a9af0203190868931d301caad586d3e88af32d9ac0337b045a",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "minecraft:item/chest_minecart",
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#silhouette",
+      "22c2c27e0e11e7b66cb0e124b911e1a4cb34a2c7320eac7053bae8260ee878a8"
+    ],
+    [
+      "material",
+      "materials/stained_timber.json",
+      "cc836f05ee98d210d80549aee51a5fa64954063a4a68d7028560dd6ff1fe588b"
+    ],
+    [
+      "material",
+      "materials/iron.json",
+      "a15bb43c4222acad11863976ba055ffc1dc1ff647170932a9b47be609a42c90e"
+    ],
+    [
+      "material",
+      "materials/andesite_alloy.json",
+      "9e630f713954d004f41b5a320b8c5ad8e560d5ecff1d574123218370e16201cf"
+    ],
+    [
+      "family",
+      "families/architecture.furnishing.json",
+      "b4fac39c09db5467cd04cdf7daa44bf66bae816da821c394fedfab45daed63b1"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/item/chest_minecart.json",
+      "d1fa60a6da9f4730e0833f01e3aa32245f99105858396b332ca1182e0dce45c0"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/item/chest_minecart.json",
+      "4f7ef32ba28cf69f9d852a38f3fe59469d0b5623dcacc2868df8e329bf4ce9e7"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/item/chest_minecart.json",
+      "ee4dad54b6244260caf3c7fdf494f7c48cd44b392a40a62d055bfa3011b02fe5"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/item/chest_minecart.json",
+      "32f325ff3a22a789e8651068552758e3142527b40b716e5868366f6b3ef64c1e"
+    ]
+  ],
+  "saved": "2026-12-23T12:50:26",
+  "sha256": "7bfa640884230623d6b8abc5117e33dee615f1931844ceb9f8ca0c52e26a723b",
+  "sheet": "minecraft-item-architecture.furnishing-silhouette-001",
+  "size": [
+    1024,
+    1024
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:item/chest_minecart",
+  "tint": false,
+  "wrap": false
+}

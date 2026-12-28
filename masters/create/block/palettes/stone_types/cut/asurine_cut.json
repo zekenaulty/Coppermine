@@ -1,0 +1,70 @@
+{
+  "alpha": false,
+  "anchors": [],
+  "calibrate": 0.6,
+  "checks": {
+    "dark_intrusion": 0.0,
+    "grid": 0.96,
+    "magenta": 0.0
+  },
+  "job": "c549d00f989308ff086cc8adb98fce49a20e5f6499fc6ed3e44c021eadfca5c0",
+  "kind": "guided",
+  "layout": "traced: enlarged create:block/palettes/stone_types/cut/asurine_cut from create-1.21.1-6.0.10.jar",
+  "object": "create:block/palettes/stone_types/cut/asurine_cut",
+  "origin": "create-1.21.1-6.0.10.jar",
+  "plan": "create-block.json",
+  "prompt_sha256": "299d4240aacfcfaace12697dc81986d05a30cebac7935e4317018d5054539edf",
+  "resource": "create:block/palettes/stone_types/cut/asurine_cut",
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#guided",
+      "3f57f47f239a113544ec42e3dd07019791f21122994a3e420e15028c64f8c95c"
+    ],
+    [
+      "material",
+      "materials/stone.json",
+      "9cc35d0428ad8bf0c2bc84b261fc7c89c9757f4251f243abce25e0fd00e4d516"
+    ],
+    [
+      "family",
+      "families/architecture.masonry.json",
+      "048b1eccf3bc28a4501cd60ef9d892e3d83fe09271bd7504a2aabf0b1f9ec5dd"
+    ],
+    [
+      "object",
+      "descriptions/create/block/palettes/stone_types/cut/asurine_cut.json",
+      "1d64e9fd2d10d6e74e5622379ba57d4e75c66f6686ae756bc160ab3631d13ba7"
+    ],
+    [
+      "face",
+      "descriptions/create/block/palettes/stone_types/cut/asurine_cut.json",
+      "c7708d71709b9e0ea70fb336e92c3d61f4a3d989c93a44a3b7bd111fd920acd0"
+    ],
+    [
+      "preserve",
+      "descriptions/create/block/palettes/stone_types/cut/asurine_cut.json",
+      "17e2d33458159907e3d9108d0a5e479bc0526edd3be4de3d14a6c20369fb7ed6"
+    ],
+    [
+      "avoid",
+      "descriptions/create/block/palettes/stone_types/cut/asurine_cut.json",
+      "aae03ca385c8109f74157babac8631f8be33238b6c45ef953d8c781c835c9577"
+    ]
+  ],
+  "saved": "2026-12-23T15:40:18",
+  "sha256": "48ab157280469fc8656909955cc8a0e08b0d6ee18eade0c612b4549f6009b84f",
+  "size": [
+    1024,
+    1024
+  ],
+  "style": "copper-canvas",
+  "target": "create:block/palettes/stone_types/cut/asurine_cut",
+  "tint": false,
+  "wrap": false
+}

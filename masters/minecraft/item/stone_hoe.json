@@ -1,0 +1,95 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "canvas": "2048x2048",
+  "cell": 2,
+  "cell_sha256": "308f6759b4a223e7270ddafa3f68e95fb717816ddc88126683ca0b2e3d450594",
+  "checks": {
+    "dark_intrusion": 0.0097,
+    "magenta": 0.0
+  },
+  "crop": [
+    703,
+    21,
+    1343,
+    661
+  ],
+  "grid": "3x3",
+  "job": "25d253afcd0a730bb250b062a8d3cf7c9f0f1750e1495646ee382686509c9b13",
+  "kind": "silhouette",
+  "layout": "shape only: alpha of minecraft:item/stone_hoe from minecraft_1.21.1_client.jar",
+  "object": "minecraft:item/stone_hoe",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-item.json",
+  "prompt_sha256": "6c4fb9c2e6c7d65880540bc250f4054e4b1a0be0115d08acd3a71bc757932762",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "minecraft:item/stone_hoe",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/stone.json",
+      "9cc35d0428ad8bf0c2bc84b261fc7c89c9757f4251f243abce25e0fd00e4d516"
+    ],
+    [
+      "material",
+      "materials/honey_oak.json",
+      "da69e63520ac56dfcbf1c043d784b4164fdea0fbe13552fd5d06217a5379c88a"
+    ],
+    [
+      "material",
+      "materials/forged_iron.json",
+      "5f37adbc6eb5eac70f7d392fa67fe2ffe724f1e4074a74facb3db9e632442468"
+    ],
+    [
+      "family",
+      "families/items.tools.json",
+      "8cf230c1e5f9265dee78f9ff918d6b4d7a562110c4259fe448297c70a5dd6d68"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/item/stone_hoe.json",
+      "835c08a9ca732c6deb014f330b8410d914a0ac350ccfa8444458d2c4ac6efaeb"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/item/stone_hoe.json",
+      "f0d1069a832daa5cd21ad39715916517382736e28c1225e526be49659c51d7dc"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/item/stone_hoe.json",
+      "3e707c8cc3e69497009caf6aa7ee7b09302185beb72d864329e51029fa07b43a"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/item/stone_hoe.json",
+      "79a32c4bc61bcdd7de199025f7d786c4bd05749760ca2068d0a887ed10eb2539"
+    ]
+  ],
+  "saved": "2026-12-23T13:10:06",
+  "sha256": "e661fbaa7a6a384b460a0f58224c9859908ec28e16605f83f1b3f5e66d265bb3",
+  "sheet": "minecraft-item-items.tools-silhouette-007",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:item/stone_hoe",
+  "tint": false,
+  "wrap": false
+}

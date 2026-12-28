@@ -1,0 +1,91 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "canvas": "2048x2048",
+  "cell": 3,
+  "cell_sha256": "273b00e3c11c7bab196ecb9161db8c762f8b8686e960f1864fc76a35e5573340",
+  "checks": {
+    "dark_intrusion": 0.0477,
+    "grid": 1.7,
+    "magenta": 0.0
+  },
+  "crop": [
+    1385,
+    21,
+    2025,
+    661
+  ],
+  "grid": "3x3",
+  "job": "35d64331b8674d7c30a605a2da897174d4011b47abeb23bc4d9c7064593e454b",
+  "kind": "silhouette",
+  "layout": "shape only: alpha of minecraft:item/iron_door from minecraft_1.21.1_client.jar",
+  "object": "minecraft:block/iron_door",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-block.json",
+  "prompt_sha256": "6634b3ee98b495c9cf116bf5c98161b84d8cc643ae846b5a9ad5047706cfdf35",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "minecraft:item/iron_door",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/iron.json",
+      "a15bb43c4222acad11863976ba055ffc1dc1ff647170932a9b47be609a42c90e"
+    ],
+    [
+      "material",
+      "materials/andesite_alloy.json",
+      "9e630f713954d004f41b5a320b8c5ad8e560d5ecff1d574123218370e16201cf"
+    ],
+    [
+      "family",
+      "families/architecture.metal.json",
+      "706fdc5c9446522813eee648cc041f72419913c43f43328c42678e30b4ef7c02"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/block/iron_door.json",
+      "50647e2b19c2e42ec2ff3412a35f03d410c745b8f6595f2d84d8d41665fe8d55"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/block/iron_door.json",
+      "cc8fe2f5a1a7a409c3508d75e1c996d183539c9d612d7106fe42600ea76dea45"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/block/iron_door.json",
+      "c2e435b044bd98e4d920fa46602831e5fefdd3593436a78ebd9ce8ecafe4121a"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/block/iron_door.json",
+      "a4d457776e809ce868282fd665dead058d4a3e4ce5f79444eb223545ad6539fc"
+    ]
+  ],
+  "saved": "2026-12-24T15:33:50",
+  "sha256": "50b742fadc064da11ce55885fee6754a7d323f67c476715ad165cd146a400d7e",
+  "sheet": "minecraft-block-architecture.metal-silhouette-001",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:item/iron_door",
+  "tint": true,
+  "wrap": false
+}

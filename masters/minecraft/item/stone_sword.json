@@ -1,0 +1,95 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "canvas": "2048x2048",
+  "cell": 5,
+  "cell_sha256": "f5570a624a85ff74933e25919cc77ef0555215c7da9e93d673803ebecc9bb6dd",
+  "checks": {
+    "dark_intrusion": 0.0075,
+    "magenta": 0.0
+  },
+  "crop": [
+    703,
+    703,
+    1343,
+    1343
+  ],
+  "grid": "3x3",
+  "job": "25d253afcd0a730bb250b062a8d3cf7c9f0f1750e1495646ee382686509c9b13",
+  "kind": "silhouette",
+  "layout": "shape only: alpha of minecraft:item/stone_sword from minecraft_1.21.1_client.jar",
+  "object": "minecraft:item/stone_sword",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-item.json",
+  "prompt_sha256": "6c4fb9c2e6c7d65880540bc250f4054e4b1a0be0115d08acd3a71bc757932762",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "minecraft:item/stone_sword",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/stone.json",
+      "9cc35d0428ad8bf0c2bc84b261fc7c89c9757f4251f243abce25e0fd00e4d516"
+    ],
+    [
+      "material",
+      "materials/iron.json",
+      "a15bb43c4222acad11863976ba055ffc1dc1ff647170932a9b47be609a42c90e"
+    ],
+    [
+      "material",
+      "materials/honey_oak.json",
+      "da69e63520ac56dfcbf1c043d784b4164fdea0fbe13552fd5d06217a5379c88a"
+    ],
+    [
+      "family",
+      "families/items.tools.json",
+      "8cf230c1e5f9265dee78f9ff918d6b4d7a562110c4259fe448297c70a5dd6d68"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/item/stone_sword.json",
+      "a9420e190ebff722cce04f857440d0ab395391153533a603a21f9bff2ef6387b"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/item/stone_sword.json",
+      "5b3800ff41b0706ccd11748b186604edac84d0304677c4aca10cd4994e141bfb"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/item/stone_sword.json",
+      "195dd3e89e94c38f19e6278432208a0698d9e165a5802970dad99056a3b510d7"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/item/stone_sword.json",
+      "cf0d21c591ea9c092382dbb8f3abed5907fad1c8cc4a9780e8a45c3a27bb4ef7"
+    ]
+  ],
+  "saved": "2026-12-23T13:10:07",
+  "sha256": "11c0fb9c36254d1493adb871098dbaae22a573818dbf4c606c752b7146199572",
+  "sheet": "minecraft-item-items.tools-silhouette-007",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:item/stone_sword",
+  "tint": false,
+  "wrap": false
+}

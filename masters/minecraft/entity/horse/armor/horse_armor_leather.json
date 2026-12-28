@@ -1,0 +1,87 @@
+{
+  "alpha": true,
+  "anchors": [
+    "minecraft:entity/horse/horse_brown"
+  ],
+  "calibrate": 0.6,
+  "checks": {
+    "dark_intrusion": 0.0143,
+    "grid": 1.52,
+    "magenta": 0.0
+  },
+  "job": "56d9c54d13638aca80b95d2044b73584eb95aad4e7391c80c8c21065925b7c80",
+  "kind": "guided",
+  "layout": "traced: enlarged minecraft:entity/horse/armor/horse_armor_leather from minecraft_1.21.1_client.jar",
+  "object": "minecraft:entity/horse/armor/horse_armor_leather",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-entity.json",
+  "prompt_sha256": "80dccc123b3b5e1704759435043fe281ea99a0f650c51e57931f57e3a141955f",
+  "resource": "minecraft:entity/horse/armor/horse_armor_leather",
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#guided",
+      "3f57f47f239a113544ec42e3dd07019791f21122994a3e420e15028c64f8c95c"
+    ],
+    [
+      "material",
+      "materials/leather.json",
+      "6cf481dbffede4207a65c52e0d076062e4d97ab6b3ef1265a7f700592181c1b3"
+    ],
+    [
+      "material",
+      "materials/wool.json",
+      "98d4179516d36221fdae925a0a0605cbfa0b8b3b3e80c29becde701123ee67b4"
+    ],
+    [
+      "material",
+      "materials/hide.json",
+      "c855671f1338fd5f37ffa47d3ed9063059b5fc63df32cd063879e86298c0740a"
+    ],
+    [
+      "material",
+      "materials/iron.json",
+      "a15bb43c4222acad11863976ba055ffc1dc1ff647170932a9b47be609a42c90e"
+    ],
+    [
+      "family",
+      "families/creatures.beasts.json",
+      "c0573554242d6511c23f307f4912a1c23ce6a30873ec076928e625082489c60f"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/entity/horse/armor/horse_armor_leather.json",
+      "49c9ce6e0fb5a513a9182241adaea408b886ae39bf7eaf0571378f2720fcac26"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/entity/horse/armor/horse_armor_leather.json",
+      "7463d4482f38ea660ae624a3b89fab85f3ef9b70c4bb6213fa492a819c6ec3e4"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/entity/horse/armor/horse_armor_leather.json",
+      "f744b1cb99cb63f182723ddcc66b80fdc0a36bc3863713a02398959c888f70b7"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/entity/horse/armor/horse_armor_leather.json",
+      "857fb0cd1dec7b4e0c9ce7f0d9bb34f248312be20a1c245427089bdf8b50786d"
+    ]
+  ],
+  "saved": "2026-12-25T03:25:03",
+  "sha256": "d9003d3cf1681b6f0d3347d98f6bceafb2b93ffd809992643b00bb59b5363c92",
+  "size": [
+    1024,
+    1024
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:entity/horse/armor/horse_armor_leather",
+  "tint": true,
+  "wrap": false
+}

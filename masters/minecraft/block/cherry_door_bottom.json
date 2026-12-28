@@ -1,0 +1,85 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "checks": {
+    "dark_intrusion": 0.0004,
+    "grid": 0.56,
+    "magenta": 0.0
+  },
+  "job": "a6c9d18355aee10349836679f1e8662d2945a6865f30a9878fed781f5fcd1043",
+  "kind": "door",
+  "layout": "shape only: alpha of minecraft:block/cherry_door_bottom from minecraft_1.21.1_client.jar",
+  "object": "minecraft:block/cherry_door",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-block.json",
+  "prompt_sha256": "7dccf2d90e3b25ece3ce96ba292330ab0e13547ca82c224a0050287fe45fe81b",
+  "resource": "minecraft:block/cherry_door_bottom",
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#door_silhouette",
+      "aecad09e58b4aa24553d52efc9d256eff6536d1aae84f69ce9f45ffecdd3bad4"
+    ],
+    [
+      "material",
+      "materials/honey_oak.json",
+      "da69e63520ac56dfcbf1c043d784b4164fdea0fbe13552fd5d06217a5379c88a"
+    ],
+    [
+      "material",
+      "materials/paper.json",
+      "fc6587d65701466ae5e33bb4fceaa91f298f3b254c4f9a31fda2434f82c8e02f"
+    ],
+    [
+      "material",
+      "materials/glass.json",
+      "313036c94a87301ce184c808fb3aceab8d705b0443b6d847d34d976d57330865"
+    ],
+    [
+      "family",
+      "families/architecture.doors.json",
+      "0a917ceeb7cd9783f9c8877a0e00198f55039c0befbe31c939802b02e076acf2"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/block/cherry_door.json",
+      "5df003aae215a4c57923bf24ab139d4c9b285a5e6cdb70e810fbc96a224ca173"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/block/cherry_door.json",
+      "a8ae0014ba1e990c3b354dab8032a24d1fee31c621e73cc0605c869ab193d709"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/block/cherry_door.json",
+      "2e8010b34f4f186279a1988fcb9a39112592ac89f0ac05e8b8b18f9343fb1a9c"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/block/cherry_door.json",
+      "330bf401f3fcc710eafb0e33f283b177871b83e39e1757d49d91b440bb801c4c"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/block/cherry_door.json",
+      "c595f4cf35bfe06a0a16e14ee36c1dc6f2702305e15765438c3536309cb7ac68"
+    ]
+  ],
+  "saved": "2026-12-24T12:57:03",
+  "sha256": "74d14f74ca2557b2e84c519476b29967504b1e1834debecf84526a9db7fb2942",
+  "size": [
+    1024,
+    1024
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:block/cherry_door_top",
+  "tint": false,
+  "wrap": false
+}

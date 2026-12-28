@@ -1,0 +1,106 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "canvas": "2048x2048",
+  "cell": 8,
+  "cell_sha256": "950cbf20969241c8e6bd5e9f3d88e03658ae423625edcb45771a73e4344879ef",
+  "checks": {
+    "dark_intrusion": 0.0053,
+    "grid": 1.32,
+    "magenta": 0.0
+  },
+  "crop": [
+    703,
+    1385,
+    1343,
+    2025
+  ],
+  "grid": "3x3",
+  "job": "86325b0db169e590f2c9aef4e625346d08691bae68ac013a51eb53b732ba36c7",
+  "kind": "guided",
+  "layout": "traced: enlarged create:block/sticker_side from create-1.21.1-6.0.10.jar",
+  "object": "create:block/sticker",
+  "origin": "create-1.21.1-6.0.10.jar",
+  "plan": "create-block.json",
+  "prompt_sha256": "5fe75d46cbd7cabfe535c18a287ffff7bb5a44dc93b8d9ac793a21d548bcfc79",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "create:block/sticker_side",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/stone.json",
+      "9cc35d0428ad8bf0c2bc84b261fc7c89c9757f4251f243abce25e0fd00e4d516"
+    ],
+    [
+      "material",
+      "materials/andesite_alloy.json",
+      "9e630f713954d004f41b5a320b8c5ad8e560d5ecff1d574123218370e16201cf"
+    ],
+    [
+      "material",
+      "materials/redstone.json",
+      "2a32cbff77877b3957547ed0dc7c29cf6eb8f5c701435fc885568bb32892712a"
+    ],
+    [
+      "material",
+      "materials/brass.json",
+      "7cd984435f6cf55e65b262703adee9b44398d34dac67680a30edf5db7e502123"
+    ],
+    [
+      "material",
+      "materials/glass.json",
+      "313036c94a87301ce184c808fb3aceab8d705b0443b6d847d34d976d57330865"
+    ],
+    [
+      "family",
+      "families/mechanisms.redstone.json",
+      "3c5cd321feec61eb2db3dfe00bfbbda18566113eefe8ee6f5a7023bc8d837c9c"
+    ],
+    [
+      "object",
+      "descriptions/create/block/sticker.json",
+      "b51082500d162a1be8ae7a654bcb4fc296e2cce9403e768d06e3e2e13490bf35"
+    ],
+    [
+      "face",
+      "descriptions/create/block/sticker.json",
+      "aa6a3e3f2c0535f09eb1d0676f17b48a9b47bd9644f09f429bb4410f1ad4c935"
+    ],
+    [
+      "preserve",
+      "descriptions/create/block/sticker.json",
+      "61789a7f22ace096ffb50641f07789feff6c661eaa7004ef5c38cab7315f0d55"
+    ],
+    [
+      "avoid",
+      "descriptions/create/block/sticker.json",
+      "d03fdeaef708e12714fd6ad425114db9577688313a782b26ce884018f00f93b9"
+    ]
+  ],
+  "saved": "2026-12-23T15:45:02",
+  "sha256": "80a2cb6233c40ab4a0801447425e833f939ae81ff78831fb23eff5d043e56134",
+  "sheet": "create-block-mechanisms.redstone-guided-004",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "create:block/sticker_side",
+  "tint": false,
+  "wrap": false
+}

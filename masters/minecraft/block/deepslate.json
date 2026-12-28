@@ -1,0 +1,70 @@
+{
+  "alpha": false,
+  "anchors": [],
+  "calibrate": 0.6,
+  "checks": {
+    "dark_intrusion": 0.0077,
+    "grid": 1.0,
+    "magenta": 0.0
+  },
+  "job": "b48e671ab96b79e9cd91431c01f2d36ac2595c77f8efa61d454b9f717449b382",
+  "kind": "tile",
+  "layout": "none",
+  "object": "minecraft:block/deepslate",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-block.json",
+  "prompt_sha256": "6119a0377b35b6cf55c97e2b25e889091012adc3b514195919afa9781b896c22",
+  "resource": "minecraft:block/deepslate",
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#tile",
+      "4fa125ed97729cd7f3771356a2c41b57d564bc0ac6b6017c3423ebdc9077694b"
+    ],
+    [
+      "material",
+      "materials/slate.json",
+      "74ae63240dd73d6d03b8dc88e27246aae9b43db6d9ff929239b7ac1e9009af45"
+    ],
+    [
+      "family",
+      "families/terrain.rock.json",
+      "05845010b149614d775c23b15285042ed41fe81f7b576d5428e38d0196f8cf1f"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/block/deepslate.json",
+      "423218af7898d9a84aef01a3dc8d74bf0c3378742cf64ccd9f6fec11948b8537"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/block/deepslate.json",
+      "595e8b054468074fae204c3c39cbee911f9999b4def93d596c67dd5851b9d3b9"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/block/deepslate.json",
+      "62e78d26997aeaf0c79015cf206c39c5dafb57818d1e8cd17331b8a062caa061"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/block/deepslate.json",
+      "42e2f64a358f8a20ee1ee2416cb494ec5a024d61b72cbad385be9915d78c4ad6"
+    ]
+  ],
+  "saved": "2026-12-24T13:26:04",
+  "sha256": "59d0d5224a44d9deb8bda584ee5f8ee89183a4af5b09c557c58e97c04d13683d",
+  "size": [
+    896,
+    896
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:block/deepslate",
+  "tint": false,
+  "wrap": true
+}

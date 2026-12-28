@@ -1,0 +1,77 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.0,
+  "cell_sha256": "a09a24546789bd407fad5dee09612205151d16fa626ba3dabd259b6a610bfc52",
+  "checks": {
+    "dark_intrusion": 0.0,
+    "magenta": 0.0
+  },
+  "job": "8e6e15f435761bcb051b1fa2c84d405df3bd7e9b4efae7f006bb9b6edcdff95f",
+  "kind": "silhouette",
+  "layout": "shape only: alpha of coppermine:item/service_lining from coppermine",
+  "object": "coppermine:item/service_lining",
+  "origin": "coppermine",
+  "plan": "coppermine-item.json",
+  "prompt_sha256": "f3ea0579ff96b9a1d8a2c0bfe947e7c6986e007d8b490583f64ea14bc7b44167",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "coppermine:item/service_lining",
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#silhouette",
+      "22c2c27e0e11e7b66cb0e124b911e1a4cb34a2c7320eac7053bae8260ee878a8"
+    ],
+    [
+      "material",
+      "materials/wool.json",
+      "98d4179516d36221fdae925a0a0605cbfa0b8b3b3e80c29becde701123ee67b4"
+    ],
+    [
+      "material",
+      "materials/leather.json",
+      "6cf481dbffede4207a65c52e0d076062e4d97ab6b3ef1265a7f700592181c1b3"
+    ],
+    [
+      "family",
+      "families/architecture.cloth.json",
+      "0339ea303d5287131d4746c28aee5fccfe07d7e86ad598eec209d0ef3bda1f33"
+    ],
+    [
+      "object",
+      "descriptions/coppermine/item/service_lining.json",
+      "8d9d8fbd31fe93781ec4100d414bf2f303f366e6572e0b24d10d8b24278f7684"
+    ],
+    [
+      "face",
+      "descriptions/coppermine/item/service_lining.json",
+      "f3c490fe5c96f354e6390b050155ebd9998a18b86b4383a70c6ebdca9633667c"
+    ],
+    [
+      "preserve",
+      "descriptions/coppermine/item/service_lining.json",
+      "d176a127802c03125a7b3ef67a26b872a5b8d348b4befb161546775c9d7e620c"
+    ],
+    [
+      "avoid",
+      "descriptions/coppermine/item/service_lining.json",
+      "aab7d0e6b3863ecb9b16c7cd195e95b344247dcc11ec68ab3643ba3e3b6d0d08"
+    ]
+  ],
+  "saved": "2026-12-23T13:45:26",
+  "sha256": "8933b685140594131eb473d2e8584d4d3190ebc1c51e895ce366efa24aae56cf",
+  "sheet": "coppermine-item-architecture.cloth-silhouette-001",
+  "size": [
+    1024,
+    1024
+  ],
+  "style": "copper-canvas",
+  "target": "coppermine:item/service_lining",
+  "tint": false,
+  "wrap": false
+}

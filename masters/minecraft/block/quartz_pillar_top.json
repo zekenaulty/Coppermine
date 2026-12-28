@@ -1,0 +1,75 @@
+{
+  "alpha": false,
+  "anchors": [],
+  "calibrate": 0.6,
+  "checks": {
+    "dark_intrusion": 0.0,
+    "grid": 1.98,
+    "magenta": 0.0
+  },
+  "job": "bc2bb5a1be1f61d39efb45e407185849bd7d5c5e09dd15743c66b7fe8c4b9930",
+  "kind": "guided",
+  "layout": "traced: enlarged minecraft:block/quartz_pillar_top from minecraft_1.21.1_client.jar",
+  "object": "minecraft:block/quartz_pillar",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-block.json",
+  "prompt_sha256": "896d34a0af5363114f6e288f6929f12e610f16ab9ce138546094ee419906d1f2",
+  "resource": "minecraft:block/quartz_pillar_top",
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#guided",
+      "3f57f47f239a113544ec42e3dd07019791f21122994a3e420e15028c64f8c95c"
+    ],
+    [
+      "material",
+      "materials/stone.json",
+      "9cc35d0428ad8bf0c2bc84b261fc7c89c9757f4251f243abce25e0fd00e4d516"
+    ],
+    [
+      "material",
+      "materials/crystal.json",
+      "830df3c362afe37f2fc0fb71c7b6f6d723b1dedb456305ee41b9aeb46ba4e59d"
+    ],
+    [
+      "family",
+      "families/architecture.masonry.json",
+      "048b1eccf3bc28a4501cd60ef9d892e3d83fe09271bd7504a2aabf0b1f9ec5dd"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/block/quartz_pillar.json",
+      "3c0e4e975a95cc56a8e8684a7915f105740f760049ee1b269e3587671dc6d449"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/block/quartz_pillar.json",
+      "8f58c7fcd2583ae021d4c4355467f031f42369a071763fef0942f9aa71dd9188"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/block/quartz_pillar.json",
+      "bf5e560e7120ca5c4b95b7afaa489a11d754b404a6fe3d0076e873d89a73ca89"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/block/quartz_pillar.json",
+      "02a2aa9bab043f50efdf80d9ed150f30140fa3ea4c4daf929c54d253d1a9ae45"
+    ]
+  ],
+  "saved": "2026-12-24T14:32:20",
+  "sha256": "97599f8d5ee0be5dac02605eeb9e4f8ca5049e3c5cebfe090e32dff67bab4d8c",
+  "size": [
+    1024,
+    1024
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:block/quartz_pillar_top",
+  "tint": false,
+  "wrap": false
+}

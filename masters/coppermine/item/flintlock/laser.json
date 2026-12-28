@@ -1,0 +1,96 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.0,
+  "canvas": "2048x2048",
+  "cell": 7,
+  "cell_sha256": "7e6cf878b16517c4e78fc1512084e6271cfdd6ddc3996c0513f22acf114333c6",
+  "checks": {
+    "dark_intrusion": 0.015,
+    "grid": 1.54,
+    "magenta": 0.0
+  },
+  "crop": [
+    21,
+    1385,
+    661,
+    2025
+  ],
+  "grid": "3x3",
+  "job": "3975fb359baf3cd0e6a66eeabed4578b008a3954984e30c96d65c909b34da3f0",
+  "kind": "silhouette",
+  "layout": "shape only: alpha of coppermine:item/flintlock/laser from coppermine",
+  "object": "coppermine:item/flintlock/laser",
+  "origin": "coppermine",
+  "plan": "coppermine-item.json",
+  "prompt_sha256": "201d74f7531ff3334dc05a5e8406686f57d8c305a2a766d840ac0dce7327fd85",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "coppermine:item/flintlock/laser",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/copper.json",
+      "11cdc0138aafca9f29cfa4e3bd57747be637ee9d6fa6a784d16d8dd0fb8269bd"
+    ],
+    [
+      "material",
+      "materials/andesite_alloy.json",
+      "9e630f713954d004f41b5a320b8c5ad8e560d5ecff1d574123218370e16201cf"
+    ],
+    [
+      "material",
+      "materials/iron.json",
+      "a15bb43c4222acad11863976ba055ffc1dc1ff647170932a9b47be609a42c90e"
+    ],
+    [
+      "family",
+      "families/machinery.coppermine.json",
+      "488a55c9ae595f3bb1669245ce8a7f18ed9da43fe9570c2dc5840dfa693782ef"
+    ],
+    [
+      "object",
+      "descriptions/coppermine/item/flintlock/laser.json",
+      "a2698c3c5add9074e2ae18b694cc9c265759112e766890e1fb453c50a244ddc6"
+    ],
+    [
+      "face",
+      "descriptions/coppermine/item/flintlock/laser.json",
+      "e7788657e3ebf490647c6be1eaf2be509e4678ea6861c8d90825555aa29c09c8"
+    ],
+    [
+      "preserve",
+      "descriptions/coppermine/item/flintlock/laser.json",
+      "bea5779721f45db3d02c0a7c3b140f8be76b03f8a9ff7bd072cb5fc9872316a8"
+    ],
+    [
+      "avoid",
+      "descriptions/coppermine/item/flintlock/laser.json",
+      "c8ed5d779d9013544d5d60a1ce5af6fab60963e7963a9d91a69b0790fe68bafd"
+    ]
+  ],
+  "saved": "2026-12-23T16:02:19",
+  "sha256": "fd0a1624438d57fd1c2706639486e93ab6affb5ce373d2837c054ba47cdb36c3",
+  "sheet": "coppermine-item-machinery.coppermine-silhouette-001",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "coppermine:item/flintlock/laser",
+  "tint": false,
+  "wrap": false
+}

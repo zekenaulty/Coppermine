@@ -1,0 +1,95 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "checks": {
+    "dark_intrusion": 0.0053,
+    "face": {
+      "head": [
+        0.084,
+        0.219,
+        -2,
+        0
+      ],
+      "head 2 + head 3": [
+        0.691,
+        0.691,
+        0,
+        0
+      ],
+      "head 4 + head 5": [
+        0.879,
+        0.879,
+        0,
+        0
+      ]
+    },
+    "grid": 1.49,
+    "magenta": 0.0
+  },
+  "job": "483936d506aefb9668ad2d0682012d1b7a69cd17a34e5af7f33e209fa62b2ffe",
+  "kind": "guided",
+  "layout": "traced: enlarged minecraft:entity/guardian from minecraft_1.21.1_client.jar",
+  "object": "minecraft:entity/guardian",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-entity.json",
+  "prompt_sha256": "5a293a672979aa1059156ea0f5abca5994fec89623dc444ae50194663007cf7c",
+  "resource": "minecraft:entity/guardian",
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#guided",
+      "3f57f47f239a113544ec42e3dd07019791f21122994a3e420e15028c64f8c95c"
+    ],
+    [
+      "material",
+      "materials/organic.json",
+      "3f65a9e51304f74fc3789e2ec15919faa3f857d4358f4325303ca1fb5de6adf2"
+    ],
+    [
+      "material",
+      "materials/chitin.json",
+      "e4ae6ed2faf4e8ac22cb9eb79eccf3502babde86b8c1836123a814a27fbf680b"
+    ],
+    [
+      "family",
+      "families/creatures.monsters.json",
+      "800daf232129ff5f33ca00380ecc0e2222d1944b793eb13d2c1d7da796fda0c7"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/entity/guardian.json",
+      "05e2bf4377dc966d27c38a3ba2d27aedc53e880af482a34e59e78488e417818a"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/entity/guardian.json",
+      "63545ebb682a81c19a6972ce60be15d3c602441eab38cfa0ef4b45b173000722"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/entity/guardian.json",
+      "95a159952597db4897fbe5cbebad3d3f0cda6ee22451c5ecd7bb0fffa350387b"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/entity/guardian.json",
+      "aa70ea35cd26bb524c1aa74b7973db99ba9aff17ee777666c08a375be1ed8ed4"
+    ]
+  ],
+  "saved": "2026-12-25T02:35:19",
+  "sha256": "1a2bb397fe5e3bcd90117c2e1dcc6d843470bb42e2c7e121903d4cfca794288a",
+  "size": [
+    1024,
+    1024
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:entity/guardian",
+  "tint": false,
+  "wrap": false
+}

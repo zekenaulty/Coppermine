@@ -1,0 +1,96 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.5,
+  "canvas": "2048x2048",
+  "cell": 3,
+  "cell_sha256": "4a946d2acde726186a6ce015c12d3117d6436f4e1b4e21311a8230b7800495a5",
+  "checks": {
+    "dark_intrusion": 0.0197,
+    "grid": 1.28,
+    "magenta": 0.0
+  },
+  "crop": [
+    1385,
+    21,
+    2025,
+    661
+  ],
+  "grid": "3x3",
+  "job": "4f71870371e97641f0a45f987a8d61e0fbf1432f22184e06a77af63677e0f968",
+  "kind": "silhouette",
+  "layout": "shape only: alpha of create:item/crafter_slot_cover from create-1.21.1-6.0.10.jar",
+  "object": "create:item/crafter_slot_cover",
+  "origin": "create-1.21.1-6.0.10.jar",
+  "plan": "create-item.json",
+  "prompt_sha256": "09520949a3cba65cf09cbe9b84f2fd516a95845b3bcbe9cfb1e49f77d7cbdfa2",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "create:item/crafter_slot_cover",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/honey_oak.json",
+      "da69e63520ac56dfcbf1c043d784b4164fdea0fbe13552fd5d06217a5379c88a"
+    ],
+    [
+      "material",
+      "materials/brass.json",
+      "7cd984435f6cf55e65b262703adee9b44398d34dac67680a30edf5db7e502123"
+    ],
+    [
+      "material",
+      "materials/stained_timber.json",
+      "cc836f05ee98d210d80549aee51a5fa64954063a4a68d7028560dd6ff1fe588b"
+    ],
+    [
+      "family",
+      "families/machinery.create.json",
+      "3f47bc5351c05e1d916dc482f2c20c0346b12ff5a69e7636f55d15e1095f4cd8"
+    ],
+    [
+      "object",
+      "descriptions/create/item/crafter_slot_cover.json",
+      "af26648363b3e3cbcb4a5c60f1e8b82261d22cd5c24ec70ac366c15e0d15847a"
+    ],
+    [
+      "face",
+      "descriptions/create/item/crafter_slot_cover.json",
+      "f1a92fe37d8e2baa2a6ea8312827f6edb2a4cd01a3720936dc6ef95d572ee2e6"
+    ],
+    [
+      "preserve",
+      "descriptions/create/item/crafter_slot_cover.json",
+      "34d923be6c55aa7ec0a53e50d6a0fce8832fe9921c6ecf987a15424f52161429"
+    ],
+    [
+      "avoid",
+      "descriptions/create/item/crafter_slot_cover.json",
+      "4c3182456d174cc801fce0e4a6340bc2c7e726a00709389bda4c88c5ef86bfbd"
+    ]
+  ],
+  "saved": "2026-12-23T16:12:55",
+  "sha256": "af014e4879d1d461e9b0472cebbf54288cdad9d49785d6fa286fb7a8057b3c77",
+  "sheet": "create-item-machinery.create-silhouette-001",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "create:item/crafter_slot_cover",
+  "tint": false,
+  "wrap": false
+}

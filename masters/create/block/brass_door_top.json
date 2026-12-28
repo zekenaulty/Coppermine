@@ -1,0 +1,85 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "checks": {
+    "dark_intrusion": 0.0085,
+    "grid": 2.32,
+    "magenta": 0.0
+  },
+  "job": "2c909d6f77fc3c5f38e9f800764976a9504d74543d5e56e7cccf84292168c784",
+  "kind": "door",
+  "layout": "traced: enlarged create:block/brass_door_top from create-1.21.1-6.0.10.jar",
+  "object": "create:block/brass_door",
+  "origin": "create-1.21.1-6.0.10.jar",
+  "plan": "create-block.json",
+  "prompt_sha256": "24b4e4aff26cb9c7a472e6e50477b56537ecb73081570f50e340ca0263dadddc",
+  "resource": "create:block/brass_door_top",
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#door_guided",
+      "f546cc0c873719958523cf3d30b9c54eb4f938f15b6908886151b48c7b06ff76"
+    ],
+    [
+      "material",
+      "materials/brass.json",
+      "7cd984435f6cf55e65b262703adee9b44398d34dac67680a30edf5db7e502123"
+    ],
+    [
+      "material",
+      "materials/honey_oak.json",
+      "da69e63520ac56dfcbf1c043d784b4164fdea0fbe13552fd5d06217a5379c88a"
+    ],
+    [
+      "material",
+      "materials/glass.json",
+      "313036c94a87301ce184c808fb3aceab8d705b0443b6d847d34d976d57330865"
+    ],
+    [
+      "family",
+      "families/architecture.doors.json",
+      "0a917ceeb7cd9783f9c8877a0e00198f55039c0befbe31c939802b02e076acf2"
+    ],
+    [
+      "object",
+      "descriptions/create/block/brass_door.json",
+      "ab7b6d0a301d0d66ba10513f417fe8bd90437442897f447b5c2d7b2f7dc05a58"
+    ],
+    [
+      "face",
+      "descriptions/create/block/brass_door.json",
+      "cccd90dc028d7b2ab5d4be69aec921936f4ca08f4dfcdeaa192424ead4cbcae2"
+    ],
+    [
+      "face",
+      "descriptions/create/block/brass_door.json",
+      "6133d686282f5727b4c6fc7e27102b25666f680ea67ccd238eab4b724d4363f5"
+    ],
+    [
+      "preserve",
+      "descriptions/create/block/brass_door.json",
+      "206f3bf477ba4ba466609bcf7c05a4f1678c608b5d1a3b865782a26a25d41393"
+    ],
+    [
+      "avoid",
+      "descriptions/create/block/brass_door.json",
+      "7d888ff6dea7dadbde5ebf2e1dd8255c7cee26860a37bddaee92175144f5d720"
+    ]
+  ],
+  "saved": "2026-12-23T15:38:37",
+  "sha256": "b455b36989abd38dc90528e3326eaa542cb4d4f63c27f294e65b63ea14e97e58",
+  "size": [
+    1024,
+    1024
+  ],
+  "style": "copper-canvas",
+  "target": "create:block/brass_door_top",
+  "tint": false,
+  "wrap": false
+}

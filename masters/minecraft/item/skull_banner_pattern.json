@@ -1,0 +1,86 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "canvas": "2048x2048",
+  "cell": 8,
+  "cell_sha256": "cb2660126c2962008f7d2b813bfcb1ebd1c71786ae83ce2a47b1da2a6a622bfe",
+  "checks": {
+    "dark_intrusion": 0.0,
+    "grid": 1.39,
+    "magenta": 0.0
+  },
+  "crop": [
+    703,
+    1385,
+    1343,
+    2025
+  ],
+  "grid": "3x3",
+  "job": "dc47672ee8c1e2b90c69c1323b1e72e535fbda5d992ad49f10ca213562bec9d9",
+  "kind": "silhouette",
+  "layout": "shape only: alpha of minecraft:item/skull_banner_pattern from minecraft_1.21.1_client.jar",
+  "object": "minecraft:item/skull_banner_pattern",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-item.json",
+  "prompt_sha256": "154bd7c633b0453efcb3b58cc51446e355e339ea788f4acf2861d1d6df4dcc9a",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "minecraft:item/skull_banner_pattern",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/paper.json",
+      "fc6587d65701466ae5e33bb4fceaa91f298f3b254c4f9a31fda2434f82c8e02f"
+    ],
+    [
+      "family",
+      "families/items.goods.json",
+      "fe38228cf4e4ad37b7834be5edbae2daa6dca16654cdb88f0f900aab11ca3756"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/item/skull_banner_pattern.json",
+      "48df5556e96c21a57f029a5f2c2989ad2fdc552c5af0e50c9891f0a11a0116da"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/item/skull_banner_pattern.json",
+      "d265a9a2a1eeda5c695a1bcce9d10fd06dfca2504804960cd93c108d5f12cb60"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/item/skull_banner_pattern.json",
+      "769c71a0b9f40a76baac6cdd577029df317924ac827951a27d13689eb4d4a30c"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/item/skull_banner_pattern.json",
+      "3c7a98cb865e67eba2fefd8b906e0ebb12d27f2e42264e31872940aa1874090f"
+    ]
+  ],
+  "saved": "2026-12-24T06:51:59",
+  "sha256": "ff9ae2c550c8cb736da05863830ad2cc8ee566e2b85233bb88d67ab318ba043c",
+  "sheet": "minecraft-item-items.goods-silhouette-027",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:item/skull_banner_pattern",
+  "tint": false,
+  "wrap": false
+}

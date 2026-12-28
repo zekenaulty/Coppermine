@@ -1,0 +1,72 @@
+{
+  "alpha": true,
+  "anchors": [
+    "minecraft:entity/decorated_pot/decorated_pot_side"
+  ],
+  "calibrate": 0.6,
+  "checks": {
+    "dark_intrusion": 0.0,
+    "grid": 5.27,
+    "magenta": 0.0
+  },
+  "job": "7145cf6850c11828e1e13a982b998698db13455d6a4fc5897356b0008a37bee3",
+  "kind": "guided",
+  "layout": "traced: enlarged minecraft:entity/decorated_pot/flow_pottery_pattern from minecraft_1.21.1_client.jar",
+  "object": "minecraft:entity/decorated_pot/flow_pottery_pattern",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-entity.json",
+  "prompt_sha256": "2e9c5b25c39bb75e7cf5de602ae94bfd864eb44109fb21d0e51ef28d64ae7e56",
+  "resource": "minecraft:entity/decorated_pot/flow_pottery_pattern",
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#guided",
+      "3f57f47f239a113544ec42e3dd07019791f21122994a3e420e15028c64f8c95c"
+    ],
+    [
+      "material",
+      "materials/fired_clay.json",
+      "b9b024f72620a2bbc780eef4c87b2933929fc39eebeed9978cc8c9d7c77e5e51"
+    ],
+    [
+      "family",
+      "families/architecture.models.json",
+      "9b853edef624dcfe71a726f25365e4561a1baae2a2cfd9216b02727bfd6e30e0"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/entity/decorated_pot/flow_pottery_pattern.json",
+      "dfb544dc84bbfd590aa188929e2c7fc7767fb5d54d683096dac2d8accdee5109"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/entity/decorated_pot/flow_pottery_pattern.json",
+      "70cddb0b902f0399b1620d0f4513e5fced7b3cbf8d63120488eca10410a45ce2"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/entity/decorated_pot/flow_pottery_pattern.json",
+      "8cbe8d8eee6e0981bddee8a560285614b3d0ecc57bca7f8dde0ab9098c88f42c"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/entity/decorated_pot/flow_pottery_pattern.json",
+      "89b2fda806cc56b66bde725392e81182c16361d804cd6ddd096f3eef30c2b18a"
+    ]
+  ],
+  "saved": "2026-12-24T01:12:41",
+  "sha256": "c26af88f62e32ecc1b8b256fcd69985cc4aba0ecdbcfb3d0af8293d6e6a9270f",
+  "size": [
+    1024,
+    1024
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:entity/decorated_pot/flow_pottery_pattern",
+  "tint": false,
+  "wrap": false
+}

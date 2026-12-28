@@ -1,0 +1,96 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "canvas": "2048x2048",
+  "cell": 4,
+  "cell_sha256": "4d92f15258bc161ba191a501efe709692f9e7cc4e65647f6c615404d73709034",
+  "checks": {
+    "dark_intrusion": 0.0086,
+    "grid": 1.56,
+    "magenta": 0.0
+  },
+  "crop": [
+    21,
+    703,
+    661,
+    1343
+  ],
+  "grid": "3x3",
+  "job": "2762966f64b55c582501d3feece6004148f14398469fc9c7275d8fe9d436d34b",
+  "kind": "guided",
+  "layout": "traced: enlarged minecraft:block/light_gray_candle from minecraft_1.21.1_client.jar",
+  "object": "minecraft:block/light_gray_candle",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-block.json",
+  "prompt_sha256": "2e2dc1250e2f812f26429ae5e0fffce45269b7092e0d14d5a6b79cef242a061f",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "minecraft:block/light_gray_candle",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/wool.json",
+      "98d4179516d36221fdae925a0a0605cbfa0b8b3b3e80c29becde701123ee67b4"
+    ],
+    [
+      "material",
+      "materials/organic.json",
+      "3f65a9e51304f74fc3789e2ec15919faa3f857d4358f4325303ca1fb5de6adf2"
+    ],
+    [
+      "material",
+      "materials/redstone.json",
+      "2a32cbff77877b3957547ed0dc7c29cf6eb8f5c701435fc885568bb32892712a"
+    ],
+    [
+      "family",
+      "families/architecture.lighting.json",
+      "5f62fde051aabdea6e4cd96ac268562ea9a9b4a407a30f934e06036e039864da"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/block/light_gray_candle.json",
+      "1484450fc20ae7355e53216684f85be7b4b1bf4d9b877ba4cb15dbfd4403faa8"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/block/light_gray_candle.json",
+      "315dd960cae79871f6b860381030f6b31f82272512abd8351dddd2eca4fce006"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/block/light_gray_candle.json",
+      "f4ec14b8074a0a3e7d8260e5533767b906a5de03e82e321d11c679dfbc6affe8"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/block/light_gray_candle.json",
+      "79328e1bcfb35edf238d27260acb452424eac31253dc5178c7ae070ef2035559"
+    ]
+  ],
+  "saved": "2026-12-23T17:16:57",
+  "sha256": "99c77319918c890ed5fea6e3bdf020888355129a1e219632f220df60ce34e867",
+  "sheet": "minecraft-block-architecture.lighting-guided-003",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:block/light_gray_candle",
+  "tint": false,
+  "wrap": false
+}

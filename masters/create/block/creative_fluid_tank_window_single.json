@@ -1,0 +1,101 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.5,
+  "canvas": "2048x2048",
+  "cell": 7,
+  "cell_sha256": "ede4b9556e107d7e6944649d28310d44952c2c2f134ff315304bcfba084af035",
+  "checks": {
+    "dark_intrusion": 0.0072,
+    "grid": 1.71,
+    "magenta": 0.0
+  },
+  "crop": [
+    21,
+    1385,
+    661,
+    2025
+  ],
+  "grid": "3x3",
+  "job": "ab73dec949f7c1d81caac5c2a3084daa817c7f259940aa077efdd7362dc511ca",
+  "kind": "guided",
+  "layout": "traced: enlarged create:block/creative_fluid_tank_window_single from create-1.21.1-6.0.10.jar",
+  "object": "create:block/creative_fluid_tank",
+  "origin": "create-1.21.1-6.0.10.jar",
+  "plan": "create-block.json",
+  "prompt_sha256": "ecfa45caca0e448a4f7d9118f5e3f79a1ce47e283a75d2fd38b7a6e17cfbe7e7",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "create:block/creative_fluid_tank_window_single",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/brass.json",
+      "7cd984435f6cf55e65b262703adee9b44398d34dac67680a30edf5db7e502123"
+    ],
+    [
+      "material",
+      "materials/copper.json",
+      "11cdc0138aafca9f29cfa4e3bd57747be637ee9d6fa6a784d16d8dd0fb8269bd"
+    ],
+    [
+      "material",
+      "materials/glass.json",
+      "313036c94a87301ce184c808fb3aceab8d705b0443b6d847d34d976d57330865"
+    ],
+    [
+      "material",
+      "materials/andesite_alloy.json",
+      "9e630f713954d004f41b5a320b8c5ad8e560d5ecff1d574123218370e16201cf"
+    ],
+    [
+      "family",
+      "families/machinery.create.json",
+      "3f47bc5351c05e1d916dc482f2c20c0346b12ff5a69e7636f55d15e1095f4cd8"
+    ],
+    [
+      "object",
+      "descriptions/create/block/creative_fluid_tank.json",
+      "e47963c06c11f5146cc6c71b8ac29c4f3a0abe2ad6f507e924e4dcb49f659b80"
+    ],
+    [
+      "face",
+      "descriptions/create/block/creative_fluid_tank.json",
+      "676cdd30494330d25688fbab2d048821e8173b864afa7579c5d89511e5f38a2f"
+    ],
+    [
+      "preserve",
+      "descriptions/create/block/creative_fluid_tank.json",
+      "c4586493c51e47f330ec7f661ea0ce99390fe269577293e8d1b555cdfb8e00d7"
+    ],
+    [
+      "avoid",
+      "descriptions/create/block/creative_fluid_tank.json",
+      "ba0a04ed5da9778a3745501ded0dc1f39aafad91f7eec0b5cfefc069da656011"
+    ]
+  ],
+  "saved": "2026-12-23T15:43:30",
+  "sha256": "2f4ad3183b706fa0cb5bcc74c967cf6b572d5afbc254e642a2ff384c6c72f518",
+  "sheet": "create-block-machinery.create-guided-009",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "create:block/creative_fluid_tank_window_single",
+  "tint": false,
+  "wrap": false
+}

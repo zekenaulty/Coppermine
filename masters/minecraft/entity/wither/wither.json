@@ -1,0 +1,94 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "checks": {
+    "dark_intrusion": 0.008,
+    "face": {
+      "center head": [
+        0.862,
+        0.862,
+        0,
+        0
+      ],
+      "left head + right head": [
+        0.955,
+        0.955,
+        0,
+        0
+      ]
+    },
+    "grid": 1.4,
+    "magenta": 0.0
+  },
+  "job": "31056627549685e5aeec07463b316f7d0f689e086ad3f8f418493c32d3dbb3be",
+  "kind": "guided",
+  "layout": "traced: enlarged minecraft:entity/wither/wither from minecraft_1.21.1_client.jar",
+  "object": "minecraft:entity/wither/wither",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-entity.json",
+  "prompt_sha256": "833ded26cc1dc7eb4c55b217135fd6768184a573924e91dfce4d69e057f13842",
+  "resource": "minecraft:entity/wither/wither",
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#guided",
+      "3f57f47f239a113544ec42e3dd07019791f21122994a3e420e15028c64f8c95c"
+    ],
+    [
+      "material",
+      "materials/zombie_flesh.json",
+      "15136ae61a46e9bfdc116d5aed24b7c42a7e228dcd87e540839963a163de21b5"
+    ],
+    [
+      "material",
+      "materials/bone.json",
+      "0fecea32195e8761337ace73dae71f3bafd00385133932f777bf739257af517d"
+    ],
+    [
+      "material",
+      "materials/stone.json",
+      "9cc35d0428ad8bf0c2bc84b261fc7c89c9757f4251f243abce25e0fd00e4d516"
+    ],
+    [
+      "family",
+      "families/creatures.monsters.json",
+      "800daf232129ff5f33ca00380ecc0e2222d1944b793eb13d2c1d7da796fda0c7"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/entity/wither/wither.json",
+      "495199f7e29a512592f4ae5e0329044806aff7c6c9997e2e9561d0d80c07cdce"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/entity/wither/wither.json",
+      "bb4fd5009a988813efc2ed21e0f4119515d79de64e421557b72ad0556f0af24a"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/entity/wither/wither.json",
+      "9746771f6aabe3c4d44395f16b8c85661e08a43e274e519c904e8a828d0147ef"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/entity/wither/wither.json",
+      "f2ca26c1e84e748826578ccdaa111c3a27427c3aa579a2b01df132362ec2a738"
+    ]
+  ],
+  "saved": "2026-12-25T03:06:48",
+  "sha256": "0745725e0d3c865a96b6acf3f98fc72ed597eb046176ab56fc17e8a66435a9f6",
+  "size": [
+    1024,
+    1024
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:entity/wither/wither",
+  "tint": false,
+  "wrap": false
+}

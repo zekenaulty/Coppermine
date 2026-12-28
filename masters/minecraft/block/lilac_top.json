@@ -1,0 +1,77 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "checks": {
+    "cover": 0.908,
+    "dark_intrusion": 0.0086,
+    "grid": 1.05,
+    "magenta": 0.0061
+  },
+  "job": "4b4c6456d31926672f68e935188e3009bd386292cd140b7777dfbf6de8184592",
+  "kind": "silhouette",
+  "layout": "shape only: alpha of minecraft:block/lilac_top from minecraft_1.21.1_client.jar",
+  "object": "minecraft:block/lilac",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-block.json",
+  "prompt_sha256": "9f4b4fedcf9e7338eaa63b4b0d1bafda781763a09549176c6a448e749056bf81",
+  "resource": "minecraft:block/lilac_top",
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#silhouette",
+      "22c2c27e0e11e7b66cb0e124b911e1a4cb34a2c7320eac7053bae8260ee878a8"
+    ],
+    [
+      "material",
+      "materials/organic.json",
+      "3f65a9e51304f74fc3789e2ec15919faa3f857d4358f4325303ca1fb5de6adf2"
+    ],
+    [
+      "material",
+      "materials/foliage.json",
+      "cd67f409b3b28669f05f8d21407f5b49cb541c62ecbf99162de49ee11c4ac836"
+    ],
+    [
+      "family",
+      "families/flora.plants.json",
+      "c627ca4b7b2aae1f7cb1ba376ae57b44248b860c13ed221521cc6c6b14973d3c"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/block/lilac.json",
+      "350f18dc2c0ee374bee67c6481f6788592b3b5818994ddb816f17fa395091bf6"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/block/lilac.json",
+      "48ef54cb2774964f97b492ae2ab8bd7e45605a1ef76d69a1f1a47f7840078a69"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/block/lilac.json",
+      "880e7ee794cc68e25d29bfd9d33704ad751f9e75b23b2a43ab49a379fd54c45c"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/block/lilac.json",
+      "e8f5a71fed46ad017ccd00881a3894155c49f484c76d854e95069ccfe2666040"
+    ]
+  ],
+  "saved": "2026-12-24T13:43:57",
+  "sha256": "69fca5d368706f74744e8bbe088d5eb579c31f6edfc130c4c8711ee68bcfe234",
+  "size": [
+    1024,
+    1024
+  ],
+  "sprite": true,
+  "style": "copper-canvas",
+  "target": "minecraft:block/lilac_top",
+  "tint": false,
+  "wrap": false
+}

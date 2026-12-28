@@ -1,0 +1,86 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.0,
+  "canvas": "2048x2048",
+  "cell": 6,
+  "cell_sha256": "edbcea8ea8382e5bf3636ab3d139cca16331d5dbb7327af03e11e47332693e16",
+  "checks": {
+    "dark_intrusion": 0.0117,
+    "grid": 1.01,
+    "magenta": 0.0
+  },
+  "crop": [
+    1385,
+    703,
+    2025,
+    1343
+  ],
+  "grid": "3x3",
+  "job": "87afa81a1f26c55196c0b1c5bedac370146757faeb97eb485caf08fe213f4a52",
+  "kind": "silhouette",
+  "layout": "shape only: alpha of coppermine:item/shotgun/core_netherite from coppermine",
+  "object": "coppermine:item/shotgun/core_netherite",
+  "origin": "coppermine",
+  "plan": "coppermine-item.json",
+  "prompt_sha256": "0e32ffbc3f9d66df8de089c0480d8704efd72c4b6deeb53b358c58536e52f52d",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "coppermine:item/shotgun/core_netherite",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/iron.json",
+      "a15bb43c4222acad11863976ba055ffc1dc1ff647170932a9b47be609a42c90e"
+    ],
+    [
+      "family",
+      "families/items.materials.json",
+      "107e0f7a7ddf955e0cffa23af6cda7b90806cc68bdf57684f43850e7cf123506"
+    ],
+    [
+      "object",
+      "descriptions/coppermine/item/shotgun/core_netherite.json",
+      "25e90bef0ff19fef4bb8d6ce536a5213faf4893a595e78b00a8837e0cf1d0550"
+    ],
+    [
+      "face",
+      "descriptions/coppermine/item/shotgun/core_netherite.json",
+      "5bce189cf0965b2385437d9bc61dcdb29e6de9188bc7ece10420f40d03b99a0d"
+    ],
+    [
+      "preserve",
+      "descriptions/coppermine/item/shotgun/core_netherite.json",
+      "2e9de86830ba667012024b3c22785e6fca3db654bb05b27a7cf0b7a7341ba185"
+    ],
+    [
+      "avoid",
+      "descriptions/coppermine/item/shotgun/core_netherite.json",
+      "5678f081868dfbce51b9dca5018fd34e2758de836c0725fa3e91261a3b5cf290"
+    ]
+  ],
+  "saved": "2026-12-23T16:01:22",
+  "sha256": "43c187fbd7de6bac77ee2a62df075ec556f8771ebc3050470ce07dc8fa19e23b",
+  "sheet": "coppermine-item-items.materials-silhouette-007",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "coppermine:item/shotgun/core_netherite",
+  "tint": false,
+  "wrap": false
+}

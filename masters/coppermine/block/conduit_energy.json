@@ -1,0 +1,79 @@
+{
+  "alpha": false,
+  "anchors": [],
+  "calibrate": 0.0,
+  "checks": {
+    "dark_intrusion": 0.0123,
+    "magenta": 0.0
+  },
+  "job": "7ebf088eb54aa8b0cd4566792e70fdb2877345ad0fd31a58a474e058e3c330b7",
+  "kind": "guided",
+  "layout": "traced: enlarged coppermine:block/conduit_energy from coppermine",
+  "object": "coppermine:block/conduit_energy",
+  "origin": "coppermine",
+  "plan": "coppermine-block.json",
+  "prompt_sha256": "47087a86fffa91fd85c4771ea736ebf90e25858f97fe6be283865d15b443a2af",
+  "resource": "coppermine:block/conduit_energy",
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#guided",
+      "3f57f47f239a113544ec42e3dd07019791f21122994a3e420e15028c64f8c95c"
+    ],
+    [
+      "material",
+      "materials/copper.json",
+      "11cdc0138aafca9f29cfa4e3bd57747be637ee9d6fa6a784d16d8dd0fb8269bd"
+    ],
+    [
+      "material",
+      "materials/crystal.json",
+      "830df3c362afe37f2fc0fb71c7b6f6d723b1dedb456305ee41b9aeb46ba4e59d"
+    ],
+    [
+      "material",
+      "materials/glass.json",
+      "313036c94a87301ce184c808fb3aceab8d705b0443b6d847d34d976d57330865"
+    ],
+    [
+      "family",
+      "families/effects.overlay.json",
+      "64e6d500912b31fbd835baeab4e726a3ff973447feca8d373a80f7dc0fb88e1c"
+    ],
+    [
+      "object",
+      "descriptions/coppermine/block/conduit_energy.json",
+      "3b3bbc416f9ce8cff4072514d7d84bc6ba9f3cceed511d0793f8e48c46ed8c3d"
+    ],
+    [
+      "face",
+      "descriptions/coppermine/block/conduit_energy.json",
+      "64e82d2e9fda8fa3bcf42ef42971b0c0ebee524ee56cddb2fcbf3c89058b53e2"
+    ],
+    [
+      "preserve",
+      "descriptions/coppermine/block/conduit_energy.json",
+      "b35363d63236ed803217d68be85b5c542a249c0ca9a5d12eccf526b3ed806f64"
+    ],
+    [
+      "avoid",
+      "descriptions/coppermine/block/conduit_energy.json",
+      "41d60438904400930d6e9d6f220e78aaed9489b077177c79a6088f44891d41f9"
+    ]
+  ],
+  "saved": "2026-12-24T11:59:24",
+  "sha256": "b898ea536eef43fca546fac2416bf83c5c6eb6bacfb716e9f450374504a9e573",
+  "size": [
+    1024,
+    1024
+  ],
+  "style": "copper-canvas",
+  "target": "coppermine:block/conduit_energy",
+  "tint": false,
+  "wrap": false
+}

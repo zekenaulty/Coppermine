@@ -1,0 +1,86 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.0,
+  "canvas": "2048x2048",
+  "cell": 5,
+  "cell_sha256": "3d00b848973c49db3023801f03b65aa361eb9de7f22aec19f5f03de08d4866a0",
+  "checks": {
+    "dark_intrusion": 0.0,
+    "grid": 0.97,
+    "magenta": 0.0
+  },
+  "crop": [
+    703,
+    703,
+    1343,
+    1343
+  ],
+  "grid": "3x3",
+  "job": "1b44845faf4f247bacc179a34d19548b3c421f4e078e51d48fef7cacb8834eda",
+  "kind": "silhouette",
+  "layout": "shape only: alpha of coppermine:item/armor/helmet/lining_3 from coppermine",
+  "object": "coppermine:item/armor/helmet/lining_3",
+  "origin": "coppermine",
+  "plan": "coppermine-item.json",
+  "prompt_sha256": "11f6a625be5bae238f9369266c1526e4b2e0dad6f43d7fa69eb2234b69c8ace4",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "coppermine:item/armor/helmet/lining_3",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/wool.json",
+      "98d4179516d36221fdae925a0a0605cbfa0b8b3b3e80c29becde701123ee67b4"
+    ],
+    [
+      "family",
+      "families/items.wearables.json",
+      "158247b0675dbbe9b8158d2936a1c8b7a9e54adc48a312845c01b7722c99c2c2"
+    ],
+    [
+      "object",
+      "descriptions/coppermine/item/armor/helmet/lining_3.json",
+      "fd6c15cede86e7b04a1de62a2a4105a8fe29b974102e502c8c171c5250ab4678"
+    ],
+    [
+      "face",
+      "descriptions/coppermine/item/armor/helmet/lining_3.json",
+      "a877885452a5880bb4398c5f16823264e94945359fdaa3ee9ce712a78ac9fb77"
+    ],
+    [
+      "preserve",
+      "descriptions/coppermine/item/armor/helmet/lining_3.json",
+      "7106c1f3c703e08340baa69627c86d2c377bada1c3234d6fa379ae31e929b91f"
+    ],
+    [
+      "avoid",
+      "descriptions/coppermine/item/armor/helmet/lining_3.json",
+      "e9376c8a9ab43ef04e5d54460a5afd425ca3518bda3e0ad46e98b134124b4013"
+    ]
+  ],
+  "saved": "2026-12-23T16:02:08",
+  "sha256": "b5630449a1e37a6d7b65822cf8d5a4c9844b08e3e62b63d448e41d4e82cfd7e6",
+  "sheet": "coppermine-item-items.wearables-silhouette-007",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "coppermine:item/armor/helmet/lining_3",
+  "tint": false,
+  "wrap": false
+}

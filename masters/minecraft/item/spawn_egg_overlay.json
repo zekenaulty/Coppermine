@@ -1,0 +1,91 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "canvas": "2048x2048",
+  "cell": 2,
+  "cell_sha256": "0553543b7fd168fdfcbf95022fabd26c578e92f5fc4310572c34ef6758765dbe",
+  "checks": {
+    "dark_intrusion": 0.0068,
+    "grid": 1.47,
+    "magenta": 0.0
+  },
+  "crop": [
+    703,
+    21,
+    1343,
+    661
+  ],
+  "grid": "3x3",
+  "job": "f098a67b19c859c4e97640b02e7abdc985c7c283b881b9dbf7e4689b52d980f6",
+  "kind": "silhouette",
+  "layout": "shape only: alpha of minecraft:item/spawn_egg_overlay from minecraft_1.21.1_client.jar",
+  "object": "minecraft:item/spawn_egg_overlay",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-item.json",
+  "prompt_sha256": "5754f6f48652a78944eb39eaada9af1f869205d83e02ebe4151b3351aeca9db5",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "minecraft:item/spawn_egg_overlay",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/stone.json",
+      "9cc35d0428ad8bf0c2bc84b261fc7c89c9757f4251f243abce25e0fd00e4d516"
+    ],
+    [
+      "material",
+      "materials/iron.json",
+      "a15bb43c4222acad11863976ba055ffc1dc1ff647170932a9b47be609a42c90e"
+    ],
+    [
+      "family",
+      "families/effects.overlay.json",
+      "64e6d500912b31fbd835baeab4e726a3ff973447feca8d373a80f7dc0fb88e1c"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/item/spawn_egg_overlay.json",
+      "3637047ec6c9121938b032c2a0cf45c9023668c08fbabf5a05cdb92eafc5db87"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/item/spawn_egg_overlay.json",
+      "8a43d794851f5f70dbcae844d6f43ffde531e8248be1f4c66969fca4557d26ba"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/item/spawn_egg_overlay.json",
+      "53bc4e4180604afeed9b5647fa2a9a95838e262d0d1bdec3f49a46c79753226a"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/item/spawn_egg_overlay.json",
+      "97c08f4f88986a243bc28ad0f18e9b00917aff946ff2f5d244b6fcb7cb40fa5d"
+    ]
+  ],
+  "saved": "2026-12-24T06:49:55",
+  "sha256": "bef8306afb0c59bdaa3d20df08a9f04988841b49984b04c863ffff17d5da6816",
+  "sheet": "minecraft-item-effects.overlay-silhouette-001",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:item/spawn_egg_overlay",
+  "tint": false,
+  "wrap": false
+}

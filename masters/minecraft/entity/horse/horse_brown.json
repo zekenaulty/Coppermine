@@ -1,0 +1,206 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "checks": {
+    "dark_intrusion": 0.0143,
+    "grid": 1.24,
+    "magenta": 0.0
+  },
+  "job": "be48bb0716aa10501e35f3ebfc3c1814ea365e173a8944aa1b32de3a2f27d8ad",
+  "kind": "guided",
+  "layout": "traced: enlarged minecraft:entity/horse/horse_brown from minecraft_1.21.1_client.jar",
+  "object": "minecraft:entity/horse/horse_brown",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-entity.json",
+  "prompt_sha256": "278f88989ccf42fd9283608b3b5a5622e867f9cc0b9aaca302ec80e6ca5b9845",
+  "repairs": [
+    {
+      "cells": [
+        [
+          "brown horse head top",
+          [
+            7,
+            13,
+            13,
+            20
+          ],
+          [
+            31,
+            527,
+            193,
+            225
+          ]
+        ],
+        [
+          "brown horse head right",
+          [
+            0,
+            20,
+            7,
+            25
+          ],
+          [
+            271,
+            559,
+            225,
+            161
+          ]
+        ],
+        [
+          "brown horse head front",
+          [
+            7,
+            20,
+            13,
+            25
+          ],
+          [
+            527,
+            546,
+            225,
+            188
+          ]
+        ],
+        [
+          "brown horse head left",
+          [
+            13,
+            20,
+            20,
+            25
+          ],
+          [
+            783,
+            559,
+            225,
+            161
+          ]
+        ],
+        [
+          "brown horse upper mouth top",
+          [
+            5,
+            25,
+            9,
+            30
+          ],
+          [
+            38,
+            783,
+            180,
+            225
+          ]
+        ],
+        [
+          "brown horse upper mouth right",
+          [
+            0,
+            30,
+            5,
+            35
+          ],
+          [
+            271,
+            783,
+            225,
+            225
+          ]
+        ],
+        [
+          "brown horse upper mouth front",
+          [
+            5,
+            30,
+            9,
+            35
+          ],
+          [
+            550,
+            783,
+            180,
+            225
+          ]
+        ],
+        [
+          "brown horse upper mouth left",
+          [
+            9,
+            30,
+            14,
+            35
+          ],
+          [
+            783,
+            783,
+            225,
+            225
+          ]
+        ]
+      ],
+      "job": "e48fee6e0d1c51609c8d6c52bce632bcc52b69399b90c63218abf61ea1dc78e4",
+      "mask": "bef75471ab025fddb83dd6b56b2cd9bbac6c8d82f5ea5d5601db218c564f76ea",
+      "spec": "horse-tack-1",
+      "time": "2026-12-25T09:11:03",
+      "words": "Each horse's head is a block (head) with a shorter muzzle block (upper mouth) below its front. Its ears are separate small boxes standing on top of the head, and its halter and bridle are separate pieces the game draws only when it is saddled. In the selected texels paint that horse's own bare head: its coat colour, markings, fur and lighting continuing from the unselected parts, with no leather strap, browband, cheek strap, noseband, buckle, ring, bit or metal anywhere, and no ear shapes on the head top (a lock of its mane may fall over the forehead). The upper mouth front keeps two soft nostrils above the lips. Keep each horse's eyes exactly where they are."
+    }
+  ],
+  "resource": "minecraft:entity/horse/horse_brown",
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#guided",
+      "3f57f47f239a113544ec42e3dd07019791f21122994a3e420e15028c64f8c95c"
+    ],
+    [
+      "material",
+      "materials/hide.json",
+      "c855671f1338fd5f37ffa47d3ed9063059b5fc63df32cd063879e86298c0740a"
+    ],
+    [
+      "material",
+      "materials/leather.json",
+      "6cf481dbffede4207a65c52e0d076062e4d97ab6b3ef1265a7f700592181c1b3"
+    ],
+    [
+      "family",
+      "families/creatures.beasts.json",
+      "c0573554242d6511c23f307f4912a1c23ce6a30873ec076928e625082489c60f"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/entity/horse/horse_brown.json",
+      "f39c039b4e6e6f2bc76edd234a7c24eb0cc53741389068e366bc021bad66eb7e"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/entity/horse/horse_brown.json",
+      "f68174e30617521379ee27315134408cd6852c446451b550d6a47339bbb9fbc4"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/entity/horse/horse_brown.json",
+      "5691600fbfc34f547358adb79922bef3978b89854f9788f3788afa8507dd007a"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/entity/horse/horse_brown.json",
+      "5366f620884ad97a28dd825e68af2a40457f192878336b681b21e9aa2748ce18"
+    ]
+  ],
+  "saved": "2026-12-25T09:11:04",
+  "sha256": "710506d99677ffb9cad3b947b9e9806127341aaecbca135fba9d2dd553059391",
+  "size": [
+    1024,
+    1024
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:entity/horse/horse_brown",
+  "tint": false,
+  "wrap": false
+}

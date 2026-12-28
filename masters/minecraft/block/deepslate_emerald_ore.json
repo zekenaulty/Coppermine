@@ -1,0 +1,75 @@
+{
+  "alpha": false,
+  "anchors": [],
+  "calibrate": 0.6,
+  "checks": {
+    "dark_intrusion": 0.0037,
+    "grid": 1.2,
+    "magenta": 0.0
+  },
+  "job": "c28698bbcf06e492329821f5b56d62ac97d0534fbf8e7d1feba4c7b9995b0c4c",
+  "kind": "guided",
+  "layout": "traced: enlarged minecraft:block/deepslate_emerald_ore from minecraft_1.21.1_client.jar",
+  "object": "minecraft:block/deepslate_emerald_ore",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-block.json",
+  "prompt_sha256": "c124c9a916fa39ec9ea1de703251a3a23d41bb051e9ec58925e2f361d6900c83",
+  "resource": "minecraft:block/deepslate_emerald_ore",
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#guided",
+      "3f57f47f239a113544ec42e3dd07019791f21122994a3e420e15028c64f8c95c"
+    ],
+    [
+      "material",
+      "materials/slate.json",
+      "74ae63240dd73d6d03b8dc88e27246aae9b43db6d9ff929239b7ac1e9009af45"
+    ],
+    [
+      "material",
+      "materials/crystal.json",
+      "830df3c362afe37f2fc0fb71c7b6f6d723b1dedb456305ee41b9aeb46ba4e59d"
+    ],
+    [
+      "family",
+      "families/terrain.ore.json",
+      "ca5914b94996b19ec79a6d07d7cb38c986370a58067aa3a9371141aaaf971449"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/block/deepslate_emerald_ore.json",
+      "5a98235b40fd22e7d1b46104acf82e3487a005bd53476413be59064bf8bdf510"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/block/deepslate_emerald_ore.json",
+      "175a63c1ce9d1d7a56ff39e1c0886f385f5f3a58b349d654a9af73c69397a519"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/block/deepslate_emerald_ore.json",
+      "7ea3271412b1726cd814f36ab9afd8eec272b1a52b6fe9df1e344fe62a9a1d46"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/block/deepslate_emerald_ore.json",
+      "6a72eb2364534c0bd3742886b66e1c0dabca7e1eb6735a6358cd10f3ee27afe8"
+    ]
+  ],
+  "saved": "2026-12-24T13:26:15",
+  "sha256": "4e0ab8d939898cef81e5672b051eecb4d2c04d3e5891cb93d44229fdd064e6e5",
+  "size": [
+    1024,
+    1024
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:block/deepslate_emerald_ore",
+  "tint": false,
+  "wrap": false
+}

@@ -1,0 +1,77 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "checks": {
+    "cover": 0.809,
+    "dark_intrusion": 0.0006,
+    "grid": 0.95,
+    "magenta": 0.0
+  },
+  "job": "48f2c24e0c1301b88f0aa2e98a236b0b2943db73d7c4c0c2b4c17dbb563f9ae0",
+  "kind": "silhouette",
+  "layout": "shape only: alpha of minecraft:block/lily_of_the_valley from minecraft_1.21.1_client.jar",
+  "object": "minecraft:block/lily_of_the_valley",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-block.json",
+  "prompt_sha256": "16e11b0ed0bd9700b30ffda869050659e9ad7e89320161f89b316618c950c81d",
+  "resource": "minecraft:block/lily_of_the_valley",
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#silhouette",
+      "22c2c27e0e11e7b66cb0e124b911e1a4cb34a2c7320eac7053bae8260ee878a8"
+    ],
+    [
+      "material",
+      "materials/organic.json",
+      "3f65a9e51304f74fc3789e2ec15919faa3f857d4358f4325303ca1fb5de6adf2"
+    ],
+    [
+      "material",
+      "materials/foliage.json",
+      "cd67f409b3b28669f05f8d21407f5b49cb541c62ecbf99162de49ee11c4ac836"
+    ],
+    [
+      "family",
+      "families/flora.plants.json",
+      "c627ca4b7b2aae1f7cb1ba376ae57b44248b860c13ed221521cc6c6b14973d3c"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/block/lily_of_the_valley.json",
+      "c35bea282ee93584e6c310b05d8523115ec1465ce219f6dc1e4a454843b44593"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/block/lily_of_the_valley.json",
+      "e517e7acd2ea386d23036aa66d28735e95c01b350f38f45753a250d954162dc7"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/block/lily_of_the_valley.json",
+      "0d38f72dec59cb1bbe21a1f45eac7b05fd05c7b608ac0deae9638da1148c8918"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/block/lily_of_the_valley.json",
+      "ef31ed0c36fe822d7ec25d446a794a6eb4f860406bc7c99f4bd8464deebfef0c"
+    ]
+  ],
+  "saved": "2026-12-24T13:45:42",
+  "sha256": "10f9a050f1c7f241883a8a225c47821becced97e804c96bd59ba3de167cf7e46",
+  "size": [
+    1024,
+    1024
+  ],
+  "sprite": true,
+  "style": "copper-canvas",
+  "target": "minecraft:block/lily_of_the_valley",
+  "tint": false,
+  "wrap": false
+}

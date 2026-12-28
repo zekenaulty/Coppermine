@@ -1,0 +1,75 @@
+{
+  "alpha": false,
+  "anchors": [],
+  "calibrate": 0.6,
+  "checks": {
+    "dark_intrusion": 0.0002,
+    "grid": 2.33,
+    "magenta": 0.0
+  },
+  "job": "573afad670e3311151e96c46c36d5b5c7d62e0dba75541286bd7cf0de1400211",
+  "kind": "guided",
+  "layout": "traced: enlarged minecraft:block/lodestone_side from minecraft_1.21.1_client.jar",
+  "object": "minecraft:block/lodestone",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-block.json",
+  "prompt_sha256": "ca0cbad587086434e9f81ee5e24893c8b578bbce410d772297f27d3671feec85",
+  "resource": "minecraft:block/lodestone_side",
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#guided",
+      "3f57f47f239a113544ec42e3dd07019791f21122994a3e420e15028c64f8c95c"
+    ],
+    [
+      "material",
+      "materials/stone.json",
+      "9cc35d0428ad8bf0c2bc84b261fc7c89c9757f4251f243abce25e0fd00e4d516"
+    ],
+    [
+      "material",
+      "materials/stone_brick.json",
+      "27f369476e7d918e65393d64a3fd46fb078abe289c806cf4dbe4ba3e97531de1"
+    ],
+    [
+      "family",
+      "families/architecture.masonry.json",
+      "048b1eccf3bc28a4501cd60ef9d892e3d83fe09271bd7504a2aabf0b1f9ec5dd"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/block/lodestone.json",
+      "9cd30a1b45e25bdfa3468dbea7cdae3b96fb73ba2519dd500eecb909838684f4"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/block/lodestone.json",
+      "abf177e1841e98ecd9e91c51363e6a66f4adfa161c1a8d62fb36a50ed0ba991a"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/block/lodestone.json",
+      "d89ad0c1d44d40a916a12cd96d1affc85d1f705a11bc877f7f57f132b7fda60a"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/block/lodestone.json",
+      "0b7fe098c4d0359f1997cae718505f2ab8efdacc75389f1ab79b987e639d952b"
+    ]
+  ],
+  "saved": "2026-12-24T13:45:49",
+  "sha256": "b563783d340cfe2024157f63b20de015d9bf8a3cda0f287f719ea774b37f1d75",
+  "size": [
+    1024,
+    1024
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:block/lodestone_side",
+  "tint": false,
+  "wrap": false
+}

@@ -1,0 +1,70 @@
+{
+  "alpha": false,
+  "anchors": [],
+  "calibrate": 0.6,
+  "checks": {
+    "dark_intrusion": 0.0001,
+    "grid": 3.19,
+    "magenta": 0.0
+  },
+  "job": "1b9ba16216c512ec261529b2c33614dabc2f8fd9780ca1727b296208d2ad7929",
+  "kind": "guided",
+  "layout": "traced: enlarged minecraft:block/polished_deepslate from minecraft_1.21.1_client.jar",
+  "object": "minecraft:block/polished_deepslate",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-block.json",
+  "prompt_sha256": "60d487c2a2dce1f7536fddf803b8152dc15e08bd9241429a530b3034ca4de27b",
+  "resource": "minecraft:block/polished_deepslate",
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#guided",
+      "3f57f47f239a113544ec42e3dd07019791f21122994a3e420e15028c64f8c95c"
+    ],
+    [
+      "material",
+      "materials/slate.json",
+      "74ae63240dd73d6d03b8dc88e27246aae9b43db6d9ff929239b7ac1e9009af45"
+    ],
+    [
+      "family",
+      "families/terrain.rock.json",
+      "05845010b149614d775c23b15285042ed41fe81f7b576d5428e38d0196f8cf1f"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/block/polished_deepslate.json",
+      "20400fb9ac4ec27e8dbc952f5fafb318171b2681ae0e284545e97af38ee1bae1"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/block/polished_deepslate.json",
+      "4a80bff4e4d3e66b4b7650082ea2b7f57e4e93b875e74125f76fd7779cb9226d"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/block/polished_deepslate.json",
+      "ac8bd38d43b466d6a15d9bde3418ccafacc6611ad3e06339b5dc1d6fe9a15756"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/block/polished_deepslate.json",
+      "6935492c41383fce89acf7fe1569d198555b982027d9cfec715b4e9abefeb87c"
+    ]
+  ],
+  "saved": "2026-12-24T14:23:14",
+  "sha256": "04b52733a2a80b738706d07cd25f3215c65a1e05e878c6d33bbb196d9b61000b",
+  "size": [
+    1024,
+    1024
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:block/polished_deepslate",
+  "tint": false,
+  "wrap": false
+}

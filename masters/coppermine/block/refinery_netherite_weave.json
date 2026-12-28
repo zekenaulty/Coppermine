@@ -1,0 +1,100 @@
+{
+  "alpha": false,
+  "anchors": [],
+  "calibrate": 0.5,
+  "canvas": "2048x2048",
+  "cell": 2,
+  "cell_sha256": "a833021d9764b81f136b7f6c023fb3d652f500cb56398f57eba6435650418f08",
+  "checks": {
+    "dark_intrusion": 0.0212,
+    "magenta": 0.0
+  },
+  "crop": [
+    703,
+    21,
+    1343,
+    661
+  ],
+  "grid": "3x3",
+  "job": "6692b14e0c061bfec921a1a4c30f9ca8abc1d1bad9474981d675b63187e0e4b1",
+  "kind": "guided",
+  "layout": "traced: enlarged coppermine:block/refinery_netherite_weave from coppermine",
+  "object": "coppermine:block/refinery_netherite_weave",
+  "origin": "coppermine",
+  "plan": "coppermine-block.json",
+  "prompt_sha256": "5d711001eef59993b06a98548556b1f2ac3a646ebacf9d0bfa3075dbc78b399b",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "coppermine:block/refinery_netherite_weave",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/andesite_alloy.json",
+      "9e630f713954d004f41b5a320b8c5ad8e560d5ecff1d574123218370e16201cf"
+    ],
+    [
+      "material",
+      "materials/forged_iron.json",
+      "5f37adbc6eb5eac70f7d392fa67fe2ffe724f1e4074a74facb3db9e632442468"
+    ],
+    [
+      "material",
+      "materials/iron.json",
+      "a15bb43c4222acad11863976ba055ffc1dc1ff647170932a9b47be609a42c90e"
+    ],
+    [
+      "material",
+      "materials/slate.json",
+      "74ae63240dd73d6d03b8dc88e27246aae9b43db6d9ff929239b7ac1e9009af45"
+    ],
+    [
+      "family",
+      "families/machinery.create.json",
+      "3f47bc5351c05e1d916dc482f2c20c0346b12ff5a69e7636f55d15e1095f4cd8"
+    ],
+    [
+      "object",
+      "descriptions/coppermine/block/refinery_netherite_weave.json",
+      "b28279615392d96aba77cffd1e591eb8e121abb5776cd8a39fa103c0b37971ee"
+    ],
+    [
+      "face",
+      "descriptions/coppermine/block/refinery_netherite_weave.json",
+      "bc09d2747afa4a62b727dd111ea043b151cc3ec3328db75d37af92c7fb48d80c"
+    ],
+    [
+      "preserve",
+      "descriptions/coppermine/block/refinery_netherite_weave.json",
+      "a9fb49cd7a00a43d4c92e9a05fd840d8a3586584f523fa1bd6ea3e148e5aa8b6"
+    ],
+    [
+      "avoid",
+      "descriptions/coppermine/block/refinery_netherite_weave.json",
+      "4099142a306e34a833624f0d7b7705f68e8b9f47c05d55b7be23c37f4895b94a"
+    ]
+  ],
+  "saved": "2026-12-23T10:02:48",
+  "sha256": "53568e2cd8bcf1c92b9d2127a25af43a02a32c253596fc8d901b87c9c3a484af",
+  "sheet": "coppermine-block-machinery.create-guided-002",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "coppermine:block/refinery_netherite_weave",
+  "tint": false,
+  "wrap": false
+}

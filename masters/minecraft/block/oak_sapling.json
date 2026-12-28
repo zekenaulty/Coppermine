@@ -1,0 +1,82 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "checks": {
+    "cover": 1.012,
+    "dark_intrusion": 0.0007,
+    "grid": 1.06,
+    "magenta": 0.0
+  },
+  "job": "83c0e9f4e9b16d78b0b58638498a989aa14cfcfeca27f8378cb441a65240eccc",
+  "kind": "silhouette",
+  "layout": "shape only: alpha of minecraft:block/oak_sapling from minecraft_1.21.1_client.jar",
+  "object": "minecraft:block/oak_sapling",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-block.json",
+  "prompt_sha256": "9aa308f7ac6190b1ada8ff84cce3fff985bbaaf1ab830ea628bf06e37ef2e5c2",
+  "resource": "minecraft:block/oak_sapling",
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#silhouette",
+      "22c2c27e0e11e7b66cb0e124b911e1a4cb34a2c7320eac7053bae8260ee878a8"
+    ],
+    [
+      "material",
+      "materials/organic.json",
+      "3f65a9e51304f74fc3789e2ec15919faa3f857d4358f4325303ca1fb5de6adf2"
+    ],
+    [
+      "material",
+      "materials/bark.json",
+      "8b92b511c8b5e286307731781c29f2ff4f0524fb4796af0170ef4da597ac3b92"
+    ],
+    [
+      "material",
+      "materials/foliage.json",
+      "cd67f409b3b28669f05f8d21407f5b49cb541c62ecbf99162de49ee11c4ac836"
+    ],
+    [
+      "family",
+      "families/flora.plants.json",
+      "c627ca4b7b2aae1f7cb1ba376ae57b44248b860c13ed221521cc6c6b14973d3c"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/block/oak_sapling.json",
+      "e79006e549664baaf12c90aab9584ef563294c683ec2bf21b776f62e92800107"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/block/oak_sapling.json",
+      "9bbcd5ade1120043bf64e0cfe52c8027c618697eee5d684923891e7953f9b361"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/block/oak_sapling.json",
+      "a0c531c65913f9ffe401592a44a2c72a2f37d167561142a71e29d63b92d2b8fd"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/block/oak_sapling.json",
+      "04c58ab8d808afa2b086bb79c3071b2c5e94b409b1932d2b231e6a488169ed5b"
+    ]
+  ],
+  "saved": "2026-12-25T01:41:07",
+  "sha256": "60de88d5913266aa4b2236929586a3d35f929f85e4e56a914b51464fb32c1657",
+  "size": [
+    1024,
+    1024
+  ],
+  "sprite": true,
+  "style": "copper-canvas",
+  "target": "minecraft:block/oak_sapling",
+  "tint": false,
+  "wrap": false
+}

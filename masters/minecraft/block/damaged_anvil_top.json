@@ -1,0 +1,91 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "canvas": "2048x2048",
+  "cell": 8,
+  "cell_sha256": "d851b91c1dca778763594fad550f23a0d499115de15d2624f5cd6159e5b7fc23",
+  "checks": {
+    "dark_intrusion": 0.0029,
+    "grid": 1.05,
+    "magenta": 0.0
+  },
+  "crop": [
+    703,
+    1385,
+    1343,
+    2025
+  ],
+  "grid": "3x3",
+  "job": "3d1dc58f54a50fc9a9b6ffb121c4df7ff4009fcb1db39386cc2dbcfb9333cd49",
+  "kind": "guided",
+  "layout": "traced: enlarged minecraft:block/damaged_anvil_top from minecraft_1.21.1_client.jar",
+  "object": "minecraft:block/damaged_anvil",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-block.json",
+  "prompt_sha256": "995bfe8fe407568868d760ae336933fc72af4d6fbb95ee9f712f31a81ab1b9f2",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "minecraft:block/damaged_anvil_top",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/iron.json",
+      "a15bb43c4222acad11863976ba055ffc1dc1ff647170932a9b47be609a42c90e"
+    ],
+    [
+      "material",
+      "materials/forged_iron.json",
+      "5f37adbc6eb5eac70f7d392fa67fe2ffe724f1e4074a74facb3db9e632442468"
+    ],
+    [
+      "family",
+      "families/architecture.metal.json",
+      "706fdc5c9446522813eee648cc041f72419913c43f43328c42678e30b4ef7c02"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/block/damaged_anvil.json",
+      "e128b7e78fb3086ae199b08f989812ef3aa6deebf046554e9f7e2e8e6cc78938"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/block/damaged_anvil.json",
+      "49f464581a096a7f8d625c8b3b5e903862ca6315dc73120069331124e56eea5f"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/block/damaged_anvil.json",
+      "38e489416047b1c023f1bda1c78371b0a1373f7d705c76171b34b10652947ed4"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/block/damaged_anvil.json",
+      "cbe04ae97bde68df87294cde2ff1415675538d3c29e899ec5337a6258a4a28aa"
+    ]
+  ],
+  "saved": "2026-12-24T15:33:33",
+  "sha256": "d46d97ccb60abd5f6f257c7edebfbd6e103c3e359312b9489c3f8dcbd41887a9",
+  "sheet": "minecraft-block-architecture.metal-guided-002",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:block/damaged_anvil_top",
+  "tint": false,
+  "wrap": false
+}

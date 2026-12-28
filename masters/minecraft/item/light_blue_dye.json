@@ -1,0 +1,86 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "canvas": "2048x2048",
+  "cell": 4,
+  "cell_sha256": "443f6125e68317e9419f3fdf7e5e3035591474706484d21cf327de51ad6e1ede",
+  "checks": {
+    "dark_intrusion": 0.0,
+    "grid": 1.09,
+    "magenta": 0.0
+  },
+  "crop": [
+    21,
+    703,
+    661,
+    1343
+  ],
+  "grid": "3x3",
+  "job": "906c841218241d0f57bac28fa32c90c024bafab71a5217f450b2fc99d54ef7b9",
+  "kind": "silhouette",
+  "layout": "shape only: alpha of minecraft:item/light_blue_dye from minecraft_1.21.1_client.jar",
+  "object": "minecraft:item/light_blue_dye",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-item.json",
+  "prompt_sha256": "553525bba4202191eab91ce5a6c060222969bf1ef4be546acc7677a1388beb44",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "minecraft:item/light_blue_dye",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/crystal.json",
+      "830df3c362afe37f2fc0fb71c7b6f6d723b1dedb456305ee41b9aeb46ba4e59d"
+    ],
+    [
+      "family",
+      "families/items.materials.json",
+      "107e0f7a7ddf955e0cffa23af6cda7b90806cc68bdf57684f43850e7cf123506"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/item/light_blue_dye.json",
+      "4eea5c2310588f743f60b5d26bbf3ef6b0258db967fd8443f6b9d9c35e1200b1"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/item/light_blue_dye.json",
+      "77ac417d65da666abbd3ca23e66e9609c9137989501569fc006115f49343a851"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/item/light_blue_dye.json",
+      "18ad32ac7de690a91b196d2094e7d680dc36c63a47a7409c8d7bc9ece8acfb43"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/item/light_blue_dye.json",
+      "bce7d299536e9cb76420019da95a0b263567658bd6850363d1970e66d5f01dfe"
+    ]
+  ],
+  "saved": "2026-12-24T06:52:29",
+  "sha256": "123eba9470799af9abfd4455b3590e202f3f99e9380902ba6568461ae6b94be9",
+  "sheet": "minecraft-item-items.materials-silhouette-005",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:item/light_blue_dye",
+  "tint": false,
+  "wrap": false
+}

@@ -1,0 +1,85 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "canvas": "2048x2048",
+  "cell": 5,
+  "cell_sha256": "edab95be73b1133b35c5c136f1819fa623382999ebb16e81017d2bb6b4cbc480",
+  "checks": {
+    "dark_intrusion": 0.0006,
+    "magenta": 0.0
+  },
+  "crop": [
+    703,
+    703,
+    1343,
+    1343
+  ],
+  "grid": "3x3",
+  "job": "483817de2ab38994dd85950fc5a9d11bb73c4f8a5af4d2000b17c247cfc87a4a",
+  "kind": "silhouette",
+  "layout": "shape only: alpha of minecraft:item/wooden_sword from minecraft_1.21.1_client.jar",
+  "object": "minecraft:item/wooden_sword",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-item.json",
+  "prompt_sha256": "9c21d94d67e291d401115b37f0df9b41946e18d5e385387be89c16214cbbd4fa",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "minecraft:item/wooden_sword",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/honey_oak.json",
+      "da69e63520ac56dfcbf1c043d784b4164fdea0fbe13552fd5d06217a5379c88a"
+    ],
+    [
+      "family",
+      "families/items.tools.json",
+      "8cf230c1e5f9265dee78f9ff918d6b4d7a562110c4259fe448297c70a5dd6d68"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/item/wooden_sword.json",
+      "48a2b3c9c580498a8bd0be835333ed24d3e31cf2c2353bef67461a8fa54b364f"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/item/wooden_sword.json",
+      "761b9a9e622a3bdce493af90eab3b4b461848d90091e5ee73fc194ab9814e8ef"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/item/wooden_sword.json",
+      "9fde5a87715bd07f6971e5d1ff63b08b43383f2d96bc6e7986c216991837a912"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/item/wooden_sword.json",
+      "be36875f47bdca8d1e314d07dc849432fe559f358978605c73792acc865716d7"
+    ]
+  ],
+  "saved": "2026-12-23T13:09:39",
+  "sha256": "adddd0a35a959d30c445fed42ac752ceb352769ca7b88beface20013443ce20b",
+  "sheet": "minecraft-item-items.tools-silhouette-008",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:item/wooden_sword",
+  "tint": false,
+  "wrap": false
+}

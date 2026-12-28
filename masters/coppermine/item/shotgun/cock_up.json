@@ -1,0 +1,65 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.0,
+  "checks": {
+    "dark_intrusion": 0.0719,
+    "grid": 1.0,
+    "magenta": 0.0
+  },
+  "job": "ffa7debf7715675367a1e40bfeea90f5fa385c4c84fe84cdb67fd5a273f11014",
+  "kind": "silhouette",
+  "layout": "shape only: alpha of coppermine:item/shotgun/cock_up from coppermine",
+  "object": "coppermine:item/shotgun/cock_up",
+  "origin": "coppermine",
+  "plan": "coppermine-item.json",
+  "prompt_sha256": "dd0c900a8f2755789952a26e9eca04a11581f68dced1dea9a15507e5cc055775",
+  "resource": "coppermine:item/shotgun/cock_up",
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#silhouette",
+      "22c2c27e0e11e7b66cb0e124b911e1a4cb34a2c7320eac7053bae8260ee878a8"
+    ],
+    [
+      "material",
+      "materials/forged_iron.json",
+      "5f37adbc6eb5eac70f7d392fa67fe2ffe724f1e4074a74facb3db9e632442468"
+    ],
+    [
+      "material",
+      "materials/iron.json",
+      "a15bb43c4222acad11863976ba055ffc1dc1ff647170932a9b47be609a42c90e"
+    ],
+    [
+      "family",
+      "families/items.tools.json",
+      "8cf230c1e5f9265dee78f9ff918d6b4d7a562110c4259fe448297c70a5dd6d68"
+    ],
+    [
+      "face",
+      "descriptions/coppermine/item/shotgun/cock_up.json",
+      "deaee2817c8dfce9128bcb6c46a926659566102c660c46f9bae66dc0989760bd"
+    ],
+    [
+      "avoid",
+      "descriptions/coppermine/item/shotgun/cock_up.json",
+      "d3c6704246b9cf21ff3106255ea76fc15392dbf85ec97745a0d9a3e98b90cbc2"
+    ]
+  ],
+  "saved": "2026-12-23T16:00:35",
+  "sha256": "d822ac73357a9a4753b25807d4bb2e2e11ebfa92606fe1a25d81575db531e70a",
+  "size": [
+    1024,
+    1024
+  ],
+  "style": "copper-canvas",
+  "target": "coppermine:item/shotgun/cock_up",
+  "tint": false,
+  "wrap": false
+}

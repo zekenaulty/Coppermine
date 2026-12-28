@@ -1,0 +1,91 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.5,
+  "canvas": "2048x2048",
+  "cell": 6,
+  "cell_sha256": "1f6b8beee0eea25a9e3043e70d4dda82025fc2244fe5249e76f08a1f4d0cd6a4",
+  "checks": {
+    "dark_intrusion": 0.0037,
+    "grid": 2.44,
+    "magenta": 0.0
+  },
+  "crop": [
+    1385,
+    703,
+    2025,
+    1343
+  ],
+  "grid": "3x3",
+  "job": "77c533f21a2b5d241b79c2f8be2e88bff047fb1e2ef3cbb15afa8c24da96fec3",
+  "kind": "guided",
+  "layout": "traced: enlarged create:block/funnel/funnel_closed from create-1.21.1-6.0.10.jar",
+  "object": "create:block/funnel/funnel_closed",
+  "origin": "create-1.21.1-6.0.10.jar",
+  "plan": "create-block.json",
+  "prompt_sha256": "47b687df2ee3f7fda5ed978247dc433276454e1a35036b6cb99f895f58f3e03c",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "create:block/funnel/funnel_closed",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/iron.json",
+      "a15bb43c4222acad11863976ba055ffc1dc1ff647170932a9b47be609a42c90e"
+    ],
+    [
+      "material",
+      "materials/andesite_alloy.json",
+      "9e630f713954d004f41b5a320b8c5ad8e560d5ecff1d574123218370e16201cf"
+    ],
+    [
+      "family",
+      "families/machinery.create.json",
+      "3f47bc5351c05e1d916dc482f2c20c0346b12ff5a69e7636f55d15e1095f4cd8"
+    ],
+    [
+      "object",
+      "descriptions/create/block/funnel/funnel_closed.json",
+      "797f1a67ff016e1e5ad233f505be30260f97b290b07b96a13165a27b6c1b59b3"
+    ],
+    [
+      "face",
+      "descriptions/create/block/funnel/funnel_closed.json",
+      "30f1ac2cfbfdb4afac51826dc4b520ba45742c16be5363e795eb8778a87d61f1"
+    ],
+    [
+      "preserve",
+      "descriptions/create/block/funnel/funnel_closed.json",
+      "0e139617652df9dc79fd6b53e46b24513826e9a7807a8f0629f779ea8e1ff8f5"
+    ],
+    [
+      "avoid",
+      "descriptions/create/block/funnel/funnel_closed.json",
+      "d83fa7d93b18fb6337922b8e2bf794ea15af9374f99493d4ab2355435d0ae36a"
+    ]
+  ],
+  "saved": "2026-12-23T15:43:58",
+  "sha256": "89b68ffe8b3a02d868303cdefc3d2bc58e89057a6739d9efe1606eb59522aee2",
+  "sheet": "create-block-machinery.create-guided-016",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "create:block/funnel/funnel_closed",
+  "tint": false,
+  "wrap": false
+}

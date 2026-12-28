@@ -1,0 +1,91 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "canvas": "2048x2048",
+  "cell": 8,
+  "cell_sha256": "f43988c20457d7f6421c752d1af0e00a5239bb9d08f6bd0f4bb79351d089b6c3",
+  "checks": {
+    "dark_intrusion": 0.0029,
+    "grid": 1.2,
+    "magenta": 0.0
+  },
+  "crop": [
+    703,
+    1385,
+    1343,
+    2025
+  ],
+  "grid": "3x3",
+  "job": "7a7bec8ff335dfe3daea92d6ce4bd2e20f8231fa126e262e2db449408cd6fdc4",
+  "kind": "silhouette",
+  "layout": "shape only: alpha of minecraft:item/golden_shovel from minecraft_1.21.1_client.jar",
+  "object": "minecraft:item/golden_shovel",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-item.json",
+  "prompt_sha256": "ebc5194fa4c0c309a95a6fb34a6ad583e056ead1daca48c194e44c17a4165b7a",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "minecraft:item/golden_shovel",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/gold.json",
+      "232afbfb7dbbad948613f6d9028fa93c20896f933cd7dd8304086c84c57090d0"
+    ],
+    [
+      "material",
+      "materials/honey_oak.json",
+      "da69e63520ac56dfcbf1c043d784b4164fdea0fbe13552fd5d06217a5379c88a"
+    ],
+    [
+      "family",
+      "families/items.tools.json",
+      "8cf230c1e5f9265dee78f9ff918d6b4d7a562110c4259fe448297c70a5dd6d68"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/item/golden_shovel.json",
+      "0bc6de19fb94d41b220968701af1005450aa3f94648999d328bbcce55e427c49"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/item/golden_shovel.json",
+      "eac8011a2133bcd890a1eb29834b23ad806416277736a12c27d5cc2469858821"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/item/golden_shovel.json",
+      "c42d7b820529d6810f676efb6babfa5a112c8279d8203d80bf6761cc4e7fa9fb"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/item/golden_shovel.json",
+      "db5840012ce562cb70d21f52a510f13eb928cfa91972a6be997d2f461e9cd8cc"
+    ]
+  ],
+  "saved": "2026-12-24T06:52:59",
+  "sha256": "7ecb399c2285c21c9585744cbb135be4f09eec5491ff723cd1361b159c3f3a37",
+  "sheet": "minecraft-item-items.tools-silhouette-004",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:item/golden_shovel",
+  "tint": false,
+  "wrap": false
+}

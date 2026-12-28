@@ -1,0 +1,95 @@
+{
+  "alpha": false,
+  "anchors": [],
+  "calibrate": 0.0,
+  "canvas": "2048x2048",
+  "cell": 4,
+  "cell_sha256": "c712b4d185200afb3805a7728d3e781db735e6756480a8c90957abacd2880515",
+  "checks": {
+    "dark_intrusion": 0.0178,
+    "magenta": 0.0
+  },
+  "crop": [
+    21,
+    703,
+    661,
+    1343
+  ],
+  "grid": "3x3",
+  "job": "b0ad9341a77e1afc588ed0ebebf43057d524a7fd458a7547576d70e2f8b8b605",
+  "kind": "guided",
+  "layout": "traced: enlarged coppermine:block/crucible_face_0 from coppermine",
+  "object": "coppermine:block/crucible_face_0",
+  "origin": "coppermine",
+  "plan": "coppermine-block.json",
+  "prompt_sha256": "144e5f217020fd3123d9151d0bdecaed340ee39f497a022569135ff5f5852c7c",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "coppermine:block/crucible_face_0",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/stone.json",
+      "9cc35d0428ad8bf0c2bc84b261fc7c89c9757f4251f243abce25e0fd00e4d516"
+    ],
+    [
+      "material",
+      "materials/forged_iron.json",
+      "5f37adbc6eb5eac70f7d392fa67fe2ffe724f1e4074a74facb3db9e632442468"
+    ],
+    [
+      "material",
+      "materials/copper.json",
+      "11cdc0138aafca9f29cfa4e3bd57747be637ee9d6fa6a784d16d8dd0fb8269bd"
+    ],
+    [
+      "family",
+      "families/machinery.coppermine.json",
+      "488a55c9ae595f3bb1669245ce8a7f18ed9da43fe9570c2dc5840dfa693782ef"
+    ],
+    [
+      "object",
+      "descriptions/coppermine/block/crucible_face_0.json",
+      "6b9b3ba6084e509e418462f85cc3ddd57ecf8df5607dde6da206e27e6e3259d0"
+    ],
+    [
+      "face",
+      "descriptions/coppermine/block/crucible_face_0.json",
+      "12331171daff98adf8cc613f3dec7a4a7dda804be2cf0a9de914853922ef35f6"
+    ],
+    [
+      "preserve",
+      "descriptions/coppermine/block/crucible_face_0.json",
+      "6b28a23cc09be5081893e6f7372346bea29a800163cb4747e575b8d4e81cb2a0"
+    ],
+    [
+      "avoid",
+      "descriptions/coppermine/block/crucible_face_0.json",
+      "50b3d1233ba09020973669e28a4e7a81e84a42b8314e1e46b46d67b52ed74a21"
+    ]
+  ],
+  "saved": "2026-12-23T10:12:36",
+  "sha256": "da6db62bafff95727c7dcbef0e3c5efec5b6d6b39303ad33a558eb1b7c110375",
+  "sheet": "coppermine-block-machinery.coppermine-guided-002",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "coppermine:block/crucible_face_0",
+  "tint": false,
+  "wrap": false
+}

@@ -1,0 +1,86 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "canvas": "2048x2048",
+  "cell": 3,
+  "cell_sha256": "f0dcf8939a8836d7726b962e9e99e3e149c6033138200a339c7259bd716a7316",
+  "checks": {
+    "dark_intrusion": 0.0,
+    "grid": 1.03,
+    "magenta": 0.0
+  },
+  "crop": [
+    1385,
+    21,
+    2025,
+    661
+  ],
+  "grid": "3x3",
+  "job": "01097c2b1f593abfaeae4cf088ba42f2dc0ab955b807e98598760471c20f5a49",
+  "kind": "silhouette",
+  "layout": "shape only: alpha of minecraft:item/rabbit_foot from minecraft_1.21.1_client.jar",
+  "object": "minecraft:item/rabbit_foot",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-item.json",
+  "prompt_sha256": "c235afc555f844da18cd927027f0625b6238c466352997068b55c0405e1a3e0a",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "minecraft:item/rabbit_foot",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/organic.json",
+      "3f65a9e51304f74fc3789e2ec15919faa3f857d4358f4325303ca1fb5de6adf2"
+    ],
+    [
+      "family",
+      "families/items.goods.json",
+      "fe38228cf4e4ad37b7834be5edbae2daa6dca16654cdb88f0f900aab11ca3756"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/item/rabbit_foot.json",
+      "95b07a80dfbb156565a33f32ef071e14902ccc9f9200c004fd6822a8d75673f3"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/item/rabbit_foot.json",
+      "dcd94a22c4a2ca38849fa7fe621377e1cb1703bddd190253ac1a798391f625f8"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/item/rabbit_foot.json",
+      "96121d0dcf7747af241b6aa8d3ae5c04566ab9b547d01b48efd644d8a1527dfd"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/item/rabbit_foot.json",
+      "d3d8a35da1bfcd8b39e2eb9e4deb5914c01ea5c783c9698c5d6576b5ef626d33"
+    ]
+  ],
+  "saved": "2026-12-24T06:51:40",
+  "sha256": "2d9df8812a9d8dd764bf43e808961bda1c7d3e425bd4e8ab57f14c97066f68b9",
+  "sheet": "minecraft-item-items.goods-silhouette-023",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:item/rabbit_foot",
+  "tint": false,
+  "wrap": false
+}

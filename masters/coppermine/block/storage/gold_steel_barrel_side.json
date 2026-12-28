@@ -1,0 +1,90 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.0,
+  "canvas": "2048x2048",
+  "cell": 2,
+  "cell_sha256": "0e40c1ed3728ac224a5d56bf4e62b0e79756a9de09fdacb9f838dce2e760f1d2",
+  "checks": {
+    "dark_intrusion": 0.0193,
+    "magenta": 0.0
+  },
+  "crop": [
+    703,
+    21,
+    1343,
+    661
+  ],
+  "grid": "3x3",
+  "job": "3d146f0c9a01d94fb483179dfed821fc5fb12d731d90b5744461694c2fdd3b60",
+  "kind": "guided",
+  "layout": "traced: enlarged coppermine:block/storage/gold_steel_barrel_side from coppermine",
+  "object": "coppermine:block/storage/gold_steel_barrel_side",
+  "origin": "coppermine",
+  "plan": "coppermine-block.json",
+  "prompt_sha256": "5a87bc1fc9739932c6625366da64799e9bedfbadfb6d9ea45df995288e6bf239",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "coppermine:block/storage/gold_steel_barrel_side",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/iron.json",
+      "a15bb43c4222acad11863976ba055ffc1dc1ff647170932a9b47be609a42c90e"
+    ],
+    [
+      "material",
+      "materials/gold.json",
+      "232afbfb7dbbad948613f6d9028fa93c20896f933cd7dd8304086c84c57090d0"
+    ],
+    [
+      "family",
+      "families/machinery.coppermine.json",
+      "488a55c9ae595f3bb1669245ce8a7f18ed9da43fe9570c2dc5840dfa693782ef"
+    ],
+    [
+      "object",
+      "descriptions/coppermine/block/storage/gold_steel_barrel_side.json",
+      "9e24767423942ba5a8d62bf7a820ea17165f0256271b47d7e57e62b28febb300"
+    ],
+    [
+      "face",
+      "descriptions/coppermine/block/storage/gold_steel_barrel_side.json",
+      "4654e9bde6a4f0885f481450ad3fa818ba4e725ffa16da373cda6c4d26217995"
+    ],
+    [
+      "preserve",
+      "descriptions/coppermine/block/storage/gold_steel_barrel_side.json",
+      "4b80cb964c0f61335dc71c6feff34dd16918a3a601277a25b5e4561003fcb7c4"
+    ],
+    [
+      "avoid",
+      "descriptions/coppermine/block/storage/gold_steel_barrel_side.json",
+      "5142ecf7063b70a1bdf174173fb2dead3a217891ef0fe6e9e0a243af6efa1fb0"
+    ]
+  ],
+  "saved": "2026-12-23T10:01:56",
+  "sha256": "aead76d216671f82b9f3d49266be3314bfadc69f7b1d7f824eb36c55dcdade31",
+  "sheet": "coppermine-block-machinery.coppermine-guided-012",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "coppermine:block/storage/gold_steel_barrel_side",
+  "tint": false,
+  "wrap": false
+}

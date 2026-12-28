@@ -1,0 +1,86 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.5,
+  "canvas": "2048x2048",
+  "cell": 2,
+  "cell_sha256": "ef120116783da5bbc3ce654cc0c245e1f74d0f6b63ebcfaab7d727034f469fd1",
+  "checks": {
+    "dark_intrusion": 0.0331,
+    "grid": 1.04,
+    "magenta": 0.0
+  },
+  "crop": [
+    703,
+    21,
+    1343,
+    661
+  ],
+  "grid": "3x3",
+  "job": "cdc2bfece73bc4f7055dcc56a7d7cacb529870aee636e6ffde92bfbb201d5923",
+  "kind": "guided",
+  "layout": "traced: enlarged create:block/girder_pole_side from create-1.21.1-6.0.10.jar",
+  "object": "create:block/girder_pole_side",
+  "origin": "create-1.21.1-6.0.10.jar",
+  "plan": "create-block.json",
+  "prompt_sha256": "cc0d1d009423904efbe6f42d24c89a9706c4601deadba61b0d70f6bc626e3b2e",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "create:block/girder_pole_side",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/forged_iron.json",
+      "5f37adbc6eb5eac70f7d392fa67fe2ffe724f1e4074a74facb3db9e632442468"
+    ],
+    [
+      "family",
+      "families/machinery.create.json",
+      "3f47bc5351c05e1d916dc482f2c20c0346b12ff5a69e7636f55d15e1095f4cd8"
+    ],
+    [
+      "object",
+      "descriptions/create/block/girder_pole_side.json",
+      "cc353bf598e2681709d61b3821b0a7c376a4992ba9337289c1f18656e0eaa06c"
+    ],
+    [
+      "face",
+      "descriptions/create/block/girder_pole_side.json",
+      "d12c79d3ec0d62c5f3803567af48f9073cf7eb4000b13c4e869baa2e69037596"
+    ],
+    [
+      "preserve",
+      "descriptions/create/block/girder_pole_side.json",
+      "b630dd22dc9096b6426323b388a6d81c98c0bdc3fe5cb222ce9c18b07033e4ce"
+    ],
+    [
+      "avoid",
+      "descriptions/create/block/girder_pole_side.json",
+      "54e01ff066c0d4b30e69c9a7ca8b102505c5bde23fe582117d269187fcd72a45"
+    ]
+  ],
+  "saved": "2026-12-23T15:44:03",
+  "sha256": "4d262e7862c8b757ef4e22914e8f2f0c194c2d5e384b1949525a022151229fb8",
+  "sheet": "create-block-machinery.create-guided-018",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "create:block/girder_pole_side",
+  "tint": false,
+  "wrap": false
+}

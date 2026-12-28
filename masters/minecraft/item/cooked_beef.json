@@ -1,0 +1,86 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "canvas": "2048x2048",
+  "cell": 4,
+  "cell_sha256": "f5cf501889318de4b6549d8ee2bff61651cfbe3a5c2e02a541301790d83761f4",
+  "checks": {
+    "dark_intrusion": 0.0002,
+    "grid": 1.18,
+    "magenta": 0.0
+  },
+  "crop": [
+    21,
+    703,
+    661,
+    1343
+  ],
+  "grid": "3x3",
+  "job": "b312b8d077fb5d6c088b78938dd4c38c8c2cd225a004cd084d5b244c7c856c73",
+  "kind": "silhouette",
+  "layout": "shape only: alpha of minecraft:item/cooked_beef from minecraft_1.21.1_client.jar",
+  "object": "minecraft:item/cooked_beef",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-item.json",
+  "prompt_sha256": "50f464dbf9e3425dfb915e6f0c574370634407fec0e5fbd03df136e983e1bf5a",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "minecraft:item/cooked_beef",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/organic.json",
+      "3f65a9e51304f74fc3789e2ec15919faa3f857d4358f4325303ca1fb5de6adf2"
+    ],
+    [
+      "family",
+      "families/items.food.json",
+      "0957e04d17d4178bfb5041bd29febb30aad78e93d330e9b8f674bd4de7f81724"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/item/cooked_beef.json",
+      "2b5b01b64265f0bfc50e4b3329a2de335063b5a0c5e7e52c83054edf6de52f7b"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/item/cooked_beef.json",
+      "a6177af85e6c1ba525070088a96f2d17dbe0721f4a2bbb299219bd0ec5896f8a"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/item/cooked_beef.json",
+      "93d723ae4329f881ae69de5717138173341baf1433f2853a474d42d63b6586bb"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/item/cooked_beef.json",
+      "143b94866215c1353e73c1307fd3944f4c1979ecf68c359e5bb2d5be741d26ec"
+    ]
+  ],
+  "saved": "2026-12-24T06:50:04",
+  "sha256": "a9a9c6ad1366a76c4c7fedb611a9d46852e3729c5789838596d965ebf5bd9264",
+  "sheet": "minecraft-item-items.food-silhouette-002",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:item/cooked_beef",
+  "tint": false,
+  "wrap": false
+}

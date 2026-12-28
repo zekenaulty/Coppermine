@@ -1,0 +1,82 @@
+{
+  "alpha": true,
+  "anchors": [
+    "minecraft:entity/villager/villager"
+  ],
+  "calibrate": 0.6,
+  "checks": {
+    "dark_intrusion": 0.0001,
+    "grid": 2.82,
+    "magenta": 0.0
+  },
+  "job": "8ef36b0d98736bfa2f66bdd7b3a67c3ff2afb591f2361e20e06fa8ff3390b6e0",
+  "kind": "guided",
+  "layout": "face-work sheet: faces of minecraft:entity/villager/profession/fletcher from minecraft_1.21.1_client.jar, packed back to their UVs",
+  "object": "minecraft:entity/villager/profession/fletcher",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-entity.json",
+  "prompt_sha256": "fada0893ee44fb8519b2ae7737200cc34060f25611a82dc02c52f682defe0c50",
+  "resource": "minecraft:entity/villager/profession/fletcher",
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#facesheet",
+      "634de95f650ecf3c24ed29a2c3dd3814dd4cfd7e93f980c1f73717930b8ed071"
+    ],
+    [
+      "material",
+      "materials/skin.json",
+      "97e26b5a507ba683d0bd343c80fe027304d29fd138460352e32a4239960fab1c"
+    ],
+    [
+      "material",
+      "materials/stained_timber.json",
+      "cc836f05ee98d210d80549aee51a5fa64954063a4a68d7028560dd6ff1fe588b"
+    ],
+    [
+      "material",
+      "materials/leather.json",
+      "6cf481dbffede4207a65c52e0d076062e4d97ab6b3ef1265a7f700592181c1b3"
+    ],
+    [
+      "family",
+      "families/creatures.folk.json",
+      "f4485cf37334f0033bbad18bc576427624b6ee3fe29f72c7de58647d916793e7"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/entity/villager/profession/fletcher.json",
+      "35c5437d230a633a96284e21302534fcdd3ed761e5aa368bc0a4afeadb7c2b45"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/entity/villager/profession/fletcher.json",
+      "d60a798d30b8898d372e59aa3c76e6d2ebfdf2b4f58a071b52040e835c6a1c0e"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/entity/villager/profession/fletcher.json",
+      "1ff7464e67dcd5e77530dc81cf33c019dc31e157a7f768bbf37ddf1975e649bf"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/entity/villager/profession/fletcher.json",
+      "450e6b1ae70c8eff2fc45f729a6bb95729a0a861377364a0e4c1a50c9a1ea310"
+    ]
+  ],
+  "saved": "2026-12-25T03:13:00",
+  "sha256": "f95015bfc8c01d9dd97798078ba17a2a022da22b8d6b66006b197636bcb697a6",
+  "size": [
+    1024,
+    1024
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:entity/villager/profession/fletcher",
+  "tint": false,
+  "wrap": false
+}

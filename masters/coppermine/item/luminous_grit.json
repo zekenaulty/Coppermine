@@ -1,0 +1,96 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.0,
+  "canvas": "2048x2048",
+  "cell": 4,
+  "cell_sha256": "6029863ca08e9aba246226a560636c07eaa94130609507ba4a496b2df7717e18",
+  "checks": {
+    "dark_intrusion": 0.0046,
+    "grid": 1.1,
+    "magenta": 0.0
+  },
+  "crop": [
+    21,
+    703,
+    661,
+    1343
+  ],
+  "grid": "3x3",
+  "job": "c5775a79922b58d0d55fe5ed17478cbf992553e9fda489e55e607512c6a4ec94",
+  "kind": "silhouette",
+  "layout": "shape only: alpha of coppermine:item/luminous_grit from coppermine",
+  "object": "coppermine:item/luminous_grit",
+  "origin": "coppermine",
+  "plan": "coppermine-item.json",
+  "prompt_sha256": "2eb23ecb13000f00d06dbca51de8d27e67f3ecb59fdd07240ef1e83362561a01",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "coppermine:item/luminous_grit",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/gold.json",
+      "232afbfb7dbbad948613f6d9028fa93c20896f933cd7dd8304086c84c57090d0"
+    ],
+    [
+      "material",
+      "materials/stone.json",
+      "9cc35d0428ad8bf0c2bc84b261fc7c89c9757f4251f243abce25e0fd00e4d516"
+    ],
+    [
+      "material",
+      "materials/crystal.json",
+      "830df3c362afe37f2fc0fb71c7b6f6d723b1dedb456305ee41b9aeb46ba4e59d"
+    ],
+    [
+      "family",
+      "families/items.materials.json",
+      "107e0f7a7ddf955e0cffa23af6cda7b90806cc68bdf57684f43850e7cf123506"
+    ],
+    [
+      "object",
+      "descriptions/coppermine/item/luminous_grit.json",
+      "9c779b263aeac6da14fca39e429f293dc8855a2933be66953ee17b71de9cb17e"
+    ],
+    [
+      "face",
+      "descriptions/coppermine/item/luminous_grit.json",
+      "11462bdec670ab51b93bdf024ea6e0cae0efaeea4e47deb6984538d224d39cc2"
+    ],
+    [
+      "preserve",
+      "descriptions/coppermine/item/luminous_grit.json",
+      "da23a57400dc684259e6cf93ac0074d2a29afdd49144f7b68d4ce78f6414fe46"
+    ],
+    [
+      "avoid",
+      "descriptions/coppermine/item/luminous_grit.json",
+      "d710d0c9adc09463a9d29041eef14abcad8968c76a2b939232c52899ccee3048"
+    ]
+  ],
+  "saved": "2026-12-23T16:01:11",
+  "sha256": "59d466143ca8c5c9d395b14d2f0c22d0b8fe2c3278609399492229e68fc936b7",
+  "sheet": "coppermine-item-items.materials-silhouette-004",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "coppermine:item/luminous_grit",
+  "tint": false,
+  "wrap": false
+}

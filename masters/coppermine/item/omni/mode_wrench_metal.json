@@ -1,0 +1,90 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.0,
+  "canvas": "2048x2048",
+  "cell": 2,
+  "cell_sha256": "430907f091bff710c92dba66b9bfc0cb5f2a8dc88e1b705520cc43187f9b1d7a",
+  "checks": {
+    "dark_intrusion": 0.0,
+    "magenta": 0.0
+  },
+  "crop": [
+    703,
+    21,
+    1343,
+    661
+  ],
+  "grid": "3x3",
+  "job": "b9c0515f127723f826b8d8d53e351451e063909a5a92a03691b5df43f096c35d",
+  "kind": "silhouette",
+  "layout": "shape only: alpha of coppermine:item/omni/mode_wrench_metal from coppermine",
+  "object": "coppermine:item/omni/mode_wrench_metal",
+  "origin": "coppermine",
+  "plan": "coppermine-item.json",
+  "prompt_sha256": "f007707a0bdced7a31bcea46d1a7997e2e5ccb5d1048b407388d77e7c2d14266",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "coppermine:item/omni/mode_wrench_metal",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/forged_iron.json",
+      "5f37adbc6eb5eac70f7d392fa67fe2ffe724f1e4074a74facb3db9e632442468"
+    ],
+    [
+      "material",
+      "materials/andesite_alloy.json",
+      "9e630f713954d004f41b5a320b8c5ad8e560d5ecff1d574123218370e16201cf"
+    ],
+    [
+      "family",
+      "families/items.tools.json",
+      "8cf230c1e5f9265dee78f9ff918d6b4d7a562110c4259fe448297c70a5dd6d68"
+    ],
+    [
+      "object",
+      "descriptions/coppermine/item/omni/mode_wrench_metal.json",
+      "e5bf26f65632b05cfd69a9d2e513ec8489214775c09faecf95f527f656f340ba"
+    ],
+    [
+      "face",
+      "descriptions/coppermine/item/omni/mode_wrench_metal.json",
+      "c1050270e000a057bba68cc2250e17697143a1792bb2a33c96a5e743836a7d41"
+    ],
+    [
+      "preserve",
+      "descriptions/coppermine/item/omni/mode_wrench_metal.json",
+      "da671cfa6b01164b83b29354451b7e8357c98fee55b871d09af5bc3498cadb2c"
+    ],
+    [
+      "avoid",
+      "descriptions/coppermine/item/omni/mode_wrench_metal.json",
+      "8decb21c8b8814cb8ecd9f45b35fda3c3871a4d2c9a386882b3a737d12687330"
+    ]
+  ],
+  "saved": "2026-12-23T13:40:06",
+  "sha256": "77ef0cec801f46022cf67593f7bb6a9417706f511d6cc2eadfc995f644e40d39",
+  "sheet": "coppermine-item-items.tools-silhouette-003",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "coppermine:item/omni/mode_wrench_metal",
+  "tint": true,
+  "wrap": false
+}

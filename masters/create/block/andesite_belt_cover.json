@@ -1,0 +1,86 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.5,
+  "canvas": "2048x2048",
+  "cell": 4,
+  "cell_sha256": "e0d4b8b781fd1f14053f47bbabd0581c2a6ecd0440befe7a1ff96745944640b2",
+  "checks": {
+    "dark_intrusion": 0.0047,
+    "grid": 3.25,
+    "magenta": 0.0
+  },
+  "crop": [
+    21,
+    703,
+    661,
+    1343
+  ],
+  "grid": "3x3",
+  "job": "8ada85b8d31065461476b043cfad6be94eaf427751b0e1abf5a268e92f4454d8",
+  "kind": "guided",
+  "layout": "traced: enlarged create:block/andesite_belt_cover from create-1.21.1-6.0.10.jar",
+  "object": "create:block/andesite_belt_cover",
+  "origin": "create-1.21.1-6.0.10.jar",
+  "plan": "create-block.json",
+  "prompt_sha256": "b5d9440e52694f2635996247f327dcb3667e2b65d7fa7763b0257ee40b4fb6e1",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "create:block/andesite_belt_cover",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/andesite_alloy.json",
+      "9e630f713954d004f41b5a320b8c5ad8e560d5ecff1d574123218370e16201cf"
+    ],
+    [
+      "family",
+      "families/machinery.create.json",
+      "3f47bc5351c05e1d916dc482f2c20c0346b12ff5a69e7636f55d15e1095f4cd8"
+    ],
+    [
+      "object",
+      "descriptions/create/block/andesite_belt_cover.json",
+      "4be7a60b370c7c91614060efac373eb92abbb60823616727ab7264312ebb9032"
+    ],
+    [
+      "face",
+      "descriptions/create/block/andesite_belt_cover.json",
+      "637f16bb9342af2ada8e369a5193f014a73eaa76005e7ba4c4545003c2078a4c"
+    ],
+    [
+      "preserve",
+      "descriptions/create/block/andesite_belt_cover.json",
+      "4361801ff97c0db81f2572f9b2654d0f653bf15008cfb8efad8fac8827edee75"
+    ],
+    [
+      "avoid",
+      "descriptions/create/block/andesite_belt_cover.json",
+      "bfb6befbf53a0d5dc593d4208b1f5bba88bebb61cbd1f6321ba13d4ca9ee4839"
+    ]
+  ],
+  "saved": "2026-12-23T15:42:57",
+  "sha256": "7304999d52de8eed87d43d7adec189406dca7849f14ee6bc771b992285370508",
+  "sheet": "create-block-machinery.create-guided-001",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "create:block/andesite_belt_cover",
+  "tint": false,
+  "wrap": false
+}

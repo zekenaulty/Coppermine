@@ -1,0 +1,91 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "canvas": "2048x2048",
+  "cell": 2,
+  "cell_sha256": "ada3829e08e9a35b86101dfc117ceb3b11626b1f88f68816c0ebbe6983447712",
+  "checks": {
+    "dark_intrusion": 0.0305,
+    "grid": 1.03,
+    "magenta": 0.0
+  },
+  "crop": [
+    703,
+    21,
+    1343,
+    661
+  ],
+  "grid": "3x3",
+  "job": "d565c2da4954cb68d9de56aba8590727752e7ff97135b85ee77e7b98a1271e09",
+  "kind": "guided",
+  "layout": "traced: enlarged create:block/nixie_tube from create-1.21.1-6.0.10.jar",
+  "object": "create:block/nixie_tube",
+  "origin": "create-1.21.1-6.0.10.jar",
+  "plan": "create-block.json",
+  "prompt_sha256": "898d0a25d7976139644f45a473c73ed7167a9d5b7b2972d3d820ac7e0c55bb81",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "create:block/nixie_tube",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/glass.json",
+      "313036c94a87301ce184c808fb3aceab8d705b0443b6d847d34d976d57330865"
+    ],
+    [
+      "material",
+      "materials/forged_iron.json",
+      "5f37adbc6eb5eac70f7d392fa67fe2ffe724f1e4074a74facb3db9e632442468"
+    ],
+    [
+      "family",
+      "families/architecture.glass.json",
+      "daf76209d5ce622c9dd0ed9903745d72de68f594e41f09766bdbf1d30fcca558"
+    ],
+    [
+      "object",
+      "descriptions/create/block/nixie_tube.json",
+      "42a64c440d1e8739dc273e7286f41ea0d7fe4472f39599ace1d73c077466666a"
+    ],
+    [
+      "face",
+      "descriptions/create/block/nixie_tube.json",
+      "9d4ff463ac1e27339a35f8ab8b490f3629a6170759574531b1d97b626e6773e7"
+    ],
+    [
+      "preserve",
+      "descriptions/create/block/nixie_tube.json",
+      "46c4cd39acf7690a9a90cef1b8a19199bc8173436046fd6beb8ec46b031be24a"
+    ],
+    [
+      "avoid",
+      "descriptions/create/block/nixie_tube.json",
+      "298fb5e308ee62cfe58744b823860cedd7677313dd94e4843dc74c01199130c8"
+    ]
+  ],
+  "saved": "2026-12-23T15:50:29",
+  "sha256": "c398c5ec63bd8b54a62cdb61e187b0c3fdd9f7b99acb2228384cada26dec0462",
+  "sheet": "create-block-architecture.glass-guided-001",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "create:block/nixie_tube",
+  "tint": false,
+  "wrap": false
+}

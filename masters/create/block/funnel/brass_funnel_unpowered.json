@@ -1,0 +1,91 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.5,
+  "canvas": "2048x2048",
+  "cell": 4,
+  "cell_sha256": "f3eb50cdb60ec16037f4288b70dcedbd488da9f254427825a3dc0991ead26ac8",
+  "checks": {
+    "dark_intrusion": 0.04,
+    "grid": 2.4,
+    "magenta": 0.0
+  },
+  "crop": [
+    21,
+    703,
+    661,
+    1343
+  ],
+  "grid": "3x3",
+  "job": "77c533f21a2b5d241b79c2f8be2e88bff047fb1e2ef3cbb15afa8c24da96fec3",
+  "kind": "guided",
+  "layout": "traced: enlarged create:block/funnel/brass_funnel_unpowered from create-1.21.1-6.0.10.jar",
+  "object": "create:block/brass_funnel",
+  "origin": "create-1.21.1-6.0.10.jar",
+  "plan": "create-block.json",
+  "prompt_sha256": "47b687df2ee3f7fda5ed978247dc433276454e1a35036b6cb99f895f58f3e03c",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "create:block/funnel/brass_funnel_unpowered",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/brass.json",
+      "7cd984435f6cf55e65b262703adee9b44398d34dac67680a30edf5db7e502123"
+    ],
+    [
+      "material",
+      "materials/forged_iron.json",
+      "5f37adbc6eb5eac70f7d392fa67fe2ffe724f1e4074a74facb3db9e632442468"
+    ],
+    [
+      "family",
+      "families/machinery.create.json",
+      "3f47bc5351c05e1d916dc482f2c20c0346b12ff5a69e7636f55d15e1095f4cd8"
+    ],
+    [
+      "object",
+      "descriptions/create/block/brass_funnel.json",
+      "c6cbeeaec06da91359abb8cb364bb95dd8f42f8e9abb258a8e0045705e10979d"
+    ],
+    [
+      "face",
+      "descriptions/create/block/brass_funnel.json",
+      "6a2217cadae22042eff97b29d3183d6acceaacb2a276929f2d4213aff6dff619"
+    ],
+    [
+      "preserve",
+      "descriptions/create/block/brass_funnel.json",
+      "3fe70d59253a0824432c5e00fedfccedda1d4994790ad63a88c9df2148feec3e"
+    ],
+    [
+      "avoid",
+      "descriptions/create/block/brass_funnel.json",
+      "547d24c2c0c17d5b3e5b839758afe949da27a86960f6ff7814636d0ba1f9ac36"
+    ]
+  ],
+  "saved": "2026-12-23T15:43:57",
+  "sha256": "782d262d92a0f53b732fc26a7f69a0403c6bf5475fec9e1db4a852ef58452bee",
+  "sheet": "create-block-machinery.create-guided-016",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "create:block/funnel/brass_funnel_unpowered",
+  "tint": false,
+  "wrap": false
+}

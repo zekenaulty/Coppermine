@@ -1,0 +1,91 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "canvas": "2048x2048",
+  "cell": 4,
+  "cell_sha256": "5018fab15d4c77d5138d7660b78f4e9eccd590cd8450444907e027a89b1a5304",
+  "checks": {
+    "dark_intrusion": 0.0,
+    "grid": 1.13,
+    "magenta": 0.0
+  },
+  "crop": [
+    21,
+    703,
+    661,
+    1343
+  ],
+  "grid": "3x3",
+  "job": "94d956731941bd2df0a4b836f9e13dea8f0ca698efe383ff218954f6ef8ab479",
+  "kind": "guided",
+  "layout": "traced: enlarged minecraft:block/frosted_ice_2 from minecraft_1.21.1_client.jar",
+  "object": "minecraft:block/frosted_ice",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-block.json",
+  "prompt_sha256": "bd142d7bd6808eefbcbfeda71e6cb6da067f3c08f013966afc837aa8575bc28c",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "minecraft:block/frosted_ice_2",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/ice.json",
+      "4829591348dc81a4074e6d16003a9921f3c7614f7499c9190e8bacdf59c47467"
+    ],
+    [
+      "material",
+      "materials/glass.json",
+      "313036c94a87301ce184c808fb3aceab8d705b0443b6d847d34d976d57330865"
+    ],
+    [
+      "family",
+      "families/architecture.glass.json",
+      "daf76209d5ce622c9dd0ed9903745d72de68f594e41f09766bdbf1d30fcca558"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/block/frosted_ice.json",
+      "e98977ac716c4f8f285f34faea1a987befa500fb88262b8b8bfd0e68e063cfcc"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/block/frosted_ice.json",
+      "17faa00c9b88f25aa70d3087246ffb05b36c8b6135a157389a6254f88e60e0e0"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/block/frosted_ice.json",
+      "047f14e9674e037bab6edb68ef4a7997d26fe79e3209230267e75ace5708f96c"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/block/frosted_ice.json",
+      "9f65f4cd9e0b9e1505bacbf8cdc5d4d8c0f4b325b6ecdb7791c71cd2ff9053aa"
+    ]
+  ],
+  "saved": "2026-12-24T15:32:51",
+  "sha256": "f0e7bd1d40f746951795cf095348bf8ef323dcc09bc4ae5c7e08b05987539ae4",
+  "sheet": "minecraft-block-architecture.glass-guided-001",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:block/frosted_ice_2",
+  "tint": false,
+  "wrap": false
+}

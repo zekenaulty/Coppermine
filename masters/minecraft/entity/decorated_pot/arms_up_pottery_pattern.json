@@ -1,0 +1,72 @@
+{
+  "alpha": true,
+  "anchors": [
+    "minecraft:entity/decorated_pot/decorated_pot_side"
+  ],
+  "calibrate": 0.6,
+  "checks": {
+    "dark_intrusion": 0.0,
+    "grid": 3.67,
+    "magenta": 0.0
+  },
+  "job": "ebbc6b45ac03c4e2673b7fddd099ace5fc0aad84ff8f6571d1ddbb06f1da43dd",
+  "kind": "guided",
+  "layout": "traced: enlarged minecraft:entity/decorated_pot/arms_up_pottery_pattern from minecraft_1.21.1_client.jar",
+  "object": "minecraft:entity/decorated_pot/arms_up_pottery_pattern",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-entity.json",
+  "prompt_sha256": "95097d01e6ee93f9cdccb3bbac1202ba5777615f339f16cf55ab52339ac0876d",
+  "resource": "minecraft:entity/decorated_pot/arms_up_pottery_pattern",
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#guided",
+      "3f57f47f239a113544ec42e3dd07019791f21122994a3e420e15028c64f8c95c"
+    ],
+    [
+      "material",
+      "materials/fired_clay.json",
+      "b9b024f72620a2bbc780eef4c87b2933929fc39eebeed9978cc8c9d7c77e5e51"
+    ],
+    [
+      "family",
+      "families/architecture.models.json",
+      "9b853edef624dcfe71a726f25365e4561a1baae2a2cfd9216b02727bfd6e30e0"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/entity/decorated_pot/arms_up_pottery_pattern.json",
+      "3aa7ef344ff04f4c54ab259a80da118d987d0ec267865e8161269bb21351506e"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/entity/decorated_pot/arms_up_pottery_pattern.json",
+      "ff315d57ca9c41f971c4578aa21229b80d38e3f9de55bb5a7935023ce660caa6"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/entity/decorated_pot/arms_up_pottery_pattern.json",
+      "f0d3ac24cb139eddd98a27730462dd303de22cfd5983d0f890cdc6c041155c4b"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/entity/decorated_pot/arms_up_pottery_pattern.json",
+      "0b97abf3c1d6087415cc3e34d2db92b8b5f5f4922b4163828b28d91bbf77db18"
+    ]
+  ],
+  "saved": "2026-12-24T01:12:31",
+  "sha256": "a85498cad6cc474181de97a870099d2527ec7f39912cd3bb1ff0e2ec24c7ae59",
+  "size": [
+    1024,
+    1024
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:entity/decorated_pot/arms_up_pottery_pattern",
+  "tint": false,
+  "wrap": false
+}

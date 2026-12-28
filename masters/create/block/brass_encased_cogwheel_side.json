@@ -1,0 +1,96 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.5,
+  "canvas": "2048x2048",
+  "cell": 9,
+  "cell_sha256": "b96818744976f7aaa152c33dda29c49023dac0d2925adc79cc083b7c8759843e",
+  "checks": {
+    "dark_intrusion": 0.0,
+    "grid": 2.47,
+    "magenta": 0.0
+  },
+  "crop": [
+    1385,
+    1385,
+    2025,
+    2025
+  ],
+  "grid": "3x3",
+  "job": "38139be347519cb9e8ebe222a18599ae1f0757abc9ed8e1057c89e0684c4a641",
+  "kind": "guided",
+  "layout": "traced: enlarged create:block/brass_encased_cogwheel_side from create-1.21.1-6.0.10.jar",
+  "object": "create:block/brass_encased_cogwheel",
+  "origin": "create-1.21.1-6.0.10.jar",
+  "plan": "create-block.json",
+  "prompt_sha256": "12b758f7ee628bd9ea715ad6a18d62b0c716d64d21f9641afb9766daa71317c2",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "create:block/brass_encased_cogwheel_side",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/brass.json",
+      "7cd984435f6cf55e65b262703adee9b44398d34dac67680a30edf5db7e502123"
+    ],
+    [
+      "material",
+      "materials/stained_timber.json",
+      "cc836f05ee98d210d80549aee51a5fa64954063a4a68d7028560dd6ff1fe588b"
+    ],
+    [
+      "material",
+      "materials/andesite_alloy.json",
+      "9e630f713954d004f41b5a320b8c5ad8e560d5ecff1d574123218370e16201cf"
+    ],
+    [
+      "family",
+      "families/machinery.create.json",
+      "3f47bc5351c05e1d916dc482f2c20c0346b12ff5a69e7636f55d15e1095f4cd8"
+    ],
+    [
+      "object",
+      "descriptions/create/block/brass_encased_cogwheel.json",
+      "f8f5152751a530ca24b94308a781c29fa5342b0cf1ff539dc2912ea8d55a7869"
+    ],
+    [
+      "face",
+      "descriptions/create/block/brass_encased_cogwheel.json",
+      "05fe58a53c87613494c9585d2d6eea1cea9e249e16affac5d0a6c53c035f0a0b"
+    ],
+    [
+      "preserve",
+      "descriptions/create/block/brass_encased_cogwheel.json",
+      "87d968fde7d44863d3f7fd3f9ef9558da1be5e2e79332d5c6febbe216963bdf4"
+    ],
+    [
+      "avoid",
+      "descriptions/create/block/brass_encased_cogwheel.json",
+      "0db239d02900ad034391a72eb0a40796b014dc9a68a11584ad18123805666694"
+    ]
+  ],
+  "saved": "2026-12-23T15:43:08",
+  "sha256": "5d448a35994bc3e250dacbdcf46049e4faaec5f256342beab4a185c07527ca43",
+  "sheet": "create-block-machinery.create-guided-004",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "create:block/brass_encased_cogwheel_side",
+  "tint": false,
+  "wrap": false
+}

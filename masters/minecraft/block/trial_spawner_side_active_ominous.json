@@ -1,0 +1,106 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "canvas": "2048x2048",
+  "cell": 8,
+  "cell_sha256": "5305383732c5d67600cc7633718aa363f70e7554b43c1d3968df731f3513f882",
+  "checks": {
+    "dark_intrusion": 0.0139,
+    "grid": 1.97,
+    "magenta": 0.0079
+  },
+  "crop": [
+    703,
+    1385,
+    1343,
+    2025
+  ],
+  "grid": "3x3",
+  "job": "438616f5c8e6688fd9a3ba96e8cabe06aa85445c2c08c881aff777a8116dbdda",
+  "kind": "guided",
+  "layout": "traced: enlarged minecraft:block/trial_spawner_side_active_ominous from minecraft_1.21.1_client.jar",
+  "object": "minecraft:block/trial_spawner",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-block.json",
+  "prompt_sha256": "e9d087db60a01940bc710ed7c77fbb36b63850cd08f4014f721d8ff00ab7ba00",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "minecraft:block/trial_spawner_side_active_ominous",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/andesite_alloy.json",
+      "9e630f713954d004f41b5a320b8c5ad8e560d5ecff1d574123218370e16201cf"
+    ],
+    [
+      "material",
+      "materials/brass.json",
+      "7cd984435f6cf55e65b262703adee9b44398d34dac67680a30edf5db7e502123"
+    ],
+    [
+      "material",
+      "materials/copper.json",
+      "11cdc0138aafca9f29cfa4e3bd57747be637ee9d6fa6a784d16d8dd0fb8269bd"
+    ],
+    [
+      "material",
+      "materials/iron.json",
+      "a15bb43c4222acad11863976ba055ffc1dc1ff647170932a9b47be609a42c90e"
+    ],
+    [
+      "material",
+      "materials/slate.json",
+      "74ae63240dd73d6d03b8dc88e27246aae9b43db6d9ff929239b7ac1e9009af45"
+    ],
+    [
+      "family",
+      "families/architecture.furnishing.json",
+      "b4fac39c09db5467cd04cdf7daa44bf66bae816da821c394fedfab45daed63b1"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/block/trial_spawner.json",
+      "ce5e9eae5669e6d2fc618f19bf98b7561a741ac945f7ae660aa2fa8831d9489f"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/block/trial_spawner.json",
+      "6f0387728c5489b7dd121922b689cef67961bc39586c3cccd0a01b538033df7f"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/block/trial_spawner.json",
+      "9d715401d7ec3ee7d0bb12f1a08594161c84ce55f3bb6ed8aae7830fefffc8d5"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/block/trial_spawner.json",
+      "081f54ab6685d53b0f1ec1a36714971b2ac6e0f7b49ce247725c17a35f3e857c"
+    ]
+  ],
+  "saved": "2026-12-24T15:32:35",
+  "sha256": "653408e5ff93c591753769cf4ce9440fb52de293fc1368e275a533a4a90e6909",
+  "sheet": "minecraft-block-architecture.furnishing-guided-006",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:block/trial_spawner_side_active_ominous",
+  "tint": false,
+  "wrap": false
+}

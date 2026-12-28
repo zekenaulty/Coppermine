@@ -1,0 +1,86 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "canvas": "2048x2048",
+  "cell": 9,
+  "cell_sha256": "b13122810746ac1639c67be7a386a634b4ee1666f6eb6eaab81ab0c495920da5",
+  "checks": {
+    "dark_intrusion": 0.0242,
+    "grid": 1.1,
+    "magenta": 0.0
+  },
+  "crop": [
+    1385,
+    1385,
+    2025,
+    2025
+  ],
+  "grid": "3x3",
+  "job": "73af32bb749f901d84ab942eae7354936c41de5b7d0986188fe8ed6df7bc8871",
+  "kind": "guided",
+  "layout": "traced: enlarged minecraft:block/chain from minecraft_1.21.1_client.jar",
+  "object": "minecraft:block/chain",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-block.json",
+  "prompt_sha256": "47fcd03f13c1ab6e599d7dcd6c15005bd444bc19f65f0b7a0c41bb62347e03a1",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "minecraft:block/chain",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/iron.json",
+      "a15bb43c4222acad11863976ba055ffc1dc1ff647170932a9b47be609a42c90e"
+    ],
+    [
+      "family",
+      "families/architecture.metal.json",
+      "706fdc5c9446522813eee648cc041f72419913c43f43328c42678e30b4ef7c02"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/block/chain.json",
+      "bab66f4b6b81a2d3bb320aef79094504095045dbbbdf6142639cd5fe7086a782"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/block/chain.json",
+      "9c04b70f1207c3b87b37da0300286a7c3fa7f692fadbebe33676299622484339"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/block/chain.json",
+      "aab4554d23e9bc4189183a56eece0171053484887a5a646163cee2077054e861"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/block/chain.json",
+      "57c341e53217d46b4b18feceb71fe80cab977a83bb18b89ad8295d2217a90400"
+    ]
+  ],
+  "saved": "2026-12-24T15:33:29",
+  "sha256": "09e62b8126dec2d0a3ae251ff39c62600134c3ced69fd52b35845829fa76caa8",
+  "sheet": "minecraft-block-architecture.metal-guided-001",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:block/chain",
+  "tint": false,
+  "wrap": false
+}

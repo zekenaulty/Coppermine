@@ -1,0 +1,78 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "cell_sha256": "c5473e3bcf107466d8f07a1b019c3775eb44dec735895bf7adbcc2dee2642495",
+  "checks": {
+    "dark_intrusion": 0.0,
+    "grid": 1.7,
+    "magenta": 0.0
+  },
+  "job": "027fe3d14f45543bd4624083197de329b0fd4617463bb89b4415882a35bcea0d",
+  "kind": "guided",
+  "layout": "traced: enlarged create:block/valve_handle/valve_handle_gray from create-1.21.1-6.0.10.jar",
+  "object": "create:block/valve_handle/valve_handle_gray",
+  "origin": "create-1.21.1-6.0.10.jar",
+  "plan": "create-block.json",
+  "prompt_sha256": "5b11877c24bda70b942c70c55939e6095a9991937f15c4338a3ba9cb449ae2b9",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "create:block/valve_handle/valve_handle_gray",
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#guided",
+      "3f57f47f239a113544ec42e3dd07019791f21122994a3e420e15028c64f8c95c"
+    ],
+    [
+      "material",
+      "materials/andesite_alloy.json",
+      "9e630f713954d004f41b5a320b8c5ad8e560d5ecff1d574123218370e16201cf"
+    ],
+    [
+      "material",
+      "materials/iron.json",
+      "a15bb43c4222acad11863976ba055ffc1dc1ff647170932a9b47be609a42c90e"
+    ],
+    [
+      "family",
+      "families/architecture.metal.json",
+      "706fdc5c9446522813eee648cc041f72419913c43f43328c42678e30b4ef7c02"
+    ],
+    [
+      "object",
+      "descriptions/create/block/valve_handle/valve_handle_gray.json",
+      "72a50f26661b938a06f547dfe27925c930bbb5121da1f2e4bd6e920061197678"
+    ],
+    [
+      "face",
+      "descriptions/create/block/valve_handle/valve_handle_gray.json",
+      "d1d88e5f6f8c5e433252872dd8dd138c8f5a332c00295e1c93b4daac88c1eb68"
+    ],
+    [
+      "preserve",
+      "descriptions/create/block/valve_handle/valve_handle_gray.json",
+      "0a4a2978cffbb62495ea2dee4d4c2410f3c5816306a32584ebb35842ec102fdd"
+    ],
+    [
+      "avoid",
+      "descriptions/create/block/valve_handle/valve_handle_gray.json",
+      "20bb53b367fef33341e99cf5f49bde9dd2f4835e971f7cfb0a470f9e6a6155ab"
+    ]
+  ],
+  "saved": "2026-12-23T15:52:19",
+  "sha256": "eaa93a15bc97b61eb64873481f60b56d115d6073b921e2f243b0498fb9867ed5",
+  "sheet": "create-block-architecture.metal-guided-005",
+  "size": [
+    1024,
+    1024
+  ],
+  "style": "copper-canvas",
+  "target": "create:block/valve_handle/valve_handle_gray",
+  "tint": false,
+  "wrap": false
+}

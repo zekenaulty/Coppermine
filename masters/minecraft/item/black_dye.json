@@ -1,0 +1,86 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "canvas": "2048x2048",
+  "cell": 2,
+  "cell_sha256": "9c622251e7249c66826a2fc6cb5aab5992cbc0434dffd67cb3a581bf410a32c1",
+  "checks": {
+    "dark_intrusion": 0.0679,
+    "grid": 1.1,
+    "magenta": 0.0
+  },
+  "crop": [
+    703,
+    21,
+    1343,
+    661
+  ],
+  "grid": "3x3",
+  "job": "fdb7b5343388afd6f8ecb80a64182ad4c2cbfadedd60dd5135218152e09532c5",
+  "kind": "silhouette",
+  "layout": "shape only: alpha of minecraft:item/black_dye from minecraft_1.21.1_client.jar",
+  "object": "minecraft:item/black_dye",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-item.json",
+  "prompt_sha256": "4090cf08e486f5e8a2e12047523aee7514f0c49d3a54ec51803a87a7f95f1f8f",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "minecraft:item/black_dye",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/organic.json",
+      "3f65a9e51304f74fc3789e2ec15919faa3f857d4358f4325303ca1fb5de6adf2"
+    ],
+    [
+      "family",
+      "families/items.materials.json",
+      "107e0f7a7ddf955e0cffa23af6cda7b90806cc68bdf57684f43850e7cf123506"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/item/black_dye.json",
+      "65cd47fc0355a9be11d28b61d02001d27f8f4c1e8293e75a08888e098bd1ed43"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/item/black_dye.json",
+      "25fad31835867c9a270ecbee4883d9c213df2476bcfa582d32610b213922b9c8"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/item/black_dye.json",
+      "d16248bb034cabaf3e85f92bfee990b5bf9b2783699498490dddc0e2d4d2d8ac"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/item/black_dye.json",
+      "04ea914d217be16fe2dc7a0d20f85add3209c3e9d7f0ae57a1250ce632565bb2"
+    ]
+  ],
+  "saved": "2026-12-24T06:52:11",
+  "sha256": "e770ac1eb6afed158489848f88e9cdac2e2067164b8365f66c4ff76f27f46e61",
+  "sheet": "minecraft-item-items.materials-silhouette-001",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:item/black_dye",
+  "tint": false,
+  "wrap": false
+}

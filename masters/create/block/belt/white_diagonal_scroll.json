@@ -1,0 +1,70 @@
+{
+  "alpha": false,
+  "anchors": [],
+  "calibrate": 0.5,
+  "checks": {
+    "dark_intrusion": 0.0048,
+    "grid": 2.93,
+    "magenta": 0.0
+  },
+  "job": "fa86746126e5a7b013a8a5d74d4fc8d02cab08489f6d8ff5b29f82311585e8c6",
+  "kind": "guided",
+  "layout": "traced: enlarged create:block/belt/white_diagonal_scroll from create-1.21.1-6.0.10.jar",
+  "object": "create:block/belt/white_diagonal_scroll",
+  "origin": "create-1.21.1-6.0.10.jar",
+  "plan": "create-block.json",
+  "prompt_sha256": "28307291bd98de23d5623d7c6fe887976e8061d575552ce39ecb049ccc66a155",
+  "resource": "create:block/belt/white_diagonal_scroll",
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#guided",
+      "3f57f47f239a113544ec42e3dd07019791f21122994a3e420e15028c64f8c95c"
+    ],
+    [
+      "material",
+      "materials/leather.json",
+      "6cf481dbffede4207a65c52e0d076062e4d97ab6b3ef1265a7f700592181c1b3"
+    ],
+    [
+      "family",
+      "families/machinery.create.json",
+      "3f47bc5351c05e1d916dc482f2c20c0346b12ff5a69e7636f55d15e1095f4cd8"
+    ],
+    [
+      "object",
+      "descriptions/create/block/belt/white_diagonal_scroll.json",
+      "d60465a52a9a207e1f3496e2ab995e3354d15a2dff667900b696c3c35c169d47"
+    ],
+    [
+      "face",
+      "descriptions/create/block/belt/white_diagonal_scroll.json",
+      "5b58b94d09a45d4ebf4c151e29e73b075a4f94f3054dc484661fd51a8e4fdf0a"
+    ],
+    [
+      "preserve",
+      "descriptions/create/block/belt/white_diagonal_scroll.json",
+      "e72b1cec321ba720b53795f86c47222549b841645e45f897c61e45547840279f"
+    ],
+    [
+      "avoid",
+      "descriptions/create/block/belt/white_diagonal_scroll.json",
+      "df09ee24f3afc6aabe447a701e68ac02767901604054383855942ceeb492823d"
+    ]
+  ],
+  "saved": "2026-12-23T15:38:27",
+  "sha256": "d74a957d690beb337117466efaf9aea404391603ad9fed576f49476ec4411152",
+  "size": [
+    1024,
+    1024
+  ],
+  "style": "copper-canvas",
+  "target": "create:block/belt/white_diagonal_scroll",
+  "tint": false,
+  "wrap": false
+}

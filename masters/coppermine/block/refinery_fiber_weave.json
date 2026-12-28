@@ -1,0 +1,95 @@
+{
+  "alpha": false,
+  "anchors": [],
+  "calibrate": 0.0,
+  "canvas": "2048x2048",
+  "cell": 6,
+  "cell_sha256": "a439577a209789d0c50c6d0574cb1f2823574a4d605c11cc264afead632c1100",
+  "checks": {
+    "dark_intrusion": 0.0135,
+    "magenta": 0.0
+  },
+  "crop": [
+    1385,
+    703,
+    2025,
+    1343
+  ],
+  "grid": "3x3",
+  "job": "8a38f025ac1aaad4a11b61a3b8de98c4959a2a5a3a112f626b87921f848e5a22",
+  "kind": "guided",
+  "layout": "traced: enlarged coppermine:block/refinery_fiber_weave from coppermine",
+  "object": "coppermine:block/refinery_fiber_weave",
+  "origin": "coppermine",
+  "plan": "coppermine-block.json",
+  "prompt_sha256": "3b7da7f23596eb9286cd037c5c628d809a354990a1768902f4f5497349be7e0c",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "coppermine:block/refinery_fiber_weave",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/stained_timber.json",
+      "cc836f05ee98d210d80549aee51a5fa64954063a4a68d7028560dd6ff1fe588b"
+    ],
+    [
+      "material",
+      "materials/paper.json",
+      "fc6587d65701466ae5e33bb4fceaa91f298f3b254c4f9a31fda2434f82c8e02f"
+    ],
+    [
+      "material",
+      "materials/iron.json",
+      "a15bb43c4222acad11863976ba055ffc1dc1ff647170932a9b47be609a42c90e"
+    ],
+    [
+      "family",
+      "families/architecture.furnishing.json",
+      "b4fac39c09db5467cd04cdf7daa44bf66bae816da821c394fedfab45daed63b1"
+    ],
+    [
+      "object",
+      "descriptions/coppermine/block/refinery_fiber_weave.json",
+      "0f286b2659aaf12250d4625e5840cb6f590992f80af205a0b23c7cdec10e656f"
+    ],
+    [
+      "face",
+      "descriptions/coppermine/block/refinery_fiber_weave.json",
+      "88c11553ce989b7f40b88f3099fd5e5fb02dbde9e61fa281af043d7e49138df3"
+    ],
+    [
+      "preserve",
+      "descriptions/coppermine/block/refinery_fiber_weave.json",
+      "033cb3026e848157a44916a6e4f0643ea45ebbffeda0bdba0a7dbc7db95b87e5"
+    ],
+    [
+      "avoid",
+      "descriptions/coppermine/block/refinery_fiber_weave.json",
+      "d4dc5746a4e970de9fc12ec95fb5481935b55e2df65e84a155f87a07fdde93b6"
+    ]
+  ],
+  "saved": "2026-12-23T09:47:35",
+  "sha256": "fb6881064c36aed890874cf3ea46d47a7ca13a09839ca4543831454486dc6d58",
+  "sheet": "coppermine-block-architecture.furnishing-guided-001",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "coppermine:block/refinery_fiber_weave",
+  "tint": false,
+  "wrap": false
+}

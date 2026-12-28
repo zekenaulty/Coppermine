@@ -1,0 +1,90 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.5,
+  "canvas": "2048x2048",
+  "cell": 2,
+  "cell_sha256": "296ab2163c46192375df16305583b7f696397c382c1d2b83e677f078a4d90e45",
+  "checks": {
+    "dark_intrusion": 0.0304,
+    "magenta": 0.0
+  },
+  "crop": [
+    703,
+    21,
+    1343,
+    661
+  ],
+  "grid": "3x3",
+  "job": "1279404fcc41ac2a16a2ace7a9470726677ed19c627b8ca19c8cf48b99554ee8",
+  "kind": "guided",
+  "layout": "traced: enlarged create:block/port from create-1.21.1-6.0.10.jar",
+  "object": "create:block/port",
+  "origin": "create-1.21.1-6.0.10.jar",
+  "plan": "create-block.json",
+  "prompt_sha256": "bf89da7508c90318402ff1cb4d5555fe390c21cd2b0a9c0fe71b91708f841547",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "create:block/port",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/iron.json",
+      "a15bb43c4222acad11863976ba055ffc1dc1ff647170932a9b47be609a42c90e"
+    ],
+    [
+      "material",
+      "materials/andesite_alloy.json",
+      "9e630f713954d004f41b5a320b8c5ad8e560d5ecff1d574123218370e16201cf"
+    ],
+    [
+      "family",
+      "families/machinery.create.json",
+      "3f47bc5351c05e1d916dc482f2c20c0346b12ff5a69e7636f55d15e1095f4cd8"
+    ],
+    [
+      "object",
+      "descriptions/create/block/port.json",
+      "4c47f9b26a7c3cb0dfe6fdf4a7847570f87ed973f74a25c4a916801f05d9c3b1"
+    ],
+    [
+      "face",
+      "descriptions/create/block/port.json",
+      "bc4b00afad62772fdff89aad4afd4b4686313cfbb59c956bc38d584a765dd5fc"
+    ],
+    [
+      "preserve",
+      "descriptions/create/block/port.json",
+      "75fa0318b6a6d373073000fe3e52f46f3463c6fe3a219df0bd9e41090aeedf12"
+    ],
+    [
+      "avoid",
+      "descriptions/create/block/port.json",
+      "7c1972f53ab01d58bd9324cbd7bb6ac03df5705be29d84dafd473361a75fb477"
+    ]
+  ],
+  "saved": "2026-12-23T13:51:04",
+  "sha256": "abb9923e818392e9790a26184004c86a3d75c3bb4b12eb71f8dfeb761378b46b",
+  "sheet": "create-block-machinery.create-guided-024",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "create:block/port",
+  "tint": false,
+  "wrap": false
+}

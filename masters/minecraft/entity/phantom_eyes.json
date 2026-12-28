@@ -1,0 +1,72 @@
+{
+  "alpha": true,
+  "anchors": [
+    "minecraft:entity/phantom"
+  ],
+  "calibrate": 0.6,
+  "checks": {
+    "dark_intrusion": 0.0,
+    "grid": 14.03,
+    "magenta": 0.0
+  },
+  "job": "6fed850b9cb81391505b37320eccf6f8624153864a327bb6aab68625796b6f7b",
+  "kind": "guided",
+  "layout": "face-work sheet: faces of minecraft:entity/phantom_eyes from minecraft_1.21.1_client.jar, packed back to their UVs",
+  "object": "minecraft:entity/phantom_eyes",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-entity.json",
+  "prompt_sha256": "5a722938860ff91dff4076809a2761c6334f000ee78fa8e950a9706ac9ab2f16",
+  "resource": "minecraft:entity/phantom_eyes",
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#facesheet",
+      "634de95f650ecf3c24ed29a2c3dd3814dd4cfd7e93f980c1f73717930b8ed071"
+    ],
+    [
+      "material",
+      "materials/organic.json",
+      "3f65a9e51304f74fc3789e2ec15919faa3f857d4358f4325303ca1fb5de6adf2"
+    ],
+    [
+      "family",
+      "families/creatures.monsters.json",
+      "800daf232129ff5f33ca00380ecc0e2222d1944b793eb13d2c1d7da796fda0c7"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/entity/phantom_eyes.json",
+      "6b602cab24c53670e3c4c5f848653dda987dd1e1f8d657088f9f6a106ccdb6dd"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/entity/phantom_eyes.json",
+      "2a92aa04b056f8b610f29cbf98c0f3bdfaadd5acf0e083e233c49f8eafeac7c5"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/entity/phantom_eyes.json",
+      "7b4f05156e0ea6d9995ddfe2650edab7753130b25711c9c48a0574a9f7a68d5e"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/entity/phantom_eyes.json",
+      "04eb4621a7a65fc6d4792a0f9b88a8272c950150759358206eb309439af95978"
+    ]
+  ],
+  "saved": "2026-12-25T03:28:03",
+  "sha256": "1d17b60e1f6c84006c7efe979d09f6a9098b4e5e50f0d10c8c9940dc1a65e46d",
+  "size": [
+    1024,
+    1024
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:entity/phantom_eyes",
+  "tint": false,
+  "wrap": false
+}

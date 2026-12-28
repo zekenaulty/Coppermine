@@ -1,0 +1,75 @@
+{
+  "alpha": false,
+  "anchors": [],
+  "calibrate": 0.6,
+  "checks": {
+    "dark_intrusion": 0.013,
+    "grid": 2.64,
+    "magenta": 0.0
+  },
+  "job": "98d3ad7e70ef9be1aedba05c91d1ca47553425a87dd4332d9a63c28e76d86b67",
+  "kind": "guided",
+  "layout": "traced: enlarged minecraft:block/deepslate_bricks from minecraft_1.21.1_client.jar",
+  "object": "minecraft:block/deepslate_bricks",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-block.json",
+  "prompt_sha256": "12ef1fb51a1a5e2ff668e9880e728eaeebc09db3a9deacb5a0a48a33b44dc5d4",
+  "resource": "minecraft:block/deepslate_bricks",
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#guided",
+      "3f57f47f239a113544ec42e3dd07019791f21122994a3e420e15028c64f8c95c"
+    ],
+    [
+      "material",
+      "materials/slate.json",
+      "74ae63240dd73d6d03b8dc88e27246aae9b43db6d9ff929239b7ac1e9009af45"
+    ],
+    [
+      "material",
+      "materials/stone_brick.json",
+      "27f369476e7d918e65393d64a3fd46fb078abe289c806cf4dbe4ba3e97531de1"
+    ],
+    [
+      "family",
+      "families/architecture.masonry.json",
+      "048b1eccf3bc28a4501cd60ef9d892e3d83fe09271bd7504a2aabf0b1f9ec5dd"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/block/deepslate_bricks.json",
+      "8171a05e1d5b81e18f38c4e0e747a5ba11812348b9b0125364299822dac8d976"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/block/deepslate_bricks.json",
+      "78d1650f002356e8519848dd40e9667a9889d816f08cc3559d943c55c11b10cd"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/block/deepslate_bricks.json",
+      "e238c1391e8ab621808c109fc469664cef5ad9109dad334d1384bb4adde3c53b"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/block/deepslate_bricks.json",
+      "5a1da325d5e0474e1cf256cf77f318ae1d3c5a5f82a34d38a058f9651ed49d4e"
+    ]
+  ],
+  "saved": "2026-12-24T13:26:11",
+  "sha256": "66f1e14571a8e88ff0285de9556a345fc485fbf4483b0368c80e5f1f7e6146b6",
+  "size": [
+    1024,
+    1024
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:block/deepslate_bricks",
+  "tint": false,
+  "wrap": false
+}

@@ -1,0 +1,91 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.5,
+  "canvas": "2048x2048",
+  "cell": 4,
+  "cell_sha256": "657ccdd626abc32337abcc23b59f78fa594d6ff411531b7616f9c9fb1544976a",
+  "checks": {
+    "dark_intrusion": 0.0231,
+    "grid": 1.26,
+    "magenta": 0.0
+  },
+  "crop": [
+    21,
+    703,
+    661,
+    1343
+  ],
+  "grid": "3x3",
+  "job": "cdc2bfece73bc4f7055dcc56a7d7cacb529870aee636e6ffde92bfbb201d5923",
+  "kind": "guided",
+  "layout": "traced: enlarged create:block/hatch from create-1.21.1-6.0.10.jar",
+  "object": "create:block/hatch",
+  "origin": "create-1.21.1-6.0.10.jar",
+  "plan": "create-block.json",
+  "prompt_sha256": "cc0d1d009423904efbe6f42d24c89a9706c4601deadba61b0d70f6bc626e3b2e",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "create:block/hatch",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/iron.json",
+      "a15bb43c4222acad11863976ba055ffc1dc1ff647170932a9b47be609a42c90e"
+    ],
+    [
+      "material",
+      "materials/andesite_alloy.json",
+      "9e630f713954d004f41b5a320b8c5ad8e560d5ecff1d574123218370e16201cf"
+    ],
+    [
+      "family",
+      "families/machinery.create.json",
+      "3f47bc5351c05e1d916dc482f2c20c0346b12ff5a69e7636f55d15e1095f4cd8"
+    ],
+    [
+      "object",
+      "descriptions/create/block/hatch.json",
+      "72d39af4d4038422b44d4286336b439166fb0709c2a78d36bcc5ed2dfb24d866"
+    ],
+    [
+      "face",
+      "descriptions/create/block/hatch.json",
+      "20b8ac17cb00d68e982f578ab35e68f52cae32d1ad6941bf2af497065e6710ea"
+    ],
+    [
+      "preserve",
+      "descriptions/create/block/hatch.json",
+      "6ad6d4ca3906645478bd4865b70fbb6d9ad18f494d28283478942669434e2604"
+    ],
+    [
+      "avoid",
+      "descriptions/create/block/hatch.json",
+      "74cebf9f28d0e8e252a34d29435e71866310ad48607f1949edcbb68cb820fdea"
+    ]
+  ],
+  "saved": "2026-12-23T15:44:04",
+  "sha256": "b281e3620232587d5edefa2c11a1277256e7bc2f8d746176bc15ae046eb3df11",
+  "sheet": "create-block-machinery.create-guided-018",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "create:block/hatch",
+  "tint": false,
+  "wrap": false
+}

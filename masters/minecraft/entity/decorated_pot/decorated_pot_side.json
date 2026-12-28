@@ -1,0 +1,72 @@
+{
+  "alpha": true,
+  "anchors": [
+    "minecraft:entity/decorated_pot/decorated_pot_base"
+  ],
+  "calibrate": 0.6,
+  "checks": {
+    "dark_intrusion": 0.0,
+    "grid": 1.67,
+    "magenta": 0.0
+  },
+  "job": "54122245229990b6eb35585d35409bb5362de96940c71153467d1bf812ea4fd8",
+  "kind": "guided",
+  "layout": "traced: enlarged minecraft:entity/decorated_pot/decorated_pot_side from minecraft_1.21.1_client.jar",
+  "object": "minecraft:entity/decorated_pot/decorated_pot_side",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-entity.json",
+  "prompt_sha256": "789994e05c89a463d876992da39493a71f4e1048047bd72e95c9692d93d7c63a",
+  "resource": "minecraft:entity/decorated_pot/decorated_pot_side",
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#guided",
+      "3f57f47f239a113544ec42e3dd07019791f21122994a3e420e15028c64f8c95c"
+    ],
+    [
+      "material",
+      "materials/fired_clay.json",
+      "b9b024f72620a2bbc780eef4c87b2933929fc39eebeed9978cc8c9d7c77e5e51"
+    ],
+    [
+      "family",
+      "families/architecture.models.json",
+      "9b853edef624dcfe71a726f25365e4561a1baae2a2cfd9216b02727bfd6e30e0"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/entity/decorated_pot/decorated_pot_side.json",
+      "00f752d7cb677ff9ad6dcc0a52ded66776720eb81f0f8fc74daf06e25847451d"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/entity/decorated_pot/decorated_pot_side.json",
+      "be460a5202e4746f608dc4a275018cab8963b8d659161fe26ff5178543c37aa9"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/entity/decorated_pot/decorated_pot_side.json",
+      "239527f19e14dcbeb4eca5a0c1e6a275d629cdfdd866197c7d9d71fb9168c2ac"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/entity/decorated_pot/decorated_pot_side.json",
+      "c6a9a4532f7810bdd84606689a68eb0f350b55c79933ef899f37116f8ce41032"
+    ]
+  ],
+  "saved": "2026-12-24T01:10:33",
+  "sha256": "b2d08ec36d7928adecc7dc5f92dc5f6da25cb123cdaf47f51d1e9e75108c2068",
+  "size": [
+    1024,
+    1024
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:entity/decorated_pot/decorated_pot_side",
+  "tint": false,
+  "wrap": false
+}

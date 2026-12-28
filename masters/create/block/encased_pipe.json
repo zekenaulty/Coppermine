@@ -1,0 +1,85 @@
+{
+  "alpha": false,
+  "anchors": [],
+  "calibrate": 0.5,
+  "canvas": "2048x2048",
+  "cell": 6,
+  "cell_sha256": "8c73f742dea9f50dc836e9198804ab661a3ac87ee15e782bb0dcaa9ce833b8b1",
+  "checks": {
+    "dark_intrusion": 0.0065,
+    "magenta": 0.0
+  },
+  "crop": [
+    1385,
+    703,
+    2025,
+    1343
+  ],
+  "grid": "3x3",
+  "job": "b060d3dae4a3882e302f8831f8ae8df33cf2ca90d1a2a627e337f9bc95d85bc9",
+  "kind": "guided",
+  "layout": "traced: enlarged create:block/encased_pipe from create-1.21.1-6.0.10.jar",
+  "object": "create:block/encased_pipe",
+  "origin": "create-1.21.1-6.0.10.jar",
+  "plan": "create-block.json",
+  "prompt_sha256": "43af8131bb87c78f71ec0e9efa2d9fe754bdb6847d55f17dce86852e476d6e58",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "create:block/encased_pipe",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/copper.json",
+      "11cdc0138aafca9f29cfa4e3bd57747be637ee9d6fa6a784d16d8dd0fb8269bd"
+    ],
+    [
+      "family",
+      "families/machinery.create.json",
+      "3f47bc5351c05e1d916dc482f2c20c0346b12ff5a69e7636f55d15e1095f4cd8"
+    ],
+    [
+      "object",
+      "descriptions/create/block/encased_pipe.json",
+      "025657fef56105bd3b8284759fd4b1eef000e06f82d803d06ab6a8f20bc439be"
+    ],
+    [
+      "face",
+      "descriptions/create/block/encased_pipe.json",
+      "0bf1e981d13d10d54b4e4a757a03e2c54f7971202a8bc8491ac887070d01be8e"
+    ],
+    [
+      "preserve",
+      "descriptions/create/block/encased_pipe.json",
+      "a37f92819b268a23a3dc9053b18f0ebf7d9daed0302aa90b399d7eff2af64750"
+    ],
+    [
+      "avoid",
+      "descriptions/create/block/encased_pipe.json",
+      "c8d563f10aa952415d1b167730c794137410743f13600592572867ffbe167246"
+    ]
+  ],
+  "saved": "2026-12-23T13:50:13",
+  "sha256": "35563f23f08d54bde217718759edd1571cfb4ec7ff05bb5d1844b56e44eb7fe8",
+  "sheet": "create-block-machinery.create-guided-012",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "create:block/encased_pipe",
+  "tint": false,
+  "wrap": false
+}

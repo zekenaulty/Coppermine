@@ -1,0 +1,91 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "canvas": "2048x2048",
+  "cell": 4,
+  "cell_sha256": "f60d44bd3d10cd6609f991d9b9fddebde8c9cb8b3f32da375da8f65d27a97884",
+  "checks": {
+    "dark_intrusion": 0.0,
+    "grid": 1.37,
+    "magenta": 0.0
+  },
+  "crop": [
+    21,
+    703,
+    661,
+    1343
+  ],
+  "grid": "3x3",
+  "job": "fdb7b5343388afd6f8ecb80a64182ad4c2cbfadedd60dd5135218152e09532c5",
+  "kind": "silhouette",
+  "layout": "shape only: alpha of minecraft:item/blaze_powder from minecraft_1.21.1_client.jar",
+  "object": "minecraft:item/blaze_powder",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-item.json",
+  "prompt_sha256": "4090cf08e486f5e8a2e12047523aee7514f0c49d3a54ec51803a87a7f95f1f8f",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "minecraft:item/blaze_powder",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/gold.json",
+      "232afbfb7dbbad948613f6d9028fa93c20896f933cd7dd8304086c84c57090d0"
+    ],
+    [
+      "material",
+      "materials/fired_clay.json",
+      "b9b024f72620a2bbc780eef4c87b2933929fc39eebeed9978cc8c9d7c77e5e51"
+    ],
+    [
+      "family",
+      "families/items.materials.json",
+      "107e0f7a7ddf955e0cffa23af6cda7b90806cc68bdf57684f43850e7cf123506"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/item/blaze_powder.json",
+      "4f77b9c81ba19a41d21865c73365243ed518f78ce19381c72bb98fb6db389bc7"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/item/blaze_powder.json",
+      "45ccc80dad4a6fe9304557e152e1b789427a8cc05388b56bb94cce1dbabd5f5d"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/item/blaze_powder.json",
+      "8b3e5928ee0ee38d2aa09801366fd28961de9fefb3f087f90b2d34a5258d1b36"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/item/blaze_powder.json",
+      "f715a7b2068e6f3577414a5cd29e2c4236b4ce3949c5342ee7a6efe9497644b6"
+    ]
+  ],
+  "saved": "2026-12-24T06:52:11",
+  "sha256": "e0a091b7fb210bee44aa04616e2a828874333afa41d0153f66a518f208a89fac",
+  "sheet": "minecraft-item-items.materials-silhouette-001",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:item/blaze_powder",
+  "tint": false,
+  "wrap": false
+}

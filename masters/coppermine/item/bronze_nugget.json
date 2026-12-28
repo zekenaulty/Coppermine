@@ -1,0 +1,86 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.0,
+  "canvas": "2048x2048",
+  "cell": 3,
+  "cell_sha256": "a68b044abca7b537d3eb07ef6cf1e73257f3ed87844113526e021022367f5fe8",
+  "checks": {
+    "dark_intrusion": 0.0039,
+    "grid": 0.99,
+    "magenta": 0.0
+  },
+  "crop": [
+    1385,
+    21,
+    2025,
+    661
+  ],
+  "grid": "3x3",
+  "job": "162091cdd6f0177ddeb827ea3140d254e312c45f46e90dcef14ece9c8ce0d8aa",
+  "kind": "silhouette",
+  "layout": "shape only: alpha of coppermine:item/bronze_nugget from coppermine",
+  "object": "coppermine:item/bronze_nugget",
+  "origin": "coppermine",
+  "plan": "coppermine-item.json",
+  "prompt_sha256": "2b4d0ca3255caeb700b4f7c07d098ccdda431a3ec4411d0e753e40e78120bdee",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "coppermine:item/bronze_nugget",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/brass.json",
+      "7cd984435f6cf55e65b262703adee9b44398d34dac67680a30edf5db7e502123"
+    ],
+    [
+      "family",
+      "families/items.materials.json",
+      "107e0f7a7ddf955e0cffa23af6cda7b90806cc68bdf57684f43850e7cf123506"
+    ],
+    [
+      "object",
+      "descriptions/coppermine/item/bronze_nugget.json",
+      "e60bad22757f928289da2fca20999508e1eac34f063e1276c676507d562e7300"
+    ],
+    [
+      "face",
+      "descriptions/coppermine/item/bronze_nugget.json",
+      "0c863e8cc3f82520ea0c02f4434908bc3c9f9bfdd00504125bdb18b82253d774"
+    ],
+    [
+      "preserve",
+      "descriptions/coppermine/item/bronze_nugget.json",
+      "515917687cb55c61e68412ba8836473bb5d814ad050d9497678bd776773c8d52"
+    ],
+    [
+      "avoid",
+      "descriptions/coppermine/item/bronze_nugget.json",
+      "cabda7eb72255a94ff2438fefb388c97ba96499dfb45894a76867750eab3af9c"
+    ]
+  ],
+  "saved": "2026-12-23T16:01:03",
+  "sha256": "e22315f76320486224615200e88bfc02750a41cabee7b421fc4d6bd9de6752ff",
+  "sheet": "coppermine-item-items.materials-silhouette-001",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "coppermine:item/bronze_nugget",
+  "tint": false,
+  "wrap": false
+}

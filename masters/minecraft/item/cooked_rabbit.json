@@ -1,0 +1,86 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "canvas": "2048x2048",
+  "cell": 9,
+  "cell_sha256": "f2ec9f401b6c692d31b0204ebcc354c657b1eaee1c1e6e14b6c7e4ed5c9a400a",
+  "checks": {
+    "dark_intrusion": 0.0003,
+    "grid": 1.01,
+    "magenta": 0.0
+  },
+  "crop": [
+    1385,
+    1385,
+    2025,
+    2025
+  ],
+  "grid": "3x3",
+  "job": "b312b8d077fb5d6c088b78938dd4c38c8c2cd225a004cd084d5b244c7c856c73",
+  "kind": "silhouette",
+  "layout": "shape only: alpha of minecraft:item/cooked_rabbit from minecraft_1.21.1_client.jar",
+  "object": "minecraft:item/cooked_rabbit",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-item.json",
+  "prompt_sha256": "50f464dbf9e3425dfb915e6f0c574370634407fec0e5fbd03df136e983e1bf5a",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "minecraft:item/cooked_rabbit",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/organic.json",
+      "3f65a9e51304f74fc3789e2ec15919faa3f857d4358f4325303ca1fb5de6adf2"
+    ],
+    [
+      "family",
+      "families/items.food.json",
+      "0957e04d17d4178bfb5041bd29febb30aad78e93d330e9b8f674bd4de7f81724"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/item/cooked_rabbit.json",
+      "4b4724d55c3313d44fea029a9071b71740b8c7e619ae32869a136a42d8dc4345"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/item/cooked_rabbit.json",
+      "e660241bcd4adbfe3093c37497f9924201613ac34bbf81a6ef24ff8295a44c4e"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/item/cooked_rabbit.json",
+      "5666ebc139b44cb88a68f5cea315be22eabdf410b35d396bb76827870f0c287d"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/item/cooked_rabbit.json",
+      "38fa35e3ebd0d5d8a04d447c02618dfaa889235961d8c13c5bde8efc2ed6d527"
+    ]
+  ],
+  "saved": "2026-12-24T06:50:05",
+  "sha256": "6d0e336f09a515fe4340af0eb08ec57bc94f3e610dde3c41655c4df29ff3f127",
+  "sheet": "minecraft-item-items.food-silhouette-002",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:item/cooked_rabbit",
+  "tint": false,
+  "wrap": false
+}

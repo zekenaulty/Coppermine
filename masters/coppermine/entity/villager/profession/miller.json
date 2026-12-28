@@ -1,0 +1,77 @@
+{
+  "alpha": true,
+  "anchors": [
+    "minecraft:entity/villager/villager"
+  ],
+  "calibrate": 0.0,
+  "checks": {
+    "dark_intrusion": 0.0001,
+    "grid": 1.77,
+    "magenta": 0.0
+  },
+  "job": "4da0c7c82aeadfd1c854ef994af7127b968967f1542e7eb53192dc5b9c0e53f2",
+  "kind": "guided",
+  "layout": "traced: enlarged coppermine:entity/villager/profession/miller from coppermine",
+  "object": "coppermine:entity/villager/profession/miller",
+  "origin": "coppermine",
+  "plan": "coppermine-entity.json",
+  "prompt_sha256": "90ba4e6d6852008c854ec120958f53f62f91a9d88083a68333cb7103d0b9e474",
+  "resource": "coppermine:entity/villager/profession/miller",
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#guided",
+      "3f57f47f239a113544ec42e3dd07019791f21122994a3e420e15028c64f8c95c"
+    ],
+    [
+      "material",
+      "materials/wool.json",
+      "98d4179516d36221fdae925a0a0605cbfa0b8b3b3e80c29becde701123ee67b4"
+    ],
+    [
+      "material",
+      "materials/paper.json",
+      "fc6587d65701466ae5e33bb4fceaa91f298f3b254c4f9a31fda2434f82c8e02f"
+    ],
+    [
+      "family",
+      "families/creatures.folk.json",
+      "f4485cf37334f0033bbad18bc576427624b6ee3fe29f72c7de58647d916793e7"
+    ],
+    [
+      "object",
+      "descriptions/coppermine/entity/villager/profession/miller.json",
+      "9b31594d64b165438856cfc8f80aca0d8acc3870b964d943e9517af6999baeba"
+    ],
+    [
+      "face",
+      "descriptions/coppermine/entity/villager/profession/miller.json",
+      "b32f61e5e78032c29dbc06da7a85370f5a7beb58c5ad21638697b1f21c4720e6"
+    ],
+    [
+      "preserve",
+      "descriptions/coppermine/entity/villager/profession/miller.json",
+      "febe03de68d2577e330c014552af5335b263ceaa80e7d1aadb2070bb829a4264"
+    ],
+    [
+      "avoid",
+      "descriptions/coppermine/entity/villager/profession/miller.json",
+      "e0fd43c03eea58ed15b18a85f9597d5faf249de54f03a6c9e74b2bcab745ea2c"
+    ]
+  ],
+  "saved": "2026-12-23T22:12:40",
+  "sha256": "1509d8141cd2a8fab1b35254d7c1123a3ffe53747fcf1b9513735b7f47f184dd",
+  "size": [
+    1024,
+    1024
+  ],
+  "style": "copper-canvas",
+  "target": "coppermine:entity/villager/profession/miller",
+  "tint": false,
+  "wrap": false
+}

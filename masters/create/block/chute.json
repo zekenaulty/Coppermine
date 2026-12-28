@@ -1,0 +1,86 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.5,
+  "canvas": "2048x2048",
+  "cell": 1,
+  "cell_sha256": "839ff0173fa3c3453a9a9778be7a3ae00c5217e0eb50b4493b3248edda7d71bb",
+  "checks": {
+    "dark_intrusion": 0.0165,
+    "grid": 1.27,
+    "magenta": 0.0
+  },
+  "crop": [
+    21,
+    21,
+    661,
+    661
+  ],
+  "grid": "3x3",
+  "job": "6929332d8b29d26000b36997b7de328deeaf729b68c66fc937f4a1bff1b69839",
+  "kind": "guided",
+  "layout": "traced: enlarged create:block/chute from create-1.21.1-6.0.10.jar",
+  "object": "create:block/chute",
+  "origin": "create-1.21.1-6.0.10.jar",
+  "plan": "create-block.json",
+  "prompt_sha256": "1e172193f2d14db909fa594561a9048e14fd70bfb766d75a44759bbe0b92ed2c",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "create:block/chute",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/forged_iron.json",
+      "5f37adbc6eb5eac70f7d392fa67fe2ffe724f1e4074a74facb3db9e632442468"
+    ],
+    [
+      "family",
+      "families/machinery.create.json",
+      "3f47bc5351c05e1d916dc482f2c20c0346b12ff5a69e7636f55d15e1095f4cd8"
+    ],
+    [
+      "object",
+      "descriptions/create/block/chute.json",
+      "d7aafc0ac026e8a7cfc1655f646379a32790788afd56341dafb4bab5debee526"
+    ],
+    [
+      "face",
+      "descriptions/create/block/chute.json",
+      "bed9d8c27749bd96e068ab51fd5839833315c8f3c708f8bd5cc27a9ede8d5455"
+    ],
+    [
+      "preserve",
+      "descriptions/create/block/chute.json",
+      "fe738b10bdac53cd46e5eadf831b245ed891b46fddce9ea3200594a99b5f8da7"
+    ],
+    [
+      "avoid",
+      "descriptions/create/block/chute.json",
+      "c05432958e71971fc985fedae58fe4279de5b97c937f4fbed8f8ac93a4052a5d"
+    ]
+  ],
+  "saved": "2026-12-23T15:43:15",
+  "sha256": "6d6d606df1ebb93f4a1c624ec868503ae7691b612eda13c5459c726d44415f17",
+  "sheet": "create-block-machinery.create-guided-006",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "create:block/chute",
+  "tint": false,
+  "wrap": false
+}

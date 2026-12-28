@@ -1,0 +1,96 @@
+{
+  "alpha": false,
+  "anchors": [],
+  "calibrate": 0.0,
+  "canvas": "2048x2048",
+  "cell": 6,
+  "cell_sha256": "4d8f94010c97cca20156503c2e9b80a3f548e58f8722b1dcfee8a60e64fa68e4",
+  "checks": {
+    "dark_intrusion": 0.0068,
+    "grid": 3.27,
+    "magenta": 0.0
+  },
+  "crop": [
+    1385,
+    703,
+    2025,
+    1343
+  ],
+  "grid": "3x3",
+  "job": "678ee54f02555710bd89cc9b43376336a6ed0c3f3a5413a35c8f9146fa37b92a",
+  "kind": "guided",
+  "layout": "traced: enlarged coppermine:block/power/reinforced_battery_band from coppermine",
+  "object": "coppermine:block/reinforced_battery",
+  "origin": "coppermine",
+  "plan": "coppermine-block.json",
+  "prompt_sha256": "a40c2c07f44c462c1fb5df2d0ec88f14b2d0479cb14e927f2b07990ae9f08fab",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "coppermine:block/power/reinforced_battery_band",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/copper.json",
+      "11cdc0138aafca9f29cfa4e3bd57747be637ee9d6fa6a784d16d8dd0fb8269bd"
+    ],
+    [
+      "material",
+      "materials/iron.json",
+      "a15bb43c4222acad11863976ba055ffc1dc1ff647170932a9b47be609a42c90e"
+    ],
+    [
+      "material",
+      "materials/andesite_alloy.json",
+      "9e630f713954d004f41b5a320b8c5ad8e560d5ecff1d574123218370e16201cf"
+    ],
+    [
+      "family",
+      "families/machinery.coppermine.json",
+      "488a55c9ae595f3bb1669245ce8a7f18ed9da43fe9570c2dc5840dfa693782ef"
+    ],
+    [
+      "object",
+      "descriptions/coppermine/block/reinforced_battery.json",
+      "57eb04dd8f223b28f3968528169b6129246c9cc9cdc58a1b02917cd26bdadbc9"
+    ],
+    [
+      "face",
+      "descriptions/coppermine/block/reinforced_battery.json",
+      "319a26ff9d3cf601ae82f38e2d73ee9bd5b63a3054becfd8be1ba2d955c6e387"
+    ],
+    [
+      "preserve",
+      "descriptions/coppermine/block/reinforced_battery.json",
+      "ba349ab67f5d855a38dffeea07edf346094d1f923cede600c87609dcb8c8cd81"
+    ],
+    [
+      "avoid",
+      "descriptions/coppermine/block/reinforced_battery.json",
+      "d0f2bc904a738fae02b8839dec61797a8600bebe3e158829fcacdeebc3ec4ec8"
+    ]
+  ],
+  "saved": "2026-12-24T11:59:41",
+  "sha256": "bc4544b69bbafa310180f89bfab4d0500e3a6d4976c5d803a9efb532452b0d26",
+  "sheet": "coppermine-block-machinery.coppermine-guided-009",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "coppermine:block/power/reinforced_battery_band",
+  "tint": false,
+  "wrap": false
+}

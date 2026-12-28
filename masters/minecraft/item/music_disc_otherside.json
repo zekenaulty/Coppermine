@@ -1,0 +1,96 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "canvas": "2048x2048",
+  "cell": 5,
+  "cell_sha256": "b86d538798c17de5263fd9e0d83c48a9e3e1dd70431b10ee8bc9dabda75524ad",
+  "checks": {
+    "dark_intrusion": 0.0028,
+    "grid": 0.94,
+    "magenta": 0.0
+  },
+  "crop": [
+    703,
+    703,
+    1343,
+    1343
+  ],
+  "grid": "3x3",
+  "job": "64862f4be3a7270bbff8706d48e38d9cb8f0d630bdd082722c5b1df9a026437b",
+  "kind": "silhouette",
+  "layout": "shape only: alpha of minecraft:item/music_disc_otherside from minecraft_1.21.1_client.jar",
+  "object": "minecraft:item/music_disc_otherside",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-item.json",
+  "prompt_sha256": "e1a5566e4bf6b3f7555a6d14229092c09ca1b0b0d0a105475d41ce4e0278f198",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "minecraft:item/music_disc_otherside",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/stone.json",
+      "9cc35d0428ad8bf0c2bc84b261fc7c89c9757f4251f243abce25e0fd00e4d516"
+    ],
+    [
+      "material",
+      "materials/redstone.json",
+      "2a32cbff77877b3957547ed0dc7c29cf6eb8f5c701435fc885568bb32892712a"
+    ],
+    [
+      "material",
+      "materials/copper.json",
+      "11cdc0138aafca9f29cfa4e3bd57747be637ee9d6fa6a784d16d8dd0fb8269bd"
+    ],
+    [
+      "family",
+      "families/items.goods.json",
+      "fe38228cf4e4ad37b7834be5edbae2daa6dca16654cdb88f0f900aab11ca3756"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/item/music_disc_otherside.json",
+      "7f6bb3cfac53f815cf216dc3d62ba028713e4cf92a526929d079f3529b84aab6"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/item/music_disc_otherside.json",
+      "6531833ef78569bd30104cfa3f6c94d5bbcdb1e053e1a08c7ff494c5c69bc3b5"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/item/music_disc_otherside.json",
+      "b10548fe1882a066636bb4f946414cca4aac6b7de82e072eb6d0b8560b75096c"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/item/music_disc_otherside.json",
+      "4d8a49edf70b5ac46c720889b3b35e6470ac801872fcacf25ba3de58529b5653"
+    ]
+  ],
+  "saved": "2026-12-24T06:51:35",
+  "sha256": "fb7234a13981032ad78f0f371e37946760a9d2c9a9d0c0619154f8bc42e10b41",
+  "sheet": "minecraft-item-items.goods-silhouette-020",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:item/music_disc_otherside",
+  "tint": false,
+  "wrap": false
+}

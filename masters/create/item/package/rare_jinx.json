@@ -1,0 +1,96 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "canvas": "2048x2048",
+  "cell": 7,
+  "cell_sha256": "22cac0310bbae051ca0e5473a2522ed048a94a81190ca69ca777a78ba9fb92be",
+  "checks": {
+    "dark_intrusion": 0.0043,
+    "grid": 1.44,
+    "magenta": 0.0
+  },
+  "crop": [
+    21,
+    1385,
+    661,
+    2025
+  ],
+  "grid": "3x3",
+  "job": "d38f71b88519712a0bbf37aadb9ecef1d7463e9c51d715e92b465661cbd9dbb2",
+  "kind": "guided",
+  "layout": "traced: enlarged create:item/package/rare_jinx from create-1.21.1-6.0.10.jar",
+  "object": "create:item/package/rare_jinx",
+  "origin": "create-1.21.1-6.0.10.jar",
+  "plan": "create-item.json",
+  "prompt_sha256": "0c6cdfc1f8c363ec2071401361efc91256e425cf7cb767348eb0869df0f82366",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "create:item/package/rare_jinx",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/paper.json",
+      "fc6587d65701466ae5e33bb4fceaa91f298f3b254c4f9a31fda2434f82c8e02f"
+    ],
+    [
+      "material",
+      "materials/stained_timber.json",
+      "cc836f05ee98d210d80549aee51a5fa64954063a4a68d7028560dd6ff1fe588b"
+    ],
+    [
+      "material",
+      "materials/iron.json",
+      "a15bb43c4222acad11863976ba055ffc1dc1ff647170932a9b47be609a42c90e"
+    ],
+    [
+      "family",
+      "families/items.goods.json",
+      "fe38228cf4e4ad37b7834be5edbae2daa6dca16654cdb88f0f900aab11ca3756"
+    ],
+    [
+      "object",
+      "descriptions/create/item/package/rare_jinx.json",
+      "764c625e890da890e3c544064c6f288497103dec04c7a40a6b8639e5b6139042"
+    ],
+    [
+      "face",
+      "descriptions/create/item/package/rare_jinx.json",
+      "60837b485de1800d5df13616c342d2e35bdf14fd9ccc25c0443183b777a43c3d"
+    ],
+    [
+      "preserve",
+      "descriptions/create/item/package/rare_jinx.json",
+      "4471eaf5ba297d1a74d766109c6ba5dabf3cc16ac94cd57787ebacbc51825c48"
+    ],
+    [
+      "avoid",
+      "descriptions/create/item/package/rare_jinx.json",
+      "7b69478c003ab38d72e80dc7078ea51c1f48b331398a800a1a597d6fdb6947b6"
+    ]
+  ],
+  "saved": "2026-12-23T16:15:48",
+  "sha256": "c79a3a021530342949c023a152321912b0843845da46c7e2a42d7bbf3f75fb38",
+  "sheet": "create-item-items.goods-guided-001",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "create:item/package/rare_jinx",
+  "tint": false,
+  "wrap": false
+}

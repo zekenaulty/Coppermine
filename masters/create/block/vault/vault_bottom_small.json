@@ -1,0 +1,90 @@
+{
+  "alpha": false,
+  "anchors": [],
+  "calibrate": 0.5,
+  "canvas": "2048x2048",
+  "cell": 4,
+  "cell_sha256": "37c2424cb194ec555b3eadde443c0a1a512ba1b3debb9274d498467c357f3685",
+  "checks": {
+    "dark_intrusion": 0.0006,
+    "magenta": 0.0
+  },
+  "crop": [
+    21,
+    703,
+    661,
+    1343
+  ],
+  "grid": "3x3",
+  "job": "3b817db4d4d9bdd64f832811fb94d8aa4bc692e9f23c21ba7747412afbf11550",
+  "kind": "guided",
+  "layout": "traced: enlarged create:block/vault/vault_bottom_small from create-1.21.1-6.0.10.jar",
+  "object": "create:block/vault/vault_bottom_small",
+  "origin": "create-1.21.1-6.0.10.jar",
+  "plan": "create-block.json",
+  "prompt_sha256": "f81ec0ca2384eaf49c4be019baab08f51c5b34de9901decfb18364c7a1baa7a6",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "create:block/vault/vault_bottom_small",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/iron.json",
+      "a15bb43c4222acad11863976ba055ffc1dc1ff647170932a9b47be609a42c90e"
+    ],
+    [
+      "material",
+      "materials/andesite_alloy.json",
+      "9e630f713954d004f41b5a320b8c5ad8e560d5ecff1d574123218370e16201cf"
+    ],
+    [
+      "family",
+      "families/machinery.create.json",
+      "3f47bc5351c05e1d916dc482f2c20c0346b12ff5a69e7636f55d15e1095f4cd8"
+    ],
+    [
+      "object",
+      "descriptions/create/block/vault/vault_bottom_small.json",
+      "a84a52a04bcdbcd95f4d3843cfb307c682be2bcc8e33bc27d143eeeba381be03"
+    ],
+    [
+      "face",
+      "descriptions/create/block/vault/vault_bottom_small.json",
+      "99c63e031071da2e9e09ec16e2dc81c59c0d353b2a8095f9d40747537f55b90b"
+    ],
+    [
+      "preserve",
+      "descriptions/create/block/vault/vault_bottom_small.json",
+      "7594ea09014031ed4ba9f91d7dd7329ba59e6325e5a6e0a7bce2be3ebd307c9f"
+    ],
+    [
+      "avoid",
+      "descriptions/create/block/vault/vault_bottom_small.json",
+      "015245195d4bd4d0c76138ffc9d6fdfaf54e1e72dfde640c262a71fd03cfd3c1"
+    ]
+  ],
+  "saved": "2026-12-23T13:51:51",
+  "sha256": "d13060cd1de6fe29fb5bf2558c9a81e8865e5333fa8a9cfebd748fbf68c379a7",
+  "sheet": "create-block-machinery.create-guided-034",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "create:block/vault/vault_bottom_small",
+  "tint": false,
+  "wrap": false
+}

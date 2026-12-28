@@ -1,0 +1,95 @@
+{
+  "alpha": false,
+  "anchors": [],
+  "calibrate": 0.0,
+  "canvas": "2048x2048",
+  "cell": 7,
+  "cell_sha256": "f0e810eca4ccb933cb1d6f3d3071fb80b99a90dd0fda5df451d83bf9f6a57b82",
+  "checks": {
+    "dark_intrusion": 0.0097,
+    "magenta": 0.0
+  },
+  "crop": [
+    21,
+    1385,
+    661,
+    2025
+  ],
+  "grid": "3x3",
+  "job": "b696bbbbe450eaa052008e7c63883900b6bf4d1824e6ae2f820d53b0ba6a8fb3",
+  "kind": "guided",
+  "layout": "traced: enlarged coppermine:block/crusher_flutes_west from coppermine",
+  "object": "coppermine:block/crusher_flutes_west",
+  "origin": "coppermine",
+  "plan": "coppermine-block.json",
+  "prompt_sha256": "4d0862c813162c244b6c869defb4c931ca8ebfe1e3fe050c65a11cc7db4e2873",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "coppermine:block/crusher_flutes_west",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/copper.json",
+      "11cdc0138aafca9f29cfa4e3bd57747be637ee9d6fa6a784d16d8dd0fb8269bd"
+    ],
+    [
+      "material",
+      "materials/andesite_alloy.json",
+      "9e630f713954d004f41b5a320b8c5ad8e560d5ecff1d574123218370e16201cf"
+    ],
+    [
+      "material",
+      "materials/forged_iron.json",
+      "5f37adbc6eb5eac70f7d392fa67fe2ffe724f1e4074a74facb3db9e632442468"
+    ],
+    [
+      "family",
+      "families/machinery.coppermine.json",
+      "488a55c9ae595f3bb1669245ce8a7f18ed9da43fe9570c2dc5840dfa693782ef"
+    ],
+    [
+      "object",
+      "descriptions/coppermine/block/crusher_flutes_west.json",
+      "e7257ce08c18e51c65e954ed93b3f4f83895b60ea3495c413d4af31519f1db87"
+    ],
+    [
+      "face",
+      "descriptions/coppermine/block/crusher_flutes_west.json",
+      "9e34356f3049bd855b06e892ef83034814951b73d3f9d034fa3bf15e8aff7add"
+    ],
+    [
+      "preserve",
+      "descriptions/coppermine/block/crusher_flutes_west.json",
+      "0c6d5945dec22c692864a0061cc23485c348205163ce755a29a569703eea4a66"
+    ],
+    [
+      "avoid",
+      "descriptions/coppermine/block/crusher_flutes_west.json",
+      "bb002d698f21687336d191be94077660ba961d4465b67880b99d122168baa57d"
+    ]
+  ],
+  "saved": "2026-12-23T09:55:32",
+  "sha256": "be4dffc4ef70bde84611fd3efef7fc4597cbc6d2505b6b096da9a3ecfe55e770",
+  "sheet": "coppermine-block-machinery.coppermine-guided-003",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "coppermine:block/crusher_flutes_west",
+  "tint": false,
+  "wrap": false
+}

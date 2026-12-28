@@ -1,0 +1,91 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.0,
+  "canvas": "2048x2048",
+  "cell": 2,
+  "cell_sha256": "1eafd7a70d1c71708537a5e83509ffec9a816c9c5f2db0a2c5f0e28ea2d3e01d",
+  "checks": {
+    "dark_intrusion": 0.0496,
+    "grid": 1.03,
+    "magenta": 0.0
+  },
+  "crop": [
+    703,
+    21,
+    1343,
+    661
+  ],
+  "grid": "3x3",
+  "job": "b790f92f282099e05a326b9fda97b1bf78c8ee7882ff3f472e71cef82f91590f",
+  "kind": "silhouette",
+  "layout": "shape only: alpha of coppermine:item/piercing_cartridge from coppermine",
+  "object": "coppermine:item/piercing_cartridge",
+  "origin": "coppermine",
+  "plan": "coppermine-item.json",
+  "prompt_sha256": "7a756f7191a01cb09ad82265dbc42fba0f7b50de972f96e994a9da36dd559a18",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "coppermine:item/piercing_cartridge",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/iron.json",
+      "a15bb43c4222acad11863976ba055ffc1dc1ff647170932a9b47be609a42c90e"
+    ],
+    [
+      "material",
+      "materials/andesite_alloy.json",
+      "9e630f713954d004f41b5a320b8c5ad8e560d5ecff1d574123218370e16201cf"
+    ],
+    [
+      "family",
+      "families/items.goods.json",
+      "fe38228cf4e4ad37b7834be5edbae2daa6dca16654cdb88f0f900aab11ca3756"
+    ],
+    [
+      "object",
+      "descriptions/coppermine/item/piercing_cartridge.json",
+      "ee3f21401dcbf415222298c67537fa11f2747910e0a8feba90b2ae6278ba1a6c"
+    ],
+    [
+      "face",
+      "descriptions/coppermine/item/piercing_cartridge.json",
+      "27366faf7ecea833d015f13515c84811a04c0ee68564c281883aca1600941816"
+    ],
+    [
+      "preserve",
+      "descriptions/coppermine/item/piercing_cartridge.json",
+      "f09dc305f55d985645d020f0155124e3104400d8afc69761e291e27cc1407eb6"
+    ],
+    [
+      "avoid",
+      "descriptions/coppermine/item/piercing_cartridge.json",
+      "e379a07284e5e71ed915345db58341b5660d308bbfdd4a02a0469f4383746c30"
+    ]
+  ],
+  "saved": "2026-12-23T16:00:58",
+  "sha256": "bb847e8b201968c7e1c4bc9225efeebf2db80143653437169527525cf75eb9c4",
+  "sheet": "coppermine-item-items.goods-silhouette-005",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "coppermine:item/piercing_cartridge",
+  "tint": false,
+  "wrap": false
+}

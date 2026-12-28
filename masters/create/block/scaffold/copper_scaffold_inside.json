@@ -1,0 +1,86 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.5,
+  "canvas": "2048x2048",
+  "cell": 4,
+  "cell_sha256": "684582da42d1a388946e8fbf1db1663f35b6ff1487f53d6c7c57442c783738f3",
+  "checks": {
+    "dark_intrusion": 0.0145,
+    "grid": 1.59,
+    "magenta": 0.0
+  },
+  "crop": [
+    21,
+    703,
+    661,
+    1343
+  ],
+  "grid": "3x3",
+  "job": "bfc076a2b5c0655940d45ba170b4762ef6326090743fc0e70f171d085934ae9e",
+  "kind": "guided",
+  "layout": "traced: enlarged create:block/scaffold/copper_scaffold_inside from create-1.21.1-6.0.10.jar",
+  "object": "create:block/scaffold/copper_scaffold_inside",
+  "origin": "create-1.21.1-6.0.10.jar",
+  "plan": "create-block.json",
+  "prompt_sha256": "c44f19e5e440981c40a0b246fddd98e0b4e3dd14eaf0f505af7d427d5b6eeda4",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "create:block/scaffold/copper_scaffold_inside",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/copper.json",
+      "11cdc0138aafca9f29cfa4e3bd57747be637ee9d6fa6a784d16d8dd0fb8269bd"
+    ],
+    [
+      "family",
+      "families/machinery.create.json",
+      "3f47bc5351c05e1d916dc482f2c20c0346b12ff5a69e7636f55d15e1095f4cd8"
+    ],
+    [
+      "object",
+      "descriptions/create/block/scaffold/copper_scaffold_inside.json",
+      "8c1c16b83d7de5214f853a63a9d62a32aab046d9908af70352a58dbfffae5be8"
+    ],
+    [
+      "face",
+      "descriptions/create/block/scaffold/copper_scaffold_inside.json",
+      "4155b116eb86eadc71339dda043565bf65ac0aba4d5553dec601e56bd274d877"
+    ],
+    [
+      "preserve",
+      "descriptions/create/block/scaffold/copper_scaffold_inside.json",
+      "53fa5e65915c674067ec196f7529d8ce4dcda8eabdbcf79764224a75e7f8d55a"
+    ],
+    [
+      "avoid",
+      "descriptions/create/block/scaffold/copper_scaffold_inside.json",
+      "1b4cbcb30337fa647ffe0983494812e5a3a021952d5863b1b352ee74d1ea4f0c"
+    ]
+  ],
+  "saved": "2026-12-23T15:44:34",
+  "sha256": "84d3a1d6dc9af199b536fecd5128e113bc287d1f2bee8c4f0f9a7187d5ff4c0a",
+  "sheet": "create-block-machinery.create-guided-027",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "create:block/scaffold/copper_scaffold_inside",
+  "tint": false,
+  "wrap": false
+}

@@ -1,0 +1,91 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "canvas": "2048x2048",
+  "cell": 5,
+  "cell_sha256": "f9d343b238039f9ca7437265720153597207d5d889342724e9084b0606823005",
+  "checks": {
+    "dark_intrusion": 0.0,
+    "grid": 0.98,
+    "magenta": 0.0
+  },
+  "crop": [
+    703,
+    703,
+    1343,
+    1343
+  ],
+  "grid": "3x3",
+  "job": "906c841218241d0f57bac28fa32c90c024bafab71a5217f450b2fc99d54ef7b9",
+  "kind": "silhouette",
+  "layout": "shape only: alpha of minecraft:item/light_gray_dye from minecraft_1.21.1_client.jar",
+  "object": "minecraft:item/light_gray_dye",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-item.json",
+  "prompt_sha256": "553525bba4202191eab91ce5a6c060222969bf1ef4be546acc7677a1388beb44",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "minecraft:item/light_gray_dye",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/stone.json",
+      "9cc35d0428ad8bf0c2bc84b261fc7c89c9757f4251f243abce25e0fd00e4d516"
+    ],
+    [
+      "material",
+      "materials/paper.json",
+      "fc6587d65701466ae5e33bb4fceaa91f298f3b254c4f9a31fda2434f82c8e02f"
+    ],
+    [
+      "family",
+      "families/items.materials.json",
+      "107e0f7a7ddf955e0cffa23af6cda7b90806cc68bdf57684f43850e7cf123506"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/item/light_gray_dye.json",
+      "f012c190fd3af5cdf3a48fcd6e65a03e2bda9b954fcdb5a32f1730a02c2d10fa"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/item/light_gray_dye.json",
+      "0ce98ef3c35ea34efe9245193db60b6f0d1ec204ba4a5bb33fddb0949762d88f"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/item/light_gray_dye.json",
+      "bd10176b44f62eb067a57aefcf181b9c4c0c60a437cc66c6bfe955fb210a48c5"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/item/light_gray_dye.json",
+      "1432c883b25e2a89dbad92f0b5f9692a4cf610eca0710f36b20e368179081706"
+    ]
+  ],
+  "saved": "2026-12-24T06:52:29",
+  "sha256": "9ef7e34e924afd40c6f19b5a0a4e357493d748f026eb5f038ba57b8605fab535",
+  "sheet": "minecraft-item-items.materials-silhouette-005",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:item/light_gray_dye",
+  "tint": false,
+  "wrap": false
+}

@@ -1,0 +1,75 @@
+{
+  "alpha": false,
+  "anchors": [],
+  "calibrate": 0.6,
+  "checks": {
+    "dark_intrusion": 0.0014,
+    "grid": 1.78,
+    "magenta": 0.0
+  },
+  "job": "8fc893dec7585598b9332ba24cda06ebbefb38150a33fb3fa3c3f4f2e07842b1",
+  "kind": "guided",
+  "layout": "traced: enlarged minecraft:block/deepslate_copper_ore from minecraft_1.21.1_client.jar",
+  "object": "minecraft:block/deepslate_copper_ore",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-block.json",
+  "prompt_sha256": "89f3445b4a3c115229fe7819c1c7b4b486078ee2527896b414ac3b7eddd0949a",
+  "resource": "minecraft:block/deepslate_copper_ore",
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#guided",
+      "3f57f47f239a113544ec42e3dd07019791f21122994a3e420e15028c64f8c95c"
+    ],
+    [
+      "material",
+      "materials/slate.json",
+      "74ae63240dd73d6d03b8dc88e27246aae9b43db6d9ff929239b7ac1e9009af45"
+    ],
+    [
+      "material",
+      "materials/copper.json",
+      "11cdc0138aafca9f29cfa4e3bd57747be637ee9d6fa6a784d16d8dd0fb8269bd"
+    ],
+    [
+      "family",
+      "families/terrain.ore.json",
+      "ca5914b94996b19ec79a6d07d7cb38c986370a58067aa3a9371141aaaf971449"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/block/deepslate_copper_ore.json",
+      "45faa97018be15564b4cb6280144a2f682fa2157881e8045625c502a30268dd7"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/block/deepslate_copper_ore.json",
+      "45b08f627d8335a656bc7ab197eb932c2ff3966d181eb12a494286d31aa69f5c"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/block/deepslate_copper_ore.json",
+      "9526ad34a396779b6cc4ee3a919000d25e964bee434526b1d9b103e94f696166"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/block/deepslate_copper_ore.json",
+      "a5527edbab12db6d31c5a3704c47e2ba39a648404f833fba4a161cd1811c50a7"
+    ]
+  ],
+  "saved": "2026-12-24T13:26:13",
+  "sha256": "84521753bd2acb851f7545a4d20caa4628fa14a3216dd2632f1275b971aa6c90",
+  "size": [
+    1024,
+    1024
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:block/deepslate_copper_ore",
+  "tint": false,
+  "wrap": false
+}

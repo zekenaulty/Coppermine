@@ -1,0 +1,86 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "canvas": "2048x2048",
+  "cell": 4,
+  "cell_sha256": "6f31dd52366987026cb0189dc9b9ee2e915871a632841625d4e5f52032b634db",
+  "checks": {
+    "dark_intrusion": 0.0017,
+    "grid": 1.02,
+    "magenta": 0.0118
+  },
+  "crop": [
+    21,
+    703,
+    661,
+    1343
+  ],
+  "grid": "3x3",
+  "job": "1dabf85f551e63157c7b4929d74233de772503a3fa2b997829c5aa98a726c450",
+  "kind": "silhouette",
+  "layout": "shape only: alpha of minecraft:block/medium_amethyst_bud from minecraft_1.21.1_client.jar",
+  "object": "minecraft:block/medium_amethyst_bud",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-block.json",
+  "prompt_sha256": "bf7c864bef0216f1f6fa4e00aedb8aa38663b5177cb19a4a5cbfb9256ee0b399",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "minecraft:block/medium_amethyst_bud",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/crystal.json",
+      "830df3c362afe37f2fc0fb71c7b6f6d723b1dedb456305ee41b9aeb46ba4e59d"
+    ],
+    [
+      "family",
+      "families/items.materials.json",
+      "107e0f7a7ddf955e0cffa23af6cda7b90806cc68bdf57684f43850e7cf123506"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/block/medium_amethyst_bud.json",
+      "25730028f8a3a09ecc612238021b0b9866ba88b9b1e91d70b9b72ee81652b62a"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/block/medium_amethyst_bud.json",
+      "accb958e2ba412c28963ef0ba18f28561cc9224a250b425e4b412cc46003d22d"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/block/medium_amethyst_bud.json",
+      "cb4ad36568344c50dfcd3c5fa47b32ed82051bd7decbeaada50b5af1e9a8945c"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/block/medium_amethyst_bud.json",
+      "cbc1c76db31522127c9bb952d0f4b461a69562f16b5b53bb5c18b3d6cb033438"
+    ]
+  ],
+  "saved": "2026-12-24T15:35:34",
+  "sha256": "b9bdeab4b553238a464a9a9f58901a023c715937ef9b5bec1569724cd9cf77ae",
+  "sheet": "minecraft-block-items.materials-silhouette-001",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:block/medium_amethyst_bud",
+  "tint": false,
+  "wrap": false
+}

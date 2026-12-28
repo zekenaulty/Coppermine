@@ -1,0 +1,91 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.0,
+  "canvas": "2048x2048",
+  "cell": 1,
+  "cell_sha256": "d36dc3c55e662256b39085bbcf311017fc6d8764460dd1b9ff2d7f1dd4ec2087",
+  "checks": {
+    "dark_intrusion": 0.0551,
+    "grid": 1.2,
+    "magenta": 0.0
+  },
+  "crop": [
+    21,
+    21,
+    661,
+    661
+  ],
+  "grid": "3x3",
+  "job": "0e1973daa2d85e257bad8c31a002f0de4af3c86329830eeb405c3600c373732f",
+  "kind": "silhouette",
+  "layout": "shape only: alpha of coppermine:item/armor/boots/base_4_metal from coppermine",
+  "object": "coppermine:item/armor/boots/base_4",
+  "origin": "coppermine",
+  "plan": "coppermine-item.json",
+  "prompt_sha256": "d2c91f10dc490a8a8da2d69975505a51eb4658ed7785b89ac3ff99ab9fb6e341",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "coppermine:item/armor/boots/base_4_metal",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/leather.json",
+      "6cf481dbffede4207a65c52e0d076062e4d97ab6b3ef1265a7f700592181c1b3"
+    ],
+    [
+      "material",
+      "materials/forged_iron.json",
+      "5f37adbc6eb5eac70f7d392fa67fe2ffe724f1e4074a74facb3db9e632442468"
+    ],
+    [
+      "family",
+      "families/items.wearables.json",
+      "158247b0675dbbe9b8158d2936a1c8b7a9e54adc48a312845c01b7722c99c2c2"
+    ],
+    [
+      "object",
+      "descriptions/coppermine/item/armor/boots/base_4.json",
+      "51b4ee3873e46dc2a0fcc434f0eaf4ca9e9700b2f173019735d7b1c0ee449b73"
+    ],
+    [
+      "face",
+      "descriptions/coppermine/item/armor/boots/base_4.json",
+      "32d850f8c5f9587b1c5e2c917b211aa3c527c3379675b22cedd48e8dd29d571b"
+    ],
+    [
+      "preserve",
+      "descriptions/coppermine/item/armor/boots/base_4.json",
+      "1861c3eb35e109a5da2346e471ae088bf4ac1cc9462ca551f06c55cfa708c685"
+    ],
+    [
+      "avoid",
+      "descriptions/coppermine/item/armor/boots/base_4.json",
+      "76aff5d03757f653507835dce202fa365ad8af40b130e0840331e24559344ec9"
+    ]
+  ],
+  "saved": "2026-12-23T16:01:42",
+  "sha256": "032108e3a44a31882b3dc6f1cec39f7b5430a985956127691b9bfd3d53d38a3e",
+  "sheet": "coppermine-item-items.wearables-silhouette-002",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "coppermine:item/armor/boots/base_4_metal",
+  "tint": true,
+  "wrap": false
+}

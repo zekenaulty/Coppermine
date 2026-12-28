@@ -1,0 +1,101 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.5,
+  "canvas": "2048x2048",
+  "cell": 6,
+  "cell_sha256": "0bffba38d8ee50ef42727e975646380098973e31cf0044488ac33482f4542c3d",
+  "checks": {
+    "dark_intrusion": 0.0083,
+    "grid": 2.38,
+    "magenta": 0.0
+  },
+  "crop": [
+    1385,
+    703,
+    2025,
+    1343
+  ],
+  "grid": "3x3",
+  "job": "b7fb71f9878aa9425695aa7a7b9b9410218c9837c2b9fc1c7789c7a200e3f5f4",
+  "kind": "guided",
+  "layout": "traced: enlarged create:block/cart_assembler_side_on from create-1.21.1-6.0.10.jar",
+  "object": "create:block/cart_assembler",
+  "origin": "create-1.21.1-6.0.10.jar",
+  "plan": "create-block.json",
+  "prompt_sha256": "e06affe0e19b983511a729237fa21c656f845e193fc9fc519ff5c1ffb7b01576",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "create:block/cart_assembler_side_on",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/andesite_alloy.json",
+      "9e630f713954d004f41b5a320b8c5ad8e560d5ecff1d574123218370e16201cf"
+    ],
+    [
+      "material",
+      "materials/forged_iron.json",
+      "5f37adbc6eb5eac70f7d392fa67fe2ffe724f1e4074a74facb3db9e632442468"
+    ],
+    [
+      "material",
+      "materials/honey_oak.json",
+      "da69e63520ac56dfcbf1c043d784b4164fdea0fbe13552fd5d06217a5379c88a"
+    ],
+    [
+      "material",
+      "materials/redstone.json",
+      "2a32cbff77877b3957547ed0dc7c29cf6eb8f5c701435fc885568bb32892712a"
+    ],
+    [
+      "family",
+      "families/machinery.create.json",
+      "3f47bc5351c05e1d916dc482f2c20c0346b12ff5a69e7636f55d15e1095f4cd8"
+    ],
+    [
+      "object",
+      "descriptions/create/block/cart_assembler.json",
+      "f57c4ee993c3f8a17f61b203b470cc92618e8e0e2e9b71f4be29b5fb1ab8de1b"
+    ],
+    [
+      "face",
+      "descriptions/create/block/cart_assembler.json",
+      "ceae94d2daf2c2f4f9d7a2a37d0e1bef7a002324daac0dca2729282226299a58"
+    ],
+    [
+      "preserve",
+      "descriptions/create/block/cart_assembler.json",
+      "59ce1626ef41ed3541accbd371bbdbe5c941387492225ee6ff4ef03ab7b69c56"
+    ],
+    [
+      "avoid",
+      "descriptions/create/block/cart_assembler.json",
+      "820343b763a950302e86a6e6749ced95ee3b33f2a3ac414a8ba9997cc34ee91b"
+    ]
+  ],
+  "saved": "2026-12-23T15:43:12",
+  "sha256": "768b9828c3b4839bf2d69ccf12b7d5dfd205792eb5440c411fe35af04607c71d",
+  "sheet": "create-block-machinery.create-guided-005",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "create:block/cart_assembler_side_on",
+  "tint": false,
+  "wrap": false
+}

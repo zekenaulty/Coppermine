@@ -1,0 +1,70 @@
+{
+  "alpha": false,
+  "anchors": [],
+  "calibrate": 0.6,
+  "checks": {
+    "dark_intrusion": 0.002,
+    "grid": 1.73,
+    "magenta": 0.0
+  },
+  "job": "22bb59de6ba9fe33e7a84d40b8a6ea43589800d765aa948b27254ee4e9c30e39",
+  "kind": "guided",
+  "layout": "traced: enlarged minecraft:block/mossy_cobblestone from minecraft_1.21.1_client.jar",
+  "object": "minecraft:block/mossy_cobblestone",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-block.json",
+  "prompt_sha256": "810ad9728551997a0b710861daf00a3bab4025d68c67899c931e06540410de53",
+  "resource": "minecraft:block/mossy_cobblestone",
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#guided",
+      "3f57f47f239a113544ec42e3dd07019791f21122994a3e420e15028c64f8c95c"
+    ],
+    [
+      "material",
+      "materials/stone.json",
+      "9cc35d0428ad8bf0c2bc84b261fc7c89c9757f4251f243abce25e0fd00e4d516"
+    ],
+    [
+      "family",
+      "families/architecture.masonry.json",
+      "048b1eccf3bc28a4501cd60ef9d892e3d83fe09271bd7504a2aabf0b1f9ec5dd"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/block/mossy_cobblestone.json",
+      "dff7dbea5e372f8bffe76e62a80635de7aaf8f6f1a5cacb5c66e69cebfa5f2fc"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/block/mossy_cobblestone.json",
+      "07e97f389ad6a9e16ba125af24ee65bfb428506c8dbfb322dd47b08dac4da8c2"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/block/mossy_cobblestone.json",
+      "8c24ea7232f846c41f968424ad475c943afa53538a3df6d0e12dd95bb0dbebcb"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/block/mossy_cobblestone.json",
+      "87eed08326bba1fca1dde6bec914366ac94227c9e4add181c136c25a5a66af98"
+    ]
+  ],
+  "saved": "2026-12-24T13:49:04",
+  "sha256": "27a0e9468d893bac1a9b4ef61d23b4aa912066d19fdad1f8cf9704eea1b60996",
+  "size": [
+    1024,
+    1024
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:block/mossy_cobblestone",
+  "tint": false,
+  "wrap": false
+}

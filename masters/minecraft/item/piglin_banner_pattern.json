@@ -1,0 +1,90 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "canvas": "2048x2048",
+  "cell": 4,
+  "cell_sha256": "16916cf27d3e5c62ad4d850b553cb8b0e1440c9e043d42871183666727c94b0d",
+  "checks": {
+    "dark_intrusion": 0.0036,
+    "magenta": 0.0
+  },
+  "crop": [
+    21,
+    703,
+    661,
+    1343
+  ],
+  "grid": "3x3",
+  "job": "46344a4908cc83e9fa0743068b52248254910bb58d4da69a2135eb1749b8a99c",
+  "kind": "silhouette",
+  "layout": "shape only: alpha of minecraft:item/piglin_banner_pattern from minecraft_1.21.1_client.jar",
+  "object": "minecraft:item/piglin_banner_pattern",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-item.json",
+  "prompt_sha256": "e86447c9f2a64fbc5e66265836378261e6b7506e198f01f472355bd496839a7e",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "minecraft:item/piglin_banner_pattern",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/paper.json",
+      "fc6587d65701466ae5e33bb4fceaa91f298f3b254c4f9a31fda2434f82c8e02f"
+    ],
+    [
+      "material",
+      "materials/stone_brick.json",
+      "27f369476e7d918e65393d64a3fd46fb078abe289c806cf4dbe4ba3e97531de1"
+    ],
+    [
+      "family",
+      "families/items.goods.json",
+      "fe38228cf4e4ad37b7834be5edbae2daa6dca16654cdb88f0f900aab11ca3756"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/item/piglin_banner_pattern.json",
+      "8be20a00e011f7cb8c59453600ccfb07499428d2587b2f18bdf6acf6473ffc3d"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/item/piglin_banner_pattern.json",
+      "08a7ef0ea37d7b31c9b2f1512cb732433a527c9a6d526634221e5c56e5001f1b"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/item/piglin_banner_pattern.json",
+      "8454d189705ab92ffdb5219625aceae760b578f6b5bcb7bfcf6dca1d66600dd6"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/item/piglin_banner_pattern.json",
+      "c9533b13658137c02b6f60eef142d2be8fc333b27adbf4c8ef96ff4e412c5c8f"
+    ]
+  ],
+  "saved": "2026-12-23T13:01:20",
+  "sha256": "067588e2f99bf1e8717a0752d6c23c095aa432a177e8501b312943f0d8ee6083",
+  "sheet": "minecraft-item-items.goods-silhouette-022",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:item/piglin_banner_pattern",
+  "tint": false,
+  "wrap": false
+}

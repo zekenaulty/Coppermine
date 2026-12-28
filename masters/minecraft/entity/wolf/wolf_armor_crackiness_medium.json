@@ -1,0 +1,72 @@
+{
+  "alpha": true,
+  "anchors": [
+    "minecraft:entity/wolf/wolf_armor"
+  ],
+  "calibrate": 0.6,
+  "checks": {
+    "dark_intrusion": 0.0,
+    "grid": 1.17,
+    "magenta": 0.0
+  },
+  "job": "9a302a7f36d0aed8a3b86e7e89d86c40c1b0002287064a9884d37c6b2f45cc68",
+  "kind": "guided",
+  "layout": "traced: enlarged minecraft:entity/wolf/wolf_armor_crackiness_medium from minecraft_1.21.1_client.jar",
+  "object": "minecraft:entity/wolf/wolf_armor_crackiness_medium",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-entity.json",
+  "prompt_sha256": "f7778e4b3992fee57d6b5c92f328c2c0789f1f50cbd62982bb749fdb928348f7",
+  "resource": "minecraft:entity/wolf/wolf_armor_crackiness_medium",
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#guided",
+      "3f57f47f239a113544ec42e3dd07019791f21122994a3e420e15028c64f8c95c"
+    ],
+    [
+      "material",
+      "materials/iron.json",
+      "a15bb43c4222acad11863976ba055ffc1dc1ff647170932a9b47be609a42c90e"
+    ],
+    [
+      "family",
+      "families/effects.overlay.json",
+      "64e6d500912b31fbd835baeab4e726a3ff973447feca8d373a80f7dc0fb88e1c"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/entity/wolf/wolf_armor_crackiness_medium.json",
+      "0edf3a07ba13362c5aa7dfafcc0f22ce047855628bd6e109f04a13ed224977ab"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/entity/wolf/wolf_armor_crackiness_medium.json",
+      "2b6c738d902a718952530151154a68332a61ef485b31a844a092acfd07ea1884"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/entity/wolf/wolf_armor_crackiness_medium.json",
+      "53f574bea31a209f294fcf5210c156b9089ab414289918a6232d386366841af1"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/entity/wolf/wolf_armor_crackiness_medium.json",
+      "b055d2cad828d3690ed9a14f15fa5092e49f28a2c4e08db3e361cc8165075042"
+    ]
+  ],
+  "saved": "2026-12-25T03:33:38",
+  "sha256": "7eee0ad0b7180bcd9719e6c31b738069c69c8a2fdc4fe4edc72edb2c004d53ae",
+  "size": [
+    1024,
+    1024
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:entity/wolf/wolf_armor_crackiness_medium",
+  "tint": false,
+  "wrap": false
+}

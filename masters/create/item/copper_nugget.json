@@ -1,0 +1,86 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "canvas": "2048x2048",
+  "cell": 3,
+  "cell_sha256": "962d5aba570735c78612de70475cecb1cd05409491c506c3a2c899fd67b1b47b",
+  "checks": {
+    "dark_intrusion": 0.0018,
+    "grid": 1.05,
+    "magenta": 0.0
+  },
+  "crop": [
+    1385,
+    21,
+    2025,
+    661
+  ],
+  "grid": "3x3",
+  "job": "e832a9d1330cb055427fb529fcd6547e637e2ebd4aa26f794721335ade5eb4b0",
+  "kind": "silhouette",
+  "layout": "shape only: alpha of create:item/copper_nugget from create-1.21.1-6.0.10.jar",
+  "object": "create:item/copper_nugget",
+  "origin": "create-1.21.1-6.0.10.jar",
+  "plan": "create-item.json",
+  "prompt_sha256": "f833b9c895a16ad985b893681025c7605bde1298c080b3de3425ea3934cabdee",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "create:item/copper_nugget",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/copper.json",
+      "11cdc0138aafca9f29cfa4e3bd57747be637ee9d6fa6a784d16d8dd0fb8269bd"
+    ],
+    [
+      "family",
+      "families/items.materials.json",
+      "107e0f7a7ddf955e0cffa23af6cda7b90806cc68bdf57684f43850e7cf123506"
+    ],
+    [
+      "object",
+      "descriptions/create/item/copper_nugget.json",
+      "bb01937c2e403bc99adc57575123c2f15e8df0392d2b4a41d10c278c9b4df61b"
+    ],
+    [
+      "face",
+      "descriptions/create/item/copper_nugget.json",
+      "41f71e4215485ae4fba119f9a21a339c48c4a24addf57c4d11671744357de894"
+    ],
+    [
+      "preserve",
+      "descriptions/create/item/copper_nugget.json",
+      "f701aa7ac098cd6e051d8600fee219d23a36aa1f90d571f5787145c440cd81e6"
+    ],
+    [
+      "avoid",
+      "descriptions/create/item/copper_nugget.json",
+      "d6b39b297ef3631b9213785253c9b393b2800828c1da1b49661ac154f06f2da4"
+    ]
+  ],
+  "saved": "2026-12-23T16:12:37",
+  "sha256": "f6abb41334777fe145ac0bf4e85047249e1e224dc2a93e69634b018ba413aade",
+  "sheet": "create-item-items.materials-silhouette-002",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "create:item/copper_nugget",
+  "tint": false,
+  "wrap": false
+}

@@ -1,0 +1,86 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.0,
+  "canvas": "2048x2048",
+  "cell": 8,
+  "cell_sha256": "cb3b83fa18fccdf564480c674209b5ebf355f70b5a7e67bfb631c5f5ff5dd333",
+  "checks": {
+    "dark_intrusion": 0.0,
+    "grid": 1.0,
+    "magenta": 0.0
+  },
+  "crop": [
+    703,
+    1385,
+    1343,
+    2025
+  ],
+  "grid": "3x3",
+  "job": "5fd79f16e1d34f27b7913667b8a625d3db8dca5d6cbca7064a3ea3ac699ccbdf",
+  "kind": "silhouette",
+  "layout": "shape only: alpha of coppermine:item/gold_fines_pile from coppermine",
+  "object": "coppermine:item/gold_fines_pile",
+  "origin": "coppermine",
+  "plan": "coppermine-item.json",
+  "prompt_sha256": "5fff9d8f4fcb5b0c11799d0ea9ec223b9b4ce9a5a5db4fd75915140cc0070142",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "coppermine:item/gold_fines_pile",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/gold.json",
+      "232afbfb7dbbad948613f6d9028fa93c20896f933cd7dd8304086c84c57090d0"
+    ],
+    [
+      "family",
+      "families/items.materials.json",
+      "107e0f7a7ddf955e0cffa23af6cda7b90806cc68bdf57684f43850e7cf123506"
+    ],
+    [
+      "object",
+      "descriptions/coppermine/item/gold_fines_pile.json",
+      "3a19ffdba1bf7ba5edb122c443906564208834e1c85ff11cc0e4938cb544d82c"
+    ],
+    [
+      "face",
+      "descriptions/coppermine/item/gold_fines_pile.json",
+      "9b09cb940d27e0373cf55ee94f007e4fd2960e566af2b914aed782e3f402c159"
+    ],
+    [
+      "preserve",
+      "descriptions/coppermine/item/gold_fines_pile.json",
+      "a822e659104969288c0b0784d4ed19d90bcf5cd4b0b306d9e4145175d145432b"
+    ],
+    [
+      "avoid",
+      "descriptions/coppermine/item/gold_fines_pile.json",
+      "ed0b55588689615fa16a755b306d2a8cd2e4f7fc8c84595553e11a467cda43e3"
+    ]
+  ],
+  "saved": "2026-12-23T16:05:02",
+  "sha256": "24cdbe9af946d42e5f854ffc935981ae2c70815836a92d26fafe3f36e83430f3",
+  "sheet": "coppermine-item-items.materials-silhouette-003",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "coppermine:item/gold_fines_pile",
+  "tint": false,
+  "wrap": false
+}

@@ -1,0 +1,96 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.0,
+  "canvas": "2048x2048",
+  "cell": 4,
+  "cell_sha256": "44c81a73d9e943505dabad5c51429ae894a90d785933ec09853235c2a16f54da",
+  "checks": {
+    "dark_intrusion": 0.0143,
+    "grid": 1.25,
+    "magenta": 0.0
+  },
+  "crop": [
+    21,
+    703,
+    661,
+    1343
+  ],
+  "grid": "3x3",
+  "job": "3975fb359baf3cd0e6a66eeabed4578b008a3954984e30c96d65c909b34da3f0",
+  "kind": "silhouette",
+  "layout": "shape only: alpha of coppermine:item/deepslate_crucible_core from coppermine",
+  "object": "coppermine:item/deepslate_crucible_core",
+  "origin": "coppermine",
+  "plan": "coppermine-item.json",
+  "prompt_sha256": "201d74f7531ff3334dc05a5e8406686f57d8c305a2a766d840ac0dce7327fd85",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "coppermine:item/deepslate_crucible_core",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/copper.json",
+      "11cdc0138aafca9f29cfa4e3bd57747be637ee9d6fa6a784d16d8dd0fb8269bd"
+    ],
+    [
+      "material",
+      "materials/forged_iron.json",
+      "5f37adbc6eb5eac70f7d392fa67fe2ffe724f1e4074a74facb3db9e632442468"
+    ],
+    [
+      "material",
+      "materials/slate.json",
+      "74ae63240dd73d6d03b8dc88e27246aae9b43db6d9ff929239b7ac1e9009af45"
+    ],
+    [
+      "family",
+      "families/machinery.coppermine.json",
+      "488a55c9ae595f3bb1669245ce8a7f18ed9da43fe9570c2dc5840dfa693782ef"
+    ],
+    [
+      "object",
+      "descriptions/coppermine/item/deepslate_crucible_core.json",
+      "6f97bd8c98533703d59027154d9a8056b4f2c19deb73762116527a2d9d45e0be"
+    ],
+    [
+      "face",
+      "descriptions/coppermine/item/deepslate_crucible_core.json",
+      "ae5dcca29e00295abf62b0cc9726efe790b7e80b171e9c4a838599ba8dd97526"
+    ],
+    [
+      "preserve",
+      "descriptions/coppermine/item/deepslate_crucible_core.json",
+      "5f78f6d46f5303826f060900e974d77b79a94f7ebd0cdd113f0a305c938067f9"
+    ],
+    [
+      "avoid",
+      "descriptions/coppermine/item/deepslate_crucible_core.json",
+      "f3a01e56f3e118f81fdfc27c424fe78469bef7300b0bd99dac5c46b2b14d7de2"
+    ]
+  ],
+  "saved": "2026-12-23T16:02:18",
+  "sha256": "4a671ad9a20761b6bb1b752d7e8c79521cdca4564662b036d10d0847061d1939",
+  "sheet": "coppermine-item-machinery.coppermine-silhouette-001",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "coppermine:item/deepslate_crucible_core",
+  "tint": false,
+  "wrap": false
+}

@@ -1,0 +1,95 @@
+{
+  "alpha": false,
+  "anchors": [],
+  "calibrate": 0.5,
+  "canvas": "2048x2048",
+  "cell": 4,
+  "cell_sha256": "9e748b60a281b0556c2473d4567a8a2c89f462943e1ba2527fa85d10e62cf974",
+  "checks": {
+    "dark_intrusion": 0.0051,
+    "magenta": 0.0
+  },
+  "crop": [
+    21,
+    703,
+    661,
+    1343
+  ],
+  "grid": "3x3",
+  "job": "15bd745b234eca8fc212b60e5ff6e51dc18a1f2ccee60023fbf4d22aa6959b13",
+  "kind": "guided",
+  "layout": "traced: enlarged create:block/signal_box from create-1.21.1-6.0.10.jar",
+  "object": "create:block/signal_box",
+  "origin": "create-1.21.1-6.0.10.jar",
+  "plan": "create-block.json",
+  "prompt_sha256": "00e734e5543e90f601136cdf41699fe00f93cd64d89ac6a5a7837380ea76f484",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "create:block/signal_box",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/stained_timber.json",
+      "cc836f05ee98d210d80549aee51a5fa64954063a4a68d7028560dd6ff1fe588b"
+    ],
+    [
+      "material",
+      "materials/iron.json",
+      "a15bb43c4222acad11863976ba055ffc1dc1ff647170932a9b47be609a42c90e"
+    ],
+    [
+      "material",
+      "materials/andesite_alloy.json",
+      "9e630f713954d004f41b5a320b8c5ad8e560d5ecff1d574123218370e16201cf"
+    ],
+    [
+      "family",
+      "families/machinery.create.json",
+      "3f47bc5351c05e1d916dc482f2c20c0346b12ff5a69e7636f55d15e1095f4cd8"
+    ],
+    [
+      "object",
+      "descriptions/create/block/signal_box.json",
+      "7eaf18e630daff47bcf0b00598cfb2e6038a50862ab07a9bc6bd805317a990e8"
+    ],
+    [
+      "face",
+      "descriptions/create/block/signal_box.json",
+      "f8339250fc7e4d05f736f327b97b2795ad7f7a9df55a738172f718f9d4ee7afc"
+    ],
+    [
+      "preserve",
+      "descriptions/create/block/signal_box.json",
+      "b5b1dcded55690a275c36bedbac5d0800b1f1231f9a2c848b0cb40152dcc7ec8"
+    ],
+    [
+      "avoid",
+      "descriptions/create/block/signal_box.json",
+      "a3ce1e3be81a429407609f2250cba3917c6d391ac09933c91a312a733444341c"
+    ]
+  ],
+  "saved": "2026-12-23T13:51:25",
+  "sha256": "7c8186e4cbcad6c7fb478e841d0c8e9a1aca5628975e99d26657b0a7e91fcb70",
+  "sheet": "create-block-machinery.create-guided-028",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "create:block/signal_box",
+  "tint": false,
+  "wrap": false
+}

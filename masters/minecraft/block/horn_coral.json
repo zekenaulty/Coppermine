@@ -1,0 +1,72 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "checks": {
+    "cover": 0.956,
+    "dark_intrusion": 0.0,
+    "grid": 1.13,
+    "magenta": 0.0
+  },
+  "job": "570dcb74d1e7b0097010099fba3e0292797a78a8c047298c52cf4285bd809c68",
+  "kind": "silhouette",
+  "layout": "shape only: alpha of minecraft:block/horn_coral from minecraft_1.21.1_client.jar",
+  "object": "minecraft:block/horn_coral",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-block.json",
+  "prompt_sha256": "e4471a1af872473c59f9c850ecb96a96dca1aee28a91419c126688b1d7463851",
+  "resource": "minecraft:block/horn_coral",
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#silhouette",
+      "22c2c27e0e11e7b66cb0e124b911e1a4cb34a2c7320eac7053bae8260ee878a8"
+    ],
+    [
+      "material",
+      "materials/organic.json",
+      "3f65a9e51304f74fc3789e2ec15919faa3f857d4358f4325303ca1fb5de6adf2"
+    ],
+    [
+      "family",
+      "families/flora.plants.json",
+      "c627ca4b7b2aae1f7cb1ba376ae57b44248b860c13ed221521cc6c6b14973d3c"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/block/horn_coral.json",
+      "ab9ec0f823d5f121d50372333610f318f85de606e737b3a4aba61815363e8118"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/block/horn_coral.json",
+      "3824489ec60a581a5fd5e49204e3779bb30d41fa7b139de4c86552446c67a814"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/block/horn_coral.json",
+      "564e1fd28beb08e208588b2d38b3f027082cef058d01fd52f05e36910f861095"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/block/horn_coral.json",
+      "e51da31e328b6b22a59323eba1c3898fb19b6a675297326e891e775305824e3b"
+    ]
+  ],
+  "saved": "2026-12-24T13:33:37",
+  "sha256": "af4ae315fd82963ee2446eca1c53d187ad48e3739cde4be457218aa4ca2b1909",
+  "size": [
+    1024,
+    1024
+  ],
+  "sprite": true,
+  "style": "copper-canvas",
+  "target": "minecraft:block/horn_coral",
+  "tint": false,
+  "wrap": false
+}

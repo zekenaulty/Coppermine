@@ -1,0 +1,77 @@
+{
+  "alpha": true,
+  "anchors": [
+    "minecraft:entity/villager/villager"
+  ],
+  "calibrate": 0.6,
+  "checks": {
+    "dark_intrusion": 0.0098,
+    "grid": 2.37,
+    "magenta": 0.0
+  },
+  "job": "437aadf1acd50c24f5f5a664425e253ed19b04d20ce95b853effe13d4cc80d33",
+  "kind": "guided",
+  "layout": "traced: enlarged minecraft:entity/villager/profession/cleric from minecraft_1.21.1_client.jar",
+  "object": "minecraft:entity/villager/profession/cleric",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-entity.json",
+  "prompt_sha256": "0b2f9a500ee8e7cc3a29c4a0a313f654724860a28f116fbdbf178b1d0383e68c",
+  "resource": "minecraft:entity/villager/profession/cleric",
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#guided",
+      "3f57f47f239a113544ec42e3dd07019791f21122994a3e420e15028c64f8c95c"
+    ],
+    [
+      "material",
+      "materials/wool.json",
+      "98d4179516d36221fdae925a0a0605cbfa0b8b3b3e80c29becde701123ee67b4"
+    ],
+    [
+      "material",
+      "materials/leather.json",
+      "6cf481dbffede4207a65c52e0d076062e4d97ab6b3ef1265a7f700592181c1b3"
+    ],
+    [
+      "family",
+      "families/creatures.folk.json",
+      "f4485cf37334f0033bbad18bc576427624b6ee3fe29f72c7de58647d916793e7"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/entity/villager/profession/cleric.json",
+      "b0531df14be13d622dae34ec578ef9e95ec628574bc86333463c338a075968a1"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/entity/villager/profession/cleric.json",
+      "507f47de421138ce019f609bab948898bdaad61adb1422e48be231fbe5c687a6"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/entity/villager/profession/cleric.json",
+      "60d382179c77e375d42446cfac1bac060371655a9f3408c1b6e10516795b4929"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/entity/villager/profession/cleric.json",
+      "68b05486e72ff03a247badb5276cc0b6492b6075e5c24151c2ca3dcdb636a937"
+    ]
+  ],
+  "saved": "2026-12-24T01:10:51",
+  "sha256": "bdf1dff76f9f4e8f94067f422ad23d11dcc62da668410ddf90d0d26dcbfc1b31",
+  "size": [
+    1024,
+    1024
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:entity/villager/profession/cleric",
+  "tint": false,
+  "wrap": false
+}

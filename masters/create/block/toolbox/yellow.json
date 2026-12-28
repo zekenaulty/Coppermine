@@ -1,0 +1,87 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "cell_sha256": "5295ad01d166df264cfcb7626d1b5a71137c094e2ed9d2639b9a516541fa7b80",
+  "checks": {
+    "dark_intrusion": 0.009,
+    "magenta": 0.0
+  },
+  "job": "a7951e72acb866bf29e0419142fbbcb154a7d78afdf1eb1b5b134afb6ffaadf9",
+  "kind": "guided",
+  "layout": "traced: enlarged create:block/toolbox/yellow from create-1.21.1-6.0.10.jar",
+  "object": "create:block/toolbox/yellow",
+  "origin": "create-1.21.1-6.0.10.jar",
+  "plan": "create-block.json",
+  "prompt_sha256": "cb6a7ea128b1dc47e65bd101de81d2020ff07443f399d9e517974398d0c95fcc",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "create:block/toolbox/yellow",
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#guided",
+      "3f57f47f239a113544ec42e3dd07019791f21122994a3e420e15028c64f8c95c"
+    ],
+    [
+      "material",
+      "materials/honey_oak.json",
+      "da69e63520ac56dfcbf1c043d784b4164fdea0fbe13552fd5d06217a5379c88a"
+    ],
+    [
+      "material",
+      "materials/brass.json",
+      "7cd984435f6cf55e65b262703adee9b44398d34dac67680a30edf5db7e502123"
+    ],
+    [
+      "material",
+      "materials/leather.json",
+      "6cf481dbffede4207a65c52e0d076062e4d97ab6b3ef1265a7f700592181c1b3"
+    ],
+    [
+      "material",
+      "materials/iron.json",
+      "a15bb43c4222acad11863976ba055ffc1dc1ff647170932a9b47be609a42c90e"
+    ],
+    [
+      "family",
+      "families/architecture.furnishing.json",
+      "b4fac39c09db5467cd04cdf7daa44bf66bae816da821c394fedfab45daed63b1"
+    ],
+    [
+      "object",
+      "descriptions/create/block/toolbox/yellow.json",
+      "bdbe60196dba52634d47cb8c9626684912698a3a13adea58592c47630de98df9"
+    ],
+    [
+      "face",
+      "descriptions/create/block/toolbox/yellow.json",
+      "cf66ae4cee343736ce595ad6c3557ba4841d05c2b8008bba8a3c95351b8cbff2"
+    ],
+    [
+      "preserve",
+      "descriptions/create/block/toolbox/yellow.json",
+      "3c3085c064f576820495b31d2e6a38f3349171331d9f8c67d78d3a25471e6f1e"
+    ],
+    [
+      "avoid",
+      "descriptions/create/block/toolbox/yellow.json",
+      "e15ba8163e158830d614f5eb339f3a2c67f66911d25cf18185c2656a9c86456e"
+    ]
+  ],
+  "saved": "2026-12-23T13:48:15",
+  "sha256": "6bbfe4c16eebedb0c82e06e8ac824b9b9a2cbd5c1d72433494fe0b7a1ef3c02a",
+  "sheet": "create-block-architecture.furnishing-guided-005",
+  "size": [
+    1024,
+    1024
+  ],
+  "style": "copper-canvas",
+  "target": "create:block/toolbox/yellow",
+  "tint": false,
+  "wrap": false
+}

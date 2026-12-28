@@ -1,0 +1,75 @@
+{
+  "alpha": false,
+  "anchors": [],
+  "calibrate": 0.6,
+  "checks": {
+    "dark_intrusion": 0.0047,
+    "grid": 1.27,
+    "magenta": 0.0
+  },
+  "job": "fb91acf7fa454216df7ae5ffe19beefa0cec901c3d64b188165db7bdff070762",
+  "kind": "layout",
+  "layout": "own guide planks",
+  "object": "minecraft:block/beehive",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-block.json",
+  "prompt_sha256": "759b9d8d5d4b9daebda00a55decb3d31de816d1c8cd76ccb0c84385c664584f7",
+  "resource": "minecraft:block/beehive_front_honey",
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#layout",
+      "283e30bcb16b89f3804edf4a012ace948796037d4b8e248b46af2ae82a48409b"
+    ],
+    [
+      "material",
+      "materials/honey_oak.json",
+      "da69e63520ac56dfcbf1c043d784b4164fdea0fbe13552fd5d06217a5379c88a"
+    ],
+    [
+      "material",
+      "materials/wool.json",
+      "98d4179516d36221fdae925a0a0605cbfa0b8b3b3e80c29becde701123ee67b4"
+    ],
+    [
+      "family",
+      "families/architecture.planks.json",
+      "5479b9891f9b4cd95c956c27971501eb7c2ac1a5dad1cf9dfc825b330147121f"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/block/beehive.json",
+      "7ad95de4fd5cb40ef5ebb297c9b241bb3375ab288013774639417bbe29df29fe"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/block/beehive.json",
+      "9d4e41f98197a660632062686c6f2a1bb113ab340f31403ebb12e4a033f75084"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/block/beehive.json",
+      "cf94a49e3589869ee994d6b00451ea26a93842da1a641d8840ceef02044de28c"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/block/beehive.json",
+      "e397b96524334a1b53ceb651741a7c204a89c0b5bcff8baf61a0da9f0920e0b2"
+    ]
+  ],
+  "saved": "2026-12-24T12:31:20",
+  "sha256": "ad8544c7899174bd4bdc14104d36b3d9bddeab7c18effb1f35d8d938c9849d0c",
+  "size": [
+    1024,
+    1024
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:block/beehive_front_honey",
+  "tint": false,
+  "wrap": true
+}

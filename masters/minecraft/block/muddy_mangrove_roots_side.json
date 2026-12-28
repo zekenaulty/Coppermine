@@ -1,0 +1,75 @@
+{
+  "alpha": false,
+  "anchors": [],
+  "calibrate": 0.6,
+  "checks": {
+    "dark_intrusion": 0.0047,
+    "grid": 0.98,
+    "magenta": 0.0
+  },
+  "job": "b8491e345889f84707921e9d14ec15ca5750113c374f2f9189ded383a76cf216",
+  "kind": "guided",
+  "layout": "traced: enlarged minecraft:block/muddy_mangrove_roots_side from minecraft_1.21.1_client.jar",
+  "object": "minecraft:block/muddy_mangrove_roots",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-block.json",
+  "prompt_sha256": "6c99fe64919b4c197c674e06d2a018979bff07ffaecda1ceeb6d5b00c39e2049",
+  "resource": "minecraft:block/muddy_mangrove_roots_side",
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#guided",
+      "3f57f47f239a113544ec42e3dd07019791f21122994a3e420e15028c64f8c95c"
+    ],
+    [
+      "material",
+      "materials/bark.json",
+      "8b92b511c8b5e286307731781c29f2ff4f0524fb4796af0170ef4da597ac3b92"
+    ],
+    [
+      "material",
+      "materials/soil.json",
+      "e37bf869b65a2d2413945c6c52227b9886b220dd5a8d8793c50d1273df0383b1"
+    ],
+    [
+      "family",
+      "families/flora.wood.json",
+      "b01f1b0eadca96dbadcb371bb79218aa172bf9a9924ff0e68200b55725d308ea"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/block/muddy_mangrove_roots.json",
+      "d814628e514fd3b47a754cd2b580f758b97b774fd214fb8960e16230a257578b"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/block/muddy_mangrove_roots.json",
+      "38b389b243fb0eabc9774c85004d6d7eb8f815b75cb0fff16368ca474dbbec9b"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/block/muddy_mangrove_roots.json",
+      "2f2712dd1be86550cbbb12c2b6785c733a81e70bf8a535d96605145eeb55c816"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/block/muddy_mangrove_roots.json",
+      "9a273e5258eb4a08f087850a286c9caf05d3c34998645ab55eb247ceb97afa56"
+    ]
+  ],
+  "saved": "2026-12-24T13:49:13",
+  "sha256": "52c9a8ccbfda3c0c7fdb3e9956b57fbd8b17e1ae8d83028f040674c2d0af78da",
+  "size": [
+    1024,
+    1024
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:block/muddy_mangrove_roots_side",
+  "tint": false,
+  "wrap": false
+}

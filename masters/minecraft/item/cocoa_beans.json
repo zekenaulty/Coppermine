@@ -1,0 +1,86 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "canvas": "2048x2048",
+  "cell": 2,
+  "cell_sha256": "b6c4158a3f996f6845484674921b9ae33387406869e8bf0d4b08b398cc203b25",
+  "checks": {
+    "dark_intrusion": 0.0002,
+    "grid": 1.2,
+    "magenta": 0.0
+  },
+  "crop": [
+    703,
+    21,
+    1343,
+    661
+  ],
+  "grid": "3x3",
+  "job": "b312b8d077fb5d6c088b78938dd4c38c8c2cd225a004cd084d5b244c7c856c73",
+  "kind": "silhouette",
+  "layout": "shape only: alpha of minecraft:item/cocoa_beans from minecraft_1.21.1_client.jar",
+  "object": "minecraft:item/cocoa_beans",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-item.json",
+  "prompt_sha256": "50f464dbf9e3425dfb915e6f0c574370634407fec0e5fbd03df136e983e1bf5a",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "minecraft:item/cocoa_beans",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/organic.json",
+      "3f65a9e51304f74fc3789e2ec15919faa3f857d4358f4325303ca1fb5de6adf2"
+    ],
+    [
+      "family",
+      "families/items.food.json",
+      "0957e04d17d4178bfb5041bd29febb30aad78e93d330e9b8f674bd4de7f81724"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/item/cocoa_beans.json",
+      "00e879864013957de255af0d772b25181a8e2e791b3d7d1777578d277a6a0310"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/item/cocoa_beans.json",
+      "b7c7d28d602139b221aa863fcd37226b4cdcf8eab95bfe7e4618b20490bfa911"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/item/cocoa_beans.json",
+      "29cd3faa223e5b1a60415c9fc3527d64cb52c268a12a4c53329b33edcb26d5ee"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/item/cocoa_beans.json",
+      "c5afb3e3238b866cab3e52b0024891eaed5c2cb98f0f8f8d6c2d3f90e7dd454b"
+    ]
+  ],
+  "saved": "2026-12-24T06:50:03",
+  "sha256": "45f02b68caa0803fb697426636bc5d13ea743743ad6ae4ae270ff2a5e399094a",
+  "sheet": "minecraft-item-items.food-silhouette-002",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:item/cocoa_beans",
+  "tint": false,
+  "wrap": false
+}

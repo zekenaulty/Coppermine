@@ -1,0 +1,86 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "canvas": "2048x2048",
+  "cell": 4,
+  "cell_sha256": "94382d1d1c993fc68d732c4102e42a873fb346fc45fc6ee3d74c9830f88e93f0",
+  "checks": {
+    "dark_intrusion": 0.0027,
+    "grid": 1.27,
+    "magenta": 0.0
+  },
+  "crop": [
+    21,
+    703,
+    661,
+    1343
+  ],
+  "grid": "3x3",
+  "job": "48bd0cd54034968ee7a5a7b6b419fb0ca9b07aacfebfea6780d8d0939f95c48a",
+  "kind": "silhouette",
+  "layout": "shape only: alpha of minecraft:item/feather from minecraft_1.21.1_client.jar",
+  "object": "minecraft:item/feather",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-item.json",
+  "prompt_sha256": "b7990072f0c89c83bd00fff0a8a166df6e83581e7527cf8972c63ac1f3c9be1a",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "minecraft:item/feather",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/organic.json",
+      "3f65a9e51304f74fc3789e2ec15919faa3f857d4358f4325303ca1fb5de6adf2"
+    ],
+    [
+      "family",
+      "families/items.goods.json",
+      "fe38228cf4e4ad37b7834be5edbae2daa6dca16654cdb88f0f900aab11ca3756"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/item/feather.json",
+      "c57ff33c0f444e3733d224b3b3bafbdb5f1839f6ec53444d0366c8dc47109531"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/item/feather.json",
+      "6bbebb71052bf399654aafb52c003a5989eba8fe9fe723e9654cb39548cb5a2d"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/item/feather.json",
+      "1af426f46ffd23f0024696309d4e53ce6bdd58fa452d0b44682ed2923876d3d9"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/item/feather.json",
+      "d4ce4f64801963e4d7c0be33aecd968756e556a0759807539dd61a84a8bb0edb"
+    ]
+  ],
+  "saved": "2026-12-24T06:51:21",
+  "sha256": "04ef3d9fcac8b7102bdf1a1764d4e500f614b27a920c46176e56b7b2ac29ed2a",
+  "sheet": "minecraft-item-items.goods-silhouette-015",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:item/feather",
+  "tint": true,
+  "wrap": false
+}

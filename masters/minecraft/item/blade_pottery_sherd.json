@@ -1,0 +1,86 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "canvas": "2048x2048",
+  "cell": 3,
+  "cell_sha256": "83b4c0d683a7be2f585042b89cf61345c71cd6a198308ba6e6de89e389a40144",
+  "checks": {
+    "dark_intrusion": 0.0001,
+    "grid": 1.22,
+    "magenta": 0.0
+  },
+  "crop": [
+    1385,
+    21,
+    2025,
+    661
+  ],
+  "grid": "3x3",
+  "job": "fdb7b5343388afd6f8ecb80a64182ad4c2cbfadedd60dd5135218152e09532c5",
+  "kind": "silhouette",
+  "layout": "shape only: alpha of minecraft:item/blade_pottery_sherd from minecraft_1.21.1_client.jar",
+  "object": "minecraft:item/blade_pottery_sherd",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-item.json",
+  "prompt_sha256": "4090cf08e486f5e8a2e12047523aee7514f0c49d3a54ec51803a87a7f95f1f8f",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "minecraft:item/blade_pottery_sherd",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/fired_clay.json",
+      "b9b024f72620a2bbc780eef4c87b2933929fc39eebeed9978cc8c9d7c77e5e51"
+    ],
+    [
+      "family",
+      "families/items.materials.json",
+      "107e0f7a7ddf955e0cffa23af6cda7b90806cc68bdf57684f43850e7cf123506"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/item/blade_pottery_sherd.json",
+      "15419f91b7ee2362f8b90e5722489c1752fca3d405c75f3731710245e72905e1"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/item/blade_pottery_sherd.json",
+      "738ac7d0e1d4d6dde060750fd467683f0422d09244523bc0d505cb52e85b1119"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/item/blade_pottery_sherd.json",
+      "bba1de30ca4481f08231842a8e6762268cabd20e59c394b2a9d12a067bb720c2"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/item/blade_pottery_sherd.json",
+      "fef7d74892ff063216e1b95903d1fad4910b2fe77c4652850e9367e6088c463a"
+    ]
+  ],
+  "saved": "2026-12-24T06:52:11",
+  "sha256": "dc3371bf9e968b87eb8aad9c0584ebf08597d58c489cfb344f1d5484d22b7fd8",
+  "sheet": "minecraft-item-items.materials-silhouette-001",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:item/blade_pottery_sherd",
+  "tint": false,
+  "wrap": false
+}

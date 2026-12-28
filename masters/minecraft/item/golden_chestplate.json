@@ -1,0 +1,86 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "canvas": "2048x2048",
+  "cell": 6,
+  "cell_sha256": "6fd1e5dc10fe8f61e6b545e25988d221e3df6ce65eef3c23156d5b62323b8413",
+  "checks": {
+    "dark_intrusion": 0.0018,
+    "grid": 1.68,
+    "magenta": 0.0
+  },
+  "crop": [
+    1385,
+    703,
+    2025,
+    1343
+  ],
+  "grid": "3x3",
+  "job": "deca2906386a8f6d23f3f36fca592bac806d5742c086662a8e6e6b900b34883f",
+  "kind": "silhouette",
+  "layout": "shape only: alpha of minecraft:item/golden_chestplate from minecraft_1.21.1_client.jar",
+  "object": "minecraft:item/golden_chestplate",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-item.json",
+  "prompt_sha256": "36265e033ee3240e02bfa178e5f40d069a928d70aed70aa08926326f42b8a324",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "minecraft:item/golden_chestplate",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/gold.json",
+      "232afbfb7dbbad948613f6d9028fa93c20896f933cd7dd8304086c84c57090d0"
+    ],
+    [
+      "family",
+      "families/items.wearables.json",
+      "158247b0675dbbe9b8158d2936a1c8b7a9e54adc48a312845c01b7722c99c2c2"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/item/golden_chestplate.json",
+      "3749aba84d1f5cbb60190e16fb8de095b0196b67157e0171e2595acbb6358602"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/item/golden_chestplate.json",
+      "d86542eb4dc78036fdc3d44696a6eb1d61a8f860f704a0a74aa5efeaf3707664"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/item/golden_chestplate.json",
+      "3ed95d2a5183d61fb4d325ba50a82f723374dc54f25c5d62cf77eb00394e0c06"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/item/golden_chestplate.json",
+      "a312f9ca4414c5af7b7593cbca7c99a52488c29a098037e5b039554ee0f7055e"
+    ]
+  ],
+  "saved": "2026-12-24T06:53:11",
+  "sha256": "65dff2afd403fba8e2e25d66e50912f0ab8eeacfe11f66cdad2270657de14c76",
+  "sheet": "minecraft-item-items.wearables-silhouette-002",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:item/golden_chestplate",
+  "tint": false,
+  "wrap": false
+}

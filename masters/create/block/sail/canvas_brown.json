@@ -1,0 +1,91 @@
+{
+  "alpha": false,
+  "anchors": [],
+  "calibrate": 0.6,
+  "canvas": "2048x2048",
+  "cell": 3,
+  "cell_sha256": "7d7dae4e6a07f7194dc4f600d943385b4738893ffe9d16bc64fbaa11391a9019",
+  "checks": {
+    "dark_intrusion": 0.0004,
+    "grid": 1.11,
+    "magenta": 0.0
+  },
+  "crop": [
+    1385,
+    21,
+    2025,
+    661
+  ],
+  "grid": "3x3",
+  "job": "777790c938307aeacf1d121495a756b843286c67f914b928a4b332277bc670d6",
+  "kind": "tile",
+  "layout": "none",
+  "object": "create:block/sail/canvas_brown",
+  "origin": "create-1.21.1-6.0.10.jar",
+  "plan": "create-block.json",
+  "prompt_sha256": "035e0ce3d203e890b0250e2a6079ec76f971846df378e87e4e1cee5a7c40c3b0",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "create:block/sail/canvas_brown",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/wool.json",
+      "98d4179516d36221fdae925a0a0605cbfa0b8b3b3e80c29becde701123ee67b4"
+    ],
+    [
+      "material",
+      "materials/stained_timber.json",
+      "cc836f05ee98d210d80549aee51a5fa64954063a4a68d7028560dd6ff1fe588b"
+    ],
+    [
+      "family",
+      "families/architecture.cloth.json",
+      "0339ea303d5287131d4746c28aee5fccfe07d7e86ad598eec209d0ef3bda1f33"
+    ],
+    [
+      "object",
+      "descriptions/create/block/sail/canvas_brown.json",
+      "4a13e0f5148b8446c91ee4291c1b656f5356f79b4c57139309a0aac74e32385f"
+    ],
+    [
+      "face",
+      "descriptions/create/block/sail/canvas_brown.json",
+      "589224b4330ae65f249cca394dfcac1d135b5f86813aa778026a8f4768502c2e"
+    ],
+    [
+      "preserve",
+      "descriptions/create/block/sail/canvas_brown.json",
+      "18e6991b64ceb3fb28866e922ff6728ac51122777839d49ba92bad06902594e6"
+    ],
+    [
+      "avoid",
+      "descriptions/create/block/sail/canvas_brown.json",
+      "3171b0cdf2730412e4a37822a93eef73f2a5c43fc4579f8fa09e9e265e9da7fe"
+    ]
+  ],
+  "saved": "2026-12-23T15:42:14",
+  "sha256": "af2dcc858e80c7dc2c708c20b89db147a2907f3e8f3c36a218be908abfac7a40",
+  "sheet": "create-block-architecture.cloth-tile-001",
+  "size": [
+    560,
+    560
+  ],
+  "style": "copper-canvas",
+  "target": "create:block/sail/canvas_brown",
+  "tint": false,
+  "wrap": true
+}

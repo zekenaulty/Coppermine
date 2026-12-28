@@ -1,0 +1,75 @@
+{
+  "alpha": false,
+  "anchors": [],
+  "calibrate": 0.6,
+  "checks": {
+    "dark_intrusion": 0.0001,
+    "grid": 1.08,
+    "magenta": 0.0
+  },
+  "job": "75194c73dd1e0a861b457bcb363d00de7c9daab523513cc03f9abd25ceef9dc8",
+  "kind": "guided",
+  "layout": "traced: enlarged minecraft:block/podzol_side from minecraft_1.21.1_client.jar",
+  "object": "minecraft:block/podzol",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-block.json",
+  "prompt_sha256": "f4773b19962d266d33b0e71381dbc70add25d01a18fc8fa8d7ef2005e339c07b",
+  "resource": "minecraft:block/podzol_side",
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#guided",
+      "3f57f47f239a113544ec42e3dd07019791f21122994a3e420e15028c64f8c95c"
+    ],
+    [
+      "material",
+      "materials/soil.json",
+      "e37bf869b65a2d2413945c6c52227b9886b220dd5a8d8793c50d1273df0383b1"
+    ],
+    [
+      "material",
+      "materials/organic.json",
+      "3f65a9e51304f74fc3789e2ec15919faa3f857d4358f4325303ca1fb5de6adf2"
+    ],
+    [
+      "family",
+      "families/terrain.soil.json",
+      "d35b627759e97ce118c0b32909b9dcbbdfcd6f92e9048492bd65ded9e3b9f4b4"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/block/podzol.json",
+      "c832df212cbd89a2da9780ead2bbed6bf17de9030bd87935194ecc05b97fa54d"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/block/podzol.json",
+      "2e9430bbbe5e4c8df258320da84827d7417bc57d2a2965fc4bbe260d230e9788"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/block/podzol.json",
+      "2bf6cb91705e0f433355b12c07329b7ce3a6e7206cb2bf676cce21e32fbd23f1"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/block/podzol.json",
+      "0ee24866778e6b1ac128af1a4a4ea3320ce4e64ec8fa5cf89865d09c64b47cfb"
+    ]
+  ],
+  "saved": "2026-12-24T14:22:36",
+  "sha256": "07b15b3f3aa06d47477aa4c57decd7d885c967ac795a36d61bb471919b786581",
+  "size": [
+    1024,
+    1024
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:block/podzol_side",
+  "tint": false,
+  "wrap": "x"
+}

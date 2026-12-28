@@ -1,0 +1,82 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "checks": {
+    "dark_intrusion": 0.0007,
+    "face": {
+      "head 2": [
+        0.0,
+        0.0,
+        -3,
+        -2
+      ]
+    },
+    "magenta": 0.0
+  },
+  "job": "27b5c21f182986bbaf56e1386deb34931f157abc1b3a3bd1a286f77697b578dd",
+  "kind": "guided",
+  "layout": "traced: enlarged minecraft:entity/sniffer/sniffer from minecraft_1.21.1_client.jar",
+  "object": "minecraft:entity/sniffer/sniffer",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-entity.json",
+  "prompt_sha256": "7299725417b9cf1a6135efb60b7fcb77e6f08115376269540e5d281c03a37e3b",
+  "resource": "minecraft:entity/sniffer/sniffer",
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#guided",
+      "3f57f47f239a113544ec42e3dd07019791f21122994a3e420e15028c64f8c95c"
+    ],
+    [
+      "material",
+      "materials/hide.json",
+      "c855671f1338fd5f37ffa47d3ed9063059b5fc63df32cd063879e86298c0740a"
+    ],
+    [
+      "material",
+      "materials/organic.json",
+      "3f65a9e51304f74fc3789e2ec15919faa3f857d4358f4325303ca1fb5de6adf2"
+    ],
+    [
+      "family",
+      "families/creatures.beasts.json",
+      "c0573554242d6511c23f307f4912a1c23ce6a30873ec076928e625082489c60f"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/entity/sniffer/sniffer.json",
+      "88837e63675d42781b2206f5953aa6d8cd9c77f6240da4405c138cbd0c24434f"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/entity/sniffer/sniffer.json",
+      "cc818db9043907fc9e6109bf66d46f3689089fbdee98d298f6dce9c940735ddd"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/entity/sniffer/sniffer.json",
+      "bc6bb2439be5aecfd3d43999be4a6b1e332135f1e1c6a2af7f0542f72e126fe8"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/entity/sniffer/sniffer.json",
+      "b126a1c984437a68468d6c269f514fba84820497b58d7452823b2c0403e654d6"
+    ]
+  ],
+  "saved": "2026-12-25T03:02:08",
+  "sha256": "a67ba9ac1897c1e0546c8ae7477e60f7124754658e48643a0de6bc96b3d69089",
+  "size": [
+    1024,
+    1024
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:entity/sniffer/sniffer",
+  "tint": false,
+  "wrap": false
+}

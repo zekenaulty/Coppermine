@@ -1,0 +1,75 @@
+{
+  "alpha": false,
+  "anchors": [],
+  "calibrate": 0.6,
+  "checks": {
+    "dark_intrusion": 0.0002,
+    "grid": 1.18,
+    "magenta": 0.0
+  },
+  "job": "ed068f747862059705bf9711005cc2f8fc1372f259a36f1247b48fdec73e310c",
+  "kind": "guided",
+  "layout": "traced: enlarged create:block/palettes/stone_types/slab/andesite_cut_slab from create-1.21.1-6.0.10.jar",
+  "object": "create:block/palettes/stone_types/slab/andesite_cut_slab",
+  "origin": "create-1.21.1-6.0.10.jar",
+  "plan": "create-block.json",
+  "prompt_sha256": "2fb8be4f82bb42e33f5f805008fe88d0860097edeb028d94d884462f2814e7c8",
+  "resource": "create:block/palettes/stone_types/slab/andesite_cut_slab",
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#guided",
+      "3f57f47f239a113544ec42e3dd07019791f21122994a3e420e15028c64f8c95c"
+    ],
+    [
+      "material",
+      "materials/andesite_alloy.json",
+      "9e630f713954d004f41b5a320b8c5ad8e560d5ecff1d574123218370e16201cf"
+    ],
+    [
+      "material",
+      "materials/stone.json",
+      "9cc35d0428ad8bf0c2bc84b261fc7c89c9757f4251f243abce25e0fd00e4d516"
+    ],
+    [
+      "family",
+      "families/architecture.masonry.json",
+      "048b1eccf3bc28a4501cd60ef9d892e3d83fe09271bd7504a2aabf0b1f9ec5dd"
+    ],
+    [
+      "object",
+      "descriptions/create/block/palettes/stone_types/slab/andesite_cut_slab.json",
+      "7058f289130d7673f64cacee18a87fbb2f6d8c5b810a1234f2a0b2fe11b96327"
+    ],
+    [
+      "face",
+      "descriptions/create/block/palettes/stone_types/slab/andesite_cut_slab.json",
+      "c361d80a3075d63b61513a16f1b12ce5608dfed762213164f19e35f0e54e7314"
+    ],
+    [
+      "preserve",
+      "descriptions/create/block/palettes/stone_types/slab/andesite_cut_slab.json",
+      "bb032a9809c51b44287c79258cd6cc37140aad6c103a3afcb4b7ca21162cea87"
+    ],
+    [
+      "avoid",
+      "descriptions/create/block/palettes/stone_types/slab/andesite_cut_slab.json",
+      "5ec97f2838a762b80cbeefe536c48b88b20f20e96b4f3caf1fbe35148ed33071"
+    ]
+  ],
+  "saved": "2026-12-23T15:41:07",
+  "sha256": "d9caed85164bc22d4174f3ecd6977c0f267eab2fa2e922d75eef08af59eba811",
+  "size": [
+    1024,
+    1024
+  ],
+  "style": "copper-canvas",
+  "target": "create:block/palettes/stone_types/slab/andesite_cut_slab",
+  "tint": false,
+  "wrap": false
+}

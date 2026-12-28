@@ -1,0 +1,90 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.5,
+  "canvas": "2048x2048",
+  "cell": 3,
+  "cell_sha256": "f4e06ad43a56603957478be71217728a03b0363dee631ee490cb74b186b1abbf",
+  "checks": {
+    "dark_intrusion": 0.0154,
+    "magenta": 0.0
+  },
+  "crop": [
+    1385,
+    21,
+    2025,
+    661
+  ],
+  "grid": "3x3",
+  "job": "718a9f2a56f198a337e49998bcbaee98537079faf1c1b63b13679680ea55457a",
+  "kind": "guided",
+  "layout": "traced: enlarged create:block/static_saw from create-1.21.1-6.0.10.jar",
+  "object": "create:block/static_saw",
+  "origin": "create-1.21.1-6.0.10.jar",
+  "plan": "create-block.json",
+  "prompt_sha256": "95d6753b825738b7d5ea882a7a893793b7c21ca951fb7fc0182defe0afd88736",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "create:block/static_saw",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/andesite_alloy.json",
+      "9e630f713954d004f41b5a320b8c5ad8e560d5ecff1d574123218370e16201cf"
+    ],
+    [
+      "material",
+      "materials/iron.json",
+      "a15bb43c4222acad11863976ba055ffc1dc1ff647170932a9b47be609a42c90e"
+    ],
+    [
+      "family",
+      "families/machinery.create.json",
+      "3f47bc5351c05e1d916dc482f2c20c0346b12ff5a69e7636f55d15e1095f4cd8"
+    ],
+    [
+      "object",
+      "descriptions/create/block/static_saw.json",
+      "8c0b79640fe9116761b1b78f985c646cd10fcd031f27563787d5654b3d031ac7"
+    ],
+    [
+      "face",
+      "descriptions/create/block/static_saw.json",
+      "0bf11b87a63865160f3a5f879461dea497c588f45f62fbd27707dcadd34eacc0"
+    ],
+    [
+      "preserve",
+      "descriptions/create/block/static_saw.json",
+      "de05cdc7631676b2204d704392598833b5fea50b52e035831acacc4ef396db9f"
+    ],
+    [
+      "avoid",
+      "descriptions/create/block/static_saw.json",
+      "7f00c69dc2e55c58cfc20ce7c41cd8de020f9a32727aca52f7c65a56d3fc40f2"
+    ]
+  ],
+  "saved": "2026-12-23T13:51:33",
+  "sha256": "3a134dae0acd38ee22810a58d9826c63e075ff8cdd799d6ec793f695f763b67e",
+  "sheet": "create-block-machinery.create-guided-030",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "create:block/static_saw",
+  "tint": false,
+  "wrap": false
+}

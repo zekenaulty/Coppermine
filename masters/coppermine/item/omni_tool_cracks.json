@@ -1,0 +1,86 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.0,
+  "canvas": "2048x2048",
+  "cell": 6,
+  "cell_sha256": "eeb12e28da1e259f870dcdee30c1bcab0638a039721b18a3c5913673a0f49675",
+  "checks": {
+    "dark_intrusion": 0.0,
+    "grid": 1.17,
+    "magenta": 0.0
+  },
+  "crop": [
+    1385,
+    703,
+    2025,
+    1343
+  ],
+  "grid": "3x3",
+  "job": "1c46ca0e9bdd71ed46eb25a83ae66e0b782d6cbc6dc48f1ba8774e4d3abd1763",
+  "kind": "silhouette",
+  "layout": "shape only: alpha of coppermine:item/omni_tool_cracks from coppermine",
+  "object": "coppermine:item/omni_tool_cracks",
+  "origin": "coppermine",
+  "plan": "coppermine-item.json",
+  "prompt_sha256": "792270b63fb7d688e582ee8aebd3283a1db02dc314723bd3f97673875753b101",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "coppermine:item/omni_tool_cracks",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/forged_iron.json",
+      "5f37adbc6eb5eac70f7d392fa67fe2ffe724f1e4074a74facb3db9e632442468"
+    ],
+    [
+      "family",
+      "families/effects.overlay.json",
+      "64e6d500912b31fbd835baeab4e726a3ff973447feca8d373a80f7dc0fb88e1c"
+    ],
+    [
+      "object",
+      "descriptions/coppermine/item/omni_tool_cracks.json",
+      "6679092201fbf9b46a320dcad0ba32c60cdf0915d2fc792b60954e682ae64c0a"
+    ],
+    [
+      "face",
+      "descriptions/coppermine/item/omni_tool_cracks.json",
+      "52e6d68ecfaac7e93df56146c67f491c69bdcacaa79c5ad88cd05e4d57dcb15d"
+    ],
+    [
+      "preserve",
+      "descriptions/coppermine/item/omni_tool_cracks.json",
+      "25d58e1e7627871c9e8c04ec05d8990885e456ed1c1d54de70f1b0e2d5754ef9"
+    ],
+    [
+      "avoid",
+      "descriptions/coppermine/item/omni_tool_cracks.json",
+      "a9ce583fbd0f6b149380d6f8a8000737784aa17eca7cd93ff398c0b0243e9a4a"
+    ]
+  ],
+  "saved": "2026-12-23T16:00:42",
+  "sha256": "2cae93ff6a8a4bc2ca5e75319d85f0f7a9506cf881233e2ad6ad393abaa79c6e",
+  "sheet": "coppermine-item-effects.overlay-silhouette-001",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "coppermine:item/omni_tool_cracks",
+  "tint": false,
+  "wrap": false
+}

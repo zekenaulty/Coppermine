@@ -1,0 +1,86 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "canvas": "2048x2048",
+  "cell": 5,
+  "cell_sha256": "2f34fabbe6e6077ff40be2911606e251273d82752358a0ae2f8a0849e2e1e8d1",
+  "checks": {
+    "dark_intrusion": 0.0002,
+    "grid": 1.03,
+    "magenta": 0.0
+  },
+  "crop": [
+    703,
+    703,
+    1343,
+    1343
+  ],
+  "grid": "3x3",
+  "job": "b0f6ec744a51c68370de22e6c7bb051db64eb34602467eb51dae8a04134e1d3d",
+  "kind": "silhouette",
+  "layout": "shape only: alpha of minecraft:item/gold_nugget from minecraft_1.21.1_client.jar",
+  "object": "minecraft:item/gold_nugget",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-item.json",
+  "prompt_sha256": "b4dcf5506e9cb921956d0765bd80ba597b328dd14296ad66b13215ea4606aea2",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "minecraft:item/gold_nugget",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/gold.json",
+      "232afbfb7dbbad948613f6d9028fa93c20896f933cd7dd8304086c84c57090d0"
+    ],
+    [
+      "family",
+      "families/items.materials.json",
+      "107e0f7a7ddf955e0cffa23af6cda7b90806cc68bdf57684f43850e7cf123506"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/item/gold_nugget.json",
+      "434942908b9d10a15fd51dbc10327326f4f20c2b8cb122fd18457acd0048b854"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/item/gold_nugget.json",
+      "24e0c289d82831d839b4db721a7cf96aee60734997170a5cee6bae1d40a7d600"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/item/gold_nugget.json",
+      "9595f7e8d6d22e9b38e4149a477c4d6458a3f090daa6df3e522e0f05d16582b7"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/item/gold_nugget.json",
+      "295923dcd008d328c1af5e3c6508d49e58693a2ba039751373c39bb8e642eca5"
+    ]
+  ],
+  "saved": "2026-12-24T06:52:25",
+  "sha256": "585646d92b9f5400d642cbefc57129ca9f0c675ea500fdf089f4f60a0093dace",
+  "sheet": "minecraft-item-items.materials-silhouette-004",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:item/gold_nugget",
+  "tint": false,
+  "wrap": false
+}

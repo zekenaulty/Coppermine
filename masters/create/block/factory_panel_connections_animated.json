@@ -1,0 +1,78 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.5,
+  "cell_sha256": "84a64fe315ececefc2333c07ff358070d79dc16fac23c57e99cf9ea62bd46535",
+  "checks": {
+    "dark_intrusion": 0.0284,
+    "grid": 2.44,
+    "magenta": 0.0
+  },
+  "job": "5c28183c5a074bbb636826809a486300af9c6bbae90d492f30c01fee7df15bc8",
+  "kind": "guided",
+  "layout": "traced: enlarged create:block/factory_panel_connections_animated from create-1.21.1-6.0.10.jar",
+  "object": "create:block/factory_panel_connections_animated",
+  "origin": "create-1.21.1-6.0.10.jar",
+  "plan": "create-block.json",
+  "prompt_sha256": "4b70fb58ff6eb8013e6a88a3422cf5813d16a5c32f3dda99d43c7db173b55917",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "create:block/factory_panel_connections_animated",
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#guided",
+      "3f57f47f239a113544ec42e3dd07019791f21122994a3e420e15028c64f8c95c"
+    ],
+    [
+      "material",
+      "materials/andesite_alloy.json",
+      "9e630f713954d004f41b5a320b8c5ad8e560d5ecff1d574123218370e16201cf"
+    ],
+    [
+      "material",
+      "materials/iron.json",
+      "a15bb43c4222acad11863976ba055ffc1dc1ff647170932a9b47be609a42c90e"
+    ],
+    [
+      "family",
+      "families/machinery.create.json",
+      "3f47bc5351c05e1d916dc482f2c20c0346b12ff5a69e7636f55d15e1095f4cd8"
+    ],
+    [
+      "object",
+      "descriptions/create/block/factory_panel_connections_animated.json",
+      "77b02d28332fb1bbf29afe34c733a73181f3444c253b899133a6fcad734b08a8"
+    ],
+    [
+      "face",
+      "descriptions/create/block/factory_panel_connections_animated.json",
+      "3a3dc1dcff57933cfb91a54948c76e92fe9fe0c37ac2a6ec25b2bffcf0281b45"
+    ],
+    [
+      "preserve",
+      "descriptions/create/block/factory_panel_connections_animated.json",
+      "92b6c7c70fc5917c0d6d81186f64c043713751691b354d7449771fdb440b5a20"
+    ],
+    [
+      "avoid",
+      "descriptions/create/block/factory_panel_connections_animated.json",
+      "696a9623f2406c2af0514264a94bd81335fc20b189007134bccbcfd6399b0641"
+    ]
+  ],
+  "saved": "2026-12-25T09:43:36",
+  "sha256": "c3ad5fac7c5e4d0844af5084579bfe69adc62878ad73ea1bc4bfd54f4bbd6b43",
+  "sheet": "create-block-machinery.create-guided-013",
+  "size": [
+    1024,
+    1024
+  ],
+  "style": "copper-canvas",
+  "target": "create:block/factory_panel_connections_animated",
+  "tint": false,
+  "wrap": false
+}

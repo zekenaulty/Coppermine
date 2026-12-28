@@ -1,0 +1,91 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "canvas": "2048x2048",
+  "cell": 1,
+  "cell_sha256": "5ccda064b558d1ce7bb89080e6c652c9f1894a9d3ebcf168b6d529e0e3f75686",
+  "checks": {
+    "dark_intrusion": 0.0107,
+    "grid": 3.98,
+    "magenta": 0.0
+  },
+  "crop": [
+    21,
+    21,
+    661,
+    661
+  ],
+  "grid": "3x3",
+  "job": "dfb102c522e590087863ee82a63dd4a3b165c2b581134709b8912910ce6e58d9",
+  "kind": "guided",
+  "layout": "traced: enlarged create:block/content_observer_inner_powered from create-1.21.1-6.0.10.jar",
+  "object": "create:block/content_observer_inner_powered",
+  "origin": "create-1.21.1-6.0.10.jar",
+  "plan": "create-block.json",
+  "prompt_sha256": "45c99e51de54d50bf07699ea07ad15aa44983707e4a1f99546824611753469d4",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "create:block/content_observer_inner_powered",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/gold.json",
+      "232afbfb7dbbad948613f6d9028fa93c20896f933cd7dd8304086c84c57090d0"
+    ],
+    [
+      "material",
+      "materials/copper.json",
+      "11cdc0138aafca9f29cfa4e3bd57747be637ee9d6fa6a784d16d8dd0fb8269bd"
+    ],
+    [
+      "family",
+      "families/mechanisms.redstone.json",
+      "3c5cd321feec61eb2db3dfe00bfbbda18566113eefe8ee6f5a7023bc8d837c9c"
+    ],
+    [
+      "object",
+      "descriptions/create/block/content_observer_inner_powered.json",
+      "836930f65f036d7ee67abe5e9943985c82ccebbebfc5137732dac4fe5f1b4f41"
+    ],
+    [
+      "face",
+      "descriptions/create/block/content_observer_inner_powered.json",
+      "79c359d46d6059c523ba0499c89896fac0d9839be6e8bc33dc77b75f826dd0d8"
+    ],
+    [
+      "preserve",
+      "descriptions/create/block/content_observer_inner_powered.json",
+      "955d956de197dc1404a63d65692fd85193e1b5b99ea7899d81fd30033baed478"
+    ],
+    [
+      "avoid",
+      "descriptions/create/block/content_observer_inner_powered.json",
+      "b5d6ea92ed2deda966ff4042b3c692f9717a78e1f1f6e49f8bbbcbc05a7984fb"
+    ]
+  ],
+  "saved": "2026-12-23T15:44:47",
+  "sha256": "10e276588372cb0fb9b19b2267ed98c34b1025f4124dde7be8735a3d58352c40",
+  "sheet": "create-block-mechanisms.redstone-guided-001",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "create:block/content_observer_inner_powered",
+  "tint": false,
+  "wrap": false
+}

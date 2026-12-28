@@ -1,0 +1,96 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "canvas": "2048x2048",
+  "cell": 2,
+  "cell_sha256": "0819de41987142bb7cc57cc6b9233a61b11dac00d1ac4292eacf2a84b5577b8a",
+  "checks": {
+    "dark_intrusion": 0.0483,
+    "grid": 1.57,
+    "magenta": 0.0
+  },
+  "crop": [
+    703,
+    21,
+    1343,
+    661
+  ],
+  "grid": "3x3",
+  "job": "a94d8f6d1e8fca6515ed8c3cf89f2625fddfec26315b93af56bb1983fc305681",
+  "kind": "silhouette",
+  "layout": "shape only: alpha of minecraft:item/wolf_armor from minecraft_1.21.1_client.jar",
+  "object": "minecraft:item/wolf_armor",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-item.json",
+  "prompt_sha256": "cc779082ce92066e61ea35afd320ef9e517682dff643218aa2e998d991254bc6",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "minecraft:item/wolf_armor",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/leather.json",
+      "6cf481dbffede4207a65c52e0d076062e4d97ab6b3ef1265a7f700592181c1b3"
+    ],
+    [
+      "material",
+      "materials/iron.json",
+      "a15bb43c4222acad11863976ba055ffc1dc1ff647170932a9b47be609a42c90e"
+    ],
+    [
+      "material",
+      "materials/wool.json",
+      "98d4179516d36221fdae925a0a0605cbfa0b8b3b3e80c29becde701123ee67b4"
+    ],
+    [
+      "family",
+      "families/items.wearables.json",
+      "158247b0675dbbe9b8158d2936a1c8b7a9e54adc48a312845c01b7722c99c2c2"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/item/wolf_armor.json",
+      "2233c0b1c17ed6d0e9559f61533a963ffa2c916ce481e78c871f2d49a19631ff"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/item/wolf_armor.json",
+      "e835c600c958cc469a642b5346c9988058bc8ff6594fb64c7f92ca32902664ea"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/item/wolf_armor.json",
+      "a3a96f5738b141f3ea9ead8798747dff6fe38f073a70e8b41eff9d74ebe57d25"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/item/wolf_armor.json",
+      "2a6785c2210ee8705a27d606475930f3338817146d70695e219f6f1b6bc9c062"
+    ]
+  ],
+  "saved": "2026-12-24T06:53:19",
+  "sha256": "b8d5f322fc60ea90c2889d1f7185c4c47ff1190ff106bc042a85adee941c87b5",
+  "sheet": "minecraft-item-items.wearables-silhouette-005",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:item/wolf_armor",
+  "tint": false,
+  "wrap": false
+}

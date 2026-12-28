@@ -1,0 +1,70 @@
+{
+  "alpha": false,
+  "anchors": [],
+  "calibrate": 0.6,
+  "checks": {
+    "dark_intrusion": 0.0021,
+    "grid": 0.9,
+    "magenta": 0.0
+  },
+  "job": "16d322f1b64504fc4d3f64693e820e0cf0e2041d8c532ed44a9d944838b281ea",
+  "kind": "guided",
+  "layout": "traced: enlarged minecraft:block/mangrove_log_top from minecraft_1.21.1_client.jar",
+  "object": "minecraft:block/mangrove_log",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-block.json",
+  "prompt_sha256": "9e0922c574e0c98dbb75f39d4327a979e83ee8fbfdd081ae62d34ece4686cee2",
+  "resource": "minecraft:block/mangrove_log_top",
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#guided",
+      "3f57f47f239a113544ec42e3dd07019791f21122994a3e420e15028c64f8c95c"
+    ],
+    [
+      "material",
+      "materials/bark.json",
+      "8b92b511c8b5e286307731781c29f2ff4f0524fb4796af0170ef4da597ac3b92"
+    ],
+    [
+      "family",
+      "families/flora.wood.json",
+      "b01f1b0eadca96dbadcb371bb79218aa172bf9a9924ff0e68200b55725d308ea"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/block/mangrove_log.json",
+      "bedd2d198ce26aba5781aaf240d2b6d7b15cbaa813a3d88bd900605066e13c4b"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/block/mangrove_log.json",
+      "d7290091f47fbccce95e2e5e4c072d5f849e05f75d421391de6992cee09f0745"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/block/mangrove_log.json",
+      "8c3b6366c2635d4786a983501f48d508d1caf2aa5b788cb6ac1f92b4e33efd5f"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/block/mangrove_log.json",
+      "6ec3c952bef53781f0f4c2f26a0526696a27e1ad061884dfe07b8070493ab89a"
+    ]
+  ],
+  "saved": "2026-12-24T13:46:02",
+  "sha256": "c47562f90a01a537619c6dca741f56145d651408b78429ca0cb175dd1e3ecf3a",
+  "size": [
+    1024,
+    1024
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:block/mangrove_log_top",
+  "tint": false,
+  "wrap": false
+}

@@ -1,0 +1,86 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "canvas": "2048x2048",
+  "cell": 1,
+  "cell_sha256": "1a3550e3bb8974b60e8fa20553748734a067bcec30f61814e66326911b0f15b4",
+  "checks": {
+    "dark_intrusion": 0.0018,
+    "grid": 1.14,
+    "magenta": 0.0
+  },
+  "crop": [
+    21,
+    21,
+    661,
+    661
+  ],
+  "grid": "3x3",
+  "job": "bc92232d2674e13d72bda7c115303935c11f170c6d5c411194df813abc4aa81c",
+  "kind": "silhouette",
+  "layout": "shape only: alpha of minecraft:item/cooked_salmon from minecraft_1.21.1_client.jar",
+  "object": "minecraft:item/cooked_salmon",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-item.json",
+  "prompt_sha256": "4c887d7a59321a03bad6172474c36a47f6ba937b0a633cc2c3e99a2451264fa8",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "minecraft:item/cooked_salmon",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/organic.json",
+      "3f65a9e51304f74fc3789e2ec15919faa3f857d4358f4325303ca1fb5de6adf2"
+    ],
+    [
+      "family",
+      "families/items.food.json",
+      "0957e04d17d4178bfb5041bd29febb30aad78e93d330e9b8f674bd4de7f81724"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/item/cooked_salmon.json",
+      "5ca3ed970667dd9d5e696bc1ff511dea307a9d21a04a4bb641579898e71491c0"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/item/cooked_salmon.json",
+      "5801dcea930dc935cb331fb09431a70285083d19811d366248785b0e6c69b0d5"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/item/cooked_salmon.json",
+      "38ae947ea9730429337cffa63d066505ecfb77d25dcdff0e8e9abe93bea6f4e7"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/item/cooked_salmon.json",
+      "35704535edfc6ecd0a899667183f51c3bdfd2e979cedfcb0d4ac8db07f1eca93"
+    ]
+  ],
+  "saved": "2026-12-24T06:50:08",
+  "sha256": "2ea600bf4cb17b2f694732be353b4563c330f11e5cbb25397999dd8db4f47733",
+  "sheet": "minecraft-item-items.food-silhouette-003",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:item/cooked_salmon",
+  "tint": false,
+  "wrap": false
+}

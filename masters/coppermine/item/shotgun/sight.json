@@ -1,0 +1,60 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.0,
+  "checks": {
+    "dark_intrusion": 0.0275,
+    "grid": 1.31,
+    "magenta": 0.0
+  },
+  "job": "e63f853662a1cc8a622e3475eae4533b91f4a4b4e3b48b7e26024a0ff15778a3",
+  "kind": "silhouette",
+  "layout": "shape only: alpha of coppermine:item/shotgun/sight from coppermine",
+  "object": "coppermine:item/shotgun/sight",
+  "origin": "coppermine",
+  "plan": "coppermine-item.json",
+  "prompt_sha256": "dc0fda9d2c210c0c013c1666ba83bb85a6acacb7387d559b5b941e6c3cf1904f",
+  "resource": "coppermine:item/shotgun/sight",
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#silhouette",
+      "22c2c27e0e11e7b66cb0e124b911e1a4cb34a2c7320eac7053bae8260ee878a8"
+    ],
+    [
+      "material",
+      "materials/forged_iron.json",
+      "5f37adbc6eb5eac70f7d392fa67fe2ffe724f1e4074a74facb3db9e632442468"
+    ],
+    [
+      "family",
+      "families/items.tools.json",
+      "8cf230c1e5f9265dee78f9ff918d6b4d7a562110c4259fe448297c70a5dd6d68"
+    ],
+    [
+      "face",
+      "descriptions/coppermine/item/shotgun/sight.json",
+      "5ba305382675cfae6c84bca47270a57a4d24cfc9a4a733bb0c1499b9124e53fa"
+    ],
+    [
+      "avoid",
+      "descriptions/coppermine/item/shotgun/sight.json",
+      "0c5c077a13dde688e97b1c3f3c0ab9dfd2bd1db3850082fae134aa5ae5c1d47f"
+    ]
+  ],
+  "saved": "2026-12-23T16:00:38",
+  "sha256": "702a1eaadd225dd4af8feff49061b57073e171c8aba9b4656648ff2c2e87af67",
+  "size": [
+    1024,
+    1024
+  ],
+  "style": "copper-canvas",
+  "target": "coppermine:item/shotgun/sight",
+  "tint": false,
+  "wrap": false
+}

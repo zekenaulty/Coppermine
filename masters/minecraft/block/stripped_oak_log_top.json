@@ -1,0 +1,65 @@
+{
+  "alpha": false,
+  "anchors": [],
+  "calibrate": 0.6,
+  "checks": {
+    "dark_intrusion": 0.0,
+    "grid": 0.88,
+    "magenta": 0.0
+  },
+  "job": "f208a5af2ef93c067162ad689e20ddab3408f60936bc4d2c59870859821a01d9",
+  "kind": "guided",
+  "layout": "traced: enlarged minecraft:block/stripped_oak_log_top from minecraft_1.21.1_client.jar",
+  "object": "minecraft:block/stripped_oak_log",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-block.json",
+  "prompt_sha256": "0c45c579408dde8d1d789a0016ff84cf8fcd7101ccb1d819409759d26dc89d3c",
+  "resource": "minecraft:block/stripped_oak_log_top",
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#guided",
+      "3f57f47f239a113544ec42e3dd07019791f21122994a3e420e15028c64f8c95c"
+    ],
+    [
+      "material",
+      "materials/honey_oak.json",
+      "da69e63520ac56dfcbf1c043d784b4164fdea0fbe13552fd5d06217a5379c88a"
+    ],
+    [
+      "family",
+      "families/flora.wood.json",
+      "b01f1b0eadca96dbadcb371bb79218aa172bf9a9924ff0e68200b55725d308ea"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/block/stripped_oak_log.json",
+      "99ad2c37012262291ebf75c0356b5b534cb206c21e29477d5afef2c07c18b807"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/block/stripped_oak_log.json",
+      "6fa41a25c02b4ac974898d2d6032fcffab998d187e707e0195535b9d5b0133f7"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/block/stripped_oak_log.json",
+      "24ef7b36af652ed102ec48e1fc2fbc0f34b277a414ed529b685ad9735b5accd2"
+    ]
+  ],
+  "saved": "2026-12-24T14:50:07",
+  "sha256": "c6c520273871abc5b73b5f9bf90876099d9000032ab18a600d9b41c37fd859a7",
+  "size": [
+    1024,
+    1024
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:block/stripped_oak_log_top",
+  "tint": false,
+  "wrap": false
+}

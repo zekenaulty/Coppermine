@@ -1,0 +1,85 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "checks": {
+    "dark_intrusion": 0.0091,
+    "grid": 1.11,
+    "magenta": 0.0
+  },
+  "job": "a446a82f03156c8187677832d4601492d9033083439a0b5a8962e0d56819f213",
+  "kind": "silhouette",
+  "layout": "shape only: alpha of create:item/train_door from create-1.21.1-6.0.10.jar",
+  "object": "create:block/train_door",
+  "origin": "create-1.21.1-6.0.10.jar",
+  "plan": "create-block.json",
+  "prompt_sha256": "c0aa75c775158009c484b2ef4aa39a234794bbe9c161089e3aabb6cc07a0d609",
+  "resource": "create:item/train_door",
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#silhouette",
+      "22c2c27e0e11e7b66cb0e124b911e1a4cb34a2c7320eac7053bae8260ee878a8"
+    ],
+    [
+      "material",
+      "materials/honey_oak.json",
+      "da69e63520ac56dfcbf1c043d784b4164fdea0fbe13552fd5d06217a5379c88a"
+    ],
+    [
+      "material",
+      "materials/stained_timber.json",
+      "cc836f05ee98d210d80549aee51a5fa64954063a4a68d7028560dd6ff1fe588b"
+    ],
+    [
+      "material",
+      "materials/forged_iron.json",
+      "5f37adbc6eb5eac70f7d392fa67fe2ffe724f1e4074a74facb3db9e632442468"
+    ],
+    [
+      "material",
+      "materials/glass.json",
+      "313036c94a87301ce184c808fb3aceab8d705b0443b6d847d34d976d57330865"
+    ],
+    [
+      "family",
+      "families/architecture.doors.json",
+      "0a917ceeb7cd9783f9c8877a0e00198f55039c0befbe31c939802b02e076acf2"
+    ],
+    [
+      "object",
+      "descriptions/create/block/train_door.json",
+      "51958047151d0815dd0967191adde4caacb25935fa6a55b88b65f805ac71e0bb"
+    ],
+    [
+      "face",
+      "descriptions/create/block/train_door.json",
+      "fa8cf29e8c5f2d471a7da30b4d6f79e44d240f25c6b67e0050808175aebe903f"
+    ],
+    [
+      "preserve",
+      "descriptions/create/block/train_door.json",
+      "33ce1a4af8738d595a53adda5429c93237ddbf4b037cca96cc3e3671b41d3fd6"
+    ],
+    [
+      "avoid",
+      "descriptions/create/block/train_door.json",
+      "64c730c465fc26300eb319dc8d0102003cb73ae77c42bf0fae941be974fc6272"
+    ]
+  ],
+  "saved": "2026-12-23T15:41:33",
+  "sha256": "808ca640361cfd68f7197b7b5df4a52e517c5a46010805eb5bc1f6516acb7192",
+  "size": [
+    1024,
+    1024
+  ],
+  "style": "copper-canvas",
+  "target": "create:item/train_door",
+  "tint": false,
+  "wrap": false
+}

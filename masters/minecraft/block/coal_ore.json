@@ -1,0 +1,70 @@
+{
+  "alpha": false,
+  "anchors": [],
+  "calibrate": 0.6,
+  "checks": {
+    "dark_intrusion": 0.001,
+    "grid": 0.99,
+    "magenta": 0.0
+  },
+  "job": "8deb79fb9fce69fb750f9f15fdee9c2dfc20699f180f38c753842e13811faf90",
+  "kind": "guided",
+  "layout": "traced: enlarged minecraft:block/coal_ore from minecraft_1.21.1_client.jar",
+  "object": "minecraft:block/coal_ore",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-block.json",
+  "prompt_sha256": "9a87201007073a8d1babf6cacdb5eea9342ebd5143e4d85b91d975580b261865",
+  "resource": "minecraft:block/coal_ore",
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#guided",
+      "3f57f47f239a113544ec42e3dd07019791f21122994a3e420e15028c64f8c95c"
+    ],
+    [
+      "material",
+      "materials/stone.json",
+      "9cc35d0428ad8bf0c2bc84b261fc7c89c9757f4251f243abce25e0fd00e4d516"
+    ],
+    [
+      "family",
+      "families/terrain.ore.json",
+      "ca5914b94996b19ec79a6d07d7cb38c986370a58067aa3a9371141aaaf971449"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/block/coal_ore.json",
+      "b52598f0ce310fa258dd59c7acd43ed502805a97daf35a931ebef521b5c8de69"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/block/coal_ore.json",
+      "2789db95758c6a262bf3755c6da79cb2cc405447bb39681fb8487ba69f42858f"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/block/coal_ore.json",
+      "bae7a5398c812aa52a312e17977fbd9c023465ec69774e802e8021a67e75751d"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/block/coal_ore.json",
+      "3081df0f9893edf81f4d26fa3cc5417288e7dd8588a0075896a3a4ef3ca48275"
+    ]
+  ],
+  "saved": "2026-12-24T12:59:06",
+  "sha256": "30ec3013228d0d0181722bcf96396865e33c4add24986a5062451a2166442cd9",
+  "size": [
+    1024,
+    1024
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:block/coal_ore",
+  "tint": false,
+  "wrap": false
+}

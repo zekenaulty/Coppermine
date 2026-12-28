@@ -1,0 +1,77 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "cell_sha256": "ca97422d92bf4b723c18647358753c753fe7da9fba32236a38e4e37da1a0d167",
+  "checks": {
+    "dark_intrusion": 0.0005,
+    "magenta": 0.0
+  },
+  "job": "22913772ebc4b36f212deb78a85f1774e6f0ed50128c4f91c272206e23bff773",
+  "kind": "silhouette",
+  "layout": "shape only: alpha of create:item/logistical_dial_overlay from create-1.21.1-6.0.10.jar",
+  "object": "create:item/logistical_dial_overlay",
+  "origin": "create-1.21.1-6.0.10.jar",
+  "plan": "create-item.json",
+  "prompt_sha256": "c7a26b6a81ebd62031436f07c789dce5cc7e382915113e5bf8edbfd26772da4a",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "create:item/logistical_dial_overlay",
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#silhouette",
+      "22c2c27e0e11e7b66cb0e124b911e1a4cb34a2c7320eac7053bae8260ee878a8"
+    ],
+    [
+      "material",
+      "materials/andesite_alloy.json",
+      "9e630f713954d004f41b5a320b8c5ad8e560d5ecff1d574123218370e16201cf"
+    ],
+    [
+      "material",
+      "materials/iron.json",
+      "a15bb43c4222acad11863976ba055ffc1dc1ff647170932a9b47be609a42c90e"
+    ],
+    [
+      "family",
+      "families/effects.overlay.json",
+      "64e6d500912b31fbd835baeab4e726a3ff973447feca8d373a80f7dc0fb88e1c"
+    ],
+    [
+      "object",
+      "descriptions/create/item/logistical_dial_overlay.json",
+      "8659dc076f149f88e6caf3620b55aaf3c291314e20c3d76961bf2abbc0af4262"
+    ],
+    [
+      "face",
+      "descriptions/create/item/logistical_dial_overlay.json",
+      "2cc6fd6cedd136ac4fcc84f792bf3c4d8038abea05995db29baa4e886d21c430"
+    ],
+    [
+      "preserve",
+      "descriptions/create/item/logistical_dial_overlay.json",
+      "31b36656b3f314bd0029ea4e70170ca0d908b9388b3257fed601d7d87e0a7541"
+    ],
+    [
+      "avoid",
+      "descriptions/create/item/logistical_dial_overlay.json",
+      "81df1874ede61c1805942ab6d7ba13f3df4a139fdf9765bd762e37a718fd7b09"
+    ]
+  ],
+  "saved": "2026-12-23T13:52:23",
+  "sha256": "a5d3e69130d30a57fbc632489a4b44ebf4dca243a053965dad56f0c694006378",
+  "sheet": "create-item-effects.overlay-silhouette-001",
+  "size": [
+    1024,
+    1024
+  ],
+  "style": "copper-canvas",
+  "target": "create:item/logistical_dial_overlay",
+  "tint": true,
+  "wrap": false
+}

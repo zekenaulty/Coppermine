@@ -1,0 +1,95 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "canvas": "2048x2048",
+  "cell": 6,
+  "cell_sha256": "46d21a6d12c3c38c9eb1e54262eb62b666f88a40ae41f63533f0f8fe32aef8ce",
+  "checks": {
+    "dark_intrusion": 0.0434,
+    "magenta": 0.0
+  },
+  "crop": [
+    1385,
+    703,
+    2025,
+    1343
+  ],
+  "grid": "3x3",
+  "job": "f99e7603e9aa952ce8627ba8aaadc30b188aa2a971d4e775b434e41d271516ae",
+  "kind": "silhouette",
+  "layout": "shape only: alpha of create:item/whisk from create-1.21.1-6.0.10.jar",
+  "object": "create:item/whisk",
+  "origin": "create-1.21.1-6.0.10.jar",
+  "plan": "create-item.json",
+  "prompt_sha256": "b9d92833c75fea88f682cf26aef6c844b3dd348ab8dce9d7fd889aae5d068a8f",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "create:item/whisk",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/iron.json",
+      "a15bb43c4222acad11863976ba055ffc1dc1ff647170932a9b47be609a42c90e"
+    ],
+    [
+      "material",
+      "materials/forged_iron.json",
+      "5f37adbc6eb5eac70f7d392fa67fe2ffe724f1e4074a74facb3db9e632442468"
+    ],
+    [
+      "material",
+      "materials/andesite_alloy.json",
+      "9e630f713954d004f41b5a320b8c5ad8e560d5ecff1d574123218370e16201cf"
+    ],
+    [
+      "family",
+      "families/items.tools.json",
+      "8cf230c1e5f9265dee78f9ff918d6b4d7a562110c4259fe448297c70a5dd6d68"
+    ],
+    [
+      "object",
+      "descriptions/create/item/whisk.json",
+      "281ec6f4617ef5f4b0f881528496903432664801aa2d17aaabc1491cca76074d"
+    ],
+    [
+      "face",
+      "descriptions/create/item/whisk.json",
+      "e55bc6a7e151705064d6c19ef8a109eb7df0cef34c698af89c27c77d7a65f3c9"
+    ],
+    [
+      "preserve",
+      "descriptions/create/item/whisk.json",
+      "66ba90fe42d13b8c1a85bb209125204bb939b7b99a25ab48d4d5e566390959e5"
+    ],
+    [
+      "avoid",
+      "descriptions/create/item/whisk.json",
+      "13f5244042100cdbcc250b5f86cfff31d04ace913b9de0b23a55bda23b271d57"
+    ]
+  ],
+  "saved": "2026-12-23T13:53:11",
+  "sha256": "6e023ce50b838765385309407d686469fae7bd5fecc643f760798a3b1ade5ded",
+  "sheet": "create-item-items.tools-silhouette-001",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "create:item/whisk",
+  "tint": false,
+  "wrap": false
+}

@@ -1,0 +1,96 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.5,
+  "canvas": "2048x2048",
+  "cell": 5,
+  "cell_sha256": "63e65a753ff0540e5ce74bfbae79753e015950ca529a0185457803b8c83e7363",
+  "checks": {
+    "dark_intrusion": 0.0033,
+    "grid": 1.39,
+    "magenta": 0.0
+  },
+  "crop": [
+    703,
+    703,
+    1343,
+    1343
+  ],
+  "grid": "3x3",
+  "job": "c3e74f09e4cea834d93484bcf68d1712a575c36f6c02a88ab0e2d34c2f2a8e91",
+  "kind": "guided",
+  "layout": "traced: enlarged create:block/desk_bell from create-1.21.1-6.0.10.jar",
+  "object": "create:block/desk_bell",
+  "origin": "create-1.21.1-6.0.10.jar",
+  "plan": "create-block.json",
+  "prompt_sha256": "df51df22a73bd0b515d8ed85cbf37bfed44af490f5f5425e251bdf8904d97a93",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "create:block/desk_bell",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/brass.json",
+      "7cd984435f6cf55e65b262703adee9b44398d34dac67680a30edf5db7e502123"
+    ],
+    [
+      "material",
+      "materials/stained_timber.json",
+      "cc836f05ee98d210d80549aee51a5fa64954063a4a68d7028560dd6ff1fe588b"
+    ],
+    [
+      "material",
+      "materials/andesite_alloy.json",
+      "9e630f713954d004f41b5a320b8c5ad8e560d5ecff1d574123218370e16201cf"
+    ],
+    [
+      "family",
+      "families/machinery.create.json",
+      "3f47bc5351c05e1d916dc482f2c20c0346b12ff5a69e7636f55d15e1095f4cd8"
+    ],
+    [
+      "object",
+      "descriptions/create/block/desk_bell.json",
+      "39df3205eacfbb31bb6c7dae07abb9029f13dec7e1eb9c3603ca150c1ebe5a94"
+    ],
+    [
+      "face",
+      "descriptions/create/block/desk_bell.json",
+      "fb40c675ece59b942fdf318456b08cb69dbc1fb6d655f158906205b13417eecf"
+    ],
+    [
+      "preserve",
+      "descriptions/create/block/desk_bell.json",
+      "dc9b5cfac470ae6f9468b56b1e8c6a74f5094fbcc7e607ab140d3a05ad74fae7"
+    ],
+    [
+      "avoid",
+      "descriptions/create/block/desk_bell.json",
+      "4b08015258fff13e6ca0e78671dc7ceb01fe7c5b56a09c970f5b33c3cee12e56"
+    ]
+  ],
+  "saved": "2026-12-23T15:43:34",
+  "sha256": "30550494c1a1087d675089d492b6e3af12b780ee53f30ed01f93f9a067d71d7e",
+  "sheet": "create-block-machinery.create-guided-010",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "create:block/desk_bell",
+  "tint": false,
+  "wrap": false
+}

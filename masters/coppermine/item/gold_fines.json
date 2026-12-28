@@ -1,0 +1,86 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.0,
+  "canvas": "2048x2048",
+  "cell": 7,
+  "cell_sha256": "dc6243d40eddc1ac5fa5a08f95ac2c140d2cd2c9051e9417a496866aacfe4267",
+  "checks": {
+    "dark_intrusion": 0.0003,
+    "grid": 1.01,
+    "magenta": 0.0
+  },
+  "crop": [
+    21,
+    1385,
+    661,
+    2025
+  ],
+  "grid": "3x3",
+  "job": "5fd79f16e1d34f27b7913667b8a625d3db8dca5d6cbca7064a3ea3ac699ccbdf",
+  "kind": "silhouette",
+  "layout": "shape only: alpha of coppermine:item/gold_fines from coppermine",
+  "object": "coppermine:item/gold_fines",
+  "origin": "coppermine",
+  "plan": "coppermine-item.json",
+  "prompt_sha256": "5fff9d8f4fcb5b0c11799d0ea9ec223b9b4ce9a5a5db4fd75915140cc0070142",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "coppermine:item/gold_fines",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/gold.json",
+      "232afbfb7dbbad948613f6d9028fa93c20896f933cd7dd8304086c84c57090d0"
+    ],
+    [
+      "family",
+      "families/items.materials.json",
+      "107e0f7a7ddf955e0cffa23af6cda7b90806cc68bdf57684f43850e7cf123506"
+    ],
+    [
+      "object",
+      "descriptions/coppermine/item/gold_fines.json",
+      "0d825cc324fff5b31bb93fbec3a2962e0a67db3222687ed678a1be0474133ba1"
+    ],
+    [
+      "face",
+      "descriptions/coppermine/item/gold_fines.json",
+      "cb371f9e80e375fe1770e13d559889d20a4e4fac4ca725873b546713accadd54"
+    ],
+    [
+      "preserve",
+      "descriptions/coppermine/item/gold_fines.json",
+      "d40ac6fd0f28fd4eff93dec98c63b122598cd63e382036ee3f20bcea4510ddb2"
+    ],
+    [
+      "avoid",
+      "descriptions/coppermine/item/gold_fines.json",
+      "5988db8405f6b9d2572a8aa3c7f41a6d3aba7fb45b678646154ec36d1229cc6e"
+    ]
+  ],
+  "saved": "2026-12-23T16:05:02",
+  "sha256": "b11e9704da8aaa62f067d1e32517a6ff7fcd5ff1f6bdf5da29ecef6d762b7d7f",
+  "sheet": "coppermine-item-items.materials-silhouette-003",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "coppermine:item/gold_fines",
+  "tint": false,
+  "wrap": false
+}

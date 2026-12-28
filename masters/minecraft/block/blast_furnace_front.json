@@ -1,0 +1,96 @@
+{
+  "alpha": false,
+  "anchors": [],
+  "calibrate": 0.6,
+  "canvas": "2048x2048",
+  "cell": 6,
+  "cell_sha256": "ab93629e53343a4394e0d57d536c1cd0072a5c825ca59a95e0fabd9f1544426e",
+  "checks": {
+    "dark_intrusion": 0.0133,
+    "grid": 1.98,
+    "magenta": 0.0
+  },
+  "crop": [
+    1385,
+    703,
+    2025,
+    1343
+  ],
+  "grid": "3x3",
+  "job": "32ec8ad2303a1831c1fcd8510e48fd1a260200199bf94ee950780a170cf2cb8e",
+  "kind": "guided",
+  "layout": "traced: enlarged minecraft:block/blast_furnace_front from minecraft_1.21.1_client.jar",
+  "object": "minecraft:block/blast_furnace",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-block.json",
+  "prompt_sha256": "b9787d55f0149c41a72723f67c46ae1c2c91d77bf93224e1658676b17bb6ff6e",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "minecraft:block/blast_furnace_front",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/stone.json",
+      "9cc35d0428ad8bf0c2bc84b261fc7c89c9757f4251f243abce25e0fd00e4d516"
+    ],
+    [
+      "material",
+      "materials/iron.json",
+      "a15bb43c4222acad11863976ba055ffc1dc1ff647170932a9b47be609a42c90e"
+    ],
+    [
+      "material",
+      "materials/andesite_alloy.json",
+      "9e630f713954d004f41b5a320b8c5ad8e560d5ecff1d574123218370e16201cf"
+    ],
+    [
+      "family",
+      "families/architecture.furnishing.json",
+      "b4fac39c09db5467cd04cdf7daa44bf66bae816da821c394fedfab45daed63b1"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/block/blast_furnace.json",
+      "38a836d55be546f520d0ee2bcd976f0953f8a5b78278a09b152450a7edddef88"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/block/blast_furnace.json",
+      "9f39d903940bd675f5a1454ab6c7f357852c29ae38a8f0f8adf0319038c8c49a"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/block/blast_furnace.json",
+      "26590e5823ad508911e3cdc7b2e8bd0a0cd4e4881fa2cabbfc4c47cd4c99f574"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/block/blast_furnace.json",
+      "3490774b68f6ff9502c4177305331e88f139f9af3f89b736fbe3932d832d1080"
+    ]
+  ],
+  "saved": "2026-12-24T15:32:18",
+  "sha256": "734cfa48a5803f7058d87d92a04445dc40480a0b8d2bb676de052866eab4f0e8",
+  "sheet": "minecraft-block-architecture.furnishing-guided-001",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:block/blast_furnace_front",
+  "tint": false,
+  "wrap": false
+}

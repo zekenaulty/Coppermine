@@ -1,0 +1,70 @@
+{
+  "alpha": false,
+  "anchors": [],
+  "calibrate": 0.6,
+  "checks": {
+    "dark_intrusion": 0.0,
+    "grid": 1.07,
+    "magenta": 0.0
+  },
+  "job": "4d943679eec057434cdd5507bbdbb4fde4ef9580da9a9c3047253f7f34a33d86",
+  "kind": "guided",
+  "layout": "traced: enlarged minecraft:block/quartz_block_top from minecraft_1.21.1_client.jar",
+  "object": "minecraft:block/quartz_block",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-block.json",
+  "prompt_sha256": "e14f0c03e3b26fa958b45975fbacb44765801016e850d22ec3fbf341aa96c261",
+  "resource": "minecraft:block/quartz_block_top",
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#guided",
+      "3f57f47f239a113544ec42e3dd07019791f21122994a3e420e15028c64f8c95c"
+    ],
+    [
+      "material",
+      "materials/stone.json",
+      "9cc35d0428ad8bf0c2bc84b261fc7c89c9757f4251f243abce25e0fd00e4d516"
+    ],
+    [
+      "family",
+      "families/architecture.masonry.json",
+      "048b1eccf3bc28a4501cd60ef9d892e3d83fe09271bd7504a2aabf0b1f9ec5dd"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/block/quartz_block.json",
+      "71216ff05c67dba5da4cdf743be27282127975d2f32b87f763e6dbcd26509ca0"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/block/quartz_block.json",
+      "c1ae2f6a015eef4163457c973ad8eb7d829314ebaf52d3478cd1eda3a3770eef"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/block/quartz_block.json",
+      "9f7cb1cbd239e24f791702195946150fe32deebd451cd7335694a10f4490643a"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/block/quartz_block.json",
+      "337a17365104ad25d103d942ecdfc7dd7bd0a365685ef49fdf75deb17ff9b16c"
+    ]
+  ],
+  "saved": "2026-12-24T14:32:16",
+  "sha256": "5b9d0a7a1bc3124ed76691ff480f7a366c534759061283e6c91bb1829b7b68e5",
+  "size": [
+    1024,
+    1024
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:block/quartz_block_top",
+  "tint": false,
+  "wrap": false
+}

@@ -1,0 +1,95 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.0,
+  "canvas": "2048x2048",
+  "cell": 1,
+  "cell_sha256": "b96a6cf0ee556a2a8ad484898d0e021b80734a7ae3a93e07705e99edac882392",
+  "checks": {
+    "dark_intrusion": 0.0421,
+    "magenta": 0.0
+  },
+  "crop": [
+    21,
+    21,
+    661,
+    661
+  ],
+  "grid": "3x3",
+  "job": "6f8563fb7bf86ba050e91410a77fd94a602b2afd782954d35ff7682aa5f2bf3c",
+  "kind": "guided",
+  "layout": "traced: enlarged coppermine:block/storage/diamond_barrel_side from coppermine",
+  "object": "coppermine:block/diamond_barrel",
+  "origin": "coppermine",
+  "plan": "coppermine-block.json",
+  "prompt_sha256": "91bc762d1c755092f8f8ef25725e3eeff784072f4c5255483107ddc09731da70",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "coppermine:block/storage/diamond_barrel_side",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/andesite_alloy.json",
+      "9e630f713954d004f41b5a320b8c5ad8e560d5ecff1d574123218370e16201cf"
+    ],
+    [
+      "material",
+      "materials/brass.json",
+      "7cd984435f6cf55e65b262703adee9b44398d34dac67680a30edf5db7e502123"
+    ],
+    [
+      "material",
+      "materials/stained_timber.json",
+      "cc836f05ee98d210d80549aee51a5fa64954063a4a68d7028560dd6ff1fe588b"
+    ],
+    [
+      "family",
+      "families/architecture.metal.json",
+      "706fdc5c9446522813eee648cc041f72419913c43f43328c42678e30b4ef7c02"
+    ],
+    [
+      "object",
+      "descriptions/coppermine/block/diamond_barrel.json",
+      "a0c9336f01785b9457fe118180806381f9e63c964f63e32ee21cb094fc1ef206"
+    ],
+    [
+      "face",
+      "descriptions/coppermine/block/diamond_barrel.json",
+      "475877563258107c60fa2589e964ec0e468a0d7691d620f7d25f21a829e0b466"
+    ],
+    [
+      "preserve",
+      "descriptions/coppermine/block/diamond_barrel.json",
+      "adc1dc9ef3f120b55168d69bc1a7c029bafaa2a97a3856fe63291dbc7220fe83"
+    ],
+    [
+      "avoid",
+      "descriptions/coppermine/block/diamond_barrel.json",
+      "80a88f93a80a1fa6c5a4a509bbd446ef293cf389ff7981d1debc22c2008d73d5"
+    ]
+  ],
+  "saved": "2026-12-23T09:50:08",
+  "sha256": "6457324ba0cc93a34cd62467cf4b8dd95951c5a4ee1a9973ea465c155a84c6c7",
+  "sheet": "coppermine-block-architecture.metal-guided-002",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "coppermine:block/storage/diamond_barrel_side",
+  "tint": false,
+  "wrap": false
+}

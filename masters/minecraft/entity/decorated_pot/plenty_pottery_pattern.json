@@ -1,0 +1,72 @@
+{
+  "alpha": true,
+  "anchors": [
+    "minecraft:entity/decorated_pot/decorated_pot_side"
+  ],
+  "calibrate": 0.6,
+  "checks": {
+    "dark_intrusion": 0.0,
+    "grid": 0.87,
+    "magenta": 0.0
+  },
+  "job": "cad0759c611685692d081645c3d5bc3f45096a12fcb6e99fc2443d330845f1c5",
+  "kind": "guided",
+  "layout": "traced: enlarged minecraft:entity/decorated_pot/plenty_pottery_pattern from minecraft_1.21.1_client.jar",
+  "object": "minecraft:entity/decorated_pot/plenty_pottery_pattern",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-entity.json",
+  "prompt_sha256": "ef4b5bc284a65cc8a6d6c9aba1e3c7a688ae2a5c774725b3731635865aedcbd6",
+  "resource": "minecraft:entity/decorated_pot/plenty_pottery_pattern",
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#guided",
+      "3f57f47f239a113544ec42e3dd07019791f21122994a3e420e15028c64f8c95c"
+    ],
+    [
+      "material",
+      "materials/fired_clay.json",
+      "b9b024f72620a2bbc780eef4c87b2933929fc39eebeed9978cc8c9d7c77e5e51"
+    ],
+    [
+      "family",
+      "families/architecture.models.json",
+      "9b853edef624dcfe71a726f25365e4561a1baae2a2cfd9216b02727bfd6e30e0"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/entity/decorated_pot/plenty_pottery_pattern.json",
+      "73525496d4c7096424e29e3ce74d18f87b90673eb6ff36731cc22642b2836bbb"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/entity/decorated_pot/plenty_pottery_pattern.json",
+      "22a6354f3b1deffdb5fbf1de696cac7123b1bf97313921dd8848e64197c163c6"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/entity/decorated_pot/plenty_pottery_pattern.json",
+      "b4dc9ee5243efb22cfb665fc53caf58fd54106c9a304bcea8d0be4e5c7be04d7"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/entity/decorated_pot/plenty_pottery_pattern.json",
+      "9522b64951e851d394df2d4531f8d7baa604bdfdd891ade7e7e1d53e75f53a06"
+    ]
+  ],
+  "saved": "2026-12-24T01:12:53",
+  "sha256": "ca24191e298b9d675a0f168a97d8a0f36af4f8147c392b706c3bee2f30c68dc5",
+  "size": [
+    1024,
+    1024
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:entity/decorated_pot/plenty_pottery_pattern",
+  "tint": false,
+  "wrap": false
+}

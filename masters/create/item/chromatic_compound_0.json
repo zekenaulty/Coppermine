@@ -1,0 +1,86 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "canvas": "2048x2048",
+  "cell": 7,
+  "cell_sha256": "e04fde78a66bd7e19e8e92d4e3bf2afb693d605bab17a885458817f9dadfe47c",
+  "checks": {
+    "dark_intrusion": 0.0,
+    "grid": 1.33,
+    "magenta": 0.0
+  },
+  "crop": [
+    21,
+    1385,
+    661,
+    2025
+  ],
+  "grid": "3x3",
+  "job": "9b82858a321994df24f466b7fd233dcacef11ef10ea2d754890b1cc21355a618",
+  "kind": "silhouette",
+  "layout": "shape only: alpha of create:item/chromatic_compound_0 from create-1.21.1-6.0.10.jar",
+  "object": "create:item/chromatic_compound",
+  "origin": "create-1.21.1-6.0.10.jar",
+  "plan": "create-item.json",
+  "prompt_sha256": "75e47d49e732dae076b78a5c191b1a3388456ec19d62a32d6116c55aef0d3ba0",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "create:item/chromatic_compound_0",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/crystal.json",
+      "830df3c362afe37f2fc0fb71c7b6f6d723b1dedb456305ee41b9aeb46ba4e59d"
+    ],
+    [
+      "family",
+      "families/items.materials.json",
+      "107e0f7a7ddf955e0cffa23af6cda7b90806cc68bdf57684f43850e7cf123506"
+    ],
+    [
+      "object",
+      "descriptions/create/item/chromatic_compound.json",
+      "5f6cadbd1bf2c26a45a5a8c5943b61670a0d89538f731ffa2c54c58f67a28626"
+    ],
+    [
+      "face",
+      "descriptions/create/item/chromatic_compound.json",
+      "47c22b25bf03be1f3fc8dba18ed1e325c24ad4412429eab13638893d910f7ae0"
+    ],
+    [
+      "preserve",
+      "descriptions/create/item/chromatic_compound.json",
+      "3239d1dff1474db9dd551f05b5817a302e18cd4c79732233ed1ef65294355b82"
+    ],
+    [
+      "avoid",
+      "descriptions/create/item/chromatic_compound.json",
+      "0ffbeed9bf3ec7681c9041abbf5576ddcbf9f38f9f5cfad0b1ea667c1a175b36"
+    ]
+  ],
+  "saved": "2026-12-23T16:12:33",
+  "sha256": "b0dbe089da9e808aecae456307bae0f6fe25570581e3913911d3dda03a4cd575",
+  "sheet": "create-item-items.materials-silhouette-001",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "create:item/chromatic_compound_0",
+  "tint": true,
+  "wrap": false
+}

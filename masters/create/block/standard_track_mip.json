@@ -1,0 +1,83 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.5,
+  "cell_sha256": "80e4bd987552841f2ea1fdf6916be9b93e68d8687a9ed4643a79544aa631fd5d",
+  "checks": {
+    "dark_intrusion": 0.0017,
+    "grid": 0.77,
+    "magenta": 0.0
+  },
+  "job": "596fdc1d03d70bafc4c77bd81f767e0872177c8a170574872b23f56834df45bf",
+  "kind": "guided",
+  "layout": "traced: enlarged create:block/standard_track_mip from create-1.21.1-6.0.10.jar",
+  "object": "create:block/standard_track_mip",
+  "origin": "create-1.21.1-6.0.10.jar",
+  "plan": "create-block.json",
+  "prompt_sha256": "afe88beeed80d172c0358706a559235a13d856c9a8ff6ebc08edb7a1b7f0d784",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "create:block/standard_track_mip",
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#guided",
+      "3f57f47f239a113544ec42e3dd07019791f21122994a3e420e15028c64f8c95c"
+    ],
+    [
+      "material",
+      "materials/iron.json",
+      "a15bb43c4222acad11863976ba055ffc1dc1ff647170932a9b47be609a42c90e"
+    ],
+    [
+      "material",
+      "materials/brass.json",
+      "7cd984435f6cf55e65b262703adee9b44398d34dac67680a30edf5db7e502123"
+    ],
+    [
+      "material",
+      "materials/copper.json",
+      "11cdc0138aafca9f29cfa4e3bd57747be637ee9d6fa6a784d16d8dd0fb8269bd"
+    ],
+    [
+      "family",
+      "families/machinery.create.json",
+      "3f47bc5351c05e1d916dc482f2c20c0346b12ff5a69e7636f55d15e1095f4cd8"
+    ],
+    [
+      "object",
+      "descriptions/create/block/standard_track_mip.json",
+      "1d5b88a8400c1f31f41f50d5856574bc3d284a1ce0b0676e80227f203b032e50"
+    ],
+    [
+      "face",
+      "descriptions/create/block/standard_track_mip.json",
+      "5dab675a0e41627f19dcd1cf41687a5a8d14a1a66044fb9083d6287a57aa2c73"
+    ],
+    [
+      "preserve",
+      "descriptions/create/block/standard_track_mip.json",
+      "cb98d9fab6ecddab130ce4acdf0071f445e2b1c27f7201005ecd04f507969f64"
+    ],
+    [
+      "avoid",
+      "descriptions/create/block/standard_track_mip.json",
+      "79dd269fbbdb704c4f8bc12a7f4b76858cefd7eb6b4d5e7d3b6c46710db4a05e"
+    ]
+  ],
+  "saved": "2026-12-23T15:57:13",
+  "sha256": "6ceaf9da8a66429f13dcf600363b6603e0ed2a3fe29f5aa6a1cb708a62e8e72e",
+  "sheet": "create-block-machinery.create-guided-030",
+  "size": [
+    1024,
+    1024
+  ],
+  "style": "copper-canvas",
+  "target": "create:block/standard_track_mip",
+  "tint": false,
+  "wrap": false
+}

@@ -1,0 +1,77 @@
+{
+  "alpha": true,
+  "anchors": [
+    "minecraft:entity/villager/villager"
+  ],
+  "calibrate": 0.6,
+  "checks": {
+    "dark_intrusion": 0.0125,
+    "grid": 1.63,
+    "magenta": 0.0
+  },
+  "job": "bbc9a6869fbc10f55bf8ebff8b66b8bacb37d024d4c5126cab9dc62d6d916877",
+  "kind": "guided",
+  "layout": "traced: enlarged minecraft:entity/villager/profession/leatherworker from minecraft_1.21.1_client.jar",
+  "object": "minecraft:entity/villager/profession/leatherworker",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-entity.json",
+  "prompt_sha256": "fff6575f419337092fd6c5cdfcd25aafb223b878bcb1d79eed7642b781f756ba",
+  "resource": "minecraft:entity/villager/profession/leatherworker",
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#guided",
+      "3f57f47f239a113544ec42e3dd07019791f21122994a3e420e15028c64f8c95c"
+    ],
+    [
+      "material",
+      "materials/leather.json",
+      "6cf481dbffede4207a65c52e0d076062e4d97ab6b3ef1265a7f700592181c1b3"
+    ],
+    [
+      "material",
+      "materials/skin.json",
+      "97e26b5a507ba683d0bd343c80fe027304d29fd138460352e32a4239960fab1c"
+    ],
+    [
+      "family",
+      "families/creatures.folk.json",
+      "f4485cf37334f0033bbad18bc576427624b6ee3fe29f72c7de58647d916793e7"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/entity/villager/profession/leatherworker.json",
+      "83cc95f34d0b58a6f055f43c2fa6bb8b7d5738bb35638dcb98461ea266c6e591"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/entity/villager/profession/leatherworker.json",
+      "8f0b14c8983d5283c911c68fe339b167c05f03e07df3c99e3685e3ef7a3f135b"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/entity/villager/profession/leatherworker.json",
+      "52c58616648f3ec73ada01eb61b9c298bfc3008b76ea5b0613bb7d9beb0749a4"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/entity/villager/profession/leatherworker.json",
+      "921451b3d45754ade2259fae2794254a540d195f538cf58d2f776450ce19540f"
+    ]
+  ],
+  "saved": "2026-12-24T01:10:58",
+  "sha256": "451eebc30365708bea7c13414c98e0f11b08869f72363f2d4731eb62554338aa",
+  "size": [
+    1024,
+    1024
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:entity/villager/profession/leatherworker",
+  "tint": false,
+  "wrap": false
+}

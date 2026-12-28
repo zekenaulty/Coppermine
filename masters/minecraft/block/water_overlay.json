@@ -1,0 +1,86 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "canvas": "2048x2048",
+  "cell": 5,
+  "cell_sha256": "3ad9e66d292a05786e27f69eeb1a055a32637e8d8b2ec0d50ce068a0992e430a",
+  "checks": {
+    "dark_intrusion": 0.0,
+    "grid": 1.0,
+    "magenta": 0.0
+  },
+  "crop": [
+    703,
+    703,
+    1343,
+    1343
+  ],
+  "grid": "3x3",
+  "job": "753ac3ab74019f5d2da6afb1937531d8cd64d8578067314de4048e4f1e300e8c",
+  "kind": "guided",
+  "layout": "traced: enlarged minecraft:block/water_overlay from minecraft_1.21.1_client.jar",
+  "object": "minecraft:block/water_overlay",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-block.json",
+  "prompt_sha256": "fc1734791c5f276b985f07664b6ce78752dc92c31d5ce4d7c265c1cdeb80775a",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "minecraft:block/water_overlay",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/glass.json",
+      "313036c94a87301ce184c808fb3aceab8d705b0443b6d847d34d976d57330865"
+    ],
+    [
+      "family",
+      "families/effects.overlay.json",
+      "64e6d500912b31fbd835baeab4e726a3ff973447feca8d373a80f7dc0fb88e1c"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/block/water_overlay.json",
+      "a24dee2ca2cd62019be7fcea2420f1f7ef151018b525b481ba096840d8b6d38b"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/block/water_overlay.json",
+      "eee41f47890e0f858bf3cbb36a140662b4fb323edf5e259c74c217ed4a089d81"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/block/water_overlay.json",
+      "d0bf227f81e88a175e4563cef922c7200a860e903a9e11caef0e982eed05bf29"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/block/water_overlay.json",
+      "84fdfb00e28147f331f24867cd7cd04a0eab69026b3d779a7b587d277de5f872"
+    ]
+  ],
+  "saved": "2026-12-24T15:34:49",
+  "sha256": "9fb78cf3246fab76427c329735c5db3c54b01da19d7c1b7b4e59c3a0cae736a4",
+  "sheet": "minecraft-block-effects.overlay-guided-002",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:block/water_overlay",
+  "tint": false,
+  "wrap": false
+}

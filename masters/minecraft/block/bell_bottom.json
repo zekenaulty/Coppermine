@@ -1,0 +1,91 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "canvas": "2048x2048",
+  "cell": 5,
+  "cell_sha256": "8c78d9483b9e6d636a061b3bcb460eb3e19f0e481827bd32b5e669c2ae44bded",
+  "checks": {
+    "dark_intrusion": 0.0011,
+    "grid": 1.24,
+    "magenta": 0.0
+  },
+  "crop": [
+    703,
+    703,
+    1343,
+    1343
+  ],
+  "grid": "3x3",
+  "job": "32ec8ad2303a1831c1fcd8510e48fd1a260200199bf94ee950780a170cf2cb8e",
+  "kind": "guided",
+  "layout": "traced: enlarged minecraft:block/bell_bottom from minecraft_1.21.1_client.jar",
+  "object": "minecraft:block/bell",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-block.json",
+  "prompt_sha256": "b9787d55f0149c41a72723f67c46ae1c2c91d77bf93224e1658676b17bb6ff6e",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "minecraft:block/bell_bottom",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/brass.json",
+      "7cd984435f6cf55e65b262703adee9b44398d34dac67680a30edf5db7e502123"
+    ],
+    [
+      "material",
+      "materials/forged_iron.json",
+      "5f37adbc6eb5eac70f7d392fa67fe2ffe724f1e4074a74facb3db9e632442468"
+    ],
+    [
+      "family",
+      "families/architecture.furnishing.json",
+      "b4fac39c09db5467cd04cdf7daa44bf66bae816da821c394fedfab45daed63b1"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/block/bell.json",
+      "69ad34722b53af11bd58aea4e9f822239becfd4b9f3a3fd0e77e68b5d379ffb1"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/block/bell.json",
+      "fda2685f6ef83e65718161c5180a7ab855092f21185b0a76ae8242bdad429fee"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/block/bell.json",
+      "543ea0a9d7a0df705d72440712ab80fe195ec29f28a5b574da3d8c1bb116fb90"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/block/bell.json",
+      "062e9214f4b752d9a8608b12d1bb4cf48c14f74082f9b89c847fee48c6b0311a"
+    ]
+  ],
+  "saved": "2026-12-24T15:32:18",
+  "sha256": "37a4f8962a8b80d5c1ea1d95152a01e9157e3b9d33a5ad3e59a85d68d340f228",
+  "sheet": "minecraft-block-architecture.furnishing-guided-001",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:block/bell_bottom",
+  "tint": false,
+  "wrap": false
+}

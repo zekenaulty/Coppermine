@@ -1,0 +1,95 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.0,
+  "canvas": "2048x2048",
+  "cell": 8,
+  "cell_sha256": "221524f858391473352b18e790173918da7ac65f5caa60372fc8f2327aa735e9",
+  "checks": {
+    "dark_intrusion": 0.0011,
+    "magenta": 0.0
+  },
+  "crop": [
+    703,
+    1385,
+    1343,
+    2025
+  ],
+  "grid": "3x3",
+  "job": "8a38f025ac1aaad4a11b61a3b8de98c4959a2a5a3a112f626b87921f848e5a22",
+  "kind": "guided",
+  "layout": "traced: enlarged coppermine:block/storage/netherite_barrel_side from coppermine",
+  "object": "coppermine:block/netherite_barrel",
+  "origin": "coppermine",
+  "plan": "coppermine-block.json",
+  "prompt_sha256": "3b7da7f23596eb9286cd037c5c628d809a354990a1768902f4f5497349be7e0c",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "coppermine:block/storage/netherite_barrel_side",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/stained_timber.json",
+      "cc836f05ee98d210d80549aee51a5fa64954063a4a68d7028560dd6ff1fe588b"
+    ],
+    [
+      "material",
+      "materials/iron.json",
+      "a15bb43c4222acad11863976ba055ffc1dc1ff647170932a9b47be609a42c90e"
+    ],
+    [
+      "material",
+      "materials/andesite_alloy.json",
+      "9e630f713954d004f41b5a320b8c5ad8e560d5ecff1d574123218370e16201cf"
+    ],
+    [
+      "family",
+      "families/architecture.furnishing.json",
+      "b4fac39c09db5467cd04cdf7daa44bf66bae816da821c394fedfab45daed63b1"
+    ],
+    [
+      "object",
+      "descriptions/coppermine/block/netherite_barrel.json",
+      "a4ea7e1decc4b0c6ebe2e03820cc13e499b0e91e67e40fda536b49e9931ad7b1"
+    ],
+    [
+      "face",
+      "descriptions/coppermine/block/netherite_barrel.json",
+      "8ba85174d2dcafe5985e736ae2c212d4fa79a2b3ea78074d8192d11e5ad93b78"
+    ],
+    [
+      "preserve",
+      "descriptions/coppermine/block/netherite_barrel.json",
+      "386640b9269cebd5c79489ac463882f8e533779514317288af80f925a2590ace"
+    ],
+    [
+      "avoid",
+      "descriptions/coppermine/block/netherite_barrel.json",
+      "1e5847b5ffce75c7908e821be732de6028855ddc44ce9e27f83929170b1cec17"
+    ]
+  ],
+  "saved": "2026-12-23T09:47:36",
+  "sha256": "085703be7dfa81267a9d8b4dd93fc31bc4a33576d3da73f09a94dbffde806411",
+  "sheet": "coppermine-block-architecture.furnishing-guided-001",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "coppermine:block/storage/netherite_barrel_side",
+  "tint": false,
+  "wrap": false
+}

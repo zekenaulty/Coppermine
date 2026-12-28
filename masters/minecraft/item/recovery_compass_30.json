@@ -1,0 +1,96 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "canvas": "2048x2048",
+  "cell": 6,
+  "cell_sha256": "b87fd9bc9a01832d64334c3a7887c2a29fd9fd1dd402513e3b67ae6d76c7d8ca",
+  "checks": {
+    "dark_intrusion": 0.0313,
+    "grid": 1.02,
+    "magenta": 0.0
+  },
+  "crop": [
+    1385,
+    703,
+    2025,
+    1343
+  ],
+  "grid": "3x3",
+  "job": "507a00e55de2354c73247ea96c559e1932ac75402a9ee18ff0530d20fb0227f2",
+  "kind": "silhouette",
+  "layout": "shape only: alpha of minecraft:item/recovery_compass_30 from minecraft_1.21.1_client.jar",
+  "object": "minecraft:item/recovery_compass_30",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-item.json",
+  "prompt_sha256": "b512a42da4ef493d3cacef52c2afc521f61fae1ee4dba786acc919e7e71d5683",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "minecraft:item/recovery_compass_30",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/iron.json",
+      "a15bb43c4222acad11863976ba055ffc1dc1ff647170932a9b47be609a42c90e"
+    ],
+    [
+      "material",
+      "materials/redstone.json",
+      "2a32cbff77877b3957547ed0dc7c29cf6eb8f5c701435fc885568bb32892712a"
+    ],
+    [
+      "material",
+      "materials/glass.json",
+      "313036c94a87301ce184c808fb3aceab8d705b0443b6d847d34d976d57330865"
+    ],
+    [
+      "family",
+      "families/items.goods.json",
+      "fe38228cf4e4ad37b7834be5edbae2daa6dca16654cdb88f0f900aab11ca3756"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/item/recovery_compass_30.json",
+      "bdc14cadae96e3f4bbdafb8883e254651a44e90da3adafe00f800122a91e3c45"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/item/recovery_compass_30.json",
+      "ca96ac7cca51ccd72593c60a4505a39ba7a155d95503aa3652074cbcbee17007"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/item/recovery_compass_30.json",
+      "9f764c6438e8781e8117182d52a45b4395f8064b66acf7e9327d20c344127e4b"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/item/recovery_compass_30.json",
+      "cd05252b1d13ce7c375a019319933619f4e78f14758488ee3586b3702842443b"
+    ]
+  ],
+  "saved": "2026-12-24T06:51:54",
+  "sha256": "d06d2148cd377f4ef3070da3fa6038e93516c6397e963920bc75e55047b649bc",
+  "sheet": "minecraft-item-items.goods-silhouette-026",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:item/recovery_compass_30",
+  "tint": false,
+  "wrap": false
+}

@@ -1,0 +1,86 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "canvas": "2048x2048",
+  "cell": 4,
+  "cell_sha256": "b7d6d4903f074053c81ad5335585c224d1937441019b47335e61621f40c7fbc2",
+  "checks": {
+    "dark_intrusion": 0.0001,
+    "grid": 1.22,
+    "magenta": 0.0
+  },
+  "crop": [
+    21,
+    703,
+    661,
+    1343
+  ],
+  "grid": "3x3",
+  "job": "9b82858a321994df24f466b7fd233dcacef11ef10ea2d754890b1cc21355a618",
+  "kind": "silhouette",
+  "layout": "shape only: alpha of create:item/brass_ingot from create-1.21.1-6.0.10.jar",
+  "object": "create:item/brass_ingot",
+  "origin": "create-1.21.1-6.0.10.jar",
+  "plan": "create-item.json",
+  "prompt_sha256": "75e47d49e732dae076b78a5c191b1a3388456ec19d62a32d6116c55aef0d3ba0",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "create:item/brass_ingot",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/brass.json",
+      "7cd984435f6cf55e65b262703adee9b44398d34dac67680a30edf5db7e502123"
+    ],
+    [
+      "family",
+      "families/items.materials.json",
+      "107e0f7a7ddf955e0cffa23af6cda7b90806cc68bdf57684f43850e7cf123506"
+    ],
+    [
+      "object",
+      "descriptions/create/item/brass_ingot.json",
+      "44b7a3bd72d26c5f1c7c127a3597606086968505abf251aeb2996e23b6f720e2"
+    ],
+    [
+      "face",
+      "descriptions/create/item/brass_ingot.json",
+      "b64306b61159a8888a391633e6fa79a25a7c15f9cfab00e5f20d43e884a49d9b"
+    ],
+    [
+      "preserve",
+      "descriptions/create/item/brass_ingot.json",
+      "1112c1952685827d52a21d3b0f8e0b1c1b8841fbd529aed56dc9c16372a44d1d"
+    ],
+    [
+      "avoid",
+      "descriptions/create/item/brass_ingot.json",
+      "486a7907ed1b75977caac144fc6e4050c6f324dc004a2209e09c3fa9e9b9bce2"
+    ]
+  ],
+  "saved": "2026-12-23T16:12:33",
+  "sha256": "4d3e0e07bee6ffdfbdc2f90e024c529c7c0011254f49319dbb53ffdfa599f4bc",
+  "sheet": "create-item-items.materials-silhouette-001",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "create:item/brass_ingot",
+  "tint": false,
+  "wrap": false
+}

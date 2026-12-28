@@ -1,0 +1,75 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "checks": {
+    "dark_intrusion": 0.0123,
+    "grid": 1.73,
+    "magenta": 0.0
+  },
+  "job": "aba4900873b9cbd7f2d3a88a6d3c0144cfe50c3cb62149c05f99c704dd4fc659",
+  "kind": "guided",
+  "layout": "traced: enlarged minecraft:entity/chest/ender from minecraft_1.21.1_client.jar",
+  "object": "minecraft:entity/chest/ender",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-entity.json",
+  "prompt_sha256": "d00aa97e3390e03eb92568066069084f0ac4a49bff0620dbcb6f6baee2fbac78",
+  "resource": "minecraft:entity/chest/ender",
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#guided",
+      "3f57f47f239a113544ec42e3dd07019791f21122994a3e420e15028c64f8c95c"
+    ],
+    [
+      "material",
+      "materials/slate.json",
+      "74ae63240dd73d6d03b8dc88e27246aae9b43db6d9ff929239b7ac1e9009af45"
+    ],
+    [
+      "material",
+      "materials/crystal.json",
+      "830df3c362afe37f2fc0fb71c7b6f6d723b1dedb456305ee41b9aeb46ba4e59d"
+    ],
+    [
+      "family",
+      "families/architecture.models.json",
+      "9b853edef624dcfe71a726f25365e4561a1baae2a2cfd9216b02727bfd6e30e0"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/entity/chest/ender.json",
+      "fa74c6fdb903627bec1964a55f9b577e5ffd6322bde7246b08ce35ced3557b89"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/entity/chest/ender.json",
+      "86b90a7d190c5123dc0180765242b6853b9174fa3767718390cc4a62dbfa048d"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/entity/chest/ender.json",
+      "f8b538822ab978ef44fceaf38414d098787ee2fe63cd0e3cc908d6c65fd707e1"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/entity/chest/ender.json",
+      "9e728aaa56b057b997c4eda5209d746c852c1a2dde820a87129baa761a72cdf4"
+    ]
+  ],
+  "saved": "2026-12-24T01:09:02",
+  "sha256": "39ea3df5acab7d11f2124103a073c49b62bd004becb1f3c7d252c9c0228380df",
+  "size": [
+    1024,
+    1024
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:entity/chest/ender",
+  "tint": false,
+  "wrap": false
+}

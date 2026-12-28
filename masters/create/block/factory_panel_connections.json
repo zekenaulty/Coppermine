@@ -1,0 +1,91 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "canvas": "2048x2048",
+  "cell": 2,
+  "cell_sha256": "4cf2701d36fecae9fb3cb110f9c654200b056acf4999a568e3f457774f7e5526",
+  "checks": {
+    "dark_intrusion": 0.0273,
+    "grid": 2.2,
+    "magenta": 0.0
+  },
+  "crop": [
+    703,
+    21,
+    1343,
+    661
+  ],
+  "grid": "3x3",
+  "job": "2af9e14de11d5f310e38e0263e653b01daaf62de835fe720e4dd8cc3f5f8dbbd",
+  "kind": "guided",
+  "layout": "traced: enlarged create:block/factory_panel_connections from create-1.21.1-6.0.10.jar",
+  "object": "create:block/factory_panel_connections",
+  "origin": "create-1.21.1-6.0.10.jar",
+  "plan": "create-block.json",
+  "prompt_sha256": "33c0f6e60f6fc301875cc474124c28d255facc05a2713839f430a841911a665e",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "create:block/factory_panel_connections",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/andesite_alloy.json",
+      "9e630f713954d004f41b5a320b8c5ad8e560d5ecff1d574123218370e16201cf"
+    ],
+    [
+      "material",
+      "materials/iron.json",
+      "a15bb43c4222acad11863976ba055ffc1dc1ff647170932a9b47be609a42c90e"
+    ],
+    [
+      "family",
+      "families/mechanisms.redstone.json",
+      "3c5cd321feec61eb2db3dfe00bfbbda18566113eefe8ee6f5a7023bc8d837c9c"
+    ],
+    [
+      "object",
+      "descriptions/create/block/factory_panel_connections.json",
+      "0483f84439ea1d93ea485118cc0e7f594c5f092750ba01f548659c10a37ebc70"
+    ],
+    [
+      "face",
+      "descriptions/create/block/factory_panel_connections.json",
+      "69cf97c9bfbf2ababbfd36486073da8468d502ef18e6ec2dd3c44ab528bde8e7"
+    ],
+    [
+      "preserve",
+      "descriptions/create/block/factory_panel_connections.json",
+      "cbcd563fbe080fccf9de22b22142014bedab62f22121f5aafa03fbe327162173"
+    ],
+    [
+      "avoid",
+      "descriptions/create/block/factory_panel_connections.json",
+      "f4cffb645125ed02aa23fb4bfe591f4090faf0fc1dad7794ef1334e0b9baef90"
+    ]
+  ],
+  "saved": "2026-12-23T15:44:56",
+  "sha256": "d844a2e7b1d29d688c73c1a84c0178235d9ae2c63f93e46288f29893fff4a2e1",
+  "sheet": "create-block-mechanisms.redstone-guided-003",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "create:block/factory_panel_connections",
+  "tint": false,
+  "wrap": false
+}

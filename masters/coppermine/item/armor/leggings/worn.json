@@ -1,0 +1,86 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.0,
+  "canvas": "2048x2048",
+  "cell": 8,
+  "cell_sha256": "c3793a80756dd66ea8d2305590d226998d65f993ddc4ba10027a8402acdeb5c1",
+  "checks": {
+    "dark_intrusion": 0.0,
+    "grid": 0.96,
+    "magenta": 0.0
+  },
+  "crop": [
+    703,
+    1385,
+    1343,
+    2025
+  ],
+  "grid": "3x3",
+  "job": "b32616f888d87d7f645703593507bee761b136125f4b54f11aae541c3d856f0e",
+  "kind": "silhouette",
+  "layout": "shape only: alpha of coppermine:item/armor/leggings/worn from coppermine",
+  "object": "coppermine:item/armor/leggings/worn",
+  "origin": "coppermine",
+  "plan": "coppermine-item.json",
+  "prompt_sha256": "db47bd76789c92876ecbba8b495d56ffed0534a32f82b2a8ee1b7b1c7ea5bda4",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "coppermine:item/armor/leggings/worn",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/copper.json",
+      "11cdc0138aafca9f29cfa4e3bd57747be637ee9d6fa6a784d16d8dd0fb8269bd"
+    ],
+    [
+      "family",
+      "families/items.wearables.json",
+      "158247b0675dbbe9b8158d2936a1c8b7a9e54adc48a312845c01b7722c99c2c2"
+    ],
+    [
+      "object",
+      "descriptions/coppermine/item/armor/leggings/worn.json",
+      "cfb9ca9cbc3869bb12ae094bc6f38fd3ad50a4a2dfee1de901f7f0ca43e3b9f4"
+    ],
+    [
+      "face",
+      "descriptions/coppermine/item/armor/leggings/worn.json",
+      "28d9e0c91c4599041cdf5d79b7b2efc4e2af058741e64ef513641f9f0fd48872"
+    ],
+    [
+      "preserve",
+      "descriptions/coppermine/item/armor/leggings/worn.json",
+      "3c0b10529e22c4857322934824ee815390c588e082c52fbb70060c37dfac0265"
+    ],
+    [
+      "avoid",
+      "descriptions/coppermine/item/armor/leggings/worn.json",
+      "e459b669a5de1bd29a5a7a5880eb0c7ff8d53f45318418d610b62f4a29f5413a"
+    ]
+  ],
+  "saved": "2026-12-23T16:02:15",
+  "sha256": "fb94a697fcab823a919e90bcb44da12de8cc659aaf25c03264d32b25aaa2656b",
+  "sheet": "coppermine-item-items.wearables-silhouette-009",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "coppermine:item/armor/leggings/worn",
+  "tint": false,
+  "wrap": false
+}

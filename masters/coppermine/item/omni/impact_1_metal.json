@@ -1,0 +1,86 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.0,
+  "canvas": "2048x2048",
+  "cell": 3,
+  "cell_sha256": "b42dee17827bc32619f14fefe8a0f8f09e0c6c6c91eb42628aaa6379dfbdc1ec",
+  "checks": {
+    "dark_intrusion": 0.0,
+    "grid": 1.14,
+    "magenta": 0.0
+  },
+  "crop": [
+    1385,
+    21,
+    2025,
+    661
+  ],
+  "grid": "3x3",
+  "job": "1c46ca0e9bdd71ed46eb25a83ae66e0b782d6cbc6dc48f1ba8774e4d3abd1763",
+  "kind": "silhouette",
+  "layout": "shape only: alpha of coppermine:item/omni/impact_1_metal from coppermine",
+  "object": "coppermine:item/omni/impact_1_metal",
+  "origin": "coppermine",
+  "plan": "coppermine-item.json",
+  "prompt_sha256": "792270b63fb7d688e582ee8aebd3283a1db02dc314723bd3f97673875753b101",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "coppermine:item/omni/impact_1_metal",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/forged_iron.json",
+      "5f37adbc6eb5eac70f7d392fa67fe2ffe724f1e4074a74facb3db9e632442468"
+    ],
+    [
+      "family",
+      "families/effects.overlay.json",
+      "64e6d500912b31fbd835baeab4e726a3ff973447feca8d373a80f7dc0fb88e1c"
+    ],
+    [
+      "object",
+      "descriptions/coppermine/item/omni/impact_1_metal.json",
+      "503481577219b8e3b3c0d9d9fa849ee9daf40ccfb2db20211c4e8ce4acd2d767"
+    ],
+    [
+      "face",
+      "descriptions/coppermine/item/omni/impact_1_metal.json",
+      "0288b3499df5bf43356ce0d98c24c9ded0b966db381a5b833574d6aeed272d0e"
+    ],
+    [
+      "preserve",
+      "descriptions/coppermine/item/omni/impact_1_metal.json",
+      "315a64cc610bf19439d53416b0eb1c45048ff4cc029c60084340b02e8b48f196"
+    ],
+    [
+      "avoid",
+      "descriptions/coppermine/item/omni/impact_1_metal.json",
+      "9cfaa9bcb51ed9ba75e1b26f56b8e8e33a50d39bb742e8fb1e1a9d42f652226c"
+    ]
+  ],
+  "saved": "2026-12-23T16:00:41",
+  "sha256": "f63c5f1dd7d6f1eb1d416e0255eaede24576790019c4ab7cf8100bd77aea9df9",
+  "sheet": "coppermine-item-effects.overlay-silhouette-001",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "coppermine:item/omni/impact_1_metal",
+  "tint": true,
+  "wrap": false
+}

@@ -1,0 +1,86 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "canvas": "2048x2048",
+  "cell": 2,
+  "cell_sha256": "39126285f48983767457aa05a0ec76493a609feddd8962312c19b41f785f8f3e",
+  "checks": {
+    "dark_intrusion": 0.0004,
+    "grid": 1.04,
+    "magenta": 0.0
+  },
+  "crop": [
+    703,
+    21,
+    1343,
+    661
+  ],
+  "grid": "3x3",
+  "job": "05454addd8d050c849a50ddb95e125bc911a6cc6a7b633a75cb011408ed7d331",
+  "kind": "silhouette",
+  "layout": "shape only: alpha of minecraft:item/netherite_ingot from minecraft_1.21.1_client.jar",
+  "object": "minecraft:item/netherite_ingot",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-item.json",
+  "prompt_sha256": "f865edfa26672b4f1a3da07be19fe6906e71dedda3e78860ac4c5684301b05a5",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "minecraft:item/netherite_ingot",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/forged_iron.json",
+      "5f37adbc6eb5eac70f7d392fa67fe2ffe724f1e4074a74facb3db9e632442468"
+    ],
+    [
+      "family",
+      "families/items.materials.json",
+      "107e0f7a7ddf955e0cffa23af6cda7b90806cc68bdf57684f43850e7cf123506"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/item/netherite_ingot.json",
+      "d18b5876ed244d138b8f34fdb71d6a424953f6b1235ac3fb5f1e102796006fa3"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/item/netherite_ingot.json",
+      "2210939337b600978bb86037c638832eafb4d018288122a0540105537c8b39ad"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/item/netherite_ingot.json",
+      "5da2675d83f4e3a2469d124114087ad721d86b2755ac3bb0840ba1d175a22aee"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/item/netherite_ingot.json",
+      "4b4b83f6f5c94bd78b8c6aff42d3a0387bddd2b462e7d97e25159cc391eeb4e9"
+    ]
+  ],
+  "saved": "2026-12-24T06:52:33",
+  "sha256": "73950782c636288cb8407995729188851af1652ecd0bf97a2c4b507bb3a746fb",
+  "sheet": "minecraft-item-items.materials-silhouette-006",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:item/netherite_ingot",
+  "tint": false,
+  "wrap": false
+}

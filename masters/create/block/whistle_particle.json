@@ -1,0 +1,90 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "canvas": "2048x2048",
+  "cell": 6,
+  "cell_sha256": "9e5085a2e591ab47a1c4e8aef9caf9b59d3c9eb248a853303328a07d7c67b110",
+  "checks": {
+    "dark_intrusion": 0.0001,
+    "magenta": 0.0
+  },
+  "crop": [
+    1385,
+    703,
+    2025,
+    1343
+  ],
+  "grid": "3x3",
+  "job": "6fc218d58e79acce21c121380edd4cf8c3f973deca393a733ac659a6e89ae8de",
+  "kind": "guided",
+  "layout": "traced: enlarged create:block/whistle_particle from create-1.21.1-6.0.10.jar",
+  "object": "create:block/whistle_particle",
+  "origin": "create-1.21.1-6.0.10.jar",
+  "plan": "create-block.json",
+  "prompt_sha256": "5936ab3a39cafac0ed6cffa6b604d97e37a567073766246a74cccd2c2a107e0b",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "create:block/whistle_particle",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/gold.json",
+      "232afbfb7dbbad948613f6d9028fa93c20896f933cd7dd8304086c84c57090d0"
+    ],
+    [
+      "material",
+      "materials/fired_clay.json",
+      "b9b024f72620a2bbc780eef4c87b2933929fc39eebeed9978cc8c9d7c77e5e51"
+    ],
+    [
+      "family",
+      "families/effects.overlay.json",
+      "64e6d500912b31fbd835baeab4e726a3ff973447feca8d373a80f7dc0fb88e1c"
+    ],
+    [
+      "object",
+      "descriptions/create/block/whistle_particle.json",
+      "3caa34b8859c3b923e3be75a79897e1c52f41e5a07c6e7f9b495c62d46bb8aa7"
+    ],
+    [
+      "face",
+      "descriptions/create/block/whistle_particle.json",
+      "a06efbc2ba06304a324d62b769899c6a075df251b495bd066de081b5d0d6b773"
+    ],
+    [
+      "preserve",
+      "descriptions/create/block/whistle_particle.json",
+      "8bfdd30729444f612c35b7913ae6adf99bc577fedd9a7490f94c2e12bddb867a"
+    ],
+    [
+      "avoid",
+      "descriptions/create/block/whistle_particle.json",
+      "036736ec5961fdc47c3edc3469fb3f592beab69a38f7afeca3c9018a164014c5"
+    ]
+  ],
+  "saved": "2026-12-23T13:49:24",
+  "sha256": "690ba53503e9fa2e0b244d49dae9bdc2986842991e1cec3d486148ac5c424279",
+  "sheet": "create-block-effects.overlay-guided-001",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "create:block/whistle_particle",
+  "tint": false,
+  "wrap": false
+}

@@ -1,0 +1,72 @@
+{
+  "alpha": true,
+  "anchors": [
+    "minecraft:entity/decorated_pot/decorated_pot_side"
+  ],
+  "calibrate": 0.6,
+  "checks": {
+    "dark_intrusion": 0.0,
+    "grid": 3.76,
+    "magenta": 0.0
+  },
+  "job": "b3f14b1740adcbcf8444c592393c5e20387781c4be6d3b327432646d65442219",
+  "kind": "guided",
+  "layout": "traced: enlarged minecraft:entity/decorated_pot/shelter_pottery_pattern from minecraft_1.21.1_client.jar",
+  "object": "minecraft:entity/decorated_pot/shelter_pottery_pattern",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-entity.json",
+  "prompt_sha256": "fcde5942bda7cfc62f7dbc6a6522475c1b7f57db83fc93333d674ece02f662f8",
+  "resource": "minecraft:entity/decorated_pot/shelter_pottery_pattern",
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#guided",
+      "3f57f47f239a113544ec42e3dd07019791f21122994a3e420e15028c64f8c95c"
+    ],
+    [
+      "material",
+      "materials/fired_clay.json",
+      "b9b024f72620a2bbc780eef4c87b2933929fc39eebeed9978cc8c9d7c77e5e51"
+    ],
+    [
+      "family",
+      "families/architecture.models.json",
+      "9b853edef624dcfe71a726f25365e4561a1baae2a2cfd9216b02727bfd6e30e0"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/entity/decorated_pot/shelter_pottery_pattern.json",
+      "7953fa24265311107bd068c9b8dd9cd123b4de5af3788361f080402d043f1e08"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/entity/decorated_pot/shelter_pottery_pattern.json",
+      "a9cfc847c78ab8eb5453589053e07b17df42e88f4e0d3cdca47b7a71cbf237f6"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/entity/decorated_pot/shelter_pottery_pattern.json",
+      "c627f04d484ecae75dec321cf2cf72edf21cb9e2fc8ce33a27112a005272cd03"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/entity/decorated_pot/shelter_pottery_pattern.json",
+      "0c4d7f1caf29f7fbd40b3a0eaa2e55e3c899527f0e0ce34f3a676591225419bb"
+    ]
+  ],
+  "saved": "2026-12-24T01:13:00",
+  "sha256": "d46275f8ec29693bc437ad9396f14bf086d5cb4778bb192348d9e389b2efcc17",
+  "size": [
+    1024,
+    1024
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:entity/decorated_pot/shelter_pottery_pattern",
+  "tint": false,
+  "wrap": false
+}

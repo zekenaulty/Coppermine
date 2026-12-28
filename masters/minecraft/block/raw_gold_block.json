@@ -1,0 +1,75 @@
+{
+  "alpha": false,
+  "anchors": [],
+  "calibrate": 0.6,
+  "checks": {
+    "dark_intrusion": 0.0,
+    "grid": 1.05,
+    "magenta": 0.0
+  },
+  "job": "fc4704eeac67f7f256b55ef633c79cda8e46d0e28e4e1d91e9a7fd68678de815",
+  "kind": "guided",
+  "layout": "traced: enlarged minecraft:block/raw_gold_block from minecraft_1.21.1_client.jar",
+  "object": "minecraft:block/raw_gold_block",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-block.json",
+  "prompt_sha256": "f72a388182db972f380a8dbf849cde6d15c93e259a6d5820e4087373a7bb94ac",
+  "resource": "minecraft:block/raw_gold_block",
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#guided",
+      "3f57f47f239a113544ec42e3dd07019791f21122994a3e420e15028c64f8c95c"
+    ],
+    [
+      "material",
+      "materials/gold.json",
+      "232afbfb7dbbad948613f6d9028fa93c20896f933cd7dd8304086c84c57090d0"
+    ],
+    [
+      "material",
+      "materials/stone.json",
+      "9cc35d0428ad8bf0c2bc84b261fc7c89c9757f4251f243abce25e0fd00e4d516"
+    ],
+    [
+      "family",
+      "families/terrain.ore.json",
+      "ca5914b94996b19ec79a6d07d7cb38c986370a58067aa3a9371141aaaf971449"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/block/raw_gold_block.json",
+      "99555b97fd67b1257ee6945f9416c1eb331e925e8a78da5211754f6987e35581"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/block/raw_gold_block.json",
+      "6fc58f960dfecea1702133fe69574724c066771373b28ee766bba76cd43669c9"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/block/raw_gold_block.json",
+      "66e5a4399b06c5e3f1541449694f769e8293f821d644e25c9c2c8c73ee654c79"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/block/raw_gold_block.json",
+      "8edf57a20dfde5506d101b1c50f44fa0c24256d0ec2fa4f7400d583a62441abf"
+    ]
+  ],
+  "saved": "2026-12-24T14:32:22",
+  "sha256": "4d1297c8d1bd1c90415edfe86e4931af39fda4ff55f7ceedebc0cf82ae2901de",
+  "size": [
+    1024,
+    1024
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:block/raw_gold_block",
+  "tint": false,
+  "wrap": false
+}

@@ -1,0 +1,96 @@
+{
+  "alpha": false,
+  "anchors": [],
+  "calibrate": 0.5,
+  "canvas": "2048x2048",
+  "cell": 6,
+  "cell_sha256": "8ad74c2ccc71b33db6eb370dcb8d46192f7ccdb623c79ae7791fa919ecce57c6",
+  "checks": {
+    "dark_intrusion": 0.0255,
+    "grid": 2.39,
+    "magenta": 0.0
+  },
+  "crop": [
+    1385,
+    703,
+    2025,
+    1343
+  ],
+  "grid": "3x3",
+  "job": "8ada85b8d31065461476b043cfad6be94eaf427751b0e1abf5a268e92f4454d8",
+  "kind": "guided",
+  "layout": "traced: enlarged create:block/andesite_casing_piston from create-1.21.1-6.0.10.jar",
+  "object": "create:block/andesite_casing_piston",
+  "origin": "create-1.21.1-6.0.10.jar",
+  "plan": "create-block.json",
+  "prompt_sha256": "b5d9440e52694f2635996247f327dcb3667e2b65d7fa7763b0257ee40b4fb6e1",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "create:block/andesite_casing_piston",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/andesite_alloy.json",
+      "9e630f713954d004f41b5a320b8c5ad8e560d5ecff1d574123218370e16201cf"
+    ],
+    [
+      "material",
+      "materials/brass.json",
+      "7cd984435f6cf55e65b262703adee9b44398d34dac67680a30edf5db7e502123"
+    ],
+    [
+      "material",
+      "materials/copper.json",
+      "11cdc0138aafca9f29cfa4e3bd57747be637ee9d6fa6a784d16d8dd0fb8269bd"
+    ],
+    [
+      "family",
+      "families/machinery.create.json",
+      "3f47bc5351c05e1d916dc482f2c20c0346b12ff5a69e7636f55d15e1095f4cd8"
+    ],
+    [
+      "object",
+      "descriptions/create/block/andesite_casing_piston.json",
+      "279e7d1a7390f72b931f88960b1c5d98c4e9e7f5730e6cffe08b7cc20654942b"
+    ],
+    [
+      "face",
+      "descriptions/create/block/andesite_casing_piston.json",
+      "ba0cbc1e7003121ef01a576fa8670104a9ea737227aecfbfdb62723beca57850"
+    ],
+    [
+      "preserve",
+      "descriptions/create/block/andesite_casing_piston.json",
+      "993594a96ca76613bab489cd84c3e2d51363d5eb4618163b5e11f080b44e0c7f"
+    ],
+    [
+      "avoid",
+      "descriptions/create/block/andesite_casing_piston.json",
+      "230886695b92294a84d6018ab4dd68cb4bf4016610b88ccae2e692e6adf89aab"
+    ]
+  ],
+  "saved": "2026-12-23T15:42:58",
+  "sha256": "840993804a667d3c83ab311d3ee242fefaa0f0b8e602e4a30ae056494bb06b57",
+  "sheet": "create-block-machinery.create-guided-001",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "create:block/andesite_casing_piston",
+  "tint": false,
+  "wrap": false
+}

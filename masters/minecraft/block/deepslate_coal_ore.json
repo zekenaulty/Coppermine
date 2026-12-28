@@ -1,0 +1,70 @@
+{
+  "alpha": false,
+  "anchors": [],
+  "calibrate": 0.6,
+  "checks": {
+    "dark_intrusion": 0.0153,
+    "grid": 1.09,
+    "magenta": 0.0
+  },
+  "job": "5702a142c2b5325bb5f57f6adae6260bed345bc37273233d7bd4d70b26f71901",
+  "kind": "guided",
+  "layout": "traced: enlarged minecraft:block/deepslate_coal_ore from minecraft_1.21.1_client.jar",
+  "object": "minecraft:block/deepslate_coal_ore",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-block.json",
+  "prompt_sha256": "504d94f40200a9cdeb1b9e0f673a342dfdbb14a43cd1503d61c553a3fe467f72",
+  "resource": "minecraft:block/deepslate_coal_ore",
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#guided",
+      "3f57f47f239a113544ec42e3dd07019791f21122994a3e420e15028c64f8c95c"
+    ],
+    [
+      "material",
+      "materials/slate.json",
+      "74ae63240dd73d6d03b8dc88e27246aae9b43db6d9ff929239b7ac1e9009af45"
+    ],
+    [
+      "family",
+      "families/terrain.ore.json",
+      "ca5914b94996b19ec79a6d07d7cb38c986370a58067aa3a9371141aaaf971449"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/block/deepslate_coal_ore.json",
+      "a23fbb4519a85fd85f138647c06922986d125637f0429722be22a4a2aad812f7"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/block/deepslate_coal_ore.json",
+      "e2897b8ff41e87b1a39e875a19e661b1793e6948815ecf3a2250d7918e88ac4e"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/block/deepslate_coal_ore.json",
+      "1401495a779c25594a1d2be95287830713e142fc25ff416fda68c5bbfdfe5917"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/block/deepslate_coal_ore.json",
+      "830c7c73b37894098ad0283b8ca415aa398bdbdf3c92f667b6b82896035c3000"
+    ]
+  ],
+  "saved": "2026-12-24T13:26:12",
+  "sha256": "8da689cee02075b057856c7f1ce6a818834d4b85ab672b9effba2d3ead09849e",
+  "size": [
+    1024,
+    1024
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:block/deepslate_coal_ore",
+  "tint": false,
+  "wrap": false
+}

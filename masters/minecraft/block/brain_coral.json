@@ -1,0 +1,72 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "checks": {
+    "cover": 1.281,
+    "dark_intrusion": 0.0,
+    "grid": 1.25,
+    "magenta": 0.0
+  },
+  "job": "63f723c7ab81c1a1b5d0063e88d8e201630300a03e206c9c18208dbb4143d38d",
+  "kind": "silhouette",
+  "layout": "shape only: alpha of minecraft:block/brain_coral from minecraft_1.21.1_client.jar",
+  "object": "minecraft:block/brain_coral",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-block.json",
+  "prompt_sha256": "b0c27ed2308efc6a275f15dadc5f00f5eb000bb2f2a5f9e2c4752c33b144e922",
+  "resource": "minecraft:block/brain_coral",
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#silhouette",
+      "22c2c27e0e11e7b66cb0e124b911e1a4cb34a2c7320eac7053bae8260ee878a8"
+    ],
+    [
+      "material",
+      "materials/organic.json",
+      "3f65a9e51304f74fc3789e2ec15919faa3f857d4358f4325303ca1fb5de6adf2"
+    ],
+    [
+      "family",
+      "families/flora.plants.json",
+      "c627ca4b7b2aae1f7cb1ba376ae57b44248b860c13ed221521cc6c6b14973d3c"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/block/brain_coral.json",
+      "0409bc5e41b25c43255f88721320789bef8fe2f9f1a06697ffb6988896c7bf84"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/block/brain_coral.json",
+      "0000f2df96caf18b409927fb45711783d21644046a2027d8e9ae725a957a15c6"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/block/brain_coral.json",
+      "44fbf7e11eaca8943a036c35d39bac99f4d25523b8a2ea8377508c8fe389351e"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/block/brain_coral.json",
+      "292f6fffbe3237ce1e8f3ad06f898bf7da0b55cd0b8451d17a13b30a57b09604"
+    ]
+  ],
+  "saved": "2026-12-24T12:45:06",
+  "sha256": "cc17e6c0b45667effa5eea6b99a8423af53cfe805d27947be6938a5b155d7b28",
+  "size": [
+    1024,
+    1024
+  ],
+  "sprite": true,
+  "style": "copper-canvas",
+  "target": "minecraft:block/brain_coral",
+  "tint": false,
+  "wrap": false
+}

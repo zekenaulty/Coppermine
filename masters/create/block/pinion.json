@@ -1,0 +1,95 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.5,
+  "canvas": "2048x2048",
+  "cell": 5,
+  "cell_sha256": "c9ed8f7bf4d75474778b13d720994de973b8e07242142aaf2ebfdb84b55d3993",
+  "checks": {
+    "dark_intrusion": 0.0082,
+    "magenta": 0.0
+  },
+  "crop": [
+    703,
+    703,
+    1343,
+    1343
+  ],
+  "grid": "3x3",
+  "job": "f4f16207ea85f8d910ae2f7aa920e3bd2374d27065b15d67906de655cb57fddb",
+  "kind": "guided",
+  "layout": "traced: enlarged create:block/pinion from create-1.21.1-6.0.10.jar",
+  "object": "create:block/pinion",
+  "origin": "create-1.21.1-6.0.10.jar",
+  "plan": "create-block.json",
+  "prompt_sha256": "fc2b82487b28c265b2eaf2cbb8aae59c9800c4ad642b04d123b5349a51beaf5c",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "create:block/pinion",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/honey_oak.json",
+      "da69e63520ac56dfcbf1c043d784b4164fdea0fbe13552fd5d06217a5379c88a"
+    ],
+    [
+      "material",
+      "materials/andesite_alloy.json",
+      "9e630f713954d004f41b5a320b8c5ad8e560d5ecff1d574123218370e16201cf"
+    ],
+    [
+      "material",
+      "materials/iron.json",
+      "a15bb43c4222acad11863976ba055ffc1dc1ff647170932a9b47be609a42c90e"
+    ],
+    [
+      "family",
+      "families/machinery.create.json",
+      "3f47bc5351c05e1d916dc482f2c20c0346b12ff5a69e7636f55d15e1095f4cd8"
+    ],
+    [
+      "object",
+      "descriptions/create/block/pinion.json",
+      "bb975026ba4bb31fac3f6dd8c53f4a04b908698eb36eb543686df89116c3144b"
+    ],
+    [
+      "face",
+      "descriptions/create/block/pinion.json",
+      "baffab9f3aad62f1817cea62a02f3a2f4bd9d57b769b0ddd8511e807991109bb"
+    ],
+    [
+      "preserve",
+      "descriptions/create/block/pinion.json",
+      "c2433e5b10f87c9c1caa8bedfdd9d62ad96a8b1c58d86f9d033fd5c94c2b9e1b"
+    ],
+    [
+      "avoid",
+      "descriptions/create/block/pinion.json",
+      "66bad27b661b4ac7eb2f3b38cc56cef0e32942b9df4df09957a13e4e66abcfb7"
+    ]
+  ],
+  "saved": "2026-12-23T13:51:00",
+  "sha256": "9629b0da8a01a438d6781a774548d10abc491aacf12d944d1bd30d1fbf2e7f6d",
+  "sheet": "create-block-machinery.create-guided-023",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "create:block/pinion",
+  "tint": false,
+  "wrap": false
+}

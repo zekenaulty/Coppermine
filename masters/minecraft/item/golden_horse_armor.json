@@ -1,0 +1,91 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "canvas": "2048x2048",
+  "cell": 8,
+  "cell_sha256": "bf40d7fcc1337d53331d82a7e6713ac25e93574dabe0b919a956a7cd5d89574e",
+  "checks": {
+    "dark_intrusion": 0.0052,
+    "grid": 1.52,
+    "magenta": 0.0
+  },
+  "crop": [
+    703,
+    1385,
+    1343,
+    2025
+  ],
+  "grid": "3x3",
+  "job": "deca2906386a8f6d23f3f36fca592bac806d5742c086662a8e6e6b900b34883f",
+  "kind": "silhouette",
+  "layout": "shape only: alpha of minecraft:item/golden_horse_armor from minecraft_1.21.1_client.jar",
+  "object": "minecraft:item/golden_horse_armor",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-item.json",
+  "prompt_sha256": "36265e033ee3240e02bfa178e5f40d069a928d70aed70aa08926326f42b8a324",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "minecraft:item/golden_horse_armor",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/gold.json",
+      "232afbfb7dbbad948613f6d9028fa93c20896f933cd7dd8304086c84c57090d0"
+    ],
+    [
+      "material",
+      "materials/leather.json",
+      "6cf481dbffede4207a65c52e0d076062e4d97ab6b3ef1265a7f700592181c1b3"
+    ],
+    [
+      "family",
+      "families/items.wearables.json",
+      "158247b0675dbbe9b8158d2936a1c8b7a9e54adc48a312845c01b7722c99c2c2"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/item/golden_horse_armor.json",
+      "78efd080db921d3a8e4a69b85d78b0e2a079e771b4b5ef538135b0245ab46352"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/item/golden_horse_armor.json",
+      "5cf0a644a790b18012991e9c6fc7f8b53f28e630bc9b642f526b6b017e525a9b"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/item/golden_horse_armor.json",
+      "e96043966f91d52dcc8ca8c3affdce3f0c7a4c6a8b7e70b8d55eedfa22da2425"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/item/golden_horse_armor.json",
+      "a6193fcf30410b7f9f6874e9f9e7aa2de2f4c7fda2217c813dabd89c8e8a34ea"
+    ]
+  ],
+  "saved": "2026-12-24T06:53:11",
+  "sha256": "f6e9a7ffde6d94d7ec231597e24ebb2b3b28cbe300662b9508f8a72bd0e51def",
+  "sheet": "minecraft-item-items.wearables-silhouette-002",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:item/golden_horse_armor",
+  "tint": false,
+  "wrap": false
+}

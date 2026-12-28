@@ -1,0 +1,70 @@
+{
+  "alpha": false,
+  "anchors": [],
+  "calibrate": 0.6,
+  "checks": {
+    "dark_intrusion": 0.0,
+    "grid": 1.73,
+    "magenta": 0.0
+  },
+  "job": "1eb45e311c33cbab58c958b054cc3f8c122c9c1d1f8d63fb260361babd2a723e",
+  "kind": "guided",
+  "layout": "traced: enlarged minecraft:block/stripped_spruce_log from minecraft_1.21.1_client.jar",
+  "object": "minecraft:block/stripped_spruce_log",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-block.json",
+  "prompt_sha256": "b1afe0bcf44faad77830687836baaf50f99fc60f9d57be87a147a351e180b890",
+  "resource": "minecraft:block/stripped_spruce_log",
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#guided",
+      "3f57f47f239a113544ec42e3dd07019791f21122994a3e420e15028c64f8c95c"
+    ],
+    [
+      "material",
+      "materials/bark.json",
+      "8b92b511c8b5e286307731781c29f2ff4f0524fb4796af0170ef4da597ac3b92"
+    ],
+    [
+      "material",
+      "materials/honey_oak.json",
+      "da69e63520ac56dfcbf1c043d784b4164fdea0fbe13552fd5d06217a5379c88a"
+    ],
+    [
+      "family",
+      "families/flora.wood.json",
+      "b01f1b0eadca96dbadcb371bb79218aa172bf9a9924ff0e68200b55725d308ea"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/block/stripped_spruce_log.json",
+      "7380ae23dbaaab4fff745ad8b529f60d87278ec17433732549b062464304d1b3"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/block/stripped_spruce_log.json",
+      "c5bfb0e5ef91f863b7a13d35c8c7fba03ebe7dcec8b47ffe96bf9e571f2a65f8"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/block/stripped_spruce_log.json",
+      "e8572d7c1cc2f02f82c864203d6d5e5366d11841c71e34f0be7dabe65604d069"
+    ]
+  ],
+  "saved": "2026-12-24T14:50:08",
+  "sha256": "04fd1e21f617d3667d42d1cc80a35c2ff894617035f7ad807ae7dd7558238d15",
+  "size": [
+    1024,
+    1024
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:block/stripped_spruce_log",
+  "tint": false,
+  "wrap": false
+}

@@ -1,0 +1,95 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.5,
+  "canvas": "2048x2048",
+  "cell": 8,
+  "cell_sha256": "c8aaa1fee851b8ce84962edbc2f58949b3593295e8efb2faa0433f58a1ab981c",
+  "checks": {
+    "dark_intrusion": 0.0037,
+    "magenta": 0.0
+  },
+  "crop": [
+    703,
+    1385,
+    1343,
+    2025
+  ],
+  "grid": "3x3",
+  "job": "50d1088ffc36333ff9ea3a639346ebfc79eec5a5f247a8b971c83a273908ebbb",
+  "kind": "guided",
+  "layout": "traced: enlarged create:block/spout_nozzle from create-1.21.1-6.0.10.jar",
+  "object": "create:block/spout",
+  "origin": "create-1.21.1-6.0.10.jar",
+  "plan": "create-block.json",
+  "prompt_sha256": "555af7bf0bc7aa44e10ede9b915ee36e5f3c0ec4a00dffe95383ba49f199e8db",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "create:block/spout_nozzle",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/copper.json",
+      "11cdc0138aafca9f29cfa4e3bd57747be637ee9d6fa6a784d16d8dd0fb8269bd"
+    ],
+    [
+      "material",
+      "materials/andesite_alloy.json",
+      "9e630f713954d004f41b5a320b8c5ad8e560d5ecff1d574123218370e16201cf"
+    ],
+    [
+      "material",
+      "materials/iron.json",
+      "a15bb43c4222acad11863976ba055ffc1dc1ff647170932a9b47be609a42c90e"
+    ],
+    [
+      "family",
+      "families/machinery.create.json",
+      "3f47bc5351c05e1d916dc482f2c20c0346b12ff5a69e7636f55d15e1095f4cd8"
+    ],
+    [
+      "object",
+      "descriptions/create/block/spout.json",
+      "fe5974b47464f4412b603edaa6e33a9fe68e1bd749651c0bd4c0617afaf67667"
+    ],
+    [
+      "face",
+      "descriptions/create/block/spout.json",
+      "6b5ce2c9a8787271cb577cf03cebb6e3780d8d9a4b273c1bb8f529deb0d128a1"
+    ],
+    [
+      "preserve",
+      "descriptions/create/block/spout.json",
+      "83697762d1b1f74bb0ab9c694078497264c036b464d9126207b931da69fec14e"
+    ],
+    [
+      "avoid",
+      "descriptions/create/block/spout.json",
+      "dcef6c0de2e6d40a67184748ea4bfbf57e03f40003007d7f8088507b9de0eed7"
+    ]
+  ],
+  "saved": "2026-12-23T13:51:30",
+  "sha256": "d0a2d08d8d59fac0f72697462144503ffa53c876498318ba6d0fe0a1cc8503ef",
+  "sheet": "create-block-machinery.create-guided-029",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "create:block/spout_nozzle",
+  "tint": false,
+  "wrap": false
+}

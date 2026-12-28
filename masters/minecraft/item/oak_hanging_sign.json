@@ -1,0 +1,75 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "checks": {
+    "dark_intrusion": 0.0059,
+    "grid": 0.89,
+    "magenta": 0.0
+  },
+  "job": "e6378ccfbf64ad344ded01149c2ce772397ec32d980075ac70b7dbe193b3fa77",
+  "kind": "silhouette",
+  "layout": "shape only: alpha of minecraft:item/oak_hanging_sign from minecraft_1.21.1_client.jar",
+  "object": "minecraft:block/oak_hanging_sign",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-block.json",
+  "prompt_sha256": "2b6af63f4c5a629c61ad0a429669732657c1f2aed96c0837406bc94782a5a027",
+  "resource": "minecraft:item/oak_hanging_sign",
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#silhouette",
+      "22c2c27e0e11e7b66cb0e124b911e1a4cb34a2c7320eac7053bae8260ee878a8"
+    ],
+    [
+      "material",
+      "materials/honey_oak.json",
+      "da69e63520ac56dfcbf1c043d784b4164fdea0fbe13552fd5d06217a5379c88a"
+    ],
+    [
+      "material",
+      "materials/forged_iron.json",
+      "5f37adbc6eb5eac70f7d392fa67fe2ffe724f1e4074a74facb3db9e632442468"
+    ],
+    [
+      "family",
+      "families/architecture.planks.json",
+      "5479b9891f9b4cd95c956c27971501eb7c2ac1a5dad1cf9dfc825b330147121f"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/block/oak_hanging_sign.json",
+      "145f5d3577f068d76ceb7d88150cb2e612e59ee36926b20b566746bea081ef16"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/block/oak_hanging_sign.json",
+      "c488d5f126097072288e1c562b4da50564b8368c0d7e4f84884da186e4c6304a"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/block/oak_hanging_sign.json",
+      "a077d08218c7e6d4407dee2b1d518c93c2486571926dda0ec949021211b0e2b4"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/block/oak_hanging_sign.json",
+      "adb58e6f66c73f462c4b0aaba20a240409d84af02d7bc6ad94ebaf6bc74eac14"
+    ]
+  ],
+  "saved": "2026-12-24T13:58:27",
+  "sha256": "e5af509d7722bb4dce95b24dcf6aafe9d02805e1b077179fb71a01e3a4f0c3aa",
+  "size": [
+    1024,
+    1024
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:item/oak_hanging_sign",
+  "tint": false,
+  "wrap": false
+}

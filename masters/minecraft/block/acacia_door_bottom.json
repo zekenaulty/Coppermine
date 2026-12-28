@@ -1,0 +1,80 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "checks": {
+    "dark_intrusion": 0.0007,
+    "grid": 2.07,
+    "magenta": 0.0
+  },
+  "job": "6eb667cbe8ecbe2f287099e3b67c4a81f9306b1284ec0fa8ee4cb17501fdbfd9",
+  "kind": "door",
+  "layout": "shape only: alpha of minecraft:block/acacia_door_bottom from minecraft_1.21.1_client.jar",
+  "object": "minecraft:block/acacia_door",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-block.json",
+  "prompt_sha256": "6ce0fabc361c404d9798eba5e558fa31120403e554ac4d80a37062ab736f58de",
+  "resource": "minecraft:block/acacia_door_bottom",
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#door_silhouette",
+      "aecad09e58b4aa24553d52efc9d256eff6536d1aae84f69ce9f45ffecdd3bad4"
+    ],
+    [
+      "material",
+      "materials/honey_oak.json",
+      "da69e63520ac56dfcbf1c043d784b4164fdea0fbe13552fd5d06217a5379c88a"
+    ],
+    [
+      "material",
+      "materials/stone.json",
+      "9cc35d0428ad8bf0c2bc84b261fc7c89c9757f4251f243abce25e0fd00e4d516"
+    ],
+    [
+      "family",
+      "families/architecture.doors.json",
+      "0a917ceeb7cd9783f9c8877a0e00198f55039c0befbe31c939802b02e076acf2"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/block/acacia_door.json",
+      "ec06f56019e9cc657ea356410483b12bc72ea90b6215a58e0105a708171d2bee"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/block/acacia_door.json",
+      "b0ec4389ce7e192c0da9d4e0120b4d82e27e71be921fcd1c58a81176ed121e03"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/block/acacia_door.json",
+      "31246df9c2c5f245e28f998dbdd757a133669ed1f88e81a3ae9750c6549bbd77"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/block/acacia_door.json",
+      "5b311a4e77af5a5cfdc689ce90311bddffe07cdd187a3e52aa4da3074c97d1e0"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/block/acacia_door.json",
+      "507a8f6e399dd2d1b146da49dca8300db7e575ac0c6564a9c11b2300de168fb4"
+    ]
+  ],
+  "saved": "2026-12-24T12:16:48",
+  "sha256": "6f6a26456d4de8c02d32e77cffc1586cc3cbb47d16b67c70b822850aade06b53",
+  "size": [
+    1024,
+    1024
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:block/acacia_door_top",
+  "tint": false,
+  "wrap": false
+}

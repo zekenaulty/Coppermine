@@ -1,0 +1,75 @@
+{
+  "alpha": false,
+  "anchors": [],
+  "calibrate": 0.6,
+  "checks": {
+    "dark_intrusion": 0.0,
+    "grid": 0.99,
+    "magenta": 0.0
+  },
+  "job": "1afbf33aebc5f7df61db708ccdcb749037cc466c880972e344b1134a28de75f5",
+  "kind": "guided",
+  "layout": "traced: enlarged minecraft:block/raw_iron_block from minecraft_1.21.1_client.jar",
+  "object": "minecraft:block/raw_iron_block",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-block.json",
+  "prompt_sha256": "b9a3ffa74df48ca9736cebfedbde0ebf4cae9cdfb73cdcdd3d92e263d0737ae8",
+  "resource": "minecraft:block/raw_iron_block",
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#guided",
+      "3f57f47f239a113544ec42e3dd07019791f21122994a3e420e15028c64f8c95c"
+    ],
+    [
+      "material",
+      "materials/stone.json",
+      "9cc35d0428ad8bf0c2bc84b261fc7c89c9757f4251f243abce25e0fd00e4d516"
+    ],
+    [
+      "material",
+      "materials/iron.json",
+      "a15bb43c4222acad11863976ba055ffc1dc1ff647170932a9b47be609a42c90e"
+    ],
+    [
+      "family",
+      "families/terrain.ore.json",
+      "ca5914b94996b19ec79a6d07d7cb38c986370a58067aa3a9371141aaaf971449"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/block/raw_iron_block.json",
+      "1d3664e5dee01a001a8a1d0cecb3126774b2cc5480fae4104c517c46efd3c28b"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/block/raw_iron_block.json",
+      "932d1f27106306e2e4ed461824989162649c3f8989c0e42a4ae71817499b3a54"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/block/raw_iron_block.json",
+      "c42e4b80ac6a03cfa75a31e21564bedeac9a7ad0f6a3f612518d46fbd7f517e5"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/block/raw_iron_block.json",
+      "458ae3cdacba47a1311f6e3918f2c63063d069aefae430a45b96e8413f2fdd62"
+    ]
+  ],
+  "saved": "2026-12-24T14:32:23",
+  "sha256": "1bcff1f605cd8782a522653a203e842b97ffe1a4cb40805e034f209b3a5b0b39",
+  "size": [
+    1024,
+    1024
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:block/raw_iron_block",
+  "tint": false,
+  "wrap": false
+}

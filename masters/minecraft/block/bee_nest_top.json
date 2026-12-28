@@ -1,0 +1,91 @@
+{
+  "alpha": false,
+  "anchors": [],
+  "calibrate": 0.6,
+  "canvas": "2048x2048",
+  "cell": 7,
+  "cell_sha256": "7e2d15027578f4a586fcb8a6fefe222c1cf5a2074eb7b9783ae3fbe2bdb9d79e",
+  "checks": {
+    "dark_intrusion": 0.0014,
+    "grid": 4.04,
+    "magenta": 0.0
+  },
+  "crop": [
+    21,
+    1385,
+    661,
+    2025
+  ],
+  "grid": "3x3",
+  "job": "7ff2f20bf8aef8631210d8dbf96ed67bc2b2da438391f779fb5ea2b72bab80e8",
+  "kind": "guided",
+  "layout": "traced: enlarged minecraft:block/bee_nest_top from minecraft_1.21.1_client.jar",
+  "object": "minecraft:block/bee_nest",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-block.json",
+  "prompt_sha256": "143a76c6935842685bcde5fda698eb004c745fbd638a7f83b77cbb4b07015958",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "minecraft:block/bee_nest_top",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/honey_oak.json",
+      "da69e63520ac56dfcbf1c043d784b4164fdea0fbe13552fd5d06217a5379c88a"
+    ],
+    [
+      "material",
+      "materials/organic.json",
+      "3f65a9e51304f74fc3789e2ec15919faa3f857d4358f4325303ca1fb5de6adf2"
+    ],
+    [
+      "family",
+      "families/flora.blocks.json",
+      "89fa0c4ce0cfc4144418614e37bde1e14ca9a168a49a7ceec01ccc1573f84435"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/block/bee_nest.json",
+      "19fe62f385dff0719a8587bc674807e6f798e61640e5b05b373ed7cbdae0abcd"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/block/bee_nest.json",
+      "fe6e327435b2e7f138f9885ae314f53a19e641317ce233ad8b37fc993039f658"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/block/bee_nest.json",
+      "f3bcb619029b8e6a159e49458c4b1343a0274775d3afbf8d3d3ae096963b17f1"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/block/bee_nest.json",
+      "fd3384e47f36ce41f80079846b3cff309e97a73fecf5420cb96d8fd4e0f748bd"
+    ]
+  ],
+  "saved": "2026-12-24T15:34:53",
+  "sha256": "a53b2274800b6815b28f6bbb22280ed2a9d71203ea13670dafe7afc0ba4e0bc1",
+  "sheet": "minecraft-block-flora.blocks-guided-001",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:block/bee_nest_top",
+  "tint": false,
+  "wrap": false
+}

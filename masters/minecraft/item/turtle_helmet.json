@@ -1,0 +1,86 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "canvas": "2048x2048",
+  "cell": 1,
+  "cell_sha256": "25d78f98858b56a691596a03f8af9cd00a55a5a86639c565d65825e86706d4d8",
+  "checks": {
+    "dark_intrusion": 0.0507,
+    "grid": 1.08,
+    "magenta": 0.0
+  },
+  "crop": [
+    21,
+    21,
+    661,
+    661
+  ],
+  "grid": "3x3",
+  "job": "a94d8f6d1e8fca6515ed8c3cf89f2625fddfec26315b93af56bb1983fc305681",
+  "kind": "silhouette",
+  "layout": "shape only: alpha of minecraft:item/turtle_helmet from minecraft_1.21.1_client.jar",
+  "object": "minecraft:item/turtle_helmet",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-item.json",
+  "prompt_sha256": "cc779082ce92066e61ea35afd320ef9e517682dff643218aa2e998d991254bc6",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "minecraft:item/turtle_helmet",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/organic.json",
+      "3f65a9e51304f74fc3789e2ec15919faa3f857d4358f4325303ca1fb5de6adf2"
+    ],
+    [
+      "family",
+      "families/items.wearables.json",
+      "158247b0675dbbe9b8158d2936a1c8b7a9e54adc48a312845c01b7722c99c2c2"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/item/turtle_helmet.json",
+      "7086243ff907b26c9bebd12e7524f757afd3fef7847ed31b8bcb70bd1ec31343"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/item/turtle_helmet.json",
+      "677ed2a5568eff0d3efc1b302116c7b62d2f18b18011af238d1df603bbf6246a"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/item/turtle_helmet.json",
+      "5cbbc0e795f8a087f1e4bcee699f3c6092d123f62806e7679e32c3651fe92032"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/item/turtle_helmet.json",
+      "d8ba4e4f82ba1e69fda62237fd2f8626d8a3071a98ba0237cddd846f078a78dd"
+    ]
+  ],
+  "saved": "2026-12-24T06:53:18",
+  "sha256": "e5161f8204c4f4a3e61016f6003ac1a612a0452e32f6dabc99396feb850396ab",
+  "sheet": "minecraft-item-items.wearables-silhouette-005",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:item/turtle_helmet",
+  "tint": false,
+  "wrap": false
+}

@@ -1,0 +1,91 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "canvas": "2048x2048",
+  "cell": 3,
+  "cell_sha256": "d37fedb075ece13b3cab888584d075dce4a17c5ba90e8a31080aabd9b9a18afa",
+  "checks": {
+    "dark_intrusion": 0.0,
+    "grid": 1.05,
+    "magenta": 0.0
+  },
+  "crop": [
+    1385,
+    21,
+    2025,
+    661
+  ],
+  "grid": "3x3",
+  "job": "5a95dbedaadf042b77a3e8b5fcb3f69aed358a674e96871e193b3944592c1d97",
+  "kind": "silhouette",
+  "layout": "shape only: alpha of minecraft:item/torchflower_seeds from minecraft_1.21.1_client.jar",
+  "object": "minecraft:item/torchflower_seeds",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-item.json",
+  "prompt_sha256": "7ee22ee8c12753a8e5b95e125474ad994e9df9bc18b12de6e92c3f6cc4dbbaec",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "minecraft:item/torchflower_seeds",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/organic.json",
+      "3f65a9e51304f74fc3789e2ec15919faa3f857d4358f4325303ca1fb5de6adf2"
+    ],
+    [
+      "material",
+      "materials/paper.json",
+      "fc6587d65701466ae5e33bb4fceaa91f298f3b254c4f9a31fda2434f82c8e02f"
+    ],
+    [
+      "family",
+      "families/items.goods.json",
+      "fe38228cf4e4ad37b7834be5edbae2daa6dca16654cdb88f0f900aab11ca3756"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/item/torchflower_seeds.json",
+      "450009c6e2a52098dfc0a8f05131a0797ab2b54469d3ea8045c712dacabc9e25"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/item/torchflower_seeds.json",
+      "77ea879910de92e93b826e8ef042b91b68a9838c2d4e829f3c37b7f0fa29e696"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/item/torchflower_seeds.json",
+      "d6fdfafaf20666cabafa9f720606a4cf1db2b8caa05804d3102554632d9ff479"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/item/torchflower_seeds.json",
+      "eea8e25b0f249810cbf3e918a88827d099eaf79163b956f273e66b2e759cbe9e"
+    ]
+  ],
+  "saved": "2026-12-24T06:52:03",
+  "sha256": "e804da3a5e86021b6cd9cd7e003c49fe91742fd3cbe89de3d2cf1953c77794e6",
+  "sheet": "minecraft-item-items.goods-silhouette-029",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:item/torchflower_seeds",
+  "tint": false,
+  "wrap": false
+}

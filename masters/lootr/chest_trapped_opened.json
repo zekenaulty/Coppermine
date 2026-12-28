@@ -1,0 +1,77 @@
+{
+  "alpha": true,
+  "anchors": [
+    "minecraft:entity/chest/normal"
+  ],
+  "calibrate": 0.0,
+  "checks": {
+    "dark_intrusion": 0.0284,
+    "grid": 1.51,
+    "magenta": 0.0
+  },
+  "job": "303b5aa56e1d309316fbbcef781675fe25d6146984717aa745afc1db04e46189",
+  "kind": "guided",
+  "layout": "traced: enlarged lootr:chest_trapped_opened from lootr-neoforge-1.21.1-1.11.38.127.jar",
+  "object": "lootr:chest_trapped_opened",
+  "origin": "lootr-neoforge-1.21.1-1.11.38.127.jar",
+  "plan": "lootr-entity.json",
+  "prompt_sha256": "0b9418759634a4976cab4d19d0ff5472471327362205efda97d3a897911ab70a",
+  "resource": "lootr:chest_trapped_opened",
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#guided",
+      "3f57f47f239a113544ec42e3dd07019791f21122994a3e420e15028c64f8c95c"
+    ],
+    [
+      "material",
+      "materials/honey_oak.json",
+      "da69e63520ac56dfcbf1c043d784b4164fdea0fbe13552fd5d06217a5379c88a"
+    ],
+    [
+      "material",
+      "materials/iron.json",
+      "a15bb43c4222acad11863976ba055ffc1dc1ff647170932a9b47be609a42c90e"
+    ],
+    [
+      "family",
+      "families/architecture.models.json",
+      "9b853edef624dcfe71a726f25365e4561a1baae2a2cfd9216b02727bfd6e30e0"
+    ],
+    [
+      "object",
+      "descriptions/lootr/chest_trapped_opened.json",
+      "4700343d05ff4a74053946c95e80b8f779f450bfddc63618ac07d6915bf3ec5d"
+    ],
+    [
+      "face",
+      "descriptions/lootr/chest_trapped_opened.json",
+      "8ba904ac8b2557f099241c526f0d4d8bb950e7158a925f6a2a8f8a0998b07ca3"
+    ],
+    [
+      "preserve",
+      "descriptions/lootr/chest_trapped_opened.json",
+      "636bd7c492ec4376e746c50be2b47024d437a8851d3af8a591aaf6a7958f3a09"
+    ],
+    [
+      "avoid",
+      "descriptions/lootr/chest_trapped_opened.json",
+      "8389a517308d068c1073815090f66c0115b636226e7ff8ef6e9bbaac2d01bb4e"
+    ]
+  ],
+  "saved": "2026-12-23T23:59:36",
+  "sha256": "f65164c7a2514e3b60d106cc9df7eccd41d60feab4b98f9fd26446dba2738c07",
+  "size": [
+    1024,
+    1024
+  ],
+  "style": "copper-canvas",
+  "target": "lootr:chest_trapped_opened",
+  "tint": false,
+  "wrap": false
+}

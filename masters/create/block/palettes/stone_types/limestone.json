@@ -1,0 +1,70 @@
+{
+  "alpha": false,
+  "anchors": [],
+  "calibrate": 0.6,
+  "checks": {
+    "dark_intrusion": 0.0,
+    "grid": 1.14,
+    "magenta": 0.0
+  },
+  "job": "b10e0f9a5f9a122e449eb1749ce106765a445d678cdfe032be74c2adf4f25ade",
+  "kind": "guided",
+  "layout": "traced: enlarged create:block/palettes/stone_types/limestone from create-1.21.1-6.0.10.jar",
+  "object": "create:block/limestone",
+  "origin": "create-1.21.1-6.0.10.jar",
+  "plan": "create-block.json",
+  "prompt_sha256": "6a925a9448ac61cff7ea5bc4d7e79a6545da1f23d64f8da2bc065233cbc69053",
+  "resource": "create:block/palettes/stone_types/limestone",
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#guided",
+      "3f57f47f239a113544ec42e3dd07019791f21122994a3e420e15028c64f8c95c"
+    ],
+    [
+      "material",
+      "materials/stone.json",
+      "9cc35d0428ad8bf0c2bc84b261fc7c89c9757f4251f243abce25e0fd00e4d516"
+    ],
+    [
+      "family",
+      "families/architecture.masonry.json",
+      "048b1eccf3bc28a4501cd60ef9d892e3d83fe09271bd7504a2aabf0b1f9ec5dd"
+    ],
+    [
+      "object",
+      "descriptions/create/block/limestone.json",
+      "f44b512dc743b51901dca11b4ee2e33498a44fe25e374ed71e127097bc85f37e"
+    ],
+    [
+      "face",
+      "descriptions/create/block/limestone.json",
+      "2111dfb746fc2f84bd43de5d1683b02b784b80241e978582a3431a8007692678"
+    ],
+    [
+      "preserve",
+      "descriptions/create/block/limestone.json",
+      "afe910a73a97b61d6106dc38bb1822ea6d4de555c261358aab62a740c22c7ce2"
+    ],
+    [
+      "avoid",
+      "descriptions/create/block/limestone.json",
+      "e4cb44d14a102a75ae07ec0b4e2d9bf8459cbc497410dd3acb2bf9ce789725b8"
+    ]
+  ],
+  "saved": "2026-12-23T15:47:40",
+  "sha256": "293e301cbaa8126a85897074321698663b01ea8df82c2005f6e7cf5ad1066578",
+  "size": [
+    1024,
+    1024
+  ],
+  "style": "copper-canvas",
+  "target": "create:block/palettes/stone_types/limestone",
+  "tint": false,
+  "wrap": false
+}

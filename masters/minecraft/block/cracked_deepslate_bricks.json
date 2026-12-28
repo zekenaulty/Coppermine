@@ -1,0 +1,75 @@
+{
+  "alpha": false,
+  "anchors": [],
+  "calibrate": 0.6,
+  "checks": {
+    "dark_intrusion": 0.0127,
+    "grid": 1.26,
+    "magenta": 0.0
+  },
+  "job": "d456679f148d8ae5161b114afe78a1aec34d18900c496c73a9378ae23f7c1dea",
+  "kind": "guided",
+  "layout": "traced: enlarged minecraft:block/cracked_deepslate_bricks from minecraft_1.21.1_client.jar",
+  "object": "minecraft:block/cracked_deepslate_bricks",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-block.json",
+  "prompt_sha256": "bc471e5670577f5443302ea6586f23412ef724510bf9eb32b8c7d786142a2037",
+  "resource": "minecraft:block/cracked_deepslate_bricks",
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#guided",
+      "3f57f47f239a113544ec42e3dd07019791f21122994a3e420e15028c64f8c95c"
+    ],
+    [
+      "material",
+      "materials/slate.json",
+      "74ae63240dd73d6d03b8dc88e27246aae9b43db6d9ff929239b7ac1e9009af45"
+    ],
+    [
+      "material",
+      "materials/stone_brick.json",
+      "27f369476e7d918e65393d64a3fd46fb078abe289c806cf4dbe4ba3e97531de1"
+    ],
+    [
+      "family",
+      "families/architecture.masonry.json",
+      "048b1eccf3bc28a4501cd60ef9d892e3d83fe09271bd7504a2aabf0b1f9ec5dd"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/block/cracked_deepslate_bricks.json",
+      "66a1b11d5c976978715cc3ebd11b5b0d97723a9f71614448c11f44a53310de9a"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/block/cracked_deepslate_bricks.json",
+      "f44fe3a6f25dc0a2d04cc2efaa09efe778d6335f5d66462c89d22e0be471a78d"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/block/cracked_deepslate_bricks.json",
+      "2fe500976f0f4655cad1fc1c4c848ff3588e1765ed64171bdb27e7078a01cb89"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/block/cracked_deepslate_bricks.json",
+      "0cab47ddbe28cc042120c0445fc580d7650176dd4abf119e4fe1a63b7779ebe4"
+    ]
+  ],
+  "saved": "2026-12-24T13:02:37",
+  "sha256": "25951feced8eccb64ea4e8e9eb5be91987695909b796d9e5773d7a2306512e52",
+  "size": [
+    1024,
+    1024
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:block/cracked_deepslate_bricks",
+  "tint": false,
+  "wrap": false
+}

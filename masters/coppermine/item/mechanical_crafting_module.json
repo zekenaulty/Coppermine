@@ -1,0 +1,96 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.5,
+  "canvas": "2048x2048",
+  "cell": 2,
+  "cell_sha256": "39f51ccd019e6dc0c1ab7c8182e71029fa2635dd45dc6deff395074ff7be6355",
+  "checks": {
+    "dark_intrusion": 0.0289,
+    "grid": 1.68,
+    "magenta": 0.0
+  },
+  "crop": [
+    703,
+    21,
+    1343,
+    661
+  ],
+  "grid": "3x3",
+  "job": "5e85bccf684da67f2f34af6d4a1b574adc4ed17398dceb4db14bf01bd3e2ce0f",
+  "kind": "silhouette",
+  "layout": "shape only: alpha of coppermine:item/mechanical_crafting_module from coppermine",
+  "object": "coppermine:item/mechanical_crafting_module",
+  "origin": "coppermine",
+  "plan": "coppermine-item.json",
+  "prompt_sha256": "91aa2bebec6c5c66bba11375d3ee5039d8802cd9cfec0d3afd679384e43cafe8",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "coppermine:item/mechanical_crafting_module",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/copper.json",
+      "11cdc0138aafca9f29cfa4e3bd57747be637ee9d6fa6a784d16d8dd0fb8269bd"
+    ],
+    [
+      "material",
+      "materials/brass.json",
+      "7cd984435f6cf55e65b262703adee9b44398d34dac67680a30edf5db7e502123"
+    ],
+    [
+      "material",
+      "materials/forged_iron.json",
+      "5f37adbc6eb5eac70f7d392fa67fe2ffe724f1e4074a74facb3db9e632442468"
+    ],
+    [
+      "family",
+      "families/machinery.create.json",
+      "3f47bc5351c05e1d916dc482f2c20c0346b12ff5a69e7636f55d15e1095f4cd8"
+    ],
+    [
+      "object",
+      "descriptions/coppermine/item/mechanical_crafting_module.json",
+      "91f1895e225e59347b8caa61a12e865216ef3143db2e49a5f0612c2aa9cc8026"
+    ],
+    [
+      "face",
+      "descriptions/coppermine/item/mechanical_crafting_module.json",
+      "20d8240f3b50f4d9dacdf90c6bdedcec2d2d77d8245841d1d5c3013c89d17b15"
+    ],
+    [
+      "preserve",
+      "descriptions/coppermine/item/mechanical_crafting_module.json",
+      "0d447985535aec9a6afc8507776de07b6266fa005018b96b1fd86780dfd7c125"
+    ],
+    [
+      "avoid",
+      "descriptions/coppermine/item/mechanical_crafting_module.json",
+      "ee7657df19e6339561633def460bf665142ffc0d47dd1ffb1ffcbda28cf9cd17"
+    ]
+  ],
+  "saved": "2026-12-23T16:05:21",
+  "sha256": "158d199f43f4bd416ba86cad63042d2ab4167b92b83273cc63cf38684c6a26f0",
+  "sheet": "coppermine-item-machinery.create-silhouette-001",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "coppermine:item/mechanical_crafting_module",
+  "tint": false,
+  "wrap": false
+}

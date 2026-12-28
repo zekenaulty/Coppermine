@@ -1,0 +1,72 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.0,
+  "cell_sha256": "007e2ebefc4b3aec025cef144a8aaad2d5d9ce282aa36c731381e4f0bda16673",
+  "checks": {
+    "dark_intrusion": 0.0003,
+    "magenta": 0.0
+  },
+  "job": "54bc793c86444fb70e879eb0d77e50747e8aa0de1790a87b04b33b4c0cdb2a1d",
+  "kind": "silhouette",
+  "layout": "shape only: alpha of coppermine:item/work_belt from coppermine",
+  "object": "coppermine:item/work_belt",
+  "origin": "coppermine",
+  "plan": "coppermine-item.json",
+  "prompt_sha256": "aff74be4a13a544205f84bc6e2bed1188d686fc787bac544fccf51d25ce385ff",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "coppermine:item/work_belt",
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#silhouette",
+      "22c2c27e0e11e7b66cb0e124b911e1a4cb34a2c7320eac7053bae8260ee878a8"
+    ],
+    [
+      "material",
+      "materials/leather.json",
+      "6cf481dbffede4207a65c52e0d076062e4d97ab6b3ef1265a7f700592181c1b3"
+    ],
+    [
+      "family",
+      "families/items.wearables.json",
+      "158247b0675dbbe9b8158d2936a1c8b7a9e54adc48a312845c01b7722c99c2c2"
+    ],
+    [
+      "object",
+      "descriptions/coppermine/item/work_belt.json",
+      "eb737c6ef07f675a8cf7c0688ec565976f980c87b2bc1c08beb2d3313fba91bd"
+    ],
+    [
+      "face",
+      "descriptions/coppermine/item/work_belt.json",
+      "43d2931232a9a4b542ecc0562482b3e3e38cbf64248dc0cf9ddd47d93c3ad36e"
+    ],
+    [
+      "preserve",
+      "descriptions/coppermine/item/work_belt.json",
+      "31ca7ea1272e666fdb643088725a2ea8e7470036f1daf1fa924a5f04ac2eb537"
+    ],
+    [
+      "avoid",
+      "descriptions/coppermine/item/work_belt.json",
+      "88bab56c234d60597b5c9bc70c3aa155a47b0f6f654504da0f74660c7ae994cb"
+    ]
+  ],
+  "saved": "2026-12-23T12:40:41",
+  "sha256": "c07a850f7381dcec1ab9bf6764fa4053e43410cf689f4d387f5c901e72c1b044",
+  "sheet": "coppermine-item-items.wearables-silhouette-010",
+  "size": [
+    1024,
+    1024
+  ],
+  "style": "copper-canvas",
+  "target": "coppermine:item/work_belt",
+  "tint": false,
+  "wrap": false
+}

@@ -1,0 +1,86 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "canvas": "2048x2048",
+  "cell": 3,
+  "cell_sha256": "d9e5695e5b9dd70e5b8a5385864978b66e9c9cb59824dd05268a608debe0bbfc",
+  "checks": {
+    "dark_intrusion": 0.0164,
+    "grid": 1.11,
+    "magenta": 0.0
+  },
+  "crop": [
+    1385,
+    21,
+    2025,
+    661
+  ],
+  "grid": "3x3",
+  "job": "ce1833e3f54e49996257c36f938a67d465893285ae52f2aa480296b12890baa9",
+  "kind": "silhouette",
+  "layout": "shape only: alpha of minecraft:item/wheat_seeds from minecraft_1.21.1_client.jar",
+  "object": "minecraft:item/wheat_seeds",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-item.json",
+  "prompt_sha256": "c6db789fe602e34dfb45e2b57b47d38985c66aad23226da642d14d872ca805d8",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "minecraft:item/wheat_seeds",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/organic.json",
+      "3f65a9e51304f74fc3789e2ec15919faa3f857d4358f4325303ca1fb5de6adf2"
+    ],
+    [
+      "family",
+      "families/items.materials.json",
+      "107e0f7a7ddf955e0cffa23af6cda7b90806cc68bdf57684f43850e7cf123506"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/item/wheat_seeds.json",
+      "38f7d9f495cb8ffe0c44ffc9e14405c8fccff9dbbc53beea6b9b4bd08fecb05c"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/item/wheat_seeds.json",
+      "fcfe80d35a2ce72c5f713d0748a1564c25502b19ce20321c9fa07dce50941b0a"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/item/wheat_seeds.json",
+      "7766227316db64f60674d945ac5e89566207223f10a8ac142b0c6a3767ba5ef0"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/item/wheat_seeds.json",
+      "a30b960c0750678e3d4fa0f5eb3778b37d2e3b2f35f13424c3c3c54e3fa4a0ac"
+    ]
+  ],
+  "saved": "2026-12-24T06:52:42",
+  "sha256": "e3af72711b6ba5bd1b0b433af7090a1605b5d32b7418a7cd5b0279ff9d92e035",
+  "sheet": "minecraft-item-items.materials-silhouette-008",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:item/wheat_seeds",
+  "tint": false,
+  "wrap": false
+}

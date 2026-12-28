@@ -1,0 +1,77 @@
+{
+  "alpha": true,
+  "anchors": [
+    "minecraft:entity/chest/christmas"
+  ],
+  "calibrate": 0.6,
+  "checks": {
+    "dark_intrusion": 0.0389,
+    "grid": 1.34,
+    "magenta": 0.0
+  },
+  "job": "d77e14b64d1c135fdd70958a9c78582b6f507fb4bf656080b7fb20a91232bb0e",
+  "kind": "guided",
+  "layout": "traced: enlarged minecraft:entity/chest/christmas_left from minecraft_1.21.1_client.jar",
+  "object": "minecraft:entity/chest/christmas_left",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-entity.json",
+  "prompt_sha256": "03990faacb06af6a48a54d608c2cfdde66d08edbeb0a82aaaa114092783523ad",
+  "resource": "minecraft:entity/chest/christmas_left",
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#guided",
+      "3f57f47f239a113544ec42e3dd07019791f21122994a3e420e15028c64f8c95c"
+    ],
+    [
+      "material",
+      "materials/gold.json",
+      "232afbfb7dbbad948613f6d9028fa93c20896f933cd7dd8304086c84c57090d0"
+    ],
+    [
+      "material",
+      "materials/stained_timber.json",
+      "cc836f05ee98d210d80549aee51a5fa64954063a4a68d7028560dd6ff1fe588b"
+    ],
+    [
+      "family",
+      "families/architecture.models.json",
+      "9b853edef624dcfe71a726f25365e4561a1baae2a2cfd9216b02727bfd6e30e0"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/entity/chest/christmas_left.json",
+      "d4a3ec459dbebf73af84c809e765c02dddbf190062af6da65576314ad1ecd5a7"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/entity/chest/christmas_left.json",
+      "ff3cc10b2b399903349742bb78103d2730102dad2c417d031f98b446252f9b65"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/entity/chest/christmas_left.json",
+      "10a7c194a80a048ce2e3840ebd02f221c0833ea9b647fda67493f2645f6a96f4"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/entity/chest/christmas_left.json",
+      "2b677d5fefa53b7d6e93507569e19983a1f4e666247d5d9725d252433c8ab92c"
+    ]
+  ],
+  "saved": "2026-12-24T01:10:05",
+  "sha256": "2efe353820974e167e00e212baa25dc64d83199edb08f56c9b59d1e23d3fa561",
+  "size": [
+    1024,
+    1024
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:entity/chest/christmas_left",
+  "tint": false,
+  "wrap": false
+}

@@ -1,0 +1,82 @@
+{
+  "alpha": true,
+  "anchors": [
+    "minecraft:entity/villager/villager"
+  ],
+  "calibrate": 0.6,
+  "checks": {
+    "dark_intrusion": 0.0,
+    "grid": 1.58,
+    "magenta": 0.0
+  },
+  "job": "62a9c8831125026dc5eba903462442d25dd411cc83033430c9ca1b59551c7bc8",
+  "kind": "guided",
+  "layout": "traced: enlarged minecraft:entity/villager/profession/librarian from minecraft_1.21.1_client.jar",
+  "object": "minecraft:entity/villager/profession/librarian",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-entity.json",
+  "prompt_sha256": "0c3c489bac57a14e5feabf27207719c073eb16de75df46f6812ce521a92bbd21",
+  "resource": "minecraft:entity/villager/profession/librarian",
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#guided",
+      "3f57f47f239a113544ec42e3dd07019791f21122994a3e420e15028c64f8c95c"
+    ],
+    [
+      "material",
+      "materials/paper.json",
+      "fc6587d65701466ae5e33bb4fceaa91f298f3b254c4f9a31fda2434f82c8e02f"
+    ],
+    [
+      "material",
+      "materials/wool.json",
+      "98d4179516d36221fdae925a0a0605cbfa0b8b3b3e80c29becde701123ee67b4"
+    ],
+    [
+      "material",
+      "materials/leather.json",
+      "6cf481dbffede4207a65c52e0d076062e4d97ab6b3ef1265a7f700592181c1b3"
+    ],
+    [
+      "family",
+      "families/creatures.folk.json",
+      "f4485cf37334f0033bbad18bc576427624b6ee3fe29f72c7de58647d916793e7"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/entity/villager/profession/librarian.json",
+      "7c7fe372bd35c087a7992a93764904338bf7ab7f589ae39b804a8a4f5ac2ec17"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/entity/villager/profession/librarian.json",
+      "831ab0cc8f4bbe789b5357ad3321c00a89404652b1ae322ea1f3abafe8c537c9"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/entity/villager/profession/librarian.json",
+      "c8e4d1235a1dc2d18b7b54887bff75728e67ff39eaa9dba8a47a616339e5f806"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/entity/villager/profession/librarian.json",
+      "5da3058b62eae249fa9b4e7e46014ff4404d127f8788abddd926e87bf8b866a6"
+    ]
+  ],
+  "saved": "2026-12-24T01:11:01",
+  "sha256": "7805f74e075e0cc8edd00c22638c90b24f1809abfb8e7c4a391d9a0a2a91a5a2",
+  "size": [
+    1024,
+    1024
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:entity/villager/profession/librarian",
+  "tint": false,
+  "wrap": false
+}

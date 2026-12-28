@@ -1,0 +1,77 @@
+{
+  "alpha": true,
+  "anchors": [
+    "minecraft:entity/chest/normal"
+  ],
+  "calibrate": 0.0,
+  "checks": {
+    "dark_intrusion": 0.0264,
+    "grid": 1.31,
+    "magenta": 0.0
+  },
+  "job": "d4e0194dc8c6af89fd9f39cb976b53eb84de91b0c9bf99df32e242e584a21d89",
+  "kind": "guided",
+  "layout": "traced: enlarged coppermine:entity/chest/storage/copper_zinc from coppermine",
+  "object": "coppermine:entity/chest/storage/copper_zinc",
+  "origin": "coppermine",
+  "plan": "coppermine-entity.json",
+  "prompt_sha256": "54d5b0bdafdce6298d53f88c8670bfbd806e3664cfee264484b0ff6cd7f24fcf",
+  "resource": "coppermine:entity/chest/storage/copper_zinc",
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#guided",
+      "3f57f47f239a113544ec42e3dd07019791f21122994a3e420e15028c64f8c95c"
+    ],
+    [
+      "material",
+      "materials/copper.json",
+      "11cdc0138aafca9f29cfa4e3bd57747be637ee9d6fa6a784d16d8dd0fb8269bd"
+    ],
+    [
+      "material",
+      "materials/iron.json",
+      "a15bb43c4222acad11863976ba055ffc1dc1ff647170932a9b47be609a42c90e"
+    ],
+    [
+      "family",
+      "families/architecture.models.json",
+      "9b853edef624dcfe71a726f25365e4561a1baae2a2cfd9216b02727bfd6e30e0"
+    ],
+    [
+      "object",
+      "descriptions/coppermine/entity/chest/storage/copper_zinc.json",
+      "d4eefcdab576c7f4fbfa4e719552e09007d1c0a5edb3f53968e955fe7326c6a9"
+    ],
+    [
+      "face",
+      "descriptions/coppermine/entity/chest/storage/copper_zinc.json",
+      "9f1cf1102859a1c4b6579bc9fe2dd560fb999de66bc28f0805b09f544fccdb3e"
+    ],
+    [
+      "preserve",
+      "descriptions/coppermine/entity/chest/storage/copper_zinc.json",
+      "704f6ed8bcf1a34ce04c3a86f0a473c58b5a6a490cf0635923b795902567ff54"
+    ],
+    [
+      "avoid",
+      "descriptions/coppermine/entity/chest/storage/copper_zinc.json",
+      "d59ad9dc48abcf9efb17621548180588687fc6fbe03a63c6e5a8dd61a5bc2dc4"
+    ]
+  ],
+  "saved": "2026-12-23T22:15:47",
+  "sha256": "a1d024e90f5a740c18985cadc995ffdbc427c5637bb179654f442bdb58469a50",
+  "size": [
+    1024,
+    1024
+  ],
+  "style": "copper-canvas",
+  "target": "coppermine:entity/chest/storage/copper_zinc",
+  "tint": false,
+  "wrap": false
+}

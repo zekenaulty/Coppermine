@@ -1,0 +1,101 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "canvas": "2048x2048",
+  "cell": 2,
+  "cell_sha256": "168afc0d5d258532c2b7474f248e17fd2031aa47acb5a76129d4774ce39cc199",
+  "checks": {
+    "dark_intrusion": 0.004,
+    "grid": 1.05,
+    "magenta": 0.0
+  },
+  "crop": [
+    703,
+    21,
+    1343,
+    661
+  ],
+  "grid": "3x3",
+  "job": "ba8d317608311ca5d514d842c59b6450e5f6d17e6bc2b50b9ecb93f7e6ac91ee",
+  "kind": "guided",
+  "layout": "traced: enlarged minecraft:block/grindstone_side from minecraft_1.21.1_client.jar",
+  "object": "minecraft:block/grindstone",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-block.json",
+  "prompt_sha256": "1849517cdbf951f1a3d4dfc5155854fb5d9ee0dbcdc1a0edbea39400a61abeea",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "minecraft:block/grindstone_side",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/stone.json",
+      "9cc35d0428ad8bf0c2bc84b261fc7c89c9757f4251f243abce25e0fd00e4d516"
+    ],
+    [
+      "material",
+      "materials/iron.json",
+      "a15bb43c4222acad11863976ba055ffc1dc1ff647170932a9b47be609a42c90e"
+    ],
+    [
+      "material",
+      "materials/andesite_alloy.json",
+      "9e630f713954d004f41b5a320b8c5ad8e560d5ecff1d574123218370e16201cf"
+    ],
+    [
+      "material",
+      "materials/honey_oak.json",
+      "da69e63520ac56dfcbf1c043d784b4164fdea0fbe13552fd5d06217a5379c88a"
+    ],
+    [
+      "family",
+      "families/architecture.furnishing.json",
+      "b4fac39c09db5467cd04cdf7daa44bf66bae816da821c394fedfab45daed63b1"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/block/grindstone.json",
+      "cae73cb8fee531d28271a5b96966955018e8ea4e83955d4d05fc68010e3e9742"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/block/grindstone.json",
+      "3b0c9322c94ca5a09d1c5bb33f44410319ba623af41e3c5010309a9420571c90"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/block/grindstone.json",
+      "2ce0322f97669f5eb6dda2f3cbcf48f52f46de0a819c475dbfc3e109ef51f4f6"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/block/grindstone.json",
+      "bb1c1787fefe1900e25543b09ea542408ca4eaebce2efb0b37a8a827ece9c0fe"
+    ]
+  ],
+  "saved": "2026-12-23T17:16:12",
+  "sha256": "e331d904b173292b52570ba6ec7f29b9a7e14123f32a76be66157b1b1e9e6972",
+  "sheet": "minecraft-block-architecture.furnishing-guided-004",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:block/grindstone_side",
+  "tint": false,
+  "wrap": false
+}

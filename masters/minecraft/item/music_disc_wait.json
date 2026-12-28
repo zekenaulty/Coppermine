@@ -1,0 +1,91 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "canvas": "2048x2048",
+  "cell": 2,
+  "cell_sha256": "b18ca2fb17146e68aecd4e020dda76b60d9dddde3c245283b77efa9f2bf5f003",
+  "checks": {
+    "dark_intrusion": 0.0214,
+    "grid": 1.09,
+    "magenta": 0.0
+  },
+  "crop": [
+    703,
+    21,
+    1343,
+    661
+  ],
+  "grid": "3x3",
+  "job": "a10db685c9d411d79513e7f34d3be85c76006508172269da863bce3daff559e1",
+  "kind": "silhouette",
+  "layout": "shape only: alpha of minecraft:item/music_disc_wait from minecraft_1.21.1_client.jar",
+  "object": "minecraft:item/music_disc_wait",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-item.json",
+  "prompt_sha256": "3db9dccfa1ac9e819aae059396517e661491aa388cd66f9aee7742cfacfef0bc",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "minecraft:item/music_disc_wait",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/iron.json",
+      "a15bb43c4222acad11863976ba055ffc1dc1ff647170932a9b47be609a42c90e"
+    ],
+    [
+      "material",
+      "materials/crystal.json",
+      "830df3c362afe37f2fc0fb71c7b6f6d723b1dedb456305ee41b9aeb46ba4e59d"
+    ],
+    [
+      "family",
+      "families/items.goods.json",
+      "fe38228cf4e4ad37b7834be5edbae2daa6dca16654cdb88f0f900aab11ca3756"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/item/music_disc_wait.json",
+      "a1969534d03b5f77c0f26c8fbd0914546da3e4d7582fa44a2f75056d984279db"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/item/music_disc_wait.json",
+      "6df09d9738611bf6b73a8672886dfdbbc3d58978742694d916087ec5426261d2"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/item/music_disc_wait.json",
+      "f826e595ac89c5543fd0acf6f9432d8dc6b5141f5489203bbada33e8d5ad6b8d"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/item/music_disc_wait.json",
+      "ee6305ca34519415b20e8db6e0b6cc3f22c613d620ef72f58c5868cb5bcbd27f"
+    ]
+  ],
+  "saved": "2026-12-23T16:10:30",
+  "sha256": "51fb35ab5c32e0dc4d2f51e451b663ad2a38c118e0922022f6341fec47feefb8",
+  "sheet": "minecraft-item-items.goods-silhouette-021",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:item/music_disc_wait",
+  "tint": false,
+  "wrap": false
+}

@@ -1,0 +1,86 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "canvas": "2048x2048",
+  "cell": 4,
+  "cell_sha256": "fd41a593bbfcadb31539de03ff0eeb5ff64fcad514014c0b5d09c399a08a8d44",
+  "checks": {
+    "dark_intrusion": 0.0002,
+    "grid": 1.05,
+    "magenta": 0.0
+  },
+  "crop": [
+    21,
+    703,
+    661,
+    1343
+  ],
+  "grid": "3x3",
+  "job": "736913fab137acb4ff6db8ed3819570b808f554cb580d8ec53e86769c6686701",
+  "kind": "silhouette",
+  "layout": "shape only: alpha of minecraft:item/bowl from minecraft_1.21.1_client.jar",
+  "object": "minecraft:item/bowl",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-item.json",
+  "prompt_sha256": "0ca601d1d1f9f0decd76098e0193ecff06751846ec8fa6479dc6d84ea89a7f41",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "minecraft:item/bowl",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/honey_oak.json",
+      "da69e63520ac56dfcbf1c043d784b4164fdea0fbe13552fd5d06217a5379c88a"
+    ],
+    [
+      "family",
+      "families/items.goods.json",
+      "fe38228cf4e4ad37b7834be5edbae2daa6dca16654cdb88f0f900aab11ca3756"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/item/bowl.json",
+      "debf4169ae30fc45bf61cee1d11241588815f408ad4c9f2e8f74a3a83bb61591"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/item/bowl.json",
+      "796dff03a863fb4c277cf93b19322e5b8b912724827bcd97dd23fade32f21a26"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/item/bowl.json",
+      "605cccd3bb8a8976f8e6911e301f1b3e1fcb8973513daa83b548abf9bf9ec44d"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/item/bowl.json",
+      "6eb4335f10e596b16379e87a9d92f8e9a0cfa232ae95eebe8d9e9d433e3a7f8b"
+    ]
+  ],
+  "saved": "2026-12-24T06:50:25",
+  "sha256": "5562a739e0d748517d2c28415cf7ab673752b2ac980994ab157b0566b5b41043",
+  "sheet": "minecraft-item-items.goods-silhouette-002",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:item/bowl",
+  "tint": false,
+  "wrap": false
+}

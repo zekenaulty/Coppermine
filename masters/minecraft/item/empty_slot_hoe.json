@@ -1,0 +1,86 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "canvas": "2048x2048",
+  "cell": 7,
+  "cell_sha256": "73af2a72d627ee5352129956c621cde23beec3fa96f5e3604a321a860b0ab7a4",
+  "checks": {
+    "dark_intrusion": 0.0567,
+    "grid": 2.61,
+    "magenta": 0.0
+  },
+  "crop": [
+    21,
+    1385,
+    661,
+    2025
+  ],
+  "grid": "3x3",
+  "job": "44ac104390d0444c7304796d33d8d68aadd639a512abd80978c753529256cd1b",
+  "kind": "silhouette",
+  "layout": "shape only: alpha of minecraft:item/empty_slot_hoe from minecraft_1.21.1_client.jar",
+  "object": "minecraft:item/empty_slot_hoe",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-item.json",
+  "prompt_sha256": "3f10e60b52040cc405d6372788915b04f282e53179cedea4a5fe891d8d705bff",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "minecraft:item/empty_slot_hoe",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/forged_iron.json",
+      "5f37adbc6eb5eac70f7d392fa67fe2ffe724f1e4074a74facb3db9e632442468"
+    ],
+    [
+      "family",
+      "families/items.tools.json",
+      "8cf230c1e5f9265dee78f9ff918d6b4d7a562110c4259fe448297c70a5dd6d68"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/item/empty_slot_hoe.json",
+      "87d5ed2af0497763382cef3af1b9b0cbc04e18f025efea2425d081cd912c49c1"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/item/empty_slot_hoe.json",
+      "a79fa6e660d0c9b4f730cc1fe37727fddfe5168dbf7ce5e5fa8fecc4c58749aa"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/item/empty_slot_hoe.json",
+      "34135e353bc70f7be8c71443516ff8d18f3f395111567646272849c0e2f97cae"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/item/empty_slot_hoe.json",
+      "b130542952d183dd999c8c64b096262d4e1999e00ebd1f74d278c8b6334045c1"
+    ]
+  ],
+  "saved": "2026-12-24T06:52:55",
+  "sha256": "4fee56507ac131f153dd61db7dbd6db0a5d634c1a847589c47cbc9fc1a1db287",
+  "sheet": "minecraft-item-items.tools-silhouette-003",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:item/empty_slot_hoe",
+  "tint": true,
+  "wrap": false
+}

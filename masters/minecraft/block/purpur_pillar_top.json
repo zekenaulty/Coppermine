@@ -1,0 +1,70 @@
+{
+  "alpha": false,
+  "anchors": [],
+  "calibrate": 0.6,
+  "checks": {
+    "dark_intrusion": 0.0,
+    "grid": 1.83,
+    "magenta": 0.0
+  },
+  "job": "47bdfd5bcd21c351a04380a42d43f01f34e5626654f908fdeeaab48fef535e57",
+  "kind": "guided",
+  "layout": "traced: enlarged minecraft:block/purpur_pillar_top from minecraft_1.21.1_client.jar",
+  "object": "minecraft:block/purpur_pillar",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-block.json",
+  "prompt_sha256": "a70838e7c9414712ff9f04432c98ba3cad9e24bb0601e482ffacb8bf0a3489ed",
+  "resource": "minecraft:block/purpur_pillar_top",
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#guided",
+      "3f57f47f239a113544ec42e3dd07019791f21122994a3e420e15028c64f8c95c"
+    ],
+    [
+      "material",
+      "materials/stone.json",
+      "9cc35d0428ad8bf0c2bc84b261fc7c89c9757f4251f243abce25e0fd00e4d516"
+    ],
+    [
+      "family",
+      "families/architecture.masonry.json",
+      "048b1eccf3bc28a4501cd60ef9d892e3d83fe09271bd7504a2aabf0b1f9ec5dd"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/block/purpur_pillar.json",
+      "7a93af3eaf258b913f4d0be19b044479763c9ef02349197c4ff07657239ba5ff"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/block/purpur_pillar.json",
+      "b98ea8bcf3796bb380fedece15cd5b19e7757628c4fbd5216710d5c555eafc3f"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/block/purpur_pillar.json",
+      "49cc441a35559ffc927634f9e42b1f66d6e62ed02f5e64d67dcfddc56d0acf90"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/block/purpur_pillar.json",
+      "42bd3b72b03218476195f9bc535249f2c7cf88300e81e8864551629f622b161c"
+    ]
+  ],
+  "saved": "2026-12-24T14:32:14",
+  "sha256": "5578fc23fe5232e2e81db1a4d7ace4d6ce7b041f9244094fd9be6277ece55dde",
+  "size": [
+    1024,
+    1024
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:block/purpur_pillar_top",
+  "tint": false,
+  "wrap": false
+}

@@ -1,0 +1,101 @@
+{
+  "alpha": false,
+  "anchors": [],
+  "calibrate": 0.0,
+  "canvas": "2048x2048",
+  "cell": 5,
+  "cell_sha256": "6c414f65fa41f7811866029750d7d02b76cdbcc6298ba61b1d658386ac5a6c74",
+  "checks": {
+    "dark_intrusion": 0.017,
+    "grid": 1.03,
+    "magenta": 0.0
+  },
+  "crop": [
+    703,
+    703,
+    1343,
+    1343
+  ],
+  "grid": "3x3",
+  "job": "b05013b8d29e3a416882ca3fb6dab7861a0e3513d33773d5c349c32c961983f2",
+  "kind": "guided",
+  "layout": "traced: enlarged coppermine:block/cobbleforge from coppermine",
+  "object": "coppermine:block/cobbleforge",
+  "origin": "coppermine",
+  "plan": "coppermine-block.json",
+  "prompt_sha256": "e0de138ce305cae6229040e4ddb664e54fe76c0361d22c861a9b9eb6032175e9",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "coppermine:block/cobbleforge",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/stone.json",
+      "9cc35d0428ad8bf0c2bc84b261fc7c89c9757f4251f243abce25e0fd00e4d516"
+    ],
+    [
+      "material",
+      "materials/copper.json",
+      "11cdc0138aafca9f29cfa4e3bd57747be637ee9d6fa6a784d16d8dd0fb8269bd"
+    ],
+    [
+      "material",
+      "materials/forged_iron.json",
+      "5f37adbc6eb5eac70f7d392fa67fe2ffe724f1e4074a74facb3db9e632442468"
+    ],
+    [
+      "material",
+      "materials/andesite_alloy.json",
+      "9e630f713954d004f41b5a320b8c5ad8e560d5ecff1d574123218370e16201cf"
+    ],
+    [
+      "family",
+      "families/machinery.coppermine.json",
+      "488a55c9ae595f3bb1669245ce8a7f18ed9da43fe9570c2dc5840dfa693782ef"
+    ],
+    [
+      "object",
+      "descriptions/coppermine/block/cobbleforge.json",
+      "3c2d976c61d0027a4d6eebef3bd316326e021698beef69887d188367f423f52d"
+    ],
+    [
+      "face",
+      "descriptions/coppermine/block/cobbleforge.json",
+      "0fac64cd0038c8931bbbb6833a901b2a38902cfc4621974af5bbfa562ef56ad6"
+    ],
+    [
+      "preserve",
+      "descriptions/coppermine/block/cobbleforge.json",
+      "e520201ad4f09645661681b467711b370c6d91f9f89e54a3f75cfe2f2427b469"
+    ],
+    [
+      "avoid",
+      "descriptions/coppermine/block/cobbleforge.json",
+      "667b2c25ffbe19bab52e18841907ce7ad7042d9dcb45d574c681d37bf52e32af"
+    ]
+  ],
+  "saved": "2026-12-24T11:59:34",
+  "sha256": "c65f1170e682d5cf624f881c75e5247c18bf49a7349cdc8c8d3d1507a71d9cd1",
+  "sheet": "coppermine-block-machinery.coppermine-guided-001",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "coppermine:block/cobbleforge",
+  "tint": false,
+  "wrap": false
+}
