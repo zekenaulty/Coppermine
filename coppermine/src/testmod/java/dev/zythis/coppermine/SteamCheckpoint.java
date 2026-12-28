@@ -117,12 +117,14 @@ final class SteamCheckpoint {
                 || !level.getBlockState(at.west(1)).is(Blocks.ENCHANTING_TABLE)
                 || !(level.getBlockEntity(at.west(14)) instanceof CopperlineConduitEntity near)
                 || !(level.getBlockEntity(at.west(2)) instanceof CopperlineConduitEntity)
-                || !at.west(2).equals(RemotePair.peer(near))
-                || !SteamQuarryTransfer.canReattach(level, at.west(15), this)) return false;
-        cell = (InsulatedThermalCellEntity) level.getBlockEntity(at.west(17));
+                || !at.west(2).equals(RemotePair.peer(near))) return false;
+        var payer = (InsulatedThermalCellEntity) level.getBlockEntity(at.west(17));
+        var resumed = SteamReserve.resume(payer, savedStock);
+        path = SteamQuarryTransfer.reattach(level, at.west(15), resumed, drive);
+        if (path == null) return false;
+        cell = payer;
         witnessed = receipt();
-        reserve = SteamReserve.resume(cell, savedStock);
-        path = SteamQuarryTransfer.reattach(level, at.west(15), reserve, drive);
+        reserve = resumed;
         return live();
     }
 

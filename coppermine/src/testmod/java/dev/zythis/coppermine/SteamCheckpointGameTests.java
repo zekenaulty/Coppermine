@@ -8,6 +8,8 @@ import net.minecraft.core.Direction;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.neoforged.neoforge.capabilities.Capabilities;
@@ -151,6 +153,13 @@ public final class SteamCheckpointGameTests {
     public static void previouslyValidImageCannotWithdrawAgain(GameTestHelper h) {
         var drive = commission(h);
         var earlier = save(h, drive);
+        var level = h.getLevel();
+        var source = h.absolutePos(CELL.east(2));
+        var sink = h.absolutePos(FACE.west());
+        var items = level.getCapability(Capabilities.ItemHandler.BLOCK, source, Direction.EAST);
+        var energy = level.getCapability(Capabilities.EnergyStorage.BLOCK, sink, Direction.WEST);
+        h.assertTrue(items.insertItem(0, new ItemStack(Items.COPPER_INGOT), false).isEmpty()
+                && energy.receiveEnergy(75, false) == 75, "failed to seed unrelated domains");
         var path = drive.checkpoint().path();
         path.limit(40);
         h.startSequence().thenWaitUntil(() -> h.assertTrue(path.received() > 0, "no transfer"))
@@ -165,6 +174,10 @@ public final class SteamCheckpointGameTests {
             // Only the matching image can reclaim this line.
             var fresh = replace(h, stale, latest);
             h.assertTrue(fresh.checkpoint().reconnect(), "lost latest receipt");
+            h.assertTrue(level.getCapability(Capabilities.ItemHandler.BLOCK, source, Direction.EAST) == items
+                    && level.getCapability(Capabilities.EnergyStorage.BLOCK, sink, Direction.WEST) == energy
+                    && energy.getEnergyStored() == 75 && items.getStackInSlot(0).is(Items.COPPER_INGOT)
+                    && items.getStackInSlot(0).getCount() == 1, "fluid reattachment lost items or energy");
             fresh.checkpoint().path().checkGuards(h, true);
         }).thenIdle(11).thenExecute(() -> {
             ledger(h, current(h), 360, 40, 0, 0);
@@ -238,6 +251,13 @@ public final class SteamCheckpointGameTests {
         var missing = save(h, drive);
         missing.remove(SteamCheckpoint.KEY);
         reject(h, drive, missing);
+        var empty = (SteamTrialDrive.Drive) drive.getType().create(drive.getBlockPos(), drive.getBlockState());
+        try {
+            empty.read(missing, h.getLevel().registryAccess(), false);
+            h.fail("fresh drive accepted prepaid marker without balances");
+        } catch (IllegalArgumentException expected) {
+            ledger(h, drive, 400, 0, 0, 0);
+        }
         var moved = save(h, drive);
         moved.getCompound(SteamCheckpoint.KEY).putLong("Drive", h.absolutePos(FACE.west()).asLong());
         reject(h, drive, moved);
@@ -270,7 +290,9 @@ public final class SteamCheckpointGameTests {
     public static void ordinaryDriveStillLastsOnePlacement(GameTestHelper h) {
         var drive = SteamTrialDrive.place(h.getLevel(), h.absolutePos(FACE));
         h.assertTrue(drive.fill(40) == 40, "ordinary drive refused stock");
-        var fresh = replace(h, drive, save(h, drive));
+        var saved = save(h, drive);
+        saved.putFloat("Speed", 64f);
+        var fresh = replace(h, drive, saved);
         h.assertTrue(fresh.checkpoint() == null && fresh.remaining() == 0 && fresh.spent() == 0
                 && fresh.exhaust() == 0 && fresh.fill(1) == 1, "changed one-placement trial");
         h.succeed();

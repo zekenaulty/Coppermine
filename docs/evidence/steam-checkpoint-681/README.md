@@ -21,7 +21,9 @@ Upstream + inlet + spent must equal 400 at every checkpoint. Captured + vented m
 
 ## What survives replacement
 
-Save the stopped drive with full metadata, reconstruct it with `BlockEntity.loadStatic`, remove the original block entity and install the replacement in the same block. Keep references to the old drive, payment record and both handlers. The new drive owns the only spendable balances. It starts disarmed with a closed inlet. Reattach only if the original cell and four line parts are loaded, their lot IDs agree, the empty cell still holds the exact receipt, the pair is reciprocal and no other attachment owns either port. A receipt records the counters for comparison. It cannot fund another withdrawal.
+Save the stopped drive with full metadata, reconstruct it with `BlockEntity.loadStatic`, remove the original block entity and install the replacement in the same block. Keep references to the old drive, payment record and both handlers. The new drive owns the only spendable balances. It starts disarmed with a closed inlet. Reattach only if the original cell and four line parts are loaded, their lot IDs agree, the empty cell still holds the exact receipt, the pair is reciprocal and both original fluid handlers still identify the same retired line. A receipt records the counters for comparison. It cannot fund another withdrawal.
+
+Swap only the fluid handlers on the two retained endpoints. Reopen both unrelated capabilities through the world and check the original copper ingot and 75 FE. Replacing the entire test attachment would lose them even with an exact steam ledger.
 
 Try an old image, an invalid balance, a moved record, missing fields, a broken pair, a substituted cell and a new endpoint handler at the same coordinates. A broken pair drops the arm. Restoring the pair requires a deliberate restart. A valid earlier save cannot overrule a later receipt. A missing or inconsistent receipt leaves the line stopped for investigation.
 
