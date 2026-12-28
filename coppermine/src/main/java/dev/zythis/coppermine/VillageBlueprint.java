@@ -4,7 +4,7 @@ import java.util.List;
 import java.util.function.Supplier;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.level.Level;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
@@ -87,7 +87,23 @@ enum VillageBlueprint {
         };
     }
 
-    static boolean matches(ServerLevel level, Cell cell) {
+    static BlockState sample(char symbol, boolean hot) {
+        return switch (symbol) {
+            case 'A' -> Blocks.AIR.defaultBlockState();
+            case 'F' -> Blocks.STONE_BRICKS.defaultBlockState();
+            case 'P' -> Blocks.OAK_FENCE.defaultBlockState();
+            case 'L' -> Blocks.LANTERN.defaultBlockState();
+            case 'R' -> Blocks.SPRUCE_SLAB.defaultBlockState();
+            case 'W' -> (hot ? Blocks.SOUL_SAND : Blocks.WATER).defaultBlockState();
+            case 'C' -> hot ? Blocks.NETHER_WART.defaultBlockState().setValue(net.minecraft.world.level.block.NetherWartBlock.AGE, 3)
+                : Blocks.WHEAT.defaultBlockState().setValue(CropBlock.AGE, 7);
+            case 'B' -> Blocks.BARREL.defaultBlockState();
+            case 'D' -> com.simibubi.create.AllBlocks.DEPOT.getDefaultState();
+            default -> throw new IllegalArgumentException("Unknown plan symbol " + symbol);
+        };
+    }
+
+    static boolean matches(Level level, Cell cell) {
         var state = level.getBlockState(cell.pos);
         boolean hot = level.dimensionType().ultraWarm();
         return switch (cell.symbol) {
@@ -112,7 +128,7 @@ enum VillageBlueprint {
         };
     }
 
-    private static boolean gardenSoil(ServerLevel level, BlockPos pos, BlockState state) {
+    private static boolean gardenSoil(Level level, BlockPos pos, BlockState state) {
         var plant = level.getBlockState(pos.above());
         return (state.is(Blocks.FARMLAND) && plant.getBlock() instanceof CropBlock)
             || (state.is(Blocks.SOUL_SAND) && plant.is(Blocks.NETHER_WART));

@@ -73,13 +73,13 @@ public final class VillageBoardScreen extends AbstractContainerScreen<VillageBoa
             .bounds(leftPos + 166, topPos + 31, 76, 14).tooltip(Tooltip.create(Component.literal("Open jobs, locked ones, your active commission or finished work"))).build());
         accept = addRenderableWidget(StationUi.button(Component.literal("Accept"), b -> { var job = current(); if (job != null) send(VillageBoardMenu.ACCEPT + job.index()); })
             .bounds(leftPos + NOTE_X, topPos + 203, 74, 14).primary()
-            .tooltip(Tooltip.create(Component.literal("Take this job. Its requester becomes your contact; then start its plot where you build."))).build());
+            .tooltip(Tooltip.create(Component.literal("Take the blueprint. Replacing a lost copy voids the old one."))).build());
         aside = addRenderableWidget(StationUi.button(Component.literal("Set aside"), b -> send(VillageBoardMenu.CANCEL_ACCEPTED))
             .bounds(leftPos + NOTE_X + 78, topPos + 203, 74, 14)
             .tooltip(Tooltip.create(Component.literal("Forget the accepted job before its plot is started"))).build());
-        plan = addRenderableWidget(StationUi.button(Component.literal("Show plan"), b -> send(VillageBoardMenu.PLAN))
+        plan = addRenderableWidget(StationUi.button(Component.literal("Recover"), b -> send(VillageBoardMenu.PLAN))
             .bounds(leftPos + NOTE_X, topPos + 203, 74, 14)
-            .tooltip(Tooltip.create(Component.literal("Print the plan and coordinates in chat, and mark the plot"))).build());
+            .tooltip(Tooltip.create(Component.literal("Return the unfinished blueprint. Your work stays in place."))).build());
         cancel = addRenderableWidget(StationUi.button(Component.literal("Cancel job"), b -> {
                 if (!confirmCancel) { confirmCancel = true; sync(); return; }
                 confirmCancel = false;
@@ -156,9 +156,14 @@ public final class VillageBoardScreen extends AbstractContainerScreen<VillageBoa
         int status = job == null ? -1 : job.status();
         boolean problem = !menu.snapshot.getString("Problem").isEmpty();
         accept.visible = !problem && (status == AVAILABLE || status == ACCEPTED);
-        accept.setMessage(Component.literal(status == ACCEPTED ? "Accept again" : "Accept"));
+        accept.setMessage(Component.literal(status == ACCEPTED ? "Replace lost" : "Accept"));
         aside.visible = !problem && status == ACCEPTED;
         plan.visible = cancel.visible = !problem && status == ACTIVE;
+        boolean ready = menu.snapshot.getBoolean("Ready");
+        plan.setMessage(Component.literal(ready ? "Inspect" : menu.snapshot.getBoolean("Anchored") ? "Recover" : "Show plan"));
+        plan.setTooltip(Tooltip.create(Component.literal(ready ? "Ask your nearby contact to inspect the work."
+            : "Return the unfinished blueprint. Your work stays in place.")));
+        plan.active = !menu.snapshot.getBoolean("Consumed") || ready;
         if (status != ACTIVE) confirmCancel = false;
         cancel.setMessage(Component.literal(confirmCancel ? "Confirm cancel" : "Cancel job").withStyle(confirmCancel ? ChatFormatting.GOLD : ChatFormatting.RESET));
         tierButton.visible = typeButton.visible = statusButton.visible = !problem;
@@ -210,7 +215,7 @@ public final class VillageBoardScreen extends AbstractContainerScreen<VillageBoa
         StationUi.line(g, font, Component.literal(menu.snapshot.getString("Village") + " · " + menu.snapshot.getString("Standing")),
             8, 17, imageWidth - 16, StationUi.PAPER_LIGHT);
         var shown = visible();
-        String count = shown.size() + " of " + jobs().size() + " notices";
+        String count = shown.size() + " / " + jobs().size();
         g.drawString(font, count, imageWidth - 8 - font.width(count), 34, StationUi.PAPER_LIGHT, false);
         for (int row = 0; row < ROWS && scroll + row < shown.size(); row++) drawRow(g, shown.get(scroll + row), row, mouseX - leftPos, mouseY - topPos);
         if (shown.size() > ROWS) {
@@ -279,7 +284,7 @@ public final class VillageBoardScreen extends AbstractContainerScreen<VillageBoa
             for (var note : job.notes()) add(out, Component.literal("• " + note), width, STATUS_COLOR[job.status() == BUSY ? BUSY : LOCKED]);
         }
         if (job.status() == ACCEPTED)
-            add(out, Component.literal("Accepted. At your plot's corner, select [Start the plot here] in chat or run /coppermine village board start."), width, STATUS_COLOR[ACCEPTED]);
+            add(out, Component.literal("Hold your blueprint and face into the plot. Use it on the ground corner near your contact."), width, STATUS_COLOR[ACCEPTED]);
         if (!job.progress().isEmpty()) add(out, Component.literal(job.progress()), width, STATUS_COLOR[ACTIVE]);
         add(out, Component.literal(job.status() == DONE ? "Paid:" : "Pays:"), width, StationUi.MUTED);
         for (var reward : job.rewards()) add(out, Component.literal("• " + reward), width, StationUi.INK);

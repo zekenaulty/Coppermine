@@ -1,0 +1,339 @@
+package dev.zythis.coppermine;
+
+import java.util.List;
+import java.util.Locale;
+import java.util.Map;
+import java.util.UUID;
+import java.util.WeakHashMap;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.core.component.DataComponents;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.network.RegistryFriendlyByteBuf;
+import net.minecraft.network.chat.Component;
+import net.minecraft.network.codec.StreamCodec;
+import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.InteractionResult;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.TooltipFlag;
+import net.minecraft.world.item.component.CustomData;
+import net.minecraft.world.item.context.UseOnContext;
+import net.minecraft.world.level.block.Rotation;
+import net.neoforged.bus.api.IEventBus;
+import net.neoforged.neoforge.common.NeoForge;
+import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
+import net.neoforged.neoforge.event.tick.PlayerTickEvent;
+import net.neoforged.neoforge.network.PacketDistributor;
+import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
+
+/** One physical claim check per copy. The player's persisted ledger alone decides what it can do. */
+public final class Blueprints {
+    static final String PERSONAL = "PersonalPlot", PAPER = "Blueprint", LEARNED = "Schematics", ISSUED = "PrintedPlans";
+    private static final List<String> PROJECTS = List.of(VillageCommissions.PROJECT, VillageIndustry.ACTIVE, PERSONAL);
+
+    private Blueprints() {}
+
+    static void register(IEventBus bus) {
+        NeoForge.EVENT_BUS.addListener(Blueprints::tick);
+        NeoForge.EVENT_BUS.addListener(Blueprints::pickUp);
+        bus.addListener((RegisterPayloadHandlersEvent e) -> e.registrar("1")
+            .playToClient(View.TYPE, View.CODEC, (payload, context) -> context.enqueueWork(
+                () -> dev.zythis.coppermine.client.BlueprintGuide.receive(payload.tag)))
+            .playToClient(SchematicShelf.Catalog.TYPE, SchematicShelf.Catalog.CODEC, (payload, context) -> context.enqueueWork(
+                () -> dev.zythis.coppermine.client.SchematicScreen.open(payload.tag()))));
+    }
+
+    static final class Sheet extends Item {
+        Sheet() { super(new Properties().stacksTo(1)); }
+
+        @Override public void appendHoverText(ItemStack stack, TooltipContext context, List<Component> lines, TooltipFlag flag) {
+            lines.add(Component.literal("Face into the site and use on the ground corner."));
+            lines.add(Component.literal("Recover by crouch-using an empty hand near the corner."));
+        }
+
+        @Override public InteractionResult onItemUseFirst(ItemStack stack, UseOnContext context) {
+            if (context.getLevel().isClientSide) return InteractionResult.SUCCESS;
+            if (context.getPlayer() instanceof ServerPlayer player)
+                place(player, stack, context.getClickedPos(), player.getDirection());
+            return InteractionResult.CONSUME;
+        }
+    }
+
+    static ItemStack print(ServerPlayer player, CompoundTag ticket, String title, boolean commission) {
+        ticket.putUUID("Copy", UUID.randomUUID());
+        CompoundTag id = new CompoundTag();
+        id.putUUID("Owner", player.getUUID());
+        id.putUUID("Copy", ticket.getUUID("Copy"));
+        var stack = new ItemStack(VillageBoardContent.BLUEPRINT.get());
+        stack.set(DataComponents.CUSTOM_DATA, CustomData.of(id));
+        stack.set(DataComponents.CUSTOM_NAME, Component.literal((commission ? "Commission · " : "Blueprint · ") + title));
+        return stack;
+    }
+
+    public static UUID copy(ItemStack stack, UUID owner) {
+        if (!stack.is(VillageBoardContent.BLUEPRINT.get())) return null;
+        var id = stack.getOrDefault(DataComponents.CUSTOM_DATA, CustomData.EMPTY).copyTag();
+        return id.hasUUID("Owner") && owner.equals(id.getUUID("Owner")) && id.hasUUID("Copy") ? id.getUUID("Copy") : null;
+    }
+
+    static ItemStack find(ServerPlayer player, CompoundTag ticket) {
+        if (ticket.hasUUID("Copy")) {
+            for (int i = 0; i < player.getInventory().getContainerSize(); i++) {
+                var item = player.getInventory().getItem(i);
+                if (ticket.getUUID("Copy").equals(copy(item, player.getUUID()))) return item;
+            }
+        }
+        return ItemStack.EMPTY;
+    }
+
+    static boolean issue(ServerPlayer player, CompoundTag pending, String title) {
+        var previous = VillageCommissions.ledger(player).getCompound(VillageBoard.PENDING);
+        if (!find(player, previous).isEmpty()) {
+            if (!previous.getUUID("Requester").equals(pending.getUUID("Requester"))) {
+                pending.putUUID("Copy", previous.getUUID("Copy"));
+                return true;
+            }
+            Copperline.say(player, "Your blueprint is already in your inventory.");
+            return false;
+        }
+        if (player.getInventory().getFreeSlot() < 0) {
+            Copperline.say(player, "Make one free inventory slot for the blueprint.");
+            return false;
+        }
+        // Replacing a lost paper rotates its serial. An old copy in a chest cannot start a second plot.
+        return player.getInventory().add(print(player, pending, title, true));
+    }
+
+    static void learn(ServerPlayer player, String key, String title) {
+        var library = Copperline.child(VillageCommissions.ledger(player), LEARNED);
+        key = key.toLowerCase(Locale.ROOT);
+        if (library.contains(key)) return;
+        library.putBoolean(key, true);
+        Copperline.say(player, "Schematic learned · " + title + ". Print another at a Schematic Table with paper and ink.");
+    }
+
+    static boolean occupied(CompoundTag ledger) {
+        return PROJECTS.stream().anyMatch(ledger::contains);
+    }
+
+    static boolean access(ServerPlayer player, BlockPos pos) {
+        var level = player.serverLevel();
+        return level.hasChunkAt(pos) && !level.isOutsideBuildHeight(pos) && level.getWorldBorder().isWithinBounds(pos)
+            && IntegrationContent.mayModify(player, pos, InteractionHand.MAIN_HAND);
+    }
+
+    static boolean place(ServerPlayer player, ItemStack sheet, BlockPos ground, Direction facing) {
+        var data = VillageCommissions.ledger(player);
+        UUID id = copy(sheet, player.getUUID());
+        if (id == null || sheet.getCount() != 1 || !VillageCommissions.mayBuild(player)
+                || !player.canInteractWithBlock(ground, 1) || !facing.getAxis().isHorizontal()) {
+            Copperline.say(player, "Use your own blueprint on a nearby ground block in survival.");
+            return false;
+        }
+        if (occupied(data)) {
+            Copperline.say(player, "Finish or recover your current plan first.");
+            return false;
+        }
+        var pending = data.getCompound(VillageBoard.PENDING);
+        if (pending.hasUUID("Copy") && pending.getUUID("Copy").equals(id))
+            return VillageBoard.start(player, ground, facing, sheet) == 1;
+        var issued = data.getCompound(ISSUED);
+        var ticket = issued.getCompound(id.toString());
+        if (ticket.isEmpty()) {
+            Copperline.say(player, "This copy has expired. Check your noticeboard or Schematic Table.");
+            return false;
+        }
+        var plan = ConstructionPlan.read(player.level(), ticket);
+        if (plan == null) return false;
+        for (var cell : plan.oriented(facing)) {
+            if (!access(player, ground.offset(cell.offset()))) {
+                Copperline.say(player, "Load the entire site and check building access. You still have the blueprint.");
+                return false;
+            }
+        }
+        var plot = Copperline.child(data, PERSONAL);
+        plot.putLong("Ground", ground.asLong());
+        plot.putString("Facing", facing.getName());
+        plot.putString("Dimension", player.level().dimension().location().toString());
+        issued.remove(id.toString());
+        anchor(player, plot, ticket, sheet);
+        return true;
+    }
+
+    static void anchor(ServerPlayer player, CompoundTag project, CompoundTag ticket, ItemStack sheet) {
+        project.put(PAPER, ticket);
+        project.put("OriginalSheet", sheet.save(player.registryAccess()));
+        sheet.shrink(1);
+        Copperline.say(player, "Plan anchored. Crouch-use an empty hand within two blocks of the corner to recover it.");
+    }
+
+    static BlockPos ground(CompoundTag project) {
+        if (project.contains("Origin")) return BlockPos.of(project.getLong("Origin"));
+        if (project.contains("Ground")) return BlockPos.of(project.getLong("Ground"));
+        return BlockPos.of(project.getLong("Anchor")).below();
+    }
+
+    static Direction facing(CompoundTag project) {
+        return project.contains("Rotation") ? VillageSchematics.facing(Rotation.valueOf(project.getString("Rotation")))
+            : Direction.byName(project.getString("Facing"));
+    }
+
+    private static CompoundTag active(CompoundTag ledger) {
+        for (String key : PROJECTS) {
+            var project = ledger.getCompound(key);
+            if (project.contains(PAPER)) return project;
+        }
+        return new CompoundTag();
+    }
+
+    private static void pickUp(PlayerInteractEvent.RightClickBlock event) {
+        if (event.getHand() != InteractionHand.MAIN_HAND || !event.getEntity().isShiftKeyDown()
+                || !event.getItemStack().isEmpty() || !(event.getEntity() instanceof ServerPlayer player)) return;
+        var plot = active(VillageCommissions.ledger(player));
+        if (!plot.isEmpty() && !plot.getBoolean("Consumed") && sameWorld(player, plot) && ground(plot).distManhattan(event.getPos()) <= 2) {
+            recover(player);
+            event.setCancellationResult(InteractionResult.SUCCESS);
+            event.setCanceled(true);
+        }
+    }
+
+    static int recover(ServerPlayer player) {
+        var ledger = VillageCommissions.ledger(player);
+        var plot = active(ledger);
+        if (plot.isEmpty() || !VillageCommissions.mayBuild(player)) return 0;
+        refresh(player, plot);
+        if (!plot.contains(PAPER)) return 0;
+        if (plot.getBoolean("Consumed")) {
+            Copperline.say(player, "The blueprint has been used. Finish repairs and return to your contact for inspection.");
+            return 0;
+        }
+        var ticket = plot.getCompound(PAPER);
+        var sheet = ItemStack.parseOptional(player.registryAccess(), plot.getCompound("OriginalSheet"));
+        if (sheet.isEmpty() || player.getInventory().getFreeSlot() < 0 || !player.getInventory().add(sheet)) {
+            Copperline.say(player, "Make one free inventory slot to recover your plan.");
+            return 0;
+        }
+        if (plot == ledger.getCompound(PERSONAL)) {
+            Copperline.child(ledger, ISSUED).put(ticket.getUUID("Copy").toString(), ticket);
+            ledger.remove(PERSONAL);
+        } else {
+            ledger.put(VillageBoard.PENDING, ticket);
+            ledger.remove(plot.contains("Origin") ? VillageIndustry.ACTIVE : VillageCommissions.PROJECT);
+        }
+        Copperline.say(player, "Recovered the blueprint. Work already built stays in place.");
+        return 1;
+    }
+
+    private static boolean sameWorld(ServerPlayer player, CompoundTag plot) {
+        return player.level().dimension().location().toString().equals(plot.getString("Dimension"));
+    }
+
+    private static CompoundTag design(CompoundTag ticket) {
+        if (!ticket.contains("Job")) return ticket;
+        var design = new CompoundTag();
+        design.putString("Design", ticket.getString("Job"));
+        return design;
+    }
+
+    // Cache only the immutable geometry, never matches or permissions. A server restart needs no cached state.
+    private record Geometry(UUID id, Direction facing, boolean legacy, List<ConstructionPlan.Cell> cells) {}
+    private static final Map<ServerPlayer, Geometry> SHAPES = new WeakHashMap<>();
+
+    static void refresh(ServerPlayer player, CompoundTag plot) {
+        if (!plot.contains(PAPER) || !sameWorld(player, plot) || !VillageCommissions.mayBuild(player)) return;
+        var level = player.serverLevel();
+        BlockPos anchor = ground(plot);
+        if (!level.hasChunkAt(anchor) || !player.blockPosition().closerThan(anchor, 128)) return;
+        var ticket = plot.getCompound(PAPER);
+        var id = ticket.getUUID("Copy");
+        var direction = facing(plot);
+        boolean legacy = plot.getString("Layout").equals("legacy_v1");
+        var geometry = SHAPES.get(player);
+        if (geometry == null || !geometry.id.equals(id) || geometry.facing != direction || geometry.legacy != legacy) {
+            var spec = design(ticket).copy();
+            spec.putBoolean("Legacy", legacy);
+            var plan = ConstructionPlan.read(level, spec);
+            if (plan == null) return;
+            geometry = new Geometry(id, direction, legacy, plan.oriented(direction));
+            SHAPES.put(player, geometry);
+        }
+        for (var cell : geometry.cells) {
+            var pos = anchor.offset(cell.offset());
+            if (!level.hasChunkAt(pos)) return;
+            if (!cell.matches(level, pos)) {
+                plot.remove("Built");
+                return;
+            }
+        }
+        if (plot.getBoolean("Built")) return;
+        for (var cell : geometry.cells) {
+            var pos = anchor.offset(cell.offset());
+            if (!level.getWorldBorder().isWithinBounds(pos) || !IntegrationContent.mightModify(player, pos, InteractionHand.MAIN_HAND)) return;
+        }
+        var ledger = VillageCommissions.ledger(player);
+        if (plot == ledger.getCompound(PERSONAL)) {
+            ledger.remove(PERSONAL);
+            plot.remove(PAPER);
+            Copperline.say(player, "Personal build complete.");
+        } else {
+            plot.putBoolean("Built", true);
+            plot.putBoolean("Consumed", true);
+            plot.remove("OriginalSheet");
+            Copperline.say(player, "Structure complete. Return to your requester for inspection and any production checks.");
+        }
+    }
+
+    public record View(CompoundTag tag) implements CustomPacketPayload {
+        static final Type<View> TYPE = new Type<>(Copperline.id("construction_guide"));
+        static final StreamCodec<RegistryFriendlyByteBuf, View> CODEC = StreamCodec.of(
+            (buf, view) -> buf.writeNbt(view.tag), buf -> new View(buf.readNbt()));
+        @Override public Type<? extends CustomPacketPayload> type() { return TYPE; }
+    }
+
+    private record Sent(UUID id, boolean anchored, String dimension, long origin, Direction facing, boolean legacy) {}
+    private static final Map<ServerPlayer, Sent> LAST = new WeakHashMap<>();
+
+    private static void tick(PlayerTickEvent.Post event) {
+        if (!(event.getEntity() instanceof ServerPlayer player) || player.tickCount % 5 != 0) return;
+        var data = VillageCommissions.ledger(player);
+        var plot = active(data);
+        if (!plot.isEmpty() && player.tickCount % 20 == 0) refresh(player, plot);
+        boolean anchored = plot.contains(PAPER);
+        var ticket = new CompoundTag();
+        if (anchored) {
+            if (sameWorld(player, plot) && !plot.getBoolean("Built")) ticket = plot.getCompound(PAPER);
+        } else {
+            var id = copy(player.getMainHandItem(), player.getUUID());
+            if (id == null) id = copy(player.getOffhandItem(), player.getUUID());
+            if (id != null) {
+                var pending = data.getCompound(VillageBoard.PENDING);
+                ticket = pending.hasUUID("Copy") && id.equals(pending.getUUID("Copy")) ? pending
+                    : data.getCompound(ISSUED).getCompound(id.toString());
+            }
+        }
+        UUID id = ticket.hasUUID("Copy") ? ticket.getUUID("Copy") : null;
+        if (id == null && !LAST.containsKey(player)) return;
+        var next = new Sent(id, anchored, player.level().dimension().location().toString(),
+            anchored ? ground(plot).asLong() : 0, anchored ? facing(plot) : Direction.SOUTH,
+            plot.getString("Layout").equals("legacy_v1"));
+        if (next.equals(LAST.get(player))) return;
+        var tag = new CompoundTag();
+        if (id != null) {
+            tag = design(ticket).copy();
+            tag.putUUID("Copy", id);
+            tag.putString("Dimension", next.dimension);
+            tag.putBoolean("Legacy", next.legacy);
+            if (anchored) {
+                tag.putLong("Ground", next.origin);
+                tag.putString("Facing", next.facing.getName());
+            }
+        }
+        if (player.connection == null || player.connection.getConnection().channel() == null) return;
+        PacketDistributor.sendToPlayer(player, new View(tag));
+        if (id == null) LAST.remove(player);
+        else LAST.put(player, next);
+    }
+}

@@ -364,13 +364,17 @@ final class VillageCommissions {
             VillageIndustry.offerBoard(player, villager, id);
             return;
         }
+        if (data.contains(VillageBoard.PENDING)) {
+            action(player, "[Set aside my blueprint]", "board cancel");
+            return;
+        }
         for (var plan : VillageBlueprint.values()) {
             if (paid(data, id, plan)) continue;
             if (plan == VillageBlueprint.DEPOT && reputation < 180) continue;
             action(player, "[" + plan.title + " · " + plan.xp + " XP · " + plan.marks + " " + plan.skill
-                + " · " + plan.reward.get().getHoverName().getString() + "]", plan.name().toLowerCase(Locale.ROOT));
+                + " · " + plan.reward.get().getHoverName().getString() + "]", "board take " + plan.name().toLowerCase(Locale.ROOT));
         }
-        Copperline.say(player, "Before selecting a commission, stand at the near left corner of a plot and face into it.");
+        Copperline.say(player, "Choose a commission for a handheld blueprint. Face into your plot and use it on the ground corner.");
         Copperline.say(player, "A village noticeboard lists every job here, with what each needs and pays.");
         if (town.getBoolean("Terraces")) action(player, "[Find the founding plots]", "");
         VillageIndustry.offerBoard(player, villager, id);
@@ -400,9 +404,17 @@ final class VillageCommissions {
     }
 
     static int accept(ServerPlayer player, VillageBlueprint plan) {
+        if (ledger(player).contains(VillageBoard.PENDING)) {
+            Copperline.say(player, "Use your accepted blueprint or set it aside at the board.");
+            return 0;
+        }
+        return acceptAt(player, plan, player.blockPosition(), player.getDirection());
+    }
+
+    static int acceptAt(ServerPlayer player, VillageBlueprint plan, BlockPos anchor, Direction direction) {
         var data = ledger(player);
         var villager = contact(player, data, REACH);
-        if (!mayBuild(player) || villager == null || data.contains(PROJECT) || VillageIndustry.active(player)) {
+        if (!mayBuild(player) || villager == null || Blueprints.occupied(data)) {
             Copperline.say(player, "Talk to an adult resident and choose a plot nearby or on the same village island.");
             return 0;
         }
@@ -415,8 +427,6 @@ final class VillageCommissions {
             Copperline.say(player, "The receiving depot calls for 180 village reputation.");
             return 0;
         }
-        var anchor = player.blockPosition();
-        var direction = player.getDirection();
         var cells = plan.cells(anchor, direction);
         if (!validPlot(player, cells)) return 0;
         var covered = new java.util.HashSet<Long>();
@@ -442,7 +452,7 @@ final class VillageCommissions {
             case "Harvest" -> HarvestSkill.rank(player);
             default -> BuilderSkill.rank(player);
         }, plan.marks));
-        return describe(player);
+        return data.contains(VillageBoard.PENDING) ? 1 : describe(player);
     }
 
     private static boolean validPlot(ServerPlayer player, java.util.List<VillageBlueprint.Cell> cells) {
@@ -531,6 +541,7 @@ final class VillageCommissions {
         registry.setDirty();
         Copperline.say(player, plan.title + " accepted · " + parcel.getHoverName().getString() + " · +" + plan.xp
             + " XP · +" + project.getInt("Marks") + " " + plan.skill + " marks · +" + plan.reputation + " village rep · +" + plan.trust + " trust.");
+        Blueprints.learn(player, plan.name(), plan.title);
         data.remove(PROJECT);
         Copperline.record(player, "village/" + plan.name().toLowerCase(Locale.ROOT));
         boards(player, villager, id);

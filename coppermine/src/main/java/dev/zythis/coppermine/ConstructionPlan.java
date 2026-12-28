@@ -1,0 +1,80 @@
+package dev.zythis.coppermine;
+
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Set;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.nbt.NbtUtils;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.Rotation;
+import net.minecraft.world.level.block.state.BlockState;
+
+/** Shared, relative construction rules. No player, plot, contract or progress lives in a design. */
+public record ConstructionPlan(String title, List<Cell> cells) {
+    public record Cell(BlockPos offset, char symbol, BlockState sample, Set<String> properties) {
+        public boolean clearance() { return symbol == 'A' || sample.isAir(); }
+        public boolean matches(Level level, BlockPos pos) {
+            if (symbol != 0) return VillageBlueprint.matches(level, new VillageBlueprint.Cell(pos, symbol));
+            return VillageSchematics.matches(level.getBlockState(pos), sample, properties);
+        }
+
+        public String label(boolean hot) {
+            return symbol == 0 ? clearance() ? "Clear space" : sample.getBlock().getName().getString()
+                : VillageBlueprint.material(symbol, hot);
+        }
+    }
+
+    /** Only yaw is applied. The clicked block is always local Y zero, including after excavation. */
+    public List<Cell> oriented(Direction facing) {
+        Rotation rotation = VillageSchematics.rotation(facing);
+        if (rotation == Rotation.NONE) return cells;
+        return cells.stream().map(cell -> new Cell(cell.offset.rotate(rotation), cell.symbol,
+            cell.sample.rotate(rotation), cell.properties)).toList();
+    }
+
+    static VillageBlueprint works(String key) {
+        for (var plan : VillageBlueprint.values()) if (plan.name().equalsIgnoreCase(key)) return plan;
+        return null;
+    }
+
+    static ConstructionPlan preset(String key, boolean hot, boolean legacy) {
+        var works = works(key);
+        if (works != null) {
+            // Public works' historic Anchor is the player's feet, one block above ground.
+            return new ConstructionPlan(works.title, works.cells(BlockPos.ZERO.above(), Direction.SOUTH).stream()
+                .map(c -> new Cell(c.pos(), c.symbol(), VillageBlueprint.sample(c.symbol(), hot), Set.of())).toList());
+        }
+        var plan = legacy ? VillageSchematics.legacy(key) : VillageSchematics.get(key);
+        if (plan == null) return null;
+        return new ConstructionPlan(plan.title(), plan.cells().stream()
+            .map(c -> new Cell(c.offset(), (char) 0, c.state(), c.properties().keySet())).toList());
+    }
+
+    public static ConstructionPlan read(Level level, CompoundTag design) {
+        if (!design.contains("Palette")) return preset(design.getString("Design"),
+            level.dimensionType().ultraWarm(), design.getBoolean("Legacy"));
+        var states = design.getList("Palette", 10);
+        var lookup = level.registryAccess().lookupOrThrow(Registries.BLOCK);
+        List<BlockState> palette = new ArrayList<>();
+        for (int i = 0; i < states.size(); i++) {
+            var state = NbtUtils.readBlockState(lookup, states.getCompound(i));
+            if (state.isAir() && !states.getCompound(i).getString("Name").equals("minecraft:air")) return null;
+            palette.add(state);
+        }
+        List<Cell> cells = new ArrayList<>();
+        var data = design.getIntArray("Cells");
+        for (int i = 0; i + 3 < data.length; i += 4) {
+            var offset = new BlockPos(data[i], data[i + 1], data[i + 2]);
+            int index = data[i + 3];
+            if (index < 0 || index >= palette.size()) return null;
+            var state = palette.get(index);
+            var properties = state.getProperties().stream().map(p -> p.getName())
+                .collect(java.util.stream.Collectors.toUnmodifiableSet());
+            cells.add(new Cell(offset, (char) 0, state, properties));
+        }
+        return cells.isEmpty() ? null : new ConstructionPlan(design.getString("Title"), List.copyOf(cells));
+    }
+}

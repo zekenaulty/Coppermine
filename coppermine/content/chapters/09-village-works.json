@@ -20,8 +20,8 @@
         }
       ],
       "text": [
-        "Crouch-use an adult villager near a meeting bell. Read the quoted rewards, choose a clear plot and stand on its near left corner facing into it. Then select a commission from chat.",
-        "The villager presents its blueprint. Use /coppermine village plan to recall it and return to the village for inspection. Villagers pay in supplies, XP, trade marks and local reputation."
+        "Crouch-use an adult villager near a meeting bell to see their offers, or read the Village Noticeboard. Choosing a job gives you its blueprint. Keep one inventory slot free.",
+        "Face into the plot and aim the blueprint at the ground. Use it on the corner when the preview fits. Return to the village for inspection and payment."
       ]
     },
     {
@@ -45,7 +45,9 @@
       "journal": "I found the village noticeboard, where every job the village offers is pinned up.",
       "text": [
         "Craft a Village Noticeboard from three paper, three planks and two sticks. Place it within 40 blocks of a village's meeting bell and use it to read every job the village offers: who asks for it, what it pays and what still locks it.",
-        "Accept an open job at the board, then stand at your plot's corner and select [Start the plot here] in chat. The resident who asked still inspects the finished work and pays for it."
+        "Accept a notice for a ready-to-use blueprint. Aim at the corner block and face into the plot. Blue shows what to add, gold what to replace and red what to clear. The block you click sets the ground level.",
+        "Use the blueprint, then switch to your tools. To move an unfinished plan, crouch and use an empty hand within two blocks of the corner, or choose Recover at the board. Your blocks stay put.",
+        "Return to your contact for inspection. A paid job teaches you the design. At a Schematic Table, choose Blueprints to print a personal copy with one paper and one ink sac. Personal builds pay no rewards."
       ]
     },
     {
