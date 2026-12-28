@@ -1,0 +1,109 @@
+{
+  "edges": [
+    {
+      "when": "change",
+      "tick": 1414,
+      "changeTo": "party",
+      "team": "party",
+      "claim": "personal",
+      "effectiveChanged": true,
+      "claimChanged": false,
+      "member": true,
+      "oldOwner": true,
+      "oldMember": true,
+      "sameClaim": true,
+      "sameFlag": true,
+      "tickets": {
+        "ticket": 1,
+        "foreign": 0,
+        "plain": 0
+      },
+      "ticking": true,
+      "accepted": null,
+      "preview": false
+    },
+    {
+      "when": "first-post",
+      "tick": 1415,
+      "changeTo": "party",
+      "team": "party",
+      "claim": "party",
+      "effectiveChanged": true,
+      "claimChanged": true,
+      "member": true,
+      "oldOwner": true,
+      "oldMember": true,
+      "sameClaim": true,
+      "sameFlag": true,
+      "tickets": {
+        "ticket": 0,
+        "foreign": 0,
+        "plain": 0
+      },
+      "ticking": false,
+      "accepted": 0,
+      "preview": false
+    },
+    {
+      "when": "change",
+      "tick": 1530,
+      "changeTo": "personal",
+      "team": "personal",
+      "claim": "party",
+      "effectiveChanged": true,
+      "claimChanged": false,
+      "member": true,
+      "oldOwner": true,
+      "oldMember": true,
+      "sameClaim": true,
+      "sameFlag": true,
+      "tickets": {
+        "ticket": 0,
+        "foreign": 0,
+        "plain": 0
+      },
+      "ticking": false,
+      "accepted": null,
+      "preview": false
+    },
+    {
+      "when": "first-post",
+      "tick": 1531,
+      "changeTo": "personal",
+      "team": "personal",
+      "claim": "personal",
+      "effectiveChanged": true,
+      "claimChanged": true,
+      "member": true,
+      "oldOwner": true,
+      "oldMember": true,
+      "sameClaim": true,
+      "sameFlag": true,
+      "tickets": {
+        "ticket": 0,
+        "foreign": 0,
+        "plain": 0
+      },
+      "ticking": false,
+      "accepted": 0,
+      "preview": false
+    }
+  ],
+  "stopped": {
+    "tick": 2253,
+    "24": [
+      943,
+      1,
+      80
+    ],
+    "56": [
+      945,
+      1,
+      78
+    ],
+    "stock": [
+      12,
+      4
+    ]
+  }
+}
