@@ -1,0 +1,22 @@
+[cold]
+FRESH tick=1
+PURCHASE x=-1 y=110 z=8 J=12000 water=400 stock=400 heat=0
+ACCEPT tick=24 received=39
+DISARM tick=25 spent=20 shaftBefore=64.0
+inspect tries=0 levels=31/30/31 tick=41 lot=fb3a020b-1ccf-4679-b12a-5da9e7cf91a0 last=41 receipt=6279259 heat=0 stock=361 inlet=19 spent=20 exhaust=20 vent=0 stamps=5 pair=true shaft=0 stopped=true live=true endpoints=FIE/FIE promotions=0
+inspect tries=0 levels=31/30/31 tick=86 lot=fb3a020b-1ccf-4679-b12a-5da9e7cf91a0 last=86 receipt=6279259 heat=0 stock=361 inlet=19 spent=20 exhaust=20 vent=0 stamps=5 pair=true shaft=0 stopped=true live=true endpoints=FIE/FIE promotions=0
+All dimensions are saved
+[return]
+FIRST tick=87 last=86 stopped=true paid=true
+inspect tries=0 levels=31/30/31 tick=105 lot=fb3a020b-1ccf-4679-b12a-5da9e7cf91a0 last=105 receipt=6279259 heat=0 stock=361 inlet=19 spent=20 exhaust=20 vent=0 stamps=5 pair=true shaft=0 stopped=true live=false endpoints=---/--- promotions=0
+probe tries=1 levels=31/30/31 tick=105 lot=fb3a020b-1ccf-4679-b12a-5da9e7cf91a0 last=105 receipt=6279259 heat=0 stock=361 inlet=19 spent=20 exhaust=20 vent=0 stamps=5 pair=true shaft=0 stopped=true live=false endpoints=---/--- promotions=0
+probe tries=2 levels=31/30/31 tick=150 lot=fb3a020b-1ccf-4679-b12a-5da9e7cf91a0 last=150 receipt=6279259 heat=0 stock=361 inlet=19 spent=20 exhaust=20 vent=0 stamps=5 pair=true shaft=0 stopped=true live=false endpoints=---/--- promotions=0
+inspect tries=2 levels=31/30/31 tick=150 lot=fb3a020b-1ccf-4679-b12a-5da9e7cf91a0 last=150 receipt=6279259 heat=0 stock=361 inlet=19 spent=20 exhaust=20 vent=0 stamps=5 pair=true shaft=0 stopped=true live=false endpoints=---/--- promotions=0
+All dimensions are saved
+[repeat]
+FIRST tick=151 last=88 stopped=true paid=true
+inspect tries=0 levels=31/30/31 tick=169 lot=fb3a020b-1ccf-4679-b12a-5da9e7cf91a0 last=169 receipt=6279259 heat=0 stock=361 inlet=19 spent=20 exhaust=20 vent=0 stamps=5 pair=true shaft=0 stopped=true live=false endpoints=---/--- promotions=0
+probe tries=1 levels=31/30/31 tick=169 lot=fb3a020b-1ccf-4679-b12a-5da9e7cf91a0 last=169 receipt=6279259 heat=0 stock=361 inlet=19 spent=20 exhaust=20 vent=0 stamps=5 pair=true shaft=0 stopped=true live=false endpoints=---/--- promotions=0
+probe tries=2 levels=31/30/31 tick=214 lot=fb3a020b-1ccf-4679-b12a-5da9e7cf91a0 last=214 receipt=6279259 heat=0 stock=361 inlet=19 spent=20 exhaust=20 vent=0 stamps=5 pair=true shaft=0 stopped=true live=false endpoints=---/--- promotions=0
+inspect tries=2 levels=31/30/31 tick=214 lot=fb3a020b-1ccf-4679-b12a-5da9e7cf91a0 last=214 receipt=6279259 heat=0 stock=361 inlet=19 spent=20 exhaust=20 vent=0 stamps=5 pair=true shaft=0 stopped=true live=false endpoints=---/--- promotions=0
+All dimensions are saved

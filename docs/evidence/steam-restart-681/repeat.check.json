@@ -1,0 +1,154 @@
+{
+  "gameTime": 214,
+  "lastTick": 88,
+  "ledger": {
+    "Drive": 4398046543982,
+    "Exhaust": 20,
+    "Inlet": 19,
+    "Reserve": 361,
+    "Spent": 20
+  },
+  "lot": "fb3a020b-1ccf-4679-b12a-5da9e7cf91a0",
+  "parts": {
+    "-1,8": {
+      "entity": {
+        "NeoForgeData": {
+          "QAQuarryLot": [
+            -80084469,
+            483346041,
+            -1322623575,
+            -405827168
+          ],
+          "QAQuarryReceipt": 6279259
+        },
+        "id": "coppermine:insulated_thermal_cell"
+      },
+      "state": "coppermine:reinforced_thermal_cell[charge=0]"
+    },
+    "1,8": {
+      "entity": {
+        "NeoForgeData": {
+          "QAQuarryLot": [
+            -80084469,
+            483346041,
+            -1322623575,
+            -405827168
+          ]
+        },
+        "id": "minecraft:enchanting_table"
+      },
+      "state": "minecraft:enchanting_table"
+    },
+    "14,8": {
+      "entity": {
+        "Domains": [
+          "heat",
+          "item",
+          "energy",
+          "fluid",
+          "redstone"
+        ],
+        "NeedsSpeedUpdate": 1,
+        "NeoForgeData": {
+          "QAQuarryLot": [
+            -80084469,
+            483346041,
+            -1322623575,
+            -405827168
+          ]
+        },
+        "Ports": {
+          "fluid": {
+            "east": {
+              "Extract": 0,
+              "Insert": 1
+            }
+          }
+        },
+        "RemotePeer": 549755846766,
+        "Speed": 0.0,
+        "id": "coppermine:copperline_conduit"
+      },
+      "state": "coppermine:remote_conduit[down_link=none,east_link=none,north_link=none,south_link=none,transparent=false,up_link=none,west_link=none]"
+    },
+    "15,8": {
+      "entity": {
+        "NeoForgeData": {
+          "QAQuarryLot": [
+            -80084469,
+            483346041,
+            -1322623575,
+            -405827168
+          ]
+        },
+        "id": "minecraft:enchanting_table"
+      },
+      "state": "minecraft:enchanting_table"
+    },
+    "16,8": {
+      "entity": {
+        "NeedsSpeedUpdate": 1,
+        "QAQuarryLot": {
+          "Drive": 4398046543982,
+          "Exhaust": 20,
+          "Inlet": 19,
+          "LastTick": 88,
+          "Lot": [
+            -80084469,
+            483346041,
+            -1322623575,
+            -405827168
+          ],
+          "Reserve": 361,
+          "Spent": 20
+        },
+        "QAQuarryPrepaid": 1,
+        "Speed": 0.0,
+        "id": "coppermine:qa_steam_trial_drive"
+      },
+      "state": "coppermine:qa_steam_trial_drive"
+    },
+    "16,9": {
+      "entity": {
+        "NeedsSpeedUpdate": 1,
+        "Speed": 0.0,
+        "id": "create:simple_kinetic"
+      },
+      "state": "create:shaft[axis=z,waterlogged=false]"
+    },
+    "2,8": {
+      "entity": {
+        "Domains": [
+          "heat",
+          "item",
+          "energy",
+          "fluid",
+          "redstone"
+        ],
+        "NeedsSpeedUpdate": 1,
+        "NeoForgeData": {
+          "QAQuarryLot": [
+            -80084469,
+            483346041,
+            -1322623575,
+            -405827168
+          ]
+        },
+        "Ports": {
+          "fluid": {
+            "west": {
+              "Cursor": 1,
+              "Extract": 1,
+              "Insert": 0,
+              "Speed": 0
+            }
+          }
+        },
+        "RemotePeer": 3848290730094,
+        "Speed": 0.0,
+        "id": "coppermine:copperline_conduit"
+      },
+      "state": "coppermine:remote_conduit[down_link=none,east_link=none,north_link=none,south_link=none,transparent=false,up_link=none,west_link=none]"
+    }
+  }
+}
