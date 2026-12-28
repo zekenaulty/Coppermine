@@ -1,0 +1,59 @@
+{
+  "asset": "minecraft:item/fire_charge",
+  "name": "Fire Charge",
+  "family": "items.materials",
+  "materials": [
+    "netherrack",
+    "copper",
+    "gold"
+  ],
+  "identity": "A small fiery charge orb, a compact dark sphere-like lump with a molten orange core and irregular ember patches. It reads as a handheld fire projectile or explosive ember, centered and isolated on transparency.",
+  "art_direction": {
+    "composition": "Round, compact silhouette with a dark outer shell and a broken central glow that breaks through in a few uneven patches. Keep the object simple and icon-sized, with the brightest heat concentrated near the middle and upper-right.",
+    "palette": "Deep charcoal and sooty brown around the edge, with burnt orange, ember red, and a few warmer gold highlights in the hot seams. The overall feel is smoldering rather than blazing, with subdued dark mass around the glow.",
+    "details": "Build the sprite from chunky faceted patches instead of a smooth gradient, so the hot interior feels cracked through a cooled crust. Use small bright flecks and darker seams to suggest volatile heat without adding smoke, flame tongues, or a fuse.",
+    "character": "Volatile, smoldering, and compact, like a sealed ember with pressure under the shell. It should feel dangerous but controlled, with a hand-painted mineral-and-ash finish.",
+    "lighting": "Make the warm core read as internal heat, with the brightest spots embedded inside the object rather than haloing outside it.",
+    "shape": "Preserve the roughly circular, slightly squashed profile and the uneven, pebble-like contour."
+  },
+  "preserve": [
+    "Single isolated fire charge icon on transparent background.",
+    "Compact round silhouette with no handle, no socket, and no extra parts.",
+    "Dark outer shell surrounding irregular orange-hot patches.",
+    "The object’s small scale and centered placement."
+  ],
+  "avoid": [
+    "Do not turn it into a flame, torch, bomb, or bottle.",
+    "Do not add metal fittings, glass, wood, or visible smoke.",
+    "Do not make it symmetrical or smooth like a gem."
+  ],
+  "faces": {
+    "minecraft:item/fire_charge": {
+      "part": "entire icon",
+      "direction": "A compact dark ember mass made of blocky soot-brown and charcoal patches, with irregular molten orange and red hot spots breaking through the shell. Keep the brightest glow concentrated in the middle and upper portions, and let the edges stay mostly dark with a few ember flecks. "
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "5cf052e3fac076c5412b799b66064ff2413c3598ae714557cd3feae484e671bb",
+    "suggested_materials": [
+      "charcoal"
+    ],
+    "generated": {
+      "family": "e88d53dd0f2c744db39f1e1f78b4f431256ef1acdae1b6a531a5ed8beca21e29",
+      "materials": "63a0a92845584192a05a5f1118c616fdff6e7b16575bdb76465e88c54e4f3d82",
+      "identity": "4cbac68adfec8a2c6813b14cef493cd7d3843ed8d4be553e688290ebcb7ba5a6",
+      "art_direction": "7a6bae8cf56dd05ea0f1196d4e771c155810bd055b267cb200c4a04da1a64f79",
+      "preserve": "bd2dfb042fbd3c187c5510fbceb6daeee84eaf34126a6219eb644e7ba69722f7",
+      "avoid": "93c552e6341016c308be6538801fce260e8fdccc1f561fc1b3d528c92bd924fa",
+      "faces": "32802d7f4384dd3af9afd4cf56baccfd08cf3b7599f1e0e4ab137719b61ff25f",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

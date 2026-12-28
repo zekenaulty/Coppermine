@@ -1,0 +1,63 @@
+{
+  "asset": "minecraft:entity/wolf/wolf_ashen",
+  "name": "Wolf Ashen",
+  "family": "creatures.beasts",
+  "materials": [
+    "wool",
+    "hide",
+    "skin"
+  ],
+  "identity": "An ashen wolf skin, shown as an unfolded quadruped creature model with a pale grey-white head, darker grey body and tail, and light legs. The layout keeps the wolf’s readable face placement, blocky muzzle, four separate legs, compact torso and tapered tail.",
+  "art_direction": {
+    "composition": "Paint it as a soft-furred wolf with cool ash-grey shading, keeping the face bright and the torso darker for strong silhouette contrast. Use gentle blocky shading on each box face, with the lighter underparts and legs set against a muted grey back and tail.",
+    "palette": "Pale wolf-white, misty grey, slate-grey and soft lavender-grey shadows, with tiny dark features for the eyes and nose.",
+    "details": "The head reads as a broad pale face with darker ears and muzzle accents, the body as a darker ash-grey back with lighter underside, and the legs as pale sturdy pillars. Keep the tail narrow and darker than the body, with the whole skin calm, cold-toned and tidy rather than shaggy.",
+    "character": "A quiet winter wolf with a cool, smoke-washed coat and a calm, alert expression.",
+    "fur_finish": "Suggest short, close fur through soft directional shading and small tufts at edges, not long mane-like locks.",
+    "contrast": "Make the face lighter than the back so the head stays readable at a glance.",
+    "features": "Keep the tiny dark eyes and nose simple and centered to preserve the wolf’s recognisable expression."
+  },
+  "preserve": [
+    "Wolf quadruped layout and proportions.",
+    "Bright face/muzzle area with dark eye and nose placements.",
+    "Darker back body and tail compared with the head and legs.",
+    "Separate four legs with pale lower colouring.",
+    "No added gear, markings or extra body parts."
+  ],
+  "avoid": [
+    "Turning it into a striped, spotted or armored wolf.",
+    "Adding collars, harnesses or other accessories.",
+    "Making the coat long-haired, fluffy-cloudlike or overly realistic.",
+    "Changing the silhouette of the muzzle, ears, tail or leg placement."
+  ],
+  "faces": {
+    "minecraft:entity/wolf/wolf_ashen": {
+      "part": "real head",
+      "direction": "The main head box shows a pale ash-white wolf face with soft grey shading, a darker muzzle strip, small dark eyes and ear bases, and gentle fur-like transitions around the cheeks and forehead. By part: real head: The wolf’s head and face, painted pale ash-grey with a dark muzzle, tiny black eyes and subtle fur shading across the cheeks and ears; upper body: The upper torso and back, painted in muted grey-lilac fur with darker spine shading and a calm, dense coat; real head 4: A small front-face section of the head, painted as a bright cheek and snout area with soft white-grey fur; real head 2 + real head 3: The side and ear-related head pieces, painted in darker slate-grey with compact ear and head contour shading; body: The main body and belly sides, painted as an ash-grey torso with a lighter underside and darker back; left front leg + left hind leg + right front leg + right hind leg: All four legs, painted as pale sturdy wolf legs with cool grey shading and bright lower fur; real tail: The tail, painted as a narrow darker grey furred tail with a clean taper and soft shading.",
+      "facesheet": true
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "0ae933a08b631cde71bf814fee91c0c1604a5d832278996fa94bb99e6cc0fac2",
+    "suggested_materials": [
+      "fur"
+    ],
+    "generated": {
+      "family": "a4d1af5678d290dd9740c18ac9340239288fc545c1303b06f291c5569d5febd5",
+      "materials": "200a928aa3e6a57a2b244993799441389b25fae5dcbc4db344f2da456753200f",
+      "identity": "e1893be73d55cfce4b31138637967842275554a304123d968565febe826f756d",
+      "art_direction": "4bc0168fc0d62932a74e1ff036ee25ab99e1fee92918f0a714f86f9a9129872b",
+      "preserve": "84b560991526834b4e7fa0570372f0a547d9246b2e4daf10b70e8b9eab512349",
+      "avoid": "82a07ba0f030af2b9ee081585eb82bd532493085a73f5f66419c26386cb81f3e",
+      "faces": "e0e4b0f5d1f908f6ad9d70f23e8cab95291a520a8011cd30aeef3f47aec1c54d",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

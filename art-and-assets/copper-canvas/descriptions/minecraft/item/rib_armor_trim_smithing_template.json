@@ -1,0 +1,59 @@
+{
+  "asset": "minecraft:item/rib_armor_trim_smithing_template",
+  "name": "Smithing Template",
+  "family": "items.goods",
+  "materials": [
+    "paper",
+    "copper"
+  ],
+  "identity": "A small smithing template item, a flat patterned crafting card with a rib-like diagonal spine motif and cut-out notches against transparency.",
+  "art_direction": {
+    "composition": "Keep the compact 16x16 inventory silhouette, with the template leaning diagonally and reading as a layered card rather than a solid tool. Preserve the stepped cut-outs and the central trim motif that runs across the face.",
+    "palette": "Deep plum-brown base with vivid turquoise-blue inlays and darker maroon shadow planes, lit softly with only tiny bright accents on the motif edges.",
+    "details": "Paint the item as a crafted paper template with dense ornamental bands, dark folded corners, and a narrow bright pattern that suggests a ribbed trim guide. Let the transparency stay clean around the silhouette, with no extra text or symbols.",
+    "character": "Precise, ceremonial, and slightly mechanical, like a guild pattern plate kept in a dark workshop drawer.",
+    "surface_treatment": "Use crisp comic-like contouring on the outer edges and a few angular shadow blocks within the template, but keep the center readable and uncluttered.",
+    "motif": "Emphasize the repeating ribbed diagonal geometry as a metallic-looking inlay, while leaving the surrounding card surface matte and subdued."
+  },
+  "preserve": [
+    "Single item silhouette on transparency.",
+    "Diagonal, stacked template shape with the same cut-out profile.",
+    "Central rib-trim motif and its placement across the face."
+  ],
+  "avoid": [
+    "Adding new openings, clasps, handles, or functional hardware.",
+    "Turning it into a book, tool, or framed plaque.",
+    "Text, labels, borders, or scene-like background."
+  ],
+  "faces": {
+    "minecraft:item/rib_armor_trim_smithing_template": {
+      "part": "full template icon",
+      "direction": "A compact dark card-like template with stepped edges, a diagonal rib pattern across the center, and small turquoise openings in the motif that read as cut-outs or inlay gaps."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "Whether the bright motif is intended as metal inlay or dyed decoration."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "fc55f67db9f27b2b7d9cfc8ca57d8bd282c80fca46f87014c9565cc39af120dd",
+    "suggested_materials": [
+      "vellum"
+    ],
+    "generated": {
+      "family": "8142ae713c28a08935652aaa62d5eb50946115cd67cc060f8a40bb7a3c0d728c",
+      "materials": "4f0602e1ddc6dd1cfaa0b608c540ad90b70f890281546049c201ce053dc17c34",
+      "identity": "6b88e3b2cca485a31d270834f125aae80131d361ef99f62ead0ddd728344af86",
+      "art_direction": "7c52c037b53b042e7286f0ebead4521e370fcf45639418a203ef5eca520b5ebd",
+      "preserve": "7a8a37f3b7c458f7a171c4cdb2b59551ccf457b142a4010623c8b62c27543832",
+      "avoid": "50842b968690d5f6bfb52c89282926c1f23be6dbf97a77e0678d051abbe7d1a5",
+      "faces": "867c9895c8d6bee3de0bd33d578f3099d9fb10fdb1292cb2ecaf9c9823ce8e63",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "da904ed0f5291e209d9abbc5cabb03f5c3ef7205d632856f0bb412b8a05256ca"
+    }
+  }
+}

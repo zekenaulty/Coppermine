@@ -1,0 +1,54 @@
+{
+  "asset": "create:block/brass_block",
+  "name": "Block of Brass",
+  "family": "machinery.create",
+  "materials": [
+    "brass"
+  ],
+  "identity": "A solid brass clockwork block made of a square central plate framed by darker brass edging, with the atlas regions implying a full cube of linked mechanical cores and plates. The important read is a single gleaming brass block with crisp edges and a slightly inset center, not a hollow container or a patterned decorative panel.",
+  "art_direction": {
+    "composition": "Paint it as a compact forged brass mass with a bright sunlit face, darker seam-touched borders, and subtle planar faceting that suggests machined surfaces. Keep the silhouette perfectly square and continuous, with the atlas regions reading as separate cube faces rather than separate parts floating apart.",
+    "palette": "Warm golden brass with honeyed highlights, amber midtones, and deeper brown-gold shading in recesses; no extra colors beyond faint restrained tonal variation. Use luminous but controlled metal sheen, with the brightest accents on edges and raised planes.",
+    "details": "The sprite should read as an evenly lit brass cube face with a broad central field, a narrow darker border, and small stepped tonal blocks that imply manufactured plates and joined mechanical regions. Preserve the plain, solid appearance and the slightly inset geometry cues without adding bolts, vents, or openings.",
+    "character": "Sturdy, precise, and richly polished, like a compact machine component that has been handled and burnished by use. It should feel expensive and engineered, not ornate or fragile.",
+    "surface_treatment": "Use chunky planar highlights and soft shaded facets to keep the block readable at a glance, with the strongest dark lines only where the atlas regions meet or overlap.",
+    "finish": "Let the brass appear cleanly machined with a few worn bright edges, but keep the overall face broad and calm so the texture tiles well on all sides."
+  },
+  "preserve": [
+    "It is a full brass block/cube with no holes, ports, handles, or moving openings.",
+    "The face is a square, centered brass panel with darker perimeter edges and subtle inset mechanical structure.",
+    "All six cube directions must remain consistent as solid brass surfaces; no face should suggest a separate attached object."
+  ],
+  "avoid": [
+    "Do not add rivets, straps, screws, grates, or any visible hardware not present in the sprite.",
+    "Do not turn the center into a window, socket, or framed opening.",
+    "Do not introduce copper oxidation, green patina, or mixed metals."
+  ],
+  "faces": {
+    "create:block/brass_block": {
+      "part": "The cube's broad front-facing brass surface and adjacent wrapped regions",
+      "direction": "north face: a square brass plate with a darker rim, soft inset center, and slight stepped tonal blocks that imply machined sub-panels."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "08ad30dd8d9d03eaa5505403ac6a490111774cc14ab24094863889eeba1d796d",
+    "suggested_materials": [],
+    "generated": {
+      "family": "61fc734af76956d332587ffa16d1e4a9541cfec0fa2f5eff9505e5b03370f584",
+      "materials": "8e17127ace5be44abcf90870ed40934c3e5f85ecca742b29004be4ab85bfca07",
+      "identity": "4e33069eb4a3e4fad1533d4c73b2a2e4e6efc298766f4b7998113f8707f060bd",
+      "art_direction": "868fd87f23a9e30adbbff189f5d04285ac98f34486164c0bbf9a88fad4883cde",
+      "preserve": "90c7c020e97d9ddf715e18d09b770587a65ad748e1e5f36b24a7c4c7f6e016cb",
+      "avoid": "6ec932eb41a1ca152382fa2c6bf9ba7a51a8b0db5cb3134aba48432c10d563ce",
+      "faces": "70300b1cb252086bfb94bb2ab1a03e85aa1a35ac3301bbacb8d8fe55e65e46fc",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

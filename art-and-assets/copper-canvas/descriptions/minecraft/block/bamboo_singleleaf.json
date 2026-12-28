@@ -1,0 +1,56 @@
+{
+  "asset": "minecraft:block/bamboo_singleleaf",
+  "name": "Bamboo Singleleaf",
+  "family": "flora.plants",
+  "materials": [
+    "foliage",
+    "organic"
+  ],
+  "identity": "A single bamboo leaf used on the bamboo plant, drawn as one slender diagonal leaf shape that sits isolated on transparent space. It is small, simple, and reads as a cut-out botanical sprite rather than a full frond.",
+  "art_direction": {
+    "composition": "Paint it as one compact leaf blade made of two or three connected angular segments, tapering at both ends and leaning diagonally across the canvas. Keep the silhouette sparse and floating, with the rest of the sprite transparent.",
+    "palette": "Fresh bamboo greens with a slightly darker olive shadow and a lighter yellow-green highlight, kept natural and quiet.",
+    "details": "Use soft but crisp leaf edges with a few subtle tonal shifts along the blade to suggest a thin flexible surface. Leave the empty area clean and uninterrupted so the leaf remains readable at a glance.",
+    "character": "Light, young, and springy, with a simple hand-painted botanical feel and no decorative patterning.",
+    "shadow": "Place only a small internal shadow along the lower edge of the leaf, avoiding any cast shadow beyond the shape."
+  },
+  "preserve": [
+    "A single isolated leaf shape only.",
+    "The diagonal lean and compact broken-bamboo-leaf silhouette.",
+    "Transparent empty space around the leaf."
+  ],
+  "avoid": [
+    "Additional leaves, stems, branches, or buds.",
+    "Any vein network, patterning, or repeated motif.",
+    "A filled background or any framing element."
+  ],
+  "faces": {
+    "minecraft:block/bamboo_singleleaf": {
+      "part": "leaf blade",
+      "direction": "A small diagonal bamboo leaf silhouette with two joined angular lobes and a tapering tip, painted as one flat botanical cut-out on transparent ground."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "25ce57e38867d0aeedaea7bc3dd856acfb0170be502ded00291444e7aa4b3e28",
+    "suggested_materials": [
+      "bamboo"
+    ],
+    "generated": {
+      "family": "f617b09d96a69b974775be3dbff4764fd6d54f7767c4fa8844dab519b1f83f4d",
+      "materials": "846ee0d219dd87982d45c5a2fecc5fbc9080b350c4f085a14f8c847346d7807c",
+      "identity": "4c62d0cfeffef831abb823fee6f36db27cbeab328a13557b0b267e4a2a676c7f",
+      "art_direction": "83a242ae5d5954daf866070e42a9e72da459d1680427f18cdc4c1bc88328d1fc",
+      "preserve": "f90f4c2a3a5276401b1bcbf108e43d668b76f3d84955e2e666085acb552091e9",
+      "avoid": "d8007479c41bb2bf0324598476826b6d1722f395917cad8ab5de12f02fb5fbf6",
+      "faces": "8bc5767de755035721038034260f336288b89aa5b177746acfed4e1a24fdebac",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

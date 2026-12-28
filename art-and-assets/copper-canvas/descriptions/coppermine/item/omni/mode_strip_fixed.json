@@ -1,0 +1,61 @@
+{
+  "asset": "coppermine:item/omni/mode_strip_fixed",
+  "name": "Mode Strip Fixed",
+  "family": "items.goods",
+  "materials": [
+    "paper",
+    "glass",
+    "stone",
+    "iron"
+  ],
+  "identity": "A tiny fixed mode-strip marker made of four small square tiles, floating on a transparent field. The cluster reads as a compact diagonal cross: a pale tile on top, a light cream tile to its upper-right, a muted grey-cyan tile below-left, and a dark charcoal tile at the lower-right.",
+  "art_direction": {
+    "composition": "Keep the sprite as a small isolated cluster with crisp square edges and lots of empty transparent space around it. Paint the four tiles as simple flat facets with slight tonal variation, not as a scene or device.",
+    "palette": "Soft pale mint, cream, blue-grey and dark charcoal, with one brighter off-white highlight and no background colour.",
+    "details": "The object should feel like a minimal UI token or mode indicator, built from four offset squares with clean separations. Use subtle hand-painted shading only inside each tile, with the transparent canvas left empty everywhere else.",
+    "character": "Neat, schematic and precise, like a tiny clockwork status glyph rather than a physical tool.",
+    "finish": "Give the tiles a lightly painted, enamel-like finish with restrained shading and a faintly mechanical crispness.",
+    "silhouette": "Preserve the exact clustered arrangement and the generous transparent margins around it."
+  },
+  "preserve": [
+    "Four small square elements arranged in the same compact diagonal cluster.",
+    "The clear transparent empty space around the cluster.",
+    "The distinct colour separation between the pale, cream, grey-blue and dark tiles."
+  ],
+  "avoid": [
+    "Any added frame, handle, pointer, text or emblem.",
+    "Turning the cluster into a 3D object, panel or machine part.",
+    "Filling the canvas with background colour or scenery."
+  ],
+  "faces": {
+    "coppermine:item/omni/mode_strip_fixed": {
+      "part": "the upper tile of the cluster",
+      "direction": "top-left of the icon"
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "Whether the original is meant as a generic indicator glyph or a specific mode icon."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "c13bf901825f822a2eb3dc256fbfb639ca712e1beef3353f6f7b0579d0911355",
+    "suggested_materials": [
+      "enamel"
+    ],
+    "generated": {
+      "family": "8142ae713c28a08935652aaa62d5eb50946115cd67cc060f8a40bb7a3c0d728c",
+      "materials": "6e424116ee25db5e254af20c444306e5b81289e59a4d0976c38af7b3d7d4e251",
+      "identity": "e6d02b7522eb32e1d704245d71cd0da295f62e4adee55efe3efd6f0a79506588",
+      "art_direction": "5d26b6943f11dce34e918f82b874737324331729dda8f86c00437665d54a6638",
+      "preserve": "f572d19dc62b6a1b4a4219dd86924de6fb1e8a90b8ec6ebb0b42eb2ffc9b3957",
+      "avoid": "c9af39e5f9c259ebefd75ec42886f87bcc93bda8a0e1cb59cb2608314d795c58",
+      "faces": "a80a3cc1ca3f69815090479e0646c9b725fb5460df3116c3c35b6dd275a5907b",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "398e282e862c944d4dd8b6956fcf3ba29369dd9c8a2388b44feca65f1068d4a2"
+    }
+  }
+}

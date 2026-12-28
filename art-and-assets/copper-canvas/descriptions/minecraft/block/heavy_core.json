@@ -1,0 +1,61 @@
+{
+  "asset": "minecraft:block/heavy_core",
+  "name": "Heavy Core",
+  "family": "architecture.metal",
+  "materials": [
+    "iron",
+    "andesite_alloy"
+  ],
+  "identity": "A compact, square heavy core block with a dark metal body and a recessed central socket-like square on the visible face. Its silhouette is a simple 2x2-ish mass with one cornered inset and no protruding parts.",
+  "art_direction": {
+    "composition": "Paint it as a heavy, engineered metal block with broad flat plates meeting in crisp stepped seams. Keep the single inset cavity and the chunky asymmetry, using bold shadow blocks to separate the upper and lower masses.",
+    "palette": "Cool graphite grey, pale alloy highlights, and near-black recesses, with a faint blue-grey cast in the lit planes. The overall feel should be dense and weighty rather than shiny.",
+    "details": "The face shows two dominant metal zones divided by a diagonal step, with a small square recess on the right-hand upper area and another dark opening-like recess lower left. Edges are beveled and slightly worn, with subtle panel breaks and a few tiny chips instead of decorative markings.",
+    "character": "Stoic, industrial, and powerfully inert, like a sealed core from a clockwork engine. It should feel precise and compressed, with no glow or ornament.",
+    "surface_treatment": "Use chunky planar shading and restrained edge highlights so the block reads as solid forged hardware at a glance.",
+    "recesses": "Make the dark inset areas clean and geometric, emphasizing that they are hollows in the metal rather than painted symbols."
+  },
+  "preserve": [
+    "Single compact cubic block form.",
+    "Dark square recess on the upper-right area of the main face.",
+    "Secondary dark inset near the lower-left area.",
+    "No added vents, ports, handles, or moving parts.",
+    "Asymmetrical stepped metal layout as the recognition cue."
+  ],
+  "avoid": [
+    "Do not turn the dark insets into eyes, buttons, or decorative emblems.",
+    "Do not add glowing seams, rivets that are not implied, or extra openings.",
+    "Do not soften the block into organic or rounded stone forms."
+  ],
+  "faces": {
+    "minecraft:block/heavy_core": {
+      "part": "main face plate",
+      "direction": "A dark square metal face with a stepped diagonal division, a pale grey upper-left slab, and a smaller recessed square on the right side set into a deeper charcoal field."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The original sprite is very minimal; the exact depth of the recesses is interpreted from shading rather than explicit geometry."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "fb188dd0f7eb6b3925564b861e32ffebf39d460d653812303f22653086b10d05",
+    "suggested_materials": [
+      "darksteel"
+    ],
+    "generated": {
+      "family": "23e1e3d8a77796d09f8c1cee376379cdc5aad19d13283131117c67701db738ed",
+      "materials": "532011347486758a892b74f17f00dddc2c4f1b1d62e70d1899d34f61bfa848d5",
+      "identity": "084c669c8a7914a33624112942de2fa5a485071fae14c7046f930ecd5fab53ad",
+      "art_direction": "9b508d0454d23442e06482890e83503de430f996e017b969bea6cf9a6ac2f015",
+      "preserve": "baa57f62314c7e1d9e8668f85857269ab872ca2522d32798e3f6e3f5c9909545",
+      "avoid": "e07f626e34ada10ee724f1b87cb39e1e17c5fd2534988dfabeb22515e1b7c295",
+      "faces": "26ab1dd2463b77546df6875e7f2dfc25da2b43d9272a2b7ef8a8e923282d89c8",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "5b3c247d9e3d2696a35988962b310f4594aec61ce94fd2a8644e1a5250634756"
+    }
+  }
+}

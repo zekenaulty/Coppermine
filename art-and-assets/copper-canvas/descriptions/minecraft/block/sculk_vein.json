@@ -1,0 +1,54 @@
+{
+  "asset": "minecraft:block/sculk_vein",
+  "name": "Sculk Vein",
+  "family": "effects.overlay",
+  "materials": [
+    "organic"
+  ],
+  "identity": "A thin sculk vein overlay that clings to solid blocks as scattered connected patches, with empty space between the clusters. It is a flat 16×16 cut-out meant to read as a creeping membrane rather than a solid object.",
+  "art_direction": {
+    "composition": "Break the square into irregular turquoise-black vein patches linked by narrow bridges, with lots of open gaps so the host block shows through. Keep the silhouette airy and fragmented, like a living residue spread across the surface.",
+    "palette": "Deep teal, blue-black, and a few brighter cyan-lit cells, with the overall mass kept dark and cool against empty pixels.",
+    "details": "Use chunky angular blotches and short broken contours, with the brightest cyan accents tucked inside or along a few edges of the clusters. Let the shapes feel organic and slightly animated, but never form a full frame or border.",
+    "character": "Eerie, cryptic, and softly bioluminescent, as if the block surface is being quietly colonised by an underground growth.",
+    "coverage": "The design should cover only a minority of the square, with scattered patches and open gaps dominating the sprite.",
+    "edge_treatment": "Keep the outermost pixels irregular and discontinuous so the vein reads as separate clumps instead of a solid tile."
+  },
+  "preserve": [
+    "The texture is an overlay drawn on empty pixels, not a full block fill.",
+    "The layout must remain a scattered vein network with many transparent gaps.",
+    "The sprite is flat and straight-on, with no added fittings, borders, or openings."
+  ],
+  "avoid": [
+    "Do not make it into a full solid square or a framed emblem.",
+    "Do not add any block face, socket, or mechanical detail.",
+    "Do not use repeated decorative motifs or symmetrical placement."
+  ],
+  "faces": {
+    "minecraft:block/sculk_vein": {
+      "part": "vein clusters",
+      "direction": "An irregular spread of dark sculk growth patches with cyan-teal glow pockets, broken into separate connected islands across the square and leaving empty pixels between them."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "107bf502fd853d812173ff0919ebfe8959a4abfdb4b820ef17b7a239894a83a3",
+    "suggested_materials": [],
+    "generated": {
+      "family": "cdf8029dbf584b6200a824c8edf254fcf0668eb1da350fb4df05a9d22d11487d",
+      "materials": "2ad15e2361d7e15e21eea0c46223c7ed112e77afa6196affed26e0d8bd363dc7",
+      "identity": "33515184346d80503db72e9dc231eda1e29b1599900047cfa39299ee58bd3d81",
+      "art_direction": "ee49d95bc1748661b64ffc7e271772fde22d7af8428631ee6a7270d16db3a803",
+      "preserve": "db0dc9e7a7addb216defcc01f3270774b175add4a3bafe0138e44bfb0b085d9d",
+      "avoid": "75e697d5cb9e275c7716dfcbfa50dafa30db09931e0ed732f355e154f9684b47",
+      "faces": "edcf54a76123fa8b29cf37d363fe13ebcb7c4f8892762eef7cc2241f59f86d2f",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

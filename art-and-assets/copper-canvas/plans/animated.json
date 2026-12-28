@@ -1,0 +1,61 @@
+{
+  "about": "The other eleven animated textures (#504), approved by Zeke Dec 26 after the pilot. The plants are guided, not silhouettes, because the pilot's kelp came out broader than the game's strands.",
+  "jobs": [
+    {
+      "target": "minecraft:block/respawn_anchor_top",
+      "kind": "guided",
+      "object": "minecraft:block/respawn_anchor"
+    },
+    {
+      "target": "minecraft:block/kelp_plant",
+      "kind": "guided",
+      "brief": "Kelp stalk under water: one repeating segment of a slender olive-green stem with narrow pointed leaf blades branching to either side, a darker olive core and lighter yellow-green edges, a faint wet sheen. Keep every strand and blade as thin as the guide draws it, and paint only where the guide has colour."
+    },
+    {
+      "target": "minecraft:block/seagrass",
+      "kind": "guided",
+      "object": "minecraft:block/seagrass",
+      "rejected": "Dec 26: the first sheet merged the blades into a murky clump and the second changed style with a pink-grey band; the game's frames stay until a retry is approved."
+    },
+    {
+      "target": "minecraft:block/tall_seagrass_top",
+      "kind": "guided",
+      "brief": "Tall seagrass, upper half: slender ribbon blades of sea grass in fresh mid-green, darker green lower down and paler at the tips, curving gently in the current. Keep every strand and blade as thin as the guide draws it, and paint only where the guide has colour."
+    },
+    {
+      "target": "minecraft:block/tall_seagrass_bottom",
+      "kind": "guided",
+      "brief": "Tall seagrass, lower half: slender ribbon blades of sea grass rising from the seabed in mid-green, darkest at the base and lighter as they rise. Keep every strand and blade as thin as the guide draws it, and paint only where the guide has colour."
+    },
+    {
+      "target": "minecraft:block/sculk_sensor_tendril_active",
+      "kind": "guided",
+      "object": "minecraft:block/sculk_sensor"
+    },
+    {
+      "target": "minecraft:block/sculk_sensor_tendril_inactive",
+      "kind": "guided",
+      "object": "minecraft:block/sculk_sensor"
+    },
+    {
+      "target": "minecraft:block/sculk_shrieker_inner_top",
+      "kind": "guided",
+      "object": "minecraft:block/sculk_shrieker"
+    },
+    {
+      "target": "minecraft:block/sculk_shrieker_can_summon_inner_top",
+      "kind": "guided",
+      "object": "minecraft:block/sculk_shrieker"
+    },
+    {
+      "target": "coppermine:item/omni/drive_bearing",
+      "kind": "guided",
+      "brief": "Drive bearing: a brass cog wheel seen face-on, rounded teeth around a dark iron hub, set in a dark slate-blue steel housing, small bright highlights on the teeth. The teeth turn exactly where the game's frames put them."
+    },
+    {
+      "target": "coppermine:item/omni/wrench_cog",
+      "kind": "guided",
+      "brief": "Wrench cog: a small polished brass gear with chunky teeth around a dark round opening and a bright teal glass glint at its centre. The teeth turn exactly where the game's frames put them."
+    }
+  ]
+}

@@ -1,0 +1,54 @@
+{
+  "asset": "coppermine:item/omni/shearing_fixed",
+  "name": "Shearing Fixed",
+  "family": "items.tools",
+  "materials": [
+    "forged_iron"
+  ],
+  "identity": "A small shearing head icon: two offset square metal blocks connected by a tiny dark joint, floating on transparency with no handle or surrounding frame. It reads as a compact fixed tool component rather than a full pair of shears, with the upper-right block slightly higher and the lower-left block slightly lower.",
+  "art_direction": {
+    "composition": "Simple two-piece arrangement in a diagonal step, with the darker connector tucked at the overlap and both blocks kept compact and blocky. The silhouette should stay crisp and minimal, with the larger mass low-left and the smaller mass upper-right.",
+    "palette": "Cool graphite iron with silvery worn edges and a muted grey midtone, using a tiny dark seam between the parts. Keep the piece subdued and mechanical against the transparent background.",
+    "details": "Paint the left-lower block as the main solid metal piece and the right-upper block as the offset companion piece, both with hard square corners and slight bevel suggestion. Let the overlap be the only noticeably dark area, with no extra markings or ornament.",
+    "character": "Stark, utilitarian, and clockwork-clean, like a precise workshop component trimmed down to its essential geometry. It should feel engineered and compact rather than decorative.",
+    "shape": "Preserve the exact two-block diagonal step and the small dark connector between them.",
+    "finish": "Use restrained hammered-metal texture and tiny edge highlights, but keep the icon flat and readable at inventory scale."
+  },
+  "preserve": [
+    "Two separate square metal masses arranged diagonally with the lower-left mass larger and the upper-right mass smaller.",
+    "The tiny dark connector/joint between the two masses.",
+    "Transparent empty background around the whole icon."
+  ],
+  "avoid": [
+    "Adding handles, blades, loops, rivets, or any other tool hardware not present in the sprite.",
+    "Turning the icon into a full pair of shears or any hinged mechanism.",
+    "Background color, frame, text, or scene elements."
+  ],
+  "faces": {
+    "coppermine:item/omni/shearing_fixed": {
+      "part": "front",
+      "direction": "The lower-left block, painted as the main metal mass of the fixed shearing component."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "64d56ea3d765287997516f654e3d9ec071eff59d35ce47bd0c3c47debee71ae2",
+    "suggested_materials": [],
+    "generated": {
+      "family": "1dc3bb4c3611f87f2cc2b447a9844fdf7dea7005da1d7eb0a3de11d7afb17c55",
+      "materials": "2dd9c795d65e460a202a8f58d60957f0708873dcd517ee8baac110e85fc2bfe5",
+      "identity": "8e992078acb764cffa98327ba2592cb801f7ea9e910984d00ca87287a29d8e12",
+      "art_direction": "5f2575981e37326ab0a04153595714049e9374df37a14778019edaf2f6de082a",
+      "preserve": "98cbcadbbdc126125540b0378cdd77adb2801de6c4ef48f14554f4aa198e6865",
+      "avoid": "6b2e76f9b0827202cda17999e93b3c2c043bb63e57daa170638befee625e3f9d",
+      "faces": "2ee3a7af91e0d0e101b18dc4f182e04bec01bc69bf5ab8d90f8c242a84d69c33",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

@@ -1,0 +1,55 @@
+{
+  "asset": "minecraft:item/golden_boots",
+  "name": "Golden Boots",
+  "family": "items.wearables",
+  "materials": [
+    "gold"
+  ],
+  "identity": "A pair of gold boots shown as one inventory icon, with two separate boot forms facing forward-left and forward-right in a mirrored pair. Each boot has a tall shaft, a rounded toe, and a lower heel/sole block, with open magenta transparency around them.",
+  "art_direction": {
+    "composition": "Paint the boots as a compact mirrored pair centered in the square, keeping the chunky pixel silhouette and the clear separation between the two legs. Use a simple front-view inventory pose with the shafts upright and the feet angled outward slightly, leaving the background transparent.",
+    "palette": "Rich yellow gold with warm amber shadows, bright lemon highlights on the upper shafts and softer orange-gold in the lower feet and inner turns.",
+    "details": "Give the metal a lightly worn, hand-worked sheen with a few sharp highlight blocks on the shins and toes, and darker gold in the folds where the boots bend. Keep the forms simple and readable, with only minimal contour shading and no extra ornament or straps.",
+    "character": "Regal but practical, like sturdy ceremonial footwear forged for travel rather than display.",
+    "lighting": "Use small bright specular hits on the upper shafts and a single darker shadow band near each ankle crease.",
+    "silhouette": "Preserve the chunky stepped outline, including the squared heel and slightly flared top cuffs."
+  },
+  "preserve": [
+    "Two separate boots in one icon",
+    "Front-on inventory presentation",
+    "Tall shaft, rounded toe, and blocky heel on each boot",
+    "Transparent background around the boots"
+  ],
+  "avoid": [
+    "Laces, buckles, straps, spurs, or extra trim not present in the sprite",
+    "Changing the icon into a single boot or a side view",
+    "Adding a background, frame, or shadow outside the item shape"
+  ],
+  "faces": {
+    "minecraft:item/golden_boots": {
+      "part": "boot pair icon",
+      "direction": "The sprite shows two gold boots as a mirrored pair, each built from a tall shaft over a bent lower foot with a rounded toe and squared heel, separated by empty transparent space."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "58fdf708b540de7a89f7d70a67c8165b85de7981031537af52919200ab3b7c2a",
+    "suggested_materials": [],
+    "generated": {
+      "family": "103f7b3004ce74de2560201db235fcfa4ff148c297e21cc9bf2ace145c284740",
+      "materials": "ffa94ea444e5ac43a3b31aa2c17b81a8dc115dda4ca18f7748bfe7533b2079fd",
+      "identity": "d2666daddb3e91ad95459260c1bf03a835cbffbefea1cd8b1bc68795ca99721f",
+      "art_direction": "cef7721b90ed6815cde4c5c53fa2d608307cb99fd6e44a0aca0477cb9e094740",
+      "preserve": "af0735ff0668d7cfb2a90cb544986e678cc629d420d1b7d603d3ddc0472444d5",
+      "avoid": "885eafe24900011cd89c41ec442bc54c3e54d54e10dd98a27b0d9627a7d2e6eb",
+      "faces": "b632275b7973e6b90c590f0d37eb026f77f7c3f7b47b1a8998ef548f494e2194",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

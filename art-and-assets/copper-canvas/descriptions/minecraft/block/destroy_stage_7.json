@@ -1,0 +1,57 @@
+{
+  "asset": "minecraft:block/destroy_stage_7",
+  "name": "Destroy Stage 7",
+  "family": "effects.overlay",
+  "materials": [
+    "stone"
+  ],
+  "identity": "A translucent block-breaking crack overlay at destroy stage 7, made of irregular jagged fractures that spread across the full square sprite. It is only the crack network itself with empty gaps between, meant to sit over whatever block is being mined.",
+  "art_direction": {
+    "composition": "Build the marks as a scattered web of angular fracture segments, with thicker broken clusters near the largest breaks and thinner offshoots stepping between them. Leave the rest transparent so the overlay reads as damage only, not as a solid object.",
+    "palette": "Deep charcoal and dark grey fracture lines with a few lighter grey chipped edges, kept flat and clean against transparency. Any tint should feel like mineral dust rather than a colored surface.",
+    "details": "The sprite is an abstract damage stage: no frame, no object body, no icon background, only disconnected crack pieces and voids. Keep the silhouette irregular and blocky, with the marks filling much of the square but never joining into a complete plate.",
+    "character": "Harsh, splintered, and utilitarian, like a heavy impact has spidered through stone or metal. The look should be crisp and readable at a glance, with bold fracture shapes and minimal interior noise.",
+    "opacity": "Make the cracks semi-opaque against full transparency, so they can overlay any block without hiding it.",
+    "line_quality": "Use hard angular segments with a few broken, pixel-step corners; avoid smooth curves or decorative treatment."
+  },
+  "preserve": [
+    "Single 16x16 overlay texture with transparent background.",
+    "Irregular crack network spread across the whole square.",
+    "No solid underlying object, border, text, or emblem.",
+    "Stage 7 should read as advanced damage with dense fractures and open gaps."
+  ],
+  "avoid": [
+    "Any frame, vignette, or background fill.",
+    "Any functional part, opening, handle, or mechanical detail.",
+    "Curved cracks, organic motifs, or surface material that suggests a real block."
+  ],
+  "faces": {
+    "minecraft:block/destroy_stage_7": {
+      "part": "damage marks",
+      "direction": "A web of angular fracture strokes and chipped grey segments scattered across the square, with transparent gaps between them and no solid base layer. The marks should look like broken mineral or metal splinters, not a pictured object."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "71536173f6ab3c57889765bd0113c860ca7f4293f81d474ebd2b7d541c5aceb4",
+    "suggested_materials": [
+      "crack_ink"
+    ],
+    "generated": {
+      "family": "cdf8029dbf584b6200a824c8edf254fcf0668eb1da350fb4df05a9d22d11487d",
+      "materials": "055ef6a5030cff1d5ab2e6a20bebad1cbc2e59179318e9d5b78d9f1140ac1360",
+      "identity": "80d4e2403de55cfbf9112dd2df6eaf1342c9c5eedd1ddc2bc0365a0789188316",
+      "art_direction": "4096a3856491f98853312cb075099216c033991b8fcfddcfdcaba9efdb61bce8",
+      "preserve": "4bbb0ad6545c21f3605c430ed91ab45fa562d618ac00b7f3ad07684718c20f98",
+      "avoid": "a4711e0297a45dd8a4227d7ac4c0e38fc5f0c98ba88c06d76e16c96edafdcf15",
+      "faces": "457f829fc9def66acec33d7fbe8469d505b5b52e5fc2a34dff14ea1898e247df",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

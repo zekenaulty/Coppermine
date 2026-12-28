@@ -1,0 +1,56 @@
+{
+  "asset": "create:item/filter",
+  "name": "List Filter",
+  "family": "machinery.create",
+  "materials": [
+    "andesite_alloy",
+    "paper"
+  ],
+  "identity": "A small square filter insert, seen front-on as a framed beige sheet in a dark metal holder. It reads as a simple removable list filter icon with no openings or moving parts visible.",
+  "art_direction": {
+    "composition": "Keep the object as a centered square inset with a broad dark frame and a lighter paper-like center. Give the center a softly patched, hand-made look and let the frame stay thick and mechanical.",
+    "palette": "Muted pale parchment beige against cool dark grey-green alloy, with restrained midtone contrast and slightly warmer highlights in the center.",
+    "details": "The outer border is a chunky square ring with heavy corner mass and even side bars, while the middle is a flat paper panel broken into blocky tonal patches. Preserve the clear separation between frame and insert, and keep the silhouette perfectly square and compact.",
+    "character": "Make it feel like a tidy workshop component: practical, handled, and neatly fitted, with modest wear rather than decoration.",
+    "surface_treatment": "Use subtle unevenness in the center panel so it feels like layered paper or pasted material, not a blank slab.",
+    "edge_wear": "Add tiny worn highlights and chips only along the metal frame edges, keeping the paper center softer and matte."
+  },
+  "preserve": [
+    "Single square icon with a dark frame around a pale center.",
+    "No extra attachments, labels, hinges, ports, or cutouts.",
+    "Flat front-on layout with crisp separation between border and fill."
+  ],
+  "avoid": [
+    "Do not add visible text or symbols.",
+    "Do not introduce glass, glow, or perforations."
+  ],
+  "faces": {
+    "create:item/filter": {
+      "part": "outer frame",
+      "direction": "A thick square ring of dark alloy surrounds the insert, with chunky corner blocks and straight sides forming a restrained mechanical border."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The center may be paper-like filter material rather than a literal paper sheet; keep it visually simple and functional."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "268aa917b79c7a13a27ce63270df7ac5565845596c31212cc2bc40aff9144fe1",
+    "suggested_materials": [],
+    "generated": {
+      "family": "61fc734af76956d332587ffa16d1e4a9541cfec0fa2f5eff9505e5b03370f584",
+      "materials": "0263ac176b8bb98eacb5f3134d0957c32e42c2a90c59f5148f8e4ba59e4b1525",
+      "identity": "211be162aaa53e3c32e0b8d482a6a15d00afe9c386a63104a07cf214f2065a1f",
+      "art_direction": "1669a4a68c20a82c96a2c2185a1c1019d04a6215a9acd93cfba964fcf25258ce",
+      "preserve": "92afe1fed0867bbbebd9c2fbe0bdf3884e305e0d4b70ca6d27d2067ba1565330",
+      "avoid": "1bc3c8600f2461a17255f0b0d147f3830582fe8e187ba911433638f9f8fc379b",
+      "faces": "ab294db9956448c24dfeaa8a83c09e991d982e5f9a8409b35a6445f57bd5f54e",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "d8749a8b3b7dc22182a0c27acf1d433935f5599024da5f2c145e724a28d848e5"
+    }
+  }
+}

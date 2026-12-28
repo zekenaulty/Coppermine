@@ -1,0 +1,63 @@
+{
+  "asset": "create:block/diodes/pulse_timer/powered_powering",
+  "name": "Powered Powering",
+  "family": "mechanisms.redstone",
+  "materials": [
+    "stone",
+    "iron",
+    "copper",
+    "stained_timber",
+    "redstone"
+  ],
+  "identity": "Create pulse timer powered state: a square redstone-circuit top plate with a central raised wooden hub and four tiny powered markers at the cardinal sides. It reads as a machine’s top-only state texture, flat and symmetrical, with no openings or moving parts.",
+  "art_direction": {
+    "composition": "Build a compact square device with a pale outer frame, a bright central timber block, and thin colored side bands set into the left and right edges. Keep the composition strictly orthographic and centered, with the powered state conveyed by the red accents rather than added volume.",
+    "palette": "Cool grey frame, warm honey-brown center, muted violet side bands, and saturated red signal blocks. Use soft midtones with crisp dark edge lines and a few brighter worn highlights.",
+    "details": "The outer ring should feel like a neat metal-and-stone circuit border, with the red power segments snapped into the top and bottom center. The center is a simple square timber core with a lighter inset square, painted as a tidy mechanical contact rather than a carved emblem.",
+    "character": "Precise, compact, and slightly luminous, like a calibrated device ready to pulse. It should feel engineered and readable at a glance, with a restrained handcrafted finish.",
+    "lighting": "Keep illumination even and local, with the powered red elements standing out as solid color rather than emitting a glow beyond their shape.",
+    "surface": "Use clean chamfers, small contact wear, and soft painted shading to suggest precision without adding extra parts."
+  },
+  "preserve": [
+    "Square 16x16 top-only layout.",
+    "Pale border frame around the full edge.",
+    "Central wooden square hub.",
+    "Purple vertical side bands on left and right.",
+    "Red powered bars at the top center and bottom center.",
+    "No openings, sockets, or extra mechanisms."
+  ],
+  "avoid": [
+    "Do not add perspective or depth beyond the flat top view.",
+    "Do not introduce text, symbols, needles, or moving pointers.",
+    "Do not turn the side bands into separate objects or handles."
+  ],
+  "faces": {
+    "create:block/diodes/pulse_timer/powered_powering": {
+      "part": "entire top circuit plate",
+      "direction": "A square, flat machine face with a pale grey outer border, purple vertical side strips, a warm wooden central hub, and red power blocks centered at the top and bottom edges."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "b3d8ee77b4ae9c30bcb182319214c0bf3f5aaee2586b584c84d524fe198b45e5",
+    "suggested_materials": [
+      "glowstone"
+    ],
+    "generated": {
+      "family": "7c055a1d8651cc24599ef889ba5934f9b584e8524a14e478f0828d4ecde09d06",
+      "materials": "ee7512c64f453bbcfd461f47fe37eb1b75a2c9177689be4f42ec20e11e70df5f",
+      "identity": "9e1047b0335db79f4d543636fa4bc8a0a5a30a3dfb7a682654d2e10a1e3e0e87",
+      "art_direction": "ffa2d1698210137add9085c9c731ade996450adfe330fe7191439d37dca2771d",
+      "preserve": "ba8af6fbb95d856851bc3554cb4681a4a418aeef8f13d1c2924f268cdd27dabf",
+      "avoid": "7ebbe15a9ae1f9ec62c2e1397f426798420f86bc680b7229e31d105098bc9607",
+      "faces": "e9ca28fa5d9995c555f1e81ae5c6b74a48f15f2bd06da7b590d79213eb9f6c15",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

@@ -1,0 +1,57 @@
+{
+  "asset": "minecraft:block/structure_void",
+  "name": "Structure Void",
+  "family": "effects.overlay",
+  "materials": [
+    "copper"
+  ],
+  "identity": "A transparent structure placeholder rendered as a square teal frame with a central blocky cross-like void shape, floating on a clear background. The sprite reads as an empty marker rather than a solid object, with only the teal outline and inner bars visible.",
+  "art_direction": {
+    "composition": "Keep the square framing and inner cross-shaped geometry exactly where they are, with the transparent areas remaining fully empty. Paint the visible lines as a crisp mechanical outline with chunky facets and clean, even spacing.",
+    "palette": "Use a vivid blue-green teal against full transparency, with slightly darker shadowed strokes and brighter edges for a hand-painted technical look. Preserve the high-contrast, unmistakably artificial marker feel.",
+    "details": "The sprite is a single 16x16 alpha icon with no background, showing only the teal geometry of the structure void. Its openings are the transparent center and side cutouts, and the visible lines should stay thin, blocky, and perfectly orthographic.",
+    "character": "Treat it like a deliberate calibration glyph from a clockwork workshop: austere, precise, and slightly uncanny. It should feel functional and empty, not decorative.",
+    "edge_treatment": "Keep the outer frame and inner bars sharply squared, with subtle stepped corners and no organic irregularity.",
+    "surface_feel": "Use smooth, matte inked color with tiny tonal shifts, avoiding texture noise that would make the marker harder to read."
+  },
+  "preserve": [
+    "Transparent background with no filled mass.",
+    "Square outer frame with the same blocky proportions.",
+    "Central cross-like inner void and side cutouts.",
+    "Single 16x16 inventory-style sprite silhouette."
+  ],
+  "avoid": [
+    "Adding any solid interior fill.",
+    "Turning it into a portal, machine, or glass object.",
+    "Extra symbols, text, or ornament."
+  ],
+  "faces": {
+    "minecraft:item/structure_void": {
+      "part": "entire sprite",
+      "direction": "A square teal frame enclosing a central blocky void-cross, with the center and several side gaps left transparent; only the outlined geometry is visible against nothingness."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "542ff8af48b5deb0374fd08d759c16fb9345f21177a0c763b20f061ac4c2a407",
+    "suggested_materials": [
+      "aether_glass"
+    ],
+    "generated": {
+      "family": "cdf8029dbf584b6200a824c8edf254fcf0668eb1da350fb4df05a9d22d11487d",
+      "materials": "82ebc6ebc158ec3750ae434f3e5405d72f48ab4f25f5648e33bd646acd54bc2e",
+      "identity": "8c67634829ec5c21ed2086202e575cdbaa34515c12ac9867397025b6d4f73197",
+      "art_direction": "434d09c1b832e9220140d806f7f535a77e1570cf90d9b9c2112f33b231cba882",
+      "preserve": "d872636e9623ef00ea80e9600e211c83a1455c66b798817404431133fe196fd1",
+      "avoid": "ca3a2dd8fd0e7c0888c15e759fce9ccebc433c1fc095abac10d2c90fd14267d9",
+      "faces": "c8d9f26af299c303deabb51b75bb0b5ddbb4cb9dc940bca5998e3799d6ff6588",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

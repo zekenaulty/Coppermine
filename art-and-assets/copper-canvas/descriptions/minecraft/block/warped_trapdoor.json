@@ -1,0 +1,59 @@
+{
+  "asset": "minecraft:block/warped_trapdoor",
+  "name": "Warped Trapdoor",
+  "family": "architecture.doors",
+  "materials": [
+    "stained_timber",
+    "crystal"
+  ],
+  "identity": "A single warped-wood trapdoor panel, shown as a flat square with a simple inset border and a central glowing warped pattern. It reads as a solid hinged hatch face with no extra openings, hardware, or cutouts visible in this sprite.",
+  "art_direction": {
+    "composition": "Keep the square trapdoor silhouette and the shallow framed edge around the perimeter, with the center filled by an abstract warped-wood grain motif. Let the surface feel like a crafted hatch panel rather than a picture, with the decorative center shape sitting cleanly inside the frame.",
+    "palette": "Cool teal and sea-green wood tones with a vivid magenta-violet luminescent core, plus darker green-blue shadowing in the recesses. Use bright edge accents sparingly so the center pattern remains the visual focus.",
+    "details": "Paint the outer border as a sturdy dark teal wooden frame, and the interior as faceted warped planks or grain bands that bend inward around the center. The middle motif should feel like stylized soul-like growth or embers, crisp and graphic, with bold contrast against the calmer surrounding wood.",
+    "character": "Strange, arcane, and slightly alive, like a crafted hatch infused with warped fungal energy. It should feel ornamental but still unmistakably a trapdoor panel.",
+    "surface_treatment": "Use chunky angular facets and broken ink shadows to separate the frame from the inset center, while keeping the overall lighting even and flat.",
+    "ornament": "Treat the bright central shapes as part of the wood's patterning, not as separate symbols or runes."
+  },
+  "preserve": [
+    "Square trapdoor silhouette",
+    "Inset border framing the full edge",
+    "Single central decorative warped pattern",
+    "No hinges, latch, or opening visible in the texture",
+    "Flat, front-on panel read with no perspective"
+  ],
+  "avoid": [
+    "Adding metal straps, handles, or hinges to the sprite",
+    "Introducing windows, slats, or missing sections",
+    "Making the center read as a separate object"
+  ],
+  "faces": {
+    "minecraft:block/warped_trapdoor": {
+      "part": "full trapdoor panel",
+      "direction": "A square framed wooden hatch face with a darker outer border, a lighter teal inner field, and a bright magenta warped pattern clustered through the center."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "17a269116ae77eef3a8bc6bc464894cdc452e6c68d108bb2125ea53cc5c0cf1c",
+    "suggested_materials": [
+      "warped_wood"
+    ],
+    "generated": {
+      "family": "4ee92eea3ddf485778edf1ce562c585b4af38114afdbc3ef1c8fa80cc8d98868",
+      "materials": "b6af448da951e1463f71a6a8beaff3b18f30ed952ae0fed4ea75c612bb3f68d7",
+      "identity": "77e32724e89e6492232cd8db0349d4cb89d0ad4e09d4ba0a61e1905a7743fc1e",
+      "art_direction": "23c9cda8b8dd43ec0b94c0f176dcd79d5f45e72a05f3d3b8d1c16f9c4d93dbba",
+      "preserve": "be1d7beb75231ee03830617838c3f11ead1e3aac7d3deab5251c23816e9b097f",
+      "avoid": "f929030d3f27e30f084b43df77c0459f92b39b16e84637f8bfb3c853754a6594",
+      "faces": "d19fedc55367ff62f032d905ffc0080bd15e73ff924cf3576a8936e340a75b74",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "asset": "minecraft:block/blue_concrete_powder",
+  "name": "Blue Concrete Powder",
+  "family": "terrain.loose",
+  "materials": [
+    "fired_clay"
+  ],
+  "identity": "A single solid block of blue concrete powder, rendered as a flat mineral-grain mass with no openings, fittings or separate parts. It reads as loose powder compressed into a cube, with soft tonal variation and slightly mottled faces.",
+  "art_direction": {
+    "composition": "Keep the block as an even, softly mottled cube with no seams, hardware or inset shapes. Use chunky blocky shading and a few broad darker patches to suggest packed granules and weight.",
+    "palette": "Muted cobalt and indigo with a little violet in the shadows, plus slightly lighter blue planes for the topmost catches.",
+    "details": "The surface should feel dry, dusty and granular, with faint clumping and irregular pigment pooling rather than a smooth painted finish. Preserve the simple cube silhouette and the very restrained contrast of the original sprite.",
+    "character": "Quiet, earthy and utilitarian, like blue mineral dust pressed into a solid construction block.",
+    "surface_rhythm": "Break the blue into large, simple tonal blocks so the cube stays readable at a glance, avoiding any busy speckling or repeated pattern.",
+    "material_feel": "Suggest powdery cohesion through soft-edged patches and slight grain, not through cracks, chips or hard stone facets."
+  },
+  "preserve": [
+    "A plain full cube with no cutouts, trim or attached parts.",
+    "Uniform blue powder identity with only subtle face-to-face value shifts.",
+    "The block must read as a simple placeable terrain block, not a crafted object."
+  ],
+  "avoid": [
+    "Hard stone texture, brick joints or polished concrete smoothness.",
+    "Visible seams, markings, labels, borders or ornamental details.",
+    "Any openings, metal fittings, straps, hinges or other hardware."
+  ],
+  "faces": {
+    "minecraft:block/blue_concrete_powder": {
+      "part": "cube face",
+      "direction": "A flat blue powder surface with broad mottled patches, slightly darker along a few blocky areas and lighter on the catch planes; no opening or inset detail."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "e8dc1f82693a8b9dbaa8aa964a1b01d2a246f88a953756c5edeaed3475655bf8",
+    "suggested_materials": [
+      "powdered pigment"
+    ],
+    "generated": {
+      "family": "8286e2a1587a554bc0fc9477ad9ddddde38f352a944f5da646a25959131d71c7",
+      "materials": "f3f163973ee992972bdcbaca26f3e2b9fc2176e66498d13dbaba595bee65016b",
+      "identity": "ddc4cf4944090558853f57fbd09d6a2976b36782d71c80cd819ac6dd591b9bbf",
+      "art_direction": "d86a5636064630dbf6cd6ed7f2446f5ddefd30d73a446261ba49ac5970c646f6",
+      "preserve": "9111b7aaa8ee60eb0ebb6a67b65c0b852a37f712e85ff78c5544f3d35e0d5870",
+      "avoid": "d9044e475215922d83ae25b5f36c7323add83749840422a6ec48c280968baf9b",
+      "faces": "e94fbeab359faa1c766e94d522a1a3208506bf3ee80f0959e7699fff2d11a367",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

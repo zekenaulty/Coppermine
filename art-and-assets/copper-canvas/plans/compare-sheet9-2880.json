@@ -1,0 +1,59 @@
+{
+  "about": "Lumina's matched comparison on #504: the same assets, descriptions, model, quality, style reference and finishing, painted individually and on sheets. Paint with --only the targets in compare-targets.txt; sheets with --out a trial folder so no master is replaced.",
+  "jobs": [
+    {
+      "object": "minecraft:block/oak_planks",
+      "sheet": "sheet9-2880",
+      "grid": "3x3",
+      "canvas": "2880x2880"
+    },
+    {
+      "object": "minecraft:block/stone",
+      "sheet": "sheet9-2880",
+      "grid": "3x3",
+      "canvas": "2880x2880"
+    },
+    {
+      "object": "create:block/brass_casing",
+      "sheet": "sheet9-2880",
+      "grid": "3x3",
+      "canvas": "2880x2880"
+    },
+    {
+      "object": "coppermine:block/integrated_kiln",
+      "sheet": "sheet9-2880",
+      "grid": "3x3",
+      "canvas": "2880x2880"
+    },
+    {
+      "object": "minecraft:block/dirt",
+      "sheet": "sheet9-2880",
+      "grid": "3x3",
+      "canvas": "2880x2880"
+    },
+    {
+      "object": "minecraft:block/cobblestone",
+      "sheet": "sheet9-2880",
+      "grid": "3x3",
+      "canvas": "2880x2880"
+    },
+    {
+      "object": "create:block/andesite_casing",
+      "sheet": "sheet9-2880",
+      "grid": "3x3",
+      "canvas": "2880x2880"
+    },
+    {
+      "object": "create:block/mechanical_press",
+      "sheet": "sheet9-2880",
+      "grid": "3x3",
+      "canvas": "2880x2880"
+    },
+    {
+      "object": "create:item/precision_mechanism",
+      "sheet": "sheet9-2880",
+      "grid": "3x3",
+      "canvas": "2880x2880"
+    }
+  ]
+}

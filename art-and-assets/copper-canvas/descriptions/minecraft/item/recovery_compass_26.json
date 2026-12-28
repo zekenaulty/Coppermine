@@ -1,0 +1,60 @@
+{
+  "asset": "minecraft:item/recovery_compass_26",
+  "name": "Recovery Compass 26",
+  "family": "items.goods",
+  "materials": [
+    "iron",
+    "crystal"
+  ],
+  "identity": "A handheld recovery compass icon, shown front-on as a circular iron-and-gem instrument with a dark central face and a bright cyan needle or core running through the middle. It keeps the thick outer ring, the pointed lower tab, and the small bright top and bottom markers that make it read as a compass.",
+  "art_direction": {
+    "composition": "A compact round device with a heavy metal bezel encircling a dark void-like center, and a luminous cyan bar crossing the middle. The silhouette is symmetrical and dense, with a slight protruding base at the bottom and a small bright cap at the top.",
+    "palette": "Cool charcoal and iron grey with pale highlights, accented by vivid cyan-blue glow and a few muted teal notes. Keep the bright center line crisp against the darker body, with only small touches of white on the most reflective edges.",
+    "details": "Use bold ink contours around the rim and the lower point, with faceted metal planes and restrained wear on the outer edge. The center should feel like a glassy or gem-like indicator rather than a printed symbol, with the cyan element strongest through the middle and a faint glow confined inside the object.",
+    "character": "Precise, engineered, and slightly mysterious, like a salvage-time navigation tool built from iron and crystal. It should feel cold, calibrated, and valuable rather than decorative.",
+    "readability": "Preserve the strong circular silhouette, the central horizontal indicator, and the top-and-bottom bright marks so the item reads instantly as a compass.",
+    "surface": "Paint the rim as hammered iron with crisp worn edges, while the center reads smoother and more glassy to separate frame from core."
+  },
+  "preserve": [
+    "Circular compass body with a dark central opening/face.",
+    "Small bright top marker and bright lower marker aligned on the vertical axis.",
+    "Cyan horizontal indicator across the middle.",
+    "Overall front-on inventory icon silhouette and symmetry."
+  ],
+  "avoid": [
+    "Adding any extra buttons, hands, numbers, or decorative markings.",
+    "Turning the center into a visible map, dial text, or compass rose.",
+    "Changing the silhouette into a square or ringless disc."
+  ],
+  "faces": {
+    "minecraft:item/recovery_compass_26": {
+      "part": "full inventory icon",
+      "direction": "A round iron bezel frames a dark central disc, with a bright cyan bar crossing the middle, a small white highlight at the top, and a second bright mark near the bottom. The outer edges are blocky and metallic, while the center stays smooth and luminous with no extra symbols."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The exact material of the cyan inner element is unclear; it may be best treated as crystal or energized glass."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "be81e1a209defe529220491e63c3a238724c9be6dd992ce4b4cc41f57083eb26",
+    "suggested_materials": [
+      "glowglass"
+    ],
+    "generated": {
+      "family": "8142ae713c28a08935652aaa62d5eb50946115cd67cc060f8a40bb7a3c0d728c",
+      "materials": "f4eadeb6f78c8f85a079ddbd337c7b4fb6d3c6290978292552877d69e65a82f3",
+      "identity": "20616a71fb2329ef239cfb5e3bc5540c6397e810df412a9c749ca646fc5940d0",
+      "art_direction": "23c7ef5d572690930449fbca44d7f5777c14aa4a9e8946654552f42f814f1ba9",
+      "preserve": "9c137ab37b29e3779440d5f11f3d7c985c3637e6ae6e81f48aadadb19cc9ffc8",
+      "avoid": "e93ca1a1fe7e3b815347c4aa478a60bfc03dcdb95bb2ca112e0929e8de8e9d7a",
+      "faces": "58097e72e2e8736efe6bc6ef53b0e79f35824b12010f6e92699a66ccb4e10cc2",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "8c422802dbbfac2645c45ae544495b2c1460408b5354ccc0c2b755aa740de136"
+    }
+  }
+}

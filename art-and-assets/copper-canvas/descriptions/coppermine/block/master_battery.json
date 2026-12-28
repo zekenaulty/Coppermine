@@ -1,0 +1,75 @@
+{
+  "asset": "coppermine:block/master_battery",
+  "name": "Master Battery",
+  "family": "machinery.coppermine",
+  "materials": [
+    "copper",
+    "forged_iron",
+    "andesite_alloy"
+  ],
+  "identity": "A master battery block for Coppermine, built as a compact industrial power unit with a separate band texture and a separate shell texture. It reads as a stacked metal housing with a central vertical gauge window on the shell and no extra openings.",
+  "art_direction": {
+    "composition": "Keep the shell as a dark, sturdy industrial body with a centered inset indicator panel, while the band texture reads as repeated wrapped strips around the block. Make the band feel like reinforced copper-and-iron cladding rather than a painted stripe.",
+    "palette": "Use teal-green copper tones for the band, a dark violet-black support tone for the shared strip texture, and warm copper-orange accents for the battery body. The shell should sit in muted charcoal-grey metal with small bright highlights and a few vivid indicator colors in the window.",
+    "details": "On the shell texture, preserve the tall centered gauge recess with its stacked internal segments and the small lit status bar near the lower portion. On the band texture, keep the broad horizontal striping and the darker separator bands, with the repeated panel rhythm intact.",
+    "character": "Heavy, engineered, and slightly ceremonial, like a power core built into a frontier machine room. The finish should feel worn at contact edges but carefully maintained, with crisp mechanical order rather than organic roughness.",
+    "surface_treatment": "Give the body subtle brushed-metal variation and tight edge wear, with darkened seams and a few polished corners where handling would polish the metal.",
+    "indicator_feel": "Make the gauge window read clearly as a powered status display, with the colored bars feeling embedded in the housing rather than painted on top."
+  },
+  "preserve": [
+    "Master Battery identity as a Coppermine power block.",
+    "A separate shell texture with a centered vertical indicator window.",
+    "A separate band texture with horizontal wrapped striping.",
+    "No new ports, vents, handles, or openings beyond what the original shows.",
+    "Clear industrial silhouette and readable battery-state presentation."
+  ],
+  "avoid": [
+    "Adding extra switches, screws, pipes, or handles not present in the sprite.",
+    "Turning the band into a decorative pattern unrelated to wrapped reinforcement.",
+    "Making the gauge window asymmetrical or relocating its lit segments."
+  ],
+  "faces": {
+    "coppermine:block/power/master_battery_band": {
+      "part": "around the block",
+      "direction": "The wrapped reinforcement band around the battery body, shown as broad horizontal strips with darker divider gaps. Paint it as layered copper-toned plating with a reinforced industrial rhythm and no openings."
+    },
+    "coppermine:block/power/master_battery_shell": {
+      "part": "main shell face",
+      "direction": "The main shell panel with the centered vertical gauge recess, including the stacked internal indicator segments and the small glowing status element. Keep the inset window narrow and upright, with the surrounding housing plain and solid."
+    }
+  },
+  "shared": [
+    "coppermine:block/power/battery_coil",
+    "coppermine:block/power/battery_gauge_0",
+    "coppermine:block/power/battery_gauge_1",
+    "coppermine:block/power/battery_gauge_2",
+    "coppermine:block/power/battery_gauge_3",
+    "coppermine:block/power/power_trim",
+    "coppermine:block/quarry_band"
+  ],
+  "uncertain": [
+    "The exact 3D model placement of the band texture relative to the shell is inferred from the atlas context.",
+    "The precise material balance between copper and alloy on the unseen model may vary by face."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "c39dffe4806ad214273ff4eb7060b25f94990050592d1c367b73bc0482661959",
+    "suggested_materials": [
+      "blackened_copper"
+    ],
+    "generated": {
+      "family": "da35141abd735555f698d6fca75fff7fe2615fcd730cae3d5114a3c84e6b8473",
+      "materials": "86c6e6b6a7c1e6e0087da722b6d8e4f10a6577cc1c223703a9d1126887443b5f",
+      "identity": "5aa7cb9af793b46bf33d45442b5ed0559b6dc599d381965a26fabf43f3b53ed4",
+      "art_direction": "ce487d74d52f62677007ce7c41073947af52574358b68228d4f443aa5fe04247",
+      "preserve": "646a36708479b0e5466795dc4ec14758ad023ccdef797288236b03610cc8eaf8",
+      "avoid": "04fee8e1fe523c35f7cecdeec31f9b80fe9228e22e275cbcc100fbe2d9330fad",
+      "faces": "719494852cc01eb4949986d26f49cd5be6bc2014ccfb7e9e5f87d656a2367bb8",
+      "shared": "02f4caf9d3c2d509c78883a7e8dff0da4c161728a1463b19cd13525783e90a77",
+      "uncertain": "d4969d2fd75e1a1017372e23754966a96f7c71ae4a4f7405dfb321905734f24d"
+    }
+  }
+}

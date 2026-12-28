@@ -7,6 +7,8 @@ import net.minecraft.core.component.DataComponents;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.nbt.Tag;
+import net.minecraft.network.protocol.common.ClientboundCustomPayloadPacket;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
@@ -23,6 +25,46 @@ public final class RefineryComponentGameTests {
     private static AdvancedRefineryEntity plant(GameTestHelper h, BlockPos at) {
         h.getLevel().setBlockAndUpdate(at, AdvancedWorksContent.REFINERY.get().defaultBlockState());
         return (AdvancedRefineryEntity) h.getLevel().getBlockEntity(at);
+    }
+
+    private static java.util.List<CoordinatorMenu.View> views(BeltCursorTransitionGameTests.Viewer player) {
+        return player.sent.stream().filter(ClientboundCustomPayloadPacket.class::isInstance)
+            .map(packet -> ((ClientboundCustomPayloadPacket) packet).payload())
+            .filter(CoordinatorMenu.View.class::isInstance).map(CoordinatorMenu.View.class::cast).toList();
+    }
+
+    @GameTest(template = "test_room", batch = "station_components_open", timeoutTicks = 40)
+    public static void componentsSendTheQuietOpeningOnceThenOnlyChanges(GameTestHelper h) {
+        var bench = new ProjectTableGameTests.Bench(h);
+        var player = new BeltCursorTransitionGameTests.Viewer(h);
+        player.setPos(bench.at.getX() + .5, bench.at.getY(), bench.at.getZ() + 1.5);
+        h.assertTrue(bench.table.installDrawer(false), "could not prepare a single Barrel Drawer");
+
+        var menu = new StationComponentsMenu(37, player.getInventory(), bench.table);
+        h.assertTrue(views(player).isEmpty(), "sent rows before the player owned the menu");
+        player.containerMenu = menu;
+        menu.broadcastChanges();
+        menu.broadcastChanges();
+        var opening = views(player);
+        h.assertTrue(opening.size() == 1 && opening.getFirst().menu() == menu.containerId,
+            "expected exactly one Components view on opening and an idle tick");
+        var data = opening.getFirst().data();
+        var rows = data.getList("Rows", Tag.TAG_COMPOUND);
+        var drawer = rows.getCompound(0);
+        h.assertTrue(data.getInt("Pages") > 1 && rows.size() == StationComponentsMenu.ROWS
+            && drawer.getInt("Id") == RefineryComponents.ComponentId.BARREL_DRAWER.ordinal()
+            && drawer.getInt("Installed") == 1 && !drawer.getString("Title").isEmpty(),
+            "the opening view should already describe the installed drawer");
+
+        h.assertTrue(bench.table.depositDrawer(-1, new ItemStack(Items.COPPER_INGOT), false).isEmpty(),
+            "could not occupy one drawer slot");
+        menu.broadcastChanges();
+        menu.broadcastChanges();
+        var updated = views(player);
+        h.assertTrue(updated.size() == 2 && updated.getLast().menu() == menu.containerId
+            && !drawer.getString("Detail").equals(updated.getLast().data().getList("Rows", Tag.TAG_COMPOUND)
+                .getCompound(0).getString("Detail")), "the changed drawer detail should arrive exactly once");
+        h.succeed();
     }
 
     @GameTest(template = "test_room", timeoutTicks = 40)

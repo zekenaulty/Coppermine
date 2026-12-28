@@ -1,0 +1,57 @@
+{
+  "asset": "coppermine:item/stone_hammer",
+  "name": "Stone Hammer",
+  "family": "items.tools",
+  "materials": [
+    "stone",
+    "honey_oak"
+  ],
+  "identity": "A one-piece stone hammer item shown diagonally, with a short brown handle running from lower left to the head at upper right and a blocky grey hammer head on top. The head is a simple rectangular mass with a darker face band and a small lighter patch near the upper left, clearly reading as a hammer rather than a pick or axe.",
+  "art_direction": {
+    "composition": "Keep the hammer compact and chunky, with the handle tapering slightly as it rises to the head and the head dominating the upper half of the sprite. Use clean angular facets and simple shadow blocks so the tool stays readable at inventory size.",
+    "palette": "Cool mid-grey stone against warm brown wood, with a pale highlight on the head and deeper brown joints at the handle. Let the overall look stay muted and practical, with only a small amount of warm contrast.",
+    "details": "Paint the handle as faceted wooden segments with subtle grain and a darker wrapped-looking junction where it meets the head. Make the stone head feel dense and chipped at the corners, with one lighter worn plane and one darker shaded plane to show weight.",
+    "character": "Plain, sturdy, and workmanlike, like a frontier tool forged for rough masonry. It should feel heavy in the hand without adding decorative trim.",
+    "shape": "Preserve the diagonal orientation and the clear separation between handle and head.",
+    "readability": "Keep the head broad and square so the item remains instantly identifiable at small scale."
+  },
+  "preserve": [
+    "Diagonal lower-left-to-upper-right orientation.",
+    "Short wooden handle attached directly into the stone head.",
+    "Rectangular stone head with simple light and dark faces.",
+    "Single-item silhouette with no extra bindings, spikes, or secondary parts."
+  ],
+  "avoid": [
+    "Do not add a metal cap, banding, or any striking face detail that would change the tool into another weapon.",
+    "Do not lengthen the handle or make the head curved, pointed, or double-ended."
+  ],
+  "faces": {
+    "coppermine:item/stone_hammer": {
+      "part": "entire sprite",
+      "direction": "inventory icon; diagonal tool silhouette from lower left handle to upper right head"
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "ad555bb85daba58856acad4661d8e44f8876f8255acadefffcfefeee28c2a4db",
+    "suggested_materials": [
+      "polished stone"
+    ],
+    "generated": {
+      "family": "1dc3bb4c3611f87f2cc2b447a9844fdf7dea7005da1d7eb0a3de11d7afb17c55",
+      "materials": "cd7de2173cded837e55d31f55df2273a56b88915a816bde2d83b9da12e043097",
+      "identity": "3d2f7d8bcfaccf7ab3bfbf958cc66f0f72f49b25648e7479f6b2fc23b1fd13e4",
+      "art_direction": "9ba6b19960631bc9d33fe8d94db47951d9759d178bda3b2c28cb7f28815cf823",
+      "preserve": "4d040e69f4dbc485ede10a45fe285214f197e9674e1aa935fc78021524a9b7a0",
+      "avoid": "d840db0e75a9e5de120ccf062a36311f710e7c6ffe58ebaead1ac3fe57333554",
+      "faces": "3b1246194a121a3c8bb64b913c9a670fc01d5c6589d89dca4445179e880ea352",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

@@ -1,0 +1,59 @@
+{
+  "asset": "coppermine:item/omni/broken_fixed",
+  "name": "Broken Fixed",
+  "family": "effects.overlay",
+  "materials": [
+    "iron",
+    "copper",
+    "paper"
+  ],
+  "identity": "A small broken-fix status icon: a plain magenta placeholder tile with a few tiny dark fragments and one pale peach chip scattered across it. It reads as an incomplete, damaged item-state graphic rather than a physical object.",
+  "art_direction": {
+    "composition": "Keep the sprite as a sparse overlay on a flat field, with the marks floating separately and no frame, scene, or object body. The fragments should feel like a few snapped repair pieces and one exposed chip, arranged diagonally with lots of empty space.",
+    "palette": "Hot magenta base with near-black broken fragments and a small warm peach accent chip. Use stark contrast and minimal color variety so the broken state is instantly legible.",
+    "details": "Paint only the isolated damage marks: one small square shard near the upper center, a slender broken dark piece below it, a second dark fragment to the right, and a tiny peach chip near the lower-left of the cluster. Keep edges crisp, shapes blocky, and the empty magenta field uninterrupted.",
+    "character": "Make it feel abrupt, glitchy, and unfinished, like a repair marker that snapped apart. The mood should be utility-first and slightly harsh, not decorative.",
+    "finish": "Use flat, clean pixel shapes with a few soft painterly transitions inside the fragments, but no shading across the magenta field.",
+    "readability": "Leave generous negative space so the scattered pieces are easy to count at icon size."
+  },
+  "preserve": [
+    "One flat 16x16 square icon with transparent edges around the marks as shown.",
+    "The sparse diagonal scattering of four tiny marks and the overall broken/placeholder read.",
+    "The hot magenta field and the tiny peach accent chip.",
+    "No added border, text, symbol, or extra debris."
+  ],
+  "avoid": [
+    "Turning it into a full object, tool, or machine.",
+    "Adding perspective, depth, cracks across the whole tile, or any background scene.",
+    "Replacing the magenta field with metal, stone, or cloth textures."
+  ],
+  "faces": {
+    "coppermine:item/omni/broken_fixed": {
+      "part": "the whole icon field",
+      "direction": "front view; flat overlay sprite with isolated damage marks only"
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "Whether the icon is meant to imply a broken repair state, a placeholder marker, or a glitch effect; keep the interpretation abstract."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "7f982a6ac66e7be8b45e65fc97a802fa6b298ecc1529d0ddd7ecb632327f4de9",
+    "suggested_materials": [],
+    "generated": {
+      "family": "cdf8029dbf584b6200a824c8edf254fcf0668eb1da350fb4df05a9d22d11487d",
+      "materials": "46d6bf99cea81cd371b61a531785e08f71840bfcfb492794216971c70ea2b96e",
+      "identity": "f1449444e88e798982d555f3d1c0d156e6d066db8ef3565f2c9174a715874c84",
+      "art_direction": "7000b17b2f82d6bdd60df2604c39476cb3f59f0079471f8fd60b5507503fcdfe",
+      "preserve": "378cd1bdaa0dcdc50412c23205be3d66d55c6d66192c17973c46d1be4fb4e77d",
+      "avoid": "34e4d671dc6c05d5d8929e9c295106955c0d9235c1d48b8b87e6d39d88f7e22f",
+      "faces": "e86dbbb5b072c6715747371772f4690e92c267a91b6f9ac5439c1eba7ce47a7c",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "b090657ae4aed5ac7a7d5b2f5ae9376fd5f386e8069fe29b00db98d692db48f8"
+    }
+  }
+}

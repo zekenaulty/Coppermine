@@ -1,0 +1,61 @@
+{
+  "asset": "coppermine:item/fire_starter",
+  "name": "Fire Starter",
+  "family": "items.tools",
+  "materials": [
+    "honey_oak",
+    "brass",
+    "forged_iron"
+  ],
+  "identity": "A simple hand tool for starting fire, shown as two crossed wooden handles with a small central striking head or clasp. The silhouette is diagonal and compact, with the upper end capped and the lower handles tapering to blunt ends.",
+  "art_direction": {
+    "composition": "A slim crossed-tool icon with two warm wooden shafts forming an X-like arrangement around a small metallic center. Keep the upper cap, central binding/strike area, and lower handle ends in the same positions and proportions as the sprite.",
+    "palette": "Warm honey-brown wood with a small amber-brass highlight at the center, plus dark graphite-brown metal accents and a pale cream-tan tip on the upper end. Use bold local shadows to separate the crossing handles while keeping the overall object bright and readable.",
+    "details": "Paint the wood as smooth worn grain with a few faceted planar shifts, and make the center a compact metal piece with a brighter warm face. The upper tip should read as a lighter cap, while the lower ends remain simple blunt wooden termini.",
+    "character": "Practical and rugged, like a well-used frontier fire tool with handmade joints and a tidy, functional finish.",
+    "shape": "Preserve the crossed diagonal layout and the small central connector; do not add extra parts, straps, or flames.",
+    "rendering": "Use crisp ink contours and two or three shadow masses to clarify overlap, with subtle wear on contact edges only."
+  },
+  "preserve": [
+    "Two diagonal wooden arms crossing near the center.",
+    "A small metallic-looking center piece between the arms.",
+    "A pale capped end at the upper tip and blunt wooden lower ends.",
+    "Compact 16x16 inventory icon silhouette with transparent background."
+  ],
+  "avoid": [
+    "Adding any wick, spark, ember, or visible flame.",
+    "Turning it into a lantern, torch, or multi-part mechanism.",
+    "Introducing holes, sockets, labels, or decorative carving."
+  ],
+  "faces": {
+    "coppermine:item/fire_starter": {
+      "part": "Overall inventory sprite",
+      "direction": "front-on icon view; the whole tool is shown as a diagonal crossed form with one upper capped end, a small center connector, and two lower handle ends."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The exact function of the central piece is unclear from the sprite; it may be a striker, clamp, or ferrule."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "47d156a03c3807056d56f2fc50890c9668554e186a8fbb90053826c42f0afb10",
+    "suggested_materials": [
+      "charcoal"
+    ],
+    "generated": {
+      "family": "1dc3bb4c3611f87f2cc2b447a9844fdf7dea7005da1d7eb0a3de11d7afb17c55",
+      "materials": "f0d13c1639dff4fa5d8daa0acac5f184d7da304e8474e33a213a5fa69e9e3492",
+      "identity": "3e0f13b32c933e005a70d72e88da045d25f6c9eec2fbdc8c6b247becbf111688",
+      "art_direction": "cc1330c0ec6f94c685a7fed224325d3d4c6ad4398ae92b3718bbb5828181d450",
+      "preserve": "f39cb294549934936b64984975e5ca96495f7723a5665ae74a4d49aa8c6264ad",
+      "avoid": "5fb01391b3a26ba3b41326084a031cf4d8541b7ff238408f1fd5112819902bae",
+      "faces": "9cda5fcb27803b46e040ba4aa810979dab0e45733139a2623a038546aa45c490",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "fe02f89d7c4402ab794f5d6d8186c7df3d6fcd97fc913a0b7e684dc1258cac38"
+    }
+  }
+}

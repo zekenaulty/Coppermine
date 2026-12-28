@@ -1,0 +1,70 @@
+{
+  "asset": "minecraft:block/pink_petals",
+  "name": "Pink Petals",
+  "family": "flora.plants",
+  "materials": [
+    "organic",
+    "foliage"
+  ],
+  "identity": "A small scatter of pink petals laid as a block and an item, with the plant body made of clustered petal shapes and a separate thin stem texture. It reads as a low floral tuft with no container, no extra fittings, and a transparent cutout silhouette.",
+  "art_direction": {
+    "composition": "Paint the petals as overlapping soft-edged blossoms drifting in a loose clump, with airy gaps cut through the shape. Keep the stem texture as a narrow vertical strip with tiny leaf or stem hints, while the item icon should feel like the same petals gathered into a compact held sprig.",
+    "palette": "Use pale blush pinks, rose pinks and a few warmer mid-pink accents, with soft highlights and very little saturation in the lightest petals. Let the stem read as a muted yellow-green accent against the pink mass.",
+    "details": "The block texture is split into four quadrant regions that each carry part of the petal scatter, so the arrangement should feel continuous but not symmetrical. The stem texture is only a slim vertical mark on an otherwise empty transparent field, and the inventory icon shows the petals as a small loose bunch with the stem visible off to one side.",
+    "character": "Delicate, springlike, and lightly sprinkled, with a fresh hand-painted feel rather than a crisp botanical diagram. The petals should feel soft and buoyant, like a few petals caught in a gentle drift.",
+    "edge_treatment": "Keep the cutout edges crisp against transparency, but soften the petal silhouettes with rounded brushy contours and mild tonal variation.",
+    "surface_treatment": "Use quiet translucent layering and tiny pigment shifts inside each petal patch instead of hard outlines or repeating motifs."
+  },
+  "preserve": [
+    "The object is pink petals, not a flower head or leaf cluster.",
+    "The block texture uses four separated atlas regions that together make one scattered petal surface.",
+    "The stem texture is a thin vertical stem segment only, with no added blossom or pot.",
+    "The item icon is a compact petal sprig with transparent background.",
+    "The silhouette must stay airy and cut out, with no solid base or container."
+  ],
+  "avoid": [
+    "No vase, soil, pot, or ground plane.",
+    "No repeated floral pattern or decorative border.",
+    "No extra leaves, buds, or new plant parts beyond the observed stem and petals.",
+    "No opaque background fill outside the sprite shapes."
+  ],
+  "faces": {
+    "minecraft:block/pink_petals": {
+      "part": "petal cluster atlas",
+      "direction": "Four square regions each show portions of scattered pink petals, arranged as soft overlapping blossoms with transparent gaps between them. Paint each region as part of one airy petal patch, with no stem or container and no full flower head."
+    },
+    "minecraft:block/pink_petals_stem": {
+      "part": "stem strip",
+      "direction": "A very narrow vertical stem segment sits in the left portion of the sprite on a transparent field, with only a tiny amount of greenish stem material visible. Keep it thin and simple, like the side of a small plant stem, with no bloom attached."
+    },
+    "minecraft:item/pink_petals": {
+      "part": "inventory sprig",
+      "direction": "The item icon shows a loose handful of pink petals gathered into a compact sprig, with several petal shapes overlapping and a slim stem crossing the bunch. Preserve the transparent cutout and the slightly asymmetrical, tossed-together arrangement."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The exact botanical species is unclear; treat it as generic pink petals rather than a specific flower."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "ff2316f256532b5d3da50452336bed44f781744dab8e2bf550f3caf6c7b37a2e",
+    "suggested_materials": [
+      "none"
+    ],
+    "generated": {
+      "family": "f617b09d96a69b974775be3dbff4764fd6d54f7767c4fa8844dab519b1f83f4d",
+      "materials": "775fe30ab48965955a57556ae62654eed960bb25eb0b207e5f33df86c1a26de3",
+      "identity": "c40de1d07bb0756d917193c2e7b210bb9c205d223e1caff7e14134b1b17fb56e",
+      "art_direction": "b8c4a842890e2b43b4e12d3af2ca53d0bbb7740649bfeddf0fad396469341112",
+      "preserve": "7937cb74569ab809cd79f3d635e27a1c9a8f7e07f8f1b870124c6de4ed67d342",
+      "avoid": "f26bac2f1a681b0e079fe0b1a9e8beb352e3c1d011055059a73d4dbb6d128a1a",
+      "faces": "73d3504e3efbe4af2dfdd345aa8f73e547c53383cc5e21d25f8b973825caff72",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "2a7f3435f0639f4910d0297ed00d29ba4ec86b6f6c7f6946635450d4d58babc8"
+    }
+  }
+}

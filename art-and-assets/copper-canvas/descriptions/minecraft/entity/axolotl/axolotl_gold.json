@@ -1,0 +1,56 @@
+{
+  "asset": "minecraft:entity/axolotl/axolotl_gold",
+  "name": "Axolotl Gold",
+  "family": "creatures.beasts",
+  "materials": [
+    "organic"
+  ],
+  "identity": "A golden axolotl skin, with a blocky head, compact body, four small legs, a separate body-side fin panel, a long tapering tail, and three frilled gill sets arranged around the head. The silhouette stays compact and horizontal, with the head at one end, the tail extending behind, and the gills flaring out from the head area.",
+  "art_direction": {
+    "composition": "Paint it as a bright gold axolotl with a warm yellow main body, deeper amber shading in recesses, and orange gill fronds. Keep the readable creature anatomy crisp and simple, with gentle rounded form and a slightly mechanical clarity in the edges to suit the pack.",
+    "palette": "Predominantly gold-yellow with amber shadows, honeyed orange accents, and a few darker brownish-gold notes for the feet and deeper contours. Keep the overall feel luminous and warm, with modest contrast and clean local shadows.",
+    "details": "Give the body a smooth amphibian sheen without becoming glossy metal, using layered gold tones and small darker contours around the face and seams. The gills should read as delicate but broad frilled fans, while the tail narrows into a warmer orange-gold wedge.",
+    "character": "Cheerful, valuable-looking, and a little ceremonial, like a river creature turned into a prized clockwork-era specimen. It should feel lively and recognizable rather than ornate or armored.",
+    "lighting": "Use even light and small contact shadows only, so the yellow body reads cleanly against the transparent background.",
+    "shape_language": "Preserve the blocky Minecraft axolotl proportions and the distinct separation between head, body, fins, tail, and gills."
+  },
+  "preserve": [
+    "Keep the head at the front, the body directly behind it, the four legs attached low on the body, the separate side fin/body panel, the long tail, and the three gill groups in their original positions.",
+    "Keep the sprite’s compact axolotl silhouette and the empty transparent pixels around it.",
+    "Keep the face readable as an axolotl with small eyes and a simple snout, not as a fish or lizard."
+  ],
+  "avoid": [
+    "Do not add extra fins, horns, spots, straps, or mechanical parts.",
+    "Do not turn the gills into hair, flames, or wings.",
+    "Do not widen the body beyond the original blocky outline or invent new markings not present in the sprite."
+  ],
+  "faces": {
+    "minecraft:entity/axolotl/axolotl_gold": {
+      "part": "head",
+      "direction": "By part: head: the head's front square is the axolotl's face: warm golden-yellow skin filling that whole square edge to edge, two small dark eyes set wide apart in its upper half and a small mouth at its lower middle. The head's top, back and two sides are plain warm golden-yellow skin with soft amber shading. Paint each face of the head as its own flat square, not one picture of an axolotl's head across the strip; body: the torso is a plain box of warm golden-yellow skin: its top, its two long sides, its front and its back are each a flat panel of smooth skin with soft amber shading, lighter and darker where the game's texture is. Paint each face of the torso as its own flat panel, not one picture of an axolotl across the strip; left front leg + left hind leg + right front leg + right hind leg: The four legs are short stubby limbs in darker brown-gold, with simple readable shapes and small lighter highlights where they catch the light; body 2: The body 2 piece is the side fin/flank section, a narrow golden strip that continues the torso coloration and helps define the creature’s side profile; tail: The tail is a long tapering extension, colored in warmer orange-gold tones that brighten toward the tip; top gills: The top gills are the small dorsal frill cluster, painted as three broad orange-gold lobes that flare gently above the head; left gills: The left gills are the side frill set, a fan of orange-gold lobes that hangs outward from the head with clear layered separations; right gills: The right gills are the mirrored side frill set, matching the left with the same warm orange-gold frilled structure."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "5ec2d897dde605c57506aece54002866e935fc45645da5d40aea786417c13adc",
+    "suggested_materials": [
+      "golden organic sheen"
+    ],
+    "generated": {
+      "family": "a4d1af5678d290dd9740c18ac9340239288fc545c1303b06f291c5569d5febd5",
+      "materials": "2ad15e2361d7e15e21eea0c46223c7ed112e77afa6196affed26e0d8bd363dc7",
+      "identity": "ec2b4fa2cc186b986f9ff28e2e83d62b0328ceb4545761a4c32fe9c35bf880ae",
+      "art_direction": "c209acf03ce9547cd3ba29116586169cd88714b60f8be14cdfd2fde6241e7419",
+      "preserve": "731df0065b369023a00ae3ca86de447275bdfe272a66e3b9fe9831cc3319bb5d",
+      "avoid": "f615b5a647da99c4e75325ca1dcc0320baa7e5e7dd2231a9dd1b07479b4c8461",
+      "faces": "8c165a435038129f72d34ff54790791fe689fb5e492936d7d7b7dd31ee87a9f8",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

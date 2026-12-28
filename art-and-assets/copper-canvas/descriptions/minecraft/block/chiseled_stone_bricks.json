@@ -1,0 +1,53 @@
+{
+  "asset": "minecraft:block/chiseled_stone_bricks",
+  "name": "Chiseled Stone Bricks",
+  "family": "architecture.masonry",
+  "materials": [
+    "stone_brick"
+  ],
+  "identity": "A single chiseled stone brick block with a recessed square spiral relief centered in the face, framed by a raised border and corner blocks. The texture reads as carved masonry rather than a plain brick, with the chiseled motif occupying the whole tile.",
+  "art_direction": {
+    "composition": "Build it as a flat dressed-stone tile with crisp chamfered edges, a darker outer rim, and a carved central emblem that turns the face into a decorative masonry panel. Keep the relief shallow and geometric, with the surrounding stone quieter so the pattern reads instantly at a glance.",
+    "palette": "Cool grey stone with medium and dark graphite joints, softened by slightly lighter worn planes on the raised cuts and a muted shadow in the recesses. The overall look should be restrained and architectural, with only subtle variation in the stone tones.",
+    "details": "The face shows a square border around a central chiseled symbol made from angular stone segments, all aligned in a strict grid. Use fine chipped edges and faint tool marks to suggest hand-cut masonry without adding any extra symbols or damage.",
+    "character": "Stoic, ancient, and precisely cut, like a temple block with a disciplined ornamental inset.",
+    "surface_treatment": "Make the raised frame a touch brighter and smoother than the recessed center so the relief stays readable in-game.",
+    "shadow_shape": "Group the relief shadows into a few bold planes rather than many tiny cracks."
+  },
+  "preserve": [
+    "Single block face with a centered chiseled stone-brick motif.",
+    "Raised outer border and inner carved geometric relief exactly centered.",
+    "Square, symmetrical silhouette with no openings, hinges, or moving parts."
+  ],
+  "avoid": [
+    "No cracks, moss, vines, or wear that would obscure the carved pattern.",
+    "No extra insets, runes, openings, or depth beyond the original shallow relief."
+  ],
+  "faces": {
+    "minecraft:block/chiseled_stone_bricks": {
+      "part": "full block face",
+      "direction": "A dressed stone-brick tile with a raised square border and a centered carved spiral-like geometric relief, all in cool grey masonry with dark joints and shallow chisel facets."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "9d7a91bd0e816e7a0cb951217502d485668f66cd5b459a3ab050e71277adf269",
+    "suggested_materials": [],
+    "generated": {
+      "family": "87b90911a81fefaedf4db215bb65e87d301d5122c4a7e013a3279aef77b72022",
+      "materials": "4f661fe145b275e3064dbd956dac20dc8a4f00563df7405d2d2742a0a34d22da",
+      "identity": "da8bf595e0a5108c931b34cc8effd68eb38b8eeccbc795ece1a952517d9c1f91",
+      "art_direction": "cb10128fd0c6479ba112144efc7dfe919272fdde6e12cd64f60d61611239bf8f",
+      "preserve": "5cb31f98d66331e5bb383b2e7b13068bc1c720015c01779a4c07c228c746ce44",
+      "avoid": "9632438fba7912a37241f46a9e3bcbe6cd84a8d0ce31e94ddd3fd219e3699dec",
+      "faces": "71f14a149fbe5b26250ea909993785bf5fa387cba5466677573041437d249725",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

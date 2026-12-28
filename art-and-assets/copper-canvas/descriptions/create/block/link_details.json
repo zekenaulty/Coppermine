@@ -1,0 +1,60 @@
+{
+  "asset": "create:block/link_details",
+  "name": "Link Details",
+  "family": "machinery.create",
+  "materials": [
+    "brass",
+    "copper",
+    "forged_iron",
+    "honey_oak"
+  ],
+  "identity": "A compact mechanical link module made of stacked connector plates and a ring-like frame, read as a set of linked detail pieces rather than one solid block. It keeps a small top hardware cluster, a bright central side assembly, a larger lower panel, and narrow edge strips that define the block’s faces.",
+  "art_direction": {
+    "composition": "Paint it as a clockwork assembly of layered plates, brackets, and inset wooden mounting surfaces, with crisp edge hardware and a few bright contact highlights. The silhouette should feel modular and technical, with the smaller upper pieces visually bridging to the broader lower plates.",
+    "palette": "Warm copper and brass over dark iron, with brown timber panels and muted shadowed joints. Use luminous metallic highlights sparingly against deeper olive-grey and cocoa tones.",
+    "details": "Keep the top cluster as a small bracketed mechanism with pale metal framing and a circular opening-like ring shape, while the side band reads as a short run of linked copper slats. The lower areas should feel like broad wooden or timber-backed panels with darker metal edging, worn at corners and cleaner along active joints.",
+    "character": "Practical, precise, and slightly weathered, like a hardworking coupler from a frontier machine shop. The surfaces should suggest repeated hand adjustment, with polish only where parts would rub.",
+    "metal_finish": "Give the exposed metal a hand-machined sheen with subtle bevels, rivets, and darker recesses, but keep it flat enough to read cleanly in-game.",
+    "wood_panels": "Let the larger lower sections feel like sturdy stained timber inserts, with visible grain and darker seams rather than decorative carving."
+  },
+  "preserve": [
+    "Overall compact blocky silhouette with distinct upper hardware, central side assembly, and larger lower panel regions.",
+    "All model regions and their positions, especially the small top pieces and the large lower faces.",
+    "No new openings, ports, or fittings beyond what the sprite already shows."
+  ],
+  "avoid": [
+    "Do not turn the top ring-like detail into a literal pipe or socket.",
+    "Do not add extra straps, screws, or cutouts that would change the original part layout."
+  ],
+  "faces": {
+    "create:block/link_details": {
+      "part": "lower front panel",
+      "direction": "A broad square timber-backed face with a darker central patch, framed by muted metal edges and a worn, workbench-like finish."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The small bright central area may read as polished brass or a lit reflection; keep it warm and metallic but not emissive."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "7627e6d083a2fb69659bd0d7d9eb3f9b668ee3a313052d694c219d9b26c6b37e",
+    "suggested_materials": [
+      "A darker oiled wood material for machine link blocks and mounts."
+    ],
+    "generated": {
+      "family": "61fc734af76956d332587ffa16d1e4a9541cfec0fa2f5eff9505e5b03370f584",
+      "materials": "ba47f30fbd932030b9c1d972ad2b756743e67bb39bd0421128c5e4280a07a86d",
+      "identity": "08fde43624ce27a385304b8e5a223faa245a10e291436d3153abe06a4a65fa4e",
+      "art_direction": "1bb55b43c71ee5249c3a5e49d8a68d440dae78f2541cc1c0f8357c31be90565d",
+      "preserve": "b2036386550b0838aa70a47875503b82fd7ffedd0898bda40be5d81f8fd7caeb",
+      "avoid": "5041aa5ea6712dc875886bbb5b339619144c3c27658ff0e0332031c95443cfdf",
+      "faces": "b031147911cda5662c74b3c30941196732d6265bd050cbe025facacb30cbe527",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "04642f6a43cca7530230c74bf44475f736cf98dd1253f6eb79c6b2c7c6cb4116"
+    }
+  }
+}

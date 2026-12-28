@@ -1,0 +1,58 @@
+{
+  "asset": "minecraft:entity/villager/profession_level/diamond",
+  "name": "Diamond",
+  "family": "creatures.folk",
+  "materials": [
+    "wool"
+  ],
+  "identity": "Villager profession badge layer for the diamond level: a tiny robe emblem placed on the front-left area of the villager skin layout, with the rest of the layer empty.",
+  "art_direction": {
+    "composition": "A minimal overlay with a single small robe mark, kept compact and isolated so it reads as a profession-level accent rather than a full garment. Paint it as a crisp geometric motif with a clean, gem-like teal and pale-cyan finish.",
+    "palette": "Cool aqua, bright cyan, and soft icy white, with a faint translucent gem impression against clear empty space.",
+    "details": "The design should stay extremely small and uncluttered, with only the robe emblem visible and no extra seams, trim, or decoration. Keep the surrounding alpha fully empty so the badge sits like a precise icon rather than clothing coverage.",
+    "character": "Delicate, polished, and jewel-like, as if a tiny stitched insignia for a high-tier profession.",
+    "surface": "Use a bright, smooth painted patch with slight hand-painted variation, but keep the shape sharply legible at tiny scale.",
+    "readability": "Make the emblem feel like a level marker, not a standalone shirt or chest pattern."
+  },
+  "preserve": [
+    "This texture is an alpha overlay for a villager profession layer.",
+    "Only the robe emblem is painted; the rest of the texture must remain empty.",
+    "The mark belongs on the villager robe area and stays very small in the layout."
+  ],
+  "avoid": [
+    "Do not add sleeves, head parts, legs, hands, or any full clothing silhouette.",
+    "Do not invent symbols, text, borders, or extra ornaments.",
+    "Do not fill the canvas with background colour or texture."
+  ],
+  "faces": {
+    "minecraft:entity/villager/profession_level/diamond": {
+      "part": "robe emblem",
+      "direction": "A tiny cyan-and-pale-ice badge on a transparent field, laid out as a small profession mark with no other painted body areas. By part: robe: A tiny profession robe badge in icy aqua and pale cyan, like a gem-styled insignia; all other robe pixels stay empty."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The source sprite is extremely sparse, so the exact robe emblem shape is hard to distinguish; keep it as a tiny cyan-diamond-like badge rather than a detailed icon."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "33cc90f39b305a00d079a349cc688aa073d2823d33d136444cb28feee8ead8c0",
+    "suggested_materials": [
+      "crystal"
+    ],
+    "generated": {
+      "family": "8c6cfbe9005638c555a2ae2fb007d583396ec618959c09c5b9060d6dfcd3c63a",
+      "materials": "3d3222707171738e85aacb6e316b1f413169d8937bf7e40250fd7884e9814d8e",
+      "identity": "dadf9c4df6c2780b40aacf9a27b9d531b7e195945170a731a1a8ac80fd5e453b",
+      "art_direction": "3890248b676aadefc9ac29214f81817c552c15153a7a5b6d223742d1671b9a65",
+      "preserve": "8a681bca2d70b54b7ab11925f62e4ab80a3c5d2d47e76f083df034b7b7947457",
+      "avoid": "fd6646e43946e89c861fba14b3887319d5056dc49b75996093b66a31de62bc5d",
+      "faces": "f1f26cb9e1f4af3f96db91f2894599bc0f5c0e24dd69099cbc9337df68066dc1",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "d67ab0ec910ce2983660a4882e98149079a0ed8df0942e78bcb19dd56f162e12"
+    }
+  }
+}

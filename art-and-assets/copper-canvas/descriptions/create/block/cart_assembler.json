@@ -1,0 +1,90 @@
+{
+  "asset": "create:block/cart_assembler",
+  "name": "Cart Assembler",
+  "family": "machinery.create",
+  "materials": [
+    "andesite_alloy",
+    "forged_iron",
+    "honey_oak",
+    "redstone"
+  ],
+  "identity": "A compact Create machine block for assembling carts, with a grey metal frame, a central square core, and wood-panel side sections; one face shows the powered indicator version and another shows the unpowered version.",
+  "art_direction": {
+    "composition": "Build it as a squat square machine with a pale alloy border, dark iron corners, and a warm wood inset on the main side band. Keep the central square module prominent and symmetrical, with the top face a different plate-like mechanism from the side faces.",
+    "palette": "Cool grey alloy and iron balanced by muted brown wood, with a small red signal accent for the active state and a restrained green inset on the top mechanism.",
+    "details": "The side texture is a framed wood band between heavy grey machine caps, while the off and on side variants keep the same layout but change the central upper indicator from dark maroon to bright red. The top texture is a pale square plate with a soft mechanical recess and a green circular assembly around the center, reading as a separate cap rather than a full block face.",
+    "character": "Sturdy, workshop-built, and precise, with a rugged industrial body softened by finished timber panels.",
+    "state_readability": "Make the powered variants differ only by the glow/intensity of the red central signal area, while preserving the same casing and placement.",
+    "surface_finish": "Use matte alloy and iron with crisp edges, and let the wood read as neatly planed planks rather than rough lumber."
+  },
+  "preserve": [
+    "Overall cubic machine silhouette",
+    "Grey metal frame around the faces",
+    "Wooden inset band on the side face",
+    "Central square module on the side face",
+    "Separate off and on side states with the same layout",
+    "Top face with a pale square plate and green circular mechanism"
+  ],
+  "avoid": [
+    "Extra openings, sockets, or pipes",
+    "Changing the side layout into a fully different emblem",
+    "Adding glass or exposed fire",
+    "Decorative motifs that make the block read as a sign or panel"
+  ],
+  "faces": {
+    "create:block/cart_assembler_side": {
+      "part": "The main side face shows a horizontal strip of warm honey-oak planks centered between dark grey machine bands, with a pale square hub in the middle of the face and iron-grey framing at the edges.",
+      "direction": "East and west sides, plus the downward and north-south mapped portions of the same side layout."
+    },
+    "create:block/cart_assembler_side_off": {
+      "part": "The inactive variant keeps the same framed machine layout, with a grey central hub over a deep maroon-red upper signal block and a darker, muted lower brown section.",
+      "direction": "All side-facing regions of the assembled model, with the indicator dark and unlit."
+    },
+    "create:block/cart_assembler_side_on": {
+      "part": "The active variant uses the same side layout as the off state, but the upper signal block glows a stronger bright red while the rest stays grey, iron, and brown.",
+      "direction": "All side-facing regions of the assembled model, with the indicator visibly powered."
+    },
+    "create:block/cart_assembler_top": {
+      "part": "The upward face of the block",
+      "direction": "The top face is a pale square cap of alloy plates with a centered green ring-like mechanism and a small grey core, all arranged as a compact machine lid."
+    }
+  },
+  "shared": [
+    "create:block/andesite_block",
+    "create:block/andesite_casing",
+    "create:block/controller_rail",
+    "create:block/controller_rail_powered",
+    "create:block/linear_chassis_side",
+    "create:block/mechanical_bearing_side",
+    "create:block/secondary_linear_chassis_side",
+    "minecraft:block/activator_rail",
+    "minecraft:block/activator_rail_on",
+    "minecraft:block/detector_rail",
+    "minecraft:block/detector_rail_on",
+    "minecraft:block/powered_rail",
+    "minecraft:block/powered_rail_on",
+    "minecraft:block/rail"
+  ],
+  "uncertain": [
+    "Whether the small side-edge nubs are bolts, clamps, or purely frame details"
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "c77f9046556a7d122ca5467e8c3a4a7425e96aafc92e5ada2d924528b8bc46cb",
+    "suggested_materials": [],
+    "generated": {
+      "family": "61fc734af76956d332587ffa16d1e4a9541cfec0fa2f5eff9505e5b03370f584",
+      "materials": "226dbb8978f0eb122bae15d2aa4892e545807e8982b540de7eab5f9aa8675738",
+      "identity": "e8618d2f3d7b43688d505e34f91a4944d99e1c6c2f5b2ed5d1e163dba4609416",
+      "art_direction": "9c479fa14d05a299334d8021d6959cbdb7d84415e46e6e2958391132f0bd1969",
+      "preserve": "59ce1626ef41ed3541accbd371bbdbe5c941387492225ee6ff4ef03ab7b69c56",
+      "avoid": "820343b763a950302e86a6e6749ced95ee3b33f2a3ac414a8ba9997cc34ee91b",
+      "faces": "985088c8992e88a17a6aed36f4e1a06fe20417b77447440f351e4fa39cdbd722",
+      "shared": "efbb0dffe8243a270341a7a553f489add983cfafc47b3a80aa90479e3c123fc6",
+      "uncertain": "aab03a40c600fc30671c44973a3d0182f8226802fdd210e4c1199e6d0fcc12ae"
+    }
+  }
+}

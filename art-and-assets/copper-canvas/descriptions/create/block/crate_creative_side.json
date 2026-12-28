@@ -1,0 +1,57 @@
+{
+  "asset": "create:block/crate_creative_side",
+  "name": "Crate Creative Side",
+  "family": "architecture.furnishing",
+  "materials": [
+    "stained_timber",
+    "iron",
+    "wool"
+  ],
+  "identity": "A creative-mode crate face: a flat strapped wooden crate panel with a wide dark central band, a magenta-purple top rim, and a small pale latch-like block near the left side. The sprite is arranged as four atlas regions for the crate’s wraparound side surfaces, with the larger upper strip carrying the long horizontal face and the smaller lower regions carrying the corner and side repeats.",
+  "art_direction": {
+    "composition": "Use a rectangular crate silhouette with clear horizontal board banding, a strong top cap, and a dark inset middle framed by lighter edges. Keep the layout graphic and blocky, with the latch element offset toward one side rather than centered.",
+    "palette": "Deep plum and magenta framing with dark blue-black shadowed boards, muted purple highlights, and a small cool grey metallic accent. Let the wood read warm but heavily stained, while the shadow band stays almost black for contrast.",
+    "details": "Paint the long upper region as the main crate side with a bright purple top rail, darker timber planks below it, and a broad shadowed strip through the middle. The smaller regions should repeat the same crate side language at reduced scale, including the offset latch/block and the dark checker-like wood grain texture.",
+    "character": "A compact, disciplined Create-style crate panel that feels workshop-made, polished in the lit edges and weighty in the dark center. It should read as engineered storage rather than rustic cargo.",
+    "surface": "Keep the board seams crisp and geometric, with only a few bold shadow shapes instead of busy grain.",
+    "metal_detail": "Make the small latch-like accent feel like a simple iron fitting, flat and utilitarian, not ornate."
+  },
+  "preserve": [
+    "Rectangular crate side silhouette with a horizontal top rim and a dark central band.",
+    "Offset small latch-like detail near the left side.",
+    "Atlas layout with one larger upper strip and multiple smaller repeating regions for the side surfaces."
+  ],
+  "avoid": [
+    "Adding new openings, handles, hinges, labels, or visible contents.",
+    "Turning the face into a full 3D box illustration or adding perspective shading."
+  ],
+  "faces": {
+    "create:block/crate_creative_side": {
+      "part": "main crate side and wraparound side surface",
+      "direction": "part north, south, east, west"
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "d2a272f92185dc9ad04ada198fa45af8bec9835a179d29853120b40a0356c04b",
+    "suggested_materials": [
+      "dark_purple_stained_wood"
+    ],
+    "generated": {
+      "family": "17837a35074f38e88a6859f21b9b105f5018f21b9c7dc14030f62dc2ee160480",
+      "materials": "ca9ce0268caf4b5d40c9420d169b98556abbfc3b9796ab9e686641c3c966dbf3",
+      "identity": "cdaf412df98acfb4b15186e2684d377e654ecf30694fbf04c8628aa2c8e84810",
+      "art_direction": "93a80428221b82264343149a7d967a530c90dc25e32e0026985ef5e748928b9d",
+      "preserve": "5aacb0464022ebecfc61175ee3fd7d14db7477b068f6ade7be1cf5e1684472db",
+      "avoid": "e83a9f95a90c245a2415628af15d766eb22c4a8fcbbc2dcac693371e6b64bfc5",
+      "faces": "adbfb99332cbc05d2d833c917139f943700943e1df474deb73d0b7c35f6a2c61",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

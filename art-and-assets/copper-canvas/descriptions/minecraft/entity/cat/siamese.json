@@ -1,0 +1,61 @@
+{
+  "asset": "minecraft:entity/cat/siamese",
+  "name": "Siamese",
+  "family": "creatures.beasts",
+  "materials": [
+    "wool",
+    "skin",
+    "organic"
+  ],
+  "identity": "A Siamese cat skin for the standard cat model, with the head and body blocks laid out separately and the black face mask, ears, paws and tail markings kept in their original places. The white face, cream body and dark points are preserved so the cat still reads instantly as a Siamese from every angle.",
+  "art_direction": {
+    "composition": "Paint the unfolded cat model as a clean, softly shaded animal skin with pale cream base fur and dark seal-brown extremities. Keep the facial mask, ear tips, paws and tail as the main contrast shapes, with the chest and underside much lighter.",
+    "palette": "Warm cream, soft beige and pale grey-white fur against deep brown-black points, with a small cool blue eye accent and muted shadowing in the folds.",
+    "details": "Use gentle fur direction and slightly darker overlap shadows to model the body, keeping the coat smooth and short rather than fluffy. The contrast should feel elegant and restrained, with the darkest colour reserved for the mask, ears, paws and tail.",
+    "character": "Graceful, tidy and alert, like a refined house cat with a sleek winter coat.",
+    "fur_treatment": "Keep the fur short and smooth, with only subtle edge texture and no shaggy tufts.",
+    "markings": "Preserve the Siamese point pattern clearly: dark ears, face mask, legs and tail, with a pale body and lighter chest."
+  },
+  "preserve": [
+    "Standard cat model layout and proportions.",
+    "Dark facial mask around the eyes and muzzle.",
+    "Dark ears, paws and tail markings in the original positions.",
+    "Light cream body with a pale chest and underside.",
+    "Small blue eyes and the cat's recognizable head shape."
+  ],
+  "avoid": [
+    "Adding new accessories, collars or patterns.",
+    "Making the coat fluffy, striped or spotted.",
+    "Changing the cat into another breed or a long-haired variant."
+  ],
+  "faces": {
+    "minecraft:entity/cat/siamese": {
+      "part": "head",
+      "direction": "The head box shows a pale cream face with a darker mask over the muzzle, cheeks and forehead, and darker ears rising from the top. The eyes stay small and bright, with the fur reading smooth and close-cropped rather than fluffy. By part: head: The cat’s head, with a pale cream face, dark mask, dark ears and small blue eyes. The head's front square holds the whole face; its two sides, its back and its top are plain fur with no ear, eye or second face on them, because the ears are their own small boxes; body: The torso, mostly light cream with a pale underside and gentle warm shading; left front leg + right front leg: The two front legs, slim and cream with darker paws and subtle side shading; head 3: A small dark facial or ear-side point patch, used as part of the cat’s head markings; head 4: A matching small dark facial or ear-side point patch, completing the head’s point colouring; left hind leg + right hind leg: The two hind legs, cream above with darker lower points and paws; tail1: One tail segment, painted as a smooth dark point; tail2: The other tail segment, also a smooth dark point; head 2: A pale head-side or underside patch that fills most of its area and keeps the head light where the model needs it.",
+      "facesheet": true
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "fb95a82b2b1bf667fe3441c9e9de2f47f41c29c4e8862d61aeadb3a9eb422283",
+    "suggested_materials": [
+      "fur"
+    ],
+    "generated": {
+      "family": "a4d1af5678d290dd9740c18ac9340239288fc545c1303b06f291c5569d5febd5",
+      "materials": "dbd6d579a34f4ce3d26a336f76a216d4194ad3c3682b553a4cc0fd13a09f7f7e",
+      "identity": "1401d30e37dc19a0fddedae5566332a496f0f12b657a8a351533227daf510d43",
+      "art_direction": "9970f2cfdecd2d34e191aa595b46aa8d068168941188b9ea0e7497b19d05edcd",
+      "preserve": "680c7ab5e4267493585b8c4cbb4ac0e8fea574ebeec37df50242dd618c2eebe8",
+      "avoid": "9e2a5203fd99713d81be452d06e89001bba27382d54743ea01897513b5bf42a1",
+      "faces": "ce33810f21000ef76ff2c2e8736899e351d4a6d92776be05305297548797dd14",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

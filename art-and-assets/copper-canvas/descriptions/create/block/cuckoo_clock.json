@@ -1,0 +1,67 @@
+{
+  "asset": "create:block/cuckoo_clock",
+  "name": "Cuckoo Clock",
+  "family": "architecture.furnishing",
+  "materials": [
+    "honey_oak",
+    "stained_timber",
+    "paper",
+    "forged_iron"
+  ],
+  "identity": "A compact cuckoo clock block with a peaked wooden case, a small round clock face near the upper front, and two tiny front doors or shutters below and beside it. The silhouette is a stacked cabinet with a little roof cap, an inset central opening for the cuckoo, and the clock hands and little decorative figures shown as separate moving parts.",
+  "art_direction": {
+    "composition": "Paint the body as a warm carved timber cabinet with a darker roof cap, a lighter central front panel, and darker lower trim so the stepped silhouette reads clearly. Keep the clock face and the two small doors as distinct inset pieces with crisp separations, and let the little pendulum or weights feel suspended beneath the main body.",
+    "palette": "Honey oak browns, deeper stained timber shadows, a pale cream clock face, and a few near-black iron accents for the hands and fittings.",
+    "details": "The front opening for the cuckoo stays high on the left side of the upper body, the clock dial stays centered just below the roof, and the two small lower doors remain separate on the front lower section. Use strong wood grain, slim dark joints, and small worn edges to give it a handcrafted mechanical feel without adding extra hardware.",
+    "character": "A quaint workshop clock with a tidy, hand-made charm, balancing folk ornament with precise clockwork order.",
+    "surface_treatment": "Use broad comic-style shadow shapes under the roof lip, around the opening, and beneath the lower ledges, but keep the surfaces mostly calm and evenly lit.",
+    "mechanical_feel": "Make the clock hands and tiny pendulum details feel delicate and iron-made, with the wood case remaining the dominant mass."
+  },
+  "preserve": [
+    "Peaked cabinet silhouette with a small roof cap.",
+    "Round clock face placed on the upper front.",
+    "Cuckoo opening in the upper front area.",
+    "Two small lower front doors/shutters kept separate and readable.",
+    "Distinct moving parts for the hands and little figures, without changing their positions or scale."
+  ],
+  "avoid": [
+    "Do not add extra windows, knobs, pipes, or side openings not present in the original.",
+    "Do not turn the face into a full flat panel or hide the separate doors beneath decorative clutter."
+  ],
+  "faces": {
+    "create:block/cuckoo_clock": {
+      "part": "Main cabinet and roof mass seen across the full atlas layout",
+      "direction": "The body should read as carved honey-oak planks and darker stained timber panels, with the upper roof strip, middle body, lower body, platform, and door pieces all keeping their separate blocky cuts and offsets."
+    }
+  },
+  "shared": [
+    "minecraft:block/spruce_log",
+    "minecraft:block/spruce_log_top",
+    "minecraft:block/stripped_oak_log",
+    "minecraft:block/stripped_spruce_log"
+  ],
+  "uncertain": [
+    "Whether the tiny figurine details should read as birds or animal mascots from the sprite alone."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "25f82daeb777d1180323d7da1f4f2b02ecceeb9293d17c919b5ff3ff5cc78291",
+    "suggested_materials": [
+      "gold leaf"
+    ],
+    "generated": {
+      "family": "17837a35074f38e88a6859f21b9b105f5018f21b9c7dc14030f62dc2ee160480",
+      "materials": "efd03507bb993a71fcf78397680103948aac1ed2a78c2df91cf759336a8e78d0",
+      "identity": "3bbc9b5162b0dba1c0cd8fd9008f5cebdcf96a5dd8955ce824027001604631cc",
+      "art_direction": "7c2c9b16a23de443a4f2d5ca4c0d47ab69330e474ca9184bf3c8787003788202",
+      "preserve": "1b7c4a1ccf07c26258c80a4664dec023b921a9893ccd81cd463588aa38fa36cf",
+      "avoid": "4d43650cc2d6995175efd09a4f60814592557ca2a9130f238a842ceeaaad205d",
+      "faces": "6f1d3d5e8e8f83c07ca8f65f826c23780ec5a4c62dafa9f5667c54b06da0fb8c",
+      "shared": "5d68104f7199c544f25401aef01c60bae13f850157002905214b17c702bb777d",
+      "uncertain": "ac7ce179cabb44c98b0c13d275bee920fe6eb90b70f3fa1c01bba397998622de"
+    }
+  }
+}

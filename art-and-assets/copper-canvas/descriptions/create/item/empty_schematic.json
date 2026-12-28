@@ -1,0 +1,55 @@
+{
+  "asset": "create:item/empty_schematic",
+  "name": "Empty Schematic",
+  "family": "items.goods",
+  "materials": [
+    "paper"
+  ],
+  "identity": "A small folded schematic sheet or blueprint slip, shown as a compact diamond-like stack of paper with no text or markings. It reads as an “empty” plan item: only layered paper shapes and shadow blocks, with no symbols, borders, or tools.",
+  "art_direction": {
+    "composition": "A clustered paper icon built from overlapping angular facets, with a lighter central sheet and darker folded tabs around the edges. The silhouette stays compact and slightly tilted, like a neat stacked note rather than a flat page.",
+    "palette": "Cool blue-grey paper tones with deeper indigo shadows and pale icy highlights, set against transparent empty space. Keep the colouring subdued and clerical, with only a little contrast at the folds.",
+    "details": "Paint simple stacked folds, crisp corner overlaps, and a few broad shadow shapes that suggest thickness without any printed content. The sheet should feel clean and blank, with no creases becoming writing or decoration.",
+    "character": "Quiet, utilitarian, and a little technical, like a blank draft waiting to be filled in. It should feel light and portable rather than heavy or ornate.",
+    "edge_treatment": "Use sharp folded edges and stepped facets so the item reads as layered paper from a glance.",
+    "surface": "Keep the center mostly open and plain, letting the shape itself carry the identity instead of any graphic detail."
+  },
+  "preserve": [
+    "Single compact paper-like object centered in the sprite.",
+    "Layered, folded silhouette with a pale central mass and darker side tabs.",
+    "No text, symbols, seals, or functional markings.",
+    "Transparent background around the item."
+  ],
+  "avoid": [
+    "Ink writing, diagrams, stamps, or decorative borders.",
+    "Metal parts, bindings, or any tool-like additions.",
+    "A flat rectangular sheet that loses the folded stacked look."
+  ],
+  "faces": {
+    "create:item/empty_schematic": {
+      "part": "inventory icon",
+      "direction": "A small folded paper stack with a pale blue-grey center, darker indigo underlayers, and angular side tabs that give it a layered schematic-slip shape."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "cbbd9c07da0d0335a5934203be7c06eb5af7748b9bda37dcb77eb6574e0a575b",
+    "suggested_materials": [],
+    "generated": {
+      "family": "8142ae713c28a08935652aaa62d5eb50946115cd67cc060f8a40bb7a3c0d728c",
+      "materials": "fab0ace1197b9531dd90046bc86a76a0e185fd1d93ec849c30825ecd245d8f12",
+      "identity": "d0eefd0883c5744db41a2998124f379429029c5a6234c369eff286b4564158d3",
+      "art_direction": "ed477acc680bb36a6f27ad0fbf7cd5286f001f8441803b49ca560416bc782765",
+      "preserve": "724d06c9124b974d1603062a1ec6624060c0b65b0f163541601a0cdaa38278eb",
+      "avoid": "cf5ece0cb3c6ed639121ab7c6f2af8c3d2c7fddf6f82c00a23c656a84b2413c3",
+      "faces": "2250ea5ba288f954a6c01f2925909ccecc39329b3cc8d5503da0d361f1aa6aff",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

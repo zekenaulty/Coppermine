@@ -1,0 +1,58 @@
+{
+  "asset": "coppermine:item/omni/mode_survey_cord_metal",
+  "name": "Mode Survey Cord Metal",
+  "family": "items.goods",
+  "materials": [
+    "brass",
+    "copper"
+  ],
+  "identity": "A small metal survey cord mode token or icon, shown as a single flat inventory item with no visible mechanism, opening, or extra parts. Its silhouette is just the item shape itself, meant to read as a compact metal component.",
+  "art_direction": {
+    "composition": "Paint it as a simple compact metal piece with a clear, tidy outline and a slightly engineered feel, keeping the form minimal and readable at inventory size. Let the metal read as a finished workshop component rather than a tool or device.",
+    "palette": "Warm copper and brass with restrained peachy highlights, muted amber shadows, and a few cool metallic accents in the seams.",
+    "details": "Use crisp edge lighting and a few small facet breaks to suggest worked metal, with gentle wear on the corners and a cleaner center plane. Keep the design uncluttered, with no extra markings, sockets, or internal openings.",
+    "character": "Precise, mechanical, and understated, like a calibrated survey accessory from a brass-and-copper workshop.",
+    "finish": "Give it a polished but not mirror-bright surface, with subtle hand-worked variation and tiny worn glints on the highest points.",
+    "shape": "Keep the sprite compact and self-contained, with a clear metal body that reads instantly at a glance."
+  },
+  "preserve": [
+    "Single inventory item with a compact metal silhouette.",
+    "No added openings, ports, hinges, or separate moving parts.",
+    "Readability at small icon size; the object must remain obviously a metal survey cord mode component."
+  ],
+  "avoid": [
+    "Do not turn it into a tool, chain, lantern, or device with visible mechanics.",
+    "Do not add text, labels, symbols, or background scene elements."
+  ],
+  "faces": {
+    "coppermine:item/omni/mode_survey_cord_metal": {
+      "part": "The entire front-facing item icon, as one compact metal component.",
+      "direction": "Show a tight brass-and-copper body with a simple engineered outline, small highlight planes, and no distinct cutouts or attachments."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The source image provided no visible pixel detail, so the exact internal layout of the original sprite is unclear."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "2deb1c510b3a20a749994eea1353a935fc2d3c95a30c43e98df3ff8428c1156f",
+    "suggested_materials": [
+      "tinned copper"
+    ],
+    "generated": {
+      "family": "8142ae713c28a08935652aaa62d5eb50946115cd67cc060f8a40bb7a3c0d728c",
+      "materials": "e07cd588e6e8888e58177e83b7ded613d7c3d7c4e60b85334ec22430a131a2cb",
+      "identity": "eb0949b68d9553d12b8733f4098626ed70e138bd018104d9dac873af2afaf593",
+      "art_direction": "a4df00d245732a3c0b637c3ff0c556322fabd729e184acca22dd8c2336970f6c",
+      "preserve": "ddab75a85a25ac0535cdc3c49dfcfb961250878f86b0ea872567d97a67a95f68",
+      "avoid": "87259279d5ce72c51ea33626f1466ddedf1db00fb5f481b25ffd1c90bad9d4eb",
+      "faces": "dbd4b7961e51928c4665837b89bb4cabae7214d336eb38aef8a35c29bc811ded",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "bfb599c12eb9747b7f0156596e6cc913b15ad68ae7814ba63ad0cd6960037f4a"
+    }
+  }
+}

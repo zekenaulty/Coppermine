@@ -1,0 +1,60 @@
+{
+  "asset": "create:item/schedule",
+  "name": "Train Schedule",
+  "family": "items.goods",
+  "materials": [
+    "paper",
+    "andesite_alloy",
+    "iron"
+  ],
+  "identity": "A compact pocket schedule card with a stepped, mechanical silhouette, resembling a small folded timetable or ticket stub with a projecting arm on the right and a thicker body on the left. Its face reads as a dark slate-grey plate with a pale header band and a few lighter blocks that suggest printed schedule sections without any readable text.",
+  "art_direction": {
+    "composition": "Keep the object as a flat inventory icon with a blocky layered outline, darker lower mass and a lighter top band. Preserve the rightward extension, the left-hand notch-like bulge, and the small lower protrusion so the silhouette stays instantly recognisable.",
+    "palette": "Use muted blue-grey and charcoal for the body, with a cool pale grey top band and tiny warm ochre accents at the inner corners. Keep contrast moderate and graphic, with a clean magenta-keyed transparency around the object.",
+    "details": "Paint it like a durable transit paper card reinforced with metal-looking edging, using crisp stepped shadows and a few bright edge catches. The surface should feel practical and stamped, not decorative, with no extra symbols beyond the abstract block layout already implied.",
+    "character": "Industrial, compact, and utilitarian, like a dependable schedule token from a clockwork rail system.",
+    "lighting": "Use even, front-lit shading with only small contact shadows where layers overlap.",
+    "surface": "Make the pale top strip feel smoother and more worn than the darker body, as if handled often."
+  },
+  "preserve": [
+    "Single schedule/timetable item with transparent background.",
+    "Overall stepped silhouette with a left-heavy body and a rightward extension.",
+    "Pale top band, darker main body, and small lighter internal blocks in the same relative places."
+  ],
+  "avoid": [
+    "Legible numbers, letters, or icons.",
+    "Adding holes, hinges, clips, or other hardware not implied by the sprite.",
+    "Turning it into a full book, map, or machine part."
+  ],
+  "faces": {
+    "create:item/schedule": {
+      "part": "inventory icon",
+      "direction": "A small layered schedule card with a pale header block at the top, a darker stepped main body below, and a rightward horizontal arm made of alternating light and dark rectangles. The sprite also shows a few inner blocks and tiny warm accent pixels at lower corners, all against transparency."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "Whether the lighter top strip represents paper, metal trim, or a printed header panel."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "695acad2a5eaf17489b424522abd72eff7261163e55c07d10853c4b9a4c140de",
+    "suggested_materials": [
+      "tarred_paper"
+    ],
+    "generated": {
+      "family": "8142ae713c28a08935652aaa62d5eb50946115cd67cc060f8a40bb7a3c0d728c",
+      "materials": "0e5fb2ac603799d2458f99d530138801a9e3576d51ee3258d0fa1baa0fb970b1",
+      "identity": "3b7f55add8fc4aadd1d10216885781f21645aa9aaadfcc19cd335ad4fbb288b5",
+      "art_direction": "74a87b82535a0f03b094958d495e07e10fdf896f24a99929921f4a7828109b80",
+      "preserve": "49cf3a5643675eb839dcc494f47c159fdf558b88977f24eca809bb9adb22770a",
+      "avoid": "18ee855d53b891c7c936ba1d1fc9b4f713103404929e1db972ab7395c148ca75",
+      "faces": "23deed78c4d1ac26ded500e045575199dbd8733e5904b192c6a0af10bfece277",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "68503573827fed4f121298752ea0e21f0814f321d7a087fcdebbbf6f836b69d2"
+    }
+  }
+}

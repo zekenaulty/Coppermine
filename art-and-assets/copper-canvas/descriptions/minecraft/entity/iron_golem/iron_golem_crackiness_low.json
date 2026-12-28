@@ -1,0 +1,61 @@
+{
+  "asset": "minecraft:entity/iron_golem/iron_golem_crackiness_low",
+  "name": "Iron Golem Crackiness Low",
+  "family": "effects.overlay",
+  "materials": [
+    "forged_iron",
+    "stone_brick",
+    "bark"
+  ],
+  "identity": "Low crackiness overlay for the iron golem skin, showing only the first scattered fracture marks that sit over the golem's body, limbs and head. It is an alpha cut-out of sparse damage, not a full surface texture.",
+  "art_direction": {
+    "composition": "Thin, broken crack trails and chipped flecks are scattered across the square in a loose, asymmetrical pattern, with most of the canvas left empty. The marks cluster into a few short branching seams rather than any continuous panel.",
+    "palette": "Muted iron-grey and brownish rust tones with a few dark charcoal breaks, all kept subdued against the transparent field.",
+    "details": "The overlay reads as tiny stress fractures and worn chips, with short jagged segments, dotted offshoots and a few denser knot-like breaks. Keep the marks small, readable and irregular, with open space dominating the sprite.",
+    "character": "A light mechanical stress pattern, like the iron golem has only just begun to weather and split at a few joints and impact points.",
+    "opacity": "Use sparse opaque crack marks only; the rest of the sprite stays transparent.",
+    "distribution": "Keep the fractures unevenly distributed, with a few denser clusters near the upper middle and lower-right areas."
+  },
+  "preserve": [
+    "Only the crack and chip marks themselves are drawn; the surrounding canvas remains empty.",
+    "The overlay must stay a low-damage state with sparse, fine fractures rather than heavy breakage.",
+    "No new symbols, panels, borders or filled shapes; preserve the irregular scattered layout of the original."
+  ],
+  "avoid": [
+    "Do not turn the cracks into a solid texture, stain or haze.",
+    "Do not add blood, glow, metal plates, labels or decorative motifs.",
+    "Do not imply depth, perspective or a background surface behind the marks."
+  ],
+  "faces": {
+    "minecraft:entity/iron_golem/iron_golem_crackiness_low": {
+      "part": "",
+      "direction": "Low crackiness overlay for the iron golem skin, showing only the first scattered fracture marks that sit over the golem's body, limbs and head. It is an alpha cut-out of sparse damage, not a full surface texture. By part: head: The head area receives a few small crack flecks and short fracture runs, suggesting early stress in the iron head plating; right leg: The right leg area shows scattered narrow chips and tiny branching cracks, lightly staining the limb with wear; left leg: The left leg area is marked by a few sparse fracture dots and short broken seams, leaving most of the limb clear; right arm: The right arm area carries thin crack traces and isolated worn flecks, as if the arm has taken minor impact; body: The torso area has the strongest crack clustering, with several broken seam lines and dark chipped marks across the chest; left arm: The left arm area is lightly scored by sparse fracture marks and a few small chips, with plenty of empty space between them; body 2: The lower body section shows a handful of small stress flecks and short cracks, keeping the damage subtle and low-level.",
+      "keep_original": "Kept as the game's cracks (Dec 25): the cracks are lines one texel wide over a 128-pixel overlay, and all three paintings came back as pink and white speckles (48-68% guide magenta refilled), not dark cracks. The game's dark cracks over the painted golem read correctly."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The overlay is very sparse, so exact placement of individual flecks may be adjusted as long as the overall scattered crack pattern is preserved."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "d840ea1f6518cc6b52f705afb625d6d51226eabf4270a8018fe5fb180af5615d",
+    "suggested_materials": [
+      "weathered_iron"
+    ],
+    "generated": {
+      "family": "cdf8029dbf584b6200a824c8edf254fcf0668eb1da350fb4df05a9d22d11487d",
+      "materials": "0c4b9db8d8db6640856c5dc3f4b0d13e0e94c0bcc33901f915248a418ac42b10",
+      "identity": "d1314894dea29ad7379070a76b9f6c31adae80b0308bcbc70e6843554424e571",
+      "art_direction": "49f1a5988bb14b6769f70f5947db285851808728b70b98801f7bc31dcba52009",
+      "preserve": "415e008584ba47888e1abf746750af5c6f679c06985aa55bf7a40ccff563be1b",
+      "avoid": "d528ab864af660e17a60e0bb653b323c485cdf8f63e591a4bf937707302292a5",
+      "faces": "30b8ea3f3018a78bf6d86602bd6ca4988a4799f14cc2210586b11a3f22ef105e",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "3719c549dea95a1042501d37957bcc0447972d3280af9bec3e3447c09f60e8d9"
+    }
+  }
+}

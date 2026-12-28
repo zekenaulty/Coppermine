@@ -1,0 +1,60 @@
+{
+  "asset": "coppermine:block/storage/gold_steel_barrel_side",
+  "name": "Gold Steel Barrel Side",
+  "family": "machinery.coppermine",
+  "materials": [
+    "iron",
+    "gold"
+  ],
+  "identity": "A side texture for a metal barrel or cask, shown as a tall cylindrical band with a dark central body, grey steel hoops, and small corner fasteners. The sprite reads as a wrapped storage barrel side with no openings or extra fittings visible on this face.",
+  "art_direction": {
+    "composition": "Paint it as a flat barrel side with three broad horizontal bands: top, middle, and lower hooping around a dark body. Keep the silhouette simple and centered, with the metal bands framing a single uninterrupted central panel.",
+    "palette": "Cool graphite-grey steel with pale worn edges and a few bright highlights, contrasted by a strong gold-magenta core panel suggesting gilded plating or painted metal in the barrel's body. Use restrained shadow blocks and clean metallic contrast rather than heavy weathering.",
+    "details": "Show the hoops as broad iron bands with square, light corner studs and narrow bevels at the edges. The center panel should stay smooth and uninterrupted, with the darkest values at the sides and the brightest banding near the top and bottom rims.",
+    "character": "Sturdy, industrial, and slightly ornate, like a reinforced storage drum made for a frontier workshop. It should feel heavy and mechanically precise rather than rustic.",
+    "surface_treatment": "Use crisp ink contours on the hoop edges and a few small worn flecks on the metal, but keep the central field clean and bold.",
+    "material_contrast": "Let the frame read as cold steel while the middle panel reads as a rich gold-toned surface with a subtle magenta cast."
+  },
+  "preserve": [
+    "Tall rectangular side texture for a barrel-like storage block.",
+    "Three horizontal metal bands across the face, with the central field between them.",
+    "Small pale square fasteners near the upper corners and lower corners.",
+    "No windows, handles, spouts, or openings on this side face."
+  ],
+  "avoid": [
+    "Wood grain, staves, or rustic barrel slats.",
+    "Extra latches, lids, taps, or side ports.",
+    "Visible text, symbols, or decorative patterns that imply a label."
+  ],
+  "faces": {
+    "coppermine:block/storage/gold_steel_barrel_side": {
+      "part": "the upper band and rim assembly on the side face",
+      "direction": "top strip"
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The vivid magenta in the source may be a placeholder or lighting cue rather than literal material color."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "c7f49c9b71de13f11a100fcfe09b94a616d6f13d9238b5f77f06102c0bf1c9d6",
+    "suggested_materials": [
+      "steel"
+    ],
+    "generated": {
+      "family": "da35141abd735555f698d6fca75fff7fe2615fcd730cae3d5114a3c84e6b8473",
+      "materials": "ca039595ddc469ee8a57d410ae008f83d46eda3adf728a8fdf739c608ffa8ccd",
+      "identity": "0d2818076d4c33eff5d8cc78edcda07a56c8d79e7445a21b9deae600d39e9b20",
+      "art_direction": "809d520c5b5a40c578de9be8ea3848829eafbf02728689f76763b2b4d81f11f9",
+      "preserve": "4b80cb964c0f61335dc71c6feff34dd16918a3a601277a25b5e4561003fcb7c4",
+      "avoid": "5142ecf7063b70a1bdf174173fb2dead3a217891ef0fe6e9e0a243af6efa1fb0",
+      "faces": "9f95ae9c46729bbc1713bcbce521334e40175fcca5213bf2beec6fce59f8ae15",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "36d32a3920e40a4f004c44f341e8a235f3ba3e6ac9b94ef3174578123bf13fbb"
+    }
+  }
+}

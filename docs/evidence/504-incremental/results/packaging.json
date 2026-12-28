@@ -1,0 +1,41 @@
+{
+  "Pillow": "13.0.0",
+  "after": {
+    "bytes": 111549866,
+    "sha256": "dbb2bd2ee8181d9a16fcc229250e69e6d16eba4cf367448703d075d804a83ca7"
+  },
+  "before": {
+    "bytes": 111551361,
+    "sha256": "c05a162838a994d882466d252c426d3e4591b65b5838605e9bab7b482e3e0822"
+  },
+  "delta": {
+    "assets/coppermine/textures/block/conduit_hallmark.png": [
+      "205c657d6eee2fcf43bd0a43c0417b133c7d90af657184d3236d56953076c5d2",
+      "a00fddfd53653afcc1836aac8b46626c53750da1727a4a7e07e8cf3989df4da7"
+    ]
+  },
+  "entries": 4513,
+  "modes": {
+    "Copy64.zip": {
+      "bytes": 111549866,
+      "elapsed": 2.391,
+      "entries": 4513,
+      "sha256": "bd2b4520a70cde535067de05b6bdb6f5eef148575abb7ac1011800207fad5454"
+    },
+    "Overlay64.zip": {
+      "bytes": 9125,
+      "elapsed": 0.127,
+      "entries": 2,
+      "sha256": "4b7bb8036cdbc0532b132586a5f6cec7cfc2f6ec2e7f98020a71d7c2833ed8eb"
+    },
+    "Patched64.zip": {
+      "bytes": 111549866,
+      "elapsed": 5.553,
+      "entries": 4513,
+      "sha256": "f99f5d9abc47c722f0967843003f8738abde6154d567ae0af5bb31a8483c0962"
+    }
+  },
+  "numpy": "2.3.5",
+  "python": "3.12.14",
+  "zlib": "1.3.2"
+}

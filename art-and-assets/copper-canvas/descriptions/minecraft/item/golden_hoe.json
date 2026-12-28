@@ -1,0 +1,55 @@
+{
+  "asset": "minecraft:item/golden_hoe",
+  "name": "Golden Hoe",
+  "family": "items.tools",
+  "materials": [
+    "gold",
+    "honey_oak"
+  ],
+  "identity": "A golden hoe inventory icon: a long diagonal wooden handle with a small bright gold hoe head at the upper end. The tool is a single compact object on transparent background, read as a farming hoe by its angled shaft and hooked head.",
+  "art_direction": {
+    "composition": "Keep the slim diagonal silhouette and the small hooked head perched near the top, with the handle tapering down to a blunt lower end. Paint it as a clean flat inventory icon with bold contour, simple faceting, and a clear separation between grip and metal head.",
+    "palette": "Warm buttery gold for the head, honey oak brown for the shaft, with deeper brown shadows and a few brighter highlights on the worn edges.",
+    "details": "The head should feel like a thin metal cap with a short horizontal top and a downward offset working edge, while the shaft is a plain wooden stick with slight angular shading. Use small contact shadows where the head meets the handle and keep the rest open and uncluttered.",
+    "character": "A sturdy, well-kept farming tool with a bright ceremonial gleam, more precious than practical but still clearly worn for use.",
+    "lighting": "Use even front lighting with modest shadow blocks only under overlaps, no dramatic shine or halo.",
+    "edge_treatment": "Let the gold read as crisp and slightly faceted, while the wood stays simple, matte, and grain-light."
+  },
+  "preserve": [
+    "Long diagonal hoe silhouette.",
+    "Small gold head at the upper end of the handle.",
+    "Single continuous wooden shaft with no extra fittings."
+  ],
+  "avoid": [
+    "Adding a second blade or any extra metal parts.",
+    "Turning the handle into a curved staff or a thick pole.",
+    "Including background elements, text, or a scene."
+  ],
+  "faces": {
+    "minecraft:item/golden_hoe": {
+      "part": "hoe head and handle",
+      "direction": "A small gold working head occupies the upper end, with a short horizontal cap and a downward offset cutting edge, joined to a straight brown wooden shaft that runs diagonally to the lower left. The sprite shows transparent empty space around the tool, with no markings beyond the metal-to-wood transition."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "8a058835d1a6c45719da9739865611b0b1fbd8ac4fa141473904169bdc0d90db",
+    "suggested_materials": [],
+    "generated": {
+      "family": "1dc3bb4c3611f87f2cc2b447a9844fdf7dea7005da1d7eb0a3de11d7afb17c55",
+      "materials": "400db11f97453129fb0c4257db28581431f56fdcea1635d38d17ae6419f64a25",
+      "identity": "6d75c881dcee937feeb61b00902a1ecebb508b03f8f18b40fe782656c621c2a6",
+      "art_direction": "3635e45e12d1c8ea187eb5175cb983005072fcd0f5825ba80fc1726c8a1bcd4c",
+      "preserve": "9441866f08d0d390181d97b6560f92d0397dd506b743f10b6c12cf17d9f4de32",
+      "avoid": "0e2c2917b073ef4248490ad218a9cfe619102fd14f0d4b382aa63ec088fecf8c",
+      "faces": "653562e09e3f24d669c6998a8c34381d5a0a4beb8715efc39b86ab897bd2f01b",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

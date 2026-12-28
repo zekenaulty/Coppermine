@@ -1,0 +1,58 @@
+{
+  "asset": "coppermine:item/omni/base_1_fixed",
+  "name": "Base 1 Fixed",
+  "family": "machinery.coppermine",
+  "materials": [
+    "copper",
+    "forged_iron",
+    "honey_oak"
+  ],
+  "identity": "A small fixed copper mine hand tool, shown as a diagonal pick-like head on a short handle with one pointed working end and one broader rear mass. The silhouette is simple and compact, with the metal head attached near the upper right and the handle extending down-left.",
+  "art_direction": {
+    "composition": "Keep the object as a single diagonal tool icon with the head upper-right and the handle lower-left. The head should read as a compact forged working piece, while the shaft stays slender and slightly tapered.",
+    "palette": "Warm copper oranges, dark iron greys, and a muted honey-brown handle, with small brighter edge catches and a few subdued shadow blocks. Use rich midtones and restrained contrast so the form stays readable at inventory scale.",
+    "details": "Paint the head with a copper body, darker protected recesses, and iron-like dark fittings or strike faces where the tool would take wear. The handle should be a plain wooden shaft with a few grain strokes and a worn, slightly lighter grip area.",
+    "character": "Functional and sturdy, with a frontier workshop feel and a lightly weathered finish. It should look dependable rather than ornate.",
+    "readability": "Preserve the strong diagonal pose and the clear separation between metal head and wooden handle.",
+    "wear": "Add only small contact-polish and edge wear on the working end; keep the rest matte and practical."
+  },
+  "preserve": [
+    "Single compact tool silhouette.",
+    "Metal head positioned toward the upper-right.",
+    "Long handle extending down-left.",
+    "No extra attachments, openings, or moving parts."
+  ],
+  "avoid": [
+    "Do not turn it into a full pickaxe, shovel, or hammer with extra prongs or a large flat blade.",
+    "Do not add labels, insignia, gems, or ornamental fittings."
+  ],
+  "faces": {
+    "coppermine:item/omni/base_1_fixed": {
+      "part": "The upper-right head mass and its working tip, including the darker contact surfaces and copper body.",
+      "direction": "Show a compact copper tool head with a darker iron-like striking/wearing edge and a few beveled facets around the profile."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The exact real-world tool type is ambiguous from the sprite; treat it as a generic copper mine hand tool with a pointed working end."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "0f19e4eb9db94e27e25bec8d75dd071c2903fb71a2473754b8b87eb10f871825",
+    "suggested_materials": [],
+    "generated": {
+      "family": "da35141abd735555f698d6fca75fff7fe2615fcd730cae3d5114a3c84e6b8473",
+      "materials": "52987f72c26898be4177a91323a16f493c90d79111b758310b696748f7a05c7e",
+      "identity": "278d37fe558e5caf34f4be04a2b1d73f890e35f6e95b45e6cff9804cfc680c48",
+      "art_direction": "fed9ccbe6030b75af14bcf11ce3ddbc7a896bc3b3fafd07edb300c91c957166b",
+      "preserve": "0ec48d116811892d892584a8e2f118f0bf8f122c72479d18db285c84a15dd089",
+      "avoid": "23ef482cb19cdea78a012c522461971edbd3e9d9736bd354eed77045732b6a06",
+      "faces": "c8835c8653012ad65d0d7671d68a7e60b13ba02f2be29363e908d3f88ee0cccd",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "edd93207d8cf1f199e95e5614279759147c01bc3f7887a86f61a18f3c20b5e8a"
+    }
+  }
+}

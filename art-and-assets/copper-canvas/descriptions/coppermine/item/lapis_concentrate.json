@@ -1,0 +1,56 @@
+{
+  "asset": "coppermine:item/lapis_concentrate",
+  "name": "Lapis Concentrate",
+  "family": "items.materials",
+  "materials": [
+    "crystal"
+  ],
+  "identity": "A small irregular cluster of lapis concentrate, shown as a single inventory lump with no container or handle. It reads as faceted mineral pieces gathered into one compact, floating shape with transparent empty background around it.",
+  "art_direction": {
+    "composition": "Build it as a clustered gem-like mass with three to four chunky facets, keeping the silhouette broken and uneven but still clearly one resource icon. Let the dark core pieces interlock with a few lighter blue faces catching light on the upper and outer edges.",
+    "palette": "Deep lapis blue with near-black shadows and a few pale, cool blue highlights; keep the overall value range compact and saturated. Use only a tiny warm off-white glint where a facet turns sharply.",
+    "details": "Paint crisp angular facets, dark seam cuts between lumps, and a couple of brighter planes that make the concentrate feel dense and mineral-rich. Leave the background fully transparent and keep the edges clean against it.",
+    "character": "Dense, refined, and slightly magical, like ore concentrate prepared for smelting or alchemy. It should feel heavy despite its small size, with a hand-finished, mineral sparkle rather than a polished jewel look.",
+    "readability": "Ensure the icon stays unmistakably a pile of concentrated blue mineral, not a crystal shard or tool part.",
+    "lighting": "Use small hard highlights and compact shadow shapes rather than broad gradients."
+  },
+  "preserve": [
+    "Single compact resource icon on transparent background.",
+    "Irregular clustered silhouette with several distinct faceted lumps.",
+    "Dominant lapis-blue body with dark blue to near-black shadow areas and a few lighter blue highlights."
+  ],
+  "avoid": [
+    "Any bottle, bowl, gear, or machine-like structure.",
+    "Round bead shapes or smooth liquid form.",
+    "Text, frame, or background color filling the canvas."
+  ],
+  "faces": {
+    "coppermine:item/lapis_concentrate": {
+      "part": "front view",
+      "direction": "The whole item sprite, treated as one clustered mineral piece with several visible facets."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "ff1f511f58b32495e7a37422d8ae083977d207a0a0fb64d2eae671ddf65bfd47",
+    "suggested_materials": [
+      "lapis"
+    ],
+    "generated": {
+      "family": "e88d53dd0f2c744db39f1e1f78b4f431256ef1acdae1b6a531a5ed8beca21e29",
+      "materials": "96a6d31d28f715d7ac8a4eb0cc07f36bda0b7d4408f6d1bf33c989a85c62cbc8",
+      "identity": "7c0d4a14f5e789e1354e3ec10bd5fa130bcbe91404b761c79cecfa7cc26da33c",
+      "art_direction": "97802c818b58539b791d66a02f65f84ff9bef6b6ffb0d93cd8155c7a6116c667",
+      "preserve": "38242524480af66fd16c27a5f5fff6c856a30884e7b93bc543ab6cd365773849",
+      "avoid": "be1a864a713c5d16a3d6884ef8003bc16bbf8c36835b7214c87751cdf20003fd",
+      "faces": "2d75cad33372bf9c3e03d18a2ae09f769925b39288c28980efa917260985a4e1",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

@@ -1,0 +1,59 @@
+{
+  "asset": "minecraft:item/magma_cream",
+  "name": "Magma Cream",
+  "family": "items.materials",
+  "materials": [
+    "crystal",
+    "netherrack",
+    "gold"
+  ],
+  "identity": "A small, irregular magma cream chunk: a rounded, wobbly blob with no hard edges, reading as a sticky glowing core wrapped in hotter crust. It has a bright upper-left highlight, a denser warm mass through the centre, and darker browned-red edge patches that keep its compact silhouette recognisable.",
+  "art_direction": {
+    "composition": "Paint it as a compact, faceted gel-like lump with soft lobes and a few sharper mineral planes, balancing a luminous core against darker toasted edges. Keep the shape asymmetrical and chunky, with the main mass centered and the brightest area near the upper-left.",
+    "palette": "Sulphurous yellow-green, warm amber, orange-gold and ember red, with a few dark maroon-brown pockets. Use pale creamy highlights sparingly so the object still feels molten rather than opaque.",
+    "details": "Use angular pixel facets and grouped shadow shapes to suggest viscous thickness and heat, with one or two bright cooled-crystal flashes embedded in the top-left area. The edges should break into darker crusty points while the middle stays saturated and glowing.",
+    "character": "Sticky, volatile and alchemical, like a cooled blob of furnace residue still holding heat. It should feel organic but mineral, cheerful in colour yet slightly dangerous.",
+    "surface": "Let the centre read as semi-translucent, with warm colour passing through rather than sitting only on top.",
+    "edge_treatment": "Keep the outer rim darker and more solid, as if scorched and thickened by heat."
+  },
+  "preserve": [
+    "Single compact item silhouette with an uneven rounded outline.",
+    "Bright upper-left highlight and warmer, darker mass descending to the lower-right.",
+    "No separate parts, ports, labels, or mechanical details."
+  ],
+  "avoid": [
+    "Hard spherical perfection.",
+    "Metallic hardware or obvious liquid drips.",
+    "Flat monochrome colouring."
+  ],
+  "faces": {
+    "minecraft:item/magma_cream": {
+      "part": "inventory icon body",
+      "direction": "A single rounded blob with a bright pale highlight near the upper-left, yellow-green body tones through the middle, and orange-red hotter zones toward the lower-right. The sprite shows a compact irregular outline with darker maroon crust at a few edges and no openings or attached parts."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "7ea4558bd88c2aef5f05ac4d1f2788b1d9597dd1948ebdd6422f828c375e90ee",
+    "suggested_materials": [
+      "slime",
+      "obsidian"
+    ],
+    "generated": {
+      "family": "e88d53dd0f2c744db39f1e1f78b4f431256ef1acdae1b6a531a5ed8beca21e29",
+      "materials": "d0627f3c403b1d68a8f8f4901fb0eee4cdec08249eb1171f043d35370a22f7a6",
+      "identity": "f2fb0ea27fd6995d2bde0af5ce64c44c568f57147997628dc34b0d8bf7c810e9",
+      "art_direction": "2cc3d2d4974847a94adacc022e39f1f8e1d17138fd2e091c0eccbf34affd3ffc",
+      "preserve": "8da4f58277ba7da0b0344833e0364d1bdc0a6d627225d697379bf0fa9504309b",
+      "avoid": "e7ec77df366b0411fabced8a5efb531397628774b422d5aba3d269d3bb73d19b",
+      "faces": "89bcfa5b5b31d5b4758c099b9983629c757b1b388b72ec2685b288e2e22415f9",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

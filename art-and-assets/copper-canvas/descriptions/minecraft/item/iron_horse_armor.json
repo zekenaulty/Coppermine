@@ -1,0 +1,55 @@
+{
+  "asset": "minecraft:item/iron_horse_armor",
+  "name": "Iron Horse Armor",
+  "family": "items.wearables",
+  "materials": [
+    "iron",
+    "forged_iron"
+  ],
+  "identity": "Iron horse armor for a horse, shown as a single front-on inventory icon with a central dark opening and mirrored metal shell around it. It reads as a fitted chest-and-neck harness with a lower body curve and no extra straps, buckles, or ornaments beyond the armor’s existing outline.",
+  "art_direction": {
+    "composition": "Build it as a compact, blocky protective harness with a dark central saddle cutout and heavy grey plates wrapping around the body in a clear left-right symmetry. Keep the silhouette chunky and angular, with the top rising into a small neck cap and the lower edges stepping outward into side guards.",
+    "palette": "Cool grey iron with slightly darker graphite shadows and small silvery edge catches, against a deep near-black inner opening. Keep the tones restrained and utilitarian, with only a hint of warmth in the worn highlights.",
+    "details": "Use hard-edged metal planes, subtle scratches, and compressed highlights along the outer rim and raised corners. Preserve the open center as a dark void and keep the shape readable as horse armor rather than a generic plate.",
+    "character": "Sturdy, practical, and slightly austere, like a well-forged frontier tack piece made to endure hard use. The finish should feel worn at contact points but still solid and disciplined.",
+    "surface_treatment": "Paint the plates with rolled-iron smoothness, faint hammering, and tiny worn gleams on edges rather than decorative filigree.",
+    "shadow_handling": "Group the underside and inner recess into one or two bold shadow masses so the silhouette stays crisp at small size."
+  },
+  "preserve": [
+    "Single inventory icon of iron horse armor.",
+    "Central dark opening remains visible and unobstructed.",
+    "Mirrored left-right outer shell with a raised top section and lower side guards.",
+    "No added openings, straps, buckles, or fittings beyond the original shape."
+  ],
+  "avoid": [
+    "Do not turn it into a helmet, saddle, or full harness set.",
+    "Do not add rivet rows, emblems, or ornamental embossing that are not part of the sprite."
+  ],
+  "faces": {
+    "minecraft:item/iron_horse_armor": {
+      "part": "upper crown and neck cap",
+      "direction": "A small top mass of iron with a stepped grey cap and a bright worn edge, framing the upper opening and tapering into the rightward rise of the armor."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "ddd9250540b28e416b9a98550d4d8a212b348308622020f99cf68c2eb9e126bd",
+    "suggested_materials": [],
+    "generated": {
+      "family": "103f7b3004ce74de2560201db235fcfa4ff148c297e21cc9bf2ace145c284740",
+      "materials": "50fe5f5fe3e0001953e4d8f91af8adcb2f7128880b3b23bf4d34158879c6da00",
+      "identity": "4bc2611dc89922c45f5487a37f355669c8c27330a2dc8df0f5e0edc3ef30d60f",
+      "art_direction": "4d5fa757d845e36903b73c976f2a0a42951991dd58a9fd9840151e7df8caa82b",
+      "preserve": "c2df798c0855c32ac23290e10c3487d05e59ea66a54c72bf569215a3a08477e1",
+      "avoid": "fd420506e34379e9014c0e91eaaa99a9114eab5cf03f18f26b909d124887607b",
+      "faces": "5404989fa100aad8db1bad7567feace53000def8c2f9e586c31f4328f15e55ef",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

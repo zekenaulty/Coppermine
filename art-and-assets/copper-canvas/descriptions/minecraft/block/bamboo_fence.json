@@ -1,0 +1,65 @@
+{
+  "asset": "minecraft:block/bamboo_fence",
+  "name": "Bamboo Fence",
+  "family": "architecture.planks",
+  "materials": [
+    "honey_oak",
+    "stained_timber",
+    "foliage"
+  ],
+  "identity": "A slim bamboo fence section made of upright poles tied into two horizontal rails, with the post and rail layout preserved for all four connection sides and the cross-shaped support preserved on the fence-face texture. The item particle is a tiny cut bamboo fragment with no openings or extra fittings.",
+  "art_direction": {
+    "composition": "Paint the fence as a compact lattice of slender bamboo-like members, with one vertical post and two rails intersecting in a crisp, blocky grid. Keep the silhouettes and region boundaries exact, but give the wood a hand-finished craft feel with subtle tapering, rounded edges, and a little variation between pieces.",
+    "palette": "Warm straw-gold and honeyed yellow-green, with deeper olive shadows in the joints and a few muted brown accents where the culms overlap. Use bright sunlit planes, soft midtone bands, and restrained dark contours to separate the narrow pieces.",
+    "details": "The long fence-face regions should read as the continuous pole-and-rail body, while the smaller central regions become the wrapped intersections and joints. The particle sprite should be a small, irregular bamboo chip or sliver, painted as a single readable fragment with soft colour variation.",
+    "character": "Light, airy, and handcrafted, like garden fencing from a clockwork orchard or workshop courtyard. It should feel organic but still neatly engineered, with clean straight members and gentle natural grain.",
+    "material_feel": "Suggest fresh-cut bamboo with a slightly fibrous skin, not polished timber, and keep the tone lighter than ordinary wood.",
+    "shadow_handling": "Use only a couple of bold contact shadows at overlaps, letting most surfaces stay bright and clean."
+  },
+  "preserve": [
+    "One fence block silhouette with a vertical central post and two horizontal rails.",
+    "The region layout for the four side connections and the centered vertical support.",
+    "No added openings, hinges, handles, or hardware.",
+    "The separate particle texture remains a small isolated fragment."
+  ],
+  "avoid": [
+    "Do not turn the fence into a solid plank barrier or a woven screen.",
+    "Do not add metal brackets, rope knots, or decorative carving that changes the read of the fence."
+  ],
+  "faces": {
+    "minecraft:block/bamboo_fence": {
+      "part": "main fence body and side rails",
+      "direction": "A narrow lattice of pale bamboo poles fills the atlas regions, with long vertical members, two horizontal rails, and small joint blocks where they cross. The paint should show smooth culm surfaces, faint ring bands, and darker seam shadows at overlaps while keeping the cutout shape clear.",
+      "kind": "guided"
+    },
+    "minecraft:block/bamboo_fence_particle": {
+      "part": "particle fragment",
+      "direction": "A tiny square-ish bamboo chip in the same straw-gold family, with mottled grain and a softly varied natural surface. It should read as a single broken sliver rather than a full fence piece."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The source uses a bamboo-fence atlas layout with several small rectangular regions; the exact physical meaning of each tiny wrap region is partly ambiguous, but they should all remain as connected bamboo members or joints."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "394d432f60537935a16342293dd14967c25e96b5fbbeefc6a6e2be6f82f95758",
+    "suggested_materials": [
+      "bamboo"
+    ],
+    "generated": {
+      "family": "bd011e4fee56b9c08adb29cc010306e56190ea401c633c780622e2a95c6c9f3f",
+      "materials": "1c21b7810aa1105828f41312453076aea1dad4cc8ac325fc8ecf8eaabe807b1d",
+      "identity": "e48c1207a645a76a04e58495693a4b2f7c41d780a3f01fdc130e195c98988f61",
+      "art_direction": "68dff6df0ea7aa30edda4e94fe2215d128977ac08fa1f493d9996f96054347ee",
+      "preserve": "26351cde9e6ce6eb4ae172631615d727ad0cd4b94b9e46bab7f913eb67aad5ef",
+      "avoid": "0458d9e90f6ef85a8aa5200098ba9ef79690d89b37b40ed47a72f36059979d6a",
+      "faces": "febd60da4c6a81b79e59e8e327db8263fd105a6ae6e9fc4dd3b6f850b9206d78",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "7a18650a09b0f6aa1886422b599728d7325cfd43abaa1ba126eec5eed47da812"
+    }
+  }
+}

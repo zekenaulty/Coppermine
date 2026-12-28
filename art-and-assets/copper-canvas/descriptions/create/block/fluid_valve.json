@@ -1,0 +1,68 @@
+{
+  "asset": "create:block/fluid_valve",
+  "name": "Fluid Valve",
+  "family": "machinery.create",
+  "materials": [
+    "copper",
+    "andesite_alloy",
+    "brass",
+    "iron"
+  ],
+  "identity": "A Create-style fluid valve block with a copper body, a central valve core, and a narrow indicator strip for state. The sprite is split into atlas regions for the core on multiple faces, a thin side strip, and a small pointer band.",
+  "art_direction": {
+    "composition": "Build the block as a compact copper housing with crisp inset borders and a darker central aperture on the active-facing region. Keep the thin side strip and the small lower band as separate readable accents rather than blending them into the body.",
+    "palette": "Warm salmon copper with peach highlights, muted brown-red recesses, pale alloy-grey trims, and a restrained cream-and-red or cream-and-green status accent depending on state. Use bright edges only on touched corners and keep the center deeper and quieter.",
+    "details": "The valve reads as a precise mechanical fitting: square copper plates, an inset dark opening on the front-facing core region, and a slender vertical strip that marks the shaft alignment. Preserve the compact, symmetric silhouette and the small crosswise band near the lower center.",
+    "character": "Sturdy, engineered, and slightly weathered, like a compact pressure fitting from a frontier workshop. It should feel machined and functional rather than ornate.",
+    "surface_treatment": "Give the copper broad faceted planes with light wear on edges and darker settled tone in recesses.",
+    "state_accents": "Treat the central band as a clean indicator color, not a painted emblem, with the open and closed versions differing only in that accent and the dark core."
+  },
+  "preserve": [
+    "Compact square valve body with a central opening/core on the main face.",
+    "Thin vertical side strip and small lower horizontal band as separate atlas regions.",
+    "Overall blocky symmetry and the Create-style mechanical readability.",
+    "Distinct open-versus-closed state cues on the shared valve face."
+  ],
+  "avoid": [
+    "Extra pipes, knobs, screws, or ports not present in the sprite.",
+    "Decorative symbols, labels, or complex paneling beyond the shown atlas regions.",
+    "Perspective shading or rounded cylindrical volume that would obscure the flat UV layout."
+  ],
+  "faces": {
+    "create:block/fluid_valve": {
+      "part": "main valve core",
+      "direction": "A square copper plate with an inset central face: one version shows a dark circular opening, the other a small filled hub, all framed by a neat copper border and pale corner trims."
+    }
+  },
+  "shared": [
+    "create:block/axis",
+    "create:block/axis_top",
+    "create:block/copper_underside",
+    "create:block/valve_closed",
+    "create:block/valve_open"
+  ],
+  "uncertain": [
+    "The exact in-world metal mix may be copper with small alloy trim rather than pure copper throughout."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "eda9351438631cbdb2d9e318410658bf552cf14a2e98f50baf8e264a32bd639e",
+    "suggested_materials": [
+      "oxidized_copper"
+    ],
+    "generated": {
+      "family": "61fc734af76956d332587ffa16d1e4a9541cfec0fa2f5eff9505e5b03370f584",
+      "materials": "5d233d01522a7906e25bec63b94f6e88037d811aa5109c0c424ce4690b6014ea",
+      "identity": "46ecda6f5b572cc8d398a1edeaf8270a2f94d1f2187a29dd1957c26ef5eabbbf",
+      "art_direction": "46b99c91a3d0b320b24ce512e092bca51c9917e1f189e26bc39b2f1c72c70e97",
+      "preserve": "c96245c5b7d2c3c76d57c0f45ba0b8610834ece26e530a0025bb01965bd2433c",
+      "avoid": "f0e25fd847c601738f7cbb85650682864ce6ecb7fd86c5153fe3732529802c9a",
+      "faces": "6e3d9c5cead98855f1ecc63264a6a7d0027238e2713ab6ba330a099a0950568c",
+      "shared": "2156930cb64d3a8dfc6652476ee7b37555c2042a6517b02675f64949022a3a7a",
+      "uncertain": "f5d575cca244ded5753ec7c2f380bc88dd337f16e74c10223f32a66e76326eea"
+    }
+  }
+}

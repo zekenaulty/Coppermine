@@ -1,0 +1,54 @@
+{
+  "asset": "create:block/palettes/stone_types/cut/diorite_cut",
+  "name": "Diorite Cut",
+  "family": "terrain.rock",
+  "materials": [
+    "stone"
+  ],
+  "identity": "A cut diorite block: a clean, quarried stone cube with no features beyond its faceted mineral surface. The texture is one uniform all-face tile for the same block on every side.",
+  "art_direction": {
+    "composition": "Keep it as a quiet repeating stone field with blocky mineral patches and soft angular facet breaks. The surface should read as cut rock rather than rough natural stone, with even distribution and no directional motif.",
+    "palette": "Pale cool greys with slightly darker blue-grey patches and a few lighter chalky highlights. The value range stays restrained and matte, with no strong contrast or warm tint.",
+    "details": "Use broad pixel clusters to suggest polished-cut mineral planes and subtle crystalline variation. Edges and corners should feel clean and dressed, not fractured, with only gentle irregularity in the stone pattern.",
+    "character": "Calm, utilitarian quarry stone with a crisp, manufactured cleanliness. It should feel like a stable building block in a clockwork world, plain but precisely hewn.",
+    "surface_rhythm": "Scatter the light and mid-grey patches irregularly so the tile avoids visible repetition seams.",
+    "finish": "Let the texture feel slightly smoother and more dressed than raw diorite, while preserving the stone identity."
+  },
+  "preserve": [
+    "Single 16x16 cube texture used on all six faces.",
+    "Overall pale grey diorite look with mottled mineral patches.",
+    "No openings, seams, ornaments, or directional parts."
+  ],
+  "avoid": [
+    "Any veins, crystals, engraved lines, or masonry joints.",
+    "Strong shadows, borders, or high-contrast marbling.",
+    "Anything that makes the block read as metal, clay, or marble."
+  ],
+  "faces": {
+    "create:block/palettes/stone_types/cut/diorite_cut": {
+      "part": "all block faces",
+      "direction": "A full-surface cut stone tile of pale diorite, covered edge to edge with soft rectangular patches and faint mineral speckling. It is a continuous dressed-rock pattern with no special feature, opening, or emblem on any side."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "f3a71ad8f876679d605276e73be06ebdb4e5b64aa2763b45956be083d2397f04",
+    "suggested_materials": [],
+    "generated": {
+      "family": "add9af30e553a96e1e8123e64fe634a18e826222871306fe5128db4339de9f24",
+      "materials": "055ef6a5030cff1d5ab2e6a20bebad1cbc2e59179318e9d5b78d9f1140ac1360",
+      "identity": "1428f4d7fae1c245487705911735d347f600ebf2101217f005b7fda31b748f31",
+      "art_direction": "a9215deebb6a94dcff00763aa80759843e30b27931a5c4ca53922aa0d29a27b6",
+      "preserve": "a12767127d98257213d6433413816a793655e3872da98c93d841fcba8cd0eac9",
+      "avoid": "53b9be51acf3553f211db7a6fb2d355e8227bc1aabfb22429092082be1767df6",
+      "faces": "c434ac4b848140d5401c3df42bf17d97be70cb38acd204fc0e62fd51badbc7b4",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

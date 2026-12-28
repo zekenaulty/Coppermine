@@ -1,0 +1,56 @@
+{
+  "asset": "minecraft:item/blue_dye",
+  "name": "Blue Dye",
+  "family": "items.materials",
+  "materials": [
+    "crystal"
+  ],
+  "identity": "A small loose pile of blue dye crystals or powder, clustered into a single inventory icon with an irregular rounded silhouette. It reads as a compact heap with no container, handle, or added parts.",
+  "art_direction": {
+    "composition": "Paint a low, slightly flattened mound of angular blue shards with uneven edges and a few jutting points, leaving the outline airy and irregular. Keep the sprite centered and compact, with the darkest blue anchoring the lower and side edges and lighter facets lifted across the top.",
+    "palette": "Use saturated cobalt and ultramarine with brighter cornflower highlights and a few deep navy shadow pockets. Keep the colour luminous but not neon, with crisp value steps rather than smooth blending.",
+    "details": "Suggest faceted pigment grains rather than a liquid or powder smear, with small blocky facets catching light on the upper surfaces. Preserve the simple single-object read and the transparent background around it.",
+    "character": "Cool, mineral, and slightly magical, like refined dye crystals gathered into a tiny stockpile. It should feel vivid and valuable, but still plainly a crafting material.",
+    "lighting": "Keep the top planes lighter and the lower clusters darker so the mound feels dimensional without becoming glossy.",
+    "edge_treatment": "Use broken, pixel-stepped contours and a few separated protrusions so the icon stays readable against any background."
+  },
+  "preserve": [
+    "Single inventory icon on transparent background.",
+    "Compact rounded pile shape with uneven lobes and small protruding edges.",
+    "Blue dye read as one clustered material, not a tool, bottle, or plant."
+  ],
+  "avoid": [
+    "Any container, sack, vial, or bottle shape.",
+    "Text, labels, or decorative symbols.",
+    "A flat circular disc or perfectly symmetrical gem."
+  ],
+  "faces": {
+    "minecraft:item/blue_dye": {
+      "part": "entire icon",
+      "direction": "A compact heap of blue crystalline dye fragments, with lighter blue top facets and darker blue base clusters forming an irregular mound."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "e2fe611a1280f61b750dc3f3475f4c232e448f13d8f7e9eeb80e21e72e777ddb",
+    "suggested_materials": [
+      "pigment"
+    ],
+    "generated": {
+      "family": "e88d53dd0f2c744db39f1e1f78b4f431256ef1acdae1b6a531a5ed8beca21e29",
+      "materials": "96a6d31d28f715d7ac8a4eb0cc07f36bda0b7d4408f6d1bf33c989a85c62cbc8",
+      "identity": "78dbd154823b1314c8d3f9199fba35621700b660aeb406fd5951028aa47d7ec9",
+      "art_direction": "205471b2f7f0ab2f8e983fb6115e41f0b7bfd80fe675a13470120a4bed00dbeb",
+      "preserve": "168235a9ddea04552ad7f063fcd3138733f236b1f3aee37d26d27a62d6e7629d",
+      "avoid": "48e252a8ea18f773551890f3742578be8312d06410bb25a5e8c610c2e15ca02f",
+      "faces": "ddb902e0c230a7e244ab1100426e39d03880fc9ec5f01310a8424f71a2179a46",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

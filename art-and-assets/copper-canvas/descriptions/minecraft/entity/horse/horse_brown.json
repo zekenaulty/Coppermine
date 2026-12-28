@@ -1,0 +1,58 @@
+{
+  "asset": "minecraft:entity/horse/horse_brown",
+  "name": "Horse Brown",
+  "family": "creatures.beasts",
+  "materials": [
+    "hide",
+    "leather"
+  ],
+  "identity": "A brown horse skin with a dark mane and tail, fitted with a brown saddle and bridle. The layout keeps the horse’s head, ears, body, four legs and tail in their usual places, with the saddle pieces crossing the back and chest.",
+  "art_direction": {
+    "composition": "Paint the horse as a sturdy field animal with broad chestnut hide planes, dark brown facial masking, and a compact saddle assembly centered over the back. Keep the silhouette readable and slightly blocky, with the bridle, saddle strap and leg shapes clearly separated by dark contouring.",
+    "palette": "Deep chestnut, warm umber, saddle brown and near-black accents, with a few muted tan highlights on worn leather and lighter brown on raised hide planes.",
+    "details": "Use gentle form shading on the body and face, with heavier dark lines at overlaps under the mane, along the jaw and around the saddle straps. The horse should feel solid, practical and well-used, with a plain working tack look rather than ornament.",
+    "character": "A dependable, working horse with a calm, rugged presence and simple utilitarian tack.",
+    "mane_and_tail": "Keep both very dark and nearly black, with the mane falling as a narrow strip along the neck and the tail hanging in a slim vertical mass.",
+    "saddle": "Make the saddle a compact brown leather seat with strapped sides and a pale tan underside, sitting squarely on the back and chest without extra fittings."
+  },
+  "preserve": [
+    "Horse body proportions and orientation as an unmoving side-view skin.",
+    "Head, ears, muzzle, body, four legs, mane and tail all remain in their original positions.",
+    "Saddle and bridle elements stay where the original places them, including the chest strap and head harness.",
+    "No new horns, markings, harness parts, openings or accessories."
+  ],
+  "avoid": [
+    "Do not add decorative patterns, reins with extra hardware, or fantasy armor.",
+    "Do not change the horse into another breed or species.",
+    "Do not place saddle details where the horse skin is empty in the original layout."
+  ],
+  "faces": {
+    "minecraft:entity/horse/horse_brown": {
+      "part": "head saddle",
+      "direction": "A small leather cap over the top of the head, painted as worn brown hide with darker edge shading and a snug fit around the skull. By part: mouth saddle wrap: A muzzle wrap made of brown leather, snug around the horse’s nose and lower face, with darker seam lines and a worn working finish; saddle: The main riding saddle, a compact brown leather seat and rigging placed over the back and belly with practical, boxy padding; head saddle: A small leather headpiece over the skull, following the top of the head and tying into the bridle set; left saddle line + right saddle line: Two long side straps, thin brown leather bands that run down from the saddle with taut, straight tension; left saddle mouth + right saddle mouth: The pale metal bit parts at the mouth, small grey fittings that sit at the corners of the muzzle; head: The horse’s face, from forehead to muzzle, with dark brown hide and a solid, alert equine shape; left ear + right ear: Two pointed horse ears, narrow upright hide shapes with dark outer faces and slightly lighter inner edges; left front baby leg + left front leg + left hind baby leg + left hind leg + right front baby leg + right front leg + right hind baby leg + right hind leg: All four legs shown in paired baby and adult segments, straight sturdy limbs in dark brown hide with simple joint shading; upper mouth: The upper muzzle and nose bridge, a darker snout plane with compact contours and a firm rounded front; body: The horse’s torso and flank, broad chestnut hide with rounded muscle shading and darker overlap under the saddle; head parts: The remaining small head-side surfaces around the cheek and skull, painted as connected dark brown hide panels that complete the face wrap; tail: A long dark tail, nearly black, hanging straight down in a narrow tapering mass; mane: A short black mane ridge, dense and dark along the neck with a tidy, practical look."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The exact wrapping of the saddle straps on the far-side edges is partly hidden by the UV layout, so keep those transitions simple and continuous."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "2bdefa94f52c60540bad4e562b1a0790e1fb0b41e6b2d7a7517d64d82f070eae",
+    "suggested_materials": [],
+    "generated": {
+      "family": "a4d1af5678d290dd9740c18ac9340239288fc545c1303b06f291c5569d5febd5",
+      "materials": "e1985150216120a64bcdb0f2b0ff9db43054e0ee7d34310e112cadae0242848a",
+      "identity": "c118c8f1cb775f92345822edd5cd424f7b5571de57de2dccc9083e8dfd277ea7",
+      "art_direction": "30c42c5766e3fd88e54dcfe55b981277b583133455391c77e8dbc164630e3e8e",
+      "preserve": "5691600fbfc34f547358adb79922bef3978b89854f9788f3788afa8507dd007a",
+      "avoid": "5366f620884ad97a28dd825e68af2a40457f192878336b681b21e9aa2748ce18",
+      "faces": "3a9f7c488fade72e76420d1f63b767eb8d4751bec840f97aca615999ff68ecfa",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "2c929c089c03bfba1829c9e5af2f76f1074599ac1d77e638bd0df9a090854bb3"
+    }
+  }
+}

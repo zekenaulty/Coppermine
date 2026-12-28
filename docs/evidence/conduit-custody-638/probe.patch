@@ -1,0 +1,177 @@
+--- a/coppermine/src/testmod/java/dev/zythis/coppermine/ConduitGiftGameTests.java
++++ b/coppermine/src/testmod/java/dev/zythis/coppermine/ConduitGiftGameTests.java
+@@ -4,4 +4,13 @@
+ import dev.ftb.mods.ftbteams.api.FTBTeamsAPI;
+ import java.util.UUID;
++import java.util.function.Consumer;
++import net.neoforged.bus.api.EventPriority;
++import net.neoforged.neoforge.common.NeoForge;
++import net.neoforged.neoforge.event.level.BlockEvent;
++import net.neoforged.neoforge.event.entity.EntityJoinLevelEvent;
++import net.minecraft.nbt.CompoundTag;
++import net.minecraft.nbt.NbtAccounter;
++import net.minecraft.nbt.NbtIo;
++import net.minecraft.nbt.Tag;
+ import net.minecraft.gametest.framework.GameTest;
+ import net.minecraft.gametest.framework.GameTestHelper;
+@@ -54,4 +63,5 @@
+             maker.closeContainer();
+             check(4, 0, 0, 0);
++            take(this, "crafted");
+             pass(maker, recipient, 2);
+             check(2, 2, 0, 0);
+@@ -65,4 +75,5 @@
+             h.assertTrue(gift != null && h.getLevel().getEntity(gift.getId()) == gift
+                     && gift.getItem().getCount() == count, "gift not in the world");
++            take(this, "toss");
+             pickUp(gift, to);
+         }
+@@ -167,3 +178,148 @@
+         h.succeed();
+     }
++
++    @GameTest(template = "test_room", batch = "breakprobe638")
++    public static void stackRecoverAndRegift(GameTestHelper h) {
++        var g = new Gift(h);
++        var panel = g.local(g.recipient);
++        take(g, "split");
++        g.install(panel, g.recipient);
++        take(g, "one");
++        g.install(panel, g.recipient);
++        g.check(2, 0, 2, 0);
++        take(g, "two");
++        for (int left = 1; left >= 0; left--) {
++            var token = g.quote(panel, g.recipient, RECOVER);
++            h.assertTrue(panel.confirm(g.recipient, token) == CHANGED
++                    && panel.confirm(g.recipient, token) == STALE, "wrong recovery");
++            g.check(2, 2 - left, left, 0);
++            take(g, left == 1 ? "singleBack" : "bothBack");
++        }
++        g.pass(g.recipient, g.maker, 2);
++        g.check(4, 0, 0, 0);
++        take(g, "regifted");
++        System.out.println("BREAK638 RECOVER mined=false attempts=0 attemptedUnits=0 observedUnits=4");
++        h.succeed();
++    }
++
++    private enum Mode { ORDINARY, BREAK_VETO, SPAWN_VETO, REDIRECT }
++
++    private static void mine(GameTestHelper h, Mode mode) {
++        var g = new Gift(h);
++        var panel = g.local(g.recipient);
++        take(g, "split");
++        g.install(panel, g.recipient);
++        take(g, "one");
++        g.install(panel, g.recipient);
++        g.check(2, 0, 2, 0);
++        take(g, "two");
++        var token = g.quote(panel, g.recipient, RECOVER);
++        var at = g.line.pipe.getBlockPos();
++        var level = h.getLevel();
++        int[] calls = {0, 0, 0};
++        Consumer<BlockEvent.BreakEvent> veto = e -> {
++            if (e.getLevel() != level || !e.getPos().equals(at) || e.getPlayer() != g.maker) return;
++            calls[0]++;
++            if (mode == Mode.BREAK_VETO) e.setCanceled(true);
++        };
++        Consumer<EntityJoinLevelEvent> join = e -> {
++            if (e.getLevel() != level || !(e.getEntity() instanceof ItemEntity item)
++                    || !item.blockPosition().equals(at)
++                    || !ItemStack.isSameItemSameComponents(item.getItem(), ConduitHardware.stage())) return;
++            calls[1]++;
++            calls[2] += item.getItem().getCount();
++            if (mode == Mode.REDIRECT) h.assertTrue(g.maker.getInventory().add(item.getItem().copy()), "redirect");
++            if (mode == Mode.SPAWN_VETO || mode == Mode.REDIRECT) e.setCanceled(true);
++        };
++        NeoForge.EVENT_BUS.addListener(EventPriority.HIGHEST, veto);
++        NeoForge.EVENT_BUS.addListener(EventPriority.HIGHEST, join);
++        boolean mined;
++        try {
++            mined = g.maker.gameMode.destroyBlock(at);
++        } finally {
++            NeoForge.EVENT_BUS.unregister(join);
++            NeoForge.EVENT_BUS.unregister(veto);
++        }
++        boolean broken = mode != Mode.BREAK_VETO;
++        h.assertTrue(mined == broken && calls[0] == 1 && calls[1] == (broken ? 1 : 0)
++                && calls[2] == (broken ? 2 : 0), "break/spawn " + mode + java.util.Arrays.toString(calls));
++        if (!broken) {
++            h.assertTrue(level.getBlockEntity(at) == g.line.pipe, "lost host");
++            g.check(2, 0, 2, 0);
++        } else {
++            h.assertTrue(level.getBlockState(at).isAir() && panel.confirm(g.recipient, token) == STALE
++                    && panel.confirm(g.recipient, token) == STALE, "stale return");
++        }
++        int after = take(g, "after");
++        h.assertTrue(after == (mode == Mode.SPAWN_VETO ? 2 : 4), "unexpected total " + after);
++        if (mode == Mode.ORDINARY) {
++            g.check(2, 0, 0, 2);
++            for (var drop : level.getEntitiesOfClass(ItemEntity.class, new AABB(at).inflate(2)))
++                if (drop.getItem().is(WaterMillContent.gearStage())) g.pickUp(drop, g.maker);
++            g.check(4, 0, 0, 0);
++            take(g, "picked");
++        }
++        if (mode == Mode.REDIRECT) g.check(4, 0, 0, 0);
++        System.out.println("BREAK638 " + mode + " mined=" + mined + " attempts=" + calls[1]
++                + " attemptedUnits=" + calls[2] + " observedUnits=" + after);
++        h.succeed();
++    }
++
++    // Detached byte copies of only the relevant world-test fixture. No saved actor data outside this process.
++    private static CompoundTag copy(CompoundTag original) {
++        try {
++            var raw = new java.io.ByteArrayOutputStream();
++            NbtIo.writeCompressed(original, raw);
++            var snapshot = NbtIo.readCompressed(new java.io.ByteArrayInputStream(raw.toByteArray()), NbtAccounter.create(4194304));
++            if (!original.equals(snapshot)) throw new AssertionError("NBT mismatch");
++            return snapshot;
++        } catch (java.io.IOException e) { throw new AssertionError(e); }
++    }
++
++    private static int inventory(ServerPlayer player) {
++        var actor = copy(player.saveWithoutId(new CompoundTag()));
++        var bag = new net.minecraft.world.entity.player.Inventory(player);
++        bag.load(actor.getList("Inventory", Tag.TAG_COMPOUND));
++        int count = 0;
++        for (var item : bag.items) if (item.is(WaterMillContent.gearStage())) {
++            if (!ItemStack.isSameItemSameComponents(item, ConduitHardware.stage())) throw new AssertionError("modified stage");
++            count += item.getCount();
++        }
++        if (count != player.getInventory().countItem(WaterMillContent.gearStage())
++                || !player.inventoryMenu.getCarried().isEmpty() || !player.containerMenu.getCarried().isEmpty())
++            throw new AssertionError("wrong bag");
++        return count;
++    }
++
++    private static int take(Gift g, String phase) {
++        int maker = inventory(g.maker), recipient = inventory(g.recipient), loose = 0;
++        var at = g.line.pipe.getBlockPos();
++        var level = g.h.getLevel();
++        var host = level.getBlockEntity(at);
++        g.h.assertTrue(host == g.line.pipe || (host == null && level.getBlockState(at).isAir()), "foreign host");
++        var fitted = ConduitHardware.read(host == null ? new CompoundTag()
++                : copy(host.saveWithFullMetadata(level.registryAccess())));
++        g.h.assertTrue(fitted.installed().stream().allMatch(it -> it.key().equals(KEY))
++                && fitted.count(KEY) == g.line.pipe.hardware().count(KEY), "wrong key");
++        for (var drop : level.getEntitiesOfClass(ItemEntity.class, new AABB(at).inflate(4))) {
++            if (!drop.getItem().is(WaterMillContent.gearStage())) continue;
++            var value = copy(drop.saveWithoutId(new CompoundTag()));
++            var item = ItemStack.parseOptional(level.registryAccess(), value.getCompound("Item"));
++            g.h.assertTrue(ItemStack.matches(item,drop.getItem())
++                    && ItemStack.isSameItemSameComponents(item, ConduitHardware.stage()), "modified drop");
++            loose += item.getCount();
++        }
++        System.out.println("STOCK638 " + phase + " " + maker + " " + recipient + " " + fitted.count(KEY)
++                + " " + loose + " " + (host == null ? "absent" : "present"));
++        return maker + recipient + fitted.count(KEY) + loose;
++    }
++
++    @GameTest(template = "test_room", batch = "breakprobe638")
++    public static void successful(GameTestHelper h) { mine(h, Mode.ORDINARY); }
++    @GameTest(template = "test_room", batch = "breakprobe638")
++    public static void blockedBreak(GameTestHelper h) { mine(h, Mode.BREAK_VETO); }
++    @GameTest(template = "test_room", batch = "breakprobe638")
++    public static void blockedSpawn(GameTestHelper h) { mine(h, Mode.SPAWN_VETO); }
++    @GameTest(template = "test_room", batch = "breakprobe638")
++    public static void redirectedSpawn(GameTestHelper h) { mine(h, Mode.REDIRECT); }
+ }

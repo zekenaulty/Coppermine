@@ -1,0 +1,55 @@
+{
+  "asset": "minecraft:item/porkchop",
+  "name": "Raw Porkchop",
+  "family": "items.food",
+  "materials": [
+    "organic"
+  ],
+  "identity": "A raw porkchop item icon, shown as a single curved meat cut with a thicker shoulder on the upper right and a narrower tapered end at the lower left. It keeps the simple chunky silhouette, dark outer rind, pale fat patches, and transparent background.",
+  "art_direction": {
+    "composition": "Paint it as an appetising uncooked cut of meat with soft rounded volumes, bold dark contouring at the edges, and two or three grouped shadow shapes to keep the form readable at item scale. Keep the icon compact and diagonally oriented, with no added garnish, bone, or plate.",
+    "palette": "Warm pink flesh, salmon highlights, pale creamy fat streaks, and a deep brown-red crust along the outer edge. Use small brighter blush planes inside the meat and leave the transparent background untouched.",
+    "details": "Show a meaty front face with a lighter fat patch near the centre and another near the upper body, plus a darker rind wrapping the outside. The lower-left tip should stay pointed and the upper-right end should stay broader and more blocky.",
+    "character": "Fresh, plump, and slightly glossy, with a hand-painted game icon feel rather than a realistic butcher's cut.",
+    "shading": "Use soft internal gradients and a few faceted highlights to suggest moisture without making it shiny.",
+    "outline": "Keep the outer edge clearly darker than the flesh, especially where the chop turns away from the light."
+  },
+  "preserve": [
+    "Single raw porkchop silhouette on a transparent background.",
+    "Broad upper-right end and narrower lower-left tip.",
+    "Dark outer rind and pale internal fat patches.",
+    "Diagonal item-icon orientation and compact scale."
+  ],
+  "avoid": [
+    "Adding a bone, grill marks, garnish, or any serving dish.",
+    "Turning it into cooked meat or changing it into a different cut.",
+    "Background, text, labels, or scene elements."
+  ],
+  "faces": {
+    "minecraft:item/porkchop": {
+      "part": "inventory icon",
+      "direction": "A single raw porkchop shape with a thick pink body, pale fat highlights, and a dark brown-red edge wrapping the outside. The sprite shows a simple meat cut with no bone, no plating, and a transparent background around it."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "4349ba0a05cbfd39691bf894034669645f68430fcbe44120730f2d9f41b51c31",
+    "suggested_materials": [],
+    "generated": {
+      "family": "eb328c80b2b4dc64099bf4dd055eb8b728ef6b2b590117e117bea7673a0a96d1",
+      "materials": "2ad15e2361d7e15e21eea0c46223c7ed112e77afa6196affed26e0d8bd363dc7",
+      "identity": "186b4400a001b3ad6c90b0bae185f16b840080080ce633f68365102700950f5b",
+      "art_direction": "44f64c888390911ae8913559385f5a42cc4d9fa5275523f2fb48ea11bd5a0b51",
+      "preserve": "4bd28b7822ad58aebb24a217e27429960604fd1535ee608f4301fdf16a37ad3d",
+      "avoid": "71428897c31baf05e28dc085b7253834a1ee193e29b30119db724eb2d724cbee",
+      "faces": "796470a391358d426b583002d0c3efef5a1d307ea381d7fd01a6cb9a269ff37e",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

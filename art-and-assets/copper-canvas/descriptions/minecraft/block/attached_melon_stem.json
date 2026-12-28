@@ -1,0 +1,54 @@
+{
+  "asset": "minecraft:block/attached_melon_stem",
+  "name": "Attached Melon Stem",
+  "family": "flora.plants",
+  "materials": [
+    "organic"
+  ],
+  "identity": "The attached melon stem: a stem that rises from the bottom and turns sharply sideways, running to the left edge where it joins the melon.",
+  "art_direction": {
+    "composition": "Paint one stem as broad as the shape shows, about two sprite pixels wide: an upright shaft from the bottom to about a third of the way down, then a sharp bend and a horizontal arm running left to the edge of the square.",
+    "palette": "Muted plant greens with a yellow-olive cast, shaded into olive-brown at the older lower stem and brighter sap-green on newer sections.",
+    "details": "Keep the bend crisp, with a small knuckle at the joint and a few darker internal shadows, without leaf motifs or fruit marks.",
+    "character": "A sturdy, expectant sprout with a hand-painted, slightly weathered look, as if the stem has swollen and stiffened in preparation for fruit.",
+    "readability": "Keep the upright shaft and the long sideways arm so players can tell this is the attached stage at a glance.",
+    "shading": "Limit shading to a couple of compact shadow shapes and small highlight steps along the bends."
+  },
+  "preserve": [
+    "An upright shaft from the bottom and a horizontal arm running left to the edge, joined at a sharp bend",
+    "Transparent background and cut-out sprite framing"
+  ],
+  "avoid": [
+    "Extra leaves, flowers, tendrils, fruit, or block-like hardware",
+    "A straight upright stalk without the sideways arm"
+  ],
+  "faces": {
+    "minecraft:block/attached_melon_stem": {
+      "part": "entire stem sprite",
+      "direction": "One stem rising from the bottom to about a third of the way down, then bending sharply and running left to the edge of the square, where it meets the fruit."
+    }
+  },
+  "shared": [
+    "minecraft:block/melon_stem"
+  ],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "df6e0b702c12fb7403a5ca45fbffb6a80f990701357b63be934e8b6dde001059",
+    "suggested_materials": [],
+    "generated": {
+      "family": "f617b09d96a69b974775be3dbff4764fd6d54f7767c4fa8844dab519b1f83f4d",
+      "materials": "2ad15e2361d7e15e21eea0c46223c7ed112e77afa6196affed26e0d8bd363dc7",
+      "identity": "5804e8bd4c761a2999752d7e3c076f2b38f34ee0ce433d4a41bc1b553fd2ca5a",
+      "art_direction": "b4fe74beac62b3b614c240c47e96c96dea7a31d2d0685e9966c7d25be3ed3172",
+      "preserve": "f949fe9a232174a5c981b1504973de4224440d5b12a3c120f40b0683a2455a52",
+      "avoid": "425887aaba4a3b773790c0f74fa19809f71b3d126971efa0f9e68f3a2e55faa3",
+      "faces": "24c52241163565ae18668c3729263690949f983ed566ae094f3d52ec09d0c4e1",
+      "shared": "cdd8b96b5e247b055dc0841a49ead5b02d69a4100fdf1518868e2611c1b3acb8",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

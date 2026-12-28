@@ -1,0 +1,55 @@
+{
+  "asset": "minecraft:item/baked_potato",
+  "name": "Baked Potato",
+  "family": "items.food",
+  "materials": [
+    "organic"
+  ],
+  "identity": "A single baked potato seen as an inventory icon, angled slightly and filling most of the square with an irregular oval body and a small protruding nub at the lower edge. Its silhouette is compact and lumpy, with no extra parts, openings or garnish.",
+  "art_direction": {
+    "composition": "Paint it as a plain cooked tuber with a rounded central mass and a few angular protrusions, using one clear highlight side and one deeper shadow side to keep the form readable. Keep the sprite isolated on transparency with no plate or background.",
+    "palette": "Golden baked flesh with warm tan and brown skin tones, plus a darker toasted patch and a soft muted ochre highlight.",
+    "details": "Show a slightly crinkled baked skin wrapping a softer yellow-gold interior, with a browned seam near the top and darker roasted edges around the base. Use chunky, faceted shading and a couple of broad shadow shapes so it feels hand-painted rather than smooth.",
+    "character": "Make it appetising but simple, like a rustic roasted potato still a little rough from the oven.",
+    "lighting": "Keep lighting even and front-readable, with only small contact shadows under the overhangs and no glossy shine."
+  },
+  "preserve": [
+    "Single baked potato icon only.",
+    "Irregular oval body with a small lower protrusion.",
+    "No plate, bowl, steam, text, or added garnish.",
+    "Transparency around the object must remain empty."
+  ],
+  "avoid": [
+    "Do not make it look like a whole meal or a wrapped item.",
+    "Do not add eyes, face, or decorative marks."
+  ],
+  "faces": {
+    "minecraft:item/baked_potato": {
+      "part": "entire inventory icon",
+      "direction": "A single roasted potato mass with a lighter baked top, darker toasted side patches, and a small browned nub extending from the lower edge; the sprite is fully cut out on transparency and shows no opening or container."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "c3fa37009f7d2d9224b825af751c78d0f4a0214d00c35b3746e86157c3779ca9",
+    "suggested_materials": [
+      "potato flesh"
+    ],
+    "generated": {
+      "family": "eb328c80b2b4dc64099bf4dd055eb8b728ef6b2b590117e117bea7673a0a96d1",
+      "materials": "2ad15e2361d7e15e21eea0c46223c7ed112e77afa6196affed26e0d8bd363dc7",
+      "identity": "ed78bbfc0036684d2d647d2c837858aa4ecd384d9fa524ac348e3f1a9cfa8a22",
+      "art_direction": "97a0d26ae7389fde6de385b9e95a6f2ab09f4bf56ef9eb6dcfff00c1742dec75",
+      "preserve": "935b3ec299da77b1f93d61b6924fd5c07877bdeb56295da2b83554130b5f3c62",
+      "avoid": "7f0e8e657c70a7a989681a463dfb698e5ac519289ff6b338b1667a0867868577",
+      "faces": "9a8da511472758539d555be17760d8c4804e808b4e56cafdcffc09d6a6d6aec9",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

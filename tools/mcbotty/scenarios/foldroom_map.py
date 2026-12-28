@@ -15,6 +15,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from rcon import Rcon, properties  # noqa: E402
 from industrial_line import require  # noqa: E402
 import ui  # noqa: E402
+from recovery_stop import stop_and_verify  # noqa: E402
 import world_files  # noqa: E402
 
 SERVER, CLIENT = (Path("runs/qa-" + side + "-map396") for side in ("server", "client"))
@@ -208,16 +209,16 @@ class Trial:
 
     def stop(self, label):
         require(not self.s.status()["in_world"] and self.cmd("list").startswith("There are 0 "), "logout first")
-        require("Saved the game" in self.cmd("save-all flush"), "flush failed")
-        self.sample(label + "-flushed")
-        self.r.stop()
+        before = self.sample(label + "-pre-stop")
+        stop_and_verify(SERVER, self.r)
+        self.record(step=label + "-stopped", **before)
 
     def saved(self, label):
         self.policy()
         rows = [json.loads(line) for line in (self.ev / "events.jsonl").read_text().splitlines()]
         final = label == "final-stop"
         last = rows[-1]
-        expected = "released-flushed" if final else "reservations-flushed"
+        expected = "released-stopped" if final else "reservations-stopped"
         require(last.get("step") == expected and not last["players"] and not any(
             last[k]["present"] or last[k]["ticking"] or last[k]["ownTicket"] for k in SITES),
             "wrong phase or incomplete shutdown")
@@ -245,7 +246,7 @@ class Trial:
             require(not any(e["id"] == "minecraft:item" for e in (entities or {}).get("Entities", [])),
                     f"loose item at {key}")
             receipt[key] = counts
-        require(receipt["tick"] >= last["tick"], "save precedes flush check")
+        require(receipt["tick"] >= last["tick"], "save precedes stop check")
         if final:
             old = json.loads((self.ev / "first-stop.json").read_text())
             require(receipt["tick"] > old["tick"] and all(receipt[k][2] > old[k][2] for k in ("24", "56")),

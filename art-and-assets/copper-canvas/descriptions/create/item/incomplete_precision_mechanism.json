@@ -1,0 +1,60 @@
+{
+  "asset": "create:item/incomplete_precision_mechanism",
+  "name": "Incomplete Precision Mechanism",
+  "family": "machinery.create",
+  "materials": [
+    "brass",
+    "andesite_alloy",
+    "honey_oak",
+    "iron"
+  ],
+  "identity": "An incomplete precision mechanism: a compact square clockwork component with a brown central body, pale corner inserts, and a dark metal assembly attached at the lower right. The silhouette is slightly irregular and clipped by the missing/unfinished hardware feel, but it reads as a small machine part rather than a block or tool.",
+  "art_direction": {
+    "composition": "Keep the object as a single front-facing inventory icon with a chunky central housing and attached metal hardware. Emphasise the unfinished assembly feeling through a partial-looking dark mechanism on one side, while preserving the square mass and the pale inserts at the corners.",
+    "palette": "Warm honey-brown, buttery pale yellow, muted brass-gold, and cool dark graphite-grey. Use bright highlights only on the worn metal edge and keep the body mid-toned and matte.",
+    "details": "Paint the central housing as a smooth brown mechanical block with subtle paneling and a few darker seam lines. Add pale inset plates at the upper left, upper right, and lower left edges, and a compact dark metal gear-like mass anchored to the lower right.",
+    "character": "Deliberate and engineered, but visibly unfinished, like a precision device paused mid-build. It should feel sturdy, compact, and slightly industrial rather than ornate.",
+    "surface_treatment": "Use crisp rivets, chamfered edges, and worn contact highlights on the metal portions, with quieter flat color on the body.",
+    "readability": "Preserve the strong square silhouette and the distinct lower-right dark attachment so the item is instantly recognisable at inventory size."
+  },
+  "preserve": [
+    "Single 16x16 item sprite with alpha background.",
+    "Brown central body with lighter inserts on the left/top corners and a dark metal attachment at lower right.",
+    "Overall compact, blocky silhouette with no extra ports, handles, or unrelated fittings."
+  ],
+  "avoid": [
+    "Do not add text, symbols, or decorative patterns.",
+    "Do not turn it into a full machine block or add new openings, sockets, or moving parts not implied by the sprite."
+  ],
+  "faces": {
+    "create:item/incomplete_precision_mechanism": {
+      "part": "main body and attached assembly",
+      "direction": "A square brown central housing fills most of the sprite, with pale blocky inserts at the upper left, upper right, and lower left edges. A dark graphite-grey mechanical cluster sits on the lower right, while the edges show a few warm brass-like highlights and soft shadow blocks around the form."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The lower-right dark shape may read as a clustered gear, weighted housing, or unfinished mechanism; keep it compact and mechanical without over-defining it."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "44a5fafa48f661b9b3ba02f5b8d2bd4f8680ef4c527e06cb21360aaa7cc5793b",
+    "suggested_materials": [
+      "bronze"
+    ],
+    "generated": {
+      "family": "61fc734af76956d332587ffa16d1e4a9541cfec0fa2f5eff9505e5b03370f584",
+      "materials": "cd4ac859294701014fc9e6d01d7d90b6e748325f33c4f0f1cf45ead65ba44d52",
+      "identity": "eedeb6e8dda5bc54846faec2c4307f10d722d55320492e2ddf59fdba1e6dd0f8",
+      "art_direction": "cdbc7b379e1fd9e7bdb0fa08b9e2aa460a1e8fb72ef28289c8341b0f2e030533",
+      "preserve": "fe1dea1a77d3c262e5d759036cd11885e7c8b8a3a79e8879fc27669971029a32",
+      "avoid": "7566a2968cc41494bed8fa84958807f43e0effb7af5d13e753236ba846a51923",
+      "faces": "48ab7f141b12d18d5f9b991685e9b64d4277d3a9f23577b8bbd0ee1dccd1dce8",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "abf05126e13b2baef7b1d7e510435e75fce341263dab2a72a107ae4bc070acb5"
+    }
+  }
+}
