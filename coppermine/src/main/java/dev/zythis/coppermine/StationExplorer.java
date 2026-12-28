@@ -129,23 +129,40 @@ public final class StationExplorer {
 
     /** A physical arm may address several different faces on the same machine. -1 means disabled. */
     public record Rule(Direction arm, ConduitDomain domain, Direction target, int number,
-                       int insert, Filter inFilter, int extract, Filter outFilter, int priority) {
+                       int insert, Filter inFilter, int extract, Filter outFilter, int priority,
+                       boolean roundRobin, boolean routingBlocked) {
+        private static final int ROUND_ROBIN = 1 << 4;
+        private static final int ROUTING_BLOCKED = 1 << 5;
+
+        private static boolean transport(ConduitDomain domain) {
+            return domain == ConduitDomain.ITEM || domain == ConduitDomain.FLUID;
+        }
+
+        public boolean supportsRouting() { return extract >= 0 && transport(domain) && !routingBlocked; }
+
         static Rule of(Direction arm, ConduitPort port) {
+            return of(arm, port, false);
+        }
+
+        static Rule of(Direction arm, ConduitPort port, boolean nozzleFeed) {
             boolean extract = port.extract && !(port.domain == ConduitDomain.REDSTONE && port.insert);
-            boolean receives = port.insert && (port.domain == ConduitDomain.ITEM || port.domain == ConduitDomain.FLUID);
+            boolean transfer = transport(port.domain);
             return new Rule(arm, port.domain, port.target, port.rule,
                     port.insert ? port.insertChannel : -1, Filter.of(port.domain, port.insertFilter),
                     extract ? port.extractChannel : -1, Filter.of(port.domain, port.extractFilter),
-                    receives ? port.priority : 0);
+                    transfer && port.insert ? port.priority : 0, transfer && extract && port.roundRobin,
+                    nozzleFeed && extract && port.domain == ConduitDomain.ITEM);
         }
 
-        // Two bits per filter leave room for signed priority without growing a full scene.
+        // Two bits per filter, then routing mode and availability. The receiver cursor stays server-side.
         private static void write(FriendlyByteBuf out, Rule rule) {
             out.writeEnum(rule.arm);
             out.writeEnum(rule.domain);
             out.writeEnum(rule.target);
             out.writeByte(rule.number).writeByte(rule.insert).writeByte(rule.extract);
-            out.writeByte(rule.inFilter.ordinal() | rule.outFilter.ordinal() << 2).writeByte(rule.priority);
+            out.writeByte(rule.inFilter.ordinal() | rule.outFilter.ordinal() << 2
+                    | (rule.roundRobin ? ROUND_ROBIN : 0) | (rule.routingBlocked ? ROUTING_BLOCKED : 0))
+                    .writeByte(rule.priority);
         }
 
         private static Rule read(FriendlyByteBuf in) {
@@ -153,11 +170,15 @@ public final class StationExplorer {
             var domain = in.readEnum(ConduitDomain.class);
             var target = in.readEnum(Direction.class);
             int number = in.readByte(), insert = in.readByte(), extract = in.readByte();
-            int filters = in.readUnsignedByte(), priority = in.readByte();
-            if (filters > 15 || priority < ConduitPort.MIN_PRIORITY || priority > ConduitPort.MAX_PRIORITY)
+            int flags = in.readUnsignedByte(), priority = in.readByte();
+            boolean roundRobin = (flags & ROUND_ROBIN) != 0;
+            boolean blocked = (flags & ROUTING_BLOCKED) != 0;
+            if (flags > 63 || roundRobin && (extract < 0 || !transport(domain))
+                    || blocked && (extract < 0 || domain != ConduitDomain.ITEM)
+                    || priority < ConduitPort.MIN_PRIORITY || priority > ConduitPort.MAX_PRIORITY)
                 throw new IllegalArgumentException("Invalid station rule settings");
-            return new Rule(arm, domain, target, number, insert, Filter.VALUES[filters & 3],
-                    extract, Filter.VALUES[filters >> 2], priority);
+            return new Rule(arm, domain, target, number, insert, Filter.VALUES[flags & 3],
+                    extract, Filter.VALUES[(flags >>> 2) & 3], priority, roundRobin, blocked);
         }
     }
 
@@ -298,7 +319,7 @@ public final class StationExplorer {
 
     static Scene scan(ServerLevel level, BlockPos station, Direction branch,
                       Predicate<BlockPos> tracked, Predicate<BlockPos> permitted) {
-        return scan(level, station, List.of(BlockPos.ZERO.relative(branch)), tracked, permitted);
+        return scan(level, station, List.of(BlockPos.ZERO.relative(branch)), tracked, permitted, null);
     }
 
     static boolean open(CopperlineConduitEntity conduit, Direction side) {
@@ -308,7 +329,7 @@ public final class StationExplorer {
 
     /** Verify the hidden prefix first, then walk one bounded page. Never cross a machine or wireless link. */
     static Scene scan(ServerLevel level, BlockPos station, List<BlockPos> path,
-                      Predicate<BlockPos> tracked, Predicate<BlockPos> permitted) {
+                      Predicate<BlockPos> tracked, Predicate<BlockPos> permitted, ServerPlayer viewer) {
         var host = access(level, station, tracked, permitted);
         if (host != Stop.COMPLETE) return Scene.empty(host);
         boolean continued = path.size() > 1;
@@ -382,11 +403,14 @@ public final class StationExplorer {
                 } else {
                     if (distance.putIfAbsent(next, depth + 1) == null)
                         nodes.add(new Node(next.subtract(station), model(other), Kind.ENDPOINT, 0, 0, 0, List.of(), false));
+                    // Only the owner can edit this feed. Don't advertise a hidden fitting to anyone else.
+                    var opposite = conduit.fittings.get(arm.getOpposite());
+                    boolean feed = viewer != null && opposite != null && opposite.eject && opposite.ownedBy(viewer);
                     for (var domain : CopperlineConduitEntity.PORTS) {
                         for (var port : conduit.routes(domain, arm)) {
                             if (!port.active()) continue;
                             if (rules.size() == MAX_RULES) { clipped = true; break; }
-                            rules.add(Rule.of(arm, port));
+                            rules.add(Rule.of(arm, port, feed));
                         }
                     }
                 }

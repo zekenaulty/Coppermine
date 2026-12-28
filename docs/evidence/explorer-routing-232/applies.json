@@ -1,0 +1,130 @@
+{
+  "initial/item": {
+    "action": "50d6e3f668a4",
+    "cmd": "mouse",
+    "game_time_before": 4414,
+    "reply": {
+      "action": "click",
+      "button": 0,
+      "handled": true,
+      "ok": true,
+      "pressed": true,
+      "released": true,
+      "scope": "screen",
+      "screen": "dev.zythis.coppermine.client.StationExplorerScreen",
+      "screen_hold": {
+        "drag_events": 0,
+        "ended": "",
+        "held_button": -1
+      },
+      "scroll_y": 0.0,
+      "x": 436.0,
+      "y": 173.0
+    },
+    "request": {
+      "action": "click",
+      "button": 0,
+      "x": 436.0,
+      "y": 173.0
+    },
+    "status": 200,
+    "step": "items-apply",
+    "wall": "2026-12-28T05:55:32"
+  },
+  "initial/fluid": {
+    "action": "8422608437a0",
+    "cmd": "mouse",
+    "game_time_before": 4557,
+    "reply": {
+      "action": "click",
+      "button": 0,
+      "handled": true,
+      "ok": true,
+      "pressed": true,
+      "released": true,
+      "scope": "screen",
+      "screen": "dev.zythis.coppermine.client.StationExplorerScreen",
+      "screen_hold": {
+        "drag_events": 0,
+        "ended": "",
+        "held_button": -1
+      },
+      "scroll_y": 0.0,
+      "x": 276.0,
+      "y": 173.0
+    },
+    "request": {
+      "action": "click",
+      "button": 0,
+      "x": 276.0,
+      "y": 173.0
+    },
+    "status": 200,
+    "step": "fluids-apply",
+    "wall": "2026-12-28T05:55:40"
+  },
+  "restart/item": {
+    "action": "4587e72665aa",
+    "cmd": "mouse",
+    "game_time_before": 5668,
+    "reply": {
+      "action": "click",
+      "button": 0,
+      "handled": true,
+      "ok": true,
+      "pressed": true,
+      "released": true,
+      "scope": "screen",
+      "screen": "dev.zythis.coppermine.client.StationExplorerScreen",
+      "screen_hold": {
+        "drag_events": 0,
+        "ended": "",
+        "held_button": -1
+      },
+      "scroll_y": 0.0,
+      "x": 436.0,
+      "y": 173.0
+    },
+    "request": {
+      "action": "click",
+      "button": 0,
+      "x": 436.0,
+      "y": 173.0
+    },
+    "status": 200,
+    "step": "items-apply",
+    "wall": "2026-12-28T05:57:31"
+  },
+  "restart/fluid": {
+    "action": "9c76890ae93d",
+    "cmd": "mouse",
+    "game_time_before": 5793,
+    "reply": {
+      "action": "click",
+      "button": 0,
+      "handled": true,
+      "ok": true,
+      "pressed": true,
+      "released": true,
+      "scope": "screen",
+      "screen": "dev.zythis.coppermine.client.StationExplorerScreen",
+      "screen_hold": {
+        "drag_events": 0,
+        "ended": "",
+        "held_button": -1
+      },
+      "scroll_y": 0.0,
+      "x": 276.0,
+      "y": 173.0
+    },
+    "request": {
+      "action": "click",
+      "button": 0,
+      "x": 276.0,
+      "y": 173.0
+    },
+    "status": 200,
+    "step": "fluids-apply",
+    "wall": "2026-12-28T05:57:38"
+  }
+}

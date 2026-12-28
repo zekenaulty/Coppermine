@@ -43,7 +43,7 @@ final class StationExplorerScreen extends Screen {
     private final Direction branch, front;
     private final Button[] faces = new Button[6];
     private Button chooseEdge, follow, start;
-    private Button nextRule, edit, to, from, priority, decrease, increase, apply, cancel;
+    private Button nextRule, edit, to, from, priority, routing, routingMode, decrease, increase, apply, cancel;
     private Button supply, source, counts, again, settings, upgrades;
     private boolean ordering;
     private List<Button> cameraButtons;
@@ -140,6 +140,11 @@ final class StationExplorerScreen extends Screen {
         from = add(text("from"), text("from_tip"), right, TOP + 80, 60, () -> chooseField(Field.FROM));
         priority = add(text("priority"), text("priority_tip"), left + 72, TOP + 80, 52, () -> chooseField(Field.PRIORITY));
         priority.visible = false;
+        // The clipboard slot is free during a direct edit. A full row fits either routing name.
+        routing = add(text("clipboard.routing"), text("routing_tip"),
+                cardX + 73, TOP + 26, 56, () -> chooseField(Field.ROUTING));
+        routingMode = add(Component.empty(), text("switch_routing"), left, TOP + 115, CARD - 10, () -> adjust(1));
+        routing.visible = routingMode.visible = false;
         decrease = add(Component.literal("-"), text("prev_color"), left, TOP + 115, 18, () -> adjust(-1));
         increase = add(Component.literal("+"), text("next_color"), left + 106, TOP + 115, 18, () -> adjust(1));
         cancel = add(text("cancel"), text("cancel_tip"), left, TOP + 137, 60, () -> draft = null);
@@ -208,7 +213,11 @@ final class StationExplorerScreen extends Screen {
             var result = menu.explorer.edits.received();
             if (result != null && result.view() == submitted.view()) {
                 notice(switch (result.verdict()) {
-                    case APPLIED -> submitted.field() == Field.PRIORITY ? "priority_saved" : "applied";
+                    case APPLIED -> switch (submitted.field()) {
+                        case TO, FROM -> "applied";
+                        case PRIORITY -> "priority_saved";
+                        case ROUTING -> "routing_saved";
+                    };
                     case STALE -> "stale";
                     case DENIED -> "denied";
                     case BUSY -> "try_again";
@@ -372,12 +381,16 @@ final class StationExplorerScreen extends Screen {
             case TO -> entry.insert();
             case FROM -> entry.extract();
             case PRIORITY -> entry.priority();
+            case ROUTING -> entry.roundRobin() ? 1 : 0;
         };
     }
 
-    private String valueName(int value) {
-        if (draft.field() != Field.PRIORITY) return ConduitPort.channelName(value);
-        return value > 0 ? "+" + value : Integer.toString(value);
+    private Component valueName(int value) {
+        return switch (draft.field()) {
+            case TO, FROM -> Component.literal(ConduitPort.channelName(value));
+            case PRIORITY -> Component.literal(value > 0 ? "+" + value : Integer.toString(value));
+            case ROUTING -> text(value == 1 ? "clipboard.round_robin" : "clipboard.nearest");
+        };
     }
 
     private void draftControls() {
@@ -394,16 +407,23 @@ final class StationExplorerScreen extends Screen {
         if (draft == null) return;
         var entry = entry();
         int value = current(entry, field);
-        if (field == Field.PRIORITY ? !supportsPriority(entry) : value < 0) return;
+        boolean available = switch (field) {
+            case TO, FROM -> value >= 0;
+            case PRIORITY -> supportsPriority(entry);
+            case ROUTING -> entry.supportsRouting();
+        };
+        if (!available) return;
         draft = new Apply(menu.containerId, draft.view(), draft.node(), draft.rule(), field, value);
         draftControls();
     }
 
     private void adjust(int delta) {
         if (draft == null) return;
-        int value = draft.value() + delta;
-        value = draft.field() == Field.PRIORITY
-                ? Math.clamp(value, ConduitPort.MIN_PRIORITY, ConduitPort.MAX_PRIORITY) : value & 15;
+        int value = switch (draft.field()) {
+            case TO, FROM -> (draft.value() + delta) & 15;
+            case PRIORITY -> Math.clamp(draft.value() + delta, ConduitPort.MIN_PRIORITY, ConduitPort.MAX_PRIORITY);
+            case ROUTING -> 1 - draft.value();
+        };
         draft = new Apply(menu.containerId, draft.view(), draft.node(), draft.rule(), draft.field(), value);
     }
 
@@ -574,8 +594,11 @@ final class StationExplorerScreen extends Screen {
         nextRule.visible = edit.visible = supply.visible = clipboard.visible = false;
         for (var button : cameraButtons) button.visible = watch == null;
         source.visible = counts.visible = settings.visible = again.visible = watch != null;
-        to.visible = from.visible = decrease.visible = increase.visible = cancel.visible = apply.visible = draft != null;
+        to.visible = from.visible = cancel.visible = apply.visible = draft != null;
         priority.visible = draft != null && supportsPriority(entry());
+        routing.visible = draft != null && entry().supportsRouting();
+        routingMode.visible = draft != null && draft.field() == Field.ROUTING;
+        decrease.visible = increase.visible = draft != null && !routingMode.visible;
         if (node != null) {
             if (watch == null) renderScene(g, mx, my);
             inspect(g, node);
@@ -589,8 +612,10 @@ final class StationExplorerScreen extends Screen {
         upgrades.setWidth(CARD - (watch == null ? 10 : 46));
         if (submitted != null) line(g, text("saving"), viewH - 16, StationUi.WARNING);
         else if (notice != null && ticks < noticeUntil)
-            line(g, text(notice), viewH - 16, notice.equals("applied") || notice.equals("priority_saved")
-                    ? StationUi.SUCCESS : StationUi.WARNING);
+            line(g, text(notice), viewH - 16, switch (notice) {
+                case "applied", "priority_saved", "routing_saved" -> StationUi.SUCCESS;
+                default -> StationUi.WARNING;
+            });
         else if (node != null && watch == null && !upgrades.visible) line(g, text(draft != null ? "proposal" : refreshing ? "waiting"
                 : edit.visible ? "channel" : "readonly"), viewH - 16, StationUi.SUCCESS);
         int y = TOP + sceneH + 2;
@@ -730,7 +755,7 @@ final class StationExplorerScreen extends Screen {
         line(g, node.model().getBlock().getName(), 6, StationUi.WARNING);
         line(g, Component.literal(pos.toShortString()), 17, StationUi.PANEL_TEXT);
         if (draft != null) {
-            line(g, text("face", MachineItemSidePanel.direction(side)), 30, StationUi.SUCCESS);
+            face(g, side, routing.visible);
             line(g, other.model().getBlock().getName(), 42, StationUi.PANEL_TEXT);
             var entry = entry();
             line(g, text("rule", entry.domain().label(), entry.number() + 1), 55, StationUi.SUCCESS);
@@ -740,13 +765,15 @@ final class StationExplorerScreen extends Screen {
             StationUi.select(to, draft.field() == Field.TO);
             StationUi.select(from, draft.field() == Field.FROM);
             StationUi.select(priority, draft.field() == Field.PRIORITY);
+            StationUi.select(routing, draft.field() == Field.ROUTING);
             decrease.active = draft.field() != Field.PRIORITY || draft.value() > ConduitPort.MIN_PRIORITY;
             increase.active = draft.field() != Field.PRIORITY || draft.value() < ConduitPort.MAX_PRIORITY;
             int now = current(entry, draft.field());
             apply.active = now != draft.value();
             line(g, text("current", valueName(now)), 101, StationUi.PANEL_TEXT);
-            g.drawCenteredString(font, text("new", valueName(draft.value())),
-                    cardX + CARD / 2, TOP + 119, StationUi.WARNING);
+            var proposal = text("new", valueName(draft.value()));
+            if (routingMode.visible) routingMode.setMessage(proposal);
+            else g.drawCenteredString(font, proposal, cardX + CARD / 2, TOP + 119, StationUi.WARNING);
             return;
         }
         for (int i = 0; i < faces.length; i++) {
@@ -788,9 +815,13 @@ final class StationExplorerScreen extends Screen {
         } else if (linked) {
             line(g, text(conduit.clipped() ? "more" : "no_rules"), 83, StationUi.SUCCESS);
         }
-        if (clipboard.visible)
+        face(g, side, clipboard.visible);
+    }
+
+    private void face(GuiGraphics g, Direction side, boolean compact) {
+        if (compact)
             StationUi.line(g, font, text("clipboard.face", MachineItemSidePanel.direction(side)),
-                    x, TOP + 30, 66, StationUi.SUCCESS);
+                    cardX + 5, TOP + 30, 66, StationUi.SUCCESS);
         else line(g, text("face", MachineItemSidePanel.direction(side)), 30, StationUi.SUCCESS);
     }
 

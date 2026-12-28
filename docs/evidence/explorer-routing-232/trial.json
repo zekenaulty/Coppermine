@@ -1,0 +1,928 @@
+[
+  {
+    "stage": "fresh",
+    "tick": 3980,
+    "item": {
+      "stocks": [
+        0,
+        0,
+        0
+      ],
+      "ports": [
+        {
+          "Speed": 7,
+          "Priority": 7,
+          "InsertChannel": 12,
+          "Extract": 1,
+          "Insert": 1
+        },
+        {
+          "Extract": 0,
+          "Insert": 1
+        },
+        {
+          "Extract": 0,
+          "Insert": 1
+        }
+      ]
+    },
+    "fluid": {
+      "stocks": [
+        0,
+        0,
+        0
+      ],
+      "ports": [
+        {
+          "Extract": 1,
+          "Insert": 0
+        },
+        {
+          "Extract": 0,
+          "Insert": 1
+        },
+        {
+          "Extract": 0,
+          "Insert": 1
+        }
+      ]
+    }
+  },
+  {
+    "stage": "cancelled",
+    "tick": 4317,
+    "item": {
+      "stocks": [
+        0,
+        0,
+        0
+      ],
+      "ports": [
+        {
+          "Speed": 7,
+          "Priority": 7,
+          "InsertChannel": 12,
+          "Extract": 1,
+          "Insert": 1
+        },
+        {
+          "Extract": 0,
+          "Insert": 1
+        },
+        {
+          "Extract": 0,
+          "Insert": 1
+        }
+      ]
+    },
+    "fluid": {
+      "stocks": [
+        0,
+        0,
+        0
+      ],
+      "ports": [
+        {
+          "Extract": 1,
+          "Insert": 0
+        },
+        {
+          "Extract": 0,
+          "Insert": 1
+        },
+        {
+          "Extract": 0,
+          "Insert": 1
+        }
+      ]
+    }
+  },
+  {
+    "stage": "proposals",
+    "tick": 4404,
+    "item": {
+      "stocks": [
+        0,
+        0,
+        0
+      ],
+      "ports": [
+        {
+          "Speed": 7,
+          "Priority": 7,
+          "InsertChannel": 12,
+          "Extract": 1,
+          "Insert": 1
+        },
+        {
+          "Extract": 0,
+          "Insert": 1
+        },
+        {
+          "Extract": 0,
+          "Insert": 1
+        }
+      ]
+    },
+    "fluid": {
+      "stocks": [
+        0,
+        0,
+        0
+      ],
+      "ports": [
+        {
+          "Extract": 1,
+          "Insert": 0
+        },
+        {
+          "Extract": 0,
+          "Insert": 1
+        },
+        {
+          "Extract": 0,
+          "Insert": 1
+        }
+      ]
+    }
+  },
+  {
+    "stage": "paid",
+    "tick": 4409,
+    "item": {
+      "stocks": [
+        0,
+        64,
+        0
+      ],
+      "ports": [
+        {
+          "Speed": 7,
+          "Priority": 7,
+          "InsertChannel": 12,
+          "Extract": 1,
+          "Insert": 1,
+          "Cursor": 1
+        },
+        {
+          "Extract": 0,
+          "Insert": 1
+        },
+        {
+          "Extract": 0,
+          "Insert": 1
+        }
+      ]
+    },
+    "fluid": {
+      "stocks": [
+        0,
+        500,
+        0
+      ],
+      "ports": [
+        {
+          "Extract": 1,
+          "Insert": 0,
+          "Cursor": 1
+        },
+        {
+          "Extract": 0,
+          "Insert": 1
+        },
+        {
+          "Extract": 0,
+          "Insert": 1
+        }
+      ]
+    }
+  },
+  {
+    "stage": "item-nearest",
+    "tick": 4468,
+    "item": {
+      "stocks": [
+        0,
+        64,
+        0
+      ],
+      "ports": [
+        {
+          "Speed": 7,
+          "Priority": 7,
+          "InsertChannel": 12,
+          "RoundRobin": 0,
+          "Extract": 1,
+          "Insert": 1,
+          "Cursor": 1
+        },
+        {
+          "Extract": 0,
+          "Insert": 1
+        },
+        {
+          "Extract": 0,
+          "Insert": 1
+        }
+      ]
+    },
+    "fluid": {
+      "stocks": [
+        0,
+        500,
+        0
+      ],
+      "ports": [
+        {
+          "Extract": 1,
+          "Insert": 0,
+          "Cursor": 1
+        },
+        {
+          "Extract": 0,
+          "Insert": 1
+        },
+        {
+          "Extract": 0,
+          "Insert": 1
+        }
+      ]
+    }
+  },
+  {
+    "stage": "nearest",
+    "tick": 4733,
+    "item": {
+      "stocks": [
+        0,
+        64,
+        0
+      ],
+      "ports": [
+        {
+          "Speed": 7,
+          "Priority": 7,
+          "InsertChannel": 12,
+          "RoundRobin": 0,
+          "Extract": 1,
+          "Insert": 1,
+          "Cursor": 1
+        },
+        {
+          "Extract": 0,
+          "Insert": 1
+        },
+        {
+          "Extract": 0,
+          "Insert": 1
+        }
+      ]
+    },
+    "fluid": {
+      "stocks": [
+        0,
+        500,
+        0
+      ],
+      "ports": [
+        {
+          "RoundRobin": 0,
+          "Extract": 1,
+          "Insert": 0,
+          "Cursor": 1
+        },
+        {
+          "Extract": 0,
+          "Insert": 1
+        },
+        {
+          "Extract": 0,
+          "Insert": 1
+        }
+      ]
+    }
+  },
+  {
+    "stage": "nearest-load",
+    "tick": 4733,
+    "item": {
+      "stocks": [
+        128,
+        64,
+        0
+      ],
+      "ports": [
+        {
+          "Speed": 7,
+          "Priority": 7,
+          "InsertChannel": 12,
+          "RoundRobin": 0,
+          "Extract": 1,
+          "Insert": 1,
+          "Cursor": 1
+        },
+        {
+          "Extract": 0,
+          "Insert": 1
+        },
+        {
+          "Extract": 0,
+          "Insert": 1
+        }
+      ]
+    },
+    "fluid": {
+      "stocks": [
+        1000,
+        500,
+        0
+      ],
+      "ports": [
+        {
+          "RoundRobin": 0,
+          "Extract": 1,
+          "Insert": 0,
+          "Cursor": 1
+        },
+        {
+          "Extract": 0,
+          "Insert": 1
+        },
+        {
+          "Extract": 0,
+          "Insert": 1
+        }
+      ]
+    }
+  },
+  {
+    "stage": "nearest-1",
+    "tick": 4738,
+    "item": {
+      "stocks": [
+        64,
+        128,
+        0
+      ],
+      "ports": [
+        {
+          "Speed": 7,
+          "Priority": 7,
+          "InsertChannel": 12,
+          "RoundRobin": 0,
+          "Extract": 1,
+          "Insert": 1,
+          "Cursor": 1
+        },
+        {
+          "Extract": 0,
+          "Insert": 1
+        },
+        {
+          "Extract": 0,
+          "Insert": 1
+        }
+      ]
+    },
+    "fluid": {
+      "stocks": [
+        500,
+        1000,
+        0
+      ],
+      "ports": [
+        {
+          "RoundRobin": 0,
+          "Extract": 1,
+          "Insert": 0,
+          "Cursor": 1
+        },
+        {
+          "Extract": 0,
+          "Insert": 1
+        },
+        {
+          "Extract": 0,
+          "Insert": 1
+        }
+      ]
+    }
+  },
+  {
+    "stage": "nearest-2",
+    "tick": 4743,
+    "item": {
+      "stocks": [
+        0,
+        192,
+        0
+      ],
+      "ports": [
+        {
+          "Speed": 7,
+          "Priority": 7,
+          "InsertChannel": 12,
+          "RoundRobin": 0,
+          "Extract": 1,
+          "Insert": 1,
+          "Cursor": 1
+        },
+        {
+          "Extract": 0,
+          "Insert": 1
+        },
+        {
+          "Extract": 0,
+          "Insert": 1
+        }
+      ]
+    },
+    "fluid": {
+      "stocks": [
+        0,
+        1500,
+        0
+      ],
+      "ports": [
+        {
+          "RoundRobin": 0,
+          "Extract": 1,
+          "Insert": 0,
+          "Cursor": 1
+        },
+        {
+          "Extract": 0,
+          "Insert": 1
+        },
+        {
+          "Extract": 0,
+          "Insert": 1
+        }
+      ]
+    }
+  },
+  {
+    "stage": "cold",
+    "tick": null,
+    "item": {
+      "stocks": [
+        0,
+        192,
+        0
+      ],
+      "ports": [
+        {
+          "Speed": 7,
+          "Priority": 7,
+          "InsertChannel": 12,
+          "RoundRobin": 0,
+          "Extract": 1,
+          "Insert": 1,
+          "Cursor": 1
+        },
+        {
+          "Extract": 0,
+          "Insert": 1
+        },
+        {
+          "Extract": 0,
+          "Insert": 1
+        }
+      ]
+    },
+    "fluid": {
+      "stocks": [
+        0,
+        1500,
+        0
+      ],
+      "ports": [
+        {
+          "RoundRobin": 0,
+          "Extract": 1,
+          "Insert": 0,
+          "Cursor": 1
+        },
+        {
+          "Extract": 0,
+          "Insert": 1
+        },
+        {
+          "Extract": 0,
+          "Insert": 1
+        }
+      ]
+    }
+  },
+  {
+    "stage": "restored",
+    "tick": 5419,
+    "item": {
+      "stocks": [
+        0,
+        192,
+        0
+      ],
+      "ports": [
+        {
+          "Speed": 7,
+          "Priority": 7,
+          "InsertChannel": 12,
+          "RoundRobin": 0,
+          "Extract": 1,
+          "Insert": 1,
+          "Cursor": 1
+        },
+        {
+          "Extract": 0,
+          "Insert": 1
+        },
+        {
+          "Extract": 0,
+          "Insert": 1
+        }
+      ]
+    },
+    "fluid": {
+      "stocks": [
+        0,
+        1500,
+        0
+      ],
+      "ports": [
+        {
+          "RoundRobin": 0,
+          "Extract": 1,
+          "Insert": 0,
+          "Cursor": 1
+        },
+        {
+          "Extract": 0,
+          "Insert": 1
+        },
+        {
+          "Extract": 0,
+          "Insert": 1
+        }
+      ]
+    }
+  },
+  {
+    "stage": "item-rotating",
+    "tick": 5703,
+    "item": {
+      "stocks": [
+        0,
+        192,
+        0
+      ],
+      "ports": [
+        {
+          "Speed": 7,
+          "Priority": 7,
+          "InsertChannel": 12,
+          "Extract": 1,
+          "Insert": 1,
+          "Cursor": 1
+        },
+        {
+          "Extract": 0,
+          "Insert": 1
+        },
+        {
+          "Extract": 0,
+          "Insert": 1
+        }
+      ]
+    },
+    "fluid": {
+      "stocks": [
+        0,
+        1500,
+        0
+      ],
+      "ports": [
+        {
+          "RoundRobin": 0,
+          "Extract": 1,
+          "Insert": 0,
+          "Cursor": 1
+        },
+        {
+          "Extract": 0,
+          "Insert": 1
+        },
+        {
+          "Extract": 0,
+          "Insert": 1
+        }
+      ]
+    }
+  },
+  {
+    "stage": "rotating",
+    "tick": 5967,
+    "item": {
+      "stocks": [
+        0,
+        192,
+        0
+      ],
+      "ports": [
+        {
+          "Speed": 7,
+          "Priority": 7,
+          "InsertChannel": 12,
+          "Extract": 1,
+          "Insert": 1,
+          "Cursor": 1
+        },
+        {
+          "Extract": 0,
+          "Insert": 1
+        },
+        {
+          "Extract": 0,
+          "Insert": 1
+        }
+      ]
+    },
+    "fluid": {
+      "stocks": [
+        0,
+        1500,
+        0
+      ],
+      "ports": [
+        {
+          "Extract": 1,
+          "Insert": 0,
+          "Cursor": 1
+        },
+        {
+          "Extract": 0,
+          "Insert": 1
+        },
+        {
+          "Extract": 0,
+          "Insert": 1
+        }
+      ]
+    }
+  },
+  {
+    "stage": "resume-load",
+    "tick": 5967,
+    "item": {
+      "stocks": [
+        192,
+        192,
+        0
+      ],
+      "ports": [
+        {
+          "Speed": 7,
+          "Priority": 7,
+          "InsertChannel": 12,
+          "Extract": 1,
+          "Insert": 1,
+          "Cursor": 1
+        },
+        {
+          "Extract": 0,
+          "Insert": 1
+        },
+        {
+          "Extract": 0,
+          "Insert": 1
+        }
+      ]
+    },
+    "fluid": {
+      "stocks": [
+        1500,
+        1500,
+        0
+      ],
+      "ports": [
+        {
+          "Extract": 1,
+          "Insert": 0,
+          "Cursor": 1
+        },
+        {
+          "Extract": 0,
+          "Insert": 1
+        },
+        {
+          "Extract": 0,
+          "Insert": 1
+        }
+      ]
+    }
+  },
+  {
+    "stage": "resume-1",
+    "tick": 5972,
+    "item": {
+      "stocks": [
+        128,
+        192,
+        64
+      ],
+      "ports": [
+        {
+          "Speed": 7,
+          "Priority": 7,
+          "InsertChannel": 12,
+          "Extract": 1,
+          "Insert": 1,
+          "Cursor": 2
+        },
+        {
+          "Extract": 0,
+          "Insert": 1
+        },
+        {
+          "Extract": 0,
+          "Insert": 1
+        }
+      ]
+    },
+    "fluid": {
+      "stocks": [
+        1000,
+        1500,
+        500
+      ],
+      "ports": [
+        {
+          "Extract": 1,
+          "Insert": 0,
+          "Cursor": 2
+        },
+        {
+          "Extract": 0,
+          "Insert": 1
+        },
+        {
+          "Extract": 0,
+          "Insert": 1
+        }
+      ]
+    }
+  },
+  {
+    "stage": "resume-2",
+    "tick": 5977,
+    "item": {
+      "stocks": [
+        64,
+        256,
+        64
+      ],
+      "ports": [
+        {
+          "Speed": 7,
+          "Priority": 7,
+          "InsertChannel": 12,
+          "Extract": 1,
+          "Insert": 1,
+          "Cursor": 3
+        },
+        {
+          "Extract": 0,
+          "Insert": 1
+        },
+        {
+          "Extract": 0,
+          "Insert": 1
+        }
+      ]
+    },
+    "fluid": {
+      "stocks": [
+        500,
+        2000,
+        500
+      ],
+      "ports": [
+        {
+          "Extract": 1,
+          "Insert": 0,
+          "Cursor": 3
+        },
+        {
+          "Extract": 0,
+          "Insert": 1
+        },
+        {
+          "Extract": 0,
+          "Insert": 1
+        }
+      ]
+    }
+  },
+  {
+    "stage": "resume-3",
+    "tick": 5982,
+    "item": {
+      "stocks": [
+        0,
+        256,
+        128
+      ],
+      "ports": [
+        {
+          "Speed": 7,
+          "Priority": 7,
+          "InsertChannel": 12,
+          "Extract": 1,
+          "Insert": 1,
+          "Cursor": 4
+        },
+        {
+          "Extract": 0,
+          "Insert": 1
+        },
+        {
+          "Extract": 0,
+          "Insert": 1
+        }
+      ]
+    },
+    "fluid": {
+      "stocks": [
+        0,
+        2000,
+        1000
+      ],
+      "ports": [
+        {
+          "Extract": 1,
+          "Insert": 0,
+          "Cursor": 4
+        },
+        {
+          "Extract": 0,
+          "Insert": 1
+        },
+        {
+          "Extract": 0,
+          "Insert": 1
+        }
+      ]
+    }
+  },
+  {
+    "stage": "stopped",
+    "tick": null,
+    "item": {
+      "stocks": [
+        0,
+        256,
+        128
+      ],
+      "ports": [
+        {
+          "Speed": 7,
+          "Priority": 7,
+          "InsertChannel": 12,
+          "Extract": 1,
+          "Insert": 1,
+          "Cursor": 4
+        },
+        {
+          "Extract": 0,
+          "Insert": 1
+        },
+        {
+          "Extract": 0,
+          "Insert": 1
+        }
+      ]
+    },
+    "fluid": {
+      "stocks": [
+        0,
+        2000,
+        1000
+      ],
+      "ports": [
+        {
+          "Extract": 1,
+          "Insert": 0,
+          "Cursor": 4
+        },
+        {
+          "Extract": 0,
+          "Insert": 1
+        },
+        {
+          "Extract": 0,
+          "Insert": 1
+        }
+      ]
+    }
+  }
+]

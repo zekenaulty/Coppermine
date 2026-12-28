@@ -78,13 +78,13 @@ public final class ProjectTableContent {
                 // #232 adds a navigation cursor to both directions. Reject incompatible peers before play.
                 .versioned("4")
                 .playToServer(StationExplorer.Request.TYPE,StationExplorer.Request.CODEC,StationExplorer.Request::handle)
-                // #232 only the scene and direct proposal changed. Older editors interpret the field as a boolean.
-                .versioned("5")
+                // #232 adds Routing to the scene flags and the direct proposal's field enum.
+                .versioned("6")
                 .playToClient(StationExplorer.Snapshot.TYPE,StationExplorer.Snapshot.CODEC,StationExplorer.Snapshot::handle)
                 .versioned("4")
                 .playToServer(StationExplorerSupply.Cancel.TYPE,StationExplorerSupply.Cancel.CODEC,StationExplorerSupply.Cancel::handle)
                 .playToClient(StationExplorerSupply.Report.TYPE,StationExplorerSupply.Report.CODEC,StationExplorerSupply.Report::handle)
-                .versioned("3")
+                .versioned("4")
                 .playToServer(StationExplorerEdit.Apply.TYPE,StationExplorerEdit.Apply.CODEC,StationExplorerEdit.Apply::handle)
                 .versioned("2")
                 .playToClient(StationExplorerEdit.Result.TYPE,StationExplorerEdit.Result.CODEC,StationExplorerEdit.Result::handle)
