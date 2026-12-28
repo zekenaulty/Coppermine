@@ -1,0 +1,74 @@
+{
+  "asset": "create:block/hose_pulley",
+  "name": "Hose Pulley",
+  "family": "machinery.create",
+  "materials": [
+    "copper",
+    "iron",
+    "andesite_alloy",
+    "leather",
+    "crystal"
+  ],
+  "identity": "A Create-style hose pulley block with a central pulley housing, a square coppery frame, a dark circular socket on one face and a second dark square recess on the opposite face, plus the separate wrapped hose coil icon. Keep the block’s compact square silhouette and the pulley’s front/back distinction exactly where the original shows it.",
+  "art_direction": {
+    "composition": "Paint the housing as a squared copper assembly with inset panels, thin metal edging, and a compact mechanical core. The separate coil should read as a tight vertical wrap with dark body and pale metal highlights, simple and utilitarian.",
+    "palette": "Warm salmon copper dominates, balanced by pale alloy-grey fittings and dark charcoal recesses. Use restrained highlights, faint verdigris in seams, and a few muted brown-orange shifts for the worn body.",
+    "details": "Preserve the black hose opening on one face and the darker maroon recess on the other, along with the small inset square paneling around them. The coil texture should stay narrow and elongated, with a central light-grey band and subdued shadowing to suggest wrapped flexible material.",
+    "character": "Sturdy, workshop-built, and slightly worn, with a precise frontier-engineering feel rather than ornate decoration. It should look hand-finished and dependable, with crisp edges and softly burnished contact points.",
+    "surface_treatment": "Use chunky planar facets and dark contour lines at overlaps, with a few tiny wear marks on corners and edges.",
+    "mechanical_read": "Make the opening and recess read instantly as functional pulley parts, but do not add any extra ports, bolts, or handles."
+  },
+  "preserve": [
+    "Compact square pulley block silhouette.",
+    "Dark circular opening on one face and darker square recess on the opposite face.",
+    "Separate hose coil icon as a narrow vertical wrapped piece.",
+    "Existing panel layout, inset borders, and metallic edge accents.",
+    "No added openings, fittings, or markings."
+  ],
+  "avoid": [
+    "Rounding the block into a barrel or wheel.",
+    "Adding text, symbols, extra vents, or decorative filigree.",
+    "Turning the coil into a rope bundle with loose ends."
+  ],
+  "faces": {
+    "create:block/hose_pulley": {
+      "part": "main block face with socket",
+      "direction": "A square copper frame with an inset dark circular opening set within layered border bands, plus a thin beveled rim and a few pale alloy highlights around the edge."
+    },
+    "create:block/hose_pulley_coil": {
+      "part": "coil body",
+      "direction": "A tall, narrow wrapped cylinder of dark hose material with subtle grey-green highlights along the left side and a muted central sheen."
+    }
+  },
+  "shared": [
+    "create:block/axis",
+    "create:block/axis_top",
+    "create:block/fluid_tank_inner",
+    "create:block/hose",
+    "create:block/pump"
+  ],
+  "uncertain": [
+    "The exact internal material of the dark recesses is unclear from the sprite, so keep them deep and shadowed rather than explicitly detailed."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "86229cdb9ac8a8d28c912ccac4f5deab0512ca32286047a10539a68f43e3e4e1",
+    "suggested_materials": [
+      "rubber"
+    ],
+    "generated": {
+      "family": "61fc734af76956d332587ffa16d1e4a9541cfec0fa2f5eff9505e5b03370f584",
+      "materials": "2645d7b1afff86dbcd7de6a179020ba40a72553a49bb283063f580dd1defc7ef",
+      "identity": "618e2e3345acc3b50322ac9e156d8624dd6041ffbfde38d3e5b28dd07e58aaff",
+      "art_direction": "016fdee9ed36e371e84383d8cad77bae4415613ea14b2f86ef08ce2f1639ad4a",
+      "preserve": "2af70622a321a472e42b8e7b6c51423a7dbe1bfc2045c7e7bc1797a39a64999d",
+      "avoid": "2ee8abd4d15039d36a99a80a047327d7786d63a2833ec587e1f610ef4ffb61f7",
+      "faces": "d2e0f09d21d602f411c2acc1cacc40ff1d7497f15500878397012d2186cc1ef3",
+      "shared": "035f7b9468b03aa949062181683d1ee3c366428bb133547da9c815926d98e0fe",
+      "uncertain": "71277d9a5b5607b40efe734c9a070cd1140535a08361a14814a4d2a493bac2f3"
+    }
+  }
+}

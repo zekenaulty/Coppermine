@@ -1,0 +1,59 @@
+{
+  "asset": "minecraft:item/cod_bucket",
+  "name": "Bucket of Cod",
+  "family": "items.goods",
+  "materials": [
+    "iron",
+    "organic",
+    "glass"
+  ],
+  "identity": "A metal bucket filled with water and a small orange-brown cod visible above the rim, shown as a single inventory icon with the fish’s head angled to the right and the bucket body centered below. The bucket silhouette stays squat and rounded, with the water line and fish presence clearly readable.",
+  "art_direction": {
+    "composition": "Paint the bucket as a compact front-facing container with a bright rim, pale body, and a blue water band across the top; the cod sits nestled in the opening with only its upper body visible. Keep the icon simple and centered, with the fish and liquid breaking the otherwise hard metal silhouette.",
+    "palette": "Cool grey metal, vivid blue water, and a warm tan-orange cod with a small dark eye and pale mouth edge. Use strong contrast between the cold bucket and the warmer fish, with restrained highlights and a few darker seam notes.",
+    "details": "The bucket body is a smooth grey metal form with a lighter left face and a darker right face, and the top is open rather than capped. The cod is clipped by the rim and water, with a blocky head, orange-brown back, pale underside, and a small black eye near the upper front.",
+    "character": "Plain, sturdy, and slightly playful, like a practical fish haul icon made with crisp mechanical clarity. Keep the fish lively in color but not exaggerated, so the object reads immediately at small size.",
+    "lighting": "Use even lighting with tiny bright catches on the rim and no cast shadow beyond the object silhouette.",
+    "shape": "Preserve the open bucket mouth and the fish peeking out of it; do not add handles or side fittings that the sprite does not show."
+  },
+  "preserve": [
+    "Open bucket top with visible water inside.",
+    "Cod protruding above the rim, facing right.",
+    "Squat bucket silhouette with a pale left side and darker right side."
+  ],
+  "avoid": [
+    "Adding extra hardware, labels, or a full fish body outside the bucket.",
+    "Turning the icon into a scene or showing background water."
+  ],
+  "faces": {
+    "minecraft:item/cod_bucket": {
+      "part": "inventory icon",
+      "direction": "A front-facing iron bucket with an open top, blue water visible at the rim, and a cod tucked inside with its head and back peeking over the lip to the right."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The fish’s exact species markings are simplified at this size; keep it as a cod-like orange-brown fish form rather than a detailed naturalistic cod."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "7e7d10cbe69ff95401e9d919acc34e3d63a4b85ed152292e69cb7c035b15e6f7",
+    "suggested_materials": [
+      "water"
+    ],
+    "generated": {
+      "family": "8142ae713c28a08935652aaa62d5eb50946115cd67cc060f8a40bb7a3c0d728c",
+      "materials": "b1da49fd1b03350c9eb3f4dbb513052e5f1a3623fe13c455d9ba5a927d49af8e",
+      "identity": "7fb3a9dcc66f09bb44afbe5cdeeae046a74523f3f298fe54703d2c8eba8cac4b",
+      "art_direction": "66e4a54a8021ca92dd4464419050dc665ad42e1b932aec389713c5047ce18237",
+      "preserve": "269964739e00deb32e8c4f60c6dfdfe5994f939c624e3287e1f42dcb77bd5813",
+      "avoid": "01a6b4d5eefbd7ece2ffaa7e12606ce9a92202c6a35499f386c34890f353ab0a",
+      "faces": "179422b9bcfa8eba84acd21b5ec3b66fe43626709cf184ccb464c364eeb86a84",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "9149530b86802114ff824dae3dddece87d16ddb244797e56d346533b660f277a"
+    }
+  }
+}

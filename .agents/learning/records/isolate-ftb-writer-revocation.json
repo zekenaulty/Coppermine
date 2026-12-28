@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "id": "isolate-ftb-writer-revocation",
+  "scope": "coppermine",
+  "kind": "practice",
+  "status": "accepted",
+  "title": "Test writer revocation while a second member keeps the claim active",
+  "trigger": "FTB Teams party ownership transfer kick rejoin permissions held offer private claim server-side McBotty automation",
+  "guidance": "A refused transfer after a team change can just mean the target stopped ticking. Form the party before claiming. Leave a second member online. Observe a working control at the remote claim while both players stand away. Transfer leadership and back before kicking the writer. Check rank, effective team, the actual operation’s registered permissions and an independent service observation at the attempted write. The former leader can remain an officer. On a rejoin, distinguish deliberately withdrawn route consent from native land permissions. A setup that cannot account for the reservation or service is inconclusive.",
+  "evidence": [
+    {
+      "kind": "live_test",
+      "reference": "docs/evidence/foldstone-party-396/strict-events.json",
+      "revision": "5ced2cec",
+      "note": "Three leader changes with no membership event, then a kick and a rejoin. The same claim and ticking entry were observed at all five callbacks."
+    },
+    {
+      "kind": "live_test",
+      "reference": "docs/evidence/foldstone-party-396/strict-measurements.csv",
+      "revision": "5ced2cec",
+      "note": "The remote line moved ten during the kick window. Both block checks returned on rejoin. Consent remained explicitly withdrawn."
+    },
+    {
+      "kind": "source_review",
+      "reference": "tools/mcbotty/fixtures/foldtransfer/PartyTrial.java",
+      "revision": "699b20a7",
+      "note": "The fixture checks the NeoForge edit and interaction properties separately. Match each real operation to its own policy."
+    }
+  ],
+  "recheck": "Recheck event order, rank transitions, claim inheritance and which policies NeoForge registers after FTB Teams or Chunks updates. The staged inlet and room roles were simulated.",
+  "tags": [
+    "ftb",
+    "teams",
+    "claim",
+    "permission",
+    "rank",
+    "revocation",
+    "automation",
+    "mcbotty"
+  ],
+  "recorded_on": "2026-12-27"
+}

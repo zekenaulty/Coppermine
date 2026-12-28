@@ -1,0 +1,65 @@
+{
+  "asset": "minecraft:entity/horse/horse_darkbrown",
+  "name": "Horse Darkbrown",
+  "family": "creatures.beasts",
+  "materials": [
+    "hide",
+    "leather",
+    "forged_iron",
+    "skin"
+  ],
+  "identity": "A dark brown horse skin with black-brown mane, tail, legs, head and body, fitted with a brown saddle and a grey metal bridle/muzzle wrap. The layout must preserve the horse’s head, ears, body, four legs, mane and tail, plus the saddle pieces and straps exactly where the original places them.",
+  "art_direction": {
+    "composition": "Paint the horse as a readable unfolded skin with each body part kept in its own mapped rectangle, using broad shaded planes for the dark coat and clearer edge contrast at the tack. Keep the saddle and bridle distinct from the horse’s natural coat so the mounted gear reads instantly.",
+    "palette": "Very dark umber and near-black browns for the coat, with warmer chestnut browns in the saddle leather and cool grey iron on the muzzle wrap. Use restrained highlights and soft tonal shifts rather than bright colour, keeping the overall look earthy and working-animal plain.",
+    "details": "The coat should feel short and dense, with subtle darker hollows around joints, under the mane and beneath the belly. The saddle is simple and practical, with worn leather panels and straps; the muzzle wrap is a small grey iron fitting around the snout, and the mane and tail are almost black with a slightly rougher, thicker texture.",
+    "character": "Sturdy, calm, and utilitarian, like a well-used draft horse or stable mount. The finish should suggest an animal built for work rather than display, with the tack weathered but cared for.",
+    "coat_shading": "Keep the horse’s dark coat readable in the flat atlas by separating the forms with slightly warmer browns on the lit planes and near-black in the deeper folds.",
+    "tack": "Make the saddle leather feel stitched and worn, while the muzzle wrap stays firmer and cooler in tone, like forged hardware over the face."
+  },
+  "preserve": [
+    "Head with upright ears at the top of the skin.",
+    "Mane running down the neck and along the body-side edge.",
+    "Tail placed as the long dark strip on the rear section.",
+    "All four legs mapped in the lower body area with the horse’s standing pose preserved.",
+    "Saddle centered on the back with its straps and underside pieces in the same positions.",
+    "Grey muzzle wrap and bridle pieces around the snout only, with no extra hardware added."
+  ],
+  "avoid": [
+    "Changing the horse into a lighter breed or adding spots.",
+    "Adding reins, buckles, studs, or blanket details not present in the source.",
+    "Turning the saddle into armor or adding decorative tack.",
+    "Moving the mane, tail, ears, or leg placements."
+  ],
+  "faces": {
+    "minecraft:entity/horse/horse_darkbrown": {
+      "part": "head and muzzle area",
+      "direction": "The horse’s dark face and upper head with a black-brown muzzle, upright ears above, and the small grey muzzle wrap crossing the snout like a fitted bridle piece. By part: mouth saddle wrap: A small grey metal muzzle wrap and bridle piece around the horse’s mouth, firm and pale against the dark face; saddle: The main brown leather saddle on the horse’s back, with worn panels and practical padding; head saddle: The front saddle-related leather on the neck and head connection area, darker brown and snug to the form; left saddle line + right saddle line: Thin brown leather straps dropping along the sides, simple and utilitarian; left saddle mouth + right saddle mouth: The grey metal mouth-side harness pieces, cool and hard, framing the snout; head: The horse’s face and skull in near-black dark brown hide, with a blunt muzzle and upright ears; left ear + right ear: A pair of short, pointed ears in the same dark coat, slightly lighter at the edges; left front baby leg + left front leg + left hind baby leg + left hind leg + right front baby leg + right front leg + right hind baby leg + right hind leg: All four horse legs, shown as slim dark brown limbs with darker joints and sturdy lower segments; upper mouth: The upper snout and bridge of the nose, dark and smooth, partly framed by the metal wrap; body: The broad torso and barrel of the horse, covered in deep brown hide with subtle shading around the belly and shoulder; head parts: The remaining head-side and neck-side face panels of the horse, all in dark coat tones with the mane meeting the edge cleanly; tail: A long, heavy tail in nearly black brown, slightly rough and dense, tapering downward; mane: A thick dark mane in black-brown tones, falling in a rough strip along the neck and back edge."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "Whether the grey bridle/muzzle hardware is iron or another pale metal in the source; treat it as cool forged metal."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "19ca25c6d317448d89d65745881124401620f2ae1125f96ac8b54db6b135e828",
+    "suggested_materials": [
+      "dark_horse_hide"
+    ],
+    "generated": {
+      "family": "a4d1af5678d290dd9740c18ac9340239288fc545c1303b06f291c5569d5febd5",
+      "materials": "3793bc60539ac6c095099c5c07b5b802045866d897490dc2e1fa03db1b4765ed",
+      "identity": "8505f2faa17d852b31bbc4052aa5da288ef18663d994a5024719f77b3b1c2e52",
+      "art_direction": "e55d738089b67c30397ce8c1320a6281f6380ed029a5148472ed2207a4dbad7f",
+      "preserve": "c8c449fc8b2a61a83241d7bd934c12c84e5dbd3a9f38128180c3f07742106e4a",
+      "avoid": "1c30245e7259d9a7b9c85e1d0056454de99635f4271d1138492a55b64e829cf3",
+      "faces": "fa96d3d769f47802b61b34ce6f2ab45fbed5e54aeee64600160cb85518c2a3b1",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "d91eebe3ed771c9edc292a6e4304ab3370f686833fc08227e552dd9349eb10e4"
+    }
+  }
+}

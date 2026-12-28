@@ -1,0 +1,55 @@
+{
+  "asset": "create:block/smart_observer_side_powered",
+  "name": "Smart Observer Side Powered",
+  "family": "machinery.create",
+  "materials": [
+    "brass",
+    "iron",
+    "andesite_alloy"
+  ],
+  "identity": "The powered side face of a Create smart observer: a compact square machine front with a warm copper-gold upper cap, a dark central sensor band, a glowing red indicator strip, and a pale grey base. It reads as a single flat machine face with no openings or moving parts visible.",
+  "art_direction": {
+    "composition": "Build it as stacked horizontal bands with crisp mechanical framing: a broad warm top block, a recessed dark middle module, a narrow powered light strip, and a heavier pale lower support. Keep the silhouette square and centered, with the face’s parts aligned in clear machine layers.",
+    "palette": "Warm brass and honey-gold above, soot-dark graphite through the center, vivid red signal glow in the middle band, and cool pale alloy at the base. Use muted browns and greys around the edges so the lit strip stands out cleanly.",
+    "details": "The top section should feel like a polished brass plate with soft bevels and slightly darker corners. The center carries the sensor-like dark housing with a bright red powered row, and the lower edge is a simple pale alloy lip with a firm industrial finish.",
+    "character": "Precise, compact, and alert, like a smart sensor panel briefly energized inside a sturdy workshop frame.",
+    "lighting": "Make the red powered strip the only strong luminous accent; keep the rest matte with small edge highlights.",
+    "surface": "Use clean chamfers and restrained wear, with slight darkening in seams rather than heavy grime."
+  },
+  "preserve": [
+    "Square powered side face for the smart observer.",
+    "Warm top band, dark central module, red powered strip, and pale lower band in the same vertical order.",
+    "No openings, ports, or extra fittings beyond the observed face details."
+  ],
+  "avoid": [
+    "Do not turn the face into a window, lens cavity, or grille.",
+    "Do not add side hardware, screws, or asymmetrical markings not present in the sprite."
+  ],
+  "faces": {
+    "create:block/smart_observer_side_powered": {
+      "part": "powered side face",
+      "direction": "A square machine panel with a warm brass-gold top cap, a dark central sensor block, a bright red horizontal power strip, and a pale grey lower support band, all framed by darker side edges."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "ce7541cfaa4e6c266f8845b489c3df5b6f3ffd1f0c2cb37d70535ba0cf01eff4",
+    "suggested_materials": [],
+    "generated": {
+      "family": "61fc734af76956d332587ffa16d1e4a9541cfec0fa2f5eff9505e5b03370f584",
+      "materials": "7c3e8cf0d368827e0346ec4136d5b6023b7c396ae66d25f13afb3fbf8432327d",
+      "identity": "6a4a087949965542685bc32f6d8908516b7d62a6fabbda0dc042873e07e2b594",
+      "art_direction": "53cc1aedb537db59918e5b75b26070e889ab5e14a96cc316574af10039183ae1",
+      "preserve": "543903b7b9631520cc59cbdc7d966afcee241495bf9987e17ac19f683c158f87",
+      "avoid": "3067ae2bf716c21e6baba196d65d951e6e31f3e78b8b70206a2d419c1893bce8",
+      "faces": "e4fa48bb2274326b89dfc85810d8745a0397e4481b38be5dbd4d9770c9924da1",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

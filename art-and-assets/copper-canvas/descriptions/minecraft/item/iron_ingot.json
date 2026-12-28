@@ -1,0 +1,54 @@
+{
+  "asset": "minecraft:item/iron_ingot",
+  "name": "Iron Ingot",
+  "family": "items.materials",
+  "materials": [
+    "iron"
+  ],
+  "identity": "A single iron ingot, shown as a small beveled metal bar with a wider top ridge, a flatter lower body, and clipped corner facets. It is a standalone inventory item with no openings, fittings, or moving parts.",
+  "art_direction": {
+    "composition": "Paint it as a compact cast-and-rolled ingot with broad flat faces and sharp chamfered edges, keeping the top shoulder slightly offset so the silhouette reads as a chunky metal bar. Use a few bold shadow masses under the upper lip and along the lower right edge to give it weight without adding extra detail.",
+    "palette": "Cool grey iron with soft off-white highlights on the top planes and darker graphite-grey shading beneath and along the underside.",
+    "details": "Show a smooth worn sheen on the upper facets, with tiny edge nicks and faint planar breaks rather than texture noise. The form should stay plain and readable, like a clean resource icon for smelted metal.",
+    "character": "Solid, utilitarian, and slightly heavy, with a hand-finished industrial look rather than a polished jewel-like finish.",
+    "lighting": "Keep the highlight simple and direct, concentrated on the upper ridge and upper left face, with gentle midtones across the broad flats."
+  },
+  "preserve": [
+    "Single ingot shape with a compact rectangular silhouette",
+    "Wider raised top ridge and slightly narrower lower body",
+    "Chipped, faceted corner geometry",
+    "No holes, markings, straps, or attachments"
+  ],
+  "avoid": [
+    "Any embossed symbol or stamped text",
+    "Roundness that would make it read as a nugget or pebble",
+    "Extra seams or layered plates"
+  ],
+  "faces": {
+    "minecraft:item/iron_ingot": {
+      "part": "The whole ingot sprite, including the top ridge, central body, and lower bevels.",
+      "direction": "all sides shown in the icon; no separate face atlas"
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "afc406d02a0e89f1618a1f0938b57775d4d6d301dd3114008431e2d722c3bf22",
+    "suggested_materials": [],
+    "generated": {
+      "family": "e88d53dd0f2c744db39f1e1f78b4f431256ef1acdae1b6a531a5ed8beca21e29",
+      "materials": "856432cc663923a7e5e5abc4d782bd6060925d6329e1c77787faa31ba9388e6d",
+      "identity": "af8dc59afd3cd39f4da15c38b917774df3f4c4eed53a07cc22dfcb0f4d9e496b",
+      "art_direction": "dbfeb3e3c58575afa6c76dbffeb528059d557913aa1ad90c05924fb08fc45113",
+      "preserve": "551e4ccd9a1bd8714d41dbde45edb9df991cdb100a043f5b7511742fb2d744e5",
+      "avoid": "e0cc303b03794461bca0ba4607b8e20f38c00153584d56892c28465aef3a578c",
+      "faces": "f9ebfd9066f3c6efea65251f9b6f0b0eff1597dcc3d3db5544483c6f52f26465",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

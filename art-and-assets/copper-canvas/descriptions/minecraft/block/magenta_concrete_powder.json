@@ -1,0 +1,55 @@
+{
+  "asset": "minecraft:block/magenta_concrete_powder",
+  "name": "Magenta Concrete Powder",
+  "family": "terrain.loose",
+  "materials": [
+    "fired_clay"
+  ],
+  "identity": "A single block of magenta concrete powder, read as a loose, buildable terrain material with a square silhouette and no internal parts or openings. Its whole face is an even granular mass with subtle pixel clustering rather than any separate hardware or ornament.",
+  "art_direction": {
+    "composition": "Flat, orthographic fill of compacted powder texture with softly varied pixel clusters and no directional features. Keep the block visually uniform, with only gentle mottling to suggest loose mineral grains.",
+    "palette": "Bright magenta with pink-violet shifts, alternating a few lighter lilac flecks and deeper plum patches for depth. The overall tone should stay saturated and matte, not glossy.",
+    "details": "Use small, irregular grain clusters and blocky tonal patches to imply powdered concrete without repeating a visible pattern. Edges stay clean and square, with the surface reading as dry and crumbly rather than polished.",
+    "character": "Cheerful, chalky, and vivid, with a toy-like but physically dusty mineral feel. It should feel inert and powdery, not wet or baked.",
+    "surface_treatment": "Paint the face as a single continuous material field with slight pixel-level variation, keeping the texture calm and evenly lit."
+  },
+  "preserve": [
+    "Square full-block silhouette.",
+    "Single uninterrupted powder surface with no openings, seams, fittings, or separate parts.",
+    "Magenta block identity and dry loose-material look."
+  ],
+  "avoid": [
+    "Any glassy shine or wet sheen.",
+    "Motifs, stripes, borders, labels, or repeating decorative patterning.",
+    "Wood, metal, stone, or fabric cues."
+  ],
+  "faces": {
+    "minecraft:block/magenta_concrete_powder": {
+      "part": "full block face",
+      "direction": "A flat square surface of compact magenta powder with soft pixel clumps and slight value shifts across the whole tile, no openings or attached components."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "34099f669be63a4772c9ba30108ad9505c0f150b741c3c1e825b2c317d3fb2c5",
+    "suggested_materials": [
+      "magenta_concrete_powder"
+    ],
+    "generated": {
+      "family": "8286e2a1587a554bc0fc9477ad9ddddde38f352a944f5da646a25959131d71c7",
+      "materials": "f3f163973ee992972bdcbaca26f3e2b9fc2176e66498d13dbaba595bee65016b",
+      "identity": "e2996927b0b17d21d771e6823a38cd4b2fe3c660ab9472c3cfef03952cda3d2e",
+      "art_direction": "bd2707f7f36e9a4ee95b4cf62cd8f326ee5f8845aaff51323b9f45704642c378",
+      "preserve": "e92ef287f9d97bb7f304e376d357af823205b063f7f9f0f1f19656e6fa7a9648",
+      "avoid": "cdb9f10e7ca2272ba90384aed4fb27d95c535434e37f541f91895cb9cabff9ec",
+      "faces": "da6b27f2d6d01d6bfb061e0b628dac978dbaa00359a940a3df5dafdf66a04212",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

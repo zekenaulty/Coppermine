@@ -1,0 +1,56 @@
+{
+  "asset": "minecraft:item/empty_armor_slot_boots",
+  "name": "Empty Armor Slot Boots",
+  "family": "items.wearables",
+  "materials": [
+    "iron"
+  ],
+  "identity": "Empty armor slot boots icon: a pair of boot-shaped placeholders, separated into left and right halves with a narrow gap between them and a small notch at the top inside edge of each boot opening.",
+  "art_direction": {
+    "composition": "Paint it as a simple front-facing inventory emblem with two chunky boot silhouettes and no interior detail beyond the cutout openings. Keep the shapes clean, symmetrical, and isolated against transparency.",
+    "palette": "Flat cool grey for the boots with slightly darker edge accents, set against full transparency in place of the original magenta mask.",
+    "details": "Each boot should read as an empty equipment slot rather than a real boot, with crisp blocky contours and a hollow top opening. The forms are minimal and icon-like, with the left and right boot mirrored and spaced apart.",
+    "character": "Functional and plain, like a UI placeholder stamped in workshop metal.",
+    "silhouette": "Preserve the two separate boot silhouettes and the central gap so the icon remains instantly readable.",
+    "state": "Keep the top openings clearly empty and unfilled, since the object represents an empty armor slot."
+  },
+  "preserve": [
+    "Two boot-like shapes only, one on the left and one on the right.",
+    "A visible opening at the top of each boot shape.",
+    "The large gap between the two boots and the compact, blocky icon silhouette."
+  ],
+  "avoid": [
+    "Adding laces, soles, straps, or decorative boot construction.",
+    "Turning it into a single boot or a full armor piece.",
+    "Adding background, frame, text, or any extra equipment symbols."
+  ],
+  "faces": {
+    "minecraft:item/empty_armor_slot_boots": {
+      "part": "inventory icon",
+      "direction": "Two mirrored boot placeholders shown front-on, each as a simple grey boot silhouette with an open top and a squared lower shape, separated by clear empty space."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "6ced17d5b6d827c6a6b88bea3292a06c95ff2a12343eefe14cdc4df98490567f",
+    "suggested_materials": [
+      "none"
+    ],
+    "generated": {
+      "family": "103f7b3004ce74de2560201db235fcfa4ff148c297e21cc9bf2ace145c284740",
+      "materials": "856432cc663923a7e5e5abc4d782bd6060925d6329e1c77787faa31ba9388e6d",
+      "identity": "4bf186b172639429ecbf90e7807bbea4f32a27de2e88c9d58a78bbd79a887399",
+      "art_direction": "77c4e40bf3fa240dd4c70c61e88043379a4ea875bc38cbb3d8f0256096fcde71",
+      "preserve": "a4c9a587eabc46ef4f64efd0ece467a8eb13843674e0ea8ba304f392fe599ad4",
+      "avoid": "3e573e260a56270bd761c53e303abd4c06885079407b1f0db4cd2983089d2e2e",
+      "faces": "db8340024884d9e50c0850ba07abca278689eb73f6a9dd6a5912fe38eb3fb748",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

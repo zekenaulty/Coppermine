@@ -1,0 +1,56 @@
+{
+  "asset": "minecraft:item/iron_chestplate",
+  "name": "Iron Chestplate",
+  "family": "items.wearables",
+  "materials": [
+    "iron"
+  ],
+  "identity": "An iron chestplate icon, front-on, with broad shoulder plates, a central neck notch, a tapered torso, and an open lower hem. It reads as wearable body armour with symmetrical arm cutouts and a compact, slightly flared silhouette.",
+  "art_direction": {
+    "composition": "Paint it as a single flat inventory icon with chunky faceted metal planes, crisp dark contouring, and small bright wear on the outer edges and shoulders. Keep the silhouette clean and centered, with the chest mass strongest in the upper half and the lower point narrowing neatly.",
+    "palette": "Cool grey iron with brighter silver highlights, deeper graphite shadows, and tiny softened warm stains only if needed for age.",
+    "details": "Show hammered iron plate sections meeting at the chest, with the upper shoulders thicker and the centre chest panel broad and slightly stepped. Preserve the hollow underarm cuts, the neck opening, and the pointed lower tab, all kept clean and readable at a glance.",
+    "character": "Sturdy, practical, and slightly worn, like a reliable forged guard piece from a clockwork workshop rather than polished ceremonial armour.",
+    "shading": "Use two or three bold shadow shapes to define the torso depth and the shoulder overlaps, with lighter planes on the raised chest and outer rims.",
+    "surface": "Add subtle scratches and tiny beveled highlights along edges and plate breaks, but keep the face simple enough to read instantly in inventory scale."
+  },
+  "preserve": [
+    "Front-facing iron chestplate silhouette.",
+    "Wide shoulder caps with symmetrical arm openings.",
+    "Central neck notch at the top.",
+    "Tapered lower hem ending in a single point.",
+    "No straps, buckles, or extra fittings beyond the original outline."
+  ],
+  "avoid": [
+    "Adding any visible interior body or mannequin.",
+    "Turning the icon into a 3D render or angled view.",
+    "Introducing openings, seams, or attachments not present in the chestplate shape."
+  ],
+  "faces": {
+    "minecraft:item/iron_chestplate": {
+      "part": "inventory icon",
+      "direction": "A front-on iron chestplate silhouette with broad shoulder plates, a central neck cutout, sloping side edges, and a pointed lower centre. The sprite shows layered plate shapes in pale grey iron with darker recesses under the shoulders and along the inner lower taper."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "72cbfd5cba5b96268118caff8bb0d58adca1b9436df5c7845228c0e6b0a71492",
+    "suggested_materials": [],
+    "generated": {
+      "family": "103f7b3004ce74de2560201db235fcfa4ff148c297e21cc9bf2ace145c284740",
+      "materials": "856432cc663923a7e5e5abc4d782bd6060925d6329e1c77787faa31ba9388e6d",
+      "identity": "fa416f42cc09f13edb8aa6be6b1716adcb832f63941c81c17737856c1d090edb",
+      "art_direction": "8465bb621df71dbdf1d4b6fb52a1017bf8b2d603c5e43bbc26c776a1ad7c510e",
+      "preserve": "d99d49d846a8ae6d841dd0f83d3fe389ffab52827fdc60775f4b52536a3e1ff5",
+      "avoid": "01efdf318e13ac52981d980cfcd2f0fc60c42ae5a20a92bee0b0e7fdbbc49e60",
+      "faces": "c1ab92cd32cd2620db3091a5c74cce2f79e5718e266c5c575c75d1bb14b15862",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

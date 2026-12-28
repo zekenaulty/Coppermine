@@ -1,0 +1,5 @@
+{
+  "id": "mechanisms.redstone",
+  "kind": "guided",
+  "text": "Redstone devices: pistons, repeaters, comparators, observers, dispensers, hoppers, rails and wires. Every component, torch, contact and arrow sits exactly where the original draws it, clean and readable at a glance."
+}

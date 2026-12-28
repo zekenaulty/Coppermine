@@ -1,0 +1,63 @@
+{
+  "asset": "coppermine:item/rotor_harness",
+  "name": "Rotor Harness",
+  "family": "architecture.furnishing",
+  "materials": [
+    "forged_iron",
+    "honey_oak",
+    "leather",
+    "brass"
+  ],
+  "identity": "A compact rotor harness: a brown strapped body with a short grey stem leading up to a long horizontal crossbar, plus a small yellow side pad on the left and a blue-grey central plate on the front.",
+  "art_direction": {
+    "composition": "Paint it as a small mechanical harness with a broad top bar, a narrow upright connector, and a square-ish lower body hanging beneath. Keep the silhouette blocky and centered, with the left-side pad and front plate clearly offset from the main mass.",
+    "palette": "Warm brown leather and timber tones with muted graphite metal, a pale grey stem, and a restrained yellow accent on one side; use darker seams and worn edges rather than bright shine.",
+    "details": "Show the top bar as a strapped crosspiece with light tan ends and darker center sections, and make the lower body read as stitched or banded hide wrapped around a rigid core. The front face should carry a cool blue-grey inset plate, while the left side keeps the small golden attachment and the right side stays simpler and darker.",
+    "character": "Practical and rugged, like a field harness repaired often and built to survive vibration and strain.",
+    "surface_treatment": "Use chunky inked edges and a few compact shadow shapes under the crossbar and around the lower block, with subtle wear on contact points.",
+    "readability": "Keep the upper beam, central stem, and lower housing visually distinct at a glance, with no extra fittings or decorative markings."
+  },
+  "preserve": [
+    "Long horizontal top bar spanning the width.",
+    "Short vertical grey connector centered below the bar.",
+    "Brown lower body directly beneath the connector.",
+    "Small yellow protrusion/pad on the left side of the lower body.",
+    "Blue-grey central front plate on the lower body.",
+    "Overall compact harness silhouette with no additional openings."
+  ],
+  "avoid": [
+    "Adding holes, sockets, or vents.",
+    "Turning the top bar into a wheel, blade, or propeller.",
+    "Introducing text, symbols, or extra straps not shown.",
+    "Making the side pad symmetrical on both sides."
+  ],
+  "faces": {
+    "coppermine:item/rotor_harness": {
+      "part": "The full item sprite, including the horizontal crossbar, central stem, and lower harness body",
+      "direction": "Front-facing inventory view showing the assembled harness as one compact object, with the pale bar across the top, the grey stem in the middle, and the brown base with its left-side yellow pad and blue-grey front plate."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The exact function of the harness is unclear; treat it as a decorative mechanical mount or wearable assembly rather than a specific machine part."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "b576350d5d03b9f857777f59c50bd4297ae2d292ecdaf5128b65cc1631879105",
+    "suggested_materials": [],
+    "generated": {
+      "family": "17837a35074f38e88a6859f21b9b105f5018f21b9c7dc14030f62dc2ee160480",
+      "materials": "38964a46a35340ee462f5dfd2ede1ca75b7759bb15c3a2e8055feb528ce513a7",
+      "identity": "f7183137f5c73d671e2a5ef09460dda4493297350aea34901c4f072bbac56423",
+      "art_direction": "bb44ec6ebef48e3e304325914bfdbb4c43bbd7165ba1b6e0dcca004f9f5d88db",
+      "preserve": "d0f1940e8dc1871f261334de72763ef4e7c92e4d2d97607ed3e4248a81a8c40f",
+      "avoid": "62e879d79c695cdcf9e1016016304e4fc6a9fab51b8bbffdf40a924f5c8e14cb",
+      "faces": "0b10c441166e07f0897e1a90f3e77f653c22fb602bcf99bdde59462f8e832efc",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "d70716cbd3334853b987305315acb0ca4313892720c44690557bef69345a9434"
+    }
+  }
+}

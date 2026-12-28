@@ -1,0 +1,58 @@
+{
+  "asset": "minecraft:item/iron_sword",
+  "name": "Iron Sword",
+  "family": "items.tools",
+  "materials": [
+    "iron",
+    "andesite_alloy",
+    "leather"
+  ],
+  "identity": "A simple iron sword, shown as a diagonal blade with a short crossguard, dark grip and small pommel. The blade points up-right, with the hilt at lower-left and the silhouette remaining slim and unmistakable.",
+  "art_direction": {
+    "composition": "Paint it as a compact inventory icon with a straight, tapering steel blade, a small perpendicular guard, and a dark wrapped handle ending in a tiny cap. Keep the form crisp and centered, with broad flat facets and a few stronger shadow shapes near the hilt and blade overlap.",
+    "palette": "Cool grey iron with bright worn highlights, near-black shadowed steel, and a muted brown-black grip; keep the palette restrained and metallic with only a little warmth in the handle.",
+    "details": "Use faceted metal planes and clean edge glints on the blade, with the crossguard and pommel reading as simple forged fittings. The grip should feel wrapped and slightly textured, but not ornate or heavily decorated.",
+    "character": "Plain, reliable, and utilitarian, like a field weapon from a clockwork frontier rather than a ceremonial blade.",
+    "lighting": "Give the blade a bright upper-right highlight and darker lower-left massing so the sword reads clearly on a flat background.",
+    "finish": "Keep the metal clean but not mirror-polished, with subtle wear on the edges and a few tiny chips of light along the cutting edge."
+  },
+  "preserve": [
+    "Diagonal up-right orientation.",
+    "Long narrow blade with a pointed tip.",
+    "Short crossguard near the hilt.",
+    "Dark handle below the guard and small pommel at the end.",
+    "Single recognizable sword silhouette with no added parts."
+  ],
+  "avoid": [
+    "Do not add runes, gems, blood, flames, or ornate engraving.",
+    "Do not thicken the blade into a broad saber or change the hilt into a complex guard.",
+    "Do not introduce extra openings, fittings, or asymmetry that would confuse the weapon's read."
+  ],
+  "faces": {
+    "minecraft:item/iron_sword": {
+      "part": "blade and hilt icon",
+      "direction": "A diagonal iron blade with a bright tip, a small crossguard, and a dark wrapped grip ending in a stubby pommel; the sprite shows no opening and no glass or fire."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "5f248cbbd18e3cd648ccfba050e79b5e734cb491409744414f6f04981f154821",
+    "suggested_materials": [],
+    "generated": {
+      "family": "1dc3bb4c3611f87f2cc2b447a9844fdf7dea7005da1d7eb0a3de11d7afb17c55",
+      "materials": "887ebb37de3a0ffba72eff42091dbd0b3291f85ac67f96d9fb3e3cc730355cb2",
+      "identity": "c9e6360b3eed3524e8e4646d3387391ec65618d9a972b4582d0892458a28f5f3",
+      "art_direction": "3a8b824bfb5f9de6b32a4e6cd50461381409440f0ce5ff9a9b9daa21eba16720",
+      "preserve": "2aad2c03fe2fca41ee976248e0c3f06259274705186987ab7856150ec9258d18",
+      "avoid": "643cc18439ee6b2b984513d748a54fdc06f65d6bd2ef10a84cabec5735ab9787",
+      "faces": "158be602abb37a827646908c913335ec7fbe98882a2caa68085cef1b67dc1a30",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

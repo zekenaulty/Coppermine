@@ -1,0 +1,57 @@
+{
+  "asset": "create:item/bar_of_chocolate",
+  "name": "Bar of Chocolate",
+  "family": "items.food",
+  "materials": [
+    "organic",
+    "fired_clay"
+  ],
+  "identity": "A small wrapped-looking bar of chocolate shown as a single inventory item, tilted diagonally with a chunky rectangular silhouette and uneven bitten-looking top edges but no wrapper, text, or separate pieces. The form reads as a solid candy bar with layered segments and a few stepped corners.",
+  "art_direction": {
+    "composition": "Paint it as a compact chocolate slab made from stacked segments, with broad warm-brown planes and darker recesses between the ridges. Keep the silhouette slightly irregular and hand-cut, with the top ridge line rising toward one end and the lower edge tapering into a thicker mass.",
+    "palette": "Use deep cocoa browns, milk-chocolate browns, and a slightly warmer reddish brown for the lit planes, with only modest contrast. Let shadows settle into two or three bold shapes rather than lots of tiny speckles.",
+    "details": "Show smooth confectionary surfaces with soft glossy highlights on the upper ridges and darker shaded seams between segments. Keep the item appetising and simple, with no foil, paper, nuts, filling, or embossing.",
+    "character": "A cozy, handmade sweet with a solid, slightly chunky feel, like a carefully formed chocolate treat in a clockwork-world item palette.",
+    "lighting": "Use even front-lighting with small local shadows tucked beneath the raised steps and along the lower edge.",
+    "surface": "Give the chocolate a slightly velvety sheen, not high gloss, so the facets read clearly at inventory scale."
+  },
+  "preserve": [
+    "Single diagonal bar silhouette.",
+    "Chunky segmented top surface and stepped lower edge.",
+    "No wrapper or added accessories.",
+    "Compact inventory icon proportions."
+  ],
+  "avoid": [
+    "Any text, logo, or decorative stamp.",
+    "Foil, paper, ribbon, or breakage crumbs.",
+    "Nuts, caramel, filling, or melting drips.",
+    "A fully smooth rectangle with no segment structure."
+  ],
+  "faces": {
+    "create:item/bar_of_chocolate": {
+      "part": "whole chocolate bar",
+      "direction": "A diagonally tilted cocoa-brown slab with three chunky segment ridges, darker seams between the pieces, and a slightly uneven hand-formed outline; it shows no opening, glass, or fire."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "d8cf6d21b43e0c4ba77b3839887b34268717757a995eb3eb56fbe8bbc22c4b19",
+    "suggested_materials": [],
+    "generated": {
+      "family": "eb328c80b2b4dc64099bf4dd055eb8b728ef6b2b590117e117bea7673a0a96d1",
+      "materials": "531910e8f27b2a56169d23db87cef9667a0e15dbb216e446152853c03e2e6205",
+      "identity": "d9e99ccf437d9a0ff22e1912e3e25c812b2431b6232c541e1006551ee54fca27",
+      "art_direction": "53e4c37848b40004a9e43916f3e5581b66b142891e132ee61fc6feb0263618e4",
+      "preserve": "6ea909f5f40922b2b97ec89824c3c8df5b770d6e75b391dcefc6dddfd7ed4d4f",
+      "avoid": "517940c39f2b17bf7fbeda549e12b66d58f7e56060a48b3f4304e938e7e21daf",
+      "faces": "93867593aed4716a395022cbd33efc25a3b315351559e0ed1975bc1ec8eeba73",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

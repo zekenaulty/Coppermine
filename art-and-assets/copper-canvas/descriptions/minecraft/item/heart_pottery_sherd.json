@@ -1,0 +1,55 @@
+{
+  "asset": "minecraft:item/heart_pottery_sherd",
+  "name": "Heart Pottery Sherd",
+  "family": "items.goods",
+  "materials": [
+    "fired_clay"
+  ],
+  "identity": "A broken pottery sherd with a stylised heart motif, shown as a small irregular shard with chipped corners and a warm terracotta body. The heart design sits centered on the fragment and must remain the only readable marking.",
+  "art_direction": {
+    "composition": "Paint it as a flat inventory icon: one angular shard silhouette with a slightly uneven outline, darker inner body tones, and a single heart-shaped decorative field suggested by broad blocky shapes rather than linework. Keep the look hand-painted and tactile, with the motif embedded into the shard rather than floating above it.",
+    "palette": "Warm terracotta, brown clay shadows, and a slightly darker cocoa accent for the heart motif, with a few muted salmon highlights on chipped edges. Keep the overall value range earthy and subdued.",
+    "details": "Show rough broken edges, a few stepped chip notches, and soft clay shading that makes the shard feel worn and ancient. The heart design should read as a compact central emblem, simplified and slightly weathered, without any extra symbols or border text.",
+    "character": "Quietly archaeological and handmade, like a keepsake from a collapsed vessel.",
+    "shape_language": "Use chunky, faceted forms with clear dark overlaps and a couple of bold shadow masses, matching the pack’s graphic plate-like treatment.",
+    "surface": "Let the fired clay look matte and slightly granular, with subtle pigment variation instead of smooth uniform fill."
+  },
+  "preserve": [
+    "One single pottery sherd fragment, not a whole pot.",
+    "Irregular broken silhouette with chipped edges.",
+    "Centered heart motif as the only recognizable marking.",
+    "Flat item-sprite presentation with transparent background."
+  ],
+  "avoid": [
+    "Extra icons, symbols, letters, or ornament beyond the heart motif.",
+    "Any handle, rim, hole, or vessel opening.",
+    "Glossy ceramic shine or glass-like translucency."
+  ],
+  "faces": {
+    "minecraft:item/heart_pottery_sherd": {
+      "part": "inventory icon",
+      "direction": "A single terracotta shard fills the sprite, with a jagged broken outline and a centered heart-shaped decorative patch in darker clay tones. The heart reads as an embedded motif on the shard’s face, with rough chips and shadow blocks around the edges and transparent space outside the fragment."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "af5bb90de63cd208ac97bca52b19d17016649c03d44a094cbc5a0affb8b2760b",
+    "suggested_materials": [],
+    "generated": {
+      "family": "8142ae713c28a08935652aaa62d5eb50946115cd67cc060f8a40bb7a3c0d728c",
+      "materials": "f3f163973ee992972bdcbaca26f3e2b9fc2176e66498d13dbaba595bee65016b",
+      "identity": "be9d91a271a9c9c6fef4a59ec4f7a63f528449cfad5c0650f659b8368df19214",
+      "art_direction": "7fc1e25b2ebb98ba1dc6d6c0d079c552e49e1e9361499350f52c5dbcde6db2e4",
+      "preserve": "b974317350b51a2eb630a5af80be9f6ba0ef4683ec3cf2557f43dc0a7146a677",
+      "avoid": "869d2e90d4c61344a4a178b98452259f810be13d309180560e06c5fdbb59e760",
+      "faces": "3ec901b411a2e9c0722ea48d75297c351a2d3562c129093e24544b0c63bd1dea",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

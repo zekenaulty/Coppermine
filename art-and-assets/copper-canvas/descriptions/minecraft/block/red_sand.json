@@ -1,0 +1,54 @@
+{
+  "asset": "minecraft:block/red_sand",
+  "name": "Red Sand",
+  "family": "terrain.loose",
+  "materials": [
+    "sand"
+  ],
+  "identity": "A loose ground block of red sand, shown as a single seamless terrain tile with no features, borders, or hardware. It reads as compact fine sand grains with subtle tonal patches and a dry, granular surface.",
+  "art_direction": {
+    "composition": "Keep the surface flat and repeating, with softly irregular pixel clusters suggesting packed grains rather than distinct stones. Use broad, quiet areas interrupted by small stepped patches so the tile feels natural when repeated.",
+    "palette": "Warm rust-orange to burnt ochre, with slightly darker amber pockets and lighter peachy highlights. Keep contrast moderate and earthy, with no green, grey, or wet sheen.",
+    "details": "Make the texture feel dry, dusty, and softly mottled, like sunbaked sand compacted into a block. Preserve the even all-over character and avoid any landmark shapes, seams, or visible objects.",
+    "character": "Arid and sunwarmed, with a simple hand-painted mineral feel and a calm, durable surface.",
+    "surface_rhythm": "Arrange the color patches as irregular but balanced sand clumps, not as cracks or bricks.",
+    "lighting": "Use even illumination with only gentle local variation between grains and no directional shadowing."
+  },
+  "preserve": [
+    "Single tile with no distinct top edge, face feature, or opening.",
+    "Overall orange-red sand identity and its uniform terrain-block read.",
+    "Soft, blocky pixel clustering across the whole sprite."
+  ],
+  "avoid": [
+    "Brick courses, rock chunks, or hard mineral veins.",
+    "Any border, frame, emblem, or repeated motif.",
+    "Gloss, moisture, or metallic sparkle."
+  ],
+  "faces": {
+    "minecraft:block/red_sand": {
+      "part": "full tile surface",
+      "direction": "A seamless field of compact red sand grains in warm orange-rust tones, with scattered slightly darker and lighter pixel clusters that suggest natural granular variation. No openings, fittings, or separate elements are shown."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "3998a289b04b901c895c1d2a4dc98929acff355cf789734e9b7825ed1b50984e",
+    "suggested_materials": [],
+    "generated": {
+      "family": "8286e2a1587a554bc0fc9477ad9ddddde38f352a944f5da646a25959131d71c7",
+      "materials": "8b4f0eae58009470eea930c27b5b62b8907bb5d91d3aabe0410531b20709b66e",
+      "identity": "40068270245ca223f266cf45810e26ca7a6b34df3a36e5dcc1962c990a221ba3",
+      "art_direction": "bd83466ef4176bd3449fb0651f2a38cb5d4212ba5dd4d005a5c0a6110e691320",
+      "preserve": "7d183bbac265e47531e56e3d5107ca494e01c3759f19fc447f1b5261c432c249",
+      "avoid": "31c7a04be708843d89df435943bdaccd57705341ae76a2bbfa99194713041d44",
+      "faces": "e77c5b593c4a75b6de9fa8c1fbedbb1578bb3dce07e9222776ec8850b0b6ca7a",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

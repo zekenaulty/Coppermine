@@ -1,0 +1,57 @@
+{
+  "asset": "create:block/palettes/stone_types/polished/veridium_cut_polished",
+  "name": "Veridium Cut Polished",
+  "family": "architecture.masonry",
+  "materials": [
+    "stone"
+  ],
+  "identity": "A polished cut stone block of veridium, read as a single cubic building block with no openings or fittings. Its surface is made of broad, horizontal slab-like bands that wrap the cube and keep the same uninterrupted pattern on every face.",
+  "art_direction": {
+    "composition": "Paint it as a clean dressed stone cube with evenly repeated horizontal courses and soft chamfered transitions between bands. Keep the whole sprite flat and continuous, with only subtle value shifts to suggest polished mineral strata.",
+    "palette": "Cool teal-green stone with darker blue-green joints and slightly brighter sea-green planes, all kept muted and mineral. Let the darkest strokes sit in the gaps between bands and the lightest accents kiss a few edges.",
+    "details": "Use long, calm horizontal strata with thin darker seams and occasional slightly wider band breaks, like polished quarried stone. The finish should feel smooth and worked, not glossy, with only modest chipped edges and quiet surface variation.",
+    "character": "Solid, refined, and architectural, with a faintly aquatic mineral tone that feels engineered rather than natural.",
+    "surface_rhythm": "Keep the banding regular and horizontal, so the block reads as cut stone laid in layered courses rather than mottled rock.",
+    "edge_treatment": "Soften the corners just enough to suggest polished machining, but do not add rivets, insets, or any separate frame."
+  },
+  "preserve": [
+    "Single cube block with the same texture applied to all six faces.",
+    "Horizontal layered stone bands running across the full face.",
+    "No openings, sockets, symbols, or hardware.",
+    "Clean, readable silhouette for a standard full block."
+  ],
+  "avoid": [
+    "Do not introduce brick joints, tiles, or irregular natural rock pits.",
+    "Do not add metallic shine, glassiness, moss, cracks, or ornamentation.",
+    "Do not make the pattern directional in a way that breaks the cube's seamless wrap."
+  ],
+  "faces": {
+    "create:block/palettes/stone_types/polished/veridium_cut_polished": {
+      "part": "full block face",
+      "direction": "A flat polished stone surface of layered veridium bands, with horizontal courses and darker seams running across the entire square. The sprite shows no opening or inset, only the continuous cut-stone face with subtle edge shading."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "e06f4cd5472d4507ee25b685ad7b1cb89024901d10680ac384a4c05928d7de9d",
+    "suggested_materials": [
+      "veridium"
+    ],
+    "generated": {
+      "family": "87b90911a81fefaedf4db215bb65e87d301d5122c4a7e013a3279aef77b72022",
+      "materials": "055ef6a5030cff1d5ab2e6a20bebad1cbc2e59179318e9d5b78d9f1140ac1360",
+      "identity": "b9dc4344c3cb932484f4f58591eec1e4e5d9ff1325fcbf673867adbfc8a0a07d",
+      "art_direction": "445ae7b2bed3353b500f3ae95f10257f2d4d4f0afcce115767fb5b4cd64a8650",
+      "preserve": "d786437138eceb47a942c1ad4bf68525fcb39592bbf4dc34999585f0bf491056",
+      "avoid": "bbb19cc1f6f56173168a3819eb4cb8e4030ef583ec6d49efa2c704887ec8ce84",
+      "faces": "e8a8d80ee67b044ac6c2f35a74bebe746517a143d2640818988662e5efb49846",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

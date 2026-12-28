@@ -1,0 +1,57 @@
+{
+  "asset": "coppermine:item/copper_cartridge",
+  "name": "Copper Cartridge",
+  "family": "items.materials",
+  "materials": [
+    "copper",
+    "iron"
+  ],
+  "identity": "A compact copper cartridge, shown as a rounded metallic shell with a darker iron base and four small dark protrusions around the lower half. It reads as a single inventory item with no openings, text or extra fittings.",
+  "art_direction": {
+    "composition": "Paint it as a small domed cartridge body with a bright copper cap and a heavier dark metal lower section. Keep the silhouette chunky and simple, with crisp pixel highlights and a few shaded facets to suggest turned metal.",
+    "palette": "Warm salmon and peach copper above, shifting into charcoal-grey iron below, with pale cream highlights and deep brown shadow accents. Use bright edges sparingly so the form feels polished but worn.",
+    "details": "The top should be a rounded copper head with one strong pale highlight and a slightly darker right edge. The bottom is a squat dark metal collar with short blocky side tabs and two small lower prongs, all kept clean and symmetrical.",
+    "character": "A sturdy handcrafted munition-like component, more workshop-made than decorative. It should feel solid, utilitarian, and slightly warm from the copper body.",
+    "shading": "Use only a few bold shadow shapes: one under the crown, one around the lower collar, and small dark cuts where the side tabs overlap.",
+    "finish": "Let the copper read as smooth and hand-polished, while the base stays matte and heavier."
+  },
+  "preserve": [
+    "Rounded copper upper body.",
+    "Dark metal lower collar/base.",
+    "Four small protruding lower side and foot-like tabs as part of the silhouette.",
+    "Single item silhouette centered on a transparent background."
+  ],
+  "avoid": [
+    "Any holes, primer caps, seams that imply an opening, or vent-like markings.",
+    "Complex mechanical details, branding, numbers, or extra attachments not present in the sprite."
+  ],
+  "faces": {
+    "coppermine:item/copper_cartridge": {
+      "part": "entire item sprite",
+      "direction": "front-on inventory view; the copper dome occupies the upper portion, while the dark collar and protrusions wrap the lower portion"
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "Whether the lower dark protrusions are intended as fins, lugs, or stand-like feet; keep them abstract but present."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "58b6e4a92d0396afaac406ab366a88ca0adea2b8b297cadfff01f0c402cc31e2",
+    "suggested_materials": [],
+    "generated": {
+      "family": "e88d53dd0f2c744db39f1e1f78b4f431256ef1acdae1b6a531a5ed8beca21e29",
+      "materials": "1564d6052d23209e71b7c5fc6b822b32ecbdfd14f5d8c4c561a7bd104c40ad53",
+      "identity": "68f2c9ef65a6afb9533b5562fcb346265db9bfdefffab6266ce7be1d369e73cf",
+      "art_direction": "ee24fd6221ae35f951348950d892ac25fef543ae0ec016dbf6774abbf140b122",
+      "preserve": "e21bf5728910e80ce8a78d514b519a24cb44ef308db4001bc2b6ebbfbcb67c0d",
+      "avoid": "e327b7ace49cec9d2e8e2a16b4cb1294f18ec3a56e098c213fdacdbb30ec0efd",
+      "faces": "e36f3e1d4fb7f7e13f1247df3a6ad3e6543e8a785c7020e1bc28bbc2f6f649d9",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "de028892a39ae396e22a16952e07c5025f3826173b46b83dd940a6f4fbac3a9a"
+    }
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "asset": "minecraft:block/smooth_basalt",
+  "name": "Smooth Basalt",
+  "family": "terrain.rock",
+  "materials": [
+    "stone"
+  ],
+  "identity": "Smooth basalt, a dense dark volcanic stone block used as a terrain surface. It reads as a near-uniform slab of rough-hewn rock with no joints, fittings, openings or ornament.",
+  "art_direction": {
+    "composition": "A tight field of angular basalt chips and plate-like facets, arranged as a quiet repeating stone surface with no landmark features. The texture should feel heavy and mineral, with irregular blocks of dark grey-blue and charcoal interlocking across the tile.",
+    "palette": "Muted basalt greys: blue-black shadows, smoked charcoal midtones, and a few cooler slate-grey facets. Keep contrast modest and natural, with no bright highlights or colored minerals.",
+    "details": "Use broad chipped planes and fractured seams to suggest hard volcanic stone, with sparse speckling and uneven facet sizes. Preserve the flat, seamless terrain read so it can repeat cleanly beside itself.",
+    "character": "Cold, solid, weathered volcanic stone with a restrained, blunt industrial feel.",
+    "surface_mood": "Make it feel dense and quiet rather than crystalline or glossy.",
+    "repeat_behavior": "Ensure the pattern tiles evenly and does not form a central motif or obvious blocks."
+  },
+  "preserve": [
+    "A single full-block stone surface with no openings, hardware, seams or directional parts.",
+    "The block should remain visually read as smooth basalt, a dark volcanic rock with a subdued, non-ornamental silhouette."
+  ],
+  "avoid": [
+    "Glassiness, metal sheen, bricks, layered strata or visible sediment bands.",
+    "Any added cracks large enough to look like damage, or any border-like framing around the tile."
+  ],
+  "faces": {
+    "minecraft:block/smooth_basalt": {
+      "part": "full block surface",
+      "direction": "A seamless basalt face of dark volcanic stone with irregular angular facets, soft charcoal masses and scattered cooler grey chips, painted as a repeating rock plane with no hardware or openings."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "240481ee46d514a5a909947942e12add58ffbb3b3708907a1686699a5a37a2cb",
+    "suggested_materials": [],
+    "generated": {
+      "family": "add9af30e553a96e1e8123e64fe634a18e826222871306fe5128db4339de9f24",
+      "materials": "055ef6a5030cff1d5ab2e6a20bebad1cbc2e59179318e9d5b78d9f1140ac1360",
+      "identity": "d42504364e9125a347db3cf30de9a489a690e6a25f6ae1148b3051f23d5e3e95",
+      "art_direction": "2c50f1869aa5f061e45cded966cd274994f492c8a79599a5de9a58650133f271",
+      "preserve": "b33929073bd58f4191c67f4a514c28d095b4632acc30fd0a36a1b8e410ef5d37",
+      "avoid": "6dc6ff51d0b65ae5db63207621e8f6c00af58f38ea603c5b5b37e2e8d0d8d61c",
+      "faces": "2b0141aa7484556141658ec084e2a5e93611391a28f5c4f7d43928924fbeb0e2",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

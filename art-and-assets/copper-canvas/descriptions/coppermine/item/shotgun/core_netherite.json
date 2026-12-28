@@ -1,0 +1,55 @@
+{
+  "asset": "coppermine:item/shotgun/core_netherite",
+  "name": "Core Netherite",
+  "family": "items.materials",
+  "materials": [
+    "iron"
+  ],
+  "identity": "A small shotgun core component: a compact, mostly empty sprite with a few separated dark metal marks suggesting tiny fitted pieces or notches, arranged diagonally across the canvas.",
+  "art_direction": {
+    "composition": "Keep the object sparse and isolated, with the few metal shapes floating on open empty space rather than forming a full solid body. The silhouette should stay tiny, angular, and mechanical, with the marks reading as deliberate hardware fragments.",
+    "palette": "Use a vivid magenta placeholder-style transparent field with a few cool dark iron accents and slight lighter edge hits on the metal shapes. The contrast should make the pieces read crisply at inventory scale.",
+    "details": "Paint only the small clustered metal fragments the sprite shows: one short bent piece near the upper middle, two separate narrow uprights toward the upper right, and a longer L-shaped fragment in the lower left. Give each a hard-edged, engineered look with subtle beveling and no extra fittings, holes, or glow.",
+    "character": "Make it feel like a precision-made inert core part, austere and mechanical rather than organic or decorative.",
+    "transparency": "Preserve the large transparent negative space between the fragments so the item stays lightweight and readable."
+  },
+  "preserve": [
+    "The object is a tiny shotgun core part, not a full weapon.",
+    "The sprite consists of only a few separated dark metal fragments on a transparent background.",
+    "The fragments stay in the same general positions and do not connect into a larger shape."
+  ],
+  "avoid": [
+    "Do not add a barrel, casing, handle, trigger, or any new openings.",
+    "Do not turn the fragments into runes, gems, fire, or circuitry.",
+    "Do not fill the empty space with background art or texture."
+  ],
+  "faces": {
+    "coppermine:item/shotgun/core_netherite": {
+      "part": "front",
+      "direction": "the upper-middle small bent fragment, treated as a tiny metal brace or inset"
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "e635abc0ee8084fc49ecd40f215ac7956c9545150927cd94ad7dca1f5395feed",
+    "suggested_materials": [
+      "netherite alloy"
+    ],
+    "generated": {
+      "family": "e88d53dd0f2c744db39f1e1f78b4f431256ef1acdae1b6a531a5ed8beca21e29",
+      "materials": "856432cc663923a7e5e5abc4d782bd6060925d6329e1c77787faa31ba9388e6d",
+      "identity": "4fe8d557a2b8ae2238497c7aecc60b58d873320804cebf0feb1c547ba113dd65",
+      "art_direction": "8366e86ae429866f10fc29b1ef7c83df089b3a1f83f4b43c40d8d422a0062048",
+      "preserve": "2e9de86830ba667012024b3c22785e6fca3db654bb05b27a7cf0b7a7341ba185",
+      "avoid": "5678f081868dfbce51b9dca5018fd34e2758de836c0725fa3e91261a3b5cf290",
+      "faces": "ed6c9bff2c9429844967892797477c50f13aef05c2048f1b15297e8859ee4521",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

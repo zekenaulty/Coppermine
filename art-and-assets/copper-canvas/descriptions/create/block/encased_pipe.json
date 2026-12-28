@@ -1,0 +1,57 @@
+{
+  "asset": "create:block/encased_pipe",
+  "name": "Encased Pipe",
+  "family": "machinery.create",
+  "materials": [
+    "copper"
+  ],
+  "identity": "A square encased pipe cross-section, seen as a framed opening with a dark hollow center and a thick copper casing around it. The sprite reads like one face of a conduit segment rather than a full 3D object, with the surround enclosing the void on all sides.",
+  "art_direction": {
+    "composition": "A simple square border with a recessed central opening, built from chunky copper bands and corner blocks. Keep the frame symmetrical and the center flat and dark, with the opening clearly set back from the edge.",
+    "palette": "Salmon copper with peach highlights, deeper brown-red in recesses, and a very dark maroon void at the center. Use bright edge accents on the frame and softer midtones across the broad bands.",
+    "details": "Paint the outer rim as a continuous metal casing with slightly brighter corner pads and darker inner edges. The middle should be a plain open socket, almost featureless except for the shadowed recess that makes it read as a pipe opening.",
+    "character": "Sturdy and engineered, with a warm brass-copper feeling despite the simple geometry. It should look cleanly machined but slightly worn at the edges, like a part repeatedly handled in a workshop.",
+    "shading": "Use two or three bold shadow shapes to sink the opening back from the frame, while keeping the casing evenly lit and readable at a glance.",
+    "surface": "Let the copper feel hand-finished and slightly faceted, not glossy, with gentle tonal shifts rather than heavy texture."
+  },
+  "preserve": [
+    "Square encased pipe opening centered in the sprite.",
+    "Thick frame surrounding the opening on all four sides.",
+    "Dark hollow center with no extra fittings or markings.",
+    "Flat orthographic presentation with a simple, readable silhouette."
+  ],
+  "avoid": [
+    "Adding bolts, valves, grates, gauges, or any mechanical detail not shown.",
+    "Turning the opening into a tube interior with depth beyond the original flat recess.",
+    "Introducing wood, stone, glass, or any non-copper casing material."
+  ],
+  "faces": {
+    "create:block/encased_pipe": {
+      "part": "single pipe face",
+      "direction": "A copper square frame surrounds a dark maroon central opening, with brighter peach corners and slightly darker inner edges forming a recessed socket."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "889135215b1881716374def1465a35a117a61a6fe02a98620e925f93a136e14c",
+    "suggested_materials": [
+      "none"
+    ],
+    "generated": {
+      "family": "61fc734af76956d332587ffa16d1e4a9541cfec0fa2f5eff9505e5b03370f584",
+      "materials": "82ebc6ebc158ec3750ae434f3e5405d72f48ab4f25f5648e33bd646acd54bc2e",
+      "identity": "3eddfff82597dcbbbe9b4555ac0f1c763f9536f13fda03f04c398ce8bd677b0f",
+      "art_direction": "c94bf24265aeae73ba0c15d13679e35c64700bdb5e75f37d038fc5ee1213c6ef",
+      "preserve": "a37f92819b268a23a3dc9053b18f0ebf7d9daed0302aa90b399d7eff2af64750",
+      "avoid": "c8d563f10aa952415d1b167730c794137410743f13600592572867ffbe167246",
+      "faces": "493488e20a1a5b9edb2061e6a884cfe014dd8458ae450a42944ff30f9ac042e9",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

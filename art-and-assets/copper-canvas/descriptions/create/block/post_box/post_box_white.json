@@ -1,0 +1,61 @@
+{
+  "asset": "create:block/post_box/post_box_white",
+  "name": "Post Box White",
+  "family": "machinery.create",
+  "materials": [
+    "iron",
+    "glass",
+    "stone_brick"
+  ],
+  "identity": "A compact white post box with a front letter slot, a broad lid, and a darker lower opening panel, shaped as a small vertical mailbox block. It reads as a sturdy Create-style post container with a rectangular body, narrow top cap, and side banding that wraps around the form.",
+  "art_direction": {
+    "composition": "Paint it as a neat, blocky metal box with pale off-white plates, darker seams, and crisp graphic shading on the lid and frame. Keep the silhouette simple and upright, with the front slot and lower panel staying clearly distinct at a glance.",
+    "palette": "Soft white and cool grey with near-black recesses, a faint silvery sheen, and only slight warmth in the shadow planes. Use restrained contrast so the box feels clean, industrial, and lightly worn rather than dirty.",
+    "details": "The front face is dominated by two narrow vertical darker insert strips and a central slot-like opening above a darker lower panel, while the sides are made of pale plated strips with darker vertical breaks. The top is a flat lid with a narrow rim and a central lighter band, and the lower edge carries a small dark base band that grounds the object.",
+    "character": "Clean, practical, and slightly old-fashioned, like a mail receptacle built from precision metal plates. It should feel ordered and serviceable, with just enough wear on edges to suggest repeated use.",
+    "surface_wear": "Add gentle scuffing on the high edges and faint grime only in seams and around the slot, keeping the main planes bright.",
+    "metal_language": "Use crisp rivets, seams, and bevels sparingly so the box feels engineered without becoming busy."
+  },
+  "preserve": [
+    "Keep the object as a single upright post box block with its rectangular footprint and simple capped top.",
+    "Preserve the front opening/slot area and the darker lower front panel in their original positions.",
+    "Preserve the wrapped side banding and the clear separation between lid, body, and base.",
+    "Preserve the plain, readable silhouette with no extra handles, hinges, or ports added."
+  ],
+  "avoid": [
+    "Do not add a second opening, latch, or mailbox flag.",
+    "Do not turn it into a wood or paper object; it should remain a metal post box.",
+    "Do not introduce decorative text, labels, or postal symbols."
+  ],
+  "faces": {
+    "create:block/post_box/post_box_white": {
+      "part": "front panel and slot",
+      "direction": "A pale white metal front with two narrow vertical darker inserts, a small central letter slot near the upper middle, and a darker inset panel below that reads as a closed opening or viewing recess."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The exact function of the lower dark front panel is unclear from the sprite, so keep it as a closed inset or window-like recess without implying a new mechanism."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "9892c825b638621000bc4012ac928eb6d0a40f5b722a34c64291645c06481a71",
+    "suggested_materials": [
+      "white painted iron"
+    ],
+    "generated": {
+      "family": "61fc734af76956d332587ffa16d1e4a9541cfec0fa2f5eff9505e5b03370f584",
+      "materials": "0032ddcd6967919f225afd681625dd0cc09b50c28586067358aba36da5a1d0c2",
+      "identity": "0089a767cc455cb1b217d176e0c73982a7422d8b1f34b2832b824b54c64c7109",
+      "art_direction": "e0eab2518ca32c0decbd04f10e7d863a863b1ecef4ef0965102347f60d813eb3",
+      "preserve": "527123fae1c224609e0871845ed930a38e04fa9aea572ed88f9e0e5b8edf7cbb",
+      "avoid": "d43f7bee0b8e805ab91c1bb488cbd6ce2f6e1f8c37a50f7d8fe8530e7748d589",
+      "faces": "a2e187922c3c2b42cb17b52f5c979791ca20219c6dbb4938aa781a4baf88b449",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "c513b4e55257254321a36044270cad4391b72654fa604c697d14dfe12477b395"
+    }
+  }
+}

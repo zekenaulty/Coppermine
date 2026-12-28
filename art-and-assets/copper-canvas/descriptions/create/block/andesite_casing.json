@@ -1,0 +1,57 @@
+{
+  "asset": "create:block/andesite_casing",
+  "name": "Andesite Casing",
+  "family": "machinery.create",
+  "materials": [
+    "andesite_alloy",
+    "honey_oak"
+  ],
+  "identity": "A square mechanical casing block with a recessed wooden-looking center panel surrounded by a metal frame. The sprite is one atlas texture for the block, and the visible layout reads as a framed inset face with a few small highlighted regions for edges and side variations.",
+  "art_direction": {
+    "composition": "Paint the center as a compact inset panel of vertical wood-like planes, with the surrounding border as a continuous chamfered alloy frame. Keep the blocky silhouette strict and symmetric, with the side variants echoing the same framed construction in simpler bands and corners.",
+    "palette": "Cool pale grey-green alloy against warm brown wood tones, with muted shadowing and restrained highlight accents. Use darker seam lines at overlaps and a few brighter edge catches to sell the machined geometry.",
+    "details": "The face should read like a solid casing plate: a recessed central field, crisp bordering rails, and small stepped edge regions that suggest the model's side faces without adding any new openings. Texture the wood area with long grain and a few darker knots, and the alloy with fine rivet-like punctuation and chamfer wear.",
+    "character": "Sturdy, engineered, and slightly worn, like a dependable machine housing from a clockwork workshop. It should feel utilitarian rather than decorative, with disciplined forms and quiet material contrast.",
+    "surface_language": "Let the alloy frame carry the hardest outlines and the darkest contact shadows, while the central panel stays softer and more organic in grain.",
+    "wear": "Use only subtle corner chips and polish on edges touched by use; keep the block clean and readable at gameplay distance."
+  },
+  "preserve": [
+    "A square casing block with a framed inset center and no visible openings.",
+    "The strong outer border and the recessed central panel arrangement.",
+    "Any small side-region variations that indicate the block's different faces while keeping the same overall casing form."
+  ],
+  "avoid": [
+    "Do not add vents, hinges, sockets, handles, or latch hardware.",
+    "Do not turn the center into a door, grille, or window.",
+    "Do not introduce extra ornament that changes the block's simple industrial silhouette."
+  ],
+  "faces": {
+    "create:block/andesite_casing": {
+      "part": "The inset central panel and surrounding frame on the main block face",
+      "direction": "This region should show a square alloy border enclosing a recessed brown wood-like field, with darker seams at the frame joints and a few vertical grain bands in the center."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The atlas labels suggest multiple side regions packed into one texture; their exact in-game mapping is unclear, so keep the variations consistent and structural rather than decorative."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "284eb6d13b28f0a8a66476c518e18b5e4a78a0dfb2204e15e6cae40a34d53150",
+    "suggested_materials": [],
+    "generated": {
+      "family": "61fc734af76956d332587ffa16d1e4a9541cfec0fa2f5eff9505e5b03370f584",
+      "materials": "c25b5d219caa2639fea366a5f1c4967f379e348ee6072da87c36fb79d2931841",
+      "identity": "09062efa3952e9d612412be4d431671be0c5f48eb4519e45ad6bac8887d200c9",
+      "art_direction": "37672a812a432807f01601c9d16297550e62ba27fe36d9803b3fb505c1079e4f",
+      "preserve": "9c82d0f0fddf70aeb58d2c1286c7a98ebc62dc149e33266864bdb77e011812cd",
+      "avoid": "f6baa5adbb459e740c3b7756a62ba342601b38ca8b891d06852a89e6c9ecef26",
+      "faces": "012b9f32cb1b5c394bdfc6ce02f1dcabd698716d5f4d325ed16832e6426c343c",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "0bcdda31bae5072c2859b0c1f886dddad3aa9a4e9199bc1d8c7aca3ae5af599e"
+    }
+  }
+}

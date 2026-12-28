@@ -1,0 +1,57 @@
+{
+  "asset": "coppermine:block/refinery_copper_weave",
+  "name": "Refinery Copper Weave",
+  "family": "machinery.create",
+  "materials": [
+    "copper",
+    "andesite_alloy"
+  ],
+  "identity": "A removable refinery sorting tray seen from above, with a square copper frame surrounding a woven central grid. The weave fills the middle area cleanly and stays centered inside the rim.",
+  "art_direction": {
+    "composition": "Keep the tray as a flat square with a bright copper border and a dark woven lattice inset. The outer rim should read as a sturdy fitted frame, while the center stays open-looking and mechanically regular.",
+    "palette": "Warm salmon copper, muted peach highlights, deep brown-shadowed edges, and a cool grey-green weave with dark voids between strands. Use stronger contrast at the rim and calmer midtones through the center.",
+    "details": "Paint the frame as four joined copper bars with slightly worn corners and a few bright contact edges. The central weave should be a neat orthogonal lattice of pale grey-green strips with dark gaps, suggesting a fitted industrial mesh rather than loose fabric.",
+    "character": "Precise, utilitarian, and slightly worn from handling, like a refinery part built for sorting hot or gritty material. It should feel compact, engineered, and readable at a glance.",
+    "surface_handling": "Use small polished touches on the copper edges and keep the weave flatter and duller, with only gentle tonal variation in each strip.",
+    "shadow_structure": "Group the interior darkness into a few bold openings and seams instead of many tiny holes, preserving a clear grid silhouette."
+  },
+  "preserve": [
+    "Square removable tray silhouette",
+    "Copper rim enclosing the full perimeter",
+    "Centered woven grid inset",
+    "Open lattice look with dark gaps between strips",
+    "Top-down, flat sprite layout"
+  ],
+  "avoid": [
+    "Adding hinges, spouts, handles, labels, or extra openings",
+    "Making the center into a solid panel",
+    "Turning the weave into cloth, rope, or a decorative pattern"
+  ],
+  "faces": {
+    "coppermine:block/refinery_copper_weave": {
+      "part": "The whole removable sorting tray seen from above",
+      "direction": "Show a square copper border around the entire sprite, with a centered fitted weave inset filling most of the middle and small dark apertures between the strands."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "606d730fa72be3f6aa3d07143aef0c864296382a3aeeaabfc93e0f16de869ba7",
+    "suggested_materials": [],
+    "generated": {
+      "family": "61fc734af76956d332587ffa16d1e4a9541cfec0fa2f5eff9505e5b03370f584",
+      "materials": "08666c782f01409405e954cd8e4259593fa5ffce83f1e63f6c4fdcd4e517f04e",
+      "identity": "1472b588e378ac67f287d7f402e8835bc12eb9d839bc8e93079b7346f2f75dc1",
+      "art_direction": "f4aa2d992b60a2b7183ea7a9e4460b7cbb447fc023c68a06428726eb387767a7",
+      "preserve": "98bda43eb41fb52a5f99e349eb3f811bc0c271ee2d8a352c78a9df9fe26cbaf3",
+      "avoid": "b08b9ee8800e0c0d2274e0f58aed5f2f552aee39261a58bfa001f40bb51090c7",
+      "faces": "5461185ae0845915d409f6491d985bcc881989a0c0ef333769039744c80b4f33",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

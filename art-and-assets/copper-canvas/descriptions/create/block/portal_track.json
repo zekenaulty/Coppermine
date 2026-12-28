@@ -1,0 +1,59 @@
+{
+  "asset": "create:block/portal_track",
+  "name": "Portal Track",
+  "family": "machinery.create",
+  "materials": [
+    "andesite_alloy",
+    "iron",
+    "brass"
+  ],
+  "identity": "Create portal track: a compact rail-like block made of a short central metal cube with a low transverse tie and a small side tie, all read as one mechanical track piece. Its silhouette is a slim horizontal bar with a brighter central housing and a narrow protruding segment on one side.",
+  "art_direction": {
+    "composition": "Keep the block as a flat, orthographic mechanical assembly with a bright central rail body and darker support ties crossing beneath and around it. Use crisp chamfers, layered metal plates, and small contact wear, but preserve the exact layout of the cube body and tie projections.",
+    "palette": "Pale alloy greys with muted iron graphite, softened by a cool lilac cast and a vivid magenta-lit accent band. Keep the colours luminous but restrained, with dark seam lines and a few bright worn edges.",
+    "details": "The main cube reads as stacked metal faces with a lighter top and bottom, darker side bands, and a thin bright strip through the middle. The ties are thin, bar-like metal pieces crossing horizontally and vertically, with one small side tab and no extra openings or fittings.",
+    "character": "Precise, utilitarian, and slightly futuristic, like a finely machined track component that has been polished by repeated motion. It should feel sturdy and engineered rather than ornamental.",
+    "surface_treatment": "Paint broad quiet planes with only a few bold shadow shapes, then add small scratches and softened contact shine along edges and seams.",
+    "readability": "Make the central cube and each tie clearly separable at a glance, with the bright band anchoring the block's state and orientation."
+  },
+  "preserve": [
+    "Single compact portal track block with a central cube body and attached ties.",
+    "Flat orthographic layout with the same piece positions and proportions as the original sprite.",
+    "A brighter central band through the body and a narrow side protrusion on the right-hand portion of the texture.",
+    "No added openings, sockets, lamps, or extra hardware beyond the shown mechanical parts."
+  ],
+  "avoid": [
+    "Do not turn it into a full rail line or a larger machine assembly.",
+    "Do not add visible bolts, pipes, handles, or apertures that are not present in the sprite.",
+    "Do not use perspective, scene lighting, or background elements."
+  ],
+  "faces": {
+    "create:block/portal_track": {
+      "part": "main track body",
+      "direction": "A short rectangular metal cube with a pale lavender-grey top and bottom, darker grey side bands, and a vivid magenta horizontal band cutting across the middle. The cube should read as layered alloy and iron plates with crisp seams and slightly worn edges."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The exact function of the bright magenta strip is unclear; treat it as a luminous mechanical accent rather than a separate component."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "9491247add42d2374f6358eab4126da28a26aa4bd57f00a40cd83630f4157630",
+    "suggested_materials": [],
+    "generated": {
+      "family": "61fc734af76956d332587ffa16d1e4a9541cfec0fa2f5eff9505e5b03370f584",
+      "materials": "2bfdf9214c139d9bbd3e0e1daf76a91fdd51d313807580a31b73999de643ba4f",
+      "identity": "89c104f22df9260390ba4bc2971297e87e1360cf002604d1752b1e1a79ed59c7",
+      "art_direction": "35cae3870655bab329d8a6c26319a3e4802a84f82074b1a2a7b62bc7500d113c",
+      "preserve": "e8544c7ffbeb0a1d8a32e0b5c94551b322af08c724f03e8a29e6f970f6e74245",
+      "avoid": "a29b387f7e838175665ed83b2dc8485f010acdccf06f479a3edfe4881117e036",
+      "faces": "5636c6e5971a94d4e7b1cbface805c9d7c47d47280289c99c8f72aa1609d52aa",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "44571335f7c50c09921d8752423457d6d82a10613e4c78f6fca9a23ec1572d19"
+    }
+  }
+}

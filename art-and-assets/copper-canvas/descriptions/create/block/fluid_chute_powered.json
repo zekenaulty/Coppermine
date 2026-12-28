@@ -1,0 +1,59 @@
+{
+  "asset": "create:block/fluid_chute_powered",
+  "name": "Fluid Chute Powered",
+  "family": "machinery.create",
+  "materials": [
+    "iron",
+    "andesite_alloy",
+    "redstone"
+  ],
+  "identity": "A powered fluid chute: a compact rectangular metal duct with a dark open slot across the upper middle and a solid front face below it. The piece reads as a short industrial chute segment with thick side cheeks and a centered, horizontal mouth.",
+  "art_direction": {
+    "composition": "A squat front-on machine plate with a broad grey body, darker side frames, and a narrow red powered band set into the upper opening. Keep the silhouette blocky and symmetrical, with the central cutout and lower solid panel clearly separated.",
+    "palette": "Cool graphite and pale grey metal with a deep red powered strip, restrained highlights, and a little darker shading in the recesses. The finish should feel engineered and worn, not glossy.",
+    "details": "The upper slot is the key read: a horizontal opening with a glowing red interior segment and darker metal lips around it. The lower body is a plain metal face with a subtle central seam and shaded side columns, leaving most of the surface quiet.",
+    "character": "A sturdy, utilitarian Create machine part with crisp edges and a powered core, like a compact industrial conduit. It should feel precise and mechanical rather than decorative.",
+    "lighting": "Let the red power read as an internal energized band rather than a spill of light beyond the block.",
+    "surface": "Use small contact shadows and worn edge highlights to separate the side frames, top lip, and lower panel."
+  },
+  "preserve": [
+    "Rectangular chute silhouette with a centered horizontal opening near the top.",
+    "Dark side supports framing the main body on both left and right.",
+    "A red powered strip visible across the upper opening.",
+    "Solid lower front panel beneath the slot, with no extra ports or fittings."
+  ],
+  "avoid": [
+    "Adding pipes, valves, grates, handles, or extra apertures.",
+    "Making the power glow extend outside the chute's shape.",
+    "Turning the opening into a circular hole or moving it away from the upper center."
+  ],
+  "faces": {
+    "create:block/fluid_chute_powered": {
+      "part": "front plate and upper mouth",
+      "direction": "A squat grey metal face fills the tile, with a dark horizontal opening across the upper center and a bright red powered band inside it. The lower area is a flat solid panel, while the left and right edges are darker structural cheeks that frame the chute."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "346ecf789ca29519e006958623182428f8edc218578f6c85c45556bd14b41aac",
+    "suggested_materials": [
+      "powdered red alloy"
+    ],
+    "generated": {
+      "family": "61fc734af76956d332587ffa16d1e4a9541cfec0fa2f5eff9505e5b03370f584",
+      "materials": "edb85dfb6d1dd9f66970dfaf0475aefaf6613fd24317b4d7eb8a7d05f52dd49a",
+      "identity": "9a271f7ce21cd57b462e74a0dbca78049a61859d19d16d814e032ba7cb2d7f36",
+      "art_direction": "759c772a670495f9edebc64a5072b6b00a8da8bfaa345dba8bcc27ba07a25c6b",
+      "preserve": "92f68e9f8a9e39fd191c406561ddb4851f1cb7f2aa51eeae6a5ec2a64d15c924",
+      "avoid": "ee68540c89ef3b2db1d847f8b2e76a0219d3a044a7ffcafc721d592f52a9d19a",
+      "faces": "88d35fb031ce2c7d59a10295696a594be0f2e8161e4aec859141b3482efe21b8",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

@@ -1,0 +1,55 @@
+{
+  "asset": "minecraft:entity/skeleton/skeleton",
+  "name": "Skeleton",
+  "family": "creatures.monsters",
+  "materials": [
+    "bone"
+  ],
+  "identity": "A humanoid skeleton skin: a skull, ribcage, pelvis, arms, and legs laid out in the standard Minecraft character template. The silhouette and feature placement must stay readable as a bony undead figure, with the skull face, torso mass, and limb bones in their usual positions.",
+  "art_direction": {
+    "composition": "Paint it as dry, chalky bone plates with subtle bevelled shading and small hollow shadows in joints, keeping the skin-like box layout clear on every part. Use pale greys and off-whites with stronger contrast at overlaps, but leave the overall feel light and brittle rather than heavy or metallic.",
+    "palette": "Muted bone whites, warm greys, and cool grey shadows, with the darkest tones reserved for sockets, seams, and undersides.",
+    "details": "The head should read as a skull with eye sockets and a jaw line, the body as a rib-and-spine torso, and the limbs as thin bone segments with clean joints. Keep the texture sparse and readable, with only modest grime-like darkening in creases and no organic flesh or gear.",
+    "character": "Lean, fragile, and quietly eerie, like an ancient ossuary guardian.",
+    "surface_treatment": "Use fine porous bone texture, broken contour strokes, and small contact shadows to suggest carved or weathered remains.",
+    "readability": "Preserve the iconic skeleton proportions and the clear separation of skull, ribcage, pelvis, arms, and legs."
+  },
+  "preserve": [
+    "Skull head with face features kept in the usual Minecraft skeleton placement.",
+    "Bony torso with ribs and pelvis visible on the body.",
+    "Thin limb bones on both arms and both legs.",
+    "No added clothing, armor, tools, or extra anatomy."
+  ],
+  "avoid": [
+    "Wet, bloody, or fleshy surfaces.",
+    "Metallic shine or polished stone looks.",
+    "Extra straps, garments, or decorative markings that alter the silhouette."
+  ],
+  "faces": {
+    "minecraft:entity/skeleton/skeleton": {
+      "part": "head skull",
+      "direction": "A skull laid out across the cube faces, with pale bone on the forehead and crown, darker sockets and cheek hollows, and the jaw and face openings kept where the model expects them. By part: head: A skull cap and face plate in dry bone, with hollow eye sockets, a shallow nasal opening, and a cracked, weathered jawline; left leg + right leg: Two narrow bony legs with stacked bone segments, pale surfaces, and darker joint recesses at the knees and ankles; body: A ribcage torso with a light spine ridge and pelvis mass, broken up by dark gaps between the bones; left arm + right arm: Two thin bone arms with simple cylindrical segments, brighter on the outer faces and shadowed at the elbows and wrists."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "376512bfda701f5a3d0454682102f5e6f19a594a6e78fd6a5513f1131175b82e",
+    "suggested_materials": [],
+    "generated": {
+      "family": "e5f8ce66c0d19993ab67e25ae679d3c9b92c2316490b7370b577fd016e8489f1",
+      "materials": "817e77b1d7bda5d657e68c54db5ab3c7d5af65b6e08c34f5d9c030de7d17de1b",
+      "identity": "6346878a66b8f6a5a3bfe5aa939ce9f529077ed66a10af12ab9e25ba0eb84cb2",
+      "art_direction": "bf62673b03cb3e09f6d1826719d4d5e28466218a286f70397ad246229038bd97",
+      "preserve": "f86ef95926a3957318f1f4c58d507b7ec3e8d4b44d0b8a73c013eccab285bfa4",
+      "avoid": "453bbcf4ff1d2bff8a04d747138bb2b0be36300619898764fab2c4b2ba0175a4",
+      "faces": "244343701a49a1ff19b29d206e3653a24ecad4780971eaca65fc866856cdb218",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

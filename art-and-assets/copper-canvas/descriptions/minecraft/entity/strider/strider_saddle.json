@@ -1,0 +1,61 @@
+{
+  "asset": "minecraft:entity/strider/strider_saddle",
+  "name": "Strider Saddle",
+  "family": "creatures.beasts",
+  "materials": [
+    "leather",
+    "copper",
+    "iron"
+  ],
+  "identity": "A strider saddle: a compact riding harness made of an orange padded seat with two small side straps, meant to sit on the creature’s back and read clearly as a mount saddle.",
+  "art_direction": {
+    "composition": "Keep the saddle tiny and centered high on the body, with a rounded seat block and two narrow side fittings placed symmetrically left and right. The silhouette should stay sparse and readable, with most of the sprite empty so the harness feels light and removable.",
+    "palette": "Use warm burnt orange leather with deep brown shadowing and a few coppery highlights, supported by dark restrained strap tones. Keep the colors earthy and molten, with a small amount of brighter worn shine on the seat’s upper curve.",
+    "details": "Paint the seat as a padded oval with a darker underside and a brighter crown, then add the two tiny side strap pieces as slim, separated fittings. The finish should feel hand-crafted and slightly heat-worn, with simple seams, soft wear at the edges, and no extra hardware beyond what the sprite already shows.",
+    "character": "Make it feel rugged, compact, and saddle-like, as if built for a strange lava-warmed mount rather than a horse. It should look practical and sturdy, but a little exotic and clockwork-world roughened.",
+    "surface_treatment": "Use confident contouring and two or three bold shadow shapes rather than busy detailing, so the small harness stays legible at inventory size.",
+    "material_read": "Let the main body read as worn leather or leather-clad padding, with the side pieces suggesting simple straps or small metal-tipped attachments without adding new parts."
+  },
+  "preserve": [
+    "A single rounded central saddle piece at the top center.",
+    "Two small separated side elements, one on each side of the saddle, with clear empty space between them.",
+    "Overall tiny harness silhouette with no extra straps, buckles, horns, or attachments.",
+    "Front-facing inventory icon layout with the object isolated on transparent background."
+  ],
+  "avoid": [
+    "Adding a blanket, pommel, stirrups, reins, or any harness parts not present in the sprite.",
+    "Turning the side fittings into large brackets or extending them into continuous bands.",
+    "Filling the empty space around the saddle with decoration or background."
+  ],
+  "faces": {
+    "minecraft:entity/strider/strider_saddle": {
+      "part": "central saddle body",
+      "direction": "A small rounded top view of the saddle seat, painted as a padded orange leather form with a darker lower rim, bright worn top edge, and a compact stitched harness feel. By part: body: A small riding saddle harness: the main seat is a rounded padded leather piece, while the two side fittings are tiny strap attachments that help it read as mounted gear without adding any extra structure."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The side fittings may be leather strap ends or small metal-tipped attachments; keep them visually simple and restrained."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "4d4aa821457e0516bb7451fb9b00d79777a90713808de8852b546525b01ba199",
+    "suggested_materials": [
+      "copper"
+    ],
+    "generated": {
+      "family": "a4d1af5678d290dd9740c18ac9340239288fc545c1303b06f291c5569d5febd5",
+      "materials": "ee81526f1fb4fa58143366569ff7892f6b9c8fab23bf733123b4eb3f2c1eac07",
+      "identity": "6c0af2929d950d260cca66655b25fe2b57dea0e04b9c08676eb632673bd9b3a2",
+      "art_direction": "b8502a80e485f6d8ec652e12a338be7d1d9dec4f3839e501fed0943c766a320c",
+      "preserve": "fd33b34213155ba1903ef67649cab7ad2d2fa49f954e6b78a1ef4a7afc7eb932",
+      "avoid": "556297a63457eb8e89e2206bbaf6e836a687db529256f610ff87da41a1b2b578",
+      "faces": "45091f8babf4296efee2c78d2834d5482bc72c80fccd4d0c8525f94533db1f16",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "394f6785057a02c232b5abd4e09fb246a561eeff10048d785c5ceb09569f7170"
+    }
+  }
+}

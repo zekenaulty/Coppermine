@@ -1,0 +1,58 @@
+{
+  "asset": "create:block/diodes/pulse_repeater/powered",
+  "name": "Powered",
+  "family": "mechanisms.redstone",
+  "materials": [
+    "andesite_alloy",
+    "copper",
+    "brass"
+  ],
+  "identity": "Create pulse repeater in the powered state, shown as a compact square diode with a central face, pale metal frame, side copper contact bands, and a small red power indicator at the bottom edge.",
+  "art_direction": {
+    "composition": "A square, symmetric device built around a warm central block set inside a pale metallic frame, with mirrored side bars and a dark top slot-like accent. The form stays flat and mechanical, with the powered state read through the red lower indicator and bright contact tones.",
+    "palette": "Pale grey alloy, warm brass-gold, soft copper orange, muted brown center, and a single scarlet powered accent. Keep the lighting even and restrained, with stronger contrast only at edges and overlaps.",
+    "details": "Paint the outer frame as a cool alloy border with clean corners and narrow joint seams. The side faces carry tall warm contact strips, the center is a smooth square module with a lighter inset, and the bottom edge shows the powered red segment; the top has a narrow dark vertical recess.",
+    "character": "Precise, compact, and engineered, with a slightly worn workshop finish rather than a glossy electronic look.",
+    "state_cue": "Make the lower red segment the clearest powered signal, while the rest remains mechanically calm and unlit.",
+    "surface_treatment": "Use crisp chamfers and tiny edge wear on the alloy, with softer handled shine on the warmer contact areas."
+  },
+  "preserve": [
+    "Square, centered diode silhouette.",
+    "Mirrored left-right structure with pale outer frame and warm side contacts.",
+    "Dark narrow accent at the top center.",
+    "Small red power indicator at the bottom center.",
+    "No extra openings, knobs, or protruding parts."
+  ],
+  "avoid": [
+    "Lamps, halos, or glow spilling outside the block shape.",
+    "Additional wires, sockets, or buttons not present in the sprite.",
+    "Perspective or three-dimensional scene treatment."
+  ],
+  "faces": {
+    "create:block/diodes/pulse_repeater/powered": {
+      "part": "full diode face atlas",
+      "direction": "A flat square powered repeater face with a pale alloy border, warm brass-and-copper side strips, a central tan module with a lighter inset, a dark top notch, and a small red indicator centered along the bottom edge; the sprite contains no transparent glass or separate opening beyond the dark recesses shown."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "ea6e612273bfac13cfe4345a478340c0508a7425b390c210b586535582e1fcd5",
+    "suggested_materials": [],
+    "generated": {
+      "family": "7c055a1d8651cc24599ef889ba5934f9b584e8524a14e478f0828d4ecde09d06",
+      "materials": "3eb85e487412cbfb5c69d5a570416849ae1f51b85f9bd86704e10ace92b1ddf2",
+      "identity": "bcbdb791ef72acd17696fe036a567e79990e2927818e895d24e2cd6facff250c",
+      "art_direction": "d0e7138041ed821fe75ae3a992dedca246abc05be1bd04a65c92ea87a8d130a1",
+      "preserve": "f34b2ee5dab70fa014734991a2ef255b64135bc0bf2589700d2fc79c1c4c5c0b",
+      "avoid": "7c6150a36fd0addae468782a36b0163550bd668142600912d6b8add6a51f75cf",
+      "faces": "a5bd5ae3786f4069997e11ccf191786e61f8a87918ae45741e8f62dccf612818",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "asset": "minecraft:block/brown_mushroom_block",
+  "name": "Brown Mushroom Block",
+  "family": "flora.blocks",
+  "materials": [
+    "organic"
+  ],
+  "identity": "A solid brown mushroom cap block, read as the outer brown skin of the mushroom block with no openings or fittings. It is an even, organic surface meant to tile cleanly as the block's exterior side texture.",
+  "art_direction": {
+    "composition": "Flat, softly mottled fungal skin with blocky pixel patches and gentle tonal shifts, keeping the surface quiet and uninterrupted. The painting should feel dense and natural rather than patterned, with no obvious motif or directional grain.",
+    "palette": "Muted umber, taupe, and warm mushroom-brown with a few slightly darker blotches for depth. Keep the colour low-contrast and earthy, with subtle warm variation rather than vivid accents.",
+    "details": "Show a smooth fungal outer surface made of irregular square patches and soft blotches, with no seams, stems, gills, or holes. The texture should stay uniformly filled to the edges, with only slight value changes to suggest organic material.",
+    "character": "Understated, earthy, and slightly damp-looking, like a close-up of mushroom skin rendered in a tidy comic-plate style. It should feel natural and living, but calm and neutral enough to tile beside itself.",
+    "surface_treatment": "Use small pixel steps and gentle patching so the block reads as fungus rather than wood or soil.",
+    "lighting": "Keep the lighting even and flat, with only soft local shadowing in the colour changes."
+  },
+  "preserve": [
+    "Single solid block texture with no openings, hardware, seams, or attached parts.",
+    "Organic brown mushroom exterior with a calm, mottled surface and no visible directional features."
+  ],
+  "avoid": [
+    "Wood grain, bark ridges, planks, or log rings.",
+    "Any gills, stem, cap edge, pores, eyes, markings, or decorative motifs."
+  ],
+  "faces": {
+    "minecraft:block/brown_mushroom_block": {
+      "part": "outer mushroom skin",
+      "direction": "A full square of brown fungal surface, filled edge to edge with soft irregular mottling and small blocky patches. It should read as a seamless natural skin rather than a constructed panel, with no openings or distinct structural parts."
+    }
+  },
+  "shared": [
+    "minecraft:block/mushroom_block_inside"
+  ],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "455156899436dbb64e15e927c6c004354290ff04855ce963aaf70100a8197b33",
+    "suggested_materials": [],
+    "generated": {
+      "family": "f617b09d96a69b974775be3dbff4764fd6d54f7767c4fa8844dab519b1f83f4d",
+      "materials": "2ad15e2361d7e15e21eea0c46223c7ed112e77afa6196affed26e0d8bd363dc7",
+      "identity": "f5618084a4a7cc307256b4551d0bc6515345ba8b9ff836cbfdafbe09a1beeee6",
+      "art_direction": "477b4244f8952be99b914f444a839b1e6c75bf76c55aa121294c65bad49fcccc",
+      "preserve": "6cf651bfc3986989eca1a9e190b1b015022c881988d2200aff0c7a62a281f90f",
+      "avoid": "86fbdc3d1790a9f3542f5065b5e3ec42fe5390472ceb0912975c4ddf4dde29b9",
+      "faces": "5bd0eaa36829845fe66129d152810ce68a1165ad54feb460925f28de81d2657a",
+      "shared": "1a750b74f247b6f91efaecb85dd3fd1212bd8c8cda2073c9c3f87bbc4fc12780",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

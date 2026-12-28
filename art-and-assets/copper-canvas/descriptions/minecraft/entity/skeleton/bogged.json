@@ -1,0 +1,60 @@
+{
+  "asset": "minecraft:entity/skeleton/bogged",
+  "name": "Bogged",
+  "family": "creatures.monsters",
+  "materials": [
+    "organic",
+    "bone",
+    "zombie_flesh"
+  ],
+  "identity": "A bogged skeleton: a thin humanoid undead archer with a skull head, narrow torso, long arms and long legs, plus clumps of swamp mushrooms sprouting from the head and shoulders. Keep the recognisable skeletal proportions and the mushroom-capped, marshy silhouette.",
+  "art_direction": {
+    "composition": "Paint it as a dry, eerie swamp creature with bone structure visible under mottled green-grey decay, and with mushroom growths attached as organic caps and stems. Preserve the full humanoid skin layout and the extra mushroom pieces, but give them a more hand-painted, clockwork-fantasy bestiary finish.",
+    "palette": "Sallow green-grey, dark olive, muted bone-grey, damp tan, and small accents of rusty red and pale beige on the mushrooms. Use subdued midtones with heavier dark contouring in overlaps and a few brighter highlights on the caps and bone edges.",
+    "details": "The head reads as a skeletal skull with mossy, rotten tones and a broad fringe of growth around the crown, while the limbs stay lean and bony. The body and arms should feel like weathered undead flesh over bone, and the mushroom clusters should be clear, readable protrusions rather than decorative stains.",
+    "character": "A swamp-haunted undead, slow and decayed, with fungal growths suggesting damp marsh air and long neglect. The mood is grim but readable, not grotesque.",
+    "mushroom_growths": "Keep the mushrooms clustered on the head and shoulders, with the red caps and brown caps separated into distinct little stalked forms.",
+    "readability": "Preserve the skull, narrow torso, long arms and long legs so the creature remains instantly identifiable at game distance."
+  },
+  "preserve": [
+    "Humanoid skeleton silhouette with skull head, slim torso, long arms and legs.",
+    "Mushroom growths attached above and around the head and shoulder area.",
+    "The creature should remain clearly a bogged skeleton, not a generic zombie or mushroom mob."
+  ],
+  "avoid": [
+    "Do not add new limbs, armor, weapons or clothing.",
+    "Do not turn the mushroom growths into a full hat, cape or other garment.",
+    "Do not make the creature fleshy, wet or gory.",
+    "Do not paint a skull face, eye sockets or teeth on this layer's head: the outer layer carries the face.",
+    "Do not paint mushrooms on the head's faces: each mushroom is its own small box."
+  ],
+  "faces": {
+    "minecraft:entity/skeleton/bogged": {
+      "part": "head",
+      "direction": "Moss over bone: the bogged's under-layer. By part: head: dark swamp moss hanging in ragged drips over pale tan bone on every face of the head, as the game draws it; the front square shows no face, eye sockets or teeth, because the outer layer carries the bogged's face, and no skull picture runs across the faces; left leg + right leg: The two long skeletal legs, thin and dry-boned with darkened joints and muted decay; body: The narrow ribcage torso, mostly bone-grey with mottled green-grey undead staining; left arm + right arm: The paired long skeletal arms, gaunt and bony with the same weathered swamp palette; red mushroom 1 + red mushroom 2: Two attached red mushroom caps with pale stems, small and bright against the muted body; brown mushroom 1 + brown mushroom 2: Two small earthy brown mushroom caps, low and compact among the growths; brown mushroom 3 + brown mushroom 4: Another pair of brown mushroom caps, similar but subtly varied, completing the fungal cluster."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "53f2500e32ed7c86772dbebbb784e8683b7ab7287c7be0fc1e114fb10ae9923f",
+    "suggested_materials": [
+      "rotting_wood"
+    ],
+    "generated": {
+      "family": "e5f8ce66c0d19993ab67e25ae679d3c9b92c2316490b7370b577fd016e8489f1",
+      "materials": "9328481e817d903e5a1a544ccd0cc9e8530b01efdcd801778cbf701df183d54d",
+      "identity": "c6d7e528378f229f4077a3317caa01b8a31600721ee0c1cdaa6f9ad348afcd00",
+      "art_direction": "7a08cea4ff5e73fd19bc40029c6984c5edf9673b15956ffae78cac51badf84dd",
+      "preserve": "253f7682e868e0e29ea4cc394fad3a0fbba8485c5e25f995fe465bdba7415784",
+      "avoid": "1cb77bee4aec799524c4245ffd6d2fc37b87c16049b366b7565ac7c2d4356834",
+      "faces": "b56c9e78051d1fbb87c0f6b4a4bf51d05656bdc6fef876e319c8d3a89361a438",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

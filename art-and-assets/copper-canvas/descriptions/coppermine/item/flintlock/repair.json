@@ -1,0 +1,55 @@
+{
+  "asset": "coppermine:item/flintlock/repair",
+  "name": "Repair",
+  "family": "items.goods",
+  "materials": [
+    "stained_timber"
+  ],
+  "identity": "A tiny square repair patch icon for a flintlock, shown as a single isolated swatch rather than a tool part. It reads as a small filler mark with no moving pieces, openings, or hardware details.",
+  "art_direction": {
+    "composition": "A compact near-square patch sitting low and left in the sprite, with plenty of empty transparent space around it. The form is simple and blocky, meant to feel like a small inserted repair segment rather than a whole object.",
+    "palette": "Deep brown wood against transparency, with a muted, work-worn tone and no extra colour accents. Keep it earthy and understated, as a tiny maintenance piece on a plain field.",
+    "details": "Paint it as a solid little timber insert with soft grain and slightly darker edges, suggesting a hand-fit repair piece. The surrounding transparency stays completely empty, so the icon reads as a discrete repair mark.",
+    "character": "Practical, plain, and workshop-made, like a quick replacement piece cut from scrap wood. It should feel utilitarian and slightly rough, not decorative.",
+    "finish": "Use a simple matte surface with subtle grain variation and a few darker pixels to keep the patch legible at icon scale."
+  },
+  "preserve": [
+    "Single small square/broad-rectangle repair mark placed near the lower-left area of the 16x16 canvas.",
+    "Large transparent empty area around the mark.",
+    "No added fittings, holes, or extra symbols."
+  ],
+  "avoid": [
+    "Do not turn this into a whole tool, weapon, or gun part.",
+    "Do not add metal trim, text, cracks, or decorative emblems.",
+    "Do not fill the canvas or introduce a background."
+  ],
+  "faces": {
+    "coppermine:item/flintlock/repair": {
+      "part": "the repair swatch itself",
+      "direction": "front-on icon area"
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The sprite is extremely minimal, so the exact repaired material is inferred from the visible brown swatch only."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "7b23962570e7c7990c41a9b96a7d6c54c9f20c9660ae8e92a2b7598cb61f5367",
+    "suggested_materials": [],
+    "generated": {
+      "family": "8142ae713c28a08935652aaa62d5eb50946115cd67cc060f8a40bb7a3c0d728c",
+      "materials": "4f945b0b6509bb275419ace872fd50f6fe11fc1edc007c12cbc58f8c142d2039",
+      "identity": "210b03d397c43d88b904b74e15db715fb3c72778af981be588095f3f042e4b21",
+      "art_direction": "ae7e9cb18dd42406f4dbcd5c4e32334c0a9245bd6dba1ebff9cdb55a8cf4d703",
+      "preserve": "83007fc748edbee46610f4980d5bb2e441bc218b5a93745e61e9d850f8f1a62b",
+      "avoid": "d4f1e72fc1a7c1b03994a86e5fa6b278fbe328ec12c6c497d78150daf8761c40",
+      "faces": "010db372c90e8a586898776e1dd8d296ce5eeed68366279751124e629ce89104",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "66cd104bc26206b9b6b24390c18fb074e7ef9d52f5d4e7f94ccc79f7e375c306"
+    }
+  }
+}

@@ -1,0 +1,57 @@
+{
+  "asset": "create:block/static_saw",
+  "name": "Static Saw",
+  "family": "machinery.create",
+  "materials": [
+    "andesite_alloy",
+    "iron"
+  ],
+  "identity": "A compact stationary saw with a broad pale blade and a smaller mounted saw body below it. The sprite is cut out on transparency, with the tool mass centered low and the blade reading as a wide, flat top silhouette.",
+  "art_direction": {
+    "composition": "Keep the object as a simple stacked mechanism: a light metal blade spanning the upper half and a denser lower saw housing beneath it. Preserve the squat, centered silhouette and the clear separation between blade and mount.",
+    "palette": "Use cool pale alloy greys with slightly darker iron shadows, subtle worn highlights, and faint bluish or greenish cast in recesses. Let the piece read as clean workshop metal rather than bright polished steel.",
+    "details": "Paint the upper blade as a broad flat metal bar with crisp edges and a few small stepped notches in its outline. The lower body should feel like a compact iron support with chunkier shading and small contact-wear at the edges.",
+    "character": "Precise, utilitarian, and slightly heavy, like a workshop machine part meant to sit still rather than be swung. It should feel engineered and dependable, with restrained motion implied only by the saw form.",
+    "surface_treatment": "Use a few bold shadow blocks under overlaps and along the underside of the blade, with fine broken strokes in the midtones to suggest machined wear.",
+    "readability": "Keep the blade brighter than the mount so the two parts separate instantly at inventory scale."
+  },
+  "preserve": [
+    "Static saw identity as a stationary Create machine part.",
+    "Wide pale blade occupying the upper portion of the sprite.",
+    "Smaller mounted saw body beneath the blade.",
+    "Transparent cutout silhouette with no added attachments or openings."
+  ],
+  "avoid": [
+    "Do not add teeth that read as a different saw type or a handheld handle.",
+    "Do not invent bolts, vents, ports, or moving arms not visible in the sprite."
+  ],
+  "faces": {
+    "create:block/static_saw": {
+      "part": "blade and lower support",
+      "direction": "A single 16x16 atlas region showing the stationary saw as one cut-out object: a broad pale metal blade in the upper half with a smaller grey mount below, both drawn against transparency. The blade should feel flat and bright with hard edges, while the lower support is slightly darker and heavier, with only a few small stepped contours and worn corners."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The sprite is very minimal, so the exact mechanical subparts are not fully legible; treat the lower form as a compact support housing rather than a detailed mechanism."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "eb1f47719d7488c54e02db803ade8e82a6384214116bc6e519dd798a2beaded5",
+    "suggested_materials": [],
+    "generated": {
+      "family": "61fc734af76956d332587ffa16d1e4a9541cfec0fa2f5eff9505e5b03370f584",
+      "materials": "f7f7c596788a6897b17feafd1abd98007a26765e57739f8948dbb4281a8d3580",
+      "identity": "ada4848a6f9a87628cdd539cc076280f6175abcf2248e110111ea7bd4b126833",
+      "art_direction": "491c5b2e040877765bdedc3d4013bb3a7382d0add20fdafae85cf334e23d8e89",
+      "preserve": "de05cdc7631676b2204d704392598833b5fea50b52e035831acacc4ef396db9f",
+      "avoid": "7f00c69dc2e55c58cfc20ce7c41cd8de020f9a32727aca52f7c65a56d3fc40f2",
+      "faces": "002b6285de1f9928f0aa3603e7fe0229b54ee9a3443c6588360e12cfb2cb8520",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "6890ec86dbaa68d4f63ab86fc5118daaaa638cf93182a1361df87ac30097ed9b"
+    }
+  }
+}

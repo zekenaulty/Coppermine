@@ -1,0 +1,55 @@
+{
+  "asset": "minecraft:entity/villager/profession_level/gold",
+  "name": "Gold",
+  "family": "creatures.folk",
+  "materials": [
+    "gold",
+    "wool"
+  ],
+  "identity": "Villager profession-level gold badge overlay: a tiny golden robe emblem placed on the villager skin layer, used to mark the gold profession level.",
+  "art_direction": {
+    "composition": "A minimal layer-over skin with almost no coverage: a tiny rectangular robe detail sits low and left on the atlas, leaving the rest transparent. It should read as a small gilded garment patch rather than a full clothing layer.",
+    "palette": "Bright warm gold with pale yellow highlights and a few near-white glints, kept crisp against empty transparency.",
+    "details": "The sprite is mostly empty space, with only one small gold-toned robe fragment painted near the lower-left area. Keep its scale tiny and its placement exact, so it reads as a profession-level overlay rather than a full outfit.",
+    "character": "Dainty, official, and slightly ceremonial, like a simple rank marker stitched in precious thread.",
+    "transparency": "Leave all unused pixels empty and fully transparent.",
+    "finish": "Use clean, compact highlights and restrained shading to keep the badge legible at icon scale."
+  },
+  "preserve": [
+    "This is a villager profession-level overlay, not a standalone body skin.",
+    "Only the small robe badge is painted; the rest of the texture remains transparent.",
+    "The painted element stays in the lower-left area and remains tiny in overall coverage."
+  ],
+  "avoid": [
+    "Adding any head, arms, legs, face, or full robe shape.",
+    "Introducing extra ornaments, seams, symbols, or larger clothing panels.",
+    "Filling the canvas with background color or decorative texture."
+  ],
+  "faces": {
+    "minecraft:entity/villager/profession_level/gold": {
+      "part": "robe badge",
+      "direction": "A tiny golden robe patch with pale yellow body and a small white highlight, isolated on transparent space and occupying only a very small area of the sprite. By part: robe: A small profession-level garment badge in gold, rendered as a compact cloth-like patch with bright yellow-gold fill and a few pale highlight pixels."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "796c4fe34bc0499572a0631995c5a0f8fdd53554de8dfe8a5ead7120663243d7",
+    "suggested_materials": [],
+    "generated": {
+      "family": "8c6cfbe9005638c555a2ae2fb007d583396ec618959c09c5b9060d6dfcd3c63a",
+      "materials": "448a5896553de6461e9703c2ba10f5d9310d2962703d2212fcbf4f4a42d779b6",
+      "identity": "8ff843711f992962fec22c0dc1e0b270ce0887a5b471d0adb57ffa2bbc3e3af8",
+      "art_direction": "74fe68590af334255f6c171de8c9c33ddd3e53db5109738e6ff84c3d456b44de",
+      "preserve": "203e4500c0c2d9bafc991b41c0a8b0b88f59f80e4603c74eed13db50e7f9a0a2",
+      "avoid": "268e70698c11a1f9c9bc4b58280dd795252e52f62ea25966810efd5e82ceab2d",
+      "faces": "d97aa0c34f5440b49161456c0360681e8ac1fb9a76184b6bac84963f13ca18cd",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

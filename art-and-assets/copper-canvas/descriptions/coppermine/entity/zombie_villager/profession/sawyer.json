@@ -1,0 +1,57 @@
+{
+  "asset": "coppermine:entity/zombie_villager/profession/sawyer",
+  "name": "Sawyer",
+  "family": "creatures.folk",
+  "materials": [
+    "leather",
+    "skin"
+  ],
+  "identity": "Zombie villager profession layer for the sawyer, showing a simple brown hat and a brown robe overlay on the villager skin.",
+  "art_direction": {
+    "composition": "A sparse profession layer with only two painted parts: a small hat piece near the upper body area and a robe piece for the torso, both kept flat and readable against empty transparent space. The shapes stay compact and blocky, with the hat more saturated and the robe more muted and worn.",
+    "palette": "Deep umber, dark bark-brown, and a small warm tan accent for the hat band, with soft muted highlights and no bright decorative colour.",
+    "details": "The hat is a short, squared cap with a darker crown and a lighter tan band near its base. The robe is a plain vertical garment block with a dark brown field, a pale side strip, and a few simple seam-like blocks to suggest folded cloth.",
+    "character": "Practical and woodworker-like, with a humble frontier craftsman feel rather than a formal profession costume.",
+    "finish": "Keep the layer cleanly separated by transparent empty space, with no background or extra ornament.",
+    "shape_language": "Use chunky, angular fabric planes and small highlight breaks so the pieces feel hand-painted but unmistakably utilitarian."
+  },
+  "preserve": [
+    "This is a profession layer for a zombie villager sawyer.",
+    "The layer paints only a hat and a robe; the rest remains empty/transparent.",
+    "The hat sits in the head area and the robe covers the torso area.",
+    "The silhouette must stay compact and readable as a villager profession overlay."
+  ],
+  "avoid": [
+    "Do not add tools, axes, saws, straps, badges, pouches, or extra clothing parts.",
+    "Do not turn the hat or robe into a full outfit or fill the entire canvas.",
+    "Do not add patterns, emblems, or ornate trim.",
+    "Do not change the creature's underlying body; this brief covers only the overlay pieces."
+  ],
+  "faces": {
+    "coppermine:entity/zombie_villager/profession/sawyer": {
+      "part": "hat",
+      "direction": "A small squared cap with a dark brown main body, a lighter tan band around the lower edge, and a compact blocky crown with simple stitched-looking shading. By part: hat: A sawyer's cap, short and practical, painted as a dark brown block with a warm tan band and minimal fold shading; robe: A simple work robe for the torso, mostly deep brown with subdued shading and a light side seam, leaving the rest of the layer empty."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "c27d3e675de733fc3385e80207ddcf866f6f43e18be5808c003e0c510e853ceb",
+    "suggested_materials": [],
+    "generated": {
+      "family": "8c6cfbe9005638c555a2ae2fb007d583396ec618959c09c5b9060d6dfcd3c63a",
+      "materials": "9272cb4a062f344cab9051221f55bdc301394b4d6b6b297b314438958f780ac8",
+      "identity": "19250135127b42da9e4a3fede222bc163983d47b1b9cf456bb094a84f75c354b",
+      "art_direction": "77b382773ab7c4b6ed620a01eb6bab5da802fe3880c0db4bde82e147f5e68097",
+      "preserve": "ae6baaed970e0a1b08eeaf6ad37f30b3d2da93199d5453276473a10b64e38d21",
+      "avoid": "757f797fa02aa395d9b4d85e9c59eda2503b6368f9da90f2d9df7d8e0ae7c3b5",
+      "faces": "fa9bbfc9682d810f11c496524043a1ad250fe6f45d84f15fc772d2a40c6b7316",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

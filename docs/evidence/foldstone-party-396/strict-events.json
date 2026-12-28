@@ -1,0 +1,79 @@
+{
+  "callbacks": [
+    {
+      "tick": 2666,
+      "event": "leader",
+      "rankA": "OFFICER",
+      "rankB": "OWNER",
+      "memberA": true,
+      "sameClaim": true,
+      "ticket": true,
+      "ticking": true
+    },
+    {
+      "tick": 2809,
+      "event": "leader",
+      "rankA": "OWNER",
+      "rankB": "OFFICER",
+      "memberA": true,
+      "sameClaim": true,
+      "ticket": true,
+      "ticking": true
+    },
+    {
+      "tick": 2871,
+      "event": "leader",
+      "rankA": "OFFICER",
+      "rankB": "OWNER",
+      "memberA": true,
+      "sameClaim": true,
+      "ticket": true,
+      "ticking": true
+    },
+    {
+      "tick": 2933,
+      "event": "out",
+      "rankA": "NONE",
+      "rankB": "OWNER",
+      "memberA": false,
+      "sameClaim": true,
+      "ticket": true,
+      "ticking": true
+    },
+    {
+      "tick": 3117,
+      "event": "in",
+      "rankA": "MEMBER",
+      "rankB": "OWNER",
+      "memberA": true,
+      "sameClaim": true,
+      "ticket": true,
+      "ticking": true
+    }
+  ],
+  "stopped": {
+    "tick": 3431,
+    "24": [
+      894,
+      1,
+      129
+    ],
+    "56": [
+      909,
+      1,
+      114
+    ],
+    "stock": [
+      12,
+      4
+    ]
+  },
+  "accepted": {
+    "handover": 0,
+    "back": 0,
+    "lost": 0,
+    "restored": 0,
+    "fresh": 4,
+    "replay": 0
+  }
+}

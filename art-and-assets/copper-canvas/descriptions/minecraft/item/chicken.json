@@ -1,0 +1,55 @@
+{
+  "asset": "minecraft:item/chicken",
+  "name": "Raw Chicken",
+  "family": "items.food",
+  "materials": [
+    "organic"
+  ],
+  "identity": "A raw chicken meat cut for the inventory icon, shown as a single plump irregular lump with one pale central breast and darker browned-pink flesh around it. The silhouette is compact and rounded with small protruding corners, and there are no bones, feathers, or packaging.",
+  "art_direction": {
+    "composition": "Paint it as a simple appetising meat icon with soft rounded volume and a few blocky planar turns. Keep the form isolated on transparency, with the pale centre and darker outer flesh reading as one cooked-to-raw organic mass rather than separate parts.",
+    "palette": "Use pale beige-pink flesh, warm salmon and tan shadows, and a slightly darker mauve-brown edge mass. The overall look should be fresh, moist, and softly shaded, with only a few brighter highlights on the fattest planes.",
+    "details": "Let the meat read as a raw chicken portion by its uneven lobes and smooth fatty highlight, not by any added garnish or anatomy. Keep the shading simple and chunky, with small darker contact shadows tucked into the folds and lower edge.",
+    "character": "Plain, fresh, and slightly glossy, like a hand-painted survival item icon with gentle appetising warmth. It should feel natural rather than stylised as a mascot or cartoon bird.",
+    "shape_language": "Preserve the broad rounded mass and the small angled protrusions that make the icon recognisable in a tiny inventory slot.",
+    "lighting": "Use even front lighting with modest local shadows only; avoid strong specular shine or dramatic cooking browning."
+  },
+  "preserve": [
+    "Single raw chicken meat icon on transparency.",
+    "Overall plump, irregular oval silhouette with small protruding corners.",
+    "Pale central flesh area surrounded by darker pink-brown flesh shading.",
+    "No bones, feathers, skin texture pattern, garnish, or container."
+  ],
+  "avoid": [
+    "Do not turn it into a whole chicken, drumstick, wing, cooked roast, or breaded food.",
+    "Do not add any background, plate, text, or extra ingredients.",
+    "Do not use a repeating texture or visible fabric-like pattern."
+  ],
+  "faces": {
+    "minecraft:item/chicken": {
+      "part": "inventory icon",
+      "direction": "A single compact raw meat cut with a pale central slab, darker fleshy lobes around it, and a few small angular protrusions defining the outline. The sprite is fully filled flesh on transparency, with soft highlights on the upper planes and darker shading tucked under the lower-left and right edges."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "46b1d4fca05724421a33c6e8b2dd98449ab6cc453ae23732aaed12bfddd66252",
+    "suggested_materials": [],
+    "generated": {
+      "family": "eb328c80b2b4dc64099bf4dd055eb8b728ef6b2b590117e117bea7673a0a96d1",
+      "materials": "2ad15e2361d7e15e21eea0c46223c7ed112e77afa6196affed26e0d8bd363dc7",
+      "identity": "08f1a1f96fdc465d484c0768fa059a9a85ce0b02a51c78c6248c50c8f836b0e3",
+      "art_direction": "76261709f4f3a3da195ced45a1cd5f2d7a97d97026229daf2414b497859b46d6",
+      "preserve": "2d63ef59ffd40d8abdb239e1a433a9e9a2dc86a1de6c7ebc6dd9be2ad58ed913",
+      "avoid": "cc231e8272f6a4d1099c2dd35c1291779e0401b1e2a344f11f9923a97356b011",
+      "faces": "bad27645aa70155aae66428fee88e611a55ae9ab2b9c96fd2e88a9035842db93",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

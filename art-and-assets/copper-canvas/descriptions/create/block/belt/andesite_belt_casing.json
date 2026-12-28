@@ -1,0 +1,60 @@
+{
+  "asset": "create:block/belt/andesite_belt_casing",
+  "name": "Andesite Belt Casing",
+  "family": "machinery.create",
+  "materials": [
+    "andesite_alloy",
+    "forged_iron",
+    "honey_oak"
+  ],
+  "identity": "Create belt casing, a compact mechanical housing for a conveyor belt with a central belt opening and metal-framed body. The sprite reads as a square industrial plate with wood, iron and alloy panels arranged around the opening, plus a small attached fitting at the lower left.",
+  "art_direction": {
+    "composition": "Build the casing as a flat, boxy machine plate with strong orthogonal bands, a dark central slot, and surrounding panels broken into crisp mechanical sections. Keep the silhouette chunky and symmetrical in feel, with one prominent opening and layered trim rather than a single monolithic block.",
+    "palette": "Pale grey-green alloy, cool graphite iron, and warm brown wood, with small black voids and restrained bright edge wear. Use muted industrial contrast and only a few sharper highlights to separate the moving belt path from the casing.",
+    "details": "Paint the outer frame as pale alloy with iron seams and tiny chamfers, then break the face into wood inserts and darker mechanical strips. Keep the central belt aperture clearly hollow and the lower-left connector as a small rigid fitting rather than decoration.",
+    "character": "Sturdy frontier machinery, practical and worn-in, with precise construction and a slightly hand-built workshop feel. It should look engineered, reliable, and a little dusty rather than sleek or polished.",
+    "wear": "Add subtle contact wear on the most handled edges and corners, especially around the opening and the lower fitting.",
+    "shadow": "Group shadows into a couple of bold planar shapes under overlaps and inside recesses, leaving the broad plates calm and readable."
+  },
+  "preserve": [
+    "One square belt casing body with a single central belt opening.",
+    "The black belt slot remains centered and clearly open.",
+    "The small lower-left attached fitting stays present and in the same place.",
+    "The overall blocky industrial silhouette and panel layout stay readable as a belt casing."
+  ],
+  "avoid": [
+    "Do not add extra ports, pipes, handles or unrelated openings.",
+    "Do not turn the central belt slot into a window, grate, or solid panel.",
+    "Do not introduce decorative motifs or non-industrial ornament.",
+    "Do not change the object into a different machine type."
+  ],
+  "faces": {
+    "create:block/belt/andesite_belt_casing": {
+      "part": "down",
+      "direction": "lower belt face / side region"
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The lower-left fitting is very small in the sprite; its exact function is unclear, so keep it as a compact connector-like detail without overdefining it."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "1837d2909e94c73e6108f91f6f84961b59f8db893ff7d7d1679ab5d2acf00035",
+    "suggested_materials": [],
+    "generated": {
+      "family": "61fc734af76956d332587ffa16d1e4a9541cfec0fa2f5eff9505e5b03370f584",
+      "materials": "9ead73683dc5d9ec363e4747c1e607adcd1f7419f7cbdbf7caab3eac45179e3a",
+      "identity": "83fd307daab710733b8b61991a319858d92994078cc6aec35d30b1cb0dd03925",
+      "art_direction": "7aa8aac0123b6af9291d26a2c914a53473858eaeee144d77b41750c1d8d83a0c",
+      "preserve": "d913833d3df85f13a4846c5d06897c779b684a810c10ad568128f544c1826679",
+      "avoid": "7ba1db6b1b1b0f9005938e71f1995b9834989d1041a1562940b8472732f414cf",
+      "faces": "7680925a86be4a6989ff3a29efc2a3b2534913f011e9511122ff20c6fd7995d5",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "110e7f143d50ca9088fa7cc271a563bac901642301637b678ec1ea4dea14968d"
+    }
+  }
+}

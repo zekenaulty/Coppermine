@@ -1,0 +1,59 @@
+{
+  "asset": "create:block/station",
+  "name": "Station",
+  "family": "machinery.create",
+  "materials": [
+    "honey_oak",
+    "stained_timber",
+    "iron"
+  ],
+  "identity": "Create station block: a compact wooden workstand with a square base, a darker upper panel on one side, and a slim central pole topped by a small flag-like cap. The silhouette reads as a sturdy post-and-platform machine block with four support corners.",
+  "art_direction": {
+    "composition": "Paint the block as stacked timber slabs with a darker, denser upper assembly and a simple central shaft, keeping the clean square massing and corner fasteners. Use crisp machine edges and a few worn contact faces so it feels handled without becoming ornate.",
+    "palette": "Warm honey browns and deeper stained wood dominate, with a cool iron-grey working face and tiny pale highlights at the corners and fittings.",
+    "details": "Keep the upper dark panel, the broad wooden base, and the narrow vertical pole clearly separated in value and texture. The whole object should feel like a compact fixture for a workshop, plain but carefully built, with only slight wear on edges and joints.",
+    "character": "Practical and deliberate, like a field-built Create component made from good timber and a little iron hardware.",
+    "surface_treatment": "Give the wood long straight grain and softened plank seams, while the darker upper section reads as a more finished inset panel or tool face.",
+    "metal_accents": "Use the iron sparingly for the upper working area and tiny corner fittings, with bright worn edges and no extra mechanisms added."
+  },
+  "preserve": [
+    "One block-sized station with a square wooden body.",
+    "A darker upper section on the left-side face, a broad wooden lower mass, and a thin pole element near the center.",
+    "Small pale corner details and a clear separation between the top assembly and the base.",
+    "No added ports, openings, handles, hinges, or moving parts not present in the sprite."
+  ],
+  "avoid": [
+    "Do not turn it into a chest, barrel, furnace, or machine with doors.",
+    "Do not add perspective, extra hardware, labels, or decorative symbols.",
+    "Do not merge the pole into the base or replace the dark panel with a window or gap."
+  ],
+  "faces": {
+    "create:block/station": {
+      "part": "upper assembly",
+      "direction": "A dark iron-grey working panel sits across the upper portion, bordered by warm timber and capped by a thin brown lip; it reads as a solid inset rather than an opening."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The exact function of the dark upper inset is unclear; treat it as a finished metal or iron-faced work area rather than an opening."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "ba559ca0c3c9ae2097bb8bbad6041dad5fc1e02b43ec472303b296f4913659a0",
+    "suggested_materials": [],
+    "generated": {
+      "family": "61fc734af76956d332587ffa16d1e4a9541cfec0fa2f5eff9505e5b03370f584",
+      "materials": "a12328dca10db7fdbb3bddd5d41a6561183e9759ffbe8eeacf9a607e450953c3",
+      "identity": "218964146927659fd8a391d2ee762cbe5a7e7c8734a6d57847ca0bc9571e0641",
+      "art_direction": "3540ac24e165bff47b8e4e4e97a4ab3d0f93828d2efe5170c7ea9067516615d7",
+      "preserve": "81abdf7e39bed2e269f6c7ef8a8a7948b85749167b8cf1b5f832d225306040d8",
+      "avoid": "a6e73ebfc2dddc1c52525a6d11e5427797d62ee593af973aeeee80c5121006be",
+      "faces": "836c02d3e5be9528930f11088f9a41d166513f78b1fc79797c4fd58e2d0219c1",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "1ddf8d6a2119b64b7fe7451004d1270959d2b8b5be18fb4d8de702e0368b1cc2"
+    }
+  }
+}

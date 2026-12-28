@@ -1,0 +1,69 @@
+{
+  "asset": "create:block/mechanical_drill",
+  "name": "Mechanical Drill",
+  "family": "machinery.create",
+  "materials": [
+    "andesite_alloy",
+    "brass",
+    "copper",
+    "iron",
+    "stone"
+  ],
+  "identity": "A Create mechanical drill block, seen as a compact square drill housing with a dark circular bore in the centre and a metal-framed body around it. The sprite keeps the drill's front opening, the surrounding square casing, and the thin edge bands at the sides and corners so it reads as a machine head at a glance.",
+  "art_direction": {
+    "composition": "Build it as a tight, centered mechanical face with a dark round socket in the middle, a square metal frame around that socket, and heavier border bands along the outer rim. Keep the whole design flat and symmetrical, with the bore clearly recessed and the surrounding parts reading as layered machine plates.",
+    "palette": "Use a restrained palette of charcoal grey, pale alloy grey, muted brass, and a little warm copper-brown, with the centre nearly black. Keep the contrast crisp but not flashy, and let the metals sit in matte midtones with small bright edge catches.",
+    "details": "The middle opening should stay perfectly circular and dark, set inside a square recess, with the surrounding frame broken into blocky mechanical planes. Add compact wear on contact edges and tiny chamfers or rivet-like hints only where the original silhouette supports them, keeping the overall look clean and engineered.",
+    "character": "A sturdy frontier drill head with a precise, utilitarian feel and a slightly worn workshop polish. It should feel heavy, accurate, and practical rather than aggressive or decorative.",
+    "surface_mood": "Paint the metal with broad quiet planes and a few bold shadow blocks, then finish with subtle edge wear and darkened joints.",
+    "readability": "Keep the central bore the strongest visual cue, so the block reads instantly as a drill even when seen small in-game."
+  },
+  "preserve": [
+    "Square drill-head silhouette with a centered circular opening.",
+    "Outer frame and side bands exactly where they appear on the sprite.",
+    "No extra ports, handles, windows, or moving parts beyond the original layout.",
+    "Flat orthographic texture with the body read as one machine block."
+  ],
+  "avoid": [
+    "Adding bolts, vents, teeth, or sockets that are not present in the sprite.",
+    "Turning the drill into a perspective illustration or an item icon with free-floating depth.",
+    "Overdecorating the frame so the central opening loses clarity."
+  ],
+  "faces": {
+    "create:block/mechanical_drill_top": {
+      "part": "central drill face",
+      "direction": "A square metal plate with a dark circular bore in the middle, framed by a brownish inner ring and a pale alloy outer border; the opening is the main feature and reads as a recessed hole."
+    }
+  },
+  "shared": [
+    "create:block/andesite_casing_very_short",
+    "create:block/axis",
+    "create:block/axis_top",
+    "create:block/gearbox",
+    "create:block/gearbox_top",
+    "minecraft:block/anvil",
+    "minecraft:block/polished_andesite"
+  ],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "a4c79703e0e5e6a5fcd86d8b7413679d05ec7785585abc7aedb25e6f14e73b39",
+    "suggested_materials": [
+      "dark steel"
+    ],
+    "generated": {
+      "family": "61fc734af76956d332587ffa16d1e4a9541cfec0fa2f5eff9505e5b03370f584",
+      "materials": "6bac9782ee19bfb7b08b7b42c10e6dd1ee3bbb9bce834c64380eddf4fbbaaaa7",
+      "identity": "d73a1add2e7436fc6fec4cb263a4fc37a531b1252473b36bd5f41eaec2f5421b",
+      "art_direction": "3663599b4c5e405d61900c27bf6642e3376ce9e9a9496bcba06a3bd283b00e95",
+      "preserve": "53c449167744fcb167f01d85b835d5c5a4eb3d64ce50c9043e6a21a821979538",
+      "avoid": "c50e598c28383dc2a887270a5a0708e8b5288a7ba096fa50c37d3e0afd7cd341",
+      "faces": "ae675135fb7698cb8fc431939f2e144c55297cbab85c6a0279c5d67c9c795ce4",
+      "shared": "db4ae583d37117d146eb2017a4f9d95c17a722fe7f11fcb6c1c2607f83277877",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

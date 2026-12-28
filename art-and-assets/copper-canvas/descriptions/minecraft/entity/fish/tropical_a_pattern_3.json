@@ -1,0 +1,59 @@
+{
+  "asset": "minecraft:entity/fish/tropical_a_pattern_3",
+  "name": "Tropical A Pattern 3",
+  "family": "creatures.beasts",
+  "materials": [
+    "organic",
+    "skin"
+  ],
+  "identity": "A tropical fish pattern layer for the A-pattern variant, adding a pale white-and-grey stripe motif over the fish body, top fin, and tail while keeping the fish's native silhouette and face placement intact.",
+  "art_direction": {
+    "composition": "Paint the overlay as a clean, high-contrast marking layer with broad pale bands, tiny dark accents, and a few soft grey seams that wrap across the fish’s unfolded body parts. Keep the forms compact and readable, with the markings concentrated on the body and lightly continuing into the fin and tail.",
+    "palette": "Mostly bright off-white with small black marks and faint cool grey shading, restrained and airy against the transparent base.",
+    "details": "Use a simple graphic pattern: the body carries the main white mass with a dark eye-like accent and small grey interruption, while the tail and top fin stay mostly pale with minimal marking. Let the shapes feel crisp and natural, like a distinctive reef-fish pattern rather than mechanical striping.",
+    "character": "Fresh, light, and slightly ornamental, with a calm aquatic feel and clear species recognition at inventory size.",
+    "readability": "Keep the markings bold enough to read at a glance but avoid filling the whole sprite; let the empty pixels around the fish remain empty.",
+    "layering": "Paint only the overlay pieces and leave all non-overlay areas transparent."
+  },
+  "preserve": [
+    "The texture is an overlay layer for the fish pattern only.",
+    "The body, top fin, and tail are the only painted parts.",
+    "The fish's overall unfolded skin layout and part placement must remain unchanged.",
+    "The silhouette stays narrow and fish-like, with no added fins, openings, or extra anatomy."
+  ],
+  "avoid": [
+    "Do not turn the pattern into a solid white fish.",
+    "Do not add new spots, stripes, or markings beyond the observed simple A-pattern motif.",
+    "Do not paint any background, frame, or full-body fill outside the layer pieces."
+  ],
+  "faces": {
+    "minecraft:entity/fish/tropical_a_pattern_3": {
+      "part": "body overlay",
+      "direction": "A compact white body marking with small black and pale-grey accents, concentrated in the central fish shape and leaving the rest transparent. By part: tail: A narrow tail overlay painted almost entirely pale white, with only the faintest grey variation to keep it from looking flat; top fin: A small top fin overlay, similarly pale and simple, matching the fish’s light ornamental pattern; body: The main body overlay carries the recognisable A-pattern motif: mostly white with a few black accents and soft grey breaks, shaped to the fish’s body without filling the whole square.",
+      "tint": true
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The exact natural species reference is not clear from the sprite alone; treat this as a stylized tropical fish pattern layer rather than a fully naturalistic fish skin."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "c584def8dda7d2b8a2d60ba65d8c969308b4ed5ed46f436b2f8835fc047738d8",
+    "suggested_materials": [],
+    "generated": {
+      "family": "a4d1af5678d290dd9740c18ac9340239288fc545c1303b06f291c5569d5febd5",
+      "materials": "36b7989ebaf56267cacf468825ea73bf2ff5a89a4970bbff52ff0030333dcebf",
+      "identity": "4e0431ac83a5d013ca9ff9e802c56a06ce6b12ad109df1e9f0427bed4eeceb7b",
+      "art_direction": "dc02e5199668ef6edc62a4574d68d842af85640cbc7de055b72f3eeeaffadef8",
+      "preserve": "e09f05c2bf5989beaa90fff79ce0f5fda1b5dc4501487d806f6c16427fc15942",
+      "avoid": "6e33eaaa78b8e476c71bde5de0fcc99823fb9bef290be4926734e0d84ab0d4aa",
+      "faces": "eae4954fc0f2e8cc0dae885285d2e20c53ffde535224f4f58438259159039a03",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "b9cf163128b055d48ec9b5461879f4ca6fc1749a632a18bef27526cb0523b461"
+    }
+  }
+}

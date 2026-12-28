@@ -1,0 +1,56 @@
+{
+  "asset": "minecraft:block/crimson_roots_pot",
+  "name": "Crimson Roots Pot",
+  "family": "flora.plants",
+  "materials": [
+    "fired_clay",
+    "organic"
+  ],
+  "identity": "A small clay pot holding a tuft of crimson roots, shown as a single compact plant container with the roots rising from the center. The silhouette is squat and narrow, with the foliage clustered above the pot and no extra fittings or openings beyond the visible rim.",
+  "art_direction": {
+    "composition": "Paint the pot as a simple rounded vessel in muted terracotta, with the root tuft emerging from the middle and spreading in thin upright strands. Keep the form centered and readable at a glance, with the pot body low and the plant mass taller than the container.",
+    "palette": "Deep crimson, dark burgundy, and dried blood-red for the roots, set against subdued terracotta clay and a few near-black shadow notes. Use rich but restrained saturation so the plant reads vividly without becoming neon.",
+    "details": "The roots should be rendered as several narrow, irregular shoots with small offshoots and a few overlapping leaves or fronds suggested by shape alone. Give the pot a quiet matte surface with only subtle curvature and a slightly darker base shadow.",
+    "character": "A moody, fungus-garden kind of object: tiny, vital, and a little uncanny, like a preserved cutting in a humble clay vessel.",
+    "shape_language": "Keep the plant upright and compact, with uneven root strands that taper delicately toward their ends.",
+    "surface_treatment": "Use soft hand-painted variation in the clay and roots, with darker contact shadows where the plant meets the pot."
+  },
+  "preserve": [
+    "A single small pot with a crimson root cluster growing from its center.",
+    "The pot must stay squat and centered, with the plant rising above it.",
+    "No added handles, legs, label, or decorative hardware."
+  ],
+  "avoid": [
+    "Do not turn it into a vase, lantern, or bowl.",
+    "Do not add flowers, fruit, soil mounds, or any new openings."
+  ],
+  "faces": {
+    "minecraft:block/crimson_roots_pot": {
+      "part": "main sprite",
+      "direction": "A small clay pot seen front-on, with a rounded terracotta body and a tight crimson root tuft emerging from the center. The root mass is made of several thin vertical strands and blocky offshoots in dark red and burgundy, with the pot kept simple and unadorned."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "c0fc3cc1b8a56693862ec0b6b90a4815f495ff4a2e74386b7f5d9e57d75ffac9",
+    "suggested_materials": [
+      "terracotta"
+    ],
+    "generated": {
+      "family": "f617b09d96a69b974775be3dbff4764fd6d54f7767c4fa8844dab519b1f83f4d",
+      "materials": "e40d616f8a9c9759bf7e43b84312da6eca086d66e311de0fe515f0723072a37a",
+      "identity": "178ddcd058b63db783c0d8c1cb8508fc89e37423b3913b95da6f05145aa11839",
+      "art_direction": "444797159ba86bbf992cf578072bcbd33a1aace592bf6cfb603c05a2f8d1b85e",
+      "preserve": "c8106f8867f98d6a18eb5adc104d79eacaed9846533964b0fa2952b546a92109",
+      "avoid": "f2e855105fd439c85da2030dc65fa4ad686a43c47b12b051b430d5ceee90a506",
+      "faces": "ca9727bcbc93485722f6bb059435454437f33bae6ddf34cd87032630b36dba44",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

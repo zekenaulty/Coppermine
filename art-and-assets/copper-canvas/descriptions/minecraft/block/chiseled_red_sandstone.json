@@ -1,0 +1,60 @@
+{
+  "asset": "minecraft:block/chiseled_red_sandstone",
+  "name": "Chiseled Red Sandstone",
+  "family": "architecture.masonry",
+  "materials": [
+    "fired_clay",
+    "sand",
+    "stone"
+  ],
+  "identity": "A carved red sandstone block with two stacked chiseled bands and a central recessed geometric relief, read as a solid masonry cube with no openings. Its silhouette stays a plain full block; the ornament is shallow and panel-like rather than protruding.",
+  "art_direction": {
+    "composition": "Paint it as a warm sandstone face built from broad flat planes and crisp cut relief, with the carving laid out as two horizontal ornamental registers separated by a slim middle break. Keep the block evenly square and centered, with the pattern reading cleanly at a glance.",
+    "palette": "Burnt orange, terracotta, and dusty ochre, with darker rust-brown cuts and a few muted sunlit highlights. The relief should be slightly deeper and shadowed, but still within the same warm stone range.",
+    "details": "Use angular carved shapes and a lightly weathered masonry feel, with the decorative bands looking chiseled rather than painted. Keep the surface matte and mineral, with subtle grain and small tonal shifts instead of strong contrast.",
+    "character": "A sunbaked desert monument stone, formal and ancient, with restrained geometric carving and a sturdy, weathered presence.",
+    "surface_treatment": "Make the relief read as shallow carved stone panels, not as separate inlaid pieces.",
+    "lighting": "Use small contact shadows in the cuts and joints only; keep the rest evenly lit."
+  },
+  "preserve": [
+    "Single full cube block with no holes, seams, or moving parts.",
+    "Two distinct carved horizontal bands on the face, with the relief centered and symmetrical.",
+    "Warm red sandstone material and the chiseled ornamental look."
+  ],
+  "avoid": [
+    "Any added symbols, lettering, faces, or borders.",
+    "Deep cracks, ruin damage, or missing chunks that change the block's silhouette.",
+    "Wood, metal, glass, or other non-stone fittings."
+  ],
+  "faces": {
+    "minecraft:block/chiseled_red_sandstone": {
+      "part": "carved block face",
+      "direction": "A warm red sandstone surface with two stacked chiseled registers and a centered geometric relief, all cut shallowly into the stone."
+    }
+  },
+  "shared": [
+    "minecraft:block/red_sandstone_top"
+  ],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "53e0b5ca45a1caa0461eb2dd3e6f59487c6f9786f7f02d894b9cb117b0400e6a",
+    "suggested_materials": [
+      "red_sandstone"
+    ],
+    "generated": {
+      "family": "87b90911a81fefaedf4db215bb65e87d301d5122c4a7e013a3279aef77b72022",
+      "materials": "780a81cc81d765e403e890b6f05a58da3d96c71dbff63368af41415d7282207d",
+      "identity": "33223027230decc1cc3b856304a86236dbcd4d3de7f3e6ebab6fd101016ea7b5",
+      "art_direction": "c62828006cffc22871eb73b3955a7f5647d07b522214fba7558fc4264ac23994",
+      "preserve": "0a23d91d51470e75f5aea41f0f020ee1c5248debad8785fef8d2792e15acfb41",
+      "avoid": "859066bcb6131ed6cea392306201717acf2072983ee9b6122568bec5d466faef",
+      "faces": "520d5527e6bac3cb97dd9b9eef8a36929a183dd03ba0d1d2f45fc64ba3f6fed7",
+      "shared": "85ba375b828f1a37aa9be36d4b12a67a5b6ebaee981154d26e6f4b6a9f5884cc",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

@@ -1,0 +1,55 @@
+{
+  "asset": "minecraft:item/chorus_fruit",
+  "name": "Chorus Fruit",
+  "family": "items.food",
+  "materials": [
+    "organic"
+  ],
+  "identity": "A floating chorus fruit berry, a rounded purple fruit with a pale creamy stem and a few lumpy lobes. It reads as a single item icon with no container or cut surface, shown isolated on transparency.",
+  "art_direction": {
+    "composition": "A compact irregular berry mass with a small pale stem sprouting from the upper left, built from chunky faceted lobes around a darker underside. Keep the silhouette soft but asymmetrical, with the stem clearly separate from the main fruit.",
+    "palette": "Muted lavender and mauve with a deep plum base, edged by a cool near-black shadow and a small off-white stem highlight. Use a slightly saturated magical purple rather than a natural berry red.",
+    "details": "Paint the fruit as smooth but uneven, with broad angular facets and a few soft highlight planes that make it feel slightly fleshy and exotic. The stem should be short, pale, and blunt, with a simple blocky taper and no extra leaves or seams.",
+    "character": "Alien and enchanted, like a strange floating orchard fruit with a soft waxy skin and an understated glow in the highlights. It should feel edible but uncanny, not juicy or glossy.",
+    "lighting": "Use gentle top-left light and keep the deepest shading under the lower right mass, with no hard cast shadow outside the item shape.",
+    "surface": "Let the texture stay mostly matte with subtle pigment variation, reserving the brightest notes for the stem and a few upper facets."
+  },
+  "preserve": [
+    "Single chorus fruit silhouette with a small pale stem attached near the upper left.",
+    "Irregular rounded berry body with darker lower shading and clustered lobes.",
+    "Transparent background; no added hands, bowl, vine, or extra parts."
+  ],
+  "avoid": [
+    "Do not make it look like a grape cluster, apple, or berry with seeds.",
+    "Do not add pores, leaves, blossoms, or any new openings or functional features."
+  ],
+  "faces": {
+    "minecraft:item/chorus_fruit": {
+      "part": "main fruit body",
+      "direction": "A rounded purple berry mass with angular lobes, broad mauve midtones, a darker plum underside, and a few small highlight planes that define its uneven surface."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "d16520c8152f85b6ffd9ac2d54599f719a60c4ffdc9e30dd95ee5eb31034d431",
+    "suggested_materials": [
+      "chorus_organic"
+    ],
+    "generated": {
+      "family": "eb328c80b2b4dc64099bf4dd055eb8b728ef6b2b590117e117bea7673a0a96d1",
+      "materials": "2ad15e2361d7e15e21eea0c46223c7ed112e77afa6196affed26e0d8bd363dc7",
+      "identity": "32ac82f1cf2bdc809078995a3b0276aa2c31250656568e18aef06aeff91e2244",
+      "art_direction": "3b540d6b853a4105803cf44e448927a9cc781c97c4f5185a54a318d5fe832b35",
+      "preserve": "42d4dd20703ff740a35923ea6d46109a9fcbfaf33482486a093f084cbc08f9c3",
+      "avoid": "113d21c8812fa47d262292fdff0332317a82af3e01deaf4627f204f41372d0dc",
+      "faces": "e3c02c126a614ad8deb29c168e7a33f2b8f6c8cfc8bd31cad9807bc76eaf41ad",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

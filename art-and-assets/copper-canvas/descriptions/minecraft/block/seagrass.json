@@ -1,0 +1,58 @@
+{
+  "asset": "minecraft:block/seagrass",
+  "name": "Seagrass",
+  "family": "flora.plants",
+  "materials": [
+    "foliage",
+    "organic"
+  ],
+  "identity": "A small submerged seagrass tuft: a single thin plant with two to three upright, wavy blades that taper to points and read as one delicate underwater weed. The block sprite is an animated cutout plant, and the item sprite is the same tuft shown as a compact little clump.",
+  "art_direction": {
+    "composition": "Keep the plant as a narrow vertical tuft with uneven, gently curving blades and an airy silhouette. The block texture should remain an alpha cutout for the same plant shape, while the item icon should condense it into a small readable clump.",
+    "palette": "Deep green to olive greens with a slightly lighter upper edge and darker shaded folds, plus a few muted yellow-green notes in the highlights. Keep the overall look wet, fresh, and underwater-soft rather than glossy.",
+    "details": "Paint each blade as a simple flat plant ribbon with soft tonal variation, broken ink edges, and small dark overlaps where blades cross. Preserve the sparse, open gaps between leaves and the light, organic tapering at the tips.",
+    "character": "Graceful and aquatic, with a loose sway and a lightly tousled, natural feel. It should read as humble seagrass at a glance, not as a bush or coral.",
+    "animation_feel": "Let the blades imply a gentle underwater wave by varying their bend and spacing across the animation frames, while keeping the same silhouette and scale.",
+    "item_icon": "Make the inventory icon a compact, legible tuft with the same blade shapes compressed together, not a planted base or container."
+  },
+  "preserve": [
+    "A single seagrass plant with thin upright blades and no extra stem, pot, or base.",
+    "The cutout plant silhouette and its open negative space.",
+    "The same basic tuft identity in both the block texture and the inventory icon."
+  ],
+  "avoid": [
+    "Do not add flowers, roots, soil, or a visible seabed base.",
+    "Do not turn it into kelp, reeds, or a bushy clump with many extra leaves."
+  ],
+  "faces": {
+    "minecraft:block/seagrass": {
+      "part": "plant tuft tile",
+      "direction": "A cutout seagrass blade cluster filling the 16x16 tile, with several narrow green blades rising from low in the sprite and bending in different directions. The shape is airy and irregular, with empty background between blades and no ground or container."
+    },
+    "minecraft:item/seagrass": {
+      "part": "inventory tuft icon",
+      "direction": "A compact seagrass clump formed by overlapping narrow blades, still clearly a single underwater plant. The icon keeps the pointed leaf tips and uneven bends, with a small, readable silhouette and transparent background around it."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "cf7990be48d8140a20cb7b4a409cf31d780fd1d7c71ed037607797b2c73ae60e",
+    "suggested_materials": [],
+    "generated": {
+      "family": "f617b09d96a69b974775be3dbff4764fd6d54f7767c4fa8844dab519b1f83f4d",
+      "materials": "846ee0d219dd87982d45c5a2fecc5fbc9080b350c4f085a14f8c847346d7807c",
+      "identity": "593277e105c93d22280e7468311c99d4b01bd5b3ff9db50931f7b092117521f0",
+      "art_direction": "bd8577e7b5ece4dd072d099f8b259fd2d6c767ea9c58ea2d82cebdb2c4024ae4",
+      "preserve": "4fd0f8f64e6ea6b1b39612d770f49dd004c6a4e3ad1e2daaeb6dc59510bba4f8",
+      "avoid": "6b976193e3bbcca420aef010151505d111f58cae835addecc00df1c15134b658",
+      "faces": "b9a89963f6b603822cae8959c4261eac7f821a88a9fe9c70703a3d08964e0c94",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

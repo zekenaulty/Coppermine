@@ -1,0 +1,108 @@
+{
+  "about": "Smaller environmental details (#504), the last batch of Zeke's paint order, approved Dec 26: sky and weather, beams and small entities. The clouds (their shapes are seen from the ground), the end portal (drawn in layers), the guardian and end crystal beams (they scroll but aren't square) and the conduit winds (clear in this version) stay the game's.",
+  "jobs": [
+    {
+      "target": "minecraft:environment/sun",
+      "kind": "guided",
+      "brief": "The sun as seen in the sky: a soft square sun of warm white-gold light with a gentle glow fading out around it, on pure black. Everything outside it stays pure black: the game adds this texture to the sky as light."
+    },
+    {
+      "target": "minecraft:environment/moon_phases",
+      "kind": "guided",
+      "brief": "The moon's eight phases in the guide's 4 by 2 grid: in each cell a small pale grey-blue moon with faint craters, its lit part matching that cell's phase in the guide exactly. No glow, haze or halo: the black is pure black right up to each moon's edge, because the sky draws each cell as a square and adds it as light."
+    },
+    {
+      "target": "minecraft:environment/rain",
+      "kind": "guided",
+      "brief": "Falling rain: thin translucent blue-grey streaks, sparse and vertical, exactly where the guide draws them and nowhere else.",
+      "rejected": "Dec 26: fewer and fainter streaks than the game's. The game's stays."
+    },
+    {
+      "target": "minecraft:environment/snow",
+      "kind": "guided",
+      "brief": "Falling snow: small soft white snowflakes, sparse, exactly where the guide puts them and nowhere else.",
+      "rejected": "Dec 26: about 15 flakes where the game has about 100; snowfall would thin out. The game's stays."
+    },
+    {
+      "target": "minecraft:environment/end_sky",
+      "kind": "tile",
+      "brief": "The End's sky: a dark, dusty violet-grey haze of fine speckled grain, even all over, with no shapes, stars or marks standing out."
+    },
+    {
+      "target": "minecraft:entity/beacon_beam",
+      "kind": "tile",
+      "brief": "A beam of light: soft streaks of pale, almost white light running straight from top to bottom, faintly brighter in fine lines, near-neutral grey so the game can tint it any colour, even all over."
+    },
+    {
+      "target": "minecraft:entity/end_gateway_beam",
+      "kind": "tile",
+      "brief": "A beam of light from an end gateway: soft streaks of pale white light with a faint violet cast, running straight from top to bottom, faintly brighter in fine lines, even all over."
+    },
+    {
+      "target": "minecraft:entity/projectiles/wind_charge",
+      "kind": "guided",
+      "brief": "A wind charge: swirling translucent pale blue-white gusts of air, the wisps exactly where the guide's lines run, on each face of its layout."
+    },
+    {
+      "target": "minecraft:entity/shulker/spark",
+      "kind": "guided",
+      "brief": "A shulker's bullet: a small floating shell of pale yellow with purple-magenta markings, on each face of the guide's layout where it places them."
+    },
+    {
+      "target": "minecraft:entity/projectiles/arrow",
+      "kind": "guided",
+      "sheet": "environment-small",
+      "grid": "3x3",
+      "canvas": "2048x2048",
+      "brief": "An arrow in the guide's layout: a wooden shaft, a grey flint head and white fletching, crisp and small."
+    },
+    {
+      "target": "minecraft:entity/projectiles/spectral_arrow",
+      "kind": "guided",
+      "sheet": "environment-small",
+      "grid": "3x3",
+      "canvas": "2048x2048",
+      "brief": "A spectral arrow in the guide's layout: a glowing golden arrow, gold shaft and head with bright yellow fletching."
+    },
+    {
+      "target": "minecraft:entity/projectiles/tipped_arrow",
+      "kind": "guided",
+      "sheet": "environment-small",
+      "grid": "3x3",
+      "canvas": "2048x2048",
+      "brief": "The head of a tipped arrow, where the guide places it: pale grey-white, so the game can tint it with the potion's colour."
+    },
+    {
+      "target": "minecraft:entity/fishing_hook",
+      "kind": "guided",
+      "sheet": "environment-small",
+      "grid": "3x3",
+      "canvas": "2048x2048",
+      "brief": "A fishing bobber: a red and white float with a dark hook below it, small and crisp."
+    },
+    {
+      "target": "minecraft:entity/lead_knot",
+      "kind": "guided",
+      "sheet": "environment-small",
+      "grid": "3x3",
+      "canvas": "2048x2048",
+      "brief": "A lead's knot in the guide's layout: thick brown rope wound tightly into a knot."
+    },
+    {
+      "target": "minecraft:entity/enderdragon/dragon_fireball",
+      "kind": "guided",
+      "sheet": "environment-small",
+      "grid": "3x3",
+      "canvas": "2048x2048",
+      "brief": "The ender dragon's fireball: a dark purple-grey ball with glowing magenta and violet cracks."
+    },
+    {
+      "target": "minecraft:entity/experience_orb",
+      "kind": "guided",
+      "sheet": "environment-small",
+      "grid": "3x3",
+      "canvas": "2048x2048",
+      "brief": "Experience orbs: sixteen glowing orbs growing in size, each exactly where the guide puts it, pale grey-white with a warm bright centre; the game tints them green and yellow."
+    }
+  ]
+}

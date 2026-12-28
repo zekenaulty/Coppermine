@@ -18,6 +18,8 @@ import time
 import zipfile
 import zlib
 
+from canvas_publish import vanilla_font
+
 # Mojang 1.21.1 client object and independent hash of the verified download.
 CLIENT_URL = "https://piston-data.mojang.com/v1/objects/30c73b1c5da787909b2f73340419fdf13b9def88/client.jar"
 CLIENT_SHA256 = "499f6897d1837516680f3114072d8106e11c9adcd933fe5cf051b551089b0c99"
@@ -145,7 +147,7 @@ def check_animation(archive, name, animation):
         require(type(frame) is int and 0 <= frame < count, f"Invalid frame in {name}")
 
 
-def inspect_zip(path):
+def inspect_zip(path, *, size=None):
     entries = {}
     with zipfile.ZipFile(path) as archive:
         for item in archive.infolist():
@@ -160,7 +162,8 @@ def inspect_zip(path):
                 meta = json.loads(data)
                 if "animation" in meta:
                     check_animation(archive, name, meta["animation"])
-        require(set(LICENSES) <= entries.keys(), "Missing font licences")
+        if not vanilla_font(entries, size):
+            require(set(LICENSES) <= entries.keys(), "Missing font licences")
         require(json.loads(archive.read("pack.mcmeta"))["pack"]["pack_format"] == 34, "Unexpected pack format")
         for namespace in ("coppermine", "minecraft", "create"):
             require(any(n.startswith(f"assets/{namespace}/textures/") and n.endswith(".png") for n in entries),
@@ -168,7 +171,7 @@ def inspect_zip(path):
     return entries
 
 
-def package(folder, target):
+def package(folder, target, *, size=None):
     # Set metadata once instead of recompressing the packer's timestamped ZIP.
     expected = {}
     with zipfile.ZipFile(target, "x", zipfile.ZIP_DEFLATED) as archive:
@@ -184,7 +187,7 @@ def package(folder, target):
             expected[name] = hashlib.sha256(data).hexdigest()
             archive.writestr(zipfile.ZipInfo(name), data, compress_type=zipfile.ZIP_DEFLATED)
     require(target.stat().st_size < 2 * 1024**3, "ZIP exceeds GitHub release asset limit")
-    actual = inspect_zip(target)
+    actual = inspect_zip(target, size=size)
     require(actual == expected, "ZIP does not match the generated edition")
     return actual
 
@@ -197,7 +200,9 @@ def edition(run, recipe, size, output, work):
     print(log, flush=True)
     require("GUI atlas: every sprite fits" in log.splitlines(), "Missing or failed GUI atlas check")
     fallbacks = vanilla_fallbacks(folder)
-    entries = package(folder, path)
+    entries = package(folder, path, size=size)
+    if vanilla_font(entries, size):
+        fallbacks.append("assets/minecraft/font/include/default.json")
     audit = work / "audit.json"
     run("copper_canvas", "audit", folder, "--zip", path, "--json", audit)
     report = read(audit)

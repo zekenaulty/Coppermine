@@ -1,0 +1,56 @@
+{
+  "asset": "minecraft:entity/chest/normal",
+  "name": "Normal",
+  "family": "architecture.models",
+  "materials": [
+    "honey_oak",
+    "forged_iron"
+  ],
+  "identity": "A standard single chest, front-facing as a hinged storage box with a raised lid, a central iron lock, and a wider wooden base. The texture is laid out as separate lid, lock, and bottom box parts that together read as a closed chest.",
+  "art_direction": {
+    "composition": "Paint it as a sturdy hand-built storage chest with warm honey-oak boards and a dark iron lock plate. Keep the lid visually distinct from the lower chest, with the lock centered on the front face and the lid’s top and front surfaces clearly separated by the opening seam.",
+    "palette": "Warm amber-brown wood with darker brown recesses and a small cool iron accent. Use soft amber highlights on raised board edges, deeper umber in joints, and a muted graphite-silver lock.",
+    "details": "Give the wood fine plank grain, subtle end-fibre hints, and darker seams where boards meet. The lock should feel forged and slightly worn, with crisp metal edges and a compact, functional silhouette.",
+    "character": "A practical frontier chest with a neat, workmanlike finish: durable, slightly weathered, and built to look dependable rather than ornate.",
+    "surface_treatment": "Use chunky board facets and clear joint lines, but keep the forms compact and readable at inventory scale.",
+    "metal_finish": "Make the lock the only bright cold accent, with a slightly polished center and darker sheltered corners."
+  },
+  "preserve": [
+    "Single chest silhouette with a raised lid above a lower body.",
+    "Central lock on the front of the lid/body alignment, exactly where the original places it.",
+    "Separate painted parts for lid, lock, and bottom with the chest's original orientation and proportions.",
+    "No added openings, handles, hinges, labels, or extra fittings beyond the chest's original layout."
+  ],
+  "avoid": [
+    "Do not turn it into a barrel, crate, cabinet, or metal box.",
+    "Do not add extra latches, corner plates, straps, or decorative motifs not present in the sprite.",
+    "Do not change the chest into an open container or alter the lid closure state."
+  ],
+  "faces": {
+    "minecraft:entity/chest/normal": {
+      "part": "lid",
+      "direction": "The lid paint shows the top and front of the upper box as warm honey-oak planks with darker seams, a darker leftward shadow mass, and a brighter amber right face; the lid remains a solid closed cap with no opening visible. By part: lid: The lid is the upper wooden chest half, painted as stacked honey-oak boards with a closed, solid cap and clear front edge; lock: The lock is the central forged-iron clasp, a small hardware piece with worn silver-grey highlights and dark recesses; bottom: The bottom is the lower wooden storage body, painted as the main chest volume with plank faces and darker seams."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "f3c6004cbb43794eb816215551a84c7aec6f282bcf63fcabc1b275a3d72b2469",
+    "suggested_materials": [],
+    "generated": {
+      "family": "ce3c7fe53f8ce5a9de11a0c8a7cecc39a27d88fd447c072d6413db182e3b8857",
+      "materials": "367af44cb9404f41c0a1940bc98372f3b5b7425f1174b9fa03313553f4ffc07b",
+      "identity": "3ecb19b1d4f4f68f92114bcb4b23595ed9d5187d941e56a12bc15d3d26ea06d7",
+      "art_direction": "5316807bc398c7861a1c3eee004f837ee592dd4fed9f4eda082fdef126cf55a0",
+      "preserve": "4ee721b7ebf27085559a35d21de7b7dba2ac841948c87e679481a2e9fc601d0e",
+      "avoid": "6604796667f0dfead5957e61c8cb69e4254879c18b2d3695ad2a734ac3fedadf",
+      "faces": "783c6cdb41ee3112644d6aeaca2bcaada4c6992191f5865fb88454213f0b32ea",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

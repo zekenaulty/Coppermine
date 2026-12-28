@@ -1,0 +1,56 @@
+{
+  "asset": "minecraft:block/crimson_roots",
+  "name": "Crimson Roots",
+  "family": "flora.plants",
+  "materials": [
+    "organic"
+  ],
+  "identity": "A small tangle of crimson roots, shown as a cut-out tuft with branching, angular stems and thin offshoots crossing through the center. It reads as a plant sprite with transparent empty space around the roots and no pot, base, or ground contact.",
+  "art_direction": {
+    "composition": "Paint it as a compact, irregular root cluster with several upright and leaning tendrils that overlap in a loose knot. Keep the silhouette airy and jagged, with the roots filling only the central mass and the empty spaces between limbs staying open.",
+    "palette": "Deep crimson, wine red, and dark burgundy with a few brighter scarlet accents, all on a transparent background. Use heavier shadow in the inner overlaps and slightly lighter tips to keep the tuft legible.",
+    "details": "The sprite should show multiple thin root strands of uneven thickness, some ending in blunt tips and some splitting as they rise. Use simple faceted shading and a few darker seams to suggest depth without adding leaves, flowers, or a bulb.",
+    "character": "Make it look dry, wiry, and subterranean rather than lush, with a slightly spiky, mineral-laced feel. The mood should be strange and Nether-like, but still clearly a humble plant sprout rather than a decorative flourish.",
+    "silhouette": "Keep the mass compact and vertically biased, with little offshoots breaking the outline instead of a smooth rounded clump.",
+    "shading": "Group the shading into a few bold shadow shapes tucked under overlaps, leaving many surfaces as flat colored planes."
+  },
+  "preserve": [
+    "A single transparent plant sprite with no container or background.",
+    "The roots are centered and occupy most of the middle area, with branching strands extending outward.",
+    "The object remains recognisable as crimson roots, not a flower or vine."
+  ],
+  "avoid": [
+    "No pot, soil patch, or planted base.",
+    "No leaves, petals, blossoms, or berries.",
+    "No added fire, glow, or mechanical parts."
+  ],
+  "faces": {
+    "minecraft:block/crimson_roots": {
+      "part": "whole root tuft",
+      "direction": "The full sprite is a compact tangle of crimson root strands, with a few thicker central stems and thinner branching offshoots around them, all cut out against transparency."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "ca4c10629d6514a640b7ce58951bd643e362d8badc0502ea023365d5b85afe1c",
+    "suggested_materials": [
+      "nether_organic"
+    ],
+    "generated": {
+      "family": "f617b09d96a69b974775be3dbff4764fd6d54f7767c4fa8844dab519b1f83f4d",
+      "materials": "2ad15e2361d7e15e21eea0c46223c7ed112e77afa6196affed26e0d8bd363dc7",
+      "identity": "888d17e49f2d30dde524253298d39d264c4cc05a3b0c61a47e860be59c9dee2f",
+      "art_direction": "b7b1ac8a40264266aaff372d73b369b982e7af5ab6e9b8b1ec272a484f59dc69",
+      "preserve": "7705cb14a3c501a9e4571578fa4e124982c034917afd7dccc9ccac01e5d7fe55",
+      "avoid": "432fc0fa2fa0db498434e2fb225b917e4aeea478f7109aaf349ea445fe15244b",
+      "faces": "8d6e7241756ca015d6fee454ccbb0f95272e4ba174c9eb923d0c6f2558ad1ae7",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

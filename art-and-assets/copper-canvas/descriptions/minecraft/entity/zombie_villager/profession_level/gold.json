@@ -1,0 +1,56 @@
+{
+  "asset": "minecraft:entity/zombie_villager/profession_level/gold",
+  "name": "Gold",
+  "family": "creatures.folk",
+  "materials": [
+    "wool"
+  ],
+  "identity": "Zombie villager profession overlay for the gold tier, painting only the robe layer over the base villager skin.",
+  "art_direction": {
+    "composition": "A very sparse robe accent with most of the texture left empty, so the layer reads as a tiny golden profession marking rather than a full garment. Keep the gold-tier robe pieces compact and simple, with clean flat edges and a restrained cloth feel.",
+    "palette": "Bright gold-yellow with pale cream highlights and warmer yellow midtones, using only a tiny patch of contrast against empty transparency.",
+    "details": "The layer should stay minimal and readable at a glance, with no added body parts, no extra trim, and no new symbols beyond the robe’s small painted area. Preserve the impression of a simple profession robe overlay, lightly shaded and neatly cut.",
+    "character": "Plain, official, and modestly celebratory, like a small stitched badge of rank on an otherwise unchanged villager robe.",
+    "silhouette": "Keep the robe overlay tiny and unobtrusive, with the rest of the skin transparent.",
+    "finish": "Paint it as soft cloth with gentle shading, not as metal or ornament."
+  },
+  "preserve": [
+    "This is a zombie villager profession-level overlay, not a full character skin.",
+    "Only the robe layer is painted; the base zombie villager skin remains separate.",
+    "The texture is almost entirely transparent, with only a very small robe marking visible."
+  ],
+  "avoid": [
+    "Adding any helmet, sleeves, legs, head features, or other body coverage.",
+    "Turning the robe into a large patterned garment or filling the whole canvas.",
+    "Introducing text, insignia, tools, belts, buttons, or hard armor details."
+  ],
+  "faces": {
+    "minecraft:entity/zombie_villager/profession_level/gold": {
+      "part": "robe",
+      "direction": "A tiny robe overlay patch in gold-yellow cloth with pale cream highlights and a slightly warmer yellow shadow, isolated on transparent space and sized like a small profession accent. By part: robe: A minimal gold-tier robe accent, painted as a small cloth marking with bright yellow-gold tones and light cream highlights, while the rest of the garment layer stays empty."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "22412e28f2004dfc2c557c1ff70380813e9865fb784915ae52e3651a62700c7e",
+    "suggested_materials": [
+      "cloth"
+    ],
+    "generated": {
+      "family": "8c6cfbe9005638c555a2ae2fb007d583396ec618959c09c5b9060d6dfcd3c63a",
+      "materials": "3d3222707171738e85aacb6e316b1f413169d8937bf7e40250fd7884e9814d8e",
+      "identity": "30180a8d8f26e4980bfc341bf089de459278bd6f4e774ff53d22a37e954fdc78",
+      "art_direction": "cabeef2ed3343c503452b3366d63969f6e8488a59d54f876ac90b8ffa1c6b2ad",
+      "preserve": "ee73953cd5a8bf554b79832cdf318228d6d151becef6d39d78bc554cfa069e79",
+      "avoid": "08c216c9c223282e5aa619b7c30868e479cab915292086d9a8f4c97cc774790b",
+      "faces": "04bc872fa5faa5b67f7ca0397e9df352e6b127bdc4e011d14c8fda5b23b57085",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

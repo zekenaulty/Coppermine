@@ -1,0 +1,70 @@
+{
+  "asset": "coppermine:block/gold_barrel",
+  "name": "Gold Barrel",
+  "family": "architecture.metal",
+  "materials": [
+    "gold",
+    "honey_oak",
+    "iron"
+  ],
+  "identity": "A gold barrel: a wooden storage barrel wrapped in bright gold trim, with a flat circular top, a plain circular bottom, and a banded side.",
+  "art_direction": {
+    "composition": "Make the barrel read as a compact cylinder with a warm wood body and thick golden bands. Keep the top and bottom as separate circular caps, while the side stays mostly plank-like and vertically sided beneath the hoops.",
+    "palette": "Rich yellow gold against warm brown timber, with darker amber shadows in the wood and small cool grey metal accents. The overall feel should be bright, valuable, and slightly industrial rather than ornate.",
+    "details": "The side face shows horizontal gold hoops bracing the barrel’s staves, with wood slats visible between them and no opening. The top face is a flat wooden lid framed by gold, and the bottom face is a simpler circular base with the same gold-framed construction.",
+    "character": "A sturdy treasure-cask look: practical storage turned luxurious by heavy gilded fittings and crisp metal bands.",
+    "metal_finish": "Paint the gold as polished but not mirror-bright, with darker seams and slightly worn raised edges where hands would touch it.",
+    "wood_grain": "Keep the wood body plain and functional, with straight grain and broad stave shapes rather than decorative carving."
+  },
+  "preserve": [
+    "Readably barrel-shaped storage block.",
+    "Gold bands stay in their original positions around the side and on the circular rims.",
+    "Top remains a closed lid; bottom remains a solid base.",
+    "No extra holes, latches, handles, or ports are added."
+  ],
+  "avoid": [
+    "Do not turn the top into an opening or reveal contents.",
+    "Do not add straps, hinges, or extra fittings not present in the sprites.",
+    "Do not make the gold look like cloth, leather, or brass."
+  ],
+  "faces": {
+    "coppermine:block/storage/gold_barrel_bottom": {
+      "part": "Bottom",
+      "direction": "The circular underside cap: a solid wood base bordered by a gold rim, with the center kept plain and closed."
+    },
+    "coppermine:block/storage/gold_barrel_side": {
+      "part": "Side",
+      "direction": "The barrel body: vertical wooden staves broken by wide gold hoops, with the bands reading as bright metal straps across the middle and lower sections."
+    },
+    "coppermine:block/storage/gold_barrel_top": {
+      "part": "Top",
+      "direction": "The circular lid: a closed wooden top framed by gold edging, with a flat central panel and no opening or insert."
+    }
+  },
+  "shared": [
+    "minecraft:block/barrel_bottom",
+    "minecraft:block/barrel_side",
+    "minecraft:block/barrel_top",
+    "minecraft:block/barrel_top_open"
+  ],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "3840fce4e818e9c0d049ed724bc1f3c005c23027e391b21915ce717d38879429",
+    "suggested_materials": [],
+    "generated": {
+      "family": "23e1e3d8a77796d09f8c1cee376379cdc5aad19d13283131117c67701db738ed",
+      "materials": "30c0022f35201861a586dc1d3a0ad6a45c4344d56301078e4904466681cee1f5",
+      "identity": "fdd4238d67879c9370c59a0740841b16837c659a661d876cfe95c4414e7927d4",
+      "art_direction": "43b253e09248021c8ccfd4ae82632ffc729156f314bb991133585ac6a68e0d79",
+      "preserve": "f7b12bcf81c24298c6f7931f11a0debd1c596874b9ca41ecb5f2487fe34a60ee",
+      "avoid": "7607fbe702666f44db140999ca61d9297f5137024b8e1d08f69050887bac37d1",
+      "faces": "db7e692610e432a69b085fe2e16a834be8a0f811581070e519b25300d6353bdb",
+      "shared": "447ff836e88f57073ecaae397a9f1138fa5be8dce5141d399f04b83e31320942",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

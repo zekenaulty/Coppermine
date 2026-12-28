@@ -1,0 +1,62 @@
+{
+  "asset": "create:block/observer_box",
+  "name": "Observer Box",
+  "family": "mechanisms.redstone",
+  "materials": [
+    "iron",
+    "redstone",
+    "stone"
+  ],
+  "identity": "A compact square observer box made of dark metal casing with a central red observation slit and a smaller pale panel below it. The face is framed by a thin brow and base strip, and the whole block reads as a machine module with one front-facing aperture-like band and one lower inset panel.",
+  "art_direction": {
+    "composition": "Build the face as a heavy dark metal housing with a recessed red center band and a quieter grey lower panel, keeping the blocky symmetry and straight-edged frame. Use bold shadow blocks only at the top lip, the central recess, and the lower ledge.",
+    "palette": "Muted charcoal and blue-grey metal with a deep crimson middle, plus a slightly warmer brown-grey trim at the extreme top and bottom. Keep the red band saturated and the rest restrained, with small bright worn edges rather than broad highlights.",
+    "details": "The sprite shows a flat front panel with a thick dark frame, a horizontal red core across the middle, and a plain square lower field beneath it. Preserve the clean mechanical stack of top trim, central slot, and lower plate with no extra vents or fittings.",
+    "character": "Sturdy, vigilant, and compact, like a sealed sensor unit in a clockwork workshop. It should feel precise and slightly severe rather than decorative.",
+    "surface_treatment": "Paint the metal in matte planes with subtle edge wear and tiny brighter nicks where corners catch light.",
+    "readability": "Keep the red center band clearly distinct from the surrounding shell so the observer state is legible at a glance."
+  },
+  "preserve": [
+    "Square, centered block silhouette.",
+    "Dark outer frame surrounding the face.",
+    "Horizontal red middle band.",
+    "Lower pale-grey inset panel.",
+    "Top and bottom trim bars in place and proportion.",
+    "No new openings, tubes, lenses, or side fittings."
+  ],
+  "avoid": [
+    "Round dials or glass eyes.",
+    "Extra seams that suggest separate doors or drawers.",
+    "Bright ornamental brass or exposed machinery.",
+    "Perspective shading or a 3D bevel that changes the flat front layout."
+  ],
+  "faces": {
+    "create:block/observer_box": {
+      "part": "single front and side face atlas",
+      "direction": "A dark metal shell fills the square, with a brown-grey top strip, a charcoal upper field, a deep red horizontal band across the middle, and a lighter grey lower panel framed by darker borders. The surface reads as a sealed observer housing with crisp blocky edges and no visible opening, only the central red sensor band and the lower inset plate."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "60961ec71464b012f5e36c22becd9f49468afa988768441858768f2a3ac1f3d7",
+    "suggested_materials": [
+      "darkened_steel"
+    ],
+    "generated": {
+      "family": "7c055a1d8651cc24599ef889ba5934f9b584e8524a14e478f0828d4ecde09d06",
+      "materials": "efad0e97d31da249b277842ce25c17f19687591c9c0024e92fa70a2371c7bc84",
+      "identity": "f24c5dd7fd1055820cb4cf8798f71e1dc0cea63b11871d3d6bf31f5a0311531f",
+      "art_direction": "bf73c16cea3f47f73bfebf212c4190bceaa61c25311581f030cc64a05ebd2b5e",
+      "preserve": "f67d8a784844e600aba9dc57b7e271082fa6513a707453203e85dc5f1d2d0bf7",
+      "avoid": "9693c83658eaf18f09a7231c1d4e573bb6ad0b7f0f1e999be17d415b8f8a300c",
+      "faces": "5b3b49795182f50bacd0e8a08f351f426b4c3bb2ae19b4396b4625332e1d0a1c",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

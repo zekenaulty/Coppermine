@@ -1,0 +1,59 @@
+{
+  "asset": "create:block/vault/vault_side_medium",
+  "name": "Vault Side Medium",
+  "family": "architecture.metal",
+  "materials": [
+    "iron",
+    "andesite_alloy"
+  ],
+  "identity": "A medium vault side panel: a tall rectangular blue-grey metal face with a central vertical seam, paired pale latch bars on the left half, and two small round fasteners on the right half, with thin bright trim bands near the top and bottom. It reads as a reinforced mechanical storage side, not an openable front.",
+  "art_direction": {
+    "composition": "Keep the panel flat and orthographic, with the left strip carrying the paired latch bars and the right field staying cleaner and more open. Use broad matte metal planes, crisp chamfered edges, and restrained highlights to suggest weight and precision.",
+    "palette": "Cool blue-grey iron with pale alloy accents, faint steel-blue shadows, and small bright worn edges on raised metal. The trim bands should stay lighter and slightly greener-grey than the main body.",
+    "details": "The left section shows two slim vertical pale bars joined by small square end blocks, while the rest of the face is broken by a central seam and two modest circular studs on the right. The upper and lower edge bands are narrow, layered metal trims with subtle stepped grooves.",
+    "character": "Sturdy, engineered, and slightly austere, like a vault built for secure clockwork storage. The finish should feel used but cared for, with polished contact points and quiet industrial confidence.",
+    "surface_treatment": "Use fine vertical brushing in the main fields and stronger ink at overlaps, with only a few small worn nicks on edges.",
+    "geometry_read": "Keep the latch assembly clearly inset on the left half and the right half comparatively plain so the side remains readable at a glance."
+  },
+  "preserve": [
+    "Tall rectangular side-panel silhouette.",
+    "Central vertical division between the left latch section and the simpler right field.",
+    "Two small round fasteners on the right half, one above the other.",
+    "Paired vertical latch bars with square end fittings on the left half.",
+    "Thin bright trim bands near the top and bottom edges."
+  ],
+  "avoid": [
+    "Adding windows, grilles, handles, openings, or extra fittings not shown.",
+    "Turning the latch bars into a door hinge or a decorative stripe.",
+    "Introducing wood, glass, or exposed interior parts."
+  ],
+  "faces": {
+    "create:block/vault/vault_side_medium": {
+      "part": "left latch section",
+      "direction": "A narrow vertical hardware strip with two pale parallel bars, capped by small square blocks at top and bottom, set into the blue-grey metal face."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The exact mechanism implied by the left-side bars is unclear; treat them as fixed latch hardware rather than a movable handle."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "e47cddea731f80817a7ddcd08874b3601049d8e14737510d1c543d16deb1324d",
+    "suggested_materials": [],
+    "generated": {
+      "family": "23e1e3d8a77796d09f8c1cee376379cdc5aad19d13283131117c67701db738ed",
+      "materials": "532011347486758a892b74f17f00dddc2c4f1b1d62e70d1899d34f61bfa848d5",
+      "identity": "b61976e8a4de6ae3e45be3be5791d7b8341947083bb135d33585b0246cb138a1",
+      "art_direction": "0954243911e21e76a3fc7f0cf06963d20ff26e5f0cfa2e60dc9b839c8e67d767",
+      "preserve": "245b2ae2d78d108417954b478ba80e4fe8634abf73be8d5aeb7129db982b90c2",
+      "avoid": "ed8e990d08ed8154004751a9c080a5064d93ff6867f837d0c8a322905a0df950",
+      "faces": "21e1a4407627bf72890d8135f1460a243256f90359a858a551151eb3cf28d1ff",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f2b7fecdc13935755d91263cf8006e4dc0263914d2f3cd03c91368b3ee34170"
+    }
+  }
+}

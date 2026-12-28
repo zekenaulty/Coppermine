@@ -1,0 +1,58 @@
+{
+  "asset": "minecraft:item/heart_of_the_sea",
+  "name": "Heart of the Sea",
+  "family": "items.materials",
+  "materials": [
+    "crystal",
+    "glass"
+  ],
+  "identity": "A small faceted sea-charm shaped like a rounded cyan jewel, broad and domed on top with a darker base and a slightly indented lower edge. It reads as a single floating amulet-like object with no holes, handles, or separate mechanical parts.",
+  "art_direction": {
+    "composition": "Paint it as a compact gem form with blocky stepped facets: a wide upper cap, narrower middle band, and darker lower underside. Keep the silhouette symmetrical and centered, with the brightest plane on the upper front and the deepest shade tucked into the bottom and side facets.",
+    "palette": "Use saturated aqua, cyan, and teal with a deep blue-green shadow band underneath. Let the top planes stay luminous and glassy while the lower mass turns richer and darker, with only a few crisp highlights.",
+    "details": "The sprite should show a layered crystalline body made of broad flat facets rather than a smooth orb. Preserve the clear stepped outline and the dark underlip that makes it feel heavy and submerged.",
+    "character": "Give it a cool, precious, tide-polished feel, like a recovered relic from deep water. It should seem luminous but dense, with a quiet magical presence rather than sparkle overload.",
+    "lighting": "Use restrained specular highlights on the upper planes and a single darker contact shadow along the bottom edge to anchor the form."
+  },
+  "preserve": [
+    "Rounded jewel silhouette with a wide top and narrower base",
+    "Symmetrical, centered icon shape",
+    "Dark lower band/underside and darker side facets",
+    "No openings, fittings, or separate attachments"
+  ],
+  "avoid": [
+    "A star shape or spiky sea emblem",
+    "Metal framing, clasps, or chain loops",
+    "Transparent voids or cutout holes",
+    "Any text, symbols, or surface markings"
+  ],
+  "faces": {
+    "minecraft:item/heart_of_the_sea": {
+      "part": "main body",
+      "direction": "A centered faceted aqua gem with a broad domed top, stepped side planes, and a darker blue-green lower band that reads as the underside."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "84b2b68708ae474b0ca76e89ddba4f3bfc164b501d9b5d636013abb0008415a6",
+    "suggested_materials": [
+      "pearl"
+    ],
+    "generated": {
+      "family": "e88d53dd0f2c744db39f1e1f78b4f431256ef1acdae1b6a531a5ed8beca21e29",
+      "materials": "603424e4c333178154837758f62909c09b703ca3789593e73fa30d7c05330057",
+      "identity": "b85925ec1a4c4f8557b7828d6d054084105697895a04f14e850308fccec76f44",
+      "art_direction": "096ca7d7d9af5e88b1876fc4fcba97c8e62600b2cc42abb4c309f7a07eb1fd65",
+      "preserve": "d0a98861b5680c2056f139595733bbf7018cbf13a59bf0e9baf99dac3c7db1a7",
+      "avoid": "636f186ced3347ca51f7ee368f2584075caba13e01bf1aeaa8a62ca42e65f2c0",
+      "faces": "0c4344e94a9cbb135d8530ed41221eee1f8d6ab34fcf6a34ab2463238e312cce",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

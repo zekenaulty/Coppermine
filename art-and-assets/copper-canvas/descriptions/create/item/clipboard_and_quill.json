@@ -1,0 +1,60 @@
+{
+  "asset": "create:item/clipboard_and_quill",
+  "name": "Clipboard And Quill",
+  "family": "items.goods",
+  "materials": [
+    "paper",
+    "honey_oak",
+    "stained_timber",
+    "iron"
+  ],
+  "identity": "A handheld clipboard with a clipped sheet and a quill tucked across the top, shown as a compact angled inventory icon. The board is a rounded rectangle with a visible top clip and a diagonal writing implement layered over the paper.",
+  "art_direction": {
+    "composition": "Keep the clipboard as a warm wooden board holding a pale sheet, with the quill crossing the upper edge and the metal clip gripping the top. Preserve the chunky angled silhouette and the small protruding feather and clip shapes that make the item readable at a glance.",
+    "palette": "Cream paper, muted tan wood, soft grey metal, and a dark brown quill shaft with restrained warm shadows. Use a quiet, hand-painted finish with a few brighter paper catches and darker recesses where the clip overlaps the board.",
+    "details": "Paint the paper as a clean folded sheet with soft fibre texture and slightly uneven edges, while the board reads as smooth wood with modest grain and a darker beveled rim. The clip should be a small pale metal band at the top, and the quill should appear as a simple feathered writing tool crossing the upper left to center area.",
+    "character": "Practical and tidy, like a well-used field note kit or surveyor’s writing board. It should feel sturdy, lightly worn, and ready for quick jotting rather than formal decoration.",
+    "value_contrast": "Let the pale paper be the brightest mass, with the wood and quill framing it so the object reads instantly on dark inventory backgrounds.",
+    "edge_treatment": "Use crisp inked contours on the outer silhouette and softer interior shading on the paper and wood, with only small contact shadows under the clip and quill."
+  },
+  "preserve": [
+    "Clipboard silhouette with a rectangular board and visible top clip.",
+    "Quill laid diagonally across the face, attached near the top.",
+    "Single clear paper surface occupying most of the center.",
+    "No extra tools, straps, buttons, or functional openings added."
+  ],
+  "avoid": [
+    "Making it look like a book, tablet, or sealed case.",
+    "Adding text, markings, or decorative emblems on the paper.",
+    "Turning the clip or quill into oversized hardware."
+  ],
+  "faces": {
+    "create:item/clipboard_and_quill": {
+      "part": "main icon",
+      "direction": "A rounded wooden clipboard body fills most of the sprite, with a pale paper sheet centered on it and a small metal clip capping the top edge. A dark quill crosses diagonally over the upper half, with the feathered end and board corners peeking out around the silhouette."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "a49998694a164e909e351855ac505a7e3ce35c3edf71a8cfd3783de5a9557183",
+    "suggested_materials": [
+      "feather"
+    ],
+    "generated": {
+      "family": "8142ae713c28a08935652aaa62d5eb50946115cd67cc060f8a40bb7a3c0d728c",
+      "materials": "201a5cf4f9641899d0104828cbb0d41cfa114aedb5d2b1f04e4b67d2b3073dc7",
+      "identity": "6e69600198c203c5f27ab869c7482681ae21e41db8c5713bbe4f9155b583efb4",
+      "art_direction": "9af47fc463eb24b01eae7b3b716de7a3d62762668a15f3b7f78449577b223d4e",
+      "preserve": "79d0c6efec9ff6f1c41e484e2aae157107268cddd0d9a165bb0eeec33cc202f8",
+      "avoid": "e4ccb41ea0c248d0d37491292d537ea8bbb4479d30b4f87ef954a7b03a6c6043",
+      "faces": "a33e3a8d969ab97f033d09f26174a0be65f237628d63cd144d338655d5c443cc",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

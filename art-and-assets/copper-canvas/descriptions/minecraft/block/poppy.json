@@ -1,0 +1,59 @@
+{
+  "asset": "minecraft:block/poppy",
+  "name": "Poppy",
+  "family": "flora.plants",
+  "materials": [
+    "organic",
+    "foliage"
+  ],
+  "identity": "A single upright poppy flower sprite with a thin green stem and one small side leaf, topped by a simple red bloom on the block's upper half. The flower is cut out on transparency and reads as a small plant rather than a full clump or bouquet.",
+  "art_direction": {
+    "composition": "Keep the flower as a compact vertical silhouette: a narrow stem rising into a four-petal red head, with one short leaf jutting left from the lower stem. The bloom should stay centered near the top of the sprite with empty space around it.",
+    "palette": "Use a vivid poppy red for the petals, a deeper red-brown in the petal overlap and inner shadow, and a fresh medium green for stem and leaf with a slightly darker green in the shaded edge. Let the colours stay saturated and clean against transparency.",
+    "details": "Paint the petals as simple angular shapes with a darker central overlap and a small shadow block under the top petal. The stem is straight and slender, and the leaf is a small square-angled sprout with one darker underside.",
+    "character": "Bright, plain, and freshly cut, with a modest garden-flower feel rather than a decorative bouquet look.",
+    "shape_language": "Use crisp, block-friendly petal planes and a clean stem silhouette, with only mild softness at the edges.",
+    "lighting": "Keep the highlights minimal and local, with one or two darker shadow shapes to suggest volume without losing the flat icon read."
+  },
+  "preserve": [
+    "Single poppy flower only.",
+    "One upright stem.",
+    "One small leaf on the left side of the lower stem.",
+    "Red bloom positioned at the top of the sprite.",
+    "Transparent cutout background."
+  ],
+  "avoid": [
+    "Extra buds, thorns, roots, or potting soil.",
+    "A fuller stem cluster or multiple flowers.",
+    "Any vase, ground, or background setting."
+  ],
+  "faces": {
+    "minecraft:block/poppy": {
+      "part": "north, south, east, west",
+      "direction": "whole sprite as the plant silhouette"
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "c8d0bc8a988f04435a79770d3b74dcc8f84d4014f708a5d69118d2092cd9072c",
+    "suggested_materials": [
+      "petal"
+    ],
+    "generated": {
+      "family": "f617b09d96a69b974775be3dbff4764fd6d54f7767c4fa8844dab519b1f83f4d",
+      "materials": "775fe30ab48965955a57556ae62654eed960bb25eb0b207e5f33df86c1a26de3",
+      "identity": "f2f3180b5b470dbd8e2cc8cb954fb41131bf05ba3ed79e3f68231dbb52babac1",
+      "art_direction": "796ab3cfcaa37e5afc288a2a568ef0406c2130c63a8ba19fb941976828f73035",
+      "preserve": "e0d86a24cd20e3c69b9d1dba06a6e22feed38438ef89824141bcf27c696e25e1",
+      "avoid": "9fe704abd692ba0f1d66a7ad7bce21edcfd6b87037f94e66f3aceb9f3eb68faa",
+      "faces": "414e274a850818248e3623070ae136ad74f30b088177f08e080890979fdedb09",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

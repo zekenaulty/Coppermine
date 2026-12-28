@@ -1,0 +1,55 @@
+{
+  "asset": "minecraft:item/fermented_spider_eye",
+  "name": "Fermented Spider Eye",
+  "family": "items.food",
+  "materials": [
+    "organic"
+  ],
+  "identity": "A single fermented spider eye: a round, dark red organic eye with a pale central gleam and four short spider-like leg nubs around it, floating on transparency.",
+  "art_direction": {
+    "composition": "Keep the sprite as a compact, lumpy orb with the little protruding leg tips and the small light-reflecting spot near the upper-left of the body. The silhouette should stay asymmetrical and slightly menacing, with no extra parts or container.",
+    "palette": "Deep burgundy and oxblood for the body, with a muted pink-beige highlight and a darker wine shadow in the folds. Keep the colour saturation rich but earthy, with only a tiny bright accent on the eye’s sheen.",
+    "details": "Paint the surface as slick, moist organic matter with faceted shading and a few darker creases where the leg stubs tuck in. The overall read should be poisonous and fleshy rather than glossy glass or polished gem.",
+    "character": "Unsettling, rotten, and alchemical, like a tainted ingredient preserved in a witch’s pantry.",
+    "lighting": "Use a small, controlled highlight rather than a strong shine; the eye should feel damp, not reflective.",
+    "shape": "Preserve the uneven spider-eye silhouette and the short appendages, since they are the main recognisable cues."
+  },
+  "preserve": [
+    "Round central eye body",
+    "Four short leg-like protrusions around the body",
+    "Small pale highlight on the upper-left area",
+    "Transparent background around the item"
+  ],
+  "avoid": [
+    "Adding a socket, pupil ring, or extra facial features",
+    "Turning it into a gemstone, fruit, or mechanical part",
+    "Making the silhouette symmetrical or perfectly circular"
+  ],
+  "faces": {
+    "minecraft:item/fermented_spider_eye": {
+      "part": "inventory icon",
+      "direction": "A compact red eye-body with four stubby leg protrusions, shaded with a pale top-left gleam and darker tucked-in folds. The sprite is a single organic object on transparency, with no opening or separate hardware."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "9628b23dd6867d892fc520f03b61a3d633cc5ec73ee43ea951d3738a2fdeefdf",
+    "suggested_materials": [],
+    "generated": {
+      "family": "eb328c80b2b4dc64099bf4dd055eb8b728ef6b2b590117e117bea7673a0a96d1",
+      "materials": "2ad15e2361d7e15e21eea0c46223c7ed112e77afa6196affed26e0d8bd363dc7",
+      "identity": "5905665ff21b288dec19a97e090c2d788fa3264b14434513fa7cd75d3478977c",
+      "art_direction": "641b0372f57524cf5b647720ee14ac390f2cfb45aa100bf87be7b16d6d6c5975",
+      "preserve": "755ffaf3c4255da61035d6bb551337bae1ceaee9195f9c833b00db541b0638a4",
+      "avoid": "ce2a23180105614038c1fff20c254f61e5d40da89ba9d5cf0cf5049ef8e6446f",
+      "faces": "8680bed58e5ac485ec6434ecff4909cc579e3392a697d4b4144b9bd023ccc3ca",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "asset": "minecraft:item/potato",
+  "name": "Potato",
+  "family": "items.food",
+  "materials": [
+    "organic"
+  ],
+  "identity": "A single raw potato seen as an inventory item, a small irregular oval tuber with a broader left end and a narrower right end. It has no stalk, cut face, peel opening, or extra parts; the silhouette is the only recognisable state cue.",
+  "art_direction": {
+    "composition": "A compact chunky potato with rounded facets, one side slightly flatter and the far end tapering subtly. Keep the simple tilted bulk and uneven edges, with no added garnish or background.",
+    "palette": "Warm earthy ochres and golden tan with a few muted brown shadows and one paler highlight plane. The colour should feel fresh, dry, and appetising rather than muddy.",
+    "details": "Paint a smooth but slightly bumpy skin with soft patchy shading and a few darker edge planes where the form turns away. Use small angular value breaks to suggest the lumpy surface, not visible pores or cuts.",
+    "character": "Plain, humble, and freshly dug, with a sturdy rustic feel. It should read immediately as a basic potato ingredient.",
+    "lighting": "Keep the light even and direct, with only tiny contact shadows tucked into the lower edges.",
+    "shape_language": "Preserve the squat, asymmetrical mass and the slight notch-like irregularities along the outline."
+  },
+  "preserve": [
+    "Single whole potato item, no slicing or sprouting.",
+    "Overall oval tuber silhouette with a wider left end and narrower right end.",
+    "Simple inventory-icon orientation and compact size."
+  ],
+  "avoid": [
+    "Any visible eyes, sprouts, roots, dirt clumps, or cut surfaces.",
+    "Any container, plate, stem, or other added object.",
+    "Glossy skin or strong specular shine."
+  ],
+  "faces": {
+    "minecraft:item/potato": {
+      "part": "inventory icon body",
+      "direction": "A small asymmetrical potato rendered as a single chunky tuber, with a lighter central plane, darker lower-left and right-edge shadow blocks, and a slightly squared top contour. The sprite shows only the potato itself against transparency, with no opening, glass, or fire."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "fb4ea2f1b4aa89ef753a1bd36d667f1f68b5e82e554d348e38fcd422b1c2a91e",
+    "suggested_materials": [],
+    "generated": {
+      "family": "eb328c80b2b4dc64099bf4dd055eb8b728ef6b2b590117e117bea7673a0a96d1",
+      "materials": "2ad15e2361d7e15e21eea0c46223c7ed112e77afa6196affed26e0d8bd363dc7",
+      "identity": "6f28427f26f4e823b05f40104c0b8a3ad1638aad0a461e1127574c3e6df06692",
+      "art_direction": "48f9c4ab8b56cdd359ec50d9963af0d3815f23c7e20bba9c1b75dce4287c3597",
+      "preserve": "80bc18c6bfbcaeb7874ee84c79283156ee78f8c7cb8d397f92d2062ce162787f",
+      "avoid": "3fbae993add8d858f940886980fc71cf3db2945fea0ebee5e0120f6e5b2e1242",
+      "faces": "07858b91119feaea9e170caea5c90f1f10bcb21176d43b0be306a94cf25eb22c",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

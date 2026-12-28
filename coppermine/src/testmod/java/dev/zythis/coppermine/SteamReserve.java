@@ -25,6 +25,13 @@ final class SteamReserve {
         this.cell = cell;
     }
 
+    // Only the opt-in one-batch fixture calls this after matching its paid checkpoint.
+    static SteamReserve resume(InsulatedThermalCellEntity cell, int unspent) {
+        var reserve = new SteamReserve(cell);
+        reserve.steam = unspent;
+        return reserve;
+    }
+
     int water() { return water; }
     int steam() { return steam; }
 
