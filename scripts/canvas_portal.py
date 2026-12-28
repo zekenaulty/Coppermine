@@ -1,4 +1,4 @@
-"""Make a reversible gate-top add-on from an unpacked Copper & Canvas Test 28 edition (#721)."""
+"""Gate motion for Copper & Canvas editions and standalone trials of the original strip (#721)."""
 
 import argparse
 from hashlib import sha256
@@ -50,23 +50,32 @@ def compose(frames, mode):
     return result, order
 
 
+class UnreviewedStrip(ValueError):
+    """The approved phase alignment does not apply to this painting or timeline."""
+
+
+def render(strip, meta, mode):
+    """Share the exact reviewed animation between the full pack and the trial add-on."""
+    if meta.get("animation") != {}:
+        raise UnreviewedStrip("Expected Test 28's default one-tick animation")
+    size = strip.width
+    if size not in STRIPS or strip.height != 32 * size or strip.mode != "RGBA":
+        raise UnreviewedStrip("Expected 32 square RGBA frames at 16, 32, 64 or 128 px")
+    if sha256(strip.tobytes()).hexdigest() != STRIPS[size]:
+        raise UnreviewedStrip("Unrecognized gate painting. Check the Test 28 edition and frame alignment.")
+    frames = np.asarray(strip).reshape(32, size, size, 4)
+    result, order = compose(frames, mode)
+    return Image.fromarray(result.reshape(32 * size, size, 4)), {**meta, "animation": {"frames": order}}
+
+
 def build(pack, output, mode):
     """Read one reviewed strip. Write a new three-entry ZIP, leaving the input alone."""
     meta = json.loads((pack / (TOP + ".mcmeta")).read_text(encoding="utf-8-sig"))
-    if meta.get("animation") != {}:
-        raise ValueError("Expected Test 28's default one-tick animation")
     with Image.open(pack / TOP) as strip:
-        size = strip.width
-        if size not in STRIPS or strip.height != 32 * size or strip.mode != "RGBA":
-            raise ValueError("Expected 32 square RGBA frames at 16, 32, 64 or 128 px")
-        if sha256(strip.tobytes()).hexdigest() != STRIPS[size]:
-            raise ValueError("Unrecognized gate painting. Check the Test 28 edition and frame alignment.")
-        frames = np.asarray(strip).reshape(32, size, size, 4)
-    result, order = compose(frames, mode)
-    meta["animation"]["frames"] = order
+        result, meta = render(strip, meta, mode)
     png = BytesIO()
-    Image.fromarray(result.reshape(32 * size, size, 4)).save(png, "PNG")
-    description = f"Copper & Canvas | Gate tops {size}x | {mode}"
+    result.save(png, "PNG")
+    description = f"Copper & Canvas | Gate tops {result.width}x | {mode}"
     header = {"pack": {"pack_format": 34, "description": description}}
     with ZipFile(output, "x") as addon:
         addon.writestr(ZipInfo("pack.mcmeta"), json.dumps(header))

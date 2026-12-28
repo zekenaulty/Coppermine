@@ -256,6 +256,12 @@ Lessons from the tile lab's torch and lantern studies (`D:\maze-quest\MazeQuestT
 
 `pack OUT --size N` writes a resource pack folder at N pixels per block. Textures keep their proportion to the game's own, so a 32-pixel atlas is twice an ordinary face. Repeating textures are shrunk with wrap-around, so they stay seamless at every size. Sizes up to 128 get light sharpening.
 
+### Gate tops
+
+The six gates and the charged respawn anchor share `minecraft:block/respawn_anchor_top`. Both a full build and `--only minecraft:block/respawn_anchor_top` apply the [reviewed clockwise loop](../../docs/evidence/721-gate-tops/README.md) after sharpening. This keeps the rim still. The animation runs for 32 ticks at 16×, 32×, 64× and 128×. A different painting, size or timeline keeps its original animation and prints a notice for review.
+
+Use the rebuilt edition on its own. Disable the old `Portal-64x.zip` trial and the previous edition when switching. The gate pass writes only the top texture and its timing file. It leaves the edition's font and interface resources alone.
+
 ### Rebuilding from GitHub
 
 GitHub is the reference for a build, never a local ZIP. A build is named by:

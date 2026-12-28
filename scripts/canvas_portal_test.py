@@ -1,4 +1,4 @@
-"""Offline tests of the gate-top add-on using synthetic paintings."""
+"""Offline tests of gate tops in an edition and in the trial add-on, using synthetic paintings."""
 
 from hashlib import sha256
 from io import BytesIO
@@ -6,13 +6,14 @@ import json
 from pathlib import Path
 import tempfile
 import unittest
-from unittest.mock import patch
+from unittest.mock import Mock, patch
 from zipfile import ZipFile
 
 import numpy as np
 from PIL import Image
 
 import canvas_portal as portal
+import copper_canvas
 
 
 class PortalTest(unittest.TestCase):
@@ -73,6 +74,40 @@ class PortalTest(unittest.TestCase):
         with self.assertRaises(FileExistsError):
             portal.build(self.root, copy, "reverse")
         self.assertEqual(copy.read_bytes(), self.zip.read_bytes())
+
+    def write_edition(self, resource="minecraft:block/respawn_anchor_top"):
+        sources = Mock()
+        sources.read.return_value = self.meta.read_bytes()
+        folder = self.root / "edition"
+        frames = [Image.fromarray(frame) for frame in self.frames]
+        strip = copper_canvas.write_strip(resource, frames, sources, folder, 1)
+        sources.read.assert_called_once_with(resource, ".mcmeta")
+        return folder, strip
+
+    def test_edition_matches_continuous_overlay_with_no_other_writes(self):
+        portal.build(self.root, self.zip, "continuous")
+        folder, strip = self.write_edition()
+        pair = {portal.TOP, portal.TOP + ".mcmeta"}
+        self.assertEqual({p.relative_to(folder).as_posix() for p in folder.rglob("*") if p.is_file()}, pair)
+        with ZipFile(self.zip) as addon:
+            for name in pair:
+                self.assertEqual((folder / name).read_bytes(), addon.read(name))
+        with Image.open(folder / portal.TOP) as saved:
+            self.assertEqual(strip.tobytes(), saved.tobytes())
+
+    def test_unrelated_animation_and_unreviewed_gate_keep_source_order(self):
+        # Even an identical strip on a different asset must not acquire the gate treatment.
+        _, other = self.write_edition("minecraft:block/nether_portal")
+        self.assertEqual(other.tobytes(), self.frames.tobytes())
+        for timing in ({"frametime": 2}, {}):
+            with self.subTest(timing=timing):
+                if not timing:
+                    self.frames[10, 4, 5, 1] ^= 1
+                meta = {"animation": timing}
+                self.meta.write_text(json.dumps(meta), encoding="utf-8")
+                folder, actual = self.write_edition()
+                self.assertEqual(actual.tobytes(), self.frames.tobytes())
+                self.assertEqual(json.loads((folder / (portal.TOP + ".mcmeta")).read_bytes()), meta)
 
     def test_changed_inputs_need_review(self):
         self.meta.write_text('{"animation": {"frametime": 2}}', encoding="utf-8")

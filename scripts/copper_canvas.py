@@ -37,6 +37,7 @@ from PIL import Image, ImageDraw, ImageFilter
 from art import banner_cloth, boat_planks, canvas, chest_interior, creature_materials, material_entities, fire_family, campfire_logs, sheet_patches, potion_fluid, canvas_font, canvas_guides as guides, canvas_hud, canvas_mods, canvas_sprites, canvas_station, canvas_text, entity_uv, facesheet, pack_audit, repair as repairs, tiling, variety
 from art import approved_items
 from art.descriptions import Art, sha
+import canvas_portal
 
 ROOT = Path(__file__).resolve().parents[1]
 ART = ROOT / "art-and-assets/copper-canvas"
@@ -1765,20 +1766,30 @@ def flow_strip(resource, still_name, still_strip, sources, out):
 
 
 def write_strip(resource, frames, sources, out, scale):
-    """FRAMES stacked as the game's strip is, saved with the game's .mcmeta beside it (its timing and order as they
-    are, a given frame size scaled by SCALE). Returns the strip."""
+    """Stack edition frames and scale any explicit frame size. Preserve the game's timeline
+    except for the approved gate loop. Return the same strip that was written."""
     width, height = frames[0].size
     strip = Image.new("RGBA", (width, height * len(frames)))
     for n, frame in enumerate(frames):
         strip.paste(frame, (0, n * height))
     target = out / Sources.entry(resource)
     target.parent.mkdir(parents=True, exist_ok=True)
-    strip.save(target)
     data = json.loads(sources.read(resource, ".mcmeta").decode("utf-8-sig"))
     for key in ("width", "height"):
         if key in data["animation"]:
             data["animation"][key] = round(data["animation"][key] * scale)
-    (out / (Sources.entry(resource) + ".mcmeta")).write_text(json.dumps(data, indent=2), encoding="utf-8")
+    indent = 2
+    if Sources.entry(resource) == canvas_portal.TOP:
+        # The approved loop depends on the exact poses after edition sharpening.
+        # Keep a different painting or timeline intact until it has its own review.
+        try:
+            strip, data = canvas_portal.render(strip, data, "continuous")
+        except canvas_portal.UnreviewedStrip as error:
+            print(f"kept original {resource} animation: {error}")
+        else:
+            indent = None  # Match the approved add-on's metadata bytes too.
+    strip.save(target)
+    target.with_suffix(".png.mcmeta").write_text(json.dumps(data, indent=indent), encoding="utf-8")
     return strip
 
 
