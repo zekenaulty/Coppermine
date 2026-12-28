@@ -298,12 +298,9 @@ def free_slot(cmd, writer, peer):
     return dict(opened=before, visible=visible, clicked=moved, arrived=arrived, checked=tick(cmd))
 
 
-def verify_cases(cases, server, client):
-    """Reject a cache miss without a live preview, an intervening load or a recording gap."""
+def verify_trace(server, client, start, end):
     samples = [r for r in server if "state" in r]
-    require(tuple(e["case"] for e in cases) == CASES and all(a["back"] <= b["before"] for a, b in zip(cases, cases[1:])),
-            "Incomplete trial")
-    require(samples and samples[0]["tick"] <= cases[0]["before"] and samples[-1]["tick"] >= cases[-1]["hold"],
+    require(samples and samples[0]["tick"] <= start and samples[-1]["tick"] >= end,
             "Missing trace coverage")
     require(all(r["phase"] != "limit" for r in server + client), "Trace truncated")
     # This fresh world starts at tick zero. Check sample counters independently
@@ -318,6 +315,14 @@ def verify_cases(cases, server, client):
         require(0 < b["samples"] - a["samples"] <= 80 and a["tick"] <= b["tick"]
                 and b["samples"] // 80 - a["samples"] // 80 == int(b["samples"] % 80 == 0),
                 "Missing or unordered heartbeat")
+    return samples
+
+
+def verify_cases(cases, server, client):
+    """Reject a cache miss without a live preview, an intervening load or a recording gap."""
+    require(tuple(e["case"] for e in cases) == CASES and all(a["back"] <= b["before"] for a, b in zip(cases, cases[1:])),
+            "Incomplete trial")
+    samples = verify_trace(server, client, cases[0]["before"], cases[-1]["hold"])
     for e in cases:
         name = e["case"]
         begin, hold = e["preview"], e["hold"]
@@ -363,16 +368,16 @@ def states_between(samples, first, end):
     yield from (r["state"] for r in samples if first < r["tick"] < end)
 
 
-def verify_stock(before, row):
+def verify_stock(before, row, *, change_routing=True):
     stage = row["stage"]
     routed = stage in ("fresh", "blocked", "received")
     changed = stage in ("blocked", "received")
     rule = row["rule"]
-    if routed:
+    if change_routing and routed:
         require(rule.count("RoundRobin: 0b") == 1, "Missing or duplicate Routing change")
         rule = rule.replace("RoundRobin: 0b, ", "")
     checked = dict(row, rule=rule, supply=before["supply"], receiver=before["receiver"])
-    verify(before, checked, 4 if changed else 3, 31 if routed or stage == "returned" else 7)
+    verify(before, checked, 4 if changed else 3, 31 if routed or stage in ("returned", "saved") else 7)
     delivered = stage == "received"
     expected = [("iron_ingot", 5)] if delivered else [("copper_ingot", 12), ("iron_ingot", 5)]
     buyer = [("cobblestone", 1)] * 27 if changed else []
@@ -440,8 +445,8 @@ def run(cmd, server, writer, peer, out):
     print("Checked access, eviction, two single-field writes and 12 copper. Inspect receipt and Supply frames.")
 
 
-def main():
-    parser = argparse.ArgumentParser(description=__doc__)
+def launch(scenario, description):
+    parser = argparse.ArgumentParser(description=description)
     for name in ("server-dir", "writer", "peer", "evidence"):
         parser.add_argument("--" + name, type=Path, required=True)
     args = parser.parse_args()
@@ -463,10 +468,10 @@ def main():
                 for p, name, role in zip(paths, names, ("writer", "peer"))]
     rc = rcon.Rcon.for_server(server)
     try:
-        run(rc.command, server, *sessions, args.evidence)
+        scenario(rc.command, server, *sessions, args.evidence)
     finally:
         rc.close()
 
 
 if __name__ == "__main__":
-    main()
+    launch(run, __doc__)

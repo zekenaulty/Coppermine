@@ -46,7 +46,9 @@ python3 -B tools/mcbotty/scenarios/explorer_unload.py \
   --peer runs/qa-client-ul232b --evidence NEW_DIR
 ```
 
-`trial.json` preserves each case, the server trace slice, the writer callback stream, complete block readings and the delivery interval. The `clientStart`, `clientDrop`, `clientApply` and `clientHold` counts are rows observed so far. [Regression checks](../../../../tools/mcbotty/explorer_unload_test.py) use the same data with whitespace compacted. For an independent cold check, disconnect both players, stop the empty server and use [world_files.py](../../../../tools/mcbotty/world_files.py) to read the barrels, table and terminal in the Overworld region and the two player inventories.
+`trial.json` preserves each case, the server trace slice, the writer callback stream, complete block readings and the delivery interval. The `clientStart`, `clientDrop`, `clientApply` and `clientHold` counts are rows observed so far. [Regression checks](../../../../tools/mcbotty/explorer_unload_test.py) use the same data with whitespace compacted.
+
+For an independent cold check, disconnect both players. On the empty server, [stop and verify](../../../../tools/mcbotty/recovery_stop.py#L29) the shutdown saves and release of the world lock. Check that the launcher exited successfully. Then use [world_files.py](../../../../tools/mcbotty/world_files.py) to read the barrels, table and terminal in the Overworld region and the two player inventories.
 
 The [pilot](https://github.com/zekenaulty/Coppermine/issues/232#issuecomment-8137259554) ran in stages with a server observer only. Capturing the world required a frame without a GUI pointer. The single-source selector was visible but disabled. The second world (`ul232b`) ran continuously with both observers. The clients used 3,584 MiB heaps after 2,500 MiB failed during startup, software rendering and a 15 FPS cap. The server used 2,500 MiB. Client frame times do not measure simulation throughput. No purchases, external claim overrides or production deployment.
 
