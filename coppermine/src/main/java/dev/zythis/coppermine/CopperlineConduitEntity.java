@@ -859,6 +859,10 @@ public final class CopperlineConduitEntity extends SplitShaftBlockEntity impleme
         domains.add(ConduitDomain.REDSTONE);
         syncedTelemetry = tag.getString("Telemetry");
         updateWork();
-        if (level instanceof ServerLevel sl) ConduitVisualization.loaded(sl, this);
+        if (level instanceof ServerLevel sl) {
+            // An in-place restore can replace input ports or links without another onLoad.
+            if (!packet) ConduitRedstone.invalidate(sl);
+            ConduitVisualization.loaded(sl, this);
+        }
     }
 }
