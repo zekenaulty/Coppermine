@@ -62,13 +62,13 @@ Keep the player’s stock and exit independent of a disputed entrance. Freeze ad
 
 ### Can a retained writer still deliver?
 
-[Two team changes](../evidence/foldstone-transfer-396/) exposed different effective and claim teams in the same callback. The earlier claim could still tick. Both controlled transfers waited for a new offer after permission and loading were rechecked.
+[Creating and leaving a party](../evidence/foldstone-transfer-396/) exposed different effective and claim teams in the same callback. The earlier claim could still tick. In all three trials the controlled transfer waited for a new offer after permission and loading were rechecked.
 
 [FoldRoomInput](../../coppermine/src/main/java/dev/zythis/coppermine/FoldRoomInput.java) rehearses one controlled server-side item route. A preview spends nothing. Its offer is good for one attempt with the exact stack, including count and components. A refusal returns everything. A successful attempt can still return a partial stack if space changed. Keep the remainder at the sender. Never repeat the original debit on retry.
 
 At the moment of insertion, re-read the effective team, membership, claim owner, claim permissions, active placement, room edit revision, approved face and slot, current receiver and current source of the room’s production. The writer needs explicit route consent as well as permission to edit. A visitor who keeps a room working confers no right to send items through an unrelated exterior. The planner now identifies the team paying for each forced source. Check for duplicate origins and conflicting native reservations before allocating any of their budget. If the census exceeds the work bound, defer activation.
 
-Revoke outstanding offers before a team or policy change, interrupted observation, unload, new installation or pickup of any ancestor. Even a change and reversal within one tick invalidates an old preview. An observed failure also retires outstanding offers. Resume only from fresh observations. Preserve safe exits and legitimate ordinary claims.
+Revoke outstanding offers before a team or policy change, interrupted observation, unload, new installation or pickup of any ancestor. Explicit invalidation covers changes reversed between two observations. A failed route inspection also retires outstanding offers. Returning a remainder because the receiver filled up does not revoke other offers. Resume only from fresh observations. Preserve safe exits and legitimate ordinary claims.
 
 [Eight checks](../../coppermine/src/testmod/java/dev/zythis/coppermine/RoomTransferGameTests.java) exercise this with a simulated store and real item stacks. This interface requires a single server thread, a complete observation for the relevant path and a trusted receiver with synchronous insertion. Keep the operation private to a known writer. A public item handler cannot authenticate its caller. A live adapter still has to enforce isolation across every route, including vanilla pushes, other mods, fluids, energy and direct world interaction. No guarantee of atomic recovery across interrupted writes.
 
