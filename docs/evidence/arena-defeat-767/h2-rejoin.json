@@ -1,0 +1,22 @@
+{
+ "action": "fe640e34aafc",
+ "game_time_after": 3460,
+ "game_time_before": 3459,
+ "image": "h2-rejoin.png",
+ "screen": {
+  "present": false
+ },
+ "step": "h2-rejoin",
+ "wall": "2026-12-28T03:40:53",
+ "window": {
+  "active": true,
+  "fullscreen": false,
+  "gui_height": 240,
+  "gui_scale": 3.0,
+  "gui_width": 320,
+  "height": 720,
+  "screen_height": 720,
+  "screen_width": 960,
+  "width": 960
+ }
+}

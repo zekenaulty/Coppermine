@@ -634,9 +634,17 @@ public final class StationPlayerInventory {
     }
     /** One physical stack at a time bounds a shift-craft batch even when a counted belt has enormous capacity. */
     public int beltRoom(ItemStack stack){
+        return beltRoom(stack,false);
+    }
+    // Only a direct drawer Shift-click asks for feedback. Crafting and preview probes stay silent.
+    int beltRoom(ItemStack stack,boolean explainGroupLimit){
         if(!active(owner)||stack.isEmpty()||!BeltContent.canStore(owner,stack))return 0;
         var belt=checkedBelt();if(belt.isEmpty())return 0;
         var drawer=BeltContent.storage(BeltContent.read(belt),owner.registryAccess());
-        int count=stack.getMaxStackSize();return count-drawer.deposit(-1,stack.copyWithCount(count),true).getCount();
+        int count=stack.getMaxStackSize();
+        int room=count-drawer.deposit(-1,stack.copyWithCount(count),true).getCount();
+        if(explainGroupLimit&&room==0&&drawer.occupiedGroups()<drawer.size()&&drawer.exactCount(stack)>0)
+            StationNotice.send(owner,StationNotice.Kind.BELT_FULL);
+        return room;
     }
 }

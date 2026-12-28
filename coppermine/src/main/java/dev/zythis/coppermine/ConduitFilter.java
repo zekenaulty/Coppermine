@@ -108,12 +108,12 @@ public final class ConduitFilter {
 
     /** How much of this item an inventory holds, counted the way the filter compares. */
     public int held(IItemHandler h, ItemStack like) {
-        int n = 0;
+        long n = 0;
         for (int i = 0; i < h.getSlots(); i++) {
             var s = h.getStackInSlot(i);
-            if (!s.isEmpty() && same(like, s)) n += s.getCount();
+            if (!s.isEmpty() && same(like, s)) n += TieredStoragePort.quantity(h, i, s);
         }
-        return n;
+        return (int) Math.min(n, Integer.MAX_VALUE);
     }
 
     public int held(IFluidHandler h, FluidStack like) {

@@ -2,6 +2,7 @@ package dev.zythis.coppermine.mixin;
 
 import dev.zythis.coppermine.StationPlayerMenu;
 import dev.zythis.coppermine.IntegratedKilnMenu;
+import dev.zythis.coppermine.TieredStorageMenu;
 import java.util.List;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.Slot;
@@ -17,6 +18,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 public abstract class RefoxedTableSortGuard {
     @Inject(method="externalSlots",at=@At("HEAD"),cancellable=true)
     private static void copperline$ownDrawer(Player player,String screen,CallbackInfoReturnable<List<Slot>> result) {
-        if (player.containerMenu instanceof StationPlayerMenu || player.containerMenu instanceof IntegratedKilnMenu) result.setReturnValue(List.of());
+        if (player.containerMenu instanceof StationPlayerMenu || player.containerMenu instanceof IntegratedKilnMenu
+                || player.containerMenu instanceof TieredStorageMenu menu && menu.fitted()) result.setReturnValue(List.of());
     }
 }

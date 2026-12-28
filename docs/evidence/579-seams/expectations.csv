@@ -1,0 +1,1139 @@
+texture,x,y,basis,family,route,base,quilt_history,cube_choice_faces,cube_blocks,flag_x,score_x,flag_y,score_y
+coppermine:block/advanced_compact_water_mill_lid,model,model,model,partial or custom geometry,direct,,-,0,,,0.17625,join,1.2
+coppermine:block/advanced_compact_water_mill_plate,model,model,model,partial or custom geometry,direct,,-,0,,,0.7855,join,2.25599
+coppermine:block/advanced_compact_water_mill_rim,model,model,model,partial or custom geometry,direct,,-,0,,,0.63062,join,1.13687
+coppermine:block/advanced_heavy_water_mill_lid,model,model,model,partial or custom geometry,direct,,-,0,,,0.20813,join,1.43187
+coppermine:block/advanced_heavy_water_mill_plate,model,model,model,partial or custom geometry,direct,,-,0,,,0.55712,join,1.54875
+coppermine:block/advanced_heavy_water_mill_rim,model,model,model,partial or custom geometry,direct,,-,0,,join,1.10312,,0.8125
+coppermine:block/bronze_block,joint,joint,use,framed ingot candidate,direct,,-,6,coppermine:bronze_block,,0.94444,join drift,1.6846
+coppermine:block/clockwork_bearing,model,model,model,partial or custom geometry,direct,,-,0,,,0.64667,,0.97142
+coppermine:block/cobbleforge,model,model,model,machine or lamp,direct,,-,6,coppermine:cobbleforge,,0.55312,join drift,1.19991
+coppermine:block/column_order_plate,model,model,model,partial or custom geometry,direct,,-,0,,,0.22101,join,1.40306
+coppermine:block/column_outlet_plate,model,model,model,partial or custom geometry,direct,,-,0,,,0.54611,join drift,1.02111
+coppermine:block/compact_reactor,model,model,model,machine or lamp,direct,,-,4,coppermine:compact_reactor,,0.22062,join,1.405
+coppermine:block/compact_reactor_lit,model,model,model,machine or lamp,direct,,-,4,coppermine:compact_reactor,,0.20438,join,1.21812
+coppermine:block/compact_reactor_side,model,model,model,machine or lamp,direct,,-,24,coppermine:compact_reactor,,0.34187,join,3.10125
+coppermine:block/compact_reactor_top,model,model,model,machine or lamp,direct,,-,16,coppermine:compact_reactor,,0.17812,,0.75778
+coppermine:block/compact_water_mill_lid,model,model,model,partial or custom geometry,direct,,-,0,,,0.18437,,0.92063
+coppermine:block/compact_water_mill_plate,model,model,model,partial or custom geometry,direct,,-,0,,,0.25562,,0.81125
+coppermine:block/compact_water_mill_rim,model,model,model,partial or custom geometry,direct,,-,0,,,0.67937,join,2.69774
+coppermine:block/conduit_copper,unresolved,unresolved,model,no static faces found,direct,,-,0,,,0.7975,join,3.24062
+coppermine:block/conduit_copper_span,unresolved,unresolved,model,no static faces found,direct,,-,0,,,0.63437,join drift,1.64312
+coppermine:block/conduit_forged,model,model,model,partial or custom geometry,quilt,,both,0,,,0.62,,0.5
+coppermine:block/conduit_hallmark,model,model,model,no direct blockstate use found,direct,,-,0,,,0.725,join,1.32375
+coppermine:block/conduit_shaft,model,model,model,no direct blockstate use found,direct,,-,0,,join,1.01,join,1.65584
+coppermine:block/crucible_face_0,model,model,model,partial or custom geometry,direct,,-,0,,,0.22875,join,1.9725
+coppermine:block/crucible_face_1,model,model,model,partial or custom geometry,direct,,-,0,,,0.65562,,0.88938
+coppermine:block/crucible_face_2,model,model,model,partial or custom geometry,variant,coppermine:block/crucible_face_0,-,0,,,0.23375,join,1.93562
+coppermine:block/crucible_stone,model,model,model,partial or custom geometry,direct,,-,0,,join,1.13129,join,1.97905
+coppermine:block/crusher_drive_plate,model,model,model,partial or custom geometry,direct,,-,0,,join,1.0645,join,1.97678
+coppermine:block/crusher_drive_plate_active,model,model,model,partial or custom geometry,variant,coppermine:block/crusher_drive_plate,-,0,,join,1.05301,join,2.75782
+coppermine:block/crusher_drive_socket,model,model,model,partial or custom geometry,direct,,-,0,,,0.56673,,0.57516
+coppermine:block/crusher_drum_end,model,model,model,partial or custom geometry,direct,,-,0,,,0.4525,,0.75625
+coppermine:block/crusher_flutes_east,model,model,model,partial or custom geometry,direct,,-,0,,,0.34563,join,2.29778
+coppermine:block/crusher_flutes_west,model,model,model,partial or custom geometry,layered,coppermine:block/crusher_flutes_east,-,0,,,0.34563,join,2.29778
+coppermine:block/freight_station_front,model,model,model,partial or custom geometry,direct,,-,0,,,0.88938,join,2.27995
+coppermine:block/freight_station_side,model,model,model,partial or custom geometry,direct,,-,0,,,0.46626,join,2.19329
+coppermine:block/freight_station_top,model,model,model,partial or custom geometry,direct,,-,0,,,0.5021,,0.57667
+coppermine:block/heavy_water_mill_lid,model,model,model,partial or custom geometry,direct,,-,0,,,0.2875,join,1.43625
+coppermine:block/heavy_water_mill_plate,model,model,model,partial or custom geometry,direct,,-,0,,,0.43562,join,1.49562
+coppermine:block/heavy_water_mill_rim,model,model,model,partial or custom geometry,direct,,-,0,,,0.50562,,0.83056
+coppermine:block/hydraulic_washing_chamber_front,model,model,model,partial or custom geometry,direct,,-,0,,,0.62812,,0.99312
+coppermine:block/hydraulic_washing_chamber_shell,model,model,model,partial or custom geometry,direct,,-,0,,,0.45738,,0.54301
+coppermine:block/hydraulic_washing_chamber_side,model,model,model,partial or custom geometry,direct,,-,0,,,0.36625,join,1.05417
+coppermine:block/hydraulic_washing_chamber_side_active,model,model,model,partial or custom geometry,variant,coppermine:block/hydraulic_washing_chamber_side,-,0,,,0.35687,join,1.0756
+coppermine:block/hydraulic_washing_chamber_top,model,model,model,partial or custom geometry,direct,,-,0,,,0.6925,join,1.185
+coppermine:block/index_forward,model,model,model,partial or custom geometry,direct,,-,0,,join,1.08312,join,2.39074
+coppermine:block/index_inverse,model,model,model,partial or custom geometry,direct,,-,0,,join,1.00687,join,2.03432
+coppermine:block/industrial_compact_water_mill_lid,model,model,model,partial or custom geometry,direct,,-,0,,,0.2825,,0.50687
+coppermine:block/industrial_compact_water_mill_plate,model,model,model,partial or custom geometry,direct,,-,0,,,0.44944,,0.8675
+coppermine:block/industrial_compact_water_mill_rim,model,model,model,partial or custom geometry,direct,,-,0,,,0.60758,join,1.03856
+coppermine:block/industrial_heavy_water_mill_lid,model,model,model,partial or custom geometry,direct,,-,0,,,0.59875,join,1.35125
+coppermine:block/industrial_heavy_water_mill_plate,model,model,model,partial or custom geometry,direct,,-,0,,,0.53187,join,1.15699
+coppermine:block/industrial_heavy_water_mill_rim,model,model,model,partial or custom geometry,direct,,-,0,,,0.62375,,0.99977
+coppermine:block/integrated_kiln_front,model,model,model,partial or custom geometry,direct,,-,0,,,0.86875,,0.99103
+coppermine:block/integrated_kiln_front_lit,model,model,model,partial or custom geometry,variant,coppermine:block/integrated_kiln_front,-,0,,,0.61125,join,1.05703
+coppermine:block/integrated_kiln_side,model,model,model,partial or custom geometry,direct,,-,0,,,0.975,join,1.16007
+coppermine:block/integrated_kiln_top,model,model,model,partial or custom geometry,direct,,-,0,,,0.9825,join,1.0313
+coppermine:block/power/battery_band,model,model,model,partial or custom geometry,direct,,-,0,,,0.51501,,0.80868
+coppermine:block/power/battery_coil,model,model,model,partial or custom geometry,direct,,-,0,,,0.33764,,0.50562
+coppermine:block/power/battery_gauge_0,model,model,model,partial or custom geometry,direct,,-,0,,,0.83437,join,2.00187
+coppermine:block/power/battery_gauge_1,model,model,model,partial or custom geometry,variant,coppermine:block/power/battery_gauge_0,-,0,,,0.76438,join,1.63375
+coppermine:block/power/battery_gauge_2,model,model,model,partial or custom geometry,variant,coppermine:block/power/battery_gauge_0,-,0,,,0.66812,join,1.45437
+coppermine:block/power/battery_gauge_3,model,model,model,partial or custom geometry,variant,coppermine:block/power/battery_gauge_0,-,0,,,0.595,join,1.45437
+coppermine:block/power/battery_shell,model,model,model,partial or custom geometry,direct,,-,0,,,0.50625,,0.81743
+coppermine:block/power/concentrated_glowstone_core_generator_band,model,model,model,partial or custom geometry,direct,,-,0,,,0.2586,join,2.15357
+coppermine:block/power/concentrated_glowstone_core_generator_shell,model,model,model,partial or custom geometry,direct,,-,0,,join,1.37366,join drift,1.9247
+coppermine:block/power/concentrated_solar_generator_side,model,model,model,partial or custom geometry,direct,,-,0,,join,1.81608,join,1.5628
+coppermine:block/power/concentrated_solar_generator_top,model,model,model,partial or custom geometry,direct,,-,0,,join,1.26336,join,2.17707
+coppermine:block/power/concentrated_solar_generator_top_lit,model,model,model,partial or custom geometry,direct,,-,0,,join,1.49534,join,1.28298
+coppermine:block/power/dynamo_lid,model,model,model,partial or custom geometry,direct,,-,0,,,0.78,join,1.22262
+coppermine:block/power/electric_lamp,model,model,model,machine or lamp,direct,,-,4,coppermine:electric_lamp,join,1.34,join,1.18788
+coppermine:block/power/electric_lamp_end,model,model,model,machine or lamp,direct,,-,4,coppermine:electric_lamp,,0.72696,join,1.21845
+coppermine:block/power/electric_lamp_lit,model,model,model,machine or lamp,direct,,-,4,coppermine:electric_lamp,,0.92625,join,1.22116
+coppermine:block/power/glow_core,model,model,model,partial or custom geometry,direct,,-,0,,,0.155,,0.32375
+coppermine:block/power/glow_core_lit,model,model,model,partial or custom geometry,direct,,-,0,,,0.79,join,1.92062
+coppermine:block/power/glow_window,model,model,model,partial or custom geometry,direct,,-,0,,join,1.06123,join,1.82834
+coppermine:block/power/glow_window_lit,model,model,model,partial or custom geometry,direct,,-,0,,join,1.13815,join,1.16437
+coppermine:block/power/glowstone_core_generator_band,model,model,model,partial or custom geometry,direct,,-,0,,,0.70532,join,1.80864
+coppermine:block/power/glowstone_core_generator_shell,model,model,model,partial or custom geometry,direct,,-,0,,,0.60745,,0.89569
+coppermine:block/power/industrial_battery_band,model,model,model,partial or custom geometry,direct,,-,0,,,0.56126,,0.61681
+coppermine:block/power/industrial_battery_shell,model,model,model,partial or custom geometry,direct,,-,0,,,0.4325,,0.5884
+coppermine:block/power/master_battery_band,model,model,model,partial or custom geometry,direct,,-,0,,,0.31383,,0.77056
+coppermine:block/power/master_battery_shell,model,model,model,partial or custom geometry,direct,,-,0,,,0.495,,0.59538
+coppermine:block/power/master_glowstone_core_generator_band,model,model,model,partial or custom geometry,direct,,-,0,,,0.24134,,0.82112
+coppermine:block/power/master_glowstone_core_generator_shell,model,model,model,partial or custom geometry,direct,,-,0,,,0.22937,,0.65066
+coppermine:block/power/master_solar_generator_side,model,model,model,partial or custom geometry,direct,,-,0,,,0.74074,join,1.20638
+coppermine:block/power/master_solar_generator_top,model,model,model,partial or custom geometry,direct,,-,0,,,0.384,,0.67021
+coppermine:block/power/master_solar_generator_top_lit,model,model,model,partial or custom geometry,direct,,-,0,,,0.77128,join,1.08517
+coppermine:block/power/power_base,model,model,model,partial or custom geometry,direct,,-,0,,,0.62375,,0.85307
+coppermine:block/power/power_trim,model,model,model,partial or custom geometry,direct,,-,0,,join,1.69352,join,1.90127
+coppermine:block/power/radiant_glowstone_core_generator_band,model,model,model,partial or custom geometry,direct,,-,0,,,0.31934,join,1.52494
+coppermine:block/power/radiant_glowstone_core_generator_shell,model,model,model,partial or custom geometry,direct,,-,0,,,0.81235,join,1.32441
+coppermine:block/power/radiant_solar_generator_side,model,model,model,partial or custom geometry,direct,,-,0,,join,1.15559,join drift,1.58257
+coppermine:block/power/radiant_solar_generator_top,model,model,model,partial or custom geometry,direct,,-,0,,join,1.13072,join,2.07045
+coppermine:block/power/radiant_solar_generator_top_lit,model,model,model,partial or custom geometry,direct,,-,0,,,0.59346,join,1.64113
+coppermine:block/power/red_alloy_wire,model,model,model,partial or custom geometry,direct,,-,0,,,0.62144,,0.83388
+coppermine:block/power/reinforced_battery_band,model,model,model,partial or custom geometry,direct,,-,0,,,0.49448,,0.68944
+coppermine:block/power/reinforced_battery_shell,model,model,model,partial or custom geometry,direct,,-,0,,,0.2125,,0.71798
+coppermine:block/power/simple_lamp,model,model,model,partial or custom geometry,direct,,-,0,,,0.6779,,0.72434
+coppermine:block/power/simple_lamp_lit,model,model,model,partial or custom geometry,direct,,-,0,,join,1.11412,,0.93394
+coppermine:block/power/solar_generator_side,model,model,model,partial or custom geometry,direct,,-,0,,,0.75728,join,1.13185
+coppermine:block/power/solar_generator_top,model,model,model,partial or custom geometry,direct,,-,0,,,0.63154,join,1.0585
+coppermine:block/power/solar_generator_top_lit,model,model,model,partial or custom geometry,direct,,-,0,,,0.40877,join,1.93073
+coppermine:block/processing_band,model,model,model,partial or custom geometry,direct,,-,0,,,0.67876,join drift,2.72192
+coppermine:block/project_table_copper,model,model,model,partial or custom geometry,wrap-xy,,-,0,,,0.09555,,0.06538
+coppermine:block/project_table_front,model,model,model,partial or custom geometry,direct,,-,0,,,0.60062,,0.97014
+coppermine:block/project_table_side,model,model,model,partial or custom geometry,direct,,-,0,,,0.5075,join,1.07565
+coppermine:block/project_table_top,model,model,model,partial or custom geometry,direct,,-,0,,join,1.94062,join,2.40161
+coppermine:block/project_table_wood,model,model,model,partial or custom geometry,direct,,-,0,,join,1.02612,,0.97577
+coppermine:block/quarry_band,model,model,model,partial or custom geometry,wrap-xy,,-,0,,,0.05976,,0.4721
+coppermine:block/quarry_grate,model,model,model,partial or custom geometry,direct,,-,0,,,0.39125,,0.50889
+coppermine:block/quarry_iron,model,model,model,partial or custom geometry,direct,,-,0,,join,1.11958,join drift,1.46818
+coppermine:block/quarry_millstone,model,model,model,partial or custom geometry,direct,,-,0,,join,1.17718,join,3.07468
+coppermine:block/quarry_roll,model,model,model,partial or custom geometry,direct,,-,0,,,0.57958,join,1.04046
+coppermine:block/refinery_badge,model,model,model,partial or custom geometry,direct,,-,0,,,0.52323,join,1.65739
+coppermine:block/refinery_badge_active,model,model,model,partial or custom geometry,variant,coppermine:block/refinery_badge,-,0,,,0.55089,join,1.64245
+coppermine:block/refinery_brass_weave,model,model,model,partial or custom geometry,direct,,-,0,,,0.03389,,0.1075
+coppermine:block/refinery_copper_weave,model,model,model,partial or custom geometry,direct,,-,0,,,0.02375,,0.12556
+coppermine:block/refinery_diamond_weave,model,model,model,partial or custom geometry,direct,,-,0,,,0.03444,,0.07111
+coppermine:block/refinery_fiber_weave,model,model,model,partial or custom geometry,direct,,-,0,,,0.17875,,0.38187
+coppermine:block/refinery_gold_weave,model,model,model,partial or custom geometry,direct,,-,0,,,0.04188,,0.16687
+coppermine:block/refinery_iron_weave,model,model,model,partial or custom geometry,direct,,-,0,,,0.03938,,0.05333
+coppermine:block/refinery_netherite_weave,model,model,model,partial or custom geometry,direct,,-,0,,,0.0975,,0.13
+coppermine:block/roller_arrow_left,model,model,model,partial or custom geometry,direct,,-,0,,,0.95521,join,1.37571
+coppermine:block/roller_arrow_left_active,model,model,model,partial or custom geometry,variant,coppermine:block/roller_arrow_left,-,0,,,0.9813,join,1.39504
+coppermine:block/roller_arrow_right,model,model,model,partial or custom geometry,direct,,-,0,,join,1.11374,join,1.4369
+coppermine:block/roller_arrow_right_active,model,model,model,partial or custom geometry,variant,coppermine:block/roller_arrow_right,-,0,,,0.81419,join,1.50717
+coppermine:block/rose_gold_block,joint,joint,use,framed ingot candidate,direct,,-,6,coppermine:rose_gold_block,join drift,1.22,join drift,1.63284
+coppermine:block/steel_block,joint,joint,use,framed ingot candidate,direct,,-,6,coppermine:steel_block,join,1.04438,join drift,2.45995
+coppermine:block/thermal_exchanger_front,model,model,model,partial or custom geometry,direct,,-,0,,,0.59062,,0.90438
+coppermine:block/thermal_exchanger_shell,model,model,model,partial or custom geometry,direct,,-,0,,join,1.68937,join,1.4175
+coppermine:block/thermal_exchanger_side,model,model,model,partial or custom geometry,direct,,-,0,,,0.48562,join,1.16687
+coppermine:block/thermal_exchanger_side_active,model,model,model,partial or custom geometry,variant,coppermine:block/thermal_exchanger_side,-,0,,,0.425,join,1.16687
+coppermine:block/thermal_exchanger_top,model,model,model,partial or custom geometry,direct,,-,0,,,0.10278,,0.42125
+coppermine:block/tin_block,joint,joint,use,framed ingot candidate,direct,,-,6,coppermine:tin_block,join drift,2.22062,join drift,2.84721
+create:block/adjustable_chain_gearshift,model,model,model,partial or custom geometry,direct,,-,0,,,0.39875,,0.98875
+create:block/adjustable_chain_gearshift_powered,model,model,model,partial or custom geometry,variant,create:block/adjustable_chain_gearshift,-,0,,,0.38,,0.98875
+create:block/andesite_block,joint,joint,use,framed alloy or ingot,direct,,-,6,create:andesite_alloy_block,join,1.51438,join,1.2195
+create:block/andesite_casing,model,model,model,equipment or casing,direct,,-,6,create:andesite_casing,,0.25937,join,2.96257
+create:block/andesite_casing_piston,model,model,model,partial or custom geometry,direct,,-,0,,,0.3075,,0.47556
+create:block/andesite_casing_short,model,model,model,partial or custom geometry,derived,create:block/andesite_casing_piston,-,0,,,0.35437,,0.40442
+create:block/andesite_casing_very_short,model,model,model,partial or custom geometry,derived,create:block/andesite_casing,-,0,,,0.40125,,0.41444
+create:block/andesite_door_bottom,model,model,model,partial or custom geometry,direct,,-,0,,,0.51,join,2.32566
+create:block/bearing_top,model,model,model,partial or custom geometry,direct,,-,0,,,0.38437,,0.9325
+create:block/belt,model,model,model,no direct blockstate use found,direct,,-,0,,,0.07562,,0.44271
+create:block/belt_diagonal,model,model,model,no direct blockstate use found,direct,,-,0,,,0.60938,,0.69439
+create:block/belt_offset,model,model,model,no direct blockstate use found,direct,,-,0,,,0.54375,join,1.615
+create:block/blaze_active,model,model,model,no direct blockstate use found,layered,create:block/blaze_idle,-,0,,,0.76009,join,1.75508
+create:block/blaze_idle,model,model,model,no direct blockstate use found,direct,,-,0,,,0.79896,join,1.83344
+create:block/blaze_super,model,model,model,no direct blockstate use found,direct,,-,0,,,0.67469,join drift,2.96125
+create:block/blaze_super_active,model,model,model,no direct blockstate use found,variant,create:block/blaze_super,-,0,,,0.65904,join drift,2.88875
+create:block/bogey/belt,unresolved,unresolved,model,no static faces found,layered,create:block/belt,-,0,,,0.07562,,0.44271
+create:block/bogey/particle,model,model,model,partial or custom geometry,direct,,-,0,,,0.48187,join,1.13937
+create:block/bogey/top,model,model,model,partial or custom geometry,direct,,-,0,,,0.84945,join,1.73562
+create:block/bound_cardboard_block_front,unresolved,unresolved,use,possible flap or binding,layered,create:block/cardboard_block_front,-,4,create:bound_cardboard_block,,0.43062,join,1.19312
+create:block/bound_cardboard_block_side,unresolved,unresolved,use,possible flap or binding,direct,,-,4,create:bound_cardboard_block,,0.7451,join,1.03062
+create:block/bound_cardboard_block_top,unresolved,unresolved,use,possible flap or binding,layered,create:block/cardboard_block_top,-,2,create:bound_cardboard_block,,0.65943,join,4.34302
+create:block/brass_block,joint,joint,use,framed alloy or ingot,direct,,-,54,create:brass_block create:stockpile_switch,,0.29238,join drift,2.0527
+create:block/brass_casing,model,model,model,equipment or casing,direct,,-,6,create:brass_casing,,0.14704,,0.91505
+create:block/brass_gearbox,model,model,model,partial or custom geometry,direct,,-,0,,,0.33851,join,1.45611
+create:block/cardboard_block_front,continuous,continuous,quilt,quilted repeat,quilt,,both,4,create:cardboard_block,,0.54722,,0.89
+create:block/cardboard_block_side,unresolved,unresolved,use,possible flap or binding,direct,,-,4,create:cardboard_block,join,1.1887,,0.88625
+create:block/cardboard_block_top,unresolved,unresolved,use,possible flap or binding,direct,,-,4,create:cardboard_block,join,2.59,join,4.40813
+create:block/cart_assembler_side,model,model,model,partial or custom geometry,direct,,-,0,,,0.5025,join,1.6575
+create:block/cart_assembler_top,model,model,model,partial or custom geometry,layered,create:block/bearing_top,-,0,,,0.405,,0.97875
+create:block/chain_signal_box,model,model,model,partial or custom geometry,layered,create:block/signal_box,-,0,,,0.23438,join,1.72063
+create:block/chain_signal_box_top,model,model,model,partial or custom geometry,layered,create:block/signal_box_top,-,0,,join,1.8025,join,1.51625
+create:block/chute_hole,model,model,model,partial or custom geometry,direct,,-,0,,join,1.01875,join,1.0675
+create:block/chute_smart,model,model,model,equipment or casing,direct,,-,28,coppermine:precision_chute create:smart_chute,,0.84375,,0.89
+create:block/chute_smart_powered,model,model,model,equipment or casing,layered,create:block/chute_smart,-,4,create:smart_chute,,0.8,,0.93278
+create:block/clockwork_bearing_side,model,model,model,partial or custom geometry,direct,,-,0,,,0.56375,,0.71672
+create:block/clutch_off,model,model,model,equipment or casing,layered,create:block/clutch_on,-,12,create:clutch,,0.36312,join,1.15187
+create:block/clutch_on,model,model,model,equipment or casing,variant,create:block/clutch_off,-,12,create:clutch,,0.36,join,1.03062
+create:block/contact_back,model,model,model,partial or custom geometry,direct,,-,0,,,0.14125,,0.20187
+create:block/contact_front,model,model,model,partial or custom geometry,layered,create:block/contact_back,-,0,,,0.12,,0.17188
+create:block/contact_side,model,model,model,partial or custom geometry,layered,minecraft:block/observer_side,-,0,,,0.5475,,0.98125
+create:block/contact_side_powered,model,model,model,partial or custom geometry,variant,create:block/contact_side,-,0,,,0.48562,,0.44375
+create:block/conveyor_casing,model,model,model,partial or custom geometry,direct,,-,0,,,0.7046,,0.90375
+create:block/conveyor_port,unresolved,unresolved,model,no static faces found,direct,,-,0,,join,1.15985,,0.76223
+create:block/copper/copper_roof_top,joint,joint,use,panel or tile work,layered,minecraft:block/copper_block,-,16,create:copper_shingle_slab create:copper_shingles create:copper_tile_slab create:copper_tiles create:waxed_copper_shingle_slab create:waxed_copper_shingles create:waxed_copper_tile_slab create:waxed_copper_tiles,drift,1.05503,join drift,1.57606
+create:block/copper/copper_shingles,continuous,directed,use,shingle courses,direct,,-,16,create:copper_shingle_slab create:copper_shingles create:waxed_copper_shingle_slab create:waxed_copper_shingles,,0.89325,join,1.44224
+create:block/copper/copper_tiles,joint,joint,use,panel or tile work,direct,,-,16,create:copper_tile_slab create:copper_tiles create:waxed_copper_tile_slab create:waxed_copper_tiles,,0.37056,,0.375
+create:block/copper/exposed_copper_roof_top,joint,joint,use,panel or tile work,recolored,create:block/copper/copper_roof_top,-,16,create:exposed_copper_shingle_slab create:exposed_copper_shingles create:exposed_copper_tile_slab create:exposed_copper_tiles create:waxed_exposed_copper_shingle_slab create:waxed_exposed_copper_shingles create:waxed_exposed_copper_tile_slab create:waxed_exposed_copper_tiles,join drift,1.51917,join drift,1.52907
+create:block/copper/exposed_copper_shingles,continuous,directed,use,shingle courses,recolored,create:block/copper/copper_shingles,-,16,create:exposed_copper_shingle_slab create:exposed_copper_shingles create:waxed_exposed_copper_shingle_slab create:waxed_exposed_copper_shingles,join,1.24438,join,2.16108
+create:block/copper/exposed_copper_tiles,joint,joint,use,panel or tile work,recolored,create:block/copper/copper_tiles,-,16,create:exposed_copper_tile_slab create:exposed_copper_tiles create:waxed_exposed_copper_tile_slab create:waxed_exposed_copper_tiles,,0.37833,,0.36667
+create:block/copper/oxidized_copper_roof_top,joint,joint,use,panel or tile work,recolored,create:block/copper/copper_roof_top,-,16,create:oxidized_copper_shingle_slab create:oxidized_copper_shingles create:oxidized_copper_tile_slab create:oxidized_copper_tiles create:waxed_oxidized_copper_shingle_slab create:waxed_oxidized_copper_shingles create:waxed_oxidized_copper_tile_slab create:waxed_oxidized_copper_tiles,drift,1.32937,drift,1.61708
+create:block/copper/oxidized_copper_shingles,continuous,directed,use,shingle courses,recolored,create:block/copper/copper_shingles,-,16,create:oxidized_copper_shingle_slab create:oxidized_copper_shingles create:waxed_oxidized_copper_shingle_slab create:waxed_oxidized_copper_shingles,,0.9176,join,1.38404
+create:block/copper/oxidized_copper_tiles,joint,joint,use,panel or tile work,recolored,create:block/copper/copper_tiles,-,16,create:oxidized_copper_tile_slab create:oxidized_copper_tiles create:waxed_oxidized_copper_tile_slab create:waxed_oxidized_copper_tiles,,0.45278,,0.39944
+create:block/copper/weathered_copper_roof_top,joint,joint,use,panel or tile work,recolored,create:block/copper/copper_roof_top,-,16,create:waxed_weathered_copper_shingle_slab create:waxed_weathered_copper_shingles create:waxed_weathered_copper_tile_slab create:waxed_weathered_copper_tiles create:weathered_copper_shingle_slab create:weathered_copper_shingles create:weathered_copper_tile_slab create:weathered_copper_tiles,join drift,1.55903,join drift,1.56014
+create:block/copper/weathered_copper_shingles,continuous,directed,use,shingle courses,recolored,create:block/copper/copper_shingles,-,16,create:waxed_weathered_copper_shingle_slab create:waxed_weathered_copper_shingles create:weathered_copper_shingle_slab create:weathered_copper_shingles,join,1.07346,join,2.43534
+create:block/copper/weathered_copper_tiles,joint,joint,use,panel or tile work,recolored,create:block/copper/copper_tiles,-,16,create:waxed_weathered_copper_tile_slab create:waxed_weathered_copper_tiles create:weathered_copper_tile_slab create:weathered_copper_tiles,,0.46278,,0.39389
+create:block/copper_casing,model,model,model,equipment or casing,direct,,-,6,create:copper_casing,,0.17812,join,4.425
+create:block/copper_door_bottom,model,model,model,partial or custom geometry,direct,,-,0,,,0.9199,join,1.23818
+create:block/copper_underside,model,model,model,partial or custom geometry,direct,,-,0,,,0.85232,join,2.93173
+create:block/creative_casing,model,model,model,partial or custom geometry,direct,,-,0,,,0.205,,0.90187
+create:block/creative_casing_connected,model,model,model,connected atlas,derived,create:block/creative_casing,-,0,,,0.1425,,0.62875
+create:block/creative_fluid_tank,model,model,model,partial or custom geometry,direct,,-,0,,,0.485,join,2.20794
+create:block/creative_fluid_tank_connected,model,model,model,connected atlas,derived,create:block/creative_fluid_tank,-,0,,,0.15062,,0.49964
+create:block/crushing_wheel_insert,unresolved,unresolved,model,no static faces found,direct,,-,0,,join,1.095,join,1.1725
+create:block/crushing_wheel_plates,model,model,model,no direct blockstate use found,direct,,-,0,,,0.70278,join drift,1.56312
+create:block/dark_metal_block,model,model,model,partial or custom geometry,direct,,-,0,,,0.70687,join,1.75145
+create:block/deepslate_zinc_ore,continuous,continuous,use,raw stone or ore,layered,minecraft:block/deepslate,-,6,create:deepslate_zinc_ore,,0.4325,,0.40375
+create:block/diodes/amethyst_diode_base,model,model,model,partial or custom geometry,layered,create:block/diodes/brass_diode_base,-,0,,join,1.19312,join drift,2.54875
+create:block/diodes/brass_diode_base,model,model,model,partial or custom geometry,direct,,-,0,,join,1.5925,join,4.06625
+create:block/diodes/powered_latch/idle,model,model,model,partial or custom geometry,direct,,-,0,,,0.22187,join,1.9375
+create:block/diodes/powered_latch/powering,model,model,model,partial or custom geometry,layered,create:block/diodes/powered_latch/idle,-,0,,,0.43187,,0.76813
+create:block/diodes/powered_toggle_latch/idle,model,model,model,partial or custom geometry,layered,create:block/diodes/powered_latch/idle,-,0,,,0.22187,join,2.02687
+create:block/diodes/powered_toggle_latch/powered,model,model,model,partial or custom geometry,layered,create:block/diodes/powered_toggle_latch/idle,-,0,,,0.43625,join,1.9375
+create:block/diodes/powered_toggle_latch/powered_powering,model,model,model,partial or custom geometry,layered,create:block/diodes/powered_toggle_latch/powering,-,0,,,0.42625,,0.91187
+create:block/diodes/powered_toggle_latch/powering,unresolved,unresolved,model,no static faces found,layered,create:block/diodes/powered_latch/powering,-,0,,,0.485,join,1.07688
+create:block/diodes/pulse_extender/idle,model,model,model,partial or custom geometry,layered,create:block/diodes/pulse_repeater/idle,-,0,,,0.39563,join,1.30375
+create:block/diodes/pulse_extender/item,unresolved,unresolved,model,no static faces found,layered,create:block/diodes/pulse_repeater/item,-,0,,,0.42313,join,1.32937
+create:block/diodes/pulse_extender/powered,model,model,model,partial or custom geometry,layered,create:block/diodes/pulse_extender/idle,-,0,,,0.39563,join,1.25625
+create:block/diodes/pulse_extender/powered_powering,model,model,model,partial or custom geometry,layered,create:block/diodes/pulse_extender/powering,-,0,,,0.3875,join,1.15125
+create:block/diodes/pulse_extender/powering,model,model,model,partial or custom geometry,layered,create:block/diodes/pulse_extender/idle,-,0,,,0.39125,join,1.19625
+create:block/diodes/pulse_repeater/idle,model,model,model,partial or custom geometry,layered,create:block/diodes/pulse_repeater/item,-,0,,,0.3875,join,1.31688
+create:block/diodes/pulse_repeater/item,unresolved,unresolved,model,no static faces found,layered,create:block/diodes/pulse_timer/item,-,0,,,0.42125,join,1.33437
+create:block/diodes/pulse_repeater/powered,model,model,model,partial or custom geometry,layered,create:block/diodes/pulse_repeater/idle,-,0,,,0.3875,join,1.30375
+create:block/diodes/pulse_repeater/powered_powering,model,model,model,partial or custom geometry,layered,create:block/diodes/pulse_repeater/powered,-,0,,,0.38062,join,1.25625
+create:block/diodes/pulse_repeater/powering,model,model,model,partial or custom geometry,layered,create:block/diodes/pulse_repeater/idle,-,0,,,0.38062,join,1.30375
+create:block/diodes/pulse_timer/idle,model,model,model,partial or custom geometry,layered,create:block/diodes/pulse_timer/item,-,0,,,0.27625,join,1.31688
+create:block/diodes/pulse_timer/item,unresolved,unresolved,model,no static faces found,direct,,-,0,,,0.28875,join,1.32312
+create:block/diodes/pulse_timer/powered,model,model,model,partial or custom geometry,layered,create:block/diodes/pulse_timer/idle,-,0,,,0.27437,join,1.28
+create:block/diodes/pulse_timer/powered_powering,model,model,model,partial or custom geometry,layered,create:block/diodes/pulse_timer/powered,-,0,,,0.27375,join,1.24937
+create:block/diodes/pulse_timer/powering,model,model,model,partial or custom geometry,layered,create:block/diodes/pulse_timer/idle,-,0,,,0.27625,join,1.28
+create:block/elevator_contact_side,model,model,model,partial or custom geometry,direct,,-,0,,,0.12963,,0.34437
+create:block/elevator_contact_side_dim,model,model,model,partial or custom geometry,direct,,-,0,,,0.50339,,0.30875
+create:block/elevator_contact_side_powered,model,model,model,partial or custom geometry,direct,,-,0,,,0.28,,0.28313
+create:block/elevator_pulley,model,model,model,partial or custom geometry,direct,,-,0,,,0.62074,,0.79444
+create:block/encased_chain_drive,model,model,model,partial or custom geometry,direct,,-,0,,join,1.105,join,3.10125
+create:block/encased_chain_drive_end,model,model,model,partial or custom geometry,direct,,-,0,,,0.91345,join,2.45687
+create:block/encased_chain_drive_middle,model,model,model,partial or custom geometry,layered,create:block/encased_chain_drive_end,-,0,,,0.63187,join,2.31062
+create:block/encased_pipe,model,model,model,partial or custom geometry,direct,,-,0,,join,1.7725,join,2.3575
+create:block/fan_side,model,model,model,equipment or casing,direct,,-,24,create:encased_fan,,0.75,join,4.7425
+create:block/flap_display_front,model,model,model,partial or custom geometry,direct,,-,0,,join,1.04187,join,1.08813
+create:block/flap_display_inside,model,model,model,partial or custom geometry,direct,,-,0,,,0.53312,join drift,2.84804
+create:block/fluid_tank,model,model,model,partial or custom geometry,direct,,-,0,,,0.85687,join,4.01228
+create:block/fluid_tank_connected,model,model,model,connected atlas,derived,create:block/fluid_tank,-,0,,,0.30562,join,1.44754
+create:block/fluid_tank_inner,model,model,model,partial or custom geometry,layered,create:block/copper_underside,-,0,,,0.85232,join,2.93173
+create:block/fluid_tank_top,model,model,model,partial or custom geometry,direct,,-,0,,,0.42222,drift,1.54722
+create:block/gantry_shaft,model,model,model,partial or custom geometry,direct,,-,0,,join,1.24177,join,1.64187
+create:block/gantry_shaft_flipped,model,model,model,partial or custom geometry,direct,,-,0,,join,1.63588,join drift,2.11125
+create:block/gantry_shaft_powered,model,model,model,partial or custom geometry,direct,,-,0,,join,1.03204,join,1.45813
+create:block/gantry_shaft_powered_flipped,model,model,model,partial or custom geometry,direct,,-,0,,,0.55944,join drift,1.4525
+create:block/gearbox,model,model,model,partial or custom geometry,direct,,-,0,,,0.535,join,1.82812
+create:block/gearbox_top,model,model,model,partial or custom geometry,direct,,-,0,,,0.23835,join,1.03225
+create:block/gearshift_off,model,model,model,equipment or casing,layered,create:block/gearshift_on,-,24,coppermine:inverted_gearshift create:gearshift,,0.25562,join,3.71807
+create:block/gearshift_on,model,model,model,equipment or casing,variant,create:block/gearshift_off,-,24,coppermine:inverted_gearshift create:gearshift,,0.25312,join,4.36576
+create:block/industrial_iron_block,joint,joint,use,framed alloy or ingot,direct,,-,84,create:chute create:industrial_iron_block,,0.48438,join drift,3.90687
+create:block/industrial_iron_block_top,joint,joint,use,framed alloy or ingot,direct,,-,10,create:chute create:industrial_iron_block,,0.44812,join,1.95812
+create:block/linear_chassis_end,model,model,model,equipment or casing,direct,,-,24,create:linear_chassis create:secondary_linear_chassis,,0.55937,join drift,1.9925
+create:block/linear_chassis_end_sticky,model,model,model,equipment or casing,direct,,-,24,create:linear_chassis create:secondary_linear_chassis,,0.3475,join drift,1.54625
+create:block/linear_chassis_side,model,model,model,equipment or casing,direct,,-,48,create:linear_chassis,join,1.29438,join,1.95937
+create:block/machine_base_top,unresolved,unresolved,model,no static faces found,direct,,-,0,,,0.20312,join,1.30625
+create:block/mechanical_arm,model,model,model,partial or custom geometry,direct,,-,0,,,0.34556,,0.56722
+create:block/mechanical_bearing_side,model,model,model,partial or custom geometry,direct,,-,0,,,0.635,,0.65507
+create:block/mechanical_drill_top,model,model,model,partial or custom geometry,direct,,-,0,,,0.2575,join,1.90688
+create:block/mechanical_press_bottom,model,model,model,partial or custom geometry,layered,create:block/piston_inner,-,0,,,0.11625,,0.50375
+create:block/mechanical_press_top,model,model,model,partial or custom geometry,direct,,-,0,,,0.6475,,0.5025
+create:block/mechanical_saw_top,model,model,model,partial or custom geometry,direct,,-,0,,,0.34,join,2.46437
+create:block/mechanical_saw_top_no_slot,model,model,model,partial or custom geometry,layered,create:block/mechanical_saw_top,-,0,,,0.54125,join,2.68688
+create:block/mechanical_saw_top_vertical,unresolved,unresolved,model,no static faces found,direct,,-,0,,,0.63375,join,1.34312
+create:block/observer_box,model,model,model,equipment or casing,direct,,-,4,create:track_observer,join,1.24,join,1.91
+create:block/observer_box_powered,model,model,model,equipment or casing,variant,create:block/observer_box,-,4,create:track_observer,,0.95625,join,1.80688
+create:block/palettes/limesand,unresolved,unresolved,model,no static faces found,wrap-xy,,-,0,,,0.48688,,0.50125
+create:block/palettes/natural_scoria,unresolved,unresolved,model,no static faces found,wrap-xy,,-,0,,,0.48187,,0.38437
+create:block/palettes/rose_quartz_side,continuous,continuous,quilt,quilted repeat,quilt,,both,12,create:rose_quartz_block,,0.41063,,0.51
+create:block/palettes/rose_quartz_tiles,joint,joint,use,panel or tile work,direct,,-,6,create:rose_quartz_tiles,join drift,1.12667,,0.92731
+create:block/palettes/rose_quartz_top,unresolved,unresolved,use,possible end grain,direct,,-,6,create:rose_quartz_block,,0.68602,join,1.115
+create:block/palettes/small_rose_quartz_tiles,joint,joint,use,panel or tile work,direct,,-,6,create:small_rose_quartz_tiles,,0.87435,,0.88573
+create:block/palettes/stone_types/alternatives/andesite_cut_basketweave,unresolved,unresolved,model,no static faces found,direct,,-,0,,,0.79833,drift,1.11267
+create:block/palettes/stone_types/alternatives/andesite_cut_bond,unresolved,unresolved,model,no static faces found,direct,,-,0,,join,1.89487,join,1.42587
+create:block/palettes/stone_types/alternatives/andesite_cut_herring,unresolved,unresolved,model,no static faces found,direct,,-,0,,,0.99889,,0.72222
+create:block/palettes/stone_types/alternatives/andesite_cut_indented,unresolved,unresolved,model,no static faces found,direct,,-,0,,join,1.02917,,0.56031
+create:block/palettes/stone_types/alternatives/asurine_cut_basketweave,unresolved,unresolved,model,no static faces found,recolored,create:block/palettes/stone_types/alternatives/andesite_cut_basketweave,-,0,,,0.84944,drift,1.0911
+create:block/palettes/stone_types/alternatives/asurine_cut_bond,unresolved,unresolved,model,no static faces found,recolored,create:block/palettes/stone_types/alternatives/andesite_cut_bond,-,0,,join,1.08411,join,1.75244
+create:block/palettes/stone_types/alternatives/asurine_cut_herring,unresolved,unresolved,model,no static faces found,recolored,create:block/palettes/stone_types/alternatives/andesite_cut_herring,-,0,,drift,1.01722,,0.71
+create:block/palettes/stone_types/alternatives/asurine_cut_indented,unresolved,unresolved,model,no static faces found,recolored,create:block/palettes/stone_types/alternatives/andesite_cut_indented,-,0,,,0.55588,,0.60399
+create:block/palettes/stone_types/alternatives/calcite_cut_basketweave,unresolved,unresolved,model,no static faces found,recolored,create:block/palettes/stone_types/alternatives/andesite_cut_basketweave,-,0,,join,1.17562,drift,1.14771
+create:block/palettes/stone_types/alternatives/calcite_cut_bond,unresolved,unresolved,model,no static faces found,recolored,create:block/palettes/stone_types/alternatives/andesite_cut_bond,-,0,,join drift,1.05677,drift,1.0096
+create:block/palettes/stone_types/alternatives/calcite_cut_herring,unresolved,unresolved,model,no static faces found,recolored,create:block/palettes/stone_types/alternatives/andesite_cut_herring,-,0,,,0.945,,0.74556
+create:block/palettes/stone_types/alternatives/calcite_cut_indented,unresolved,unresolved,model,no static faces found,recolored,create:block/palettes/stone_types/alternatives/andesite_cut_indented,-,0,,,0.73138,,0.25553
+create:block/palettes/stone_types/alternatives/crimsite_cut_basketweave,unresolved,unresolved,model,no static faces found,recolored,create:block/palettes/stone_types/alternatives/andesite_cut_basketweave,-,0,,,0.85667,drift,1.18151
+create:block/palettes/stone_types/alternatives/crimsite_cut_bond,unresolved,unresolved,model,no static faces found,recolored,create:block/palettes/stone_types/alternatives/andesite_cut_bond,-,0,,join,1.88624,join drift,1.20167
+create:block/palettes/stone_types/alternatives/crimsite_cut_herring,unresolved,unresolved,model,no static faces found,recolored,create:block/palettes/stone_types/alternatives/andesite_cut_herring,-,0,,drift,1.01944,,0.70278
+create:block/palettes/stone_types/alternatives/crimsite_cut_indented,unresolved,unresolved,model,no static faces found,recolored,create:block/palettes/stone_types/alternatives/andesite_cut_indented,-,0,,join,1.29308,,0.44591
+create:block/palettes/stone_types/alternatives/deepslate_cut_basketweave,unresolved,unresolved,model,no static faces found,recolored,create:block/palettes/stone_types/alternatives/andesite_cut_basketweave,-,0,,,0.82056,drift,1.29056
+create:block/palettes/stone_types/alternatives/deepslate_cut_bond,unresolved,unresolved,model,no static faces found,recolored,create:block/palettes/stone_types/alternatives/andesite_cut_bond,-,0,,join,1.76142,join drift,1.94054
+create:block/palettes/stone_types/alternatives/deepslate_cut_herring,unresolved,unresolved,model,no static faces found,recolored,create:block/palettes/stone_types/alternatives/andesite_cut_herring,-,0,,drift,1.00222,,0.71167
+create:block/palettes/stone_types/alternatives/deepslate_cut_indented,unresolved,unresolved,model,no static faces found,recolored,create:block/palettes/stone_types/alternatives/andesite_cut_indented,-,0,,,0.37311,,0.49784
+create:block/palettes/stone_types/alternatives/diorite_cut_basketweave,unresolved,unresolved,model,no static faces found,recolored,create:block/palettes/stone_types/alternatives/andesite_cut_basketweave,-,0,,join,1.1925,drift,1.13149
+create:block/palettes/stone_types/alternatives/diorite_cut_bond,unresolved,unresolved,model,no static faces found,recolored,create:block/palettes/stone_types/alternatives/andesite_cut_bond,-,0,,join,1.63075,join drift,1.1442
+create:block/palettes/stone_types/alternatives/diorite_cut_herring,unresolved,unresolved,model,no static faces found,recolored,create:block/palettes/stone_types/alternatives/andesite_cut_herring,-,0,,drift,1.00889,,0.71111
+create:block/palettes/stone_types/alternatives/diorite_cut_indented,unresolved,unresolved,model,no static faces found,recolored,create:block/palettes/stone_types/alternatives/andesite_cut_indented,-,0,,,0.80833,,0.2498
+create:block/palettes/stone_types/alternatives/dripstone_cut_basketweave,unresolved,unresolved,model,no static faces found,recolored,create:block/palettes/stone_types/alternatives/andesite_cut_basketweave,-,0,,,0.795,drift,1.13103
+create:block/palettes/stone_types/alternatives/dripstone_cut_bond,unresolved,unresolved,model,no static faces found,recolored,create:block/palettes/stone_types/alternatives/andesite_cut_bond,-,0,,join drift,1.62858,join,1.23226
+create:block/palettes/stone_types/alternatives/dripstone_cut_herring,unresolved,unresolved,model,no static faces found,recolored,create:block/palettes/stone_types/alternatives/andesite_cut_herring,-,0,,,0.98833,,0.72333
+create:block/palettes/stone_types/alternatives/dripstone_cut_indented,unresolved,unresolved,model,no static faces found,recolored,create:block/palettes/stone_types/alternatives/andesite_cut_indented,-,0,,,0.58034,,0.34108
+create:block/palettes/stone_types/alternatives/granite_cut_basketweave,unresolved,unresolved,model,no static faces found,recolored,create:block/palettes/stone_types/alternatives/andesite_cut_basketweave,-,0,,join,1.20188,drift,1.305
+create:block/palettes/stone_types/alternatives/granite_cut_bond,unresolved,unresolved,model,no static faces found,recolored,create:block/palettes/stone_types/alternatives/andesite_cut_bond,-,0,,join drift,1.54317,join drift,1.27233
+create:block/palettes/stone_types/alternatives/granite_cut_herring,unresolved,unresolved,model,no static faces found,recolored,create:block/palettes/stone_types/alternatives/andesite_cut_herring,-,0,,,0.99167,,0.71444
+create:block/palettes/stone_types/alternatives/granite_cut_indented,unresolved,unresolved,model,no static faces found,recolored,create:block/palettes/stone_types/alternatives/andesite_cut_indented,-,0,,,0.5922,,0.47351
+create:block/palettes/stone_types/alternatives/limestone_cut_basketweave,unresolved,unresolved,model,no static faces found,recolored,create:block/palettes/stone_types/alternatives/andesite_cut_basketweave,-,0,,join,1.20687,drift,1.0784
+create:block/palettes/stone_types/alternatives/limestone_cut_bond,unresolved,unresolved,model,no static faces found,recolored,create:block/palettes/stone_types/alternatives/andesite_cut_bond,-,0,,join,1.49063,join,1.19527
+create:block/palettes/stone_types/alternatives/limestone_cut_herring,unresolved,unresolved,model,no static faces found,recolored,create:block/palettes/stone_types/alternatives/andesite_cut_herring,-,0,,,0.99167,,0.72333
+create:block/palettes/stone_types/alternatives/limestone_cut_indented,unresolved,unresolved,model,no static faces found,recolored,create:block/palettes/stone_types/alternatives/andesite_cut_indented,-,0,,,0.65699,,0.39192
+create:block/palettes/stone_types/alternatives/ochrum_cut_basketweave,unresolved,unresolved,model,no static faces found,recolored,create:block/palettes/stone_types/alternatives/andesite_cut_basketweave,-,0,,join,1.14125,,0.75984
+create:block/palettes/stone_types/alternatives/ochrum_cut_bond,unresolved,unresolved,model,no static faces found,recolored,create:block/palettes/stone_types/alternatives/andesite_cut_bond,-,0,,join,1.53971,join,1.02235
+create:block/palettes/stone_types/alternatives/ochrum_cut_herring,unresolved,unresolved,model,no static faces found,recolored,create:block/palettes/stone_types/alternatives/andesite_cut_herring,-,0,,,0.99,,0.71034
+create:block/palettes/stone_types/alternatives/ochrum_cut_indented,unresolved,unresolved,model,no static faces found,recolored,create:block/palettes/stone_types/alternatives/andesite_cut_indented,-,0,,,0.86208,,0.42841
+create:block/palettes/stone_types/alternatives/scorchia_cut_basketweave,unresolved,unresolved,model,no static faces found,recolored,create:block/palettes/stone_types/alternatives/andesite_cut_basketweave,-,0,,,0.85222,,0.91817
+create:block/palettes/stone_types/alternatives/scorchia_cut_bond,unresolved,unresolved,model,no static faces found,recolored,create:block/palettes/stone_types/alternatives/andesite_cut_bond,-,0,,join drift,1.54612,join,1.43525
+create:block/palettes/stone_types/alternatives/scorchia_cut_herring,unresolved,unresolved,model,no static faces found,recolored,create:block/palettes/stone_types/alternatives/andesite_cut_herring,-,0,,drift,1.02167,,0.71
+create:block/palettes/stone_types/alternatives/scorchia_cut_indented,unresolved,unresolved,model,no static faces found,recolored,create:block/palettes/stone_types/alternatives/andesite_cut_indented,-,0,,,0.64257,,0.37667
+create:block/palettes/stone_types/alternatives/scoria_cut_basketweave,unresolved,unresolved,model,no static faces found,recolored,create:block/palettes/stone_types/alternatives/andesite_cut_basketweave,-,0,,,0.80056,,0.97943
+create:block/palettes/stone_types/alternatives/scoria_cut_bond,unresolved,unresolved,model,no static faces found,recolored,create:block/palettes/stone_types/alternatives/andesite_cut_bond,-,0,,join drift,1.52217,join,1.36103
+create:block/palettes/stone_types/alternatives/scoria_cut_herring,unresolved,unresolved,model,no static faces found,recolored,create:block/palettes/stone_types/alternatives/andesite_cut_herring,-,0,,,0.97444,,0.715
+create:block/palettes/stone_types/alternatives/scoria_cut_indented,unresolved,unresolved,model,no static faces found,recolored,create:block/palettes/stone_types/alternatives/andesite_cut_indented,-,0,,,0.59617,,0.40287
+create:block/palettes/stone_types/alternatives/tuff_cut_basketweave,unresolved,unresolved,model,no static faces found,recolored,create:block/palettes/stone_types/alternatives/andesite_cut_basketweave,-,0,,,0.81944,drift,1.11159
+create:block/palettes/stone_types/alternatives/tuff_cut_bond,unresolved,unresolved,model,no static faces found,recolored,create:block/palettes/stone_types/alternatives/andesite_cut_bond,-,0,,join,1.87641,join,1.35891
+create:block/palettes/stone_types/alternatives/tuff_cut_herring,unresolved,unresolved,model,no static faces found,recolored,create:block/palettes/stone_types/alternatives/andesite_cut_herring,-,0,,drift,1.00889,,0.71333
+create:block/palettes/stone_types/alternatives/tuff_cut_indented,unresolved,unresolved,model,no static faces found,recolored,create:block/palettes/stone_types/alternatives/andesite_cut_indented,-,0,,,0.99199,,0.49367
+create:block/palettes/stone_types/alternatives/veridium_cut_basketweave,unresolved,unresolved,model,no static faces found,recolored,create:block/palettes/stone_types/alternatives/andesite_cut_basketweave,-,0,,,0.82167,join,1.21305
+create:block/palettes/stone_types/alternatives/veridium_cut_bond,unresolved,unresolved,model,no static faces found,recolored,create:block/palettes/stone_types/alternatives/andesite_cut_bond,-,0,,join,1.41193,,0.99561
+create:block/palettes/stone_types/alternatives/veridium_cut_herring,unresolved,unresolved,model,no static faces found,recolored,create:block/palettes/stone_types/alternatives/andesite_cut_herring,-,0,,drift,1.05167,,0.67611
+create:block/palettes/stone_types/alternatives/veridium_cut_indented,unresolved,unresolved,model,no static faces found,recolored,create:block/palettes/stone_types/alternatives/andesite_cut_indented,-,0,,,0.93706,,0.57049
+create:block/palettes/stone_types/brick/andesite_cut_brick,continuous,directed,use,masonry courses,layered,create:block/palettes/stone_types/slab/andesite_cut_slab,-,12,create:cut_andesite_brick_slab create:cut_andesite_bricks,,0.53564,join drift,1.64378
+create:block/palettes/stone_types/brick/asurine_cut_brick,continuous,directed,use,masonry courses,recolored,create:block/palettes/stone_types/brick/andesite_cut_brick,-,12,create:cut_asurine_brick_slab create:cut_asurine_bricks,,0.94587,,0.65566
+create:block/palettes/stone_types/brick/calcite_cut_brick,continuous,directed,use,masonry courses,recolored,create:block/palettes/stone_types/brick/andesite_cut_brick,-,12,create:cut_calcite_brick_slab create:cut_calcite_bricks,,0.91168,,0.88899
+create:block/palettes/stone_types/brick/crimsite_cut_brick,continuous,directed,use,masonry courses,recolored,create:block/palettes/stone_types/brick/andesite_cut_brick,-,12,create:cut_crimsite_brick_slab create:cut_crimsite_bricks,,0.95,,0.74444
+create:block/palettes/stone_types/brick/deepslate_cut_brick,continuous,directed,use,masonry courses,recolored,create:block/palettes/stone_types/brick/andesite_cut_brick,-,12,create:cut_deepslate_brick_slab create:cut_deepslate_bricks,drift,1.05611,,0.78056
+create:block/palettes/stone_types/brick/diorite_cut_brick,continuous,directed,use,masonry courses,recolored,create:block/palettes/stone_types/brick/andesite_cut_brick,-,12,create:cut_diorite_brick_slab create:cut_diorite_bricks,,0.97039,,0.85325
+create:block/palettes/stone_types/brick/dripstone_cut_brick,continuous,directed,use,masonry courses,recolored,create:block/palettes/stone_types/brick/andesite_cut_brick,-,12,create:cut_dripstone_brick_slab create:cut_dripstone_bricks,,0.97889,,0.50383
+create:block/palettes/stone_types/brick/granite_cut_brick,continuous,directed,use,masonry courses,recolored,create:block/palettes/stone_types/brick/andesite_cut_brick,-,12,create:cut_granite_brick_slab create:cut_granite_bricks,drift,1.00944,,0.72993
+create:block/palettes/stone_types/brick/limestone_cut_brick,continuous,directed,use,masonry courses,recolored,create:block/palettes/stone_types/brick/andesite_cut_brick,-,12,create:cut_limestone_brick_slab create:cut_limestone_bricks,,0.93556,,0.56774
+create:block/palettes/stone_types/brick/ochrum_cut_brick,continuous,directed,use,masonry courses,recolored,create:block/palettes/stone_types/brick/andesite_cut_brick,-,12,create:cut_ochrum_brick_slab create:cut_ochrum_bricks,,0.77584,,0.52219
+create:block/palettes/stone_types/brick/scorchia_cut_brick,continuous,directed,use,masonry courses,recolored,create:block/palettes/stone_types/brick/andesite_cut_brick,-,12,create:cut_scorchia_brick_slab create:cut_scorchia_bricks,drift,1.05722,,0.45911
+create:block/palettes/stone_types/brick/scoria_cut_brick,continuous,directed,use,masonry courses,direct,,-,12,create:cut_scoria_brick_slab create:cut_scoria_bricks,drift,1.20167,,0.89634
+create:block/palettes/stone_types/brick/tuff_cut_brick,continuous,directed,use,masonry courses,recolored,create:block/palettes/stone_types/brick/andesite_cut_brick,-,12,create:cut_tuff_brick_slab create:cut_tuff_bricks,,0.87551,,0.64191
+create:block/palettes/stone_types/brick/veridium_cut_brick,continuous,directed,use,masonry courses,recolored,create:block/palettes/stone_types/brick/andesite_cut_brick,-,12,create:cut_veridium_brick_slab create:cut_veridium_bricks,drift,1.05357,,0.63635
+create:block/palettes/stone_types/cap/andesite_cut_cap,joint,joint,use,polished stone or shaft cap,direct,,-,8,create:andesite_pillar create:layered_andesite,,0.82067,join,1.08553
+create:block/palettes/stone_types/cap/asurine_cut_cap,joint,joint,use,polished stone or shaft cap,recolored,create:block/palettes/stone_types/cap/andesite_cut_cap,-,8,create:asurine_pillar create:layered_asurine,,0.98513,join,1.60632
+create:block/palettes/stone_types/cap/calcite_cut_cap,joint,joint,use,polished stone or shaft cap,recolored,create:block/palettes/stone_types/cap/andesite_cut_cap,-,8,create:calcite_pillar create:layered_calcite,,0.9622,,0.81918
+create:block/palettes/stone_types/cap/crimsite_cut_cap,joint,joint,use,polished stone or shaft cap,recolored,create:block/palettes/stone_types/cap/andesite_cut_cap,-,8,create:crimsite_pillar create:layered_crimsite,join drift,1.41885,join,1.02912
+create:block/palettes/stone_types/cap/deepslate_cut_cap,joint,joint,use,polished stone or shaft cap,recolored,create:block/palettes/stone_types/cap/andesite_cut_cap,-,8,create:deepslate_pillar create:layered_deepslate,drift,1.03918,join,1.34725
+create:block/palettes/stone_types/cap/diorite_cut_cap,joint,joint,use,polished stone or shaft cap,recolored,create:block/palettes/stone_types/cap/andesite_cut_cap,-,8,create:diorite_pillar create:layered_diorite,join,1.21239,,0.76198
+create:block/palettes/stone_types/cap/dripstone_cut_cap,joint,joint,use,polished stone or shaft cap,recolored,create:block/palettes/stone_types/cap/andesite_cut_cap,-,8,create:dripstone_pillar create:layered_dripstone,join,1.23154,join,1.42078
+create:block/palettes/stone_types/cap/granite_cut_cap,joint,joint,use,polished stone or shaft cap,recolored,create:block/palettes/stone_types/cap/andesite_cut_cap,-,8,create:granite_pillar create:layered_granite,drift,1.1842,,0.9086
+create:block/palettes/stone_types/cap/limestone_cut_cap,joint,joint,use,polished stone or shaft cap,recolored,create:block/palettes/stone_types/cap/andesite_cut_cap,-,8,create:layered_limestone create:limestone_pillar,join drift,1.14923,join,1.09853
+create:block/palettes/stone_types/cap/ochrum_cut_cap,joint,joint,use,polished stone or shaft cap,recolored,create:block/palettes/stone_types/cap/andesite_cut_cap,-,8,create:layered_ochrum create:ochrum_pillar,join,1.36161,join,1.31152
+create:block/palettes/stone_types/cap/scorchia_cut_cap,joint,joint,use,polished stone or shaft cap,recolored,create:block/palettes/stone_types/cap/andesite_cut_cap,-,8,create:layered_scorchia create:scorchia_pillar,,0.92293,join,1.03671
+create:block/palettes/stone_types/cap/scoria_cut_cap,joint,joint,use,polished stone or shaft cap,recolored,create:block/palettes/stone_types/cap/andesite_cut_cap,-,8,create:layered_scoria create:scoria_pillar,drift,1.0235,join,1.13909
+create:block/palettes/stone_types/cap/tuff_cut_cap,joint,joint,use,polished stone or shaft cap,recolored,create:block/palettes/stone_types/cap/andesite_cut_cap,-,8,create:layered_tuff create:tuff_pillar,join drift,1.2096,join,1.08546
+create:block/palettes/stone_types/cap/veridium_cut_cap,joint,joint,use,polished stone or shaft cap,recolored,create:block/palettes/stone_types/cap/andesite_cut_cap,-,8,create:layered_veridium create:veridium_pillar,join,1.64574,join drift,1.09682
+create:block/palettes/stone_types/cut/andesite_cut,continuous,continuous,use,plain cut family like quilted andesite,quilt,,both,12,create:cut_andesite create:cut_andesite_slab,,0.76375,,0.75102
+create:block/palettes/stone_types/cut/asurine_cut,continuous,continuous,use,plain cut family like quilted andesite,direct,,-,12,create:cut_asurine create:cut_asurine_slab,join,1.13715,join,1.405
+create:block/palettes/stone_types/cut/calcite_cut,continuous,continuous,use,plain cut family like quilted andesite,wrap-xy,,-,12,create:cut_calcite create:cut_calcite_slab,,0.5475,,0.44562
+create:block/palettes/stone_types/cut/crimsite_cut,continuous,continuous,use,plain cut family like quilted andesite,wrap-xy,,-,12,create:cut_crimsite create:cut_crimsite_slab,,0.52812,,0.46812
+create:block/palettes/stone_types/cut/deepslate_cut,continuous,continuous,use,plain cut family like quilted andesite,direct,,-,12,create:cut_deepslate create:cut_deepslate_slab,,0.78122,,0.54802
+create:block/palettes/stone_types/cut/diorite_cut,continuous,continuous,use,plain cut family like quilted andesite,wrap-xy,,-,12,create:cut_diorite create:cut_diorite_slab,,0.4475,,0.48187
+create:block/palettes/stone_types/cut/dripstone_cut,continuous,continuous,use,plain cut family like quilted andesite,wrap-xy,,-,12,create:cut_dripstone create:cut_dripstone_slab,,0.51625,,0.4275
+create:block/palettes/stone_types/cut/granite_cut,continuous,continuous,use,plain cut family like quilted andesite,wrap-xy,,-,12,create:cut_granite create:cut_granite_slab,,0.5675,,0.47125
+create:block/palettes/stone_types/cut/limestone_cut,continuous,continuous,use,plain cut family like quilted andesite,direct,,-,12,create:cut_limestone create:cut_limestone_slab,,0.84377,,0.6725
+create:block/palettes/stone_types/cut/ochrum_cut,continuous,continuous,use,plain cut family like quilted andesite,direct,,-,12,create:cut_ochrum create:cut_ochrum_slab,join,1.005,,0.90758
+create:block/palettes/stone_types/cut/scorchia_cut,continuous,continuous,use,plain cut family like quilted andesite,direct,,-,12,create:cut_scorchia create:cut_scorchia_slab,,0.53687,,0.48562
+create:block/palettes/stone_types/cut/scoria_cut,continuous,continuous,use,plain cut family like quilted andesite,wrap-xy,,-,12,create:cut_scoria create:cut_scoria_slab,,0.51625,,0.49812
+create:block/palettes/stone_types/cut/tuff_cut,continuous,continuous,use,plain cut family like quilted andesite,direct,,-,12,create:cut_tuff create:cut_tuff_slab,,0.79755,join drift,1.235
+create:block/palettes/stone_types/cut/veridium_cut,continuous,continuous,use,plain cut family like quilted andesite,direct,,-,12,create:cut_veridium create:cut_veridium_slab,,0.66812,,0.74653
+create:block/palettes/stone_types/layered/andesite_cut_layered,model,model,use,connected texture can replace face,direct,,-,4,create:layered_andesite,,0.81409,,0.66447
+create:block/palettes/stone_types/layered/andesite_cut_layered_connected,model,model,model,connected atlas,derived,create:block/palettes/stone_types/layered/andesite_cut_layered,-,0,,,0.62865,,0.81544
+create:block/palettes/stone_types/layered/asurine_cut_layered,model,model,use,connected texture can replace face,recolored,create:block/palettes/stone_types/layered/andesite_cut_layered,-,4,create:layered_asurine,,0.85424,,0.55339
+create:block/palettes/stone_types/layered/asurine_cut_layered_connected,model,model,model,connected atlas,derived,create:block/palettes/stone_types/layered/asurine_cut_layered,-,0,,,0.97758,,0.59839
+create:block/palettes/stone_types/layered/calcite_cut_layered,model,model,use,connected texture can replace face,recolored,create:block/palettes/stone_types/layered/andesite_cut_layered,-,4,create:layered_calcite,,0.84182,,0.65145
+create:block/palettes/stone_types/layered/calcite_cut_layered_connected,model,model,model,connected atlas,derived,create:block/palettes/stone_types/layered/calcite_cut_layered,-,0,,,0.71192,,0.64707
+create:block/palettes/stone_types/layered/crimsite_cut_layered,model,model,use,connected texture can replace face,recolored,create:block/palettes/stone_types/layered/andesite_cut_layered,-,4,create:layered_crimsite,,0.87867,,0.62428
+create:block/palettes/stone_types/layered/crimsite_cut_layered_connected,model,model,model,connected atlas,derived,create:block/palettes/stone_types/layered/crimsite_cut_layered,-,0,,,0.85341,,0.62805
+create:block/palettes/stone_types/layered/deepslate_cut_layered,model,model,use,connected texture can replace face,recolored,create:block/palettes/stone_types/layered/andesite_cut_layered,-,4,create:layered_deepslate,,0.95019,,0.69809
+create:block/palettes/stone_types/layered/deepslate_cut_layered_connected,model,model,model,connected atlas,derived,create:block/palettes/stone_types/layered/deepslate_cut_layered,-,0,,,0.70638,,0.79132
+create:block/palettes/stone_types/layered/diorite_cut_layered,model,model,use,connected texture can replace face,recolored,create:block/palettes/stone_types/layered/andesite_cut_layered,-,4,create:layered_diorite,,0.7936,,0.62652
+create:block/palettes/stone_types/layered/diorite_cut_layered_connected,model,model,model,connected atlas,derived,create:block/palettes/stone_types/layered/diorite_cut_layered,-,0,,,0.82884,,0.58688
+create:block/palettes/stone_types/layered/dripstone_cut_layered,model,model,use,connected texture can replace face,recolored,create:block/palettes/stone_types/layered/andesite_cut_layered,-,4,create:layered_dripstone,,0.68869,,0.61533
+create:block/palettes/stone_types/layered/dripstone_cut_layered_connected,model,model,model,connected atlas,derived,create:block/palettes/stone_types/layered/dripstone_cut_layered,-,0,,drift,1.04724,,0.55476
+create:block/palettes/stone_types/layered/granite_cut_layered,model,model,use,connected texture can replace face,recolored,create:block/palettes/stone_types/layered/andesite_cut_layered,-,4,create:layered_granite,drift,1.10271,,0.6936
+create:block/palettes/stone_types/layered/granite_cut_layered_connected,model,model,model,connected atlas,derived,create:block/palettes/stone_types/layered/granite_cut_layered,-,0,,drift,1.1878,,0.74878
+create:block/palettes/stone_types/layered/limestone_cut_layered,model,model,use,connected texture can replace face,recolored,create:block/palettes/stone_types/layered/andesite_cut_layered,-,4,create:layered_limestone,drift,1.10755,,0.60709
+create:block/palettes/stone_types/layered/limestone_cut_layered_connected,model,model,model,connected atlas,derived,create:block/palettes/stone_types/layered/limestone_cut_layered,-,0,,drift,1.04206,,0.64415
+create:block/palettes/stone_types/layered/ochrum_cut_layered,model,model,use,connected texture can replace face,recolored,create:block/palettes/stone_types/layered/andesite_cut_layered,-,4,create:layered_ochrum,,0.86384,,0.61481
+create:block/palettes/stone_types/layered/ochrum_cut_layered_connected,model,model,model,connected atlas,derived,create:block/palettes/stone_types/layered/ochrum_cut_layered,-,0,,,0.41711,,0.63753
+create:block/palettes/stone_types/layered/scorchia_cut_layered,model,model,use,connected texture can replace face,recolored,create:block/palettes/stone_types/layered/andesite_cut_layered,-,4,create:layered_scorchia,,0.94828,,0.60338
+create:block/palettes/stone_types/layered/scorchia_cut_layered_connected,model,model,model,connected atlas,derived,create:block/palettes/stone_types/layered/scorchia_cut_layered,-,0,,,0.61408,,0.74376
+create:block/palettes/stone_types/layered/scoria_cut_layered,model,model,use,connected texture can replace face,recolored,create:block/palettes/stone_types/layered/andesite_cut_layered,-,4,create:layered_scoria,,0.96172,,0.69675
+create:block/palettes/stone_types/layered/scoria_cut_layered_connected,model,model,model,connected atlas,derived,create:block/palettes/stone_types/layered/scoria_cut_layered,-,0,,,0.70678,,0.74652
+create:block/palettes/stone_types/layered/tuff_cut_layered,model,model,use,connected texture can replace face,recolored,create:block/palettes/stone_types/layered/andesite_cut_layered,-,4,create:layered_tuff,,0.96964,,0.57902
+create:block/palettes/stone_types/layered/tuff_cut_layered_connected,model,model,model,connected atlas,derived,create:block/palettes/stone_types/layered/tuff_cut_layered,-,0,,,0.86378,,0.54346
+create:block/palettes/stone_types/layered/veridium_cut_layered,model,model,use,connected texture can replace face,recolored,create:block/palettes/stone_types/layered/andesite_cut_layered,-,4,create:layered_veridium,,0.92365,,0.6336
+create:block/palettes/stone_types/layered/veridium_cut_layered_connected,model,model,model,connected atlas,derived,create:block/palettes/stone_types/layered/veridium_cut_layered,-,0,,,0.39038,,0.5924
+create:block/palettes/stone_types/limestone,continuous,continuous,use,raw stone or ore,direct,,-,6,create:limestone,,0.53867,,0.40368
+create:block/palettes/stone_types/natural/asurine_0,continuous,continuous,use,raw stone or ore,wrap-xy,,-,6,create:asurine,,0.55875,,0.53562
+create:block/palettes/stone_types/natural/asurine_1,continuous,continuous,use,raw stone or ore,wrap-xy,,-,6,create:asurine,,0.61125,,0.4725
+create:block/palettes/stone_types/natural/asurine_2,continuous,continuous,use,raw stone or ore,wrap-xy,,-,6,create:asurine,,0.53687,,0.4975
+create:block/palettes/stone_types/natural/asurine_3,continuous,continuous,use,raw stone or ore,wrap-xy,,-,6,create:asurine,,0.44651,,0.5625
+create:block/palettes/stone_types/natural/crimsite_0,continuous,continuous,use,raw stone or ore,wrap-xy,,-,6,create:crimsite,,0.58562,,0.51437
+create:block/palettes/stone_types/natural/crimsite_1,continuous,continuous,use,raw stone or ore,wrap-xy,,-,6,create:crimsite,,0.57188,,0.4025
+create:block/palettes/stone_types/natural/crimsite_2,continuous,continuous,use,raw stone or ore,wrap-xy,,-,6,create:crimsite,,0.53437,,0.40063
+create:block/palettes/stone_types/natural/crimsite_3,continuous,continuous,use,raw stone or ore,wrap-xy,,-,6,create:crimsite,,0.45937,,0.47437
+create:block/palettes/stone_types/natural/ochrum_0,continuous,continuous,use,raw stone or ore,wrap-xy,,-,6,create:ochrum,,0.44687,,0.4925
+create:block/palettes/stone_types/natural/ochrum_1,continuous,continuous,use,raw stone or ore,wrap-xy,,-,6,create:ochrum,,0.4625,,0.64833
+create:block/palettes/stone_types/natural/ochrum_2,continuous,continuous,use,raw stone or ore,wrap-xy,,-,6,create:ochrum,,0.63437,,0.41375
+create:block/palettes/stone_types/natural/ochrum_3,continuous,continuous,use,raw stone or ore,wrap-xy,,-,6,create:ochrum,,0.46625,,0.45687
+create:block/palettes/stone_types/natural/veridium_0,continuous,continuous,use,raw stone or ore,wrap-xy,,-,6,create:veridium,,0.565,,0.50313
+create:block/palettes/stone_types/natural/veridium_1,continuous,continuous,use,raw stone or ore,wrap-xy,,-,6,create:veridium,,0.5,,0.46713
+create:block/palettes/stone_types/natural/veridium_2,continuous,continuous,use,raw stone or ore,wrap-xy,,-,6,create:veridium,,0.57611,,0.35373
+create:block/palettes/stone_types/natural/veridium_3,continuous,continuous,use,raw stone or ore,wrap-xy,,-,6,create:veridium,,0.5825,,0.49875
+create:block/palettes/stone_types/pillar/andesite_cut_pillar,model,model,use,connected texture can replace face,quilt,,both,12,create:andesite_pillar,,0.48562,,0.61875
+create:block/palettes/stone_types/pillar/andesite_cut_pillar_connected,model,model,model,connected atlas,derived,create:block/palettes/stone_types/pillar/andesite_cut_pillar,-,0,,,0.50125,,0.86125
+create:block/palettes/stone_types/pillar/asurine_cut_pillar,model,model,use,connected texture can replace face,recolored,create:block/palettes/stone_types/pillar/andesite_cut_pillar,-,12,create:asurine_pillar,,0.86938,join,1.01375
+create:block/palettes/stone_types/pillar/asurine_cut_pillar_connected,model,model,model,connected atlas,derived,create:block/palettes/stone_types/pillar/asurine_cut_pillar,-,0,,,0.38187,join,1.40875
+create:block/palettes/stone_types/pillar/calcite_cut_pillar,model,model,use,connected texture can replace face,recolored,create:block/palettes/stone_types/pillar/andesite_cut_pillar,-,12,create:calcite_pillar,,0.99625,join,1.27438
+create:block/palettes/stone_types/pillar/calcite_cut_pillar_connected,model,model,model,connected atlas,derived,create:block/palettes/stone_types/pillar/calcite_cut_pillar,-,0,,,0.52375,,0.68812
+create:block/palettes/stone_types/pillar/crimsite_cut_pillar,model,model,use,connected texture can replace face,recolored,create:block/palettes/stone_types/pillar/andesite_cut_pillar,-,12,create:crimsite_pillar,,0.80187,join,1.01125
+create:block/palettes/stone_types/pillar/crimsite_cut_pillar_connected,model,model,model,connected atlas,derived,create:block/palettes/stone_types/pillar/crimsite_cut_pillar,-,0,,,0.45437,join,1.60812
+create:block/palettes/stone_types/pillar/deepslate_cut_pillar,model,model,use,connected texture can replace face,recolored,create:block/palettes/stone_types/pillar/andesite_cut_pillar,-,12,create:deepslate_pillar,,0.89625,join,1.12312
+create:block/palettes/stone_types/pillar/deepslate_cut_pillar_connected,model,model,model,connected atlas,derived,create:block/palettes/stone_types/pillar/deepslate_cut_pillar,-,0,,,0.53875,,0.49793
+create:block/palettes/stone_types/pillar/diorite_cut_pillar,model,model,use,connected texture can replace face,recolored,create:block/palettes/stone_types/pillar/andesite_cut_pillar,-,12,create:diorite_pillar,,0.97375,join,1.25188
+create:block/palettes/stone_types/pillar/diorite_cut_pillar_connected,model,model,model,connected atlas,derived,create:block/palettes/stone_types/pillar/diorite_cut_pillar,-,0,,,0.49375,,0.76438
+create:block/palettes/stone_types/pillar/dripstone_cut_pillar,model,model,use,connected texture can replace face,recolored,create:block/palettes/stone_types/pillar/andesite_cut_pillar,-,12,create:dripstone_pillar,,0.875,join,1.12562
+create:block/palettes/stone_types/pillar/dripstone_cut_pillar_connected,model,model,model,connected atlas,derived,create:block/palettes/stone_types/pillar/dripstone_cut_pillar,-,0,,,0.47187,,0.59812
+create:block/palettes/stone_types/pillar/granite_cut_pillar,model,model,use,connected texture can replace face,recolored,create:block/palettes/stone_types/pillar/andesite_cut_pillar,-,12,create:granite_pillar,,0.89563,join,1.12937
+create:block/palettes/stone_types/pillar/granite_cut_pillar_connected,model,model,model,connected atlas,derived,create:block/palettes/stone_types/pillar/granite_cut_pillar,-,0,,,0.47812,,0.64875
+create:block/palettes/stone_types/pillar/limestone_cut_pillar,model,model,use,connected texture can replace face,recolored,create:block/palettes/stone_types/pillar/andesite_cut_pillar,-,12,create:limestone_pillar,,0.9,join,1.14875
+create:block/palettes/stone_types/pillar/limestone_cut_pillar_connected,model,model,model,connected atlas,derived,create:block/palettes/stone_types/pillar/limestone_cut_pillar,-,0,,,0.44312,,0.65187
+create:block/palettes/stone_types/pillar/ochrum_cut_pillar,model,model,use,connected texture can replace face,recolored,create:block/palettes/stone_types/pillar/andesite_cut_pillar,-,12,create:ochrum_pillar,,0.83875,join,1.1025
+create:block/palettes/stone_types/pillar/ochrum_cut_pillar_connected,model,model,model,connected atlas,derived,create:block/palettes/stone_types/pillar/ochrum_cut_pillar,-,0,,,0.74313,,0.71539
+create:block/palettes/stone_types/pillar/scorchia_cut_pillar,model,model,use,connected texture can replace face,recolored,create:block/palettes/stone_types/pillar/andesite_cut_pillar,-,12,create:scorchia_pillar,,0.88,join,1.04625
+create:block/palettes/stone_types/pillar/scorchia_cut_pillar_connected,model,model,model,connected atlas,derived,create:block/palettes/stone_types/pillar/scorchia_cut_pillar,-,0,,,0.4925,,0.64187
+create:block/palettes/stone_types/pillar/scoria_cut_pillar,model,model,use,connected texture can replace face,recolored,create:block/palettes/stone_types/pillar/andesite_cut_pillar,-,12,create:scoria_pillar,,0.88312,join,1.19937
+create:block/palettes/stone_types/pillar/scoria_cut_pillar_connected,model,model,model,connected atlas,derived,create:block/palettes/stone_types/pillar/scoria_cut_pillar,-,0,,,0.53375,,0.6625
+create:block/palettes/stone_types/pillar/tuff_cut_pillar,model,model,use,connected texture can replace face,recolored,create:block/palettes/stone_types/pillar/andesite_cut_pillar,-,12,create:tuff_pillar,,0.8975,join,1.12187
+create:block/palettes/stone_types/pillar/tuff_cut_pillar_connected,model,model,model,connected atlas,derived,create:block/palettes/stone_types/pillar/tuff_cut_pillar,-,0,,,0.4425,,0.63687
+create:block/palettes/stone_types/pillar/veridium_cut_pillar,model,model,use,connected texture can replace face,recolored,create:block/palettes/stone_types/pillar/andesite_cut_pillar,-,12,create:veridium_pillar,,0.75687,join,1.00875
+create:block/palettes/stone_types/pillar/veridium_cut_pillar_connected,model,model,model,connected atlas,derived,create:block/palettes/stone_types/pillar/veridium_cut_pillar,-,0,,,0.35187,,0.71342
+create:block/palettes/stone_types/polished/andesite_cut_polished,joint,joint,use,polished stone or shaft cap,layered,create:block/palettes/stone_types/slab/andesite_cut_slab,-,8,create:polished_cut_andesite create:polished_cut_andesite_slab,,0.68896,join drift,1.29412
+create:block/palettes/stone_types/polished/asurine_cut_polished,joint,joint,use,polished stone or shaft cap,direct,,-,8,create:polished_cut_asurine create:polished_cut_asurine_slab,,0.91468,,0.75498
+create:block/palettes/stone_types/polished/calcite_cut_polished,joint,joint,use,polished stone or shaft cap,recolored,create:block/palettes/stone_types/polished/andesite_cut_polished,-,8,create:polished_cut_calcite create:polished_cut_calcite_slab,,0.95512,,0.99104
+create:block/palettes/stone_types/polished/crimsite_cut_polished,joint,joint,use,polished stone or shaft cap,direct,,-,8,create:polished_cut_crimsite create:polished_cut_crimsite_slab,join,1.27153,,0.99649
+create:block/palettes/stone_types/polished/deepslate_cut_polished,joint,joint,use,polished stone or shaft cap,recolored,create:block/palettes/stone_types/polished/andesite_cut_polished,-,8,create:polished_cut_deepslate create:polished_cut_deepslate_slab,,0.88212,drift,1.14912
+create:block/palettes/stone_types/polished/diorite_cut_polished,joint,joint,use,polished stone or shaft cap,recolored,create:block/palettes/stone_types/polished/andesite_cut_polished,-,8,create:polished_cut_diorite create:polished_cut_diorite_slab,,0.84629,,0.69641
+create:block/palettes/stone_types/polished/dripstone_cut_polished,joint,joint,use,polished stone or shaft cap,recolored,create:block/palettes/stone_types/polished/andesite_cut_polished,-,8,create:polished_cut_dripstone create:polished_cut_dripstone_slab,,0.78427,,0.85176
+create:block/palettes/stone_types/polished/granite_cut_polished,joint,joint,use,polished stone or shaft cap,recolored,create:block/palettes/stone_types/polished/andesite_cut_polished,-,8,create:polished_cut_granite create:polished_cut_granite_slab,drift,1.25645,drift,1.32386
+create:block/palettes/stone_types/polished/limestone_cut_polished,joint,joint,use,polished stone or shaft cap,recolored,create:block/palettes/stone_types/polished/andesite_cut_polished,-,8,create:polished_cut_limestone create:polished_cut_limestone_slab,drift,1.16284,,0.8481
+create:block/palettes/stone_types/polished/ochrum_cut_polished,joint,joint,use,polished stone or shaft cap,recolored,create:block/palettes/stone_types/polished/andesite_cut_polished,-,8,create:polished_cut_ochrum create:polished_cut_ochrum_slab,,0.93788,,0.81963
+create:block/palettes/stone_types/polished/scorchia_cut_polished,joint,joint,use,polished stone or shaft cap,direct,,-,8,create:polished_cut_scorchia create:polished_cut_scorchia_slab,,0.95012,,0.8052
+create:block/palettes/stone_types/polished/scoria_cut_polished,joint,joint,use,polished stone or shaft cap,direct,,-,8,create:polished_cut_scoria create:polished_cut_scoria_slab,drift,1.03831,,0.96933
+create:block/palettes/stone_types/polished/tuff_cut_polished,joint,joint,use,polished stone or shaft cap,recolored,create:block/palettes/stone_types/polished/andesite_cut_polished,-,8,create:polished_cut_tuff create:polished_cut_tuff_slab,,0.93008,,0.74611
+create:block/palettes/stone_types/polished/veridium_cut_polished,joint,joint,use,polished stone or shaft cap,direct,,-,8,create:polished_cut_veridium create:polished_cut_veridium_slab,,0.88712,join,1.46221
+create:block/palettes/stone_types/scorchia,continuous,continuous,use,raw stone or ore,wrap-xy,,-,6,create:scorchia,,0.61125,,0.50187
+create:block/palettes/stone_types/scoria,continuous,continuous,use,raw stone or ore,wrap-xy,,-,6,create:scoria,,0.6,,0.50562
+create:block/palettes/stone_types/slab/andesite_cut_slab,joint,joint,use,polished stone or shaft cap,direct,,-,4,create:polished_cut_andesite_slab,,0.69184,join drift,1.54504
+create:block/palettes/stone_types/slab/asurine_cut_slab,joint,joint,use,polished stone or shaft cap,recolored,create:block/palettes/stone_types/slab/andesite_cut_slab,-,4,create:polished_cut_asurine_slab,,0.70597,join drift,1.81122
+create:block/palettes/stone_types/slab/calcite_cut_slab,joint,joint,use,polished stone or shaft cap,recolored,create:block/palettes/stone_types/slab/andesite_cut_slab,-,4,create:polished_cut_calcite_slab,,0.70078,drift,1.23035
+create:block/palettes/stone_types/slab/crimsite_cut_slab,joint,joint,use,polished stone or shaft cap,recolored,create:block/palettes/stone_types/slab/andesite_cut_slab,-,4,create:polished_cut_crimsite_slab,,0.79344,drift,2.06944
+create:block/palettes/stone_types/slab/deepslate_cut_slab,joint,joint,use,polished stone or shaft cap,recolored,create:block/palettes/stone_types/slab/andesite_cut_slab,-,4,create:polished_cut_deepslate_slab,,0.77908,join drift,2.04389
+create:block/palettes/stone_types/slab/diorite_cut_slab,joint,joint,use,polished stone or shaft cap,recolored,create:block/palettes/stone_types/slab/andesite_cut_slab,-,4,create:polished_cut_diorite_slab,,0.7289,drift,1.55104
+create:block/palettes/stone_types/slab/dripstone_cut_slab,joint,joint,use,polished stone or shaft cap,recolored,create:block/palettes/stone_types/slab/andesite_cut_slab,-,4,create:polished_cut_dripstone_slab,,0.62327,join drift,1.2209
+create:block/palettes/stone_types/slab/granite_cut_slab,joint,joint,use,polished stone or shaft cap,recolored,create:block/palettes/stone_types/slab/andesite_cut_slab,-,4,create:polished_cut_granite_slab,drift,1.09487,drift,1.8684
+create:block/palettes/stone_types/slab/limestone_cut_slab,joint,joint,use,polished stone or shaft cap,recolored,create:block/palettes/stone_types/slab/andesite_cut_slab,-,4,create:polished_cut_limestone_slab,drift,1.05438,join drift,1.28555
+create:block/palettes/stone_types/slab/ochrum_cut_slab,joint,joint,use,polished stone or shaft cap,recolored,create:block/palettes/stone_types/slab/andesite_cut_slab,-,4,create:polished_cut_ochrum_slab,,0.73468,drift,1.30355
+create:block/palettes/stone_types/slab/scorchia_cut_slab,joint,joint,use,polished stone or shaft cap,recolored,create:block/palettes/stone_types/slab/andesite_cut_slab,-,4,create:polished_cut_scorchia_slab,,0.83698,join drift,1.25819
+create:block/palettes/stone_types/slab/scoria_cut_slab,joint,joint,use,polished stone or shaft cap,recolored,create:block/palettes/stone_types/slab/andesite_cut_slab,-,4,create:polished_cut_scoria_slab,,0.98586,join drift,1.37226
+create:block/palettes/stone_types/slab/tuff_cut_slab,joint,joint,use,polished stone or shaft cap,recolored,create:block/palettes/stone_types/slab/andesite_cut_slab,-,4,create:polished_cut_tuff_slab,,0.8651,drift,1.54195
+create:block/palettes/stone_types/slab/veridium_cut_slab,joint,joint,use,polished stone or shaft cap,recolored,create:block/palettes/stone_types/slab/andesite_cut_slab,-,4,create:polished_cut_veridium_slab,,0.73288,join drift,2.01233
+create:block/palettes/stone_types/small_brick/andesite_cut_small_brick,continuous,directed,use,masonry courses,layered,create:block/palettes/stone_types/alternatives/andesite_cut_herring,-,12,create:small_andesite_brick_slab create:small_andesite_bricks,,0.99889,,0.72222
+create:block/palettes/stone_types/small_brick/asurine_cut_small_brick,continuous,directed,use,masonry courses,recolored,create:block/palettes/stone_types/small_brick/andesite_cut_small_brick,-,12,create:small_asurine_brick_slab create:small_asurine_bricks,,0.73944,join,1.09579
+create:block/palettes/stone_types/small_brick/calcite_cut_small_brick,continuous,directed,use,masonry courses,recolored,create:block/palettes/stone_types/small_brick/andesite_cut_small_brick,-,12,create:small_calcite_brick_slab create:small_calcite_bricks,join,1.365,,0.85754
+create:block/palettes/stone_types/small_brick/crimsite_cut_small_brick,continuous,directed,use,masonry courses,recolored,create:block/palettes/stone_types/small_brick/andesite_cut_small_brick,-,12,create:small_crimsite_brick_slab create:small_crimsite_bricks,,0.77302,join,1.35612
+create:block/palettes/stone_types/small_brick/deepslate_cut_small_brick,continuous,directed,use,masonry courses,recolored,create:block/palettes/stone_types/small_brick/andesite_cut_small_brick,-,12,create:small_deepslate_brick_slab create:small_deepslate_bricks,,0.84854,join,1.64881
+create:block/palettes/stone_types/small_brick/diorite_cut_small_brick,continuous,directed,use,masonry courses,recolored,create:block/palettes/stone_types/small_brick/andesite_cut_small_brick,-,12,create:small_diorite_brick_slab create:small_diorite_bricks,join,1.355,join,1.15306
+create:block/palettes/stone_types/small_brick/dripstone_cut_small_brick,continuous,directed,use,masonry courses,recolored,create:block/palettes/stone_types/small_brick/andesite_cut_small_brick,-,12,create:small_dripstone_brick_slab create:small_dripstone_bricks,,0.75905,join,1.1256
+create:block/palettes/stone_types/small_brick/granite_cut_small_brick,continuous,directed,use,masonry courses,recolored,create:block/palettes/stone_types/small_brick/andesite_cut_small_brick,-,12,create:small_granite_brick_slab create:small_granite_bricks,join,1.34937,join,1.22893
+create:block/palettes/stone_types/small_brick/limestone_cut_small_brick,continuous,directed,use,masonry courses,recolored,create:block/palettes/stone_types/small_brick/andesite_cut_small_brick,-,12,create:small_limestone_brick_slab create:small_limestone_bricks,join,1.35625,,0.9121
+create:block/palettes/stone_types/small_brick/ochrum_cut_small_brick,continuous,directed,use,masonry courses,recolored,create:block/palettes/stone_types/small_brick/andesite_cut_small_brick,-,12,create:small_ochrum_brick_slab create:small_ochrum_bricks,,0.73833,join,2.22437
+create:block/palettes/stone_types/small_brick/scorchia_cut_small_brick,continuous,directed,use,masonry courses,direct,,-,12,create:small_scorchia_brick_slab create:small_scorchia_bricks,,0.95645,join,1.12094
+create:block/palettes/stone_types/small_brick/scoria_cut_small_brick,continuous,directed,use,masonry courses,direct,,-,12,create:small_scoria_brick_slab create:small_scoria_bricks,,0.94573,,0.65232
+create:block/palettes/stone_types/small_brick/tuff_cut_small_brick,continuous,directed,use,masonry courses,recolored,create:block/palettes/stone_types/small_brick/andesite_cut_small_brick,-,12,create:small_tuff_brick_slab create:small_tuff_bricks,,0.82375,join,1.05225
+create:block/palettes/stone_types/small_brick/veridium_cut_small_brick,continuous,directed,use,masonry courses,recolored,create:block/palettes/stone_types/small_brick/andesite_cut_small_brick,-,12,create:small_veridium_brick_slab create:small_veridium_bricks,,0.72715,join,1.26684
+create:block/pinion_bottom,model,model,model,partial or custom geometry,direct,,-,0,,,0.15375,join,1.987
+create:block/piston_bottom,model,model,model,partial or custom geometry,direct,,-,0,,,0.39125,,0.945
+create:block/piston_inner,model,model,model,partial or custom geometry,direct,,-,0,,,0.12562,join,1.1425
+create:block/port2,model,model,model,partial or custom geometry,direct,,-,0,,,0.32884,,0.80325
+create:block/pulley_rope,model,model,model,partial or custom geometry,direct,,-,0,,,0.1975,,0.26056
+create:block/radial_chassis_end,model,model,model,equipment or casing,direct,,-,6,create:radial_chassis,join,1.77165,join,2.81062
+create:block/radial_chassis_side,model,model,model,equipment or casing,direct,,-,12,create:radial_chassis,,0.83375,join drift,2.55081
+create:block/radial_chassis_side_sticky,model,model,model,equipment or casing,direct,,-,12,create:radial_chassis,,0.79687,join,1.37625
+create:block/railway_casing,model,model,model,equipment or casing,layered,create:block/train_trapdoor,-,2,create:railway_casing,,0.85812,join,1.985
+create:block/railway_casing_side,model,model,model,equipment or casing,layered,create:block/railway_casing,-,4,create:railway_casing,,0.52351,,0.78369
+create:block/raw_zinc_block,continuous,continuous,use,raw stone or ore,direct,,-,6,create:raw_zinc_block,,0.61687,,0.57688
+create:block/refined_radiance_block,model,model,model,no direct blockstate use found,direct,,-,0,,join,1.505,join,4.935
+create:block/refined_radiance_casing,model,model,model,equipment or casing,direct,,-,6,create:refined_radiance_casing,join,1.38062,join drift,2.41495
+create:block/roller_casing,model,model,model,partial or custom geometry,direct,,-,0,,,0.2375,,0.68687
+create:block/rose_quartz_lamp,model,model,model,equipment or casing,direct,,-,24,create:rose_quartz_lamp,,0.60389,join drift,1.48294
+create:block/rose_quartz_lamp_dim,model,model,model,partial or custom geometry,direct,,-,0,,,0.49,join drift,1.43943
+create:block/rose_quartz_lamp_powered,model,model,model,equipment or casing,direct,,-,24,create:rose_quartz_lamp,join,1.01125,join,1.8125
+create:block/sail/canvas_black,model,model,model,partial or custom geometry,wrap-xy,,-,0,,join,1.08625,join,1.33437
+create:block/sail/canvas_blue,model,model,model,partial or custom geometry,wrap-xy,,-,0,,,0.9775,join,1.61312
+create:block/sail/canvas_brown,model,model,model,partial or custom geometry,wrap-xy,,-,0,,,0.94812,,0.96375
+create:block/sail/canvas_cyan,model,model,model,partial or custom geometry,wrap-xy,,-,0,,join,1.085,join,1.62187
+create:block/sail/canvas_gray,model,model,model,partial or custom geometry,wrap-xy,,-,0,,,0.975,join,1.4175
+create:block/sail/canvas_green,model,model,model,partial or custom geometry,wrap-xy,,-,0,,join,1.22937,join,1.16687
+create:block/sail/canvas_light_blue,model,model,model,partial or custom geometry,recolored,create:block/sail/canvas_white,-,0,,,0.165,,0.22222
+create:block/sail/canvas_light_gray,model,model,model,partial or custom geometry,recolored,create:block/sail/canvas_white,-,0,,,0.16944,,0.245
+create:block/sail/canvas_lime,model,model,model,partial or custom geometry,wrap-xy,,-,0,,join drift,1.30438,join,1.51875
+create:block/sail/canvas_magenta,model,model,model,partial or custom geometry,recolored,create:block/sail/canvas_white,-,0,,,0.17812,,0.25278
+create:block/sail/canvas_orange,model,model,model,partial or custom geometry,wrap-xy,,-,0,,join,1.44375,join,1.875
+create:block/sail/canvas_pink,model,model,model,partial or custom geometry,recolored,create:block/sail/canvas_white,-,0,,,0.6175,,0.615
+create:block/sail/canvas_purple,model,model,model,partial or custom geometry,wrap-xy,,-,0,,,0.9175,join,1.575
+create:block/sail/canvas_red,model,model,model,partial or custom geometry,wrap-xy,,-,0,,,0.89625,,0.61562
+create:block/sail/canvas_white,model,model,model,partial or custom geometry,wrap-xy,,-,0,,,0.68687,,0.7025
+create:block/sail/canvas_yellow,model,model,model,partial or custom geometry,recolored,create:block/sail/canvas_white,-,0,,,0.20278,,0.24611
+create:block/seat/bottom,model,model,model,partial or custom geometry,direct,,-,0,,join,3.32625,join,3.04
+create:block/seat/top_black,model,model,model,partial or custom geometry,recolored,create:block/seat/top_white,-,0,,,0.785,join,1.01062
+create:block/seat/top_blue,model,model,model,partial or custom geometry,recolored,create:block/seat/top_white,-,0,,,0.89812,join,1.0325
+create:block/seat/top_brown,model,model,model,partial or custom geometry,recolored,create:block/seat/top_white,-,0,,,0.74687,,0.89563
+create:block/seat/top_cyan,model,model,model,partial or custom geometry,recolored,create:block/seat/top_white,-,0,,,0.70813,,0.88
+create:block/seat/top_gray,model,model,model,partial or custom geometry,recolored,create:block/seat/top_white,-,0,,,0.78375,,0.985
+create:block/seat/top_green,model,model,model,partial or custom geometry,direct,,-,0,,,0.81062,join,1.96562
+create:block/seat/top_light_blue,model,model,model,partial or custom geometry,recolored,create:block/seat/top_white,-,0,,,0.94312,join,1.08563
+create:block/seat/top_light_gray,model,model,model,partial or custom geometry,recolored,create:block/seat/top_white,-,0,,,0.77375,,0.96375
+create:block/seat/top_lime,model,model,model,partial or custom geometry,recolored,create:block/seat/top_white,-,0,,,0.68687,,0.72437
+create:block/seat/top_magenta,model,model,model,partial or custom geometry,recolored,create:block/seat/top_white,-,0,,,0.77,,0.93188
+create:block/seat/top_orange,model,model,model,partial or custom geometry,recolored,create:block/seat/top_white,-,0,,,0.7325,,0.83562
+create:block/seat/top_pink,model,model,model,partial or custom geometry,recolored,create:block/seat/top_white,-,0,,,0.78187,,0.9325
+create:block/seat/top_purple,model,model,model,partial or custom geometry,recolored,create:block/seat/top_white,-,0,,,0.76625,,0.95687
+create:block/seat/top_red,model,model,model,partial or custom geometry,recolored,create:block/seat/top_white,-,0,,,0.76875,,0.91
+create:block/seat/top_white,model,model,model,partial or custom geometry,wrap-xy,,-,0,,,0.76875,,0.92438
+create:block/seat/top_yellow,model,model,model,partial or custom geometry,recolored,create:block/seat/top_white,-,0,,,0.73187,,0.82437
+create:block/secondary_linear_chassis_side,model,model,model,equipment or casing,direct,,-,48,create:secondary_linear_chassis,join,1.005,join,1.87187
+create:block/sequenced_gearshift,model,model,model,partial or custom geometry,direct,,-,0,,,0.04313,join,4.8225
+create:block/sequenced_gearshift_1,model,model,model,partial or custom geometry,variant,create:block/sequenced_gearshift,-,0,,,0.04125,join,4.24625
+create:block/sequenced_gearshift_2,model,model,model,partial or custom geometry,variant,create:block/sequenced_gearshift,-,0,,,0.04125,join,4.65313
+create:block/sequenced_gearshift_3,model,model,model,partial or custom geometry,variant,create:block/sequenced_gearshift,-,0,,,0.03687,join,3.97313
+create:block/sequenced_gearshift_4,model,model,model,partial or custom geometry,variant,create:block/sequenced_gearshift,-,0,,,0.03687,join,3.85688
+create:block/sequenced_gearshift_5,model,model,model,partial or custom geometry,variant,create:block/sequenced_gearshift,-,0,,,0.035,join,3.4775
+create:block/shadow_steel_casing,model,model,model,equipment or casing,direct,,-,6,create:shadow_steel_casing,,0.84625,join,3.91181
+create:block/signal_box,model,model,model,partial or custom geometry,direct,,-,0,,,0.72562,join,1.45375
+create:block/signal_box_top,model,model,model,equipment or casing,direct,,-,2,create:track_observer,join,1.47875,join,1.1775
+create:block/smart_observer,model,model,model,equipment or casing,direct,,-,12,create:content_observer,,0.33937,join,1.61531
+create:block/smart_observer_bottom,model,model,model,equipment or casing,direct,,-,24,create:content_observer,,0.15312,join,2.40625
+create:block/smart_observer_front,model,model,model,equipment or casing,direct,,-,24,create:content_observer,,0.32687,join,1.98565
+create:block/smart_observer_powered,model,model,model,equipment or casing,variant,create:block/smart_observer,-,12,create:content_observer,,0.38375,join,1.6744
+create:block/smart_observer_side,model,model,model,equipment or casing,layered,create:block/smart_observer,-,24,create:content_observer,,0.28159,join,1.70472
+create:block/smart_observer_side_powered,model,model,model,equipment or casing,variant,create:block/smart_observer_side,-,24,create:content_observer,,0.46775,join,2.44563
+create:block/smart_observer_top,model,model,model,equipment or casing,direct,,-,72,create:content_observer create:stockpile_switch,,0.255,join,1.34
+create:block/smooth_dark_log_top,model,model,model,partial or custom geometry,layered,minecraft:block/dark_oak_log_top,-,0,,,0.20062,,0.35063
+create:block/symmetry_mirror,model,model,model,no direct blockstate use found,direct,,-,0,,join,1.35187,join,10.06562
+create:block/terrain_zapper_mesh,unresolved,unresolved,model,no static faces found,direct,,-,0,,join,1.64437,,0.6622
+create:block/threshold_switch/level_0,model,model,model,equipment or casing,layered,create:block/threshold_switch/level_1,-,24,create:stockpile_switch,,0.45036,join,1.66937
+create:block/threshold_switch/level_1,model,model,model,equipment or casing,variant,create:block/threshold_switch/level_0,-,24,create:stockpile_switch,,0.41612,join,1.55625
+create:block/threshold_switch/level_2,model,model,model,equipment or casing,variant,create:block/threshold_switch/level_0,-,24,create:stockpile_switch,,0.49042,join,1.295
+create:block/threshold_switch/level_3,model,model,model,equipment or casing,variant,create:block/threshold_switch/level_0,-,24,create:stockpile_switch,,0.45838,join,1.55625
+create:block/threshold_switch/level_4,model,model,model,equipment or casing,variant,create:block/threshold_switch/level_0,-,24,create:stockpile_switch,,0.46999,,0.77375
+create:block/threshold_switch/level_5,model,model,model,equipment or casing,variant,create:block/threshold_switch/level_0,-,24,create:stockpile_switch,,0.39009,join,1.6725
+create:block/threshold_switch_back,model,model,model,equipment or casing,direct,,-,120,create:stockpile_switch,,0.41563,,0.50875
+create:block/threshold_switch_front,model,model,model,equipment or casing,direct,,-,24,create:stockpile_switch,,0.22125,,0.45187
+create:block/train_controller_base,model,model,model,no direct blockstate use found,direct,,-,0,,,0.34125,join,3.0625
+create:block/train_observer_top,model,model,model,equipment or casing,layered,create:block/signal_box_top,-,2,create:track_observer,,0.38562,join,1.16875
+create:block/train_trapdoor,model,model,model,partial or custom geometry,direct,,-,0,,,0.9625,join,1.65
+create:block/tunnel/andesite_tunnel_top,model,model,model,partial or custom geometry,layered,create:block/andesite_block,-,0,,join,2.35312,,0.9375
+create:block/tunnel/andesite_tunnel_top_connected,model,model,model,connected atlas,derived,create:block/tunnel/andesite_tunnel_top,-,0,,,0.42188,join,1.644
+create:block/tunnel/brass_tunnel_top,model,model,model,partial or custom geometry,layered,create:block/brass_block,-,0,,,0.69437,join,2.16875
+create:block/tunnel/brass_tunnel_top_connected,model,model,model,connected atlas,derived,create:block/tunnel/brass_tunnel_top,-,0,,,0.15312,join,1.34069
+create:block/vault/vault_bottom_small,model,model,model,equipment or casing,direct,,-,4,create:item_vault,,0.23938,join,1.62375
+create:block/vault/vault_front_small,model,model,model,equipment or casing,direct,,-,8,create:item_vault,,0.46,join,1.9925
+create:block/vault/vault_side_small,model,model,model,equipment or casing,direct,,-,4,create:item_vault,,0.7194,join,2.4025
+create:block/vault/vault_top_small,model,model,model,equipment or casing,direct,,-,4,create:item_vault,join,2.18375,join,4.97375
+create:block/weathered_iron_block,joint,joint,use,framed alloy or ingot,direct,,-,4,create:weathered_iron_block,,0.608,join,1.73
+create:block/weathered_iron_block_top,joint,joint,use,framed alloy or ingot,direct,,-,2,create:weathered_iron_block,,0.29562,join,1.72687
+create:block/windmill_bearing_side,model,model,model,partial or custom geometry,direct,,-,0,,,0.99687,,0.41722
+create:block/zinc_block,joint,joint,use,framed alloy or ingot,direct,,-,6,create:zinc_block,,0.17937,join,2.07377
+create:block/zinc_ore,continuous,continuous,use,raw stone or ore,layered,minecraft:block/stone,-,6,create:zinc_ore,,0.3325,,0.3175
+minecraft:block/acacia_log,directed,continuous,use,grain along trunk,recolored,minecraft:block/oak_log,-,30,minecraft:acacia_log minecraft:acacia_wood,,0.47875,,0.87069
+minecraft:block/acacia_log_top,joint,joint,note,end grain,recolored,minecraft:block/oak_log_top,-,6,minecraft:acacia_log,,0.92336,,0.82022
+minecraft:block/acacia_planks,continuous,directed,use,board courses,recolored,minecraft:block/oak_planks,-,14,create:acacia_window minecraft:acacia_planks minecraft:acacia_slab,,0.34079,,0.47722
+minecraft:block/amethyst_block,continuous,continuous,use,bulk material,direct,,-,6,minecraft:amethyst_block,,0.59812,,0.86187
+minecraft:block/ancient_debris_side,continuous,continuous,family,natural or quilted repeat,quilt,,both,4,minecraft:ancient_debris,,0.47062,,0.40187
+minecraft:block/ancient_debris_top,continuous,continuous,family,natural or quilted repeat,quilt,,both,2,minecraft:ancient_debris,,0.55131,,0.53875
+minecraft:block/andesite,continuous,continuous,use,bulk material,wrap-xy,,-,12,minecraft:andesite minecraft:andesite_slab,,0.54593,,0.50625
+minecraft:block/anvil,model,model,model,partial or custom geometry,direct,,-,0,,,0.5625,,0.45961
+minecraft:block/azalea_top,continuous,continuous,face,full UV on smaller or multipart model,quilt,,both,0,,,0.37667,,0.38437
+minecraft:block/bamboo_block,directed,continuous,use,grain along trunk,quilt,,both,12,minecraft:bamboo_block,,0.6925,,0.29063
+minecraft:block/bamboo_block_top,joint,joint,note,end grain,direct,,-,6,minecraft:bamboo_block,,0.44812,,0.86125
+minecraft:block/bamboo_door_bottom,model,model,model,partial or custom geometry,direct,,-,0,,,0.24199,join,1.71737
+minecraft:block/bamboo_fence_gate_particle,model,model,model,particle slot,layered,minecraft:block/bamboo_fence_particle,earlier,0,,,0.37875,join,1.02812
+minecraft:block/bamboo_fence_particle,model,model,model,particle slot,wrap-xy,,-,0,,,0.37875,join,1.02812
+minecraft:block/bamboo_mosaic,unresolved,unresolved,use,mosaic pattern,wrap-xy,,-,12,minecraft:bamboo_mosaic minecraft:bamboo_mosaic_slab,,0.56987,,0.32927
+minecraft:block/bamboo_planks,continuous,directed,use,board courses,recolored,minecraft:block/oak_planks,-,14,create:bamboo_window minecraft:bamboo_planks minecraft:bamboo_slab,,0.50125,,0.48333
+minecraft:block/bamboo_stalk,model,model,model,partial or custom geometry,direct,,-,0,,,0.45505,join,1.78331
+minecraft:block/barrel_bottom,joint,joint,use,framed object or working face,direct,,-,72,coppermine:copper_barrel coppermine:diamond_barrel coppermine:gold_barrel coppermine:iron_barrel coppermine:netherite_barrel minecraft:barrel,join,1.43437,join,1.57375
+minecraft:block/barrel_side,joint,joint,use,framed object or working face,direct,,-,288,coppermine:copper_barrel coppermine:diamond_barrel coppermine:gold_barrel coppermine:iron_barrel coppermine:netherite_barrel minecraft:barrel,,0.35187,join,2.16527
+minecraft:block/barrel_top,joint,joint,use,framed object or working face,direct,,-,36,coppermine:copper_barrel coppermine:diamond_barrel coppermine:gold_barrel coppermine:iron_barrel coppermine:netherite_barrel minecraft:barrel,,0.65312,join,3.06562
+minecraft:block/barrel_top_open,joint,joint,use,framed object or working face,direct,,-,36,coppermine:copper_barrel coppermine:diamond_barrel coppermine:gold_barrel coppermine:iron_barrel coppermine:netherite_barrel minecraft:barrel,,0.48875,join,1.285
+minecraft:block/basalt_side,continuous,continuous,use,bulk material,wrap-xy,,-,12,minecraft:basalt,,0.3365,,0.40125
+minecraft:block/basalt_top,continuous,continuous,use,bulk material,wrap-xy,,-,6,minecraft:basalt,,0.56,,0.43437
+minecraft:block/beacon,model,model,model,partial or custom geometry,direct,,-,0,,join,1.16362,join,1.56027
+minecraft:block/bedrock,continuous,continuous,use,bulk material,wrap-xy,,-,12,minecraft:bedrock,,0.5025,,0.52437
+minecraft:block/bee_nest_bottom,joint,joint,use,framed object or working face,direct,,-,24,minecraft:bee_nest,,0.68625,join,1.155
+minecraft:block/bee_nest_front,joint,joint,use,framed object or working face,direct,,-,20,minecraft:bee_nest,,0.37937,,0.81398
+minecraft:block/bee_nest_front_honey,joint,joint,use,framed object or working face,layered,minecraft:block/bee_nest_front,-,4,minecraft:bee_nest,,0.5625,join,1.37875
+minecraft:block/bee_nest_side,joint,joint,use,framed object or working face,direct,,-,72,minecraft:bee_nest,join,1.02312,join,1.29401
+minecraft:block/bee_nest_top,joint,joint,use,framed object or working face,direct,,-,24,minecraft:bee_nest,,0.32,,0.24813
+minecraft:block/beehive_end,joint,joint,use,framed object or working face,wrap-xy,,-,48,minecraft:beehive,,0.96562,,0.76625
+minecraft:block/beehive_front,joint,joint,use,framed object or working face,wrap-xy,,-,20,minecraft:beehive,,0.80625,,0.25018
+minecraft:block/beehive_front_honey,joint,joint,use,framed object or working face,wrap-xy,,-,4,minecraft:beehive,,0.55125,,0.356
+minecraft:block/beehive_side,joint,joint,use,framed object or working face,wrap-xy,,-,72,minecraft:beehive,,0.7675,,0.46
+minecraft:block/birch_door_bottom,model,model,model,partial or custom geometry,direct,,-,0,,drift,1.09278,,0.29436
+minecraft:block/birch_door_top,model,model,model,partial or custom geometry,direct,,-,0,,,0.92386,,0.55364
+minecraft:block/birch_log,directed,continuous,use,grain along trunk,direct,,-,30,minecraft:birch_log minecraft:birch_wood,,0.74399,,0.41687
+minecraft:block/birch_log_top,joint,joint,note,end grain,direct,,-,6,minecraft:birch_log,,0.15175,,0.2212
+minecraft:block/birch_planks,continuous,directed,use,board courses,recolored,minecraft:block/oak_planks,-,15,create:birch_window minecraft:birch_planks minecraft:birch_slab minecraft:fletching_table,,0.34927,,0.47944
+minecraft:block/birch_trapdoor,model,model,model,partial or custom geometry,direct,,-,0,,,0.85375,join,3.23125
+minecraft:block/black_concrete,continuous,continuous,use,continuous color field,recolored,minecraft:block/white_concrete,-,6,minecraft:black_concrete,,0.55188,,0.4625
+minecraft:block/black_concrete_powder,continuous,continuous,use,continuous color field,wrap-xy,,-,24,minecraft:black_concrete_powder,,0.49191,,0.43559
+minecraft:block/black_glazed_terracotta,joint,joint,note,rotated ornament,direct,,-,24,minecraft:black_glazed_terracotta,join,1.74437,,0.55923
+minecraft:block/black_shulker_box,unresolved,unresolved,model,no static faces found,recolored,minecraft:block/white_shulker_box,-,0,,join,1.93582,join drift,6.11932
+minecraft:block/black_terracotta,continuous,continuous,use,continuous color field,recolored,minecraft:block/white_terracotta,-,6,minecraft:black_terracotta,,0.98187,join,1.06312
+minecraft:block/black_wool,continuous,continuous,use,continuous color field,recolored,minecraft:block/white_wool,-,6,minecraft:black_wool,,0.61251,,0.37937
+minecraft:block/blackstone,continuous,continuous,use,bulk material,wrap-xy,,-,8,minecraft:blackstone minecraft:blackstone_slab,,0.7875,,0.60938
+minecraft:block/blackstone_top,continuous,continuous,use,bulk material,wrap-xy,,-,4,minecraft:blackstone minecraft:blackstone_slab,,0.61125,,0.43125
+minecraft:block/blast_furnace_front,joint,joint,use,framed object or working face,direct,,-,4,minecraft:blast_furnace,,0.95687,,0.78611
+minecraft:block/blast_furnace_side,joint,joint,use,framed object or working face,direct,,-,24,minecraft:blast_furnace,,0.64562,,0.65556
+minecraft:block/blast_furnace_top,joint,joint,use,framed object or working face,direct,,-,16,minecraft:blast_furnace,,0.7225,join drift,1.91625
+minecraft:block/blue_concrete,continuous,continuous,use,continuous color field,recolored,minecraft:block/white_concrete,-,6,minecraft:blue_concrete,,0.53312,,0.54625
+minecraft:block/blue_concrete_powder,continuous,continuous,use,continuous color field,wrap-xy,,-,24,minecraft:blue_concrete_powder,,0.47312,,0.98
+minecraft:block/blue_glazed_terracotta,joint,joint,note,rotated ornament,direct,,-,24,minecraft:blue_glazed_terracotta,,0.52562,,0.52937
+minecraft:block/blue_ice,continuous,continuous,use,bulk material,wrap-xy,,-,6,minecraft:blue_ice,,0.57688,,0.43703
+minecraft:block/blue_shulker_box,unresolved,unresolved,model,no static faces found,recolored,minecraft:block/white_shulker_box,-,0,,,0.60046,join drift,1.82728
+minecraft:block/blue_terracotta,continuous,continuous,use,continuous color field,recolored,minecraft:block/white_terracotta,-,6,minecraft:blue_terracotta,,0.95062,join,1.02312
+minecraft:block/blue_wool,continuous,continuous,use,continuous color field,recolored,minecraft:block/white_wool,-,6,minecraft:blue_wool,,0.5775,,0.38062
+minecraft:block/bone_block_side,continuous,continuous,use,fiber or bone,wrap-xy,,-,12,minecraft:bone_block,,0.42375,,0.47437
+minecraft:block/bone_block_top,continuous,continuous,use,fiber or bone,wrap-xy,,-,6,minecraft:bone_block,,0.51562,,0.4425
+minecraft:block/bookshelf,joint,joint,note,framed composition,direct,,-,4,minecraft:bookshelf,,0.47312,join,1.82625
+minecraft:block/brain_coral_block,continuous,continuous,family,natural or quilted repeat,quilt,,both,6,minecraft:brain_coral_block,,0.44437,,0.52667
+minecraft:block/brewing_stand_base,model,model,model,partial or custom geometry,direct,,-,0,,,0.34625,join drift,2.1125
+minecraft:block/bricks,continuous,directed,use,masonry courses,direct,,-,12,minecraft:brick_slab minecraft:bricks,,0.98562,join,1.08437
+minecraft:block/brown_concrete,continuous,continuous,use,continuous color field,recolored,minecraft:block/white_concrete,-,6,minecraft:brown_concrete,,0.53187,,0.5375
+minecraft:block/brown_concrete_powder,continuous,continuous,use,continuous color field,wrap-xy,,-,24,minecraft:brown_concrete_powder,,0.52333,,0.49438
+minecraft:block/brown_glazed_terracotta,joint,joint,note,rotated ornament,direct,,-,24,minecraft:brown_glazed_terracotta,join,1.22803,join,1.16436
+minecraft:block/brown_mushroom_block,continuous,continuous,face,full UV on smaller or multipart model,quilt,,both,0,,,0.4375,,0.36687
+minecraft:block/brown_shulker_box,unresolved,unresolved,model,no static faces found,recolored,minecraft:block/white_shulker_box,-,0,,join,2.34017,join drift,7.97896
+minecraft:block/brown_terracotta,continuous,continuous,use,continuous color field,recolored,minecraft:block/white_terracotta,-,6,minecraft:brown_terracotta,,0.9725,join,1.03
+minecraft:block/brown_wool,continuous,continuous,use,continuous color field,recolored,minecraft:block/white_wool,-,6,minecraft:brown_wool,,0.61718,,0.38125
+minecraft:block/bubble_coral_block,continuous,continuous,family,natural or quilted repeat,direct,,-,6,minecraft:bubble_coral_block,,0.8625,,0.85938
+minecraft:block/budding_amethyst,continuous,continuous,family,natural or quilted repeat,layered,minecraft:block/amethyst_block,earlier,6,minecraft:budding_amethyst,,0.49562,,0.76125
+minecraft:block/calcite,continuous,continuous,use,bulk material,wrap-xy,,-,10,coppermine:sky_gate minecraft:calcite,,0.50062,,0.38369
+minecraft:block/calibrated_sculk_sensor_top,model,model,model,partial or custom geometry,direct,,-,0,,,0.29063,join,1.046
+minecraft:block/cartography_table_side1,joint,joint,use,framed object or working face,direct,,-,3,coppermine:schematic_table minecraft:cartography_table,,0.67648,join drift,1.09703
+minecraft:block/cartography_table_side2,joint,joint,use,framed object or working face,direct,,-,1,minecraft:cartography_table,join,1.09562,join drift,3.07876
+minecraft:block/cartography_table_side3,joint,joint,use,framed object or working face,direct,,-,4,coppermine:schematic_table minecraft:cartography_table,,0.24438,join,1.45991
+minecraft:block/cartography_table_top,joint,joint,use,framed object or working face,direct,,-,2,coppermine:schematic_table minecraft:cartography_table,join,1.21875,join,1.775
+minecraft:block/carved_pumpkin,joint,joint,note,carved face,direct,,-,4,minecraft:carved_pumpkin,,0.46875,,0.9675
+minecraft:block/cauldron_inner,model,model,model,partial or custom geometry,layered,minecraft:block/hopper_inside,-,0,,,0.49788,join drift,4.96875
+minecraft:block/cauldron_side,model,model,model,partial or custom geometry,direct,,-,0,,,0.47375,join drift,2.1526
+minecraft:block/cherry_log,directed,continuous,use,grain along trunk,direct,,-,30,minecraft:cherry_log minecraft:cherry_wood,,0.495,,0.41313
+minecraft:block/cherry_log_top,joint,joint,note,end grain,direct,,-,6,minecraft:cherry_log,join,1.6325,join,1.49187
+minecraft:block/cherry_planks,continuous,directed,use,board courses,recolored,minecraft:block/oak_planks,-,14,create:cherry_window minecraft:cherry_planks minecraft:cherry_slab,,0.41358,,0.57062
+minecraft:block/chiseled_bookshelf_empty,model,model,model,partial or custom geometry,direct,,-,0,,join,1.07136,join,3.1012
+minecraft:block/chiseled_bookshelf_occupied,model,model,model,partial or custom geometry,wrap-xy,,-,0,,,0.335,,0.6625
+minecraft:block/chiseled_bookshelf_side,joint,joint,note,framed composition,direct,,-,12,minecraft:chiseled_bookshelf,,0.80875,join,2.09434
+minecraft:block/chiseled_bookshelf_top,joint,joint,note,framed composition,direct,,-,8,minecraft:chiseled_bookshelf,,0.22312,join,1.59625
+minecraft:block/chiseled_copper,joint,joint,note,framed composition,layered,create:block/fluid_tank_top,-,16,coppermine:survey_vault minecraft:chiseled_copper minecraft:waxed_chiseled_copper,,0.42222,drift,1.54722
+minecraft:block/chiseled_deepslate,joint,joint,note,framed composition,direct,,-,6,minecraft:chiseled_deepslate,,0.54312,,0.7
+minecraft:block/chiseled_nether_bricks,joint,joint,note,framed composition,direct,,-,6,minecraft:chiseled_nether_bricks,,0.83244,join,1.32204
+minecraft:block/chiseled_polished_blackstone,joint,joint,note,framed composition,direct,,-,6,minecraft:chiseled_polished_blackstone,,0.19751,,0.27119
+minecraft:block/chiseled_quartz_block,joint,joint,note,framed composition,direct,,-,4,minecraft:chiseled_quartz_block,,0.73187,join,1.04937
+minecraft:block/chiseled_quartz_block_top,joint,joint,note,framed composition,direct,,-,2,minecraft:chiseled_quartz_block,,0.51187,,0.75375
+minecraft:block/chiseled_red_sandstone,joint,joint,note,framed composition,direct,,-,4,minecraft:chiseled_red_sandstone,,0.43305,,0.64696
+minecraft:block/chiseled_sandstone,joint,joint,note,framed composition,direct,,-,4,minecraft:chiseled_sandstone,,0.79636,join,1.46271
+minecraft:block/chiseled_stone_bricks,joint,joint,note,framed composition,direct,,-,16,coppermine:stone_gate minecraft:chiseled_stone_bricks minecraft:infested_chiseled_stone_bricks,,0.59452,,0.91656
+minecraft:block/chiseled_tuff,joint,joint,note,framed composition,direct,,-,4,minecraft:chiseled_tuff,join,1.06,,0.97778
+minecraft:block/chiseled_tuff_bricks,joint,joint,note,framed composition,direct,,-,8,coppermine:proving_gate minecraft:chiseled_tuff_bricks,,0.49575,join,1.25713
+minecraft:block/chiseled_tuff_bricks_top,joint,joint,note,framed composition,direct,,-,3,coppermine:proving_gate minecraft:chiseled_tuff_bricks,,0.78041,join,1.66937
+minecraft:block/chiseled_tuff_top,joint,joint,note,framed composition,direct,,-,2,minecraft:chiseled_tuff,,0.765,join,1.57688
+minecraft:block/chorus_flower,model,model,model,partial or custom geometry,direct,,-,0,,,0.49312,,0.73562
+minecraft:block/chorus_flower_dead,model,model,model,partial or custom geometry,layered,minecraft:block/chorus_plant,-,0,,,0.65187,,0.95148
+minecraft:block/chorus_plant,model,model,model,partial or custom geometry,direct,,-,0,,,0.66562,,0.95148
+minecraft:block/clay,continuous,continuous,use,bulk material,wrap-xy,,-,6,minecraft:clay,,0.6,,0.55875
+minecraft:block/coal_block,continuous,continuous,use,bulk material,wrap-xy,,-,6,minecraft:coal_block,,0.6925,,0.48875
+minecraft:block/coal_ore,continuous,continuous,family,natural or quilted repeat,layered,minecraft:block/stone,-,6,minecraft:coal_ore,,0.34313,,0.31
+minecraft:block/coarse_dirt,continuous,continuous,use,bulk material,layered,minecraft:block/dirt,-,6,minecraft:coarse_dirt,,0.7125,,0.74438
+minecraft:block/cobbled_deepslate,continuous,continuous,use,bulk material,wrap-xy,,-,12,minecraft:cobbled_deepslate minecraft:cobbled_deepslate_slab,,0.6203,,0.4269
+minecraft:block/cobblestone,continuous,continuous,use,bulk material,wrap-xy,,-,18,minecraft:cobblestone minecraft:cobblestone_slab minecraft:infested_cobblestone,,0.41625,,0.55018
+minecraft:block/comparator,model,model,model,partial or custom geometry,layered,minecraft:block/repeater,-,0,,,0.58437,join,1.105
+minecraft:block/comparator_on,model,model,model,partial or custom geometry,variant,minecraft:block/comparator,-,0,,,0.65187,join,1.17875
+minecraft:block/composter_bottom,model,model,model,partial or custom geometry,direct,,-,0,,,0.48688,join,1.98
+minecraft:block/composter_side,model,model,model,partial or custom geometry,wrap-xy,,-,0,,,0.37812,,0.51078
+minecraft:block/copper_block,joint,joint,note,framed ingot or gem,direct,,-,12,minecraft:copper_block minecraft:waxed_copper_block,drift,1.05503,join drift,1.57606
+minecraft:block/copper_bulb,joint,joint,use,framed object or working face,direct,,-,12,minecraft:copper_bulb minecraft:waxed_copper_bulb,,0.3141,,0.6217
+minecraft:block/copper_bulb_lit,joint,joint,use,framed object or working face,direct,,-,12,minecraft:copper_bulb minecraft:waxed_copper_bulb,,0.49405,join,1.27141
+minecraft:block/copper_bulb_lit_powered,joint,joint,use,framed object or working face,layered,minecraft:block/copper_bulb_lit,-,12,minecraft:copper_bulb minecraft:waxed_copper_bulb,,0.49237,join,1.27141
+minecraft:block/copper_bulb_powered,joint,joint,use,framed object or working face,variant,minecraft:block/copper_bulb,-,12,minecraft:copper_bulb minecraft:waxed_copper_bulb,,0.31014,,0.60762
+minecraft:block/copper_door_bottom,model,model,model,partial or custom geometry,direct,,-,0,,,0.46286,,0.58391
+minecraft:block/copper_ore,continuous,continuous,family,natural or quilted repeat,layered,minecraft:block/stone,-,6,minecraft:copper_ore,,0.32687,,0.28187
+minecraft:block/cracked_deepslate_bricks,continuous,directed,use,masonry courses,layered,minecraft:block/deepslate_bricks,-,6,minecraft:cracked_deepslate_bricks,drift,1.05,join,1.01707
+minecraft:block/cracked_deepslate_tiles,continuous,directed,use,masonry courses,layered,minecraft:block/deepslate_tiles,-,6,minecraft:cracked_deepslate_tiles,,0.40912,,0.53
+minecraft:block/cracked_nether_bricks,continuous,directed,use,masonry courses,layered,minecraft:block/nether_bricks,earlier,6,minecraft:cracked_nether_bricks,,0.56688,,0.505
+minecraft:block/cracked_polished_blackstone_bricks,continuous,directed,use,masonry courses,layered,minecraft:block/polished_blackstone_bricks,-,6,minecraft:cracked_polished_blackstone_bricks,,0.97875,join drift,1.2306
+minecraft:block/cracked_stone_bricks,continuous,directed,use,masonry courses,layered,minecraft:block/stone_bricks,-,12,minecraft:cracked_stone_bricks minecraft:infested_cracked_stone_bricks,,0.89245,,0.89994
+minecraft:block/crafter_bottom,joint,joint,use,framed object or working face,direct,,-,48,minecraft:crafter,join,1.50937,join,4.91375
+minecraft:block/crafter_east,joint,joint,use,framed object or working face,direct,,-,12,minecraft:crafter,,0.72734,join drift,1.72806
+minecraft:block/crafter_east_crafting,joint,joint,use,framed object or working face,layered,minecraft:block/crafter_east,-,24,minecraft:crafter,,0.82071,join drift,1.71372
+minecraft:block/crafter_east_triggered,joint,joint,use,framed object or working face,layered,minecraft:block/crafter_east,-,12,minecraft:crafter,,0.82038,join drift,1.70645
+minecraft:block/crafter_north,joint,joint,use,framed object or working face,direct,,-,24,minecraft:crafter,,0.54062,join,1.63335
+minecraft:block/crafter_north_crafting,joint,joint,use,framed object or working face,layered,minecraft:block/crafter_north,-,24,minecraft:crafter,,0.54062,join,1.35945
+minecraft:block/crafter_south,joint,joint,use,framed object or working face,direct,,-,12,minecraft:crafter,,0.44812,join,1.2527
+minecraft:block/crafter_south_triggered,joint,joint,use,framed object or working face,direct,,-,36,minecraft:crafter,,0.48688,join,1.42058
+minecraft:block/crafter_top,joint,joint,use,framed object or working face,direct,,-,12,minecraft:crafter,,0.3975,join,2.30125
+minecraft:block/crafter_top_crafting,joint,joint,use,framed object or working face,direct,,-,24,minecraft:crafter,,0.64812,join,2.42125
+minecraft:block/crafter_top_triggered,joint,joint,use,framed object or working face,layered,minecraft:block/crafter_top,-,12,minecraft:crafter,,0.37562,join,2.40313
+minecraft:block/crafter_west,joint,joint,use,framed object or working face,direct,,-,12,minecraft:crafter,join,2.10951,join,1.20303
+minecraft:block/crafter_west_crafting,joint,joint,use,framed object or working face,layered,minecraft:block/crafter_west,-,24,minecraft:crafter,join,2.10201,join,1.11748
+minecraft:block/crafter_west_triggered,joint,joint,use,framed object or working face,layered,minecraft:block/crafter_west,-,12,minecraft:crafter,join,2.19279,join,1.12487
+minecraft:block/crafting_table_front,joint,joint,use,framed object or working face,layered,minecraft:block/crafting_table_side,-,2,minecraft:crafting_table,,0.11687,join,2.03925
+minecraft:block/crafting_table_side,joint,joint,use,framed object or working face,direct,,-,2,minecraft:crafting_table,,0.14313,join,1.94478
+minecraft:block/crafting_table_top,joint,joint,use,framed object or working face,direct,,-,1,minecraft:crafting_table,,0.08625,,0.72187
+minecraft:block/crimson_door_bottom,model,model,model,partial or custom geometry,direct,,-,0,,join,1.80003,join,5.42
+minecraft:block/crimson_door_top,model,model,model,partial or custom geometry,direct,,-,0,,,0.99896,join,4.49103
+minecraft:block/crimson_nylium,continuous,continuous,use,bulk material,wrap-xy,,-,1,minecraft:crimson_nylium,,0.56312,,0.40437
+minecraft:block/crimson_nylium_side,continuous,directed,layers,turf over substrate,layered,minecraft:block/netherrack,-,4,minecraft:crimson_nylium,,0.57375,,0.96347
+minecraft:block/crimson_planks,continuous,directed,use,board courses,recolored,minecraft:block/oak_planks,-,14,create:crimson_window minecraft:crimson_planks minecraft:crimson_slab,,0.32652,,0.49333
+minecraft:block/crimson_stem_top,joint,joint,note,end grain,direct,,-,6,minecraft:crimson_stem,join,1.37625,join,1.01875
+minecraft:block/crying_obsidian,continuous,continuous,use,bulk material,layered,minecraft:block/obsidian,-,14,coppermine:hub_gate coppermine:wild_gate minecraft:crying_obsidian,,0.41813,,0.48688
+minecraft:block/cut_copper,joint,joint,use,cut panels,direct,,-,25,coppermine:survey_vault minecraft:cut_copper minecraft:cut_copper_slab minecraft:waxed_cut_copper minecraft:waxed_cut_copper_slab,,0.91972,,0.89772
+minecraft:block/cut_red_sandstone,joint,joint,use,cut panels,direct,,-,8,minecraft:cut_red_sandstone minecraft:cut_red_sandstone_slab,,0.72988,join,1.6536
+minecraft:block/cut_sandstone,joint,joint,use,cut panels,direct,,-,8,minecraft:cut_sandstone minecraft:cut_sandstone_slab,,0.53444,,0.62433
+minecraft:block/cyan_concrete,continuous,continuous,use,continuous color field,recolored,minecraft:block/white_concrete,-,6,minecraft:cyan_concrete,,0.53,,0.46562
+minecraft:block/cyan_concrete_powder,continuous,continuous,use,continuous color field,wrap-xy,,-,24,minecraft:cyan_concrete_powder,,0.42779,,0.45062
+minecraft:block/cyan_glazed_terracotta,joint,joint,note,rotated ornament,direct,,-,24,minecraft:cyan_glazed_terracotta,,0.66364,join,1.31581
+minecraft:block/cyan_shulker_box,unresolved,unresolved,model,no static faces found,recolored,minecraft:block/white_shulker_box,-,0,,,0.75354,join drift,2.63933
+minecraft:block/cyan_terracotta,continuous,continuous,use,continuous color field,recolored,minecraft:block/white_terracotta,-,6,minecraft:cyan_terracotta,,0.9825,join,1.04125
+minecraft:block/cyan_wool,continuous,continuous,use,continuous color field,recolored,minecraft:block/white_wool,-,6,minecraft:cyan_wool,,0.61934,,0.40563
+minecraft:block/dark_oak_door_bottom,model,model,model,partial or custom geometry,direct,,-,0,,,0.71875,,0.65639
+minecraft:block/dark_oak_door_top,model,model,model,partial or custom geometry,direct,,-,0,,join,1.04717,,0.86881
+minecraft:block/dark_oak_log,directed,continuous,use,grain along trunk,quilt,,both,30,minecraft:dark_oak_log minecraft:dark_oak_wood,,0.4125,,0.57376
+minecraft:block/dark_oak_log_top,joint,joint,note,end grain,direct,,-,6,minecraft:dark_oak_log,,0.47293,,0.70173
+minecraft:block/dark_oak_planks,continuous,directed,use,board courses,recolored,minecraft:block/oak_planks,-,16,coppermine:schematic_table create:dark_oak_window minecraft:cartography_table minecraft:dark_oak_planks minecraft:dark_oak_slab,,0.36603,,0.58313
+minecraft:block/dark_oak_trapdoor,model,model,model,partial or custom geometry,wrap-xy,,-,0,,,0.94875,,0.93
+minecraft:block/dark_prismarine,continuous,continuous,use,bulk material,direct,,-,16,coppermine:ocean_gate minecraft:dark_prismarine minecraft:dark_prismarine_slab,,0.54778,,0.80111
+minecraft:block/daylight_detector_inverted_top,model,model,model,partial or custom geometry,direct,,-,0,,,0.63875,join,2.465
+minecraft:block/daylight_detector_side,model,model,model,partial or custom geometry,direct,,-,0,,,0.92063,join,4.68687
+minecraft:block/daylight_detector_top,model,model,model,partial or custom geometry,direct,,-,0,,join,2.39125,join,2.91687
+minecraft:block/dead_brain_coral_block,continuous,continuous,family,natural or quilted repeat,quilt,,both,6,minecraft:dead_brain_coral_block,,0.43562,,0.37125
+minecraft:block/dead_bubble_coral_block,continuous,continuous,family,natural or quilted repeat,direct,,-,6,minecraft:dead_bubble_coral_block,,0.82062,,0.88438
+minecraft:block/dead_fire_coral_block,continuous,continuous,family,natural or quilted repeat,quilt,,both,6,minecraft:dead_fire_coral_block,,0.5625,,0.40187
+minecraft:block/dead_horn_coral_block,continuous,continuous,family,natural or quilted repeat,direct,,-,6,minecraft:dead_horn_coral_block,,0.82148,,0.89943
+minecraft:block/dead_tube_coral_block,continuous,continuous,family,natural or quilted repeat,wrap-xy,,-,6,minecraft:dead_tube_coral_block,,0.56937,,0.42063
+minecraft:block/debug,unresolved,unresolved,model,no static faces found,direct,,-,0,,join,2.45275,join drift,3.01828
+minecraft:block/debug2,unresolved,unresolved,model,no static faces found,direct,,-,0,,,0.37167,,0.62961
+minecraft:block/deepslate,continuous,continuous,use,bulk material,wrap-xy,,-,48,minecraft:deepslate minecraft:infested_deepslate,,0.52812,,0.57312
+minecraft:block/deepslate_bricks,continuous,directed,use,masonry courses,direct,,-,16,coppermine:dungeon_gate minecraft:deepslate_brick_slab minecraft:deepslate_bricks,,0.94222,,0.95553
+minecraft:block/deepslate_coal_ore,continuous,continuous,family,natural or quilted repeat,layered,minecraft:block/deepslate,-,6,minecraft:deepslate_coal_ore,,0.57625,,0.54125
+minecraft:block/deepslate_copper_ore,continuous,continuous,family,natural or quilted repeat,layered,minecraft:block/deepslate,-,6,minecraft:deepslate_copper_ore,,0.51187,,0.4725
+minecraft:block/deepslate_diamond_ore,continuous,continuous,family,natural or quilted repeat,layered,minecraft:block/deepslate,-,6,minecraft:deepslate_diamond_ore,,0.43812,,0.4125
+minecraft:block/deepslate_emerald_ore,continuous,continuous,family,natural or quilted repeat,layered,minecraft:block/deepslate,-,6,minecraft:deepslate_emerald_ore,,0.43187,,0.44375
+minecraft:block/deepslate_gold_ore,continuous,continuous,family,natural or quilted repeat,layered,minecraft:block/deepslate,-,6,minecraft:deepslate_gold_ore,,0.40687,,0.39687
+minecraft:block/deepslate_iron_ore,continuous,continuous,family,natural or quilted repeat,layered,minecraft:block/deepslate,-,6,minecraft:deepslate_iron_ore,,0.505,,0.47562
+minecraft:block/deepslate_lapis_ore,continuous,continuous,family,natural or quilted repeat,layered,minecraft:block/deepslate,-,6,minecraft:deepslate_lapis_ore,,0.50125,,0.47937
+minecraft:block/deepslate_redstone_ore,continuous,continuous,family,natural or quilted repeat,layered,minecraft:block/deepslate,earlier,6,minecraft:deepslate_redstone_ore,,0.52312,,0.50313
+minecraft:block/deepslate_tiles,continuous,directed,use,masonry courses,wrap-xy,,-,12,minecraft:deepslate_tile_slab minecraft:deepslate_tiles,,0.26957,,0.41875
+minecraft:block/deepslate_top,continuous,continuous,use,bulk material,wrap-xy,,-,24,minecraft:deepslate minecraft:infested_deepslate,,0.71,,0.38312
+minecraft:block/diamond_block,joint,joint,note,framed ingot or gem,direct,,-,6,minecraft:diamond_block,,0.8106,join,1.38568
+minecraft:block/diamond_ore,continuous,continuous,family,natural or quilted repeat,layered,minecraft:block/stone,-,6,minecraft:diamond_ore,,0.25444,,0.41375
+minecraft:block/diorite,continuous,continuous,use,bulk material,wrap-xy,,-,12,minecraft:diorite minecraft:diorite_slab,,0.56625,,0.56625
+minecraft:block/dirt,continuous,continuous,use,bulk material,wrap-xy,,-,39,minecraft:dirt minecraft:grass_block minecraft:mycelium minecraft:podzol,,0.57125,,0.57437
+minecraft:block/dirt_path_top,continuous,continuous,face,full UV on smaller or multipart model,wrap-xy,,-,0,,,0.57062,,0.545
+minecraft:block/dispenser_front,joint,joint,use,framed object or working face,layered,minecraft:block/dropper_front,-,4,minecraft:dispenser,,0.18437,join,1.295
+minecraft:block/dispenser_front_vertical,joint,joint,use,framed object or working face,layered,minecraft:block/dropper_front_vertical,-,2,minecraft:dispenser,,0.46812,join,1.75687
+minecraft:block/dragon_egg,model,model,model,partial or custom geometry,wrap-xy,,-,0,,,0.5475,,0.40187
+minecraft:block/dried_kelp_bottom,unresolved,unresolved,use,design pending,direct,,-,1,minecraft:dried_kelp_block,,0.43,,0.84037
+minecraft:block/dried_kelp_side,unresolved,unresolved,use,design pending,direct,,-,2,minecraft:dried_kelp_block,,0.56375,,0.58375
+minecraft:block/dried_kelp_top,unresolved,unresolved,use,design pending,direct,,-,1,minecraft:dried_kelp_block,,0.54812,,0.73641
+minecraft:block/dripstone_block,continuous,continuous,use,bulk material,wrap-xy,,-,6,minecraft:dripstone_block,,0.49875,,0.49688
+minecraft:block/dropper_front,joint,joint,use,framed object or working face,direct,,-,4,minecraft:dropper,,0.18437,join,1.32812
+minecraft:block/dropper_front_vertical,joint,joint,use,framed object or working face,direct,,-,2,minecraft:dropper,,0.49375,join,1.785
+minecraft:block/emerald_block,unresolved,unresolved,use,possible bevel,direct,,-,6,minecraft:emerald_block,,0.65375,,0.72813
+minecraft:block/emerald_ore,continuous,continuous,family,natural or quilted repeat,layered,minecraft:block/stone,-,6,minecraft:emerald_ore,,0.20438,,0.18812
+minecraft:block/enchanting_table_bottom,model,model,model,partial or custom geometry,layered,minecraft:block/obsidian,earlier,0,,,0.39687,,0.53187
+minecraft:block/enchanting_table_top,model,model,model,partial or custom geometry,direct,,-,0,,,0.435,join,1.40687
+minecraft:block/end_portal_frame_top,model,model,model,partial or custom geometry,direct,,-,0,,,0.09937,,0.135
+minecraft:block/end_stone,continuous,continuous,use,bulk material,wrap-xy,,-,6,minecraft:end_stone,,0.555,,0.41063
+minecraft:block/end_stone_bricks,continuous,directed,use,masonry courses,direct,,-,12,minecraft:end_stone_brick_slab minecraft:end_stone_bricks,,0.33,drift,1.855
+minecraft:block/exposed_chiseled_copper,joint,joint,note,framed composition,recolored,minecraft:block/chiseled_copper,-,12,minecraft:exposed_chiseled_copper minecraft:waxed_exposed_chiseled_copper,,0.48336,join drift,1.30846
+minecraft:block/exposed_copper,joint,joint,note,framed ingot or gem,recolored,minecraft:block/copper_block,-,12,minecraft:exposed_copper minecraft:waxed_exposed_copper,join drift,1.0584,join drift,2.09872
+minecraft:block/exposed_copper_bulb,joint,joint,use,framed object or working face,recolored,minecraft:block/copper_bulb,-,12,minecraft:exposed_copper_bulb minecraft:waxed_exposed_copper_bulb,,0.30476,join,1.12182
+minecraft:block/exposed_copper_bulb_lit,joint,joint,use,framed object or working face,graft,minecraft:block/exposed_copper_bulb minecraft:block/copper_bulb_lit,-,12,minecraft:exposed_copper_bulb minecraft:waxed_exposed_copper_bulb,,0.37333,join,1.30931
+minecraft:block/exposed_copper_bulb_lit_powered,joint,joint,use,framed object or working face,graft,minecraft:block/exposed_copper_bulb_powered minecraft:block/copper_bulb_lit_powered,-,12,minecraft:exposed_copper_bulb minecraft:waxed_exposed_copper_bulb,,0.38074,join,1.34403
+minecraft:block/exposed_copper_bulb_powered,joint,joint,use,framed object or working face,graft,minecraft:block/exposed_copper_bulb minecraft:block/copper_bulb_powered,-,12,minecraft:exposed_copper_bulb minecraft:waxed_exposed_copper_bulb,,0.30026,join,1.10285
+minecraft:block/exposed_copper_door_bottom,model,model,model,partial or custom geometry,recolored,minecraft:block/copper_door_bottom,-,0,,,0.3866,join,1.76259
+minecraft:block/exposed_cut_copper,joint,joint,use,cut panels,recolored,minecraft:block/cut_copper,-,24,minecraft:exposed_cut_copper minecraft:exposed_cut_copper_slab minecraft:waxed_exposed_cut_copper minecraft:waxed_exposed_cut_copper_slab,,0.67264,join drift,1.24302
+minecraft:block/farmland,continuous,continuous,face,full UV on smaller or multipart model,wrap-xy,,-,0,,,0.61312,,0.5625
+minecraft:block/farmland_moist,continuous,continuous,face,full UV on smaller or multipart model,wrap-xy,,-,0,,,0.60062,,0.45812
+minecraft:block/fire_coral_block,continuous,continuous,family,natural or quilted repeat,wrap-xy,,-,6,minecraft:fire_coral_block,,0.4175,,0.52812
+minecraft:block/fletching_table_front,joint,joint,use,framed object or working face,direct,,-,2,minecraft:fletching_table,,0.60187,,0.96937
+minecraft:block/fletching_table_side,joint,joint,use,framed object or working face,direct,,-,2,minecraft:fletching_table,,0.18722,,0.68812
+minecraft:block/fletching_table_top,joint,joint,use,framed object or working face,direct,,-,1,minecraft:fletching_table,join,4.24187,join drift,1.82388
+minecraft:block/flowering_azalea_top,continuous,continuous,face,full UV on smaller or multipart model,wrap-xy,,-,0,,,0.34563,,0.245
+minecraft:block/furnace_front,joint,joint,use,framed object or working face,direct,,-,4,minecraft:furnace,join,1.12125,join,1.94688
+minecraft:block/furnace_front_on,joint,joint,use,framed object or working face,variant,minecraft:block/furnace_front,-,4,minecraft:furnace,,0.62375,,0.65376
+minecraft:block/furnace_side,joint,joint,use,framed object or working face,direct,,-,48,minecraft:dispenser minecraft:dropper minecraft:furnace,,0.74438,,0.74687
+minecraft:block/furnace_top,joint,joint,use,framed object or working face,direct,,-,52,minecraft:dispenser minecraft:dropper minecraft:furnace,join,1.32375,join,3.21687
+minecraft:block/gilded_blackstone,continuous,continuous,use,bulk material,layered,minecraft:block/blackstone,-,6,minecraft:gilded_blackstone,,0.70312,,0.5425
+minecraft:block/glow_item_frame,model,model,model,partial or custom geometry,direct,,-,0,,,0.99625,join drift,8.485
+minecraft:block/glowstone,continuous,continuous,family,natural or quilted repeat,quilt,,both,6,minecraft:glowstone,,0.5175,,0.53437
+minecraft:block/gold_block,joint,joint,note,framed ingot or gem,direct,,-,6,minecraft:gold_block,,0.98917,join drift,1.39701
+minecraft:block/gold_ore,continuous,continuous,family,natural or quilted repeat,layered,minecraft:block/stone,-,6,minecraft:gold_ore,,0.2175,,0.21875
+minecraft:block/granite,continuous,continuous,use,bulk material,wrap-xy,,-,12,minecraft:granite minecraft:granite_slab,,0.51398,,0.505
+minecraft:block/grass_block_side,continuous,directed,layers,turf over substrate,layered,minecraft:block/dirt,-,16,minecraft:grass_block,,0.64687,,0.78176
+minecraft:block/grass_block_snow,continuous,directed,layers,turf over substrate,layered,minecraft:block/dirt,-,12,minecraft:grass_block minecraft:mycelium minecraft:podzol,,0.38687,,0.85145
+minecraft:block/grass_block_top,continuous,continuous,use,bulk material,wrap-xy,,-,7,minecraft:grass_block minecraft:mycelium minecraft:podzol,,0.49188,,0.44437
+minecraft:block/gravel,continuous,continuous,use,bulk material,wrap-xy,,-,6,minecraft:gravel,,0.48438,,0.57444
+minecraft:block/gray_concrete,continuous,continuous,use,continuous color field,recolored,minecraft:block/white_concrete,-,6,minecraft:gray_concrete,,0.5275,,0.54812
+minecraft:block/gray_concrete_powder,continuous,continuous,use,continuous color field,wrap-xy,,-,24,minecraft:gray_concrete_powder,,0.49439,,0.38112
+minecraft:block/gray_glazed_terracotta,joint,joint,note,rotated ornament,direct,,-,24,minecraft:gray_glazed_terracotta,,0.71125,,0.68509
+minecraft:block/gray_shulker_box,unresolved,unresolved,model,no static faces found,recolored,minecraft:block/white_shulker_box,-,0,,join,2.2148,join drift,8.4872
+minecraft:block/gray_terracotta,continuous,continuous,use,continuous color field,recolored,minecraft:block/white_terracotta,-,6,minecraft:gray_terracotta,,0.95437,join,1.03062
+minecraft:block/gray_wool,continuous,continuous,use,continuous color field,recolored,minecraft:block/white_wool,-,6,minecraft:gray_wool,,0.62,,0.39
+minecraft:block/green_concrete,continuous,continuous,use,continuous color field,recolored,minecraft:block/white_concrete,-,6,minecraft:green_concrete,,0.55312,,0.56875
+minecraft:block/green_concrete_powder,continuous,continuous,use,continuous color field,wrap-xy,,-,24,minecraft:green_concrete_powder,,0.46437,,0.45937
+minecraft:block/green_glazed_terracotta,joint,joint,note,rotated ornament,direct,,-,24,minecraft:green_glazed_terracotta,,0.59385,,0.78675
+minecraft:block/green_shulker_box,unresolved,unresolved,model,no static faces found,recolored,minecraft:block/white_shulker_box,-,0,,join,1.12272,join drift,3.07508
+minecraft:block/green_terracotta,continuous,continuous,use,continuous color field,recolored,minecraft:block/white_terracotta,-,6,minecraft:green_terracotta,,0.98312,join,1.02563
+minecraft:block/green_wool,continuous,continuous,use,continuous color field,recolored,minecraft:block/white_wool,-,6,minecraft:green_wool,,0.64,,0.43437
+minecraft:block/hay_block_side,continuous,continuous,use,fiber or bone,quilt,,both,12,minecraft:hay_block,,0.41,,0.4625
+minecraft:block/hay_block_top,continuous,continuous,use,fiber or bone,quilt,,both,6,minecraft:hay_block,,0.55,,0.43125
+minecraft:block/honeycomb_block,continuous,continuous,use,bulk material,direct,,-,6,minecraft:honeycomb_block,,0.90278,,0.56312
+minecraft:block/hopper_inside,model,model,model,partial or custom geometry,direct,,-,0,,,0.49788,join drift,4.96875
+minecraft:block/hopper_outside,model,model,model,partial or custom geometry,direct,,-,0,,,0.54187,,0.87118
+minecraft:block/horn_coral_block,continuous,continuous,family,natural or quilted repeat,quilt,,both,6,minecraft:horn_coral_block,,0.52696,,0.42125
+minecraft:block/iron_block,joint,joint,note,framed ingot or gem,direct,,-,6,minecraft:iron_block,join,1.38808,join drift,7.63741
+minecraft:block/iron_door_bottom,model,model,model,partial or custom geometry,direct,,-,0,,,0.56033,join,1.48589
+minecraft:block/iron_ore,continuous,continuous,family,natural or quilted repeat,layered,minecraft:block/stone,-,6,minecraft:iron_ore,,0.29722,,0.28
+minecraft:block/item_frame,model,model,model,partial or custom geometry,direct,,-,0,,,0.72125,,0.78187
+minecraft:block/jack_o_lantern,joint,joint,note,carved face,direct,,-,4,minecraft:jack_o_lantern,,0.88187,join,2.2675
+minecraft:block/jigsaw_bottom,joint,joint,note,framed composition,layered,minecraft:block/jigsaw_lock,-,12,minecraft:jigsaw,,0.91375,join,6.25812
+minecraft:block/jigsaw_lock,joint,joint,note,framed composition,direct,,-,12,minecraft:jigsaw,,0.465,,0.79222
+minecraft:block/jigsaw_side,joint,joint,note,framed composition,direct,,-,36,minecraft:jigsaw,,0.09812,join,2.08375
+minecraft:block/jigsaw_top,joint,joint,note,framed composition,direct,,-,12,minecraft:jigsaw,,0.08,,0.27375
+minecraft:block/jukebox_side,joint,joint,use,framed object or working face,layered,minecraft:block/note_block,-,5,minecraft:jukebox,,0.2,drift,1.30389
+minecraft:block/jukebox_top,joint,joint,use,framed object or working face,direct,,-,1,minecraft:jukebox,,0.47,,0.83
+minecraft:block/jungle_door_bottom,model,model,model,partial or custom geometry,direct,,-,0,,,0.35608,join,1.15884
+minecraft:block/jungle_log,directed,continuous,use,grain along trunk,direct,,-,30,minecraft:jungle_log minecraft:jungle_wood,,0.78715,,0.50562
+minecraft:block/jungle_log_top,joint,joint,note,end grain,direct,,-,6,minecraft:jungle_log,,0.83745,,0.57366
+minecraft:block/jungle_planks,continuous,directed,use,board courses,recolored,minecraft:block/oak_planks,-,14,create:jungle_window minecraft:jungle_planks minecraft:jungle_slab,,0.37566,,0.54812
+minecraft:block/lapis_block,joint,joint,note,framed ingot or gem,direct,,-,6,minecraft:lapis_block,join,1.35483,join,1.21624
+minecraft:block/lapis_ore,continuous,continuous,family,natural or quilted repeat,layered,minecraft:block/stone,-,6,minecraft:lapis_ore,,0.24125,,0.23875
+minecraft:block/lectern_base,model,model,model,partial or custom geometry,direct,,-,0,,,0.76737,join,7.38776
+minecraft:block/lectern_front,model,model,model,partial or custom geometry,direct,,-,0,,join,1.12156,join,2.0435
+minecraft:block/lectern_sides,model,model,model,partial or custom geometry,direct,,-,0,,,0.57675,join,3.1379
+minecraft:block/lectern_top,model,model,model,partial or custom geometry,direct,,-,0,,,0.68125,join,2.48375
+minecraft:block/light_blue_concrete,continuous,continuous,use,continuous color field,recolored,minecraft:block/white_concrete,-,6,minecraft:light_blue_concrete,,0.52875,,0.51437
+minecraft:block/light_blue_concrete_powder,continuous,continuous,use,continuous color field,wrap-xy,,-,24,minecraft:light_blue_concrete_powder,,0.52437,,0.39743
+minecraft:block/light_blue_glazed_terracotta,joint,joint,note,rotated ornament,direct,,-,24,minecraft:light_blue_glazed_terracotta,join,1.3725,join,1.07416
+minecraft:block/light_blue_shulker_box,unresolved,unresolved,model,no static faces found,recolored,minecraft:block/white_shulker_box,-,0,,,0.54179,join drift,1.81361
+minecraft:block/light_blue_terracotta,continuous,continuous,use,continuous color field,recolored,minecraft:block/white_terracotta,-,6,minecraft:light_blue_terracotta,,0.94625,join,1.0125
+minecraft:block/light_blue_wool,continuous,continuous,use,continuous color field,recolored,minecraft:block/white_wool,-,6,minecraft:light_blue_wool,,0.56062,,0.38187
+minecraft:block/light_gray_concrete,continuous,continuous,use,continuous color field,recolored,minecraft:block/white_concrete,-,6,minecraft:light_gray_concrete,,0.52187,,0.54812
+minecraft:block/light_gray_concrete_powder,continuous,continuous,use,continuous color field,wrap-xy,,-,24,minecraft:light_gray_concrete_powder,,0.5775,,0.53062
+minecraft:block/light_gray_glazed_terracotta,joint,joint,note,rotated ornament,direct,,-,24,minecraft:light_gray_glazed_terracotta,join,1.64777,join,1.47845
+minecraft:block/light_gray_shulker_box,unresolved,unresolved,model,no static faces found,recolored,minecraft:block/white_shulker_box,-,0,,join,2.15556,join drift,8.03677
+minecraft:block/light_gray_terracotta,continuous,continuous,use,continuous color field,recolored,minecraft:block/white_terracotta,-,6,minecraft:light_gray_terracotta,,0.98187,join,1.03062
+minecraft:block/light_gray_wool,continuous,continuous,use,continuous color field,recolored,minecraft:block/white_wool,-,6,minecraft:light_gray_wool,,0.61678,,0.38687
+minecraft:block/lightning_rod_on,model,model,model,partial or custom geometry,direct,,-,0,,join drift,21.58063,join drift,16.06062
+minecraft:block/lime_concrete,continuous,continuous,use,continuous color field,recolored,minecraft:block/white_concrete,-,6,minecraft:lime_concrete,,0.54125,,0.51625
+minecraft:block/lime_concrete_powder,continuous,continuous,use,continuous color field,wrap-xy,,-,24,minecraft:lime_concrete_powder,,0.57955,,0.52187
+minecraft:block/lime_glazed_terracotta,joint,joint,note,rotated ornament,direct,,-,24,minecraft:lime_glazed_terracotta,,0.93,,0.92063
+minecraft:block/lime_shulker_box,unresolved,unresolved,model,no static faces found,recolored,minecraft:block/white_shulker_box,-,0,,join,1.22269,join drift,3.34777
+minecraft:block/lime_terracotta,continuous,continuous,use,continuous color field,recolored,minecraft:block/white_terracotta,-,6,minecraft:lime_terracotta,,0.98312,join,1.03812
+minecraft:block/lime_wool,continuous,continuous,use,continuous color field,recolored,minecraft:block/white_wool,-,6,minecraft:lime_wool,,0.64187,,0.45875
+minecraft:block/lodestone_side,joint,joint,use,framed object or working face,direct,,-,4,minecraft:lodestone,,0.60062,,0.51062
+minecraft:block/lodestone_top,joint,joint,use,framed object or working face,direct,,-,3,coppermine:wilds_home_gate minecraft:lodestone,,0.89,join,1.16625
+minecraft:block/loom_bottom,joint,joint,use,framed object or working face,direct,,-,4,minecraft:loom,,0.87375,join,2.06937
+minecraft:block/loom_front,joint,joint,use,framed object or working face,direct,,-,4,minecraft:loom,,0.18375,join,1.83246
+minecraft:block/loom_side,joint,joint,use,framed object or working face,direct,,-,12,minecraft:loom,join,1.9425,join,1.47297
+minecraft:block/loom_top,joint,joint,use,framed object or working face,direct,,-,4,minecraft:loom,,0.09167,join,2.28755
+minecraft:block/magenta_concrete,continuous,continuous,use,continuous color field,recolored,minecraft:block/white_concrete,-,6,minecraft:magenta_concrete,,0.53875,,0.55875
+minecraft:block/magenta_concrete_powder,continuous,continuous,use,continuous color field,wrap-xy,,-,24,minecraft:magenta_concrete_powder,,0.59123,,0.485
+minecraft:block/magenta_glazed_terracotta,joint,joint,note,rotated ornament,direct,,-,24,minecraft:magenta_glazed_terracotta,,0.12875,,0.46
+minecraft:block/magenta_shulker_box,unresolved,unresolved,model,no static faces found,recolored,minecraft:block/white_shulker_box,-,0,,join,2.14621,join drift,6.81843
+minecraft:block/magenta_terracotta,continuous,continuous,use,continuous color field,recolored,minecraft:block/white_terracotta,-,6,minecraft:magenta_terracotta,,0.9725,join,1.02312
+minecraft:block/magenta_wool,continuous,continuous,use,continuous color field,recolored,minecraft:block/white_wool,-,6,minecraft:magenta_wool,,0.60375,,0.3725
+minecraft:block/mangrove_door_bottom,model,model,model,partial or custom geometry,direct,,-,0,,,0.3131,join,1.26356
+minecraft:block/mangrove_door_top,model,model,model,partial or custom geometry,direct,,-,0,,,0.34688,join,3.04234
+minecraft:block/mangrove_log,directed,continuous,use,grain along trunk,direct,,-,30,minecraft:mangrove_log minecraft:mangrove_wood,,0.4125,,0.62937
+minecraft:block/mangrove_log_top,joint,joint,note,end grain,direct,,-,6,minecraft:mangrove_log,join,1.31688,join,1.77937
+minecraft:block/mangrove_planks,continuous,directed,use,board courses,recolored,minecraft:block/oak_planks,-,14,create:mangrove_window minecraft:mangrove_planks minecraft:mangrove_slab,,0.39909,,0.48
+minecraft:block/melon_side,continuous,continuous,note,known band on rind,direct,,-,4,minecraft:melon,,0.38625,join,1.21084
+minecraft:block/melon_top,continuous,continuous,note,natural repeat,quilt,,both,2,minecraft:melon,,0.85875,,0.84125
+minecraft:block/moss_block,continuous,continuous,use,bulk material,wrap-xy,,-,6,minecraft:moss_block,,0.56545,,0.55188
+minecraft:block/mossy_cobblestone,continuous,continuous,use,bulk material,layered,minecraft:block/cobblestone,earlier,12,minecraft:mossy_cobblestone minecraft:mossy_cobblestone_slab,,0.54875,,0.6625
+minecraft:block/mossy_stone_bricks,continuous,directed,use,masonry courses,layered,minecraft:block/stone_bricks,-,27,coppermine:spring coppermine:wilds_home_gate minecraft:infested_mossy_stone_bricks minecraft:mossy_stone_brick_slab minecraft:mossy_stone_bricks,drift,1.17991,,0.88754
+minecraft:block/mud,continuous,continuous,use,bulk material,wrap-xy,,-,6,minecraft:mud,,0.45625,,0.46625
+minecraft:block/mud_bricks,continuous,directed,use,masonry courses,direct,,-,10,minecraft:mud_brick_slab minecraft:mud_bricks,,0.46812,,0.59611
+minecraft:block/muddy_mangrove_roots_side,continuous,continuous,note,natural repeat,layered,minecraft:block/mud,earlier,12,minecraft:muddy_mangrove_roots,,0.37875,join drift,1.05
+minecraft:block/muddy_mangrove_roots_top,continuous,continuous,note,natural repeat,quilt,,both,6,minecraft:muddy_mangrove_roots,,0.45312,,0.45187
+minecraft:block/mushroom_block_inside,continuous,continuous,face,full UV on smaller or multipart model,wrap-xy,,-,0,,,0.48625,,0.39187
+minecraft:block/mushroom_stem,continuous,continuous,face,full UV on smaller or multipart model,direct,,-,0,,,0.83034,,0.83922
+minecraft:block/mycelium_side,continuous,directed,layers,turf over substrate,layered,minecraft:block/dirt,-,16,minecraft:mycelium,,0.90778,join,1.13375
+minecraft:block/mycelium_top,continuous,continuous,use,bulk material,wrap-xy,,-,4,minecraft:mycelium,,0.43687,,0.50937
+minecraft:block/nether_bricks,continuous,directed,use,masonry courses,quilt,,both,12,minecraft:nether_brick_slab minecraft:nether_bricks,,0.59375,,0.45931
+minecraft:block/nether_gold_ore,continuous,continuous,family,natural or quilted repeat,layered,minecraft:block/netherrack,-,6,minecraft:nether_gold_ore,,0.38125,,0.40187
+minecraft:block/nether_quartz_ore,continuous,continuous,family,natural or quilted repeat,layered,minecraft:block/netherrack,-,6,minecraft:nether_quartz_ore,,0.33,,0.35875
+minecraft:block/nether_wart_block,continuous,continuous,family,natural or quilted repeat,quilt,,both,6,minecraft:nether_wart_block,,0.4975,,0.47687
+minecraft:block/netherite_block,joint,joint,note,framed ingot or gem,direct,,-,6,minecraft:netherite_block,join drift,1.45278,join drift,3.36356
+minecraft:block/netherrack,continuous,continuous,use,bulk material,wrap-xy,,-,98,minecraft:crimson_nylium minecraft:netherrack minecraft:warped_nylium,,0.50438,,0.51062
+minecraft:block/note_block,joint,joint,use,framed object or working face,direct,,-,6,minecraft:note_block,,0.2,drift,1.30389
+minecraft:block/oak_door_bottom,model,model,model,partial or custom geometry,direct,,-,0,,join,1.09023,join,1.04062
+minecraft:block/oak_log,directed,continuous,use,grain along trunk,direct,,-,30,minecraft:oak_log minecraft:oak_wood,,0.47312,,0.7002
+minecraft:block/oak_log_top,joint,joint,note,end grain,direct,,-,6,minecraft:oak_log,,0.7875,join,1.07875
+minecraft:block/oak_planks,continuous,directed,use,board courses,wrap-xy,,-,23,create:oak_window minecraft:bookshelf minecraft:crafting_table minecraft:oak_planks minecraft:oak_slab minecraft:petrified_oak_slab,,0.34796,,0.55
+minecraft:block/observer_back,joint,joint,use,framed object or working face,layered,minecraft:block/observer_side,-,6,minecraft:observer,,0.65375,,0.82062
+minecraft:block/observer_back_on,joint,joint,use,framed object or working face,variant,minecraft:block/observer_back,-,6,minecraft:observer,,0.53875,join,1.12875
+minecraft:block/observer_front,joint,joint,use,framed object or working face,direct,,-,12,minecraft:observer,,0.05562,,0.26062
+minecraft:block/observer_side,joint,joint,use,framed object or working face,direct,,-,24,minecraft:observer,,0.6725,join,1.46063
+minecraft:block/observer_top,joint,joint,use,framed object or working face,direct,,-,12,minecraft:observer,,0.3675,join,1.31562
+minecraft:block/obsidian,continuous,continuous,use,bulk material,wrap-xy,,-,8,coppermine:hub_gate coppermine:wild_gate minecraft:obsidian,,0.39687,,0.53187
+minecraft:block/ochre_froglight_side,joint,joint,note,light rim,direct,,-,12,minecraft:ochre_froglight,join,1.76625,join,1.55124
+minecraft:block/ochre_froglight_top,joint,joint,note,light rim,direct,,-,6,minecraft:ochre_froglight,join,2.23112,join,2.18708
+minecraft:block/orange_concrete,continuous,continuous,use,continuous color field,recolored,minecraft:block/white_concrete,-,6,minecraft:orange_concrete,,0.49625,,0.48688
+minecraft:block/orange_concrete_powder,continuous,continuous,use,continuous color field,wrap-xy,,-,24,minecraft:orange_concrete_powder,,0.61062,,0.54812
+minecraft:block/orange_glazed_terracotta,joint,joint,note,rotated ornament,direct,,-,24,minecraft:orange_glazed_terracotta,,0.81029,,0.93154
+minecraft:block/orange_shulker_box,unresolved,unresolved,model,no static faces found,recolored,minecraft:block/white_shulker_box,-,0,,join,1.57526,join drift,4.69468
+minecraft:block/orange_terracotta,continuous,continuous,use,continuous color field,recolored,minecraft:block/white_terracotta,-,6,minecraft:orange_terracotta,,0.98562,join,1.02187
+minecraft:block/orange_wool,continuous,continuous,use,continuous color field,recolored,minecraft:block/white_wool,-,6,minecraft:orange_wool,,0.65062,,0.44875
+minecraft:block/oxidized_chiseled_copper,joint,joint,note,framed composition,recolored,minecraft:block/chiseled_copper,-,12,minecraft:oxidized_chiseled_copper minecraft:waxed_oxidized_chiseled_copper,,0.49453,join drift,1.3747
+minecraft:block/oxidized_copper,joint,joint,note,framed ingot or gem,recolored,minecraft:block/copper_block,-,12,minecraft:oxidized_copper minecraft:waxed_oxidized_copper,,0.91454,join drift,1.17073
+minecraft:block/oxidized_copper_bulb,joint,joint,use,framed object or working face,recolored,minecraft:block/copper_bulb,-,12,minecraft:oxidized_copper_bulb minecraft:waxed_oxidized_copper_bulb,,0.24056,,0.74935
+minecraft:block/oxidized_copper_bulb_lit,joint,joint,use,framed object or working face,graft,minecraft:block/oxidized_copper_bulb minecraft:block/copper_bulb_lit,-,12,minecraft:oxidized_copper_bulb minecraft:waxed_oxidized_copper_bulb,,0.61278,join,2.1551
+minecraft:block/oxidized_copper_bulb_lit_powered,joint,joint,use,framed object or working face,graft,minecraft:block/oxidized_copper_bulb_powered minecraft:block/copper_bulb_lit_powered,-,12,minecraft:oxidized_copper_bulb minecraft:waxed_oxidized_copper_bulb,,0.59568,join,2.13924
+minecraft:block/oxidized_copper_bulb_powered,joint,joint,use,framed object or working face,graft,minecraft:block/oxidized_copper_bulb minecraft:block/copper_bulb_powered,-,12,minecraft:oxidized_copper_bulb minecraft:waxed_oxidized_copper_bulb,,0.24667,,0.74556
+minecraft:block/oxidized_copper_door_bottom,model,model,model,partial or custom geometry,recolored,minecraft:block/copper_door_bottom,-,0,,,0.36823,join,1.79758
+minecraft:block/oxidized_cut_copper,joint,joint,use,cut panels,recolored,minecraft:block/cut_copper,-,24,minecraft:oxidized_cut_copper minecraft:oxidized_cut_copper_slab minecraft:waxed_oxidized_cut_copper minecraft:waxed_oxidized_cut_copper_slab,,0.70141,drift,1.26194
+minecraft:block/packed_ice,continuous,continuous,use,bulk material,wrap-xy,,-,6,minecraft:packed_ice,,0.54,,0.40875
+minecraft:block/packed_mud,continuous,continuous,use,bulk material,wrap-xy,,-,6,minecraft:packed_mud,,0.57188,,0.38625
+minecraft:block/pearlescent_froglight_side,joint,joint,note,light rim,direct,,-,12,minecraft:pearlescent_froglight,join,1.35562,,0.83884
+minecraft:block/pearlescent_froglight_top,joint,joint,note,light rim,direct,,-,6,minecraft:pearlescent_froglight,join,2.16537,join,1.00523
+minecraft:block/pink_concrete,continuous,continuous,use,continuous color field,recolored,minecraft:block/white_concrete,-,6,minecraft:pink_concrete,,0.5325,,0.57
+minecraft:block/pink_concrete_powder,continuous,continuous,use,continuous color field,wrap-xy,,-,24,minecraft:pink_concrete_powder,,0.67062,,0.51125
+minecraft:block/pink_glazed_terracotta,joint,joint,note,rotated ornament,direct,,-,24,minecraft:pink_glazed_terracotta,join,1.18577,join,1.19184
+minecraft:block/pink_shulker_box,unresolved,unresolved,model,no static faces found,recolored,minecraft:block/white_shulker_box,-,0,,join,2.4842,join drift,7.84213
+minecraft:block/pink_terracotta,continuous,continuous,use,continuous color field,recolored,minecraft:block/white_terracotta,-,6,minecraft:pink_terracotta,,0.98937,join,1.02375
+minecraft:block/pink_wool,continuous,continuous,use,continuous color field,recolored,minecraft:block/white_wool,-,6,minecraft:pink_wool,,0.3392,,0.3875
+minecraft:block/piston_bottom,joint,joint,use,framed object or working face,layered,minecraft:block/piston_inner,-,12,minecraft:piston minecraft:sticky_piston,,0.8075,join,1.63562
+minecraft:block/piston_inner,model,model,model,partial or custom geometry,direct,,-,0,,,0.815,join,1.7025
+minecraft:block/piston_side,joint,joint,use,framed object or working face,direct,,-,48,minecraft:piston minecraft:sticky_piston,,0.85375,,0.70279
+minecraft:block/piston_top,joint,joint,use,framed object or working face,direct,,-,6,minecraft:piston,,0.935,join,1.10625
+minecraft:block/piston_top_sticky,joint,joint,use,framed object or working face,direct,,-,6,minecraft:sticky_piston,,0.64875,join,1.27875
+minecraft:block/podzol_side,continuous,directed,layers,turf over substrate,layered,minecraft:block/dirt,-,16,minecraft:podzol,,0.56688,,0.83422
+minecraft:block/podzol_top,continuous,continuous,use,bulk material,wrap-xy,,-,4,minecraft:podzol,,0.5675,,0.47562
+minecraft:block/polished_andesite,joint,joint,note,finished stone,direct,,-,12,minecraft:polished_andesite minecraft:polished_andesite_slab,,0.67486,,0.66004
+minecraft:block/polished_basalt_side,joint,joint,note,finished stone,wrap-xy,,-,12,minecraft:polished_basalt,,0.42875,,0.94875
+minecraft:block/polished_basalt_top,joint,joint,note,finished stone,wrap-xy,,-,6,minecraft:polished_basalt,,0.48938,,0.70312
+minecraft:block/polished_blackstone,joint,joint,note,finished stone,direct,,-,12,minecraft:polished_blackstone minecraft:polished_blackstone_slab,join,1.39762,join,1.6453
+minecraft:block/polished_blackstone_bricks,continuous,directed,use,masonry courses,direct,,-,12,minecraft:polished_blackstone_brick_slab minecraft:polished_blackstone_bricks,,0.89556,join,1.11244
+minecraft:block/polished_deepslate,joint,joint,note,finished stone,direct,,-,13,coppermine:dungeon_gate minecraft:polished_deepslate minecraft:polished_deepslate_slab,,0.94143,,0.634
+minecraft:block/polished_diorite,joint,joint,note,finished stone,direct,,-,12,minecraft:polished_diorite minecraft:polished_diorite_slab,drift,1.57098,drift,1.22398
+minecraft:block/polished_granite,joint,joint,note,finished stone,direct,,-,12,minecraft:polished_granite minecraft:polished_granite_slab,,0.57188,,0.5921
+minecraft:block/polished_tuff,joint,joint,note,finished stone,direct,,-,13,coppermine:proving_gate minecraft:polished_tuff minecraft:polished_tuff_slab,,0.97854,join,1.08386
+minecraft:block/powder_snow,continuous,continuous,face,full UV on smaller or multipart model,wrap-xy,,-,0,,,0.49,,0.49125
+minecraft:block/prismarine_bricks,continuous,directed,use,masonry courses,direct,,-,13,coppermine:ocean_gate minecraft:prismarine_brick_slab minecraft:prismarine_bricks,,0.86796,,0.78421
+minecraft:block/pumpkin_side,unresolved,unresolved,use,single fruit outline shared with carved faces,direct,,-,28,minecraft:carved_pumpkin minecraft:jack_o_lantern minecraft:pumpkin,,0.69375,join drift,2.8763
+minecraft:block/pumpkin_top,unresolved,unresolved,use,single fruit outline shared with carved faces,direct,,-,18,minecraft:carved_pumpkin minecraft:jack_o_lantern minecraft:pumpkin,,0.65187,join,1.92562
+minecraft:block/purple_concrete,continuous,continuous,use,continuous color field,recolored,minecraft:block/white_concrete,-,6,minecraft:purple_concrete,,0.535,,0.54375
+minecraft:block/purple_concrete_powder,continuous,continuous,use,continuous color field,wrap-xy,,-,24,minecraft:purple_concrete_powder,,0.5525,,0.52687
+minecraft:block/purple_glazed_terracotta,joint,joint,note,rotated ornament,direct,,-,24,minecraft:purple_glazed_terracotta,,0.74778,,0.79167
+minecraft:block/purple_shulker_box,unresolved,unresolved,model,no static faces found,recolored,minecraft:block/white_shulker_box,-,0,,join,1.76915,join drift,4.23912
+minecraft:block/purple_terracotta,continuous,continuous,use,continuous color field,recolored,minecraft:block/white_terracotta,-,6,minecraft:purple_terracotta,,0.975,join,1.02687
+minecraft:block/purple_wool,continuous,continuous,use,continuous color field,recolored,minecraft:block/white_wool,-,6,minecraft:purple_wool,,0.60437,,0.37
+minecraft:block/purpur_block,joint,joint,use,cut panels,direct,,-,12,minecraft:purpur_block minecraft:purpur_slab,,0.87296,,0.98576
+minecraft:block/purpur_pillar,directed,continuous,use,shaft fluting,direct,,-,12,minecraft:purpur_pillar,join,5.93065,,0.83437
+minecraft:block/purpur_pillar_top,joint,joint,use,shaft cap,direct,,-,6,minecraft:purpur_pillar,join,1.68839,join drift,2.45
+minecraft:block/quartz_block_bottom,continuous,continuous,use,smooth quartz field,layered,minecraft:block/quartz_block_side,-,12,minecraft:smooth_quartz minecraft:smooth_quartz_slab,join,1.23438,,0.72187
+minecraft:block/quartz_block_side,unresolved,unresolved,use,possible bevel,direct,,-,8,minecraft:quartz_block minecraft:quartz_slab,,0.89589,,0.78491
+minecraft:block/quartz_block_top,unresolved,unresolved,use,possible bevel,layered,minecraft:block/quartz_block_side,-,5,coppermine:sky_gate minecraft:quartz_block minecraft:quartz_slab,,0.89589,,0.78491
+minecraft:block/quartz_bricks,continuous,directed,use,masonry courses,direct,,-,6,minecraft:quartz_bricks,join,2.0775,join,1.46969
+minecraft:block/quartz_pillar,directed,continuous,use,shaft fluting,direct,,-,12,minecraft:quartz_pillar,,0.51062,,0.86375
+minecraft:block/quartz_pillar_top,joint,joint,use,shaft cap,direct,,-,6,minecraft:quartz_pillar,,0.91025,,0.24233
+minecraft:block/raw_copper_block,continuous,continuous,use,bulk material,direct,,-,6,minecraft:raw_copper_block,,0.53875,,0.42618
+minecraft:block/raw_gold_block,continuous,continuous,use,bulk material,direct,,-,6,minecraft:raw_gold_block,,0.67875,,0.66222
+minecraft:block/raw_iron_block,continuous,continuous,use,bulk material,direct,,-,6,minecraft:raw_iron_block,,0.71437,,0.43111
+minecraft:block/red_concrete,continuous,continuous,use,continuous color field,recolored,minecraft:block/white_concrete,-,6,minecraft:red_concrete,,0.5475,,0.55188
+minecraft:block/red_concrete_powder,continuous,continuous,use,continuous color field,wrap-xy,,-,24,minecraft:red_concrete_powder,,0.51722,,0.56625
+minecraft:block/red_glazed_terracotta,joint,joint,note,rotated ornament,direct,,-,24,minecraft:red_glazed_terracotta,,0.60431,,0.61404
+minecraft:block/red_mushroom_block,continuous,continuous,face,full UV on smaller or multipart model,direct,,-,0,,,0.58687,,0.66625
+minecraft:block/red_nether_bricks,continuous,directed,use,masonry courses,quilt,,both,12,minecraft:red_nether_brick_slab minecraft:red_nether_bricks,,0.56222,,0.99062
+minecraft:block/red_sand,continuous,continuous,use,bulk material,wrap-xy,,-,24,minecraft:red_sand,,0.58437,,0.46625
+minecraft:block/red_sandstone,continuous,continuous,family,natural or quilted repeat,direct,,-,8,minecraft:red_sandstone minecraft:red_sandstone_slab,,0.74813,,0.93953
+minecraft:block/red_sandstone_bottom,continuous,continuous,family,natural or quilted repeat,layered,minecraft:block/red_sandstone,earlier,2,minecraft:red_sandstone minecraft:red_sandstone_slab,,0.71937,,0.59556
+minecraft:block/red_sandstone_top,continuous,continuous,family,natural or quilted repeat,quilt,,both,20,minecraft:chiseled_red_sandstone minecraft:cut_red_sandstone minecraft:cut_red_sandstone_slab minecraft:red_sandstone minecraft:red_sandstone_slab minecraft:smooth_red_sandstone minecraft:smooth_red_sandstone_slab,,0.535,,0.32958
+minecraft:block/red_shulker_box,unresolved,unresolved,model,no static faces found,recolored,minecraft:block/white_shulker_box,-,0,,join,1.42368,join drift,4.45574
+minecraft:block/red_terracotta,continuous,continuous,use,continuous color field,recolored,minecraft:block/white_terracotta,-,6,minecraft:red_terracotta,,0.9875,join,1.04
+minecraft:block/red_wool,continuous,continuous,use,continuous color field,recolored,minecraft:block/white_wool,-,6,minecraft:red_wool,,0.61812,,0.385
+minecraft:block/redstone_block,continuous,continuous,family,natural or quilted repeat,quilt,,both,6,minecraft:redstone_block,,0.53,,0.4025
+minecraft:block/redstone_lamp,joint,joint,use,framed object or working face,direct,,-,6,minecraft:redstone_lamp,,0.58812,join,1.09187
+minecraft:block/redstone_lamp_on,joint,joint,use,framed object or working face,direct,,-,6,minecraft:redstone_lamp,,0.54,,0.81312
+minecraft:block/redstone_ore,continuous,continuous,family,natural or quilted repeat,layered,minecraft:block/stone,earlier,6,minecraft:redstone_ore,,0.32062,,0.13375
+minecraft:block/reinforced_deepslate_bottom,unresolved,unresolved,use,design pending,direct,,-,1,minecraft:reinforced_deepslate,,0.80375,join,1.06563
+minecraft:block/reinforced_deepslate_side,unresolved,unresolved,use,design pending,direct,,-,4,minecraft:reinforced_deepslate,,0.13062,join,1.1575
+minecraft:block/reinforced_deepslate_top,unresolved,unresolved,use,design pending,direct,,-,1,minecraft:reinforced_deepslate,,0.14812,,0.23
+minecraft:block/repeater,model,model,model,partial or custom geometry,direct,,-,0,,,0.61312,join,1.3075
+minecraft:block/repeater_on,model,model,model,partial or custom geometry,variant,minecraft:block/repeater,-,0,,,0.60062,join,1.3075
+minecraft:block/respawn_anchor_bottom,joint,joint,use,framed object or working face,layered,minecraft:block/crying_obsidian,-,5,minecraft:respawn_anchor,,0.41813,,0.48688
+minecraft:block/respawn_anchor_side0,joint,joint,use,framed object or working face,layered,minecraft:block/respawn_anchor_side1,-,4,minecraft:respawn_anchor,,0.35063,drift,1.21312
+minecraft:block/respawn_anchor_side1,joint,joint,use,framed object or working face,variant,minecraft:block/respawn_anchor_side0,-,4,minecraft:respawn_anchor,,0.32,,0.9592
+minecraft:block/respawn_anchor_side2,joint,joint,use,framed object or working face,variant,minecraft:block/respawn_anchor_side0,-,4,minecraft:respawn_anchor,,0.31812,,0.9642
+minecraft:block/respawn_anchor_side3,joint,joint,use,framed object or working face,variant,minecraft:block/respawn_anchor_side0,-,4,minecraft:respawn_anchor,,0.30937,drift,1.24285
+minecraft:block/respawn_anchor_side4,joint,joint,use,framed object or working face,variant,minecraft:block/respawn_anchor_side0,-,4,minecraft:respawn_anchor,,0.31312,drift,1.39477
+minecraft:block/respawn_anchor_top_off,joint,joint,use,framed object or working face,direct,,-,1,minecraft:respawn_anchor,join,1.45,join,1.09687
+minecraft:block/rooted_dirt,continuous,continuous,use,bulk material,layered,minecraft:block/dirt,-,24,minecraft:rooted_dirt,,0.5075,,0.605
+minecraft:block/sand,continuous,continuous,use,bulk material,wrap-xy,,-,24,minecraft:sand,drift,1.025,,0.4875
+minecraft:block/sandstone,continuous,continuous,family,natural or quilted repeat,quilt,,both,8,minecraft:sandstone minecraft:sandstone_slab,,0.54688,,0.94344
+minecraft:block/sandstone_bottom,continuous,continuous,family,natural or quilted repeat,layered,minecraft:block/sandstone,earlier,2,minecraft:sandstone minecraft:sandstone_slab,,0.57437,join,1.65437
+minecraft:block/sandstone_top,continuous,continuous,family,natural or quilted repeat,quilt,,both,20,minecraft:chiseled_sandstone minecraft:cut_sandstone minecraft:cut_sandstone_slab minecraft:sandstone minecraft:sandstone_slab minecraft:smooth_sandstone minecraft:smooth_sandstone_slab,,0.59,,0.26848
+minecraft:block/sculk_catalyst_bottom,model,model,use,state or substrate transition,quilt,,both,2,minecraft:sculk_catalyst,,0.79875,,0.60125
+minecraft:block/sculk_catalyst_side,model,model,use,state or substrate transition,direct,,-,4,minecraft:sculk_catalyst,,0.68,,0.88496
+minecraft:block/sculk_catalyst_top,model,model,use,state or substrate transition,direct,,-,1,minecraft:sculk_catalyst,join,1.15125,join,1.20904
+minecraft:block/sculk_sensor_bottom,model,model,model,partial or custom geometry,layered,minecraft:block/sculk_catalyst_top,-,0,,join,1.05812,join,1.09388
+minecraft:block/sculk_sensor_top,model,model,model,partial or custom geometry,direct,,-,0,,,0.71875,join,1.52415
+minecraft:block/sculk_shrieker_bottom,model,model,model,partial or custom geometry,layered,minecraft:block/sculk_sensor_bottom,-,0,,join,1.05812,join,1.09388
+minecraft:block/shroomlight,continuous,continuous,family,natural or quilted repeat,quilt,,both,6,minecraft:shroomlight,,0.47375,,0.5642
+minecraft:block/shulker_box,unresolved,unresolved,model,no static faces found,direct,,-,0,,,0.85882,join,4.69779
+minecraft:block/smithing_table_bottom,joint,joint,use,framed object or working face,direct,,-,1,minecraft:smithing_table,join,1.02438,join,5.61375
+minecraft:block/smithing_table_front,joint,joint,use,framed object or working face,direct,,-,2,minecraft:smithing_table,,0.43062,join drift,2.46981
+minecraft:block/smithing_table_side,joint,joint,use,framed object or working face,direct,,-,2,minecraft:smithing_table,,0.53187,join drift,2.27704
+minecraft:block/smithing_table_top,joint,joint,use,framed object or working face,direct,,-,1,minecraft:smithing_table,,0.544,join drift,1.4056
+minecraft:block/smoker_bottom,joint,joint,use,framed object or working face,direct,,-,8,minecraft:smoker,,0.45687,,0.99833
+minecraft:block/smoker_front,joint,joint,use,framed object or working face,direct,,-,4,minecraft:smoker,,0.59937,join,1.40187
+minecraft:block/smoker_side,joint,joint,use,framed object or working face,direct,,-,24,minecraft:smoker,,0.46437,join,1.89555
+minecraft:block/smoker_top,joint,joint,use,framed object or working face,direct,,-,8,minecraft:smoker,,0.7325,,0.89938
+minecraft:block/smooth_basalt,continuous,continuous,use,bulk material,wrap-xy,,-,6,minecraft:smooth_basalt,,0.58875,,0.55937
+minecraft:block/smooth_stone,joint,joint,note,finished stone,direct,,-,8,minecraft:smooth_stone minecraft:smooth_stone_slab,,0.22688,,0.54985
+minecraft:block/smooth_stone_slab_side,joint,joint,note,finished stone,layered,minecraft:block/smooth_stone,-,4,minecraft:smooth_stone_slab,,0.48324,,0.82114
+minecraft:block/snow,continuous,continuous,use,bulk material,wrap-xy,,-,12,minecraft:snow minecraft:snow_block,,0.57,,0.4425
+minecraft:block/soul_sand,continuous,continuous,use,bulk material,wrap-xy,,-,6,minecraft:soul_sand,,0.41563,,0.38312
+minecraft:block/soul_soil,continuous,continuous,use,bulk material,wrap-xy,,-,6,minecraft:soul_soil,,0.56062,,0.48438
+minecraft:block/sponge,continuous,continuous,family,natural or quilted repeat,quilt,,both,6,minecraft:sponge,,0.60187,,0.42
+minecraft:block/spruce_door_bottom,model,model,model,partial or custom geometry,direct,,-,0,,,0.47098,join,1.31312
+minecraft:block/spruce_door_top,model,model,model,partial or custom geometry,direct,,-,0,,,0.50657,,0.90289
+minecraft:block/spruce_log,directed,continuous,use,grain along trunk,recolored,minecraft:block/oak_log,-,30,minecraft:spruce_log minecraft:spruce_wood,,0.46687,,0.84455
+minecraft:block/spruce_log_top,joint,joint,note,end grain,recolored,minecraft:block/oak_log_top,-,6,minecraft:spruce_log,,0.87562,join,1.035
+minecraft:block/spruce_planks,continuous,directed,use,board courses,recolored,minecraft:block/oak_planks,-,14,create:spruce_window minecraft:spruce_planks minecraft:spruce_slab,,0.32599,,0.57375
+minecraft:block/spruce_trapdoor,model,model,model,partial or custom geometry,wrap-xy,,-,0,,,0.28063,join drift,1.59937
+minecraft:block/stone,continuous,continuous,use,bulk material,wrap-xy,,-,30,minecraft:infested_stone minecraft:stone minecraft:stone_slab,,0.5789,,0.55562
+minecraft:block/stone_bricks,continuous,directed,use,masonry courses,direct,,-,21,coppermine:spring coppermine:stone_gate coppermine:wilds_home_gate minecraft:infested_stone_bricks minecraft:stone_brick_slab minecraft:stone_bricks,drift,1.184,,0.7648
+minecraft:block/stonecutter_bottom,model,model,model,partial or custom geometry,direct,,-,0,,join,1.63812,join,3.4
+minecraft:block/stonecutter_top,model,model,model,partial or custom geometry,direct,,-,0,,join,1.57438,join,3.07875
+minecraft:block/stripped_acacia_log,directed,continuous,use,grain along trunk,quilt,,both,30,minecraft:stripped_acacia_log minecraft:stripped_acacia_wood,,0.45562,,0.58875
+minecraft:block/stripped_acacia_log_top,joint,joint,note,end grain,direct,,-,6,minecraft:stripped_acacia_log,,0.57562,,0.69187
+minecraft:block/stripped_bamboo_block,directed,continuous,use,grain along trunk,quilt,,both,12,minecraft:stripped_bamboo_block,,0.42655,,0.45
+minecraft:block/stripped_bamboo_block_top,joint,joint,note,end grain,direct,,-,6,minecraft:stripped_bamboo_block,,0.16,join,1.7275
+minecraft:block/stripped_birch_log,directed,continuous,use,grain along trunk,recolored,minecraft:block/stripped_oak_log,-,30,minecraft:stripped_birch_log minecraft:stripped_birch_wood,,0.35187,join,1.96062
+minecraft:block/stripped_birch_log_top,joint,joint,note,end grain,recolored,minecraft:block/stripped_oak_log_top,-,6,minecraft:stripped_birch_log,,0.37562,,0.42938
+minecraft:block/stripped_cherry_log,directed,continuous,use,grain along trunk,quilt,,both,30,minecraft:stripped_cherry_log minecraft:stripped_cherry_wood,,0.48556,,0.37192
+minecraft:block/stripped_cherry_log_top,joint,joint,note,end grain,layered,minecraft:block/cherry_log_top,-,6,minecraft:stripped_cherry_log,,0.30875,,0.32937
+minecraft:block/stripped_crimson_stem,directed,continuous,use,grain along trunk,quilt,,both,30,minecraft:stripped_crimson_hyphae minecraft:stripped_crimson_stem,,0.42779,,0.57188
+minecraft:block/stripped_crimson_stem_top,joint,joint,note,end grain,direct,,-,6,minecraft:stripped_crimson_stem,,0.65437,,0.33313
+minecraft:block/stripped_dark_oak_log,directed,continuous,use,grain along trunk,recolored,minecraft:block/stripped_oak_log,-,30,minecraft:stripped_dark_oak_log minecraft:stripped_dark_oak_wood,,0.34813,join,1.68121
+minecraft:block/stripped_dark_oak_log_top,joint,joint,note,end grain,recolored,minecraft:block/stripped_oak_log_top,-,6,minecraft:stripped_dark_oak_log,,0.37437,,0.43875
+minecraft:block/stripped_jungle_log,directed,continuous,use,grain along trunk,direct,,-,30,minecraft:stripped_jungle_log minecraft:stripped_jungle_wood,,0.93563,,0.52125
+minecraft:block/stripped_jungle_log_top,joint,joint,note,end grain,layered,minecraft:block/jungle_log_top,-,6,minecraft:stripped_jungle_log,,0.4075,,0.44375
+minecraft:block/stripped_mangrove_log,directed,continuous,use,grain along trunk,direct,,-,30,minecraft:stripped_mangrove_log minecraft:stripped_mangrove_wood,,0.63137,,0.785
+minecraft:block/stripped_mangrove_log_top,joint,joint,note,end grain,layered,minecraft:block/mangrove_log_top,-,6,minecraft:stripped_mangrove_log,,0.61312,,0.5575
+minecraft:block/stripped_oak_log,directed,continuous,use,grain along trunk,quilt,,both,30,minecraft:stripped_oak_log minecraft:stripped_oak_wood,,0.40375,,0.51681
+minecraft:block/stripped_oak_log_top,joint,joint,note,end grain,layered,minecraft:block/oak_log_top,-,6,minecraft:stripped_oak_log,,0.41375,,0.54611
+minecraft:block/stripped_spruce_log,directed,continuous,use,grain along trunk,quilt,,both,30,minecraft:stripped_spruce_log minecraft:stripped_spruce_wood,,0.48,,0.50246
+minecraft:block/stripped_spruce_log_top,joint,joint,note,end grain,direct,,-,6,minecraft:stripped_spruce_log,,0.21438,,0.45375
+minecraft:block/stripped_warped_stem,directed,continuous,use,grain along trunk,quilt,,both,30,minecraft:stripped_warped_hyphae minecraft:stripped_warped_stem,,0.35531,,0.59
+minecraft:block/stripped_warped_stem_top,joint,joint,note,end grain,layered,minecraft:block/warped_stem_top,-,6,minecraft:stripped_warped_stem,,0.31562,,0.55812
+minecraft:block/structure_block,model,model,model,no direct blockstate use found,direct,,-,0,,,0.32437,,0.89187
+minecraft:block/structure_block_corner,joint,joint,note,framed composition,layered,minecraft:block/structure_block_load,-,6,minecraft:structure_block,,0.14188,,0.99937
+minecraft:block/structure_block_data,joint,joint,note,framed composition,layered,minecraft:block/structure_block,-,6,minecraft:structure_block,,0.35812,join,1.06312
+minecraft:block/structure_block_load,joint,joint,note,framed composition,layered,minecraft:block/structure_block,-,6,minecraft:structure_block,,0.29125,,0.87938
+minecraft:block/structure_block_save,joint,joint,note,framed composition,direct,,-,6,minecraft:structure_block,,0.47312,join,1.02625
+minecraft:block/suspicious_gravel_0,model,model,use,state or substrate transition,layered,minecraft:block/gravel,-,6,minecraft:suspicious_gravel,,0.48062,,0.5425
+minecraft:block/suspicious_gravel_1,model,model,use,state or substrate transition,layered,minecraft:block/gravel,-,6,minecraft:suspicious_gravel,,0.48062,,0.54062
+minecraft:block/suspicious_gravel_2,model,model,use,state or substrate transition,layered,minecraft:block/gravel,-,6,minecraft:suspicious_gravel,,0.48,,0.54
+minecraft:block/suspicious_gravel_3,model,model,use,state or substrate transition,layered,minecraft:block/gravel,-,6,minecraft:suspicious_gravel,,0.46437,,0.54875
+minecraft:block/suspicious_sand_0,model,model,use,state or substrate transition,layered,minecraft:block/sand,-,6,minecraft:suspicious_sand,,0.52562,,0.495
+minecraft:block/suspicious_sand_1,model,model,use,state or substrate transition,layered,minecraft:block/sand,-,6,minecraft:suspicious_sand,,0.52062,,0.49438
+minecraft:block/suspicious_sand_2,model,model,use,state or substrate transition,layered,minecraft:block/sand,-,6,minecraft:suspicious_sand,,0.46625,,0.48562
+minecraft:block/suspicious_sand_3,model,model,use,state or substrate transition,layered,minecraft:block/sand,-,6,minecraft:suspicious_sand,,0.48562,,0.55937
+minecraft:block/target_side,joint,joint,use,framed object or working face,direct,,-,4,minecraft:target,,0.07312,,0.08125
+minecraft:block/target_top,joint,joint,use,framed object or working face,direct,,-,2,minecraft:target,,0.07812,,0.0925
+minecraft:block/terracotta,continuous,continuous,use,continuous color field,quilt,,both,6,minecraft:terracotta,,0.5025,,0.47187
+minecraft:block/tnt_bottom,joint,joint,use,framed object or working face,direct,,-,1,minecraft:tnt,,0.63062,,0.48111
+minecraft:block/tnt_side,joint,joint,use,framed object or working face,direct,,-,4,minecraft:tnt,,0.46667,join,1.00307
+minecraft:block/tnt_top,joint,joint,use,framed object or working face,direct,,-,1,minecraft:tnt,join,1.06125,,0.54278
+minecraft:block/trial_spawner_top_active,joint,joint,use,framed object or working face,direct,,-,3,minecraft:trial_spawner,,0.56,join,2.83312
+minecraft:block/trial_spawner_top_active_ominous,joint,joint,use,framed object or working face,layered,minecraft:block/trial_spawner_top_active,-,3,minecraft:trial_spawner,,0.57062,join,2.69
+minecraft:block/trial_spawner_top_ejecting_reward,joint,joint,use,framed object or working face,direct,,-,1,minecraft:trial_spawner,,0.78103,join,3.39654
+minecraft:block/trial_spawner_top_ejecting_reward_ominous,joint,joint,use,framed object or working face,layered,minecraft:block/trial_spawner_top_ejecting_reward,-,1,minecraft:trial_spawner,,0.77545,join,3.42731
+minecraft:block/trial_spawner_top_inactive,joint,joint,use,framed object or working face,variant,minecraft:block/trial_spawner_top_active,-,2,minecraft:trial_spawner,,0.6525,join,2.70125
+minecraft:block/trial_spawner_top_inactive_ominous,joint,joint,use,framed object or working face,layered,minecraft:block/trial_spawner_top_active,-,2,minecraft:trial_spawner,,0.60375,join,2.7925
+minecraft:block/tube_coral_block,continuous,continuous,family,natural or quilted repeat,quilt,,both,6,minecraft:tube_coral_block,,0.48375,,0.405
+minecraft:block/tuff,continuous,continuous,use,bulk material,wrap-xy,,-,12,minecraft:tuff minecraft:tuff_slab,,0.50812,,0.60938
+minecraft:block/tuff_bricks,continuous,directed,use,masonry courses,direct,,-,12,minecraft:tuff_brick_slab minecraft:tuff_bricks,,0.40274,,0.49862
+minecraft:block/vault_bottom,joint,joint,use,framed object or working face,direct,,-,16,minecraft:vault,,0.27937,join,1.43063
+minecraft:block/vault_bottom_ominous,joint,joint,use,framed object or working face,layered,minecraft:block/vault_bottom,-,16,minecraft:vault,,0.27937,join,1.43063
+minecraft:block/vault_top,joint,joint,use,framed object or working face,direct,,-,13,coppermine:survey_vault minecraft:vault,,0.50125,join,1.89093
+minecraft:block/vault_top_ejecting,joint,joint,use,framed object or working face,direct,,-,4,minecraft:vault,,0.4925,join,2.39375
+minecraft:block/vault_top_ejecting_ominous,joint,joint,use,framed object or working face,layered,minecraft:block/vault_top_ejecting,-,4,minecraft:vault,,0.53062,join,2.57063
+minecraft:block/vault_top_ominous,joint,joint,use,framed object or working face,direct,,-,12,minecraft:vault,,0.57437,join,1.80062
+minecraft:block/verdant_froglight_side,joint,joint,note,light rim,direct,,-,12,minecraft:verdant_froglight,join,1.81187,,0.82927
+minecraft:block/verdant_froglight_top,joint,joint,note,light rim,direct,,-,6,minecraft:verdant_froglight,join,2.01278,join,1.83406
+minecraft:block/warped_door_bottom,model,model,model,partial or custom geometry,direct,,-,0,,,0.58848,join,2.8925
+minecraft:block/warped_door_top,model,model,model,partial or custom geometry,direct,,-,0,,,0.66123,join,1.88025
+minecraft:block/warped_nylium,continuous,continuous,use,bulk material,wrap-xy,,-,1,minecraft:warped_nylium,,0.5725,,0.305
+minecraft:block/warped_nylium_side,continuous,directed,layers,turf over substrate,layered,minecraft:block/netherrack,-,4,minecraft:warped_nylium,,0.71687,,0.88987
+minecraft:block/warped_planks,continuous,directed,use,board courses,recolored,minecraft:block/oak_planks,-,14,create:warped_window minecraft:warped_planks minecraft:warped_slab,,0.38137,,0.52056
+minecraft:block/warped_stem_top,joint,joint,note,end grain,direct,,-,6,minecraft:warped_stem,,0.79,,0.63937
+minecraft:block/warped_wart_block,continuous,continuous,use,bulk material,direct,,-,6,minecraft:warped_wart_block,,0.69937,,0.97875
+minecraft:block/weathered_chiseled_copper,joint,joint,note,framed composition,recolored,minecraft:block/chiseled_copper,-,12,minecraft:waxed_weathered_chiseled_copper minecraft:weathered_chiseled_copper,,0.45127,join drift,1.42131
+minecraft:block/weathered_copper,joint,joint,note,framed ingot or gem,recolored,minecraft:block/copper_block,-,12,minecraft:waxed_weathered_copper minecraft:weathered_copper,drift,1.08765,join drift,1.95804
+minecraft:block/weathered_copper_bulb,joint,joint,use,framed object or working face,recolored,minecraft:block/copper_bulb,-,12,minecraft:waxed_weathered_copper_bulb minecraft:weathered_copper_bulb,,0.31815,join,1.19816
+minecraft:block/weathered_copper_bulb_lit,joint,joint,use,framed object or working face,graft,minecraft:block/weathered_copper_bulb minecraft:block/copper_bulb_lit,-,12,minecraft:waxed_weathered_copper_bulb minecraft:weathered_copper_bulb,,0.25869,,0.98617
+minecraft:block/weathered_copper_bulb_lit_powered,joint,joint,use,framed object or working face,graft,minecraft:block/weathered_copper_bulb_powered minecraft:block/copper_bulb_lit_powered,-,12,minecraft:waxed_weathered_copper_bulb minecraft:weathered_copper_bulb,,0.25505,join,1.00338
+minecraft:block/weathered_copper_bulb_powered,joint,joint,use,framed object or working face,graft,minecraft:block/weathered_copper_bulb minecraft:block/copper_bulb_powered,-,12,minecraft:waxed_weathered_copper_bulb minecraft:weathered_copper_bulb,,0.30794,join,1.10216
+minecraft:block/weathered_copper_door_bottom,model,model,model,partial or custom geometry,recolored,minecraft:block/copper_door_bottom,-,0,,,0.39834,join,2.1226
+minecraft:block/weathered_cut_copper,joint,joint,use,cut panels,recolored,minecraft:block/cut_copper,-,24,minecraft:waxed_weathered_cut_copper minecraft:waxed_weathered_cut_copper_slab minecraft:weathered_cut_copper minecraft:weathered_cut_copper_slab,,0.72178,join drift,1.10418
+minecraft:block/wet_sponge,continuous,continuous,family,natural or quilted repeat,quilt,,both,6,minecraft:wet_sponge,,0.44187,,0.41437
+minecraft:block/white_concrete,continuous,continuous,use,continuous color field,wrap-xy,,-,6,minecraft:white_concrete,,0.50625,,0.55625
+minecraft:block/white_concrete_powder,continuous,continuous,use,continuous color field,wrap-xy,,-,24,minecraft:white_concrete_powder,,0.69437,,0.47687
+minecraft:block/white_glazed_terracotta,joint,joint,note,rotated ornament,direct,,-,24,minecraft:white_glazed_terracotta,join,1.08965,,0.87752
+minecraft:block/white_shulker_box,unresolved,unresolved,model,no static faces found,direct,,-,0,,join,1.21784,join,2.16219
+minecraft:block/white_terracotta,continuous,continuous,use,continuous color field,quilt,,both,6,minecraft:white_terracotta,,0.5325,,0.50375
+minecraft:block/white_wool,continuous,continuous,use,continuous color field,wrap-xy,,-,6,minecraft:white_wool,,0.61438,,0.38187
+minecraft:block/yellow_concrete,continuous,continuous,use,continuous color field,recolored,minecraft:block/white_concrete,-,6,minecraft:yellow_concrete,,0.5275,,0.52375
+minecraft:block/yellow_concrete_powder,continuous,continuous,use,continuous color field,wrap-xy,,-,24,minecraft:yellow_concrete_powder,,0.60187,,0.52
+minecraft:block/yellow_glazed_terracotta,joint,joint,note,rotated ornament,direct,,-,24,minecraft:yellow_glazed_terracotta,,0.66882,,0.65705
+minecraft:block/yellow_shulker_box,unresolved,unresolved,model,no static faces found,recolored,minecraft:block/white_shulker_box,-,0,,,0.9909,join drift,2.6197
+minecraft:block/yellow_terracotta,continuous,continuous,use,continuous color field,recolored,minecraft:block/white_terracotta,-,6,minecraft:yellow_terracotta,join,1.01375,join,1.0475
+minecraft:block/yellow_wool,continuous,continuous,use,continuous color field,recolored,minecraft:block/white_wool,-,6,minecraft:yellow_wool,,0.62649,,0.43375

@@ -58,7 +58,11 @@ public final class PrecisionExtractorEntity extends BlockEntity implements MenuP
             var t=target.handler();
             int count=stack.getCount();
             if(policy.stockLimit>0){
-                long stock=0;for(int k=0;k<t.getSlots();k++)if(ExtractionPolicy.same(t.getStackInSlot(k),stack))stock+=t.getStackInSlot(k).getCount();
+                long stock=0;
+                for(int k=0;k<t.getSlots();k++){
+                    var visible=t.getStackInSlot(k);
+                    if(ExtractionPolicy.same(visible,stack))stock+=TieredStoragePort.quantity(t,k,visible);
+                }
                 count=(int)Math.min(count,Math.max(0,policy.stockLimit-stock));
             }
             if(count==0)continue;

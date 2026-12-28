@@ -38,12 +38,22 @@ import net.minecraft.server.level.TicketType;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.block.entity.ShulkerBoxBlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.chunk.LevelChunk;
+import net.minecraft.world.level.material.FluidState;
 import net.minecraft.world.level.storage.LevelResource;
 import net.minecraft.world.phys.AABB;
+import net.minecraft.world.phys.Vec3;
+import net.minecraft.world.phys.shapes.BooleanOp;
+import net.minecraft.world.phys.shapes.EntityCollisionContext;
+import net.minecraft.world.phys.shapes.Shapes;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.server.ServerStoppingEvent;
@@ -81,6 +91,13 @@ final class HomeRelocation {
                         if (blockEntity != null) data.put(i, EditSession.capture(blockEntity));
                     }
             return new Region(min.immutable(), max.immutable(), states, data);
+        }
+
+        int indexAt(BlockPos at, BlockPos pos) {
+            int x = pos.getX() - at.getX(), y = pos.getY() - at.getY(), z = pos.getZ() - at.getZ();
+            int width = max.getX() - min.getX() + 1, depth = max.getZ() - min.getZ() + 1;
+            if (x < 0 || x >= width || z < 0 || z >= depth || y < 0 || y > max.getY() - min.getY()) return -1;
+            return (y * depth + z) * width + x;
         }
 
         /** Writes these contents with their lowest corner at {@code at}, the way a WorldEdit paste does. */
@@ -231,6 +248,11 @@ final class HomeRelocation {
      */
     static Optional<String> move(ServerLevel level, UUID owner, BlockPos origin, BlockPos min, BlockPos max,
             BlockPos target, @Nullable BlockPos village) {
+        return move(level, owner, origin, min, max, target, village, null);
+    }
+
+    static Optional<String> move(ServerLevel level, UUID owner, BlockPos origin, BlockPos min, BlockPos max,
+            BlockPos target, @Nullable BlockPos village, @Nullable ServerPlayer requester) {
         var shift = target.subtract(origin);
         if ((shift.getX() & 15) != 0 || (shift.getZ() & 15) != 0) return Optional.of("the destination is not chunk-aligned");
         if (reverting(level.getServer(), owner)) return Optional.of("your base is already moving back");
@@ -255,9 +277,11 @@ final class HomeRelocation {
 
         record.source = Region.capture(level, record.min, record.max);
         record.target = Region.capture(level, record.targetMin(), record.targetMax());
+        record.home = homestead.pos();
+        var blocked = landingRefusal(level, requester, record, false);
+        if (blocked.isPresent()) return blocked;
         record.sourceEntities = save(level, box(record.min, record.max));
         record.targetEntities = save(level, box(record.targetMin(), record.targetMax()));
-        record.home = homestead.pos();
         var nearby = NearbyVillages.registry(level);
         var entry = nearby.get(owner);
         if (entry != null) {
@@ -306,6 +330,10 @@ final class HomeRelocation {
 
     /** Puts both sites back as they were before the last move. Both must be loaded. Empty means it reverted. */
     static Optional<String> revert(ServerLevel level, UUID owner) {
+        return revert(level, owner, null);
+    }
+
+    static Optional<String> revert(ServerLevel level, UUID owner, @Nullable ServerPlayer requester) {
         Record record;
         try {
             record = read(level.getServer(), owner, level.holderLookup(Registries.BLOCK));
@@ -326,6 +354,8 @@ final class HomeRelocation {
             return Optional.of("your registered home is no longer at the moved site");
         var refusal = refusal(level, record);
         if (refusal.isPresent()) return refusal;
+        var blocked = landingRefusal(level, requester, record, true);
+        if (blocked.isPresent()) return blocked;
         var respawns = OfflineHomeRespawns.prepare(level.getServer(), record, true);
         if (respawns.isEmpty()) return Optional.of("the team's offline respawns could not be checked");
         try (var claims = new HomeClaimTransfer(level)) {
@@ -399,7 +429,7 @@ final class HomeRelocation {
         return Optional.empty();
     }
 
-    private static AABB box(BlockPos min, BlockPos max) {
+    static AABB box(BlockPos min, BlockPos max) {
         return new AABB(min.getX(), min.getY(), min.getZ(), max.getX() + 1, max.getY() + 1, max.getZ() + 1);
     }
 
@@ -465,14 +495,102 @@ final class HomeRelocation {
     private static void carryPlayers(ServerLevel level, UUID owner, AABB site, BlockPos shift) {
         for (var player : List.copyOf(level.getServer().getPlayerList().getPlayers())) {
             if (!HubContent.owner(player).equals(owner)) continue;
-            if (player.serverLevel() == level && site.contains(player.position()))
-                player.teleportTo(level, player.getX() + shift.getX(), player.getY() + shift.getY(),
-                    player.getZ() + shift.getZ(), player.getYRot(), player.getXRot());
-            var respawn = player.getRespawnPosition();
-            if (respawn != null && player.getRespawnDimension() == level.dimension() && site.contains(respawn.getCenter()))
-                player.setRespawnPosition(level.dimension(), respawn.offset(shift), player.getRespawnAngle(),
-                    player.isRespawnForced(), false);
+            carryPlayer(player, level, site, shift);
         }
+    }
+
+    /** Read the two pastes in their final coordinates, including the saved source on undo. */
+    private record SwappedBlocks(ServerLevel level, Record record, BlockPos sourceAt, BlockPos targetAt)
+            implements BlockGetter {
+        @Override public int getHeight() { return level.getHeight(); }
+        @Override public int getMinBuildHeight() { return level.getMinBuildHeight(); }
+        @Override public FluidState getFluidState(BlockPos pos) { return getBlockState(pos).getFluidState(); }
+        @Override public @Nullable BlockEntity getBlockEntity(BlockPos pos) {
+            // A lid just outside the paste can reach in. Inside, replacing the contents of the
+            // same shulker block keeps its live opening progress, which isn't saved in its tag.
+            var chunk = level.getChunkForCollisions(pos.getX() >> 4, pos.getZ() >> 4);
+            var live = chunk instanceof LevelChunk loaded ? loaded.getBlockEntities().get(pos) : null;
+            if (live instanceof ShulkerBoxBlockEntity && getBlockState(pos).is(live.getBlockState().getBlock()))
+                return live;
+            int source = record.source.indexAt(sourceAt, pos);
+            if (source >= 0) return copiedEntity(record.source, source, pos);
+            int target = record.target.indexAt(targetAt, pos);
+            if (target >= 0) return copiedEntity(record.target, target, pos);
+            return live;
+        }
+
+        private @Nullable BlockEntity copiedEntity(Region region, int index, BlockPos pos) {
+            var data = region.data.get(index);
+            return data == null ? null : BlockEntity.loadStatic(pos.immutable(), region.states[index], data.copy(),
+                level.registryAccess());
+        }
+
+        @Override public BlockState getBlockState(BlockPos pos) {
+            int source = record.source.indexAt(sourceAt, pos);
+            if (source >= 0) return record.source.states[source];
+            int target = record.target.indexAt(targetAt, pos);
+            if (target >= 0) return record.target.states[target];
+            // A shoulder may extend outside the paste. Never load new chunks to check it.
+            var chunk = level.getChunkForCollisions(pos.getX() >> 4, pos.getZ() >> 4);
+            return chunk == null ? Blocks.BARRIER.defaultBlockState() : chunk.getBlockState(pos);
+        }
+
+        boolean obstructed(ServerPlayer player, AABB body) {
+            // Use the future feet height for shapes such as scaffolding without moving the player.
+            var context = new EntityCollisionContext(player.isDescending(), body.minY, player.getMainHandItem(),
+                player::canStandOnFluid, player) {};
+            var bounds = Shapes.create(body);
+            var min = BlockPos.containing(body.minX - 1, body.minY - 1, body.minZ - 1);
+            var max = BlockPos.containing(body.maxX + 1, body.maxY + 1, body.maxZ + 1);
+            for (var pos : BlockPos.betweenClosed(min, max)) {
+                var shape = getBlockState(pos).getCollisionShape(this, pos, context);
+                if (!shape.isEmpty() && Shapes.joinIsNotEmpty(bounds, shape.move(pos.getX(), pos.getY(), pos.getZ()),
+                        BooleanOp.AND)) return true;
+            }
+            return false;
+        }
+    }
+
+    private static Optional<String> landingRefusal(ServerLevel level, @Nullable ServerPlayer player, Record record,
+            boolean undo) {
+        if (player == null || record.home == null) return Optional.empty();
+        var departing = undo ? box(record.targetMin(), record.targetMax()) : box(record.min, record.max);
+        if (!travelsWithBase(player, level, departing)) return Optional.empty();
+        var shift = undo ? BlockPos.ZERO.subtract(record.shift) : record.shift;
+        var blocks = new SwappedBlocks(level, record, undo ? record.min : record.targetMin(),
+            undo ? record.targetMin() : record.min);
+        var body = player.getBoundingBox();
+        if (!blocks.obstructed(player, body.move(shift))) return Optional.empty();
+        // A neighboring shape can reach into the centered arrival even when both entrance cells are clear.
+        var entrance = undo ? record.home : record.home.offset(record.shift);
+        var centered = body.move(Vec3.atBottomCenterOf(entrance).subtract(player.position()));
+        if (!HubContent.safeHome(blocks, entrance) || blocks.obstructed(player, centered))
+            return Optional.of("your landing and home entrance are both blocked. Stand somewhere clear and try again");
+        return Optional.empty();
+    }
+
+    /** Decide where the requester belongs just before the swap. Run only after it succeeds. */
+    static Runnable arrivalAfterSwap(ServerPlayer player, ServerLevel level, AABB departing, Runnable visitHome) {
+        if (!travelsWithBase(player, level, departing)) return visitHome;
+        return () -> {
+            // Undo can fill a new hole, and the player's body can extend beyond the copied edge.
+            // Keep the offset unless the finished terrain requires the usual checked home trip.
+            if (!level.noBlockCollision(player, player.getBoundingBox())) visitHome.run();
+        };
+    }
+
+    private static boolean travelsWithBase(ServerPlayer player, ServerLevel level, AABB site) {
+        return player.serverLevel() == level && site.contains(player.position());
+    }
+
+    static void carryPlayer(ServerPlayer player, ServerLevel level, AABB site, BlockPos shift) {
+        if (travelsWithBase(player, level, site))
+            player.teleportTo(level, player.getX() + shift.getX(), player.getY() + shift.getY(),
+                player.getZ() + shift.getZ(), player.getYRot(), player.getXRot());
+        var respawn = player.getRespawnPosition();
+        if (respawn != null && player.getRespawnDimension() == level.dimension() && site.contains(respawn.getCenter()))
+            player.setRespawnPosition(level.dimension(), respawn.offset(shift), player.getRespawnAngle(),
+                player.isRespawnForced(), false);
     }
 
     private static void write(MinecraftServer server, Record record) throws IOException {
@@ -549,7 +667,8 @@ final class HomeRelocation {
         }
         var wanted = new ArrayList<>(chunks(record.min, record.max));
         wanted.addAll(chunks(record.targetMin(), record.targetMax()));
-        active.add(new Revert(level, owner, player.getUUID(), wanted, level.getGameTime() + REVERT_TICKS));
+        active.add(new Revert(level, owner, player.getUUID(), wanted,
+            box(record.targetMin(), record.targetMax()), level.getGameTime() + REVERT_TICKS));
         Copperline.say(player, "Moving your base back: loading both sites. Both are restored exactly as they were"
             + " before the move, so anything built at either site since then is replaced.");
         return 1;
@@ -559,14 +678,16 @@ final class HomeRelocation {
         final ServerLevel level;
         final UUID owner, playerId;
         final List<ChunkPos> wanted;
+        final AABB departing;
         final long deadline;
         int requested;
 
-        Revert(ServerLevel level, UUID owner, UUID playerId, List<ChunkPos> wanted, long deadline) {
+        Revert(ServerLevel level, UUID owner, UUID playerId, List<ChunkPos> wanted, AABB departing, long deadline) {
             this.level = level;
             this.owner = owner;
             this.playerId = playerId;
             this.wanted = wanted;
+            this.departing = departing;
             this.deadline = deadline;
         }
 
@@ -591,10 +712,13 @@ final class HomeRelocation {
                 level.getChunkSource().addRegionTicket(TICKET, pos, 2, pos);
             }
             if (requested < wanted.size() || !wanted.stream().allMatch(pos -> NearbyWildsHomes.ready(level, pos))) return false;
-            var failure = revert(level, owner);
+            // Check at commit, since the requester can walk while the two sites load.
+            var arrival = arrivalAfterSwap(player, level, departing,
+                () -> HubContent.goHome(player, HubContent.Home.WILDS, false));
+            var failure = revert(level, owner, player);
             tell(failure.map(reason -> "Your base was not moved back: " + reason + ".")
                 .orElse("Your base is back where it was. The other site is as it was before the move."));
-            if (failure.isEmpty()) HubContent.goHome(player, HubContent.Home.WILDS, false);
+            if (failure.isEmpty()) arrival.run();
             return true;
         }
 

@@ -3,6 +3,7 @@ package dev.zythis.coppermine;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.HashSet;
+import java.util.IdentityHashMap;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
@@ -25,6 +26,8 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.BossEvent;
 import net.minecraft.world.Difficulty;
+import net.minecraft.world.damagesource.DamageTypes;
+import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.EquipmentSlot;
@@ -32,6 +35,7 @@ import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.MobSpawnType;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.monster.Creeper;
+import net.minecraft.world.entity.monster.Husk;
 import net.minecraft.world.entity.monster.Zombie;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.projectile.Projectile;
@@ -52,6 +56,7 @@ import net.neoforged.neoforge.event.entity.living.FinalizeSpawnEvent;
 import net.neoforged.neoforge.event.entity.living.LivingConversionEvent;
 import net.neoforged.neoforge.event.entity.living.LivingDeathEvent;
 import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
+import net.neoforged.neoforge.event.entity.living.MobEffectEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerSetSpawnEvent;
 import net.neoforged.neoforge.event.server.ServerStoppedEvent;
@@ -68,6 +73,7 @@ public final class MonsterArena {
     private static final Map<UUID, ServerPlayer> RETURNS = new HashMap<>();
     private static final Map<UUID, Integer> RETRY = new HashMap<>();
     private static final Map<UUID, LivingDeathEvent> DEATHS = new HashMap<>();
+    private static final Map<ServerPlayer, Husk> LETHAL_HUSKS = new IdentityHashMap<>();
 
     private MonsterArena() { }
 
@@ -297,6 +303,8 @@ public final class MonsterArena {
     }
 
     static void tick(MinecraftServer server) {
+        // An unused hit guard must never follow a player through a delayed return or retry.
+        if (!LETHAL_HUSKS.isEmpty()) LETHAL_HUSKS.clear();
         for (var event : List.copyOf(DEATHS.values())) {
             if (event.getEntity().level().getServer() != server) continue;
             DEATHS.remove(event.getEntity().getUUID());
@@ -385,6 +393,15 @@ public final class MonsterArena {
         player.getFoodData().setFoodLevel(20); player.getFoodData().setSaturation(5); player.setAirSupply(player.getMaxAirSupply());
         player.clearFire(); player.fallDistance = 0; player.invulnerableTime = 100;
         requestReturn(player, "defeated");
+        // Husk.doHurtTarget adds Hunger only after damage returns, even when stop() discarded the husk.
+        if (event.getSource().is(DamageTypes.MOB_ATTACK) && event.getSource().getDirectEntity() instanceof Husk husk
+                && husk.getMainHandItem().isEmpty()) LETHAL_HUSKS.put(player, husk);
+    }
+    @SubscribeEvent(priority = EventPriority.LOWEST)
+    static void finishingHunger(MobEffectEvent.Applicable event) {
+        if (event.getEntity() instanceof ServerPlayer player && inside(player)
+                && event.getEffectInstance().is(MobEffects.HUNGER) && event.getEffectSource() instanceof Husk husk
+                && LETHAL_HUSKS.remove(player, husk)) event.setResult(MobEffectEvent.Applicable.Result.DO_NOT_APPLY);
     }
     @SubscribeEvent(priority = EventPriority.LOWEST)
     static void monsterDied(LivingDeathEvent event) {
@@ -438,6 +455,7 @@ public final class MonsterArena {
     }
     @SubscribeEvent static void logout(PlayerEvent.PlayerLoggedOutEvent event) {
         if (event.getEntity() instanceof ServerPlayer player && (inside(player) || active(player))) {
+            LETHAL_HUSKS.remove(player);
             requestReturn(player, "interrupted"); RETURNS.remove(player.getUUID()); RETRY.remove(player.getUUID());
             MonsterArenaInventory.settleMenu(player);
         }
@@ -450,6 +468,7 @@ public final class MonsterArena {
         }
     }
     @SubscribeEvent static void stopped(ServerStoppedEvent event) {
+        LETHAL_HUSKS.clear();
         SESSIONS.values().forEach(s -> s.bar.removeAllPlayers()); SESSIONS.clear(); RETURNS.clear(); DEATHS.clear(); RETRY.clear();
     }
     @SubscribeEvent static void commands(RegisterCommandsEvent event) {
