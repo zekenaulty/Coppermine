@@ -1,0 +1,56 @@
+{
+  "asset": "minecraft:item/golden_axe",
+  "name": "Golden Axe",
+  "family": "items.tools",
+  "materials": [
+    "gold",
+    "honey_oak"
+  ],
+  "identity": "A golden axe shown as a single inventory icon, angled up-right with a brown handle and a bright gold head. The head sits near the upper right, the haft runs diagonally down-left, and the sprite keeps a clear empty transparent background around it.",
+  "art_direction": {
+    "composition": "Paint it as a compact, slightly chunky tool icon with a crisp diagonal silhouette and strong overlap between the head and haft. Use simple angular facets and a few bold shadow shapes to give the gold a hand-worked, polished feel.",
+    "palette": "Warm buttery gold with amber shadowing, paired with a muted brown wooden handle and tiny dark seam accents. Keep the contrast clear and readable against transparency, with a small bright highlight on the blade edge.",
+    "details": "The axe head should read as a broad golden wedge with a short neck and a darker cutout where it overlaps the shaft. The handle is a slender wooden bar with a darker grip end, and the whole object should feel balanced, clean, and slightly ceremonial rather than heavy.",
+    "character": "Valuable and well-kept, like a prized tool from a clockwork workshop rather than a crude weapon. Give it a refined, almost ornamental gleam while keeping the form instantly legible as an axe.",
+    "shine": "Use restrained specular highlights on the gold, with the brightest note on the upper cutting edge and a softer glow on the inner face.",
+    "handle": "Keep the shaft plain and functional, with subtle wood grain and no wrapping or extra fittings."
+  },
+  "preserve": [
+    "Single golden axe icon on a transparent background.",
+    "Diagonal orientation with the head in the upper right and the handle extending down-left.",
+    "Readable axe silhouette with one broad gold head and one wooden haft.",
+    "No extra parts, holes, sockets, or decorative attachments."
+  ],
+  "avoid": [
+    "Do not add a second blade, pommel, guard, or any invented fittings.",
+    "Do not make it look like a pickaxe, hammer, or ceremonial staff.",
+    "Do not place background elements, text, or a scene behind the tool."
+  ],
+  "faces": {
+    "minecraft:item/golden_axe": {
+      "part": "axe head and upper haft",
+      "direction": "The sprite shows the full golden head as a broad angular wedge with a short neck, plus the top portion of the wooden handle crossing behind it. Paint the gold in bright faceted planes with dark overlap shadows and the handle as a straight brown shaft with subtle grain."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "3398a227e735ef20e6b295b243f79040d806aa9cb3f8c403b30c1473d242563d",
+    "suggested_materials": [],
+    "generated": {
+      "family": "1dc3bb4c3611f87f2cc2b447a9844fdf7dea7005da1d7eb0a3de11d7afb17c55",
+      "materials": "400db11f97453129fb0c4257db28581431f56fdcea1635d38d17ae6419f64a25",
+      "identity": "ae39c7460ea6397e7c58b2414f5a4649cbf346e30dbda5c9a08535e21ef98a2e",
+      "art_direction": "487beda4de455247fd2873c2de59a7ed6c29d587381b3f8cecaa118af5948bcb",
+      "preserve": "6ea01173c0d036f1d7afa584838cb54ec3ac656fb080a7580217ca8edd86f55a",
+      "avoid": "dd231c5f2370fd17102c297109b2dade26fdd5112bc89f46ec1918096ae7ae22",
+      "faces": "bd46d7879a30448146ba692e293b4a9e2097e9644961cb44778a56b9c5b98a7f",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

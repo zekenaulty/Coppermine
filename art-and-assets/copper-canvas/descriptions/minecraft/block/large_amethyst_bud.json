@@ -1,0 +1,56 @@
+{
+  "asset": "minecraft:block/large_amethyst_bud",
+  "name": "Large Amethyst Bud",
+  "family": "terrain.ore",
+  "materials": [
+    "crystal"
+  ],
+  "identity": "A large amethyst bud rising as a faceted crystal point on a tiny darker crystal base. It is a compact upright mineral growth with the broadest mass near the bottom and a pointed top, shown as a single cut-out sprite with transparent empty space around it.",
+  "art_direction": {
+    "composition": "Keep the bud as a stacked crystal form made of chunky angular facets, with the central point tallest and the side lobes stepping down to the base. Preserve the small attached crystal foot and the overall symmetrical, upright silhouette.",
+    "palette": "Use saturated amethyst violets ranging from pale lavender highlights to deep indigo-purple shadows, with a slightly pinker glow on the brightest planes. Let the core feel luminous and gemstone-rich while the lower facets stay cooler and darker.",
+    "details": "Paint crisp facet breaks, a bright crown at the tip, and darker vertical side planes that make the bud read as a mineral growth rather than a flower. Keep the sprite clean against transparency, with no added stem, leaves, or external support.",
+    "character": "Delicate but weighty, like a protected mineral bloom in a clockwork cavern. It should feel precious, cool, and slightly magical without becoming ornate.",
+    "surface": "Use faceted crystal planes with tiny shifts in tone between adjacent faces, and keep the shading grouped into bold angular shapes.",
+    "highlighting": "Reserve the brightest pink-lavender accents for the upper tip and a few edge catches, leaving the lower body in deeper purple midtones."
+  },
+  "preserve": [
+    "Single upright large amethyst bud silhouette.",
+    "Pointed top crystal with a broader clustered body beneath it.",
+    "Small darker base crystal at the bottom.",
+    "Transparent empty space around the object.",
+    "No extra parts, openings, or hardware."
+  ],
+  "avoid": [
+    "Do not add stems, petals, or foliage.",
+    "Do not turn it into a lamp, machine part, or container.",
+    "Do not add cracks, dirt, or decorative markings that are not part of the crystal itself."
+  ],
+  "faces": {
+    "minecraft:block/large_amethyst_bud": {
+      "part": "full sprite",
+      "direction": "A compact amethyst crystal bud with a pale pointed crown, layered violet side facets, and a darker lower crystal base; the shape is cut out on transparency and shows no openings or glass."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "ff6fab36242858c4950040b58ee7f7c108053b3fabb212d85d201bd081cf4585",
+    "suggested_materials": [],
+    "generated": {
+      "family": "32c8e5002cb26ed0da685d0d6b2e95450065e6a2d4f85dc8a0a08c93f5a77801",
+      "materials": "96a6d31d28f715d7ac8a4eb0cc07f36bda0b7d4408f6d1bf33c989a85c62cbc8",
+      "identity": "25c671726f3f9389e3b7ce71c0d9fb41b51d20ade4e45357a32b5c77895689e2",
+      "art_direction": "aa71feed832733337514fd863a5be70f9b3857586eab454a4f149e514f56ca67",
+      "preserve": "388cc6fb0522398d0388552da0eed35db3761dd26c089601a881abbbd5e8eb12",
+      "avoid": "722727dadbf97208cd415dbb78caa6f03df0ab8c21734909482661199929acba",
+      "faces": "9fde64732f27f7d4322a18fb7448ab50370ea3fb4e99bbf4c5740ed0de326391",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

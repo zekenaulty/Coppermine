@@ -1,0 +1,56 @@
+{
+  "asset": "minecraft:block/blue_orchid",
+  "name": "Blue Orchid",
+  "family": "flora.plants",
+  "materials": [
+    "organic",
+    "foliage"
+  ],
+  "identity": "A single blue orchid flower on a thin green stem, shown as a cut-out plant sprite with the bloom near the top and a short stem dropping below. The silhouette is airy and asymmetrical, with the petals and stem separated by transparent space.",
+  "art_direction": {
+    "composition": "Paint the orchid as a small delicate blossom with a few broad blue petals around a compact center, supported by a slender angled stem. Keep the overall sprite light and sparse, with the petals reading as flat overlapping shapes rather than a full bouquet.",
+    "palette": "Use bright cyan-blue petals with slightly deeper blue shadow facets, a small yellow-green center, and a muted spring-green stem. Keep the tones fresh and luminous against full transparency.",
+    "details": "The flower has two larger upper petal shapes and several smaller side and lower petals arranged around a tiny central cluster. The stem is a simple vertical-green line with a slight bend and a couple of short offshoots, all crisply separated from the background.",
+    "character": "Fragile, clean, and slightly stylised, like a carefully pressed wildflower rendered in comic-like color blocks. It should feel small, elegant, and readable at a glance.",
+    "shading": "Use a few bold shadow facets and soft transitions to suggest the petal folds without adding veins or speckling.",
+    "outline": "Keep the edges crisp and pixel-clear, with dark local-color edging only where forms overlap."
+  },
+  "preserve": [
+    "Single blue orchid flower with a slender green stem",
+    "Airy cut-out silhouette with transparent background",
+    "Petals clustered near the top, stem continuing below",
+    "No pot, ground, border, or extra leaves"
+  ],
+  "avoid": [
+    "Adding buds, multiple flowers, or a vase",
+    "Turning it into a generic leafy plant",
+    "Any background fill or scene elements"
+  ],
+  "faces": {
+    "minecraft:block/blue_orchid": {
+      "part": "whole cut-out flower sprite",
+      "direction": "A small blue orchid bloom made of a few flat petal shapes around a compact center, with a thin green stem descending below and no container or base. The petals occupy the upper half and the stem continues through the lower half, all on transparent space."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "ca41872f590fa2a34658118e2a14b0e9f915dc43057cbf0547d38871e367abf3",
+    "suggested_materials": [],
+    "generated": {
+      "family": "f617b09d96a69b974775be3dbff4764fd6d54f7767c4fa8844dab519b1f83f4d",
+      "materials": "775fe30ab48965955a57556ae62654eed960bb25eb0b207e5f33df86c1a26de3",
+      "identity": "41e5789fdbe0ec61d1d7a9175599e9a1dda7a5f7490979077edd82b1fe7ea72c",
+      "art_direction": "a9f4d30a5fded17005e551cd88028f599098f2d160c4e9aab44167046edc0fd4",
+      "preserve": "753c951384b5a512b1aade77a972cb9d398da1c893a11e15f5446e8deff0517d",
+      "avoid": "69851ff5a50e5596fe3d555f24a574d1a23dbe6eeb4a12b7348c09f51ba9a31f",
+      "faces": "d988cef5e3660021a0d8ea07934db25b1a1e24807110ea574458dae214a31f39",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

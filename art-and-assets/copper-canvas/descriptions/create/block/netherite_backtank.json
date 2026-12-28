@@ -1,0 +1,62 @@
+{
+  "asset": "create:block/netherite_backtank",
+  "name": "Netherite Backtank",
+  "family": "machinery.create",
+  "materials": [
+    "iron",
+    "forged_iron",
+    "andesite_alloy",
+    "redstone"
+  ],
+  "identity": "A squat netherite backtank for Create, built as a compact metal reservoir with a central body, upper cap, side fittings, lower mounting section and small front mechanism details. The silhouette is tall and rounded with clear top, side and lower regions that the player reads as a machine tank rather than a plain block.",
+  "art_direction": {
+    "composition": "Build it as a sturdy dark reservoir with layered plates, reinforced seams and a few compact protruding parts, keeping the original's blocky asymmetry and separated sub-parts. Let the surfaces feel machined and worn rather than decorative, with bold contact shadows and clean edged panel divisions.",
+    "palette": "Use near-black nether metal, graphite grey, cold iron highlights and muted smoky red accents, with tiny warm reflections where edges catch light. Keep the contrast high but controlled, so the form reads crisply without losing the heavy industrial mood.",
+    "details": "The main body should look like dark forged plates around a deeper central mass, with lighter metal trim on exposed edges and small inset details that imply pressure and machinery. Preserve the distinct upper cap, side bands, lower attachment zone and the small front feature, while keeping all openings or fittings exactly where the original places them.",
+    "character": "Heavy, compact and industrial, like a pressurized utility tank from a soot-dark workshop. It should feel reliable and engineered, with a little heat-scuffed wear and precise Victorian-mechanical discipline.",
+    "surface_treatment": "Use matte dark planes broken by a few brighter worn edges, with the darkest ink in overlaps and joints.",
+    "accent_color": "Reserve the muted red for the lower mechanical detail so it reads as a functional component, not a decorative stripe."
+  },
+  "preserve": [
+    "Keep the overall block as a vertical tank-like machine with the same protrusions and separate regions as the original.",
+    "Keep the top cap, central body, side bands, lower mounting section and small front mechanism in their original positions.",
+    "Keep the sprite readable as a Create machine part, with no extra ports, no added openings and no new fittings.",
+    "Keep the original asymmetry and the visible front-facing mechanism detail."
+  ],
+  "avoid": [
+    "Do not turn it into a decorative barrel, boiler or chest.",
+    "Do not add extra gauges, pipes, vents, handles or seams that are not already present.",
+    "Do not soften the silhouette into a rounded cylinder or add perspective shading."
+  ],
+  "faces": {
+    "create:block/netherite_backtank": {
+      "part": "upper cap and shoulder",
+      "direction": "A dark stepped top with a broad central plate, pale edge highlights and a few narrow lighter bands that frame the cap like armor."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The exact material read of the lower accent part is small and may be more iron-like than redstone-like in the sprite."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "e3bad76f0ba144eb8c205eed7667c4f0ea98b410c0d85b09192fcfccc10b4daa",
+    "suggested_materials": [
+      "netherite"
+    ],
+    "generated": {
+      "family": "61fc734af76956d332587ffa16d1e4a9541cfec0fa2f5eff9505e5b03370f584",
+      "materials": "c076d7a29aa4e5d5d7350f2ad0e477cfa02a11951bf2732378724fa6848a65d5",
+      "identity": "6469c171bf24d618fbaad7390db28cd47afb670c37a9a18cdd20f2c8129225bd",
+      "art_direction": "f4b9ba6f6b1dd347a2f90718b0e5462b165e5ef89fbac222083abdd0dc23617e",
+      "preserve": "2189198cc81d37da4601072ec6e6ea8483f3be984e1c77d32de4e5a483cc840a",
+      "avoid": "6288ff802c82eecc9cddfe5559701b8574a037c530d90ac2be7ba8dfa7c6dc41",
+      "faces": "403233eff1588f2a911eeaa2a785b18c455ffebdeb0f89b954bcc7bb979342ff",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "1f46613dc3d4520cf065e410891d4acd38b31ceb79758258d3714648e5b7e12e"
+    }
+  }
+}

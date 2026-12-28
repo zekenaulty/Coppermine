@@ -1,0 +1,60 @@
+{
+  "asset": "minecraft:item/painting",
+  "name": "Painting",
+  "family": "items.goods",
+  "materials": [
+    "honey_oak",
+    "stone"
+  ],
+  "identity": "A single wall painting item with a simple square wooden frame and a pale blank canvas, centered in the sprite with transparent background around it. The frame is thicker on the sides and bottom, with a small top hanger notch and no image painted on the canvas.",
+  "art_direction": {
+    "composition": "Keep the compact square icon, with a warm wooden border enclosing an inset light cloth-like panel. Preserve the little central top notch and the slightly uneven hand-made frame silhouette that makes it read as a hanging painting item.",
+    "palette": "Warm honey-brown wood against a muted cream-grey canvas, with a few darker brown shadow blocks and a restrained, aged craft feel. Let the canvas stay quiet and lightly mottled, with the frame carrying most of the contrast.",
+    "details": "The frame should feel carved and slightly worn, with darker seams at the corners and a modest depth band along the lower edge. The inner panel remains blank and softly toned, with no scene, symbols, or text.",
+    "character": "An unadorned artisan hanging piece, sturdy and plain, like a merchant’s sample frame awaiting an illustration. It should feel handmade rather than ornate.",
+    "shadow": "Use two or three compact shadow shapes to suggest thickness under the top rail and along the lower frame, without adding a cast shadow outside the object."
+  },
+  "preserve": [
+    "Square painting icon silhouette.",
+    "Transparent background around the object.",
+    "Small top hanger notch centered above the frame.",
+    "Thick wooden border around a pale inset canvas.",
+    "Blank interior with no depicted scene or markings."
+  ],
+  "avoid": [
+    "Any visible picture, motif, or lettering on the canvas.",
+    "Extra hardware, chains, hooks, or added frame ornaments.",
+    "Perspective tilt or background setting."
+  ],
+  "faces": {
+    "minecraft:item/painting": {
+      "part": "full icon face",
+      "direction": "A square hanging frame with a warm brown wooden border enclosing a pale blank inset panel, with the small top notch centered above the frame and the bottom edge slightly heavier than the sides."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "Whether the inner surface reads as cloth or paper in the original is subtle; keep it softly blank and matte rather than strongly textured."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "5cf9adc69d3be9622a17da849cc69374ef5a58f6821d67ac88b142245263e851",
+    "suggested_materials": [
+      "canvas"
+    ],
+    "generated": {
+      "family": "8142ae713c28a08935652aaa62d5eb50946115cd67cc060f8a40bb7a3c0d728c",
+      "materials": "bfbfb57cfc2f57f5ad4f8fd61483b294ada5d72486da20a9a77721aadd7778f2",
+      "identity": "609fba79ee0eff9c472cf049fe57d6d7b02dac9e8e024d2ceb1cafb0ea3cfebc",
+      "art_direction": "bccb0ba2af435590301acbb1e4bf90518847168e461e163c460d19a164fcb6e4",
+      "preserve": "2175a3abfcf5afe5f471dc06a7ca8222f31212d82abc4464d37e2985b44e1c75",
+      "avoid": "5bda469bbd025a38e9cff1c45ea42d9a3fd75fb0b2c66ba2bd1ff6278c180e2a",
+      "faces": "707bbce08d4a78e7eb51cd8079f1cbdbc8871a69f050789a64118a607ad8b139",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "09f3f9df85ce62a6a1b742c76d7bbe7959881b27ce047aa9dc78c52fd515117a"
+    }
+  }
+}

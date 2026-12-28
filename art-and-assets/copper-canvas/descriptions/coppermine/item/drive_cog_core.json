@@ -1,0 +1,60 @@
+{
+  "asset": "coppermine:item/drive_cog_core",
+  "name": "Drive Cog Core",
+  "family": "items.goods",
+  "materials": [
+    "brass",
+    "copper",
+    "iron"
+  ],
+  "identity": "A compact mechanical cog core: a round brass-and-copper gear hub with a dark central opening and evenly spaced teeth around the rim.",
+  "art_direction": {
+    "composition": "Keep the sprite as a centered circular cog seen front-on, with a dark hollow at the middle and tooth-like projections all around the edge. Preserve the chunky, symmetrical silhouette and the small highlight blocks that read as metal facets.",
+    "palette": "Warm brass golds and peachy copper tones, cut with deep brown-red shadowing and a near-black center; tiny pale metal highlights punctuate the rim. The whole piece should feel bright, worn and engineered rather than glossy.",
+    "details": "Paint the outer ring as alternating brass teeth and darker recessed segments, with copper mass filling the body between them. The middle must stay as a clear circular opening, ringed by a darker inner collar and surrounded by broad, faceted shadow shapes.",
+    "character": "Small, sturdy and clockwork-like, with the feel of a reliable drive component from a brass workshop. It should read as handcrafted metal with softened wear on the edges.",
+    "surface": "Use chunky planar facets and a few crisp specular hits, but keep the overall finish matte and handled rather than mirror-bright.",
+    "wear": "Add subtle darkening in protected recesses and slight polish on the most exposed edges to suggest repeated use."
+  },
+  "preserve": [
+    "Circular cog silhouette.",
+    "Dark central opening.",
+    "Teeth or lobes distributed around the full rim.",
+    "Front-on, centered presentation.",
+    "Strong symmetry and readable mechanical core shape."
+  ],
+  "avoid": [
+    "Adding spokes, screws, or extra ports not visible in the sprite.",
+    "Turning the opening into a solid disk or a separate inset part.",
+    "Introducing background elements, labels, or scene context."
+  ],
+  "faces": {
+    "coppermine:item/drive_cog_core": {
+      "part": "The whole inventory icon sprite",
+      "direction": "front view: a round cog core with a hollow center, brass tooth-like rim segments, and copper body filling the gaps between the teeth."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "f03039ce358dea487b3e035bfd34f652a25f01b3a8d144a595b0eecb6a80a780",
+    "suggested_materials": [
+      "bronze"
+    ],
+    "generated": {
+      "family": "8142ae713c28a08935652aaa62d5eb50946115cd67cc060f8a40bb7a3c0d728c",
+      "materials": "bc9e1d4e45eaf1ee4574bca6f0571c58e50b2c3ff2a6285a08081212a2528ba0",
+      "identity": "8db580508c0152e52caccb3e2e9d1f30c6673c86000e74a6e80c540f17a962f9",
+      "art_direction": "802a4276a300bec579c3f0f4643b61ed78b5fd833a1aefd446afd1b998e3b542",
+      "preserve": "9e9f592805320f6cbbd851df6ef133efd55b05ad6673b06abf454cc2dd5067cd",
+      "avoid": "334ec68773521fddf2def9047cf2ee52a8c1c7dc087064bdb180487d628307aa",
+      "faces": "4bcd32ead567a50442d26edfeaacdb71185a22341ab7aef0e72f93b942d9f54a",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

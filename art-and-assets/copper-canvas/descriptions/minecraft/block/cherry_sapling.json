@@ -1,0 +1,56 @@
+{
+  "asset": "minecraft:block/cherry_sapling",
+  "name": "Cherry Sapling",
+  "family": "flora.plants",
+  "materials": [
+    "organic",
+    "foliage"
+  ],
+  "identity": "A cherry sapling: a leafy young cherry drawn as one cut-out plant sprite, full clusters of pink leaves spreading in a broad Y on a dark stem, as wide as the game's shape, on a transparent background.",
+  "art_direction": {
+    "composition": "Keep the sapling centered, with full pink leaf clusters spreading to both sides and upward in a broad Y that fills the game's shape. The leaf masses are as broad as the shape shows and cover most of the square; the woody stem is short and shows only at the base and in a few gaps.",
+    "palette": "Soft blossom pinks, pale blush highlights, and a deep plum-brown stem, with a few darker pink and mauve shadows to separate overlapping leaves. The overall feeling should be spring-bright but subdued, with gentle tonal shifts rather than strong contrast.",
+    "details": "Paint the leaf masses as full cherry foliage clusters of rounded, angular leaves with soft highlights on the upper edges and darker undersides. The dark plum stem forks once near the centre.",
+    "character": "Fresh and ornamental, like the first flush of spring growth, hand-painted and full.",
+    "outline": "Use crisp cut-out edges with a little irregularity in the leaf silhouette, keeping the overall form light and vertical.",
+    "shading": "Group shadows into a few bold dark shapes under overlapping leaves, leaving most surfaces in quiet flat colour."
+  },
+  "preserve": [
+    "Single sapling sprite with transparent background.",
+    "Pink cherry foliage as wide and full as the original.",
+    "Dark stem, no pot, ground, or additional plant parts."
+  ],
+  "avoid": [
+    "Adding blossoms, fruit, or a thick tree trunk.",
+    "Turning it into a crop or potted plant."
+  ],
+  "faces": {
+    "minecraft:block/cherry_sapling": {
+      "part": "entire sprite",
+      "direction": "A leafy cherry sapling: full clusters of pink leaves spreading in a broad Y to fill the square's shape, a short dark plum stem at the base, on transparent space."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "4cd6d6e4a738c47750f2c31c4998324eaa87bb6ffe4e07dfeed9d8153ae3661a",
+    "suggested_materials": [
+      "blossom"
+    ],
+    "generated": {
+      "family": "f617b09d96a69b974775be3dbff4764fd6d54f7767c4fa8844dab519b1f83f4d",
+      "materials": "775fe30ab48965955a57556ae62654eed960bb25eb0b207e5f33df86c1a26de3",
+      "identity": "14223ff5110e0a16077e45a61a36169b0ea2c3a0c6773bbd11b0c6f069d74e96",
+      "art_direction": "64f69640eae74a168453612b29feb9004429bf38e02ce375f99467039faa2d60",
+      "preserve": "6a595ac0e936c591dc31959c45a85e182997d960168f47133783eca5de535e83",
+      "avoid": "d6771963aa963d4a7e976b2ddb96024a5c5d35df6b4da57e6ed2d75d9143a6b1",
+      "faces": "e9b37e58804242ad2ea190d691b401a8d28ac26b17a7013b9d4bb1a4b8019825",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

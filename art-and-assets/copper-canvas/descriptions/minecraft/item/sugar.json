@@ -1,0 +1,55 @@
+{
+  "asset": "minecraft:item/sugar",
+  "name": "Sugar",
+  "family": "items.goods",
+  "materials": [
+    "organic"
+  ],
+  "identity": "A small loose mound of white sugar crystals, heaped into a rounded little pile with a brighter top and softer grey-violet shadowed base.",
+  "art_direction": {
+    "composition": "Paint it as a compact inventory icon with chunky faceted sugar lumps stacked into a single mound, slightly wider at the bottom and tapering to a soft peak. Keep the silhouette simple and readable, with the brightest facets near the upper center and heavier shading tucked under the lower edges.",
+    "palette": "Mostly clean white with cool grey shadows and a faint lavender tint in the shaded facets.",
+    "details": "Use a few angular crystal planes rather than powdery fuzz, so the mass reads as granulated sugar at a glance. Leave the outline crisp against transparency, with no container, spoon, or background.",
+    "character": "Neat, plain, and appetisingly bright, like a small scoop of refined sugar under even light.",
+    "shadowing": "Group the shading into two or three compact shadow shapes under the overhangs and along the lower rim.",
+    "surface": "Suggest individual sugar crystals through subtle stepped facets and soft blocky highlights, not through speckle noise."
+  },
+  "preserve": [
+    "A single isolated sugar mound in a rounded heap.",
+    "Bright white body with cooler grey shadowing near the base and lower right.",
+    "Transparent background and compact icon silhouette."
+  ],
+  "avoid": [
+    "A bowl, packet, spoon, or any added prop.",
+    "Powder clouds, grainy dust halos, or a flat circular disc shape."
+  ],
+  "faces": {
+    "minecraft:item/sugar": {
+      "part": "whole sugar heap",
+      "direction": "A rounded pile of white sugar crystals with stepped faceted lumps, brightest near the top and shaded cool grey beneath the lower edges."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "4637c092ba67a682b1d315893b57f0be03bab18696b61e9ac61a8dd19e77e254",
+    "suggested_materials": [
+      "sugar"
+    ],
+    "generated": {
+      "family": "8142ae713c28a08935652aaa62d5eb50946115cd67cc060f8a40bb7a3c0d728c",
+      "materials": "2ad15e2361d7e15e21eea0c46223c7ed112e77afa6196affed26e0d8bd363dc7",
+      "identity": "3967b7a6a54799bf31dd76ad3450c2e71f18bda5368bcb5054843179a3b4eec0",
+      "art_direction": "4a0ced66c3f1c8717d7cd766a28f99bb58af2dcb4199ecf6b5dbb2192ec61f64",
+      "preserve": "dc9c9187233bb12ff0403d538722ee450a5b0537f897538e75876f6cba7326f1",
+      "avoid": "115c255d0a9aacb016112aeb01a18bb8cb355586d4ad4fd5d56151aa3746e4a3",
+      "faces": "740166a5550781ae4d6ee99b641967f38658d31c6d9104ccf5c8e13901340379",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

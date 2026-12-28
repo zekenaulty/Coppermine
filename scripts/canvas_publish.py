@@ -24,16 +24,26 @@ def digest(path):
         return hashlib.file_digest(stream, "sha256").hexdigest()
 
 
-def check_zip(path, hashes):
+def vanilla_font(entries, size):
+    """The pinned 16x producer omits both derived sheets and the provider override."""
+    return size == 16 and not any(
+        name in NOTICE_FILES or (name.startswith("assets/") and "/font/" in name.lower())
+        for name in entries
+    )
+
+
+def check_zip(path, hashes, *, size=None):
     """Match the published content to the build report without writing any member."""
     with zipfile.ZipFile(path) as archive:
-        if not {"pack.mcmeta", *NOTICE_FILES}.issubset(hashes):
+        required = {"pack.mcmeta"}
+        if not vanilla_font(hashes, size):
+            required.update(NOTICE_FILES)
+        if not required.issubset(hashes):
             raise ValueError("Missing pack metadata or font notices")
         if len(archive.infolist()) != len(hashes) or set(archive.namelist()) != set(hashes):
             raise ValueError("Duplicate or mismatched ZIP entries")
         if sum(entry.file_size for entry in archive.infolist()) > 8 * 1024**3:
             raise ValueError("Excessive uncompressed size")
-        required = NOTICE_FILES | {"pack.mcmeta"}
         for name in required:
             if not 0 < archive.getinfo(name).file_size < 1_000_000 or not archive.read(name).strip():
                 raise ValueError(f"Missing or oversized notice or metadata {name}")
@@ -85,7 +95,7 @@ def prepare(manifest, assets, tag, commit, staging):
         name = names[row["size"]]
         if row["filename"] != name or row["sha256"] != hashes[name] or row["bytes"] != paths[name].stat().st_size:
             raise ValueError("Edition identity, digest or size mismatch")
-        check_zip(paths[name], row["entries"])
+        check_zip(paths[name], row["entries"], size=row["size"])
 
     paths["manifest.json"] = staging / "manifest.json"
     paths["manifest.json"].write_bytes(manifest_bytes)

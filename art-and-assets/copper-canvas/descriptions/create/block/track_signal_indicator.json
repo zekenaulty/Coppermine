@@ -1,0 +1,60 @@
+{
+  "asset": "create:block/track_signal_indicator",
+  "name": "Track Signal Indicator",
+  "family": "mechanisms.redstone",
+  "materials": [
+    "stone",
+    "andesite_alloy"
+  ],
+  "identity": "A compact square track signal indicator plate, centered on a darker field with a simple arched symbol in the middle. The sprite has one atlas region only, filling most of the square and leaving a narrow border at the edges.",
+  "art_direction": {
+    "composition": "Keep the design as a flat, centered indicator tile with a quiet border and a single bold emblem. The silhouette stays strictly square, with no added protrusions, sockets or frame parts.",
+    "palette": "Muted grey stone and pale alloy greys, with a slightly darker ground and a soft lighter arch for the symbol. Use restrained contrast and a few broader shadow shapes rather than busy detail.",
+    "details": "Paint the central arch-like mark as a clean signal glyph built from chunky, faceted planes, with the corners softened by the sprite's pixel layout. The surrounding field should read as a worn mechanical faceplate, lightly mottled and evenly lit.",
+    "character": "Functional, sober, and legible at a glance, like a rail control marker made for a clockwork line. It should feel engineered rather than decorative.",
+    "value": "Push the middle symbol forward with slightly lighter stone and sharper edges than the background so it reads instantly in play.",
+    "weathering": "Add only faint wear and mild tonal variation; avoid cracks, bolts, or extra markings that would compete with the icon."
+  },
+  "preserve": [
+    "Single 16x16 square texture with alpha transparency.",
+    "One centered arched indicator mark inside a darker square field.",
+    "The mark stays fully contained within the sprite and does not touch the edges.",
+    "No additional parts, openings, hinges, text, or hardware."
+  ],
+  "avoid": [
+    "Do not turn it into a framed sign, button, or lamp.",
+    "Do not add rails, tracks, arrows, or multiple symbols.",
+    "Avoid bright colours or glowing effects."
+  ],
+  "faces": {
+    "create:block/track_signal_indicator": {
+      "part": "main indicator face",
+      "direction": "A flat square faceplate with a darker central field and a simple pale arched glyph set in the middle, framed by a narrow border and no visible openings or fittings."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The exact in-world material of the indicator plate is not explicit; treated here as stone with pale alloy-like accents."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "485d1119b84fd509254ba81255bf339d8669f5d8d400088dfa1cd1785e7aeaef",
+    "suggested_materials": [
+      "chalk"
+    ],
+    "generated": {
+      "family": "7c055a1d8651cc24599ef889ba5934f9b584e8524a14e478f0828d4ecde09d06",
+      "materials": "c4ff997944dd8e9fae4f312473ef5373d941aa5cfd765aa6ccfdf3230e48f011",
+      "identity": "ea8477aa4ea710995d7591422d083aa4f86c7d625f211cf35b1014e1c5c292ce",
+      "art_direction": "50cbb6101eb6c199811052d24f91e2f37314fa41ae28e325d1c6565186ebb3b3",
+      "preserve": "16c3f5947537864c5ea5e73b016231de3379d34921f8593f0e6c923c9f6b32bf",
+      "avoid": "74f8cbb4c2a9221a10ce1925b8f190445638d84837f70be694d876ed34017cb9",
+      "faces": "732b35ac6a763eb8891cd9a71d2215995974a302e1777c2132ba556ce26f7727",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "ecf3737cc9ed261b1ccfc154b51a9bf0afcaef3557a7a5aeb610f8bb0401462e"
+    }
+  }
+}

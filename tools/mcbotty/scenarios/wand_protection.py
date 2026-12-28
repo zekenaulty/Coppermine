@@ -29,6 +29,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import coppermine_client  # noqa: E402
 import rcon  # noqa: E402
 import ui  # noqa: E402
+from recovery_save import save_records  # noqa: E402
 from two_players import Server  # noqa: E402
 from wand_modes import MAX_RESERVE, RESERVE_PERCENT, look  # noqa: E402
 
@@ -96,10 +97,16 @@ def case(session, server, player, name, x, expected):
 
 def team_id(server_dir):
     """FTB finds a server team by its name and the first eight characters of its ID, which names its saved file."""
-    for path in sorted((Path(server_dir) / "world/ftbteams/server").glob("*.snbt"), key=lambda p: p.stat().st_mtime, reverse=True):
-        if f'"ftbteams:display_name": "{TEAM}"' in path.read_text(encoding="utf-8"):
-            return f"{TEAM}#{path.stem[:8]}"
-    raise SystemExit(f"no saved server team called {TEAM}")
+    folder = Path(server_dir) / "world/ftbteams/server"
+    deadline = time.monotonic() + 10
+    while True:
+        matches = [p for p in folder.glob("*.snbt")
+                   if f'"ftbteams:display_name": "{TEAM}"' in p.read_text(encoding="utf-8")]
+        if len(matches) == 1:
+            return f"{TEAM}#{matches[0].stem[:8]}"
+        if matches or time.monotonic() >= deadline:
+            raise SystemExit(f"expected one saved server team called {TEAM}, found {len(matches)}")
+        time.sleep(.25)
 
 
 def main():
@@ -117,14 +124,16 @@ def main():
     for command in (f"deop {player}", "op QA_Operator", f"gamemode survival {player}", "difficulty peaceful", "time set 6000",
                     "gamerule doDaylightCycle false", "gamerule doMobSpawning false", "weather clear",
                     f"curios replace belt 0 {player} with minecraft:air", IN + f"run setworldspawn {SPAWN_X} -60 {Z}",
-                    IN + f"run tp {player} {OWN_X + 5} -60 {Z}", f"ftbteams server create {TEAM}"):
+                    IN + f"run tp {player} {OWN_X + 5} -60 {Z}"):
         server.run("setup", command)
-    server.run("setup", "save-all flush")  # writes the new team's file
-    time.sleep(2)
+    created = server.run("setup", f"ftbteams server create {TEAM}")
+    if f"Created new server team '{TEAM}'!" not in created:
+        raise SystemExit(f"cannot create a fresh team: {created}")
+    save_records(lambda command: server.run("setup", command))
+    team = team_id(args.server)
     if rcon.properties(args.server).get("spawn-protection") != "16":
         raise SystemExit("set spawn-protection=16 in the server's server.properties and restart it")
     report = {"player_claims": server.run("setup", f"execute as {player} at {player} run ftbchunks claim")}
-    team = team_id(args.server)
     report["server_claims"] = server.run("setup", IN + f"positioned {CLAIM_X + 8} -60 {Z} run ftbchunks admin claim_as {team}")
     report["cases"] = {name: case(session, server, player, name, x, expected) for name, x, expected in CASES}
     report["server_unclaims"] = server.run("setup", IN + f"positioned {CLAIM_X + 8} -60 {Z} run ftbchunks admin unclaim_as {team}")

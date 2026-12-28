@@ -1,0 +1,55 @@
+{
+  "asset": "create:block/palettes/stone_types/polished/andesite_cut_polished",
+  "name": "Andesite Cut Polished",
+  "family": "architecture.masonry",
+  "materials": [
+    "stone",
+    "andesite_alloy"
+  ],
+  "identity": "A single polished andesite cut block from Create, shown as one uniform stone texture used on all six cube faces.",
+  "art_direction": {
+    "composition": "Build a tight field of cut stone facets with crisp blocky patches and shallow chisel-like breaks, keeping the surface mostly even and planar. Let the pattern repeat cleanly from edge to edge so it reads as one finished masonry surface rather than a framed tile.",
+    "palette": "Cool mid-grey with muted blue-grey and pale stone highlights, plus a few slightly darker seams for quiet depth.",
+    "details": "Use small angular planes, faint mineral speckling, and lightly chipped edges to suggest refined machined stone. Keep the texture calm and consistent, with only subtle value shifts and no large cracks, borders, or focal marks.",
+    "character": "Precise, engineered masonry with a restrained industrial calm, as if the stone were squared and finished for a clockwork build.",
+    "surface_rhythm": "Break the face into irregular but balanced rectangular and wedge-like patches, with darker joints nesting between them.",
+    "finish": "Give the brighter planes a soft polished sheen while leaving recessed areas matte and slightly cooler."
+  },
+  "preserve": [
+    "One seamless 16x16 cube texture applied to up, down, north, south, east, and west.",
+    "Overall identity as polished andesite cut stone with no openings, hardware, or distinct parts.",
+    "Evenly lit, orthographic, all-over masonry texture that tiles cleanly."
+  ],
+  "avoid": [
+    "Any seams, symbols, carvings, or ornamental borders.",
+    "Perspective, vignette, cast shadow, or scene elements.",
+    "Adding metal fittings or functional features that the block does not have."
+  ],
+  "faces": {
+    "create:block/palettes/stone_types/polished/andesite_cut_polished": {
+      "part": "single cube face texture",
+      "direction": "A flat polished andesite surface of interlocking cut stone facets, with pale grey planes, darker seam lines, and small chipped transitions between blocks; no opening, glass, or fire is shown."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "7398afd2ef1eeec39d7dbb847526a6e81c3fdadf4d89b385d478b3952a5752f0",
+    "suggested_materials": [],
+    "generated": {
+      "family": "87b90911a81fefaedf4db215bb65e87d301d5122c4a7e013a3279aef77b72022",
+      "materials": "c4ff997944dd8e9fae4f312473ef5373d941aa5cfd765aa6ccfdf3230e48f011",
+      "identity": "dbac896d890dda66ed715f6803352baeeb61732230e93966c3531ab62145aa12",
+      "art_direction": "0bd8c23bb9f14a563b0213e0f98249f603586356fb95da3c3f19ffe8750ed189",
+      "preserve": "42b7be397242127284ab893f0dab37608773f2cdd31d708095a4aafb0d8fa226",
+      "avoid": "6c018b3f529ba26239d5afb16d149279bdb7a5632f591b0157568ba10fdc4948",
+      "faces": "3d7cd2ebb04237371085cdab56d437a8899e83ee2f3d673590d6eb538b7ebd16",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

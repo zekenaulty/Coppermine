@@ -1,0 +1,58 @@
+{
+  "asset": "create:block/funnel/funnel_closed",
+  "name": "Funnel Closed",
+  "family": "machinery.create",
+  "materials": [
+    "iron",
+    "andesite_alloy"
+  ],
+  "identity": "A closed Create-style funnel block: a squat square metal body with a central vertical seam and no visible opening from this state. The sprite reads as a compact top-and-bottom cap arrangement around a darker middle channel, with the whole object kept front-on and tightly centered.",
+  "art_direction": {
+    "composition": "Build it as a simple blocky metal housing with a slightly lighter central strip and darker side planes, using crisp chamfers and subtle panel breaks. Keep the silhouette plain and mechanical, with the closed state emphasized by the uninterrupted face.",
+    "palette": "Muted graphite-grey body with pale grey alloy highlights and only faint tonal separation between panels. Use cool shadows and restrained sheen, avoiding bright accents.",
+    "details": "The surface should feel rolled and machined, with a narrow vertical band down the center and small geometric divisions that imply internal structure. Let the edges be clean and lightly worn, but do not suggest any spout, mouth, or extra fitting.",
+    "character": "Sturdy, utilitarian, and quietly engineered, like a sealed industrial hopper part ready to connect into a machine line. The mood should be solid and practical rather than decorative.",
+    "lighting": "Use even illumination with only tiny contact shadows where the central band meets the surrounding plates.",
+    "surface": "Keep the face mostly flat and readable, with just enough faceting to show Create’s polished-wear metal language."
+  },
+  "preserve": [
+    "Square compact block silhouette.",
+    "Closed state with no visible opening or outlet.",
+    "Central vertical darker seam/channel running through the face.",
+    "Simple mechanical symmetry and front-on readability."
+  ],
+  "avoid": [
+    "Any open mouth, funnel throat, or exposed interior.",
+    "Extra pipes, handles, bolts, or decorative trim not present in the original shape.",
+    "Strong depth cues that make it read as a hollow container."
+  ],
+  "faces": {
+    "create:block/funnel/funnel_closed": {
+      "part": "front body face",
+      "direction": "A square dark metal plate with a slightly lighter central vertical strip and a few stepped bands suggesting the closed funnel housing. The sprite shows no opening, only the sealed front surface and its subtle panel breaks."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "d0b201ce3e7abdd099eaaaa60b5931e0041c1e3789b0087c00a49ec149902e45",
+    "suggested_materials": [
+      "dark steel"
+    ],
+    "generated": {
+      "family": "61fc734af76956d332587ffa16d1e4a9541cfec0fa2f5eff9505e5b03370f584",
+      "materials": "532011347486758a892b74f17f00dddc2c4f1b1d62e70d1899d34f61bfa848d5",
+      "identity": "349d715dd89202d0bf4fdf22b296a46eede85b3793abb2e8311341641686fdf4",
+      "art_direction": "b86e9f25156601c8f2f7af3c6e60f1ac4f79f8dec49bba323b532151e687a2fc",
+      "preserve": "0e139617652df9dc79fd6b53e46b24513826e9a7807a8f0629f779ea8e1ff8f5",
+      "avoid": "d83fa7d93b18fb6337922b8e2bf794ea15af9374f99493d4ab2355435d0ae36a",
+      "faces": "30786f5aac21568717596db96d64952e4e6a518754456bd9452714f0cb97365e",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

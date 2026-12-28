@@ -1,0 +1,59 @@
+{
+  "asset": "minecraft:block/dead_tube_coral",
+  "name": "Dead Tube Coral",
+  "family": "flora.plants",
+  "materials": [
+    "organic"
+  ],
+  "identity": "Dead tube coral, a small branching coral clump with several stubby tubes fused into one uneven mass. The sprite is an irregular, cut-out silhouette with a broad base and a few short protrusions, no openings or separate functional parts.",
+  "art_direction": {
+    "composition": "Paint it as a compact coral tuft built from rounded tube forms that interlock into one lumpy silhouette. Keep the edges broken and organic, with the largest tube rising near the upper center and smaller bulges stepping around it.",
+    "palette": "Use muted reef greys with brownish-olive shadows and a few pale chalky highlights, all desaturated as if bleached and dead. Keep the colours earthy rather than bright, with soft local contrast and a slightly dusty mineral cast.",
+    "details": "Show shallow pits, soft ridges and blunt tube ends suggested by shading rather than cut holes. The forms should read as brittle coral skeletons with a dry, stony surface and darker seams where the tubes meet.",
+    "character": "A dead, weathered coral fragment that feels brittle, quiet and reef-worn. It should read instantly as coral despite the subdued palette, with a natural asymmetrical growth pattern.",
+    "silhouette": "Preserve the uneven coral outline with small protrusions and no symmetry.",
+    "surface": "Use mottled faceted shading to suggest porous calcified texture without adding distinct pores or markings."
+  },
+  "preserve": [
+    "Irregular coral clump silhouette",
+    "Multiple fused tube-like protrusions",
+    "No openings, ports, handles, or separate attachable parts"
+  ],
+  "avoid": [
+    "Bright living coral colours",
+    "Symmetrical plant fronds or leaves",
+    "Smooth rock or wood grain",
+    "Any added holes that imply a hollow interior"
+  ],
+  "faces": {
+    "minecraft:block/dead_tube_coral": {
+      "part": "entire coral clump",
+      "direction": "A single cut-out sprite of fused stubby tubes in mottled grey-brown, with the upper-center tube highest and smaller bulges around the sides. The shading should define the clustered coral mass and a few blunt end forms, with empty transparent space around the silhouette."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The original is highly abstracted; some tube ends are only implied by shading."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "f73b5ed1f25172ccd707d6201252de7407c16beef02308acbf71eeed8060f95c",
+    "suggested_materials": [
+      "coral"
+    ],
+    "generated": {
+      "family": "f617b09d96a69b974775be3dbff4764fd6d54f7767c4fa8844dab519b1f83f4d",
+      "materials": "2ad15e2361d7e15e21eea0c46223c7ed112e77afa6196affed26e0d8bd363dc7",
+      "identity": "ea29372d5ca61bee810bf5ec9792ca0b7f2baa929e8f9dd306e92fe4fab3ba23",
+      "art_direction": "49a2bf04616aa8a91424b4549cdb6e338366590205e8fcf9401af0a96758c5fd",
+      "preserve": "c3b40ab7e5d6c09334177d25483432f0ed64778971bd9f24c32c397f074a3562",
+      "avoid": "c454fa7a98b9c59da07f3f41cfdc763dfcef3584d6875cdf6dfa41d984d73c15",
+      "faces": "4c176e422ef6d7e762697320a2dbe1a8d44ca5222a55c21106e806fcaff8058a",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "02d3afaeee7f4adcb0c2defebde960b47e542891f9b8cf526c703d46ed6fb549"
+    }
+  }
+}

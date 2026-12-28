@@ -1,0 +1,60 @@
+{
+  "asset": "minecraft:item/hopper_minecart",
+  "name": "Minecart with Hopper",
+  "family": "architecture.metal",
+  "materials": [
+    "iron",
+    "andesite_alloy"
+  ],
+  "identity": "A minecart with a hopper, shown as a compact cart body with the hopper sitting centered in the open top. The silhouette is a round, low metal cart with a dark funnel opening above and a small front lip below.",
+  "art_direction": {
+    "composition": "Paint it as a stout grey minecart shell with a darker hopper funnel nested into the middle, using broad faceted metal planes and a few crisp bevels. Keep the form compact and top-heavy, with the cart rim encircling the hopper and the underbody tucked in tightly beneath.",
+    "palette": "Cool graphite and pale grey metal with near-black recesses, modest silver wear on edges, and only a faint muted highlight for the hopper rim. The whole object should read as heavy, functional ironwork with subdued contrast and no warm accent colour.",
+    "details": "The sprite shows a circular hopper mouth at the top center, a thicker ring around it, and the minecart body wrapping underneath as a low, rounded basin. The lower edge narrows into a small central support and the side edges flare slightly outward, with darker joints where the parts overlap.",
+    "character": "Hard-working and utilitarian, like a hand-built workshop carrier with a solid, disciplined feel. Give it the precise, engineered look of a compact transport mechanism rather than a decorative cart.",
+    "shading": "Use two or three bold shadow masses to separate the hopper opening, rim, and lower cart body, with fine broken strokes only at overlaps and corners.",
+    "surface": "Keep the metal matte and slightly worn, with small chips and scuffed edges rather than glossy reflections."
+  },
+  "preserve": [
+    "Compact minecart-with-hopper silhouette.",
+    "Open hopper mouth centered on top.",
+    "Rounded cart body beneath the hopper.",
+    "Small lower central support and dark underside.",
+    "No extra openings, fittings, or side mechanisms."
+  ],
+  "avoid": [
+    "Adding wheels that are not clearly visible in the sprite.",
+    "Making the hopper look like a separate bucket or chimney.",
+    "Bright brass trim or decorative ornament.",
+    "Perspective or 3D casting shadows outside the object silhouette."
+  ],
+  "faces": {
+    "minecraft:item/hopper_minecart": {
+      "part": "main icon body",
+      "direction": "A top-down inventory icon showing a dark circular hopper mouth centered in a grey metal ring, with the cart basin wrapping around it in a compact oval and a small pointed support at the bottom."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "c946397df7ee0066c1214a1cacfbd01c9e297aa66a6abb1aaf50276d02fb7072",
+    "suggested_materials": [
+      "dark steel"
+    ],
+    "generated": {
+      "family": "23e1e3d8a77796d09f8c1cee376379cdc5aad19d13283131117c67701db738ed",
+      "materials": "532011347486758a892b74f17f00dddc2c4f1b1d62e70d1899d34f61bfa848d5",
+      "identity": "6c8313a2ce78bf41684360c59aa94aa62daef47f3fd955c90cb8dac931e19795",
+      "art_direction": "a327e24e059260b7cebad0cc160db71b8addcedfd7ed5efbdc2171305e993b39",
+      "preserve": "cb13666ee330d592242ae2abf1bbe18633f049248fc7a79f93904e8aee19816a",
+      "avoid": "1477effad168ae0bbcc9457d931062f106ef8c4125ee419092a5bcd5e11dc91d",
+      "faces": "ef796f777ef5cd3a831c999de4c9d2f56d26e3ef5954154a427a11249df37bd8",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

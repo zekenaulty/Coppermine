@@ -1,0 +1,69 @@
+{
+  "asset": "minecraft:block/stripped_crimson_stem",
+  "name": "Stripped Crimson Stem",
+  "family": "flora.wood",
+  "materials": [
+    "organic"
+  ],
+  "identity": "A stripped crimson stem block, a simple cut trunk with a smooth magenta side surface and a square end grain on the top and bottom faces.",
+  "art_direction": {
+    "composition": "Paint the side as a nearly uniform cylindrical trunk surface with soft vertical grain and minimal tonal drift, keeping the silhouette plain and uninterrupted. Paint the end faces as concentric growth-ring squares with a small central core, flattened and graphic rather than highly detailed.",
+    "palette": "Deep crimson-magenta wood with slightly lighter rose highlights and muted plum shadows, kept saturated but calm.",
+    "details": "The side texture should feel like stripped fungal wood: smooth, faintly fibrous, and almost patternless except for subtle lengthwise grain. The top texture should read as a cut end with a square ring layout and a darker center, preserving the centered, symmetrical look.",
+    "character": "Quiet, organic, and refined, with a velvety enchanted-wood feel rather than barky roughness.",
+    "surface_finish": "Use soft hand-painted variation and a few broken ink strokes, but keep the face largely even and clean.",
+    "readability": "Maintain the clear distinction between the plain side wrap and the ringed end cap so the block reads instantly in-game."
+  },
+  "preserve": [
+    "Block is a single log-like stem with no knots, bands, branches, or fittings.",
+    "Side face stays smooth and mostly uniform across the full square.",
+    "Top/bottom face stays centered and symmetrical with a square ring pattern and darker core.",
+    "No openings, ports, hardware, or extra markings."
+  ],
+  "avoid": [
+    "Bark texture, visible furrows, or rough wood plates.",
+    "Metal, stone, or any constructed elements.",
+    "Busy stripes, rings that drift off-center, or natural-looking cracks."
+  ],
+  "faces": {
+    "minecraft:block/stripped_crimson_stem": {
+      "part": "side wrap",
+      "direction": "A smooth magenta trunk surface with soft vertical grain, nearly uniform color, and subtle darker seams at the edges where faces meet.",
+      "avoid": [
+        "A sawn end, growth rings, ring-shaped knots or a cap at the top or bottom: this face is the trunk's length, edge to edge, and stacks seamlessly with the block above and below",
+        "Any magenta or pink that is not the wood's own colour: this texture is solid with no empty space"
+      ],
+      "alone": true,
+      "preserve": [
+        "Smooth stripped grain painted from scratch along the guide's light and dark stripes, with painted, irregular edges, never square blocks"
+      ]
+    },
+    "minecraft:block/stripped_crimson_stem_top": {
+      "part": "end cap",
+      "direction": "A square cut end with concentric growth-ring geometry around a small dark center, kept flat and centered within the full sprite."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "a18570dbcdf3bc8a39045dfc5646b6dd15b45153aaa6488226bc70f4341194c8",
+    "suggested_materials": [
+      "crimson_wood"
+    ],
+    "generated": {
+      "family": "ea3afdc24acc2ee25cfee65326aef519bae973def88e73a648e26d689b60ea40",
+      "materials": "2ad15e2361d7e15e21eea0c46223c7ed112e77afa6196affed26e0d8bd363dc7",
+      "identity": "89c1ead390ec682dff3b630995b011b951b4ccdbeee282ef638808b221f3bf67",
+      "art_direction": "5e057891b948871b32a5806e7cec2c702b372db479f6d9ff7ff8988b10706643",
+      "preserve": "591b0a72bb542041d09cbf34e6e2c94ddc37aa81c908f56f1d5f209608b944c6",
+      "avoid": "ee5de231874c5ef6a743a4a4358a7b34179f5428eb2797c0b63fbe8ace95b1a1",
+      "faces": "86c4996ec7f7839ff364905ca5e61894f5435ee436a9e3a005e30e1c3ffeacdf",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

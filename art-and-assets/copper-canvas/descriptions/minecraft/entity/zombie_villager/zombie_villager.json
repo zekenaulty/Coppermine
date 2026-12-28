@@ -1,0 +1,59 @@
+{
+  "asset": "minecraft:entity/zombie_villager/zombie_villager",
+  "name": "Zombie Villager",
+  "family": "creatures.folk",
+  "materials": [
+    "zombie_flesh",
+    "wool"
+  ],
+  "identity": "A zombie villager humanoid skin with a blocky head, protruding nose, torso, arms and legs, shown as a single unfolded character texture. The head reads as the main zombie-villager face with the nose centered on the front, the body and limbs laid out in standard separate boxes for the model.",
+  "art_direction": {
+    "composition": "Paint the figure as an aged, decayed villager-zombie with broad flat planes and compact shadow shapes, keeping the head, nose, torso, arms and legs exactly where the model expects them. Give the clothing and ragged trim a heavier, earthbound silhouette than the skin, while preserving the readable blocky humanoid form.",
+    "palette": "Sallow green-grey flesh, muted grey-brown clothing, dark olive shadows, and a few dull red or brown accents in the worn garments. Keep the overall value range low and dusty, with only small brighter edges on exposed planes.",
+    "details": "Show mottled zombie skin on the head, limbs and exposed bits, with dry bruising and darker hollows rather than wet slime. The villager side should be hinted through the large nose and plain work clothes, but everything should feel weathered, exhausted and slightly stone-dusted.",
+    "character": "A shambling, broken laborer turned undead, more weary than monstrous, with a clockwork-world grimy rustic feel.",
+    "surface_handling": "Use chunky angular shading and broken ink strokes to separate facial planes, sleeves and trouser folds without adding new anatomy.",
+    "clothing_mood": "Treat the outfit as tattered village workwear with muted, patched areas and worn hems, not a fresh uniform."
+  },
+  "preserve": [
+    "Humanoid zombie-villager silhouette with a distinct protruding nose on the head front.",
+    "Separate head, body, arms and legs boxes in their standard Minecraft positions.",
+    "No added accessories, tools, badges or new openings on the model."
+  ],
+  "avoid": [
+    "Fresh skin tones or clean clothing colors.",
+    "Any extra facial features beyond the original zombie-villager head structure.",
+    "Heavy gore, exposed organs, or non-human anatomy."
+  ],
+  "faces": {
+    "minecraft:entity/zombie_villager/zombie_villager": {
+      "part": "full zombie villager skin",
+      "direction": "The whole skin: a mottled green-grey head with the long villager nose and dim red eyes on the front, matching flesh on the arms, and a worn grey shirt and dark trousers on the body and legs, torn at the hems. No gore."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The small pixel arrangement on the arms and legs is partially obscured in the reference, so keep those areas simple and aligned to the standard zombie-villager layout."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "9ba41b61b51fb385bc08f3b84cefdc0d4ce99b918e36b3517ec4ecb9e1417513",
+    "suggested_materials": [
+      "rotted_linen"
+    ],
+    "generated": {
+      "family": "8c6cfbe9005638c555a2ae2fb007d583396ec618959c09c5b9060d6dfcd3c63a",
+      "materials": "1c6b1babbc83cc20b786a3f1c7b3a2fe5cc362e3547083e5fb54b7f02bb4f419",
+      "identity": "2e9971cce3c8b185962ae9abe4e77bc53e9a038e7cee54ee04e69249bd030274",
+      "art_direction": "95ba434403353917a64dd3c673db7a7f395132512e5e65f72e4799be03547ece",
+      "preserve": "d6fc0900578e21c0a9650ec9ea911c24939afbaa72858dc85d2de4d873e61edf",
+      "avoid": "8a8c473cc4dda4a116e3e36326877aa5e385ca827971ee4ad548b5a69799573c",
+      "faces": "ead0eb5bc18a90b9828822fcadad56f9e432b882768d011b626ba05425c795b7",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "94128a9b0f0f879b3bf3a310fdf90c8514e500c25128197b7946e759bd636350"
+    }
+  }
+}

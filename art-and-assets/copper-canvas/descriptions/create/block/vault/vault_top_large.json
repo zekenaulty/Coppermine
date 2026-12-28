@@ -1,0 +1,57 @@
+{
+  "asset": "create:block/vault/vault_top_large",
+  "name": "Vault Top Large",
+  "family": "architecture.metal",
+  "materials": [
+    "iron",
+    "andesite_alloy"
+  ],
+  "identity": "Top large vault panel for a Create vault block: a tall rectangular metal face with three horizontal sections, framed by bright rails at the top, between the middle and lower section, and at the bottom. Small round fasteners sit near the left and right edges of each section, and the whole sprite is centered with transparent corners outside the object.",
+  "art_direction": {
+    "composition": "A straight, planar metal panel built from broad blue-grey plates and thin bright edging, with the sections separated by clean horizontal bands. The design is symmetrical and mechanically precise, with the panel reading as a sturdy vault top rather than a decorative door.",
+    "palette": "Cool slate-blue iron with pale grey alloy trims, small silvery highlights on the rails, and subdued darker seams between plates. Keep the lighting even and muted, with restrained contrast and only small contact shadows around fittings.",
+    "details": "Paint the central fields as flat hammered metal panels with faint vertical brushing and subtle wear at the edges. The dividing rails should feel like reinforced alloy bands, and the tiny round bolts should be crisp but understated.",
+    "character": "Heavy, secure, and engineered, with a calm industrial presence rather than ornament. It should feel like a durable access panel from a clockwork strongbox.",
+    "surface_reading": "Emphasize the three stacked plate zones and the two bright separator rails so the block stays instantly legible at a glance.",
+    "edge_wear": "Use slight brightening and scuffing only on corners, rails, and bolt heads, leaving the broad plate areas quieter."
+  },
+  "preserve": [
+    "Rectangular vault-top silhouette with transparent background around it.",
+    "Three horizontal blue-grey plate sections stacked vertically.",
+    "Bright horizontal metal rails at the top, between the middle and lower section, and along the bottom.",
+    "Small round fasteners near both left and right edges on each plate section.",
+    "No openings, handles, or extra fittings beyond the shown bolts and bands."
+  ],
+  "avoid": [
+    "Adding any window, slot, keyhole, or other opening.",
+    "Turning the rails into thick frames that change the block's proportions.",
+    "Introducing wood, glass, or decorative ornament not present in the original."
+  ],
+  "faces": {
+    "create:block/vault/vault_top_large": {
+      "part": "upper plate band",
+      "direction": "A broad slate-blue iron panel with faint vertical grain, capped by a thin bright alloy rail along its top edge and small round bolts near both sides."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "0def7882d0c0c8d1f884ffeb5af81bbf6ed60375f41e4143d5852320c274438d",
+    "suggested_materials": [],
+    "generated": {
+      "family": "23e1e3d8a77796d09f8c1cee376379cdc5aad19d13283131117c67701db738ed",
+      "materials": "532011347486758a892b74f17f00dddc2c4f1b1d62e70d1899d34f61bfa848d5",
+      "identity": "f0a844ee0dbbe372f27d3a90cd665efb49857713a158c0040bf22bfa83d302dd",
+      "art_direction": "5988b0de1fddc444d44b68a681aedee046098327b4bf0f15b0a1eb02635d4389",
+      "preserve": "b75f3844333b5c23ad443dca63cadfd067098ff793eac512b2d38f266abb982f",
+      "avoid": "67e4233aebaec56ae3d6851b0010aec92794fba6214ca727bbe1121fa52ca0d4",
+      "faces": "eaf78156b75e5c75c4eff6b12b031294c4af0c67ab86c2713a29aa0ef101ee7a",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

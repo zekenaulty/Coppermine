@@ -1,0 +1,62 @@
+{
+  "asset": "coppermine:item/shock_cartridge",
+  "name": "Shock Cartridge",
+  "family": "items.goods",
+  "materials": [
+    "andesite_alloy",
+    "brass",
+    "iron"
+  ],
+  "identity": "A compact shock cartridge for Coppermine machinery, shown as a small squat mechanical canister with a rounded grey body, dark lower housing, and a little central front fitting. It reads as an inventory item with a top cap, mid band, and two dark side prongs or clamps extending from the lower half.",
+  "art_direction": {
+    "composition": "Front-on icon of a chunky rounded cartridge body, built from a pale metal upper shell over a darker base with small side protrusions. The silhouette stays broad and low, with the brighter top mass and a narrow band of accent color around the middle.",
+    "palette": "Cold pale alloy greys, deep charcoal shadows, a muted brass-gold accent, and a small violet-blue electrical note in the lower body. Keep the contrast crisp but subdued, with bright edge hits on the metal and dark recessed seams.",
+    "details": "The upper half should feel like a fitted metal cap with faceted planes and a slightly brighter crown, while the lower section is heavier and darker like a housing or socketed base. A thin coloured band and tiny central face detail help sell it as an energized cartridge without adding extra ports or labels.",
+    "character": "Tight, engineered, and slightly hazardous, like a reusable power cell made for a clockwork workshop. It should feel compact and sturdy rather than fragile or ornate.",
+    "lighting": "Use small hard highlights on the top-left planes and restrained shadow blocks under the lip and along the lower prongs.",
+    "readability": "Preserve the clear separation between the pale upper shell, dark lower body, and bright middle accent so the item reads instantly at inventory size."
+  },
+  "preserve": [
+    "Small squat cartridge silhouette.",
+    "Rounded pale top cap over a darker lower body.",
+    "Thin bright accent band across the middle.",
+    "Dark side protrusions/clamps near the lower half.",
+    "Single front-facing item icon with no background or text."
+  ],
+  "avoid": [
+    "Extra holes, barrels, buttons, or vents not present in the sprite.",
+    "Perspective tilt or scene elements.",
+    "Adding labels, symbols, or glowing spill beyond the object silhouette."
+  ],
+  "faces": {
+    "coppermine:item/shock_cartridge": {
+      "part": "entire icon face",
+      "direction": "front view inventory sprite showing the cartridge as a single object"
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The exact purpose of the tiny central front detail is ambiguous; treat it as a generic mechanical fitting rather than a port."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "10dd49a64cc6b9e730e9f141e40f2d2dc737cf3c9a3549695255b2e565c30d8a",
+    "suggested_materials": [
+      "rubber"
+    ],
+    "generated": {
+      "family": "8142ae713c28a08935652aaa62d5eb50946115cd67cc060f8a40bb7a3c0d728c",
+      "materials": "af1cb0ba91667073a8bf1d829b7ec4234b4044311ffd43b17af546834f81e9f0",
+      "identity": "e581724804e23677eae86ed945094219450031978cca8cbc92788f755b8dd374",
+      "art_direction": "6161467a2f0a9fec6063686960679930827d08a258bf070920f418d24d038a0a",
+      "preserve": "f505d6f3e156b706d8be36270d489a68865c9c61e53cf550f3357697a815357e",
+      "avoid": "8e03a514e587bcf0dd56b0f64f1221b512c96aa3ad1609c98b188bc3231d616f",
+      "faces": "f9382098b408dd298d4413054b57cde96e3b6ae67257b98d23b9df2f97cce98c",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "b611d30420c1b860b4a07f7cde3e361d6ba5677a45c3591f553cc0d40de1b5f7"
+    }
+  }
+}

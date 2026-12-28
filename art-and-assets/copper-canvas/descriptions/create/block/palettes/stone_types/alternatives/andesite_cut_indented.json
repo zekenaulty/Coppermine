@@ -1,0 +1,55 @@
+{
+  "asset": "create:block/palettes/stone_types/alternatives/andesite_cut_indented",
+  "name": "Andesite Cut Indented",
+  "family": "architecture.masonry",
+  "materials": [
+    "stone"
+  ],
+  "identity": "A square cut-and-indented andesite block with a recessed central square and a stepped border, read as a decorative stone alternative for Create's palette. The silhouette is a plain cube-face texture with the center set back visually by the joints and edge bands.",
+  "art_direction": {
+    "composition": "Build it as a flat, orthographic stone tile with a broad outer frame, an inset inner frame, and a shallow central recess defined entirely by value and joint placement. Keep the geometry strictly symmetrical and blocky, with the carved effect coming from layered bands rather than extra ornament.",
+    "palette": "Cool mid-grey stone with muted blue-grey shadows, slightly darker joints, and a few paler chipped highlights on the stepped edges. The overall look should be restrained and mineral, with no warm tones.",
+    "details": "The surface should read like dressed stone with a square within a square, using crisp chamfers, tight mortar-like separations, and subtle worn corners. Let the inner recess be the darkest plane, while the outer rim carries the clearest edge highlights and a few soft mineral specks.",
+    "character": "Solid, engineered, and cleanly cut, like a precision masonry piece designed to fit into a clockwork build. It should feel sturdy and quiet rather than ancient or ornate.",
+    "surface_rhythm": "Use a simple repeating stone language with only a few larger planes, so the inset geometry stays legible at small scale.",
+    "lighting": "Keep the shading even and local, with contact-darkening at the step transitions and no dramatic cast shadow."
+  },
+  "preserve": [
+    "Square stone block face with a centered recessed square motif.",
+    "Stepped border surrounding the middle in concentric bands.",
+    "Symmetrical layout and plain cube-friendly readability.",
+    "Cool grey stone identity with indented, cut-stone feel."
+  ],
+  "avoid": [
+    "Any cracks large enough to break the square motif.",
+    "Organic or bark-like texture, metal fittings, or brick coursing.",
+    "Extra openings, symbols, or asymmetrical ornament."
+  ],
+  "faces": {
+    "create:block/palettes/stone_types/alternatives/andesite_cut_indented": {
+      "part": "full block face",
+      "direction": "A square stone panel with a broad outer border, a smaller inset frame, and a central recessed square formed by stepped grey planes and darker joints."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "106dbc31b3bbce734799ceee425db5a960db9d459730ef3deeb4aa4ee488fcd8",
+    "suggested_materials": [],
+    "generated": {
+      "family": "87b90911a81fefaedf4db215bb65e87d301d5122c4a7e013a3279aef77b72022",
+      "materials": "055ef6a5030cff1d5ab2e6a20bebad1cbc2e59179318e9d5b78d9f1140ac1360",
+      "identity": "3ff10071bec567396052ed035d4b1bf007a963bc65064e2fef1cb2ca09de6b50",
+      "art_direction": "ba8b003468ad551518a514930e96c466e1791260049fe45864ce71d87b7b868e",
+      "preserve": "160c8ad5231dbc46d0a0cf3cea2c06c5446ff58d1350851410d0ce756351de71",
+      "avoid": "30fb0097da41d2f4be4b206a53dc8cb4f1637a287a5804d09df34509aca32df3",
+      "faces": "5a44d9c35b9e2c09a0010f10bc8f89596b82d57a9102cae961fe9bef82b5c47e",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

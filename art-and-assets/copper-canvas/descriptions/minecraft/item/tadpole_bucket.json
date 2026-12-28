@@ -1,0 +1,58 @@
+{
+  "asset": "minecraft:item/tadpole_bucket",
+  "name": "Bucket of Tadpole",
+  "family": "items.goods",
+  "materials": [
+    "iron",
+    "organic",
+    "glass"
+  ],
+  "identity": "A small metal bucket icon holding a tadpole, shown front-on with the bucket body centered and the creature visible through the open top. The handle is implied at the top rim, and the shape reads as a standard bucket with its contents visible rather than a sealed container.",
+  "art_direction": {
+    "composition": "Paint the bucket as a compact cylindrical iron vessel with a bright left highlight, darker right side, and a slightly darker rim band. Set a tiny tadpole mass just below the rim so the contents read as a living creature inside the container, with the top opening clearly visible.",
+    "palette": "Cool grey iron with a pale white sheen, muted mid-grey body tones, and a small band of teal-brown organic color for the tadpole. Keep the lighting neutral and simple, with one bright metal face and a few restrained shadow planes.",
+    "details": "The sprite shows a broad open mouth at the top, a dark rim, and a simple bucket body with one bright vertical highlight on the left. Inside the opening, a small horizontal tadpole form sits near the top edge, with teal and brown tones peeking over the bucket lip.",
+    "character": "Plain utility item with a slight whimsical life-carrying feel; sturdy and practical, but the visible tadpole gives it a lively accent.",
+    "metal_finish": "Use a hammered iron look with crisp edge highlights and a modest amount of wear, not glossy chrome.",
+    "contents": "Keep the tadpole as a small, readable shape tucked into the opening, with no extra fins, bubbles, or splash effects."
+  },
+  "preserve": [
+    "Single bucket silhouette centered in the sprite.",
+    "Open top with visible interior contents.",
+    "Small tadpole visible at the top opening.",
+    "Front-facing inventory icon proportions and simple metal pail shape."
+  ],
+  "avoid": [
+    "Adding a lid, spout, or extra handle hardware.",
+    "Turning the contents into a fish, frog, or separate item.",
+    "Decorative markings or labels on the bucket.",
+    "Changing the bucket into a wooden pail or a glass container."
+  ],
+  "faces": {
+    "minecraft:item/tadpole_bucket": {
+      "part": "main icon",
+      "direction": "A front-facing iron bucket with a dark open rim, a pale grey body, and a bright left-side highlight; the top opening reveals a small teal-brown tadpole mass tucked inside just under the lip."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "0bd69bbe3d32a6740c23ca8d8e7c6498fe820efee28ef261e7209f502d43557e",
+    "suggested_materials": [],
+    "generated": {
+      "family": "8142ae713c28a08935652aaa62d5eb50946115cd67cc060f8a40bb7a3c0d728c",
+      "materials": "b1da49fd1b03350c9eb3f4dbb513052e5f1a3623fe13c455d9ba5a927d49af8e",
+      "identity": "c4063c75a85923c571cd2c5a2962806076bebb1cd96184990af0699e7f4989f7",
+      "art_direction": "e823668e304d4cdf1b0b8572be4a765720453444aa8502d5915606a98f317b30",
+      "preserve": "86f3f0d5b0680a878b4511cdbaee49d6e1e476270d911adcff1662fae4fe4e74",
+      "avoid": "f81447daa61a0e60bb559f7c9d7736813d8b98c406a8ac733b131342e9345d4c",
+      "faces": "5d7e24cb4e101d9fd8378d7e09f836839f545a07f4b4e5ea9feaa9f653ac5ff3",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

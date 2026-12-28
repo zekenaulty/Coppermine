@@ -1,0 +1,60 @@
+{
+  "asset": "coppermine:entity/chest/storage/diamond",
+  "name": "Diamond",
+  "family": "architecture.models",
+  "materials": [
+    "crystal",
+    "iron"
+  ],
+  "identity": "A diamond-tier chest storage block with a hinged lid, centered front lock, and a lower body beneath it. It reads as a closed chest from the front, with the lid above the seam and the base below.",
+  "art_direction": {
+    "composition": "A compact chest built from teal-copper panels with bright diamond-like highlights and darker seam shadows. The lid and base are both broad, flat blocks, while the lock is a small centered vertical fitting that anchors the composition.",
+    "palette": "Deep teal-copper shadows, saturated aqua midtones, and pale icy highlights, with a few dark recesses and bright glints on the trim.",
+    "details": "The lid is a broad top section with a bright central band and corner fittings, while the lower body repeats the same jewel-toned construction in a heavier mass. The lock is a narrow vertical centerpiece with a bright face and darker sides, making the chest state easy to read at a glance.",
+    "character": "Precise, ornamental, and mineral-bright, like a fortified treasure chest made from polished clockwork gem-metal.",
+    "surface_finish": "Keep the faces flat and graphic, with crisp edge lighting and small controlled shadow shapes rather than heavy gradients.",
+    "ornament": "Emphasize the diamond-like brightness in the center strips and fittings, while leaving the broad panels calmer and darker."
+  },
+  "preserve": [
+    "Closed chest silhouette with lid above and base below.",
+    "Centered front lock remains small and vertical.",
+    "Lid, lock, and bottom stay in their original positions and proportions.",
+    "The texture must read as a chest storage piece, not a machine panel or generic block."
+  ],
+  "avoid": [
+    "Adding any new openings, hinges, handles, or side fittings not shown in the sprite.",
+    "Turning the lock into a large emblem or making the lid appear separate from the body.",
+    "Using wood grain or plank construction cues."
+  ],
+  "faces": {
+    "coppermine:entity/chest/storage/diamond": {
+      "part": "lid",
+      "direction": "The lid shows a broad teal-copper top panel with bright aqua diamond bands, corner blocks, and a glowing central vertical strip, all edged by darker seam shadows. By part: lid: Top chest lid panel painted as a jeweled metal cap with bright aqua inlays and dark teal recesses; lock: Front latch painted as a slim glowing gemstone fitting, centered and vertically aligned; bottom: Lower chest body painted as the main storage base, broad and sturdy with repeating diamond-toned bands."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The shared chest overlay may contribute the chest's general frame details; preserve the visible layout but keep the diamond interpretation focused on the owned texture."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "be956ad6ddbb7c2989cc1d1eed4dc2a79d513a038ed823529e9429ed45cce0c8",
+    "suggested_materials": [
+      "diamond crystal"
+    ],
+    "generated": {
+      "family": "ce3c7fe53f8ce5a9de11a0c8a7cecc39a27d88fd447c072d6413db182e3b8857",
+      "materials": "e31f30dc4dc291ec9eb26d02090557402f0202913ef8560d2a396a043d454c7d",
+      "identity": "7b258db50e3ca6f86f63bd8bc5aaa791589eba845bbe6df0a7f445b5926845d0",
+      "art_direction": "cf8ea4173694086f14fcf991b77ca2af7194f3c64cb88e16f485bfaf6111383c",
+      "preserve": "63eb394c88b6580642b357adeb035821e112ee06e22473905c39fbc097eb9e80",
+      "avoid": "8ae973d189ee25f55e4839777b5cf9cd2a628cad16e34429dfebfac42d9638bb",
+      "faces": "e55c67d2fbfd7fa88d73448ed9748b11dbd6d5b40e04164fb24fefa57065d0f9",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "7fb2363a31b723107055134ffe206c3b3113a9858a116fa11c30d6429d768295"
+    }
+  }
+}

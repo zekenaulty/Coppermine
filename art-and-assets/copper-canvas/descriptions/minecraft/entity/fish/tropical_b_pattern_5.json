@@ -1,0 +1,58 @@
+{
+  "asset": "minecraft:entity/fish/tropical_b_pattern_5",
+  "name": "Tropical B Pattern 5",
+  "family": "creatures.beasts",
+  "materials": [
+    "organic"
+  ],
+  "identity": "A tiny tropical fish pattern skin laid out as a floating cut-out creature, with a compact oval body, two small side fins, a top fin, a bottom fin, and a tapered tail. The silhouette is slim and readable, with the fins and tail placed exactly as the fish model expects for a decorative aquarium fish.",
+  "art_direction": {
+    "composition": "Paint it as a pale, high-contrast tropical fish with most of the body in soft white and a few dark and grey accent marks. Keep the design compact and asymmetrical, with the markings clustered toward the lower body and tail rather than spread evenly.",
+    "palette": "Mostly bright white with tiny touches of charcoal black and cool light grey, all softened into a clean hand-painted aquatic palette. Let the white read as the dominant body colour, with the accents giving the pattern its distinctive species mark.",
+    "details": "Use crisp, readable fin edges and a short, bright tail, while the body stays mostly plain with only a few small dark spots and pale grey shading. Keep the overall impression airy and light, like a small ornamental fish seen in clear water.",
+    "character": "Delicate and ornamental, with a simple pale pattern that feels calm, clean, and slightly speckled rather than boldly striped.",
+    "readability": "Preserve the exact placement of the fins, body, and tail so the fish remains instantly recognisable in-game.",
+    "markings": "Keep the accent marks small and sparse, concentrated on the body and lower rear, with no new bands, eyes, or facial features added."
+  },
+  "preserve": [
+    "Compact tropical fish silhouette",
+    "Top fin, bottom fin, left fin, right fin, body, and tail in their original positions",
+    "Mostly white body with tiny black and grey accents",
+    "Cut-out transparent background around the fish"
+  ],
+  "avoid": [
+    "Adding extra fins, stripes, or facial markings not present in the original layout",
+    "Changing the fish into a different species shape or a broader-bodied fish",
+    "Filling the empty transparent pixels outside the fish silhouette"
+  ],
+  "faces": {
+    "minecraft:entity/fish/tropical_b_pattern_5": {
+      "part": "top fin",
+      "direction": "A small upper fin painted mostly white with a little light grey shading, narrow and clean-edged so it reads as a delicate dorsal fin. By part: top fin: The dorsal fin is a small pale white fin with slight grey shading, sitting neatly along the upper back; left fin: The left side fin is a tiny white flipper-like fin, simple and flat; right fin: The right side fin is a matching tiny white flipper-like fin, equally plain and clean; tail: The tail is a short white caudal fin with a narrow tapered shape; body: The body is a mostly white fish torso with a few sparse black and grey accent marks toward the lower rear; bottom fin: The bottom fin is a small white ventral fin, slim and understated.",
+      "tint": true
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The exact underlying base pattern beneath this layer is not fully visible from the sprite alone."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "b05cc7e973397c5cd2af818ec3d2c523c4300658a04033748dd7e5a2a4db02d2",
+    "suggested_materials": [],
+    "generated": {
+      "family": "a4d1af5678d290dd9740c18ac9340239288fc545c1303b06f291c5569d5febd5",
+      "materials": "2ad15e2361d7e15e21eea0c46223c7ed112e77afa6196affed26e0d8bd363dc7",
+      "identity": "f0037ce3308570d747e77c630832b64798a5d3da889bd6f9dd03821bc6153b2a",
+      "art_direction": "bd8e920efe96fae382986a99c74e58cb65ad493690a8dd1156462e6c3d7545bd",
+      "preserve": "0fcf9f388824efc336783794eede82499f0bbb4803ac96bb7feb9ab0cb863b26",
+      "avoid": "5665ef1d3909cc622da43a9ee6d07578c7526da776bc5ed4d488835131ec4ccf",
+      "faces": "9da0af450f4d99ef23784daf8814674899ecae86e504ec1c9b610acc88bfdf2f",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "c4bdd368e5148347e4cf3817ea901167ab1a40fce3eb3759b6c5ba8ca277fe19"
+    }
+  }
+}

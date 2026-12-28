@@ -1,0 +1,67 @@
+{
+  "asset": "minecraft:block/jukebox",
+  "name": "Jukebox",
+  "family": "architecture.furnishing",
+  "materials": [
+    "honey_oak",
+    "stained_timber",
+    "paper"
+  ],
+  "identity": "A squat wooden jukebox block, read as a solid cube with a darker central inset on the top and uniform timber sides. The form stays simple and blocky so players still read it as a record player/storage block.",
+  "art_direction": {
+    "composition": "Keep the sides as plain vertical wood planks with subtle board variation, and make the top a framed wooden surface around a narrow dark record slot. Emphasize the blocky silhouette and the inset opening with clear, graphic shadow shapes rather than busy ornament.",
+    "palette": "Warm honey-brown wood with deeper reddish-brown shadows, a near-black slot, and small muted highlights along edges. Use quiet tonal shifts so the top reads as a crafted lid and the sides as sturdy timber casing.",
+    "details": "The side sprite is an all-over wood grain treatment with alternating plank bands and no openings, fittings, or trim. The top sprite has a square wooden border and a centered vertical slot cut through the middle, with the opening kept narrow and dark.",
+    "character": "A sturdy, old-fashioned music cabinet with a workshop-made feel, more heirloom furniture than machine. It should feel carved from rich timber and slightly polished by use.",
+    "surface_style": "Paint the wood with broad plank shapes, visible grain, and modest edge wear, but keep the surface calm and evenly lit.",
+    "slot_treatment": "Make the central top opening look like a thin record receptacle with deep shadow, not a mechanical grille or hatch."
+  },
+  "preserve": [
+    "Blocky cube silhouette and furniture-like solidity.",
+    "Top face has a centered narrow vertical opening.",
+    "Side faces are uninterrupted wooden surfaces with no added ports or hardware.",
+    "The object reads as a jukebox at a glance, especially from the top slot."
+  ],
+  "avoid": [
+    "Do not add knobs, speakers, handles, hinges, metal trim, or extra cutouts.",
+    "Do not turn the top slot into a circular disc or widen it into a large hatch.",
+    "Do not place the opening or any fitting on the side faces."
+  ],
+  "faces": {
+    "minecraft:block/jukebox_side": {
+      "part": "side casing",
+      "direction": "A vertical wall of timber planks in alternating brown boards, with darker joints and gentle grain variation across the full square."
+    },
+    "minecraft:block/jukebox_top": {
+      "part": "top lid and slot",
+      "direction": "A framed wooden lid seen straight on, filling the square: a dark border, a darker inner panel, and a narrow black record slot running down the middle of the panel from near the top to near the bottom.",
+      "alone": true,
+      "avoid": [
+        "Plain planks with no slot"
+      ]
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "cf8c0cbd157dcadd86c87568374f2f3c19a4ad24839fc0359d6b17d334863aaa",
+    "suggested_materials": [
+      "dark_oak"
+    ],
+    "generated": {
+      "family": "17837a35074f38e88a6859f21b9b105f5018f21b9c7dc14030f62dc2ee160480",
+      "materials": "273b33ff168abd7891f30005fec61dba458d060b76fce9aa89ddc45f38c8fc1a",
+      "identity": "5e15e5faf44b676ee3d983ea550a52f183bed7e752266d6893c917dab7b7648e",
+      "art_direction": "037b6054e4c8a26f594d3d78851e93b8b0fc1659723a21bd43dd6e33926acb63",
+      "preserve": "067a44e6b274735f663d1b8509b2734a1e1f5eb4c804a377e280ba82bb9fae43",
+      "avoid": "ad17857db9d2d00a78a72243924857a3a8211fe3d2ae1a81c138b4262cf768c1",
+      "faces": "07e70d5cfdd51be3e745c72db7ac3e5b3d0fa59eb2f45471441c84010dfb1376",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "asset": "minecraft:entity/conduit/closed_eye",
+  "name": "Closed Eye",
+  "family": "architecture.models",
+  "materials": [
+    "crystal"
+  ],
+  "identity": "A small closed eye for the conduit, shown as a compact cyan lid with a darker lower band and a tiny bright highlight. It is a single overlay piece that reads as the conduit’s closed eye state rather than a full creature part.",
+  "art_direction": {
+    "composition": "Paint it as one squat rounded eye-shape with stacked horizontal bands: a bright upper cyan mass, a darker teal underside, and a deep blue shadow along the lower edge. Keep the silhouette simple and centered, with soft angular pixel facets and no extra features.",
+    "palette": "Bright aqua and turquoise over deep blue-teal shadows, with a few slightly darker accents and a restrained luminous center.",
+    "details": "Make the form feel glassy and aquatic, like a polished gem lid with calm underwater depth. The closed expression should be subtle and unreadable, with the lower band carrying most of the shadow weight.",
+    "character": "Cool, serene, and mechanical-organic, like a sealed sensor or sleeping jewel.",
+    "lighting": "Use small crisp highlights and grouped shadow shapes only; keep the rest evenly lit and flat."
+  },
+  "preserve": [
+    "Single closed-eye overlay shape only.",
+    "Compact horizontal silhouette with a brighter top mass and darker lower band.",
+    "No opening, pupil, lashes, or extra markings."
+  ],
+  "avoid": [
+    "Do not add a second eye or any facial frame.",
+    "Do not turn it into a full head, mask, or gem cluster."
+  ],
+  "faces": {
+    "minecraft:entity/conduit/closed_eye": {
+      "part": "closed eye overlay",
+      "direction": "A compact horizontal eye lid in layered aqua and teal, with the brightest cyan concentrated across the upper half and a dark blue-teal shadow band along the bottom edge; the rest is empty transparent space. By part: eye: A single closed eye lid, shaped like a small aquatic crystal panel with a bright upper ridge and a darker lower seam; no pupil is visible."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "d408df1e879eeb12e5f8de720054fe691bbe4d3c30e7fd83714301d9b2d5b117",
+    "suggested_materials": [
+      "crystal"
+    ],
+    "generated": {
+      "family": "e5f8ce66c0d19993ab67e25ae679d3c9b92c2316490b7370b577fd016e8489f1",
+      "materials": "96a6d31d28f715d7ac8a4eb0cc07f36bda0b7d4408f6d1bf33c989a85c62cbc8",
+      "identity": "304459700df29d1efc3dc4866ebf5cd111abdd5771fb6cd822c11cf98ddc7960",
+      "art_direction": "ff07a2a8527ce3526b5e10286b2799676a70cfc32aeea1fdc5be480e718060e5",
+      "preserve": "24dfa7cf946255cf907e0a83cf45ae1fd4c9e944524382b57110b54ae73e6e06",
+      "avoid": "a527551178087ea639769b92a9b3bb19cd25dd2778657fba99f1ed2008ea4e65",
+      "faces": "8586feed0ae89375568408ddf058a1ee462de296639bb9ed8e99097ac704f0fa",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

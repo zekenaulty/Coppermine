@@ -1,0 +1,53 @@
+{
+  "asset": "minecraft:block/jungle_sapling",
+  "name": "Jungle Sapling",
+  "family": "flora.plants",
+  "materials": [
+    "organic",
+    "foliage"
+  ],
+  "identity": "A jungle sapling: a leafy young jungle tree drawn as one cut-out plant sprite, a tall full column of broad green leaf clumps on a short brown stem, as wide as the game's shape, on a transparent background.",
+  "art_direction": {
+    "composition": "Keep the sapling upright and full: broad leaf clumps stacked up the stalk and reaching out to both sides, filling the game's shape. The leaf masses are as broad as the shape shows and cover most of the square; the woody stem is short and shows only at the base and in a few gaps.",
+    "palette": "Deep jungle greens with darker olive shadows and a muted bark-brown stem. Use a lively but natural contrast, with slightly brighter leaf tips and quiet midtones.",
+    "details": "Paint the leaves as chunky angular clumps that overlap into a dense column, with a few dark separations between them.",
+    "character": "Fresh and slightly wild, like a newly sprouted tropical plant in a shaded grove, lush rather than spindly.",
+    "shape_rhythm": "Stack the leaf masses in a loose zigzag so the sapling feels upward-growing and lightly irregular.",
+    "rendering": "Use crisp inked edges and small painted shadow shapes to keep the tiny plant readable against any background."
+  },
+  "preserve": [
+    "Single sapling silhouette as wide and full as the original, with transparent space around it.",
+    "Upright orientation suitable for a planted sapling sprite."
+  ],
+  "avoid": [
+    "A pot, soil patch, or any ground base.",
+    "Flowers, fruit, or vines."
+  ],
+  "faces": {
+    "minecraft:block/jungle_sapling": {
+      "part": "single sapling sprite",
+      "direction": "A leafy jungle sapling: broad dark green leaf clumps stacked into a full column filling the square's shape, a short brown stem at the base, on transparent space."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "86f662d947c64015047a7e5277bd48b1e7f3e7d1ff565feaafb647817dbbc69e",
+    "suggested_materials": [],
+    "generated": {
+      "family": "f617b09d96a69b974775be3dbff4764fd6d54f7767c4fa8844dab519b1f83f4d",
+      "materials": "775fe30ab48965955a57556ae62654eed960bb25eb0b207e5f33df86c1a26de3",
+      "identity": "a9d40b20c541464a436525c37e9724357a1ee3ff44db1fa71ec8a95f13cd99a9",
+      "art_direction": "c3a9d4a77a9f4e58102c8ac01b47d26b023c51c5528b60f9a0e90fcd638bc8fa",
+      "preserve": "149ee15e30e5896ad768094a9766ae9afa4a1eba3468cf668e3836977abfb677",
+      "avoid": "11fbf28fa47cd02efb11c4becb74bdc307bb40492f4461ce8ac3ac3d2f0779e4",
+      "faces": "5e8f541a4e1c10182b18e9a188d8301b7d5f241ac3539884ab0b8c432dda3243",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

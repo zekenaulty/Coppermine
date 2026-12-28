@@ -1,0 +1,55 @@
+{
+  "asset": "minecraft:block/damaged_anvil",
+  "name": "Damaged Anvil",
+  "family": "architecture.metal",
+  "materials": [
+    "iron",
+    "forged_iron"
+  ],
+  "identity": "The worn top face of a damaged anvil, shown as a flat square sprite with a dark central body and a lighter worn strip where the top surface is exposed. The atlas region covers the full upper part only, so the damaged marks belong to the top plate and not the whole block.",
+  "art_direction": {
+    "composition": "Paint it as a heavy hammered iron plate with a chipped, scarred center and uneven worn highlights along the upper surface. Keep the silhouette plain and blocklike, with the damage reading as surface wear rather than a new shape.",
+    "palette": "Deep graphite grey with softer steel-grey wear, a few muted silvery catches, and near-black recesses in the damaged areas.",
+    "details": "Use broad angular facets and a few broken scratches to suggest impact wear, with darker ink pooled in the central scuffs and along the lower edge of the tile. The surface should feel solid and massive, but visibly beaten and aged.",
+    "character": "A blunt, exhausted blacksmithing tool, scarred by repeated blows and losing its polish at the center.",
+    "lighting": "Keep the lighting even and restrained, with only small local highlights on the worn metal and no glow or dramatic sheen."
+  },
+  "preserve": [
+    "This is the damaged anvil's top texture, not a separate item.",
+    "The sprite is a single square with the damaged top surface occupying the visible region.",
+    "Do not add any openings, holes, straps, or fittings."
+  ],
+  "avoid": [
+    "Do not turn the damage into cracks that split the object apart.",
+    "Do not add decorative motifs, text, or extra metal parts beyond the worn plate."
+  ],
+  "faces": {
+    "minecraft:block/damaged_anvil_top": {
+      "part": "top plate",
+      "direction": "A dark iron anvil crown with mottled damage across most of the surface and a lighter worn band toward one edge, reading as a hammered, battered cap rather than a full object view."
+    }
+  },
+  "shared": [
+    "minecraft:block/anvil"
+  ],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "c2e6f3735f251f9101fa80d91664d0fc4c1391ddd5c5c67164783e0bc91e0779",
+    "suggested_materials": [],
+    "generated": {
+      "family": "23e1e3d8a77796d09f8c1cee376379cdc5aad19d13283131117c67701db738ed",
+      "materials": "50fe5f5fe3e0001953e4d8f91af8adcb2f7128880b3b23bf4d34158879c6da00",
+      "identity": "b6a8109ece046d678665c6a120dfcdfcf030906414d8ab14b46f78c75dfc0275",
+      "art_direction": "b30be5d3882907aebf5925d9254699602cddbe74f9ada44aaa4c1861fe1e0bec",
+      "preserve": "38e489416047b1c023f1bda1c78371b0a1373f7d705c76171b34b10652947ed4",
+      "avoid": "cbe04ae97bde68df87294cde2ff1415675538d3c29e899ec5337a6258a4a28aa",
+      "faces": "32b901e65617fa71ea20c8435311703cb35b318b5e643a2018477996434fdb04",
+      "shared": "975d0b891488b3b81e6e5568c3629d9f247f945ba9cad297966f31bf9ee8420f",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

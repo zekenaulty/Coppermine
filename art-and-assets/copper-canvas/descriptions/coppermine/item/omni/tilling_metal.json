@@ -1,0 +1,58 @@
+{
+  "asset": "coppermine:item/omni/tilling_metal",
+  "name": "Tilling Metal",
+  "family": "items.materials",
+  "materials": [
+    "forged_iron",
+    "andesite_alloy"
+  ],
+  "identity": "A tiny metallic tilling metal item icon: a small compact shape centered in the square with a tiny pale metal nub and one adjacent darker accent, surrounded by transparent empty space. It reads as a simple forge-made component rather than a tool, container, or plant.",
+  "art_direction": {
+    "composition": "Keep the object minuscule and centered, with most of the canvas transparent. Paint a simple angular metal speck with one brighter face and one slightly darker attached facet, preserving the sparse silhouette.",
+    "palette": "Cool pale grey metal with a muted darker grey companion note, using low-saturation industrial tones and one small bright highlight.",
+    "details": "Render it as a single inventory material with crisp edge control, a few tiny wear chips, and no extra parts or markings. The form should feel like a compact forged fragment with clean negative space around it.",
+    "character": "Precise, utilitarian, and slightly mechanical, like a workshop sample cut from a larger device.",
+    "finish": "Use a matte hammered-metal look with a restrained highlight on the raised face and a softer shadow on the other facet.",
+    "readability": "Keep the shape extremely small and instantly legible against transparency, with no background or framing."
+  },
+  "preserve": [
+    "A very small centered metal object with transparent empty space around it.",
+    "One tiny pale metal nub with a small adjacent darker accent, maintaining the original simple silhouette."
+  ],
+  "avoid": [
+    "Adding tools, handles, joints, holes, labels, or complex mechanisms.",
+    "Filling the canvas or introducing any background shape."
+  ],
+  "faces": {
+    "coppermine:item/omni/tilling_metal": {
+      "part": "The entire icon is a single tiny metal component, with the pale square-like nub as the main visible face and the adjacent darker pixel as a secondary facet or shadowed edge.",
+      "direction": "Front-facing inventory view on a transparent field, showing the little metal piece as a minimal forge-made fragment."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The original sprite is extremely minimal; the exact object structure is ambiguous beyond a tiny metal component.",
+    "The specific material read is subtle, so the palette should stay generic industrial metal rather than heavily specialized."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "3e2a80ce06aaa665ec2fabfb8a3e6a5e605f6c79f22b7e29a3ee56d046c67062",
+    "suggested_materials": [
+      "tin"
+    ],
+    "generated": {
+      "family": "e88d53dd0f2c744db39f1e1f78b4f431256ef1acdae1b6a531a5ed8beca21e29",
+      "materials": "f6a145ed0906f536037df3cc83e15416f477d41fdc31bec35cd9881d6b56e28e",
+      "identity": "e7e170a2ab9c2c1e9f894b79a0a1e7e7f29b459da11301499adb07fd37643cad",
+      "art_direction": "450aec97f36ce3fa781a1d386ea8a45449f2349aa685466da2528f9deaf41e7e",
+      "preserve": "7d101521cd80223b9162cfa8b3570b07b19fec132321798805543f2cecc64119",
+      "avoid": "a6be5882fa299e4e7b89badd393d7a1018790f00c464c2e1fcef90ed359d12b5",
+      "faces": "184eda006b8c602e310f2f5a81b10710cd4c10004bd1fcff9221115ac7eb8b01",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "871a395d4c5da7f4aa07e7d0a86dc73b5db8efbe2698217dc37e565cf505e1ef"
+    }
+  }
+}

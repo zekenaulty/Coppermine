@@ -91,7 +91,11 @@ public final class ProjectTableContent {
                 .versioned("1")
                 .playToServer(StationExplorerClipboard.Request.TYPE,StationExplorerClipboard.Request.CODEC,StationExplorerClipboard.Request::handle)
                 .playToClient(StationExplorerClipboard.Reply.TYPE,StationExplorerClipboard.Reply.CODEC,StationExplorerClipboard.Reply::handle)
+                // #750 extends the Equipment screen's native station inventory layout. Reject mismatched peers
+                // before opening a menu with more slots and data than an older client can address.
+                .versioned("2")
                 .playToClient(DrawerCountsPayload.TYPE,DrawerCountsPayload.CODEC,DrawerCountsPayload::handle)
+                .versioned("1")
                 .playToServer(DrawerReserveViewPayload.TYPE,DrawerReserveViewPayload.CODEC,DrawerReserveViewPayload::handle)
                 .playToServer(DrawerReservePayload.TYPE,DrawerReservePayload.CODEC,DrawerReservePayload::handle)
                 .playToServer(StationChannelsMenu.Label.TYPE,StationChannelsMenu.Label.CODEC,StationChannelsMenu.Label::handle)

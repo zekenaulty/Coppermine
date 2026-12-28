@@ -1,0 +1,54 @@
+{
+  "asset": "minecraft:item/arms_up_pottery_sherd",
+  "name": "Arms Up Pottery Sherd",
+  "family": "items.goods",
+  "materials": [
+    "fired_clay"
+  ],
+  "identity": "A single pottery sherd fragment, a broken ceramic shard with the raised-arm motif centered on its face and irregular chipped edges. It reads as an inventory item rather than a placeable block, with the whole visible silhouette being the object.",
+  "art_direction": {
+    "composition": "Paint it as one compact shard of broken fired clay with angular, fractured edges and a slightly thicker central body. Keep the motif as a shallow relief-like graphic carved into the shard, not as a separate object.",
+    "palette": "Use muted terracotta browns and clay reds with a few darker umber shadow cuts and a couple of lighter dusty highlights. Keep the overall tone earthy and subdued, with the background fully transparent.",
+    "details": "The surface should feel worn and baked, with soft matte clay texture and crisp chipped contours. The motif should be readable as a raised-arms figure made from blocky clay shapes, integrated into the shard’s face with no extra ornament.",
+    "character": "A relic-like archaeological fragment, sturdy but weathered, with a handmade ancient feel. It should look collected from a ruin and handled over time, not polished or decorative.",
+    "lighting": "Use even flat icon lighting with only small local shadowing in the carved recesses and along the broken edge.",
+    "readability": "Keep the central motif bold and simple so the sherd remains recognizable at small size."
+  },
+  "preserve": [
+    "Single isolated shard silhouette with transparent background.",
+    "Raised-arms pottery sherd motif centered on the fragment.",
+    "Irregular broken outline and chipped ceramic edges."
+  ],
+  "avoid": [
+    "Do not add cracks that split the item into multiple pieces.",
+    "Do not add text, borders, metal fittings, or unrelated symbols.",
+    "Do not turn it into a full pot or a framed plaque."
+  ],
+  "faces": {
+    "minecraft:item/arms_up_pottery_sherd": {
+      "part": "entire sherd face",
+      "direction": "A single broken clay shard fills the sprite, with the raised-arm motif occupying the central mass and darker clay shaping the arms, torso, and head-like blocks. The edges are jagged and uneven, with no opening, glass, or separate hardware visible."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "a1adde1d441661f6ce4787a3f52ac034a0abee684ca68242814d4145819f1ff2",
+    "suggested_materials": [],
+    "generated": {
+      "family": "8142ae713c28a08935652aaa62d5eb50946115cd67cc060f8a40bb7a3c0d728c",
+      "materials": "f3f163973ee992972bdcbaca26f3e2b9fc2176e66498d13dbaba595bee65016b",
+      "identity": "e96e6a4310569b656f5ee5e740ea9f070fe191f9234824eca7bf8f8fa5d5bf19",
+      "art_direction": "3a6b57692a9b820d3461446c4686d511d7b935280bfbfa1597b7f3333175c366",
+      "preserve": "6fac2224dfa0e0e1facec0d84713b9fca85f2f0700c4f194b1a7f2d20662611b",
+      "avoid": "71ccd0ab46864ac1ca114902342cd8e06d4411ffcb9b638eedfebd0623c1138a",
+      "faces": "2f841b438a89f6bab684cabfab39c5b195cda695cb1701514c077f55866f3e18",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

@@ -1,0 +1,55 @@
+{
+  "asset": "minecraft:block/chipped_anvil",
+  "name": "Chipped Anvil",
+  "family": "architecture.metal",
+  "materials": [
+    "iron"
+  ],
+  "identity": "Chipped anvil, the top face of a worn iron anvil with a broad central hornless plateau and battered rim. It is read as a heavy forged block surface, not a separate item, and only the top texture is present here.",
+  "art_direction": {
+    "composition": "A flat dark iron cap with irregular chipped highlights and soft faceted wear across the whole surface. Keep the silhouette plain and solid, with no seams, bolts, slots or extra parts added to this top texture.",
+    "palette": "Deep graphite iron with cooler grey worn patches and a few slightly brighter rubbed facets. Use restrained contrast and small contact-shadow shapes so the surface reads as heavy metal rather than stone.",
+    "details": "Paint the top as a single hammered metal plane broken by scattered scuffs, edge wear and uneven pitting. The wear should feel concentrated on the most exposed areas, with the centre slightly smoother and the corners a touch rougher.",
+    "character": "Sturdy, utilitarian and visibly abused by use, with a blunt workshop feel. The mood is practical and heavy rather than decorative.",
+    "surface_treatment": "Use broken angular highlights and small dull scratches to suggest chipped iron, keeping the marks sparse and readable at a glance."
+  },
+  "preserve": [
+    "Only the top face texture is being described here, and it must read as the anvil's upper surface.",
+    "Keep the object as a solid anvil top with a broad, plain working area and no invented openings, sockets or fittings.",
+    "Preserve the worn, chipped state and the heavy metal identity."
+  ],
+  "avoid": [
+    "No wood, brass, copper or stone accents.",
+    "No engraved symbols, text, decorative trim or fantasy ornament.",
+    "No perspective tilt, visible background, or separate object floating on the sprite."
+  ],
+  "faces": {
+    "minecraft:block/chipped_anvil_top": {
+      "part": "top working face",
+      "direction": "A dark iron plateau with scattered lighter wear patches, chipped abrasions and soft hammered facets across the full square sprite. It should read as the exposed upper surface of the anvil, with no opening and no separate inserted parts."
+    }
+  },
+  "shared": [
+    "minecraft:block/anvil"
+  ],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "bcc2c64909f163822a4a9f59ba02273920a61f09ed94fdc491e0b134802e5153",
+    "suggested_materials": [],
+    "generated": {
+      "family": "23e1e3d8a77796d09f8c1cee376379cdc5aad19d13283131117c67701db738ed",
+      "materials": "856432cc663923a7e5e5abc4d782bd6060925d6329e1c77787faa31ba9388e6d",
+      "identity": "3e828ec23fd084cee848e7d5718b6a7d93a59341c6758eb3c3327663f35c2e51",
+      "art_direction": "a88e82ed26f8a3ddf12fbfde888711236f9693e28c7d9cffe62d1929cb5cdab4",
+      "preserve": "7e58fec738be9c38d9c0044f40bd5c7bb5a35a868e3859718f23058940b965bf",
+      "avoid": "1f7833af65b909beb2227e5ac7ae41f4d4eaef7a18e1bc114d489b138b0d4416",
+      "faces": "82f4c40b5957386882f9c8a86d7351565ca45fa888e9cce7d6611cf0c3460452",
+      "shared": "975d0b891488b3b81e6e5568c3629d9f247f945ba9cad297966f31bf9ee8420f",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

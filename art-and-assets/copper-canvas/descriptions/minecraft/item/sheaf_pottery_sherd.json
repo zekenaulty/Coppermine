@@ -1,0 +1,58 @@
+{
+  "asset": "minecraft:item/sheaf_pottery_sherd",
+  "name": "Sheaf Pottery Sherd",
+  "family": "items.materials",
+  "materials": [
+    "fired_clay"
+  ],
+  "identity": "A small broken pottery sherd for the item icon, shaped like an uneven shard with a hooked upper mass and a wider base tapering to a short leftward foot. The silhouette is asymmetrical and blocky, with the fragment leaning slightly right and no holes or extra fittings.",
+  "art_direction": {
+    "composition": "Paint it as a single ceramic shard with three chunky broken planes and a slightly thicker top ridge, using the cut edges to read as an ancient broken fragment rather than a whole vessel. Keep the form compact and readable, with the main mass stacked above a low base and a small protruding ledge on the left.",
+    "palette": "Use warm terracotta browns with deeper umber shadows and a few muted clay highlights, keeping the whole piece earthy and matte. Let the darkest tones sit in the inner notches and undercuts, with only gentle color variation across the surface.",
+    "details": "Add faint kiln-smooth wear on the broader planes and sharper, chipped breaks along the outer contour, with softly stepped shading rather than any decorative motif. The piece should feel hand-broken and worn, but not cracked through or ornamented.",
+    "character": "A sturdy, archaeological fragment with a quiet handmade feel, like a recovered shard from a utilitarian vessel. It should feel plain, weighty, and slightly weathered.",
+    "lighting": "Use small contact shadows under the overhangs and keep the surfaces evenly lit, with no glossy glaze.",
+    "shape_read": "Preserve the distinct upper hook, central body, and low left foot so the shard remains instantly recognizable as the sheaf sherd icon."
+  },
+  "preserve": [
+    "Asymmetrical broken shard silhouette",
+    "Upper hooked mass",
+    "Broader lower base with short leftward protrusion",
+    "No openings, handles, or vessel rim"
+  ],
+  "avoid": [
+    "Glaze shine",
+    "Repeated ornament or engraving",
+    "Round pot shape",
+    "Any added holes or sockets"
+  ],
+  "faces": {
+    "minecraft:item/sheaf_pottery_sherd": {
+      "part": "entire sherd icon",
+      "direction": "A single broken terracotta shard fills the sprite, with a thicker upper block, a narrower middle, and a low base extending left. The shading should describe flat ceramic planes and chipped edges only, with no opening or separate inset piece."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The original symbol is very subtle at this scale, so the design should stay mostly plain and rely on silhouette and tone rather than explicit pattern."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "d36a33cd23d88da42b513fe43d757239f8c538949b9f3a8e21ad7e8b4748d3c0",
+    "suggested_materials": [],
+    "generated": {
+      "family": "e88d53dd0f2c744db39f1e1f78b4f431256ef1acdae1b6a531a5ed8beca21e29",
+      "materials": "f3f163973ee992972bdcbaca26f3e2b9fc2176e66498d13dbaba595bee65016b",
+      "identity": "1da1523db2757a307a479cff9cd94a1fe0cb74ee3c4f560d01a92d58c90c7fe1",
+      "art_direction": "b006571bf91e5d7c8249f6af298c1f8c066d64b16aeed9efa84404263592ae5c",
+      "preserve": "f87740cb8d3e0ff1979169551b4a5a65d46ad149da4ace84f0a56899f783306c",
+      "avoid": "f318157c49d65d8a886188e895c2e3add36a50c9ac148b50bbdf7ee860c39526",
+      "faces": "eeb1f76e598d455807d58c70f99033c64825ad66d1af6e0dea4a851b4e946f3d",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "519d83288072155b187eaf700a5c12b3d9f882859f797ca2412a21ac7cb834e8"
+    }
+  }
+}

@@ -1,0 +1,72 @@
+{
+  "asset": "create:block/rope_pulley",
+  "name": "Rope Pulley",
+  "family": "machinery.create",
+  "materials": [
+    "andesite_alloy",
+    "brass",
+    "iron",
+    "leather",
+    "organic"
+  ],
+  "identity": "A rope pulley block with a square metal frame, a central dark wheel opening, and a separate rope coil texture for the bundled rope piece. The main sprite keeps the pulley face and its surrounding frame where the model places them, with the coil as a compact cylindrical wrap.",
+  "art_direction": {
+    "composition": "Paint the housing as a compact industrial assembly with a squared alloy frame, a warm inner ring around the pulley aperture, and a dark circular center that reads as the wheel cavity. Keep the shapes blocky and mechanical, with the coil texture feeling like a tightly wound bundle rather than a loose rope mass.",
+    "palette": "Muted pale grey alloy against dark charcoal recesses, with a brown wooden or leather-toned inner surround and restrained warm brass notes. The rope coil uses deep brown fiber tones with slightly lighter ridges and quiet shadow bands.",
+    "details": "Emphasise crisp chamfers on the outer frame, rubbed metal edges, and a deep black central opening on the main face. On the coil, show layered wraps and a faint seam-like rhythm without adding knots, hooks, or extra hardware.",
+    "character": "Practical, heavy, and workshop-made, with a clean Create-style read and a slightly worn but maintained finish.",
+    "surface_wear": "Use polished wear on contact edges and darker grime tucked into recesses, but keep the silhouette and openings clear at a glance.",
+    "rope_feel": "Make the rope coil look compressed and mechanical, more like an engineered spool than a loose organic bundle."
+  },
+  "preserve": [
+    "Square pulley housing with a centered circular opening on the main face.",
+    "Separate rope coil texture as a compact bundled cylinder.",
+    "Orthographic, flat sprite layout with no added parts or ports."
+  ],
+  "avoid": [
+    "No extra sockets, screws, handles, or inspection windows beyond what the sprite shows.",
+    "No perspective, scene, cast shadow, or glow beyond the object shape."
+  ],
+  "faces": {
+    "create:block/rope_pulley": {
+      "part": "main pulley body face",
+      "direction": "A square metal frame surrounds a dark circular opening, with the brown inner surround inset around the center and pale grey alloy edging the perimeter. The side regions read as the wrapped frame and housing faces, with thin metal borders, dark recesses, and a small brass-like warm accent where moving parts meet."
+    },
+    "create:block/rope_pulley_coil": {
+      "part": "rope coil",
+      "direction": "A vertical bundled rope cylinder fills the sprite, with brown fiber mass, a darker central band, and lighter worn ridges at the top and bottom edges. It should read as tightly wound rope layers rather than a plain solid block."
+    }
+  },
+  "shared": [
+    "create:block/axis",
+    "create:block/axis_top",
+    "create:block/chute_large",
+    "create:block/gearbox",
+    "create:block/pulley_magnet",
+    "create:block/pulley_rope"
+  ],
+  "uncertain": [
+    "The exact internal material of the pulley opening is unclear; treat it as a dark void or recessed wheel cavity."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "e2c6be2147b6dd71b1e3b7700b715ae30dee8e6e4960245e6db5b8a7fd47bf3c",
+    "suggested_materials": [
+      "rope fiber"
+    ],
+    "generated": {
+      "family": "61fc734af76956d332587ffa16d1e4a9541cfec0fa2f5eff9505e5b03370f584",
+      "materials": "cd68dc7dab2d5dee24d6b9bf4e9b1fa7633cf9a763b390c4206dda8e3ddace47",
+      "identity": "9259cfc725d082e922ee3472485e7fedf5ced55c623246cc4abde6babe731f5d",
+      "art_direction": "f81004bf6429d3a9463cf66c91e4750bf949eb1813ad0b9e27240b939b4d70df",
+      "preserve": "49d4f2603cf19b6e718b9c9e4923fd3abf9b579b0bb5f52c5d348249417c64e1",
+      "avoid": "7ef0806795cb4073065f3594cfc89dbdd1c363329ee161668e0e1d44eb16dee4",
+      "faces": "86a0ea94ab854a7892bdcc2780436a2fe09011ff5139d99534e641ecadfeafe6",
+      "shared": "d4a96b613c782ecb132672e4dc4863b9c12ca8c27fab0a1248dddd9a31de3820",
+      "uncertain": "e655b102bec60b96b54ed527c2129ad2ce24aa567cf2745e897cf336ec921573"
+    }
+  }
+}

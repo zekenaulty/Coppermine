@@ -10,6 +10,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+from recovery_stop import stop_and_verify  # noqa: E402
 import world_files  # noqa: E402
 from foldroom_hall import (BILL, BOX, CENTER, FEED, PLATE, PLAYER, PRODUCT, SERVER, CLIENT,  # noqa: E402
                            Room, contents, press, put, read, require)
@@ -87,8 +88,7 @@ class Trial(Room):
     def shutdown(self):
         self.s.disconnect()
         self.wait("logout", lambda: self.cmd("list").startswith("There are 0 "))
-        require("Saved the game" in self.cmd("save-all flush"), "flush")
-        self.r.stop()
+        stop_and_verify(SERVER, self.r)
 
     def saved_split(self, data, finished, *, replay=False):
         world = SERVER / "world"

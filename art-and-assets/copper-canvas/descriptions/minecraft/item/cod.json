@@ -1,0 +1,55 @@
+{
+  "asset": "minecraft:item/cod",
+  "name": "Raw Cod",
+  "family": "items.food",
+  "materials": [
+    "organic"
+  ],
+  "identity": "A raw cod viewed as a single inventory item sprite, angled slightly up-right with the head at the upper right and the tail tapering toward the lower left. Keep the fish’s compact oval body, pointed tail, small dorsal fin, pale belly highlight, and darker back-and-fin silhouette that make it read instantly as cod.",
+  "art_direction": {
+    "composition": "Paint it as a simple whole fish with chunky faceted body planes, a narrow tail, and a small raised back fin. Preserve the clean cut-out silhouette and the gentle diagonal tilt without adding any garnish, container, or extra anatomy.",
+    "palette": "Muted sandy beige and tan with a warmer brown back, a pale cream highlight along the upper body, and a darker brown underside and tail edge. Keep the tones natural, lightly saturated, and softly varied rather than glossy.",
+    "details": "Use small stepped shadow shapes to describe the head, belly, and tail taper, with a few bright facets breaking up the body. The eye and mouth are only implied by the sprite’s tiny facial mark and shape, not by added detail.",
+    "character": "Fresh, plain, and slightly dry-looking, like a simple catch icon rather than a cooked food illustration. It should feel humble and natural, with a hand-painted voxel warmth.",
+    "rendering": "Keep the magenta transparency background out of the art and present the fish as a clean isolated sprite.",
+    "surface": "Use soft organic shading with slightly angular pixel facets, avoiding scales, fins, or whiskers beyond the sprite’s visible silhouette."
+  },
+  "preserve": [
+    "Single raw cod silhouette as one item icon.",
+    "Diagonal orientation with head upper right and tail lower left.",
+    "Small dorsal fin, pointed tail, compact body shape, and pale belly highlight.",
+    "No added props, container, plate, or cooked markings."
+  ],
+  "avoid": [
+    "Do not turn it into a whole fish scene or add water.",
+    "Do not add extra fins, scales, or realistic anatomy not supported by the sprite.",
+    "Do not change the item into a fillet, block, or mob drop shape."
+  ],
+  "faces": {
+    "minecraft:item/cod": {
+      "part": "entire item icon",
+      "direction": "A single raw fish sprite with a tan-beige body, darker brown back and lower edge, pale cream highlight on the upper mid-body, a small head at the upper right, and a tapered tail at the lower left. The sprite shows no opening or glass, only the fish form with its fin and body shading."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "e9e88e2ef47d331957a30bd9cf2202221e58ac68c04e3ddc5dc66a57a561ab8e",
+    "suggested_materials": [],
+    "generated": {
+      "family": "eb328c80b2b4dc64099bf4dd055eb8b728ef6b2b590117e117bea7673a0a96d1",
+      "materials": "2ad15e2361d7e15e21eea0c46223c7ed112e77afa6196affed26e0d8bd363dc7",
+      "identity": "c2fd1880a0ddda551aacf317a276477bb485ff4862844f48ab841799f00e6b75",
+      "art_direction": "f56aab2a628484912a7d8074c5e4eba03053943c054148a1037691051045fc9c",
+      "preserve": "6ba7722a59ad96e91bbd9015e12f503245cd004e7ba970e4358bb41c5fd253fe",
+      "avoid": "6ef657d9eb74b8deef14bab8d708e45af88b0af7221e42570d1b13a63cf68d7d",
+      "faces": "2fcc2fbea96c98cd104523e18fbfaccad988e1a289a27313795eac643b3a84ce",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

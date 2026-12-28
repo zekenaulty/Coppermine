@@ -1,0 +1,59 @@
+{
+  "asset": "minecraft:entity/decorated_pot/friend_pottery_pattern",
+  "name": "Friend Pottery Pattern",
+  "family": "architecture.models",
+  "materials": [
+    "fired_clay"
+  ],
+  "identity": "A decorated pot side overlay carrying the Friend pottery pattern, centered on the pot body and built from a simple symmetrical emblem with a broad band above and below. It leaves the rest of the side empty so the base pot shows through around it.",
+  "art_direction": {
+    "composition": "Paint it as a flat pottery inlay with a warm terracotta emblem and a darker central symbol, using the pot’s curved side only as the stage for the pattern. Keep the motif bold, square-edged and readable at arm’s length, with quiet empty pixels around the shape.",
+    "palette": "Muted clay reds and brownish terracotta, with a slightly darker core and lighter tan accents along the top and bottom bars.",
+    "details": "The design reads as a compact sign-like face: a horizontal cap near the top, a thick bar across the middle, and a short vertical stem descending from it. The edges should feel hand-painted and slightly chipped, but the pattern itself stays clean and centered.",
+    "character": "Friendly and ceremonial, like a modest emblem pressed into sunbaked clay rather than a picture scene. It should feel handmade, sturdy and a little archaic.",
+    "opacity": "Keep the overlay opaque where it paints, and leave all other pixels transparent.",
+    "shape_language": "Use squared, blocky contours with gentle asymmetry from brushwork, not decorative filigree."
+  },
+  "preserve": [
+    "This texture is an overlay for the decorated pot side, not a full pot texture.",
+    "The motif is centered and symmetrical overall.",
+    "The broad top and bottom bands, middle bar, and short central stem must stay recognizable.",
+    "Transparent space must remain around the pattern."
+  ],
+  "avoid": [
+    "Do not add extra symbols, text, or borders beyond the observed motif.",
+    "Do not turn it into a scene, face, or full vessel illustration.",
+    "Do not fill the whole square; the blank pixels are part of the design."
+  ],
+  "faces": {
+    "minecraft:entity/decorated_pot/friend_pottery_pattern": {
+      "part": "side pattern",
+      "direction": "A centered terracotta emblem made of a broad upper band, a thick middle bar, and a short vertical stem beneath it, with darker inner shading and lighter clay accents. The rest of the sprite stays transparent, since this is only the overlay pattern on the pot side."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "Whether the central emblem is intended as a stylized person, tool, or friendship mark is ambiguous; keep it abstract and emblematic."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "c6aa27272dcb34bff4bce5d7635690d74e36425e0dbf9020c55b7c8ee7dc1f85",
+    "suggested_materials": [
+      "terracotta"
+    ],
+    "generated": {
+      "family": "ce3c7fe53f8ce5a9de11a0c8a7cecc39a27d88fd447c072d6413db182e3b8857",
+      "materials": "f3f163973ee992972bdcbaca26f3e2b9fc2176e66498d13dbaba595bee65016b",
+      "identity": "b46a9f016ae25f76d93293f189d947e93a1a6713e71741d74150a05b1baa6518",
+      "art_direction": "1b777a1d211f5409335abcc64c3c02426d989a43a2b62d20a82bf5646d7a5e19",
+      "preserve": "e8195938505f53401a089e374af1fafe275fa7d531bff710db12cdfa1a2475c4",
+      "avoid": "70c016f8133b44b59368cdfbc2c58b71bcf0d902b5423092740325459e07aeba",
+      "faces": "45e422e82407599f5a43234a1fe47159b8bafd1a1597a375c5f062f1a818919f",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "61bbd55a83b0784498a5c1088b24145b9076f3663161cbfb4fd0bbf9d8d71435"
+    }
+  }
+}

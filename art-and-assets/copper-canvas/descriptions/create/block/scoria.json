@@ -1,0 +1,56 @@
+{
+  "asset": "create:block/scoria",
+  "name": "Scoria",
+  "family": "terrain.rock",
+  "materials": [
+    "netherrack",
+    "stone"
+  ],
+  "identity": "A scoria block: a solid volcanic stone cube with no openings, fittings, or special face features beyond its rough natural surface.",
+  "art_direction": {
+    "composition": "Build a dense, blocky stone surface from irregular chunky facets and soft pixel clusters, keeping it read as a natural rock tile that repeats cleanly in all directions. Let the surface feel porous and uneven rather than layered or constructed.",
+    "palette": "Deep umber, brown-red, and plum shadows with muted smoky taupe and a few warmer rust-brown lifts on the exposed planes.",
+    "details": "Use broad broken patches and small angular blocks to suggest volcanic clinker, with darker pockets tucked between larger masses and only subtle value shifts. Keep the texture quiet and even, with no cracks that imply a manmade seam or any strong directional striation.",
+    "character": "Heavy, dry, and basaltic, with a dark molten-afterglow mood cooled into earthbound rock.",
+    "surface_rhythm": "Favor scattered chunky forms and soft-edged cavities, so the block reads as porous scoria rather than smooth stone.",
+    "lighting": "Keep the lighting flat and neutral, using only small contact shadows inside the deepest pits."
+  },
+  "preserve": [
+    "Solid cube block with a continuous all-over rock texture.",
+    "No openings, hardware, borders, or distinct top/bottom/side features.",
+    "Rough porous volcanic appearance that stays recognizable as scoria."
+  ],
+  "avoid": [
+    "Any metallic sheen or visible mineral crystals.",
+    "Brick-like courses, carved seams, or manufactured paneling."
+  ],
+  "faces": {
+    "create:block/palettes/stone_types/scoria": {
+      "part": "entire block surface",
+      "direction": "A mottled volcanic skin of dark brown-red and plum stone with irregular chunky patches, shallow pits, and soft-edged porous gaps across the full tile."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "b2936605195ada1b2815db4ec6c2b3e359671db869f4615f6a5746a5f758ffca",
+    "suggested_materials": [
+      "volcanic_rock"
+    ],
+    "generated": {
+      "family": "add9af30e553a96e1e8123e64fe634a18e826222871306fe5128db4339de9f24",
+      "materials": "f0e243c4125b1320a86483b8964b0bce86733d2fa7cd30c4d6c631124dbb97b1",
+      "identity": "276aae10ea47e38a75ca49fdf31b76dd0da31d586cb2078ac9c3d058294e0843",
+      "art_direction": "54180d227387f6e975bdac7bcf60e4c60aaf3c026b509225c0b0afabf78f393a",
+      "preserve": "406bde4fae16e59d1d012959030371f949cc666e5d436afb2bc32248ddfefcfa",
+      "avoid": "7f4a903615c536db436f35e09be2098f846bb09d90f3fa5f29adefb92e960534",
+      "faces": "220d12af9bc35a6648399059f0028c5d6057cde7c50aaf5373f131448381e348",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

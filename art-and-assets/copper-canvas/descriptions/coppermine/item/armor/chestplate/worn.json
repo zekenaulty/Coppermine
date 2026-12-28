@@ -1,0 +1,55 @@
+{
+  "asset": "coppermine:item/armor/chestplate/worn",
+  "name": "Worn",
+  "family": "items.wearables",
+  "materials": [
+    "forged_iron"
+  ],
+  "identity": "A small worn chestplate icon shown as a mostly empty silhouette with only two dark armor marks: one taller rectangular patch in the upper-left area and one smaller square patch below and right of center. The rest of the sprite is transparent, so the item reads as a minimal damaged armor state rather than a complete plated vest.",
+  "art_direction": {
+    "composition": "Keep the sprite sparse and iconic, with the two opaque armor fragments floating on transparency and no added trim, straps, or symmetry. Let the shapes feel like torn or scuffed plate remnants with crisp voxel edges and a slightly uneven worn finish.",
+    "palette": "Deep cool graphite with small silvery wear accents, using a restrained, dim metal tone against full transparency.",
+    "details": "Paint the upper-left mark as the larger surviving chestplate plate, blocky and vertical, and the lower central mark as a separate smaller worn fragment. Both should feel like dark metal remnants with subtle edge shine, not holes or symbols.",
+    "character": "Gritty, damaged, and utilitarian, like an armor piece that has lost most of its surface to hard use.",
+    "finish": "Use matte dark iron planes with only a few bright worn edges so the silhouette stays readable at inventory size."
+  },
+  "preserve": [
+    "Transparent background.",
+    "Two separate opaque dark armor marks only: one upper-left taller rectangle and one smaller lower-center square.",
+    "Overall item remains recognisably a worn chestplate armor icon."
+  ],
+  "avoid": [
+    "Any extra armor panels, straps, rivets, or decorative markings.",
+    "Filling in the empty space with background color or glow.",
+    "Making the sprite symmetrical or fully outlined as a complete chestplate."
+  ],
+  "faces": {
+    "coppermine:item/armor/chestplate/worn": {
+      "part": "the upper-left surviving chestplate plate",
+      "direction": "front view icon area"
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "d20e4be11fb417061140ad67d0c5f4ac8ae53fbd1936d60e514640b11a43410f",
+    "suggested_materials": [
+      "worn_iron"
+    ],
+    "generated": {
+      "family": "103f7b3004ce74de2560201db235fcfa4ff148c297e21cc9bf2ace145c284740",
+      "materials": "2dd9c795d65e460a202a8f58d60957f0708873dcd517ee8baac110e85fc2bfe5",
+      "identity": "a36d0fb238303d0eb758973dfabf708a70a42632f0a3f0fea0086463c70ec8fd",
+      "art_direction": "1e18c934b26ab569b99943d1464eb66ec2c230f213794cdd27ce3af66bb88e2c",
+      "preserve": "629b6413960d0be6dfe4e44a3ee3b6fe4d8822439c8d10399b056335b1edbfb9",
+      "avoid": "2cbfa36765dd7765a45a5ecb78dfd9f4fc0101b2b52b3dbcb9b66af9fffe0a3b",
+      "faces": "7152412de0b32935e7fd3e65d4152f4d4659c6381c9b2270f5d87d106dc9f3b7",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

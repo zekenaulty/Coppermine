@@ -1,0 +1,62 @@
+{
+  "asset": "create:block/toolbox/black",
+  "name": "Black",
+  "family": "architecture.furnishing",
+  "materials": [
+    "stained_timber",
+    "brass",
+    "leather"
+  ],
+  "identity": "A black Create-style toolbox, a compact rectangular storage chest with a hinged lid and front latch details. It reads as a utilitarian hand-carry work box with a dark body, warmer wood-toned panels, and bright brass fittings.",
+  "art_direction": {
+    "composition": "Keep the blocky toolbox silhouette with the lid on top, the main box below, and the small fitted front hardware centered on the body. Emphasize stacked panels and inset seams rather than depth, with crisp orthographic edges and a few bold shadow blocks.",
+    "palette": "Near-black stained timber forms the bulk of the box, warmed by muted brown side panels and restrained honeyed accents. Brass fittings punctuate the design with small bright highlights, while any dark trim stays soft charcoal rather than pure void.",
+    "details": "Paint the lid as a dark fitted cap with two small brass corner fixtures and subtle panel breaks. The front should show a warm inset panel on one side and a narrow central latch/handle assembly on the other, with lower banding and a compact base that keeps the box feeling sturdy and hand-made.",
+    "character": "Practical, rugged, and slightly refined, like a well-kept mechanic's storage box from a steam workshop. It should feel heavy, reliable, and engineered without losing the warmth of a crafted object.",
+    "surface_treatment": "Use fine wood grain and softened wear on the edges, with darker joints and tiny scuffs where hands would grip it.",
+    "metalwork": "Keep brass trim small and intentional, with bright touched edges and deeper amber in protected recesses."
+  },
+  "preserve": [
+    "Rectangular toolbox silhouette with a lid over a lower box.",
+    "Small brass fittings at the lid corners.",
+    "Front hardware placed on the body, with the main latch/handle area centered and clearly readable.",
+    "Dark body with contrasting warmer panel areas.",
+    "No extra openings, drawers, or side ports beyond what the sprite shows."
+  ],
+  "avoid": [
+    "Do not turn it into a chest, barrel, or drawer cabinet.",
+    "Do not add straps, hinges, or handles where the original sprite does not show them.",
+    "Do not introduce extra labels, symbols, or decorative motifs.",
+    "Do not make the body glossy or plastic-smooth."
+  ],
+  "faces": {
+    "create:block/toolbox/black": {
+      "part": "top lid",
+      "direction": "A dark rectangular lid panel with two small brass corner fittings and a narrow central seam, painted as a sturdy fitted cap over the box."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The exact material of the dark body is ambiguous; it may read as stained timber or leather-wrapped wood in the sprite.",
+    "The front fitting could be interpreted as a latch, clasp, or handle plate rather than a true lock."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "68b6af1decedfb91239cd7e6c3167e797747c1c1296d980f59c48ffa5a232294",
+    "suggested_materials": [],
+    "generated": {
+      "family": "17837a35074f38e88a6859f21b9b105f5018f21b9c7dc14030f62dc2ee160480",
+      "materials": "2d41940e2bae9d70989ac0b8b06fa5a7cf983c2ff730d52ee26fd92c763065bf",
+      "identity": "34aea0cfc3e05544c9fc1c44c9a815a33fc7bba3c2ade7562e0efb69d7ec8d34",
+      "art_direction": "067a85c65cb51e8e134fa8148acc4b6c75db3ea167412235f66982c98608c642",
+      "preserve": "d8d878a3938c7c625a39c6cdabf44fefcbef1606f6dc7a24d161f4405164ec31",
+      "avoid": "a7163a4fa4bddd2c5b45129b74428c143242de518edca77eb008549542871e2e",
+      "faces": "138d1c47105b3da0dd6644eadfc9b0d0c056cd11c1caff9871b8132ebe7b437f",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "d8be66c566af51983bfd02c8384c4d6d0b34fcc5de9ceed600451d3c9282e053"
+    }
+  }
+}

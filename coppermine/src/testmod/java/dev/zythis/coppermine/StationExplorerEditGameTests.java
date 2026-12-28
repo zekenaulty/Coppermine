@@ -402,10 +402,16 @@ public final class StationExplorerEditGameTests {
         try {
             NetworkRegistry.configureMockConnection(wire);
             var setup = ChannelAttributes.getPayloadSetup(wire);
-            Map<CustomPacketPayload.Type<?>, String> expected = Map.of(
-                    Snapshot.TYPE, "5", Apply.TYPE, "3", Request.TYPE, "4", Result.TYPE, "2",
-                    StationExplorerSupply.Cancel.TYPE, "4", StationExplorerSupply.Report.TYPE, "4",
-                    StationExplorerClipboard.Request.TYPE, "1", StationExplorerClipboard.Reply.TYPE, "1");
+            // Each version applies to all following registrations until the next version change.
+            Map<CustomPacketPayload.Type<?>, String> expected = Map.ofEntries(
+                    Map.entry(DrawerViewPayload.TYPE, "1"), Map.entry(Request.TYPE, "4"),
+                    Map.entry(Snapshot.TYPE, "5"), Map.entry(StationExplorerSupply.Cancel.TYPE, "4"),
+                    Map.entry(StationExplorerSupply.Report.TYPE, "4"), Map.entry(Apply.TYPE, "3"),
+                    Map.entry(Result.TYPE, "2"), Map.entry(StationExplorerClipboard.Request.TYPE, "1"),
+                    Map.entry(StationExplorerClipboard.Reply.TYPE, "1"), Map.entry(DrawerCountsPayload.TYPE, "2"),
+                    Map.entry(DrawerReserveViewPayload.TYPE, "1"), Map.entry(DrawerReservePayload.TYPE, "1"),
+                    Map.entry(StationChannelsMenu.Label.TYPE, "1"), Map.entry(StationChannelsMenu.Operate.TYPE, "1"),
+                    Map.entry(ProjectTableReturnPayload.TYPE, "1"), Map.entry(ProjectTableReturnClosedPayload.TYPE, "1"));
             expected.forEach((type, version) -> {
                 var registered = setup.getChannel(ConnectionProtocol.PLAY, type.id());
                 h.assertTrue(registered != null && version.equals(registered.chosenVersion()),

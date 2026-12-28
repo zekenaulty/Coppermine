@@ -1,0 +1,60 @@
+{
+  "asset": "minecraft:item/diamond_helmet",
+  "name": "Diamond Helmet",
+  "family": "items.wearables",
+  "materials": [
+    "crystal",
+    "andesite_alloy"
+  ],
+  "identity": "A front-on diamond helmet inventory icon with a broad rounded dome, lower cheek flares on both sides, and a dark open face cavity centered low. The silhouette is squat and symmetrical, with a small raised brow band across the top front.",
+  "art_direction": {
+    "composition": "Paint the helmet as a faceted crystal shell with a crisp pale highlight across the upper front and darker teal planes wrapping the sides and lower rim. Keep the face opening a deep near-black void and preserve the compact, blocky arcade-like silhouette.",
+    "palette": "Bright cyan and aqua crystal tones with a cool mint highlight, shifting to deep blue-green shadow and a nearly black interior opening.",
+    "details": "Use sharp angular facets and a few clean inked contour breaks to suggest a cut-gem surface rather than smooth metal. Keep the top band slightly brighter than the side cheeks, with tiny contact shadows tucked under the brow and along the lower edges.",
+    "character": "A sleek enchanted workshop helmet, more mineral than metal, with a polished but sturdy feel.",
+    "surface": "Make the crown read like a cut gemstone with simple planar reflections, not a glittery scatter.",
+    "opening": "The face cavity should stay wide, dark, and unadorned so the helmet reads clearly at inventory scale."
+  },
+  "preserve": [
+    "Front-on helmet icon",
+    "Broad rounded dome with side cheek flares",
+    "Central low face opening",
+    "Small raised front brow band",
+    "Symmetrical silhouette"
+  ],
+  "avoid": [
+    "Adding straps, horns, visor bars, or extra vents",
+    "Changing the face opening into a solid visor",
+    "Decorative patterns or runes",
+    "Perspective tilt or side view"
+  ],
+  "faces": {
+    "minecraft:item/diamond_helmet": {
+      "part": "inventory icon",
+      "direction": "A front-on helmet shell with a bright upper brow strip, broad cyan dome, darker side cheeks, and a large centered face opening left nearly black. The sprite reads as faceted crystal armor with clean planar highlights and no extra fittings."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "dd47f356f5901d2b258ac78a29c1bb240d75ad8940a1b5b52a5c0e7a7b940665",
+    "suggested_materials": [
+      "diamond"
+    ],
+    "generated": {
+      "family": "103f7b3004ce74de2560201db235fcfa4ff148c297e21cc9bf2ace145c284740",
+      "materials": "96ef49eb2aa9d678af4becc4738492ce8cd9abffa38e75fd297f0d9cc37d3b60",
+      "identity": "a3f03ec4ea6b77f67f90a8d19fc542827b974fc1069816bd379bbcc3f0cc88c1",
+      "art_direction": "b3b70f59f1a8d47007580bc17624c3fb2cb0e2b97e10179e2ba6b13bfee10326",
+      "preserve": "c1552bfc750b62fb54ddfb7aae07e75fd0c7553fceef5c1865bf86643417d8fa",
+      "avoid": "1d3445fb5ae12a3192ec2ae6496cb0b18bcd68353de85498e30e2212d2cff8b9",
+      "faces": "a984df1d03a2d2dd7f60f63ea719aa6c5493455dfa36703140acdb3455f9b82e",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

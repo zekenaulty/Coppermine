@@ -1,0 +1,57 @@
+{
+  "asset": "minecraft:entity/cat/cat_collar",
+  "name": "Cat Collar",
+  "family": "creatures.beasts",
+  "materials": [
+    "wool"
+  ],
+  "identity": "A narrow cat collar: a thin band that wraps the cat's neck, shown as a simple fitted strip with a small buckle-like highlight near one end.",
+  "art_direction": {
+    "composition": "A minimal neckwear overlay painted as one compact collar piece, straight and snug with no dangling tag or extra fittings.",
+    "palette": "Soft pale grey with slightly darker grey shading and a few quiet highlight strokes, kept very plain and readable.",
+    "details": "The sprite is almost entirely empty apart from the collar mark, which sits as a short horizontal band with a tiny raised detail near the upper left. It should read as lightweight fabric or padded cloth rather than metal, with gentle shading and no printed pattern.",
+    "character": "Plain, tidy, and domestic, like a simple pet accessory made to be instantly legible at a glance.",
+    "finish": "Keep the shape crisp and modest, with only a little tonal variation to suggest thickness."
+  },
+  "preserve": [
+    "A single cat collar accessory only.",
+    "The collar stays a short neck band with one small highlight/detail near the upper left of the sprite.",
+    "Large areas of empty transparency around the collar.",
+    "Its simple, front-facing inventory-sprite readability."
+  ],
+  "avoid": [
+    "Extra straps, bells, studs, tags, nameplates, or other added hardware.",
+    "Patterns, embroidery, or decorative motifs.",
+    "Turning it into a full garment or a metal collar."
+  ],
+  "faces": {
+    "minecraft:entity/cat/cat_collar": {
+      "part": "collar band",
+      "direction": "A short pale collar strip spanning the upper area of the sprite, with a tiny lighter accent near one end and the rest of the square empty around it. By part: body: A narrow neck collar overlay, painted as a simple pale band with slight thickness and one small bright detail, leaving the rest transparent.",
+      "tint": true
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "59e7d49f3e41896b7f571b0dd7f4736f04aa1464d2bc06e396ca31adb1eb2b02",
+    "suggested_materials": [
+      "cloth"
+    ],
+    "generated": {
+      "family": "a4d1af5678d290dd9740c18ac9340239288fc545c1303b06f291c5569d5febd5",
+      "materials": "3d3222707171738e85aacb6e316b1f413169d8937bf7e40250fd7884e9814d8e",
+      "identity": "38feb20e546f68e4281d4625e464167d469ffdc3b421af36c995a9dccabb1c5d",
+      "art_direction": "7901f65ac6db12eddd79837e80a99201bb39dc735db315ee797813f6058e27fd",
+      "preserve": "68a103f933aaf3224f4c694fb592882571d8ae3bd669432e96ba3c8e4d0487cf",
+      "avoid": "595c0cff1625be6f09954a04a25e1de31a862268b3eba735d8228acd37a49783",
+      "faces": "8ec85ae96c1431e687c5cf6101ab6b1a53afce0fd68765e9b9bcd4b10af37a3b",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

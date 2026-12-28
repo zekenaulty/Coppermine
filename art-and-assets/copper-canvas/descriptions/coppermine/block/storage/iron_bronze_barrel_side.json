@@ -1,0 +1,60 @@
+{
+  "asset": "coppermine:block/storage/iron_bronze_barrel_side",
+  "name": "Iron Bronze Barrel Side",
+  "family": "architecture.metal",
+  "materials": [
+    "brass",
+    "iron"
+  ],
+  "identity": "Side face of a barrel made from bronze and iron bands, with a bright central stave field and top and bottom rim bands. It reads as a storage barrel segment, not a full object, and the narrow corner staves stay at the left and right edges.",
+  "art_direction": {
+    "composition": "Paint the face as a flat barrel side: a large central panel of vertical staves framed by darker top and bottom hoops, with slim corner staves visible at both sides. Keep the silhouette blocky and symmetric, with the hoops and edge bands anchoring the shape.",
+    "palette": "Warm bronze-gold and dark iron-brown, with a lighter honeyed center and deeper umber edging. Use a few pale worn flecks on the metal trim and let the central wood read as a saturated magenta-tinted placeholder if following the source’s unusual hue, but keep the material feeling metallic and wooden through value and edge treatment.",
+    "details": "Show two horizontal metal hoops near the top and bottom, each with thicker dark edges and small pale rivet-like highlights at the corners. The center field should feel like broad barrel staves, while the side strips stay narrow and darker to imply the barrel’s curvature and frame.",
+    "character": "Sturdy frontier storage with a hand-worked, practical finish, slightly worn at the seams and braces. Keep the look bold and readable, like a compact engineering plate with strong contrast.",
+    "surface": "Use chunky planar shading and restrained contact shadows so the hoops stand out from the staves without adding depth beyond the sprite.",
+    "wear": "Add small scuffs and edge brightening on the metal bands, especially where hands would grip or straps would rub."
+  },
+  "preserve": [
+    "Single barrel-side sprite with no lid, opening, handle, or extra fittings.",
+    "Dark top and bottom bands spanning the width of the face.",
+    "Narrow vertical edge strips at left and right.",
+    "Large central rectangular stave area between the bands."
+  ],
+  "avoid": [
+    "Adding a spout, latch, or window.",
+    "Breaking the barrel into separate containers or stacked parts.",
+    "Changing the face into a full barrel top or front view."
+  ],
+  "faces": {
+    "coppermine:block/storage/iron_bronze_barrel_side": {
+      "part": "The full barrel side face, including the upper and lower hoop bands, the central stave field, and the narrow side edge strips.",
+      "direction": "A flat side panel with dark metal hoops across the top and bottom, a wide central body area, and slim vertical corner bands on both sides; paint the hoops as the dominant metal feature and keep the central panel broad and even."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The source sprite uses an unusual bright magenta fill for the central area; it may be a placeholder or atlas color rather than a final literal material color."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "fdfd86954b5c01ff93c01bdc6a8ecbc7848a1887bcd528a6898a1c89e784f106",
+    "suggested_materials": [
+      "bronze"
+    ],
+    "generated": {
+      "family": "23e1e3d8a77796d09f8c1cee376379cdc5aad19d13283131117c67701db738ed",
+      "materials": "5ea868271a316dcbd40a2622f85c38a63dcacc34a5142e26a3d43f6eadd64520",
+      "identity": "21f88597f33c149ff09c43613f49f8f9e2dcccd920cb2b113aff9f97a2f425e9",
+      "art_direction": "7616760648dd532df0a2814289b49f0a02264ee6675e2e2660bab52ca81590e6",
+      "preserve": "e66dd63193419cd9cd4b2938fe9150fc7a64cffb5fe7c1c3d8566ffa5700d221",
+      "avoid": "fbb7e06e19d41bfb6b6f65d4b6899d779a6b04398f4b79fbf62ac42d1a21235f",
+      "faces": "3f75667351f6403e1acece85e092f602033029a604867f6fe0614d331e85e063",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "07275886994a5b704b6de4a47b3ceeb5f1007bc6027c55c9639c116d00237398"
+    }
+  }
+}

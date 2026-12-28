@@ -1,0 +1,54 @@
+{
+  "asset": "create:block/bogey/particle",
+  "name": "Particle",
+  "family": "machinery.create",
+  "materials": [
+    "forged_iron",
+    "brass"
+  ],
+  "identity": "A small Create bogey particle component: a square metal core with a narrow top-and-bottom cap band and tiny pale corner nubs on the left and right edges. The sprite reads as a compact mechanical insert with a centered body and no openings or moving parts.",
+  "art_direction": {
+    "composition": "Paint it as a flat, centered metal plate with a darker inner field and brighter edge bands. Keep the layout strictly rectangular, with the top and bottom strips separate from the middle field and the side nubs confined to the outer edges.",
+    "palette": "Muted graphite iron with warm brass highlights, using deep charcoal shadows and small pale gleams on wear points.",
+    "details": "The central region should be a broad dark iron face with subtle faceted shading, while the top and bottom 2-pixel bands read as warm brass rails. The small edge nubs on the left and right should be pale metal accents that interrupt the dark side borders without becoming holes or fittings.",
+    "character": "Compact, sturdy, and finely machined, like a tiny bearing or spacer from a clockwork assembly.",
+    "lighting": "Use only small contact shadows and a gentle sheen; the brass bands should glow a little brighter than the body without any halo."
+  },
+  "preserve": [
+    "Square 16x16 silhouette with a centered dark middle field.",
+    "A top brass strip and matching bottom brass strip spanning the full width of the texture region.",
+    "Small light corner/edge accents on both left and right sides near the upper and lower corners.",
+    "No openings, text, symbols, or extra hardware."
+  ],
+  "avoid": [
+    "Do not add bolts, vents, seams that read like doors, or any circular socket.",
+    "Do not turn the center into a hollow frame or show perspective depth."
+  ],
+  "faces": {
+    "create:block/bogey/particle": {
+      "part": "bottom down",
+      "direction": "The bottom face is the central square plate end, a dark iron field framed by the surrounding edge treatment. It should look like a solid machined cap with soft tonal variation, not a cavity or emblem."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "7f2f0fde8106682fb27de4c7dec05e91ad50805c364a9ebeb840992edcb5896f",
+    "suggested_materials": [],
+    "generated": {
+      "family": "61fc734af76956d332587ffa16d1e4a9541cfec0fa2f5eff9505e5b03370f584",
+      "materials": "064e0562415c7e99779f0fd484e26bff56ef010ce5626c5ed5fb75581faaf0c6",
+      "identity": "7a1e46e2fff11a21747091adaf773a6a0839c64f105fd55eb5bb445243760cb9",
+      "art_direction": "2846482fe6926015be548644fad6f1d268e104390a175b2fcf411fe1a2e5e148",
+      "preserve": "2cd25fe7127248c9905ff691315285a43d2381855ccaace9d29d5bec5540c45d",
+      "avoid": "b23c5068c9fac1e9f41cc57bb54b4ce9f12852f814708e55ef34b4db56740f05",
+      "faces": "2573a99f0435f3f484900b697ed8e53ed007c35cc521ffe1b9473c543567f45f",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

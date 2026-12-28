@@ -1,0 +1,58 @@
+{
+  "asset": "coppermine:item/shotgun/core_iron",
+  "name": "Core Iron",
+  "family": "items.materials",
+  "materials": [
+    "iron"
+  ],
+  "identity": "A small iron core component for the shotgun item, shown as a few separate metallic fragments spaced across a transparent square sprite. The pieces are angled like tiny beveled shards, with no connected body, holes, or fasteners.",
+  "art_direction": {
+    "composition": "Paint the fragments as crisp, pale iron parts with hard chamfered edges and tiny worn highlights, leaving the surrounding space empty. Keep the layout sparse and asymmetrical, with each piece reading as a distinct component rather than a single assembled object.",
+    "palette": "Cool grey iron with bright silvery edges and soft graphite midtones, set against transparency.",
+    "details": "Show three small iron shapes: one short L-like piece near the lower left, one compact bent shard near the center, and two tiny separated tabs in the upper right area. Use a simple hammered-metal look with clean highlights and no extra markings, glow, or openings.",
+    "character": "Compact, mechanical, and utilitarian, like precision-cut core fittings laid out for assembly.",
+    "spacing": "Keep the fragments well separated and floating in the empty square, preserving their exact scattered placement.",
+    "rendering": "Use bold local shadow shapes and thin inked edges so each shard reads clearly at item scale."
+  },
+  "preserve": [
+    "Transparent background",
+    "Three separated iron fragments",
+    "Lower-left fragment shape and placement",
+    "Center fragment shape and placement",
+    "Two tiny upper-right fragments",
+    "No text, border, or added hardware"
+  ],
+  "avoid": [
+    "A continuous object body",
+    "Extra bolts, seams, or sockets",
+    "Any background fill",
+    "Perspective or depth beyond flat item art"
+  ],
+  "faces": {
+    "coppermine:item/shotgun/core_iron": {
+      "part": "the lower-left shard",
+      "direction": "inventory sprite; lower-left region"
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "419af9a87894f08dc2c9e94681dece52c8bee909d70ffdf007568c495eecf5ba",
+    "suggested_materials": [],
+    "generated": {
+      "family": "e88d53dd0f2c744db39f1e1f78b4f431256ef1acdae1b6a531a5ed8beca21e29",
+      "materials": "856432cc663923a7e5e5abc4d782bd6060925d6329e1c77787faa31ba9388e6d",
+      "identity": "a22c643ccc46182246947a45a6d5305d207cf69162d1613c54c2c5e06ed5ec40",
+      "art_direction": "c2fd1cd6e39fbef4aa620ff7c74725ecc6b516b88ebb0f3261560454cfa13148",
+      "preserve": "ba4ce32b5c12fc0f3e77c5ba4e673261ed99e01b33600c0e7441e20d2509d5a9",
+      "avoid": "a1b2b740eb85a63a8d77eb1e9f8065f4ce00ba62d24e3f3e2cd202e0e82dc4af",
+      "faces": "8953dc0e3f5645e307469da2913153dac1b9780c34f6e0e37d707c64adeedacf",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

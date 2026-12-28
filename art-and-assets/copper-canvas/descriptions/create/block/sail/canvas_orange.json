@@ -1,0 +1,54 @@
+{
+  "asset": "create:block/sail/canvas_orange",
+  "name": "Canvas Orange",
+  "family": "architecture.cloth",
+  "materials": [
+    "wool"
+  ],
+  "identity": "A square orange canvas sail panel stretched flat, with a broad plain center and slightly darker reinforced margins on all sides. It reads as a single taut cloth sheet rather than a framed object.",
+  "art_direction": {
+    "composition": "Keep the image as a near-uniform cloth square with subtle tonal blocks for folds and seam reinforcement, using a simple rim-and-center structure. The corners and edges should feel tensioned and stitched, while the middle stays open and quiet.",
+    "palette": "Warm tangerine orange with muted amber shadows and a few softer golden highlights. Use gentle value shifts rather than pattern, so it feels sunlit and fabric-like.",
+    "details": "Show faint weave and soft panel shading, with darker stitched-looking edge bands and small blocky fold accents where the cloth is pulled. The face should remain flat and readable, with no emblem, hole, or hardware.",
+    "character": "Bright, sturdy, and workmanlike, like a practical sail catching clear light. The mood should be simple and energetic rather than decorative.",
+    "surface": "Let the center be the smoothest area, with only slight pigment variation and broad calm planes.",
+    "edges": "Make the perimeter feel marginally thicker and more worn, as if bound or reinforced for tension."
+  },
+  "preserve": [
+    "Square sail silhouette filling the full texture.",
+    "Plain central cloth field with reinforced-looking border structure.",
+    "No openings, fittings, symbols, or added attachments."
+  ],
+  "avoid": [
+    "Emblems or printed motifs.",
+    "Ropes, grommets, rings, or poles.",
+    "Deep wrinkles or heavy drapery."
+  ],
+  "faces": {
+    "create:block/sail/canvas_orange": {
+      "part": "full sail panel",
+      "direction": "A single orange cloth square with a quiet center, darker edge reinforcement, and subtle blocky shading that suggests tension across the fabric. It shows no opening or hardware, only the sail surface itself."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "ba03c46c8beb31a9958631bcbd7e797c22f76444d9740b6b867d054adfa96794",
+    "suggested_materials": [],
+    "generated": {
+      "family": "241630097185f43f9b116f6d3405095cbc80d5be595ddac1fa8448d392bc3266",
+      "materials": "3d3222707171738e85aacb6e316b1f413169d8937bf7e40250fd7884e9814d8e",
+      "identity": "0753592884c676b22b9ce9eb4c7fac5ac214576acbcb6bf93f99e92f43d44807",
+      "art_direction": "77d42cd736f6f51dbb71a21a505806f37be1118a541a7a694a4001612bb2af7a",
+      "preserve": "902c132612b11f703631756730db4996246810a8ce784ad2a432fbb723ee1e5b",
+      "avoid": "9572f6d08ecca7c629039cec2365745b8701ce62adcc2424b461d6d158f59e12",
+      "faces": "b6144c85aa4faa3fa55353e6355d28336c1819e43ca68e92ae4efb96682a49c4",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

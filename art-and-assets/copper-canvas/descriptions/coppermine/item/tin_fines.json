@@ -1,0 +1,58 @@
+{
+  "asset": "coppermine:item/tin_fines",
+  "name": "Tin Fines",
+  "family": "items.materials",
+  "materials": [
+    "iron",
+    "andesite_alloy"
+  ],
+  "identity": "A small inventory pile of tin fines: several irregular metallic chips and flakes scattered in a loose cluster, with separate pieces spaced apart against transparency. The silhouette is a handful of tiny angular fragments rather than one solid object.",
+  "art_direction": {
+    "composition": "Paint each fragment as a few faceted metal chips with hard edges, varied sizes, and slight overlap where pieces touch. Keep the cluster airy and uneven, with no container or supporting ground.",
+    "palette": "Use pale tin-grey with cooler graphite shadows and a few brighter worn rims, keeping the tones subdued and metallic. Let the transparency breathe around the pieces so the cluster reads clearly at small scale.",
+    "details": "The sprite shows five main fragments: a long top chip, a bright left chip, a central broken shard, a right-hand shard, and a tiny stray piece near the lower left. Each chip should have a compact highlight and a dark underside, like freshly broken metal filings catching light.",
+    "character": "Make it feel coarse, utilitarian, and a little unfinished, like raw workshop byproduct rather than a polished ingot. The look should be crisp and mechanical, with angular facets and no decorative shaping.",
+    "readability": "Preserve the scattered arrangement and the clear separation between pieces so the item stays legible at inventory size."
+  },
+  "preserve": [
+    "Transparent background with only the mineral fragments visible.",
+    "Loose scattered cluster of multiple separate pieces.",
+    "Overall tiny, irregular, broken-chip silhouette rather than a single lump."
+  ],
+  "avoid": [
+    "Do not add a sack, tray, ore rock, or any container.",
+    "Do not turn the pieces into rounded nuggets or a crafted ingot.",
+    "Do not add text, labels, or extra symbols."
+  ],
+  "faces": {
+    "coppermine:item/tin_fines": {
+      "part": "inventory icon",
+      "direction": "The whole item sprite: a scattered pile of tiny tin fragments, with one larger broken strip near the top, brighter chips on the left and right, and a small stray piece below. Paint each fragment as a separate metallic flake with hard facets and clear gaps between them; the magenta background is transparency, not part of the object."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "Whether the material should read as pure tin or a tin-rich alloy; the sprite is very small and abstract."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "e99bc4a5af44de080b61950c7d444ccd2224c46b23108819bfe88925be69af3b",
+    "suggested_materials": [
+      "tin"
+    ],
+    "generated": {
+      "family": "e88d53dd0f2c744db39f1e1f78b4f431256ef1acdae1b6a531a5ed8beca21e29",
+      "materials": "532011347486758a892b74f17f00dddc2c4f1b1d62e70d1899d34f61bfa848d5",
+      "identity": "779a28033ee74a9b1575d32c7ed720d72cab5ea238a8412b0871f848a4c8e95a",
+      "art_direction": "f8f9233091f8382935ebf149902df42df2760c5dedbc5d1b753b54d0965f589e",
+      "preserve": "e3b1c6f6134843654d41378cd2cbf49fb527b5bb622c5f17f4f1ce1e4ebec9fe",
+      "avoid": "9f37d8c3489eaa2032c2be89e412a334e10fb63fe7e7f2f5314b321c98d52d56",
+      "faces": "cc51bbcc210b4a5898b6d688389b50c96c510f796504d1b5c71696ebe6cf9a62",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "f859391433ba5c807950b241ef408871a124cd2ea3daedf45295a10fd4ed7021"
+    }
+  }
+}

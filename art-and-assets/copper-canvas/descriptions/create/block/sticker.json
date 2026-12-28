@@ -1,0 +1,77 @@
+{
+  "asset": "create:block/sticker",
+  "name": "Sticker",
+  "family": "mechanisms.redstone",
+  "materials": [
+    "stone",
+    "andesite_alloy",
+    "redstone",
+    "brass",
+    "glass"
+  ],
+  "identity": "A small square Create sticker block that reads as a pasted label or adhesive plate on a machine face, with a central mounting area and separate powered state.",
+  "art_direction": {
+    "composition": "Keep the block as a flat square panel with distinct top and lower regions, and preserve the separate side sprites that show the sticker face in idle and powered states. The main face should still feel like a machine-applied placard rather than a full block with depth.",
+    "palette": "Muted machine greys with a little warm tan on the top trim, plus a small red powered accent in the active version. Use restrained contrast and a crisp industrial finish with only tiny highlights on edges.",
+    "details": "The main sprite is a square, grey mechanical sticker surface with a central inset area and a thin upper strip, while the side sprites are simple dark grey plates with a narrow top band and a centered power detail. The powered side version swaps that center detail for a brighter red glow-like mark, but nothing else about the silhouette changes.",
+    "character": "Plain, utilitarian, and slightly engineered, like a compact control decal made for a clockwork device. It should feel precise and readable, with only a small pulse of energy when powered.",
+    "surface_treatment": "Paint the sticker body as matte metal-stone with shallow beveled geometry, not as printed paper or fabric.",
+    "powered_state": "Make the powered variant visibly active through the central red element alone, keeping the rest of the face identical."
+  },
+  "preserve": [
+    "Square sticker block silhouette.",
+    "Separate idle and powered side textures.",
+    "Central inset element on the main sticker face.",
+    "Top strip on the main sprite and upper band on the side sprites.",
+    "No extra openings, hinges, handles, or ports."
+  ],
+  "avoid": [
+    "Any readable text, iconography, or logo.",
+    "Adding depth beyond the block's original flat sticker-like form.",
+    "Turning the side sprites into different objects or adding new hardware."
+  ],
+  "faces": {
+    "create:block/sticker": {
+      "part": "main sticker face",
+      "direction": "A square grey machine sticker with a tan upper strip, a bordered central inset on the lower-left atlas region, a bright green square on the lower-right atlas region, and a narrow top-edge strip region for the thin cap. The face is flat and label-like, with the inset and trim painted as separate parts rather than a single image."
+    },
+    "create:block/sticker_side": {
+      "part": "side sticker idle",
+      "direction": "A compact dark grey side plate split into an upper dark band and a lower lighter body, both showing the same blocky mechanical sticker material. The center remains inactive and dark, with no opening or extrusion."
+    },
+    "create:block/sticker_side_powered": {
+      "part": "side sticker powered",
+      "direction": "The same side plate layout as the idle version, but with the center detail shifted to a brighter red powered mark inside the lower body. The rest stays dark grey and unchanged so the active state reads at a glance."
+    }
+  },
+  "shared": [
+    "minecraft:block/piston_bottom",
+    "minecraft:block/piston_inner",
+    "minecraft:block/piston_side"
+  ],
+  "uncertain": [
+    "The main face may be read as a layered panel with a recessed center, but its exact function is abstract rather than literal."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "4818e053b3f5c7535ea18e8789d7a863d3ae2d86f430093afad5639719ec896a",
+    "suggested_materials": [
+      "adhesive",
+      "rubber"
+    ],
+    "generated": {
+      "family": "7c055a1d8651cc24599ef889ba5934f9b584e8524a14e478f0828d4ecde09d06",
+      "materials": "d97f615c31bf98bfa7e27c94e11da7362627f06b9e7c723f01733b64a387e258",
+      "identity": "a6779963e181bde340b96c7066b8cade04e2ccc4db1398e7e1650eab43fbbe82",
+      "art_direction": "114ec922c1a171398981bc58ff2deab147b45ae10b6e325d022e971e8986738c",
+      "preserve": "61789a7f22ace096ffb50641f07789feff6c661eaa7004ef5c38cab7315f0d55",
+      "avoid": "d03fdeaef708e12714fd6ad425114db9577688313a782b26ce884018f00f93b9",
+      "faces": "b5dcefd06d5e053e16e348dac937e10e3e62f47272fb0707a6259fac2102504e",
+      "shared": "ed7a3b02409c38f26a7f1d34017cd857cb2851e09e04410cbee6d92802f44124",
+      "uncertain": "40014d186078d2cd908696acdcb32d2dedb2baf2bab101b4f6f0acbea230c690"
+    }
+  }
+}

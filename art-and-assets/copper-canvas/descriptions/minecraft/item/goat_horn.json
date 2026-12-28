@@ -1,0 +1,59 @@
+{
+  "asset": "minecraft:item/goat_horn",
+  "name": "Goat Horn",
+  "family": "items.goods",
+  "materials": [
+    "forged_iron",
+    "stone"
+  ],
+  "identity": "A curved goat horn inventory icon, shown as a single horn with a thick base at the left, a narrowing middle, and a hooked tip curling up to the right. It is an isolated object on transparent space, with no extra fittings, seams, or secondary parts.",
+  "art_direction": {
+    "composition": "Paint it as a compact, weighty horn with chunky faceted shading and a slightly irregular taper, keeping the left base blunt and the right end hooked upward. The silhouette should read immediately as a horn even at small size, with bold shadow blocks under the curve and a lighter edge catching along the upper arc.",
+    "palette": "Use a restrained charcoal-to-slate range with pale grey highlights and soft warm-grey midtones, plus slightly darker smoke-toned recesses. Keep the overall look muted and utilitarian, as if weathered by use rather than polished.",
+    "details": "Show a solid horn surface with subtle banding and blocky facet turns along the bend, while preserving the stepped pixel rhythm of the original sprite. Give the base a heavier, cut-looking mass and let the tip feel thinner and sharper, but do not add holes, bindings, or metal hardware.",
+    "character": "Make it feel rugged, trophy-like, and a little ancient, more carved and storied than shiny. The finish should be matte with small bright nicks on corners, like worn mineral or antler darkened by handling.",
+    "lighting": "Keep lighting even and front-facing, with only small local contact shadows where the curve tucks under itself."
+  },
+  "preserve": [
+    "Single horn silhouette with the broad base on the left and the hooked tip on the right.",
+    "No openings, sockets, straps, or separate attachments.",
+    "Distinct bend through the middle and a slightly upturned end.",
+    "Transparent empty background around the object."
+  ],
+  "avoid": [
+    "Metallic polish or brass-like shine.",
+    "Symmetrical, straight, or segmented tube shapes.",
+    "Any decorative carving, runes, or added fittings."
+  ],
+  "faces": {
+    "minecraft:item/goat_horn": {
+      "part": "full item silhouette",
+      "direction": "A single curved horn body with a blunt left base, a thick middle bend, and a narrowing right tip that hooks upward, shaded as one continuous object with dark lower mass and lighter upper facets."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "Whether the source horn material should read more bone-like or more keratin-like; keep the look in a neutral in-between zone."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "1696abd8152d11577c1c0a39653b0e6bbeeb6dfe4e40411cc90db279183a172d",
+    "suggested_materials": [
+      "horn"
+    ],
+    "generated": {
+      "family": "8142ae713c28a08935652aaa62d5eb50946115cd67cc060f8a40bb7a3c0d728c",
+      "materials": "1d981ac1b98ad8e24af8b0358efb91d4e2bf3f164504e631749344df89b76bef",
+      "identity": "16e3b028bc660f179dbe997a67bcafd17e0045080754f6418824409854b04fba",
+      "art_direction": "9fa4970b6c04bc1c6bf60aff74fa5130569eb491d767f7e25f7f475fb59e38a8",
+      "preserve": "c548c6e98849cf133cd2cc2bc3cf242ad03d73b6f17f0569c1eabeed891ad429",
+      "avoid": "7ffe4e68e6c96711438c7cfa05bf8a1d7a8a34a3e3c3dd7106880ac57efe902b",
+      "faces": "064593782e3f9e074c866aeff2663c1a23fadbb32f68f7a39ca022536b710f25",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "6296db516ef9169e01032081ed23414ef017d59215662a57c5c764a87697b36e"
+    }
+  }
+}

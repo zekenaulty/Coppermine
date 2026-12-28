@@ -1,0 +1,62 @@
+{
+  "asset": "minecraft:block/muddy_mangrove_roots",
+  "name": "Muddy Mangrove Roots",
+  "family": "flora.wood",
+  "materials": [
+    "bark",
+    "soil"
+  ],
+  "identity": "A block of muddy mangrove roots, with the side texture showing dark root bark streaked with mud and the top texture showing a dense tangle of roots and muddy surface. It reads as a natural root mass rather than a carved wood block, with no openings or hardware.",
+  "art_direction": {
+    "composition": "Paint it as interlaced root ridges and muddy seams, using strong diagonal root bands against quieter dark recesses. Keep the forms compact and chunky, with the root structure implied by repeated furrows and broken patches rather than a single trunk shape.",
+    "palette": "Deep umber, damp brown, muted clay, and near-black blue-grey shadow with a few warmer ochre-brown root highlights.",
+    "details": "The side sprite should feel like vertical root growth and packed mud clinging between bark plates, while the top sprite should read as a tangled mat of roots crossing in multiple directions. Use coarse bark furrows, irregular soil stains, and small shadow pockets to separate the root strands without introducing any new objects.",
+    "character": "Heavy, wet, and swamp-grown, with a rough organic texture that suggests weight and damp decay.",
+    "surface_finish": "Keep the surface matte and earthy, with only slight moist-looking deepening in the recesses.",
+    "readability": "Preserve clear contrast between root bands and muddy gaps so the block remains legible at a glance."
+  },
+  "preserve": [
+    "Block-shaped cube silhouette.",
+    "Side face shows mostly vertical root-and-mud striations.",
+    "Top face shows a tangled root network across the full square.",
+    "No openings, seams, or constructed fittings."
+  ],
+  "avoid": [
+    "Do not make it look like planks, stone, or metal.",
+    "Do not add leaves, vines, flowers, or surface ornament.",
+    "Do not create a hollow center or visible cavity."
+  ],
+  "faces": {
+    "minecraft:block/muddy_mangrove_roots_side": {
+      "part": "side root face",
+      "direction": "A dark vertical field of muddy roots, with long bark-like bands running downward through packed earth and narrow shadowed gaps between them. The sprite should feel like layered root plates coated in silt, with no opening or inset detail."
+    },
+    "minecraft:block/muddy_mangrove_roots_top": {
+      "part": "top root cap",
+      "direction": "A dense overhead tangle of root strands crossing in broad blocks over muddy ground, with irregular brown root runs and darker soil channels between them. It should read as the cut top of a root mass, crowded and organic, not as a patterned surface."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "e118b0e165514f35273171b004a544b8550e4d71599b59b35f02049a4f3ad50c",
+    "suggested_materials": [
+      "mud"
+    ],
+    "generated": {
+      "family": "ea3afdc24acc2ee25cfee65326aef519bae973def88e73a648e26d689b60ea40",
+      "materials": "3767cb84f6e873e008d7a9e9bb8bdcc37f3b56c8adadaa6a87da540f8618dfc1",
+      "identity": "4ee2f430d898db7c26548c376ad95d08ffdee663d65248117ab3538b87cacae4",
+      "art_direction": "fa00409c6433460026370bc40c5c54b82193d85e651e8ba737160db666adc47c",
+      "preserve": "2f2712dd1be86550cbbb12c2b6785c733a81e70bf8a535d96605145eeb55c816",
+      "avoid": "9a273e5258eb4a08f087850a286c9caf05d3c34998645ab55eb247ceb97afa56",
+      "faces": "3b380434f594ea8731f5506e06715ad58461e7245f21d735956b3491819de0ec",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

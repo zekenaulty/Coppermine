@@ -1,0 +1,53 @@
+{
+  "asset": "minecraft:block/white_concrete",
+  "name": "White Concrete",
+  "family": "architecture.cloth",
+  "materials": [
+    "fired_clay"
+  ],
+  "identity": "A solid white concrete block with no openings, fittings, or layered parts; it reads as a plain cube face used for a full block on all sides.",
+  "art_direction": {
+    "composition": "Keep it as a near-uniform matte slab with only the faintest tonal drift and soft pigment noise across the surface. The texture should stay flat and continuous, with no border, seam, or directional feature to break the block’s plain silhouette.",
+    "palette": "Clean chalk white with a barely cool grey cast, softened by a whisper of off-white variation.",
+    "details": "Suggest a subtly hand-finished concrete skin: smooth, dense, and quiet, with minute grain and a few almost imperceptible cloudy specks. Let the edges stay visually calm and the surface avoid any obvious patterning or panelization.",
+    "character": "Dry, minimal, and architecturally clean, like a carefully cast panel under even light.",
+    "lighting": "Use even illumination with no edge darkening or highlight bands; any shading should be extremely restrained and local only."
+  },
+  "preserve": [
+    "A single plain full-block surface with no openings, hardware, seams, or inset details.",
+    "The object’s identity as white concrete, reading as a solid opaque building block.",
+    "A simple square silhouette that relies on flatness rather than ornament."
+  ],
+  "avoid": [
+    "Visible repeating motifs, tile lines, or plank-like structure.",
+    "Cracks, stains, chips, exposed aggregate, or heavy mottling.",
+    "Any sense of translucency, gloss, or fabric-like weave."
+  ],
+  "faces": {
+    "minecraft:block/white_concrete": {
+      "part": "single block face",
+      "direction": "A nearly uniform matte white concrete plane with very faint cool-grey variation and soft mineral noise, showing no opening, frame, or separate subparts."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "561472779cb55cff21d6e49ff14aeed5eb8c5b313374728fd772c9439c89800d",
+    "suggested_materials": [],
+    "generated": {
+      "family": "241630097185f43f9b116f6d3405095cbc80d5be595ddac1fa8448d392bc3266",
+      "materials": "f3f163973ee992972bdcbaca26f3e2b9fc2176e66498d13dbaba595bee65016b",
+      "identity": "f0d4549fd8abb22a9b8c6d678693294840b024c1c67562b366f2960d8c7c39a8",
+      "art_direction": "40e902e65a116c0cc3f7ddaa16a75071bef6930751ece1fdc94fe46d97270546",
+      "preserve": "54ce1ce37c85f56d997058b464273799954cd66b6d0a330636c1e1a5d5e360c2",
+      "avoid": "49cfcfb60100d1cd95fa893ec24693451287da382d4fd0f03ac3e72bea8b8376",
+      "faces": "bcf5a7e4d4aa5dee338226cd84f390c44098019a1ab39d91793c7299c0b5ecf9",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

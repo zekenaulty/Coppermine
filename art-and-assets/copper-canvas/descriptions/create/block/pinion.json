@@ -1,0 +1,59 @@
+{
+  "asset": "create:block/pinion",
+  "name": "Pinion",
+  "family": "machinery.create",
+  "materials": [
+    "honey_oak",
+    "andesite_alloy",
+    "iron"
+  ],
+  "identity": "A small toothed pinion gear with a square, oak-like wooden body and a narrow metal axle/cap at the bottom center. The sprite reads as a compact mechanical gear component, with the upper block-like gear mass above and a darker lower hub beneath it.",
+  "art_direction": {
+    "composition": "Keep the top two-thirds as a squat wooden gear mass with broad flat faces and implied tooth blocks around the perimeter. Place the lower hub and axle as a centered metal assembly, with a small additional side-facing metal detail on the lower right region.",
+    "palette": "Warm honey-brown wood against pale grey alloy and darker iron shadows, with restrained contrast and muted workshop tones. Use crisp edge highlights on metal and soft grain variation in the wood.",
+    "details": "The upper mass should feel carved from sturdy timber, with vertical grain and a few darker seam lines suggesting the gear segments. The lower metal part should be tighter and more engineered, with chamfered edges, a cool worn finish, and a small protruding side element on the lower-right region.",
+    "character": "Compact, functional, and slightly hand-made, like a well-worn gear from a clockwork workshop. It should look precise but not polished, with solid weight and simple readability.",
+    "surface_treatment": "Use darker inked overlaps where the wooden upper gear meets the metal hub, and keep the center shaft readable at a glance.",
+    "shadow_grouping": "Group shadows into a couple of bold shapes under the overhangs and around the hub, leaving the broad wood planes mostly open."
+  },
+  "preserve": [
+    "Read as a pinion gear with a blocky wooden upper body and a centered metal lower hub.",
+    "Keep the main mass occupying the upper portion of the sprite and the metal assembly anchored at the bottom center.",
+    "Preserve the small side metal detail in the lower-right region.",
+    "Maintain the simple mechanical silhouette and the clear separation between wood and metal parts."
+  ],
+  "avoid": [
+    "Do not add extra holes, sockets, teeth count markings, or bolts that the sprite does not show.",
+    "Do not turn it into a full wheel, axle housing, or a different machine component.",
+    "Do not add perspective, background, labels, or decorative ornament."
+  ],
+  "faces": {
+    "create:block/pinion": {
+      "part": "upper gear body",
+      "direction": "A blocky wooden mass filling the top two-thirds, with vertical honey-oak grain, darker seam bands, and slightly darker side edges that imply the gear’s faceted teeth without showing them as separate parts."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The exact tooth count is abstracted by the sprite and should stay simplified rather than mechanically literal."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "00d2d05633d7f7a0a48da3efadb709b2ec8ea5c787fe04095eb24b1ce46dd12a",
+    "suggested_materials": [],
+    "generated": {
+      "family": "61fc734af76956d332587ffa16d1e4a9541cfec0fa2f5eff9505e5b03370f584",
+      "materials": "81086876bf75ea967eca5a64c7b65646f66798a56634e1761d7335e71a3e5e80",
+      "identity": "65a7175a82b44592ab2aed28c94044b3729d1630389b936e10739f577d806c6f",
+      "art_direction": "7d2b7b2c15b11b83c96236de335da47f746781bf88672f9f0bf963aa758962e9",
+      "preserve": "c2433e5b10f87c9c1caa8bedfdd9d62ad96a8b1c58d86f9d033fd5c94c2b9e1b",
+      "avoid": "66bad27b661b4ac7eb2f3b38cc56cef0e32942b9df4df09957a13e4e66abcfb7",
+      "faces": "6a79536491490ecae37c710c759972819f10429656c13fb5a4fe8c2415f4963f",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "c26047157b6542947cfb71ef5c170554aed79bf5af2ad19930e404f0a88c3b11"
+    }
+  }
+}

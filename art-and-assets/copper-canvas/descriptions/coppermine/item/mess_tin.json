@@ -1,0 +1,58 @@
+{
+  "asset": "coppermine:item/mess_tin",
+  "name": "Mess Tin",
+  "family": "items.goods",
+  "materials": [
+    "copper",
+    "iron"
+  ],
+  "identity": "A small oval metal mess tin seen as a single inventory icon, with a beige rolled rim, a dark open interior at the top, a warm copper body, and a darker folded base tapering to a point below. A little side handle or tab projects to the right, and the whole silhouette stays compact and recognisably open at the top.",
+  "art_direction": {
+    "composition": "Paint it as a simple hand-held tin with a rounded rim, shallow bowl shape, and a folded lower seam that narrows into a pointed underside. Keep the right-side tab and the top opening clearly readable, using bold faceted planes and a few crisp edge highlights.",
+    "palette": "Warm salmon copper, honeyed beige metal on the rim, and deep brown-black shadow inside the opening, with small pale highlights on worn edges. Use slightly duller dark copper in the lower folds and a stronger bright accent where the rim catches the light.",
+    "details": "The sprite shows a broad open mouth across the upper half, a dark interior below the rim, and a single protruding side tab on the right edge. The lower half is a tapered, folded underside in darker copper tones, with the outline narrowing to a point at the bottom.",
+    "character": "Practical and sturdy, with a camp-kit feel and a slightly worn frontier metal finish. It should read as utilitarian cookware rather than a polished vessel.",
+    "surface_treatment": "Use soft hammered facets and a few worn bright edges, but keep the form plain and functional.",
+    "lighting": "Keep the interior noticeably darker than the exterior, with only modest highlights on the rim and side tab."
+  },
+  "preserve": [
+    "Top opening spanning the width of the upper body.",
+    "Right-side tab/handle projection.",
+    "Rounded, compact body with a tapered pointed underside.",
+    "Two-part read of light rim above darker copper body."
+  ],
+  "avoid": [
+    "Adding extra handles, lids, spouts, straps, or engravings.",
+    "Turning the opening into a closed top or adding visible contents.",
+    "Making the object symmetrical when the right-side tab is present."
+  ],
+  "faces": {
+    "coppermine:item/mess_tin": {
+      "part": "the upper rim and mouth",
+      "direction": "front of the icon facing the viewer"
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "78e40da4e914bd2876dc9b96c2bc55ca2e09dbc4f3030e9f7a76dba71389711c",
+    "suggested_materials": [
+      "tinned_copper"
+    ],
+    "generated": {
+      "family": "8142ae713c28a08935652aaa62d5eb50946115cd67cc060f8a40bb7a3c0d728c",
+      "materials": "1564d6052d23209e71b7c5fc6b822b32ecbdfd14f5d8c4c561a7bd104c40ad53",
+      "identity": "f6114968ee47f515fef5a0ed33b2cd37e8e4b1433a0dac8abc109f0248a8c0fc",
+      "art_direction": "ba554bedad5448e21e5890859f06837937238d4630ac1836125a35f570bbbeff",
+      "preserve": "b16cee2ad81913857f69b3b2501a3a450111e283c98cf892aeb2c9aad7202736",
+      "avoid": "d5e1a90fe2c1484d8e795afb7dd051b5163d07aa7cd3b97143332b27e60cae8c",
+      "faces": "ddb6dbec44bdf26d15c38e488c7079a222d6c88f35d07e9332c19fdbe7e883b0",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "asset": "minecraft:block/birch_leaves",
+  "name": "Birch Leaves",
+  "family": "flora.leaves",
+  "materials": [
+    "foliage"
+  ],
+  "identity": "A birch leaf block: a cubic foliage volume made of clustered leaf cutouts that repeats on all six faces as the same leaf texture.",
+  "art_direction": {
+    "composition": "Build a dense mosaic of overlapping small leaf shapes with uneven spacing and dark gaps between clusters, keeping the texture readable as leaf canopy rather than a flat pattern. Let the leaf forms feel layered and slightly torn at the edges, but maintain the block’s overall leafy silhouette on every face.",
+    "palette": "Use birch-like foliage colors: pale yellow-green, muted olive, and soft warm gold with deeper brown-green shadows in the recesses. Keep the tonality bright and natural, with small cool dark pockets for depth.",
+    "details": "Paint many compact leaf clusters that interlock across the full square, with broken ink contours and a few larger leaf silhouettes crossing the field. Preserve the airy cutout feel of leaves against empty space, but interpret it as an original hand-painted canopy with subtle pigment variation and gentle contact shadows.",
+    "character": "Light, lively, and slightly sunlit, like fresh birch canopy catching scattered daylight. The mood should feel delicate and breathable rather than dense or heavy.",
+    "surface_rhythm": "Vary the leaf clusters so the face never becomes a tiled repeat; alternate larger leaf masses with open gaps and smaller sprigs.",
+    "paint_treatment": "Use soft layered gouache and crisp contour accents, with darker overlap shadows tucked under leaf edges and lighter highlights on upper leaf planes."
+  },
+  "preserve": [
+    "Block-shaped leaf volume with the same texture applied to all six faces.",
+    "Leaf canopy read with dense overlapping foliage and visible gaps between clusters.",
+    "No openings, hardware, trunk, branches, or other non-leaf parts."
+  ],
+  "avoid": [
+    "Do not turn it into a branch, sapling, or hedge with a distinct outer border.",
+    "Do not add flowers, fruit, veins as a dominant motif, or any hard-edged frame."
+  ],
+  "faces": {
+    "minecraft:block/birch_leaves": {
+      "part": "all-face leaf canopy",
+      "direction": "A full square field of overlapping leaf clusters fills the sprite edge to edge, with scattered gaps of dark space between irregular leaf masses and no separate border or stem."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "a3aa92c2bb77678248231613c8117132c299d35404cacb9ba8e4a453557cf707",
+    "suggested_materials": [],
+    "generated": {
+      "family": "ed49d1394511895c8dbce720082c3183dcbde63ee6d1827c24ba986053d3e641",
+      "materials": "3076deba36708a4efa1601fe6b49466921b336d40ebcf2218c8b864a354719a3",
+      "identity": "c641f92d92932a69ea580080c01d08604d079eb8d1354438a183fcc91677accc",
+      "art_direction": "faa48970defa06c198f9d0cf1ba53543e44e88cd46fe771217b93099cff139b8",
+      "preserve": "0b66abc29f092f3f9511190348012bdf28a837ce5ef65ead35c2e11539a8a3ef",
+      "avoid": "7e9980932dd3487afb23635fa46acdda5052b30618fd73f2e740e083802e1f3b",
+      "faces": "454e65c92a0839f0ea5622223905d2c2905b3bec7984df26c56e02fbfb9bca1a",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

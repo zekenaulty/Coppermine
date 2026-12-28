@@ -1,0 +1,62 @@
+{
+  "asset": "minecraft:item/clock_04",
+  "name": "Clock 04",
+  "family": "items.goods",
+  "materials": [
+    "gold",
+    "paper",
+    "stone"
+  ],
+  "identity": "A round pocket clock or stopwatch medallion, seen front-on as a single inventory icon. It has a thick golden rim, a blue face, a dark left-hand shadowed segment, and a bright yellow hand or pointer crossing the center.",
+  "art_direction": {
+    "composition": "Paint it as a small circular instrument with a heavy outer ring, a flat dial face, and a simple central hand, all compressed into the icon's tight silhouette. Keep the rim dominant and the internal markings sparse so the read stays immediate at inventory size.",
+    "palette": "Warm gold and amber around the edge, with a saturated blue dial, a bright yellow pointer, and a small black shadow wedge for contrast. Use only a little pale highlight so the face stays bold and readable.",
+    "details": "The sprite is a nearly perfect circle with a thicker brown-gold lower edge, a bright stepped golden arc around the upper left, and a blue circular interior. Inside the dial, a dark block sits on the left side, a yellow hand-like shape reaches from the center toward the upper right, and the center remains simple and uncluttered.",
+    "character": "Give it the feel of a reliable brass clockwork charm, polished by use and slightly mechanical rather than ornamental. It should read as precise, compact, and functional, with a lively blue enamel face beneath the gold casing.",
+    "surface_finish": "Use smooth enamel-like color fields with crisp inked edges and a few subtle worn highlights on the rim.",
+    "readability": "Keep the hand and dark segment large enough to remain legible at small inventory scale."
+  },
+  "preserve": [
+    "Circular clock icon silhouette.",
+    "Thick outer rim surrounding a blue face.",
+    "Dark left-side segment within the dial.",
+    "Bright yellow hand or pointer crossing the center.",
+    "Single front-facing inventory icon with no extra parts or openings."
+  ],
+  "avoid": [
+    "Adding numbers, tick marks, or decorative markings not visible in the sprite.",
+    "Turning it into a full watch case, wall clock, or time device with extra hardware.",
+    "Introducing glass reflections that obscure the simple dial read."
+  ],
+  "faces": {
+    "minecraft:item/clock_04": {
+      "part": "entire inventory icon",
+      "direction": "A round gold-rimmed timepiece with a blue dial, a dark left shadow wedge, and a bright yellow hand pointing across the face; the lower rim reads slightly heavier and browner than the rest."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "Whether the icon is intended as a pocket watch, compass-like timepiece, or stylized clock hand motif."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "9d1d4019ce6c09af9f7ceec0803e2df9d359f55200cdc63b5afc958c3f2d96b9",
+    "suggested_materials": [
+      "enamel"
+    ],
+    "generated": {
+      "family": "8142ae713c28a08935652aaa62d5eb50946115cd67cc060f8a40bb7a3c0d728c",
+      "materials": "0f10b9210525011a9db0519f9abe9b23d63787b82a27c5658aaf67ec6f871cbe",
+      "identity": "91af32c11839e2c944c042ea29123eda3df7c939fbdf370e20667404c5888270",
+      "art_direction": "e01295364f4010fb8f6db40e747e291a8812a829c2b0167c746bb77bee64f592",
+      "preserve": "13f26d4e35d423813650bc3d481ee5387f3ef39fc6fc2af60897a4a3c0450d7d",
+      "avoid": "802b57d9a46240658308709c9cb135177a255f70eabdc2c50a7de5ab34633f6a",
+      "faces": "3c039fb62eec53657e9f46146a3d8f05008ae2628fc971a9ea14ee8e5ffd1b43",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "d43ca518072a4a2b4e14d25435432b9b25bcb4555513f4a3fa0af2ce56c9958a"
+    }
+  }
+}

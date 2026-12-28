@@ -1,0 +1,77 @@
+{
+  "asset": "create:block/fluid_tank",
+  "name": "Fluid Tank",
+  "family": "machinery.create",
+  "materials": [
+    "copper",
+    "glass",
+    "andesite_alloy"
+  ],
+  "identity": "A blocky industrial fluid tank with a square outer shell, a recessed inner opening, and separate top/window pieces for the tank’s body and fill-state parts. The silhouette is a simple upright cube-like tank with capped top and bottom faces and inset window areas on the visible sides.",
+  "art_direction": {
+    "composition": "Paint it as a compact copper-clad vessel with broad flat panels, tight chamfered edges, and a slightly inset central field that reads as the tank body. Keep the separate inner and top textures looking like distinct flat components of the same machine, not like a scene.",
+    "palette": "Salmon copper body tones with brighter peach highlights, muted teal-grey frame accents, and pale glass for the clear sections. Use restrained shadow bands and a few darker seam notes to suggest a hand-built clockwork machine.",
+    "details": "The main body texture shows a copper panel framed by lighter top and bottom bands, with the center kept broad and simple so the tank reads as a sturdy container. The inner and top textures should read as filled or recessed copper surfaces with softly varied patches, while the window textures use pale framed glass areas against transparency.",
+    "character": "Solid, utilitarian, and slightly refined, like a pressure vessel from a workshop built with careful hand-finishing. It should feel warm metal and clean mechanism rather than heavy boilerwork.",
+    "surface_treatment": "Use subtle copper mottling and gentle edge wear, but keep the faces large and readable so the tank stays iconic at block scale.",
+    "window_pieces": "Make the window sprites feel like clear inserts with thin structural edging, not painted panels or opaque decals."
+  },
+  "preserve": [
+    "Square tank silhouette with separate top, body, and inner/window textures.",
+    "The body texture must keep its broad framed panel layout and centered tank face.",
+    "The transparent window textures must stay transparent and aligned to the tank’s window regions.",
+    "No new ports, valves, pipes, handles, or extra openings."
+  ],
+  "avoid": [
+    "Do not turn the tank into a barrel, boiler, or chest.",
+    "Do not add text, gauges, pipes, bolts that imply new functions, or decorative emblems.",
+    "Do not fill the transparent window sprites with opaque color or background imagery."
+  ],
+  "faces": {
+    "create:block/fluid_tank": {
+      "part": "The tank’s outer body and capped side faces, including the broad central panel and the upper and lower bands that wrap around the shell.",
+      "direction": "Show a copper machine wall with a lighter rim band at the top and bottom, a darker central field, and simple seam-like shading that keeps the cube readable from every side."
+    },
+    "create:block/fluid_tank_inner": {
+      "part": "The recessed inner opening and interior-facing cap surfaces for the tank’s top/bottom interior view.",
+      "direction": "Paint a simpler inner cavity surface in copper tones, slightly darker and flatter than the outer shell, so it reads as the inside of the vessel rather than a separate object."
+    },
+    "create:block/fluid_tank_top": {
+      "part": "The tank’s top cap and the upper interior-facing surfaces around the opening.",
+      "direction": "Render a capped copper lid face with the same warm metal language, using a slightly more concentrated central shading so the top feels distinct from the body."
+    },
+    "create:block/fluid_tank_window": {
+      "part": "The full-sized window sections on the tank sides, where the clear viewing area spans the tall rectangular insert.",
+      "direction": "Draw a pale framed window with translucent glass occupying most of the region, edged by a teal-grey structural frame and small corner anchors, leaving the center clear."
+    },
+    "create:block/fluid_tank_window_single": {
+      "part": "The single smaller window insert used on the compact window region.",
+      "direction": "Paint a smaller clear glass panel with the same thin frame language as the larger window, keeping the proportions compact and the transparency obvious."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The exact in-world fluid indication is not visible here, so the inner/top pieces should stay generic and machine-like rather than depicting a specific liquid."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "e06399947ade148e5586a497cbcf5559a630190ed781a67756f440ca184baa42",
+    "suggested_materials": [
+      "tinted_glass"
+    ],
+    "generated": {
+      "family": "61fc734af76956d332587ffa16d1e4a9541cfec0fa2f5eff9505e5b03370f584",
+      "materials": "628b61566547945c362e75297f3b4e071f5cc7dd10e2348348d2d894c9f2211b",
+      "identity": "0832876489834bfb4b7428361b7bae83b1909967fe158a4a23f1d1542131348d",
+      "art_direction": "4a1c31a510d5a21c41b3b988b121583a3b8575bf99fcaaf1e5d3600106b509f5",
+      "preserve": "93f4633fa2010e30634cb04222b1b61ae892528b863131704e853960e075fb4f",
+      "avoid": "e313b8dbff5a6686bd1402245cb32a8221e53b83d66dd454dbecd92839bfc346",
+      "faces": "c73ea19e1c9c98b66ba7a20d1897218282a13fd85467d26884b4bc0bbc31afb1",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f319f4310ad7db765f7ae06677e1caa78df000d49e055663af1cfd7c40da1ba"
+    }
+  }
+}

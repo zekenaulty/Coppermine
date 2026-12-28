@@ -1,0 +1,58 @@
+{
+  "asset": "coppermine:block/storage/copper_zinc_barrel_side",
+  "name": "Copper Zinc Barrel Side",
+  "family": "machinery.create",
+  "materials": [
+    "copper",
+    "andesite_alloy"
+  ],
+  "identity": "A barrel side panel for a copper-zinc storage barrel, shown as a simple horizontal banded sprite with transparent space above and below. It reads as a plain barrel stave body rather than a lid or rim piece.",
+  "art_direction": {
+    "composition": "Paint three flat horizontal bands with crisp separations: a pale upper metal band, a wider central copper body band, and two darker narrow metal bands near the lower portion. Keep the silhouette entirely rectangular and the transparent areas clean and empty.",
+    "palette": "Pale mint-grey metal, vivid magenta placeholder-like copper field, and deep blue-grey shadow bands, all kept flat and evenly lit.",
+    "details": "Use bold but simple material contrast, with the central body as the dominant surface and the thinner bands acting as structural reinforcement. Preserve the clean horizontal layout and the open transparent margins around the bands.",
+    "character": "Make it feel like a compact frontier machine barrel panel, sturdy and schematic, with a slightly playful alchemical-metal read from the color blocking.",
+    "edge_treatment": "Keep edges hard and straight, with no curves, knobs, handles, or openings.",
+    "surface_treatment": "Let the broad middle field stay mostly plain, while the narrow bands carry the stronger metal shading and overlap cues."
+  },
+  "preserve": [
+    "Single barrel-side texture with transparent top and bottom margins.",
+    "Three main horizontal bands in the exact stacked arrangement shown.",
+    "No openings, handles, lids, or side fittings.",
+    "Rectangular, flat sprite silhouette."
+  ],
+  "avoid": [
+    "Any circular barrel curvature or staves drawn as a full 3D object.",
+    "Extra hardware, rivets, straps, or vents not present in the sprite.",
+    "Text, symbols, or decorative motifs."
+  ],
+  "faces": {
+    "coppermine:block/storage/copper_zinc_barrel_side": {
+      "part": "the upper horizontal band and its clean edge against the transparent margin",
+      "direction": "upper side of the barrel side panel"
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "ff5e423fd34953410352e6da7a3f6156e92af3b3c2d4fed593c6e63b34ab081e",
+    "suggested_materials": [
+      "zinc"
+    ],
+    "generated": {
+      "family": "61fc734af76956d332587ffa16d1e4a9541cfec0fa2f5eff9505e5b03370f584",
+      "materials": "08666c782f01409405e954cd8e4259593fa5ffce83f1e63f6c4fdcd4e517f04e",
+      "identity": "203c662e958483db46d98051c0622de1100a1529d5dc2d49848a2ce1c9a5506f",
+      "art_direction": "c4b3e417395e85dc0ab072ec9adca384cfba79fa6c0400b4977c3f864dc07139",
+      "preserve": "9de38efc9e743e65da4b199d13e383c02a6d9bc37a06ae797dcfafcbc7d6c862",
+      "avoid": "651707329e4462d7160888088e1b23e1dd0ef035ebb57631c0a4d7a469442ced",
+      "faces": "6b55bee2b0ca64e3ac72b2ad317ac144c999cdb7a2a61e4846a4320e1aba3853",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

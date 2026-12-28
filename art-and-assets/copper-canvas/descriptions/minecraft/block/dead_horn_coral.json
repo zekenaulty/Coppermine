@@ -1,0 +1,57 @@
+{
+  "asset": "minecraft:block/dead_horn_coral",
+  "name": "Dead Horn Coral",
+  "family": "flora.plants",
+  "materials": [
+    "stone"
+  ],
+  "identity": "Dead horn coral, a small branching coral piece with several short stubby arms arranged around a central cluster. It reads as a flat cut-out plant-like object with irregular gaps between branches and no base, pot, or stem.",
+  "art_direction": {
+    "composition": "Use a compact, asymmetrical branching silhouette with chunky little arms and uneven negative spaces, keeping the overall form airy and sparse. Paint it as a dry, bleached coral piece with faceted mineral planes and a few darker recesses where branches overlap.",
+    "palette": "Pale chalky grey with slightly warmer grey-beige mids and cooler shadow pockets, keeping the tone muted and bone-dry against transparency.",
+    "details": "Give each branch a simple angular taper and a few blocky bends, with soft chipped edges rather than smooth organic curves. Leave the interior gaps clean and readable so the coral still feels brittle and open when viewed in-game.",
+    "character": "A fossil-like, weathered sea branching form, stripped of color and life but still delicate in its silhouette.",
+    "lighting": "Keep the lighting flat and even, with only tiny contact shadows inside overlaps.",
+    "surface": "Suggest porous, dead coral texture through subtle pitting and chalky facets rather than strong linework."
+  },
+  "preserve": [
+    "A small dead horn coral sprite with an irregular branching silhouette.",
+    "Several short branch tips distributed around a central mass.",
+    "Transparent empty space between the branches, with no added base or support.",
+    "The object must remain recognizable as dead coral at a glance."
+  ],
+  "avoid": [
+    "Do not add living polyps, bright marine colors, or a seabed.",
+    "Do not turn it into a rock, mushroom, or plant with leaves.",
+    "Do not add a pot, stem, or any functional opening."
+  ],
+  "faces": {
+    "minecraft:block/dead_horn_coral": {
+      "part": "the whole coral piece",
+      "direction": "A single flat cut-out of branching coral limbs scattered across the square, with pale grey-beige mineral bodies and open gaps between the limbs; no fire, glass, or opening."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "5619074806baf072c36955b0b0c89df973877bba2c4e50356f90534992912c9a",
+    "suggested_materials": [
+      "chalk"
+    ],
+    "generated": {
+      "family": "f617b09d96a69b974775be3dbff4764fd6d54f7767c4fa8844dab519b1f83f4d",
+      "materials": "055ef6a5030cff1d5ab2e6a20bebad1cbc2e59179318e9d5b78d9f1140ac1360",
+      "identity": "336e701d9c5a26770731993d49cb54e6533f078b7c2f0368344c85a185c69f6b",
+      "art_direction": "48c93d9e3dc8da1c499e35aa01f6e9ca01220db23533289f547b2a289f4a5455",
+      "preserve": "b9e9f3c6be94f6b4161ccafed65321ce2f3df9c4be55e25452b2261f710f753d",
+      "avoid": "ce5f9080b092f73c1e1740e424f332430083da38d6dc687661e9b155257be8c1",
+      "faces": "0acd5094f636b01ff3e073cb5ea78590a622f1c05eada0e529eeda8407c401e3",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

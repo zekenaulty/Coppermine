@@ -1,0 +1,59 @@
+{
+  "asset": "create:block/flap_display_side",
+  "name": "Flap Display Side",
+  "family": "machinery.create",
+  "materials": [
+    "iron",
+    "andesite_alloy",
+    "glass"
+  ],
+  "identity": "A narrow flap display side panel for a Create machine, built as a tall central viewing strip between two blocky side rails. It reads as a thin framed face with no extra fittings or openings beyond the display area and its bordering structure.",
+  "art_direction": {
+    "composition": "Straight, symmetrical panel with a recessed central rectangle and thicker vertical side members. Keep the silhouette rigid and mechanical, with the middle plane clearly distinct from the framing bars.",
+    "palette": "Dark charcoal and graphite framing with pale grey edges, plus a bright magenta display field in the center. Use muted metal tones for the structure and a saturated luminous accent for the readout area.",
+    "details": "The sprite is divided into five vertical regions: narrow outer rails, inner frame strips, and the wide central display panel. Paint the rails as heavy worked metal with simple bevels and the center as a flat glowing translucent surface with no text or symbols.",
+    "character": "Clean, industrial, and slightly theatrical, like a precision gauge or status flap from a clockwork console. The display area should feel vivid and active against the sober metal housing.",
+    "shading": "Use only small contact shadows at the frame joins and keep the panel mostly flat-lit, with bold but restrained edge contrast.",
+    "glow": "Let the central strip feel internally lit rather than reflective, but do not spill light outside the object."
+  },
+  "preserve": [
+    "Tall narrow vertical panel proportion.",
+    "Central rectangular display strip between left and right frame members.",
+    "Five distinct vertical texture regions matching the original layout.",
+    "No added ports, knobs, text, or hardware."
+  ],
+  "avoid": [
+    "Do not turn the center into a windowed room or open slot.",
+    "Do not add hinges, handles, or decorative embossing.",
+    "Do not change the object into a full block face or a multi-part machine housing."
+  ],
+  "faces": {
+    "create:block/flap_display_side": {
+      "part": "left outer rail",
+      "direction": "A narrow dark metal strip with stacked blocky shading, forming the leftmost border of the panel."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "f6a8153e4dc0bc1cf0dada391fa06f4b3247f5183913d23f0dab72c8e0cad979",
+    "suggested_materials": [
+      "electrum"
+    ],
+    "generated": {
+      "family": "61fc734af76956d332587ffa16d1e4a9541cfec0fa2f5eff9505e5b03370f584",
+      "materials": "4b89475cb07091a24ac60958fc8454e897e9e9064efec86e09bce14932ab4752",
+      "identity": "f3dcafb7c3a235330495a5ed09fb69f29d098689630edea1cf85a923f485ca68",
+      "art_direction": "2bbd11e7ae5a446feccf84d1ab1ae3f4eb5b9ed4d9ab84cf7dc6f9d50079d949",
+      "preserve": "5fbf6e961903f2286f1611d04a23b1a944c98f0289fd6732e09b6754c177665e",
+      "avoid": "029f4ddb627a16e4fb10e15edac9b1d521e7fadf97353c296bca1d87db63e686",
+      "faces": "8f351562c8d43b8eb31f8bc64bcf2a553649459d4ed7d51f838c3e3e288f4e4b",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

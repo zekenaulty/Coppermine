@@ -1,0 +1,60 @@
+{
+  "asset": "minecraft:item/bolt_armor_trim_smithing_template",
+  "name": "Smithing Template",
+  "family": "items.goods",
+  "materials": [
+    "copper",
+    "crystal"
+  ],
+  "identity": "A small smithing template item, shown as a compact copper-toned plate with a stylized lightning-bolt motif cut or inlaid through the center. It is a single inventory icon with no separate parts or functional openings.",
+  "art_direction": {
+    "composition": "A rounded, slightly irregular tablet-like silhouette with layered copper facets and a bright central zigzag accent that reads as the bolt trim pattern. Keep the icon compact and asymmetrical, with thicker body mass around the edges and the motif anchored diagonally through the middle.",
+    "palette": "Warm salmon copper, peachy highlights, and a cool glowing cyan accent for the bolt-shaped inlay. Use deeper brown-copper shadows in the lower folds and small bright facets where light catches the raised edges.",
+    "details": "Paint the surface as worn metal or polished ceremonial stock, with chunky planar highlights and a few darker recesses that make the central bolt shape stand out. The image should feel like a crafted template piece rather than a tool, with no text, emblem border, or extra hardware.",
+    "character": "Precise, valuable, and a little electric—an artisan template with a clean technological edge. It should read instantly as a smithing pattern item in a clockwork world.",
+    "surface_treatment": "Give the copper body subtle hammered facets and soft edge wear, while the central bolt mark stays cleaner and brighter than the surrounding metal.",
+    "silhouette": "Preserve the chunky rounded diamond-like outline and the off-center asymmetry, so the item remains readable at inventory size."
+  },
+  "preserve": [
+    "Single 16x16 inventory icon.",
+    "Rounded copper body with an irregular, compact silhouette.",
+    "Central bolt-shaped cyan motif running through the middle.",
+    "No openings, sockets, handles, or moving parts."
+  ],
+  "avoid": [
+    "Do not turn it into a full armor piece, tool, or framed card.",
+    "Do not add text, runes, or decorative borders.",
+    "Do not make it symmetrical or mechanically hinged."
+  ],
+  "faces": {
+    "minecraft:item/bolt_armor_trim_smithing_template": {
+      "part": "inventory icon",
+      "direction": "A compact copper tablet with layered faceted edges and a bright cyan bolt-shaped streak cutting diagonally through the center."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "Whether the bright central motif is intended as an inlay, gemstone, or enamel fill; treat it as a luminous contrasting material without adding hard edges."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "ff68f6a6789d07117af00e87535b76a9d2df6bfe3a0ed1a131887d904df6b168",
+    "suggested_materials": [
+      "enamel"
+    ],
+    "generated": {
+      "family": "8142ae713c28a08935652aaa62d5eb50946115cd67cc060f8a40bb7a3c0d728c",
+      "materials": "eab1e7e56de97ea3fcc5a16c90c82c32e1b57e0080e048ee4e21a9521bfb4bc1",
+      "identity": "ecb4b41007795ad2b2bf49e95e735d232b561e6c1b27a5d1e2c5e797257d9c63",
+      "art_direction": "85f54342d396e5345b4b8dfcb96b6fb6179db29ebfb88fa42027f0b15a92fccb",
+      "preserve": "e5ad171270a9bc63c31137b650fe642a2185966761a91e88755ff5df25e67a85",
+      "avoid": "33b5cfde8d5560dc09f17c1c95d4ed863bcdc792f921b757c9a3f092fa0073c9",
+      "faces": "a117547c58a69bcb9f6240beb1caf2e1e3c2328374254c7c1907f022623387a4",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "41173cc9d26fd3d2c5ac759ba006f2c110d29c432132ca068e76d46d6d820fb5"
+    }
+  }
+}

@@ -1,0 +1,58 @@
+{
+  "asset": "create:block/hatch_closed",
+  "name": "Hatch Closed",
+  "family": "architecture.metal",
+  "materials": [
+    "forged_iron",
+    "andesite_alloy"
+  ],
+  "identity": "A closed square hatch with a pale metal frame and a dark inset panel, seen front-on as a compact mechanical leaf. The face reads as a sealed access cover with a small central seam and no visible opening.",
+  "art_direction": {
+    "composition": "Keep the silhouette as a flat square panel inside a narrow surrounding frame, with the inner field slightly inset from the edges. Emphasize the sealed construction with crisp edge joints and a restrained central bar across the face.",
+    "palette": "Use cool graphite iron for the main body, with pale grey alloy on the border and worn highlights. Keep the contrast tight and mechanical, with only a little soft tonal variation in the darker panel.",
+    "details": "Paint the surface with broad hammered planes and a few small worn specks, while the frame stays cleaner and brighter. The centre should feel like a tight latch seam rather than a hole, with no extra fittings added.",
+    "character": "Sturdy, utilitarian, and a little heavy, like a secure workshop cover built to withstand constant use. It should feel precise and industrial rather than decorative.",
+    "readability": "Make the closed state unmistakable by keeping the face fully shut and uninterrupted, with the inset darker than the frame.",
+    "edge_treatment": "Use crisp chamfered edges and tiny scuffs at the corners to suggest hard contact without increasing the depth."
+  },
+  "preserve": [
+    "Square hatch silhouette",
+    "Closed state with no opening visible",
+    "Pale frame around a darker central panel",
+    "Small central seam/bar across the face"
+  ],
+  "avoid": [
+    "Any visible hinge mechanism",
+    "Any handle, latch knob, or port added to the face",
+    "Windows, grates, or perforations"
+  ],
+  "faces": {
+    "create:block/hatch_closed": {
+      "part": "closed hatch face",
+      "direction": "A dark square inset panel surrounded by a pale metal border, with a short lighter horizontal seam across the middle and slightly mottled worn shading near the edges."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The source sprite is very minimal, so the exact placement of hidden hardware is not visible and should remain unshown."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "2e2bf74a7c24caf65a9d90ac1be02e719505ebf1dc092674404a95af82da0418",
+    "suggested_materials": [],
+    "generated": {
+      "family": "23e1e3d8a77796d09f8c1cee376379cdc5aad19d13283131117c67701db738ed",
+      "materials": "f6a145ed0906f536037df3cc83e15416f477d41fdc31bec35cd9881d6b56e28e",
+      "identity": "00049bdf8f717837a67de9b145459585998cefdf78f3c5354cdd33fd9271358d",
+      "art_direction": "5415d11207afbfafc8b50bde4107986dcd480781a95e75e73f2e1425942ff0c5",
+      "preserve": "cb9650ba8c1cd68307a2c4ec6fdc0bec2b7d61802871bb7331968554a69b0500",
+      "avoid": "2cffab0a5a3c341ebb14a66e1c7cbd44b0c544367aec9044140678d2c553f1a1",
+      "faces": "ae665f6e1676eb1b03ed151df3af6739384d66fd0f9a9bcc4a01964ebbeb7d22",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "c9f990d4fb875da873bb189d40361a8c775fd2b3d594d5c44589b247add4e6a3"
+    }
+  }
+}

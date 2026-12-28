@@ -1,0 +1,54 @@
+{
+  "asset": "minecraft:block/bedrock",
+  "name": "Bedrock",
+  "family": "terrain.rock",
+  "materials": [
+    "stone"
+  ],
+  "identity": "Bedrock, the unbreakable dark foundation block, shown as a single solid cube with no openings, fittings, or separate parts. Its only texture covers all six faces and reads as a dense, irregular fractured stone mass.",
+  "art_direction": {
+    "composition": "A compact field of jagged, blocky strata and broken slabs, arranged as an uneven mosaic of dark plates and lighter chips. Keep the texture heavy, opaque, and tightly interlocked, with no repeatable motif or obvious directionality.",
+    "palette": "Near-black charcoal, deep slate grey, and a few mid-grey mineral patches with restrained contrast. Use muted, cool tones and let the lighter fragments sit like fractured seams within the dark mass.",
+    "details": "Paint a rough, fractured surface of angular stone clumps with soft stepped edges and small inset void-like shadows between them. The pattern should feel weighty and ancient, with chunky facets and occasional lighter grey blocks breaking up the darkness.",
+    "character": "Severe, immutable, and ancient, like the bottommost stone of the world rendered in a clockwork-illustration style. It should feel dense and forbidding rather than metallic or polished.",
+    "readability": "Keep the silhouette perfectly cubic and the texture evenly distributed so it reads as bedrock at a glance from any angle."
+  },
+  "preserve": [
+    "Single 16x16 texture applied to all six faces.",
+    "No openings, hardware, seams, or distinct top/bottom features.",
+    "Irregular dark fractured stone pattern covering the full block.",
+    "Strongly non-directional appearance so every face remains recognisably bedrock."
+  ],
+  "avoid": [
+    "Do not introduce metal shine, wood grain, bricks, or crafted block joints.",
+    "Do not add cracks that imply damage or a separate overlay layer.",
+    "Do not add any face-specific emblem or edge ornament."
+  ],
+  "faces": {
+    "minecraft:block/bedrock": {
+      "part": "entire cube face",
+      "direction": "A full-face mosaic of dark broken stone plates, with scattered lighter grey mineral blocks and narrow shadow seams between them."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "24f3e1563c762efc7fbdef5e9e68649fca7b62dd24ae2a653521540628e23563",
+    "suggested_materials": [],
+    "generated": {
+      "family": "add9af30e553a96e1e8123e64fe634a18e826222871306fe5128db4339de9f24",
+      "materials": "055ef6a5030cff1d5ab2e6a20bebad1cbc2e59179318e9d5b78d9f1140ac1360",
+      "identity": "baf85d1b27023ba3060e797b83ddf36c5d37f4aed2dec4852e04189aa8d80e09",
+      "art_direction": "1c182015bd49733f49da596b9e6a2fd92e232c4ce22b6c52846e156b0c908073",
+      "preserve": "07a59435f0bdaa43d640c3197be75d07f80a14724b76dba4eeb0c1277ca5048e",
+      "avoid": "484617da18da90f418b6950f64cc2374053f7c7cf3e49e6f3eefb0caa18962bb",
+      "faces": "fb2c4d97c41d147da3c211ba68b8426c59ae909d0a399872f1503e6ada9917dc",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

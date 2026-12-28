@@ -1,0 +1,57 @@
+{
+  "asset": "minecraft:item/spawn_egg_overlay",
+  "name": "Spawn Egg Overlay",
+  "family": "effects.overlay",
+  "materials": [
+    "stone",
+    "iron"
+  ],
+  "identity": "Transparent spawn-egg speckle overlay: a sparse scatter of small irregular blotches floating on empty canvas. The marks are separate from one another and do not form a full object silhouette.",
+  "art_direction": {
+    "composition": "Place a few rounded, slightly angular flecks at varied positions, with most of the sprite left clear. Keep the distribution loose and asymmetrical so it reads as an overlay pattern rather than a framed emblem.",
+    "palette": "Use muted cool greys from pale stone to darker iron, with soft value steps and no vivid colour. Let the empty areas stay fully transparent so the marks feel like a light tint on top of another texture.",
+    "details": "Paint each fleck as a small compact chip with soft edges, tiny broken highlights, and a little internal tonal variation. Keep the shapes simple and isolated, with no border, no central motif, and no repeated pattern.",
+    "character": "Quiet, utilitarian, and barely visible until it sits over the base egg texture. It should feel like natural speckling or mineral flecks rather than decoration.",
+    "alpha": "Most of the canvas stays transparent; only the scattered marks carry opacity.",
+    "shape_language": "Mix a few taller vertical smudges with a couple of squat blocky spots so the overlay feels irregular and hand-placed."
+  },
+  "preserve": [
+    "A transparent overlay with only scattered opaque marks.",
+    "Loose, non-repeating blotches separated by empty space.",
+    "No frame, no background fill, and no added iconography."
+  ],
+  "avoid": [
+    "Do not turn it into a complete egg, symbol, or patterned decal.",
+    "Do not add outlines that connect the specks into a single shape.",
+    "Do not introduce new colours, text, or shading that implies depth beyond the tiny marks."
+  ],
+  "faces": {
+    "minecraft:item/spawn_egg_overlay": {
+      "part": "overlay speckles",
+      "direction": "A handful of small grey blotches and smears scattered across transparent space, with a few larger rectangular dabs and several tiny chips. The marks are isolated and semi-opaque, meant to sit over the base egg image without forming a full picture."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "b562ca18e917ea8dacf3d3350c37aaf317731458ed2fa1fac9eeee16830866d0",
+    "suggested_materials": [
+      "None"
+    ],
+    "generated": {
+      "family": "cdf8029dbf584b6200a824c8edf254fcf0668eb1da350fb4df05a9d22d11487d",
+      "materials": "2ce497713241749c6456013c520084635451945c0aeef0f6971ef46d9cf7ebca",
+      "identity": "ccc5a56f170f43577b480765a8275a689fd2cee642699b135c6bf3b64cc596e7",
+      "art_direction": "44317548a1b793f7cc84bb36192d1f26813e1eab22db0f0197a112d0a2b59fc8",
+      "preserve": "53bc4e4180604afeed9b5647fa2a9a95838e262d0d1bdec3f49a46c79753226a",
+      "avoid": "97c08f4f88986a243bc28ad0f18e9b00917aff946ff2f5d244b6fcb7cb40fa5d",
+      "faces": "2e6fac205022cc984148cce446f0ce12a158c1ca483496e135525f38c543b0b4",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

@@ -1,0 +1,62 @@
+{
+  "asset": "create:item/transmitter",
+  "name": "Transmitter",
+  "family": "items.goods",
+  "materials": [
+    "copper",
+    "forged_iron",
+    "redstone"
+  ],
+  "identity": "A compact handheld transmitter component, shown as a small copper-brown electronic piece with a darker central body and a red wire-like frame rising from it. It reads as a single inventory item with no moving parts, openings or separate attachments beyond the drawn frame and body.",
+  "art_direction": {
+    "composition": "Build it as a chunky, blocky gadget with one main copper body and a darker inner mass, then crown it with a thin red conductive frame that lifts up on both sides like bent contacts. Keep the silhouette compact and slightly asymmetrical, with the lower edge heavier than the top.",
+    "palette": "Warm salmon-copper, deep brown shadow mass, and vivid red signal metal or circuitry, all against a clear transparent background. Use bright peach highlights on the upper copper planes and stronger dark accents where the frame crosses and tucks behind the body.",
+    "details": "Treat the object as a dense signal device: smooth copper faces, one darker core, and a red upright structure that suggests transmission hardware without adding buttons, screens or ports. Keep the shading graphic and angular, with a few bright edge hits and small contact shadows under the overhangs.",
+    "character": "A sturdy little clockwork transmitter, practical and slightly industrial, like a handmade part from a redstone workbench.",
+    "shape_language": "Preserve the stacked silhouette: a low copper mass below and a taller red frame above, with the red structure broken into two rising prongs and a connecting crosspiece.",
+    "rendering": "Paint it as a clean inventory icon with strong contour separation and only a few bold shadow shapes; do not add background, glow or motion effects."
+  },
+  "preserve": [
+    "Single inventory icon on transparent background.",
+    "Main body sits low and spans most of the width.",
+    "Darker central copper-brown mass remains visible beneath the red upper frame.",
+    "Red frame rises above the body on both sides with an open gap in the middle.",
+    "Overall silhouette stays compact, angular and machine-like."
+  ],
+  "avoid": [
+    "Any extra knobs, screws, plugs or cable ends not shown.",
+    "A luminous halo, sparks, or animated power effect.",
+    "Symmetric full enclosure that changes the recognizable open top shape."
+  ],
+  "faces": {
+    "create:item/transmitter": {
+      "part": "main body",
+      "direction": "A compact copper-brown blocky core with layered peach highlights and a darker brown lower mass, shaped like a small mechanical housing."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The exact in-world function of the transmitter is unclear from the sprite alone."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "c18f62b9004b4ab5b57c4acfe24c111dbf15f336298cb76fad62d3d1adbd8821",
+    "suggested_materials": [
+      "ruby"
+    ],
+    "generated": {
+      "family": "8142ae713c28a08935652aaa62d5eb50946115cd67cc060f8a40bb7a3c0d728c",
+      "materials": "4a6f4ed13f6a949ca8057c235fd9b50b919fb81468355055aa395da734f7f69a",
+      "identity": "773750efeb1170070e316c01a3a31bd5ce51eb5a44f4c6beb5ff4af11ffb2209",
+      "art_direction": "5dd53855e4770463fedb39a8186cdca7520643aa10e75aeb5634f0651cc55705",
+      "preserve": "81909f92c393615595cb1dec2b16f68297ebf601d7aa3659453edf7d0a8d39d2",
+      "avoid": "24bc755126fc2ff17699a606d60fbb3234972a9ce267405a84d8ad106b63ac88",
+      "faces": "6e7904eecc61af1d75b3848b1c5d1e9cb1836e0178fc3c9341a419d4d98384d1",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "96507da673482fafe45dc8d68d0a312fbc58724878b8634a84c393a444d375da"
+    }
+  }
+}

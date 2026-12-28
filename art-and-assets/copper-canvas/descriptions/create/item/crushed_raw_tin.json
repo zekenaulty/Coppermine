@@ -1,0 +1,57 @@
+{
+  "asset": "create:item/crushed_raw_tin",
+  "name": "Crushed Raw Tin",
+  "family": "items.materials",
+  "materials": [
+    "stone",
+    "iron"
+  ],
+  "identity": "A loose pile of crushed raw tin ore fragments, shown as a small irregular heap of angular chunks with a few bright fractured faces. It is a single inventory item with transparent empty space around the pile.",
+  "art_direction": {
+    "composition": "Cluster the pieces into a compact, flattened mound with overlapping shards stepping across the sprite, keeping the silhouette jagged and low. Use blocky facets and broken edges to suggest crushed mineral rather than a smooth nugget or ingot.",
+    "palette": "Muted cool greys with a few paler silvery highlights and darker graphite shadows, keeping the overall look chalky and metallic rather than shiny. Let the brightest chips read as fresh breaks and the darkest shapes tuck under overlaps.",
+    "details": "Paint several angular clasts with uneven sizes, some broad grey plates and a couple of lighter cut faces that catch the eye. Leave the gaps between fragments transparent so the item reads as a scattered ore pile in inventory.",
+    "character": "Rough, heavy, and freshly broken, like raw material gathered from a mine and only partly sorted. It should feel utilitarian and gritty rather than precious or polished.",
+    "surface_treatment": "Use crisp broken contours, short facet strokes, and small contact shadows where fragments touch.",
+    "readability": "Keep the mound centered and compact so the item reads clearly at small size."
+  },
+  "preserve": [
+    "Transparent background around the item.",
+    "An irregular heap made of several crushed fragments, not a single solid chunk.",
+    "The low, compact silhouette with jagged protrusions and overlapping pieces."
+  ],
+  "avoid": [
+    "Any container, bag, or plate.",
+    "Smooth rounded gem shapes or ingot-like geometry.",
+    "Strong color accents beyond the grey mineral tones."
+  ],
+  "faces": {
+    "create:item/crushed_raw_tin": {
+      "part": "entire item sprite",
+      "direction": "A compact pile of crushed tin fragments, with overlapping angular pieces, pale broken faces, and darker underside shadows spread across the whole silhouette. The empty areas remain fully transparent, and nothing suggests a separate object or setting."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "ad6279e2e7887807b9b1e3685c5876f79ad350492c10dac1e2b7788c84136767",
+    "suggested_materials": [
+      "tin"
+    ],
+    "generated": {
+      "family": "e88d53dd0f2c744db39f1e1f78b4f431256ef1acdae1b6a531a5ed8beca21e29",
+      "materials": "2ce497713241749c6456013c520084635451945c0aeef0f6971ef46d9cf7ebca",
+      "identity": "4e6bca19285c61967b1adcd3da6f6ebc9eab9df1f7b2fb6b25da0a878c6c1fab",
+      "art_direction": "760489678743d389a91f6474cdd8877c525998f17a8a14fc4cdcdc2c188e9098",
+      "preserve": "4616a0712fb8266b00907a98ae52539e15c291e073f3965477ca18354c8a7549",
+      "avoid": "96ba02d6b0dc3ba67e5888664633a3bdecf8938ae9d95b3f0ec3b88aa6ddb962",
+      "faces": "652341a30bbe6df1c7e9ec1b71ad47e97adce967ee2d0cdf6467c4efd0d85555",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

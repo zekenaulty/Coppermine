@@ -1,0 +1,64 @@
+{
+  "asset": "create:block/diodes/pulse_extender/idle",
+  "name": "Idle",
+  "family": "mechanisms.redstone",
+  "materials": [
+    "stone",
+    "iron",
+    "copper",
+    "redstone"
+  ],
+  "identity": "Create pulse extender in its idle state, a compact square redstone device with a centered inset core and a surrounding metal frame. The single atlas texture covers the top and all four sides of the block.",
+  "art_direction": {
+    "composition": "Paint it as a flat, symmetrical machine plate with a square center module nested inside a thicker outer casing. Keep the frame hard-edged and mechanically precise, with the central core clearly set off from the border by a light rim and corner blocks.",
+    "palette": "Cool grey stone and iron with warm copper-gold accents, a pale cream central face, and deep red idle elements tucked into the frame. Use muted midtones and small bright highlights on worn edges.",
+    "details": "The center reads as a raised square socket or module, surrounded by a pale border and set within a larger grey machine body. Each edge carries the same framed construction, with the redstone-like dark maroon blocks appearing only as small inset accents and not as glowing power.",
+    "character": "Sturdy, calibrated, and dormant, like a precise timing component waiting for a signal. It should feel engineered and readable rather than decorative.",
+    "surface_treatment": "Use crisp ink contours, small bevel highlights, and a few heavy overlap shadows to separate the inner module from the outer frame.",
+    "symmetry": "Preserve the strict centered symmetry and evenly repeated edge treatment so the block reads cleanly from any side."
+  },
+  "preserve": [
+    "square block silhouette",
+    "centered inset core",
+    "outer framed border on all sides",
+    "small dark red inset accents near the edges",
+    "idle, unlit appearance"
+  ],
+  "avoid": [
+    "extra ports or switches",
+    "rounded or organic shaping",
+    "glow spilling beyond the block",
+    "added labels, symbols, or display markings"
+  ],
+  "faces": {
+    "create:block/diodes/pulse_extender/idle": {
+      "part": "full block atlas",
+      "direction": "A square machine body with a light central square, dark red inset bands near the top and bottom, and pale grey corner framing around the perimeter. The surface should read as layered metal and stone hardware, with the center panel distinct from the border and no openings or moving parts visible."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "Whether the pale center is meant to read as a recessed face or a raised panel; keep it clearly central either way."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "4e8f66a4f15cd28609c578fffe76db3f97f9045c35e122c2d59bd8e627d3ece1",
+    "suggested_materials": [
+      "circuit ceramic"
+    ],
+    "generated": {
+      "family": "7c055a1d8651cc24599ef889ba5934f9b584e8524a14e478f0828d4ecde09d06",
+      "materials": "3264e3cd6bbbd88a5952c10af33481fa62d08a8d0a09fc15e99b255d33a68290",
+      "identity": "211c478979082258a9e9fdc1fe84cebf4f5a3cbb3f95f0c1be59b99a3fa4ca45",
+      "art_direction": "7cefbf3b96b45110cb46e1fc0c5a553bad217e260410089ba611b90822082cf9",
+      "preserve": "d84400ce3b063b2293c26dba12edadd56c495896ab4925deda01ad9fd49fbc8d",
+      "avoid": "7c62abf7a02cef6c779bf50b948b1bd45d066d3ce1872aa94a720bd7feb9b282",
+      "faces": "9ee0e6b0f96389c7f4ec1a7a1b3624e618bb1e5127c2320962f6986759cd0958",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "9692a607f60f1a19915c21f9e3afff7a372a3b6b828a8043030d85e1d36038f4"
+    }
+  }
+}

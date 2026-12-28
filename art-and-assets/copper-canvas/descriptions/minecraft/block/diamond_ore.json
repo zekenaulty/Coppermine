@@ -1,0 +1,56 @@
+{
+  "asset": "minecraft:block/diamond_ore",
+  "name": "Diamond Ore",
+  "family": "terrain.ore",
+  "materials": [
+    "stone",
+    "crystal"
+  ],
+  "identity": "Diamond ore, a grey stone block threaded with bright cyan-blue crystal flecks scattered across the face in irregular clusters.",
+  "art_direction": {
+    "composition": "Keep the block as a calm stone field with mineral clusters embedded flush in the surface, no seams or framing. Let the ore specks feel like uneven crystal pockets interrupting the rock rather than sitting on top of it.",
+    "palette": "Cool mid-grey stone with a few vivid aqua and cyan diamond flashes, balanced by darker mineral specks and quiet neutral shadows.",
+    "details": "Paint the host rock as broad chipped grey planes with subtle speckling, then place the diamond clusters as small faceted glints of crystal in scattered groups. The ore should read clearly at a glance without becoming a dense pattern or a framed motif.",
+    "character": "Rugged and valuable, with a restrained geological look punctuated by cold luminous gems.",
+    "surface_rhythm": "Space the crystal flecks unevenly so the face feels mined and natural rather than decorative.",
+    "readability": "Make the diamonds the brightest notes on the sprite, but keep their shapes compact and embedded in the stone."
+  },
+  "preserve": [
+    "A plain square ore block with no borders, tools, openings, or extra fixtures.",
+    "Grey stone host with scattered diamond mineral clusters in the same general positions and density as the original.",
+    "Flat, front-on pixel layout that reads as a repeating block face."
+  ],
+  "avoid": [
+    "Adding veins, cracks, borders, or manufactured plating.",
+    "Turning the ore into loose gems, a cavern wall scene, or a framed display."
+  ],
+  "faces": {
+    "minecraft:block/diamond_ore": {
+      "part": "ore face",
+      "direction": "A flat stone surface with scattered embedded diamond clusters and small dark mineral patches, shown as a compact repeating block face with no openings or hardware."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "13766f181decb6def1607263cae5e503581b0b19501e4fc900ee43a5fa2f183f",
+    "suggested_materials": [
+      "diamond"
+    ],
+    "generated": {
+      "family": "32c8e5002cb26ed0da685d0d6b2e95450065e6a2d4f85dc8a0a08c93f5a77801",
+      "materials": "2cdf6966311a96785316a50fa54630954e2bbcb4cd43ff6b5d94d8f8c9e420da",
+      "identity": "e4b381ca6405c2b9d39e6f2a5c86d2b858ca555fb75db4840ec75b5f475e0eae",
+      "art_direction": "91d10c4c8c72e96fcbb4189fffc12c9507b03219a83cdc258b450a4e4bca3f73",
+      "preserve": "4d0e96721f9e7c52a93f7cb23331630341c23fd79ab343bd68a42c98b29ba31d",
+      "avoid": "2baf81e5b4681875936c19d99c5931dbd0c6f7aa7dbf736c87feeb616cdb85a2",
+      "faces": "ce36d39f116bc4468eb5f9a06a251970269a6ea5aa472884f8774f9b15e3db54",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

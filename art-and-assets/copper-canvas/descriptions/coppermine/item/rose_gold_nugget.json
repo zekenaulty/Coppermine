@@ -1,0 +1,56 @@
+{
+  "asset": "coppermine:item/rose_gold_nugget",
+  "name": "Rose Gold Nugget",
+  "family": "items.materials",
+  "materials": [
+    "gold",
+    "copper"
+  ],
+  "identity": "A small rose-gold nugget, shown as a single irregular metal clump with no holes, handle, or separate parts. It reads as a compact inventory item with a rounded, faceted silhouette and a few bright top facets over heavier shadow below.",
+  "art_direction": {
+    "composition": "Paint it as one compact nugget with uneven flat facets and a slightly lumpy outline, kept centered with generous empty transparent space around it. Use a bright upper-left highlight, warm midtones through the body, and a deeper shaded base to make the metal feel dense and precious.",
+    "palette": "Soft rose-gold with peachy copper mids, pale creamy-gold highlights, and muted reddish-brown shadow planes; keep the contrast small and jewel-like rather than brassy.",
+    "details": "The sprite should show a single metallic fragment with a lighter crown and darker lower mass, plus a few sharp facet breaks that suggest hammered ore or a refined casting offcut. Keep the edges irregular but readable, with no added markings or seams.",
+    "character": "Precious, compact, and slightly raw, like a tiny recovered piece of artisan alloy. It should feel valuable without becoming glossy or ornamental.",
+    "lighting": "Use one small, bright top-left catchlight and restrained shadowing underneath, with no glow or sparkle effects.",
+    "finish": "Keep the surface smooth enough to read as metal, but broken by a few angular planes and subtle tonal shifts."
+  },
+  "preserve": [
+    "Single nugget form only, centered in the sprite.",
+    "Irregular rounded-square silhouette with no attached parts or openings.",
+    "Bright upper highlight and darker lower body.",
+    "Inventory-item scale with transparent empty background."
+  ],
+  "avoid": [
+    "Do not turn it into a coin, ingot, ore chunk, or gem.",
+    "Do not add text, embossing, seams, holes, or mechanical fittings.",
+    "Do not use a halo, flame, or strong specular gleam that breaks the flat sprite style."
+  ],
+  "faces": {
+    "coppermine:item/rose_gold_nugget": {
+      "part": "The whole item silhouette, painted as one compact metal nugget rather than separate faces of a model.",
+      "direction": "Front view: a single faceted rose-gold clump with a pale highlight near the upper-left and darker coppery mass below, ending in a slightly irregular lower edge."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "47b36a73c7fb3ea983a64f362afac1d6b3f52e4b93e9a6f34ece12ebc4f5e0e1",
+    "suggested_materials": [],
+    "generated": {
+      "family": "e88d53dd0f2c744db39f1e1f78b4f431256ef1acdae1b6a531a5ed8beca21e29",
+      "materials": "aeaf15053822b5f17e85fe2bd397094a22220bfe115c027660c7161d7cd622c3",
+      "identity": "687107b3175c2283b92600167f153c3655f1afc32cde55c5aa2ebc1287fbfaa3",
+      "art_direction": "ca0e705822185503612d0c82c52c27a195abefecd6f5c5df03a9a7a15cd0f112",
+      "preserve": "2f7541020598177ecf67807c95b5cebe62bb6c7491fea5bff6bfcfa94fa8cb29",
+      "avoid": "b7a6ddb539c033e92e11ef10ebb5d5c2b351ce9d1ef1db948d3171f41d63c214",
+      "faces": "85cb439b7fe8ed8ddd3faa151906debdf9e9c81416b8be0a6d5f6db53a3fe9ee",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

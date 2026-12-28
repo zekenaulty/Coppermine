@@ -1,0 +1,60 @@
+{
+  "asset": "coppermine:item/spring_expander",
+  "name": "Spring Expander",
+  "family": "items.tools",
+  "materials": [
+    "forged_iron",
+    "andesite_alloy",
+    "copper",
+    "leather"
+  ],
+  "identity": "A compact spring expander tool item, shown as a small square metal-and-handle device with a dark frame, a central mechanical core, and spring-like blue-grey side elements around it. The silhouette is blocky and self-contained, with the upper edge carrying the most obvious bright hardware and the lower edge ending in a warm orange grip or base.",
+  "art_direction": {
+    "composition": "Paint it as a compact hand tool with a dark iron body, pale alloy hardware, and warm copper accents, keeping the central mechanism readable as the main mass. Give the edges a slightly worn, engineered look, with the spring elements suggested by paired angular coils or compressed plates rather than delicate wire.",
+    "palette": "Deep charcoal, blue-grey steel, pale grey alloy, muted teal-blue shading, with small hits of warm gold and orange copper for contrast.",
+    "details": "The sprite reads as a framed mechanical head with a central hub, side spring assemblies, and a narrow top band of bright brass-like hardware. Keep the lower edge as a solid warm base or handle end, and preserve the strong dark outline with small interior highlights.",
+    "character": "Sturdy, practical, and slightly industrial, like a reusable frontier workshop instrument built to force or spread tension in a mechanism.",
+    "lighting": "Use crisp highlight planes on the upper metal and side plates, with darker sheltered joints and only small contact shadows.",
+    "surface": "Add subtle scratches, chipped corners, and a few warm wear marks where hands would grip or the spring would compress."
+  },
+  "preserve": [
+    "Square, compact item silhouette with no extra attachments beyond the shown body",
+    "Bright top hardware band, darker central mechanism, and warm lower edge",
+    "Blue-grey spring-like side forms flanking the core",
+    "Overall readability as a single mechanical tool item"
+  ],
+  "avoid": [
+    "Adding tubes, ports, gauges, or unrelated fittings",
+    "Turning the side spring shapes into organic or cloth forms",
+    "Making the tool look like a weapon or a lantern"
+  ],
+  "faces": {
+    "coppermine:item/spring_expander": {
+      "part": "The full item sprite shows the whole tool: a dark square body with a bright upper cap, a central grey mechanical hub, blue-grey spring assemblies at the sides, and a warm orange lower edge.",
+      "direction": "Inventory icon, front-on in the item’s displayed orientation; paint the whole visible object as one clear mechanical tool with the springs and core separated by darker seams."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The exact real-world mechanism is ambiguous; treat it as a spring-handling tool rather than a specific machine part."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "e1b4c74f034f4420cbcde4794f88ddfbc20356777cd9c5c2787a6fddc571e1c6",
+    "suggested_materials": [],
+    "generated": {
+      "family": "1dc3bb4c3611f87f2cc2b447a9844fdf7dea7005da1d7eb0a3de11d7afb17c55",
+      "materials": "adbf68254f0525ccf2f267292d1554d70f355353c99afc9e028789309a7f0c64",
+      "identity": "3f3c648c01a9fe79b6f582951943111e46b63f7dcc1545e674a61eb0ffa364cb",
+      "art_direction": "663ee40b46e65476d3da7bb40ca32e79e04fc152b6492ffdc6700174535faa1f",
+      "preserve": "73ab4b6ea5797286c8421cd01c497bd59af76dcd3eae0719ec955fdb0d885480",
+      "avoid": "af8372f9d46c9b44c405d2ae5b199b2725705e5fd58beeacb94a27e4b5d4fc80",
+      "faces": "d3d987534f338ad53904c61919679dbaaf78e43de6fad6550295d60c1e735de9",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "31173655f504cc71f72871493c7ec8fc42ceb23a4c283bebae7a21257b97d75a"
+    }
+  }
+}

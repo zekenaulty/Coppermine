@@ -1,0 +1,57 @@
+{
+  "asset": "create:block/rose_quartz_tiles",
+  "name": "Rose Quartz Tiles",
+  "family": "architecture.masonry",
+  "materials": [
+    "crystal",
+    "stone_brick"
+  ],
+  "identity": "A single square rose quartz tile block, read as a polished decorative masonry surface with four large tile faces meeting at thin grout lines. The block repeats as a simple tiled pattern with no openings, fittings or separate parts.",
+  "art_direction": {
+    "composition": "Use four equally sized tile fields arranged in a 2x2 grid, each tile softly faceted and slightly different in shade. Keep the seams crisp and regular so the surface reads as dressed stonework rather than a gem sheet.",
+    "palette": "Rose-pink and magenta quartz tones with pale peach highlights, muted plum shadows, and thin cream grout lines.",
+    "details": "Paint each tile with broad planar facets, gentle internal tonal shifts, and a few angular highlight blocks like cut crystal. Let the grout be lighter and flatter than the tiles so the pattern stays readable at a glance.",
+    "character": "Luxurious but disciplined, like a refined architectural finish made from ornamental mineral slabs. The surface should feel hand-polished yet structurally exact.",
+    "surface_treatment": "Keep the tile faces mostly flat and even, with only subtle crystalline breaks in the colour and no dramatic bevels.",
+    "jointing": "Make the crossing seams narrow and clean, emphasizing the block as assembled masonry rather than a single gem."
+  },
+  "preserve": [
+    "Square block silhouette with a uniform tiled surface.",
+    "Four-tile arrangement in a 2x2 layout.",
+    "Thin intersecting grout lines separating the tiles.",
+    "No holes, frames, hardware, or functional openings."
+  ],
+  "avoid": [
+    "Any floral or glassy ornament that would change the block into a different material.",
+    "Deep bevels, cracks, or heavy surface damage that would disrupt the clean tile read."
+  ],
+  "faces": {
+    "create:block/palettes/rose_quartz_tiles": {
+      "part": "entire tile surface",
+      "direction": "A square 2x2 arrangement of rose quartz tiles with warm pink and magenta planes, each tile showing soft crystal-like faceting and subtle shade variation. The thin light grout lines cross through the center and divide the block into four even tiles, with no openings or extra fittings."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "fddd923bfcfbb1232fb900e8ae1d3b553b9baeff564f294317f0bed7cab343a5",
+    "suggested_materials": [
+      "rose_quartz"
+    ],
+    "generated": {
+      "family": "87b90911a81fefaedf4db215bb65e87d301d5122c4a7e013a3279aef77b72022",
+      "materials": "72253ae94b10198a434485f8d02e1d6b42e4d0be694307947f0d56093242ef94",
+      "identity": "a1706226ac5d78f43dce08e01bf93cc36ea5b344db1dcb29942ad19b38110a0e",
+      "art_direction": "18784839ab96f361ebd6452bdefcb0e3fbd5456ffebf08d650b4fc7da788031a",
+      "preserve": "f4880459842400698e91e17131d4ef45944dfd067feaa14bae24bc657e461de6",
+      "avoid": "edb4a8318539d5891d9cd80db9930048096bc46376a065b9838dc7efd2e906a7",
+      "faces": "5d0cddb7c291b44c7e1822fe4da48c2c063eaf51e55a1a92fbf793185fbf1d07",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

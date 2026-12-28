@@ -1,0 +1,54 @@
+{
+  "asset": "minecraft:block/diamond_block",
+  "name": "Block of Diamond",
+  "family": "terrain.ore",
+  "materials": [
+    "crystal"
+  ],
+  "identity": "A solid cube of faceted diamond block, read as a single mineral block with no openings, fittings, or separate parts. Its face is a continuous gem surface with a soft central field and brighter angular facets toward the edges.",
+  "art_direction": {
+    "composition": "Paint it as a compact gem block with large flat facets and a few angular facet breaks, keeping the surface read as one continuous mineral mass. Let the texture feel carved from stacked crystal planes rather than tiled or mechanical.",
+    "palette": "Bright aqua and cyan with pale mint highlights, deeper turquoise in the facet breaks, and cool luminous midtones overall.",
+    "details": "Use crisp geometric facet shapes, subtle internal shifts in tone, and a few brighter patches that suggest polished crystal catching light. Keep the center calmer and the edges slightly more broken and angular so the cube reads clearly at a glance.",
+    "character": "Clean, precious, and lightly mechanical in its geometry, but still unmistakably mineral and crystalline.",
+    "surface_read": "Make the face feel like a cut gemstone block rather than glitter or scattered shards; the larger facets should dominate the design.",
+    "lighting": "Use even illumination with only small local highlights and soft facet shadows, no glow spill or dramatic contrast."
+  },
+  "preserve": [
+    "Single solid cube with no holes, seams, buttons, or inset features.",
+    "The sprite must read as a diamond block from any distance, with a faceted crystal look and square silhouette."
+  ],
+  "avoid": [
+    "Do not add metal bands, bolts, cracks, or machine details.",
+    "Do not introduce transparency, internal objects, or a framed gem setting."
+  ],
+  "faces": {
+    "minecraft:block/diamond_block": {
+      "part": "entire block face",
+      "direction": "A full crystal surface made of large angular aqua facets, with a softer pale center and brighter turquoise facet breaks near the edges."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "b05b8519130e4578ded77e9aa1d3d02e3962ca78a697968b1c108fc3e541c586",
+    "suggested_materials": [
+      "diamond"
+    ],
+    "generated": {
+      "family": "32c8e5002cb26ed0da685d0d6b2e95450065e6a2d4f85dc8a0a08c93f5a77801",
+      "materials": "96a6d31d28f715d7ac8a4eb0cc07f36bda0b7d4408f6d1bf33c989a85c62cbc8",
+      "identity": "d50cc3796f85c1406ba2adf6c81c89138cf32a05a8723f788c1e5305930687bc",
+      "art_direction": "c12dba829785ac6fb71139737ac6971b2f63228c2818ff9c8bf496939b685a8c",
+      "preserve": "b63e86ca9cf9a21c6c5e0f08d7217d71b623e18b26020ee5e560aaca4bcfd2e1",
+      "avoid": "997b24675546d3c4a45a36af6e6c73949dc78c76ed429a6bbf05f835ea471634",
+      "faces": "5204124940fc93c47c1bc4b9fbfcb1bc603449d1a5a226b419f7981d89461c3e",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

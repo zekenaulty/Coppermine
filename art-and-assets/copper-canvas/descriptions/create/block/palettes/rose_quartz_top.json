@@ -1,0 +1,63 @@
+{
+  "asset": "create:block/palettes/rose_quartz_top",
+  "name": "Rose Quartz Top",
+  "family": "terrain.ore",
+  "materials": [
+    "crystal",
+    "stone"
+  ],
+  "identity": "A flat rose quartz top surface used for a Create palette block, read as a cut mineral cap rather than a full block face with fittings. It is an even mottled stone surface with no openings, hardware or directional features.",
+  "art_direction": {
+    "composition": "A tight mosaic of chunky faceted squares, arranged as an irregular mineral field with soft larger patches and smaller scattered flecks. The surface should feel cut and polished in places, but still blocky and hand-painted rather than glossy.",
+    "palette": "Warm rose, coral pink, and pale peach, with a few slightly deeper berry-pink patches for contrast. Highlights stay creamy and subdued, never white-hot.",
+    "details": "Paint a calm quartz-speckle pattern with soft angular faceting and gentle tonal drift across the tile. Keep the variation all over the sprite, with no border, symbol, or central motif.",
+    "character": "Delicate and luminous, like a decorative mineral slab with a warm confectionery glow. It should feel precise and mineral, not floral or fabric-like.",
+    "surface_rhythm": "Use irregular blocky patches that read as crystalline breakup, with a few brighter chips breaking up the field.",
+    "lighting": "Keep the illumination even and flat, with only slight local shifts between facets and no strong shadowing."
+  },
+  "preserve": [
+    "Single 16x16 top texture only.",
+    "No openings, seams, hardware, text, or emblem.",
+    "Read as rose quartz / pink mineral surface with an even all-over layout."
+  ],
+  "avoid": [
+    "Hard geometric patterning that looks tiled or manmade.",
+    "Visible veins that dominate the whole sprite.",
+    "Glossy glass effects or metallic shine."
+  ],
+  "faces": {
+    "create:block/palettes/rose_quartz_top": {
+      "part": "top mineral cap",
+      "direction": "A flat field of rose quartz coloration broken into chunky faceted patches, with pale peach highlights and deeper pink islands distributed across the whole square.",
+      "preserve": [
+        "Smooth painted curves and diagonals: where the guide shows a staircase of squares, paint the curve, swirl or slanted edge it stands for, in the same place and meeting the edges at the same points"
+      ],
+      "avoid": [
+        "Squares or stair-steps copied from the guide's pixels"
+      ]
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "eb50463ebb02d61e0713de0c1a31f6ed4bcb54aa36e04467e46fb45073cbcc95",
+    "suggested_materials": [
+      "rose_quartz"
+    ],
+    "generated": {
+      "family": "32c8e5002cb26ed0da685d0d6b2e95450065e6a2d4f85dc8a0a08c93f5a77801",
+      "materials": "6187e30d7a24fc0c4af5026166b27d35d781aaa91e12be10d5e09352af7bb301",
+      "identity": "3ce399140659078a11b21ef6628d1539a295a4b59a600fa2082d81095ebc88fe",
+      "art_direction": "c9425df03b9f817d7b356c2dbfe77d58014085f736e8ca4e6da62a16af12f882",
+      "preserve": "ddf55287174a59c8b297fdd8a5ce1d1a830e9b0dd3b856acbb341e9bb501a97b",
+      "avoid": "18edff7442f86b3d83ec545f6f13a21441ce93556e42a16ee7dffea18df04025",
+      "faces": "75496e6d1c01e4ad6aee57ae2e2b56d093df79cb315dcbd70eb6cae416389921",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

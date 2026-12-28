@@ -1,0 +1,57 @@
+{
+  "asset": "minecraft:item/vex_armor_trim_smithing_template",
+  "name": "Smithing Template",
+  "family": "items.goods",
+  "materials": [
+    "slate",
+    "crystal"
+  ],
+  "identity": "A smithing template item: a small dark slate-like plaque or shard with a vertical cyan inlay forming a stylized Vex mark, seen as a single inventory icon.",
+  "art_direction": {
+    "composition": "Keep the compact upright silhouette and the central split emblem, with the bright inlay running vertically through the middle and tapering toward the lower half. The outer mass stays a chunky irregular dark stone shape with one brighter edge on the upper left and a heavier dark shoulder on the right.",
+    "palette": "Muted blue-grey and charcoal stone with a vivid cyan accent, using pale teal highlights and deep cool shadows. The emblem should read as luminous mineral or glass against the subdued body.",
+    "details": "Paint the surface as a worn carved shard with angular facets, chipped corners, and a slightly uneven outline. Let the cyan mark look inset or laid into a shallow groove, with crisp edges and a few tiny bright facets rather than a flat stripe.",
+    "character": "Ancient, arcane, and ceremonial, like a recovered template from a clockwork atelier rather than a polished jewel. It should feel small, valuable, and slightly ominous.",
+    "lighting": "Use a single bright local accent in the cyan inlay, with no glow outside the object and only subtle edge catching on the stone."
+  },
+  "preserve": [
+    "Single item icon with no extra parts or attachments.",
+    "Dark irregular body shape surrounding a central vertical V-shaped cyan emblem.",
+    "The emblem occupies the middle of the object and remains the clearest identifying feature."
+  ],
+  "avoid": [
+    "Do not turn it into a flat paper card, book, or tablet with readable symbols.",
+    "Do not add handles, sockets, straps, or any functional openings."
+  ],
+  "faces": {
+    "minecraft:item/vex_armor_trim_smithing_template": {
+      "part": "inventory icon",
+      "direction": "A compact dark mineral shard with a central cyan V-shaped inlay, jagged around the edges and slightly broader through the upper half than the lower tip."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "Whether the material reads more like slate, stone, or metal in the source; treat it as a dark mineral plaque with a bright crystal inlay."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "3256a6301bc443d13f56ad3235ec98e7612c72aacc9d1e80e24f42e57d56d6bb",
+    "suggested_materials": [
+      "dark slate"
+    ],
+    "generated": {
+      "family": "8142ae713c28a08935652aaa62d5eb50946115cd67cc060f8a40bb7a3c0d728c",
+      "materials": "643a486009ea8e30ffc9f5a3fc8d44c82b2fe44bc9f623b1ac0e9804fec9137d",
+      "identity": "240cec068509fa1f3f3690eb52c26d3369898e9de04d3872c24454d3dce9d264",
+      "art_direction": "2850e53063e07887bdeeb1c372e00f2bcf89425f946135326a0e8912f502f262",
+      "preserve": "86d5e3fbab49b95c25d6f22fd0cbb6eeb24657427e872d8f3df30b4626b0cd3e",
+      "avoid": "6105a11353515806ea7066291885936e5e6eb8b3162c93c0546299059f89a5ca",
+      "faces": "bbf5dfef7296107a8ac14e73daa364e3bb248ecb16fc0c3a1efd05dd5fd17214",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "33d674922be974082f5b89d93d9a60d82840a537add4ed789dd34eb962abc8e0"
+    }
+  }
+}

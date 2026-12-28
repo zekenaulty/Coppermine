@@ -1,0 +1,60 @@
+{
+  "asset": "minecraft:item/shaper_armor_trim_smithing_template",
+  "name": "Smithing Template",
+  "family": "items.goods",
+  "materials": [
+    "paper",
+    "leather",
+    "copper"
+  ],
+  "identity": "A small smithing template item, shown as a compact irregular paper card or plaque with a central cutout-like shape and a pointed lower end. It reads as a single inventory object, tilted diagonally with no extra parts beyond its silhouette.",
+  "art_direction": {
+    "composition": "Keep the chunky asymmetrical card shape with its dark outer mass, lighter central area, and the sharp lower point. Treat the sprite as one flat item icon with crisp edge separation and no interior text or symbols.",
+    "palette": "Muted brown and umber with a cooler teal accent in the center, using soft tan highlights and deep chocolate shadows. Keep the overall look earthy and worn, with the accent color acting like a small inset or gemlike inlay.",
+    "details": "Render a worn template plate with layered paper-and-hide tones, darker edges, and a compact central notch-like form that helps it read as a smithing pattern item. Use a few bold shadow blocks and a restrained highlight on the upper mass to preserve its blocky readability at small size.",
+    "character": "A practical workshop pattern, sturdy and a little antiqued, like a master copy kept in a leather folio. It should feel crafted rather than magical, with a faint precision-tool vibe.",
+    "surface_treatment": "Add subtle fibrous wear and a slightly burnished center, as if handled often in a forge shop.",
+    "shape_emphasis": "Keep the lower tip and the broad upper shoulder distinct so the silhouette stays instantly recognisable."
+  },
+  "preserve": [
+    "single item icon with transparent background",
+    "irregular template/plaque silhouette",
+    "central teal-toned inset area",
+    "dark brown outer body with a lighter inner mass",
+    "pointed lower end and compact upper shoulder"
+  ],
+  "avoid": [
+    "adding readable runes, labels, or decorative motifs",
+    "turning it into a book, scroll, or metal plate with holes",
+    "symmetrical framing or any extra attached tools"
+  ],
+  "faces": {
+    "minecraft:item/shaper_armor_trim_smithing_template": {
+      "part": "entire item icon",
+      "direction": "A single diagonally oriented template card with a dark brown outer body, a lighter brown inner mass, and one small teal inset near the center-left. The silhouette is compact and irregular, with a pronounced pointed lower end and no background or separate components."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "5d0c81974a424ce7e82d2e6d9ba1d4b005e69e15d50f65f0ea7c35301f381a60",
+    "suggested_materials": [
+      "vellum"
+    ],
+    "generated": {
+      "family": "8142ae713c28a08935652aaa62d5eb50946115cd67cc060f8a40bb7a3c0d728c",
+      "materials": "f3f5004292d225ff0b0518b5311111997b9e49918db1e034ec8afcffd03d7dee",
+      "identity": "f690d07b568e57bb3082630787b2f09d255a9238c53a87b0928029ca0d4aeb0d",
+      "art_direction": "003538bd9bf965ecc40df70ead1ba16f282c67cc4ab426a3bc529e4128defb1b",
+      "preserve": "90c97d73b055a702401d7f4dcc97248d9a2ff81f32b87f6a4b830f160549938f",
+      "avoid": "85cf51fe182af257c75a61fde4379c2e438aa8d5d7f1e7e2096adabcc6aa0aff",
+      "faces": "12c66ed101da6ce3a08d4805e199d0a10518768d8b3aba92f3c8ea34e39d8314",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

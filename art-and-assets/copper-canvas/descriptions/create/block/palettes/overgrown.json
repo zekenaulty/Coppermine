@@ -1,0 +1,59 @@
+{
+  "asset": "create:block/palettes/overgrown",
+  "name": "Overgrown",
+  "family": "effects.overlay",
+  "materials": [
+    "foliage",
+    "glass"
+  ],
+  "identity": "A translucent overgrowth overlay: scattered leaf-and-vine patches and clear gaps that sit over a block without changing its silhouette. It is an alpha texture used to add an overgrown look, not a solid object.",
+  "art_direction": {
+    "composition": "Randomly scattered organic patches are broken up by many open holes, with no border, frame, or centered motif. The coverage should feel like a loose veil of growth rather than a full surface fill.",
+    "palette": "Soft grey-green foliage tones with pale cool highlights and transparent empty space; keep the overall value quiet and airy. The growth should read as muted, overcast greenery rather than vivid jungle colour.",
+    "details": "Use small, irregular leaf clumps and vine fragments with soft-edged transparency between them, so the block beneath still reads through. Keep the distribution uneven but balanced, with no repeated pattern or hard outline.",
+    "character": "Natural, neglected, and lightly encroaching, as if mossy vines have crept across the surface in scattered patches.",
+    "transparency": "Make the empty areas fully clear so the overlay can sit on top of many blocks without obscuring their main form.",
+    "edge_treatment": "Let the visible growth fade in and out with jagged organic edges, never forming a continuous frame or band."
+  },
+  "preserve": [
+    "Single 16x16 alpha overlay texture.",
+    "Scattered overgrown patches with many transparent gaps.",
+    "No fixed silhouette, openings, fittings, or functional parts."
+  ],
+  "avoid": [
+    "Solid fill or repeated tiling motif.",
+    "Any border, frame, text, or emblem.",
+    "Adding a whole plant, branch, or leaf shape that reads as a standalone object."
+  ],
+  "faces": {
+    "create:block/palettes/overgrown": {
+      "part": "overlay sprite",
+      "direction": "A loose field of irregular overgrowth patches with transparent empty space between them, showing scattered leaflike shapes and soft organic fragments rather than a solid surface."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "Whether the original intends moss, ivy, or general overgrowth rather than a specific plant species."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "1fde18ca206c0e377554110b2cd4ce34caab8d30aff00879ff96a25ad804dbc4",
+    "suggested_materials": [
+      "moss"
+    ],
+    "generated": {
+      "family": "cdf8029dbf584b6200a824c8edf254fcf0668eb1da350fb4df05a9d22d11487d",
+      "materials": "b5104dc9588dc71ddcd4f471d931ce0cea0bd622b526aee47baf0b40a65661cc",
+      "identity": "f24ad7e8e8dc4bd7d0709aa0c704bb456cac290348a9cd1113a3b52242278f2a",
+      "art_direction": "48d1228e0a78f09f4c79576940a6f2b5389727ee75401a67bad6f66341a645a8",
+      "preserve": "71099d772e44f164b81f71a74fffef0da7aa12356e7b5ca12c93925eaae03a29",
+      "avoid": "eca992528de6de3c86616ff431ccd15a025b9659fc7bae9d1d870806cdd0d7a0",
+      "faces": "e8a0d4543132dc33298c58bc4fb44191aa3e90e0590aa3d5071b01259ce7dd9d",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "8d4d4080c70beb3500b164b02f3a2d648322e7d80d0ac662099f0864dc00e486"
+    }
+  }
+}

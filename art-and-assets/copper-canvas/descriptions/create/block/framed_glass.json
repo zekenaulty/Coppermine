@@ -1,0 +1,55 @@
+{
+  "asset": "create:block/framed_glass",
+  "name": "Framed Glass",
+  "family": "architecture.glass",
+  "materials": [
+    "glass"
+  ],
+  "identity": "A framed glass block with a thin pale frame surrounding a mostly transparent center. The sprite is a simple square panel with frame bands at the edges and no extra fittings or openings.",
+  "art_direction": {
+    "composition": "Keep the object as a flat framed pane: a light perimeter frame, a large clear middle, and small irregular edge accents where the frame thickens. The glass should read as see-through rather than opaque.",
+    "palette": "Very pale aqua and icy blue for the frame and glass sheen, with a clearer near-white center and a few cool lavender-tinted highlights. Use soft translucency and restrained contrast.",
+    "details": "Paint the frame as a slim border with slightly heavier corners and a couple of small stepped interruptions, while the center remains open and luminous. Add faint streaks and edge glints to suggest polished glazing without turning it into a solid slab.",
+    "character": "Clean, airy and lightly industrial, like a precise workshop pane made to disappear into the build. It should feel delicate but engineered.",
+    "transparency": "Leave the middle visually open and pale so the block still reads as glass, with only gentle tint and surface sheen.",
+    "edge_weight": "Let the border be a touch darker and more opaque than the center, so the frame is legible against bright and dark neighbours."
+  },
+  "preserve": [
+    "Square framed-glass silhouette.",
+    "Thin border frame around a clear central pane.",
+    "Small corner and edge frame accents from the original layout.",
+    "Full-block glass texture that reads as transparent."
+  ],
+  "avoid": [
+    "Solid opaque interior.",
+    "Thick mechanical fittings, latches or hinges.",
+    "Any added opening, grille or pane division."
+  ],
+  "faces": {
+    "create:block/palettes/framed_glass": {
+      "part": "full framed pane",
+      "direction": "A pale glass square with a thin light-blue frame around the perimeter and a mostly clear center. One upper edge section is slightly thicker and the lower-right corner carries a small accent block, while the rest stays open and translucent."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "6a1c76eb3244c7e6411f331a95a566cae5bc784b14605ca8458552cd2b26bd73",
+    "suggested_materials": [],
+    "generated": {
+      "family": "cc20a6dcfbb432f6504c36539d8bfe6c7d03d23ca59cd7e1058c89ab0bcef9ae",
+      "materials": "aa4ba403ec64a6d050346d7da04ebb3a89bad28b6c0260f77fcfb30e0ddf671a",
+      "identity": "9e536ea25a61cf5ccff0ac6649fc023b2f6b89ab73dc1a668fb064e5e697fd43",
+      "art_direction": "168aca052f441a61266bd2e60e77be813fcb6a73abeb9e674519c5dffa987d73",
+      "preserve": "a137d323f1600c6e8e389cf247122541939dc0e1bb8d05d6480bc01445bf2312",
+      "avoid": "1356905086a9502b65ba68b290533e24eb59e022f4a8e16e39e4c767c8024666",
+      "faces": "f9d4a21a85f2b3bb8afd1af111324a4e6687527f410639804ebcf3bff978f3f6",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}
