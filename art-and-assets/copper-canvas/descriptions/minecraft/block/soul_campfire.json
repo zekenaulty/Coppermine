@@ -1,0 +1,69 @@
+{
+  "asset": "minecraft:block/soul_campfire",
+  "name": "Soul Campfire",
+  "family": "architecture.metal",
+  "materials": [
+    "forged_iron",
+    "stone",
+    "organic"
+  ],
+  "identity": "A soul campfire: a low square campfire with a glowing blue soul flame above crossed fuel logs, and the item icon showing the same little fire-and-log bundle. The block reads as a lit campfire from every side, with the flame centered above the log bed and no extra fittings or openings.",
+  "art_direction": {
+    "composition": "Keep the compact crossed-log campfire silhouette and the centered rising flame, with the log bed wrapping continuously around the block and the lit core sitting on top. Paint it as a tidy workshop-hearth object with crisp edges, dark support shapes, and the flame reaching upward in a narrow column.",
+    "palette": "Cold cyan, blue-white and teal for the soul fire, with smoky blue-black shadows and muted brown fuel beneath. Use small bright highlights in the flame and restrained, soot-darkened bases so the glow feels eerie rather than warm.",
+    "details": "The fire texture should be a vertical, repeating lick of flame shapes with a bright core and softer teal outer tongues, cut out by transparency. The lit log texture should show the crossed log mass and darkened upper surfaces with the pale soul flame emerging from the center, while the item icon condenses the same silhouette into a small readable emblem.",
+    "character": "Uncanny and cool, like a ritual brazier that burns with quiet blue heat instead of ordinary fire.",
+    "finish": "Give the logs soot-darkened edges and worn, chamfered planes, with subtle hand-painted grain rather than rustic bark detail.",
+    "flame_behavior": "Shape the flame into layered, jagged tongues with a bright central spine and translucent cyan edges, keeping it lively but compact."
+  },
+  "preserve": [
+    "Low campfire silhouette with crossed fuel logs.",
+    "Centered soul flame rising above the logs.",
+    "Block reads as lit from all directions, and the item icon keeps the same object identity."
+  ],
+  "avoid": [
+    "No extra metal grates, handles, chains, or new structural parts.",
+    "No warm orange fire, smoke plume, or added openings."
+  ],
+  "faces": {
+    "minecraft:block/soul_campfire_fire": {
+      "part": "fire plume",
+      "direction": "A tall, narrow translucent flame column fills the sprite, built from stacked cyan and blue-white tongues with a bright core and softer outer wisps; it is only the fire itself, with no solid base."
+    },
+    "minecraft:block/soul_campfire_log_lit": {
+      "part": "log bed with flame center",
+      "direction": "The top region shows the lit upper faces of the crossed logs with a pale blue soul flame rising from the middle; the middle band wraps the darkened sides of the logs, and the lower band shows the underside shadows of the same log mass."
+    },
+    "minecraft:item/soul_campfire": {
+      "part": "inventory icon",
+      "direction": "A small readable campfire icon shows the brown log base as a low arc and the soul flame as a centered turquoise spike above it, with transparent space around the silhouette."
+    }
+  },
+  "shared": [
+    "minecraft:block/campfire_log"
+  ],
+  "uncertain": [
+    "The exact log species is shared with the standard campfire texture, so only the lit/soul treatment is specified here."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "16794c369b31e6f22070f79b15e63955b6e22e73db1040656ee7ccf499c24ae1",
+    "suggested_materials": [
+      "emberglass"
+    ],
+    "generated": {
+      "family": "23e1e3d8a77796d09f8c1cee376379cdc5aad19d13283131117c67701db738ed",
+      "materials": "64add52b98a77c861ad858d019091e0bceaba8710fc3f6562979d2344fd194d2",
+      "identity": "cf6379526308a5a0348174f006bf92bdd11d3629972472f2480583574148d1da",
+      "art_direction": "9da18adf2fce0680ed43977b45cae82f0bb490a3df2d176941ef9cfa6e1f424b",
+      "preserve": "9eb1a0190c9a1558a61e0104fd5faa021e640f1c62a42ce8a2d4335de8f74825",
+      "avoid": "c6612bba19c359e64e18ba1c18da862c12d2e9c7627b30ca3f88d4f8a1320246",
+      "faces": "958e10755b874109579920122e14f16e40c05988eb26fc27cf791e425d1698db",
+      "shared": "df9361cee3f35278b7781682158ff170116fda6400e9aad1f6b11436d34585f3",
+      "uncertain": "61a0ab5888412e6451e8a7fcccbe8950cc486e1ac9f2769c1ad3d085dc7c2337"
+    }
+  }
+}

@@ -1,0 +1,57 @@
+{
+  "asset": "create:block/standard_track",
+  "name": "Standard Track",
+  "family": "machinery.create",
+  "materials": [
+    "iron",
+    "forged_iron",
+    "andesite_alloy"
+  ],
+  "identity": "A straight Standard Track segment from Create: a low metal rail assembly with two parallel running rails and evenly spaced ties beneath. It reads as a flat, modular track piece with no switches, endpoints, or extra fittings.",
+  "art_direction": {
+    "composition": "Keep the track compact and rectilinear, with the rails running cleanly across the sprite and the ties repeating at measured intervals. Emphasize the layered construction: pale base metal, darker rail forms, and small contact wear where the wheels would pass.",
+    "palette": "Cool grey iron and pale alloy dominate, with darker graphite shadows in the recesses and faint warm-brown grime in protected joints. Use restrained highlights along rail edges and tie caps so the piece stays legible against terrain.",
+    "details": "The visible layout should show the long rail bands, the supporting tie strips, and the small separation between them exactly as the model regions imply. Preserve the clean front-on orthographic read, the thin bevels, and the modest worn sheen without adding bolts, markers, or extra machinery.",
+    "character": "A practical frontier-workshop track with hand-finished precision and subdued industrial wear. It should feel sturdy, accurate, and slightly polished by use rather than ornate.",
+    "surface_treatment": "Paint the rails with smoother, brighter contact wear and the ties with darker, more matte metal so the structure reads in layered bands.",
+    "shading": "Use only a few bold shadow shapes under overlaps and at the rail edges, keeping the centre of each part comparatively quiet and even."
+  },
+  "preserve": [
+    "The object is a standard track segment, not a switch or powered rail.",
+    "The two rail bands and repeating ties must remain in the same positions and proportions.",
+    "The sprite must stay flat, orthographic, and edge-to-edge with transparent background.",
+    "No new openings, ports, arrows, lamps, or fittings may be added."
+  ],
+  "avoid": [
+    "Do not turn the track into wood planks or a stone road.",
+    "Do not add perspective, scenery, text, or a scene background.",
+    "Do not add extra rails, central grooves, or mechanical parts that are not already present."
+  ],
+  "faces": {
+    "create:block/standard_track": {
+      "part": "rail body band",
+      "direction": "A long horizontal metal band with a darker lower edge and a pale worn top, representing the continuous side face of the running rail across the cube."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "4e9415034ae018dd2cb9197a9a317bfcb58358649ace129cb22110f4853b3b6c",
+    "suggested_materials": [],
+    "generated": {
+      "family": "61fc734af76956d332587ffa16d1e4a9541cfec0fa2f5eff9505e5b03370f584",
+      "materials": "6533a29c55d9e88595a9e3a3a88e2716589bc5c2f9ac2de5d09115781a15aee9",
+      "identity": "194e1ba1d42e65b1ff2c0640cec0e5da984d6d8563558b473375cba480138ba9",
+      "art_direction": "4c77fe5eb7a010f5cb0cee9952c3f96b4ea6e06d1e0aef8d654afa5e333f74f2",
+      "preserve": "e8007bbdc6b0e9d01cc30351fd35b5eeda6ff16219102c209ed39c5449155074",
+      "avoid": "1a1600834863f7a1e1fa6c323cc7fba4250ae6014a4e332dca546e4ffb067fa3",
+      "faces": "8e662418dba591efb0f2cd02721659d4a15fbd12b697d592e2ebdc4c44323b86",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

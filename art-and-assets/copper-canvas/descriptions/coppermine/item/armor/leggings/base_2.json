@@ -1,0 +1,60 @@
+{
+  "asset": "coppermine:item/armor/leggings/base_2",
+  "name": "Base 2",
+  "family": "items.wearables",
+  "materials": [
+    "forged_iron",
+    "leather"
+  ],
+  "identity": "A front-on pair of armored leggings with a central vertical seam and separated left and right leg shapes, cropped at the waist and tapering to dark boot openings below. The metal overlay is a tiny inset accent that sits on the upper band and lower join without changing the leggings silhouette.",
+  "art_direction": {
+    "composition": "Paint the leggings as a compact front-facing inventory icon with broad, blocky thigh plates, a narrow waist band, and a dark inner split running straight down the middle. Use the second texture as small metal inset patches that reinforce the upper corners and a few edge accents, keeping the rest of the garment matte and cloth-like.",
+    "palette": "Muted charcoal, blue-grey, and worn brown leather with pale grey iron highlights; the metal version stays light and restrained, with only a few bright worn flecks.",
+    "details": "Keep the two leg forms clearly separate, with the central gap and the lower cuffs readable at a glance. Let the surface read as layered armor over leather, with simple panel breaks, soft wear on edges, and no extra straps or ornaments.",
+    "character": "Practical frontier armor: sturdy, utilitarian, and a little weathered, with a handmade workshop feel rather than ornate platework.",
+    "rendering": "Use strong inked contour on overlaps and two or three simple shadow masses to clarify the leg volumes without adding depth.",
+    "material_contrast": "Make the cloth/leather body matte and darker, while the metal overlay stays flatter, harder, and slightly more reflective on tiny worn edges."
+  },
+  "preserve": [
+    "Front-on leggings silhouette with a waist band, two separate leg forms, and a central vertical split.",
+    "Dark openings at the lower ends of both legs.",
+    "Small metal accent areas shown by the metal texture, kept in their original positions and scale."
+  ],
+  "avoid": [
+    "Adding pockets, buckles, seams, or plates not present in the sprite layout.",
+    "Turning the metal overlay into a full-body armor shell or changing the leg spacing."
+  ],
+  "faces": {
+    "coppermine:item/armor/leggings/base_2": {
+      "part": "Main leggings body, including the waist band, both thigh and shin sections, and the central dark split between the legs.",
+      "direction": "Front view; paint the left and right leg masses as broad leather-like armor panels with darker inner gaps, lighter wear on outer edges, and small muted highlights where the form turns."
+    },
+    "coppermine:item/armor/leggings/base_2_metal": {
+      "part": "Small metal reinforcement patches on the upper band and lower leg accents, shown as isolated inset shapes rather than a full garment layer.",
+      "direction": "Front view atlas overlay; paint only the visible metal pieces as pale forged-iron or alloy highlights with crisp hard edges and tiny bright wear marks."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "04f37b846c6bf122563a04c6fad101f234874286c7ca9b0fa4a4edb2714e1655",
+    "suggested_materials": [
+      "none"
+    ],
+    "generated": {
+      "family": "103f7b3004ce74de2560201db235fcfa4ff148c297e21cc9bf2ace145c284740",
+      "materials": "76f63582dc1036bdd80638b2c6a4d4c84c8c162334ee7615e3a624b550656b1d",
+      "identity": "4e22f8bde75bf99aa5a870bbd809865e252cb18fe82b8ac0fffa070522be4ff5",
+      "art_direction": "c2c718fb6d56c8fa1237fe2d93f6e2d0ee56c0db97e26b38aa0694d67034d009",
+      "preserve": "19c67033587724b596dcf1366c153ff8fc083fda55fc54029a0a94bc5ad530e6",
+      "avoid": "bd47dbc3513776f0f975136b836e44d00e20de2576321d62100a6c22aed0aa9e",
+      "faces": "9cf98a3151f637b5b7f761de757c86884504587ac874a29153e2177ae980d9a2",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

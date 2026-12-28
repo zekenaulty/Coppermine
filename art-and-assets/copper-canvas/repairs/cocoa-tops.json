@@ -1,0 +1,9 @@
+{
+  "about": "Coverage review, Dec 25: each cocoa pod's top face (the square in the texture's top-left corner) came back as unpainted guide magenta, pink-purple in the pack.",
+  "words": "Each cocoa texture is one pod: its side faces on the right and its top face in the top-left corner. The selected corner is the pod's top face, seen from above where the pod hangs from its stem: a rounded square cap in the pod's own colour, olive green for the young pod, tan for the half-grown pod and warm orange-brown for the ripe pod, lit like the pod's sides, with a small darker dimple in the middle where the stem joins. The same colours and brushwork as that pod's sides.",
+  "pieces": [
+    {"target": "minecraft:block/cocoa_stage0", "label": "young pod", "rects": [[0, 0, 4, 4]]},
+    {"target": "minecraft:block/cocoa_stage1", "label": "half-grown pod", "rects": [[0, 0, 6, 6]]},
+    {"target": "minecraft:block/cocoa_stage2", "label": "ripe pod", "rects": [[0, 0, 7, 7]]}
+  ]
+}

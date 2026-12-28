@@ -1,0 +1,60 @@
+{
+  "asset": "minecraft:item/clock_07",
+  "name": "Clock 07",
+  "family": "items.goods",
+  "materials": [
+    "gold",
+    "brass",
+    "andesite_alloy"
+  ],
+  "identity": "A small round pocket clock/clockwork watch icon with a brass rim, a blue clock face, a dark left-side shadowed segment, and a short bottom tab. The silhouette is circular and compact, with no hands or extra fittings beyond the clock rim and tiny protruding lower piece.",
+  "art_direction": {
+    "composition": "Front-on single-item icon, centered and filling most of the square with a clean circular body and a tiny lower extension. Keep the flat emblem-like layout and the strong left-right colour split of the face.",
+    "palette": "Rich gold and warm brass around the edge, bright yellow face areas, deep cobalt-blue face fields, and a nearly black left shadow segment with a small grey-blue accent. Use a few crisp highlights and warm midtones so it reads as a polished mechanical timepiece.",
+    "details": "Paint a smooth metal bezel with a brighter inner ring, then a simple clock face broken into broad colour wedges rather than fine numerals or hands. The lower nub should stay small and plain, like a tiny clock housing or winding lug, not a separate part.",
+    "character": "Precise, mechanical, and slightly jewel-like, with a cheerful antique clockwork feel. It should read instantly as a clock icon while still feeling like a crafted metal object from a clockwork world.",
+    "finish": "Use clean comic-style contouring and a few bold shadow shapes, with subtle hand-painted variation in the metal rather than noisy texture.",
+    "face_read": "Preserve the strong asymmetry of the dial shading: dark on the left, blue across the middle, and bright yellow-gold around the edge and lower half."
+  },
+  "preserve": [
+    "Round clock silhouette.",
+    "Brass-gold outer rim.",
+    "Blue clock face with a dark left-side segment.",
+    "Small bottom protrusion/tab.",
+    "No numerals, hands, or extra openings."
+  ],
+  "avoid": [
+    "Do not add visible gears, straps, or a chain.",
+    "Do not turn it into a wall clock or pocket watch with a loop.",
+    "Do not add text, digits, or decorative filigree that changes the simple icon read."
+  ],
+  "faces": {
+    "minecraft:item/clock_07": {
+      "part": "clock body icon",
+      "direction": "A round brass bezel surrounds a simple dial with broad yellow-gold sections, a deep blue central field, and a dark left-side block that reads as shadow or the clock’s internal face detail. A small plain nub sits at the bottom edge, and the sprite remains fully enclosed with no hands, numerals, or visible opening."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "3f76d6ab8b14a7d1ce570a92e7dffd20956fd96f01c2ad48ffcef548ed082eca",
+    "suggested_materials": [
+      "If needed for the dark face segment, add a future material for blue enamel or lacquered metal."
+    ],
+    "generated": {
+      "family": "8142ae713c28a08935652aaa62d5eb50946115cd67cc060f8a40bb7a3c0d728c",
+      "materials": "f92d861f4273f1f9180fc4a2d02c1e9c6f54eeaad186084c3f4d6ef24ff5a371",
+      "identity": "a2a5bb834aba44d25fa446cc419ea817920ca94a77606b09c9ff2075b532059b",
+      "art_direction": "4bdd3e7e8271c45e4e5b67fd7928664548959f6f3276a81f14f1abdb46260eb6",
+      "preserve": "dd7216dd2d17888ddfcc709a0c661a5a77cf015cbe886b0d9c8b2ea4409ffd97",
+      "avoid": "6529dd1cabbe8d8e3d3b548268839b73a3137499e387e9f607fb53d4d5f75cfd",
+      "faces": "222c39a94c0b8aef0540ecb9494fbb1cf7d6671799eb69d039aaba10bbf8793e",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

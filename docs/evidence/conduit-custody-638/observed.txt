@@ -1,0 +1,39 @@
+STOCK638 crafted 4 0 0 0 present
+STOCK638 toss 2 0 0 2 present
+STOCK638 split 2 2 0 0 present
+STOCK638 one 2 1 1 0 present
+STOCK638 two 2 0 2 0 present
+STOCK638 after 2 0 0 2 absent
+STOCK638 picked 4 0 0 0 absent
+BREAK638 ORDINARY mined=true attempts=1 attemptedUnits=2 observedUnits=4
+STOCK638 crafted 4 0 0 0 present
+STOCK638 toss 2 0 0 2 present
+STOCK638 split 2 2 0 0 present
+STOCK638 one 2 1 1 0 present
+STOCK638 two 2 0 2 0 present
+STOCK638 after 4 0 0 0 absent
+BREAK638 REDIRECT mined=true attempts=1 attemptedUnits=2 observedUnits=4
+STOCK638 crafted 4 0 0 0 present
+STOCK638 toss 2 0 0 2 present
+STOCK638 split 2 2 0 0 present
+STOCK638 one 2 1 1 0 present
+STOCK638 two 2 0 2 0 present
+STOCK638 after 2 0 2 0 present
+BREAK638 BREAK_VETO mined=false attempts=0 attemptedUnits=0 observedUnits=4
+STOCK638 crafted 4 0 0 0 present
+STOCK638 toss 2 0 0 2 present
+STOCK638 split 2 2 0 0 present
+STOCK638 one 2 1 1 0 present
+STOCK638 two 2 0 2 0 present
+STOCK638 singleBack 2 1 1 0 present
+STOCK638 bothBack 2 2 0 0 present
+STOCK638 toss 2 0 0 2 present
+STOCK638 regifted 4 0 0 0 present
+BREAK638 RECOVER mined=false attempts=0 attemptedUnits=0 observedUnits=4
+STOCK638 crafted 4 0 0 0 present
+STOCK638 toss 2 0 0 2 present
+STOCK638 split 2 2 0 0 present
+STOCK638 one 2 1 1 0 present
+STOCK638 two 2 0 2 0 present
+STOCK638 after 2 0 0 0 absent
+BREAK638 SPAWN_VETO mined=true attempts=1 attemptedUnits=2 observedUnits=2

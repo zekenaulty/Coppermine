@@ -1,0 +1,58 @@
+{
+  "asset": "coppermine:item/armor/chestplate/lining_1",
+  "name": "Lining 1",
+  "family": "items.wearables",
+  "materials": [
+    "wool"
+  ],
+  "identity": "Chestplate lining sprite for an armor layer, shown as a single small inset patch rather than a full garment. It is one simple cutout shape with transparent surroundings and no visible straps, seams, or openings.",
+  "art_direction": {
+    "composition": "Paint it as a tiny inner padding patch with a compact rectangular body and a slightly indented lower edge, keeping the silhouette very minimal. Let the shape read as soft textile lining with crisp alpha around it.",
+    "palette": "Use a muted pale grey-green or grey wool tone against transparency, with gentle midtone variation and soft darker edging where the shape turns.",
+    "details": "The sprite should stay mostly plain, with only a subtle felted texture and a small blocky fold or inset near the lower center. Do not add hardware, stitching, buckles, or any chestplate shell.",
+    "character": "Quiet, utilitarian padding with a soft clockwork-era textile feel rather than armor plating.",
+    "edge_treatment": "Keep the cutout clean and square-voxel simple, with slight irregularity only in the painted fibers and shadowing.",
+    "surface": "Suggest a thin felted lining surface with restrained hand-painted shading, not a patterned fabric."
+  },
+  "preserve": [
+    "Single small chestplate lining cutout on transparent background.",
+    "No added armor plate, straps, buckles, vents, or openings.",
+    "Keep the object centered and compact, with its simple inset shape intact."
+  ],
+  "avoid": [
+    "Bright magenta fill outside the sprite.",
+    "Repeating motifs, embroidery, or decorative trim.",
+    "Hard metal sheen or bulky chestplate silhouette."
+  ],
+  "faces": {
+    "coppermine:item/armor/chestplate/lining_1": {
+      "part": "front",
+      "direction": "the entire lining patch"
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "Whether the tiny inset is meant as a pocket, fold, or seam detail in the original atlas. The sprite is extremely minimal, so the exact garment interpretation is not fully clear."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "aa21c3ce016dcb9adb78c45c21ce5dbe447b26de3ddd8f9dce4849cc27a16701",
+    "suggested_materials": [
+      "felt"
+    ],
+    "generated": {
+      "family": "103f7b3004ce74de2560201db235fcfa4ff148c297e21cc9bf2ace145c284740",
+      "materials": "3d3222707171738e85aacb6e316b1f413169d8937bf7e40250fd7884e9814d8e",
+      "identity": "6d79cafc23a6f0554fb93091dfc93b5fcfe246e06ee302f788b7b5ddb68e0dfb",
+      "art_direction": "44066b49f54afa5726d00672c349a9f07b470562e8e5cb6d9d5e75c1435eb21c",
+      "preserve": "9399ab47db6a778c9de4eeb19b35432969b4958e5b7a53f1ec48736dc7db70fa",
+      "avoid": "111c6b0d5c1d2c12a9d3d3ee10b53edf4b604d805b508e7cbc8c4ec038318ce5",
+      "faces": "614d66ccc7df3715dff9d3beebc3cf7a207cc3e43dcf57aabc0852cd4a12a852",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "ea73e9d615e2c0b6cec8c1aed925411e956a4d7168f3c7b5f51aabe9c78cfffa"
+    }
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "asset": "minecraft:item/shears",
+  "name": "Shears",
+  "family": "items.tools",
+  "materials": [
+    "forged_iron",
+    "copper"
+  ],
+  "identity": "A compact pair of open shears seen as a single inventory icon, with two long crossed blades and a small central hinge forming an angular open V. The silhouette is narrow and diagonal, with the blades separated at the top-right and the handle loops closing toward the lower-left.",
+  "art_direction": {
+    "composition": "Paint it as a crisp mechanical tool with one blade pair and one handle pair, each part cleanly separated by the central pivot. Keep the open stance and the thin, pointed profile so it reads instantly as shears.",
+    "palette": "Cool graphite iron for the blades, warmed by muted copper-brown handle arms and a few lighter worn edges. Use restrained highlights and a touch of deeper shadow at the joint to give the tool a hand-made, clockwork finish.",
+    "details": "The blades should be slim, tapering, and slightly offset so one passes over the other near the pivot, with sharp pointed tips. The handles are simple open loops that arc back from the hinge, with a small dark joint at the center and no extra fittings or ornament.",
+    "character": "Practical and precise, like a well-kept workshop implement with a slightly weathered edge. It should feel sturdy, efficient, and lightly burnished rather than decorative.",
+    "lighting": "Keep the metal surfaces evenly lit with compact highlights on the edges and hinge, and only small contact shadows where the blades overlap."
+  },
+  "preserve": [
+    "Open shears silhouette with two separated blade tips and two handle loops.",
+    "Central pivot/joint where the two halves cross.",
+    "Diagonal inventory-icon orientation and narrow, tool-like proportions."
+  ],
+  "avoid": [
+    "Adding extra parts, guards, screws, or decorative markings not present on the original.",
+    "Changing the tool into scissors with finger holes or a different hinge structure.",
+    "Making the blades thick, curved, or overly ornate."
+  ],
+  "faces": {
+    "minecraft:item/shears": {
+      "part": "blade pair and hinge",
+      "direction": "The sprite shows two slim iron blades crossing at the center, with one blade layered over the other and a small dark pivot where they meet. The tips are pointed and separated, and the metal reads as cool grey with brighter worn edges."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "422fe2310a3904aae69e60b11c7800e9f9f5096ea1072c4502397ce20fb79f96",
+    "suggested_materials": [
+      "bronze"
+    ],
+    "generated": {
+      "family": "1dc3bb4c3611f87f2cc2b447a9844fdf7dea7005da1d7eb0a3de11d7afb17c55",
+      "materials": "117e975a02b3e0d512cd623017667790f2f65f7f1055d1ff62cf6c0a5a24356b",
+      "identity": "db233376149f416317afc4b7999852b816bdb3973af00ca60f8f39e9f8d53de2",
+      "art_direction": "d5c72d0adf30efd1c8fc4f0dc15e2b999e2e499d4390cf7a247c95bec390a623",
+      "preserve": "a0a950c32b07b0885beb9ac31d40dd263c57469a16ac8d11f81bf3a306d93cc1",
+      "avoid": "0f8c9a9ffe508b524e1914e5c3147e5fe4a0e2f27406d968cfa89887b2feb114",
+      "faces": "ecc8487207098fae6c36ba93f3e65005890f59653f2a6b75e0d3790ae61ee581",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

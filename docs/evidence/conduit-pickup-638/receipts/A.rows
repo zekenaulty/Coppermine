@@ -1,0 +1,6 @@
+P638 craft 1140 1 63 craft64 gift63
+P638 merge 1175 0 66 seed2 attempt2 admitted stale2
+P638 partial 1204 0 68 seed2 attempt2 admitted stale2
+P638 veto 1243 0 68 seed2 attempt2 veto stale2
+P638 redirect 1276 2 68 seed2 attempt2 veto stale2
+P638 held 1308 2 68 merge3 gift63 pair2

@@ -1,0 +1,60 @@
+{
+  "asset": "coppermine:entity/chest/storage/copper_zinc",
+  "name": "Copper Zinc",
+  "family": "architecture.models",
+  "materials": [
+    "copper",
+    "iron"
+  ],
+  "identity": "A single chest skin for the Copper Zinc storage chest, with a hinged lid on top, a narrow central lock plate, and a larger lower body beneath. The layout must read clearly as a chest: the lid spans the upper section, the body sits below, and the lock stays centered on the front-facing section.",
+  "art_direction": {
+    "composition": "A compact metal-and-alloy chest with a cool, mechanical feel: dark plated body panels, pale alloy edging, and a centered lock detail. Keep the chest silhouette blocky and readable, with the lid and base separated by the original seam and no extra openings.",
+    "palette": "Muted grey-green metal with pale blue-grey alloy highlights and restrained copper accents, using darker shadows in the joints and lighter wear on raised edges. The overall mood is cool and industrial, with a small amount of warmth from the copper fittings.",
+    "details": "Paint the lid as a broad top panel with darker central mass, pale chamfered edging, and crisp seam lines where it meets the body. The lock should be a compact central plate with brighter wear and a slightly richer copper-green tint so it reads as the chest's fastening point.",
+    "character": "Solid, utilitarian, and workshop-made, like a storage chest built from fitted metal plates rather than wood. It should feel durable and precise, with a faintly worn frontier-machinery character rather than ornate decoration.",
+    "surface_treatment": "Use angular facets, thin contour lines, and a few small chipped highlights on corners and edges to suggest handled metal.",
+    "wear": "Keep wear subtle and localized to the lid rim, lock edges, and contact points; avoid broad grime or heavy corrosion."
+  },
+  "preserve": [
+    "The object is a chest storage skin, not a generic box.",
+    "The lid occupies the upper portion and the lower body occupies the bottom portion.",
+    "The lock stays centered on the front section and remains the clearest fastening detail.",
+    "The silhouette and seam placement must continue to read as a two-part chest with a hinged lid."
+  ],
+  "avoid": [
+    "Do not add handles, hinges, latches, slots, or openings that are not already implied by the chest layout.",
+    "Do not turn it into wood, fabric, glass, or a different container type.",
+    "Do not place decorative symbols or text anywhere on the chest."
+  ],
+  "faces": {
+    "coppermine:entity/chest/storage/copper_zinc": {
+      "part": "lid",
+      "direction": "A broad upper chest lid panel with dark grey-green plating, pale alloy edging, and a centered darker seam structure; the lid reads as a solid metal cap with subtle worn highlights and no opening of its own. By part: lid: The lid is the upper chest section, a flat metal cap with dark plates and pale alloy borders, reading as the hinged top; lock: The lock is the central fastening plate, a small brighter metal fitting with darker recesses and worn edges; bottom: The bottom is the main storage body, a larger lower shell of darker plated metal with subtle edge highlights."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The sprite is very small and the exact front/back face separation is not fully legible, so keep the existing chest proportions and centered hardware rather than inventing new structure."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "8a42a7a1d32012fa372787fe88c8e35922112e975daa8dd5679be466ff1a4cc8",
+    "suggested_materials": [
+      "copper_brass"
+    ],
+    "generated": {
+      "family": "ce3c7fe53f8ce5a9de11a0c8a7cecc39a27d88fd447c072d6413db182e3b8857",
+      "materials": "4fe171cc9539a7dc4b38c06ce19a1beb1757a46cab0c7eca629d145cd3a88974",
+      "identity": "a2d1a3a74d6fbcb49b381b8a6ff21af32524331aedab7d1865c5c895e5861b5f",
+      "art_direction": "6a76e58864c5886ec059894158c40e7b95c75eaec20f3d32f7910cab866f50a8",
+      "preserve": "704f6ed8bcf1a34ce04c3a86f0a473c58b5a6a490cf0635923b795902567ff54",
+      "avoid": "d59ad9dc48abcf9efb17621548180588687fc6fbe03a63c6e5a8dd61a5bc2dc4",
+      "faces": "0cd173a3d63183727aa6ac3ccfa721ba816dde3780545d2320eeb0b67ef4a19f",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "bd2143f7fad3dc7563615cfad9d2ebf68f360caae46f1eaa8a7d6e18bcdb104e"
+    }
+  }
+}

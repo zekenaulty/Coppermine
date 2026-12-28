@@ -1,0 +1,55 @@
+{
+  "asset": "create:fluid/milk_still",
+  "name": "Milk Still",
+  "family": "items.food",
+  "materials": [
+    "organic"
+  ],
+  "identity": "A still milk fluid texture: a flat, nearly uniform pale cream square that reads as milky liquid at rest. It has no container, rim, bubbles, foam, or visible opening; the whole sprite is the fluid surface.",
+  "art_direction": {
+    "composition": "One calm field of milk-cream color fills the square edge to edge, with only the faintest soft tonal drift to keep it alive. The surface should feel smooth, opaque, and gently luminous, without distinct marks or structure.",
+    "palette": "Very pale cream and warm ivory, with whisper-soft vanilla shading and no strong contrast.",
+    "details": "Keep the texture almost featureless, with subtle hand-painted variation and a quiet matte sheen like settled milk. Any change should be minimal and diffuse, never forming droplets, foam, or patterned streaks.",
+    "character": "Soft, clean, and placid, with a fresh dairy warmth rather than brightness or gloss.",
+    "surface": "Paint the liquid as a tranquil, opaque milk plane with only slight tonal breathing across the square."
+  },
+  "preserve": [
+    "A single still milk texture filling the entire 16x16 sprite.",
+    "No visible vessel, edge, foam cap, bubbles, or poured motion.",
+    "Flat orthographic presentation with even lighting."
+  ],
+  "avoid": [
+    "Any container shape or border.",
+    "Blue tint, yellow clumps, bubbles, foam, or reflective highlights.",
+    "Texture detail that reads like fabric, stone, or skin."
+  ],
+  "faces": {
+    "create:fluid/milk_still": {
+      "part": "full fluid square",
+      "direction": "A uniform pale milk surface fills the sprite from edge to edge, with only very faint creamy shading and no openings, seams, or separate parts."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "c35c3e1df601d774764b7bf4465547dcaad768ac59165ee47aff5aa3561cf0d1",
+    "suggested_materials": [
+      "milk"
+    ],
+    "generated": {
+      "family": "eb328c80b2b4dc64099bf4dd055eb8b728ef6b2b590117e117bea7673a0a96d1",
+      "materials": "2ad15e2361d7e15e21eea0c46223c7ed112e77afa6196affed26e0d8bd363dc7",
+      "identity": "cbde7ea20e8af494100881139d4d386997b8cc4caeb9ce88095179b2c0b11e88",
+      "art_direction": "0ddbe2b6019ea2b41048abdb550503164d77d422e325d2173766ba43b33b0cd7",
+      "preserve": "c1428e08b43e8c2b7381ea0fd5ec9841c194be4e2b7e731fa48274b8748ec4b2",
+      "avoid": "0059905763c4abcda665e2d7c35cd2d275329a87758fcc2143d137c5811b5267",
+      "faces": "d7b7d48debf825a2d229d7b32eb6153d4512874ad84ee13aceb98401c0c30d10",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

@@ -1,0 +1,58 @@
+{
+  "asset": "minecraft:block/rail",
+  "name": "Rail",
+  "family": "mechanisms.redstone",
+  "materials": [
+    "iron",
+    "honey_oak"
+  ],
+  "identity": "A flat minecart rail segment with twin grey metal side rails and brown wooden ties, plus a separate corner-curve variant that bends the track diagonally. The shape stays narrow and open, with no extra fittings beyond the rail bars and sleepers.",
+  "art_direction": {
+    "composition": "Paint the straight rail as two parallel iron rails linked by evenly spaced wooden ties, with the rails reading as continuous bars and the ties stepping across the width. Paint the corner rail as the same materials but turned into a curved junction that pivots cleanly through the square, keeping the open center and the clipped corner geometry.",
+    "palette": "Cool grey iron against warm honey-oak brown, with muted midtones and only small bright edge catches on the metal. Keep the wood understated and the overall value contrast clear so the track remains readable on the ground.",
+    "details": "Use crisp, compact metal edges and simple timber blocks, with the wood slightly darker in the gaps between ties. The corner variant should feel mechanically precise rather than decorative, with the bend expressed by the placement of the rails and the angled tie pieces.",
+    "character": "Functional, minimal, and slightly vintage-industrial, like a hand-laid railway component from a clockwork workshop.",
+    "lighting": "Keep the metal highlights small and local, with no glow and no cast shadow beyond the sprite shape."
+  },
+  "preserve": [
+    "Two separate textures: one straight rail and one corner rail.",
+    "Straight rail reads as a horizontal run with repeated sleepers and side rails.",
+    "Corner rail preserves the bent track silhouette and diagonal connection.",
+    "No new openings, posts, signals, or hardware beyond the rail geometry shown."
+  ],
+  "avoid": [
+    "Do not turn the rail into a bridge, fence, or powered device.",
+    "Do not add bolts, switches, lanterns, or extra track hardware not present in the source layout."
+  ],
+  "faces": {
+    "minecraft:block/rail": {
+      "part": "straight rail tile",
+      "direction": "A compact straight track segment with two muted iron side rails running horizontally and three brown wooden ties spaced through the middle; the rails stay continuous and the center remains open."
+    },
+    "minecraft:block/rail_corner": {
+      "part": "corner rail tile",
+      "direction": "A bent rail segment with iron bars sweeping around a 90-degree curve and short wooden support pieces tucked under the turn; the open center and clipped corner shape stay clearly readable."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "c8d4da2404b82f5e29eb142eb35dc958269878e681fbcc61bb4267c33f9a527e",
+    "suggested_materials": [],
+    "generated": {
+      "family": "7c055a1d8651cc24599ef889ba5934f9b584e8524a14e478f0828d4ecde09d06",
+      "materials": "d8f9dfe4f82e6c6ec190310909b4d28a4a017549c73265f26ee629d9d54faf4d",
+      "identity": "53f2ef8b5e4ec99d23ab93635c44d7d8695cc44f6980abf48342d8abd792ccdc",
+      "art_direction": "7132d7be6834d9ea4a1551bd224355d410b1f1584a2a646031af2a8a16bfb8ed",
+      "preserve": "02f3527c44f376e4da64ebfe5cfc5298ef56d0e59b978ad4bd4e8243a347f89d",
+      "avoid": "297e642bc66704ab3bb6cee91062cf39941b43e99f0bb60588936a81a9984490",
+      "faces": "76f506899759c9fe0ae0a22523e11eaf6ea9b5437b80e47881f767dd350b4375",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

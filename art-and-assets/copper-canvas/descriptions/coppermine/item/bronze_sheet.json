@@ -1,0 +1,56 @@
+{
+  "asset": "coppermine:item/bronze_sheet",
+  "name": "Bronze Sheet",
+  "family": "items.materials",
+  "materials": [
+    "copper",
+    "gold"
+  ],
+  "identity": "A flat bronze sheet item, shown as a single irregular metal plate with a slightly faceted outline and no holes, handles, or fasteners.",
+  "art_direction": {
+    "composition": "Paint it as a compact bent sheet with one bright upper facet and a wider warm body below, all read as a single crafted scrap of metal. Keep the silhouette uneven and leaf-like, with crisp dark edge accents and a few softened planar breaks.",
+    "palette": "Use warm salmon bronze with amber-gold highlights, deeper copper-brown shadows, and tiny cooler dark seams at the edges.",
+    "details": "The sprite shows one contiguous sheet-like object, broader through the middle and tapering into small irregular points around the perimeter. Preserve the clean inventory-icon readability and the slight stepped facets that make it feel hammered rather than perfectly smooth.",
+    "character": "Give it a handcrafted frontier-metal look: bright where rubbed, subdued in the recesses, and a little rough around the outline.",
+    "specular_treatment": "Place the strongest highlight near the upper central facet and let the rest fall into softer, matte copper planes.",
+    "edge_treatment": "Use dark ink-like contour strokes only where the form turns sharply or overlaps itself, not as a uniform outline."
+  },
+  "preserve": [
+    "Single bronze sheet silhouette.",
+    "Irregular, slightly asymmetrical plate shape.",
+    "No openings, sockets, rivets, or attached hardware.",
+    "Front-on inventory-item framing with transparent background."
+  ],
+  "avoid": [
+    "Do not turn it into a coin, ingot, tool, or layered stack.",
+    "Do not add embossing, engravings, text, or decorative patterns.",
+    "Do not add holes, straps, bolts, or visible joins."
+  ],
+  "faces": {
+    "coppermine:item/bronze_sheet": {
+      "part": "The whole item sprite, including the upper bright facet and the lower wider body.",
+      "direction": "Paint it as one compact bronze plate with a bright top plane, warm middle tones, and darker side-facing edges; the black pixels around it are just the transparent background, not part of the object."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "b2963533f9d33ecf406eaf112bf47d9fe26d7dd207865081ca700978d291d960",
+    "suggested_materials": [],
+    "generated": {
+      "family": "e88d53dd0f2c744db39f1e1f78b4f431256ef1acdae1b6a531a5ed8beca21e29",
+      "materials": "ca51d96becb896b15f08ee62170ee32c165a5615b17188c763c7e0fe2af264ad",
+      "identity": "108bc2a4d309f7ae5ea922fad3e271378b95c9bca457591cde05349658365b30",
+      "art_direction": "ef57d8d56411dde8c2809a62f7c998cdf0700e6bfb9dde02620c088af6267b7a",
+      "preserve": "665b9a2a457709359544cfff5dc9573608db3538143f4cb5d3565bf633525700",
+      "avoid": "97ef33c64abc45c13a4ecdd373cb19005de9adb7456a8a7c05b790cd792a2502",
+      "faces": "246c4c1c9cc77dd03d6fc3028c27f8c5d38252d0f33e3ac900d21689715bf663",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

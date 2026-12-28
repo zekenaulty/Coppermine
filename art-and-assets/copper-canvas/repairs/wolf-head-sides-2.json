@@ -1,0 +1,66 @@
+{
+  "about": "Test 6 review: these wolves' head sides (and some head tops) carry ear shapes; a wolf's ears are their own small boxes, so the sides should be plain fur.",
+  "words": "In each wolf's real head top, real head right and real head left cells, paint the top and sides of that wolf's head as plain fur that continues the colours, markings and lighting of its own front cell, with no ear, ear tip, inner-ear pink, eye or second face on them: each wolf's ears are separate small boxes standing on top of its head. Keep every wolf's own coat.",
+  "pieces": [
+    {
+      "target": "minecraft:entity/wolf/wolf_spotted",
+      "label": "wolf spotted",
+      "faces": [
+        "real head top",
+        "real head right",
+        "real head left"
+      ],
+      "show": [
+        "real head top",
+        "real head right",
+        "real head front",
+        "real head left"
+      ]
+    },
+    {
+      "target": "minecraft:entity/wolf/wolf_striped",
+      "label": "wolf striped",
+      "faces": [
+        "real head top",
+        "real head right",
+        "real head left"
+      ],
+      "show": [
+        "real head top",
+        "real head right",
+        "real head front",
+        "real head left"
+      ]
+    },
+    {
+      "target": "minecraft:entity/wolf/wolf_woods",
+      "label": "wolf woods",
+      "faces": [
+        "real head top",
+        "real head right",
+        "real head left"
+      ],
+      "show": [
+        "real head top",
+        "real head right",
+        "real head front",
+        "real head left"
+      ]
+    },
+    {
+      "target": "minecraft:entity/wolf/wolf_black",
+      "label": "wolf black",
+      "faces": [
+        "real head top",
+        "real head right",
+        "real head left"
+      ],
+      "show": [
+        "real head top",
+        "real head right",
+        "real head front",
+        "real head left"
+      ]
+    }
+  ]
+}

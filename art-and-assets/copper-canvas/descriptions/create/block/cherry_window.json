@@ -1,0 +1,62 @@
+{
+  "asset": "create:block/cherry_window",
+  "name": "Cherry Window",
+  "family": "architecture.glass",
+  "materials": [
+    "glass",
+    "honey_oak"
+  ],
+  "identity": "A Cherry Window for Create: a square cherry-wood window grille with a central glass opening and thick surrounding timber frame. The sprite is an atlas of three vertical regions: a left mullion section, a narrow center band, and a right mullion section.",
+  "art_direction": {
+    "composition": "Keep the window’s square outline, central opening, and vertical mullion layout exactly where they are, with the frame wrapping the clear middle rather than adding any extra hardware. Paint the wood as smooth cherry-toned timber with soft grain and the glass as pale clear panes with faint streaks.",
+    "palette": "Soft cherry pinks and blush wood tones with a lighter creamy frame and a bright magenta guide colour translated into warm glazed highlights and crisp pale reflections.",
+    "details": "The two outer regions read as the left and right sides of the grille, while the narrow center region is the middle join that divides the opening. Preserve the simple, symmetrical window lattice feel and the transparent center, with no hinges, latch, or extra bars.",
+    "character": "Delicate and tidy, like a refined workshop window with a calm handcrafted finish and minimal ornament.",
+    "surface_handling": "Use gentle plank-like wood grain in the frame and cleaner, more luminous treatment in the clear sections so the opening stays readable at a glance.",
+    "shape_language": "Emphasize straight edges and squared corners, with only small softened bevels to suggest polished cherry craftsmanship."
+  },
+  "preserve": [
+    "Square window silhouette",
+    "Three-part atlas layout with left, center, and right vertical regions",
+    "Central clear opening/glass area",
+    "Symmetrical grille/frame arrangement",
+    "No added fittings, hinges, handles, or extra openings"
+  ],
+  "avoid": [
+    "Adding any door-like hardware",
+    "Turning the opening into opaque wood",
+    "Introducing extra crossbars not present in the layout",
+    "Heavy ornament or carved motifs"
+  ],
+  "faces": {
+    "create:block/palettes/cherry_window": {
+      "part": "west and east",
+      "direction": "Left region: the left side of the window frame and grille, with the timber edge and any adjoining clear strip kept in the same vertical slice."
+    }
+  },
+  "shared": [
+    "minecraft:block/cherry_planks"
+  ],
+  "uncertain": [
+    "Whether the bright magenta in the source represents pure glass tint or atlas placeholder marking; treat it as the clear/glazed parts in the final interpretation."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "0f549494b4bc3cc7873473d37b5071d46e5ba4be55ca09ef32d5b1786abd65fe",
+    "suggested_materials": [],
+    "generated": {
+      "family": "cc20a6dcfbb432f6504c36539d8bfe6c7d03d23ca59cd7e1058c89ab0bcef9ae",
+      "materials": "a9d95f3be74ee4ef831c5aab2fa44d17550989e7b3f84c59a306e3bf8b954089",
+      "identity": "cb806abd87d642de4b69676ee4748d10cb2639cddf0be36bc37e0d922dffbc4d",
+      "art_direction": "8fc18648613c700d9452059315167b29705784d615a19a9cdc784dfc51a2c8a8",
+      "preserve": "4c725c9b3d72315a8b08a7ff006e1e3063906e55d0a068f5ce7c39009e21cfc5",
+      "avoid": "ed2987624050f2b80714145026eed35408af2f6b53f6eb7571914b3f988178a2",
+      "faces": "ca29cf20e91e3e2827b4b4e3477620b8386df91c051f7b22a02b668bdcbe75f1",
+      "shared": "7f79e0f3348e97fc41dd36bc88a82cbcfed58a508772cb4c925f09f7369e7c0f",
+      "uncertain": "b8589e8b0f8ad4ade11ebc7fb423fcaf13aa3094815931782ca5d3d22c98750c"
+    }
+  }
+}

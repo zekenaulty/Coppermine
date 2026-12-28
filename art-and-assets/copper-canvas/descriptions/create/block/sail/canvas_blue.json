@@ -1,0 +1,58 @@
+{
+  "asset": "create:block/sail/canvas_blue",
+  "name": "Canvas Blue",
+  "family": "architecture.cloth",
+  "materials": [
+    "wool",
+    "stained_timber"
+  ],
+  "identity": "A plain square blue sail canvas stretched taut on a frame, with the same surface visible on every model face. It reads as a simple fabric sail panel with a bordered edge and no holes, seams, fittings, or markings.",
+  "art_direction": {
+    "composition": "Keep the sail as a flat centered square of blue cloth, slightly darker at the perimeter and lighter toward the middle. Let the edge band suggest tension and fastening without adding separate hardware or openings.",
+    "palette": "Deep medium blue cloth with muted navy shadows and a small amount of grey-blue edge framing. Use restrained tonal shifts so the sail stays calm, even, and readable at a glance.",
+    "details": "Paint the cloth with soft fibrous texture and subtle blocky shading, while the border stays a little thicker and more defined than the center. Preserve the clean square silhouette and the impression of a stretched, uninterrupted panel.",
+    "character": "Quiet, sturdy, and utilitarian, like a weathered sail cloth kept in good repair. It should feel handmade and practical rather than decorative.",
+    "surface_treatment": "Use broad, even color fields with only slight tonal variation and a few directional brush-like fibers.",
+    "edge_treatment": "Keep the perimeter a touch darker and more structured so the canvas feels pulled tight across a frame."
+  },
+  "preserve": [
+    "Square sail silhouette filling the full 16x16 texture.",
+    "Same cloth face used on all six model directions.",
+    "No openings, seams, symbols, or extra fittings.",
+    "A simple bordered edge framing a solid blue center."
+  ],
+  "avoid": [
+    "Do not add ropes, grommets, patches, stripes, or embroidery.",
+    "Do not imply translucency, tears, or wind-billowing shape.",
+    "Do not introduce a visible frame structure beyond the subtle edge band."
+  ],
+  "faces": {
+    "create:block/sail/canvas_blue": {
+      "part": "full sail panel",
+      "direction": "A flat blue cloth square with a slightly darker border around the edges and a calmer solid center, showing only soft fabric shading and no cutouts or hardware."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "be2faa46af09f091974e749886a0e6a710e38adf5bae5bf0cf1db09e579d39b9",
+    "suggested_materials": [
+      "dyed_cloth"
+    ],
+    "generated": {
+      "family": "241630097185f43f9b116f6d3405095cbc80d5be595ddac1fa8448d392bc3266",
+      "materials": "1e9fea040e4618d8b918e7e17094540a1e0932e090228a2d31df4dfc1201d24b",
+      "identity": "da2c82ebc1ced4ec51fa30faffb8391bed14c817a4c52178219cd21259e30234",
+      "art_direction": "74ab00b598247fa15ce04c62766f8aba84648a26ba8e95923bb4ab90330ab808",
+      "preserve": "85ab67b76495ddd7011f7f0de47fde59381d0e38d552c2415b300050ddb6041f",
+      "avoid": "f1233654f3ffe5e9997913ef0203386aee8741956335bf6cf4f049c8412a4708",
+      "faces": "3b4d9b09265ba3129bd6067d2009f64a3a73b27afaf52f13d8b27b45c28677a8",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

@@ -1,0 +1,62 @@
+{
+  "asset": "create:block/spruce_window",
+  "name": "Spruce Window",
+  "family": "architecture.glass",
+  "materials": [
+    "glass",
+    "honey_oak"
+  ],
+  "identity": "A spruce-framed square window block for the Create palette, with a centered clear opening and timber border. The frame reads as a single wooden aperture piece rather than a full wall panel.",
+  "art_direction": {
+    "composition": "Keep the object as a flat square window with a thick wooden border surrounding a centered transparent pane. Preserve the simple, symmetrical silhouette and the way the inner opening spans most of the middle, with the frame continuing cleanly around all edges.",
+    "palette": "Warm brown spruce tones with muted honeyed highlights in the frame, plus pale icy-blue glass with a few cool streaks and bright edge catches. Use gentle contrast and a compact, readable window glow rather than high shine.",
+    "details": "Paint the frame as sturdy timber with slightly varied boards and crisp inner and outer edges, while the center stays clear and lightly streaked. The opening should remain obviously glass-like and see-through, with only subtle tint and no extra fittings or ornament.",
+    "character": "Quiet, workshop-built, and neatly finished, like a practical glazed panel in a clockwork building. It should feel well-made and slightly aged, but not ornate.",
+    "readability": "Make the glass area unmistakably central and unobstructed, with the frame clearly enclosing it on all sides.",
+    "surface_treatment": "Use small hand-painted variations in the wood grain and a restrained sheen on the glass edge, keeping the sprite calm and flat."
+  },
+  "preserve": [
+    "Square window block silhouette with a thick surrounding wooden frame.",
+    "Centered transparent glass opening that occupies most of the interior.",
+    "Consistent frame all around the opening, with no extra hinges, latches, or handles.",
+    "The texture layout implied by the three vertical regions: left frame side, right frame side, and the narrow central glazing/frame strip."
+  ],
+  "avoid": [
+    "Adding mullions, bars, shutters, or divided panes.",
+    "Turning the opening into a solid panel or opaque insert.",
+    "Introducing metal straps, carved trim, or decorative motifs not present in the original."
+  ],
+  "faces": {
+    "create:block/palettes/spruce_window": {
+      "part": "left frame side",
+      "direction": "A vertical wooden border strip with warm brown grain and clean outer edges, forming one side of the window frame. It reads as solid timber with no opening, just the frame wrapping the glass."
+    }
+  },
+  "shared": [
+    "minecraft:block/spruce_planks"
+  ],
+  "uncertain": [
+    "The exact species tone of the shared spruce planks is slightly warmer in the reference than a typical spruce interpretation."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "e03cb8b84f3534fa2a2b254de55b6b5752fed8eed4ae0233642431a485ce2098",
+    "suggested_materials": [
+      "spruce wood"
+    ],
+    "generated": {
+      "family": "cc20a6dcfbb432f6504c36539d8bfe6c7d03d23ca59cd7e1058c89ab0bcef9ae",
+      "materials": "a9d95f3be74ee4ef831c5aab2fa44d17550989e7b3f84c59a306e3bf8b954089",
+      "identity": "aae5654ea942fef6b5554bf98373e5cf5ca58a28b884429e10e1ad65384ae5a8",
+      "art_direction": "b02fa8bac812a262e893c2e8f1e6e18d7c2376c409be60db2236b941173550dc",
+      "preserve": "e2261ebafca5a9b83c870a715a12517d753374e37f3dc5e81b0d09a4d9c83b83",
+      "avoid": "5f6a1252a8d5408c2c9242ab619ffc6ab232474a5038ff6e579da0df368c22b3",
+      "faces": "c7a7692feebad008dce8c29e1018337eaa0ec48bfae0e1d8adefe5014641be19",
+      "shared": "7a79d564d34a0dc9a3c8ee72361c995a54bb08ef2463362b3a3a44c12a787126",
+      "uncertain": "9fa4ca4bee41c973276b0b77018592ecb551564ddf9c2eff5c2e8104110b3914"
+    }
+  }
+}

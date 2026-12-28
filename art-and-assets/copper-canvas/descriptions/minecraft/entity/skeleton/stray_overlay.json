@@ -1,0 +1,59 @@
+{
+  "asset": "minecraft:entity/skeleton/stray_overlay",
+  "name": "Stray Overlay",
+  "family": "creatures.monsters",
+  "materials": [
+    "wool",
+    "organic"
+  ],
+  "identity": "Stray overlay: the tattered frost-drape and icy rags worn over a skeleton, with a hooded head wrap, a ragged torso wrap, and matching sleeve and leg wraps laid out on the creature skin. Keep the overlay-only layout clear: each body part is covered by frayed cold-weather cloth, not by bones or the base skeleton body.",
+  "art_direction": {
+    "composition": "Paint it as a cold, weather-beaten cloth overlay with soft woolly bulk and thin torn hems, using chunky folded shapes and sparse hanging strands. The forms should read as layered winter strips draped over the underlying skeleton, with the main mass concentrated on the head, chest, arms, and shins.",
+    "palette": "Muted glacier-grey, blue-grey, and dusty teal shadows, with pale frosty highlights and slightly darker seam folds. Keep the colours restrained and chilly, with gentle variation between the hood, torso wrap, and dangling fringe.",
+    "details": "The head piece should read as a loose hood-like wrap with a broad draped top and irregular lower fringe. The body, arms, and legs each get separate ragged cloth bands and tassels, with the lower edge broken into icy strips and small hanging threads.",
+    "character": "Weatherworn, wind-chilled, and scavenged from frozen ruins, but still readable as cloth at a glance. It should feel thin, frayed, and stiff with cold, not heavy or armored.",
+    "overlay_behavior": "Paint only the stray overlay pieces; leave the rest of each box empty so the base skeleton can show through where the game expects transparency.",
+    "silhouette": "Preserve the broad hooded head silhouette, the wrapped chest band, and the short ragged appendages on arms and legs exactly where the model places them."
+  },
+  "preserve": [
+    "Head overlay covers the skull like a hooded frost wrap, with the lower edge broken into tassels.",
+    "Torso overlay is a broad chest-and-back cloth band that sits across the upper body.",
+    "Arm and leg overlays are narrow ragged wraps positioned only on those limbs, with no extra fittings or markings."
+  ],
+  "avoid": [
+    "Adding armor plates, straps, buckles, or any hard equipment.",
+    "Turning the overlay into fur, leather, or a solid garment with closed seams.",
+    "Placing any detail that suggests a full face, hands, or shoes on the overlay."
+  ],
+  "faces": {
+    "minecraft:entity/skeleton/stray_overlay": {
+      "part": "head hood wrap",
+      "direction": "A loose icy cloth hood draped over the skull, with a pale central fold and ragged lower fringe hanging around the jawline and nape. By part: head: Head hood wrap: a frost-stiff hood of torn cloth that sits over the skull and breaks into icy fringe at the lower edge; left leg + right leg: Leg wraps: two narrow ragged shin bands with dangling strips, painted as separate cold-weather cloth pieces; body: Body wrap: a broad chest-and-back drape with layered folds and a torn hem, leaving the rest of the body empty; left arm + right arm: Arm wraps: matching sleeve strips on both arms, frayed at the ends and lightly shaded to suggest thin frozen fabric."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The source appears very sparse and partly transparent, so the exact density of the fringe is best kept light and airy rather than overfilled."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "004d51bf9791af3e08a8ecdf0414fdab99f778a89839055be1e9d8441e2b758c",
+    "suggested_materials": [
+      "frostcloth"
+    ],
+    "generated": {
+      "family": "e5f8ce66c0d19993ab67e25ae679d3c9b92c2316490b7370b577fd016e8489f1",
+      "materials": "bb0cf51c0e214df05fbebbaef8f8b5c57662ed2e9d9033301a423ed30c2a7ff0",
+      "identity": "067dc161ff58e86a6449ea8a57919446605080e69cf0b1f6e2028f9738462a6a",
+      "art_direction": "cf6aad963b71e94475fe819a33dd8f617f741b11d00bf94dadda96350688ec53",
+      "preserve": "244da146c04da6045ddc4188e1d84c634694f8ee540b28765fd26f2b8f15914a",
+      "avoid": "b518981ed7d990f8f2042e5148e6dca6b98f6d89d955dd9163fefd8e1651c886",
+      "faces": "976bf5a80e6c51f10d2dfc7cc9e214d6dc09d8ac04325ac2f4e354c3f58cfd06",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4bcda3ccda0ce700d22911466f57f4aafb70446f1410cf18cf686b0a01b57f0e"
+    }
+  }
+}

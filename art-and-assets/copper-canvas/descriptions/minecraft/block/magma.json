@@ -1,0 +1,55 @@
+{
+  "asset": "minecraft:block/magma",
+  "name": "Magma",
+  "family": "terrain.rock",
+  "materials": [
+    "netherrack",
+    "fired_clay"
+  ],
+  "identity": "A solid magma block: a square, edge-to-edge mass of cracked volcanic rock with no openings or separate parts, animated by glowing seams and hot pockets across the full face.",
+  "art_direction": {
+    "composition": "Build it as a dense, slightly irregular stone field with broad broken plates, scattered glowing fissures, and a few darker cooled islands. Keep the texture reading as a single continuous mineral surface, not a piled or layered object.",
+    "palette": "Deep crimson-brown rock, burnt umber shadows, and bright orange lava glows with a few hotter amber accents. Use dark local contrasts and small luminous pockets rather than a uniform red fill.",
+    "details": "Let the surface feel cracked and heat-split, with jagged polygonal shapes and irregular glowing seams that vary from cell to cell. The glow should sit inside the fractures and open pores, while the surrounding rock stays dry, dark, and matte.",
+    "character": "Volcanic, unstable, and furnace-hot, like a block that is still radiating heat from within.",
+    "lighting": "Paint the hot fissures as internal light only, with no halo beyond the block's silhouette.",
+    "motion": "Keep the animated cycle as shifting ember patches and breathing glow in the same crack network, not as a new pattern or added elements."
+  },
+  "preserve": [
+    "A full 16x16 square filled completely to the edges.",
+    "A dark cracked magma-stone surface with bright orange glowing channels and pockets.",
+    "No openings, fittings, text, or recognizable manufactured parts."
+  ],
+  "avoid": [
+    "Smooth glassy lava fills.",
+    "Metallic sheen or artificial paneling.",
+    "Any border, frame, or empty background."
+  ],
+  "faces": {
+    "minecraft:block/magma": {
+      "part": "full block face",
+      "direction": "An edge-to-edge cracked volcanic crust made of dark red-brown rock plates, with irregular bright orange and amber glow breaking through the fractures and pores across the whole square."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "e3b8284cfa74ad9cc55e6d31214ea79e429942d5b64cb3d1975262fa12be56a9",
+    "suggested_materials": [],
+    "generated": {
+      "family": "add9af30e553a96e1e8123e64fe634a18e826222871306fe5128db4339de9f24",
+      "materials": "992daecb4c50e0c21e42cdf0a30513fd147921e48efb7bd59592938b7a7cc693",
+      "identity": "ff76b8ce980226545db78d87675b1cad70472217b864356bc170d2b5708d6986",
+      "art_direction": "bb5354fe4bf962f0b6ff5ad40e6c977a0fdfec60526ea4fcddbfc1fdb8e4c8fe",
+      "preserve": "b8d0595420259071ffe0aba6b9e82f0e44bf99612cccdd5b4b7da9379610de9c",
+      "avoid": "b74641ae93b443cd27600a973fd607ac58d2f54f12e0be1c4fda9dfd299bb7f2",
+      "faces": "58973a102957f864a2349ccf164d6e24b8c99b5dc5d760665e584940bb7563d6",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

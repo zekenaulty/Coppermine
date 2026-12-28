@@ -1,0 +1,55 @@
+{
+  "asset": "minecraft:entity/decorated_pot/explorer_pottery_pattern",
+  "name": "Explorer Pottery Pattern",
+  "family": "architecture.models",
+  "materials": [
+    "fired_clay"
+  ],
+  "identity": "A decorated pot pattern overlay for the explorer motif, meant to be painted onto one side panel of a pottery vessel. It shows a centered, angular emblem framed by a simple top-and-bottom band, with transparent pixels outside the motif.",
+  "art_direction": {
+    "composition": "Keep the motif as a flat ornamental overlay: a warm terracotta banded frame with a compact explorer-symbol in the middle, all laid out to read clearly on the curved pot side. The design should feel hand-painted and archaeological, with chunky carved-looking shapes rather than fine linework.",
+    "palette": "Deep brick red, muted terracotta, dusty rose, and a few lighter clay highlights. Use slightly darker recess tones inside the emblem and a lighter rim on the band edges.",
+    "details": "The sprite is mostly filled by a broad rectangular border, with a central emblem built from blocky, symmetrical facets and a little open space around it. The transparent background must remain empty, and the form should stay crisp enough to read as a pottery pattern at a glance.",
+    "character": "Old-world and expeditionary, like a field symbol stamped into fired clay by a practical artisan. It should feel weathered but deliberate, with a carved, map-mark quality rather than decoration for its own sake.",
+    "surface_feel": "Paint as matte fired clay with subtle pigment variation and soft worn edges, not glossy glaze.",
+    "readability": "Keep the central emblem bold and centered so the pattern survives the pot's curved wrap and distance."
+  },
+  "preserve": [
+    "This is a decorated pot explorer pattern overlay, not a full pot texture.",
+    "The design occupies a single square sprite with transparency around the motif.",
+    "A rectangular framing band appears near the top and bottom, with a central explorer emblem between them.",
+    "The motif must remain symmetrical and recognisable at a glance."
+  ],
+  "avoid": [
+    "Adding any extra icons, text, symbols or borders beyond the shown motif.",
+    "Turning the overlay into a full ceramic body texture or painting unseen pot parts.",
+    "Using metallic shine, glassy highlights, or repeating tile motifs."
+  ],
+  "faces": {
+    "minecraft:entity/decorated_pot/explorer_pottery_pattern": {
+      "part": "explorer motif overlay",
+      "direction": "A centered pottery emblem in warm clay tones, with a simple horizontal band near the top and another near the bottom, and an angular explorer-like symbol filling the middle. The rest is transparent empty space, so the design reads as an applied pattern rather than a whole vessel."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "2034346971b7a49d47c2ce4f0fbc06484aa8e90e00033ef645d2c25bb052884c",
+    "suggested_materials": [],
+    "generated": {
+      "family": "ce3c7fe53f8ce5a9de11a0c8a7cecc39a27d88fd447c072d6413db182e3b8857",
+      "materials": "f3f163973ee992972bdcbaca26f3e2b9fc2176e66498d13dbaba595bee65016b",
+      "identity": "a04fd3ca80f7ceb847817b00d551abd42299eabc9aab29e8ff5b3f4950e482c1",
+      "art_direction": "dcecec394e8f8ef74a7b9e50e3fefb30c4afd37bc911f9a8dcea5c6b6bffc02d",
+      "preserve": "a662fbc20d536df00b064379cdcda58d1e54ccf4843f92d240999d1e8cfad1b9",
+      "avoid": "a983db7eed9613d3a09e7f56838a47151f2c0b0144474d84bad9695e0623c31d",
+      "faces": "79282cc1eea2784bd047f9a4117f12bbac61cd1a6f63ec8007d17d41abf180a0",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

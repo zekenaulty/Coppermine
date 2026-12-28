@@ -1,0 +1,63 @@
+{
+  "asset": "create:block/contact_front",
+  "name": "Contact Front",
+  "family": "machinery.create",
+  "materials": [
+    "andesite_alloy",
+    "iron",
+    "redstone"
+  ],
+  "identity": "A square mechanical contact plate with a recessed central pad and a raised outer frame, seen front-on as a compact clockwork component. The sprite reads as a metal fitting with a darker inner cavity and a small central contact surface.",
+  "art_direction": {
+    "composition": "Keep the square frame, the centered inset, and the flat symmetrical layout with the border wrapping all four sides. The outer ring should feel like a machined housing around a small contact core, with the inner recess clearly separate from the frame.",
+    "palette": "Pale grey alloy and iron with a muted dark-red core, using cooler shadows in the frame and a slightly warmer, worn center. The contrast should stay restrained and technical rather than glowing.",
+    "details": "Paint the border as a stepped square collar with crisp chamfers and small edge wear, and make the central pad a soft, worn square set inside a darker red recess. The inner opening must remain shallow and centered, with no added connectors or fasteners.",
+    "character": "Compact, utilitarian, and precise, like a tiny calibrated mechanism face that has been handled often. It should feel sturdy and engineered, not decorative.",
+    "surface_treatment": "Use clean flat planes on the frame, with small contact wear and slightly darker accumulation in the inner corners.",
+    "readability": "Preserve the strong square silhouette and the centered red contact so the part is instantly legible in-game."
+  },
+  "preserve": [
+    "Square outer silhouette",
+    "Centered recessed inner contact",
+    "Symmetrical frame on all sides",
+    "Dark inner cavity around the center",
+    "No extra ports, levers, or side fittings"
+  ],
+  "avoid": [
+    "Adding any new openings or holes",
+    "Making the center glow like a lamp",
+    "Decorative ornamentation or bolts not implied by the sprite",
+    "Changing the object into a button, lens, or panel screen"
+  ],
+  "faces": {
+    "create:block/contact_front": {
+      "part": "center up / contact up, north, south, east, west",
+      "direction": "The central square pad and its surrounding recessed cavity, painted as a worn contact face with a muted red body and a pale inner square."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "Whether the inner red area represents powered material or painted insulation"
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "50f922d7d86e9e99dcb1387209d987ca7d4d1f8a205c1463941352ed73dd4fcd",
+    "suggested_materials": [
+      "rubber"
+    ],
+    "generated": {
+      "family": "61fc734af76956d332587ffa16d1e4a9541cfec0fa2f5eff9505e5b03370f584",
+      "materials": "093ed22c86b59d2a9110e7ba9d0f7c3b7dc2fb5769f294dde9ddf21070eb727e",
+      "identity": "b15ee6f2c8a0124af71b7a025b44d8f4306eb45338f44732b42f17ed0b851e6c",
+      "art_direction": "08e5a3e49638e9a3b6106ed59dc03dd2dddcc9b584b87ea28e52381ab99c4f91",
+      "preserve": "da03314aaab9c59f68747d22b324db382676e9463501beca97375dfcfde801ce",
+      "avoid": "a2fca5df5e3d3f4ed84848d7d25c1478031d9757348be910be3a30f4cd8a2587",
+      "faces": "dcc0b61e81507d467fe472e8a08e612fce1acb02f39ad7862c2f5c2e288b429d",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "084c40b4225cd2c5e00d63cb210e482c3553b687a1d276364428dc0185b4c0e9"
+    }
+  }
+}

@@ -1,0 +1,60 @@
+{
+  "asset": "minecraft:item/recovery_compass_31",
+  "name": "Recovery Compass 31",
+  "family": "items.goods",
+  "materials": [
+    "iron",
+    "copper",
+    "glass"
+  ],
+  "identity": "A recovery compass item icon: a dark circular compass body with a central cyan needle/star and a small bright top marker, all floating in the item silhouette. The rim is a ring of alternating pale grey metal and darker segments, with a teal accent band along the lower arc.",
+  "art_direction": {
+    "composition": "Front-on inventory icon centered in the square, with the compass ring filling most of the frame and the needle-like core set slightly off-center. Keep the round bezel, the small top cap, and the cyan pointer shape clearly readable against transparent background.",
+    "palette": "Cool graphite and pale grey metal with muted teal accents, a bright cyan compass core, and a few softer turquoise notes. Shadows stay compact and graphic, with the brightest notes reserved for the needle and the lower highlight.",
+    "details": "Paint the outer ring as a worked metal bezel with chunky faceted segments and small worn bright edges, then keep the interior nearly black so the cyan pointer reads strongly. The lower arc can carry a subtle turquoise glow-like enamel band, but it should remain an object detail, not a halo.",
+    "character": "Precise, slightly futuristic clockwork instrument with a clean navigational feel and a restrained luminous core. It should feel like a reliable recovery tool rather than a magical gem.",
+    "metal_treatment": "Use crisp beveled metal facets and tiny edge wear on the ring, with darker recesses between segments.",
+    "center_symbol": "Shape the cyan core like a simple angular pointer or starburst, not a full disc, so the compass function stays obvious."
+  },
+  "preserve": [
+    "Circular compass silhouette with a dark inner field.",
+    "Alternating pale metal and dark rim segments around the edge.",
+    "Small bright top marker on the bezel.",
+    "Cyan central pointer/star shape.",
+    "Teal accent along the lower edge."
+  ],
+  "avoid": [
+    "Adding hands, numbers, or readable markings.",
+    "Turning the center into a full glowing orb.",
+    "Introducing extra ports, latches, or mechanical joints."
+  ],
+  "faces": {
+    "minecraft:item/recovery_compass_31": {
+      "part": "full icon",
+      "direction": "A round metal compass case with a dark recessed face, a bright cyan angular pointer in the center, a small pale marker at the top, and a turquoise band along the lower rim. The sprite is transparent outside the object, with no text or extra fittings. "
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "ec93d68ebb4decfeafd73653506e38fc15a111fb29e16368953fb16d02038226",
+    "suggested_materials": [
+      "obsidian"
+    ],
+    "generated": {
+      "family": "8142ae713c28a08935652aaa62d5eb50946115cd67cc060f8a40bb7a3c0d728c",
+      "materials": "9566fa90575b8604e7ee47c7f64b99fac99bd05b023f14e4f06c97962dd3cfbb",
+      "identity": "94a3f299a20c787571181be58ade187a228725ee3f65b957da55b8b858748a74",
+      "art_direction": "ae46db573b3334c3e19bb892041fae63629f0fcf348822be85a91373e8b21690",
+      "preserve": "b4d8c1551eefa191323cd0111e85f5d09163d64f19f1b9bbfcfa51516f52bc38",
+      "avoid": "dd8aa1e57c50f3b29353f390e9f3ce9d9e3adaae04ec65f70666fa80e99affe0",
+      "faces": "07f3342473dee607faf56b8888b7ff08849c1e24cd48439d6e0e313396646b8b",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

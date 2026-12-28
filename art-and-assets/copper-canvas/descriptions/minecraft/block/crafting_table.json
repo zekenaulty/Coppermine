@@ -1,0 +1,68 @@
+{
+  "asset": "minecraft:block/crafting_table",
+  "name": "Crafting Table",
+  "family": "architecture.furnishing",
+  "materials": [
+    "honey_oak",
+    "stained_timber",
+    "iron"
+  ],
+  "identity": "A two-block-tall crafting table with a plank body, a darker central seam on the vertical faces, and a dedicated work panel on the front. It is read as a solid workstation cube with no visible drawers, openings, or moving parts.",
+  "art_direction": {
+    "composition": "Build the form from warm oak planks with slightly varied board tones and a darker vertical strip running down the middle of the side faces. The front carries a framed craft inset, while the top becomes a bordered work surface with a centered square motif.",
+    "palette": "Honey oak and amber browns with deeper walnut seams, plus small pale metal corner accents and a restrained reddish-brown inset on the top. Keep the overall feel warm, worn, and workshop-ready.",
+    "details": "Use crisp board joints, subtle wood grain, and a few bright worn flecks where hands would touch the table. The front panel should feel carved and assembled, not painted, with stronger contrast than the plain sides.",
+    "character": "Practical and well-used, like a carpenter's bench in a clockwork workshop. It should feel sturdy, precise, and slightly rustic rather than ornate.",
+    "style": "Let the wood read as hand-planed and assembled, with graphic shadow shapes under overlaps and around the center seam.",
+    "front_motif": "Treat the front's central craft marking as a simple inlaid workshop emblem, kept flat and angular rather than pictorial.",
+    "edges": "Give the top corners tiny pale corner plates or worn highlights so the block feels built and reinforced without adding new hardware."
+  },
+  "preserve": [
+    "Three separate textures: a plain plank side, a marked front face, and a bordered top face.",
+    "The front face's central crafting motif and vertical alignment.",
+    "The top's square-framed layout and centered work marking.",
+    "The object remains a solid block with no openings, drawers, hinges, handles, or cut-through holes."
+  ],
+  "avoid": [
+    "Do not add extra tools, slots, drawers, knobs, or metal straps not present in the sprite.",
+    "Do not turn the front motif into a literal object or image scene.",
+    "Do not change the face layout or make the sides match the front."
+  ],
+  "faces": {
+    "minecraft:block/crafting_table_front": {
+      "part": "The front working face of the table, including the framed inset and the centered crafting emblem.",
+      "direction": "Paint the face as a darker wood panel framed by warmer border boards, with the emblem sitting flat in the middle and a few pale corner nicks or worn highlights at the edges."
+    },
+    "minecraft:block/crafting_table_side": {
+      "part": "The long side face of the table, showing the plank body and the darker vertical seam through the center.",
+      "direction": "Show alternating plank bands in warm honey wood with a deep central strip, and place the small pale worn mark low on one side where the surface has been scuffed."
+    },
+    "minecraft:block/crafting_table_top": {
+      "part": "The top work surface and its border frame.",
+      "direction": "Make this a square tabletop of warm boards with a darker inset center and a tidy rim around the edge, keeping the central marking flat, blocky, and workshop-like."
+    }
+  },
+  "shared": [
+    "minecraft:block/oak_planks"
+  ],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "cdf06caa54f3b4e7285a7748b3137ea3a4775409ad4bcc83962821d5ec183a7c",
+    "suggested_materials": [],
+    "generated": {
+      "family": "17837a35074f38e88a6859f21b9b105f5018f21b9c7dc14030f62dc2ee160480",
+      "materials": "a12328dca10db7fdbb3bddd5d41a6561183e9759ffbe8eeacf9a607e450953c3",
+      "identity": "6ed1b8afdbe9ed49460e639af9f0b74e4aa6e7a3bb60e29e337600ef2ce86280",
+      "art_direction": "eee107ae6de76908537aef9c12ca48465b1d9d16216d4201c46d4ac89b4c6c8b",
+      "preserve": "32260d5a54756eca5861b0152116ea4370dd5ced807942f1672993d5823eb2a0",
+      "avoid": "0acad94f4fadcf053acebd324fd5460b145ea22402dc776ec9b724a955884a96",
+      "faces": "8818ea509ff498fc13530a0191d9f4a86f1c7ebd2d9d18995412217bdf1c6500",
+      "shared": "805283de3f6395ecc24df9a23ff4eedb2f69deac7d7e4bba93ecef9e1716576f",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

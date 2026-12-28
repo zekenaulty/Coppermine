@@ -1,0 +1,56 @@
+{
+  "asset": "minecraft:item/netherite_scrap",
+  "name": "Netherite Scrap",
+  "family": "items.materials",
+  "materials": [
+    "forged_iron",
+    "andesite_alloy"
+  ],
+  "identity": "A jagged shard of ancient metal scrap, compact and irregular, with a few protruding points and a slightly flatter lower mass.",
+  "art_direction": {
+    "composition": "Paint it as a single broken nugget with chunky, faceted planes and a few sharper tabs, keeping the silhouette uneven and recognisable as a scrap fragment. Use small clustered shadow shapes to suggest thickness without turning it into a whole ingot or tool part.",
+    "palette": "Dark soot-brown metal with muted charcoal shadows and a few cooler grey-green worn edges; keep the tones dense, matte, and heavy.",
+    "details": "Show a rough fractured surface with bevelled chips, small bright worn corners, and darker recesses where the metal has torn. Let the form read as dense and ancient, with no markings, sockets, or attached parts.",
+    "character": "Heavy, scorched, and relic-like, as if recovered from a ruined forge and cooled into an oddly shaped lump.",
+    "lighting": "Keep the highlights restrained and low, with only a few sharp catches on the upper edges and no glowing effect."
+  },
+  "preserve": [
+    "Single compact scrap silhouette with an uneven, asymmetrical outline.",
+    "One piece only, with no holes, handles, seams, or secondary parts.",
+    "Small protrusions around the upper and side edges, and a fuller lower body."
+  ],
+  "avoid": [
+    "Any clean geometric ingot shape.",
+    "Visible rust, orange corrosion, or active heat glow.",
+    "Mechanical fittings, rivets, or readable symbols."
+  ],
+  "faces": {
+    "minecraft:item/netherite_scrap": {
+      "part": "inventory icon",
+      "direction": "A single jagged metal fragment with a broad central body, a short top nub, and several blunt side points; the sprite shows dense dark metal planes with lighter worn edges and a few deep shadow wedges."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "37099e91cd66ee24d34ba1d11386fc6bbb61689cc0fcbd8e1263f62c352b6f7e",
+    "suggested_materials": [
+      "netherite-like dark alloy"
+    ],
+    "generated": {
+      "family": "e88d53dd0f2c744db39f1e1f78b4f431256ef1acdae1b6a531a5ed8beca21e29",
+      "materials": "f6a145ed0906f536037df3cc83e15416f477d41fdc31bec35cd9881d6b56e28e",
+      "identity": "aa9397ac376e9466c647976d2351d87fde3c0c635494683d05261b49b0d522eb",
+      "art_direction": "ab1b6b5aa27163c353f894c46671a59ea1c460b81bc83f771ce4e74d163e8e21",
+      "preserve": "48f6c91e90a9f0856cfdc9719fdef5d2204d36bb2e277634aeacf6424bcbf5d6",
+      "avoid": "abfe53f8ce51b6dc5f05503ac2c2eb6f9c0d100465d0c708a3d9e5d982bb7ff7",
+      "faces": "e25f09acb3ceb8c38897cff302e14cb9a10cee9ae6b41200c9f65d6426d202a1",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

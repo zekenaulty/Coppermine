@@ -1,0 +1,58 @@
+{
+  "asset": "minecraft:block/oxeye_daisy",
+  "name": "Oxeye Daisy",
+  "family": "flora.plants",
+  "materials": [
+    "organic",
+    "foliage"
+  ],
+  "identity": "A single oxeye daisy with a simple upright bloom and short green stem, shown as one cut-out plant sprite. The flower head sits above the stem and the petals radiate evenly around a yellow center, with transparent empty space around the silhouette.",
+  "art_direction": {
+    "composition": "Keep the compact, centered wildflower silhouette with a rounded flower head and a narrow stem that bends slightly in the sprite. Preserve the clear separation between bloom and stem, and the open transparent gaps around the edges.",
+    "palette": "Soft white petals, warm yellow center, and fresh green stem and leaves, with gentle cool-grey shading in the petal folds. Use a clean meadow-like contrast against transparency, with no added background.",
+    "details": "Paint the petals as layered rounded blades with subtle shadow underlaps, and give the center a small clustered disk of pollen-like texture. The stem and tiny leaves should be blocky but natural, with modest tonal variation and crisp edges.",
+    "character": "Delicate, fresh, and slightly stylised, like a small spring wildflower drawn with tidy comic contours and soft painted fills.",
+    "lighting": "Use even neutral light with only small local shadows where petals overlap the center and where the stem tucks behind the bloom."
+  },
+  "preserve": [
+    "One oxeye daisy bloom only.",
+    "Petals arranged around a yellow center.",
+    "Short green stem beneath the flower head.",
+    "Transparent background with no pot, ground, or extra foliage."
+  ],
+  "avoid": [
+    "Adding multiple flowers or buds.",
+    "Introducing a vase, soil clump, or backdrop.",
+    "Changing the simple upright plant silhouette into a branching plant."
+  ],
+  "faces": {
+    "minecraft:block/oxeye_daisy": {
+      "part": "whole plant sprite",
+      "direction": "A single daisy bloom with white petals around a yellow center, and a short green stem with a small leaf cluster below; the empty space around it remains fully transparent."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "02b26fdcf6cd1b2881964528460eee79b361f82c4a9658635d8cea73933d3913",
+    "suggested_materials": [
+      "petal",
+      "pollen"
+    ],
+    "generated": {
+      "family": "f617b09d96a69b974775be3dbff4764fd6d54f7767c4fa8844dab519b1f83f4d",
+      "materials": "775fe30ab48965955a57556ae62654eed960bb25eb0b207e5f33df86c1a26de3",
+      "identity": "c8af342f6030f9d0426bb64b271324dae72cb5d37b72fc16fd6d8fa27b66dc9b",
+      "art_direction": "a70ab4786ebe739127e37de3b2a64f9905f73ed5e5ebfc916fa4fd81dcb24a06",
+      "preserve": "885fb9b36ec0dc02949718f600201de53d08e45c518a0d5d52605f51e6447efd",
+      "avoid": "51fb561bdd1685d841cd83d8e991175cd48d01495c498d67144db2cfa2c52196",
+      "faces": "9be20fe31e1c3842a08726c9ada7d77ced26ba39a46e64377a593a5449ec9cd3",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

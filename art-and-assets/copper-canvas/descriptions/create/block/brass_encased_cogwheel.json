@@ -1,0 +1,64 @@
+{
+  "asset": "create:block/brass_encased_cogwheel",
+  "name": "Brass Encased Cogwheel",
+  "family": "machinery.create",
+  "materials": [
+    "brass",
+    "stained_timber",
+    "andesite_alloy"
+  ],
+  "identity": "A square brass-encased cogwheel side module with a central round opening, shown as a framed mechanical face for the gear block. The sprite keeps the brass border, dark wooden interior bands, and the centered axle hole exactly where they read in the original.",
+  "art_direction": {
+    "composition": "A bright brass square frame encloses a dark timber field divided into three horizontal bands, with the middle region cut away by a centered circular socket. Keep the rigid, symmetrical block silhouette and the strong contrast between the warm rim and the dark interior.",
+    "palette": "Warm golden brass over deep brown wood, with a pale grey metal collar around the opening and soft amber wear on corners and edges. The center is nearly black, giving the block a compact mechanical weight.",
+    "details": "Paint the brass rim with crisp chamfers and small worn highlights, letting the corners and edges catch the light more strongly than the flat spans. The inner timber should feel like stained boards or a gearbox insert, with quiet grain and two darker horizontal bars above and below the opening.",
+    "character": "Compact, sturdy, and engineered rather than ornate, like a maintenance panel built to carry a turning gear. The mood is polished workshop machinery with restrained age and use.",
+    "surface_reading": "Make the brass read as a continuous encasement around the face, not as loose trim pieces.",
+    "mechanical_focus": "Emphasize the circular void as the functional center of the cogwheel assembly, with the surrounding square face acting as its housing."
+  },
+  "preserve": [
+    "Square block face with a full brass border on all four sides.",
+    "Central circular opening with a dark interior and pale metal collar.",
+    "Three-part horizontal interior layout: dark upper band, open center, dark lower band.",
+    "Flat orthographic sprite with no added parts, ports, markings, or protrusions."
+  ],
+  "avoid": [
+    "Do not add extra holes, screws, handles, or decorative motifs.",
+    "Do not break the brass frame into separate disconnected pieces.",
+    "Do not shift the opening off-center or change the block's square silhouette."
+  ],
+  "faces": {
+    "create:block/brass_encased_cogwheel_side": {
+      "part": "Upper and lower interior bands of the gearbox face, painted as dark stained timber with subtle grain and broad shadowed planes.",
+      "direction": "The top and bottom regions are solid wooden structure; keep them flat, warm brown, and evenly banded without any openings."
+    }
+  },
+  "shared": [
+    "create:block/brass_casing",
+    "create:block/brass_gearbox",
+    "create:block/cogwheel",
+    "minecraft:block/stripped_dark_oak_log_top"
+  ],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "9226ac295c67cef9b0c21fd0bb1bffc5bc96a8a023f93e374826d321aa969c00",
+    "suggested_materials": [
+      "darkened brass"
+    ],
+    "generated": {
+      "family": "61fc734af76956d332587ffa16d1e4a9541cfec0fa2f5eff9505e5b03370f584",
+      "materials": "357b45d1c19051f14a64441a25b26fe666bcbda927e17b12544382b36a22fa51",
+      "identity": "249cbeca73328c537f0c1963e8c5439d8c7acb8d806ba22fd07dc40e6f687113",
+      "art_direction": "c365495f7882f0bd153d059c4a745622164502dbb51a78a6dc9139749ec72269",
+      "preserve": "87d968fde7d44863d3f7fd3f9ef9558da1be5e2e79332d5c6febbe216963bdf4",
+      "avoid": "0db239d02900ad034391a72eb0a40796b014dc9a68a11584ad18123805666694",
+      "faces": "c8661abeb22ef930ced57440eb84f87c99a77106546cf09e2a2be78cf36a0790",
+      "shared": "6114bde0ecf0e4bd000af6821951d18dfc7a3f8faf0c3a4a446abd5acfe59ed9",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

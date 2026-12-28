@@ -1,0 +1,57 @@
+{
+  "asset": "minecraft:item/flower_banner_pattern",
+  "name": "Banner Pattern",
+  "family": "items.goods",
+  "materials": [
+    "paper",
+    "stone",
+    "organic"
+  ],
+  "identity": "A small banner-pattern item depicting a floral motif, read as a paper pattern sheet with a cut-out flower emblem. The silhouette is a compact irregular square with transparent background around the object.",
+  "art_direction": {
+    "composition": "Paint it as a single inventory icon with a cream paper body, a lighter flower-shaped center, and muted brown edging that reads like printed pigment and cut paper layers. Keep the object centered, flat and crisp, with the transparent magenta background only as atlas placeholder space, not part of the item.",
+    "palette": "Warm cream, pale ivory, muted tan, and soft brown, with a few slightly darker olive-brown notes in the shadowed cuts. Overall it should feel parchment-like and hand-printed rather than glossy.",
+    "details": "Show a banner pattern sheet with a pale flower emblem occupying most of the face, set inside an irregular paper form with clipped corners and slight notches. Keep the icon simple and readable, with a few bold shadow shapes and tiny broken stroke accents around the edges to suggest printed layers.",
+    "character": "Delicate and artisanal, like a workshop stencil for a clockwork florist's banner work. It should feel hand-cut, softly aged, and practical rather than decorative or ornate.",
+    "finish": "Use matte paper fibers and restrained ink shading, with the lightest tones reserved for the flower center.",
+    "shape": "Preserve the uneven paper outline and the central floral silhouette exactly so the icon reads as a banner pattern at a glance."
+  },
+  "preserve": [
+    "Single item icon with transparent background.",
+    "Irregular paper-sheet silhouette.",
+    "Central flower-pattern emblem and its overall placement."
+  ],
+  "avoid": [
+    "Adding text, borders, straps, handles, or any extra object parts.",
+    "Turning it into a real flower, badge, or framed document."
+  ],
+  "faces": {
+    "minecraft:item/flower_banner_pattern": {
+      "part": "inventory icon",
+      "direction": "A flat cream paper pattern sheet with a central flower-shaped emblem, tan printed edges, and a few darker brown cut-in shadow shapes around the irregular outline."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The original reads as a paper pattern item; the exact printed emblem edges are slightly ambiguous at this resolution."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "5437c98c07d558447f0581961a9ac4333c3c410420098945a8c16253f6fec05d",
+    "suggested_materials": [],
+    "generated": {
+      "family": "8142ae713c28a08935652aaa62d5eb50946115cd67cc060f8a40bb7a3c0d728c",
+      "materials": "83be60e70ccc975bb6c5aeeb102c62b5f2f295551ebf0743498e5c8a6b2ed12c",
+      "identity": "d043024848a0d9cc0a0aa2915d57bdf6d7e0df857502718893527348aed66817",
+      "art_direction": "a47b204ed708ea6f4bd89d1b8204727668bd9039302aa9bb7ab01d72f89cc826",
+      "preserve": "c60d39d1efc499eaea41b1f7afbe830019fc067dea6890713ecc3f9236b33cb7",
+      "avoid": "ac6b33b7a055e46a81ba8d5964882b5bfce7b7c3490c750cc7d0cb06b9e90df3",
+      "faces": "4f8862947aedfa14f11800a7e95d4aef2942b6c2e61571185f6615917cdcf7aa",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "fac9e8dd023c1990d930c7310c54642a4afd1465f6663bb592bceca87617cad2"
+    }
+  }
+}

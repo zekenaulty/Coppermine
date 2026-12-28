@@ -1,0 +1,58 @@
+{
+  "asset": "create:block/palettes/stone_types/pillar/andesite_cut_pillar",
+  "name": "Andesite Cut Pillar",
+  "family": "architecture.masonry",
+  "materials": [
+    "andesite_alloy",
+    "stone"
+  ],
+  "identity": "A cut andesite pillar block with a vertical central shaft and squared end caps above and below. It reads as a clean structural column, with the same pillar form continuing through its full height.",
+  "art_direction": {
+    "composition": "Front-on orthographic stonework with a strong central vertical band and flatter cap bands at the top and bottom. The design stays symmetrical and blocky, with the shaft broken into three pale-grey stone panels by darker side borders.",
+    "palette": "Muted grey-green and cool stone greys, with lighter ash highlights on the caps and a slightly darker, heavier frame along the sides. Keep the contrast restrained and mineral, with only soft tonal shifts between planes.",
+    "details": "The central face should show a narrower lighter strip down the middle, flanked by darker vertical side bars that suggest recessed fluting. The top and bottom caps are broader, flatter stone bands with crisp edges and only slight shading to separate them from the shaft.",
+    "character": "Sturdy, engineered, and quietly monumental, like a dressed stone support in a clockwork ruin. It should feel precise rather than ornate, with a measured rhythm in the vertical grooves.",
+    "surface_treatment": "Use faint chisel-like plane changes and small tonal breaks instead of cracks or heavy weathering.",
+    "readability": "Keep the pillar silhouette obvious at a glance: a slim middle body with broader capped ends and no extra ornament."
+  },
+  "preserve": [
+    "One continuous pillar form with a vertical central shaft.",
+    "Squared top and bottom caps aligned to the shaft.",
+    "Symmetrical stone layout with darker side borders and a lighter central strip.",
+    "No openings, sockets, hinges, or other functional fittings."
+  ],
+  "avoid": [
+    "Do not add cracks, moss, or ruin damage.",
+    "Do not turn the pillar into a column with separate base or capital pieces.",
+    "Do not introduce metal straps, wood grain, or carved symbols."
+  ],
+  "faces": {
+    "create:block/palettes/stone_types/pillar/andesite_cut_pillar": {
+      "part": "pillar shaft and end caps",
+      "direction": "A vertically arranged stone pillar face with a pale central strip, darker flanking side bands, and broad lighter cap bands at the top and bottom. The surface is flat and mineral, with crisp block edges and no openings or inset hardware."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "641f937c98fb6b78fd0ec91912aa32d20ab5d6428ebe5736db7185b440974f28",
+    "suggested_materials": [
+      "andesite"
+    ],
+    "generated": {
+      "family": "87b90911a81fefaedf4db215bb65e87d301d5122c4a7e013a3279aef77b72022",
+      "materials": "2c27b97c4cb8558384294495e4f801a6eb43e34f275f9c05837c1876050b7019",
+      "identity": "2247336d5ec77f3a127ce5595457e3d51442135220483ec2f3f7b0b651116603",
+      "art_direction": "02d340bd6c25297e1821d88c32455a8987b43a3aff403cbb063f453ec374fda0",
+      "preserve": "c252d07adeac8fd2939b62f38ed66e24d99250f4018a488e8cc0787ba05d9f40",
+      "avoid": "50d3887f1a3572d7b1cac7d1faa1566ba94d920e0f9cdbb490343da753d4415a",
+      "faces": "7d5ae8cf188fd2e54f0f4bea3a65dff3cc440cddce8161422cce1df3815983bf",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "asset": "create:item/wheat_flour",
+  "name": "Wheat Flour",
+  "family": "items.food",
+  "materials": [
+    "paper",
+    "sand"
+  ],
+  "identity": "A small loose heap of wheat flour for the inventory, shown as a single irregular mound with a few lumpy protrusions and no container or scoop. Its silhouette is low and rounded, with one brighter central mass and smaller offshoots toward the left and right.",
+  "art_direction": {
+    "composition": "Paint it as a compact, hand-formed powder pile with soft blocky facets and a few chunky clumps breaking the outline. Keep the shape simple and readable, with a brighter dusted top and slightly darker settled edges.",
+    "palette": "Creamy flour whites, pale beige highlights, and muted tan-grey shadows, with gentle warmth rather than stark white. Use soft midtones and a few darker grain-shadow notes to suggest fine powder.",
+    "details": "The sprite is just the flour pile on transparency, so all edges should read as loose granules rather than hard solid forms. Give it a subtle uneven surface and a little bulk at the base, with no bag, bowl, text, or utensils.",
+    "character": "Plain, clean, and lightly rustic, like freshly milled grain dust gathered into a small heap. It should feel edible and utilitarian rather than decorative.",
+    "lighting": "Use small contact shadows under the thicker clumps and a slightly brighter top plane, with no dramatic contrast.",
+    "shape": "Preserve the low mound silhouette and the asymmetry: a fuller left lobe, a central rise, and a smaller rightward taper."
+  },
+  "preserve": [
+    "Single isolated flour heap on transparent background.",
+    "Low, rounded mound with uneven clumps and no extra objects.",
+    "Brighter central upper mass with darker settled edges.",
+    "Original asymmetrical silhouette and compact size."
+  ],
+  "avoid": [
+    "No bowl, sack, spoon, or milling tool.",
+    "No hard-edged cubes, no powder cloud, no repeating pattern.",
+    "No text, labels, or background color fill."
+  ],
+  "faces": {
+    "create:item/wheat_flour": {
+      "part": "inventory icon",
+      "direction": "a small irregular mound of pale wheat flour, built from blocky powder clumps with a brighter central rise and darker beige settling around the base; transparent background all around, no opening or fire.",
+      "avoid": [
+        "Pink, purple or magenta anywhere: magenta in the guide is empty space around the object, never a colour of it, and glass is clear pale grey"
+      ]
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "390e2ffe658475b2616d82b166fc08289ef01340154347d70e9d8fae71555e0f",
+    "suggested_materials": [
+      "flour"
+    ],
+    "generated": {
+      "family": "eb328c80b2b4dc64099bf4dd055eb8b728ef6b2b590117e117bea7673a0a96d1",
+      "materials": "c4485547a29ecaf4d172da4404cbc2531cfd5c4d16411d0589dbe8531f7915ce",
+      "identity": "27dd0115106398f3054e1f17e2ab54c1dcce2057087f6317307f923b97b1a4a6",
+      "art_direction": "4cfde2ec6b69ba79e7512646d4cea746dc802073b1719cd7d1dd6948dee38f46",
+      "preserve": "5b922391c69ecc14a7271a70ea367c615d98b83fbad478cd74ae95b87828c48e",
+      "avoid": "1ade86c17d4f2216180181d98635d0257d1b3a5c697c3d4dfc62fc3540e5bc33",
+      "faces": "0deb259e382c29fd37c672bdc62ca1cdacc56f9f1c1d9de934db43b5adb9c27d",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

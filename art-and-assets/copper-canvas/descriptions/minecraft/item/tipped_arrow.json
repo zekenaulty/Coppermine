@@ -1,0 +1,65 @@
+{
+  "asset": "minecraft:item/tipped_arrow",
+  "name": "Tipped Arrow",
+  "family": "items.tools",
+  "materials": [
+    "forged_iron",
+    "paper",
+    "crystal"
+  ],
+  "identity": "A tipped arrow inventory icon: a short shaft with a small pointed head, shown diagonally upward-right, plus a separate translucent potion-effect overlay for the shaft and head. The base sprite carries the arrow body and fletching shape; the head sprite adds the active tip effect in the same diagonal layout.",
+  "art_direction": {
+    "composition": "Keep the arrow slender and centered on its diagonal, with a narrow shaft, a compact head at one end, and a small fletching cluster at the other. The base should read as a simple crafted projectile, while the head overlay reads as the status coating sitting cleanly on the tip area.",
+    "palette": "Use a restrained grey-brown shaft, pale paper-fletch tones, and a cool mineral or glassy accent for the tipped effect. Let the overlay be lighter and more luminous than the body so the potion state is readable at a glance.",
+    "details": "The base sprite should show a straight, thin shaft with a small triangular head and a little three-pronged tail, all cleanly cut out against transparency. The head sprite should place only scattered translucent marks and a small cluster near the tip region, preserving the arrow's diagonal reading without adding new parts.",
+    "character": "Make it feel like a precise alchemical projectile from a clockwork world: practical, slightly refined, and clearly enchanted without becoming ornate. Keep the silhouette sharp and legible, with just enough glow-like contrast to suggest the active tip effect.",
+    "material_finish": "Give the shaft a hand-made, lightly worn finish rather than a perfect factory line, with subtle tonal variation along the wood.",
+    "status_effect": "Treat the tipped overlay as a clean magical stain or suspended crystal-dust sheen, not a physical object."
+  },
+  "preserve": [
+    "A diagonal arrow silhouette with a pointed head and a small fletching end.",
+    "Two separate textures: a base arrow sprite and a head-effect sprite.",
+    "Transparent empty space around the arrow form.",
+    "The head effect must stay confined to the tip area and remain readable as an overlay."
+  ],
+  "avoid": [
+    "Do not add a quiver, bow, feathers beyond the existing fletching, or any extra hardware.",
+    "Do not turn the tip effect into a flame, smoke plume, or full-body coating that changes the arrow's shape.",
+    "Do not place markings, labels, or decorative motifs on the shaft."
+  ],
+  "faces": {
+    "minecraft:item/tipped_arrow_base": {
+      "part": "arrow body and fletching",
+      "direction": "A slim diagonal shaft with a small pale head at one end and a short tail/fletching cluster at the other, all isolated on transparency."
+    },
+    "minecraft:item/tipped_arrow_head": {
+      "part": "tip effect overlay",
+      "direction": "Sparse translucent marks arranged around the arrow tip area, with the same diagonal orientation and no new physical parts."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The exact potion color is not explicit from the provided layout, so the overlay should stay adaptable and subtly luminous."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "62141d0a9472c6556609a2d40aecc6099f1516102a905dd4cb5bd44b1fc1a681",
+    "suggested_materials": [
+      "potioneffect"
+    ],
+    "generated": {
+      "family": "1dc3bb4c3611f87f2cc2b447a9844fdf7dea7005da1d7eb0a3de11d7afb17c55",
+      "materials": "4c6bb0f41be0655c1a17cf5df80f746a2fdb42b27376fb36fb2a3bb0b5cedba4",
+      "identity": "0b2418360f6c8a00478628af773d14aa3dadfcc22154e13a6e86b8dbf67e7e42",
+      "art_direction": "d2c1f1962262f3413cb7661acbce79defcf2f88afeb382933a3a3644fcc8fcf8",
+      "preserve": "40349b373730a1bad36673f9180965ee1701e05faa1b71ff38e5481b20ee409e",
+      "avoid": "5311b549bf841e74eacdd48e47b7925861342f12711e5a1c9a2cfc59fa99cf16",
+      "faces": "61fe8166c67ffe74c86c5bce1580e74c5403ea6c094ae7cf8c1ab33afddce835",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "f0e71051390d36fb2dda12c8cc92dd013206c96ae5c47a83bb2949965eca2454"
+    }
+  }
+}

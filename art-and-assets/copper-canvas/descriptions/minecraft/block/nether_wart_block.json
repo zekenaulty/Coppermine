@@ -1,0 +1,56 @@
+{
+  "asset": "minecraft:block/nether_wart_block",
+  "name": "Nether Wart Block",
+  "family": "flora.blocks",
+  "materials": [
+    "organic"
+  ],
+  "identity": "A single cubic block of nether wart, a dense organic growth with no seams, openings, or hardware. Its whole face is an evenly packed mass of swollen lobes and shallow dimples, read as the same block on every side.",
+  "art_direction": {
+    "composition": "Build the texture as a close, tileable mat of rounded wart-like bumps with irregular but balanced clusters. Keep the silhouette visually full and compact, with no stems, leaves, or separate specimens.",
+    "palette": "Deep nether reds and oxbloods, with a few darker maroon recesses and small muted crimson highlights. Overall it should feel warm, saturated, and slightly damp without becoming glossy.",
+    "details": "Use chunky, faceted blotches and soft-edged shadow pockets to suggest the many clustered growths. Let the surface variation do the work, keeping the design abstract enough to repeat cleanly as a full block.",
+    "character": "Gnarled, fertile, and faintly infernal, like a cultivated mass of living fungus pressed into a cube. It should feel organic and thick rather than rocky or woody.",
+    "surface_rhythm": "Scatter the bumps in a loose cellular pattern so the eye reads dense growth at a glance, but avoid any obvious repeating stamp.",
+    "lighting": "Keep the lighting even and low-contrast, with only small local shadows between lobes and no strong directional shine."
+  },
+  "preserve": [
+    "A full 16x16 cube texture with no openings, frames, or separate parts.",
+    "Dense, irregular organic clustering across the entire face.",
+    "The object must read as nether wart block, not as stone, wood, or fabric."
+  ],
+  "avoid": [
+    "Do not add stems, roots, potting, or leaf shapes.",
+    "Do not introduce visible bricks, panels, seams, or mechanical details.",
+    "Do not make the surface glossy, wet-looking, or patterned with obvious repeats."
+  ],
+  "faces": {
+    "minecraft:block/nether_wart_block": {
+      "part": "single block face",
+      "direction": "A dense carpet of swollen organic nodules in layered dark reds, with shallow creases and a few slightly brighter raised patches. The whole sprite should feel like one compact growth surface with no distinct components."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "004f5e37c924cff355fd59f3c65914f1ce21ad3b170ff5c81d18bce4f8b2e8a5",
+    "suggested_materials": [
+      "nether_wart"
+    ],
+    "generated": {
+      "family": "f617b09d96a69b974775be3dbff4764fd6d54f7767c4fa8844dab519b1f83f4d",
+      "materials": "2ad15e2361d7e15e21eea0c46223c7ed112e77afa6196affed26e0d8bd363dc7",
+      "identity": "81ce589eab9d12510a5a74bb156d8bcdc7cf3f59eb7d81d50cf0cd446c8ca209",
+      "art_direction": "e060fabd6a4e82db53b4173a670c58388583dc334b874f23cad8ed6cbada4b8c",
+      "preserve": "9ea45f8c7415bbf8ccc49d5befbe9f05aac756fa1a7c20dafc5b96414cc084c4",
+      "avoid": "9bda6fdcaf68d5f3c383e91e9c729d079217f7f6850b6a0d56a9e1ab1ddf9c78",
+      "faces": "d4b2e7837f4b2d21ba6722aa2e7de94982c7693207b165b2a7e8396c5c302946",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

@@ -1,0 +1,63 @@
+{
+  "asset": "create:block/terrain_zapper_mesh",
+  "name": "Terrain Zapper Mesh",
+  "family": "machinery.create",
+  "materials": [
+    "brass",
+    "crystal",
+    "andesite_alloy",
+    "redstone"
+  ],
+  "identity": "A compact mesh-like create machine part shaped as a small horizontal frame with a dark central band and a bright magenta lower bar. It reads as a terrain zapper mesh, with a long top span, a narrower middle connector strip, and a broad lower section.",
+  "art_direction": {
+    "composition": "Keep the object as a flat, boxy horizontal assembly with three stacked zones: a thin darker top beam, a midline connector band, and a wider vivid lower mesh plate. Preserve the slight irregularity of the side extensions and the central division so the part still reads as a mechanical insert rather than a solid slab.",
+    "palette": "Deep plum and violet shadows with mauve highlights, anchored by a bright magenta lower mass and a near-black central recess. Use restrained metallic accents in pale alloy and warm brass, with the brightest notes reserved for the functional lower section.",
+    "details": "The surface should feel like layered machine panels and mesh segments rather than ornament, with crisp seams, a few chamfered edges, and subtle wear on contact points. Let the lower area carry the strongest color and the upper strip stay quieter and darker, so the silhouette remains readable at a glance.",
+    "character": "Technical and compact, with a charged, experimental feel rather than heavy industrial bulk. It should look precise, a little ominous, and slightly energized without showing any actual glow spill.",
+    "readability": "Keep the central dark band clearly separated from the brighter lower section so the part remains legible as a layered assembly.",
+    "surface_treatment": "Paint the broad faces with smooth planar shading and only small sharp highlights at edges and joints."
+  },
+  "preserve": [
+    "Single compact horizontal object with a long upper span and a broader lower section.",
+    "Dark central band/recess between the upper and lower colored masses.",
+    "No added openings, ports, handles, or moving hardware not already implied by the sprite.",
+    "Maintain the overall blocky silhouette and the side protrusions shown by the atlas layout."
+  ],
+  "avoid": [
+    "Do not turn it into a cage, grate, or perforated lattice with visible holes.",
+    "Do not add pipes, bolts, dials, or glowing emitters that are not present in the sprite.",
+    "Do not make it cylindrical or organic; keep it planar and mechanical."
+  ],
+  "faces": {
+    "create:block/terrain_zapper_mesh": {
+      "part": "main body span",
+      "direction": "A long, thin upper beam in dark plum with a slightly lighter mauve band beneath it, forming the top structural run across the sprite."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The atlas regions suggest several sub-parts named connector, amplifier connector, scope, rod back cap, and cog, but the sprite itself is too compact to resolve all of them distinctly.",
+    "Exact material assignment between the dark upper band and the bright lower band is interpretive; the sprite mainly supports a brass-and-crystal-like mechanical color scheme."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "2a5c1f8c66bf8bff231d16d069be81b7d13ce09f3cabc5a3016d567e685c7167",
+    "suggested_materials": [
+      "vivid_mythril"
+    ],
+    "generated": {
+      "family": "61fc734af76956d332587ffa16d1e4a9541cfec0fa2f5eff9505e5b03370f584",
+      "materials": "95e512223d71ac7810dc8a5ea55532ac9cb9772aa8cf61c50fc2f2ac94b57159",
+      "identity": "7fb3bea90a9199dcea6c00f1a7967004763829c91067af16b20c1acb5e717064",
+      "art_direction": "cb0c95b9ffcf28e53b58676d090202bfe26e35c5872f1501c002f798c45a49ee",
+      "preserve": "4f477ae72f4a15a619e14a9498cde61c687249d310dfd4fb4c763c48cc457772",
+      "avoid": "b110e2c327ca4f88d308af9dd71206f71f7afe13e4a62f370184ffee9ae17350",
+      "faces": "045dec353fb44f8150739d1760e7a2f7a2b73e3aa9d2ed265002771b4215ef61",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "9909ebfb2b228ad8baa818fe646eb12751b596fbc40f7e6c089da29d6b4f9fdc"
+    }
+  }
+}

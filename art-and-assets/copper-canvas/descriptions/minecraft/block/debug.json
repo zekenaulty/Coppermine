@@ -1,0 +1,56 @@
+{
+  "asset": "minecraft:block/debug",
+  "name": "Debug",
+  "family": "architecture.masonry",
+  "materials": [
+    "stone"
+  ],
+  "identity": "A flat debug texture block used as a color test pattern, with a tight grid of small square swatches spanning the full face. It reads as a simple diagnostic tile rather than a crafted object, and the palette arrangement is the main recognisable feature.",
+  "art_direction": {
+    "composition": "Paint it as an even square atlas of luminous sample chips arranged in rows and columns, each chip crisp-edged and slightly varied in tone. Keep the whole surface flat and orthographic, with no perspective, no depth, and no secondary motif.",
+    "palette": "A bright spectrum that runs from cyan and sky blue through violet, magenta, pink, orange and golden yellow into near-white highlights. The overall feel should be clean, saturated, and technical, with each color separated by sharp dark grid lines.",
+    "details": "Use tiny square cells with subtle pixel-step shading inside each swatch, like a calibration board or palette matrix. Let the grid feel deliberate and mechanical, with only minimal texture so the colors remain the focus.",
+    "character": "Clinical, playful, and unmistakably diagnostic, like a developer test panel translated into a handcrafted voxel style.",
+    "surface": "Keep the swatches evenly spaced and aligned, with hard separations between each block of color.",
+    "finish": "Add just enough tonal variation to keep the surface from looking flatly digital, but do not introduce any new symbols or imagery."
+  },
+  "preserve": [
+    "A single full-face square texture used as a debug/test pattern.",
+    "A regular grid of many small colored squares covering the entire sprite.",
+    "Clean blocky edges and the strong sense of a color reference sheet."
+  ],
+  "avoid": [
+    "Letters, numbers, icons, logos, or any narrative marking.",
+    "Perspective, bevelled frame, or any object-like border.",
+    "Openings, hardware, or any extra parts beyond the color grid."
+  ],
+  "faces": {
+    "minecraft:block/debug": {
+      "part": "entire debug tile",
+      "direction": "A full 16x16 swatch grid of small square color samples fills the sprite edge to edge, with bright cyan and blue in the upper rows and warmer pink, orange, and yellow tones toward the lower-right. Each cell should stay flat and distinct, separated by narrow dark grid lines, with no pictorial subject or frame."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "270109bb88776abfc5381294d65afb3aa6d8bbae530702bfd71eca7f1e283718",
+    "suggested_materials": [
+      "glass"
+    ],
+    "generated": {
+      "family": "87b90911a81fefaedf4db215bb65e87d301d5122c4a7e013a3279aef77b72022",
+      "materials": "055ef6a5030cff1d5ab2e6a20bebad1cbc2e59179318e9d5b78d9f1140ac1360",
+      "identity": "f350aca7cb7a4264538e857cd410741eca327abd996b86d928599d49d748d05c",
+      "art_direction": "ea61bea35fd9ad0fe004afc3c48363c7edf026cf7c7f20252a5c48beb2383eae",
+      "preserve": "590bcf537f396be9d648ee0fd416ede6d7c523241aace7986625fe1157d2b99b",
+      "avoid": "ef6863b774a434730bb3262089aa1bb4f1656369f9012c8803b2208bc807e3d7",
+      "faces": "22597445cf8de120ebce9d329f7f9052f196e7f647991e36ce63a44b458067d3",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

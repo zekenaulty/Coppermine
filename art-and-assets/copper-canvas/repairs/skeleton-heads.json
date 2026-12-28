@@ -1,0 +1,8 @@
+{
+  "about": "Test 6 review: the skeleton's head underside (a one-texel ring) has a purple tint in one corner, and the stray's head sides show part of a second skull peeking out of the frost.",
+  "words": "In the skeleton head bottom cell, the selected ring is the underside of the same pale, weathered bone skull as its other faces: plain bone, no purple, pink or other tint. In the stray head right and stray head left cells, paint the sides of its frost-crusted hood: the same pale icy-blue layered frost as its top and back cells, with no skull, bone, eye socket or teeth on them; the stray's skull shows only on its front face.",
+  "pieces": [
+    {"target": "minecraft:entity/skeleton/skeleton", "faces": ["head bottom"]},
+    {"target": "minecraft:entity/skeleton/stray", "faces": ["head right", "head left"]}
+  ]
+}

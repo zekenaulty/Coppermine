@@ -1,0 +1,59 @@
+{
+  "asset": "coppermine:item/armor/helmet/damper_3",
+  "name": "Damper 3",
+  "family": "items.wearables",
+  "materials": [
+    "andesite_alloy",
+    "iron"
+  ],
+  "identity": "A small helmet component or damper insert with no visible body, drawn as a mostly empty sprite with one tiny pale rectangular piece near the lower-right area.",
+  "art_direction": {
+    "composition": "Keep the sprite nearly blank, with the object reduced to a single compact vertical block and plenty of transparent space around it. Paint it as a simple mechanical insert rather than a full helmet form.",
+    "palette": "Muted pale grey metal with a faint warm cream highlight, set against full transparency.",
+    "details": "The only visible form is a narrow upright rectangle positioned slightly above the bottom edge and close to the right side. Give it a clean metal face with a brighter center and a softer edge, as if catching light on a small fitted plate.",
+    "character": "Minimal, utilitarian, and oddly understated, like a tiny machine part trimmed down to its essential silhouette.",
+    "finish": "Use crisp edges and a flat mechanical sheen, with no ornament or surface pattern beyond a slight metallic variation."
+  },
+  "preserve": [
+    "The sprite is almost entirely empty transparency.",
+    "Only one small rectangular element appears, placed near the lower-right quadrant.",
+    "The element is upright and compact, with no extra fins, openings, or attachments."
+  ],
+  "avoid": [
+    "Do not add a full helmet silhouette.",
+    "Do not add straps, vents, rivets, seams, or symbols not present in the sprite.",
+    "Do not spread the shape into other regions of the canvas."
+  ],
+  "faces": {
+    "coppermine:item/armor/helmet/damper_3": {
+      "part": "The single visible insert, a small vertical plate-like form near the lower-right of the sprite.",
+      "direction": "Paint it as a narrow metal piece with a flat face, slight light-to-shadow shift, and clean squared ends."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "Whether this is meant to read as a tiny armor sub-part or a minimal mechanical marker.",
+    "The exact material beyond a pale metal interpretation."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "f41fcc12a80b2f48c38aef5ccade77e192c1db3f9de01792bdfa788790395f21",
+    "suggested_materials": [
+      "pale ceramic"
+    ],
+    "generated": {
+      "family": "103f7b3004ce74de2560201db235fcfa4ff148c297e21cc9bf2ace145c284740",
+      "materials": "f7f7c596788a6897b17feafd1abd98007a26765e57739f8948dbb4281a8d3580",
+      "identity": "01f8af1d8e31bb603f9e40f6d3e6a10c50bb5eef5c9ec7d2ca2bbde0e46b19b0",
+      "art_direction": "85f1ed07188bb5bf83a3c153a5fa4d5ec02504021dc2a110e8c21b844477fffd",
+      "preserve": "8761071b9474a047a2ad79495be9f45f7ba260ec76206195d99eaa94dc051fdd",
+      "avoid": "9bcf8dc9b0e8120093cce76a2f9187e11e861d282bbf066da6536791bdb52442",
+      "faces": "39b701ec97ad5fad2c3ca26850e41707ff51595bed0952d370ca101005f9db52",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "e61e9b0f46addb88bbd46b35d4a896d0ad16f3738176e85a2ce5ab251d5744d8"
+    }
+  }
+}

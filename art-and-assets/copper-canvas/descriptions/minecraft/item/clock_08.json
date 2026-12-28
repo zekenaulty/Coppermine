@@ -1,0 +1,58 @@
+{
+  "asset": "minecraft:item/clock_08",
+  "name": "Clock 08",
+  "family": "items.goods",
+  "materials": [
+    "gold",
+    "brass",
+    "iron",
+    "copper"
+  ],
+  "identity": "A round handheld clock or pocket watch icon, seen front-on with a gold case, a brown mounting nub at the bottom, and a visible face divided by dark and blue clockwork segments. The centre shows a blue hand state against a bright yellow dial, and the whole sprite keeps a clear circular silhouette with empty transparent corners.",
+  "art_direction": {
+    "composition": "Paint it as a compact circular instrument with a thick warm-metal rim, a pale bright dial, and a simple central pointer system. Keep the lower attachment nub and the face divisions exactly where they read in the sprite, while giving the metal a hand-finished clockwork elegance.",
+    "palette": "Rich yellow gold dominates, with amber shadows, brown-gold edging, and a few cooler blue-grey and charcoal accents in the face. Use bright highlights on the rim and a restrained, luminous blue for the moving state inside the dial.",
+    "details": "The dial is split into bold wedge-like sectors, with one dark vertical segment at left and a broad blue region across the upper half and right side. Keep the face clean and legible, with only minimal ticking detail so the time state remains the main read.",
+    "character": "Small, precise, and slightly ornate, like a dependable engineer's timepiece made for a brass age adventure world.",
+    "lighting": "Use a gentle top-lit shine on the rim and a soft contact shadow around the inner face divisions, with no glow spilling beyond the clock outline."
+  },
+  "preserve": [
+    "Circular clock silhouette with transparent corners.",
+    "Bottom brown nub/attachment centered beneath the case.",
+    "Face divisions and blue hand/time state as visible in the original.",
+    "Front-on icon presentation with no perspective tilt."
+  ],
+  "avoid": [
+    "Adding numerals, markings, or extra hands not present in the sprite.",
+    "Turning it into a wall clock, full watch chain, or gear assembly."
+  ],
+  "faces": {
+    "minecraft:item/clock_08": {
+      "part": "entire clock icon",
+      "direction": "A round gold case frames a yellow dial with dark and blue time sectors, plus a small brown nub centered at the bottom edge."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "e998bd0393a73ef19369d830c7dcca7e869de8bbda405a45a530ceff07a696e5",
+    "suggested_materials": [
+      "polished steel"
+    ],
+    "generated": {
+      "family": "8142ae713c28a08935652aaa62d5eb50946115cd67cc060f8a40bb7a3c0d728c",
+      "materials": "00a2e29be8271d30ae74c7e5a2771f201959928d06d3460a5db93b783a8518af",
+      "identity": "4ea4319bfef5500f8b454d041f74ee001038338d1088a9fe0dcafaa65f84b2c6",
+      "art_direction": "9840602e05465513b0afcddab19f073f99f7cc71c9455edd4bd8a040bcee8037",
+      "preserve": "9da41596880fd5c52cec1ed1bef9c86acc9fe8581baf1b11fcf9ba63065cface",
+      "avoid": "4e2a7ae38c9ef617e24d4e95b121c5b40fafa95fc2c34d1f20370688759c03ed",
+      "faces": "2e17a98498eb7683883ee4ec8fbc801178c7967b2233e74f0bcee2366d6972f0",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

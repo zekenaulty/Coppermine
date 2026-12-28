@@ -1,0 +1,68 @@
+{
+  "asset": "minecraft:block/mangrove_propagule",
+  "name": "Mangrove Propagule",
+  "family": "flora.plants",
+  "materials": [
+    "foliage",
+    "organic"
+  ],
+  "identity": "A mangrove propagule, shown as a tiny hanging seedling with a small leaf cluster at the tip and a thin vertical hypocotyl below. The block and hanging textures both keep the same recognisable silhouette: a top tuft, a narrow stem, and a slightly thicker lower tip, with transparent empty space around it.",
+  "art_direction": {
+    "composition": "Paint it as a delicate cut-out sprout with two small leaf masses reaching off the top of the stem and a straight dangling seed body beneath. Keep the form simple and readable at a glance, with the leaf tuft and the lower stalk separated by open space in the hanging version.",
+    "palette": "Fresh mangrove greens with a yellow-green highlight, a slightly deeper olive in the lower stem, and a small muted brown-green note near the base. Keep the tones moist and soft, bright against the transparent background, with gentle hand-painted variation rather than hard patterning.",
+    "details": "The block sprite shows the leaf tuft near the upper right and upper left, with a thin vertical stem descending from near the center and ending in a slightly darker base. The hanging sprite stretches the stem into a longer dangling strand and adds a small offset upper tuft; the item icon repeats the same simple sprout shape in a cleaner, centered presentation.",
+    "character": "Young, tender, and marsh-wet, like a fresh mangrove seedling just starting to root. It should feel alive but minimal, with no extra botanical clutter.",
+    "edge_treatment": "Use crisp alpha-cut edges with only a few soft interior transitions, so the silhouette stays clear against any background.",
+    "surface_treatment": "Suggest smooth vegetal skins and tiny tonal shifts rather than visible veins or heavy texture."
+  },
+  "preserve": [
+    "The object is a mangrove propagule seedling.",
+    "Keep the top leaf cluster and the long thin hanging stem as the main identifying features.",
+    "Preserve the small, compact silhouette with transparent empty space around it.",
+    "Do not add flowers, roots, pots, or any new functional parts."
+  ],
+  "avoid": [
+    "No visible soil, planter, or attached branch.",
+    "No extra leaves beyond the small existing cluster.",
+    "No text, labels, or decorative patterning."
+  ],
+  "faces": {
+    "minecraft:block/mangrove_propagule": {
+      "part": "block sprite sprout",
+      "direction": "A compact seedling with two small leaf clusters near the top and a thin vertical hypocotyl dropping to a slightly darker base, all isolated on transparency."
+    },
+    "minecraft:block/mangrove_propagule_hanging": {
+      "part": "hanging sprite sprout",
+      "direction": "A longer dangling version of the same propagule, with the upper leaf tuft offset near the top and the narrow stem descending in a straight line to the base, still cut out cleanly on transparency."
+    },
+    "minecraft:item/mangrove_propagule": {
+      "part": "inventory icon sprout",
+      "direction": "A centered propagule icon matching the same tiny leaf tuft and slender hanging stem, simplified for readability and surrounded by empty transparent space."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The exact botanic division between leaf and stem is stylized in the sprite, so keep the shapes simplified rather than anatomically explicit."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "9c77515e0ecefb0cceaeb2a0be3a300ef78c5ab1ddafc6d8d525204e08aeac3c",
+    "suggested_materials": [
+      "mangrove_wood"
+    ],
+    "generated": {
+      "family": "f617b09d96a69b974775be3dbff4764fd6d54f7767c4fa8844dab519b1f83f4d",
+      "materials": "846ee0d219dd87982d45c5a2fecc5fbc9080b350c4f085a14f8c847346d7807c",
+      "identity": "3c71b6dab1fc827e7353735e95787c46139f83af4889ac163b5b440d7d1a2980",
+      "art_direction": "9f424e36ffb13f7d0c57844f247758c7e007a5f677277ef7cd9494fe1e65b075",
+      "preserve": "2057e8cbc5b5023f110c1b5cef8f292218257253316499a18db9e537d09ea6f6",
+      "avoid": "8795a9d940d9fcb19264dbcfa3759148f5aa63905e7cf5d98d47212c1c1c424f",
+      "faces": "a3927d4b616f626b0ea1df84636fbecc14b3785b77e8029d0a6b089ebc3785ef",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "dd0dbc0f6288930832ace8b41aa64ee2a270d16af4211f90cbcc8953d39d2c23"
+    }
+  }
+}

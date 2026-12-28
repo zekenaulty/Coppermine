@@ -1,0 +1,58 @@
+{
+  "asset": "minecraft:entity/chest/ender",
+  "name": "Ender",
+  "family": "architecture.models",
+  "materials": [
+    "slate",
+    "crystal"
+  ],
+  "identity": "An Ender Chest: a compact black-and-teal storage chest with a hinged lid, central gold-green lock, and darker lower body. The lid sits above the box and the lock is fixed on the front, with the whole object reading as a sealed, magical chest.",
+  "art_direction": {
+    "composition": "Paint it as a sturdy rectangular chest with a separate lid, a narrow banding strip around the middle, and a small centered lock plate on the front. Keep the silhouette blocky and readable, with the lid slightly lighter than the body and the lock the brightest accent.",
+    "palette": "Deep obsidian blue-black, teal-green sheen, muted aquamarine seams, and a small luminous gold core in the lock. Use restrained highlights and dark local shadows to give the metal and enchanted surfaces a cold, polished presence.",
+    "details": "The lid should feel like dark enchanted panels with faint teal edging and a central seam, while the lower body stays heavier, flatter, and nearly black. The lock is a tiny bright jewel-like fitting with gold framing and a pale green glow, and the mid-band can carry a narrow teal-metal trim.",
+    "character": "Mysterious, sealed, and arcane, like a vault made for forbidden cargo rather than ordinary goods. It should feel cold, precise, and slightly uncanny without becoming ornate.",
+    "surface_finish": "Use smooth, hard surfaces with subtle faceting rather than wood grain or fabric texture.",
+    "glow": "Let the lock read as the brightest element, but keep the glow contained to the fitting itself."
+  },
+  "preserve": [
+    "The object is a chest with a hinged lid over a lower base.",
+    "The lock stays centered on the front and remains the main visual cue for the chest's identity.",
+    "The upper lid, middle band, and lower body must remain distinct parts in the same general layout.",
+    "Keep the overall shape compact, rectangular, and front-facing."
+  ],
+  "avoid": [
+    "Do not add extra handles, hinges, drawers, or openings.",
+    "Do not turn it into wood, stone, or a regular treasure chest.",
+    "Do not spill glow outside the object's silhouette or add a halo."
+  ],
+  "faces": {
+    "minecraft:entity/chest/ender": {
+      "part": "lid",
+      "direction": "The lid is a dark obsidian-like cap with teal-tinged paneling, a faint central seam, and soft cool highlights broken into two broad shadow shapes. By part: lid: The lid is the upper chest shell, painted as a dark enchanted cap with teal-edged panels and a cold polished surface; lock: The lock is the front latch fitting, painted as a tiny gold-green magical clasp with the brightest highlights on the object; bottom: The bottom is the lower chest body, painted as a heavy black-blue storage box with subtle teal circuitry-like sheen and darker recesses."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "b9f90957811f3d29a6fbe45835270c413972bbc6ba89de78e266e8008810d50b",
+    "suggested_materials": [
+      "obsidian"
+    ],
+    "generated": {
+      "family": "ce3c7fe53f8ce5a9de11a0c8a7cecc39a27d88fd447c072d6413db182e3b8857",
+      "materials": "2da0ad0656f50fe0ab47a7efc2e47bc9d17a286ee4b18a7ea90b6e9da9e881c3",
+      "identity": "f6cad21e15f8d95f9f3210180f45e523c3019ec0ba9e5f0554798f616173f284",
+      "art_direction": "8e2bc97e2c6e8269a60950bc01fe4eaea7a9f53bb5bd259ca5dfbb87561e4fb9",
+      "preserve": "f8b538822ab978ef44fceaf38414d098787ee2fe63cd0e3cc908d6c65fd707e1",
+      "avoid": "9e728aaa56b057b997c4eda5209d746c852c1a2dde820a87129baa761a72cdf4",
+      "faces": "d0507869a357fb30b637cef3bb4088455faa5ecc3ffca51ae273021cba74b724",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

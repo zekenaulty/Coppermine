@@ -1,0 +1,55 @@
+{
+  "asset": "minecraft:item/mutton",
+  "name": "Raw Mutton",
+  "family": "items.food",
+  "materials": [
+    "organic"
+  ],
+  "identity": "A single raw mutton cut, shown as a compact bone-in meat piece with an angled fat-and-muscle silhouette and a small upright shank end at the top right. The form reads as a loose inventory icon with no separate packaging or garnish.",
+  "art_direction": {
+    "composition": "Paint one solid piece of raw meat filling the sprite, built from chunky faceted planes that step from a broader lower left mass into the narrower raised end. Keep the overall diagonal tilt and the recognizable haunch-like profile with clear outer contour and a small darker underside.",
+    "palette": "Deep red flesh with darker burgundy shadows, lighter pinkish highlights on the upper planes, and a few brown-red edge notes where the meat turns under. Use warm, appetising natural tones rather than glossy sheen.",
+    "details": "Emphasise simple fleshy folds, a thicker central muscle bulge, and a slightly darker base that anchors the cut without adding any bone detail or extra ornament. Let the shading stay graphic and clean, with a couple of bold shadow shapes and a few soft highlight facets.",
+    "character": "Fresh, rustic, and plain, like a butcher’s cut rendered with careful comic-like clarity.",
+    "readability": "Preserve the broad lower-left body and the small upright top-right protrusion so the cut is immediately recognisable at inventory size.",
+    "surface": "Use matte moist meat shading with subtle translucency at the brightest planes, but keep the sprite opaque and clear against transparency."
+  },
+  "preserve": [
+    "Single raw mutton piece with transparent background.",
+    "Diagonal orientation leaning from lower left to upper right.",
+    "Broad lower mass and narrower raised shank end.",
+    "Dark underside and layered muscle contours that define the cut."
+  ],
+  "avoid": [
+    "Adding bone, fat cap bands, herbs, or any cooking marks.",
+    "Turning it into a steak slice, roast, or unrelated meat shape.",
+    "Using a hard metallic, leathery, or fibrous surface."
+  ],
+  "faces": {
+    "minecraft:item/mutton": {
+      "part": "inventory icon",
+      "direction": "A single diagonal raw meat cut with a broad lower-left haunch, a narrower upper-right shank, and layered muscle planes that step inward along the contour. The sprite shows only the meat shape itself with transparent empty space around it, no opening, fire, or glass."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "8bbf55eb1448af4873ec47f016ab927b01bf5ecedf4b5b7d40442f6900d05be7",
+    "suggested_materials": [],
+    "generated": {
+      "family": "eb328c80b2b4dc64099bf4dd055eb8b728ef6b2b590117e117bea7673a0a96d1",
+      "materials": "2ad15e2361d7e15e21eea0c46223c7ed112e77afa6196affed26e0d8bd363dc7",
+      "identity": "e5bbcdb88b183c5fa3b14a38bdce8ca2196e3eb6a4b0a2ae4f1e5319982a19d7",
+      "art_direction": "5f71cc185a63c4d4920a2f09772adbe8f5b020eb4a097effbe5941f8418790e5",
+      "preserve": "2807a8468ed252e931cc492a51891ad51b84d1e0ffb59c0c5bd9512f78939895",
+      "avoid": "33e9a22e0591df7538d4588bdb22814ac66f2c2c06f734db57337b684de9f734",
+      "faces": "1168bf913ad7aeafa5e77b2fbb5d6f7c0003192e2206770db1a68b91f9344479",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

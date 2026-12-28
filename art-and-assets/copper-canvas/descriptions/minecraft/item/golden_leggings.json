@@ -1,0 +1,57 @@
+{
+  "asset": "minecraft:item/golden_leggings",
+  "name": "Golden Leggings",
+  "family": "items.wearables",
+  "materials": [
+    "gold"
+  ],
+  "identity": "A pair of golden leggings shown front-on as a single inventory icon, with two leg tubes joined by a high waist and a dark central crotch opening. The silhouette is compact and blocky, with the leg openings separated below the waistband and the icon centered on transparent space.",
+  "art_direction": {
+    "composition": "Paint it as a front-facing icon with bold, angular leg shapes, a thicker upper waist band, and a clean dark void between the legs. Keep the gold reading as a simple wearable silhouette rather than a realistic garment, with chunky highlights and restrained shadow blocks.",
+    "palette": "Warm buttery gold with bright yellow highlights, amber-gold midtones, and deeper ochre-brown shading in folds and seams; the open center remains a deep dark void.",
+    "details": "The sprite shows two mirrored pant legs, a narrow waistband across the top, and a vertical inner cutout that opens between the thighs. Use simple beveled folds and soft metallic wear at the edges, keeping the design readable at a glance.",
+    "character": "Regal but practical, like ceremonial gear made for a clockwork adventurer. It should feel polished, sturdy, and a little weighty, with hand-finished metal sheen rather than glitter.",
+    "lighting": "Use small, controlled highlights on the outer curves and upper waist, with darker recesses only where the legs separate and fold.",
+    "shape_language": "Keep the leg tubes thick and symmetrical, with straight inner edges and rounded lower hems to preserve the recognisable leggings silhouette."
+  },
+  "preserve": [
+    "Front-on leggings icon with two separate legs joined by a waist.",
+    "Central dark opening between the legs.",
+    "Top waistband and symmetrical overall silhouette.",
+    "Single-item inventory framing with transparent background."
+  ],
+  "avoid": [
+    "Adding straps, buckles, pockets, buttons, or armor plates not shown in the sprite.",
+    "Turning it into trousers with a full torso or boots attached.",
+    "Decorative patterning or engraving across the whole surface."
+  ],
+  "faces": {
+    "minecraft:item/golden_leggings": {
+      "part": "entire icon",
+      "direction": "A front-facing pair of gold leggings with a broad top band, two vertical leg tubes, and a dark cutout between them; the gold is laid in chunky blocks with brighter upper highlights and deeper amber shading down the inner sides."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "ccc30c964d4cee4694699426300cfd32568f6f23db371a296319c61f4040bdcd",
+    "suggested_materials": [
+      "None"
+    ],
+    "generated": {
+      "family": "103f7b3004ce74de2560201db235fcfa4ff148c297e21cc9bf2ace145c284740",
+      "materials": "ffa94ea444e5ac43a3b31aa2c17b81a8dc115dda4ca18f7748bfe7533b2079fd",
+      "identity": "dac9a06343c043893fe68fb6d34c91048dac6d839192a340555e232be500bc65",
+      "art_direction": "e1cef0786d1b04fc94b49bac9dd873597738828f4fedd9cb7af58bf0da7ceedf",
+      "preserve": "88dde671dcc9d4eecec226fbdb86c4eec3cc0c417102b2bf5da4eb0874663cac",
+      "avoid": "bd3f0e78e2a6682d878034b861bb745b8dace8abcb6d25216e5788771616f1e1",
+      "faces": "05c694313d2459941445af3883f1eb56b1e3f1d92b340db0070ea27f1a407546",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

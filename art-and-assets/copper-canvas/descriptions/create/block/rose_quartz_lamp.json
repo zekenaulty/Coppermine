@@ -1,0 +1,61 @@
+{
+  "asset": "create:block/rose_quartz_lamp",
+  "name": "Rose Quartz Lamp",
+  "family": "architecture.lighting",
+  "materials": [
+    "crystal",
+    "gold"
+  ],
+  "identity": "A compact Create-style rose quartz lamp with a square frame around a round central core, shown as the idle and powered states. The frame, corners, and center stay in fixed positions, with the lamp reading as a single blocky ornament rather than a hollow fixture.",
+  "art_direction": {
+    "composition": "Keep the composition centered and symmetrical: a square outer carrier with four corner brackets enclosing a circular rose-quartz heart. The idle version should feel dark and dormant, while the powered version keeps the same structure but blooms with a brighter inner glow.",
+    "palette": "Use deep rose-magenta stone with coral and pink highlights, edged by muted dark maroon shadows; in the powered state, add warm peach and pale rose light at the core and corner accents.",
+    "details": "Paint the outer frame as faceted rose-quartz or gem-like plates with crisp angular corners and darker recesses, and make the center a smooth glowing disc with subtle radial variation. The powered texture should brighten the same parts only, intensifying the inner crystal without adding any new shapes or openings.",
+    "character": "Elegant, jewel-like, and slightly mechanical, like a refined clockwork lantern inset with a glowing gem. It should feel polished and ornamental rather than fiery or industrial.",
+    "state_change": "The powered version should read as the same lamp fully lit from within, with stronger pale highlights in the center and along the upper corners.",
+    "surface": "Use clean comic ink contours and broad shadow masses, then soften them with luminous hand-painted crystal transitions."
+  },
+  "preserve": [
+    "Square lamp silhouette with a centered circular core.",
+    "Four-corner frame and inner ring arrangement exactly as laid out.",
+    "Idle and powered states must remain the same object with only lighting/color changes."
+  ],
+  "avoid": [
+    "Any added chains, handles, sockets, flames, or hanging hardware.",
+    "Turning the center into an empty hole or glass window.",
+    "Asymmetrical ornament or extra protrusions outside the original square shape."
+  ],
+  "faces": {
+    "create:block/rose_quartz_lamp": {
+      "part": "main lamp body",
+      "direction": "A square gem frame with four corner brackets and a dark rose center disc, all flatly lit and evenly subdued."
+    },
+    "create:block/rose_quartz_lamp_powered": {
+      "part": "lit lamp body",
+      "direction": "The same square frame and central disc, but the core and corner accents glow much brighter in peach-pink rose tones, suggesting active power without changing the layout."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "8fa61189240aace197a06da62da11e3a3916dbdbcae8b50df6fce3d5c23ad4bc",
+    "suggested_materials": [
+      "rose_quartz"
+    ],
+    "generated": {
+      "family": "faea15d55113c772ecafd0c889197bb1807bd80f92c5ad60f5b08c57150801bf",
+      "materials": "0054fa33083ec170f40ef5e3eb232a751ed035329220c81b211ae4cef9c8886b",
+      "identity": "bcc2ad02f1b49513d312677cba09355417dac8775b5e5c66bf03aa728c48f6e6",
+      "art_direction": "7a6d57233e98ea3dda60f553545a77b0e37ccc15949f35ba3d512fb462e26e9a",
+      "preserve": "6d6c601b66386601329f43dbf12064ab20fb7a4fc81dbf7ae7015796b4df8fdd",
+      "avoid": "af65d40900519e149e018d9e547ae224c595a8c71c5647334d868b394767b0ec",
+      "faces": "733073e17aad429b91b7ce0841ff7efb51cf1690163e3770f6f14e0722be444a",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

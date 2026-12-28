@@ -1,0 +1,56 @@
+{
+  "asset": "create:item/sand_paper",
+  "name": "Sand Paper",
+  "family": "items.goods",
+  "materials": [
+    "paper",
+    "sand"
+  ],
+  "identity": "A small torn sheet of sand paper, shown as a single inventory item with a soft, irregular diamond-like silhouette and no handle or backing visible. It reads as a thin abrasive sheet with layered, stepped edges and a lighter center.",
+  "art_direction": {
+    "composition": "Paint it as a flat cut-out sheet with a creamy paper body and sandy, granular wear concentrated toward the middle and lower points. Keep the contour ragged and asymmetric, with the folded-looking shape built from simple facet-like planes rather than a realistic curled sheet.",
+    "palette": "Warm cream, pale beige, and faint sandy tan, with slightly darker biscuit tones along the outer edges and under the lower points. Keep the image bright and neutral, with no harsh contrast.",
+    "details": "The sprite should feel like a lightweight abrasive card: thicker-looking at the center, thinner at the corners, and gently mottled with tiny grain specks. Preserve the empty transparent background and the compact, centered silhouette players recognize instantly.",
+    "character": "Plain, utilitarian, and hand-cut, with a dry workshop feel rather than a polished manufactured look. It should suggest a worn tool consumable used for smoothing and polishing.",
+    "surface_feel": "Use soft paper fibres under the sandy abrasion, with the grit suggested by subtle grainy shading rather than visible pebbles.",
+    "lighting": "Keep the highlights broad and matte, as if the sheet has a slightly chalky surface that catches light evenly."
+  },
+  "preserve": [
+    "Single inventory icon, not a placed block or scene.",
+    "Irregular sand-paper silhouette with the same overall outline and stepped points.",
+    "Light cream center with darker sandy edging and a transparent background."
+  ],
+  "avoid": [
+    "Do not add any text, labels, straps, handles, or mechanical parts.",
+    "Do not turn it into a rolled sheet, a block, or a tool with a shaft."
+  ],
+  "faces": {
+    "create:item/sand_paper": {
+      "part": "whole sheet",
+      "direction": "A compact torn abrasive sheet with a cream paper body, sandy wear pooled through the center, and darker beige shading around the uneven outer points."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "9448d17a3e6c9cb7dd6bbc77014869403f0611dcb948df641467b050bc133831",
+    "suggested_materials": [
+      "abrasive_grit"
+    ],
+    "generated": {
+      "family": "8142ae713c28a08935652aaa62d5eb50946115cd67cc060f8a40bb7a3c0d728c",
+      "materials": "c4485547a29ecaf4d172da4404cbc2531cfd5c4d16411d0589dbe8531f7915ce",
+      "identity": "4519dcc16a7f952304c250645dcffc08cf5063e7f60fc54162fdea01d6c20c1c",
+      "art_direction": "57829f15ade3056e5fc91e26d294167ca353684fa371d7df7a3298e26f54e7fa",
+      "preserve": "940679910948ebcc59cbcd6179913ba36359ca9e4a14b23611fad25c50204c98",
+      "avoid": "fe798dc0bef658b094d90ba25dc668e6edad72746c2fcac6415fc9dd731ba53f",
+      "faces": "10ca3e24b8f06ba263b93f651160431c1689f500136e80e56eb461602c44ade7",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

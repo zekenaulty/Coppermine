@@ -1,0 +1,62 @@
+{
+  "asset": "create:block/smart_observer_front",
+  "name": "Smart Observer Front",
+  "family": "machinery.create",
+  "materials": [
+    "brass",
+    "andesite_alloy",
+    "stone",
+    "iron"
+  ],
+  "identity": "The front face of Create's Smart Observer block, a square machine face with a warm upper band and a compact central sensor panel below. It reads as a single frontal component rather than a full cube, with the observer-like “face” occupying the lower area.",
+  "art_direction": {
+    "composition": "Keep the sprite divided into a glowing cap-like upper section, a dark separator band, and a mechanically detailed lower sensor face. The lower half should stay symmetrical and blocky, with the central opening/eye detail and side elements aligned exactly as the original layout suggests.",
+    "palette": "Use warm brass and pale gold above, then cool grey-green alloy and iron tones below. The contrast should feel luminous at the top and subdued, precise, and mechanical in the lower face.",
+    "details": "The upper strip should look like polished brass-lit panels with soft golden highlights and a bright central glow. The lower section should be a compact observer face in pale alloy and iron, with a small centered dark opening and evenly spaced side blocks that suggest a calibrated mechanism.",
+    "character": "A refined clockwork sensor face: alert, precise, and a little ceremonial, as if it is quietly watching. It should feel engineered rather than organic, with a clean Create-style blend of warmth and machinery.",
+    "surface_treatment": "Keep the top band smoother and more luminous than the lower mechanical face, with subtle hand-finished sheen instead of hard specular shine.",
+    "readability": "Preserve the strong horizontal split and the centered eye-like detail so the block is instantly identifiable at a glance."
+  },
+  "preserve": [
+    "Square 16x16 front-facing sprite with no alpha.",
+    "Warm upper band, dark divider, and a lower observer-like mechanical face.",
+    "Centered dark sensor opening in the lower half and symmetrical side detailing.",
+    "Overall front-facing orientation and compact block-face silhouette."
+  ],
+  "avoid": [
+    "Do not add extra ports, buttons, cables, or vents that are not already implied.",
+    "Do not turn the top band into a separate item or the lower face into a full screen.",
+    "Do not introduce perspective, background elements, or decorative motifs."
+  ],
+  "faces": {
+    "create:block/smart_observer_front": {
+      "part": "front sensor face",
+      "direction": "The sprite shows a warm brass upper band with bright golden blocks, a thin dark separator, and a compact grey mechanical lower face with a centered dark opening and symmetrical side modules."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "Whether the lower central dark element is an aperture, lens, or recess; keep it as a small dark mechanical opening without exaggerating its function."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "a21ff8a8d2d2ef10cadedcd20420514ceea592dc9faa95c5d5146bd563dd3481",
+    "suggested_materials": [
+      "glowing brass"
+    ],
+    "generated": {
+      "family": "61fc734af76956d332587ffa16d1e4a9541cfec0fa2f5eff9505e5b03370f584",
+      "materials": "9ad093772c4ee10f61d8e7288c8496de65c85bf4a1f9e030f66058bbb2a99285",
+      "identity": "a7ee1c14fa6f888d16f3cc55b15a6a535a8a5ebe98e4c58a04a038ae8d34921a",
+      "art_direction": "e1768649c78aabd813900cff51b96b4ab0fa7f5f1b30eb465421438f24df7a29",
+      "preserve": "478416c17455fd227a72bfd0d17c6eb78fd5bd86c1b0c849f349b7fc251c02e4",
+      "avoid": "32672c93b88027ac8463799b962640a96c8837abc9ad3ed08b5d4e5e3f1ca07c",
+      "faces": "8f718b713ae42f1631833acbc469105c88dcc0b2332a75aa56896b0620fbafed",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "5b333428af1682d82762dcb2dbb43a67b798d12611401e9e6ef1db6125954d41"
+    }
+  }
+}

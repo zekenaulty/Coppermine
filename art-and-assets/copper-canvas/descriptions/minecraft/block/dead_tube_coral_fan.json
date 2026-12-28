@@ -1,0 +1,56 @@
+{
+  "asset": "minecraft:block/dead_tube_coral_fan",
+  "name": "Dead Tube Coral Fan",
+  "family": "flora.plants",
+  "materials": [
+    "stone",
+    "organic"
+  ],
+  "identity": "A dead tube coral fan: a small branching coral piece with a low central stalk and several short lobes spreading outward in a loose fan. It reads as a flat, fragile reef fragment with an airy silhouette and empty gaps between the arms.",
+  "art_direction": {
+    "composition": "Use a compact, irregular fan of stubby coral branches that rise from a central base and spread unevenly left and right, keeping the open gaps and thin negative spaces. The form should feel skeletal and delicate rather than solid, with a few thicker nodes where branches meet.",
+    "palette": "Quiet reef greys and muted tan-brown neutrals, with pale chalky highlights and darker cool shadows tucked into the joints. Keep the colours desaturated and corpse-dry, avoiding any bright living coral saturation.",
+    "details": "Paint each branch as a blocky segmented piece with slightly different tones, so the texture feels like brittle coral tissue turned to stone-like remains. Let the edges stay jagged and uneven, with small contact shadows at overlaps and a little mottling for age.",
+    "character": "Dry, bleached, and fragile, like a sea creature’s remains preserved after the colour has gone. It should feel light and brittle, with a naturally irregular reef silhouette.",
+    "readability": "Keep the center mass clearly denser than the outer arms so the item is instantly readable as a coral fan at a glance.",
+    "surface": "Use soft mineral-like shading rather than wood grain or fabric texture; the surface should feel porous and reef-like, not manufactured."
+  },
+  "preserve": [
+    "Keep the object as a dead tube coral fan with a clustered base and multiple short branching lobes.",
+    "Preserve the open, airy silhouette with gaps between the branches.",
+    "Keep the sprite transparent around the coral shape, with no added frame, pot, or support."
+  ],
+  "avoid": [
+    "Do not make it look like a plant stem, mushroom, or tree branch.",
+    "Do not add living coral colors, reef glow, or any extra attached object."
+  ],
+  "faces": {
+    "minecraft:block/dead_tube_coral_fan": {
+      "part": "main fan sprite",
+      "direction": "A small irregular coral cluster with a denser central base and several stubby branches stepping outward in a loose fan, painted as separate blocky lobes with empty transparent gaps between them. The sprite should show muted dead coral tones with a pale chalky highlight on raised edges and darker subdued shading in the overlaps, with no opening, glass, or fire."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "414ac848a89a44f188d779246fa1908cc0498d2d476e8acb2d0458a622e9357f",
+    "suggested_materials": [
+      "chalky coral"
+    ],
+    "generated": {
+      "family": "f617b09d96a69b974775be3dbff4764fd6d54f7767c4fa8844dab519b1f83f4d",
+      "materials": "ea787d7b9a531aaa8d8d12e460f773bd3f60e0ee8d7a0e8d49a5d67f768c149e",
+      "identity": "d6d4f5a608b4e267f9658d8a0e08e2cfdfeab6ddb3cd67ff1c2404386f8eaed3",
+      "art_direction": "31928484d8a4cc461d507d6ee0030f5167a6827d160918f384c2ede77e67fa0c",
+      "preserve": "a44cd2406be4e2c474b52870035e05f367d7dd62583299713810795640e773c9",
+      "avoid": "6f6d7d8f2b235cf662e70c35a693744e15244d3f20e8762ca6e9e4e19f025951",
+      "faces": "b6aaeabcb6b02362728d122fd183553d0db0b1c71934ceb7281c92a2109e6d66",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

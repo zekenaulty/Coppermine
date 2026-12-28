@@ -1,0 +1,60 @@
+{
+  "asset": "coppermine:item/tracer_cartridge",
+  "name": "Tracer Cartridge",
+  "family": "items.materials",
+  "materials": [
+    "brass",
+    "iron",
+    "glass"
+  ],
+  "identity": "A small brass-and-iron tracer cartridge, shown as a compact cylindrical cap with a pale metal top and a darker banded body. It reads as a single inventory item rather than a world block, with a centered silhouette and tiny protruding base elements that give it a mechanical cartridge feel.",
+  "art_direction": {
+    "composition": "Keep the object as a squat, rounded cartridge with a bright cap above a darker lower housing and small foot-like protrusions at the bottom corners. Preserve the simple stacked construction and the strong contrast between the pale upper metal, the deep mid-band, and the warm gold lower ring.",
+    "palette": "Pale cool metal, slate-grey shading, and warm brass-gold accents with a few soft highlights. Use restrained dark blue-grey shadows to separate the layers and keep the overall read crisp against transparency.",
+    "details": "Paint the upper dome as a smooth pale metal shell with a central highlight and slightly darker edge band. The lower section should feel like a brass collar wrapped around a darker core, with tiny worn corners and a few chunky angular shadow shapes under the rim and at the bottom tabs.",
+    "character": "Precise, compact, and engineered, with a utilitarian frontier-machinery character rather than ornate decoration. It should feel like a reusable tracer component, clean but visibly handled.",
+    "shape_language": "Emphasize the rounded top and the broad golden midsection so the item stays readable at small size.",
+    "surface_treatment": "Use hard-edged highlights and soft metallic transitions, avoiding texture noise that would blur the silhouette."
+  },
+  "preserve": [
+    "Single centered cartridge-shaped item with transparent background.",
+    "Pale metal top section and darker lower body with a warm brass band.",
+    "Small lower protrusions/feet remain in the same places and keep the same overall silhouette."
+  ],
+  "avoid": [
+    "Extra openings, screws, labels, numbers, or glowing markings.",
+    "Turning it into a tube, bullet, shell casing, or any more pointed ammunition shape."
+  ],
+  "faces": {
+    "coppermine:item/tracer_cartridge": {
+      "part": "The upper cap and shoulder",
+      "direction": "front-on inventory view; paint the pale rounded top as a smooth light-metal dome with a slightly darker rim and a cool highlight across the crown."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "Whether the upper cap is meant to be steel, silvered brass, or another pale alloy; treat it as a cool light metal.",
+    "The small dark central area on the right side reads like a shadowed recess or panel rather than a separate opening."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "b23ec8398199d1a209a18e8f3afe89f2e7bf9631dac10520bcc0a58e039b4192",
+    "suggested_materials": [
+      "nickel"
+    ],
+    "generated": {
+      "family": "e88d53dd0f2c744db39f1e1f78b4f431256ef1acdae1b6a531a5ed8beca21e29",
+      "materials": "f51e8f9d444464cc59d120370f01435b3291c2e8092309c37437d35ed511d7eb",
+      "identity": "3c79a9c19b12b3478d2409ae5ddddddf42f1ebae10ead8c8b4705a6119a81e26",
+      "art_direction": "9a1fe06c4e242195bceb933861a5440610423e50b5cc61162cb6ff44602f5fbf",
+      "preserve": "310e76d4c63921152668aee91c360d82b9eb1a916a94bb894d08036c24c13a79",
+      "avoid": "efe89ba2804aa3bf6725807e54d05a6115f0f8364efe7146828bfff6ef08bfaa",
+      "faces": "da8a636afc78532e9849050faaace6b71fae8b40b27e40ee5c84e6d7f0c378ed",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "5348206b736dd43355971d1df83e5d3cbca658750b7935591c6d8a3c73df6bd9"
+    }
+  }
+}

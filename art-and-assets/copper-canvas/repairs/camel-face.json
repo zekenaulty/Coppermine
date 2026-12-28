@@ -1,0 +1,38 @@
+{
+  "about": "Owner, Test 7: the camel's face is misplaced (as the sheep's was). The audit found a full face painted on the front of the upper neck block, below the muzzle block, which carries a bridle buckle and strap, and a strap and buckle painted round the left front leg's foot.",
+  "words": "This camel's head is built from separate boxes: a tall upper neck block (camel head 2) with a short muzzle block (camel head 3) jutting forward from the top of its front face. Its eyes are on the sides of the upper neck block near the front edge and stay as they are. In the camel head 2 front cell paint the front of the upper neck and throat: plain sandy camel fur continuing its side cells, with no eyes, nose, nostrils, mouth or face of any kind. In the camel head 3 cells paint the muzzle itself: its front cell is the end of the camel's nose, soft sandy muzzle with two dark slit nostrils over a split upper lip and closed mouth; its right and left cells are the sides of the muzzle with the mouth line running back; its top cell is plain fur and its bottom cell the chin. No strap, bridle, buckle, metal or leather anywhere on the muzzle. In the camel left front leg cells the selected lower part is the bottom of a bare camel leg ending in a broad two-toed foot like the right front leg's: sandy fur and darker toe pads, with no strap, band, buckle, metal or leather.",
+  "pieces": [
+    {
+      "target": "minecraft:entity/camel/camel",
+      "label": "camel",
+      "faces": [
+        "head 2 front",
+        "head 3 top",
+        "head 3 front",
+        "head 3 right",
+        "head 3 left",
+        "head 3 bottom"
+      ],
+      "rects": [
+        [
+          0,
+          18,
+          20,
+          26
+        ]
+      ],
+      "show": [
+        "head 2 top",
+        "head 2 right",
+        "head 2 front",
+        "head 2 left",
+        "head 3 top",
+        "head 3 bottom",
+        "head 3 right",
+        "head 3 front",
+        "head 3 left",
+        "right front leg front"
+      ]
+    }
+  ]
+}

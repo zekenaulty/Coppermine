@@ -1,0 +1,57 @@
+{
+  "asset": "minecraft:entity/enderman/enderman_eyes",
+  "name": "Enderman Eyes",
+  "family": "creatures.monsters",
+  "materials": [
+    "crystal"
+  ],
+  "identity": "A pair of narrow, glowing Enderman eye slits used as a creature overlay on the head, positioned side by side with a small gap and no other features.",
+  "art_direction": {
+    "composition": "Two tiny horizontal eye bars with a bright core and darker magenta-violet edging, floating alone on a transparent field. The design is minimal and symmetrical, meant to read instantly at a distance on the Enderman face.",
+    "palette": "Hot pink-lavender light against a deep purple-magenta accent, with a strong luminous contrast and no surrounding body colour.",
+    "details": "Each eye is a short rectangular slit with a brighter center and slightly darker lower edge, keeping the expression sharp and eerie. The rest of the sprite stays empty so the layer can sit cleanly over the base head.",
+    "character": "Alien, watchful, and unnervingly bright; the eyes feel like contained light rather than painted markings.",
+    "glow": "Make the slits read as self-lit crystal light, crisp at the edges and strongest in the middle.",
+    "silhouette": "Keep both eyes small, level, and evenly spaced, with no extra marks or thickness beyond the two bars."
+  },
+  "preserve": [
+    "Two separate horizontal eye slits.",
+    "Small gap between the eyes.",
+    "Transparent empty space everywhere else.",
+    "Use as an overlay on the Enderman head only."
+  ],
+  "avoid": [
+    "Adding pupils, lids, brows, or any extra facial features.",
+    "Turning the eyes into a mask, goggles, or a full face texture.",
+    "Adding body paint or any marks outside the two slits."
+  ],
+  "faces": {
+    "minecraft:entity/enderman/enderman_eyes": {
+      "part": "eye slit pair",
+      "direction": "Two tiny horizontal luminous slits, each a compact magenta-violet bar with a brighter pink-lavender center and a slightly darker lower edge, separated by a small transparent gap; no other pixels are painted. By part: head: Only the head overlay’s eyes are painted here: a pair of glowing, narrow horizontal slits in vivid pink-violet tones, with the rest left empty."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "2ec2395b9e86e548e7890984b4a677b915477fecea41dc8583bf79379575461f",
+    "suggested_materials": [
+      "glow_crystal"
+    ],
+    "generated": {
+      "family": "e5f8ce66c0d19993ab67e25ae679d3c9b92c2316490b7370b577fd016e8489f1",
+      "materials": "96a6d31d28f715d7ac8a4eb0cc07f36bda0b7d4408f6d1bf33c989a85c62cbc8",
+      "identity": "41150d5efdb63ef5fd180c94ae37250529c4069342a3d4ddfe21220c204576c3",
+      "art_direction": "b87c466e12139f6cee978c1a8119c143bcbf604b519712903654efe2dbab7b76",
+      "preserve": "e108dc8c5003c7afeec4679e9905e6a7bd6c35cb0a65ce7c6201c9ad854d9152",
+      "avoid": "19ec3f367cc6efd9fea80451c3b9c9934fb35804d5f35ef5e8ec0f24e4ce8744",
+      "faces": "d49a38adf349ca9b6364a52ccb712c9428052e2ebd227b4631173ada895140c6",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

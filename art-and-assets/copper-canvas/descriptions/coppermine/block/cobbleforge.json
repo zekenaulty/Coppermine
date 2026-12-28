@@ -1,0 +1,61 @@
+{
+  "asset": "coppermine:block/cobbleforge",
+  "name": "Cobbleforge",
+  "family": "machinery.coppermine",
+  "materials": [
+    "stone",
+    "copper",
+    "forged_iron",
+    "andesite_alloy"
+  ],
+  "identity": "A compact cobbleforge block: a rough, iron-banded stone machine face with dark stone chunks, coppery inserts and a few soot-warmed seams. It reads as a sturdy frontier forge block rather than a plain masonry block, with no openings or moving parts shown on this texture.",
+  "art_direction": {
+    "composition": "Build a dense irregular mosaic of chipped stone blocks crossed by dark metal braces and corner fragments, with the largest shapes locked into a heavy central mass. Let the layout feel mechanically assembled but solid, with no repeated brick course and no hollow spaces.",
+    "palette": "Cool grey stone, charcoal iron, muted blue-grey alloy, and small accents of warm copper and rusted brown. Keep the overall value mid-dark with a few pale chips and bright edge catches.",
+    "details": "Use angular fractured stone facets, thin hammered-metal seams, and tiny rivet-like highlights where metal meets stone. Add a few warm oxidised notes in recesses, but keep the surface mostly matte and utilitarian.",
+    "character": "Heavy, practical, and workshop-worn, like a forge block that has been patched from salvaged parts. It should feel engineered and heat-used without looking ornate.",
+    "surface_rhythm": "Break the face into clustered shard-like planes so the block feels rough-hewn yet deliberately assembled.",
+    "wear": "Emphasise worn edges, faint soot darkening, and small chips on the metal borders rather than deep damage."
+  },
+  "preserve": [
+    "Single block texture with an irregular forged-stone face.",
+    "Rough stone chunks dominate the silhouette, with metal and copper pieces embedded between them.",
+    "No openings, grates, handles, windows, or visible moving components.",
+    "Keep the texture readable as a compact workstation/forge machine block."
+  ],
+  "avoid": [
+    "Do not turn it into neat brick masonry or a smooth polished metal plate.",
+    "Do not add flames, vents, glowing seams, or any new functional port.",
+    "Avoid symmetrical ornament or decorative carving."
+  ],
+  "faces": {
+    "coppermine:block/cobbleforge": {
+      "part": "The whole block face: an uneven assembly of dark cobbles and slate-like slabs with scattered copper inserts and iron-dark joins.",
+      "direction": "Paint it as the visible block surface, with the largest stone fragments interlocked across the face and thinner metal seams tracing between them. Keep the copper accents small and intermittent, as if they are braces or plugs rather than a separate panel."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The exact in-world function is unclear; the texture suggests a forge-related machine or block, but not a specific interface.",
+    "Some lighter bluish-grey areas may be alloy or weathered stone rather than a distinct material."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "df7dd1fcedbf60d189e2953544d713d7604db9815bf060dcb8d6a0c407122409",
+    "suggested_materials": [],
+    "generated": {
+      "family": "da35141abd735555f698d6fca75fff7fe2615fcd730cae3d5114a3c84e6b8473",
+      "materials": "fa5f7d9e1231962f49de98cb6bbe686dadf1aee5b60ca785163f832ec12f051d",
+      "identity": "fd5691165dca6a14c23cbe25fb73c4886269fa5382b043f09500c154e7592a83",
+      "art_direction": "339032a46b9cb35361a4202ac4f1af39f49e572a3c6fc598d3e020841342132d",
+      "preserve": "e520201ad4f09645661681b467711b370c6d91f9f89e54a3f75cfe2f2427b469",
+      "avoid": "667b2c25ffbe19bab52e18841907ce7ad7042d9dcb45d574c681d37bf52e32af",
+      "faces": "89c247c7a56a737f68c5894b4aacff22cb58bb7ead60c411a771fe23f04c45ab",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "bf68e688bc537152d8f44c5723a7f6c0b92d0f23ba2fe29354ebc0032f6fe1e2"
+    }
+  }
+}

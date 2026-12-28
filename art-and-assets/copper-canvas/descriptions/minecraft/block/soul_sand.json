@@ -1,0 +1,55 @@
+{
+  "asset": "minecraft:block/soul_sand",
+  "name": "Soul Sand",
+  "family": "terrain.soil",
+  "materials": [
+    "netherrack",
+    "soil"
+  ],
+  "identity": "Soul sand is a single full block of dark, porous nether soil with an uneven pocked surface and no openings or fittings. Its silhouette stays a plain cube, read only through the mottled pits and raised clumps across the face.",
+  "art_direction": {
+    "composition": "Build a dense, irregular field of shallow depressions and soft mounds that repeat as a natural ground surface rather than a constructed block. Keep the texture mostly flat-toned, with the surface broken by chunky dark patches and a few lighter worn islands.",
+    "palette": "Deep umber, smoky brown, and warm dark sepia with muted tan highlights in the raised soil and lighter pitted spots.",
+    "details": "Use bold, simple shadow masses to suggest hollows between clumps, then soften them with granular, earthy transitions. Keep the surface busy but not shiny, with a dry, compacted feel and no visible seams, hardware, or directional patterning.",
+    "character": "Ancient and heavy, like scorched earth that has sunk and hardened in place. It should feel gritty, solemn, and slightly eerie rather than crumbly or sandy.",
+    "surface_rhythm": "Vary the pockmarks and clumps enough to avoid a tiled look, but keep the block readable as a consistent soil surface.",
+    "lighting": "Use even neutral light with only small local contact shadows inside pits and under ridges."
+  },
+  "preserve": [
+    "A single solid cube with no holes, openings, or attached parts.",
+    "The dark mottled soul-sand surface with its uneven pitted texture.",
+    "No borders, labels, or decorative elements."
+  ],
+  "avoid": [
+    "Any wood grain, stone brick courses, or metallic fittings.",
+    "Smooth, polished, or wet-looking surfaces.",
+    "Large high-contrast cracks that would make it read as broken rock."
+  ],
+  "faces": {
+    "minecraft:block/soul_sand": {
+      "part": "full block face",
+      "direction": "A pitted, irregular soil surface made of dark brown clumps and shallow hollowed patches, with lighter worn blotches scattered through the middle and no separate hardware or opening."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "d1d8ea929e06aa0a42281f89effd23389d703fed3f320e4d510cff6c29bdf64c",
+    "suggested_materials": [],
+    "generated": {
+      "family": "117ed0fb8f54d5f97e062c0ec44acddb84a4f9d2d3d0f55b84d130f6113f814e",
+      "materials": "857b9d47cf2451eb1802602669e94049666d2215dab3e3e11b3547bf16e65ae7",
+      "identity": "9956e68468288d824543ea2808e76169e754ef636ea9b0b3d3dd2a795fbefd40",
+      "art_direction": "fa4a56027d307049cafdc7fcfb0d968cb269c14ca562143c52d18e2a5aba1c8d",
+      "preserve": "5458d32f9c62bc26ecaaac6dceb46a07fad9be382f131148612dacef33e4c799",
+      "avoid": "c23edeb10f0d6b93d96502cf82572db814acbde3282bb763904b0de2e8dce430",
+      "faces": "5b7237a75890e99ae0bb866bffe54863fd370cb46e8c5868a1acf7018f90eac1",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

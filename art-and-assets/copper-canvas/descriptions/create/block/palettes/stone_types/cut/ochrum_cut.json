@@ -1,0 +1,56 @@
+{
+  "asset": "create:block/palettes/stone_types/cut/ochrum_cut",
+  "name": "Ochrum Cut",
+  "family": "architecture.masonry",
+  "materials": [
+    "stone"
+  ],
+  "identity": "A cut ochrum stone block: a single solid cube with no openings, fittings, or separate parts, meant to read as dressed mineral stone from every angle. Its surface is a flat repeating atlas tile for all six faces, so the block should feel continuous and recognisable as a cut stone variant.",
+  "art_direction": {
+    "composition": "Keep the block’s form perfectly plain and cubic, with only shallow faceted surface variation and subtle stone planes. Paint it as a dressed mineral surface rather than rough ore, with quiet large patches and no strong seams or ornament.",
+    "palette": "Warm ochrum tones of dusty ochre, tan, and muted clay-brown, with slightly darker amber-brown patches for depth and a few softer sunlit midtones. The overall effect should be earthy, dry, and stone-like rather than metallic or sandy.",
+    "details": "Use broad, softly angular stone facets and irregular blocky mottling that suggest cut rock. Keep the texture calm and repetitive, with only gentle tonal shifts and minimal fracture suggestion.",
+    "character": "Dry, ancient, and practical, like a quarry block worn smooth by handling but still clearly dressed stone.",
+    "surface_rhythm": "Let the mottling drift in quiet clusters rather than forming obvious veins or spots.",
+    "finish": "Use matte, chalky shading with restrained contrast and no sheen."
+  },
+  "preserve": [
+    "Single solid cube with the same cut-stone material on every face.",
+    "No openings, holes, ports, hardware, or decorative insets.",
+    "Readability as a cut ochrum stone block rather than loose soil or raw ore."
+  ],
+  "avoid": [
+    "Metallic shine or crystal sparkle.",
+    "Brick joints, carved trim, or repeating tile motifs.",
+    "Strong cracks, large cavities, or biome-variant tinting."
+  ],
+  "faces": {
+    "create:block/palettes/stone_types/cut/ochrum_cut": {
+      "part": "full cube atlas",
+      "direction": "A single continuous ochrum stone surface fills the entire tile for all six cube faces, with soft blocky patches and gentle plane changes across the face. The sprite shows only the stone material itself, with no openings, seams, or attached features."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The sprite is very subtle and may rely mostly on small value shifts rather than clearly separated stones."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "de5074be5c9c8f4aacf166c3444e6fd7d19f517f0d4f5d1f37bedfae0a78ccc5",
+    "suggested_materials": [],
+    "generated": {
+      "family": "87b90911a81fefaedf4db215bb65e87d301d5122c4a7e013a3279aef77b72022",
+      "materials": "055ef6a5030cff1d5ab2e6a20bebad1cbc2e59179318e9d5b78d9f1140ac1360",
+      "identity": "569c265b145b18af4afbcf8400a7e0406445b000a43118ec76ae1a31a5586dc7",
+      "art_direction": "3c760d69fe8297a06314457edc39942f54231d55b70aed23ff62cc35db2e9f6e",
+      "preserve": "f259702fe0129ab916d7b3718b4314ec4a69e0b82b9b125843b35452d399729b",
+      "avoid": "d655e66dc072ff6e7e52a69e51e714fc33a42bc30d12b5a5142f1fe834cc0e03",
+      "faces": "ea72bf7b6e168ec3b951b8cbc5c774ce55745b84723e973d10594060dd7f236c",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "5e5edc7718c435052503f9a8f960321e8c1ea9f3f2a8ca31f78a634e8c328b69"
+    }
+  }
+}

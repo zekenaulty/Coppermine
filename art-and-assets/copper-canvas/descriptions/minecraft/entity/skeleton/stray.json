@@ -1,0 +1,61 @@
+{
+  "asset": "minecraft:entity/skeleton/stray",
+  "name": "Stray",
+  "family": "creatures.monsters",
+  "materials": [
+    "bone",
+    "ice",
+    "organic"
+  ],
+  "identity": "A stray skeleton’s skin, including the skull, ribcage torso, thin arms, and thin legs in the standard humanoid layout. The head carries an icy hood-like cap with a dangling chin strip, and the body reads as a pale winter-worn undead frame.",
+  "art_direction": {
+    "composition": "Paint it as a cold, desaturated undead creature with chalky bone plates and frost-laced cloth-like wrapping motifs, keeping the recognisable skeleton proportions and the stray’s bundled head silhouette. Use broad cool shadows and broken highlight strokes to make it feel frozen and weathered rather than warm or fleshy.",
+    "palette": "Pale blue-grey, grey-green bone, frosted silver, and faint icy white highlights with deeper slate shadows in the hollows.",
+    "details": "The head is mostly bone-faced but wrapped by a ragged icy covering that leaves the skull shape readable, with a small hanging strip under the chin. The torso, arms, and legs stay slim and skeletal, with the limbs mostly bare bone and the body carrying only a modest central covering.",
+    "character": "Cold, brittle, and wind-scoured, like an undead hunter preserved by winter. The finish should feel quiet and eerie, not grotesque.",
+    "surface_treatment": "Use matte, frosty shading with soft mineral variation and a few sharper pale ridges on exposed bone edges.",
+    "silhouette": "Preserve the narrow skull, thin ribs, and spindly limbs so it reads instantly as a stray skeleton.",
+    "head_wrapping": "Keep the icy hood/cap shape and chin drape distinct from the bone face, like frozen cloth or packed frost."
+  },
+  "preserve": [
+    "Humanoid skeleton proportions with a square skull, thin ribcage body, long narrow limbs, and the stray’s winter hood silhouette.",
+    "The head covering and dangling lower strip must remain where the original places them, and the body cannot gain new gear or openings.",
+    "All four limb parts and the torso must remain readable as separate unfolded skin parts."
+  ],
+  "avoid": [
+    "Adding new clothing pieces, weapons, straps, or extra markings not present in the sprite.",
+    "Turning the head covering into a full helmet or masking the skeleton face completely.",
+    "Making the model fleshy, armored, or oversized."
+  ],
+  "faces": {
+    "minecraft:entity/skeleton/stray": {
+      "part": "head",
+      "direction": "A square skull with a pale frosted cap over the top and sides, plus a small hanging chin strip below the jaw; the face remains bone-like with cool grey-blue shading and no extra openings. By part: head: The skull is wrapped by a frosty hood-like covering with a dangling chin strip, while the exposed face remains a stark bone skull; left leg + right leg: Both legs are slim bare bone limbs with cold pale shading and no footwear or armor; body: The torso is a narrow skeletal ribcage with a restrained icy covering on the center of the chest and back; left arm + right arm: Both arms are thin bare bone limbs, painted simply and evenly to keep the skeleton silhouette clear."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The exact material of the head covering is ambiguous; it reads best as icy cloth or frost-packed fabric rather than a hard object."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "75d907e19811b6a443afe5a1c8499a750e84f6904fd0683fbd73131b55f5a833",
+    "suggested_materials": [
+      "frost cloth"
+    ],
+    "generated": {
+      "family": "e5f8ce66c0d19993ab67e25ae679d3c9b92c2316490b7370b577fd016e8489f1",
+      "materials": "9d6282e987b22cc8952c9cdbc77aba5d0254c1101682438858867081368bba06",
+      "identity": "648e6eda5662d7a984e2f9f84e215f73360026f017708ae899db194c872effb4",
+      "art_direction": "264b652716934cb72eb493826b5fc775c2eb636fc0aeb05dcf547cba9cb5437c",
+      "preserve": "bf523e34a011ed8e3218ad7777cffe464bcff2e5ac4bc104519846793ac66427",
+      "avoid": "76fc4fd611542aba47128662de2f1768076cba623c56ffb45e0c101e39968404",
+      "faces": "3af0785f882bf9cc40d8c0a4bb4b850117f7d405eb5861d750185739f5b76c25",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "7e3daa75eea62483622e38790d3c5f219aa5077fe7be0f30e4138ca8c5fa9280"
+    }
+  }
+}

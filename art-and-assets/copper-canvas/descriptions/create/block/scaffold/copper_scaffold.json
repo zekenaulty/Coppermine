@@ -1,0 +1,55 @@
+{
+  "asset": "create:block/scaffold/copper_scaffold",
+  "name": "Copper Scaffold",
+  "family": "architecture.metal",
+  "materials": [
+    "copper"
+  ],
+  "identity": "A copper scaffold block with a simple open lattice of horizontal copper rails and vertical posts, repeating as a single all-around texture. The silhouette is a square framed grid with clear open gaps between the bars.",
+  "art_direction": {
+    "composition": "Keep the scaffold as a flat, orthographic lattice: thick copper bands across the top and bottom, a central band with repeating cut-out gaps, and vertical supports at the sides. Preserve the blocky symmetry and the open negative space that makes it read as scaffold rather than a solid crate.",
+    "palette": "Warm salmon copper with peach highlights, slightly darker copper in recesses, and sparse turquoise verdigris in seams if desired. Use bold shadow blocks under overlaps and keep the surface luminous but restrained.",
+    "details": "Paint the rails as rolled copper with crisp edge wear and simple chamfers, letting darker linework mark each overlap. The open gaps should stay empty and clean, with no extra hardware, labels, or decorative patterning.",
+    "character": "Sturdy industrial copperwork, practical and hand-finished, with a bright frontier-machinery feel rather than ornate metalwork.",
+    "surface_treatment": "Use subtle brushed or hammered variation across each bar so the scaffold feels made of separate metal members.",
+    "lighting": "Keep lighting even and flat, with only small local shadows where rails cross or tuck behind one another."
+  },
+  "preserve": [
+    "Single 16x16 all-around scaffold texture applied to every face.",
+    "Open lattice structure with horizontal bars and vertical side supports.",
+    "Symmetrical, blocky scaffold silhouette with central cut-outs.",
+    "Copper material and metal scaffold identity."
+  ],
+  "avoid": [
+    "Adding extra openings, fittings, hooks, bolts, or joints not present in the original layout.",
+    "Turning the scaffold into a solid panel or a decorative grate with a different silhouette.",
+    "Using wood, cloth, stone, or other mixed materials."
+  ],
+  "faces": {
+    "create:block/scaffold/copper_scaffold": {
+      "part": "full scaffold wrap",
+      "direction": "A copper lattice spans the square sprite with thick horizontal rails at the top, middle, and bottom, plus narrow vertical supports at the sides. The center is mostly open gaps, with copper members crossing through as simple rectangular bars and no extra fixtures."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "c78ad972d3ad0b9701e27323eb0991c2d9edcc944b4c4b82e2138ea8a4995636",
+    "suggested_materials": [],
+    "generated": {
+      "family": "23e1e3d8a77796d09f8c1cee376379cdc5aad19d13283131117c67701db738ed",
+      "materials": "82ebc6ebc158ec3750ae434f3e5405d72f48ab4f25f5648e33bd646acd54bc2e",
+      "identity": "de0b3ea1fe8f07e09b0f952b8f1d62754c941bd766fa55f4b3a2f5cbdaf36ad5",
+      "art_direction": "1ca2878845a6136f03a173bfd7cafc9508ca7af55333b7dad8bd295370650b9a",
+      "preserve": "ae99b54fbae0421ec14a9f73f0d24222df71efaea241303c67427f9857ae69bc",
+      "avoid": "bad6eaa29389d5b11e2689c23e2ee398e3bb3dcb64647f26ac342e2335d6e1e1",
+      "faces": "c3646f4bcfbf8cf89a66ec553a93c79355ede601865cecf728ad13b286952814",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

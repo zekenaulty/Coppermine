@@ -1,0 +1,58 @@
+{
+  "asset": "create:block/ladder_brass_hoop",
+  "name": "Ladder Brass Hoop",
+  "family": "machinery.create",
+  "materials": [
+    "brass"
+  ],
+  "identity": "A brass-hooped ladder: a vertical ladder body with a narrow brass rail and two prominent circular hoop elements near the right edge, read as a climbable mechanical ladder piece.",
+  "art_direction": {
+    "composition": "Keep the ladder as a slim vertical strip with a bright brass rim on the right and the hoop segments grouped near the upper and lower thirds. Preserve the flat atlas layout with transparent empty space around the drawn parts.",
+    "palette": "Warm polished brass against a vivid magenta placeholder transparency, with lighter yellow highlights and a darker brownish brass shadow where the hoops overlap the ladder edge.",
+    "details": "Paint the ladder surface as a clean mechanical strip with crisp chamfered edges and small contact wear on the brass. Let the hoop pieces read as rounded bands clipped by the atlas layout, with compact shadow shapes and no extra fittings.",
+    "character": "Precise, sturdy, and slightly ornamental, like a compact factory rung with decorative brass hardware.",
+    "surface_treatment": "Use bright edge catches on the brass and a muted midtone body so the hoops remain readable at a glance.",
+    "shadow_language": "Keep shadows limited to a couple of bold shapes under overlaps and inside the hoop bends."
+  },
+  "preserve": [
+    "Vertical ladder body positioned as a narrow strip along the right side of the sprite.",
+    "Two hoop elements placed near the upper and lower sections of that strip.",
+    "Transparent empty space outside the drawn ladder parts.",
+    "The atlas-style separation of ladder body and hoop pieces."
+  ],
+  "avoid": [
+    "Adding extra rungs, bolts, sockets, handles, or attachment points not present in the sprite.",
+    "Turning the hoops into full rings with extra mechanical assemblies.",
+    "Filling the empty transparency with background or scenery."
+  ],
+  "faces": {
+    "create:block/ladder_brass_hoop": {
+      "part": "ladder body strip",
+      "direction": "A tall narrow brass-painted ladder section running vertically, with the body occupying the rightmost band and clear empty space to its left; it should look like the main climb surface rather than a full framed object."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The sprite reads as a magenta transparency placeholder in the provided image; the finished pack should likely replace that with true transparency.",
+    "The exact 3D relationship of the hoop pieces to the ladder body is stylized by the atlas and may need model verification."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "55d36b75f445482007bbbb8ae606bf97c8bcb8ccab32e121a6f9d90c6b5da688",
+    "suggested_materials": [],
+    "generated": {
+      "family": "61fc734af76956d332587ffa16d1e4a9541cfec0fa2f5eff9505e5b03370f584",
+      "materials": "8e17127ace5be44abcf90870ed40934c3e5f85ecca742b29004be4ab85bfca07",
+      "identity": "0e92ac92c155d1740399604106a7fe8986e09960c1ae8934de35a1c412598b3c",
+      "art_direction": "1f13ac866f6fd9e813d5c8010ee84085ac5b1899c3607f001048e8c76e865069",
+      "preserve": "bc40c1b6252f9b3ab3c2eb8aa8e2c80d0d45ddfb7be01ed8ba0c0a2c1ffbdb58",
+      "avoid": "e2903ee5fc67ff8c8bb6498d8169d3cfa2f7550d859c164d1ea9a11ad2854757",
+      "faces": "bde43e2e1da66de088c9e88679126510038ed1a238fcfe2985ecd20d079fb60f",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "56065cc2e74b685e1aef00852c327203a27ff96020de5ad87ae8b502a7f5fc25"
+    }
+  }
+}

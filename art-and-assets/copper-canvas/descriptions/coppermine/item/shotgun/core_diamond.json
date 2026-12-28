@@ -1,0 +1,51 @@
+{
+  "asset": "coppermine:item/shotgun/core_diamond",
+  "name": "Core Diamond",
+  "family": "items.materials",
+  "materials": [
+    "crystal"
+  ],
+  "identity": "A small faceted diamond core for a shotgun, shown as three separated cyan-glowing shard shapes on transparent space. It reads as an inset gem component rather than a full object, with no frame or added hardware.",
+  "art_direction": {
+    "composition": "Keep the sprite sparse and floating, with the three shard clusters placed exactly where they appear and each one painted as a crisp faceted gem fragment. Use strong empty space around them so the object feels like a precise component cut from a larger mechanism.",
+    "palette": "Bright aqua and pale cyan with a few white-hot highlights, against full transparency. Keep the tones luminous and jewel-like, with only slight cool shading inside each fragment.",
+    "details": "Paint each fragment as translucent crystal with sharp edges, tiny stepped facets, and a clean bright rim. The largest piece is a vertical L-like shard at lower left, with two smaller broken shard marks near the upper middle and upper right.",
+    "character": "Precise, high-tech, and slightly magical, like a contained energy core made from cut gemstone. It should feel lightweight and valuable, not heavy or metallic.",
+    "rendering": "Use crisp contour lines and small internal facet breaks, but keep the overall silhouette simple and readable at inventory scale."
+  },
+  "preserve": [
+    "Three separate shard groups exactly as laid out on the sprite: one larger lower-left fragment, one small central-upper fragment, and one small upper-right fragment.",
+    "Transparent empty space everywhere else; no frame, no handle, no socket, no extra gems, and no connecting bridge between the shards."
+  ],
+  "avoid": [
+    "Any solid background or magenta fill.",
+    "Adding metal casing, mechanical fittings, or additional crystal pieces."
+  ],
+  "faces": {
+    "coppermine:item/shotgun/core_diamond": {
+      "part": "inventory icon front view",
+      "direction": "the lower-left fragment, painted as the main crystal shard with a vertical stem and short top arm"
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "12dc62de2cedcbdf83c767fde9067223b79b9c919f8dc8d0cdafe84a29935370",
+    "suggested_materials": [],
+    "generated": {
+      "family": "e88d53dd0f2c744db39f1e1f78b4f431256ef1acdae1b6a531a5ed8beca21e29",
+      "materials": "96a6d31d28f715d7ac8a4eb0cc07f36bda0b7d4408f6d1bf33c989a85c62cbc8",
+      "identity": "d0143f385e38fabc49d4670020608bb059106b8dd356d5d1c6b11f7fafc2ae32",
+      "art_direction": "1eda147b16f6fd912d1cd08ce71b778e57f7a9999bae1aff56d0c4d1886a9eb5",
+      "preserve": "fc3356ff1eac78141fc377ff3a3c0cb474ee7b0dfa0e41f684e236c8f6aefb24",
+      "avoid": "79a8a863799b57336bd5cfa2be475b9cb2ea581347cae9d9b0f4b3c37a8fce19",
+      "faces": "ee490b2ca71f62fc50ce77c707cb9dd576f6322822455675e70237d460e045b2",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

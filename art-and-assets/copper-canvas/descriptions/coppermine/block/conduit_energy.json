@@ -1,0 +1,61 @@
+{
+  "asset": "coppermine:block/conduit_energy",
+  "name": "Conduit Energy",
+  "family": "effects.overlay",
+  "materials": [
+    "copper",
+    "crystal",
+    "glass"
+  ],
+  "identity": "A tall, narrow conduit energy strip made of stacked vertical bands with a central bright seam and darker enclosing edges. It reads as a single upright energy element with no openings, fittings or separate moving parts.",
+  "art_direction": {
+    "composition": "Keep the composition as one uninterrupted vertical column filling the full 16x96 sprite, with alternating luminous bands and thin darker separators. Let the center feel most active and the edges slightly contained, so the shape stays readable as a power conduit.",
+    "palette": "Use cold aqua, teal and pale cyan light against deeper blue-green shadows, with small coppery warmth only in the structural edges. Keep the value contrast strong enough to read as glowing energy, but not as a bloom or halo beyond the sprite.",
+    "details": "Paint the strip as layered translucent energy slats or pulses, with crisp vertical rhythm and slight variation from band to band. The surface should feel glassy and electrical, with fine inner streaks and a few brighter nodes, but no symbols or mechanical hardware.",
+    "character": "Precise, contained, and faintly arcane, like a machine current held inside a narrow crystal channel. It should feel alive without looking flame-like or organic.",
+    "lighting": "Make the brightest light live inside the central bands only, with no spill outside the strip.",
+    "surface": "Use slim repeating facets and subtle streaking to suggest motion through the column while preserving a clean atlas-friendly silhouette."
+  },
+  "preserve": [
+    "One tall 16x96 vertical strip.",
+    "A centered bright energy channel with darker borders.",
+    "No openings, ports, hinges, or attached hardware.",
+    "Clean straight edges and uninterrupted full-height silhouette."
+  ],
+  "avoid": [
+    "Halo or glow extending beyond the object silhouette.",
+    "Organic tendrils, flames, or smoke.",
+    "Readable text, runes, or emblem shapes."
+  ],
+  "faces": {
+    "coppermine:block/conduit_energy": {
+      "part": "north",
+      "direction": "north-facing energy strip"
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The exact in-world use of the conduit energy is unclear from the sprite alone."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "226aae7ccb2ad24ca663bf98c5f6350091d7dedbdee2afdc2286ae38af827633",
+    "suggested_materials": [
+      "aether"
+    ],
+    "generated": {
+      "family": "cdf8029dbf584b6200a824c8edf254fcf0668eb1da350fb4df05a9d22d11487d",
+      "materials": "411a92e38a993ae7d155294615dd1c464d4070ced31d81a927ecec19383790d4",
+      "identity": "7a98c2b94bf9acddb7d9991d820097e4d9cb1393263d5fc9c5a1fb0fc5d5fdc6",
+      "art_direction": "3eeac1c50b278588572e1e03637163c5d33f7f874030a867243a810a94c269df",
+      "preserve": "b35363d63236ed803217d68be85b5c542a249c0ca9a5d12eccf526b3ed806f64",
+      "avoid": "41d60438904400930d6e9d6f220e78aaed9489b077177c79a6088f44891d41f9",
+      "faces": "4a65a440c4f86e44a40e9eda0265feaf5bb76b9218f24899bad1ba83fbea2aab",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "759287f0dc254ac89e6a54278cedc4eaa60faaff4b3d8be218e936a0e2ea8d6f"
+    }
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "asset": "minecraft:entity/fish/tropical_b_pattern_6",
+  "name": "Tropical B Pattern 6",
+  "family": "creatures.beasts",
+  "materials": [
+    "organic"
+  ],
+  "identity": "A tropical fish pattern layer for a small fish, laid out as separate painted regions for the top fin, tail, body, and bottom fin. It is a flat, cut-out skin overlay with no other openings or fittings, meant to read as the fish’s patterned markings at a glance.",
+  "art_direction": {
+    "composition": "Use a light, airy pattern of white and pale grey patches on the fish’s fin and body regions, with the marks broken into a few compact angular shapes rather than a full fill. Keep the overlay sparse and readable, letting the underlying fish show through everywhere the layer is not painted.",
+    "palette": "Mostly bright white with cool pale grey accents, softened slightly so the pattern feels painted rather than starkly digital.",
+    "details": "The top fin is a tiny bright white patch, the tail is a short stepped white-and-grey marking, the body carries the largest broken pale marking, and the bottom fin is a small white stroke. Keep each region isolated to its own part of the creature skin and preserve the simple fish-readable silhouette of the overlay.",
+    "character": "Clean, bright, and lightly ornamental, like a small reef fish marking picked out in chalky enamel.",
+    "surface_finish": "Give the marks crisp edges with a hand-painted softness inside each patch, using only slight tonal variation.",
+    "readability": "Make the pattern instantly legible on a tiny fish body, with the tail and fins clearly distinct from the body marking."
+  },
+  "preserve": [
+    "The texture is an alpha cut-out layer, not a solid block.",
+    "Separate painted regions for top fin, tail, body, and bottom fin must remain in their original places.",
+    "The pattern stays simple, sparse, and fish-recognisable."
+  ],
+  "avoid": [
+    "Adding any new fins, eyes, stripes, spots, or body parts.",
+    "Turning the overlay into a full-body repaint or filling the empty space."
+  ],
+  "faces": {
+    "minecraft:entity/fish/tropical_b_pattern_6": {
+      "part": "top fin mark",
+      "direction": "A tiny isolated white marking for the fish’s top fin region, compact and bright with no extra structure beyond the small fin-shaped patch. By part: top fin: The top fin is a small bright white accent, a compact fin marking with a clean edge and no internal detail beyond its tiny shape; tail: The tail is a short stepped marking in white and pale grey, slightly layered to suggest movement across the tail region; body: The body is the main pale marking, a broken white-and-grey patch that reads as the fish’s central pattern without covering the whole body; bottom fin: The bottom fin is a tiny white stroke, a minimal lower-fin accent that stays narrow and separate.",
+      "tint": true
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "5ccc1e8caab0fe77571a2e15e72271621b7c9865c0bd6c1f554ed3dec5d113c6",
+    "suggested_materials": [
+      "none"
+    ],
+    "generated": {
+      "family": "a4d1af5678d290dd9740c18ac9340239288fc545c1303b06f291c5569d5febd5",
+      "materials": "2ad15e2361d7e15e21eea0c46223c7ed112e77afa6196affed26e0d8bd363dc7",
+      "identity": "bcccf89461cea4a49ef1a42594079c30668d7821a91e3c132e8d58e10110dcdb",
+      "art_direction": "32ed91e8515bd0f205c9c2326788c89b7c8f834c161e53d27ab3dae3ed3b3cb4",
+      "preserve": "ade0a96e23cd14352ac05d1ba3580271601e9a89ea10bcfeefeba9139511c15f",
+      "avoid": "71d7f19bda35067f1e379ab6e3486d7a103fd7f4064f73e5ae7a1282f2cc1dc3",
+      "faces": "becda76561688ab3bd8cdbbcb4c7bc8dff84e2ff0f2757fccc718149bfe4b714",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}
