@@ -1,0 +1,629 @@
+[
+  {
+    "label": "before-ingot",
+    "tick": 1275,
+    "offer": "netherite_ingot",
+    "seen": {
+      "own-netherite_ingot": false,
+      "offer-netherite_ingot": false,
+      "own-netherite_sheet": false,
+      "offer-netherite_sheet": false
+    },
+    "messages": [
+      "Obtain your first Netherite Ingot."
+    ],
+    "wallet": 160,
+    "xpPaid": 0,
+    "items": {},
+    "removed": {}
+  },
+  {
+    "label": "before-sheet",
+    "tick": 1294,
+    "offer": "netherite_sheet",
+    "seen": {
+      "own-netherite_ingot": false,
+      "offer-netherite_ingot": false,
+      "own-netherite_sheet": false,
+      "offer-netherite_sheet": false
+    },
+    "messages": [
+      "Obtain your first Netherite Sheet."
+    ],
+    "wallet": 160,
+    "xpPaid": 0,
+    "items": {},
+    "removed": {}
+  },
+  {
+    "label": "crossed",
+    "tick": 1576,
+    "position": [
+      12.5,
+      70.0,
+      -13.5
+    ],
+    "debris": 0
+  },
+  {
+    "label": "extracted",
+    "tick": 2615,
+    "block": [
+      2,
+      15,
+      -29
+    ],
+    "before": 2466,
+    "after": 2582,
+    "wear": 1,
+    "loose": 1,
+    "allStorage": 1
+  },
+  {
+    "label": "extracted",
+    "tick": 2946,
+    "block": [
+      34,
+      16,
+      -33
+    ],
+    "before": 2793,
+    "after": 2912,
+    "wear": 2,
+    "loose": 2,
+    "allStorage": 2
+  },
+  {
+    "label": "extracted",
+    "tick": 3113,
+    "block": [
+      -15,
+      15,
+      -26
+    ],
+    "before": 2960,
+    "after": 3079,
+    "wear": 3,
+    "loose": 3,
+    "allStorage": 3
+  },
+  {
+    "label": "extracted",
+    "tick": 3280,
+    "block": [
+      4,
+      13,
+      -45
+    ],
+    "before": 3127,
+    "after": 3246,
+    "wear": 4,
+    "loose": 4,
+    "allStorage": 4
+  },
+  {
+    "label": "smelt",
+    "tick": 4337,
+    "scrap": 4,
+    "debris": 0,
+    "wallet": 170,
+    "stock": {
+      "minecraft:written_book": 1,
+      "minecraft:flint_and_steel": 1,
+      "minecraft:diamond_pickaxe": 1,
+      "minecraft:netherite_scrap": 4,
+      "coppermine:clockwork_boots": 1,
+      "coppermine:clockwork_leggings": 1,
+      "coppermine:clockwork_chestplate": 1,
+      "coppermine:clockwork_helmet": 1,
+      "coppermine:work_belt": 1
+    }
+  },
+  {
+    "label": "after-scrap",
+    "tick": 4476,
+    "offer": "netherite_ingot",
+    "seen": {
+      "own-netherite_ingot": false,
+      "offer-netherite_ingot": false,
+      "own-netherite_sheet": false,
+      "offer-netherite_sheet": false
+    },
+    "messages": [
+      "Obtain your first Netherite Ingot."
+    ],
+    "wallet": 170,
+    "xpPaid": 0,
+    "items": {},
+    "removed": {}
+  },
+  {
+    "label": "craft-ingot",
+    "tick": 4636,
+    "grid": {
+      "0": [
+        "minecraft:netherite_ingot",
+        1
+      ],
+      "1": [
+        "minecraft:netherite_scrap",
+        1
+      ],
+      "2": [
+        "minecraft:netherite_scrap",
+        1
+      ],
+      "3": [
+        "minecraft:netherite_scrap",
+        1
+      ],
+      "4": [
+        "minecraft:netherite_scrap",
+        1
+      ],
+      "5": [
+        "minecraft:gold_ingot",
+        1
+      ],
+      "6": [
+        "minecraft:gold_ingot",
+        1
+      ],
+      "7": [
+        "minecraft:gold_ingot",
+        1
+      ],
+      "8": [
+        "minecraft:gold_ingot",
+        1
+      ]
+    },
+    "delta": {
+      "minecraft:netherite_ingot": 1
+    },
+    "paid": {
+      "minecraft:netherite_scrap": 4,
+      "minecraft:gold_ingot": 4
+    },
+    "wallet": 170
+  },
+  {
+    "label": "one-ingot",
+    "tick": 4655,
+    "offer": "netherite_sheet",
+    "seen": {
+      "own-netherite_ingot": true,
+      "offer-netherite_ingot": true,
+      "own-netherite_sheet": false,
+      "offer-netherite_sheet": false
+    },
+    "messages": [
+      "Obtain your first Netherite Sheet."
+    ],
+    "wallet": 170,
+    "xpPaid": 0,
+    "items": {},
+    "removed": {}
+  },
+  {
+    "label": "second-ingot",
+    "tick": 4673,
+    "offer": "netherite_ingot",
+    "seen": {
+      "own-netherite_ingot": true,
+      "offer-netherite_ingot": true,
+      "own-netherite_sheet": false,
+      "offer-netherite_sheet": false
+    },
+    "messages": [
+      "Received 1 × Netherite Ingot for 120 XP. You have 50 XP left."
+    ],
+    "wallet": 170,
+    "xpPaid": 120,
+    "items": {
+      "minecraft:netherite_ingot": 1
+    },
+    "removed": {}
+  },
+  {
+    "label": "on-depot",
+    "tick": 5193,
+    "held": 0,
+    "sheet": 0,
+    "seen": {
+      "own-netherite_ingot": true,
+      "offer-netherite_ingot": true,
+      "own-netherite_sheet": false,
+      "offer-netherite_sheet": false
+    },
+    "depot": {
+      "count": 1,
+      "id": "coppermine:netherite_sheet"
+    },
+    "rpm": -32
+  },
+  {
+    "label": "recovered",
+    "tick": 5213,
+    "loose": 2,
+    "storage": 2,
+    "seen": {
+      "own-netherite_ingot": true,
+      "offer-netherite_ingot": true,
+      "own-netherite_sheet": true,
+      "offer-netherite_sheet": true
+    },
+    "wallet": 50
+  },
+  {
+    "label": "after-retrieval",
+    "tick": 6009,
+    "offer": "netherite_sheet",
+    "seen": {
+      "own-netherite_ingot": true,
+      "offer-netherite_ingot": true,
+      "own-netherite_sheet": true,
+      "offer-netherite_sheet": true
+    },
+    "messages": [
+      "This parcel costs 150 XP. Your balance is 50 XP."
+    ],
+    "wallet": 50,
+    "xpPaid": 0,
+    "items": {},
+    "removed": {}
+  },
+  {
+    "label": "journal-0",
+    "tick": 6017,
+    "bits": "0000000",
+    "claimed": false,
+    "chapter": null
+  },
+  {
+    "label": "craft-fiber",
+    "tick": 6765,
+    "grid": {
+      "0": [
+        "coppermine:fiber_mesh",
+        1
+      ],
+      "1": [
+        "minecraft:stick",
+        1
+      ],
+      "2": [
+        "minecraft:string",
+        1
+      ],
+      "3": [
+        "minecraft:stick",
+        1
+      ],
+      "4": [
+        "minecraft:string",
+        1
+      ],
+      "6": [
+        "minecraft:string",
+        1
+      ],
+      "7": [
+        "minecraft:stick",
+        1
+      ],
+      "8": [
+        "minecraft:string",
+        1
+      ],
+      "9": [
+        "minecraft:stick",
+        1
+      ]
+    },
+    "delta": {
+      "coppermine:fiber_mesh": 1
+    },
+    "paid": {
+      "minecraft:stick": 4,
+      "minecraft:string": 4
+    },
+    "wallet": 50
+  },
+  {
+    "label": "journal-1",
+    "tick": 6773,
+    "bits": "1000000",
+    "claimed": false,
+    "chapter": 1798452570344
+  },
+  {
+    "label": "craft-iron",
+    "tick": 7161,
+    "grid": {
+      "0": [
+        "coppermine:iron_mesh",
+        1
+      ],
+      "2": [
+        "create:iron_sheet",
+        1
+      ],
+      "5": [
+        "coppermine:fiber_mesh",
+        1
+      ],
+      "8": [
+        "create:iron_sheet",
+        1
+      ]
+    },
+    "delta": {
+      "coppermine:iron_mesh": 1,
+      "minecraft:flint": 1
+    },
+    "paid": {
+      "coppermine:fiber_mesh": 1,
+      "create:iron_sheet": 2
+    },
+    "wallet": 56
+  },
+  {
+    "label": "journal-2",
+    "tick": 7170,
+    "bits": "1000000",
+    "claimed": false,
+    "chapter": 1798452570344
+  },
+  {
+    "label": "journal-2",
+    "tick": 7479,
+    "bits": "1100000",
+    "claimed": false,
+    "chapter": 1798452570344
+  },
+  {
+    "label": "craft-copper",
+    "tick": 7957,
+    "grid": {
+      "0": [
+        "coppermine:copper_mesh",
+        1
+      ],
+      "2": [
+        "create:copper_sheet",
+        1
+      ],
+      "5": [
+        "coppermine:iron_mesh",
+        1
+      ],
+      "8": [
+        "create:copper_sheet",
+        1
+      ]
+    },
+    "delta": {
+      "coppermine:copper_mesh": 1
+    },
+    "paid": {
+      "coppermine:iron_mesh": 1,
+      "create:copper_sheet": 2
+    },
+    "wallet": 56
+  },
+  {
+    "label": "journal-3",
+    "tick": 8026,
+    "bits": "1110000",
+    "claimed": false,
+    "chapter": 1798452570344
+  },
+  {
+    "label": "craft-brass",
+    "tick": 8322,
+    "grid": {
+      "0": [
+        "coppermine:brass_mesh",
+        1
+      ],
+      "2": [
+        "create:brass_sheet",
+        1
+      ],
+      "4": [
+        "minecraft:quartz",
+        1
+      ],
+      "5": [
+        "coppermine:copper_mesh",
+        1
+      ],
+      "6": [
+        "minecraft:quartz",
+        1
+      ],
+      "8": [
+        "create:brass_sheet",
+        1
+      ]
+    },
+    "delta": {
+      "coppermine:brass_mesh": 1
+    },
+    "paid": {
+      "coppermine:copper_mesh": 1,
+      "create:brass_sheet": 2,
+      "minecraft:quartz": 2
+    },
+    "wallet": 56
+  },
+  {
+    "label": "journal-4",
+    "tick": 8391,
+    "bits": "1111000",
+    "claimed": false,
+    "chapter": 1798452570344
+  },
+  {
+    "label": "craft-gold",
+    "tick": 8649,
+    "grid": {
+      "0": [
+        "coppermine:gold_mesh",
+        1
+      ],
+      "2": [
+        "create:golden_sheet",
+        1
+      ],
+      "5": [
+        "coppermine:brass_mesh",
+        1
+      ],
+      "8": [
+        "create:golden_sheet",
+        1
+      ]
+    },
+    "delta": {
+      "coppermine:gold_mesh": 1
+    },
+    "paid": {
+      "coppermine:brass_mesh": 1,
+      "create:golden_sheet": 2
+    },
+    "wallet": 58
+  },
+  {
+    "label": "journal-5",
+    "tick": 8718,
+    "bits": "1111100",
+    "claimed": false,
+    "chapter": 1798452570344
+  },
+  {
+    "label": "card-netherite",
+    "tick": 8906,
+    "stage": "locked",
+    "screen": null
+  },
+  {
+    "label": "craft-diamond",
+    "tick": 9052,
+    "grid": {
+      "0": [
+        "coppermine:diamond_mesh",
+        1
+      ],
+      "2": [
+        "minecraft:diamond",
+        1
+      ],
+      "4": [
+        "minecraft:diamond",
+        1
+      ],
+      "5": [
+        "coppermine:gold_mesh",
+        1
+      ],
+      "6": [
+        "minecraft:diamond",
+        1
+      ],
+      "8": [
+        "minecraft:diamond",
+        1
+      ]
+    },
+    "delta": {
+      "coppermine:diamond_mesh": 1
+    },
+    "paid": {
+      "coppermine:gold_mesh": 1,
+      "minecraft:diamond": 4
+    },
+    "wallet": 60
+  },
+  {
+    "label": "journal-6",
+    "tick": 9121,
+    "bits": "1111110",
+    "claimed": false,
+    "chapter": 1798452570344
+  },
+  {
+    "label": "card-netherite",
+    "tick": 9310,
+    "stage": "available",
+    "screen": "dev.ftb.mods.ftblibrary.ui.ScreenWrapper"
+  },
+  {
+    "label": "craft-netherite",
+    "tick": 9816,
+    "grid": {
+      "0": [
+        "coppermine:netherite_mesh",
+        1
+      ],
+      "2": [
+        "coppermine:netherite_sheet",
+        1
+      ],
+      "5": [
+        "coppermine:diamond_mesh",
+        1
+      ],
+      "8": [
+        "coppermine:netherite_sheet",
+        1
+      ]
+    },
+    "delta": {
+      "coppermine:netherite_mesh": 1
+    },
+    "paid": {
+      "coppermine:netherite_sheet": 2,
+      "coppermine:diamond_mesh": 1
+    },
+    "wallet": 60
+  },
+  {
+    "label": "journal-7",
+    "tick": 9885,
+    "bits": "1111111",
+    "claimed": false,
+    "chapter": 1798452570344
+  },
+  {
+    "label": "card-netherite",
+    "tick": 10059,
+    "stage": "earned",
+    "screen": "dev.ftb.mods.ftblibrary.ui.ScreenWrapper"
+  },
+  {
+    "label": "end",
+    "tick": 10292,
+    "balance": 60,
+    "stock": {
+      "minecraft:written_book": 1,
+      "minecraft:flint_and_steel": 1,
+      "minecraft:diamond_pickaxe": 1,
+      "coppermine:netherite_mesh": 1,
+      "coppermine:clockwork_boots": 1,
+      "coppermine:clockwork_leggings": 1,
+      "coppermine:clockwork_chestplate": 1,
+      "coppermine:clockwork_helmet": 1,
+      "coppermine:work_belt": 1,
+      "minecraft:flint": 1
+    },
+    "unlocks": {
+      "own-netherite_ingot": true,
+      "offer-netherite_ingot": true,
+      "own-netherite_sheet": true,
+      "offer-netherite_sheet": true
+    },
+    "difficulty": "Industry • normal — Working machines and an XP shop for proven parts"
+  }
+]

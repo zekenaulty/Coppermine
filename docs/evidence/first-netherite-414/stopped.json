@@ -1,0 +1,88 @@
+{
+  "build": {
+    "commit": "9660cf3e34a72d534941bd3ff37b8e6698b70c3b",
+    "digest": "666dabb545e26fc01fa4c585b014a23f6ff28d236f2e870821d28bdb939148dd",
+    "revision": "9660cf3e34a72d534941bd3ff37b8e6698b70c3b"
+  },
+  "survival": true,
+  "ore": [
+    {
+      "pos": [
+        2,
+        15,
+        -29
+      ],
+      "generated": "minecraft:ancient_debris",
+      "stopped": "minecraft:air"
+    },
+    {
+      "pos": [
+        34,
+        16,
+        -33
+      ],
+      "generated": "minecraft:ancient_debris",
+      "stopped": "minecraft:air"
+    },
+    {
+      "pos": [
+        -15,
+        15,
+        -26
+      ],
+      "generated": "minecraft:ancient_debris",
+      "stopped": "minecraft:air"
+    },
+    {
+      "pos": [
+        4,
+        13,
+        -45
+      ],
+      "generated": "minecraft:ancient_debris",
+      "stopped": "minecraft:air"
+    }
+  ],
+  "stats": {
+    "mined": {
+      "minecraft:ancient_debris": 4
+    },
+    "picked_up": {
+      "minecraft:ancient_debris": 4
+    },
+    "used": {
+      "minecraft:diamond_pickaxe": 4,
+      "minecraft:flint_and_steel": 1
+    },
+    "crafted": {
+      "coppermine:fiber_mesh": 1,
+      "minecraft:netherite_scrap": 4,
+      "coppermine:netherite_mesh": 1,
+      "coppermine:diamond_mesh": 1,
+      "coppermine:gold_mesh": 1,
+      "minecraft:netherite_ingot": 1,
+      "coppermine:brass_mesh": 1,
+      "coppermine:copper_mesh": 1,
+      "coppermine:iron_mesh": 1
+    }
+  },
+  "held": {
+    "minecraft:written_book": 1,
+    "minecraft:flint_and_steel": 1,
+    "minecraft:diamond_pickaxe": 1,
+    "coppermine:netherite_mesh": 1,
+    "coppermine:clockwork_boots": 1,
+    "coppermine:clockwork_leggings": 1,
+    "coppermine:clockwork_chestplate": 1,
+    "coppermine:clockwork_helmet": 1,
+    "coppermine:work_belt": 1,
+    "minecraft:flint": 1
+  },
+  "advancements": {
+    "coppermine:shop/offer/netherite_ingot": true,
+    "coppermine:shop/discovered/minecraft/netherite_ingot": true,
+    "coppermine:shop/discovered/coppermine/netherite_sheet": true,
+    "coppermine:shop/offer/netherite_sheet": true
+  },
+  "wallet": 60
+}

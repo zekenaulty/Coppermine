@@ -1,0 +1,90 @@
+{
+  "jei-brass_mesh-0.json": [
+    {
+      "recipe": "coppermine:brass_mesh",
+      "category": "minecraft:crafting",
+      "outputs": [
+        "coppermine:brass_mesh"
+      ]
+    }
+  ],
+  "jei-copper_mesh-0.json": [
+    {
+      "recipe": "coppermine:copper_mesh",
+      "category": "minecraft:crafting",
+      "outputs": [
+        "coppermine:copper_mesh"
+      ]
+    }
+  ],
+  "jei-diamond_mesh-0.json": [
+    {
+      "recipe": "coppermine:diamond_mesh",
+      "category": "minecraft:crafting",
+      "outputs": [
+        "coppermine:diamond_mesh"
+      ]
+    }
+  ],
+  "jei-fiber_mesh-0.json": [
+    {
+      "recipe": "coppermine:fiber_mesh",
+      "category": "minecraft:crafting",
+      "outputs": [
+        "coppermine:fiber_mesh"
+      ]
+    },
+    {
+      "recipe": "coppermine:fiber_mesh_from_straw",
+      "category": "minecraft:crafting",
+      "outputs": [
+        "coppermine:fiber_mesh"
+      ]
+    }
+  ],
+  "jei-gold_mesh-0.json": [
+    {
+      "recipe": "coppermine:gold_mesh",
+      "category": "minecraft:crafting",
+      "outputs": [
+        "coppermine:gold_mesh"
+      ]
+    }
+  ],
+  "jei-iron_mesh-0.json": [
+    {
+      "recipe": "coppermine:iron_mesh",
+      "category": "minecraft:crafting",
+      "outputs": [
+        "coppermine:iron_mesh"
+      ]
+    }
+  ],
+  "jei-netherite_mesh-0.json": [
+    {
+      "recipe": "coppermine:netherite_mesh",
+      "category": "minecraft:crafting",
+      "outputs": [
+        "coppermine:netherite_mesh"
+      ]
+    }
+  ],
+  "jei-netherite_sheet-0.json": [
+    {
+      "recipe": "",
+      "category": "coppermine:supply_shelf",
+      "outputs": [
+        "coppermine:netherite_sheet"
+      ]
+    }
+  ],
+  "jei-netherite_sheet-1.json": [
+    {
+      "recipe": "coppermine:pressing/netherite_sheet",
+      "category": "create:pressing",
+      "outputs": [
+        "coppermine:netherite_sheet"
+      ]
+    }
+  ]
+}
