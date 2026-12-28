@@ -278,6 +278,8 @@ public final class HomeMoveGameTests {
 
         // A safe saved entrance still permits both trips with a blocked offset, even after a live edit.
         level.removeBlock(origin.west().above(), false);
+        level.setBlockAndUpdate(origin, boxState);
+        level.setBlockAndUpdate(target, boxState);
         level.setBlockAndUpdate(target.east(3), Blocks.STONE.defaultBlockState());
         player.setPos(edge);
         failure = HomeRelocation.move(level, owner, origin, min, max, target, null, player);
@@ -285,6 +287,23 @@ public final class HomeMoveGameTests {
         level.removeBlock(target.east().above(), false);
         level.setBlockAndUpdate(target.west().above(), Blocks.STONE.defaultBlockState());
         player.setPos(hole);
+        // A matching shulker inside the paste keeps its live lid. Its saved data omits animation progress.
+        var retained = (ShulkerBoxBlockEntity) level.getBlockEntity(origin);
+        retained.triggerEvent(1, 1);
+        for (int tick = 0; tick < 10; tick++) ShulkerBoxBlockEntity.tick(level, origin, boxState, retained);
+        var fallback = player.getBoundingBox().move(Vec3.atBottomCenterOf(original.pos()).subtract(player.position()));
+        h.assertTrue(HubContent.safeHome(level, original.pos()) && !level.noBlockCollision(player, fallback),
+            "retained lid should reach the saved entrance");
+        var pending = Files.readAllBytes(file);
+        var prior = states(level, min, top);
+        failure = HomeRelocation.revert(level, owner, player);
+        h.assertTrue(failure.orElse("").contains("both blocked") && moved.equals(registry.get(owner, wilds))
+                && states(level, min, top).equals(prior) && player.position().equals(hole)
+                && java.util.Arrays.equals(pending, Files.readAllBytes(file)),
+            "undo missed the retained lid: " + failure + ", undo=" + Files.exists(file)
+                + ", live entrance obstructed=" + !level.noBlockCollision(player, fallback));
+        retained.triggerEvent(1, 0);
+        for (int tick = 0; tick < 10; tick++) ShulkerBoxBlockEntity.tick(level, origin, boxState, retained);
         failure = HomeRelocation.revert(level, owner, player);
         h.assertTrue(failure.isEmpty() && HubContent.safeHome(level, original.pos()) && !Files.exists(file),
             "undo refused the saved clear entrance: " + failure);

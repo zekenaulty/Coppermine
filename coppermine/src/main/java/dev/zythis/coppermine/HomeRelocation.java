@@ -44,6 +44,7 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.block.entity.ShulkerBoxBlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.chunk.LevelChunk;
 import net.minecraft.world.level.material.FluidState;
@@ -505,13 +506,17 @@ final class HomeRelocation {
         @Override public int getMinBuildHeight() { return level.getMinBuildHeight(); }
         @Override public FluidState getFluidState(BlockPos pos) { return getBlockState(pos).getFluidState(); }
         @Override public @Nullable BlockEntity getBlockEntity(BlockPos pos) {
+            // A lid just outside the paste can reach in. Inside, replacing the contents of the
+            // same shulker block keeps its live opening progress, which isn't saved in its tag.
+            var chunk = level.getChunkForCollisions(pos.getX() >> 4, pos.getZ() >> 4);
+            var live = chunk instanceof LevelChunk loaded ? loaded.getBlockEntities().get(pos) : null;
+            if (live instanceof ShulkerBoxBlockEntity && getBlockState(pos).is(live.getBlockState().getBlock()))
+                return live;
             int source = record.source.indexAt(sourceAt, pos);
             if (source >= 0) return copiedEntity(record.source, source, pos);
             int target = record.target.indexAt(targetAt, pos);
             if (target >= 0) return copiedEntity(record.target, target, pos);
-            // An open shulker lid can extend into the site from a neighboring block.
-            var chunk = level.getChunkForCollisions(pos.getX() >> 4, pos.getZ() >> 4);
-            return chunk instanceof LevelChunk loaded ? loaded.getBlockEntities().get(pos) : null;
+            return live;
         }
 
         private @Nullable BlockEntity copiedEntity(Region region, int index, BlockPos pos) {
