@@ -1,0 +1,67 @@
+{
+  "cells": [
+    {
+      "Slot": 0,
+      "count": 1,
+      "id": "minecraft:oak_planks"
+    },
+    {
+      "Slot": 1,
+      "count": 1,
+      "id": "minecraft:oak_planks"
+    },
+    {
+      "Slot": 2,
+      "count": 1,
+      "id": "minecraft:oak_planks"
+    },
+    {
+      "Slot": 3,
+      "count": 1,
+      "id": "minecraft:cobblestone"
+    },
+    {
+      "Slot": 4,
+      "count": 1,
+      "id": "minecraft:gold_ingot"
+    },
+    {
+      "Slot": 5,
+      "count": 1,
+      "id": "minecraft:cobblestone"
+    },
+    {
+      "Slot": 6,
+      "count": 1,
+      "id": "minecraft:cobblestone"
+    },
+    {
+      "Slot": 7,
+      "count": 1,
+      "id": "minecraft:redstone"
+    },
+    {
+      "Slot": 8,
+      "count": 1,
+      "id": "minecraft:cobblestone"
+    }
+  ],
+  "lastUpdate": 5942,
+  "loadedStock": [],
+  "players": {
+    "Delta587": [
+      {
+        "Slot": 8,
+        "count": 1,
+        "id": "minecraft:piston"
+      }
+    ],
+    "Echo587": [
+      {
+        "Slot": 9,
+        "count": 1,
+        "id": "minecraft:iron_ingot"
+      }
+    ]
+  }
+}

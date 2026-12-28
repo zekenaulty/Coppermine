@@ -1,0 +1,8 @@
+{"stage": "ready", "mono_ns": 31064197171127, "sent": 0, "withheld": 0}
+{"stage": "gate closed", "mono_ns": 31371029918860, "sent": 474907, "withheld": 0}
+{"stage": "first held buffer", "mono_ns": 31371063723756, "sent": 474907, "withheld": 70}
+{"stage": "gate opened", "mono_ns": 31377042531235, "sent": 474907, "withheld": 70}
+{"stage": "gate closed", "mono_ns": 31457722348409, "sent": 527712, "withheld": 0}
+{"stage": "first held buffer", "mono_ns": 31457813847847, "sent": 527712, "withheld": 70}
+{"stage": "gate opened", "mono_ns": 31462452399989, "sent": 527712, "withheld": 70}
+{"stage": "done", "mono_ns": 31502157333645, "sent": 549844, "withheld": 70}
