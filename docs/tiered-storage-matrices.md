@@ -63,3 +63,5 @@ removing the last one, reloading the block or using an upgrade kit.
 The `tiered_matrix` GameTests cover the detached model. `tiered_matrix_use` checks loaded
 blocks, upgrades, menu actions, refunds, failed reads and movement. `tiered_matrix_io` exercises
 the real item handlers, hoppers, Create inventories, filters and precision limits.
+The [dedicated server trials](evidence/tiered-matrix-480/README.md) include the player controls,
+both screen scales, stopped inventory counts and a second withdrawal after a cold restart.
