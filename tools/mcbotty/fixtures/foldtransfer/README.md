@@ -1,6 +1,6 @@
 # Can I reuse a delivery after changing teams? · #396
 
-Use a new disposable [McBotty](../../README.md) pair and an isolated worktree. One Survival non-operator, Normal, English. The probe copies dormant room sources and a simulated registry store into a dedicated-server-only package. It observes native FTB claims. It does not create tickets. Only the two QA copper barrels accept simulated delivery attempts. No folded dimension, real access point or permission policy is installed.
+Use a new disposable [McBotty](../../README.md) pair and an isolated worktree. One Survival non-operator, Normal pack progression, vanilla Peaceful, English. The probe copies dormant room sources and a simulated registry store into a dedicated-server-only package. It observes native FTB claims. It does not create tickets. Only the two QA copper barrels accept simulated delivery attempts. No folded dimension, real access point or permission policy is installed.
 
 Use JDK 21, locked dependencies, the QA bridge, the operator’s accepted EULA file and three free ports. Set `revision` to the [measured source](../../../../docs/evidence/foldstone-transfer-396/), then use its returned `digest` in each shell. The stage step compares the room and store sources against that build.
 
