@@ -1,0 +1,10 @@
+// Only an explicitly selected test server can include this isolated comparison.
+allprojects {
+    afterEvaluate { p ->
+        if (p == p.rootProject) {
+            if (!p.hasProperty("copperTests") || p.findProperty("gameTests") != "partner681")
+                throw new GradleException("Requires -PcopperTests -PgameTests=partner681")
+            p.sourceSets.main.java.srcDir(p.file('docs/evidence/remote-removal-681/observer'))
+        }
+    }
+}
