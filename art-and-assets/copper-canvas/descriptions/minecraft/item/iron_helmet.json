@@ -1,0 +1,56 @@
+{
+  "asset": "minecraft:item/iron_helmet",
+  "name": "Iron Helmet",
+  "family": "items.wearables",
+  "materials": [
+    "iron"
+  ],
+  "identity": "An iron helmet, front-facing as an inventory icon with a domed crown, a lower face opening, and cheek guards descending on both sides. The silhouette stays compact and rounded, with the visor opening centered low and the side flanges framing it.",
+  "art_direction": {
+    "composition": "Paint it as a single solid helmet body with broad curved plates, a brighter brow band, and darker side recesses to keep the front opening readable. Keep the shape simple and symmetrical, with chunky angular faceting and a small highlight on the upper left crown.",
+    "palette": "Cool grey iron with pale silver highlights, charcoal shadows in the interior opening, and a few soft mid-grey transitions across the crown.",
+    "details": "The sprite shows a front view only: a rounded top plate, squared cheek sides, and a black hollow opening for the wearer’s face. Use crisp edge highlights on the upper rim and small worn bright spots along the front band; leave the opening pure dark so the helmet reads instantly in inventory.",
+    "character": "Plain forged protection, sturdy and utilitarian, with a slightly hand-worked metal feel rather than polished shine.",
+    "lighting": "Keep the lighting even and front-lit, with one or two compact highlight shapes and no halo or glow.",
+    "finish": "Add subtle hammered irregularity and tiny edge wear, but avoid decorative embossing or extra fittings."
+  },
+  "preserve": [
+    "Front-facing iron helmet silhouette.",
+    "Centered lower face opening.",
+    "Raised side flanges/cheek guards on both sides.",
+    "Simple domed crown and brow band.",
+    "Symmetrical compact inventory icon shape."
+  ],
+  "avoid": [
+    "Adding horns, crests, straps, visors, or extra rivets.",
+    "Turning the opening into a transparent glass faceplate.",
+    "Changing the helmet into a different armor type or a full hood."
+  ],
+  "faces": {
+    "minecraft:item/iron_helmet": {
+      "part": "inventory icon",
+      "direction": "A front-on iron helmet body with a rounded crown, a bright brow band across the top front, darker side guards, and a deep black face opening below the brow."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "3adbc7b2d978234c0200bcab6c465d83ee09795997f9e541f43968b2b9436100",
+    "suggested_materials": [],
+    "generated": {
+      "family": "103f7b3004ce74de2560201db235fcfa4ff148c297e21cc9bf2ace145c284740",
+      "materials": "856432cc663923a7e5e5abc4d782bd6060925d6329e1c77787faa31ba9388e6d",
+      "identity": "ffa443899111c5c8af1786fe7ac3f2ff29ca9c5bc411efcb77efb7aa6f3c3cd7",
+      "art_direction": "b183117649fc6f82aa4528ad713655a3f0736a524e51f7cac72da0fe7552d1d9",
+      "preserve": "5cb37f4852e041b1a23cdadf525014319d923ded9dfe782fcd66476ad8e0281a",
+      "avoid": "c1d01ab866237885a0ff79695670b2c714274fa593a65a3c33997c158fa8d9ce",
+      "faces": "c0e35961e9a678bc408e15c5b4e72d5aeb97a43131e7e1b7a2d34a39da259aa5",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

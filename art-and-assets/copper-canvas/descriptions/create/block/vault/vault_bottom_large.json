@@ -1,0 +1,55 @@
+{
+  "asset": "create:block/vault/vault_bottom_large",
+  "name": "Vault Bottom Large",
+  "family": "architecture.metal",
+  "materials": [
+    "forged_iron"
+  ],
+  "identity": "The lower half of a large vault door, shown front-on as a broad metal-panel section with a reinforced upper grille and a lower slatted base. It reads as a heavy secured mechanism piece, not a full block face or separate item.",
+  "art_direction": {
+    "composition": "Center the sprite as a rigid rectangular door segment built from dark iron panels, with two tall vertical braces and crossed internal struts in the upper section, then a thicker framed lower band of narrow slats beneath. Keep the silhouette blocky and symmetrical, with the structural rhythm of a machine gate rather than a plain plate.",
+    "palette": "Deep graphite iron with muted blue-grey reflections, faint silvery wear on edges, and nearly black recesses between panels. Use restrained contrast and small cool highlights so the object feels dense, cold, and engineered.",
+    "details": "Show the upper portion as a barred lattice of solid metal members with diagonal cross-bracing visible behind the front frame, and the lower portion as a tightly built strip of vertical slats bounded by thicker rails. The joints, overlap lines, and rivet-like seams should be crisp but understated, with no openings beyond the barred sections implied by the original.",
+    "character": "Severe, industrial, and vault-like, with the disciplined symmetry of a fortified clockwork barrier. It should feel immovable and secure, but still refined enough for a premium mechanical world.",
+    "surface_treatment": "Keep the metal mostly matte with selective worn edges and soft panel sheen, avoiding glossy chrome.",
+    "readability": "Emphasize the large structural bars and the transition between the upper lattice and lower base so the piece remains legible at a glance."
+  },
+  "preserve": [
+    "Front-facing large vault bottom section only.",
+    "Two tall vertical side members and the crossed internal bracing in the upper half.",
+    "The thicker horizontal divider and the lower band of vertical slats.",
+    "Symmetrical, rectangular silhouette with no added handles, hinges, ports, or windows."
+  ],
+  "avoid": [
+    "Adding any new opening, lock, keyhole, or visible mechanism part not present in the sprite.",
+    "Turning the lattice into a see-through window or a decorative grille with extra ornament.",
+    "Perspective, bevel-heavy 3D rendering, or bright decorative trim that changes the read of the door section."
+  ],
+  "faces": {
+    "create:block/vault/vault_bottom_large": {
+      "part": "vault bottom large front plate",
+      "direction": "A dark iron vault segment with two outer vertical rails, a central crossed-brace lattice in the upper area, and a lower band of narrower vertical slats under a thicker frame. The metal is paneled and industrial, with no separate opening or handle shown."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "67528a5a9974781ad2ce9d4d01c90aedfcf94f3f4d06f50e25a5a0c3eb59f5dd",
+    "suggested_materials": [],
+    "generated": {
+      "family": "23e1e3d8a77796d09f8c1cee376379cdc5aad19d13283131117c67701db738ed",
+      "materials": "2dd9c795d65e460a202a8f58d60957f0708873dcd517ee8baac110e85fc2bfe5",
+      "identity": "283afb170e99c36d84c27af50cd59b5346f709a1785251fd89d6ae0ec3e2bb5c",
+      "art_direction": "10964e875f6efb84716fdc669a2931b9f5f4da048701ced1cdd2db64da01bd7e",
+      "preserve": "dff1e5bace32f99f01fac41b65e41b23e647bf0ce211899006b8aeb652e30dee",
+      "avoid": "4eadac76e8f60e68d89749bfa50959fd6c1edd3365bd66e801dcae887f3df07b",
+      "faces": "2d354095b575928143aea72801b7bfcd55a6d162094778353adb88ed0ace5244",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

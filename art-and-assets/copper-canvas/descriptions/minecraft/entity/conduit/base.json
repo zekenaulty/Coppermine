@@ -1,0 +1,58 @@
+{
+  "asset": "minecraft:entity/conduit/base",
+  "name": "Base",
+  "family": "architecture.models",
+  "materials": [
+    "organic"
+  ],
+  "identity": "A small, squat conduit shell core with a central front opening and four short arm-like protrusions around it. The silhouette is compact and symmetrical, with the opening and darker spots keeping the object instantly recognisable.",
+  "art_direction": {
+    "composition": "Paint it as a compact faceted shell body with a pale central face panel, darker inset hollows, and stubby side protrusions that read like carved limbs rather than machinery. Keep the overall form blocky and readable, with the front opening remaining the main focal point.",
+    "palette": "Mut ed stone-beige, warm clay-brown, and soft grey-green shadows, with darker umber recesses and a few lighter bone-like highlights. The colours should feel aged and organic rather than glossy.",
+    "details": "Use broad angular planes with heavier ink in the recesses and under the protrusions, then soften the center with mottled, hand-painted patches. The face should feel ancient, worn, and a little eerie, as if it were a living relic rather than a machine.",
+    "character": "Ancient, hollow, and watchful, like a dormant sea-born guardian shell. Its expression comes from the dark opening and the mottled markings around it, not from any added features.",
+    "surface": "Keep the shell surface broken into soft faceted patches, with subtle staining and worn edges around the darker cavities.",
+    "state": "Preserve the clear front opening and the protruding side forms so the object still reads as the conduit base at a glance."
+  },
+  "preserve": [
+    "Central front opening must stay in place and remain clearly visible.",
+    "Four surrounding protrusions must keep their positions and overall stubby shape.",
+    "Compact square shell silhouette must remain symmetrical and block-like."
+  ],
+  "avoid": [
+    "Do not add extra sockets, straps, hinges, or ports.",
+    "Do not turn the opening into a full mouth, lens, or mechanical grille.",
+    "Do not introduce text, symbols, or decorative patterns that would change the object's read."
+  ],
+  "faces": {
+    "minecraft:entity/conduit/base": {
+      "part": "shell body",
+      "direction": "A compact front-facing shell panel with a pale central opening, darker inset patches around it, and broad mottled beige-brown surface planes. The sprite reads as a single small carved core with short protrusions extending from the sides and lower edge, all kept flat and readable. By part: shell: The shell is the whole body piece, painted as an ancient mottled carapace with a central hollow opening and four short protruding limbs."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "Whether the darkest inset marks are meant as holes, seams, or surface staining is ambiguous from the sprite; keep them visually recessed but not overdefined."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "cf723197fa65ec5c3a685f90e0d6e0d04f945650fa4d80b5f745ade5e8d904d0",
+    "suggested_materials": [
+      "brine-stained stone"
+    ],
+    "generated": {
+      "family": "e5f8ce66c0d19993ab67e25ae679d3c9b92c2316490b7370b577fd016e8489f1",
+      "materials": "e0c8ffe12c7d5990f963773248f545368d8ec054e494e381afdd93bba5f7e509",
+      "identity": "d127a472a80e9c0a0852f18b023dc60edcf08f682e17df8493fbd23a54637e34",
+      "art_direction": "5ade806400d3c2a0ad903b59995709efbf38398a1dd3906b552136a7a210374a",
+      "preserve": "4681bed97d44619b11cff22bb33f496aac29f545cd2a0698ffe1140a14e474a0",
+      "avoid": "ba00f558960c4e351a8ced85355139321763e0d49e95e3467e8803b63cd39dc5",
+      "faces": "48f7c58de7c4f12a57b040f820c443ae7cef76d94c2454e2d10280613a26fde9",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "7a8f5608e1c9ef768c41039f7cd119a5228ee7533cdb6a9526ffc4822488c56d"
+    }
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "asset": "minecraft:item/emerald",
+  "name": "Emerald",
+  "family": "items.materials",
+  "materials": [
+    "crystal"
+  ],
+  "identity": "A faceted emerald gem, shown as a single cut crystal item with a compact rounded diamond silhouette and no setting or mount. It reads as one loose mineral shard with bright central facets and darker green outer faces.",
+  "art_direction": {
+    "composition": "Paint it as a small cut gem made of overlapping polygonal facets, with a bright core, darker side planes, and a slightly heavier base shadow to anchor the shape. Keep the outline clean and symmetrical enough to read instantly as a valuable mineral item.",
+    "palette": "Saturated emerald green with a pale mint highlight, medium jade midtones, and deep forest-green facets on the right and lower edges.",
+    "details": "Use crisp facet breaks and a few soft internal value shifts to suggest translucency without turning it into glass. Leave the sprite simple and iconic, with no inclusions, metalwork, or extra ornament.",
+    "character": "Precious, lively, and slightly luminous, like a polished gem catching a steady workshop light.",
+    "lighting": "Place the brightest highlight on the upper-left facet cluster and let the lower-right planes fall into deeper green shadow.",
+    "shape": "Keep the top slightly broad and the bottom tapered, so the gem feels cut rather than naturally rough."
+  },
+  "preserve": [
+    "Single emerald gem silhouette.",
+    "Central faceted crystal body with no frame or socket.",
+    "Clear item readability at small size."
+  ],
+  "avoid": [
+    "Metal prongs, rings, or any jewelry setting.",
+    "Rough ore matrix or attached stone.",
+    "Text, symbols, or patterned engraving."
+  ],
+  "faces": {
+    "minecraft:item/emerald": {
+      "part": "entire gem",
+      "direction": "The sprite shows one rounded faceted emerald with pale mint highlights on the left and top, a bright green central body, and darker green side facets framing the right and lower edges."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "51d9c897c877560d519337a6f5bba23ef80dde7c91761324a83db079781d63b6",
+    "suggested_materials": [],
+    "generated": {
+      "family": "e88d53dd0f2c744db39f1e1f78b4f431256ef1acdae1b6a531a5ed8beca21e29",
+      "materials": "96a6d31d28f715d7ac8a4eb0cc07f36bda0b7d4408f6d1bf33c989a85c62cbc8",
+      "identity": "257c273c966723525ef54183a313d1f63af4cbbf8828b6100bb1ed3baa56b47f",
+      "art_direction": "2335bb6fa8d9fd3813f1fd35a705457f8330fe25e5b73acaa85a23820143f1b1",
+      "preserve": "fe34197c961574a11eff85630a29aadcc4cb120f1b2b5d44ff0a8c3cca9fae0e",
+      "avoid": "20b91c4a60199bfdc4e45ca00eb11760a4f7195f72dd87b685fc76c095e525b4",
+      "faces": "b92d9be37ad45555f53e02016a0147da5afd49b1209dbd90c52493a87a5cbccd",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

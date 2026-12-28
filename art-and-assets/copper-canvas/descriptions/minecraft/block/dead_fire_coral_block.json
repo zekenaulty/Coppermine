@@ -1,0 +1,56 @@
+{
+  "asset": "minecraft:block/dead_fire_coral_block",
+  "name": "Dead Fire Coral Block",
+  "family": "flora.blocks",
+  "materials": [
+    "organic"
+  ],
+  "identity": "A dead fire coral block: a compact porous coral mass with irregular rounded lobes and tiny pits across all sides. It reads as a full cube with no openings, fittings or directional features.",
+  "art_direction": {
+    "composition": "Keep the block as a dense, near-uniform coral clump with scattered chunky protrusions and shallow recesses, avoiding any carved pattern or repeating motif. The silhouette should stay quietly irregular and chunky, with the same coral mass continuing seamlessly across faces.",
+    "palette": "Use muted coral-ash greys, warm taupes and dusty mauves with a few slightly darker brown-grey cavities. Keep the surface dry and desaturated, with soft midtones and only small shadow breaks in the pits.",
+    "details": "Paint the surface as dead coral skeleton: porous, chalky and lumpy, with small clustered nodules and irregular voids that suggest brittle marine growth. The texture should feel organic and weathered rather than stone-like, with subtle variation between the raised nodules and the softer recessed cells.",
+    "character": "Quietly fossilised and brittle, like a coral form bleached by time and left to crumble. It should feel natural but inert, with a soft, deadened marine character.",
+    "surface_rhythm": "Scatter the pits and rounded bumps unevenly so the block feels coral-grown, not tiled or masonry-like.",
+    "shadow_handling": "Use only a few compact contact shadows inside recesses; keep the rest flat and breathable."
+  },
+  "preserve": [
+    "A single solid cube block with no openings, frame, stem, or separate parts.",
+    "Irregular coral-like protrusions and pits distributed across the whole surface.",
+    "A dead, non-luminous marine coral silhouette with no fire or glow."
+  ],
+  "avoid": [
+    "Bright coral reds or living reef coloration.",
+    "Any repeating geometric pattern, brickwork, or wood grain.",
+    "Added ports, sockets, joints, or hollow cavities."
+  ],
+  "faces": {
+    "minecraft:block/dead_fire_coral_block": {
+      "part": "entire block face",
+      "direction": "A full-face coral mass of uneven rounded lumps and porous cavities, painted as a continuous dead skeleton with no distinct subparts or openings."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "c73166818fcabeae9ecc43c45bbca95304a11ed6577f89d6dd1c4a8f5e4a1812",
+    "suggested_materials": [
+      "coral"
+    ],
+    "generated": {
+      "family": "f617b09d96a69b974775be3dbff4764fd6d54f7767c4fa8844dab519b1f83f4d",
+      "materials": "2ad15e2361d7e15e21eea0c46223c7ed112e77afa6196affed26e0d8bd363dc7",
+      "identity": "a4bdf915e3d6b8c31b611d55263fd61f641d308402decaf6b2ff28a1a959359a",
+      "art_direction": "40a39121f35dc2e77f2f0fdf53cbc8af8401e82a6b93a92609e2fa127bbdf7dd",
+      "preserve": "9f692fb992778aefdeb2b5072c3797e6dc9664b66c6af91f453b7b8fb99e31cb",
+      "avoid": "fc133fa7f008ee168618ffa50a08f5fa5d9767ab86e7248a780c941862c279ec",
+      "faces": "595a59f5f61d7dd4f571f355eca395b9494df09739c32d8b5fd472709c9c80ae",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

@@ -1,0 +1,59 @@
+{
+  "asset": "create:block/diodes/pulse_extender/powering",
+  "name": "Powering",
+  "family": "machinery.create",
+  "materials": [
+    "andesite_alloy",
+    "brass",
+    "copper",
+    "stone"
+  ],
+  "identity": "Create pulse extender power indicator tile: a square, front-facing 16x16 circuit plate with a centered inset core and a small dark powered mark at the bottom edge. The sprite reads as a single mounted component with a grey frame, warm copper-brass body, and no extra openings or moving parts.",
+  "art_direction": {
+    "composition": "Keep the centered square core, the surrounding pale frame, the vertical warm side bands, and the small dark activation block at the lower center. Paint it as a compact clockwork plate with crisp chamfers and only shallow inset layering.",
+    "palette": "Pale alloy greys against honeyed brass and copper warmth, with a darker red-brown power accent and small cool shadow breaks. Use restrained midtones and bright edge catches rather than heavy glow.",
+    "details": "The center should feel like a raised brass module inside a squared alloy housing, with a thin pale lip around it and darker joints where pieces meet. Preserve the simple symmetrical layout and the small bottom-center dark segment that signals the powered state.",
+    "character": "Precise, mechanical, and slightly antique, like a careful engineering plate with polished contact faces and worn edges. It should feel functional and readable at a glance, not decorative.",
+    "edge_treatment": "Use neat rivets, chamfers, and tiny wear on the outer frame corners, but keep the silhouette perfectly square and compact.",
+    "surface_handling": "Let the warm center have a softly brushed metallic feel with subtle tonal variation, while the surrounding frame stays flatter and cooler."
+  },
+  "preserve": [
+    "Square 16x16 single-tile layout.",
+    "Centered inset core.",
+    "Pale outer frame around the perimeter.",
+    "Vertical warm side elements on left and right.",
+    "Small dark powered mark centered along the lower edge."
+  ],
+  "avoid": [
+    "Adding any pipes, sockets, or extra fittings.",
+    "Changing the object into a box, door, or lantern.",
+    "Introducing text, symbols, or a glowing halo beyond the tile shape."
+  ],
+  "faces": {
+    "create:block/diodes/pulse_extender/powering": {
+      "part": "full circuit face",
+      "direction": "A square mechanical indicator plate with a pale alloy perimeter, warm brass-copper side bands, a centered inset module, and a small dark power segment at the bottom center. The surface is flat and orthographic, with all details arranged as a single readable component and no opening or glass."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "b286c1eca66099461c84334d7fa98ec6656c2ff395cc1937aeae4e6ff5ea93f4",
+    "suggested_materials": [],
+    "generated": {
+      "family": "61fc734af76956d332587ffa16d1e4a9541cfec0fa2f5eff9505e5b03370f584",
+      "materials": "769130c40b65f949aac0f93b0a16def92053f59fbf9ba6b95c5750eeb77355c1",
+      "identity": "62f2048f940f3bd897b988eb78fa7e3139ffbdb26704a5156b75b1c9127f2bba",
+      "art_direction": "e491111ccbbc41efacab739f778e17a0a6b089115bd90051bb15f77a669928f1",
+      "preserve": "aecc9bc8eb5cfc9ea83fac835af34658469e8c4e1df53d7a42bae397bbadbc9d",
+      "avoid": "570b248cb21aa4b6fbba8d083eeaa9484636abb0978d12c6adaeefeac06f5175",
+      "faces": "4ea2dceff4a5e3b038921935d11c83a7f639227a66e0f1307e945dcabafa7cf5",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

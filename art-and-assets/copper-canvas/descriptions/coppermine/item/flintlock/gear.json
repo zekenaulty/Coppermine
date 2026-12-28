@@ -1,0 +1,56 @@
+{
+  "asset": "coppermine:item/flintlock/gear",
+  "name": "Gear",
+  "family": "items.materials",
+  "materials": [
+    "brass"
+  ],
+  "identity": "A small isolated cogwheel gear seen front-on as a simple inventory icon, with a ring-like hub shape and a single offset tooth/arm visible in the sprite layout. The silhouette is compact and mechanical, and the transparent background must remain empty.",
+  "art_direction": {
+    "composition": "Paint it as a tiny brass gear with a faceted central hub and one short rectangular tooth section set off to one side, keeping the form sparse and emblematic. Use a clean flat icon composition with broad rest areas and a couple of crisp shadow planes to suggest thickness.",
+    "palette": "Warm golden brass with softer amber shadows and a few bright highlights on the edges, against transparency. Keep the tone luminous but restrained, with no extra colors beyond subtle metal shading.",
+    "details": "The sprite should read as a single mechanical gear piece, not a full machine part, with the visible tooth and hub positioned exactly as in the original. Keep the edges sharp and slightly chamfered, with dark local shadows where the tooth overlaps the hub.",
+    "character": "Precise, polished, and a little archaic, like a compact workshop component from a clockwork era. It should feel sturdy and useful rather than ornate.",
+    "rendering": "Use confident ink contours and small beveled highlights so the gear reads clearly at inventory scale.",
+    "surface": "Add slight worn sheen on the most exposed brass edges, but keep the object clean and uncluttered."
+  },
+  "preserve": [
+    "Single small gear silhouette with one offset tooth visible.",
+    "Transparent empty background around the object.",
+    "Overall compact orientation and icon-scale readability."
+  ],
+  "avoid": [
+    "Extra teeth, spokes, bolts, or holes not present in the sprite.",
+    "Perspective, cast shadow, glow, or background scenery.",
+    "Copying the source pixels exactly."
+  ],
+  "faces": {
+    "coppermine:item/flintlock/gear": {
+      "part": "The whole inventory icon, including the central body and the single offset tooth form.",
+      "direction": "Front-on flat sprite; paint the hub as a small brass core with the offset section attached beside it, keeping the silhouette exactly as laid out and leaving the surrounding canvas transparent."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The sprite is extremely minimal, so the exact mechanical structure beyond the visible hub and offset tooth is ambiguous."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "0db4da4335ed61a9a91c4adc78383a3afb384d41330ed3ab1a5fe523885b89a9",
+    "suggested_materials": [],
+    "generated": {
+      "family": "e88d53dd0f2c744db39f1e1f78b4f431256ef1acdae1b6a531a5ed8beca21e29",
+      "materials": "8e17127ace5be44abcf90870ed40934c3e5f85ecca742b29004be4ab85bfca07",
+      "identity": "4ae0547086ce47c44364d3fe7e0ac6265895fff94e1006cd99294d8c0da3c259",
+      "art_direction": "1080dd8ebf24357d6a9d25ac4765b9e1261d5bf4243c728a714a3d370b37e88a",
+      "preserve": "4276d5c931952f038f4e29d1d9dbf301ab808ebbe7c3c00ac71942868b93792d",
+      "avoid": "c97d7ee001699764a2ccd40a40062955f72ab5fb0e8c9fd14bf770c61fdb4e89",
+      "faces": "30f377f11fb41179be0f673d682b29b9ba7ef1d964802c5685d4ccb5b17754c9",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "f19f89937de3286e41b9076cdc078094e9c29470b3433b9780ec89b547e7c617"
+    }
+  }
+}

@@ -1,0 +1,58 @@
+{
+  "asset": "minecraft:item/phantom_membrane",
+  "name": "Phantom Membrane",
+  "family": "items.materials",
+  "materials": [
+    "leather",
+    "organic"
+  ],
+  "identity": "A folded phantom membrane, shown as a single irregular leathery wing-skin shard with several overlapping lobes and one small upward tab near the top left. It reads as a thin organic drop in inventory, with no openings or hard fittings.",
+  "art_direction": {
+    "composition": "Compose it as a layered, slightly curled membrane slab with chunky angular folds and a compact silhouette that stays broad and asymmetrical. Keep the top tab, the leftward protrusion, and the lower stacked mass clearly separated by shadow shapes.",
+    "palette": "Use muted mauve-grey, dusty taupe and pale bone-beige highlights, with darker plum-brown shadows tucked into the overlaps. Keep it soft and ghostly, but still organic rather than translucent glass.",
+    "details": "Show fibrous, suede-like membrane texture with smooth worn planes and a few delicate vein-like stretches where the layers thin out. The form should feel papery yet fleshy, with soft contact shadows between the folded segments.",
+    "character": "Ethereal but tactile, like a dried wing remnant preserved after a night flight. It should feel light, eerie, and faintly magical without adding glow.",
+    "shading": "Use two or three bold shadow masses to separate the lobes, with fine broken contour strokes at the edges and quieter midtone fields across the flatter surfaces.",
+    "surface": "Let the membrane surface alternate between slightly smoother stretched patches and matte fibrous patches, as if the material has dried unevenly."
+  },
+  "preserve": [
+    "Single phantom membrane item silhouette with a compact irregular blob shape.",
+    "Small upright tab near the upper-left area.",
+    "Left-side protruding lobe and broader lower-right mass remain clearly readable.",
+    "No added tools, seams, sockets, or holes."
+  ],
+  "avoid": [
+    "Bright saturated colours.",
+    "Hard metal, glassy sheen, or visible bone structure.",
+    "Symmetrical wing anatomy or extra appendages."
+  ],
+  "faces": {
+    "minecraft:item/phantom_membrane": {
+      "part": "entire membrane icon",
+      "direction": "A single irregular folded shard with overlapping lobes, a small upright tab near the top-left, and a broader body tapering into a lower-right mass; paint it as soft leathery organic tissue with pale highlights and darker folded seams, with no opening or fire."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "3809ce5864a21ff42c69db50e875d77f5f33c141ef0e75f962cefd8ade5a71ba",
+    "suggested_materials": [
+      "phantom membrane"
+    ],
+    "generated": {
+      "family": "e88d53dd0f2c744db39f1e1f78b4f431256ef1acdae1b6a531a5ed8beca21e29",
+      "materials": "e212733b5d2dc10f3c3d5edb31c457b3d5881fe377c861c13649287d596019f8",
+      "identity": "8f22c7fa93b0a76a455fcdd60375580e83a0fef12385a2b7a8bea9f090161cfb",
+      "art_direction": "9df284cafb3c36fda43d162f6597e9493dca3414d48a381b7d139fbac80abef4",
+      "preserve": "8eec94d9ee66caddac20469bd8724baef99a1fd9b5753848a3751e060a187600",
+      "avoid": "30e523d90b8251385bc8fe660d2619a7dee876281681e6bb6c737acdeb740cb5",
+      "faces": "114b9b52ee3ad1ccb36794deaa85e81ce6c626f8c2164c3c8269a57004bb56fa",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

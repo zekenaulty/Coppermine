@@ -1,0 +1,808 @@
+{
+ "about": "Paint plan for coppermine-entity (#504 full pack), written by scripts/art/catalog.py --paint from coppermine-entity.json and the descriptions: 27 individual, 0 on 3x3 sheets of 2048, 0 objects not yet described. Rerun it after description changes; sheet cells whose words and guide are unchanged stay painted whatever sheet they move to.",
+ "undescribed": [],
+ "jobs": [
+  {
+   "target": "coppermine:entity/chest/storage/copper",
+   "kind": "guided",
+   "object": "coppermine:entity/chest/storage/copper",
+   "boxes": [
+    [
+     "lid",
+     0,
+     0,
+     14,
+     5,
+     14
+    ],
+    [
+     "lock",
+     0,
+     0,
+     2,
+     4,
+     1
+    ],
+    [
+     "bottom",
+     0,
+     19,
+     14,
+     10,
+     14
+    ]
+   ],
+   "model": "ChestRenderer.createSingleBodyLayer",
+   "anchors": [
+    "minecraft:entity/chest/normal"
+   ]
+  },
+  {
+   "target": "coppermine:entity/chest/storage/copper_tin",
+   "kind": "guided",
+   "object": "coppermine:entity/chest/storage/copper_tin",
+   "boxes": [
+    [
+     "lid",
+     0,
+     0,
+     14,
+     5,
+     14
+    ],
+    [
+     "lock",
+     0,
+     0,
+     2,
+     4,
+     1
+    ],
+    [
+     "bottom",
+     0,
+     19,
+     14,
+     10,
+     14
+    ]
+   ],
+   "model": "ChestRenderer.createSingleBodyLayer",
+   "anchors": [
+    "minecraft:entity/chest/normal"
+   ]
+  },
+  {
+   "target": "coppermine:entity/chest/storage/copper_zinc",
+   "kind": "guided",
+   "object": "coppermine:entity/chest/storage/copper_zinc",
+   "boxes": [
+    [
+     "lid",
+     0,
+     0,
+     14,
+     5,
+     14
+    ],
+    [
+     "lock",
+     0,
+     0,
+     2,
+     4,
+     1
+    ],
+    [
+     "bottom",
+     0,
+     19,
+     14,
+     10,
+     14
+    ]
+   ],
+   "model": "ChestRenderer.createSingleBodyLayer",
+   "anchors": [
+    "minecraft:entity/chest/normal"
+   ]
+  },
+  {
+   "target": "coppermine:entity/chest/storage/diamond",
+   "kind": "guided",
+   "object": "coppermine:entity/chest/storage/diamond",
+   "boxes": [
+    [
+     "lid",
+     0,
+     0,
+     14,
+     5,
+     14
+    ],
+    [
+     "lock",
+     0,
+     0,
+     2,
+     4,
+     1
+    ],
+    [
+     "bottom",
+     0,
+     19,
+     14,
+     10,
+     14
+    ]
+   ],
+   "model": "ChestRenderer.createSingleBodyLayer",
+   "anchors": [
+    "minecraft:entity/chest/normal"
+   ]
+  },
+  {
+   "target": "coppermine:entity/chest/storage/gold",
+   "kind": "guided",
+   "object": "coppermine:entity/chest/storage/gold",
+   "boxes": [
+    [
+     "lid",
+     0,
+     0,
+     14,
+     5,
+     14
+    ],
+    [
+     "lock",
+     0,
+     0,
+     2,
+     4,
+     1
+    ],
+    [
+     "bottom",
+     0,
+     19,
+     14,
+     10,
+     14
+    ]
+   ],
+   "model": "ChestRenderer.createSingleBodyLayer",
+   "anchors": [
+    "minecraft:entity/chest/normal"
+   ]
+  },
+  {
+   "target": "coppermine:entity/chest/storage/gold_rose_gold",
+   "kind": "guided",
+   "object": "coppermine:entity/chest/storage/gold_rose_gold",
+   "boxes": [
+    [
+     "lid",
+     0,
+     0,
+     14,
+     5,
+     14
+    ],
+    [
+     "lock",
+     0,
+     0,
+     2,
+     4,
+     1
+    ],
+    [
+     "bottom",
+     0,
+     19,
+     14,
+     10,
+     14
+    ]
+   ],
+   "model": "ChestRenderer.createSingleBodyLayer",
+   "anchors": [
+    "minecraft:entity/chest/normal"
+   ]
+  },
+  {
+   "target": "coppermine:entity/chest/storage/gold_steel",
+   "kind": "guided",
+   "object": "coppermine:entity/chest/storage/gold_steel",
+   "boxes": [
+    [
+     "lid",
+     0,
+     0,
+     14,
+     5,
+     14
+    ],
+    [
+     "lock",
+     0,
+     0,
+     2,
+     4,
+     1
+    ],
+    [
+     "bottom",
+     0,
+     19,
+     14,
+     10,
+     14
+    ]
+   ],
+   "model": "ChestRenderer.createSingleBodyLayer",
+   "anchors": [
+    "minecraft:entity/chest/normal"
+   ]
+  },
+  {
+   "target": "coppermine:entity/chest/storage/iron",
+   "kind": "guided",
+   "object": "coppermine:entity/chest/storage/iron",
+   "boxes": [
+    [
+     "lid",
+     0,
+     0,
+     14,
+     5,
+     14
+    ],
+    [
+     "lock",
+     0,
+     0,
+     2,
+     4,
+     1
+    ],
+    [
+     "bottom",
+     0,
+     19,
+     14,
+     10,
+     14
+    ]
+   ],
+   "model": "ChestRenderer.createSingleBodyLayer",
+   "anchors": [
+    "minecraft:entity/chest/normal"
+   ]
+  },
+  {
+   "target": "coppermine:entity/chest/storage/iron_brass",
+   "kind": "guided",
+   "object": "coppermine:entity/chest/storage/iron_brass",
+   "boxes": [
+    [
+     "lid",
+     0,
+     0,
+     14,
+     5,
+     14
+    ],
+    [
+     "lock",
+     0,
+     0,
+     2,
+     4,
+     1
+    ],
+    [
+     "bottom",
+     0,
+     19,
+     14,
+     10,
+     14
+    ]
+   ],
+   "model": "ChestRenderer.createSingleBodyLayer",
+   "anchors": [
+    "minecraft:entity/chest/normal"
+   ]
+  },
+  {
+   "target": "coppermine:entity/chest/storage/iron_bronze",
+   "kind": "guided",
+   "object": "coppermine:entity/chest/storage/iron_bronze",
+   "boxes": [
+    [
+     "lid",
+     0,
+     0,
+     14,
+     5,
+     14
+    ],
+    [
+     "lock",
+     0,
+     0,
+     2,
+     4,
+     1
+    ],
+    [
+     "bottom",
+     0,
+     19,
+     14,
+     10,
+     14
+    ]
+   ],
+   "model": "ChestRenderer.createSingleBodyLayer",
+   "anchors": [
+    "minecraft:entity/chest/normal"
+   ]
+  },
+  {
+   "target": "coppermine:entity/chest/storage/netherite",
+   "kind": "guided",
+   "object": "coppermine:entity/chest/storage/netherite",
+   "boxes": [
+    [
+     "lid",
+     0,
+     0,
+     14,
+     5,
+     14
+    ],
+    [
+     "lock",
+     0,
+     0,
+     2,
+     4,
+     1
+    ],
+    [
+     "bottom",
+     0,
+     19,
+     14,
+     10,
+     14
+    ]
+   ],
+   "model": "ChestRenderer.createSingleBodyLayer",
+   "anchors": [
+    "minecraft:entity/chest/normal"
+   ]
+  },
+  {
+   "target": "coppermine:entity/villager/profession/crusher",
+   "kind": "guided",
+   "object": "coppermine:entity/villager/profession/crusher",
+   "boxes": [
+    [
+     "hat",
+     32,
+     0,
+     8,
+     10,
+     8
+    ],
+    [
+     "robe",
+     0,
+     38,
+     8,
+     20,
+     6
+    ]
+   ],
+   "model": "VillagerModel.createBodyModel",
+   "anchors": [
+    "minecraft:entity/villager/villager"
+   ]
+  },
+  {
+   "target": "coppermine:entity/villager/profession/line_fitter",
+   "kind": "guided",
+   "object": "coppermine:entity/villager/profession/line_fitter",
+   "boxes": [
+    [
+     "robe",
+     0,
+     38,
+     8,
+     20,
+     6
+    ]
+   ],
+   "model": "VillagerModel.createBodyModel",
+   "anchors": [
+    "minecraft:entity/villager/villager"
+   ]
+  },
+  {
+   "target": "coppermine:entity/villager/profession/miller",
+   "kind": "guided",
+   "object": "coppermine:entity/villager/profession/miller",
+   "boxes": [
+    [
+     "hat",
+     32,
+     0,
+     8,
+     10,
+     8
+    ],
+    [
+     "robe",
+     0,
+     38,
+     8,
+     20,
+     6
+    ]
+   ],
+   "model": "VillagerModel.createBodyModel",
+   "anchors": [
+    "minecraft:entity/villager/villager"
+   ]
+  },
+  {
+   "target": "coppermine:entity/villager/profession/ore_dresser",
+   "kind": "guided",
+   "object": "coppermine:entity/villager/profession/ore_dresser",
+   "boxes": [
+    [
+     "hat",
+     32,
+     0,
+     8,
+     10,
+     8
+    ],
+    [
+     "robe",
+     0,
+     38,
+     8,
+     20,
+     6
+    ]
+   ],
+   "model": "VillagerModel.createBodyModel",
+   "anchors": [
+    "minecraft:entity/villager/villager"
+   ]
+  },
+  {
+   "target": "coppermine:entity/villager/profession/presswright",
+   "kind": "guided",
+   "object": "coppermine:entity/villager/profession/presswright",
+   "boxes": [
+    [
+     "hat",
+     32,
+     0,
+     8,
+     10,
+     8
+    ],
+    [
+     "robe",
+     0,
+     38,
+     8,
+     20,
+     6
+    ]
+   ],
+   "model": "VillagerModel.createBodyModel",
+   "anchors": [
+    "minecraft:entity/villager/villager"
+   ]
+  },
+  {
+   "target": "coppermine:entity/villager/profession/sawyer",
+   "kind": "guided",
+   "object": "coppermine:entity/villager/profession/sawyer",
+   "boxes": [
+    [
+     "hat",
+     32,
+     0,
+     8,
+     10,
+     8
+    ],
+    [
+     "robe",
+     0,
+     38,
+     8,
+     20,
+     6
+    ]
+   ],
+   "model": "VillagerModel.createBodyModel",
+   "anchors": [
+    "minecraft:entity/villager/villager"
+   ]
+  },
+  {
+   "target": "coppermine:entity/villager/profession/smelter",
+   "kind": "guided",
+   "object": "coppermine:entity/villager/profession/smelter",
+   "boxes": [
+    [
+     "head",
+     0,
+     0,
+     8,
+     10,
+     8
+    ],
+    [
+     "robe",
+     0,
+     38,
+     8,
+     20,
+     6
+    ]
+   ],
+   "model": "VillagerModel.createBodyModel",
+   "anchors": [
+    "minecraft:entity/villager/villager"
+   ]
+  },
+  {
+   "target": "coppermine:entity/villager/profession/washer",
+   "kind": "guided",
+   "object": "coppermine:entity/villager/profession/washer",
+   "facesheet": true,
+   "boxes": [
+    [
+     "hat",
+     32,
+     0,
+     8,
+     10,
+     8
+    ],
+    [
+     "robe",
+     0,
+     38,
+     8,
+     20,
+     6
+    ]
+   ],
+   "model": "VillagerModel.createBodyModel",
+   "anchors": [
+    "minecraft:entity/villager/villager"
+   ]
+  },
+  {
+   "target": "coppermine:entity/zombie_villager/profession/crusher",
+   "kind": "guided",
+   "object": "coppermine:entity/zombie_villager/profession/crusher",
+   "boxes": [
+    [
+     "hat",
+     32,
+     0,
+     8,
+     10,
+     8
+    ],
+    [
+     "robe",
+     0,
+     38,
+     8,
+     20,
+     6
+    ]
+   ],
+   "model": "ZombieVillagerModel.createBodyLayer",
+   "anchors": [
+    "minecraft:entity/zombie_villager/zombie_villager"
+   ]
+  },
+  {
+   "target": "coppermine:entity/zombie_villager/profession/line_fitter",
+   "kind": "guided",
+   "object": "coppermine:entity/zombie_villager/profession/line_fitter",
+   "boxes": [
+    [
+     "robe",
+     0,
+     38,
+     8,
+     20,
+     6
+    ]
+   ],
+   "model": "ZombieVillagerModel.createBodyLayer",
+   "anchors": [
+    "minecraft:entity/zombie_villager/zombie_villager"
+   ]
+  },
+  {
+   "target": "coppermine:entity/zombie_villager/profession/miller",
+   "kind": "guided",
+   "object": "coppermine:entity/zombie_villager/profession/miller",
+   "boxes": [
+    [
+     "hat",
+     32,
+     0,
+     8,
+     10,
+     8
+    ],
+    [
+     "robe",
+     0,
+     38,
+     8,
+     20,
+     6
+    ]
+   ],
+   "model": "ZombieVillagerModel.createBodyLayer",
+   "anchors": [
+    "minecraft:entity/zombie_villager/zombie_villager"
+   ]
+  },
+  {
+   "target": "coppermine:entity/zombie_villager/profession/ore_dresser",
+   "kind": "guided",
+   "object": "coppermine:entity/zombie_villager/profession/ore_dresser",
+   "boxes": [
+    [
+     "hat",
+     32,
+     0,
+     8,
+     10,
+     8
+    ],
+    [
+     "robe",
+     0,
+     38,
+     8,
+     20,
+     6
+    ]
+   ],
+   "model": "ZombieVillagerModel.createBodyLayer",
+   "anchors": [
+    "minecraft:entity/zombie_villager/zombie_villager"
+   ]
+  },
+  {
+   "target": "coppermine:entity/zombie_villager/profession/presswright",
+   "kind": "guided",
+   "object": "coppermine:entity/zombie_villager/profession/presswright",
+   "boxes": [
+    [
+     "hat",
+     32,
+     0,
+     8,
+     10,
+     8
+    ],
+    [
+     "robe",
+     0,
+     38,
+     8,
+     20,
+     6
+    ]
+   ],
+   "model": "ZombieVillagerModel.createBodyLayer",
+   "anchors": [
+    "minecraft:entity/zombie_villager/zombie_villager"
+   ]
+  },
+  {
+   "target": "coppermine:entity/zombie_villager/profession/sawyer",
+   "kind": "guided",
+   "object": "coppermine:entity/zombie_villager/profession/sawyer",
+   "boxes": [
+    [
+     "hat",
+     32,
+     0,
+     8,
+     10,
+     8
+    ],
+    [
+     "robe",
+     0,
+     38,
+     8,
+     20,
+     6
+    ]
+   ],
+   "model": "ZombieVillagerModel.createBodyLayer",
+   "anchors": [
+    "minecraft:entity/zombie_villager/zombie_villager"
+   ]
+  },
+  {
+   "target": "coppermine:entity/zombie_villager/profession/smelter",
+   "kind": "guided",
+   "object": "coppermine:entity/zombie_villager/profession/smelter",
+   "boxes": [
+    [
+     "head",
+     0,
+     0,
+     8,
+     10,
+     8
+    ],
+    [
+     "robe",
+     0,
+     38,
+     8,
+     20,
+     6
+    ]
+   ],
+   "model": "ZombieVillagerModel.createBodyLayer",
+   "anchors": [
+    "minecraft:entity/zombie_villager/zombie_villager"
+   ]
+  },
+  {
+   "target": "coppermine:entity/zombie_villager/profession/washer",
+   "kind": "guided",
+   "object": "coppermine:entity/zombie_villager/profession/washer",
+   "boxes": [
+    [
+     "hat",
+     32,
+     0,
+     8,
+     10,
+     8
+    ],
+    [
+     "robe",
+     0,
+     38,
+     8,
+     20,
+     6
+    ]
+   ],
+   "model": "ZombieVillagerModel.createBodyLayer",
+   "anchors": [
+    "minecraft:entity/zombie_villager/zombie_villager"
+   ]
+  }
+ ]
+}

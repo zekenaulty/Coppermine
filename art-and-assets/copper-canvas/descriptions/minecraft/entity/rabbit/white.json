@@ -1,0 +1,59 @@
+{
+  "asset": "minecraft:entity/rabbit/white",
+  "name": "White",
+  "family": "creatures.beasts",
+  "materials": [
+    "wool",
+    "skin"
+  ],
+  "identity": "A small white rabbit in the standard Minecraft pose, with an upright head, long ears, compact body, short forelegs, stronger haunches and a tiny tail. Its skin is arranged as separate box faces for the head, body, ears, legs, feet, tail and nose, and the rabbit’s readable shape depends on those parts staying in place.",
+  "art_direction": {
+    "composition": "Paint it as a soft field-animal skin with rounded fur masses, gentle form shading and clear box seams where the model folds. Keep the rabbit lean and springy, with the head slightly larger and the hindquarters more substantial than the forelegs.",
+    "palette": "Mostly bright white and pale silver-white, with cooler grey shading in the recesses and a faint pink accent on the nose and inner mouth area. Keep the overall look clean, luminous and lightly brushed rather than starkly flat.",
+    "details": "The body, head, ears and legs should read as plush fur blocks with subtle directional fur flow, small shadow wedges under overlaps and slightly darker grey at the paws and ear bases. The nose is a tiny soft pink patch, the tail a fluffy pale puff, and the feet carry the darkest grey accents so the pose stays easy to read.",
+    "character": "A calm, delicate rabbit with a tidy winter-white coat and a light, airy presence. It should feel alert but gentle, like a small creature pausing mid-hop.",
+    "fur_treatment": "Use soft, compact fur texture with tiny variations between white and cool grey panels; keep the fur smooth enough for a clean game-read at distance.",
+    "model_readability": "Preserve the distinct ear lengths, the rounded body block, the small tail and the narrow feet so the silhouette remains instantly recognisable."
+  },
+  "preserve": [
+    "Upright rabbit silhouette with long ears",
+    "Separate head, body, ears, legs, feet, tail and nose parts",
+    "Small pink nose accent",
+    "Tiny fluffy tail",
+    "Clear distinction between forelegs and hind legs"
+  ],
+  "avoid": [
+    "Adding harnesses, collars, markings or other new features",
+    "Turning the rabbit into a stylised toy or a different species",
+    "Flattening the ear shapes or hiding the leg separation"
+  ],
+  "faces": {
+    "minecraft:entity/rabbit/white": {
+      "part": "body box",
+      "direction": "A mostly white furred torso with soft grey side shading and pale highlights, wrapped across all six faces as a compact rounded body block. By part: body: The torso is a compact white furred body block with soft grey shading on the sides and underside, giving the rabbit a rounded but lean shape; head: The head is a bright white box with gentle contour shading and a small face area, set to read clearly as the rabbit’s front; right ear: The right ear is a tall narrow white ear with pale grey structure and slight pink warmth near the base; left ear: The left ear is a matching tall narrow ear, white and lightly shaded, preserving the rabbit’s upright alert silhouette; tail: The tail is a tiny fluffy white puff with faint grey shading, tucked close behind the body; nose: The nose is a tiny soft pink tip at the muzzle, the only strong colour accent on the face; right front leg: The right front leg is a slim pale furred support leg with a slightly darker lower edge to separate it from the chest; left front leg: The left front leg is another slim pale support leg, similarly shaded to keep the stance symmetrical and readable; right haunch: The right haunch is a fuller hindquarter mass in white fur, rounded and springy with gentle grey depth; left haunch: The left haunch is the other rounded hindquarter mass, matching the first and anchoring the rabbit’s back half; right hind foot: The right hind foot is a small planted paw with darker grey emphasis at the base for contact and weight; left hind foot: The left hind foot is the matching planted paw, similarly shaded to ground the rabbit’s stance."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "18576dc7cebfba346bd8fc7915453efdb78d276b94f16054d6b373742c1a8d75",
+    "suggested_materials": [
+      "fur"
+    ],
+    "generated": {
+      "family": "a4d1af5678d290dd9740c18ac9340239288fc545c1303b06f291c5569d5febd5",
+      "materials": "e91bb53e25fb4ff318d036ea9a728c8fb7d7f4aac5159de4f3d63e90819c2357",
+      "identity": "5d11d6093b588bcffe0b466846645784cf4871180f92d41c370f9d0c92faf209",
+      "art_direction": "989c0ad564a6cdc6c239486a19db30324596bab1d4ef73987173dd43388953e9",
+      "preserve": "b4cebe84777c35e965b91c71cfbf4782c580cd4adbbb7f999221775d26d65e14",
+      "avoid": "85992631d205db738a07b3effa286a590f6c5d084aeea427a3b0fc8181f7fb5d",
+      "faces": "0ea9ee3035c3fe74ef7d37e21d2e898f9d1afe7819866f6494ee930663984396",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

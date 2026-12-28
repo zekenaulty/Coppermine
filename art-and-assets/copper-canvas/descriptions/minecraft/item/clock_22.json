@@ -1,0 +1,56 @@
+{
+  "asset": "minecraft:item/clock_22",
+  "name": "Clock 22",
+  "family": "items.goods",
+  "materials": [
+    "brass",
+    "iron",
+    "gold"
+  ],
+  "identity": "A round pocket clock face, centered and front-on, with a warm brass rim and a simple dark face behind a single pale hand. The silhouette is circular with a small lower protrusion from the casing, and the design must stay readable as a clock at a glance.",
+  "art_direction": {
+    "composition": "Paint it as a compact circular medallion with a thick outer casing, a dark central dial, and one clear hand crossing the face. Keep the body symmetrical and slightly chunky, with the lower edge dipping into a small housing rather than a perfect circle.",
+    "palette": "Use warm brass and gold for the casing, with a deep charcoal dial and a cool bluish-grey hand or inner plate for contrast. Keep the highlight on the upper rim bright and the lower rim deeper and earthier.",
+    "details": "Emphasize the metal rim with a few angular highlight facets and darker protected seams, while the face stays mostly flat and simple. Add a small offset block of darker metal at the lower edge to preserve the clock’s mechanical silhouette.",
+    "character": "Make it feel like a sturdy clockwork instrument, polished enough to be treasured but slightly worn from use. The look should be elegant and utilitarian rather than ornate.",
+    "readability": "Preserve the single clear hand and the dark face so the object still reads instantly as a clock icon.",
+    "surface_treatment": "Use chunky, hand-painted shading with clean contour emphasis and only a few strong shadow shapes."
+  },
+  "preserve": [
+    "Round clock silhouette with a thick brass casing.",
+    "Dark central face with one visible hand angled across it.",
+    "Small lower casing protrusion; no new openings, buttons, or extra dials."
+  ],
+  "avoid": [
+    "Extra clock hands or tick rings that are not present.",
+    "Any glass lens effect that turns the face into a reflective window.",
+    "Adding decorative text, numbers, or unrelated machinery parts."
+  ],
+  "faces": {
+    "minecraft:item/clock_22": {
+      "part": "inventory icon",
+      "direction": "A circular brass clock with a dark face, a pale hand crossing the dial, and a small lower metal bump in the casing."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "67fceaca71be54d6d1bda5fba08b679ddab772bc08a5fd0dcc7a6c2e793409ff",
+    "suggested_materials": [],
+    "generated": {
+      "family": "8142ae713c28a08935652aaa62d5eb50946115cd67cc060f8a40bb7a3c0d728c",
+      "materials": "dc88a1c7104d69657510b71c4a6ba0551b60086180310bc3caeb3c1dfed659e0",
+      "identity": "dd7f4043097cd7c6ee3ba88da19d378be463042b2ea3013d5cd7985adf91c89c",
+      "art_direction": "8f8689da68ccac1a7c9420ab74269fc0da6c4dcb3d9fb510296069664f26929d",
+      "preserve": "f011d7cb9c8eba6a74608f991632f50943b555ec16c5317feaff6ae366a954d0",
+      "avoid": "910355b0565f54eab7d0dd0d3e9c8747c79c2be19f7ef3db57d658093d2f514c",
+      "faces": "61a91db1814d9a5083a5cfbd8f6386be94af206156762b4b8227cd2aa31f3bad",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

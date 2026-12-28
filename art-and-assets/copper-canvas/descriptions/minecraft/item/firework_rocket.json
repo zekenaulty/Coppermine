@@ -1,0 +1,64 @@
+{
+  "asset": "minecraft:item/firework_rocket",
+  "name": "Firework Rocket",
+  "family": "items.goods",
+  "materials": [
+    "paper",
+    "redstone",
+    "fired_clay"
+  ],
+  "identity": "A small firework rocket shown as a single slender stick with a pointed red cap and a tiny folded paper body. It has one vertical shaft, a narrow pale band near the top, a red-and-white wrapped midsection, and a dark tail at the bottom.",
+  "art_direction": {
+    "composition": "Keep the rocket as a thin upright item silhouette with a compact head, narrow body, and short trailing end. Use flat, crisp shapes and a clean central spine so it reads clearly in inventory.",
+    "palette": "Use a festive but restrained palette: deep red, bright paper white, and a muted dark brown tail, with a small cool pale accent under the cap. Keep the tones punchy against transparency, with modest shading only along the edges.",
+    "details": "Paint the top as a faceted little paper cap with a darker red crown and a small pale collar beneath it. The body should read as a wrapped paper cylinder with one bright white strip and one red strip, ending in a short dark fuse-like base.",
+    "character": "Give it a precise handmade feel, like a carefully assembled celebratory rocket from a clockwork workshop. It should look neat, light, and a little old-fashioned rather than glossy or toy-like.",
+    "shape": "Preserve the narrow vertical silhouette and the slight notch at the top where the cap broadens before tapering into the shaft.",
+    "shading": "Use two or three compact shadow shapes only, keeping the sprite readable and airy with no background color fill."
+  },
+  "preserve": [
+    "Single firework rocket item silhouette",
+    "Red pointed top with darker crown",
+    "Small pale band below the cap",
+    "Vertical wrapped body with red and white sections",
+    "Short dark bottom tail",
+    "Transparent background and crisp cutout edges"
+  ],
+  "avoid": [
+    "Adding extra straps, metal parts, windows, or a lantern-like opening",
+    "Turning it into a bottle, wand, or missile shape",
+    "Busy surface patterns or repeated motifs",
+    "Large gradients or heavy glow"
+  ],
+  "faces": {
+    "minecraft:item/firework_rocket": {
+      "part": "full item sprite",
+      "direction": "A slender upright rocket with a red pointed cap, a pale collar beneath it, a red-and-white wrapped central body, and a short dark tail at the bottom; the whole object is cut out on transparency with no background or opening."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The original bottom end is very small and dark, so its exact material read is slightly ambiguous."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "8234d5231bf4d7aefd13eefe418a3284046c8b7966bb891f000b82f3a84f16ff",
+    "suggested_materials": [
+      "paper_fuse"
+    ],
+    "generated": {
+      "family": "8142ae713c28a08935652aaa62d5eb50946115cd67cc060f8a40bb7a3c0d728c",
+      "materials": "e6d52adedf3ea76aac90b59063daff33d237f25e7dd2dade95a09f43e5d7da09",
+      "identity": "0737c7ac8ed4e3e4bb5cd9394d5fb46bfa23481caf55b7bac094f749aebe6930",
+      "art_direction": "7c898d2c70895734c084ad823a233796ec79e68d3c13aef307d6c82366a74dc2",
+      "preserve": "b0101bd8fe6b9c40b6d1f24800403bfed767967ea2b25bcf9c43c731ba6cf0fb",
+      "avoid": "1e93279e8952755f5872f3d403d1a286ff78b0577e4e2218181c99f27c71080b",
+      "faces": "1a1074e0a45374f973b2f2bebb65b2dae5be5eae8cbe9333fa859652efdef8cc",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "7e0eb49c5a085db9b88c869e3337c1eddccae6614ee7eefaff2ea536111f1860"
+    }
+  }
+}

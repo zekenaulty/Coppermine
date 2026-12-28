@@ -1,0 +1,72 @@
+{
+  "asset": "minecraft:block/beehive",
+  "name": "Beehive",
+  "family": "architecture.planks",
+  "materials": [
+    "honey_oak",
+    "wool"
+  ],
+  "identity": "A blocky woven beehive with a flat-topped, barrel-like silhouette and one marked front face. The front face is the only side with a dark recessed entry band, and the honeyed variant adds visible dripping comb glow without changing the openings or overall shape.",
+  "art_direction": {
+    "composition": "Paint it as a compact stacked-wood hive with broad horizontal bands, softened edges, and slightly alternating slats across the body. Keep the front panel distinct with its darker inset opening zone, while the honey state reads as the same face with bright amber seepage near the upper and center slats.",
+    "palette": "Warm honey-gold and tan wood with deeper brown shadows, plus bright amber honey on the lit variant. Use muted matte planes overall, with a few richer orange highlights where the honey catches light.",
+    "details": "Give the surfaces gentle grain, plank seams, and a hand-built woven feel rather than smooth boards. The end face should read as layered horizontal slats with a few darker joints, while the front face keeps its recessed central band and the honey version adds glowing drips and small glossy highlights.",
+    "character": "A neat frontier hive, practical and rustic, with a slightly crafted, clockwork-world folk feel. It should feel warm, dry, and handmade, then turn syrupy and alive in the honeyed state.",
+    "shape_language": "Keep the silhouette squared and block-native, with the front face clearly readable at a glance and no extra fittings beyond the original inset opening band.",
+    "surface_treatment": "Use soft hand-painted grain and layered shadow shapes to suggest packed wooden sections and woven texture, not separate loose boards.",
+    "honey_state": "For the honeyed texture, make the upper rim and central seam glow with amber seepage and small glossy runs, but keep the same front layout and opening position."
+  },
+  "preserve": [
+    "Two distinct end-cap textures: a plain slatted end and a front face with a dark recessed central band.",
+    "The honeyed front keeps the same face layout and opening area, only adding visible honey coloration and seepage.",
+    "Horizontal stacked-slat construction across the body with a compact, hive-like cubic silhouette."
+  ],
+  "avoid": [
+    "Do not add extra holes, handles, latches, straps, metal bands, or carved symbols.",
+    "Do not turn the front recess into a full door or window; it remains a shallow beehive opening band.",
+    "Do not introduce floral decorations, comb hexagons, or busy repeating motifs that the sprite does not show."
+  ],
+  "faces": {
+    "minecraft:block/beehive_end": {
+      "part": "plain hive end",
+      "direction": "A flat honey-wood end cap made of stacked horizontal slats, with soft tan boards, darker seam lines, and a compact blocky edge all around."
+    },
+    "minecraft:block/beehive_front": {
+      "part": "front opening face",
+      "direction": "A darker recessed front panel with the same stacked slats around a central opening band, framed by warm wood and small pale inset side patches."
+    },
+    "minecraft:block/beehive_front_honey": {
+      "part": "honeyed front opening face",
+      "direction": "The same front panel and opening band, now crowned and streaked with bright amber honey that collects along the upper rim and drips toward the center slats."
+    },
+    "minecraft:block/beehive_side": {
+      "part": "side wall",
+      "direction": "A long hive side of horizontal wooden slats with a darker upper band and lighter lower planks, evenly stacked with soft seam breaks and no opening."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The game uses separate front and end textures with the front face rotated by placement; keep the front-specific band centered and the end texture generic."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "4bfb9079a3b17fa441b97085d72b92dd507e15ca705f087d84c51ccbc9246935",
+    "suggested_materials": [
+      "wax"
+    ],
+    "generated": {
+      "family": "bd011e4fee56b9c08adb29cc010306e56190ea401c633c780622e2a95c6c9f3f",
+      "materials": "5a11020153ba0babb42c71bc49bfecd785961145fceafbb8d8acdc3bf905bcc6",
+      "identity": "64e8758c6e60f33f73caf0e97a552ae04a0ef4794e49669f7d000dd308e02c09",
+      "art_direction": "c2a48308c4f123ff514b08a96c334cf79a3ad17cf068213bf0ba8a41c7d7446f",
+      "preserve": "cf94a49e3589869ee994d6b00451ea26a93842da1a641d8840ceef02044de28c",
+      "avoid": "e397b96524334a1b53ceb651741a7c204a89c0b5bcff8baf61a0da9f0920e0b2",
+      "faces": "92a9d18c8a6a52af33830dcff2aa3a5930e2c1ed5e6c4668232b58a594e61931",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "e38e45224419b40104b711cb20e22387c036d6315410053cc64fd8af197c66d7"
+    }
+  }
+}

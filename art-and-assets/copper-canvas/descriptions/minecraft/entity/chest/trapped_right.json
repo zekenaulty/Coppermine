@@ -1,0 +1,58 @@
+{
+  "asset": "minecraft:entity/chest/trapped_right",
+  "name": "Trapped Right",
+  "family": "architecture.models",
+  "materials": [
+    "honey_oak",
+    "forged_iron",
+    "redstone"
+  ],
+  "identity": "A right half of a trapped chest: a wooden lid and base with a small front lock fitting, arranged in the standard chest box layout. It is the right-hand variant, so the lock sits on the front face near the center seam and the silhouette reads as a lidded storage chest.",
+  "art_direction": {
+    "composition": "Paint it as a compact clockwork chest with warm honey-oak boards and a restrained metal trap mechanism. Keep the lid, lock and lower body clearly separated, with the chest’s edges and panel joints readable at a glance.",
+    "palette": "Warm honey browns, darker brown shadowing in the joints, and a cool grey metallic lock with a slightly brighter highlight. Use a few amber-gold notes to suggest the trapped mechanism without making it flashy.",
+    "details": "The lid should read as a wooden top with a darker band along the front edge and lighter grain on the upper surface. The body below stays boxy and timber-like, while the lock is a small square metal fitting that punctuates the front with a cold mechanical note.",
+    "character": "Solid, practical and slightly alarmed in tone, like a well-made storage chest that has been fitted with a precise security latch. The finish should feel hand-painted and durable, not ornate.",
+    "seam_language": "Keep the chest’s plank seams and panel breaks crisp so the lid and base remain immediately legible.",
+    "lock_emphasis": "The lock should remain compact and centered on the front seam, with a bright worn edge and darker recesses."
+  },
+  "preserve": [
+    "Right-hand trapped chest variant.",
+    "Standard two-part chest silhouette with a lid above and a lower box below.",
+    "Small metal lock on the front face near the center seam.",
+    "Wooden storage chest proportions and openings as implied by the base game model.",
+    "No extra fittings, handles or ports beyond the original chest design."
+  ],
+  "avoid": [
+    "Extra windows, vents, straps or hinges not present on the original chest.",
+    "Turning the lock into a large padlock or adding decorative runes.",
+    "Changing the chest into another container shape or a double-wide block."
+  ],
+  "faces": {
+    "minecraft:entity/chest/trapped_right": {
+      "part": "lid",
+      "direction": "A honey-oak lid panel with darker front-edge banding, a lighter worn top surface, and blocky seam divisions that show the upper chest half as a wooden cap. By part: lid: The upper chest body, painted as a wooden lid with warm grain and a darker front lip; lock: The small front security fitting, painted as a compact cool-grey metal mechanism; bottom: The lower storage body, painted as the chest’s boxy wooden base with matching boards and seams."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "4005ad6bc47ebc38d7cb540ed8e457218302c5b7e2288050d6f2fc0a5c726835",
+    "suggested_materials": [],
+    "generated": {
+      "family": "ce3c7fe53f8ce5a9de11a0c8a7cecc39a27d88fd447c072d6413db182e3b8857",
+      "materials": "900a20265f4f9d795f44d787cde5ecc2a66960d85b0eac117d8ff077cddc363a",
+      "identity": "f8dfe101a3ee92745429ef34cec8f653f61f18ebf862b9417001f36ee3fafeaf",
+      "art_direction": "87342283eee2aea86d35467a52ab98895c9a8ec60d37eb2c7be0554d369de6c8",
+      "preserve": "c44d86b10f645c45496ae08ce7a0558c17e50b46c165f7fd944e5ab33e938904",
+      "avoid": "8436ce1524e968702944fd3d3fa4f843334d19cb436efcd0275037948aada14c",
+      "faces": "39b89fb8f96da3ca8592d66147485929c6efbd5d57c4d50e17c5c8c49b597a4a",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

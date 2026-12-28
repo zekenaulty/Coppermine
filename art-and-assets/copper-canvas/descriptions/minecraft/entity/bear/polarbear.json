@@ -1,0 +1,57 @@
+{
+  "asset": "minecraft:entity/bear/polarbear",
+  "name": "Polarbear",
+  "family": "creatures.beasts",
+  "materials": [
+    "organic",
+    "hide"
+  ],
+  "identity": "A polar bear creature skin with a broad white head, a separate muzzle/face panel, a large torso, a smaller rear torso panel, two hind legs and two front legs. The layout keeps the head, body and paired legs in the standard bear skin positions so the animal reads clearly from every angle.",
+  "art_direction": {
+    "composition": "Paint it as a heavy arctic coat over rounded animal forms, with broad pale masses and slightly darker cream shadows at overlaps and undercuts. Keep the silhouette stout and readable, with the muzzle, ears, torso and four legs each distinct in the unfolded skin.",
+    "palette": "Near-white fur with soft cream and pale grey shading, plus tiny dark facial accents for the eyes and nose. Use cool, gentle contrast rather than strong markings, so the bear feels snowy, heavy and calm.",
+    "details": "The fur should be plush and dense, with soft directional shading that suggests volume without breaking the clean white coat. Keep the face simple and alert, with small dark features and slight warm-grey depth around the muzzle, ears and limb joints.",
+    "character": "A sturdy, cold-water polar bear with a calm, watchful presence and a thick winter coat. It should feel weighty and powerful, but still soft and natural rather than fierce.",
+    "fur_handling": "Use subtle layered fur shading and faint edge darkening where forms overlap, but avoid visible stripes or busy markings.",
+    "facial_readability": "Keep the muzzle and eye area clean and immediately recognisable at game distance, with the nose and eyes small but distinct."
+  },
+  "preserve": [
+    "Head is a separate large cube-shaped bear head with ears positioned on top and the face arranged in the usual bear layout.",
+    "A small muzzle/face region must remain on the head front so the bear reads as a polar bear, not a plain white cube.",
+    "Body is a large torso panel with the bear's rounded bulk preserved.",
+    "Four legs must remain separated into hind and front pairs in the original positions.",
+    "The overall silhouette must stay stocky, low and bear-like, with no added accessories or missing limbs."
+  ],
+  "avoid": [
+    "Do not add markings, harnesses, scars, collars or other accessories.",
+    "Do not turn the white coat into patterned stripes, spots or patchwork.",
+    "Do not change the model layout or merge the legs into the body."
+  ],
+  "faces": {
+    "minecraft:entity/bear/polarbear": {
+      "part": "head",
+      "direction": "A full cube head wrapped in thick white fur, with soft cream shading across the cheeks, crown and sides and slightly darker underplanes near the jaw and rear corners. The face area stays clean and readable, with small dark eye and nose accents placed in the bear's usual positions. By part: head: The head is the main polar bear skull and fur cap, painted as a square furry block with rounded cream shading and small dark facial features. It reads as a thick winter head rather than a decorative mask; head 3 + head 4: These tiny head pieces are the small ear and upper-head detail areas, kept very pale with a little grey depth and minimal dark accents. They should read as little fur-tipped protrusions, not separate objects; body 2: This is the rear body section of the bear's torso, a compact continuation of the white fur mass with soft shading around the back and underside. It should feel like the hind part of the torso, matching the main body in tone and texture; body: This is the main torso section, a large rounded bear body painted in near-white fur with gentle cream shadows and slightly darker undercuts. It should look heavy and plush, with no extra markings or gear; left hind leg + right hind leg: This shared leg section is the paired hind legs, both painted as thick furry limbs with soft white-to-cream shading. The paws should be grounded and simple, keeping the bear's back end sturdy; left front leg + right front leg: This shared leg section is the paired front legs, similarly thick and furred but a little more forward and weight-bearing in feel. Keep the white coat continuous, with small shadow shapes to separate the legs from the body; head 2: This is the snout and face-detail piece, carrying the darker nose and eye accents on a pale muzzle. It should be the clearest facial read on the skin, with the bear's expression kept calm and simple."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "f19392c5cba9f67fdf05a5fa8eed1bcbbd1f026f515b7a4f4b2a6f87f5792bb9",
+    "suggested_materials": [],
+    "generated": {
+      "family": "a4d1af5678d290dd9740c18ac9340239288fc545c1303b06f291c5569d5febd5",
+      "materials": "c666c6ac3a22dec22a04e743dda057dbad790d64324d1277e714e95f6f49233a",
+      "identity": "3f93e6541032aa8141fb84ef60e5ec4c6d20d6bba635f4d850ec7ef774badcc0",
+      "art_direction": "02bea67127658f8d1386180eaaeb79c19df958fbdda2549f48c6c3963fc0fc8d",
+      "preserve": "60cd2e3e4a4756b3b73457182f2682b046592de02dcfdf601e949a9c724c50b2",
+      "avoid": "7088388b279e098aff223406ee766354111a3bc17ea7a9490789a8dc71f029ab",
+      "faces": "1b9ece2b6c4386473e870378ceca5c44b6a8e1f12bed75e0f4546d65b006a953",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

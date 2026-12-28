@@ -1,0 +1,55 @@
+{
+  "asset": "minecraft:item/cooked_porkchop",
+  "name": "Cooked Porkchop",
+  "family": "items.food",
+  "materials": [
+    "organic"
+  ],
+  "identity": "A single cooked pork chop inventory icon, shown as a compact bone-in meat cut with a rounded thick end, a narrower tapered end, and a darker browned fat cap on one side. The silhouette stays slightly angled and asymmetrical, with the meat mass and bone nub clearly readable at a glance.",
+  "art_direction": {
+    "composition": "Paint it as a plump cooked cut of meat with one pale bone nub and uneven cooked surfaces, using broad faceted planes rather than smooth render shading. Keep the form simple and chunky, with the fat and browned edges defining the outline more than interior detail.",
+    "palette": "Warm tan and beige meat, with pale cream highlights, honey-brown cooked edges, and a small dark toasted accent. Keep the colours appetising but restrained, with soft midtones and only a few stronger shadow shapes.",
+    "details": "Show a lightly seared exterior with a few firmer browned patches and a moist, cooked interior glow in the centre planes. The top and lower edges should feel thicker and more solid than the middle, with subtle grain-like muscle texture rather than visible fibers.",
+    "character": "Plain, rustic, and appetising, like a simple campfire meal rendered with careful comic-style clarity. It should feel sturdy and edible rather than glossy or greasy.",
+    "lighting": "Use even inventory-icon lighting with small, clean highlight planes and no hard cast shadow or background effect.",
+    "shape": "Keep the small bone end and the thicker meat body distinct so the item is instantly identifiable even at tiny size."
+  },
+  "preserve": [
+    "Single cooked porkchop icon only; no added garnish, plate, or background.",
+    "One rounded thick end and one narrower tapered end, with the bone nub implied by the lighter protruding section.",
+    "Dark browned outer edge along one side and lower portions, with the main meat mass staying lighter.",
+    "Overall angled silhouette and compact chunked shape as a carried inventory item."
+  ],
+  "avoid": [
+    "Raw-red meat colouring.",
+    "Bone, grill marks, sauces, steam, or any extra food items.",
+    "Making it look like a flat slab, steak, or generic meat cut without the porkchop silhouette."
+  ],
+  "faces": {
+    "minecraft:item/cooked_porkchop": {
+      "part": "inventory icon body",
+      "direction": "A single bone-in meat cut with a rounded upper end, a tapered lower end, and a darker browned outer side. The sprite shows creamy beige cooked flesh in stepped facets, a small pale bone-like nub near the centre-right, and toasted brown edges around the perimeter with no other objects or markings."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "1a3853f3d196a0ca64806d99ac8f313e2d07acb1544f540eba44f6df13b34c86",
+    "suggested_materials": [],
+    "generated": {
+      "family": "eb328c80b2b4dc64099bf4dd055eb8b728ef6b2b590117e117bea7673a0a96d1",
+      "materials": "2ad15e2361d7e15e21eea0c46223c7ed112e77afa6196affed26e0d8bd363dc7",
+      "identity": "164eb08ed8f15efde3ca990f7770489eee4dea8f26f1a5a476e18eca0a6abd6b",
+      "art_direction": "1d52d6605377508b213ea052f00a00bc8c1507fe9a79064d5dc9383ea735c0ce",
+      "preserve": "2573b45471c9a3a80d39d0b561aabf1b876a3ce124512fe1e3b0c9204f26b922",
+      "avoid": "16887fda70be99d57a426d35b24d70d4f07516570e9511c017d117167b252e5d",
+      "faces": "3719241d50eeee11b59f18970c2b49a2cf3adfb834c07e1636e5662f10c83ee2",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

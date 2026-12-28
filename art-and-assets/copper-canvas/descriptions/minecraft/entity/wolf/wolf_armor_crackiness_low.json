@@ -1,0 +1,55 @@
+{
+  "asset": "minecraft:entity/wolf/wolf_armor_crackiness_low",
+  "name": "Wolf Armor Crackiness Low",
+  "family": "effects.overlay",
+  "materials": [
+    "stone"
+  ],
+  "identity": "A low-crack overlay for wolf armour, drawn as sparse damage flecks across the armour skin. It is not the armour itself; it is only the faint crack stage sitting over the covered wolf model.",
+  "art_direction": {
+    "composition": "Scattered tiny crack marks with lots of empty space, arranged as a light damage layer rather than a filled panel.",
+    "palette": "Mostly dark charcoal marks on a flat neutral field, with a few softer mid-grey strokes and no strong colour shifts.",
+    "details": "The sprite is almost entirely empty, with small broken specks and short jagged dashes spaced widely apart. The marks read as very low wear, keeping the overlay subtle and readable at a glance.",
+    "character": "Quiet, minimal damage with an understated mechanical feel, like light abrasion on a hardened surface.",
+    "coverage": "Keep the cracks very sparse and tiny, leaving most of the texture transparent.",
+    "line_quality": "Use crisp, angular micro-fractures with a few darker anchor pixels and broken, irregular edges.",
+    "readability": "The marks should suggest an early crack stage from a distance, not heavy shattering or grime."
+  },
+  "preserve": [
+    "Only scattered crack marks are visible; the rest of the texture remains transparent.",
+    "The overlay must stay aligned to the wolf-armor shape and function as a crackiness layer."
+  ],
+  "avoid": [
+    "Do not add armour plates, seams, straps, or any base wolf armour forms.",
+    "Do not turn the marks into smoke, scratches, stains, or a full surface pattern."
+  ],
+  "faces": {
+    "minecraft:entity/wolf/wolf_armor_crackiness_low": {
+      "part": "crack overlay",
+      "direction": "Sparse dark crack flecks and short broken fracture lines scattered across the sprite, with nearly all pixels empty; the marks are tiny, angular, and isolated rather than forming any filled shape. By part: real head: The head overlay is almost empty, with only a few tiny crack specks that suggest light wear on the wolf’s head armour area; upper body: The upper body overlay carries a handful of faint fracture dashes and dark flecks, thinly spread over the torso area; body: The body overlay shows the broadest cluster of low crack marks, still sparse and subtle, with small broken chips and short angular lines."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "820b6d6aa2c04c9f46e74f60c2ee1ba28aaa6537e7bdecb1b73cafb1738669ab",
+    "suggested_materials": [
+      "graphite"
+    ],
+    "generated": {
+      "family": "cdf8029dbf584b6200a824c8edf254fcf0668eb1da350fb4df05a9d22d11487d",
+      "materials": "055ef6a5030cff1d5ab2e6a20bebad1cbc2e59179318e9d5b78d9f1140ac1360",
+      "identity": "07de31eac9f92a0cacdedd3acf6d5a26d2f40df33024e1db686d045e8b6327d7",
+      "art_direction": "d7a9553900dbacf72cf23b4efe5bfa345e17e965e54f9c24be07caf2d42f6f48",
+      "preserve": "82286be36bc4351a0b94eae65732be762f10b7a05a2998d5c90b2f6a77032f4e",
+      "avoid": "72aabb061b0c0fbddd18b414d797bcb4ad12816a5caa66f5546d99d01e7d91d0",
+      "faces": "abc4dc3cab7dc7de64eff7948b44677bd10688aafa215a22084f6737a6607341",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

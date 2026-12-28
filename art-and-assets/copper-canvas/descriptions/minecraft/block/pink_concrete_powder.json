@@ -1,0 +1,55 @@
+{
+  "asset": "minecraft:block/pink_concrete_powder",
+  "name": "Pink Concrete Powder",
+  "family": "terrain.loose",
+  "materials": [
+    "fired_clay",
+    "sand"
+  ],
+  "identity": "A loose block of pink concrete powder, meant to read as a compact pile of fine material rather than a solid stone block. It has no openings, fittings, or separate parts; the whole face is an even field of granular powder.",
+  "art_direction": {
+    "composition": "Paint it as a flat, full-canvas square of packed powder with softly interlocked grain clusters and a few larger pale patches for texture variation. Keep the surface quiet and uniform, with no directional hardware, seams, or landmark details.",
+    "palette": "Muted pastel pink with slightly lighter rose flecks and warmer blush midtones, lit evenly and softly. The shading should stay within one family of pinks, with gentle value shifts rather than strong contrast.",
+    "details": "Use fine, blocky pigment speckling and soft-edged tonal patches to suggest dry, compressible powder. The surface should feel matte and granular, with only subtle contact-shadow suggestions between clustered grains.",
+    "character": "Dry, chalky, and construction-like, as if sifted from dyed mineral dust and pressed into a tidy cube. It should feel simple and utilitarian rather than glossy or plush.",
+    "surface_rhythm": "Break the face into irregular, pixel-sized powder clumps that repeat without forming a visible pattern.",
+    "value_control": "Reserve the darkest pinks for tiny recesses and keep the overall block pale and airy."
+  },
+  "preserve": [
+    "Single 16×16 square texture with no cutouts or separate components.",
+    "Overall identity as pink concrete powder, a loose powder block rather than a solid masonry block."
+  ],
+  "avoid": [
+    "Do not add cracks, labels, borders, tools, or any opening/fitting details.",
+    "Do not make it glossy, fibrous, or cloth-like; it should stay dry and granular."
+  ],
+  "faces": {
+    "minecraft:block/pink_concrete_powder": {
+      "part": "whole block face",
+      "direction": "An even field of pink powder grains and soft pixel-clumps, with lighter blush patches scattered through the surface and no structural parts or openings."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "b2a0a4732bcab8b979ccfcd9d0b2cde1166f3d79924d29e308c56d331c193ed7",
+    "suggested_materials": [
+      "chalk"
+    ],
+    "generated": {
+      "family": "8286e2a1587a554bc0fc9477ad9ddddde38f352a944f5da646a25959131d71c7",
+      "materials": "e13db366f25580206f03b68604eab77295e0029cad168909bdeb8bde06102b2c",
+      "identity": "4e505d3b5e73d1edb180958734e88ef60e77c46807769b400a89149e766d3669",
+      "art_direction": "c5b5feb0376aa010b7e6c8975312a26a1653dc072ff74daeb35936a5dc2e1732",
+      "preserve": "c761522247fc8931656c56596269860d96b214d9302a81d3555114add51fa852",
+      "avoid": "3434bc32da6612f7e9610c6fff1d9d45461d4b938f0dce4b48481450a96082ad",
+      "faces": "a125632d61255e02f68c3737d0adebc3f3f1677ae57ede46b9879b358afaef5f",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

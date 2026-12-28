@@ -1,0 +1,58 @@
+{
+  "asset": "minecraft:block/wither_rose",
+  "name": "Wither Rose",
+  "family": "flora.plants",
+  "materials": [
+    "organic",
+    "foliage"
+  ],
+  "identity": "A single wither rose: a small dark flower head on a thin green stem with a few angled leaves, isolated on transparency and read as one plant sprite. It is upright, compact, and centered, with the bloom above and the stem descending to the bottom.",
+  "art_direction": {
+    "composition": "Paint it as a simple cut-out botanical sprite with a tiny heavy bloom, a short stem, and sparse leaves, keeping the silhouette crisp and immediately readable. Use the same centered, upright arrangement, with the flower mass at the top and the stem tapering down.",
+    "palette": "Near-black petals and deep olive greens, with muted yellow-green highlights and very little brightness overall. The flower should feel poisonous and somber rather than colorful.",
+    "details": "The bloom is a small clustered head with chunky dark petals and soft angular edges, while the stem is thin and straight with one or two short side leaves. Leave the transparent background empty and keep the form minimal, with only a faint suggestion of depth in the petals and leaves.",
+    "character": "A grim, cursed little flower with a spiky, restrained silhouette and a deadened botanical feel. It should look poisonous, rare, and slightly wilted without becoming messy or oversized.",
+    "shape": "Keep the flower head small and blocky, with the stem clearly separate and the leaves offset rather than symmetrical.",
+    "readability": "Preserve the strong contrast between the dark blossom and the green stem so the plant reads cleanly at inventory and world scale."
+  },
+  "preserve": [
+    "Single upright flower sprite with one bloom, one stem, and sparse leaves.",
+    "Dark flower head positioned above the stem.",
+    "Transparent empty background around the plant.",
+    "Overall compact silhouette and simple plant readability."
+  ],
+  "avoid": [
+    "Adding a pot, ground, vase, or any extra plant parts.",
+    "Making the blossom bright, full, or rose-like in a decorative way.",
+    "Repeating patterns or dense foliage around the stem."
+  ],
+  "faces": {
+    "minecraft:block/wither_rose": {
+      "part": "entire sprite",
+      "direction": "A small dark blossom sits above a thin green stem, with a couple of short leaves branching off the sides and empty transparency around it. The flower is shown as a compact clustered head rather than a full rose, and the sprite includes no container, soil, or background."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The bloom is stylised and species-specific in-game; keep the exact botanical structure loose and icon-like rather than realistic."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "233e838c896185d28777a510fbc8f8b49616fa7258591cc6d62ce33b397f5ea2",
+    "suggested_materials": [],
+    "generated": {
+      "family": "f617b09d96a69b974775be3dbff4764fd6d54f7767c4fa8844dab519b1f83f4d",
+      "materials": "775fe30ab48965955a57556ae62654eed960bb25eb0b207e5f33df86c1a26de3",
+      "identity": "41a32deb91137548924229ce4845c31e2cec64d764c2a0f4f18e6a7a9651cfbb",
+      "art_direction": "4c6ee053a4d29efb14255834d697804f3a087ce3eb069e04ab8dcf033011189d",
+      "preserve": "b4bfd606f555d66f3765285eabcae6fc6b6eeb9c87421e76124e9c508a2beb97",
+      "avoid": "25c7d777d53ea59b2fe7beeda241804739515b935ca721fc00f8c3653b6f8292",
+      "faces": "3a8bf957ff3fd2f9a26ca50e3ca124c0c9f2309fe985434401d902cee996e0f6",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "6dace63274a7aae669c012adc9563f05fad696f19de6f8409a3d3b1ee476277f"
+    }
+  }
+}

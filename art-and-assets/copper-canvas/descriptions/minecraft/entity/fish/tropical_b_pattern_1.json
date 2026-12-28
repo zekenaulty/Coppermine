@@ -1,0 +1,55 @@
+{
+  "asset": "minecraft:entity/fish/tropical_b_pattern_1",
+  "name": "Tropical B Pattern 1",
+  "family": "creatures.beasts",
+  "materials": [
+    "bone"
+  ],
+  "identity": "A tropical fish skin pattern layer for the B variant, laid out on the fish model with a small pale top fin, separate left and right fins, a wedge tail, a compact body, and a tiny bottom fin. The pattern sits as an overlay on the fish’s base skin and must keep the same fin and tail placements and overall fish silhouette.",
+  "art_direction": {
+    "composition": "Paint the overlay as a sparse pale pattern with cool grey shading on a few fins and the tail, leaving the rest empty except for the exact model parts it covers. Keep the forms tiny and crisp, with the markings clustered into short blocks rather than broad bands.",
+    "palette": "Mostly bright off-white with a little cool grey, clean and lightly shaded, like a small ornamental reef fish seen in clear water.",
+    "details": "The pattern should read as a minimal decorative fish marking: a few bright fin and tail accents, with the body receiving only a modest pale patch so the fish stays readable at a glance. Use sharp, compact shapes and keep the empty areas open and airy.",
+    "character": "Delicate, bright, and lightly patterned, with a neat ornamental feel rather than a busy one.",
+    "shape_language": "Keep the markings blocky and precise, matching the tiny fish anatomy without adding any new spots, stripes, or eye details.",
+    "rendering": "Use soft hand-painted shading only where the overlay has colour; the rest of the sprite remains transparent."
+  },
+  "preserve": [
+    "The texture is a creature skin overlay for the tropical fish pattern B variant.",
+    "Keep the fish’s fin, tail, body, and bottom-fin placements exactly where the model expects them.",
+    "Do not add any new body parts, openings, or accessories."
+  ],
+  "avoid": [
+    "No extra stripes, dots, labels, or scenic elements.",
+    "Do not thicken the fish into a different species or change its silhouette.",
+    "Do not paint outside the overlay’s own parts."
+  ],
+  "faces": {
+    "minecraft:entity/fish/tropical_b_pattern_1": {
+      "part": "top fin overlay",
+      "direction": "A small pale top fin patch with light grey and white shading, shaped as a compact fin segment rather than a full band. By part: top fin: Top fin overlay: a small pale fin accent with soft grey shading, clipped to the fish’s upper silhouette; left fin: Left fin overlay: a tiny bright side fin mark, crisp and narrow; right fin: Right fin overlay: a matching tiny bright side fin mark, equally crisp; tail: Tail overlay: a short pale tail marking with a little grey in its structure, shaped to the tail’s wedge; body: Body overlay: a small compact body decoration in white and light grey, sparse enough to keep the fish readable; bottom fin: Bottom fin overlay: a minimal white fin accent, just a small clean patch beneath the body.",
+      "tint": true
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "b5bd41ef67a397101e13f238a740446983139335fc7b0ec47b137a64e581e4e6",
+    "suggested_materials": [],
+    "generated": {
+      "family": "a4d1af5678d290dd9740c18ac9340239288fc545c1303b06f291c5569d5febd5",
+      "materials": "817e77b1d7bda5d657e68c54db5ab3c7d5af65b6e08c34f5d9c030de7d17de1b",
+      "identity": "cfb2647316826058ab3c5e25c3654a59f6714e79d40a7322f4a18b13a3217629",
+      "art_direction": "f6f2fc88654bcf34954fea4f8c3c3b36274185e80aa03c81c2dd77dcefcc923e",
+      "preserve": "7a808e1a78d46a27cbc61ac782b32b9e9df22506f0798e04b335a630c47a83f2",
+      "avoid": "0c93bc9d7e9c4f37078243e9d5700cf73aa6627adb3fd934244bcda784460501",
+      "faces": "b1c8903ed742db146ebec72e359dff816cb1cf54d457f5008b1b1ae014a7970e",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

@@ -1,0 +1,57 @@
+{
+  "asset": "coppermine:item/armor/leggings/lining_1",
+  "name": "Lining 1",
+  "family": "items.wearables",
+  "materials": [
+    "leather",
+    "wool"
+  ],
+  "identity": "A leggings lining overlay sprite for worn armor, with two small pale rectangular pads floating near the upper middle and the rest fully transparent. It reads as an internal garment layer rather than an outer shell, and the leg openings are implied only by the paired placements.",
+  "art_direction": {
+    "composition": "Keep the sprite mostly empty and centered on the two tiny lining pieces, which sit side by side with a little gap between them. Their forms should stay flat, blocky, and symmetrical, with no extra trim or outer silhouette.",
+    "palette": "Soft neutral lining tones with a muted pale grey-green or beige body and slightly cooler shadowing, restrained against transparent space. The two pads can carry a faint textile warmth so they feel like padded cloth rather than metal.",
+    "details": "Paint the pair as small cushioned inserts with straight edges, subtle fiber texture, and gentle internal shading. Leave the surrounding canvas transparent and uncluttered so the leggings can blend cleanly under the outer armor.",
+    "character": "Practical and understated, like a hidden quilted layer built for comfort and protection. The look should feel hand-made but technical, with a clean wearable shape and no decorative flourish.",
+    "transparency": "Preserve the large transparent areas exactly; only the two small pads should be visible.",
+    "symmetry": "Keep both pads visually matched in size and placement so the lining reads as a paired lower-garment insert."
+  },
+  "preserve": [
+    "Two small separate rectangular pads near the upper central area.",
+    "Large transparent empty field around them.",
+    "Flat atlas-style sprite with no added seams, straps, or hardware."
+  ],
+  "avoid": [
+    "Any outer armor shell, belt, buckle, or leg shape.",
+    "Extra markings, embroidery, text, or repeating pattern.",
+    "Filling in the transparent background."
+  ],
+  "faces": {
+    "coppermine:item/armor/leggings/lining_1": {
+      "part": "The left and right lining pads for the leggings interior, shown as two separate small rectangles near the upper middle.",
+      "direction": "Paint each pad as a simple soft textile block with a clean edge and mild padding, keeping the rest of the sprite transparent."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "1126ad639357aa8b9a5e309f26852da86f2d826458087cd0acc6bcb645a73d8e",
+    "suggested_materials": [
+      "quilted cloth"
+    ],
+    "generated": {
+      "family": "103f7b3004ce74de2560201db235fcfa4ff148c297e21cc9bf2ace145c284740",
+      "materials": "1fa47f8d117dced1165ab41aef5df4ad42c8e2e6f95d10a2089b2ad391a52e40",
+      "identity": "ba299c923a7aacc05da8493d14969c6fea582e88db3be975abd1e5a7cbce94d6",
+      "art_direction": "b2be72e055939cafc321299219361c78223408d2b7b8f9155d427948597a1bf0",
+      "preserve": "d6b6473bf2737fb94ed984db21d40dc475745f138e357cf745e9e98acf2c695c",
+      "avoid": "54d859f53d04af868fb47894f1547c3e1b2e9669d722c96d824587a22ff1fcf9",
+      "faces": "16bee1ba342511124473891759c7271349126a7c98ae2dddf2189d5919bc2f90",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

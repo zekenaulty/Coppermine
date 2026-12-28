@@ -1,0 +1,57 @@
+{
+  "asset": "create:block/industrial_iron_window_pane",
+  "name": "Industrial Iron Window Pane",
+  "family": "architecture.metal",
+  "materials": [
+    "iron"
+  ],
+  "identity": "A thin industrial iron window pane, shown as a narrow vertical central strip for the top piece of the pane block. It reads as the iron mullion/leading that continues through the full height of the block and stays centered in the sprite.",
+  "art_direction": {
+    "composition": "Use a single straight vertical bar with slightly wider shoulders at the ends, keeping the silhouette simple and symmetrical. Paint it as a structural iron strip with a modest bevel and a darker inner seam, leaving the rest of the sprite empty/transparent around it.",
+    "palette": "Cool grey iron with a dark charcoal core, lighter worn edges, and subtle mid-grey modulation for a worked metal look.",
+    "details": "The bar should feel flat and industrial, with a restrained hammered or rolled finish rather than ornate detail. Keep the edges crisp and readable so it can function as the pane's central lead line when repeated with the other shared window parts.",
+    "character": "Plain, sturdy, and engineered; more utilitarian frame piece than decorative grille.",
+    "lighting": "Use even light with only tiny edge highlights and a slightly darker center channel; avoid any glow or glass treatment in this atlas piece.",
+    "transparency": "Leave the surrounding area fully transparent, since this texture only supplies the opaque iron strip and no glazing."
+  },
+  "preserve": [
+    "A single centered vertical iron strip occupies the full height of the 16x16 texture region.",
+    "The strip stays narrow and continuous from top to bottom, with no extra openings, sockets, or side attachments.",
+    "The piece must remain obviously symmetrical and aligned for a window-pane lead/mullion element."
+  ],
+  "avoid": [
+    "Do not add extra bars, panes, hinges, latches, or any wooden frame.",
+    "Do not depict glass fill, reflections, or a complete window assembly in this texture."
+  ],
+  "faces": {
+    "create:block/palettes/industrial_iron_window_pane_top": {
+      "part": "central pane strip",
+      "direction": "A narrow vertical iron mullion/lead strip with slightly broadened ends and a darker seam running down the middle, painted as one continuous structural bar from top to bottom."
+    }
+  },
+  "shared": [
+    "create:block/palettes/industrial_iron_window"
+  ],
+  "uncertain": [
+    "The shared window base may supply the surrounding frame and colored glass portions; this atlas strip only covers the central lead line."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "e3d0a31f20ab4b8e86d3578d891a1921fd09ff4270c4ae8ccfd61b2cebc18271",
+    "suggested_materials": [],
+    "generated": {
+      "family": "23e1e3d8a77796d09f8c1cee376379cdc5aad19d13283131117c67701db738ed",
+      "materials": "856432cc663923a7e5e5abc4d782bd6060925d6329e1c77787faa31ba9388e6d",
+      "identity": "f81755389de2fc20b904ed64f531807643bbae06e0cb74ad21fdf81deb933b33",
+      "art_direction": "90927ccef8bd088c23e8d0240d5fb13cbf4e399ccaf4d62ca1c9dc38843009e3",
+      "preserve": "21aa9b53167f82ab00219943ce82b75a56d6183327aa63a2afcda6e31a1dd572",
+      "avoid": "3bffd26764f4eb6270e8bcaab5b4bafbe03d0f4644c752a69b598310ded68f03",
+      "faces": "99eec3fb11fa6f76052ea2cb5b3f4c5bb1575e8302173f8907abbc10f0964e15",
+      "shared": "105ed9989f90b3293bf6b93203d54345922b68a238d148a1888107ca4558860b",
+      "uncertain": "eebf41180ec07a960f2ee002dfaec4fe37cd86355b76af9300fdd57e49224427"
+    }
+  }
+}

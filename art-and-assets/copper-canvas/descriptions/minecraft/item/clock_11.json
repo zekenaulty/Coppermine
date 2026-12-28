@@ -1,0 +1,59 @@
+{
+  "asset": "minecraft:item/clock_11",
+  "name": "Clock 11",
+  "family": "items.goods",
+  "materials": [
+    "gold",
+    "brass"
+  ],
+  "identity": "A round handheld clock face with a warm gold bezel and a blue-and-gold dial, read as the Clock item icon. It keeps the circular silhouette, the dark central hand area, and the simple ring-and-dial layout that makes the time readable at a glance.",
+  "art_direction": {
+    "composition": "Paint it as a compact round medallion with a bright outer rim, a golden face, and a cool blue upper field interrupted by a dark hand cluster and a yellow lower sweep. Keep the icon bold and legible, with chunky comic shadows and a few soft hand-painted transitions between the colored fields.",
+    "palette": "Rich gold and brass with saturated cobalt blue, lemon yellow, and a small charcoal-black pointer cluster. Use warm highlights on the rim and softer amber shadows in the recesses.",
+    "details": "The bezel should read as a solid circular frame with a slightly darker outer edge and brighter inner lip. Inside, preserve the split dial feel: blue above, yellow below, and a compact dark central indication of the hands.",
+    "character": "A tidy, ornate clockwork trinket with a cheerful antique warmth, like a polished pocket instrument from a brass-age workshop.",
+    "readability": "Keep the hands and color division clear enough that the clock still reads instantly as a timepiece.",
+    "finish": "Use smooth enamel-like fields within the face and a slightly worn metallic rim with tiny edge gleams."
+  },
+  "preserve": [
+    "Circular clock silhouette.",
+    "Warm metallic rim surrounding the face.",
+    "Blue upper dial area and yellow lower dial area.",
+    "Dark central hand cluster indicating time.",
+    "Flat inventory-icon presentation with no extra parts."
+  ],
+  "avoid": [
+    "Adding numerals, markers, or extra decoration not present in the sprite.",
+    "Turning the clock into a full scene, mechanism, or framed pocket watch with chain.",
+    "Changing the silhouette away from a simple round icon."
+  ],
+  "faces": {
+    "minecraft:item/clock_11": {
+      "part": "entire icon",
+      "direction": "A round gold-faced clock with a brass-like rim, a blue upper dial, a yellow lower dial, and a small dark hand cluster near the left-center."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "29dc6008a51678260113661f5f975585b65351021ca6720628ce9dd492b7eab4",
+    "suggested_materials": [
+      "enamel"
+    ],
+    "generated": {
+      "family": "8142ae713c28a08935652aaa62d5eb50946115cd67cc060f8a40bb7a3c0d728c",
+      "materials": "6c6e511e92f8bd3365d6c53f6b8a552fcd6b01a8aa84deeace7ec165ee39ff6e",
+      "identity": "e0653db84d8a6717845c180ddd68787f6b19a190cdb7a68f2ff7a78974593650",
+      "art_direction": "b563021cfbc6da3c180fc7994c762d77615388712fd3c1e6775957a3cc22af73",
+      "preserve": "61cd4a6edeba42132e3542a16c8f41417dcfc70b119d9deb571963271bd6221a",
+      "avoid": "ba021c108856e57d9abced4877db088a88dbcb7130f70c8b771ed8ded9b14414",
+      "faces": "135282f4cf3119302c2ed4f8eb043c31965326ac00d0d661a37ce0f4b1b50259",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

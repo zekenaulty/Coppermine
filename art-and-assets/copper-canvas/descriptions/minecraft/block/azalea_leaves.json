@@ -1,0 +1,55 @@
+{
+  "asset": "minecraft:block/azalea_leaves",
+  "name": "Azalea Leaves",
+  "family": "flora.leaves",
+  "materials": [
+    "foliage"
+  ],
+  "identity": "A single cutout sprite of azalea foliage, read as a dense leafy cluster with irregular empty gaps punched through it. The silhouette is loose and organic rather than branch-like, and the transparent spaces must stay scattered through the mass.",
+  "art_direction": {
+    "composition": "Build the sprite as overlapping small leaf clusters in uneven blocks, with darker pocketed masses and lighter leaf faces breaking around the holes. Keep the whole image flat and evenly lit, but let the leaf groups step and interlock so the canopy feels thick and lively.",
+    "palette": "Use fresh spring greens from olive to yellow-green, with deeper mossy shadows and a few brighter lime notes on exposed leaf tops. The overall read should be lush but slightly muted, like shade-filtered leaves in a clockwork garden.",
+    "details": "Paint the leaves as simple rounded-angled shapes with light upper edges and darker undersides, grouped into compact clumps. Preserve the scattered transparent gaps and avoid any visible stems, branches, flowers, or fruit.",
+    "character": "Compact, lively azalea foliage with a hand-painted, slightly geometric leaf rhythm, as if clipped from a cultivated hedge in a mechanical woodland. It should feel dense and decorative without becoming symmetrical.",
+    "edge_treatment": "Use crisp cutout edges with a few soft jagged leaf silhouettes, but keep the transparency holes clear and irregular.",
+    "shading": "Group shadows into a few bold pockets between clusters rather than sprinkling tiny noise across the whole sprite."
+  },
+  "preserve": [
+    "Single foliage cluster read from the whole sprite.",
+    "Scattered transparent holes throughout the leaves.",
+    "No trunk, stem, flower, or pot forms."
+  ],
+  "avoid": [
+    "Repeating leaf motif",
+    "Branch-like structure",
+    "Smooth solid blob with no gaps",
+    "Strong directional lighting"
+  ],
+  "faces": {
+    "minecraft:block/azalea_leaves": {
+      "part": "leaf cluster sprite",
+      "direction": "A dense mosaic of azalea leaves filling the square with irregular transparent gaps, built from small overlapping leaf shapes in varied green tones and no visible branch structure."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "8b3346e0306b5c78025068e829db675f33c4de6e5edb393bc0a2354908567ea8",
+    "suggested_materials": [],
+    "generated": {
+      "family": "ed49d1394511895c8dbce720082c3183dcbde63ee6d1827c24ba986053d3e641",
+      "materials": "3076deba36708a4efa1601fe6b49466921b336d40ebcf2218c8b864a354719a3",
+      "identity": "1e1dbf39f4386491124604cd5600887a1b2e6ae73445ed38a67599f30d3c7fc7",
+      "art_direction": "dca4669b3af90c75661bdec362f3ca38f64055a77d34000ba04ad3221d4fd690",
+      "preserve": "4713ec674aef4e38bd72f5a21059693aab4dd52e1340881d5c5a247cf1a72758",
+      "avoid": "aaee06e51e09f5410e0c7f9eb32fd0d060f5b2f5fa8a880466253bae01f2d960",
+      "faces": "012d9b3447020b2835a1c16c25b7e2f3e1c0027017f65aee40e103ad6e84b08a",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

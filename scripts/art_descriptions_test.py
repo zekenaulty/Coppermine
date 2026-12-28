@@ -38,6 +38,9 @@ class FakeSources:
     def image(self, resource):
         return self.images[resource].copy()
 
+    def tinted(self):
+        return set()
+
     def read(self, resource, suffix=""):
         return None
 
@@ -138,6 +141,16 @@ class DescriptionsTest(unittest.TestCase):
         layers = [layer for layer, _, _, _ in self.art.rules("t:block/gate", "t:block/gate_top")]
         self.assertEqual(layers, ["material", "material", "family", "object", "face", "face", "preserve", "avoid"])
 
+    def test_a_door_edge_texture_is_painted_as_a_guided_face(self):
+        self.generate(Caller(), target=["t:block/gate"])
+        path = self.art.record_path("t:block/gate")
+        record = json.loads(path.read_text(encoding="utf-8"))
+        record["faces"]["t:block/gate_side"] = {"part": "edge strip", "direction": "A narrow banded edge."}
+        path.write_text(json.dumps(record), encoding="utf-8")
+        entries = {e["target"]: e for e in self.art.entries("t:block/gate")}
+        self.assertEqual(entries["t:block/gate_side"]["kind"], "guided")
+        self.assertEqual(entries["t:block/gate_top"]["kind"], "door")
+
     def test_prompt_is_built_broad_to_specific_in_the_image_path(self):
         self.generate(Caller(), target=["t:block/gate"])
         words = copper_canvas.style("copper-canvas", self.art)
@@ -155,6 +168,23 @@ class DescriptionsTest(unittest.TestCase):
         (self.library.root / "references/clockwork-caretaker.png").unlink()
         with self.assertRaises(FileNotFoundError):
             copper_canvas.build(entry, self.library, self.sources, words, self.art)
+
+    def test_a_face_marked_alone_leaves_the_subject_out(self):
+        self.generate(Caller(), target=["t:block/gate"])
+        words = copper_canvas.style("copper-canvas", self.art)
+        entry = self.art.entries("t:block/gate")[0]
+        before, _, _ = copper_canvas.build(entry, self.library, self.sources, words, self.art)
+        path = self.art.record_path("t:block/gate")
+        record = json.loads(path.read_text(encoding="utf-8"))
+        record["faces"][entry["target"]]["alone"] = True
+        path.write_text(json.dumps(record), encoding="utf-8")
+        after, _, _ = copper_canvas.build(entry, self.library, self.sources, words, self.art)
+        self.assertIn("Subject: A gate.", before.prompt)
+        self.assertNotIn("Subject:", after.prompt)
+        self.assertNotIn("Window opening", after.prompt)
+        self.assertIn("Avoid: Hardware.", after.prompt)
+        self.assertIn("This texture (upper half): Glazed upper panel.", after.prompt)
+        self.assertNotEqual(before.name(), after.name())
 
     def test_hand_edits_change_the_prompt_and_survive_a_refresh(self):
         self.generate(Caller(), target=["t:block/loam"])
@@ -234,6 +264,21 @@ class DescriptionsTest(unittest.TestCase):
         problems = "\n".join(self.art.validate(self.sources))
         self.assertIn("unknown material unobtainium", problems)
         self.assertIn("t:block/gate_top is owned by t:block/gate, t:block/loam", problems)
+
+
+class CreaturePartsTest(unittest.TestCase):
+    def test_a_creature_skin_must_describe_every_painted_part(self):
+        import art_descriptions
+        from art.descriptions import Art
+        art = Art(copper_canvas.ART)
+        owned = [{"texture": "minecraft:entity/villager/profession/cleric",
+                  "model_boxes": [{"part": "hat", "box_uv_whd": [32, 0, 8, 10, 8]}, {"part": "robe", "box_uv_whd": [0, 38, 8, 20, 6]}]}]
+        parts = art_descriptions.creature_parts(owned)
+        self.assertEqual(parts, ["hat", "robe"])
+        made = art_descriptions.schema(art, ["minecraft:entity/villager/profession/cleric"], parts)
+        self.assertEqual(made["properties"]["creature_parts"]["required"], ["hat", "robe"])
+        self.assertIn("creature_parts", made["required"])
+        self.assertIsNone(art_descriptions.creature_parts([{"texture": "minecraft:block/stone"}]))
 
 
 if __name__ == "__main__":

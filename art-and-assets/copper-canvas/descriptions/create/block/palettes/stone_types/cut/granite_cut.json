@@ -1,0 +1,55 @@
+{
+  "asset": "create:block/palettes/stone_types/cut/granite_cut",
+  "name": "Granite Cut",
+  "family": "terrain.rock",
+  "materials": [
+    "stone"
+  ],
+  "identity": "A cut granite block texture for a solid Create building block. It reads as a seamless stone surface with no openings, fittings, or directional features beyond the repeated rock pattern.",
+  "art_direction": {
+    "composition": "Build a quiet, repeating field of broad angular granite facets with no motif or block-boundary cue, keeping the surface evenly distributed across the full square. Let a few larger darker patches anchor the pattern while finer lighter chips break up the field.",
+    "palette": "Warm reddish-brown granite with muted rose and clay tones, plus a few deeper brown shadows and slightly lighter dusty highlights. Keep the chroma subdued and mineral, with no bright specks or strong contrast.",
+    "details": "Use chunky broken stone planes, soft-edged but faceted, with subtle grain and irregular mineral blotches. The texture should feel hand-painted and quarry-cut, calm enough to tile cleanly beside copies of itself.",
+    "character": "Sturdy, earthy, and weathered, like a worn granite slab softened by time and tooling.",
+    "surface_rhythm": "Keep the large shapes irregular but evenly spaced so the texture repeats without obvious seams.",
+    "lighting": "Use only small local shadow pockets between facets; avoid any directional cast light or dramatic beveling."
+  },
+  "preserve": [
+    "Seamless full-tile granite surface covering the entire texture.",
+    "No openings, hardware, labels, or distinct top/side framing.",
+    "Warm reddish granite coloration and overall solid stone read."
+  ],
+  "avoid": [
+    "Do not introduce bricks, mortar joints, polish, or carved edge details.",
+    "Do not add cracks that imply damage overlays or any visible machine parts."
+  ],
+  "faces": {
+    "create:block/palettes/stone_types/cut/granite_cut": {
+      "part": "full block surface",
+      "direction": "A continuous cut-stone field of warm granite facets and soft mineral blotches, with no separate features or openings; paint it as a seamless tiling rock face."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "b3f28fbbf50c410d7dc382552317b4e2a9ecc83a93a8685ec2fa95d4094aea0b",
+    "suggested_materials": [
+      "granite"
+    ],
+    "generated": {
+      "family": "add9af30e553a96e1e8123e64fe634a18e826222871306fe5128db4339de9f24",
+      "materials": "055ef6a5030cff1d5ab2e6a20bebad1cbc2e59179318e9d5b78d9f1140ac1360",
+      "identity": "d7adb0434d1beedc6de6964bdf426d0ad9f63921b9f71130344b537fb2abead0",
+      "art_direction": "2ca498e89d22935f8272b2b51346403df5d720e2e34a30b1b6dd3c3c56a00c52",
+      "preserve": "dee25443d80baf5cc8193fdcdc8d021348335c04b9420adedd5bf5c62b3f4dae",
+      "avoid": "8f232e457e03d8011316df783433ad2dcc46ae6ec3f46725811d8c62a23647f1",
+      "faces": "3a20057f438b9ecfd36db9712baf12e8d176a97d0f214c535a12c086f36c0902",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "asset": "minecraft:item/howl_pottery_sherd",
+  "name": "Howl Pottery Sherd",
+  "family": "items.goods",
+  "materials": [
+    "fired_clay"
+  ],
+  "identity": "A pottery sherd shard with a jagged, asymmetrical profile and a single central cutout-like dark motif, meant to read as a broken ceramic fragment rather than a complete vessel. The silhouette and motif placement must stay the same so it is still recognisable as the howl sherd.",
+  "art_direction": {
+    "composition": "A compact broken shard shape filling most of the sprite, with the dark decorative form anchored through the middle and the edges stepping outward in blocky chipped planes. Keep the outline irregular and the design centered as a single carved-in mark rather than surface clutter.",
+    "palette": "Warm terracotta browns and muted red clay with darker umber shadows, plus a few lighter clay planes for chipped highlights. The background stays transparent.",
+    "details": "Paint it like an archaeological ceramic fragment with softened worn edges, matte fired clay, and a broad central emblem suggested by darker angular shapes. Use a few bold shadow masses and slight pigment variation to make the shard feel hand-formed and ancient, not glossy.",
+    "character": "Dry, earthy, and a little weathered, with the feeling of a small relic from a ruined kiln or buried ruin.",
+    "readability": "Preserve the shard’s irregular broken outline and the central dark howl-like marking so it reads instantly as the specific pottery sherd.",
+    "surface": "Keep the clay surface mostly flat and matte, with only subtle worn edge highlights and no extra ornament outside the original motif."
+  },
+  "preserve": [
+    "Broken sherd silhouette with uneven, chipped perimeter.",
+    "Single dark central decorative motif placed as in the original.",
+    "Flat isolated inventory icon with transparent background."
+  ],
+  "avoid": [
+    "Do not turn it into a whole pot, bowl, or tile.",
+    "Do not add extra symbols, cracks, border bands, or glaze.",
+    "Do not change the motif into text or a face."
+  ],
+  "faces": {
+    "minecraft:item/howl_pottery_sherd": {
+      "part": "entire shard icon",
+      "direction": "A jagged terracotta shard with a darker howl-shaped central design, built from blocky clay planes and chipped edges. The mark sits across the main body as a single inlaid or painted motif, with no other features or openings. "
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "b5dad509aaa20239255e16f1b4516cb65ed136426c15d424fcdb7c0eef43d677",
+    "suggested_materials": [
+      "ceramic"
+    ],
+    "generated": {
+      "family": "8142ae713c28a08935652aaa62d5eb50946115cd67cc060f8a40bb7a3c0d728c",
+      "materials": "f3f163973ee992972bdcbaca26f3e2b9fc2176e66498d13dbaba595bee65016b",
+      "identity": "7d20813478abe9acc60765479b587ebe5add671832c06e377702c7ec36ccf7ff",
+      "art_direction": "162bab4b19b59fbf2e10bc648f1964d118fd113bae875778901dead1bdaae6b2",
+      "preserve": "d8c38589bd88b363059148abb8553a21c646a7243a6ca5f9cb81c2866bde0131",
+      "avoid": "333f3e1220042dac8689935ff19a12f34f2a8498f4d6a6492e4addd541424882",
+      "faces": "5d9f7e027915a4a86cefe598d26210a189665ea2cee8cb6b98e47405ce2c2d39",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

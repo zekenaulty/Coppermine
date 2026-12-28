@@ -1,0 +1,55 @@
+{
+  "asset": "create:item/cardboard_chestplate",
+  "name": "Cardboard Chestplate",
+  "family": "items.wearables",
+  "materials": [
+    "paper"
+  ],
+  "identity": "A simple front-view cardboard chestplate for inventory display, shaped like a sleeveless torso guard with broad shoulders, a narrow waist and a rounded bottom hem. It reads as a flat cardboard cutout with a central body panel and darker side edges, with no straps, seams or extra hardware shown.",
+  "art_direction": {
+    "composition": "A single centered torso silhouette built from stacked cardboard planes, with the main chest panel broadest across the upper middle and tapering slightly toward the bottom. The outline is blocky and symmetrical, with darker framing along the sides and lower edge to keep the armor shape readable.",
+    "palette": "Warm tan and light beige cardboard tones with medium brown edging and shadow, plus a few slightly darker horizontal bands across the chest. Keep the colour muted, dry and matte, like pressed corrugated board under even light.",
+    "details": "Paint the surface as plain cardboard with subtle horizontal striations and soft panel shifts rather than printed texture or branding. Use only modest shadow shapes to separate the upper chest, midsection and lower hem, while preserving the flat cutout feel.",
+    "character": "Lightweight, makeshift and slightly improvised, like a protective craft object assembled from folded cardboard rather than real armor. It should feel sturdy enough to recognise instantly, but humble and rough in a handmade workshop way.",
+    "edge_treatment": "Keep the outer contour crisp and simple, with the darkest accents reserved for the side borders and the underside of the lower edge.",
+    "surface_treatment": "Suggest corrugation or layered cardboard only through faint banding and grain, not through drawn seams, labels or tape."
+  },
+  "preserve": [
+    "Front-facing chestplate silhouette with broad shoulders, narrow waist and rounded lower edge.",
+    "Central light tan body area with darker brown border on both sides and along the bottom.",
+    "Simple layered/striped cardboard appearance with no openings, straps or fittings."
+  ],
+  "avoid": [
+    "Metal shine, fabric weave, stitching, buckles, pockets or armor plates made of metal.",
+    "Printed text, logos, tape patches, shipping marks or any extra hardware not present in the sprite."
+  ],
+  "faces": {
+    "create:item/cardboard_chestplate": {
+      "part": "full icon",
+      "direction": "A front-on chest armor silhouette made of flat cardboard, with a broad tan upper chest, a slightly lighter central body field and darker brown side edging that narrows toward the waist. The sprite shows a plain matte surface with subtle horizontal bands and no openings, straps or fasteners. "
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "9f00517c914c0913c410a940d77aaff9790214e7160d11c1c2fbb19f6e08c324",
+    "suggested_materials": [
+      "cardboard"
+    ],
+    "generated": {
+      "family": "103f7b3004ce74de2560201db235fcfa4ff148c297e21cc9bf2ace145c284740",
+      "materials": "fab0ace1197b9531dd90046bc86a76a0e185fd1d93ec849c30825ecd245d8f12",
+      "identity": "ad31179c75db7edc50dfd6a23f7730cb82508436bde4bb5fc5b78b88081f3a16",
+      "art_direction": "8e6281481c070b449477116fb413ea3cfc4086dc841742833981ceb98d5399e1",
+      "preserve": "221486bee85b0b941492dac59b6e68a03794b3deac976c5a5e06e7dde481ec94",
+      "avoid": "5b5749f5f7e4a20c2ec9aa73711fd98720e599ca2f27087239f85a59c1323bf7",
+      "faces": "5d92eea1733780f0382e5ceb72a7b8546d34a759c805056f6651d99e58bc2c9c",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

@@ -1,0 +1,59 @@
+{
+  "asset": "create:block/smart_pipe_1",
+  "name": "Smart Pipe 1",
+  "family": "machinery.create",
+  "materials": [
+    "honey_oak",
+    "stained_timber"
+  ],
+  "identity": "A compact square pipe segment with a wooden outer casing and a vertical central channel, shown as one centered block inset within transparent canvas. The only drawn region is the middle square; its edges are straight and blocky, and the piece reads as a simple connector rather than a container or machine body.",
+  "art_direction": {
+    "composition": "Paint it as a front-on, orthographic mechanical wood piece with a calm rectangular silhouette and a recessed central strip. Keep the outer band and inner core clearly separated, using the inset square to suggest the pipe’s body without adding any extra fittings.",
+    "palette": "Use warm honey-gold outer wood with darker brown side bands and a softer peach-brown center, all low-contrast and matte. Let the corners read slightly deeper and the middle panel a touch lighter to preserve the block’s readable structure.",
+    "details": "The sprite shows a plain square wooden face with a lighter central vertical bar and darker side columns, all within a transparent border. There are no openings, metal caps, markings, or moving parts visible on this texture.",
+    "character": "Sturdy and understated, like a workshop pipe sleeved in seasoned timber. It should feel hand-built and precise, with a quiet rhythm of vertical bands rather than decorative carving.",
+    "shading": "Use only a few broad shadow shapes to separate the side columns from the center, with crisp but gentle edge darkening.",
+    "surface": "Keep the wood grain subtle and straight, avoiding busy knots so the part stays readable at small scale."
+  },
+  "preserve": [
+    "Single centered square sprite inset within transparent space.",
+    "Vertical banded layout with a lighter middle strip and darker side strips.",
+    "Simple blocky silhouette with no added ports, holes, straps, or hardware."
+  ],
+  "avoid": [
+    "Any circular opening or socket.",
+    "Metal trim, rivets, or bolts.",
+    "Decorative patterning or repeated motifs."
+  ],
+  "faces": {
+    "create:block/smart_pipe_1": {
+      "part": "main pipe face",
+      "direction": "A square wooden panel with a lighter vertical center band, flanked by darker brown side bands and slightly brighter outer edges; the whole region reads as a compact pipe casing with no visible opening or glass."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The exact function of the inner vertical strip is unclear; it may represent a pipe channel or a highlighted face rather than an opening."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "6086d9ef477b8ca37ed7465e859d011d88047a0c27262617372450613e9eb693",
+    "suggested_materials": [
+      "darkened_oak"
+    ],
+    "generated": {
+      "family": "61fc734af76956d332587ffa16d1e4a9541cfec0fa2f5eff9505e5b03370f584",
+      "materials": "aad8c0fa840b901536a24ab971b6f8f100f8a4872395d97e4293de6c50d0a86e",
+      "identity": "7be3e037b8e27ead639c32194b49dcbd059985723ab02c94af49f90795ee9f4a",
+      "art_direction": "67a4787ada40ba1d6a5cb31d7e53ee1e3f1460c337eb67309c20520fcc178968",
+      "preserve": "b48a9d478b411cca0e983257b64d83426c389762e7e4303bf290b893fb771aa4",
+      "avoid": "fa847fae3c9692b066ff178bdc2e54507911237a8f3719806142a41def528310",
+      "faces": "51fb889da3c25fc63cdfc6af45a1cb3528417e79907ae9a23b5d21456e86a90d",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "263bfdd38c17ac2433673fe82e69abe9eb229fa94f542e54c268889ad19156a6"
+    }
+  }
+}

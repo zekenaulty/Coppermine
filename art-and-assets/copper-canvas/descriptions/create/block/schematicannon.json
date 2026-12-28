@@ -1,0 +1,68 @@
+{
+  "asset": "create:block/schematicannon",
+  "name": "Schematicannon",
+  "family": "machinery.create",
+  "materials": [
+    "andesite_alloy",
+    "stone",
+    "iron",
+    "brass",
+    "honey_oak"
+  ],
+  "identity": "A compact schematic cannon block with a stone-and-metal body, a broad front panel, and a heavier darker base silhouette. The sprite reads as a machine face rather than a container, with a distinct top cap and a lower blocky chamber.",
+  "art_direction": {
+    "composition": "Build it as a squared clockwork instrument with a pale alloy rim, dark stone core, and a central wooden inset panel that breaks up the face. Keep the mass chunky and mechanical, with crisp chamfers, layered plates, and small contact wear at edges.",
+    "palette": "Cool grey stone and alloy against a warm brown wooden inset, with muted brass accents and restrained dark joints. Use even lighting, soft midtones, and a few darker shadow blocks to separate the upper cap from the lower body.",
+    "details": "The visible face should feel like a reinforced housing with a framed central panel and heavier outer banding, not a hollow opening. Keep the blocky silhouette readable and slightly asymmetrical in tone, with the top portion lighter and the lower portion more solid and weighted.",
+    "character": "Practical, industrial, and purpose-built, like a workshop machine that has been handled often but maintained carefully. It should feel precise and reliable rather than ornate.",
+    "surface_treatment": "Use worn contact polish only on the most touched edges, with darker oiling in recesses and crisp rivet-like accents where plates meet.",
+    "wood_inset": "Paint the wooden center as a flat inset of narrow planks or fitted boards, with vertical grain and a slightly darker border to anchor it."
+  },
+  "preserve": [
+    "Single block machine with a distinct top section and lower body.",
+    "Front-facing square silhouette with a framed central panel.",
+    "No new openings, sockets, handles, or visible interior spaces.",
+    "Preserve the layered mechanical read and the compact, heavy profile."
+  ],
+  "avoid": [
+    "Do not turn the central panel into a door, hatch, or window.",
+    "Do not add pipes, vents, gauges, labels, or glowing parts.",
+    "Do not make it look like a chest, furnace, or decorative crate."
+  ],
+  "faces": {
+    "create:block/schematicannon": {
+      "part": "main body and front panel",
+      "direction": "The sprite shows a compact square machine face with a pale grey upper band, a darker central block, and a warm brown inset panel framed by alloy around the middle."
+    }
+  },
+  "shared": [
+    "create:block/andesite_casing_short",
+    "minecraft:block/anvil",
+    "minecraft:block/spruce_log",
+    "minecraft:block/spruce_log_top",
+    "minecraft:block/stone",
+    "minecraft:block/stonecutter_bottom"
+  ],
+  "uncertain": [
+    "The exact function of the shared moving parts is not visible from this sprite, so keep any implied mechanism subtle and structural."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "c5cad6d223853fc96fffa5063b45e32047c92e51586a3d2171cf8b4023889987",
+    "suggested_materials": [],
+    "generated": {
+      "family": "61fc734af76956d332587ffa16d1e4a9541cfec0fa2f5eff9505e5b03370f584",
+      "materials": "9f968386c3bb7966e4d9a54ec9b96be43674405fc417d0a46ecab5c74943a5ca",
+      "identity": "3f047564431a809899530e5f4dad87af3c07c9d62693bfb3a59d0368bff12771",
+      "art_direction": "1eeb56a5263eeac6458786695771b6a6d6650855a29794b5ff2ce8c0f55664b3",
+      "preserve": "3734d34b4ebe1b7a7e32aeb27020c2890495fd64eef02ab4e77e7cd5c079a1c0",
+      "avoid": "f488a1a08ebb5c35b0668b609bc214c4bc1e049214c3c12a0a3f9ec37576c08c",
+      "faces": "53556ca092e11b30a2638fcc6c6eb24fb5522ece5f357c6a08b4205c21e13fd8",
+      "shared": "fa535ad8f64668c82c30fd63aca41351da24a0846379bef1fec91f6f724865fe",
+      "uncertain": "6b2c05540b27bd991b207b0de04c5be082af723ae88103cb4e7b33018e424092"
+    }
+  }
+}

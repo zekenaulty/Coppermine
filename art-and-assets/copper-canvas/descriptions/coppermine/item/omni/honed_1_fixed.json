@@ -1,0 +1,57 @@
+{
+  "asset": "coppermine:item/omni/honed_1_fixed",
+  "name": "Honed 1 Fixed",
+  "family": "items.materials",
+  "materials": [
+    "forged_iron"
+  ],
+  "identity": "A small honed metal inset or shard-shaped item with two stepped blocks, a larger upper-left grey segment and a smaller lower-right pale segment, floating on transparent space.",
+  "art_direction": {
+    "composition": "Paint it as a minimal geometric metal component with crisp chamfered corners and a clean stepped silhouette, keeping the two-tone block layout exactly as shown. The form should read as a compact crafted piece rather than a tool or container.",
+    "palette": "Cool graphite grey with a lighter silvery highlight on the lower step, using restrained contrast and a single bright worn edge.",
+    "details": "The sprite shows one compact L-like mass: a larger square on the upper left, a smaller square tucked beneath and to the right, and transparent empty space everywhere else. Keep the edges hard and mechanical, with no extra markings, openings, or attached parts.",
+    "character": "Precise, utilitarian, and slightly industrial, like a machined sample of honed iron or alloy.",
+    "lighting": "Use a flat even light with only a subtle brighter face on the lower-right block and a slightly darker cap on the upper-left block."
+  },
+  "preserve": [
+    "Two connected square regions with the larger region upper-left and the smaller region lower-right.",
+    "Transparent background with no other shapes.",
+    "Hard-edged, compact silhouette and the exact stepped arrangement."
+  ],
+  "avoid": [
+    "Any added tools, handles, sockets, text, or ornament.",
+    "Curving the silhouette or turning it into a rounded gem or gem-like icon.",
+    "Filling in the transparent space around the item."
+  ],
+  "faces": {
+    "coppermine:item/omni/honed_1_fixed": {
+      "part": "front",
+      "direction": "The upper-left block of the item, painted as the main body face with a cool dark graphite plane and crisp edge highlight."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "Whether this is intended as a loose material piece or a small crafted machine component."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "de171e598fe2e0a0e2867d2c2421ffaf606ddc466d5393b1f2eaf1eb63342940",
+    "suggested_materials": [
+      "alloy"
+    ],
+    "generated": {
+      "family": "e88d53dd0f2c744db39f1e1f78b4f431256ef1acdae1b6a531a5ed8beca21e29",
+      "materials": "2dd9c795d65e460a202a8f58d60957f0708873dcd517ee8baac110e85fc2bfe5",
+      "identity": "0ce490d30f90d4e48f5eef5a845f76d465ca91c8b6379402d00b8c8c1be662e0",
+      "art_direction": "2f32f7ea87d1f8601982f61ee7bf0514fce2c42114f9456d427fb08ae16392cf",
+      "preserve": "3740fa5ffed06d17636f93987f54521f2bfe0736d64b238201079f9b5a682231",
+      "avoid": "ddeb4e51a9b18a132ed8691de0e00b02bff03edc2bd1f7ad5f6dfe58d54b44a1",
+      "faces": "9916c6d0772cf6aaec6c45552535441deefded8d98f130b1f5af7cfd8ef9e003",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "6d7dabbd0976df76c94b591f6eb4e895d230e46cddabeb980bf67b986922dc86"
+    }
+  }
+}

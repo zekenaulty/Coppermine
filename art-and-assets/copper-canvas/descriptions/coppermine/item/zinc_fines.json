@@ -1,0 +1,60 @@
+{
+  "asset": "coppermine:item/zinc_fines",
+  "name": "Zinc Fines",
+  "family": "items.materials",
+  "materials": [
+    "andesite_alloy"
+  ],
+  "identity": "A small loose pile of zinc fines, shown as several scattered chunky grains and a few tiny chips with empty space between them. The pieces are irregular and rounded-angular, read as a lightweight metal powder rather than a solid ingot or ore.",
+  "art_direction": {
+    "composition": "Cluster the fines into a loose, off-center scatter of a few larger pellets and several smaller specks, preserving the open gaps and the simple inventory-icon silhouette. Give the mass a compact but airy arrangement so it reads as loose metal granules at a glance.",
+    "palette": "Pale grey-green zinc with cool graphite shadows, bright minty highlights, and a few darker slate notes in the deepest gaps. Keep the background fully transparent and the metal tones subdued, like cleaned industrial filings.",
+    "details": "Paint each grain as a faceted little nugget with crisp light-catching corners and darker underside shapes, varying sizes from one dominant chunk to tiny satellites. Use small contact shadows only where grains overlap, with no container, label, or extra hardware.",
+    "character": "Clean, utilitarian, and slightly rough, like freshly sorted workshop scrap with a faintly brushed metallic sheen. It should feel light, granular, and practical rather than precious.",
+    "readability": "Make the largest clumps clearly separated so the item remains legible at inventory size.",
+    "surface": "Use a matte metallic finish with subtle sparkle on edges, not a mirror shine."
+  },
+  "preserve": [
+    "Loose scattered pile form",
+    "Multiple separate grains rather than a single lump",
+    "Transparent background",
+    "Overall compact inventory-item silhouette"
+  ],
+  "avoid": [
+    "Container or tray",
+    "Liquid or dust cloud effects",
+    "Text, symbols, or labels",
+    "Any added mechanical parts or tools"
+  ],
+  "faces": {
+    "coppermine:item/zinc_fines": {
+      "part": "front",
+      "direction": "The entire inventory sprite shows the loose zinc pile itself, with the largest clumps in the upper right and lower middle and smaller chips spaced around them."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The exact zinc hue is inferred as a pale cool metal; keep it close to the pack's alloy family if stronger zinc-specific colouring is not desired."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "befbab388558660aaf8742b65b56c9d12f96a255b2e959b81e3284d2cb824285",
+    "suggested_materials": [
+      "zinc"
+    ],
+    "generated": {
+      "family": "e88d53dd0f2c744db39f1e1f78b4f431256ef1acdae1b6a531a5ed8beca21e29",
+      "materials": "106a78296b07d54bd9aa2e0eeeaa00a7e567d866ef9d1494d87a13a858320d32",
+      "identity": "6ea04a3e5824718581cbe21e2f4d9ff87675f195f3d36c348d8a7ea758f507cf",
+      "art_direction": "ea575a8fd7e5dc40895230b77fddc30b3d6c0b8e8baa522c026a2bef18c33086",
+      "preserve": "04918eadc95e0e87de48f8775a72377a2d691ae6757e8a106e01c0f75a44ceda",
+      "avoid": "c9198503abb9d011d568e751b603956be5bc2f52335a8f48d47e44c31c358527",
+      "faces": "edd4474546a9b432ccfc49a4950195ae3e2409b9970d4e1f8f9d45ed55d05634",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "b2a781435221c9fbc00fa3e83bb73dd46e099d3b40bbc912723eb19da1c3338c"
+    }
+  }
+}

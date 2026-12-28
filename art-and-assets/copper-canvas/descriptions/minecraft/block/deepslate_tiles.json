@@ -1,0 +1,54 @@
+{
+  "asset": "minecraft:block/deepslate_tiles",
+  "name": "Deepslate Tiles",
+  "family": "terrain.rock",
+  "materials": [
+    "slate"
+  ],
+  "identity": "A deepslate tile block with a tight masonry pattern of dark rectangular slabs, each tile offset against the next. The block reads as a uniform stone surface on all sides, with no openings, fittings, or special state.",
+  "art_direction": {
+    "composition": "Build the face from staggered tile rectangles in a compact brick-like arrangement, keeping the seams crisp and irregular enough to feel hand-laid but still repeat cleanly. Let the overall silhouette stay flat and block-wide, with no border or ornament beyond the tile joints.",
+    "palette": "Deep charcoal and blue-black slate with slightly lighter grey-violet tile faces, dim mineral specks, and thin cooler fracture edges. Keep the contrast restrained and moody, with only a few subtle value shifts between stones.",
+    "details": "Paint the tiles as chipped slate blocks with shallow bevels, dark joints, and small variations in tone from piece to piece. Preserve the readable masonry rhythm and the quiet, heavy feel of dressed deepslate.",
+    "character": "Solid, worn, and subterranean, like carefully stacked quarry stone in a clockwork mine. The surface should feel engineered yet ancient, with restrained texture rather than dramatic damage.",
+    "surface_rhythm": "Vary the tile size and shading just enough to avoid a grid, while keeping the pattern calm and repeatable.",
+    "lighting": "Use soft contact shadows in the seams only; keep the faces evenly lit and matte."
+  },
+  "preserve": [
+    "A full-block stone surface with no openings or hardware.",
+    "A deepslate tile masonry pattern covering the entire texture.",
+    "Dark, rectangular tile shapes with visible joints and chipped edges."
+  ],
+  "avoid": [
+    "Any wood, metal, glow, or decorative framing.",
+    "Large cracks, moss, ore flecks, or weathering that would change the block's identity.",
+    "Perspective, bevel-led silhouette, or a single dominant stone slab."
+  ],
+  "faces": {
+    "minecraft:block/deepslate_tiles": {
+      "part": "full block face",
+      "direction": "A dense slate masonry field of staggered dark tiles, with a few slightly lighter rectangles and thin recessed joints running across the whole sprite. The surface is opaque stone only, with no opening or separate inset parts."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "e52cfc11e3d1cd0e3f41bc184306dab124b573616c5cc4b395678151af2c8a66",
+    "suggested_materials": [],
+    "generated": {
+      "family": "add9af30e553a96e1e8123e64fe634a18e826222871306fe5128db4339de9f24",
+      "materials": "d114b25d9519e3f126b03ccf68e83f35eb370af8075ddd40226c571080c49873",
+      "identity": "430da9059dae29231aa085d88ba16c5347ba865ec607504b3adad7ed960d1dd5",
+      "art_direction": "416d293464ee4d12bcadf71cbc1714c3c3e84b5c33250904fb79a93d7def2658",
+      "preserve": "aba95bda01d072b86c221446c9c821cce1c23ecfca55a094cd57bd55d29090e9",
+      "avoid": "00221b681879dd949499dd58de217fcc55e2b962ff90931bc539db297e7cf95c",
+      "faces": "c7d3370b4fd2d781af4875def1557321c1d61f16ea01a6a868b99fc4ef562d74",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "asset": "minecraft:block/raw_gold_block",
+  "name": "Block of Raw Gold",
+  "family": "terrain.ore",
+  "materials": [
+    "gold",
+    "stone"
+  ],
+  "identity": "A solid block of raw gold, shown as a compact mineral mass with no seams, cavities, or fitted parts. Its silhouette is the full cube face of a dense ore-like block, readable as a single chunky resource block.",
+  "art_direction": {
+    "composition": "Paint it as a dense gold-rich lump embedded in a rough dull host, with irregular bright ore patches floating across a quieter base. Keep the surface blocky and faceted, with no repeating pattern and no sense of cut metal plates.",
+    "palette": "Use a saturated yellow-gold range with amber shadows, pale buttery highlights, and a few darker ochre-brown notes for the host material. The overall feel should be warm, heavy, and mineral rather than metallic polish.",
+    "details": "Build the texture from broken angular clumps of gold separated by uneven darker mineral seams, with the brightest flecks scattered asymmetrically. Let the surface read as a coarse raw specimen, not a refined ingot or machined block.",
+    "character": "Opulent, heavy, and slightly rough, like a newly mined treasure chunk catching the light from within. It should feel valuable but unprocessed.",
+    "surface": "Use chunky facets and broad gold patches with small darker pockets between them, avoiding any grid or brick logic.",
+    "lighting": "Keep the light even and flat, with only small local highlights on the brightest gold bits and soft contact shading in recesses."
+  },
+  "preserve": [
+    "Single cube block with an uninterrupted outer silhouette.",
+    "Irregular raw-gold speckling across the whole surface.",
+    "No openings, fittings, tools, or secondary parts."
+  ],
+  "avoid": [
+    "Do not make it look like a smooth metal block, ingot, coin, or machine part.",
+    "Avoid repeating tile motifs, veins arranged in straight lines, or polished reflective chrome."
+  ],
+  "faces": {
+    "minecraft:block/raw_gold_block": {
+      "part": "entire block face",
+      "direction": "A dense mineral surface of irregular raw gold clumps packed across the square, with bright yellow-gold patches and darker amber seams between them. It should read as a single ore-rich surface with no openings or separate components."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "2a16a67174d567cc9afd25f80818d3f3ca11f30e1ebb3d7126f99f27d0be2705",
+    "suggested_materials": [
+      "raw_gold"
+    ],
+    "generated": {
+      "family": "32c8e5002cb26ed0da685d0d6b2e95450065e6a2d4f85dc8a0a08c93f5a77801",
+      "materials": "305f8a21ac60f96167beff54af98993da74659376d2a49406b5f9fdc64be79aa",
+      "identity": "5ef6aa9e15b588bc0911be6473f05e14b0c387f8e8594317b053b33051087acc",
+      "art_direction": "a243f5aeaeb778977665add6f078a3d408ac15dde7e985d7c7933631c7743ad7",
+      "preserve": "66e5a4399b06c5e3f1541449694f769e8293f821d644e25c9c2c8c73ee654c79",
+      "avoid": "8edf57a20dfde5506d101b1c50f44fa0c24256d0ec2fa4f7400d583a62441abf",
+      "faces": "b68a2f8b7665a463b7fc9eaf85acca6d63735fac0977217f60dac209bb4aa99a",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

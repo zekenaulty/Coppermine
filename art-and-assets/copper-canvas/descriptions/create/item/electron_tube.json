@@ -1,0 +1,62 @@
+{
+  "asset": "create:item/electron_tube",
+  "name": "Electron Tube",
+  "family": "items.goods",
+  "materials": [
+    "glass",
+    "iron",
+    "redstone"
+  ],
+  "identity": "A small glass vacuum tube standing upright, with a bulbous pink-red upper chamber, a pale cream inner plate, and a dark grey base with three prong-like supports. It reads as a compact electronic component with a narrow body and heavier foot, centered and vertical.",
+  "art_direction": {
+    "composition": "Keep the tube slender and vertical, with the top chamber the tallest mass and the darker socket-like base compressed beneath it. Preserve the simple silhouette and the clear separation between glowing upper glass, pale internal panel, and mechanical lower mount.",
+    "palette": "Hot magenta and raspberry glass tones balanced by warm cream highlights and deep charcoal-grey metal, with small black accents and a single bright white notch of reflection. Use saturated but compact color fields so the tube feels luminous without becoming haloed.",
+    "details": "Paint the upper bulb as translucent glass with a pink-red fill and a pale cream interior shape that breaks the color block. The lower section should look like a dark iron socket or mount, with two short feet and a small lighter notch on the left side for the brightest contact highlight.",
+    "character": "A delicate little power component, half scientific instrument and half magical shard, with a bright contained glow inside a stern mechanical base.",
+    "readability": "Keep the central pale shape clearly legible as an inner electrode or plate, not as a background reflection.",
+    "finish": "Use crisp inked edges on the base and softer painted transitions in the glass body, with only minimal contact shadows."
+  },
+  "preserve": [
+    "Upright vertical orientation.",
+    "Bulb-like top chamber above a darker base.",
+    "Central pale inner shape within the upper chamber.",
+    "Dark lower mount with three visible downward supports.",
+    "Overall small, compact silhouette with no extra attachments."
+  ],
+  "avoid": [
+    "Any side ports, wires, caps, or dials not present in the sprite.",
+    "Extra glowing spill outside the object's silhouette.",
+    "A fully symmetrical top chamber; the left and right shapes are slightly uneven."
+  ],
+  "faces": {
+    "create:item/electron_tube": {
+      "part": "upper glass chamber",
+      "direction": "A tall translucent bulb with a pink-red body, a pale cream inner plate near the upper center, and a brighter cream block stepping down on the left side."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "Whether the darkest lower pixels represent a socket, electrode cage, or simple base housing."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "09a81631466cda802f104208748f4e52cad453ba8b1e8bc556a1f91214260712",
+    "suggested_materials": [
+      "ceramic"
+    ],
+    "generated": {
+      "family": "8142ae713c28a08935652aaa62d5eb50946115cd67cc060f8a40bb7a3c0d728c",
+      "materials": "8ef383dc28239186fa885453ef73d7f225cc3f48133f477985d525f0248aac07",
+      "identity": "b42c1d1525f773bc42d85c1267f8b915473c33e92db02af03c66a8b801962461",
+      "art_direction": "74100c18a51b5dafe60b51724985deb4b7f96b321da2843d4d25f0aa812e3976",
+      "preserve": "e83d7b737d410e382da3cb6c88d2228e02726185c079857efd8d7de34d3d624a",
+      "avoid": "91c20e3f5428f927fa8e3e62e64080d0684bd27d21b90a90c6611653c1588638",
+      "faces": "ac05fbf1d7eefaaf35dca5466bf23bd947f35cd977438875046b2038d2962963",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "201499f86602f89964ee7f05d07a64d284bb78ab2a40bd7fc584e50cb8795310"
+    }
+  }
+}

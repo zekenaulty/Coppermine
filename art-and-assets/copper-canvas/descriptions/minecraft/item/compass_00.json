@@ -1,0 +1,60 @@
+{
+  "asset": "minecraft:item/compass_00",
+  "name": "Compass 00",
+  "family": "items.goods",
+  "materials": [
+    "iron",
+    "redstone"
+  ],
+  "identity": "A handheld compass viewed front-on, with a dark round body, a pale metal rim, and a bright red needle set inside the face. It reads as a simple circular instrument with a small lower-left highlight and no visible text or extra fittings.",
+  "art_direction": {
+    "composition": "Keep the compact circular silhouette with the outer rim enclosing a dark face and the needle centered slightly below midline. Preserve the small pale highlight at lower left and the bright red pointer as the main state cue.",
+    "palette": "Charcoal and iron grey with a muted silver rim, plus a vivid red needle and a tiny white highlight; finish it with restrained local contrast and softly varied metal tones.",
+    "details": "Paint the rim as a worn metal ring, darker in the recesses and brighter on the upper edges, with the inner face nearly black and flat. The needle should be a crisp red shard shape with a small white tip-like glint, kept cleanly readable against the dark center.",
+    "character": "Make it feel like a compact clockwork navigator's tool: practical, sturdy, and slightly handmade, with a Victorian instrument character rather than a modern plastic one.",
+    "surface_treatment": "Use subtle brushed metal texture and a few faceted highlight planes so the round form feels machined but hand-finished.",
+    "readability": "Preserve the strong value contrast between the dark dial, pale rim, and red needle so the item reads instantly at inventory size."
+  },
+  "preserve": [
+    "Circular compass silhouette with a full enclosing rim.",
+    "Dark central face with the red needle visible in the middle.",
+    "Small pale highlight at the lower-left edge of the body.",
+    "No added text, markings, buttons, or extra attachments."
+  ],
+  "avoid": [
+    "Do not turn it into a map, clock, or pocket watch.",
+    "Do not add a visible hinge, lid, chain, or compass markings.",
+    "Do not place any opening or socket on the object."
+  ],
+  "faces": {
+    "minecraft:item/compass_00": {
+      "part": "entire compass icon",
+      "direction": "A round iron-bodied compass with a pale metal rim, a nearly black dial, a bright red needle near the center, and a small white highlight on the lower-left edge. The sprite has no visible opening, glass face, text, or extra fittings, just the compact instrument silhouette."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The sprite is very small, so the exact metal finish may be slightly ambiguous; keep the body as a dark iron-like instrument with a pale rim."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "fe4e731011f4629b8877140964e711a5d019516b79e785a9b7a6b0863bc48508",
+    "suggested_materials": [
+      ""
+    ],
+    "generated": {
+      "family": "8142ae713c28a08935652aaa62d5eb50946115cd67cc060f8a40bb7a3c0d728c",
+      "materials": "c13af300818715b454cacba2119c059ec4799fc2efee0fd5b08551d2c2b1103d",
+      "identity": "333e96c4bdcdcd1858dcb96966ba0d49ef352a21f181479cff05a4e36d9c3bbe",
+      "art_direction": "1bd796cd0e5c7420b8c51701147a4869fee3c3b110ae59876390ab6195d66f7a",
+      "preserve": "7edf8fec6d6e26edf587dd693d41c9387cd0acba102f454d735326e4d0ccb266",
+      "avoid": "23966a3c557871d92e2eba0ae161c60bcd469a516bace6af83bc6f082c0c7aa5",
+      "faces": "82e4504023e8bde8746d8bcc27f70b1e36bcbfc65c20ebf48bbcd02fffc463e2",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "41254a985d9ba7bd6146f24518dd527cb29ca5f7821d8d662432594242f05766"
+    }
+  }
+}

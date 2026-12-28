@@ -1,0 +1,60 @@
+{
+  "asset": "create:block/port2",
+  "name": "Port2",
+  "family": "machinery.create",
+  "materials": [
+    "stained_timber",
+    "forged_iron",
+    "andesite_alloy",
+    "copper"
+  ],
+  "identity": "A Create-style transport port block with a dark rectangular front plate, a wood-and-metal upper body, and a central grey mechanical column beneath it. It reads as a compact machine docking piece with a strong vertical silhouette and a darker inset face on one side.",
+  "art_direction": {
+    "composition": "Build it as a compact industrial block with a broad timber-capped upper mass, a heavy central shaft, and a darker inset panel occupying one face. Keep the geometry boxy and layered, with crisp separations between wood, iron, and stone-like machine parts.",
+    "palette": "Use deep charcoal for the dark inset plate, warm brown timber above, cool grey metal for the core, and small muted copper accents. Overall the block should feel subdued and utilitarian, with only a little warmth in the wood and trim.",
+    "details": "The top area should read as a timber frame or cap with a small greenish machine light near one upper corner, while the lower half is dominated by a squared grey mechanism with a central dark slot or seam. Keep the industrial joints, bolts, and panel breaks compact and readable, with no extra openings beyond the existing dark face and central mechanical recess.",
+    "character": "Sturdy, utilitarian, and slightly worn, like a machine port that has seen repeated use in a workshop line. It should feel engineered rather than decorative, with a practical Create aesthetic and a calm, mechanical weight.",
+    "surface_treatment": "Use crisp riveted edges, subtle wear on contact points, and shaded planar faces instead of soft gradients.",
+    "contrast": "Let the dark inset face stay nearly featureless and matte so the surrounding wood and metal frame carry the form."
+  },
+  "preserve": [
+    "A single tall dark rectangular face on the left side of the sprite.",
+    "Wooden upper structure with a green-lit detail near the upper left edge.",
+    "Heavy grey mechanical lower section with a central vertical seam/slot.",
+    "Compact block silhouette with distinct top and bottom machine sections."
+  ],
+  "avoid": [
+    "Adding any new holes, ports, handles, or visible connectors not present in the original.",
+    "Turning the dark side face into a window or glass panel.",
+    "Decorative ornament, signage, or extra exposed mechanisms."
+  ],
+  "faces": {
+    "create:block/port2": {
+      "part": "main dark side plate",
+      "direction": "A tall matte charcoal rectangle fills most of the left portion, with almost no internal detail and a clean straight edge against the rest of the block."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The exact function of the left dark face versus the central grey recess is ambiguous from the sprite alone."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "3bf2a734e3bd9b33e5eb8e5dcb7dba4bd6c00f1f3cab6ca0fbe9420fea697ebb",
+    "suggested_materials": [],
+    "generated": {
+      "family": "61fc734af76956d332587ffa16d1e4a9541cfec0fa2f5eff9505e5b03370f584",
+      "materials": "31b66eff452ab365d554d13e09648bc7c7dd8fa104118af2ba42488cbb7a9fa3",
+      "identity": "878abcb6f51801edd317e6fae0e4431d6deb4121e5770b56f829dff6602f2529",
+      "art_direction": "9f7d3793b2ef0be79036af5a91b226c8e176648235e8cd186f689e092352d7e4",
+      "preserve": "3b8dc78fd0b0fe27d1bbf04c9c7d5e97772e4fefb81a25e4dd261f6f51d90884",
+      "avoid": "6d0ffbc4578627b2f945dac2b82ad777fa1d9a4a31b64c48dd22ec08f8397811",
+      "faces": "1497e91caff37cefab9ecceab9853f5fbe408c8adf5887358fa43e51ab21dc1b",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "43849583c27315f42099c6b79904a64b6ca109512edf984add14235dab52d65c"
+    }
+  }
+}

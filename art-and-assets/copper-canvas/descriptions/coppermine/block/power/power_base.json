@@ -1,0 +1,57 @@
+{
+  "asset": "coppermine:block/power/power_base",
+  "name": "Power Base",
+  "family": "machinery.coppermine",
+  "materials": [
+    "stone",
+    "iron",
+    "copper"
+  ],
+  "identity": "A square coppermine power base plate, read as a sturdy machine foundation with a recessed central field and raised border. The sprite is a single flat top-facing block texture with no openings or moving parts shown.",
+  "art_direction": {
+    "composition": "Build it as a heavy inset plate: a broad dark central slab framed by thicker side bands and corner blocks, with the outer rim reading as reinforced metal-clad stone. Keep the layout blocky and symmetrical, with the central field flatter and darker than the perimeter.",
+    "palette": "Cool charcoal, slate grey, and muted blue-grey, with pale worn highlights and only a few restrained copper accents or undertones. Use low-contrast industrial tones rather than bright shine.",
+    "details": "Paint shallow bevels, seam lines, and worn contact edges so the base feels machined and anchored. Keep the center visually quieter and heavier, with the border carrying the strongest contour and wear.",
+    "character": "Solid, utilitarian, and slightly weathered, like a power foundation built for a clockwork workshop floor. It should feel weighty and engineered rather than ornamental.",
+    "surface_reading": "Let the middle read as a broad inset panel with subtle vertical structure, while the sides and corners feel like a tougher frame.",
+    "wear": "Use tiny edge scuffs and darker joint shadows to suggest repeated mounting and mechanical contact."
+  },
+  "preserve": [
+    "Square 16x16 block texture with a strong outer frame and a darker central field.",
+    "The sprite’s planar, straight-on layout and overall symmetrical industrial look.",
+    "No cutouts, ports, handles, lights, or other functional openings."
+  ],
+  "avoid": [
+    "Do not add visible mechanisms, bolts that imply separate hardware, or any new holes.",
+    "Do not turn it into a glowing block or a decorative panel."
+  ],
+  "faces": {
+    "coppermine:block/power/power_base": {
+      "part": "The whole top-facing power base surface, including the inset center and the surrounding frame.",
+      "direction": "Show a broad dark central plate with slightly lighter side bands and corner reinforcement, all as one flat machine surface with subtle seams and worn edges."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "86201b744e267c0b1d135d917e6df07fae5db66ba49fb305eed61091a115a505",
+    "suggested_materials": [
+      "darkened copper alloy"
+    ],
+    "generated": {
+      "family": "da35141abd735555f698d6fca75fff7fe2615fcd730cae3d5114a3c84e6b8473",
+      "materials": "80185d8533e1887da5c924577939ae50e8aa34e078d8e203108a638cbbb5033e",
+      "identity": "6b62caaca30e9b280edcd27e74d8e8083247a52b7d3025aac3201b6fca450b15",
+      "art_direction": "ab94016f2adb4ef120b3a0e1bc5f780b3eb73bde06f1543ad337ee0fada8c03d",
+      "preserve": "064c858058bdb881fbc360689204dbf9db62a5a53df02bf66317572dbf7711fb",
+      "avoid": "d33c662572f3df77b3e252976515abc12b7079c69acead41e15aad9c506b6e8e",
+      "faces": "0fd4bed9ccb6c1ea662632775ddc98006ea035c606f0e8ab8e79bcc55349df81",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

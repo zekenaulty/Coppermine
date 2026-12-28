@@ -97,12 +97,18 @@ class Art:
         for texture, face in record["faces"].items():
             if face.get("linked"):
                 continue
+            if face.get("keep_original"):
+                continue  # the pack leaves the game's or mod's own texture (the reason is the value)
             kind = face.get("kind") or ("silhouette" if ":item/" in texture else family.get("kind", "guided"))
             entry = {"target": texture, "kind": kind, "object": asset}
-            for key in ("layout", "anchors", "base", "boxes", "regions", "guide", "calibrate", "quality"):
+            for key in ("layout", "anchors", "base", "boxes", "regions", "guide", "calibrate", "quality", "wrap", "individual",
+                        "facesheet", "tint"):
                 value = face.get(key, family.get(key) if key in ("layout", "anchors", "calibrate") else None)
                 if value is not None:
                     entry[key] = value
+            if kind == "door" and not face.get("kind") and not any(
+                    f.get("linked") == texture for f in record["faces"].values()):
+                kind = entry["kind"] = "guided"  # a door's edge or trim texture, not one of its halves
             if kind == "door":
                 bottom = [t for t, f in record["faces"].items() if f.get("linked") == texture]
                 if len(bottom) != 1:
@@ -126,8 +132,13 @@ class Art:
         direction = " ".join(f"{key.replace('_', ' ').capitalize()}: {value.rstrip('.')}."
                              for key, value in record["art_direction"].items() if value)
         subject = f"Subject: {record['identity'].rstrip('.')}. {direction}".strip()
-        found.append(("object", source, sha({k: record.get(k) for k in ("identity", "art_direction", "materials",
-                                                                           "family")}), subject))
+        alone = record["faces"][texture].get("alone")
+        if not alone:
+            # A face marked "alone" paints from its own words: the object's subject and its whole-object "keep
+            # exactly" list would make it paint the whole object or its other faces, such as a table's drawers on a
+            # plain copper sheet or sawn ends on a log's side. Record-level avoids still apply.
+            found.append(("object", source, sha({k: record.get(k) for k in ("identity", "art_direction", "materials",
+                                                                               "family")}), subject))
         faces = [texture] + [t for t, f in record["faces"].items() if f.get("linked") == texture]
         for name in faces:
             face = record["faces"][name]
@@ -135,7 +146,7 @@ class Art:
             label = "This texture" if name == texture else "Its lower half"
             words = {key: face.get(key) for key in ("part", "direction", "linked")}  # not finish settings like calibrate
             found.append(("face", source, sha(words), f"{label}{part}: {face['direction'].rstrip('.')}."))
-        keep = list(record.get("preserve", [])) + [p for n in faces for p in record["faces"][n].get("preserve", [])]
+        keep = ([] if alone else list(record.get("preserve", []))) + [p for n in faces for p in record["faces"][n].get("preserve", [])]
         if keep:
             found.append(("preserve", source, sha(keep), "Keep exactly: " + "; ".join(k.rstrip(".") for k in keep) + "."))
         avoid = list(record.get("avoid", [])) + [a for n in faces for a in record["faces"][n].get("avoid", [])]
@@ -230,14 +241,15 @@ class Art:
             return []
         try:
             current = {(layer, source, digest) for layer, source, digest, _ in
-                       self.rules(painted["object"], painted["target"])}
+                       self.rules(painted["object"], painted.get("texture", painted["target"]))}
             if painted.get("style"):
                 current.add(("style", *self.source(self.layer_path("styles", painted["style"]))))
             # A master painted since profiles were tracked also records its technical profile's words.
-            kinds = json.loads((self.root / "profiles.json").read_text(encoding="utf-8"))["kinds"]
+            profiles = json.loads((self.root / "profiles.json").read_text(encoding="utf-8"))
             for layer, source, _ in painted["rules"]:
                 if layer == "profile":
-                    text = kinds.get(source.split("#", 1)[1])
+                    key = source.split("#", 1)[1]
+                    text = profiles["kinds"].get(key) or (profiles.get(key) if key != "kinds" else None)
                     current.add(("profile", source, sha(text) if text else "missing"))
         except (KeyError, ValueError) as exc:
             return [str(exc)]

@@ -1,0 +1,61 @@
+{
+  "asset": "create:block/andesite_casing_very_short",
+  "name": "Andesite Casing Very Short",
+  "family": "machinery.create",
+  "materials": [
+    "andesite_alloy",
+    "stone",
+    "forged_iron"
+  ],
+  "identity": "A very short Create andesite casing block, a squat machine casing with a pale stone-metal shell and a darker central band around the middle. It reads as a compact mechanical block with clean, square edges and no openings or moving parts.",
+  "art_direction": {
+    "composition": "Keep the block as a tight stacked casing: pale top and base, a dark belt-like middle zone, and a small lower front insert that feels inset rather than protruding. Use crisp industrial geometry with flat planes and only slight chamfers on edges.",
+    "palette": "Pale grey-green alloy, cool mid-grey stone, and a muted brown mechanical insert, all under even neutral light. Shadows should be restrained and grouped into a few bold shapes, with subtle worn highlights on edges.",
+    "details": "The texture should show a broad capped top, a dark horizontal core band, and a lower panel area with layered rectangular blocks inside the front-facing section. Preserve the compact, squat silhouette and the sense that the casing wraps cleanly around a central mechanism.",
+    "character": "Sturdy, practical, and engineered rather than decorative, with a frontier workshop feel. It should look bolted-together and serviceable, but not rusty or heavily worn.",
+    "surface_treatment": "Paint the alloy with matte granular planes, slightly brighter worn edges, and tiny chips at corners.",
+    "mechanical_emphasis": "Let the dark mid-band read as a structural brace or housing seam, not as an opening."
+  },
+  "preserve": [
+    "Very short, squat block silhouette.",
+    "Pale top and bottom with a darker middle band.",
+    "Lower front section shows a small inset brown mechanical area.",
+    "No ports, holes, handles, or extra fittings beyond what the sprite already shows."
+  ],
+  "avoid": [
+    "Any perspective or 3D scene treatment.",
+    "Adding openings, vents, sockets, or moving parts.",
+    "Decorative motifs, labels, or extra hardware not present in the sprite."
+  ],
+  "faces": {
+    "create:block/andesite_casing_very_short": {
+      "part": "Overall atlas regions for the casing body",
+      "direction": "Top and bulk of the block on the upper and middle regions, including the wrapped sides; paint the top cap and surrounding shell as pale andesite alloy with a dark central band running horizontally across the midsection."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "Whether the brown lower area is wood-like trim or a separate mechanical insert; keep it muted and structural."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "62afeeccc2027930c152719c1c0b2d8447b5b3d47e0feafb8ef29a236dd3fa25",
+    "suggested_materials": [
+      "darkened_steel"
+    ],
+    "generated": {
+      "family": "61fc734af76956d332587ffa16d1e4a9541cfec0fa2f5eff9505e5b03370f584",
+      "materials": "1cccc5801b9d3c86dc34c5c52d08f7630f98c6cfda855a37d15f8bbd8f1d6f25",
+      "identity": "398b503e048b7a498dd406d42ce43f0830a608e6e99c82d9d0648f1c92ff3189",
+      "art_direction": "6758956f9f6e41cc2bba06128d1bd7f0bd09e9d93d1f08512901799493ac6e21",
+      "preserve": "9b24bb0ac24cba7d23253244304bd1c60e83e1f4935d483acaa2c5905b7dee03",
+      "avoid": "be0ac8d859c159f9e9bee28bdc5c6f58c0afce44e10013fa9f84781d92cc9b2b",
+      "faces": "ca7b84ef01a5f5856db78e852026fd87deca7731fcd1744b6ba68412cf4b838d",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "917b2ababfeb487b5e57b6dfddf297338dbaa3c22e7d11d94f8f1d5607318f28"
+    }
+  }
+}

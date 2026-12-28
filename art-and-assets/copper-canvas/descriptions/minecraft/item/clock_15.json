@@ -1,0 +1,62 @@
+{
+  "asset": "minecraft:item/clock_15",
+  "name": "Clock 15",
+  "family": "items.goods",
+  "materials": [
+    "brass",
+    "gold",
+    "iron"
+  ],
+  "identity": "A round pocket watch icon seen front-on, with a brass-like rim and a circular dial filling most of the sprite. The face is a single disc with a dark upper-left shadow, a bright lower crescent, and a small central hand assembly implied by the contrasting inner shapes.",
+  "art_direction": {
+    "composition": "Keep the object as a compact circular emblem with a thick outer ring, a darker upper-left sector, and a luminous lower half. Preserve the simple clock silhouette and the centered sense of a clock face without adding numerals, casing details, or extra mechanism parts.",
+    "palette": "Use warm brass and gold as the main body, with a muted graphite or iron-toned shadow wedge and a small cooler blue-grey accent in the upper area. Keep the overall look bright, worn, and jewel-like, with strong contrast against transparency.",
+    "details": "Paint the rim as polished brass with a few soft worn highlights, then fill the dial with layered gold planes that read as a clock face rather than a flat coin. The dark wedge should feel like the shaded portion of the dial, while the inner center can be suggested with simple angular hand shapes and a small hub.",
+    "character": "A charming, mechanical timepiece with a compact, collectible feel and a little adventure-comic sparkle. It should read instantly as a clock item, not a wall clock or a watch with straps.",
+    "edge_treatment": "Let the circular edge feel slightly faceted and hand-finished, not perfectly machine-smooth.",
+    "surface_shading": "Use broad graphic shadow shapes instead of tiny tick marks or ornate engraving."
+  },
+  "preserve": [
+    "Round clock icon silhouette.",
+    "Thick outer rim surrounding the dial.",
+    "Dark shaded sector in the upper-left area.",
+    "Bright golden lower portion of the face.",
+    "No numerals, hands extending beyond the circle, or added straps/holders."
+  ],
+  "avoid": [
+    "Do not turn it into a wall clock, lantern, compass, or coin.",
+    "Do not add text, numbers, minute marks, or decorative filigree."
+  ],
+  "faces": {
+    "minecraft:item/clock_15": {
+      "part": "whole clock face",
+      "direction": "A single round dial fills the sprite, ringed by a warm brass rim and divided into a dark upper-left shadow and a bright golden lower field. The center suggests a small hand hub or short clock hands, with no numbers or extra fittings."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The tiny central shape may represent the hand hub or a stylized clock hand cluster.",
+    "The rim could read as brass with a hint of wood-like warmth in the original palette, but brass is the safer interpretation."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "36dd64a0e87546d9c133d056fccb200151051a0e82debb8d864adc3934e4f842",
+    "suggested_materials": [
+      "clockwork alloy"
+    ],
+    "generated": {
+      "family": "8142ae713c28a08935652aaa62d5eb50946115cd67cc060f8a40bb7a3c0d728c",
+      "materials": "b7c0b1a3cb33d04a614ea2c699bc50d29bb63d4f739dec2e58d07dfb43d4af3c",
+      "identity": "483435a5b088a517d2e4698ab9c13197d577b693b7543134dc79b12310f46e77",
+      "art_direction": "0374e4fd650d60a340ddbb82b519e3394be4ea8a08d08c5d32423ed894c45995",
+      "preserve": "5f6cc32d98632212660188e12a05fc6a174b3062532be704eb82e1b2f308bfe5",
+      "avoid": "833622d1a2cd935d3053888161aaa6d130190d51cd92d449669079ee6408e4ed",
+      "faces": "9e8f140cda396ab60b0d1956197871f37e54cd06b3c3068158c1e1abccf2aa61",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4d3211c5fd17bff8f722b2a9faab7039d90942b6cfa8a3e7af97f6d14574e8d3"
+    }
+  }
+}

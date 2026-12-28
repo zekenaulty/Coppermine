@@ -1,0 +1,62 @@
+{
+  "asset": "minecraft:item/compass_24",
+  "name": "Compass 24",
+  "family": "items.goods",
+  "materials": [
+    "iron",
+    "stone",
+    "gold"
+  ],
+  "identity": "A small round compass viewed as an inventory icon, with a dark circular body, a central pivot, and a needle pointing toward the right. The silhouette is a compact disc with a lighter lower-left highlight and no case opening or extra parts.",
+  "art_direction": {
+    "composition": "Paint it as a clean, flat handheld instrument with a dark metal rim and a compact face, using chunky faceted shading and a few bright edge catches. Keep the round form slightly irregular and hand-made, with the needle and center hub clearly separated from the body.",
+    "palette": "Cool charcoal and slate greys with a pale silver highlight, a small vivid red needle, and restrained warm metallic accents.",
+    "details": "The face should read as a simple compass dial with a central hub, a short red pointer extending to the right, and a white angular highlight mass in the lower-left quadrant. Keep the surface mostly smooth and matte, with only a few crisp metallic gleams and no text or numbers.",
+    "character": "Precise, compact, and slightly rugged, like a well-used navigational tool from a clockwork expedition.",
+    "shading": "Use two or three bold shadow shapes to define the disc and needle, with darker ink at overlaps and a brighter rim catch on the upper edge.",
+    "surface": "Suggest worked metal rather than glass: softly burnished, lightly scratched, and mechanically exact without decorative markings."
+  },
+  "preserve": [
+    "Round compass silhouette.",
+    "Central hub visible near the middle.",
+    "Short red needle pointing to the right.",
+    "Light highlight concentrated in the lower-left area.",
+    "No added labels, numerals, or extra controls."
+  ],
+  "avoid": [
+    "Needles or markers pointing any direction other than the observed rightward orientation.",
+    "A glass lens look or transparent cover.",
+    "Extra rings, buttons, or map markings."
+  ],
+  "faces": {
+    "minecraft:item/compass_24": {
+      "part": "inventory icon",
+      "direction": "A compact circular compass face with a dark outer body, a small central hub, a red needle extending to the right, and a bright angular highlight in the lower-left. The sprite is opaque, with no visible opening or glass lens; the dial is rendered as a flat metal instrument."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The exact material of the outer ring may read as iron or stone-like dark metal in the tiny sprite."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "f274fe078c1cf5ebf7df0a12761659494a1fffbad65943259b54c93877fde206",
+    "suggested_materials": [
+      "compass alloy"
+    ],
+    "generated": {
+      "family": "8142ae713c28a08935652aaa62d5eb50946115cd67cc060f8a40bb7a3c0d728c",
+      "materials": "5ec484d8fa659816c0de742d4569f2b28ef37135ccb1f5ca0b598826dac10a35",
+      "identity": "feefe5f34082505342750fc8c63f805fb6b23e37c4b45766c71c17462a986cad",
+      "art_direction": "f5b48c2ce24e1f5e68c3aa2ed3f9c83e57784ed7c6e50832ed6e9b8605a5aa98",
+      "preserve": "294ff29445ed0bcd9fb0dfff4cd73d0a934de60f5aff1f972930463afa9f25d2",
+      "avoid": "6ad736e6e9bc434b1ce8b8503e6d3f65c0f81ef9dc679d03d3026f468e97fe0c",
+      "faces": "77a5b4078169c66e9c971f8e8090ac14f5a7e0bb5be3a3e42a1427c7fb84bcb4",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "2742a77136fae5308e45f75f4d456a82601489c6a1b77f0970b2954362071734"
+    }
+  }
+}

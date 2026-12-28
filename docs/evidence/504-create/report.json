@@ -1,0 +1,17 @@
+{
+ "clipboard": "ClipboardScreen",
+ "schedule": "ScheduleScreen",
+ "package_filter": "PackageFilterScreen",
+ "linked_controller": "",
+ "schematic_table": "SchematicTableScreen",
+ "schematicannon": "SchematicannonScreen",
+ "sequenced_gearshift": "SequencedGearshiftScreen",
+ "stockpile_switch": "ThresholdSwitchScreen",
+ "redstone_requester": "RedstoneRequesterScreen",
+ "package_frogport": "PackagePortScreen",
+ "white_postbox": "PackagePortScreen",
+ "stock_ticker": "",
+ "factory_gauge": "",
+ "display_link": "",
+ "elevator_contact": "ElevatorContactScreen"
+}

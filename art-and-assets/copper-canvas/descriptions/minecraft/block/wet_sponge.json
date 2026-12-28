@@ -1,0 +1,57 @@
+{
+  "asset": "minecraft:block/wet_sponge",
+  "name": "Wet Sponge",
+  "family": "items.materials",
+  "materials": [
+    "organic"
+  ],
+  "identity": "A wet sponge block: a simple cube with no openings, fittings, or separate parts, read as a soft porous mass on all sides. Its silhouette is a plain full block and the texture is continuous rather than directional.",
+  "art_direction": {
+    "composition": "Paint it as a tight mosaic of sponge pores made from chunky square patches, with irregular cell boundaries and no repeating motif. Keep the surface flat and blocky, with soft irregular variation suggesting damp absorption rather than any hard structure.",
+    "palette": "Use a yellow-green to olive range with muted lime highlights and deeper mossy shadow squares. Keep the colours natural, moist, and slightly dull, with only small local contrast.",
+    "details": "The surface should read as pitted and absorbent, with broad rounded-to-square blotches separated by darker seams. Preserve the evenly scattered, all-over porous look with no border, emblem, or directional feature.",
+    "character": "Give it a squishy, saturated, slightly heavy feel, as if the sponge is full of water and soft to the touch. The mood should be plain and utility-like, not cute or decorative.",
+    "surface_rhythm": "Cluster the pores into chunky islands of lighter and darker yellow-green, keeping the pattern dense but non-repeating.",
+    "lighting": "Use only gentle local shading inside the pore clusters; avoid strong highlights or edge lighting."
+  },
+  "preserve": [
+    "Single full-block cube silhouette.",
+    "Uniform sponge texture across the whole sprite.",
+    "No openings, seams, handles, straps, or hardware.",
+    "Wet, absorbent porous appearance rather than a woven cloth look."
+  ],
+  "avoid": [
+    "Any visible sponge holes cut through the block shape.",
+    "Banding, stripes, faces, or directional panels.",
+    "Metal, wood, cloth weave, or hard stone texture cues."
+  ],
+  "faces": {
+    "minecraft:block/wet_sponge": {
+      "part": "full block face",
+      "direction": "A dense field of irregular sponge pores fills the square, built from blocky yellow-green patches with darker olive gaps and soft damp variation throughout."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "9f4377532b2dafe5d127d737db4eb21e19930fb7dab0933190fa24359e57e4c6",
+    "suggested_materials": [
+      "porous_organic"
+    ],
+    "generated": {
+      "family": "e88d53dd0f2c744db39f1e1f78b4f431256ef1acdae1b6a531a5ed8beca21e29",
+      "materials": "2ad15e2361d7e15e21eea0c46223c7ed112e77afa6196affed26e0d8bd363dc7",
+      "identity": "766da41de34cc27005ffd0d350a4bbcd2ae379131c5f185265062244937f110e",
+      "art_direction": "1b486759a767ec45de4f33cd8e5dfb845b0be852ef1587010aa2f734d6838ff0",
+      "preserve": "eeba879683fad9838e3d9e9ff392b1b12f48a27a98adc59d187ac95453330c3e",
+      "avoid": "f1b2df3aafa63f7b614a523b113384a04f2c9b5d9a43dbee403e3fac107d0603",
+      "faces": "28c23c7e326bc4db11cfa53397a2c9b5bbc834b3c9368e8d62f3c3debb375f84",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

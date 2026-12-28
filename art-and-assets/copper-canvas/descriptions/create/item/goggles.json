@@ -1,0 +1,59 @@
+{
+  "asset": "create:item/goggles",
+  "name": "Engineer's Goggles",
+  "family": "items.wearables",
+  "materials": [
+    "leather",
+    "glass",
+    "gold"
+  ],
+  "identity": "A compact pair of engineer's goggles with a central bridge, two roundish lenses, and a low strap or frame wrapping around the top and sides. The lenses sit side by side with a small gap below the bridge, and the silhouette stays squat and symmetrical.",
+  "art_direction": {
+    "composition": "Paint the goggles as a small front-facing wearable icon with a leather frame hugging two pale lenses and a simple bridge between them. Keep the shape broad and low, with the upper strap visible as a dark arc and the side tabs tucked close to the lens edges.",
+    "palette": "Warm brown leather, dusty amber-gold fittings, and cool blue-green lens glass with soft pale highlights. Use darker umber in the recessed strap and under the bridge, with restrained metallic accents rather than bright shine.",
+    "details": "Show the frame as layered leather bands with a slightly raised brow and narrow side mounts, while the lenses stay smooth and translucent-looking. Keep the design mechanical but simple, with no extra buckles, screws, or added ornaments beyond the original outline suggests.",
+    "character": "Practical, sturdy, and workshop-worn, like protective gear made for a careful inventor. It should feel utilitarian and a little charming, not luxurious.",
+    "shading": "Use compact graphic shadows under the brow and bridge, and a few bright edge catches on the gold-toned fittings.",
+    "lens_treatment": "Give each lens a muted glassy sheen with soft internal colour variation, but keep them readable as opaque-icon glass rather than fully transparent windows."
+  },
+  "preserve": [
+    "Two lenses side by side with a central bridge.",
+    "Low, wide silhouette with the top strap/frame spanning across the goggles.",
+    "Side tabs or mounts at both outer ends.",
+    "Front-facing wearable icon with no extra parts added."
+  ],
+  "avoid": [
+    "Do not add extra lenses, knobs, pipes, or side attachments.",
+    "Do not turn the goggles into a helmet, mask, or full face covering.",
+    "Do not introduce text, symbols, or decorative patterns."
+  ],
+  "faces": {
+    "create:item/goggles": {
+      "part": "goggle body",
+      "direction": "A front-facing pair of goggles: two roundish lens shapes linked by a short center bridge, with a dark upper strap arching across the top and small side mounts at the outer edges. The lenses are pale blue-green, the frame is brown leather, and the fittings read as warm gold accents along the rim and bridge."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The exact fastener construction is ambiguous at this resolution, so keep side hardware minimal and generic."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "e8eb3d16301f9f0889a7a23a4e3655b9bab76cd14f648cb500bc896b2fefce10",
+    "suggested_materials": [],
+    "generated": {
+      "family": "103f7b3004ce74de2560201db235fcfa4ff148c297e21cc9bf2ace145c284740",
+      "materials": "08ffb0cfcf4b4ea072681b59c3950c3f4db4e0b4d145bcd739f461d90bc2aa38",
+      "identity": "5e73c4394ffa493195aad67fa486b2df6e6236b533b062c1518afc93f4a5f653",
+      "art_direction": "09686cb9f00e4e74e4682e3f447515eb5681ef4a738bbe2fce7c8750f43b3f7b",
+      "preserve": "191c9ef0b5d90177bc47411db8ff87e56d8773bcaa79f9a7ee73d29ab0b95d08",
+      "avoid": "3f8e7c49c362c3d69ba5a7b5ba01110f920d854ff959d4c6be09097a5cb32657",
+      "faces": "f273063f7f0eee54cbf73bad120e6f16b8836303c7ab65e49dbf9d366ca3cd48",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "89ae9cf7279dc11d279a82d41f0ac870ceef49ffe6c083e8e4ed451a3a5127b3"
+    }
+  }
+}

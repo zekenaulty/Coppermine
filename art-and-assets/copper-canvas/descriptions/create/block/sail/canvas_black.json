@@ -1,0 +1,54 @@
+{
+  "asset": "create:block/sail/canvas_black",
+  "name": "Canvas Black",
+  "family": "architecture.cloth",
+  "materials": [
+    "wool"
+  ],
+  "identity": "A simple square black canvas sail stretched taut in a flat frame, read as a single solid cloth panel with no cutouts or hardware of its own.",
+  "art_direction": {
+    "composition": "Keep the sail as a centered square sheet with a slightly darker border and a broad, flatter middle plane. The silhouette stays blocky and taut, with the sense of a stretched textile rather than a loose flag.",
+    "palette": "Near-black charcoal cloth with very subtle cool grey variation, plus slightly lighter edge zones to preserve the shape against other blocks.",
+    "details": "Paint the surface as dense felted fabric with a quiet, even weave and soft tonal shifts rather than visible patterning. Use heavier ink only at the perimeter and where the cloth seems pulled tight, leaving the middle calm and matte.",
+    "character": "Sturdy, utilitarian, and weathered by use, like a practical sail on a clockwork vessel or rig.",
+    "lighting": "Keep the lighting flat and even, with only small contact shadows at the border and no glow or sheen."
+  },
+  "preserve": [
+    "One square sail texture filling the full sprite area.",
+    "A plain central cloth field with a darker surrounding edge.",
+    "No openings, seams, straps, rings, poles, or stitched ornament beyond the cloth’s own border read."
+  ],
+  "avoid": [
+    "Do not add folds that break the square silhouette.",
+    "Do not introduce printed symbols, seams that suggest panels, or any attached rigging."
+  ],
+  "faces": {
+    "create:block/sail/canvas_black": {
+      "part": "single sail cloth",
+      "direction": "A flat square sheet of dark canvas fills the sprite, with a muted charcoal center and a darker perimeter framing the edges. The image reads as taut woven fabric with no openings or attached fittings, and only the cloth’s edge treatment gives it form."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "d8818e5b8291338208126e2f580244c516950f290dd68b03ee40f01e006e6949",
+    "suggested_materials": [
+      "black wool"
+    ],
+    "generated": {
+      "family": "241630097185f43f9b116f6d3405095cbc80d5be595ddac1fa8448d392bc3266",
+      "materials": "3d3222707171738e85aacb6e316b1f413169d8937bf7e40250fd7884e9814d8e",
+      "identity": "74d515b1e31c11fc007940529a8a6eaf73262192d470ae2937909591924aa7fc",
+      "art_direction": "e76c1eedd04045b5b242edb04c4d63f013199aa1096f63f650e7d0d2655a6b8c",
+      "preserve": "efaac2dcf39559b961a5b0131733d413407c4ad7625ee26e2bfaad58cb481288",
+      "avoid": "91690cd0c7cee222976ed25fc57717ed30e10d248ebf75834ebdd66a47e31cfc",
+      "faces": "62b5810f0a27f382f9a891770426faed4f41cd8e42c9419ecfb28d16be155bf9",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

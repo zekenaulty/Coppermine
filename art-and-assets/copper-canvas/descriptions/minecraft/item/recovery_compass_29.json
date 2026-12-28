@@ -1,0 +1,62 @@
+{
+  "asset": "minecraft:item/recovery_compass_29",
+  "name": "Recovery Compass 29",
+  "family": "items.goods",
+  "materials": [
+    "iron",
+    "andesite_alloy",
+    "redstone",
+    "glass"
+  ],
+  "identity": "A handheld recovery compass, shown as a single circular instrument with a dark outer ring, a bright silver rim, and a cyan luminous inner needle. The sprite is front-on and centered, with no extra attachments beyond the compass body and its needle.",
+  "art_direction": {
+    "composition": "Paint it as a compact round clockwork compass with a thick dark casing, a bright metallic bezel, and a glassy inner field carrying the cyan pointer. Keep the silhouette clean and emblem-like, with the needle reading as the only strong directional form.",
+    "palette": "Cool graphite, pale steel, white highlights, and vivid cyan glow against deep near-black shadowed recesses.",
+    "details": "Use crisp beveled edging and a few small reflective breaks in the metal to suggest a worked instrument. The center should feel like a luminous calibrator rather than a map face, with the cyan shape as the main focal point.",
+    "character": "Precise, arcane, and slightly тревorous, like a navigation device tuned to a lost signal in a clockwork world.",
+    "lighting": "Reserve the brightest cyan for the inner pointer and a small core highlight, while the outer ring stays mostly matte with only thin metal gleam.",
+    "surface": "Let the dark casing read as dense alloy with subtle chip-like facets, not as wood or stone."
+  },
+  "preserve": [
+    "Single centered circular compass icon.",
+    "Dark outer ring with a bright metallic rim.",
+    "Cyan inner pointer shape remains the dominant interior mark.",
+    "No added text, symbols, straps, or casing parts beyond the original silhouette."
+  ],
+  "avoid": [
+    "No radial ticks, map markings, or decorative numerals.",
+    "No extra ports, hinges, or protrusions.",
+    "No background scene or drop shadow outside the item shape."
+  ],
+  "faces": {
+    "minecraft:item/recovery_compass_29": {
+      "part": "inventory icon",
+      "direction": "A round compass body with a dark outer housing, a silver-grey rim, and a central cyan needle-like mark over a nearly black face. Small bright accents sit at the top and lower left, with the whole object kept compact and symmetrical."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The exact material of the inner face is unclear; it may be glass over a dark core or simply a dark inset surface."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "30895030eaddac6146322e860abda370e3d9dcf12d7a44816ed37db29219ab19",
+    "suggested_materials": [
+      "A dedicated luminous inlay material for magical indicator cores."
+    ],
+    "generated": {
+      "family": "8142ae713c28a08935652aaa62d5eb50946115cd67cc060f8a40bb7a3c0d728c",
+      "materials": "25b90d54739d6efa0165bae1a39ce5034b3e25de75116ef1ff869ec7f11493e2",
+      "identity": "c4cb5c34ad246988d86e4b5a481955917db18c52185b8b88026fd8e2b2b579a8",
+      "art_direction": "b19795da3f2a4774be73823d1754153e29a3f430302500326e87c24c7f880f7b",
+      "preserve": "a614461e99212050522cf8cb9052b9e4b4e57c03168057c714be999bbf802ee0",
+      "avoid": "4f146a5c237a8b00ef174041481b8e50e68f68029839d5bcea1fdf29d973acc7",
+      "faces": "a4f09105116c0069ad5719b194b43e6c1cb2e88bf5bc75e947266e93b5aadda7",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "38d6de92298cff27c2f81f8a4c01a09c3edd55b33589dd074a4bd1dcaa05a368"
+    }
+  }
+}

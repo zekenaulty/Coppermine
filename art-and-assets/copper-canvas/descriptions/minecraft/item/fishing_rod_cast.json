@@ -1,0 +1,58 @@
+{
+  "asset": "minecraft:item/fishing_rod_cast",
+  "name": "Fishing Rod Cast",
+  "family": "items.tools",
+  "materials": [
+    "honey_oak",
+    "forged_iron"
+  ],
+  "identity": "A small fishing rod cast icon: a diagonal rod-like form running from lower left to upper right, with a thicker upper end and a short grey protrusion near the lower-middle. The sprite is isolated on transparency and has no extra parts beyond the bent rod shape and its single attached fitting.",
+  "art_direction": {
+    "composition": "Paint it as a compact angled cast with chunky stepped segments, keeping the rod’s diagonal sweep and the small side fitting exactly where it sits. Give the shaft a slightly tapering, hand-worked profile with a clear dark outline and one bold shadow shape under the lower-left run.",
+    "palette": "Warm brown wood tones with a restrained pale grey metal accent, using muted mid-browns, deeper umber shadows, and a small cool highlight on the fitting.",
+    "details": "Emphasise the simple mechanical silhouette: a continuous brown rod broken into a few blocky joints, plus the short grey clasp-like piece near the lower-middle. Keep the upper tip heavier and darker, and let the lower-left end read as the start of the cast rather than a separate head.",
+    "character": "Practical, handmade, and slightly rustic, like a well-used tackle piece from a frontier workshop.",
+    "shadowing": "Use two or three crisp shadow planes to separate the rod segments, with the darkest mass under the lower-left-to-centre run.",
+    "finish": "Add subtle wear to the brown surfaces and a faint silvery gleam on the grey fitting, but keep the overall icon clean and readable at small size."
+  },
+  "preserve": [
+    "Single diagonal object with a thicker upper-right end.",
+    "Small grey protruding fitting near the lower-middle.",
+    "No added hooks, line, bait, or extra attachments.",
+    "Transparent background and compact inventory-icon silhouette."
+  ],
+  "avoid": [
+    "Turning it into a full fishing rod tool with line or hook.",
+    "Adding decorative wraps, knots, or ornaments not present in the sprite.",
+    "Soft painterly blur that obscures the blocky stepped layout."
+  ],
+  "faces": {
+    "minecraft:item/fishing_rod_cast": {
+      "part": "entire icon",
+      "direction": "A slim diagonal rod cast made of brown wood segments, stepping from the lower-left base toward the upper-right tip, with a small pale grey metal-like fitting jutting from the lower-middle side."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The grey fitting may represent a clip, clasp, or wrapped metal section rather than a distinct hardware part."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "4737d567094a8f20e144e1b71d1765cc56d90da3ab3708efa214e5490baa5d64",
+    "suggested_materials": [],
+    "generated": {
+      "family": "1dc3bb4c3611f87f2cc2b447a9844fdf7dea7005da1d7eb0a3de11d7afb17c55",
+      "materials": "367af44cb9404f41c0a1940bc98372f3b5b7425f1174b9fa03313553f4ffc07b",
+      "identity": "f37eb97a2aa9295fae1ffef3ec9a39aabebd18d06be21c3e25fdd62200d818ee",
+      "art_direction": "9a2979c08b987edd20885f5fca894c3079a9948d0646df161a1751ac31b8a661",
+      "preserve": "0fb6b3e1725f8a370a61cbd79fcf3ecbdfa576cb3aaa15b3a920999ac13716d2",
+      "avoid": "529308eaf45e452aad5a2ea54fb0adc917737404061cf0dae1ed6289414bfb84",
+      "faces": "97113ebd793b2bd38623b3079ba2a09352138090663c78f89bf1a92cd31240e8",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "6a46f365d23663ba64166cf4345506ed0126046fb55842260f9f1784c6c40303"
+    }
+  }
+}

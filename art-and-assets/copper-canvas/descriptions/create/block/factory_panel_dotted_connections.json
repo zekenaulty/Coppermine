@@ -1,0 +1,60 @@
+{
+  "asset": "create:block/factory_panel_dotted_connections",
+  "name": "Factory Panel Dotted Connections",
+  "family": "machinery.create",
+  "materials": [
+    "andesite_alloy",
+    "iron"
+  ],
+  "identity": "A Create factory panel tile with dotted connector guides, shown as a simple square atlas texture made of four flat regions. The sprite is mostly empty background with a few grey strip segments placed at the left, lower-left, and bottom areas to mark the connection pattern.",
+  "art_direction": {
+    "composition": "Keep the texture as a clean orthographic atlas: pale grey mechanical strips with crisp, regular block edges against a transparent field. Use bold but restrained shading to suggest an engineered panel surface rather than a decorative emblem.",
+    "palette": "Muted pale grey alloy, medium steel-grey blocks, and tiny darker seam accents over transparent magenta placeholder space in the source; in the final art this should read as neutral mechanical greys with subtle cool undertones.",
+    "details": "Paint the visible strip pieces as segmented metal with a slight chamfer and evenly spaced dotted or notched guide marks implied by the layout. Preserve the large empty surrounding space and the exact placement of each rectangular region so the atlas remains readable.",
+    "character": "Functional, modular, and utilitarian, like a machine instruction plate translated into a compact block texture.",
+    "surface_feel": "Make the grey pieces feel like worn machine panels with soft contact wear and tiny edge highlights, not like stone or cloth.",
+    "readability": "Let the separated regions stay clearly distinct, with no extra ornament bridging across them."
+  },
+  "preserve": [
+    "Four atlas regions arranged exactly as provided: two tall vertical strips near the left side, one horizontal strip near the lower left, and one shorter horizontal strip above it.",
+    "The sprite's mostly empty transparent field and the simple blocky silhouette of each region.",
+    "The dotted connection motif implied by the object name and layout, without adding new openings, ports, or hardware."
+  ],
+  "avoid": [
+    "Do not turn the panel into a full machine face, screen, or framed plate.",
+    "Do not add bolts, pipes, handles, or cutouts that are not present in the sprite layout.",
+    "Do not fill the transparent area with background art or scenery."
+  ],
+  "faces": {
+    "create:block/factory_panel_dotted_connections": {
+      "part": "left vertical connector strip",
+      "direction": "A narrow tall strip built from stacked grey segments, with alternating light and darker blocks and a clean metal edge; it should read as a slim alloy guide element on the panel."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The source image is heavily color-keyed and may represent placeholder transparency rather than intended magenta; treat the empty field as transparent. The exact texture of the dotted connection marks is not clearly visible, so keep them minimal and mechanical."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "31ebe2bc5c2f00063ce4942885c173a5cad4088271d19e2e0e832dca252335f2",
+    "suggested_materials": [
+      "cobalt",
+      "black_iron"
+    ],
+    "generated": {
+      "family": "61fc734af76956d332587ffa16d1e4a9541cfec0fa2f5eff9505e5b03370f584",
+      "materials": "f7f7c596788a6897b17feafd1abd98007a26765e57739f8948dbb4281a8d3580",
+      "identity": "e536038c07fb40a41c144793c54af5d6cd13b3313ab5d806b6c2aea084fac84f",
+      "art_direction": "794b91494feb7736b3292d62b3199ff7377805af41c95501e542084d28a7d37a",
+      "preserve": "88c1033f06548cbe0d57d96c46df81bebfcec85ad4f82ae05f5e9f75a4061216",
+      "avoid": "891e10dc23c4df5c568f61c9c9ec2464e7969f5823cc1f82ba0bac2e0babc537",
+      "faces": "c08ef6073fc76cf0fc299063540a49b65f5dea0e0508c5f0a5ab207f4c24e8d9",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "f2548f35105f8bd29c1f099af2e7b1682830b2450c6995b3f9d89908319fe44f"
+    }
+  }
+}

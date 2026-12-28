@@ -1,0 +1,77 @@
+{
+  "asset": "minecraft:block/repeater",
+  "name": "Redstone Repeater",
+  "family": "mechanisms.redstone",
+  "materials": [
+    "stone",
+    "redstone",
+    "forged_iron",
+    "honey_oak"
+  ],
+  "identity": "A redstone repeater: a low stone base with a centered long rectangular channel and two small red-tipped torch posts, read as a flat circuit component laid horizontally. The powered and unpowered block sprites keep the same silhouette and parts, with the center indicator changing from dark to bright red; the inventory icon shows the repeater as a small diagonal piece with its tiny torch and stone foot.",
+  "art_direction": {
+    "composition": "Paint it as a compact precision device with a pale stone platform, crisp inset grooves, and a strong central red signal bar. Use graphic shadow blocks to separate the side rails, the forward tip, and the two side torch supports while keeping the form thin and readable.",
+    "palette": "Cool grey stone with soft chalky highlights, dark graphite joints, a deep red core for the inactive state, and a brighter scarlet core for the lit state. The item icon can add a small warm wood-brown stem and muted coppery warmth around the torch bases.",
+    "details": "Keep the repeater’s long low profile, the two side torches behind the center, and the forward-facing output end exactly where the game reads them. In the lit texture, only the central channel brightens; all other geometry stays in place and does not gain new parts or openings.",
+    "character": "A tidy clockwork relay, calm and engineered, with a slightly hand-built workshop feel rather than sleek electronics. Give it a precise Victorian-mechanical clarity, with restrained wear on edges and a clean, legible powered signal.",
+    "shape_language": "Emphasize the narrow bridge-like body and the paired support posts as separate mechanical pieces, not as a single painted slab.",
+    "state_change": "Make the on-state read as a stronger internal glow in the center strip, while preserving the same outer silhouette and structure."
+  },
+  "preserve": [
+    "Horizontal repeater footprint with a centered long red channel",
+    "Two small side torch posts and their positions relative to the center",
+    "Low stone base and compact circuit-like silhouette",
+    "Unpowered and powered states must differ mainly by the center indicator",
+    "Inventory icon remains a small angled repeater with its torch and base"
+  ],
+  "avoid": [
+    "Extra buttons, dials, sockets, or ports",
+    "Changing the repeater into a thicker machine block",
+    "Adding decorative markings that imply function not present in the original",
+    "Glows, halos, or energy spilling beyond the repeater’s shape"
+  ],
+  "faces": {
+    "minecraft:block/repeater": {
+      "part": "the repeater’s top face",
+      "direction": "Draw the full top layout: a pale stone plate with a darker side rail shape, two small torch bases near the back half, and a centered dark red signal strip running lengthwise. Keep the geometry flat and orthographic, with the red strip unlit and the stone surface slightly mottled."
+    },
+    "minecraft:block/repeater_on": {
+      "part": "the repeater’s top face when powered",
+      "direction": "Use the same stone plate, rails, and torch positions, but brighten the center strip into a vivid red-lit channel. The glow should stay inside the strip and not alter the outer stone or add new elements."
+    },
+    "minecraft:item/repeater": {
+      "part": "the inventory icon of the repeater",
+      "direction": "Paint the repeater as a small angled object with a narrow stone body, a short brownish support base, and a tiny red-topped torch element. Preserve the clear diagonal item silhouette and the visible redstone component at one end, with transparent empty space around it."
+    }
+  },
+  "shared": [
+    "minecraft:block/bedrock",
+    "minecraft:block/redstone_torch",
+    "minecraft:block/redstone_torch_off",
+    "minecraft:block/smooth_stone"
+  ],
+  "uncertain": [
+    "The item icon’s tiny support materials are not fully readable at this scale; keep them simple and secondary."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "08aa9ef8d73f00357fde2869c0b84eb734cc6d444d27dc9bb0f87cdacb661fa3",
+    "suggested_materials": [
+      "redstone_glass"
+    ],
+    "generated": {
+      "family": "7c055a1d8651cc24599ef889ba5934f9b584e8524a14e478f0828d4ecde09d06",
+      "materials": "3f01741f24c03670851c8ab702c20c150f41c5fc4978edb11a1b6ed90712f5fe",
+      "identity": "455b37d19393896695cdc2ba1c894fda59eaa70041185d7630ecebce13fcefeb",
+      "art_direction": "df4c67d3b3ad91f6ab08ed554c2941ba9ebee81be64983d7d8268c33a07af1ce",
+      "preserve": "9541b8eaa8f4f1f7bc4bf12f0ce975e118cc2b030c5bd58dc06c19b4b48a2f5d",
+      "avoid": "66a5060d49010504929551b3db61dd40a602a8a1378d8b40e4a8ae3bb955ce7e",
+      "faces": "f1ad75b7d3fa912fc7fd60e8e95ca9dde043230893a3dd52290b00992ef1b803",
+      "shared": "f2f5febc49b6f4188c10c6279a784b1c51c24018d20b5ca32881ed5765d4c411",
+      "uncertain": "5f5e1c7e42d8288f8746c4165043bdda8ad55d2dad71dd5075830a8573b49d17"
+    }
+  }
+}

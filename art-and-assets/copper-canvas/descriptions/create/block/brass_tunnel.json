@@ -1,0 +1,73 @@
+{
+  "asset": "create:block/brass_tunnel",
+  "name": "Brass Tunnel",
+  "family": "machinery.create",
+  "materials": [
+    "brass",
+    "glass",
+    "iron"
+  ],
+  "identity": "A brass tunnel block for Create, built as a square framed conduit with a broad brass opening area and a separate top cap texture.",
+  "art_direction": {
+    "composition": "Keep the tunnel’s square, framed silhouette and the clear separation between the open center/inner passage and the surrounding brass border. The top textures stay as a simple square cap; the window variant preserves its inset transparent center and frame layout.",
+    "palette": "Warm polished brass with honey-gold highlights, slightly darker amber recesses, and small cool accents for the window glass and shadowed joints.",
+    "details": "Paint the main tunnel face as a brass plate with a recessed central field and strong border bars, using clean edge highlights and soft worn patches rather than heavy ornament. The window version keeps the same frame but reveals a pale blue transparent square inset, while the top cap stays a flatter brass square with subtle panel variation.",
+    "character": "Sturdy, precise, and machine-made, with the bright confidence of polished workshop metal and just enough wear to feel handled.",
+    "surface_finish": "Use broad gleaming brass planes broken by a few darker joint shadows, not busy engraving.",
+    "window_treatment": "The window opening should read as glass inside the frame, with a pale translucent fill and a crisp border."
+  },
+  "preserve": [
+    "Square tunnel body with a framed opening field on the front and back textures.",
+    "Top texture is a single square cap, with a separate windowed version that replaces the center with glass.",
+    "No added ports, hinges, labels, or extra mechanical fittings."
+  ],
+  "avoid": [
+    "Do not turn the opening into a pipe nozzle or circular mouth.",
+    "Do not add bolts, rivets, or vents that are not already implied by the sprite layout.",
+    "Do not make the top a domed or raised machine part; keep it flat and square."
+  ],
+  "faces": {
+    "create:block/tunnel/brass_tunnel": {
+      "part": "The tunnel body’s main side panel, including the inner passage face and the surrounding outer brass frame.",
+      "direction": "Show a broad brass field with a recessed center area, a stronger border along the edges, and darker joint shading where the frame overlaps the opening. The transparent/open center should be clearly readable as the tunnel’s interior, not as a solid plate."
+    },
+    "create:block/tunnel/brass_tunnel_top": {
+      "part": "The tunnel’s flat top cap seen from above and below.",
+      "direction": "Paint a simple square brass lid with subtle panel shifts, softened corners, and slightly brighter wear along the outer rim. Keep it opaque and mechanically plain, with no glass or opening."
+    },
+    "create:block/tunnel/brass_tunnel_top_window": {
+      "part": "The tunnel’s top cap with its central window inset.",
+      "direction": "Keep the same square brass lid and frame layout, but place a clear pale glass window in the center opening. The glass should read as a transparent inset with a bright rim and a few cool streaks, while the surrounding brass stays solid."
+    }
+  },
+  "shared": [
+    "create:block/brass_block",
+    "create:block/funnel/brass_funnel",
+    "create:block/funnel/brass_funnel_frame",
+    "create:block/funnel/brass_funnel_neutral"
+  ],
+  "uncertain": [
+    "The exact in-world depth of the tunnel interior is ambiguous from the sprite alone, so keep the artwork planar and avoid suggesting a fully modeled hollow tunnel."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "098b9b4a3ba49cc3ec89817255401667921f5de0d138a60519cf8de0635ff864",
+    "suggested_materials": [
+      "tarnished_brass"
+    ],
+    "generated": {
+      "family": "61fc734af76956d332587ffa16d1e4a9541cfec0fa2f5eff9505e5b03370f584",
+      "materials": "acd7cff6f06973de6d925709bf3e1f1fb7788c4bd282239f48be3ef1211702c1",
+      "identity": "4a630c6545e67ff8f245f48ea0f487969548b00893a3abc7696592c12c6d669e",
+      "art_direction": "95ee8e0a15c4a6fcaf86ba94a5263777b6f6b9131645d17a2084d9ff1b67168b",
+      "preserve": "c103efc5eca59a658ac6989137d592fc3b231370cb56354b7dedb7561218b558",
+      "avoid": "e275ef864d27e4c1a65a8e493f24b354758801e3c853d757017688f2c3bcb81a",
+      "faces": "368f373bfaa5f5b7e1aef1c64f004483baf7357a92e872d2e7a8f258b8ee3283",
+      "shared": "f367dfa54060b471b0e26c5624cd53fa87d3aa4b51422a39db2892946407138b",
+      "uncertain": "7781e78730ac8c06bd04984a89594055744dfffc5e4f69456b98d5aee68a6a55"
+    }
+  }
+}

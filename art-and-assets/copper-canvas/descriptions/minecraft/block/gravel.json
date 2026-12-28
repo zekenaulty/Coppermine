@@ -1,0 +1,55 @@
+{
+  "asset": "minecraft:block/gravel",
+  "name": "Gravel",
+  "family": "terrain.loose",
+  "materials": [
+    "stone",
+    "sand"
+  ],
+  "identity": "Loose gravel block: a small-stone ground texture that repeats evenly in all directions, with no border, hardware, or landmark features.",
+  "art_direction": {
+    "composition": "Build a dense mosaic of irregular pebble clumps and angular chips, packed edge to edge so the surface reads as a continuous loose bed. Keep the pattern non-directional, with varied stone sizes and a few darker pockets between grains.",
+    "palette": "Muted grey, taupe, and dusty brown with occasional cooler bluish stones; keep the overall value midrange and matte.",
+    "details": "Use chunky faceted stones with crisp inked separations and small shadow wedges where pebbles overlap. Let a few lighter chips and darker recesses break the field so it stays lively without becoming a distinct image.",
+    "character": "Dry, compacted rubble with a hand-painted engineering-plate clarity rather than soft dirtiness.",
+    "repetition": "Ensure the motif tiles seamlessly and remains visually even when repeated.",
+    "surface_feeling": "Paint the stones as hard, broken fragments with subtle wear, not rounded river pebbles."
+  },
+  "preserve": [
+    "Even, all-over gravel coverage.",
+    "No single focal stone, border, or embedded object.",
+    "Non-directional tiling pattern suitable for a terrain block."
+  ],
+  "avoid": [
+    "Visible seams, frames, or large voids.",
+    "Organic soil clods or muddy staining.",
+    "Any added leaves, ore glints, or manufactured parts."
+  ],
+  "faces": {
+    "minecraft:block/gravel": {
+      "part": "full block surface",
+      "direction": "The entire sprite is a tight field of small broken stones and chips, laid as a repeating gravel bed with scattered light and dark pebble clusters throughout."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "52da606d0dfde1225dd73a5b392d54404cbc19d2e2901d977db5e58fed431acf",
+    "suggested_materials": [],
+    "generated": {
+      "family": "8286e2a1587a554bc0fc9477ad9ddddde38f352a944f5da646a25959131d71c7",
+      "materials": "a441cbe685ed8b4c18e07ca2c2956492c094ca0700597ef1d4fc50c8ef4b82da",
+      "identity": "4e9fb6a75a2eca1e45fc52569d4ed7d04e12c3495e8f8641c1baf0b5214283de",
+      "art_direction": "2290bc0561d689c8bff3adc47bd58f4bf6e6f763a758285ff660bd42e6e6371c",
+      "preserve": "09f0e288a420abc72869c703f83b220ed5587cc75738d282ceba1a4419952977",
+      "avoid": "0db68db43c6f1263040334b2222b0e6387efa3e6c1fadfc2f3aa5d5d26651fed",
+      "faces": "2cb807a5261f4b33473fb0aa4bfbb10901d21ce6b8aa3d968418c2c411c53b78",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

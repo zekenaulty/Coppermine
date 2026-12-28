@@ -1,0 +1,58 @@
+{
+  "asset": "minecraft:block/dandelion",
+  "name": "Dandelion",
+  "family": "flora.plants",
+  "materials": [
+    "organic",
+    "foliage"
+  ],
+  "identity": "A small dandelion flower on a thin green stem, shown as a single cut-out plant sprite with the bloom above and the stem below. The silhouette is simple and upright, with no pot, ground or extra parts.",
+  "art_direction": {
+    "composition": "Paint it as a compact wildflower icon: a bright yellow four-petaled bloom with a tiny warmer center, and a short upright green stem with one side leaf. Keep the shape airy and singular, with the flower head centered over the stem and clear empty space around it.",
+    "palette": "Fresh spring green and sunny yellow, with slightly deeper olive-green shadows and a warmer golden core.",
+    "details": "Use crisp cut-out edges and small blocky facets in the petals and leaf, with gentle tonal variation rather than pattern. Keep the sprite readable at a glance, with the stem and flower separated clearly against transparency.",
+    "character": "Simple, cheerful, and slightly stylized, like a meadow plant gathered for a clockwork apothecary jar label.",
+    "lighting": "Use even light and only tiny internal shadow shapes at petal overlaps and under the leaf.",
+    "style": "Let the yellow bloom feel hand-painted and luminous, while the stem stays sturdy and graphic."
+  },
+  "preserve": [
+    "Single dandelion flower sprite with transparent background.",
+    "Yellow bloom positioned above a vertical green stem.",
+    "One side leaf on the stem, with the overall upright silhouette intact.",
+    "No pot, soil, border, or additional plant parts."
+  ],
+  "avoid": [
+    "Do not add a seed head, multiple blossoms, roots, or a vase.",
+    "Do not turn it into a bush, clump, or ground patch.",
+    "Do not introduce text, scenery, or a visible background."
+  ],
+  "faces": {
+    "minecraft:block/dandelion": {
+      "part": "full plant sprite",
+      "direction": "A small yellow flower head sits above a straight green stem, with one short leaf branching from the stem and all edges cut cleanly into transparency."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "0c92175ae2b0e6f6d8184cf9cd1a585bdd675d6bfca8d1673ac1130c7765afb1",
+    "suggested_materials": [
+      "pollen"
+    ],
+    "generated": {
+      "family": "f617b09d96a69b974775be3dbff4764fd6d54f7767c4fa8844dab519b1f83f4d",
+      "materials": "775fe30ab48965955a57556ae62654eed960bb25eb0b207e5f33df86c1a26de3",
+      "identity": "16c353a50b3fc60a831878597c73031ff0129f8e1a2c6d02ea924f75e5d208b6",
+      "art_direction": "1f13a2f7e0449528802d3bd049ee5c918fa46a4744566a536dfd9d66203a32fa",
+      "preserve": "43015246b66b005ce4d60f36588b4b543ac5a5ce362aa39af784589101e6efe3",
+      "avoid": "4d3581bc5876e73b47faa872b1038956c0a5b1f64a2a6a1198bc6cb9e304e78c",
+      "faces": "25cc98bd847ebbd97ed541962c8ce80de52ab7c84fc1bb2b3b3f4b0055345ae3",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

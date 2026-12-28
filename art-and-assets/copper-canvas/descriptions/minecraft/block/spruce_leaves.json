@@ -1,0 +1,55 @@
+{
+  "asset": "minecraft:block/spruce_leaves",
+  "name": "Spruce Leaves",
+  "family": "flora.leaves",
+  "materials": [
+    "foliage"
+  ],
+  "identity": "A single cut-out sprite for spruce leaf blocks, read as a dense leafy canopy tile with irregular holes and overlapping leaf clumps. It is the same foliage texture on all six cube faces and relies on alpha gaps for the leaf silhouette.",
+  "art_direction": {
+    "composition": "Fill the square with clustered leaf masses that interlock into an abstract canopy, leaving scattered transparent openings throughout. Keep the pattern evenly distributed and tile-friendly, with no trunk, branch, or edge framing.",
+    "palette": "Deep spruce greens, cool olive shadows, and a few darker mossy notes, with a faint biome-tinted variability across the leaf patches.",
+    "details": "Paint small leaf groupings as chunky overlapping shapes with darker cores and lighter outer edges, separated by irregular see-through gaps. The result should feel dense and airy at once, with no visible twig structure or repeated motif.",
+    "character": "Quiet, natural, and slightly shadowed, like a thick evergreen canopy seen in flat sprite form.",
+    "alpha_silhouette": "Use the transparent gaps to define the leaf mass; the silhouette should read as a broken canopy rather than a solid square.",
+    "surface_rhythm": "Vary the leaf clusters subtly so the tile repeats without obvious seams or a fixed pattern."
+  },
+  "preserve": [
+    "One 16x16 leaf texture used on every cube face.",
+    "Transparent openings are part of the sprite and must remain scattered through the whole tile.",
+    "No branches, trunks, fruit, or other plant parts are present."
+  ],
+  "avoid": [
+    "Do not add veins, blossoms, berries, or a framed border.",
+    "Do not turn the sprite into a full branch canopy or a solid hedge block."
+  ],
+  "faces": {
+    "minecraft:block/spruce_leaves": {
+      "part": "leaf canopy tile",
+      "direction": "A dense field of spruce foliage clusters fills the square, with irregular transparent holes breaking between overlapping leaf masses and no separate structural parts visible."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "5359044319ae7cf9b1e5690c2c281df5c716a64ef917718e53303730f5df3172",
+    "suggested_materials": [
+      "none"
+    ],
+    "generated": {
+      "family": "ed49d1394511895c8dbce720082c3183dcbde63ee6d1827c24ba986053d3e641",
+      "materials": "3076deba36708a4efa1601fe6b49466921b336d40ebcf2218c8b864a354719a3",
+      "identity": "0b94c2b3d43e85ed0bd2a65596f7fa74d57e7efeccf494de389e7602f96029ed",
+      "art_direction": "e36c7fabf602dcf13aaf19e0d5265e44b7199d9a21d1746dbd5ca56a7b04f1e0",
+      "preserve": "bf486a574c7f232669b8ff64f3f04befb932a9cc2daab9d4a30668a42371afe6",
+      "avoid": "65d9fccc44906bf95b3aba65d89d446268294deff5cb7b59f85926c8827e5ed2",
+      "faces": "7f77d32eef4b30fb6ee2423d038b4e71b853e59ad9ae0625d76625cf17bf5179",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

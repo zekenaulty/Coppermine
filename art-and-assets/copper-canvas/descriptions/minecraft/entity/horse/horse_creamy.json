@@ -1,0 +1,61 @@
+{
+  "asset": "minecraft:entity/horse/horse_creamy",
+  "name": "Horse Creamy",
+  "family": "creatures.beasts",
+  "materials": [
+    "hide",
+    "leather",
+    "wool"
+  ],
+  "identity": "A creamy horse skin with the standard horse layout: head and muzzle on the left, neck and body centered, four leg sections below, mane and tail along the rear, and the saddle gear overlaid across the back and face. The silhouette must stay clearly equine, with the muzzle wrap, saddle, girth lines, and bridle pieces kept in their original positions.",
+  "art_direction": {
+    "composition": "Paint the horse as a warm creamy hide with darker brown shading on the face, neck, legs, mane, and tail, then add the saddle set in layered brown leather straps and a muted pale saddle pad. Keep the bridle rings, noseband, seat, and side straps readable as separate parts, with the saddle’s geometry following the model’s unfolded box layout.",
+    "palette": "Creamy beige hide balanced with chestnut, cocoa, and deep umber browns, plus a small amount of dark charcoal for the mane and tail. The saddle should read as worn leather with lighter worn edges and darker creases, while the muzzle wrap uses a slightly greyer, weathered tone.",
+    "details": "Use confident dark contours around the eyes, nostrils, joints, and tack overlaps, with broad shadow shapes under the jaw, belly, and leg bends. The mane and tail should feel coarse and near-black, while the body stays soft and sunlit with gentle tonal variation across the coat.",
+    "character": "A sturdy ranch horse with calm, practical tack and a slightly dusty, work-worn feel. It should read as dependable rather than ornate, with the creamy coat as the main identity and the saddle as plain, functional gear.",
+    "hide": "Keep the coat smooth and short with subtle creamy-to-tan shading, especially across the cheek, shoulder, rump, and lower legs.",
+    "saddle_gear": "Make the saddle and straps look like aged leather with simple stitched edges and restrained highlights, never turning them into metal hardware.",
+    "mane_and_tail": "Render the mane and tail as dark, compact, slightly rough hair masses that give a strong silhouette against the lighter coat."
+  },
+  "preserve": [
+    "Horse body proportions and the unfolded placement of head, ears, muzzle, body, legs, mane, and tail.",
+    "The saddle overlay pieces and their exact positions on the back, belly, and face.",
+    "The visible opening/shape cues of the eye area, nostrils, and mouth region as the game places them."
+  ],
+  "avoid": [
+    "Extra tack parts not present in the source layout.",
+    "Changing the horse into another species or adding decorative fantasy markings.",
+    "Turning the saddle or bridle into plated metal or adding new buckles, studs, or reins not already implied by the sprite."
+  ],
+  "faces": {
+    "minecraft:entity/horse/horse_creamy": {
+      "part": "mouth saddle wrap",
+      "direction": "A narrow muzzle wrap that crosses the nose, painted as worn dark leather with a few lighter rubbed edges and small tonal breaks where it bends around the snout. By part: mouth saddle wrap: The noseband of the bridle, a worn leather wrap around the muzzle with darker folds and a slightly lighter rubbed top edge; saddle: The main riding saddle on the horse’s back, a broad brown leather seat with dark creases and slightly lighter worn surfaces; head saddle: The small forepiece of the tack over the head, a snug leather cap section that ties the bridle into the saddle set; left saddle line + right saddle line: The long girth-like straps hanging down either side of the body, narrow dark leather bands with simple highlights; left saddle mouth + right saddle mouth: The small bridle fittings by the mouth, rendered as pale grey hardware-like pieces that stay compact and readable; head: The horse’s head skin, creamy hide with darker shading around the face and muzzle for a calm, natural expression; left ear + right ear: The horse’s two ears, short pointed fur-covered ears in dark brown tones with a slight fold at the base; left front baby leg + left front leg + left hind baby leg + left hind leg + right front baby leg + right front leg + right hind baby leg + right hind leg: The horse’s four legs and their young-variant counterparts, slim creamy limbs with darker joints and hooves implied at the ends; upper mouth: The upper muzzle and nose bridge, a rounded facial section in darker tan-brown with a clear snout contour; body: The horse’s torso, a broad creamy body panel with warm shading along the ribs, shoulder, and rump; head parts: The remaining facial side pieces of the horse head, continuing the coat and facial structure around the brow, cheek, and jaw; tail: The horse’s tail, a thick hanging swish of near-black hair with a slightly tapered end; mane: The horse’s mane, a short dark ridge of hair along the neck, compact and coarse rather than flowing."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The small grey saddle-pad areas are read as the underside/padding of the tack, but their in-game material intent is not fully explicit."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "5722350ab60f87059ef88c74184a0d65110b085833fced596fe872aa90d3bb86",
+    "suggested_materials": [
+      "hair"
+    ],
+    "generated": {
+      "family": "a4d1af5678d290dd9740c18ac9340239288fc545c1303b06f291c5569d5febd5",
+      "materials": "68ec9a439003875b510660cea438c4c57aa4033a00c76d20efacf57c9364928d",
+      "identity": "5caec841ca9e3bbab6c04c55ec9ee86eda2333d18031916b8e41bf6303717831",
+      "art_direction": "919336ac0de7143abe21c98c83751aaafdfddb1243aaa6b72a38ce1f178ba545",
+      "preserve": "b30807aeab806628d0a89459f32d357b8e362ee605c56bb1c0e0d913cc9e167a",
+      "avoid": "6019cb8c1f47a9e6de6092419f53643602cd3b6ffbbfc604bb2660825eb97d77",
+      "faces": "82646d11e0f619bca0de92530073bd804a0f5bacdc9f89d950cb39e161b8c6ba",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "6582ca340f8fc7db475a535115d1142ead75ecb412550ef23e6b2a89a910372d"
+    }
+  }
+}

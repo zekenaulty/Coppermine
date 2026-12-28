@@ -1,0 +1,58 @@
+{
+  "asset": "create:block/roller_wheel",
+  "name": "Roller Wheel",
+  "family": "machinery.create",
+  "materials": [
+    "stone",
+    "iron"
+  ],
+  "identity": "A square roller wheel block face: a metal-and-stone wheel surface with a central cross-like axle mark and broad open cutaway space below it. The sprite reads as a utilitarian Create component with no extra fittings, just the wheel face and its upper mounting geometry.",
+  "art_direction": {
+    "composition": "Keep the wheel as a compact squared-off mechanical disk, with the upper half carrying the visible hub and the lower area opening into empty cutout space. Use crisp chamfers and contact wear to imply a heavy rotating part without adding new parts.",
+    "palette": "Cool mid-grey stone and graphite iron, with slightly lighter worn edges and darker joint shadows. The open cutaway area stays fully transparent.",
+    "details": "Paint the visible face as blocky stone planes with a small central iron hub and four short spokes or braces implied by the darker cross shape. The silhouette should stay chunky and orthographic, with the upper rim and center mass clearly separated from the transparent lower half.",
+    "character": "Industrial, heavy and precise, like a forged workshop component that has been scuffed by repeated use.",
+    "transparency": "Preserve the large transparent lower portion exactly as cut out space rather than painted material.",
+    "wear": "Add only subtle edge brightening and contact polish around the hub and outer rim, keeping the overall surface matte."
+  },
+  "preserve": [
+    "The object is a roller wheel component.",
+    "The upper portion contains the visible wheel body and central cross-shaped hub detail.",
+    "The lower portion of the sprite is transparent/open space.",
+    "No new sockets, bolts, handles, or extra attachments should appear."
+  ],
+  "avoid": [
+    "Do not turn the open lower area into painted stone or a filled-in disk.",
+    "Do not add flames, glass, wood grain, or decorative ornament.",
+    "Do not imply a full circular wheel beyond the original square sprite layout."
+  ],
+  "faces": {
+    "create:block/roller_wheel": {
+      "part": "main wheel face",
+      "direction": "A cool grey stone-and-iron wheel front with a darker central cross hub, blocky faceting, and small worn highlights along the upper rim and seams. The lower half is transparent cutout space, so the painted form should stop cleanly above that opening."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The exact 3D orientation of the roller assembly is unclear from the sprite alone, so keep the texture faithful to the shown face rather than inventing hidden structure."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "d0cb2d043d4876b316d22a1e7071b9d7e4d01a9bed187eba25b7e08918629fc6",
+    "suggested_materials": [],
+    "generated": {
+      "family": "61fc734af76956d332587ffa16d1e4a9541cfec0fa2f5eff9505e5b03370f584",
+      "materials": "2ce497713241749c6456013c520084635451945c0aeef0f6971ef46d9cf7ebca",
+      "identity": "227e152996a23733050db1dc810464f4ab1e6d58fdffea3951dbe4e9dcaa06d6",
+      "art_direction": "301fe42832bfee2c9c62a3125967ba2c527c21694ac57412c2b62c9f8f1e45c4",
+      "preserve": "592b341684c8305e714788502993c82189de92e835d9835936b60d54af6f00d0",
+      "avoid": "fe5579c73d51892d43b9d2a4e39ee1a9b6c3107b9a8cf000192d0081c84068ad",
+      "faces": "deba18c56f41fdf8ea1644865f0d139d044d91fe3c4990eebf2ee75a9b0baa2c",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "db41c473b0c9d8a0b5d820b905a4093b4443ccb79149485298469c0ea2a43026"
+    }
+  }
+}

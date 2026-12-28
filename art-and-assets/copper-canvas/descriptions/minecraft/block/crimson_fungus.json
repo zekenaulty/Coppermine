@@ -1,0 +1,55 @@
+{
+  "asset": "minecraft:block/crimson_fungus",
+  "name": "Crimson Fungus",
+  "family": "flora.plants",
+  "materials": [
+    "organic"
+  ],
+  "identity": "A small crimson fungus with a low, broad cap and a short straight stem centered beneath it. The cap is rounded and uneven, with a brighter top bump and darker undersides, and the sprite uses transparency around the fungus so the shape reads as a cut-out plant.",
+  "art_direction": {
+    "composition": "Paint it as a compact mushroom-like sprout with a squat cap that spreads wider than it rises, and a narrow stem that drops straight down from the center. Keep the silhouette simple and block-readable, with the cap’s edge slightly jagged and the underside shaded as one continuous mass.",
+    "palette": "Deep wine red and dark maroon dominate, with a small warm orange highlight on the upper cap and a muted brown-purple stem. Use restrained contrast, letting the fungus stay vivid but compact against empty space.",
+    "details": "The cap should feel fleshy and damp, with a brighter front-left patch and a darker ring under the overhang. The stem is plain and vertical, slightly lighter in the middle and darker at the top and bottom, with no extra gills or spots beyond the original shading.",
+    "character": "A shy, ember-colored fungal sprout that feels soft, organic, and a little molten in the cap highlight. It should read as a simple forest fungus with a warm, netherlike mood rather than a realistic botanical specimen.",
+    "style": "Use chunky faceted shading with only a few bold shadow shapes, keeping the form clear at inventory scale.",
+    "silhouette": "Preserve the low cap and short stem proportions exactly, with the cap wider than the stem and no added flare or lean."
+  },
+  "preserve": [
+    "Single fungus head with one cap and one stem.",
+    "Cap centered over the stem, with the stem extending straight downward.",
+    "Transparent background around the plant shape.",
+    "Overall small, squat silhouette and the original shading placement."
+  ],
+  "avoid": [
+    "Adding leaves, roots, spores, or a cluster of multiple fungi.",
+    "Turning it into a flat icon, bowl, or flower.",
+    "Inventing any ground, pot, or extra support at the base."
+  ],
+  "faces": {
+    "minecraft:block/crimson_fungus": {
+      "part": "entire cut-out fungus",
+      "direction": "A compact crimson fungus sprite fills the square with a rounded cap above a short vertical stem, and the surrounding pixels are transparent. The cap shows a brighter orange-red patch near the upper left and darker maroon shading under the brim, while the stem is a simple muted brown-red column with soft shading."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "4083dd7ef6538b19d5b4ac55658038407eb95de3b26fdb3f6ef8f690197e3731",
+    "suggested_materials": [],
+    "generated": {
+      "family": "f617b09d96a69b974775be3dbff4764fd6d54f7767c4fa8844dab519b1f83f4d",
+      "materials": "2ad15e2361d7e15e21eea0c46223c7ed112e77afa6196affed26e0d8bd363dc7",
+      "identity": "47c32d514b11834e1a9a48c86ce6245944e56addb9f97b6ddd6bbf659fcf2e8f",
+      "art_direction": "982d6d5fb7da36f13de11ec588c0e4ccd962c1f32ec6a3c17675c4ea658c2e10",
+      "preserve": "bf0320a9cc8a330fd174ed7857fcee73235d72b2a77bbaaf07b41437a6804ee3",
+      "avoid": "87d71bb918941ebfc40c43c3347b5390335fb7114a3cc3a4ca5ef88da115d814",
+      "faces": "a02e7250748fcb93226ae90d4a268bdef0d0110655039f861f2fcbf1c85c1732",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

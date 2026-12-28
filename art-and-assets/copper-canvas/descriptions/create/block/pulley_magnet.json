@@ -1,0 +1,63 @@
+{
+  "asset": "create:block/pulley_magnet",
+  "name": "Pulley Magnet",
+  "family": "machinery.create",
+  "materials": [
+    "iron",
+    "andesite_alloy",
+    "brass"
+  ],
+  "identity": "Create pulley magnet: a compact metal magnet block with a central hanging rope/chain attachment and a circular magnet body visible on the sides and top/bottom. The sprite is split into separate atlas regions for the magnet faces and the narrow rope strip, and the silhouette stays a squat square machine part.",
+  "art_direction": {
+    "composition": "Build it as a heavy square magnetic core with a darker central face panel and a thin suspended connector rising above it. Keep the rope strip narrow and vertical, while the main body reads as a solid block with clean beveled edges and a slightly inset middle.",
+    "palette": "Use cool graphite iron and pale alloy greys with restrained brass accents, plus soft charcoal shadows and bright worn edge highlights. Keep the overall tone industrial and subdued, with only a small amount of warm metal glow.",
+    "details": "Emphasize crisp rivets, chamfered corners, and polished wear where the magnet would contact other parts. The atlas regions should read as separate physical faces: top and bottom magnet caps, the long rope strip on all sides, and the side/body sections as a wrapped metal housing with darker center shading.",
+    "character": "Sturdy, utilitarian, and a little worn from repeated lifting, with precise Create-style machining rather than decorative ornament. The magnet should feel dense and dependable, not magnetic in a glowing or magical way.",
+    "surface_handling": "Break the metal into chunky planar facets with darker seams at overlaps and tiny silvery scuffs on edges.",
+    "readability": "Keep the rope connector clearly narrower and darker than the magnet body so the lifting attachment is immediately readable."
+  },
+  "preserve": [
+    "One compact pulley magnet block with a distinct narrow rope/connector strip above it.",
+    "Separate atlas regions for the top/bottom magnet faces, the side magnet faces, and the rope strip.",
+    "No added openings, ports, arrows, text, or extra fittings beyond the original silhouette.",
+    "A heavy square profile with a central darker magnet area and surrounding metal frame-like edges."
+  ],
+  "avoid": [
+    "Making it look like a lantern, motor, or pulley wheel.",
+    "Adding chains, hooks, vents, or sockets not present in the sprite.",
+    "Using bright decorative colors or magical glow."
+  ],
+  "faces": {
+    "create:block/pulley_magnet": {
+      "part": "top and bottom magnet caps",
+      "direction": "A square metal face with a darker central panel and pale worn border, reading as the flat ends of the magnet body rather than a full object illustration. Keep the shading planar and dense, with the rope attachment not included here."
+    }
+  },
+  "shared": [
+    "create:block/chute_large"
+  ],
+  "uncertain": [
+    "The exact functional distinction between magnet cap and body regions is not visually explicit, so keep the construction conservative and mechanically plausible."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "d4e3da76b80664eb0f81fe250919dcdd665c9941a01df852fcec516595518dbf",
+    "suggested_materials": [
+      "darkened_iron"
+    ],
+    "generated": {
+      "family": "61fc734af76956d332587ffa16d1e4a9541cfec0fa2f5eff9505e5b03370f584",
+      "materials": "7af97deabd1b5ba2fede7643e9d69ab6815ddb13289f26f6c607cf97a0116fad",
+      "identity": "f27e3c7dcdb25c35bbd66aecec63ecd93ea26670173df4f9483c85123c771701",
+      "art_direction": "4a75f65d3b025132a1c809cad73b9ecbe8400bd0312e22e0afdcc5113186ba76",
+      "preserve": "8595532ac35e03a078c6a636b6f42d2805821cad3d82820d3466862dd157b00d",
+      "avoid": "8d87598cd9fd01a2ad0014cbe5d370ae44a9c9b724126c916d0a88f07f314edc",
+      "faces": "922b0a52396c08ca29a2c0d781930be146b5f40723f736ad6cd3e25b06d3052f",
+      "shared": "2a451019a8612dbd804da8c5e888eb7b0c0e0a5dc01c773ba348a811d35aee04",
+      "uncertain": "0b0590397f4c84d2d329e8c8e0b9defe349bce2f359c6c52d85dbd1ec92a9c22"
+    }
+  }
+}

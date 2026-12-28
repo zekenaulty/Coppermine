@@ -1,0 +1,54 @@
+{
+  "asset": "minecraft:block/cut_copper",
+  "name": "Cut Copper",
+  "family": "architecture.metal",
+  "materials": [
+    "copper"
+  ],
+  "identity": "A cut copper block: a square block of dressed copper with a crisply chiseled, slab-like face that repeats on every side. The surface reads as sliced copper plates with straight seams and beveled edges, with no openings or attached hardware.",
+  "art_direction": {
+    "composition": "Keep the block as a flat, tiled copper masonry surface built from large cut facets and narrow seam bands. Let the pattern feel hand-worked and geometric, with strong panel divisions and only gentle tonal shifts.",
+    "palette": "Use warm salmon and peach copper as the base, with deeper reddish-brown in the seams and slightly brighter pink-orange on raised planes. Keep the verdigris extremely sparse and subdued so the block still reads as mostly fresh copper.",
+    "details": "Paint a clean repeating arrangement of broad cut plates with angular joins and occasional stepped facet changes, all evenly lit. Give the seams a darker inked separation and small worn highlights on the edges, but keep the overall read simple and blocky.",
+    "character": "Make it feel sturdy, engineered, and faintly ceremonial, like a polished structural copper block in a clockwork workshop. The finish should be solid and exact rather than ornate.",
+    "surface_rhythm": "Vary the plate sizes subtly so the face does not become a strict grid, while still preserving a clearly tiled cut-stone logic.",
+    "wear": "Use tiny bright edge kisses and muted corner darkening to suggest handling and age without introducing dents or damage marks."
+  },
+  "preserve": [
+    "A single 16x16 block texture that repeats on all six faces.",
+    "The cut copper is a full solid cube with no openings, straps, fixtures, or inset details.",
+    "The face should read as a continuous block surface with chiseled seams rather than a pictorial scene."
+  ],
+  "avoid": [
+    "Any holes, cavities, sockets, or mechanical parts.",
+    "Heavy oxidation, patchy corrosion, or mottled speckling that overwhelms the copper material.",
+    "Perspective, cast shadow, vignette, or any lighting that makes the block look directional."
+  ],
+  "faces": {
+    "minecraft:block/cut_copper": {
+      "part": "full block face",
+      "direction": "A flat field of cut copper plates arranged in broad angular sections, with darker seams between the dressed pieces and softer highlights on the raised facets."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "46d42883a78cb0d0b4d110123bc9e16e88b36f644265a9639f1add259e939304",
+    "suggested_materials": [],
+    "generated": {
+      "family": "23e1e3d8a77796d09f8c1cee376379cdc5aad19d13283131117c67701db738ed",
+      "materials": "82ebc6ebc158ec3750ae434f3e5405d72f48ab4f25f5648e33bd646acd54bc2e",
+      "identity": "a29ef25632632033aed5f679d93f227eb5c93d0b7ff3a6e5262028130a51f81c",
+      "art_direction": "d004ee59bb1528193204d545977b6c470d375984770d3de3f33d24262599f5d0",
+      "preserve": "cfa9100c29c73fdd7783774acc2b1d83ce913bbec511b592006179b7cb9f4f2d",
+      "avoid": "44baf30aee3a01b1ff420135058e8089214e41f7f65c10907e26e5e83fe7e85b",
+      "faces": "c3012e505919d8d33aa8acdd75a5c4fcead97fd0d6bb32dd46cc87561ebd6767",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

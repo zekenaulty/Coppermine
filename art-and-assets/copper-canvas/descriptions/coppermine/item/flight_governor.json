@@ -1,0 +1,61 @@
+{
+  "asset": "coppermine:item/flight_governor",
+  "name": "Flight Governor",
+  "family": "items.goods",
+  "materials": [
+    "brass",
+    "forged_iron",
+    "honey_oak"
+  ],
+  "identity": "A compact flight governor item: a dark central mechanism with two short side arms and a small tan base, shown as a single inventory icon with transparent background.",
+  "art_direction": {
+    "composition": "Front-on, symmetrical mechanical icon with a tall vertical body, stubby lateral attachments, and a wider pedestal-like lower piece. Keep the silhouette blocky and readable, with the central shaft the main visual anchor.",
+    "palette": "Deep charcoal and blue-black with warm brass highlights, muted iron-grey center, and a small band of honey-brown wood at the bottom. Use crisp metal glints against quiet matte shadows.",
+    "details": "The middle should read as a stacked iron housing with a narrow top cap and a slim vertical spine, while the left and right arms sit at mid-height as short dark projections capped by bright brass corners. The bottom piece is a shallow wooden mount or grip in warm brown, broader than the upper body and clearly separate from the metal above.",
+    "character": "Small, precise, and engineered like a restrained clockwork regulator rather than a decorative gadget. It should feel sturdy and functional, with just enough polished brass to suggest a refined airship component.",
+    "shading": "Use two or three bold shadow shapes to separate the body, arms, and base, keeping the highlight pattern simple and mechanical.",
+    "finish": "Let the brass corners feel worn and touched, while the central dark metal stays matte and sober."
+  },
+  "preserve": [
+    "Single centered item silhouette on transparent background.",
+    "Tall central mechanism with symmetrical left and right side arms.",
+    "Small lower tan base beneath the darker upper body.",
+    "No extra ports, levers, labels, or openings beyond what is shown."
+  ],
+  "avoid": [
+    "Turning it into a full machine housing or adding pipes.",
+    "Making the side arms longer, thinner, or asymmetrical.",
+    "Adding text, background scene, or decorative insignia."
+  ],
+  "faces": {
+    "coppermine:item/flight_governor": {
+      "part": "whole sprite",
+      "direction": "front-facing inventory icon with the full object visible"
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "Whether the small top block is a cap, knob, or mounting stub."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "ab7eb831303dc26299f3b8034af500b04338871fcd3aa6137a083c54ee29b6e1",
+    "suggested_materials": [
+      "darkened_steel"
+    ],
+    "generated": {
+      "family": "8142ae713c28a08935652aaa62d5eb50946115cd67cc060f8a40bb7a3c0d728c",
+      "materials": "1ee7e630c049e6b33516387e3531123cf4ccd60f504a654b7a1220b8f0f657f8",
+      "identity": "1aba82f355c6fb9ec8c659db591b3e2f3e9f79a3a8797a103535f1007cff5952",
+      "art_direction": "6cd1f073cda4d8e98c76f60888ca1b879e21cee4a1f717cb7050dcb5ea3b9985",
+      "preserve": "d0115dfdee16d5fdf77069b1284e2fae7a8ea3ebb7af5459efa407766d90ce4c",
+      "avoid": "082127172e915984b2403bd5e400b0734ced1ea29c4483968915511739d0594b",
+      "faces": "4bca0fa32408818820f21de7fe51dd970fb4bcfa78e3145e29fefaa01ba4d50e",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "57a4bffd9d95082111360a7a1ec19c10c205d93062eea12a102d8fad8c47076f"
+    }
+  }
+}

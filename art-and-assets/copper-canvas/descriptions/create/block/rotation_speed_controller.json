@@ -1,0 +1,76 @@
+{
+  "asset": "create:block/rotation_speed_controller",
+  "name": "Rotation Speed Controller",
+  "family": "machinery.create",
+  "materials": [
+    "brass",
+    "stained_timber",
+    "forged_iron"
+  ],
+  "identity": "A brass-and-wood rotation speed controller for Create: a compact machine block with a dark circular socket on one face, a plain brass cap face, a wooden/brass body, a thin bracket piece, and a separate top plate with inset paneling. The object reads as a mounted control unit rather than a storage block, with the socket, bracket, and top plate all keeping their fixed positions.",
+  "art_direction": {
+    "composition": "Build the body as a stacked machine housing: a dark timber core framed by brass, with the circular socket centered on the main front face and the remaining faces wrapped in simple planked and plated forms. Keep the bracket as a narrow iron support and make the top plate a brighter brass lid with inset panel divisions.",
+    "palette": "Warm brass golds, honeyed browns, and restrained graphite iron, with a little darker soot-brown in recesses and bright touched edges on the metal. The overall look should feel mechanically polished but not flashy, with calm midtones and strong shape separation.",
+    "details": "Use crisp chamfered brass edges, dark joint lines, and a few small worn highlights where hands would grip or the mechanism would turn. The wood should feel stained and compact, with horizontal board rhythm on the larger faces and a deeper shadow around the socket opening.",
+    "character": "Precise, compact, and slightly industrial, like a controller meant to be read at a glance in a clockwork workshop. It should feel engineered and sturdy rather than ornamental.",
+    "surface_mood": "Keep the brass lively with soft hand-polished shine on edges and a more matte center, while the timber stays quiet and grounded.",
+    "silhouette": "Preserve the blocky body with its distinct front socket, thin side bracket, and separate top module so the machine remains instantly recognizable."
+  },
+  "preserve": [
+    "A centered dark circular opening/socket on the main face.",
+    "The split between the main block, the thin bracket piece, and the separate top plate.",
+    "The face proportions and flat, orthographic layout of each sprite region.",
+    "The simple mounted-machine silhouette with no added pipes, knobs, or vents."
+  ],
+  "avoid": [
+    "Do not add extra openings, dials, gauges, or ports.",
+    "Do not turn the socket into a lens, furnace mouth, or inventory opening.",
+    "Do not introduce ornate filigree, fantasy symbols, or bulky industrial exhaust parts."
+  ],
+  "faces": {
+    "create:block/rotation_speed_controller": {
+      "part": "main housing",
+      "direction": "A square machine face with a dark circular socket centered in a grey rim, set into a brown timber field with a vertical brass strip along one side and a darker lower band. The sprite reads as a front panel with the opening clearly visible and the surrounding wood laid in broad horizontal boards."
+    },
+    "create:block/rotation_speed_controller_bracket": {
+      "part": "mounting bracket",
+      "direction": "A narrow iron support piece with a long vertical stem and a small crossbar-like lower section, shown as a pale grey strip against transparency. It should paint as a slim structural brace rather than a decorative plate, with no openings or moving parts."
+    },
+    "create:block/rotation_speed_controller_top": {
+      "part": "top cap",
+      "direction": "A bright brass top plate with a centered dark square recess framed by golden borders and narrow inset paneling around the edges. The sprite should read as a lid or cap surface, not a full object view, with the recess staying dark and shallow-looking."
+    }
+  },
+  "shared": [
+    "create:block/axis",
+    "create:block/axis_top",
+    "create:block/brass_block",
+    "create:block/brass_casing",
+    "create:block/brass_gearbox",
+    "create:block/funnel/brass_funnel_neutral"
+  ],
+  "uncertain": [
+    "The exact functional reading of the side paneling is unclear from the sprite alone, so keep it as decorative/mechanical surfacing rather than implying a specific access door."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "580624e2ca9181e13a82df4f07f936b41199dc9f4bf4d0291042ed93fe221617",
+    "suggested_materials": [
+      "If a future pass needs a darker trim material, a dedicated oiled_iron or dark_steel could help separate the bracket from the brass body."
+    ],
+    "generated": {
+      "family": "61fc734af76956d332587ffa16d1e4a9541cfec0fa2f5eff9505e5b03370f584",
+      "materials": "5a0be1fa0ac07858d9cb7c98a6f14e615411bf5d91fd52a30d3077af756c17d4",
+      "identity": "6241254f4e690b529b576ef6ee355c32093228016c1988bb5cc414ff5db96647",
+      "art_direction": "5abb7bb74d080364d4127ed3807851906ca9821e15d8a5f5b4d8fb830fa8c704",
+      "preserve": "0772dfa221a23aebafc5482cb5df75c46c218cf9785fae321ba6638017a82f4d",
+      "avoid": "ef153706d371721441c53fa9f1ea91f1dfc9b45213255c23ce0081fbd711a88b",
+      "faces": "5603ac63048b591d4564dc02648e77aebc1f2ffe185358fc9abf493a13831b51",
+      "shared": "56b93b8317ff4ace1a2414a4cb8daada24208a4f193bf127ba61a4bf64b24592",
+      "uncertain": "dc0c7e253c8a40965fcbe47a731984968fcf4d2add2a13141101cd3319e970ca"
+    }
+  }
+}

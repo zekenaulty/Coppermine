@@ -1,0 +1,60 @@
+{
+  "asset": "minecraft:item/clock",
+  "name": "Clock",
+  "family": "items.goods",
+  "materials": [
+    "gold",
+    "brass",
+    "iron"
+  ],
+  "identity": "A round pocket clock with a gold face, blue inner dial, and a small dark hand angled left, framed by a warm brass rim and a brown lower casing. The sprite is an inventory icon with a transparent background and no extra parts beyond the clock body and hands.",
+  "art_direction": {
+    "composition": "Center the clock as a compact circular object with a bright face and thick outer rim, keeping the dark hand and blue dial clearly readable at small size. Use chunky, hand-painted facets and a clean edge silhouette so the shape stays iconic and legible.",
+    "palette": "Bright warm golds and brass with a saturated cobalt-blue dial, a pale yellow highlight band, and a single dark iron hand. Keep the contrast crisp and cheerful, with a few deeper amber shadows to give the face depth.",
+    "details": "Paint the bezel as a broad golden ring with small darker side edges, and place the blue inner ring inside it with a luminous yellow center. Let the black hand sit low across the left-lower quadrant, with the lower casing reading as a warm brown/gold crescent beneath the face.",
+    "character": "A tidy, dependable timepiece with a slightly toy-like clockwork charm, bright and readable rather than ornate. It should feel like a portable guild instrument with polished metal and a clear, mechanical personality.",
+    "paint_handling": "Keep the face smooth and graphic, with just a few bold shadow shapes and subtle edge wear on the rim.",
+    "readability": "Preserve the strong circular silhouette, the blue ring, and the single visible hand as the main recognition cues."
+  },
+  "preserve": [
+    "Round clock silhouette",
+    "Gold outer rim and lower brown casing",
+    "Blue inner dial around a yellow center",
+    "Single dark hand angled left",
+    "Transparent icon background"
+  ],
+  "avoid": [
+    "Extra hands or numerals",
+    "A full scene, frame, or shadow outside the object",
+    "Added buttons, lugs, or mechanical attachments not present in the sprite"
+  ],
+  "faces": {
+    "minecraft:item/clock_00": {
+      "part": "clock icon",
+      "direction": "A circular brass-and-gold clock face with a blue inner ring, pale yellow center, and one dark hand crossing the lower-left area; the bottom reads as a warmer brown/gold casing arc, and the rest is transparent background."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "bffa115f6c0b7685d9f42f72fa1c11750cc8e359602fe5ecf930619762e9973a",
+    "suggested_materials": [
+      "glowstone"
+    ],
+    "generated": {
+      "family": "8142ae713c28a08935652aaa62d5eb50946115cd67cc060f8a40bb7a3c0d728c",
+      "materials": "03d2e830871752aca5da90d80ae2320e49acb8c43e0c1a959bc8d356242a8941",
+      "identity": "787de69a038a53b9868d85c53a17d5cbfcc741bda45104dc22f73cb0d99ee367",
+      "art_direction": "2e69bade67bb493bcabf453360ad5a238c929b7f99b6bb9d447a83c17028faf6",
+      "preserve": "6d03bff8008b757f2165dc923427104f3c321fc2f70a05b6c30504d008803bd3",
+      "avoid": "44badeee984763c0250424af48257729c71b2ebe601877dc68dd8b8093ac8970",
+      "faces": "c0cf82524207cd9c87d01682d3e48f7b41da703197398959eaae7c8c5ff64e93",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

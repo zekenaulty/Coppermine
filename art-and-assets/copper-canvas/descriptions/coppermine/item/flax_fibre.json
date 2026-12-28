@@ -1,0 +1,58 @@
+{
+  "asset": "coppermine:item/flax_fibre",
+  "name": "Flax Fibre",
+  "family": "items.materials",
+  "materials": [
+    "organic",
+    "paper"
+  ],
+  "identity": "A single twisted flax fibre strand, shown as a short diagonal stalk with alternating pale beige and brown segments.",
+  "art_direction": {
+    "composition": "Paint it as one slim, cut-out fibre curving diagonally from lower left to upper right, with a slightly thicker middle and tapered ends. Keep the silhouette simple and isolated against transparency, with no added bundle, knot, or leaf.",
+    "palette": "Muted flax straw, warm cream, tan, and a few deeper umber shadows; keep the colours natural and dry rather than bright.",
+    "details": "Use small angular facet changes and a few darker overlap shadows to suggest the braided or twisted structure. The fibre should feel papery and plant-like, with subtle grain and a softly frayed organic edge.",
+    "character": "Delicate, utilitarian, and lightly weathered, like a harvested fibre ready for crafting.",
+    "shadowing": "Group the dark accents into a few compact contact shadows along the twists, not a general outline.",
+    "surface": "Let the lighter segments read as sun-bleached straw and the darker ones as compressed inner fibres."
+  },
+  "preserve": [
+    "A single isolated flax fibre item.",
+    "Overall diagonal orientation from bottom-left toward top-right.",
+    "Alternating light and dark sections along the strand.",
+    "Tapered ends and a simple, slender silhouette."
+  ],
+  "avoid": [
+    "Any leaf, flower, seed head, or bundled stem.",
+    "Metallic shine, glassy transparency, or woven fabric texture.",
+    "Extra parts, hooks, knots, or repeated decorative patterning."
+  ],
+  "faces": {
+    "coppermine:item/flax_fibre": {
+      "part": "The whole item silhouette is a narrow twisted fibre strand, with the lower-left end more blunt and pale and the upper-right end slimmer and darker.",
+      "direction": "Front-facing inventory sprite; paint the fibre as a single diagonal object filling the canvas, with alternating light straw and brown twist segments and small shaded overlaps."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "Whether the brown sections represent shadowed binding or naturally darker fibre strands."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "152d65bd6c323ee00d4d514c640d2cdb58854b087d597b855fe7d9a8b2b4f9f9",
+    "suggested_materials": [],
+    "generated": {
+      "family": "e88d53dd0f2c744db39f1e1f78b4f431256ef1acdae1b6a531a5ed8beca21e29",
+      "materials": "c37fe68fd06e3a4586cf0697449612e264a9dc28129dfd04efd972354dfb51f0",
+      "identity": "4fc9090c8bf44909d308a353932d6cd06964ed9efe6fbf867fcec28b5f8f6412",
+      "art_direction": "adfe19505bb89d5c69ebeab9b1aeadbefbde1486026cad86d8ed2b74e94cd14b",
+      "preserve": "d43d3554e6e8a8fba9fbc0f369b178ebd37fc5c193e8228d2dd4d7f29078bdb5",
+      "avoid": "18186debc8473679d5027cf03830f5597d561a845c52e287a79073e1b1b684cf",
+      "faces": "cf46410dbd6e84104742653b996b3e0712f72c03e8f85ccb5aac57c7bb79c186",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "6c129ca61e5a46b838b2ef7793de2da381bcd8eec0ca4916492fe9afa33afc5a"
+    }
+  }
+}

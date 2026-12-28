@@ -1,0 +1,58 @@
+{
+  "asset": "create:block/birch_window",
+  "name": "Birch Window",
+  "family": "architecture.glass",
+  "materials": [
+    "glass",
+    "honey_oak"
+  ],
+  "identity": "A birch-framed window block with two tall glazed openings split by a central muntin, read as a clean flat panel. The frame surrounds the openings on all sides and the transparent glass sits inset behind it; the object has no extra fittings or ornaments.",
+  "art_direction": {
+    "composition": "Keep the sprite as a simple front-facing window panel: a pale birch wood frame around two vertical panes, with the center bar and outer rails clearly separating the openings. Let the glass occupy the full interior openings and keep the silhouette rectangular and compact.",
+    "palette": "Soft birch cream and warm straw-gold frame against a very pale pink-tinted glass fill, with light tan shadows and gentle hand-painted variation.",
+    "details": "Paint the frame with straight grain and softly chamfered edges, using darker joints where the bars meet and slightly warmer highlights on the top and left edges. The glass should stay translucent-looking, smooth, and mostly even, with only faint cloudy streaks and a bright rim along the edges.",
+    "character": "Quiet, tidy, and workshop-made, like a well-kept window piece from a clockwork timber build. It should feel sturdy but airy, with the wood doing the visual work and the panes reading light and clean.",
+    "surface_treatment": "Use restrained comic-style contour lines at the frame overlaps and a few broad shadow shapes under the inner bars, while keeping the glass almost flat and luminous.",
+    "wood_character": "Suggest birch with pale creamy boards and delicate grain bands rather than heavy knots, so the window feels precise and refined."
+  },
+  "preserve": [
+    "Two separate tall window panes with a vertical central divider between them.",
+    "A continuous surrounding wooden frame and the exact rectangular window silhouette.",
+    "Transparent glass openings inset within the frame, with no added handles, hinges, or extra hardware."
+  ],
+  "avoid": [
+    "Adding lattice, curtains, shutters, locks, or other fittings not present in the sprite.",
+    "Turning the window into a full building facade or depicting it as a scene rather than a single block texture."
+  ],
+  "faces": {
+    "create:block/palettes/birch_window": {
+      "part": "east/west",
+      "direction": "The left framed opening and the adjacent outer frame edge, shown as a vertical wooden border around a clear pane."
+    }
+  },
+  "shared": [
+    "minecraft:block/birch_planks"
+  ],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "1e3522a9f7789703ca43a55b874cae845a7879df86e8339fec4105d92c3d684d",
+    "suggested_materials": [
+      "birch_wood"
+    ],
+    "generated": {
+      "family": "cc20a6dcfbb432f6504c36539d8bfe6c7d03d23ca59cd7e1058c89ab0bcef9ae",
+      "materials": "a9d95f3be74ee4ef831c5aab2fa44d17550989e7b3f84c59a306e3bf8b954089",
+      "identity": "d4ce22b02f8bea4edaba80793babb531078b3cf1cbe8d6a8c3caad31ba942bd2",
+      "art_direction": "ac40477fd303db406d82c1952a59475ffcabffbf9cb46380dbf0aacc3e46ab17",
+      "preserve": "5f6a1d5686ddfa72d78742c249e2baa440373f131752419c5849fc182ebc6101",
+      "avoid": "005964dada5ff73c8c77818b7607f37ff435fd54d6f7db3943976d5c6ec6686b",
+      "faces": "9a6ca45872bc120e1d3667a4a046f103eb112210a3fcaad9f5ef37f0a3cb6749",
+      "shared": "5057dd0827b1fdaca0160b8211edebd5780e4019dba555552d1dc1881c1110b4",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

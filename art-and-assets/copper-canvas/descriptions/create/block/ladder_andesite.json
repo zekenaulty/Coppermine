@@ -1,0 +1,57 @@
+{
+  "asset": "create:block/ladder_andesite",
+  "name": "Ladder Andesite",
+  "family": "architecture.metal",
+  "materials": [
+    "andesite_alloy"
+  ],
+  "identity": "An andesite ladder with two visible rails and three evenly spaced rungs, drawn as a simple straight vertical climbable piece. The sprite reads as a single narrow ladder segment with no hooks, braces, or side hardware beyond the frame and rung layout.",
+  "art_direction": {
+    "composition": "Keep the ladder as a flat, centered vertical strip with the rung rhythm clearly legible and the silhouette narrow and rectangular. Use chunky chamfered metal planes and clean overlaps to suggest depth without changing the simple ladder form.",
+    "palette": "Pale grey-green alloy with slightly darker graphite shadows and small bright worn edges, restrained and utilitarian against transparent empty space.",
+    "details": "Paint each rung as a solid bar crossing the frame, with the rails darker and slightly heavier at the overlaps. Let the metal look machined and lightly worn, with crisp edges and a few tiny chips rather than decorative flourishes.",
+    "character": "Functional and sturdy, like a compact workshop access ladder built from engineered alloy rather than wood. It should feel precise, durable, and plainly industrial.",
+    "lighting": "Use even illumination with only small contact shadows where rungs meet the rails.",
+    "surface": "Add subtle matte grain and polished edge wear so the alloy reads as cast or worked metal, not stone."
+  },
+  "preserve": [
+    "A single vertical ladder segment.",
+    "Two side rails with evenly spaced horizontal rungs.",
+    "Transparent empty background around the ladder shape.",
+    "The ladder must stay instantly readable as a climbable ladder."
+  ],
+  "avoid": [
+    "Adding extra braces, hooks, bolts, or mounting hardware not shown.",
+    "Changing the ladder into a wood ladder or a full block frame.",
+    "Introducing openings, cutouts, or decorative markings."
+  ],
+  "faces": {
+    "create:block/ladder_andesite": {
+      "part": "ladder body and backface",
+      "direction": "A narrow vertical ladder strip with two dark side rails and three horizontal rungs spanning the center, all in pale andesite alloy tones with simple shaded joins; the transparent margins remain empty and no opening or fire is shown."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "70adb248c434b239bf77e286b3a151c8b1dd682c2a8a6e28fd52ed52f5d8ca34",
+    "suggested_materials": [
+      "andesite"
+    ],
+    "generated": {
+      "family": "23e1e3d8a77796d09f8c1cee376379cdc5aad19d13283131117c67701db738ed",
+      "materials": "106a78296b07d54bd9aa2e0eeeaa00a7e567d866ef9d1494d87a13a858320d32",
+      "identity": "e701cd4d806d72ae50a8b2c44559504ec2c18a775af4e8127c6b5d93d73ffbde",
+      "art_direction": "572e3057615a40d5cd66cf1711d42e75c4c13834efbb183586722ece80accf56",
+      "preserve": "dd6bfb71ae44224f794d6914032d26de6ad44445287d752be6d8f9af964a31d5",
+      "avoid": "a2ad0e527f9c7c4ffb9f420aa5162ec68699e58c97009907702dc38493bace1e",
+      "faces": "73802ffaae7d49d03a61fb4934667a2085dcf4cabd19ce06aeb13cef523dd46f",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

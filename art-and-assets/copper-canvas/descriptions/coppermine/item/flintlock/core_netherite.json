@@ -1,0 +1,59 @@
+{
+  "asset": "coppermine:item/flintlock/core_netherite",
+  "name": "Core Netherite",
+  "family": "items.materials",
+  "materials": [
+    "iron"
+  ],
+  "identity": "A small central netherite core or plug, drawn as a single square metal component floating in empty space, positioned near the upper-right of the sprite. Its silhouette is a simple blocky square with no extra fittings, cutouts, or moving parts visible.",
+  "art_direction": {
+    "composition": "Paint it as a compact hammered metal nugget with a hard square profile and slightly beveled edges, reading as a dense mechanical core rather than a gem. Keep most of the canvas empty, with the object isolated and crisp.",
+    "palette": "Use a very dark graphite-to-charcoal metal with a faint cold sheen and minimal highlight, so it feels heavy, forged, and heat-resilient. Let the tone sit close to black but still read as metal under neutral light.",
+    "details": "The sprite shows only one solid square mass with a tiny value shift between face and edge, and no openings, markings, or attached parts. Preserve the exact small scale and its upper-right placement within the canvas.",
+    "character": "Make it feel like a severe, engine-born inner component: compact, inert, and almost obsidian-dark, with just enough metallic edge to catch light. It should suggest a rare internal core used in a clockwork mechanism.",
+    "finish": "Use restrained chipped highlights and a subtle worn rim, but keep the overall form monolithic and uncluttered.",
+    "readability": "Avoid adding seams, bolts, text, or ornamental engraving; the object should read instantly as a single core piece."
+  },
+  "preserve": [
+    "Single isolated square component.",
+    "Upper-right placement in the sprite.",
+    "No openings, ports, handles, or attached fittings.",
+    "Small, compact silhouette with no protrusions."
+  ],
+  "avoid": [
+    "Do not turn it into a gem, ore cluster, or multi-part machine piece.",
+    "Do not add labels, symbols, or surface decoration.",
+    "Do not expand it beyond the small square form."
+  ],
+  "faces": {
+    "coppermine:item/flintlock/core_netherite": {
+      "part": "the entire core piece",
+      "direction": "all directions"
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The source sprite is extremely minimal; the exact surface treatment beyond a dark metal square is not clearly readable."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "6ae5ce73d850c29d1f86081569f65b40c3cf6fe715aaebcf809c24c815c18ae3",
+    "suggested_materials": [
+      "netherite"
+    ],
+    "generated": {
+      "family": "e88d53dd0f2c744db39f1e1f78b4f431256ef1acdae1b6a531a5ed8beca21e29",
+      "materials": "856432cc663923a7e5e5abc4d782bd6060925d6329e1c77787faa31ba9388e6d",
+      "identity": "61e82eebb2e07a1df0ce462a05243484eb7446f48d567988d2d4ff872e0466cd",
+      "art_direction": "6f9a9f3442fca51da3a8b4633314ff4252449dde5e57a83cee50ed31cc3c9164",
+      "preserve": "df58a002b0cbf9014dfa0386f8fac91148f45b3752a26891ed2a9a22de683c45",
+      "avoid": "ce3803686a7e9f62f272b9f5a56ffeabf065e2cb291e40ed2fe5c48138dedefb",
+      "faces": "9103283fb986411521483d2e7f10b0cba352cda29ff54a6d84e3cdd6025b6a21",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "6266f42ec1d98494d6cff6dd3d5d30ff869c3783c58f311ebdb38c964b5659de"
+    }
+  }
+}

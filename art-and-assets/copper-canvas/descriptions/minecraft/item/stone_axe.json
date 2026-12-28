@@ -1,0 +1,57 @@
+{
+  "asset": "minecraft:item/stone_axe",
+  "name": "Stone Axe",
+  "family": "items.tools",
+  "materials": [
+    "stone",
+    "honey_oak"
+  ],
+  "identity": "A one-handed stone axe inventory icon, shown diagonally with the handle running down-left to up-right and the stone head mounted near the upper end.",
+  "art_direction": {
+    "composition": "Keep the simple diagonal silhouette: a compact stone head with a short, tapered wooden haft, all read clearly as a tool icon on transparent space. Paint the head as a single blocky wedge with a visible bite at the cutting edge and the handle as a slim shaft with slight taper toward the grip.",
+    "palette": "Use cool mid-grey stone against warm brown wood, with a little darker shadow under the head and along the lower edge of the handle. Keep the contrast crisp and readable, with modestly muted tones and a clean, utilitarian feel.",
+    "details": "The head should feel chipped and faceted, with a squared back, a pointed lower rear corner, and a blunt cutting face angled down-left. The handle is mostly straight, with a small darker binding area where it meets the head and a slightly thicker grip at the lower-left end.",
+    "character": "Practical and rugged, like a hand-forged frontier tool that has seen honest use but is still maintained.",
+    "shading": "Use one or two bold shadow shapes to define the underside of the head and the lower side of the shaft, with fine edge strokes only where surfaces overlap.",
+    "surface": "Let the wood show short grain and slight tonal variation rather than heavy knots, and keep the stone matte with a few tiny chips and bright worn edges."
+  },
+  "preserve": [
+    "Diagonal axe silhouette.",
+    "Stone head positioned near the upper end of the handle.",
+    "Wooden handle extending to the lower-left.",
+    "Clear separation between handle and head.",
+    "Readable cutting edge and poll shape."
+  ],
+  "avoid": [
+    "Adding metal straps, extra fittings, or decorative carvings.",
+    "Changing the tool into a pickaxe, hammer, or double-headed axe.",
+    "Making the head round or the handle curved."
+  ],
+  "faces": {
+    "minecraft:item/stone_axe": {
+      "part": "axe head and handle icon",
+      "direction": "A compact grey stone head with a slanted cutting edge and a short warm wooden haft, arranged diagonally on transparent space with the head near the upper-right and the grip trailing to the lower-left."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "2bfac6f12b15260cfe5a9ed600f7736528222be63bea5943101d8754cf37d1c5",
+    "suggested_materials": [],
+    "generated": {
+      "family": "1dc3bb4c3611f87f2cc2b447a9844fdf7dea7005da1d7eb0a3de11d7afb17c55",
+      "materials": "cd7de2173cded837e55d31f55df2273a56b88915a816bde2d83b9da12e043097",
+      "identity": "89955c7b695f8525a277e26a4195e9f5646b9c9d017047e281e63c087eb12532",
+      "art_direction": "dade4e1056df85f9ab897530172dbcb4bde573a721d1b87c984cc02cd0133fdc",
+      "preserve": "391467d2fda8ada9eaf593897de44c981b8fac1fbc0e0824e8e6ec9132a08e4f",
+      "avoid": "d646dc1a471f31f3482fc56895d2a73c9c7aee2c8694efc9508ea4f3acaada3b",
+      "faces": "dfea23fc8f8a8262ebe65b7503095ba44ea2c8ccaa7c50dcc065e042a644c4f1",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

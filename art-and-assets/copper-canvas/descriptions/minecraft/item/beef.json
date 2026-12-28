@@ -1,0 +1,57 @@
+{
+  "asset": "minecraft:item/beef",
+  "name": "Raw Beef",
+  "family": "items.food",
+  "materials": [
+    "organic"
+  ],
+  "identity": "A single cut of raw beef for the inventory icon, shown as an irregular meaty slab with a small rounded fat cap at the top and a thicker tapering underside. It reads as one compact food item with no bone, handle, packaging, or garnish.",
+  "art_direction": {
+    "composition": "Paint it as a chunky, hand-cut meat piece with faceted surfaces and soft rounded edges, keeping the silhouette simple and slightly wedge-like. Let the form turn through a few bold shadow shapes so the top, central mass, and lower underside separate clearly at a glance.",
+    "palette": "Use deep red muscle, rosy pink highlights, and dark burgundy shadow planes, with only a few warm, moist midtones. Keep the overall look appetising but plain, with no sauce or seasoning.",
+    "details": "The surface should suggest dense raw flesh with subtle marbling and a small lighter fatty strip on the upper edge, while the lower edge darkens into a thicker shadowed mass. Preserve the compact icon scale and the slightly asymmetrical contour that makes it read instantly as raw beef.",
+    "character": "Fresh, simple, and slightly glossy, like a clean butcher’s cut rendered in a bold voxel paint style.",
+    "lighting": "Keep lighting even and inventory-flat, with small local highlights only on the upper flesh planes.",
+    "surface": "Use soft pigment variation and crisp ink contours, but avoid visible bones, gristle strands, or dripping moisture."
+  },
+  "preserve": [
+    "Single raw beef cut as an inventory icon.",
+    "Irregular slab silhouette with a small top protrusion and a broader lower mass.",
+    "No bone, no packaging, no utensils, no added garnish.",
+    "Clear separation between upper highlights and darker right/bottom shadow planes."
+  ],
+  "avoid": [
+    "Do not turn it into cooked meat, steak on a plate, or a cooked roast.",
+    "Do not add blood drops, bones, labels, smoke, or a background.",
+    "Do not change it into a different food item or a stacked pile."
+  ],
+  "faces": {
+    "minecraft:item/beef": {
+      "part": "inventory icon",
+      "direction": "A single irregular raw meat slab with a rounded top cap, a broad central body, and a darker lower underside; the sprite shows the meat mass in layered red planes with a small lighter fatty highlight and a deep shadow along one edge. It should read as a clear raw beef cut, with no opening or separate components."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "e94cccc6ec733df18c57d41a1e5cb3d4ece466cd2d83eddbf2d147a0af69e7a0",
+    "suggested_materials": [
+      "marbled_meat"
+    ],
+    "generated": {
+      "family": "eb328c80b2b4dc64099bf4dd055eb8b728ef6b2b590117e117bea7673a0a96d1",
+      "materials": "2ad15e2361d7e15e21eea0c46223c7ed112e77afa6196affed26e0d8bd363dc7",
+      "identity": "672bc19c29f7bdbda250fcee8374057833691fab3654137e604c4e27e6f15266",
+      "art_direction": "541733b26339372765bf5da059219c7852368d4750208beece6409fece8c8518",
+      "preserve": "92a42235ca54a7fc1464043bd49a0e389080c74205fcd26649d1e7c38d1c8d2a",
+      "avoid": "b3052c66be662c5c522a0ec821f787771008ea5c572f65e146ff63028c405526",
+      "faces": "b348c5c01a0076f3a600d9f723a43d4e02b4c28bfad584e4c7e0752c4018aa98",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

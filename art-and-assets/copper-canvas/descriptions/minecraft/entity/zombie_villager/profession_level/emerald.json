@@ -1,0 +1,59 @@
+{
+  "asset": "minecraft:entity/zombie_villager/profession_level/emerald",
+  "name": "Emerald",
+  "family": "creatures.folk",
+  "materials": [
+    "organic"
+  ],
+  "identity": "An emerald profession badge layer for a zombie villager, painted as a tiny robe mark rather than a full garment. It sits on the robe part only and reads as a small vertical emerald accent on the chest area.",
+  "art_direction": {
+    "composition": "A very small robe overlay with almost all of the texture left empty, placing the whole design in one compact emblem-like patch. Keep the mark crisp and upright, with no extra clothing pieces beyond the robe overlay.",
+    "palette": "Bright emerald green with pale mint highlights and a slightly deeper green core. The rest stays transparent.",
+    "details": "The sprite contains one tiny painted robe patch and nothing else, so the design should feel like a minimal profession insignia. Use clean flat shapes with a few bright and mid-green pixels to imply a faceted gem-like stitch or badge.",
+    "character": "A spare, ceremonial emerald note that feels official, rare and lightly glowing without becoming luminous. It should read as a small profession-level marker on the villager's robe.",
+    "scale": "Keep the painted area extremely small against the full canvas, with empty transparent space dominating the texture.",
+    "finish": "Make the mark sharp-edged and gem-like, with gentle pixel-level value shifts rather than heavy shading."
+  },
+  "preserve": [
+    "The texture is a robe layer overlay only, not the base zombie villager body.",
+    "Only one small robe mark is painted; the rest of the texture must remain empty/transparent.",
+    "The emblem stays in a compact lower-left area of the canvas as shown by the sprite layout.",
+    "The object is the emerald profession-level robe layer for a zombie villager."
+  ],
+  "avoid": [
+    "Adding any head, arms, legs, hood, belt or other body parts.",
+    "Filling the canvas with background color or a full garment.",
+    "Introducing extra symbols, borders, tools or decorative trim."
+  ],
+  "faces": {
+    "minecraft:entity/zombie_villager/profession_level/emerald": {
+      "part": "robe badge",
+      "direction": "A tiny vertical emerald-green robe patch with pale mint highlights and a deeper green center, isolated on transparent space with no other clothing painted. By part: robe: A small emerald badge or stitched robe marking, using bright green with pale highlight pixels and leaving the rest of the robe layer empty."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The exact in-world placement on the robe is not visible from this isolated sprite, so keep the mark small and generic rather than narratively specific."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "fe9e34a28f3a2a359d12a1d424268557a5034e6b59e832aa8300389777240245",
+    "suggested_materials": [
+      "emerald"
+    ],
+    "generated": {
+      "family": "8c6cfbe9005638c555a2ae2fb007d583396ec618959c09c5b9060d6dfcd3c63a",
+      "materials": "2ad15e2361d7e15e21eea0c46223c7ed112e77afa6196affed26e0d8bd363dc7",
+      "identity": "e44804fb19388f1e9f3db4919a40e6afd9df19ce1463b3a1c977a1a00b78bd5f",
+      "art_direction": "78e127fc0a924a0d17e42ef436efeaa0f272e8ebd09740cb1d4b7594d606f875",
+      "preserve": "cecb3b7664bf737cb76af4250aa001707c3c95bfc20a41788ccce47dfd0993f7",
+      "avoid": "16cfda2ed8035b0927e100a68373280ea47f387493e0d60a093fa06dc52b1b96",
+      "faces": "7631776a65cdf1d333f7993cdb5a95faa533c43c827aa96fb19e4651ba72e934",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "f2b061288d4f759dd44924025a49dc9340bd43ec6a915f0cc1656eebbef55759"
+    }
+  }
+}

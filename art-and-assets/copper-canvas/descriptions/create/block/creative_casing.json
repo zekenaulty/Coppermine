@@ -1,0 +1,59 @@
+{
+  "asset": "create:block/creative_casing",
+  "name": "Creative Casing",
+  "family": "machinery.create",
+  "materials": [
+    "brass",
+    "copper",
+    "andesite_alloy"
+  ],
+  "identity": "A square Creative Casing block: a flat framed panel with a recessed center filled by a repeated diamond lattice. The outer rim, inner rim and central field all stay perfectly centered and symmetrical on every face.",
+  "art_direction": {
+    "composition": "Paint it as a precise mechanical plate with a bright outer frame, a thin inner bevel and a dark woven-looking grid in the middle. Keep the repeated diamond mesh regular and the whole block visually rigid and machine-made.",
+    "palette": "Use warm copper and brass on the frame with pale alloy highlights, and a deep charcoal-violet shadow tone in the lattice recesses. Let the metal catch light in small angular facets while the center stays darker and denser.",
+    "details": "The sprite reads as a single square casing texture with no openings or loose fittings. The border is a continuous frame around a tightly packed crisscross mesh, with small bright nodes at the lattice intersections.",
+    "character": "Elegant, engineered and ornamental, like a prestige machine housing rather than a utilitarian block. It should feel polished, exact and clockwork-finished, with decorative precision built into the structure.",
+    "surface_treatment": "Give the frame subtle brushed wear on edges and corners, while the inner grid remains slightly darker and more matte for contrast.",
+    "lighting": "Use even illumination with only tiny contact shadows where the lattice overlaps and where the inner bevel turns inward."
+  },
+  "preserve": [
+    "Square 16x16 casing face with a centered inset grid.",
+    "Continuous outer frame around all edges.",
+    "Repeated diamond lattice across the full central field.",
+    "No holes, ports, handles, hinges, text or extra attachments."
+  ],
+  "avoid": [
+    "Making the center open or see-through.",
+    "Adding bolts, seams or ornament that break the strict symmetry.",
+    "Turning the lattice into a cloth weave or organic pattern."
+  ],
+  "faces": {
+    "create:block/creative_casing": {
+      "part": "all exposed faces of the casing",
+      "direction": "all sides and all model regions in the atlas; paint the whole block consistently as the same square machine panel"
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "57223b50de6793abaa824f8d459157c938a184e22fc0709cdcf51e58bf384cce",
+    "suggested_materials": [
+      "obsidian"
+    ],
+    "generated": {
+      "family": "61fc734af76956d332587ffa16d1e4a9541cfec0fa2f5eff9505e5b03370f584",
+      "materials": "eedf919f00ec927a5c3d2a804858eee7b363af372493abff70d53dc7a2e72529",
+      "identity": "b22f66f01f5245a379a3dd66cac922375499b34379a10d5fe645b92192a1f29a",
+      "art_direction": "5c9cdcee6988eb01acf90f748ce718bc3fcd30c696ea85420107a9ad2cceaf5e",
+      "preserve": "f6247a90d49ebea7afadcba3d581a8bfdd36ec3ee4c76510f29efee95d339a78",
+      "avoid": "d81c342bdbc8fb5e3406ef12987a5564aceab56e34a4d56108f25e3cfaf93563",
+      "faces": "ca7985da7ce399e4e5a7ec65e287b85c560ce35f2365f2a72b6e6a556fa4e126",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

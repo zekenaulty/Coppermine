@@ -1,0 +1,61 @@
+{
+  "asset": "minecraft:item/compass_13",
+  "name": "Compass 13",
+  "family": "items.goods",
+  "materials": [
+    "iron",
+    "forged_iron",
+    "redstone",
+    "stone"
+  ],
+  "identity": "A small round hand compass seen as a flat inventory icon, with a dark circular body, a top tab, and a bright directional needle crossing the face. The silhouette is compact and slightly squashed, with the needle and rim essential for recognition.",
+  "art_direction": {
+    "composition": "Paint it as a front-on brass-and-iron instrument with a dark central dial and a strong diagonal needle over a pale lower-left highlight. Keep the circle chunky and pixel-clean, with the top tab and outer rim clearly separated from the face.",
+    "palette": "Mostly charcoal and cool grey metal, with a vivid red needle and a small white-silver gleam at the lower-left edge. Use subdued midtones and a few bright edge hits so the icon reads crisply at inventory size.",
+    "details": "The face should stay mostly dark and matte, with a simple ringed rim, a short top cap, and a needle that angles from upper-left toward lower-right. Preserve the bright lower-left reflective patch and the slightly stepped pixel contour around the circle.",
+    "character": "A practical clockwork navigator’s compass, sturdy and slightly worn, more engineering instrument than jewel. It should feel precise, weighty, and readable in one glance.",
+    "surface_finish": "Use small metallic highlights and a few soft wear marks rather than a glossy polish.",
+    "needle": "Make the needle the strongest accent, with a red upper segment and pale lower segment to keep the directional read clear."
+  },
+  "preserve": [
+    "Round compass body with a compact, nearly circular silhouette.",
+    "Short dark tab at the top.",
+    "Diagonal needle crossing the face.",
+    "Bright reflective patch in the lower-left portion of the dial.",
+    "Flat inventory icon with transparent background."
+  ],
+  "avoid": [
+    "Adding extra buttons, markings, or numbers.",
+    "Turning it into a pocket watch or lantern.",
+    "Making the rim ornate or asymmetrical beyond the sprite's simple shape."
+  ],
+  "faces": {
+    "minecraft:item/compass_13": {
+      "part": "entire compass icon",
+      "direction": "A round dark dial with a short top tab, a pale grey outer rim, and a bold diagonal needle of red and white crossing the center. The lower-left edge carries a bright silver highlight, and the rest stays matte charcoal with a few stepped metal facets."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The exact material of the outer rim is ambiguous; it reads as dark metal with a lighter grey inner band."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "d8ea14483d3e88dce02d32f1ffde6a0fc616b1f408d90bfc1b9d5cbf6a039c68",
+    "suggested_materials": [],
+    "generated": {
+      "family": "8142ae713c28a08935652aaa62d5eb50946115cd67cc060f8a40bb7a3c0d728c",
+      "materials": "35a155f8a93f51179312a1a7e3a1063fd7e85aa5446613e66cfd92d2180b62ff",
+      "identity": "b6e343fa6467a4b1e972c1eccb9b53b2b127c61731acf390634563e91196e352",
+      "art_direction": "c6ef00f5c7ae442265fa3567a636a56f8bb4c0566b1f25ba47fef9dcc247fb8c",
+      "preserve": "6eadc7e51f5ba7cfafa75bfd76313bb20205283a76e08366da052a9b2e115a56",
+      "avoid": "f6503189a5bf417795dc925cf8241e3045764c3bd2f8684620081b07abce8d4b",
+      "faces": "4acd67d8c6b68efd9666d0089b2a083f00412f61f34ac3adf3620c5d0570f03d",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "f74f0a1dfb3b8daa3350d1dd23e8bdf9e752c8f44d7d0fff72d358e159ded646"
+    }
+  }
+}

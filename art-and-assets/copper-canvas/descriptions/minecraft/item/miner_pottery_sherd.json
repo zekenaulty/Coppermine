@@ -1,0 +1,55 @@
+{
+  "asset": "minecraft:item/miner_pottery_sherd",
+  "name": "Miner Pottery Sherd",
+  "family": "items.goods",
+  "materials": [
+    "fired_clay"
+  ],
+  "identity": "A broken pottery sherd item, roughly trapezoidal with uneven chipped edges and a compact shard silhouette. It reads as a small fragment of decorated clay rather than a full vessel, with one dominant darker motif area crossing the middle.",
+  "art_direction": {
+    "composition": "Paint it as a single irregular ceramic shard with blocky chipped contours and a slightly thicker top edge, keeping the fragment compact and readable in inventory scale. The surface should feel hand-fired and weathered, with the design confined to the shard itself rather than implying a whole pot.",
+    "palette": "Use muted terracotta and brown clay tones, with a darker umber motif and small value shifts for worn edges. Keep the background fully transparent and let the shard carry most of the visual weight through warm, earthy contrast.",
+    "details": "The shard should have faceted clay planes, a few softened chips, and a central dark emblem-like stain or painted form broken by the fragment's shape. Add only subtle surface wear and firing variation, with no extra hardware, rim, or vessel opening.",
+    "character": "Weathered, archaeological, and handmade, like a recovered fragment from an old mine settlement. It should feel utilitarian and historical rather than ornate.",
+    "shape_language": "Preserve the jagged broken outline and the compact, slightly leaning silhouette that makes it read as a sherd at a glance.",
+    "surface_treatment": "Keep the decoration as a dark mineral-ink or painted clay mark embedded in the shard, softened by age and uneven firing."
+  },
+  "preserve": [
+    "Single broken pottery fragment as an inventory icon.",
+    "Irregular chipped outer contour with no intact pot rim or handle.",
+    "Dark central motif area that helps identify it as the miner sherd.",
+    "Transparent background around the shard."
+  ],
+  "avoid": [
+    "Adding a full vessel silhouette, rim, handle, or opening.",
+    "Turning the design into a flat symbol with no ceramic volume.",
+    "Bright saturated colors or modern decorative patterns."
+  ],
+  "faces": {
+    "minecraft:item/miner_pottery_sherd": {
+      "part": "full shard icon",
+      "direction": "A single broken clay fragment with uneven chipped edges, a thicker upper shoulder, and a darker motif spreading across the center and lower half; the material reads as fired clay with worn, slightly darker fracture edges and no openings or separate components."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "eca6a1f166959c06276f0e7572b44621afed8b9284f79a883e0a288c608acc52",
+    "suggested_materials": [],
+    "generated": {
+      "family": "8142ae713c28a08935652aaa62d5eb50946115cd67cc060f8a40bb7a3c0d728c",
+      "materials": "f3f163973ee992972bdcbaca26f3e2b9fc2176e66498d13dbaba595bee65016b",
+      "identity": "1a66c011e46217522e0e76b980ae0a8bf0cb57c31b1dbcf303655bf300f36214",
+      "art_direction": "60644e466af57129490f1f5adbb5cfe798f73f7bb923ed1baf271d286c8d33f0",
+      "preserve": "4cb8a7e981e55a9ace899bcbce5bfae97c6dc56d40e0d3cd1e74b33e8d2a95b6",
+      "avoid": "529652e86a9367af70d139417f324cea7c470d690b145abe3c89484de6f93d2a",
+      "faces": "16853952383e717a77a13fed1d5269425305ffb27176b32213ff56725c2e6da8",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

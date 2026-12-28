@@ -1,0 +1,58 @@
+{
+  "asset": "minecraft:item/rabbit_hide",
+  "name": "Rabbit Hide",
+  "family": "items.goods",
+  "materials": [
+    "leather",
+    "organic"
+  ],
+  "identity": "A single rabbit hide pelt, shown front-on as a small flattened body with two short ear lobes at the top and four stubby leg-like points below. The silhouette is asymmetrical and organic, with the center mass broadening into a tapered lower body and no added straps, holes, or tools.",
+  "art_direction": {
+    "composition": "Paint it as a compact hide laid flat and slightly irregular, with the ears and feet reading as part of the same skin rather than separate pieces. Keep the shape simple and iconic, with soft folds and a few darker edge shadows to suggest thickness.",
+    "palette": "Use warm tan to light brown hide tones, with deeper umber at the outer edges and the lower protrusions. Keep the color natural and earthy, with only subtle variation across the surface.",
+    "details": "Show a mottled, slightly worn pelt surface with gentle patching and soft tonal shifts, as if the fur has been removed and the hide dried. Let the edges read thicker and darker, while the center stays lighter and smoother for clarity at inventory scale.",
+    "character": "Plain, rustic, and useful, with the quiet look of tanned game hide rather than a decorative crafted item. It should feel natural, humble, and a little rough-hewn.",
+    "shading": "Group the form into a few bold shadow shapes, especially under the ear notches and around the lower feet, while leaving broad quiet planes in the middle.",
+    "contour": "Use crisp dark contouring only where the hide overlaps itself or turns at the edges, and keep interior marks soft and sparse."
+  },
+  "preserve": [
+    "A single rabbit hide item icon.",
+    "Two short ear-like protrusions at the top.",
+    "Four stubby lower protrusions that read as the hide’s legs/feet.",
+    "Overall vertical, flattened pelt silhouette with a broad middle and narrower top and bottom."
+  ],
+  "avoid": [
+    "Adding buckles, stitching, straps, clasps, or any crafted hardware.",
+    "Turning it into a full rabbit body, a bag, or a wearable garment.",
+    "Using repeating fur patterns or strong decorative motifs."
+  ],
+  "faces": {
+    "minecraft:item/rabbit_hide": {
+      "part": "entire hide icon",
+      "direction": "A small flat pelt fills the sprite, with two ear lobes cut into the top edge and four short lower points spaced around the bottom. The surface is one continuous hide in warm tan-brown, with darker edge shading and a slightly lighter center."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "03838941ce5b4d6c9d9971b57d9d8b32ac41b58b28e6e0f71a9b46391ac7cf8c",
+    "suggested_materials": [
+      "fur"
+    ],
+    "generated": {
+      "family": "8142ae713c28a08935652aaa62d5eb50946115cd67cc060f8a40bb7a3c0d728c",
+      "materials": "e212733b5d2dc10f3c3d5edb31c457b3d5881fe377c861c13649287d596019f8",
+      "identity": "a979006b08e1fac28b32fe10ea03c7b6476d624ca47828b859cc3768e185a54b",
+      "art_direction": "ef4ce189fd319fadceb2b0973f25487096fc3d4a8a4367c03d9370eac8a20952",
+      "preserve": "29249568c29ab3ff12d1a78e46a88a481d1b9c4539d3e5bf223b147ef0a4115b",
+      "avoid": "d5527c767268f3f54d32698d8614529472de87d3a120194436f046c0783af2b4",
+      "faces": "f071272a342176b9b27adb00199b2c265231e1d3353e85ab61ae465dc3af9169",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}
