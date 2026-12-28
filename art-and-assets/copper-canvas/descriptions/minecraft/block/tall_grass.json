@@ -1,0 +1,61 @@
+{
+  "asset": "minecraft:block/tall_grass",
+  "name": "Tall Grass",
+  "family": "flora.plants",
+  "materials": [
+    "organic",
+    "foliage"
+  ],
+  "identity": "A tuft of tall grass made of several thin vertical blades, with a lower sprite for the grounded stems and an upper sprite for the higher blade tips. It reads as a sparse clump rather than a full bush, with no pot, flowers, or extra base.",
+  "art_direction": {
+    "composition": "Paint the clump as layered grass blades crossing and rising unevenly, with the lower texture carrying the denser stem cluster and the upper texture carrying the lighter tips and open gaps. Keep the silhouette airy and irregular, with crisp cutout edges and no background.",
+    "palette": "Use muted natural greens with cool grey-green shadows and slightly brighter yellow-green highlights on the sunward edges. Let the two textures differ subtly in value, with the top sprite lighter and airier than the bottom sprite.",
+    "details": "Use narrow blade shapes with a few thicker central stems and small overlaps to create depth. Shadows should be grouped into simple angular masses, while the rest stays light and readable against transparency.",
+    "character": "Give it a wild, roadside feel: simple, resilient, and a little untamed, like grass brushed by wind but held in a clean voxel silhouette.",
+    "shape_language": "Favor long vertical strokes, pointed tips, and slight bends rather than rounded leaf forms.",
+    "readability": "Keep the open spaces large enough that the grass still reads clearly when placed against busy terrain."
+  },
+  "preserve": [
+    "Two separate textures: a bottom half and a top half.",
+    "Each sprite is an alpha-cut grass tuft with no container or ground patch.",
+    "The blade clusters remain vertical and irregular, matching the original silhouette and openings."
+  ],
+  "avoid": [
+    "Do not add flowers, seeds, roots, soil, or a base clump.",
+    "Do not turn it into reeds, wheat, or a broad leafy plant.",
+    "Do not add visible perspective or a scenic background."
+  ],
+  "faces": {
+    "minecraft:block/tall_grass_bottom": {
+      "part": "lower stem cluster",
+      "direction": "A dense base of overlapping grass blades rising upward in uneven grey-green and olive strokes, with thicker lower stalks and a few open gaps between them."
+    },
+    "minecraft:block/tall_grass_top": {
+      "part": "upper blade tips",
+      "direction": "A lighter, airier continuation of the grass blades with pointed tips and taller separated strands, leaving more empty space around the upper silhouette."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "4fd3dbaf163b0961a4be266a8cd4f2e72bc2ff85b938fa332bc837c5b0dfb84b",
+    "suggested_materials": [
+      "none"
+    ],
+    "generated": {
+      "family": "f617b09d96a69b974775be3dbff4764fd6d54f7767c4fa8844dab519b1f83f4d",
+      "materials": "775fe30ab48965955a57556ae62654eed960bb25eb0b207e5f33df86c1a26de3",
+      "identity": "ad58fcc4ba8cbb7edc837e0504b906397ccc25ea95ea86d98602445ef88a51ab",
+      "art_direction": "bc98e8b7256e4ce8bfa97fb26ab10d75ddd4ce7464a75f0cf323989d47e17cc1",
+      "preserve": "9bda983cc8024a6a0060fb4bdd9cd23b18486dc18fb377d5cc61c8d9ddd1fda3",
+      "avoid": "c2e37d434fd97361843f7330bf48d82d54b6e3277d216e8cecd06b87147a4715",
+      "faces": "8c099e4cff9d8a5f0681fd1f0d4d81f438c1603a6807c027c4102e15efca6158",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

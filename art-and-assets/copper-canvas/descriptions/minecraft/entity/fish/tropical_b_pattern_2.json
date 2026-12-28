@@ -1,0 +1,55 @@
+{
+  "asset": "minecraft:entity/fish/tropical_b_pattern_2",
+  "name": "Tropical B Pattern 2",
+  "family": "creatures.beasts",
+  "materials": [
+    "bone",
+    "hide"
+  ],
+  "identity": "A tropical fish pattern skin with a small white fish body, pale fins and tail, and a dark eye spot on the side. It is the fish’s decorative pattern layer only, preserving the fin-and-tail silhouette and the side-marking placement that identifies the pattern.",
+  "art_direction": {
+    "composition": "Paint the fish as a crisp, flat creature skin with clean cutout edges, using mostly pale ivory shapes against empty transparency. Keep the pattern compact and readable, with the dark accent concentrated in the body marking and the rest left light and airy.",
+    "palette": "Mostly chalky white and soft grey-black, with tiny touches of near-black for the eye mark. Keep the overall look bright and underwater-clean, not saturated.",
+    "details": "Let the fins read as small, simplified pale blades with a few short vertical strokes, and keep the tail as a compact forked shape. The body should stay mostly white, with the dark patch sitting low on the side as the main identifier.",
+    "character": "Delicate and minimal, like a little badge-fish with a tidy decorative marking. It should feel serene and clean rather than busy or realistic.",
+    "overlay": "Treat the tropical_b overlay as the only visible decoration here, leaving the rest of the skin empty wherever the layer does not paint."
+  },
+  "preserve": [
+    "Small tropical fish silhouette with top fin, left fin, right fin, tail, body and bottom fin all present.",
+    "Dark side marking on the body in the original position.",
+    "Pattern layer only; do not add extra anatomy, props or background."
+  ],
+  "avoid": [
+    "Adding stripes, spots or markings not present in the pattern.",
+    "Turning fins into large flowing shapes or changing the compact fish outline.",
+    "Any background, frame, text or environmental scene."
+  ],
+  "faces": {
+    "minecraft:entity/fish/tropical_b_pattern_2": {
+      "part": "top fin",
+      "direction": "A small pale dorsal fin block, nearly all white, with a clean cut edge and a simple flat silhouette. By part: top fin: Small dorsal fin, pale ivory and neat, acting as the fish’s top silhouette marker; left fin: Left side fin, a tiny white blade with almost no detail; right fin: Right side fin, matching the left as a simple pale fin; tail: Forked tail fin, compact and bright white, defining the rear of the fish; body: Main body skin, mostly white with one small dark side marking that gives the pattern its identity; bottom fin: Lower fin, a small pale stabilizer fin with a clean, sparse shape.",
+      "tint": true
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "e2e5b8b2ed82a964b13455c43ba8ef0d003be8140eb447d8613a26731d54345c",
+    "suggested_materials": [],
+    "generated": {
+      "family": "a4d1af5678d290dd9740c18ac9340239288fc545c1303b06f291c5569d5febd5",
+      "materials": "6f1d4b859601ca3a4367d3e325f457100545a7eb5b74ab04632f22b22eeb5d83",
+      "identity": "56f044d3f7a9c52a966d9facc1742956f297fb050681d9744533aca6756ec373",
+      "art_direction": "bd4db2fc99a45c52f7744dd9d81237d1d2ffc5a1b31a14785a45b59fa9856628",
+      "preserve": "906e517b1dfbe3c125503c2438d4332bba6e3f7851146662696830549eb3d728",
+      "avoid": "24ba55f9b440dd4e4d03bdf774c03a3000a5f48ae521dabe7e3f31fc9118af5d",
+      "faces": "97bbdcbeab2a54067e0b3a9341e7ac636d2acd6a88dd33144e2e19f17eae5523",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

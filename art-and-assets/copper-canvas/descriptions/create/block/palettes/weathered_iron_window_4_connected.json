@@ -1,0 +1,59 @@
+{
+  "asset": "create:block/palettes/weathered_iron_window_4_connected",
+  "name": "Weathered Iron Window 4 Connected",
+  "family": "architecture.glass",
+  "materials": [
+    "iron",
+    "glass"
+  ],
+  "identity": "A 4-connected weathered iron window panel: a rectangular grid of iron mullions dividing pale glass into four linked window openings. It reads as a framed glazing piece with a continuous iron surround and crossbars, meant to connect seamlessly to matching panes.",
+  "art_direction": {
+    "composition": "Straight-on flat atlas of the whole window face, with the iron lattice and border locking the four pane openings into a single repeated module. Keep the silhouette perfectly rectangular and the internal grid crisp and even.",
+    "palette": "Muted weathered iron in cool grey-brown, with pale translucent glass in soft cream and faint cool tint. Use slightly darker joints and small worn highlights on edges, with no strong glow or scene lighting.",
+    "details": "Paint the outer frame as worn rolled iron with narrow bevels, then divide the interior into four tall pane bays by thick vertical and horizontal bars. The glass should stay pale and see-through with subtle streaks and a few brighter patches, while the iron carries the darker local-color contouring and minor weathering.",
+    "character": "Sturdy, utilitarian, and slightly aged, like a workshop or factory window that has lost some shine but still feels precise and engineered.",
+    "weathering": "Add restrained scuffs, softened corners, and a few faint stains in protected recesses, but keep the panes readable and clean.",
+    "glass_treatment": "Let the glass read as clear glazing rather than solid fill, with slight opacity variation across the four connected sections."
+  },
+  "preserve": [
+    "Rectangular 4-connected window layout with a continuous iron border.",
+    "Four glass sections arranged in a grid, separated by iron mullions.",
+    "No extra openings, fittings, handles, or ornament beyond the frame and bars."
+  ],
+  "avoid": [
+    "Do not turn the pane openings into solid panels.",
+    "Do not add hinges, latches, or a door-like handle.",
+    "Do not introduce extra cutouts, symbols, or decorative grilles not present in the original layout."
+  ],
+  "faces": {
+    "create:block/palettes/weathered_iron_window_4_connected": {
+      "part": "outer frame and upper trim",
+      "direction": "A worn iron border runs across the top edge with small weathered accents and a narrow darker band, framing the glazing below.",
+      "avoid": [
+        "Pink, purple or magenta glass: the glass is pale clear grey-green, see-through",
+        "Books, shelves or coloured spines: every cell of this sheet is the same iron-framed window of pale glass"
+      ]
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "20530d935b8a793ddf56c40ec03dacae72abc18009b9f9401a9789d16da305c7",
+    "suggested_materials": [],
+    "generated": {
+      "family": "cc20a6dcfbb432f6504c36539d8bfe6c7d03d23ca59cd7e1058c89ab0bcef9ae",
+      "materials": "df9db0d584f143a8a38810dd6bc380ef2ea74369168a7c95b85dc4c23d15dbdd",
+      "identity": "0cdccd1a49a3a8af98d2bab1a02797250e3bdbf2520b69c7430b9a10bf1cae3c",
+      "art_direction": "7fb987d28f61344ce5ad43325bdb49de698e5df02eda2b7ec5539e2c2da7df1d",
+      "preserve": "7a2cdf46efbb50ce0e8c14eb68d31f59072c8ac9f412d0d648cc58c2a64b979f",
+      "avoid": "232f18a8eb707a02805dbcfc7c8b9c55caaf71e966c37413802569e79ae92a91",
+      "faces": "287f789f6c8b0120e622799ad2600fa44afb911c7488cb72b146585abc535d33",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

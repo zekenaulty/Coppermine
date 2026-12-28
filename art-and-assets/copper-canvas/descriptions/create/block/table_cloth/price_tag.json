@@ -1,0 +1,58 @@
+{
+  "asset": "create:block/table_cloth/price_tag",
+  "name": "Price Tag",
+  "family": "items.goods",
+  "materials": [
+    "paper",
+    "honey_oak"
+  ],
+  "identity": "A small hanging price tag for the table cloth, shown as a simple rectangular label with a punched hanging area and a larger face, both tied to the same object. The sprite is split into two flat regions: a smaller top strip and a larger main tag below/alongside it, with no extra fittings or text.",
+  "art_direction": {
+    "composition": "Keep it flat and readable, like a neat little merchant tag clipped to cloth. Use a clean two-part layout with a lighter header area and a broader body area, preserving the tag's plain rectangular silhouette and the cutout/hanging impression.",
+    "palette": "Warm cream paper, pale honey-wood tan, and slightly deeper beige shadows, with restrained contrast and soft hand-painted variation.",
+    "details": "The surface should read as lightly textured paper or thin tag stock, with subtle wood-toned support or backing where the sprite darkens. Suggest only a few soft blocky shadow planes and gentle edge wear, never adding markings, numbers, or a printed emblem.",
+    "character": "Plain, tidy, and utilitarian, like a handcrafted market tag made to sit quietly on a cloth-covered worktable.",
+    "lighting": "Use even illumination with small contact shadows and no cast shadow beyond the tag's own shape.",
+    "edge_treatment": "Keep the corners softly squared and slightly worn, with the silhouette remaining compact and simple."
+  },
+  "preserve": [
+    "Small price-tag silhouette with a separated top strip and larger main body.",
+    "No visible text, numbers, logo, or string.",
+    "Flat atlas layout with the regions staying distinct and aligned to the object's original structure."
+  ],
+  "avoid": [
+    "Do not add any extra holes, clips, ropes, or fasteners not implied by the sprite.",
+    "Do not turn it into a full sign, card, or label sheet."
+  ],
+  "faces": {
+    "create:block/table_cloth/price_tag": {
+      "part": "main tag body",
+      "direction": "A pale rectangular paper tag with soft beige blocks and a slightly darker center band, rendered as a simple flat face with gentle worn edges."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The sprite may imply a subtle hanging notch or punched area, but it is not strongly defined."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "61ae4e85a3ad4f5e82f4fa6b8b659daca15d04337a8731f1bf7de76e9d7cef62",
+    "suggested_materials": [
+      "thin_cardboard"
+    ],
+    "generated": {
+      "family": "8142ae713c28a08935652aaa62d5eb50946115cd67cc060f8a40bb7a3c0d728c",
+      "materials": "64af5c35157825c27d48a2661a5b4275f3345ba3c9f2e9d95dca022841054900",
+      "identity": "797d59c9fc412abac6b01595b9f9d54bbc37d09472bc0e101f86ed46c861d280",
+      "art_direction": "457feec4c36763914b0a71dbef92183f2ac1b86b2074dfdbb92fcc56e7789510",
+      "preserve": "ae4cece89cb018cd119cdf1bd82f1ce0761701e9d956b1f54ec481d202c9401e",
+      "avoid": "1a2dd82ae8a271a81d369fbe2b9e50138750a6b0de33aa6aef8dc030395ac9f9",
+      "faces": "243e4c6448b7da392dc581dec3596ec926ede56bed10943003629f27588d577b",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "8d8e2e1286fddf0479a94c311d21ef7075adaef0d52c61e4098990a2641a03b4"
+    }
+  }
+}

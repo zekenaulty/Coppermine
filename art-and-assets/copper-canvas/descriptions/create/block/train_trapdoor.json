@@ -1,0 +1,64 @@
+{
+  "asset": "create:block/train_trapdoor",
+  "name": "Train Trapdoor",
+  "family": "architecture.doors",
+  "materials": [
+    "honey_oak",
+    "andesite_alloy",
+    "forged_iron"
+  ],
+  "identity": "A square, front-facing trapdoor panel for a train-themed door, with a centered dark metal inset framed by a warm timber border. It reads as a single hinged leaf section with a narrow darker band along the lower edge and no visible openings.",
+  "art_direction": {
+    "composition": "Keep the panel flat and symmetrical, with a broad wooden frame around a recessed dark inner plate and a small lower lip that suggests the latch edge. Preserve the crisp blocky silhouette and the heavy framing at all four edges.",
+    "palette": "Warm honey oak, amber-gold trim and a deep graphite inset, with restrained pale highlights on worn edges. Use a quiet, workmanlike contrast so the panel feels sturdy rather than ornate.",
+    "details": "Paint the frame with straight timber grain and a few softened facets, then set the center as a smooth dark metal panel with subtle hammered texture. Let the lower strip read as a separate solid band, slightly darker than the rest, without adding holes or hardware.",
+    "character": "A utilitarian train-house panel: sturdy, engineered, and a little refined by polished wear. It should feel like part of a heavy clockwork doorway rather than a rustic wooden hatch.",
+    "surface_treatment": "Use heavier ink at the frame overlaps and only a few small bright worn edges where hands would touch.",
+    "panel_read": "Keep the central inset visually calm and dense, so the border does most of the recognition work."
+  },
+  "preserve": [
+    "Square trapdoor silhouette",
+    "Centered recessed dark inset",
+    "Wooden border on all sides",
+    "Narrow darker lower band",
+    "No openings, windows, or extra fittings"
+  ],
+  "avoid": [
+    "Adding hinges, handles, or straps to this texture",
+    "Turning the center into glass or a vent",
+    "Breaking the panel into multiple separate leaves"
+  ],
+  "faces": {
+    "create:block/train_trapdoor": {
+      "part": "whole trapdoor panel",
+      "direction": "A square wooden border wraps a large dark central plate, with the top and sides forming a continuous frame and a slightly darker strip along the bottom edge. The sprite shows no cut-out opening, only a solid inset and crisp edge bands."
+    }
+  },
+  "shared": [
+    "create:block/train_door_side"
+  ],
+  "uncertain": [
+    "The exact material of the inner inset could be read as iron or darkened alloy."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "26110805c0163be4aec009a1819e742eff82e30e29a186338f5bf575e7cb3e2f",
+    "suggested_materials": [
+      "darkened_iron"
+    ],
+    "generated": {
+      "family": "4ee92eea3ddf485778edf1ce562c585b4af38114afdbc3ef1c8fa80cc8d98868",
+      "materials": "641b6fca55fb73ddd9be200e2a9a2441635ac0e2ced6015c72c598fc5c2e48a9",
+      "identity": "c4277cc3a36ef133c2f47e0b9b499ff896794a3a393e276c6b5786b39f1d3853",
+      "art_direction": "0d95400108e9856633edb621bd1da87fa164d6b257e647c897ab5d1cc2ef4996",
+      "preserve": "e6080f8617775c9abb9ff51ec5a9f1d7aba999adddd9240696d6da0737330696",
+      "avoid": "7149d22a419980527fff29f7dd6013c40a9d7f93bf99978612f270ea1c3a3090",
+      "faces": "11b79bc947a5e9bcca136cc30fc05d3064aec1dd66e1f19d2f2bf02361b84754",
+      "shared": "220ac5624f6c488f980070c4c7006f2830c360e5b8bdbbedd5b1d2e5c14f5b67",
+      "uncertain": "39fa83150a3c5c3b81ce7669d69f90635c256f5a82520bb141e7f2c5f03fe568"
+    }
+  }
+}

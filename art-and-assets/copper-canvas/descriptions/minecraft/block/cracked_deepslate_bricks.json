@@ -1,0 +1,58 @@
+{
+  "asset": "minecraft:block/cracked_deepslate_bricks",
+  "name": "Cracked Deepslate Bricks",
+  "family": "architecture.masonry",
+  "materials": [
+    "slate",
+    "stone_brick"
+  ],
+  "identity": "A cracked deepslate brick block: a full square masonry surface of dark slate bricks with visible mortar lines and scattered fracture seams, meant to read as aged cut stone. It is a seamless repeating block texture with no openings, fittings, or special state.",
+  "art_direction": {
+    "composition": "Build it as a tight masonry grid of uneven dark brick courses, with a few larger broken spans that interrupt the pattern and make the block feel weathered and split. Keep the silhouette flat and abstract, with the cracks and joints doing the recognition work rather than any strong shape change.",
+    "palette": "Near-black blue slate, charcoal grey, and cooler mid-grey highlights, with slightly lighter chipped edges and faint dusty stone notes. The cracks should sit as darker, jagged seams rather than bright damage.",
+    "details": "Use crisp mortar-like separations between the bricks, then layer several irregular cracked patches that cross individual stones and gather in small broken clusters. Give the surface subtle chipped corners, rough mineral grain, and a few softened light planes so the block still reads as carved masonry rather than raw rock.",
+    "character": "Heavy, old, and slightly brittle, like a durable underground brickwork that has taken years of dry stress. It should feel handcrafted but worn, with restrained contrast and a stern subterranean mood.",
+    "shading": "Group the darkest values into a few blocky shadow shapes around the cracks and lower brick recesses, leaving broad calm planes on each stone.",
+    "surface": "Let the fracture marks feel etched and splintered, with broken edges that taper into the brick faces rather than noisy scratches everywhere."
+  },
+  "preserve": [
+    "Square full-block masonry texture with no openings or separate parts.",
+    "Dark deepslate brick pattern with visible horizontal and vertical joints.",
+    "Scattered cracked seams and chipped wear distributed across the face.",
+    "Seamless repeating readability for a building block."
+  ],
+  "avoid": [
+    "Do not add moss, snow, carvings, or decorative trim.",
+    "Do not turn the surface into loose rubble or a smooth slab.",
+    "Do not introduce windows, holes, metal fittings, or wood grain."
+  ],
+  "faces": {
+    "minecraft:block/cracked_deepslate_bricks": {
+      "part": "entire block face",
+      "direction": "A square field of dark deepslate bricks laid in a tight masonry grid, with uneven mortar joints, chipped edges, and several jagged crack seams crossing individual bricks."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "e60d7fcb83195bac2e5b8778894f61c9a8c3c89aa27f9bc9949c0a02b1b03028",
+    "suggested_materials": [
+      "deepslate"
+    ],
+    "generated": {
+      "family": "87b90911a81fefaedf4db215bb65e87d301d5122c4a7e013a3279aef77b72022",
+      "materials": "fb79867e74db0a5317811e3377ede34d78ce2a609579890c3d999bc346785f97",
+      "identity": "7a0bf1cb3c62b611e25c965ab5619f47900267c302d872963a5cf0102586d743",
+      "art_direction": "ff6e47bae0958d6c2dd0cfd4b863fcc1b6b1dd680138d48743ba4bcb59069039",
+      "preserve": "2fe500976f0f4655cad1fc1c4c848ff3588e1765ed64171bdb27e7078a01cb89",
+      "avoid": "0cab47ddbe28cc042120c0445fc580d7650176dd4abf119e4fe1a63b7779ebe4",
+      "faces": "58f88ba6fc11858a5345191424a911295152db2decb905067817d45f747e0a86",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

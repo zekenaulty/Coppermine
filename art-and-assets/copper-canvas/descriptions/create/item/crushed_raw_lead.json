@@ -1,0 +1,57 @@
+{
+  "asset": "create:item/crushed_raw_lead",
+  "name": "Crushed Raw Lead",
+  "family": "items.materials",
+  "materials": [
+    "stone",
+    "iron"
+  ],
+  "identity": "A small irregular pile of crushed raw lead, shown as a compact lump of broken mineral fragments with no container or handle.",
+  "art_direction": {
+    "composition": "Tight, low mound of angular shards overlapping in a compact cluster, with the darker mass reading as the base and lighter facets catching the top and front edges.",
+    "palette": "Muted leaden greys and blue-grey violets, with a few pale silvery highlights and deep charcoal shadows to keep the pieces distinct.",
+    "details": "Keep the silhouette squat and uneven, like a handful of crushed ore pieces pressed together. Use chunky facets and broken edges, with the brightest planes on the upper fragments and the darkest gaps tucked underneath.",
+    "character": "Heavy, dull, and cold-looking, with a rough mined quality rather than a polished metal finish.",
+    "surface": "Paint the fragments as matte, slightly rough lead pieces with sharp little chips and soft mineral noise, not as liquid metal.",
+    "shadowing": "Group the darkest tones into a few bold inter-fragment shadows, leaving generous flat midtone areas on the larger facets."
+  },
+  "preserve": [
+    "Small compact pile of crushed pieces.",
+    "Irregular jagged silhouette with no added parts.",
+    "Distinct lighter facets and darker recesses that make the cluster readable as broken raw material."
+  ],
+  "avoid": [
+    "Any handle, bowl, sack, or machinery part.",
+    "Round pebble forms or smooth ingot-like surfaces.",
+    "Bright polished shine or liquid-looking highlights."
+  ],
+  "faces": {
+    "create:item/crushed_raw_lead": {
+      "part": "whole inventory icon",
+      "direction": "A compact cluster of broken ore chunks packed into a low, blocky mound, with several angular lead-grey pieces overlapping and a few lighter faces catching the top and left edges."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "9fe837a83dbe0bb4806028975546f1c117e7de9e56d676e06152cfffe4429c58",
+    "suggested_materials": [
+      "lead"
+    ],
+    "generated": {
+      "family": "e88d53dd0f2c744db39f1e1f78b4f431256ef1acdae1b6a531a5ed8beca21e29",
+      "materials": "2ce497713241749c6456013c520084635451945c0aeef0f6971ef46d9cf7ebca",
+      "identity": "c4ee293227d873a30e3377c7565683489c59951c5ba78f2efad90c9e94f19fcc",
+      "art_direction": "818734310c81d203d6e0a2432ce08c1a648f95d0e3d0ebbdb7c90773eb4e7fd6",
+      "preserve": "f59e55454b29c89f7bf6e3c57793082593dd60c8b97a51d3ccaa37b284a8b0f8",
+      "avoid": "967a2d0048e26e9087a4c5d5ef6828030cd8ef8d7c1675ab5b26d75505f6d3d0",
+      "faces": "638130348e9ff52f66080b2bded77671730d5a4ee52732cb14f7a4ac90d6627c",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

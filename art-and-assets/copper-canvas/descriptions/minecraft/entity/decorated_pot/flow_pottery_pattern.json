@@ -1,0 +1,57 @@
+{
+  "asset": "minecraft:entity/decorated_pot/flow_pottery_pattern",
+  "name": "Flow Pottery Pattern",
+  "family": "architecture.models",
+  "materials": [
+    "fired_clay"
+  ],
+  "identity": "A decorated pot side pattern layer showing a broad spiral-flow motif made of stepped terracotta bands. It is an overlay for one pot side only, with transparent empty pixels around the painted motif.",
+  "art_direction": {
+    "composition": "Paint a compact square emblem centered on the face: a warm clay spiral nested inside a thicker squared frame, with stepped corners and banded top and bottom accents. Keep the rest transparent so the base pot side reads through around it.",
+    "palette": "Muted terracotta reds and brown-clay shadows, with slightly lighter salmon highlights on the outer bands and a deeper cocoa tone in the inner curl.",
+    "details": "The motif should feel hand-painted and kiln-fired, with chunky geometric turns rather than a smooth curl. Use flat, confident shapes and a few darker contour strokes to give the spiral depth without adding extra symbols or texture noise.",
+    "character": "Ancient, earthy, and ritualistic, like a maker’s mark distilled into a flowing clay emblem.",
+    "transparency": "Leave all non-pattern pixels empty; this texture is only the overlayed design on the pot side."
+  },
+  "preserve": [
+    "A centered spiral/flow emblem",
+    "A thick square-ish border around the motif",
+    "Stepped band accents near the top and bottom",
+    "Transparent background outside the pattern"
+  ],
+  "avoid": [
+    "Any text or lettering",
+    "Extra symbols, faces, or handles",
+    "Changing this into a full pot texture",
+    "Adding openings or three-dimensional parts"
+  ],
+  "faces": {
+    "minecraft:entity/decorated_pot/flow_pottery_pattern": {
+      "part": "pot side pattern overlay",
+      "direction": "A centered square spiral motif with a thick surrounding band, rendered as a flat painted emblem on the pot side; the rest is empty transparent space."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "589600cbba5b3a8097f79013af981a6cf850214eae58ca91c4e311e2c088ada2",
+    "suggested_materials": [
+      "terracotta"
+    ],
+    "generated": {
+      "family": "ce3c7fe53f8ce5a9de11a0c8a7cecc39a27d88fd447c072d6413db182e3b8857",
+      "materials": "f3f163973ee992972bdcbaca26f3e2b9fc2176e66498d13dbaba595bee65016b",
+      "identity": "9ca282d0def2de5e8222f6cca7019b37cb055410a33a76e9393f715a49f20682",
+      "art_direction": "d8158c6d3e535a6aa5bba559817c1dc6b7f93b0fc14cc3985121c28fe1430eed",
+      "preserve": "8cbe8d8eee6e0981bddee8a560285614b3d0ecc57bca7f8dde0ab9098c88f42c",
+      "avoid": "89b2fda806cc56b66bde725392e81182c16361d804cd6ddd096f3eef30c2b18a",
+      "faces": "8a09236e293dd7431962124da2f1d6807112d6f44e416024797a11500793a896",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

@@ -1,0 +1,64 @@
+{
+  "asset": "coppermine:block/village_noticeboard",
+  "name": "Village Noticeboard",
+  "family": "items.goods",
+  "materials": [
+    "paper",
+    "leather"
+  ],
+  "identity": "Village noticeboard notes panel: a narrow paper notice strip laid on the north-facing part of the noticeboard, with three vertical note areas arranged across the width. It reads as a posted message surface rather than a full board, and the transparent background must remain empty around the notes.",
+  "art_direction": {
+    "composition": "Paint it as a clean inset of pinned notices on pale parchment, with slightly uneven rectangular note zones and small clipped corners. Keep the layout airy and readable, using compact dark marks and short horizontal strokes for the writing blocks.",
+    "palette": "Cream parchment, muted tan aging, and dark brown ink with a touch of warm grey shadow. Let the notes sit against transparency, with no background fill outside the drawn areas.",
+    "details": "The left note area is the widest and has a single dark horizontal dash near the upper middle; the center note area is a tall narrow strip with three short stacked lines; the right note area is a slim strip with a red-brown pin-like mark near the top and a darker vertical note mark below. Use crisp paper edges, faint wear, and small soft shadows under the drawn note shapes.",
+    "character": "Quiet, practical, and hand-posted, like a hurried bulletin pinned up in a frontier town. The shapes should feel utilitarian and slightly weathered, not decorative.",
+    "readability": "Keep the three note regions distinct at a glance, with strong separation between their placements and no extra symbols.",
+    "surface": "Use subtle paper grain and gentle age discoloration only within the note shapes; preserve clear transparency everywhere else."
+  },
+  "preserve": [
+    "Three distinct note regions arranged across the sprite width.",
+    "North-facing atlas placement only; this texture is one drawn surface, not the whole block.",
+    "Transparent background outside the note shapes.",
+    "The relative positions of the left wide note, center narrow note, and right narrow note with a red-brown accent near its top."
+  ],
+  "avoid": [
+    "Adding a full board frame or wood texture into this texture.",
+    "Inventing text, icons, seals, or extra pins not present in the sprite.",
+    "Turning the notes into a single continuous poster or a framed sign."
+  ],
+  "faces": {
+    "coppermine:block/village_noticeboard_notes": {
+      "part": "north note panel",
+      "direction": "The atlas rectangle is the flat face of the posted notices: a pale paper surface with three separated note areas, each painted as its own small strip or block of paper with ink marks and worn edges."
+    }
+  },
+  "shared": [
+    "minecraft:block/oak_planks",
+    "minecraft:block/spruce_planks",
+    "minecraft:block/stripped_spruce_log"
+  ],
+  "uncertain": [
+    "Whether the red-brown mark on the right strip is meant as a pin, stamp, or ink accent."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "47ee7eff58adb6e9766756a7a9a5ac545a224fef52bb5228afc4d541ffd50c99",
+    "suggested_materials": [
+      "parchment"
+    ],
+    "generated": {
+      "family": "8142ae713c28a08935652aaa62d5eb50946115cd67cc060f8a40bb7a3c0d728c",
+      "materials": "7327d9c964a4bbbd2cec74c455a75bb8f18be07f485cd35d501262f8b35097bf",
+      "identity": "591b69f158840005d0ebeb694d69aec96286d81219b1e62ab1b32e02343d2474",
+      "art_direction": "88c147602289ed91a7fe7d495ae4c0abc1b37617ca5afcb8df0ead90f9ff260f",
+      "preserve": "95571faa073d91f1bbbf3bf1d4b08a705186728f1f991a2f0a792c9c99479370",
+      "avoid": "973979f8eeee9de3eed7cf2933aae23e972f0d7005afbd577c46f65c52ffc81d",
+      "faces": "7320085afe3f16f47d12f5b46a30836a326f75658aea1a3d6dcc1a89ee13bc5d",
+      "shared": "db11eb664bc1fd8fce74de584d602207afa574e1a246107206ffcb6963c9a7ac",
+      "uncertain": "657a3a8849e2a868ba95fc2957428bef3d121dbfa04ce473722501e6a3eb8a3d"
+    }
+  }
+}

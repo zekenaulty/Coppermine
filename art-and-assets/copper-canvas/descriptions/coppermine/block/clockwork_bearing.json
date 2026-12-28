@@ -1,0 +1,63 @@
+{
+  "asset": "coppermine:block/clockwork_bearing",
+  "name": "Clockwork Bearing",
+  "family": "machinery.coppermine",
+  "materials": [
+    "stone",
+    "forged_iron",
+    "copper",
+    "andesite_alloy"
+  ],
+  "identity": "A compact square clockwork bearing assembly with a dark recessed center, a pale metal frame around the edges, and small mechanical protrusions on the sides and back that read as axle and gear connection points. It stays a flat blocky machine face with a central housing and fitted outer rim, not a hollow or open container.",
+  "art_direction": {
+    "composition": "Build it as a dense square module with a dark inner plate set inside a lighter mechanical border, using crisp chamfers and inset joints to separate the core from the frame. Keep the silhouette compact and symmetrical, with the side and rear fittings tucked close to the body rather than projecting far out.",
+    "palette": "Charcoal black, cool grey metal, muted copper accents, and a few pale alloy highlights. Use subdued warm-cool contrast, with darker sheltered recesses and brighter worn edges.",
+    "details": "The central face should read as a solid rotating bearing surface with diagonally arranged mechanical bands or facets, while the outer rim is a sturdy mounted casing. Add tiny rivet-like interruptions and handled wear only where parts would rub or fasten, keeping the overall look clean and industrial.",
+    "character": "A precise frontier machine part, heavy and reliable, with a restrained copper-and-iron elegance rather than ornate decoration. It should feel engineered for torque and support, slightly soot-darkened but carefully maintained.",
+    "surface_treatment": "Keep the inner plate matte and dark, with subtle directional wear and a few softened highlights along the moving-contact paths.",
+    "edge_treatment": "Give the frame crisp bevels and small bright edge catches so the block reads clearly at game scale."
+  },
+  "preserve": [
+    "Square block machine silhouette with a centered bearing assembly.",
+    "Pale frame surrounding a darker central housing.",
+    "Small side and rear connection fittings in their original positions.",
+    "No extra openings, ports, labels, or decorative symbols."
+  ],
+  "avoid": [
+    "Turning the center into a visible hole or socket.",
+    "Adding hoses, pipes, or bolts that imply new functions.",
+    "Using wood, glass, or cloth details."
+  ],
+  "faces": {
+    "coppermine:block/clockwork_bearing": {
+      "part": "The full atlas for the bearing assembly, including the central drive housing, the gearbox-related bearing faces, the input side fittings, the journal housing, and the rear axle and side axle ends.",
+      "direction": "Depict the center as a dark mechanical bearing core with diagonal internal structure, surrounded by a square pale metal casing and small fitted protrusions at the mapped edges. The side and rear regions should look like compact axle mounts and gear-bearing housings, all painted as separate flat model regions rather than one continuous picture."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The exact internal mechanism is not visible, so the inner diagonal forms should remain suggestive rather than literal."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "9e47621aa7c071459db5e26de015f4f41b58c93a24fb4f6398f87e51e483b4c7",
+    "suggested_materials": [
+      "dark steel",
+      "charcoal alloy"
+    ],
+    "generated": {
+      "family": "da35141abd735555f698d6fca75fff7fe2615fcd730cae3d5114a3c84e6b8473",
+      "materials": "62c3fc75645317154fcf632c8142902d78fe7a3f9c6d13c683a5d2e86abc3891",
+      "identity": "89a8267d92708231707896d61d114c834d4af59fd7923e9517fd231b241e2bad",
+      "art_direction": "71ac2dddc1b5e2e7c238ac9e119d61408ce3d9b1ee1f5062a8247af0043ff32d",
+      "preserve": "8b4f9344690ce95533eff11a3b421395aa898705e8ebb60a7fbbb478d358f11c",
+      "avoid": "888fc75bd8ed6858a897d52a7a9b619be3879215a02ea0266c36f6322c0190a6",
+      "faces": "ad3cea7528aa716d0ab5d57200a41ca131e3df6aedee3171ae8de72abbba383b",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "d0cfb3e0d68fc71d5a0f86a43e8d43f415afee4968d95f786d89c9351369a90d"
+    }
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "asset": "coppermine:item/omni/base_3_fixed",
+  "name": "Base 3 Fixed",
+  "family": "items.tools",
+  "materials": [
+    "honey_oak",
+    "stone",
+    "andesite_alloy"
+  ],
+  "identity": "A small fixed-hand base tool or fitting with a long thin brown handle and a compact pale head angled to one side. It reads as a simple hand-held implement with no moving parts, hole, or socket.",
+  "art_direction": {
+    "composition": "Keep the slender handle as the main diagonal mass, with the head clustered at the upper end and tapering into a pointed lower grip. Preserve the compact asymmetrical silhouette and the clear separation between handle and working head.",
+    "palette": "Warm honey-brown wood against cool grey metal and stone, with a few muted olive and tan midtones. Use small bright edge catches on the pale head and deeper brown shadow shapes around the grip and junction.",
+    "details": "Paint the handle as a narrow, lightly worn wooden shaft with grain running along its length and slightly darker ends. The head should be a compact faceted block of pale metal and stone tones, with a darker working face and small chipped highlights where it would strike or pry.",
+    "character": "Practical and rugged, like a frontier workshop tool that has seen light use but is still tidy and readable at icon size.",
+    "finish": "Use crisp contour lines and simple grouped shadows so the diagonal form stays legible against the transparent background."
+  },
+  "preserve": [
+    "Long narrow handle angled from lower left toward upper right.",
+    "Small compact head attached at the upper end.",
+    "Asymmetrical tool silhouette with no extra fittings or openings."
+  ],
+  "avoid": [
+    "Do not add straps, bindings, rings, or a guard.",
+    "Do not turn the head into a blade, hammer face, or double-ended tool."
+  ],
+  "faces": {
+    "coppermine:item/omni/base_3_fixed": {
+      "part": "The lower diagonal handle and shaft",
+      "direction": "all visible sides of the handle sprite region"
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The exact real-world tool type is ambiguous from the sprite, so the brief treats it as a generic fixed-hand implement."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "171cb91aab1401272a324d2811f3e1d1f9012665e9e7547bbccdad30ec48c4ea",
+    "suggested_materials": [],
+    "generated": {
+      "family": "1dc3bb4c3611f87f2cc2b447a9844fdf7dea7005da1d7eb0a3de11d7afb17c55",
+      "materials": "f760eaa977ac02dabc6c3613fb68ebe30fb0fa877cf4d870e49ac5fa7849007f",
+      "identity": "7b9a50ffbf26e580222c8b0415308a2482a9132b5c5acf626589a3087a6059c8",
+      "art_direction": "213a4bb84490c019be691171f401453e3dbad04edb5d86ea89300dd20b4dd824",
+      "preserve": "cc3539cba1d395c58506eb16e664c9ce4b9cb540f16418260b229a59f99dcb93",
+      "avoid": "58839219699bae245dd09606ae6f04530b17392a25097af61c19a0f266919e6c",
+      "faces": "d1b068b7f86b852531df5fe2d8577f9dd3f9f3e6a9c6a7b5f3d37b6173b4f076",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "c789559df4057f0d0bc846058405fd6303415fc3fae80f8a285fc9edc1c29f2d"
+    }
+  }
+}

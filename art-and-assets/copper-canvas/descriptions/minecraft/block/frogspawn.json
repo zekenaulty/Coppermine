@@ -1,0 +1,58 @@
+{
+  "asset": "minecraft:block/frogspawn",
+  "name": "Frogspawn",
+  "family": "effects.overlay",
+  "materials": [
+    "organic",
+    "glass"
+  ],
+  "identity": "Frogspawn as a small, flat patch of clustered eggs suspended in translucent slime, read as a single block fill with several dark egg spots scattered through it.",
+  "art_direction": {
+    "composition": "Keep the full 16x16 square as a sparse repeating scatter of tiny egg nodules, with no border, vessel, or ground plane. Let the eggs feel embedded in a soft translucent field rather than sitting on a surface.",
+    "palette": "Use vivid magenta-violet slime with darker plum shadows and a few near-black egg cores, staying bright and saturated overall. The cluster should read wet and luminous, but still flat and graphic.",
+    "details": "Place the small dark egg spots irregularly across the square, each surrounded by a soft halo of brighter slime. Leave generous open color between clusters so the sprite stays airy and readable at a glance.",
+    "character": "Give it a strange alchemical pond feel, more like a glowing vat residue than a natural puddle. The mood should be wet, gelatinous, and slightly uncanny.",
+    "surface": "Use translucent layers and soft internal shading to suggest thickness without adding any edge or container.",
+    "readability": "Keep the egg spots distinct from the field color so the spawn pattern remains easy to recognize in-game."
+  },
+  "preserve": [
+    "Single 16x16 square texture with transparent surrounding alpha.",
+    "Scattered small dark egg clusters distributed across the whole sprite.",
+    "No frame, container, border, text, or extra object parts."
+  ],
+  "avoid": [
+    "Do not add a bowl, water surface, lily pad, or any hard-edged vessel.",
+    "Do not turn the eggs into bubbles, rocks, or a framed icon."
+  ],
+  "faces": {
+    "minecraft:block/frogspawn": {
+      "part": "full block fill",
+      "direction": "A flat magenta translucent field with scattered darker egg nodules embedded throughout, covering the whole sprite and fading to transparency outside the square."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The exact number and arrangement of egg clusters can vary slightly as long as the sparse scattered pattern remains recognizable."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "895050b7d0a198c81634258b35dac5a73834f545a7205e6daf60196383fc7f89",
+    "suggested_materials": [
+      "slime"
+    ],
+    "generated": {
+      "family": "cdf8029dbf584b6200a824c8edf254fcf0668eb1da350fb4df05a9d22d11487d",
+      "materials": "d730af2458698a0a2d6120553e82b83bf16335811750484ca6534c19bc8b240f",
+      "identity": "e32cf232178f8f3ff891c22ae0bd01aa218864c7033439e33bfe5aaa567feb4b",
+      "art_direction": "47613d815d008890b61361f3197ad7a6bf6ca00f8ed78ebdfc8bef31bb6658e8",
+      "preserve": "1b141a45179656cf0d3fe1e415b3c5a0bfe5b3a87d167b4a66edb496099b8c4c",
+      "avoid": "632bfec6743bb040d41cd5cb8fdb4397b4b09d50a853521fe323db3a29cb0475",
+      "faces": "49906354333de36caaecc56c12a9ebae3c35af47e788b2aa5e258d840966a8d1",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "254b4419250fb081699182c08227311dd44e1b9a49a2b6448d09e3fef3ca50b1"
+    }
+  }
+}

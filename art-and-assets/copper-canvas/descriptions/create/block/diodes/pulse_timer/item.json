@@ -1,0 +1,63 @@
+{
+  "asset": "create:block/diodes/pulse_timer/item",
+  "name": "Item",
+  "family": "machinery.create",
+  "materials": [
+    "stone",
+    "iron",
+    "stained_timber",
+    "brass",
+    "redstone"
+  ],
+  "identity": "Create pulse timer item, shown as a compact square device with a red central body, a tan wooden core, a grey outer frame, purple side insets, and dark vertical terminals at top and bottom. The sprite reads as a single flat item icon with a clear circular/boxed clockwork-circuit silhouette and no openings or moving parts.",
+  "art_direction": {
+    "composition": "Keep the sprite as a centered, symmetrical mechanical token with a square grey border, red inner field, pale wooden center block, and narrow purple bands on both sides. Use crisp layered shapes and clean overlap shadows so the timer feels engineered, compact, and readable at inventory scale.",
+    "palette": "Cool grey metal, saturated red circuitry, warm pale wood, and soft violet side accents, with restrained dark seams and a few bright worn edges.",
+    "details": "Paint the outer ring as a hammered grey metal frame with squared corners, then nest the red timer field inside it. Keep the tan center block chunky and slightly beveled, with the purple side panels and the top and bottom dark connector bars remaining clearly separated from the central face.",
+    "character": "Precise, utilitarian, and a little jewel-like, like a clockwork control module made for a factory bench.",
+    "lighting": "Use even front lighting with only small contact shadows where the frame overlaps the inner layers.",
+    "surface_treatment": "Give the metal a lightly worn, polished look and the wood a smooth, planar grain rather than rustic texture."
+  },
+  "preserve": [
+    "Square, centered item icon with strong symmetry.",
+    "Grey outer frame around the perimeter.",
+    "Red central field surrounding the wooden middle.",
+    "Purple vertical insets on left and right.",
+    "Dark narrow terminal bars at the top and bottom.",
+    "No extra openings, pipes, handles, or readable markings."
+  ],
+  "avoid": [
+    "Perspective tilt or 3D casting beyond the flat icon layout.",
+    "Any text, numerals, or labels.",
+    "Adding holes, sockets, or vents that are not present."
+  ],
+  "faces": {
+    "create:block/diodes/pulse_timer/item": {
+      "part": "entire item icon",
+      "direction": "A centered square device with a pale grey metal border, a deep red inner field, a warm tan wooden core in the middle, purple side panels, and short dark bars at the top and bottom. The surface is flat and icon-like, with the layers read as stacked mechanical plates rather than a single picture."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "b582e6ccdf41dbc217fc1e20e5d50c9d1d88411f597a031a18c912abbe96ce54",
+    "suggested_materials": [
+      "bronze"
+    ],
+    "generated": {
+      "family": "61fc734af76956d332587ffa16d1e4a9541cfec0fa2f5eff9505e5b03370f584",
+      "materials": "baccf58b58a169687c57b868d883c4748c7ca06ee139bd37f790ac5e932d2147",
+      "identity": "75d471c0156b5031b81b2edf3b78934d4b027ffa18d82f0eb25848378e95dd41",
+      "art_direction": "08b881041601d155f791427783440dffd040dab2660b932c509227bc152daf9c",
+      "preserve": "8014eb79af10ba49768fdbef8cc006079214286907df65629d681184a03d97e9",
+      "avoid": "ee65c180d0b98a4f328cf016047bb0137aac1dacb2d9cf901f2d8c46866958c8",
+      "faces": "313b8650529f66e9e3c370fae6fa459f1b1b0b2c66949b641811f57948b7b7fd",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

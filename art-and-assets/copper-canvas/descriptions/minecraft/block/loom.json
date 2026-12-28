@@ -1,0 +1,70 @@
+{
+  "asset": "minecraft:block/loom",
+  "name": "Loom",
+  "family": "architecture.furnishing",
+  "materials": [
+    "honey_oak",
+    "stained_timber",
+    "wool"
+  ],
+  "identity": "A loom, a compact weaving workstation with a slatted body and a deep front slot for cloth handling.",
+  "art_direction": {
+    "composition": "Keep the blocky loom silhouette with a broad top, vertical front slats, and a recessed lower front opening. Preserve the distinct front, side, top, and bottom layouts so the machine reads instantly from any angle.",
+    "palette": "Warm honey oak and muted tan wood with darker brown bands, plus soft cream and taupe textile tones. Use a slightly richer reddish-brown cloth area on the front for a hand-worked woven feel.",
+    "details": "Paint the wooden frame as layered planks with darker joints, and give the slatted faces alternating light and shadow on each upright strip. The front should keep its lower dark slot, while the top stays a simple restrained work surface with no extra hardware.",
+    "character": "A sturdy village weaving bench, dry, practical, and a little homespun, with the calm order of a craft tool worn smooth by use.",
+    "surface_treatment": "Use clean, straight grain and modest wear on the wood, with only small chipped-dark accents in recesses.",
+    "textile_feel": "Suggest woven matter with soft matte colour blocks rather than printed pattern or embroidery."
+  },
+  "preserve": [
+    "Overall loom block shape and proportions.",
+    "Front texture with upper slats, middle band, and lower dark opening.",
+    "Side texture with two broad horizontal wooden bands.",
+    "Top texture with closely spaced vertical slats and a darker lower strip.",
+    "Bottom texture as a plain underside board with two darker horizontal bands."
+  ],
+  "avoid": [
+    "Adding handles, hinges, metal fittings, gears, or fasteners not present in the sprite.",
+    "Introducing windows, openings, or extra cutouts beyond the existing front slot.",
+    "Using repeating motifs or decorative weaving patterns across the whole object."
+  ],
+  "faces": {
+    "minecraft:block/loom_bottom": {
+      "part": "underside board",
+      "direction": "A plain brown underside with two wide darker horizontal bands and a quiet flat center, like the base plank seen from below."
+    },
+    "minecraft:block/loom_front": {
+      "part": "working front",
+      "direction": "The upper half is a run of pale vertical wooden slats above a warm mid band, and the lower section is a dark recessed slot framed by lighter wood."
+    },
+    "minecraft:block/loom_side": {
+      "part": "side panel",
+      "direction": "Two broad reddish-brown horizontal cloth or timber bands sit within a pale frame, with blocky shading that keeps the side simple and sturdy."
+    },
+    "minecraft:block/loom_top": {
+      "part": "top slats",
+      "direction": "A row of close vertical pale slats with darker gaps, finished by a narrow dark strip along the lower edge and a light wood rim around the top."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "46f252bfedeeba5ae46d1baa0114f117158b9bb260a1aa7b3077bcb91812b255",
+    "suggested_materials": [],
+    "generated": {
+      "family": "17837a35074f38e88a6859f21b9b105f5018f21b9c7dc14030f62dc2ee160480",
+      "materials": "8d909c8f9c462afd7a3129b6c5c9415ba13738de88ff285cd4896c19fb522c6e",
+      "identity": "b524f07f25085e5aca9635974bc6f5fda32f2c33c4866c116b7852f54f41e315",
+      "art_direction": "f92f6938dd716467d5899e493231eef37ec9d04dc5e375e529c5e4561050bc8d",
+      "preserve": "b70c4e146fe04a7544c56f9b0d80e2d853c22329a3f03c496c6b133a280c4fc1",
+      "avoid": "1432a5c67a70b274030ed2e623507ab9fa1aca8be432e08acdbe43e8cf7c1797",
+      "faces": "1daf00406b8b6997f3953a1cfe2d3b46a574139b98ca40f396307a60281d4742",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

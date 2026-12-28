@@ -1,0 +1,61 @@
+{
+  "asset": "minecraft:entity/horse/armor/horse_armor_diamond",
+  "name": "Horse Armor Diamond",
+  "family": "items.wearables",
+  "materials": [
+    "crystal",
+    "iron"
+  ],
+  "identity": "Diamond horse armor: a compact turquoise-and-cyan chamfroned harness fitted over a horse, with a small headpiece, a narrow throat piece, broad body panels, leg guards, a tiny white-capped ear detail, and a short mane accent. It reads as protective tack rather than a full saddle, with the armor elements arranged in the standard horse-armor skin layout and no extra openings or fittings.",
+  "art_direction": {
+    "composition": "Flat inventory skin for horse armor, built from angular gem-like plates and narrow metal fasteners, with the overlaid horse silhouette kept clear and readable.",
+    "palette": "Bright aqua, teal and icy cyan with white highlights, deep black accents in the center straps, and a small yellow-gold tint in the underlayer where the sprite shows it.",
+    "details": "The armor is sleek and ornamental, with glossy faceted highlights, sharp edge turns, and restrained dark seams to suggest rigid plates. Small contrasting metal blocks and pale accents break up the turquoise field without adding any new hardware beyond what is already shown.",
+    "character": "Clean, precious, and technical, like a ceremonial clockwork saddle-armor made from cut crystal and polished fittings.",
+    "finish": "Keep the turquoise plates bright and luminous, but let the shadows settle into two or three crisp shapes rather than a full gradient.",
+    "structure": "Preserve the exact horse-armor silhouette and the existing placement of ear, mane, body, and leg pieces so the item remains instantly readable in inventory."
+  },
+  "preserve": [
+    "The horse armor silhouette and overall turquoise diamond-armor shape",
+    "The separated head, body, leg, ear, upper mouth, and mane regions",
+    "The small pale ear caps and the dark central strap blocks",
+    "The narrow vertical pale striping on the leg pieces",
+    "The black-and-gold rectangular middle section visible in the layout"
+  ],
+  "avoid": [
+    "Adding buckles, studs, or straps that are not present in the sprite",
+    "Turning the armor into a saddle, blanket, or full horse skin",
+    "Introducing openings, vents, or engraved symbols not shown in the original"
+  ],
+  "faces": {
+    "minecraft:entity/horse/armor/horse_armor_diamond": {
+      "part": "headpiece and cheek plate",
+      "direction": "A turquoise crystal-like helm section with angular cyan faces, darker teal seams, and small pale highlights, shaped to wrap the horse's head without any extra opening beyond the animal cutout. The layout includes a denser head cluster and a narrow throat continuation, with crisp black edge accents where the armor overlaps itself. By part: head: A rigid crystal armor helm over the horse's head, painted in bright turquoise and teal facets with dark seams and tight contact shadows; left ear + right ear: Two tiny pale ear caps with white and cyan tones, kept small and neat above the helm; left front baby leg + left front leg + left hind baby leg + left hind leg + right front baby leg + right front leg + right hind baby leg + right hind leg: All four leg coverings are shown as narrow cyan greaves with pale striping and darker teal edges, giving the legs a braced, armored look; upper mouth: A short muzzle guard in teal and aqua, snug and angular around the upper mouth area; body: A broad chest-and-flank armor panel in luminous turquoise with a dark center strap and a small black-and-gold inset, reading as the main protective shell; head parts: Smaller side sections of the helm and neck transition, painted as extra teal armor plates with bright edge highlights; mane: A slim bright mane crest, rendered as a narrow cyan decorative ridge rather than hair."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The underlying yellow block in the center panel may represent part of the overlaid layout or a shared mask area rather than a distinct visible component."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "a5116bedc2a337c21b8a918ce40620a86ea7b11d5006880345c55f16c4f231ac",
+    "suggested_materials": [
+      "gemsteel"
+    ],
+    "generated": {
+      "family": "103f7b3004ce74de2560201db235fcfa4ff148c297e21cc9bf2ace145c284740",
+      "materials": "a1237e4ac347f934dd4473cbacb1bb406b8ce843fd3c2cee54a25642975dc0a3",
+      "identity": "53044b52b708676910ea1f1893e168c2cbf287816e9950f66abf9a1388405fa3",
+      "art_direction": "12ab732239dc1f8de51c35da5629638ebd80b627533a4bfe3831f43d599910c1",
+      "preserve": "995664e8159f917ad479d7df96465c9aa217898d083f9f40e90dcbb76fc944d3",
+      "avoid": "c2ca5afe1fb5d95339f7be360b2b66883f30c6da2b83a0642ce1c03a59767f71",
+      "faces": "61a7f364665638542731e5d7368552aaf624dfac6e6238ca627a584ed30ade67",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "ec41decf5e7f65ff6eb868694a209a661f52774d94d612ec08973168b9673310"
+    }
+  }
+}

@@ -1,0 +1,87 @@
+{
+  "asset": "coppermine:block/thermal_exchanger",
+  "name": "Thermal Exchanger",
+  "family": "machinery.coppermine",
+  "materials": [
+    "copper",
+    "andesite_alloy",
+    "forged_iron",
+    "glass"
+  ],
+  "identity": "A compact thermal exchanger machine block with a framed front, plain shell, vented side panels, and a flat top. The active state keeps the same structure but adds a warm glowing band and brighter heat inside the front opening.",
+  "art_direction": {
+    "composition": "Build it as a sturdy square machine with copper framing, dark inset core, and a simple surrounding casing. Keep the front as the readable face, the sides as panelled housings, and the top as a broad metal cap with only slight seam detail.",
+    "palette": "Muted copper orange against cool slate-grey housing, with dark teal-black recesses and small pale metal accents. The active version introduces a stronger amber glow and hotter copper highlights without changing the overall colour balance.",
+    "details": "The front face should show a copper border around a central dark chamber, with a lower strip of segmented metal beneath it. The active front repeats the same layout but adds bright heated bars and a stronger internal glow, while the shell stays nearly plain with soft panel shading and subtle wear.",
+    "character": "Solid, industrial, and heat-bearing, like a compact frontier heat unit built for honest work. The design should feel disciplined and mechanical rather than decorative.",
+    "active_state": "On the active front, make the inner opening feel lit from within and the lower band read as warmed metal, but do not change the silhouette or add new parts.",
+    "surface_style": "Use crisp inked edges and broad quiet planes, with only a few small contact shadows where the frame meets the inset core."
+  },
+  "preserve": [
+    "Square block silhouette with a framed front, plain shell, side vent-like paneling, and a flat top cap.",
+    "Front opening remains centered and rectangular, with copper framing around a dark interior.",
+    "The active version keeps the same layout and only changes the lighting and heat appearance."
+  ],
+  "avoid": [
+    "Adding pipes, knobs, extra ports, or exposed machinery that are not present in the sprites.",
+    "Turning the shell into a busy gridded grille or making the top into a separate machine module."
+  ],
+  "faces": {
+    "coppermine:block/thermal_exchanger_front": {
+      "part": "The front face of the exchanger, with a copper outer frame, a dark central chamber, and a narrow lower metal strip.",
+      "direction": "Paint the central opening as a deep shadowed recess with a warm copper surround and a few restrained highlight facets on the lower band."
+    },
+    "coppermine:block/thermal_exchanger_front_active": {
+      "part": "The active front face, using the same frame and opening but with added heat-lit bars and a brighter core.",
+      "direction": "Keep the same copper frame and rectangular recess, then push the inner chamber toward amber glow and hotter golden accents along the lower segment."
+    },
+    "coppermine:block/thermal_exchanger_shell": {
+      "part": "The plain surrounding shell, drawn as a nearly solid housing panel with only subtle tonal variation.",
+      "direction": "Paint this as a quiet metal casing with soft plane shifts, minimal seams, and no opening or extra hardware."
+    },
+    "coppermine:block/thermal_exchanger_side": {
+      "part": "A side housing panel with a framed inset and a dark central window-like opening.",
+      "direction": "Treat the middle as a recessed dark panel surrounded by copper-edged structure, with the outer frame reading as sturdy machine casing."
+    },
+    "coppermine:block/thermal_exchanger_side_active": {
+      "part": "The active side housing panel, matching the same opening but with brighter heated tones around the lower edge.",
+      "direction": "Keep the side inset intact and make the active state show a warmer glow and more luminous copper at the bottom without changing the panel layout."
+    },
+    "coppermine:block/thermal_exchanger_top": {
+      "part": "The top cap, shown as broad copper-toned planking or panelled metal with shallow horizontal divisions.",
+      "direction": "Paint the top as a flat metal lid with long warm bands and subdued seam lines, emphasizing the broad roof-like surface rather than any mechanism."
+    }
+  },
+  "shared": [
+    "coppermine:block/processing_band",
+    "coppermine:block/project_table_copper",
+    "coppermine:block/quarry_band",
+    "create:block/axis",
+    "create:block/axis_top",
+    "minecraft:block/iron_block"
+  ],
+  "uncertain": [
+    "The exact internal function is not visually explicit beyond a heat-exchanger impression."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "816478868b686a899cfdca73e974bf81051f8d121ac24ec8f877c57528093db8",
+    "suggested_materials": [
+      "darkened copper"
+    ],
+    "generated": {
+      "family": "da35141abd735555f698d6fca75fff7fe2615fcd730cae3d5114a3c84e6b8473",
+      "materials": "da627567fca2c1396c6290b83070ead34a4d5dc91f1000c8141fa60bfefa0566",
+      "identity": "01309814ddfee26c40e56cb3de3b42e929d32283eb833a2c24df13400a1d6d22",
+      "art_direction": "6472e8ff7fd54f389cbd6b11834e8fc068021f245f6e2f740e3ea9f6a4707530",
+      "preserve": "9006801b2c916b9b3d65e5e82312d534416f5741594fe311988478715dab712c",
+      "avoid": "b96d50f6661373452876f1087f50b19879d2d844fb0a2cb898bea4fa8ac05539",
+      "faces": "76272b13413a9eee6bcfd404971745cca067acb30bde5ac40942f9099b15cbd6",
+      "shared": "bf8f4ecb07ec60d705b8cad470049b91f959c209eb7acecc9077f773dec086a8",
+      "uncertain": "4ae5aa40760bd3f5ddbdf3bb8f9616b42702cd1139e6c9c8e2efd31b761837e5"
+    }
+  }
+}

@@ -1,0 +1,60 @@
+{
+  "asset": "create:block/smart_observer_powered",
+  "name": "Smart Observer Powered",
+  "family": "machinery.create",
+  "materials": [
+    "brass",
+    "iron",
+    "andesite_alloy",
+    "copper"
+  ],
+  "identity": "A powered Create smart observer block, a compact mechanical face with a warm top cap, a dark central sensor body, red status lenses to either side, and a pale base strip. The sprite is a single front-facing block face with a clear stacked silhouette and no extra openings beyond the central sensor detail shown.",
+  "art_direction": {
+    "composition": "Paint it as a neat clockwork panel with a bright brass crown, a dark iron sensor chamber in the middle, and a pale alloy base. Keep the layout blocky and symmetrical, with crisp contact edges and restrained shading rather than any decorative flourish.",
+    "palette": "Warm brass golds over cool graphite iron, set against pale grey alloy and tiny copper accents, with red glowing indicators as the strongest colour notes. Use rich midtones, sharp dark separations, and a few bright worn highlights.",
+    "details": "The top band reads as a brass cap with two lighter inset squares and a soft central glow. The middle field is a dark mechanical face with a central sensor plate and two small red lit windows, while the bottom is a pale alloy bar with a clean, sturdy edge.",
+    "character": "Precise, intelligent, and lightly industrial, like a compact instrument made for reading motion. It should feel powered and alert without becoming a lamp or screen.",
+    "lighting": "Let the red side indicators feel internally lit, but keep the glow contained inside the sprite and not spilling beyond the block shape.",
+    "surface_treatment": "Use polished wear only on the brass and alloy contact edges, with darker oil-resting shadows tucked into the central mechanism."
+  },
+  "preserve": [
+    "Single square block face with a warm top section, dark central sensor area, red indicators on left and right, and a pale lower strip.",
+    "Overall symmetrical layout and the clear powered observer reading of a central eye-like mechanism flanked by two lit elements.",
+    "Flat sprite presentation with no added holes, ports, handles, or protruding attachments."
+  ],
+  "avoid": [
+    "Do not turn the red elements into flames, lenses with glass reflections, or extra buttons.",
+    "Do not add text, markings, bolts in new positions, or additional openings beyond the observed central sensor detail."
+  ],
+  "faces": {
+    "create:block/smart_observer_powered": {
+      "part": "full south face",
+      "direction": "A compact square machine front with a bright brass top cap, a dark central sensor housing, two red powered indicator windows set left and right, and a pale alloy base strip along the bottom."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The exact internal construction of the central dark module is ambiguous at sprite scale; treat it as a compact sensor housing rather than a specific mechanism."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "660cac1a32fd6a7367013c6d6a372b080ead75e901daf79ca287268becd9ba01",
+    "suggested_materials": [
+      "darkened brass"
+    ],
+    "generated": {
+      "family": "61fc734af76956d332587ffa16d1e4a9541cfec0fa2f5eff9505e5b03370f584",
+      "materials": "54ba624e67c6ebb4222eba177ac2b4e0ed062da43e91a053ae8d0b7cc09f8ab4",
+      "identity": "05d071d1fe93ef1c55c9f2427655732124c557dd479f20bb8c1df7009d91d14c",
+      "art_direction": "8feb42dee6cd0350278fe5f7eb2aaf585056cf5a08620bbdbd1c0f869ec37bc8",
+      "preserve": "9db124e723b3337dabd5324ab70ca5066f35bb95787ac3b6f461b35bd60950cb",
+      "avoid": "0da17fa82edf93ea9f9111c010060bd6b4d88624aaacf881532d32ca5b62362c",
+      "faces": "1fba4ad9eea5a20e8cd2977ad3f208c2f4ba81e5b03af24fb1d855af2d1d49b1",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "7d7f017b58a91b52096bde600e1566ec9888e20d0eb4fd91b51734b75f8c8642"
+    }
+  }
+}

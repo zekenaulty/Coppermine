@@ -1,0 +1,70 @@
+{
+  "asset": "create:block/controller_rail",
+  "name": "Controller Rail",
+  "family": "mechanisms.redstone",
+  "materials": [
+    "iron",
+    "gold",
+    "redstone"
+  ],
+  "identity": "Create controller rail, a slim rail element with a central controller core and separate north-south and ascending variants.",
+  "art_direction": {
+    "composition": "A narrow vertical sprite with a metallic frame on both sides, a centered rail core, and small side anchors spaced along the height. The base texture keeps the rail silhouette open in the middle, while the tint texture isolates the glowing control markers as a separate overlay.",
+    "palette": "Cool grey iron against warm brass-gold trim, with dark red controller accents and a few pale highlights on the mechanical edges.",
+    "details": "The rail reads as a compact clockwork track segment with stepped metal edging, a darker central channel, and tiny blocky protrusions that suggest coupling points. The overlay is sparse and geometric so the moving rail states stay readable at a glance.",
+    "character": "Neat, engineered, and slightly ornate, like a precision signal component in a brass-and-iron transit system.",
+    "readability": "Keep the center channel and the state-specific rail path unmistakable, with the ascending and flat orientations still easy to parse instantly.",
+    "surface_treatment": "Use crisp worn edges on the metal frame and deeper, inked recesses in the center so the rail feels machined rather than painted-on."
+  },
+  "preserve": [
+    "Slim vertical rail silhouette occupying the full 16x16 sprite.",
+    "Separate textures for the main rail art, the base, and the tint overlay.",
+    "Central rail core and side framing arranged symmetrically around the middle.",
+    "State-specific rail shapes for north-south and ascending variants.",
+    "Transparent areas around the rail form where the sprite does not draw material."
+  ],
+  "avoid": [
+    "Adding new sockets, bolts, lamps, or openings not present in the original.",
+    "Turning the overlay into a full solid image; it should only carry the tint markers.",
+    "Making the rail look like a wooden track or a modern electrical strip."
+  ],
+  "faces": {
+    "create:block/controller_rail": {
+      "part": "Rail up, down",
+      "direction": "The full rail body: a vertical metallic track with gold-toned side bands, a darker central spine, and small side nubs placed symmetrically along the height."
+    },
+    "create:block/controller_rail_base": {
+      "part": "part up, down",
+      "direction": "The underlying rail support: the same vertical frame and track outline, but with the center opened out so only the structural edges and small base markers remain."
+    },
+    "create:block/controller_rail_tint": {
+      "part": "part up, down",
+      "direction": "The color mask for the rail mechanism: two compact controller markers aligned on the vertical axis, intended as glowing or dyed accent shapes rather than solid hardware."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The exact physical meaning of the tiny side pixels is ambiguous; treat them as small mounting or guide details rather than major fittings."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "15053b836a3598144ced4c4955d927c635f0a7fbf3479c3c32d8ac8aad1cdd49",
+    "suggested_materials": [
+      "brass"
+    ],
+    "generated": {
+      "family": "7c055a1d8651cc24599ef889ba5934f9b584e8524a14e478f0828d4ecde09d06",
+      "materials": "c781e9174b024397ced086afc20788a6f7f3023623d5777b36ab67dd5ecb9d86",
+      "identity": "bdae8920f9baad5afc75ec4c9f0e27c6f880e17827b72f1eb3393060b8291cbd",
+      "art_direction": "788068254de650c91d688fa9be8b382b4d0376845ef2f36a98a7fbcb86213f59",
+      "preserve": "9cc281281a53b084265b5756bad7743722c45928809512ed7b210aa5410a37b8",
+      "avoid": "a7baa7c1e70f2eab209b4c6a970dd35524f893adb2a4554bb95d992c8b4f94d3",
+      "faces": "eac99cda3b95781640634641b79893725c358f9df187e38bcb6002b85ca94f69",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "a2f55a35f9e89d881ed0d7086ce19b2b2122cd33308d1561cc6c6eed8b292a20"
+    }
+  }
+}

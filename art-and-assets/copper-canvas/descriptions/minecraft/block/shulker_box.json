@@ -1,0 +1,52 @@
+{
+  "asset": "minecraft:block/shulker_box",
+  "name": "Shulker Box",
+  "family": "architecture.furnishing",
+  "materials": [
+    "wool"
+  ],
+  "identity": "A closed shulker box: a squat square container with a recessed central lid and a slightly raised rim around the edges. Its silhouette stays compact and sealed, with no visible opening or fittings on the closed state.",
+  "art_direction": {
+    "composition": "Paint it as a simple cubic storage box with a softly faceted top surface and a shallow stepped border. Keep the form centered and symmetrical, with the lid reading as a single closed panel rather than separate parts.",
+    "palette": "Muted lavender and mauve with gentle violet shadows, a little duskier at the edges and slightly lighter on the upper planes. Keep the colour calm and even, with only subtle tonal shifts between the rim and the center.",
+    "details": "Use soft felt-like texture and restrained blocky shading, letting the edges and central depression do the recognition work. The surface should feel lightly padded and magical rather than hard or mechanical.",
+    "character": "Quiet, plush, and slightly enchanted, like a storage chest made from dyed fabric or velvet instead of wood or metal.",
+    "shading": "Model the rim and center with two or three bold shadow shapes only, keeping the rest of the face gently flat."
+  },
+  "preserve": [
+    "Square closed container shape.",
+    "Central recessed lid area surrounded by a raised border.",
+    "No visible opening, latch, handle, or decorative markings."
+  ],
+  "avoid": [
+    "Hard wood grain, metal straps, or glass parts.",
+    "Any extra seams, ports, or hardware not present in the original."
+  ],
+  "faces": {
+    "minecraft:block/shulker_box": {
+      "part": "closed box lid and sides",
+      "direction": "A single lavender-purple square panel with a slightly darker inset center and a faint raised border around the edges, reading as a closed sealed container."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "b0c6e2f568d5176f5a2c6351c5af5f5947960b874ab53aec2f8cc7232732f66a",
+    "suggested_materials": [],
+    "generated": {
+      "family": "17837a35074f38e88a6859f21b9b105f5018f21b9c7dc14030f62dc2ee160480",
+      "materials": "3d3222707171738e85aacb6e316b1f413169d8937bf7e40250fd7884e9814d8e",
+      "identity": "5f091e762818bfb6ebf4fb80b188657d3fd2e2884ae24da63d06501a51c31e3a",
+      "art_direction": "2572fd88c5d9f803466c90dab08732e51808c870fc0e3d6a58dd3a42992781f5",
+      "preserve": "580345cfce5521f041c0656ccbd70f8259c830376e7c7c37fedb4807ab7cf4db",
+      "avoid": "40ec882feedceaf305a466e97917b1b9dd07fe78aaebea72a4ce27de950fd3cb",
+      "faces": "f2de2b3ccc330c52f577ae54539d3f2e6bfada9b99a8a962a248807d54c592b4",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

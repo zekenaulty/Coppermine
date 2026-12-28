@@ -1,0 +1,55 @@
+{
+  "asset": "minecraft:item/recovery_compass_04",
+  "name": "Recovery Compass 04",
+  "family": "items.goods",
+  "materials": [
+    "iron",
+    "glass",
+    "copper"
+  ],
+  "identity": "A circular recovery compass seen as a small handheld instrument, with a dark central glass face set inside a segmented metal ring and a cyan needle crossing the center. The silhouette is a thick round bezel with a tiny bright top marker, a bottom notch-like dark weight, and no extra attachments.",
+  "art_direction": {
+    "composition": "Front-on inventory icon with a layered round frame around a dark dial, using bold ring segments and a single diagonal indicator to keep the readout clear at small size.",
+    "palette": "Cool iron greys with deep near-black interior, a bright cyan accent for the needle, and a few pale highlights that read as polished metal and glass.",
+    "details": "Keep the outer rim heavy and faceted, with alternating light and dark metal segments and small cyan touches on the lower arc. The center should stay mostly dark so the needle and rim do the reading, with only a modest glass sheen and one bright top glint.",
+    "character": "Precise, utilitarian, and slightly magical, like a clockwork navigational tool built for field use.",
+    "lighting": "Use a restrained glossy highlight on the glass and a narrow metallic shine on the rim, but keep the overall icon flat and readable."
+  },
+  "preserve": [
+    "Circular compass body with a thick outer ring.",
+    "Dark central dial with a cyan diagonal needle across it.",
+    "Small bright top highlight and darker lower weight-like segment.",
+    "No side parts, handles, or extra openings."
+  ],
+  "avoid": [
+    "No text, numbers, runes, or decorative map imagery.",
+    "No perspective tilt, no background scene, and no added straps or casings."
+  ],
+  "faces": {
+    "minecraft:item/recovery_compass_04": {
+      "part": "entire compass icon",
+      "direction": "A round iron-and-glass instrument with a segmented grey bezel around a nearly black dial, crossed by a bright cyan needle and capped by a small pale highlight at the top."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "16a201512e33b224eeccb3ec7663e6dcfcfa8a2ca4fd2a25b8caf1658f075713",
+    "suggested_materials": [],
+    "generated": {
+      "family": "8142ae713c28a08935652aaa62d5eb50946115cd67cc060f8a40bb7a3c0d728c",
+      "materials": "f20c3abd15617ff9fdb6b7811b5af97af2e84a37ba730771b7430191c35a327d",
+      "identity": "831073c9c69cc8eebcad0317d4df6ca646caf28107cc07dcb3611c1594e65e85",
+      "art_direction": "245614fff49211ad5be956b85b561d5a771429d9a9c22fc441a744ae007ffc56",
+      "preserve": "777038f077d2bc00f53329613ef1c187f41d00390881e9a9b23a7726aa13ea14",
+      "avoid": "e016740967fe229fa06359bc7394e6d9f4944080eb1dac3405259315e676aa1b",
+      "faces": "c3cd336ac03bdeeec7257792f53fb5870988e84b94c98b22015d3e98b2153d4d",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

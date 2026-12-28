@@ -1,0 +1,56 @@
+{
+  "asset": "create:item/brass_hand",
+  "name": "Brass Hand",
+  "family": "items.goods",
+  "materials": [
+    "brass",
+    "iron"
+  ],
+  "identity": "A small mechanical brass hand, shown as a diagonal gauntlet-like palm with one raised finger and a compact wrist cuff. It reads as a Create item icon: a separate hand object with no attachments, openings or extra parts.",
+  "art_direction": {
+    "composition": "Paint the hand as a chunky brass mechanism with a rounded palm, a short cuff at the base, and one articulated finger lifted upward. Keep the silhouette compact and angled, with the dark lower underside and the bright upper planes clearly separated.",
+    "palette": "Warm brass golds and honey browns, with pale creamy highlights on the upper finger and cooler dark grey metal on the lower cuff and shadowed edges. Use a few deep maroon-brown occlusion notes in recesses, and keep the background fully transparent.",
+    "details": "Emphasise plated facets, a polished top ridge, and small hard-edged shadow blocks where the finger overlaps the palm. The brass should feel worn and engineered, with slightly darker seams and crisp metallic highlights rather than soft organic shading.",
+    "character": "A precise, hand-built clockwork spare part: sturdy, warm, and a little ornate, but still clearly industrial. It should feel like a crafted component ready to be fitted into a machine.",
+    "lighting": "Keep the lighting even and icon-like, with bright catchlights on the upper finger and subdued shadow mass beneath the palm.",
+    "surface": "Use chipped, faceted metal planes and minimal rivet-like punctuation rather than smooth plastic curves."
+  },
+  "preserve": [
+    "One compact brass hand object only.",
+    "Diagonal orientation with the finger raised toward the upper right and the cuff toward the lower left.",
+    "Rounded palm, short wrist/cuff, and a clearly separated raised finger.",
+    "Transparent background with no extra props or marks."
+  ],
+  "avoid": [
+    "Any human skin, fingernails, or organic anatomy.",
+    "Extra fingers, joints, tools, or attachments not present in the sprite.",
+    "A flat coin-like shape or a fully open palm silhouette."
+  ],
+  "faces": {
+    "create:item/brass_hand": {
+      "part": "whole item icon",
+      "direction": "A small brass mechanical hand shown on a diagonal, with a pale highlighted upper finger, a rounded brown-gold palm, and a darker grey lower cuff or underside. The sprite has no background, and the shape is built from blocky metal facets with a compact, claw-like profile."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "10104f4da0dc4b5c3613997b7f8f046b3fbbd6373a051f7f463b688244869341",
+    "suggested_materials": [],
+    "generated": {
+      "family": "8142ae713c28a08935652aaa62d5eb50946115cd67cc060f8a40bb7a3c0d728c",
+      "materials": "5ea868271a316dcbd40a2622f85c38a63dcacc34a5142e26a3d43f6eadd64520",
+      "identity": "7a75f6c76ed17bbb739fa09a05703d2db9175541ef0b422746006a4d73d6bc29",
+      "art_direction": "8b248ec375f25031b129040ed629586c9ba096fa97b977185719674fd3c0e40c",
+      "preserve": "e451fa11ea282e97fb1e04524644412e0fead26c36074a4bf34ffc760b06e58a",
+      "avoid": "1bac493c957f52c0510653a6621004416181834e75d66de68b6bdd3c83770e0d",
+      "faces": "635eec8302735d6fa7d7eb06890232b1557b4699345016552c41b6b08f23ff2b",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

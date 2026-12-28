@@ -1,0 +1,57 @@
+{
+  "asset": "minecraft:block/acacia_sapling",
+  "name": "Acacia Sapling",
+  "family": "flora.plants",
+  "materials": [
+    "organic",
+    "foliage"
+  ],
+  "identity": "An acacia sapling: a leafy young acacia drawn as one cut-out plant sprite, broad flat-topped clusters of olive-green leaves spreading wide on a short brown stem, as full as the game's shape, on a transparent background.",
+  "art_direction": {
+    "composition": "Keep the sapling as a full, wide crown of chunky leaf clusters that spreads to both sides and fills the game's shape, on a short stem. The leaf masses are as broad as the shape shows and cover most of the square; the woody stem is short and shows only at the base and in a few gaps.",
+    "palette": "Dry acacia greens with olive and yellow-green shifts, anchored by a warm brown stem and a few muted ochre notes in shadow. Keep the colours natural and slightly dusty, with clear separation between leaf masses and stem.",
+    "details": "The leaf clusters overlap into broad flat masses with dusty highlights and darker undersides, with a few small gaps showing the stem.",
+    "character": "Young, hardy and scrubby, like a freshly sprouted savanna tree with a warm sun-baked tone, already leafy.",
+    "shadowing": "Use two or three bold contact-shadow shapes inside the foliage clusters, leaving the rest airy and readable.",
+    "silhouette": "Keep the outline irregular but compact, with a slightly taller crown than base and a clear taper toward the top."
+  },
+  "preserve": [
+    "Single acacia sapling silhouette as wide and full as the original",
+    "Transparent cut-out background",
+    "Short brown stem",
+    "No container, ground, or added parts"
+  ],
+  "avoid": [
+    "Pot or planter",
+    "Visible soil base",
+    "Flowers, fruit, or seed pods",
+    "Any non-transparent background"
+  ],
+  "faces": {
+    "minecraft:block/acacia_sapling": {
+      "part": "entire sapling sprite",
+      "direction": "A leafy acacia sapling: broad olive and yellow-green leaf clusters spreading wide to fill the square's shape, a short warm brown stem at the base, on transparent space."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "c0533b43e330abdf7250c2d97a25faf86aac0ac497fcf26684361be37c0c2c3d",
+    "suggested_materials": [],
+    "generated": {
+      "family": "f617b09d96a69b974775be3dbff4764fd6d54f7767c4fa8844dab519b1f83f4d",
+      "materials": "775fe30ab48965955a57556ae62654eed960bb25eb0b207e5f33df86c1a26de3",
+      "identity": "7356553631e76cf9d00c85d018ac17264352132dc41752936b4a46a15740eb3f",
+      "art_direction": "526e7b1d4c7f69172745e32b404cde213f90b2ec30fef3ecdc5bda75b0c41f2a",
+      "preserve": "faaa1e7a309a44178b37e0d5bdc4cff2bb720ec2930f7036d706e08a1bf3cfb0",
+      "avoid": "ac16df422d9e1be59f50eb26645037e301e13e95f6f1779b266c83b2f4842693",
+      "faces": "ae8cc64f22d2ccf988b31e2a51408b300c65488894ffd1d6815eb5a1be8822c5",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

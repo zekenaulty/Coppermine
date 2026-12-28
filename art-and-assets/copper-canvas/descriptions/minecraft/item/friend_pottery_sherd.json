@@ -1,0 +1,52 @@
+{
+  "asset": "minecraft:item/friend_pottery_sherd",
+  "name": "Friend Pottery Sherd",
+  "family": "items.goods",
+  "materials": [
+    "fired_clay"
+  ],
+  "identity": "A broken pottery sherd item, shaped as a small irregular shard with a simple embossed friend emblem and no other parts. Its silhouette is a compact angled chip with one thicker upper mass, a narrower lower body, and a little rightward protrusion.",
+  "art_direction": {
+    "composition": "A single clay shard fills the icon, with the emblem carved in shallow relief rather than painted on. Keep the object as one clear inventory piece with crisp cut edges and a slightly uneven broken outline.",
+    "palette": "Warm terracotta browns and muted cocoa shadows, with a lighter dusty clay highlight along the raised emblem and upper planes.",
+    "details": "The surface is matte and slightly worn, with the motif reading as a centered, blocky friend mark made from broad raised bars and inset shapes. Use simple angular shading to separate the relief from the base shard, while leaving the background transparent.",
+    "character": "Plain, handmade, and a little weathered, like a shard kept as a small keepsake.",
+    "style": "Make the raised emblem feel carved into the clay by using darker grooves and lighter ridge tops, not by adding ink-like outlines."
+  },
+  "preserve": [
+    "One isolated pottery sherd item on transparent background.",
+    "Irregular shard silhouette with the same overall tilt and broken edges.",
+    "The friend emblem's position and simple blocky arrangement on the shard."
+  ],
+  "avoid": [
+    "Extra symbols, cracks, or decorative border patterns.",
+    "Making it look like a whole pot, a face, or a separate object attached to the shard."
+  ],
+  "faces": {
+    "minecraft:item/friend_pottery_sherd": {
+      "part": "entire sherd icon",
+      "direction": "A single broken clay shard in warm brown terracotta, with a shallow raised friend emblem occupying the center and heavier mass toward the upper left and lower right. The surface is matte and slightly worn, and the emblem is read through simple relief and shadow rather than paint."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "37146cca86cfa78788a7da1ef2bfd1120f8bc2af6fd8cebe797d1e60260529e9",
+    "suggested_materials": [],
+    "generated": {
+      "family": "8142ae713c28a08935652aaa62d5eb50946115cd67cc060f8a40bb7a3c0d728c",
+      "materials": "f3f163973ee992972bdcbaca26f3e2b9fc2176e66498d13dbaba595bee65016b",
+      "identity": "08d6a34b64c89a4255fd5f01309165222526d63648c5495d584e0b98bfd592a4",
+      "art_direction": "a7a76d1646a772bd7641a12d227f4f758dd0a90fc00c834d1d851a72cefed076",
+      "preserve": "cec768741208a25ce33e140da1bc270ba6480a82f7d0fca9b77bec14a02c0557",
+      "avoid": "59275fb1a6ac1fae5ea8d7c2812132d39cf56c56ce29deb5396cf21677ff5ac8",
+      "faces": "841fefed752cc530fa5b856dc0ff4f148a15a25c80413c8b80de03c57fa0d4f5",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

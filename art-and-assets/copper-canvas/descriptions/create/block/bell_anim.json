@@ -1,0 +1,58 @@
+{
+  "asset": "create:block/bell_anim",
+  "name": "Bell Anim",
+  "family": "machinery.create",
+  "materials": [
+    "brass",
+    "forged_iron"
+  ],
+  "identity": "An animated bell bellows/strike assembly: a compact brass-and-iron bell body with a square top frame, a hanging central clapper, and a short lower mounting bracket. The sprite is split into multiple atlas regions for the bell’s main body, top cap, underside, side, and the small moving mechanism pieces, all arranged as a mechanical part rather than a complete standalone bell.",
+  "art_direction": {
+    "composition": "Use a blocky, engineered silhouette with a square upper frame, a broader body below, and a small centered strike element; keep the flat atlas pieces readable as separate mechanical surfaces. Paint the metal with crisp chamfers, contact wear, and dark joint shadows, while preserving the original bell shape and the little animated mechanism cluster.",
+    "palette": "Warm brass body with pale gold highlights, darker amber recesses, and cool graphite iron for the internal mount and tiny fittings. Add only small turquoise or soot-toned accents in seams and sheltered joints, keeping the overall look bright but engineered.",
+    "details": "Give the bell a polished, worked-metal finish with softened corners, bright worn edges, and a few darkened recesses where parts overlap. The animated mechanism should feel like a precise little striker assembly tucked under the bell, with no extra ports, labels, or decorative flourishes.",
+    "character": "A sturdy frontier clockwork chime, gleaming but practical, with the dignity of a precision instrument. It should read as brass hardware in motion rather than a decorative ornament.",
+    "surface_treatment": "Keep the faces mostly clean and planar, with bold shadow blocks and fine broken edge strokes only where the metal folds or meets another piece.",
+    "animation_feel": "Suggest a slight swing and strike through shifted highlights and the separated mechanism parts, while keeping every atlas region crisp and self-contained."
+  },
+  "preserve": [
+    "Compact bell-like silhouette with a square upper frame and broader lower body",
+    "Centered hanging/strike mechanism beneath the main body",
+    "Distinct atlas regions for top, underside, sides, and small mechanical pieces",
+    "No added openings, ports, or extra fittings",
+    "Orthographic, flat read with the original piece placement preserved"
+  ],
+  "avoid": [
+    "Wood grain",
+    "Organic ornament",
+    "Extra holes or vents",
+    "A halo or glow beyond the object’s shape"
+  ],
+  "faces": {
+    "create:block/bell_anim": {
+      "part": "main bell body",
+      "direction": "The large body surface shows a brass bell casing with warm gold planes, a darker inner recess, and clean framed edges that wrap around the form."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "d533eae4a79bb99ef61610ea36756b5b094e64325c83dd2d7085cb94587d7a8f",
+    "suggested_materials": [],
+    "generated": {
+      "family": "61fc734af76956d332587ffa16d1e4a9541cfec0fa2f5eff9505e5b03370f584",
+      "materials": "837f10184c74330d7f13c2d164cc98c61c1ff1714f04fce434a7c1ca9ab13c6d",
+      "identity": "d9e7fd7e6a221e7b535adfe5cd69b8d882c9fdbe926ac7f67370af95233ff72d",
+      "art_direction": "caceaa1cde64e19902bd17e5c1d79dd2547541e6d204e4cfb1e7ac47caba1729",
+      "preserve": "a3b9df08bd831fb0ba421037ec852642803dccd4bc9d71cf6766f3851e21635e",
+      "avoid": "f73d81c9b5fada16e350ff160334f4fc8757f5abbdca60b5b433b6ac1e3e6d6d",
+      "faces": "1af1edbcc1993ac7e5761b52f86b78fc5c46403571b47cc36ace689d33cf0846",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

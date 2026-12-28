@@ -1,0 +1,59 @@
+{
+  "asset": "create:block/bogey/piston",
+  "name": "Piston",
+  "family": "machinery.create",
+  "materials": [
+    "brass",
+    "forged_iron",
+    "andesite_alloy"
+  ],
+  "identity": "A compact Create-style piston head assembly in dark iron and brass, with a square central face, a broad body behind it, and a warm brass-and-wood-like side housing visible around the edges. It reads as a mechanical reciprocating block with no extra ports or openings beyond the original face structure.",
+  "art_direction": {
+    "composition": "Front-on orthographic atlas with the main dark central piston face taking most of the sprite and brass trim wrapping the left and lower edges. Smaller inset mechanical bands and side hardware sit at the right and lower-right, keeping the silhouette blocky and compact.",
+    "palette": "Deep graphite iron, smoky charcoal, muted brass gold, and pale alloy highlights, with a few warm amber accents and tiny bright worn edges.",
+    "details": "Use crisp riveted contours, stepped chamfers, and a few polished contact edges where the mechanism would slide. Keep the surfaces mostly matte and heavy, with only small bright glints and narrow shadow blocks to suggest mass and precision.",
+    "character": "Sturdy, engineered, and slightly industrial, like a well-worn workshop component built for repeated motion.",
+    "surface_treatment": "Let the brass read as aged but cared for, with bright rubbed edges and darker recesses.",
+    "mechanical_feel": "Emphasize the square piston core and its layered casing rather than any decorative flourish."
+  },
+  "preserve": [
+    "The object is a single piston texture atlas with one 32x32 sprite.",
+    "Keep the square central face, the broader body mass, and the side hardware exactly where the original places them.",
+    "Preserve the dark main face, the warm brass elements on the left/lower edges, and the slim hardware bands at the right.",
+    "Do not add new openings, sockets, labels, or extra components."
+  ],
+  "avoid": [
+    "Do not turn the sprite into a full scene or a standalone item icon with perspective.",
+    "Do not introduce glass, fire, vents, or unrelated ornamentation.",
+    "Do not mirror or rearrange the visible layout of the mechanical parts."
+  ],
+  "faces": {
+    "create:block/bogey/piston": {
+      "part": "The main piston front and surrounding body faces.",
+      "direction": "front and adjoining sides as laid out in the atlas, with the central square face as the readably active surface and the darker panels around it as the housing."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The atlas appears to include a few narrow edge strips whose exact 3D part is unclear from the sprite alone."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "73c31335feda76661b4d4422d8fb3f2ae46be6822d07810e89bdf2781fdf1862",
+    "suggested_materials": [],
+    "generated": {
+      "family": "61fc734af76956d332587ffa16d1e4a9541cfec0fa2f5eff9505e5b03370f584",
+      "materials": "42a974720503cde5412f30109bd05ba59f0ccb26d085c166e16660c4ae4cefd1",
+      "identity": "087a711768723f81e3207ed97de3fa6af2d6cd3a87fbb08fde4fe5cb4fb35021",
+      "art_direction": "716f780c3a321bfdecd0aa673424071c9d11f9bfbae70bd98ee5d6af32132c8d",
+      "preserve": "58209899d13ceed1a9ca61b1fdf0aea654aa21fdd18edd3b4d532cadeb9232ff",
+      "avoid": "a4642f64e6f0201d9553715fc89c571c28b58ba571b0fd8b022ea5f5cb2792fb",
+      "faces": "bbd3ae3d2e6668415d19d864f8c0bd437289451eb4fb9185a4dc9437bdf711af",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "9ce87f9aa8362a327163a69dad63c2cea00bfdf919e3c89864c2665e0f0787d7"
+    }
+  }
+}

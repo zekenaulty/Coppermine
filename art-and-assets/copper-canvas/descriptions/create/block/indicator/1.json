@@ -1,0 +1,58 @@
+{
+  "asset": "create:block/indicator/1",
+  "name": "1",
+  "family": "machinery.create",
+  "materials": [
+    "crystal",
+    "redstone"
+  ],
+  "identity": "A flat indicator lens or status tile for a Create machine, shown as a single square sprite with a solid luminous center and a few darker shadow wedges along the left and lower-left edge. It has no frame, markings, text, or openings, and reads as a simple glowing component rather than a full block model.",
+  "art_direction": {
+    "composition": "Paint it as a compact glowing square with a deep red core and darker maroon shading pushed into one corner, keeping the silhouette perfectly full and flat. Let the surface feel like translucent indicator glass over powered redstone light, with bold simple shadow blocks and minimal internal detail.",
+    "palette": "Hot magenta-red, crimson, deep wine shadow, and a small amount of bright neon pink light in the center area. Keep the overall impression saturated and electrical, with the darkest tones concentrated off to one side.",
+    "details": "Use broad flat colour fields with crisp pixel-edged transitions and a few subtle stepped facets to suggest a manufactured signal lens. The glow should feel contained inside the sprite, not spilling beyond it, with no extra hardware or symbols.",
+    "character": "A brisk, machine-made signal light with a lively powered glow and a clean, modern Create aesthetic. It should feel like a tiny status beacon or indicator chip: precise, energetic, and immediately legible.",
+    "lighting": "Keep the bright centre strong but controlled, with the darker corner acting like an inset shadow rather than grime.",
+    "surface": "Allow slight pigment variation within the red field so the sprite feels hand-painted and not airbrushed."
+  },
+  "preserve": [
+    "Single square 16x16 indicator sprite.",
+    "Mostly luminous red/magenta field with darker shading concentrated toward the left and lower-left.",
+    "No frame, text, ports, hinges, or opening.",
+    "Flat orthographic read with no perspective."
+  ],
+  "avoid": [
+    "Any visible iconography, arrows, numerals, or markings.",
+    "A metallic bezel or mechanical casing around the sprite.",
+    "Glass cracks, lens scratches, or obvious transparency cuts that would imply a windowed block."
+  ],
+  "faces": {
+    "create:block/indicator/1": {
+      "part": "entire indicator face",
+      "direction": "A full square field of vivid red-magenta glow, darker maroon shadow pressed into the left and lower-left area, with the rest reading as a smooth powered surface."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "289a6b2050cd40c96040f2e9953b5d4e54ccbb779548aadf046a2c001e97b648",
+    "suggested_materials": [
+      "glowing_redstone_glass"
+    ],
+    "generated": {
+      "family": "61fc734af76956d332587ffa16d1e4a9541cfec0fa2f5eff9505e5b03370f584",
+      "materials": "e42ffebab5383421edf39805eff13c10d3d74fbb03a24fba0230a32fd956cd3b",
+      "identity": "2e33ccdc6afcceb7a5f637ab4629a550fc599fbe3bc4b1e12d494ef1a54c53f1",
+      "art_direction": "ea1ffe9dc334a635ff81023d66e84e40e7c0a8e52fc7369711b97680854eb81f",
+      "preserve": "526cb04f7be9b696167492a884b562034e214a67f97f147c6487a02670d3bb3c",
+      "avoid": "f38fd694d77d32be2f4a88915613fad6e03d15f40a7b60ec13aa4d9ab7f024c1",
+      "faces": "b2da828d75db60f25f41a0dceb4285184258bcaba84049dacc53364f2fcffbb9",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

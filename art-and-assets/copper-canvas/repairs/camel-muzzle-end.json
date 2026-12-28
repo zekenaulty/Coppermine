@@ -1,0 +1,24 @@
+{
+  "about": "Test 8 in game: after camel-face moved the face off the neck, the muzzle block's front cell was painted as a rounded nose bulb whose curved nostrils read as eyes under brows at play distance, so the camel's snout end looks like a small human or lion face.",
+  "words": "This is a camel's muzzle block (camel head 3), a short box jutting forward from the top of the upper neck block (camel head 2); the camel's eyes are on the sides of the upper neck block and nowhere else. In the camel head 3 front cell paint only the very end of the camel's nose seen straight on, flatly lit: plain short sandy camel fur, two narrow dark nostril slits near the top that slant down toward the middle, a faint groove running down from between them to a straight closed mouth line close to the bottom edge. No rounded nose bulb, no cheeks, and nothing shaped or shaded like eyes, eyebrows or a face.",
+  "pieces": [
+    {
+      "target": "minecraft:entity/camel/camel",
+      "label": "camel",
+      "faces": [
+        "head 3 front"
+      ],
+      "show": [
+        "head 2 top",
+        "head 2 right",
+        "head 2 front",
+        "head 2 left",
+        "head 3 top",
+        "head 3 bottom",
+        "head 3 right",
+        "head 3 front",
+        "head 3 left"
+      ]
+    }
+  ]
+}

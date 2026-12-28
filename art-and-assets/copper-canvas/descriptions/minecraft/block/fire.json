@@ -1,0 +1,64 @@
+{
+  "asset": "minecraft:block/fire",
+  "name": "Fire",
+  "family": "architecture.lighting",
+  "materials": [
+    "copper",
+    "gold",
+    "organic"
+  ],
+  "identity": "Block fire: a small rising flame sprite that fills the square only where the flame tongues appear and stays transparent elsewhere. The game has two fire textures, each an animated flicker of its own.",
+  "art_direction": {
+    "composition": "Paint a compact, upward-lunging cluster of flame tongues with layered inner heat and brighter tips, with tongues that lean and lift as if caught mid-flicker. Keep the form centered and low at the base, then let the upper tongues split, lean, and taper into open space without adding any holder or fuel source.",
+    "palette": "Deep amber, copper-orange, and hot gold with white-hot highlights in the core and tips, plus a few darker orange pockets for depth. The glow should read as warm and lively against transparency, with no smoke or halo beyond the flame shape.",
+    "details": "The sprite is mostly open alpha with several irregular tongues of fire rising from a broader lower mass; the lower edge is the widest and the top breaks into pointed licks. Preserve the bright core areas, the staggered layered lobes, and the overall left-right asymmetry that makes it read as a living flicker rather than a fixed emblem.",
+    "character": "Energetic, lively, and slightly uneven, like a real flame catching and shifting in a draft. It should feel warm and sharp-edged rather than soft or smoky.",
+    "animation": "Across the texture's own frames the upper tongues rise, split, lean and fall, the bright core shifts a little, and the broad lower mass stays put.",
+    "edge_treatment": "Use crisp, broken contours and tiny stepped facets along the flame edges, keeping the silhouette readable at a glance."
+  },
+  "preserve": [
+    "Transparent background around the fire; only the flame itself is drawn.",
+    "A compact, vertical flame silhouette with a broader base and narrower top.",
+    "A flame that reads as flickering fire, not a static icon.",
+    "No added block, lantern, torch, or ember bed shape."
+  ],
+  "avoid": [
+    "Smoke, sparks, ash, or a surrounding glow halo.",
+    "Symmetrical flame shapes or a single fixed plume.",
+    "Any solid support, wick, or container.",
+    "Cool colors or blue flame."
+  ],
+  "faces": {
+    "minecraft:block/fire_0": {
+      "part": "the first fire texture's flame",
+      "direction": "A compact orange flame rising in layered tongues from a broad lower mass, with bright yellow-white heat concentrated near the lower-middle and central tips and transparent gaps around the silhouette."
+    },
+    "minecraft:block/fire_1": {
+      "part": "the second fire texture's flame",
+      "direction": "A slightly shifted flicker of the same fire, with the top tongues rearranged and a taller central rise, keeping the same warm orange body, bright core, and cut-out transparent background."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "795cbea3f480104533065c6364ceef1bd27ac235415dce0196894913e1af6cc8",
+    "suggested_materials": [
+      "flame"
+    ],
+    "generated": {
+      "family": "faea15d55113c772ecafd0c889197bb1807bd80f92c5ad60f5b08c57150801bf",
+      "materials": "ed35b9d2c5f27273981449267bd6a495131db6fce0b59a97a15174df34092051",
+      "identity": "28e5ebfb493502b8e7bae478091091e5885060644363305a296d6cf734750934",
+      "art_direction": "071046df4ac835fcf828c8c78d3fa131c029da1847d78aa749874084dfc8ad81",
+      "preserve": "64001b3228030920eefd17c2fcdb2aaf5a48af4c37f6d1f5ff0e8d0a9232b09a",
+      "avoid": "1b2ea9b6484e5260bd9d4cf77fc107b0f26db085c4da9d1b451b321fadced7a6",
+      "faces": "1c10ab232e64ad6f4675c48b602e7b8f6eaaac0f9b3aed5f7247b0a253ca7e0f",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

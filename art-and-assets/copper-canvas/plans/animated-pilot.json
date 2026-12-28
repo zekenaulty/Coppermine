@@ -1,0 +1,16 @@
+{
+  "about": "The animated pilot (#504, approved by Zeke Dec 26): two frame-sheet textures painted before the other eleven, to check the method in game. Nether portal (32 frames, 3 sheets) and kelp (20 frames, 2 sheets).",
+  "jobs": [
+    {
+      "target": "minecraft:block/nether_portal",
+      "kind": "guided",
+      "brief": "Nether portal: a translucent sheet of swirling violet energy, deep purple with streaks of magenta and pale lilac curling through darker indigo, a few faint bright motes. The swirl's light and dark bands sit exactly where the game's frame puts them."
+    },
+    {
+      "target": "minecraft:block/kelp",
+      "kind": "silhouette",
+      "object": "minecraft:block/kelp",
+      "sprite": true
+    }
+  ]
+}

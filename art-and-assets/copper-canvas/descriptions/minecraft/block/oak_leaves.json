@@ -1,0 +1,56 @@
+{
+  "asset": "minecraft:block/oak_leaves",
+  "name": "Oak Leaves",
+  "family": "flora.leaves",
+  "materials": [
+    "foliage",
+    "organic"
+  ],
+  "identity": "A single cube of oak leaves, drawn as one leafy canopy sprite that wraps all six sides and reads as a dense foliage block. The silhouette is the full block with irregular cut-out gaps, and the leaves are distributed evenly across the whole texture.",
+  "art_direction": {
+    "composition": "Paint a repeating canopy of overlapping leaf clusters in chunky angular masses, with dark gaps between clusters and no trunk, branches or separate sprigs. Keep the whole texture flat and tileable, but let the leaf groupings feel layered and slightly varied rather than patterned.",
+    "palette": "Use warm oak greens shifted toward muted tan and olive, with deeper shadowed greens in the overlaps and a few lighter sunlit leaf planes. The empty cut-out spaces should stay transparent and read as open gaps, not as painted background.",
+    "details": "Show broad simple leaves with pointed lobes and soft central shading, arranged in loose clusters that overlap at the edges. Use broken dark contour strokes at overlaps and small, restrained highlight planes on upper leaf edges.",
+    "character": "Calm, autumn-leaning oak foliage with a hand-painted adventure-comic feel, slightly dry and textured rather than lush. It should feel airy enough for a leaf block while still reading as a dense canopy.",
+    "tiling": "Make the cluster rhythm repeat cleanly across all faces so adjacent copies blend into a continuous hedge-like mass.",
+    "edge_read": "Preserve strong transparent holes so the block keeps its leafy, perforated silhouette instead of becoming a solid cube."
+  },
+  "preserve": [
+    "One full block of leaves with alpha cut-outs throughout the sprite.",
+    "Even coverage across all six faces with no separate front, back, top or side design.",
+    "Irregular foliage silhouette and open gaps that let the block read as leaves.",
+    "No added branches, fruit, flowers, veins, or trunk sections."
+  ],
+  "avoid": [
+    "Do not turn the sprite into a flat painted picture of a tree canopy with a background.",
+    "Do not add repeated decorative motifs, blossoms, or thick branch shapes.",
+    "Do not fill the transparent gaps or make the block look like solid moss or cloth."
+  ],
+  "faces": {
+    "minecraft:block/oak_leaves": {
+      "part": "up, down, north, south, east, west",
+      "direction": "The full canopy surface on all sides, made of overlapping leaf clusters and cut-out voids."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "d4d64937bc2c260e05531e35b56c9c5692149e1a16bc80d0bb08de9050deec2e",
+    "suggested_materials": [],
+    "generated": {
+      "family": "ed49d1394511895c8dbce720082c3183dcbde63ee6d1827c24ba986053d3e641",
+      "materials": "846ee0d219dd87982d45c5a2fecc5fbc9080b350c4f085a14f8c847346d7807c",
+      "identity": "83903b15a502ba842fe384fc7d20cff506230fa38a93e50e1253823815b6baf0",
+      "art_direction": "4987482c48d934b903833b09860ef3b815932e96ab9cb9030f2d8f5c564bb47b",
+      "preserve": "642702b19029c14cd71263f5eccd9c978348061947c4af877f82e7a5941f3694",
+      "avoid": "9f76bd7ff04444bd5f26d93430e2a823431961bbe7aa09390c718dfdac11ab0c",
+      "faces": "5814b9639f58fd2372890e24b282f2a39eac401a7ce969c9e73c136ed329ddb4",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

@@ -1,0 +1,64 @@
+{
+  "asset": "create:block/depot",
+  "name": "Depot",
+  "family": "machinery.create",
+  "materials": [
+    "andesite_alloy",
+    "stained_timber"
+  ],
+  "identity": "Create depot block: a compact square transfer station with a metal rim and a recessed wooden center, meant to read as a single mounted machine block. The top face shows a centered square socket area and the sides stay framed, so the block reads as a shallow mechanical tray rather than a solid crate.",
+  "art_direction": {
+    "composition": "Keep the thick pale alloy border and the darker inset center, with the top presenting a square nested recess and the side presenting a broad wooden panel inside a metal frame. Let the surfaces feel flat and functional, with crisp chamfers, neat seams, and only light contact wear at edges.",
+    "palette": "Cool grey alloy against warm brown timber, with muted charcoal shadows and small softened highlights. The wood should be a mid-brown stain, not orange, and the metal should stay pale grey-green with restrained industrial contrast.",
+    "details": "Emphasise the depot as a mechanical catchpoint: the top reads as a centered square fixture set into a framed plate, while the side reads as a recessed wooden bay bordered by metal. Use dark joint lines and a little rubbed shine on the rim and contact edges, but keep the silhouette square and tidy.",
+    "character": "Sturdy, practical, and clockwork-precise, like a workshop component that has been handled often but maintained carefully. It should feel robust and utilitarian rather than decorative.",
+    "surface_treatment": "Use broad flat planes with only a few bold shadow shapes, reserving texture for grain in the wood and slight scratches in the metal.",
+    "readability": "Make the central square inset on the top immediately legible as a mechanical recess, and keep the side panel plainly framed so the block reads clearly at a glance."
+  },
+  "preserve": [
+    "Square block silhouette with a metal border around the faces.",
+    "Top face has a centered square recessed area and a surrounding frame.",
+    "Side face shows a large recessed wooden panel within a pale metal rim.",
+    "No extra openings, ports, handles, or protruding fittings beyond what the sprite already shows."
+  ],
+  "avoid": [
+    "Adding bolts, pipes, vents, or latches not present in the original layout.",
+    "Turning the side face into planks or a crate lid; it should remain a framed inset panel.",
+    "Heavy weathering, rust, or ornate decoration that would obscure the simple depot read."
+  ],
+  "faces": {
+    "create:block/depot_side": {
+      "part": "side panel and frame",
+      "direction": "A pale grey-green metal border encloses a broad recessed brown timber field, with two darker vertical timber bands and a darker inner surround that makes the center read as a shallow mechanical bay."
+    },
+    "create:block/depot_top": {
+      "part": "top cap and socket frame",
+      "direction": "A square stepped top with a darker central recess, surrounded by nested grey metal bands and a slightly lighter outer rim; the center reads like a shallow socket plate rather than a hole."
+    }
+  },
+  "shared": [
+    "create:block/andesite_casing"
+  ],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "4fcb310d56bd4e6afa39986438af963077a8343547d7c0c0671120e9d69dd230",
+    "suggested_materials": [
+      "darkened_oak"
+    ],
+    "generated": {
+      "family": "61fc734af76956d332587ffa16d1e4a9541cfec0fa2f5eff9505e5b03370f584",
+      "materials": "922970658f533a7e84d0aa44d910e58eee0f215e0f92677dc4109b112c7d88e4",
+      "identity": "d0bf9509ba16ef1738813c91942be495a6e32d2624b1747da82b17acc2d735b9",
+      "art_direction": "5dbc3cfe8aa0c08b944080bd13c16962794e101238eb3562c2ea0bbcc944aa4c",
+      "preserve": "bc640c5157b809a04672df84be2557d3c4f7f17b13045d51e0a3c16fc64e2ba4",
+      "avoid": "d150eda4781a39cdde0aa796a6b474f18c3df32d620d7cef00177ecd5da9ddfa",
+      "faces": "24bc304ede9a18319317b6bcac3ac3544704a310400c3347af69f4476562080f",
+      "shared": "15b3bdf2d1efd77250d964b0aefeb340fae60ffd1875984cc6a74d1df2e0b0ca",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

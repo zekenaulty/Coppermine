@@ -1,0 +1,59 @@
+{
+  "asset": "coppermine:item/armor/leggings/lining_2",
+  "name": "Lining 2",
+  "family": "items.wearables",
+  "materials": [
+    "wool",
+    "leather"
+  ],
+  "identity": "An armor leggings lining texture, shown as a small front-facing soft inset patch with a single pale central panel and transparent magenta around it. It reads as one compact interior section rather than a full garment, with no extra hardware or openings.",
+  "art_direction": {
+    "composition": "Keep the sprite minimal: a single rectangular lining panel centered slightly above mid-frame, with crisp cutout transparency around it and no mirrored detailing. Give the panel a simple textile or hide surface so it feels like an inner armor layer.",
+    "palette": "Muted pale sage or grey-green for the lining panel, with slightly darker shaded edges and a calm matte finish against transparency. Use restrained tonal variation so the shape stays legible at inventory scale.",
+    "details": "Paint the lone panel as a soft inner pad with a gently woven or brushed surface, subtly darker along its lower edge and at one side where folds would tuck under. The rest of the canvas stays empty and transparent.",
+    "character": "Functional, plain, and utilitarian, like a hidden support layer inside crafted gear. It should feel sturdy but understated, with no decoration beyond its material texture.",
+    "opacity": "Preserve the transparent background everywhere outside the small central lining piece.",
+    "scale": "Keep the object compact and centered, with clean pixel edges and no extra limbs, straps, or seams."
+  },
+  "preserve": [
+    "Single small rectangular lining patch in the same position and scale.",
+    "Transparent surrounding areas.",
+    "Front-on inventory icon readout with no perspective."
+  ],
+  "avoid": [
+    "Adding armor plates, belts, buckles, or decorative trim.",
+    "Filling the whole canvas with material texture.",
+    "Introducing any new openings, sockets, or garment parts."
+  ],
+  "faces": {
+    "coppermine:item/armor/leggings/lining_2": {
+      "part": "front",
+      "direction": "the central lining patch"
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "Whether the original intends this as cloth or hide; either can work as a subdued inner lining treatment."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "aa932f2e9166cc687dc2502b85f2a4b4e70f04ee4f88ef709b72c5dcf54fb2d0",
+    "suggested_materials": [
+      "felt"
+    ],
+    "generated": {
+      "family": "103f7b3004ce74de2560201db235fcfa4ff148c297e21cc9bf2ace145c284740",
+      "materials": "dc21cfc5113bbb9698a9f04aadbe44b1f1215a26932b2fa6f461050188dff4e2",
+      "identity": "0ab2520d26e1668f6d157cfd8d1e83b2f7c57db93ab4a856804bf819f0ccfad0",
+      "art_direction": "7338381f231365c28abfed51de57504f276b15524b7aa379e4efae42d4ade643",
+      "preserve": "2f768868fe69e5d949757c031a061861e5b516102440185a9a5636aeda1b2964",
+      "avoid": "d016e6616e373ce048bff317e8f950b1d7248dc3fc1c26718b361033b83845ad",
+      "faces": "8f0aac659ce624003d779faf4b9d0d62a00ec51794f1a1e3e72d8e802fd08548",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "8bbde45cda2ff0bd57286f6ae2131aa250287422c54f7e0874afdf004fa24c76"
+    }
+  }
+}

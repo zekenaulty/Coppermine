@@ -1,0 +1,56 @@
+{
+  "asset": "coppermine:item/armor/helmet/laminate_1",
+  "name": "Laminate 1",
+  "family": "items.wearables",
+  "materials": [
+    "andesite_alloy"
+  ],
+  "identity": "A simple helmet laminate texture with a tiny pale metal patch near the upper left-center and the rest left transparent, reading as a minimal armor overlay piece rather than a full helmet body.",
+  "art_direction": {
+    "composition": "Keep the sprite almost entirely empty so the single small laminate shape remains the only visible element, with crisp blocky edges and no extra helmet features. Paint it as a flat inlaid metal accent with a compact stepped silhouette and a clean cutout around it.",
+    "palette": "Use a bright magenta placeholder background only as transparent atlas space; the visible laminate itself should be a pale grey-green alloy with a soft cool highlight and slightly darker edge.",
+    "details": "The visible form is a small angular patch sitting high and slightly left of center, shaped like a stepped vertical notch with a narrow extension downward. Its surface should feel like a chamfered metal insert with a subtle worn edge, and no openings, seams or markings.",
+    "character": "Sparse, utilitarian, and schematic, like a tiny fitted plate meant to suggest layered armor construction without crowding the sprite.",
+    "readability": "Preserve the tiny isolated placement and the exact blocky silhouette so the item stays instantly recognisable in inventory."
+  },
+  "preserve": [
+    "One small opaque laminate shape near the upper left-center of the canvas.",
+    "Large transparent empty areas around it.",
+    "The stepped, angular silhouette of the visible piece."
+  ],
+  "avoid": [
+    "Adding any full helmet outline, visor, rivets, straps, or decorative engraving.",
+    "Filling the canvas or introducing extra opaque shapes."
+  ],
+  "faces": {
+    "coppermine:item/armor/helmet/laminate_1": {
+      "part": "The only visible laminate piece, placed high and slightly left of center, with a short vertical run and a small step-like offset beneath it.",
+      "direction": "Paint this as the compact front-facing metal insert with clean block edges, a pale alloy body, and a slightly brighter top edge to separate it from the transparent field."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The sprite may be a placeholder-style laminate rather than a fully rendered helmet panel, so the exact real-world interpretation is intentionally minimal."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "dc4984274729dc1e39b5dcdc5d9c6d6d28f11203f60e4c3d9f9831d6c3de7e69",
+    "suggested_materials": [
+      "pale alloy"
+    ],
+    "generated": {
+      "family": "103f7b3004ce74de2560201db235fcfa4ff148c297e21cc9bf2ace145c284740",
+      "materials": "106a78296b07d54bd9aa2e0eeeaa00a7e567d866ef9d1494d87a13a858320d32",
+      "identity": "3020d50305e6a5dfd874f75b20f34361cf49180f53c28001f29c40867c07be25",
+      "art_direction": "dbcfea0eadf0754e5f8e4bc8a246128f735a6f632ef481189143d9cc7b4fdd1b",
+      "preserve": "b7aeaaf83075f68eccecbb7262dc7d9fc85fd95ac0cc9fc6562a434dcc7a4662",
+      "avoid": "35d0d45721f7d48b1bbf6b10887b8af3a48044c0d0b66ddea6fe98bf2b38b1df",
+      "faces": "64311a2477503e1a13bde0c6ae4a5dd4c126143ff3c013801f9ba38f15deb76d",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "f7024edf31d93ccfff5f77f6292dd32e1dc84eff052585791fec84ed3f1d40da"
+    }
+  }
+}

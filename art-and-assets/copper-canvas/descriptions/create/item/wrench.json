@@ -1,0 +1,64 @@
+{
+  "asset": "create:item/wrench",
+  "name": "Wrench",
+  "family": "items.tools",
+  "materials": [
+    "forged_iron",
+    "brass",
+    "copper"
+  ],
+  "identity": "A Create-style adjustable wrench or spanner, shown as a compact hand tool with a broad open jaw at one end, a narrow handle, and a visible central adjustment mechanism. The silhouette is diagonal and mechanical, with the jaw, body, and small gear assembly kept in their original positions.",
+  "art_direction": {
+    "composition": "Paint it as a sturdy forged-iron wrench with a warm brass adjustment wheel and small copper accenting in the mechanism. Keep the form compact and readable, with angular metal planes and clear separation between the jaw, shaft, and gear body.",
+    "palette": "Cool graphite iron against honey-brass and muted copper, with small bright wear marks on edges and a few darker oil-shadow notes in recesses.",
+    "details": "The wrench should feel worn but cared for, with crisp chamfered edges, tiny rivet-like points, and darker overlap shadows where the moving parts meet. Keep the open jaw unmistakable and the central mechanism as a tight, layered metal assembly rather than a generic handle ornament.",
+    "character": "Practical, precise, and workshop-battered, like a trusted tool from a clockwork engineer’s bench.",
+    "surface_treatment": "Use bold local shadow shapes under overlaps and keep the flats luminous, with subtle hand-painted variation rather than noisy detail.",
+    "mechanical_feel": "Emphasise the adjuster as a small gear-driven housing with polished contact wear, so the tool reads as a Create wrench at a glance."
+  },
+  "preserve": [
+    "One compact wrench silhouette with a narrow handle and a broader open jaw end.",
+    "The central adjustment assembly and small cog/gear-like parts in the same positions as the original sprite.",
+    "Clean separation between the iron body and the warmer metal mechanism.",
+    "No added straps, screws, hooks, or extra openings beyond the wrench's existing jaw and mechanism."
+  ],
+  "avoid": [
+    "Do not turn the jaw into a pipe wrench head or add teeth that change the silhouette.",
+    "Do not add text, markings, or extra fittings on the shaft."
+  ],
+  "faces": {
+    "create:item/wrench": {
+      "part": "The long handle shaft and most of the wrench body, including the narrow iron spine and the larger gripping end around it.",
+      "direction": "Show rolled forged iron planes with a darker central strip and brighter worn edges, giving the handle a solid, slightly faceted metal read.",
+      "avoid": [
+        "An inventory icon, or the whole object drawn on a backdrop: this is the unfolded texture sheet of a 3D model, so paint each region of the guide flat and in place"
+      ],
+      "alone": true,
+      "preserve": [
+        "Each colour area of the guide painted flat as its own material, in place and at its size: grey steel, red grip, warm brass and dark iron, with no tool, gear or object drawn across them"
+      ],
+      "individual": true
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "e2adb1feb3111af5ce976748ef0f40e33af97bc573579382aee995ff5ec424cc",
+    "suggested_materials": [],
+    "generated": {
+      "family": "1dc3bb4c3611f87f2cc2b447a9844fdf7dea7005da1d7eb0a3de11d7afb17c55",
+      "materials": "1e53958086be00fbe8429803bff160722fa0aebbdffe711f8ec21ff296ea8826",
+      "identity": "9834e1a93b7bec42ed7a10f4768648230456981fc4d67ff07935cca7a93008bc",
+      "art_direction": "d06b7a4895bb8a61104d05b3206cd0944bc21991a953b20af672853b98b02189",
+      "preserve": "5f6b6fd4a00c76263f8297f645ab86d67139580a834e49376a814d7c49fbd931",
+      "avoid": "2843880449bbbdf857e42ff3d281adac60370602571ba519bc072fc073e1536d",
+      "faces": "3a01f7e2e8daccfbb144a627edba23b815a2aea993eba5741db1447395c2a7be",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

@@ -1,0 +1,67 @@
+{
+  "asset": "create:item/potato_cannon",
+  "name": "Potato Cannon",
+  "family": "items.tools",
+  "materials": [
+    "copper",
+    "brass",
+    "iron",
+    "andesite_alloy",
+    "honey_oak"
+  ],
+  "identity": "A handheld potato cannon with a long copper barrel, a copper stock body, a front muzzle opening, and a compact rear mechanism with a visible cog and grip hardware.",
+  "art_direction": {
+    "composition": "Compact diagonal launcher built from a long cylindrical barrel, a boxy receiver, and a short handle assembly, with the main silhouette reading as a tool rather than a firearm.",
+    "palette": "Warm salmon copper dominates, cut with pale alloy and iron-grey mechanical parts, small brass accents, and a little honey-oak warmth in the grip; shadows are restrained and local.",
+    "details": "Keep the barrel and body proportions, the front opening, and the small exposed cog and fitting shapes exactly where they are. Use crisp engineering-plate edges, subtle wear on contact points, and a few darker recesses around joints without adding new ports or markings.",
+    "character": "It should feel like a clever, improvised clockwork farm-engineering device: sturdy, practical, and a little playful, with polished hand-worn copper and precise mechanical inserts.",
+    "surface_treatment": "Paint the copper as softly hammered and gently worn, with brighter edges on corners and contact areas and darker sheltered seams.",
+    "mechanical_feel": "Emphasize the little rear gear and bracket shapes as working components, not decoration, and keep them cleanly legible."
+  },
+  "preserve": [
+    "Long horizontal barrel at the front with a clear muzzle opening.",
+    "Boxy central body and lower grip/stock arrangement.",
+    "Small exposed cog and compact mechanism near the rear/lower section.",
+    "Overall diagonal inventory-icon silhouette and relative part positions."
+  ],
+  "avoid": [
+    "Adding any extra holes, vents, triggers, sights, or hoses not shown in the sprite.",
+    "Turning the object into a wood-heavy tool or a firearm with stock markings.",
+    "Using decorative patterns, text, or scene elements."
+  ],
+  "faces": {
+    "create:item/potato_cannon": {
+      "part": "main barrel and front muzzle",
+      "direction": "A long copper cylinder runs across the top-left portion, with a circular dark muzzle opening at the forward end and a few darker seam lines breaking up the tube.",
+      "avoid": [
+        "An inventory icon, or the whole object drawn on a backdrop: this is the unfolded texture sheet of a 3D model, so paint each region of the guide flat and in place"
+      ]
+    }
+  },
+  "shared": [
+    "create:block/copper_casing"
+  ],
+  "uncertain": [
+    "The exact internal function of the small rear assembly is unclear from the icon, so keep it as a generic visible mechanism.",
+    "Whether the rear grip is fully wooden or partly metal is ambiguous; treat it as mixed hardware with warm grip material accents."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "a224634022bbb462061a60126d32e3f99ab2ec39d9eb11ac46b373ae2e1a37db",
+    "suggested_materials": [],
+    "generated": {
+      "family": "1dc3bb4c3611f87f2cc2b447a9844fdf7dea7005da1d7eb0a3de11d7afb17c55",
+      "materials": "11d33db7de2e5923cc5abbb4ae161ddbcb960078398be2d6cfeaab72e5ed5fc2",
+      "identity": "afcefbe0242cbb989c4c53fc1d9ac1e2ffa36d3f2c46b3e07ff36b754cb1b92c",
+      "art_direction": "f64e77b9823ae1091fea3e89f7773c226f239429587a47cadefcfc09218e8bdc",
+      "preserve": "d34fb6385d8d9af44cb0a86dfe306b8f149d78a667593243825d28275ec0c49c",
+      "avoid": "1a571dba4e3c711df75e4c11331909837e0bbd61d2503dc6a979b4c1bdd1ce4f",
+      "faces": "a4524e396bbe4972199985c8a7e84eefe7718afa48b17de4531afc1010095b8d",
+      "shared": "203368e79f9bde5fedc2cba3d0c71d7f2173f70cf20446953dbea2ffdb13ef02",
+      "uncertain": "cab3d0527834922bf41e9233af7acb56d414dc12c0ca59c0b687cbc29e2cf234"
+    }
+  }
+}

@@ -1,0 +1,70 @@
+{
+  "asset": "coppermine:block/copper_barrel",
+  "name": "Copper Barrel",
+  "family": "machinery.coppermine",
+  "materials": [
+    "copper",
+    "honey_oak",
+    "forged_iron"
+  ],
+  "identity": "A copper barrel, a capped storage drum with flat circular top and bottom and a ribbed cylindrical side, shown closed with no opening visible.",
+  "art_direction": {
+    "composition": "Keep the barrel as a compact straight-sided cylinder with a broad top cap, matching bottom disc, and banded side wall. Preserve the closed storage silhouette and the distinct top, side, and underside textures as separate faces.",
+    "palette": "Use warm salmon copper for the end caps, honey oak for the stave body, and dark forged-iron bands for the hoops. Keep the tones earthy and slightly weathered, with a richer copper glow than the wooden barrel it replaces.",
+    "details": "Paint the end faces as copper discs with a slightly darker inset border and a plain central field, leaving the underside solid and closed. On the side, keep the wooden stave rhythm but reinterpret it as copper-tinted panels with two dark iron hoops crossing horizontally.",
+    "character": "A frontier storage barrel upgraded into a clockwork metal cask, sturdy and practical with a warm industrial sheen. It should feel hand-built rather than ornate, with visible wear on the hoops and edges.",
+    "surface_finish": "Give the copper faces a brushed, worked-metal feel with soft planar highlights rather than a mirror shine.",
+    "wood-to-metal_translation": "Let the side still read like stave construction, but make the planks feel metal-clad or copper-plated instead of raw wood."
+  },
+  "preserve": [
+    "Closed barrel shape with three distinct textures: bottom, side, and top.",
+    "Top face remains a flat circular cap; bottom remains a solid circular end.",
+    "Side face keeps the barrel’s horizontal hoop structure and vertical stave rhythm.",
+    "No new openings, spouts, handles, or extra fittings."
+  ],
+  "avoid": [
+    "Do not add a visible lid opening or hollow interior on the closed top.",
+    "Do not turn the barrel into a chest, tank, or machine with ports.",
+    "Do not move the hoops, change the silhouette, or add extra bands."
+  ],
+  "faces": {
+    "coppermine:block/storage/copper_barrel_bottom": {
+      "part": "Bottom face",
+      "direction": "The underside end cap, painted as a closed copper disk with a darker rim and a plain center."
+    },
+    "coppermine:block/storage/copper_barrel_side": {
+      "part": "Side face",
+      "direction": "The cylindrical body, with vertical stave-like panels broken by two dark iron hoops wrapping around the barrel."
+    },
+    "coppermine:block/storage/copper_barrel_top": {
+      "part": "Top face",
+      "direction": "The top end cap, a flat copper lid with a framed border and no opening or hatch."
+    }
+  },
+  "shared": [
+    "minecraft:block/barrel_bottom",
+    "minecraft:block/barrel_side",
+    "minecraft:block/barrel_top",
+    "minecraft:block/barrel_top_open"
+  ],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "85795639780b6d597ab6c295129982fb8a401f8cd1ec5cc4a8893265229c8130",
+    "suggested_materials": [],
+    "generated": {
+      "family": "da35141abd735555f698d6fca75fff7fe2615fcd730cae3d5114a3c84e6b8473",
+      "materials": "c65f73f0984c58fee4f7a594811f28f56637a5c393fecdf47717a3329d81c426",
+      "identity": "7237e3586a4c813c9ce6c7c137d96f3d731d6794f316983b22c219f23b059a6a",
+      "art_direction": "15b7f7912a6db6dad56f14e2ca694fd32d84e8edf1613e95ec7f96df32b1c60c",
+      "preserve": "25c035a9a76a4dce8301b500b73b649fc11e51d3dc403fbee1a163f76941e27e",
+      "avoid": "07a9291c899e7baa447ffab16f54ec5410ce446b7d62c51c87b3aecbec9730d7",
+      "faces": "6de1caec2e7718ffc2568666ffeb6ea596cd6ca62f0c28bf4c28311c650adbc5",
+      "shared": "447ff836e88f57073ecaae397a9f1138fa5be8dce5141d399f04b83e31320942",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

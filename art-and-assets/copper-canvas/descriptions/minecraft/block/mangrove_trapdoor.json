@@ -1,0 +1,55 @@
+{
+  "asset": "minecraft:block/mangrove_trapdoor",
+  "name": "Mangrove Trapdoor",
+  "family": "architecture.doors",
+  "materials": [
+    "bark",
+    "honey_oak"
+  ],
+  "identity": "A mangrove trapdoor: a square wooden hatch panel with a framed border and a central square opening/cutout area, shown front-on as a single flat 16×16 sprite. Its silhouette is a solid square with a darker inner square ring and a clear central void where the trapdoor aperture reads.",
+  "art_direction": {
+    "composition": "Build it as a flat wooden hatch with a chunky outer frame, an inset middle band, and a clear square opening centered in the panel. Keep the geometry symmetrical and compact, with the frame and inner ring reading as separate planked pieces rather than a single slab.",
+    "palette": "Deep mangrove browns and warm red-brown wood tones, with slightly lighter worn edges and a restrained palette of umber, chestnut, and dusky rose-brown. Let the center opening remain visually distinct and lighter in emphasis than the surrounding timber.",
+    "details": "Use broad plank faces and subtle grain direction changes to suggest cut mangrove wood, with darker seams at the frame joints and a soft worn highlight on the inner ring. Preserve the square opening at the center and the blocky, evenly balanced hatch outline; do not add hinges, metalwork, or extra fittings.",
+    "character": "Sturdy, swamp-grown, and handmade, with a dense carpentered feel rather than a refined finish. The wood should feel slightly humid and weighty, like a practical hatch from a river settlement.",
+    "surface_treatment": "Keep the paint bold and legible at low scale, using chunky shadow blocks and thin contour strokes to separate the nested square forms.",
+    "wood_feel": "Give the timber a mangrove character through dark bark-like browns and quiet fibrous grain, avoiding flashy contrast or ornate carving."
+  },
+  "preserve": [
+    "Square trapdoor silhouette with a centered square opening/cutout area.",
+    "Front-on flat sprite with a framed outer border and nested inner square ring.",
+    "No added hinges, latches, or decorative hardware beyond the hatch’s wood structure."
+  ],
+  "avoid": [
+    "Any extra ports, handles, metal straps, or lock details.",
+    "Perspective, background, text, or scene elements.",
+    "A round opening or irregular cutout shape."
+  ],
+  "faces": {
+    "minecraft:block/mangrove_trapdoor": {
+      "part": "full trapdoor panel",
+      "direction": "A square wooden hatch face with an outer frame, an inset square band, and a central square opening area, all arranged symmetrically in a single flat atlas sprite. The sprite reads as layered mangrove wood with darker joint bands and a clear void at the center, not as a separate object illustration."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "9c5083b4b306f90eb906a7922a727e713543e75f5b67ecbdc52779996c8edf9e",
+    "suggested_materials": [],
+    "generated": {
+      "family": "4ee92eea3ddf485778edf1ce562c585b4af38114afdbc3ef1c8fa80cc8d98868",
+      "materials": "ca91efd50e789f10e9934d911bcc2c9f0a5394e1b4943b60f0bd28542ed0224b",
+      "identity": "8d167ab95a12a42c2d9b071ee561926140fedbca31c6770d004cb4cb553f3135",
+      "art_direction": "c3a4758b85a85e5a3af4d3abc97067f8635246bbc9c68cfd93df4cc7fc181ba9",
+      "preserve": "8676b9e6754cdc829c1509e8afca4ff384cb0ac52a1d8053ff4b25907c29066b",
+      "avoid": "d1f81eab35712ac109d02837f6e6075349a3c7db64f88959436b96480f9444e8",
+      "faces": "49e02cb347811e49df7de3333c6fdce1cb36fc8fc4a48741c2c9dec145ee5dcc",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

@@ -1,0 +1,62 @@
+{
+  "asset": "create:block/diodes/pulse_repeater/powered_powering",
+  "name": "Powered Powering",
+  "family": "mechanisms.redstone",
+  "materials": [
+    "stone_brick",
+    "gold",
+    "redstone",
+    "andesite_alloy"
+  ],
+  "identity": "A compact square redstone repeater power indicator, seen as a top-down circuit plate with a central raised node and two small red lit contacts on opposite edges. It reads as a powered state emblem rather than a full block body.",
+  "art_direction": {
+    "composition": "Keep the sprite as a centered square device with a pale grey frame, warm inner plate, and a small square boss in the middle. Preserve the two opposite red power bars and the enclosed, symmetrical circuit layout.",
+    "palette": "Cool grey stone and alloy with a warm brass-gold core, accented by deep red powered inserts. Use soft cream highlights and muted brown-gold shadows for a readable mechanical glow.",
+    "details": "Paint the outer ring as sturdy pale stone-brick and alloy trim, with crisp corners and slightly darker joints. Let the center read as a smooth brass-like pad with a smaller inset square, while the top and bottom red segments remain clean, bright indicators of power.",
+    "character": "Precise, utilitarian, and clockwork-clean, like a powered component on a fine workshop circuit. It should feel engineered and readable at a glance, with no extra ornament.",
+    "surface_treatment": "Use flat, neatly separated planes with only small contact shadows and a few worn edges on the frame.",
+    "signal_glow": "Keep the red power marks vivid but contained to their original positions, with no spill beyond the sprite."
+  },
+  "preserve": [
+    "Square top-down circuit icon with symmetrical framing.",
+    "Central raised square boss and inner ring layout.",
+    "Two red powered contact marks at opposite edges.",
+    "No added ports, arrows, text, or extra fittings."
+  ],
+  "avoid": [
+    "Perspective or 3D casting.",
+    "Organic decoration or unrelated machinery parts.",
+    "Glow halos extending outside the object shape."
+  ],
+  "faces": {
+    "create:block/diodes/pulse_repeater/powered_powering": {
+      "part": "circuit top",
+      "direction": "A centered square plate with a pale grey outer frame, warm brass-toned inner field, a small inset square hub in the middle, and two narrow red powered bars at the top and bottom edges."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The exact base material of the outer frame is ambiguous; it reads as a pale stone-and-metal assembly rather than a single block material."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "7855d97ded1876c5c8fd65036c7c5f1497c03207e1914904cc0418a6e80e6dc9",
+    "suggested_materials": [
+      "brass"
+    ],
+    "generated": {
+      "family": "7c055a1d8651cc24599ef889ba5934f9b584e8524a14e478f0828d4ecde09d06",
+      "materials": "b71cc58e6a170f87e8ad5a088265f3fb7df5d2a01b40bf8c183554152c88440d",
+      "identity": "70d108458472d4f6fef5e67e5891b3ec4b0496928be9f6a704a79a8eb68eb420",
+      "art_direction": "7913984de4a803f281e0470e39f000a205117954c08c950d005c8c69a501fce3",
+      "preserve": "170196b5e871f415ed5cbd0df09a46a2dc19af173fb3e3c595e4e83be5196e25",
+      "avoid": "8ae8ebdedceb92a6e94ba6f1994cdc84f41faaadcc6114b7bd6a5e7079fab374",
+      "faces": "e49d22741880dee9a0eba5e2391ec9bdc1bf52caa5b4edf133bdb34191b8cbe1",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "1f430cbe3eb0d46887d320c604a2f32892b147394d695476699331d79d0fcfc4"
+    }
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "asset": "coppermine:block/storage/gold_steel_barrel_bottom",
+  "name": "Gold Steel Barrel Bottom",
+  "family": "architecture.metal",
+  "materials": [
+    "gold",
+    "iron"
+  ],
+  "identity": "The underside texture of a barrel-like storage block, showing a square recessed centre surrounded by a steel rim with small bright corner fittings and crossbars. It reads as the bottom face only, with a hollow centre and no extra openings beyond that inset square.",
+  "art_direction": {
+    "composition": "Keep the 16×16 face as a centered square inset framed by metal bands, with a plain open middle and heavier structure at the edges and corners. Paint it as a sturdy storage bottom with crisp riveted geometry and clear separation between rim, corner caps, and the central void.",
+    "palette": "Warm gold against cool steel-grey, with pale highlights on worn edges and deeper shadow in the frame joints. The centre should remain a vivid flat transparent/open area in the atlas, while the border carries the material colour.",
+    "details": "Make the outer frame feel hammered and slightly chamfered, with small square corner plates and thin connecting bars. Use dark overlap lines and a few bright worn nicks to imply weight without adding any new parts.",
+    "character": "A compact, disciplined industrial bottom plate with a premium gold-accented body and practical steel reinforcement. It should feel sturdy, clean, and clockwork-made rather than ornate.",
+    "contrast": "Push the contrast between the thick metal border and the empty middle so the silhouette reads instantly in-game.",
+    "wear": "Add subtle edge polishing on the frame corners and bar ends, but keep the centre flat and unworked."
+  },
+  "preserve": [
+    "Centered square recessed opening/void in the middle.",
+    "Four-sided metal rim enclosing the centre.",
+    "Small bright corner fittings at the outer corners.",
+    "Thin crossbars or straps bridging near the edges.",
+    "Bottom-face orientation and square silhouette."
+  ],
+  "avoid": [
+    "Adding any latches, knobs, hinges, or ports not present in the sprite.",
+    "Turning the centre into a solid panel or decorative emblem.",
+    "Introducing wood grain, planks, or masonry textures."
+  ],
+  "faces": {
+    "coppermine:block/storage/gold_steel_barrel_bottom": {
+      "part": "all around the border",
+      "direction": "The outer rim of the barrel bottom, painted as a sturdy metal band with dark joints and worn corners."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The centre appears fully transparent in the atlas; if the model uses a different treatment in-game, keep the same square opening layout and do not add new geometry."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "df549781fe8f311ed5d04831cdbaf25b853fcc7fcc8ecd65d08f801517461066",
+    "suggested_materials": [
+      "steel"
+    ],
+    "generated": {
+      "family": "23e1e3d8a77796d09f8c1cee376379cdc5aad19d13283131117c67701db738ed",
+      "materials": "4e490c2eff8d31f7a6190b1eba63d7ec3c4e58470b9321247fd91de09f9d5e71",
+      "identity": "b53d00665ce3338193a206afbc0f393a4565e1bd98f82bfdc3344b1bf2834fed",
+      "art_direction": "a835155da3d27d752e7cc4a09ee869f6d383d31561ce57eed8a53f6b32b6deaa",
+      "preserve": "be50114993dc0158416d446a4288e99f8f417d58383a31897be9572083d600f4",
+      "avoid": "fdbc2b5b06ae026a872f2e371538e5f690a49155de6e9ac80f8a47e268f937b9",
+      "faces": "86d898d8be0a052d80e08513e7b75edd42eb8db2667dc7a01d1fb532ff29b076",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "8241635f845d74bca9b65a8cb46c34eae54b25c1eac31aac956576bd09a45418"
+    }
+  }
+}

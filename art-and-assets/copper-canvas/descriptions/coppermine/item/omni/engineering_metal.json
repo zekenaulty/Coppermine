@@ -1,0 +1,59 @@
+{
+  "asset": "coppermine:item/omni/engineering_metal",
+  "name": "Engineering Metal",
+  "family": "items.materials",
+  "materials": [
+    "andesite_alloy",
+    "brass"
+  ],
+  "identity": "A flat, single-piece engineering metal component shown as a simple irregular metal plate or blank with no cutouts, markings, or attached fittings. Its silhouette is the only thing to preserve: a compact mechanical icon intended to read as a generic metal part.",
+  "art_direction": {
+    "composition": "Paint it as a solid workshop metal token with crisp chamfered edges and subtle faceting, using clean graphic shadow shapes to suggest thickness without adding any new parts. Keep the design minimal and emblematic, as if it were a finished industrial material sample.",
+    "palette": "Pale grey alloy with restrained brass warmth at the edges, cool midtones, and small darker contact shadows; overall dry, technical, and lightly worn.",
+    "details": "The sprite should remain a single clear object with no opening, socket, handle, seam, or separate subassembly. Use understated wear, tiny corner chips, and a hand-finished engineering sheen to make it feel manufactured rather than organic.",
+    "character": "Precise, utilitarian, and slightly refined, like a calibrated metal stock piece from a clockwork workshop.",
+    "edge_treatment": "Let the contour carry the form with sharp but not razor-thin edges, using darker line weight where faces overlap and a softer highlight on the topmost planes.",
+    "surface_finish": "Keep the surface mostly plain with only faint brushed variation and a few subtle tonal shifts so it reads as workable metal instead of polished jewelry."
+  },
+  "preserve": [
+    "Single standalone metal icon",
+    "No holes, ports, hinges, handles, or fasteners",
+    "Compact silhouette with a clear industrial-material identity"
+  ],
+  "avoid": [
+    "Decorative engraving",
+    "Visible mechanical assembly",
+    "Glass, fire, or liquid effects"
+  ],
+  "faces": {
+    "coppermine:item/omni/engineering_metal": {
+      "part": "The whole visible material token as one flat inventory icon, treated as a single metal body rather than a multipart machine.",
+      "direction": "Render the body as a plain engineering metal sample with a pale alloy mass, slight chamfered edge emphasis, and minimal shaded facets; if any distinct face separation is needed, keep it implied by subtle tonal planes rather than by extra geometry."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The source image is a solid placeholder with no visible silhouette, so the exact outline is not recoverable from the sprite alone."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "a8855345880fb32aa94637ddc9e54d3e9ce23c01a8b747619d8514a745141b22",
+    "suggested_materials": [
+      "copper-clad steel"
+    ],
+    "generated": {
+      "family": "e88d53dd0f2c744db39f1e1f78b4f431256ef1acdae1b6a531a5ed8beca21e29",
+      "materials": "0e2b6448e1001426e3e4ed5458119add3c7132aa74e9466199ecd5a0219d2e3f",
+      "identity": "90f54ce9819b4e2e9cde235c93919af548a1ef4b9d1cddba32115a183fbb5667",
+      "art_direction": "2760e7e2c8c2fcd4fa6b9aa270d5c281b3924ced1101eb08d8c67b4abedbf1a2",
+      "preserve": "907811ee2fce2f40793cd8552bcd255f72bbbed07c8fbb8368e244899cd8763c",
+      "avoid": "e7850b30b29f1b086d34d01e279298158023db2f3e63a2f0dd26ba7e34a25878",
+      "faces": "ecc7cec4791ab9186ae85f653643574945774c4a7c727a5632ef6f2dd4fe6dee",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "2c53651a06b853c382b3bfe97a6f3a432e9c51e872826cedc6248698fc4e1faa"
+    }
+  }
+}

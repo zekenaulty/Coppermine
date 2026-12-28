@@ -1,0 +1,66 @@
+{
+  "asset": "coppermine:item/armor/leggings/base_3",
+  "name": "Base 3",
+  "family": "items.wearables",
+  "materials": [
+    "wool",
+    "andesite_alloy"
+  ],
+  "identity": "A front-facing pair of leggings armor for the player, with two separated leg tubes, a waistband across the top, and a central crotch seam dropping between them. The metal overlay is a sparse set of trim highlights and small plates placed on the upper areas, while the rest is the main cloth body.",
+  "art_direction": {
+    "composition": "Keep the silhouette simple and readable: two chunky leg panels beneath a short waist, with a dark central gap and a narrow top band tying the shape together. Use broad cloth planes with angular shading and only a few crisp metallic accents where the overlay sprite places them.",
+    "palette": "Deep teal and blue-green cloth with darker teal shadows, plus pale grey alloy accents and a few muted warm brown notes at the trim. Keep the whole piece subdued and practical, with slightly richer highlights on worn edges.",
+    "details": "The cloth should read as a heavy woven garment with blocky folds and darker overlap shadows down the insides of both legs. The metal layer should stay minimal, as separate bright trim pieces and small plates near the upper sections, with no extra fittings.",
+    "character": "Sturdy frontier armor with a workmanlike, clockwork-adventure feel rather than ornate knightly fashion. It should feel durable, tailored, and slightly weathered, as if built for movement and utility.",
+    "shading": "Use two or three bold shadow masses and a few bright edge accents instead of many small wrinkles.",
+    "surface": "Let the cloth carry subtle fiber variation and faint hand-painted tonal shifts, while the metal remains smoother and more deliberate."
+  },
+  "preserve": [
+    "Front-facing leggings silhouette with two separated legs.",
+    "Dark central vertical gap/seam between the legs.",
+    "Top waistband spanning across both sides.",
+    "Metal overlay only in the sparse positions shown by the second texture.",
+    "No added pockets, straps, pouches, or extra armor parts."
+  ],
+  "avoid": [
+    "Do not merge the legs into one block.",
+    "Do not add knee guards, dangling straps, or side buckles not present in the sprite.",
+    "Do not turn the metal overlay into a full solid armor shell."
+  ],
+  "faces": {
+    "coppermine:item/armor/leggings/base_3": {
+      "part": "The main cloth leggings body and waistband layout, including both leg tubes and the dark center gap.",
+      "direction": "Paint the two leg panels as broad teal-blue cloth masses with darker inner seams, a short top band, and a narrow vertical separation down the middle. Keep the edges angular and compact so the silhouette remains readable as leggings, not trousers or a skirt."
+    },
+    "coppermine:item/armor/leggings/base_3_metal": {
+      "part": "The sparse metal overlay for the leggings, shown as a few small trim and plate regions.",
+      "direction": "Paint the overlay as isolated pale alloy patches with a clean bright edge and little internal texture, fitting only the small regions the sprite provides. Treat them as accent hardware on the upper garment sections, not as a full-frame armor layer."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The exact material intent of the cloth body may be closer to dyed wool or heavy fabric than leather.",
+    "The small bright metal patches could represent trim, plates, or buckle-like highlights rather than a specific hardware piece."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "904e4e16ee1a12c3688600080308ac6358a13760ebc2dbb36502565de6dd2946",
+    "suggested_materials": [
+      "dyed cloth"
+    ],
+    "generated": {
+      "family": "103f7b3004ce74de2560201db235fcfa4ff148c297e21cc9bf2ace145c284740",
+      "materials": "576ca98d9b0d58d95502476240edf70fee354a8049d3c4a537e29eb817d3d74c",
+      "identity": "7d6943979f6fc660fa8c913e17d7d9b95fe67ab9caf4fcd22954f95b0524f900",
+      "art_direction": "78b5b225006079552545981a0cbda006ebe29c8ba2be19d161460bbe0234923f",
+      "preserve": "4c4881914717c3fe9a0eb56003015c2535ade493bbefa85abe39dee34cd6de62",
+      "avoid": "01e428632bbce6c3aadc5c31e8c08d27a645bd9516c67c8e105cabf5a3a569d6",
+      "faces": "938266b5c62388406a89fd5c1ea9b63c81075ab7a657b9402d7d9f03637c50ae",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "034b0e3116789f21a126175bf6857bb8d7ca707aee368fa9bfb7718c9d8ea1b1"
+    }
+  }
+}

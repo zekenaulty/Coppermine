@@ -1,0 +1,55 @@
+{
+  "asset": "coppermine:item/washed_iron_grain_pile",
+  "name": "Pile of Washed Iron Grains",
+  "family": "items.materials",
+  "materials": [
+    "iron",
+    "stone"
+  ],
+  "identity": "A small loose pile of washed iron grains, mounded into a low rounded heap with an irregular pointed crest and scattered pebble-like edges. It reads as a single inventory scoop of metallic granules, not a container or tool.",
+  "art_direction": {
+    "composition": "Build the pile from chunky faceted grains packed into a compact mound, with a few brighter exposed chips catching the top light and darker gaps tucked between clusters. Keep the silhouette asymmetrical and slightly stepped so it still feels like loose material rather than a solid lump.",
+    "palette": "Cool grey iron with pale silvery highlights, soft charcoal shadows, and a few muted warm-cream specks in the washed metal. Overall it should sit in a restrained mineral range, with gentle contrast and no colorful tinting.",
+    "details": "Use crisp little facet breaks and small dark seams between grains, with the brightest faces concentrated on the upper-left and central ridges. Let the lower edges dissolve into scattered darker fragments so the pile feels granular and sifting.",
+    "character": "Practical, cleanly washed, and slightly heavy-looking, like refined ore ready for processing. The mood should be utilitarian and tidy rather than dirty or rusty.",
+    "surface_treatment": "Paint the grains as matte iron pieces with a faintly brushed, mineral-clean sheen, not glossy metal.",
+    "shape_language": "Keep the mound compact and low, with a few larger grains interrupting the rhythm so the heap feels hand-sorted."
+  },
+  "preserve": [
+    "A single centered pile of iron grains with no container, handle, or other added hardware.",
+    "Loose mound silhouette with a pointed top and uneven skirt of grains around the base.",
+    "Transparent background around the object."
+  ],
+  "avoid": [
+    "Rust, orange corrosion, or dirty earth clinging to the metal.",
+    "Any woven bag, bowl, tray, or other vessel.",
+    "Smooth ingot-like form or a perfectly symmetrical stack."
+  ],
+  "faces": {
+    "coppermine:item/washed_iron_grain_pile": {
+      "part": "The whole inventory sprite of the grain pile.",
+      "direction": "Front view of the entire mound, showing layered iron grains packed into a compact heap with bright top facets and darker tucked-in shadows."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "6de896c650a45c2ac0d3342b89b080057a5bf6c034701de7e7d16002c509e1d5",
+    "suggested_materials": [],
+    "generated": {
+      "family": "e88d53dd0f2c744db39f1e1f78b4f431256ef1acdae1b6a531a5ed8beca21e29",
+      "materials": "a6040a665e854a8b47804b55a5be3c911f7c82b01fa763d3e8c5a9fd7b0a3d90",
+      "identity": "d51e7e621c1aa9cf1784c71989db7b3736d63dd5139a904aa5bdb4bf19940b16",
+      "art_direction": "02492c6508f52cab73ac4569c60b91480790c2f3a1e7005239c6d673bfed248b",
+      "preserve": "95307b4950ccc2f71c2ab19c6bf09cf9cb85bb20862642c484f424a4ceab7f7f",
+      "avoid": "2cd570c68e7939e891eadd85471ed8b67fa76117e247bb1d2bc9864411efa082",
+      "faces": "1901e7e40aa465c8dabe95eefc3f73090a95b8787a5fbbea4487f3e24cd48756",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

@@ -1,0 +1,58 @@
+{
+  "asset": "create:block/mixer_head",
+  "name": "Mixer Head",
+  "family": "machinery.create",
+  "materials": [
+    "andesite_alloy",
+    "iron"
+  ],
+  "identity": "A compact Create mixer head: a square wire frame with a central vertical spindle, plus a small top base/cap where it mounts. The sprite is an atlas with separate regions for the outer mixer wire, the pole base on top, and the mixer center on the vertical faces and bottom.",
+  "art_direction": {
+    "composition": "Build it as a compact mechanical head with a pale alloy frame around a darker iron core, keeping the square silhouette and the narrow central shaft. Use chunky chamfers and crisp edge wear, with the center reading as the active rotating part.",
+    "palette": "Cool pale grey-green alloy against graphite iron, with brighter worn edges and restrained dark creases in the overlaps. Keep the overall look muted and industrial, with only small highlights to separate the parts.",
+    "details": "The outer wire should read as a squared loop with strong corner turns and even thickness, while the center is a straight vertical post that occupies the middle strip. The top region is a shallow mount cap, slightly broader than the shaft, and the lower square shows the end of the mixer center.",
+    "character": "Tough, precise and hand-machined, like a workshop component built to endure constant torque. It should feel engineered rather than decorative.",
+    "surface_treatment": "Add subtle polishing on the touch points and tiny chips on exposed edges, but keep the faces flat and readable.",
+    "value_structure": "Make the outer frame lighter than the center so the shaft stands out clearly at a glance."
+  },
+  "preserve": [
+    "Square mixer head silhouette with a hollow-looking outer wire frame.",
+    "Central vertical mixer center running through the middle of the sprite.",
+    "Separate top mounting area and lower end region as distinct atlas parts.",
+    "No added openings, ports, handles or extra fittings."
+  ],
+  "avoid": [
+    "Rounded or organic forms that break the mechanical square profile.",
+    "Anything that reads as a full machine body rather than a single head component.",
+    "Decorative markings, labels, or unrelated attachments."
+  ],
+  "faces": {
+    "create:block/mixer_head": {
+      "part": "outer mixer wire",
+      "direction": "A square alloy frame in pale grey-green, with darker inner edge shading and a few crisp chamfers at the corners; it reads as the surrounding wire loop on the side faces."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "d13aa406acea128edb664d629bbd71621ecc3d33309c6e5cc04d240ac4ad4ed7",
+    "suggested_materials": [
+      "pale steel"
+    ],
+    "generated": {
+      "family": "61fc734af76956d332587ffa16d1e4a9541cfec0fa2f5eff9505e5b03370f584",
+      "materials": "f7f7c596788a6897b17feafd1abd98007a26765e57739f8948dbb4281a8d3580",
+      "identity": "a1fefda924d1555aee0abef52b9e4212955c3d735cb8b99505606090e161990f",
+      "art_direction": "862078043c81625a28a390f576855d8796ceb3c644d145e3d0cd20daab2222c3",
+      "preserve": "a2085e006ee99aa25e57e3d3e2574bf344a7cd8a136125ce58c79d5a212f076d",
+      "avoid": "f907cc7c54b498566b3159819b1a6ca6818f1aab9ace324e3f9b5b045d6f2df5",
+      "faces": "ca7ff7b9d258b2ea125abcdba9828472ea2329385c07526cb21a8588f533de8a",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

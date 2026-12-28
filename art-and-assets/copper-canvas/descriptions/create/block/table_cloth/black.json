@@ -1,0 +1,62 @@
+{
+  "asset": "create:block/table_cloth/black",
+  "name": "Black",
+  "family": "architecture.cloth",
+  "materials": [
+    "wool",
+    "stained_timber",
+    "iron"
+  ],
+  "identity": "A black draped table cloth for a Create worktable, hanging over the top and all four sides with an open center and visible underside, plus thin hanging strip details along the lower edge. The sprite also includes narrow support/trim regions at the sides and a separate small top cap strip, all laid out as an atlas for the cloth model.",
+  "art_direction": {
+    "composition": "A square checkered cloth in dark teal-black tones, with the top surface centered around a woven grid and the side drop rendered as a darker hanging band. Keep the silhouette soft and fabric-like, with the lower edge ending in a short row of hanging tabs.",
+    "palette": "Deep blackened teal, muted blue-green shadows, and small pale ivory highlights at the weave intersections, with a cool grey underside strip. Use restrained contrast so the cloth reads as dark but patterned rather than flat black.",
+    "details": "Paint the top as a tight woven checker with slightly uneven squares and tiny luminous knots at the grid crossings. The hanging edges should read as layered fabric folds with a few pale seam accents and a subtle worn trim along the bottom.",
+    "character": "Quiet, utilitarian, and a little workshop-faded, like a sturdy cloth that has absorbed soot, oil, and years of use without losing its neat weave.",
+    "surface_rhythm": "Let the check pattern stay regular enough to read at a glance, but vary the squares slightly so it feels hand-painted rather than tiled.",
+    "edge_treatment": "Use darker overlap lines where the cloth folds under itself, with small soft highlights on the exposed ridges and no hard glossy sheen."
+  },
+  "preserve": [
+    "Square cloth model with open center on top and draped sides",
+    "Separate atlas regions for top, underside, side faces, narrow side strips, and a small top cap strip",
+    "Short dangling tabs along the lower edge",
+    "Overall black cloth identity and compact worktable fit"
+  ],
+  "avoid": [
+    "Adding seams, buckles, ties, or embroidery not present in the sprite",
+    "Turning the cloth into a solid block or adding a pattern larger than the original weave",
+    "Adding openings, pockets, or hardware"
+  ],
+  "faces": {
+    "create:block/table_cloth/black": {
+      "part": "top surface",
+      "direction": "A woven dark checker of square cloth panels with small pale nodes at the intersections, reading as the main table covering from above.",
+      "kind": "guided"
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The tiny side strip regions may be trim or thickness guides rather than visible decorative parts."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "ee13a18e98bcbc34ca816184cce0a8b2a46e7b50053502b5e5ce166863abe182",
+    "suggested_materials": [
+      "black cloth"
+    ],
+    "generated": {
+      "family": "241630097185f43f9b116f6d3405095cbc80d5be595ddac1fa8448d392bc3266",
+      "materials": "c32703be471dff045e1e39b1716c0a0e2c7b3362737fdaa8552fd2dfeaa0167a",
+      "identity": "1164343dd154e4f7b923d4a781ade14556c90af9826adf12ae11a1a71540cdca",
+      "art_direction": "c3083bc345206fc196ddd57fd0f9c779d4e9710e8e49c546cdec7923c61f939d",
+      "preserve": "ad353095c46fb1e1e102d34ee6e35008f1fa5474a5e7d9e6017e1ce1b5e022a1",
+      "avoid": "3c21feefe1a09e8483598674fe207a55822632bd0caa25e43bb582e738c8cf3a",
+      "faces": "1e43526a4d32b4a239e6a263b7563b0cad71ab63d2a68fb5b6c91197161f120f",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "fb621e7fd9021e6f819d983d5a7dd62cea9d9c7edbcf44206a08ec23fe4b88ca"
+    }
+  }
+}

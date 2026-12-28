@@ -1,0 +1,55 @@
+{
+  "asset": "create:block/ladder_brass",
+  "name": "Ladder Brass",
+  "family": "architecture.metal",
+  "materials": [
+    "brass"
+  ],
+  "identity": "A brass ladder rung section: a vertical ladder strip with three horizontal rungs, centered in a transparent square. The ladder body is the only opaque shape, with the side rails implied by the repeated horizontal bar ends.",
+  "art_direction": {
+    "composition": "Keep the ladder as a narrow vertical strip with evenly spaced horizontal rungs and clear empty space around it. Paint it as a flat, readable metal utility piece with simple structural rhythm and no extra fittings.",
+    "palette": "Warm brass gold with slightly darker brown-gold in the recessed middle spans and brighter yellow-gold at the exposed ends. Use subtle worn highlights and a few muted shadows, keeping the silhouette crisp against transparency.",
+    "details": "Each rung reads as a smooth brass bar with a darker central band and brighter caps where the light catches the ends. The gaps between rungs stay fully transparent, and the overall form should feel thin, functional, and neatly machined.",
+    "character": "Practical and polished, like a compact workshop access ladder made from bright brass stock. It should feel sturdy but elegant, with a clean mechanical regularity rather than rustic roughness.",
+    "surface_finish": "Use soft metallic shading with restrained edge gleam and tiny wear along the bar edges only.",
+    "readability": "Preserve the ladder’s vertical strip silhouette and the repeated rung spacing exactly."
+  },
+  "preserve": [
+    "One narrow vertical ladder strip centered in the sprite.",
+    "Three horizontal rungs with consistent spacing.",
+    "Transparent empty background around the ladder.",
+    "No added hooks, bolts, side frames, or openings."
+  ],
+  "avoid": [
+    "Wood grain or plank seams.",
+    "Extra ladders, decorative braces, or attached supports.",
+    "Perspective, background, or cast shadow beyond the object."
+  ],
+  "faces": {
+    "create:block/ladder_brass": {
+      "part": "ladder backface and north-facing strip",
+      "direction": "A slim brass ladder segment with three horizontal rungs crossing a vertical strip, the rung ends showing brighter brass caps and the middle spans in a darker brown-gold. The opaque area forms a simple utility ladder silhouette, with open transparent gaps between the rungs and no extra hardware."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "0f7cd067fc818972d7ad5413f4594595288a46dd0d94b38776313d7093f8b18e",
+    "suggested_materials": [],
+    "generated": {
+      "family": "23e1e3d8a77796d09f8c1cee376379cdc5aad19d13283131117c67701db738ed",
+      "materials": "8e17127ace5be44abcf90870ed40934c3e5f85ecca742b29004be4ab85bfca07",
+      "identity": "e492a9016c10cd2fb9aecf9e1b3f1fdd9c4fea5aba88cbebb70ea24a679e1787",
+      "art_direction": "3a68a27728edb76b31a716cea44791347d6dea49f925caf55e9452bbd03d8e6a",
+      "preserve": "ee9f97e192654f5a9914a5cae3be2e56977fd77d9d10834d0abf49763809f5c1",
+      "avoid": "5d6af987d6ca1673dc3d1092c3dcdc6f3e83f7b743bd3d89531b595d5af47284",
+      "faces": "ed1f627bcf1c2bd25bdd769d611e46e992e8865c66aa084df678225119ce2c05",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

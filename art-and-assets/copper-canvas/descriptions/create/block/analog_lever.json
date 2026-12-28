@@ -1,0 +1,61 @@
+{
+  "asset": "create:block/analog_lever",
+  "name": "Analog Lever",
+  "family": "machinery.create",
+  "materials": [
+    "honey_oak",
+    "forged_iron",
+    "iron"
+  ],
+  "identity": "A create-style analog lever: a wall-mounted wooden base block with a short metal switch and a separate lower indicator strip. The lever reads as a compact control with the handle projecting from the top of the housing and the thin indicator band sitting across the lower front.",
+  "art_direction": {
+    "composition": "A chunky rectangular timber housing with a darker inset center and a narrow metal neck beneath the handle opening. The silhouette stays boxy and utilitarian, with the lever shaft centered and the indicator band cleanly separated across the lower front.",
+    "palette": "Warm honey-brown wood, deep brown shadowed recesses, and cool grey iron and forged iron for the working parts. Keep the palette muted and engineered, with small bright wear marks on edges and a slightly darker seam language around the inset.",
+    "details": "The wood should show broad grain and a few darker structural bands, while the metal parts stay flat and mechanical with crisp edges. The lower strip is a distinct status element rather than decoration, painted as a slim horizontal band with pale grey highlights.",
+    "character": "Functional and workshop-made, with a hand-built clockwork feel rather than a simple rustic switch. It should feel precise, sturdy, and readable at a glance.",
+    "wear": "Put the brightest wear only on the touched rim and the lever shaft, leaving the surrounding wood more matte and quieter.",
+    "model_reading": "Keep the top handle clearly separate from the body and make the lower indicator strip visually thinner and more clinical than the rest."
+  },
+  "preserve": [
+    "One compact lever assembly with a wooden block body, a centered upper handle, and a narrow lower indicator area.",
+    "The front-facing layout of the block and the clear separation between the upper wooden housing and the lower metal band.",
+    "No extra ports, sockets, hinges, labels, or openings beyond the original lever structure."
+  ],
+  "avoid": [
+    "Do not turn the indicator strip into a window, gauge face, or decorative panel.",
+    "Do not add bolts, screws, or mechanical fittings that are not implied by the sprite."
+  ],
+  "faces": {
+    "create:block/analog_lever": {
+      "part": "part up",
+      "direction": "The upper portion of the housing: a broad honey-oak block with a dark recessed center and a brown underside lip, painted as the lever's top body and collar area."
+    }
+  },
+  "shared": [
+    "minecraft:block/lever"
+  ],
+  "uncertain": [
+    "The exact function of the lower strip is unclear from the sprite; treat it as an integrated indicator component, not a separate device."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "e1789e47899b586ae9bb8b2b6b821d032a7f55fb065101ccd8d3833d5f3a9473",
+    "suggested_materials": [
+      "copper"
+    ],
+    "generated": {
+      "family": "61fc734af76956d332587ffa16d1e4a9541cfec0fa2f5eff9505e5b03370f584",
+      "materials": "38e3aec01d5a21321b4f255bdb34e4da48878b7080821ec8c5cef45e29bbcbf5",
+      "identity": "08392fffc96bc32065a7301972e50f7beb3322dd770e24b894a07083959fbe08",
+      "art_direction": "efe5fab0a9602fde2e51733a4a53cd73ba1fa74d6e92dc71b9065a4f2c51eb83",
+      "preserve": "ec78a40a2921ff0af1226d4be58bf46b37fea31c5555348a9d816965344a0221",
+      "avoid": "01273b270aaa227063105ff485f4510fae35f703b05f96ebeb80bdeb481429b2",
+      "faces": "7322eea574aa740488ab0505927a1017474384a71122e2fb20ec4ccc26d97233",
+      "shared": "2d0bca161cd5007b3ddc30af8fe66f3488058e1cdf243b6e7ae83781df315849",
+      "uncertain": "7d76529cfff127fe375140f24c3481f86928b3e64f0d639260a464da7212563d"
+    }
+  }
+}

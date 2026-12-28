@@ -1,0 +1,57 @@
+{
+  "asset": "minecraft:block/brown_mushroom",
+  "name": "Brown Mushroom",
+  "family": "flora.plants",
+  "materials": [
+    "organic"
+  ],
+  "identity": "A small brown mushroom with a rounded cap, a short central stem, and a slightly darker underside where the cap overhangs the stalk. The sprite is a single cut-out plant silhouette, with no pot, soil, or extra parts.",
+  "art_direction": {
+    "composition": "Paint the mushroom as a compact, softly asymmetrical cap over a narrow stem, with the cap widest near the top and the stem centered beneath it. Keep the silhouette simple and readable against empty space.",
+    "palette": "Use warm tan and cocoa browns with a muted beige stem, plus a darker brown for the underside and shadowed cap edge. Keep the tones earthy, modest, and slightly moist rather than bright.",
+    "details": "The cap should read as a flat, slightly domed form with a few darker irregular patches and a thicker dark rim beneath the overhang. The stem is straight and simple, tapering only a little toward the base, with a small contact shadow where it meets the cap.",
+    "character": "Naturalistic and humble, like a woodland foraging mushroom rendered with calm, hand-painted restraint. It should feel soft and organic rather than cute or stylized.",
+    "shading": "Group the shading into a couple of bold, clean shadow shapes under the cap and along one side of the stem, leaving the top planes lighter.",
+    "edge_treatment": "Keep the outer contour crisp and slightly uneven, as if the cap edge is organic and fragile, not geometric."
+  },
+  "preserve": [
+    "Single brown mushroom silhouette with rounded cap and short stem.",
+    "Cap overhangs the stem, leaving a darker underside visible.",
+    "No extra leaves, roots, pot, ground, or decorative markings.",
+    "Transparent background around the mushroom shape."
+  ],
+  "avoid": [
+    "Do not add gills as a separate visible structure beyond the simple dark underside already implied.",
+    "Do not turn it into a cluster or add multiple mushrooms.",
+    "Do not introduce a stem ring, dirt mound, or other features not present in the sprite."
+  ],
+  "faces": {
+    "minecraft:block/brown_mushroom": {
+      "part": "full sprite",
+      "direction": "A single small mushroom drawn as one cut-out object: a rounded brown cap with a darker underside and a short centered stem, all isolated on transparency."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "14e2ade8cb1c2cd9f92aa2b3dc96510d2f88c81d82b7be3877e3522eb296f222",
+    "suggested_materials": [
+      "mushroom_flesh"
+    ],
+    "generated": {
+      "family": "f617b09d96a69b974775be3dbff4764fd6d54f7767c4fa8844dab519b1f83f4d",
+      "materials": "2ad15e2361d7e15e21eea0c46223c7ed112e77afa6196affed26e0d8bd363dc7",
+      "identity": "5330ca55f8a9725d12de33b0ea135effa231902c6bd18633ff66afca2bc95539",
+      "art_direction": "ab1c121db276167f16a885569f4e80847060ba45041d851c4f3d20eb3d86eeea",
+      "preserve": "fb9a7112147fe5ac3f7ae3d162100304f2e4351c662144e10a4cd776739e0fb0",
+      "avoid": "20b448a3dc09b8a5b499845b13db9267f0c6197bb96f3db4312c30686ca1a0a7",
+      "faces": "28925819fc416fc13e8e70a19fd331bb2a038be1fa46953a1a5860499f9b1fb6",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

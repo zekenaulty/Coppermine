@@ -1,0 +1,59 @@
+{
+  "asset": "coppermine:item/armor/boots/laminate_2",
+  "name": "Laminate 2",
+  "family": "items.wearables",
+  "materials": [
+    "andesite_alloy",
+    "copper"
+  ],
+  "identity": "A single wearable boot texture for the second laminate coppermine armor boot, shown as one cut-out sprite with a small boot-like shape and transparent background.",
+  "art_direction": {
+    "composition": "Keep the boot compact and front-facing in inventory view, with a low cuff and a short foot, and preserve the simple two-part silhouette suggested by the sprite's blocky upper and lower sections. Let the form read clearly at a glance without adding extra straps, buckles, or seams beyond the original shape.",
+    "palette": "Pale alloy grey with a subtle copper accent, using cool matte highlights and a restrained warm metal glint.",
+    "details": "Paint the sprite as a small mechanical boot with a pale laminated shell and a slightly brighter lower foot section, keeping the edges crisp against transparency. The surface should feel plated and engineered, with only minimal shading to separate the upper cuff from the toe and heel mass.",
+    "character": "Compact, utilitarian, and lightly clockwork in character, like a fitted component from a frontier machinist's wardrobe.",
+    "rendering": "Use clean flat shading and a few narrow highlight shapes so the boot reads clearly at small size."
+  },
+  "preserve": [
+    "Single boot item silhouette on transparent background.",
+    "Front-on wearable boot icon layout.",
+    "Simple two-section shape with the upper cuff above the foot.",
+    "No extra openings, laces, or hardware beyond the original silhouette."
+  ],
+  "avoid": [
+    "Adding a second boot or paired footwear.",
+    "Introducing visible stitching, tongue, or large buckles.",
+    "Changing the sprite into a full body item or scene."
+  ],
+  "faces": {
+    "coppermine:item/armor/boots/laminate_2": {
+      "part": "The entire boot icon, including the upper cuff and the lower foot section, as one compact wearable silhouette.",
+      "direction": "Front-on inventory view; paint the upper portion as a pale laminated boot shaft and the lower portion as the sturdier foot, with a subtle distinction between the two masses and no added openings."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The source sprite is extremely minimal, so the exact internal panel layout may be intentionally understated."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "fd3478e51b52177e214f4aac6453f12ea7183b45ede99e122715477e14b94483",
+    "suggested_materials": [
+      "copper-laminate alloy"
+    ],
+    "generated": {
+      "family": "103f7b3004ce74de2560201db235fcfa4ff148c297e21cc9bf2ace145c284740",
+      "materials": "dd50ecfe9dddb2572cd33076b272f1851dfe1718ea3541be113a1ebfa1c6de12",
+      "identity": "988c45926f73c654aea4a3b1b0617dd62c2913e73ad00d21f27a3bad342612b7",
+      "art_direction": "ea919638aa9dc1aa73fb835e5f34daa9a5712d7e9a68eac79124f03b0168734d",
+      "preserve": "ac6a19626065ad8715b14b537e615811b3cdcf0ae0fa110bfab548e82f4324bc",
+      "avoid": "e86d8bc8589fa82727a10a5edb10ea1cb76064881dd28ca36f24562070b6fee8",
+      "faces": "90342457e0eab4c4b6179275344e5dd26093fda0dc6988a65446eab4af416031",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "b5b8d95547166a36355e48f29fb04b9a93e26f7a965acb125fd386277d11d447"
+    }
+  }
+}

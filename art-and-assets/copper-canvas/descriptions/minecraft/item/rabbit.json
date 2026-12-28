@@ -1,0 +1,57 @@
+{
+  "asset": "minecraft:item/rabbit",
+  "name": "Raw Rabbit",
+  "family": "items.food",
+  "materials": [
+    "organic"
+  ],
+  "identity": "A single raw rabbit carcass shown as an inventory item, lying in a compact side-on cluster with the body stretched horizontally and a small hind leg dropping below. The silhouette is irregular and organic, with no added parts beyond the meat shape and a few protruding limbs.",
+  "art_direction": {
+    "composition": "Paint it as a simple raw-game-meat icon with a pale fleshy center, slightly darker pink-beige edges, and one or two heavier shadow masses to separate the leg and shoulder bulges. Keep the form chunky and readable against transparency, with soft cutout contours and no background detail.",
+    "palette": "Use muted rabbit-flesh tones: creamy beige, blush pink, and warm tan shadows, with a touch of cooler peach in the highlights. The image should feel fresh but plain, not glossy, and evenly lit.",
+    "details": "Show the main torso as a rounded slab with a shorter front bump at the left and a lower hindquarter mass at the right. Include the dangling leg shapes exactly as part of the silhouette, with gentle tonal shifts suggesting skin, muscle and fat rather than fur or cooked browning.",
+    "character": "Plain, slightly meaty, and utilitarian, but still cleanly painted with a soft naturalism. It should read instantly as raw rabbit meat in a classic voxel inventory icon.",
+    "edge_treatment": "Use a crisp cutout edge with only minimal antialiasing and no outline, letting the magenta transparency frame the object cleanly."
+  },
+  "preserve": [
+    "Single raw rabbit item silhouette",
+    "Horizontal orientation with body spanning left to right",
+    "Lower leg hanging below the body",
+    "Organic flesh-like shape with no container or added garnish",
+    "Transparent background"
+  ],
+  "avoid": [
+    "Cooked or roasted coloration",
+    "Visible fur texture or fur tufts",
+    "Any bones, guts, or internal anatomy",
+    "Extra props, plates, or packaging",
+    "A symmetrical or stylized whole-rabbit shape"
+  ],
+  "faces": {
+    "minecraft:item/rabbit": {
+      "part": "inventory icon",
+      "direction": "A compact raw rabbit meat silhouette with a broad body mass, a raised shoulder at one end, and a hanging leg below the belly; the sprite shows pale fleshy planes and darker seam-shadows only, with transparent empty space around it."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "59f95a85c78b130c00ec6c8450e5bc1c44abf778387eeda70153d03e5bc7dc7d",
+    "suggested_materials": [],
+    "generated": {
+      "family": "eb328c80b2b4dc64099bf4dd055eb8b728ef6b2b590117e117bea7673a0a96d1",
+      "materials": "2ad15e2361d7e15e21eea0c46223c7ed112e77afa6196affed26e0d8bd363dc7",
+      "identity": "9277c9d1dd9b3d0e93a464be36882d8f7871a297aa3f9e018abd42ad8531e3ae",
+      "art_direction": "d1c8913edb18b318ed9c7057a70d904d99eafd08448cd12414c2ae00a3448b9d",
+      "preserve": "f7644518f8a26f2cb19b6e919c9b09d0a821a7e360eda4ff162965a30f2489fc",
+      "avoid": "2800767d79b30ba91235c4a0bfca5c678f4c54eca53c6140245ffb16ad40dfb4",
+      "faces": "368fff4e7c7f7576115ebbb861248d4f4bc5e71dc9b72c4e3417c89988d52337",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

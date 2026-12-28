@@ -1,0 +1,58 @@
+{
+  "asset": "minecraft:item/netherite_leggings",
+  "name": "Netherite Leggings",
+  "family": "items.wearables",
+  "materials": [
+    "forged_iron"
+  ],
+  "identity": "A pair of front-facing netherite leggings as an inventory icon, shown symmetrically with the waistband at the top and two separated leg tubes descending below. The central crotch opening and the two leg gaps must stay clear, and the silhouette should read immediately as wearable armor.",
+  "art_direction": {
+    "composition": "Blocky armored trousers with a broad top band, a darker central rise, and two sturdy legs tapering slightly toward the cuffs. Keep the clean cut-out between the legs and the solid, compact form of the waist and thighs.",
+    "palette": "Muted charcoal and deep smoke-grey with faint violet-brown undertones, using pale worn edges sparingly for structure. Shadows should sit as bold graphic planes rather than bright highlights.",
+    "details": "Use a heavy forged-metal look with matte panels, slight facet breaks, and small worn edge accents along the outer contours and inner bends. The material should feel dense and heat-blackened, with only minimal sheen on the most exposed edges.",
+    "character": "Reserved, industrial, and almost volcanic in mood, like armor that has endured severe heat and long use. Keep it severe and functional rather than ornate.",
+    "lighting": "Even illumination with only small contact shadows inside the waist recess and between the legs.",
+    "shape_language": "Preserve the simple symmetrical leg silhouette and the rectangular top section without adding straps, buckles, or seams not present in the sprite."
+  },
+  "preserve": [
+    "Front-on leggings silhouette with a flat waistband and two separate leg openings",
+    "Central crotch notch and the clear gap between the legs",
+    "Dark outer edge framing and the compact, blocky armor shape",
+    "Asymmetric shading that suggests volume while staying readable at icon scale"
+  ],
+  "avoid": [
+    "Extra buckles, zippers, rivets, or decorative trim",
+    "Boots, torso armor, or any added attachments below the cuffs",
+    "Round tailoring, cloth folds, or leather stitching",
+    "Any opening or cutout beyond the original leg gaps"
+  ],
+  "faces": {
+    "minecraft:item/netherite_leggings": {
+      "part": "inventory icon body",
+      "direction": "A front-facing pair of armor leggings with a broad waist, a dark central crotch recess, and two straight leg sections separated by a bright magenta cutout background in the source layout. The sprite shows a solid dark armored form with slightly lighter upper panels and heavier dark edging along the outer sides and inner leg bends."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "f7455ff0102ea65d6a37a245f12df226df8d4dc33296b42ca85a5243fbd27625",
+    "suggested_materials": [
+      "netherite"
+    ],
+    "generated": {
+      "family": "103f7b3004ce74de2560201db235fcfa4ff148c297e21cc9bf2ace145c284740",
+      "materials": "2dd9c795d65e460a202a8f58d60957f0708873dcd517ee8baac110e85fc2bfe5",
+      "identity": "0f46adf1a02ba229b62a57a885e8c735e4eab2497b16bc0359a4975c58e7aef0",
+      "art_direction": "47e340f545e2fffac3c62408e8ca071800cd3dc44eb415551a950625e8250227",
+      "preserve": "6818346f96eac7244465df2d70e2db41dee1de3cc3840a21018850fa719e19d7",
+      "avoid": "11f517ee298446217bc2055963b4116a67a02acd064c2f766c07749983e10f99",
+      "faces": "7f02e5d93b61a7e0510ae186dcb9e098f464f871f00307b2bcbc50828653b709",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

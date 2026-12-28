@@ -1,0 +1,55 @@
+{
+  "asset": "minecraft:item/empty_slot_pickaxe",
+  "name": "Empty Slot Pickaxe",
+  "family": "items.tools",
+  "materials": [
+    "forged_iron"
+  ],
+  "identity": "An empty pickaxe-slot icon, showing only the stylised negative-space silhouette where a pickaxe would sit. It is a compact diagonal mark with the tool’s head and handle implied by cut-out blocks, and no extra fittings or decoration.",
+  "art_direction": {
+    "composition": "A simple icon built from chunky stepped voids, with the pickaxe shape reading as a clear cut-out rather than a drawn object. Keep the silhouette crisp, centered, and slightly diagonal with strong angular corners.",
+    "palette": "Use the pack’s magenta transparency as the surround and a flat dark neutral for the cut-out form, with no interior colour detail. The result should read as an empty inventory slot symbol at a glance.",
+    "details": "The sprite is entirely alpha-based, so the important part is the exact empty pickaxe outline and its blocky stepped contour. Preserve the open interior spaces and the compact, recognisable tool silhouette.",
+    "character": "Clean, utilitarian, and icon-like, with a mechanical clerk’s precision rather than a pictorial tool illustration. It should feel like a reserved slot marker for a clockwork inventory.",
+    "edge_treatment": "Keep the contour hard-edged and pixel-straight, with no soft shading or texture noise inside the cut-out shape.",
+    "readability": "Prioritise instant recognition of the pickaxe silhouette over decorative linework; the icon should remain legible at tiny sizes."
+  },
+  "preserve": [
+    "Empty alpha background around the symbol.",
+    "Recognisable pickaxe silhouette formed by stepped cut-out blocks.",
+    "Diagonal inventory-icon orientation and compact proportions."
+  ],
+  "avoid": [
+    "Adding a drawn pickaxe body, metal shine, wood grain, or any internal texture.",
+    "Adding borders, labels, shadows, or extra symbols not present in the sprite."
+  ],
+  "faces": {
+    "minecraft:item/empty_slot_pickaxe": {
+      "part": "inventory icon silhouette",
+      "direction": "A single blocky pickaxe-shaped cut-out with a short handle and angular head, read as an empty slot mark rather than an object illustration."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "32cf0186f9c457ff7082dd10eb617bf3c8b3e53fb13ab4baebd0e0e7fbae6a1d",
+    "suggested_materials": [
+      "transparency"
+    ],
+    "generated": {
+      "family": "1dc3bb4c3611f87f2cc2b447a9844fdf7dea7005da1d7eb0a3de11d7afb17c55",
+      "materials": "2dd9c795d65e460a202a8f58d60957f0708873dcd517ee8baac110e85fc2bfe5",
+      "identity": "18c324850f3cd5f6f49eb556698464015de0aec863a6c5b76c038e7dffc61885",
+      "art_direction": "8bc48370b65eb242df4e3dd48dd6d0c79488d4d0d711f6660c37e916835d67e5",
+      "preserve": "95c6c3281e20960ffbd2d867b9315eef3038e8607f4121910f2e6a528d8d3666",
+      "avoid": "16e8f9431b9a5f784a2efab6e1d8c231e51187cdccfadeaf37690530ec0a238d",
+      "faces": "6f94e04f0564d9f42b697636aaccf99d578c655e87ba4f601e6e99efcbb93bc6",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

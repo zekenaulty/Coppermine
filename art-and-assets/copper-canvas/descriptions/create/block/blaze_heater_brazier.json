@@ -1,0 +1,60 @@
+{
+  "asset": "create:block/blaze_heater_brazier",
+  "name": "Blaze Heater Brazier",
+  "family": "machinery.create",
+  "materials": [
+    "stone",
+    "iron",
+    "netherrack"
+  ],
+  "identity": "A compact Create blaze heater brazier: a square stone-and-metal fire box with a dark open mouth on the front and a separate glowing fuel/heat texture above it. The silhouette is a simple blocky frame with a shallow inset center and no extra fittings beyond the shown rim and supports.",
+  "art_direction": {
+    "composition": "Keep the top fuel tile as a dense ember bed, and the main block as a squared brazier with a recessed front opening. Use crisp chamfers and strong overlap shadows on the frame, while leaving the center readable as a heat chamber.",
+    "palette": "Charcoal grey and soot-black for the body, with dull iron edging and a deep ember-maroon top tile. Let the interior sit darker than the frame, with only restrained warm glows in the fuel area.",
+    "details": "The upper texture is a mottled netherrack-like ember surface, squared off and evenly packed, with no visible hardware. The lower texture reads as a frontal cavity framed by thick dark metal and stone, with a square inset and a slightly lighter inner lip.",
+    "character": "Solid, utilitarian, and furnace-hot, but still tidy and engineered rather than rustic. It should feel like a clockwork heat source built to survive repeated firing.",
+    "surface_finish": "Use matte soot on recessed planes and faint worn sheen only on the most handled edges.",
+    "heat_presence": "Suggest heat through color and inner darkness rather than flame shapes or smoke."
+  },
+  "preserve": [
+    "Two distinct textures: a separate top fuel tile and a main brazier body.",
+    "Front-facing square opening or inset on the lower texture, centered and clearly readable.",
+    "Thick blocky frame around the lower opening, with the silhouette and support tabs kept where the original shows them."
+  ],
+  "avoid": [
+    "Do not add vents, knobs, pipes, chains, or extra openings.",
+    "Do not turn the top tile into a literal flame or lava pool.",
+    "Do not place decoration across the whole object that would hide the simple square form."
+  ],
+  "faces": {
+    "create:block/blaze_heater_brazier": {
+      "part": "top face",
+      "direction": "upper tile"
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "Whether the top tile represents blaze fuel, a hot cap, or an active ember block; keep it as a dark red heat-texture either way."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "11aded3a4ac6c6bcb1cfb9c2b7ffab373a6cdf944ed3203a925f9d084cb2d2f2",
+    "suggested_materials": [
+      "charcoal_iron"
+    ],
+    "generated": {
+      "family": "61fc734af76956d332587ffa16d1e4a9541cfec0fa2f5eff9505e5b03370f584",
+      "materials": "b737d079b2243619819b2264b735102bdcee2b1258cf5376234012ef53258fd3",
+      "identity": "195286ac26bafe021d6d67b441d2d158909518d4db66da6d78773b98304c387e",
+      "art_direction": "1c9d78b0b5e82d85154ca225484643637dbb24f7e1fc8f2457b72cce1f6c6b4e",
+      "preserve": "a4653a312eaf2430b0472042f30c974f8cd7e79e190c5ead7dcf43c0ce493f8d",
+      "avoid": "5e72358ecf5c5f203dfa04d6b5311208e6b2a47af088903d12c6cfeeeac61a17",
+      "faces": "7abb1b23ec93afc9bae8b05c33340c01786e0b858ee6c5559cfb00e125bb658f",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "fb5da3aa37542997e4c39a96a09374d03f707c3c8ba5dc3af1c25bbeab66535f"
+    }
+  }
+}

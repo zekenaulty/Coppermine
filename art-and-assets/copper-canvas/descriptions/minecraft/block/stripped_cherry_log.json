@@ -1,0 +1,69 @@
+{
+  "asset": "minecraft:block/stripped_cherry_log",
+  "name": "Stripped Cherry Log",
+  "family": "flora.wood",
+  "materials": [
+    "organic"
+  ],
+  "identity": "A stripped cherry log: a clean cylindrical trunk block with smooth pale pink cherry wood on the long sides and a simple circular cut end on the top and bottom. It reads as a log with no bark, no knots, and no extra fittings or openings.",
+  "art_direction": {
+    "composition": "Use a single soft cherry-wood body with broad, calm planes and gentle tonal variation. Keep the long face as smooth stripped grain, while the end face shows concentric growth rings centered in a square-cut silhouette.",
+    "palette": "Warm blush pink and peach wood tones with slightly deeper salmon shadows, plus a lighter creamy ring band on the cut end. Keep the contrast subtle and even, with only modest darkening at overlaps and the center ring.",
+    "details": "The side texture is an even stripped surface with faint horizontal grain and a softly mottled hand-finished feel. The end texture shows a centered ring pattern: a pale outer square, then nested square-like rings stepping inward to a small central core.",
+    "character": "Freshly stripped and neatly prepared, with a gentle handcrafted look rather than a rough felled-trunk feel. It should feel smooth, warm, and lightly polished by the tool rather than glossy.",
+    "surface_treatment": "Let the long side stay quiet and nearly motif-free, with only fine wood grain and subtle painterly variation.",
+    "end_grain": "Emphasize the concentric rings as the main recognizer on the cut face, keeping them clean, centered, and softly squared by the blocky format."
+  },
+  "preserve": [
+    "Long side remains a stripped log surface with no bark and no openings.",
+    "Top and bottom share the cut-end look with concentric growth rings centered in the square face.",
+    "Overall silhouette must still read unmistakably as a log block laid upright or sideways in the game.",
+    "No added hardware, joints, labels, or decorative carving."
+  ],
+  "avoid": [
+    "Bark texture or rough outer ridges.",
+    "Any holes, sockets, hinges, or seams that imply a crafted container.",
+    "Strong knots, checks, or dramatic cracks that would change the stripped-log read."
+  ],
+  "faces": {
+    "minecraft:block/stripped_cherry_log": {
+      "part": "long side strip",
+      "direction": "A smooth pale cherry-wood side with soft horizontal grain, faint tonal bands, and no bark; paint it as a continuous stripped trunk surface with gentle rounded shading.",
+      "avoid": [
+        "A sawn end, growth rings, ring-shaped knots or a cap at the top or bottom: this face is the trunk's length, edge to edge, and stacks seamlessly with the block above and below",
+        "Any magenta or pink that is not the wood's own colour: this texture is solid with no empty space"
+      ],
+      "alone": true,
+      "preserve": [
+        "Smooth stripped grain painted from scratch along the guide's light and dark stripes, with painted, irregular edges, never square blocks"
+      ]
+    },
+    "minecraft:block/stripped_cherry_log_top": {
+      "part": "cut end grain",
+      "direction": "A square cut face with a centered circular-growth-ring pattern, pale outer wood and nested rings stepping inward to a small middle core; keep the rings crisp but softly painted."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "c5b1387ddd08a4736757cdbe3d7cc521ea3920fc64c604247fc9d2c7ea213999",
+    "suggested_materials": [
+      "cherry_wood"
+    ],
+    "generated": {
+      "family": "ea3afdc24acc2ee25cfee65326aef519bae973def88e73a648e26d689b60ea40",
+      "materials": "2ad15e2361d7e15e21eea0c46223c7ed112e77afa6196affed26e0d8bd363dc7",
+      "identity": "3c6d45f60c0c2c1f1d628bd1138f5c23a0b5c467bbec20611000ce5dded8ba32",
+      "art_direction": "afcc116a968bab953377c1c12533ada1afe19af65a0e40435f3d02dfb8d8ef15",
+      "preserve": "8807eaab9acf1ea3d2df14705e5567cf3bc7bd71d659b8cea5c50b373b02742f",
+      "avoid": "4e9ba94a5f596c58047d91eb6afe2bc5aa565bc9675ec86f1e3f0381a7232a2f",
+      "faces": "f1ded37964efae8e07ce0dfd42f594072b01c843c2865c9d3e8e1b4e7aa94249",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

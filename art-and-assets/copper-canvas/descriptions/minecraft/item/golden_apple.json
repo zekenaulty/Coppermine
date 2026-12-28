@@ -1,0 +1,58 @@
+{
+  "asset": "minecraft:item/golden_apple",
+  "name": "Golden Apple",
+  "family": "items.food",
+  "materials": [
+    "gold",
+    "bark"
+  ],
+  "identity": "A single gilded apple icon, rounded and slightly asymmetrical, with a short brown stem and a small pale highlight on the upper left shoulder. It reads clearly as one fruit with no cut surface, no leaf, and no separate container or handle.",
+  "art_direction": {
+    "composition": "Paint it as a compact hand-sized fruit with a near-circular silhouette, softly faceted gold flesh, and a darker brown crown around the stem and lower rim. Keep the volume centered and simple, with one bright highlight and a few angular shadow planes to suggest polished weight.",
+    "palette": "Rich yellow gold with amber mids and deeper ochre shading, plus a small creamy highlight and a warm brown stem and edge accents.",
+    "details": "Use chunky but controlled shading so the apple feels lustrous rather than metallic, with subtle facet breaks instead of smooth gradients. The stem should be a small vertical brown nub, and the apple body should remain the dominant shape with only gentle surface variation.",
+    "character": "Regal, enchanted, and appetising, like a precious orchard fruit turned into a treasure object.",
+    "lighting": "Keep the highlight compact and high on the left side, with the lower half and underside turning to warmer amber shadow.",
+    "silhouette": "Preserve the rounded apple outline and slight irregularity; avoid making it perfectly circular or too jewel-like."
+  },
+  "preserve": [
+    "Single apple icon only.",
+    "Short brown stem at the top.",
+    "Small pale highlight near the upper left.",
+    "Overall rounded apple silhouette with no leaf or bite marks."
+  ],
+  "avoid": [
+    "Leaves, bite marks, seeds, or a separate core.",
+    "A metallic ingot shape or faceted gem look.",
+    "Extra garnish, stem clusters, or a basket/container."
+  ],
+  "faces": {
+    "minecraft:item/golden_apple": {
+      "part": "whole fruit icon",
+      "direction": "A rounded golden apple body fills the sprite, with a short brown stem rising from the top and a pale highlight on the upper left shoulder. The lower edge is darker and the sides are shaded with warm amber planes to give a plump, glossy fruit form."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "17819787ab80165e3d658a692c822c85ef788f2b6aa7919dd0be81fbf41ba755",
+    "suggested_materials": [
+      "None"
+    ],
+    "generated": {
+      "family": "eb328c80b2b4dc64099bf4dd055eb8b728ef6b2b590117e117bea7673a0a96d1",
+      "materials": "4f010d18407ef82c3d3565502adb9f29ae37424fdcb593e484088ed0812feb0d",
+      "identity": "4ada0f313144d4205b45247a1104db8a8f08a2a226a54fd0a4d9ab12f2a0d84e",
+      "art_direction": "d7d6871b5cfa3294b27811e8dbc7d3689f665ae9fbcf9b77b5f79ae7428cba46",
+      "preserve": "0f1ccd30145b02b67e2e6613f0eaf2d176856c5b9e27912d1ab13f41a2449e23",
+      "avoid": "5dd4a7c50021d072b1b4a37c155142c3ace4936d8b65c0d7d03de133c7ca077e",
+      "faces": "f79dea576ec781d968dce657aef6111f6ab9ed2928cf588b5449b23c96135bf1",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}
