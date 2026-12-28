@@ -31,6 +31,7 @@ import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 import net.neoforged.neoforge.items.IItemHandler;
 import net.neoforged.neoforge.items.ItemStackHandler;
+import net.neoforged.neoforge.items.wrapper.InvWrapper;
 
 /** Exercise the real transfer callers against placed, fitted chests and barrels. */
 @GameTestHolder("coppermine")
@@ -110,6 +111,7 @@ public final class TieredStorageIOGameTests {
     @GameTest(template = "test_room", batch = "tiered_matrix_io")
     public static void matrixOnlyLivePortCanMoveStock(GameTestHelper h) {
         var store = place(h, true);
+        ordinaryLifetime(h, store);
         store.setItem(0, copper(3));
         var old = port(h, store, Direction.UP);
         fit(h, store);
@@ -134,6 +136,46 @@ public final class TieredStorageIOGameTests {
                 "new port could not reach the upgraded stock");
         golemPayout(h);
         h.succeed();
+    }
+
+    private static void ordinaryLifetime(GameTestHelper h, TieredStorageEntity store) {
+        var level = h.getLevel();
+        var pos = store.getBlockPos();
+        var ordinary = port(h, store, Direction.WEST);
+        var foreign = new InvWrapper(store) {};
+        h.assertTrue(ordinary instanceof TieredStoragePort.Ordinary
+                && ordinary.getSlotLimit(1) == new InvWrapper(store).getSlotLimit(1)
+                && ordinary.isItemValid(1, copper(1)) && ordinary.insertItem(1, copper(63), true).isEmpty()
+                && store.isEmpty() && ordinary.insertItem(1, copper(63), false).isEmpty()
+                && ItemStack.matches(ordinary.insertItem(1, copper(2), true), copper(1))
+                && ItemStack.matches(ordinary.extractItem(1, 64, true), copper(63))
+                && ItemStack.matches(store.getItem(1), copper(63))
+                && ItemStack.matches(ordinary.extractItem(1, 64, false), copper(63)) && store.isEmpty(),
+                "ordinary port changed slot semantics");
+        h.assertTrue(ConduitItemRouting.Space.inspect(level, pos, ordinary, List.of()) != null
+                && ConduitItemRouting.Space.inspect(level, pos, foreign, List.of()) == null,
+                "only known ordinary handlers can use the native shortcut");
+        fit(h, store);
+        var deep = port(h, store, Direction.UP);
+        h.assertTrue(ConduitItemRouting.Space.inspect(level, pos, deep, List.of()) == null
+                && ConduitItemRouting.Space.inspect(level, pos, new InvWrapper(store), List.of()) == null,
+                "fitted blocks cannot use the ordinary shortcut");
+        h.assertTrue(!store.refund().isEmpty(), "empty final refund");
+        var next = port(h, store, Direction.UP);
+        ((InvWrapper) ordinary).setStackInSlot(0, copper(1));
+        h.assertTrue(store.isEmpty() && !ordinary.equals(next) && ordinary.getSlots() == 0 && deep.getSlots() == 0
+                && ConduitItemRouting.Space.inspect(level, pos, next, List.of()) != null
+                && ConduitItemRouting.Space.inspect(level, pos, ordinary, List.of()) == null
+                && ItemStack.matches(ordinary.insertItem(0, copper(1), false), copper(1))
+                && ItemStack.matches(deep.insertItem(0, copper(1), false), copper(1))
+                && next.insertItem(0, copper(1), false).isEmpty() && ordinary.extractItem(0, 1, false).isEmpty(),
+                "a stale handler revived after refund");
+        fit(h, store);
+        var refitted = port(h, store, Direction.NORTH);
+        h.assertTrue(next.getSlots() == 0 && deep.getSlots() == 0 && deep.extractItem(0, 1, false).isEmpty()
+                && ItemStack.matches(deep.insertItem(0, copper(1), false), copper(1))
+                && ItemStack.matches(refitted.extractItem(0, 1, false), copper(1)) && !store.refund().isEmpty(),
+                "refitting revived an old port or lost the payment");
     }
 
     /** Exercise the tagged-store planner directly. Do not change which blocks a golem can reach. */

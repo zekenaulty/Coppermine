@@ -19,8 +19,47 @@ public final class TieredStoragePort implements IItemHandler {
 
     static IItemHandler of(TieredStorageEntity storage) {
         if (!storage.available()) return null;
-        if (!storage.protectedStock()) return new InvWrapper(storage);
+        if (!storage.protectedStock()) return new Ordinary(storage);
         return storage.stock() == null ? null : new TieredStoragePort(storage);
+    }
+
+    /** Preserve InvWrapper semantics while unfitted. A refund cannot revive a pre-fit handle. */
+    static final class Ordinary extends InvWrapper {
+        private final TieredStorageEntity storage;
+        private final long lifetime;
+
+        private Ordinary(TieredStorageEntity storage) {
+            super(storage);
+            this.storage = storage;
+            this.lifetime = storage.galleryLifetime();
+        }
+
+        boolean live() {
+            return lifetime == storage.galleryLifetime() && !storage.protectedStock() && storage.available();
+        }
+
+        @Override public boolean equals(Object other) {
+            return other instanceof Ordinary raw && storage == raw.storage && lifetime == raw.lifetime;
+        }
+        @Override public int hashCode() { return 31 * storage.hashCode() + Long.hashCode(lifetime); }
+
+        @Override public int getSlots() { return live() ? super.getSlots() : 0; }
+        @Override public int getSlotLimit(int slot) { return live() ? super.getSlotLimit(slot) : 0; }
+        @Override public boolean isItemValid(int slot, ItemStack stack) {
+            return live() && super.isItemValid(slot, stack);
+        }
+        @Override public ItemStack getStackInSlot(int slot) {
+            return live() ? super.getStackInSlot(slot) : ItemStack.EMPTY;
+        }
+        @Override public void setStackInSlot(int slot, ItemStack stack) {
+            if (live()) super.setStackInSlot(slot, stack);
+        }
+        @Override public ItemStack insertItem(int slot, ItemStack stack, boolean simulate) {
+            return live() ? super.insertItem(slot, stack, simulate) : stack;
+        }
+        @Override public ItemStack extractItem(int slot, int amount, boolean simulate) {
+            return live() ? super.extractItem(slot, amount, simulate) : ItemStack.EMPTY;
+        }
     }
 
     private boolean live() {

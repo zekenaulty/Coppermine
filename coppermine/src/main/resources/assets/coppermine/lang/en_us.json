@@ -290,6 +290,7 @@
   "gui.coppermine.tiered_storage.find_help": "Search the whole chest or barrel by item name, rows off screen included. Matching slots light up, the scrollbar marks every row with a match, and Enter jumps to the next. Ctrl+F types here.",
   "gui.coppermine.tiered_storage.rows": "Rows %s–%s of %s",
   "gui.coppermine.tiered_storage.depth": "%s stacks per slot",
+  "jade.coppermine.matrix_hint": "Open to see exact counts",
   "gui.coppermine.tiered_storage.cell": "Slot %s holds %s of %s",
   "gui.coppermine.tiered_storage.total": "%s matching items across all rows",
   "gui.coppermine.tiered_storage.controls": "Click for a stack, right-click for half. Shift-click moves one stack.",

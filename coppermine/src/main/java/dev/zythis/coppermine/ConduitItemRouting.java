@@ -42,9 +42,11 @@ final class ConduitItemRouting {
 
         private static boolean nativeStore(ServerLevel level, BlockPos pos, IItemHandler handler) {
             if (handler instanceof Filtered f) handler = f.inner;
-            if (handler.getClass() != InvWrapper.class) return false;
+            if (handler.getClass() != InvWrapper.class
+                    && !(handler instanceof TieredStoragePort.Ordinary ordinary && ordinary.live())) return false;
             return ((InvWrapper) handler).getInv() instanceof TieredStorageEntity store && !store.isRemoved()
-                    && store.getLootTable() == null && level.hasChunkAt(pos) && level.getBlockEntity(pos) == store;
+                    && !store.protectedStock() && store.getLootTable() == null
+                    && level.hasChunkAt(pos) && level.getBlockEntity(pos) == store;
         }
 
         boolean excludes(int index, ItemStack offered) {
