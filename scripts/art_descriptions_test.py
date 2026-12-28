@@ -173,6 +173,13 @@ class DescriptionsTest(unittest.TestCase):
         self.assertEqual(len(rows), 2)
         self.assertEqual(self.art.validate(self.sources), [])
 
+    def test_an_incomplete_tool_copy_cannot_request_a_description(self):
+        caller = Caller()
+        with mock.patch.object(art_descriptions, "legacy_order", side_effect=FileNotFoundError):
+            with self.assertRaises(FileNotFoundError):
+                self.generate(caller, target=["t:block/loam"])
+        self.assertEqual(caller.calls, [])
+
     def test_a_new_library_folder_is_made_before_any_paid_call(self):
         self.library = canvas.Library(self.root / "fresh" / "library")
         code, _ = self.generate(Caller(), target=["t:block/loam"])
@@ -281,6 +288,70 @@ class DescriptionsTest(unittest.TestCase):
         self.assertEqual(accepted["identity"], "Dark, crumbly garden loam.")
         self.assertEqual(accepted["provenance"]["revision"], 2)
         self.assertFalse(path.with_suffix(".proposed.json").exists())
+
+    def test_accept_keeps_deleted_generated_fields_until_explicit_overwrite(self):
+        asset = "t:block/loam"
+        self.generate(Caller(), target=[asset])
+        path = self.art.record_path(asset)
+        record = self.art.record(asset)
+        del record["avoid"]
+        path.write_text(art_descriptions.dump(record), encoding="utf-8")
+        for overwrite in (False, False, True):
+            self.generate(Caller(), target=[asset], refresh=True)
+            self.run_quiet(art_descriptions.accept, args(target=asset, overwrite_edits=overwrite), self.art)
+            self.assertEqual("avoid" in self.art.record(asset), overwrite)
+        self.assertEqual(self.art.record(asset)["avoid"], ["Hardware"])
+
+    def test_direction_order_changes_the_job_and_survives_a_refresh(self):
+        asset = "t:block/loam"
+        self.generate(Caller(), target=[asset])
+        path = self.art.record_path(asset)
+        record = self.art.record(asset)
+        entry = self.art.entries(asset)[0]
+        words = copper_canvas.style("copper-canvas", self.art)
+        painted = dict(target=asset, object=asset, style="copper-canvas",
+                       rules=copper_canvas.recorded_rules(entry, words, self.art))
+        before, _, _ = copper_canvas.build(entry, self.library, self.sources, words, self.art)
+        record["art_direction"] = dict(reversed(record["art_direction"].items()))
+        path.write_text(art_descriptions.dump(record), encoding="utf-8")
+        after, _, _ = copper_canvas.build(entry, self.library, self.sources, words, self.art)
+        self.assertNotEqual(before.name(), after.name())
+        self.assertEqual(self.art.stale(painted), ["descriptions/t/block/loam.json"])
+        self.generate(Caller(), target=[asset], refresh=True)
+        self.run_quiet(art_descriptions.accept, args(target=asset), self.art)
+        accepted = self.art.record(asset)
+        self.assertEqual(list(accepted["art_direction"]), list(record["art_direction"]))
+        self.generate(Caller(), target=[asset], refresh=True)
+        self.run_quiet(art_descriptions.accept, args(target=asset, overwrite_edits=True), self.art)
+        self.assertEqual(self.art.stale(painted), [])
+
+    def test_old_direction_hashes_still_detect_reordering_and_respect_alone(self):
+        asset = "minecraft:block/dirt"
+        path = self.art.record_path(asset)
+        path.parent.mkdir(parents=True, exist_ok=True)
+        # Freeze the original key order here so later artwork edits don't change this regression.
+        fields = ("composition", "palette", "details", "character", "surface_rhythm", "accenting")
+        record = dict(asset=asset, identity="Dirt.", materials=["soil"], family="terrain.soil",
+                      faces={asset: {"direction": "Scattered pebbles."}},
+                      art_direction={key: key.replace("_", " ") for key in fields})
+        path.write_text(art_descriptions.dump(record), encoding="utf-8")
+        legacy = sha({key: record[key] for key in ("identity", "art_direction", "materials", "family")})
+        words = copper_canvas.style("copper-canvas", self.art)
+        entry = self.art.entries(asset)[0]
+        rules = copper_canvas.recorded_rules(entry, words, self.art)
+        source = "descriptions/minecraft/block/dirt.json"
+        self.assertIn(["object", source, legacy], rules)
+        painted = dict(target=asset, object=asset, style="copper-canvas", rules=rules)
+        self.assertEqual(self.art.stale(painted), [])
+        record["art_direction"] = dict(reversed(record["art_direction"].items()))
+        path.write_text(art_descriptions.dump(record), encoding="utf-8")
+        self.assertEqual(self.art.stale(painted), [source])
+        record["faces"][asset]["alone"] = True
+        path.write_text(art_descriptions.dump(record), encoding="utf-8")
+        painted["rules"] = copper_canvas.recorded_rules(entry, words, self.art)
+        record["art_direction"] = dict(reversed(record["art_direction"].items()))
+        path.write_text(art_descriptions.dump(record), encoding="utf-8")
+        self.assertEqual(self.art.stale(painted), [])
 
     def test_checkout_newlines_do_not_invalidate_styles_or_hide_other_changes(self):
         target = "t:block/loam"

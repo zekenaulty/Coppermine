@@ -33,4 +33,4 @@ python3 "$trial" reopen --evidence .local/map1
 python3 "$trial" final-stop --evidence .local/map1
 ```
 
-Check all four saved inventory splits on each stop. Keep the raw event log and personal team receipt private. Verify the FTB configuration is unchanged. Close the disconnected client through McBotty. If interrupted, release held input and inspect the last observed state before disconnecting, flushing and stopping. Start a new trial in a fresh world. Avoid repeating a toggle on an unknown claim.
+At each stop the scenario verifies final saves and world lock release. Check all four saved inventory splits and wait for a clean launcher exit before continuing. Keep the raw event log and personal team receipt private. Verify the FTB configuration is unchanged. Close the disconnected client through McBotty. If interrupted, release held input and inspect the last observed state before disconnecting. If the server is still running, request a normal stop and verify the same shutdown checks. Start a new trial in a fresh world. Avoid repeating a toggle on an unknown claim.

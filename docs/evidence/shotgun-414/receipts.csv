@@ -1,0 +1,19 @@
+pull,setup,view,sample,tick,last_fired_tick,practice,double_barrel,loose_fitting,loose_cartridges,chambered,paid,wear
+1,single,first person,before,3630,,256,0,1,20,0,0,0
+1,single,first person,loaded,3795,,256,0,1,19,1,1,0
+1,single,first person,after,3886,3826,256,0,1,19,0,0,1
+2,single,F5 front,before,4371,3826,256,0,1,19,0,0,1
+2,single,F5 front,loaded,4539,3826,256,0,1,18,1,1,1
+2,single,F5 front,after,4625,4571,256,0,1,18,0,0,2
+3,single,spectator,before,10274,4571,256,0,1,18,0,0,2
+3,single,spectator,loaded,10442,4571,256,0,1,17,1,1,2
+3,single,spectator,after,10563,10490,256,0,1,17,0,0,3
+4,fitted,spectator,before,11931,10490,256,1,0,17,0,0,3
+4,fitted,spectator,loaded,12112,10490,256,1,0,16,1,1,3
+4,fitted,spectator,after,12224,12143,256,1,0,16,0,0,4
+5,fitted,first person,before,13035,12143,256,1,0,16,0,0,4
+5,fitted,first person,loaded,13218,12143,256,1,0,15,1,1,4
+5,fitted,first person,after,13309,13248,256,1,0,15,0,0,5
+6,fitted,F5 front,before,13420,13248,256,1,0,15,0,0,5
+6,fitted,F5 front,loaded,13583,13248,256,1,0,14,1,1,5
+6,fitted,F5 front,after,13676,13614,256,1,0,14,0,0,6

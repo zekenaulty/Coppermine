@@ -1,0 +1,1068 @@
+{
+  "inventory": [
+    {
+      "count": 1,
+      "Slot": 0,
+      "id": "minecraft:written_book"
+    },
+    {
+      "count": 23,
+      "Slot": 1,
+      "id": "minecraft:copper_ingot"
+    },
+    {
+      "count": 1,
+      "Slot": 9,
+      "components": {
+        "minecraft:custom_data": {
+          "CopperEquipment": {
+            "TravelRemainder": 0,
+            "Travel": 1,
+            "Id": [
+              1284484598,
+              878332189,
+              -1098428831,
+              1315642469
+            ]
+          }
+        }
+      },
+      "id": "coppermine:clockwork_helmet"
+    },
+    {
+      "count": 1,
+      "Slot": 10,
+      "components": {
+        "minecraft:custom_data": {
+          "CopperEquipment": {
+            "TravelRemainder": 0,
+            "Travel": 1,
+            "Id": [
+              1613381004,
+              744376728,
+              -2069744723,
+              633950819
+            ]
+          }
+        }
+      },
+      "id": "coppermine:clockwork_chestplate"
+    },
+    {
+      "count": 1,
+      "Slot": 11,
+      "components": {
+        "minecraft:custom_data": {
+          "CopperEquipment": {
+            "TravelRemainder": 0,
+            "Travel": 1,
+            "Id": [
+              2062631084,
+              -1518647956,
+              -1243169016,
+              -1415085273
+            ]
+          }
+        }
+      },
+      "id": "coppermine:clockwork_leggings"
+    },
+    {
+      "count": 1,
+      "Slot": 12,
+      "components": {
+        "minecraft:custom_data": {
+          "CopperEquipment": {
+            "TravelRemainder": 0,
+            "Travel": 1,
+            "Id": [
+              1249450194,
+              -1782756767,
+              -1531229896,
+              -793044005
+            ]
+          }
+        }
+      },
+      "id": "coppermine:clockwork_boots"
+    }
+  ],
+  "worn": [
+    {
+      "count": 1,
+      "Slot": 0,
+      "components": {
+        "minecraft:custom_data": {
+          "Pages": 1,
+          "BeltFormat": 1,
+          "BeltId": [
+            1341152889,
+            -701019835,
+            -1252504763,
+            -1895585835
+          ]
+        }
+      },
+      "id": "coppermine:work_belt"
+    }
+  ],
+  "saves": [
+    {
+      "point": "seed",
+      "inventorySha256": "b3ef2a7f4df82202e583155076e27c876bf314b96796ec957d1c9f2cc7e6bbe5",
+      "curiosSha256": "98faf8c1e7aa14355cb770e70e6cd35683909f25889dbd418ff4f74b3b1d0a85",
+      "Dimension": "minecraft:overworld",
+      "EnderItems": [],
+      "Pos": [
+        8.5,
+        -60.0,
+        8.5
+      ],
+      "Rotation": [
+        63.0,
+        13.0
+      ],
+      "XpLevel": 6,
+      "XpP": 0.5789477229118347,
+      "XpTotal": 83,
+      "Health": 20.0,
+      "foodLevel": 20,
+      "foodSaturationLevel": 5.0,
+      "foodExhaustionLevel": 0.0,
+      "DeathTime": 0,
+      "HurtTime": 0,
+      "Score": 83,
+      "Fire": -20,
+      "playerGameType": 0,
+      "effects": [],
+      "arena": {},
+      "pending": [],
+      "stats": {
+        "deaths": 0,
+        "mob_kills": 0,
+        "damage_taken": 0,
+        "damage_dealt": 0,
+        "time_since_death": 581
+      },
+      "skills": {
+        "Combat": 0,
+        "Defense": 0,
+        "Marksmanship": 0
+      }
+    },
+    {
+      "point": "z1-flushed",
+      "inventorySha256": "b3ef2a7f4df82202e583155076e27c876bf314b96796ec957d1c9f2cc7e6bbe5",
+      "curiosSha256": "98faf8c1e7aa14355cb770e70e6cd35683909f25889dbd418ff4f74b3b1d0a85",
+      "Dimension": "minecraft:overworld",
+      "EnderItems": [],
+      "Pos": [
+        8.5,
+        -60.0,
+        8.5
+      ],
+      "Rotation": [
+        63.0,
+        13.0
+      ],
+      "XpLevel": 6,
+      "XpP": 0.5789477229118347,
+      "XpTotal": 83,
+      "Health": 20.0,
+      "foodLevel": 20,
+      "foodSaturationLevel": 5.0,
+      "foodExhaustionLevel": 0.10000000149011612,
+      "DeathTime": 0,
+      "HurtTime": 0,
+      "Score": 83,
+      "Fire": -20,
+      "playerGameType": 0,
+      "effects": [],
+      "arena": {},
+      "pending": [],
+      "stats": {
+        "deaths": 0,
+        "mob_kills": 0,
+        "damage_taken": 640,
+        "damage_dealt": 0,
+        "time_since_death": 814
+      },
+      "skills": {
+        "Combat": 0,
+        "Defense": 16,
+        "Marksmanship": 0
+      }
+    },
+    {
+      "point": "z1-logout",
+      "inventorySha256": "b3ef2a7f4df82202e583155076e27c876bf314b96796ec957d1c9f2cc7e6bbe5",
+      "curiosSha256": "98faf8c1e7aa14355cb770e70e6cd35683909f25889dbd418ff4f74b3b1d0a85",
+      "Dimension": "minecraft:overworld",
+      "EnderItems": [],
+      "Pos": [
+        8.5,
+        -60.0,
+        8.5
+      ],
+      "Rotation": [
+        63.0,
+        13.0
+      ],
+      "XpLevel": 6,
+      "XpP": 0.5789477229118347,
+      "XpTotal": 83,
+      "Health": 20.0,
+      "foodLevel": 20,
+      "foodSaturationLevel": 5.0,
+      "foodExhaustionLevel": 0.10000000149011612,
+      "DeathTime": 0,
+      "HurtTime": 0,
+      "Score": 83,
+      "Fire": -20,
+      "playerGameType": 0,
+      "effects": [],
+      "arena": {},
+      "pending": [],
+      "stats": {
+        "deaths": 0,
+        "mob_kills": 0,
+        "damage_taken": 640,
+        "damage_dealt": 0,
+        "time_since_death": 865
+      },
+      "skills": {
+        "Combat": 0,
+        "Defense": 16,
+        "Marksmanship": 0
+      }
+    },
+    {
+      "point": "z1-rejoined",
+      "inventorySha256": "b3ef2a7f4df82202e583155076e27c876bf314b96796ec957d1c9f2cc7e6bbe5",
+      "curiosSha256": "98faf8c1e7aa14355cb770e70e6cd35683909f25889dbd418ff4f74b3b1d0a85",
+      "Dimension": "minecraft:overworld",
+      "EnderItems": [],
+      "Pos": [
+        8.5,
+        -60.0,
+        8.5
+      ],
+      "Rotation": [
+        63.0,
+        13.0
+      ],
+      "XpLevel": 6,
+      "XpP": 0.5789477229118347,
+      "XpTotal": 83,
+      "Health": 20.0,
+      "foodLevel": 20,
+      "foodSaturationLevel": 5.0,
+      "foodExhaustionLevel": 0.10000000149011612,
+      "DeathTime": 0,
+      "HurtTime": 0,
+      "Score": 83,
+      "Fire": -20,
+      "playerGameType": 0,
+      "effects": [],
+      "arena": {},
+      "pending": [],
+      "stats": {
+        "deaths": 0,
+        "mob_kills": 0,
+        "damage_taken": 640,
+        "damage_dealt": 0,
+        "time_since_death": 962
+      },
+      "skills": {
+        "Combat": 0,
+        "Defense": 16,
+        "Marksmanship": 0
+      }
+    },
+    {
+      "point": "z2-flushed",
+      "inventorySha256": "b3ef2a7f4df82202e583155076e27c876bf314b96796ec957d1c9f2cc7e6bbe5",
+      "curiosSha256": "98faf8c1e7aa14355cb770e70e6cd35683909f25889dbd418ff4f74b3b1d0a85",
+      "Dimension": "minecraft:overworld",
+      "EnderItems": [],
+      "Pos": [
+        8.5,
+        -60.0,
+        8.5
+      ],
+      "Rotation": [
+        63.0,
+        13.0
+      ],
+      "XpLevel": 6,
+      "XpP": 0.5789477229118347,
+      "XpTotal": 83,
+      "Health": 20.0,
+      "foodLevel": 20,
+      "foodSaturationLevel": 5.0,
+      "foodExhaustionLevel": 0.46499985456466675,
+      "DeathTime": 0,
+      "HurtTime": 0,
+      "Score": 83,
+      "Fire": -20,
+      "playerGameType": 0,
+      "effects": [],
+      "arena": {},
+      "pending": [],
+      "stats": {
+        "deaths": 0,
+        "mob_kills": 0,
+        "damage_taken": 1310,
+        "damage_dealt": 0,
+        "time_since_death": 1154
+      },
+      "skills": {
+        "Combat": 0,
+        "Defense": 38,
+        "Marksmanship": 0
+      }
+    },
+    {
+      "point": "z2-logout",
+      "inventorySha256": "b3ef2a7f4df82202e583155076e27c876bf314b96796ec957d1c9f2cc7e6bbe5",
+      "curiosSha256": "98faf8c1e7aa14355cb770e70e6cd35683909f25889dbd418ff4f74b3b1d0a85",
+      "Dimension": "minecraft:overworld",
+      "EnderItems": [],
+      "Pos": [
+        8.5,
+        -60.0,
+        8.5
+      ],
+      "Rotation": [
+        63.0,
+        13.0
+      ],
+      "XpLevel": 6,
+      "XpP": 0.5789477229118347,
+      "XpTotal": 83,
+      "Health": 20.0,
+      "foodLevel": 20,
+      "foodSaturationLevel": 5.0,
+      "foodExhaustionLevel": 0.46499985456466675,
+      "DeathTime": 0,
+      "HurtTime": 0,
+      "Score": 83,
+      "Fire": -20,
+      "playerGameType": 0,
+      "effects": [],
+      "arena": {},
+      "pending": [],
+      "stats": {
+        "deaths": 0,
+        "mob_kills": 0,
+        "damage_taken": 1310,
+        "damage_dealt": 0,
+        "time_since_death": 1183
+      },
+      "skills": {
+        "Combat": 0,
+        "Defense": 38,
+        "Marksmanship": 0
+      }
+    },
+    {
+      "point": "z2-rejoined",
+      "inventorySha256": "b3ef2a7f4df82202e583155076e27c876bf314b96796ec957d1c9f2cc7e6bbe5",
+      "curiosSha256": "98faf8c1e7aa14355cb770e70e6cd35683909f25889dbd418ff4f74b3b1d0a85",
+      "Dimension": "minecraft:overworld",
+      "EnderItems": [],
+      "Pos": [
+        8.5,
+        -60.0,
+        8.5
+      ],
+      "Rotation": [
+        63.0,
+        13.0
+      ],
+      "XpLevel": 6,
+      "XpP": 0.5789477229118347,
+      "XpTotal": 83,
+      "Health": 20.0,
+      "foodLevel": 20,
+      "foodSaturationLevel": 5.0,
+      "foodExhaustionLevel": 0.46499985456466675,
+      "DeathTime": 0,
+      "HurtTime": 0,
+      "Score": 83,
+      "Fire": -20,
+      "playerGameType": 0,
+      "effects": [],
+      "arena": {},
+      "pending": [],
+      "stats": {
+        "deaths": 0,
+        "mob_kills": 0,
+        "damage_taken": 1310,
+        "damage_dealt": 0,
+        "time_since_death": 1253
+      },
+      "skills": {
+        "Combat": 0,
+        "Defense": 38,
+        "Marksmanship": 0
+      }
+    },
+    {
+      "point": "h1-flushed",
+      "inventorySha256": "b3ef2a7f4df82202e583155076e27c876bf314b96796ec957d1c9f2cc7e6bbe5",
+      "curiosSha256": "98faf8c1e7aa14355cb770e70e6cd35683909f25889dbd418ff4f74b3b1d0a85",
+      "Dimension": "minecraft:overworld",
+      "EnderItems": [],
+      "Pos": [
+        8.5,
+        -60.0,
+        8.5
+      ],
+      "Rotation": [
+        63.0,
+        13.0
+      ],
+      "XpLevel": 6,
+      "XpP": 0.5789477229118347,
+      "XpTotal": 83,
+      "Health": 20.0,
+      "foodLevel": 20,
+      "foodSaturationLevel": 5.0,
+      "foodExhaustionLevel": 0.5649998784065247,
+      "DeathTime": 0,
+      "HurtTime": 0,
+      "Score": 83,
+      "Fire": -20,
+      "playerGameType": 0,
+      "effects": [],
+      "arena": {},
+      "pending": [],
+      "stats": {
+        "deaths": 0,
+        "mob_kills": 0,
+        "damage_taken": 1950,
+        "damage_dealt": 0,
+        "time_since_death": 1431
+      },
+      "skills": {
+        "Combat": 0,
+        "Defense": 54,
+        "Marksmanship": 0
+      }
+    },
+    {
+      "point": "h1-logout",
+      "inventorySha256": "b3ef2a7f4df82202e583155076e27c876bf314b96796ec957d1c9f2cc7e6bbe5",
+      "curiosSha256": "98faf8c1e7aa14355cb770e70e6cd35683909f25889dbd418ff4f74b3b1d0a85",
+      "Dimension": "minecraft:overworld",
+      "EnderItems": [],
+      "Pos": [
+        8.5,
+        -60.0,
+        8.5
+      ],
+      "Rotation": [
+        63.0,
+        13.0
+      ],
+      "XpLevel": 6,
+      "XpP": 0.5789477229118347,
+      "XpTotal": 83,
+      "Health": 20.0,
+      "foodLevel": 20,
+      "foodSaturationLevel": 5.0,
+      "foodExhaustionLevel": 0.5649998784065247,
+      "DeathTime": 0,
+      "HurtTime": 0,
+      "Score": 83,
+      "Fire": -20,
+      "playerGameType": 0,
+      "effects": [],
+      "arena": {},
+      "pending": [],
+      "stats": {
+        "deaths": 0,
+        "mob_kills": 0,
+        "damage_taken": 1950,
+        "damage_dealt": 0,
+        "time_since_death": 1460
+      },
+      "skills": {
+        "Combat": 0,
+        "Defense": 54,
+        "Marksmanship": 0
+      }
+    },
+    {
+      "point": "h1-rejoined",
+      "inventorySha256": "b3ef2a7f4df82202e583155076e27c876bf314b96796ec957d1c9f2cc7e6bbe5",
+      "curiosSha256": "98faf8c1e7aa14355cb770e70e6cd35683909f25889dbd418ff4f74b3b1d0a85",
+      "Dimension": "minecraft:overworld",
+      "EnderItems": [],
+      "Pos": [
+        8.5,
+        -60.0,
+        8.5
+      ],
+      "Rotation": [
+        63.0,
+        13.0
+      ],
+      "XpLevel": 6,
+      "XpP": 0.5789477229118347,
+      "XpTotal": 83,
+      "Health": 20.0,
+      "foodLevel": 20,
+      "foodSaturationLevel": 5.0,
+      "foodExhaustionLevel": 0.5649998784065247,
+      "DeathTime": 0,
+      "HurtTime": 0,
+      "Score": 83,
+      "Fire": -20,
+      "playerGameType": 0,
+      "effects": [],
+      "arena": {},
+      "pending": [],
+      "stats": {
+        "deaths": 0,
+        "mob_kills": 0,
+        "damage_taken": 1950,
+        "damage_dealt": 0,
+        "time_since_death": 1497
+      },
+      "skills": {
+        "Combat": 0,
+        "Defense": 54,
+        "Marksmanship": 0
+      }
+    },
+    {
+      "point": "h2-flushed",
+      "inventorySha256": "b3ef2a7f4df82202e583155076e27c876bf314b96796ec957d1c9f2cc7e6bbe5",
+      "curiosSha256": "98faf8c1e7aa14355cb770e70e6cd35683909f25889dbd418ff4f74b3b1d0a85",
+      "Dimension": "minecraft:overworld",
+      "EnderItems": [],
+      "Pos": [
+        8.5,
+        -60.0,
+        8.5
+      ],
+      "Rotation": [
+        63.0,
+        13.0
+      ],
+      "XpLevel": 6,
+      "XpP": 0.5789477229118347,
+      "XpTotal": 83,
+      "Health": 20.0,
+      "foodLevel": 20,
+      "foodSaturationLevel": 5.0,
+      "foodExhaustionLevel": 0.7649999260902405,
+      "DeathTime": 0,
+      "HurtTime": 0,
+      "Score": 83,
+      "Fire": -20,
+      "playerGameType": 0,
+      "effects": [],
+      "arena": {},
+      "pending": [],
+      "stats": {
+        "deaths": 0,
+        "mob_kills": 0,
+        "damage_taken": 2160,
+        "damage_dealt": 0,
+        "time_since_death": 1610
+      },
+      "skills": {
+        "Combat": 0,
+        "Defense": 74,
+        "Marksmanship": 0
+      }
+    },
+    {
+      "point": "h2-logout",
+      "inventorySha256": "b3ef2a7f4df82202e583155076e27c876bf314b96796ec957d1c9f2cc7e6bbe5",
+      "curiosSha256": "98faf8c1e7aa14355cb770e70e6cd35683909f25889dbd418ff4f74b3b1d0a85",
+      "Dimension": "minecraft:overworld",
+      "EnderItems": [],
+      "Pos": [
+        8.5,
+        -60.0,
+        8.5
+      ],
+      "Rotation": [
+        63.0,
+        13.0
+      ],
+      "XpLevel": 6,
+      "XpP": 0.5789477229118347,
+      "XpTotal": 83,
+      "Health": 20.0,
+      "foodLevel": 20,
+      "foodSaturationLevel": 5.0,
+      "foodExhaustionLevel": 0.7649999260902405,
+      "DeathTime": 0,
+      "HurtTime": 0,
+      "Score": 83,
+      "Fire": -20,
+      "playerGameType": 0,
+      "effects": [],
+      "arena": {},
+      "pending": [],
+      "stats": {
+        "deaths": 0,
+        "mob_kills": 0,
+        "damage_taken": 2160,
+        "damage_dealt": 0,
+        "time_since_death": 1637
+      },
+      "skills": {
+        "Combat": 0,
+        "Defense": 74,
+        "Marksmanship": 0
+      }
+    },
+    {
+      "point": "h2-cold",
+      "inventorySha256": "b3ef2a7f4df82202e583155076e27c876bf314b96796ec957d1c9f2cc7e6bbe5",
+      "curiosSha256": "98faf8c1e7aa14355cb770e70e6cd35683909f25889dbd418ff4f74b3b1d0a85",
+      "Dimension": "minecraft:overworld",
+      "EnderItems": [],
+      "Pos": [
+        8.5,
+        -60.0,
+        8.5
+      ],
+      "Rotation": [
+        63.0,
+        13.0
+      ],
+      "XpLevel": 6,
+      "XpP": 0.5789477229118347,
+      "XpTotal": 83,
+      "Health": 20.0,
+      "foodLevel": 20,
+      "foodSaturationLevel": 5.0,
+      "foodExhaustionLevel": 0.7649999260902405,
+      "DeathTime": 0,
+      "HurtTime": 0,
+      "Score": 83,
+      "Fire": -20,
+      "playerGameType": 0,
+      "effects": [],
+      "arena": {},
+      "pending": [],
+      "stats": {
+        "deaths": 0,
+        "mob_kills": 0,
+        "damage_taken": 2160,
+        "damage_dealt": 0,
+        "time_since_death": 1637
+      },
+      "skills": {
+        "Combat": 0,
+        "Defense": 74,
+        "Marksmanship": 0
+      }
+    },
+    {
+      "point": "h2-rejoined",
+      "inventorySha256": "b3ef2a7f4df82202e583155076e27c876bf314b96796ec957d1c9f2cc7e6bbe5",
+      "curiosSha256": "98faf8c1e7aa14355cb770e70e6cd35683909f25889dbd418ff4f74b3b1d0a85",
+      "Dimension": "minecraft:overworld",
+      "EnderItems": [],
+      "Pos": [
+        8.5,
+        -60.0,
+        8.5
+      ],
+      "Rotation": [
+        63.0,
+        13.0
+      ],
+      "XpLevel": 6,
+      "XpP": 0.5789477229118347,
+      "XpTotal": 83,
+      "Health": 20.0,
+      "foodLevel": 20,
+      "foodSaturationLevel": 5.0,
+      "foodExhaustionLevel": 0.7649999260902405,
+      "DeathTime": 0,
+      "HurtTime": 0,
+      "Score": 83,
+      "Fire": -20,
+      "playerGameType": 0,
+      "effects": [],
+      "arena": {},
+      "pending": [],
+      "stats": {
+        "deaths": 0,
+        "mob_kills": 0,
+        "damage_taken": 2160,
+        "damage_dealt": 0,
+        "time_since_death": 1722
+      },
+      "skills": {
+        "Combat": 0,
+        "Defense": 74,
+        "Marksmanship": 0
+      }
+    },
+    {
+      "point": "v-unplanned",
+      "inventorySha256": "b3ef2a7f4df82202e583155076e27c876bf314b96796ec957d1c9f2cc7e6bbe5",
+      "curiosSha256": "98faf8c1e7aa14355cb770e70e6cd35683909f25889dbd418ff4f74b3b1d0a85",
+      "Dimension": "minecraft:overworld",
+      "EnderItems": [],
+      "Pos": [
+        8.5,
+        -60.0,
+        8.5
+      ],
+      "Rotation": [
+        63.0,
+        13.0
+      ],
+      "XpLevel": 6,
+      "XpP": 0.5789477229118347,
+      "XpTotal": 83,
+      "Health": 17.5,
+      "foodLevel": 20,
+      "foodSaturationLevel": 5.0,
+      "foodExhaustionLevel": 0.8649999499320984,
+      "DeathTime": 0,
+      "HurtTime": 0,
+      "Score": 83,
+      "Fire": -20,
+      "playerGameType": 0,
+      "effects": [],
+      "arena": {},
+      "pending": [],
+      "stats": {
+        "deaths": 0,
+        "mob_kills": 0,
+        "damage_taken": 2185,
+        "damage_dealt": 0,
+        "time_since_death": 2190
+      },
+      "skills": {
+        "Combat": 0,
+        "Defense": 79,
+        "Marksmanship": 0
+      }
+    },
+    {
+      "point": "v-verified",
+      "inventorySha256": "b3ef2a7f4df82202e583155076e27c876bf314b96796ec957d1c9f2cc7e6bbe5",
+      "curiosSha256": "98faf8c1e7aa14355cb770e70e6cd35683909f25889dbd418ff4f74b3b1d0a85",
+      "Dimension": "minecraft:overworld",
+      "EnderItems": [],
+      "Pos": [
+        8.5,
+        -60.0,
+        8.5
+      ],
+      "Rotation": [
+        63.0,
+        13.0
+      ],
+      "XpLevel": 6,
+      "XpP": 0.5789477229118347,
+      "XpTotal": 83,
+      "Health": 17.5,
+      "foodLevel": 20,
+      "foodSaturationLevel": 5.0,
+      "foodExhaustionLevel": 0.8649999499320984,
+      "DeathTime": 0,
+      "HurtTime": 0,
+      "Score": 83,
+      "Fire": -20,
+      "playerGameType": 0,
+      "effects": [],
+      "arena": {},
+      "pending": [],
+      "stats": {
+        "deaths": 0,
+        "mob_kills": 0,
+        "damage_taken": 2185,
+        "damage_dealt": 0,
+        "time_since_death": 2347
+      },
+      "skills": {
+        "Combat": 0,
+        "Defense": 79,
+        "Marksmanship": 0
+      }
+    },
+    {
+      "point": "n-flushed",
+      "inventorySha256": "b3ef2a7f4df82202e583155076e27c876bf314b96796ec957d1c9f2cc7e6bbe5",
+      "curiosSha256": "98faf8c1e7aa14355cb770e70e6cd35683909f25889dbd418ff4f74b3b1d0a85",
+      "Dimension": "minecraft:overworld",
+      "EnderItems": [],
+      "Pos": [
+        8.5,
+        -60.0,
+        8.5
+      ],
+      "Rotation": [
+        63.0,
+        13.0
+      ],
+      "XpLevel": 6,
+      "XpP": 0.5789477229118347,
+      "XpTotal": 83,
+      "Health": 14.5,
+      "foodLevel": 20,
+      "foodSaturationLevel": 5.0,
+      "foodExhaustionLevel": 1.1099998950958252,
+      "DeathTime": 0,
+      "HurtTime": 0,
+      "Score": 83,
+      "Fire": -20,
+      "playerGameType": 0,
+      "effects": [
+        {
+          "duration": 111,
+          "show_icon": 1,
+          "neoforge:cures": [
+            "milk",
+            "protected_by_totem"
+          ],
+          "id": "minecraft:hunger"
+        }
+      ],
+      "arena": {},
+      "pending": [],
+      "stats": {
+        "deaths": 0,
+        "mob_kills": 0,
+        "damage_taken": 2215,
+        "damage_dealt": 0,
+        "time_since_death": 2621
+      },
+      "skills": {
+        "Combat": 0,
+        "Defense": 85,
+        "Marksmanship": 0
+      }
+    },
+    {
+      "point": "n-expired",
+      "inventorySha256": "b3ef2a7f4df82202e583155076e27c876bf314b96796ec957d1c9f2cc7e6bbe5",
+      "curiosSha256": "98faf8c1e7aa14355cb770e70e6cd35683909f25889dbd418ff4f74b3b1d0a85",
+      "Dimension": "minecraft:overworld",
+      "EnderItems": [],
+      "Pos": [
+        8.5,
+        -60.0,
+        8.5
+      ],
+      "Rotation": [
+        63.0,
+        13.0
+      ],
+      "XpLevel": 6,
+      "XpP": 0.5789477229118347,
+      "XpTotal": 83,
+      "Health": 14.5,
+      "foodLevel": 20,
+      "foodSaturationLevel": 5.0,
+      "foodExhaustionLevel": 1.6649993658065796,
+      "DeathTime": 0,
+      "HurtTime": 0,
+      "Score": 83,
+      "Fire": -20,
+      "playerGameType": 0,
+      "effects": [],
+      "arena": {},
+      "pending": [],
+      "stats": {
+        "deaths": 0,
+        "mob_kills": 0,
+        "damage_taken": 2215,
+        "damage_dealt": 0,
+        "time_since_death": 2750
+      },
+      "skills": {
+        "Combat": 0,
+        "Defense": 85,
+        "Marksmanship": 0
+      }
+    },
+    {
+      "point": "stopped",
+      "inventorySha256": "b3ef2a7f4df82202e583155076e27c876bf314b96796ec957d1c9f2cc7e6bbe5",
+      "curiosSha256": "98faf8c1e7aa14355cb770e70e6cd35683909f25889dbd418ff4f74b3b1d0a85",
+      "Dimension": "minecraft:overworld",
+      "EnderItems": [],
+      "Pos": [
+        8.5,
+        -60.0,
+        8.5
+      ],
+      "Rotation": [
+        63.0,
+        13.0
+      ],
+      "XpLevel": 6,
+      "XpP": 0.5789477229118347,
+      "XpTotal": 83,
+      "Health": 14.5,
+      "foodLevel": 20,
+      "foodSaturationLevel": 5.0,
+      "foodExhaustionLevel": 1.6649993658065796,
+      "DeathTime": 0,
+      "HurtTime": 0,
+      "Score": 83,
+      "Fire": -20,
+      "playerGameType": 0,
+      "effects": [],
+      "arena": {},
+      "pending": [],
+      "stats": {
+        "deaths": 0,
+        "mob_kills": 0,
+        "damage_taken": 2215,
+        "damage_dealt": 0,
+        "time_since_death": 2882
+      },
+      "skills": {
+        "Combat": 0,
+        "Defense": 85,
+        "Marksmanship": 0
+      }
+    }
+  ],
+  "plot": {
+    "next": 1,
+    "homes": [
+      {
+        "Built": 1,
+        "Pos": 1125899906842688
+      }
+    ]
+  },
+  "savedEntities": {
+    "coppermine:monster_arena": {
+      "chunkX": [
+        254,
+        257
+      ],
+      "chunkZ": [
+        -2,
+        1
+      ],
+      "entities": [
+        {
+          "id": "minecraft:zombie",
+          "Tags": [
+            "z1"
+          ],
+          "NoAI": 1,
+          "Pos": [
+            4096.5,
+            64.0,
+            -13.5
+          ]
+        },
+        {
+          "id": "minecraft:husk",
+          "Tags": [
+            "z2soft"
+          ],
+          "NoAI": 1,
+          "Pos": [
+            4096.5,
+            64.0,
+            -13.5
+          ]
+        },
+        {
+          "id": "minecraft:zombie",
+          "Tags": [
+            "z2"
+          ],
+          "NoAI": 1,
+          "Pos": [
+            4096.5,
+            64.0,
+            -13.5
+          ]
+        },
+        {
+          "id": "minecraft:husk",
+          "Tags": [
+            "h1"
+          ],
+          "NoAI": 1,
+          "Pos": [
+            4096.5,
+            64.0,
+            -13.5
+          ]
+        },
+        {
+          "id": "minecraft:zombie",
+          "Tags": [
+            "h2soft"
+          ],
+          "NoAI": 1,
+          "Pos": [
+            4096.5,
+            64.0,
+            -13.5
+          ]
+        },
+        {
+          "id": "minecraft:husk",
+          "Tags": [
+            "h2"
+          ],
+          "NoAI": 1,
+          "Pos": [
+            4096.5,
+            64.0,
+            -13.5
+          ]
+        },
+        {
+          "id": "minecraft:husk",
+          "Tags": [
+            "v"
+          ],
+          "NoAI": 1,
+          "Pos": [
+            4096.5,
+            64.0,
+            -13.5
+          ]
+        },
+        {
+          "id": "minecraft:husk",
+          "Tags": [
+            "n"
+          ],
+          "NoAI": 1,
+          "Pos": [
+            4096.5,
+            64.0,
+            -13.5
+          ]
+        }
+      ]
+    },
+    "minecraft:overworld": {
+      "chunkX": [
+        -2,
+        1
+      ],
+      "chunkZ": [
+        -2,
+        1
+      ],
+      "entities": []
+    }
+  }
+}

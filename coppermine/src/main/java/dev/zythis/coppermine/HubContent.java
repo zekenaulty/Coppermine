@@ -356,6 +356,9 @@ public final class HubContent {
     }
     static boolean safeHome(ServerLevel level,BlockPos pos){
         level.getChunk(pos);
+        return safeHome((net.minecraft.world.level.BlockGetter)level,pos);
+    }
+    static boolean safeHome(net.minecraft.world.level.BlockGetter level,BlockPos pos){
         var floor=level.getBlockState(pos.below());var shape=floor.getCollisionShape(level,pos.below());
         // Legacy dirt paths and dry bottom slabs remain valid supported arrivals.
         double top=shape.isEmpty()?0:shape.max(net.minecraft.core.Direction.Axis.Y);

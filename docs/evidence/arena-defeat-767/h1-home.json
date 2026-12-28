@@ -1,0 +1,22 @@
+{
+ "action": "4a1a61482686",
+ "game_time_after": 2826,
+ "game_time_before": 2825,
+ "image": "h1-home.png",
+ "screen": {
+  "present": false
+ },
+ "step": "h1-home",
+ "wall": "2026-12-28T03:39:37",
+ "window": {
+  "active": true,
+  "fullscreen": false,
+  "gui_height": 240,
+  "gui_scale": 3.0,
+  "gui_width": 320,
+  "height": 720,
+  "screen_height": 720,
+  "screen_width": 960,
+  "width": 960
+ }
+}
