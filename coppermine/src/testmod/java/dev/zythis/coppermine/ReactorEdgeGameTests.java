@@ -82,9 +82,10 @@ public final class ReactorEdgeGameTests {
             core.deliver(0);
             cold(h, stone.east(), "stair geometry");
         } finally {
-            level.setBlock(at, Blocks.AIR.defaultBlockState(), QUIET);
             level.setBlock(stone, Blocks.AIR.defaultBlockState(), QUIET);
+            level.setBlock(at, Blocks.AIR.defaultBlockState(), QUIET);
         }
+        cold(h, stone.east(), "conductor cleanup");
         h.succeed();
     }
 
@@ -119,9 +120,10 @@ public final class ReactorEdgeGameTests {
             h.assertTrue(ticks.hasScheduledTick(at.west(), Blocks.COMPARATOR), "loaded comparator missed the change");
             h.assertTrue(ticks.hasScheduledTick(at.north(), Blocks.OBSERVER), "loaded observer missed the change");
         } finally {
-            for (var pos : new BlockPos[]{at.west(), at.west().below(), at.north(), at})
+            for (var pos : new BlockPos[]{at.north(), at, at.west(), at.west().below()})
                 level.setBlock(pos, Blocks.AIR.defaultBlockState(), QUIET);
         }
+        cold(h, at.east(), "mixed edge cleanup");
         h.succeed();
     }
 
@@ -136,6 +138,7 @@ public final class ReactorEdgeGameTests {
 
     private static void outward(GameTestHelper h, BlockPos end, boolean chest) {
         var level = h.getLevel();
+        String layout = chest ? "outward chest" : "outward stone";
         var reader = end.west(chest ? 2 : 1);
         var at = reader.west(2);
         try {
@@ -147,16 +150,22 @@ public final class ReactorEdgeGameTests {
             }
             level.setBlock(at.east(), Blocks.STONE.defaultBlockState(), QUIET);
             var core = reactor(level, at, true);
-            cold(h, end.east(), "outward setup");
+            cold(h, end.east(), layout + " setup");
             core.setChanged();
+            cold(h, end.east(), layout + " rack edit");
             core.deliver(0);
-            cold(h, end.east(), "outward reader");
+            cold(h, end.east(), layout + " shutdown");
             h.assertTrue(!level.getBlockTicks().hasScheduledTick(reader, Blocks.COMPARATOR),
                     "wrong-facing reader queued");
         } finally {
-            for (var pos : new BlockPos[]{reader, reader.below(), reader.east(), end, at.east(), at})
+            // Even with QUIET, removing a block entity notifies through a conductor.
+            // Remove the stone first so cleanup cannot warm the next layout's column.
+            level.setBlock(reader.east(), Blocks.AIR.defaultBlockState(), QUIET);
+            if (chest) level.setBlock(end, Blocks.AIR.defaultBlockState(), QUIET);
+            for (var pos : new BlockPos[]{reader, reader.below(), at.east(), at})
                 level.setBlock(pos, Blocks.AIR.defaultBlockState(), QUIET);
         }
+        cold(h, end.east(), layout + " cleanup");
     }
 
     @GameTest(template = "test_room", batch = BATCH)
