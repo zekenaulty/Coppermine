@@ -30,6 +30,10 @@ NeoForge 21.1.268 fluid simulation quotes an amount. A receiver can accept less 
 
 The [placed-well tests](../coppermine/src/testmod/java/dev/zythis/coppermine/ConduitOutletGameTests.java) include late refusal, a partial receipt and replacing the block. Ordinary handlers still rely on accepting a remainder back. The contract assumes an honest receipt and a receiver that leaves the source in place. It cannot recover a transfer if a receiver stores fluid and then throws.
 
+## Arena defeat and Hunger (#767)
+
+In Minecraft 1.21.1, an empty-handed husk applies Hunger with itself as the source after the melee damage call returns. The arena has already intercepted death and may have discarded that husk. NeoForge 21.1.268 still passes the attacker to `MobEffectEvent.Applicable`. [MonsterArena](../coppermine/src/main/java/dev/zythis/coppermine/MonsterArena.java) refuses one matching application to the defeated player. Nothing is written into the travel receipt. On upgrade, run the [arenaHusk cases](../coppermine/src/testmod/java/dev/zythis/coppermine/MonsterArenaGameTests.java) to check source identity after discard, ordinary hits, interruption and later effects across blocked travel.
+
 ## Audited Revision & Provenance
 
 - **Issue & research origin**: [#393](https://github.com/zekenaulty/Coppermine/issues/393), transferring the [original research report](https://github.com/zekenaulty/Coppermine/issues/393#issuecomment-7951964644) (originally audited and probed on `35e413dd`).
