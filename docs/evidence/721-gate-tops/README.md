@@ -42,3 +42,14 @@ Reopened all eight overlays and checked the exact entry list, frame order, dimen
 | 32× | 448 | 0 | 29.22 | 13.50 | 21.71 | 10.79 | 9.95 |
 | 64× | 1,792 | 0 | 29.29 | 14.39 | 23.52 | 12.88 | 11.88 |
 | 128× | 7,168 | 0 | 28.48 | 14.05 | 22.72 | 12.80 | 11.84 |
+
+## In Minecraft · 64× continuous
+
+![Charged respawn anchor on the left and Hub Gate on the right](in-game.webp)
+
+This loop uses actual Minecraft captures. McBotty sampled across multiple cycles. For each of 165 angled captures, match each top's interior to the 32 decoded frames by mean absolute RGB difference after accounting for perspective and orientation. Both blocks agreed in every sample. The replay shows one capture per pose in texture order at 50 ms per pose. It illustrates the art and omits capture delays. It cannot measure the client's frame rate.
+
+- **Fixture** · Minecraft 1.21.1, NeoForge 21.1.268, Coppermine 0.41.0 at `07fe98a8eb0a78afed4f3209a4eeaee169e362db`, JAR SHA-256 `a938f95bf1b1cb15705dcb81bbbf47f059161c79df0919eb4e7a5a227bd976cd`. Disposable Superflat, seed 721, fixed daylight, software Mesa, shaders off, four mip levels.
+- **Reload** · Game and mod resources, isolated Test 28 top, then the 64× continuous overlay from `a97d3162` (ZIP SHA-256 `01e37da4840a2d5751734fe50476ca55d37a6f687c3e24765d2b229efcbe74d0`). The block atlas loaded at 2048 × 1024 without a warning for the target. This checks the single-sprite overlay. The rest of the room uses the game's and mods’ own textures.
+- **Motion** · Point straight down at the Hub Gate and the charged anchor from the same height. Across 23 and 24 captures respectively, each 262 × 262 face had **0 of 30,228** rim pixels change, while **all 38,416** interior pixels changed at least once. A second 115-capture gate pass matched all 32 distinct poses and reproduced the same pixel counts.
+- **Other uses** · [The six gate types with a dark uncharged anchor in the center](gates.webp). The side-by-side view also includes another Hub Gate. Only the Hub Gate and charged anchor received the pixel checks. The other sizes and reverse mode were checked offline.
