@@ -1,0 +1,416 @@
+{
+  "guard": {
+    "tick": 2090,
+    "activity": [
+      {
+        "name": "wgen_fill_noise",
+        "methods": [
+          "at net.minecraft.world.level.levelgen.Aquifer$NoiseBasedAquifer.computeSubstance",
+          "at net.minecraft.world.level.levelgen.NoiseChunk.lambda$new$0"
+        ]
+      }
+    ],
+    "outcome": "flush deferred: generation in progress",
+    "commands": [
+      "tick query",
+      "tick freeze",
+      "time query gametime",
+      "time query gametime",
+      "tick unfreeze"
+    ]
+  },
+  "ordinary": {
+    "operation": "save-all",
+    "before": 2294,
+    "after": 2295,
+    "ms": 66.396,
+    "reply": "Saving the game (this may take a moment!)\nSaved the game\n",
+    "pre": {
+      "axis": [
+        "x"
+      ],
+      "barrel": [
+        [
+          0,
+          "minecraft:copper_ingot",
+          17
+        ]
+      ],
+      "marker": [
+        [
+          7,
+          "minecraft:brick",
+          11
+        ]
+      ],
+      "position": [
+        0.5,
+        100.0,
+        13.5
+      ],
+      "dim": "minecraft:overworld",
+      "lever": "true"
+    },
+    "post": {
+      "axis": [
+        "x"
+      ],
+      "barrel": [
+        [
+          0,
+          "minecraft:copper_ingot",
+          17
+        ]
+      ],
+      "marker": [
+        [
+          7,
+          "minecraft:brick",
+          11
+        ]
+      ],
+      "position": [
+        0.5,
+        100.0,
+        13.5
+      ],
+      "dim": "minecraft:overworld",
+      "lever": "true"
+    },
+    "start": 356457755228,
+    "end": 356524151288
+  },
+  "intervals": [
+    {
+      "worker_ms": 4546.940642,
+      "changed_regions": [
+        "coppermine:wilds"
+      ],
+      "samples": 21,
+      "stages": [
+        "wgen_fill_noise",
+        "worldgen"
+      ],
+      "max_gap_ms": 257.271,
+      "complete": true,
+      "start_ns": 346333897365,
+      "end_ns": 351338110289
+    },
+    {
+      "worker_ms": 4910.706776,
+      "changed_regions": [],
+      "samples": 21,
+      "stages": [
+        "init_biomes",
+        "wgen_fill_noise",
+        "worldgen"
+      ],
+      "max_gap_ms": 259.918,
+      "complete": true,
+      "start_ns": 351338110289,
+      "end_ns": 356342703428
+    },
+    {
+      "worker_ms": 4457.442888,
+      "changed_regions": [],
+      "samples": 21,
+      "stages": [
+        "wgen_fill_noise",
+        "worldgen"
+      ],
+      "max_gap_ms": 276.891,
+      "complete": true,
+      "start_ns": 356342703428,
+      "end_ns": 361375320362
+    }
+  ],
+  "probes": {
+    "server": {
+      "samples": 81,
+      "longest_ms": 130.684,
+      "first": 2092,
+      "last": 2425
+    },
+    "client": {
+      "samples": 30,
+      "longest_ms": 60.513,
+      "first": 2091,
+      "last": 2422
+    }
+  },
+  "immediate": {
+    "level": 2294,
+    "player": {
+      "dim": "minecraft:overworld",
+      "position": [
+        0.5,
+        100.0,
+        13.5
+      ],
+      "marker": [
+        [
+          7,
+          "minecraft:brick",
+          11
+        ]
+      ]
+    },
+    "regionTimestampChanged": false
+  },
+  "switches": [
+    {
+      "before": "false",
+      "after": "true",
+      "ms": 332.43,
+      "tick": 1870
+    },
+    {
+      "before": "true",
+      "after": "false",
+      "ms": 50.17,
+      "tick": 2298
+    },
+    {
+      "before": "false",
+      "after": "true",
+      "ms": 357.97,
+      "tick": 8137
+    }
+  ],
+  "zeroPlayers": {
+    "players": 0,
+    "before": 4706,
+    "after": 4716,
+    "samples": [
+      {
+        "name": "worldgen",
+        "methods": [
+          "at net.minecraft.world.level.levelgen.DensityFunctions$Spline$Coordinate.minValue",
+          "at net.minecraft.world.level.levelgen.DensityFunctions$Spline.mapAll",
+          "at net.minecraft.world.level.levelgen.DensityFunctions$HolderHolder.mapAll"
+        ]
+      }
+    ]
+  },
+  "firstObservation": {
+    "completeIntervals": 45,
+    "withGeneration": 45
+  },
+  "continued": [
+    {
+      "worker_ms": 4628.956152,
+      "changed_regions": [
+        "coppermine:wilds"
+      ],
+      "samples": 21,
+      "stages": [
+        "init_biomes",
+        "light",
+        "wgen_fill_noise",
+        "worldgen"
+      ],
+      "max_gap_ms": 256.734,
+      "complete": true,
+      "start_ns": 613620897959,
+      "end_ns": 618622947454
+    },
+    {
+      "worker_ms": 3064.79704,
+      "changed_regions": [
+        "coppermine:wilds"
+      ],
+      "samples": 21,
+      "stages": [
+        "init_biomes",
+        "wgen_fill_noise",
+        "worldgen"
+      ],
+      "max_gap_ms": 271.078,
+      "complete": true,
+      "start_ns": 618622947454,
+      "end_ns": 623625227162
+    },
+    {
+      "worker_ms": 0.0,
+      "changed_regions": [],
+      "samples": 21,
+      "stages": [],
+      "max_gap_ms": 259.04,
+      "complete": true,
+      "start_ns": 623625227162,
+      "end_ns": 628630453754
+    },
+    {
+      "worker_ms": 0.0,
+      "changed_regions": [],
+      "samples": 21,
+      "stages": [],
+      "max_gap_ms": 252.942,
+      "complete": true,
+      "start_ns": 628630453754,
+      "end_ns": 633633385146
+    }
+  ],
+  "firstStop": [
+    "[20:47:13] [Server thread/INFO] [minecraft/DedicatedServer]: Done (15.918s)! For help, type \"help\"",
+    "[20:48:33] [Server thread/INFO] [minecraft/MinecraftServer]: StewardSave joined the game",
+    "[20:49:35] [Server thread/INFO] [minecraft/MinecraftServer]: StewardSave left the game",
+    "[20:53:47] [Server thread/INFO] [minecraft/MinecraftServer]: Stopping server",
+    "[20:53:47] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage: All dimensions are saved",
+    "BUILD SUCCESSFUL in 7m 42s"
+  ],
+  "saved": {
+    "level": 7840,
+    "chunk": 2859,
+    "leverChunk": 2859,
+    "live": {
+      "dim": "minecraft:overworld",
+      "position": [
+        0.5,
+        100.0,
+        13.5
+      ],
+      "marker": [
+        [
+          7,
+          "minecraft:brick",
+          11
+        ]
+      ],
+      "barrel": [
+        [
+          0,
+          "minecraft:copper_ingot",
+          17
+        ]
+      ],
+      "axis": [
+        "x"
+      ]
+    },
+    "lever": "minecraft:lever[face=floor,facing=south,powered=false]"
+  },
+  "liveReopen": {
+    "tick": 8129,
+    "reloaded": {
+      "axis": [
+        "x"
+      ],
+      "barrel": [
+        [
+          0,
+          "minecraft:copper_ingot",
+          17
+        ]
+      ],
+      "marker": [
+        [
+          7,
+          "minecraft:brick",
+          11
+        ]
+      ],
+      "position": [
+        0.5,
+        100.0,
+        13.5
+      ],
+      "dim": "minecraft:overworld",
+      "lever": "false"
+    }
+  },
+  "quietDeferral": {
+    "start": 8323,
+    "samples": [
+      {
+        "command": "list",
+        "reply": "There are 1 of a max of 4 players online: StewardSave",
+        "ms": 1.198
+      },
+      {
+        "command": "tick query",
+        "reply": "The game is running normally\nTarget tick rate: 20.0 per second.\nAverage time per tick: 7.8ms (Target: 50.0ms)\nPercentiles: P50: 6.8ms P95: 9.5ms P99: 72.3ms, sample: 100",
+        "ms": 3.572
+      },
+      {
+        "command": "tick freeze",
+        "reply": "The game is frozen",
+        "ms": 0.635
+      },
+      {
+        "command": "time query gametime",
+        "reply": "The time is 8324",
+        "ms": 0.536
+      },
+      {
+        "command": "time query gametime",
+        "reply": "The time is 8324",
+        "ms": 1.843
+      },
+      {
+        "command": "time query gametime",
+        "reply": "The time is 8324",
+        "ms": 0.865
+      },
+      {
+        "command": "tick unfreeze",
+        "reply": "The game is running normally",
+        "ms": 2.737
+      }
+    ],
+    "outcome": "flush deferred: worker activity or region writes",
+    "stacks": [],
+    "read": false
+  },
+  "activeDeferral": {
+    "start": 9023,
+    "samples": [
+      {
+        "command": "list",
+        "reply": "There are 1 of a max of 4 players online: StewardSave",
+        "ms": 0.724
+      },
+      {
+        "command": "tick query",
+        "reply": "The game is running normally\nTarget tick rate: 20.0 per second.\nAverage time per tick: 5.5ms (Target: 50.0ms)\nPercentiles: P50: 5.4ms P95: 7.5ms P99: 15.7ms, sample: 100",
+        "ms": 1.375
+      },
+      {
+        "command": "tick freeze",
+        "reply": "The game is frozen",
+        "ms": 2.135
+      },
+      {
+        "command": "time query gametime",
+        "reply": "The time is 9024",
+        "ms": 0.354
+      },
+      {
+        "command": "tick unfreeze",
+        "reply": "The game is running normally",
+        "ms": 1.196
+      }
+    ],
+    "outcome": "flush deferred: generation in progress",
+    "stacks": [
+      {
+        "name": "worldgen",
+        "methods": [
+          "at net.minecraft.world.level.levelgen.synth.ImprovedNoise.sampleAndLerp",
+          "at net.minecraft.world.level.levelgen.synth.ImprovedNoise.noise",
+          "at net.minecraft.world.level.levelgen.synth.BlendedNoise.compute"
+        ]
+      }
+    ],
+    "read": false
+  },
+  "ordinaryTeam": {
+    "beforeCount": 1,
+    "command": "save-all",
+    "reply": "Saving the game (this may take a moment!)\nSaved the game",
+    "afterCount": 1,
+    "identified": true,
+    "tick": 9025,
+    "afterTick": 9026
+  }
+}

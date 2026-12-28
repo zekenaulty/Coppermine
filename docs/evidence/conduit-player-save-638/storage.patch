@@ -1,0 +1,55 @@
+--- a/coppermine/src/main/java/dev/zythis/coppermine/GearTrial.java
++++ b/coppermine/src/main/java/dev/zythis/coppermine/GearTrial.java
+@@ -53,4 +53,38 @@
+     }
+
++    // QA only. Read the native storage queue, which can include pending writes.
++    // This is not a durability assertion. Do not flush, restore or retry.
++    private static String observed(ServerPlayer player, String name) throws Exception {
++        var server = player.getServer();
++        var level = player.serverLevel();
++        var file = server.getWorldPath(net.minecraft.world.level.storage.LevelResource.PLAYER_DATA_DIR)
++                .resolve(player.getStringUUID() + ".dat");
++        require(!Files.isSymbolicLink(file) && Files.isRegularFile(file), "no player file");
++        var root = net.minecraft.nbt.NbtIo.readCompressed(file, net.minecraft.nbt.NbtAccounter.create(8388608));
++        require(root.getUUID("UUID").equals(player.getUUID()), "actor changed");
++        var bag = new net.minecraft.world.entity.player.Inventory(player);
++        bag.load(root.getList("Inventory", 10));
++        int paid = bag.countItem(WaterMillContent.gearStage());
++        for (var stack : bag.items) if (stack.is(WaterMillContent.gearStage()))
++            require(ItemStack.isSameItemSameComponents(stack, ConduitHardware.stage()), "modified stage");
++        var chunk = level.getChunkSource().chunkMap.read(new net.minecraft.world.level.ChunkPos(AT))
++                .get(10, java.util.concurrent.TimeUnit.SECONDS).orElseThrow();
++        require(chunk.getInt("xPos") == 50 && chunk.getInt("zPos") == 20 && chunk.contains("LastUpdate"), "wrong chunk");
++        int fitted = -1;
++        var entities = chunk.getList("block_entities", 10);
++        for (int i=0;i<entities.size();i++) {
++            var tag = entities.getCompound(i);
++            if (tag.getInt("x") != AT.getX() || tag.getInt("y") != AT.getY() || tag.getInt("z") != AT.getZ()) continue;
++            require(fitted < 0 && tag.getString("id").equals("coppermine:copperline_conduit"), "wrong host");
++            var ledger = ConduitHardware.read(tag);
++            require(ledger.installed().stream().allMatch(it -> it.key().equals(KEY)), "foreign key");
++            fitted = ledger.count(KEY);
++        }
++        require(fitted >= 0 && player.containerMenu.getCarried().isEmpty()
++                && player.inventoryMenu.getCarried().isEmpty(), "incomplete");
++        return name + " tick=" + level.getGameTime() + " playerFile=" + paid + " storedFitted=" + fitted
++                + " chunkTime=" + chunk.getLong("LastUpdate");
++    }
++
+     private static int run(CommandSourceStack src, String step) {
+         try {
+@@ -92,5 +126,13 @@
+                 require(node.hardware().count(KEY) == 1 && inventory.countItem(stage) == 1
+                         && !inspect(level, node, KEY).configured(), "dormant receipt lost");
++                var trigger = Path.of("single-return");
++                Files.createFile(trigger);
++                String prior = observed(p, "prior");
+                 commit(p, quote(p, node, RECOVER));
++                String live = observed(p, "committed");
++                server.getPlayerList().saveAll();
++                String split = observed(p, "playerSaved");
++                Files.writeString(Path.of("storage-observed.txt"), prior + "\n" + live + "\n" + split + "\n",
++                        java.nio.file.StandardOpenOption.CREATE_NEW);
+             } else {
+                 ConduitMenu.open(p, node, Direction.WEST);

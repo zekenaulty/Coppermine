@@ -170,7 +170,8 @@ class CanvasHandoffTest(unittest.TestCase):
             rows = [{"path": config.name, "size": size, "sha256": digest}]
             manifest = source / "manifest/snapshot-0001.json"
             manifest.parent.mkdir()
-            manifest.write_text(json.dumps({"files": rows, "snapshot_id": canvas_assets.snapshot_id(rows),
+            manifest.write_text(json.dumps({"snapshot": 1, "files": rows,
+                                            "snapshot_id": canvas_assets.snapshot_id(rows),
                                             "pipeline_commit": "1" * 40}), encoding="utf-8")
             git(source, "add", ".")
             git(source, "commit", "-qm", "snapshot")

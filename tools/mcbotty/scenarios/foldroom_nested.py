@@ -11,6 +11,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from rcon import Rcon, properties  # noqa: E402
 import ui  # noqa: E402
+from recovery_stop import stop_and_verify  # noqa: E402
 import world_files  # noqa: E402
 
 SERVER = Path("runs/qa-server-nest396")
@@ -322,8 +323,7 @@ class Probe:
         tail = self.sample("pre-stop")
         require(tail["radii"] == [-1, -1] and tail["adds"] == tail["removes"], "outstanding ticket")
         self.residual(name)
-        require("Saved the game" in self.cmd("save-all flush"), "save failed")
-        self.r.stop()
+        stop_and_verify(SERVER, self.r)
         self.read_saved(name)
 
     def read_saved(self, name):
