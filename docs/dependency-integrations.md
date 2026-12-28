@@ -272,6 +272,8 @@ The [two-visit check](../tools/mcbotty/expert_hub.md) depends on Minecraft 1.21.
 
 The [disposable server trial](../tools/mcbotty/fixtures/walkingfoundry/) reads FTB Chunks 2101.1.24 through `FTBChunksAPI.isManagerLoaded`, `getManager().getChunk(ChunkDimPos)` and `FTBChunksWorldConfig.noWilderness`. It refuses every claim, including the builder's own. On upgrades, recompile the separate Java 21 jar with the pinned server classpath and check a foreign boundary, release, player authority, loaded entities and a stopped reload. Check the independent reader against vanilla English command replies. The release mod never loads the pilot.
 
+The [one-ingot extension](../tools/mcbotty/fixtures/walkingfoundry/PressRun.java) uses Create 6.0.10's live `create:pressing/copper_ingot` recipe. Verify its single dry, unheated input, guaranteed result and `rollResults` before repeating the bent path. Minecraft 1.21.1 stores each upward fixed glow frame's stack in `Item`. Check frame identity, anchor, rendering across a chunk boundary, a blocked reload and a spent retry with the [stopped reader](../tools/mcbotty/fixtures/walkingfoundry/verify_press.py). The fixture drives the stroke by hand and supplies no Create kinetic network.
+
 ### McBotty's own rules
 - **Matching locks.** A tested revision must match the launching checkout's `pack.lock.json` and `coppermine/mods.lock.json`, because `-PcopperPlay` takes its other mods from that checkout.
 - **Disposable folders only.** `prepare` deletes only folders carrying `.mcbotty-disposable`.
