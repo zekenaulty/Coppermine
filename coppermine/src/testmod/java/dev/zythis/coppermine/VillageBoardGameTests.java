@@ -219,6 +219,7 @@ public final class VillageBoardGameTests {
         helper.runAfterDelay(3, () -> {
             var p = v.player;
             var data = VillageCommissions.ledger(p);
+            helper.getLevel().setBlock(v.floor, Blocks.GRASS_BLOCK.defaultBlockState(), 3);
             helper.assertTrue(VillageBoard.accept(p, v.board, "walk"), "missing offer");
             var original = Blueprints.find(p, data.getCompound(VillageBoard.PENDING)).copyAndClear();
             helper.assertTrue(VillageBoard.accept(p, v.board, "walk")
@@ -354,6 +355,8 @@ public final class VillageBoardGameTests {
         level.setBlock(target, Blocks.AIR.defaultBlockState(), 3);
         helper.assertTrue(Blueprints.recover(p) == 1 && !data.contains(Blueprints.PERSONAL), "survey recovery failed");
         var replacement = Blueprints.find(p, data.getCompound(Blueprints.ISSUED).getCompound(serial.toString()));
+        helper.assertTrue(!Blueprints.place(p, replacement, target, Direction.EAST) && !replacement.isEmpty(),
+            "air was a valid corner or cost the print");
         level.setBlock(target, Blocks.GRASS_BLOCK.defaultBlockState(), 3);
         helper.assertTrue(Blueprints.place(p, replacement, target, Direction.EAST), "lost survey on recovery");
         var plot = data.getCompound(Blueprints.PERSONAL);

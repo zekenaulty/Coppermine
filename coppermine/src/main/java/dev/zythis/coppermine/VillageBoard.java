@@ -228,7 +228,7 @@ final class VillageBoard {
     private static String worksProgress(ServerLevel level, CompoundTag project) {
         var plan = VillageBlueprint.valueOf(project.getString("Plan"));
         var anchor = BlockPos.of(project.getLong("Anchor"));
-        String place = "Plot at " + anchor.toShortString() + " facing " + project.getString("Facing");
+        String place = "Plot at " + Blueprints.ground(project).toShortString() + " facing " + project.getString("Facing");
         if (!project.getString("Dimension").equals(level.dimension().location().toString())) return place + " · in another world";
         var cells = plan.cells(anchor, Direction.byName(project.getString("Facing")));
         if (cells.stream().anyMatch(cell -> !level.hasChunkAt(cell.pos()))) return place;

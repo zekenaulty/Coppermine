@@ -299,7 +299,7 @@ final class VillageIndustry {
         if (!plan.proof().isEmpty())
             Copperline.say(player, "Demonstrate fresh work in each stage · " + String.join(", ", plan.proof().stream()
                 .map(VillageSchematics.Proof::stage).toList()));
-        if (here(player, project)) paint(player, plan, anchor, rotation(project));
+        if (!project.contains(Blueprints.PAPER) && here(player, project)) paint(player, plan, anchor, rotation(project));
         return 1;
     }
 

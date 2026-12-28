@@ -33,8 +33,8 @@ public final class SchematicShelf {
     }
 
     static String act(ServerPlayer player, BlockPos pos, String action, String key) {
-        if (!(player.level().getBlockEntity(pos) instanceof SurveyContent.TableEntity)
-                || !player.canInteractWithBlock(pos, 1) || player.isSpectator()) return "";
+        if (!player.canInteractWithBlock(pos, 1) || !player.level().hasChunkAt(pos) || player.isSpectator()
+                || !(player.level().getBlockEntity(pos) instanceof SurveyContent.TableEntity)) return "";
         String message = switch (action) {
             case "archive" -> save(player, pos);
             case "print" -> print(player, pos, key);

@@ -151,7 +151,6 @@ public final class SurveyClient {
                 tryRoom = state.dungeon() ? button("Try room", "tryout", left + 4 * step, row + 24, 48) : null;
                 refreshActions();
             } else {
-                button("Blueprints", "library", left + 180, top + 1, 80);
                 button("Save", "save", left, row, 62);
                 button("Link in line", "link", left + 66, row, 80);
                 button("Unlink", "unlink", left + 150, row, 52);

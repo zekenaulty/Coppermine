@@ -129,6 +129,7 @@ public final class Blueprints {
         var data = VillageCommissions.ledger(player);
         UUID id = copy(sheet, player.getUUID());
         if (id == null || sheet.getCount() != 1 || !VillageCommissions.mayBuild(player)
+                || !player.serverLevel().hasChunkAt(ground) || player.serverLevel().isEmptyBlock(ground)
                 || !player.canInteractWithBlock(ground, 1) || !facing.getAxis().isHorizontal()) {
             Copperline.say(player, "Use your own blueprint on a nearby ground block in survival.");
             return false;

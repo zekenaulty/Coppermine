@@ -89,6 +89,11 @@ public final class BlueprintGuide {
         hint = focus == null ? "Blue · add    Gold · replace    Red · clear"
             : "Y " + focus.pos.getY() + "   " + (focus.cell.clearance() ? "Clear passage"
                 : (focus.replace ? "Replace with " : "Add ") + focus.cell.label(mc.level.dimensionType().ultraWarm()));
+        if (focus != null && focus.pos.getY() >= corner.getY()) {
+            int below = work.stream().filter(w -> w.pos.getX() == focus.pos.getX() && w.pos.getZ() == focus.pos.getZ())
+                .mapToInt(w -> w.pos.getY()).min().orElse(corner.getY());
+            if (below < corner.getY()) hint += "   ·   Dig to Y " + below;
+        }
         return true;
     }
 

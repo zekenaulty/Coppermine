@@ -478,11 +478,12 @@ final class VillageCommissions {
         var project = ledger(player).getCompound(PROJECT);
         if (project.isEmpty()) return 0;
         var plan = plan(project);
-        var anchor = BlockPos.of(project.getLong("Anchor"));
+        var anchor = Blueprints.ground(project);
         Copperline.say(player, plan.title + " · " + anchor.toShortString() + " facing " + project.getString("Facing")
             + " · " + project.getString("Dimension") + "\n" + plan.xp + " XP · " + project.getInt("Marks") + " "
             + plan.skill + " marks · +" + plan.reputation + " village rep · +" + plan.trust + " resident trust"
-            + plan.plan(player.level().dimensionType().ultraWarm()));
+            + (project.contains(Blueprints.PAPER) ? " · Follow the guide at the marked corner."
+                : plan.plan(player.level().dimensionType().ultraWarm())));
         if (project.getString("Dimension").equals(player.level().dimension().location().toString())
                 && player.serverLevel().hasChunkAt(anchor))
             player.serverLevel().sendParticles(player, ParticleTypes.HAPPY_VILLAGER, false,
