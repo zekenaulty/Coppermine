@@ -205,8 +205,10 @@ public final class TransferProbe {
         var allowance = new Allowance(data.getMaxForceLoadChunks(), Set.of(ORIGIN), !live.owner.getOnlineMembers().isEmpty());
         var inside = new Interior(Binding.PLACED, Optional.empty(), rig(56).ticking, Set.of(1L), List.of());
         var plan = plan(List.of(origin), Map.of(owner, allowance), Map.of(id, inside), 0, 16);
-        // Unclaimed QA destination. No real folded dimension or policy hook.
-        boolean allowed = data.canPlayerUse(player, FTBChunksProperties.BLOCK_EDIT_AND_INTERACT_MODE)
+        // Conservative fixture rule. NeoForge registers separate settings for edits and interactions.
+        // The destination is unclaimed. No real folded dimension or policy hook.
+        boolean allowed = data.canPlayerUse(player, FTBChunksProperties.BLOCK_EDIT_MODE)
+                && data.canPlayerUse(player, FTBChunksProperties.BLOCK_INTERACT_MODE)
                 && FTBChunksAPI.api().getManager().getChunk(new ChunkDimPos(level, TO)) == null;
         return new FoldRoomInput.Inspection(consent, live.team.getId(), owner, live.member, allowed, open, plan, receiver);
     }
@@ -326,6 +328,11 @@ public final class TransferProbe {
         values.put("team", kind(v.team));
         values.put("claim", kind(v.owner));
         values.put("member", v.member);
+        if (p != null && v.claim != null) {
+            var data = v.claim.getTeamData();
+            values.put("mayEdit", data.canPlayerUse(p, FTBChunksProperties.BLOCK_EDIT_MODE));
+            values.put("mayInteract", data.canPlayerUse(p, FTBChunksProperties.BLOCK_INTERACT_MODE));
+        }
         values.put("matched", v.team != null && v.owner != null && v.team.getId().equals(v.owner.getId()));
         values.put("offline", v.claim != null && v.claim.getTeamData().canDoOfflineForceLoading());
         values.put("max", v.claim == null ? -1 : v.claim.getTeamData().getMaxForceLoadChunks());

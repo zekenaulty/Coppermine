@@ -119,7 +119,8 @@ class Trial:
     def station(self, v, phase):
         team = "party" if phase == "party" else "personal"
         require(v["phase"] == phase and v["players"] == 1 and v["chunk"] == 56 and v["56"]["ticking"]
-                and v["member"] and v["matched"] and not v["offline"] and v["team"] == v["claim"] == team
+                and v["member"] and v["matched"] and v["mayEdit"] and v["mayInteract"]
+                and not v["offline"] and v["team"] == v["claim"] == team
                 and v["claims"] == v["flags"] == 1 and v["max"] == 25, f"unexpected authority in {phase}")
         require(v["stock"] == ([12, 4] if phase == "done" else [16, 0]), f"unexpected transfer in {phase}")
 
