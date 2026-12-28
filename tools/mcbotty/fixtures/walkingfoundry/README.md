@@ -1,6 +1,11 @@
-# Walking Foundry · inert deck trial (#719)
+# Walking Foundry · disposable server trials
 
-This dedicated-server add-on belongs only in a new [McBotty](../../README.md) QA world. It registers no blocks, recipes or client content. It moves existing block states one cell at a time, without moving entities. Use an empty, bare test track. The test has one owner and one installation per world. Discard the world afterwards.
+- [Inert deck (#719)](#inert-deck-719) moves just blocks.
+- [One copper sheet (#613)](press.md) adds a single fixed glow frame that travels with the deck. The old controls cannot drive a press job.
+
+## Inert deck (#719)
+
+This dedicated-server add-on belongs only in a new [McBotty](../../README.md) QA world. It registers no blocks, recipes or client content. The inert trial moves existing block states one cell at a time, without moving entities. Use an empty, bare test track. The test has one owner and one installation per world. Discard the world afterwards.
 
 ## Reproduce
 
@@ -58,4 +63,4 @@ The reader uses English vanilla command responses. It checks all 735 cells from 
 
 ## Limits
 
-The two pads, eastward vector, empty rectangular clearance, short reach, strict exclusion of every claim and single saved journey simplify this trial. They set no progression rules. A matching saved receipt authorizes comparison with the live build. It never generates a replacement deck. The heading is transient. Avoid externally changing files, killing the server during a write or making unrelated edits in this world. Clean reloads do not establish crash atomicity across chunks and saved data. This fixture exercises neither moving machinery nor inventory, passengers, terrain removal, custom permissions or arbitrary mod callbacks.
+The two pads, eastward vector, empty rectangular clearance, short reach, strict exclusion of every claim and single saved journey simplify this trial. They set no progression rules. A matching saved receipt authorizes comparison with the live build. It never generates a replacement deck. The heading is transient. Avoid externally changing files, killing the server during a write or making unrelated edits in this world. Clean reloads do not establish crash atomicity across chunks and saved data. The inert trial excludes machinery and inventory. Both trials exclude passengers, terrain removal, custom permissions and arbitrary mod callbacks.
