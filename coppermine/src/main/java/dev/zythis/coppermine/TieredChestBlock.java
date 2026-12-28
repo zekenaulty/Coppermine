@@ -39,7 +39,7 @@ import net.minecraft.world.phys.shapes.VoxelShape;
  * A single chest of one storage tier (#392). It never joins a neighbour into a double chest, and like a vanilla chest
  * a solid block above holds its lid shut.
  */
-public final class TieredChestBlock extends BaseEntityBlock implements SimpleWaterloggedBlock, TieredStorageBlock {
+public final class TieredChestBlock extends TieredStorageBlock implements SimpleWaterloggedBlock {
     public static final DirectionProperty FACING = BlockStateProperties.HORIZONTAL_FACING;
     public static final BooleanProperty WATERLOGGED = BlockStateProperties.WATERLOGGED;
     private static final VoxelShape SHAPE = Block.box(1, 0, 1, 15, 14, 15);
@@ -111,12 +111,4 @@ public final class TieredChestBlock extends BaseEntityBlock implements SimpleWat
         level.playSound(null, pos, open ? SoundEvents.CHEST_OPEN : SoundEvents.CHEST_CLOSE, SoundSource.BLOCKS,
                 0.5f, level.random.nextFloat() * 0.1f + 0.9f);
     }
-
-    @Override protected void onRemove(BlockState state, Level level, BlockPos pos, BlockState next, boolean moved) {
-        TieredStorageBlock.dropContents(state, next, level, pos);
-        super.onRemove(state, level, pos, next, moved);
-    }
-
-    @Override protected boolean hasAnalogOutputSignal(BlockState state) { return true; }
-    @Override protected int getAnalogOutputSignal(BlockState state, Level level, BlockPos pos) { return TieredStorageBlock.signal(level, pos); }
 }

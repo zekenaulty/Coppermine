@@ -1,0 +1,390 @@
+{
+  "source": [
+    17393,
+    67,
+    -323
+  ],
+  "players": {
+    "MoveAlpha": {
+      "dim": "coppermine:wilds",
+      "pos": [
+        17398.5,
+        69.0,
+        -330.5
+      ],
+      "inv": [
+        [
+          0,
+          "minecraft:written_book",
+          1
+        ],
+        [
+          1,
+          "coppermine:workshop_manual",
+          1
+        ],
+        [
+          7,
+          "minecraft:brick",
+          11
+        ],
+        [
+          94,
+          "coppermine:work_belt",
+          1
+        ],
+        [
+          100,
+          "coppermine:clockwork_boots",
+          1
+        ],
+        [
+          101,
+          "coppermine:clockwork_leggings",
+          1
+        ],
+        [
+          102,
+          "coppermine:clockwork_chestplate",
+          1
+        ],
+        [
+          103,
+          "coppermine:clockwork_helmet",
+          1
+        ]
+      ],
+      "respawn": [
+        "\"coppermine:wilds\"",
+        "17398",
+        "69",
+        "-331"
+      ],
+      "mode": "0"
+    },
+    "MoveBravo": {
+      "dim": "coppermine:wilds",
+      "pos": [
+        17401.5,
+        69.0,
+        -330.5
+      ],
+      "inv": [
+        [
+          0,
+          "minecraft:written_book",
+          1
+        ],
+        [
+          1,
+          "coppermine:workshop_manual",
+          1
+        ],
+        [
+          7,
+          "minecraft:brick",
+          17
+        ],
+        [
+          94,
+          "coppermine:work_belt",
+          1
+        ],
+        [
+          100,
+          "coppermine:clockwork_boots",
+          1
+        ],
+        [
+          101,
+          "coppermine:clockwork_leggings",
+          1
+        ],
+        [
+          102,
+          "coppermine:clockwork_chestplate",
+          1
+        ],
+        [
+          103,
+          "coppermine:clockwork_helmet",
+          1
+        ]
+      ],
+      "respawn": [
+        "\"coppermine:wilds\"",
+        "17401",
+        "69",
+        "-331"
+      ],
+      "mode": "0"
+    }
+  },
+  "attempts": [
+    {
+      "log": "kind=move, outcome=Total timeout, candidates=50, elapsedMs=299961, rejections={Clearing overlaps village or world border=15, Loaded part of the clearing overlaps another native structure=20, No village can start here=39, Phase timeout checking residents and beds=7, Predicted clearing below sea level=19, The clearing changed after generation=12, The clearing contains stored blocks=1, The clearing is occupied=23, The clearing overlaps another native structure=6}, captured=3122, uncaptured=0, phases={START={loaded=11, unfinished=0, loadMs=247593, checkMs=3}, VILLAGE={loaded=7, unfinished=4, loadMs=547571, checkMs=51}, HOME={loaded=42, unfinished=0, loadMs=131529, checkMs=424}}, deadlines=[Deadline[phase=VILLAGE, total=false, settling=true, chunks=Readiness[wanted=120, held=120, terrain=120, entities=120, ready=120]], Deadline[phase=VILLAGE, total=false, settling=true, chunks=Readiness[wanted=130, held=130, terrain=130, entities=130, ready=130]], Deadline[phase=VILLAGE, total=false, settling=true, chunks=Readiness[wanted=120, held=120, terrain=120, entities=120, ready=120]], Deadline[phase=VILLAGE, total=false, settling=false, chunks=Readiness[wanted=96, held=86, terrain=86, entities=69, ready=69]], Deadline[phase=VILLAGE, total=false, settling=false, chunks=Readiness[wanted=110, held=96, terrain=96, entities=79, ready=79]], Deadline[phase=VILLAGE, total=false, settling=false, chunks=Readiness[wanted=99, held=99, terrain=99, entities=82, ready=82]], Deadline[phase=VILLAGE, total=false, settling=false, chunks=Readiness[wanted=99, held=99, terrain=99, entities=83, ready=83]], Deadline[phase=VILLAGE, total=true, settling=true, chunks=Readiness[wanted=100, held=100, terrain=100, entities=100, ready=100]], Deadline[phase=VILLAGE, total=true, settling=true, chunks=Readiness[wanted=132, held=132, terrain=132, entities=132, ready=132]]], occupiedSites=23, changedSites=12",
+      "chat": [
+        "Coppermine  Move your whole base? Everything from 17369, 43, -347 to 17416, 91, -300 goes at least 3,000 blocks away, with its claims, your home and any teammates standing in it. You can undo it.",
+        "[Move base]  Nothing changes until you click this or run /coppermine rtp home move confirm within a minute.",
+        "Coppermine  Searching for a Wilds village to move your base beside. Stay near your home.",
+        "Coppermine  Wilds 9s · 4 active · village start for 9s, 0/1 chunks ready · 4 rejected, last reason No village can start here. Stay near your home.",
+        "Coppermine  Wilds 19s · 4 active · village start for 19s, 0/1 chunks ready · 4 rejected, last reason No village can start here. Stay near your home.",
+        "Coppermine  Wilds 29s · 4 active · residents and beds for 1s, 25/90 chunks ready · 4 rejected, last reason No village can start here. Stay near your home.",
+        "Coppermine  Wilds 39s · 4 active · residents and beds for 11s, 25/90 chunks ready · 4 rejected, last reason No village can start here. Stay near your home.",
+        "Coppermine  Wilds 49s · 4 active · residents and beds for 21s, 30/90 chunks ready · 4 rejected, last reason No village can start here. Stay near your home.",
+        "Coppermine  Wilds 59s · 4 active · residents and beds for 31s, 36/90 chunks ready · 4 rejected, last reason No village can start here. Stay near your home.",
+        "Coppermine  Wilds 69s · 4 active · residents and beds for 41s, 84/120 chunks ready · 4 rejected, last reason No village can start here. Stay near your home.",
+        "Coppermine  Wilds 79s · 4 active · residents and beds for 51s, 93/120 chunks ready · 4 rejected, last reason No village can start here. Stay near your home.",
+        "Coppermine  Wilds 89s · 2 active · fresh clearing for 0s, 114/122 chunks ready · 30 rejected, last reason No village can start here. Stay near your home.",
+        "Coppermine  Wilds 99s · 2 active · fresh clearing for 0s, 118/122 chunks ready · 31 rejected, last reason The clearing is occupied. Stay near your home.",
+        "Coppermine  Wilds 109s · 2 active · fresh clearing for 10s, 118/122 chunks ready · 31 rejected, last reason The clearing is occupied. Stay near your home.",
+        "Coppermine  Wilds 119s · 2 active · fresh clearing for 2s, 110/122 chunks ready · 49 rejected, last reason Loaded part of the clearing overlaps another native structure. Stay near your home.",
+        "Coppermine  Wilds 129s · 2 active · fresh clearing for 2s, 115/122 chunks ready · 58 rejected, last reason Loaded part of the clearing overlaps another native structure. Stay near your home.",
+        "Coppermine  Wilds 139s · 2 active · fresh clearing for 2s, 117/122 chunks ready · 72 rejected, last reason Loaded part of the clearing overlaps another native structure. Stay near your home.",
+        "Coppermine  Wilds 149s · 2 active · fresh clearing for 2s, 117/122 chunks ready · 84 rejected, last reason The clearing is occupied. Stay near your home.",
+        "Coppermine  Wilds 159s · 2 active · fresh clearing for 1s, 117/122 chunks ready · 102 rejected, last reason Predicted clearing below sea level. Stay near your home.",
+        "Coppermine  Wilds 169s · 4 active · village start for 1s, 0/1 chunks ready · 132 rejected, last reason No village can start here. Stay near your home.",
+        "Coppermine  Wilds 179s · 4 active · village start for 11s, 0/1 chunks ready · 132 rejected, last reason No village can start here. Stay near your home.",
+        "Coppermine  Wilds 189s · 4 active · residents and beds for 0s, 1/96 chunks ready · 132 rejected, last reason No village can start here. Stay near your home.",
+        "Coppermine  Wilds 199s · 4 active · residents and beds for 10s, 25/96 chunks ready · 132 rejected, last reason No village can start here. Stay near your home.",
+        "Coppermine  Wilds 209s · 4 active · residents and beds for 20s, 25/96 chunks ready · 132 rejected, last reason No village can start here. Stay near your home.",
+        "Coppermine  Wilds 219s · 4 active · residents and beds for 30s, 31/96 chunks ready · 132 rejected, last reason No village can start here. Stay near your home.",
+        "Coppermine  Wilds 229s · 4 active · residents and beds for 40s, 43/99 chunks ready · 132 rejected, last reason No village can start here. Stay near your home.",
+        "Coppermine  Wilds 239s · 4 active · residents and beds for 50s, 44/99 chunks ready · 132 rejected, last reason No village can start here. Stay near your home.",
+        "Coppermine  Wilds 249s · 1 active · residents and beds for 60s, 83/99 chunks ready · 138 rejected, last reason No village can start here. Stay near your home.",
+        "Coppermine  Wilds 258s · 2 active · village start for 9s, 0/1 chunks ready · 142 rejected, last reason No village can start here. Stay near your home.",
+        "Coppermine  Wilds 268s · 2 active · village start for 19s, 0/1 chunks ready · 142 rejected, last reason No village can start here. Stay near your home.",
+        "Coppermine  Wilds 278s · 2 active · residents and beds for 9s, 25/100 chunks ready · 142 rejected, last reason No village can start here. Stay near your home.",
+        "Coppermine  Wilds 288s · 2 active · residents and beds for 19s, 55/100 chunks ready · 142 rejected, last reason No village can start here. Stay near your home.",
+        "Coppermine  Wilds 298s · 2 active · residents and beds for 29s, 89/100 chunks ready · 142 rejected, last reason No village can start here. Stay near your home.",
+        "Coppermine  Wilds search timed out safely. Wilds 299s · 2 active · residents and beds for 31s, 100/100 chunks ready · 142 rejected, last reason No village can start here. Timed out checking residents and beds (all chunks ready, giving villagers time to settle). Skipped 23 occupied and 12 changed sites. Your base stayed in place. Retry the move when the server is quieter."
+      ],
+      "warnings": [],
+      "dt": 302.842,
+      "ticks": 6057,
+      "undo": 0,
+      "outerTicks": [
+        11483,
+        17540
+      ],
+      "pulse": {
+        "first": 11485,
+        "last": 17532,
+        "count": 323,
+        "maxSeconds": 0.2072
+      },
+      "polls": 71,
+      "errors": 0,
+      "bothAtSource": 71,
+      "sameAddress": true,
+      "samePlayersAndStock": true,
+      "sameClaims": true,
+      "markers": {
+        "barrel": [
+          [
+            4,
+            "minecraft:copper_ingot",
+            29
+          ],
+          [
+            9,
+            "minecraft:diamond",
+            7
+          ]
+        ],
+        "axis": "z"
+      },
+      "claims": {
+        "1085,-22": "free",
+        "1085,-21": "free",
+        "1085,-20": "free",
+        "1085,-19": "free",
+        "1086,-22": "free",
+        "1086,-21": "free",
+        "1086,-20": "party",
+        "1086,-19": "free",
+        "1087,-22": "free",
+        "1087,-21": "party",
+        "1087,-20": "free",
+        "1087,-19": "free",
+        "1088,-22": "free",
+        "1088,-21": "party",
+        "1088,-20": "free",
+        "1088,-19": "free"
+      }
+    },
+    {
+      "log": "kind=move, outcome=Total timeout, candidates=50, elapsedMs=311523, rejections={Clearing overlaps village or world border=49, Loaded part of the clearing overlaps another native structure=48, No village can start here=40, Phase timeout checking residents and beds=4, Predicted clearing below sea level=63, The clearing changed after generation=10, The clearing contains stored blocks=1, The clearing is occupied=7, The clearing overlaps another native structure=17}, captured=2544, uncaptured=0, phases={START={loaded=10, unfinished=0, loadMs=238826, checkMs=3}, VILLAGE={loaded=5, unfinished=5, loadMs=518562, checkMs=226}, HOME={loaded=35, unfinished=3, loadMs=356305, checkMs=548}}, deadlines=[Deadline[phase=VILLAGE, total=false, settling=false, chunks=Readiness[wanted=121, held=75, terrain=75, entities=59, ready=59]], Deadline[phase=VILLAGE, total=false, settling=false, chunks=Readiness[wanted=96, held=72, terrain=72, entities=53, ready=53]], Deadline[phase=VILLAGE, total=false, settling=false, chunks=Readiness[wanted=100, held=64, terrain=64, entities=47, ready=47]], Deadline[phase=VILLAGE, total=false, settling=false, chunks=Readiness[wanted=110, held=66, terrain=66, entities=54, ready=54]], Deadline[phase=VILLAGE, total=true, settling=false, chunks=Readiness[wanted=66, held=66, terrain=66, entities=37, ready=37]], Deadline[phase=HOME, total=true, settling=false, chunks=Readiness[wanted=152, held=152, terrain=152, entities=151, ready=151]], Deadline[phase=HOME, total=true, settling=false, chunks=Readiness[wanted=112, held=112, terrain=112, entities=105, ready=105]], Deadline[phase=HOME, total=true, settling=false, chunks=Readiness[wanted=176, held=176, terrain=176, entities=172, ready=172]]], occupiedSites=7, changedSites=10",
+      "chat": [
+        "Coppermine  Move your whole base? Everything from 17369, 43, -347 to 17416, 91, -300 goes at least 3,000 blocks away, with its claims, your home and any teammates standing in it. You can undo it.",
+        "[Move base]  Nothing changes until you click this or run /coppermine rtp home move confirm within a minute.",
+        "Coppermine  Searching for a Wilds village to move your base beside. Stay near your home.",
+        "Coppermine  Wilds 10s · 4 active · village start for 9s, 0/1 chunks ready · 14 rejected, last reason No village can start here. Stay near your home.",
+        "Coppermine  Wilds 19s · 4 active · village start for 19s, 0/1 chunks ready · 14 rejected, last reason No village can start here. Stay near your home.",
+        "Coppermine  Wilds 29s · 4 active · residents and beds for 7s, 2/110 chunks ready · 14 rejected, last reason No village can start here. Stay near your home.",
+        "Coppermine  Wilds 39s · 4 active · residents and beds for 17s, 2/110 chunks ready · 14 rejected, last reason No village can start here. Stay near your home.",
+        "Coppermine  Wilds 50s · 4 active · residents and beds for 28s, 2/110 chunks ready · 14 rejected, last reason No village can start here. Stay near your home.",
+        "Coppermine  Wilds 59s · 4 active · residents and beds for 37s, 3/110 chunks ready · 14 rejected, last reason No village can start here. Stay near your home.",
+        "Coppermine  Wilds 69s · 4 active · residents and beds for 48s, 13/110 chunks ready · 14 rejected, last reason No village can start here. Stay near your home.",
+        "Coppermine  Wilds 80s · 4 active · residents and beds for 58s, 50/110 chunks ready · 14 rejected, last reason No village can start here. Stay near your home.",
+        "Coppermine  Wilds 89s · 1 active · village start for 7s, 0/1 chunks ready · 24 rejected, last reason No village can start here. Stay near your home.",
+        "Coppermine  Wilds 100s · 1 active · residents and beds for 5s, 25/132 chunks ready · 24 rejected, last reason No village can start here. Stay near your home.",
+        "Coppermine  Wilds 109s · 1 active · residents and beds for 15s, 90/132 chunks ready · 24 rejected, last reason No village can start here. Stay near your home.",
+        "Coppermine  Wilds 119s · 1 active · fresh clearing for 1s, 156/164 chunks ready · 43 rejected, last reason Predicted clearing below sea level. Stay near your home.",
+        "Coppermine  Wilds 129s · 4 active · village start for 6s, 0/1 chunks ready · 89 rejected, last reason No village can start here. Stay near your home.",
+        "Coppermine  Wilds 139s · 4 active · village start for 16s, 0/1 chunks ready · 89 rejected, last reason No village can start here. Stay near your home.",
+        "Coppermine  Wilds 149s · 4 active · village start for 26s, 0/1 chunks ready · 89 rejected, last reason No village can start here. Stay near your home.",
+        "Coppermine  Wilds 165s · 4 active · residents and beds for 12s, 18/144 chunks ready · 89 rejected, last reason No village can start here. Stay near your home.",
+        "Coppermine  Wilds 175s · 4 active · residents and beds for 9s, 25/80 chunks ready · 89 rejected, last reason No village can start here. Stay near your home.",
+        "Coppermine  Wilds 185s · 4 active · residents and beds for 19s, 28/80 chunks ready · 89 rejected, last reason No village can start here. Stay near your home.",
+        "Coppermine  Wilds 195s · 4 active · residents and beds for 42s, 56/120 chunks ready · 89 rejected, last reason No village can start here. Stay near your home.",
+        "Coppermine  Wilds 205s · 4 active · residents and beds for 52s, 88/120 chunks ready · 89 rejected, last reason No village can start here. Stay near your home.",
+        "Coppermine  Wilds 215s · 4 active · residents and beds for 62s, 113/121 chunks ready · 89 rejected, last reason No village can start here. Stay near your home.",
+        "Coppermine  Wilds 225s · 4 active · fresh clearing for 7s, 137/153 chunks ready · 134 rejected, last reason Loaded part of the clearing overlaps another native structure. Stay near your home.",
+        "Coppermine  Wilds 235s · 4 active · fresh clearing for 3s, 137/153 chunks ready · 149 rejected, last reason Clearing overlaps village or world border. Stay near your home.",
+        "Coppermine  Wilds 245s · 4 active · fresh clearing for 13s, 143/153 chunks ready · 149 rejected, last reason Clearing overlaps village or world border. Stay near your home.",
+        "Coppermine  Wilds 254s · 4 active · fresh clearing for 7s, 143/153 chunks ready · 169 rejected, last reason The clearing is occupied. Stay near your home.",
+        "Coppermine  Wilds 265s · 4 active · fresh clearing for 0s, 160/176 chunks ready · 192 rejected, last reason The clearing is occupied. Stay near your home.",
+        "Coppermine  Wilds 274s · 4 active · fresh clearing for 1s, 172/176 chunks ready · 212 rejected, last reason Loaded part of the clearing overlaps another native structure. Stay near your home.",
+        "Coppermine  Wilds 284s · 4 active · fresh clearing for 0s, 142/152 chunks ready · 226 rejected, last reason Predicted clearing below sea level. Stay near your home.",
+        "Coppermine  Wilds 294s · 4 active · fresh clearing for 0s, 148/152 chunks ready · 237 rejected, last reason Predicted clearing below sea level. Stay near your home.",
+        "Coppermine  Wilds 304s · 4 active · fresh clearing for 10s, 148/152 chunks ready · 239 rejected, last reason The clearing is occupied. Stay near your home.",
+        "Coppermine  Wilds search timed out safely. Wilds 311s · 4 active · fresh clearing for 16s, 151/152 chunks ready · 239 rejected, last reason The clearing is occupied. Timed out checking fresh clearing (1 waiting for entities). Skipped 7 occupied and 10 changed sites. Your base stayed in place. Retry the move when the server is quieter."
+      ],
+      "warnings": [
+        "[27Dec2026 21:24:55.556] [Server thread/WARN] [net.minecraft.server.MinecraftServer/]: Can't keep up! Is the server overloaded? Running 11517ms or 230 ticks behind",
+        "[27Dec2026 21:27:24.324] [Server thread/WARN] [net.minecraft.server.MinecraftServer/]: Can't keep up! Is the server overloaded? Running 2035ms or 40 ticks behind"
+      ],
+      "dt": 314.742,
+      "ticks": 6016,
+      "undo": 0,
+      "outerTicks": [
+        17862,
+        23878
+      ],
+      "pulse": {
+        "first": 17869,
+        "last": 23877,
+        "count": 321,
+        "maxSeconds": 11.2834
+      },
+      "polls": 71,
+      "errors": 0,
+      "bothAtSource": 71,
+      "sameAddress": true,
+      "samePlayersAndStock": true,
+      "sameClaims": true,
+      "markers": {
+        "barrel": [
+          [
+            4,
+            "minecraft:copper_ingot",
+            29
+          ],
+          [
+            9,
+            "minecraft:diamond",
+            7
+          ]
+        ],
+        "axis": "z"
+      },
+      "claims": {
+        "1085,-22": "free",
+        "1085,-21": "free",
+        "1085,-20": "free",
+        "1085,-19": "free",
+        "1086,-22": "free",
+        "1086,-21": "free",
+        "1086,-20": "party",
+        "1086,-19": "free",
+        "1087,-22": "free",
+        "1087,-21": "party",
+        "1087,-20": "free",
+        "1087,-19": "free",
+        "1088,-22": "free",
+        "1088,-21": "party",
+        "1088,-20": "free",
+        "1088,-19": "free"
+      },
+      "slowClockSamples": [
+        {
+          "time": "2026-12-27T21:24:46.901",
+          "delay": 3.13,
+          "frames": [
+            "at net.minecraft.server.level.ServerChunkCache.getChunk(minecraft@1.21.1/ServerChunkCache.java:159)",
+            "at net.minecraft.world.level.Level.getChunk(minecraft@1.21.1/Level.java:202)",
+            "at net.minecraft.world.level.LevelReader.getChunk(minecraft@1.21.1/LevelReader.java:134)",
+            "at net.minecraft.world.level.Level.getChunk(minecraft@1.21.1/Level.java:196)",
+            "at net.minecraft.world.level.Level.getBlockState(minecraft@1.21.1/Level.java:382)",
+            "at net.minecraft.world.level.Level.updateNeighbourForOutputSignal(minecraft@1.21.1/Level.java:1072)",
+            "at net.minecraft.world.level.block.entity.BlockEntity.setChanged(minecraft@1.21.1/BlockEntity.java:200)",
+            "at net.minecraft.world.level.block.entity.vault.VaultBlockEntity.access$000(minecraft@1.21.1/VaultBlockEntity.java:48)",
+            "at net.minecraft.world.level.block.entity.vault.VaultBlockEntity$Server.tick(minecraft@1.21.1/VaultBlockEntity.java:159)",
+            "at net.minecraft.world.level.block.VaultBlock.lambda$getTicker$0(minecraft@1.21.1/VaultBlock.java:77)",
+            "at net.minecraft.world.level.chunk.LevelChunk$BoundTickingBlockEntity.tick(minecraft@1.21.1/LevelChunk.java:711)",
+            "at net.minecraft.world.level.Level.tickBlockEntities(minecraft@1.21.1/Level.java:565)",
+            "at net.minecraft.server.level.ServerLevel.tick(minecraft@1.21.1/ServerLevel.java:428)"
+          ]
+        },
+        {
+          "time": "2026-12-27T21:24:50.372",
+          "delay": 6.47,
+          "frames": [
+            "at net.minecraft.server.level.ServerChunkCache.getChunk(minecraft@1.21.1/ServerChunkCache.java:159)",
+            "at net.minecraft.world.level.Level.getChunk(minecraft@1.21.1/Level.java:202)",
+            "at net.minecraft.world.level.LevelReader.getChunk(minecraft@1.21.1/LevelReader.java:134)",
+            "at net.minecraft.world.level.Level.getChunk(minecraft@1.21.1/Level.java:196)",
+            "at net.minecraft.world.level.Level.getBlockState(minecraft@1.21.1/Level.java:382)",
+            "at net.minecraft.world.level.Level.updateNeighbourForOutputSignal(minecraft@1.21.1/Level.java:1072)",
+            "at net.minecraft.world.level.block.entity.BlockEntity.setChanged(minecraft@1.21.1/BlockEntity.java:200)",
+            "at net.minecraft.world.level.block.entity.vault.VaultBlockEntity.access$000(minecraft@1.21.1/VaultBlockEntity.java:48)",
+            "at net.minecraft.world.level.block.entity.vault.VaultBlockEntity$Server.tick(minecraft@1.21.1/VaultBlockEntity.java:159)",
+            "at net.minecraft.world.level.block.VaultBlock.lambda$getTicker$0(minecraft@1.21.1/VaultBlock.java:77)",
+            "at net.minecraft.world.level.chunk.LevelChunk$BoundTickingBlockEntity.tick(minecraft@1.21.1/LevelChunk.java:711)",
+            "at net.minecraft.world.level.Level.tickBlockEntities(minecraft@1.21.1/Level.java:565)",
+            "at net.minecraft.server.level.ServerLevel.tick(minecraft@1.21.1/ServerLevel.java:428)"
+          ]
+        }
+      ]
+    }
+  ],
+  "stopped": {
+    "fromTick": 6307,
+    "toTick": 24812,
+    "states": 112896,
+    "changed": [
+      {
+        "before": "minecraft:grass_block",
+        "after": "minecraft:dirt",
+        "count": 44
+      },
+      {
+        "before": "minecraft:wheat",
+        "after": "minecraft:wheat",
+        "count": 18
+      },
+      {
+        "before": "minecraft:sugar_cane",
+        "after": "minecraft:sugar_cane",
+        "count": 6
+      },
+      {
+        "before": "minecraft:air",
+        "after": "minecraft:sugar_cane",
+        "count": 1
+      }
+    ],
+    "blockEntities": 7,
+    "changedBlockEntities": 0,
+    "playerSlotsPreserved": true,
+    "beltsPreserved": true,
+    "addedEquipmentKeys": [
+      "Travel",
+      "TravelRemainder",
+      "Id"
+    ],
+    "liveInventoryEqualsStopped": true,
+    "undo": 0
+  }
+}

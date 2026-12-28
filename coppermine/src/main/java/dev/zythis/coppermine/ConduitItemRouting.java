@@ -42,9 +42,11 @@ final class ConduitItemRouting {
 
         private static boolean nativeStore(ServerLevel level, BlockPos pos, IItemHandler handler) {
             if (handler instanceof Filtered f) handler = f.inner;
-            if (handler.getClass() != InvWrapper.class) return false;
+            if (handler.getClass() != InvWrapper.class
+                    && !(handler instanceof TieredStoragePort.Ordinary ordinary && ordinary.live())) return false;
             return ((InvWrapper) handler).getInv() instanceof TieredStorageEntity store && !store.isRemoved()
-                    && store.getLootTable() == null && level.hasChunkAt(pos) && level.getBlockEntity(pos) == store;
+                    && !store.protectedStock() && store.getLootTable() == null
+                    && level.hasChunkAt(pos) && level.getBlockEntity(pos) == store;
         }
 
         boolean excludes(int index, ItemStack offered) {
@@ -107,6 +109,7 @@ final class ConduitItemRouting {
         }
 
         @Override public int getSlots() { return inner.getSlots(); }
+        int quantity(int slot, ItemStack visible) { return TieredStoragePort.quantity(inner, slot, visible); }
         @Override public ItemStack getStackInSlot(int slot) { return inner.getStackInSlot(slot); }
         @Override public int getSlotLimit(int slot) { return inner.getSlotLimit(slot); }
         @Override public boolean isItemValid(int slot, ItemStack s) { return filter.test(s) && inner.isItemValid(slot, s); }

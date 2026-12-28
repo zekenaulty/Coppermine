@@ -61,7 +61,7 @@ public final class FoldGallery {
                     || !level.getWorldBorder().isWithinBounds(pos) || !level.mayInteract(player, pos)
                     || barrel.isRemoved() || level.getBlockEntity(pos) != barrel || lifetime != barrel.galleryLifetime()
                     || !(barrel.getBlockState().getBlock() instanceof TieredBarrelBlock)
-                    || barrel.getLootTable() != null || barrel.getContainerSize() > GalleryView.LIMIT
+                    || !GalleryView.readable(barrel)
                     || player.isSpectator() || !barrel.canOpen(player)
                     || !FTBChunksAPI.api().isManagerLoaded()) return false;
             var manager = FTBChunksAPI.api().getManager();

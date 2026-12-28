@@ -1,0 +1,704 @@
+{
+  "stock": {
+    "setup": {
+      "tick": 14768,
+      "positions": {
+        "MoveAlpha": [
+          26566.5,
+          75.0,
+          3509.5
+        ],
+        "MoveBravo": [
+          26569.5,
+          75.0,
+          3509.5
+        ]
+      },
+      "spawns": {
+        "MoveAlpha": [
+          26566,
+          75,
+          3509
+        ],
+        "MoveBravo": [
+          26569,
+          75,
+          3509
+        ]
+      },
+      "forced_spawnAngle_rotation": {
+        "MoveAlpha": [
+          "1b",
+          "37.0f",
+          "[0.0f, 28.0f]"
+        ],
+        "MoveBravo": [
+          "1b",
+          "0.0f",
+          "[46.0f, 26.0f]"
+        ]
+      }
+    },
+    "result": {
+      "tick": 15251,
+      "positions": {
+        "MoveAlpha": [
+          17393.5,
+          66.9375,
+          -322.5
+        ],
+        "MoveBravo": [
+          17401.5,
+          69.0,
+          -330.5
+        ]
+      },
+      "spawns": {
+        "MoveAlpha": [
+          17393,
+          67,
+          -323
+        ],
+        "MoveBravo": [
+          17401,
+          69,
+          -331
+        ]
+      },
+      "forced_spawnAngle_rotation": {
+        "MoveAlpha": [
+          "1b",
+          "0.0f",
+          "[0.0f, 0.0f]"
+        ],
+        "MoveBravo": [
+          "1b",
+          "0.0f",
+          "[46.0f, 26.0f]"
+        ]
+      }
+    },
+    "chat": [
+      "Coppermine  Undo your last base move? Your base goes back to 17369, 43, -347 to 17416, 91, -300, and both sites return to how they were before the move. Anything built, stored or used at either site since then is lost, and this can't be undone.",
+      "[Undo move]  Nothing changes until you click this or run /coppermine rtp home revert confirm within a minute.",
+      "Coppermine  Moving your base back: loading both sites. Both are restored exactly as they were before the move, so anything built at either site since then is replaced.",
+      "Coppermine  Your base is back where it was. The other site is as it was before the move.",
+      "Home in the Wilds."
+    ],
+    "stopped": 17321,
+    "savedPositionsAndSpawnsMatch": true,
+    "slotsMatched": true,
+    "barrelAndLog": {
+      "barrel": [
+        [
+          4,
+          "minecraft:copper_ingot",
+          29
+        ],
+        [
+          9,
+          "minecraft:diamond",
+          7
+        ]
+      ],
+      "axis": "z"
+    },
+    "oldClaims": {
+      "1085,-22": "free",
+      "1085,-21": "free",
+      "1085,-20": "free",
+      "1085,-19": "free",
+      "1086,-22": "free",
+      "1086,-21": "free",
+      "1086,-20": "party",
+      "1086,-19": "free",
+      "1087,-22": "free",
+      "1087,-21": "party",
+      "1087,-20": "free",
+      "1087,-19": "free",
+      "1088,-22": "free",
+      "1088,-21": "party",
+      "1088,-20": "free",
+      "1088,-19": "free"
+    },
+    "releasedColumns": 16,
+    "undo": false,
+    "source": {
+      "blocks": 112896,
+      "blockData": 7,
+      "differentData": [],
+      "differentBlocks": 0,
+      "kinds": {},
+      "items": []
+    },
+    "destination": {
+      "blocks": 112896,
+      "blockData": 0,
+      "differentData": [],
+      "differentBlocks": 0,
+      "kinds": {},
+      "items": []
+    }
+  },
+  "initial": {
+    "setup": {
+      "tick": 18122,
+      "positions": {
+        "MoveAlpha": [
+          26566.5,
+          75.0,
+          3509.5
+        ],
+        "MoveBravo": [
+          26569.5,
+          75.0,
+          3509.5
+        ]
+      },
+      "spawns": {
+        "MoveAlpha": [
+          26566,
+          75,
+          3509
+        ],
+        "MoveBravo": [
+          26569,
+          75,
+          3509
+        ]
+      },
+      "forced_spawnAngle_rotation": {
+        "MoveAlpha": [
+          "1b",
+          "37.0f",
+          "[0.0f, 28.0f]"
+        ],
+        "MoveBravo": [
+          "1b",
+          "0.0f",
+          "[46.0f, 26.0f]"
+        ]
+      }
+    },
+    "result": {
+      "tick": 18488,
+      "positions": {
+        "MoveAlpha": [
+          17398.5,
+          69.0,
+          -330.5
+        ],
+        "MoveBravo": [
+          17401.5,
+          69.0,
+          -330.5
+        ]
+      },
+      "spawns": {
+        "MoveAlpha": [
+          17398,
+          69,
+          -331
+        ],
+        "MoveBravo": [
+          17401,
+          69,
+          -331
+        ]
+      },
+      "forced_spawnAngle_rotation": {
+        "MoveAlpha": [
+          "1b",
+          "37.0f",
+          "[0.0f, 28.0f]"
+        ],
+        "MoveBravo": [
+          "1b",
+          "0.0f",
+          "[46.0f, 26.0f]"
+        ]
+      }
+    },
+    "chat": [
+      "Coppermine  Undo your last base move? Your base goes back to 17369, 43, -347 to 17416, 91, -300, and both sites return to how they were before the move. Anything built, stored or used at either site since then is lost, and this can't be undone.",
+      "[Undo move]  Nothing changes until you click this or run /coppermine rtp home revert confirm within a minute.",
+      "Coppermine  Moving your base back: loading both sites. Both are restored exactly as they were before the move, so anything built at either site since then is replaced.",
+      "Coppermine  Your base is back where it was. The other site is as it was before the move."
+    ],
+    "stopped": 19403,
+    "savedPositionsAndSpawnsMatch": true,
+    "slotsMatched": true,
+    "barrelAndLog": {
+      "barrel": [
+        [
+          4,
+          "minecraft:copper_ingot",
+          29
+        ],
+        [
+          9,
+          "minecraft:diamond",
+          7
+        ]
+      ],
+      "axis": "z"
+    },
+    "oldClaims": {
+      "1085,-22": "free",
+      "1085,-21": "free",
+      "1085,-20": "free",
+      "1085,-19": "free",
+      "1086,-22": "free",
+      "1086,-21": "free",
+      "1086,-20": "party",
+      "1086,-19": "free",
+      "1087,-22": "free",
+      "1087,-21": "party",
+      "1087,-20": "free",
+      "1087,-19": "free",
+      "1088,-22": "free",
+      "1088,-21": "party",
+      "1088,-20": "free",
+      "1088,-19": "free"
+    },
+    "releasedColumns": 16,
+    "undo": false,
+    "source": {
+      "blocks": 112896,
+      "blockData": 7,
+      "differentData": [],
+      "differentBlocks": 0,
+      "kinds": {},
+      "items": []
+    },
+    "destination": {
+      "blocks": 112896,
+      "blockData": 0,
+      "differentData": [],
+      "differentBlocks": 0,
+      "kinds": {},
+      "items": []
+    }
+  },
+  "inside": {
+    "setup": {
+      "tick": 18061,
+      "positions": {
+        "MoveAlpha": [
+          26566.5,
+          75.0,
+          3509.5
+        ],
+        "MoveBravo": [
+          26569.5,
+          75.0,
+          3509.5
+        ]
+      },
+      "spawns": {
+        "MoveAlpha": [
+          26566,
+          75,
+          3509
+        ],
+        "MoveBravo": [
+          26569,
+          75,
+          3509
+        ]
+      },
+      "forced_spawnAngle_rotation": {
+        "MoveAlpha": [
+          "1b",
+          "37.0f",
+          "[0.0f, 28.0f]"
+        ],
+        "MoveBravo": [
+          "1b",
+          "0.0f",
+          "[46.0f, 26.0f]"
+        ]
+      }
+    },
+    "result": {
+      "tick": 18358,
+      "positions": {
+        "MoveAlpha": [
+          17398.5,
+          69.0,
+          -330.5
+        ],
+        "MoveBravo": [
+          17401.5,
+          69.0,
+          -330.5
+        ]
+      },
+      "spawns": {
+        "MoveAlpha": [
+          17398,
+          69,
+          -331
+        ],
+        "MoveBravo": [
+          17401,
+          69,
+          -331
+        ]
+      },
+      "forced_spawnAngle_rotation": {
+        "MoveAlpha": [
+          "1b",
+          "37.0f",
+          "[0.0f, 28.0f]"
+        ],
+        "MoveBravo": [
+          "1b",
+          "0.0f",
+          "[46.0f, 26.0f]"
+        ]
+      }
+    },
+    "chat": [
+      "Coppermine  Undo your last base move? Your base goes back to 17369, 43, -347 to 17416, 91, -300, and both sites return to how they were before the move. Anything built, stored or used at either site since then is lost, and this can't be undone.",
+      "[Undo move]  Nothing changes until you click this or run /coppermine rtp home revert confirm within a minute.",
+      "Coppermine  Moving your base back: loading both sites. Both are restored exactly as they were before the move, so anything built at either site since then is replaced.",
+      "Coppermine  Your base is back where it was. The other site is as it was before the move."
+    ],
+    "stopped": 19377,
+    "savedPositionsAndSpawnsMatch": true,
+    "slotsMatched": true,
+    "barrelAndLog": {
+      "barrel": [
+        [
+          4,
+          "minecraft:copper_ingot",
+          29
+        ],
+        [
+          9,
+          "minecraft:diamond",
+          7
+        ]
+      ],
+      "axis": "z"
+    },
+    "oldClaims": {
+      "1085,-22": "free",
+      "1085,-21": "free",
+      "1085,-20": "free",
+      "1085,-19": "free",
+      "1086,-22": "free",
+      "1086,-21": "free",
+      "1086,-20": "party",
+      "1086,-19": "free",
+      "1087,-22": "free",
+      "1087,-21": "party",
+      "1087,-20": "free",
+      "1087,-19": "free",
+      "1088,-22": "free",
+      "1088,-21": "party",
+      "1088,-20": "free",
+      "1088,-19": "free"
+    },
+    "releasedColumns": 16,
+    "undo": false,
+    "source": {
+      "blocks": 112896,
+      "blockData": 7,
+      "differentData": [],
+      "differentBlocks": 0,
+      "kinds": {},
+      "items": []
+    },
+    "destination": {
+      "blocks": 112896,
+      "blockData": 0,
+      "differentData": [],
+      "differentBlocks": 0,
+      "kinds": {},
+      "items": []
+    }
+  },
+  "outside": {
+    "setup": {
+      "tick": 14735,
+      "positions": {
+        "MoveAlpha": [
+          26588.5,
+          72.0,
+          3509.5
+        ],
+        "MoveBravo": [
+          26569.5,
+          75.0,
+          3509.5
+        ]
+      },
+      "spawns": {
+        "MoveAlpha": [
+          26566,
+          75,
+          3509
+        ],
+        "MoveBravo": [
+          26569,
+          75,
+          3509
+        ]
+      },
+      "forced_spawnAngle_rotation": {
+        "MoveAlpha": [
+          "1b",
+          "37.0f",
+          "[0.0f, 28.0f]"
+        ],
+        "MoveBravo": [
+          "1b",
+          "0.0f",
+          "[46.0f, 26.0f]"
+        ]
+      }
+    },
+    "result": {
+      "tick": 14992,
+      "positions": {
+        "MoveAlpha": [
+          17393.5,
+          66.9375,
+          -322.5
+        ],
+        "MoveBravo": [
+          17401.5,
+          69.0,
+          -330.5
+        ]
+      },
+      "spawns": {
+        "MoveAlpha": [
+          17393,
+          67,
+          -323
+        ],
+        "MoveBravo": [
+          17401,
+          69,
+          -331
+        ]
+      },
+      "forced_spawnAngle_rotation": {
+        "MoveAlpha": [
+          "1b",
+          "0.0f",
+          "[0.0f, 0.0f]"
+        ],
+        "MoveBravo": [
+          "1b",
+          "0.0f",
+          "[46.0f, 26.0f]"
+        ]
+      }
+    },
+    "chat": [
+      "Coppermine  Undo your last base move? Your base goes back to 17369, 43, -347 to 17416, 91, -300, and both sites return to how they were before the move. Anything built, stored or used at either site since then is lost, and this can't be undone.",
+      "[Undo move]  Nothing changes until you click this or run /coppermine rtp home revert confirm within a minute.",
+      "Coppermine  Moving your base back: loading both sites. Both are restored exactly as they were before the move, so anything built at either site since then is replaced.",
+      "Coppermine  Your base is back where it was. The other site is as it was before the move.",
+      "Home in the Wilds."
+    ],
+    "stopped": 17626,
+    "savedPositionsAndSpawnsMatch": true,
+    "slotsMatched": true,
+    "barrelAndLog": {
+      "barrel": [
+        [
+          4,
+          "minecraft:copper_ingot",
+          29
+        ],
+        [
+          9,
+          "minecraft:diamond",
+          7
+        ]
+      ],
+      "axis": "z"
+    },
+    "oldClaims": {
+      "1085,-22": "free",
+      "1085,-21": "free",
+      "1085,-20": "free",
+      "1085,-19": "free",
+      "1086,-22": "free",
+      "1086,-21": "free",
+      "1086,-20": "party",
+      "1086,-19": "free",
+      "1087,-22": "free",
+      "1087,-21": "party",
+      "1087,-20": "free",
+      "1087,-19": "free",
+      "1088,-22": "free",
+      "1088,-21": "party",
+      "1088,-20": "free",
+      "1088,-19": "free"
+    },
+    "releasedColumns": 16,
+    "undo": false,
+    "source": {
+      "blocks": 112896,
+      "blockData": 7,
+      "differentData": [],
+      "differentBlocks": 0,
+      "kinds": {},
+      "items": []
+    },
+    "destination": {
+      "blocks": 112896,
+      "blockData": 0,
+      "differentData": [],
+      "differentBlocks": 0,
+      "kinds": {},
+      "items": []
+    }
+  },
+  "sameBuildRoundTrip": {
+    "setup": {
+      "tick": 18570,
+      "positions": {
+        "MoveAlpha": [
+          24262.5,
+          71.0,
+          -3802.5
+        ],
+        "MoveBravo": [
+          24265.5,
+          71.0,
+          -3802.5
+        ]
+      },
+      "spawns": {
+        "MoveAlpha": [
+          24262,
+          71,
+          -3803
+        ],
+        "MoveBravo": [
+          24265,
+          71,
+          -3803
+        ]
+      },
+      "forced_spawnAngle_rotation": {
+        "MoveAlpha": [
+          "1b",
+          "37.0f",
+          "[-30.0f, 26.0f]"
+        ],
+        "MoveBravo": [
+          "1b",
+          "0.0f",
+          "[46.0f, 26.0f]"
+        ]
+      }
+    },
+    "result": {
+      "tick": 18839,
+      "positions": {
+        "MoveAlpha": [
+          17398.5,
+          69.0,
+          -330.5
+        ],
+        "MoveBravo": [
+          17401.5,
+          69.0,
+          -330.5
+        ]
+      },
+      "spawns": {
+        "MoveAlpha": [
+          17398,
+          69,
+          -331
+        ],
+        "MoveBravo": [
+          17401,
+          69,
+          -331
+        ]
+      },
+      "forced_spawnAngle_rotation": {
+        "MoveAlpha": [
+          "1b",
+          "37.0f",
+          "[-30.0f, 26.0f]"
+        ],
+        "MoveBravo": [
+          "1b",
+          "0.0f",
+          "[46.0f, 26.0f]"
+        ]
+      }
+    },
+    "chat": [
+      "Coppermine  Undo your last base move? Your base goes back to 17369, 43, -347 to 17416, 91, -300, and both sites return to how they were before the move. Anything built, stored or used at either site since then is lost, and this can't be undone.",
+      "[Undo move]  Nothing changes until you click this or run /coppermine rtp home revert confirm within a minute.",
+      "Coppermine  Moving your base back: loading both sites. Both are restored exactly as they were before the move, so anything built at either site since then is replaced.",
+      "Coppermine  Your base is back where it was. The other site is as it was before the move."
+    ],
+    "stopped": 21006,
+    "savedPositionsAndSpawnsMatch": true,
+    "slotsMatched": true,
+    "barrelAndLog": {
+      "barrel": [
+        [
+          4,
+          "minecraft:copper_ingot",
+          29
+        ],
+        [
+          9,
+          "minecraft:diamond",
+          7
+        ]
+      ],
+      "axis": "z"
+    },
+    "oldClaims": {
+      "1085,-22": "free",
+      "1085,-21": "free",
+      "1085,-20": "free",
+      "1085,-19": "free",
+      "1086,-22": "free",
+      "1086,-21": "free",
+      "1086,-20": "party",
+      "1086,-19": "free",
+      "1087,-22": "free",
+      "1087,-21": "party",
+      "1087,-20": "free",
+      "1087,-19": "free",
+      "1088,-22": "free",
+      "1088,-21": "party",
+      "1088,-20": "free",
+      "1088,-19": "free"
+    },
+    "releasedColumns": 16,
+    "undo": false,
+    "source": {
+      "blocks": 112896,
+      "blockData": 7,
+      "differentData": [],
+      "differentBlocks": 0,
+      "kinds": {},
+      "items": []
+    },
+    "destination": {
+      "blocks": 112896,
+      "blockData": 0,
+      "differentData": [],
+      "differentBlocks": 0,
+      "kinds": {},
+      "items": []
+    }
+  }
+}
