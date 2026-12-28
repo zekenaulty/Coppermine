@@ -1,0 +1,63 @@
+{
+  "chunk": 4313,
+  "entity_region_bytes": 0,
+  "loose": 0,
+  "starter": 1,
+  "stock": {
+    "quick": [
+      0,
+      320,
+      {
+        "minecraft:copper_block": 1,
+        "minecraft:quartz_block": 1
+      }
+    ],
+    "remove": [
+      0,
+      320,
+      {
+        "minecraft:copper_block": 1
+      }
+    ],
+    "single": [
+      1,
+      344,
+      {
+        "minecraft:copper_ingot": 8
+      }
+    ],
+    "swap": [
+      1,
+      320,
+      {
+        "minecraft:copper_block": 1,
+        "minecraft:quartz": 3
+      }
+    ],
+    "worn": [
+      4,
+      391,
+      {
+        "minecraft:copper_ingot": 1
+      }
+    ],
+    "wornremove": [
+      0,
+      320,
+      {
+        "minecraft:copper_block": 1
+      }
+    ],
+    "wornswap": [
+      1,
+      320,
+      {
+        "minecraft:copper_block": 1,
+        "minecraft:quartz": 3
+      }
+    ]
+  },
+  "tickets": 0,
+  "unique": 7,
+  "world": 7112
+}

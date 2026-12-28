@@ -1,0 +1,5 @@
+Channel [coppermine:drawer_counts] failed to connect: Channel of mod "Coppermine" failed to connect: The client wants the payload to be version: 1, but the server wants it to be version: 2!
+Incompatible client! Please use NeoForge 21.1.268
+
+Channel [coppermine:drawer_counts] failed to connect: Channel of mod "Coppermine" failed to connect: The client wants the payload to be version: 2, but the server wants it to be version: 1!
+Incompatible client! Please use NeoForge 21.1.268
