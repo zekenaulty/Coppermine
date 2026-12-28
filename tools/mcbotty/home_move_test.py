@@ -159,14 +159,17 @@ class HomeMoveTest(unittest.TestCase):
         self.move.request("move", home_move.MOVE_ENDS)
         self.pair.alpha.act.assert_called_once_with("move", "command", home_move.MOVE)
 
-    @patch("home_move.time.monotonic", side_effect=[0, 1, 602, 603])
-    def test_unexpected_prompt_aborts_refusal_and_cleans_force_load(self, clock):
+    @patch("home_move.time.sleep", side_effect=AssertionError("should stop at the prompt"))
+    def test_unexpected_prompt_aborts_refusal_and_cleans_force_load(self, sleep):
         self.move.stand = Mock()
         self.move.claim_at = Mock(return_value=f"Owner: McBotty_Pair / {self.move.owner.hex} Force Loaded: false")
         self.pair.server.run.side_effect = ["Forceloaded chunks: 1\n", "Released"]
-        self.pair.alpha.chat_since.return_value = ["Nothing changes until you click this or run /coppermine rtp home move confirm within a minute."]
+        self.pair.alpha.chat_since.return_value = [
+            "[Move base]  Nothing changes until you click this or run /coppermine rtp home move confirm within a minute."
+        ]
         with self.assertRaisesRegex(RuntimeError, "expected a refusal"):
             self.move.refuse()
+        sleep.assert_not_called()
         self.pair.alpha.act.assert_called_once_with("refuse", "command", home_move.MOVE)
         self.assertTrue(self.pair.server.run.call_args.args[1].endswith(" unload"))
 
