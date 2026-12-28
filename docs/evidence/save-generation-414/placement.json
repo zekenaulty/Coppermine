@@ -1,0 +1,352 @@
+[
+  {
+    "label": "issued",
+    "world": 1993,
+    "chunk": 1964,
+    "stock": [
+      {
+        "count": 1,
+        "Slot": 0,
+        "components": {
+          "minecraft:custom_data": {
+            "Seat": "QA396",
+            "Serial": 71,
+            "Generation": 1
+          }
+        },
+        "id": "coppermine:copper_barrel"
+      },
+      {
+        "count": 13,
+        "Slot": 3,
+        "id": "minecraft:iron_ingot"
+      },
+      {
+        "count": 1,
+        "Slot": 5,
+        "id": "minecraft:iron_axe"
+      }
+    ],
+    "blocks": [],
+    "uses": 0,
+    "breaks": 0,
+    "scores": [],
+    "drops": []
+  },
+  {
+    "label": "placed",
+    "world": 2014,
+    "chunk": 1998,
+    "stock": [
+      {
+        "count": 13,
+        "Slot": 3,
+        "id": "minecraft:iron_ingot"
+      },
+      {
+        "count": 1,
+        "Slot": 5,
+        "id": "minecraft:iron_axe"
+      }
+    ],
+    "blocks": [
+      {
+        "components": {
+          "minecraft:custom_data": {
+            "Seat": "QA396",
+            "Serial": 71,
+            "Generation": 1
+          }
+        },
+        "keepPacked": 0,
+        "x": 40,
+        "y": -60,
+        "Items": [],
+        "z": 40,
+        "id": "coppermine:tiered_barrel"
+      }
+    ],
+    "uses": 1,
+    "breaks": 0,
+    "scores": [
+      [
+        "nativeUse",
+        1
+      ]
+    ],
+    "drops": []
+  },
+  {
+    "label": "stopped",
+    "world": 2069,
+    "chunk": 1998,
+    "stock": [
+      {
+        "count": 13,
+        "Slot": 3,
+        "id": "minecraft:iron_ingot"
+      },
+      {
+        "count": 1,
+        "Slot": 5,
+        "id": "minecraft:iron_axe"
+      }
+    ],
+    "blocks": [
+      {
+        "components": {
+          "minecraft:custom_data": {
+            "Seat": "QA396",
+            "Serial": 71,
+            "Generation": 1
+          }
+        },
+        "keepPacked": 0,
+        "x": 40,
+        "y": -60,
+        "Items": [],
+        "z": 40,
+        "id": "coppermine:tiered_barrel"
+      }
+    ],
+    "uses": 1,
+    "breaks": 0,
+    "scores": [
+      [
+        "nativeUse",
+        1
+      ]
+    ],
+    "drops": []
+  },
+  {
+    "label": "reopened",
+    "world": 2370,
+    "chunk": 2073,
+    "stock": [
+      {
+        "count": 13,
+        "Slot": 3,
+        "id": "minecraft:iron_ingot"
+      },
+      {
+        "count": 1,
+        "Slot": 5,
+        "id": "minecraft:iron_axe"
+      }
+    ],
+    "blocks": [
+      {
+        "components": {
+          "minecraft:custom_data": {
+            "Seat": "QA396",
+            "Serial": 71,
+            "Generation": 1
+          }
+        },
+        "keepPacked": 0,
+        "x": 40,
+        "y": -60,
+        "Items": [],
+        "z": 40,
+        "id": "coppermine:tiered_barrel"
+      }
+    ],
+    "uses": 1,
+    "breaks": 0,
+    "scores": [
+      [
+        "nativeUse",
+        1
+      ]
+    ],
+    "drops": []
+  },
+  {
+    "label": "copied",
+    "world": 2372,
+    "chunk": 2372,
+    "stock": [
+      {
+        "count": 13,
+        "Slot": 3,
+        "id": "minecraft:iron_ingot"
+      },
+      {
+        "count": 1,
+        "Slot": 5,
+        "id": "minecraft:iron_axe"
+      }
+    ],
+    "blocks": [
+      {
+        "components": {
+          "minecraft:custom_data": {
+            "Seat": "QA396",
+            "Serial": 71,
+            "Generation": 1
+          }
+        },
+        "keepPacked": 0,
+        "x": 44,
+        "y": -60,
+        "Items": [],
+        "z": 40,
+        "id": "coppermine:tiered_barrel"
+      },
+      {
+        "components": {
+          "minecraft:custom_data": {
+            "Seat": "QA396",
+            "Serial": 71,
+            "Generation": 1
+          }
+        },
+        "keepPacked": 0,
+        "x": 40,
+        "y": -60,
+        "Items": [],
+        "z": 40,
+        "id": "coppermine:tiered_barrel"
+      }
+    ],
+    "uses": 1,
+    "breaks": 0,
+    "scores": [
+      [
+        "nativeUse",
+        1
+      ]
+    ],
+    "drops": []
+  },
+  {
+    "label": "vacant",
+    "world": 2373,
+    "chunk": 2373,
+    "stock": [
+      {
+        "count": 13,
+        "Slot": 3,
+        "id": "minecraft:iron_ingot"
+      },
+      {
+        "count": 1,
+        "Slot": 5,
+        "id": "minecraft:iron_axe"
+      }
+    ],
+    "blocks": [
+      {
+        "components": {
+          "minecraft:custom_data": {
+            "Seat": "QA396",
+            "Serial": 71,
+            "Generation": 1
+          }
+        },
+        "keepPacked": 0,
+        "x": 44,
+        "y": -60,
+        "Items": [],
+        "z": 40,
+        "id": "coppermine:tiered_barrel"
+      }
+    ],
+    "uses": 1,
+    "breaks": 0,
+    "scores": [
+      [
+        "nativeUse",
+        1
+      ]
+    ],
+    "drops": []
+  },
+  {
+    "label": "replacement",
+    "world": 2374,
+    "chunk": 2374,
+    "stock": [
+      {
+        "count": 13,
+        "Slot": 3,
+        "id": "minecraft:iron_ingot"
+      },
+      {
+        "count": 1,
+        "Slot": 5,
+        "id": "minecraft:iron_axe"
+      }
+    ],
+    "blocks": [
+      {
+        "components": {
+          "minecraft:custom_data": {
+            "Seat": "QA396",
+            "Serial": 71,
+            "Generation": 1
+          }
+        },
+        "keepPacked": 0,
+        "x": 40,
+        "y": -60,
+        "Items": [],
+        "z": 40,
+        "id": "coppermine:tiered_barrel"
+      }
+    ],
+    "uses": 1,
+    "breaks": 0,
+    "scores": [
+      [
+        "nativeUse",
+        1
+      ]
+    ],
+    "drops": []
+  },
+  {
+    "label": "final",
+    "world": 2418,
+    "chunk": 2374,
+    "stock": [
+      {
+        "count": 13,
+        "Slot": 3,
+        "id": "minecraft:iron_ingot"
+      },
+      {
+        "count": 1,
+        "Slot": 5,
+        "id": "minecraft:iron_axe"
+      }
+    ],
+    "blocks": [
+      {
+        "components": {
+          "minecraft:custom_data": {
+            "Seat": "QA396",
+            "Serial": 71,
+            "Generation": 1
+          }
+        },
+        "keepPacked": 0,
+        "x": 40,
+        "y": -60,
+        "Items": [],
+        "z": 40,
+        "id": "coppermine:tiered_barrel"
+      }
+    ],
+    "uses": 1,
+    "breaks": 0,
+    "scores": [
+      [
+        "nativeUse",
+        1
+      ]
+    ],
+    "drops": []
+  }
+]

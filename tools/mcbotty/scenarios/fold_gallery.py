@@ -19,6 +19,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+from recovery_save import save_records  # noqa: E402
 from two_players import Pair, aim  # noqa: E402
 
 WORLD = "minecraft:overworld"
@@ -302,7 +303,7 @@ class Gallery:
                 self.record("start")
                 if phase == "park":
                     self.enter()
-                    self.run("save-all flush")
+                    save_records(self.run)
                     self.log["parked"] = self.baseline
                     self.record("saved-inside")
                     return
