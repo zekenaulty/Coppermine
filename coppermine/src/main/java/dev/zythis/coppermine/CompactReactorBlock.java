@@ -93,9 +93,10 @@ public final class CompactReactorBlock extends BaseEntityBlock implements Condui
         for (Direction side : UPDATE_SHAPE_ORDER) {
             BlockPos near = pos.relative(side);
             if (!ReactorOutput.ready(server, near, 0)) continue;
-            // Dust recomputes its connections one block farther. Neither controller
-            // property changes its support or connectivity.
-            if (level.getBlockState(near).is(Blocks.REDSTONE_WIRE) && !ReactorOutput.ready(server, near, 1)) continue;
+            // LIT and JACKET change no support or connections. At a cut even a stair
+            // or repeater can look into the missing column during a shape update.
+            // An observer checks its own facing and queues its own pulse safely.
+            if (!ReactorOutput.ready(server, near, 1) && !level.getBlockState(near).is(Blocks.OBSERVER)) continue;
             level.neighborShapeChanged(side.getOpposite(), next, near, pos, UPDATE_CLIENTS, UPDATE_LIMIT - 1);
         }
     }

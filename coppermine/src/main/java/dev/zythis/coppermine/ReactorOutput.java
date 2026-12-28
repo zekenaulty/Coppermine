@@ -39,8 +39,9 @@ public final class ReactorOutput {
     }
 
     static int notify(ServerLevel level, BlockPos pos, Block block, boolean changed) {
-        // Even a comparator two blocks out and facing away can probe another two blocks.
-        if (ready(level, pos, 4)) {
+        // A comparator two blocks out can face away, read through a conductor
+        // and sample a double chest whose other half is one block farther still.
+        if (ready(level, pos, 5)) {
             level.updateNeighbourForOutputSignal(pos, block);
             return 0;
         }
@@ -73,7 +74,7 @@ public final class ReactorOutput {
     // that walk is unsafe, or an old change is due, leave calculation to the reader's tick.
     private static boolean deferComparator(ServerLevel level, BlockPos at, BlockState state, Direction side,
                                            boolean changed) {
-        if (!state.is(Blocks.COMPARATOR) || ready(level, at, 2)) return false;
+        if (!state.is(Blocks.COMPARATOR) || ready(level, at, 3)) return false;
         if (changed) schedule(level, at, state, side, 2);
         return true;
     }

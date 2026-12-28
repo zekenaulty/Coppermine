@@ -73,6 +73,12 @@ public final class ReactorEdgeGameTests {
             cold(h, stone.east(), "stopping heat");
             h.assertTrue(core.signal() == 0 && !level.getBlockState(at).getValue(LIT)
                     && core.remaining() == 0 && core.port.getStackInSlot(1).isEmpty(), "zero delivery billed or stayed lit");
+            // The neighbor's shape callback itself can sample the next block.
+            level.setBlock(stone, Blocks.OAK_STAIRS.defaultBlockState().setValue(HORIZONTAL_FACING, Direction.EAST), QUIET);
+            cold(h, stone.east(), "stair setup");
+            core.publish(24_000);
+            core.deliver(0);
+            cold(h, stone.east(), "stair geometry");
         } finally {
             level.setBlock(at, Blocks.AIR.defaultBlockState(), QUIET);
             level.setBlock(stone, Blocks.AIR.defaultBlockState(), QUIET);
