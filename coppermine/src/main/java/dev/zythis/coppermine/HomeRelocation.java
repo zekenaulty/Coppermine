@@ -471,8 +471,12 @@ final class HomeRelocation {
 
     /** Decide where the requester belongs just before the swap. Run only after it succeeds. */
     static Runnable arrivalAfterSwap(ServerPlayer player, ServerLevel level, AABB departing, Runnable visitHome) {
-        // A second trip would replace the carried player's offset and forced respawn.
-        return travelsWithBase(player, level, departing) ? () -> {} : visitHome;
+        if (!travelsWithBase(player, level, departing)) return visitHome;
+        return () -> {
+            // Undo can fill a new hole, and the player's body can extend beyond the copied edge.
+            // Keep the offset unless the finished terrain requires the usual checked home trip.
+            if (level.getBlockCollisions(player, player.getBoundingBox()).iterator().hasNext()) visitHome.run();
+        };
     }
 
     private static boolean travelsWithBase(ServerPlayer player, ServerLevel level, AABB site) {

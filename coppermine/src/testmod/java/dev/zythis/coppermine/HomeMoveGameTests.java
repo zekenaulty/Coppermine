@@ -162,6 +162,22 @@ public final class HomeMoveGameTests {
         h.assertTrue(visits.get() == 1, "outside requester lost the home trip");
         h.assertTrue(player.position().equals(outside) && spawn.offset(shift).equals(player.getRespawnPosition()),
             "player and respawn must be checked independently");
+
+        // The feet travel, but the player's side overlaps terrain just beyond the copied edge.
+        player.setPos(outside.add(-0.125, 0, 0));
+        var move = HomeRelocation.arrivalAfterSwap(player, level, site, visits::incrementAndGet);
+        level.setBlockAndUpdate(origin.east(3).offset(shift), Blocks.STONE.defaultBlockState());
+        HomeRelocation.carryPlayer(player, level, site, shift);
+        move.run();
+        h.assertTrue(visits.get() == 2, "move ignored a blocked shoulder at the edge");
+
+        // A hole dug after the move disappears when the original ground is restored.
+        player.setPos(feet.add(Vec3.atLowerCornerOf(shift)));
+        var undo = HomeRelocation.arrivalAfterSwap(player, level, site.move(shift), visits::incrementAndGet);
+        level.setBlockAndUpdate(origin.east().above(), Blocks.STONE.defaultBlockState());
+        HomeRelocation.carryPlayer(player, level, site.move(shift), shift.multiply(-1));
+        undo.run();
+        h.assertTrue(visits.get() == 3, "undo ignored restored stone at head height");
         h.succeed();
     }
 
