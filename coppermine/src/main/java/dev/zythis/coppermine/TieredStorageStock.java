@@ -2,10 +2,12 @@ package dev.zythis.coppermine;
 
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.Comparator;
 import java.util.List;
 import java.util.Optional;
 import java.util.Set;
 import net.minecraft.core.HolderLookup;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
 import net.minecraft.nbt.NbtOps;
@@ -59,6 +61,7 @@ final class TieredStorageStock {
     }
 
     int size() { return keys.length; }
+    long revision() { return revision; }
     int stacksPerSlot() { return depth; }
     int matrixCount(int grade) { return matrices[grade]; }
     int count(int slot) { return counts[slot]; }
@@ -115,6 +118,14 @@ final class TieredStorageStock {
             if (counts[slot] > 0 && counts[slot] > (long) next * keys[slot].getMaxStackSize()) return slot;
         }
         return -1;
+    }
+
+    /** The last fitting returns the block to a movable ordinary container. Empty it first. */
+    int refundBlockedSlot() {
+        if (matrices[0] == 1) {
+            for (int slot = 0; slot < size(); slot++) if (counts[slot] != 0) return slot;
+        }
+        return blockedSlot();
     }
 
     /** Caller must provide room for the refund before ejecting. */
@@ -242,6 +253,28 @@ final class TieredStorageStock {
     ItemStack insert(ItemStack stack, boolean simulate) {
         var offer = plan(stack, false);
         return simulate ? remainder(stack, offer.accepted()) : offer.commit(this, stack);
+    }
+
+    /** Merge only identical variants. Work is bounded by physical addresses, even for a full Industrial store. */
+    void sort() {
+        var order = new ArrayList<Integer>();
+        for (int i = 0; i < size(); i++) if (counts[i] > 0) order.add(i);
+        order.sort(Comparator.comparing(i -> BuiltInRegistries.ITEM.getKey(keys[i].getItem()).toString()));
+        var sorted = new TieredStorageStock(tier);
+        int end = 0;
+        for (int source : order) {
+            int remaining = counts[source], limit = capacity(keys[source]);
+            for (int i = 0; i < end && remaining > 0; i++) {
+                if (!sorted.matches(i, keys[source])) continue;
+                int moved = Math.min(remaining, limit - sorted.counts[i]);
+                sorted.counts[i] += moved;
+                remaining -= moved;
+            }
+            if (remaining > 0) sorted.add(end++, keys[source], remaining);
+        }
+        System.arraycopy(sorted.keys, 0, keys, 0, size());
+        System.arraycopy(sorted.counts, 0, counts, 0, size());
+        revision++;
     }
 
     private static final int VERSION = 1;

@@ -2,6 +2,9 @@ package dev.zythis.coppermine.client;
 
 import dev.zythis.coppermine.TieredStorageFindPayload;
 import dev.zythis.coppermine.TieredStorageMenu;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Locale;
 import net.minecraft.ChatFormatting;
 import net.minecraft.Util;
 import net.minecraft.client.gui.GuiGraphics;
@@ -12,7 +15,9 @@ import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.player.Inventory;
+import net.minecraft.world.inventory.ClickType;
 import net.minecraft.world.inventory.Slot;
+import net.minecraft.world.item.ItemStack;
 import net.neoforged.neoforge.network.PacketDistributor;
 import org.lwjgl.glfw.GLFW;
 
@@ -32,6 +37,9 @@ public final class TieredStorageScreen extends AbstractContainerScreen<TieredSto
     private long lastWheel;
     private EditBox find;
     private int findDelay;
+    private Button eject;
+    private int findRight;
+    private static final String KEY = "gui.coppermine.tiered_storage.";
 
     public TieredStorageScreen(TieredStorageMenu menu, Inventory inventory, Component title) {
         super(menu, inventory, title);
@@ -47,10 +55,14 @@ public final class TieredStorageScreen extends AbstractContainerScreen<TieredSto
         var sort = addRenderableWidget(Button.builder(Component.translatable("gui.coppermine.tiered_storage.sort"), b -> sortStorage())
                 .bounds(leftPos + imageWidth - 38, topPos + 4, 31, 12).build());
         sort.setTooltip(Tooltip.create(Component.translatable("gui.coppermine.tiered_storage.sort_help")));
+        eject = addRenderableWidget(Button.builder(Component.translatable(KEY + "eject"), b -> {
+            if (minecraft != null && minecraft.gameMode != null && menu.fitted())
+                minecraft.gameMode.handleInventoryButtonClick(menu.containerId, TieredStorageMenu.EJECT);
+        }).bounds(leftPos + 96, topPos + 4, 40, 12).build());
         // Find fills the band under the rows, leaving room for the rows label when the storage scrolls.
         String query = find == null ? "" : find.getValue();
-        int right = imageWidth - 8 - (menu.positions() > 1 ? font.width(rowsLabel(menu.rows(), menu.rows(), menu.rows())) + 6 : 0);
-        find = new EditBox(font, leftPos + 7, topPos + 18 + menu.shownRows() * 18, right - 7, 12,
+        findRight = imageWidth - 8 - (menu.positions() > 1 ? font.width(rowsLabel(menu.rows(), menu.rows(), menu.rows())) + 6 : 0);
+        find = new EditBox(font, leftPos + 7, topPos + 18 + menu.shownRows() * 18, findRight - 7, 12,
                 Component.translatable("gui.coppermine.tiered_storage.find"));
         find.setMaxLength(TieredStorageFindPayload.MAX_LENGTH);
         find.setHint(Component.translatable("gui.coppermine.tiered_storage.find").withStyle(ChatFormatting.DARK_GRAY));
@@ -58,6 +70,44 @@ public final class TieredStorageScreen extends AbstractContainerScreen<TieredSto
         find.setValue(query);
         find.setResponder(value -> findDelay = 4);
         addRenderableWidget(find);
+        layoutFittings();
+    }
+
+    // The first depth arrives as a menu property after the ordinary opening packet.
+    private void layoutFittings() {
+        eject.visible = menu.fitted();
+        int x = menu.fitted() ? 43 : 7;
+        if (find.getX() != leftPos + x) {
+            find.setX(leftPos + x);
+            find.setWidth(findRight - x);
+        }
+    }
+
+    private static String exact(long value) { return String.format(Locale.ROOT, "%,d", value); }
+
+    private static String compact(int n) {
+        if (n < 10_000) return Integer.toString(n);
+        if (n < 1_000_000) return n / 1_000 + "k";
+        if (n < 1_000_000_000) return n / 1_000_000 + "M";
+        return n / 1_000_000_000 + "G";
+    }
+
+    private Component depthLabel() {
+        return Component.translatable(KEY + "depth", exact(menu.depth()));
+    }
+
+    private List<Component> ejectHelp() {
+        var lines = new ArrayList<Component>();
+        lines.add(Component.translatable(KEY + "eject_help", menu.highestGrade() + 1));
+        if (!menu.getCarried().isEmpty())
+            lines.add(Component.translatable(KEY + "clear_cursor").withStyle(ChatFormatting.RED));
+        else if (menu.blockedSlot() >= 0)
+            lines.add(Component.translatable(KEY + (menu.lastFitting() ? "empty_first" : "reduce_first"),
+                    menu.blockedSlot() + 1).withStyle(ChatFormatting.RED));
+        else if (!menu.roomForRefund())
+            lines.add(Component.translatable(KEY + "no_room").withStyle(ChatFormatting.RED));
+        else lines.add(Component.translatable(KEY + "eject_room").withStyle(ChatFormatting.GRAY));
+        return lines;
     }
 
     private String query() { return find == null ? "" : TieredStorageMenu.normalize(find.getValue()); }
@@ -126,6 +176,44 @@ public final class TieredStorageScreen extends AbstractContainerScreen<TieredSto
         minecraft.gameMode.handleInventoryButtonClick(menu.containerId, TieredStorageMenu.SCROLL + row);
     }
 
+    @Override protected void slotClicked(Slot slot, int index, int button, ClickType type) {
+        if (menu.fitted() && isStorageSlot(slot)
+                && (row() != menu.firstRow() || type != ClickType.PICKUP && type != ClickType.QUICK_MOVE)) return;
+        super.slotClicked(slot, index, button, type);
+    }
+
+    @Override protected List<Component> getTooltipFromContainerItem(ItemStack stack) {
+        var lines = new ArrayList<>(super.getTooltipFromContainerItem(stack));
+        if (menu.fitted() && isStorageSlot(hoveredSlot)) {
+            int slot = hoveredSlot.index;
+            lines.add(Component.translatable(KEY + "cell", menu.storageSlot(slot) + 1, exact(menu.quantity(slot)),
+                    exact((long) menu.depth() * stack.getMaxStackSize())).withStyle(ChatFormatting.AQUA));
+            lines.add(Component.translatable(KEY + "total", exact(menu.total(slot))).withStyle(ChatFormatting.GOLD));
+            lines.add(depthLabel().copy().withStyle(ChatFormatting.GRAY));
+        }
+        return lines;
+    }
+
+    @Override protected void renderSlotContents(GuiGraphics graphics, ItemStack stack, Slot slot, String vanillaCount) {
+        if (!menu.fitted() || !isStorageSlot(slot) || stack.isEmpty()) {
+            super.renderSlotContents(graphics, stack, slot, vanillaCount);
+            return;
+        }
+        int count = menu.quantity(slot.index);
+        String label = compact(count);
+        if (count <= 99) {
+            super.renderSlotContents(graphics, stack, slot, count > 1 ? label : "");
+            return;
+        }
+        super.renderSlotContents(graphics, stack, slot, "");
+        float scale = Math.min(1f, 16f / font.width(label));
+        graphics.pose().pushPose();
+        graphics.pose().translate(slot.x + 16, slot.y + 16, 220);
+        graphics.pose().scale(scale, scale, 1);
+        graphics.drawString(font, label, -font.width(label), -8, 0xffffffff, true);
+        graphics.pose().popPose();
+    }
+
     @Override protected void renderBg(GuiGraphics graphics, float partialTicks, int mouseX, int mouseY) {
         int rows = menu.shownRows();
         graphics.blit(BACKGROUND, leftPos, topPos, 0, 0, imageWidth, rows * 18 + 17);
@@ -157,8 +245,10 @@ public final class TieredStorageScreen extends AbstractContainerScreen<TieredSto
     }
 
     @Override protected void renderLabels(GuiGraphics graphics, int mouseX, int mouseY) {
-        // The title only: Find sits where the inventory label was.
-        graphics.drawString(font, title, titleLabelX, titleLabelY, 0x404040, false);
+        if (menu.fitted()) {
+            StationUi.line(graphics, font, title, titleLabelX, titleLabelY, 85, 0x404040);
+            graphics.drawString(font, "×" + compact(menu.depth()), 8, inventoryLabelY, 0x354B45, false);
+        } else graphics.drawString(font, title, titleLabelX, titleLabelY, 0x404040, false);
         if (menu.positions() > 1) {
             var rows = rowsLabel(menu.firstRow() + 1, menu.firstRow() + menu.shownRows(), menu.rows());
             graphics.drawString(font, rows, imageWidth - 8 - font.width(rows), inventoryLabelY, 0x404040, false);
@@ -166,8 +256,15 @@ public final class TieredStorageScreen extends AbstractContainerScreen<TieredSto
     }
 
     @Override public void render(GuiGraphics graphics, int mouseX, int mouseY, float partialTicks) {
+        layoutFittings();
         super.render(graphics, mouseX, mouseY, partialTicks);
         renderTooltip(graphics, mouseX, mouseY);
+        if (!menu.fitted()) return;
+        if (eject.isMouseOver(mouseX, mouseY)) graphics.renderComponentTooltip(font, ejectHelp(), mouseX, mouseY);
+        else if (isHovering(7, inventoryLabelY - 2, 34, 12, mouseX, mouseY))
+            graphics.renderComponentTooltip(font, List.of(depthLabel(), Component.translatable(KEY + "controls")), mouseX, mouseY);
+        else if (font.width(title) > 85 && isHovering(titleLabelX, titleLabelY, 85, 10, mouseX, mouseY))
+            graphics.renderTooltip(font, title, mouseX, mouseY);
     }
 
     @Override public boolean mouseClicked(double x, double y, int button) {

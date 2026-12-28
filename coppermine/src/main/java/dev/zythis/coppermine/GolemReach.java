@@ -83,12 +83,12 @@ public final class GolemReach {
 
     /** How many items matching {@code filter} the reached storage holds. */
     public int count(Predicate<ItemStack> filter) {
-        int n = 0;
+        long n = 0;
         for (var p : stores) for (int i = 0; i < p.handler().getSlots(); i++) {
             var s = p.handler().getStackInSlot(i);
-            if (!s.isEmpty() && filter.test(s)) n += s.getCount();
+            if (!s.isEmpty() && filter.test(s)) n += TieredStoragePort.quantity(p.handler(), i, s);
         }
-        return n;
+        return (int) Math.min(n, Integer.MAX_VALUE);
     }
 
     /** Takes up to {@code max} items matching {@code filter}, as stacks of one kind each. */

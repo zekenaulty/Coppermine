@@ -1,0 +1,76 @@
+package dev.zythis.coppermine;
+
+import net.minecraft.world.item.ItemStack;
+import net.neoforged.neoforge.items.IItemHandler;
+import net.neoforged.neoforge.items.wrapper.InvWrapper;
+
+/** A physical slot per counted address. A captured port stays bound to one installation. */
+public final class TieredStoragePort implements IItemHandler {
+    private final TieredStorageEntity storage;
+    private final TieredStorageStock stock;
+    private final long lifetime;
+
+    private TieredStoragePort(TieredStorageEntity storage) {
+        this.storage = storage;
+        this.stock = storage.stock();
+        this.lifetime = storage.galleryLifetime();
+    }
+
+    static IItemHandler of(TieredStorageEntity storage) {
+        if (!storage.available()) return null;
+        if (!storage.protectedStock()) return new InvWrapper(storage);
+        return storage.stock() == null ? null : new TieredStoragePort(storage);
+    }
+
+    private boolean live() {
+        return storage.stock() == stock && storage.galleryLifetime() == lifetime && storage.available();
+    }
+
+    @Override public int getSlots() { return live() ? stock.size() : 0; }
+
+    private boolean valid(int slot) { return slot >= 0 && slot < stock.size() && live(); }
+
+    @Override public ItemStack getStackInSlot(int slot) {
+        return valid(slot) ? stock.view(slot) : ItemStack.EMPTY;
+    }
+
+    @Override public int getSlotLimit(int slot) {
+        if (!valid(slot)) return 0;
+        var held = stock.view(slot);
+        return held.isEmpty() ? 99 * stock.stacksPerSlot() : stock.capacity(held);
+    }
+
+    @Override public boolean isItemValid(int slot, ItemStack stack) {
+        return valid(slot) && !stack.isEmpty();
+    }
+
+    @Override public ItemStack extractItem(int slot, int amount, boolean simulate) {
+        if (!valid(slot)) return ItemStack.EMPTY;
+        var taken = stock.take(slot, amount, simulate);
+        if (!simulate && !taken.isEmpty()) storage.stockChanged();
+        return taken;
+    }
+
+    @Override public ItemStack insertItem(int slot, ItemStack stack, boolean simulate) {
+        if (!valid(slot)) return stack;
+        return finish(stack, stock.insertAt(slot, stack, simulate), simulate);
+    }
+
+    /** For callers that explicitly target the entire inventory, including Create's stacked insertion. */
+    public ItemStack insert(ItemStack stack, boolean simulate) {
+        if (!live()) return stack;
+        return finish(stack, stock.insert(stack, simulate), simulate);
+    }
+
+    private ItemStack finish(ItemStack stack, ItemStack left, boolean simulate) {
+        if (!simulate && stack.getCount() != left.getCount()) storage.stockChanged();
+        return left;
+    }
+
+    /** Match with the reader's existing predicate, then count the entire matched address. */
+    static int quantity(IItemHandler handler, int slot, ItemStack visible) {
+        if (handler instanceof ConduitItemRouting.Filtered filter) return filter.quantity(slot, visible);
+        if (handler instanceof TieredStoragePort port) return port.valid(slot) ? port.stock.count(slot) : 0;
+        return visible.getCount();
+    }
+}
