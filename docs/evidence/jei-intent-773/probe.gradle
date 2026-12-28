@@ -1,0 +1,6 @@
+gradle.projectsEvaluated {
+    def project = gradle.rootProject
+    if (!project.hasProperty('copperTests') || project.findProperty('gameTests') != 'intent773,fulljei,refusedjei,oneclickgrid,placedtablejei,placedrefineryjei,nativejeitransfers')
+        throw new GradleException("Use the disposable #773 test command")
+    project.sourceSets.main.java.srcDir(project.file('.local/deep/fixture'))
+}

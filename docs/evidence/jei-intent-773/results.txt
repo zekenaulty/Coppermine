@@ -1,0 +1,14 @@
+[06:28:17] [Server thread/INFO] [minecraft/GameTestRunner]: Running test batch 'defaultBatch:0' (16 tests)...
+INTENT773 component piston=both strict=A-only guard=refused-both dispatches=0 fresh-B-piston=SUCCESS
+INTENT773 overflow drawers=27 dispatches=2 stock=REJECTED-both freed-slot=SUCCESS stowed=9
+INTENT773 maximum stock=SUCCESS sets=2
+INTENT773 count-only iron=2->1 stock=SUCCESS sets=1 peer=iron
+INTENT773 gold guard=refused-both dispatches=0 stock=SUCCESS center=gold peer=iron result=empty
+[06:28:19] [Server thread/ERROR] [me.je.co.tr.BasicRecipeTransferHandlerServer/]: Tried to transfer recipe but was given an empty inventory slot as an ingredient source: 1
+INTENT773 empty guard=refused-both dispatches=0 stock=REJECTED returned-iron=SUCCESS
+INTENT773 iron plain=09010101020103010401050106010701080109090102030405060708093f0a0b0c0d0e0f101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f40414243444546474800012a counted=09010101010201010301010401010501010601010701010801010901090102030405060708093f0a0b0c0d0e0f101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f40414243444546474800012a
+INTENT773 block plain=09010101020103010401050106010701080109090102030405060708093f0a0b0c0d0e0f101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f40414243444546474800012a counted=09010101010201010301010401010501010601010701010801010901090102030405060708093f0a0b0c0d0e0f101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f40414243444546474800012a planner=JEI same=true shift-diff=true id-diff=true guard=refused-both dispatches=0 fresh-gold=SUCCESS
+INTENT773 planks oak=true birch=true guard=refused-both dispatches=0 fresh-birch=SUCCESS
+[06:28:19] [Server thread/INFO] [minecraft/GameTestServer]: All 16 required tests passed :)
+[06:28:20] [Server thread/INFO] [minecraft/GameTestServer]: Game test server shutting down
+BUILD SUCCESSFUL in 35s
