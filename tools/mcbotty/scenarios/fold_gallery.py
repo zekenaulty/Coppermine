@@ -19,7 +19,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from recovery_save import save_records  # noqa: E402
+from recovery_save import require_clients, save_records  # noqa: E402
 from two_players import Pair, aim  # noqa: E402
 
 WORLD = "minecraft:overworld"
@@ -185,6 +185,7 @@ class Gallery:
         require(WORLD in receipt, "receipt has the wrong return world")
         require(visit and visit not in self.receipts, "missing or reused visit identifier")
         self.receipts.add(visit)
+        self.last_visit = visit
         self.snapshot(key, "inside-ledger")
         self.frame(key, self.arrival_frame)
         return pos
@@ -304,6 +305,11 @@ class Gallery:
                 if phase == "park":
                     self.enter()
                     save_records(self.run)
+                    name = self.players["alpha"].name
+                    self.world(name, GALLERY, timeout=0)
+                    current = self.run(f"data get entity {name} {RECEIPT}.Visit").partition("[I;")[2]
+                    require(current == self.last_visit, "visit changed during save")
+                    require_clients(self.run, self.players.values())
                     self.log["parked"] = self.baseline
                     self.record("saved-inside")
                     return

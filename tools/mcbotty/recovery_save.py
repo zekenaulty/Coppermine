@@ -83,6 +83,16 @@ def save_records(cmd):
         raise RuntimeError(f"save failed: {reply}")
 
 
+def require_clients(cmd, clients):
+    names = sorted(c.name for c in clients)
+    roster = re.fullmatch(r"There are (\d+) of a max of \d+ players online: (.+)", cmd("list").strip())
+    if not names or not roster or int(roster[1]) != len(names) or sorted(roster[2].split(", ")) != names:
+        raise RuntimeError("unexpected player list during save check")
+    for client in clients:
+        if not client.status().get("in_world") or (client.state().get("player") or {}).get("name") != client.name:
+            raise RuntimeError(f"{client.name}: client not ready for save check")
+
+
 def read_live(world, cmd, clients, read):
     """For a live region read only. Leave a running QA server running, even on deferral."""
     def tick():
@@ -92,18 +102,9 @@ def read_live(world, cmd, clients, read):
             raise RuntimeError(f"cannot read game time: {reply}")
         return int(match[1])
 
-    def connected():
-        names = sorted(c.name for c in clients)
-        roster = re.fullmatch(r"There are (\d+) of a max of \d+ players online: (.+)", cmd("list").strip())
-        if not names or not roster or int(roster[1]) != len(names) or sorted(roster[2].split(", ")) != names:
-            raise RuntimeError("unexpected player list during region check")
-        for client in clients:
-            if not client.status().get("in_world") or (client.state().get("player") or {}).get("name") != client.name:
-                raise RuntimeError(f"{client.name}: client not ready for region check")
-
     if not (world.parent / ".mcbotty-disposable").is_file():
         raise RuntimeError("expected a disposable QA server")
-    connected()
+    require_clients(cmd, clients)
     if cmd("tick query").partition("\n")[0].strip() != "The game is running normally":
         raise RuntimeError("expected a running server before region check")
     try:
@@ -112,17 +113,17 @@ def read_live(world, cmd, clients, read):
         frozen = tick()
         require_quiet(world, tick, frozen, lambda sample: print("region check", sample, flush=True), settle=True)
         start = time.monotonic()
-        connected()
+        require_clients(cmd, clients)
         if tick() != frozen or time.monotonic() - start >= 2:
             raise RuntimeError("flush deferred: tick advanced or final readiness checks too slow")
         reply = cmd("save-all flush")
         if "Saved the game" not in reply.splitlines() or tick() != frozen:
             raise RuntimeError(f"unconfirmed flush at tick {frozen}: {reply}")
-        connected()
+        require_clients(cmd, clients)
         if world_files.read(world / "level.dat")["Data"]["Time"] != frozen:
             raise RuntimeError("level clock does not match the flush")
         result = read()
-        connected()
+        require_clients(cmd, clients)
         if tick() != frozen:
             raise RuntimeError("tick advanced during region read")
         return result

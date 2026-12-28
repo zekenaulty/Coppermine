@@ -9,6 +9,7 @@ from unittest.mock import Mock, patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parent / "scenarios"))
 from industrial_endurance import Factory, recovery_save
+import fold_gallery
 import foldroom_map
 import wand_protection
 
@@ -94,6 +95,29 @@ class QuietTest(unittest.TestCase):
 
 
 class SaveCallerTest(unittest.TestCase):
+    def test_park_only_records_the_same_live_visit_after_save(self):
+        for connected, visit in ((False, "1]"), (True, "2]"), (True, "1]")):
+            with self.subTest(connected=connected, visit=visit):
+                g = fold_gallery.Gallery.__new__(fold_gallery.Gallery)
+                g.pair = g.roster = g.setup = g.enter = g.record = Mock()
+                client = Mock()
+                client.name = "Visitor"
+                client.status.return_value = {"in_world": connected}
+                client.state.return_value = {"player": {"name": client.name}}
+                g.players = {"alpha": client}
+                g.last_visit = "1]"
+                g.log = {}
+                g.baseline = {"alpha": "control"}
+                g.run = Mock(side_effect=["Saved the game", '"coppermine:fold_gallery"', "[I;" + visit,
+                                          "There are 1 of a max of 4 players online: Visitor"])
+                if connected and visit == g.last_visit:
+                    g.execute(["park"])
+                    self.assertEqual(g.log["parked"], g.baseline)
+                else:
+                    with self.assertRaisesRegex((AssertionError, RuntimeError), "visit changed|client not ready"):
+                        g.execute(["park"])
+                    self.assertNotIn("parked", g.log)
+
     def test_separate_map_audit_needs_verified_stop(self):
         trial = foldroom_map.Trial.__new__(foldroom_map.Trial)
         temp = tempfile.TemporaryDirectory()
