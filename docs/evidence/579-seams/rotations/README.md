@@ -102,7 +102,7 @@ Start in this directory with Python 3.12, NumPy 2.3.5 and Pillow 13.0.0. Set `CL
 1.21.1 client JAR, `MODS` to the 22 locked JARs and `CONTROLS` to the earlier
 [inventory run's output](../inventory.md#run). Use unmodified LF sources. Set `PRODUCER` to
 [the pinned #762 checkout](https://github.com/zekenaulty/Coppermine/tree/3aa8dd84847b252109d4cccc79ae31276e85ccd6),
-`PACKS` to the folder with the three [Test 30 ZIPs](https://github.com/zekenaulty/Coppermine/issues/668#issuecomment-8147701031)
+`PACKS` to the folder with the three [Test 30 ZIPs](https://github.com/zekenaulty/Coppermine/releases/tag/copper-canvas/test/0030)
 and `OUT` to a new directory under an existing scratch folder.
 
 ```sh
@@ -114,6 +114,9 @@ OPENBLAS_NUM_THREADS=1 python3 -I -B audit.py \
   --pack16 "$PACKS/Copper-and-Canvas-16x-0030.zip" \
   --out "$OUT" --compare recorded
 ```
+
+The three published ZIPs [match staging](https://github.com/zekenaulty/Coppermine/issues/668#issuecomment-8148444849)
+byte for byte. The published files passed this replay. The client views above used the staged 64×.
 
 The script verifies all three ZIP hashes, 20 default and 60 pack inputs, 640 straight controls
 and 1,920 ordered comparisons. A successful replay matches all three committed CSVs byte for byte.
