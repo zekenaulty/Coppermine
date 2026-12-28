@@ -136,7 +136,7 @@ public final class StationUpgradeOrderGameTests {
         h.succeed();
     }
 
-    // Stagger requests from independent cases so they do not consume each other's server allowance.
+    // Fixture starts can drift. Keep at most two order users in a batch to match the server's read limit.
     @GameTest(template = "test_room", batch = BATCH)
     public static void stopIsBoundToTheConfirmedQuoteAndReportsUnspentRows(GameTestHelper h) {
         var o = new Order(h);
@@ -222,7 +222,7 @@ public final class StationUpgradeOrderGameTests {
         });
     }
 
-    @GameTest(template = "test_room", batch = BATCH, timeoutTicks = 280)
+    @GameTest(template = "test_room", batch = "station_upgrade_order_long_read", timeoutTicks = 280)
     public static void aLongReadDoesNotExtendAPaymentOrChangeTheSelection(GameTestHelper h) {
         h.runAfterDelay(15, () -> {
             var o = new Order(h);
