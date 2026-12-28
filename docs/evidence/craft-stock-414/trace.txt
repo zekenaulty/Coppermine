@@ -1,0 +1,128 @@
+g2-0-placed-0-52-one INVENTORY INPUT (#250) remote ProjectTableMenu menu=3 PICKUP button=0 slot=0 state=2->3 cursor changed after 51 ms
+g2-0-placed-0-52-move INVENTORY INPUT (#250) remote ProjectTableMenu menu=3 QUICK_MOVE button=0 slot=0 state=5->7 no observed change after 2021 ms
+g2-0-placed-0-52-stop INVENTORY INPUT (#250) remote ProjectTableMenu menu=3 QUICK_MOVE button=0 slot=0 state=7->7 no observed change after 2011 ms
+g2-0-placed-0-52-retry INVENTORY INPUT (#250) remote ProjectTableMenu menu=4 QUICK_MOVE button=0 slot=0 state=1->4 slot changed after 59 ms
+g2-0-placed-200-52-one INVENTORY INPUT (#250) remote ProjectTableMenu menu=5 PICKUP button=0 slot=0 state=2->3 cursor changed after 317 ms
+g2-0-placed-200-52-move INVENTORY INPUT (#250) remote ProjectTableMenu menu=5 QUICK_MOVE button=0 slot=0 state=5->7 no observed change after 2013 ms
+g2-0-placed-200-52-stop INVENTORY INPUT (#250) remote ProjectTableMenu menu=5 QUICK_MOVE button=0 slot=0 state=7->7 no observed change after 2010 ms
+g2-0-placed-200-52-retry INVENTORY INPUT (#250) remote ProjectTableMenu menu=6 QUICK_MOVE button=0 slot=0 state=1->4 slot changed after 282 ms
+g2-0-worn-200-52-one INVENTORY INPUT (#250) remote ProjectTableMenu menu=7 PICKUP button=0 slot=0 state=3->5 cursor changed after 264 ms
+g2-0-worn-200-52-move INVENTORY INPUT (#250) remote ProjectTableMenu menu=7 QUICK_MOVE button=0 slot=0 state=7->10 no observed change after 2023 ms
+g2-0-worn-200-52-stop INVENTORY INPUT (#250) remote ProjectTableMenu menu=7 QUICK_MOVE button=0 slot=0 state=10->10 no observed change after 2035 ms
+g2-0-worn-200-52-retry INVENTORY INPUT (#250) remote ProjectTableMenu menu=8 QUICK_MOVE button=0 slot=0 state=1->5 slot changed after 239 ms
+g2-0-worn-0-52-one INVENTORY INPUT (#250) remote ProjectTableMenu menu=9 PICKUP button=0 slot=0 state=3->5 cursor changed after 58 ms
+g2-0-worn-0-52-move INVENTORY INPUT (#250) remote ProjectTableMenu menu=9 QUICK_MOVE button=0 slot=0 state=7->10 no observed change after 2029 ms
+g2-0-worn-0-52-stop INVENTORY INPUT (#250) remote ProjectTableMenu menu=9 QUICK_MOVE button=0 slot=0 state=10->10 no observed change after 2008 ms
+g2-0-worn-0-52-retry INVENTORY INPUT (#250) remote ProjectTableMenu menu=10 QUICK_MOVE button=0 slot=0 state=1->5 slot changed after 65 ms
+g2-1-worn-200-51-one INVENTORY INPUT (#250) remote ProjectTableMenu menu=11 PICKUP button=0 slot=0 state=3->5 cursor changed after 257 ms
+g2-1-worn-200-51-move INVENTORY INPUT (#250) remote ProjectTableMenu menu=11 QUICK_MOVE button=0 slot=0 state=7->10 no observed change after 2005 ms
+g2-1-worn-200-51-stop INVENTORY INPUT (#250) remote ProjectTableMenu menu=11 QUICK_MOVE button=0 slot=0 state=10->10 no observed change after 2010 ms
+g2-1-worn-200-51-retry INVENTORY INPUT (#250) remote ProjectTableMenu menu=12 QUICK_MOVE button=0 slot=0 state=1->6 slot changed after 236 ms
+g2-1-worn-0-51-one INVENTORY INPUT (#250) remote ProjectTableMenu menu=13 PICKUP button=0 slot=0 state=3->5 cursor changed after 76 ms
+g2-1-worn-0-51-move INVENTORY INPUT (#250) remote ProjectTableMenu menu=13 QUICK_MOVE button=0 slot=0 state=7->10 no observed change after 2028 ms
+g2-1-worn-0-51-stop INVENTORY INPUT (#250) remote ProjectTableMenu menu=13 QUICK_MOVE button=0 slot=0 state=10->10 no observed change after 2035 ms
+g2-1-worn-0-51-retry INVENTORY INPUT (#250) remote ProjectTableMenu menu=14 QUICK_MOVE button=0 slot=0 state=1->6 slot changed after 101 ms
+g2-1-placed-0-51-one INVENTORY INPUT (#250) remote ProjectTableMenu menu=15 PICKUP button=0 slot=0 state=2->3 cursor changed after 68 ms
+g2-1-placed-0-51-move INVENTORY INPUT (#250) remote ProjectTableMenu menu=15 QUICK_MOVE button=0 slot=0 state=5->7 no observed change after 2006 ms
+g2-1-placed-0-51-stop INVENTORY INPUT (#250) remote ProjectTableMenu menu=15 QUICK_MOVE button=0 slot=0 state=7->7 no observed change after 2007 ms
+g2-1-placed-0-51-retry INVENTORY INPUT (#250) remote ProjectTableMenu menu=16 QUICK_MOVE button=0 slot=0 state=1->5 slot changed after 70 ms
+g2-1-placed-200-51-one INVENTORY INPUT (#250) remote ProjectTableMenu menu=17 PICKUP button=0 slot=0 state=2->3 cursor changed after 232 ms
+g2-1-placed-200-51-move INVENTORY INPUT (#250) remote ProjectTableMenu menu=17 QUICK_MOVE button=0 slot=0 state=5->7 no observed change after 2038 ms
+g2-1-placed-200-51-stop INVENTORY INPUT (#250) remote ProjectTableMenu menu=17 QUICK_MOVE button=0 slot=0 state=7->7 no observed change after 2043 ms
+g2-1-placed-200-51-retry INVENTORY INPUT (#250) remote ProjectTableMenu menu=18 QUICK_MOVE button=0 slot=0 state=1->5 slot changed after 252 ms
+g2-2-placed-0-52-one INVENTORY INPUT (#250) remote ProjectTableMenu menu=19 PICKUP button=0 slot=0 state=2->3 cursor changed after 73 ms
+g2-2-placed-0-52-move INVENTORY INPUT (#250) remote ProjectTableMenu menu=19 QUICK_MOVE button=0 slot=0 state=5->7 no observed change after 2006 ms
+g2-2-placed-0-52-stop INVENTORY INPUT (#250) remote ProjectTableMenu menu=19 QUICK_MOVE button=0 slot=0 state=7->7 no observed change after 2009 ms
+g2-2-placed-0-52-retry INVENTORY INPUT (#250) remote ProjectTableMenu menu=20 QUICK_MOVE button=0 slot=0 state=1->4 slot changed after 72 ms
+g2-2-placed-200-52-one INVENTORY INPUT (#250) remote ProjectTableMenu menu=21 PICKUP button=0 slot=0 state=2->3 cursor changed after 277 ms
+g2-2-placed-200-52-move INVENTORY INPUT (#250) remote ProjectTableMenu menu=21 QUICK_MOVE button=0 slot=0 state=5->7 no observed change after 2031 ms
+g2-2-placed-200-52-stop INVENTORY INPUT (#250) remote ProjectTableMenu menu=21 QUICK_MOVE button=0 slot=0 state=7->7 no observed change after 2003 ms
+g2-2-placed-200-52-retry INVENTORY INPUT (#250) remote ProjectTableMenu menu=22 QUICK_MOVE button=0 slot=0 state=1->4 slot changed after 343 ms
+g2-2-worn-200-52-one INVENTORY INPUT (#250) remote ProjectTableMenu menu=23 PICKUP button=0 slot=0 state=3->5 cursor changed after 277 ms
+g2-2-worn-200-52-move INVENTORY INPUT (#250) remote ProjectTableMenu menu=23 QUICK_MOVE button=0 slot=0 state=7->10 no observed change after 2044 ms
+g2-2-worn-200-52-stop INVENTORY INPUT (#250) remote ProjectTableMenu menu=23 QUICK_MOVE button=0 slot=0 state=10->10 no observed change after 2014 ms
+g2-2-worn-200-52-retry INVENTORY INPUT (#250) remote ProjectTableMenu menu=24 QUICK_MOVE button=0 slot=0 state=1->5 slot changed after 233 ms
+g2-2-worn-0-52-one INVENTORY INPUT (#250) remote ProjectTableMenu menu=25 PICKUP button=0 slot=0 state=3->5 cursor changed after 70 ms
+g2-2-worn-0-52-move INVENTORY INPUT (#250) remote ProjectTableMenu menu=25 QUICK_MOVE button=0 slot=0 state=7->10 no observed change after 2018 ms
+g2-2-worn-0-52-stop INVENTORY INPUT (#250) remote ProjectTableMenu menu=25 QUICK_MOVE button=0 slot=0 state=10->10 no observed change after 2009 ms
+g2-2-worn-0-52-retry INVENTORY INPUT (#250) remote ProjectTableMenu menu=26 QUICK_MOVE button=0 slot=0 state=1->5 slot changed after 67 ms
+g2-3-worn-200-51-one INVENTORY INPUT (#250) remote ProjectTableMenu menu=27 PICKUP button=0 slot=0 state=3->5 cursor changed after 244 ms
+g2-3-worn-200-51-move INVENTORY INPUT (#250) remote ProjectTableMenu menu=27 QUICK_MOVE button=0 slot=0 state=7->10 no observed change after 2026 ms
+g2-3-worn-200-51-stop INVENTORY INPUT (#250) remote ProjectTableMenu menu=27 QUICK_MOVE button=0 slot=0 state=10->10 no observed change after 2047 ms
+g2-3-worn-200-51-retry INVENTORY INPUT (#250) remote ProjectTableMenu menu=28 QUICK_MOVE button=0 slot=0 state=1->6 slot changed after 243 ms
+g2-3-worn-0-51-one INVENTORY INPUT (#250) remote ProjectTableMenu menu=29 PICKUP button=0 slot=0 state=3->5 cursor changed after 64 ms
+g2-3-worn-0-51-move INVENTORY INPUT (#250) remote ProjectTableMenu menu=29 QUICK_MOVE button=0 slot=0 state=7->10 no observed change after 2025 ms
+g2-3-worn-0-51-stop INVENTORY INPUT (#250) remote ProjectTableMenu menu=29 QUICK_MOVE button=0 slot=0 state=10->10 no observed change after 2002 ms
+g2-3-worn-0-51-retry INVENTORY INPUT (#250) remote ProjectTableMenu menu=30 QUICK_MOVE button=0 slot=0 state=1->6 slot changed after 81 ms
+g2-3-placed-0-51-one INVENTORY INPUT (#250) remote ProjectTableMenu menu=31 PICKUP button=0 slot=0 state=2->3 cursor changed after 144 ms
+g2-3-placed-0-51-move INVENTORY INPUT (#250) remote ProjectTableMenu menu=31 QUICK_MOVE button=0 slot=0 state=5->7 no observed change after 2037 ms
+g2-3-placed-0-51-stop INVENTORY INPUT (#250) remote ProjectTableMenu menu=31 QUICK_MOVE button=0 slot=0 state=7->7 no observed change after 2028 ms
+g2-3-placed-0-51-retry INVENTORY INPUT (#250) remote ProjectTableMenu menu=32 QUICK_MOVE button=0 slot=0 state=1->5 slot changed after 78 ms
+g2-3-placed-200-51-one INVENTORY INPUT (#250) remote ProjectTableMenu menu=33 PICKUP button=0 slot=0 state=2->3 cursor changed after 258 ms
+g2-3-placed-200-51-move INVENTORY INPUT (#250) remote ProjectTableMenu menu=33 QUICK_MOVE button=0 slot=0 state=5->7 no observed change after 2032 ms
+g2-3-placed-200-51-stop INVENTORY INPUT (#250) remote ProjectTableMenu menu=33 QUICK_MOVE button=0 slot=0 state=7->7 no observed change after 2045 ms
+g2-3-placed-200-51-retry INVENTORY INPUT (#250) remote ProjectTableMenu menu=34 QUICK_MOVE button=0 slot=0 state=1->5 slot changed after 234 ms
+g3-0-placed-0-52-one INVENTORY INPUT (#250) remote ProjectTableMenu menu=1 PICKUP button=0 slot=0 state=2->3 cursor changed after 146 ms
+g3-0-placed-0-52-move INVENTORY INPUT (#250) remote ProjectTableMenu menu=1 QUICK_MOVE button=0 slot=0 state=5->7 no observed change after 2021 ms
+g3-0-placed-0-52-stop INVENTORY INPUT (#250) remote ProjectTableMenu menu=1 QUICK_MOVE button=0 slot=0 state=7->7 no observed change after 2028 ms
+g3-0-placed-0-52-retry INVENTORY INPUT (#250) remote ProjectTableMenu menu=2 QUICK_MOVE button=0 slot=0 state=1->4 slot changed after 120 ms
+g3-0-placed-200-52-one INVENTORY INPUT (#250) remote ProjectTableMenu menu=3 PICKUP button=0 slot=0 state=2->3 cursor changed after 252 ms
+g3-0-placed-200-52-move INVENTORY INPUT (#250) remote ProjectTableMenu menu=3 QUICK_MOVE button=0 slot=0 state=5->7 no observed change after 2048 ms
+g3-0-placed-200-52-stop INVENTORY INPUT (#250) remote ProjectTableMenu menu=3 QUICK_MOVE button=0 slot=0 state=7->7 no observed change after 2042 ms
+g3-0-placed-200-52-retry INVENTORY INPUT (#250) remote ProjectTableMenu menu=4 QUICK_MOVE button=0 slot=0 state=1->4 slot changed after 285 ms
+g3-0-worn-200-52-one INVENTORY INPUT (#250) remote ProjectTableMenu menu=5 PICKUP button=0 slot=0 state=3->5 cursor changed after 285 ms
+g3-0-worn-200-52-move INVENTORY INPUT (#250) remote ProjectTableMenu menu=5 QUICK_MOVE button=0 slot=0 state=7->10 no observed change after 2021 ms
+g3-0-worn-200-52-stop INVENTORY INPUT (#250) remote ProjectTableMenu menu=5 QUICK_MOVE button=0 slot=0 state=10->10 no observed change after 2016 ms
+g3-0-worn-200-52-retry INVENTORY INPUT (#250) remote ProjectTableMenu menu=6 QUICK_MOVE button=0 slot=0 state=1->5 slot changed after 270 ms
+g3-0-worn-0-52-one INVENTORY INPUT (#250) remote ProjectTableMenu menu=7 PICKUP button=0 slot=0 state=3->5 cursor changed after 65 ms
+g3-0-worn-0-52-move INVENTORY INPUT (#250) remote ProjectTableMenu menu=7 QUICK_MOVE button=0 slot=0 state=7->10 no observed change after 2037 ms
+g3-0-worn-0-52-stop INVENTORY INPUT (#250) remote ProjectTableMenu menu=7 QUICK_MOVE button=0 slot=0 state=10->10 no observed change after 2014 ms
+g3-0-worn-0-52-retry INVENTORY INPUT (#250) remote ProjectTableMenu menu=8 QUICK_MOVE button=0 slot=0 state=1->5 slot changed after 81 ms
+g3-1-worn-200-51-one INVENTORY INPUT (#250) remote ProjectTableMenu menu=9 PICKUP button=0 slot=0 state=3->5 cursor changed after 266 ms
+g3-1-worn-200-51-move INVENTORY INPUT (#250) remote ProjectTableMenu menu=9 QUICK_MOVE button=0 slot=0 state=7->10 no observed change after 2005 ms
+g3-1-worn-200-51-stop INVENTORY INPUT (#250) remote ProjectTableMenu menu=9 QUICK_MOVE button=0 slot=0 state=10->10 no observed change after 2158 ms
+g3-1-worn-200-51-retry INVENTORY INPUT (#250) remote ProjectTableMenu menu=10 QUICK_MOVE button=0 slot=0 state=1->6 slot changed after 288 ms
+g3-1-worn-0-51-one INVENTORY INPUT (#250) remote ProjectTableMenu menu=11 PICKUP button=0 slot=0 state=3->5 cursor changed after 86 ms
+g3-1-worn-0-51-move INVENTORY INPUT (#250) remote ProjectTableMenu menu=11 QUICK_MOVE button=0 slot=0 state=7->10 no observed change after 2027 ms
+g3-1-worn-0-51-stop INVENTORY INPUT (#250) remote ProjectTableMenu menu=11 QUICK_MOVE button=0 slot=0 state=10->10 no observed change after 2036 ms
+g3-1-worn-0-51-retry INVENTORY INPUT (#250) remote ProjectTableMenu menu=12 QUICK_MOVE button=0 slot=0 state=1->6 slot changed after 126 ms
+g3-1-placed-0-51-one INVENTORY INPUT (#250) remote ProjectTableMenu menu=13 PICKUP button=0 slot=0 state=2->3 cursor changed after 74 ms
+g3-1-placed-0-51-move INVENTORY INPUT (#250) remote ProjectTableMenu menu=13 QUICK_MOVE button=0 slot=0 state=5->7 no observed change after 2045 ms
+g3-1-placed-0-51-stop INVENTORY INPUT (#250) remote ProjectTableMenu menu=13 QUICK_MOVE button=0 slot=0 state=7->7 no observed change after 2004 ms
+g3-1-placed-0-51-retry INVENTORY INPUT (#250) remote ProjectTableMenu menu=14 QUICK_MOVE button=0 slot=0 state=1->5 slot changed after 129 ms
+g3-1-placed-200-51-one INVENTORY INPUT (#250) remote ProjectTableMenu menu=15 PICKUP button=0 slot=0 state=2->3 cursor changed after 227 ms
+g3-1-placed-200-51-move INVENTORY INPUT (#250) remote ProjectTableMenu menu=15 QUICK_MOVE button=0 slot=0 state=5->7 no observed change after 2003 ms
+g3-1-placed-200-51-stop INVENTORY INPUT (#250) remote ProjectTableMenu menu=15 QUICK_MOVE button=0 slot=0 state=7->7 no observed change after 2010 ms
+g3-1-placed-200-51-retry INVENTORY INPUT (#250) remote ProjectTableMenu menu=16 QUICK_MOVE button=0 slot=0 state=1->5 slot changed after 251 ms
+g3-2-placed-0-52-one INVENTORY INPUT (#250) remote ProjectTableMenu menu=17 PICKUP button=0 slot=0 state=2->3 cursor changed after 79 ms
+g3-2-placed-0-52-move INVENTORY INPUT (#250) remote ProjectTableMenu menu=17 QUICK_MOVE button=0 slot=0 state=5->7 no observed change after 2006 ms
+g3-2-placed-0-52-stop INVENTORY INPUT (#250) remote ProjectTableMenu menu=17 QUICK_MOVE button=0 slot=0 state=7->7 no observed change after 2048 ms
+g3-2-placed-0-52-retry INVENTORY INPUT (#250) remote ProjectTableMenu menu=18 QUICK_MOVE button=0 slot=0 state=1->4 slot changed after 97 ms
+g3-2-placed-200-52-one INVENTORY INPUT (#250) remote ProjectTableMenu menu=19 PICKUP button=0 slot=0 state=2->3 cursor changed after 244 ms
+g3-2-placed-200-52-move INVENTORY INPUT (#250) remote ProjectTableMenu menu=19 QUICK_MOVE button=0 slot=0 state=5->7 no observed change after 2009 ms
+g3-2-placed-200-52-stop INVENTORY INPUT (#250) remote ProjectTableMenu menu=19 QUICK_MOVE button=0 slot=0 state=7->7 no observed change after 2026 ms
+g3-2-placed-200-52-retry INVENTORY INPUT (#250) remote ProjectTableMenu menu=20 QUICK_MOVE button=0 slot=0 state=1->4 slot changed after 238 ms
+g3-2-worn-200-52-one INVENTORY INPUT (#250) remote ProjectTableMenu menu=21 PICKUP button=0 slot=0 state=3->5 cursor changed after 244 ms
+g3-2-worn-200-52-move INVENTORY INPUT (#250) remote ProjectTableMenu menu=21 QUICK_MOVE button=0 slot=0 state=7->10 no observed change after 2036 ms
+g3-2-worn-200-52-stop INVENTORY INPUT (#250) remote ProjectTableMenu menu=21 QUICK_MOVE button=0 slot=0 state=10->10 no observed change after 2047 ms
+g3-2-worn-200-52-retry INVENTORY INPUT (#250) remote ProjectTableMenu menu=22 QUICK_MOVE button=0 slot=0 state=1->5 slot changed after 237 ms
+g3-2-worn-0-52-one INVENTORY INPUT (#250) remote ProjectTableMenu menu=23 PICKUP button=0 slot=0 state=3->5 cursor changed after 83 ms
+g3-2-worn-0-52-move INVENTORY INPUT (#250) remote ProjectTableMenu menu=23 QUICK_MOVE button=0 slot=0 state=7->10 no observed change after 2030 ms
+g3-2-worn-0-52-stop INVENTORY INPUT (#250) remote ProjectTableMenu menu=23 QUICK_MOVE button=0 slot=0 state=10->10 no observed change after 2002 ms
+g3-2-worn-0-52-retry INVENTORY INPUT (#250) remote ProjectTableMenu menu=24 QUICK_MOVE button=0 slot=0 state=1->5 slot changed after 63 ms
+g3-3-worn-200-51-one INVENTORY INPUT (#250) remote ProjectTableMenu menu=25 PICKUP button=0 slot=0 state=3->5 cursor changed after 267 ms
+g3-3-worn-200-51-move INVENTORY INPUT (#250) remote ProjectTableMenu menu=25 QUICK_MOVE button=0 slot=0 state=7->10 no observed change after 2042 ms
+g3-3-worn-200-51-stop INVENTORY INPUT (#250) remote ProjectTableMenu menu=25 QUICK_MOVE button=0 slot=0 state=10->10 no observed change after 2002 ms
+g3-3-worn-200-51-retry INVENTORY INPUT (#250) remote ProjectTableMenu menu=26 QUICK_MOVE button=0 slot=0 state=1->6 slot changed after 256 ms
+g3-3-worn-0-51-one INVENTORY INPUT (#250) remote ProjectTableMenu menu=27 PICKUP button=0 slot=0 state=3->5 cursor changed after 59 ms
+g3-3-worn-0-51-move INVENTORY INPUT (#250) remote ProjectTableMenu menu=27 QUICK_MOVE button=0 slot=0 state=7->10 no observed change after 2008 ms
+g3-3-worn-0-51-stop INVENTORY INPUT (#250) remote ProjectTableMenu menu=27 QUICK_MOVE button=0 slot=0 state=10->10 no observed change after 2020 ms
+g3-3-worn-0-51-retry INVENTORY INPUT (#250) remote ProjectTableMenu menu=28 QUICK_MOVE button=0 slot=0 state=1->6 slot changed after 58 ms
+g3-3-placed-0-51-one INVENTORY INPUT (#250) remote ProjectTableMenu menu=29 PICKUP button=0 slot=0 state=2->3 cursor changed after 56 ms
+g3-3-placed-0-51-move INVENTORY INPUT (#250) remote ProjectTableMenu menu=29 QUICK_MOVE button=0 slot=0 state=5->7 no observed change after 2009 ms
+g3-3-placed-0-51-stop INVENTORY INPUT (#250) remote ProjectTableMenu menu=29 QUICK_MOVE button=0 slot=0 state=7->7 no observed change after 2069 ms
+g3-3-placed-0-51-retry INVENTORY INPUT (#250) remote ProjectTableMenu menu=30 QUICK_MOVE button=0 slot=0 state=1->5 slot changed after 59 ms
+g3-3-placed-200-51-one INVENTORY INPUT (#250) remote ProjectTableMenu menu=31 PICKUP button=0 slot=0 state=2->3 cursor changed after 253 ms
+g3-3-placed-200-51-move INVENTORY INPUT (#250) remote ProjectTableMenu menu=31 QUICK_MOVE button=0 slot=0 state=5->7 no observed change after 2020 ms
+g3-3-placed-200-51-stop INVENTORY INPUT (#250) remote ProjectTableMenu menu=31 QUICK_MOVE button=0 slot=0 state=7->7 no observed change after 2001 ms
+g3-3-placed-200-51-retry INVENTORY INPUT (#250) remote ProjectTableMenu menu=32 QUICK_MOVE button=0 slot=0 state=1->5 slot changed after 247 ms

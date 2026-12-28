@@ -1,0 +1,190 @@
+{
+  "lastTrial": "g3-3-placed-200-51",
+  "inventory": {
+    "0": [
+      "minecraft:paper",
+      1
+    ],
+    "1": [
+      "minecraft:paper",
+      1
+    ],
+    "2": [
+      "minecraft:paper",
+      1
+    ],
+    "3": [
+      "minecraft:paper",
+      1
+    ],
+    "4": [
+      "minecraft:paper",
+      1
+    ],
+    "5": [
+      "minecraft:paper",
+      1
+    ],
+    "6": [
+      "minecraft:paper",
+      1
+    ],
+    "7": [
+      "minecraft:paper",
+      1
+    ],
+    "8": [
+      "minecraft:oak_planks",
+      64
+    ],
+    "9": [
+      "minecraft:oak_log",
+      4
+    ],
+    "10": [
+      "minecraft:oak_planks",
+      7
+    ],
+    "11": [
+      "minecraft:paper",
+      2
+    ],
+    "12": [
+      "minecraft:paper",
+      1
+    ],
+    "13": [
+      "minecraft:paper",
+      1
+    ],
+    "14": [
+      "minecraft:paper",
+      1
+    ],
+    "15": [
+      "minecraft:paper",
+      1
+    ],
+    "16": [
+      "minecraft:paper",
+      1
+    ],
+    "17": [
+      "minecraft:paper",
+      1
+    ],
+    "18": [
+      "minecraft:paper",
+      1
+    ],
+    "19": [
+      "minecraft:paper",
+      1
+    ],
+    "20": [
+      "minecraft:paper",
+      1
+    ],
+    "21": [
+      "minecraft:paper",
+      1
+    ],
+    "22": [
+      "minecraft:paper",
+      1
+    ],
+    "23": [
+      "minecraft:paper",
+      1
+    ],
+    "24": [
+      "minecraft:paper",
+      1
+    ],
+    "25": [
+      "minecraft:paper",
+      1
+    ],
+    "26": [
+      "minecraft:paper",
+      1
+    ],
+    "27": [
+      "minecraft:paper",
+      1
+    ],
+    "28": [
+      "minecraft:paper",
+      1
+    ],
+    "29": [
+      "minecraft:paper",
+      1
+    ],
+    "30": [
+      "minecraft:paper",
+      1
+    ],
+    "31": [
+      "minecraft:paper",
+      1
+    ],
+    "32": [
+      "minecraft:paper",
+      1
+    ],
+    "33": [
+      "minecraft:paper",
+      1
+    ],
+    "34": [
+      "minecraft:paper",
+      1
+    ],
+    "35": [
+      "minecraft:paper",
+      1
+    ]
+  },
+  "worn": {
+    "count": 1,
+    "Slot": 0,
+    "components": {
+      "minecraft:custom_data": {
+        "Pages": 2,
+        "BeltSocket": 1,
+        "BeltFormat": 1,
+        "BeltId": [
+          414,
+          2,
+          1,
+          1
+        ],
+        "BeltTable": {
+          "StationPractice": {
+            "BUILDING": 85,
+            "MINING": 0,
+            "HARVEST": 0
+          },
+          "Items": []
+        },
+        "Depth": 0,
+        "Stock": []
+      }
+    },
+    "id": "coppermine:work_belt"
+  },
+  "placed": {
+    "keepPacked": 0,
+    "StationPractice": {
+      "BUILDING": 80,
+      "MINING": 0,
+      "HARVEST": 0
+    },
+    "x": 40,
+    "y": -59,
+    "Items": [],
+    "z": 40,
+    "id": "coppermine:project_table"
+  }
+}

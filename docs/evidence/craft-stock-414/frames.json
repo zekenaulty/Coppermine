@@ -1,0 +1,242 @@
+[
+  {
+    "image": "g2-1-worn-200-51-ready.png",
+    "action": "2fb92e2c5446",
+    "game_time_before": 6656,
+    "game_time_after": 6658,
+    "window": {
+      "active": true,
+      "fullscreen": false,
+      "gui_height": 360,
+      "gui_scale": 2.0,
+      "gui_width": 480,
+      "height": 720,
+      "screen_height": 720,
+      "screen_width": 960,
+      "width": 960
+    },
+    "screen": {
+      "class": "dev.zythis.coppermine.client.ProjectTableScreen",
+      "height": 360,
+      "present": true,
+      "title": "Project Table",
+      "width": 480
+    }
+  },
+  {
+    "image": "g2-1-worn-200-51-one.png",
+    "action": "b0ef9a5f9164",
+    "game_time_before": 6706,
+    "game_time_after": 6708,
+    "window": {
+      "active": true,
+      "fullscreen": false,
+      "gui_height": 360,
+      "gui_scale": 2.0,
+      "gui_width": 480,
+      "height": 720,
+      "screen_height": 720,
+      "screen_width": 960,
+      "width": 960
+    },
+    "screen": {
+      "class": "dev.zythis.coppermine.client.ProjectTableScreen",
+      "height": 360,
+      "present": true,
+      "title": "Project Table",
+      "width": 480
+    }
+  },
+  {
+    "image": "g2-1-worn-200-51-move.png",
+    "action": "f7ac2e8e088f",
+    "game_time_before": 6804,
+    "game_time_after": 6806,
+    "window": {
+      "active": true,
+      "fullscreen": false,
+      "gui_height": 360,
+      "gui_scale": 2.0,
+      "gui_width": 480,
+      "height": 720,
+      "screen_height": 720,
+      "screen_width": 960,
+      "width": 960
+    },
+    "screen": {
+      "class": "dev.zythis.coppermine.client.ProjectTableScreen",
+      "height": 360,
+      "present": true,
+      "title": "Project Table",
+      "width": 480
+    }
+  },
+  {
+    "image": "g2-1-worn-200-51-stop.png",
+    "action": "b822ac75e7ab",
+    "game_time_before": 6886,
+    "game_time_after": 6887,
+    "window": {
+      "active": true,
+      "fullscreen": false,
+      "gui_height": 360,
+      "gui_scale": 2.0,
+      "gui_width": 480,
+      "height": 720,
+      "screen_height": 720,
+      "screen_width": 960,
+      "width": 960
+    },
+    "screen": {
+      "class": "dev.zythis.coppermine.client.ProjectTableScreen",
+      "height": 360,
+      "present": true,
+      "title": "Project Table",
+      "width": 480
+    }
+  },
+  {
+    "image": "g2-1-worn-200-51-reopen.png",
+    "action": "add8d7d6e2ab",
+    "game_time_before": 6957,
+    "game_time_after": 6959,
+    "window": {
+      "active": true,
+      "fullscreen": false,
+      "gui_height": 360,
+      "gui_scale": 2.0,
+      "gui_width": 480,
+      "height": 720,
+      "screen_height": 720,
+      "screen_width": 960,
+      "width": 960
+    },
+    "screen": {
+      "class": "dev.zythis.coppermine.client.ProjectTableScreen",
+      "height": 360,
+      "present": true,
+      "title": "Project Table",
+      "width": 480
+    }
+  },
+  {
+    "image": "g2-1-worn-200-51-retry.png",
+    "action": "9705fa127ff8",
+    "game_time_before": 7038,
+    "game_time_after": 7040,
+    "window": {
+      "active": true,
+      "fullscreen": false,
+      "gui_height": 360,
+      "gui_scale": 2.0,
+      "gui_width": 480,
+      "height": 720,
+      "screen_height": 720,
+      "screen_width": 960,
+      "width": 960
+    },
+    "screen": {
+      "class": "dev.zythis.coppermine.client.ProjectTableScreen",
+      "height": 360,
+      "present": true,
+      "title": "Project Table",
+      "width": 480
+    }
+  },
+  {
+    "image": "g2-0-placed-200-52-move.png",
+    "action": "be57cdf71ef4",
+    "game_time_before": 5333,
+    "game_time_after": 5335,
+    "window": {
+      "active": true,
+      "fullscreen": false,
+      "gui_height": 360,
+      "gui_scale": 2.0,
+      "gui_width": 480,
+      "height": 720,
+      "screen_height": 720,
+      "screen_width": 960,
+      "width": 960
+    },
+    "screen": {
+      "class": "dev.zythis.coppermine.client.ProjectTableScreen",
+      "height": 360,
+      "present": true,
+      "title": "Project Table",
+      "width": 480
+    }
+  },
+  {
+    "image": "g2-0-placed-200-52-reopen.png",
+    "action": "6e2a86c1788f",
+    "game_time_before": 5471,
+    "game_time_after": 5473,
+    "window": {
+      "active": true,
+      "fullscreen": false,
+      "gui_height": 360,
+      "gui_scale": 2.0,
+      "gui_width": 480,
+      "height": 720,
+      "screen_height": 720,
+      "screen_width": 960,
+      "width": 960
+    },
+    "screen": {
+      "class": "dev.zythis.coppermine.client.ProjectTableScreen",
+      "height": 360,
+      "present": true,
+      "title": "Project Table",
+      "width": 480
+    }
+  },
+  {
+    "image": "g3-1-worn-200-51-retry.png",
+    "action": "9a96a35b181f",
+    "game_time_before": 17133,
+    "game_time_after": 17134,
+    "window": {
+      "active": true,
+      "fullscreen": false,
+      "gui_height": 240,
+      "gui_scale": 3.0,
+      "gui_width": 320,
+      "height": 720,
+      "screen_height": 720,
+      "screen_width": 960,
+      "width": 960
+    },
+    "screen": {
+      "class": "dev.zythis.coppermine.client.ProjectTableScreen",
+      "height": 240,
+      "present": true,
+      "title": "Project Table",
+      "width": 320
+    }
+  },
+  {
+    "image": "g3-0-placed-200-52-retry.png",
+    "action": "b97800691e47",
+    "game_time_before": 15526,
+    "game_time_after": 15528,
+    "window": {
+      "active": true,
+      "fullscreen": false,
+      "gui_height": 240,
+      "gui_scale": 3.0,
+      "gui_width": 320,
+      "height": 720,
+      "screen_height": 720,
+      "screen_width": 960,
+      "width": 960
+    },
+    "screen": {
+      "class": "dev.zythis.coppermine.client.ProjectTableScreen",
+      "height": 240,
+      "present": true,
+      "title": "Project Table",
+      "width": 320
+    }
+  }
+]
