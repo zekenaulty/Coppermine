@@ -129,7 +129,7 @@ def facts(sources, texture):
             if extras.get("anchors"):
                 # a trim drawn over a skin is a layer; a pattern or a chest's half only matches its anchor's paint
                 found["painted_to_match" if entity_uv.matches_only(texture) else "layer_over"] = extras["anchors"][0]
-    regions = sources.regions(texture) if hasattr(sources, "regions") else []
+    regions = sources.regions(texture, describe_turns=True) if hasattr(sources, "regions") else []
     if regions:
         # The model's own map of the atlas: element names and the faces each rectangle is drawn on.
         found["model_regions"] = [{"pixels": list(rect), "drawn_on": label} for rect, label in regions]
