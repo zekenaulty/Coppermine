@@ -1,0 +1,8 @@
+C740 setup 439 starter=1 iron31=16/271 raw=1.8484525749508938/1.848762059960715 totals=+1.848/+1.849 Armor1.848→1.849 max=614 iron32=17/288 raw=1.848762059960715/1.849009647968572 totals=+1.849/+1.849 Armor+0.00025 max=614 next=refused
+C740 zero 442 free=0 rev=2/2 status=43/43 quote=0/0 took=false replay=false units=0 max=320 where=tool dirt=36 ingots=0 loose=0 block=1
+C740 two 445 free=2 rev=2/3 status=2/0 quote=1/1 took=true replay=false units=4 max=391 where=slot8 dirt=34 ingots=1 loose=0 block=0
+C740 merge 448 free=1 rev=2/3 status=2/0 quote=1/1 took=true replay=false units=4 max=391 where=slot8 dirt=34 ingots=57 loose=0 block=0
+C740 late 451 free=1 rev=2/3 status=2/43 quote=1/1 took=false replay=false units=0 max=320 where=tool dirt=36 ingots=0 loose=0 block=1
+C740 cursor 453 free=1 rev=2/3 status=2/0 quote=1/8 took=true replay=false units=1 max=344 where=cursor dirt=35 ingots=8 loose=0 block=0
+C740 worn 455 free=1 rev=2/3 status=2/0 quote=1/1 took=true replay=false units=4 max=391 where=slot38 dirt=35 ingots=1 loose=0 block=0
+C740 one 460 free=1 rev=2/3 status=2/0 quote=1/1 took=true replay=false units=4 max=391 where=slot8 dirt=35 ingots=0 loose=1 block=0

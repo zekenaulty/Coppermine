@@ -1,0 +1,6 @@
+First client process, exit 1. Extract from the ticking screen failure. Loader prefixes and JAR metadata omitted.
+Caused by: java.lang.NullPointerException: Cannot invoke "dev.zythis.coppermine.Metalwork$Payment.item()" because the return value of "dev.zythis.coppermine.Metalwork.payment(net.minecraft.world.item.ItemStack)" is null
+    at dev.zythis.coppermine.client.ToolmakingClient$Bench.quoteLines(ToolmakingClient.java:292)
+    at dev.zythis.coppermine.client.ToolmakingClient$Bench.operationHelp(ToolmakingClient.java:314)
+    at dev.zythis.coppermine.client.ToolmakingClient$Bench.syncChoice(ToolmakingClient.java:154)
+    at dev.zythis.coppermine.client.ToolmakingClient$Bench.containerTick(ToolmakingClient.java:157)
