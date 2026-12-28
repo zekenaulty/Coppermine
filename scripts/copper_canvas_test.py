@@ -3391,3 +3391,126 @@ class SmallInterfaceAuditTest(unittest.TestCase):
         self.audit(0, archive)
         texture(seed=9).save(self.root / copper_canvas.Sources.entry("minecraft:block/stone"))
         self.audit(1, archive)
+
+class ApprovedPackTest(unittest.TestCase):
+    hammer = "coppermine:item/stone_hammer"
+    core = "coppermine:item/armor/helmet/base_4_metal"
+
+    def setUp(self):
+        folder = tempfile.TemporaryDirectory()
+        self.addCleanup(folder.cleanup)
+        self.root = Path(folder.name)
+        self.library = canvas.Library(self.root / "art")
+        self.editions = {}
+        for n in copper_canvas.approved_items.SIZES:
+            cell = Image.new("RGBA", (n, n))
+            cell.paste((n, n, n, 255), (1, 1, n - 1, n - 1))
+            buf = io.BytesIO()
+            cell.save(buf, "PNG")
+            self.editions[n] = buf.getvalue()
+        for name in copper_canvas.approved_items.RESOURCES:
+            png, record = copper_canvas.approved_items.bundle(name, self.editions)
+            path = self.library.master_path(name)
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_bytes(png)
+            path.with_suffix(".json").write_text(json.dumps(record))
+        self.sources = FakeSources({self.hammer: texture(), self.core: texture()})
+        (self.root / "dummy.jar").touch()
+
+    def pack(self, target, size=64):
+        out = self.root / f"out-{size}"
+        args = argparse.Namespace(only=[target], out=out, size=size, no_font=True, name="test", no_variants=True,
+                                  zip=self.root / f"out-{size}.zip")
+        with mock.patch.object(copper_canvas, "MOD_CACHE", self.root), \
+                mock.patch.object(canvas, "Library", return_value=self.library), \
+                mock.patch.object(copper_canvas, "Sources", wraps=copper_canvas.Sources, return_value=self.sources), \
+                mock.patch.object(copper_canvas, "still_edition", side_effect=AssertionError("reprocessed")), \
+                contextlib.redirect_stdout(io.StringIO()):
+            self.assertEqual(copper_canvas.pack(args), 0)
+        with copper_canvas.zipfile.ZipFile(args.zip) as z:
+            name = copper_canvas.Sources.entry(target)
+            self.assertCountEqual(z.namelist(), ["pack.mcmeta", name])
+            self.assertEqual(z.read(name), self.editions[size])
+            self.assertEqual((out / name).read_bytes(), z.read(name))
+
+    def test_one_tool_or_tint_in_a_new_folder(self):
+        self.pack(self.hammer)
+        self.pack(self.core, 16)
+
+    def test_absent_game_item_or_metadata_is_a_hard_failure(self):
+        del self.sources.images[self.hammer]
+        self.sources.index[copper_canvas.Sources.entry(self.core, suffix=".png.mcmeta")] = None
+        for name in (self.hammer, self.core):
+            with self.assertRaisesRegex(ValueError, "static game item"):
+                self.pack(name)
+
+    def test_partial_cohort_and_swapped_records_fail_even_on_a_selective_build(self):
+        old = self.library.master_path(self.core).with_suffix(".json")
+        moved = old.rename(old.with_name("other.json"))
+        with self.assertRaisesRegex(ValueError, "master location"):
+            self.pack(self.hammer)
+        moved.unlink()
+        with self.assertRaisesRegex(ValueError, "Incomplete approved"):
+            self.pack(self.hammer)
+
+    def test_a_missing_or_legacy_record_in_a_native_set_cannot_authorize_a_repaint(self):
+        plan = {"jobs": [{"kind": "silhouette", "target": self.hammer}]}
+        path = self.library.master_path(self.hammer).with_suffix(".json")
+        path.unlink()
+        for state in ("absent", "reverted"):
+            if state == "reverted":
+                path.write_text(json.dumps({"resource": self.hammer, "kind": "silhouette"}))
+            with self.assertRaisesRegex(ValueError, "approved item"):
+                copper_canvas.editable_units(plan, None, None, self.library, self.sources)
+            with self.assertRaisesRegex(ValueError, "approved item"):
+                self.library.save_master(self.hammer, texture(), {})
+
+    def test_both_brief_and_style_inputs_use_one_validated_high_resolution_cell(self):
+        import art_descriptions
+
+        with Image.open(io.BytesIO(self.editions[128])) as cell:
+            expected = art_descriptions.picture(cell.resize((256, 256), Image.LANCZOS))
+            enlarged = canvas.png(cell.convert("RGB").resize((512, 512), Image.LANCZOS))
+        sources = self.sources
+        sources.textures_of = lambda resource: {self.hammer}
+        sources.json = lambda *args: {}
+        sources.read = lambda *args: None
+        gathered = art_descriptions.gather(self.hammer, sources, copper_canvas.Art(copper_canvas.ART),
+                                           self.library, copper_canvas.DEFAULT_STYLE)
+        self.assertEqual(gathered["images"][1][1], expected)
+        entry = dict(kind="silhouette", target=self.core, brief="ink", anchors=[self.hammer], reference=False)
+        job, _, _ = copper_canvas.build(entry, self.library, sources, copper_canvas.style())
+        self.assertEqual(job.images[-1][1], enlarged)
+
+    def test_native_sheets_are_not_materials_for_ordinary_painting(self):
+        target = "minecraft:item/stick"
+        plan = {"jobs": [{"kind": "overlay", "target": target, "base": self.core}]}
+        with self.assertRaisesRegex(ValueError, "approved item"):
+            copper_canvas.editable_units(plan, None, None, self.library, self.sources)
+        for source, output in ((target, self.hammer), (self.hammer, target)):
+            job = {"kind": "derive", "from": source, "target": output}
+            with self.assertRaisesRegex(ValueError, "approved item"):
+                copper_canvas.register_derived({"jobs": [job]}, self.library)
+        self.assertFalse((self.library.root / "derived.json").exists())
+
+    def test_ordinary_plans_cannot_request_retire_or_overwrite_an_approved_cutout(self):
+        plan = self.root / "plan.json"
+        plan.write_text(json.dumps({"jobs": [{"target": "minecraft:block/stone", "kind": "tile"},
+                                             {"target": self.hammer, "kind": "silhouette"}]}))
+        spec = self.root / "repair.json"
+        spec.write_text("{}")
+        args = argparse.Namespace(plan=plan, only=None, max_requests=1, dry_run=False, out=None, spec=spec)
+        with mock.patch.object(canvas, "Library", return_value=self.library), \
+                mock.patch.object(copper_canvas, "Sources", return_value=self.sources), \
+                mock.patch.object(copper_canvas, "style", return_value={}), \
+                mock.patch.object(copper_canvas.repairs, "load", return_value={"pieces": [{"target": self.hammer}]}), \
+                mock.patch.object(copper_canvas, "register_derived", side_effect=AssertionError("registered")), \
+                mock.patch.object(copper_canvas, "prepare", side_effect=AssertionError("prepared")):
+            for command in (copper_canvas.paint, copper_canvas.refinish, copper_canvas.repair):
+                with self.assertRaisesRegex(ValueError, "approved item"):
+                    command(args)
+        with self.assertRaisesRegex(ValueError, "approved item"):
+            self.library.reject(self.hammer, "old plan")
+        with self.assertRaisesRegex(ValueError, "approved item"):
+            self.library.save_master(self.hammer, texture(), {})
+        self.assertFalse((self.library.root / "history").exists())

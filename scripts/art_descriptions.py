@@ -230,8 +230,9 @@ def gather(asset, sources, art, library, style_id):
                        f"{'grey' if ':entity/' in texture else 'magenta'})", picture(sources.image(texture), backdrop_colour=backdrop)))
         master = library.master_path(texture)
         if texture in own and master.is_file() and len(images) < MAX_IMAGES:
-            images.append((f"earlier Copper & Canvas painting of {texture} (comparison only)",
-                           picture(Image.open(master).resize((256, 256), Image.LANCZOS))))
+            with canvas.reference_painting(library, texture) as painting:
+                images.append((f"earlier Copper & Canvas painting of {texture} (comparison only)",
+                               picture(painting.resize((256, 256), Image.LANCZOS))))
     inputs = {"asset": asset, "name": display_name(sources, asset), "owned": [facts(sources, t) for t in own],
               "shared": shared, "partial_models": partials, "style": style_id,
               "families": {f: art.layer("families", f)["text"] for f in art.layer_ids("families")},

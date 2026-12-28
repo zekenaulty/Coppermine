@@ -97,3 +97,41 @@ a change. Rebuild other editions from the same original art against each matchin
 - The selections here are candidates. They do not update the master library, default art,
   a release manifest or the separate Copperline collection. Preserve approved work through
   the reviewed asset checkpoint process, including source records and derived sizes.
+
+## Reuse an approved item
+
+[Artwork snapshot 5](https://github.com/zekenaulty/Coppermine/pull/760) supplies the five field items
+and the four Brass Kestrel inventory pieces. Each armor piece uses twenty files. Five rank bases each
+have a separate metal tint mask. The three fitting families each have three overlays, and one more
+overlay shows wear. The equipped models and game rules are unchanged.
+
+The [reader](../scripts/art/approved_items.py) selects a finished cutout by resolution. Each of the
+85 records has four PNG digests. The sheet holds the four approved sizes at their native resolutions.
+The packer checks the complete record set before filtering the selection. For each selected sheet it
+checks the master, every cell, clear padding, alpha, hidden color and metal masks, then installs the
+selected PNG after general cleanup. A legacy snapshot still uses its existing painter. An incomplete
+mix of old and new records is an error. Confirm the artwork inventory before using either.
+
+For one hammer, set `COPPER_CANVAS` to the verified artwork checkout. Use the locked provider JARs
+and [release environment](canvas-releases.md). Place a verified 64× control made with the same
+producer, settings and edition name but the earlier artwork in `$work/base.zip`. Set `edition`
+to the exact value previously passed to `--name`. Use fresh output paths.
+
+```bash
+python scripts/copper_canvas.py pack "$work/hammer" --size 64 --name "$edition" --no-font \
+  --only coppermine:item/stone_hammer
+python scripts/canvas_patch.py "$work/base.zip" "$work/hammer" "$work/hammer.zip" \
+  --copy-compressed --expect assets/coppermine/textures/item/stone_hammer.png
+```
+
+The selection contains the hammer and pack metadata. Compare the hammer bytes with a clean build.
+The [patch check](canvas-patches.md) refuses a no-op. If the baseline already has the new hammer,
+compare hashes directly. For an isolated tint check select `coppermine:item/armor/chestplate/base_4_metal`.
+Check a complete set in the game before shipping any armor changes. The first damper can change a
+single low-contrast pixel in a small slot. Keep the tooltip for the exact count.
+
+Use 64× for ordinary play. A 128× item overlay can be tried independently on a 64× pack. The overlay
+does not exercise a full 128× atlas. There are no approved cutouts above 128×. A reference to earlier
+art uses the single 128× cell. Keep ordinary paint plans away from these records. For a revision,
+review all four cutouts, preserve the prior checkpoint and submit the approved replacements through
+the artwork branch. A local overlay or a successful extraction never changes an approval.

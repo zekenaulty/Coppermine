@@ -35,6 +35,7 @@ import numpy as np
 from PIL import Image, ImageDraw, ImageFilter
 
 from art import banner_cloth, boat_planks, canvas, chest_interior, creature_materials, material_entities, fire_family, campfire_logs, sheet_patches, potion_fluid, canvas_font, canvas_guides as guides, canvas_hud, canvas_mods, canvas_sprites, canvas_station, canvas_text, entity_uv, facesheet, pack_audit, repair as repairs, tiling, variety
+from art import approved_items
 from art.descriptions import Art, sha
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -475,7 +476,8 @@ def build(entry, library, sources, words, art=None):
         images.append((f"style reference {words['reference_image']}", reference))
         parts.append(words["reference"].format(n=len(images)))
     for anchor in entry.get("anchors", []):
-        image = Image.open(library.master_path(anchor)).convert("RGB").resize((512, 512), Image.LANCZOS)
+        with canvas.reference_painting(library, anchor) as painting:
+            image = painting.convert("RGB").resize((512, 512), Image.LANCZOS)
         images.append((f"style anchor {anchor}", canvas.png(image)))
         parts.append(words["anchor"].format(n=len(images), name=anchor.split("/")[-1].replace("_", " ")))
     if tint:
@@ -1150,6 +1152,10 @@ def register_derived(plan, library):
     """Record textures built at pack time from another texture's master: ones a mod composes from pieces of
     another (derive, in derived.json), colour variants (recolor, in recolored.json) and a mob's states that change
     a few of its skin's texels (state, in states.json)."""
+    for entry in plan["jobs"]:
+        if entry.get("kind") in ("derive", "recolor", "state") and not entry.get("rejected"):
+            canvas.require_editable(library, entry["target"])
+            canvas.require_editable(library, entry["from"])
     found = {}
     for kind, name in (("derive", "derived.json"), ("recolor", "recolored.json"), ("state", "states.json")):
         path = library.root / name
@@ -1275,6 +1281,7 @@ def repair(args):
             raise SystemExit(f"{target} has no master to repair")
         data = master_path.read_bytes()
         records[target] = repair_record(master_path, target, data)
+        canvas.require_editable(library, target)
         source = sources.image(target)
         boxes = plan_boxes(target)
         mask = repairs.selection(piece, source, boxes)
@@ -1383,11 +1390,24 @@ def finished(library, group, job, *, cached=False):
     return complete == len(resources)
 
 
+def editable_units(plan, only, art, library, sources):
+    """Check every output before registering derivatives, retiring jobs or requesting any paintings."""
+    groups = units(frame_batches(selected(plan, only, art), sources))
+    for _, group in groups:
+        for resource in unit_resources(group):
+            canvas.require_editable(library, resource)
+        for entry in group:
+            if entry["kind"] == "overlay":
+                canvas.require_editable(library, entry["base"])
+    return groups
+
+
 def paint(args):
     library, sources, art = canvas.Library(), Sources(), Art(ART)
     plan = json.loads(Path(args.plan).read_text(encoding="utf-8"))
     words = style(plan.get("style", DEFAULT_STYLE), art)
     plan_name = Path(args.plan).name
+    remaining = editable_units(plan, args.only, art, library, sources)
     dry_run = args.dry_run or args.max_requests <= 0
     trial = args.out is not None
     if not dry_run and not trial:
@@ -1398,7 +1418,7 @@ def paint(args):
     print(f"Library {library.root}: {count} paid requests so far, about ${spent:.2f}")
     # Waves: a texture whose style anchor is painted in this run waits for it, so its request shows the new painting
     # (#504: villager clothes painted beside a new base skin were anchored on the old one).
-    remaining, paid, failed, sent = list(units(frame_batches(selected(plan, args.only, art), sources))), 0, [], 0
+    paid, failed, sent = 0, [], 0
     unchanged = []
     failed_resources = set()
 
@@ -1537,6 +1557,7 @@ def refinish(args):
     library, sources, art = canvas.Library(), Sources(), Art(ART)
     plan = json.loads(Path(args.plan).read_text(encoding="utf-8"))
     words = style(plan.get("style", DEFAULT_STYLE), art)
+    groups = editable_units(plan, args.only, art, library, sources)
     retire_rejected(plan, library, art, plan_name=Path(args.plan).name)
     incomplete = False
 
@@ -1544,7 +1565,7 @@ def refinish(args):
         path = library.master_path(entry.get("save_as", entry["target"])).with_suffix(".json")
         return path.is_file() and json.loads(path.read_text(encoding="utf-8")).get("sheet")
 
-    for name, group in units(frame_batches(selected(plan, args.only, art), sources)):
+    for name, group in groups:
         entry = group[0]
         label = name or entry["target"]
         try:
@@ -1754,11 +1775,17 @@ def copy_meta(resource, sources, out):
 
 
 def masters(library, only=None):
+    records = {}
     for record_path in sorted((library.root / "masters").glob("*/**/*.json")):
         record = json.loads(record_path.read_text(encoding="utf-8"))
-        if (only and record["resource"] not in only) or "@" in record["resource"]:
-            continue  # one frame of a frame sheet (TEXTURE@NN): pack stacks those itself
-        yield record, record_path.with_suffix(".png")
+        resource = record["resource"]
+        if library.master_path(resource).with_suffix(".json") != record_path:
+            raise ValueError(f"Wrong master location for {resource}")
+        records[resource] = record
+    approved_items.validate_set(records)
+    for resource, record in records.items():
+        if (not only or resource in only) and "@" not in resource:  # pack stacks individual frames itself
+            yield record, library.master_path(resource)
 
 
 VARIANT_LIMIT = 0.2  # share of visible pixels two game textures may differ in and still share one painting (minecraft-lora
@@ -2638,8 +2665,16 @@ def pack(args):
     layers, cache = layer_graph(), {}
     if args.only:  # a changed base changes every face layered on it
         args.only = sorted(layer_dependents(args.only, layers))
+    native = {}
     for record, path in masters(library, args.only):
         resource = record["resource"]
+        if record["kind"] == approved_items.KIND:
+            meta = Sources.entry(resource, suffix=".png.mcmeta")
+            if not sources.has(resource) or meta in sources.index or (out / meta).exists():
+                raise ValueError(f"Expected a static game item without metadata for {resource}")
+            native[resource] = approved_items.read(resource, path.read_bytes(), record, args.size)
+            written += 1
+            continue
         if resource in leave_out:
             continue
         if resource in LIGHT_FRAMES and sources.has(resource) and animated(resource, sources):
@@ -2906,6 +2941,8 @@ def pack(args):
             target.parent.mkdir(parents=True, exist_ok=True)
             guides.frame(base, frames, n, width).save(target)
             composed += 1
+    if native:  # An item-only run may have no other textures to create the folder.
+        out.mkdir(parents=True, exist_ok=True)
     description = f"Copper & Canvas {args.name} ({args.size}x)"
     (out / "pack.mcmeta").write_text(json.dumps({"pack": {"pack_format": PACK_FORMAT, "description": description}},
                                                 indent=2), encoding="utf-8")
@@ -2941,6 +2978,12 @@ def pack(args):
             for source in sorted(FONT_LICENCES.iterdir()):
                 shutil.copyfile(source, notices / source.name)
             print(f"font notices: {', '.join(sorted(p.name for p in FONT_LICENCES.iterdir()))} in licenses/")
+    # The accepted cutouts already passed alpha, guide and digest checks. An additional cleanup
+    # can recolor legitimate dark edges. Install only the validated, selected files at the end.
+    for resource, data in native.items():
+        target = out / Sources.entry(resource)
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_bytes(data)
     if getattr(args, "zip", None):
         print(f"zipped {zip_pack(out, args.zip)}")
     return 0
@@ -3682,7 +3725,11 @@ def review(args):
             source = sources.image(record["resource"])
         except KeyError:
             source = None
-        small = edition(Image.open(path), record, 64, source).convert("RGBA")
+        if record["kind"] == approved_items.KIND:
+            data = approved_items.read(record["resource"], path.read_bytes(), record, 64)
+            small = Image.open(io.BytesIO(data)).convert("RGBA")
+        else:
+            small = edition(Image.open(path), record, 64, source).convert("RGBA")
         cell = Image.new("RGB", (64 * 4 + 16, 128 + 18), (24, 24, 26))
         backdrop = lambda img: Image.alpha_composite(Image.new("RGBA", img.size, (60, 60, 64, 255)), img)
         if source is not None:
@@ -3735,6 +3782,7 @@ LOG_SOURCES = {
 }
 # How a layout note says the source was used, in its words, and whether that use carries the source's pixels.
 LOG_USES = [
+    ("native-1", "original Coppermine item artwork and assembled layers, four native sizes", False),
     ("traced: enlarged", "the source texture, enlarged, guided the painting (layout and palette)", True),
     ("frame ", "the source's animation frames, enlarged, guided the painting of each frame (layout and palette)", True),
     ("traced: texel map", "the source's texels were mapped onto a painting", True),
