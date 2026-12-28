@@ -1,0 +1,56 @@
+{
+  "asset": "coppermine:item/uranium_fleck",
+  "name": "Uranium Fleck",
+  "family": "items.materials",
+  "materials": [
+    "crystal"
+  ],
+  "identity": "A small item icon for a uranium fleck: a single irregular shard-like speck with a diagonal upward-right slant and a few stepped pixel clusters around it.",
+  "art_direction": {
+    "composition": "Paint it as one compact mineral fleck floating alone in the sprite, with no container or secondary parts. Keep the silhouette jagged and asymmetrical, reading as a tiny raw resource rather than a polished gem.",
+    "palette": "Use radioactive yellow-green with lighter lime highlights and deeper green shadows, set against full transparency. Keep the tones bright and mineral-like, with a slightly glowing impression but no halo.",
+    "details": "The sprite shows one clustered nugget shaped by chunky facets and uneven edges, thicker near the lower-left and tapering toward the upper-right. Build it from a few angular planes with sharp highlight blocks and darker inner seams, preserving the sparse, isolated layout.",
+    "character": "Make it feel rare, volatile, and alchemical, like a trace mineral just extracted from ore. It should read instantly as a tiny hazardous resource in a clockwork mining world.",
+    "surface": "Use faceted crystal-like planes rather than smooth metal, with crisp breaks between highlight and shadow.",
+    "edge_treatment": "Keep the contour rough and broken, with a couple of brighter pixels that suggest reflective chips."
+  },
+  "preserve": [
+    "One isolated uranium fleck only, centered slightly low and left with a diagonal rise to the right.",
+    "The small jagged clustered silhouette and the transparent background.",
+    "The item’s raw mineral read, not a tool, gem setting, or container."
+  ],
+  "avoid": [
+    "Any added frame, shadow box, label, or background.",
+    "Making it symmetrical, round, or obviously manufactured.",
+    "Extra fragments disconnected from the main fleck."
+  ],
+  "faces": {
+    "coppermine:item/uranium_fleck": {
+      "part": "the whole item icon",
+      "direction": "front view of the single mineral fleck, showing its clustered body, bright edge chips, and darker inner planes"
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "bf58c987ffe0e0e074f1b73f1e1caf59ed6aab1f1d9f915d8edc0f01efc72928",
+    "suggested_materials": [
+      "uranium"
+    ],
+    "generated": {
+      "family": "e88d53dd0f2c744db39f1e1f78b4f431256ef1acdae1b6a531a5ed8beca21e29",
+      "materials": "96a6d31d28f715d7ac8a4eb0cc07f36bda0b7d4408f6d1bf33c989a85c62cbc8",
+      "identity": "85e5e9f0867d57069d096819f059f4a71c6c82c7f7f893bc3f9913b2d9341691",
+      "art_direction": "b300c13b766d85a9e803908417b172d1fd669f42be50342eb7cd6933e543da70",
+      "preserve": "06e0cb88ef4cf3b25491aded5b37e5a08aa20ff474a81d3ed3951a797d3a2fba",
+      "avoid": "dfa6a3572dc9e4fa11a328cbfdf75ab21bcb5f1c614dba18e2a8e5e42dfb81c6",
+      "faces": "bd59e3e2b6bc227284b957fb8f616447cd4e065013a799c1616defce039d48e8",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

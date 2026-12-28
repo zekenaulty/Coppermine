@@ -1,0 +1,55 @@
+{
+  "asset": "create:block/chute_smart_top",
+  "name": "Chute Smart Top",
+  "family": "architecture.planks",
+  "materials": [
+    "honey_oak"
+  ],
+  "identity": "Create's smart chute top as a square wooden rim with a large open central square; the texture is a flat atlas for the top and all four side faces together. The object reads as a framed chute mouth, with the opening centered and the border continuing consistently around the edges.",
+  "art_direction": {
+    "composition": "Paint a chunky square timber frame with a broad inner opening, keeping the border even on all sides and the center fully cut out. Use a simple blocky rim with subtle corner joins and slightly varied plank tones to suggest a built wooden assembly.",
+    "palette": "Warm honey oak with lighter sunlit faces, deeper brown joints, and a pale inner lip around the opening.",
+    "details": "The frame should feel sturdy and utilitarian, with clean straight grain and a few darker seam lines where the boards meet. The center is an open void, shown as a solid transparent cutout rather than a filled surface.",
+    "character": "Practical and hand-built, like a simple workshop chute finished in warm timber.",
+    "edge_treatment": "Keep the outer border thick and squared, with mild chamfers and darker contact shading at the corners.",
+    "opening": "The middle must remain a large uninterrupted square opening with no grating, glass, or extra hardware."
+  },
+  "preserve": [
+    "Square framed top opening with a centered hollow cutout.",
+    "Wooden border continues around all four sides and reads as one object.",
+    "No added fittings, hinges, latches, or internal parts."
+  ],
+  "avoid": [
+    "Any central cover, mesh, or grate.",
+    "Metal trim, straps, or visible fasteners not present in the source.",
+    "Perspective, depth effects, or background elements."
+  ],
+  "faces": {
+    "create:block/chute_smart_top": {
+      "part": "all faces in one shared texture",
+      "direction": "the full atlas area showing the chute mouth and its surrounding rim on the up, north, south, east, and west faces",
+      "kind": "guided"
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "365a95be01711ce88c564d856169e3666eacbed234a3c9793befca949373168a",
+    "suggested_materials": [],
+    "generated": {
+      "family": "bd011e4fee56b9c08adb29cc010306e56190ea401c633c780622e2a95c6c9f3f",
+      "materials": "14b7261e92f4b559fa582cbe61e7a67cfb57a92da9d95b0739c12e0e0f3a349e",
+      "identity": "ccb4b13533cc75adc7f2fa3f54064597dc41322ec8667b73c8bf6853906bf8b1",
+      "art_direction": "7e0f62adf09b81b62cd1e9a73ab00d1bc07a13ea18996444f1c8d23de57b99ed",
+      "preserve": "177c2297a4732758c33b12a8433776ee5d7fb11841ffbb090425888c7a32174b",
+      "avoid": "1e7cd52c39f3470a654d4e1989f967d93a1382dca6f7d96eda7e52a83fa40858",
+      "faces": "e81a64e9a05d528774541b10ba4bef6d7a6ee947de708c05d1f6407ff3577826",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

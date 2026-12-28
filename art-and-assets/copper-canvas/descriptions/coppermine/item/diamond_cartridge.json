@@ -1,0 +1,56 @@
+{
+  "asset": "coppermine:item/diamond_cartridge",
+  "name": "Diamond Cartridge",
+  "family": "items.goods",
+  "materials": [
+    "crystal",
+    "forged_iron"
+  ],
+  "identity": "A small faceted diamond cartridge, read as a compact gem-topped component with a dark metal housing and two little lower prongs. Its silhouette is squat and rounded on top, wider through the middle, and split by the bright diamond form above the darker base.",
+  "art_direction": {
+    "composition": "Paint it as a single inventory icon with a bright faceted crystal crown seated in a compact forged-iron cradle. Keep the shape centered and chunky, with clear separation between the luminous upper gem and the shadowed mechanical base.",
+    "palette": "Cool diamond blues and cyan highlights over charcoal grey metal, with a few pale mint flashes and small silvery edge catches. Use dark local shadows under the gem and around the lower feet, but keep the overall image crisp and evenly lit.",
+    "details": "The sprite shows a gem-like top with angular facets and a darker circular-turned body beneath, plus short side nubs and two downward supports. The upper crystal should read translucent and bright, while the lower metal stays opaque, weighty and slightly worn.",
+    "character": "Precise, valuable and engineered rather than ornate, like a jewel captured in a machine part. It should feel compact and slightly industrial, with a clean mechanical outline around the brilliance of the stone.",
+    "surface_treatment": "Give the crystal sharp planar highlights and a soft internal glow, while the base uses matte hammered iron with crisp inked overlaps.",
+    "lighting": "Keep the brightest emphasis on the top facets and let the lower metal sink into darker tones without losing the silhouette."
+  },
+  "preserve": [
+    "One centered cartridge-shaped object with a faceted diamond-like top.",
+    "Dark mechanical base beneath the gem, including the short side projections and two lower feet.",
+    "Overall squat silhouette and the clear separation between crystal upper section and metal lower section."
+  ],
+  "avoid": [
+    "Adding new sockets, labels, wires or extra openings.",
+    "Turning it into a bottle, tool, or container shape."
+  ],
+  "faces": {
+    "coppermine:item/diamond_cartridge": {
+      "part": "the top crystal face and upper facets",
+      "direction": "front-facing sprite area"
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "0bdac9e21d96e52a98ee244fe7ecc6abc614e39bff0c51321d8d68776d54e821",
+    "suggested_materials": [
+      "diamond"
+    ],
+    "generated": {
+      "family": "8142ae713c28a08935652aaa62d5eb50946115cd67cc060f8a40bb7a3c0d728c",
+      "materials": "b27f3b7495c006273bcff1ba33457f7163535d642f4e88836c1b181fb87878e8",
+      "identity": "e3c06decf53a46c8186b681ceeb2bfef4dca227902cb371ac979c086d8cbe1f2",
+      "art_direction": "4fe9e85d2db0063c982c817935341ca4fca9da43ab2b3b2e1038e5bdae2e7c0f",
+      "preserve": "65af1d1091ca8a7b991793124a9f6f9e90d16aee2f4f218607c3ebf16d6a1d34",
+      "avoid": "cc76ce71ad8a382f4766af42f5bf909f33ff1df7ee2463fac7c1b21b5b08b250",
+      "faces": "e0d0594925a3a13f9006f435c1d62d0354a8523061b0f6afcd3048a1855ac130",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

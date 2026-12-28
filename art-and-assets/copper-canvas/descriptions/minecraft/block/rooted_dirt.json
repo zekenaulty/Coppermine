@@ -1,0 +1,54 @@
+{
+  "asset": "minecraft:block/rooted_dirt",
+  "name": "Rooted Dirt",
+  "family": "terrain.soil",
+  "materials": [
+    "soil"
+  ],
+  "identity": "A flat rooted dirt block texture: a dense earthy surface of mottled brown soil with pale root-tan flecks and no visible openings, hardware, or directional features. It reads as a natural ground block with an even all-over pattern rather than a constructed object.",
+  "art_direction": {
+    "composition": "Build the sprite as a quiet, repeating earth surface with irregular clumps and scattered lighter inclusions, balanced so no single patch becomes a landmark. Keep the texture fully edge-to-edge and block-neutral, with small clustered contrasts rather than any large shapes.",
+    "palette": "Muted umber, sienna, and dusty clay browns with a few lighter root-beige accents; overall warm, dry, and low-contrast.",
+    "details": "Use compact soil clods, small pebble-like flecks, and occasional root-thread hints embedded in the dirt, all softened into a seamless terrain tile. Shadowing should be minimal and grouped into a few darker soil pockets, leaving broad calm areas between.",
+    "character": "Earthy and slightly fibrous, like fresh disturbed ground with roots just beneath the surface.",
+    "surface_rhythm": "Let the flecks and clumps alternate in size and spacing so the tile feels natural at a distance and still interesting up close.",
+    "paint_handling": "Use chunky angular facets and broken ink edges within the dirt masses, but keep the overall read soft and organic."
+  },
+  "preserve": [
+    "A full 16x16 ground tile with no borders, openings, or fittings.",
+    "The rooted dirt look: brown soil with lighter tan root-like specks distributed across the whole sprite."
+  ],
+  "avoid": [
+    "Any plank, stone, or masonry structure.",
+    "Any obvious plant stems, leaves, or exposed cavity-like holes."
+  ],
+  "faces": {
+    "minecraft:block/rooted_dirt": {
+      "part": "single block surface",
+      "direction": "An even field of packed soil clumps, with darker earthy patches interspersed with lighter root-tan fragments and no distinct object silhouette."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The original sprite’s exact balance between dirt clods and root flecks is subtle; keep the pattern dense but not noisy."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "b81f30c4737afe739a5af835a75654a423c7fedf862a1567347dfa19df83e4ec",
+    "suggested_materials": [],
+    "generated": {
+      "family": "117ed0fb8f54d5f97e062c0ec44acddb84a4f9d2d3d0f55b84d130f6113f814e",
+      "materials": "7a3c3998935fca0f1a275c62d91677413fc4b4b145a454676240955f19f79478",
+      "identity": "b31424db10d899c10e5ea4e22ba7461da5bb5b6b57977f7c489b8ee1d8981d56",
+      "art_direction": "d6ecca1d31435e5224c9552c611c9c9abdea0ec16e6b8fa7489a3a84e447485e",
+      "preserve": "1491ce465ae206d27fb05705fb04ac3e181d0f7037067fe5a8597dd34a7df716",
+      "avoid": "df3ce95ae2294b3ecbd5cc97c607e277a3e6e54987a164329c4da18b7acaa6da",
+      "faces": "44d68361d000d5a71e2079a1c8a77d99e592d5115b2571b8be1e85b177092325",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "abff02bcd6a925a1eb7f57694d1489b90f3ac237eda3167642e9f746a7ac8e3a"
+    }
+  }
+}

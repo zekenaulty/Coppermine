@@ -1,0 +1,71 @@
+{
+  "asset": "create:block/asurine",
+  "name": "Asurine",
+  "family": "terrain.rock",
+  "materials": [
+    "stone",
+    "crystal"
+  ],
+  "identity": "Create's natural asurine: a cool blue-grey stone shot through with clusters of bright pale-cyan crystal, in four variants that rearrange the same pattern.",
+  "art_direction": {
+    "composition": "Build a repeating rocky mosaic of blocky facets and irregular patches, with the texture feeling cut from one mineral mass rather than layered or assembled. Keep the surface evenly distributed and cube-friendly, with no directional feature that would read as an edge, panel, or fixture.",
+    "palette": "Cool blue-grey stone with muted slate shadows and scattered lighter cyan-blue facets. The overall read should stay dark and mineral, with only small bright chips to break up the surface.",
+    "details": "Use chunky angular blotches, thin dark separations, and a few brighter mineral flecks to suggest hard crystalline stone. Keep the four sprites as closely related variants of the same material, differing only in the arrangement and balance of the facets.",
+    "character": "Quiet, tough, and slightly crystalline, like weathered deep stone with a faint cold sheen. The surface should feel natural and massive rather than polished or ornamental.",
+    "surface_rhythm": "Alternate broad quiet planes with tight clusters of brighter chips so the block stays readable when repeated.",
+    "variation": "Let each atlas tile shift the patch distribution and brightness slightly, but preserve the same overall stone family and density."
+  },
+  "preserve": [
+    "A plain natural stone block with no visible openings, hardware, or carved features.",
+    "The four textures are all variant stone faces of the same asurine material, not separate parts or directional components.",
+    "Blocky mineral patching and the cool blue-grey identity."
+  ],
+  "avoid": [
+    "Any wood, metal, brick, or crafted construction cues.",
+    "Stripes, veins, cracks, or large directional markings that would imply a special face.",
+    "Grey rock without the bright cyan crystal clusters"
+  ],
+  "faces": {
+    "create:block/palettes/stone_types/natural/asurine_0": {
+      "part": "variant tile",
+      "direction": "One full cube face of the asurine stone, showing the same natural mineral surface with clusters of bright pale-cyan crystal and darker recesses. Paint it as a continuous rocky plane with no special opening or inset."
+    },
+    "create:block/palettes/stone_types/natural/asurine_1": {
+      "part": "variant tile",
+      "direction": "One full cube face of the asurine stone, with the rocky patches rearranged into a slightly different balance of dark mass and pale facets. Keep the same hard mineral texture and no added features."
+    },
+    "create:block/palettes/stone_types/natural/asurine_2": {
+      "part": "variant tile",
+      "direction": "One full cube face of the asurine stone, reading as a dense blue-grey mineral slab with irregular bright flecks and subdued shadow planes. The surface should remain flat, seamless, and natural."
+    },
+    "create:block/palettes/stone_types/natural/asurine_3": {
+      "part": "variant tile",
+      "direction": "One full cube face of the asurine stone, again a plain rocky pattern with small cool highlights and dark interlocking patches. Treat it as another variation of the same stone rather than a distinct part."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "Whether the original intends a slightly polished crystalline feel or simply a rough mineral surface; keep it conservatively stone-like."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "3b7c7ba93018d6ffd356349cc64410e6c9c1ea6ccc11359966a6d64c35c8ddb8",
+    "suggested_materials": [
+      "asurine"
+    ],
+    "generated": {
+      "family": "add9af30e553a96e1e8123e64fe634a18e826222871306fe5128db4339de9f24",
+      "materials": "055ef6a5030cff1d5ab2e6a20bebad1cbc2e59179318e9d5b78d9f1140ac1360",
+      "identity": "6eacf85b8180a1a4c16a2ca7dce23239d97afce44b525fba0f3199ff2138e166",
+      "art_direction": "c90de017057207d25a8b929ffd76c4ed274bfa7860abfa34d6650cdad9543512",
+      "preserve": "25f89756f954df7d1055543542699b1cc5f36743af1121159b33dd463506adae",
+      "avoid": "310c79b308ba9f006f66b58a8395260e23df747d753db0889ef66279d56fc614",
+      "faces": "06040270e5470954fb0ceec368d9fe34bc4d6bc6533016f0bfafff18783a5671",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "c656e08aa624591c456386b945752e9c2e626f6888baf0aad463f0f1c3d9aadc"
+    }
+  }
+}

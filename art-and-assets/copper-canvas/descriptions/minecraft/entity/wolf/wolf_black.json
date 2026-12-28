@@ -1,0 +1,60 @@
+{
+  "asset": "minecraft:entity/wolf/wolf_black",
+  "name": "Wolf Black",
+  "family": "creatures.beasts",
+  "materials": [
+    "hide"
+  ],
+  "identity": "A black wolf skin with a square head, compact torso, four narrow legs and a short tail, built for the standing/tamed wolf model layout. The silhouette keeps the muzzle, ears, chest, haunches and tail placement readable, with no extra parts or openings.",
+  "art_direction": {
+    "composition": "Paint it as a dark field-guide wolf with angular charcoal planes and soft fur masses, using the lowest contrast needed to keep the face readable. Keep the form sturdy and compact, with slightly lighter cheek, shoulder and flank planes to separate the body parts.",
+    "palette": "Near-black charcoal, deep slate-brown, muted mauve-grey and a few softer grey highlights, all kept subdued and cool.",
+    "details": "Use short fur texture in broad strokes rather than detailed strands, with heavier dark contouring around the face, chest and leg joints. The expression should stay alert and wolf-like, with the eyes, muzzle and ears clearly placed for recognition.",
+    "character": "A stealthy, midnight-black wolf with a calm but watchful presence, more shadowy than wild. The finish should feel hand-painted and natural, not glossy or cartoon-bright.",
+    "fur_reading": "Suggest fur direction with subtle tonal shifts along the cheeks, shoulders and tail, while keeping most planes calm and graphic.",
+    "recognition": "Preserve the pale eye spots, muzzle shape and compact leg placement so the creature reads instantly as the wolf model."
+  },
+  "preserve": [
+    "Square wolf head with ears at the top and muzzle on the front",
+    "Compact wolf torso with shoulders, belly and haunches in their original positions",
+    "Four slim legs arranged as the standard wolf model expects",
+    "Short tail projecting from the rear in the original placement",
+    "Readable face with small pale eyes and a lighter muzzle area",
+    "No added armor, collar, harness or other accessories"
+  ],
+  "avoid": [
+    "Extra openings, seams or markings not present on the wolf skin",
+    "Bright highlights, glossy fur or spotted coat patterns",
+    "Changing the silhouette into a larger canine or a fox-like body"
+  ],
+  "faces": {
+    "minecraft:entity/wolf/wolf_black": {
+      "part": "real head",
+      "direction": "The head box shows the wolf’s face and crown in dark charcoal fur, with the muzzle front, ears on top and the eyes placed high on the face; the muzzle area is slightly lighter than the surrounding fur. By part: real head: The wolf’s head, painted as the face and crown with a dark muzzle, small pale eyes and pointed ears; upper body: The wolf’s shoulders and upper back, a broad dark fur mass with subtle top lighting; real head 4: A side head panel for the cheek and jaw, keeping the muzzle edge and face contour readable; real head 2 + real head 3: Small muzzle and face-side pieces that complete the wolf’s snout and head transitions; body: The wolf’s torso, including the midsection and underside, with subdued shading and a compact build; left front leg + left hind leg + right front leg + right hind leg: All four legs, slim and dark-furred, with gentle joint shading and no extra adornment; real tail: The tail, short and tapered, matching the dark coat and keeping the rear silhouette clear.",
+      "facesheet": true
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "1e7d1a042c7ca94218d86babe6545b9154e1d76a90e922c894f4672c7a1d342a",
+    "suggested_materials": [
+      "fur"
+    ],
+    "generated": {
+      "family": "a4d1af5678d290dd9740c18ac9340239288fc545c1303b06f291c5569d5febd5",
+      "materials": "f9fe589cdeee327af3d6bf5b643794a930e82da57d387fb5b9489e34b7feac8f",
+      "identity": "face7ba255c60cf0ad518c9bc7bf7d63751bd538717b80453c32d947e778f466",
+      "art_direction": "61d1a826bf9eff2ea390e2a506ff0e02dd122f8d8b1567c0f8eb33affcf15d9c",
+      "preserve": "85912a516cab591955cdb95ce3b899b2165f4607cb17cb8c3bbb53a6b2790442",
+      "avoid": "cfb2ed45521b44217d8ff3e49f1218fa0138091f821df04de8714c09e24c8b07",
+      "faces": "812342f8b7b7b731a8cc20e284ac2fcb7286a9fef61dcf78012f4ec4cf4b5946",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

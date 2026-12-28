@@ -1,0 +1,58 @@
+{
+  "asset": "minecraft:block/red_mushroom_block",
+  "name": "Red Mushroom Block",
+  "family": "flora.blocks",
+  "materials": [
+    "organic"
+  ],
+  "identity": "A red mushroom block surface: a flat, rounded red cap face with soft pale speckles scattered across it. It reads as a solid fungal block with no openings, fittings, or visible seams on this texture.",
+  "art_direction": {
+    "composition": "Paint it as an even, broad fungal plane with very gentle tonal variation and only a few softly squared speckles breaking the red field. Keep the silhouette simple and self-contained, like a single cut face of a mushroom cap.",
+    "palette": "Deep mushroom red with a few light pink-cream spots and slightly darker red shifts in the field. Use restrained contrast so the surface feels plush and organic rather than glossy.",
+    "details": "The texture should stay mostly open and smooth, with the spots appearing as small, irregular highlights rather than a repeat pattern. Let the edges and corners feel slightly softened by the organic form, but keep the block readable at a glance.",
+    "character": "A ripe, vivid cap with a warm, wholesome forest-floor feel. It should feel natural and slightly plush, not lacquered or cartoony.",
+    "surface_rhythm": "Scatter the pale spots unevenly so the face feels natural and not tiled.",
+    "paint_handling": "Use soft, hand-painted patches with minimal outline work and no visible grain."
+  },
+  "preserve": [
+    "Solid red mushroom block identity.",
+    "A simple cap-like surface with a few pale speckles.",
+    "No openings, ports, stems, or extra hardware."
+  ],
+  "avoid": [
+    "Do not turn the speckles into a regular polka-dot grid.",
+    "Do not add shading that implies a separate object or a hollow interior.",
+    "Do not introduce moss, dirt, or wood-like texture."
+  ],
+  "faces": {
+    "minecraft:block/red_mushroom_block": {
+      "part": "cap face",
+      "direction": "A flat red fungal surface with a few soft pale speckles spaced across the plane, filling the square evenly and staying organic in shape."
+    }
+  },
+  "shared": [
+    "minecraft:block/mushroom_block_inside"
+  ],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "f9a1ed9fb39090b5bb3a39561a2c4fdde92d24c8f17f2b4dc1020ffd937dfd64",
+    "suggested_materials": [
+      "fungal tissue"
+    ],
+    "generated": {
+      "family": "f617b09d96a69b974775be3dbff4764fd6d54f7767c4fa8844dab519b1f83f4d",
+      "materials": "2ad15e2361d7e15e21eea0c46223c7ed112e77afa6196affed26e0d8bd363dc7",
+      "identity": "4273f773efcabe44c1f10e52edf18f325b218254c09a049e0b158b14decd2f48",
+      "art_direction": "9f37f05956470cc571fafca3c9e96af46d82004f93f27864b869b93ada8667a4",
+      "preserve": "01b099545cd272e3b52d83ac7c1456b7655caa503637aa0344c2bf6bacb49ac4",
+      "avoid": "92567d3ec033694eea9db6cf10272f77882e628160d84289aa0d5b9be14d3d39",
+      "faces": "ee770e7702bf256195b01947e3eb2207319996cccb468d7866710e34250300d9",
+      "shared": "1a750b74f247b6f91efaecb85dd3fd1212bd8c8cda2073c9c3f87bbc4fc12780",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

@@ -1,0 +1,60 @@
+{
+  "asset": "minecraft:item/clock_61",
+  "name": "Clock 61",
+  "family": "items.goods",
+  "materials": [
+    "gold",
+    "brass",
+    "paper"
+  ],
+  "identity": "A round pocket clock face, shown as a single inventory icon with a golden bezel, blue outer band, and a simple pair of dark hands across the center. The clock is front-on and complete as a flat circular object with no case back, stand, or extra fittings.",
+  "art_direction": {
+    "composition": "Build it as a centered circular medallion with a bright warm rim, a cool blue ring inside it, and a luminous face that reads clearly at small size. Keep the hands bold and simple, with the whole silhouette slightly softened by the hand-painted, comic-like shading.",
+    "palette": "Rich gold and amber with a saturated cobalt-blue ring, pale yellow highlights, and a few dark navy accents for the hands and hour marks. Use warm metallic shading on the rim and a flatter, lighter face to keep the read crisp.",
+    "details": "The face should show a clean circular dial with four small dark hour marks implied by the simple geometry and two short dark hands crossing from the center. Give the bezel a chunky, polished look with small angular facet shifts, and keep the inner field smooth and readable.",
+    "character": "A sturdy fantasy timepiece with a bright clockwork heirloom feel, elegant but plainly functional. It should feel like a treasured brass-and-gold pocket instrument rather than a delicate watch.",
+    "shading": "Group the rim shadows into two or three bold shapes and keep the center face evenly lit with only small local contact shadows.",
+    "edge_treatment": "Let the outer edge feel slightly beveled and hand-finished, with darker contour ink where the rim overlaps the face."
+  },
+  "preserve": [
+    "Round clock silhouette",
+    "Golden outer rim",
+    "Blue ring around the face",
+    "Central dark hands",
+    "Simple front-on inventory icon layout"
+  ],
+  "avoid": [
+    "Needles, numbers, or ornate lettering",
+    "Extra buttons, lugs, chains, or a stand",
+    "A mechanical casing that changes the recognisable clock silhouette"
+  ],
+  "faces": {
+    "minecraft:item/clock_61": {
+      "part": "full icon face",
+      "direction": "A centered round clock dial with a bright gold outer bezel, a narrow blue ring inside it, a pale yellow face, and two dark hands laid across the middle."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The exact meaning of the dark horizontal band on the face is unclear; treat it as a simple hand or shadowed marker without adding new components."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "b67c799f2692a66c7f0d5def10c6c855fe37cfcce1d464b5d5d6e2706bc30059",
+    "suggested_materials": [],
+    "generated": {
+      "family": "8142ae713c28a08935652aaa62d5eb50946115cd67cc060f8a40bb7a3c0d728c",
+      "materials": "bcd2bf59b8499cd17cf651d8c299c6149e6d639a0f6a3bfa5e1429f5d2132b79",
+      "identity": "1449d7ef6fa550ad11b0d40d4ee1d017ee394e87cfc443503ec3708ee347046e",
+      "art_direction": "5f4deff1d0ee5b2cc90466129b93b9635e89ee3864e22d61c82d2f160e66946f",
+      "preserve": "454fe21329d1044588404743c567321b40516068da8337a42fa7db1a081dd990",
+      "avoid": "6378b772d965a993e5dcdf90e427bd3c79f74f85deab6d124fb79f7fb5f43afc",
+      "faces": "c1c2a8107adaa6faea6ffba193422612a8b6cf4a76c4f0a957f7b0948f076c2b",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4e1ae738a5f65e32f50c6286c5cc7a27216ebc2b0846a104cb64a3e0884e0d8a"
+    }
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "asset": "minecraft:entity/silverfish",
+  "name": "Silverfish",
+  "family": "creatures.monsters",
+  "materials": [
+    "stone",
+    "iron",
+    "zombie_flesh"
+  ],
+  "identity": "A silverfish with a segmented, tapering body and tiny dark face, drawn as a compact side-on creature skin. The body is arranged as five main grey segments with a small front head, a narrow dark mouth end, and three faint pale back ridges/layers that sit over the upper back.",
+  "art_direction": {
+    "composition": "Paint the creature as a slim articulated grub with alternating blocky body segments, keeping the front-to-back taper and the small dark facial tip. Let the upper back carry the faint lifted ridge layers, while the rest reads as hard shell plates with only subtle organic undertones.",
+    "palette": "Cold silver-grey overall, with darker graphite joints and a few muted greenish-grey notes in the upper plates. Use pale highlights sparingly on the rounded segment edges and keep the underside and mouth end nearly black.",
+    "details": "Preserve the creature's short, stacked silhouette and the clear separation between segment sizes, especially the tiny tail end and the larger central body. Keep the facial end dark and distinct, and keep the thin overlay ridges only on the back portions where the sprite places them.",
+    "character": "Make it feel quick, brittle, and insectile, like a clockwork burrower with plated scales rather than soft flesh. The finish should be sleek and slightly menacing, but still small and readable at a glance.",
+    "surface": "Use fine speckled shading and a few broken contour strokes to suggest hard chitin-like plates without adding visible seams beyond the original segmentation.",
+    "back_layers": "Paint the three faint upper layers as thin lifted dorsal ridges with cooler, slightly greener grey, and leave the rest of the body open to the base segment shapes."
+  },
+  "preserve": [
+    "Five distinct main body segments arranged from larger midbody to smaller tail.",
+    "Small dark head/mouth end at the front.",
+    "Three subtle dorsal overlay ridges in the upper back area.",
+    "Overall sideways silverfish silhouette and taper."
+  ],
+  "avoid": [
+    "Adding legs, antennae, wings, or extra body parts not present in the sprite.",
+    "Turning the dorsal overlays into a full coat that covers the whole body.",
+    "Making the creature bulky, furry, or wormlike instead of plated and segmented."
+  ],
+  "faces": {
+    "minecraft:entity/silverfish": {
+      "part": "segment0, front body segment",
+      "direction": "A broad grey plated segment with mottled mid-grey sides, darker joint shadows, and a slightly brighter top edge; this is the leading body block and reads as a hard shell piece. By part: segment0: Front body segment, a hard grey shell block with mottled metallic insect plating; segment5: Small upper-front plate, a raised shell ridge that overlaps the lead segment; layer0: Forward dorsal ridge, a thin lifted back plate with cool grey-green tint; segment1: Upper-middle body segment, the thickest shell section with strong shaded facets; segment6: Face tip, a tiny dark mouth end that anchors the front of the creature; segment2: Central body segment, the broadest midsection with layered grey carapace shading; layer1: Middle dorsal ridge, a narrow overlay plate along the back; segment3: Rear body segment, a smaller tapering shell block toward the tail; layer2: Rear dorsal ridge, a short overlay plate near the back end; segment4: Tail segment, the tiny pointed rear tip with pale grey armor."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The exact function of the faint upper layers is ambiguous in the tiny sprite, so treat them as dorsal ridges/plates rather than separate limbs."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "a083cebacbb9bcbb8887b94945999c028e6b838b26c30ecb595d6c996ca42527",
+    "suggested_materials": [
+      "chitin"
+    ],
+    "generated": {
+      "family": "e5f8ce66c0d19993ab67e25ae679d3c9b92c2316490b7370b577fd016e8489f1",
+      "materials": "881b5df1af87deddae7d2cf1bb381578ca6f1522a878eaf8eea5bab9283a2dc8",
+      "identity": "4ad43e30406272df889b8c95deea92304e359e40c923bc48bdfd41c03eceb4ea",
+      "art_direction": "c855a23d84fc8a6d25527296bc29069658753b1b69fbca97861f28f5b1216274",
+      "preserve": "56306d4803e3b6c26f61a946263c07c56654d94b86f3efc067685c9646b28e45",
+      "avoid": "c80864076bfcfd7bd85c5ca84e682f5bd774ca330c7c8b2c003f406401887fec",
+      "faces": "11bc9043f647a976c6b51a43ff91c333d90b4d917fe85c783b46280c744096ee",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "e84bb35f8f92682b6b0161fdc6fba179a4dae168544514fb630501b5dcc517ac"
+    }
+  }
+}

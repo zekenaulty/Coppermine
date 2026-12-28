@@ -1,0 +1,61 @@
+{
+  "asset": "create:block/valve_handle/valve_handle_lime",
+  "name": "Valve Handle Lime",
+  "family": "mechanisms.redstone",
+  "materials": [
+    "andesite_alloy",
+    "iron"
+  ],
+  "identity": "A lime valve handle: a small square-ish control knob with a dark grey central stem and green handle body around it, read as a simple machine lever head. It is front-facing and symmetrical, with no extra openings or fittings beyond the central shaft area.",
+  "art_direction": {
+    "composition": "A compact four-lobed handle built from a darker central hub and brighter green outer body, with the silhouette divided into broad blocks and a crisp square center. Keep the form flat, mechanical, and easy to read at inventory scale.",
+    "palette": "Bright lime green with a muted olive range in the body, anchored by cool dark grey metal and a few lighter grey highlights. Use restrained contrast and clean edge shading so the handle reads as a tiny engineered control.",
+    "details": "The sprite shows a central vertical metal stem through the middle, with green material filling the surrounding square body in four blocky quadrants. The right upper quadrant is darker and the lower-left area includes a darker metal section, giving the piece a slightly offset, assembled feel.",
+    "character": "Tidy, utilitarian, and a little toy-like, as if it belongs on a small precision machine. The finish should feel painted and practical rather than decorative.",
+    "surface_treatment": "Use sharp, flat shading on the green lobes and a slightly worn, matte look on the metal center.",
+    "readability": "Keep the central stem immediately legible against the lime body, with strong separation at the edges."
+  },
+  "preserve": [
+    "Single compact valve-handle silhouette with a square green body.",
+    "Dark grey central stem running vertically through the middle.",
+    "Four-part green body arrangement with darker accents in the shown quadrants.",
+    "No added knobs, holes, labels, or side fittings."
+  ],
+  "avoid": [
+    "Round dial forms.",
+    "Extra protruding arms or spokes.",
+    "Visible screws, text, or ornamental trim."
+  ],
+  "faces": {
+    "create:block/valve_handle/valve_handle_lime": {
+      "part": "main handle body",
+      "direction": "A square lime-green control head with four blocky lobes around the center, each lobe slightly different in tone, plus a dark grey vertical metal stem running through the middle. The sprite includes a darker green quadrant and a darker metal corner accent, but no openings or glass.",
+      "avoid": [
+        "Bevelled, raised or embossed edges and drop shadows on each rectangle: each rectangle in the guide is a flat strip of the handle's surface, painted flat to its edges like an unfolded box"
+      ]
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "22a7f978d059f952141e635975db2afe796e745dc3572de47d12650723e2f3d4",
+    "suggested_materials": [
+      "painted_iron"
+    ],
+    "generated": {
+      "family": "7c055a1d8651cc24599ef889ba5934f9b584e8524a14e478f0828d4ecde09d06",
+      "materials": "f7f7c596788a6897b17feafd1abd98007a26765e57739f8948dbb4281a8d3580",
+      "identity": "13e8c6953a7e93b159b77c5a77933647d24f670d874a256be3b9feffc42c9f58",
+      "art_direction": "f9a289e1e023eb7619f2d90b2bbfee24a9731fc4bc5aabb542f558eb062ab95a",
+      "preserve": "253f772117a2e368e82ae7fae86db474a041676478c95545c45ed98af557fb61",
+      "avoid": "7db714e1107f3e409560fa16ea4af1d14fc229791e303450a8938462573b87c4",
+      "faces": "492f69acd57d4dd72c8f39a7fc490c1c378bf216f9853b1f2b5e59d171b81f33",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

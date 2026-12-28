@@ -1,0 +1,61 @@
+{
+  "asset": "create:block/content_observer_powered",
+  "name": "Content Observer Powered",
+  "family": "machinery.create",
+  "materials": [
+    "brass",
+    "forged_iron",
+    "redstone",
+    "stained_timber"
+  ],
+  "identity": "A powered Create content observer block: a squat brass-and-iron machine face with a dark central viewing recess and a lit red indicator band across the upper middle. Its silhouette is a compact square plate with a framed lower cavity and small corner accents, meant to read as the powered state at a glance.",
+  "art_direction": {
+    "composition": "Build the sprite as a flat machine front with a warm brass outer frame, a darker inset lower chamber, and a narrow powered strip running horizontally across the upper portion. Keep the layout strict and centered, with the top edge and bottom lip reading as rigid mechanical housing rather than decorative trim.",
+    "palette": "Warm brass golds against deep iron browns and a vivid red powered band, with small muted tan highlights and dark maroon shadows in the recesses. Use strong contrast between the lit red strip and the subdued lower opening.",
+    "details": "The upper band should read as a redstone-powered signal panel, evenly spanning most of the width with slightly brighter cores and darker edges. The lower central recess should stay open-looking and shadowed, framed by brass, with a dark interior that suggests the observer face without adding extra mechanisms.",
+    "character": "Precise and industrial, like a finely machined brass sensor with a steady powered glow. Keep it compact, readable, and slightly worn at the edges, with the red strip giving it an alert, active mood.",
+    "surface_treatment": "Paint the brass with gentle hand-polished facets and a few tiny edge nicks, while the iron parts stay darker and flatter for contrast.",
+    "powered_state": "Make the red band feel electrically active but contained, with no bloom beyond the block outline."
+  },
+  "preserve": [
+    "Powered observer state must remain obvious through the horizontal red band across the upper middle.",
+    "Keep the lower dark opening/recess centered and framed, with no added holes or side fittings.",
+    "Retain the compact square front silhouette and the brass border around the face."
+  ],
+  "avoid": [
+    "Do not add pipes, levers, buttons, or side-mounted devices not present in the sprite.",
+    "Do not turn the powered band into a lamp halo or extend light outside the block shape.",
+    "Do not change the object into a full cube illustration; keep it as a single texture face with the observed layout."
+  ],
+  "faces": {
+    "create:block/content_observer_powered": {
+      "part": "front",
+      "direction": "Entire sprite: the block’s front face with its brass frame, powered red band, and central lower recess."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The lower dark area may represent an inset viewing chamber or a shaded machine mouth; keep it visually open but unlabelled."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "7946b3f0d7913d70fe0ffc9386df2c747c4a8de404c09682118a2db073b46dac",
+    "suggested_materials": [
+      "darkened brass"
+    ],
+    "generated": {
+      "family": "61fc734af76956d332587ffa16d1e4a9541cfec0fa2f5eff9505e5b03370f584",
+      "materials": "3bd44ed110ab1d96d0ac2a020b135e46e52a2df9455a6e787e33e1aede52adf9",
+      "identity": "fdd80b907e7b40a6c2c6f72eb44ec19c149bb271b6a54fde17df8128e3d50f72",
+      "art_direction": "f40c248a8b281ae4dc88e771ee870f41ce3a5e8bae7eacedaa2d6bf5c0006e3f",
+      "preserve": "6088cadd835b1056edfc57578d0b0ebbc0f0f542e0daca541718b78a62f760a7",
+      "avoid": "36c5277b141377656d3920875b49b83a4251ef8911f27918bf325acc1d3e4c74",
+      "faces": "f875011d3fcfb1504d6861e2854936018feca2cbb62b8ecd47067ee3efadfa85",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "79f2f6023cde66ca88bbacd7bb943f24cebe558e941822bb374a09c274a7ef12"
+    }
+  }
+}

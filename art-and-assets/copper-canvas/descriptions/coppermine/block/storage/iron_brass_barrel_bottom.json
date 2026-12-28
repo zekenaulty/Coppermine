@@ -1,0 +1,60 @@
+{
+  "asset": "coppermine:block/storage/iron_brass_barrel_bottom",
+  "name": "Iron Brass Barrel Bottom",
+  "family": "architecture.metal",
+  "materials": [
+    "brass",
+    "iron",
+    "honey_oak"
+  ],
+  "identity": "The underside of a barrel, seen as a square bottom panel with a wooden-looking central field and a brass or iron rim fixed around the edges. It reads as the bottom face only, with four small corner fasteners and no openings.",
+  "art_direction": {
+    "composition": "Paint a flat bottom plate framed by a sturdy metal band, with the center kept as a single uninterrupted wooden panel. Keep the corner fittings small and square so the silhouette stays block-like and instantly legible as a barrel base.",
+    "palette": "Warm honey oak for the panel, muted brass for the trim, and cool iron accents for the fasteners and edge shadowing. Use a strong central magenta placeholder area only as transparency in the sprite, not as visible material.",
+    "details": "The rim should be thicker along all four edges, with tiny lighter corner caps and darker inner seam lines where the band overlaps the wood. The wood panel should stay clean and plain, with only subtle grain and no staves, holes, or lid hardware.",
+    "character": "Sturdy frontier workshop metalwork with a plain utilitarian bottom and a hand-finished, slightly worn edge. The look should feel assembled, durable, and compact rather than ornate.",
+    "edge_treatment": "Give the perimeter a hammered, slightly chamfered feel, with small worn highlights on the corners and a darker line where the band meets the panel.",
+    "surface_treatment": "Keep the central surface calm and mostly even, with just enough grain and tonal variation to separate it from the metal frame."
+  },
+  "preserve": [
+    "Square barrel-bottom silhouette.",
+    "Continuous border frame around all four sides.",
+    "Four small corner fittings visible near the corners.",
+    "No openings, no lid, no handles, no staves protruding."
+  ],
+  "avoid": [
+    "Circular barrel profile.",
+    "Any top opening or visible interior.",
+    "Extra straps, latches, spouts, or decorative markings.",
+    "Perspective tilt or side-view elements."
+  ],
+  "faces": {
+    "coppermine:block/storage/iron_brass_barrel_bottom": {
+      "part": "The full bottom-face sprite, including the central panel and surrounding edge frame.",
+      "direction": "Bottom face: a square wooden panel bordered by a metal rim, with small corner fasteners and no opening."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The sprite reads with a highly saturated placeholder-like center, so the exact visible base material may be intended for masking rather than final color."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "99eb577f62bb297dd1ed7d9ac8cfcdb09c616feb440123a2e07822fb9f0e3d41",
+    "suggested_materials": [],
+    "generated": {
+      "family": "23e1e3d8a77796d09f8c1cee376379cdc5aad19d13283131117c67701db738ed",
+      "materials": "a8a24e33136fee26c6f0d147c98d93614fe99a932b6834f8856f02dd0de1d5e3",
+      "identity": "9c142be911c36b525c38432cc853ceccaf2eed0303778d18d4b78e997f7f1326",
+      "art_direction": "69713974b7f7b290e295e9edc71b37a905f96b96989dd50910fd44f1a837dea2",
+      "preserve": "0a9b63d994a5bae53f0892a8bc837f72ff1ae247213f6d0cb39e7748cf3b8534",
+      "avoid": "cca8b31e4d80302be8167b38357052f2de5e4429644c07aed6f413f042336634",
+      "faces": "b6a50ff4b75ff8d7dd6632a262c024e661e0b3ba8dfc36a3c0fd535f8055c3ea",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "037939dbe2fcd1a9d2c96aecc7f17965ce7dacf2b7f6f98256b6feed6f5209c5"
+    }
+  }
+}

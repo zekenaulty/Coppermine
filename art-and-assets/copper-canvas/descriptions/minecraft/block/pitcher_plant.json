@@ -1,0 +1,60 @@
+{
+  "asset": "minecraft:block/pitcher_plant",
+  "name": "Pitcher Plant",
+  "family": "flora.plants",
+  "materials": [
+    "organic",
+    "foliage"
+  ],
+  "identity": "A single pitcher plant item icon, shown as a small upright carnivorous plant with a bulbous flared mouth above a short tapered body and a few pale side leaves or wings.",
+  "art_direction": {
+    "composition": "Keep the plant centered and compact, with the top cup and lower stem stacked vertically and clearly separated by the darker throat opening. Preserve the asymmetric leaf protrusions and the crisp cut-out silhouette against transparency.",
+    "palette": "Use cool blue-violet for the upper cup, with cyan and mint tones below, and a deep plum throat shadow inside the opening. Let the greens lean slightly tropical rather than grassy, with gentle hand-painted shifts between planes.",
+    "details": "Paint the mouth as the dominant shape: a rounded cap with a slightly angled rim and a dark interior cavity beneath it. Below, build the body from smooth cyan-green facets and small lateral leaf flares, keeping the edges clean and readable at icon scale.",
+    "character": "Give it an exotic, slightly glossy botanical look, as if lit by soft laboratory light but still clearly organic and living.",
+    "silhouette": "Preserve the tall narrow overall silhouette with the top cup wider than the stem and the lower leaves extending just enough to balance it.",
+    "shading": "Use two or three bold shadow shapes under the rim and along the lower body, with finer broken strokes only at material overlaps."
+  },
+  "preserve": [
+    "Single item sprite with transparent background.",
+    "Upright pitcher shape with flared upper cup.",
+    "Dark mouth/throat opening near the top center.",
+    "Small side leaves or wing-like protrusions on the lower half.",
+    "No added pot, soil, stem cluster, or extra flowers."
+  ],
+  "avoid": [
+    "Do not turn it into a full potted plant or a landscape crop.",
+    "Do not add textures that imply wood, metal, or glass.",
+    "Do not introduce new openings besides the existing mouth."
+  ],
+  "faces": {
+    "minecraft:item/pitcher_plant": {
+      "part": "whole item icon",
+      "direction": "A small upright pitcher plant with a rounded blue-violet cup at the top, a dark central mouth beneath the rim, and a cyan-green lower body with side flares tapering to a narrow base."
+    }
+  },
+  "shared": [
+    "minecraft:block/pitcher_crop_bottom_stage_4",
+    "minecraft:block/pitcher_crop_top_stage_4"
+  ],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "f6a4cc56e613a2a9c4bdeee65cb661aff58cff2c1408a310ddb6b85263c57e5e",
+    "suggested_materials": [],
+    "generated": {
+      "family": "f617b09d96a69b974775be3dbff4764fd6d54f7767c4fa8844dab519b1f83f4d",
+      "materials": "775fe30ab48965955a57556ae62654eed960bb25eb0b207e5f33df86c1a26de3",
+      "identity": "4bf91965459a4f25dafa76cc6c8940c6cfd9981c478732dc05ba6bda8bd165c7",
+      "art_direction": "87bd217312dfc7545aa289a49c7535fe4be50fe686ff17a5a318bc189d771a64",
+      "preserve": "dd80243fcfb92f5fb059fc917b013848027a48a75771dc691e4effd39b3502d0",
+      "avoid": "56e53e1334626c1c6414fd758ccb49717fb1fd33de37a93791dbd6a9bf309268",
+      "faces": "613443f8dd79d7f644bb51e5f11a374879dc06880fb57e1a8deb28f1d9bdb644",
+      "shared": "9f7720dd9df58806cf65ddf06729627179a4b0c6b83a4184b61dfa4239bb5876",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

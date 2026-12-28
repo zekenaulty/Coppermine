@@ -1,0 +1,55 @@
+{
+  "asset": "create:block/indicator/6",
+  "name": "6",
+  "family": "mechanisms.redstone",
+  "materials": [
+    "redstone"
+  ],
+  "identity": "A small Create indicator tile made of one main flag face with a narrow lower block and a small right-hand corner piece. It reads as a simple mechanical marker rather than a container or tool, with no openings.",
+  "art_direction": {
+    "composition": "Paint the main 4x6 region as a bold, flat signal field with a subtle checker of darker and brighter red squares, then let the lower strip and right corner read as compact attached indicator parts. Keep the silhouette plain and readable, with the color mass doing most of the identification.",
+    "palette": "Deep powered red with slightly darker crimson tiles and a few brighter scarlet accents, all kept saturated and compact against transparent space.",
+    "details": "The surface should feel like a powered indicator: dense, electrical, and very graphic, with minimal shading and crisp pixel edges. The lower and right regions can be a touch darker or more grounded to suggest their separate physical pieces.",
+    "character": "Brisk, utilitarian, and clockwork-clean, like a tiny red status marker in a machine panel.",
+    "readability": "Preserve the simple blocky split between the large flag area, the lower strip, and the small right-side piece so the part layout stays instantly recognisable.",
+    "finish": "Use clean flat color with only light tonal stepping; no wear, metal, or texture that would make it feel like a different material."
+  },
+  "preserve": [
+    "One main 4x6 flag region occupying the upper-left of the sprite.",
+    "A separate 2x2 lower segment beneath it.",
+    "A separate 2x2 right-hand segment beside the lower area.",
+    "The object’s flat, compact indicator silhouette and transparent background."
+  ],
+  "avoid": [
+    "Adding any opening, socket, frame, or hardware not present in the sprite.",
+    "Turning it into a metal plate, lamp, or door-like form.",
+    "Using a busy pattern that hides the simple three-part layout."
+  ],
+  "faces": {
+    "create:block/indicator/6": {
+      "part": "main flag field",
+      "direction": "A flat red signal panel made of a tight checker of darker and brighter red squares, filling the largest rectangular region with clean edges and no cutouts."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "e396c525ee01ecf58375f998e5ffa5f5b1d6f7c40538ab7d49da7f60e5f58da8",
+    "suggested_materials": [],
+    "generated": {
+      "family": "7c055a1d8651cc24599ef889ba5934f9b584e8524a14e478f0828d4ecde09d06",
+      "materials": "258f0616ff57fb2921368858fdbc026008dbe21a4172183b32c18ff0a4ca5d56",
+      "identity": "6f718b2aa5b3927d9836fd9e2ebf3fb980da933fd8acd8bb94871f4d8b333050",
+      "art_direction": "6e827beac32e8689be56ed2d153a14ac89ffb795bd516d5f2ac675e6a68e2143",
+      "preserve": "f78118905179ece58767374d3cd14a2f3109f521300a21dc513e0dc2bb812a6b",
+      "avoid": "daf6496e07d01d67a53a4fd7b218d2739a1831e87b420a423b3ed1a128df9e22",
+      "faces": "7e146e785bfe8977ce5d268071c42fc508438193337ec35f7ca876e629f7bfb4",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

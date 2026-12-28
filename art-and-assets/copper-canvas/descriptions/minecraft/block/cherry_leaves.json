@@ -1,0 +1,54 @@
+{
+  "asset": "minecraft:block/cherry_leaves",
+  "name": "Cherry Leaves",
+  "family": "flora.leaves",
+  "materials": [
+    "foliage"
+  ],
+  "identity": "A single leafy cherry canopy sprite: a loose cluster of overlapping leaf shapes with transparent gaps between them, used uniformly on all cube faces. The silhouette stays irregular and airy rather than reading as a solid block.",
+  "art_direction": {
+    "composition": "Build the texture from scattered rounded leaf patches that overlap in small clusters, with open holes and edge fragments breaking the mass. Keep the pattern evenly distributed so it can tile across every face without a directional seam.",
+    "palette": "Soft cherry pinks from pale blush to warm rose, with a few muted yellow-green leaf notes and deeper pink-magenta shadows in the gaps. The overall feel should be bright, springlike, and slightly translucent.",
+    "details": "Use chunky leaf facets with gentle highlight edges and darker undersides, keeping the marks abstract and clustered. Let the transparent cutouts remain important so the block still feels lightweight and porous.",
+    "character": "Fresh ornamental blossoms translated into foliage: airy, delicate, and decorative, but still clearly leafy rather than floral.",
+    "surface_rhythm": "Vary the leaf clusters enough to avoid a stamped repeat, while keeping the density balanced across the tile.",
+    "transparency": "Preserve clear alpha holes through the canopy so the block reads as leaves suspended in space."
+  },
+  "preserve": [
+    "One 16x16 leaf-crown sprite used on all six directions.",
+    "Irregular overlapping leaf clusters with transparent gaps.",
+    "Overall pink cherry-leaf identity with a few greenish leaf accents."
+  ],
+  "avoid": [
+    "A solid filled square or a continuous floral carpet.",
+    "Visible branches, stems, flowers, or fruit.",
+    "Strong directional lighting or a literal scene composition."
+  ],
+  "faces": {
+    "minecraft:block/cherry_leaves": {
+      "part": "leaf canopy tile",
+      "direction": "An even spread of clustered cherry leaves, shown as overlapping pink leaf patches with open transparent gaps and a few muted green leaf pieces mixed through the mass."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "c9d3e4eaeb44ce6406eaf9c6500253d6a82a5d123dd3955b83952fa56ce1c9fd",
+    "suggested_materials": [],
+    "generated": {
+      "family": "ed49d1394511895c8dbce720082c3183dcbde63ee6d1827c24ba986053d3e641",
+      "materials": "3076deba36708a4efa1601fe6b49466921b336d40ebcf2218c8b864a354719a3",
+      "identity": "63e2efaf0d2e5bc618f2e67e4b5ebca1ee47a628d7331e1b4c1a2bb6e518fa8d",
+      "art_direction": "1b5c16c2df2dbfae0d66c7ca4dc51bb7ffd94d0c65a23a28d1b26f5f3833c133",
+      "preserve": "be7d56a17c8d30a14dfddbc53b69e1cafad0d1c1801baea8f458e85ecbc0c853",
+      "avoid": "93d76cbe4d831bff27e2e810e5b38ee2541f497afa5df137619ce6e9609fb705",
+      "faces": "80fdb56008a94f0db014784b3434044f368aecf3eef50454ff5254ef24dcf400",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

@@ -1,0 +1,59 @@
+{
+  "asset": "minecraft:entity/wolf/wolf_armor",
+  "name": "Wolf Armor",
+  "family": "creatures.beasts",
+  "materials": [
+    "leather",
+    "hide"
+  ],
+  "identity": "A fitted wolf armor harness for the wolf model, built as a layered skin that wraps the head, torso and all four legs. It keeps the armor’s patchwork layout across the unfolded model pieces, with no added openings, straps or ornaments beyond the original coverage.",
+  "art_direction": {
+    "composition": "Paint it as a padded leather-and-hide harness with compact stitched plates and softened edges, using the original box layout to read as a snug protective covering rather than a full suit of plates. Keep the forms blocky and readable, with darker seams and overlap shadows that suggest sewn sections and reinforced edges.",
+    "palette": "Deep russet and muted rose-brown leather tones with warm tan highlights, shaded into dusky maroon folds and creases. Keep the look earthy and worn, with a restrained contrast and only a few brighter handled edges.",
+    "details": "Use the existing armor shapes as distinct pieces that sit over the wolf’s body in the original positions: a small head piece, a larger upper body wrap, a broader body section, and the narrow leg wraps. Show stitched joins, slight panel breaks and soft wear on contact edges, but leave the rest of each rectangle clear where the sprite is empty.",
+    "character": "Sturdy, handmade, and practical, like a frontier harness cut from tough hide and cared for over time. It should feel protective and utilitarian rather than decorative or shiny.",
+    "surface_treatment": "Use matte leather planes with fine grain and a few darker rubbed corners; let overlaps read through bold shadow shapes, not heavy outlining.",
+    "silhouette": "Preserve the compact wolf-armor profile exactly, especially the rounded head coverage and the broad chest-to-back coverage that makes the piece instantly readable in inventory."
+  },
+  "preserve": [
+    "The armor is a separate overlay layer over the wolf skin, not the wolf body itself.",
+    "Keep the original four-part coverage: head, upper body, body, and four leg wraps.",
+    "Keep the cutout layout and empty transparent areas exactly where the original sprite leaves them.",
+    "Preserve the readable wolf armor silhouette and the placement of each painted region in the atlas."
+  ],
+  "avoid": [
+    "Adding buckles, horns, spikes, or metallic fittings not present in the sprite.",
+    "Turning it into cloth, metal plate armor, or a full-body suit that changes the original coverage.",
+    "Filling the empty transparent spaces between armor parts.",
+    "Adding markings, insignia, or functional parts the original does not show."
+  ],
+  "faces": {
+    "minecraft:entity/wolf/wolf_armor": {
+      "part": "real head",
+      "direction": "A small head cap of dark reddish leather, with a broad top strip and short side sections that wrap the wolf’s head shape; the sprite shows compact stitched panels, a slightly darker seam line, and worn tan highlights along the edges. By part: real head: The head piece is a small leather hood-cap for the wolf’s head, with dark reddish panels and a stitched, slightly curved fit around the crown and sides; upper body: The upper body piece is the chest-and-shoulder harness, a broad hide band with layered seams and muted highlights across its protective span; body: The body piece is the main torso covering, a larger leather section with soft shading, panel joins, and gently worn edges; left front leg + left hind leg + right front leg + right hind leg: The leg pieces are four slim hide wraps, each a narrow protective band with stitched texture and slight wear where they would flex."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "1d142786e02085edfda4c4aa5399f7241f609d6f1d49554cae3d063a8308f054",
+    "suggested_materials": [
+      "dried_hide"
+    ],
+    "generated": {
+      "family": "a4d1af5678d290dd9740c18ac9340239288fc545c1303b06f291c5569d5febd5",
+      "materials": "200d9acf1637c26ae75af44b8c35acab564b9e0f2046f27587b725f375d81a09",
+      "identity": "ca2d0253b7b43b336378286dfe9b907fd091ae249f95cf383f6939c8a0f561d4",
+      "art_direction": "3f58b3194ddc5d7f860d3313062bd8843c03c91d424b7a8beb89ac6835c5248f",
+      "preserve": "acfe0cbadf2b63d57e709cfe53d4c4bde85e284440a3d9301780c38ba79c5d6e",
+      "avoid": "2cc3b76ab7bec67e9b0216f71cd660c92e7b1dfa3730679ea299d60bb8ce4abd",
+      "faces": "324754b6dc67e3275d826399739f58ef3d3788b92ad3652b32492a2adb7d1806",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

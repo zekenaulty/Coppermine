@@ -1,0 +1,60 @@
+{
+  "asset": "minecraft:block/blackstone",
+  "name": "Blackstone",
+  "family": "terrain.rock",
+  "materials": [
+    "netherrack",
+    "stone"
+  ],
+  "identity": "A blackstone block: a solid cubic stone with no openings or fittings, using the same surface all around and a distinct top/bottom variant for the up/down faces.",
+  "art_direction": {
+    "composition": "Build it as a dense, fractured volcanic rock cube with irregular chunky patches and sharp angular breaks, keeping the faces plainly stone-like and fully opaque. The top and bottom read as a slightly different broken stone pattern from the sides, but the block remains a single seamless mineral mass.",
+    "palette": "Near-black charcoal with muted plum-brown shadows, smoky slate-grey chips, and a few faint warm brown notes in the recesses; keep contrast low and earthy.",
+    "details": "Use large uneven dark slabs and scattered lighter fracture patches, with crisp blocky edges and small chipped highlights rather than any grains or mortar. The texture should feel heavy, cold, and ancient, with no seams, panels, or decorative markings.",
+    "character": "A stern, soot-dark volcanic block with a quiet, crushed-stone presence and a harsh fortress-like mood.",
+    "surface_mood": "Keep the pattern sparse and restrained so the dark mass reads first, then the lighter fragments as broken stone catches.",
+    "paint_handling": "Let the lighter patches have soft faceted edges and slightly varied value, as if painted stone chips embedded in the rock."
+  },
+  "preserve": [
+    "Cube-shaped full block with the same material reading on all six faces.",
+    "No openings, hardware, or manmade detailing.",
+    "Top and bottom use the separate blackstone_top texture, while the four sides use the main blackstone texture."
+  ],
+  "avoid": [
+    "Any brick courses, mortar lines, or polished stone appearance.",
+    "Blue highlights, metal sheen, or visible cracks that suggest a different block type."
+  ],
+  "faces": {
+    "minecraft:block/blackstone": {
+      "part": "side wrap",
+      "direction": "A dark fractured stone field with scattered blocky grey-lilac patches and deep near-black voids between them, reading as rough volcanic rock across the vertical faces."
+    },
+    "minecraft:block/blackstone_top": {
+      "part": "top cap",
+      "direction": "A similar but slightly denser broken-stone mosaic for the horizontal face, with irregular grey chips floating in a charcoal ground and a few broader pale facets."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "5bcb70f214de48178f94a47ef4df91fc26624c3d18ff2390479339f18f8860e6",
+    "suggested_materials": [
+      "basalt"
+    ],
+    "generated": {
+      "family": "add9af30e553a96e1e8123e64fe634a18e826222871306fe5128db4339de9f24",
+      "materials": "f0e243c4125b1320a86483b8964b0bce86733d2fa7cd30c4d6c631124dbb97b1",
+      "identity": "6280c385bf3d6038d1f854bdae11e59630e9b2cd84de238497532a4cfd102840",
+      "art_direction": "fe2da4faa00e5cb9d87a678503b377f35b2d940328ea54a1550d00d8958791c1",
+      "preserve": "07f539b8dad21f77eacd54aa1e9cd2a672a816fcb44e3012af3eccce480b77af",
+      "avoid": "5c7726a7e83b535ef36674efabcdbb0d803b50cce98f09f383ab245755e2fc44",
+      "faces": "a0f59110471d5b3a58c0cf5e418eca90c0b2b08a623d681f8dd744c07da29a45",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

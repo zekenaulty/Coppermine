@@ -1,0 +1,75 @@
+{
+  "asset": "minecraft:block/chain_command_block",
+  "name": "Chain Command Block",
+  "family": "mechanisms.redstone",
+  "materials": [
+    "andesite_alloy",
+    "iron",
+    "redstone"
+  ],
+  "identity": "A chain command block: a grey command-block cube with a chain-link motif on some faces and a lit control panel on the front, read as a compact machine block. Its silhouette stays a square block with a notched chain form on the chain face and a plain framed square on the back.",
+  "art_direction": {
+    "composition": "Paint it as a cool iron-and-alloy machine cube with crisp beveled framing and a small recessed command core, keeping the chain face's hooked cutout and the front's centered circular panel unmistakable. Use chunky angular facets, darker overlap lines, and two or three bold shadow masses to separate the frame from the inset centre.",
+    "palette": "Pale grey alloy and iron with muted slate shadows, a few dark graphite seams, and small red, amber, and olive indicator lights in the control markings.",
+    "details": "The faces should feel engineered and precise, with fine rivets, chamfered corners, and a subtle worn polish on edges that would be touched or mounted. Keep the decorative redstone-like squares as small control LEDs rather than text or symbols, and let the face-specific geometry do the recognition.",
+    "character": "Stoic, technical, and slightly ominous, like a sealed clockwork instruction core waiting for activation.",
+    "surface_finish": "Give the main panels a soft satin metal sheen, but keep the recessed center and seams darker and quieter.",
+    "readability": "Make the conditional chain face more notch-like and socketed than the plain side faces so its state reads at a glance.",
+    "lighting": "Use only the tiny coloured indicators as visual energy; do not add any glow halo or extra aperture."
+  },
+  "preserve": [
+    "Overall blocky command-block silhouette with a square body.",
+    "Front face has a centered circular command emblem with small colored squares around it.",
+    "Chain/conditional face keeps the distinctive upper notch and lower cut-in shape.",
+    "Back and side faces remain framed, mechanical, and asymmetrical only where the original shows it."
+  ],
+  "avoid": [
+    "Adding vents, bolts, pipes, or openings that the block does not already have.",
+    "Turning the colored squares into text, runes, or a separate screen.",
+    "Making the object organic, wooden, or heavily rusted."
+  ],
+  "faces": {
+    "minecraft:block/chain_command_block_back": {
+      "part": "back face",
+      "direction": "A square pale alloy panel with a dark top cap, a clean framed border, and a centered inset field carrying a neat 3x3 scatter of tiny red, amber, olive, and brown control lights."
+    },
+    "minecraft:block/chain_command_block_conditional": {
+      "part": "conditional chain face",
+      "direction": "A pale alloy face with a pointed upper crown and a distinctive lower notch cut into the bottom edge, framed by darker side edges and marked with the same small clustered indicator lights inside the central field."
+    },
+    "minecraft:block/chain_command_block_front": {
+      "part": "front command face",
+      "direction": "A rounder central command panel set in the square frame, with a circular grey core and small coloured indicator squares arranged around it like status lamps, while the outer body stays pale alloy and iron."
+    },
+    "minecraft:block/chain_command_block_side": {
+      "part": "side face",
+      "direction": "A framed square side panel with the same pale grey machine body, a dark top strip, a central inset control area, and the tiny coloured squares distributed in a compact grid."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "Whether the front emblem should be read as a flat disk or a slightly recessed medallion.",
+    "Whether the chain face's lower cutout should be painted as a deeper socket or just a dark notch."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "49d4914030fd6141080e03fef4c67c2687041114868db03e3926639d668f7ba6",
+    "suggested_materials": [
+      "graphite"
+    ],
+    "generated": {
+      "family": "7c055a1d8651cc24599ef889ba5934f9b584e8524a14e478f0828d4ecde09d06",
+      "materials": "093ed22c86b59d2a9110e7ba9d0f7c3b7dc2fb5769f294dde9ddf21070eb727e",
+      "identity": "99f70717f1af295dcab5193b7d47da81c08e80913eda2f31698dcd28188c05fd",
+      "art_direction": "cd245082e2001ec1ceeb0ec5a5c29669f060d1595863ca7e271d24a0188d86e7",
+      "preserve": "c26c50e68ed3c67ecc6739ae4f951ca94ccfae4daf01da89ff68d92f7fef6dda",
+      "avoid": "a028b84beae4b395873c771838913bea8b3ed06d62f30397c5531b08ef0cbd71",
+      "faces": "1bfe73ea6c6af3254c8b8d57d07aa43719db5adde41128ca2acce5d0e7a7f828",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "95d7062a1afcbbd2e83248f6c0b5aaebface43ee55a3ebdde2fb7976bcea38e5"
+    }
+  }
+}

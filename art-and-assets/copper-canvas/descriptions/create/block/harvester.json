@@ -1,0 +1,56 @@
+{
+  "asset": "create:block/harvester",
+  "name": "Harvester",
+  "family": "machinery.create",
+  "materials": [
+    "andesite_alloy",
+    "iron"
+  ],
+  "identity": "A compact Create harvester wheel with a central pale axle hub and a long horizontal blade assembly beneath it. The sprite reads as a circular cutting wheel above a low toothed bar, with the wheel and blade kept separate and centered.",
+  "art_direction": {
+    "composition": "Build the wheel as a chunky ring around a bright central core, then place the blade as a straight segmented strip along the bottom edge. Keep the silhouette crisp and mechanical, with the wheel heavier and darker than the blade.",
+    "palette": "Pale grey alloy and cool iron against a slightly darker graphite body, with small bright worn edges and restrained shadowing. The metal should feel practical and precise, not glossy.",
+    "details": "Use dark inner structure around the wheel opening and stronger edge accents where the ring overlaps itself. The lower blade should be a row of rectangular metal teeth or plates, evenly spaced and clearly separate from the wheel above.",
+    "character": "Functional, robust, and agricultural, like a clockwork cutter built for field work. It should feel engineered rather than decorative, with a clean utilitarian presence.",
+    "shading": "Group the darkness into a few bold contact shadows inside the wheel and under the blade teeth, leaving the flat metal planes mostly open and readable.",
+    "surface_wear": "Show light polishing on the most exposed metal edges and a slightly rougher, matte center mass so the tool feels used but maintained."
+  },
+  "preserve": [
+    "A circular wheel form occupying the upper portion of the sprite.",
+    "A separate straight blade bar along the bottom edge.",
+    "The central pale core and the open dark gaps that define the wheel.",
+    "The object’s front-on, compact mechanical silhouette."
+  ],
+  "avoid": [
+    "Adding handles, pipes, hinges, or extra moving parts.",
+    "Turning the blade into a saw with irregular jagged teeth.",
+    "Introducing glass, fire, or decorative markings."
+  ],
+  "faces": {
+    "create:block/harvester": {
+      "part": "wheel body",
+      "direction": "The 12x12 wheel region shows a dark iron-and-alloy ring with a pale central axle block and open gaps at the sides, forming the recognisable circular mechanism."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "f621aafd9d993144ce3115141f555229ac97bc04771dab75b561ff3ffa236cd8",
+    "suggested_materials": [],
+    "generated": {
+      "family": "61fc734af76956d332587ffa16d1e4a9541cfec0fa2f5eff9505e5b03370f584",
+      "materials": "f7f7c596788a6897b17feafd1abd98007a26765e57739f8948dbb4281a8d3580",
+      "identity": "d739cc679f5c1089d6bb07a7e0b27c65900e7861539081d05ea2b363cd657e85",
+      "art_direction": "8dc4ffb613a4dc8250d77ffdb144deedeeaea69bcbb22e5521f677ed59772e90",
+      "preserve": "86b47ca14e1340417ab153a17e6364d92096a4e735f9d286dd61dd51634c664e",
+      "avoid": "d8e5370deb29e5e06a8e19f886ec17345117c294f1d1d18ae0ce5218df202c1c",
+      "faces": "04100318a6752147d95678e5a8023c9a2e72c0b3a73729dc461131b595005f81",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

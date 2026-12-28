@@ -1,0 +1,60 @@
+{
+  "asset": "create:item/logistical_dial",
+  "name": "Logistical Dial",
+  "family": "mechanisms.redstone",
+  "materials": [
+    "andesite_alloy",
+    "iron"
+  ],
+  "identity": "A compact circular dial with a dark outer ring, a pale grey inner ring, and a small square peg protruding at the upper-right. The centre is an opening or void, and the whole icon reads as a mechanical control knob rather than a complete disc.",
+  "art_direction": {
+    "composition": "Keep the object as a front-on inventory icon with a thick ringed silhouette, a hollow centre, and the small offset peg anchored on the upper-right edge. Preserve the uneven stepped contour and the strong contrast between the dark outer mass and the lighter inner structure.",
+    "palette": "Use cool graphite and charcoal for the main body, with pale grey alloy highlights and a few muted silvery worn edges. Let the centre stay very dark so the opening reads clearly against the lighter ring.",
+    "details": "Paint the ring with angular faceted shading and crisp overlap shadows, like machined metal worn by use. The small upper-right peg should feel like a separate blocky protrusion, while the inner ring stays slimmer and cleaner than the outer casing.",
+    "character": "Give it a precise, industrial clockwork feel, as if it belongs on a machine panel or redstone controller. It should look sturdy, utilitarian, and slightly aged, not decorative.",
+    "shading": "Group shadows into two or three bold shapes so the dial reads instantly at small scale.",
+    "surface": "Use subtle scratches and chamfered highlights on the metal edges, but keep the interior void plain and deep."
+  },
+  "preserve": [
+    "Circular dial silhouette with a hollow centre.",
+    "Dark outer ring with a lighter inner ring.",
+    "Small square protrusion at the upper-right edge.",
+    "Front-facing icon layout and overall compact proportions."
+  ],
+  "avoid": [
+    "Adding text, markings, numbers, needles, or indicator ticks.",
+    "Turning the centre into a filled hub or glass lens.",
+    "Adding extra ports, bolts, or side fittings beyond the observed shape."
+  ],
+  "faces": {
+    "create:item/logistical_dial": {
+      "part": "inventory icon body",
+      "direction": "A compact dark circular dial with a hollow centre, a pale inner ring, and a small blocky peg at the upper-right; the sprite shows the whole object as a single front-facing icon with no extra markings."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The exact functional material is ambiguous; it may read as iron, andesite alloy, or a dark mixed metal in the original sprite."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "6ae8895616e12ae49cabb1a560feb338289b506bdb8a033812d79dc28d7aca65",
+    "suggested_materials": [
+      "dark alloy"
+    ],
+    "generated": {
+      "family": "7c055a1d8651cc24599ef889ba5934f9b584e8524a14e478f0828d4ecde09d06",
+      "materials": "f7f7c596788a6897b17feafd1abd98007a26765e57739f8948dbb4281a8d3580",
+      "identity": "0e73ca9a910c3831225f32c5604892b7d09d0539ed443398c7654bfcc39dbe79",
+      "art_direction": "a0ba9094b9659db5c198c3ff057897137c3b3b64f440e29d3e83198148322d67",
+      "preserve": "a730c71af907590203242f79f406f26ba977cd353e3f8541d5a717e4c2842dca",
+      "avoid": "55b7dada62afedabad973d35ad5ceb8e6525309054eb69863e39fe6851f4ecc2",
+      "faces": "eadf7b1c7242518139e1e844b1cac3cae0c429516e7efa8437d961b6b098591d",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "d6846ac6307289e48a54bf920556d4a521ca2de84fcbf486a1ff2256d42dfa43"
+    }
+  }
+}

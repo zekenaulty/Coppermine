@@ -1,0 +1,56 @@
+{
+  "asset": "coppermine:block/roller_arrow_right",
+  "name": "Roller Arrow Right",
+  "family": "machinery.create",
+  "materials": [
+    "copper",
+    "andesite_alloy"
+  ],
+  "identity": "A square coppermine roller marker with a bold right-pointing arrow formed by a pale frame and central dark field. It reads as a directional machine part, with the arrow occupying the full face and no extra openings or hardware.",
+  "art_direction": {
+    "composition": "A flat, centered arrow emblem on a dark teal machine plate, built from chunky geometric segments with a clear rightward thrust. The border and arrow body should feel mechanically assembled rather than painted as a pictogram.",
+    "palette": "Deep oxidized teal and charcoal base with salmon-copper accents and a few pale alloy highlights. Keep the contrast crisp and utilitarian, with the brightest notes on the arrow corners and edge trim.",
+    "details": "Use strong angular contours, clipped corners, and small worn highlights to suggest a worked metal sign. The arrow should stay simple and legible at a glance, with the surrounding field quiet and evenly filled.",
+    "character": "Practical and industrial, like a direction plate on a clockwork conveyor or roller assembly. Slight wear and patina can give it the sense of an old factory part still in service.",
+    "surface_treatment": "Paint the central field as a muted dark plate with subtle faceting and gentle tonal shifts, not a flat void.",
+    "edge_treatment": "Give the arrow and border thin chamfered light catches and a few tiny chips so the shape feels cut from metal."
+  },
+  "preserve": [
+    "A single square 16x16 icon with one right-pointing arrow motif.",
+    "The arrow must remain centered and fill most of the sprite.",
+    "The outer border/frame and inner arrow-like path structure must stay readable as the original direction marker.",
+    "No added symbols, ports, text, or extra mechanical fittings."
+  ],
+  "avoid": [
+    "Do not turn it into a 3D object, item, or scene.",
+    "Do not add perspective, glow, shadows beyond small local contact shading, or decorative emblems.",
+    "Do not change the direction of the arrow or introduce extra openings."
+  ],
+  "faces": {
+    "coppermine:block/roller_arrow_right": {
+      "part": "roll direction marker north",
+      "direction": "A centered right-pointing arrow panel: a dark machine plate with a pale copper-and-alloy arrow path, squared-off corners, and a simple framed edge around the whole marker."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "b9b5c3a5c988a8edbecaf118fb07a8242e2ad4fd8556b08225328a0eb7a19829",
+    "suggested_materials": [],
+    "generated": {
+      "family": "61fc734af76956d332587ffa16d1e4a9541cfec0fa2f5eff9505e5b03370f584",
+      "materials": "08666c782f01409405e954cd8e4259593fa5ffce83f1e63f6c4fdcd4e517f04e",
+      "identity": "10eb2e550ceb6b63dc8d81287b07008d278159e4f5033ce5653f0e6d369d3a0b",
+      "art_direction": "f2691411d759e09d55a0bee0b1d14039030a8217cdba172da7624b1535578e33",
+      "preserve": "1590b5fe12d990bbaa4a5f5d76ad8970d83642bc385d76950fe7df88d446c323",
+      "avoid": "d18c8f6c7a48ae6a374fd54cf7b3da1c025af98195d6a65f2ed91049ae43a3b0",
+      "faces": "60b24a9538fcc1544dd0b930180e79835939095a1477e757643f334acefa985c",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

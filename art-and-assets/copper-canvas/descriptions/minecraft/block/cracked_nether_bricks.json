@@ -1,0 +1,56 @@
+{
+  "asset": "minecraft:block/cracked_nether_bricks",
+  "name": "Cracked Nether Bricks",
+  "family": "architecture.masonry",
+  "materials": [
+    "netherrack",
+    "stone_brick"
+  ],
+  "identity": "A full block of cracked nether bricks, read as a dark crimson masonry surface with irregular fracture seams and scattered black voids between bricks. It is an opaque, solid block texture with no openings or separate fittings.",
+  "art_direction": {
+    "composition": "Lay out a dense brick course pattern with uneven rectangular blocks, but let the cracks and gaps break the rhythm so the surface feels old and heat-stressed. Keep the block face compact and flat, with the broken joints doing most of the visual work.",
+    "palette": "Deep maroon, wine red, soot brown and near-black, with faint warmer crimson notes in the brick faces.",
+    "details": "Use chunky angular brick shapes with dark mortar lines and a few larger cracked patches that read as missing chunks rather than decoration. The surface should feel baked, heavy and slightly charred, with small flat highlights on the brick edges and deeper ink in the seams.",
+    "character": "Ancient fortress masonry, scorched and brittle, as if the bricks have been stressed by long-ago heat and age.",
+    "surface_rhythm": "Repeat the brick structure cleanly, but vary the crack placement so the texture does not look tiled or mechanical.",
+    "lighting": "Keep illumination even and flat, with only tiny contact shadows inside the fractures and along brick overlaps."
+  },
+  "preserve": [
+    "A solid cracked nether brick block surface with no openings, hardware, or separate components.",
+    "The dark brick-and-crack layout the original sprite relies on for recognition.",
+    "The overall rectangular brick pattern and the broken black fissures between blocks."
+  ],
+  "avoid": [
+    "Any green or mossy growth.",
+    "Visible perspective, bevelled 3D edges, frame elements, labels, or decorative motifs."
+  ],
+  "faces": {
+    "minecraft:block/cracked_nether_bricks": {
+      "part": "full block face",
+      "direction": "A compact field of dark crimson nether bricks packed into irregular rectangular courses, with black cracked seams and a few larger broken patches cutting through the surface. The sprite should read as opaque masonry throughout, with no glass, fire, or opening."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "ec99b8bf975dbb81ea237e31ca9eaaa95a6ad8199b46525796edc198bfb2eb09",
+    "suggested_materials": [
+      "basalt"
+    ],
+    "generated": {
+      "family": "87b90911a81fefaedf4db215bb65e87d301d5122c4a7e013a3279aef77b72022",
+      "materials": "68347527bed5f559e6113162f6d8821a2fd8ad1291adc46e197ee1fa2ce11f36",
+      "identity": "d5ccdfead88fcfdfb29e597edac6472e4d25e4565f43bdb13b7dc3479781d768",
+      "art_direction": "80b19f820f9e23c978f73801872dff62bda13e4ec873c9c4ed41325c338292d8",
+      "preserve": "4599be4b2d1031370827d059210a106932b75aac57c76c43629f2b7c2124fb25",
+      "avoid": "4d40d0dfc5e2ea4b5297fa0f4a111c8e8054ac10d631812826613035d12c462a",
+      "faces": "61e1282d15581d4253726cdaa4b6a3a775c5098e9678e53d9c48c1ead9fbd24b",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

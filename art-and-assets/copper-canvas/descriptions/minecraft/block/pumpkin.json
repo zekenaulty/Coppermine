@@ -1,0 +1,74 @@
+{
+  "asset": "minecraft:block/pumpkin",
+  "name": "Pumpkin",
+  "family": "terrain.soil",
+  "materials": [
+    "organic",
+    "fired_clay"
+  ],
+  "identity": "A pumpkin block: the whole block is one pumpkin. Its four sides are flat cuts of the ribbed orange rind and its top face is the crown seen from directly above. Not carved.",
+  "art_direction": {
+    "composition": "Each face is painted flat, as the cube shows it: the sides are ribbed rind running edge to edge, the top a crown seen straight down.",
+    "palette": "Warm pumpkin orange with darker amber-brown grooves, a few golden highlights, and a muted yellow-green stem note on the top face. Use strong but limited value steps so the ribs read clearly at game distance.",
+    "details": "The side sprite should read as three broad rib columns with darker seams and a slightly darker base, all aligned vertically. The top sprite should keep a centered stem patch with irregular orange lobes radiating around it, without adding extra features or carving marks.",
+    "character": "Fresh, stout, and harvest-bright, with a hand-painted comic warmth rather than a glossy fruit finish. Give it a sturdy, slightly weathered surface so it feels like a cultivated field gourd.",
+    "shading": "Group shadows into a few bold vertical shapes on the sides and a small clustered shadow around the stem on top.",
+    "surface": "Use subtle pixel-scale variation to suggest rind thickness and natural unevenness, but keep the overall read clean and iconic."
+  },
+  "preserve": [
+    "Cube-shaped pumpkin block silhouette.",
+    "Side face with vertical ribbing and darker grooves.",
+    "Top face with a centered stem area and radiating organic lobes.",
+    "No openings, hinges, or extra hardware.",
+    "Distinct separation between side texture and top texture."
+  ],
+  "avoid": [
+    "Do not add a carved face or hollow opening.",
+    "Do not add leaves, vines, or a surrounding ground bed.",
+    "Do not turn the top into a flat plate or a fruit slice.",
+    "Do not place any markings that imply text, symbols, or seams beyond the natural rind pattern."
+  ],
+  "faces": {
+    "minecraft:block/pumpkin_side": {
+      "part": "rinded body",
+      "direction": "Broad orange rib bands running from the top edge to the bottom edge, darker brown-orange grooves between them, slightly deeper shading near the bottom. The face is a flat cut of the rind, as if the pumpkin went on above and below it: the ribs run straight off the top and bottom edges. No stem, crown, top or outline of a whole pumpkin anywhere on it.",
+      "kind": "guided",
+      "avoid": [
+        "Several pumpkins, stems or leaves on the side: the face is one pumpkin's ribbed rind, ribs running top to bottom",
+        "A stem, stalk, crown or the top of a pumpkin on this side face: the stem is drawn only on the top face"
+      ]
+    },
+    "minecraft:block/pumpkin_top": {
+      "part": "top crown",
+      "direction": "The crown seen from directly above, filling the square: a small muted yellow-green stem stub in the centre and uneven orange lobes radiating from it out to all four edges and corners, softly mottled. No side view: no ribs running down, no rounded outline of a pumpkin.",
+      "kind": "guided",
+      "avoid": [
+        "A row or pile of pumpkins: the face is one pumpkin's crown seen from above, one stem stub in the centre",
+        "A pumpkin seen from the side or at an angle, or its crown above a band of side ribs"
+      ]
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "01a5f7876936685bb03cd01f28a6d8ae8ad82a43f5b2a4d2ee5de87efe251545",
+    "suggested_materials": [
+      "gourd"
+    ],
+    "generated": {
+      "family": "117ed0fb8f54d5f97e062c0ec44acddb84a4f9d2d3d0f55b84d130f6113f814e",
+      "materials": "531910e8f27b2a56169d23db87cef9667a0e15dbb216e446152853c03e2e6205",
+      "identity": "07376fb72a9192395ed5d4cc6e5f064057b7ee5bed941da4d7866963a5b5d42c",
+      "art_direction": "ef811601e377970e47ab77754a15db664ab987c2fdd3230b14fd93d2aa2f80a4",
+      "preserve": "51977040043e3869ac7c4d0a7fa794d7bf357f442be80e360d98d574e8f7a38a",
+      "avoid": "7fa3441a8c23924bf3273b45af216c6baf982c3e540f0fbc3da5b73b47e9f718",
+      "faces": "9b96b1bae0f6ece7be9c8e33363dd17d7122e844d7eb68b4ceddc40c9e426f1e",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

@@ -1,0 +1,64 @@
+{
+  "asset": "coppermine:item/armor/helmet/base_4",
+  "name": "Base 4",
+  "family": "items.wearables",
+  "materials": [
+    "forged_iron",
+    "gold",
+    "leather",
+    "andesite_alloy"
+  ],
+  "identity": "A compact helmet base for armor, shown front-on as a rounded ring with an open center and a small lower notch. The main sprite keeps the broad circular silhouette, the darker inner opening, and the inset top and side accents that read as a simple protective cap.",
+  "art_direction": {
+    "composition": "Paint it as a small, sturdy headpiece with a thick dark rim, a warm pale crown accent, and a simple central opening left clear. Keep the shape compact and readable, with the metal mass wrapping around the hole and the lower edge slightly stepped.",
+    "palette": "Cool graphite and pale alloy greys with a restrained gold highlight, a muted dark rim, and a few warm brown notes in the shadowed lower area. Use strong contrast between the open center and the surrounding shell, but keep the overall tone mechanical and calm.",
+    "details": "The first texture shows the full helmet ring and its colored surface accents, including the darker outer band, lighter top patch, and small lower projection. The metal-only texture isolates the bright structural highlights as a simple cross-like cluster, with no extra openings or adornments.",
+    "character": "A practical clockwork helm with a slightly weathered, engineered look, more like a disciplined workshop fitting than a knightly crest. It should feel sturdy, spare, and neatly assembled.",
+    "surface_handling": "Use crisp edge highlights and a few broken worn strokes where the form turns, with darker ink gathering in the inner curve and under the lower lip.",
+    "color_placement": "Keep the brighter metal accent concentrated near the top and center, and let the darker shell surround it so the silhouette reads instantly at inventory scale."
+  },
+  "preserve": [
+    "Front-on helmet icon with a hollow center opening.",
+    "Compact rounded silhouette with a small lower notch/protrusion.",
+    "Separate metal-only accent texture that keeps its own layout and stays readable as structural highlights.",
+    "No added straps, vents, spikes, visor slits, or side attachments."
+  ],
+  "avoid": [
+    "Do not turn the center into a filled dome.",
+    "Do not add decorative cresting or extra armor panels.",
+    "Do not move the bright metal accent into a full surface coating on the base texture."
+  ],
+  "faces": {
+    "coppermine:item/armor/helmet/base_4": {
+      "part": "The main helmet shell and rim, with the open center left as the negative space and the lower notch as the only extra protrusion.",
+      "direction": "Front view: a dark rounded band wraps around the opening, with warm pale accents on the upper span and a small bottom piece painted as the lower support."
+    },
+    "coppermine:item/armor/helmet/base_4_metal": {
+      "part": "The bright metal highlight cluster that reads as the exposed structural core of the helm.",
+      "direction": "Front view: paint the small cross-like arrangement of pale metal shapes as separate face highlights, keeping them compact and centered rather than making them into a full helmet body."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The sprite reads as a base helmet component rather than a fully closed helm, so the exact wearability state is ambiguous."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "e8adbeda42e72601c8422fcd4e72f7f58208ea0fc47ed4096054953a47b8dfd9",
+    "suggested_materials": [],
+    "generated": {
+      "family": "103f7b3004ce74de2560201db235fcfa4ff148c297e21cc9bf2ace145c284740",
+      "materials": "e5c86c7b22b03c95edf6b9a0404efafe8e9a360dd615a619c729f20587de007c",
+      "identity": "c80375f84a23781d2948f929d1b94fd7c033b31f4fe04858bab6f8bf25151a2a",
+      "art_direction": "0078aef91bf0a3f4d189c4b1b96e926b16ea3cfcdea40f34eeb20cd920d59d05",
+      "preserve": "16df5869a2c59b5b811b716e7b1bc3aa46521b6e0860e2be99235285c12b8851",
+      "avoid": "46309282208c373b189eba0e30515706d4b7848b90ed7bb183e03e679bbd2112",
+      "faces": "1be18a350314af853b195fedc1578395274e86ab73fc46e7cba634c9896a758b",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "b79a548f5663bee3c9c7c7f34a75921f99a43327470e9665c7acaaeca7f3e90b"
+    }
+  }
+}

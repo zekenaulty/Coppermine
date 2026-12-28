@@ -1,0 +1,59 @@
+{
+  "asset": "create:item/crafting_blueprint",
+  "name": "Crafting Blueprint",
+  "family": "items.goods",
+  "materials": [
+    "paper",
+    "andesite_alloy"
+  ],
+  "identity": "A small rolled engineering blueprint or schematic sheet, shown as a single inventory item with a curled top tab and a broad paper sheet beneath it. The item reads as a folded plan with a dark backing edge and a pale technical drawing panel in the center.",
+  "art_direction": {
+    "composition": "A compact portrait-oriented sheet with a dark top band and a larger pale body, finished with a simple clipped silhouette and a small curled tab above the main page. Keep the design flat and readable, with the central diagram area distinct from the border and no extra hardware.",
+    "palette": "Cream paper, cool blue-violet plan wash, and dark grey-black edging with a small pale highlight on the folded corner. Use restrained midtones and crisp contrast so the icon stays legible at small size.",
+    "details": "The sprite shows a pale paper rectangle framed by a dark border, with a blue-toned plan field and a lighter inset square like a highlighted drawing area. A small dark clipped tab sits above the sheet, and the lower edge is heavier and shadowed to suggest a stacked folded blueprint.",
+    "character": "Neat, technical, and slightly old-fashioned, like a hand-copied workshop plan kept in a soot-darkened sleeve. It should feel precise but worn, with clean geometry and a practical industrial mood.",
+    "surface_treatment": "Paint the main sheet as smooth paper with faint fibre softness, then layer the plan area in cool translucent blue blocks and pale drafting shapes.",
+    "edge_treatment": "Keep the outer border dark and solid, with only slight wear at corners and a simple angular curl at the top."
+  },
+  "preserve": [
+    "Portrait-oriented blueprint item silhouette.",
+    "Dark top tab/cap above the main sheet.",
+    "Large pale rectangular body with a darker border.",
+    "Central lighter plan inset within the blue-toned field.",
+    "No added openings, hinges, ports, or extra attachments."
+  ],
+  "avoid": [
+    "Do not turn it into a book, scroll, or machine part.",
+    "Do not add text, symbols, labels, or visible writing.",
+    "Do not add perspective, background, or decorative scene elements."
+  ],
+  "faces": {
+    "create:item/crafting_blueprint": {
+      "part": "inventory icon",
+      "direction": "A portrait paper sheet with a dark upper tab, a pale outer border, and a blue plan field filling most of the center; the body looks like folded drafting paper with one lighter inset square and a heavier dark lower edge."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "75f38e42d76e567628b496f256c0ac667d2b948ddba785603049c324dbe1bba5",
+    "suggested_materials": [
+      "dyed paper"
+    ],
+    "generated": {
+      "family": "8142ae713c28a08935652aaa62d5eb50946115cd67cc060f8a40bb7a3c0d728c",
+      "materials": "9e678f415fbc2d4423ac07f1064dc08928defab65363a412d0d58958e5d2592e",
+      "identity": "42827cf499b2908c30dd517fb561be0d20055b068fc49767ff34dc350e23c14f",
+      "art_direction": "0180b1cb7a68a2d952fbff4123c1032bcaa8aaf54225528f98ceb27360c6a37f",
+      "preserve": "ffa99c1988aaa93a388ec163aae17d0b16df89b11bbd85f8629cb5e57a2a4618",
+      "avoid": "cff11785bac3a05993df51249583a9baf78ad3d9ad1a3bc4e4ec2854e49043bf",
+      "faces": "bdee58b303213a91c794a2a42b468f440959fd2a5882fe4bf6714cd70a716b75",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

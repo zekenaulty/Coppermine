@@ -1,0 +1,58 @@
+{
+  "asset": "create:block/toolbox/yellow",
+  "name": "Yellow",
+  "family": "architecture.furnishing",
+  "materials": [
+    "honey_oak",
+    "brass",
+    "leather",
+    "iron"
+  ],
+  "identity": "A compact yellow Create toolbox: a squat rectangular storage box with a hinged lid, a front latch plate, side handles, and banded metal edging. The silhouette is boxy and low, with the lid seam and hardware staying in the same places for recognition.",
+  "art_direction": {
+    "composition": "Paint it as a sturdy wooden utility chest with warm timber panels, a brighter lid band, and small metal fittings concentrated around the seams and grips. Keep the surface flat and readable, with bold joint shadows and a few polished contact highlights on the hardware.",
+    "palette": "Golden honey oak, darker amber-brown shadows, brass-yellow trim, and muted iron-grey fittings with only a tiny cool accent in the recesses.",
+    "details": "The body should read as worn workshop storage rather than a decorative box, with panel joins, a lid split, and small fitted hardware placed exactly where the original sprite shows them. Use crisp edge wear and slightly darker seams, but no extra markings or openings beyond the visible latch, handles, and lid division.",
+    "character": "Practical, hand-built, and neatly maintained, like a trusted clockwork workshop tool chest.",
+    "finish": "Keep the wood broad and planar, with subtle grain variation rather than busy plank detail.",
+    "metalwork": "Let the brass fittings be the brightest notes, while the iron stays restrained and functional."
+  },
+  "preserve": [
+    "Low rectangular toolbox silhouette.",
+    "Hinged lid seam across the top with fittings fixed in place.",
+    "Front latch/plate and side handle details at their original positions.",
+    "No new openings, compartments, labels, or decorative ornament."
+  ],
+  "avoid": [
+    "Making it look like a chest, barrel, or machine housing.",
+    "Adding perspective, background, text, or cast shadow.",
+    "Changing the placement of the lid seam or hardware."
+  ],
+  "faces": {
+    "create:block/toolbox/yellow": {
+      "part": "top lid and top bands",
+      "direction": "A warm honey-oak lid surface divided into flat panels, with brighter brass caps and seam accents placed near the corners and center joins."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "873b4beb4122cdeea9262cc6ca847828b5ae42e49184c27cf1213ddeb85356c8",
+    "suggested_materials": [],
+    "generated": {
+      "family": "17837a35074f38e88a6859f21b9b105f5018f21b9c7dc14030f62dc2ee160480",
+      "materials": "2c3d24b1408cbe60efd65b3c6d9913afec02b486a9ca5d65d010f1d6c229fcd3",
+      "identity": "ed8f4a6fa6b014dd96300aabb5db17e907b5d25fafeb7ddbf24afef092e16582",
+      "art_direction": "a315477e8081a4e694bec65541709123486fb45b86b4a1dab04ea9b437cf94ce",
+      "preserve": "3c3085c064f576820495b31d2e6a38f3349171331d9f8c67d78d3a25471e6f1e",
+      "avoid": "e15ba8163e158830d614f5eb339f3a2c67f66911d25cf18185c2656a9c86456e",
+      "faces": "ebc4c76e12d94090aaa6e248a114db89834c816586676ee598b952f7f4c1aa52",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

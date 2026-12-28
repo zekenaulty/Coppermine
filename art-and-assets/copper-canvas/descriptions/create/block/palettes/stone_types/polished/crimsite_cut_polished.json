@@ -1,0 +1,55 @@
+{
+  "asset": "create:block/palettes/stone_types/polished/crimsite_cut_polished",
+  "name": "Crimsite Cut Polished",
+  "family": "architecture.masonry",
+  "materials": [
+    "stone"
+  ],
+  "identity": "A single polished cut-crimsite stone block, a solid cube with no openings, fittings, or separate parts. Its one texture is used uniformly on every face, so the block reads as a compact dressed stone mass from any angle.",
+  "art_direction": {
+    "composition": "Tight, flat-faced masonry with a softly faceted mineral pattern and clean block edges. Keep the stone surface evenly distributed so the cube feels worked and polished rather than rough or layered.",
+    "palette": "Deep crimsite reds and muted burgundy with darker wine-toned patches, plus a few warm rose flecks and shadowy maroon notes. Use restrained contrast and a slightly luminous, hand-painted stone finish.",
+    "details": "Paint the surface as cut stone with subtle rectangular mineral mottling and gentle variation from tile to tile, but no visible mortar or seams. The block should stay plain and readable, with the texture doing all the work through quiet speckling and broad color shifts.",
+    "character": "Dense, noble, and volcanic in mood, like a polished red stone quarried for clockwork foundations. It should feel solid, calm, and slightly precious rather than raw or cracked.",
+    "surface_handling": "Use chunky abstract facets and soft brushy transitions so the block has depth without becoming noisy.",
+    "readability": "Keep the four sides visually consistent enough that the cube remains immediately recognizable as a single polished building block."
+  },
+  "preserve": [
+    "A full 16x16 texture applied to all six faces of one cube.",
+    "No openings, cutouts, hardware, or separate sub-parts.",
+    "A polished cut-stone identity with the same general pattern across every face."
+  ],
+  "avoid": [
+    "Visible cracks, ore veins, chips, or rough quarry texture.",
+    "Mortar lines, bricks, bevel-heavy framing, or any sign of a multi-block structure."
+  ],
+  "faces": {
+    "create:block/palettes/stone_types/polished/crimsite_cut_polished": {
+      "part": "entire block face",
+      "direction": "A flat polished crimsite surface filled with dark red stone color, broken by soft mottled patches and a few darker clouded areas. The sprite should read as a seamless dressed stone slab with no openings, just mineral variation and gentle faceting across the square."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "540530ba460efd0f851079203f918515215e8387de6e1289e1e08a24d5dbf926",
+    "suggested_materials": [
+      "crimsite"
+    ],
+    "generated": {
+      "family": "87b90911a81fefaedf4db215bb65e87d301d5122c4a7e013a3279aef77b72022",
+      "materials": "055ef6a5030cff1d5ab2e6a20bebad1cbc2e59179318e9d5b78d9f1140ac1360",
+      "identity": "a204d5d0468b5bd9e7f9581dacef54c2b3c620ce9ac63e46ee963985f5c1a97d",
+      "art_direction": "9a26a7ab7d195923d0c18298276b8e9e5d35ff26b51150f887af077c8ab8fcb0",
+      "preserve": "2a78ef49c38e2d70f68edabbd0226894de955cb230854ddc61182edf0b103a84",
+      "avoid": "47e2571fd7b8abed3cfa50a54ae4e39252698a0c2f3d54b31d55e8502f17f332",
+      "faces": "30503a56ce562740e6b59e5b7643d9f0596928f64d46d2440efee1c78e760e23",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

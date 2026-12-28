@@ -1,0 +1,77 @@
+{
+  "asset": "coppermine:block/industrial_compact_water_mill",
+  "name": "Industrial Compact Water Mill",
+  "family": "machinery.coppermine",
+  "materials": [
+    "copper",
+    "forged_iron",
+    "stained_timber"
+  ],
+  "identity": "A compact industrial water mill block with a square teal housing, a rimmed front opening, and a central vertical wheel assembly inside. The lid is the teal frame around the opening, the plate is the inner front face with the visible runner, and the rim is the striped teal banding used around the body.",
+  "art_direction": {
+    "composition": "Build it as a squat square machine with a thick teal copper shell, a dark recessed center, and a bright band of vertical paddles or slats in the middle. Keep the silhouette rigid and blocky, with the front opening and stacked bands reading clearly at a glance.",
+    "palette": "Weathered teal copper, warm orange-copper, deep charcoal recesses, and a narrow blue accent strip near the lower front.",
+    "details": "Use heavy inked edges on the outer frame, with small worn highlights on corners and a few darker seam lines where panels meet. The central mechanism should feel compact and mechanical, with three narrow vertical orange elements and dark gaps between them, plus a cooler blue strip along the lower edge on the front-facing piece.",
+    "character": "Practical and frontier-built, like a sturdy millhead that has been serviced often but not polished to showpiece perfection.",
+    "wear": "Add restrained scuffs and softened edges only on contact points and outer corners, leaving most planes calm and flat.",
+    "mechanism_readability": "Keep the middle assembly simple and high-contrast so the mill's spinning core reads instantly from the sprite."
+  },
+  "preserve": [
+    "Square compact water mill form.",
+    "Front-facing recessed opening with a centered vertical mechanism.",
+    "Teal copper outer housing with a clear rimmed border.",
+    "Blue lower strip on the front plate.",
+    "No extra ports, handles, or openings beyond what the original shows."
+  ],
+  "avoid": [
+    "Round or ornate mill shapes.",
+    "Exposed pipes, gears, or added fittings not present in the sprite.",
+    "Busy surface patterning that would obscure the central wheel read."
+  ],
+  "faces": {
+    "coppermine:block/industrial_compact_water_mill_lid": {
+      "part": "The top lid and upper frame around the opening, painted as a teal copper surround with a dark central void and the warm orange inner slats descending behind it.",
+      "direction": "Top face and upper surrounding surfaces of the housing; keep the opening centered and the frame thick around it."
+    },
+    "coppermine:block/industrial_compact_water_mill_plate": {
+      "part": "The front plate and visible inner runner, showing the orange horizontal cap over a dark recessed mechanism with a blue band along the lower edge.",
+      "direction": "Front-facing panel around the mill mouth; keep the plate flat, with the opening and lower accent exactly where shown."
+    },
+    "coppermine:block/industrial_compact_water_mill_rim": {
+      "part": "The striped outer rim wrapping the body, laid as stacked teal bands with alternating lighter and darker strips and small seam breaks.",
+      "direction": "The side banding around the mill's outer shell; repeat the horizontal teal stripes cleanly without adding extra hardware."
+    }
+  },
+  "shared": [
+    "coppermine:block/project_table_copper",
+    "coppermine:block/quarry_band",
+    "create:block/axis",
+    "create:block/axis_top",
+    "minecraft:block/iron_block",
+    "minecraft:block/stripped_spruce_log"
+  ],
+  "uncertain": [
+    "The exact internal material of the central slats is read as dark iron or shadowed wood; keep them visually warm-orange against a dark core."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "e86fde6fb57a2e6561cf0d0d454815cb57531ac136821c02746a6d6a1d5243f6",
+    "suggested_materials": [
+      "patinated_copper"
+    ],
+    "generated": {
+      "family": "da35141abd735555f698d6fca75fff7fe2615fcd730cae3d5114a3c84e6b8473",
+      "materials": "53d599ea79463c5d9ec364e85e5183534a462ec911e75192faec978ecd51309a",
+      "identity": "48cff83611ca51b7b35b7a26141cd501f2ca19003b72de3c13f889399f38b718",
+      "art_direction": "36488a16fb1c41ee57697726045fb78b55d8ebc8216f9a8af10fa599d080197c",
+      "preserve": "07923e28e4f9e3dbca0d4fed02f137b5f6648bcad021a156ca8e911af6c3d463",
+      "avoid": "524438fa1523ec0c9d5c74fc9fde9dd61ac6717eee5f5942102543fde43cc407",
+      "faces": "ca5e6a4cf2ae274775004e18177d1e78634c37f01eb31151c948c9b4fa9c96b3",
+      "shared": "d8a17d4b09874c7306067cd1858173bb5bd67ce783b0585c2a35c47372f20590",
+      "uncertain": "276daf5f69d4bfd204e45f1224564a5550450a4e411cdb4de3e11eee79d4fcb8"
+    }
+  }
+}

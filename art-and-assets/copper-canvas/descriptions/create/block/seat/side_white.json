@@ -1,0 +1,61 @@
+{
+  "asset": "create:block/seat/side_white",
+  "name": "Side White",
+  "family": "architecture.furnishing",
+  "materials": [
+    "andesite_alloy",
+    "honey_oak",
+    "wool"
+  ],
+  "identity": "A slim seat side panel for a Create-style bench or chair, shown as a low horizontal strip with a pale padded or painted upper band over a warmer wooden body. The sprite is a single atlas region for the seat’s side skirt, with no openings or separate moving parts.",
+  "art_direction": {
+    "composition": "Keep the piece compact and boxy, with the upper half reading as a pale cushioned rail and the lower half as a sturdier wooden apron. Use crisp blocky seams and a simple layered silhouette so it feels like one side segment of a larger seat.",
+    "palette": "Soft off-white, light grey, warm tan wood, and a narrow darker grey base line; the look should feel clean, workshop-made, and lightly worn.",
+    "details": "Let the upper strip have a soft, slightly tufted or padded read, broken by a few shallow square divisions. The lower strip should feel like a smooth timber rail with a darker support edge and tiny worn highlights on corners.",
+    "character": "Neat, utilitarian, and a little refined, like a well-made seat fitted into a clockwork workshop interior.",
+    "shading": "Group the form into two bold shadow shapes: one under the pale top band and one beneath the wood rail, keeping the rest evenly lit.",
+    "edge_treatment": "Use hard comic-ink contours at the boundaries and softer interior grain or fibre marks only within each material zone."
+  },
+  "preserve": [
+    "Single side-panel sprite for the seat, occupying the lower band of the texture atlas region.",
+    "Pale upper band above a warmer wooden lower band, with the overall object reading as a seat side piece.",
+    "No new holes, sockets, handles, or mechanical fittings beyond what the sprite already implies.",
+    "Flat orthographic layout with a clean rectangular silhouette and modest worn corners."
+  ],
+  "avoid": [
+    "Avoid making it look like a full block or a complete chair body.",
+    "Avoid visible repeats that would turn the top band into a patterned textile motif.",
+    "Avoid extra hardware, legs, or armrests that are not part of this side piece."
+  ],
+  "faces": {
+    "create:block/seat/side_white": {
+      "part": "side skirt and seat rail",
+      "direction": "A low horizontal strip with a pale grey-white upper band broken into a few blocky segments, a darker grey divider line, and a warm tan wooden lower band with subtle grain. The sprite shows no opening; it reads as the exposed side of a seated bench or chair cushion support."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The pale upper band could read as painted metal, leather padding, or upholstered cloth; keep it ambiguous but softly cushioned in feel."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "7f6cd2e6ead82bdf3fa78f60fc5375595da4eee1f02501a42f3598a087b9bc7d",
+    "suggested_materials": [
+      "painted_wood"
+    ],
+    "generated": {
+      "family": "17837a35074f38e88a6859f21b9b105f5018f21b9c7dc14030f62dc2ee160480",
+      "materials": "936cd23cc9f6bcefaa6104c58a2b1fda67bceb3ccd61a43e35193bb2164b87be",
+      "identity": "66de65dc2ea980b6f15a5aa98772e7907cd1f663d0191ee2eccf11c861b56f9a",
+      "art_direction": "484a998477ba0cf7289c2c45d6dbc3aacdcb7128d7547a3566b0be58bad25674",
+      "preserve": "325d6d6cbc69c339e4ce977cacb49155c0deff8c8d8248fa1816ad6f111f2ab1",
+      "avoid": "ef823700c7c6a51aa19a1a8d035c4ca7f86b40b039649e46e8d92ec639756a47",
+      "faces": "5f92720f7bbedfe6cc93e16b64d5cbd2a564ab359bba043468c4c537a00acf0a",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "36be750a3cf600bcc596ef8217b5334ddb965c532684c1743f1dcebaaea5a624"
+    }
+  }
+}

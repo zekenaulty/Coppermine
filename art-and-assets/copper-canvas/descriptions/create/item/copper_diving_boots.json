@@ -1,0 +1,58 @@
+{
+  "asset": "create:item/copper_diving_boots",
+  "name": "Copper Diving Boots",
+  "family": "items.wearables",
+  "materials": [
+    "copper",
+    "iron"
+  ],
+  "identity": "A matched pair of copper diving boots shown as inventory gear, with both boots standing upright and mirrored left-right. Each boot has a tall cuff, a peachy copper upper, a white reflective patch near the top, and a dark sole/heel block at the bottom.",
+  "art_direction": {
+    "composition": "Front-on icon composition with two separate boots spaced apart on a transparent field, each kept blocky and readable with simple faceted shading.",
+    "palette": "Warm salmon copper, pale peach highlights, small white glints, and deep charcoal-black soles with a few muted brown transition tones.",
+    "details": "Keep the boots stout and utilitarian, with the copper shaft tapering slightly down to the ankle and the dark sole forming a firm horizontal base. Use crisp ink-like edges and a couple of bold shadow shapes to suggest a work-worn diving tool rather than polished dress footwear.",
+    "character": "Practical, heavy, and slightly industrial, like equipment made for wet work under pressure.",
+    "surface": "Give the copper a softly burnished finish with subtle tonal variation, but keep the form plain and functional.",
+    "readability": "Preserve the mirrored pair and the clear white highlight patches near the top of each boot."
+  },
+  "preserve": [
+    "Two separate boots in a mirrored pair",
+    "Tall upright boot silhouette",
+    "White highlight patch near the upper front of each boot",
+    "Dark sole/heel block at the bottom of each boot",
+    "Transparent background",
+    "Simple front-on inventory icon layout"
+  ],
+  "avoid": [
+    "Adding laces, straps, buckles, or extra seams not present",
+    "Changing the boots into a single combined item",
+    "Adding perspective, background, or shadow outside the boots"
+  ],
+  "faces": {
+    "create:item/copper_diving_boots": {
+      "part": "left boot",
+      "direction": "An upright copper boot with a pale white highlight near the top front, a tan midsection, and a dark charcoal sole and heel block at the bottom."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "0f7b7157fea56b7fb7033980c2b3d99be998c4a1415e33de44ab3c557bf97191",
+    "suggested_materials": [],
+    "generated": {
+      "family": "103f7b3004ce74de2560201db235fcfa4ff148c297e21cc9bf2ace145c284740",
+      "materials": "1564d6052d23209e71b7c5fc6b822b32ecbdfd14f5d8c4c561a7bd104c40ad53",
+      "identity": "cc2979f557b088d67f7f6565bf935894eed9249ea535c511b84262cd89da7e74",
+      "art_direction": "f2a4d9272411a62ae7d1960e0715e702dd340d2a6db4958ebfa04f1c8719c8df",
+      "preserve": "5ce1f02f50d725b5bda648939e4c1d272e4e4e74e801b4b370681caf666a2e11",
+      "avoid": "2321d48bda2938be46fd55f69a9a17ccbbdfac4720481b7c0a42342477f64068",
+      "faces": "a0a16bbe4de699c1735a4d115ea05eb55451537761575b0c9f77952950b9789c",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

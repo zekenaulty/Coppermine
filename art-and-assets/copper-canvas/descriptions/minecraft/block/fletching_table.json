@@ -1,0 +1,74 @@
+{
+  "asset": "minecraft:block/fletching_table",
+  "name": "Fletching Table",
+  "family": "architecture.furnishing",
+  "materials": [
+    "honey_oak",
+    "stained_timber",
+    "paper",
+    "forged_iron",
+    "redstone"
+  ],
+  "identity": "A fletching table: a compact birch-plank workstation with a darker lower body, pale wood top, and a front work inset marked by a red target-like emblem. It reads as a two-part crafting block with the patterned front only on one face and plain wood on the others.",
+  "art_direction": {
+    "composition": "Keep the block boxy and upright, with a pale plank top and warmer sideboards broken by a darker lower band. The front should carry the recognisable inset panel and red square motif, while the side textures stay mostly plain and vertical-grained.",
+    "palette": "Soft birch-wood golds, tan creams, warm brown shadowing, with a crisp red accent and small grey-white highlights on the fittings.",
+    "details": "Use broad plank stripes and gentle grain shifts rather than heavy knots, and keep the front emblem flat, graphic, and centered in its inset. Add only small metallic or paper-like accent shapes where the original suggests fittings, with quiet shadows and no extra hardware.",
+    "character": "Clean, practical, and lightly hand-made, like a specialist workbench in a clockwork workshop.",
+    "surface_treatment": "Paint the wood with subtle variation between boards and faint hand-planed sheen on the lighter areas.",
+    "front_emblem": "Treat the red mark as a precise painted or inlaid workshop sigil, sharp-edged and readable at a glance."
+  },
+  "preserve": [
+    "Three textures only: a distinct front, side, and top.",
+    "Front face has the centered inset panel with the red square-like emblem and pale surround.",
+    "Sides are mostly plain birch wood with the darker lower section and a small light vertical detail near the right edge.",
+    "Top is a flat pale wooden surface with simple horizontal plank banding.",
+    "Overall silhouette remains a simple cube-like workstation with no added openings, drawers, or protrusions."
+  ],
+  "avoid": [
+    "Do not add windows, slots, handles, or extra tool sockets.",
+    "Do not turn the front emblem into text, a symbol with extra arms, or a mechanical screen.",
+    "Do not introduce metal braces, hinges, or visible compartments that the original does not show."
+  ],
+  "faces": {
+    "minecraft:block/fletching_table_front": {
+      "part": "front work panel",
+      "direction": "A pale wooden face with a central inset square panel, the red target-like emblem set inside a light surround, and a darker wood strip running along the lower edge. The panel is flat and graphic, with the emblem acting as the focal point and no opening."
+    },
+    "minecraft:block/fletching_table_side": {
+      "part": "side body panel",
+      "direction": "A mostly plain birch-wood side in warm tan and brown bands, with a darker lower block and a narrow light vertical accent near the right side. It stays solid and closed, reading as planked wood rather than a compartment."
+    },
+    "minecraft:block/fletching_table_top": {
+      "part": "top cap",
+      "direction": "A flat pale plank top with soft horizontal board banding and light wood variation, edged by subtle seams rather than thick framing. It shows no opening or hardware, just a clean work surface."
+    }
+  },
+  "shared": [
+    "minecraft:block/birch_planks"
+  ],
+  "uncertain": [
+    "The small pale vertical mark near the side edge may be a fitting or highlight rather than a separate part."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "67685fa5e257df286f3ae4c0ac853854b68b20bdaa030affb3bf3bca493dce9d",
+    "suggested_materials": [
+      "white_paint"
+    ],
+    "generated": {
+      "family": "17837a35074f38e88a6859f21b9b105f5018f21b9c7dc14030f62dc2ee160480",
+      "materials": "255d98cfac95db198fa1119e23310497b2d5c95c9de6800694069717d944920c",
+      "identity": "f9dea51ad82c780e834ced0a76f3bbd07a22af6a892ce41b1158079fa0e5d1e4",
+      "art_direction": "2cc242ffd5c6702b91aacf594ec5c4c628b6ff818cb194864ace8083496eef30",
+      "preserve": "0d9787b751d6a68672248857e97ae4fdcedefd8b731f113db31d6080d322da1d",
+      "avoid": "f5cf5e340fa50790be823da95a3bbcfc0536f104b6b126c185622492fc0ca43a",
+      "faces": "eba9c36871bb19ff70b9937a6cd9252d0c06f684e849c8786dc820851c384dd8",
+      "shared": "5057dd0827b1fdaca0160b8211edebd5780e4019dba555552d1dc1881c1110b4",
+      "uncertain": "bd01c57ab112ca5fc5720de6369588cff5ebd4e677f82db82948ecb3720e572b"
+    }
+  }
+}

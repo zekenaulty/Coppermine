@@ -1,0 +1,55 @@
+{
+  "asset": "minecraft:item/quartz",
+  "name": "Nether Quartz",
+  "family": "items.materials",
+  "materials": [
+    "crystal"
+  ],
+  "identity": "A small irregular quartz crystal shard, shown as a single inventory item with jagged branching points and a few thicker central faces. It reads as a pale mineral fragment with no extra attachments, openings, or markings.",
+  "art_direction": {
+    "composition": "Build the shard as an angular cluster of fractured crystal planes, with overlapping prongs that taper to blunt points and a denser core near the center. Keep the silhouette compact and asymmetrical, like a broken mineral specimen rather than a polished gem.",
+    "palette": "Use bright bone-white and pale beige crystal tones with soft cool grey shadows, plus a few clearer white highlights on the sharpest edges. Keep the overall look luminous but earthy, not rainbow or metallic.",
+    "details": "Emphasize faceted breaks, thin edge highlights, and the slight translucency of mineral planes by separating the main lobes with narrow shadow cuts. Leave the middle denser and warmer, with darker seams tucked inside overlaps.",
+    "character": "Make it feel like a rare nether mineral with a dry, chalky brilliance and crisp fractured geometry. It should look collectible and valuable, but still raw and uncut.",
+    "lighting": "Use small bright edge catches and restrained contact shadows to imply hard crystal surfaces without turning it glossy."
+  },
+  "preserve": [
+    "Single quartz shard item silhouette with multiple jagged points.",
+    "No hole, socket, handle, or mounted setting.",
+    "Pale clustered mineral form with the thicker core roughly centered."
+  ],
+  "avoid": [
+    "Any metal frame or jewelry setting.",
+    "Smooth gemstone polish or faceted cut-jewel symmetry.",
+    "Deep translucency that makes it look like glass."
+  ],
+  "faces": {
+    "minecraft:item/quartz": {
+      "part": "inventory icon body",
+      "direction": "A compact branching quartz shard with several off-white prongs around a thicker beige center, the sprite built from overlapping mineral planes and bright chipped edges."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "bea062df8e0715783631e750781080d05ed33d04b3b9223743a8161706e068d7",
+    "suggested_materials": [
+      "quartz"
+    ],
+    "generated": {
+      "family": "e88d53dd0f2c744db39f1e1f78b4f431256ef1acdae1b6a531a5ed8beca21e29",
+      "materials": "96a6d31d28f715d7ac8a4eb0cc07f36bda0b7d4408f6d1bf33c989a85c62cbc8",
+      "identity": "93adcb8cbe85f422bd9a2b30b321d902b074203eb5f873c3cb011786d9da12ee",
+      "art_direction": "dfd258832e0063fe460dd4f1ec1dbea6769875bfe51ae60c4a1d74f1042bb925",
+      "preserve": "01342a09234d917da5874c122997196581484eb9f1be91a211c6a84e13b541a7",
+      "avoid": "44058feb21fbb13bef03a9b57a9d9bdb92cfdd79026e016f13b770b7b0f79492",
+      "faces": "1efa6c69139e68fe14ab013567426a49ea65ae5507c3520e25138e2087f3d642",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

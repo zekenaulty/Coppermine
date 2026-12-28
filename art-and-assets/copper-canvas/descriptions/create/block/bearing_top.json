@@ -1,0 +1,57 @@
+{
+  "asset": "create:block/bearing_top",
+  "name": "Bearing Top",
+  "family": "machinery.create",
+  "materials": [
+    "andesite_alloy",
+    "copper"
+  ],
+  "identity": "Create bearing top: a square mechanical cap with a dark outer frame and a bright green circular hub in the centre, read as a top-down block face with a simple cross-like metal surround. The same sprite is used for the bearing’s top and its side-oriented mapped faces, so the central mechanism must stay centred and symmetrical.",
+  "art_direction": {
+    "composition": "A compact square plate with a recessed middle, framed by four dark corner blocks and a ring of lighter metal around the hub. The centre is a round, layered mechanical core painted as stacked green segments rather than a smooth disc.",
+    "palette": "Muted charcoal and grey-green with vivid spring greens in the centre, plus a few pale highlights on the raised metal edges. Keep the overall look industrial and slightly worn, but cleaner than a rusted machine part.",
+    "details": "Paint the outer border as a sturdy chamfered metal frame with darker corners and small highlight breaks along the edges. The centre should read like a fitted bearing cap or gear hub with concentric, faceted green plates and subtle shadow wedges between them.",
+    "character": "Precise, utilitarian, and clockwork-heavy, with a restrained but lively green core that suggests motion-ready machinery. It should feel engineered rather than decorative, with crisp geometry and compact mass.",
+    "surface_feel": "Use flat, straight-on planes with bold shadow blocks and only small worn-edge highlights.",
+    "mechanical_read": "Emphasise the central hub as the functional focus, while keeping the frame heavy and supportive around it."
+  },
+  "preserve": [
+    "Square 16x16 block face with a centred circular mechanism.",
+    "Dark outer frame in all four corners and along the edges.",
+    "Bright green hub centred on the sprite, with layered inner bands.",
+    "No openings, vents, or extra fittings beyond the original bearing top form."
+  ],
+  "avoid": [
+    "Do not turn the centre into a hole, socket, or glass opening.",
+    "Do not add bolts, pipes, labels, or unrelated moving parts."
+  ],
+  "faces": {
+    "create:block/bearing_top": {
+      "part": "the full mapped bearing top, including the central hub and surrounding frame",
+      "direction": "Bottom up, south; Top up, down, north, south"
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "4b61d2f94ac0513997385d47289b311d97aa607a605750e3a377c62e25a1b819",
+    "suggested_materials": [
+      "darkened brass"
+    ],
+    "generated": {
+      "family": "61fc734af76956d332587ffa16d1e4a9541cfec0fa2f5eff9505e5b03370f584",
+      "materials": "dd50ecfe9dddb2572cd33076b272f1851dfe1718ea3541be113a1ebfa1c6de12",
+      "identity": "f8a1582f739c5436e22a5ae4a019c86d1b2b9ea6e6463d761b0d97e692477b07",
+      "art_direction": "561bfe4326b9becd74a516fa0739fe9df627818774c7a8591974ff9f1af8c6a9",
+      "preserve": "d60a9e22b2a1f7a2deee680d26644121c796adf3fd2392127f8a7bfa0b447bfe",
+      "avoid": "1b77432a50e38bdd7880788826f25a037b009a173bf378b60027052318e93a64",
+      "faces": "cb3a005007b358a4c129c7c1d020ef9cb79a2a6ad1fc0b883025925ad6fbd16c",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

@@ -1,0 +1,57 @@
+{
+  "asset": "minecraft:item/axolotl_bucket",
+  "name": "Bucket of Axolotl",
+  "family": "items.goods",
+  "materials": [
+    "iron",
+    "organic"
+  ],
+  "identity": "A metal bucket holding an axolotl, shown as a single inventory item with the creature peeking above the rim. The bucket is front-facing and centered, with the handle implied by the bucket silhouette and the axolotl visible only from the upper body inside it.",
+  "art_direction": {
+    "composition": "Keep a squat grey bucket with a dark rim and a visible open top, then nest the axolotl so its pale head and upper body rise above the lip. The creature should read as contained rather than separate, with the bucket body occupying most of the lower icon and the axolotl filling the upper opening.",
+    "palette": "Cool iron greys and soft white-pink axolotl flesh, with small accents of blue and magenta for the gills. Use a bright, clean highlight on the metal and gentler, moist-looking colour on the creature.",
+    "details": "The bucket body is a simple hammered metal cylinder with a darker upper rim and a narrow lighter highlight down one side. Inside the opening, the axolotl shows a pale face, pink gill fronds at the sides, and a blue stripe of back or fin descending into the bucket.",
+    "character": "Cute, contained, and slightly glossy, with the bucket reading sturdy and utilitarian while the axolotl feels soft and lively.",
+    "metal_finish": "Paint the bucket as cool rolled iron with crisp edge highlights and a few soft scratches, not polished chrome.",
+    "creature_surface": "Give the axolotl a smooth amphibian look with soft shading and tiny bright facial accents, keeping the silhouette simple and readable."
+  },
+  "preserve": [
+    "A single bucket holding one axolotl.",
+    "The axolotl is visible from the top opening, not outside the bucket.",
+    "Front-on inventory icon silhouette with the bucket taking the lower area and the creature filling the upper opening."
+  ],
+  "avoid": [
+    "Do not add extra tools, straps, labels, or a separate background.",
+    "Do not turn the axolotl into a full-body pose outside the bucket or add a lid."
+  ],
+  "faces": {
+    "minecraft:item/axolotl_bucket": {
+      "part": "inventory icon",
+      "direction": "A front-on bucket with a dark open rim, a grey iron body, and the axolotl tucked inside so only its upper body rises above the top. The sprite shows pale pink-white flesh, magenta gill patches, and a vertical blue body accent within the opening, with a bright white metal highlight down the bucket side."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The exact bucket handle is not visible in the tiny sprite, so keep it implied rather than explicitly drawn.",
+    "The axolotl’s limb detail is minimal at this scale; prioritize the head, gills, and body color blocks."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "1fcc2dc5a7f96bc3cf5130d9f4554619f5e4fcc69d33657bee97f39a933b570f",
+    "suggested_materials": [],
+    "generated": {
+      "family": "8142ae713c28a08935652aaa62d5eb50946115cd67cc060f8a40bb7a3c0d728c",
+      "materials": "d44efc40fe1d5c735e074d0e6177076730f2b4abb62313df2a44f51cdab7515f",
+      "identity": "ab029376345d3ee33d9618a9713700e65675e2168805d82cff105b0f77166c6d",
+      "art_direction": "5b3ba538056855e87a4e9c39b0f4fb948ad5262f1b976a9ba70c3e4f31a71f56",
+      "preserve": "cd2ba207270d77ac2db3612e6707d079c0b6e3ce4bf693ea89c441c4a97b50d1",
+      "avoid": "5e732b7aeb65e8654762b25a3802e751f6d2de45da9fe8610d3c6e5aace8feb4",
+      "faces": "5d9d0c49a00e874c8b99c8283b81ec2a78a2603260f493969f72aea20023bb5c",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "6ce966452b614f099da44dbff5c09510cbc9c4cdb37bd7f484812c720e9a7adb"
+    }
+  }
+}

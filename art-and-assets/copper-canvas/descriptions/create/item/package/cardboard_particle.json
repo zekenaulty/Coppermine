@@ -1,0 +1,57 @@
+{
+  "asset": "create:item/package/cardboard_particle",
+  "name": "Cardboard Particle",
+  "family": "items.goods",
+  "materials": [
+    "paper"
+  ],
+  "identity": "A small square cardboard particle, seen as a flat cut-out chunk of packing material with soft edges and no markings. It reads as a simple package fragment rather than a full box or label.",
+  "art_direction": {
+    "composition": "A nearly square, centered scrap with a slightly uneven silhouette and a flatter, lighter center surrounded by a warmer rim. The form is minimal and blocky, with a few subtle vertical fold-like bands to suggest pressed cardboard.",
+    "palette": "Warm tan and pale beige with a faint peach cast, kept low-contrast and matte. Use slightly darker brown along the outer edge and softer lighter planes toward the middle.",
+    "details": "The sprite shows a single cardboard piece with gentle panel shading and no text, tape, seams, or printed symbols. Keep the surface plain and lightly fibrous, with the impression of thin layered paperboard rather than wood or cloth.",
+    "character": "Plain, utilitarian packing scrap with a handmade, slightly rough-cut feel. It should look light, dry, and ordinary, like a tiny discarded bit of carton.",
+    "rendering": "Paint it as a compact inventory icon with clean edges and simple tonal planes, leaving the background transparent."
+  },
+  "preserve": [
+    "Single square-ish cardboard particle silhouette.",
+    "Centered flat scrap with a lighter middle and darker perimeter.",
+    "No text, labels, tape, straps, holes, or extra attachments."
+  ],
+  "avoid": [
+    "Making it look like a box, crate, book, or tile.",
+    "Adding print, logos, stamps, or strong corrugation detail.",
+    "Introducing perspective, depth, or scene elements."
+  ],
+  "faces": {
+    "create:item/package/cardboard_particle": {
+      "part": "entire particle",
+      "direction": "A single flat cardboard scrap fills the square, with broad tan planes and a slightly darker rim, plus faint vertical banding that suggests pressed paperboard."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The sprite is very abstract; the exact construction of the cardboard layers is not clearly visible."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "105014fe648c6a441ba7e1609a41771ed9643243f4294b757df8d90dd38255e8",
+    "suggested_materials": [
+      "cardboard"
+    ],
+    "generated": {
+      "family": "8142ae713c28a08935652aaa62d5eb50946115cd67cc060f8a40bb7a3c0d728c",
+      "materials": "fab0ace1197b9531dd90046bc86a76a0e185fd1d93ec849c30825ecd245d8f12",
+      "identity": "349cca7d8bed145846287761baaa47912001248f98c8c9dde03705dcae837628",
+      "art_direction": "9df2c41f0d5243df237d747d8327d7e16fa11ed370e002a2c3d4496b1063e8f0",
+      "preserve": "8a74241a4a19ffab40ffe1b9e56dc8d1344e254301673273a4dcbc3fe0c5612b",
+      "avoid": "a612ab0a9205629ba77f67b2dd7ef45f01d1dd5e1dc286ee56e0bfcccd998741",
+      "faces": "b8e8505870cebd76140b80d74450b549e33ff1e688f53adcb744f6790f5729de",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "8171359d705d3ffbe70f1e6d7f5d151133e9a5a4d7d982f182f8c6a35b0a628e"
+    }
+  }
+}

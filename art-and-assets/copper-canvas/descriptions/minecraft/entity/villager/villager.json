@@ -1,0 +1,59 @@
+{
+  "asset": "minecraft:entity/villager/villager",
+  "name": "Villager",
+  "family": "creatures.folk",
+  "materials": [
+    "skin",
+    "stone"
+  ],
+  "identity": "A villager skin with a bald tan head, a protruding dark nose, a grey tunic body, short tan folded arms, and matching tan legs. The face layout and part placement stay true to the vanilla villager model, with the nose centered on the front of the head and the robe wrapping the torso and limbs.",
+  "art_direction": {
+    "composition": "Front-on character skin with soft painted volume, simple blocky anatomy, and clear separations between head, robe, nose, arms, and legs.",
+    "palette": "Warm peach and tan skin tones against a cool grey robe, with muted brown shadows and a small dark accent for the eyes and nose.",
+    "details": "Keep the villager’s calm, neutral expression and the recognisable long nose. Preserve the robe’s crossed V-shape at the chest and the simple, unornamented rural silhouette.",
+    "character": "Plain, workaday, and slightly solemn, like a quiet market villager in a clockwork world.",
+    "shading": "Use broad, gentle shadow shapes under the brow, around the robe folds, and beneath the sleeves, with only light edge highlights on the nose and shoulders.",
+    "surface": "Paint the skin smooth and softly varied, while the robe reads as a heavier woven cloth with muted faceted folds rather than fine patterning."
+  },
+  "preserve": [
+    "Bald head with no hair or hat.",
+    "Small dark eyes set in a straight band near the top of the face.",
+    "Long rectangular nose projecting from the center of the face.",
+    "Grey robe-like body with a wrapped collar and belt line.",
+    "Separate tan arms and legs in the usual villager proportions."
+  ],
+  "avoid": [
+    "Adding tools, badges, hats, or profession symbols.",
+    "Changing the villager into a smiling or aggressive expression.",
+    "Introducing extra seams, pockets, or ornamental trim not present in the original layout."
+  ],
+  "faces": {
+    "minecraft:entity/villager/villager": {
+      "part": "head front and sides",
+      "direction": "A smooth tan skin head with a simple square eye band, a centered dark nose, and understated shading around the brow and cheeks. The back and top stay mostly plain skin with no hair, hat, or added markings. By part: head: The villager’s bare head, painted as smooth warm skin with a calm, neutral face and a centered nose. It should stay bald and simple, with only the small eye band and soft facial shading; nose: The prominent villager nose, a dark brown rectangular protrusion with a blocky, wooden-looking warmth to its tone. It is the main facial landmark and should read clearly from the front; body: The torso robe, a grey wrapped tunic with a blunt, practical shape and visible folded cloth planes. It should feel like sturdy workwear, with a darker belt line across the waist; left leg + right leg: The two lower legs of the villager, short and straight beneath the robe. They are skin-toned, simply shaded, and should keep the compact, grounded stance; folded arms: The villager’s forearms folded together in front of the chest, painted in the same warm skin tones as the head. They should overlap the robe cleanly and read as a resting pose; folded hands: The hands clasped or resting together at the front, shown as small tan blocks with soft shading. They should sit low on the torso and remain understated."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "86061012499bc8a7205f043e655e049328f72600ee65819f5121edfbe2616d67",
+    "suggested_materials": [
+      "cloth"
+    ],
+    "generated": {
+      "family": "8c6cfbe9005638c555a2ae2fb007d583396ec618959c09c5b9060d6dfcd3c63a",
+      "materials": "dc1d3b72222557953af0acc8e9d9a6660592aedce6ce96ea003734bc80d09f4c",
+      "identity": "c062869f8be4e2b7773c842ee28da4987d760dec4dd074041c0c359e4cab4332",
+      "art_direction": "2215bc5d006c588d9d709350ee7e8c2d1f0b2f1a78bdb7fad38015618053d862",
+      "preserve": "226092ea9cbf982d0f46b322dcae56bd87a715320e574631c0a1310db10ce0ed",
+      "avoid": "8ada976d4fa9800e12297f0489ff9595949a3d077033722672c5673fa235afce",
+      "faces": "9f28213baf8e256d598b89eea606903055107620f6294a52397430ddc06dfc5c",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

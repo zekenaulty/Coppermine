@@ -1,0 +1,57 @@
+{
+  "asset": "create:block/andesite_belt_cover",
+  "name": "Andesite Belt Cover",
+  "family": "machinery.create",
+  "materials": [
+    "andesite_alloy"
+  ],
+  "identity": "A flat andesite belt cover segment for a Create belt, shown as a simple mechanical strip with the same cover shape repeated across the two atlas bands. It reads as a translucent placeholder-like machine cover with a dark support on both ends and a long central span.",
+  "art_direction": {
+    "composition": "Paint it as a compact rectangular belt-cover plate with a narrow darker end cap at each side and a long pale centre section. Keep the two atlas bands visually matched, since they represent the same cover surfaces laid out for the model.",
+    "palette": "Pale grey-green andesite alloy with darker graphite-grey ends, restrained midtone shading, and a bright magenta transparent-key background left empty.",
+    "details": "Use crisp chamfered edges, slight wear on contact points, and a clean industrial silhouette with no extra fittings. The cover should feel like a machine part rather than a plank or stone slab, with simple flat panels and minimal depth.",
+    "character": "Utilitarian, precise, and lightly worn, like a workshop part made to be read instantly at belt speed.",
+    "surface_treatment": "Give the central plate a smooth matte alloy face with subtle granular texture and small edge chips.",
+    "shadowing": "Use only a couple of bold contact-shadow shapes, keeping the rest evenly lit and graphic."
+  },
+  "preserve": [
+    "The object is a belt cover for the Create belt system.",
+    "It occupies two flat atlas regions, one across the upper band and one across the lower band.",
+    "The silhouette is a simple horizontal cover with darker end areas and a continuous middle span.",
+    "No new openings, ports, hinges, or moving parts should be added."
+  ],
+  "avoid": [
+    "Do not turn it into a full machine housing, pipe, or grate.",
+    "Do not add text, bolts in new positions, or decorative ornament.",
+    "Do not imply perspective or a 3D scene in the texture."
+  ],
+  "faces": {
+    "create:block/andesite_belt_cover": {
+      "part": "cover band, upper atlas region",
+      "direction": "This rectangle is one long horizontal face of the belt cover, with darker end sections at the far left and far right and a pale andesite-alloy middle spanning between them. Paint it as a flat machine plate with crisp edge bevels and no openings."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "60913a62fc8e4501a0725ba715fc6a4bc7f736c8f5386d5f9e56de62859b244c",
+    "suggested_materials": [
+      "none"
+    ],
+    "generated": {
+      "family": "61fc734af76956d332587ffa16d1e4a9541cfec0fa2f5eff9505e5b03370f584",
+      "materials": "106a78296b07d54bd9aa2e0eeeaa00a7e567d866ef9d1494d87a13a858320d32",
+      "identity": "37980b1907171aad1c58e955862b383522e538aa0843b80801250c7d7ebf4079",
+      "art_direction": "4ed7c897c8335f562e7e6f8437270444b744b04e135d15b78fb8053a6a4ddd02",
+      "preserve": "4361801ff97c0db81f2572f9b2654d0f653bf15008cfb8efad8fac8827edee75",
+      "avoid": "bfb6befbf53a0d5dc593d4208b1f5bba88bebb61cbd1f6321ba13d4ca9ee4839",
+      "faces": "c6cc0ea5b923ac58d84412e6ca942f5d4cb89ece54d8f3213244cca2579bf44f",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

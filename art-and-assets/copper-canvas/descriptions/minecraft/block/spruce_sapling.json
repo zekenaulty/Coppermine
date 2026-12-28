@@ -1,0 +1,55 @@
+{
+  "asset": "minecraft:block/spruce_sapling",
+  "name": "Spruce Sapling",
+  "family": "flora.plants",
+  "materials": [
+    "organic",
+    "foliage"
+  ],
+  "identity": "A small spruce sapling with a thin central stem and clustered needle sprays, compact and pointed upward. It is drawn as a single cut-out plant sprite with empty transparent space around the foliage, no pot or ground attached.",
+  "art_direction": {
+    "composition": "A narrow vertical sapling silhouette with layered triangular sprays stepping out from a dark inner stem. Keep the form centered, slightly asymmetrical, and tapering to a sharp tip with a modest spread at the base.",
+    "palette": "Deep spruce greens with muted olive shadows and a few dark brown stem notes, kept low-saturation and natural. Use small value shifts to separate the needle clusters without making the plant bright or decorative.",
+    "details": "Paint the leaves as overlapping compact tufts rather than broad blades, with darker inner pockets and lighter outer edges. Leave the outline crisp against transparency and keep the stem only as visible where the foliage parts expose it.",
+    "character": "Young, hardy, and understated, like a tiny conifer cutting taking root in shade. The shape should feel dense and slightly bristled rather than soft or feathery.",
+    "silhouette": "Preserve the tall narrow conical outline and the slightly wider lower spray that balances the tip.",
+    "texture": "Use clustered needle masses and a few darker core patches to suggest depth without fine botanical detail."
+  },
+  "preserve": [
+    "Single sapling form with transparent background.",
+    "Central upright stem visible through gaps in the foliage.",
+    "Compact spruce-like layered silhouette with pointed top and broader lower branches."
+  ],
+  "avoid": [
+    "No flower, fruit, cone, or pot.",
+    "No broad leafy plant shapes or palm-like fronds.",
+    "No ground patch, shadow blob, or decorative border."
+  ],
+  "faces": {
+    "minecraft:block/spruce_sapling": {
+      "part": "entire sapling sprite",
+      "direction": "A compact spruce cutting with a dark central stem and small stacked needle clusters branching to both sides, tapering to a pointed top. The sprite shows only the plant shape on transparency, with no container or soil and no visible opening."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "fc45d240339856ae1b41fa974e26e6042ec9e5286b2c976e48e0aa4952b9aaf0",
+    "suggested_materials": [],
+    "generated": {
+      "family": "f617b09d96a69b974775be3dbff4764fd6d54f7767c4fa8844dab519b1f83f4d",
+      "materials": "775fe30ab48965955a57556ae62654eed960bb25eb0b207e5f33df86c1a26de3",
+      "identity": "4753f40ce5ec52ca19c396bec5cd161fedbc392c334e932fc6e61cfa200b7b5d",
+      "art_direction": "c1679e0dcc144efd5a8a7057490ea1de2fcd1dd25c9bd33cb61a174e19167acb",
+      "preserve": "6bc8f61c7ff504c2c450338d2f86fe4642de7a8f33a76464f57432c095ae8083",
+      "avoid": "6d94b3bcbbc230e6f54dfde5e53136267bbb2814d4c4241c9621b62476c890af",
+      "faces": "c7da0ef167defa5dc228158bde7608c1d14748fb614cc4fabee810a6c24fd174",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

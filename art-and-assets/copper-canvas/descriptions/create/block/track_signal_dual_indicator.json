@@ -1,0 +1,58 @@
+{
+  "asset": "create:block/track_signal_dual_indicator",
+  "name": "Track Signal Dual Indicator",
+  "family": "mechanisms.redstone",
+  "materials": [
+    "stone",
+    "iron"
+  ],
+  "identity": "A square track signal dual indicator panel with a dark outer casing and a centered circular indicator made of four pale blocks around a small dark core. It reads as a compact mechanical signal face, with the indicator centered and no other fittings or openings.",
+  "art_direction": {
+    "composition": "Paint it as a flat, straight-on industrial signplate: a darker frame-like field with a lighter circular emblem set into the middle. Keep the geometry centered and symmetrical, with the emblem the only strong feature.",
+    "palette": "Muted charcoal and cool grey with a few lighter grey highlights; the center stays subdued rather than glowing. Use small value jumps and hard-edged shading to preserve the crisp signal-readability.",
+    "details": "The sprite should show a broad square body with a recessed-looking central disk motif, built from blocky grey segments and a tiny dark center. Keep the edges quiet and utilitarian, with no extra text, lamps, or protruding hardware.",
+    "character": "Functional and restrained, like a railway control marker in a clockwork world. It should feel precise, readable, and slightly worn rather than decorative.",
+    "surface_treatment": "Use broken, hand-painted shading to suggest metal or stone wear without adding bolts, labels, or depth beyond the flat emblem.",
+    "silhouette": "Preserve the perfectly square overall silhouette and the centered circular indicator as the main recognition cue."
+  },
+  "preserve": [
+    "Single 16x16 square texture with transparency around the sprite.",
+    "Centered circular indicator motif with four pale segments around a darker center.",
+    "Dark square outer body framing the indicator.",
+    "No added ports, handles, text, or side fittings."
+  ],
+  "avoid": [
+    "Do not turn it into a gauge face with numbers or needles.",
+    "Do not add glowing lights, glass, or extra mechanical attachments.",
+    "Do not break the square silhouette or move the indicator off-center."
+  ],
+  "faces": {
+    "create:block/track_signal_dual_indicator": {
+      "part": "main indicator plate",
+      "direction": "A square dark-grey panel with a centered circular emblem made from four pale grey blocks around a small darker core, all framed by a muted outer border."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "Whether the body reads more like stone or metal is ambiguous; keep the finish between the two with a utilitarian dark-grey industrial feel."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "abdd8e3316b5d43d529aed9af795861d6fcd3de1e010a369d154dd1697cf1f56",
+    "suggested_materials": [],
+    "generated": {
+      "family": "7c055a1d8651cc24599ef889ba5934f9b584e8524a14e478f0828d4ecde09d06",
+      "materials": "2ce497713241749c6456013c520084635451945c0aeef0f6971ef46d9cf7ebca",
+      "identity": "a307fed21a25e03cf19d8b28029b1637fa65c685de3444302819f39f4d672628",
+      "art_direction": "dd05ce0bab93012e9e7b20f9a0f9bab14952e042743003805885149a418d3700",
+      "preserve": "8575cdd7b873da8155a308d1dcd3d3b55651079a5df0c797e9cfbfbc00b0b897",
+      "avoid": "fa15d4df399cc60231f0771cc503f6a77d0d478e95b6d454e559162f9200cc3a",
+      "faces": "a7a5dca350604d4f541b1aed5d2473ace32ec16aaf18a0418df03c3a68140380",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "9fd1dc1531a9f3545cb537616f0375a643247677768f602ff21ef9d8e11b9da2"
+    }
+  }
+}

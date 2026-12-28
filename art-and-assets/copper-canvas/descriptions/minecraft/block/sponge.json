@@ -1,0 +1,55 @@
+{
+  "asset": "minecraft:block/sponge",
+  "name": "Sponge",
+  "family": "flora.blocks",
+  "materials": [
+    "organic"
+  ],
+  "identity": "A porous sponge block, a soft cube-like mass with irregular cavities suggested by mottled patches and uneven void-like spots across the surface.",
+  "art_direction": {
+    "composition": "Paint it as a compact, cut-out cube surface with scattered blocky pore clusters and irregular blotches, keeping the pattern dense but non-repeating. Preserve the impression of a sponge’s absorbent body rather than a solid stone or cloth block.",
+    "palette": "Use a warm yellow-green base with brighter citron highlights and olive-brown shadowed pits. Keep the overall colour lively and sunlit, with only small darker accents where pores gather.",
+    "details": "Let the texture read as spongey and absorbent, with soft-edged square pores and uneven color pooling between them. The surface should feel slightly spongiform and natural, not woven or gritty.",
+    "character": "Cheerful and practical, with a lightly weathered handmade feel and gentle tonal variation.",
+    "surface_rhythm": "Break the face into chunky, irregular pore islands and flatter resting planes so it does not become a repeating grid.",
+    "shadowing": "Group the darker pore shadows into a few bold clusters, leaving broad areas of warm yellow intact for readability."
+  },
+  "preserve": [
+    "Single cube block texture with no openings, fittings, or added parts.",
+    "Irregular porous blotches across the full face, with a sponge-like mottled silhouette.",
+    "No frame, label, or separate top/bottom hardware; the texture must remain a plain block surface."
+  ],
+  "avoid": [
+    "Do not make it look like cloth, moss, or a patterned tile.",
+    "Do not introduce mechanical seams, boards, or hard stone edges."
+  ],
+  "faces": {
+    "minecraft:block/sponge": {
+      "part": "block surface",
+      "direction": "A dense spongey plane with irregular blocky pores, alternating bright yellow-green patches and darker olive pits scattered across the whole square."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "828ca8337c818ac8e30d0bcec650247cce71da0fb43118cf471ed10a5c9623fe",
+    "suggested_materials": [
+      "sponge"
+    ],
+    "generated": {
+      "family": "f617b09d96a69b974775be3dbff4764fd6d54f7767c4fa8844dab519b1f83f4d",
+      "materials": "2ad15e2361d7e15e21eea0c46223c7ed112e77afa6196affed26e0d8bd363dc7",
+      "identity": "1f8eea7e5e216bc5aac89a840c014533c7b0f504a24c8acadd225070ae8557d0",
+      "art_direction": "150f3da51d34a081942ba0803f725b764876ee93ba9b1da237effb9350a9c7c2",
+      "preserve": "120597cf76eff1897eea8075188bdd11cad295e9c986a08517a1ae0934f7492d",
+      "avoid": "ec9abe6e9a440f68697a7af43f4f2542e94af2456b4bed451de11b894aa411ea",
+      "faces": "c0b7592c11fc7390dc09da3b8eb4b8ab6c7100c473ab0e9246e6dc8996ae4077",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

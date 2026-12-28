@@ -1,0 +1,61 @@
+{
+  "asset": "coppermine:item/omni/hammer",
+  "name": "Hammer",
+  "family": "items.tools",
+  "materials": [
+    "forged_iron",
+    "copper"
+  ],
+  "identity": "A compact omni hammer with a straight rectangular head and a centered handle silhouette implied by the atlas bands. The texture reads as a simple mechanical tool with three stacked horizontal regions, no extra fittings or cutouts.",
+  "art_direction": {
+    "composition": "Keep the form blocky and readable, with the hammer head divided into three horizontal material bands that stay aligned across the atlas regions. Use crisp edges and slight wear on contact surfaces, with the overall impression of a practical workshop hammer rather than a decorative one.",
+    "palette": "Cool graphite iron and pale grey-green alloy balanced by a subdued copper-teal accent, with soft highlights and muted midtone shading. The palette should feel engineered and slightly weathered, not bright or flashy.",
+    "details": "Treat the top band as the heavier upper metal mass, the middle band as the main struck face area, and the lower band as the shaft or grip transition, each kept flat and orthographic. Add only small edge chips, narrow bevels, and restrained contact-darkening where parts overlap.",
+    "character": "Sturdy, utilitarian, and precision-made, like a trusted clockwork workshop tool. It should feel heavy in hand but carefully finished.",
+    "shape_language": "Emphasize long horizontal planes with clean segmentation, so the silhouette stays simple and instantly legible in inventory size.",
+    "surface_treatment": "Use subtle hand-painted variation within each band, with broken contour lines and tiny worn highlights rather than busy texture noise."
+  },
+  "preserve": [
+    "One hammer tool icon with a single compact silhouette.",
+    "Three stacked horizontal texture regions mapped across the tool's parts.",
+    "No added openings, sockets, labels, or extra attachments."
+  ],
+  "avoid": [
+    "Making it look like a weapon or a mallet with a bulky head.",
+    "Overly bright, glossy, or gemlike finishes."
+  ],
+  "faces": {
+    "coppermine:item/omni/hammer": {
+      "part": "up",
+      "direction": "upper horizontal region of the hammer head and upper tool mass",
+      "avoid": [
+        "An inventory icon, or the whole object drawn on a backdrop: this is the unfolded texture sheet of a 3D model, so paint each region of the guide flat and in place"
+      ]
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The atlas suggests three horizontal regions, but the exact 3D part breakdown is not fully clear from the sprite alone."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "ef8627a3b27f381fda1a6606a2a0b46d220177741f9fdf7557417361412d8aa1",
+    "suggested_materials": [
+      "patinated_copper"
+    ],
+    "generated": {
+      "family": "1dc3bb4c3611f87f2cc2b447a9844fdf7dea7005da1d7eb0a3de11d7afb17c55",
+      "materials": "117e975a02b3e0d512cd623017667790f2f65f7f1055d1ff62cf6c0a5a24356b",
+      "identity": "897328044fbcdfa9ffc1efd2398e270f75dcf8dc75f7d6ec7d7fb585ff2dc280",
+      "art_direction": "5da67b7a1529eb11f1fe22e7c2bfe3a6ba0e1a8bbd47d0da0bca2b708bf6bf57",
+      "preserve": "849503279deff4e8a7a646c0e6e50e6b03694fb0b28f60510acdd39068bc538b",
+      "avoid": "d5e64a9652ad2d0748840977e34aff9cf7feeddb3c4f202c931c9eaa0dddcb80",
+      "faces": "0fd7f1a9c1a055a58187e931671781b22b7e05da84ee533de7e04b64ee55556f",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "235f4f54996acc4c895dca150821c30fb446941dbd77e6661270d10593de4ab4"
+    }
+  }
+}

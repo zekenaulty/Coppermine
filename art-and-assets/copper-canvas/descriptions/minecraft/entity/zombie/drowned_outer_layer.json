@@ -1,0 +1,61 @@
+{
+  "asset": "minecraft:entity/zombie/drowned_outer_layer",
+  "name": "Drowned Outer Layer",
+  "family": "creatures.monsters",
+  "materials": [
+    "skin",
+    "organic",
+    "leather"
+  ],
+  "identity": "A drowned outer clothing layer for the zombie-like creature, wrapping the head, torso, arms and legs while leaving the base body visible beneath. It reads as ragged seaweed-and-leather drapery with damp teal patches and brown straps, in the standard Minecraft humanoid skin layout.",
+  "art_direction": {
+    "composition": "Paint it as an overlayer only: torn aquatic wrappings and swampy growths clinging to each limb, with the chest and sleeves carrying the densest material and the lower halves fading into patchier strips. Keep the humanoid skin-box layout clear, with the same parts on the same positions and empty pixels outside the layer.",
+    "palette": "Muted tidal greens, blue-greens and brown umber, with pale grey-green highlights on the wet, frayed edges. Use darker mossy shadow shapes under overlaps and keep the overall look cold, damp and subdued.",
+    "details": "The head piece should suggest a hood-like strip and cheek/temple wrappings rather than a full helmet, with uneven damp staining and ragged edges. Arms and legs should look like separate torn bindings or sleeves, while the torso reads as a broader central wrap with broken horizontal tears and uneven patching.",
+    "character": "Weather-beaten and drowned, as if this layer has been soaked, algae-stained and worn down by salt water and mud.",
+    "surface_treatment": "Use soft mottling, thin frayed contours and a few darker contact shadows where the overlay overlaps the body, but keep the forms graphic and readable at game distance.",
+    "shape_language": "Preserve the blocky humanoid proportions and the clear distinction between head, torso, arms and legs; do not add new accessories, straps or openings that are not implied by the sprite."
+  },
+  "preserve": [
+    "Humanoid drowned outer-layer layout for head, body, right arm, left arm, right leg and left leg.",
+    "Torn overlayer appearance with teal-green and brown sections, and the same general placement of denser material across the chest and upper limbs.",
+    "Empty transparent pixels around the figure outside the clothing layer."
+  ],
+  "avoid": [
+    "Adding a hood, mask or hat that turns the head into a different wearable.",
+    "Introducing pockets, buckles, seams, symbols or other functional details not present in the original layer.",
+    "Painting the base skin or the inner drowned body; this texture is only the outer layer."
+  ],
+  "faces": {
+    "minecraft:entity/zombie/drowned_outer_layer": {
+      "part": "head wrap",
+      "direction": "A ragged teal-grey head covering with broken brown bands across the brow and sides, leaving the face opening implied by the skin layout rather than drawn as a solid cap. By part: head: A head wrap of torn drowned cloth and algae-darkened strips, mottled grey-green with brown banding and ragged edges; right leg: A lower-leg wrap, mostly brown with dark wet teal patches, drawn as a separate torn sleeve around the limb; body: A torso wrap with the broadest coverage, combining brown soaked bands and greenish stains across chest and back; right arm: A narrow arm sleeve of damp blue-green wrappings with brown fraying at the edges; left leg: A matching lower-leg wrap with teal staining near the top and brown, weathered sections below; left arm: A torn arm wrap in cold green-blue tones with uneven brown edging and a waterworn finish."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The original reads as both cloth-like and seaweed-like; the brief treats it as a damp ragged overlayer to keep it original without overcommitting to a single material."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "83473410d35f58ff79bc5e9694d63b0ef635642f7ae53571c842f907bd9bb09d",
+    "suggested_materials": [
+      "seaweed",
+      "rope"
+    ],
+    "generated": {
+      "family": "e5f8ce66c0d19993ab67e25ae679d3c9b92c2316490b7370b577fd016e8489f1",
+      "materials": "fccfec960636ea3d5448f8e98dd33fc1e064a0a5b9b75344bec7acb32fd1c33d",
+      "identity": "d0fb47e0058fd5d6a91b357aee44cb0e7c889c2c8354c1366ca81979e7287273",
+      "art_direction": "d42af97ed532bce23dff3977eda3708d1b4ccb0c108a059d55aa1b91aa8790e5",
+      "preserve": "1a6e4b3512c01b2b8ca18805b1bc51d78cbf3282ef46239048d33eaeb9359d3c",
+      "avoid": "73025dccf89367521acd16bf0e5493a7adb7ba1372273387b4551ea33b1b7765",
+      "faces": "14669ae86ccd37fd8de0538fcc524054470bc353ac66bcd03f27fe86b4239dc0",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "616c96d1bddab61d025fab5115925020a3aede774816922e111922376ac1f8b7"
+    }
+  }
+}

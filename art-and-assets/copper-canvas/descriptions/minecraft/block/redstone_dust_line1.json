@@ -1,0 +1,55 @@
+{
+  "asset": "minecraft:block/redstone_dust_line1",
+  "name": "Redstone Dust Line1",
+  "family": "mechanisms.redstone",
+  "materials": [
+    "redstone"
+  ],
+  "identity": "A one-block redstone dust line sprite showing a straight vertical trail with a continuous pale connector through the center and two separated upper and lower segments. It reads as a simple powered path piece, with no branching, sockets, or extra hardware.",
+  "art_direction": {
+    "composition": "Paint it as a narrow central redstone track with a faintly rough dust core and soft, irregular edges that taper into the magenta cutout around it. Keep the two model regions as the same upright line form, one for the upper half and one for the lower half, aligned to read as a single continuous dust path.",
+    "palette": "Deep red mineral dust with a slightly brighter scarlet core and darker maroon shading in the thicker spots, set against full transparency.",
+    "details": "Use a compact, hand-laid dust silhouette with small uneven clumps and a slightly brighter spine through the middle. The shape should stay spare and readable at a glance, with no glow halo beyond the dust itself.",
+    "character": "A crisp, utilitarian redstone trace with a slightly lively, hand-placed feel rather than a perfect machine line.",
+    "readability": "Keep the center line clean and vertical so the sprite remains legible when tiled or connected to adjacent redstone pieces.",
+    "finish": "Use tiny darker interruptions and soft pigment variation inside the dust, but preserve the flat cutout silhouette exactly."
+  },
+  "preserve": [
+    "Vertical straight redstone dust line.",
+    "Two stacked texture regions that together read as one continuous connector.",
+    "Transparent empty space around the dust shape.",
+    "No branches, junctions, torches, arrows, or additional fittings."
+  ],
+  "avoid": [
+    "Any glowing spill outside the dust silhouette.",
+    "Thick node-like ends or added cross shapes.",
+    "Decorative markings that imply circuitry beyond the original line state."
+  ],
+  "faces": {
+    "minecraft:block/redstone_dust_line1": {
+      "part": "upper line segment",
+      "direction": "A narrow vertical redstone dust stroke occupying the upper half, with a pale central run and rougher red dust gathered along its sides."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "f1bed79a4898db7ce4b250a898dcfc6232927123c3f98e2fc179379b07326c16",
+    "suggested_materials": [],
+    "generated": {
+      "family": "7c055a1d8651cc24599ef889ba5934f9b584e8524a14e478f0828d4ecde09d06",
+      "materials": "258f0616ff57fb2921368858fdbc026008dbe21a4172183b32c18ff0a4ca5d56",
+      "identity": "e9db0739c6381b791aa68aa3739f38d0e6e2badb3c6a2201a814220604148999",
+      "art_direction": "7a03322bddba524fd7fbd0509cec0aa4f34b42eda6077ba4b74b8ace2a40cc49",
+      "preserve": "da93e20731b9dd3c7360495e780664b5d736b7426c420f18c8d805ab2cc0dff5",
+      "avoid": "be7697e1c127b745c809a85667a303b6391beb90f65a29f41ccf2f8ca138fc5f",
+      "faces": "87218d7f801ce110fe0a7d423f59469f4d84f5891b92e4ead51e8e379525ed21",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

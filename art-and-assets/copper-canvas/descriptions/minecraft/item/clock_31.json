@@ -1,0 +1,59 @@
+{
+  "asset": "minecraft:item/clock_31",
+  "name": "Clock 31",
+  "family": "items.goods",
+  "materials": [
+    "gold",
+    "brass",
+    "iron"
+  ],
+  "identity": "A round pocket watch-style clock face as an inventory icon, with a gold/brass rim around a dark circular dial and a small central spindle. The bright lower half reads as the lit time band, while the upper half stays mostly dark with a subtle grey pointer area.",
+  "art_direction": {
+    "composition": "Front-on circular medallion with a thick metallic ring enclosing a simple dial, centered and symmetrical. The face is divided into a dark upper field and a bright yellow lower arc, with a small blue-grey pivot and minimal tick suggestion.",
+    "palette": "Warm gold and brass dominate, with deep charcoal-black dial tones, a cool grey-blue center, and a few darker brown edge shadows. Keep the contrast crisp and graphic, with luminous yellow highlights and restrained midtone shading.",
+    "details": "Paint the rim as a chunky polished metal ring with small darker recesses and bright edge catches. Keep the dial plain and readable, with the lower sector glowing brighter than the upper sector and no extra ornament beyond the simple central hub.",
+    "character": "Clear, slightly mechanical, and antique, like a compact clockwork instrument seen as a tiny icon. It should feel precise and legible rather than ornate.",
+    "lighting": "Use a strong bright lower arc and a subdued upper interior so the time display reads instantly at a glance.",
+    "finish": "Give the metal a hand-painted sheen with crisp contour lines and a few worn darker corners."
+  },
+  "preserve": [
+    "Round watch-like silhouette with a continuous outer ring.",
+    "Dark circular interior with a lighter lower segment and darker upper segment.",
+    "Small central spindle/pivot area.",
+    "No frame, handle, chain, or extra attachments beyond the clock face itself."
+  ],
+  "avoid": [
+    "Do not add numerals, hands, or readable markings that are not already present.",
+    "Do not turn it into a wall clock, compass, or alarm clock.",
+    "Do not add visible glass glare that obscures the dial."
+  ],
+  "faces": {
+    "minecraft:item/clock_31": {
+      "part": "entire inventory icon",
+      "direction": "A circular brass-and-gold clock face with a thick outer rim, a dark upper dial, a bright yellow lower band, and a small grey-blue center hub. The sprite shows no case depth or back side, only the front face of the timepiece, with the rim wrapping cleanly around the edge."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The tiny central indicator may be a stylized hand hub rather than a literal pointer; keep it minimal and centered."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "20e2945b53ae78704df9b5b1412576cd925156cc4673adbc760a83c23c5d4298",
+    "suggested_materials": [],
+    "generated": {
+      "family": "8142ae713c28a08935652aaa62d5eb50946115cd67cc060f8a40bb7a3c0d728c",
+      "materials": "03d2e830871752aca5da90d80ae2320e49acb8c43e0c1a959bc8d356242a8941",
+      "identity": "d1f2e05f6171ac9c0d3b91ab8b667ddacb31cdf49e1fa188b9778732f0d9fd8c",
+      "art_direction": "79285e80aa01e795ae3be61ab3f5e79d7e7d2b5acf6690e27ac1c2e55e27fca7",
+      "preserve": "7edb6866cffd9ac53def842cd272616982ee550fb2ce6be8ec346ac4347f30db",
+      "avoid": "735e319a5d01b3085a165ed9d6c4c324a1c8ba7729bb53d51cb77a50fd795949",
+      "faces": "28f0520001b0521aa38f3276268574fece9a9c8a4c2463de8aca355b28ce14bf",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "7dbe61c18ebd66df2560fc25159e97ae908f8a9f56d3e98f348703031adcfa5a"
+    }
+  }
+}

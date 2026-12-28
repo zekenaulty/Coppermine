@@ -1,0 +1,71 @@
+{
+  "asset": "coppermine:block/netherite_barrel",
+  "name": "Netherite Barrel",
+  "family": "architecture.furnishing",
+  "materials": [
+    "stained_timber",
+    "iron",
+    "andesite_alloy"
+  ],
+  "identity": "A barrel-shaped storage block with a wooden body, metal hoops and a square inset top/bottom face, shown closed with no lid opening. The side texture keeps the barrel’s vertical slat body and three horizontal bands, while the top and bottom stay framed and centered as the same block form.",
+  "art_direction": {
+    "composition": "Build it as a compact, squat cylinder made from dark stained boards wrapped in cold grey-black metal hoops and corner fittings. Keep the flat square UV layout readable: framed top and bottom panels, and a banded side with strong horizontal divisions.",
+    "palette": "Deep brown stained wood against charcoal and graphite metal, with muted pale-grey highlights on edges and fittings. Keep the wood warm but subdued, and let the metal read as heavy, forged, and slightly worn.",
+    "details": "Use bold dark hoops and corner blocks to anchor the silhouette, with subtle wood plank variation between the bands. The central faces should stay plain and centered, while the side texture clearly reads as slatted barrel staves under three wrapped straps.",
+    "character": "A sturdy frontier container upgraded with somber netherite weight, practical and severe rather than decorative. It should feel reinforced, workshop-made, and built to survive heat and rough handling.",
+    "metalwear": "Give the hoops and corner fittings a dark, hard-used sheen with tiny worn rims and restrained edge highlights.",
+    "woodgrain": "Let the timber panels show straight grain and muted plank steps, but keep them secondary to the metal reinforcement."
+  },
+  "preserve": [
+    "Barrel identity and squat storage-block silhouette.",
+    "Square centered opening area on the top face remains a plain closed panel, not an actual hole.",
+    "Side face divided into horizontal bands with barrel staves below the upper rim and above the lower rim.",
+    "Bottom face remains a framed square panel matching the block’s closed underside."
+  ],
+  "avoid": [
+    "Do not add extra latches, handles, spouts, hinges or decorative ports.",
+    "Do not introduce an open mouth, glass, fire, or any other functional opening not present in the sprite."
+  ],
+  "faces": {
+    "coppermine:block/storage/netherite_barrel_bottom": {
+      "part": "The underside panel of the barrel, with a square central wood field bordered by a dark metal frame and small reinforced corner fittings.",
+      "direction": "Paint the bottom as a flat closed base: dark framing around a plain centered panel, with the metal edges heavier than the wood interior."
+    },
+    "coppermine:block/storage/netherite_barrel_side": {
+      "part": "The barrel’s cylindrical side unwrap, showing the vertical stave body divided by three dark horizontal hoops and corner reinforcement at the ends.",
+      "direction": "Paint the side as stacked wooden slats held together by broad dark bands, with the hoops cleanly spanning the full width and the wood varying gently between staves."
+    },
+    "coppermine:block/storage/netherite_barrel_top": {
+      "part": "The top panel of the closed barrel, a square wooden lid area framed by dark metal with the same corner fittings and no opening.",
+      "direction": "Paint the top as a closed lid: a centered square wood field, thick metal border, and restrained reinforced corners, keeping the surface flat rather than recessed."
+    }
+  },
+  "shared": [
+    "minecraft:block/barrel_bottom",
+    "minecraft:block/barrel_side",
+    "minecraft:block/barrel_top",
+    "minecraft:block/barrel_top_open"
+  ],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "1378c7243fa093168ddc85f8bd5b1ffa8d50afa9302a5c42eaa5febe963c5164",
+    "suggested_materials": [
+      "netherite"
+    ],
+    "generated": {
+      "family": "17837a35074f38e88a6859f21b9b105f5018f21b9c7dc14030f62dc2ee160480",
+      "materials": "400d2577f1de09924e0ac0ee00cab4a8c52d816a5ddc02ae9f895243ee34beb3",
+      "identity": "7959fcc0cd2ec7f7d1aad1d09e6f91c2017cb5372453e20f2c75b64fa9b77cee",
+      "art_direction": "13ec966747abd192b3e4d3922d77c7c573fbca87951a2e40589e2b079b3981df",
+      "preserve": "386640b9269cebd5c79489ac463882f8e533779514317288af80f925a2590ace",
+      "avoid": "1e5847b5ffce75c7908e821be732de6028855ddc44ce9e27f83929170b1cec17",
+      "faces": "59a1a5e84c81295b21e664b4b6bef15f134f79192c038d76f790681b3fdb868e",
+      "shared": "447ff836e88f57073ecaae397a9f1138fa5be8dce5141d399f04b83e31320942",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

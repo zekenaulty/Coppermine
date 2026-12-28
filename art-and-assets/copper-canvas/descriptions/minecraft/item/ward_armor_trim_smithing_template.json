@@ -1,0 +1,56 @@
+{
+  "asset": "minecraft:item/ward_armor_trim_smithing_template",
+  "name": "Smithing Template",
+  "family": "items.goods",
+  "materials": [
+    "stone",
+    "redstone"
+  ],
+  "identity": "A smithing template shard for the Ward armor trim, shown as a small irregular dark plate with a stepped notch at the upper right and a bright teal inset emblem near the center.",
+  "art_direction": {
+    "composition": "Paint it as a compact cutout item with an angular, uneven silhouette and a clear central emblem set into the dark body. Keep the silhouette chunky and slightly asymmetrical, with the teal feature reading as a deliberate inlaid sign rather than a full illustration.",
+    "palette": "Deep charcoal and slate greys for the body, with luminous cyan-teal accents and a few cooler blue notes in the inset shape.",
+    "details": "Give the surface a worn, carved-stone look with sharp faceted edges, subtle chips, and darker recesses around the emblem. The teal center should feel like a carved, magical channel or gem-like inlay with crisp highlights and a slightly brighter core.",
+    "character": "Ancient, arcane, and utilitarian, like a relic used in a workshop rather than a decorative token.",
+    "lighting": "Use a restrained glow only in the teal inset, not as a halo, so the icon stays readable and grounded."
+  },
+  "preserve": [
+    "Single small item silhouette with no handles, straps, or extra parts.",
+    "Dark outer body with an upper-right notch and a central bright teal ward-like emblem.",
+    "Front-on inventory icon with the shape filling the canvas and no background elements."
+  ],
+  "avoid": [
+    "Any text, borders, or separate scene elements.",
+    "Changing the icon into a tool, plate assembly, or container.",
+    "Adding extra symbols, ports, holes, or mechanical fittings not present in the sprite."
+  ],
+  "faces": {
+    "minecraft:item/ward_armor_trim_smithing_template": {
+      "part": "entire item face",
+      "direction": "A dark irregular template shard with a stepped top-right cutout and a centered teal ward emblem, painted as a single compact inventory icon with the emblem offset slightly left of center."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "3f3261a447537c73ab3709f4effac4cb1fd3c4f7e05bb84daf34e1c250aff91f",
+    "suggested_materials": [
+      "obsidian"
+    ],
+    "generated": {
+      "family": "8142ae713c28a08935652aaa62d5eb50946115cd67cc060f8a40bb7a3c0d728c",
+      "materials": "2413528cf35681dba9a0ecc7d66aff1694c00025bdf0987aa73637f0c38ae539",
+      "identity": "355df73ec1b298fceaa06ae038f73feb702a61cfedc8acb7e714be6166cf5838",
+      "art_direction": "4ae1382e4772278e234bd66659777c10c259df3bd5515fff7498e2e0bae3f70a",
+      "preserve": "c230a89d57a806f265a9a990676c51a1471519641fa8253cfe7be266929c25d8",
+      "avoid": "032f6d57c14225d4c46c80aa03f8d58d7e4df2439435a96c8ba7a048a048ff59",
+      "faces": "7558a6bbdc575b34b19880c33446143d23fa9c10f95f309fcb9907b886c6c9b4",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

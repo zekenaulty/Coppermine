@@ -1,0 +1,54 @@
+{
+  "asset": "create:block/brass_belt_cover",
+  "name": "Brass Belt Cover",
+  "family": "machinery.create",
+  "materials": [
+    "brass"
+  ],
+  "identity": "A brass belt cover for a Create machine: a flat metal plate with two separated horizontal bands and short side tabs, meant to wrap a belt on all four sides. Its silhouette is a simple square face with a central gap between the bands and no openings or moving parts.",
+  "art_direction": {
+    "composition": "Paint it as a clean, hand-finished brass fitting with two broad horizontal strips and narrow end caps on the left and right edges. Keep the form very graphic and blocky, with the metal reading as a single wrapped component rather than separate parts.",
+    "palette": "Warm golden brass with slightly darker amber recesses, a few softened peach highlights, and restrained brownish shadowing at the overlaps.",
+    "details": "Use crisp edge bevels, thin contact shadows, and subtle wear where the belt cover would be handled or mounted. The two bands should stay clearly separated by the central open space, with the side tabs tying them together visually.",
+    "character": "Sturdy and engineered, with a tidy industrial look and a lightly polished finish rather than ornate decoration.",
+    "surface_treatment": "Give the brass gentle tonal variation and tiny scuffs, but keep it smooth and orderly, like a precision-made machine plate."
+  },
+  "preserve": [
+    "Two distinct horizontal brass bands.",
+    "Short brass side tabs at both left and right edges.",
+    "Open space between the upper and lower bands.",
+    "Flat, square overall silhouette with no added openings, fittings, or text."
+  ],
+  "avoid": [
+    "Rivets or straps not present in the sprite.",
+    "Extra seams, bolts, or recesses that would imply a different mechanism.",
+    "Any glow, glass, or animated effect."
+  ],
+  "faces": {
+    "create:block/brass_belt_cover": {
+      "part": "cover north, south, east, west",
+      "direction": "Each atlas strip is one wrapped side run of the belt cover: a brass band with darker edge shading and the side-end returns that visually bridge across the corners."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "6acad69718f99d562f9172f52ab799144bafbc33d13beb8777775b96f0802b53",
+    "suggested_materials": [],
+    "generated": {
+      "family": "61fc734af76956d332587ffa16d1e4a9541cfec0fa2f5eff9505e5b03370f584",
+      "materials": "8e17127ace5be44abcf90870ed40934c3e5f85ecca742b29004be4ab85bfca07",
+      "identity": "731e9cd786e44a6662619d295b6704d401ef20b747e7c911af8917f40220fd7c",
+      "art_direction": "f2ed1f9dc0c33a01785ed249f501b9ae9d7f58ef520deae48cd1023564141f5e",
+      "preserve": "c0938e0190134382fba61954e4897a397180477b42881e94958c3be40495e1df",
+      "avoid": "d3dc061cd8f08a1c09fefa40c6ccf5ce0daf36b1d8bc42951ffa05adb1bd3651",
+      "faces": "4b92bbce4b338183453b26bc1b796eb8f1d6ff39d6743a65a9e773fce22ef7a1",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

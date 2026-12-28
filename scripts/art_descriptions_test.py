@@ -7,6 +7,7 @@ import shutil
 import tempfile
 import types
 import unittest
+from unittest import mock
 
 try:
     from PIL import Image
@@ -37,6 +38,9 @@ class FakeSources:
 
     def image(self, resource):
         return self.images[resource].copy()
+
+    def tinted(self):
+        return set()
 
     def read(self, resource, suffix=""):
         return None
@@ -118,6 +122,13 @@ class DescriptionsTest(unittest.TestCase):
         self.assertEqual(len(rows), 2)
         self.assertEqual(self.art.validate(self.sources), [])
 
+    def test_an_incomplete_tool_copy_cannot_request_a_description(self):
+        caller = Caller()
+        with mock.patch.object(art_descriptions, "legacy_order", side_effect=FileNotFoundError):
+            with self.assertRaises(FileNotFoundError):
+                self.generate(caller, target=["t:block/loam"])
+        self.assertEqual(caller.calls, [])
+
     def test_a_new_library_folder_is_made_before_any_paid_call(self):
         self.library = canvas.Library(self.root / "fresh" / "library")
         code, _ = self.generate(Caller(), target=["t:block/loam"])
@@ -138,6 +149,41 @@ class DescriptionsTest(unittest.TestCase):
         layers = [layer for layer, _, _, _ in self.art.rules("t:block/gate", "t:block/gate_top")]
         self.assertEqual(layers, ["material", "material", "family", "object", "face", "face", "preserve", "avoid"])
 
+    def test_selecting_either_door_half_is_one_paired_job(self):
+        self.generate(Caller(), target=["t:block/gate"])
+        plan = {"jobs": [{"object": "t:block/gate"}]}
+        top, bottom = "t:block/gate_top", "t:block/gate_bottom"
+        for selection in ([bottom], [top], [bottom, top]):
+            with self.subTest(selection=selection):
+                jobs = copper_canvas.selected(plan, selection, self.art)
+                self.assertEqual([entry["target"] for entry in jobs], [top])
+                self.assertEqual(copper_canvas.unit_resources(jobs), [top, bottom])
+        self.assertEqual(copper_canvas.selected(plan, ["t:block/other"], self.art), [])
+        self.assertEqual(len(copper_canvas.selected(plan, ["t:block/gate"], self.art)), 2)
+
+    def test_preview_reports_the_missing_style_reference_and_fails(self):
+        self.generate(Caller(), target=["t:block/loam"])
+        request = args(target="t:block/loam")
+        status, preview = self.run_quiet(art_descriptions.preview, request, self.art, self.sources, self.library)
+        self.assertEqual(status, 0)
+        self.assertIn("  prompt ", preview)
+        empty = canvas.Library(self.root / "no_reference")
+        status, preview = self.run_quiet(art_descriptions.preview, request, self.art, self.sources, empty)
+        self.assertNotEqual(status, 0)
+        self.assertIn("clockwork-caretaker.png", preview)
+        self.assertNotIn("  prompt ", preview)
+        self.assertNotIn("None", preview)
+
+    def test_a_door_edge_texture_is_painted_as_a_guided_face(self):
+        self.generate(Caller(), target=["t:block/gate"])
+        path = self.art.record_path("t:block/gate")
+        record = json.loads(path.read_text(encoding="utf-8"))
+        record["faces"]["t:block/gate_side"] = {"part": "edge strip", "direction": "A narrow banded edge."}
+        path.write_text(json.dumps(record), encoding="utf-8")
+        entries = {e["target"]: e for e in self.art.entries("t:block/gate")}
+        self.assertEqual(entries["t:block/gate_side"]["kind"], "guided")
+        self.assertEqual(entries["t:block/gate_top"]["kind"], "door")
+
     def test_prompt_is_built_broad_to_specific_in_the_image_path(self):
         self.generate(Caller(), target=["t:block/gate"])
         words = copper_canvas.style("copper-canvas", self.art)
@@ -155,6 +201,23 @@ class DescriptionsTest(unittest.TestCase):
         (self.library.root / "references/clockwork-caretaker.png").unlink()
         with self.assertRaises(FileNotFoundError):
             copper_canvas.build(entry, self.library, self.sources, words, self.art)
+
+    def test_a_face_marked_alone_leaves_the_subject_out(self):
+        self.generate(Caller(), target=["t:block/gate"])
+        words = copper_canvas.style("copper-canvas", self.art)
+        entry = self.art.entries("t:block/gate")[0]
+        before, _, _ = copper_canvas.build(entry, self.library, self.sources, words, self.art)
+        path = self.art.record_path("t:block/gate")
+        record = json.loads(path.read_text(encoding="utf-8"))
+        record["faces"][entry["target"]]["alone"] = True
+        path.write_text(json.dumps(record), encoding="utf-8")
+        after, _, _ = copper_canvas.build(entry, self.library, self.sources, words, self.art)
+        self.assertIn("Subject: A gate.", before.prompt)
+        self.assertNotIn("Subject:", after.prompt)
+        self.assertNotIn("Window opening", after.prompt)
+        self.assertIn("Avoid: Hardware.", after.prompt)
+        self.assertIn("This texture (upper half): Glazed upper panel.", after.prompt)
+        self.assertNotEqual(before.name(), after.name())
 
     def test_hand_edits_change_the_prompt_and_survive_a_refresh(self):
         self.generate(Caller(), target=["t:block/loam"])
@@ -174,6 +237,97 @@ class DescriptionsTest(unittest.TestCase):
         self.assertEqual(accepted["identity"], "Dark, crumbly garden loam.")
         self.assertEqual(accepted["provenance"]["revision"], 2)
         self.assertFalse(path.with_suffix(".proposed.json").exists())
+
+    def test_accept_keeps_deleted_generated_fields_until_explicit_overwrite(self):
+        asset = "t:block/loam"
+        self.generate(Caller(), target=[asset])
+        path = self.art.record_path(asset)
+        record = self.art.record(asset)
+        del record["avoid"]
+        path.write_text(art_descriptions.dump(record), encoding="utf-8")
+        for overwrite in (False, False, True):
+            self.generate(Caller(), target=[asset], refresh=True)
+            self.run_quiet(art_descriptions.accept, args(target=asset, overwrite_edits=overwrite), self.art)
+            self.assertEqual("avoid" in self.art.record(asset), overwrite)
+        self.assertEqual(self.art.record(asset)["avoid"], ["Hardware"])
+
+    def test_direction_order_changes_the_job_and_survives_a_refresh(self):
+        asset = "t:block/loam"
+        self.generate(Caller(), target=[asset])
+        path = self.art.record_path(asset)
+        record = self.art.record(asset)
+        entry = self.art.entries(asset)[0]
+        words = copper_canvas.style("copper-canvas", self.art)
+        painted = dict(target=asset, object=asset, style="copper-canvas",
+                       rules=copper_canvas.recorded_rules(entry, words, self.art))
+        before, _, _ = copper_canvas.build(entry, self.library, self.sources, words, self.art)
+        record["art_direction"] = dict(reversed(record["art_direction"].items()))
+        path.write_text(art_descriptions.dump(record), encoding="utf-8")
+        after, _, _ = copper_canvas.build(entry, self.library, self.sources, words, self.art)
+        self.assertNotEqual(before.name(), after.name())
+        self.assertEqual(self.art.stale(painted), ["descriptions/t/block/loam.json"])
+        self.generate(Caller(), target=[asset], refresh=True)
+        self.run_quiet(art_descriptions.accept, args(target=asset), self.art)
+        accepted = self.art.record(asset)
+        self.assertEqual(list(accepted["art_direction"]), list(record["art_direction"]))
+        self.generate(Caller(), target=[asset], refresh=True)
+        self.run_quiet(art_descriptions.accept, args(target=asset, overwrite_edits=True), self.art)
+        self.assertEqual(self.art.stale(painted), [])
+
+    def test_old_direction_hashes_still_detect_reordering_and_respect_alone(self):
+        asset = "minecraft:block/dirt"
+        path = self.art.record_path(asset)
+        path.parent.mkdir(parents=True, exist_ok=True)
+        # Freeze the original key order here so later artwork edits don't change this regression.
+        fields = ("composition", "palette", "details", "character", "surface_rhythm", "accenting")
+        record = dict(asset=asset, identity="Dirt.", materials=["soil"], family="terrain.soil",
+                      faces={asset: {"direction": "Scattered pebbles."}},
+                      art_direction={key: key.replace("_", " ") for key in fields})
+        path.write_text(art_descriptions.dump(record), encoding="utf-8")
+        legacy = sha({key: record[key] for key in ("identity", "art_direction", "materials", "family")})
+        words = copper_canvas.style("copper-canvas", self.art)
+        entry = self.art.entries(asset)[0]
+        rules = copper_canvas.recorded_rules(entry, words, self.art)
+        source = "descriptions/minecraft/block/dirt.json"
+        self.assertIn(["object", source, legacy], rules)
+        painted = dict(target=asset, object=asset, style="copper-canvas", rules=rules)
+        self.assertEqual(self.art.stale(painted), [])
+        record["art_direction"] = dict(reversed(record["art_direction"].items()))
+        path.write_text(art_descriptions.dump(record), encoding="utf-8")
+        self.assertEqual(self.art.stale(painted), [source])
+        record["faces"][asset]["alone"] = True
+        path.write_text(art_descriptions.dump(record), encoding="utf-8")
+        painted["rules"] = copper_canvas.recorded_rules(entry, words, self.art)
+        record["art_direction"] = dict(reversed(record["art_direction"].items()))
+        path.write_text(art_descriptions.dump(record), encoding="utf-8")
+        self.assertEqual(self.art.stale(painted), [])
+
+    def test_checkout_newlines_do_not_invalidate_styles_or_hide_other_changes(self):
+        target = "t:block/loam"
+        self.generate(Caller(), target=[target])
+        entry = self.art.entries(target)[0]
+        path = self.art.layer_path("styles", "copper-canvas")
+        relative = "styles/copper-canvas.json"
+        lf = path.read_bytes().replace(b"\r\n", b"\n")
+        crlf = lf.replace(b"\n", b"\r\n")
+        self.assertNotEqual(lf, crlf)
+        for original, checkout in ((lf, crlf), (crlf, lf)):
+            path.write_bytes(original)
+            words = copper_canvas.style("copper-canvas", self.art)
+            rules = copper_canvas.recorded_rules(entry, words, self.art)
+            self.assertIn(["style", relative, sha(original)], rules)
+            record = dict(target=target, object=target, style="copper-canvas", rules=rules)
+            path.write_bytes(checkout)
+            self.assertEqual(self.art.stale(record), [])
+            self.assertIn(["style", relative, sha(original)], rules)
+            changed = json.loads(checkout)
+            changed["text"] += " Extra detail."
+            path.write_text(json.dumps(changed), encoding="utf-8")
+            self.assertEqual(self.art.stale(record), [relative])
+            path.write_bytes(checkout)
+            profile = next(rule for rule in rules if rule[0] == "profile")
+            profile[2] = "0" * 64
+            self.assertEqual(self.art.stale(record), [profile[1]])
 
     def test_a_shared_rule_change_lists_and_flags_dependents_without_repainting(self):
         self.generate(Caller(), target=["t:block/gate", "t:block/loam"])
@@ -208,21 +362,102 @@ class DescriptionsTest(unittest.TestCase):
         self.assertIn("stale: t:block/loam: painted before a change to materials/soil.json", out)
         self.assertEqual(code, 0)
 
-    def test_failures_are_isolated_and_a_rerun_resumes(self):
+    def test_failures_are_isolated_and_an_unknown_outcome_needs_reconciliation(self):
         code, out = self.generate(Caller(fail={"t:block/gate"}), target=["t:block/gate", "t:block/loam"])
         self.assertEqual(code, 1)
         self.assertIn("failed t:block/gate", out)
+        self.assertIn("2 request(s) attempted", out)
         self.assertIsNone(self.art.record("t:block/gate"))
         self.assertIsNotNone(self.art.record("t:block/loam"))
         caller = Caller()
+        code, out = self.generate(caller, target=["t:block/gate", "t:block/loam"])
+        self.assertEqual((code, caller.calls), (1, []))
+        self.assertIn("Unfinished description", out)
+        pending, = (self.library.root / "jobs/descriptions").glob("*.jsonl")
+        self.assertEqual(json.loads(pending.read_text())["target"], "t:block/gate")
+        pending.rename(pending.with_suffix(".reconciled"))  # simulated manual usage review
         self.generate(caller, target=["t:block/gate", "t:block/loam"])
         self.assertEqual(caller.calls, ["t:block/gate"])
+
+    def test_a_second_worker_and_a_repeat_refresh_cannot_replace_a_proposal(self):
+        target = ["t:block/loam"]
+        self.generate(Caller(), target=target)
+        proposal = self.art.record_path(target[0]).with_suffix(".proposed.json")
+        other = Caller()
+
+        def first(*params):
+            code, out = self.generate(other, target=target, refresh=True)
+            self.assertEqual((code, other.calls), (1, []))
+            self.assertIn("Unfinished description", out)
+            return Caller()(*params)
+
+        self.assertEqual(self.generate(first, target=target, refresh=True)[0], 0)
+        proposal.write_text("keep this draft")
+        code, out = self.generate(other, target=target, refresh=True)
+        self.assertEqual((code, other.calls), (1, []))
+        self.assertIn("proposal already exists", out)
+        self.assertEqual(proposal.read_text(), "keep this draft")
+
+    def test_a_proposal_that_appears_during_the_request_survives(self):
+        target = ["t:block/loam"]
+        self.generate(Caller(), target=target)
+        proposal = self.art.record_path(target[0]).with_suffix(".proposed.json")
+
+        def race(*params):
+            proposal.write_text("another draft")
+            return Caller()(*params)
+
+        self.assertEqual(self.generate(race, target=target, refresh=True)[0], 1)
+        self.assertEqual(proposal.read_text(), "another draft")
+        pending, = (self.library.root / "jobs/descriptions").glob("*.jsonl")
+        self.assertEqual(json.loads(pending.read_text().splitlines()[1])["output"], answer(target[0]))
 
     def test_dry_run_counts_and_estimates_without_calls(self):
         caller = Caller()
         code, out = self.generate(caller, target=["t:block/gate", "t:block/loam"], dry_run=True)
         self.assertEqual((code, caller.calls), (0, []))
         self.assertIn("would make 2 text request(s)", out)
+
+    def test_nonpositive_limits_make_no_call_and_default_submits_one_even_with_workers(self):
+        caller = Caller()
+        targets = ["t:block/gate", "t:block/loam"]
+        for limit in (0, -1):
+            code, _ = self.generate(caller, target=targets, max_calls=limit)
+            self.assertEqual((code, caller.calls), (0, []))
+            self.assertFalse((self.library.root / "ledger.jsonl").exists())
+        with mock.patch.object(art_descriptions, "generate") as generate:
+            art_descriptions.main(["generate", "--target", *targets, "--workers", "4"])
+        parsed = generate.call_args.args[0]
+        self.assertEqual(parsed.max_calls, 1)
+        self.run_quiet(art_descriptions.generate, parsed, self.art, self.sources, self.library, caller)
+        self.assertEqual(caller.calls, targets[:1])
+
+    def test_paid_call_is_recorded_before_local_conversion_failure(self):
+        with mock.patch.object(art_descriptions, "to_record", side_effect=ValueError("invalid record")):
+            code, out = self.generate(Caller(), target=["t:block/loam"])
+        self.assertEqual(code, 1)
+        self.assertIn("1 request(s)", out)
+        cost, count = self.library.spent()
+        self.assertGreater(cost, 0)
+        self.assertEqual(count, 1)
+        self.assertIsNone(self.art.record("t:block/loam"))
+        next_caller = Caller()
+        self.assertEqual(self.generate(next_caller, target=["t:block/loam"])[0], 1)
+        self.assertEqual(next_caller.calls, [])
+        pending, = (self.library.root / "jobs/descriptions").glob("*.jsonl")
+        self.assertEqual(json.loads(pending.read_text().splitlines()[1])["output"], answer("t:block/loam"))
+
+    def test_http_error_omits_provider_body_and_malformed_answer_keeps_usage(self):
+        http = mock.Mock()
+        response = http.post.return_value
+        response.status_code, response.text = 401, "private detail"
+        with mock.patch.dict("sys.modules", requests=http):
+            with self.assertRaises(RuntimeError) as error:
+                art_descriptions.call("test", "", [], {}, "dummy")
+            self.assertNotIn("private detail", str(error.exception))
+            response.status_code = 200
+            response.json.return_value = {"usage": {"output_tokens": 2}, "output": []}
+            self.assertEqual(art_descriptions.call("test", "", [], {}, "dummy"), (None, {"output_tokens": 2}))
 
     def test_validation_reports_bad_references_and_double_owners(self):
         self.generate(Caller(), target=["t:block/gate", "t:block/loam"])
@@ -234,6 +469,21 @@ class DescriptionsTest(unittest.TestCase):
         problems = "\n".join(self.art.validate(self.sources))
         self.assertIn("unknown material unobtainium", problems)
         self.assertIn("t:block/gate_top is owned by t:block/gate, t:block/loam", problems)
+
+
+class CreaturePartsTest(unittest.TestCase):
+    def test_a_creature_skin_must_describe_every_painted_part(self):
+        import art_descriptions
+        from art.descriptions import Art
+        art = Art(copper_canvas.ART)
+        owned = [{"texture": "minecraft:entity/villager/profession/cleric",
+                  "model_boxes": [{"part": "hat", "box_uv_whd": [32, 0, 8, 10, 8]}, {"part": "robe", "box_uv_whd": [0, 38, 8, 20, 6]}]}]
+        parts = art_descriptions.creature_parts(owned)
+        self.assertEqual(parts, ["hat", "robe"])
+        made = art_descriptions.schema(art, ["minecraft:entity/villager/profession/cleric"], parts)
+        self.assertEqual(made["properties"]["creature_parts"]["required"], ["hat", "robe"])
+        self.assertIn("creature_parts", made["required"])
+        self.assertIsNone(art_descriptions.creature_parts([{"texture": "minecraft:block/stone"}]))
 
 
 if __name__ == "__main__":

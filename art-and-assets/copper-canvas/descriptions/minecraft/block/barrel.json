@@ -1,0 +1,70 @@
+{
+  "asset": "minecraft:block/barrel",
+  "name": "Barrel",
+  "family": "architecture.furnishing",
+  "materials": [
+    "honey_oak",
+    "forged_iron"
+  ],
+  "identity": "A wooden barrel, seen as a compact round cask with a strapped side, a flat closed lid, a flat closed base, and an open-lid state with a dark circular mouth at the center. The side texture wraps vertical staves around the body, while the top and bottom are square-cropped faces with the barrel’s rim kept centered.",
+  "art_direction": {
+    "composition": "Paint it as a stout hand-made cask of warm timber planks bound by dark iron hoops, with the open version reading as the same vessel lifted at the top to reveal a recessed interior. Keep the silhouette simple and work the form with bold stave divisions, clean rim geometry, and restrained wear on touch points.",
+    "palette": "Warm honey brown boards against deep charcoal iron bands, with slightly darker seams and a muted brown interior for the open mouth. Use a few subdued highlights to suggest planed wood and rubbed metal without bright gloss.",
+    "details": "The side face should show alternating vertical stave sections broken by two thick horizontal iron hoops, with a small lighter patch of worn wood near one side. The closed top and bottom should be mostly plain timber with subtle plank variation and a square wooden frame around the edges, while the open top should replace the center with a dark circular opening and keep the rim as a simple wooden ring.",
+    "character": "Solid, practical, and a little old-fashioned, like a well-used storage barrel from a workshop or dockside shed. It should feel sturdy and serviceable rather than ornate.",
+    "wear": "Add only light scuffs and softened edges where hands would grip and where the hoops press into the wood.",
+    "metal": "Keep the hoops matte and dark, with crisp edges and no extra fittings or rivets beyond what the sprite implies."
+  },
+  "preserve": [
+    "Closed barrel form with a square-cropped top and bottom textures and a wrapped side texture.",
+    "Two horizontal iron hoops crossing the side face.",
+    "Open state must keep the same outer rim and show a centered circular opening.",
+    "No added spout, lid hinge, latch, handle, or extra hardware."
+  ],
+  "avoid": [
+    "Decorative carving, labels, text, or painted symbols.",
+    "Extra openings, ports, taps, or metal bands beyond the two hoops.",
+    "Perspective, background scene, or cast shadow outside the object."
+  ],
+  "faces": {
+    "minecraft:block/barrel_bottom": {
+      "part": "base face",
+      "direction": "A square timber base with softly varied wooden boards and a slightly darker perimeter frame, read as the underside of the cask."
+    },
+    "minecraft:block/barrel_side": {
+      "part": "stave body",
+      "direction": "Vertical wooden staves in warm brown running top to bottom, crossed by two thick dark iron hoops with one lighter worn patch in the wood."
+    },
+    "minecraft:block/barrel_top": {
+      "part": "closed lid",
+      "direction": "A flat wooden top of broad planks with subtle tonal variation and a simple square rim, no opening visible."
+    },
+    "minecraft:block/barrel_top_open": {
+      "part": "open lid",
+      "direction": "A wooden rim around a dark circular mouth, with the center sunk into a deep interior opening and the surrounding boards kept plain."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "0b640528d312231c365c0c6d95189b210ca7a51ce8b12d61183642b8da74508e",
+    "suggested_materials": [
+      "aged_oak"
+    ],
+    "generated": {
+      "family": "17837a35074f38e88a6859f21b9b105f5018f21b9c7dc14030f62dc2ee160480",
+      "materials": "367af44cb9404f41c0a1940bc98372f3b5b7425f1174b9fa03313553f4ffc07b",
+      "identity": "45806fdfd22acd681d0881c8153b00e7b2aa1b5cd3c7bbdea9dd9bbc363c61d1",
+      "art_direction": "53595c845071a22e863dbb9302b9289029daf3bf7dde8f946597de9e32de3601",
+      "preserve": "b623db1e0757cee05c2a5e46d3345d287e41f19896840a26cde48afa1d2add75",
+      "avoid": "32871b0fe8bb7dd6688b67c751ea54bec17e9e7cdf775dda3e3d58effae09553",
+      "faces": "07b3c80048241ca1d60cedeec9984c390607828a6e56642654117af4f0a1c920",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

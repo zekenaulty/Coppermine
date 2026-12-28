@@ -1,0 +1,60 @@
+{
+  "asset": "minecraft:entity/illager/vex",
+  "name": "Vex",
+  "family": "creatures.monsters",
+  "materials": [
+    "stone",
+    "glass",
+    "organic"
+  ],
+  "identity": "A tiny vex spirit with a squared head, narrow torso, two slim arms and a separate lower body, plus two pale side wings that read as translucent blades. The face keeps the game's small eyes and mouth placement, and the wings remain set off to the sides as the creature's recognizable silhouette.",
+  "art_direction": {
+    "composition": "Paint it as a compact hovering imp in cool blue-grey planes, with hard angular shading and a faintly spectral finish. Keep the body parts crisp and readable, while the wings stay lighter and more translucent than the torso.",
+    "palette": "Muted slate-blue, blue-grey and pale icy highlights, with a few nearly white wing accents and darker inked folds in the recesses.",
+    "details": "Use small faceted shapes and broken contour strokes to suggest sharp cheek planes, thin arms and a compact chest. The wings should look airy and bright against the darker body, with soft pale gradients rather than dense fill.",
+    "character": "Restless, sharp-edged and ghostlike, more darting blade than flesh, with a wary little expression.",
+    "silhouette": "Preserve the separated wing shapes and the narrow, hovering body so it remains instantly read as a vex.",
+    "surface": "Keep the surfaces smooth and cool, with only modest mottling and no heavy creature texture."
+  },
+  "preserve": [
+    "Small square head with the face details kept in the same place.",
+    "Slim separate arms and compact torso proportions.",
+    "Two pale wings offset to the sides, not merged into the body.",
+    "Lower body / skirt-like second torso section staying distinct from the upper body.",
+    "Overall hovering, airborne read and narrow vex silhouette."
+  ],
+  "avoid": [
+    "Do not add clothing, weapons, or extra appendages.",
+    "Do not make the wings leathery, feathered, or fully opaque.",
+    "Do not change the creature into a larger humanoid shape."
+  ],
+  "faces": {
+    "minecraft:entity/illager/vex": {
+      "part": "head",
+      "direction": "A small cube head in cool blue-grey stone-like planes, with the face details laid out on the front and softer side planes wrapping around the edges. By part: head: Small vex head, square and stern, painted in layered blue-grey planes with the face kept centered and readable; right arm: Thin floating right arm, a narrow angular limb with cool blue-grey shading and a tiny hand block; left arm: Thin floating left arm, similarly narrow and faceted, but slightly greener in tone than the right arm; body: Upper torso block, compact and hovering, with darker side planes and a lighter front plane to suggest a small chest; left wing + right wing: Two pale spectral wings, slim translucent blades with bright near-white highlights and light blue-grey shadows; body 2: Lower torso or skirt-like section, darker and broader than the upper body, finishing the creature's hovering shape."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "c2d253cab0336c46a5067ca5331027fceec8762b5572abe19771ea201188c906",
+    "suggested_materials": [
+      "none"
+    ],
+    "generated": {
+      "family": "e5f8ce66c0d19993ab67e25ae679d3c9b92c2316490b7370b577fd016e8489f1",
+      "materials": "1535b911c5030822cb9a395512ab6ae87d91df068705c4ef00323a638b86f0f0",
+      "identity": "7b18f8f0a930cfd73f43e13745def494f0c5e3f98002aed84321085c5244bf10",
+      "art_direction": "5feb11fd45f96eb0c8985e43e2b403d2cf3bc6d7db257a8ebdc7f9feffdf419f",
+      "preserve": "e4af224c7343b822894e06489c6a7fa56be6ead0b5cb2d30170132d37517c00f",
+      "avoid": "37b4e6405e0856b3a8b2404ae607ac8eae0188e4e4f783b80eb86477d4d15834",
+      "faces": "542caeb964490ebbee673d30ca2c9c8f9f3aefdc36704690a1ce797cb82cf91c",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

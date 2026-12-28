@@ -1,0 +1,58 @@
+{
+  "asset": "minecraft:item/empty_armor_slot_shield",
+  "name": "Empty Armor Slot Shield",
+  "family": "items.goods",
+  "materials": [
+    "iron",
+    "leather"
+  ],
+  "identity": "An empty shield-slot icon: a simple shield silhouette with a squared top, broad shoulders, tapered lower body, and a small centered lower notch. It reads as a UI placeholder rather than a usable shield, with the middle kept open/empty.",
+  "art_direction": {
+    "composition": "Front-on inventory icon, centered and symmetrical, with a flat shield outline and transparent interior. The form is kept compact and readable, with the top tab, shoulder flare, side edges, and bottom point all clearly separated.",
+    "palette": "Cool iron-grey framing with muted brown leather insets, lit by soft neutral highlights and deeper blue-grey shadows. Keep the empty space visually dominant so the icon still reads as a vacant equipment slot.",
+    "details": "Paint the shield frame as a tidy forged-iron outline with a restrained leather body inside, using angular facets and small worn edges. Preserve the icon’s cut-out center, squared crown, broad upper corners, and the small lower central bite in the silhouette.",
+    "character": "A utilitarian workshop placeholder: sturdy, plain, and slightly mechanical rather than heroic. It should feel like a cleaned-up equipment marker in a clockwork interface.",
+    "shape_clarity": "Keep the shield’s silhouette crisp against transparency, with no added emblems, bosses, straps, or ornamental hardware.",
+    "surface_treatment": "Use subtle hand-painted shading only on the visible shield material; the empty interior remains fully transparent."
+  },
+  "preserve": [
+    "Single shield-slot icon with transparent background.",
+    "Squared top tab, broad shoulders, tapered lower body, and a small centered notch at the bottom.",
+    "Front-on, symmetrical silhouette and empty center.",
+    "No extra markings, hardware, handle, or emblem."
+  ],
+  "avoid": [
+    "Do not turn it into a full shield item or a decorated crest.",
+    "Do not add texture where the icon is meant to be empty/transparent.",
+    "Do not add perspective, glow, text, or border frame."
+  ],
+  "faces": {
+    "minecraft:item/empty_armor_slot_shield": {
+      "part": "inventory icon silhouette",
+      "direction": "A centered shield outline with a squared crown, wide shoulders, and a small lower-center notch, enclosing a transparent empty middle. The visible material reads as a plain iron-edged shield shape with a subdued leather body, not a detailed object face."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The original sprite is a UI placeholder silhouette rather than a physical in-world object; the exact material impression is interpretive."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "a928ed56b1c7a9b203e0374c30a98c00c5bcf1026e4aadc94c4c8a0006d40bb7",
+    "suggested_materials": [],
+    "generated": {
+      "family": "8142ae713c28a08935652aaa62d5eb50946115cd67cc060f8a40bb7a3c0d728c",
+      "materials": "d93e931457f734059f80f56cba0a45cc158482661b026234a06408b903c8f831",
+      "identity": "040fc7b2784fd4c229831c1945b6fd00df4a82e9b07c75573d59804d9e481bf5",
+      "art_direction": "72a7539447ac9c1ed4a051e6bb0225bf55c398f8e0d89f5cc297e6052c476bb0",
+      "preserve": "64eef443188fe2db992715b5a18d297ccf2f6bb164242e8d18dce5ff236ddba8",
+      "avoid": "f6c9b6302af22c6f855a7c123167a01c81b162bcb51531b2fa2f7e98447d644a",
+      "faces": "8e700af0580259bff7ca4a6e5a409d38309374926b4cfdf8e5c2a0d2b8cb8092",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "fea0fada70c2cf69cceef054e2bb063a5451bb6c48f6855512a15405b3e0da4b"
+    }
+  }
+}

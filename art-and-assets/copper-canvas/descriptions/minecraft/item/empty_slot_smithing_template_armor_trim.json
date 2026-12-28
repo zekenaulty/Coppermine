@@ -1,0 +1,54 @@
+{
+  "asset": "minecraft:item/empty_slot_smithing_template_armor_trim",
+  "name": "Empty Slot Smithing Template Armor Trim",
+  "family": "items.goods",
+  "materials": [
+    "paper"
+  ],
+  "identity": "An empty smithing template for armor trim, shown as a single cut-out item silhouette with a large central body, a stepped pointed top, and a narrower lower extension. It has no internal markings or visible opening; the transparent background is part of the sprite.",
+  "art_direction": {
+    "composition": "Paint it as a flat parchment-like template with a crisp cut edge and a clean, readable silhouette. Keep the whole interior a simple single-surface fill with only subtle tonal variation, so the shape itself does the recognition work.",
+    "palette": "Cream parchment with soft beige and warm tan shading, plus a small amount of darker edge ink for the outline and cut facets.",
+    "details": "Use a few angular shadow shapes to suggest the layered, cut-paper form of the template without adding symbols or text. The finish should feel like a crafted pattern card, tidy and slightly worn at the edges.",
+    "character": "A precise, ceremonial blank template with a handcrafted workshop feel, like an unlabeled pattern piece kept ready on a bench.",
+    "edge_treatment": "Sharpen the stepped contour so the top and lower point read instantly at inventory size.",
+    "surface": "Keep the center mostly calm and uncluttered, with only soft pigment variation and faint paper fibre."
+  },
+  "preserve": [
+    "Single item silhouette only, with transparent background around it.",
+    "Stepped upper outline and the narrower lower taper as part of the recognisable shape.",
+    "No added ports, sockets, trim symbols, letters, or other functional markings."
+  ],
+  "avoid": [
+    "Do not turn it into a frame, plaque, or book-like object.",
+    "Do not add metallic sheen, gems, or engraved decoration.",
+    "Do not fill the background or create a scene."
+  ],
+  "faces": {
+    "minecraft:item/empty_slot_smithing_template_armor_trim": {
+      "part": "inventory icon",
+      "direction": "A single cut-out parchment template silhouette with a broad central mass, stepped shoulders, a pointed top, and a tapered lower tail. The sprite is empty inside except for flat shading and a crisp edge, with no text or emblem."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "46187d1b5b97b3efdf4d25efd2af0c2549d356818caee664fb14d0505a2ff885",
+    "suggested_materials": [],
+    "generated": {
+      "family": "8142ae713c28a08935652aaa62d5eb50946115cd67cc060f8a40bb7a3c0d728c",
+      "materials": "fab0ace1197b9531dd90046bc86a76a0e185fd1d93ec849c30825ecd245d8f12",
+      "identity": "9c5d997dd5ba9851470dff75000f7e4a15c20350b48a0dca6f7a837b77811cb4",
+      "art_direction": "2592252131e1facd7ac1aa56ca6b18ad71adf09b364db987662e1c7382032d72",
+      "preserve": "e667beb46c7910bc5d468382eff77042d272cf262ec4f6e11e3217c91156e7a1",
+      "avoid": "4f13a95379092ce0bce6232bbdfe40405c67edb9f92188e155c5212552047765",
+      "faces": "dd323e716fb2fd3877ddb8d539dd1e523edc8d2ec1134abdf3612d0157cf8670",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

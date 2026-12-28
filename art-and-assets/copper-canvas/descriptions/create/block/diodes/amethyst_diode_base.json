@@ -1,0 +1,58 @@
+{
+  "asset": "create:block/diodes/amethyst_diode_base",
+  "name": "Amethyst Diode Base",
+  "family": "machinery.create",
+  "materials": [
+    "andesite_alloy",
+    "brass",
+    "crystal"
+  ],
+  "identity": "A compact create diode base with a low grey circuit body and a centered warm amethyst core, framed by purple side housings. It reads as a flat mechanical component laid horizontally, with the clear functional face kept simple and symmetrical.",
+  "art_direction": {
+    "composition": "Keep the block as a squat, centered machine tile with a broad grey top and bottom band, a square middle core, and matching vertical purple side panels. The silhouette should stay clean and blocky, with the core visually anchored between the two side housings.",
+    "palette": "Cool pale grey for the chassis, muted violet for the side assemblies, and luminous amber-violet tones for the center. Use restrained contrast: dark seams, bright highlights on the core, and soft midtones across the metal.",
+    "details": "The central square should feel like a faceted amethyst lens or diode heart, glowing softly but not spilling light beyond the block. The side columns stay mechanically simple and evenly lit, with crisp edges and a few worn metallic accents at their inner borders.",
+    "character": "Neat, technical, and slightly jewel-like, as if a precision clockwork component has been built around a mineral heart. It should feel refined rather than ornate, with a measured industrial elegance.",
+    "surface_treatment": "Use flat, orthographic shading with chunky facets and tiny wear marks only on edges and seams.",
+    "center_read": "Make the middle element the clear focal point, brighter and more saturated than the surrounding chassis."
+  },
+  "preserve": [
+    "A single square diode base block with one centered core area.",
+    "Grey top and bottom bands spanning the full width.",
+    "Purple side housings on both left and right edges.",
+    "A symmetrical, front-facing mechanical silhouette with no extra openings or fittings."
+  ],
+  "avoid": [
+    "Adding knobs, ports, vents, or cutouts not present in the sprite.",
+    "Turning the side housings into separate loose parts or changing the block into a taller device."
+  ],
+  "faces": {
+    "create:block/diodes/amethyst_diode_base": {
+      "part": "entire diode base tile",
+      "direction": "A flat square circuit base with a pale grey band across the top and bottom, purple vertical housings on both sides, and a centered amber-amethyst square core with softly faceted shading. The sprite shows no openings, fire, or glass, only the mechanical body and glowing mineral center."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "b0e72b860691f213bbeb7660ccddb1e0d9ee5b865cf349fbe3d3172868f1731f",
+    "suggested_materials": [
+      "amethyst"
+    ],
+    "generated": {
+      "family": "61fc734af76956d332587ffa16d1e4a9541cfec0fa2f5eff9505e5b03370f584",
+      "materials": "348fed64a6fb4df085065ad3d9345111114ed6891224ac3368404ffc2ae94488",
+      "identity": "d9db8894ebd20a6724cd7ac5a1659263b3a3fdd846d8bea79340f20f7c33feae",
+      "art_direction": "7eab6f9f49e653dd5623c8faed18c6aa7744c9c9384f1fd62b21131fd28c12d9",
+      "preserve": "6bc64107be6262b3e524dc30863ffb62c7c01bd2fb9d8902f388a9ab5053048c",
+      "avoid": "1fa29985b11c6c503ce043dec10893b0f63d6308a78e951cca8f70d74085cf4d",
+      "faces": "6d836cfc910a7ceddef0fb8f856db69c17206ab2c0b9d18771bcfdcaca7558ae",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

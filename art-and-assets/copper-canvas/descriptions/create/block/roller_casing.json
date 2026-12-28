@@ -1,0 +1,58 @@
+{
+  "asset": "create:block/roller_casing",
+  "name": "Roller Casing",
+  "family": "machinery.create",
+  "materials": [
+    "forged_iron",
+    "honey_oak",
+    "andesite_alloy",
+    "slate"
+  ],
+  "identity": "A square industrial roller casing: a metal-framed block with plank faces on two sides and darker mechanical panels on the other two, read as a sturdy Create machine housing. Its silhouette is a plain cube with a reinforced border and no extra openings.",
+  "art_direction": {
+    "composition": "Strong rectangular frame around inset panels, with alternating wood and metal faces to suggest an assembled machine block. Keep the framing symmetrical and the panel divisions crisp and readable at a glance.",
+    "palette": "Cool grey alloy and iron with warm brown timber panels, plus a subdued bluish-grey mechanical face. Use modest contrast, with brighter worn edges on the frame and darker recesses in joints.",
+    "details": "The framed edge should feel chamfered and riveted, while the wooden panels stay flatly boarded and the darker machine panels read as layered plates. Preserve the clear two-by-two face logic: wood on one pair of opposite faces, machinery on the other pair, all flush and square.",
+    "character": "Sturdy, utilitarian, and slightly worn from repeated contact, like a compact workshop housing built to take pressure. It should feel engineered rather than decorative.",
+    "surface_wear": "Add soft polishing on touch points and tiny chips at corners, but keep the block clean and legible.",
+    "mechanical_mood": "Let the darker faces suggest dense internal mechanism with simple stacked plates rather than exposed parts."
+  },
+  "preserve": [
+    "Cube-like roller casing silhouette with a continuous square metal frame.",
+    "Opposed wooden plank faces and opposed darker mechanical faces as laid out in the sprite.",
+    "No openings, handles, ports, hinges, or protruding fittings."
+  ],
+  "avoid": [
+    "Do not turn any face into a window, grille, or vent.",
+    "Do not add pipes, bolts that break the silhouette, or unrelated symbols."
+  ],
+  "faces": {
+    "create:block/roller_casing": {
+      "part": "wooden casing face",
+      "direction": "A framed square of vertical honey-oak planks fills the panel, with dark seams between boards and a pale metal border around the edge."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The darker faces may represent metal plates or a shadowed mechanical core; keep them read as solid, not hollow."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "137932b7f6801d57c175b5b92ca68ab96690c8966bf9edf70df26f077bc20314",
+    "suggested_materials": [],
+    "generated": {
+      "family": "61fc734af76956d332587ffa16d1e4a9541cfec0fa2f5eff9505e5b03370f584",
+      "materials": "37345f7dcf56fab2f4e1cc0c75d5a808d1b4e5c4569252bdbd7e4b878f0ed58d",
+      "identity": "491da0865f3d3aa17fb5bf30f8e3012280cac76b73183841ae3e9e785a2c3df1",
+      "art_direction": "4265aa8d8a4256180c0ef2e644fde614dfab250cf94b7e25332115696fb11a4c",
+      "preserve": "90bf264070b280b86214c759ea3ac1b31e455145a4c72162270c6f5d2d3b6223",
+      "avoid": "b3d9d4529285b2ecb593c2b84e168223d44b6fc5702da551f64567d76027a365",
+      "faces": "f4a135562a102d1da44cb93bbdbb7a4ac27a4f1c6863f55c98e680a9074032d8",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "70c88cb11b42d7e47e9994c7748ebcd911c56d88e3eabbeeccf10c3812a9bd4f"
+    }
+  }
+}

@@ -1,0 +1,58 @@
+{
+  "asset": "coppermine:block/conduit_hallmark",
+  "name": "Conduit Hallmark",
+  "family": "machinery.create",
+  "materials": [
+    "brass",
+    "copper",
+    "glass"
+  ],
+  "identity": "The conduit's hallmark: a square maker's plate on the remote conduit's faces, bearing a brass hook-shaped glyph that curls around a turquoise conduit line. The line runs from the glyph's centre out to the plate's right edge. The same face serves north and south.",
+  "art_direction": {
+    "composition": "A square plate on a dark navy ground. A brass glyph like a hooked C opens toward the right: its stroke runs along the top, down the left and along the bottom, about two texels wide. In its centre a bright turquoise core, palest at its left end, continues as a turquoise bar to the plate's right edge. Keep every part in the game's positions.",
+    "palette": "Deep navy for the ground, warm pale brass for the glyph and the plate's left and top rim, copper for the right and bottom rim, and turquoise for the conduit line, whitest where it starts.",
+    "details": "A two-texel frame: brass along the left and top, copper along the right and bottom, with dark corners. The glyph's ends taper. The turquoise bar sits level across the middle, a little below centre.",
+    "character": "A maker's stamp struck into enamel: crisp, flat and bold, readable at a glance.",
+    "surface_treatment": "Polished brass and copper with sharp inked edges; the navy ground and the turquoise line as smooth glossy enamel.",
+    "silhouette": "A full square plate, edge to edge, with the glyph and the line inside it."
+  },
+  "preserve": [
+    "The hooked brass glyph opening to the right, around the turquoise core.",
+    "The turquoise line running from the core to the right edge.",
+    "Brass rim on the left and top, copper on the right and bottom, navy ground."
+  ],
+  "avoid": [
+    "Do not paint a round medallion, a gem or a ring: the emblem is a hooked glyph and a line.",
+    "Do not add text, screws or new fittings.",
+    "Do not move the turquoise line off the middle row."
+  ],
+  "faces": {
+    "coppermine:block/conduit_hallmark": {
+      "part": "north and south",
+      "direction": "The whole plate face: its brass and copper frame, the navy ground, the brass hooked glyph and the turquoise line running to the right edge."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "5bd9d6e99e577d19c8805a5f1edf29fc8b824c061ba32ffb91d31fbc4f28badf",
+    "suggested_materials": [
+      "enameled_brass"
+    ],
+    "generated": {
+      "family": "61fc734af76956d332587ffa16d1e4a9541cfec0fa2f5eff9505e5b03370f584",
+      "materials": "63449d8b904533155e80457b7d03e9448c1b1a75dfa06974bf9104deba700763",
+      "identity": "3a98a0cb62d7fd373b397a3ed2ab3cc40fe42f25bf878af58de992a1af59d580",
+      "art_direction": "2913d0fc21e72f1fd969b523c03f6062e44f1b6c20a16ef390b3211d3f6db5b1",
+      "preserve": "d43d8caf83818d225b6b3a083216f2f08a08c17cb7a70fb4408277fbab31bad8",
+      "avoid": "0250ef891c1ac2af0adbf90c4fee942e6b2f35ce84e144478b5601f8595924e8",
+      "faces": "b967b4138869e9dc677fd32206790d12cc1ecbbda412f57f12a251c649e46dcf",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "5239f8c5308e9e01c53b9bc0fdfc07130998d71c69e5d2c0c039c7b0018809b7"
+    }
+  }
+}

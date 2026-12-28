@@ -1,0 +1,66 @@
+{
+  "asset": "minecraft:entity/piglin/zombified_piglin",
+  "name": "Zombified Piglin",
+  "family": "creatures.monsters",
+  "materials": [
+    "skin",
+    "bone",
+    "leather",
+    "organic",
+    "wool"
+  ],
+  "identity": "A zombified piglin skin, shown as a flat unfolded humanoid with head, torso, two arms, two legs, snout pieces, ears, and a ragged cloak draped over the upper back and shoulders. Its silhouette must still read as the undead piglin with broad pink flesh, gray bony snout details, and dark tattered leg wrappings.",
+  "art_direction": {
+    "composition": "Paint the figure in blunt, block-readable shapes with heavy dark contouring at overlaps and simpler planes on the broad flesh areas. Keep the cloak torn and asymmetrical, with the body and limbs built from warm flesh tones and dry, bruise-darkened shadows.",
+    "palette": "Sallow pink flesh, dusky red bruising, gray-white bone, muted brown wraps, and a few olive-green decay stains. Use restrained contrast and local shadow shapes, with the brightest notes on snout bones and the palest flesh planes.",
+    "details": "The skin should feel dry, undead, and sun-baked rather than wet or bloody, with mottled transitions between pink, red, and gray. Keep the cloak ragged and uneven, and let the leg wrappings read as worn bands with simple stitched or bound seams.",
+    "character": "A feral, scorched undead soldier with a stubborn, brutal presence; more charred relic than shambling corpse. The design should feel ancient, grim, and readable at a glance.",
+    "surface_treatment": "Use broad hand-painted flesh planes with small darker bruises and ash-like grime gathered in creases, especially around the face, ears, shoulders, and wrists.",
+    "cloth_damage": "Make the cloak and wraps look frayed and patchy, with torn edges and slightly different tones where the fabric has worn thin.",
+    "readability": "Preserve the strong distinction between exposed flesh, bone-like snout details, and the darker clothing/wrap areas so the mob remains instantly recognizable."
+  },
+  "preserve": [
+    "Humanoid zombified piglin proportions and unfolded skin layout",
+    "The piglin snout area and bony facial accents",
+    "The large cloak mass over the upper body",
+    "The separate arm and leg pieces with their worn wrap areas",
+    "The asymmetrical, ragged undead look"
+  ],
+  "avoid": [
+    "Adding new armor, weapons, jewelry, or extra facial features",
+    "Turning the cloak into a clean robe or cape with a neat hem",
+    "Making the skin glossy, bloody, or overly monstrous"
+  ],
+  "faces": {
+    "minecraft:entity/piglin/zombified_piglin": {
+      "part": "cloak",
+      "direction": "A large torn cloak draped across the upper back and shoulders, painted in mottled undead flesh-pink with olive and red decay stains, with broad ragged folds and a few dark seam-like shadow breaks. By part: cloak: A ragged cloak piece draped over the upper back and shoulders, mostly pink-fleshed fabric with olive decay stains and torn, uneven folds; head: The main head, a zombified piglin face with sallow pink flesh, bruised red shading, and the piglin snout preserved in a deadened form; head 4: A small bone-like head inset, painted as pale gray-white facial detail with a cool shaded edge; ear: A compact ear piece in muted gray-brown flesh tones, narrow and worn; head 2: The side snout/cheek piece, a reddish-brown undead facial section with bone-like and flesh highlights; head 3: A second small bone-like head inset, matching the other pale facial accent; left ear: The longer ear, painted as stretched pink flesh with red creases and worn highlights; right leg: The right leg, wrapped and darkened with brown bands over pink undead flesh; body: The torso, mostly pink zombified flesh with bruised red and olive decay markings under the cloak; right arm: The right arm, blocky and corpse-pale with red bruising and brown grime in the creases; right pants: The right lower-body wrap, a sparse dark brown banded section with a worn leather-like read; left pants: The left lower-body wrap, matching dark brown banding with patchy coverage; left leg: The left leg, darker and more wrapped, with brown shadowing over exposed undead flesh; left arm: The left arm, pink-red undead flesh with grime-darkened creases and a battered look."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The exact interpretation of the tiny pale face accents is unclear from the source, so treat them as small bone-like highlights rather than prominent features."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "dd8e9497ae6bbb4eed592962ac272c14bc3343008bbfece0b430902e2077c070",
+    "suggested_materials": [
+      "ash",
+      "bone_cloth"
+    ],
+    "generated": {
+      "family": "e5f8ce66c0d19993ab67e25ae679d3c9b92c2316490b7370b577fd016e8489f1",
+      "materials": "dbbd83c34dd2db54bdd13020a991b2d23f7a7e313eb968d0998de38015101035",
+      "identity": "f119898744fd8e62124649ac12a7a07bf9abc8ca0d8d0ba2cb0226db27aae146",
+      "art_direction": "888c0a32a0c05c5ecbcffb1e62f122ec3a85a977db94dadf368c76a31dcf8301",
+      "preserve": "b4f21dade4fe2bb107994b683f276a17702ef5fa7921fde1823c604eef2bc861",
+      "avoid": "020ec5704d06bca5cc95725680f6623b70e282702b26465c87d0745e86312c6a",
+      "faces": "d90ab17cb61575a2626aba3d4806bd882896a348e7074bc7ae786dea6a589278",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "65777ba749bb35a36db3a1173ed7c2d8138deed7e5dc104d6d70c4c07e3075ea"
+    }
+  }
+}

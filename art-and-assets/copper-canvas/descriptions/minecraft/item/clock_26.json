@@ -1,0 +1,61 @@
+{
+  "asset": "minecraft:item/clock_26",
+  "name": "Clock 26",
+  "family": "items.goods",
+  "materials": [
+    "gold",
+    "brass",
+    "iron"
+  ],
+  "identity": "A handheld round clock with a gold/brass bezel and a dark circular face, shown as a single inventory icon with the clockwork face centered inside the ring. The silhouette is a slightly flattened circle with a small brown attachment at the bottom, and the dial reads with a dark upper field, a bright lower half, and a blue indicator segment on the right.",
+  "art_direction": {
+    "composition": "Paint it as a compact ornate timepiece: a warm metallic ring framing the dial, with the face split into dark and sunlit sectors and a small lower mount. Keep the round emblem clear and centered, with the metallic rim doing most of the recognisable work.",
+    "palette": "Rich yellow gold, amber brass, deep charcoal, a muted blue pointer sector, and a few warm brown notes in the lower fitting. Use bright edge highlights on the rim and calmer midtones in the dial for a polished clockwork look.",
+    "details": "Preserve the circular icon shape, the prominent outer rim, the dark upper dial, the bright lower dial, and the blue sector on the right. Keep the small brown bottom attachment and the simple, readable split of light and dark on the face.",
+    "character": "Elegant but utilitarian, like a finely made navigator’s clock from a brass workshop: compact, precise, and slightly worn at the edges.",
+    "surface_treatment": "Use a smooth polished metal rim with a few softened worn spots, and keep the dial flat and graphic rather than glassy.",
+    "lighting": "Let the metallic edge catch the light strongly, while the face stays matte and readable with only small internal highlights."
+  },
+  "preserve": [
+    "Round clock silhouette",
+    "Gold/brass outer rim",
+    "Dark upper face area",
+    "Bright lower face area",
+    "Blue sector on the right side of the dial",
+    "Small brown mount/attachment at the bottom"
+  ],
+  "avoid": [
+    "Adding hands, numerals, or extra markings not visible in the sprite",
+    "Turning the face into a reflective glass lens",
+    "Changing the overall centered, flat inventory-icon composition"
+  ],
+  "faces": {
+    "minecraft:item/clock_26": {
+      "part": "inventory icon face",
+      "direction": "A round brass-and-gold clock with a dark upper dial, bright lower dial, and a blue wedge on the right, all enclosed by a warm metallic rim with a small brown bottom mount."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The small bottom attachment may be a mounting nub or winding detail; keep it understated rather than explicit."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "5ce9470e7216de1cf427bda822bbe459ddf58e508ea95dfef854b13415dbb612",
+    "suggested_materials": [],
+    "generated": {
+      "family": "8142ae713c28a08935652aaa62d5eb50946115cd67cc060f8a40bb7a3c0d728c",
+      "materials": "03d2e830871752aca5da90d80ae2320e49acb8c43e0c1a959bc8d356242a8941",
+      "identity": "c15e8a9dd5d8419271687796664a52026e6b3ecc2cd78a663f1ee5d1fec32be1",
+      "art_direction": "f1eea7523983a929b88a1fb54475e860238626de46294536ddb66bdebf192d6d",
+      "preserve": "8d6e3ae9323d9964f2bffb2033ab113fcaa9c5479c56799be55266a1179b9165",
+      "avoid": "d9590028a31fb06930c6eae17b5a4725df82ee3c3d7d6214e2389c68766b0978",
+      "faces": "44f7e15f6900c6b384a0fc3ebaa5ae8089fa163fb1d1f443321e618e5a1e2eae",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "cd3896573d4c45674ab81313888543268c1320f641461d365ee26daf9c0ad2bf"
+    }
+  }
+}

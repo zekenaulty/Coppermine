@@ -1,0 +1,56 @@
+{
+  "asset": "coppermine:item/armor/boots/damper_1",
+  "name": "Damper 1",
+  "family": "items.wearables",
+  "materials": [
+    "iron"
+  ],
+  "identity": "A single boot-armor damper pad: a tiny 16x16 item icon with two small pale square studs floating apart across a transparent field. It reads as one compact protective boot component, with no other parts, openings, or straps.",
+  "art_direction": {
+    "composition": "Keep the sprite almost entirely empty, with only two small square metal marks placed left and right on the same horizontal line. The design should feel like a minimal boot fitting, balanced and symmetrical, with the rest of the canvas transparent.",
+    "palette": "Use a vivid magenta placeholder-transparent field in the source layout sense, but as art this should resolve to empty alpha around two pale iron squares. The studs themselves should be cool light metal with a touch of warm grey shading.",
+    "details": "Each square is a simple flat metal tile, slightly inset-looking through edge shading but still tiny and blunt. Preserve the wide spacing between the two marks and the clean cutout silhouette.",
+    "character": "Plain, utilitarian, and very small-scale, like a clipped armor fitting or fastening insert. It should feel technical rather than decorative.",
+    "rendering": "Paint the two studs with crisp pixel edges, subtle bevel suggestion, and tiny shaded corners so they read as metal without becoming bulky."
+  },
+  "preserve": [
+    "Two separate small square marks only, positioned left and right at mid-height.",
+    "Large transparent empty space around them.",
+    "No added straps, seams, holes, or central body.",
+    "Overall tiny boot-armor item silhouette and readability."
+  ],
+  "avoid": [
+    "Any extra hardware or ornament.",
+    "Turning the two squares into circles, rivets, or buttons.",
+    "Filling the sprite with a full boot shape or a plate."
+  ],
+  "faces": {
+    "coppermine:item/armor/boots/damper_1": {
+      "part": "the left metal stud of the boot damper, a tiny square fitting",
+      "direction": "front-left mark"
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "070b027c729bcd34d150e733a957b83c8f7f8fa0d8f08a74ff97ea844f9aed08",
+    "suggested_materials": [
+      "pale steel"
+    ],
+    "generated": {
+      "family": "103f7b3004ce74de2560201db235fcfa4ff148c297e21cc9bf2ace145c284740",
+      "materials": "856432cc663923a7e5e5abc4d782bd6060925d6329e1c77787faa31ba9388e6d",
+      "identity": "0bebf2e3d0d11ac0e766e5729cd4616def44ee29d23d58b2a32249dc8bc58646",
+      "art_direction": "2cf10c6c1a56871cd51f38599c35c2980237e56da4c32bd5bf0754c06cac6a96",
+      "preserve": "19ae30d80f619e124ec845477d6c3e0673375081dfe582a81fa5811d55487211",
+      "avoid": "feaf4757507bc25a1eecd1e3091700c844b3cd8bd00334f171c5979949cd3f82",
+      "faces": "c0aea3340f96724df634fb36397fee41220354d44b3ddcf675ebd68f205ba622",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

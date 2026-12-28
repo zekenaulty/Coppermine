@@ -1,0 +1,60 @@
+{
+  "asset": "create:block/copper_backtank",
+  "name": "Copper Backtank",
+  "family": "machinery.create",
+  "materials": [
+    "copper",
+    "iron",
+    "andesite_alloy"
+  ],
+  "identity": "A copper backtank for Create: a rounded vertical tank with a strapped central body, a small top cap, and a narrow lower connector assembly. The silhouette must read as a compact machine reservoir with the visible front body, side seams, and the small shaft/coupler protrusion at the bottom.",
+  "art_direction": {
+    "composition": "Paint it as a warm copper vessel with broad curved plates, darker seam bands, and a few small iron fittings and straps that lock the parts together. Keep the body chunky and symmetrical, with the lower connector and top cap clearly separated from the tank shell.",
+    "palette": "Salmon copper dominates, with peach highlights, muted brown-orange shadow planes, and restrained cool grey iron accents. Use tiny hints of verdigris only in recesses and joints, not as a broad stain.",
+    "details": "The main body should feel like a welded pressure tank: smooth copper faces broken by a few firm panel edges, a central front section, and darker inset seams. Add crisp worn edges on the metal straps and the lower hardware, with small contact-polish and no extra valves, pipes, or vents beyond what the sprite shows.",
+    "character": "Solid, utilitarian, and slightly ornate in the way frontier machinery can be when well-made. It should look heavy, reliable, and hand-finished rather than sleek.",
+    "surface_treatment": "Use broad graphic shadow shapes to separate the curved tank from its fittings, then soften the copper planes with subtle hand-painted variation and fine edge wear.",
+    "metal_language": "Let the iron parts read as functional clamps, brackets, and the bottom connector, while the copper shell stays dominant and uninterrupted."
+  },
+  "preserve": [
+    "Vertical backtank silhouette and overall proportions.",
+    "Distinct top cap and lower connector assembly.",
+    "Visible side seams/straps and the central front body layout.",
+    "No new openings, ports, gauges, or fittings.",
+    "The object must remain recognisably the Create copper backtank."
+  ],
+  "avoid": [
+    "Adding tubes, nozzles, tanks, or extra mechanical attachments.",
+    "Turning the lower connector into a socket or vent.",
+    "Using patterned decoration or embossing that changes the simple industrial read."
+  ],
+  "faces": {
+    "create:block/copper_backtank": {
+      "part": "front body and upper tank shell",
+      "direction": "south and upper body regions; a rounded copper plate field with darker seams, central paneling, and the main highlight bands across the curved face"
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The small bottom-most connector is partly obscured in the reference; keep it compact and mechanical rather than elaborating its exact shape."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "c8d906e422a7f2919c89189737661c70a464ba84fe1abcc306b05592db2d0502",
+    "suggested_materials": [],
+    "generated": {
+      "family": "61fc734af76956d332587ffa16d1e4a9541cfec0fa2f5eff9505e5b03370f584",
+      "materials": "030e266cc1665548ef9c1addb55680f799485f62d571135c852cc5a1d8cbb5be",
+      "identity": "fcc3512da31cf59092636a3c7228d79828dae93ae2f7ab235fa11bd8772be246",
+      "art_direction": "af1a6411291de6333f7418fe6d242f1cf0483e166f484d4e8baf6f92c1b49a96",
+      "preserve": "04504b91bc4e1a405195aa28ae912d824cc2f67d3508e60f1ef0fb945f85d6c5",
+      "avoid": "50a30b6752a1bf5c18285bc6fd098b4cf601ef09725fe5c2f2b33d6823b3e1eb",
+      "faces": "6a34b9e35b3d3b67940eb386bacb401cefb6828e3efb2cb1edca503d7c688c27",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "ef37b89554e6d321ea560e63f33fd2cf0953bac7cdd12e12f22e14cb14558b72"
+    }
+  }
+}

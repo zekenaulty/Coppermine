@@ -1,0 +1,54 @@
+{
+  "asset": "coppermine:item/iron_fines_pile",
+  "name": "Pile of Iron Fines",
+  "family": "items.materials",
+  "materials": [
+    "iron"
+  ],
+  "identity": "A small conical pile of iron fines, shown as a loose heap of granular metal with irregular chunky edges and a low pointed peak. It has no container or tool parts, only the piled material on transparent background.",
+  "art_direction": {
+    "composition": "Build it as a compact mound made of overlapping little facets and clumps, with a darker base and a brighter, slightly broken highlight along the upper ridges. Keep the silhouette jagged and uneven, so it reads as sifted metal filings rather than a smooth nugget or ingot.",
+    "palette": "Cool grey iron with muted charcoal shadows and a few pale worn planes, keeping the tones restrained and dry. Use small value jumps to suggest rough metallic granules without introducing shine everywhere.",
+    "details": "Let the pile feel coarse and compressed, with scattered larger flakes embedded among finer grains. The top should be slightly asymmetric and the edges should taper into a few separated bits, preserving the sense of loose material.",
+    "character": "Plain workshop scrap, heavy-looking and utilitarian, with a dusty industrial feel rather than a polished metal object.",
+    "lighting": "Use even lighting with only small contact shadows between clusters, so the mass stays readable at inventory size.",
+    "surface": "Vary the iron surface subtly between matte dust-dark grains and tiny worn facets, but keep it clearly one material."
+  },
+  "preserve": [
+    "A single standalone pile of iron fines on transparent background.",
+    "The low mound shape with a pointed upper peak and irregular, broken perimeter.",
+    "No added container, handle, rim, or other functional hardware."
+  ],
+  "avoid": [
+    "Do not make it into a liquid, ore block, ingot, nugget, or pile of stones.",
+    "Do not add labels, scenery, or a hard-edged base plate.",
+    "Do not make the silhouette symmetrical or too smooth."
+  ],
+  "faces": {
+    "coppermine:item/iron_fines_pile": {
+      "part": "The whole inventory icon, including the full mound and all visible edges.",
+      "direction": "Front view of the piled fines as one compact heap, with the upper peak centered slightly off balance and the lower edge spreading widest near the base."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "37b82ff11b6a56eed8a07b1c7cfd0c8d57ca5851e48d5db2288461a20e53abb4",
+    "suggested_materials": [],
+    "generated": {
+      "family": "e88d53dd0f2c744db39f1e1f78b4f431256ef1acdae1b6a531a5ed8beca21e29",
+      "materials": "856432cc663923a7e5e5abc4d782bd6060925d6329e1c77787faa31ba9388e6d",
+      "identity": "e80b288c4e6efe89a21ed5a9d2718d9841560a6eefd97d185ecd2953f6c52a51",
+      "art_direction": "b83bb4be941759505d5b10602510f5dec46510f4249bd62178855744e2988581",
+      "preserve": "a46eacd5e1c6fa16250bfbd10e11fc613a3c64e852bb227b25bf3522267900dd",
+      "avoid": "53f7bb8f734bc9fff7df7ed23eb39dc1b090dc12a2b2a31dcca6f52ea59f30fb",
+      "faces": "9dbff3c9a741947d86469ea9af599690869b0a0de36147cca4a61fdad619faa5",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}
