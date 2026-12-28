@@ -4,6 +4,7 @@ import java.util.ArrayDeque;
 import java.util.HashSet;
 import java.util.LinkedHashMap;
 import java.util.Map;
+import java.util.Set;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -95,7 +96,14 @@ record Deck(int x, int y, int z, ListTag members) {
                 if (next != pose) checkNeighbor(level, pos.east(next - pose).relative(face));
             }
         }
-        var unseen = new HashSet<>(live.keySet());
+        checkConnected(at, live.keySet());
+        if (members.isEmpty()) members.addAll(observed);
+        else require(observed.equals(members), "live build differs from receipt");
+        return live;
+    }
+
+    static void checkConnected(BlockPos at, Set<BlockPos> positions) {
+        var unseen = new HashSet<>(positions);
         var queue = new ArrayDeque<BlockPos>();
         queue.add(at);
         while (!queue.isEmpty()) {
@@ -104,9 +112,6 @@ record Deck(int x, int y, int z, ListTag members) {
                 for (var face : Direction.values()) queue.add(current.relative(face));
         }
         require(unseen.isEmpty(), "disconnected selection");
-        if (members.isEmpty()) members.addAll(observed);
-        else require(observed.equals(members), "live build differs from receipt");
-        return live;
     }
 
     private static void checkNeighbor(ServerLevel level, BlockPos pos) {

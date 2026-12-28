@@ -2,6 +2,7 @@ package qa.walkingfoundry;
 
 import com.simibubi.create.content.kinetics.press.PressingRecipe;
 import com.simibubi.create.content.processing.recipe.HeatCondition;
+import java.util.HashSet;
 import java.util.List;
 import java.util.UUID;
 import net.minecraft.core.BlockPos;
@@ -94,7 +95,13 @@ record PressRun(UUID feed, UUID carrier, UUID straight, UUID bent, boolean bend,
         run.check(slots);
         require(Deck.read(p.serverLevel(), start.offset(1, 3, 2)).is(Blocks.IRON_BLOCK)
                 && Deck.read(p.serverLevel(), start.offset(1, 2, 2)).is(Blocks.AIR), "missing raised head");
-        deck.inspect(p, start, 0, 0, slots.carrier, false);
+        // A raised head may be the only bridge between two parts. Prove we
+        // can inspect and lift the lowered assembly before admitting the ingot.
+        var raised = deck.inspect(p, start, 0, 0, slots.carrier, false);
+        var lowered = new HashSet<>(raised.keySet());
+        lowered.remove(start.offset(1, 3, 2));
+        lowered.add(start.offset(1, 2, 2));
+        Deck.checkConnected(start, lowered);
         return run;
     }
 
