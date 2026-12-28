@@ -24,6 +24,15 @@ For a sky start, create a new [Sky Island](../docs/world-starts.md). The [mesh g
 
 **Controls and display.** Open **Options → Controls → Key Binds** to search for a binding or show conflicts using Controlling. New client profiles use the Coppermine playtest bindings and start fullscreen, with view bobbing off and GUI scale set to 5. Minecraft may use a smaller scale when the display requires it. Existing profiles keep their saved preferences.
 
+**Maps after upgrading.** If **Ctrl+J** hides JourneyMap but leaves a small map, your FTB Chunks minimap is still on. Press **Ctrl+J** again. Change only what you need.
+
+- **Claims.** Press **M**, then **C**. If **Shift+M** does nothing, find **Open Claim Manager** in Key Binds and assign **Shift+M**.
+- **Both maps zoom together.** In Key Binds, click FTB Chunks’ **Zoom In Minimap** and press **Esc**. Repeat for **Zoom Out Minimap**. Leave JourneyMap and FTB Quests alone.
+- **Map settings.** Press **M**, then **S** for Client Settings. Set **Minimap → Enabled** to **False** for one map. To prevent new FTB death markers, set **Waypoints → Create death waypoints on death** to **False**. Click **Accept**.
+- **Overlapping death labels.** Press **M**, open **Waypoint Manager** (compass) and click the eye beside the matching entry (such as **Death #1**). This hides the extra in-world label but keeps the point on the FTB map. Click the eye again to restore it.
+
+A clean profile showed [one minimap](https://github.com/zekenaulty/Coppermine/issues/414#issuecomment-8144259033) and [one death label](https://github.com/zekenaulty/Coppermine/issues/414#issuecomment-8144970511). All changes persisted after restart. We checked the saved setting for future markers without triggering a second death.
+
 **Everyday abilities.** Press **K** or the inventory **Skills** button, then choose **General**. Use the arrows to browse Aquatics, Footwork, Endurance, Field utility and Awareness. Spend ordinary
 Minecraft XP points on perks like Long Breath, High Step and Gather.
 Purchases are permanent. Switch each owned perk on or off for free. The existing eight practice trees
