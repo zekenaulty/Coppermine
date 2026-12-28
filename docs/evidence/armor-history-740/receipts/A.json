@@ -1,0 +1,226 @@
+{
+  "change": {
+    "minecraft:diamond": 8,
+    "minecraft:iron_ingot": 18
+  },
+  "gear": {
+    "both": {
+      "components": {
+        "minecraft:custom_data": {
+          "CopperEquipment": {
+            "Id": [
+              -2063523627,
+              133057110,
+              -1518964422,
+              1356002156
+            ],
+            "Investments": {
+              "coppermine:tin_ingot": 10,
+              "create:brass_ingot": 9,
+              "create:zinc_ingot": 10,
+              "minecraft:diamond": 3,
+              "minecraft:iron_ingot": 4
+            },
+            "MetalBonuses": {
+              "coppermine:tin_ingot": 10,
+              "create:brass_ingot": 9,
+              "create:zinc_ingot": 10,
+              "minecraft:iron_ingot": 3
+            },
+            "Units": 32
+          }
+        },
+        "minecraft:max_damage": 605
+      },
+      "count": 1,
+      "id": "coppermine:clockwork_chestplate"
+    },
+    "direct": {
+      "components": {
+        "minecraft:custom_data": {
+          "CopperEquipment": {
+            "Id": [
+              876863958,
+              -586856255,
+              -1293006489,
+              119123611
+            ],
+            "Investments": {
+              "coppermine:tin_ingot": 10,
+              "create:brass_ingot": 9,
+              "create:zinc_ingot": 10,
+              "minecraft:iron_ingot": 3
+            },
+            "MetalBonuses": {
+              "coppermine:tin_ingot": 10,
+              "create:brass_ingot": 9,
+              "create:zinc_ingot": 10,
+              "minecraft:iron_ingot": 3
+            },
+            "Units": 32
+          }
+        },
+        "minecraft:max_damage": 605
+      },
+      "count": 1,
+      "id": "coppermine:clockwork_chestplate"
+    },
+    "iron": {
+      "components": {
+        "minecraft:custom_data": {
+          "CopperEquipment": {
+            "Id": [
+              266521909,
+              975129302,
+              -1492151050,
+              -921527352
+            ],
+            "Investments": {
+              "coppermine:tin_ingot": 10,
+              "create:brass_ingot": 9,
+              "create:zinc_ingot": 10,
+              "minecraft:iron_ingot": 4
+            },
+            "MetalBonuses": {
+              "coppermine:tin_ingot": 10,
+              "create:brass_ingot": 9,
+              "create:zinc_ingot": 10,
+              "minecraft:iron_ingot": 3
+            },
+            "Units": 32
+          }
+        },
+        "minecraft:max_damage": 605
+      },
+      "count": 1,
+      "id": "coppermine:clockwork_chestplate"
+    },
+    "legacy": {
+      "components": {
+        "minecraft:custom_data": {
+          "CopperEquipment": {
+            "Id": [
+              -662483072,
+              156779436,
+              -1496803165,
+              -756121801
+            ],
+            "Investments": {
+              "coppermine:tin_ingot": 10,
+              "create:brass_ingot": 9,
+              "create:zinc_ingot": 10,
+              "minecraft:iron_ingot": 4
+            },
+            "MetalBonuses": {
+              "coppermine:tin_ingot": 10,
+              "create:brass_ingot": 9,
+              "create:zinc_ingot": 10,
+              "minecraft:iron_ingot": 2
+            },
+            "MetalOffsets": {
+              "minecraft:iron_ingot": 1
+            },
+            "Units": 32
+          }
+        },
+        "minecraft:max_damage": 615
+      },
+      "count": 1,
+      "id": "coppermine:clockwork_chestplate"
+    },
+    "prepaid": {
+      "components": {
+        "minecraft:custom_data": {
+          "CopperEquipment": {
+            "Id": [
+              -257608997,
+              592334668,
+              -1475900169,
+              932749856
+            ],
+            "Investments": {
+              "coppermine:tin_ingot": 10,
+              "create:brass_ingot": 9,
+              "create:zinc_ingot": 10,
+              "minecraft:diamond": 3,
+              "minecraft:iron_ingot": 3
+            },
+            "MetalBonuses": {
+              "coppermine:tin_ingot": 10,
+              "create:brass_ingot": 9,
+              "create:zinc_ingot": 10,
+              "minecraft:iron_ingot": 3
+            },
+            "Units": 32
+          }
+        },
+        "minecraft:max_damage": 605
+      },
+      "count": 1,
+      "id": "coppermine:clockwork_chestplate"
+    },
+    "steel": {
+      "components": {
+        "minecraft:custom_data": {
+          "CopperEquipment": {
+            "Id": [
+              -1505910320,
+              290735827,
+              -1129261460,
+              1971865396
+            ],
+            "Investments": {
+              "coppermine:steel_ingot": 4,
+              "coppermine:tin_ingot": 10,
+              "create:brass_ingot": 9,
+              "create:zinc_ingot": 10,
+              "minecraft:iron_ingot": 3
+            },
+            "MetalBonuses": {
+              "coppermine:tin_ingot": 10,
+              "create:brass_ingot": 9,
+              "create:zinc_ingot": 10,
+              "minecraft:iron_ingot": 3
+            },
+            "Units": 32
+          }
+        },
+        "minecraft:max_damage": 605
+      },
+      "count": 1,
+      "id": "coppermine:clockwork_chestplate"
+    },
+    "unpaid": {
+      "components": {
+        "minecraft:custom_data": {
+          "CopperEquipment": {
+            "Id": [
+              138500718,
+              -478196858,
+              -1430136469,
+              1451064243
+            ],
+            "Investments": {
+              "coppermine:tin_ingot": 10,
+              "create:brass_ingot": 9,
+              "create:zinc_ingot": 10,
+              "minecraft:iron_ingot": 3
+            },
+            "MetalBonuses": {
+              "coppermine:tin_ingot": 10,
+              "create:brass_ingot": 9,
+              "create:zinc_ingot": 10,
+              "minecraft:iron_ingot": 3
+            },
+            "Units": 32
+          }
+        },
+        "minecraft:max_damage": 605
+      },
+      "count": 1,
+      "id": "coppermine:clockwork_chestplate"
+    }
+  },
+  "players": 1,
+  "tickets": 0
+}

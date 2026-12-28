@@ -1,0 +1,77 @@
+pay 1 unpaid coppermine:tin_ingot 35 true coppermine:tin_ingot 0 10 2 35 0 10 409
+pay 2 unpaid create:zinc_ingot 35 true create:zinc_ingot 0 10 2 35 0 20 463
+pay 3 unpaid create:brass_ingot 29 true create:brass_ingot 0 9 2 29 0 29 532
+pay 4 unpaid minecraft:iron_ingot 5 true minecraft:iron_ingot 0 3 29 5 0 32 605
+pay 5 iron coppermine:tin_ingot 35 true coppermine:tin_ingot 0 10 2 35 0 10 409
+pay 6 iron create:zinc_ingot 35 true create:zinc_ingot 0 10 2 35 0 20 463
+pay 7 iron create:brass_ingot 29 true create:brass_ingot 0 9 2 29 0 29 532
+pay 8 iron minecraft:iron_ingot 5 true minecraft:iron_ingot 0 3 29 5 0 32 605
+pay 9 iron minecraft:iron_block 1 false minecraft:iron_ingot 3 4 30 3 6 32 605
+pay 10 steel coppermine:tin_ingot 35 true coppermine:tin_ingot 0 10 2 35 0 10 409
+pay 11 steel create:zinc_ingot 35 true create:zinc_ingot 0 10 2 35 0 20 463
+pay 12 steel create:brass_ingot 29 true create:brass_ingot 0 9 2 29 0 29 532
+pay 13 steel minecraft:iron_ingot 5 true minecraft:iron_ingot 0 3 29 5 0 32 605
+pay 14 steel coppermine:steel_ingot 8 true coppermine:steel_ingot 0 4 29 8 0 32 605
+pay 15 prepaid coppermine:tin_ingot 35 true coppermine:tin_ingot 0 10 2 35 0 10 409
+pay 16 prepaid create:zinc_ingot 35 true create:zinc_ingot 0 10 2 35 0 20 463
+pay 17 prepaid create:brass_ingot 29 true create:brass_ingot 0 9 2 29 0 29 532
+pay 18 prepaid minecraft:iron_ingot 5 true minecraft:iron_ingot 0 3 29 5 0 32 605
+pay 19 prepaid minecraft:diamond_block 1 true minecraft:diamond 0 3 29 5 4 32 605
+pay 20 direct coppermine:tin_ingot 35 true coppermine:tin_ingot 0 10 2 35 0 10 409
+pay 21 direct create:zinc_ingot 35 true create:zinc_ingot 0 10 2 35 0 20 463
+pay 22 direct create:brass_ingot 29 true create:brass_ingot 0 9 2 29 0 29 532
+pay 23 direct minecraft:iron_ingot 5 true minecraft:iron_ingot 0 3 29 5 0 32 605
+pay 24 both coppermine:tin_ingot 35 true coppermine:tin_ingot 0 10 2 35 0 10 409
+pay 25 both create:zinc_ingot 35 true create:zinc_ingot 0 10 2 35 0 20 463
+pay 26 both create:brass_ingot 29 true create:brass_ingot 0 9 2 29 0 29 532
+pay 27 both minecraft:iron_ingot 5 true minecraft:iron_ingot 0 3 29 5 0 32 605
+pay 28 both minecraft:iron_block 1 false minecraft:iron_ingot 3 4 30 3 6 32 605
+pay 29 both minecraft:diamond_block 1 true minecraft:diamond 0 3 29 5 4 32 605
+pay 30 legacy coppermine:tin_ingot 35 true coppermine:tin_ingot 0 10 2 35 0 11 449
+pay 31 legacy create:zinc_ingot 35 true create:zinc_ingot 0 10 2 35 0 21 503
+pay 32 legacy create:brass_ingot 29 true create:brass_ingot 0 9 2 29 0 30 572
+pay 33 legacy minecraft:iron_ingot 4 true minecraft:iron_ingot 1 3 29 4 0 32 615
+pay 34 legacy minecraft:iron_block 1 false minecraft:iron_ingot 3 4 30 3 6 32 615
+bag zero 18 8
+state zero unpaid 0 0 minecraft:copper_ingot 0 32 0 285 605 30 0.61 0.0 0 0
+next zero unpaid minecraft:iron_ingot 3 3 true 30 2 3 3 1
+next zero unpaid coppermine:steel_ingot 0 1 true 29 3 1 8 4
+next zero unpaid coppermine:bronze_ingot 0 1 true 29 3 1 8 4
+next zero unpaid minecraft:diamond 0 1 true 29 2 1 5 3
+next zero unpaid minecraft:netherite_ingot 0 1 true 30 6 1 1 1
+state zero iron 0 0 minecraft:copper_ingot 0 32 0 285 605 30 0.61 0.0 0 0
+next zero iron minecraft:iron_ingot 4 3 true 14 32 0 0 0
+next zero iron coppermine:steel_ingot 0 1 false 14 32 0 0 0
+next zero iron coppermine:bronze_ingot 0 1 false 14 32 0 0 0
+next zero iron minecraft:diamond 0 1 true 29 2 1 5 3
+next zero iron minecraft:netherite_ingot 0 1 true 30 6 1 1 1
+state zero steel 0 0 minecraft:copper_ingot 0 32 0 285 605 30 0.61 0.0 0 0
+next zero steel minecraft:iron_ingot 3 3 false 14 32 0 0 0
+next zero steel coppermine:steel_ingot 4 3 true 14 32 0 0 0
+next zero steel coppermine:bronze_ingot 0 1 false 14 32 0 0 0
+next zero steel minecraft:diamond 0 1 true 29 2 1 5 3
+next zero steel minecraft:netherite_ingot 0 1 true 30 6 1 1 1
+state zero prepaid 0 0 minecraft:copper_ingot 0 32 0 285 605 30 0.61 0.0 0 0
+next zero prepaid minecraft:iron_ingot 3 3 true 30 2 3 3 1
+next zero prepaid coppermine:steel_ingot 0 1 true 29 3 1 8 4
+next zero prepaid coppermine:bronze_ingot 0 1 true 29 3 1 8 4
+next zero prepaid minecraft:diamond 3 3 true 14 32 0 0 0
+next zero prepaid minecraft:netherite_ingot 0 1 true 30 6 1 1 1
+state zero direct 0 0 minecraft:copper_ingot 0 32 0 285 605 30 0.61 0.0 0 0
+next zero direct minecraft:iron_ingot 3 3 true 30 2 3 3 1
+next zero direct coppermine:steel_ingot 0 1 true 29 3 1 8 4
+next zero direct coppermine:bronze_ingot 0 1 true 29 3 1 8 4
+next zero direct minecraft:diamond 0 1 true 29 2 1 5 3
+next zero direct minecraft:netherite_ingot 0 1 true 30 6 1 1 1
+state zero both 0 0 minecraft:copper_ingot 0 32 0 285 605 30 0.61 0.0 0 0
+next zero both minecraft:iron_ingot 4 3 true 14 32 0 0 0
+next zero both coppermine:steel_ingot 0 1 false 14 32 0 0 0
+next zero both coppermine:bronze_ingot 0 1 false 14 32 0 0 0
+next zero both minecraft:diamond 3 3 true 14 32 0 0 0
+next zero both minecraft:netherite_ingot 0 1 true 30 6 1 1 1
+state zero legacy 0 0 minecraft:copper_ingot 0 32 1 255 615 30 0.54 0.0 0 0
+next zero legacy minecraft:iron_ingot 4 3 true 14 32 0 0 0
+next zero legacy coppermine:steel_ingot 0 1 false 14 32 0 0 0
+next zero legacy coppermine:bronze_ingot 0 1 false 14 32 0 0 0
+next zero legacy minecraft:diamond 0 1 true 29 2 1 5 3
+next zero legacy minecraft:netherite_ingot 0 1 true 30 6 1 1 1

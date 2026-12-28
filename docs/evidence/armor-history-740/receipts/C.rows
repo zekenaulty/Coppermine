@@ -1,0 +1,43 @@
+bag four 18 8
+state four unpaid 256 4 minecraft:copper_ingot 0 32 0 285 653 30 0.81 0.0 0 0
+next four unpaid minecraft:iron_ingot 3 3 true 3 3 3 3 1
+next four unpaid coppermine:steel_ingot 0 1 true 29 3 1 8 4
+next four unpaid coppermine:bronze_ingot 0 1 true 29 3 1 8 4
+next four unpaid minecraft:diamond 0 1 true 29 2 1 5 3
+next four unpaid minecraft:netherite_ingot 0 1 true 30 6 1 1 1
+state four iron 256 4 minecraft:iron_ingot 1 32 0 285 653 30 0.81 0.4 0 0
+next four iron minecraft:iron_ingot 4 3 false 14 32 0 0 0
+next four iron coppermine:steel_ingot 0 1 false 14 32 0 0 0
+next four iron coppermine:bronze_ingot 0 1 false 14 32 0 0 0
+next four iron minecraft:diamond 0 1 true 29 2 1 5 3
+next four iron minecraft:netherite_ingot 0 1 true 30 6 1 1 1
+state four steel 256 4 coppermine:steel_ingot 1 32 0 285 653 30 0.81 0.4 0 0
+next four steel minecraft:iron_ingot 3 3 false 14 32 0 0 0
+next four steel coppermine:steel_ingot 4 3 false 14 32 0 0 0
+next four steel coppermine:bronze_ingot 0 1 false 14 32 0 0 0
+next four steel minecraft:diamond 0 1 true 29 2 1 5 3
+next four steel minecraft:netherite_ingot 0 1 true 30 6 1 1 1
+state four prepaid 256 4 minecraft:diamond 2 32 0 285 653 30 0.81 0.8 0 0
+next four prepaid minecraft:iron_ingot 3 3 false 14 32 0 0 0
+next four prepaid coppermine:steel_ingot 0 1 false 14 32 0 0 0
+next four prepaid coppermine:bronze_ingot 0 1 false 14 32 0 0 0
+next four prepaid minecraft:diamond 3 3 false 14 32 0 0 0
+next four prepaid minecraft:netherite_ingot 0 1 true 30 6 1 1 1
+state four direct 256 4 minecraft:diamond 2 32 0 285 653 30 0.81 0.8 0 0
+next four direct minecraft:iron_ingot 3 3 false 14 32 0 0 0
+next four direct coppermine:steel_ingot 0 1 false 14 32 0 0 0
+next four direct coppermine:bronze_ingot 0 1 false 14 32 0 0 0
+next four direct minecraft:diamond 3 3 false 14 32 0 0 0
+next four direct minecraft:netherite_ingot 0 1 true 30 6 1 1 1
+state four both 256 4 minecraft:diamond 2 32 0 285 653 30 0.81 0.8 0 0
+next four both minecraft:iron_ingot 4 3 false 14 32 0 0 0
+next four both coppermine:steel_ingot 0 1 false 14 32 0 0 0
+next four both coppermine:bronze_ingot 0 1 false 14 32 0 0 0
+next four both minecraft:diamond 3 3 false 14 32 0 0 0
+next four both minecraft:netherite_ingot 0 1 true 30 6 1 1 1
+state four legacy 256 4 minecraft:iron_ingot 1 32 1 255 663 30 0.74 0.4 0 0
+next four legacy minecraft:iron_ingot 4 3 false 14 32 0 0 0
+next four legacy coppermine:steel_ingot 0 1 false 14 32 0 0 0
+next four legacy coppermine:bronze_ingot 0 1 false 14 32 0 0 0
+next four legacy minecraft:diamond 0 1 true 29 2 1 5 3
+next four legacy minecraft:netherite_ingot 0 1 true 30 6 1 1 1
