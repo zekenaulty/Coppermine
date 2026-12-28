@@ -469,7 +469,13 @@ final class HomeRelocation {
         }
     }
 
-    static boolean travelsWithBase(ServerPlayer player, ServerLevel level, AABB site) {
+    /** Decide where the requester belongs just before the swap. Run only after it succeeds. */
+    static Runnable arrivalAfterSwap(ServerPlayer player, ServerLevel level, AABB departing, Runnable visitHome) {
+        // A second trip would replace the carried player's offset and forced respawn.
+        return travelsWithBase(player, level, departing) ? () -> {} : visitHome;
+    }
+
+    private static boolean travelsWithBase(ServerPlayer player, ServerLevel level, AABB site) {
         return player.serverLevel() == level && site.contains(player.position());
     }
 
@@ -603,11 +609,12 @@ final class HomeRelocation {
             }
             if (requested < wanted.size() || !wanted.stream().allMatch(pos -> NearbyWildsHomes.ready(level, pos))) return false;
             // Check at commit, since the requester can walk while the two sites load.
-            boolean carried = travelsWithBase(player, level, departing);
+            var arrival = arrivalAfterSwap(player, level, departing,
+                () -> HubContent.goHome(player, HubContent.Home.WILDS, false));
             var failure = revert(level, owner);
             tell(failure.map(reason -> "Your base was not moved back: " + reason + ".")
                 .orElse("Your base is back where it was. The other site is as it was before the move."));
-            if (failure.isEmpty() && !carried) HubContent.goHome(player, HubContent.Home.WILDS, false);
+            if (failure.isEmpty()) arrival.run();
             return true;
         }
 

@@ -139,12 +139,15 @@ public final class HomeMoveGameTests {
         player.setYRot(62);
         player.setXRot(13);
         player.setRespawnPosition(level.dimension(), spawn, 37, true, false);
+        var visits = new java.util.concurrent.atomic.AtomicInteger();
         for (int direction : new int[]{1, -1}) {
             var from = direction == 1 ? site : site.move(shift);
             var delta = shift.multiply(direction);
             var expected = direction == 1 ? shift : BlockPos.ZERO;
-            h.assertTrue(HomeRelocation.travelsWithBase(player, level, from), "requester would take a second home trip");
+            var arrival = HomeRelocation.arrivalAfterSwap(player, level, from, visits::incrementAndGet);
             HomeRelocation.carryPlayer(player, level, from, delta);
+            arrival.run();
+            h.assertTrue(visits.get() == 0, "requester took a second home trip");
             h.assertTrue(player.position().equals(feet.add(Vec3.atLowerCornerOf(expected)))
                     && player.getYRot() == 62 && player.getXRot() == 13, "requester lost position or facing");
             h.assertTrue(spawn.offset(expected).equals(player.getRespawnPosition())
@@ -153,8 +156,10 @@ public final class HomeMoveGameTests {
         // Just outside the exclusive upper bound. Keep the separate home trip available.
         var outside = feet.add(1.5, 0, 0);
         player.setPos(outside);
-        h.assertFalse(HomeRelocation.travelsWithBase(player, level, site), "outside requester counted as carried");
+        var arrival = HomeRelocation.arrivalAfterSwap(player, level, site, visits::incrementAndGet);
         HomeRelocation.carryPlayer(player, level, site, shift);
+        arrival.run();
+        h.assertTrue(visits.get() == 1, "outside requester lost the home trip");
         h.assertTrue(player.position().equals(outside) && spawn.offset(shift).equals(player.getRespawnPosition()),
             "player and respawn must be checked independently");
         h.succeed();
