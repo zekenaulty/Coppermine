@@ -103,6 +103,7 @@
   "solar_hearth_night:0": 1,
   "solar_reserve_night:0": 1,
   "solar_tier_day:0": 3,
+  "station_components_open:0": 1,
   "station_upgrade_batch:0": 9,
   "station_upgrade_order:0": 4,
   "station_upgrade_order_long_read:0": 1,
