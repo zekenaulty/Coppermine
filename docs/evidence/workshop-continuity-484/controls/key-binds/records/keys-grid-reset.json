@@ -1,0 +1,1 @@
+{"label": "grid-reset", "total": 180, "live": ["key.keyboard.left.alt", "key.keyboard.home"], "saved": ["key.keyboard.insert", "key.keyboard.home"], "changed": ["key.coppermine.belt_store"], "overlaps": {"key.coppermine.grid_fill": ["create.keyinfo.alt_modifier", "create.keyinfo.toolbelt", "create.keyinfo.toolmenu", "key.ftbultimine"], "key.coppermine.belt_store": []}}

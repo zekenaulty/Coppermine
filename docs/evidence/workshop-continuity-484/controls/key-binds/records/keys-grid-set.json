@@ -1,0 +1,1 @@
+{"label": "grid-set", "total": 180, "live": ["key.keyboard.insert", "key.keyboard.left.control"], "saved": ["key.keyboard.insert", "key.keyboard.left.control"], "changed": ["key.coppermine.grid_fill"], "overlaps": {"key.coppermine.grid_fill": [], "key.coppermine.belt_store": ["create.keyinfo.ctrl_modifier", "key.sprint"]}}

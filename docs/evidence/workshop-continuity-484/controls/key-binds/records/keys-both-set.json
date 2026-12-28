@@ -1,0 +1,1 @@
+{"label": "both-set", "total": 180, "live": ["key.keyboard.insert", "key.keyboard.home"], "saved": ["key.keyboard.insert", "key.keyboard.home"], "changed": ["key.coppermine.belt_store", "key.coppermine.grid_fill"], "overlaps": {"key.coppermine.grid_fill": [], "key.coppermine.belt_store": []}}

@@ -1,0 +1,1 @@
+{"label": "b-placed-04", "menu": 2, "cells": [[1, "minecraft:granite", 8]], "worn": {"Pages": 1, "BeltSocket": 1, "BeltFormat": 1, "BeltId": [484, 10, 250, 1], "BeltTable": {"Items": []}, "Depth": 0, "Stock": []}, "placed": {"grid": [{"count": 8, "Slot": 0, "id": "minecraft:granite"}], "stock": []}, "bag": [], "cursor": null, "live": 0, "ticks": [45816, 45816]}
