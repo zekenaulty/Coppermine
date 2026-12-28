@@ -22,6 +22,7 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.server.network.CommonListenerCookie;
 import net.minecraft.server.network.ServerGamePacketListenerImpl;
 import net.minecraft.world.InteractionHand;
+import net.minecraft.world.InteractionResult;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.context.UseOnContext;
@@ -155,14 +156,15 @@ public final class RemotePairGameTests {
             prompt = message.getString();
         }
 
-        void select(GameTestHelper h, BlockPos pos, String expected) {
+        InteractionResult select(GameTestHelper h, BlockPos pos, String expected) {
             prompt = null;
             setPos(pos.getX() + .5, pos.getY(), pos.getZ() + 1.5);
             setShiftKeyDown(true);
             var hit = new BlockHitResult(Vec3.atCenterOf(pos), Direction.UP, pos, false);
-            getMainHandItem().onItemUseFirst(new UseOnContext(this, InteractionHand.MAIN_HAND, hit));
+            var result = gameMode.useItemOn(this, serverLevel(), getMainHandItem(), InteractionHand.MAIN_HAND, hit);
             setShiftKeyDown(false);
             h.assertTrue(prompt != null && prompt.contains(expected), "expected '" + expected + "', got " + prompt);
+            return result;
         }
     }
 
@@ -333,7 +335,8 @@ public final class RemotePairGameTests {
             visitor.select(h, b, "Linked");
             visitor.select(h, b, "to unlink");
             data.getTeam().setProperty(mode, PrivacyMode.PRIVATE);
-            visitor.select(h, a, "inaccessible");
+            // FTB cancels this click before ItemStack.onItemUseFirst. It must consume the selection too.
+            h.assertTrue(visitor.select(h, a, "inaccessible") == InteractionResult.FAIL, "claim cancellation changed");
             data.getTeam().setProperty(mode, PrivacyMode.PUBLIC);
             visitor.select(h, a, "to unlink");
             h.assertTrue(b.equals(RemotePair.peer(first)), "revoked second click survived");

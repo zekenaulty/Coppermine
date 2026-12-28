@@ -11,8 +11,13 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.level.block.entity.BlockEntity;
+import net.neoforged.bus.api.EventPriority;
+import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
 
 /** A remote edge exists only while both loaded ends still point back to each other. */
+@EventBusSubscriber(modid = "coppermine")
 final class RemotePair {
     private static final String SELECT = "CopperlinePairStart";
 
@@ -78,6 +83,31 @@ final class RemotePair {
                 || be instanceof CopperlineConduitEntity && be.getBlockState().is(SolarThermalContent.REMOTE.get()));
     }
 
+    private static String selectionKey(BlockEntity end) {
+        return SELECT + (end instanceof RemoteCogEntity ? "Cog" : "Conduit");
+    }
+
+    // FTB Chunks can reject the second click before the Omni Tool's item hook runs.
+    // Leave the cancellation and all other gestures alone, including successful tool overrides.
+    @SubscribeEvent(priority = EventPriority.LOWEST, receiveCanceled = true)
+    static void denied(PlayerInteractEvent.RightClickBlock event) {
+        if (!event.isCanceled() || event.getCancellationResult() != InteractionResult.FAIL
+                || !(event.getEntity() instanceof ServerPlayer player) || !player.isShiftKeyDown()
+                || !OmniTool.is(event.getItemStack()) || OmniWrench.ctrlDown(player)
+                || CompanionWork.selected(player) != null) return;
+        var level = player.serverLevel();
+        if (event.getLevel() != level || !StationExplorer.loaded(level, event.getPos())) return;
+        var here = level.getBlockEntity(event.getPos());
+        if (!isEnd(here)) return;
+        String key = selectionKey(here);
+        var data = player.getPersistentData();
+        if (!data.contains(key)) return;
+        selections(here).remove(player);
+        data.remove(key);
+        data.remove(key + "World");
+        tell(player, "End inaccessible. Select again.");
+    }
+
     static InteractionResult use(UseOnContext ctx) {
         if (!(ctx.getPlayer() instanceof ServerPlayer player)) return InteractionResult.SUCCESS;
         var level = player.serverLevel();
@@ -87,7 +117,7 @@ final class RemotePair {
         if (!isEnd(here)) return InteractionResult.FAIL;
 
         var data = player.getPersistentData();
-        String key = SELECT + (here instanceof RemoteCogEntity ? "Cog" : "Conduit");
+        String key = selectionKey(here);
         String dimension = level.dimension().location().toString();
         var selection = selections(here).remove(player);
         var start = data.contains(key) ? BlockPos.of(data.getLong(key)) : null;

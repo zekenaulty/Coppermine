@@ -31,4 +31,12 @@ bash ./gradlew --offline --project-cache-dir .gradle/copper-tests \
 
 Compare the recorded messages and route rows, allowing different coordinates. Require one passed test. The offline server could not fetch the Yggdrasil public key. It completed the isolated case without a client login.
 
-The separate [hosted regressions](../../../coppermine/src/testmod/java/dev/zythis/coppermine/RemotePairGameTests.java) use the `remote_pair:0` batch. They cover a same-site replacement even with copied reciprocal metadata, competing actions, real FE delivery and redstone, saved selection, a changed FTB claim, actual unload and a dimension change with mixed cog and drive. The access case starts at the item hook. An earlier mod cancelling interaction before the hook would prevent that click reaching it.
+The separate [hosted regressions](../../../coppermine/src/testmod/java/dev/zythis/coppermine/RemotePairGameTests.java) use the `remote_pair:0` batch. They cover a same-site replacement even with copied reciprocal metadata, competing actions, real FE delivery and redstone, saved selection, a changed FTB claim, actual unload and a dimension change with mixed cog and drive.
+
+## Claim revocation before the item hook
+
+[Independent review](https://github.com/zekenaulty/Coppermine/pull/777#issuecomment-8149209943) identified a second path. The first version checked permissions inside the item hook. The installed FTB Chunks can cancel a denied click before the hook runs. [A separate observer](claim.txt) recorded the final cancellation flag, interaction result, pending conduit selection and reciprocal link through the full server operation on `91a3a8eb` and after the correction.
+
+To repeat, use `revocationAtEitherEndConsumesSelection` with a Survival visitor and a second team claiming A. Keep B just across the chunk boundary. With public interaction, link A to B and select B again. Make A private, attempt A, restore public interaction and select A, then B. The denied click must return FAIL, stay canceled and leave both endpoints connected. After access returns, selecting A must offer disconnection. Only B confirms it.
+
+The observer also checked the cancellation flag at the lowest event priority. The hosted test checks the server result, messages and actual peer. Neither test required a socket client. The correction drops the matching pending selection without lifting the denial. Crouch-wrench overrides, companion assignments and unrelated interactions stay separate.
