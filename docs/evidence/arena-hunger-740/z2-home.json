@@ -1,0 +1,22 @@
+{
+ "action": "b8a171b62038",
+ "game_time_after": 3643,
+ "game_time_before": 3642,
+ "image": "z2-home.png",
+ "screen": {
+  "present": false
+ },
+ "step": "z2-home",
+ "wall": "2026-12-28T03:05:23",
+ "window": {
+  "active": true,
+  "fullscreen": false,
+  "gui_height": 240,
+  "gui_scale": 3.0,
+  "gui_width": 320,
+  "height": 720,
+  "screen_height": 720,
+  "screen_width": 960,
+  "width": 960
+ }
+}

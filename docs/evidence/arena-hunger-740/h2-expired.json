@@ -1,0 +1,22 @@
+{
+ "action": "18cdf208e8eb",
+ "game_time_after": 5556,
+ "game_time_before": 5555,
+ "image": "h2-expired.png",
+ "screen": {
+  "present": false
+ },
+ "step": "h2-expired",
+ "wall": "2026-12-28T03:07:47",
+ "window": {
+  "active": true,
+  "fullscreen": false,
+  "gui_height": 240,
+  "gui_scale": 3.0,
+  "gui_width": 320,
+  "height": 720,
+  "screen_height": 720,
+  "screen_width": 960,
+  "width": 960
+ }
+}

@@ -1,0 +1,866 @@
+{
+  "z1": {
+    "entry": {
+      "before": 3028,
+      "arena": 3029,
+      "hp": "20.0f",
+      "pos": "[4096.5d, 64.0d, 18.5d]",
+      "facing": "[-180.0f, 0.0f]",
+      "food": "20",
+      "effects": "Found no elements matching active_effects",
+      "trip": "{Wave: 0, Run: <redacted>, Return: {X: 8.5d, Pitch: 13.0f, Y: -60.0d, Z: 8.5d, Dimension: \"minecraft:overworld\", Yaw: 63.0f}, Cleared: 0}"
+    },
+    "melee": [
+      {
+        "tag": "z1",
+        "summon": "minecraft:zombie ~ ~ ~-1.25 {Tags:[\"z1\"],IsBaby:0b,NoAI:1b,CanPickUpLoot:0b,PersistenceRequired:1b,HandItems:[{},{}],attributes:[{id:\"minecraft:generic.attack_damage\",base:64.0d}]}",
+        "attackDamage": "Value of attribute Attack Damage for entity Zombie is 64.0",
+        "hands": "Zombie has the following entity data: [{}, {}]",
+        "attackerIdMatched": true,
+        "parkAt": 3093,
+        "samples": [
+          {
+            "label": "armed",
+            "start": 3070,
+            "end": 3071,
+            "dim": "coppermine:monster_arena",
+            "hp": "20.0f",
+            "hurt": "0s",
+            "hungerTicks": null
+          },
+          {
+            "label": "firstAfter",
+            "start": 3093,
+            "end": 3093,
+            "dim": "minecraft:overworld",
+            "hp": "20.0f",
+            "hurt": "8s",
+            "hungerTicks": null
+          },
+          {
+            "label": "after+1",
+            "start": 3094,
+            "end": 3094,
+            "dim": "minecraft:overworld",
+            "hp": "20.0f",
+            "hurt": "7s",
+            "hungerTicks": null
+          },
+          {
+            "label": "after+2",
+            "start": 3096,
+            "end": 3100,
+            "dim": "minecraft:overworld",
+            "hp": "20.0f",
+            "hurt": "2s",
+            "hungerTicks": null
+          },
+          {
+            "label": "after+4",
+            "start": 3102,
+            "end": 3102,
+            "dim": "minecraft:overworld",
+            "hp": "20.0f",
+            "hurt": "0s",
+            "hungerTicks": null
+          },
+          {
+            "label": "after+8",
+            "start": 3102,
+            "end": 3102,
+            "dim": "minecraft:overworld",
+            "hp": "20.0f",
+            "hurt": "0s",
+            "hungerTicks": null
+          },
+          {
+            "label": "after+12",
+            "start": 3105,
+            "end": 3105,
+            "dim": "minecraft:overworld",
+            "hp": "20.0f",
+            "hurt": "0s",
+            "hungerTicks": null
+          }
+        ],
+        "live": {
+          "pos": "[8.5d, -60.0d, 8.5d]",
+          "food": "20",
+          "xp": "83",
+          "death": "0s"
+        }
+      }
+    ],
+    "postReturnReceipt": {},
+    "serverLoginBounds": [
+      {
+        "label": "login",
+        "start": 3365,
+        "end": 3370,
+        "dim": "minecraft:overworld",
+        "hp": "20.0f",
+        "hurt": "0s",
+        "hungerTicks": null
+      },
+      {
+        "label": "login",
+        "start": 3426,
+        "end": 3426,
+        "dim": "minecraft:overworld",
+        "hp": "20.0f",
+        "hurt": "0s",
+        "hungerTicks": null
+      }
+    ],
+    "serverExpiryWindow": [],
+    "client": {
+      "home": {
+        "health": 20.0,
+        "max_health": 20.0,
+        "food": 20,
+        "xp_total": 83,
+        "xp_level": 6,
+        "dimension": "minecraft:overworld",
+        "x": 8.5,
+        "y": -60.0,
+        "z": 8.5,
+        "yaw": 63.0,
+        "pitch": 13.0,
+        "effects": [],
+        "tick": 3114
+      },
+      "rejoin": {
+        "health": 20.0,
+        "max_health": 20.0,
+        "food": 20,
+        "xp_total": 83,
+        "xp_level": 6,
+        "dimension": "minecraft:overworld",
+        "x": 8.5,
+        "y": -60.0,
+        "z": 8.5,
+        "yaw": 63.0,
+        "pitch": 13.0,
+        "effects": [],
+        "tick": 3428
+      }
+    }
+  },
+  "z2": {
+    "entry": {
+      "before": 3520,
+      "arena": 3521,
+      "hp": "20.0f",
+      "pos": "[4096.5d, 64.0d, 18.5d]",
+      "facing": "[180.0f, 0.0f]",
+      "food": "20",
+      "effects": "Found no elements matching active_effects",
+      "trip": "{Wave: 0, Run: <redacted>, Return: {X: 8.5d, Pitch: 13.0f, Y: -60.0d, Z: 8.5d, Dimension: \"minecraft:overworld\", Yaw: 63.0f}, Cleared: 0}"
+    },
+    "melee": [
+      {
+        "tag": "z2soft",
+        "summon": "minecraft:husk ~ ~ ~-1.25 {Tags:[\"z2soft\"],IsBaby:0b,NoAI:1b,CanPickUpLoot:0b,PersistenceRequired:1b,HandItems:[{},{}],attributes:[{id:\"minecraft:generic.attack_damage\",base:3.0d}]}",
+        "attackDamage": "Value of attribute Attack Damage for entity Husk is 3.0",
+        "hands": "Husk has the following entity data: [{}, {}]",
+        "attackerIdMatched": true,
+        "parkAt": 3588,
+        "samples": [
+          {
+            "label": "armed",
+            "start": 3552,
+            "end": 3552,
+            "dim": "coppermine:monster_arena",
+            "hp": "20.0f",
+            "hurt": "0s",
+            "hungerTicks": null
+          },
+          {
+            "label": "firstAfter",
+            "start": 3588,
+            "end": 3588,
+            "dim": "coppermine:monster_arena",
+            "hp": "17.0f",
+            "hurt": "9s",
+            "hungerTicks": 139
+          },
+          {
+            "label": "after+1",
+            "start": 3589,
+            "end": 3589,
+            "dim": "coppermine:monster_arena",
+            "hp": "17.0f",
+            "hurt": "8s",
+            "hungerTicks": 138
+          },
+          {
+            "label": "after+2",
+            "start": 3590,
+            "end": 3590,
+            "dim": "coppermine:monster_arena",
+            "hp": "17.0f",
+            "hurt": "7s",
+            "hungerTicks": 137
+          },
+          {
+            "label": "after+4",
+            "start": 3592,
+            "end": 3592,
+            "dim": "coppermine:monster_arena",
+            "hp": "17.0f",
+            "hurt": "5s",
+            "hungerTicks": 135
+          },
+          {
+            "label": "after+8",
+            "start": 3596,
+            "end": 3596,
+            "dim": "coppermine:monster_arena",
+            "hp": "17.0f",
+            "hurt": "1s",
+            "hungerTicks": 131
+          },
+          {
+            "label": "after+12",
+            "start": 3600,
+            "end": 3600,
+            "dim": "coppermine:monster_arena",
+            "hp": "17.0f",
+            "hurt": "0s",
+            "hungerTicks": 127
+          }
+        ],
+        "live": {
+          "pos": "[4096.803290504427d, 64.0d, 19.423227425408953d]",
+          "food": "20",
+          "xp": "83",
+          "death": "0s"
+        }
+      },
+      {
+        "tag": "z2",
+        "summon": "minecraft:zombie ~ ~ ~-1.25 {Tags:[\"z2\"],IsBaby:0b,NoAI:1b,CanPickUpLoot:0b,PersistenceRequired:1b,HandItems:[{},{}],attributes:[{id:\"minecraft:generic.attack_damage\",base:64.0d}]}",
+        "attackDamage": "Value of attribute Attack Damage for entity Zombie is 64.0",
+        "hands": "Zombie has the following entity data: [{}, {}]",
+        "attackerIdMatched": true,
+        "parkAt": 3621,
+        "samples": [
+          {
+            "label": "armed",
+            "start": 3600,
+            "end": 3600,
+            "dim": "coppermine:monster_arena",
+            "hp": "17.0f",
+            "hurt": "0s",
+            "hungerTicks": 127
+          },
+          {
+            "label": "firstAfter",
+            "start": 3621,
+            "end": 3621,
+            "dim": "minecraft:overworld",
+            "hp": "20.0f",
+            "hurt": "9s",
+            "hungerTicks": null
+          },
+          {
+            "label": "after+1",
+            "start": 3622,
+            "end": 3622,
+            "dim": "minecraft:overworld",
+            "hp": "20.0f",
+            "hurt": "8s",
+            "hungerTicks": null
+          },
+          {
+            "label": "after+2",
+            "start": 3624,
+            "end": 3624,
+            "dim": "minecraft:overworld",
+            "hp": "20.0f",
+            "hurt": "6s",
+            "hungerTicks": null
+          },
+          {
+            "label": "after+4",
+            "start": 3625,
+            "end": 3625,
+            "dim": "minecraft:overworld",
+            "hp": "20.0f",
+            "hurt": "5s",
+            "hungerTicks": null
+          },
+          {
+            "label": "after+8",
+            "start": 3629,
+            "end": 3629,
+            "dim": "minecraft:overworld",
+            "hp": "20.0f",
+            "hurt": "1s",
+            "hungerTicks": null
+          },
+          {
+            "label": "after+12",
+            "start": 3633,
+            "end": 3633,
+            "dim": "minecraft:overworld",
+            "hp": "20.0f",
+            "hurt": "0s",
+            "hungerTicks": null
+          }
+        ],
+        "live": {
+          "pos": "[8.5d, -60.0d, 8.5d]",
+          "food": "20",
+          "xp": "83",
+          "death": "0s"
+        }
+      }
+    ],
+    "postReturnReceipt": {},
+    "serverLoginBounds": [
+      {
+        "label": "login",
+        "start": 3877,
+        "end": 3877,
+        "dim": "minecraft:overworld",
+        "hp": "20.0f",
+        "hurt": "0s",
+        "hungerTicks": null
+      },
+      {
+        "label": "login",
+        "start": 3905,
+        "end": 3906,
+        "dim": "minecraft:overworld",
+        "hp": "20.0f",
+        "hurt": "0s",
+        "hungerTicks": null
+      }
+    ],
+    "serverExpiryWindow": [],
+    "client": {
+      "home": {
+        "health": 20.0,
+        "max_health": 20.0,
+        "food": 20,
+        "xp_total": 83,
+        "xp_level": 6,
+        "dimension": "minecraft:overworld",
+        "x": 8.5,
+        "y": -60.0,
+        "z": 8.5,
+        "yaw": 63.0,
+        "pitch": 13.0,
+        "effects": [],
+        "tick": 3642
+      },
+      "rejoin": {
+        "health": 20.0,
+        "max_health": 20.0,
+        "food": 20,
+        "xp_total": 83,
+        "xp_level": 6,
+        "dimension": "minecraft:overworld",
+        "x": 8.5,
+        "y": -60.0,
+        "z": 8.5,
+        "yaw": 63.0,
+        "pitch": 13.0,
+        "effects": [],
+        "tick": 3908
+      }
+    }
+  },
+  "h1": {
+    "entry": {
+      "before": 4040,
+      "arena": 4041,
+      "hp": "20.0f",
+      "pos": "[4096.5d, 64.0d, 18.5d]",
+      "facing": "[180.0f, 0.0f]",
+      "food": "20",
+      "effects": "Found no elements matching active_effects",
+      "trip": "{Wave: 0, Run: <redacted>, Return: {X: 8.5d, Pitch: 13.0f, Y: -60.0d, Z: 8.5d, Dimension: \"minecraft:overworld\", Yaw: 63.0f}, Cleared: 0}"
+    },
+    "melee": [
+      {
+        "tag": "h1",
+        "summon": "minecraft:husk ~ ~ ~-1.25 {Tags:[\"h1\"],IsBaby:0b,NoAI:1b,CanPickUpLoot:0b,PersistenceRequired:1b,HandItems:[{},{}],attributes:[{id:\"minecraft:generic.attack_damage\",base:64.0d}]}",
+        "attackDamage": "Value of attribute Attack Damage for entity Husk is 64.0",
+        "hands": "Husk has the following entity data: [{}, {}]",
+        "attackerIdMatched": true,
+        "parkAt": 4074,
+        "samples": [
+          {
+            "label": "armed",
+            "start": 4072,
+            "end": 4072,
+            "dim": "coppermine:monster_arena",
+            "hp": "20.0f",
+            "hurt": "0s",
+            "hungerTicks": null
+          },
+          {
+            "label": "firstAfter",
+            "start": 4074,
+            "end": 4074,
+            "dim": "minecraft:overworld",
+            "hp": "20.0f",
+            "hurt": "8s",
+            "hungerTicks": 138
+          },
+          {
+            "label": "after+1",
+            "start": 4075,
+            "end": 4075,
+            "dim": "minecraft:overworld",
+            "hp": "20.0f",
+            "hurt": "7s",
+            "hungerTicks": 137
+          },
+          {
+            "label": "after+2",
+            "start": 4077,
+            "end": 4077,
+            "dim": "minecraft:overworld",
+            "hp": "20.0f",
+            "hurt": "5s",
+            "hungerTicks": 135
+          },
+          {
+            "label": "after+4",
+            "start": 4078,
+            "end": 4078,
+            "dim": "minecraft:overworld",
+            "hp": "20.0f",
+            "hurt": "4s",
+            "hungerTicks": 134
+          },
+          {
+            "label": "after+8",
+            "start": 4082,
+            "end": 4082,
+            "dim": "minecraft:overworld",
+            "hp": "20.0f",
+            "hurt": "0s",
+            "hungerTicks": 130
+          },
+          {
+            "label": "after+12",
+            "start": 4086,
+            "end": 4086,
+            "dim": "minecraft:overworld",
+            "hp": "20.0f",
+            "hurt": "0s",
+            "hungerTicks": 126
+          }
+        ],
+        "live": {
+          "pos": "[8.5d, -60.0d, 8.5d]",
+          "food": "20",
+          "xp": "83",
+          "death": "0s"
+        }
+      }
+    ],
+    "postReturnReceipt": {},
+    "serverLoginBounds": [
+      {
+        "label": "login",
+        "start": 4370,
+        "end": 4370,
+        "dim": "minecraft:overworld",
+        "hp": "20.0f",
+        "hurt": "0s",
+        "hungerTicks": 86
+      },
+      {
+        "label": "login",
+        "start": 4428,
+        "end": 4428,
+        "dim": "minecraft:overworld",
+        "hp": "20.0f",
+        "hurt": "0s",
+        "hungerTicks": 28
+      }
+    ],
+    "serverExpiryWindow": [
+      {
+        "label": "elapsed",
+        "start": 4437,
+        "end": 4437,
+        "dim": "minecraft:overworld",
+        "hp": "20.0f",
+        "hurt": "0s",
+        "hungerTicks": 19
+      },
+      {
+        "label": "elapsed",
+        "start": 4455,
+        "end": 4455,
+        "dim": "minecraft:overworld",
+        "hp": "20.0f",
+        "hurt": "0s",
+        "hungerTicks": 1
+      },
+      {
+        "label": "elapsed",
+        "start": 4456,
+        "end": 4456,
+        "dim": "minecraft:overworld",
+        "hp": "20.0f",
+        "hurt": "0s",
+        "hungerTicks": null
+      }
+    ],
+    "client": {
+      "home": {
+        "health": 20.0,
+        "max_health": 20.0,
+        "food": 20,
+        "xp_total": 83,
+        "xp_level": 6,
+        "dimension": "minecraft:overworld",
+        "x": 8.5,
+        "y": -60.0,
+        "z": 8.5,
+        "yaw": 63.0,
+        "pitch": 13.0,
+        "effects": [
+          {
+            "id": "minecraft:hunger",
+            "amplifier": 0,
+            "duration_ticks": 118,
+            "ambient": false,
+            "visible": true
+          }
+        ],
+        "tick": 4094
+      },
+      "rejoin": {
+        "health": 20.0,
+        "max_health": 20.0,
+        "food": 20,
+        "xp_total": 83,
+        "xp_level": 6,
+        "dimension": "minecraft:overworld",
+        "x": 8.5,
+        "y": -60.0,
+        "z": 8.5,
+        "yaw": 63.0,
+        "pitch": 13.0,
+        "effects": [
+          {
+            "id": "minecraft:hunger",
+            "amplifier": 0,
+            "duration_ticks": 32,
+            "ambient": false,
+            "visible": true
+          }
+        ],
+        "tick": 4431
+      },
+      "expired": {
+        "health": 20.0,
+        "max_health": 20.0,
+        "food": 20,
+        "xp_total": 83,
+        "xp_level": 6,
+        "dimension": "minecraft:overworld",
+        "x": 8.5,
+        "y": -60.0,
+        "z": 8.5,
+        "yaw": 63.0,
+        "pitch": 13.0,
+        "effects": [],
+        "tick": 4471
+      }
+    }
+  },
+  "h2": {
+    "entry": {
+      "before": 5027,
+      "arena": 5028,
+      "hp": "20.0f",
+      "pos": "[4096.5d, 64.0d, 18.5d]",
+      "facing": "[180.0f, 0.0f]",
+      "food": "20",
+      "effects": "Found no elements matching active_effects",
+      "trip": "{Wave: 0, Run: <redacted>, Return: {X: 8.5d, Pitch: 13.0f, Y: -60.0d, Z: 8.5d, Dimension: \"minecraft:overworld\", Yaw: 63.0f}, Cleared: 0}"
+    },
+    "melee": [
+      {
+        "tag": "h2soft",
+        "summon": "minecraft:zombie ~ ~ ~-1.25 {Tags:[\"h2soft\"],IsBaby:0b,NoAI:1b,CanPickUpLoot:0b,PersistenceRequired:1b,HandItems:[{},{}],attributes:[{id:\"minecraft:generic.attack_damage\",base:18.0d}]}",
+        "attackDamage": "Value of attribute Attack Damage for entity Zombie is 18.0",
+        "hands": "Zombie has the following entity data: [{}, {}]",
+        "attackerIdMatched": true,
+        "parkAt": 5081,
+        "samples": [
+          {
+            "label": "armed",
+            "start": 5059,
+            "end": 5059,
+            "dim": "coppermine:monster_arena",
+            "hp": "20.0f",
+            "hurt": "0s",
+            "hungerTicks": null
+          },
+          {
+            "label": "firstAfter",
+            "start": 5081,
+            "end": 5081,
+            "dim": "coppermine:monster_arena",
+            "hp": "2.0f",
+            "hurt": "9s",
+            "hungerTicks": null
+          },
+          {
+            "label": "after+1",
+            "start": 5082,
+            "end": 5082,
+            "dim": "coppermine:monster_arena",
+            "hp": "2.0f",
+            "hurt": "8s",
+            "hungerTicks": null
+          },
+          {
+            "label": "after+2",
+            "start": 5083,
+            "end": 5083,
+            "dim": "coppermine:monster_arena",
+            "hp": "2.0f",
+            "hurt": "7s",
+            "hungerTicks": null
+          },
+          {
+            "label": "after+4",
+            "start": 5085,
+            "end": 5085,
+            "dim": "coppermine:monster_arena",
+            "hp": "2.0f",
+            "hurt": "5s",
+            "hungerTicks": null
+          },
+          {
+            "label": "after+8",
+            "start": 5089,
+            "end": 5089,
+            "dim": "coppermine:monster_arena",
+            "hp": "2.0f",
+            "hurt": "1s",
+            "hungerTicks": null
+          },
+          {
+            "label": "after+12",
+            "start": 5093,
+            "end": 5093,
+            "dim": "coppermine:monster_arena",
+            "hp": "2.0f",
+            "hurt": "0s",
+            "hungerTicks": null
+          }
+        ],
+        "live": {
+          "pos": "[4096.5d, 64.0d, 19.472199103188334d]",
+          "food": "20",
+          "xp": "83",
+          "death": "0s"
+        }
+      },
+      {
+        "tag": "h2",
+        "summon": "minecraft:husk ~ ~ ~-1.25 {Tags:[\"h2\"],IsBaby:0b,NoAI:1b,CanPickUpLoot:0b,PersistenceRequired:1b,HandItems:[{},{}],attributes:[{id:\"minecraft:generic.attack_damage\",base:3.0d}]}",
+        "attackDamage": "Value of attribute Attack Damage for entity Husk is 3.0",
+        "hands": "Husk has the following entity data: [{}, {}]",
+        "attackerIdMatched": true,
+        "parkAt": 5114,
+        "samples": [
+          {
+            "label": "armed",
+            "start": 5093,
+            "end": 5093,
+            "dim": "coppermine:monster_arena",
+            "hp": "2.0f",
+            "hurt": "0s",
+            "hungerTicks": null
+          },
+          {
+            "label": "firstAfter",
+            "start": 5114,
+            "end": 5114,
+            "dim": "minecraft:overworld",
+            "hp": "20.0f",
+            "hurt": "9s",
+            "hungerTicks": 139
+          },
+          {
+            "label": "after+1",
+            "start": 5115,
+            "end": 5115,
+            "dim": "minecraft:overworld",
+            "hp": "20.0f",
+            "hurt": "8s",
+            "hungerTicks": 138
+          },
+          {
+            "label": "after+2",
+            "start": 5116,
+            "end": 5116,
+            "dim": "minecraft:overworld",
+            "hp": "20.0f",
+            "hurt": "7s",
+            "hungerTicks": 137
+          },
+          {
+            "label": "after+4",
+            "start": 5118,
+            "end": 5118,
+            "dim": "minecraft:overworld",
+            "hp": "20.0f",
+            "hurt": "5s",
+            "hungerTicks": 135
+          },
+          {
+            "label": "after+8",
+            "start": 5122,
+            "end": 5122,
+            "dim": "minecraft:overworld",
+            "hp": "20.0f",
+            "hurt": "1s",
+            "hungerTicks": 131
+          },
+          {
+            "label": "after+12",
+            "start": 5126,
+            "end": 5126,
+            "dim": "minecraft:overworld",
+            "hp": "20.0f",
+            "hurt": "0s",
+            "hungerTicks": 127
+          }
+        ],
+        "live": {
+          "pos": "[8.5d, -60.0d, 8.5d]",
+          "food": "20",
+          "xp": "83",
+          "death": "0s"
+        }
+      }
+    ],
+    "postReturnReceipt": {},
+    "serverLoginBounds": [
+      {
+        "label": "login",
+        "start": 5454,
+        "end": 5455,
+        "dim": "minecraft:overworld",
+        "hp": "20.0f",
+        "hurt": "0s",
+        "hungerTicks": 86
+      },
+      {
+        "label": "login",
+        "start": 5528,
+        "end": 5528,
+        "dim": "minecraft:overworld",
+        "hp": "20.0f",
+        "hurt": "0s",
+        "hungerTicks": 13
+      }
+    ],
+    "serverExpiryWindow": [
+      {
+        "label": "elapsed",
+        "start": 5537,
+        "end": 5538,
+        "dim": "minecraft:overworld",
+        "hp": "20.0f",
+        "hurt": "0s",
+        "hungerTicks": 3
+      },
+      {
+        "label": "elapsed",
+        "start": 5540,
+        "end": 5540,
+        "dim": "minecraft:overworld",
+        "hp": "20.0f",
+        "hurt": "0s",
+        "hungerTicks": 1
+      },
+      {
+        "label": "elapsed",
+        "start": 5541,
+        "end": 5541,
+        "dim": "minecraft:overworld",
+        "hp": "20.0f",
+        "hurt": "0s",
+        "hungerTicks": null
+      }
+    ],
+    "client": {
+      "home": {
+        "health": 20.0,
+        "max_health": 20.0,
+        "food": 20,
+        "xp_total": 83,
+        "xp_level": 6,
+        "dimension": "minecraft:overworld",
+        "x": 8.5,
+        "y": -60.0,
+        "z": 8.5,
+        "yaw": 63.0,
+        "pitch": 13.0,
+        "effects": [
+          {
+            "id": "minecraft:hunger",
+            "amplifier": 0,
+            "duration_ticks": 119,
+            "ambient": false,
+            "visible": true
+          }
+        ],
+        "tick": 5134
+      },
+      "rejoin": {
+        "health": 20.0,
+        "max_health": 20.0,
+        "food": 20,
+        "xp_total": 83,
+        "xp_level": 6,
+        "dimension": "minecraft:overworld",
+        "x": 8.5,
+        "y": -60.0,
+        "z": 8.5,
+        "yaw": 63.0,
+        "pitch": 13.0,
+        "effects": [
+          {
+            "id": "minecraft:hunger",
+            "amplifier": 0,
+            "duration_ticks": 45,
+            "ambient": false,
+            "visible": true
+          }
+        ],
+        "tick": 5530
+      },
+      "expired": {
+        "health": 20.0,
+        "max_health": 20.0,
+        "food": 20,
+        "xp_total": 83,
+        "xp_level": 6,
+        "dimension": "minecraft:overworld",
+        "x": 8.5,
+        "y": -60.0,
+        "z": 8.5,
+        "yaw": 63.0,
+        "pitch": 13.0,
+        "effects": [],
+        "tick": 5555
+      }
+    }
+  }
+}
