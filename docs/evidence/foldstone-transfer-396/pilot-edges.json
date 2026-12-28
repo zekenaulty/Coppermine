@@ -1,0 +1,93 @@
+{
+  "edges": [
+    {
+      "when": "change",
+      "tick": 1273,
+      "team": "party",
+      "claim": "personal",
+      "oldOwner": true,
+      "oldMember": true,
+      "sameClaim": true,
+      "sameFlag": true,
+      "tickets": {
+        "ticket": 1,
+        "foreign": 0,
+        "plain": 0
+      },
+      "ticking": true,
+      "accepted": null,
+      "preview": null
+    },
+    {
+      "when": "first-post",
+      "tick": 1274,
+      "team": "party",
+      "claim": "party",
+      "oldOwner": true,
+      "oldMember": true,
+      "sameClaim": true,
+      "sameFlag": true,
+      "tickets": {
+        "ticket": 0,
+        "foreign": 0,
+        "plain": 0
+      },
+      "ticking": false,
+      "accepted": 0,
+      "preview": false
+    },
+    {
+      "when": "change",
+      "tick": 1388,
+      "team": "personal",
+      "claim": "party",
+      "oldOwner": true,
+      "oldMember": true,
+      "sameClaim": true,
+      "sameFlag": true,
+      "tickets": {
+        "ticket": 0,
+        "foreign": 0,
+        "plain": 0
+      },
+      "ticking": false,
+      "accepted": null,
+      "preview": null
+    },
+    {
+      "when": "first-post",
+      "tick": 1389,
+      "team": "personal",
+      "claim": "personal",
+      "oldOwner": true,
+      "oldMember": true,
+      "sameClaim": true,
+      "sameFlag": true,
+      "tickets": {
+        "ticket": 0,
+        "foreign": 0,
+        "plain": 0
+      },
+      "ticking": false,
+      "accepted": 0,
+      "preview": false
+    }
+  ],
+  "stopped": {
+    "tick": 2181,
+    "24": [
+      950,
+      1,
+      73
+    ],
+    "56": [
+      948,
+      1,
+      75
+    ],
+    "stock": [
+      12,
+      4
+    ]
+  }
+}

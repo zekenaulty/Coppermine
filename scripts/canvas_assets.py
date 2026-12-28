@@ -8,7 +8,7 @@
   py -3 scripts/canvas_assets.py status               progress, throughput, ETA, last error
   py -3 scripts/canvas_assets.py stop                 finish the current batch, then stop
   py -3 scripts/canvas_assets.py verify --remote URL  clone the branch clean and check every file's SHA-256
-  py -3 scripts/canvas_assets.py check-tree DIR       check a checked-out asset branch against its own manifest
+  py -3 scripts/canvas_assets.py check-tree DIR       check the snapshot chain and the latest snapshot's files
 
 The runbook is docs/canvas-assets.md. Standard library and Git only: no model calls, no other services.
 
@@ -256,15 +256,25 @@ def licence_text_matches(path, kind):
 
 # --- planning ----------------------------------------------------------------------------------------------------
 
-def walk(root):
+def walk(root, *, checkout=False):
     stack = [Path(root)]
     while stack:
         with os.scandir(stack.pop()) as entries:
             for entry in entries:
+                if checkout and entry.name == ".git" and Path(entry.path).parent == root:
+                    # A linked worktree has a gitfile. Never follow its pointer or traverse Git's own files.
+                    if entry.is_dir(follow_symlinks=False):
+                        continue
+                    if entry.is_file(follow_symlinks=False) and re.fullmatch(
+                            rb"gitdir: [^\r\n\0]+\r?\n?", Path(entry.path).read_bytes()):
+                        continue
+                    raise ValueError("invalid .git marker")
                 if entry.is_dir(follow_symlinks=False):
                     stack.append(Path(entry.path))
                 elif entry.is_file(follow_symlinks=False):
                     yield Path(entry.path), entry.stat()
+                elif checkout:
+                    raise ValueError(f"{entry.name}: links and special files are not allowed")
 
 
 def scan(library, fonts_dir=None, licence_dir=None):
@@ -937,27 +947,98 @@ class Runner:
 
 
 ROOT_FILES = (".gitattributes", "README.md", "LICENSE-ART.md", "ATTRIBUTION.md")
+FONT_FILES = {f"fonts/{name}" for font, (_, licence, _, _) in FONTS.items() for name in (font, licence)}
+
+
+def unique_fields(pairs):
+    obj = dict(pairs)
+    if len(obj) != len(pairs):
+        raise ValueError("duplicate JSON field")
+    return obj
+
+
+# Windows rejects these device names even with an extension. Check them on every host.
+DEVICE = re.compile(r"(?:con|prn|aux|nul|com[1-9¹²³]|lpt[1-9¹²³]|conin\$|conout\$)", re.IGNORECASE)
+
+
+def inventory_rows(files):
+    """Check paths even in earlier snapshots where a bad row could be absent from today's checkout."""
+    if not isinstance(files, list) or not files:
+        raise ValueError("expected a nonempty file list")
+    rows, seen = {}, set()
+    for row in files:
+        if not isinstance(row, dict) or row.keys() != {"path", "size", "sha256"}:
+            raise ValueError("public inventory rows must contain only path, size and sha256")
+        name = row["path"]
+        if not isinstance(name, str):
+            raise ValueError("invalid inventory path")
+        master = name.startswith("masters/") and name.endswith((".png", ".json"))
+        if (not (master or name in CONFIG_FILES or name in FONT_FILES) or DENY.search(name)
+                or re.search(r'[\x00-\x1f\x7f\\:*?"<>|]', name)
+                or any(not part or part.startswith(".") or part.endswith((" ", "."))
+                       or DEVICE.fullmatch(part.partition(".")[0].rstrip()) for part in name.split("/"))):
+            raise ValueError("unsafe or disallowed inventory path")
+        if name.casefold() in seen:
+            raise ValueError(f"{name}: duplicate inventory path")
+        seen.add(name.casefold())
+        if (type(row["size"]) is not int or row["size"] < 0 or not isinstance(row["sha256"], str)
+                or not re.fullmatch("[0-9a-f]{64}", row["sha256"])):
+            raise ValueError(f"{name}: invalid size or SHA-256")
+        rows[name] = row
+    for font, (_, licence, _, _) in FONTS.items():
+        if (f"fonts/{font}" in rows) != (f"fonts/{licence}" in rows):
+            raise ValueError(f"{font} and {licence} must be listed together")
+    return rows
+
+
+def check_manifests(manifests, problems):
+    """Check cumulative inventories from 0001. Compare parents to recomputed IDs, never to an unchecked claim."""
+    previous, parent_id = {}, None
+    for number, path in enumerate(manifests, 1):
+        if path.name != f"snapshot-{number:04d}.json":
+            raise ValueError(f"{path.name}: expected snapshot-{number:04d}.json")
+        try:
+            doc = json.loads(path.read_text(encoding="utf-8"), object_pairs_hook=unique_fields)
+            if not isinstance(doc, dict) or type(doc.get("snapshot")) is not int or doc["snapshot"] != number:
+                raise ValueError("wrong snapshot number")
+            rows = inventory_rows(doc.get("files"))
+        except ValueError as error:
+            raise ValueError(f"{path.name}: {error}") from error
+        sid = snapshot_id([rows[name] for name in sorted(rows)])
+        if doc.get("snapshot_id") != sid:
+            problems.append(f"{path.name}: its snapshot id doesn't match its file list")
+        if number == 1:
+            if "based_on" in doc:
+                problems.append(f"{path.name}: the first snapshot cannot have a parent")
+        else:
+            parent = doc.get("based_on")
+            if (not isinstance(parent, dict) or type(parent.get("snapshot")) is not int
+                    or parent["snapshot"] != number - 1 or parent.get("snapshot_id") != parent_id):
+                problems.append(f"{path.name}: wrong parent snapshot or id")
+            changed = parent.get("changed") if isinstance(parent, dict) else None
+            delta = {name for name in previous.keys() | rows.keys() if previous.get(name) != rows.get(name)}
+            if (not isinstance(changed, list) or not all(isinstance(name, str) for name in changed)
+                    or len(changed) != len(delta) or set(changed) != delta):
+                problems.append(f"{path.name}: based_on.changed must list each added, modified or removed path once")
+        previous, parent_id = rows, sid
+    return previous
 
 
 def check_tree(folder):
-    """Problems in a checked-out asset branch, judged by its own newest manifest alone (no local state): every listed
-    file present with its SHA-256, nothing unlisted beyond the root documents and manifests, every PNG whole, no name
-    on the deny list, the licence files there. For cloud workers and the asset branch's own check."""
+    """Check manifest lineage, then verify only the newest inventory against the files in this checkout."""
     folder = Path(folder)
-    manifests = sorted((folder / "manifest").glob("snapshot-*.json"))
-    if not manifests:
-        return ["no manifest/snapshot-*.json"]
-    manifest = json.loads(manifests[-1].read_text(encoding="utf-8"))
-    listed = {row["path"]: row for row in manifest["files"]}
-    problems = [f"{name}: missing" for name in ROOT_FILES if not (folder / name).is_file()]
-    if snapshot_id(sorted(manifest["files"], key=lambda row: row["path"])) != manifest["snapshot_id"]:
-        problems.append(f"{manifests[-1].name}: its snapshot id doesn't match its file list")
-    found = set()
-    for path, _ in walk(folder):
-        rel = path.relative_to(folder).as_posix()
-        if rel.startswith(".git/") or rel.startswith(".github/"):
-            continue
-        found.add(rel)
+    problems = []
+    try:
+        paths = {path.relative_to(folder).as_posix(): path for path, _ in walk(folder, checkout=True)}
+        directory = folder / "manifest"
+        manifests = sorted(directory.iterdir()) if directory.is_dir() else []
+        if not manifests:
+            return ["no manifest/snapshot-*.json"]
+        listed = check_manifests(manifests, problems)
+    except (OSError, ValueError) as error:
+        return problems + [str(error)]
+    problems += [f"{name}: missing" for name in ROOT_FILES if name not in paths]
+    for rel, path in paths.items():
         if DENY.search(rel):
             problems.append(f"{rel}: name is on the deny list")
         if rel in listed:
@@ -968,9 +1049,20 @@ def check_tree(folder):
                 problem = png_problem(path.read_bytes())
                 if problem:
                     problems.append(f"{rel}: {problem}")
-        elif rel not in ROOT_FILES and not rel.startswith("manifest/"):
+        elif rel not in ROOT_FILES and path.parent != directory and rel != ".github/workflows/assets.yml":
             problems.append(f"{rel}: not in the manifest")
-    problems += [f"{rel}: listed but missing" for rel in sorted(set(listed) - found)]
+    problems += [f"{rel}: listed but missing" for rel in sorted(listed.keys() - paths.keys())]
+    for font, (_, licence, kind, _) in FONTS.items():
+        face, notice = f"fonts/{font}", f"fonts/{licence}"
+        if face not in listed or face not in paths or notice not in paths:
+            continue
+        try:
+            if font_status(paths[face])[0] != kind:
+                problems.append(f"{face}: font does not declare {LICENCES[kind][0]}")
+            if not licence_text_matches(paths[notice], kind):
+                problems.append(f"{notice}: expected {LICENCES[kind][0]}")
+        except (OSError, struct.error, ValueError):
+            problems.append(f"{face}: unreadable font or licence")
     return problems
 
 

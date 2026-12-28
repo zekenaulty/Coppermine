@@ -269,21 +269,38 @@ jobs:
       - run: python3 tools/scripts/canvas_assets.py check-tree art
 ```
 
-It checks:
-- that the manifest is complete;
-- every file's SHA-256;
-- that every PNG is whole;
-- that the licence files are there;
-- that no file is unlisted or on the deny list.
 
-It doesn't run on each batch push, only on the pull request. Open that pull request after `verify` passes, so it
-runs on the finished snapshot.
+## Verify a handoff
 
-## Later snapshots (designed, not built yet)
+Use a clean, complete asset checkout. A linked worktree is fine. In a separate code checkout run
+`python3 scripts/canvas_assets.py check-tree ART_DIR` and require exit 0. A sparse checkout can
+omit required files. The command reads local files only. Verify the Git ref, clean status, producer,
+game and mod inputs separately using the [checkpoint guide](../.agents/skills/copperline-retexture/references/copper-canvas-checkpoint.md).
 
-The tool builds snapshot 1 only; `plan --snapshot 2` refuses. Before snapshot 2, this needs building:
-- Its staging branch would start from `assets/copper-canvas` as it stands after snapshot 1's merge, fetched without
-  blobs (`--filter=blob:none`).
-- Its batches would hold only files whose SHA-256 differs from snapshot 1's manifest, plus new ones.
-- Deletions would go in its last commit.
-- A repair then costs its own bytes, about 0.7 MiB a master, not the whole snapshot.
+The checker validates consecutive numbered manifests starting at 0001. Each public file row contains
+only `path`, `size` and `sha256`. To reproduce an inventory ID, sort the rows by path. For each row feed
+the UTF-8 path, a single **tab** byte, the lowercase hexadecimal SHA-256 and LF into one SHA-256
+digest. The size is checked separately. For every later manifest check the previous number, its
+recomputed ID and the exact set of added, changed and removed paths in `based_on.changed`.
+
+The checkout holds the **latest** file bytes. The checker compares those against the inventory,
+checks PNG integrity and font licences and rejects unexpected files and links. Root documentation,
+the numbered manifests and the proposed `.github/workflows/assets.yml` are tracked separately.
+The tool does not establish the Git parents or read historical file content. For historical byte
+verification check each pinned revision in its own clean checkout. Run the proposed workflow only
+on a finished PR after upload verification, leaving partial batches alone.
+
+### Published checkpoints
+
+Claude’s imports [#662](https://github.com/zekenaulty/Coppermine/pull/662),
+[#666](https://github.com/zekenaulty/Coppermine/pull/666), [#667](https://github.com/zekenaulty/Coppermine/pull/667)
+and [#671](https://github.com/zekenaulty/Coppermine/pull/671) contain the original art.
+Snapshots 2–4 used NUL in their digest input. [#726](https://github.com/zekenaulty/Coppermine/pull/726)
+preserves those commits and corrects the three IDs and two dependent links. The Test 28 handoff
+pairs producer `f59803ec59b2669362ad728771b82bac112e4b43` with asset commit
+`1768af80bb2ef52b5fddf30041f21e68f72f2830`. Compare the actual remote and manifest before use.
+Historical release recipes keep their own pinned tools and inputs.
+
+The uploader in this checkout still creates only snapshot 1. A later incremental uploader needs a
+verified parent, batches containing only new or modified files and explicit removals in the final
+commit. Keep working art on its isolated history.
