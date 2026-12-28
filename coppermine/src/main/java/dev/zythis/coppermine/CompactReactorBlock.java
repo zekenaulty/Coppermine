@@ -3,6 +3,7 @@ package dev.zythis.coppermine;
 import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
@@ -78,6 +79,22 @@ public final class CompactReactorBlock extends BaseEntityBlock implements Condui
     @Override protected boolean hasAnalogOutputSignal(BlockState state) { return true; }
     @Override protected int getAnalogOutputSignal(BlockState state, Level level, BlockPos pos) {
         return level.getBlockEntity(pos) instanceof CompactReactorEntity reactor ? reactor.signal() : 0;
+    }
+
+    static void publishState(Level level, BlockPos pos, BlockState next) {
+        if (!(level instanceof ServerLevel server) || ReactorOutput.ready(server, pos, 1)) {
+            level.setBlock(pos, next, UPDATE_CLIENTS);
+            return;
+        }
+        // UPDATE_CLIENTS still walks all six shapes. This block has no indirect shapes.
+        // Keep vanilla's order, incoming face and depth for the neighbors that can observe us.
+        if (!level.setBlock(pos, next, UPDATE_CLIENTS | UPDATE_KNOWN_SHAPE) || level.getBlockState(pos) != next) return;
+        for (Direction side : UPDATE_SHAPE_ORDER) {
+            BlockPos near = pos.relative(side);
+            if (ReactorOutput.ready(server, near, 0)) {
+                level.neighborShapeChanged(side.getOpposite(), next, near, pos, UPDATE_CLIENTS, UPDATE_LIMIT - 1);
+            }
+        }
     }
 
     @Override protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
