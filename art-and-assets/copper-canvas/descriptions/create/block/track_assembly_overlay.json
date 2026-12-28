@@ -1,0 +1,57 @@
+{
+  "asset": "create:block/track_assembly_overlay",
+  "name": "Track Assembly Overlay",
+  "family": "mechanisms.redstone",
+  "materials": [
+    "iron",
+    "andesite_alloy"
+  ],
+  "identity": "A flat track assembly overlay made of three aligned rectangular bands for the top, side and bottom regions of the model. It reads as a mechanical guide or mounting plate laid over the track piece, with no openings or separate moving parts.",
+  "art_direction": {
+    "composition": "Keep the sprite as three broad horizontal regions with a pale metal body and clear transparent cutout space around the shaped edges. Use stepped, blocky contours so the overlay feels like a precise machine stencil rather than a solid block.",
+    "palette": "Cool pale grey iron with slightly greener alloy notes, softened by darker graphite seams and tiny bright worn edges. Let the transparent areas stay fully empty and cleanly cut.",
+    "details": "The top band is the upper mount, the middle band is the longer side-facing strip, and the bottom band is the lower mount, each with crisp squared ends and small stepped recesses. Paint the metal with restrained facet changes and light edge wear, keeping the silhouette bold and readable against transparency.",
+    "character": "Utilitarian and engineered, like a workshop template pinned in place for alignment. It should feel tidy, weighty and exact, but still light enough to sit as an overlay.",
+    "opacity": "Preserve the alpha so only the overlay shapes are drawn and the rest remains empty.",
+    "shape_language": "Emphasize the staggered block-step profile of the three regions, with no extra detailing that could imply new hardware."
+  },
+  "preserve": [
+    "Three separate horizontal model regions: top, middle side band, and bottom band.",
+    "Transparent background outside the overlay shapes.",
+    "The stepped rectangular silhouette and the exact placement of the regions on the cube faces."
+  ],
+  "avoid": [
+    "Adding bolts, labels, symbols or hoses.",
+    "Turning the overlay into a solid filled plate or a framed panel.",
+    "Introducing openings, slots or ports that are not present."
+  ],
+  "faces": {
+    "create:block/track_assembly_overlay": {
+      "part": "top region",
+      "direction": "A broad pale metal strip with squared ends and stepped blocky edges, sitting as the upper overlay band on the cube face."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "51a67900c97a180317393b3afd8468846f195b4fc58ffca5e6143bb3ad18b1e0",
+    "suggested_materials": [
+      "pale steel"
+    ],
+    "generated": {
+      "family": "7c055a1d8651cc24599ef889ba5934f9b584e8524a14e478f0828d4ecde09d06",
+      "materials": "532011347486758a892b74f17f00dddc2c4f1b1d62e70d1899d34f61bfa848d5",
+      "identity": "412427ad69dde9fa1b51cb2f15376ad59287e85ebed57fe143d9bf8e615d3fb7",
+      "art_direction": "c16ca62f31d627253658aca9a55799a39c56cd8ed97d74bbae4226d2270f73d2",
+      "preserve": "c514f1f478c227db2dc370c22d85b95f8af92241971a3a1ffacc0a6115fa2280",
+      "avoid": "19bec21b6329128552b9292350b0946cc5ef9c292b1724d317fc1619ccc3012b",
+      "faces": "523bac6803f89f8bd45981d6572e7e6ed7690194342c10fd0bd14f6f992d15f0",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

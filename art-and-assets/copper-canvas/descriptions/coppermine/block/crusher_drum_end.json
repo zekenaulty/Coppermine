@@ -1,0 +1,61 @@
+{
+  "asset": "coppermine:block/crusher_drum_end",
+  "name": "Crusher Drum End",
+  "family": "machinery.coppermine",
+  "materials": [
+    "andesite_alloy",
+    "copper",
+    "honey_oak",
+    "iron"
+  ],
+  "identity": "A square end view of a crusher drum for a coppermine machine, with a thick outer metal collar framing a central wooden-looking hub and a tiny dark axle spot at the center. The silhouette is a flat 16x16 mechanical end cap with a broad inset square and no openings.",
+  "art_direction": {
+    "composition": "Paint it as a concentric machine end: a strong square frame, then a recessed inner ring, then a compact central hub with a small darker core. Keep the geometry rigid and centered, with the ring and hub stepping inward in clear layers.",
+    "palette": "Cool grey-green alloy and muted iron around the edge, warmed by a peach-copper and honey-oak center, with a small brown core spot. Use soft contrast and a few bright wear hits, but keep the overall tone industrial and restrained.",
+    "details": "The outer border should read as a chunky metal collar with squared corners and slight bevels, enclosing a broad inset frame. The middle is a blocky drum face with subtle faceting and a darker central dot that suggests the axle or fastening point.",
+    "character": "Sturdy, machined, and slightly worn, like a heavy workshop component that has seen repeated contact. Give it a hand-built frontier-engineering feel rather than polished factory precision.",
+    "shadowing": "Use two or three bold contact-shadow shapes to separate the collar, inner frame, and center hub, with darker overlap at the seams.",
+    "surface_treatment": "Add fine worn-edge highlights on the frame and a few soft planar shifts on the hub so the face feels metal-and-wood mechanical rather than flatly tiled."
+  },
+  "preserve": [
+    "Keep the object centered as a square end face of a crusher drum.",
+    "Keep the broad outer frame, the inset square ring, and the small dark central spot in the same positions.",
+    "Do not add any ports, grilles, windows, or extra protruding fittings."
+  ],
+  "avoid": [
+    "No perspective tilt or three-dimensional scene.",
+    "No decorative symbols, labels, bolts that imply new hardware, or additional openings.",
+    "Do not turn the face into a generic stone block or a gear wheel."
+  ],
+  "faces": {
+    "coppermine:block/crusher_drum_end": {
+      "part": "The full end cap of the crusher drum, including the outer square collar, the inset frame, and the central hub area.",
+      "direction": "Show the outer metal ring as a pale grey-green alloy border, the inner square as a slightly warmer worked metal surround, and the center as a compact honey-oak or copper-toned hub with a dark fastening dot. Keep the layers flat and centered, with the same square structure filling the whole sprite."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The center may be a capped axle or a recessed fastener rather than exposed wood; keep it visually simple and dark."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "b377716a08174b7bc0e2115a3d4b5151117443dd3ae231acbda573a6ada536e8",
+    "suggested_materials": [
+      "bronze"
+    ],
+    "generated": {
+      "family": "da35141abd735555f698d6fca75fff7fe2615fcd730cae3d5114a3c84e6b8473",
+      "materials": "eabbc4eae2cd797369dbd33b49faaa47cf7acd02af2b7c9d23cca2d611212c9d",
+      "identity": "58fecc243abeb7880ecad0d654f2d8c92401ce7b01218e23557e36a7e2224de1",
+      "art_direction": "7c48919d7ca5172f35200298b4f4e2125b6bb3dec9fe9bc3d16ea17d19e2825d",
+      "preserve": "a27e9ba1e9da05f4405d9f681dd8de2336fbb33b4ccf7a4c36b71b408412e0a0",
+      "avoid": "d41c0738c4d0aac45e9dde600265ef2570e72fe10157421e7c2b0d7f2c9f41c3",
+      "faces": "7902ae2209f049277940ed98b45d8374c3dc13493393a7c97f7f8032d8e56b45",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "8bbb8db934b0612890456df0a74907b1905227dd275ac0742d6f74466632c155"
+    }
+  }
+}

@@ -1,0 +1,55 @@
+{
+  "asset": "minecraft:entity/decorated_pot/snort_pottery_pattern",
+  "name": "Snort Pottery Pattern",
+  "family": "architecture.models",
+  "materials": [
+    "fired_clay"
+  ],
+  "identity": "A decorated pot pattern layer for the Snort motif, painted as a vertical band that wraps the pot's side and leaves the rest of the pot texture empty. It reads as a simple, symmetrical emblem with a central dark figure and lighter terracotta framing above and below.",
+  "art_direction": {
+    "composition": "A compact decorative strip with a broad dark middle shape, stepped shoulders, and warm clay borders top and bottom. The silhouette should stay clean and blocky, with the pattern sitting centered in the atlas rectangle and transparent elsewhere.",
+    "palette": "Muted terracotta browns and brick reds with a deeper maroon-brown core and slightly lighter clay highlights at the band edges.",
+    "details": "Use flat painted clay tones with small stepped edges, gentle surface variation, and no extra objects or text. Keep the motif readable as a pot band from a distance, with the darker central shape suggesting a stylized snorting face or snout-like mark rather than literal anatomy.",
+    "character": "Ancient, ceremonial, and slightly mischievous, like a carved emblem on a heritage vessel. The paint should feel hand-applied and weathered, but still crisp enough to repeat cleanly around the pot.",
+    "layer_behavior": "This texture is only the overlay pattern; everything outside the decorative band stays transparent and the base decorated pot shows through."
+  },
+  "preserve": [
+    "Use one vertically oriented side-band motif for the decorated pot.",
+    "Keep the pattern centered and symmetrical enough to read as a single recognizable snort emblem.",
+    "Maintain transparent empty space around the motif so it can overlay the pot side cleanly."
+  ],
+  "avoid": [
+    "Do not add handles, spouts, seams, or other pottery forms in this layer.",
+    "Do not turn the design into a full pot illustration or a background fill.",
+    "Do not introduce lettering, symbols, or extra ornament not present in the pattern."
+  ],
+  "faces": {
+    "minecraft:entity/decorated_pot/snort_pottery_pattern": {
+      "part": "pot side pattern",
+      "direction": "A vertical decorative strip in warm terracotta with a darker maroon-brown central emblem and lighter clay bands above and below, all cut cleanly against transparency. The sprite shows only the overlay motif, with no vessel body except the transparent edges around it."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "5fef9304d6d8e0cb569f7cb6af3bb478b487533b1fb5d267ca6144e606bbc6d3",
+    "suggested_materials": [
+      "terracotta"
+    ],
+    "generated": {
+      "family": "ce3c7fe53f8ce5a9de11a0c8a7cecc39a27d88fd447c072d6413db182e3b8857",
+      "materials": "f3f163973ee992972bdcbaca26f3e2b9fc2176e66498d13dbaba595bee65016b",
+      "identity": "f716e0f41c395c1d759d1697b938f771f1f8b3d714d44e4d814a2ac21c45f5d9",
+      "art_direction": "8fda1b4506d6497b7b0f608fe39aee882d5f08656fa1f9fa86e436549d6a6360",
+      "preserve": "7234b32315e892ba8a377a40856a4764b3ee51936027cb9aa504e33fae6d1853",
+      "avoid": "3cca453f8fe8bbef7b5affd5835410c42b50e00c8bf544c53b4f98a4882c1bb9",
+      "faces": "68e7986d3a063c3de16ed121b1dfc6bc11ac8ed89af0aec17ac471298fabac09",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

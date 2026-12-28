@@ -1,0 +1,54 @@
+{
+  "asset": "create:block/palettes/stone_types/cut/andesite_cut",
+  "name": "Andesite Cut",
+  "family": "architecture.masonry",
+  "materials": [
+    "stone"
+  ],
+  "identity": "A cut andesite block from Create, a plain stone building material with no fittings or openings. Its surface reads as squared stone slabs with soft chipped edges and a quiet, blocky mineral pattern.",
+  "art_direction": {
+    "composition": "Keep the whole 16×16 sprite as a seamless masonry tile with scattered rectangular stone patches and a restrained, repeating cut-stone rhythm. Use broad mid-grey planes with a few darker anchor stones and lighter fractured blocks to suggest dressed rock without a strong grid.",
+    "palette": "Cool grey stone with muted blue-grey and warm grey variation, low contrast overall, and only a few pale highlights on selected chips.",
+    "details": "Paint fine chipped edges, faint fracture specks, and subtle block-to-block tonal shifts so the surface feels hewn rather than smooth. Let the pattern stay evenly distributed and readable at a glance, with no single stone becoming a focal ornament.",
+    "character": "Solid, understated quarry stone with a calm industrial feel, suited to machinery bases and clean structural walls.",
+    "surface_rhythm": "Vary the stone faces just enough to avoid a tiled stamp look, but keep the overall repeat quiet and orderly.",
+    "lighting": "Use neutral flat illumination and small contact shadows only inside the stone breaks, never as cast shadowing."
+  },
+  "preserve": [
+    "A full-square cut-stone surface with no openings, border hardware, or directional features.",
+    "The overall masonry read as a plain block texture that can tile cleanly in every direction.",
+    "Muted grey stone coloration with irregular but restrained patchwork and chipped mineral edges."
+  ],
+  "avoid": [
+    "Any wood, metal, mortar lines, joints, inscriptions, or decorative carving.",
+    "Strong directional shading, perspective, bevelled frame edges, or a framed panel look.",
+    "Large cracks, dramatic strata, or high-contrast noise that would fight the block’s clean utility."
+  ],
+  "faces": {
+    "create:block/palettes/stone_types/cut/andesite_cut": {
+      "part": "full block surface",
+      "direction": "An even field of cut andesite slabs and chips, made of scattered rectangular grey stone patches with soft tonal breaks and no openings or fittings."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "0e1e02e7c790911ae7244e92d2e96d6b44417f71bf29f307d582b696e7529753",
+    "suggested_materials": [],
+    "generated": {
+      "family": "87b90911a81fefaedf4db215bb65e87d301d5122c4a7e013a3279aef77b72022",
+      "materials": "055ef6a5030cff1d5ab2e6a20bebad1cbc2e59179318e9d5b78d9f1140ac1360",
+      "identity": "7432ec20cf1fb9c5f3596ecef61314deb036754654def933dbf97ee921c4e5ff",
+      "art_direction": "aea49997676a27ed602b7f33d4c78103d6ec4147cded42246984ea76cb07129c",
+      "preserve": "cb28ab9fe9c74f31e8a164df82ba11203ecb37287e366cda0d6db3b6fc57d2b4",
+      "avoid": "f30202e5d965d41579630774ac2680b2d3eb7d031aa731cdf2055f66bff73241",
+      "faces": "4faeedc2b8e9698955db3aa387258fe80af639b2326f94b588f8b027ea0b0330",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

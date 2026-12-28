@@ -1,0 +1,60 @@
+{
+  "asset": "minecraft:item/compass_09",
+  "name": "Compass 09",
+  "family": "items.materials",
+  "materials": [
+    "iron",
+    "stone",
+    "redstone"
+  ],
+  "identity": "A round handheld compass icon with a dark outer rim, a pale metallic body, and a small inner red needle band across the upper half. The lower-left has a bright white highlight cluster that helps read the tilt and gloss.",
+  "art_direction": {
+    "composition": "Keep the compact circular silhouette with the thick dark rim, lighter inner ring, red horizontal indicator near the top center, and the bright wedge-like highlight at lower left. Treat it as a flat inventory icon with no extra parts or openings.",
+    "palette": "Muted charcoal, cool grey, soft silver, and a single saturated red accent, with a crisp white highlight and a few darker shadow planes.",
+    "details": "Paint the rim as a heavy dark metal ring with angular facets and a slightly uneven edge. Let the center read as a simplified compass face, mostly subdued grey with the red band floating across it and no extra markings.",
+    "character": "Sturdy, practical, and slightly old-fashioned, like a field instrument made from worn iron and simple mineral parts. It should feel compact and legible at a glance rather than decorative.",
+    "lighting": "Use small hard highlights and one or two bold shadow shapes, with the bright lower-left patch acting as the main specular cue.",
+    "surface": "Keep the surface smooth and icon-like, but break the greys into a few faceted planes so the object feels machined rather than painted flat."
+  },
+  "preserve": [
+    "Round compass silhouette.",
+    "Dark outer rim surrounding a lighter inner body.",
+    "Red horizontal indicator across the upper center.",
+    "Bright white highlight cluster in the lower-left area.",
+    "Single inventory icon with transparent background."
+  ],
+  "avoid": [
+    "Adding hands, numbers, letters, or a needle that extends outside the face.",
+    "Turning it into a 3D scene or adding a casing with ports or hinges.",
+    "Introducing extra markings that would imply a different item state."
+  ],
+  "faces": {
+    "minecraft:item/compass_09": {
+      "part": "inventory icon",
+      "direction": "A compact circular compass with a dark charcoal outer ring, a medium-grey inner disc, a vivid red bar near the upper center, and a bright white highlight wedge at the lower left."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The exact material of the housing is ambiguous; it may read as iron-like metal with stone-grey shading rather than a literal compass card."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "bf0965bad6ab585ec25eff0ba295473db47fe2f7478da2be0b234f45b39b8337",
+    "suggested_materials": [],
+    "generated": {
+      "family": "e88d53dd0f2c744db39f1e1f78b4f431256ef1acdae1b6a531a5ed8beca21e29",
+      "materials": "6654f63dceac7a925dadeaf5eab603f7344f5f95aaa42bdc1b24b155b6c4756a",
+      "identity": "c434592a40fb04742ae35d4b11fab737b684ab37f0a9164215fef251537566a8",
+      "art_direction": "a8063a1f1c852bc619bca5540e50b0a184478decf3ecbd984139de1634615d52",
+      "preserve": "cca20937dd4b5f898970abc756e02578b1cd1e57c0e0a2c632a7802bae1ddf94",
+      "avoid": "728c04e6ae6372832f7326aba1a472789b3bd4d1d0289b4cb9fc4ea5a1e20f72",
+      "faces": "63df6200eb0c7e3e5b1afaea2af63fe7304717bd306c599b271f22ad9adfdf84",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "77f260015102c679ce115cf6037322a79483813a75576e5d462b7325f4f2307b"
+    }
+  }
+}

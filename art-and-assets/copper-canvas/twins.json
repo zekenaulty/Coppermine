@@ -1,0 +1,8 @@
+{
+  "_about": "#504: a texture listed here uses the named texture's painting, because the game's two textures are pixel-identical; the catalog leaves it out of paint plans and the pack writes it from its partner while the two still match. The villager level badges are the zombie villager's: the villager's own gold, emerald and stone badges came back wrong twice, the zombie villager's from the same pixels did not.",
+  "minecraft:entity/villager/profession_level/stone": "minecraft:entity/zombie_villager/profession_level/stone",
+  "minecraft:entity/villager/profession_level/iron": "minecraft:entity/zombie_villager/profession_level/iron",
+  "minecraft:entity/villager/profession_level/gold": "minecraft:entity/zombie_villager/profession_level/gold",
+  "minecraft:entity/villager/profession_level/emerald": "minecraft:entity/zombie_villager/profession_level/emerald",
+  "minecraft:entity/villager/profession_level/diamond": "minecraft:entity/zombie_villager/profession_level/diamond"
+}

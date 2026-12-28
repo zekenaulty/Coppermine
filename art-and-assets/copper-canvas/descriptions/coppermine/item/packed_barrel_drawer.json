@@ -1,0 +1,59 @@
+{
+  "asset": "coppermine:item/packed_barrel_drawer",
+  "name": "Packed Barrel Drawer",
+  "family": "architecture.furnishing",
+  "materials": [
+    "honey_oak",
+    "forged_iron",
+    "stone"
+  ],
+  "identity": "A compact packed-barrel drawer item: a front-facing wooden drawer face banded like a small barrel, with a centered horizontal seam and two pale metal corner plates on the left and right edges.",
+  "art_direction": {
+    "composition": "A squat rectangular front with warm wood panels, a darker middle band, and small metallic edge blocks that read as reinforced barrel hardware. Keep the two stacked drawer-like sections and the strong central horizontal break that helps the object read as a packed storage piece.",
+    "palette": "Warm honey browns, deep umber shadows, and muted grey-iron fittings with a few lighter tan highlights on the upper wood. The metal stays subdued and practical, while the wood carries the richest color.",
+    "details": "Paint the wood in broad barrel-like planks with visible grain and a few darker seams, then place the pale metal corner caps and the thin middle rim as the only hard fittings. Let the lower half feel slightly darker and heavier, with small blocky highlights suggesting worn contact on the edges.",
+    "character": "Practical, sturdy, and workshop-made, like a little storage module built from a barrel and drawer front. It should feel hand-finished rather than ornate, with clean utilitarian geometry and a bit of age in the wood.",
+    "surface_handling": "Use chunky flat planes and broken ink edges so the face reads crisply at inventory size, with the upper wood panels slightly lighter than the lower ones.",
+    "hardware": "Keep the metal pieces simple and square, with only enough bevel to show they are reinforcing plates rather than decoration."
+  },
+  "preserve": [
+    "Single compact item silhouette with a rectangular front.",
+    "A clear horizontal division across the middle of the face.",
+    "Pale metal corner fittings at the left and right edges.",
+    "No extra openings, handles, labels, or decorative motifs."
+  ],
+  "avoid": [
+    "Round barrel staves that would replace the drawer-like front.",
+    "Any new latches, keyholes, vents, or slots.",
+    "Perspective tilt or side-view depth beyond the flat inventory sprite."
+  ],
+  "faces": {
+    "coppermine:item/packed_barrel_drawer": {
+      "part": "The whole inventory sprite of the packed barrel drawer, showing the front face as a stacked wooden storage front with reinforced edges.",
+      "direction": "Front view: a top wood panel, a darker middle band, and a lower wood panel, all framed by small pale metal corner blocks and edge trim."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "Whether the darker middle band is a structural rim or a drawer seam; keep it visually strong either way."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "940f1e221f98bcd2f2527faa09595904ad8dbf500a2805990334da3ad8707d55",
+    "suggested_materials": [],
+    "generated": {
+      "family": "17837a35074f38e88a6859f21b9b105f5018f21b9c7dc14030f62dc2ee160480",
+      "materials": "ecea7c8d7c175e1fd754f3e5061de855833465dde1d9eb5e495d6624158307db",
+      "identity": "589f088ffc9d0ef520cec6125affe51e37c01f9c98053c69c8c034dc576854c5",
+      "art_direction": "c089a7ad28752e792a79d8b076750ade25e00379c51813d1f1d006998caed6f4",
+      "preserve": "78f2123d8e51a27e74c2b6cc74997a0aff90a7f34e2ef491f0d508e2412495c3",
+      "avoid": "0127791cb2567813fafb38a2d8a7c9d254156bd23373510b55b76502dc8b723a",
+      "faces": "60680f90681c8ec908bc83a93c727f437a67e66fc13e4cec0fcf133cd8d4c8ef",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "bd159e545c093362c73447b936902c88725b660a5cecbd19f26f798013606997"
+    }
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "asset": "create:block/observer_indicator",
+  "name": "Observer Indicator",
+  "family": "mechanisms.redstone",
+  "materials": [
+    "stone",
+    "iron"
+  ],
+  "identity": "Observer indicator: a compact square panel with a recessed center, framed by a thicker outer border and a smaller inner border. The sprite is front-on and symmetrical, with a simple stepped square silhouette and no openings or separate moving parts.",
+  "art_direction": {
+    "composition": "A centered dark square sits inside two nested square frames, all kept strictly orthogonal and evenly balanced. The depth reads through layered borders rather than any protruding hardware.",
+    "palette": "Muted grey-on-grey with a darker charcoal core, mid-grey frame, and slightly lighter inner ring. Keep contrast restrained and mechanical, with only a few cool highlights on edges.",
+    "details": "Paint the outer border as a solid, flat mechanical bezel and the inner ring as a clean inset plate. Let the center read as a darker observation core or lens-like recess without becoming glassy, glowing, or open.",
+    "character": "Severe, utilitarian, and precise, like a small redstone sensing plate built to be read instantly at a glance. The feel is engineered and restrained rather than decorative.",
+    "edge_treatment": "Use crisp chamfered edges and faint wear on the corners to separate the nested squares clearly.",
+    "surface_treatment": "Keep the surfaces mostly matte with subtle panel shading, reserving the darkest tone for the recessed center."
+  },
+  "preserve": [
+    "Square, centered indicator face with a nested-frame layout.",
+    "Darker central square surrounded by progressively lighter borders.",
+    "Flat, front-on silhouette with no added protrusions, holes, or markings."
+  ],
+  "avoid": [
+    "Do not add lenses, screws, arrows, text, lights, or moving components.",
+    "Do not turn the center into an opening or window."
+  ],
+  "faces": {
+    "create:block/observer_indicator": {
+      "part": "up face atlas",
+      "direction": "This single atlas region should depict the whole indicator face as a centered square recess: a dark middle plate, a lighter inner frame, and a thicker outer border with crisp stepped edges. Shade it as layered stone or metal panels with no extra symbols, keeping the symmetry and the flat square outline intact."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "fe05258212a4570dbc1199b5d92675cd9cd757bde25867a0e014d4f7ec334d9d",
+    "suggested_materials": [
+      "dark stone"
+    ],
+    "generated": {
+      "family": "7c055a1d8651cc24599ef889ba5934f9b584e8524a14e478f0828d4ecde09d06",
+      "materials": "2ce497713241749c6456013c520084635451945c0aeef0f6971ef46d9cf7ebca",
+      "identity": "48c4804661a5145bd15be9b2225eebf2241f79b31994886eb63379df9c185900",
+      "art_direction": "5dadf593b649d7017968cbaf0d7a6bf07495c7a5a54d3e0a492a2f92efce5417",
+      "preserve": "dd33dbde70b1c31d54b0dc73f3382c1b5b51286197e2eb959a682da14e83a791",
+      "avoid": "3278c91cde53bd1bd9c39339bcb028a40a9fdaf9e818c881c136474ae7fd6138",
+      "faces": "eba51d720a6a7375cd77d63e355fe6f4a162a6c9360629115670b231d2e32505",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

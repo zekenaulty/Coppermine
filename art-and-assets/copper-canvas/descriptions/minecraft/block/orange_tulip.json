@@ -1,0 +1,58 @@
+{
+  "asset": "minecraft:block/orange_tulip",
+  "name": "Orange Tulip",
+  "family": "flora.plants",
+  "materials": [
+    "organic",
+    "foliage"
+  ],
+  "identity": "A single orange tulip flower, upright and centered, with one compact blossom above a slim green stem and a few narrow leaves flaring from the lower half. It reads as a cut-out plant sprite with transparent empty space around it and no pot, soil, or ground contact.",
+  "art_direction": {
+    "composition": "A simple vertical flower silhouette with the bloom at the top, the stem running straight down, and small leaves crossing out to the sides. Keep the shape delicate and readable at a glance, with the blossom slightly broader than the stem and leaves.",
+    "palette": "Warm orange petals with a fresh medium green stem and leaves, using soft midtones and darker shaded edges for depth. Keep the colours clean, cheerful, and natural, with no extra accents beyond subtle tonal variation.",
+    "details": "The blossom is a tight cup of overlapping petal planes, squared off at the top and narrowing where it meets the stem. The stem is slender and straight, with two to three simple leaves clustered in the lower half and no visible bulb, thorns, or seed head.",
+    "character": "Fresh, tidy, and lightly stylized, like a garden flower painted with crisp comic contours and gentle hand-painted shading. It should feel small, bright, and easily recognisable without becoming decorative or ornate.",
+    "shading": "Use two or three bold shadow shapes to separate petal, stem, and leaf masses, with darker ink along overlaps and softer colour inside each plane.",
+    "silhouette": "Preserve the narrow upright profile and the slightly wider flower head, with leaf tips protruding unevenly from the lower stem."
+  },
+  "preserve": [
+    "A single orange tulip flower with one blossom, one stem, and lower leaves only.",
+    "Transparent background with the plant isolated as a cut-out sprite.",
+    "Upright orientation and centered placement.",
+    "No pot, vase, bulb, soil, or extra stems."
+  ],
+  "avoid": [
+    "Repeating petals that make it look like a different flower type.",
+    "Thick stalks, bouquet grouping, or any rooted ground base.",
+    "High-detail botanical veins or realistic petal texture."
+  ],
+  "faces": {
+    "minecraft:block/orange_tulip": {
+      "part": "whole plant sprite",
+      "direction": "A compact orange tulip blossom sits above a straight green stem, with small side leaves clustered low on the stalk and empty space around the cut-out silhouette."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "e846f8a68f5bc0ee97ef5ddecd15417e18c922d034c23ef97710ac5b98597571",
+    "suggested_materials": [
+      "petals"
+    ],
+    "generated": {
+      "family": "f617b09d96a69b974775be3dbff4764fd6d54f7767c4fa8844dab519b1f83f4d",
+      "materials": "775fe30ab48965955a57556ae62654eed960bb25eb0b207e5f33df86c1a26de3",
+      "identity": "b7e9290433c10e473744dd03b4e570abb344a510299f46ee9d4fe6372d4b83ca",
+      "art_direction": "686a64759d7d829886cb1072d60db8d21500d82c25beecc12e5858e8e8c76beb",
+      "preserve": "13de434ba58e2255d06956b97bd9cc416c868d22bd79f7d390fec3fac836fa32",
+      "avoid": "7bfc93729380be6c8a7d2ba4e53db117a220a068e331a9c19096b03d80510bd1",
+      "faces": "ec6ec1b9fec2553612e37fcbc734fe0afa6122d9d9a642a634a7e30b1393ef3f",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

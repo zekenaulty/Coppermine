@@ -1,0 +1,58 @@
+{
+  "asset": "minecraft:entity/decorated_pot/archer_pottery_pattern",
+  "name": "Archer Pottery Pattern",
+  "family": "architecture.models",
+  "materials": [
+    "fired_clay"
+  ],
+  "identity": "The archer pattern of a decorated pot: one whole terracotta side panel with the archer motif pressed into the clay. The panel is solid clay edge to edge, never a motif on its own.",
+  "art_direction": {
+    "composition": "Warm terracotta clay fills the whole face edge to edge, with the lighter clay bands along its top and bottom edges as on the plain pot side, and the archer motif sits in the middle, pressed into the clay in darker maroon-brown.",
+    "palette": "Use muted terracotta browns, deeper clay-red shadows, and a few warmer tan highlights. The contrast should be subtle but readable, like pigment baked into fired clay.",
+    "details": "The design should feel carved or stamped into clay, with blocky angular shapes and a slightly worn ceramic softness. Keep the motif symmetrical enough to read quickly, but avoid adding any border, text, or extra symbols beyond the archer mark itself.",
+    "character": "Quiet, ceremonial, and utilitarian, like a traditional potter's emblem made for a frontier workshop. It should feel handmade, durable, and slightly weathered from kiln heat.",
+    "opacity": "Preserve the transparent background outside the emblem so only the pattern itself overlays the decorated pot.",
+    "finish": "Let the clay tones vary gently inside the mark, with soft baked shading rather than sharp metallic highlights."
+  },
+  "preserve": [
+    "Centered archer motif in the 16x16 square",
+    "Transparent empty pixels around the motif",
+    "Compact emblem intended for a decorated pot side pattern"
+  ],
+  "avoid": [
+    "Adding a full pot silhouette",
+    "Adding text, borders, or unrelated symbols",
+    "Turning the motif into a realistic person or weapon scene"
+  ],
+  "faces": {
+    "minecraft:entity/decorated_pot/archer_pottery_pattern": {
+      "part": "pot side pattern",
+      "direction": "The whole pot side panel, painted edge to edge in fired terracotta: lighter clay bands along the top and bottom, the archer motif pressed into the clay in the middle in darker maroon-brown. No part of the panel is empty, black, dark or glowing."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The exact historical meaning of the archer emblem is unclear, so keep it generic and symbolic."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "7a24d7007a5d680646d0bb2288e00c48388681d581ff408d20d6e27a7178368a",
+    "suggested_materials": [
+      "terracotta glaze"
+    ],
+    "generated": {
+      "family": "ce3c7fe53f8ce5a9de11a0c8a7cecc39a27d88fd447c072d6413db182e3b8857",
+      "materials": "f3f163973ee992972bdcbaca26f3e2b9fc2176e66498d13dbaba595bee65016b",
+      "identity": "c3bccbfc4381fec0e198a4b748b7c812a5a0ab3eeb1ed8ff0c4e22ec0ef09203",
+      "art_direction": "9c6e8b3d253224b2154aa7d008ec01ac5c19b1295d071f721f0cf47b89a02cdf",
+      "preserve": "50d56ea5b836f06ae3a285b649a1463ee75b543a039ea5ddab8c32b2abcd4585",
+      "avoid": "3ed14c6f7aaf28b713e6338549e4073ad9f7d87db8348e725a2940ed71401626",
+      "faces": "d43166e950d9753ace13bbbcf10257773e0a30378d698f5d70d2de0d119443c5",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "65a1e6b856a80fe6c7b49129d52a1c269cb35530a9eebe23abb0e975e86190e2"
+    }
+  }
+}

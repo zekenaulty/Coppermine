@@ -1,0 +1,59 @@
+{
+  "asset": "create:block/sail/frame",
+  "name": "Frame",
+  "family": "architecture.planks",
+  "materials": [
+    "honey_oak"
+  ],
+  "identity": "A rectangular sail frame made of thin wooden slats, with an open central window and a small crossbar structure inside. It reads as a lightweight lattice rather than a solid panel, with the outer border and inner bars kept symmetrical and the corners clearly separate.",
+  "art_direction": {
+    "composition": "Flat plank strips form a square border around a hollow center, with a few narrow internal bars crossing the opening and a small reinforced corner treatment. The silhouette stays crisp and airy, emphasizing the frame’s skeleton over any filled surface.",
+    "palette": "Warm honey oak with muted tan highlights, soft brown grain, and slightly darker joint lines; keep the contrast gentle so the open center remains the main visual read.",
+    "details": "Paint the slats with straight grain and subtle board-to-board variation, using darker seams where the pieces meet and only small contact shadows at overlaps. Let the inner bars feel thin and precise, like a light engineered wooden sail frame.",
+    "character": "Light, practical, and hand-built, with a tidy workshop feel rather than ornate carving.",
+    "readability": "Preserve the large open center and the distinct outer border so the object still reads immediately as a frame.",
+    "structure": "Keep the inner crosspieces slender and evenly spaced, with no added fittings or fasteners beyond what the sprite already shows."
+  },
+  "preserve": [
+    "Square outer frame with a hollow center",
+    "Thin internal bars and crosspieces",
+    "Corner placements and proportions",
+    "Lightweight open silhouette"
+  ],
+  "avoid": [
+    "Solid paneling that fills the center",
+    "Extra hardware, hinges, or metal fittings",
+    "Decorative motifs or repeating ornament",
+    "Heavy bevels that make it look like a thick block"
+  ],
+  "faces": {
+    "create:block/sail/frame": {
+      "part": "main frame border",
+      "direction": "A warm wooden border ring with straight plank grain, darker joints at the miters, and a few broad board divisions; the center remains open, with no glass or solid insert.",
+      "kind": "guided"
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "9a78f178997a13d4b644004bc0d59362a79e0e67713a5d9996173dbfa2f1d491",
+    "suggested_materials": [
+      "stained_timber"
+    ],
+    "generated": {
+      "family": "bd011e4fee56b9c08adb29cc010306e56190ea401c633c780622e2a95c6c9f3f",
+      "materials": "14b7261e92f4b559fa582cbe61e7a67cfb57a92da9d95b0739c12e0e0f3a349e",
+      "identity": "96c9335952d5b736bef1732133ec04c6185cf84c975d18f7a88885c534ccd4f2",
+      "art_direction": "fddb885964c0f83aa25157ca71f2d004b9b31b3e4b3cfc27ec126f9e12b2c5f3",
+      "preserve": "9a3466902efcdf468c9d47158787c13e1b9520bbda1b48ba57168c0e59641f7f",
+      "avoid": "c93cc120dc2187cd4eeeb22051924fa7a4e75e1902dcac043265e0b0e777f059",
+      "faces": "c6a549c9c5d9521459860f8c875032cb67222d0740867a141c55b28f10b99448",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

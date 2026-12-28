@@ -1,0 +1,67 @@
+{
+  "asset": "create:block/crimsite",
+  "name": "Crimsite",
+  "family": "terrain.rock",
+  "materials": [
+    "netherrack",
+    "stone"
+  ],
+  "identity": "Crimsite is a dense natural stone block made of dark red rock with scattered lighter mineral flecks and soft, irregular mottling. It reads as a solid terrain block with no openings, hardware, or directional features.",
+  "art_direction": {
+    "composition": "Use a quiet, repeating field of compact rocky facets with larger blotches and a few smaller specks breaking up the surface. Keep the stone evenly filled to the edges with no border or landmark, just natural variation that tiles cleanly.",
+    "palette": "Deep wine-red and dusky crimson with muted maroon shadows, plus occasional warm rose-brown flecks and a few near-black recesses. The contrast stays soft and earthy rather than bright or glossy.",
+    "details": "Paint the surface as rough volcanic stone with broad, slightly blocky patches and subtle porous depth, as if the rock has been weathered into rounded mineral islands. The lighter flecks should be sparse and irregular, never forming a pattern, while the darker seams pool quietly between shapes.",
+    "character": "Heavy, mineral, and ancient, with a dry underground feel and a restrained Create-style richness. It should feel like a premium decorative stone, not a noisy ore or patterned brick.",
+    "surface_rhythm": "Balance a few larger warm patches against smaller scattered chips so the texture remains lively at close range but calm when tiled.",
+    "lighting": "Keep the illumination even and flat, with only tiny contact shadows inside the mottling and no directional sheen."
+  },
+  "preserve": [
+    "A solid natural stone block with no openings, frames, joints, or hardware.",
+    "Dark red overall body color with scattered lighter mineral flecks.",
+    "Four texture variants that stay within the same material family and read as related natural stone surfaces."
+  ],
+  "avoid": [
+    "Do not add veins, crystals, metal seams, bricks, or carved details.",
+    "Do not introduce directional layers, borders, or any feature that would change the block's silhouette.",
+    "Do not make the surface glossy, wet, or lava-like."
+  ],
+  "faces": {
+    "create:block/palettes/stone_types/natural/crimsite_0": {
+      "part": "base stone variant",
+      "direction": "A compact field of dark crimson rock with a few lighter rose patches and small shadowed pits, arranged as an even tiling mineral surface."
+    },
+    "create:block/palettes/stone_types/natural/crimsite_1": {
+      "part": "base stone variant",
+      "direction": "A similar red rocky field with slightly shifted blotches and specks, keeping the same dense stone character and even edge-to-edge fill."
+    },
+    "create:block/palettes/stone_types/natural/crimsite_2": {
+      "part": "base stone variant",
+      "direction": "A darker, quieter stone field with subdued maroon masses and smaller warm flecks, still reading as the same natural rock type."
+    },
+    "create:block/palettes/stone_types/natural/crimsite_3": {
+      "part": "base stone variant",
+      "direction": "The deepest variant, with rich wine-red planes, faint mottled mineral breaks, and restrained contrast across the full square."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "9f038882eacfda476e3a36ef93d398cc6399db72ae1b8121c365feec756f7faa",
+    "suggested_materials": [],
+    "generated": {
+      "family": "add9af30e553a96e1e8123e64fe634a18e826222871306fe5128db4339de9f24",
+      "materials": "f0e243c4125b1320a86483b8964b0bce86733d2fa7cd30c4d6c631124dbb97b1",
+      "identity": "218c860008878228343c476572b772c17276f863ec8895652dd6a698b87adb79",
+      "art_direction": "527554b504d0b66793f487685e49e93ec0f533aba2640ab386dd3cd79d27dfd0",
+      "preserve": "c55a028b9d54ec0422860c65680dcd7bc9e89aa5f5cb99a84c03ef5dea8b3835",
+      "avoid": "ef373bdedc871e24f6a76cfc99b059f2b68e23da3ae51f35de0e80fd77b153fa",
+      "faces": "8a15bcb62a56f6c029d6d5fa2bb0efe9519a63931254ea22f7726cf8072ca51a",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

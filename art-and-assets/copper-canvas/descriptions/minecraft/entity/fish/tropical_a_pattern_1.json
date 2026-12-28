@@ -1,0 +1,55 @@
+{
+  "asset": "minecraft:entity/fish/tropical_a_pattern_1",
+  "name": "Tropical A Pattern 1",
+  "family": "creatures.beasts",
+  "materials": [
+    "wool"
+  ],
+  "identity": "A tropical fish pattern overlay for the aquarium fish skin, painting only the pattern layer on the body, tail and both fins while leaving the base fish shape underneath to show through. It is a pale white pattern with a few detached marks and short bars arranged across the fish parts, read as a simple ornamental marking rather than a new body shape.",
+  "art_direction": {
+    "composition": "Flat, irregular white markings scattered over the body area, with separate short patches on the tail and fins. The shapes are compact and blocky, keeping the overlay airy and sparse against transparent space.",
+    "palette": "Mostly near-white with very slight cool shading, intended to sit lightly over the fish's base colours.",
+    "details": "The pattern should feel crisp and lightweight, with small geometric dashes and blocks instead of organic stripes. Preserve the scattered placement and low coverage so the fish remains readable as the same tropical species at a glance.",
+    "character": "A clean, pale ornamental marking with a simple, bright, almost chalk-like look.",
+    "opacity": "Keep the markings opaque enough to read clearly, but only within the pattern shapes; the rest of the texture must remain empty.",
+    "style": "Use tidy hard-edged brushwork and a few soft tonal shifts, not noisy texture or repeating decoration."
+  },
+  "preserve": [
+    "This is an overlay texture, not the full fish body.",
+    "Separate markings on the body, tail, left fin and right fin must stay in their original positions.",
+    "The silhouette and spacing of the marks must remain sparse and recognizable."
+  ],
+  "avoid": [
+    "Adding any new fish anatomy or filling the empty transparent areas.",
+    "Turning the marks into stripes that run across the whole sprite.",
+    "Introducing text, symbols, or extra pattern elements not present in the original layout."
+  ],
+  "faces": {
+    "minecraft:entity/fish/tropical_a_pattern_1": {
+      "part": "body pattern",
+      "direction": "A cluster of small white blocks and short bars scattered across the fish's main body area, with the largest marks near the upper section and a few smaller marks stepping downward. The body pattern is isolated and floating on transparency, with no fill outside the painted shapes. By part: tail: The tail pattern is a small pale accent on the tail fin, shaped like a short white block and set apart from the body markings; body: The body pattern is the main cluster of pale markings, made of scattered white bars and blocks that decorate the fish's torso without filling it; left fin: The left fin pattern is a tiny white stroke on the fin area, a minimal decorative mark that leaves most of the fin transparent; right fin: The right fin pattern is a matching tiny white stroke on the opposite fin, echoing the same sparse ornamental treatment.",
+      "tint": true
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "6811507679a9dbc731a66b1668facfde8649a623f6219a59714d26206cc10a75",
+    "suggested_materials": [],
+    "generated": {
+      "family": "a4d1af5678d290dd9740c18ac9340239288fc545c1303b06f291c5569d5febd5",
+      "materials": "3d3222707171738e85aacb6e316b1f413169d8937bf7e40250fd7884e9814d8e",
+      "identity": "c7b21be40ea56d783f6a1334d35af3465b9b47eb000ddb3c47f62a43a82219c4",
+      "art_direction": "c766054e8db312609c9b96d4a6bfb33c6136ec0a5ae873502379b42f918b79a9",
+      "preserve": "8629e2fca5e335885aa14f2e916f2747103461aaa4e1e2c4b9f6b391fc7d9f47",
+      "avoid": "7f9e6e61d12930ea449bb46079b36391019102dedd4acb1097b6e2d27dd8804e",
+      "faces": "9c8d6b0891b82cffc2d93205edfd639353b77da4374437856755fe998b88f3c5",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

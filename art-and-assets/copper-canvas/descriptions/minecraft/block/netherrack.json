@@ -1,0 +1,53 @@
+{
+  "asset": "minecraft:block/netherrack",
+  "name": "Netherrack",
+  "family": "terrain.rock",
+  "materials": [
+    "netherrack"
+  ],
+  "identity": "A solid netherrack block: rough nether rock filling the full cube, with no openings, fittings, or separate parts. It is an even all-over mineral surface that reads as a single hostile stone mass when repeated.",
+  "art_direction": {
+    "composition": "Paint it as a dense, irregular rock tile with broad mottled patches, soft-edged pits, and blocky fractured planes that repeat cleanly. Keep the whole sprite fully filled, with the surface variation carrying the form rather than any distinct seam or inset.",
+    "palette": "Deep crimson-brown with darker maroon seams, muted rust midtones, and a few warmer ember-like flecks in the raised planes.",
+    "details": "Use chunky angular facets and scattered porous voids to suggest a scorched, volcanic crust. Shadows should sit in two or three bold shapes, with the darkest notes tucked into recess-like mottling and small fractures.",
+    "character": "Crude, ancient, and heat-warped, like cooled slag that still feels faintly alive. It should look dry, heavy, and aggressively uneven without becoming glossy.",
+    "surface_rhythm": "Keep the noise large and readable at block scale, avoiding tiny speckling or uniform grain.",
+    "lighting": "Use even illumination with only small local darkening in pits and seams; no directional cast shadow."
+  },
+  "preserve": [
+    "Single full cube block with no cutouts, hardware, or visible openings.",
+    "Crimson-brown netherrack surface covering the entire texture.",
+    "Rough porous rock character with dark seams and irregular pits."
+  ],
+  "avoid": [
+    "Any metallic shine or polished stone look.",
+    "Repeated motif patterns, veins that read as ore, or lava glow spilling out of cracks."
+  ],
+  "faces": {
+    "minecraft:block/netherrack": {
+      "part": "full block face",
+      "direction": "An all-over rough rock skin of dark crimson-brown netherrack, mottled with softer maroon patches, shallow pits, and a few darker fracture-like seams."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "a5b4e5d4b9f4c3cffc9693306f18f75e526cb6f77c00addd6e3551fea78ab5ab",
+    "suggested_materials": [],
+    "generated": {
+      "family": "add9af30e553a96e1e8123e64fe634a18e826222871306fe5128db4339de9f24",
+      "materials": "6298e63beadec1c4286ebaee45ef37f221d6272d2b2556c489f30e889ae1d0c8",
+      "identity": "8e52f745643f8ee19479ea54c643be99a0003adda6a9a5f20985d035d6a31026",
+      "art_direction": "07a342dfee2e0df4d0c2597322758e65cfad7982f6d4d7cf971a2dd94b85dc32",
+      "preserve": "58e1534ffdd93dd72e334162adbd4c88ad2e15ddf9c85d498f1fff8eb02b1549",
+      "avoid": "62bfee577a7cb8596361178c06d8ac8cd9f5a5b61ed4d121ec8294396581b4df",
+      "faces": "d559f72511cae29d2ed2f46ebb693e36e58bcc843c5bd5c2ce82af0eb1b8969c",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

@@ -1,0 +1,57 @@
+{
+  "asset": "minecraft:entity/villager/profession/toolsmith",
+  "name": "Toolsmith",
+  "family": "creatures.folk",
+  "materials": [
+    "leather",
+    "iron",
+    "brass"
+  ],
+  "identity": "Toolsmith villager profession layer: the robe and work gear overlay for the villager’s torso, arms, and apron area, with the underlying villager body left transparent except where this layer paints it.",
+  "art_direction": {
+    "composition": "Paint a compact toolsmith outfit with a dark work apron across the torso, sturdy shoulder coverage, and a blocky work-tool bundle held at the side. Keep the layer flat and front-facing, with the robe and gear parts separated cleanly against transparency.",
+    "palette": "Deep brown leather, soot-dark umber, muted brass accents, and a small pale iron tool head. Use warm shadowed browns with a few brighter worn edges and tiny metal highlights.",
+    "details": "The outfit should feel utilitarian and trade-worn, with stitched seams, panel breaks, and a heavier lower wrap than a normal villager robe. Add only modest trim and hardware, keeping the silhouette simple and readable at inventory scale.",
+    "character": "A practical village smith’s uniform: sturdy, plain, and serviceable, with the look of a worker’s apron rather than formal clothing.",
+    "surface": "Use broad leather planes with a few darker seam lines and worn edge highlights; keep the tool area compact and clearly metal.",
+    "shape": "Emphasise the squared villager robe outline and the narrow side-held tool shape without adding new straps, pouches, or extra accessories."
+  },
+  "preserve": [
+    "This is the villager profession overlay for toolsmith, not a full body skin.",
+    "Keep the robe/apron layer only; the base villager body remains empty wherever this texture does not paint it.",
+    "Retain the blocky robe coverage on the torso and arms, plus the side-held tool bundle shown by the sprite.",
+    "Do not add new openings, pockets, belts, or markings beyond what the layer already shows."
+  ],
+  "avoid": [
+    "No background, scene, text, or framing.",
+    "No extra body parts or fully painted base villager anatomy.",
+    "No ornate robe patterns, symbols, or additional tools."
+  ],
+  "faces": {
+    "minecraft:entity/villager/profession/toolsmith": {
+      "part": "robe overlay",
+      "direction": "Front-on unfolded villager profession layer showing the toolsmith’s dark apron and robe panels on the torso and arms, with the small side-held tool and pale metal head painted as the only bright functional accent; the rest stays transparent. By part: robe: A heavy toolsmith robe and apron layer in dark brown leather tones, with stitched seams, worn folds, and a small iron tool head held at the side; only this garment and gear are painted, while the base body remains empty elsewhere."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "bc1595b24669a915545c726916e50b25bdf85951e291a6407a87b0135e4855ca",
+    "suggested_materials": [],
+    "generated": {
+      "family": "8c6cfbe9005638c555a2ae2fb007d583396ec618959c09c5b9060d6dfcd3c63a",
+      "materials": "c40700f898171a5eeca8b06a73814a3287ce39dd2712356225621f95ee5cd36b",
+      "identity": "e109fb87e2a124b70598b57854f76aa6587f6cb91da217bf5cc382b06a8d4c5b",
+      "art_direction": "3aa7d0009c3be16c4e0ef8c832354f90e9b7b7052229c025f85b7479459594ce",
+      "preserve": "d58c279a92b02a82bda28cf255ddd1a8785bc0b8f7910b0a006a79d3231c2e1a",
+      "avoid": "8cefbb11ce05d74a9f570d41fd6b763981305447b118054d84b4a747d3e66086",
+      "faces": "7dc1c5efd50a3cb935682b957f21b15fd232c122718173c5df83ef4de638da84",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

@@ -1,0 +1,90 @@
+{
+  "asset": "minecraft:block/wheat",
+  "name": "Wheat Crops",
+  "family": "flora.plants",
+  "materials": [
+    "organic",
+    "foliage"
+  ],
+  "identity": "A wheat crop growth sprite, with each stage showing the same upright tuft becoming taller and denser from a tiny sprout into a full golden stalk cluster. The item icon is a single harvested wheat sheaf, angled diagonally and tied into a compact bundle.",
+  "art_direction": {
+    "composition": "Use a sparse, cut-out crop silhouette with empty space around the stems, letting each growth stage add more blades and heads without changing the plant’s rooted, upright posture. The harvested icon should read as a small gathered sheaf with a tapered bundle and no extra background.",
+    "palette": "Begin with vivid spring greens for early shoots, shift through olive and straw tones in the middle stages, and finish in warm yellow-gold with muted brown shadows in the ripe stages. Keep the colours clean and luminous, with darker local ink at stem overlaps and soft, hand-painted variation within each blade.",
+    "details": "Keep the crop as thin vertical stems with a few side blades, then add fuller branching heads and heavier grain clusters in later stages. The mature crop should feel airy rather than bushy, with narrow leaves, small pointed ears, and only a few grounded shadows near overlaps.",
+    "character": "Fresh, patient, and slightly wind-swept, like a carefully tended field crop in a clockwork pastoral world. The final stage should feel ripe and useful rather than wild or overgrown.",
+    "stage_progression": "Each stage should clearly increase in height, branching, and grain density while preserving the same central upright crop identity.",
+    "edge_handling": "Use crisp transparent cut-out edges with no soil patch, pot, or terrain attached to the plant sprite.",
+    "inventory_icon": "Paint the wheat item as a simple tied sheaf with layered stalks and a compact diagonal silhouette, more graphic than botanical."
+  },
+  "preserve": [
+    "Keep the object recognisable as wheat crops across all growth stages.",
+    "Keep the sprite as a single upright plant with transparent background and no added base or container.",
+    "Preserve the diagonal bundled sheaf silhouette for the inventory icon."
+  ],
+  "avoid": [
+    "Do not add flowers, seeds, fruit, or any non-wheat crop features.",
+    "Do not invent a pot, dirt mound, or planter base.",
+    "Do not turn the item icon into loose stalks; it should remain a tied bundle."
+  ],
+  "faces": {
+    "minecraft:block/wheat_stage0": {
+      "part": "first sprout",
+      "direction": "A tiny green shoot rises from the lower area as a minimal cluster of short blades, with lots of empty space around it and no visible grain head."
+    },
+    "minecraft:block/wheat_stage1": {
+      "part": "young seedling",
+      "direction": "A slightly larger green tuft adds a second and third blade, still low and sparse, with the plant reading as an early tender sprout."
+    },
+    "minecraft:block/wheat_stage2": {
+      "part": "small plant",
+      "direction": "Several narrow green leaves and a few taller tips form a thin upright clump, beginning to suggest stalks without any ripe colour."
+    },
+    "minecraft:block/wheat_stage3": {
+      "part": "developing stalks",
+      "direction": "The sprite shows a fuller cluster of green stems with the first hints of yellowing at the upper parts, still mostly leafy and slender."
+    },
+    "minecraft:block/wheat_stage4": {
+      "part": "half-grown crop",
+      "direction": "Tall green stalks are joined by pale yellow central stems, with a more complex branching shape and the first recognizable grain-bearing forms."
+    },
+    "minecraft:block/wheat_stage5": {
+      "part": "forming heads",
+      "direction": "The crop grows denser and taller, mixing green leaves with stronger golden stalks and more distinct ear shapes near the top."
+    },
+    "minecraft:block/wheat_stage6": {
+      "part": "nearly ripe stalks",
+      "direction": "Most of the plant is now golden with only a little green remaining, and the heads are broader and heavier, suggesting close-to-harvest wheat."
+    },
+    "minecraft:block/wheat_stage7": {
+      "part": "ripe wheat crop",
+      "direction": "A full mature wheat tuft fills the sprite with layered golden stalks, stout grain heads, and warm brown shadows between stems."
+    },
+    "minecraft:item/wheat": {
+      "part": "harvested wheat sheaf",
+      "direction": "A compact diagonal bundle of pale gold stalks is tied together, with overlapping straw-like pieces and a rounded heavier end to one side."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "6cc0907436f3dbedee7ecf7d2cfdb6d853dceb9293dd1183d546afc3caba1cf2",
+    "suggested_materials": [
+      "dried_straw"
+    ],
+    "generated": {
+      "family": "f617b09d96a69b974775be3dbff4764fd6d54f7767c4fa8844dab519b1f83f4d",
+      "materials": "775fe30ab48965955a57556ae62654eed960bb25eb0b207e5f33df86c1a26de3",
+      "identity": "b94bafeab33af6e408f076fdcfb821b7be3e32f6ddc63600056881b9c62a92c3",
+      "art_direction": "2ccf064de58e4b04898b331eb925f1248f11e35fd11e5f9bdb8ce982fd824aae",
+      "preserve": "6dc514cf46d2788311637465be3d801af75782c26463e0baaad37e19a1efe949",
+      "avoid": "651bd59078370b09064e795492788352a46851e1c13fdf25f5b7ee91e7c7fe44",
+      "faces": "874acb1df51390142f0dae073b8dd5a9bcce4f5ebd8810f0b28bffd2d8925d4b",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

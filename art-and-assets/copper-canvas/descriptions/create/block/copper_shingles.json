@@ -1,0 +1,57 @@
+{
+  "asset": "create:block/copper_shingles",
+  "name": "Copper Shingles",
+  "family": "machinery.create",
+  "materials": [
+    "copper"
+  ],
+  "identity": "Copper shingles block: a copper roof surface made of overlapping shingles arranged in two horizontal bands, with the upper band and lower band continuing seamlessly around the block's sides.",
+  "art_direction": {
+    "composition": "Paint it as a tiled copper skin with broad overlapping plates, each shingle blocky and slightly offset to suggest layered roof coverage. Keep the silhouette flat and uninterrupted, with the seam between the two sprite bands reading as the change from upper course to lower course.",
+    "palette": "Warm salmon copper with peach highlights, muted chestnut shadows, and sparse deeper rusted folds in the overlaps.",
+    "details": "Show hammered copper facets, soft worn sheen on the raised edges, and darker joints tucked under the overlaps. Keep the look mechanical and crafted rather than leafy or organic, with no added seams beyond the shingle stacking already present.",
+    "character": "Sturdy and workmanlike, like a roof piece from a clockwork foundry building, with a sun-warmed copper glow and carefully aligned plates.",
+    "surface_rhythm": "Make the upper and lower bands read as two staggered shingle courses, each with simple angular plate breaks and slightly different highlight placement.",
+    "weathering": "Use only light verdigris tinting in creases and edges; keep it subtle so the copper still reads as cleanly finished."
+  },
+  "preserve": [
+    "It is a copper shingles block, not a flat sheet or solid ingot.",
+    "The texture is split into two horizontal regions that represent the same shingled surface continuing over the block.",
+    "The shingle layering and overlap pattern must stay readable as roof tiles on all visible sides.",
+    "No openings, ports, frames, or hardware are part of this object."
+  ],
+  "avoid": [
+    "Avoid wood grain, stone joints, or brick courses.",
+    "Avoid large patches of heavy oxidation or dirt that would hide the shingle structure.",
+    "Avoid perspective, bevelled 3D rendering, or any extra ornament unrelated to roofing plates."
+  ],
+  "faces": {
+    "create:block/copper/copper_shingles": {
+      "part": "upper course of shingles on the north, south, east, and west faces",
+      "direction": "The top half of the atlas shows the upper band of roof tiles wrapping the block, with broad copper plates, staggered overlaps, and a few brighter worn ridges along the exposed edges."
+    }
+  },
+  "shared": [
+    "create:block/copper/copper_roof_top"
+  ],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "fa3c0962038fa39558b92a4599086717a8d932082068544ad16c7c57a810a981",
+    "suggested_materials": [],
+    "generated": {
+      "family": "61fc734af76956d332587ffa16d1e4a9541cfec0fa2f5eff9505e5b03370f584",
+      "materials": "82ebc6ebc158ec3750ae434f3e5405d72f48ab4f25f5648e33bd646acd54bc2e",
+      "identity": "a6e1dd798e89480cbe074c60fb91025de47ac926d2de88d324c8c0645a4fd1f0",
+      "art_direction": "41fc9e13f37973fa6d50dfa591bb288b43825cc1a90bbeed6cd17444cf437084",
+      "preserve": "8006e41fa5af1346f847fb636527fd7545defded7e81f44660d4c7b73abe686e",
+      "avoid": "0e60ad712f2af5eca897a660397b08e1af9e206ed6f64580429290b3373ed641",
+      "faces": "418e8120199a71ce5181b46fc4f2241d1ad09a313d1ec2ad60458794cb52b70b",
+      "shared": "e7c485e46868426bfef777174b5c93f9e8687b55b3f33660d9ae8e6851e5a0a2",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

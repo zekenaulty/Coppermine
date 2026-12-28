@@ -1,0 +1,71 @@
+{
+  "asset": "minecraft:block/lectern",
+  "name": "Lectern",
+  "family": "architecture.furnishing",
+  "materials": [
+    "honey_oak",
+    "stained_timber",
+    "paper",
+    "leather"
+  ],
+  "identity": "A wooden lectern with a slanted top and a sturdy central pedestal, recognizable by the small book-rest lip and the inset book opening on the front. The model keeps a broad rectangular base, a narrow stem, and a top support that reads as one piece from all directions.",
+  "art_direction": {
+    "composition": "Build it as a warm oak-and-timber workstation with crisp plank edges, a slightly darker base, and a lighter reading surface. Give the sloped top a framed, carefully planed look so it feels hand-made and scholarly rather than ornate.",
+    "palette": "Golden honey oak, muted tan boards, deeper brown shadow planes, and a single muted accent for the book inset. Keep the contrast gentle and earthy, with darker seams and contact shadows instead of high shine.",
+    "details": "The base texture shows horizontal plank bands with a centered red book/block inset near the lower middle, while the front texture keeps the book detail on the left side and a lighter vertical board panel on the right. The side texture is mostly plain wood framing with a darker underside at the top and stepped support shapes; the top texture shows the slanted reading board with a raised border and a faint central plank pattern.",
+    "character": "A practical village scholar’s stand, sturdy and well-used, with a calm workshop warmth and a slightly old-library feel.",
+    "wear": "Use subtle edge darkening and soft corner wear on the wood, especially where hands would brush the lectern.",
+    "book_inset": "Render the book area as a compact, clearly separate object detail rather than part of the timber grain."
+  },
+  "preserve": [
+    "One lectern with a slanted upper reading surface and a narrow pedestal beneath it.",
+    "The book opening/detail must stay on the front-facing area and not move to other faces.",
+    "Keep the overall silhouette blocky and symmetrical, with no extra openings, drawers, hinges, or hardware."
+  ],
+  "avoid": [
+    "Do not add metal straps, hinges, locks, or carved ornaments.",
+    "Do not turn the top into a hollow shelf or add new apertures.",
+    "Do not introduce text, symbols, or a visible separate book on the top surface."
+  ],
+  "faces": {
+    "minecraft:block/lectern_base": {
+      "part": "lower pedestal and front block",
+      "direction": "A mostly horizontal timber banded surface in honey oak, with darker plank seams and a centered red inset near the lower middle; the wood reads as solid and closed, not open."
+    },
+    "minecraft:block/lectern_front": {
+      "part": "book-rest face and front support",
+      "direction": "A split face with a small book area on the left in muted red, green, and gold, and a tall lighter wooden panel on the right framed by darker brown edges; the opening/book detail is confined to the left section."
+    },
+    "minecraft:block/lectern_sides": {
+      "part": "side support and upper brace",
+      "direction": "A mostly plain wooden side with a darker top band, a lighter central plank field, and a deeper brown lower-left support mass; the shape suggests the lectern’s angled structure without any openings."
+    },
+    "minecraft:block/lectern_top": {
+      "part": "slanted reading surface",
+      "direction": "A framed top board in honey oak with a shallow inset central plank pattern and a narrow border around it; the surface is solid wood with a gentle raised lip, not glass or metal."
+    }
+  },
+  "shared": [
+    "minecraft:block/oak_planks"
+  ],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "6744128651f458f759c9a93812dd1084457a6b50d2b92fb5bd1add57271e1a91",
+    "suggested_materials": [],
+    "generated": {
+      "family": "17837a35074f38e88a6859f21b9b105f5018f21b9c7dc14030f62dc2ee160480",
+      "materials": "708202b731f6dc79fa803b88575e7c6fdbe80a88e2085563c50c103cc7e83832",
+      "identity": "7c63dd83ef07c35b5675e3fc7dbe82d20fa69d3ec980ce240f60fe3024d0bc38",
+      "art_direction": "62598b12a7226374703168748a218bb46883593620483038bd96c07c0f57a6f2",
+      "preserve": "de240c6ea0cf18bbda8c17fe744a16cfcddc430acbed4606f4dce8937bcd8006",
+      "avoid": "2031ccee8cedcce78132c2f0733f073dd4313f77487c6f66be6541ff388eb984",
+      "faces": "123f670ed7cb44122d944644b89e767cc28c3322b1310818a1c93fb012a543a1",
+      "shared": "805283de3f6395ecc24df9a23ff4eedb2f69deac7d7e4bba93ecef9e1716576f",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

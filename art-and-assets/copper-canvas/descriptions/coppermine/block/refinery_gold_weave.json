@@ -1,0 +1,60 @@
+{
+  "asset": "coppermine:block/refinery_gold_weave",
+  "name": "Refinery Gold Weave",
+  "family": "machinery.coppermine",
+  "materials": [
+    "brass",
+    "andesite_alloy",
+    "iron"
+  ],
+  "identity": "A square removable sorting tray insert with a tight woven metal lattice set into a warm frame. The weave is shown as one flat face, meant to read as a fitted tray surface rather than a whole container.",
+  "art_direction": {
+    "composition": "A rigid square border encloses a centered grid of interlaced bars, with the weave reading as a shallow fitted panel. The frame is heavier at the corners and the lattice sits flush inside it.",
+    "palette": "Warm brass-gold edges, pale alloy-green grey strands, and deep shadowed gaps, with restrained dark brown-green recesses. The overall feel is sunlit metal with muted industrial warmth.",
+    "details": "Paint the border as polished contact-worn metal with small bright corners and darker protected edges. The interior should be a disciplined crisscross of flat strips with alternating light and shadow bands, leaving the open squares visibly dark.",
+    "character": "Sturdy, precise, and refinery-made, like a practical sieve or sorting insert built to catch and separate material. It should feel engineered rather than decorative, with a clean mechanical rhythm.",
+    "surface_rhythm": "Keep the lattice regular and square, with bold dark gaps between the bars and only slight variation in metallic sheen.",
+    "edge_treatment": "Give the perimeter a slightly thicker, more valuable brass look than the inner weave so the insert reads as a framed component."
+  },
+  "preserve": [
+    "Square overall silhouette.",
+    "A central woven grid with open square gaps.",
+    "A continuous border around all four sides.",
+    "The object reads as a single flat tray-face texture.",
+    "Bright corner accents and darker inner recesses."
+  ],
+  "avoid": [
+    "Any extra handles, latches, pipes, or fasteners not visible in the sprite.",
+    "Turning the weave into cloth, rope, or organic netting.",
+    "Perspective, bevel-heavy 3D rendering, or background scene elements."
+  ],
+  "faces": {
+    "coppermine:block/refinery_gold_weave": {
+      "part": "The removable tray insert face",
+      "direction": "A square framed panel with a tight woven metal grid filling the center and a thicker warm border around it, showing dark square openings between the strips."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "0656cae609ffe8f3c306b45214418bccb7001485967e136b9eca15a98d46f180",
+    "suggested_materials": [
+      "bronze"
+    ],
+    "generated": {
+      "family": "da35141abd735555f698d6fca75fff7fe2615fcd730cae3d5114a3c84e6b8473",
+      "materials": "729b49669a3ecd8601b64baa3d37d347e8c3b12c80c17039e8cd07d696dda299",
+      "identity": "c72a144439ce579841b4d4c4bef370d5b7d9c01c9a9aea375491592c9edef52b",
+      "art_direction": "9ba78517b3b559a64efa49fc8db2742db45a12ac57015c93461718572fd72186",
+      "preserve": "5a893f20634c8f294426decbc75bc8eb5b3b0d55dbbeb5072684e7ea9cf81feb",
+      "avoid": "6d2bf208ba5f6dd2a2fd6ba7143ce28c964d906f2b483bdf9733fe31e24bb270",
+      "faces": "b584a27d86f0a5d6f0ec375107d5a0821acbe58258895a0db4a6f61ee1948c42",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

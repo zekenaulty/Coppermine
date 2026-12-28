@@ -1,0 +1,68 @@
+{
+  "asset": "minecraft:block/cocoa",
+  "name": "Cocoa",
+  "family": "flora.plants",
+  "materials": [
+    "organic",
+    "bark"
+  ],
+  "identity": "Cocoa pod block, shown in three growth stages as a small hanging pod with a rounded main body and a short attachment stem. The sprite layout keeps a compact top cap, a larger side body, and a narrow side spur in fixed positions so the growth state reads instantly.",
+  "art_direction": {
+    "composition": "Paint it as a little three-part pod with one rounded mass, a smaller upper cap, and a thin side connection, each stage growing larger and fuller while keeping the same silhouette. Let the surface stay simple and plantlike, with soft blocky planes rather than carved hardware.",
+    "palette": "Start with muted olive-green for the youngest pod, shift through warm tan and ochre, and finish in rich cocoa brown with honeyed highlights on the oldest stage. Keep shadows restrained and earthy, with a few slightly lighter facets to suggest ripening.",
+    "details": "The youngest stage should look small and firm, with a pale top-left highlight and a darker lower-right side; the middle stage broadens into a squat nut-like form; the mature stage becomes fuller and warmer with a more pronounced shoulder and deeper brown mass. Keep the side spur and top attachment in the same places across stages, and preserve the open magenta transparency around the sprite.",
+    "character": "A humble ripening pod with a dry, cultivated forest-garden feel, more botanical than decorative. It should read as edible plant matter that matures from greenish and tight to golden-brown and plump.",
+    "shape_progression": "Make each stage visibly larger and rounder than the last, while keeping the same basic pod geometry and attachment layout.",
+    "surface_treatment": "Use subtle faceting and soft pigment variation, but avoid strong stripes or mottling so the form stays clean at sprite scale."
+  },
+  "preserve": [
+    "Three distinct growth stages for the same cocoa pod.",
+    "A compact hanging pod silhouette with a small attachment point and a side spur in consistent positions.",
+    "Transparent empty background around the object.",
+    "Stage 0 is the smallest and greenest; stage 2 is the largest and darkest."
+  ],
+  "avoid": [
+    "Adding leaves, vines, or extra botanical parts not present in the sprite.",
+    "Turning the pod into a container, shell, or mechanical object.",
+    "Introducing markings, patterns, or ports unrelated to the original layout."
+  ],
+  "faces": {
+    "minecraft:block/cocoa_stage0": {
+      "part": "young pod body",
+      "direction": "A small olive-green rounded pod with a pale top-left facet, a darker right-side mass, and a narrow upper cap area, all cut cleanly against transparency."
+    },
+    "minecraft:block/cocoa_stage1": {
+      "part": "half-grown pod body",
+      "direction": "A larger tan pod with a square-leaning rounded body, a small lighter top cap, and a short right-side spur that reads as the stem connection."
+    },
+    "minecraft:block/cocoa_stage2": {
+      "part": "ripe pod body",
+      "direction": "The fullest brown pod, with a broader rounded body, brighter peach highlights on the upper-left and lower-right facets, and the same short stem spur at the side."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "Whether the tiny upper-left block in the youngest stage should read as a separate lobe or simply a highlight within the pod shape."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "8c6af1b36f1cc2ebd720c7376ccdb77510b4445270243127b52c3fbcbb438336",
+    "suggested_materials": [
+      "none"
+    ],
+    "generated": {
+      "family": "f617b09d96a69b974775be3dbff4764fd6d54f7767c4fa8844dab519b1f83f4d",
+      "materials": "a2d80bd1830bab4aac33dfbb3176c930db2495f4589ff7004df53ea458dd7116",
+      "identity": "adda212cb49f7abec8a83f3e9178e214c0346336f1d5437b0eeedda8475dde83",
+      "art_direction": "b5f4b1db15ee2aaeeb92890be9bbe2438ee69f744fb9cc7f72af34ae43dc69a1",
+      "preserve": "d376944d9701c6594c1930f0b9bde7ee9f283f6b94d4be57cc3951d26649aa93",
+      "avoid": "9d94bb1b0dcd873a8d8ee71f56425d9f0274043f0216799c509c22e3ac4f0885",
+      "faces": "f41299c5f74bcbd0eadf64aade97c56dbdef2133abfa335c1563a960f672b208",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "f94794d5c75e26b927795f60fa030f66aac5afb8c655f1b5242f90d67a6c3696"
+    }
+  }
+}

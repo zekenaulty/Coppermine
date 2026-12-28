@@ -1,0 +1,59 @@
+{
+  "asset": "coppermine:item/steel_ingot",
+  "name": "Steel Ingot",
+  "family": "items.materials",
+  "materials": [
+    "iron",
+    "andesite_alloy"
+  ],
+  "identity": "A compact steel ingot, a slightly tapered rectangular billet with chamfered corners and a bright top-left highlight. It reads as a single solid metal bar with no openings, fittings or separate parts.",
+  "art_direction": {
+    "composition": "Blocky and weighty, with a left-to-right diagonal mass and a flatter top face catching the strongest light. The silhouette should stay compact and slightly irregular, like a cast or forged billet with softened edges.",
+    "palette": "Cool graphite grey with pale silvery highlights and a few darker blue-grey shadow planes. Keep the sheen restrained and metallic, with only small bright accents rather than mirror shine.",
+    "details": "Use angular faceting and a few broad shadow shapes to suggest dense steel rather than polished chrome. Let the paint feel hammered and worn at the edges, with tiny chips and soft tonal shifts across the faces.",
+    "character": "Sturdy, utilitarian, and heavy, like raw workshop stock ready for crafting.",
+    "surface_treatment": "Break the body into simple planar facets so the ingot feels forged rather than perfectly machined.",
+    "lighting": "Keep the brightest highlight on the upper-left ridge and let the lower-right side fall into darker graphite shadow."
+  },
+  "preserve": [
+    "Single ingot shape only.",
+    "Compact rectangular billet silhouette with slight taper and chamfered corners.",
+    "No holes, sockets, straps, labels, or attached hardware.",
+    "Strong top-left highlight and darker lower-right mass.",
+    "Readable metallic depth within one 16x16 item sprite."
+  ],
+  "avoid": [
+    "Do not make it look like a stone chunk, silver gem, or machine part.",
+    "Do not add dents deep enough to imply damage or a functional opening.",
+    "Do not use warm copper tones or gold shine."
+  ],
+  "faces": {
+    "coppermine:item/steel_ingot": {
+      "part": "entire item silhouette",
+      "direction": "front-on inventory icon view, showing the whole ingot as one object"
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "6680c8bc609b7fde9d455f01d1f5d6c14c252c9f1e72f80aa118469a4b1c9211",
+    "suggested_materials": [
+      "steel"
+    ],
+    "generated": {
+      "family": "e88d53dd0f2c744db39f1e1f78b4f431256ef1acdae1b6a531a5ed8beca21e29",
+      "materials": "532011347486758a892b74f17f00dddc2c4f1b1d62e70d1899d34f61bfa848d5",
+      "identity": "abfb2fa09d7db4f194ed2ed9de80579c850910212b0dfe50064ba1bdc12c8179",
+      "art_direction": "bd42381c8c32b7b8a6615bd8fa108726fd20d40fbfacceb8e96e82f1550ca2a1",
+      "preserve": "4b6c8bb09da7a46ba630f4f4d89b87c2b81fc88a1f7002233eb88a3969cb4ec1",
+      "avoid": "314f040621da728b9883d3d03916e4da9f3e8dcb2079cd755aab405c28f4a63c",
+      "faces": "e2cf5f580e169c6d361f45dcefe93bbc600ad388d0717155c3a57a8a61ec84b2",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

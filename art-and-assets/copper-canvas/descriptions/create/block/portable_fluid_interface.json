@@ -1,0 +1,62 @@
+{
+  "asset": "create:block/portable_fluid_interface",
+  "name": "Portable Fluid Interface",
+  "family": "machinery.create",
+  "materials": [
+    "copper",
+    "forged_iron"
+  ],
+  "identity": "A compact copper-topped portable fluid interface block with a dark central receiver inset into a copper frame. It reads as a small machine unit with a plain top plate, a framed side body, and a hollow-looking front opening on one face.",
+  "art_direction": {
+    "composition": "Keep the silhouette as a tight square device with copper skin wrapping the outer faces and a darker metal core set into the center. The upper and lower regions should feel like separate machine modules joined by a narrow body, with the front opening remaining the clearest state cue.",
+    "palette": "Warm salmon copper against dark charcoal iron, with tiny muted highlights and restrained soot-dark shadows in recesses. Use a slightly brighter copper rim and a deep wine-red shadow within the opening or power window.",
+    "details": "The visible hardware is minimal and geometric: a square inset panel on the top, a framed dark receiver on one face, and a smaller opening-like recess on the other. Preserve the crisp blocky edges, the copper corner accents, and the sense of a machine part designed to couple fluid equipment without extra ornament.",
+    "character": "Compact, sturdy, and industrial, like a hand-built Create component meant to be clipped into a larger mechanical network. It should feel precise and utilitarian rather than decorative.",
+    "surface_treatment": "Paint the copper with broad quiet planes and a few worn contact edges, letting the darker core stay matte and slightly oily.",
+    "state_reading": "Make the dark inset and the warm red-lit recess read as separate functional states, while keeping the geometry identical."
+  },
+  "preserve": [
+    "Square portable machine body with copper outer casing.",
+    "Dark central inset on the top-facing region.",
+    "Framed opening/recess on the front-facing side.",
+    "Small, compact proportions and clear block readability."
+  ],
+  "avoid": [
+    "Extra pipes, valves, spouts, gauges, or connectors not shown by the sprite.",
+    "Rounded forms or organic contours that would soften the blocky mechanical silhouette."
+  ],
+  "faces": {
+    "create:block/portable_fluid_interface": {
+      "part": "top cap panel",
+      "direction": "A copper square top plate with a large dark inset centered inside a copper frame, edged by small corner anchors and a narrow border band."
+    }
+  },
+  "shared": [
+    "create:block/copper_casing",
+    "create:block/copper_underside",
+    "create:block/fluid_chute_powered",
+    "create:block/fluid_chute_unpowered"
+  ],
+  "uncertain": [
+    "The exact gameplay meaning of the dark inset versus the red-lit recess is not fully clear, so keep both as distinct functional panels without inventing new mechanics."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "9824e21b19879a0f992b0c44006f808eef66f8083b46ad8fdade58e66cd9b9cc",
+    "suggested_materials": [],
+    "generated": {
+      "family": "61fc734af76956d332587ffa16d1e4a9541cfec0fa2f5eff9505e5b03370f584",
+      "materials": "2c4deea166cdcf623e3ebe526b373844e3a6571918ef4aa2fbc923c02b0eb6cd",
+      "identity": "1903791066bed426d6cfe28d53d8c7e979ee8a0e06338ac477e7e66d9cc80db1",
+      "art_direction": "ebd24a1cf1c631eeb6842b4c477279672c535dd4b426623e8fcf93a4adbc6697",
+      "preserve": "9447f118ec975fcd65312ab693f1b9ce58654af867b1c4e13e4ee4597dc8af8a",
+      "avoid": "dddd5cb2889f197b40ba67457a7fca34ef50828408ce667a84067521031bcb85",
+      "faces": "eed64d595086f9c2040a2ce176f5c9b268c6554f4892b8b39206e606753299b8",
+      "shared": "2641df31dbb79bb20c37208c9b5f31c53733bd4d169251a1d62e545bcf3d043a",
+      "uncertain": "bd3d02e8a99cb312b3d9c487d89ae938508972635f87a791fa8728a2bb3719f1"
+    }
+  }
+}

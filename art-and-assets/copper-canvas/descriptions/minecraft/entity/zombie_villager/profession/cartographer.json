@@ -1,0 +1,59 @@
+{
+  "asset": "minecraft:entity/zombie_villager/profession/cartographer",
+  "name": "Cartographer",
+  "family": "creatures.folk",
+  "materials": [
+    "wool",
+    "leather"
+  ],
+  "identity": "Cartographer profession layer for a zombie villager: a small yellow-gold hat and a brown robe overlay on the base creature skin.",
+  "art_direction": {
+    "composition": "Keep the hat as a compact top-and-brim piece with the robe as the only other painted garment, both unfolded across the villager skin layout. Leave all non-clothing pixels empty so the base zombie villager shows through.",
+    "palette": "Bright brass-yellow for the hat, with warm ochre and muted brown shadows; the robe uses deep umber and reddish brown with a few lighter worn folds.",
+    "details": "The hat reads as a tiny cartographer cap with a short crown and a neat brim, while the robe forms a simple merchant-like garment with angular folded edges and sparse shading. Use crisp contours and a few bold shadow blocks rather than busy patterning.",
+    "character": "Practical and scholarly, with a tidy trade-guild look rather than decorative flair.",
+    "finish": "Paint the cloth with soft felted texture and gentle hand-painted shading, keeping the forms compact and readable on the tiny atlas.",
+    "wear": "Show slight wear at the robe folds and hat edges, but keep the overall look clean and official."
+  },
+  "preserve": [
+    "This is a zombie villager profession overlay, not a full creature skin.",
+    "The hat stays in the upper headwear area and the robe stays in the clothing area; do not move or add parts.",
+    "Only the hat and robe are painted; all other pixels remain transparent."
+  ],
+  "avoid": [
+    "Extra badges, tools, map rolls, pouches, straps, or pockets.",
+    "Any added face, hands, body coloration, or markings outside the clothing pieces.",
+    "Dense repeating ornament or elaborate trim."
+  ],
+  "faces": {
+    "minecraft:entity/zombie_villager/profession/cartographer": {
+      "part": "hat",
+      "direction": "A small yellow-gold headwear piece with a short crown and brim, painted as separate flat regions with brighter highlights and warmer orange-gold shadow blocks. By part: hat: The hat is a tidy cartographer cap in bright yellow-gold cloth, small and official, with clean edges and a little warm shading; robe: The robe is a plain brown trade garment with folded lower shapes and subdued shadowing, meant to sit over the base skin without extra ornament."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The tiny sprite reads only as a compact yellow headwear accent and a brown robe layer, so exact seam placement is not fully clear from the source."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "d603984e1074d76ff78b43c5910ba85f195eca56ce7e457663d3a43b67ad3831",
+    "suggested_materials": [
+      "cloth"
+    ],
+    "generated": {
+      "family": "8c6cfbe9005638c555a2ae2fb007d583396ec618959c09c5b9060d6dfcd3c63a",
+      "materials": "dc21cfc5113bbb9698a9f04aadbe44b1f1215a26932b2fa6f461050188dff4e2",
+      "identity": "46df439b9acf7fa2ad897a58da4bafab4c82067cd215a7b01e78728b9c2e8e00",
+      "art_direction": "b9226abf3e70596364eff387104f1dc7ce51b44f9d77e56ca6c14ed5bf7029ab",
+      "preserve": "0b12a549a3857105e0805fbdac2ccbfda2e1dae2feb5889343fc04cc2ab77010",
+      "avoid": "3db3c52cae9e41b16ef50772169d178e1b59b9c0647b161e44004c35babc5cbd",
+      "faces": "09d028e9f97b54d4b8a224de166b2d6614e00542853843fb622771ea69d2327b",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "baca404f355bf662dbe03fa63cf1ed677549939888c4d2f0dba1d51e203fef63"
+    }
+  }
+}

@@ -1,0 +1,58 @@
+{
+  "asset": "create:block/sail/canvas_purple",
+  "name": "Canvas Purple",
+  "family": "architecture.cloth",
+  "materials": [
+    "wool",
+    "fired_clay"
+  ],
+  "identity": "A square purple sail cloth panel used on a Create-style rig, shown as a single flat 16x16 sprite that fills the whole texture. It reads as a taut canvas with its edge bands and corner tabs preserved around a simpler central field.",
+  "art_direction": {
+    "composition": "Keep the sail as a flat, centered cloth panel with thicker bordering bands and small corner reinforcements implied by the original layout. Let the middle stay open and calm so the frame-like edges do the recognisable work.",
+    "palette": "Use a rich violet-purple field with slightly darker plum shadows and lighter lavender highlights along the border pieces. Keep the whole sprite evenly lit, with only modest tonal shifts between the edge bands and the center.",
+    "details": "Paint the fabric as matte, felted cloth with soft weave and faint directional fold pressure, not repeating ornament. The border strips should feel sturdier and slightly darker than the center, with clean angular seams and no extra emblems.",
+    "character": "A neat, engineered sailcloth that feels durable and slightly ceremonial, like dyed canvas meant to catch wind on a clockwork craft.",
+    "surface_treatment": "Use broken ink contours and broad shadow blocks to suggest the cloth thickness at the borders while keeping the center plane simple.",
+    "edge_treatment": "Emphasize the thicker top, bottom, and side bands as stitched or reinforced hems without adding new hardware or openings."
+  },
+  "preserve": [
+    "One square sail texture covering the full 16x16 canvas.",
+    "Purple cloth coloration with reinforced-looking perimeter bands.",
+    "The central plain cloth area and the corner/tab structure implied by the sprite layout.",
+    "No added openings, fittings, poles, seams, or markings beyond what the original layout already suggests."
+  ],
+  "avoid": [
+    "Do not turn it into a banner, flag, or patterned cloth.",
+    "Do not add grommets, ropes, symbols, text, or visible pole attachments.",
+    "Do not introduce holes, transparency, or frayed damage."
+  ],
+  "faces": {
+    "create:block/sail/canvas_purple": {
+      "part": "full sail cloth",
+      "direction": "A flat purple canvas sheet with darker perimeter bands and corner reinforcement shapes framing a simpler central field. The sprite reads as a single taut sail panel with no openings or hardware."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "740953209c5b64b52958e01b843f3992af62f73daa12f35e63a206dd35032121",
+    "suggested_materials": [
+      "dyed_canvas"
+    ],
+    "generated": {
+      "family": "241630097185f43f9b116f6d3405095cbc80d5be595ddac1fa8448d392bc3266",
+      "materials": "d58aa5cd9cc152e3266ced476073a156517355d5162b8bc083a24327818ec4da",
+      "identity": "dea15a013f064af164e58d5bdf9a35b22d627a3d65014e2eb0ad16f97bb64a73",
+      "art_direction": "cbb59c6e4174db379232b9c5a149ee43a35270494dc150e197d8db683580eb45",
+      "preserve": "f0e88605410b3f5ec2bac8e87de474cfa949dd8dc928cbad4ffcd126e6cd726d",
+      "avoid": "5fc14ad27fcbfba0437575eadd0fedf5ab41883f702c29ffc952d2971c2e7f8a",
+      "faces": "c4e791dc4756dd450b11de861210684fc1921e65263aed8bf92e465d86d9ac68",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

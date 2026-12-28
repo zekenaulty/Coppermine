@@ -1,0 +1,57 @@
+{
+  "asset": "coppermine:entity/chest/storage/iron_bronze",
+  "name": "Iron Bronze",
+  "family": "architecture.models",
+  "materials": [
+    "iron",
+    "brass"
+  ],
+  "identity": "A front-facing iron-and-bronze storage chest with a hinged lid, a centered latch, and a blocky lower body. The lid sits above the base as a separate upper section, and the latch is fixed in the middle of the front seam.",
+  "art_direction": {
+    "composition": "Paint the chest as a compact iron-bronze mechanism with strapped panels: dark brown planked surfaces are crossed by pale metal bands and a central lock assembly. Keep the lid and base clearly separated by the horizontal seam, with the latch aligned to the front center.",
+    "palette": "Deep chestnut brown, warm bronze-gold, and muted graphite iron, with bright worn highlights on edges and corners. Use dark recesses only at overlaps and joints, and keep the overall look dry, sturdy, and engineered.",
+    "details": "The lid should read as a broad upper panel with lighter metal framing and a prominent center strap crossing its front edge. The lower body repeats the same restrained hardware language, with the lock assembly visually connecting the two halves without adding any new openings.",
+    "character": "Solid, utilitarian, and slightly ceremonial, like a durable frontier chest built from timber and ironwork. The bronze elements should feel hand-fitted and worn by use rather than decorative.",
+    "surface_treatment": "Use chunky faceted planes and crisp riveted seams, with small bright rubs on the brass and iron where hands would touch.",
+    "silhouette": "Preserve the classic chest profile: broad lid over a lower box, with the front latch centered and easy to read at a glance."
+  },
+  "preserve": [
+    "One chest with a distinct upper lid and lower body.",
+    "Centered front latch/lock assembly.",
+    "Metal straps and fittings crossing the wood in the same general positions.",
+    "Clear separation between lid seam and base seam.",
+    "Readable storage-chest silhouette with no extra openings."
+  ],
+  "avoid": [
+    "Adding windows, vents, or side openings.",
+    "Turning the lock into a decorative emblem or changing its central position.",
+    "Making the chest look like polished luxury furniture; keep it workmanlike and mechanical."
+  ],
+  "faces": {
+    "coppermine:entity/chest/storage/iron_bronze": {
+      "part": "lid front and upper frame",
+      "direction": "A dark brown wooden lid panel with pale bronze straps and iron edging, including the front seam where the lid meets the body and the central hinge-like banding across the upper section. The sprite shows solid wood framed by metallic bars and a small bright intersection at the center, with no opening visible. By part: lid: The upper lid is a broad wooden shell with bronze straps and iron trim, painted as the chest's hinged top section; lock: The lock is a compact bronze fastening block at the center front, with darker iron around it and bright wear on its edges; bottom: The bottom is the solid lower storage box, dark brown with repeating metal straps and reinforced corners."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "6aaf3bd6b3bcf9ed8c8faa1582529422bdca3f2aa828b7efcb62f4e9292cb770",
+    "suggested_materials": [],
+    "generated": {
+      "family": "ce3c7fe53f8ce5a9de11a0c8a7cecc39a27d88fd447c072d6413db182e3b8857",
+      "materials": "bcc8a975e37d7344f3de4d72394b6eef1466ce9b243056b690b6fae1c73f9702",
+      "identity": "b61ad2fae42a3be60ded855d46ba176358d44bc44d2dc35c01e63c01025b33e3",
+      "art_direction": "98cdaeed2e1bc25ad23b141a13f72dec2f8ad68a9b9125c5c0125e57ef1a5dbd",
+      "preserve": "ac726a3bd629069195176debc6e3d412e23040d900dcb40a9575633cffa0b3b8",
+      "avoid": "3adbd4e704aa01c47735e185d0580b4a69bf0f0837975318ad620ff2fa2c0a61",
+      "faces": "adab77e19d676319693c27db8a389ced6280f2516f4e4bd13cbcacdc60555daa",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

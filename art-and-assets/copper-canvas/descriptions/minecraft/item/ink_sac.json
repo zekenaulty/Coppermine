@@ -1,0 +1,54 @@
+{
+  "asset": "minecraft:item/ink_sac",
+  "name": "Ink Sac",
+  "family": "items.goods",
+  "materials": [
+    "organic"
+  ],
+  "identity": "A small squid ink sac, curled into a blunt teardrop with a stubby top knot and a dark tapered body. It reads as a single item icon with no openings or extra parts.",
+  "art_direction": {
+    "composition": "Paint it as a compact organic blob with one darker lower mass, a slightly squared mid-body, and a small pale-brown cap-like nub at the top. Keep the silhouette soft and irregular, with a heavier shadowed underside and a few angular folds suggesting a squeezed sac.",
+    "palette": "Near-black charcoal, deep violet-grey, and a muted brownish cap, with a tiny warm highlight on the upper nub. Use restrained contrast so it stays readable against bright backgrounds.",
+    "details": "The sprite shows a lumpy ink sac with a bent upper protrusion and a broader lower body that tapers to the right. Shade it with chunky comic contours and two or three simple shadow planes, leaving the form otherwise plain and slightly moist-looking.",
+    "character": "Quiet, viscous, and slightly uncanny, like a freshly gathered ink organ rather than a polished crafted item.",
+    "finish": "Give the surface a soft wet sheen on the upper planes and a denser matte darkness underneath.",
+    "shape_clarity": "Keep the top nub distinct from the main body, but avoid adding strings, seams, or decorative markings."
+  },
+  "preserve": [
+    "Single inventory-item silhouette with a small top nub and a darker, broader body below.",
+    "The object remains an ink sac and must stay compact, organic, and non-mechanical."
+  ],
+  "avoid": [
+    "Do not add a bottle, quill, container, or any extra appendages.",
+    "Do not introduce visible text, symbols, or hard edges that make it look manufactured."
+  ],
+  "faces": {
+    "minecraft:item/ink_sac": {
+      "part": "inventory icon",
+      "direction": "A compact, irregular ink sac with a small brownish cap at the upper edge and a darker rounded body beneath, tapering into a blunt point. The sprite reads as a single organic mass with soft shading and no openings or hardware."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "3acd6d2a8c244f4b3ccb3f5eafd3c86bb9558b30f4a0145f6666785474584e8c",
+    "suggested_materials": [
+      "slime"
+    ],
+    "generated": {
+      "family": "8142ae713c28a08935652aaa62d5eb50946115cd67cc060f8a40bb7a3c0d728c",
+      "materials": "2ad15e2361d7e15e21eea0c46223c7ed112e77afa6196affed26e0d8bd363dc7",
+      "identity": "397350ba55736c240080557f50849667223319955a421b36ef295b5a6d818c26",
+      "art_direction": "b478b822ae83d2dc4b6e1569107bc3caf62a098a7943d45e979829d8ff5bd074",
+      "preserve": "29a8c961f30b1ed7310fca8f00e6370e9087caf3ffd712731f81355b10740685",
+      "avoid": "f6e5914b7e8ddcfe25104360549b46787404c8fe92cc6eb9b5221350e5368792",
+      "faces": "a1ade6891b4e211fa67b2520f8d509115482ef32a7cccf3a08575ae3664e42b0",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

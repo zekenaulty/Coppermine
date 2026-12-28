@@ -1,0 +1,60 @@
+{
+  "asset": "minecraft:block/chiseled_sandstone",
+  "name": "Chiseled Sandstone",
+  "family": "architecture.masonry",
+  "materials": [
+    "sand",
+    "stone"
+  ],
+  "identity": "A carved sandstone block with two stacked decorative bands: the upper band carries two shallow vertical recesses and a small centered notch beneath, while the lower band echoes the same chiseled geometry in a quieter form.",
+  "art_direction": {
+    "composition": "Paint it as a square stone face with a chiseled inset panel split into two horizontal zones, keeping the carved relief centered and the outer border intact. Let the ornament read as cut stone rather than applied decoration, with crisp blocky edges and shallow depth.",
+    "palette": "Pale sandstone hues in warm cream, beige and light tan, with slightly darker honeyed shadows in the carved recesses and soft chalky highlights on the raised planes.",
+    "details": "Use subtle porous speckling and soft mineral variation across the field, but keep the carved motifs clear and symmetrical. The relief should feel hand-cut and ancient, with only light contact shadows under the ledges and no extra cracks or weathering.",
+    "character": "Quietly ornamental and archeological, like a sun-bleached temple block with patient geometric carving.",
+    "surface_read": "Keep the block face flat and even at a glance, with the carvings emerging from gentle value shifts rather than heavy outline.",
+    "carving_clarity": "Make the two recessed bands legible as shallow engraved bands, not grooves that break through the stone."
+  },
+  "preserve": [
+    "Square sandstone block silhouette.",
+    "Two stacked decorative carved bands on the visible face.",
+    "Centered chiseled geometry with shallow recesses and a small notch-like detail.",
+    "Recognizable ancient stone-block reading with no added openings or hardware."
+  ],
+  "avoid": [
+    "Do not add seams, sockets, windows or mechanical fittings.",
+    "Do not turn the carvings into a repeating wallpaper motif across the whole face.",
+    "Do not introduce strong erosion, moss, or broken corners that change the block's clean silhouette."
+  ],
+  "faces": {
+    "minecraft:block/chiseled_sandstone": {
+      "part": "decorated block face",
+      "direction": "A pale sandstone field with two stacked chiseled bands, each band framed by slightly darker edges and punctuated by shallow rectangular recesses; the lower center has a small notch-like cut and the whole face reads as carved stone, not an opening."
+    }
+  },
+  "shared": [
+    "minecraft:block/sandstone_top"
+  ],
+  "uncertain": [
+    "The original sprite is very subtle; the exact depth of the relief may be read differently in-game, so keep the carving shallow and restrained."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "d90217c95585c75a6ad797b47d9c5809437149d66761593fddeca1e879f1a065",
+    "suggested_materials": [],
+    "generated": {
+      "family": "87b90911a81fefaedf4db215bb65e87d301d5122c4a7e013a3279aef77b72022",
+      "materials": "dd16dd818f10d817674626281aeac6fb6704438719195f30de7603007fbdfea5",
+      "identity": "f730dc0e8b8d75dd299fd58fbacf46af5c0135bc619e636eff87f9cfba1c903c",
+      "art_direction": "3b3137dc88386a2192baf5e477913a112cecac02c2b2f31a249a5730fb420e2c",
+      "preserve": "0f0abb2d5b90296bed8812355c77966d13042769628883b1f78b038b7df91aac",
+      "avoid": "e7d6414c475381f2a228f3226ee56b0010ef2d4d78a10081c89a7cdf29a6dc4f",
+      "faces": "409adba7033e8368772677230ea094675f4e669b9f1b4d07ead56dacf2a87131",
+      "shared": "49e6758eef62af8c11c1b349535098353540a33c3c7ae9cfafdcc4d151ea3480",
+      "uncertain": "4eb55f991bae666f6557f337193adae34b38ba76778c098affd713446e877c2a"
+    }
+  }
+}

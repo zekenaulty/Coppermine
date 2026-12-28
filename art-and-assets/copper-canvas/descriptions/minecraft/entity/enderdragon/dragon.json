@@ -1,0 +1,62 @@
+{
+  "asset": "minecraft:entity/enderdragon/dragon",
+  "name": "Dragon",
+  "family": "creatures.monsters",
+  "materials": [
+    "bone",
+    "leather",
+    "chitin",
+    "crystal"
+  ],
+  "identity": "Ender dragon texture atlas: a huge black dragon with a long angular head, segmented neck and torso, four clawed limbs, a tapering tail, broad bat-like wings, and glowing purple eyes and mouth accents. The sprite lays out separate body regions for head, jaw, neck, body, legs, tail, wings and wing membranes, all meant to assemble into the iconic dragon silhouette.",
+  "art_direction": {
+    "composition": "Paint it as a sleek obsidian-and-void creature with hard plated forms, stitched membrane wings and sharp angular anatomy, keeping the long serpentine silhouette and all model parts in their original positions. Use bold dark masses with small luminous highlights and restrained violet energy accents for the eyes and mouth.",
+    "palette": "Near-black charcoal, deep smoky graphite, muted slate greys and a few electric violet highlights for the face glow. Keep the body mostly dark and matte, with slightly lighter grey edges and cool shadow planes so the form reads against the void.",
+    "details": "The head should feel armored and predatory, with a blocky snout, horned ridges, and bright purple eyes and mouth glow preserved exactly where shown. Wings are vast and raggedly elegant, with pale inner membrane sections and dark structural struts, while the body panels stay broad, smooth, and ominously quiet.",
+    "character": "Ancient, regal, and threatening rather than monstrous-clawed; an airborne boss creature with a cold, mythical presence. Emphasize disciplined geometry, powerful spans, and a sense of controlled menace.",
+    "surface_treatment": "Give the dark hide a subtle plated or chitinous sheen, with faint facet changes instead of random texture noise.",
+    "energy_accents": "Keep the purple facial lights small, saturated, and contained to the original glow areas only."
+  },
+  "preserve": [
+    "Long black dragon silhouette with head, neck, torso, tail, wings and limbs clearly separated by the atlas layout.",
+    "Purple glowing eye and mouth accents in the original face positions.",
+    "Broad wing membranes and their structural edges, with the membrane areas remaining distinct from the body.",
+    "Overall dark, towering, serpentine read of the Ender Dragon."
+  ],
+  "avoid": [
+    "Adding extra horns, spikes, eyes, or markings not present in the original layout.",
+    "Turning the wings into feathers or hiding the membrane structure.",
+    "Bright daylight colors, organic reptile striping, or decorative patterns that would weaken the boss silhouette."
+  ],
+  "faces": {
+    "minecraft:entity/enderdragon/dragon": {
+      "part": "head and snout regions",
+      "direction": "A large dark dragon head with angular black facial planes, small violet-lit eyes and a compact glowing mouth area, keeping the armored snout and jaw contours readable."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The atlas contains many disconnected dark regions whose exact in-game part mapping is not fully visible from the single reference image, so some region-to-part naming may be approximate."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "d438331daa01a20e268c8a687a6ffaa8bbaf127154d18fda07bc367000cff70e",
+    "suggested_materials": [
+      "obsidian"
+    ],
+    "generated": {
+      "family": "e5f8ce66c0d19993ab67e25ae679d3c9b92c2316490b7370b577fd016e8489f1",
+      "materials": "3805b5c8f11e051f678448629614e9cf31845cfacc1cb0b74b189c0432c41285",
+      "identity": "0e198ed3dbc4ae401702dcbcaa2eb7844dc4c647ac0b08e3e57805e886ebaf2a",
+      "art_direction": "7cbb32aa3b5bd5279265684262e12479655edb8b8d68f45e06ad1de859d86a16",
+      "preserve": "74865e53f206952fdd1c28b01fc35548e6b0120e84e39e76b12c5888f4e445ac",
+      "avoid": "9d037b79767d18a9320cca0f0fb4ff4d3ff983d3108e5c67751d70750bda85d6",
+      "faces": "b45736c7f3d27a4276e32f7763ff2b7d2a113e81dc44ac58f5a5d041c9973053",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "c8903dedec789435439ab1ce7befdce5484adab2fa4dc0aa08afec1644de42e9"
+    }
+  }
+}

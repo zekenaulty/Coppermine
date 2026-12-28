@@ -1,0 +1,53 @@
+{
+  "asset": "minecraft:item/leather",
+  "name": "Leather",
+  "family": "items.goods",
+  "materials": [
+    "leather"
+  ],
+  "identity": "A single folded piece of leather, shown as a small inventory item with an irregular hide silhouette and darker folded edges. It reads as a tanned, dangling strip or scrap rather than a flat sheet.",
+  "art_direction": {
+    "composition": "Paint the leather as one compact central hide form with uneven vertical folds and little notches at the lower edge, keeping the chunky pixel silhouette and clear empty background around it. Use a simple front-on inventory-icon arrangement with the darker border wrapping the outside and a warmer central plane catching the light.",
+    "palette": "Rich brown leather with reddish tan highlights and darker umber shadows, plus a few slightly cooler brown accents in the folds. Keep the colour mass warm and earthy, with the brightest tone confined to the middle and upper planes.",
+    "details": "Give it a supple, worn surface with soft crease lines, stitched-hide character implied only through shape and tonal breaks, not added seams. The outer edges should feel thicker and darker, while the centre stays smoother and slightly lighter.",
+    "character": "A practical, well-tanned scrap of hide with a sturdy handmade feel, plain but tactile.",
+    "shading": "Group the shadows into two or three bold shapes so the leather reads crisply at small size.",
+    "surface": "Use fine grain and gentle pigment variation rather than visible stitches or decorative markings."
+  },
+  "preserve": [
+    "Single leather item silhouette on transparent background.",
+    "Irregular folded shape with darker outer edges and a lighter central body.",
+    "Three-lobed lower edge and small side protrusions as part of the hide outline."
+  ],
+  "avoid": [
+    "Adding tools, clasps, buckles, straps, or seams that are not present.",
+    "Making it look like cloth, paper, or a hard slab instead of soft hide."
+  ],
+  "faces": {
+    "minecraft:item/leather": {
+      "part": "inventory icon body",
+      "direction": "A compact tanned hide with a darker brown perimeter, warmer reddish-brown center, and uneven folded lobes along the bottom edge."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "b1a194802d658f551896661bcfc852449963cc0e4bdcfe2aba2eb02ae7001477",
+    "suggested_materials": [],
+    "generated": {
+      "family": "8142ae713c28a08935652aaa62d5eb50946115cd67cc060f8a40bb7a3c0d728c",
+      "materials": "6add565f970b1e427a1f695d606e27580e7e718079ff1fde4cb1253de511486e",
+      "identity": "5397f43b54c60afc98df0fa3a111aafb06df0159829a6e0ce3891008adccadce",
+      "art_direction": "43da3eceeafa44718497f3a0e8eb084f7421125a3a3a85cbf6e388c283b5d245",
+      "preserve": "cffe3b7d9135c372340661da128b04566fba81ddd49e65ed3c3e52f5972b7183",
+      "avoid": "aa35026fee0b934a4a5a32f05df44d4ee3a563a24d0f158a9ef6c4dfb68470d5",
+      "faces": "271d89ff28bda971f66731bbc08cfb59ec9053e9dec2ae89b455cc7aea4710fd",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

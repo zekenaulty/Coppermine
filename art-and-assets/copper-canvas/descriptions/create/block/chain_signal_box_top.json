@@ -1,0 +1,56 @@
+{
+  "asset": "create:block/chain_signal_box_top",
+  "name": "Chain Signal Box Top",
+  "family": "machinery.create",
+  "materials": [
+    "honey_oak",
+    "brass"
+  ],
+  "identity": "The top face of a Create chain signal box: a square wooden lid or casing panel with four bright corner caps and broad horizontal board bands across the surface. It reads as a flat mechanical top plate rather than an open container, with no holes, buttons, or moving parts visible.",
+  "art_direction": {
+    "composition": "Paint it as a centered square top panel made of stacked timber boards with a subtle stepped construction and four small accent fittings at the corners. Keep the form compact and blocky, with the board seams and edge joints carrying most of the depth.",
+    "palette": "Warm honey-brown wood with slightly darker brown joints, paired with small golden-brass corner accents. Use gentle tonal shifts and quiet highlights rather than strong contrast.",
+    "details": "The surface should show several horizontal wooden planks or bands, each slightly different in tone and grain, with the center band a little darker and more worn. The four corners each carry a small bright brass cap or plate, giving the top a keyed, engineered look.",
+    "character": "Sturdy, practical, and lightly polished from use, like a service lid on a clockwork machine. The finish should feel crafted and dependable rather than decorative.",
+    "lighting": "Keep the lighting even and flat, with only small contact shadows under the corner fittings and along the plank seams.",
+    "surface_treatment": "Use fine wood grain and subtle wear on the most exposed edges, but avoid scratches so strong they compete with the block's simple geometry."
+  },
+  "preserve": [
+    "Square top-only silhouette with no openings or protrusions.",
+    "Four bright corner accents, one at each corner.",
+    "Horizontal board layout with visible seams across the face.",
+    "Flat, readable top-surface texture meant for the block's upward face."
+  ],
+  "avoid": [
+    "Do not add holes, vents, latches, or a central socket.",
+    "Do not turn the corner accents into large brackets or straps.",
+    "Do not introduce diagonal boards, text, labels, or decorative motifs."
+  ],
+  "faces": {
+    "create:block/chain_signal_box_top": {
+      "part": "the entire upward lid surface of the chain signal box",
+      "direction": "up and down: a square wooden top panel with horizontal plank bands, darker joints, and four small brass corner caps"
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "cbba3efc75d89fb6e9985748beeacaffa140a4d7826d394591c64f9b6a69e5ed",
+    "suggested_materials": [],
+    "generated": {
+      "family": "61fc734af76956d332587ffa16d1e4a9541cfec0fa2f5eff9505e5b03370f584",
+      "materials": "a107e1ee9a1fb20afed96d2fac15fb6f13681cbd50add598ec52b81ad42f2faf",
+      "identity": "e8b3698958ed829d7932ca72545896694152659d8784ac0eccd2fd0efe149cdb",
+      "art_direction": "5e995c544473337b9482aa19067856de6e06cff430daa2c6457077bc35afd0ce",
+      "preserve": "b2a7ced9e4b6a323f602b7bb6673d6bb779669e11946def0458822d160dc677d",
+      "avoid": "a7cafdcb67d1aa8d8482ce0ea5c56473a39011f31a9dfd5b74c2c697ecc17303",
+      "faces": "f7515fe1499c70ea2dbecfd5675e7bab4b51115acdfe9fc27023ec565c927c37",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

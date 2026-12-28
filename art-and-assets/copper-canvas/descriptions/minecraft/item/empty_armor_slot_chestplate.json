@@ -1,0 +1,59 @@
+{
+  "asset": "minecraft:item/empty_armor_slot_chestplate",
+  "name": "Empty Armor Slot Chestplate",
+  "family": "items.wearables",
+  "materials": [
+    "paper"
+  ],
+  "identity": "An empty chestplate-slot icon: a simplified torso-shaped outline with broad shoulders, a narrower waist, and a short lower hem, centered as a single inventory symbol. It is a hollow placeholder silhouette with no straps, seams, buttons, or internal fittings.",
+  "art_direction": {
+    "composition": "Paint it as a flat cut-out emblem in a single solid field, with the negative space defining the chest and arm openings. Keep the shape crisp, symmetrical, and immediately readable at inventory scale.",
+    "palette": "Use a bright magenta placeholder tone with clean, even coverage and minimal shading, so it reads as a UI symbol rather than a physical garment. Let the edges stay sharp and graphic, with only slight tonal softness inside the mass.",
+    "details": "The sprite shows only the empty chestplate silhouette, with the upper shoulders flaring outward, a centered neck cut, and the lower edge tapering into a short blocky point. There are no decorative marks, no material seams, and no extra parts beyond the silhouette itself.",
+    "character": "Make it feel like a deliberately unfinished equipment slot marker: bold, utilitarian, and instantly legible. Keep it plain and synthetic, with a playful placeholder energy rather than realism.",
+    "silhouette": "Preserve the exact chestplate outline and the empty central cutout, including the square-shouldered top and narrower lower body.",
+    "state": "Treat it as an empty slot icon, not wearable armor; the absence of surface detail is the point."
+  },
+  "preserve": [
+    "Chestplate-shaped torso outline centered in the square icon",
+    "Broad shoulders with a central neck opening",
+    "Narrower lower body and short hem taper",
+    "No straps, buckles, rivets, seams, or ornament",
+    "No depth, perspective, or background elements"
+  ],
+  "avoid": [
+    "Any realistic armor plating or textile detail",
+    "Added markings, symbols, borders, or text",
+    "Visible fasteners, clasps, or shoulder straps",
+    "Shading that makes it look like a filled chestplate rather than an empty slot"
+  ],
+  "faces": {
+    "minecraft:item/empty_armor_slot_chestplate": {
+      "part": "inventory icon body",
+      "direction": "A flat empty chestplate silhouette in bright magenta, with the torso opening carved out of the center and the shoulders spread wide above a shorter lower taper. The sprite is a clean, featureless placeholder shape with no fire, glass, or opening beyond the icon's negative-space cutout."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "8aa45c0b653ccba339132336abb6d76cfaf89d47da76135f3f192f71a0114626",
+    "suggested_materials": [
+      "magenta_placeholder"
+    ],
+    "generated": {
+      "family": "103f7b3004ce74de2560201db235fcfa4ff148c297e21cc9bf2ace145c284740",
+      "materials": "fab0ace1197b9531dd90046bc86a76a0e185fd1d93ec849c30825ecd245d8f12",
+      "identity": "b5503a71a8a6aec23df60db71d45002d14e25f1f5ce58975f5ac6e2ce2e325dd",
+      "art_direction": "a996ead3a76f4bee2935d2ed0a6a71c27d1c1207bbfc4fc4a2f92b6a806930d2",
+      "preserve": "4547d68edb38057ec78775877150fe1deb9ae2e83b1ba52282efd995037fd528",
+      "avoid": "4e120f625643bcdbfc50cb68c5ad544d5334bd63c875db8aefcbb79ed5400771",
+      "faces": "085e62c5321045145cf849bf70fb20b8a58dd0e6123acb2e75a7d7bb182ef9d3",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

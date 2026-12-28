@@ -1,0 +1,56 @@
+{
+  "asset": "minecraft:block/chiseled_copper",
+  "name": "Chiseled Copper",
+  "family": "architecture.metal",
+  "materials": [
+    "copper"
+  ],
+  "identity": "A carved copper building block with a square recessed relief framed by a raised border. The design reads as a decorative metal face with no openings or separate fittings.",
+  "art_direction": {
+    "composition": "Flat orthographic square sprite with a narrow copper rim around a central carved panel. The relief stays symmetrical and blocky, with the border heavier at the edges and the center broken into chiseled facets.",
+    "palette": "Warm salmon copper with peach highlights, deeper rusted shadows in the carved recesses, and tiny muted verdigris hints only in sheltered seams.",
+    "details": "Keep the surface as worked metal with crisp engraved edges, shallow bevels, and chunky planar facets. The carving should feel industrial and ornamental, like a stamped or chiseled plate rather than a patterned tile.",
+    "character": "Sturdy, warm, and slightly weathered, with a handcrafted clockwork feel rather than polished luxury.",
+    "surface_treatment": "Use darker inked seams around the cut lines and a few bright worn touches on the highest planes.",
+    "relief": "Make the center motif read through raised and recessed metal shapes, not as painted decoration."
+  },
+  "preserve": [
+    "Square block silhouette with a continuous border frame.",
+    "Central chiseled relief occupying the full face.",
+    "No windows, vents, hinges, handles, or other functional openings.",
+    "Symmetric ornamental layout with the carved features centered within the frame."
+  ],
+  "avoid": [
+    "Glass-like transparency.",
+    "Wood grain or planked construction.",
+    "Extra bolts, straps, or protruding hardware not present in the sprite.",
+    "Text, symbols, or added panel seams that change the original layout."
+  ],
+  "faces": {
+    "minecraft:block/chiseled_copper": {
+      "part": "full block face",
+      "direction": "A framed copper panel with a raised outer rim and a centered carved relief, divided into chunky angular shapes and shallow recesses. The sprite shows only solid metal surface treatment, with no openings or separate mechanical parts."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "4dba13643da0ae4c31f59a6e4425e04786dd5e9d79e788479b50cbddc55e2125",
+    "suggested_materials": [],
+    "generated": {
+      "family": "23e1e3d8a77796d09f8c1cee376379cdc5aad19d13283131117c67701db738ed",
+      "materials": "82ebc6ebc158ec3750ae434f3e5405d72f48ab4f25f5648e33bd646acd54bc2e",
+      "identity": "742a745fd8e6c98c7f28a87ba5831dfe5fdc34f310002145c66a12e4d60cd89b",
+      "art_direction": "f5be99830ba4ab2fb2a17e50f66f44a374edcda37322e235b65086dfc6943ee3",
+      "preserve": "614b117a957b632679d2e85198225d1cc5f01a1ed5805f7f155d9ee82b8788af",
+      "avoid": "38287d74718bc6f9a416a1b464f9af26c12ed111a21c7b6374237d788c0d6f87",
+      "faces": "0eeb677d4d01b9befa19db84e3bac50f1317061bd3aff86e8b66fe6201512408",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

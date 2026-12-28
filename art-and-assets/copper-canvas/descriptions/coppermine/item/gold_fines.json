@@ -1,0 +1,53 @@
+{
+  "asset": "coppermine:item/gold_fines",
+  "name": "Gold Fines",
+  "family": "items.materials",
+  "materials": [
+    "gold"
+  ],
+  "identity": "A small pile of loose gold fines: three separate clusters of bright gold specks with a few darker shadow pixels, floating on transparency.",
+  "art_direction": {
+    "composition": "Keep the object as three compact nugget-like flecks arranged diagonally, each with an irregular chunky silhouette and no container or backing. Paint it as scattered mineral grains rather than a solid ingot, with the clusters visually distinct but part of one item icon.",
+    "palette": "Rich buttery gold with amber shadows and tiny near-black occlusion notes; use bright warm highlights and a few deeper olive-brown edge accents for the shaded pixels.",
+    "details": "Each cluster should read as a little heap of metallic fines, with faceted grainy shapes and slight variation between the three pieces. Preserve the transparent empty space between them and the crisp cut-out edges around the sprite.",
+    "character": "Gleaming, lightweight, and a little rough, like freshly sifted treasure dust gathered into three small heaps.",
+    "lighting": "Use strong warm highlight planes on the upper surfaces and small dark contact shadows tucked under each heap, keeping the lighting compact and local."
+  },
+  "preserve": [
+    "Three separate gold-fines clusters, not merged into one shape.",
+    "Transparent background around and between the clusters.",
+    "Overall diagonal arrangement and the item's loose, scattered identity."
+  ],
+  "avoid": [
+    "Any bowl, pouch, ore rock, or tray behind the fines.",
+    "Smooth ingot-like surfaces or coin-like roundness.",
+    "Extra particles, text, or decorative framing."
+  ],
+  "faces": {
+    "coppermine:item/gold_fines": {
+      "part": "The whole item icon, showing three loose heaps of fine gold grains on transparent space.",
+      "direction": "Front-on inventory sprite; paint each heap as a small irregular metallic cluster with bright gold faces and tiny dark shadow pixels beneath and beside it."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "4c2ae46774dfc45b8d965a4567c3b3ee32b5f397fd35b9c727bbc2e6e69951ff",
+    "suggested_materials": [],
+    "generated": {
+      "family": "e88d53dd0f2c744db39f1e1f78b4f431256ef1acdae1b6a531a5ed8beca21e29",
+      "materials": "ffa94ea444e5ac43a3b31aa2c17b81a8dc115dda4ca18f7748bfe7533b2079fd",
+      "identity": "2e1b3cbe9f9bacc0da00bb747caaf2bac0add67a6e0e55cb72e83822400f1243",
+      "art_direction": "e706a9ab9e4bdcf4f1de8de7627f3019294dbdefbb67efa4172ebff930609609",
+      "preserve": "d40ac6fd0f28fd4eff93dec98c63b122598cd63e382036ee3f20bcea4510ddb2",
+      "avoid": "5988db8405f6b9d2572a8aa3c7f41a6d3aba7fb45b678646154ec36d1229cc6e",
+      "faces": "82da3026794765a58baeefcf2046a7e3b46f8cfc4014485ae1d2004015a3f54f",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

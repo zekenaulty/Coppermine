@@ -1,0 +1,59 @@
+{
+  "asset": "coppermine:item/survey_cord",
+  "name": "Survey Cord",
+  "family": "items.tools",
+  "materials": [
+    "organic",
+    "bark",
+    "leather"
+  ],
+  "identity": "A coiled survey cord made of a short length of thick rope with a small looped knot at one end. It reads as a compact hand tool or field accessory rather than a rigid object.",
+  "art_direction": {
+    "composition": "Paint the cord as a diagonal twist of thick braided strands, with alternating light and dark bands to suggest the spiral weave. Keep the small looped end separate from the main coil and let the silhouette stay compact and rounded.",
+    "palette": "Warm tan, pale cream, and brown with a few darker umber shadows; one end is slightly richer and darker as if worn by use.",
+    "details": "Use chunky comic contours around the outer silhouette and broken strokes inside the braid to imply fibrous twist. Keep the looped knot simple and legible, with no metal fittings, markings, or extra hardware.",
+    "character": "Practical, field-worn, and slightly rustic, like a cord used repeatedly for measuring and tying off stakes.",
+    "material_reading": "Make the strand feel organic and rope-like rather than metallic or woven cloth, with subtle fibre variation and gentle contact shadows between twists."
+  },
+  "preserve": [
+    "One compact cord object with a clear diagonal main length.",
+    "A separate small looped/knot end near the lower right.",
+    "Thick braided rope silhouette with no rigid parts or attachments."
+  ],
+  "avoid": [
+    "Metal tips, buckles, hooks, or tags.",
+    "Any printed numbers, knots beyond the simple loop, or extra dangling strands.",
+    "A flat stick-like shape or a cloth ribbon appearance."
+  ],
+  "faces": {
+    "coppermine:item/survey_cord": {
+      "part": "The main cord body, shown as the diagonal twisted length.",
+      "direction": "Paint the braided rope strands along the length, with alternating light and shadowed facets to show the spiral twist and worn handling."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "Whether the darker end is a wrapped tip or simply a shadowed knot."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "6ca2480fae58c9928ba6f6302fe8ab8234fa645e4582a9dcbf917fb6871825e3",
+    "suggested_materials": [
+      "rope"
+    ],
+    "generated": {
+      "family": "1dc3bb4c3611f87f2cc2b447a9844fdf7dea7005da1d7eb0a3de11d7afb17c55",
+      "materials": "c999ecc257d589ab8d800a5cbd59dbbe6a5aaa3c07a5d885770435e608ebf8ba",
+      "identity": "60d87b258129eeb5c8e338e07fcabaad29851c469a402a26d1be346a4b13673e",
+      "art_direction": "4a67c9ae6d138a71732eb4b91a6cfeacc1c37a1d615ce58e41e7b670e9f9d2e8",
+      "preserve": "ec6ce90f08b330c9a05b5388e8aaa4aa665519f2b490c7aee28dc2a57870ad9f",
+      "avoid": "b6ab4835f752aaaef1956dab2c7301ae15b49e7ce4270976ef288f67f93bb8d5",
+      "faces": "844a0d5647e1a4785f46b6d8cf7265dbc95e3223b179b9590e7d28f88cd37927",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "d308684d099fb6ecc1a0b72470a604dd7ad485be3b0763d01d5a3cb5575626f9"
+    }
+  }
+}

@@ -1,0 +1,58 @@
+{
+  "asset": "minecraft:entity/wither/wither",
+  "name": "Wither",
+  "family": "creatures.monsters",
+  "materials": [
+    "zombie_flesh",
+    "bone",
+    "stone"
+  ],
+  "identity": "The wither’s skin, an undead boss built from three floating skull heads over a segmented dark spine and shoulders. The sprite keeps the central head, two smaller side heads, the broad shoulder bar, three body segments below, and the tapering tail-like lower section in their original positions and proportions.",
+  "art_direction": {
+    "composition": "Paint it as a severe, floating bestiary skin with heavy dark masses and hard, angular shading, letting the three heads read clearly against the long horizontal body. Keep the silhouette blocky and threatening, with the center head larger and the lower segments stepping back into the body.",
+    "palette": "Near-black charcoal, bruised graphite, and soot grey, with a few cold ash highlights and faint teal-grey glints in the deepest seams. Use restrained contrast so the heads and rib-like body pieces separate at a glance without bright colour.",
+    "details": "The central head is the largest, square and blunt, with a pale mouth-and-eye band reading as a skeletal face set into the dark mass. The two side heads are smaller and flatter, the shoulders form a wide dark bar, and the lower body breaks into three narrower segments with only tiny cool highlights.",
+    "character": "Ancient, hostile, and parched, like a corpse made into a machine of smoke-black bone and dead flesh. It should feel heavy and ominous rather than wet or gory.",
+    "surface_treatment": "Use matte, worn shading with a few sharp edge lights and subtle mottling, as if ash has settled into the recesses.",
+    "facial_read": "Make the eyes and mouth areas on all three heads stark and readable, but keep them embedded in the dark form rather than glowing."
+  },
+  "preserve": [
+    "Three separate heads: one centered and larger, two smaller heads to the sides.",
+    "A broad horizontal shoulder span beneath the heads.",
+    "A segmented lower body with the long central ribcage elements and a tapered tail section.",
+    "The creature must remain a floating wither silhouette with no added limbs, armor, or extra openings."
+  ],
+  "avoid": [
+    "Do not make it organic slime, horned demon flesh, or a skeletal corpse with exposed gore.",
+    "Do not add wings, legs, extra eyes, or new decorative markings."
+  ],
+  "faces": {
+    "minecraft:entity/wither/wither": {
+      "part": "center head",
+      "direction": "A square, blocky skull-head painted as a dark charcoal mass with a pale bone-like face band and stark recesses for the features, keeping the head’s full cube layout readable on every side. By part: center head: The central skull-head is the dominant front-facing body part, a larger dark bony head with a stark pale mouth-and-eye strip and heavy shadow around the cheeks and crown; left head + right head: The two side heads are smaller flanking skull-heads, matching the central head’s harsh bone-face read but kept flatter and darker to sit back from the center; shoulders: The shoulders are a broad horizontal mass linking the heads, painted as a thick dark brace with only slight worn highlights along its upper edges; ribcage: The ribcage is the first narrow lower body segment, a compact vertical section that reads like stacked dark vertebral plates; tail: The tail is the short tapering end section, a compressed dark segment that narrows the body and closes the silhouette; ribcage 2 + ribcage 3 + ribcage 4: These three lower ribcage segments form the repeated body chain, each a small dark block with muted grey planes and faint cool glints to separate the rhythm of the underside."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "e5d19539dccbbac772fed51db4c00ed9102c5a11065f99048550c992dcc48195",
+    "suggested_materials": [
+      "charcoal"
+    ],
+    "generated": {
+      "family": "e5f8ce66c0d19993ab67e25ae679d3c9b92c2316490b7370b577fd016e8489f1",
+      "materials": "97e280b69be1d4a1238500e83fba5522ad75b026d5251d78d6a720c8bb4fc5f6",
+      "identity": "e939cc2826d5155424a6da364a653d1ea3b6e23f214df0cef70d7d1701984b24",
+      "art_direction": "a355ae4089952cc608bd504e337f3ad4c9152d8c35f8a5baba660885cb77bd5b",
+      "preserve": "9746771f6aabe3c4d44395f16b8c85661e08a43e274e519c904e8a828d0147ef",
+      "avoid": "f2ca26c1e84e748826578ccdaa111c3a27427c3aa579a2b01df132362ec2a738",
+      "faces": "7fc637265f8f12387840d275a1f81872a49fe38d8b0c62d24f3eab5aca39e5d5",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

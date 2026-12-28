@@ -1,0 +1,66 @@
+{
+  "asset": "minecraft:entity/illager/evoker",
+  "name": "Evoker",
+  "family": "creatures.monsters",
+  "materials": [
+    "iron",
+    "slate",
+    "gold"
+  ],
+  "identity": "An Evoker villager-like monster skin for Minecraft, with a blocky grey head, a long protruding nose, dark folded arms, a dark robe, pale-grey lower legs, and separate folded hands and arms arranged in the standard humanoid skin layout.",
+  "art_direction": {
+    "composition": "Keep the broad grey head, centered nose, dark torso, tucked arms, and the robe-and-legs silhouette exactly where the game expects them. Paint it as a ceremonial spellcaster with a hard, restrained clockwork-pale look and sharp dark clothing contrasts.",
+    "palette": "Cool grey skin with charcoal-black garments, muted slate shadows, and a few restrained warm gold accents at the robe trim and cuffs.",
+    "details": "Use clean comic contours, heavy overlap shadows at the arms and robe edges, and quiet midtone planes on the face and body. The robe should read as severe and formal, with small gold edging and crisp separation between sleeves, hands, and lower garments.",
+    "character": "An austere, stern ritualist with a cold metallic cast, like a disciplined court mage or factory overseer.",
+    "silhouette": "Preserve the long nose, compact head, folded forearms across the chest, and straight hanging robe and legs so the creature remains instantly recognisable.",
+    "surface_treatment": "Keep the skin smooth and matte, while the clothing reads as dense dark cloth with sharp folds and only a few gold ornamental lines.",
+    "expression": "Retain the narrow, watchful eyes and severe expression without exaggerating facial features."
+  },
+  "preserve": [
+    "Head proportions and placement of the eyes",
+    "Long nose protruding from the front of the face",
+    "Folded arms across the torso",
+    "Separate folded hands area",
+    "Long robe covering the body",
+    "Lower legs visible beneath the robe",
+    "Overall illager/evoker silhouette and front-facing skin layout"
+  ],
+  "avoid": [
+    "Adding any new props, sockets, or symbols",
+    "Changing the number or placement of limbs",
+    "Turning the robe into armour or a coat",
+    "Making the face friendly, rounded, or animal-like"
+  ],
+  "faces": {
+    "minecraft:entity/illager/evoker": {
+      "part": "head",
+      "direction": "A pale grey square head with soft shaded planes, small dark eyes, and a flat top framed by slightly darker side planes; the face is plain except for the eyes and nose attachment area. By part: head: The head is a pale grey illager head with a stern face and small eyes, kept flat and readable from the front; nose: The nose is a separate dark grey protruding block, long and rectangular, centered on the face; body: The body is a dark torso under the robe, almost black with slate shading and a simple vertical structure; left leg + right leg: The legs are slim lower limbs in muted grey-green, straight and tidy beneath the robe; folded arms: The folded arms are a dark crossed mass across the chest, nearly black and heavy-looking; robe: The robe is a long dark garment with subtle folds and narrow gold trim, dominating the lower half; folded hands: The folded hands are a small dark front cluster, with a slight grey highlight and gold accent near the meeting point; left arm + right arm: The arms are the hanging sleeve sections beside the torso, dark and restrained with only minimal cool highlights."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The robe’s tiny gold accents appear sparse and may be read as trim rather than embroidery."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "404ad24d07ecb274c2f8bab5a526f766c701eb4281817f25cd76464fc05530e6",
+    "suggested_materials": [
+      "dark cloth"
+    ],
+    "generated": {
+      "family": "e5f8ce66c0d19993ab67e25ae679d3c9b92c2316490b7370b577fd016e8489f1",
+      "materials": "91febb04217c51bcbd8a073c3660739e32a9995fa6d8772c94c96a2cd93be10b",
+      "identity": "c1b5aa4c878217447b14069d314504b23fb59940b227f3752067a82c0090dc6e",
+      "art_direction": "90d1ad1e478d2da8257315ca67c452b69c95afc4dec696b881911ab37522069c",
+      "preserve": "fa0e39f043630101fd6b0377018e428a261f9f02e245b531001b7397ecf659eb",
+      "avoid": "661f9fca993c8abc31f543e0906b6f6a631f4194fb3b59c4351dce884a2aedf5",
+      "faces": "9d4357b3db8e74236707a532e783e1d3cef69bca0c48307321dc7c78fb1f334f",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "09a0a1e9d94f27809601f578cedb702762b6001a736454a5dec5d2c5b39b0996"
+    }
+  }
+}

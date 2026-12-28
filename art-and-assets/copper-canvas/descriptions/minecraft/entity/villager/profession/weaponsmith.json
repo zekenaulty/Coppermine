@@ -1,0 +1,59 @@
+{
+  "asset": "minecraft:entity/villager/profession/weaponsmith",
+  "name": "Weaponsmith",
+  "family": "creatures.folk",
+  "materials": [
+    "leather",
+    "skin"
+  ],
+  "identity": "Weaponsmith villager profession skin layer: a brown apron-like robe overlay with dark folded arms and black-gloved hands, arranged as a flat unfolded villager clothing skin.",
+  "art_direction": {
+    "composition": "Paint the overlay as a compact villager profession garment, with the torso dominated by a dark brown work robe and the arms and hands rendered as dark tool-ready pieces. Keep the shape simple and readable, with the clothing mass centered low and the hand pieces separated as distinct black forms.",
+    "palette": "Use soot-black, charcoal, and deep umber with muted brown highlights and a few warm tan notes on the torso. Keep the overall look earthy and workshop-hard, with only subtle value steps and no bright accent colour.",
+    "details": "The sprite is a villager profession overlay, so only the robe/apron, sleeve pieces, and hands are painted; the rest stays empty. Keep the garment blocky and practical, with the folded hands reading as a separate dark pair and the robe as the main brown mass.",
+    "character": "A rugged blacksmith-assistant look: sturdy, work-worn, and utilitarian, like protective gear made for handling weapons and tools.",
+    "surface": "Add quiet hand-painted shading and a few small edge highlights so the apron feels folded and worn without adding seams or emblems.",
+    "silhouette": "Preserve the simple villager-profession shape, with the torso heavier than the limbs and the hands tucked close to the body."
+  },
+  "preserve": [
+    "This is the weaponsmith villager profession overlay.",
+    "Keep the robe/apron centered on the torso and the folded arms and hands in their existing positions.",
+    "Do not add any new accessories, straps, badges, pockets, or symbols."
+  ],
+  "avoid": [
+    "Do not turn it into a full character body skin.",
+    "Do not introduce metal armor, weapons, tools, or visible workshop emblems.",
+    "Do not fill empty regions outside the existing clothing pieces."
+  ],
+  "faces": {
+    "minecraft:entity/villager/profession/weaponsmith": {
+      "part": "head trim",
+      "direction": "A tiny, subdued head-area patch with dark brown shading and little visible detail, kept minimal so the profession layer reads as clothing rather than a full face. By part: head: A small head-area contribution with muted dark brown shading, almost swallowed by the clothing layer; folded arms: The villager's folded arms, painted as short charcoal sleeves or arm wraps tucked against the torso; robe: The weaponsmith's apron-like robe, a sturdy dark brown work garment with simple folds and no ornament; folded hands: The folded hands, shown as a compact black glove-like mass at the front, the darkest element in the layer."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The tiny exposed head-area markings are too small to read confidently, so keep the head contribution minimal and subdued."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "3fbf781e4b4832e02bb3f736c080165910194f715135dd6eb0151fee7cd6bb4f",
+    "suggested_materials": [
+      "smoke-black cloth"
+    ],
+    "generated": {
+      "family": "8c6cfbe9005638c555a2ae2fb007d583396ec618959c09c5b9060d6dfcd3c63a",
+      "materials": "9272cb4a062f344cab9051221f55bdc301394b4d6b6b297b314438958f780ac8",
+      "identity": "09bca99d938b71e8a0d13fe94e646d83f918640077b78b7883efac00904cb004",
+      "art_direction": "ade9e6244329cb61e8f35403472ac4c8c851201cf9bd410eeb537bbab60589d7",
+      "preserve": "68300e8df42522b1d664556929cc0adfd4cdfb75c3a7302c2d48af69cf1671ae",
+      "avoid": "3f9b2354f66c27d389468d5aa37d98eb54443c3f5017cbae5ba83a4d47ca9916",
+      "faces": "b713c2ac351ef96960b91b1dae551e17af8b21b50c08040bb5907b7a0f10075f",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "1f47eb813429c848c3454fd9462457e32dc19c7c7cb823ada094417b378e12a2"
+    }
+  }
+}

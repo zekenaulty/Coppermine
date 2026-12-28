@@ -1,0 +1,54 @@
+{
+  "asset": "coppermine:item/flintlock/sight",
+  "name": "Sight",
+  "family": "items.tools",
+  "materials": [
+    "forged_iron"
+  ],
+  "identity": "A tiny flintlock sight module: a small metal block with one pale raised bead or front post centered slightly above the middle, surrounded by empty transparent space. The silhouette is compact and square, with no other fittings, cutouts, or moving parts visible.",
+  "art_direction": {
+    "composition": "Paint it as a single small sight piece floating in transparent atlas space, with the metal mass kept minimal and the little aiming nub cleanly separated from the empty background. Keep the form crisp and utilitarian, with only a restrained highlight to read the part at inventory scale.",
+    "palette": "Muted graphite iron with a pale silvery top catch on the bead, plus transparent empty space around it.",
+    "details": "Show a narrow iron body and a slightly brighter square-tipped sight bead centered near the upper middle of the sprite. The rest of the canvas stays clear, so the part reads as a tiny attachment rather than a full weapon.",
+    "character": "Precise and functional, like a finely machined aiming component with a modest worn sheen.",
+    "readability": "Keep the tiny bead distinct against transparency so it can be recognized instantly at small size."
+  },
+  "preserve": [
+    "One compact sight component only.",
+    "Small pale raised nub positioned slightly above center.",
+    "Transparent background around the object.",
+    "No extra handles, screws, windows, or weapon body."
+  ],
+  "avoid": [
+    "Do not turn it into a full gun or barrel attachment assembly.",
+    "Do not add engraved markings, extra openings, or decorative fins.",
+    "Do not fill the whole canvas; most of it must remain transparent."
+  ],
+  "faces": {
+    "coppermine:item/flintlock/sight": {
+      "part": "The central sight body and the small raised aiming bead.",
+      "direction": "Paint the body as a tiny dark iron mass with the bead as a lighter top accent, keeping the surrounding pixels transparent."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "4ccc6d2591b744115227a9f94bc16f72e0ab3cafe6a85b383e6e18997b877414",
+    "suggested_materials": [],
+    "generated": {
+      "family": "1dc3bb4c3611f87f2cc2b447a9844fdf7dea7005da1d7eb0a3de11d7afb17c55",
+      "materials": "2dd9c795d65e460a202a8f58d60957f0708873dcd517ee8baac110e85fc2bfe5",
+      "identity": "bd594d6ba9507dfd13c4e492404d87ff72d085841ce929c2356bdede10fe7e76",
+      "art_direction": "96a9b20f18f57d570e380ef8dadf930b1d012c7f0cba563291ed3f66a22448a0",
+      "preserve": "5f84b85468843d2f4029442e1472627602702ccb51d89a7591af8efcdc87d791",
+      "avoid": "8ebaa9e0a10a239b08dbbf0c6b9ba6827658acee933d310c4bca55584bc3883b",
+      "faces": "0b6ecaa07fa0b3b56792383825ef1863f8b3f30be2094ef7b3be68bdb5fb4f40",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

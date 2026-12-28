@@ -1,0 +1,7 @@
+256x Test 28 (f59803ec), loaded alone at startup, Dec 26 2026, AMD Radeon RX 7600M XT. Lines from the game's log and crash report:
+
+[21:57:09] [Worker-Main-6/INFO] [minecraft/Stitcher]: Unable to fit: minecraft:block/large_fern_top - size: 256x256 - Maybe try a lower resolution resourcepack?
+[21:57:16] [Render thread/INFO] [minecraft/Minecraft]: Caught error loading resourcepacks, removing all selected resourcepacks
+Caused by: net.minecraft.client.renderer.texture.StitcherException: Unable to fit: minecraft:block/large_fern_top - size: 256x256 - Maybe try a lower resolution resourcepack?
+Time: 2026-12-26 21:57:31
+Description: Mod 'iris' failed while registering config options.

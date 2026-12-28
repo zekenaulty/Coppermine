@@ -1,0 +1,57 @@
+{
+  "asset": "coppermine:item/iron_fines",
+  "name": "Iron Fines",
+  "family": "items.materials",
+  "materials": [
+    "iron",
+    "stone"
+  ],
+  "identity": "A small loose pile of iron fines, shown as a few scattered metallic clumps rather than a single ingot or tool. The sprite reads as separate irregular fragments with empty space between them, each clump staying compact and low-profile.",
+  "art_direction": {
+    "composition": "Paint three to four chunky fragments with angular, faceted silhouettes and a few tiny detached specks, leaving lots of transparent space around them. Keep the arrangement airy and scattered so the item feels like loose filings or crushed granules, not a solid mass.",
+    "palette": "Cool iron grey with pale silvery highlights, soft beige-grey midtones, and darker charcoal seams in the overlaps. Keep the overall value range modest and the form matte rather than glossy.",
+    "details": "Each clump should have a rough broken-metal look with a few bright worn edges and subdued inner planes. Use simple blocky shading to suggest uneven lumps of iron dust pressed into small nuggets.",
+    "character": "Utilitarian and raw, like residue from cutting or grinding iron in a workshop. It should feel light, granular, and slightly dusty despite being metallic.",
+    "readability": "Keep every fragment clearly separated from the others so the item is readable at inventory size."
+  },
+  "preserve": [
+    "Loose scattered cluster of small iron fragments.",
+    "Transparent gaps around and between the fragments.",
+    "Overall compact, irregular, low heap silhouette."
+  ],
+  "avoid": [
+    "A single continuous object or container.",
+    "Any tools, handles, sockets, or mechanical parts.",
+    "Polished jewelry-like shine or a molten look."
+  ],
+  "faces": {
+    "coppermine:item/iron_fines": {
+      "part": "The whole item silhouette, including all separate clumps and tiny specks.",
+      "direction": "Inventory icon view; paint the scattered iron fragments as the full sprite, with each little lump occupying its own spot and the gaps left transparent."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "1763475f81d5e8af4e4213bdb7a2f539f7e1c841dea3e5d19f966745e27eabd2",
+    "suggested_materials": [
+      "iron fines",
+      "metal filings"
+    ],
+    "generated": {
+      "family": "e88d53dd0f2c744db39f1e1f78b4f431256ef1acdae1b6a531a5ed8beca21e29",
+      "materials": "a6040a665e854a8b47804b55a5be3c911f7c82b01fa763d3e8c5a9fd7b0a3d90",
+      "identity": "17649aeb1d6f7c5dac94dcdcc68a5e90bb38039e7a60a315efeefc378adaa629",
+      "art_direction": "369f9ad9b8cd1aacef96c1cab50254a8321a661e1007f0f2007a7b2207668479",
+      "preserve": "4a4672c73df8173a45bc26f7d6a80e2f197cb372d57fefa202bb775f0ae55d3f",
+      "avoid": "627231a8d03122eb616bffd6e70b057c0438d8e77ceab5bf93135a2ec096caf1",
+      "faces": "a85765e0618bafed57efa7bc05ddaf06f751031df1440595d9296e1e05af6bb7",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

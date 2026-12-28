@@ -1,0 +1,78 @@
+{
+  "asset": "create:block/gantry_shaft",
+  "name": "Gantry Shaft",
+  "family": "machinery.create",
+  "materials": [
+    "andesite_alloy",
+    "iron",
+    "copper"
+  ],
+  "identity": "A long mechanical gantry shaft, a narrow vertical drive post with a central body and separate end segments for the block_start, block_middle, block_end and block_single states. It stays slender and straight, with the power state changing only the shaft’s internal banding and not its silhouette.",
+  "art_direction": {
+    "composition": "Paint it as a straight clockwork shaft with two mirrored texture halves, each a simple vertical strip of the same machine body. Keep the forms compact and symmetrical, with the separately drawn end pieces reading as couplings rather than attachments.",
+    "palette": "Base the shaft on pale alloy and cool iron, with muted copper accents and a powered variant that shifts toward a brighter red-tinged mechanical glow. Use dark seam lines and restrained highlights so the parts read cleanly at small scale.",
+    "details": "The unpowered versions should feel cold, matte and engineered, with blocky metal planes, narrow edge wear and a central structural band. The powered versions should intensify the inner strip with a hotter, more active look while keeping the same layout and proportions.",
+    "character": "Precise, utilitarian and slightly heavy, like a machine part built to transmit motion through a gantry frame. The flipped textures should feel like the same shaft seen in reverse rather than a different component.",
+    "surface_treatment": "Use crisp chamfers, tiny rivet hints and sheltered grime only where panels overlap, keeping the texture mostly clean and legible.",
+    "powered_state": "Let the powered sprites read as energized by color and contrast rather than by added shapes, so the identity stays unchanged."
+  },
+  "preserve": [
+    "A single narrow gantry shaft form with a clear vertical orientation.",
+    "The same two-part layout on each texture, with the left and right halves mapped to the shaft’s different sides.",
+    "The distinction between flipped and unflipped textures, and between powered and unpowered states.",
+    "The separate end-piece states for start, middle, end and single blocks, which must still read as matching shaft segments."
+  ],
+  "avoid": [
+    "Adding sockets, holes, gears, handles or extra fittings not present in the sprite layout.",
+    "Changing the object into a pipe, bar, fence or enclosed tube.",
+    "Decorative patterns or labels that would distract from its role as a machine shaft."
+  ],
+  "faces": {
+    "create:block/gantry_shaft": {
+      "part": "shaft body, unflipped",
+      "direction": "A tall vertical metal strip with a darker central band and lighter edges, laid out as a clean industrial column with no openings or protruding parts."
+    },
+    "create:block/gantry_shaft_flipped": {
+      "part": "shaft body, flipped",
+      "direction": "The same narrow metal strip in reverse orientation, keeping the same layered banding and edge wear but mirrored for the opposite side."
+    },
+    "create:block/gantry_shaft_powered": {
+      "part": "energized shaft body",
+      "direction": "The same vertical shaft strip with stronger red-toned contrast and a more active inner band, still fully solid and without any new fittings or apertures."
+    },
+    "create:block/gantry_shaft_powered_flipped": {
+      "part": "energized shaft body, flipped",
+      "direction": "The powered shaft mirrored to the opposite side, matching the same energized banding and compact machine-metal silhouette."
+    }
+  },
+  "shared": [
+    "create:block/axis",
+    "create:block/axis_top",
+    "create:block/cogwheel"
+  ],
+  "uncertain": [
+    "The exact 3D join between the shaft and its separate end pieces is not visible in the atlas and should be inferred conservatively.",
+    "The powered variant appears to be a color-state change rather than a structural redesign."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "4818898ac77b46735df4d02bd115c88da029e012a506325e7b204080336384b0",
+    "suggested_materials": [
+      "coke_iron"
+    ],
+    "generated": {
+      "family": "61fc734af76956d332587ffa16d1e4a9541cfec0fa2f5eff9505e5b03370f584",
+      "materials": "ebdd7d64a0d99a646d10f7bf1e01142ee69e31623d236f7916c79174f5f7f862",
+      "identity": "0c309e193152e9f7af7af08bf39ef394b4d08cef772f4b06a2b69dba704156dd",
+      "art_direction": "723e2f6cd542e8961cc4ef4f92eb1166a8b92450a52a1f2bbd60bf12a2b449c9",
+      "preserve": "ff7528e1fd4751d046fd77513a50f9c1f5b7161f08161b7a093e125bb505525f",
+      "avoid": "8b75ccec8d2c7e60ccf9f5989a7ab3532c290b4b536d8056b35b7fcb3400b5f7",
+      "faces": "89be8d2bbeae53792afa3d3d11e09b5098f6407adaf37d4234d1cf9584cac9ff",
+      "shared": "15855d3f080b10903d9a33d09488681f0057af5d24008e3a0f8b2a40b543189d",
+      "uncertain": "9e2ae1f955f4f7f1da2b4ee15c27061f69907e818f7a2b1492825c0f6ff7d0e3"
+    }
+  }
+}

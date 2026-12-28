@@ -1,0 +1,56 @@
+{
+  "asset": "minecraft:item/gunpowder",
+  "name": "Gunpowder",
+  "family": "items.materials",
+  "materials": [
+    "stone",
+    "andesite_alloy",
+    "redstone"
+  ],
+  "identity": "A small loose pile of gunpowder dust, mounded into a low irregular heap with a jagged peak and sloping sides. It reads as a single inventory object with no container, handle, or hardware.",
+  "art_direction": {
+    "composition": "Cluster the mound into chunky angular grains and clods, with a darker core and a few lighter broken facets catching the eye. Keep the silhouette compact and uneven, like a hand-poured heap settling under its own weight.",
+    "palette": "Use sooty charcoal, cool graphite grey, and muted ash highlights, with a faint red mineral undertone only in the deepest shadows. Keep contrast soft but readable against transparency.",
+    "details": "Paint the pile as granular and dusty rather than solid, with small faceted lumps and broken edges that suggest coarse powder. Preserve the simple triangular mound shape and the irregular crown at the top.",
+    "character": "Make it feel dry, abrasive, and lightly volatile, with a workshop-blackened, industrial mood rather than a natural soil look. The texture should be compact and utilitarian, not glossy or crystalline.",
+    "lighting": "Use a few bold shadow shapes to define the underside and the right-hand mass, leaving the top planes lighter and flatter."
+  },
+  "preserve": [
+    "Single centered heap of gunpowder dust.",
+    "Low mound silhouette with a small peak near the upper center.",
+    "No extra parts, no container, no fuse, no sparks, no label."
+  ],
+  "avoid": [
+    "Do not make it look like a stone nugget, coal lump, or metal fragment.",
+    "Avoid smooth spheres, symmetric forms, or visible machinery parts."
+  ],
+  "faces": {
+    "minecraft:item/gunpowder": {
+      "part": "inventory icon heap",
+      "direction": "A compact irregular pile of dark powdery clumps, built from several angular lumps with a darker base and lighter top facets; no opening or fire, just loose granular material."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "5732faf87fe295d40c4699096a3c380b10ff58482d9cd04120d44687d8203656",
+    "suggested_materials": [
+      "soot"
+    ],
+    "generated": {
+      "family": "e88d53dd0f2c744db39f1e1f78b4f431256ef1acdae1b6a531a5ed8beca21e29",
+      "materials": "0a907c3d38dfc44019c725ea9accb98c1d4c592007d2969f70ae55c764d659a5",
+      "identity": "dacbde7abe4af0a3986cd635c95f59d37bef2fdd994caffe37e89021cce8992a",
+      "art_direction": "e9c71dc4a9af62ed76173797b1d468150d0a63c878f1b94749e9a895cfb9d451",
+      "preserve": "9bfeab7e1e727e46eac617f59a41f5187f0aaad985dbafb2327043fa7732780e",
+      "avoid": "f9a8b8f84da6b0a92df739a5bbdf15d87bdb72498b8c3c4984ddd6483d1ffb89",
+      "faces": "a68327d8f31fa85531f1954dacc353261a0f1db21b4d9c01573147f58a23b47d",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

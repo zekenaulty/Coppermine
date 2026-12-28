@@ -1,0 +1,61 @@
+{
+  "asset": "minecraft:item/compass_21",
+  "name": "Compass 21",
+  "family": "items.tools",
+  "materials": [
+    "iron",
+    "andesite_alloy",
+    "redstone",
+    "glass"
+  ],
+  "identity": "A small round handheld compass seen as an inventory icon, with a dark body, a pale metal rim, and a bright red needle angled to the upper right. The lower-left face has a white reflective wedge and the icon keeps a compact circular silhouette with transparent background.",
+  "art_direction": {
+    "composition": "Paint it as a flat, centered compass head with a dark inner disk, a brighter outer rim, and a crisp needle crossing the face. Keep the icon bold and readable, with the brightest accents reserved for the needle and the lower-left highlight.",
+    "palette": "Charcoal grey, pale alloy grey, a touch of white highlight, and a saturated red needle, with only slight cool shading in the body. The overall feel should be utilitarian and precise, not ornate.",
+    "details": "Use chunky faceted shading on the circular case, with darker overlap at the top and lower edge and a few clean highlight planes on the rim. The red needle should feel lacquered and directional, while the white mark in the lower-left reads as a strong specular glint rather than text or a symbol.",
+    "character": "Taut, practical, and mechanical, like a survey instrument made for a clockwork expedition. It should feel sturdy and readable at a glance, with a lightly engineered finish rather than a shiny modern one.",
+    "silhouette": "Preserve the round compass silhouette and the top notch-like dark cap shape, since those are key to recognition.",
+    "readability": "Keep the red needle the clearest focal point, with the surrounding body subdued so the direction stands out instantly."
+  },
+  "preserve": [
+    "Round compass body with a dark central face and pale outer rim.",
+    "Bright red needle angled toward the upper right.",
+    "White highlight wedge in the lower-left area.",
+    "Small dark cap/bridge at the top edge.",
+    "Transparent background around the object."
+  ],
+  "avoid": [
+    "Any extra markings, numbers, or cardinal letters.",
+    "A visible hinge, lid, or separate compass base.",
+    "Overly glossy chrome effects or a glowing needle."
+  ],
+  "faces": {
+    "minecraft:item/compass_21": {
+      "part": "full icon",
+      "direction": "A compact circular compass with a dark charcoal face, a pale grey rim, a short dark top cap, a vivid red needle aimed to the upper right, and a white highlight wedge at the lower left. The sprite reads as a flat front view with transparent cutout around the object, and no opening or glass is shown."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "1dc38e4c57b3c1111cedf71a4655da338cb6fd7092cba036b928d54a2a645b9b",
+    "suggested_materials": [
+      "rubber"
+    ],
+    "generated": {
+      "family": "1dc3bb4c3611f87f2cc2b447a9844fdf7dea7005da1d7eb0a3de11d7afb17c55",
+      "materials": "25b90d54739d6efa0165bae1a39ce5034b3e25de75116ef1ff869ec7f11493e2",
+      "identity": "ca5e0079f5a69014ee31de6a9f9a9a50a0c9de5d1bd535c95b07c1542dcbfc6f",
+      "art_direction": "7ea22848b2e2b979b87cda8743d732cfe5872841341b31c52d3e26e7f578a946",
+      "preserve": "7c18b132a45f872e4cb94e1e093d7ab38facc6801516250527d00732c3f48eda",
+      "avoid": "0537e8d0d125d6c4dc43b8af9f2a32b341768c8bff055d0734010a9914016afe",
+      "faces": "59d5650fe33ab0f3456092a143cfa245919422dfa86ed3ad9d9d96a490efa664",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

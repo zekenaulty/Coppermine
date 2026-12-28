@@ -1,0 +1,55 @@
+{
+  "asset": "create:block/copper/exposed_copper_tiles_top_connected",
+  "name": "Exposed Copper Tiles Top Connected",
+  "family": "architecture.metal",
+  "materials": [
+    "copper"
+  ],
+  "identity": "A copper tile surface with a connected top pattern: two large diagonally laid tile fields on the left, and a narrow right-hand strip split into stacked square tile panels. It reads as an exposed copper roofing or cladding piece, with seams and joints kept in the same places and the whole sprite remaining transparent around the tile shape.",
+  "art_direction": {
+    "composition": "Paint the tiles as flat connected metal panels with crisp seam lines, broad diagonal facets, and slightly varied square segments that still lock into one continuous surface. Keep the layout orthographic and graphic, with the left field dominating and the right column acting as a thinner connected run.",
+    "palette": "Aged salmon copper with peachy highlights, muted brown-orange oxidation in recesses, and tiny cool verdigris hints in seams; shadows stay warm and compact.",
+    "details": "Use hammered copper planes, narrow dark joints, and subtle wear on raised edges, with the diagonal pattern forming the main visual rhythm. The right strip should feel like connected side panels rather than a separate object, with the same tile texture continuing through them.",
+    "character": "Weathered but still bright copper, tidy and engineered, with a decorative mechanical rhythm rather than a rustic one.",
+    "surface_rhythm": "Let the left section show the clearest diagonal tile lattice, while the right strip is simpler and more vertical, preserving the contrast in the original layout.",
+    "material_aging": "Suggest light verdigris only in creases and along seams, never as heavy corrosion, so the copper still reads as mostly intact."
+  },
+  "preserve": [
+    "Single connected copper tile sprite with transparency around the perimeter.",
+    "Two large left-side tile regions arranged in diagonal bands.",
+    "A narrow right-side vertical run divided into stacked square panels.",
+    "Visible seam network and panel boundaries exactly where the original places them."
+  ],
+  "avoid": [
+    "Adding any holes, ports, hinges, or separate mechanical fittings.",
+    "Turning the pattern into bricks, shingles, or loose scales.",
+    "Changing the tile layout so the right strip merges into the left field."
+  ],
+  "faces": {
+    "create:block/copper/exposed_copper_tiles_top_connected": {
+      "part": "the left connected tile field",
+      "direction": "top-left and lower-left tile planes"
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "ba106337037e7126a7e48c97ddacb34cab6abf5e7a2258614604813d003ab4d9",
+    "suggested_materials": [],
+    "generated": {
+      "family": "23e1e3d8a77796d09f8c1cee376379cdc5aad19d13283131117c67701db738ed",
+      "materials": "82ebc6ebc158ec3750ae434f3e5405d72f48ab4f25f5648e33bd646acd54bc2e",
+      "identity": "d876222a0e0e1d949bb7b93b82e8332384b7d702300000ad0638892603d89b30",
+      "art_direction": "eca77d875d8d2bc59769fd24e0f6dd82cfca34beb89cfd9735f81e9217c6d1ef",
+      "preserve": "f39afef2f5bf5a6b4acd9470466809e5e96ce1922a4d2b8acc043366ec0b9411",
+      "avoid": "d129f983879f200a9a4da9992e31343b352d483a022e2c9f35cd99430ca3d357",
+      "faces": "facf35eac9bc5d7961f3b7b1ddf5e625aab094c7dc0ba9b07fd22966f4f52f6e",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

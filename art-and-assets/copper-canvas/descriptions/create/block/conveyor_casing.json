@@ -1,0 +1,58 @@
+{
+  "asset": "create:block/conveyor_casing",
+  "name": "Conveyor Casing",
+  "family": "machinery.create",
+  "materials": [
+    "andesite_alloy",
+    "honey_oak",
+    "stained_timber",
+    "iron"
+  ],
+  "identity": "A Create conveyor casing block, a compact machine housing with a square front opening and timber-lined panels wrapped in a pale metal frame. Its silhouette reads as a squat industrial cube with a dark conveyor mouth and a smaller framed socket-like recess on the lower face.",
+  "art_direction": {
+    "composition": "Build it as a sturdy framed casing with broad flat metal bands, inset wooden panel areas, and a couple of dark void-like cutouts. Keep the forms crisp and mechanical, with the frame protecting and defining the openings rather than decorating them.",
+    "palette": "Cool pale alloy against warm brown wood, with charcoal recesses and soft grey highlights. Use muted industrial tones, slightly brighter on worn edges and darker in the openings.",
+    "details": "The sprite shows a large rectangular wood panel section, a top strip with a centered dark slot or mouth, and a lower area with a round black opening on one side and a square black opening on another. Metal borders and corner edges separate the wooden inserts, with a simple machine-like, bolted feel and no extra markings.",
+    "character": "Practical, rugged, and factory-made, like a dependable transport component from a frontier workshop. It should feel heavy, exact, and a little worn at contact points.",
+    "surface_handling": "Paint the metal with bright worn rims and slightly granular midtones, while the wood reads as straight-grained boards with darker joints.",
+    "shadow_language": "Use only a few bold contact shadows inside the openings and under overhangs; keep the rest evenly lit and readable."
+  },
+  "preserve": [
+    "Overall blocky conveyor-casing silhouette.",
+    "Large dark opening on the upper/front face and the smaller square recess on the lower face.",
+    "Wooden panels inset within a pale metal frame.",
+    "Distinct top and bottom machine bands with no added ports or fittings."
+  ],
+  "avoid": [
+    "Adding extra bolts, vents, gauges, or handles not present in the sprite.",
+    "Turning any opening into glass or a lit element.",
+    "Changing the casing into a full machine with moving parts visible."
+  ],
+  "faces": {
+    "create:block/conveyor_casing": {
+      "part": "top face region",
+      "direction": "upper surface and top rim parts of the casing block"
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "20eccad59224c54bc7c6ce91a1723a16bcdb6eed374b0679ee7c1aeb41574e1d",
+    "suggested_materials": [],
+    "generated": {
+      "family": "61fc734af76956d332587ffa16d1e4a9541cfec0fa2f5eff9505e5b03370f584",
+      "materials": "d430b2e37d07ee663c8f49ac384ff555dc0d5e5caf3280a74d37dfe380482ef9",
+      "identity": "36c6a6ef0505c37c7e316e31d326697463cc900a3bcafb4ebcec70961a4e9755",
+      "art_direction": "a8803f9fb9d9ed141e5768d9243a318928dd4493d5a58be31048095b359415c5",
+      "preserve": "9de5de61312178e1373a8ee6aee8cc45fa88751f802440cb4feb23d6f5f9d6cf",
+      "avoid": "db48aad549ed2ff8c47c7ac9bddb8a20d354374be74309413765256ed231d170",
+      "faces": "544084f54db1f95f6a139b02a60d05f02ef08285e53cecb3fafa1435017cf8c0",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

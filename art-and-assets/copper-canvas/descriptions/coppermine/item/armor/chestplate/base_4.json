@@ -1,0 +1,62 @@
+{
+  "asset": "coppermine:item/armor/chestplate/base_4",
+  "name": "Base 4",
+  "family": "items.wearables",
+  "materials": [
+    "forged_iron",
+    "brass"
+  ],
+  "identity": "A front-facing chestplate armor icon with a broad shoulder yoke, a central torso plate, and a tapered lower skirt, plus a separate metal-only mask for highlights and trim.",
+  "art_direction": {
+    "composition": "Build it as a compact, angular cuirass with a wide upper span and a narrower lower point, keeping the silhouette centered and symmetrical. Use the metal-only texture for a tiny highlight patch rather than a full second object.",
+    "palette": "Muted graphite iron with warm brass-gold accents and a few dark shadow masses, using restrained contrast and small bright edge catches.",
+    "details": "The main sprite should read as layered armor plates with heavy overlap at the shoulders, a darker central chest, and a narrow lower extension. The metal mask is only a small bright insert, so it should stay isolated and clean with no extra forms.",
+    "character": "Sturdy frontier armor, practical and weighty, with a slightly ornate but workmanlike clockwork-era finish.",
+    "surface_treatment": "Keep the plate faces mostly matte with crisp chamfered edges and a few polished wear points where the armor would rub.",
+    "shadowing": "Group the shading into a few bold blocks so the chest, shoulders, and lower flare separate clearly at inventory size."
+  },
+  "preserve": [
+    "Chestplate armor silhouette with broad shoulders and a narrower lower torso section.",
+    "Front-on wearable icon orientation and centered composition.",
+    "Separate metal texture used only as a small highlight layer, not a full duplicate form."
+  ],
+  "avoid": [
+    "Adding straps, buckles, emblems, or vents not implied by the sprite layout.",
+    "Turning the metal mask into a separate visible object or extending it beyond its small highlighted area."
+  ],
+  "faces": {
+    "coppermine:item/armor/chestplate/base_4": {
+      "part": "The full chestplate body: broad shoulder caps, a central breast, and the tapered lower skirt all read in one front-facing icon.",
+      "direction": "Paint the main armor mass as overlapping iron plates with darker recesses under the shoulders and a slightly brighter edge along the outer contour."
+    },
+    "coppermine:item/armor/chestplate/base_4_metal": {
+      "part": "The small metal accent region used as the bright upper highlight on the armor body.",
+      "direction": "Paint this as a tiny clean metallic highlight patch with pale reflective metal and no added shape beyond the existing atlas region."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The exact intended layering between the base sprite and the metal overlay is not fully clear from the atlas alone."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "89061f358fb68b9516bd8038732d83450b319035908ba0b96ebce4d1690c7615",
+    "suggested_materials": [
+      "bronze"
+    ],
+    "generated": {
+      "family": "103f7b3004ce74de2560201db235fcfa4ff148c297e21cc9bf2ace145c284740",
+      "materials": "064e0562415c7e99779f0fd484e26bff56ef010ce5626c5ed5fb75581faaf0c6",
+      "identity": "7376308963df0b5b548ada595e47b3f32d1fe3b46616760ab90126e513e155dc",
+      "art_direction": "6ee95980338357523037d7af92cc2e6aa360368c78aa1c40a1a024f4ef17ffa7",
+      "preserve": "bb163e176eecdc56f13242a65f0688b1e0e8527a5bf6e4a5a952967b05d25cac",
+      "avoid": "5fc0a414e1339028762996a9c40dec21842984ea7d12d1911b182dbcc22b9962",
+      "faces": "bb1c87834f80fca4bded17782353fd683cd7b4c988081ffe7dd008445a40a887",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "0b79c2c7810ffa47691148a0cbf438da5bd009c3ff089312a907966bab7eea28"
+    }
+  }
+}

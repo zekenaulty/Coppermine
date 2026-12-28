@@ -1,0 +1,59 @@
+{
+  "asset": "create:block/whistle",
+  "name": "Whistle",
+  "family": "machinery.create",
+  "materials": [
+    "brass",
+    "forged_iron"
+  ],
+  "identity": "A stacked brass whistle assembly made of three sizes of whistle bodies aligned vertically, each with a cap and a cylindrical base, plus a separate square end-cap icon. The sprite keeps the side opening on the large whistle, the dark mouth opening on the front-facing parts, and the thin cap rims and segment breaks in fixed positions so the item reads as a mechanical whistle cluster.",
+  "art_direction": {
+    "composition": "Paint it as a compact precision-made brass instrument with three nested whistle forms, using clean orthographic shapes and crisp separations between caps, bases, and the protruding extension. Give the metal a controlled workshop sheen, with darker recessed mouth cavities and lightly worn edges where parts meet.",
+    "palette": "Warm brass gold with amber shadows, pale highlights, and a few subdued graphite accents in the openings and joins. Keep the overall look bright and technical, with only small dark recesses to separate the stacked sections.",
+    "details": "Emphasise the stepped cap rims, the square-ish end faces, and the tiny vertical slits and openings that make each whistle variant readable. Use compact shadows under each lip and a slight tonal shift between the larger, medium, and small pieces so the hierarchy stays clear.",
+    "character": "Precise, handcrafted, and a little ceremonial, like a refined factory whistle polished for a trusted engineer.",
+    "surface_treatment": "Use flat brass planes with fine brushed variation and restrained edge shine, not mirror polish.",
+    "state_clarity": "Keep the dark whistle openings obvious and centered where they appear in the sprite, with no extra holes or fittings."
+  },
+  "preserve": [
+    "Three whistle variants must remain vertically stacked as separate forms.",
+    "The large whistle keeps its side opening and the distinct cap/base split.",
+    "The medium and small whistles keep their centered dark mouth openings and short cylindrical bodies.",
+    "The small square end-cap icon remains a separate flat piece in the lower area.",
+    "No new ports, buttons, straps, or extra mechanical details may be added."
+  ],
+  "avoid": [
+    "Do not turn the object into a full pipe, horn, or lantern.",
+    "Do not add dangling parts, handles, or decorative embossing.",
+    "Do not blur the separations between the whistle sizes."
+  ],
+  "faces": {
+    "create:block/whistle": {
+      "part": "large whistle cap and top segment",
+      "direction": "The top-left atlas region shows the large whistle's cap face as a bright brass block with a narrow central notch, plus a small matching cap face below it; paint them as flat brass end surfaces with crisp rim edges and tiny shaded cuts."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "085af933b9ecba740f91e514ff991e035778282aeb1983c747ae046bedf7571f",
+    "suggested_materials": [
+      "polished brass alloy"
+    ],
+    "generated": {
+      "family": "61fc734af76956d332587ffa16d1e4a9541cfec0fa2f5eff9505e5b03370f584",
+      "materials": "837f10184c74330d7f13c2d164cc98c61c1ff1714f04fce434a7c1ca9ab13c6d",
+      "identity": "7e92b8d55f74400e840f0420eada9ba7c40a6de7eabca3559ecd8b017450e397",
+      "art_direction": "410d7f23b223e950d2ded8c3655c17f13c2a02bb9e5acbe43ada47821034c775",
+      "preserve": "b3d9e555b4d5cf725832576bca005ccac4ef4013a289a8679872b7c15938b734",
+      "avoid": "74d26db0d0c69cd89ce86d80223dc618e229b71da94cd5d8224ef0e507f576e2",
+      "faces": "be0683e6fd2a43a85e9f4667ae67f36c371426c806470ca329c0a10210e733cb",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

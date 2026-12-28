@@ -1,0 +1,72 @@
+{
+  "asset": "create:block/belt",
+  "name": "Belt",
+  "family": "machinery.create",
+  "materials": [
+    "leather",
+    "forged_iron",
+    "andesite_alloy"
+  ],
+  "identity": "A Create-style conveyor belt segment: a narrow central belt strip with capped ends, plus diagonal and offset variants for sloped and shifted placement. Its silhouette stays long and rectangular, with the belt surface running through the center and the end caps anchoring the left and right edges.",
+  "art_direction": {
+    "composition": "Paint the belt as a dark, tensioned strip framed by slim worn metal edges, with the end pieces reading as mechanical caps rather than open parts. Keep the diagonal and offset textures consistent with the same belt body, only reflowed to follow the variant geometry.",
+    "palette": "Deep umber and charcoal leather with muted grey-green alloy trim and small silvery wear marks, using restrained warm highlights along contact edges.",
+    "details": "Let the central run feel layered and flexible, with faint horizontal tension bands and darker seam lines where segments overlap. The ends should be more rigid and engineered, with crisp bevels and a slightly brighter rim where the mechanism would catch light.",
+    "character": "Sturdy, utilitarian, and lightly worn, like a workshop conveyor that has seen long use but is still cleanly maintained.",
+    "surface": "Use broad quiet planes on the belt body, then concentrate the inked wear at the edges, joints, and cap transitions.",
+    "variant_handling": "For the diagonal and offset sprites, preserve the same material read and end treatment while shifting the body so the slant or offset is immediately legible."
+  },
+  "preserve": [
+    "Long belt form with capped left and right ends.",
+    "Central moving strip remains continuous through the object.",
+    "Diagonal and offset variants keep the same identity and read as the same belt mechanism in different placement states."
+  ],
+  "avoid": [
+    "Adding teeth, rollers, or exposed pulleys.",
+    "Turning the belt into a rope, strap, or fabric band.",
+    "Adding ports, sockets, or openings not shown by the original sprite."
+  ],
+  "faces": {
+    "create:block/belt": {
+      "part": "The main straight belt run and its end caps",
+      "direction": "A dark central strip fills the middle, flanked by narrow lighter mechanical borders and capped ends at the left and right edges; the sprite reads as a compact conveyor surface with no openings."
+    },
+    "create:block/belt_diagonal": {
+      "part": "The slanted belt run and its shifted end caps",
+      "direction": "The same belt body is re-laid on a diagonal, with the long central strip stepping through the sprite and the ends resolved at the diagonal terminals; keep the same layered belts-and-frame look, with no visible ports or cavities."
+    },
+    "create:block/belt_offset": {
+      "part": "The offset straight belt run and its capped ends",
+      "direction": "The belt body sits slightly displaced within the frame, with one side reading as the offset continuation and the opposite side as the matching cap; it should still appear as a continuous conveyor surface rather than a separate component."
+    }
+  },
+  "shared": [
+    "create:block/belt/brass_belt_casing",
+    "create:block/brass_casing",
+    "create:block/gearbox"
+  ],
+  "uncertain": [
+    "The exact internal mechanism is not visible, so the underside and drive details should remain implied rather than explicit."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "d8dd791770ed5955c8a839cc506cd082acc81785f8329ade410ecb7ab670132b",
+    "suggested_materials": [
+      "rubber"
+    ],
+    "generated": {
+      "family": "61fc734af76956d332587ffa16d1e4a9541cfec0fa2f5eff9505e5b03370f584",
+      "materials": "d2555bcc6b995cc3ddbf3bd6468b6402addfae280251a7a62fd6d1f20cb812e7",
+      "identity": "3cd8714676b5a43e2121ffa60508d36c3f488daf170b3d6c663a4b1e96a944f0",
+      "art_direction": "f7323be14d22aac915a6d80cdb49beabd4456139026b2a5502b35097487eda44",
+      "preserve": "c8559f66dc49fde212198bbac69bc965e399ff1a9961f3b4cede3ec79c1cb090",
+      "avoid": "1e47fec119bcd90a29239e201f5fc5a245f1c113116103964e5312adbaf8401b",
+      "faces": "1afda7b71bf052f840175c46e0072338d06160cc23bdeabd503f676f8094e3cb",
+      "shared": "5cf61e7b2d11efca0eceeea8e35eff971ddbe7ac19d2ad161a0a4320b2d7817e",
+      "uncertain": "f54500f2dfa0daaf96e929c1a146d8cc4144b82d15a42cbf3e9fc339472fa588"
+    }
+  }
+}

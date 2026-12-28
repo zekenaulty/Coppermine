@@ -1,0 +1,71 @@
+{
+  "asset": "minecraft:block/sunflower",
+  "name": "Sunflower",
+  "family": "flora.plants",
+  "materials": [
+    "organic",
+    "foliage"
+  ],
+  "identity": "A tall sunflower plant with a single blossom and a green stem, shown as a cut-out sprite with transparent space around it. The front side carries the flower head, while the other textures show the stem and supporting leaf cluster in their fixed positions.",
+  "art_direction": {
+    "composition": "Keep the plant slender and upright. The flower head is drawn on its own front and back textures; the top and bottom textures are only the stem and its leaves, upright, with no blossom, bud or flower of any kind, so the block silhouette stays instantly readable in-game.",
+    "palette": "Use bright spring greens for the stem and leaves, and a warm golden-yellow bloom with a small amber center. Keep the colours vivid but flatly lit, with gentle shading and no background fill.",
+    "details": "Paint the blossom as a compact round disk of layered petals, with slightly blocky petals radiating from a deeper orange center. The stem should be narrow, segmented by a few darker joints, and the leaf shapes should be small, angular, and asymmetrical rather than lush.",
+    "character": "Cheerful, sun-warmed, and lightly stylised, like a hardy garden flower adapted to a voxel clockwork world.",
+    "material_rendering": "Treat the petals as soft organic planes with subtle tonal variation, while the stem and leaves use firmer darker contour lines and small shadow wedges at overlaps.",
+    "silhouette": "Preserve the tall, upright profile and the single-sided bloom so the plant reads clearly from all directions."
+  },
+  "preserve": [
+    "Single sunflower with one blossom and one main stem.",
+    "Front-facing flower head on the east texture, with the other textures showing stem and leaf placement only.",
+    "Transparent cut-out sprite with no pot, soil, or extra background.",
+    "The plant’s vertical, slender silhouette and asymmetrical leaf arrangement."
+  ],
+  "avoid": [
+    "Adding a second flower, buds, or any extra foliage mass.",
+    "Adding a vase, ground tuft, or other support not present in the original sprite."
+  ],
+  "faces": {
+    "minecraft:block/sunflower_back": {
+      "part": "back of the flower head",
+      "direction": "The back of the round flower head: a green disk of overlapping sepals and short leaf tips around a darker centre, filling the round shape, with no petals, stem or leaves beyond it.",
+      "alone": true
+    },
+    "minecraft:block/sunflower_bottom": {
+      "part": "stem and lower leaf",
+      "direction": "A green stem running the full height of the square with one leaf jutting out to the side and darker joints: no blossom, bud or flower head anywhere on it.",
+      "alone": true
+    },
+    "minecraft:block/sunflower_front": {
+      "part": "flower head",
+      "direction": "The flower head seen face-on, filling the round shape edge to edge: a ring of golden-yellow petals around a large amber-brown seed disk, with no stem, leaves, sky or ground.",
+      "alone": true
+    },
+    "minecraft:block/sunflower_top": {
+      "part": "upper stem and leaf",
+      "direction": "A green stem rising from the bottom with two small leaves jutting out to the sides, ending about a third of the way from the top as a cut stem: no blossom, bud or flower head anywhere on it.",
+      "alone": true
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "2136c2998967c6213af41e3c1d366053047423da11c557279fcfd9ce2290a59e",
+    "suggested_materials": [],
+    "generated": {
+      "family": "f617b09d96a69b974775be3dbff4764fd6d54f7767c4fa8844dab519b1f83f4d",
+      "materials": "775fe30ab48965955a57556ae62654eed960bb25eb0b207e5f33df86c1a26de3",
+      "identity": "0751dda969abd344df10f819665ab3353570cb651fb6224e0a04d1b6d642ad5d",
+      "art_direction": "9ee5965fd71e7451cfcc7ea5fd3808682e62275713ac8177e362495bb8393c03",
+      "preserve": "f252eb06869b37ad57f98730b3f27b15784f1951b14315b2c991f4d9b715ecd5",
+      "avoid": "99bfe35d073c33e06c5feecdea20dc078fcc7aa083c9a6613983f405bc8ab5cb",
+      "faces": "3e8fec7be99481bceeef2da3e658fdf15828290a563b739e1dd9221a8947cb9e",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "asset": "minecraft:block/obsidian",
+  "name": "Obsidian",
+  "family": "terrain.rock",
+  "materials": [
+    "stone"
+  ],
+  "identity": "A solid obsidian block: a dense, unbroken cube with no openings, fittings, or separate parts. Its surface reads as a continuous volcanic stone face with the same material wrapping all sides.",
+  "art_direction": {
+    "composition": "Keep the block as a simple full cube with a single uninterrupted texture language across all faces. Let the surface feel like fractured glassy stone, with irregular angular chips and dark mass dominating between them.",
+    "palette": "Near-black basaltic violet and deep indigo, with scattered muted plum and violet highlights. Use very low-key contrast so the brighter shards emerge sparingly against the almost-black body.",
+    "details": "Paint the surface as tight, jagged mineral facets with broken, blocky patches rather than a smooth sheen. The texture should feel heavy, glasslike, and cooled, with subtle variation from face to face but no visible seams or ornaments.",
+    "character": "Ancient, dense, and slightly uncanny, like a slab of cooled void-glass. It should feel quiet and immovable rather than glossy or decorative.",
+    "surface_rhythm": "Break the face into scattered angular shard shapes with uneven spacing, leaving broad dark rests between them.",
+    "material_read": "Suggest a hard vitreous stone through thin violet catches on edges, but keep the overall body almost black."
+  },
+  "preserve": [
+    "A single full block cube with no holes, frames, or attached parts.",
+    "The same obsidian identity on every side, with only surface variation.",
+    "The observed texture layout as one continuous block face without added features."
+  ],
+  "avoid": [
+    "Adding glow, lava, cracks that open into cavities, or any functional hardware.",
+    "Making the surface metallic, glossy like plastic, or tiled into neat repeating bricks.",
+    "Introducing markings, symbols, or directional details that would imply separate parts."
+  ],
+  "faces": {
+    "minecraft:block/obsidian": {
+      "part": "main cube faces",
+      "direction": "A nearly black obsidian surface scattered with angular violet shards and dark irregular patches, reading as hard volcanic glass with no openings or separate features."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "2c6c1c2e0f5119980a5354b535e3e1aa9d37f65c62965fa1d3340c6a33701169",
+    "suggested_materials": [
+      "obsidian"
+    ],
+    "generated": {
+      "family": "add9af30e553a96e1e8123e64fe634a18e826222871306fe5128db4339de9f24",
+      "materials": "055ef6a5030cff1d5ab2e6a20bebad1cbc2e59179318e9d5b78d9f1140ac1360",
+      "identity": "10833549ea9ab022a2b563ddaf27d4737886dc7a4de1c8a60ae28a37331fc45f",
+      "art_direction": "3b7aeef3f654bdb5d17c8478433660089b79c1f57e34e4b0053481ac7969c586",
+      "preserve": "71baa9bdf1232527ebd8ba6b7f0ceb8dabcb5c1d026e9d1820c4212fc2633bea",
+      "avoid": "47ffc6e6e0592b63f7eb2abbd1cc8b54b24e3511c8387f911ac43fed15d7b273",
+      "faces": "47a05aa7dca1e69d619cfb3fed9278e3804addf9610ae49be6d515f9c4bad7c8",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

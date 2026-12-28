@@ -1,0 +1,58 @@
+{
+  "asset": "coppermine:item/worldedit_wand",
+  "name": "WorldEdit Wand",
+  "family": "items.tools",
+  "materials": [
+    "honey_oak",
+    "crystal",
+    "andesite_alloy"
+  ],
+  "identity": "A slender world-editing wand, shown as a short brown wooden handle angled up-right with a small faceted crystal head set on the tip.",
+  "art_direction": {
+    "composition": "Keep the simple diagonal silhouette: a tapered wooden shaft with a rounded lower butt and a compact gem head at the upper end. The handle is plain and lightly worn, while the tip reads as a mounted crystal fitting rather than a blade or staff ornament.",
+    "palette": "Warm honey-brown wood against a cool aqua-to-teal crystal, with a small pale highlight on the gem and darker brown shadowing in the grip.",
+    "details": "Paint the shaft with straight grain running along its length and a few darker joints that suggest carved facets rather than metal bands. The head should be a small, angular crystal cap with bright top facets, deeper teal side planes, and a neat attachment point where it meets the wood.",
+    "character": "Practical and arcane, like a compact builder’s tool with a magical point of focus.",
+    "silhouette": "Preserve the upward-right diagonal and the small, blocky crystal crown on the tip.",
+    "readability": "Keep the handle clearly separate from the gem so the wand reads at inventory size."
+  },
+  "preserve": [
+    "One short wand-like object angled from lower-left to upper-right.",
+    "A plain wooden handle with a compact crystal tip at the upper end.",
+    "No extra rings, straps, buttons, or side attachments.",
+    "Transparent background with the sprite occupying the same overall footprint."
+  ],
+  "avoid": [
+    "Adding a metallic ferrule, guard, or any functional socket not implied by the sprite.",
+    "Making the tip look like a torch flame, lantern, or staff head larger than the original silhouette."
+  ],
+  "faces": {
+    "coppermine:item/worldedit_wand": {
+      "part": "The lower handle and mid-shaft, including the rounded butt end and the long central grip.",
+      "direction": "Show a slim honey-oak shaft with darker brown shaded facets, straight grain, and a slightly heavier dark cap at the lower tip."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "cb0dd9e4bc4ecf155d103ab36fbc390d62c09f0dc61b37450778332024ffc021",
+    "suggested_materials": [
+      "amethyst"
+    ],
+    "generated": {
+      "family": "1dc3bb4c3611f87f2cc2b447a9844fdf7dea7005da1d7eb0a3de11d7afb17c55",
+      "materials": "d01b4b1a57cbc60f88e7f2820d14eedbf068df80be078894079bcaf9241c7ed5",
+      "identity": "909b869c854fbd427c51636c975e16481b06e4bc9c2b5d86d527771252358d44",
+      "art_direction": "abc3f03cb99bc42248727461a698664c1130c16b5d6f547503e4cfd6e9ad6471",
+      "preserve": "9dd27cb7722f566a4398b86786fb2c5476a1e8509106db9f262a4e0bc09f4e90",
+      "avoid": "378ba797e0fecc1f97b77a7567a1e6d28eb983cd74ef7f8670e98f640100d8a1",
+      "faces": "c8400495c75860b5ce445a95a90d0865778624286cdc8383b5dd9e851f5e534a",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

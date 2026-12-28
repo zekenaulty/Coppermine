@@ -1,0 +1,58 @@
+{
+  "asset": "coppermine:block/storage/iron_brass_barrel_side",
+  "name": "Iron Brass Barrel Side",
+  "family": "architecture.metal",
+  "materials": [
+    "brass",
+    "iron"
+  ],
+  "identity": "The side face of a stout storage barrel, wrapped in metal hoops around a warmer central body. It reads as a plain cylindrical stave surface with three horizontal bands and no opening on this texture.",
+  "art_direction": {
+    "composition": "Paint a flat vertical barrel side with a broad central panel of warmer metal, capped by darker top and bottom bands and crossed by three horizontal hoops. Keep the silhouette simple and blocky, with the hoops and edge rims clearly separating the staves from the barrel’s ends.",
+    "palette": "Use muted iron-grey and warm brass-gold, with the brass slightly brighter on exposed edges and the iron deeper and browner in shaded joints. Let the center stay more saturated and the metal trim give the strongest contrast.",
+    "details": "The sprite shows a large central rectangle framed by two dark vertical edge strips, with narrow brass bands at the top and bottom and a thinner brass strip through the middle. Leave the middle panel open and flat-looking, with only small contact shadows where the bands overlap the body.",
+    "character": "Make it feel sturdy, useful, and finely fitted, like workshop storage built from durable metal parts rather than decorative furniture. The finish should be practical and slightly worn, with crisp fitted edges and restrained shine.",
+    "surface": "Use broad flat planes and a few sharp highlight strokes on the brass, while the iron stays matte with a little dull scrape on corners.",
+    "structure": "Keep the vertical side posts and horizontal hoops read as separate elements, so the barrel feels assembled from bands around a central shell."
+  },
+  "preserve": [
+    "Single side-face barrel texture with no lid, opening, handle, latch, or spigot on this sprite.",
+    "Three horizontal bands across the face, including a central hoop and top and bottom rim bands.",
+    "Dark vertical edge posts at left and right that frame the center panel."
+  ],
+  "avoid": [
+    "Do not add a visible opening, tap, or top rim profile to this side texture.",
+    "Do not turn the center into planks or wood grain; it should remain a metal storage body."
+  ],
+  "faces": {
+    "coppermine:block/storage/iron_brass_barrel_side": {
+      "part": "The barrel’s central side panel between the end posts, painted as a broad uninterrupted metal body.",
+      "direction": "Show a smooth iron body plane with subtle tonal variation, framed by darker side posts and crossed by brass hoops."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The exact real-world construction is ambiguous from the sprite alone; it may represent a barrel-like storage side rather than a literal wooden cask."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "8cfec3bee47a0ee3d4d8ed259f678a7761ba5f8a7dab0bc31efae043754acb73",
+    "suggested_materials": [
+      "bronze"
+    ],
+    "generated": {
+      "family": "23e1e3d8a77796d09f8c1cee376379cdc5aad19d13283131117c67701db738ed",
+      "materials": "5ea868271a316dcbd40a2622f85c38a63dcacc34a5142e26a3d43f6eadd64520",
+      "identity": "12ad9b6159948b9e308ed6961903bc4435700c98c2bf828262a0a44d5cdad486",
+      "art_direction": "b5524f63d76909d48533e821f38534f4f26d8771f267f8a0b5d7d76868ebff6b",
+      "preserve": "061a18d3eef141417ebe7e132f2ab1cfcb16089bee676277dd2b110f58517bf8",
+      "avoid": "d05df6a3684a58522580f587ca812652a0070386a6018b076739bcd886995e4e",
+      "faces": "b0a708c51bfca9f6408465920aaf1951a442cd9f48e87f3f22dec63fb72b3665",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "128f9a9eaed8203feee8f013f92e7cfe99f0a9eb338951d86509b9308f98e036"
+    }
+  }
+}

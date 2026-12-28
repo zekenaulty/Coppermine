@@ -1,0 +1,67 @@
+{
+  "asset": "minecraft:block/green_candle",
+  "name": "Green Candle",
+  "family": "architecture.lighting",
+  "materials": [
+    "organic"
+  ],
+  "identity": "A single short green candle standing upright, with a rounded wax body and a tiny wick on the top. The block textures show the candle’s sides, top and bottom as one small vertical form, and the lit version adds a visible flame at the wick without changing the candle’s silhouette.",
+  "art_direction": {
+    "composition": "Paint a compact, slightly tapered wax cylinder with simple faceted planes and a dark wick centered on top. Keep the form crisp and miniature, with the lit state using a small flame that sits directly on the wick.",
+    "palette": "Muted olive and yellow-green wax with darker mossy shadow planes, plus a deep blue-violet wick accent in the lit state. Use soft warm highlights on the wax and a tiny bright flame core for the lit version.",
+    "details": "The body should read as smooth candle wax with only slight irregularity, not carved or ribbed. The item icon should remain a plain upright candle, clearly matching the block state, with the flame only in the lit texture.",
+    "character": "Quiet, utilitarian, and a little antique-looking, like a small workshop candle made from tinted wax. It should feel hand-painted and slightly worn rather than glossy or decorative.",
+    "lit_version": "Add a small upright flame perched on the wick, with a warmer yellow-orange core and a darker blue-violet base.",
+    "shadowing": "Use one or two broad shadow shapes to suggest the cylinder’s roundness, keeping the lighting even and readable."
+  },
+  "preserve": [
+    "Upright single candle form.",
+    "Dark wick centered at the top.",
+    "Lit version has a flame; unlit version does not.",
+    "No new parts, holders, drips, or multi-candle cluster.",
+    "Block sprite remains a narrow vertical candle with clear top, side, and bottom regions."
+  ],
+  "avoid": [
+    "Do not add a candlestick, plate, or wax pool.",
+    "Do not turn the item icon into a separate container or bundle.",
+    "Do not introduce ornament, embossing, or stripes.",
+    "Do not make the flame large enough to change the candle’s silhouette."
+  ],
+  "faces": {
+    "minecraft:block/green_candle": {
+      "part": "candle body and wick",
+      "direction": "The sprite shows a narrow upright wax shaft with darker green shading along one side, a small dark wick at the top, and a lighter cap-like top plane. The bottom region is a short flat base with no holder, and the candle remains a simple standalone object."
+    },
+    "minecraft:block/green_candle_lit": {
+      "part": "lit candle body and wick",
+      "direction": "The sprite keeps the same slim wax body and dark wick, but the top now carries a tiny flame above the wick. The flame reads as a small vertical glow sitting inside the object’s footprint, with the candle still unadorned and freestanding."
+    },
+    "minecraft:item/green_candle": {
+      "part": "inventory candle icon",
+      "direction": "The icon shows the same single candle as a compact upright item, with the wax body filling most of the silhouette and a dark wick on top. It should read cleanly as one candle only, with no base or extra hardware."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The sprite layout is very minimal; the exact wax contour is inferred from the tiny pixel regions rather than a detailed model."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "35c6c31403c5d993ce607630ba1a8d754a14ea7d374caa5e950660c6b3c1dfb6",
+    "suggested_materials": [],
+    "generated": {
+      "family": "faea15d55113c772ecafd0c889197bb1807bd80f92c5ad60f5b08c57150801bf",
+      "materials": "2ad15e2361d7e15e21eea0c46223c7ed112e77afa6196affed26e0d8bd363dc7",
+      "identity": "03d80d54c1efe9f178d2d9fb3b665ccecf9e9e4edc3fd8fa54a99ad245380b92",
+      "art_direction": "a4811740d1eaad3de20fed5df1912e96e0ce1e92724c2e86e3c2b93fe1fe7af5",
+      "preserve": "e1e0dcf0254ef592266a66f498a2cb88397a401be725a79205e358813dd47679",
+      "avoid": "3a2bda7a01a0f258fc454fbbd718c887dd4e4268348994b385589ca3e4348136",
+      "faces": "3f046325808dda33287e69181dd5888a013edc0b2457d7d91aee8847500fabeb",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "51ded615b433d0514eaf00bc28ce337a032e3fe0ba0cbe69ebce5d959dea7421"
+    }
+  }
+}

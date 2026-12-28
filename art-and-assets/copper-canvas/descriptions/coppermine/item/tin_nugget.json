@@ -1,0 +1,55 @@
+{
+  "asset": "coppermine:item/tin_nugget",
+  "name": "Tin Nugget",
+  "family": "items.materials",
+  "materials": [
+    "iron"
+  ],
+  "identity": "A small tin nugget, drawn as a compact irregular pebble with a bright central highlight and darker metal around the edges. It reads as a single loose inventory material with no holes, fittings, or separate parts.",
+  "art_direction": {
+    "composition": "Paint it as a tiny rounded metal lump with a slightly faceted silhouette, using one bright top highlight and a heavier shadowed lower edge. Keep the mass centered and simple so it still reads clearly at icon size.",
+    "palette": "Cool tin-grey with pale silver-white shine and deeper charcoal-grey shading in the folds.",
+    "details": "Use crisp dark contouring only where the nugget turns sharply, and keep the interior mostly smooth with a few blocky facets. The sprite should feel like polished but unrefined metal, not a coin, ingot, or machine part.",
+    "character": "Small, plain, and workmanlike, with a faintly hammered mineral look and a clean industrial sheen.",
+    "surface": "Give the surface a couple of broad reflective planes and one soft, off-center glint, so it feels metallic without becoming mirror-bright."
+  },
+  "preserve": [
+    "Single nugget only, centered in the 16x16 frame.",
+    "Irregular pebble-like silhouette with a brighter upper area and darker lower-right shading.",
+    "No attached stem, ring, clasp, or other hardware."
+  ],
+  "avoid": [
+    "Making it coin-shaped or perfectly circular.",
+    "Adding seams, stamps, engravings, or any functional attachment.",
+    "Using a warm gold tone or making it look like ore in rock."
+  ],
+  "faces": {
+    "coppermine:item/tin_nugget": {
+      "part": "The whole nugget silhouette",
+      "direction": "all around"
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "841ffb410a038b884583a55b82bdbd1fd40f37d3b1de0c4775f163ccc4e45b5b",
+    "suggested_materials": [
+      "tin"
+    ],
+    "generated": {
+      "family": "e88d53dd0f2c744db39f1e1f78b4f431256ef1acdae1b6a531a5ed8beca21e29",
+      "materials": "856432cc663923a7e5e5abc4d782bd6060925d6329e1c77787faa31ba9388e6d",
+      "identity": "a564d74d4cdd05f300593f02415c273d3d1bc129f3c81233f34ab254ce17fe4a",
+      "art_direction": "ba30b46121b0c9f3d88a75fd960a094bbe7c4738f0b12e92fdf005a7b1cd8a20",
+      "preserve": "e55f1ccb66aa310e0d2fc0452b830ff53349ac0b42c48a1dc871de0501c99aa0",
+      "avoid": "714c54dfc08d33c5bb2471e27760b400e2639dec4b9413f718497a16e583954a",
+      "faces": "10ee4b838f017aab3e54184355beb466384946ed5f908d72513dc8768e517f79",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

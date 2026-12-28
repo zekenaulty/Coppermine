@@ -1,0 +1,61 @@
+{
+  "asset": "minecraft:block/bamboo_sign",
+  "name": "Bamboo Sign",
+  "family": "items.goods",
+  "materials": [
+    "honey_oak",
+    "stained_timber"
+  ],
+  "identity": "A hanging bamboo sign plaque with a wide rectangular board and a narrow centered hanging stem below it. The board reads as a flat sign face with a simple wooden body and a clean, unlettered front; the stem is part of the same object and stays centered beneath the panel.",
+  "art_direction": {
+    "composition": "Keep the sign as a single compact plaque: a broad top panel with gently stepped thickness, then a slim vertical support centered under it. Preserve the clear silhouette and the plain sign-face layout, but give the bamboo wood a more crafted, clockwork-wood feel.",
+    "palette": "Use warm bamboo-gold, honeyed tan and muted ochre with slightly darker seam lines and soft brown shadow blocks. Let the tones feel sunlit but restrained, with subtle variation rather than stripes or a loud motif.",
+    "details": "Paint the board as layered bamboo slats suggested by broad horizontal bands and small joint breaks, not as separate planks with visible hardware. The lower stem should remain narrow and smooth, with only a little darker edge shading to show its attachment.",
+    "character": "Make it feel like a carefully made workshop label blank: tidy, light, and slightly artisanal, with the bamboo reading as refined rather than rustic. Keep the face calm and readable, with modest comic-style shadow shapes and hand-painted grain.",
+    "surface": "Use a few broad tonal steps across the sign face to imply curved bamboo lamination and gentle wear.",
+    "edge_treatment": "Sharpen the outer contour slightly at corners and keep the silhouette crisp, with no extra fittings or markings."
+  },
+  "preserve": [
+    "Single bamboo sign item with one main rectangular board and one centered hanging stem below it.",
+    "No text, symbols, holes, straps, extra hardware or additional openings.",
+    "Flat front-on inventory icon silhouette must remain immediately recognizable as a bamboo sign."
+  ],
+  "avoid": [
+    "Do not add lettering, branding, nails, chains, brackets, or metal fittings.",
+    "Do not turn the stem into a separate post or add a frame around the sign.",
+    "Do not introduce perspective, background, or decorative motif repetition."
+  ],
+  "faces": {
+    "minecraft:item/bamboo_sign": {
+      "part": "main board and hanging stem",
+      "direction": "A small front-facing sign plaque with a broad rectangular bamboo board above and a narrow centered stem below, all in warm bamboo wood with simple layered grain bands and darker seam lines; the sprite shows no text, glass, fire, or opening."
+    }
+  },
+  "shared": [
+    "minecraft:block/bamboo_planks"
+  ],
+  "uncertain": [
+    "The exact bamboo species treatment is unclear, so keep the wood read as bamboo-like rather than heavily knotted timber."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "248cc113e62ee345c070e2bd818f50e714dca8f9bba5acd0ebb0fd41949cd995",
+    "suggested_materials": [
+      "bamboo"
+    ],
+    "generated": {
+      "family": "8142ae713c28a08935652aaa62d5eb50946115cd67cc060f8a40bb7a3c0d728c",
+      "materials": "aad8c0fa840b901536a24ab971b6f8f100f8a4872395d97e4293de6c50d0a86e",
+      "identity": "4063b6790617a7ffc6a594f27528e0bf003f2f031c003eea14c6749dfd19405b",
+      "art_direction": "104307d02ea5d343297305f3aaa3ce9d4f0c0726ab23b54b0355d2f161a666bf",
+      "preserve": "23858f7419c7602beee5e075c1426428b4f056308972bf9e8268e8739e629279",
+      "avoid": "1f801043f63fdfddfbf9992d76b79beeec91fdd2a38b514bb49c6807cd3ef990",
+      "faces": "b2f4885a89354b43e99032fdf8873c036c75b058a15bc102141adf3c12f77d27",
+      "shared": "ef0b6af3e00480bf1fd1b4f5f09fcd56d754e8ac05a9dcb84c1ee2f499f4447a",
+      "uncertain": "b7bbe4aef104516cc47307341dcdab1200aa921ca8e6ae4db576f29661385fc7"
+    }
+  }
+}

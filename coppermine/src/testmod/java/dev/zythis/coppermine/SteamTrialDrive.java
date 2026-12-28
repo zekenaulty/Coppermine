@@ -48,10 +48,12 @@ public final class SteamTrialDrive extends KineticBlock implements IBE<SteamTria
     static final class Drive extends GeneratingKineticBlockEntity {
         private static final int CAPACITY = 8_000, PER_TICK = 20, RPM = 64;
         private static final int AUTO_VENT = -1;
+        private static final String PREPAID = "QAQuarryPrepaid";
         private int remaining, spent, exhaust;
         private int exhaustCapacity = AUTO_VENT;
         private boolean armed, turning;
         private long lastTick = Long.MIN_VALUE;
+        private SteamCheckpoint checkpoint;
 
         private Drive(BlockPos pos, BlockState state) { super(driveType, pos, state); }
 
@@ -60,10 +62,24 @@ public final class SteamTrialDrive extends KineticBlock implements IBE<SteamTria
                     && server.getBlockEntity(worldPosition) == this;
         }
 
-        int room() { return live() ? CAPACITY - remaining : 0; }
+        SteamCheckpoint commission(InsulatedThermalCellEntity cell) {
+            if (!live() || checkpoint != null || armed || turning || remaining != 0 || spent != 0
+                    || exhaustCapacity != AUTO_VENT) throw new IllegalStateException("Expected a fresh drive");
+            checkpoint = SteamCheckpoint.purchase(this, cell);
+            exhaustCapacity = PER_TICK;
+            recordPayment();
+            return checkpoint;
+        }
+
+        SteamCheckpoint checkpoint() { return checkpoint; }
+        boolean accepts(SteamQuarryTransfer path) { return checkpoint == null || checkpoint.owns(path); }
+        private boolean connected() { return checkpoint == null || checkpoint.live(); }
+        void recordPayment() { if (checkpoint != null) checkpoint.record(); }
+
+        int room() { return live() && connected() ? CAPACITY - remaining : 0; }
 
         int fill(int mB) {
-            if (mB <= 0) return 0;
+            if (mB <= 0 || (checkpoint != null && !checkpoint.receiving())) return 0;
             int accepted = Math.min(mB, room());
             remaining += accepted;
             return accepted;
@@ -83,22 +99,27 @@ public final class SteamTrialDrive extends KineticBlock implements IBE<SteamTria
         }
 
         int vent(int mB) {
-            if (mB <= 0 || !live()) return 0;
+            if (mB <= 0 || !live() || !connected()) return 0;
             int released = Math.min(mB, exhaust);
             exhaust -= released;
+            if (released > 0) recordPayment();
             return released;
         }
 
         void arm(boolean enabled) {
             if (!live()) return;
-            armed = enabled;
-            if (!enabled) turn(false);
+            armed = enabled && connected();
+            if (!armed) turn(false);
         }
+
+        boolean stopped() { return !armed && !turning; }
+        boolean release() { return checkpoint != null && checkpoint.release(); }
 
         @Override public void tick() {
             super.tick();
             if (!live() || lastTick == level.getGameTime()) return;
             lastTick = level.getGameTime();
+            if (armed && !connected()) armed = false;
             boolean bounded = exhaustCapacity != AUTO_VENT;
             boolean paid = armed && remaining >= PER_TICK && spent <= Integer.MAX_VALUE - PER_TICK
                     && (!bounded || exhaustCapacity - exhaust >= PER_TICK);
@@ -106,6 +127,7 @@ public final class SteamTrialDrive extends KineticBlock implements IBE<SteamTria
                 remaining -= PER_TICK;
                 spent += PER_TICK;
                 if (bounded) exhaust += PER_TICK;
+                recordPayment();
             }
             // The last complete payment buys this tick. A partial balance waits for a refill.
             turn(paid);
@@ -120,15 +142,35 @@ public final class SteamTrialDrive extends KineticBlock implements IBE<SteamTria
         @Override public float getGeneratedSpeed() { return turning ? RPM : 0; }
         @Override public float calculateAddedStressCapacity() { return lastCapacityProvided = 16_384f / RPM; }
 
+        @Override protected void write(CompoundTag tag, HolderLookup.Provider registries, boolean packet) {
+            super.write(tag, registries, packet);
+            if (!packet && checkpoint != null) {
+                tag.putBoolean(PREPAID, true);
+                tag.put(SteamCheckpoint.KEY, checkpoint.save(lastTick));
+            }
+        }
+
         @Override protected void read(CompoundTag tag, HolderLookup.Provider registries, boolean packet) {
+            var saved = !packet && tag.contains(SteamCheckpoint.KEY) ? tag.getCompound(SteamCheckpoint.KEY) : null;
+            if (!packet && ((saved != null) != tag.getBoolean(PREPAID) || (checkpoint != null && saved == null)))
+                throw new IllegalArgumentException("Missing prepaid trial data");
+            var restored = saved == null ? null : SteamCheckpoint.restore(this, saved);
             super.read(tag, registries, packet);
             if (packet) return;
-            // A trial lasts one placement. Never restore Create's saved speed without a paid tick.
+            // Ordinary trials still last one placement. The opt-in trial restores no motion.
             clearKineticInformation();
             armed = turning = false;
             remaining = spent = exhaust = 0;
             exhaustCapacity = AUTO_VENT;
             lastTick = Long.MIN_VALUE;
+            checkpoint = restored;
+            if (checkpoint != null) {
+                remaining = saved.getInt("Inlet");
+                spent = saved.getInt("Spent");
+                exhaust = saved.getInt("Exhaust");
+                exhaustCapacity = PER_TICK;
+                lastTick = saved.getLong("LastTick");
+            }
         }
     }
 }

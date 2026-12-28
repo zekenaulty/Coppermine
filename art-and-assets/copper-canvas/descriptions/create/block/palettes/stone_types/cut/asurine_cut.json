@@ -1,0 +1,55 @@
+{
+  "asset": "create:block/palettes/stone_types/cut/asurine_cut",
+  "name": "Asurine Cut",
+  "family": "architecture.masonry",
+  "materials": [
+    "stone"
+  ],
+  "identity": "A cut asurine stone block, a clean dressed cube of bluish mineral stone with no inset parts or openings. It is a full-block surface texture used on all six faces and should read as solid masonry cut from the same stone family.",
+  "art_direction": {
+    "composition": "Keep it as an even, repeatable cut-stone surface: large flat chips, crisp dressed facets and restrained seam-like tonal shifts, with no silhouette features beyond the cube itself. The surface should feel quarried and refined rather than rough natural rock.",
+    "palette": "Cool blue-grey stone with muted slate and dusty periwinkle shifts, lighter mineral planes breaking up deeper blue recesses. The value range stays moderate and quiet, with no warm tint and only small contrast in the chipped facets.",
+    "details": "Paint broad cut planes and angular fractured patches that interlock across the tile, with a few darker joints and scattered pale abrasion marks. Let the texture suggest hard dressed stone with subtle mineral speckling, but avoid bricks, mortar or any repeated ornamental pattern.",
+    "character": "Calm, engineered mineral stone with a slightly austere clockwork-world finish; precise but not glossy, sturdy and understated.",
+    "surface_rhythm": "Use irregular but controlled facet shapes so the block reads as cut stone rather than cobbled rubble.",
+    "lighting": "Keep the illumination even and flat, with small local shadow shapes only inside fractures and plane breaks."
+  },
+  "preserve": [
+    "Solid full-cube stone block with no openings, fittings or separate parts.",
+    "The texture is continuous across all six faces and must remain recognizably the same cut asurine surface.",
+    "Straight-on orthographic layout with no perspective or scene elements."
+  ],
+  "avoid": [
+    "Bricks, mortar joints, carved ornament, metal hardware or any hollowed detail.",
+    "Natural rock pores, pebbly gravel texture, or large dramatic cracks that change the block silhouette."
+  ],
+  "faces": {
+    "create:block/palettes/stone_types/cut/asurine_cut": {
+      "part": "full block surface",
+      "direction": "A single seamless cut-stone face in blue-grey tones, laid in broad angular mineral planes with darker recessed patches and a few lighter worn facets. It shows no opening, glass, fire or separate inset object; the same surface should tile across every side of the cube."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "9fb7fb117e6c169222bdfddb475c7d50f4d4a59210b3943e71e1ff85bc5ab7c6",
+    "suggested_materials": [
+      "asurine"
+    ],
+    "generated": {
+      "family": "87b90911a81fefaedf4db215bb65e87d301d5122c4a7e013a3279aef77b72022",
+      "materials": "055ef6a5030cff1d5ab2e6a20bebad1cbc2e59179318e9d5b78d9f1140ac1360",
+      "identity": "80e20f98f9d864a9e049c4226638ca88b183437700d25316999959191a734ba0",
+      "art_direction": "0831a5370a0261453b9e912bd9b1d064ecf23684a227e7bf85d1aca6b1c76e3b",
+      "preserve": "17e2d33458159907e3d9108d0a5e479bc0526edd3be4de3d14a6c20369fb7ed6",
+      "avoid": "aae03ca385c8109f74157babac8631f8be33238b6c45ef953d8c781c835c9577",
+      "faces": "e1835a91f2fe3dbc51e100a07282110706140e6856a85499c3c7d74064894eb1",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

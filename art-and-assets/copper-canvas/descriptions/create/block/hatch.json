@@ -1,0 +1,59 @@
+{
+  "asset": "create:block/hatch",
+  "name": "Hatch",
+  "family": "machinery.create",
+  "materials": [
+    "iron",
+    "andesite_alloy"
+  ],
+  "identity": "A compact metal hatch from Create: a square framed access cover with a central panel, narrow side edge pieces, a thicker top rim, and a separate small hinge/brace strip. It reads as a closed mechanical lid with no opening visible in the sprite.",
+  "art_direction": {
+    "composition": "Keep the hatch as a flat, squared mechanical cover with a dark central field set inside a pale grey frame, plus the thin side strips and small brace pieces exactly where the atlas places them. Emphasize crisp chamfers, fitted seams, and worn contact edges rather than depth or ornament.",
+    "palette": "Cool graphite grey and pale alloy with restrained highlights, deep seam shadows, and only a slight warm tint in the worn metal. Let the centre stay darker and quieter than the bright frame edges.",
+    "details": "Use chunky but precise industrial contours, with a few scratched wear marks on the rubbing edges and compact rivet-like accents where the parts meet. Shadow should gather in the panel recesses and along overlaps, but remain small and controlled.",
+    "character": "Tough, tidy, and engineered for repeated use, like a service hatch on a clockwork machine.",
+    "surface": "Give the main panel a darker, slightly soot-smudged iron face with subtle hammered texture, while the frame and bars stay lighter and more polished.",
+    "edges": "Keep the thin border strips sharply separated from the center with clean seams and tiny bright edge catches."
+  },
+  "preserve": [
+    "Square hatch silhouette and closed-lid reading.",
+    "Central main panel with surrounding frame.",
+    "Thin side strips and separate small brace/hinge elements in their original positions.",
+    "No added holes, ports, handles, or extra fittings.",
+    "Flat orthographic atlas layout with each region readable as a separate physical part."
+  ],
+  "avoid": [
+    "Do not turn it into a grate, vent, window, or open doorway.",
+    "Do not add depth, perspective, or cast shadows beyond the object itself.",
+    "Do not invent extra hinges, latches, bolts, or slots not shown in the atlas."
+  ],
+  "faces": {
+    "create:block/hatch": {
+      "part": "main panel",
+      "direction": "The large central rectangle shows the hatch’s dark iron face with a tight pale frame around it, reading as the closed surface of the cover."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The atlas suggests a small fastener or hinge detail on one strip, but its exact function is unclear."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "900c5e2dd15eab0b445c97d82ba2272931bd9ccbe108ef9851408da5ae851f32",
+    "suggested_materials": [],
+    "generated": {
+      "family": "61fc734af76956d332587ffa16d1e4a9541cfec0fa2f5eff9505e5b03370f584",
+      "materials": "532011347486758a892b74f17f00dddc2c4f1b1d62e70d1899d34f61bfa848d5",
+      "identity": "e7bd1d5908f82e8ccbac8b13c869d320b76219b3d71c6a74a6afcb6bd5fd717f",
+      "art_direction": "3d6d1d0054d90c37746b2d7c2b6938bff391a362de6aa7459d01cc33248a30b9",
+      "preserve": "6ad6d4ca3906645478bd4865b70fbb6d9ad18f494d28283478942669434e2604",
+      "avoid": "74cebf9f28d0e8e252a34d29435e71866310ad48607f1949edcbb68cb820fdea",
+      "faces": "4f449fee6f475e3a4e00378016625b2617a476b2fb184caa6d5baf786921559b",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "b4a044c6605abc1b4ea9922084a636371c8f536d3743294b8259c47e7d64d606"
+    }
+  }
+}

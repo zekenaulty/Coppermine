@@ -1,0 +1,53 @@
+{
+  "asset": "create:item/copper_nugget",
+  "name": "Copper Nugget",
+  "family": "items.materials",
+  "materials": [
+    "copper"
+  ],
+  "identity": "A small irregular copper nugget, seen as a single inventory item with a chunky faceted silhouette and no separate parts or openings.",
+  "art_direction": {
+    "composition": "Paint it as one compact metallic chip with asymmetrical facets and a slightly rounded, hammered feel. Keep the shape simple and readable at icon scale, with brighter face planes and a few deeper edge shadows.",
+    "palette": "Salmon copper, peach highlights, warm mid-copper shadows, and a tiny touch of darker brown-red in the deepest recesses.",
+    "details": "Give it the look of a fresh broken metal lump with crisp angular planes and soft wear-polish on the raised areas. Use compact shadow shapes to suggest thickness without adding any seams, fittings, or extra symbols.",
+    "character": "A clean, valuable scrap of clockwork metal, warm and hand-worked rather than raw ore.",
+    "lighting": "Use a single bright highlight cluster near the upper mass and deeper shade beneath to make it feel solid and weighty."
+  },
+  "preserve": [
+    "Single nugget silhouette with an uneven, pebble-like outline.",
+    "Clear copper material and metallic faceting.",
+    "No holes, sockets, handles, or other functional features."
+  ],
+  "avoid": [
+    "Gem-like sparkle or crystalline transparency.",
+    "Perfectly circular or symmetric coin-like shape.",
+    "Surface markings, engravings, or text."
+  ],
+  "faces": {
+    "create:item/copper_nugget": {
+      "part": "inventory icon",
+      "direction": "A compact irregular copper chunk with one brighter upper facet, a lighter central plane, and darker side and lower planes forming a chunky three-dimensional nugget."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "aceb891f3a86e68167809666fa1dcc20352907493d06b3345a59168b5948f0ae",
+    "suggested_materials": [],
+    "generated": {
+      "family": "e88d53dd0f2c744db39f1e1f78b4f431256ef1acdae1b6a531a5ed8beca21e29",
+      "materials": "82ebc6ebc158ec3750ae434f3e5405d72f48ab4f25f5648e33bd646acd54bc2e",
+      "identity": "29b404b6ff9637d0beb724172ce3034f41cd3a20938ab04783f4f1aaabfe3939",
+      "art_direction": "1304a837e09eb2caac353cb5f1b53bbb87a1de3c377388f1981c7aabf89185bd",
+      "preserve": "f701aa7ac098cd6e051d8600fee219d23a36aa1f90d571f5787145c440cd81e6",
+      "avoid": "d6b39b297ef3631b9213785253c9b393b2800828c1da1b49661ac154f06f2da4",
+      "faces": "b59ff197a5cc3cfb71a9b19ec558c8d56a8f9ead5c329131ca9f11bd9f620a03",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

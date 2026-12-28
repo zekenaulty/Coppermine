@@ -1,0 +1,56 @@
+{
+  "asset": "minecraft:entity/cat/black",
+  "name": "Black",
+  "family": "creatures.beasts",
+  "materials": [
+    "hide"
+  ],
+  "identity": "A black cat skin for the game's cat model, with a compact head, slim body, four narrow legs, two ear tips, and a long tail split into two segments. The face markings, pale muzzle accents, and white chest patch keep the cat readable, while the pose remains straight-on and compact.",
+  "art_direction": {
+    "composition": "Paint it as a small dark-furred cat with a streamlined silhouette, clear ear points, a pale chest blaze, and restrained highlights on muzzle, paws, and tail. Keep the model's exact part layout and the cat's alert, slightly tucked posture.",
+    "palette": "Near-black fur dominates, lifted by cool charcoal planes and a few pale grey-white accents for chest, muzzle, and paw tips. Use tiny touches of muted pink for the inner ears and nose, kept subtle against the dark coat.",
+    "details": "The coat should read as short, smooth fur with soft form shading rather than stripes or spots, and the pale facial accents should stay compact and catlike. Group shadows into a few bold shapes under the head, belly, and limbs, with only small bright edges on the ears and tail tip.",
+    "character": "A sleek nocturnal alley cat: watchful, tidy, and slightly reserved, with a glossy dark coat and a neat white bib. The overall impression should be elegant and stealthy rather than fluffy or shaggy.",
+    "fur_treatment": "Suggest fine short fur through gentle tonal shifts, not visible hairs or long strands.",
+    "markings": "Keep the light muzzle, chest, and paw markings small and crisp so the cat still reads as black overall."
+  },
+  "preserve": [
+    "Keep the cat's body proportions compact and low, with the head, torso, legs, and tail segments in their original places.",
+    "Preserve the two ear points, the narrow limbs, the split tail, and the small pale facial and chest markings needed to identify the black cat.",
+    "Do not add collars, accessories, whiskers as separate drawn features, or any new body parts."
+  ],
+  "avoid": [
+    "Do not turn the fur into a patterned coat, tabby striping, or a long-haired breed.",
+    "Do not add openings, hardware, clothing, or any non-cat features."
+  ],
+  "faces": {
+    "minecraft:entity/cat/black": {
+      "part": "head",
+      "direction": "The head box shows a dark furred cat head with pointed ears, a pale muzzle patch at the front, small light eye and cheek accents, and a compact dark crown and cheeks. By part: head: The head is a compact black-furred cat face with pointed ears, a small pale muzzle, and restrained light accents around the eyes and cheeks. The head's front square holds the whole face; its two sides, its back and its top are plain fur with no ear, eye or second face on them, because the ears are their own small boxes; body: The body is a slim dark torso with a neat white chest bib and soft charcoal shading along the sides; left front leg + right front leg: The front legs are narrow black-furred legs with tiny pale paw highlights and a clean, upright posture; head 3: This is one ear tip, a small dark triangular ear detail with a faint light edge; head 4: This is the other ear tip, matching the first as a small dark triangular ear detail; left hind leg + right hind leg: The hind legs are slim dark-furred legs with pale inner accents and small light paws; tail1: This is the base tail segment, a solid dark strip with almost no highlight; tail2: This is the tail tip segment, dark with a slightly lighter tip and a cool grey sheen; head 2: This is the lower muzzle and jaw underside, painted as dark fur with softer grey shading and a small pale facial patch.",
+      "facesheet": true
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The sprite's small pink ear/nose accents are minimal and may be read as pale warm highlights rather than a distinct colour accent."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "c00104a5f91c6935f8d346d5a3ef912337e003f1ad809aab13f1f5e1666326ad",
+    "suggested_materials": [],
+    "generated": {
+      "family": "a4d1af5678d290dd9740c18ac9340239288fc545c1303b06f291c5569d5febd5",
+      "materials": "f9fe589cdeee327af3d6bf5b643794a930e82da57d387fb5b9489e34b7feac8f",
+      "identity": "af84ffebbd079ded8ff09e5ccc930d60bc8d6b6031b9396396f4a110845c46e3",
+      "art_direction": "11a4ec5000105b4dd705a9cb94459aeee46e543c6b1c87525b9c9b3563c87e56",
+      "preserve": "ff437f984736a3a0f19ddb09f96ceaf214f81c0bdfed19971896f7c7aea482d7",
+      "avoid": "1cde679f25a13a2b956c70bdc8d41061343f5c544f69e39b20666fa73c38214a",
+      "faces": "ad6580729d969fec7e0b5244749a0eb4bebe05375c516b7a3fde9d2f17b162de",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "cbb35bc8612b243864141a161437ebe6ce43156dc2a0a90b7d04571bbc00da83"
+    }
+  }
+}

@@ -1,0 +1,60 @@
+{
+  "asset": "minecraft:item/compass_19",
+  "name": "Compass 19",
+  "family": "items.goods",
+  "materials": [
+    "iron",
+    "stone",
+    "redstone"
+  ],
+  "identity": "A round handheld compass viewed as an inventory icon, with a dark outer rim, a grey inner face, and a red needle angled toward the upper right. A bright pale highlight sits on the lower left edge, and the sprite is cut out on transparency.",
+  "art_direction": {
+    "composition": "Keep the compact circular silhouette with the dark bezel, pale inner body, central pivot, and the single red directional needle crossing the face. Preserve the lower-left highlight and the simple icon-like read at small size.",
+    "palette": "Charcoal black, cool grey, soft silver, and a sharp red accent, with one pale off-white gleam on the lower rim.",
+    "details": "Paint the bezel as a worn metal ring around a flat gauge face, with subtle faceting rather than a literal map drawing. Let the needle feel mechanical and precise, and keep the center minimal and readable.",
+    "character": "Practical and slightly old-fashioned, like a well-used navigational instrument from a clockwork workshop.",
+    "lighting": "Use a small hard highlight on the lower-left rim and a faint sheen across the grey face, with no glow or background.",
+    "shape": "Maintain the nearly circular silhouette with tiny squared pixel steps, and do not add markings or extra dials."
+  },
+  "preserve": [
+    "Single round compass icon with transparent background.",
+    "Dark outer rim surrounding a grey face.",
+    "Red needle angled up-right.",
+    "Bright pale highlight on the lower-left edge.",
+    "Central pivot detail and compact handheld scale."
+  ],
+  "avoid": [
+    "Extra hands, labels, numbers, or map markings.",
+    "Changing the object into a pocket watch or gauge with multiple needles.",
+    "Adding a frame, scene, or background elements."
+  ],
+  "faces": {
+    "minecraft:item/compass_19": {
+      "part": "main compass icon",
+      "direction": "A dark circular bezel surrounds a grey inner dial with a small central pivot, and a red needle slants toward the upper right across the face. A pale highlight catches the lower-left rim, and the sprite is cut out on transparency."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "63661965248e19d4788a59a88f37cd890d72868893369c443cc27ebfaf3b797c",
+    "suggested_materials": [
+      "brass"
+    ],
+    "generated": {
+      "family": "8142ae713c28a08935652aaa62d5eb50946115cd67cc060f8a40bb7a3c0d728c",
+      "materials": "6654f63dceac7a925dadeaf5eab603f7344f5f95aaa42bdc1b24b155b6c4756a",
+      "identity": "2d007df1637cb7c499818f44d08eef623787f47dccf1243943cbd2617b227c58",
+      "art_direction": "0c95483b12adbfda56f124f787f252aba7531f1b87b253979d8462a3dde2ae77",
+      "preserve": "3e5a8382b4ed1822bde8611057266c621929a31bc2c6c0d1e499384f59a902b9",
+      "avoid": "69524b7418232bd966563ef66afb3f04237a1b4cee2765ed66f38b2831c82c2a",
+      "faces": "bf16bd48e57478bd33e39a475c86c064ac71a325f08d1901c9ca8e039f4794c5",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

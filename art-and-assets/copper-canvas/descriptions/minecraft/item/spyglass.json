@@ -1,0 +1,59 @@
+{
+  "asset": "minecraft:item/spyglass",
+  "name": "Spyglass",
+  "family": "items.tools",
+  "materials": [
+    "brass",
+    "honey_oak",
+    "glass"
+  ],
+  "identity": "A compact spyglass held at a slight diagonal, with a dark brown wooden grip on the lower-left end and a brass telescope body tapering toward a pale glass-lensed front on the upper-right. The object reads as one continuous viewing tube with a small capped eyepiece and a brighter objective end.",
+  "art_direction": {
+    "composition": "Keep the short telescoping silhouette, with the handle/grip occupying the lower-left third and the lens end dominating the upper-right tip. Preserve the simple two-part read of warm shaft plus brighter metal head, with no extra attachments or engravings.",
+    "palette": "Warm honey-brown wood, rich brass gold, and a cool pale aqua glass highlight. Use strong contrast between the dark grip and the bright front ring, with a few restrained turquoise glints.",
+    "details": "Paint the wood as a smooth, slightly faceted grip with a darker base and a soft transition into the metal tube. Let the brass body carry the main shine, while the lens end has a pale translucent cap and a small bright edge catch.",
+    "character": "A polished explorer’s optic, sturdy but elegant, with a lightly worn hand-held feel and a little adventurous gleam.",
+    "lighting": "Use a small bright highlight on the glass end and a softer sheen along the brass length; keep the wood matte and subdued.",
+    "material_separation": "Make the boundary between wood and brass very clear, with the wood ending in a snug ferrule-like join."
+  },
+  "preserve": [
+    "Small handheld spyglass form.",
+    "Lower-left wooden grip and upper-right metal/lens end.",
+    "Single continuous tube with no extra controls or side parts.",
+    "Front objective end and rear eyepiece remain distinct in size and brightness."
+  ],
+  "avoid": [
+    "Adding straps, mounts, knobs, or extra rings not present in the sprite.",
+    "Making the body symmetrical or turning it into a full-length telescope.",
+    "Introducing markings, text, or decorative filigree."
+  ],
+  "faces": {
+    "minecraft:item/spyglass": {
+      "part": "full inventory icon",
+      "direction": "A diagonal spyglass with a dark wooden grip at the lower-left, a brass body through the middle, and a pale glass lens/cap at the upper-right tip. The sprite shows one compact tube with a bright front end and no side fittings or labels."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "7c1ed2aa8af7e7e7228f76713c86de0e6acfc5339887e98e0e8e8ffb0db57d5a",
+    "suggested_materials": [
+      "None"
+    ],
+    "generated": {
+      "family": "1dc3bb4c3611f87f2cc2b447a9844fdf7dea7005da1d7eb0a3de11d7afb17c55",
+      "materials": "dac7b8effd872cbe1c981f2f68945b44b6982fb64d61a87ffdf2d8db7b125ce6",
+      "identity": "138f6c59156af325ce004d684ef0bc35770506b71757e6e9cbb30eff1480e96f",
+      "art_direction": "44535e63c9ecbb48d418c252be04c27e5f6a2a8edeece93fb6e6a3f5c29fe56c",
+      "preserve": "5d4f25263013d554949da58fdc9601ef82de87e9cf52955171e268f835e5aad2",
+      "avoid": "a6379c1b4ed6d238170594625c6b60809bb3420fb7d132d2491efb6aa198b906",
+      "faces": "38e77547986d5b9860fd6e8d2699e726e9e13c167379dd0c821e6fb5fe82186d",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

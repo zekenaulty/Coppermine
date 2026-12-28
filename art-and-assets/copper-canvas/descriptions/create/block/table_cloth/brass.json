@@ -1,0 +1,57 @@
+{
+  "asset": "create:block/table_cloth/brass",
+  "name": "Brass",
+  "family": "architecture.cloth",
+  "materials": [
+    "brass",
+    "wool"
+  ],
+  "identity": "A brass table cloth or draped banner panel from Create, hanging on a small support with a broad central fabric field and a decorative brass band beneath it. The sprite reads as one upright hanging textile with a trimmed lower edge and three narrow hanging strap/rod elements on the right-hand atlas regions.",
+  "art_direction": {
+    "composition": "Keep the silhouette as a straight hanging rectangle with a slightly heavier top attachment, a clear horizontal ornamental band near the lower third, and the same separate narrow support pieces in their original atlas regions. Paint it flat and front-on, with the brass parts framing and ornamenting the cloth rather than turning it into a rigid metal object.",
+    "palette": "Warm brass gold over deep brown cloth tones, with muted amber highlights and darker seam shadows; the cloth should stay rich and understated so the metal trim reads clearly.",
+    "details": "Use confident dark contouring at overlaps, with blocky shadow shapes under the band and around the hanging elements. The cloth surface should feel woven and slightly worn, while the brass trim is smooth, polished, and crisply edged.",
+    "character": "Noble, workshop-made, and a little ceremonial, like a utilitarian banner in a clockwork atelier.",
+    "finish": "Let the brass catch light on edges and corners, but keep the cloth matte and flatly lit.",
+    "construction": "Preserve the distinct atlas parts exactly: the main cloth field, the narrow top strip, the lower decorative band, and the slim hanging side pieces."
+  },
+  "preserve": [
+    "Hanging rectangular cloth silhouette.",
+    "Decorative horizontal band below the upper section.",
+    "Separate narrow support/strap pieces on the right-side atlas regions.",
+    "Flat, orthographic, one-texture layout with transparent background."
+  ],
+  "avoid": [
+    "Adding folds that change the blocky silhouette.",
+    "Introducing new openings, buttons, or fasteners not present in the sprite.",
+    "Turning the cloth into a curtain with side tiebacks or a framed textile panel."
+  ],
+  "faces": {
+    "create:block/table_cloth/brass": {
+      "part": "main cloth field",
+      "direction": "A tall brown hanging fabric panel with horizontal banding and a few darker woven stripes, filling the central body of the sprite.",
+      "kind": "guided"
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "626770012371231ace1683fa714aa7188c85eeda6398b395421338137d879d84",
+    "suggested_materials": [],
+    "generated": {
+      "family": "241630097185f43f9b116f6d3405095cbc80d5be595ddac1fa8448d392bc3266",
+      "materials": "4e51d47e5ab90f2e627b65529017a58241991564d1c1ccc51b467767466e7bfa",
+      "identity": "df010518c3e9443a03aa78b2b472413fb6332937983b6f9f025aff33c5a61bb1",
+      "art_direction": "804899bb141d1035ef912498e8b61a4be002e15415b01230ec6c8edbde2c0ce7",
+      "preserve": "2d6158af45f09458bf996c2d4cac0e11528f5283205c7a42e39da8f1565872f3",
+      "avoid": "cd42dcb783a9eee4c27422206f618e19ae9cba014631b4343daae2c157033df9",
+      "faces": "9120483ade20550da5aecfead86ba2e0368bbce73b222d245aba07576816b10c",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

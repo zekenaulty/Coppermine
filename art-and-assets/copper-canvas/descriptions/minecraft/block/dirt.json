@@ -27,8 +27,8 @@
   ],
   "faces": {
     "minecraft:block/dirt": {
-      "part": "entire surface",
-      "direction": "all sides"
+      "part": "all sides",
+      "direction": "entire surface"
     }
   },
   "shared": [],

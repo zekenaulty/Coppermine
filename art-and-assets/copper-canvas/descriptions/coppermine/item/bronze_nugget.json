@@ -1,0 +1,54 @@
+{
+  "asset": "coppermine:item/bronze_nugget",
+  "name": "Bronze Nugget",
+  "family": "items.materials",
+  "materials": [
+    "brass"
+  ],
+  "identity": "A small bronze nugget, shown as a compact irregular metal chip with a rounded-square silhouette and no openings or attached parts. It reads as a simple inventory material icon, thicker at the lower half and slightly higher on the left side.",
+  "art_direction": {
+    "composition": "Paint it as a single nugget with a few angular facets and soft rounded edges, using one bright top plane and two warmer side planes. Keep the form chunky and asymmetrical, like a hand-broken fragment of cast bronze.",
+    "palette": "Warm bronze-gold with amber midtones, honey highlights, and a deeper brown-bronze base shadow.",
+    "details": "The sprite shows a tiny faceted nugget with a lighter upper-left highlight, a pale central face, and darker brown shading under and to the right. Use crisp pixel-edged planes and a little tonal variation to suggest polished metal without adding texture lines or markings.",
+    "character": "Compact, valuable, and slightly rough from being clipped off a larger cast piece.",
+    "lighting": "Keep the light simple and even, with the brightest plane near the upper-left and no shine bloom beyond the nugget's outline."
+  },
+  "preserve": [
+    "Single bronze nugget silhouette with a slightly squat, irregular square shape.",
+    "Lightest area at the upper-left/top and darker mass toward the lower-right.",
+    "No text, symbols, sockets, holes, or attached hardware."
+  ],
+  "avoid": [
+    "Do not turn it into a coin, ingot, bead, or gear.",
+    "Do not add seams, engravings, rivets, or any obvious manufacturing detail."
+  ],
+  "faces": {
+    "coppermine:item/bronze_nugget": {
+      "part": "The whole nugget shape, including its top highlight and lower shadowed mass.",
+      "direction": "Paint the upper-left/top plane as the brightest bronze facet, the central body as a midtone bronze, and the lower-right/base as a deeper brown shadow; keep the edge silhouette slightly irregular and chunky."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "da3566817edeca6095e2955159e42466b99bbaa7aa98c9f8ca27be585c52f978",
+    "suggested_materials": [
+      "bronze"
+    ],
+    "generated": {
+      "family": "e88d53dd0f2c744db39f1e1f78b4f431256ef1acdae1b6a531a5ed8beca21e29",
+      "materials": "8e17127ace5be44abcf90870ed40934c3e5f85ecca742b29004be4ab85bfca07",
+      "identity": "533fd70a972e5bf5301366880be464922a33434fc838232762c53733e42711c8",
+      "art_direction": "38bddc93a586e258edad8981be24a69c18fde8a3841554ef782fc8a4cd39f54b",
+      "preserve": "515917687cb55c61e68412ba8836473bb5d814ad050d9497678bd776773c8d52",
+      "avoid": "cabda7eb72255a94ff2438fefb388c97ba96499dfb45894a76867750eab3af9c",
+      "faces": "acdb17387b1c760597dba8a5d7f9feb8d94553a10287c56c33fe1b7f9585615c",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

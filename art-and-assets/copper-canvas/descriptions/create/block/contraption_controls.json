@@ -1,0 +1,71 @@
+{
+  "asset": "create:block/contraption_controls",
+  "name": "Contraption Controls",
+  "family": "machinery.create",
+  "materials": [
+    "andesite_alloy",
+    "honey_oak",
+    "iron",
+    "redstone"
+  ],
+  "identity": "A compact contraption control block with a central wooden button face, a matching metal-framed control plate, and a separate indicator sheet of small red-lit status slivers. It reads as a mounted machine control panel rather than a container, with the button and indicator parts kept distinct from the surrounding frame.",
+  "art_direction": {
+    "composition": "Build the main block as a square industrial housing with a grey alloy casing around a warm wooden center, then make the frame texture into a layered surround with inset bands and dark seams. Keep the indicator texture as repeated tiny vertical signal pieces, each narrow and mechanical, not as a single unified display.",
+    "palette": "Muted pale grey-green alloy, cool iron grey, warm brown wood, and restrained red signal accents. Use soft shadow blocks and slightly brighter worn edges so the controls feel crisp and readable against the quiet casing.",
+    "details": "The main face should show a square wooden panel set within a metal border, with the wood boards running vertically and small pale fasteners or corner marks near the lower area. The frame texture should feel like a reinforced rim with inset grooves and a central control module, while the indicator texture is a grid of slim red-black status bars with a faint metallic mount.",
+    "character": "Functional, sturdy, and precise, like a workshop control fitted to a moving contraption. It should feel engineered and dependable rather than decorative.",
+    "surface_treatment": "Keep the wood lightly worn and the metal edges clean, with only modest contact shine and no heavy grime.",
+    "signal_feel": "Make the red indicator marks look powered and technical, but contained within their tiny slots rather than glowing broadly."
+  },
+  "preserve": [
+    "Square block control with a front wooden button/plate centered inside a metal casing.",
+    "Separate frame piece that wraps the control assembly without adding new openings.",
+    "Indicator texture made of multiple small vertical red-lit elements arranged in a regular grid.",
+    "Use of the shared andesite casing as the outer machine body context.",
+    "Overall upright, front-facing industrial silhouette that players can recognize quickly."
+  ],
+  "avoid": [
+    "Do not add extra knobs, levers, pipes, vents, windows, or labels.",
+    "Do not turn the indicator sheet into a screen or a single light panel.",
+    "Do not place any opening or socket where the original sprite shows solid face."
+  ],
+  "faces": {
+    "create:block/contraption_controls": {
+      "part": "front control block",
+      "direction": "The front shows a centered vertical wooden panel set into a square grey metal housing, with the wood occupying the middle and narrow metallic edging around it; the face stays solid and closed with no opening."
+    },
+    "create:block/contraption_controls_frame": {
+      "part": "frame and side surround",
+      "direction": "The frame reads as a reinforced metal border and inset belt around the control, with darker banding and shallow grooves on the visible faces; it is all solid structure, not a window or recess."
+    },
+    "create:block/contraption_controls_indicator": {
+      "part": "indicator array",
+      "direction": "Each small rectangle is one separate indicator slug, painted as a slim vertical red-lit insert with dark casing around it; the repeated pieces should stay tiny, regular, and clearly luminous without becoming a full display."
+    }
+  },
+  "shared": [
+    "create:block/andesite_casing"
+  ],
+  "uncertain": [
+    "The exact gameplay meaning of each indicator slot is unclear from the sprite alone."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "7573bbf4b5a0f972955a92cbfca74f72ae84caaa51dbb1576f48636f7d9e68c5",
+    "suggested_materials": [],
+    "generated": {
+      "family": "61fc734af76956d332587ffa16d1e4a9541cfec0fa2f5eff9505e5b03370f584",
+      "materials": "33156bce956910ecbe0f47ef2269b66d747d30e5620489af4aaa85a860dbfd7e",
+      "identity": "c8223502957acaea13a6e364d5bebeea27accba90cae47204b1d49b6d29652be",
+      "art_direction": "8339fd251cf7b0d0ac91f120d891676969c6c6a39a97b4703bbb81d9801f4277",
+      "preserve": "97f16b0489da529cee069e055bdc3517214a61a9767ac67c0b9747e86530e8d1",
+      "avoid": "b5e4a81d552256e0788cd4dc0884f57d1f440dfd28fd810b2e99a1767d4d8a04",
+      "faces": "657ded91d3e4fadf8d0174fa1eb167cae1529df8d7a3984242c890ef0134dcfe",
+      "shared": "15b3bdf2d1efd77250d964b0aefeb340fae60ffd1875984cc6a74d1df2e0b0ca",
+      "uncertain": "f6d1b866ab671dc803b9e45c8ce7d0709c50aacc047bd6c9156b40943525ed23"
+    }
+  }
+}

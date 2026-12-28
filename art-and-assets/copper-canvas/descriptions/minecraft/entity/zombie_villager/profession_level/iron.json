@@ -1,0 +1,58 @@
+{
+  "asset": "minecraft:entity/zombie_villager/profession_level/iron",
+  "name": "Iron",
+  "family": "creatures.folk",
+  "materials": [
+    "skin"
+  ],
+  "identity": "Zombie villager profession overlay for the iron rank: a tiny robe layer that sits over the base villager skin and marks the profession state. It is a minimal skin texture rather than a full character body, with the robe piece occupying only a small area of the atlas.",
+  "art_direction": {
+    "composition": "Paint the robe layer as a very small, restrained garment patch with simple folded geometry and almost no visual mass. Keep the rest of the texture empty and transparent, since this overlay only supplies the robe portion.",
+    "palette": "Use subdued iron-age cloth tones translated into warm dusty peach, muted tan, and pale salmon, with only slight midtone variation and soft shaded edges. Let the colours read as worn fabric rather than metal, with no bright highlights or decorative pattern.",
+    "details": "The sprite should remain almost entirely transparent, with only the robe element present in its mapped area. Its form should feel like a compact overlay piece for a villager profession outfit, not a standalone outfit illustration.",
+    "character": "Quiet, functional, and lightly worn, as if the profession clothing is practical and plain. Keep the mark understated and readable at thumbnail scale.",
+    "transparency": "Leave all non-robe pixels empty so the base zombie villager skin can show through unchanged.",
+    "scale": "Preserve the extreme smallness of the painted area; this is a tiny atlas element, not a full garment illustration."
+  },
+  "preserve": [
+    "This is the profession_level iron overlay for a zombie villager.",
+    "Only the robe layer is painted; the base zombie villager skin is not part of this texture.",
+    "The texture is mostly transparent with one small painted robe region."
+  ],
+  "avoid": [
+    "Adding any new body parts, tools, hats, badges, or facial features.",
+    "Turning the robe into armor plate or metallic trim.",
+    "Filling the canvas with a full figure or repeating pattern."
+  ],
+  "faces": {
+    "minecraft:entity/zombie_villager/profession_level/iron": {
+      "part": "robe layer",
+      "direction": "A tiny robe patch with warm dusty cloth tones, lightly shaded folds, and transparent space around it; no other clothing pieces, openings, or attachments are present. By part: robe: A plain profession robe layer in muted peach-tan cloth, shown as a small overlay patch with soft shading and no ornament."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The exact in-game fold placement is very small and partially implicit in the atlas layout, so keep the robe shape simple and conservative."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "055eaa67ca8b9c8a191750fe7aaa4df83c5e04c23e5bb0950b124693a0128ccc",
+    "suggested_materials": [
+      "cloth"
+    ],
+    "generated": {
+      "family": "8c6cfbe9005638c555a2ae2fb007d583396ec618959c09c5b9060d6dfcd3c63a",
+      "materials": "d1d5235f42ff53844612aa045e14c96e88a6d782ae06ac0612bb68a453030335",
+      "identity": "6048c62632ce6de22d8ff7299e27810f7d269115b5af765c268ac760d621026e",
+      "art_direction": "9d21b171f2ec3a3f89af69a4d42ed5c536337f2eda7c6031545810743bbf1e9d",
+      "preserve": "986ead7d4457e19fbf1ebb042eea3fd599f950d903876c14a9369a5be5c5b7a1",
+      "avoid": "c5e6ec154f018f813b2fec5171c7401c9891630c08a1f0a2725bf8df83a749c7",
+      "faces": "e200266c5e0a0b557462843a3aa776d21facb39077fe900952090e01de7bddfc",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "8f9246d22792007aa7247eaad392af89a88e262b2d63b9c7ad4e604b4291c854"
+    }
+  }
+}
