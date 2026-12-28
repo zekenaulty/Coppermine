@@ -1,0 +1,63 @@
+{
+  "asset": "minecraft:item/firework_star",
+  "name": "Firework Star",
+  "family": "items.materials",
+  "materials": [
+    "stone",
+    "iron"
+  ],
+  "identity": "A small five-point firework star, seen as a centered inventory icon with a jagged star silhouette and no extra parts beyond the star body. The separate overlay texture is the same star shape used for the bright decorative layer.",
+  "art_direction": {
+    "composition": "Keep the compact, uneven star mass centered with its points stepping out in a chunky pixel ring and a slightly denser middle. Let the base read as a dark metal core with a lighter mineral-like highlight layer that follows the same silhouette.",
+    "palette": "Use cool graphite grey and pale silver-grey, with a few softer mid-grey steps and very dark outline accents. The overlay should feel like a bright inner glint rather than a separate object.",
+    "details": "Paint the base sprite as a faceted, hand-cut metal shard star with blocky arms, darker edges, and a few lighter planes on the upper surfaces. Paint the overlay as sparse pale highlight pieces scattered within the same star form, leaving most of the shape empty.",
+    "character": "Mechanical and celebratory at once: like a forged spark or star-shaped charge, crisp but not glossy. It should feel sharp, compact, and a little explosive without adding flames or glow beyond the shape.",
+    "readability": "Preserve the clear star outline and the dark-to-light separation between base and overlay so the icon stays legible at small size.",
+    "surface": "Use chunky angular facets and small worn corners rather than smooth curves, to match the pack's clockwork material language."
+  },
+  "preserve": [
+    "Centered five-point star silhouette.",
+    "Base sprite has a dark outer mass with lighter inner planes.",
+    "Overlay sprite is separate, sparse, and follows the same star shape.",
+    "No additional parts, sockets, handles, or openings."
+  ],
+  "avoid": [
+    "Round gemstone styling.",
+    "Flame, halo, or smoke effects outside the star body.",
+    "Symmetrical polished jewel look.",
+    "Any text, markings, or surrounding frame."
+  ],
+  "faces": {
+    "minecraft:item/firework_star": {
+      "part": "base star body",
+      "direction": "A compact jagged star shard with a dark graphite outer contour, stepped grey planes inside, and a heavier shaded center that reads as solid metal or mineral. Keep the silhouette uneven and angular, with no extra hardware or separate subparts."
+    },
+    "minecraft:item/firework_star_overlay": {
+      "part": "bright overlay star",
+      "direction": "A sparse pale highlight version of the same star shape, broken into a few small luminous-looking blocks and short facets. It should sit cleanly within the star form and read as the decorative gleam layer, not a second object."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "270f4c5dbcf4c8d93c7ea31fb4ae03403e63f645a883205129bc751de39700e7",
+    "suggested_materials": [
+      "pyrite"
+    ],
+    "generated": {
+      "family": "e88d53dd0f2c744db39f1e1f78b4f431256ef1acdae1b6a531a5ed8beca21e29",
+      "materials": "2ce497713241749c6456013c520084635451945c0aeef0f6971ef46d9cf7ebca",
+      "identity": "4f868f9a0313afd080f000fd5075b30ff467491ba57fc81889b5e10ee445525d",
+      "art_direction": "32e5f413cd4d850591655f5f61b11828a099edd9af9a9602bba3c89991387dfd",
+      "preserve": "7147beb8c5dde0431819303668bb8a7ffd8fad09a4fd3816e16e5b4be305f6a4",
+      "avoid": "2f133542c70736bb5d3bb29e6b512576a8b016c8027130a39d4adceca5657a11",
+      "faces": "0952c104753c0550b24faf3d05da7bad76927c5450e983be2495bb891df5027b",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

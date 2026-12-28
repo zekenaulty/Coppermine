@@ -1,0 +1,58 @@
+{
+  "asset": "coppermine:item/omni/base_1_metal",
+  "name": "Base 1 Metal",
+  "family": "items.materials",
+  "materials": [
+    "iron",
+    "andesite_alloy"
+  ],
+  "identity": "A tiny generic metal base component, shown as two small detached angled metal forms on transparent space. It reads as a simple shared item token rather than a tool or machine part.",
+  "art_direction": {
+    "composition": "Two separate little faceted metal pieces sit apart on the canvas, each reduced to a few bright planes and a small stepped core. Keep the silhouette sparse and floating, with no added attachments or implied mechanism.",
+    "palette": "Cool pale grey metal with a faint greenish alloy cast, using a few brighter edge highlights and soft mid-grey shadows. The transparent background stays empty.",
+    "details": "Paint each piece as a compact angular metal chip with crisp chamfered edges and a slightly darker underside. The form should stay minimal, clean, and readable as a small generic metal component.",
+    "character": "Plain, utilitarian, and lightly mechanical, like a workshop sample part.",
+    "lighting": "Use simple even lighting with only tiny contact shadows inside each piece."
+  },
+  "preserve": [
+    "Two separate metal elements, not joined together.",
+    "Small scale and sparse placement within the square sprite.",
+    "Transparent background with no extra marks, borders, or scenery."
+  ],
+  "avoid": [
+    "Any handle, blade, socket, hinge, or other functional hardware.",
+    "Perspective, depth, or a larger object silhouette.",
+    "Text, labels, frame, or decorative patterning."
+  ],
+  "faces": {
+    "coppermine:item/omni/base_1_metal": {
+      "part": "Upper small piece: the little angled metal head with its brighter top plane and darker lower step.",
+      "direction": "This region should be painted as a compact faceted metal chip with a pale highlight on top and a cooler shadow beneath."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The exact in-world purpose of this icon is unclear from the sprite alone."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "2b3e1a0746738e94119d1949589cdda0d24f828ca8cf8d938f31c0593d2741a7",
+    "suggested_materials": [
+      "andesite_alloy"
+    ],
+    "generated": {
+      "family": "e88d53dd0f2c744db39f1e1f78b4f431256ef1acdae1b6a531a5ed8beca21e29",
+      "materials": "532011347486758a892b74f17f00dddc2c4f1b1d62e70d1899d34f61bfa848d5",
+      "identity": "64c70886921f998314abd50a4b912424caa4c3e4f91624013fa879e905da99fc",
+      "art_direction": "71640bf5ac4152c0469ba1b99030636bc221cf70d062798a67896d13b667a51d",
+      "preserve": "93c663c395ebcf2862f84b1860674bb39390ea566e9c5cd2766551c448d15fc6",
+      "avoid": "66139a2f6b229f1fddaabe585857f9ce6e5b5abbff755b335899cc4871a73084",
+      "faces": "445254ad0f3ffe28670c28d9b78ab7fd854ad08f18b7aa654a5549eb4ab92bf6",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "0e7898d757ba7e228a4e28cde9367a5b02c645c3ad8efda6543d683c31ba5b73"
+    }
+  }
+}

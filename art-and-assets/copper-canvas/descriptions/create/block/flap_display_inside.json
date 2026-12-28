@@ -1,0 +1,57 @@
+{
+  "asset": "create:block/flap_display_inside",
+  "name": "Flap Display Inside",
+  "family": "machinery.create",
+  "materials": [
+    "andesite_alloy",
+    "iron"
+  ],
+  "identity": "The inner flap-display panel of a Create mechanical display, a plain square insert seen straight-on with no openings, fittings, or moving parts visible on this texture.",
+  "art_direction": {
+    "composition": "A centered square plate with a darker border and a slightly lighter middle, broken by a soft diagonal sweep of stepped shading.",
+    "palette": "Muted charcoal and graphite greys with a few cooler mid-grey facets, keeping the whole panel subdued and industrial.",
+    "details": "Paint it as a flat machined insert with subtle worn wear along the edges and a blocky internal shading pattern that reads as a display surface rather than a frame. Keep the surface blank and utilitarian, with only gentle tonal shifts and no markings.",
+    "character": "Quiet, heavy, and precise, like a shadowed mechanical plate tucked inside a clockwork housing.",
+    "surface_rhythm": "Use angular stepped patches of slightly different grey to suggest layered metal depth without introducing seams or components.",
+    "wear": "Reserve the brightest wear for the outer edge and a few contact points, with the center remaining mostly matte and even."
+  },
+  "preserve": [
+    "A single square texture filling the whole face.",
+    "No openings, hinges, handles, labels, arrows, or internal mechanisms on this sprite.",
+    "The object reads as the inside face of a flap display panel, not the whole machine."
+  ],
+  "avoid": [
+    "High contrast graphics or symbols.",
+    "Wood, glass, copper trim, or bright highlights that would imply a different Create part.",
+    "Any extra frame, socket, or window-like opening."
+  ],
+  "faces": {
+    "create:block/flap_display_inside": {
+      "part": "main display panel",
+      "direction": "A square charcoal metal panel with a darker perimeter and a softer mid-grey center, showing only subdued stepped shading across the plate."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "5daffd2161f5e69a53e75d9868fff4589ee09b22abc1914d043d6e307aaf53cd",
+    "suggested_materials": [
+      "darkened iron"
+    ],
+    "generated": {
+      "family": "61fc734af76956d332587ffa16d1e4a9541cfec0fa2f5eff9505e5b03370f584",
+      "materials": "f7f7c596788a6897b17feafd1abd98007a26765e57739f8948dbb4281a8d3580",
+      "identity": "9962765e9e444d24bd957f5c16a1cda0945570e4cd33efaeaa4b1bc65ca97a54",
+      "art_direction": "27a4ceb8418dcfe0fb7e6484d4eed0f6aa8744020c1d00ee03206e09514fb667",
+      "preserve": "b567161bb6662ab0fb7a3aa7dbdc13894fd5f1db013392920843a732ab262001",
+      "avoid": "37b89871c6d3f714349c645342d32221de6cdb4a43727cffd8f5472e70fc05aa",
+      "faces": "9d89325b420f2c7540de65fb51256e10bf37a18de734697755abc7db9b968503",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

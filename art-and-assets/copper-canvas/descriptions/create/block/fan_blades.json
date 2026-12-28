@@ -1,0 +1,56 @@
+{
+  "asset": "create:block/fan_blades",
+  "name": "Fan Blades",
+  "family": "machinery.create",
+  "materials": [
+    "andesite_alloy",
+    "iron"
+  ],
+  "identity": "A four-bladed fan rotor seen front-on, with the blades crossing at a compact central hub. The silhouette is an asymmetric plus shape with four flat blades radiating to the cardinal directions and a small center block.",
+  "art_direction": {
+    "composition": "Keep the rotor compact and rigid, with each blade as a flat metal fin attached tightly into the center hub. Paint it as a single mechanical assembly with crisp overlaps and no extra parts beyond the four blades and core.",
+    "palette": "Use pale grey alloy and cool iron with darker charcoal shadow planes and a few bright worn edges. Let the center read slightly darker and denser than the blade tips for a stronger mechanical focal point.",
+    "details": "The sprite is a flat cutout with transparent corners, and the blades overlap in the center rather than forming a hollow ring. Preserve the exact four-way cross arrangement and the short, squared blade ends so it reads immediately as fan blades.",
+    "character": "Crisp, utilitarian clockwork hardware with a precise, engineered feel and restrained wear on contact edges.",
+    "surface_treatment": "Give the blades a lightly hammered or machined look with subtle panel breaks and small edge highlights, not smooth plastic.",
+    "shadow": "Use only a few bold shadow shapes where blades overlap, keeping the rest evenly lit and readable at inventory scale."
+  },
+  "preserve": [
+    "Four separate blades radiating from a central hub.",
+    "Transparent background around the rotor.",
+    "Front-on orthographic silhouette with no perspective.",
+    "Blade overlap at the center and the short squared ends of each blade."
+  ],
+  "avoid": [
+    "Adding a rim, cage, motor body, or mounting bracket.",
+    "Turning the blades into a propeller disk or changing the number of blades.",
+    "Adding holes, vents, or markings that are not present in the sprite."
+  ],
+  "faces": {
+    "create:block/fan_blades": {
+      "part": "rotor face",
+      "direction": "A compact four-blade cross of pale metal fins around a darker central hub, with each blade extending straight out in a flat square-ended arm and the overlaps forming the darkest center."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "9f59ec2cec9ce515256c96065d9ad232d67968ab23cd6bdf1c4c1febfaaa0981",
+    "suggested_materials": [],
+    "generated": {
+      "family": "61fc734af76956d332587ffa16d1e4a9541cfec0fa2f5eff9505e5b03370f584",
+      "materials": "f7f7c596788a6897b17feafd1abd98007a26765e57739f8948dbb4281a8d3580",
+      "identity": "6acade0a5e7baaa331c74b22fe644374171edefd180a4e2d1c8cef8b57ad8ee9",
+      "art_direction": "a7fb7bca316542ff90e43510838c9ebd27a0e7afa22d3cfff6f072f5503be2cf",
+      "preserve": "d6731b81c7ca033fd6bbc94f13b1993bcb25a0db59c06591f2c6181129fc87ff",
+      "avoid": "475d99111d2cfd54f6029c34da4977d875a3162bb07c151325cc03332be8644a",
+      "faces": "636dff9907f5676f78903e883016da15b8363cf93a06de5272cbc4028286e40c",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

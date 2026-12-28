@@ -1,0 +1,58 @@
+{
+  "asset": "coppermine:item/armor/leggings/laminate_3",
+  "name": "Laminate 3",
+  "family": "items.wearables",
+  "materials": [
+    "forged_iron",
+    "copper",
+    "andesite_alloy"
+  ],
+  "identity": "Leggings armor layer 3 for the coppermine set, with a narrow waist at the top, two separated leg tubes below, and a central crotch bridge joining them. The sprite is mostly empty alpha, with only the small filled armor shapes needed to read as leggings.",
+  "art_direction": {
+    "composition": "Keep the sprite sparse and front-on, with the two leg panels as the main forms and the waist and inner join implied by the small filled blocks. Use crisp edged metal plates with a little stepped segmentation to suit the laminate layer.",
+    "palette": "Pale grey-green alloy, warm copper accents, and cool graphite iron shadows, with restrained highlights and a few darker joints.",
+    "details": "Paint the visible armor pieces as compact plated segments with clean bevels and tiny worn edges, leaving the surrounding canvas transparent. The layout should stay simple and readable at inventory size, with no extra straps, buckles, or ornament beyond the body outline.",
+    "character": "Practical clockwork armor, light and engineered, more precision than bulk.",
+    "finish": "Give the metal a hand-finished sheen with subtle polish on the outer edges and muted shadow in the recesses.",
+    "readability": "Preserve the large transparent areas so the leggings silhouette stays crisp against any background."
+  },
+  "preserve": [
+    "Top waist section centered near the upper edge.",
+    "Two distinct leg shapes descending from the waist.",
+    "A narrow central connection between the legs.",
+    "Overall sparse alpha-heavy silhouette with no added side attachments."
+  ],
+  "avoid": [
+    "Extra pouches, belts, straps, or knee guards not present in the sprite.",
+    "Any filled background or full-body outline beyond the shown armor pieces."
+  ],
+  "faces": {
+    "coppermine:item/armor/leggings/laminate_3": {
+      "part": "front view of the leggings armor icon",
+      "direction": "front-on inventory sprite"
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "c8fd4fe58ca70a8f263568e7defb322851ed24261b63e0837befbb54c8881c3e",
+    "suggested_materials": [
+      "copper alloy"
+    ],
+    "generated": {
+      "family": "103f7b3004ce74de2560201db235fcfa4ff148c297e21cc9bf2ace145c284740",
+      "materials": "371390ab6f909d3222030e443f12ac33752838492c00bb7664709820b1b43d53",
+      "identity": "b987bb0e37f95e79c0009fc5ee7b75654e53759bf7ef9b55397d656399a76c1e",
+      "art_direction": "0543d2d4909de89aa0404713c7288715976ba176ec33587198a68f009161d39e",
+      "preserve": "433082fa45d27c5341e0f3bc89a8b7b7958891c342131f966665313f6fc02c7b",
+      "avoid": "0d7e9f06f204164300e6032a250d734001c1831a88ea597a40efbfff2ff81633",
+      "faces": "b6409a09c92fc577b208856ced10bebda1ae6370708936045f0f87abb0e68982",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

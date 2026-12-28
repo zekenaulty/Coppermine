@@ -1,0 +1,59 @@
+{
+  "asset": "minecraft:item/music_disc_ward",
+  "name": "Music Disc",
+  "family": "items.goods",
+  "materials": [
+    "iron",
+    "redstone"
+  ],
+  "identity": "A round music disc shown as a flat inventory icon, with a dark circular body and a centered square-ish label/hub area. The silhouette is slightly irregular from pixel-stepped edges, and the middle opening is represented as the disc's central lighter recess rather than a literal hole.",
+  "art_direction": {
+    "composition": "Paint it as a compact, nearly black disk with a muted metallic ring and a small central inset that reads as the record’s core. Keep the form simple and readable, with a heavier lower shadow and a slightly lighter upper rim for a stamped, worn feel.",
+    "palette": "Charcoal and graphite greys with a restrained teal-green and yellow-green center accent, plus tiny soft highlights along the rim. Overall keep it dark, subdued, and mechanically cold.",
+    "details": "The surface should feel smooth and pressed, not grooved, with only a few chunky tonal blocks suggesting reflections and wear. The center mark stays small and off-quietly luminous compared with the outer disk.",
+    "character": "A utilitarian, eerie record with a worn industrial tone, like a preserved archive disc from a clockwork vault.",
+    "readability": "Preserve the simple disc silhouette and the centered contrasting core so it is instantly recognisable as an inventory music disc.",
+    "surface": "Use broad flat shadow masses and sparse highlight chips rather than fine texturing or engraved detail."
+  },
+  "preserve": [
+    "Circular disc silhouette with a slightly pixel-stepped edge.",
+    "Dark outer body with a centered contrasting hub/core.",
+    "Overall dark, subdued appearance with no extra fittings, text, or markings."
+  ],
+  "avoid": [
+    "Adding grooves, labels, holes through the disc, or raised mechanical ports.",
+    "Turning it into a shiny jewel, vinyl platter, or a patterned emblem."
+  ],
+  "faces": {
+    "minecraft:item/music_disc_ward": {
+      "part": "inventory icon body",
+      "direction": "A dark, nearly black disc with blocky grey reflections around the edge and a small centered square-like core that shifts into teal and yellow-green tones.",
+      "avoid": [
+        "A gear, cog, teeth or a notched or octagonal rim: this is a round vinyl record with a smooth circular edge, fine grooves and a coloured centre label"
+      ]
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The original sprite may imply a very subtle uneven rim rather than a perfect circle."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "d70e110b5e83ae2787550e2a935b4086933530e817a3b7b43559f45b1133ea20",
+    "suggested_materials": [],
+    "generated": {
+      "family": "8142ae713c28a08935652aaa62d5eb50946115cd67cc060f8a40bb7a3c0d728c",
+      "materials": "c13af300818715b454cacba2119c059ec4799fc2efee0fd5b08551d2c2b1103d",
+      "identity": "77aa8c4eb8a3709c1c99f6faa9d56634b6f8716d5576406c7546cefe972551a9",
+      "art_direction": "8ad266514b4711a3f5c8515e6a5919fc18488201df42c6524fc4dbddbba0b935",
+      "preserve": "8407c8957179e86593f5c06e133fc4536b6d3f7311c3307abf0cc88d1c6a3e2b",
+      "avoid": "92200997dcfc86d5540907a703ed8a209d733fe6fd0e6518151994ddd1cfb9c1",
+      "faces": "6a67775a8d580b6f8209aefaf19ca2b6b639f7462731223b2460045d40085341",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "abfd56788a5e0675d5e0c288f9c4858c7134377e64bd49f6c6b18db6e7c2f27e"
+    }
+  }
+}

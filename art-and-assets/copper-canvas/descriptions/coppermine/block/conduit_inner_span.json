@@ -1,0 +1,61 @@
+{
+  "asset": "coppermine:block/conduit_inner_span",
+  "name": "Conduit Inner Span",
+  "family": "architecture.glass",
+  "materials": [
+    "glass",
+    "copper"
+  ],
+  "identity": "A single translucent inner span for a conduit, read as a flat decorative energy panel rather than a solid block. It fills the whole square with no internal cutouts, fittings, or separate parts visible.",
+  "art_direction": {
+    "composition": "Keep the sprite as a full-bleed square field with a thin, subtly framed inner surface suggested only by tonal variation and edge emphasis. The form should feel like a centered span of conductive glass, calm and minimal, with no extra silhouette detail.",
+    "palette": "Use a vivid magenta-violet core with slightly darker, cooler edging and faint luminous shifts across the plane. Let the color feel energized and synthetic, but still grounded in the pack’s hand-painted metal-and-glass language.",
+    "details": "The texture is effectively uniform and transparent-looking, with only gentle internal variation and no openings, seams, symbols, or mechanical parts. Any structure should be implied by delicate edge treatment and soft shading rather than explicit geometry.",
+    "character": "Sleek, arcane, and mechanical at once, like a charged glass membrane suspended inside a copper machine. It should read as light-bearing and refined, not heavy or opaque.",
+    "finish": "Paint it with clean, even coverage and a few restrained pigment shifts so the square never feels flat-digital.",
+    "readability": "Preserve the strong single-color identity at a glance, since the player will see this as an inner conduit span."
+  },
+  "preserve": [
+    "Single square texture with no cutout shapes or separate components.",
+    "Translucent, energized inner-span appearance.",
+    "No added ports, sockets, markings, or hardware."
+  ],
+  "avoid": [
+    "Do not turn it into a framed machine block or a pane with visible mullions.",
+    "Do not add text, symbols, circuitry, or a patterned border."
+  ],
+  "faces": {
+    "coppermine:block/conduit_inner_span": {
+      "part": "all faces",
+      "direction": "The entire inner span surface, shown as one uninterrupted translucent panel with only very subtle edge emphasis.",
+      "avoid": [
+        "Pink, purple or magenta anywhere: magenta in the guide is empty space around the object, never a colour of it, and glass is clear pale grey"
+      ]
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The source image is a solid magenta placeholder, so the intended in-game visual structure is not visible from the sprite alone."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "9c11762a2e814a81f4393c596e6c2886964e407675d2d35632f05eb5144c0624",
+    "suggested_materials": [
+      "luminescent glass"
+    ],
+    "generated": {
+      "family": "cc20a6dcfbb432f6504c36539d8bfe6c7d03d23ca59cd7e1058c89ab0bcef9ae",
+      "materials": "7f91a3f10a7a169f18f894486bdaeeb8bbda61c3fb0499ed18906f6177659dd2",
+      "identity": "1bd49be8de97ab8be9608627e48a4e75e502a8a166ffa6e144f07608fac1c238",
+      "art_direction": "13d91a8d00a369b8c477e744d3dc39753274e4e1eec012df655fab57bbaa948a",
+      "preserve": "a3504eb7b729c81ad17bd4cc97795e4df11573bc92502359b3706df495fa9eaa",
+      "avoid": "ed234fb1dbb5185c3af90f7afa8b4572670e1c3eabd7cd4a221464d2746d794f",
+      "faces": "d548506532bca5145e3d32de8b8e89d78fd96ce7f8336a1b089249e770c3f267",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "fe969da3ec9d859909d9bc2121fc5f48eee45245980585393e24bfa6dc8b0935"
+    }
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "asset": "create:item/rose_quartz",
+  "name": "Rose Quartz",
+  "family": "items.materials",
+  "materials": [
+    "crystal"
+  ],
+  "identity": "A faceted rose quartz gem shard, a roughly blocky crystal chunk with several stepped faces and no setting or handle. Its silhouette is an irregular heart-like crystal mass with a few sharp corners and transparent cut-ins.",
+  "art_direction": {
+    "composition": "Paint it as a single cut mineral piece with chunky planar facets, emphasizing a bright pale core and darker rose edges. Keep the shape asymmetrical and compact, with the main highlight on the upper left and deeper shadow pooling in the lower right recesses.",
+    "palette": "Soft rose pinks, blush peach, warm cream highlights, and a deeper plum-magenta shadow colour. Let the brightest planes feel almost milky, while the inner folds turn rich and saturated.",
+    "details": "Use angular facet breaks, small crisp highlight slivers, and a few translucent-looking transitions between planes. The lower and inner surfaces should read as denser and darker, while the top and outer edges catch light more strongly.",
+    "character": "Precious but unpolished, like a freshly broken gemstone fragment rather than a polished jewel.",
+    "lighting": "Keep the lighting even and icon-like, with only small contact shadows between facets and no glow."
+  },
+  "preserve": [
+    "Single loose gem item with no frame, mount, or metal setting.",
+    "Irregular compact crystal silhouette with multiple visible facets.",
+    "Bright upper-left highlight and darker lower-right interior shadows.",
+    "Translucent mineral appearance with rose quartz coloration."
+  ],
+  "avoid": [
+    "Do not turn it into a polished cut gem or a faceted jewel icon with symmetry.",
+    "Do not add cracks, text, insignia, or extra objects."
+  ],
+  "faces": {
+    "create:item/rose_quartz": {
+      "part": "entire gem shard",
+      "direction": "The sprite shows one irregular rose quartz crystal chunk built from several large facet planes, with a pale creamy highlight area near the upper left, pink midtones through the center, and a deep plum shadow mass toward the lower right. The shape has no hardware or opening, only mineral facets and translucent colour shifts."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "a4ffd18bb36eeb39f294e640a15265d284fa493fef79cf318895364164454ca8",
+    "suggested_materials": [],
+    "generated": {
+      "family": "e88d53dd0f2c744db39f1e1f78b4f431256ef1acdae1b6a531a5ed8beca21e29",
+      "materials": "96a6d31d28f715d7ac8a4eb0cc07f36bda0b7d4408f6d1bf33c989a85c62cbc8",
+      "identity": "e016ef897c6870015b1afc27918944ce429d427e6bd66ffb7d73d556defd6ebc",
+      "art_direction": "0d6e67e897b44cd37998eb97cd0825900ed4273a1eadee4a29832f91607ddcfa",
+      "preserve": "b6d3411c0c64d4a62603884062984f0a1770ee003c448bdb6ef169de397cdb3c",
+      "avoid": "a0af2c15f404cf9638062f90a7c376d04a782610001cf1bb77870a801c387653",
+      "faces": "fb437c0aa59b46b0cb8068b5dddce3a7c81185c6a801dee27ece104d5eee7f03",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

@@ -1,0 +1,59 @@
+{
+  "asset": "minecraft:item/compass_22",
+  "name": "Compass 22",
+  "family": "items.goods",
+  "materials": [
+    "iron",
+    "redstone",
+    "glass"
+  ],
+  "identity": "A small round compass icon seen front-on, with a dark outer casing and a grey dial face inside. A bright red needle points to the upper right, and a pale highlight cluster sits at the lower left edge.",
+  "art_direction": {
+    "composition": "Keep the object as a compact circular instrument with a thick dark rim, a lighter inner dial, and the red pointer crossing the face diagonally. Preserve the simple centered silhouette and the clear read of the needle state.",
+    "palette": "Use charcoal and cool grey for the case and dial, with a sharp scarlet needle and a few pale silver highlights. Keep the contrast crisp and compact, with only a little soft midtone variation.",
+    "details": "Paint the rim as a sturdy metal ring with faceted, slightly worn edges, and give the dial a muted brushed-metal look rather than a printed graphic. Let the needle feel thin, bright, and directional, with a small pale pivot area near the center.",
+    "character": "Mechanical and precise, like a hand-made navigational gauge from a clockwork workshop. It should feel reliable, compact, and slightly worn from use.",
+    "lighting": "Use small specular hits on the rim and needle only, with no glow or halo."
+  },
+  "preserve": [
+    "Round compass silhouette.",
+    "Dark outer casing around a lighter inner face.",
+    "Red needle angled toward the upper right.",
+    "Pale highlight mass at the lower left.",
+    "Single centered inventory icon with no extra parts."
+  ],
+  "avoid": [
+    "Any extra buttons, markings, numerals, or text.",
+    "Adding a visible map, bezel markings, or a hanging loop.",
+    "Making the needle glow or introducing a light halo."
+  ],
+  "faces": {
+    "minecraft:item/compass_22": {
+      "part": "inventory icon",
+      "direction": "A compact circular compass body with a dark metal rim, a grey dial face, a pale highlight patch at the lower left, and a bright red needle sweeping toward the upper right; no text or extra fittings are shown."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "31279fa9595ed734a8fe94d7b4e5a49eb1d79a5cc16e50d07720c6057ec1beca",
+    "suggested_materials": [
+      "darkened steel"
+    ],
+    "generated": {
+      "family": "8142ae713c28a08935652aaa62d5eb50946115cd67cc060f8a40bb7a3c0d728c",
+      "materials": "e6a07ea73e7de647c276d520b096791a146e7fada0dc7916708fdede6ce207c1",
+      "identity": "489434728e3fd0095c4d0be2ed0c46baca09ad953173d869bafbc11247a17427",
+      "art_direction": "22b8f08c3f0508b791cb3fe3e00fb006c42882bb7018576008ca7cc2a221b22d",
+      "preserve": "4bb51c9467a0c1c5b7cc0797ccd763b9e4a2d62db948b1e77d43930825d32374",
+      "avoid": "c8473af4e50d4070d0b6c684f5829fff62bb869bd3568dc216a23e484acd37f6",
+      "faces": "194d096360142c8ba5477682dc41b5a7e98d9a6d7c94350ee31ecb6dcfb00e03",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

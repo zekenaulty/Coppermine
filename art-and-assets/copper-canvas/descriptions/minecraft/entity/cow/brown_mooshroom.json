@@ -1,0 +1,61 @@
+{
+  "asset": "minecraft:entity/cow/brown_mooshroom",
+  "name": "Brown Mooshroom",
+  "family": "creatures.beasts",
+  "materials": [
+    "hide",
+    "organic",
+    "skin"
+  ],
+  "identity": "A brown mooshroom cow skin: a four-legged bovine with a blocky head, broad torso, and pink mushroom growths sprouting from the back and face. The silhouette and part placement must stay readable as a cow at rest, with the head, body, legs, snout, ears, horns, and mushroom caps kept in their original positions.",
+  "art_direction": {
+    "composition": "Paint the cow as a warm brown hide skin with soft natural shading and patchy lighter markings, keeping the pink mushroom growths as distinct body-mounted forms. Preserve the cube-unfolded anatomy and the clear placement of face, back, and limb surfaces, while giving the fur and growths a richer hand-painted Copper & Canvas finish.",
+    "palette": "Muted brown hide in cocoa, tan, and umber, with small warm pink mushroom caps and pale flesh-toned undersides. Use darker creases around the muzzle and joints, then lighter worn planes across the flanks and forehead.",
+    "details": "Keep the face readable with dark eyes, a pale snout, and the small horn and ear placements implied by the original layout. The mushroom growths should read as flat, rounded caps and stems painted onto the back and one side, not as extra limbs or equipment.",
+    "character": "Sturdy, earthy, and gentle, with a barnyard feel and a slightly fungal, damp-woods character.",
+    "surface_treatment": "Use layered hide texture with soft directional hair flow and a few crisp patch boundaries, but no busy patterning that would break the cow silhouette.",
+    "mushroom_growths": "Render the pink growths as compact organic protrusions with simple caps and pale stems, clearly separate from the brown hide yet integrated into the body surfaces."
+  },
+  "preserve": [
+    "Cow anatomy with blocky head, torso, and four legs",
+    "Brown mooshroom identity and fungal back growths",
+    "Original placement of eyes, muzzle, ears, horns, and leg surfaces",
+    "Readable front, side, and body layout for the unfolded skin"
+  ],
+  "avoid": [
+    "Adding harnesses, saddles, tags, or other accessories",
+    "Changing the creature into a different cow breed or animal",
+    "Turning the mushroom growths into decorative spots or flowers"
+  ],
+  "faces": {
+    "minecraft:entity/cow/brown_mooshroom": {
+      "part": "head",
+      "direction": "Front, side, and top head faces showing a brown hide cube with darker muzzle shading, small pale-pink mushroom growths near the top, and the cow’s facial features placed in the usual bovine positions. The snout and eye areas are clearly readable, with no extra openings or accessories. By part: head: The head is a brown hide cow head with a pale muzzle, dark eye placement, and subtle ear and horn shapes, plus a small pink mushroom growth near the upper face. It should feel organic and blocky, with the face features anchored in the usual cow positions; head 2 + head 3: These thin auxiliary head strips show tiny supporting organic details for the horn and ear area, painted as compact brown-pink accents. They should stay understated and continue the head’s hide palette; body 2: This upper body strip carries part of the mooshroom growth, showing a pink mushroom cap with a pale underside attached to the back. The rest of the strip stays integrated into the torso texture rather than becoming a separate object; body: The body is a broad brown cow torso with patchy lighter hide, gentle fur direction, and earthy shading over the flanks and back. It should read as a sturdy farm animal body first, with fungal elements secondary but clearly present; left front leg + left hind leg + right front leg + right hind leg: All four legs are stout brown bovine legs with simple natural shading and darker joints near the hooves. They should remain evenly painted and functional-looking, with no extra gear or decoration."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The exact ear and horn shading is subtle in the source sprite, so keep it minimal and readable rather than overdefined."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "4ce481b94520be19c39742862c6088c75ee37d67cead54393b5c808f6b84de0b",
+    "suggested_materials": [
+      "mushroom"
+    ],
+    "generated": {
+      "family": "a4d1af5678d290dd9740c18ac9340239288fc545c1303b06f291c5569d5febd5",
+      "materials": "3dddf17d4b5c7add041ba36fd2e31a4ce88fe7ec0f92a77c3509c596b350852e",
+      "identity": "28ee89f6138ddf22424cbf7c15e2e899ce9737f19dc2db50dbfcee85a6c13c79",
+      "art_direction": "64da9459d67c8e9210770ab836c8a2449da8c24419a45553561ded52a30e7e9b",
+      "preserve": "e28a4b041b6028541a410c830f91373c5ca75e26fdac773ab9263ada68399ec6",
+      "avoid": "7de545ad12e5b23e99b4e00890728be535cab45a8b89fee23303cddf86cc1f91",
+      "faces": "df329d6b0cfd4d2d6e24f7678702c74f997358516c3cd65b7c68ab161233d1ea",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "2ea85b76d188efe62266da9b3783785df4924fd77d8251f5481fd8e2514c355e"
+    }
+  }
+}

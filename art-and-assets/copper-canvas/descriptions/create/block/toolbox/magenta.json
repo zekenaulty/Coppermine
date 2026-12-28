@@ -1,0 +1,61 @@
+{
+  "asset": "create:block/toolbox/magenta",
+  "name": "Magenta",
+  "family": "machinery.create",
+  "materials": [
+    "stained_timber",
+    "brass",
+    "iron"
+  ],
+  "identity": "A magenta Create toolbox: a compact rectangular storage box with a hinged lid, a front latch, side handles, and a recessed central band dividing the upper and lower body. The silhouette stays blocky and low, with the lid seam and hardware fixed where the game reads the opening and closure state.",
+  "art_direction": {
+    "composition": "Build it as a dark stained-wood toolbox with a warmer lid and base band, then anchor it with bright brass edge bands and a small metal latch plate. Keep the form chunky and engineered, with the lid reading as a separate top section rather than a painted panel.",
+    "palette": "Deep magenta-brown wood, warm brass highlights, and muted iron-grey shadows, with a few brighter peachy reflections on worn edges. Let the magenta identity come through as a saturated accent rather than a flat solid fill.",
+    "details": "The body is mostly dark timber planks with subtle grain, while the lid carries lighter wear and the front panel holds the clearest hardware. Brass trim catches the corners and seam lines, and the central latch reads as a compact metal inset rather than a large emblem.",
+    "character": "Sturdy and workshop-made, like a well-used portable tool chest from a clockwork factory. It should feel practical, neatly assembled, and slightly polished where hands reach often.",
+    "surface_treatment": "Use broad, quiet planes with only a few bold shadow shapes under the lid lip, around the latch, and along the lower edge.",
+    "metalwork": "Render the brass fittings as crisp, flat-edged pieces with tiny worn highlights, never as ornate decoration."
+  },
+  "preserve": [
+    "Rectangular toolbox silhouette with a separate lid section.",
+    "Front latch placement and the side handle fittings.",
+    "Horizontal division between upper lid/body and lower base.",
+    "Compact, portable storage-box proportions."
+  ],
+  "avoid": [
+    "Adding extra drawers, windows, pipes, or unrelated ornaments.",
+    "Turning the latch into a large lock plate or changing the opening state markers.",
+    "Using repeated decorative motifs across the wood panels."
+  ],
+  "faces": {
+    "create:block/toolbox/magenta": {
+      "part": "top lid and upper rim",
+      "direction": "A dark magenta-brown lid spans the top with a lighter worn band near the front edge and small brass corner fittings. The surface is mostly smooth stained wood, broken by the lid seam and a few bright metal highlights."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The exact functional opening animation is not visible from the sprite, so the brief keeps the lid seam and latch fixed without implying more internal structure."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "2a159a2bd3352c9307b3218c7005e4cf21743ca2ef681d2c2885c14f9ee231a3",
+    "suggested_materials": [
+      "magenta_stained_timber"
+    ],
+    "generated": {
+      "family": "61fc734af76956d332587ffa16d1e4a9541cfec0fa2f5eff9505e5b03370f584",
+      "materials": "2f5968d6ed4b5f56449d66247ece0473f1abdc7b2258d617e21e70dda3f19054",
+      "identity": "d8ddde1bb2d4139bf701fbee8b689af3bc06f8759904b9510e6eb22457338784",
+      "art_direction": "56e6740567dd550fdaac28940ce74005b119d0521e40d167b2435f7db379621b",
+      "preserve": "e41861a036b61b37a33b630e91f5ddbeee4d3e35180cb14130d23b66e9f48ce4",
+      "avoid": "1e7c23bd431a68a98f1a42aa75abcc9a1e3372c005c9fe6eeaa1936b5fa19135",
+      "faces": "71deaaae163caedd0af0b167697b92479894452712917a3acbd8047ea9bf3d0c",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "50e5f3c6b9499c42eb790103bdd8575fb880901aaa5bb8fa1765a9a9533025f9"
+    }
+  }
+}

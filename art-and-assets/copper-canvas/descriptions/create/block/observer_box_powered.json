@@ -1,0 +1,57 @@
+{
+  "asset": "create:block/observer_box_powered",
+  "name": "Observer Box Powered",
+  "family": "mechanisms.redstone",
+  "materials": [
+    "iron",
+    "stone",
+    "redstone"
+  ],
+  "identity": "A powered observer box: a compact square machine face with a dark metal rim, a vivid red central indicator band, and a broad grey body. It reads as a single block with a centered horizontal glow and no extra openings or protrusions.",
+  "art_direction": {
+    "composition": "Keep the sprite as a flat, front-facing machine panel with a boxed metal frame and a strong central red strip. Use broad calm planes of dark iron-grey and stone-grey, with the red element as the visual focus.",
+    "palette": "Muted graphite and slate greys with a saturated red power core, plus thin pale wear on edges. The red should feel luminous but contained, not bleeding outward.",
+    "details": "The outer border is a thick dark frame with lighter worn corners, enclosing a simpler grey inner field. Across the middle sits a clean rectangular red sensor window or power slit, with squared edges and a slightly darker core.",
+    "character": "Compact, precise, and utilitarian, like a powered control module in a clockwork factory. It should feel alert and mechanical rather than organic or decorative.",
+    "lighting": "Let the red center read as energized from within, while the rest stays matte and dim.",
+    "surface": "Keep the metal and stone surfaces flat and blocky, with only minimal chamfer-like highlights and tiny corner wear."
+  },
+  "preserve": [
+    "Single square block silhouette.",
+    "Dark outer frame around a centered horizontal red band.",
+    "No added holes, lenses, knobs, pipes, or side hardware.",
+    "Clear machine-face readability at a glance."
+  ],
+  "avoid": [
+    "Round dials or organic shapes.",
+    "Any extra openings or sockets not present in the sprite.",
+    "Heavy rust, wood, or glass elements."
+  ],
+  "faces": {
+    "create:block/observer_box_powered": {
+      "part": "entire block face",
+      "direction": "A square machine front made of a dark iron-like rim around a grey body, with a bright red horizontal band centered across the middle and slightly darker top and bottom fields. The red area is the only lit element; the rest stays solid and matte, with crisp blocky edges and faint worn highlights on the frame."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "d08d11d28870e753a17923225b4b35beefbbf9d723b48083da8c08bfe250ad7c",
+    "suggested_materials": [],
+    "generated": {
+      "family": "7c055a1d8651cc24599ef889ba5934f9b584e8524a14e478f0828d4ecde09d06",
+      "materials": "6654f63dceac7a925dadeaf5eab603f7344f5f95aaa42bdc1b24b155b6c4756a",
+      "identity": "70f8c526c4a5b40558bd72d3012000cdb05068c3a09a7238b5d4fcaf8cd230fa",
+      "art_direction": "2cf23cc4ddca354c7928e36098f597dc4a46003bf47b34cda70f8503e439d510",
+      "preserve": "cbc467a6c893f5d07c07b5d9bfbab7c7d527e08e30cadae49c5bc78e9b1ec579",
+      "avoid": "afd94f443706fd5dd83352e890edc4e18bb404458b1862c327d058911a134c24",
+      "faces": "c1c0570c0be8d56fc86d205948e27024ba73da12c7d6130db46e759eba0c84be",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

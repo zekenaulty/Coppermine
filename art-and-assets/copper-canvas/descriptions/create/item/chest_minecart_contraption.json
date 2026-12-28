@@ -1,0 +1,57 @@
+{
+  "asset": "create:item/chest_minecart_contraption",
+  "name": "Chest Minecart Contraption",
+  "family": "machinery.create",
+  "materials": [
+    "stained_timber",
+    "iron",
+    "andesite_alloy"
+  ],
+  "identity": "A small minecart with a strapped chest mounted in it, shown as a single inventory icon at a slight three-quarter angle. The cart is squat and round with a dark metal frame, grey wheel assemblies peeking at the sides, and a brown chest sitting in the basin.",
+  "art_direction": {
+    "composition": "Keep the cart compact and circular, with the chest centered in the body and the low frame wrapping around it. Preserve the angled view, the visible side wheels, and the way the cart reads as one combined machine rather than two separate items.",
+    "palette": "Deep brown timber and chest wood, dark graphite-grey metal, and pale grey alloy accents with restrained highlights. Use slightly warmer browns on the chest and cooler steel tones on the chassis.",
+    "details": "Paint the chest as a simple plank-sided box with a darker lid seam and subtle banding, while the cart frame is a heavy dark ring with small bright edge wear. The side wheel shapes should stay partially visible and chunky, helping the icon read instantly as a minecart contraption.",
+    "character": "A sturdy little workshop transport piece, practical and worn, with the chest giving it a cargo-loaded, tinkered-together feel. It should feel mechanical and hand-assembled rather than ornate.",
+    "surface_treatment": "Use crisp inked edges on the metal parts and softer wood grain on the chest, with a few bright worn spots where hands and load would rub.",
+    "silhouette": "Preserve the low rounded profile and the slight overhang of the chest above the cart frame so the combined shape stays unmistakable."
+  },
+  "preserve": [
+    "Chest mounted inside the minecart body.",
+    "Circular, low minecart silhouette with visible side wheel assemblies.",
+    "Three-quarter inventory icon angle and compact combined form."
+  ],
+  "avoid": [
+    "Adding extra tools, levers, chains, or fittings not present on the original sprite.",
+    "Turning the chest into a separate full-size block or changing the cart into a rail track element."
+  ],
+  "faces": {
+    "create:item/chest_minecart_contraption": {
+      "part": "combined icon body",
+      "direction": "A rounded minecart basin with a dark metal rim and side wheel masses, enclosing a brown chest whose lid seam and plank faces are visible above the frame. The sprite shows no fire or glass, only the assembled cart-and-chest opening-free cargo form."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "e3a6281b4571d93e61c9d98d696f779299c169a02690c5c02c4ea941f8dc5760",
+    "suggested_materials": [
+      "darkened steel"
+    ],
+    "generated": {
+      "family": "61fc734af76956d332587ffa16d1e4a9541cfec0fa2f5eff9505e5b03370f584",
+      "materials": "400d2577f1de09924e0ac0ee00cab4a8c52d816a5ddc02ae9f895243ee34beb3",
+      "identity": "d894602f22b1d937e49a00cfd3d926f8c289a26fe65564a5142faaf35cd77e32",
+      "art_direction": "29d574907c480737586f4099fb789f294e4b8d7c4f7aacb7ca28c2a752d77309",
+      "preserve": "246c91206f519c2b7f28952d57dab306445a70ff881887f7a9903a4f0672854d",
+      "avoid": "c28189e8407860106791dbb9db23a357e73f8d2b24259f2bf14b9e1a5e8b2d24",
+      "faces": "bc3b667b971f5bfcbe7444245392bec4dd6be325fecce9b63ed4f980f7c4926a",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

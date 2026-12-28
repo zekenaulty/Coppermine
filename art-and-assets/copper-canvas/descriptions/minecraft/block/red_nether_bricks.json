@@ -1,0 +1,56 @@
+{
+  "asset": "minecraft:block/red_nether_bricks",
+  "name": "Red Nether Bricks",
+  "family": "architecture.masonry",
+  "materials": [
+    "netherrack"
+  ],
+  "identity": "A red nether brick block: a full cube of dark crimson masonry made of staggered brick courses with no openings or fittings. It reads as a solid, seamless building block on every face.",
+  "art_direction": {
+    "composition": "Tight brickwork in offset rows, with chunky rectangular bricks and narrow mortar seams repeating across the whole square. Keep the block uniformly solid and cube-like, with the pattern wrapping as a simple masonry tile rather than a framed panel.",
+    "palette": "Deep maroon, wine red, and near-black burgundy in the joints, with subdued warm red midtones and a few darker shadowed bricks.",
+    "details": "Use broad brick shapes with crisp separations and slightly uneven edges, but avoid any decorative carving or visible damage. Let the surface feel heat-darkened and heavy, with only small tonal shifts to suggest individual bricks.",
+    "character": "Dense, infernal, and severe, like kiln-fired stonework from a nether fortress.",
+    "shadowing": "Group shadows into a few blocky dark masses under brick overlaps and within the seams, keeping the lighting flat and even overall.",
+    "surface_variation": "Vary the reds subtly from brick to brick so the tile has life without breaking the repeating masonry rhythm."
+  },
+  "preserve": [
+    "A completely solid cube with no holes, trims, or protruding hardware.",
+    "The staggered red brick pattern across all visible faces.",
+    "The block’s simple, recognisable masonry silhouette."
+  ],
+  "avoid": [
+    "Openings, windows, vents, or any attached metal fittings.",
+    "Large cracks, rubble, or ornate carved stone detail.",
+    "Any change to the cube-like full-block shape."
+  ],
+  "faces": {
+    "minecraft:block/red_nether_bricks": {
+      "part": "entire cube surface",
+      "direction": "A repeating field of dark red nether bricks laid in offset rows, with rectangular bricks and thin near-black mortar seams filling the full square from edge to edge."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "dc04b1d967d56f66b45df63b55b1008c8ca91a8f1eb39f35ea4d96c18c2c4175",
+    "suggested_materials": [
+      "A dedicated nether brick material could be added for this block's dark volcanic masonry look."
+    ],
+    "generated": {
+      "family": "87b90911a81fefaedf4db215bb65e87d301d5122c4a7e013a3279aef77b72022",
+      "materials": "6298e63beadec1c4286ebaee45ef37f221d6272d2b2556c489f30e889ae1d0c8",
+      "identity": "68d13d1c1aae68dcd4b1f3eecd4949659020abbdd03808eabc4dccc173bd86fa",
+      "art_direction": "13017f5a3de06e2a17bfdc774d33aa1a68b64cfa7d8d6c4443df4cc28e4f0d86",
+      "preserve": "5da6449d4565f6147422f365e16ce2dcd49d16241949bd4039af59861b81fe44",
+      "avoid": "134113898733cb9ce85753c479fa74b1cc72aae58518e6187480e1b378f7b719",
+      "faces": "2a55eb3b57181560cb9a909f275537c535cedbed4264955fcc4460034a1a4c48",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

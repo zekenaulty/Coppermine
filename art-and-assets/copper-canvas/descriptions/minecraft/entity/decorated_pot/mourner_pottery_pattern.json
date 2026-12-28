@@ -1,0 +1,57 @@
+{
+  "asset": "minecraft:entity/decorated_pot/mourner_pottery_pattern",
+  "name": "Mourner Pottery Pattern",
+  "family": "architecture.models",
+  "materials": [
+    "fired_clay"
+  ],
+  "identity": "A decorated pot side pattern panel showing a mourning motif: a broad central vertical shape with a tapered top and a smaller clustered form below, framed by open space around it. It is a single overlay pattern, not a full pot, and it reads as the mourner design placed on one pot side.",
+  "art_direction": {
+    "composition": "Paint the pattern as a flat symbolic inlay with blocky, deliberate shapes and clear negative space, keeping the motif centered and compact within the pot-side rectangle. Let the forms feel etched or painted onto a fired surface rather than built as relief.",
+    "palette": "Muted brick browns and dusky umber with slightly lighter clay-toned accents, using darker maroon-brown for the strongest inner shapes and warm tan for the sparse highlights.",
+    "details": "Keep the design readable as a mournful emblem: a narrow top element, a heavier middle stem, and a small lower cluster that suggests a hanging or grieving figure without adding literal anatomy. The surrounding field should stay plain and softly varied, with only a few pixel clusters carrying the motif.",
+    "character": "Quiet, solemn, and ceremonial, with a restrained handmade feel like an old funerary mark on clay.",
+    "edge_treatment": "Use soft, uneven painted edges and a few stepped pixels to keep the emblem hand-crafted and antique rather than mechanical.",
+    "surface": "The overlay should look embedded in the pot pattern layer, with the base pot texture left to supply the clay body underneath."
+  },
+  "preserve": [
+    "Single decorated-pot pattern overlay for the mourner motif.",
+    "Centered vertical emblem with a smaller lower cluster, leaving open clay around it.",
+    "Fits the decorated pot side layout and must remain readable at small scale."
+  ],
+  "avoid": [
+    "Adding any extra pot shape, rim, handle, or opening.",
+    "Turning the motif into text, a face, or a literal figure with limbs."
+  ],
+  "faces": {
+    "minecraft:entity/decorated_pot/mourner_pottery_pattern": {
+      "part": "pattern panel",
+      "direction": "A centered mourner emblem painted as stacked blocky forms: a small top cap, a heavier vertical middle stroke, and a lower clustered mark, all in dark maroon-brown with lighter clay accents and empty space around them. The panel shows only the pattern marks for the pot side, with no opening or hardware."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The sprite reads as a mourner-themed abstract emblem rather than a clearly literal object, so keep the interpretation symbolic and restrained."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "d999556fdf382101ddbd2001c655146efdc2708e26982d462346e48f30fe0ff9",
+    "suggested_materials": [
+      "fired_clay"
+    ],
+    "generated": {
+      "family": "ce3c7fe53f8ce5a9de11a0c8a7cecc39a27d88fd447c072d6413db182e3b8857",
+      "materials": "2065cbf538cb5ed019f929745ee37fbc881c1ff7707d92598512b815c350935a",
+      "identity": "273546ab0d37fecb898dcb1fdd5797a644cef362c289af5ef92d8b789573b849",
+      "art_direction": "323baef1f85bdecb67195ca6ba15584b86d0857f69169bf38761be2f6d7b1ba9",
+      "preserve": "303367accac214885c0fdcabb88318ef376bdf0a887a840cf82a70482868b995",
+      "avoid": "f34ad89baca40bb549bc71402cd29053bc7f414418c1a0fd191fae0fe5c070b0",
+      "faces": "ec00dd75338035d9a06274cc5aff549e268af24f42c783d20c5d25f7b3d5095d",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "9957256b3888746b144f63e7656d421d0e7a4b5361b3e36c0bd814b43d337d3d"
+    }
+  }
+}

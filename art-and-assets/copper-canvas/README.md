@@ -86,12 +86,15 @@ A grey game texture that the game tints by biome (grass, leaves) is painted in n
 The owner's rule for #504: reference images are labelled examples and reference material, not a base for the model to retouch. Use them only where they add stability or are needed for a working texture.
 
 - **Our own guides** come first. Layout guides, silhouettes and stacked door guides are drawn by `canvas_guides.py`. A silhouette carries only the shape, none of the original's colour or detail.
-- **Game and mod textures** go out only as enlarged layout references, for `guided` jobs whose UV layout must match. The prompt says the image is for layout only and asks for a repaint from scratch. Each master's `.json` names its kind, its anchors and the JAR its layout came from. `python scripts/copper_canvas.py log OUT.csv` collects them into the source log: one row per texture, with a `third_party_layout` column (`yes` for a layout traced from game or mod art, `shape` for a silhouette, `no` otherwise).
+- **Game and mod textures** go out only as enlarged layout references, for `guided` jobs whose UV layout must match. The prompt says the image is for layout only and asks for a repaint from scratch. Each master's `.json` names its kind, its anchors and the JAR its layout came from. `python scripts/copper_canvas.py log OUT.csv` collects them into the source log: one row per texture, with a `third_party_layout` column (`yes` for a layout traced from game or mod art, `shape` for a silhouette, `no` otherwise). Each row also names the source, its version and the terms its files state, how it was used, and `replace_before_commercial_use`: `yes` where the source's pixels are carried, `review` where only its outline is, `no` for the project's own. Beside OUT it writes `OUT-families.csv`, one entry per family, including the families the pack builds in code from game or mod art. The current family log is [`source-log/families.csv`](source-log/families.csv) (Dec 26: 3,029 textures; 1,467 carry Minecraft, Create or Lootr art, and Create's assets are All Rights Reserved).
 - **Third-party resource packs** such as PureBDcraft are never sent and never copied. They are a local benchmark only.
 
 ## Paint one block
 
 This is the whole workflow for one block, from the list of its textures to the block in game.
+
+To find a block worth repairing, `python -m art.face_audit --pack ZIP --out DIR` (from `scripts`) ranks the faces that
+look least like the game's texture.
 
 1. **Describe it.** `python scripts/art_descriptions.py generate --target minecraft:block/oak_door` writes its record. Read it, fix anything wrong (materials and family first), and check the result with `preview`. Skip this for an old-style entry with a hand-written brief.
 
@@ -109,7 +112,7 @@ This is the whole workflow for one block, from the list of its textures to the b
    python scripts/copper_canvas.py paint art-and-assets/copper-canvas/plans/PLAN.json --only create:block/mechanical_press_top --max-requests 1
    ```
 
-   A finished response is saved, and the same job is never paid for twice. A changed brief, anchor or style text is a new job; the earlier master moves to `history/`.
+   A finished response is saved, and the same job is never paid for twice. A changed brief, anchor or style text is a new job; the earlier master moves to `history/`. A master already finished from its saved request is left alone, and saving the same painting again files nothing in `history/`. To re-apply a changed finish, use `finish PLAN` (step 7).
 
 5. **Review it.** `review` draws each master alone and repeated 2 × 2 at 64 px. Repeating textures also print a seam report as they are painted.
 
@@ -122,6 +125,91 @@ This is the whole workflow for one block, from the list of its textures to the b
 
 7. **Repair it.** If a finish or a guide that is never sent changes, `finish PLAN` rebuilds the masters for free. If the painting itself is wrong, edit the description, a material or the brief, check it with `preview`, and paint again.
 
+8. **Prove nothing else changed.** Build the edition again with the same `--name` and `--size` as the one before the change, then compare the two folders file by file. `compare` lists every changed, added or removed file and fails if any is outside `--expect`:
+
+   ```powershell
+   python scripts/copper_canvas.py compare BEFORE_FOLDER AFTER_FOLDER --expect assets/NAMESPACE/textures/block/NAME.png
+   ```
+
+   McBotty's `one_block.py` scenario shows the block placed, framed, held and enlarged on an item display, so the same views can be taken before and after.
+
+### Worked example: the conduit hallmark (Dec 26)
+
+Every step above, run once on a real repair for #504. Evidence: [docs/evidence/504-one-block](../../docs/evidence/504-one-block/).
+
+1. **Find it.** The face audit on Test 26 ranked `coppermine:block/conduit_hallmark` worst by far (166.9; the next was
+   86.7). Its description read the 16 px plate as a round medallion, so the painting was a gem. The game's plate is a
+   brass hooked glyph around a turquoise line that runs to the right edge, on navy, framed brass and copper.
+2. **List its textures.** `textures coppermine:conduit_hallmark` finds nothing: no block's state draws it. Searching
+   the models shows `models/block/remote_conduit.json` uses it as `#mark`, and only the Ender Conduit's item model
+   (`textures coppermine:remote_conduit`) and the conduit cog renderer load that model. It's a 3 px plate at the
+   core, on the north and south.
+3. **Correct the description** by hand: identity, art direction, preserve, avoid, the face's text, and materials
+   (brass, copper and glass; the andesite alloy came off). The provenance keeps the generated hashes, so a later
+   `accept` sees the fields as edited. `preview --target coppermine:block/conduit_hallmark` showed the brief.
+4. **Dry run, then one request.** The texture was already in `plans/full/coppermine-block.json`:
+
+   ```powershell
+   python scripts/copper_canvas.py paint art-and-assets/copper-canvas/plans/full/coppermine-block.json --only coppermine:block/conduit_hallmark --dry-run
+   python scripts/copper_canvas.py paint art-and-assets/copper-canvas/plans/full/coppermine-block.json --only coppermine:block/conduit_hallmark --max-requests 1 --budget 165.80
+   ```
+
+   The dry run planned one guided request (2 images). `--budget` was set just above the library's total, so it
+   allowed that request and no other. One request, about $0.07 (reported privately).
+5. **Review.** The new master is the hooked glyph and the line in the game's places (`textures-game-old-new.png`).
+6. **Pack it** with the same name and size as the edition before:
+
+   ```powershell
+   python scripts/copper_canvas.py pack .local/copper-canvas/demo-hallmark-64 --size 64 --name "Test 26"
+   ```
+
+7. **See it.** The same McBotty views before and after, on Test 26 and on the new build:
+
+   ```powershell
+   python tools/mcbotty/scenarios/one_block.py --game-dir runs/qa-client-NAME --evidence EVIDENCE --block coppermine:remote_conduit --name after
+   ```
+
+   The plate is too small to read in a frame or the hand, so the scenario's enlarged item display (`--zoom 3`) is
+   the view that shows it (`hallmark-before-after.jpg`).
+8. **Prove nothing else changed:**
+
+   ```powershell
+   python scripts/copper_canvas.py compare .local/copper-canvas/test-26-64 .local/copper-canvas/demo-hallmark-64 --expect assets/coppermine/textures/block/conduit_hallmark.png
+   ```
+
+   `4453 files; 1 changed, 0 added, 0 removed; everything else byte-identical`, exit 0.
+
+## The full pack
+
+The whole pack is planned from the game, not by hand.
+
+1. **Catalogue.** `python scripts/art/catalog.py` sorts every block and item texture of the game, Create and Coppermine.
+   - It writes `plans/full/<namespace>-<folder>.json`.
+   - Each texture becomes an object to describe and paint, a `recolor` of a variant's base, a `derive` (connected sheets), or an animated texture left to the game for now.
+   - `--report CSV` lists each texture with what makes it.
+2. **Describe.** `python scripts/art_descriptions.py generate --plan art-and-assets/copper-canvas/plans/full/*.json --workers 8 --max-calls 2000` writes the missing records.
+   - Review what matters; repairs are text edits.
+3. **Paint plans.** `python scripts/art/catalog.py --paint art-and-assets/copper-canvas/plans/paint` turns each catalogue plan and its descriptions into a paint plan.
+   - Each texture is individual or one cell of a 3x3 sheet on 2048, by family, following the comparison in `docs/evidence/canvas-layouts/`.
+   - Individual: planks, masonry, ores, wood, doors, terrain, and anything with a door guide, model regions, anchors or a non-square texture.
+   - Sheets: everything else, grouped by family and kind.
+   - Rerun it after description changes. A sheet cell whose words and guide are unchanged stays painted whichever sheet it lands on.
+4. **Paint.** `python scripts/copper_canvas.py paint PLAN --workers 4 --max-requests N --budget USD`.
+   - Sheets repaint only cells whose words changed: one alone, several as a smaller sheet.
+5. **Pack and check.** Build `pack` at 64x, the owner's size, check each family in McBotty, then repair through the text.
+
+### Sheets
+
+Plan entries with the same `"sheet"` name paint in one request:
+- `"grid"` and `"canvas"` set the layout (default 3x2 on 1536x1024; the full pack uses 3x3 on 2048x2048);
+- Image 1 holds every cell's own guide on magenta;
+- material and family words shared by the cells are said once, then each cell's own words follow;
+- the sheet's words are `sheet` in `profiles.json`.
+
+The painter fills the margins between cells and fades each cell's edge into them. Plain tiles lose that fade when they are re-seamed, but surfaces that keep their edges (planks, masonry) would show the block grid. That is why those families paint individually.
+
+`paint --out DIR` saves trial textures beside the masters instead of over them. `scripts/art/compare_layouts.py` compares such trials with the individual masters: boards, measurements and per-layout packs for McBotty.
+
 ## Checks and limits
 
 Lessons from the tile lab's torch and lantern studies (`D:\maze-quest\MazeQuestTileLab`, `LANTERNS.md` and `TORCHES.md`) apply here:
@@ -132,12 +220,48 @@ Lessons from the tile lab's torch and lantern studies (`D:\maze-quest\MazeQuestT
 
   `despill` refills only the magenta, from neighbouring paint. Above 2% either one prints a `check` line: look at the master before using it. Filling a large gap can leave a part in the wrong place, so a refill is never evidence of a repair.
 - **The whole atlas, not icons.** A guided atlas (a cogwheel's strips, an entity's skin) must keep every region where the game samples it. A painting that draws the object instead of its atlas is rejected: give the plan entry `"rejected": "reason"`, and `paint`, `finish` and `pack` leave it out. Its master moves to `history/` with a `-rejected` note.
-- **Animated textures wait.** 182 game, mod and Coppermine textures animate through an `.mcmeta` (lanterns, fire, fluids, some machines). One square master would freeze their frames, so `paint` skips them and `pack` leaves them to the game. Following the lab, their profile will paint one master from the first frame and carry each frame's light changes across from the game's own frames, keeping the `.mcmeta` timing exactly. A flame that moves is painted as one sheet of registered frames.
+- **Animated textures are painted as frame sheets, or not at all.** Textures that animate through an `.mcmeta` (lanterns, fire, fluids, some machines) would freeze as one square master. So only those in `FRAME_SHEETS` are painted, each as one sheet of registered frames keeping the `.mcmeta` timing: water, fire, the nether portal and `plans/animated.json`. Every other animated texture keeps the game's frames, and `pack` leaves it to the game.
 - **See it in game.** Flat masters hid both cogwheel failures; McBotty's pack scene showed them at once.
 
 ## Editions
 
 `pack OUT --size N` writes a resource pack folder at N pixels per block. Textures keep their proportion to the game's own, so a 32-pixel atlas is twice an ordinary face. Repeating textures are shrunk with wrap-around, so they stay seamless at every size. Sizes up to 128 get light sharpening.
+
+### Rebuilding from GitHub
+
+GitHub is the reference for a build, never a local ZIP. A build is named by:
+- a commit or tag on the pack branch, such as `copper-canvas-test-27`;
+- the asset snapshot holding its masters: the `assets/copper-canvas` branches (#584), whose `manifest/snapshot-000N.json` lists every master with its SHA-256.
+
+To rebuild, check out the commit, point `COPPER_CANVAS` at a library holding that snapshot's masters, and run `pack`:
+
+```powershell
+$env:COPPER_CANVAS = "path\to\library"
+py -3 scripts/copper_canvas.py pack OUT --size 64 --name "Test 27" --zip Copper-and-Canvas-64x-Test-27.zip
+```
+
+The rebuilt ZIP's own hash will differ from anyone else's, because each entry carries the time its file was written. That doesn't matter: the same commit and masters give the same textures. To check two builds, compare their contents with `compare BEFORE AFTER`, not their ZIP hashes.
+
+Build every edition from a committed state, with no painting running against the library at the same time. A size started mid-paint picks up whatever masters exist at that moment. The Test 27 editions were built that way, so they don't match each other.
+
+### Sizes and hardware
+
+Test 28 (`f59803ec`, snapshot 4), loaded alone in the modpack on an AMD Radeon RX 7600M XT, whose largest texture is 16,384 pixels a side:
+
+| Edition | ZIP | Textures | In the game |
+|---|---|---|---|
+| 16× | 11.6 MB | 3,854 | not loaded; its atlas is a sixteenth of 64×'s |
+| 32× | 33.9 MB | 4,355 | not loaded; its atlas is a quarter of 64×'s |
+| 64× | 108.6 MB | 4,355 | loads; block atlas 8,192 × 4,096 |
+| 128× | 336.6 MB | 4,355 | loads; block atlas 16,384 × 8,192, the card's limit |
+| 256× | 1,097 MB | 4,355 | **doesn't load:** "Unable to fit" while stitching the block atlas |
+| 512× | not built | | would need about 1.77 Gpx for the block atlas alone |
+
+- **16×** leaves the interface and its font to the game (498 textures and 3 font sheets), so its audit reports them missing; that's expected.
+- **256× crashes the modpack at startup.** The game drops the pack and reloads, but the mods (Create, Coppermine, Iris and Sodium) fail that second load and the game closes. It clears the pack list as it goes, so the next launch comes up without packs. Picking the pack from the menu in a running game may fall back without the crash; that hasn't been tried.
+- **Larger editions would need modular overlays**, so a player loads a chosen subset (blocks alone, say) at 256×.
+
+Evidence: `docs/evidence/504-editions-test-28`.
 
 ## Costs
 

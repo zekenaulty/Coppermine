@@ -1,0 +1,62 @@
+{
+  "asset": "minecraft:item/clock_02",
+  "name": "Clock 02",
+  "family": "items.goods",
+  "materials": [
+    "gold",
+    "brass",
+    "iron"
+  ],
+  "identity": "A round pocket clock icon with a golden rim and a blue clock face, shown front-on as a single inventory item. It has a centered black hub, a yellow hand cluster, and a small stem or mount peeking from the top and bottom edges of the round casing.",
+  "art_direction": {
+    "composition": "Paint it as a compact circular medallion with a thick warm metal bezel, a bright face, and a simple central spindle holding the hands. Keep the silhouette perfectly round and readable, with the tiny top and bottom mount details intact.",
+    "palette": "Rich buttery gold, warm amber shadows, vivid cobalt-blue face areas, a bright yellow hand, and a small black central accent. Use crisp contrast and a few saturated highlights to make the icon feel polished and mechanical.",
+    "details": "The face is mostly blue with one lighter vertical band and a bold yellow hand crossing near the center, plus a black square-like hub on the left side of the dial area. The rim is a stepped gold ring with darker brown edging and small protrusions at top and bottom.",
+    "character": "A decorative, dependable clockwork charm: clean, bright, and a little toy-like, but still mechanical and precise.",
+    "surface_finish": "Give the metal rim a hand-polished shine with slightly darker recesses, while the dial stays flatter and more graphic.",
+    "markings": "Keep the hands and hub simple and iconic; do not add numbers, ticks, or extra dial details."
+  },
+  "preserve": [
+    "Circular clock silhouette.",
+    "Gold outer casing with small top and bottom protrusions.",
+    "Blue face with a central hand assembly.",
+    "Black hub area near the center-left of the dial.",
+    "Single item icon viewed straight on."
+  ],
+  "avoid": [
+    "Adding numerals, tick marks, or ornate clockwork parts not present in the sprite.",
+    "Turning it into a wall clock, pocket watch with chain, or any non-circular object.",
+    "Introducing a see-through glass cover or extra apertures."
+  ],
+  "faces": {
+    "minecraft:item/clock_02": {
+      "part": "front icon",
+      "direction": "A circular gold-framed clock face with a blue dial, a black central hub area, and a bright yellow hand set against the round bezel. The sprite shows small attached protrusions at the top and bottom of the casing, with no text or numerals."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The exact function of the top and bottom protrusions is unclear; keep them as small attached mounts rather than defining them as specific hardware."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "fc0397896fefd6650232b4410397f10c23cc53404763170c064aaaaef6ab93cd",
+    "suggested_materials": [
+      "enamel"
+    ],
+    "generated": {
+      "family": "8142ae713c28a08935652aaa62d5eb50946115cd67cc060f8a40bb7a3c0d728c",
+      "materials": "03d2e830871752aca5da90d80ae2320e49acb8c43e0c1a959bc8d356242a8941",
+      "identity": "24dccc7f79b42c24977166e1556d85d6d3e30bea93c7332d9dba9d5632e5ccc3",
+      "art_direction": "00f1b784f72357c5e16aff3a1c21c7cced5e79ded895ccb2bd742821e298f35a",
+      "preserve": "2dc092f09dadfa626111ddf1062eeac9e6f0bf9287cb700158e3f85556219919",
+      "avoid": "6cc5de7bec598fdff7b3fdc5ea78369a5370c8a22a378763a03700094b6e3edb",
+      "faces": "0e260ecec1d2e2a3518cf4409e666c31b159652293901ff2cb53bc9cd48e55c1",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "64663c2ec578e2a872e5beaf752c9fd574925ed3195529331012df70addf94a2"
+    }
+  }
+}

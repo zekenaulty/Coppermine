@@ -1,0 +1,57 @@
+{
+  "asset": "minecraft:item/wind_charge",
+  "name": "Wind Charge",
+  "family": "items.goods",
+  "materials": [
+    "glass",
+    "ice"
+  ],
+  "identity": "A compact wind charge orb, a small pale spinning gust core with a soft cloudy centre and a rounded four-lobed silhouette. It reads as a floating burst rather than a solid machine part, with no visible opening or hardware.",
+  "art_direction": {
+    "composition": "Paint it as a tiny swirling pressure knot: a brighter central puff wrapped by faceted pale lobes that spiral outward in a rounded pinwheel shape. Keep the form compact and airy, with the silhouette doing most of the recognition.",
+    "palette": "Cool white, silver-grey, and faint blue-lilac shadows, with a slightly brighter icy highlight near the upper edge. Use only gentle tonal steps so the object feels crisp and light against the transparent background.",
+    "details": "Keep the edges soft but clearly segmented into layered gust curls, with a small central voidless knot and broader rounded masses around it. The shading should suggest motion and air pressure without adding sparks, flame, or mechanical parts.",
+    "character": "Light, brisk, and airy, like a compressed burst of cold wind held in a tidy orb.",
+    "readability": "Preserve the compact rounded silhouette and the layered spiral feel so it remains instantly legible as a wind charge in inventory.",
+    "surface_treatment": "Use smooth translucent-like planes and quiet internal gradients, avoiding hard facets that would make it feel like a gem."
+  },
+  "preserve": [
+    "Small floating orb-like silhouette.",
+    "Pale central mass surrounded by four main rounded lobes.",
+    "Soft spiral/gust impression with no openings, handle, or frame.",
+    "Transparent background and compact inventory-icon scale."
+  ],
+  "avoid": [
+    "Do not add straps, metal fittings, runes, or a container shape.",
+    "Do not turn it into a cloud bank, snowball, crystal, or flame."
+  ],
+  "faces": {
+    "minecraft:item/wind_charge": {
+      "part": "full icon",
+      "direction": "A compact pale gust orb with a brighter cloudy centre, wrapped by rounded grey-white lobes that curl around it in a pinwheel-like spiral."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "5b017a9c82bc390acb5c4fd68bb6aaa6e22059bf15f5644535e2f2f6ea1c00a3",
+    "suggested_materials": [
+      "mist"
+    ],
+    "generated": {
+      "family": "8142ae713c28a08935652aaa62d5eb50946115cd67cc060f8a40bb7a3c0d728c",
+      "materials": "5837779fce5fe5d54a64175d32ef6753f7fc69528c41d80e5644a1dd056d1ee7",
+      "identity": "723199d091e1dd4fecdadef6b1ecc646fe3319378326c2b721ac7200785b3fb1",
+      "art_direction": "ca220004d2f8de4879bb5b7064037318cff7f01270b52b289ca7a7515747f875",
+      "preserve": "2c61b146c111067423f06e52d5bb38366589813df31c4d77408801b8c4aa1053",
+      "avoid": "d6aae70c350d94bab469a057c6400e77dcf3834c4b7c3a7c0c4414c6da9464bf",
+      "faces": "0d2e8bedcf9003818f7dc8b4ad4dd47000dc851b7d6ec5236c3fddb8d3150075",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

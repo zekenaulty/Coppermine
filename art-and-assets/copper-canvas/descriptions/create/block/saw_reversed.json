@@ -1,0 +1,55 @@
+{
+  "asset": "create:block/saw_reversed",
+  "name": "Saw Reversed",
+  "family": "items.tools",
+  "materials": [
+    "iron"
+  ],
+  "identity": "A reversed saw head: a compact metal blade with a pale central body and stepped teeth along the lower edge, floating on transparency. It reads as a tool component rather than a handle, with the long edge angled slightly and the tooth line forming the recognisable saw silhouette.",
+  "art_direction": {
+    "composition": "A small, flat saw blade with crisp stepped notches and a brighter central highlight, shaped to feel thin and sharp rather than bulky. The form is asymmetric, with the cutting edge emphasized and the rest kept spare and mechanical.",
+    "palette": "Cool grey iron with near-white highlights, soft graphite shadows, and a little warm neutrality in the midtones; overall subdued and industrial.",
+    "details": "Paint the blade as polished worked iron with a clean reflective strip through the middle, darker edging at overlaps, and a few tiny worn chips along the tooth line. Keep the empty pixels around the blade fully transparent and let the silhouette stay compact and legible at inventory scale.",
+    "character": "Precise, utilitarian, and slightly austere, like a well-kept workshop cutting tool made for clockwork machinery.",
+    "finish": "Use sharp angular facets and thin broken contour strokes to suggest a hard metal edge without adding extra fittings.",
+    "readability": "Keep the stepped teeth and the reversed orientation obvious at a glance, with no added background or grip."
+  },
+  "preserve": [
+    "One small saw head only, with no handle or extra attachments.",
+    "The reversed orientation and compact asymmetric silhouette.",
+    "The stepped cutting teeth and the pale central blade body.",
+    "Transparent empty space surrounding the tool."
+  ],
+  "avoid": [
+    "Adding wood, straps, screws, or a visible handle.",
+    "Turning it into a full saw or a different kind of blade.",
+    "Backgrounds, labels, borders, or any filled-in backdrop."
+  ],
+  "faces": {
+    "create:block/saw_reversed": {
+      "part": "entire saw head",
+      "direction": "A compact iron blade sprite with a pale central mass, darker grey edge shaping, and a row of stepped teeth along the lower cutting side; the rest is transparent empty space."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "6a73f72bf3fa7269e34799aa8de8ed8ec1843083f861343df1746321b0a23828",
+    "suggested_materials": [],
+    "generated": {
+      "family": "1dc3bb4c3611f87f2cc2b447a9844fdf7dea7005da1d7eb0a3de11d7afb17c55",
+      "materials": "856432cc663923a7e5e5abc4d782bd6060925d6329e1c77787faa31ba9388e6d",
+      "identity": "462559091ac81fedc70d4c61319c412c852f469e7127bfb379e91e622f6819d8",
+      "art_direction": "52427dc301c22dbd6b1b257d746a9bd32fb747d4c77089e0de730137358b4c2f",
+      "preserve": "3f1d3737989d6678f552bab813f4f7f76244d7dce1e5f0c206576be1b8aab46c",
+      "avoid": "f91ff2abfd7297a3dd1b6e3e70b65b0e60ff14f50e37f0601385b67337f36bbd",
+      "faces": "0b712ee3cb6b206a6c6dec838f193be03ddeea84da6991824c31e75574ca868c",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

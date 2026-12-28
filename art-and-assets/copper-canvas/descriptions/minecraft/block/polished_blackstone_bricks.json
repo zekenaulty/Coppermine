@@ -1,0 +1,57 @@
+{
+  "asset": "minecraft:block/polished_blackstone_bricks",
+  "name": "Polished Blackstone Bricks",
+  "family": "architecture.masonry",
+  "materials": [
+    "slate",
+    "stone_brick"
+  ],
+  "identity": "A polished blackstone brick block, a solid masonry cube with no openings or fittings. Its single texture is shared across all six faces and reads as a dark, roughly rectangular brick pattern.",
+  "art_direction": {
+    "composition": "Paint it as a tightly fitted field of dark stone bricks with staggered joints and irregular block sizes, keeping the surface flat and legible from any side. The overall silhouette stays a plain cube, with the brick pattern carrying all of the visual structure.",
+    "palette": "Deep charcoal, smoky violet-black, and cool slate-grey with restrained muted highlights on a few brick edges.",
+    "details": "Use crisp mortar lines, chipped corners, and slightly varied brick faces to suggest polished but heavy masonry. Keep the surface even and repeating, with only small tonal shifts and no decorative emblem or inset panel.",
+    "character": "Sturdy, austere, and ancient-looking, with a cold engineered heft rather than a glossy shine.",
+    "surface_rhythm": "Let the bricks alternate in size and offset just enough to avoid a grid, while still reading as a deliberate repeating masonry pattern.",
+    "lighting": "Use soft edge highlights on a few upper brick lips and darker joints in the recesses, with no directional shadow story."
+  },
+  "preserve": [
+    "Solid cube silhouette with the same brick texture on every face.",
+    "Dark polished blackstone brick pattern with staggered rectangular bricks and visible joints.",
+    "No openings, cutouts, hardware, or separate parts."
+  ],
+  "avoid": [
+    "Bright color accents or warm stone tones.",
+    "Smooth monolithic slabs that erase the brick pattern.",
+    "Any cracks large enough to read as damage or ruin."
+  ],
+  "faces": {
+    "minecraft:block/polished_blackstone_bricks": {
+      "part": "entire block surface",
+      "direction": "A dark masonry field of staggered polished blackstone bricks, each face showing uneven rectangular blocks with thin joints and a few softened chipped edges; no openings, fire, glass, or hardware."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "6c00c5650fd0a3a14e85ac4c057425ef61a3d77fdda3916fe21a48b22cb00a83",
+    "suggested_materials": [
+      "polished_blackstone"
+    ],
+    "generated": {
+      "family": "87b90911a81fefaedf4db215bb65e87d301d5122c4a7e013a3279aef77b72022",
+      "materials": "fb79867e74db0a5317811e3377ede34d78ce2a609579890c3d999bc346785f97",
+      "identity": "521805c3f951c6401b58d51f30d98ff90aee3364da9498265b024f7dbff82a8e",
+      "art_direction": "0d4e0bc6261f5b2e63283e7a1c7bc08f9ae0331456816d96d3c91edd60e41a32",
+      "preserve": "e9835c0e206e59831e287cc4792bdee3764b4722eac0ccfbf9ce3152ba922efc",
+      "avoid": "3d5dadbc749584bc9878f0e441d8b8419c4d69cc8a0b3c23d8d17415cbdcbfa9",
+      "faces": "05db388c3872099b7d1127a5bcc85e60dd6734b14cd4ed374f0b87677192bd36",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

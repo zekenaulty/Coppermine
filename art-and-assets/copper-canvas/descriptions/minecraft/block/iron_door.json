@@ -1,0 +1,64 @@
+{
+  "asset": "minecraft:block/iron_door",
+  "name": "Iron Door",
+  "family": "architecture.metal",
+  "materials": [
+    "iron",
+    "andesite_alloy"
+  ],
+  "identity": "A two-block iron door with a plain industrial leaf, split into a lower half and upper half, each keeping the same centered rectangular panel layout and the door’s thin frame. The upper half includes the small window openings, while the lower half is solid paneling with no openings or handle added.",
+  "art_direction": {
+    "composition": "Paint it as a flat wrought metal door with crisp square panel divisions, a narrow perimeter frame, and the same heavy vertical alignment across both halves. Keep the silhouette simple and upright, with the top texture reading as the upper door leaf and the bottom texture as the lower leaf.",
+    "palette": "Cool rolled iron in pale grey and graphite tones, with soft silvery wear on edges and darker seams in the joints. Use restrained contrast so the rectangular cutouts and frame read clearly without becoming ornate.",
+    "details": "The upper texture shows two square window openings near the top and the smaller panel grid below them; the openings should read as dark voids or clear cutouts, not painted panes. The lower texture shows matching rectangular panel geometry without any opening, with the center structure continuing the same industrial rhythm.",
+    "character": "Plain, sturdy, and utilitarian, like a factory door made for a clockwork workshop rather than a decorative house entrance. It should feel cold, precise, and dependable, with just enough edge wear to suggest frequent use.",
+    "surface_treatment": "Use flat metallic planes with subtle hammered variation and narrow darker joints, keeping the geometry crisp and readable at a glance.",
+    "state_clarity": "Preserve the distinction between the open upper cutouts and the solid lower half so the door state remains instantly recognizable."
+  },
+  "preserve": [
+    "Two-block vertical door composed of separate top and bottom textures.",
+    "Upper half has two square window openings; lower half has no openings.",
+    "Centered rectangular panel layout and slim outer frame.",
+    "Metal door silhouette and straight orthographic alignment."
+  ],
+  "avoid": [
+    "Do not add hinges, handles, locks, bolts, or extra brackets that the sprite does not show.",
+    "Do not turn the openings into glass panes or grillework.",
+    "Do not introduce wood grain, decorative engraving, or bevels that would change the plain iron read."
+  ],
+  "faces": {
+    "minecraft:block/iron_door_bottom": {
+      "part": "lower door half",
+      "direction": "A flat iron panel with a pale grey frame around four inset rectangles, all solid and closed, with darker vertical edge bands and a simple central cross-like division. The sprite reads as the bottom leaf with no openings, only quiet metal planes and narrow seams."
+    },
+    "minecraft:block/iron_door_top": {
+      "part": "upper door half",
+      "direction": "A matching iron panel with two square openings near the upper row, shown as dark cutouts inside the pale frame, and the same inset rectangles continuing below. The sprite keeps the top leaf’s window positions and frame layout, with no added glass or hardware."
+    },
+    "minecraft:item/iron_door": {
+      "part": "inventory icon",
+      "direction": "A front-on miniature of the door with the same pale iron frame, two square upper openings, and lower solid panels stacked beneath. The icon preserves the tall two-part silhouette and the clean rectangular panel pattern, with a simple read even on a transparent background."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "1eb39c4c0ca92d06488f0dfedb051bb18b6d5919b5dd2b6d4eb26970f476c831",
+    "suggested_materials": [],
+    "generated": {
+      "family": "23e1e3d8a77796d09f8c1cee376379cdc5aad19d13283131117c67701db738ed",
+      "materials": "532011347486758a892b74f17f00dddc2c4f1b1d62e70d1899d34f61bfa848d5",
+      "identity": "6c486df55b92150df32379997b8bf0e6c5ce427c05668875366a22119a59d8f8",
+      "art_direction": "8b8d5ad3ab678c18d49fe646f1bdb0f29a319cab153356093ec8acc6f6962e7a",
+      "preserve": "c2e435b044bd98e4d920fa46602831e5fefdd3593436a78ebd9ce8ecafe4121a",
+      "avoid": "a4d457776e809ce868282fd665dead058d4a3e4ce5f79444eb223545ad6539fc",
+      "faces": "ada46ae5e93b3fbdf7dae239e7e4440fdb5c38af8d9ca85e90266d6bae57569d",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

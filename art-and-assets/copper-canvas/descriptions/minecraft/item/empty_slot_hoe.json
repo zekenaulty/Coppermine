@@ -1,0 +1,57 @@
+{
+  "asset": "minecraft:item/empty_slot_hoe",
+  "name": "Empty Slot Hoe",
+  "family": "items.tools",
+  "materials": [
+    "forged_iron"
+  ],
+  "identity": "A small hoe-shaped item icon with a bright magenta transparent background, showing a dark grey, pixel-stepped hoe head and short handle angled from lower left toward upper right. The silhouette is simple and readable as a hoe, with no extra fittings, holes, or decorative parts.",
+  "art_direction": {
+    "composition": "Keep the icon sparse and centered, with the hoe form built from chunky angular pixels and a single dark metal tone. Let the shape read clearly at inventory scale, with only minimal highlight and shadow separation along the head and shaft.",
+    "palette": "Use a strong neon-magenta transparency field with a dark graphite or iron-grey tool shape, plus tiny lighter worn edges for contrast. The overall read should feel stark, crisp, and game-like rather than naturalistic.",
+    "details": "Paint the head as a compact hooked block of metal with stepped corners, and keep the shaft short and plain with no added grip wrapping. The form should feel like a stylized empty hoe slot marker rather than a full realistic implement.",
+    "character": "Utilitarian, icon-like, and slightly austere, with a clockwork-world precision that still stays instantly recognizable.",
+    "edge_treatment": "Use clean pixel edges and a few selective brighter edge pixels to suggest worn metal on the outer corners.",
+    "silhouette": "Preserve the diagonal hoe silhouette and the compact top head proportion exactly, since that is what players will read first."
+  },
+  "preserve": [
+    "Hoe-shaped item icon with a diagonal orientation from lower left to upper right.",
+    "Single compact head and short handle, with no extra attachments or openings.",
+    "Transparent background keyed to bright magenta in the source sprite."
+  ],
+  "avoid": [
+    "Adding wood grain, straps, or a detailed tool grip.",
+    "Turning it into a full-sized hoe or changing the simple slot-icon silhouette."
+  ],
+  "faces": {
+    "minecraft:item/empty_slot_hoe": {
+      "part": "inventory icon silhouette",
+      "direction": "A tiny stepped hoe form made of dark iron-grey pixels, with a blocky hooked head near the upper right and a short diagonal shaft leading down toward the lower left. The surrounding field is flat bright magenta transparency, with no other objects or markings. "
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The magenta background may be a transparency key rather than intended visible color, so keep it as the empty field unless the pack uses it as a deliberate placeholder tone."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "c4c2b5c6e0ecbc61d9701967a24965146eb29378078f2d6a1aa6005c77c7756e",
+    "suggested_materials": [
+      "magenta_transparent_void"
+    ],
+    "generated": {
+      "family": "1dc3bb4c3611f87f2cc2b447a9844fdf7dea7005da1d7eb0a3de11d7afb17c55",
+      "materials": "2dd9c795d65e460a202a8f58d60957f0708873dcd517ee8baac110e85fc2bfe5",
+      "identity": "df4a1ab06045a678b38e0419b55fe606a03bf11065f34ea789ed34d3fe6e48d9",
+      "art_direction": "420ba007797a35032820b63fee5bb01b087978c138584c2f95e5e453a4be8f2f",
+      "preserve": "34135e353bc70f7be8c71443516ff8d18f3f395111567646272849c0e2f97cae",
+      "avoid": "b130542952d183dd999c8c64b096262d4e1999e00ebd1f74d278c8b6334045c1",
+      "faces": "c3e45280caf76f1eddca4fba0a8058787434d985329d0c657410c2f48cfa33b2",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "21bffba0663547f7c361ac0d5f042fd12ef599a3ffa7723b1ff90c5fd5e9ddd7"
+    }
+  }
+}

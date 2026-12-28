@@ -1,0 +1,64 @@
+{
+  "asset": "minecraft:block/slime_block",
+  "name": "Slime Block",
+  "family": "terrain.soil",
+  "materials": [
+    "organic",
+    "glass"
+  ],
+  "identity": "A cubic slime block: a single translucent gel cube with the same face texture wrapped on every side, reading as one soft, springy mass. Its silhouette must stay perfectly square and blocky, with no seams, openings, or attached parts.",
+  "art_direction": {
+    "composition": "Paint it as a dense but yielding gel slab with rounded internal bulges and soft suspended swirls, keeping the surface flat enough to tile cleanly. Use a simple, even block-face design that repeats across all six sides without changing the cube's silhouette.",
+    "palette": "Muted pinkish mauve and dusty lilac with slightly darker mauve shadows, pale milky highlights, and a faint translucent sheen. Keep the tone soft, cool, and saturated just enough to feel gelatinous rather than rocky or cloth-like.",
+    "details": "Show a smooth jelly surface with cloudy internal patches, gentle unevenness, and a few soft darker blotches that suggest depth inside the block. Preserve the readable translucent feel, but avoid any bubbles, faces, symbols, or hard edges.",
+    "character": "Soft, buoyant, and slightly uncanny, like a clockwork alchemist's gel ingredient contained in a neat geometric cube.",
+    "surface": "Keep the texture airy and semi-clear, with subtle layered haze and no repeating motif that would look like a pattern.",
+    "lighting": "Use small internal highlights and restrained contact shadows only; do not create a glow or halo outside the block."
+  },
+  "preserve": [
+    "Perfect cube silhouette",
+    "Same texture on all six faces",
+    "No openings, fittings, or separate components",
+    "Translucent slime-like read",
+    "Soft irregular internal patches and cloudy depth"
+  ],
+  "avoid": [
+    "Hard stone cracks",
+    "Fabric weave",
+    "Wood grain",
+    "Metal rivets or seams",
+    "Cartoon eyes, faces, or symbols",
+    "Strong edge bevels"
+  ],
+  "faces": {
+    "minecraft:block/slime_block": {
+      "part": "entire cube face",
+      "direction": "A full-face gel panel with a soft translucent mauve field, cloudy inner swirls, and a few darker amorphous patches drifting beneath the surface; no openings or frame, just a smooth slime mass filling the square."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "Whether the original sprite intends a slightly greener cast than the image suggests."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "86205bb85e1faa6e25f29a8ef9820296ee56914014410a50fd603e33a9b2edd4",
+    "suggested_materials": [
+      "slime"
+    ],
+    "generated": {
+      "family": "117ed0fb8f54d5f97e062c0ec44acddb84a4f9d2d3d0f55b84d130f6113f814e",
+      "materials": "d730af2458698a0a2d6120553e82b83bf16335811750484ca6534c19bc8b240f",
+      "identity": "efa30b1faa02a808d9721e7d43d0beb25ac10cff76463226ba6561511cd96862",
+      "art_direction": "63711edb533ade62031c731f72efc548c584b96b20c0b5ec04a9225db3f5a922",
+      "preserve": "428d13aad3f6b56db93baa82283680910d205dc7005ba28a5200297b210fed96",
+      "avoid": "493a611b4853f2aa541b27fa9e3b29632157ff779e83eab2c4fa2fdcd41d47c5",
+      "faces": "71ce4c193dfa064abff592ea8af5eb26cb61483c4392d3ed06f2ed8012b3e9d0",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "2ad922060528fd7e09521a4de5fadb45917d32f3b3b53bb89233a93973708d24"
+    }
+  }
+}

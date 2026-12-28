@@ -1,0 +1,56 @@
+{
+  "asset": "minecraft:block/destroy_stage_1",
+  "name": "Destroy Stage 1",
+  "family": "effects.overlay",
+  "materials": [
+    "stone"
+  ],
+  "identity": "A sparse stage-1 block damage overlay made of a few broken crack marks on transparent magenta placeholder space. It is not a physical object; only the damage lines and their positions matter.",
+  "art_direction": {
+    "composition": "Three short fracture segments sit near the center-left, stepping diagonally downward with one tiny offset branch, leaving most of the sprite empty. The marks are thin, angular, and isolated so the overlay reads as light early cracking rather than a full web.",
+    "palette": "Use dark graphite and cool grey crack strokes with a faint lighter edge on one side for readable depth, while the transparent background remains empty. Keep the marks stark and minimal, with no glow or texture field.",
+    "details": "Paint only the crack marks themselves, with crisp broken edges and small blocky turns. The lines should feel like a first chip in stone, sparse and uneven, with no border, no frame, and no extra debris.",
+    "character": "Quiet, utilitarian, and barely started: a small injury mark that suggests the surface has just begun to fracture.",
+    "readability": "Keep the cracks easy to recognize at a glance, with each segment separated by a little air.",
+    "style": "Use the pack's inked angular language, but make the overlay very light and restrained."
+  },
+  "preserve": [
+    "Transparent empty background around the marks.",
+    "Only the crack fragments shown, in the same positions and overall diagonal arrangement.",
+    "Early damage readability: sparse, isolated fracture segments rather than a dense web."
+  ],
+  "avoid": [
+    "Any solid object silhouette or surrounding material.",
+    "Extra cracks, dust, chips, glow, or corner border.",
+    "Treating the image as a full block face or a scene."
+  ],
+  "faces": {
+    "minecraft:block/destroy_stage_1": {
+      "part": "damage marks",
+      "direction": "A few short, blocky fracture strokes near the center-left, arranged as a small diagonal chain with one slight offset segment and no surrounding fill. The sprite is otherwise empty transparent space, so only the cracks themselves should be painted."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "a8044151c4233df5b326eb7d8123239083878f8bd946e8800e7bfc7251578e1d",
+    "suggested_materials": [
+      "None"
+    ],
+    "generated": {
+      "family": "cdf8029dbf584b6200a824c8edf254fcf0668eb1da350fb4df05a9d22d11487d",
+      "materials": "055ef6a5030cff1d5ab2e6a20bebad1cbc2e59179318e9d5b78d9f1140ac1360",
+      "identity": "1b40c9d04dbce06956d102326de051d8840a4b614118d9249410037feb8ec4e7",
+      "art_direction": "7abb7ed9f73f3accfe082f0516b61657f48ee681b990bfb7c818a5bc1856f2b1",
+      "preserve": "b4a0ae5456f8bbb4bc54cb423a04a80a6622ff959bbcdf4b75e6531a6b2e1daf",
+      "avoid": "65441e2d35c933a3ad2f08dbf74cc3e424b746f746fac07de44dbcc451416247",
+      "faces": "e6398eb8af0c74d2de950418453900813e7a4e7fc40a768948dba8cca995c6e7",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

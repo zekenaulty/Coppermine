@@ -1,0 +1,61 @@
+{
+  "asset": "minecraft:entity/fox/fox",
+  "name": "Fox",
+  "family": "creatures.beasts",
+  "materials": [
+    "organic",
+    "feathers"
+  ],
+  "identity": "A fox creature skin with a long bushy tail, two pointed ears, a blocky head with pale muzzle and dark nose, a compact body, and four legs combined in the usual paired UV layout.",
+  "art_direction": {
+    "composition": "Paint the fox as a warm, angular woodland animal with strong orange surfaces, pale cream underparts, and dark ear tips and paws. Keep the silhouette readable and lively, with crisp face markings and a fluffy tail tip.",
+    "palette": "Coppery orange, burnt orange, pale cream, and deep near-black accents, with gentle shading and a few soft midtone transitions.",
+    "details": "Emphasise the fox’s plush fur using short directional strokes and clean patch boundaries, while keeping the muzzle, ear tips, tail tip, and leg ends distinct. Use chunky form shadows under the head, along the body edge, and where the tail meets the torso.",
+    "character": "Alert, quick, and sly, with a snug winter-fur feel and a tidy, illustrated naturalist style.",
+    "fur_treatment": "Keep the fur stylised rather than hyperreal, with readable clumps and edge darkening at overlaps.",
+    "face_marking": "Make the pale muzzle a clear central mask feature, with the dark nose and eye area strongly anchored for recognition.",
+    "tail": "Give the tail a full, plush mass with a bright pale tip and darker underside."
+  },
+  "preserve": [
+    "Long tail placed as a separate box with a pale tip.",
+    "Two upright ears with dark outer tips and pale inner accents.",
+    "Blocky head with a pale muzzle and dark nose.",
+    "Compact body with warm orange coat and lighter underside.",
+    "Paired leg layout, with front and hind legs combined per side as the original skin packs them.",
+    "No added accessories, openings, or markings beyond the fox’s natural fur pattern."
+  ],
+  "avoid": [
+    "Do not flatten the tail into a simple stripe; keep it voluminous and fox-like.",
+    "Do not add collars, harnesses, scars, or decorative patterns.",
+    "Do not change the fox into a different species or posture."
+  ],
+  "faces": {
+    "minecraft:entity/fox/fox": {
+      "part": "tail",
+      "direction": "A bushy tail section in layered orange fur, darker along the base and underside, with a pale cream tip and a soft taper at the end. By part: tail: The tail is a full fluffy fox tail, orange on most of its length with a pale cream tip and darker shading near the base; right ear: The right ear is a small pointed furred ear with dark outer edges, orange sides, and a pale inner patch; left ear: The left ear is a matching pointed furred ear with the same dark, orange, and pale ear pattern; head: The head is a blocky fox head with warm orange fur and a pale muzzle area, shaped for a sharp fox profile; body: The body is a compact fox torso in bright orange fur with a lighter underside and subtle side shading; nose: The nose is the muzzle front, pale cream with a small dark nose tip and slight mouth shadow; left front leg + left hind leg: The left-side legs are paired dark-orange furred limbs, simplified into a narrow vertical set with paw-end darkening; right front leg + right hind leg: The right-side legs are paired dark-orange furred limbs, matching the left side with compact lower paw shading."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "4411a4ea4bd9e2c2fb09655a2feb819861defd38ff779dc610852a650686dac2",
+    "suggested_materials": [
+      "fur"
+    ],
+    "generated": {
+      "family": "a4d1af5678d290dd9740c18ac9340239288fc545c1303b06f291c5569d5febd5",
+      "materials": "917b646b25ed789b9126d7c2489e338f03c57e1ff6a294b4a25b338b0c534024",
+      "identity": "2b883ab6df3cc15e428a0b72ab3434fbe1963484a74634de4aa82346a48995c1",
+      "art_direction": "a841ce085f7cd02625e7022c7db2fb2b95b9b21562882660f13a14b351439004",
+      "preserve": "59aece099f208076b707ed4a287df65725e060fc42083d91e3a705e35d2ceae5",
+      "avoid": "8f8db2f13231463e3955893b82fa22b80927093f2413a66f6eebcf3a1b61f912",
+      "faces": "0d181c27d1bc5e5571695223c7a93d17af1ec7b54c56576f25592675cd9f61c7",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

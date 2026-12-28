@@ -1,0 +1,55 @@
+{
+  "asset": "minecraft:entity/strider/strider",
+  "name": "Strider",
+  "family": "creatures.monsters",
+  "materials": [
+    "skin"
+  ],
+  "identity": "Strider creature skin, with a broad squat body and two slim legs, plus three paired rows of pale bristles running down the back and sides.",
+  "art_direction": {
+    "composition": "Paint the body as a blocky, heavily shaded lava-creature hide with a rounded torso and distinct limb segments, keeping the creature’s familiar silhouette and the bristle placements exactly where they are. Use only the creature’s skin surfaces; the empty atlas spaces stay empty.",
+    "palette": "Deep ember reds and maroons with darker brown-red shadow planes, plus pale cream and tan bristles touched by a faint warm pink tint.",
+    "details": "Make the hide look dry, leathery and heat-worn, with bold angular shadow shapes under the belly and around the joints, and small lighter specks or pits that suggest a rough volcanic texture. The bristles should read as short stiff tufts, lightly banded and slightly uneven, not feathery.",
+    "character": "A tough, furnace-dwelling mount with a grim, singed look and a simple readable shape at a distance.",
+    "surface_mood": "Keep the body planes broad and matte, with only a few bright hot highlights and no glossy slime.",
+    "bristles": "Let the three bristle rows feel sparse and bony, alternating pale cream and tan with tiny warm-red accents near the roots."
+  },
+  "preserve": [
+    "Broad central body mass with the same top and side contours.",
+    "Two separate legs in the same positions and proportions.",
+    "Three paired bristle rows placed along the upper body, middle body, and lower body.",
+    "No added straps, harnesses, eyes, mouth parts or extra appendages."
+  ],
+  "avoid": [
+    "Do not turn the body into armor, stone, or metal.",
+    "Do not add flames, smoke, glow spill or lava openings.",
+    "Do not change the creature’s silhouette or bristle count."
+  ],
+  "faces": {
+    "minecraft:entity/strider/strider": {
+      "part": "body",
+      "direction": "A full body skin for the torso and head mass, wrapped in mottled maroon hide with darker underside shading, brighter ember-red planes on the upper surfaces, and small rough speckles and seam-like tonal breaks across the hide. By part: body: The torso and head mass, painted as rough ember-red hide with dark maroon shadow blocks and a heat-worn, leathery finish; right leg: The right walking leg, a narrow sturdy limb in the same dark red-brown hide with deeper shadow on the inside edge; left top bristle + right top bristle: The upper paired bristles, short pale tufts with cream and tan banding, thin but still visibly chunky; left middle bristle + right middle bristle: The middle paired bristles, slightly warmer and dimmer tufts that stay sparse and lightly streaked; left leg: The left walking leg, matching the right in shape and material, with compact shading and a darkened lower section; left bottom bristle + right bottom bristle: The lowest paired bristles, the sparsest tuft row, painted in pale cream and tan with tiny warm accents."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "851d1bf592be8c086118f719f18993c54bd239e61aad6ba80a5791b352d5e14e",
+    "suggested_materials": [],
+    "generated": {
+      "family": "e5f8ce66c0d19993ab67e25ae679d3c9b92c2316490b7370b577fd016e8489f1",
+      "materials": "d1d5235f42ff53844612aa045e14c96e88a6d782ae06ac0612bb68a453030335",
+      "identity": "ab05b4f7869c05c2ee326fa11b2a7da27f68dfc0b41c2e82ad95bfa360dfc767",
+      "art_direction": "8aa4cd976c19397db20ae71270694b975ab6e4375520795d59501e55e96220a8",
+      "preserve": "fdaecfe30ce02e1d14b3946bc32bf6b9feb18b56fc263e68c66fd60777e4d308",
+      "avoid": "a807f60f61854f7347f1c281c30987d88fae7d2052bc88f0b1c39b288e390168",
+      "faces": "9a645f3108eb1e316e54a95d6dbb28172363fd07c14eed0f25514227ae20b3b2",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

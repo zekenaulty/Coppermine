@@ -1,0 +1,58 @@
+{
+  "asset": "minecraft:entity/parrot/parrot_grey",
+  "name": "Parrot Grey",
+  "family": "creatures.beasts",
+  "materials": [
+    "feathers",
+    "organic",
+    "skin"
+  ],
+  "identity": "Grey parrot creature skin with separate head, beak, body, wings, tail, crest feather and legs laid out in the standard unfolded bird model.",
+  "art_direction": {
+    "composition": "Keep the parrot’s recognisable grey plumage, yellow facial accents, black beak and pinkish feet in the same box layout and proportions. Paint the parts with clear edge separations and simple form shading, leaving the wing overlay sparse as the original does.",
+    "palette": "Soft cool greys with bright yellow facial patches, black beak pieces and a muted pink for the feet. Use lighter grey highlights on the crown and wings, with darker grey in overlaps and undercuts.",
+    "details": "The head is a rounded grey bird head with a yellow face band and dark eye marks, while the beak is split into two small black segments. The body is a blocky grey torso with pale grey wing faces, a grey tail, a tiny yellow crest feather piece, and small pink legs.",
+    "character": "A compact, alert grey parrot with a calm but lively tropical-bird silhouette, rendered plainly and readably for gameplay.",
+    "surface_finish": "Use soft feather-like shading rather than hard mechanical contrast, but keep the geometry crisp and boxy.",
+    "readability": "Make the yellow facial areas and black beak stand out clearly from the grey body at a glance."
+  },
+  "preserve": [
+    "Standard parrot skin layout with separate head, body, wings, tail, crest feather and legs.",
+    "Black two-part beak placed on the face, not merged into the head.",
+    "Yellow facial patch and crest accent on the head.",
+    "Grey body, grey tail, pale grey wing panels and pink feet.",
+    "Sparse 25% feather overlay only where the original provides it."
+  ],
+  "avoid": [
+    "Adding any extra ornaments, stripes, harnesses or environment details.",
+    "Turning the beak or feet into different colours or materials.",
+    "Filling the transparent overlay regions beyond the original painted feather pieces."
+  ],
+  "faces": {
+    "minecraft:entity/parrot/parrot_grey": {
+      "part": "head",
+      "direction": "The head box shows the grey parrot’s face and crown, with a bright yellow facial patch, pale grey feathering and a small dark eye mark; the beak connection stays distinct at the front. By part: head2: The rear crown and top of the head, painted as pale grey feathers with a yellow accent patch; tail: The tail feathers, a compact grey fan with layered light and medium greys; head: The main head and face, with grey plumage, yellow facial markings and the dark eye area; beak1: The upper beak, a small black hooked beak segment; beak2: The lower beak, a solid black beak segment beneath the upper one; body: The torso and chest, a rounded block of grey feathers with gentle shading; left wing + right wing: Both folded wings, painted as pale grey feather panels with darker overlap shadows; feather: The small crest feather overlay, a narrow yellow tuft on transparent pixels; left leg + right leg: Both legs and feet, shown as small muted pink bird feet and shanks."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "2848a25927a868cc4c649408e742ed90676c3fbca6d7d658ce98a3784cd16085",
+    "suggested_materials": [],
+    "generated": {
+      "family": "a4d1af5678d290dd9740c18ac9340239288fc545c1303b06f291c5569d5febd5",
+      "materials": "c4b87ea6c282a16a7fa4eb93da93ed38c4f185925f3d3fb0fb6482adbeb75ef0",
+      "identity": "4eb868aaa47cee1a2daaf41be62af6af2f6934fddc43557c905e0cadc757ecd4",
+      "art_direction": "43757176999b4e405b5a42ac13ae0f34d3fd8faee8840f3a8717caad2698b0be",
+      "preserve": "4606559bab363d31009a096bb3a87f5b1a847e5c07debb96082f8913235a7872",
+      "avoid": "c4fd431cc50968207534b8256b0c38d942bb351c852f1b317fff565d118f9f82",
+      "faces": "9250bd5910a24a23a8e39748df33e4aae8f7470545004831def4561c8aa079c0",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

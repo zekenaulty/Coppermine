@@ -1,0 +1,62 @@
+{
+  "asset": "minecraft:item/snout_armor_trim_smithing_template",
+  "name": "Smithing Template",
+  "family": "items.goods",
+  "materials": [
+    "iron",
+    "crystal",
+    "slate"
+  ],
+  "identity": "A small smithing template item, shown as a single dark patterned plate with an inset teal motif and a cutout-like pale center shape. It reads as the snout armor trim template icon, not a tool or container, with one compact silhouette and no moving parts.",
+  "art_direction": {
+    "composition": "A compact irregular tablet, slightly wider than tall, with dark faceted edging and a central inset motif that steps diagonally across the face. The design should feel like a crafted template plate with clean pixel contours and a single layered emblem rather than a scene.",
+    "palette": "Deep charcoal and slate greys with a bright cyan-teal accent and small cool highlights. Keep the colors restrained, crisp, and high contrast against the transparent background.",
+    "details": "Paint the object as a flat inventory icon with an armored, cut-metal feel: dark outer mass, a lighter grey inner form, and a narrow vertical teal insert near the left-center. Preserve the asymmetrical notch-like silhouette and the slightly offset upper bulge that makes it recognizable as a template.",
+    "character": "Precise, arcane, and workshop-made, like a stamped master pattern for a mechanical trim. It should feel sturdy and rare, with a cold technical glow in the accent only.",
+    "finish": "Use sharp ink contours and a few broken highlight strokes on the edges, with restrained shading grouped into two or three small shadow shapes.",
+    "accent": "Let the teal inset read as glassy crystal or enamel, cleanly embedded in the darker body rather than floating on top."
+  },
+  "preserve": [
+    "Single inventory item with transparent background.",
+    "Asymmetrical dark plate silhouette with the same overall proportions.",
+    "Central bright teal inset and lighter inner shape in the same positions.",
+    "No added tools, handles, text, borders, or extra symbols."
+  ],
+  "avoid": [
+    "Do not make it look like a book, gem, key, or weapon.",
+    "Do not add any new openings, ports, or mechanical fittings.",
+    "Do not copy the source pixels exactly or introduce repeated ornament.",
+    "Do not turn the teal area into a full border or make the object symmetrical."
+  ],
+  "faces": {
+    "minecraft:item/snout_armor_trim_smithing_template": {
+      "part": "inventory icon",
+      "direction": "A compact dark template plate with an irregular stepped silhouette, a lighter inner mass, and a small vertical teal inset near the left-center. The surface should look like layered metal or stone-metal with crisp edges and no background."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The exact material of the item’s body is ambiguous; it can read as dark iron, slate, or a coated alloy as long as the icon remains compact and trim-template-like."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "7a997a1589c560f84ae7eef106488b4eb8173d02c2dfb1e26f63dadffe349b3a",
+    "suggested_materials": [
+      "dark_coated_alloy"
+    ],
+    "generated": {
+      "family": "8142ae713c28a08935652aaa62d5eb50946115cd67cc060f8a40bb7a3c0d728c",
+      "materials": "c7e3049e51f65abac9d5c0b5584b39c9954932153e6aeb1d3616f9dbcee55caf",
+      "identity": "dd392bed7b46bbbb5c4bac285e59c826ec790ac64045cac2054e2c29af643b76",
+      "art_direction": "598bae5e56f524e65dab75ffd404ece0787eaeb9c1244707e8e7870f73962022",
+      "preserve": "b1165cf3f88d998cad27152fed6e24dc86c2a3d851aa0a59bf6dfeaedce23c2b",
+      "avoid": "0c979b1191bfad235e3e11ccee7c7897eb2aea960945d9a574740f0cfb4f121b",
+      "faces": "c9841d3363b89a98e62b8fe17dfaf22d2aeff853194259fecf3e391ffdc5efb4",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "18a15c26afbf778a41b2b0dfc80db6cad3a66bb5ff59eed45b57d7376c9c8eab"
+    }
+  }
+}

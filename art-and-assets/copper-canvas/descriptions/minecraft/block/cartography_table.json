@@ -1,0 +1,73 @@
+{
+  "asset": "minecraft:block/cartography_table",
+  "name": "Cartography Table",
+  "family": "architecture.furnishing",
+  "materials": [
+    "honey_oak",
+    "brass",
+    "paper"
+  ],
+  "identity": "A cartography table: a low wooden workstation with plank-clad sides and a top that carries mapmaking tools. One side has a small drawer-like panel with a pale brass pull, while another face shows the paper map board and a little tool inset near the upper edge.",
+  "art_direction": {
+    "composition": "Paint it as a compact, sturdy workbench with broad dark boards, clean vertical plank rhythm on the sides, and a busier top that reads as a practical map desk. Keep the silhouette blocky and low, with the decorative tools tucked into the top corners and the front-facing work surface centered.",
+    "palette": "Deep brown timber with honey-oak warmth, muted brass highlights, cream paper, and a few restrained red-green-blue tool accents on the top. Overall it should feel warm, utilitarian, and slightly scholarly rather than ornate.",
+    "details": "Use strong plank grain and darker joint lines on the sides, with the top holding the map surface and small inset fittings as separate painted shapes. Keep the tool icons crisp and compact, with the paper area lighter than the surrounding wood and the brass pull reading as a tiny bright accent.",
+    "character": "A practical atlas-maker’s bench, sturdy but tidy, with a craftsman’s calm order and a faintly academic air.",
+    "top_mood": "Make the top feel like a well-used mapping surface, with the paper section bright and the surrounding wood darker and worn by hand contact.",
+    "side_rhythm": "Let the side planks read as evenly spaced boards, with subtle variation between boards instead of a repeating wallpaper look."
+  },
+  "preserve": [
+    "Low rectangular table silhouette.",
+    "Top surface shows the mapmaking parts, including the pale paper panel and the small tool inset.",
+    "One side includes a small drawer-like panel with a brass pull.",
+    "The object reads as a cartography table at a glance."
+  ],
+  "avoid": [
+    "Adding extra drawers, legs, shelves, or openings not shown in the sprite.",
+    "Turning the top tools into separate floating objects or changing their position.",
+    "Introducing perspective, scene elements, labels, or ornamental trim beyond the original layout."
+  ],
+  "faces": {
+    "minecraft:block/cartography_table_side1": {
+      "part": "first side panel",
+      "direction": "A dark wooden side of vertical boards with a small pale brass pull set near the upper left, and a narrow lighter accent tucked at the top corner. The rest is mostly uninterrupted timber grain with a few darker joints."
+    },
+    "minecraft:block/cartography_table_side2": {
+      "part": "second side panel",
+      "direction": "A plank-clad side with the same dark wood body, but a centered small drawer-like brass panel and a pale inset above it suggesting the table’s working storage. The upper corner carries the tiny colored tool mark, kept compact against the wood."
+    },
+    "minecraft:block/cartography_table_side3": {
+      "part": "third side panel",
+      "direction": "A plain timber side made of broad vertical planks with no openings, just subtle grain shifts and darker seams between boards. It should feel like the quieter companion face to the busier sides."
+    },
+    "minecraft:block/cartography_table_top": {
+      "part": "top surface",
+      "direction": "The tabletop shows the mapmaking layout: a pale paper map board with a cream field and a tiny red mark, plus a smaller tool area with grey and red details near one corner. The surrounding wood is dark plank timber, and the top reads as a flat working surface with no opening through it."
+    }
+  },
+  "shared": [
+    "minecraft:block/dark_oak_planks"
+  ],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "98a141b215084ae5d7d47869476e60f229500ca10b605c1489aa42776caa59f2",
+    "suggested_materials": [
+      "vellum"
+    ],
+    "generated": {
+      "family": "17837a35074f38e88a6859f21b9b105f5018f21b9c7dc14030f62dc2ee160480",
+      "materials": "6ea6180b978c2a41f7256985c74ba14034fa49fbe2fc2dd43f6a9340b9c8a97d",
+      "identity": "3a2d393d3fcfb77380cd94bd2d3d03fe53b87dc86dccaa35b664210f74860448",
+      "art_direction": "22985621f9f8d829b0a5540a5250586aebdcc309bf5ccb9352c7b366469b98fd",
+      "preserve": "00c7e43b3366fd7fdd4a5760512bbae1459b1290278b1f306f552d31f38ba779",
+      "avoid": "ae5bbb15c4cd6948882570a9458a98cc470ba59902a2e1c29c00313a78c3cb33",
+      "faces": "67093956398100b0e0092d37ab23d33ba1ccc0f9f85a8fee3fed568d103288d4",
+      "shared": "1b8c1b0db5180677c897315e324e7bdabdd0cf494eb5cc6ba484f01e16764944",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

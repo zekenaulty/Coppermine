@@ -1,0 +1,58 @@
+{
+  "asset": "create:item/schematic",
+  "name": "Schematic",
+  "family": "items.goods",
+  "materials": [
+    "paper",
+    "crystal"
+  ],
+  "identity": "A folded blueprint or schematic sheet, shown as a small diamond-shaped stack of paper with a darker central spine and pale layered corners. It reads as a portable Create planning item rather than a machine part.",
+  "art_direction": {
+    "composition": "Build it as a compact isometric paper stack with angular folded planes and a single dark vertical crease through the center. Keep the silhouette crisp and faceted, with the bright paper mass broken by a few cool blue-grey shadow planes and a thin pale highlight on the upper edges.",
+    "palette": "Cool blue-grey paper tones with pale lavender highlights, darker indigo folds, and a vivid magenta transparency background left untouched by the sprite. Let the paper feel clean, slightly glossy, and diagram-like rather than worn.",
+    "details": "Use broad flat shapes for the folded pages, with the central fold reading as the darkest seam and the corners stepping outward in layered tiers. Add only subtle paper thickness and edge separation; no text, symbols, or additional hardware.",
+    "character": "Neat, technical, and a little magical, like a planning document condensed into an icon. It should feel precise and lightweight, with the crispness of a workshop diagram.",
+    "shape_language": "Emphasize the diamond-like rotated square silhouette and the stacked page edges, so the item stays instantly legible at small size.",
+    "surface_treatment": "Paint the light faces with soft paper planes and the dark spine with a narrow inked fold, using gentle pigment variation rather than heavy texture."
+  },
+  "preserve": [
+    "Single item icon with no visible background elements.",
+    "Folded schematic stack silhouette with layered corners.",
+    "Dark central vertical crease/spine and lighter surrounding page planes.",
+    "Transparent magenta background outside the item shape."
+  ],
+  "avoid": [
+    "Any readable lettering, symbols, or map markings.",
+    "Mechanical parts, bindings, or metal fittings.",
+    "A flat rectangular sheet silhouette instead of the folded diamond form."
+  ],
+  "faces": {
+    "create:item/schematic": {
+      "part": "main icon",
+      "direction": "A compact folded paper stack in a rotated diamond silhouette, with a dark central crease and pale layered page corners stepping outward on all sides. The sprite shows only the schematic itself against transparent space, with no text or border."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "2385ab5539b7dbe6a831f66bd02dd5665b081086edb4dd83d6708ab8e17d79b1",
+    "suggested_materials": [
+      "parchment"
+    ],
+    "generated": {
+      "family": "8142ae713c28a08935652aaa62d5eb50946115cd67cc060f8a40bb7a3c0d728c",
+      "materials": "feea1048678278dcc8862188cda79885b5dfe97d30f7d2c8dc938b2af2df8e13",
+      "identity": "f5a7b17278c9f8f607a8186ed8301bc4113e5c1ba4b799441adcbf1339656127",
+      "art_direction": "fc9f0f0a3cc853d135d7dae9df1b930e3dbb12aa171735eac1a74fd84195fc77",
+      "preserve": "d94f95d7ee6ba787913cdb32227603a283ef196a054e338f3796dee08b373a7a",
+      "avoid": "87c68f451ba586c6c2c58b3ed6131b2fcd6d93bb66b26eb15f1bd4b01c9dafe5",
+      "faces": "177924cbefb5eb9d489bd8a9006a5ddf69407f949204c476bc3eb2bc05504c17",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

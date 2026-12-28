@@ -1,0 +1,59 @@
+{
+  "asset": "minecraft:block/lever",
+  "name": "Lever",
+  "family": "mechanisms.redstone",
+  "materials": [
+    "iron",
+    "andesite_alloy"
+  ],
+  "identity": "A small wall-mounted lever with a short vertical handle centered on the sprite and a tiny pale metal head at the top. The model region covers the whole lever shaft and knob in one narrow strip, with no separate base, socket, or visible opening.",
+  "art_direction": {
+    "composition": "Keep it as a compact, upright control with a slim handle and a slightly broader metal cap, readable at a glance against empty space. Give the shaft a simple mechanical build with a narrow silhouette and no added bulk.",
+    "palette": "Use cool grey iron with a pale alloy cap and subtle darker seam tones, keeping the handle modestly warm or worn only by contact shading. The overall impression should be restrained, utilitarian, and lightly weathered.",
+    "details": "Paint the shaft as a straight, rectangular rod with gentle faceting and a few worn edge highlights, darker through the middle and lighter at the edges. The top piece should feel like a small mounted metal fitting, slightly broader than the stem and clearly separate in tone.",
+    "character": "A plain clockwork toggle, sturdy and readable, like a workshop control rather than a decorative object. It should feel crisp, functional, and a little scuffed from use.",
+    "shadow": "Keep shadows to one or two small contact shapes where the cap meets the shaft and where the shaft narrows, with no cast shadow beyond the object.",
+    "surface": "Use broken ink strokes and tiny chips only on the metal edges, leaving the center planes clean and flat."
+  },
+  "preserve": [
+    "Single upright lever silhouette with the handle centered in the sprite.",
+    "A small pale head or cap at the top of the lever.",
+    "No additional base, bracket, hinge, button, or opening added.",
+    "Alpha cutout around the lever with empty space outside the object.",
+    "The object reads as a redstone lever in its on/off placement shape."
+  ],
+  "avoid": [
+    "Turning it into a switch plate, pedestal, or mounted box.",
+    "Adding wires, screws, labels, or a larger mechanism around it.",
+    "Making the shaft curved, bulbous, or ornate."
+  ],
+  "faces": {
+    "minecraft:block/lever": {
+      "part": "lever shaft and top cap",
+      "direction": "A narrow vertical metal strip with a small pale cap at the top, painted as a simple mounted control with the shaft filling the lower strip and the head slightly broader above it."
+    }
+  },
+  "shared": [
+    "minecraft:block/cobblestone"
+  ],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "b10bdb23424ad4c1ec0f5bd3db7515a629bb351a383840b35fbd236d3594a74d",
+    "suggested_materials": [],
+    "generated": {
+      "family": "7c055a1d8651cc24599ef889ba5934f9b584e8524a14e478f0828d4ecde09d06",
+      "materials": "532011347486758a892b74f17f00dddc2c4f1b1d62e70d1899d34f61bfa848d5",
+      "identity": "43e6dab9ea2624b36f4ded2e62378a04840543708ee7670be59b46cb2853a3d5",
+      "art_direction": "f3016f5f58e9b1f2ac63fc100ba157285db180640d07e3cf807efdb06f67b173",
+      "preserve": "876b386ad055d0692d14412a596a8ce01c57abfbe259f42dbeeb530388702f25",
+      "avoid": "46824cc6292d3d5e343cda4d854d3ab0a67dd2e6af52fb331247cef6eee00028",
+      "faces": "59d17ffc49297df36654b31a9043ca6f001ca63b987b65e8b098c2e4b0d2bbc0",
+      "shared": "853aee4a3ab28d29a3ffad3ef5f1095d82f159275843f3c30450875c3ee39069",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

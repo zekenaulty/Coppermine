@@ -1,0 +1,79 @@
+{
+  "asset": "minecraft:block/structure_block",
+  "name": "Structure Block",
+  "family": "mechanisms.redstone",
+  "materials": [
+    "andesite_alloy",
+    "crystal",
+    "iron",
+    "slate"
+  ],
+  "identity": "A cube-like command block with a dark frame, lilac-magenta face panels, and a distinct center emblem that changes by mode. The four textures are state variants of the same sealed block, with the corner variant simplifying the middle and the others swapping the central symbol.",
+  "art_direction": {
+    "composition": "Paint it as a compact engineered block with a deep charcoal border, inset lavender panels, and crisp geometric inset shapes arranged symmetrically around the center. Keep the silhouette square and sealed, with the mode only changing the middle emblem and the surrounding cross or ring motif.",
+    "palette": "Near-black charcoal, muted plum, dusty lilac, pale pink-lilac highlights, and small cool grey accents; the center reads from dark void to soft glowing stone depending on variant.",
+    "details": "Use hard-edged ink contours and a few chunky shadow planes, but keep the surface flat and clean rather than ornate. The textures should feel like a precision-made control module with glassy mineral tones and a slightly luminous core, while still staying clearly non-metallic and blocky.",
+    "character": "Quiet, technical, and arcane at once, like a sealed calibration core in a clockwork vault.",
+    "mode_variation": "Let the four variants differ mainly in the central mark: one with a dark circular void, one with a plain pale square, one with a cross-like split, and one with a soft glowing diamond or star shape.",
+    "surface_handling": "Keep the outer frame darker and heavier than the interior, with subtle bevels only at the border and a restrained hand-painted sheen on the lighter panels."
+  },
+  "preserve": [
+    "Square sealed block silhouette.",
+    "Thick dark outer frame on all sides.",
+    "Symmetrical inset face pattern centered on the block.",
+    "Each variant keeps the same overall layout and only changes the central emblem and its surrounding motif.",
+    "No openings, ports, hinges, or visible mechanisms."
+  ],
+  "avoid": [
+    "Any literal buttons, sockets, screens, vents, or handles.",
+    "Asymmetrical ornament, text, runes, or circuitry.",
+    "A transparent glass look or wood/plank construction."
+  ],
+  "faces": {
+    "minecraft:block/structure_block": {
+      "part": "base mode emblem",
+      "direction": "A dark central circle or void sits inside a pale lilac ring, all enclosed by a thick charcoal border and corner blocks. The inner squares and ring segments read as layered mineral panels rather than a hole."
+    },
+    "minecraft:block/structure_block_corner": {
+      "part": "corner mode emblem",
+      "direction": "A plain pale square core replaces the circular center, still framed by the same dark border and corner blocks. The middle is calmer and more solid, with the surrounding purple panels holding the same symmetrical layout."
+    },
+    "minecraft:block/structure_block_data": {
+      "part": "data mode emblem",
+      "direction": "A cross-shaped dark split runs through the center, dividing the lilac inner panels into four quadrants. The outer frame remains identical, so the variant reads as a technical state change rather than a new object."
+    },
+    "minecraft:block/structure_block_load": {
+      "part": "load mode emblem",
+      "direction": "A dark circular void returns to the middle, but the surrounding lilac ring is slightly more open and luminous. The square border and corner anchors stay fixed and heavy."
+    },
+    "minecraft:block/structure_block_save": {
+      "part": "save mode emblem",
+      "direction": "A bright soft diamond or star-like core glows at the center, surrounded by a pale lilac ring and the same dark enclosing frame. The emblem should feel fuller and more radiant than the other modes while keeping the same square structure."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The exact in-game shading logic of the corner variant’s border is ambiguous; keep it aligned to the same frame language as the other modes."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "e3c3de7d9a6359149da524b37296c3aec7cf4de033c9b23f3c7e7e7f9824a77f",
+    "suggested_materials": [
+      "lilac_crystal"
+    ],
+    "generated": {
+      "family": "61fc734af76956d332587ffa16d1e4a9541cfec0fa2f5eff9505e5b03370f584",
+      "materials": "2dfacdfa015fc7effaf57b22428a47082bce02ba5b068d29be692604e7a86148",
+      "identity": "b32d3a4ca4b36d2882685a7d9c4eb25cbf1f35d0c1cb0676fc37c679e25ae999",
+      "art_direction": "1d8cd8ca04e9df2f2c68a86ca3a04f83de64ade1feaaa3f2001c722c35889958",
+      "preserve": "ff533c7786207a6650c363a5a7e1f177f270f759aca3dcb513742ddbc117a71e",
+      "avoid": "ffe2abc7d9417cbd0fea1294a19cde7e007e62c67e4c105e213b8ecb8b77517a",
+      "faces": "2eab94b991de9bfe4e2076f535902c99f6f890305a0ab581d1816f89ba80a5fb",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "f6f115fce569d58a9ec94f6cc579a62e7b966bb82b3dedd6d9cde3a4003934f5"
+    }
+  }
+}

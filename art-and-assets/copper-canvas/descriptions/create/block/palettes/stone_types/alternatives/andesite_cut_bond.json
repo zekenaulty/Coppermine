@@ -1,0 +1,57 @@
+{
+  "asset": "create:block/palettes/stone_types/alternatives/andesite_cut_bond",
+  "name": "Andesite Cut Bond",
+  "family": "architecture.masonry",
+  "materials": [
+    "stone",
+    "andesite_alloy"
+  ],
+  "identity": "A cut-and-bonded andesite stone tile pattern used as a masonry texture, built from squared blocks with alternating long and short segments. It reads as a clean repeating bond with no openings, hardware, or separate parts.",
+  "art_direction": {
+    "composition": "Flat orthographic stonework made of interlocking rectangular slabs, with the bond pattern stepping around the tile edges so it tiles seamlessly. Keep the blocks crisp and regular, with only subtle shifts in shade between stones and dark joints between them.",
+    "palette": "Cool pale and medium greys with slight blue-green and warm grey variation, restrained and matte. Joints are a little darker, while faces stay softly lit and low contrast.",
+    "details": "Use broad chipped planes, thin mortar-like seams, and a few small mineral specks to give the stone a dressed but natural feel. The pattern should stay quiet and geometric, with no ornate carving or strong directional wear.",
+    "character": "Sturdy, utilitarian, and precise, like a machine-shop mason’s bond rendered in stone. It should feel engineered rather than rustic.",
+    "surface_rhythm": "Alternate larger cut blocks with narrower inserts so the bond has a measured, mechanical cadence.",
+    "shading": "Keep shadows confined to seams and overlaps, with only slight darker edging where one block steps over another."
+  },
+  "preserve": [
+    "A seamless repeating cut-stone bond pattern.",
+    "Rectangular stone segments arranged in alternating lengths.",
+    "Dark separations between blocks and no added openings or motifs."
+  ],
+  "avoid": [
+    "Rounded cobble shapes.",
+    "Random rubble or cracks dominating the tile.",
+    "Symbols, vents, panels, or any object-like detail."
+  ],
+  "faces": {
+    "create:block/palettes/stone_types/alternatives/andesite_cut_bond": {
+      "part": "entire tile",
+      "direction": "A repeating field of squared andesite cut blocks in a staggered bond, with alternating long horizontal slabs and shorter vertical inserts. The surface is matte, evenly lit, and separated by thin darker joints, with no openings or hardware."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "7ce25afba9a2bccc2fd6ca00e2a13db7bcae9588b556d9af9e45cc797be0ee88",
+    "suggested_materials": [
+      "andesite"
+    ],
+    "generated": {
+      "family": "87b90911a81fefaedf4db215bb65e87d301d5122c4a7e013a3279aef77b72022",
+      "materials": "c4ff997944dd8e9fae4f312473ef5373d941aa5cfd765aa6ccfdf3230e48f011",
+      "identity": "f453571eb5f7ce284c2fd22f3233cd43b1dbf765fba9da29556dbfe4eb6d243c",
+      "art_direction": "67e70019b5770030afa6de312c457faf1c00171b65a4ba73d71afefbfb5f8a54",
+      "preserve": "4d03cc534e1560f53c889a34c40f2f1f191d8026fd2bcc703925a202afa421d6",
+      "avoid": "0c015eb50659fdfccd75445ab379e298ccda140f33b770f6442c33eba9fd32af",
+      "faces": "302c48712de90bd5c5ec46bada5853bd35027a01412ea3b831f6e8f016c1254f",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

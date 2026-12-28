@@ -28,17 +28,20 @@ import io
 import json
 import os
 import sys
+import threading
 import time
+from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
 
 from PIL import Image
 
-from art import canvas
+from art import canvas, entity_uv
 from art.descriptions import CONTENT, Art, sha, words as plain
 import copper_canvas
 from copper_canvas import ART, DEFAULT_STYLE, Sources
 
 MODEL = "gpt-5.4-mini"
+DETAIL = "high"  # low detail misread small sprites: a round mechanism as square, timber as plate (#504)
 RATES = {"gpt-5.4-mini": (0.75e-6, 4.5e-6)}  # USD per input and output token, from OpenAI's model page, Dec 2026
 ESTIMATE = (6000, 1500)  # tokens in and out for one object, for dry-run estimates
 MAX_IMAGES = 10
@@ -59,18 +62,37 @@ the sprites show, and never put a detail that belongs to one face (an opening, a
 describe only what is particular to this object. Suggest a missing material in new_material_suggestions.
 - faces: one entry for each texture the object owns. Say concretely what its sprite shows: its parts, materials and \
 layout as they appear (for example "a riveted alloy frame around dark timber boards"), and whether it shows fire, glass \
-or an opening. Never write only "the side face" or "top face".
+or an opening. Never write only "the side face" or "top face". part names the piece in a few words ("top cap", \
+"lower door half", "inventory icon"); direction is the description of what the sprite shows. Neither lists the sides \
+(north, up) it is drawn on.
 - When a texture lists model_regions, it is an atlas: each rectangle is one flat surface of a 3D model, named by \
 its element and the faces it is drawn on. Say in its face direction what each region is as a physical part (for \
 example "the hub's end grain", "the side of a tooth bar") and how it should be painted. Never describe it as a \
 picture of the whole object.
+- When a texture lists model_boxes, it is a creature's skin: each box is one part of the 3D model (head, robe, \
+arm) unfolded into its six faces in Minecraft's box layout (u, v, width, height, depth in pixels). Its face direction \
+says what the skin shows on each part as the creature is seen. When it also lists layer_over, it is a layer drawn over \
+that base skin (clothes, a profession's gear, a rank badge): describe only the pieces this layer paints, never the \
+base's body, and say the rest stays empty. When it lists painted_to_match instead, it is NOT a layer: it is drawn on \
+its own (a pottery pattern is a whole clay panel, a chest's half is a whole half chest) and only shares the paint \
+of that texture; describe all of it, edge to edge, and never call it an overlay or say any of it stays empty. Every part in model_boxes is painted by this texture (its painted_share \
+and colours say how much and in what colours), so none of them is ever empty. Its face direction names every part \
+in model_boxes and what each one \
+shows (a hat AND a robe, never only the first), and creature_parts gives one entry for each of them saying what \
+that part shows; its part says which pieces they are. Choose materials only from what \
+the creature wears or is made of (cloth, leather, skin, flesh, hide, wool, feathers, bone, chitin), never from blocks.
+- A cut-out (a plant, vine, root, web or anything else drawn over empty pixels) is painted at sixty-four times the \
+sprite's size, and words such as thin, slender, airy, sparse, delicate or wispy come back as hair-fine threads covering \
+a fraction of the sprite. Describe its stems, strands, threads and leaves as broad and as many as the sprite draws \
+them, a stroke of one sprite pixel being a broad stroke, and say how much of the square they cover.
 - Put anything you are unsure of in uncertain.
 Keep every text field to one or two plain sentences."""
 
 
 def split(asset):
+    """(namespace, kind, name); a texture at the top of a mod's textures (Lootr's chest) has no kind."""
     namespace, rest = asset.split(":", 1)
-    kind, name = rest.split("/", 1)
+    kind, name = rest.split("/", 1) if "/" in rest else ("", rest)
     return namespace, kind, name
 
 
@@ -84,8 +106,11 @@ def faces_of(sources, asset):
     """The textures an object owns (named after it) and those it shares with other objects."""
     namespace, kind, name = split(asset)
     textures = sources.textures_of(f"{namespace}:{name}") if kind in ("block", "item") else {asset}
+    if not textures and sources.has(asset):
+        textures = {asset}  # a texture no block or item is named after is its own object
     stem = name.split("/")[-1]
-    own = sorted(t for t in textures if t.split("/")[-1] == stem or t.split("/")[-1].startswith(stem + "_"))
+    leaf = lambda t: t.split(":", 1)[-1].split("/")[-1]  # noqa: E731
+    own = sorted(t for t in textures if leaf(t) == stem or leaf(t).startswith(stem + "_"))
     return own, sorted(set(textures) - set(own))
 
 
@@ -93,6 +118,15 @@ def facts(sources, texture):
     image = sources.image(texture)
     found = {"texture": texture, "size": list(image.size), "alpha": image.getchannel("A").getextrema()[0] < 255,
              "animated": sources.read(texture, ".mcmeta") is not None, "biome_tint": copper_canvas.grey(image)}
+    if entity_uv.is_entity(texture):
+        # An entity skin: the game model's parts, each unfolded into six faces in Minecraft's box layout.
+        extras = entity_uv.plan_extras(texture, image.convert("RGBA"), entity_uv.load())
+        if extras:
+            found["model_boxes"] = [dict(part_colours(image, (u, v, w, h, d)), part=name, box_uv_whd=[u, v, w, h, d])
+                                    for name, u, v, w, h, d in extras["boxes"]]
+            if extras.get("anchors"):
+                # a trim drawn over a skin is a layer; a pattern or a chest's half only matches its anchor's paint
+                found["painted_to_match" if entity_uv.matches_only(texture) else "layer_over"] = extras["anchors"][0]
     regions = sources.regions(texture) if hasattr(sources, "regions") else []
     if regions:
         # The model's own map of the atlas: element names and the faces each rectangle is drawn on.
@@ -100,21 +134,50 @@ def facts(sources, texture):
     return found
 
 
-def picture(image, size=256):
+def part_colours(image, box):
+    """How much of one model box's faces the texture paints, and its three commonest colours (hex, by share), so a
+    describer reading a tiny atlas still knows what each part holds."""
+    from art.canvas_guides import box_faces
+    rgba = image.convert("RGBA")
+    counts, painted, total = {}, 0, 0
+    for _, x0, y0, x1, y1 in box_faces(*box):
+        if x0 >= rgba.width or y0 >= rgba.height:
+            continue  # a fin or foot that reaches past the texture's edge (the tropical fish): nothing to read there
+        for pixel in rgba.crop((x0, y0, min(x1, rgba.width), min(y1, rgba.height))).getdata():
+            total += 1
+            if pixel[3]:
+                painted += 1
+                key = tuple(c // 16 * 16 + 8 for c in pixel[:3])
+                counts[key] = counts.get(key, 0) + 1
+    top = sorted(counts.items(), key=lambda kv: -kv[1])[:3]
+    return {"painted_share": round(painted / max(1, total), 2),
+            "colours": [f"#{r:02x}{g:02x}{b:02x} {n / max(1, painted):.0%}" for (r, g, b), n in top]}
+
+
+def picture(image, size=256, backdrop_colour=(255, 0, 255)):
     image = image.convert("RGBA")
     scale = max(1, size // max(image.size))
     image = image.resize((image.width * scale, image.height * scale), Image.NEAREST)
-    backdrop = Image.new("RGBA", image.size, (255, 0, 255, 255))
+    backdrop = Image.new("RGBA", image.size, backdrop_colour + (255,))
     backdrop.alpha_composite(image)
     return canvas.png(backdrop.convert("RGB"))
 
 
-def schema(art, own):
+def schema(art, own, parts=None):
+    """The reply's JSON schema. PARTS, for a creature skin, lists its model's painted parts: each face then also
+    carries one 'shows' entry per part, so a layer's hat and robe are both described (#504)."""
     text = {"type": "string"}
     texts = {"type": "array", "items": text}
+    face = {"type": "object", "additionalProperties": False, "required": ["texture", "part", "direction"],
+            "properties": {"texture": {"type": "string", "enum": own}, "part": text, "direction": text}}
+    extra = {}
+    if parts:  # one required field per painted part, so none can be left undescribed
+        extra = {"creature_parts": {"type": "object", "additionalProperties": False, "required": list(parts),
+                                    "properties": {part: text for part in parts}}}
     return {"type": "object", "additionalProperties": False,
             "required": ["identity", "family", "materials", "composition", "palette", "details", "character",
-                         "extra_direction", "preserve", "avoid", "faces", "uncertain", "new_material_suggestions"],
+                         "extra_direction", "preserve", "avoid", "faces", "uncertain", "new_material_suggestions",
+                         *(["creature_parts"] if parts else [])],
             "properties": {
                 "identity": text, "family": {"type": "string", "enum": art.layer_ids("families")},
                 "materials": {"type": "array", "items": {"type": "string", "enum": art.layer_ids("materials")}},
@@ -123,9 +186,25 @@ def schema(art, own):
                     "type": "object", "additionalProperties": False, "required": ["aspect", "text"],
                     "properties": {"aspect": text, "text": text}}},
                 "preserve": texts, "avoid": texts, "uncertain": texts, "new_material_suggestions": texts,
-                "faces": {"type": "array", "items": {
-                    "type": "object", "additionalProperties": False, "required": ["texture", "part", "direction"],
-                    "properties": {"texture": {"type": "string", "enum": own}, "part": text, "direction": text}}}}}
+                "faces": {"type": "array", "items": face}, **extra}}
+
+
+def creature_line(owned):
+    """For a creature skin, the parts it paints, each with its painted share and colours: every one is described in
+    creature_parts. Empty for a block or item."""
+    boxes = [box for facts_ in owned for box in facts_.get("model_boxes", [])]
+    if not boxes:
+        return ""
+    listed = "; ".join(f"{b['part']} ({b['painted_share']:.0%} of its faces painted, mostly {', '.join(b['colours'])})"
+                       for b in boxes)
+    return (f"\nThis skin paints these parts of the creature, and each of them shows something, none is empty: {listed}. "
+            "In creature_parts, say for each one what it is (which garment, gear or body part) and how it looks.")
+
+
+def creature_parts(owned):
+    """The painted parts of a creature skin's model, in order, or None for a block or item."""
+    names = [box["part"] for facts_ in owned for box in facts_.get("model_boxes", [])]
+    return list(dict.fromkeys(names)) or None
 
 
 def gather(asset, sources, art, library, style_id):
@@ -142,7 +221,11 @@ def gather(asset, sources, art, library, style_id):
         if len(images) >= MAX_IMAGES:
             break
         role = "identity and layout" if texture in own else "context only: shared, described with another object"
-        images.append((f"original sprite of {texture} ({role})", picture(sources.image(texture))))
+        # A creature skin is mostly empty: on magenta its few pieces were read as magenta-violet (a blue washer's
+        # smock, #504), so it is shown on neutral grey.
+        backdrop = (128, 128, 128) if entity_uv.is_entity(texture) else (255, 0, 255)
+        images.append((f"original sprite of {texture} ({role}, empty pixels shown as "
+                       f"{'grey' if ':entity/' in texture else 'magenta'})", picture(sources.image(texture), backdrop_colour=backdrop)))
         master = library.master_path(texture)
         if texture in own and master.is_file() and len(images) < MAX_IMAGES:
             images.append((f"earlier Copper & Canvas painting of {texture} (comparison only)",
@@ -159,16 +242,17 @@ def gather(asset, sources, art, library, style_id):
               f"\n\nObject: {inputs['name']} ({asset}).\nTextures it owns: "
               + json.dumps(inputs["owned"]) + f"\nTextures it shares with other objects: {json.dumps(shared)}"
               + (f"\nMoving or separately drawn parts: {', '.join(partials)}" if partials else "")
+              + creature_line(inputs["owned"])
               + f"\n\n{labels}")
     return {"inputs": inputs, "inputs_sha256": sha(inputs), "prompt": prompt, "images": images,
-            "schema": schema(art, own), "own": own, "shared": shared}
+            "schema": schema(art, own, creature_parts(inputs["owned"])), "own": own, "shared": shared}
 
 
 def call(model, prompt, images, schema_, key, timeout=(15, 300)):
     """One text-only Responses request. Returns the parsed JSON and the usage."""
     import requests
     content = [{"type": "input_text", "text": prompt}] + [
-        {"type": "input_image", "detail": "low", "image_url": "data:image/png;base64," + base64.b64encode(data).decode()}
+        {"type": "input_image", "detail": DETAIL, "image_url": "data:image/png;base64," + base64.b64encode(data).decode()}
         for _, data in images]
     body = {"model": model, "input": [{"role": "user", "content": content}],
             "text": {"format": {"type": "json_schema", "name": "art_description", "strict": True, "schema": schema_}}}
@@ -196,7 +280,12 @@ def to_record(asset, out, request, art, model, style_id, name):
     faces = {}
     for texture in request["own"]:
         said = next((f for f in out["faces"] if f["texture"] == texture), {"part": "", "direction": ""})
-        faces[texture] = {"part": said["part"], "direction": said["direction"] or out["identity"]}
+        text = said["direction"] or out["identity"]
+        if out.get("creature_parts"):  # a creature skin: what each painted part of the model shows, in model order
+            shown = "; ".join(f"{part}: {shows.strip().rstrip('.')}" for part, shows in out["creature_parts"].items()
+                              if shows.strip())
+            text = f"{text.rstrip('.')}. By part: {shown}."
+        faces[texture] = {"part": said["part"], "direction": text}
     if family.get("kind") == "door":
         for texture in request["own"]:
             if texture.endswith("_top") and texture[:-4] + "_bottom" in faces:
@@ -245,20 +334,17 @@ def generate(args, art=None, sources=None, library=None, caller=call):
         raise SystemExit("Set OPENAI_API_KEY in the environment for description requests.")
     made, failed = 0, []
     library.root.mkdir(parents=True, exist_ok=True)  # before any paid call, so its ledger can always be written
-    for target in todo:
-        if made >= args.max_calls:
-            print(f"stop: --max-calls {args.max_calls} reached before {target}")
-            break
-        try:
-            request = gather(target, sources, art, library, args.style)
-            out, usage = caller(args.model, request["prompt"], request["images"], request["schema"], key)
-            made += 1
-            usd = cost(args.model, usage)
-            row = {"time": time.strftime("%Y-%m-%dT%H:%M:%S"), "kind": "text", "model": args.model,
-                   "usage": usage, "usd": round(usd, 5), "tags": {"describe": target}}
+    lock = threading.Lock()
+
+    def describe(target):
+        request = gather(target, sources, art, library, args.style)
+        out, usage = caller(args.model, request["prompt"], request["images"], request["schema"], key)
+        row = {"time": time.strftime("%Y-%m-%dT%H:%M:%S"), "kind": "text", "model": args.model,
+               "usage": usage, "usd": round(cost(args.model, usage), 5), "tags": {"describe": target}}
+        record = to_record(target, out, request, art, args.model, args.style, request["inputs"]["name"])
+        with lock:
             with (library.root / "ledger.jsonl").open("a", encoding="utf-8") as ledger:
                 ledger.write(json.dumps(row, sort_keys=True) + "\n")
-            record = to_record(target, out, request, art, args.model, args.style, request["inputs"]["name"])
             path = art.record_path(target)
             path.parent.mkdir(parents=True, exist_ok=True)
             if path.is_file():
@@ -269,10 +355,22 @@ def generate(args, art=None, sources=None, library=None, caller=call):
                                                            dump(record).splitlines(True), path.name, proposal.name))
             else:
                 path.write_text(dump(record), encoding="utf-8")
-                print(f"described {target} -> {path.relative_to(art.root).as_posix()}")
-        except Exception as exc:  # one failure never stops the others; a rerun resumes with what is missing
-            failed.append(target)
-            print(f"failed {target}: {type(exc).__name__}: {exc}")
+                print(f"described {target} -> {path.relative_to(art.root).as_posix()}", flush=True)
+
+    batch = todo[:args.max_calls]
+    for target in todo[args.max_calls:args.max_calls + 1]:
+        print(f"stop: --max-calls {args.max_calls} reached before {target}")
+    # Text requests wait on the network, so several run side by side; records and ledger lines are written one at a time.
+    with ThreadPoolExecutor(max_workers=max(1, getattr(args, "workers", 1))) as pool:
+        futures = {pool.submit(describe, target): target for target in batch}
+        for future in as_completed(futures):
+            target = futures[future]
+            try:
+                future.result()
+                made += 1
+            except Exception as exc:  # one failure never stops the others; a rerun resumes with what is missing
+                failed.append(target)
+                print(f"failed {target}: {type(exc).__name__}: {exc}", flush=True)
     print(f"{made} request(s); {len(failed)} failed{': ' + ', '.join(failed) if failed else ''}")
     return 1 if failed else 0
 
@@ -383,6 +481,7 @@ def main(argv=None):
     p.add_argument("--refresh", action="store_true", help="propose a new record beside an existing one")
     p.add_argument("--dry-run", action="store_true")
     p.add_argument("--max-calls", type=int, default=5)
+    p.add_argument("--workers", type=int, default=1, help="requests to run side by side")
     p.add_argument("--model", default=MODEL)
     p.add_argument("--style", default=DEFAULT_STYLE)
     p = sub.add_parser("accept")

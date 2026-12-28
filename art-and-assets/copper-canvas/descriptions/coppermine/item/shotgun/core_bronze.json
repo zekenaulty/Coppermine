@@ -1,0 +1,58 @@
+{
+  "asset": "coppermine:item/shotgun/core_bronze",
+  "name": "Core Bronze",
+  "family": "items.materials",
+  "materials": [
+    "copper",
+    "brass"
+  ],
+  "identity": "A small bronze core component for the shotgun, shown as a simple scattered cluster of bronze fragments rather than a full mechanism. It has no openings or moving parts; the sprite reads as a few separated pieces on transparent ground.",
+  "art_direction": {
+    "composition": "Paint it as three or four tiny angular bronze chips drifting diagonally across the canvas, each with a chunky faceted silhouette and a little warmed shine. Keep the spacing wide and the forms compact, so the item feels like a loose core shard set rather than a solid block.",
+    "palette": "Warm bronze and salmon copper with golden highlights, deep amber shadow planes, and a few darker seam accents. Keep the colors vivid but compact against transparency.",
+    "details": "Use crisp contour lines and small beveled faces to suggest machined metal, with the largest chip at lower left and two smaller chips rising toward upper right. Let each fragment carry a different bright edge so the whole sprite reads as a metallic scatter of core pieces.",
+    "character": "Precise, mechanical, and slightly precious, like a compact engineered inset of polished bronze. It should feel valuable and clockwork-made rather than raw ore.",
+    "silhouette": "Preserve the separated, floating arrangement of the fragments and their small, blocky angular profiles.",
+    "material_finish": "Give the pieces polished bronze contact faces with darker protected corners and only subtle wear."
+  },
+  "preserve": [
+    "Three distinct bronze fragments on transparent background.",
+    "Lower-left fragment is the largest and most vertical, with the others smaller and placed higher and farther right.",
+    "No extra parts, no frame, no text, no background shape."
+  ],
+  "avoid": [
+    "Do not turn it into a single ingot, coin, gear, or full weapon part.",
+    "Do not add holes, sockets, or markings not present in the sprite."
+  ],
+  "faces": {
+    "coppermine:item/shotgun/core_bronze": {
+      "part": "The lower-left fragment, a narrow vertical bronze chip with a short top nub and a longer stem below.",
+      "direction": "Render it as a faceted bronze shard with a bright left edge and a darker inner seam, keeping its small, upright silhouette."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "Whether the tiny pixel clusters are intended as separate shards or an abstract icon; treat them as small metallic fragments."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "f52f5f1327848a08131fedfc088b516c1351d91d026a1eb89813f53f97a523ad",
+    "suggested_materials": [
+      "bronze"
+    ],
+    "generated": {
+      "family": "e88d53dd0f2c744db39f1e1f78b4f431256ef1acdae1b6a531a5ed8beca21e29",
+      "materials": "784a9b955385827f2d6db28443e524312c2a51a3cb2d2617641d26459af831f8",
+      "identity": "6a60bf4f37b165db3af5ed46af858d8dfb912bee69dd318309109681db2ebd40",
+      "art_direction": "fa4c7491671f8dab4845a2ec98cd6ddeaeca83d8607d22525e36ce528341b5ea",
+      "preserve": "9161c284e77d74fa92a17a48f1d4c9727f8ddc40851983c51ad8451b7d674118",
+      "avoid": "094c7e1c667fd52fd1760600e4e0dd2d5705eb5fc5586984602fa96ed5a6cff6",
+      "faces": "dec01c34b9b22f1861dc7a5f07e96379933c28073d631c8b55cebb823adaa8b0",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "cb38f802477ece342b9f3236c0adcd3b5287098b5d76cdb51019194c7e3c6e2d"
+    }
+  }
+}

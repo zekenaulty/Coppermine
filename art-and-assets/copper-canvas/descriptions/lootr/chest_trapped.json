@@ -1,0 +1,57 @@
+{
+  "asset": "lootr:chest_trapped",
+  "name": "Chest Trapped",
+  "family": "architecture.models",
+  "materials": [
+    "honey_oak",
+    "gold"
+  ],
+  "identity": "A trapped chest, the familiar two-block storage box with a hinged lid, central latch, and the trapwire-triggered look of a dangerous container. The lid sits on top, the body below, and the front face keeps the lock centered so players read it as a trapped chest at a glance.",
+  "art_direction": {
+    "composition": "Paint it as a compact timber chest with a darker, more hazardous inset lock assembly and crisp banding around the lid and base. Keep the two-part chest silhouette and the central latch emphasis, but give the wood a richer clockwork-world finish with warm oak planks and metal trim.",
+    "palette": "A bright polished gold band frames every edge of the lid and body: that gold frame is how a player knows the chest still holds loot, so it stays bright, clean and unmistakable at a distance, against the pack's warm chest wood. A small dark-red mark on the latch shows it is trapped.",
+    "details": "Use thick contour lines at overlaps, with bold shadow blocks under the lid lip and around the base seams. Add fine grain, beveled edges, and a slightly mechanical, reinforced feel without changing the chest’s simple storage-block shape.",
+    "character": "A sturdy frontier chest with a tense, trap-ready personality: practical woodwork, bright metal danger, and a sense of hidden mechanisms inside an otherwise plain container.",
+    "finish": "Keep the surface cleanly painted and evenly lit, with modest wear only on corners, straps, and the latch.",
+    "mechanical_mood": "Make the metal fittings feel engineered and deliberate rather than ornate, as if the trap mechanism were built into the chest’s front hardware."
+  },
+  "preserve": [
+    "Two-block chest silhouette with lid on top and base below.",
+    "Central lock on the front face, kept prominent and readable.",
+    "Hinged upper half and solid lower storage body.",
+    "No new openings, side fittings, or extra hardware beyond the chest and its trap lock."
+  ],
+  "avoid": [
+    "Adding vents, extra drawers, side handles, or decorative motifs that alter the chest’s function.",
+    "Turning the lock into a separate box, knob, or padlock shape that breaks the vanilla chest read."
+  ],
+  "faces": {
+    "lootr:chest_trapped": {
+      "part": "lid assembly",
+      "direction": "A broad top lid in dark honey oak with a bright brass band crossing the front edge and corner accents, plus a central dark inset that implies the trap mechanism. The top reads as solid wood panels with strong seam lines and a little extra shine near the hardware. By part: lid: The lid is the upper chest shell, painted as honey-oak boards with dark seams and a reinforced brass-trim edge; lock: The lock is the central front trap fitting, a bright brass-and-iron mechanism inset into the chest face; bottom: The bottom is the main storage body, a solid plank-sided box in darker brown wood with clean panel lines."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "d362f69164be84ec1b37d42bfc6f466021b06d612e2b9234839c1604491f61fb",
+    "suggested_materials": [
+      "oak"
+    ],
+    "generated": {
+      "family": "ce3c7fe53f8ce5a9de11a0c8a7cecc39a27d88fd447c072d6413db182e3b8857",
+      "materials": "f0d13c1639dff4fa5d8daa0acac5f184d7da304e8474e33a213a5fa69e9e3492",
+      "identity": "412f092f19b5dd48e8980b4faad6f6a92cac60d9ef53170181d44c8c07986145",
+      "art_direction": "65dc5ba42d12ed89634f50468b263abbda14109f030c2d36df652200716ecade",
+      "preserve": "4c95c8a8ef393cee005ab0e5d5c02a2326edc8d7a31c5f54c791ce0c9d8b6088",
+      "avoid": "858d04934b74da693abff90d2ad66718b54487e7c76d4cb20c1843f7eb0c424d",
+      "faces": "d10d49cb0ab593d8a7db71a0b45966524ef6164975765779aa692d6eee1a4d0c",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

@@ -1,0 +1,59 @@
+{
+  "asset": "minecraft:item/netherite_pickaxe",
+  "name": "Netherite Pickaxe",
+  "family": "items.tools",
+  "materials": [
+    "forged_iron",
+    "stone",
+    "andesite_alloy"
+  ],
+  "identity": "A netherite pickaxe shown as a single diagonal inventory icon: a dark, chunky head with two angled prongs and a long handle slanting down-left to up-right. The silhouette and part placement must stay recognizable as a pickaxe, with the head at the upper-right and the shaft extending to the lower-left.",
+  "art_direction": {
+    "composition": "Keep the compact diagonal tool shape, with a heavy head, a short central neck, and a tapering handle. Paint it as a forged, heat-darkened mining tool with crisp facet breaks and a solid weighty profile.",
+    "palette": "Deep graphite and smoky charcoal with muted violet-black undertones, cooled by sparse silvery wear on edges and a few dim brown-grey midtones in the shaft. The overall read should be dark and industrial, with restrained highlights rather than bright shine.",
+    "details": "The head should feel forged and angular, with the outer rim and prongs clearly separated by dark overlap lines and small worn edge catches. The shaft is a straight dark handle with slight taper and minimal texture, while the lower-left tip and neck remain clean and readable.",
+    "character": "Sturdy, severe, and high-tier, like a premium excavation tool built for hard rock and hostile depths.",
+    "finish": "Use matte dark metal with tiny polished nicks on the cutting edges, not glossy chrome.",
+    "readability": "Preserve the broad head-to-handle contrast so the icon stays legible at small scale."
+  },
+  "preserve": [
+    "Diagonal pickaxe orientation.",
+    "Head in the upper-right and handle extending to the lower-left.",
+    "Two-pronged pickaxe silhouette with a central neck.",
+    "Single inventory icon with transparent background."
+  ],
+  "avoid": [
+    "Adding extra tools, straps, gems, runes, or decorative inlays.",
+    "Changing the silhouette into a shovel, axe, or hammer.",
+    "Making the handle look wooden or brightly colored."
+  ],
+  "faces": {
+    "minecraft:item/netherite_pickaxe": {
+      "part": "pickaxe icon",
+      "direction": "A diagonal pickaxe with a dark, blocky head in the upper-right, two angular prongs, and a long tapered handle running to the lower-left; the metal reads as layered dark forged surfaces with small bright edge wear and no extra fittings."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "087e7e3f2298e44bae190396df4070907a59311a454a51de10026fe28f47ffed",
+    "suggested_materials": [
+      "netherite"
+    ],
+    "generated": {
+      "family": "1dc3bb4c3611f87f2cc2b447a9844fdf7dea7005da1d7eb0a3de11d7afb17c55",
+      "materials": "801cf6fcd798e3edd746da4895c8ceeeed0f471b540643f2b7fe292efcde2e2f",
+      "identity": "ac0959d24fb87da6a9e6391026665fc7a377b0a6bc0c282cf4b17236c73845ce",
+      "art_direction": "e40ec42d3aa0ff0b6645e07ec349b65d04c48b5cf5736503678757860af772ed",
+      "preserve": "94663451914cb27617c232e2f643982e502ddfd6cc09c5f318c81852e3be9ec4",
+      "avoid": "e30d910885e0b18234e940da809c44a8dd6eb66d15fb356507923e3b1d0428f4",
+      "faces": "3a23f6a9a8d17733afdc2ea6dfdb635a43945af439856e21afe15999b6d889ca",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

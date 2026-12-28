@@ -1,0 +1,55 @@
+{
+  "asset": "minecraft:item/tropical_fish_bucket",
+  "name": "Bucket of Tropical Fish",
+  "family": "items.goods",
+  "materials": [
+    "iron",
+    "organic"
+  ],
+  "identity": "A metal bucket filled with a tropical fish, shown as a small inventory icon with the fish peeking above the rim. The bucket body is the main silhouette, with the fish visible inside the open top and no other attachments.",
+  "art_direction": {
+    "composition": "Front-facing compact bucket icon with a rounded metal pail body and a visible fish head and upper body rising from the opening. Keep the clear open top, the bucket’s side handle area, and the fish’s placement inside the rim.",
+    "palette": "Cool grey metal with a bright white highlight band, a blue fish body, peach-orange head, dark charcoal accents, and a small warm brown-orange accent near the top. Use crisp contrast between the pale bucket and the saturated fish.",
+    "details": "Paint the bucket as hammered iron with a bright vertical highlight on one side and a softer grey body on the other. The fish should read as a simplified tropical fish with a peach face, blue lower body, and a dark eye, cropped by the bucket rim.",
+    "character": "A neat, slightly chunky inventory icon with a playful contrast between utilitarian metal and vivid fish color. It should feel cheerful and readable at a glance.",
+    "lighting": "Keep the metal highlight clean and flat, with only small local shadows under the rim and around the fish’s overlap.",
+    "silhouette": "Preserve the squat bucket shape and the fish rising just above the top edge, so the object remains instantly recognisable."
+  },
+  "preserve": [
+    "Open bucket top with the fish emerging from inside it.",
+    "Rounded iron pail silhouette with a single visible side handle area and no extra fittings.",
+    "Fish placement and proportions relative to the bucket rim."
+  ],
+  "avoid": [
+    "Adding a lid, extra straps, or any ports/openings not present in the sprite.",
+    "Turning the fish into a full external figure outside the bucket.",
+    "Decorative patterns on the bucket or fish that change the object’s simple read."
+  ],
+  "faces": {
+    "minecraft:item/tropical_fish_bucket": {
+      "part": "inventory icon",
+      "direction": "A front-on pail with a bright pale metal body, darker grey side mass, and a white highlight strip down one side. The open top reveals a tropical fish with a peach head, blue lower body, and a dark eye peeking above the rim."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "13dd2fa6e86a7011e2153fd3c114856f517eaa8b108df0d279d9fc95345978d7",
+    "suggested_materials": [],
+    "generated": {
+      "family": "8142ae713c28a08935652aaa62d5eb50946115cd67cc060f8a40bb7a3c0d728c",
+      "materials": "d44efc40fe1d5c735e074d0e6177076730f2b4abb62313df2a44f51cdab7515f",
+      "identity": "43d8fa84354a926fb7fa5e040088fb5a4123348c6dd5e1a9dddc4e2f1798d857",
+      "art_direction": "4470be7ddce083627ec944d78f8feca1f85b148c239129e0897c22cbd7595cfe",
+      "preserve": "801ee2d4df042beaa706426918e183bbfd41d2ce953b8b97d7f2e4fea3de71a7",
+      "avoid": "0bd89f8df18e18b23eb08dda4502b6838c8d163c47213315e21df3676ded5c03",
+      "faces": "726201c0e27f687e85b300505786d9ca300dd949e51579bc069761d5194baf7d",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

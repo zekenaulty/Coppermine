@@ -1,0 +1,56 @@
+{
+  "asset": "create:block/copper_redstone_plate_powered",
+  "name": "Copper Redstone Plate Powered",
+  "family": "machinery.create",
+  "materials": [
+    "copper",
+    "redstone"
+  ],
+  "identity": "A powered copper redstone plate: a thin copper pressure plate with a bright red energized center, shown as a flat top view with a narrow lower rim band in the atlas. Its silhouette is a simple square plate, with the red power element centered and the copper body filling the rest.",
+  "art_direction": {
+    "composition": "Keep the plate as a clean, nearly full-square copper slab with a slightly darker central field and a small bright red powered inset or stripe in the middle. The lower atlas band should read as the thin wraparound edge seen from the side, matching the plate’s copper body and showing the powered red detail only where the original exposes it.",
+    "palette": "Salmon copper, warm peachy highlights, and a saturated deep red power accent, with small darker seams and gentle shadowing in the recesses.",
+    "details": "Paint the copper as a worn, hand-finished metal with soft faceted shading and subtle seam darkening rather than heavy grime. The powered red area should feel like an inset energy strip or contact patch, vivid but compact, not a glowing spill.",
+    "character": "Industrial and compact, like a neatly machined workshop plate that has just been charged. It should feel precise, sturdy, and slightly warm in tone.",
+    "lighting": "Use even illumination with only small contact shadows at the plate edges and around the central powered detail.",
+    "surface": "Let the copper surface show mild polished wear on the most touched areas, with darker protected corners and crisp edge definition."
+  },
+  "preserve": [
+    "Square pressure-plate silhouette.",
+    "Bright red powered element centered on the plate.",
+    "Thin lower rim/band texture for the plate’s side wrap.",
+    "No added holes, screws, ports, handles, or raised fittings."
+  ],
+  "avoid": [
+    "Do not turn it into a full machine block or add extra components.",
+    "Do not place the powered red detail off-center or extend it beyond the original marked area.",
+    "Do not add perspective, bevel-heavy 3D rendering, or a background."
+  ],
+  "faces": {
+    "create:block/copper_redstone_plate_powered": {
+      "part": "up, north / up, down, north, south, east, west",
+      "direction": "The main upward-facing plate surface and the narrow side-wrap band shown in the atlas."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "7b48231b56149f662baf1276051bb3a98b0d980a223ff3e8e2a3cdfc247e6824",
+    "suggested_materials": [],
+    "generated": {
+      "family": "61fc734af76956d332587ffa16d1e4a9541cfec0fa2f5eff9505e5b03370f584",
+      "materials": "8b8e9bd97694480aa89e6e1dafdd25396a2a3c515912bccc19806945a646e247",
+      "identity": "4e0fb0bb7f1b83e1637b89a63b0b6c75d58376cfbcd315ce31d8c1de6754e077",
+      "art_direction": "e7493c7c52aab88729efa9e7d914b6f3278b32a600ab4723c35bc99f3aaa7db4",
+      "preserve": "64fb917d99176fead857cc28fcb4ad5a956a1bd08411db193d4b35990555b405",
+      "avoid": "4618baee2a3de06acaa205025db7f68cc5c9acb973bdd712b857c7ee9829c25b",
+      "faces": "0b06df83e52a8ebb61aa6bde127d5a611c9f3a17d73f71a43d047a4f88f0ec3d",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "asset": "minecraft:block/terracotta",
+  "name": "Terracotta",
+  "family": "architecture.masonry",
+  "materials": [
+    "fired_clay"
+  ],
+  "identity": "A plain terracotta block with a single uninterrupted square face, evenly filled edge to edge with a warm clay colour and no carved features, seams, symbols or openings.",
+  "art_direction": {
+    "composition": "Keep it as a simple monolithic clay tile: flat, square, and visually quiet, with only subtle tonal variation and soft hand-painted grain.",
+    "palette": "Warm terracotta brown with muted sienna and clay-red shifts, gently mottled but still read as one solid block.",
+    "details": "Use a smooth matte surface with very faint speckling and broad, low-contrast pigment variation so the block feels fired and earthy rather than patterned. No joints, bevels, cracks, or decorative marks should appear.",
+    "character": "Plain utilitarian kiln-fired clay, sturdy and understated, meant to recede behind more detailed blocks.",
+    "surface_rhythm": "Keep the face nearly uniform, with only slight clouding and brush-like variation so it tiles cleanly."
+  },
+  "preserve": [
+    "A single full-coverage square texture with no visible openings, hardware, symbols, borders, or panel breaks.",
+    "The block must remain instantly recognisable as plain terracotta."
+  ],
+  "avoid": [
+    "Any seams, bricks, tiles, grooves, stamps, cracks, glaze, or carved ornament.",
+    "Any strong shading that suggests depth or separate faces."
+  ],
+  "faces": {
+    "minecraft:block/terracotta": {
+      "part": "entire block face",
+      "direction": "A flat uninterrupted terracotta surface filling the whole sprite, rendered as one quiet clay plane with only subtle mottling and soft tonal shifts; no opening or glass."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "ae9910177d59af76fcfc04b7fb94c3efae42844f2c1a9f74c790573b7dc127f8",
+    "suggested_materials": [],
+    "generated": {
+      "family": "87b90911a81fefaedf4db215bb65e87d301d5122c4a7e013a3279aef77b72022",
+      "materials": "f3f163973ee992972bdcbaca26f3e2b9fc2176e66498d13dbaba595bee65016b",
+      "identity": "6ad9f32f156d21addf5260e7921690ea06281ba0f99180601ce5151f085c145c",
+      "art_direction": "e1eff4f1617cb8b44d12098d666770dd365914b61284f035fbeda28a919ab5b5",
+      "preserve": "129f8f9cc756e04c538954458b08c3cf5dd809f7e76252391d907bcbb75650ce",
+      "avoid": "e4097a0a582b242078301999b3bf5c34dd33e446308b5e6d7ff9ff3f471da884",
+      "faces": "ec32ee6e5b898111b06283be08769c36ceb9341b0f985bc45476bfd9c8303b18",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

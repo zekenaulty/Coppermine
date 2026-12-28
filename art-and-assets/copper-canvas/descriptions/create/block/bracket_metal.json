@@ -1,0 +1,56 @@
+{
+  "asset": "create:block/bracket_metal",
+  "name": "Bracket Metal",
+  "family": "architecture.metal",
+  "materials": [
+    "iron",
+    "andesite_alloy"
+  ],
+  "identity": "A compact square metal bracket with a hollow central opening, shown as a chunky frame with stepped arms and a small inner gap. Its silhouette is a blocky ring-like support with a thicker right side and a narrow lower crosspiece, readable as a structural connector rather than a solid plate.",
+  "art_direction": {
+    "composition": "Paint it as a heavy grey iron bracket with slightly darker inner cavity and layered faceted edges, keeping the top-left opening, the thicker right-hand body, and the lower bar exactly where they sit. Use crisp bevels and a few worn highlights to give the frame a machined, assembled look without adding extra hardware.",
+    "palette": "Cool graphite greys with pale worn rims, deeper charcoal in the recesses, and a small amount of muted alloy sheen on the edges.",
+    "details": "The sprite should read as a flat orthographic metal part with a square cutout on the left half and stepped blocks around it, all in quiet industrial greys. Keep the outline angular and blocky, with only subtle tonal shifts to separate the overlapping metal masses.",
+    "character": "Sturdy, utilitarian, and precision-made, like a bracket from a clockwork machine or factory frame.",
+    "lighting": "Show contact shadows only inside the recesses and under the stepped overhangs; keep the outer faces evenly lit.",
+    "surface": "Suggest hammered or rolled metal with soft scratches and tiny edge wear, but no decorative ornament."
+  },
+  "preserve": [
+    "One square hollow opening on the left half of the sprite.",
+    "The thicker vertical mass on the right side and the lower horizontal support bar.",
+    "The stepped, layered arrangement of the metal regions and their blocky rectangular silhouette.",
+    "A clearly metallic industrial object with no extra ports, handles, or fasteners added."
+  ],
+  "avoid": [
+    "Do not turn the opening into a pipe, socket, or window with glass.",
+    "Do not add bolts, straps, vents, or decorative trim not present in the sprite.",
+    "Do not round the shape into a ring or make it symmetrical."
+  ],
+  "faces": {
+    "create:block/bracket_metal": {
+      "part": "up, down, north, south, east, west",
+      "direction": "the main bracket frame and surrounding body"
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "07f34ab8f25e2d10696674d6080974166eaecd08a97afeff29abed9427e4acc2",
+    "suggested_materials": [],
+    "generated": {
+      "family": "23e1e3d8a77796d09f8c1cee376379cdc5aad19d13283131117c67701db738ed",
+      "materials": "532011347486758a892b74f17f00dddc2c4f1b1d62e70d1899d34f61bfa848d5",
+      "identity": "03021a89121a3c9b5c46267493dd1d5f6081754e167af3380c5927c503c8b195",
+      "art_direction": "abe7d231d71cbecb1e787d107e6a8602c0c3edca7484a0588b174618b8a8244e",
+      "preserve": "57af6289ab7fe6549dc9197060c51146d21e6d173b59b28b431c533eca543394",
+      "avoid": "d7da0b4aa6a1a50dc210ba92aebb1f1e8e0d6e348ee6c99f29ba2fbb8c01e240",
+      "faces": "9079075049424b1e89cfaf6aad6834e8f15a5c1ef8c8134fd735142641c7955c",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

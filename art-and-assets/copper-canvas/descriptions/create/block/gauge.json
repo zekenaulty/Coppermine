@@ -1,0 +1,63 @@
+{
+  "asset": "create:block/gauge",
+  "name": "Gauge",
+  "family": "machinery.create",
+  "materials": [
+    "andesite_alloy",
+    "brass",
+    "honey_oak",
+    "iron"
+  ],
+  "identity": "A compact square industrial gauge with a pale metal body, a dark central dial opening, a small side indicator bar, and a wood-and-metal lower mount. It reads as a front-facing meter block with its parts split into a base, body, dial, and attached lower support.",
+  "art_direction": {
+    "composition": "Build it as a crisp, flat-faced machine module with a thick square housing, a recessed dial window, and a narrow side strip for the colour bar. Keep the lower support visibly separate from the body, with the icon sprite still feeling like one assembled instrument.",
+    "palette": "Cool pale grey metal, muted brass accents, dark charcoal dial, and warm honey oak below, with only a few restrained warm highlights.",
+    "details": "The main housing is a blocky alloy frame with slightly darker inner planes and a neat, squared opening for the dial face. Add a slim vertical colour bar and a small button-like metal control, both kept tiny and orderly rather than decorative.",
+    "character": "Precise and utilitarian, like a calibrated workshop instrument with a little hand-built warmth in the mount.",
+    "surface_treatment": "Use hammered and chamfered metal planes with light wear on exposed edges, and keep the wood grain on the lower support straight and tidy.",
+    "readability": "Make the dark dial opening the strongest focal point, with the side colour strip and lower mount clearly subordinate but distinct."
+  },
+  "preserve": [
+    "Square gauge housing with a front-facing central dial opening.",
+    "Separate lower support beneath the body, combining dark top hardware and warm wooden lower section.",
+    "Narrow side indicator strip and small control detail exactly where the sprite places them.",
+    "Overall compact, mechanical silhouette with no extra ports, vents, or fittings."
+  ],
+  "avoid": [
+    "Adding any new openings, bolts, gauges, or levers not shown in the sprite.",
+    "Turning the lower mount into a full cabinet or the dial into a glass lens.",
+    "Overcrowding the face with ornament, labels, or extra readout marks."
+  ],
+  "faces": {
+    "create:block/gauge": {
+      "part": "base and housing faces",
+      "direction": "A pale grey metal square housing with a recessed central dark dial area, small layered plates around the edges, and a compact industrial look across the main body."
+    }
+  },
+  "shared": [
+    "create:block/axis",
+    "create:block/axis_top"
+  ],
+  "uncertain": [
+    "The exact material boundary between the body frame and the backing plate is a little ambiguous in the sprite; treat it as layered pale metal with a darker recessed center."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "3de176fa43132b2607ef9a5066e5899712ec444283c464c9f514433320bc2035",
+    "suggested_materials": [],
+    "generated": {
+      "family": "61fc734af76956d332587ffa16d1e4a9541cfec0fa2f5eff9505e5b03370f584",
+      "materials": "60de1ec80f14c099dd50ae40b7c2ef52417946865731bcc3c82a7bdc6d3c87a4",
+      "identity": "ced1f7a7b3819e3621ff3a9d0cd10ee8c9c23eef9eae6d4ad3d3fa4cf559ef1f",
+      "art_direction": "9d0a094c7f008c7e76b9f7492048187e41ffc83280e3b8b986555c655c98b0a1",
+      "preserve": "ffc0d5e86be20cf4dec8ebece6133cc22c23de5917b6ef5358296a52403f2ae8",
+      "avoid": "5af4a7ae8f6d9f58c7f3d297aadfe3e3abd179de1c4c591468f742086049d5a2",
+      "faces": "160183c725da4fb4fbf34deaf9675fc8b8b0a63c8ce248fa39f0175d97a25850",
+      "shared": "b7ec3c8c65a93dc2bb70cf1decc965cd9da49c7b577f2da0f6790fdd8393bbd0",
+      "uncertain": "504fb3acfc2f618b083568c2551ced1033d39fcfa27eb2b45eb120ea15ba81be"
+    }
+  }
+}

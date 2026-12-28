@@ -1,0 +1,62 @@
+{
+  "asset": "minecraft:block/beacon",
+  "name": "Beacon",
+  "family": "architecture.glass",
+  "materials": [
+    "glass",
+    "crystal"
+  ],
+  "identity": "A squat beacon block with a dark base and a centered glowing crystal window set into the upper face, read as a compact power core or signal pedestal.",
+  "art_direction": {
+    "composition": "Keep the block as a simple square mass with a centered inset core, framed by a darker outer body and a bright inner pane. The silhouette stays perfectly cubic and the central window remains the only clear opening-like area.",
+    "palette": "Use a luminous aqua-turquoise body with a pale icy core, edged by deeper cyan shadows and a few quiet teal variations. Let the glow feel contained and clean, with the outer material darker and more saturated than the center.",
+    "details": "Paint the surrounding shell as smooth glassy panels with soft corner shifts, while the middle reads as a faceted crystal lens with a bright center and stepped lighter rings. Preserve the flat, centered geometry and the strong contrast between the outer frame and the inner luminous square.",
+    "character": "A precise, arcane machine-object: calm, refined, and faintly ceremonial, like a beacon housing a captured light.",
+    "surface_handling": "Use crisp blocky shading and a small number of bold shadow shapes, with the brightest value held in the center of the inset crystal.",
+    "material_contrast": "Make the outer frame feel cooler and harder, while the inner square feels clearer, more radiant, and slightly translucent."
+  },
+  "preserve": [
+    "Square beacon silhouette with a centered 12x12 main region inset within the full 16x16 sprite.",
+    "A single central luminous square read as the beacon's core, staying centered on all faces.",
+    "No extra openings, ports, handles, hinges, or ornamental attachments beyond the original simple block form."
+  ],
+  "avoid": [
+    "Do not add seams, grills, or panels that imply new mechanical functions.",
+    "Do not turn the sprite into a glowing room, lantern, or portal frame."
+  ],
+  "faces": {
+    "minecraft:block/beacon": {
+      "part": "main beacon face",
+      "direction": "A dark aqua square frame surrounds a centered pale crystal window, with the inner area stepping from brighter white at the core to softer cyan around it."
+    }
+  },
+  "shared": [
+    "minecraft:block/glass",
+    "minecraft:block/obsidian"
+  ],
+  "uncertain": [
+    "The shared obsidian base is not shown in this texture and should be handled separately on the other texture.",
+    "The exact degree of translucency can remain stylized as a pale glass/crystal core rather than literal see-through rendering."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "2fae4a4fc8e9efbfd414bcd609d474d52df90d1049c124eeddee00ccddaaf36f",
+    "suggested_materials": [
+      "obsidian"
+    ],
+    "generated": {
+      "family": "cc20a6dcfbb432f6504c36539d8bfe6c7d03d23ca59cd7e1058c89ab0bcef9ae",
+      "materials": "fee277d1a00fce484e223c9169f9d696485c41de37a2a1d397c1cc10ee68f44c",
+      "identity": "aee069a79a2b268d37465d354089a17930d222539417c1876e8110597e9cf002",
+      "art_direction": "bbf66552187faf67f64b5f451fb28ecb99f31f706ddb6b0c44505925dd4c4de3",
+      "preserve": "ddcee4bfac03193ae73aa34318a038037bd7d9c96192cdb3165a64a214c4cc4e",
+      "avoid": "6dbfeb9391fdda242e4bc5bb4f86b8aceab211a9912ea6de5856b8f5a2e7fac8",
+      "faces": "1ceb1acdc65f5d930b6ca7360e89ff7094a456e343488dc0f67bcb979ac6614f",
+      "shared": "3983579abf919f6bdcf364290d3834018d7c7e78fe2c79bab02a5e54c4cf4d1c",
+      "uncertain": "48de1f164d91a49750be9d149a54d053bd12e65546b2c31b6dfa2c04792c4fcb"
+    }
+  }
+}

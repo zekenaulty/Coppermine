@@ -1,0 +1,17 @@
+{
+  "about": "Game textures Copper & Canvas leaves to the game on purpose. Zeke's decision on #504 (issuecomment-8100566812, relayed by Lumina and confirmed to Claude directly, Dec 26): group 1 of notes/remaining.md. The coverage audit counts a path matching one of these as kept, not missing, while the pack leaves it to the game. A pack file for the same path still counts as custom: a keep never hides art the pack draws.",
+  "keeps": [
+    {"match": "^assets/coppermine/textures/gui/station/", "reason": "station plates: finished 192 px illustrations the mod draws"},
+    {"match": "^assets/minecraft/textures/painting/", "reason": "paintings: pictures, and repainting changes what they show"},
+    {"match": "^assets/minecraft/textures/entity/player/(wide|slim)/", "reason": "default player skins: Skin Lab skins are reference only"},
+    {"match": "^assets/minecraft/textures/colormap/(grass|foliage)\\.png$", "reason": "colour maps: changing them recolours every biome"},
+    {"match": "^assets/minecraft/textures/gui/realms/", "reason": "Realms screens: rarely seen"},
+    {"match": "^assets/minecraft/textures/gui/demo_background\\.png$", "reason": "demo screen: rarely seen"},
+    {"match": "^assets/minecraft/textures/gui/presets/", "reason": "world preset pictures: rarely seen"},
+    {"match": "^assets/minecraft/textures/misc/credits_vignette\\.png$", "reason": "credits vignette: rarely seen"},
+    {"match": "^assets/minecraft/textures/gui/sprites/hud/crosshair", "reason": "crosshair: the game draws it inverting what's behind it, so colour would invert too"},
+    {"match": "^assets/minecraft/textures/gui/title/background/panorama_overlay\\.png$", "reason": "transparent layer over the panorama"},
+    {"match": "^assets/minecraft/textures/gui/tab_header_background\\.png$", "reason": "transparent tab header layer"},
+    {"match": "^assets/minecraft/font/", "reason": "font definitions: the pack's own font file covers the text"}
+  ]
+}

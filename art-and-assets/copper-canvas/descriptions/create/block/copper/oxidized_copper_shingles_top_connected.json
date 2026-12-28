@@ -1,0 +1,57 @@
+{
+  "asset": "create:block/copper/oxidized_copper_shingles_top_connected",
+  "name": "Oxidized Copper Shingles Top Connected",
+  "family": "architecture.metal",
+  "materials": [
+    "copper"
+  ],
+  "identity": "A connected top surface of oxidized copper shingles: overlapping square tiles with a central square plate and surrounding seam-connected shingles, arranged as a repeating roof-like pattern. The sprite is a flat connected-top atlas piece with no openings or separate fittings, meant to read as one continuous shingled surface.",
+  "art_direction": {
+    "composition": "Paint the surface as interlocking copper shingles laid in a tight grid, with the central tile and edge tiles linked by diagonal seam bands that continue cleanly across connections. Keep the silhouette entirely square and planar, with the pattern reading as layered metal plates rather than blocks or boards.",
+    "palette": "Oxidized sea-green copper with muted turquoise, teal, and slightly darker seam shadows, plus tiny salmon undertones peeking through worn edges.",
+    "details": "Use crisp plate edges, shallow bevels, and narrow overlap shadows to separate the shingles while keeping the overall surface even and readable. Add subtle oxidation mottling and faint edge wear on the raised seams, but no rivets, holes, or extra hardware.",
+    "character": "Weathered yet precise, like a carefully maintained roof surface that has aged into a soft patina without losing its engineered geometry.",
+    "lighting": "Keep the light even and flat, with only small contact shadows under overlaps and in seam recesses.",
+    "surface_rhythm": "Let the diagonal seam links and square plates form a calm repeating mechanical rhythm across the whole texture."
+  },
+  "preserve": [
+    "Square connected shingles arranged as a continuous top surface.",
+    "Central tile with surrounding connected seam geometry exactly where the sprite places it.",
+    "Diagonal connection bands between tiles and the repeated shingle layout.",
+    "No openings, no protrusions, and no change to the flat top-facing silhouette."
+  ],
+  "avoid": [
+    "Do not introduce bolts, vents, hinges, or cutouts.",
+    "Do not make it look like loose scattered plates or a single solid slab.",
+    "Do not add perspective, background, labels, or decorative motifs."
+  ],
+  "faces": {
+    "create:block/copper/oxidized_copper_shingles_top_connected": {
+      "part": "The entire connected top shingle surface, including the central plate, surrounding square tiles, and the diagonal seam links that join the tiles across the atlas piece.",
+      "direction": "Paint this as oxidized copper shingles with layered overlap edges, seam-darkened joints, and soft patina variation across each tile face."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "2757cd0b109f97ef7ca76db73f76cdbe67a47c15fe16bb6824bf596a56838811",
+    "suggested_materials": [
+      "oxidized copper"
+    ],
+    "generated": {
+      "family": "23e1e3d8a77796d09f8c1cee376379cdc5aad19d13283131117c67701db738ed",
+      "materials": "82ebc6ebc158ec3750ae434f3e5405d72f48ab4f25f5648e33bd646acd54bc2e",
+      "identity": "834e866ebd6cbb3827cfb9596822943bb127de4fcbd43896556def5b18ec6920",
+      "art_direction": "8dbf9eb5462a98a3adbb4bebe31717e79e58d990fd301131595fcc33bbf32c9d",
+      "preserve": "500227911459b20d1c5abb213425b3486a360dcd27f8bc413cc5d1ed8e89d248",
+      "avoid": "dbfeef14ea55010f656dad3c08e4cb019d4cb9fd4ab00a18bb0483a33db7e69f",
+      "faces": "9f68155582926f29b6076228a586190387d205a6809d77a2ab67c0fd1898e855",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

@@ -1,0 +1,60 @@
+{
+  "asset": "minecraft:item/clock_28",
+  "name": "Clock 28",
+  "family": "items.goods",
+  "materials": [
+    "gold",
+    "iron",
+    "glass"
+  ],
+  "identity": "A round pocket clock with a gold rim and a small dark face set inside, showing a blue-grey lower half and a black upper-left block like moving hands or a shadowed sector. It reads as a handheld timepiece icon with a clear circular silhouette and no extra fittings.",
+  "art_direction": {
+    "composition": "Keep the coin-like circle, thick golden ring, and the inset dial that fills most of the interior, with the dark upper-left mass and blue-grey lower-right sector arranged exactly as the sprite shows. Paint it as a compact object with bold outer ring, a recessed face, and a few crisp angular blocks suggesting the clockwork display.",
+    "palette": "Rich buttery gold for the rim, deep charcoal and near-black for the dial mass, with a muted blue-grey sector and small warm amber shadows. Use bright highlights on the upper rim and softer, denser tones in the face interior.",
+    "details": "The outer edge should feel like a polished brass-gold bezel with a slightly uneven handworked contour. The center remains mostly open-looking and graphic, with the dial shapes flattened into clear icon forms rather than literal clock hands.",
+    "character": "Precise, antique, and slightly mechanical, like a well-kept navigator’s timepiece from a clockwork workshop.",
+    "finish": "Use clean, glossy gold highlights against matte dark interior shapes, with minimal texture noise so the symbol stays readable at small size.",
+    "shape_language": "Keep the circle heavy and compact, with the inset interior shapes blocky and angular rather than delicate or ornate."
+  },
+  "preserve": [
+    "Circular clock silhouette.",
+    "Thick gold outer ring.",
+    "Dark upper-left interior mass.",
+    "Blue-grey lower-right interior sector.",
+    "Small recessed center face with no added buttons, chain, or case lugs."
+  ],
+  "avoid": [
+    "Adding numerals, tick marks, or readable time markings.",
+    "Turning it into a wall clock, watch, or full device with extra parts.",
+    "Adding hands that cross outside the existing interior layout."
+  ],
+  "faces": {
+    "minecraft:item/clock_28": {
+      "part": "entire inventory icon",
+      "direction": "A round gold bezel frames a recessed clock face with a black upper-left block, a blue-grey lower-right block, and a bright yellow lower arc, all arranged as a compact circular emblem."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "Whether the dark interior is meant to imply hands, a shadow, or a mechanism window."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "b7a47954319061a674fc6710d6b1d96601865b528a074ea572f65d7a16ccd69d",
+    "suggested_materials": [],
+    "generated": {
+      "family": "8142ae713c28a08935652aaa62d5eb50946115cd67cc060f8a40bb7a3c0d728c",
+      "materials": "e445eb3c5b51b5c717dd45bb991f80e523e367208807e14d0bdf7a78f67a610c",
+      "identity": "f4f83eced3745610bb26976b815b2eb45a4a8f0b30f2c0b54893e5d4d7b3ae1e",
+      "art_direction": "f546d24fa8093c99a45625d9ef7d17c1e040bfcd497597fda21c5150c0b0305c",
+      "preserve": "7a33a6a17c98606ffbb548653ce57718fa62e6b234c7a29163ae24b61ad510c2",
+      "avoid": "7dd708171be5857c3007ba86b9a5ef3ed1af7b07673b78bae6100c38639eb602",
+      "faces": "4f404020b92d1ac4f6a09510e848ae2eeaf5621f16bb140f3fb6973688ac2248",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "3d9547d54aea5cad867034b5d7d1ca3c74693edffd4ee8290c5a5883d3c2e832"
+    }
+  }
+}

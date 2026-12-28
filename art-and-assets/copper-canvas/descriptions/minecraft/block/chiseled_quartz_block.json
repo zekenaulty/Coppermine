@@ -1,0 +1,60 @@
+{
+  "asset": "minecraft:block/chiseled_quartz_block",
+  "name": "Chiseled Quartz Block",
+  "family": "architecture.masonry",
+  "materials": [
+    "stone"
+  ],
+  "identity": "A chiseled quartz block: a clean pale stone cube with a carved, symmetrical relief on the sides and a separate geometric chiseled motif on the top. Its silhouette stays a simple full cube, with no openings or protrusions.",
+  "art_direction": {
+    "composition": "Keep the block flat and monumental, with crisp carved recesses and raised bands that read clearly at voxel scale. Use a calm symmetrical layout and let the relief do the visual work rather than heavy surface noise.",
+    "palette": "Soft quartz ivory with faint warm grey-beige shadows and slightly brighter chalky highlights on the raised edges. The carved channels should sit a touch deeper and cooler so the geometry stays legible.",
+    "details": "The side texture shows a repeating carved band structure with a centered square-like motif and mirrored curls or step-turns above and below, all embedded in the stone face. The top texture shows a simpler square spiral/maze-like chisel pattern arranged evenly around a small central square, with pale carved channels and crisp edges.",
+    "character": "Quiet, ceremonial, and architectural, like a refined temple stone translated into clockwork-world masonry. It should feel precise, ancient, and slightly ornamental without looking decorative in a fragile way.",
+    "surface": "Use subtle chisel shading and soft mineral variation, but keep the surface mostly even and planar.",
+    "relief": "Make the carved geometry read through value contrast rather than linework alone, with bold but restrained shadow shapes."
+  },
+  "preserve": [
+    "Perfect cube silhouette.",
+    "Side face has the original carved symmetrical relief and no openings.",
+    "Top face has the original separate chiseled motif and no openings.",
+    "Clean aligned geometry that reads as quarried decorative stone."
+  ],
+  "avoid": [
+    "Do not add cracks, inscriptions, runes, moss, bevel-heavy sci-fi panels, or any functional holes.",
+    "Do not turn the top motif into the side motif or vice versa."
+  ],
+  "faces": {
+    "minecraft:block/chiseled_quartz_block": {
+      "part": "side face relief",
+      "direction": "A pale quartz stone face with a centered carved square motif and mirrored stepped curls above and below, laid in clean symmetrical bands across the block."
+    },
+    "minecraft:block/chiseled_quartz_block_top": {
+      "part": "top face relief",
+      "direction": "A pale top slab with an evenly centered chiseled maze-like square pattern, a small square at the middle, and clean carved channels radiating around it."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "36b3abdf02056636054d325945f96042182c86dd6fbaacddb0456a67f18a57bd",
+    "suggested_materials": [
+      "quartz"
+    ],
+    "generated": {
+      "family": "87b90911a81fefaedf4db215bb65e87d301d5122c4a7e013a3279aef77b72022",
+      "materials": "055ef6a5030cff1d5ab2e6a20bebad1cbc2e59179318e9d5b78d9f1140ac1360",
+      "identity": "a979b40a617cf033c4896759deeccd06ff8b34869d8258763d42789086d64f7a",
+      "art_direction": "0cf6e1c6a0925fece716598a1860bce864ae7f335c254bc97230b54665183cdc",
+      "preserve": "b27e9376e5885b9653d1886215ea91d34990a0b0586d3b5a25633c28f8381193",
+      "avoid": "03547389113035cf3f7609b6c92724acc2003080d515a05870697fd10943f111",
+      "faces": "0663fb1fe9ec126135983655978d1c2c111d77aa72afcd06813677ff8736369c",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

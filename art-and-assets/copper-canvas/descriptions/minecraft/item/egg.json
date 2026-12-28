@@ -1,0 +1,57 @@
+{
+  "asset": "minecraft:item/egg",
+  "name": "Egg",
+  "family": "items.goods",
+  "materials": [
+    "organic"
+  ],
+  "identity": "A single egg icon, front-facing and centered, with a rounded oval silhouette and no shell cracks, markings, or added parts. It reads as one intact egg floating on transparent space.",
+  "art_direction": {
+    "composition": "Paint it as a compact oval with a slightly narrower top and fuller lower half, using two or three soft shadow masses to turn the form while keeping the outline clean. Preserve the simple uninterrupted shell silhouette and the small lighter highlight patch near the upper left.",
+    "palette": "Warm pale cream and beige with muted tan shadowing, a soft eggshell highlight, and gentle olive-brown shading at the lower edge. Keep the colours natural, quiet, and appetising rather than glossy.",
+    "details": "Use a matte shell surface with faint organic variation and a few smooth tonal transitions, like a hand-painted natural object in a clean inventory icon. The egg should feel solid and slightly imperfect, but without spots, cracks, seams, or texture noise.",
+    "character": "Calm, natural, and slightly rustic, like a carefully observed kitchen egg rendered in the pack's crisp adventure-comic style.",
+    "lighting": "Keep the highlight small and soft, with the shadow concentrated around the lower right and base to suggest volume without shine."
+  },
+  "preserve": [
+    "Single intact egg shape",
+    "Centered, front-on inventory icon",
+    "No cracks, seams, spots, or additional parts",
+    "Transparent background around the egg"
+  ],
+  "avoid": [
+    "Any shell patterning or speckles",
+    "A glossy plastic look",
+    "Perspective tilt or diagonal rotation",
+    "Added nest, dish, or surroundings"
+  ],
+  "faces": {
+    "minecraft:item/egg": {
+      "part": "entire egg icon",
+      "direction": "A rounded eggshell oval with a pale cream body, a small light patch near the upper left, and darker olive-tan shading wrapping the lower and right edges; the sprite shows only the egg on transparent space, with no opening or internal details."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "741edc1c65f23964cc1698523df2404b3efaa37111a9c4baaf29adfd427fcf09",
+    "suggested_materials": [
+      "shell"
+    ],
+    "generated": {
+      "family": "8142ae713c28a08935652aaa62d5eb50946115cd67cc060f8a40bb7a3c0d728c",
+      "materials": "2ad15e2361d7e15e21eea0c46223c7ed112e77afa6196affed26e0d8bd363dc7",
+      "identity": "12da35a2604aa5d21c0162614548cfbb639833b64401dbf862698fc1b56bdacf",
+      "art_direction": "836b6ea62365d79521d6b831aac664ab0073dcdcb5b34116fb5dde937d2e349e",
+      "preserve": "4ef32e8a17ccbe044a622b508d307c30e8e0640fdd016da0fd831e345dcf40d7",
+      "avoid": "6ff3edc24f4798d0547b9e556efb7f17671aa77a93b786f41711918559140bdb",
+      "faces": "e592baeeb06016768482fc04d9fbedf424132e81a1a8677543fccec4354fe824",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

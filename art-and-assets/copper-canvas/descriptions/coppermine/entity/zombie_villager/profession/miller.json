@@ -1,0 +1,58 @@
+{
+  "asset": "coppermine:entity/zombie_villager/profession/miller",
+  "name": "Miller",
+  "family": "creatures.folk",
+  "materials": [
+    "wool",
+    "leather"
+  ],
+  "identity": "Miller villager profession layer for a zombie villager skin, with a simple hat and robe overlay.",
+  "art_direction": {
+    "composition": "Front-on unfolded character overlay with two painted parts: a small hat piece high on the head and a robe layer over the torso. The base body is left empty by this layer, so only the clothing shapes are painted.",
+    "palette": "Pale cream and warm beige with a few lighter highlights, kept soft and dusty rather than bright. The look should feel utilitarian and worn, like flour-dusted work cloth.",
+    "details": "The hat is a compact blocky cap with a flat top and short sides, marked by a few simple lighter bands and one small pale accent. The robe is a plain work garment with restrained shading and no emblem, built from broad quiet planes and slight folds.",
+    "character": "Practical and humble, with the plain, flour-miller look of everyday workwear rather than ceremony. Keep it neat, understated, and slightly weathered.",
+    "finish": "Use smooth cloth-like shading with gentle fold shadows and no busy patterning.",
+    "silhouette": "Keep the hat and robe clearly readable as separate overlay pieces, with the rest of the skin transparent."
+  },
+  "preserve": [
+    "This is the miller profession overlay for a zombie villager.",
+    "Only the hat and robe are painted; everything else stays empty.",
+    "The hat sits on the head area and the robe covers the torso area.",
+    "Keep the design simple and instantly legible as a villager profession layer."
+  ],
+  "avoid": [
+    "Do not add tools, sacks, wheat, flour piles, buttons, belts, or extra insignia.",
+    "Do not fill the base skin regions of the zombie villager model.",
+    "Do not introduce a hood, cloak, or other garment shape not implied by the simple robe and hat."
+  ],
+  "faces": {
+    "coppermine:entity/zombie_villager/profession/miller": {
+      "part": "hat",
+      "direction": "A compact pale cap with soft beige panels and a few light accents, painted as a simple headpiece with cloth-like shading. By part: hat: A small miller's hat or cap, pale and utilitarian, with simple cloth shading and light beige banding; robe: A plain miller's robe, soft and understated, covering the torso with modest folds and no extra decoration."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "4d29673ed7f2188f5c4207b6a9353c6babff9d87fb006559ba1425bd5a0977f2",
+    "suggested_materials": [
+      "linen"
+    ],
+    "generated": {
+      "family": "8c6cfbe9005638c555a2ae2fb007d583396ec618959c09c5b9060d6dfcd3c63a",
+      "materials": "dc21cfc5113bbb9698a9f04aadbe44b1f1215a26932b2fa6f461050188dff4e2",
+      "identity": "034176115998a421a84e7e3a4cca6fb5af4352d15586d546c2a99f603170d3c8",
+      "art_direction": "ca054eaf9b2c06ea8f07e6917c610a60c1d67c7029890a103bbf7eaf98ba7a50",
+      "preserve": "aec7681d6330b1c72b4e3b6a615028020ddcb9e03ba8384ce1b1729e7d3d68ed",
+      "avoid": "850226627bb7d5a808c4355fa8635c63e157d36047a97aba13a283a85abaab4e",
+      "faces": "967b16991508955ac8daa0f36a45597e15eb07bbb5aaf6ddee4e0bc6fdae2513",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

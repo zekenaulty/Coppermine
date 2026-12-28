@@ -1,0 +1,55 @@
+{
+  "asset": "minecraft:item/empty_slot_quartz",
+  "name": "Empty Slot Quartz",
+  "family": "items.goods",
+  "materials": [
+    "crystal"
+  ],
+  "identity": "An item icon for an empty quartz slot, shown as a simple cut-out, blocky quartz-shaped placeholder with transparent negative space around and within it.",
+  "art_direction": {
+    "composition": "A compact, asymmetrical quartz-like frame made of a few chunky segments, with the center broken into empty openings and the outer silhouette stepping in and out at sharp right angles.",
+    "palette": "Pale quartz-grey with subtle cool highlights and slightly darker grey shadow planes; keep the transparency clean and unfilled where the slot is open.",
+    "details": "Paint the visible quartz pieces as faceted mineral blocks with crisp edges and a restrained, game-icon finish. The empty areas should read as true cut-out space rather than tinted glass or solid fill.",
+    "character": "Plain, utilitarian, and a little archaic, like a reserved inventory placeholder carved from pale crystal.",
+    "edge_treatment": "Use hard, clean contour breaks and a few darker contact shadows to separate the segments without adding decorative marks.",
+    "opacity": "Preserve the alpha silhouette exactly, with the interior gaps and missing chunks remaining transparent."
+  },
+  "preserve": [
+    "The overall icon is an empty-slot placeholder, not a complete object.",
+    "The silhouette is a stepped, quartz-like arrangement of separated segments with transparent gaps inside and around it.",
+    "The sprite is front-facing, compact, and reads as a single inventory icon."
+  ],
+  "avoid": [
+    "Do not add any text, emblem, tool fitting, or realistic gemstone facets that would change it into a full item.",
+    "Do not fill the cut-out gaps or turn the placeholder into a solid stone shape."
+  ],
+  "faces": {
+    "minecraft:item/empty_slot_quartz": {
+      "part": "entire inventory icon",
+      "direction": "A small irregular quartz placeholder formed from several blocky grey segments, with transparent gaps carving through the center and around the edges; no separate hardware or opening beyond the cut-out shape."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "be52d81aa85dadbbd6581e6d17783e394c34a274c84c2b222b561a599782983f",
+    "suggested_materials": [
+      "quartz"
+    ],
+    "generated": {
+      "family": "8142ae713c28a08935652aaa62d5eb50946115cd67cc060f8a40bb7a3c0d728c",
+      "materials": "96a6d31d28f715d7ac8a4eb0cc07f36bda0b7d4408f6d1bf33c989a85c62cbc8",
+      "identity": "64b347882ab10bff96f6adcc67cdf90a810e144c4d3f092cf82cf8b2d8559f5e",
+      "art_direction": "c61645ddfcdf392c45188544b55c10219323e280e6490c43af88c57229340fd2",
+      "preserve": "c2f1a37ad094962ef8ef078b12f7c6ba77d3365cb7bbee240ef1d02ad70b2a6e",
+      "avoid": "e1a0bd59087252cf38a3a3bbe320d9eac9ec777ca682dccec0236e774b9757ff",
+      "faces": "14b9c315bf78d87e3fe8a1516dbafdfacf0d0b34f0e57c5b4fedbf929802e615",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

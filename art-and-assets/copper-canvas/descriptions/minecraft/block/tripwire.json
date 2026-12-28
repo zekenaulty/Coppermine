@@ -1,0 +1,56 @@
+{
+  "asset": "minecraft:block/tripwire",
+  "name": "Tripwire",
+  "family": "mechanisms.redstone",
+  "materials": [
+    "redstone"
+  ],
+  "identity": "A thin tripwire strand, rendered as a sparse, cut-out line of tiny linked segments with transparent gaps between them. It reads as a flat horizontal wire element with no end fittings, hooks, or knots.",
+  "art_direction": {
+    "composition": "Keep the sprite as a minimal broken-line cable made of small rectangular links and open space, with the links distributed in three narrow bands across the canvas. Let the overall silhouette stay delicate and linear, so the object remains readable as a tripwire rather than a solid rod.",
+    "palette": "Use deep redstone tones for the active material, with darker maroon in the recesses and small brighter scarlet accents where the links catch light. The empty portions stay fully transparent, letting the block behind show through.",
+    "details": "Paint the wire segments as compact, repeated red mineral blocks with slight bevels and tiny dark joints, then break them up with generous transparent intervals. Keep the look crisp and utilitarian, with no extra hardware or decorative weave.",
+    "character": "Functional and tense, like a simple alarm line stretched through a clockwork corridor. It should feel fragile, precise, and slightly ominous.",
+    "readability": "Make the linked segments immediately legible at a glance, with the transparent gaps preserved cleanly between them.",
+    "lighting": "Use only small local highlights on the red links; no glow halo or powered aura."
+  },
+  "preserve": [
+    "The object is a tripwire strand, not a plate, rope, or sensor box.",
+    "It must remain a thin, horizontal, cut-out sprite with transparent gaps.",
+    "The small repeated segment pattern and overall sparse layout must stay recognizable."
+  ],
+  "avoid": [
+    "Do not add hooks, anchors, arrows, pressure plates, or any new attachment parts.",
+    "Do not turn the wire into a continuous solid line or a braided cord.",
+    "Do not add text, scene elements, or background fill."
+  ],
+  "faces": {
+    "minecraft:block/tripwire": {
+      "part": "wire segment bands",
+      "direction": "Three narrow horizontal runs of tiny linked red pieces with open transparent gaps between them; each run should read as a separate strip of tripwire material rather than a full slab."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "3647b02337b06152a6e9d0eac453423546f82df11c41abced743e7440928f28f",
+    "suggested_materials": [
+      "thin wire"
+    ],
+    "generated": {
+      "family": "7c055a1d8651cc24599ef889ba5934f9b584e8524a14e478f0828d4ecde09d06",
+      "materials": "258f0616ff57fb2921368858fdbc026008dbe21a4172183b32c18ff0a4ca5d56",
+      "identity": "ce3735fec5e82bf201610fafd06941f438b388d27403ad81f9e4dd915bee11b2",
+      "art_direction": "5d571546fcd6d62b2a2f34779f7133273d322ddfbfda325eff4676adfcdcce85",
+      "preserve": "724372993e8b3c58c0c15f58fa91b5f917e7dd78a015c91abfd9e2c7c87da69c",
+      "avoid": "d8458d1d612b5c08b463dd84e10045c22d84fa29fb9f698747f094daedc3a404",
+      "faces": "4cbc4263b17f321034ff95adc1a69f827282f37a094c6b3d2f09275fafd892e8",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

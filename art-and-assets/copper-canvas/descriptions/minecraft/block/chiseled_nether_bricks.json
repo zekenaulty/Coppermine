@@ -1,0 +1,54 @@
+{
+  "asset": "minecraft:block/chiseled_nether_bricks",
+  "name": "Chiseled Nether Bricks",
+  "family": "architecture.masonry",
+  "materials": [
+    "netherrack"
+  ],
+  "identity": "A carved nether brick masonry block with a recessed square face pattern and darker border framing the edges. The sprite reads as a single solid brick surface with no openings, fittings, or separate parts.",
+  "art_direction": {
+    "composition": "Keep the face as a tight, symmetrical carved-stone layout: a central inset panel, surrounding stepped bands, and darker corner masses that suggest relief without adding any new cutouts. Let the design feel blocky and architectural, with crisp chiseled edges and a heavy, furnace-dark mood.",
+    "palette": "Deep wine red, oxblood, and near-black maroon with slightly warmer brown-red notes on raised planes and cooler shadowed seams.",
+    "details": "Paint the carving as shallow geometric relief with compact, repeating brick-like cuts and soft soot-dark recesses. Use bold shadow shapes and fine edge breakup to suggest worn masonry while keeping the silhouette fully square and solid.",
+    "character": "Ancient, heat-darkened, and severe, like carved fortress stone from a nether citadel.",
+    "surface_treatment": "Give the raised areas a subdued matte finish and the recessed channels a denser, almost charred tone.",
+    "readability": "Preserve the central carved motif clearly at small scale, with the border remaining heavier and darker than the middle."
+  },
+  "preserve": [
+    "Square full-block silhouette.",
+    "Single carved face pattern with a centered recessed motif.",
+    "Dark framing around the perimeter.",
+    "No openings, holes, hinges, or metal fittings."
+  ],
+  "avoid": [
+    "Any text, emblem, or obvious decorative symbol not present in the original layout.",
+    "Rounded stonework or irregular ruin shapes that would weaken the blocky carved read."
+  ],
+  "faces": {
+    "minecraft:block/chiseled_nether_bricks": {
+      "part": "single block face",
+      "direction": "A dark nether-brick surface with a centered chiseled inset, stepped border bands, and heavier corner shadows; the carving is shallow and geometric, with no opening or glass."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "2d762bf58b9ad2eb5f0e68995ee873760400496b59ec0f27e97596721b476aec",
+    "suggested_materials": [],
+    "generated": {
+      "family": "87b90911a81fefaedf4db215bb65e87d301d5122c4a7e013a3279aef77b72022",
+      "materials": "6298e63beadec1c4286ebaee45ef37f221d6272d2b2556c489f30e889ae1d0c8",
+      "identity": "70d858550cf1b90be0e1af89639c238d728303825535a7dbe84428eab4b7be1f",
+      "art_direction": "d9969e6751572323c6645cdd1f4f2b6f0b7f0ef311ea96c041182ccb6e98ac47",
+      "preserve": "40042f24c4f01a8d1ce53a781e62ae8c09c1d8abb4f95a1af6ae284d2df28b2a",
+      "avoid": "ac6731c894f354feb6f7fae317320acd34c278c22ce4b515166402a42978936c",
+      "faces": "2f5974f40c369c7a2166b8c88d7d915a32ccc41dbd2206c0c83eddc4740fa987",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

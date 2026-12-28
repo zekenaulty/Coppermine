@@ -1,0 +1,65 @@
+{
+  "asset": "minecraft:block/bamboo_fence_gate",
+  "name": "Bamboo Fence Gate",
+  "family": "architecture.doors",
+  "materials": [
+    "honey_oak",
+    "bark"
+  ],
+  "identity": "A bamboo fence gate with two narrow vertical posts and two hinged gate leaves, shown closed in a compact upright silhouette. The layout must keep the central split, the top and bottom rail positions, and the small end caps on the posts so the opening state reads correctly.",
+  "art_direction": {
+    "composition": "Paint it as a pair of slender bamboo-slat gate leaves with squared rails, using a clean repeated vertical rhythm and slightly varied segments to suggest bundled culms. Keep the structure flat and readable, with stronger contouring at overlaps and the hinge-side posts a touch heavier than the rails.",
+    "palette": "Warm bamboo yellow and honey gold with muted olive-gold shadows, plus a few slightly darker tan strokes for seams and node bands. The particle texture can be a simpler, more even bamboo-yellow scatter with softer contrast.",
+    "details": "Use crisp node-like banding and subtle segment joints to imply bamboo without adding extra fittings or metal hardware. Let the grain and segment edges do the work, keeping the surfaces luminous but restrained.",
+    "character": "Light, tidy, and handcrafted, like a small garden gate built from fresh bamboo poles. It should feel airy and organic while still mechanically clear in its hinge-and-leaf structure.",
+    "finish": "Keep the paint broad and even, with only small shadow blocks at the overlaps and under the rails.",
+    "style": "Favor straight, clean bamboo rhythms over rough bark texture; any darker accents should read as natural joints, not grime."
+  },
+  "preserve": [
+    "Two gate leaves meeting at the center split.",
+    "Two outer posts, one on each side, with the upper and lower end caps preserved.",
+    "Top and bottom horizontal bars on each leaf in the original positions.",
+    "Inner vertical posts and their up/down segments as separate parts.",
+    "No extra openings, crossbars, hinges, or latch details beyond what the model already shows."
+  ],
+  "avoid": [
+    "Adding metal straps, bolts, or iron fittings.",
+    "Turning the gate into a solid plank door or a woven screen.",
+    "Changing the silhouette into a thicker fence section or an arched gate."
+  ],
+  "faces": {
+    "minecraft:block/bamboo_fence_gate": {
+      "part": "gate body and posts",
+      "direction": "A flat bamboo-colored assembly of two narrow posts at the sides and two leaf structures meeting near the center, with horizontal rails and inner vertical members arranged as small rectangular segments. The sprite shows no glass, fire, or opening hole; it is an opaque gate texture with clear post caps and rail breaks."
+    },
+    "minecraft:block/bamboo_fence_gate_particle": {
+      "part": "broken gate particle",
+      "direction": "A simpler bamboo-yellow fragment texture made of softly varied rectangular patches and light vertical banding, with no distinct hardware or opening. It should read as a small wooden/bamboo debris sprite rather than a full assembled object."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The sprite reads as bamboo-toned wood rather than a clearly segmented bamboo stalk, so the exact botanical treatment can stay subtle."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "5e7d97a5c763831139ce3f84e862d58c5059f3799cf90d85de63cefc84c2c928",
+    "suggested_materials": [
+      "bamboo"
+    ],
+    "generated": {
+      "family": "4ee92eea3ddf485778edf1ce562c585b4af38114afdbc3ef1c8fa80cc8d98868",
+      "materials": "882ec5ce35932b77fb152568ec5246897f3cc0de87066881f11ffa8932bc481f",
+      "identity": "cb148eae96068c09e30038820ddf130e0b697dc22ef9f0b88469e32bb3dd1d39",
+      "art_direction": "2345923c481e51788b9e8e8b1f1a59eb7df4ac0198a1096de89942061c6f6919",
+      "preserve": "65beaf2a7aa980f1d9353298f20238497bbe90e212cdddfacedb6efbeb16d5fc",
+      "avoid": "9290fb3b87f19f7b04a65e65b3928a2e40ee66c45d2daa510874bebe6d9b981d",
+      "faces": "9ddbdb6d673dbc1969ee20f8327804aeae6514d017da6ce23deb04504b3d5b6d",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "2d6240c841c3216931356e55aec26a1a36d81d768804e46e3ea83fc762da1e1d"
+    }
+  }
+}

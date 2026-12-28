@@ -1,0 +1,57 @@
+{
+  "asset": "minecraft:block/dead_horn_coral_fan",
+  "name": "Dead Horn Coral Fan",
+  "family": "flora.plants",
+  "materials": [
+    "stone"
+  ],
+  "identity": "A dead horn coral fan: a small, branching coral silhouette with thin upright and side-spreading lobes, cut out against transparency. It reads as a flat decorative sea coral shape rather than a solid block, with irregular prongs and gaps throughout.",
+  "art_direction": {
+    "composition": "Build it as a sparse cluster of short, jagged coral arms rising from a low central base, with uneven branches stepping outward and upward. Keep the silhouette airy and asymmetrical, with clear empty spaces between the limbs.",
+    "palette": "Desaturated grey-violet and muted taupe over a pale stone-like core, with slightly darker inner shadows and lighter chipped edges. Overall it should feel dry, bleached, and quietly sea-worn rather than colorful.",
+    "details": "Use chunky angular facets and small blocky transitions along each branch, with a few darker notch-shapes where limbs overlap. The surface should stay matte and chalky, with subtle variation between the thicker center and thinner tips.",
+    "character": "Dry, brittle, and reef-bleached, like a delicate coral specimen preserved after the life has gone out of it. Give it a quiet, natural fragility with a handcrafted mineral feel.",
+    "cutout_silhouette": "Preserve the open, see-through gaps between the coral arms so the sprite reads as a fan-like plant form rather than a filled mass.",
+    "surface_treatment": "Let the forms be softly faceted and muted, with only small contact shadows where branches cross or tuck behind one another."
+  },
+  "preserve": [
+    "The object is a dead horn coral fan with a branching fan silhouette.",
+    "It is a transparent cut-out sprite, not a full cube.",
+    "The lobes are irregular, with several narrow prongs and gaps between them.",
+    "The single texture covers the whole object and must remain readable as one coral fan shape."
+  ],
+  "avoid": [
+    "Do not add any flowers, leaves, stems, roots, or pot-like base.",
+    "Do not make it a solid slab or a symmetrical ornament.",
+    "Do not introduce extra openings, hardware, or an attached block form."
+  ],
+  "faces": {
+    "minecraft:block/dead_horn_coral_fan": {
+      "part": "full fan sprite",
+      "direction": "A single cut-out branching coral form fills the atlas square, showing clustered upright lobes and side prongs with open gaps around them. The paint should describe a bleached, stone-like coral body with muted grey-violet tones and slightly darker recesses between the branches."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "a712ef801536fc251755a63b18ccf79f3a3431c9b38a2aa7d9b09cd631016679",
+    "suggested_materials": [
+      "calcite"
+    ],
+    "generated": {
+      "family": "f617b09d96a69b974775be3dbff4764fd6d54f7767c4fa8844dab519b1f83f4d",
+      "materials": "055ef6a5030cff1d5ab2e6a20bebad1cbc2e59179318e9d5b78d9f1140ac1360",
+      "identity": "c6c2ccab675f6798cbc74f401a412482c0756595e27a2e76c5512a106f14b82d",
+      "art_direction": "118de5bedcaeb08aeec55877176afcb3f04e9698c248ba6f43edba1c0722c8a8",
+      "preserve": "c0c0d45b6cd2222ad4a40432ed2aaa4eb02996f7575261cb149c7c818dc676d4",
+      "avoid": "dda254257f997de1828d5f41a99b2ceb69091b8fb59a4911ee6f27f97b426add",
+      "faces": "af816c01122b821f019f8787c3c7e1004766273b399b2519d87ba902cd122ffe",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

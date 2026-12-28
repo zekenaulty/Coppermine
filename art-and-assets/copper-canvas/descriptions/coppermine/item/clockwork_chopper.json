@@ -1,0 +1,64 @@
+{
+  "asset": "coppermine:item/clockwork_chopper",
+  "name": "Clockwork Chopper",
+  "family": "items.tools",
+  "materials": [
+    "honey_oak",
+    "forged_iron",
+    "brass",
+    "copper"
+  ],
+  "identity": "A compact clockwork chopper tool with a short vertical grip and a broad horizontal head, shown as a single inventory item with no extra attachments or moving parts beyond the blade assembly. The silhouette is blocky and asymmetrical, with the head projecting to the right from a central shaft and a darker lower brace beneath it.",
+  "art_direction": {
+    "composition": "Use a simple diagonal inventory-readable tool composition: warm wood handle, dark metal inner shaft, and a heavier blade cluster set to the right. Keep the form compact and chunky, with crisp overlaps and a few bright worn edges to suggest machine-made precision.",
+    "palette": "Muted honey brown and charcoal metal with a small brass-gold accent and a coppery blade highlight, all under subdued midtone lighting. Use darker shadows at overlaps and a slightly brighter edge on the cutting end.",
+    "details": "The upper bar reads as a wooden grip or crosspiece, while the central dark stem drops down into the head and the right side finishes in a broad chopper blade. Add small metallic joints and a worn cutting edge, but keep the sprite clean and readable with no extra fixtures or markings.",
+    "character": "Practical, heavy, and slightly industrial, like a hand-built tool from a frontier machine shop. It should feel sturdy rather than ornate, with confident mechanical geometry and a touch of polished wear.",
+    "material_contrast": "Let the wood be plain and sturdy against the darker metal body, with the brightest accents reserved for the blade edge and a small central fitting.",
+    "shape_language": "Emphasize angular facets and stepped overlaps so the tool feels forged and assembled, not carved from a single piece."
+  },
+  "preserve": [
+    "Single item silhouette on transparent background.",
+    "Short vertical handle/grip at the upper-left area of the sprite.",
+    "Main head extending to the right from the central body.",
+    "Dark lower shaft/brace beneath the main head.",
+    "Broad blade mass occupying the right and lower-right portion of the tool.",
+    "No added openings, sockets, labels, or extra parts."
+  ],
+  "avoid": [
+    "Circular machinery details that would make it read as a gear or saw.",
+    "Decorative engraving or ornament that could confuse the tool's function.",
+    "Any background, scene, or cast shadow beyond the item silhouette."
+  ],
+  "faces": {
+    "coppermine:item/clockwork_chopper": {
+      "part": "overall inventory icon",
+      "direction": "front-on item sprite; the sprite shows the whole chopper as one compact object with the handle at upper left, the stem descending through the center, and the blade mass extending to the right and lower right."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The exact functional distinction between the central dark section and the lower brace is unclear; treat them as connected structural parts of the same chopper assembly."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "7b6335f53491737aa5989836646161ae61abc7ba28634678604993c5541bd5a7",
+    "suggested_materials": [
+      "charcoal_steel"
+    ],
+    "generated": {
+      "family": "1dc3bb4c3611f87f2cc2b447a9844fdf7dea7005da1d7eb0a3de11d7afb17c55",
+      "materials": "642b2cacb0c2989d0cc06943b69afa8a29f3dec8cf8552e989f02e5870b62101",
+      "identity": "434a180c02aa98ba7725b417328218f479cde6589656f366b8d02414ff9bd96e",
+      "art_direction": "6e4186893b0eb3dbf12889ce35e62955e22f04feb2d38ed5cc368df6a4293dde",
+      "preserve": "9c802b23414a7c3f2fc2efbf5826e3683a5e2912a3e95ae816efe2c9d3bbfbf4",
+      "avoid": "a6a412560cb0d69d209bdd394ca66ab676dec0cb8985a7e60c39aa0fbef986b0",
+      "faces": "d4a13878c35e21d8999a27b4c03f9ce13c53c83045bde139f248d39eb8d4592d",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "81bf51a93e6db4677204b13ca81478b0be02470d49a0e9d9d0a7192422d0a86f"
+    }
+  }
+}

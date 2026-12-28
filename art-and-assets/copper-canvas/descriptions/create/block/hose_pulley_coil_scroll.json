@@ -1,0 +1,57 @@
+{
+  "asset": "create:block/hose_pulley_coil_scroll",
+  "name": "Hose Pulley Coil Scroll",
+  "family": "machinery.create",
+  "materials": [
+    "forged_iron",
+    "leather"
+  ],
+  "identity": "A narrow hanging hose pulley coil scroll, a dark rolled strip with three pale metal clamps spaced down its length and small side tabs that read as mounting or lacing points. It is vertical and slender, with a compact top, a longer central run, and a lower end that keeps the same hooked rhythm.",
+  "art_direction": {
+    "composition": "Paint it as a straight vertical industrial strip with the dark coil body centered and the bright clamp bands crossing it at intervals. Keep the silhouette thin and mechanical, with the side tabs tucked close so the object reads cleanly against empty space.",
+    "palette": "Near-black charcoal and deep brown-black for the coil body, with muted cool grey and silvery highlights on the clamps. Use restrained contrast, letting the metal read through small bright accents rather than broad shine.",
+    "details": "The sprite shows a long dark central strip with two prominent pale bands and small lateral protrusions on the right at upper and lower positions, plus a faint lighter cap near the top. Keep the contours crisp and slightly worn, with the clamp faces flatter and brighter than the body.",
+    "character": "Sturdy, utilitarian, and neatly engineered, like a carefully maintained workshop component. It should feel compressed and springy rather than decorative.",
+    "surface_treatment": "Use subtle wear on the clamp edges and a soft oil-dark sheen in the recessed dark strip.",
+    "shape_reading": "Emphasize the vertical stacking of bands so the item reads as a coil or rolled assembly, not a tool blade or banner."
+  },
+  "preserve": [
+    "One tall narrow silhouette with a dark central body.",
+    "Two bright clamp-like bands placed along the shaft.",
+    "Small side tabs/protrusions at the right side in the upper and lower sections.",
+    "A lighter top cap and a clear lower continuation with no added openings."
+  ],
+  "avoid": [
+    "Do not add extra rings, hooks, text, or moving joints.",
+    "Do not turn the side tabs into handles, ports, or straps that wrap around the whole object."
+  ],
+  "faces": {
+    "create:block/hose_pulley_coil_scroll": {
+      "part": "main vertical body",
+      "direction": "A narrow dark central strip running the full height, painted as a rolled or coiled hose surface with a nearly black brown core and subtle vertical sheen."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "021579d5627a10eb7e3dc3eb27c894577c0a080da4b28e5e5dc1c294f8d22968",
+    "suggested_materials": [
+      "dark rubberized hose"
+    ],
+    "generated": {
+      "family": "61fc734af76956d332587ffa16d1e4a9541cfec0fa2f5eff9505e5b03370f584",
+      "materials": "76f63582dc1036bdd80638b2c6a4d4c84c8c162334ee7615e3a624b550656b1d",
+      "identity": "9f8a51a66124a58acd4479933aa9a39708f9ef5c5004905e19d06f7365015a12",
+      "art_direction": "da177a15a556b649ca7967d3f3c48a5d965d00ae4fe4e37d6017270676a1be04",
+      "preserve": "19eb23fafb43153b17704f8dfe88246d15718913649894256760b9e615c1880f",
+      "avoid": "c66a380d11523efaa6cbfc8643cb3382f13aa81255062b57a4f44cd066c2fae6",
+      "faces": "84cd869dacc18351e2e337a20c6a95d2c2a6396cc46edeb7adf021af9ef98902",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

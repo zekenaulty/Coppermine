@@ -1,0 +1,57 @@
+{
+  "asset": "coppermine:entity/chest/storage/iron",
+  "name": "Iron",
+  "family": "architecture.models",
+  "materials": [
+    "iron"
+  ],
+  "identity": "An iron storage chest for the Coppermine workshop, built as a two-part chest with a hinged lid above and a larger body below. The front lock sits centered between them, and the silhouette stays boxy and utilitarian so players read it as a chest at a glance.",
+  "art_direction": {
+    "composition": "A flat unfolded chest texture with the lid across the upper section, the lock centered on the front seam, and the bottom body occupying the lower section. The overlay keeps the chest's original layout and lets the iron shell read as a sturdy mechanical container.",
+    "palette": "Cool iron greys with pale wear on edges, darker graphite recesses, and small silvery highlights at seams and catches. Keep the overall tone restrained and practical, with subtle contrast between panels and hardware.",
+    "details": "Paint the lid as a broad iron cap with crisp metal panel breaks and brighter worn edges, and the lower body as heavier plates with quieter mid-grey planes. The lock should feel like a small machined latch block with a neat central gleam, not a decorative emblem.",
+    "character": "Sturdy, workshop-made, and slightly cold, like a reinforced chest built to survive soot, tools, and constant use. Give it a precise mechanical finish rather than ornate ornament.",
+    "surface_finish": "Use hammered and rolled iron planes with small chips and clean bevels, plus restrained contact shadows where the hardware overlaps.",
+    "readability": "Keep the lid, lock, and base clearly separated by value so the chest remains easy to recognise in inventory and in-world."
+  },
+  "preserve": [
+    "Two-part chest silhouette with lid above and body below.",
+    "Centered lock on the front seam between lid and base.",
+    "No extra openings, handles, or fittings beyond the original chest hardware.",
+    "Flat orthographic layout that matches the chest's unfolded texture arrangement."
+  ],
+  "avoid": [
+    "Adding decorative motifs, wood grain, or brass accents.",
+    "Changing the lock position or inventing new straps or hinges.",
+    "Making the chest look open, transparent, or partially broken."
+  ],
+  "faces": {
+    "coppermine:entity/chest/storage/iron": {
+      "part": "lid",
+      "direction": "Upper chest lid with a dark iron field crossed by lighter metal bands and a central hinge-and-strut layout, edged by pale worn rims and small riveted joints. By part: lid: The chest lid shows a rigid iron cap with segmented metal panels and bright wear along the edges, keeping the top half clearly distinct; lock: The lock shows a compact mechanical latch in iron, with a centered pale highlight and darker surrounding housing; bottom: The bottom shows the main storage body as heavier iron plating, darker and quieter than the lid, with sturdy seams and restrained edge sheen."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "7cf5193b98be15b5dc03c14c13bbbe3c5007212490a5f4b807b26ba9de9f77d8",
+    "suggested_materials": [
+      "steel"
+    ],
+    "generated": {
+      "family": "ce3c7fe53f8ce5a9de11a0c8a7cecc39a27d88fd447c072d6413db182e3b8857",
+      "materials": "532011347486758a892b74f17f00dddc2c4f1b1d62e70d1899d34f61bfa848d5",
+      "identity": "c182d0b44997600a7e82e6b5ebaf143865018ecba1e8db6bbb5cb150fea0ae3d",
+      "art_direction": "2f80be1e1dd682dfe8ea6d4812da91f192e14af3343053164f8018946c60b2d6",
+      "preserve": "70d2cca1e60a76f396564f7db7f6e4f156c42c1087354b214e14dfee4694e21c",
+      "avoid": "aeb8db1127d0246c81c974cd432cc3042f4f7268f518101af72da21129865ea5",
+      "faces": "3cdb011c5ed1801bfbbae45720727df2775f2842ff1e8a88178329b1468d259c",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

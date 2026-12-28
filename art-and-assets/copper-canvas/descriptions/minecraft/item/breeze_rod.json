@@ -1,0 +1,58 @@
+{
+  "asset": "minecraft:item/breeze_rod",
+  "name": "Breeze Rod",
+  "family": "items.materials",
+  "materials": [
+    "stone",
+    "andesite_alloy"
+  ],
+  "identity": "A slender diagonal rod made of linked square segments, rising from lower left to upper right with a small tapered tip at the upper end. It reads as a floating item icon rather than a placed block, with no openings, fittings, or separate subparts beyond the segmented shaft.",
+  "art_direction": {
+    "composition": "Paint it as a clean segmented staff of cool stone-grey cubes with slightly lighter joints and a darker, bluer cap at the upper end. Keep the diagonal staircase silhouette crisp and evenly spaced, with gentle bevels and tiny contact shadows between segments.",
+    "palette": "Muted blue-grey and slate tones, with a pale highlight band along the upper-left edges and deeper indigo shading on the lower-right faces. Let the colors stay cool, restrained, and airy so the rod feels light and wind-touched.",
+    "details": "Use small facet shifts to make each segment feel individually cut, but avoid ornamental marks or texture clutter. The item should stay simple and readable against transparency, with only subtle worn edges and no glow.",
+    "character": "Elegant, lightweight, and elemental, like a compressed gust given a mechanical geometry. It should feel precise but almost weightless, as if assembled from calm air and stone light.",
+    "silhouette": "Preserve the exact ascending diagonal chain of square links and the slightly narrowed upper tip.",
+    "readability": "Keep strong separation between segments so the item remains instantly recognisable at inventory scale."
+  },
+  "preserve": [
+    "One continuous diagonal rod made of square stepped segments.",
+    "Lower-left origin and upper-right tapering tip.",
+    "Single item silhouette with transparent empty background.",
+    "No added attachments, sockets, or openings."
+  ],
+  "avoid": [
+    "Do not turn it into a staff, weapon, or wand with a grip or ornament.",
+    "Do not add feathers, cloth streamers, sparks, or a hollow center.",
+    "Do not round the segments into a smooth tube."
+  ],
+  "faces": {
+    "minecraft:item/breeze_rod": {
+      "part": "main rod",
+      "direction": "A stepped diagonal shaft of linked square blocks, each segment painted as a cool stone-grey facet with slightly darker lower-right sides and pale upper-left highlights."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "aa669d816439eae7ffef486cea6f922b3dcd9a0499b2be7e9173da80da321010",
+    "suggested_materials": [
+      "breeze essence"
+    ],
+    "generated": {
+      "family": "e88d53dd0f2c744db39f1e1f78b4f431256ef1acdae1b6a531a5ed8beca21e29",
+      "materials": "c4ff997944dd8e9fae4f312473ef5373d941aa5cfd765aa6ccfdf3230e48f011",
+      "identity": "731ee82b2a5beaf3cef370f3554715ada9dd21805fe769e759309ba71b7224f5",
+      "art_direction": "7dd8feec6e4df9210e80becc3222375d89fc3cd8359e3331a4530d027d53f2ca",
+      "preserve": "019e51329efe13a93d0f0b05f70a16ffcbd316ad2f371580a09d8d8bebeaf5bb",
+      "avoid": "84b4ab1beb0986ccabbf0361c2b94683640265ef6644b7c93093cee5c82cf036",
+      "faces": "637608e90e795b80d423507aeb3bb9f8bca045e5d23c62d92e54e9c7a4009739",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

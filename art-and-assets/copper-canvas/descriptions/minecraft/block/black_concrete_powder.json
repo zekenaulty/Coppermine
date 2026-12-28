@@ -1,0 +1,54 @@
+{
+  "asset": "minecraft:block/black_concrete_powder",
+  "name": "Black Concrete Powder",
+  "family": "terrain.loose",
+  "materials": [
+    "fired_clay"
+  ],
+  "identity": "A single block of black concrete powder, read as a compact loose-building material rather than a solid stone block. Its silhouette is a plain cube with no openings, fittings, or directional features.",
+  "art_direction": {
+    "composition": "Keep the block as a dense, even mass with subtle granular variation and a few slightly lighter specks scattered across the surface. Build the texture from broad dark planes with restrained pixel-level breakup so it reads as powdery and matte, not glossy or layered.",
+    "palette": "Near-black charcoal with very deep slate-grey shifts and sparse muted graphite flecks; keep the value range tight and quiet, with only tiny lifted notes for grain.",
+    "details": "Use soft, irregular mottling and small blocky tonal patches to suggest compacted powder. Avoid any seams, cracks, bands, or stone-like structure; the whole sprite should feel like a uniform loose material rendered in a heavy dark tone.",
+    "character": "Dry, inert, and heavy-looking, with a muted dusty presence rather than a polished finish.",
+    "surface_mood": "Let the surface feel slightly chalky in the highlights and absorbent in the shadows, with no shine.",
+    "shape_reading": "Preserve the simple cubic read and keep the visual noise evenly distributed so it tiles cleanly."
+  },
+  "preserve": [
+    "Plain cube silhouette.",
+    "Uniform black concrete powder identity.",
+    "No openings, hardware, or distinguishable face features."
+  ],
+  "avoid": [
+    "Gloss or wetness.",
+    "Visible stone strata, bricks, or boards.",
+    "Strong cracks, chips, or directional markings."
+  ],
+  "faces": {
+    "minecraft:block/black_concrete_powder": {
+      "part": "block surface",
+      "direction": "A flat field of near-black powdery material with scattered dark charcoal squares and a few lighter graphite flecks, arranged as a quiet evenly mottled face."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "7df8ba5003f0c41deb6d255114cafe211ad4c3804cf5c34ab6945323d4cad735",
+    "suggested_materials": [],
+    "generated": {
+      "family": "8286e2a1587a554bc0fc9477ad9ddddde38f352a944f5da646a25959131d71c7",
+      "materials": "f3f163973ee992972bdcbaca26f3e2b9fc2176e66498d13dbaba595bee65016b",
+      "identity": "321d61e29d4951e480b24183df21b87c54a88319dff73bfebe346b1c6c21825a",
+      "art_direction": "6ce9014d28cc0befbfc665eababa4c87009ad51a9cc14709aaa88cbf6d1a2b8d",
+      "preserve": "b5e5591265ca8a39fda7fdcc1b8f2b3008dd8d7e1c5d2e90086fbdae8a20482c",
+      "avoid": "1f30ba9c7804f1d17387354c038a6396532044335cd87b1d253804b84150c601",
+      "faces": "1cab8d2210fa60b7235768454d7098f7dd68187cfc15aec057efa9b51e0ae501",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

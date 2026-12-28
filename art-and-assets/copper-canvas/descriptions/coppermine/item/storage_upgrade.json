@@ -1,0 +1,58 @@
+{
+  "asset": "coppermine:item/storage_upgrade",
+  "name": "Storage Upgrade",
+  "family": "items.goods",
+  "materials": [
+    "iron",
+    "stone"
+  ],
+  "identity": "A small square storage-upgrade item: a flat grey plate with four tiny white square corner fittings arranged near each corner, centered in the sprite. It has no opening, handle, label, or extra parts, and reads as a compact module rather than a container.",
+  "art_direction": {
+    "composition": "Keep the object as a simple centered square icon with crisp edges and a slightly inset inner field, preserving the four corner accents and their spacing. Give the plate a subtle mechanical feel with a flat, engineered silhouette and minimal depth.",
+    "palette": "Cool mid-grey body with brighter white corner marks and faint darker edging for separation. Use restrained metal tones, with soft contrast and no decorative colour.",
+    "details": "Paint the main square as a smooth industrial plate with a clean, even surface and only slight tonal variation. The four corner squares should read as tiny fasteners or reinforced pads, evenly placed and clearly separated from the centre.",
+    "character": "Quiet, utilitarian, and technical, like a compact machine part made to be slotted into equipment. It should feel precise and dependable rather than ornate.",
+    "shape_language": "Keep the silhouette strictly square and centered, with no bevels or extrusions that would change the readable icon shape.",
+    "surface_treatment": "Use subtle worn highlights and a restrained metallic grain so the upgrade feels manufactured, not organic or magical."
+  },
+  "preserve": [
+    "Square, centered icon silhouette.",
+    "Four small white square accents, one near each corner.",
+    "No openings, handles, or moving parts.",
+    "Simple flat plate-like read with clean spacing."
+  ],
+  "avoid": [
+    "Adding bolts, vents, text, arrows, or symbols.",
+    "Changing the corner accents into circles or long straps.",
+    "Making it look like a chest, panel with hinges, or device with ports."
+  ],
+  "faces": {
+    "coppermine:item/storage_upgrade": {
+      "part": "the whole item face",
+      "direction": "front view"
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "8ae50aad2ab098130745a7680d0591b5a8a0aae92d924943069dedd0c7a6b56b",
+    "suggested_materials": [
+      "painted_steel"
+    ],
+    "generated": {
+      "family": "8142ae713c28a08935652aaa62d5eb50946115cd67cc060f8a40bb7a3c0d728c",
+      "materials": "a6040a665e854a8b47804b55a5be3c911f7c82b01fa763d3e8c5a9fd7b0a3d90",
+      "identity": "15ebc5bc98328a3b31428112814c81e05577023bff78dffb11eb38a44ba3e2cd",
+      "art_direction": "f0154f25a5b4f4a4aad44b7eaa4fa61a2fe8cf8da2adc6bf1f46ceff6c7bc0be",
+      "preserve": "7c794fb3e38ce10c6cd3e1e48d143c6e87f70c9ca9a072b378387ee9ac970476",
+      "avoid": "0e55b15fb313d899f8d4dcf74e898b16f85ec743101ac5db2c45d2d11ec38d94",
+      "faces": "fa5413b57069bcc03a1c6c0703befcc91e5fb188666006fa083072f019e1a62b",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

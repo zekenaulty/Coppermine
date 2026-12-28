@@ -1,0 +1,58 @@
+{
+  "asset": "minecraft:entity/skeleton/wither_skeleton",
+  "name": "Wither Skeleton",
+  "family": "creatures.monsters",
+  "materials": [
+    "bone"
+  ],
+  "identity": "Wither skeleton, a tall humanoid undead skeleton with a blocky skull, ribbed torso, thin limbs, and the usual Minecraft hostile pose.",
+  "art_direction": {
+    "composition": "Paint it as charred, ashy bone with a soot-darkened charcoal body and faint grey-bone highlights on the most exposed edges. Keep the silhouette lean and severe, with the skull, rib cage and limb bones reading clearly at a distance.",
+    "palette": "Near-black charcoal, cold graphite grey, and smoky mid-greys, with only tiny bone-grey accents and no bright colour.",
+    "details": "Use rough, scorched shading and broken contour strokes to suggest burned bone rather than smooth flesh. Let the joints and overlaps sink into darker masses, while the skull and ribs carry the clearest pale highlights.",
+    "character": "Menacing, ancient and smoke-stained, like a skeletal warrior from a cursed furnace.",
+    "surface": "Favor matte soot-dark planes with sparse pale scuffs on corners and edges, especially around the skull and bony limb ends.",
+    "readability": "Keep the head, rib cage and long limbs strongly separated by value so the mob remains instantly readable in-game."
+  },
+  "preserve": [
+    "Blocky humanoid skeleton proportions with a square skull, narrow torso, long upper and lower limbs, and the standard front-facing hostile stance.",
+    "Dark wither skeleton coloration overall, with the head, body, arms and legs each staying distinctly defined.",
+    "No added armor, weapons, horns, cloth, or extra appendages."
+  ],
+  "avoid": [
+    "Bright bone-white styling across the whole body.",
+    "Smooth skin, visible organs, or fleshy anatomy.",
+    "Any new openings, markings, or equipment not present in the original skin."
+  ],
+  "faces": {
+    "minecraft:entity/skeleton/wither_skeleton": {
+      "part": "head",
+      "direction": "A square skull painted in blackened bone tones, with the face area and crown broken by smoky grey patches and darker hollows; the eye sockets and jaw read as the creature's skull features, and the rest stays opaque with no opening. By part: head: A square skull with a scorched bone look, mostly blackened with a few grey bone highlights around the face and crown; left leg + right leg: Two narrow skeletal legs painted as charred lower limbs, dark overall with slight grey wear on the joints and feet; body: A compact rib cage and torso block in soot-dark bone, with the front slightly lighter so the chest shape still reads clearly; left arm + right arm: Two long skeletal arms in blackened bone, with subtle grey ridges at the elbows and forearms for structure."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The sprite is mostly dark, so the exact boundary between bone and soot is best treated as stylized rather than literal."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "da2ada73fb5b1dcfe766674ce844a4259243d2843fb9f33c29d30b9d5f6e9a2e",
+    "suggested_materials": [
+      "charred_bone"
+    ],
+    "generated": {
+      "family": "e5f8ce66c0d19993ab67e25ae679d3c9b92c2316490b7370b577fd016e8489f1",
+      "materials": "6ab9e234ed82f588dfba1c5f0329ef293e65ff8a61918a2a0260cd4c1a123eff",
+      "identity": "250bdce9ed23cfd34105fffb15e53c6e9a21f13f439c2363b9e7ee3042a06938",
+      "art_direction": "23b385d4f5e6a2666d386113773a67e0eca2b85935dcf9e62ab881ca8eb1fca5",
+      "preserve": "5389cc83566d2be8cfdd0d955db22fd34ea2fe9cf25726d565dfadee9a401c41",
+      "avoid": "9e74fbf0a39b8942d863b69f6ccb9c7f81aa78cb55f0b0c20147b8f0c1a68187",
+      "faces": "0c9e86334a9521446655617edb0ea776ec3db4179ddc51ac05263fedc85c221a",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "bf7c6f77fd14661ec15b862e2a321717b04a20de87f8606558e23d569faffb51"
+    }
+  }
+}

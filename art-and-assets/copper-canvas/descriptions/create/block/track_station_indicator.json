@@ -1,0 +1,62 @@
+{
+  "asset": "create:block/track_station_indicator",
+  "name": "Track Station Indicator",
+  "family": "machinery.create",
+  "materials": [
+    "andesite_alloy",
+    "iron",
+    "slate"
+  ],
+  "identity": "A square track station indicator plate, a flat mechanical sign panel with a centered framed symbol area and a simple dark border. It reads as a compact Create-style machine marker rather than a full block with depth or moving parts.",
+  "art_direction": {
+    "composition": "Keep the object as a flat, nearly square indicator tile with a darker outer frame and a lighter inset face. Preserve the centered geometric marking and the simple, blocky symmetry that makes it instantly readable as a station indicator.",
+    "palette": "Quiet cool greys with charcoal edging and a softer mid-grey inset, plus a slightly lighter inner accent for the symbol. Use restrained contrast and a few worn highlights rather than bright color.",
+    "details": "Paint the face as a crisp industrial plate with chamfered edges, subtle rivet-like hints at the corners, and a recessed central emblem area. Let the marking feel mechanically printed or inlaid, with hard angular shapes and gently worn contact points.",
+    "character": "Sturdy, utilitarian, and slightly weathered, like a workshop sign exposed to constant handling. The mood should be precise and readable, with a calm engineered clarity rather than decoration.",
+    "surface_treatment": "Use broken ink contours and small edge wear to suggest handled metal, while keeping the center area flat and legible.",
+    "contrast": "Reserve the strongest dark shapes for the border and emblem so the indicator remains readable at a glance."
+  },
+  "preserve": [
+    "Square overall silhouette.",
+    "Dark outer border surrounding a lighter central panel.",
+    "Centered station-indicator symbol layout with the same position and proportions.",
+    "Flat atlas artwork with no added depth or side structure.",
+    "Transparent background outside the sprite shape."
+  ],
+  "avoid": [
+    "Extra openings, vents, screws, or ports that are not already implied by the sprite.",
+    "Perspective, cast shadow, or environment effects.",
+    "Turning the symbol into text or adding a new emblem."
+  ],
+  "faces": {
+    "create:block/track_station_indicator": {
+      "part": "indicator plate",
+      "direction": "A flat square metal panel with a dark outer frame, a lighter inset center, and a compact geometric symbol in the middle, all arranged as a single readable sign face."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "Whether the central emblem is meant to be read as an arrow, track junction, or abstract station glyph."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "e016ae53b4b11811721124e7eb7705d6f11e0c43d62e476728a908198c688459",
+    "suggested_materials": [
+      "painted_iron"
+    ],
+    "generated": {
+      "family": "61fc734af76956d332587ffa16d1e4a9541cfec0fa2f5eff9505e5b03370f584",
+      "materials": "4a866e1fc71c9709fc485cbbab82dd08d8ab55bd00f9f8b1261c5c1c1efa1e1f",
+      "identity": "c0fbc91f017ed539c08489bd72cff88289d9b2e34132b2d5f4209fd7d848c660",
+      "art_direction": "e5a59ec33c2cffc3029b68dcc750a4fc31042cb5ad3f778b08f5772fe5afce58",
+      "preserve": "04eb8dafce66104b5e802d066f15452f7e6f3cc48628ce968c81b4238088168d",
+      "avoid": "31884e35f8e4e3742046885acaac06c76f5b4fde10b24ee2a47093de2c3d4acb",
+      "faces": "b62a28a81f39fbdc3717ae486c5ec731742c4d6c399ba21853336e540f392368",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4990440d2ef9250ed9dc2132d50be58a3462f248f8422eb54cc8433c0b807ccd"
+    }
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "asset": "minecraft:item/cooked_mutton",
+  "name": "Cooked Mutton",
+  "family": "items.food",
+  "materials": [
+    "organic"
+  ],
+  "identity": "A single cooked mutton chop as an inventory icon, shown diagonally with the bone end upright and the rounded meat mass tapering down-left. Its silhouette is a compact, irregular wedge with no extra garnish or container.",
+  "art_direction": {
+    "composition": "Paint it as a chunky roasted meat cut with a lifted bone-like spur at the top and a broad browned underside. Keep the form simple and readable, with the meat mass occupying most of the sprite and the narrow end rising cleanly above it.",
+    "palette": "Warm roasted browns with a deeper mahogany shadow and a small darker crust along the lower edge. Use a few muted pinkish-brown notes inside the meat so it still reads as cooked rather than charred.",
+    "details": "Use angular comic shadows to separate the upper spur, central slab, and lower belly of the chop. Keep the surface appetising but plain, with subtle cooked texture and no steam, bone detail, or sauce.",
+    "character": "Hearty and rustic, like a well-seared cut from a frontier cookfire. The mood should be solid, edible, and slightly rough-hewn rather than glossy.",
+    "lighting": "Place the strongest light on the upper-left planes and tuck the deepest shade beneath the lower-right mass. Keep the highlights small and painted, not shiny."
+  },
+  "preserve": [
+    "Single cooked meat chop only.",
+    "Diagonal orientation with the narrower end raised at the top and the thicker mass slanting down-left.",
+    "Irregular rounded silhouette and compact icon scale.",
+    "Readable separation between the browned crust and the inner meat tones."
+  ],
+  "avoid": [
+    "Adding a plate, bone shaft, garnish, or any extra food item.",
+    "Making it look raw, smoked, sauced, or bloody.",
+    "Symmetrical anatomy or a clean geometric shape."
+  ],
+  "faces": {
+    "minecraft:item/cooked_mutton": {
+      "part": "entire inventory icon",
+      "direction": "The sprite shows a single browned mutton chop with a small upright top spur, a broad central meat body, and a darker lower crust tapering toward the left. The form is opaque, meaty, and unframed, with no opening or glass."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "b286c85bc818b9d2177cd84448c5f7d4195cd8ea9f8c9862f6d531f30ac5d5d2",
+    "suggested_materials": [
+      "smoked_meat"
+    ],
+    "generated": {
+      "family": "eb328c80b2b4dc64099bf4dd055eb8b728ef6b2b590117e117bea7673a0a96d1",
+      "materials": "2ad15e2361d7e15e21eea0c46223c7ed112e77afa6196affed26e0d8bd363dc7",
+      "identity": "635407fb428add766df945da96a4cc286eac7c2fe6c143807ebeeee2195d7f92",
+      "art_direction": "05d48592de0100c45b73f1ad0515feab387a293f3bd173c36483d6f6610523d7",
+      "preserve": "b5ee01f37ed9a53aa99574bba91033f52109d36669816def8847ae888cb77460",
+      "avoid": "b30c9657ad67c6d5e4c5a1832ce14367566cdc47b5f414b4744b5a2644979fcb",
+      "faces": "ee1927c0845f31028048690658f9bd7097303ff784359f49397c2d45dc202aed",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

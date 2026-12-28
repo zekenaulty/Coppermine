@@ -1,0 +1,65 @@
+{
+  "asset": "create:block/item_drain",
+  "name": "Item Drain",
+  "family": "machinery.create",
+  "materials": [
+    "copper",
+    "andesite_alloy"
+  ],
+  "identity": "A copper item drain: a squat square-bodied Create machine block that presents a framed top grate and a solid copper side casing. Its silhouette is a simple block with a recessed central drain opening implied on the top face and no extra knobs or side ports.",
+  "art_direction": {
+    "composition": "Keep the side as a broad copper panel with a slightly inset middle and stronger border bands, while the top reads as a square grid set into a dark frame. The design should feel heavy, machined, and compact, with crisp module edges and minimal ornament.",
+    "palette": "Warm salmon copper with peach highlights and a few muted brown-red facets, paired with cool dark grey andesite alloy framing. Use small touches of bright wear on edges and deeper shadow in seams, but keep the overall surface calm and evenly lit.",
+    "details": "The side sprite is mostly a copper slab with a darker top lip and a lighter lower band, plus a softly faceted central field. The top sprite is a square grate framed by dark alloy, with a regular 3-by-3-like lattice and small bright accent points at the intersections; the open center reads as a drain.",
+    "character": "Sturdy workshop plumbing, more practical than decorative, with a refined industrial Copper & Canvas finish. It should feel like a dependable fitting for moving items downward through a machine line.",
+    "surface_treatment": "Paint the copper as hand-polished plate with subtle planar shifts and a few softened wear marks rather than a smooth plastic sheen.",
+    "frame_treatment": "Keep the surrounding alloy dark and structural, with clean chamfers and a slightly heavier outline where the grid meets the border."
+  },
+  "preserve": [
+    "Square block silhouette with a top-opening drain read.",
+    "Top face contains a centered grid/grate and no extra openings elsewhere.",
+    "Side face is a mostly solid copper panel with a darker upper band and lighter lower band.",
+    "No handles, valves, pipes, labels, or added fittings beyond the original layout."
+  ],
+  "avoid": [
+    "Showing a side spout or outlet.",
+    "Making the top into a closed lid; it must still read as a drain opening.",
+    "Adding bolts or vents that change the sparse industrial silhouette."
+  ],
+  "faces": {
+    "create:block/item_drain_side": {
+      "part": "main side casing",
+      "direction": "A broad copper side panel fills the sprite, with a darker charcoal-grey strip running across the top edge and a lighter copper band along the bottom. The middle stays mostly solid and faceted, reading as a plated housing rather than an opening."
+    },
+    "create:block/item_drain_top": {
+      "part": "top grate and rim",
+      "direction": "A square dark frame surrounds a regular metal grate, with pale grey bars and small bright accent squares at the intersections. The center reads as a recessed drain opening, not a solid cap."
+    }
+  },
+  "shared": [
+    "create:block/copper_underside",
+    "create:block/pump"
+  ],
+  "uncertain": [
+    "The shared pump/copper underside context suggests adjacent compatibility, but this sprite itself only needs the drain block’s own side and top textures."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "56e526d681337f2f9c73410f46e8244cd442f3bb362638e09c18a43a5d825c46",
+    "suggested_materials": [],
+    "generated": {
+      "family": "61fc734af76956d332587ffa16d1e4a9541cfec0fa2f5eff9505e5b03370f584",
+      "materials": "08666c782f01409405e954cd8e4259593fa5ffce83f1e63f6c4fdcd4e517f04e",
+      "identity": "38229383a75cea6ea2647a9652972f2da363ee130323548eb08d329ee70da7c8",
+      "art_direction": "39f9fe01fd990dd5b219b04c1484bef9b490c2e57a50435c12f85cdc353cf53b",
+      "preserve": "29aa6ef2636c3f5c1b2ab78392f2ce267fda434578fe83f16af5499798ed955f",
+      "avoid": "ff057870aa627b0c3c6284f24548e6c8c95be075959255a77c204b19ff6689f9",
+      "faces": "ece3e66038cfb3751f216f6cdb16b7cd85914cfe24acb373d3ffbd8d8e884ce0",
+      "shared": "fd66cccfae04d476ec5829a6fb642b69d681caba1c68330f6b5a79e2c9be9c33",
+      "uncertain": "8b815d6842bf3b8f945d4ab5dfce670815a51ad3f52a9d9f2c1dd9d1302cc088"
+    }
+  }
+}

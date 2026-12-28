@@ -1,0 +1,55 @@
+{
+  "asset": "minecraft:entity/zombie_villager/profession/butcher",
+  "name": "Butcher",
+  "family": "creatures.folk",
+  "materials": [
+    "wool",
+    "iron"
+  ],
+  "identity": "Zombie villager butcher profession layer: a red butcher's cap and a pale butcher’s apron/robe overlay for a villager skin.",
+  "art_direction": {
+    "composition": "Keep the hat as a small, low cap perched on the head and the robe as the front-and-back clothing layer that wraps the torso. Leave the rest transparent so only these profession pieces read over the base zombie villager skin.",
+    "palette": "Use muted meat-reds for the cap with darker maroon shading and worn grey-white cloth for the robe with cool grey shadows and small dark accents.",
+    "details": "The cap should feel compact and workmanlike, with simple folded planes and slightly heavier dark edging where it tucks against the head. The robe reads as a butcher’s apron or tunic paneling, mostly pale with sparse darker folds and a clean utilitarian finish.",
+    "character": "Practical and slightly grimy, like a working-market butcher’s uniform adapted to an undead villager.",
+    "transparency": "Keep all unpainted pixels empty so the base skin can show through everywhere this layer does not cover.",
+    "shading": "Use flat, readable cloth folds and a few angular shadow blocks rather than fine fabric detail."
+  },
+  "preserve": [
+    "This is the butcher profession layer for a zombie villager.",
+    "The hat remains a small headpiece in the top region of the skin.",
+    "The robe/apron remains the clothing layer over the torso and does not add new body parts."
+  ],
+  "avoid": [
+    "Do not add tools, meat cuts, straps, buttons, pockets, or any extra emblem not present in the layer.",
+    "Do not paint the base body, hands, or legs as part of this overlay.",
+    "Do not turn the cap or robe into a full hat-and-coat costume with new silhouettes."
+  ],
+  "faces": {
+    "minecraft:entity/zombie_villager/profession/butcher": {
+      "part": "hat",
+      "direction": "A compact butcher’s cap in deep muted red with darker maroon shading and a slightly heavier brim-like lower edge, painted as a small head-top garment with no added emblem or trim. By part: hat: The hat is a small butcher’s cap, painted in worn brick-red cloth with darker folds and a snug, low profile; robe: The robe is the butcher’s clothing layer, a pale apron-like garment with cool grey shadows and simple utilitarian folds."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "378a75fce3ec5c7902b140883c1862a3912f7cff6dbc6527ba616df6b457b64c",
+    "suggested_materials": [],
+    "generated": {
+      "family": "8c6cfbe9005638c555a2ae2fb007d583396ec618959c09c5b9060d6dfcd3c63a",
+      "materials": "9803ab26aca6926a87c55ad002fd1baac3a2470210e7cf47addf5a15dcc69364",
+      "identity": "e2950cc708eaf4ce3ff7606e38b2ae8f8a43c0cdc87d4493d3ef859ad58fe59b",
+      "art_direction": "bd55ee641a6bf89d855a36229c8ee90962a7154b082474b111c555e3fe0f6254",
+      "preserve": "9a9cbc1671499db6cfab162d3a2babcbe00bd51e13bbe89380aaa3bd5cc7aeaa",
+      "avoid": "68ab3d9660db4767e66edaf2a501959eae7c777aaef1792165fad26de9443563",
+      "faces": "96192c9efb950093b2aefe07ad0c3f3be0eaa158aae2013e997be646d8ffbda6",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

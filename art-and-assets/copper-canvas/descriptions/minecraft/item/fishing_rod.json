@@ -1,0 +1,62 @@
+{
+  "asset": "minecraft:item/fishing_rod",
+  "name": "Fishing Rod",
+  "family": "items.tools",
+  "materials": [
+    "honey_oak",
+    "iron",
+    "paper"
+  ],
+  "identity": "A held fishing rod shown as a slender diagonal shaft with a small reel-like block near the lower middle and a pale hooked line/line weight hanging from the lower end. The silhouette is narrow and broken by the bend and hanging tackle, with no extra attachments beyond the rod, reel, and line.",
+  "art_direction": {
+    "composition": "Paint it as a compact inventory icon with a dark wood shaft stepping diagonally across the square, a small metal reel housing set just off the lower shaft, and a short pale line segment dangling from the tip. Keep the forms crisp and separated, with simple angular facets and a few stronger shadows where the parts overlap.",
+    "palette": "Warm brown wood, cool grey metal, and a pale off-white line, with restrained highlights and a small amount of contrast to keep the tool readable.",
+    "details": "The shaft should read as wood with slight grain shifts and a few darker joints or wrapped transitions, while the reel is a simple blocky metal accent rather than a detailed mechanism. The hanging end should stay light and narrow, preserving the rod's unmistakable fishing tackle profile.",
+    "character": "A utilitarian frontier tool with a hand-made, lightly worn feel, more practical than ornate.",
+    "readability": "Keep the diagonal rod instantly legible at inventory size, with the reel and line separated enough from the shaft to avoid merging.",
+    "style": "Use Copper & Canvas' comic-ink edges and small faceted shading, but keep the object plain and functional rather than decorative."
+  },
+  "preserve": [
+    "Single fishing rod item with a long diagonal shaft.",
+    "Small metallic reel section near the lower middle of the rod.",
+    "Short pale hanging line or hook element at the lower end.",
+    "No extra hooks, floats, bait, or secondary tools.",
+    "The narrow broken silhouette and overall orientation."
+  ],
+  "avoid": [
+    "Do not turn it into a pole, staff, spear, or bundled tackle set.",
+    "Do not add a hook lure, bait, bobber, or visible fish.",
+    "Do not add ports, labels, knots, or hardware the sprite does not show."
+  ],
+  "faces": {
+    "minecraft:item/fishing_rod": {
+      "part": "shaft and lower tackle",
+      "direction": "A slender brown wooden rod runs diagonally across the sprite with a small grey metal block set near the lower middle and a pale hanging line element at the tip; the wood is the main body and the metal reads as the compact reel/fixture."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The exact shape of the reel housing is simplified in the sprite and may be interpreted as a compact wrapped fixture rather than a fully mechanical reel."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "eb302242904461d73cfb52c35cd0a159137603a8d7a7602b1a043d99ad2f805e",
+    "suggested_materials": [
+      "string"
+    ],
+    "generated": {
+      "family": "1dc3bb4c3611f87f2cc2b447a9844fdf7dea7005da1d7eb0a3de11d7afb17c55",
+      "materials": "b7b2a2ed1900a8215dad143c6440b53c8ce44cf2ef10498717f23764b631c45b",
+      "identity": "0d0ea63347473e19dc0021005f59a9478f5a30c6a939c04ace8055e1db3cdba4",
+      "art_direction": "960f70fe247c42be6af666355303b69d942f738732808277999696219c4bb5da",
+      "preserve": "aa4ae199387f486e71e8a3db11b81d17a92b1baea4ab4cef7ab36eefc5d95993",
+      "avoid": "4f7c06732164fd906f5ea59a366007ba6910d6ae33e40007cb326141a14939f7",
+      "faces": "73dc064f85df7f3022fe277967d3a237578181ffdd30b2d218daa32ec2919dab",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "c8660eec975db1c43e93525d98845208edf5c19a6350148346d9d66930e0fb59"
+    }
+  }
+}

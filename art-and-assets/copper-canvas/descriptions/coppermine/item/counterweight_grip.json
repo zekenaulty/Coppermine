@@ -1,0 +1,63 @@
+{
+  "asset": "coppermine:item/counterweight_grip",
+  "name": "Counterweighted Grip",
+  "family": "items.tools",
+  "materials": [
+    "brass",
+    "forged_iron",
+    "honey_oak",
+    "leather"
+  ],
+  "identity": "A compact counterweighted grip for a machine tool, shown as a single diagonal handle with a heavier end block and a slimmer grip shaft. It reads as one assembled item with no extra ports or moving parts beyond the weighted head and the wrapped handle body.",
+  "art_direction": {
+    "composition": "Paint it as a short diagonal held-together grip, with a bulky counterweight at one end and a tapered handhold leading to the other. Keep the silhouette chunky and mechanical, with the weight visually offset from the shaft.",
+    "palette": "Warm brass, dark forged iron, and honeyed brown grip tones, with small bright edge catches and deep brown shadow planes. Use a few muted cream highlights on the lighter cap and restrained dark accents at joints and overlaps.",
+    "details": "The lower-left end should read as the weighted foot, darker and denser, while the upper-right end finishes in a pale capped block. Keep the body faceted into stepped segments, with a slightly worn hand-contact strip and crisp overlap shadows where the parts meet.",
+    "character": "Sturdy, engineered, and practical, like a well-used workshop handle balanced for control. It should feel weighty but refined, with subtle handwear rather than decorative flourish.",
+    "lighting": "Use even front lighting with small local shadow shapes only, preserving the flat inventory-icon readability.",
+    "surface": "Let the shaft feel wrapped or smoothed by use, while the counterweight stays more metallic and rigid."
+  },
+  "preserve": [
+    "Single item silhouette on a transparent background.",
+    "Diagonal orientation from lower-left to upper-right.",
+    "Bulky counterweight at one end and slimmer grip body extending from it.",
+    "No added openings, sockets, or extra fittings."
+  ],
+  "avoid": [
+    "Background color or scene elements.",
+    "Text, labels, borders, or frame.",
+    "Any new mechanical holes or attachment points not implied by the sprite."
+  ],
+  "faces": {
+    "coppermine:item/counterweight_grip": {
+      "part": "The whole inventory sprite, including the weighted end, stepped shaft, and pale capped tip.",
+      "direction": "Front-facing icon view; paint the lower-left end as the dense counterweight, the middle as the graspable shaft, and the upper-right as the light end cap with clear faceted transitions."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "Whether the pale upper cap is brass or a lighter worn metal.",
+    "Whether the darker mid-body is wrapped leather or shadowed metal with a handled finish."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "97a8b9d142faabe0574a5ea194ace974a791f553cbeff2794beded156eef473e",
+    "suggested_materials": [
+      "darkened brass"
+    ],
+    "generated": {
+      "family": "1dc3bb4c3611f87f2cc2b447a9844fdf7dea7005da1d7eb0a3de11d7afb17c55",
+      "materials": "d15db6c7ca169f806013e921154c5f699958dcf863766615373169d871753233",
+      "identity": "85aaa31a015d8d40c3f11bfcdcfe86a880bb30e9b643841d8e550ccbc03159f2",
+      "art_direction": "a402152c096522cafb948797a52eb2a8b498e964ca5e369524676d85cc2cdbe4",
+      "preserve": "8a57a6662d2d3396fb4f258068fd0ca6f771698f03d0cae3876cf66d739a006f",
+      "avoid": "b7f1185ee581bc733374084756a72f3e025ba1735b9e4047dfd358ea1aa84076",
+      "faces": "5329e1372961e85a4c4668385f4a148e404d7052ea9487f25586be17b0d203f5",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "3215e465c6b8a24f92b652f83b955176d229ee2837a25b310f402fb6ad9cfdb8"
+    }
+  }
+}

@@ -1,0 +1,58 @@
+{
+  "asset": "minecraft:block/glass",
+  "name": "Glass",
+  "family": "architecture.glass",
+  "materials": [
+    "glass"
+  ],
+  "identity": "A full cube of clear glass, rendered as a single seamless pane texture with the same material on all six faces.",
+  "art_direction": {
+    "composition": "Keep the cube completely open and transparent, with only the thin glass body and its edge tint; the texture reads as a flat UV for the whole block rather than separate framed parts.",
+    "palette": "Very pale cool glass tones with a soft cyan-blue rim and faint milky streaking, mostly transparent and lightly tinted at the edges.",
+    "details": "Paint the face as an almost empty clear field with a few subtle cloudy streaks and brighter edge catching, so the block reads as glass rather than solid stone. Preserve the visible transparency and the simple cube silhouette with no added frame, seams, or decorative lead lines.",
+    "character": "Clean, airy, and slightly luminous, like hand-finished pane glass in a clockwork workshop window.",
+    "opacity": "Let most of the sprite remain clear and lightly tinted, with only gentle haze and edge glints to suggest thickness.",
+    "edge_treatment": "Give the perimeter a soft bright rim and a touch of cooler shading near corners, but keep it restrained and even."
+  },
+  "preserve": [
+    "Single cube block made of transparent glass.",
+    "Same texture applied to all six faces.",
+    "No openings, frames, hinges, or internal hardware.",
+    "The block must remain visually readable as glass and not as a solid opaque material."
+  ],
+  "avoid": [
+    "Any metal or wood frame.",
+    "Leaded pane patterns or divided window panes.",
+    "Strong reflections, heavy fogging, or opaque frosting.",
+    "Surface motifs, cracks, or decorative borders."
+  ],
+  "faces": {
+    "minecraft:block/glass": {
+      "part": "up/down/north/south/east/west",
+      "direction": "the entire cube face, representing the clear glass volume on all six sides"
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "cb930df2935e78d7c8945e159f31bfa0b4ea0e751c3382e1da711f19349f65b8",
+    "suggested_materials": [
+      "clear_glass"
+    ],
+    "generated": {
+      "family": "cc20a6dcfbb432f6504c36539d8bfe6c7d03d23ca59cd7e1058c89ab0bcef9ae",
+      "materials": "aa4ba403ec64a6d050346d7da04ebb3a89bad28b6c0260f77fcfb30e0ddf671a",
+      "identity": "a0e61904c94f84bc9c8595b35aca26efc7b11e4f55bfc3c9529ad1590bf9eea5",
+      "art_direction": "8c2bd59cae2352f000bea816940a10d07c2cdf473b2d5982d4307b10d88c2ba7",
+      "preserve": "a0c9095455a81c1a36b933f703b99b0ba963831c4218dee680ba18d484613449",
+      "avoid": "da67c60aeb812f1c1d50f5ca3a485dc5fa805e8b37e61d69f30c75ce3575cffa",
+      "faces": "abe4af857c1c914af4cfafa196977bfbfa0abaf21f79eacdfb1ed4b34d9e3ded",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

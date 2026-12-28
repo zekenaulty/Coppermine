@@ -1,0 +1,61 @@
+{
+  "asset": "create:item/furnace_minecart_contraption",
+  "name": "Furnace Minecart Contraption",
+  "family": "machinery.create",
+  "materials": [
+    "stained_timber",
+    "iron",
+    "stone"
+  ],
+  "identity": "A compact minecart furnace contraption seen as a small inventory icon, with a dark brown furnace body seated in a pale grey metal cart frame. The silhouette is round and squat, with the cart rim hugging the furnace and a single dark front opening implied at the center of the furnace face.",
+  "art_direction": {
+    "composition": "Build it as a tight circular bundle: the furnace fills the middle mass, while the minecart wraps around it in a low, angular ring. Keep the upper furnace block dominant and the cart frame visible around the lower half and sides.",
+    "palette": "Deep umber browns against cool grey metal, with charcoal shadows in the recesses and a few warm reddish-brown notes in the furnace body. Use muted, work-worn tones rather than bright firelight.",
+    "details": "Show a dark furnace mouth at the front center, with the cart’s thick rim and supports stepping around the lower edge in chunky faceted metal. Let the furnace read as solid and soot-darkened, with only a little brighter wear on exposed corners.",
+    "character": "A sturdy, hand-built little machine, heavy, functional, and slightly soot-stained, like a portable forge carriage used in a frontier workshop.",
+    "surface_treatment": "Paint the furnace body as worn dark stained timber-like blocks and the cart as cool iron with crisp chamfers and a few bright edge glints.",
+    "lighting": "Keep the icon evenly lit and matte, with only small local highlights on metal edges and no glow spilling from the furnace."
+  },
+  "preserve": [
+    "Small minecart furnace contraption as a single compact object.",
+    "Dark furnace body centered in the icon.",
+    "Pale grey cart frame wrapping around the lower half and sides.",
+    "Readable front furnace opening and squat circular silhouette."
+  ],
+  "avoid": [
+    "Any extra pipes, wheels, levers, or ports not visible in the sprite.",
+    "Open flame, smoke, or a bright emissive glow.",
+    "Turning the cart into a full wagon or the furnace into a separate block."
+  ],
+  "faces": {
+    "create:item/furnace_minecart_contraption": {
+      "part": "main body",
+      "direction": "A rounded dark furnace mass with a small central mouth, brown and soot-stained, occupying the upper-middle of the icon."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The exact front opening shape is partially obscured by the pixel layout, so keep it modest and centered rather than exaggerated."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "d5739b7771ade541a41e2d0552aeffa4ac759ad195c20d0aa0e3beeb2086bdfe",
+    "suggested_materials": [
+      "soot-dark iron"
+    ],
+    "generated": {
+      "family": "61fc734af76956d332587ffa16d1e4a9541cfec0fa2f5eff9505e5b03370f584",
+      "materials": "662f9c6899486504dcd7573daaf0f1b962fafc0a685e3ef8fed3bd7a201b4106",
+      "identity": "c77151f79f4f0981dc544f58693709bd7b4557a7893c945511a50a1524e69110",
+      "art_direction": "19008d386748ef237f71d571ad533032d876fcc4e25fc6cef682bed263ed43b9",
+      "preserve": "1d4f28f8b02361de14a00acc9e56417c26e13604ca129f0587e6d3fb58006ff7",
+      "avoid": "692b2acef6d40a54bef1f7601919512b3d0f6dbbbcb0873102176cc9b580d500",
+      "faces": "c889a94ffb7fcb96c1fae133c8e3139b9e3fd5c096931dc2055615b3205a9dd1",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "58f6775958e9e7acd2456d819f1e2b2df28b42eb9e1c2c7e26431287fd9e4793"
+    }
+  }
+}
