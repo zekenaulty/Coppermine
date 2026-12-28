@@ -1,0 +1,68 @@
+{
+  "tick": 658,
+  "ports": {
+    "item": {
+      "south": {
+        "Speed": 7,
+        "Priority": 7,
+        "InsertChannel": 12,
+        "Extract": 1,
+        "Insert": 1
+      },
+      "north": {
+        "Control": "NEVER",
+        "Extract": 0,
+        "Insert": 0
+      },
+      "west": {
+        "InsertChannel": 12,
+        "Extract": 0,
+        "Insert": 1
+      }
+    }
+  },
+  "north": {
+    "Nozzle": 1,
+    "Next": 0,
+    "Access": {
+      "Origin": {
+        "Since": 0,
+        "Team": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "Owner": [
+        1151138027,
+        -2076559092,
+        -1207604499,
+        12195965
+      ],
+      "Rear": {
+        "Since": 0,
+        "Team": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "Hub": 11269994352581,
+      "Mouth": {
+        "Since": 0,
+        "Team": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "Dimension": "minecraft:overworld",
+      "Face": "north",
+      "Eject": 1
+    }
+  },
+  "barrel": []
+}
