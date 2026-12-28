@@ -1,0 +1,377 @@
+{
+  "original": {
+    "original": {
+      "files": 86,
+      "sha256": "e1977ad8300b31e372291753291eb821179aff1213de065f6c4914e29261355e"
+    },
+    "beforeUpgrade": {
+      "files": 86,
+      "sha256": "e1977ad8300b31e372291753291eb821179aff1213de065f6c4914e29261355e"
+    },
+    "stopped": {
+      "tick": 2798,
+      "machine": {
+        "CopperlineRefiner": {
+          "Meshes": {
+            "Size": 6,
+            "Items": [
+              {
+                "count": 1,
+                "Slot": 0,
+                "id": "coppermine:fiber_mesh"
+              },
+              {
+                "count": 1,
+                "Slot": 1,
+                "id": "coppermine:copper_mesh"
+              },
+              {
+                "count": 1,
+                "Slot": 2,
+                "id": "coppermine:brass_mesh"
+              },
+              {
+                "count": 1,
+                "Slot": 3,
+                "id": "coppermine:iron_mesh"
+              },
+              {
+                "count": 1,
+                "Slot": 4,
+                "id": "coppermine:gold_mesh"
+              },
+              {
+                "count": 1,
+                "Slot": 5,
+                "id": "coppermine:diamond_mesh"
+              }
+            ]
+          },
+          "Overflow": "EXCESS",
+          "SharedTable": {
+            "Items": [],
+            "TableDrawerGroups": [
+              {
+                "Type": {
+                  "count": 1,
+                  "id": "minecraft:paper"
+                },
+                "Slot": 0,
+                "Quantity": 37
+              }
+            ]
+          },
+          "CobbleRoute": "gravel_wash"
+        },
+        "Speed": 0.0,
+        "keepPacked": 0,
+        "x": 40,
+        "y": -59,
+        "z": 40,
+        "id": "coppermine:advanced_refinery",
+        "EngineGeneratedRpm": 0
+      },
+      "inventory": [
+        {
+          "count": 23,
+          "Slot": 9,
+          "id": "minecraft:dirt"
+        }
+      ],
+      "starterBelt": [
+        {
+          "count": 1,
+          "Slot": 0,
+          "components": {
+            "minecraft:custom_data": {
+              "Pages": 1,
+              "BeltFormat": 1,
+              "BeltId": [
+                -198787468,
+                1719092717,
+                -1715266593,
+                2038148216
+              ]
+            }
+          },
+          "id": "coppermine:work_belt"
+        }
+      ]
+    }
+  },
+  "upgraded": {
+    "tick": 4995,
+    "machine": {
+      "CopperlineRefiner": {
+        "Meshes": {
+          "Size": 7,
+          "Items": [
+            {
+              "count": 1,
+              "Slot": 0,
+              "id": "coppermine:fiber_mesh"
+            },
+            {
+              "count": 1,
+              "Slot": 1,
+              "id": "coppermine:copper_mesh"
+            },
+            {
+              "count": 1,
+              "Slot": 2,
+              "id": "coppermine:brass_mesh"
+            },
+            {
+              "count": 1,
+              "Slot": 3,
+              "id": "coppermine:iron_mesh"
+            },
+            {
+              "count": 1,
+              "Slot": 4,
+              "id": "coppermine:gold_mesh"
+            },
+            {
+              "count": 1,
+              "Slot": 5,
+              "id": "coppermine:diamond_mesh"
+            },
+            {
+              "count": 1,
+              "Slot": 6,
+              "id": "coppermine:netherite_mesh"
+            }
+          ]
+        },
+        "Overflow": "EXCESS",
+        "SharedTable": {
+          "Items": [],
+          "TableDrawerGroups": [
+            {
+              "Type": {
+                "count": 1,
+                "id": "minecraft:paper"
+              },
+              "Slot": 0,
+              "Quantity": 37
+            }
+          ]
+        },
+        "CobbleRoute": "gravel_wash"
+      },
+      "Speed": 0.0,
+      "keepPacked": 0,
+      "x": 40,
+      "y": -59,
+      "z": 40,
+      "id": "coppermine:advanced_refinery",
+      "EngineGeneratedRpm": 0
+    },
+    "inventory": [
+      {
+        "count": 23,
+        "Slot": 9,
+        "id": "minecraft:dirt"
+      }
+    ],
+    "starterBelt": [
+      {
+        "count": 1,
+        "Slot": 0,
+        "components": {
+          "minecraft:custom_data": {
+            "Pages": 1,
+            "BeltFormat": 1,
+            "BeltId": [
+              -198787468,
+              1719092717,
+              -1715266593,
+              2038148216
+            ]
+          }
+        },
+        "id": "coppermine:work_belt"
+      }
+    ]
+  },
+  "removed": {
+    "tick": 6046,
+    "machine": {
+      "CopperlineRefiner": {
+        "Overflow": "EXCESS",
+        "SharedTable": {
+          "Items": [],
+          "TableDrawerGroups": [
+            {
+              "Type": {
+                "count": 1,
+                "id": "minecraft:paper"
+              },
+              "Slot": 0,
+              "Quantity": 37
+            }
+          ]
+        },
+        "CobbleRoute": "gravel_wash"
+      },
+      "Speed": 0.0,
+      "keepPacked": 0,
+      "x": 40,
+      "y": -59,
+      "z": 40,
+      "id": "coppermine:advanced_refinery",
+      "EngineGeneratedRpm": 0
+    },
+    "inventory": [
+      {
+        "count": 1,
+        "Slot": 2,
+        "id": "coppermine:fiber_mesh"
+      },
+      {
+        "count": 1,
+        "Slot": 3,
+        "id": "coppermine:copper_mesh"
+      },
+      {
+        "count": 1,
+        "Slot": 4,
+        "id": "coppermine:brass_mesh"
+      },
+      {
+        "count": 1,
+        "Slot": 5,
+        "id": "coppermine:iron_mesh"
+      },
+      {
+        "count": 1,
+        "Slot": 6,
+        "id": "coppermine:gold_mesh"
+      },
+      {
+        "count": 1,
+        "Slot": 7,
+        "id": "coppermine:diamond_mesh"
+      },
+      {
+        "count": 1,
+        "Slot": 8,
+        "id": "coppermine:netherite_mesh"
+      },
+      {
+        "count": 23,
+        "Slot": 9,
+        "id": "minecraft:dirt"
+      }
+    ],
+    "starterBelt": [
+      {
+        "count": 1,
+        "Slot": 0,
+        "components": {
+          "minecraft:custom_data": {
+            "Pages": 1,
+            "BeltFormat": 1,
+            "BeltId": [
+              -198787468,
+              1719092717,
+              -1715266593,
+              2038148216
+            ]
+          }
+        },
+        "id": "coppermine:work_belt"
+      }
+    ]
+  },
+  "confirmed": {
+    "tick": 7013,
+    "machine": {
+      "CopperlineRefiner": {
+        "Overflow": "EXCESS",
+        "SharedTable": {
+          "Items": [],
+          "TableDrawerGroups": [
+            {
+              "Type": {
+                "count": 1,
+                "id": "minecraft:paper"
+              },
+              "Slot": 0,
+              "Quantity": 37
+            }
+          ]
+        },
+        "CobbleRoute": "gravel_wash"
+      },
+      "Speed": 0.0,
+      "keepPacked": 0,
+      "x": 40,
+      "y": -59,
+      "z": 40,
+      "id": "coppermine:advanced_refinery",
+      "EngineGeneratedRpm": 0
+    },
+    "inventory": [
+      {
+        "count": 1,
+        "Slot": 2,
+        "id": "coppermine:fiber_mesh"
+      },
+      {
+        "count": 1,
+        "Slot": 3,
+        "id": "coppermine:copper_mesh"
+      },
+      {
+        "count": 1,
+        "Slot": 4,
+        "id": "coppermine:brass_mesh"
+      },
+      {
+        "count": 1,
+        "Slot": 5,
+        "id": "coppermine:iron_mesh"
+      },
+      {
+        "count": 1,
+        "Slot": 6,
+        "id": "coppermine:gold_mesh"
+      },
+      {
+        "count": 1,
+        "Slot": 7,
+        "id": "coppermine:diamond_mesh"
+      },
+      {
+        "count": 1,
+        "Slot": 8,
+        "id": "coppermine:netherite_mesh"
+      },
+      {
+        "count": 23,
+        "Slot": 9,
+        "id": "minecraft:dirt"
+      }
+    ],
+    "starterBelt": [
+      {
+        "count": 1,
+        "Slot": 0,
+        "components": {
+          "minecraft:custom_data": {
+            "Pages": 1,
+            "BeltFormat": 1,
+            "BeltId": [
+              -198787468,
+              1719092717,
+              -1715266593,
+              2038148216
+            ]
+          }
+        },
+        "id": "coppermine:work_belt"
+      }
+    ]
+  }
+}

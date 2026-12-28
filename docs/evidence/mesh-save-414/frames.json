@@ -1,0 +1,209 @@
+{
+  "6-before.png": {
+    "action": "853a963b66bd",
+    "game_time_before": 2647,
+    "game_time_after": 2649,
+    "window": {
+      "active": true,
+      "fullscreen": false,
+      "gui_height": 360,
+      "gui_scale": 2.0,
+      "gui_width": 480,
+      "height": 720,
+      "screen_height": 720,
+      "screen_width": 960,
+      "width": 960
+    },
+    "screen": {
+      "class": "dev.zythis.coppermine.client.AdvancedWorksClient$PlantScreen",
+      "height": 360,
+      "present": true,
+      "title": "Advanced Refinery",
+      "width": 480
+    }
+  },
+  "6-drawer.png": {
+    "action": "5793f32b0482",
+    "game_time_before": 1452,
+    "game_time_after": 1454,
+    "window": {
+      "active": true,
+      "fullscreen": false,
+      "gui_height": 360,
+      "gui_scale": 2.0,
+      "gui_width": 480,
+      "height": 720,
+      "screen_height": 720,
+      "screen_width": 960,
+      "width": 960
+    },
+    "screen": {
+      "class": "dev.zythis.coppermine.client.ProjectTableScreen",
+      "height": 360,
+      "present": true,
+      "title": "Refinery",
+      "width": 480
+    }
+  },
+  "7-first.png": {
+    "action": "2a0b756b748b",
+    "game_time_before": 4382,
+    "game_time_after": 4385,
+    "window": {
+      "active": true,
+      "fullscreen": false,
+      "gui_height": 360,
+      "gui_scale": 2.0,
+      "gui_width": 480,
+      "height": 720,
+      "screen_height": 720,
+      "screen_width": 960,
+      "width": 960
+    },
+    "screen": {
+      "class": "dev.zythis.coppermine.client.AdvancedWorksClient$PlantScreen",
+      "height": 360,
+      "present": true,
+      "title": "Advanced Refinery",
+      "width": 480
+    }
+  },
+  "7-drawer.png": {
+    "action": "6a6484bea766",
+    "game_time_before": 4435,
+    "game_time_after": 4438,
+    "window": {
+      "active": true,
+      "fullscreen": false,
+      "gui_height": 360,
+      "gui_scale": 2.0,
+      "gui_width": 480,
+      "height": 720,
+      "screen_height": 720,
+      "screen_width": 960,
+      "width": 960
+    },
+    "screen": {
+      "class": "dev.zythis.coppermine.client.ProjectTableScreen",
+      "height": 360,
+      "present": true,
+      "title": "Refinery",
+      "width": 480
+    }
+  },
+  "7-restart.png": {
+    "action": "37fd29067939",
+    "game_time_before": 5435,
+    "game_time_after": 5438,
+    "window": {
+      "active": true,
+      "fullscreen": false,
+      "gui_height": 360,
+      "gui_scale": 2.0,
+      "gui_width": 480,
+      "height": 720,
+      "screen_height": 720,
+      "screen_width": 960,
+      "width": 960
+    },
+    "screen": {
+      "class": "dev.zythis.coppermine.client.AdvancedWorksClient$PlantScreen",
+      "height": 360,
+      "present": true,
+      "title": "Advanced Refinery",
+      "width": 480
+    }
+  },
+  "7-active.png": {
+    "action": "69757e4dbcca",
+    "game_time_before": 5633,
+    "game_time_after": 5635,
+    "window": {
+      "active": true,
+      "fullscreen": false,
+      "gui_height": 360,
+      "gui_scale": 2.0,
+      "gui_width": 480,
+      "height": 720,
+      "screen_height": 720,
+      "screen_width": 960,
+      "width": 960
+    },
+    "screen": {
+      "class": "dev.zythis.coppermine.client.AdvancedWorksClient$PlantScreen",
+      "height": 360,
+      "present": true,
+      "title": "Advanced Refinery",
+      "width": 480
+    }
+  },
+  "7-nth-out.png": {
+    "action": "b12fccc978f2",
+    "game_time_before": 5679,
+    "game_time_after": 5681,
+    "window": {
+      "active": true,
+      "fullscreen": false,
+      "gui_height": 360,
+      "gui_scale": 2.0,
+      "gui_width": 480,
+      "height": 720,
+      "screen_height": 720,
+      "screen_width": 960,
+      "width": 960
+    },
+    "screen": {
+      "class": "dev.zythis.coppermine.client.AdvancedWorksClient$PlantScreen",
+      "height": 360,
+      "present": true,
+      "title": "Advanced Refinery",
+      "width": 480
+    }
+  },
+  "7-still-out.png": {
+    "action": "09e38e4d8ab4",
+    "game_time_before": 6844,
+    "game_time_after": 6846,
+    "window": {
+      "active": true,
+      "fullscreen": false,
+      "gui_height": 360,
+      "gui_scale": 2.0,
+      "gui_width": 480,
+      "height": 720,
+      "screen_height": 720,
+      "screen_width": 960,
+      "width": 960
+    },
+    "screen": {
+      "class": "dev.zythis.coppermine.client.AdvancedWorksClient$PlantScreen",
+      "height": 360,
+      "present": true,
+      "title": "Advanced Refinery",
+      "width": 480
+    }
+  },
+  "7-stock.png": {
+    "action": "0bb402136f18",
+    "game_time_before": 6893,
+    "game_time_after": 6895,
+    "window": {
+      "active": true,
+      "fullscreen": false,
+      "gui_height": 360,
+      "gui_scale": 2.0,
+      "gui_width": 480,
+      "height": 720,
+      "screen_height": 720,
+      "screen_width": 960,
+      "width": 960
+    },
+    "screen": {
+      "class": "dev.zythis.coppermine.client.ProjectTableScreen",
+      "height": 360,
+      "present": true,
+      "title": "Refinery",
+      "width": 480
+    }
+  }
+}

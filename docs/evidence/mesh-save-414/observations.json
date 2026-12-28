@@ -1,0 +1,2027 @@
+{
+  "6-fit1": {
+    "label": "fit1",
+    "bays": {
+      "0": [
+        "coppermine:fiber_mesh",
+        1
+      ]
+    },
+    "inventory": {
+      "1": [
+        "coppermine:copper_mesh",
+        1
+      ],
+      "2": [
+        "coppermine:brass_mesh",
+        1
+      ],
+      "3": [
+        "coppermine:iron_mesh",
+        1
+      ],
+      "4": [
+        "coppermine:gold_mesh",
+        1
+      ],
+      "5": [
+        "coppermine:diamond_mesh",
+        1
+      ],
+      "9": [
+        "minecraft:dirt",
+        23
+      ]
+    },
+    "drops": 0,
+    "physicalPaper": 37,
+    "line": "crush",
+    "menu": "plant",
+    "choice": "Line: Gravel crush ›",
+    "shown": {
+      "0": [
+        "coppermine:fiber_mesh",
+        1
+      ],
+      "6": [
+        "minecraft:dirt",
+        23
+      ],
+      "34": [
+        "coppermine:copper_mesh",
+        1
+      ],
+      "35": [
+        "coppermine:brass_mesh",
+        1
+      ],
+      "36": [
+        "coppermine:iron_mesh",
+        1
+      ],
+      "37": [
+        "coppermine:gold_mesh",
+        1
+      ],
+      "38": [
+        "coppermine:diamond_mesh",
+        1
+      ]
+    }
+  },
+  "6-fit2": {
+    "label": "fit2",
+    "bays": {
+      "0": [
+        "coppermine:fiber_mesh",
+        1
+      ],
+      "1": [
+        "coppermine:copper_mesh",
+        1
+      ]
+    },
+    "inventory": {
+      "2": [
+        "coppermine:brass_mesh",
+        1
+      ],
+      "3": [
+        "coppermine:iron_mesh",
+        1
+      ],
+      "4": [
+        "coppermine:gold_mesh",
+        1
+      ],
+      "5": [
+        "coppermine:diamond_mesh",
+        1
+      ],
+      "9": [
+        "minecraft:dirt",
+        23
+      ]
+    },
+    "drops": 0,
+    "physicalPaper": 37,
+    "line": "crush",
+    "menu": "plant",
+    "choice": "Line: Gravel crush ›",
+    "shown": {
+      "0": [
+        "coppermine:fiber_mesh",
+        1
+      ],
+      "1": [
+        "coppermine:copper_mesh",
+        1
+      ],
+      "6": [
+        "minecraft:dirt",
+        23
+      ],
+      "35": [
+        "coppermine:brass_mesh",
+        1
+      ],
+      "36": [
+        "coppermine:iron_mesh",
+        1
+      ],
+      "37": [
+        "coppermine:gold_mesh",
+        1
+      ],
+      "38": [
+        "coppermine:diamond_mesh",
+        1
+      ]
+    }
+  },
+  "6-fit3": {
+    "label": "fit3",
+    "bays": {
+      "0": [
+        "coppermine:fiber_mesh",
+        1
+      ],
+      "1": [
+        "coppermine:copper_mesh",
+        1
+      ],
+      "2": [
+        "coppermine:brass_mesh",
+        1
+      ]
+    },
+    "inventory": {
+      "3": [
+        "coppermine:iron_mesh",
+        1
+      ],
+      "4": [
+        "coppermine:gold_mesh",
+        1
+      ],
+      "5": [
+        "coppermine:diamond_mesh",
+        1
+      ],
+      "9": [
+        "minecraft:dirt",
+        23
+      ]
+    },
+    "drops": 0,
+    "physicalPaper": 37,
+    "line": "crush",
+    "menu": "plant",
+    "choice": "Line: Gravel crush ›",
+    "shown": {
+      "0": [
+        "coppermine:fiber_mesh",
+        1
+      ],
+      "1": [
+        "coppermine:copper_mesh",
+        1
+      ],
+      "2": [
+        "coppermine:brass_mesh",
+        1
+      ],
+      "6": [
+        "minecraft:dirt",
+        23
+      ],
+      "36": [
+        "coppermine:iron_mesh",
+        1
+      ],
+      "37": [
+        "coppermine:gold_mesh",
+        1
+      ],
+      "38": [
+        "coppermine:diamond_mesh",
+        1
+      ]
+    }
+  },
+  "6-fit4": {
+    "label": "fit4",
+    "bays": {
+      "0": [
+        "coppermine:fiber_mesh",
+        1
+      ],
+      "1": [
+        "coppermine:copper_mesh",
+        1
+      ],
+      "2": [
+        "coppermine:brass_mesh",
+        1
+      ],
+      "3": [
+        "coppermine:iron_mesh",
+        1
+      ]
+    },
+    "inventory": {
+      "4": [
+        "coppermine:gold_mesh",
+        1
+      ],
+      "5": [
+        "coppermine:diamond_mesh",
+        1
+      ],
+      "9": [
+        "minecraft:dirt",
+        23
+      ]
+    },
+    "drops": 0,
+    "physicalPaper": 37,
+    "line": "crush",
+    "menu": "plant",
+    "choice": "Line: Gravel crush ›",
+    "shown": {
+      "0": [
+        "coppermine:fiber_mesh",
+        1
+      ],
+      "1": [
+        "coppermine:copper_mesh",
+        1
+      ],
+      "2": [
+        "coppermine:brass_mesh",
+        1
+      ],
+      "3": [
+        "coppermine:iron_mesh",
+        1
+      ],
+      "6": [
+        "minecraft:dirt",
+        23
+      ],
+      "37": [
+        "coppermine:gold_mesh",
+        1
+      ],
+      "38": [
+        "coppermine:diamond_mesh",
+        1
+      ]
+    }
+  },
+  "6-fit5": {
+    "label": "fit5",
+    "bays": {
+      "0": [
+        "coppermine:fiber_mesh",
+        1
+      ],
+      "1": [
+        "coppermine:copper_mesh",
+        1
+      ],
+      "2": [
+        "coppermine:brass_mesh",
+        1
+      ],
+      "3": [
+        "coppermine:iron_mesh",
+        1
+      ],
+      "4": [
+        "coppermine:gold_mesh",
+        1
+      ]
+    },
+    "inventory": {
+      "5": [
+        "coppermine:diamond_mesh",
+        1
+      ],
+      "9": [
+        "minecraft:dirt",
+        23
+      ]
+    },
+    "drops": 0,
+    "physicalPaper": 37,
+    "line": "crush",
+    "menu": "plant",
+    "choice": "Line: Gravel crush ›",
+    "shown": {
+      "0": [
+        "coppermine:fiber_mesh",
+        1
+      ],
+      "1": [
+        "coppermine:copper_mesh",
+        1
+      ],
+      "2": [
+        "coppermine:brass_mesh",
+        1
+      ],
+      "3": [
+        "coppermine:iron_mesh",
+        1
+      ],
+      "4": [
+        "coppermine:gold_mesh",
+        1
+      ],
+      "6": [
+        "minecraft:dirt",
+        23
+      ],
+      "38": [
+        "coppermine:diamond_mesh",
+        1
+      ]
+    }
+  },
+  "6-fit6": {
+    "label": "fit6",
+    "bays": {
+      "0": [
+        "coppermine:fiber_mesh",
+        1
+      ],
+      "1": [
+        "coppermine:copper_mesh",
+        1
+      ],
+      "2": [
+        "coppermine:brass_mesh",
+        1
+      ],
+      "3": [
+        "coppermine:iron_mesh",
+        1
+      ],
+      "4": [
+        "coppermine:gold_mesh",
+        1
+      ],
+      "5": [
+        "coppermine:diamond_mesh",
+        1
+      ]
+    },
+    "inventory": {
+      "9": [
+        "minecraft:dirt",
+        23
+      ]
+    },
+    "drops": 0,
+    "physicalPaper": 37,
+    "line": "crush",
+    "menu": "plant",
+    "choice": "Line: Gravel crush ›",
+    "shown": {
+      "0": [
+        "coppermine:fiber_mesh",
+        1
+      ],
+      "1": [
+        "coppermine:copper_mesh",
+        1
+      ],
+      "2": [
+        "coppermine:brass_mesh",
+        1
+      ],
+      "3": [
+        "coppermine:iron_mesh",
+        1
+      ],
+      "4": [
+        "coppermine:gold_mesh",
+        1
+      ],
+      "5": [
+        "coppermine:diamond_mesh",
+        1
+      ],
+      "6": [
+        "minecraft:dirt",
+        23
+      ]
+    }
+  },
+  "6-before": {
+    "label": "before",
+    "bays": {
+      "0": [
+        "coppermine:fiber_mesh",
+        1
+      ],
+      "1": [
+        "coppermine:copper_mesh",
+        1
+      ],
+      "2": [
+        "coppermine:brass_mesh",
+        1
+      ],
+      "3": [
+        "coppermine:iron_mesh",
+        1
+      ],
+      "4": [
+        "coppermine:gold_mesh",
+        1
+      ],
+      "5": [
+        "coppermine:diamond_mesh",
+        1
+      ]
+    },
+    "inventory": {
+      "9": [
+        "minecraft:dirt",
+        23
+      ]
+    },
+    "drops": 0,
+    "physicalPaper": 37,
+    "line": "wash",
+    "menu": "plant",
+    "choice": "Line: Gravel wash ›",
+    "shown": {
+      "0": [
+        "coppermine:fiber_mesh",
+        1
+      ],
+      "1": [
+        "coppermine:copper_mesh",
+        1
+      ],
+      "2": [
+        "coppermine:brass_mesh",
+        1
+      ],
+      "3": [
+        "coppermine:iron_mesh",
+        1
+      ],
+      "4": [
+        "coppermine:gold_mesh",
+        1
+      ],
+      "5": [
+        "coppermine:diamond_mesh",
+        1
+      ],
+      "6": [
+        "minecraft:dirt",
+        23
+      ]
+    }
+  },
+  "6-closed": {
+    "label": "closed",
+    "bays": {
+      "0": [
+        "coppermine:fiber_mesh",
+        1
+      ],
+      "1": [
+        "coppermine:copper_mesh",
+        1
+      ],
+      "2": [
+        "coppermine:brass_mesh",
+        1
+      ],
+      "3": [
+        "coppermine:iron_mesh",
+        1
+      ],
+      "4": [
+        "coppermine:gold_mesh",
+        1
+      ],
+      "5": [
+        "coppermine:diamond_mesh",
+        1
+      ]
+    },
+    "inventory": {
+      "9": [
+        "minecraft:dirt",
+        23
+      ]
+    },
+    "drops": 0,
+    "physicalPaper": 37,
+    "line": "wash",
+    "menu": null
+  },
+  "7-admitted": {
+    "label": "admitted",
+    "bays": {
+      "0": [
+        "coppermine:fiber_mesh",
+        1
+      ],
+      "1": [
+        "coppermine:copper_mesh",
+        1
+      ],
+      "2": [
+        "coppermine:brass_mesh",
+        1
+      ],
+      "3": [
+        "coppermine:iron_mesh",
+        1
+      ],
+      "4": [
+        "coppermine:gold_mesh",
+        1
+      ],
+      "5": [
+        "coppermine:diamond_mesh",
+        1
+      ]
+    },
+    "inventory": {
+      "9": [
+        "minecraft:dirt",
+        23
+      ]
+    },
+    "drops": 0,
+    "physicalPaper": 37,
+    "line": "wash",
+    "menu": null
+  },
+  "7-first": {
+    "label": "first",
+    "bays": {
+      "0": [
+        "coppermine:fiber_mesh",
+        1
+      ],
+      "1": [
+        "coppermine:copper_mesh",
+        1
+      ],
+      "2": [
+        "coppermine:brass_mesh",
+        1
+      ],
+      "3": [
+        "coppermine:iron_mesh",
+        1
+      ],
+      "4": [
+        "coppermine:gold_mesh",
+        1
+      ],
+      "5": [
+        "coppermine:diamond_mesh",
+        1
+      ]
+    },
+    "inventory": {
+      "9": [
+        "minecraft:dirt",
+        23
+      ]
+    },
+    "drops": 0,
+    "physicalPaper": 37,
+    "line": "wash",
+    "menu": "plant",
+    "choice": "Line: Gravel wash ›",
+    "shown": {
+      "0": [
+        "coppermine:fiber_mesh",
+        1
+      ],
+      "1": [
+        "coppermine:copper_mesh",
+        1
+      ],
+      "2": [
+        "coppermine:brass_mesh",
+        1
+      ],
+      "3": [
+        "coppermine:iron_mesh",
+        1
+      ],
+      "4": [
+        "coppermine:gold_mesh",
+        1
+      ],
+      "5": [
+        "coppermine:diamond_mesh",
+        1
+      ],
+      "7": [
+        "minecraft:dirt",
+        23
+      ]
+    }
+  },
+  "7-drawer": {
+    "label": "drawer",
+    "bays": {
+      "0": [
+        "coppermine:fiber_mesh",
+        1
+      ],
+      "1": [
+        "coppermine:copper_mesh",
+        1
+      ],
+      "2": [
+        "coppermine:brass_mesh",
+        1
+      ],
+      "3": [
+        "coppermine:iron_mesh",
+        1
+      ],
+      "4": [
+        "coppermine:gold_mesh",
+        1
+      ],
+      "5": [
+        "coppermine:diamond_mesh",
+        1
+      ]
+    },
+    "inventory": {
+      "9": [
+        "minecraft:dirt",
+        23
+      ]
+    },
+    "drops": 0,
+    "physicalPaper": 37,
+    "line": "wash",
+    "menu": "bench",
+    "shown": {
+      "10": [
+        "minecraft:paper",
+        37
+      ],
+      "37": [
+        "minecraft:dirt",
+        23
+      ]
+    }
+  },
+  "7-give-before": {
+    "label": "give-before",
+    "bays": {
+      "0": [
+        "coppermine:fiber_mesh",
+        1
+      ],
+      "1": [
+        "coppermine:copper_mesh",
+        1
+      ],
+      "2": [
+        "coppermine:brass_mesh",
+        1
+      ],
+      "3": [
+        "coppermine:iron_mesh",
+        1
+      ],
+      "4": [
+        "coppermine:gold_mesh",
+        1
+      ],
+      "5": [
+        "coppermine:diamond_mesh",
+        1
+      ]
+    },
+    "inventory": {
+      "9": [
+        "minecraft:dirt",
+        23
+      ]
+    },
+    "drops": 0,
+    "physicalPaper": 37,
+    "line": "wash",
+    "menu": null
+  },
+  "7-given": {
+    "label": "given",
+    "bays": {
+      "0": [
+        "coppermine:fiber_mesh",
+        1
+      ],
+      "1": [
+        "coppermine:copper_mesh",
+        1
+      ],
+      "2": [
+        "coppermine:brass_mesh",
+        1
+      ],
+      "3": [
+        "coppermine:iron_mesh",
+        1
+      ],
+      "4": [
+        "coppermine:gold_mesh",
+        1
+      ],
+      "5": [
+        "coppermine:diamond_mesh",
+        1
+      ]
+    },
+    "inventory": {
+      "0": [
+        "coppermine:netherite_mesh",
+        1
+      ],
+      "9": [
+        "minecraft:dirt",
+        23
+      ]
+    },
+    "drops": 0,
+    "physicalPaper": 37,
+    "line": "wash",
+    "menu": null
+  },
+  "7-fitted": {
+    "label": "fitted",
+    "bays": {
+      "0": [
+        "coppermine:fiber_mesh",
+        1
+      ],
+      "1": [
+        "coppermine:copper_mesh",
+        1
+      ],
+      "2": [
+        "coppermine:brass_mesh",
+        1
+      ],
+      "3": [
+        "coppermine:iron_mesh",
+        1
+      ],
+      "4": [
+        "coppermine:gold_mesh",
+        1
+      ],
+      "5": [
+        "coppermine:diamond_mesh",
+        1
+      ],
+      "6": [
+        "coppermine:netherite_mesh",
+        1
+      ]
+    },
+    "inventory": {
+      "9": [
+        "minecraft:dirt",
+        23
+      ]
+    },
+    "drops": 0,
+    "physicalPaper": 37,
+    "line": "wash",
+    "menu": "plant",
+    "choice": "Line: Gravel wash ›",
+    "shown": {
+      "0": [
+        "coppermine:fiber_mesh",
+        1
+      ],
+      "1": [
+        "coppermine:copper_mesh",
+        1
+      ],
+      "2": [
+        "coppermine:brass_mesh",
+        1
+      ],
+      "3": [
+        "coppermine:iron_mesh",
+        1
+      ],
+      "4": [
+        "coppermine:gold_mesh",
+        1
+      ],
+      "5": [
+        "coppermine:diamond_mesh",
+        1
+      ],
+      "6": [
+        "coppermine:netherite_mesh",
+        1
+      ],
+      "7": [
+        "minecraft:dirt",
+        23
+      ]
+    }
+  },
+  "7-rejoined": {
+    "label": "rejoined",
+    "bays": {
+      "0": [
+        "coppermine:fiber_mesh",
+        1
+      ],
+      "1": [
+        "coppermine:copper_mesh",
+        1
+      ],
+      "2": [
+        "coppermine:brass_mesh",
+        1
+      ],
+      "3": [
+        "coppermine:iron_mesh",
+        1
+      ],
+      "4": [
+        "coppermine:gold_mesh",
+        1
+      ],
+      "5": [
+        "coppermine:diamond_mesh",
+        1
+      ],
+      "6": [
+        "coppermine:netherite_mesh",
+        1
+      ]
+    },
+    "inventory": {
+      "9": [
+        "minecraft:dirt",
+        23
+      ]
+    },
+    "drops": 0,
+    "physicalPaper": 37,
+    "line": "wash",
+    "menu": null
+  },
+  "7-restart": {
+    "label": "restart",
+    "bays": {
+      "0": [
+        "coppermine:fiber_mesh",
+        1
+      ],
+      "1": [
+        "coppermine:copper_mesh",
+        1
+      ],
+      "2": [
+        "coppermine:brass_mesh",
+        1
+      ],
+      "3": [
+        "coppermine:iron_mesh",
+        1
+      ],
+      "4": [
+        "coppermine:gold_mesh",
+        1
+      ],
+      "5": [
+        "coppermine:diamond_mesh",
+        1
+      ],
+      "6": [
+        "coppermine:netherite_mesh",
+        1
+      ]
+    },
+    "inventory": {
+      "9": [
+        "minecraft:dirt",
+        23
+      ]
+    },
+    "drops": 0,
+    "physicalPaper": 37,
+    "line": "wash",
+    "menu": "plant",
+    "choice": "Line: Gravel wash ›",
+    "shown": {
+      "0": [
+        "coppermine:fiber_mesh",
+        1
+      ],
+      "1": [
+        "coppermine:copper_mesh",
+        1
+      ],
+      "2": [
+        "coppermine:brass_mesh",
+        1
+      ],
+      "3": [
+        "coppermine:iron_mesh",
+        1
+      ],
+      "4": [
+        "coppermine:gold_mesh",
+        1
+      ],
+      "5": [
+        "coppermine:diamond_mesh",
+        1
+      ],
+      "6": [
+        "coppermine:netherite_mesh",
+        1
+      ],
+      "7": [
+        "minecraft:dirt",
+        23
+      ]
+    }
+  },
+  "7-settled": {
+    "label": "settled",
+    "bays": {
+      "0": [
+        "coppermine:fiber_mesh",
+        1
+      ],
+      "1": [
+        "coppermine:copper_mesh",
+        1
+      ],
+      "2": [
+        "coppermine:brass_mesh",
+        1
+      ],
+      "3": [
+        "coppermine:iron_mesh",
+        1
+      ],
+      "4": [
+        "coppermine:gold_mesh",
+        1
+      ],
+      "5": [
+        "coppermine:diamond_mesh",
+        1
+      ],
+      "6": [
+        "coppermine:netherite_mesh",
+        1
+      ]
+    },
+    "inventory": {
+      "9": [
+        "minecraft:dirt",
+        23
+      ]
+    },
+    "drops": 0,
+    "physicalPaper": 37,
+    "line": "wash",
+    "menu": "plant",
+    "choice": "Line: Gravel wash ›",
+    "shown": {
+      "0": [
+        "coppermine:fiber_mesh",
+        1
+      ],
+      "1": [
+        "coppermine:copper_mesh",
+        1
+      ],
+      "2": [
+        "coppermine:brass_mesh",
+        1
+      ],
+      "3": [
+        "coppermine:iron_mesh",
+        1
+      ],
+      "4": [
+        "coppermine:gold_mesh",
+        1
+      ],
+      "5": [
+        "coppermine:diamond_mesh",
+        1
+      ],
+      "6": [
+        "coppermine:netherite_mesh",
+        1
+      ],
+      "7": [
+        "minecraft:dirt",
+        23
+      ]
+    }
+  },
+  "7-active": {
+    "label": "active",
+    "bays": {
+      "0": [
+        "coppermine:fiber_mesh",
+        1
+      ],
+      "1": [
+        "coppermine:copper_mesh",
+        1
+      ],
+      "2": [
+        "coppermine:brass_mesh",
+        1
+      ],
+      "3": [
+        "coppermine:iron_mesh",
+        1
+      ],
+      "4": [
+        "coppermine:gold_mesh",
+        1
+      ],
+      "5": [
+        "coppermine:diamond_mesh",
+        1
+      ],
+      "6": [
+        "coppermine:netherite_mesh",
+        1
+      ]
+    },
+    "inventory": {
+      "9": [
+        "minecraft:dirt",
+        23
+      ]
+    },
+    "drops": 0,
+    "physicalPaper": 37,
+    "line": "crush",
+    "menu": "plant",
+    "choice": "Line: Gravel crush ›",
+    "shown": {
+      "0": [
+        "coppermine:fiber_mesh",
+        1
+      ],
+      "1": [
+        "coppermine:copper_mesh",
+        1
+      ],
+      "2": [
+        "coppermine:brass_mesh",
+        1
+      ],
+      "3": [
+        "coppermine:iron_mesh",
+        1
+      ],
+      "4": [
+        "coppermine:gold_mesh",
+        1
+      ],
+      "5": [
+        "coppermine:diamond_mesh",
+        1
+      ],
+      "6": [
+        "coppermine:netherite_mesh",
+        1
+      ],
+      "7": [
+        "minecraft:dirt",
+        23
+      ]
+    }
+  },
+  "7-nth-out": {
+    "label": "nth-out",
+    "bays": {
+      "0": [
+        "coppermine:fiber_mesh",
+        1
+      ],
+      "1": [
+        "coppermine:copper_mesh",
+        1
+      ],
+      "2": [
+        "coppermine:brass_mesh",
+        1
+      ],
+      "3": [
+        "coppermine:iron_mesh",
+        1
+      ],
+      "4": [
+        "coppermine:gold_mesh",
+        1
+      ],
+      "5": [
+        "coppermine:diamond_mesh",
+        1
+      ]
+    },
+    "inventory": {
+      "8": [
+        "coppermine:netherite_mesh",
+        1
+      ],
+      "9": [
+        "minecraft:dirt",
+        23
+      ]
+    },
+    "drops": 0,
+    "physicalPaper": 37,
+    "line": "crush",
+    "menu": "plant",
+    "choice": "Line: Gravel crush ›",
+    "shown": {
+      "0": [
+        "coppermine:fiber_mesh",
+        1
+      ],
+      "1": [
+        "coppermine:copper_mesh",
+        1
+      ],
+      "2": [
+        "coppermine:brass_mesh",
+        1
+      ],
+      "3": [
+        "coppermine:iron_mesh",
+        1
+      ],
+      "4": [
+        "coppermine:gold_mesh",
+        1
+      ],
+      "5": [
+        "coppermine:diamond_mesh",
+        1
+      ],
+      "7": [
+        "minecraft:dirt",
+        23
+      ],
+      "42": [
+        "coppermine:netherite_mesh",
+        1
+      ]
+    }
+  },
+  "7-out5": {
+    "label": "out5",
+    "bays": {
+      "0": [
+        "coppermine:fiber_mesh",
+        1
+      ],
+      "1": [
+        "coppermine:copper_mesh",
+        1
+      ],
+      "2": [
+        "coppermine:brass_mesh",
+        1
+      ],
+      "3": [
+        "coppermine:iron_mesh",
+        1
+      ],
+      "4": [
+        "coppermine:gold_mesh",
+        1
+      ]
+    },
+    "inventory": {
+      "7": [
+        "coppermine:diamond_mesh",
+        1
+      ],
+      "8": [
+        "coppermine:netherite_mesh",
+        1
+      ],
+      "9": [
+        "minecraft:dirt",
+        23
+      ]
+    },
+    "drops": 0,
+    "physicalPaper": 37,
+    "line": "crush",
+    "menu": "plant",
+    "choice": "Line: Gravel crush ›",
+    "shown": {
+      "0": [
+        "coppermine:fiber_mesh",
+        1
+      ],
+      "1": [
+        "coppermine:copper_mesh",
+        1
+      ],
+      "2": [
+        "coppermine:brass_mesh",
+        1
+      ],
+      "3": [
+        "coppermine:iron_mesh",
+        1
+      ],
+      "4": [
+        "coppermine:gold_mesh",
+        1
+      ],
+      "7": [
+        "minecraft:dirt",
+        23
+      ],
+      "41": [
+        "coppermine:diamond_mesh",
+        1
+      ],
+      "42": [
+        "coppermine:netherite_mesh",
+        1
+      ]
+    }
+  },
+  "7-out4": {
+    "label": "out4",
+    "bays": {
+      "0": [
+        "coppermine:fiber_mesh",
+        1
+      ],
+      "1": [
+        "coppermine:copper_mesh",
+        1
+      ],
+      "2": [
+        "coppermine:brass_mesh",
+        1
+      ],
+      "3": [
+        "coppermine:iron_mesh",
+        1
+      ]
+    },
+    "inventory": {
+      "6": [
+        "coppermine:gold_mesh",
+        1
+      ],
+      "7": [
+        "coppermine:diamond_mesh",
+        1
+      ],
+      "8": [
+        "coppermine:netherite_mesh",
+        1
+      ],
+      "9": [
+        "minecraft:dirt",
+        23
+      ]
+    },
+    "drops": 0,
+    "physicalPaper": 37,
+    "line": "crush",
+    "menu": "plant",
+    "choice": "Line: Gravel crush ›",
+    "shown": {
+      "0": [
+        "coppermine:fiber_mesh",
+        1
+      ],
+      "1": [
+        "coppermine:copper_mesh",
+        1
+      ],
+      "2": [
+        "coppermine:brass_mesh",
+        1
+      ],
+      "3": [
+        "coppermine:iron_mesh",
+        1
+      ],
+      "7": [
+        "minecraft:dirt",
+        23
+      ],
+      "40": [
+        "coppermine:gold_mesh",
+        1
+      ],
+      "41": [
+        "coppermine:diamond_mesh",
+        1
+      ],
+      "42": [
+        "coppermine:netherite_mesh",
+        1
+      ]
+    }
+  },
+  "7-out3": {
+    "label": "out3",
+    "bays": {
+      "0": [
+        "coppermine:fiber_mesh",
+        1
+      ],
+      "1": [
+        "coppermine:copper_mesh",
+        1
+      ],
+      "2": [
+        "coppermine:brass_mesh",
+        1
+      ]
+    },
+    "inventory": {
+      "5": [
+        "coppermine:iron_mesh",
+        1
+      ],
+      "6": [
+        "coppermine:gold_mesh",
+        1
+      ],
+      "7": [
+        "coppermine:diamond_mesh",
+        1
+      ],
+      "8": [
+        "coppermine:netherite_mesh",
+        1
+      ],
+      "9": [
+        "minecraft:dirt",
+        23
+      ]
+    },
+    "drops": 0,
+    "physicalPaper": 37,
+    "line": "crush",
+    "menu": "plant",
+    "choice": "Line: Gravel crush ›",
+    "shown": {
+      "0": [
+        "coppermine:fiber_mesh",
+        1
+      ],
+      "1": [
+        "coppermine:copper_mesh",
+        1
+      ],
+      "2": [
+        "coppermine:brass_mesh",
+        1
+      ],
+      "7": [
+        "minecraft:dirt",
+        23
+      ],
+      "39": [
+        "coppermine:iron_mesh",
+        1
+      ],
+      "40": [
+        "coppermine:gold_mesh",
+        1
+      ],
+      "41": [
+        "coppermine:diamond_mesh",
+        1
+      ],
+      "42": [
+        "coppermine:netherite_mesh",
+        1
+      ]
+    }
+  },
+  "7-out2": {
+    "label": "out2",
+    "bays": {
+      "0": [
+        "coppermine:fiber_mesh",
+        1
+      ],
+      "1": [
+        "coppermine:copper_mesh",
+        1
+      ]
+    },
+    "inventory": {
+      "4": [
+        "coppermine:brass_mesh",
+        1
+      ],
+      "5": [
+        "coppermine:iron_mesh",
+        1
+      ],
+      "6": [
+        "coppermine:gold_mesh",
+        1
+      ],
+      "7": [
+        "coppermine:diamond_mesh",
+        1
+      ],
+      "8": [
+        "coppermine:netherite_mesh",
+        1
+      ],
+      "9": [
+        "minecraft:dirt",
+        23
+      ]
+    },
+    "drops": 0,
+    "physicalPaper": 37,
+    "line": "crush",
+    "menu": "plant",
+    "choice": "Line: Gravel crush ›",
+    "shown": {
+      "0": [
+        "coppermine:fiber_mesh",
+        1
+      ],
+      "1": [
+        "coppermine:copper_mesh",
+        1
+      ],
+      "7": [
+        "minecraft:dirt",
+        23
+      ],
+      "38": [
+        "coppermine:brass_mesh",
+        1
+      ],
+      "39": [
+        "coppermine:iron_mesh",
+        1
+      ],
+      "40": [
+        "coppermine:gold_mesh",
+        1
+      ],
+      "41": [
+        "coppermine:diamond_mesh",
+        1
+      ],
+      "42": [
+        "coppermine:netherite_mesh",
+        1
+      ]
+    }
+  },
+  "7-out1": {
+    "label": "out1",
+    "bays": {
+      "0": [
+        "coppermine:fiber_mesh",
+        1
+      ]
+    },
+    "inventory": {
+      "3": [
+        "coppermine:copper_mesh",
+        1
+      ],
+      "4": [
+        "coppermine:brass_mesh",
+        1
+      ],
+      "5": [
+        "coppermine:iron_mesh",
+        1
+      ],
+      "6": [
+        "coppermine:gold_mesh",
+        1
+      ],
+      "7": [
+        "coppermine:diamond_mesh",
+        1
+      ],
+      "8": [
+        "coppermine:netherite_mesh",
+        1
+      ],
+      "9": [
+        "minecraft:dirt",
+        23
+      ]
+    },
+    "drops": 0,
+    "physicalPaper": 37,
+    "line": "crush",
+    "menu": "plant",
+    "choice": "Line: Gravel crush ›",
+    "shown": {
+      "0": [
+        "coppermine:fiber_mesh",
+        1
+      ],
+      "7": [
+        "minecraft:dirt",
+        23
+      ],
+      "37": [
+        "coppermine:copper_mesh",
+        1
+      ],
+      "38": [
+        "coppermine:brass_mesh",
+        1
+      ],
+      "39": [
+        "coppermine:iron_mesh",
+        1
+      ],
+      "40": [
+        "coppermine:gold_mesh",
+        1
+      ],
+      "41": [
+        "coppermine:diamond_mesh",
+        1
+      ],
+      "42": [
+        "coppermine:netherite_mesh",
+        1
+      ]
+    }
+  },
+  "7-out0": {
+    "label": "out0",
+    "bays": {},
+    "inventory": {
+      "2": [
+        "coppermine:fiber_mesh",
+        1
+      ],
+      "3": [
+        "coppermine:copper_mesh",
+        1
+      ],
+      "4": [
+        "coppermine:brass_mesh",
+        1
+      ],
+      "5": [
+        "coppermine:iron_mesh",
+        1
+      ],
+      "6": [
+        "coppermine:gold_mesh",
+        1
+      ],
+      "7": [
+        "coppermine:diamond_mesh",
+        1
+      ],
+      "8": [
+        "coppermine:netherite_mesh",
+        1
+      ],
+      "9": [
+        "minecraft:dirt",
+        23
+      ]
+    },
+    "drops": 0,
+    "physicalPaper": 37,
+    "line": "crush",
+    "menu": "plant",
+    "choice": "Line: Gravel crush ›",
+    "shown": {
+      "7": [
+        "minecraft:dirt",
+        23
+      ],
+      "36": [
+        "coppermine:fiber_mesh",
+        1
+      ],
+      "37": [
+        "coppermine:copper_mesh",
+        1
+      ],
+      "38": [
+        "coppermine:brass_mesh",
+        1
+      ],
+      "39": [
+        "coppermine:iron_mesh",
+        1
+      ],
+      "40": [
+        "coppermine:gold_mesh",
+        1
+      ],
+      "41": [
+        "coppermine:diamond_mesh",
+        1
+      ],
+      "42": [
+        "coppermine:netherite_mesh",
+        1
+      ]
+    }
+  },
+  "7-restored": {
+    "label": "restored",
+    "bays": {},
+    "inventory": {
+      "2": [
+        "coppermine:fiber_mesh",
+        1
+      ],
+      "3": [
+        "coppermine:copper_mesh",
+        1
+      ],
+      "4": [
+        "coppermine:brass_mesh",
+        1
+      ],
+      "5": [
+        "coppermine:iron_mesh",
+        1
+      ],
+      "6": [
+        "coppermine:gold_mesh",
+        1
+      ],
+      "7": [
+        "coppermine:diamond_mesh",
+        1
+      ],
+      "8": [
+        "coppermine:netherite_mesh",
+        1
+      ],
+      "9": [
+        "minecraft:dirt",
+        23
+      ]
+    },
+    "drops": 0,
+    "physicalPaper": 37,
+    "line": "wash",
+    "menu": "plant",
+    "choice": "Line: Gravel wash ›",
+    "shown": {
+      "7": [
+        "minecraft:dirt",
+        23
+      ],
+      "36": [
+        "coppermine:fiber_mesh",
+        1
+      ],
+      "37": [
+        "coppermine:copper_mesh",
+        1
+      ],
+      "38": [
+        "coppermine:brass_mesh",
+        1
+      ],
+      "39": [
+        "coppermine:iron_mesh",
+        1
+      ],
+      "40": [
+        "coppermine:gold_mesh",
+        1
+      ],
+      "41": [
+        "coppermine:diamond_mesh",
+        1
+      ],
+      "42": [
+        "coppermine:netherite_mesh",
+        1
+      ]
+    }
+  },
+  "7-final": {
+    "label": "final",
+    "bays": {},
+    "inventory": {
+      "2": [
+        "coppermine:fiber_mesh",
+        1
+      ],
+      "3": [
+        "coppermine:copper_mesh",
+        1
+      ],
+      "4": [
+        "coppermine:brass_mesh",
+        1
+      ],
+      "5": [
+        "coppermine:iron_mesh",
+        1
+      ],
+      "6": [
+        "coppermine:gold_mesh",
+        1
+      ],
+      "7": [
+        "coppermine:diamond_mesh",
+        1
+      ],
+      "8": [
+        "coppermine:netherite_mesh",
+        1
+      ],
+      "9": [
+        "minecraft:dirt",
+        23
+      ]
+    },
+    "drops": 0,
+    "physicalPaper": 37,
+    "line": "wash",
+    "menu": "bench",
+    "shown": {
+      "10": [
+        "minecraft:paper",
+        37
+      ],
+      "37": [
+        "minecraft:dirt",
+        23
+      ],
+      "66": [
+        "coppermine:fiber_mesh",
+        1
+      ],
+      "67": [
+        "coppermine:copper_mesh",
+        1
+      ],
+      "68": [
+        "coppermine:brass_mesh",
+        1
+      ],
+      "69": [
+        "coppermine:iron_mesh",
+        1
+      ],
+      "70": [
+        "coppermine:gold_mesh",
+        1
+      ],
+      "71": [
+        "coppermine:diamond_mesh",
+        1
+      ],
+      "72": [
+        "coppermine:netherite_mesh",
+        1
+      ]
+    }
+  },
+  "7-saved-out": {
+    "label": "saved-out",
+    "bays": {},
+    "inventory": {
+      "2": [
+        "coppermine:fiber_mesh",
+        1
+      ],
+      "3": [
+        "coppermine:copper_mesh",
+        1
+      ],
+      "4": [
+        "coppermine:brass_mesh",
+        1
+      ],
+      "5": [
+        "coppermine:iron_mesh",
+        1
+      ],
+      "6": [
+        "coppermine:gold_mesh",
+        1
+      ],
+      "7": [
+        "coppermine:diamond_mesh",
+        1
+      ],
+      "8": [
+        "coppermine:netherite_mesh",
+        1
+      ],
+      "9": [
+        "minecraft:dirt",
+        23
+      ]
+    },
+    "drops": 0,
+    "physicalPaper": 37,
+    "line": "wash",
+    "menu": null
+  },
+  "7-still-out": {
+    "label": "still-out",
+    "bays": {},
+    "inventory": {
+      "2": [
+        "coppermine:fiber_mesh",
+        1
+      ],
+      "3": [
+        "coppermine:copper_mesh",
+        1
+      ],
+      "4": [
+        "coppermine:brass_mesh",
+        1
+      ],
+      "5": [
+        "coppermine:iron_mesh",
+        1
+      ],
+      "6": [
+        "coppermine:gold_mesh",
+        1
+      ],
+      "7": [
+        "coppermine:diamond_mesh",
+        1
+      ],
+      "8": [
+        "coppermine:netherite_mesh",
+        1
+      ],
+      "9": [
+        "minecraft:dirt",
+        23
+      ]
+    },
+    "drops": 0,
+    "physicalPaper": 37,
+    "line": "wash",
+    "menu": "plant",
+    "choice": "Line: Gravel wash ›",
+    "shown": {
+      "7": [
+        "minecraft:dirt",
+        23
+      ],
+      "36": [
+        "coppermine:fiber_mesh",
+        1
+      ],
+      "37": [
+        "coppermine:copper_mesh",
+        1
+      ],
+      "38": [
+        "coppermine:brass_mesh",
+        1
+      ],
+      "39": [
+        "coppermine:iron_mesh",
+        1
+      ],
+      "40": [
+        "coppermine:gold_mesh",
+        1
+      ],
+      "41": [
+        "coppermine:diamond_mesh",
+        1
+      ],
+      "42": [
+        "coppermine:netherite_mesh",
+        1
+      ]
+    }
+  },
+  "7-stock": {
+    "label": "stock",
+    "bays": {},
+    "inventory": {
+      "2": [
+        "coppermine:fiber_mesh",
+        1
+      ],
+      "3": [
+        "coppermine:copper_mesh",
+        1
+      ],
+      "4": [
+        "coppermine:brass_mesh",
+        1
+      ],
+      "5": [
+        "coppermine:iron_mesh",
+        1
+      ],
+      "6": [
+        "coppermine:gold_mesh",
+        1
+      ],
+      "7": [
+        "coppermine:diamond_mesh",
+        1
+      ],
+      "8": [
+        "coppermine:netherite_mesh",
+        1
+      ],
+      "9": [
+        "minecraft:dirt",
+        23
+      ]
+    },
+    "drops": 0,
+    "physicalPaper": 37,
+    "line": "wash",
+    "menu": "bench",
+    "shown": {
+      "10": [
+        "minecraft:paper",
+        37
+      ],
+      "37": [
+        "minecraft:dirt",
+        23
+      ],
+      "66": [
+        "coppermine:fiber_mesh",
+        1
+      ],
+      "67": [
+        "coppermine:copper_mesh",
+        1
+      ],
+      "68": [
+        "coppermine:brass_mesh",
+        1
+      ],
+      "69": [
+        "coppermine:iron_mesh",
+        1
+      ],
+      "70": [
+        "coppermine:gold_mesh",
+        1
+      ],
+      "71": [
+        "coppermine:diamond_mesh",
+        1
+      ],
+      "72": [
+        "coppermine:netherite_mesh",
+        1
+      ]
+    }
+  }
+}
