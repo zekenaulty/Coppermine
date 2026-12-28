@@ -1,0 +1,63 @@
+{
+  "asset": "coppermine:item/omni/mode_wrench_fixed",
+  "name": "Mode Wrench Fixed",
+  "family": "items.tools",
+  "materials": [
+    "iron",
+    "copper",
+    "andesite_alloy"
+  ],
+  "identity": "A compact fixed mode wrench icon, shown as a small angled tool with a narrow handle, a darker jawed head, and a light grey mounting tip or cap at one end.",
+  "art_direction": {
+    "composition": "A simple diagonal wrench silhouette with the head clustered toward the upper-right and the handle trailing down-left, kept readable as a tiny inventory icon with strong shape contrast and clear negative space.",
+    "palette": "Cool iron grey and pale alloy tones with a muted copper-gold accent at the center, plus a small warm tan highlight and dark shadow cuts for contrast.",
+    "details": "Paint the head as a compact faceted tool end, the middle as a warmer worn grip or collar, and the opposite end as a squared light-metal cap. Keep the sprite crisp and sparse, with only a few bold shadow blocks and a tiny bright edge where metal catches light.",
+    "character": "Practical, sturdy and slightly industrial, like a maintenance tool made for a clockwork workshop.",
+    "silhouette": "Preserve the small diagonal wrench profile with the protruding upper-right cap and the darker lower-left shaft.",
+    "readability": "Use one bright light-metal patch and one warm central accent so the tool stays legible at inventory size."
+  },
+  "preserve": [
+    "The object is a wrench-like tool icon.",
+    "It is oriented diagonally, with the main body running from lower-left to upper-right.",
+    "A pale grey tip/cap sits at the upper-right end.",
+    "A darker central head/joint is visible near the upper-right half.",
+    "The silhouette is compact and asymmetrical, not a full-length tool."
+  ],
+  "avoid": [
+    "Do not turn it into a spanner with a wide open jaw on both sides.",
+    "Do not add extra parts, labels, bolts, or a background scene.",
+    "Do not make it symmetrical or blade-like."
+  ],
+  "faces": {
+    "coppermine:item/omni/mode_wrench_fixed": {
+      "part": "The whole inventory sprite, including the wrench head and shaft together as one object.",
+      "direction": "Diagonal icon view; paint the compact head cluster in the upper-right, the darker handle or body trailing down-left, and the light cap at the far upper-right edge."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The exact functional subtype of the head is unclear from the tiny sprite; treat it as a fixed wrench head or mechanical coupler end.",
+    "The central warm area may be a colored grip, wear patch, or brass insert."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "15094d9e6c88fbfcdb9a6122639c0a05e551fea602da774d80f75b907814b3ef",
+    "suggested_materials": [
+      "painted_steel"
+    ],
+    "generated": {
+      "family": "1dc3bb4c3611f87f2cc2b447a9844fdf7dea7005da1d7eb0a3de11d7afb17c55",
+      "materials": "dd9343a91c0ed5251fa827ce0f33cbbab2ae8451234d2e06c844a4b42f2b9bfa",
+      "identity": "6932f78e63e5b15337d762f322b1c9d089516429fb518a9a61a1b9f01d515947",
+      "art_direction": "73c3295c86c20e363f06dc2247b0f2b34080b5ef73a21d2a63acac2ba3a91d10",
+      "preserve": "3cdf5a54eed8e48f1d674cf78efe00997b4cb269640a98dfa4596b4488378a31",
+      "avoid": "11a97ea1891af7a71407f5c68fd76251cf988332fa8dffb37b71673b884e56a2",
+      "faces": "f6209e31c285cef635131e74edf5ab4ea59b2dd999c61b490f6ba377efa5f7b8",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "c9590a6f9622316e924d0b5eb50624a68abf227233e3c7c0eb26a9d065f9a46e"
+    }
+  }
+}

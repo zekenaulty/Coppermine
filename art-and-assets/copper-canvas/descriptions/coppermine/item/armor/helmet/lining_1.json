@@ -1,0 +1,57 @@
+{
+  "asset": "coppermine:item/armor/helmet/lining_1",
+  "name": "Lining 1",
+  "family": "items.wearables",
+  "materials": [
+    "leather"
+  ],
+  "identity": "A helmet lining insert texture for the coppermine armor set, shown as a single flat square with one small opaque patch near the lower-left center and the rest transparent. It has no visible shell, straps, seams, or openings beyond that isolated lining area.",
+  "art_direction": {
+    "composition": "Keep the sprite almost entirely empty so the alpha reads as open space, with only the small lining patch painted as a soft, padded inset. Make it feel like a hidden inner component rather than a full helmet surface.",
+    "palette": "Muted brown leather tones with a slightly lighter worn patch and very soft shading, while the transparent area remains blank.",
+    "details": "Paint the visible patch as a compact bit of inner padding or liner, rounded and slightly worn at the edges. Let the rest of the texture stay clear so the item keeps its minimal, inset look.",
+    "character": "Quiet, utilitarian, and tucked-away, like a simple comfort lining inside protective gear.",
+    "opacity": "Preserve the large transparent majority of the sprite; only the small patch should carry color and form."
+  },
+  "preserve": [
+    "Single small visible patch positioned low and left of center.",
+    "Large transparent area across the rest of the 16x16 sprite.",
+    "Item reads as an armor lining component, not a full helmet or cloth panel."
+  ],
+  "avoid": [
+    "Adding any helmet shell, visor, straps, rivets, or seams.",
+    "Filling the whole square with material.",
+    "Introducing repeated patterns or decorative motifs."
+  ],
+  "faces": {
+    "coppermine:item/armor/helmet/lining_1": {
+      "part": "The visible inner lining patch, a small inset cushion or panel near the lower-left center.",
+      "direction": "Paint this as a compact worn pad with soft edges and a slightly darker base, leaving the surrounding sprite transparent."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "Whether the visible patch represents fur, leather padding, or another inner lining material from the original game asset."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "6b37ccc8708ef9b5b5b409f2158ae91348ab2eee9110a5a4aa2a07ea9ca13c85",
+    "suggested_materials": [
+      "padded fabric"
+    ],
+    "generated": {
+      "family": "103f7b3004ce74de2560201db235fcfa4ff148c297e21cc9bf2ace145c284740",
+      "materials": "6add565f970b1e427a1f695d606e27580e7e718079ff1fde4cb1253de511486e",
+      "identity": "527ef23de8d33be4915ff6ec355f0db6733587e3660bf1b6b9f880568b71178e",
+      "art_direction": "199a3d263228d694b29f58e1f610e1ceb265ae95104540bdb6b6cb802c9b09fd",
+      "preserve": "418ca76a620bd4eb73be60931a124a2e2d0b74535f5fb5855537f8ac30edadbe",
+      "avoid": "39fefee59923f298c305ce2b6bb7ada3eccf18033dd7cc1cfd913c887e5f3fb8",
+      "faces": "03145f69fd7b90bc5e5204b5123e2bdace4e827a30bd6599bda8a5b7ae33132d",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "258253501cea0fa3176ff858a369714e3e332bd51b27a8c79a5a4126dcc8ec4b"
+    }
+  }
+}

@@ -1,0 +1,60 @@
+{
+  "asset": "coppermine:item/brass_mesh",
+  "name": "Brass Mesh",
+  "family": "items.goods",
+  "materials": [
+    "brass",
+    "iron"
+  ],
+  "identity": "A small square brass mesh item, shown as a flat woven lattice with a visible border and open gaps through the center. The silhouette is a neat 16x16 square with a warm brass edge and a pale metal weave inside.",
+  "art_direction": {
+    "composition": "Keep the object as a compact square mesh panel with a framed rim and a repeating lattice of openings. Emphasize the woven crossing bars and the thin dark voids between them, with no added attachments or functional hardware.",
+    "palette": "Warm golden brass with muted pale-grey metal strands, restrained grey shadows, and a few darker corner accents. Use bright highlights on exposed edges and softer dulled tones inside the weave.",
+    "details": "Paint the border as a slightly thicker brass frame with subtle wear at the corners, while the center reads as interlaced metal strips crossing in a tight grid. Let the openings stay clearly see-through, with dark negative space and a couple of small shadow blocks to suggest depth.",
+    "character": "Precise, utilitarian, and lightly ornamental, like a finely made workshop filter or grille. It should feel crafted and sturdy rather than decorative.",
+    "surface_treatment": "Keep the brass lively but not mirror-bright, with soft hand-worked variation and crisp edge highlights.",
+    "readability": "Make the weave pattern immediately legible at inventory scale, with alternating bars and gaps that read as a mesh rather than a solid plate."
+  },
+  "preserve": [
+    "Square 16x16 silhouette.",
+    "Thin brass border around the perimeter.",
+    "Central woven mesh pattern with visible open gaps.",
+    "Flat front-on inventory presentation."
+  ],
+  "avoid": [
+    "Any extra latch, hinge, handle, or fastening detail.",
+    "Turning the mesh into cloth, chain, or a solid plate.",
+    "Adding text, emblem, or unrelated ornament."
+  ],
+  "faces": {
+    "coppermine:item/brass_mesh": {
+      "part": "entire inventory icon",
+      "direction": "front view; the sprite shows the full brass frame and the mesh field within it"
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "Whether the inner lattice is meant as wire, strip metal, or a punched grid; keep it as a clear brass mesh either way."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "0fe3cb382fa4867cde7e149f8f9bbe4fed65690c1e9948c19d3429c63ba65656",
+    "suggested_materials": [
+      "mesh-brass"
+    ],
+    "generated": {
+      "family": "8142ae713c28a08935652aaa62d5eb50946115cd67cc060f8a40bb7a3c0d728c",
+      "materials": "5ea868271a316dcbd40a2622f85c38a63dcacc34a5142e26a3d43f6eadd64520",
+      "identity": "cb091909b6b7d8d649cd239270fdafa5a101f6dbc8d2ff2ab331893c421ff5a1",
+      "art_direction": "33971e9911d7702505aff5bee129154c85e8dc57e7229ccb5f362b49609b1eb1",
+      "preserve": "dc1c2ebae073f1669f10d1fc8a7f55b10f7bdd27a07e8968e713321452b92b0f",
+      "avoid": "77ae9011e5486f8c954b94496e658f8ddcf90cae47b2ae5c9017446165b9b054",
+      "faces": "2da8a71f859018c55ef7cc092641fb6c847ecf46d36216dfc1fdece0abde7c84",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "90ef899fa76de46c4164294970f2ac5fa147460a711f6c3309bdf79930530332"
+    }
+  }
+}

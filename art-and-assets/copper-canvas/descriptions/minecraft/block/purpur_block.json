@@ -1,0 +1,56 @@
+{
+  "asset": "minecraft:block/purpur_block",
+  "name": "Purpur Block",
+  "family": "architecture.masonry",
+  "materials": [
+    "stone",
+    "crystal"
+  ],
+  "identity": "A full cube of purpur block with the same face on every side: a smooth, uniform purple masonry block with faint stepped seams and pale inset squares forming a tiled cross-like layout. The silhouette stays a plain cube with no openings, hardware, or directional features.",
+  "art_direction": {
+    "composition": "Paint it as a dressed magical stone block with broad flat planes and crisp seam lines dividing the surface into four large quadrants. Keep the relief very shallow and geometric, with subtle step-like joints and a softly faceted mineral sheen rather than organic texture.",
+    "palette": "Muted lilac and mauve overall, with lighter lavender highlights on the raised seams and deeper plum shadows in the recessed joints. Keep the value range restrained and even, with a calm luminous stone feel.",
+    "details": "The sprite reads as a repeating purple block face with a central vertical seam and pale horizontal bands crossing near the upper and lower thirds. Let the joints feel carved and precise, with gentle edge shading and tiny tonal shifts to suggest polished masonry.",
+    "character": "Ancient, refined, and slightly mystical, like ceremonial stone cut from a strange quarry. It should feel clean, deliberate, and architectural rather than decorative or worn.",
+    "surface": "Use subtle faceted planes and quiet shadow blocks so the texture feels solid at game distance.",
+    "seams": "Emphasize the pale inset lines and square panel divisions, but keep them shallow and evenly distributed across the face."
+  },
+  "preserve": [
+    "A solid cube block with identical face treatment on all sides.",
+    "The surface layout of large purple panels separated by pale seam bands.",
+    "No openings, cutouts, hardware, or directional front."
+  ],
+  "avoid": [
+    "Organic stone cracking or rubble.",
+    "Any metallic trim, glow, runes, or ornament not present in the simple block face."
+  ],
+  "faces": {
+    "minecraft:block/purpur_block": {
+      "part": "single block face",
+      "direction": "A purple masonry surface with four broad panel fields and pale inset seam bars forming a clean, symmetrical cross-like layout; no opening or glass."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "8e020b7750db15d5d890d034a781d40f304996b35b9257309dbce343119d6a44",
+    "suggested_materials": [
+      "purpur stone"
+    ],
+    "generated": {
+      "family": "87b90911a81fefaedf4db215bb65e87d301d5122c4a7e013a3279aef77b72022",
+      "materials": "2cdf6966311a96785316a50fa54630954e2bbcb4cd43ff6b5d94d8f8c9e420da",
+      "identity": "9424a29a951d14622e23dc5a3d6c241a17d979d120d7ceeedb11d76b7bf1e069",
+      "art_direction": "d63774781596b124179f6926a92e4a65e2c964f38d0c25108b169938edfa1030",
+      "preserve": "8950fad1664c71cf0e2d4726b0f4f28e31918eed7d45efe13d18da5df08d5bbc",
+      "avoid": "814cd2ab9b6ed61365d97659e5d11beefedd2e12e5f6d336ce38f98d0d425ed4",
+      "faces": "2be6184d783b85ba0766ffd04e72456305faf338698c030cbfd05e86779f4126",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

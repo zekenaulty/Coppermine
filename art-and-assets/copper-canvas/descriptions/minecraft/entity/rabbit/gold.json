@@ -1,0 +1,58 @@
+{
+  "asset": "minecraft:entity/rabbit/gold",
+  "name": "Gold",
+  "family": "creatures.beasts",
+  "materials": [
+    "gold",
+    "organic"
+  ],
+  "identity": "A gold rabbit, upright and compact, with long ears, a small pink nose, a rounded body, slim forelegs and bent hind legs.",
+  "art_direction": {
+    "composition": "Paint it as a small alert rabbit with a blocky head, tall narrow ears, a rounded torso and four slender legs, keeping the classic rabbit silhouette and proportions. Use a bright golden coat with soft warm shading and a tiny pink muzzle accent.",
+    "palette": "Pale gold and creamy yellow with gentle amber shading, a touch of lighter cream on the ears and tail, and a small pink nose.",
+    "details": "Keep the ears, tail, head, body and all four legs in their usual rabbit positions, with the head facing forward and the body compact beneath it. The coat should read plush and luminous rather than metallic, with clean dark contouring only where forms overlap.",
+    "character": "A delicate, tidy rabbit with a bright regal pelt and a quiet, alert pose.",
+    "surface_finish": "Use soft fur-like modulation across the gold coat, but keep the animal readable at a distance and avoid hard metallic shine."
+  },
+  "preserve": [
+    "Small rabbit silhouette with two upright ears",
+    "Pink nose at the front of the face",
+    "Rounded body with separate front legs and hind legs",
+    "Tiny tail at the rear",
+    "Clear distinction between head, body, ears, tail and feet"
+  ],
+  "avoid": [
+    "Adding new markings, harnesses or accessories",
+    "Changing the rabbit into a different animal or a metallic statue",
+    "Adding extra openings or facial features not present in the sprite"
+  ],
+  "faces": {
+    "minecraft:entity/rabbit/gold": {
+      "part": "body",
+      "direction": "The unfolded torso and flank surfaces of the rabbit body, painted as a plush golden coat with softer cream and amber shading along the belly and overlaps. By part: body: The body is a rounded rabbit torso in pale gold fur, broadest at the middle and tapering toward the hindquarters; head: The head is a small blocky rabbit face in the same golden coat, with a tiny pink nose at the front; right ear: The right ear is a long upright ear strip, pale gold with a lighter inner highlight; left ear: The left ear is the matching upright ear strip, slim and lightly shaded; tail: The tail is a small fluffy tuft, lighter than the body and set at the rear; nose: The nose is a tiny pink muzzle tip, delicate and centered on the face; right front leg: The right front leg is a narrow straight foreleg in golden fur, ending in a small paw; left front leg: The left front leg is the matching slender foreleg, kept simple and upright; right haunch: The right haunch is the rounded hindquarter mass, fuller and more shaded than the foreleg; left haunch: The left haunch is the mirrored hindquarter, keeping the rabbit crouched and compact; right hind foot: The right hind foot is a small planted foot, low and sturdy beneath the haunch; left hind foot: The left hind foot is the matching planted foot, shaped to support the crouching pose."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "eec6ad75f44ff787deb09cf5bfc74c614e935349d5c7eba452f65f45fd030230",
+    "suggested_materials": [
+      "felted_fiber"
+    ],
+    "generated": {
+      "family": "a4d1af5678d290dd9740c18ac9340239288fc545c1303b06f291c5569d5febd5",
+      "materials": "d95c8bfb0925478742d77df7e2dea699806bf2b74c1c467953c701e8046eac0d",
+      "identity": "40a06faea0a008efe71a268b4b889bbf1063c66faec2a7b3325f1bcacb39e6f1",
+      "art_direction": "c1e2d6fbffd92e5f9e794a97d32d24e86baac59c3b1defdee6473b6a1a593843",
+      "preserve": "8227337947ff1d4f4b853c74a52bfa57e629f594830f33ed328efc74780c1b0c",
+      "avoid": "bc5d90b47cf982d7faa5adb0ed64c0910685f05f5fec35c1457d4fa45c23cbf0",
+      "faces": "99f6f6c73fbb42848d6519faa6b6bb21b7d3d3165a457dbf0a23ac09d35b516f",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

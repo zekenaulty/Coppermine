@@ -1,0 +1,57 @@
+{
+  "asset": "coppermine:item/flintlock/mastery_7",
+  "name": "Mastery 7",
+  "family": "items.goods",
+  "materials": [
+    "paper",
+    "gold"
+  ],
+  "identity": "A mastery-rank mark for the flintlock item: a tiny, abstract badge made of two small glowing squares on a transparent field.",
+  "art_direction": {
+    "composition": "Keep the sprite as a sparse icon with two separated accent blocks in the same positions: one small pale square low-left and one warm peach-gold rectangle high-right. The rest remains empty transparent space, so the mark reads instantly at inventory scale.",
+    "palette": "Use a bright magenta keying field only as transparency in the source, with the visible mark painted in soft cream and muted peach-gold. Keep the tones flat and emblematic, with slight hand-painted variation but no shading scene.",
+    "details": "The lower-left accent is a tiny cream block with a faint warm edge, and the upper-right accent is a short horizontal peach-gold bar with a slightly darker underside. No extra symbols, outlines, or mechanical parts should be added.",
+    "character": "Minimal, rare, and badge-like, as if an achievement stamp distilled to two luminous notches.",
+    "readability": "Preserve the exact spacing and relative size of the two marks so the icon stays recognizable at tiny UI scale."
+  },
+  "preserve": [
+    "Two separate mark shapes only.",
+    "Lower-left cream square and upper-right peach-gold bar.",
+    "Transparent empty space everywhere else.",
+    "Original orientation and spacing of the accents."
+  ],
+  "avoid": [
+    "Adding borders, text, numerals, or ornament.",
+    "Turning the icon into a full emblem or weapon silhouette.",
+    "Filling the canvas with texture or background color."
+  ],
+  "faces": {
+    "coppermine:item/flintlock/mastery_7": {
+      "part": "the lower-left mastery mark",
+      "direction": "front-on inventory icon; a tiny square accent near the lower-left area of the sprite"
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "12a90b081179d9e723231ca165ce80219b71e71445982d4b2dacf9684cd4ff68",
+    "suggested_materials": [
+      "glow_ink"
+    ],
+    "generated": {
+      "family": "8142ae713c28a08935652aaa62d5eb50946115cd67cc060f8a40bb7a3c0d728c",
+      "materials": "2984c528654c1607a383a3db10198affcb630dab857d96606857d2bbe82ab2c1",
+      "identity": "93f206a01d92647375fc0730e74a296deb07c0c8fa8ff830505471a1f253775a",
+      "art_direction": "8827e2db0b2c97294158b16089e9b669f481796bc15d99166be13d2ddb0abad9",
+      "preserve": "15c34dbfa09071bfaaa97b29d1fec504e50409b145e93e82d81864f4cfa6788d",
+      "avoid": "4ab941156639850d05619dc0146657e171308dfe85b4ba67cf823679818f5959",
+      "faces": "546e1abdcd3aca439a2dafd0d687fa6a5c27ef9deedb4fd7cebc675c68fcbe97",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

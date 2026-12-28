@@ -1,0 +1,54 @@
+{
+  "asset": "create:item/brass_sheet",
+  "name": "Brass Sheet",
+  "family": "items.materials",
+  "materials": [
+    "brass"
+  ],
+  "identity": "A thin brass sheet cut as a small irregular ingot-like plate, wider through the middle and tapering at the ends with a slightly jagged outline. It reads as a single loose metal piece with no holes, handles or fittings.",
+  "art_direction": {
+    "composition": "Paint it as a flat inventory icon with a compact, slightly tilted slab shape and chunky faceted edges. Keep the silhouette simple and readable, with the brighter center mass offset by darker edge planes.",
+    "palette": "Warm golden brass with pale buttery highlights, honeyed midtones, and a few deeper amber-brown shadows along the lower and right edges.",
+    "details": "Use a smooth metallic surface broken by a few large planar highlight shapes rather than fine texture. The finish should feel polished but slightly worn, with crisp edge gleam and darker protected corners.",
+    "character": "Small, valuable, and workmanlike, like a cut piece of workshop stock ready for shaping.",
+    "lighting": "Keep the bright face area broad and soft, with the strongest shine on raised edges and the underside in a single darker shadow mass.",
+    "shape": "Preserve the uneven, slightly asymmetrical profile and the subtle stepped corners that make it feel hand-cut rather than perfectly stamped."
+  },
+  "preserve": [
+    "Single flat brass sheet object.",
+    "Irregular compact silhouette with a broad middle and tapered ends.",
+    "No openings, attachments, markings or separate parts."
+  ],
+  "avoid": [
+    "Do not turn it into a coin, ingot, gear, tool, or plate with holes.",
+    "Do not add embossing, rivets, text, or decorative ornament.",
+    "Do not introduce perspective, background, or scene elements."
+  ],
+  "faces": {
+    "create:item/brass_sheet": {
+      "part": "inventory icon body",
+      "direction": "A single cut brass sheet fills the sprite as an asymmetrical flat slab, with a bright central face, darker lower-right mass, and stepped edges that imply thin metal stock."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "0abcd9b88654d5f73c96c60a5e48b1d07ed75f9918be9b76fd011c62d8fa1079",
+    "suggested_materials": [],
+    "generated": {
+      "family": "e88d53dd0f2c744db39f1e1f78b4f431256ef1acdae1b6a531a5ed8beca21e29",
+      "materials": "8e17127ace5be44abcf90870ed40934c3e5f85ecca742b29004be4ab85bfca07",
+      "identity": "af3d2c247152f1fe62107906a4537a4914707a786ac79e52fb44e04347e318c2",
+      "art_direction": "b5cd964d6c8217f39aa78c576df7574106ee4de3725401b1f55be39afa389c9d",
+      "preserve": "250f9edd657f8b5b38ba3bafcfb5238c15d6689d2e0a549eb366057b2cc0586d",
+      "avoid": "eabbd1e9b044c7e2eba63bcbbd18ac22ba89a1fde45683d29c3bfa295ea2a572",
+      "faces": "ac3d1ec95039ac7bc2cbb6fbaee842327b361b835a9ac0099f00b7b35c24d0df",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

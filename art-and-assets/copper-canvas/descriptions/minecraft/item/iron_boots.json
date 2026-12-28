@@ -1,0 +1,54 @@
+{
+  "asset": "minecraft:item/iron_boots",
+  "name": "Iron Boots",
+  "family": "items.wearables",
+  "materials": [
+    "iron"
+  ],
+  "identity": "A pair of iron boots as an inventory icon, shown front-on as two separate boot shapes with the left boot on the left and the right boot on the right, both upright and slightly angled inward at the top. Each boot keeps its cuff, shaft, heel and sole silhouette clear, with open magenta transparency around and between them.",
+  "art_direction": {
+    "composition": "Paint the boots as compact, chunky iron gear with simplified front faces, crisp outer contours and a small inner fold where the shaft narrows toward the ankle. Keep the two-boot spacing and the clear cut-out silhouette readable at a glance.",
+    "palette": "Cool grey iron with pale silvery highlights, deeper graphite-grey shadows, and a few brighter worn edges on the front planes.",
+    "details": "Give each boot a flat metal sheen rather than fabric, with broad faceted planes and only a few controlled shadow shapes to suggest volume. The left boot can read slightly heavier at the toe, while the right boot should mirror the same construction with subtle asymmetry from the icon layout.",
+    "character": "Practical, sturdy and utilitarian, like well-made work gear from a clockwork forge.",
+    "lighting": "Use even front lighting with small contact shadows only at overlaps and the lower edges of each boot."
+  },
+  "preserve": [
+    "Two distinct boots shown as one icon.",
+    "Front-facing inventory silhouette with the left boot on the left and the right boot on the right.",
+    "Open space between the boots and transparent background around them.",
+    "Clear boot parts: cuff, shaft, ankle narrowing, heel and sole."
+  ],
+  "avoid": [
+    "Adding straps, laces, buckles or seams that are not present in the sprite.",
+    "Changing the icon into a side view or filling the gap between the boots.",
+    "Adding any extra ornament, logo or visible padding."
+  ],
+  "faces": {
+    "minecraft:item/iron_boots": {
+      "part": "left boot icon",
+      "direction": "A front-facing boot with a dark sole, a tall grey shaft, a brighter toe-front panel and a small pale highlight near the upper shin, all cut out cleanly against transparency."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "1580834e2ab1d9ef07562e120d5a3ef35a5cc33860aada7a04dd14c616542228",
+    "suggested_materials": [],
+    "generated": {
+      "family": "103f7b3004ce74de2560201db235fcfa4ff148c297e21cc9bf2ace145c284740",
+      "materials": "856432cc663923a7e5e5abc4d782bd6060925d6329e1c77787faa31ba9388e6d",
+      "identity": "b32fb53ad88445f1d01b06fd47b16ac7b1af62bda43470c00cf6d325637a0085",
+      "art_direction": "1bc4ca5a18594de3667da260a2f8fefe0dfb01f9ff33b45734bc7110b4afe147",
+      "preserve": "72002d9976aa8cea04203508f47fb9379b57f3fbf9eceef9985d9ffed223d0e5",
+      "avoid": "bc15c9740572f01382a8043981d7ac9f7b5a4ccbf53027932ea3f2bd4fd77ca0",
+      "faces": "a40210d6704b122171e07cc639fcec341629b7d54e7820e10c6d5e0ebe532269",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

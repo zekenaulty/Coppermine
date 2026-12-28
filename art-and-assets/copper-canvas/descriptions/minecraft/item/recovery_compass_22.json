@@ -1,0 +1,60 @@
+{
+  "asset": "minecraft:item/recovery_compass_22",
+  "name": "Recovery Compass 22",
+  "family": "items.goods",
+  "materials": [
+    "iron",
+    "copper",
+    "crystal"
+  ],
+  "identity": "A recovery compass item: a dark circular compass housing with a bright cyan needle/bar across the face and a small pale center mark, shown as a single inventory icon. The outer rim reads as a segmented metal ring with a top highlight and a small lower notch; no text or extra fittings are present.",
+  "art_direction": {
+    "composition": "Keep the icon as a compact round instrument with a central dark face, a bright horizontal pointer, and a metallic rim that thickens at the cardinal edges. Preserve the flat item silhouette and the clear contrast between the black interior and the luminous cyan indicator.",
+    "palette": "Cool graphite and near-black for the core, pale silver-grey for the rim highlights, and vivid cyan with a touch of blue-green for the pointer and accent glows.",
+    "details": "Paint the ring with crisp chamfered segments and small worn-edge sparkles, letting the cyan elements feel glassy or energized without becoming a halo. The center should stay simple and readable, with only a tiny pale hub mark.",
+    "character": "A precise navigational relic, clean and slightly uncanny, like a clockwork instrument that has been lit from within.",
+    "surface_treatment": "Use confident ink outlines around the outer ring and broken highlight strokes on the metal, with smooth luminous fills inside the needle.",
+    "readability": "Keep the cyan pointer unmistakable at a glance; the icon should read instantly as a compass rather than a jewel or amulet."
+  },
+  "preserve": [
+    "Single 16x16 inventory icon with transparent background.",
+    "Circular compass silhouette with a dark central face and metallic outer rim.",
+    "Bright cyan horizontal indicator across the middle.",
+    "Small pale center mark and segmented rim highlights.",
+    "No extra ports, labels, straps, or attached handle."
+  ],
+  "avoid": [
+    "Do not add a map face, numbers, arrows beyond the main indicator, or a visible needle pivot mechanism.",
+    "Do not turn it into a handheld compass casing with separate lid or chain.",
+    "Do not introduce background scenery, glow halos, or decorative runes."
+  ],
+  "faces": {
+    "minecraft:item/recovery_compass_22": {
+      "part": "entire icon",
+      "direction": "A dark circular compass body fills the sprite, with a thick segmented metal rim around a nearly black center and a bright cyan bar stretching horizontally through the middle. A small pale white hub sits near the lower center, and the outer edge is broken by a few silver-grey highlights and dark notches."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The rim may include subtle copper-toned accents, but the sprite reads primarily as cool metal with cyan energy."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "77367bd42cfcb9b77c36db228ee7d6202f3ce5b99f07bb944673736df0f51916",
+    "suggested_materials": [],
+    "generated": {
+      "family": "8142ae713c28a08935652aaa62d5eb50946115cd67cc060f8a40bb7a3c0d728c",
+      "materials": "d9e563a4a5086288a55efaa56621a79a796852cf4bf1f4b2064e95446762c685",
+      "identity": "b2c43e161917e51e160db4984dac34d41a408fcda798722b6627283f81e59c21",
+      "art_direction": "d119324bbf9ccce8958d033821b538979dce327c1edfccfa49939a4a4abb4187",
+      "preserve": "b58e23d5c59af9a29d8eced401006d8de859365185b1baf60886c067dd375450",
+      "avoid": "f91a407e45fe96bdae1bccd79c434a6ae33ef1ca0a6949950a94a94fe2161cf9",
+      "faces": "ab2fef36b71cb7e0ee12e517e25714409515be007e8c2573065aeacee74615b1",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "d8c7eea8e64bb9c941f8eea765afc163db54b68cdb06666de16f67fab640c180"
+    }
+  }
+}

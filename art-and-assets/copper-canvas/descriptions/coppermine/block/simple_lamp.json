@@ -1,0 +1,66 @@
+{
+  "asset": "coppermine:block/simple_lamp",
+  "name": "Simple Lamp",
+  "family": "architecture.lighting",
+  "materials": [
+    "copper",
+    "glass",
+    "gold"
+  ],
+  "identity": "A small square copper lamp block with a cross-like face layout: four outer panes around a brighter central panel, divided by slim copper bars, and the lit state keeps the same layout while glowing warmly.",
+  "art_direction": {
+    "composition": "Paint the unlit sprite as a compact, flat lamp face with muted grey glass panels and brown-copper framing bars crossing vertically and horizontally. The lit sprite should preserve the same panel structure but shift the glass to bright golden light with softer highlights and a warmer core.",
+    "palette": "Unlit: weathered grey, muted copper brown, and a pale central gleam. Lit: amber gold, creamy highlights, and deeper honey shadows with small warm accents in the bars.",
+    "details": "Keep the frame crisp and geometric, with the central vertical and horizontal bars clearly separating the panes. The lit version should feel luminous from within but never bloom outside the block silhouette.",
+    "character": "A practical frontier lamp with a sturdy copper casing and a clean, readable glow; utilitarian yet refined, like polished workshop hardware.",
+    "lighting": "Make the unlit version cool and inert, with only a faint reflective sheen in the center."
+  },
+  "preserve": [
+    "Square lamp silhouette with no extra attachments.",
+    "Four-pane cross layout with a vertical bar and horizontal bar crossing at the center.",
+    "Central brighter square/diamond-like panel remains in the middle of the face.",
+    "Lit and unlit states must share the same structure and proportions."
+  ],
+  "avoid": [
+    "Do not add a handle, wick, chimney, or hanging hardware.",
+    "Do not introduce new openings, vents, or decorative markings.",
+    "Do not let the glow spill beyond the block edges."
+  ],
+  "faces": {
+    "coppermine:block/power/simple_lamp": {
+      "part": "front",
+      "direction": "The lamp’s main face: a grey glass body split into four panels by copper bars, with a small brighter center tile and darker outer corners."
+    },
+    "coppermine:block/power/simple_lamp_lit": {
+      "part": "front",
+      "direction": "The same main face in its powered state: the four panels become warm glowing glass, while the copper bars stay visible as darker separators."
+    }
+  },
+  "shared": [
+    "coppermine:block/power/power_trim"
+  ],
+  "uncertain": [
+    "The exact intended material mix of the frame versus the glass is interpreted from the sprite’s colors rather than explicit model geometry."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "9c44179a3fd9c87961c0c804eacf8ad36f97b4bb6742f1b3e214fc8c41322ff1",
+    "suggested_materials": [
+      "bronze"
+    ],
+    "generated": {
+      "family": "faea15d55113c772ecafd0c889197bb1807bd80f92c5ad60f5b08c57150801bf",
+      "materials": "2a844b73ef62a2cd5fb7a9766b748cb0093ac86f9200fe82923264dbe5010e7e",
+      "identity": "10e951ae5b7fac7fa541153fb33a60bc5b2a05f91310c7045ace55d405f69b02",
+      "art_direction": "5059cacbd200471735e037b5b4327e3d7842a9e9b89ae1503a4442198f66760c",
+      "preserve": "ec94871607da741876b5350f12fe4cab612a2ee33e47ff970a2a5064fc13c1db",
+      "avoid": "0963eeaf12b0e37960582eb63f3edd1c6e652735a7acf38b17470e29329a9ac2",
+      "faces": "685cf91c0400e7e769c3eda5f665cada4213576b660627dcfaffd1fdac532dfb",
+      "shared": "8ed8672e6b2336848ecc7c0d9964da317c413d341c9d95a4b2f06086b0ed4306",
+      "uncertain": "52c5cdb19884c87c4d7bc5c57d0f45f614e341b9f91794b6df42942e1ca6aaaa"
+    }
+  }
+}

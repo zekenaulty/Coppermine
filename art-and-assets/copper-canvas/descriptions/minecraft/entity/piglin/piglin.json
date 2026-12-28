@@ -1,0 +1,65 @@
+{
+  "asset": "minecraft:entity/piglin/piglin",
+  "name": "Piglin",
+  "family": "creatures.monsters",
+  "materials": [
+    "skin",
+    "leather",
+    "gold"
+  ],
+  "identity": "Piglin humanoid skin with bare peach-tan head, upright pig ears, a brown torso wrap and dark brown legs, plus pale forearms and a small gold belt accent. The texture keeps the creature’s Minecraft skin layout and recognisable piglin face, ears, limbs and cloak shape exactly where the model expects them.",
+  "art_direction": {
+    "composition": "Paint it as a sturdy, clockwork-world piglin with warm skin planes, darker facial accents and a worn brown wrap that reads like practical frontier gear. Keep the silhouette clear and compact, with the face and ears the main focal point and the clothing reduced to broad, readable blocks.",
+    "palette": "Peach, apricot and muted rose skin tones against deep umber, chestnut and near-black shadows, with tiny bright gold notes at the waist. Use soft warm midtones and only a little cool relief in the deepest folds.",
+    "details": "The head is broad and squat with a pig-like snout, small dark eyes and a short brow; the ears are large, flat and rectangular, flaring out to the sides. The torso reads as a simple cloak or tunic mass, the arms stay pale and bare, and the legs are dark and boot-like with the gold accent centered low on the body.",
+    "character": "A wary but proud frontier scavenger, sturdy and earthy rather than monstrous, with a rough handmade look that suits a clockwork settlement. Let the face feel alert and blunt, not cute, with crisp markings that stay readable at game distance.",
+    "surface_treatment": "Use confident ink contours around the snout, ears and garment edges, then break the shading into a few bold blocky facets across the cheeks, torso and legs.",
+    "wear": "Give the wrap and limbs slight scuffing and uneven hand-painted variation so the skin feels lived-in, but do not add new straps, pockets or symbols."
+  },
+  "preserve": [
+    "Piglin head shape and facial placement",
+    "Two upright ears on either side of the head",
+    "Brown torso covering with the same overall cloak-like silhouette",
+    "Separate pale arms and dark legs in the original skin layout",
+    "Small gold detail at the lower torso",
+    "No added accessories, weapons, openings or markings"
+  ],
+  "avoid": [
+    "Human ears",
+    "Extra facial hair or tusks beyond the piglin snout form",
+    "Bright cloth patterns or repeating motifs",
+    "Armor plates, belts with new buckles, or added harness parts",
+    "Changing the silhouette or moving the ears, face or limbs"
+  ],
+  "faces": {
+    "minecraft:entity/piglin/piglin": {
+      "part": "cloak and torso wrap",
+      "direction": "A broad brown wrap covers the chest, back and shoulders in blocky panels, with darker fold shadows and a small gold accent low on the front. The rest of the layer stays empty around the body parts, and the garment reads as a single practical outer covering rather than separate armor. By part: cloak: The cloak is the broad brown torso covering, painted as a practical wrap with darker folds and a small gold accent near the lower front. It reads as worn frontier clothing and leaves the arms and head clear; head: The head is the main piglin face, with peach-tan skin, a blunt snout, dark eyes and strong brow shading. Keep it expressive and sturdy, not smooth or human; head 4: This small top head piece is a pale crown patch or scalp highlight, a tiny lighter area that caps the head. It stays simple and integrated into the skull rather than acting as a separate object; ear: This ear part is a pig ear flap painted in warm brown-rose skin tones with a slightly darker base and lighter outer edge. It should feel fleshy, upright and readable; head 2: This side head piece is the cheek-and-ear-root transition, a darker warm strip that bridges the face into the ear. It should remain anatomical and subtle, with no extra feature marks; head 3: This small underside head piece is a lighter patch under the head, part of the snout-and-jaw transition. It stays plain and softly shaded; right ear: The right ear is a full upright pig ear with peach, apricot and tan shading and a clear pointed flap shape. It is broad, warm and slightly uneven in a natural way; left ear: The left ear matches as another upright pig ear, similarly warm and fleshy with a lighter rim and darker interior fold. Keep the silhouette crisp and recognisable; right leg: The right leg is the dark lower limb, painted like a sturdy booted or shadowed leg with deep umber shading. It grounds the pose and should feel solid and weight-bearing; body: The body is the central torso block, a brown clothing mass with layered fold shading and a practical, rough-hewn look. It should read as the piglin’s main garment area; right arm: The right arm is a bare pale limb with peach skin shading and gentle form volume. Keep it simple and exposed, without sleeves or gear; left leg: The left leg repeats the dark lower limb treatment, with heavy brown shading and a grounded stance. It should mirror the right leg’s function while keeping natural hand-painted variation; left arm: The left arm is a matching bare pale limb, softly shaded with warm skin tones and a quiet highlight. It stays unclothed and free of added accessories."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "Whether the dark lower-body area should read as boots or trousers at full scale"
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "0a69331e042dddf5b15f44596782c7281255787139bee11705189da9a221960c",
+    "suggested_materials": [
+      "bronze"
+    ],
+    "generated": {
+      "family": "e5f8ce66c0d19993ab67e25ae679d3c9b92c2316490b7370b577fd016e8489f1",
+      "materials": "54a57212a04c3f0d61078cec04e83307b3a78250e36bac183f8dadd121382aa3",
+      "identity": "13578dc157da0d2af89f1068c6714771b6cc72f8436a6b6cf8a0b6242d1e4f8f",
+      "art_direction": "7d52e2bd5862edaa1fb65a7948cdc95997cfa9706d18b0279209222854a5ea4d",
+      "preserve": "1c7a30a59931ed911374b8f33f736906e3c5c38690ec67a158b325bdbfc2c759",
+      "avoid": "66490bbea01e04fec4b83b8c5f04e3cdf8821467356c1c450a2dfab3ef5fa458",
+      "faces": "94423ebdde81de75e600372df6c7a3dbfe7cef12eb3a39fdd7fe51a0462dfd6d",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "5474bd777f8d79b1b65296502219cc1a2f78bbe64a3a5c7817ec774e424b038e"
+    }
+  }
+}

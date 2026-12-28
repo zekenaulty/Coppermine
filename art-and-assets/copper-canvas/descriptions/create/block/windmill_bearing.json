@@ -1,0 +1,60 @@
+{
+  "asset": "create:block/windmill_bearing",
+  "name": "Windmill Bearing",
+  "family": "machinery.create",
+  "materials": [
+    "andesite_alloy",
+    "iron",
+    "copper"
+  ],
+  "identity": "A square mechanical bearing block for a windmill, seen as a compact central housing with a recessed axle opening in the middle and a darker frame around it. The side texture belongs to the bearing body only and must keep the central opening aligned and readable as the block’s front state.",
+  "art_direction": {
+    "composition": "Build it as a heavy square machine face with a pale alloy outer frame, a darker inner plate, and a small centered socket that reads as the windmill shaft seat. Keep the design symmetrical and blocky, with layered rings and edge bands rather than any extra attachments.",
+    "palette": "Cool pale grey alloy, graphite iron, and muted copper accents, with a restrained greenish cast in shadowed metal and a dark void at the center. Use high contrast only at the recess and edges, keeping the rest calm and industrial.",
+    "details": "The sprite shows a broad square metal face with a lighter border, a darker inset field, and a small centered square opening or hub recess. Paint it with crisp chamfers, subtle wear on corners, and a few rivet-like edge notes, but no extra ports or markings.",
+    "character": "Sturdy, precise, and engineered for torque, like a compact workshop component that has been handled often and built to last. It should feel weighty and functional, with the opening as the clear focal point.",
+    "surface_treatment": "Use polished contact wear on the rim and darker oil staining tucked into the inner seams, while keeping the flat planes mostly matte.",
+    "silhouette": "Preserve the square outline and the centered socket so the block reads instantly as a bearing from a distance."
+  },
+  "preserve": [
+    "Square bearing housing with a centered recessed opening",
+    "Metal frame and layered inset bands around the socket",
+    "Symmetrical front-on layout with no extra fittings",
+    "Blocky industrial silhouette and exact opening position"
+  ],
+  "avoid": [
+    "Adding handles, pipes, vents, or unrelated mechanical details",
+    "Turning the center into a glass window or a filled plate",
+    "Asymmetrical ornament or decorative engraving"
+  ],
+  "faces": {
+    "create:block/windmill_bearing_side": {
+      "part": "outer frame and bearing face",
+      "direction": "A square metal housing with a pale alloy rim, a darker inset plate, and a small centered recessed socket framed by stepped bands. The surface should read as hammered machine metal with a clear dark opening at the center and no added ports, fire, or glass."
+    }
+  },
+  "shared": [
+    "create:block/bearing_top",
+    "create:block/gearbox"
+  ],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "a519c9ddd7a5dfbc7fef697214d9ff4d5ea57ec7df46462b7379fbfbf8499f36",
+    "suggested_materials": [],
+    "generated": {
+      "family": "61fc734af76956d332587ffa16d1e4a9541cfec0fa2f5eff9505e5b03370f584",
+      "materials": "ebdd7d64a0d99a646d10f7bf1e01142ee69e31623d236f7916c79174f5f7f862",
+      "identity": "b788a5e88feae6adb34cad1fd3cf92fffac69bd60efc3d0d779f9c5f30a8e2cf",
+      "art_direction": "e4c6d0169d8d16ef7d15885e02a17e32dac6535c831abe43bf0d5ff27c2bab91",
+      "preserve": "a0032b767cadc44b99940c2e18813b9618ac93f2d66f621e0a2705b6bc6799fa",
+      "avoid": "2b73a6632803816cde3c752e184373e4cc5d57f0748d86dad65c1fb9470a7c2e",
+      "faces": "e399fbfdf7145241b3281f3132e28f8654f092578541b84e73891565172b34ec",
+      "shared": "655ebe9115f8daadbb288d7e2d75311329d75ccfa3f90b0bc42755bcefa15d7d",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

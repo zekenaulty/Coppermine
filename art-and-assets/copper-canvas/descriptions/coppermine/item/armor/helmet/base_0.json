@@ -1,0 +1,64 @@
+{
+  "asset": "coppermine:item/armor/helmet/base_0",
+  "name": "Base 0",
+  "family": "items.wearables",
+  "materials": [
+    "leather",
+    "forged_iron"
+  ],
+  "identity": "A front-facing helmet with a rounded domed crown, a lower face opening, and cheek-and-jaw coverage that wraps down both sides. The silhouette is compact and symmetrical, with the opening kept clear in the center and the crown stepping up to a small top ridge.",
+  "art_direction": {
+    "composition": "Paint the helmet as a simple armored cap with a leather body and a separate pale metal accent layer that follows the top ridge and fitted edge plates. Keep the form chunky and readable, with the opening and side coverage exactly where the sprite places them.",
+    "palette": "Warm brown leather with tan highlights, deep umber shadows, and a pale cool grey metal accent that reads slightly matte rather than shiny. Use small restrained contrast so the face opening stays dark and the crown feels gently worn.",
+    "details": "Show stitched or reinforced edge seams along the brow and side panels, with the leather body breaking into a few broad faceted planes. The metal accent should sit as a clean fitted cap on the upper front and crown, with no extra ornaments or vents.",
+    "character": "Practical, sturdy, and lightly timeworn, like a workman’s helmet made for a clockwork frontier. It should feel hand-made and functional rather than noble or ceremonial.",
+    "readability": "Keep the face opening unmistakable and centered, with the side coverage framing it as a solid protective shell.",
+    "surface_treatment": "Use confident dark contours and a few broad shadow shapes, leaving quiet flat areas so the small sprite reads clearly in inventory."
+  },
+  "preserve": [
+    "Front-on helmet silhouette with a centered open face area.",
+    "Rounded crown with a small top ridge and side coverage descending on both sides.",
+    "Separate metal accent texture for the fitted upper/crown regions.",
+    "No added visor, horns, plume, goggles, or extra openings."
+  ],
+  "avoid": [
+    "Do not turn the opening into a full mask or close the face area.",
+    "Do not add decorative crests, rivets, straps, or side flanges that are not implied by the sprite.",
+    "Do not make the metal layer cover the whole helmet."
+  ],
+  "faces": {
+    "coppermine:item/armor/helmet/base_0": {
+      "part": "The leather helmet body, including the brow, cheek coverage, and lower edge around the open face area.",
+      "direction": "Front-on inventory view: paint the main shell as warm brown leather with darker seams, a shadowed face opening, and a slightly lighter crown and upper brow to show the domed shape."
+    },
+    "coppermine:item/armor/helmet/base_0_metal": {
+      "part": "The fitted metal accent on the helmet’s upper front and crown.",
+      "direction": "Front-on overlay: paint a small pale metal cap and ridge with crisp bright edges and a simple flat highlight, keeping it separate from the leather body and limited to the top fitting."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The sprite is very small, so the exact stitch placement and whether the crown seam is leather or metal is only approximate."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "3d433c480ae700109b33a526f28e2e200df3a47a8d016e1e30bf48536f9b82db",
+    "suggested_materials": [
+      "patinated_steel"
+    ],
+    "generated": {
+      "family": "103f7b3004ce74de2560201db235fcfa4ff148c297e21cc9bf2ace145c284740",
+      "materials": "fabf8e6f2ab3c47732c2825d06667285c00eb2bb0d197b63e18174ec7ea64668",
+      "identity": "663b49897d0636a0355a9d1ea0485378a9a79979dd6de84ff93d375aea0d0b38",
+      "art_direction": "4c7224cad6779bd8e2a8276e0f38ff73e89f95508560f565998c13fe37366f84",
+      "preserve": "261fa8b59d2c43af65f54d29836ae96e66f0ecb09ce08059aec4be6232786b1d",
+      "avoid": "2c924477758654188582b671e61e673f33ba23169c03ce25602e2f5be637faea",
+      "faces": "dab97fafca08a987cb389a425b3aca3a1962b1c6ead30b5d44e3bf74d2c49dd2",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "68fe2a4a0e8665300bcbdc3f343ebbf06e6b12ea2ee9f6acd6356321ea9f5f0d"
+    }
+  }
+}

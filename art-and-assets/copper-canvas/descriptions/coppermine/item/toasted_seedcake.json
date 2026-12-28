@@ -1,0 +1,56 @@
+{
+  "asset": "coppermine:item/toasted_seedcake",
+  "name": "Toasted Seedcake",
+  "family": "items.food",
+  "materials": [
+    "organic",
+    "fired_clay"
+  ],
+  "identity": "A small round toasted seedcake, seen as a single inventory icon with a domed top and a thicker baked base. It reads as one compact cake with a slightly uneven, hand-formed outline and no separate wrapper or plate.",
+  "art_direction": {
+    "composition": "Paint a squat circular cake with a gently domed top, browned edge, and a denser base band that makes the whole piece feel baked through. Keep the silhouette simple and chunky, with the top surface slightly irregular rather than perfectly smooth.",
+    "palette": "Warm toast browns, honey golds, and deeper baked umber shadows, with a few pale biscuit highlights on the upper crust. Use a soft, appetising glow without making it glossy.",
+    "details": "The top should show scattered toasted seed flecks and patchy baked spotting, with darker browning around the rim and in a few shallow dips. Let the underside and outer edge be more solid and darker than the top, suggesting a crisp baked crust and a moist, dense interior.",
+    "character": "Rustic, hearty, and plainly baked, like a simple seedcake that has just come out of a frontier oven. It should feel compact and satisfying rather than decorative.",
+    "lighting": "Keep the highlights small and local, as if they catch on the highest baked bumps and the left-upper rim of the crust.",
+    "surface": "Use broken inked shadow shapes and subtle grainy speckling so the cake reads as toasted rather than smooth frosting."
+  },
+  "preserve": [
+    "Single round seedcake icon with no handle, plate, wrapper, or cut slice.",
+    "Domed top with a thicker lower edge and an overall compact, edible silhouette.",
+    "Scattered seed-like flecks and toasted spotting across the top surface.",
+    "No openings, no fire, no glass, no added parts or labels."
+  ],
+  "avoid": [
+    "Glossy icing, crumbs flying off, or a soft sponge texture.",
+    "Any mechanical, ceramic, or container-like features.",
+    "Symmetry so perfect that it stops reading as hand-baked."
+  ],
+  "faces": {
+    "coppermine:item/toasted_seedcake": {
+      "part": "The whole inventory icon: the top crust, rounded side, and darker baked base are all contained in this one sprite.",
+      "direction": "Front-on view of the entire seedcake, with the top face occupying most of the image and the lower rim wrapping around the bottom edge."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "9c137594eb6b7e5b7072b9b39ed65f18c8b164009e924ad3f903eb641b60b0bb",
+    "suggested_materials": [],
+    "generated": {
+      "family": "eb328c80b2b4dc64099bf4dd055eb8b728ef6b2b590117e117bea7673a0a96d1",
+      "materials": "531910e8f27b2a56169d23db87cef9667a0e15dbb216e446152853c03e2e6205",
+      "identity": "947037d8225ee1b97bf18c2fd08adf3e07dee44fb911d7835e17b66e40401f5c",
+      "art_direction": "92e2b53956e0d5b49a5be2e30e846ef9f22900b73e70bf8d63d3da537922de55",
+      "preserve": "761922f6d38cc0977776b188146bccbde7d1d78dd88d0efd367060c8f142ec57",
+      "avoid": "196c06d95cde71303114960f3ea95a53e00192060300df091f5c0d903af2a192",
+      "faces": "cbba7f07f7c47fd18114a79834f8c117085679b6b86767c2341fa885e02963ca",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

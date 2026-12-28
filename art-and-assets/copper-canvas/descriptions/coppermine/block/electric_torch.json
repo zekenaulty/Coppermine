@@ -1,0 +1,62 @@
+{
+  "asset": "coppermine:block/electric_torch",
+  "name": "Electric Torch",
+  "family": "architecture.lighting",
+  "materials": [
+    "iron",
+    "copper"
+  ],
+  "identity": "A slim electric torch: a single vertical shaft centered in the sprite, with a small top cap and a narrower lower stem continuing straight down. The unlit version is a cold torch body, and the lit version keeps the same silhouette while the top section glows.",
+  "art_direction": {
+    "composition": "Paint a narrow, front-on torch body with a compact top cap, a warm mid shaft, and a darker lower grip-like segment. Keep the form perfectly centered and symmetrical, with the same outline for both states and only the head changing from cold to lit.",
+    "palette": "Use muted industrial greys and coppery orange-browns for the body, then shift the top cap to a pale yellow-white glow in the lit sprite. Keep the rest restrained, with gentle warm highlights and no surrounding halo.",
+    "details": "The sprite is a single straight vertical post with no side arms, sockets, or extra fittings. In the lit state, only the topmost block-like cap becomes bright; the shaft beneath stays the same.",
+    "character": "A compact clockwork beacon, practical and engineered rather than ornate, with a sturdy utilitarian feel.",
+    "lighting": "Let the lit head read as internally powered, not as flame; the glow belongs inside the top segment only.",
+    "surface": "Use flat metal planes with slight wear at edges and small tonal shifts between the upper cap, middle shaft, and lower segment."
+  },
+  "preserve": [
+    "Single centered vertical torch silhouette.",
+    "One small top cap above a longer straight shaft.",
+    "Same shape and placement in unlit and lit versions.",
+    "No added branches, brackets, or side details."
+  ],
+  "avoid": [
+    "Do not add a flame shape, smoke, or a halo around the torch.",
+    "Do not add any ports, handles, or mounting hardware.",
+    "Do not change the outline between the two states."
+  ],
+  "faces": {
+    "coppermine:block/power/electric_torch": {
+      "part": "The full upright torch body drawn in the atlas square, including the top cap, mid shaft, and lower stem.",
+      "direction": "Show a narrow stacked post with a cool grey top segment, a warm copper-brown middle, and a darker brown lower section, all centered with crisp straight edges."
+    },
+    "coppermine:block/power/electric_torch_lit": {
+      "part": "The same upright torch body, with the top cap representing the energized head.",
+      "direction": "Keep the same vertical layout, but turn the top cap into a pale glowing cream-yellow segment while the shaft remains warm copper-brown below."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "28daeea729f779e8e1a73ed23fe364cbb0d10374750a3a471215f296c27bef6f",
+    "suggested_materials": [
+      "ceramic"
+    ],
+    "generated": {
+      "family": "faea15d55113c772ecafd0c889197bb1807bd80f92c5ad60f5b08c57150801bf",
+      "materials": "19dfc5fdc3e0eab20338fc0067cbd38f3ca2ea704ed2a1b308d77f69ae4ab08e",
+      "identity": "8de0b795c68230e867252d2f3801faa1dd26b3eac06a74d24e7fd80d6a2337ed",
+      "art_direction": "2e66f02f1da3e1fc1535d9b5c013129c7602d9cb7cb3e0d596d13b775b0a3082",
+      "preserve": "8af7e27de7ed91e0a2984754e6324364212078df9afd2319eeb0834867cdd9d6",
+      "avoid": "9c2ea3bf53add43fe8ea512e789def2dd851e70a0d33014a636cbdae579baf7a",
+      "faces": "4187b0b52b680e90e4a34015c25dd9418646da45fe2e2b3406fef95b6f417203",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

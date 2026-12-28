@@ -1,0 +1,64 @@
+{
+  "asset": "create:item/linked_controller",
+  "name": "Linked Controller",
+  "family": "items.goods",
+  "materials": [
+    "stained_timber",
+    "iron",
+    "redstone"
+  ],
+  "identity": "A small handheld linked controller device for Create, built around a compact brown body with a pale metal frame and a tiny attached control nub. Its texture is laid out as a flat inventory sprite with a broad main body and a separate small protruding part, preserving the original silhouette and asymmetrical attachment.",
+  "art_direction": {
+    "composition": "Paint it as a stout rectangular controller body with slightly stepped edges, using warm dark wood for the main mass and cool iron for the surrounding hardware. Keep the tiny attached nub distinct and offset, so the object still reads as a linked controller rather than a generic gadget.",
+    "palette": "Deep walnut browns, muted grey iron, and a restrained red accent for the linked control element. Use subdued highlights and darker seam lines, with only small bright catches on the metal edges.",
+    "details": "The main sprite should read as a solid, blocky controller face with a darker central wood mass and pale metal at the corners and edges. The little attached control piece is a separate metallic tab near one side, kept small and readable rather than merged into the body.",
+    "character": "Practical and engineered, with a hand-built frontier-tech feel that is sturdy rather than sleek. It should look useful, compact, and slightly worn from handling.",
+    "finish": "Use crisp inked contours and a few broken wear strokes on the contact edges, but keep the surfaces mostly calm and flat.",
+    "metal_treatment": "Let the iron read as a simple protective surround and attachment hardware, not as a complex mechanism."
+  },
+  "preserve": [
+    "Compact controller-shaped body with a mostly rectangular silhouette.",
+    "Separate small attached nub positioned off the main body, not centered.",
+    "The object must remain a linked controller and not gain buttons, ports, dials, or extra fittings."
+  ],
+  "avoid": [
+    "Do not add cords, sockets, screens, labels, or visible fasteners that are not already implied by the sprite.",
+    "Do not turn the small attached part into a second full component or enlarge the silhouette into a handheld remote."
+  ],
+  "faces": {
+    "create:item/linked_controller": {
+      "part": "main controller body",
+      "direction": "A broad brown rectangular mass fills most of the atlas, with a darker central wood area and pale grey metal framing at the outer edges and corners; the layout is simple and blocky with a small attached protrusion reserved for the separate part.",
+      "avoid": [
+        "An inventory icon, or the whole object drawn on a backdrop: this is the unfolded texture sheet of a 3D model, so paint each region of the guide flat and in place"
+      ]
+    }
+  },
+  "shared": [
+    "create:block/redstone_antenna"
+  ],
+  "uncertain": [
+    "The exact in-world material of the brown body is not explicit; stained timber is the closest fit."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "c3c4d7dd994e53351431a31a10cd70083c46a388375e7001bd23fa49ca47f629",
+    "suggested_materials": [
+      "none"
+    ],
+    "generated": {
+      "family": "8142ae713c28a08935652aaa62d5eb50946115cd67cc060f8a40bb7a3c0d728c",
+      "materials": "8d755008a251e89eaaa9f75e715e5981cad6b7f2e7df3a840d3b7cbbb796e856",
+      "identity": "1a95f0c06e54ad179be487535c1f162e85d0eef90fc6f94fa3a96aa999e48a60",
+      "art_direction": "03134fbc7a04e4242a6267ca2faebeff505a3db25356361d4a9b58f16d594fb8",
+      "preserve": "5e50ecb22b53eae6ff021fcd8dde8009990cb9d9c4bc28716e2476072e2f30c4",
+      "avoid": "eab95c799b7a5b816e8f0daac6c6980a55bcd09a9d05d0a12ac55ee2b58d5007",
+      "faces": "d81531861389a30df45ba519d91cdab05f10461073b15f10761e0fd9cb71e653",
+      "shared": "bf90ada352c618d778a1256eeac4e867ec52b35be03cdb87b12c4bd106d4ab4b",
+      "uncertain": "dad97f6efbe44775fa4b7ea5d15ec5e1850962153daf1509c771d2d11adaaf74"
+    }
+  }
+}

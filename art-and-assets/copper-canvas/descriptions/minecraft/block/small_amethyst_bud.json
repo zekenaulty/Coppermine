@@ -1,0 +1,58 @@
+{
+  "asset": "minecraft:block/small_amethyst_bud",
+  "name": "Small Amethyst Bud",
+  "family": "flora.plants",
+  "materials": [
+    "crystal"
+  ],
+  "identity": "A small amethyst bud, a tiny faceted crystal tuft with one short central point and three lower crystal lobes spreading from its base. It is upright and compact, with the visible silhouette staying narrow and slightly asymmetrical.",
+  "art_direction": {
+    "composition": "Paint it as a small clustered crystal growth with crisp angular facets and a clean cut-out silhouette. Keep the top point slightly taller than the side lobes, and let the base read as the densest, darkest mass.",
+    "palette": "Use layered amethyst violets from deep grape in the base to cooler lavender on the upper facets, with pale lilac highlights and very restrained dark contouring. Keep the overall colour rich but modestly saturated, with a little translucency suggested in the brightest planes.",
+    "details": "The bud should feel like a young crystal sprout with three visible lower crystal masses and one emerging point above them. Use only a few bold shadow shapes and a couple of bright facet catches so the form stays readable at tiny scale.",
+    "character": "Delicate, magical, and mineral rather than floral, like a tiny clockwork-world gemstone sprig. It should feel precious, quiet, and freshly grown.",
+    "lighting": "Add a small bright catch on the upper facets and keep the underside darker, with no halo or glow beyond the sprite."
+  },
+  "preserve": [
+    "Small amethyst bud form",
+    "Upright narrow silhouette",
+    "One short central top crystal with lower side clusters",
+    "Transparent cut-out background",
+    "No added stem, pot, or extra attachments"
+  ],
+  "avoid": [
+    "Any larger amethyst cluster shape",
+    "Petals, leaves, or organic plant anatomy",
+    "Glow spilling outside the bud shape",
+    "Extra facets that change the recognizable bud silhouette"
+  ],
+  "faces": {
+    "minecraft:block/small_amethyst_bud": {
+      "part": "single bud sprite",
+      "direction": "A small upright amethyst bud with a pale lilac tip above a darker violet base, formed from one central crystal point and three lower lobes. The sprite has transparent empty space around it and no separate stem, opening, or hardware."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The exact crystal facet count is simplified here to fit the tiny sprite."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "835e4df31323beae8bfd33b6b2d54f436e4ae3d1b42bba3c7b2b0cb5f583d522",
+    "suggested_materials": [],
+    "generated": {
+      "family": "f617b09d96a69b974775be3dbff4764fd6d54f7767c4fa8844dab519b1f83f4d",
+      "materials": "96a6d31d28f715d7ac8a4eb0cc07f36bda0b7d4408f6d1bf33c989a85c62cbc8",
+      "identity": "6a87160865c3069aeb8859fb351f0d8ee298acf1602800efa532c1ad5152a115",
+      "art_direction": "76686aee132c24150a93ffc9c0ca2cd7263cba4f74f1b8f9a1e8e7538af4b3fe",
+      "preserve": "715c11081d478a44d2b76daa403f043a8b9b552b34e8e09e171609a7302b030d",
+      "avoid": "044a76a7c27f9df51d2259deafdc67a509f59c44a0066cbf0e59e410ee6e7a17",
+      "faces": "eac7618b761ffe4993a1a0aeb4b64e6d308aba1b7a93a1b038caba863a76f71f",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "3ed0c8e1822d067295a7a4e60a9c2c04a6be298df11438383f2d948adf2275d1"
+    }
+  }
+}

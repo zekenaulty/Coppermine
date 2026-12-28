@@ -1,0 +1,75 @@
+{
+  "asset": "minecraft:block/command_block",
+  "name": "Command Block",
+  "family": "machinery.create",
+  "materials": [
+    "copper",
+    "andesite_alloy",
+    "redstone"
+  ],
+  "identity": "A cubic command block with a pale grey central panel on each visible face, inset into a warm copper-brown casing with a darker rim and small coloured status glyphs. One face is the front with a small centered protruding tab above the panel; one face is the back as a full square panel; one face is the side with a slightly notched lower edge; and one face is the conditional variant with a distinct top tab and a cut-out lower center.",
+  "art_direction": {
+    "composition": "Paint it as a compact clockwork control block with broad copper-brown outer planes and a cool grey inset face, keeping the square silhouette and the small top tab where the original shows it. Use crisp mechanical framing, subtle chamfers, and a few tiny indicator marks to suggest precision without adding any new ports or fittings.",
+    "palette": "Warm copper oranges and peachy browns against pale grey metal, with restrained red, green, and amber indicator accents. Keep the value contrast clear and graphic, with darker edge shadows and quieter midtones in the inset panel.",
+    "details": "The visible face panel should read as a flat control plate with a neat border and six small coloured signal squares arranged loosely across it. Preserve the different face states exactly: the back is fully boxed-in, the front has the top tab, the side has the lower notch, and the conditional face shows its own cut-out lower center.",
+    "character": "It should feel like a hand-built industrial logic core: sturdy, precise, and a little arcane, with the coloured marks suggesting active command logic rather than decoration. Keep it readable at a glance as a powered machine block.",
+    "surface_finish": "Use polished wear on the corners and a slightly matte, worked-metal body, with only modest gloss on the most handled edges.",
+    "status_marks": "Keep the tiny coloured squares as simple inset signals, evenly spaced and clearly visible, not as text or circuitry."
+  },
+  "preserve": [
+    "Square block silhouette with the same four distinct face textures.",
+    "Front face has the small top tab and the central grey panel.",
+    "Conditional face has the same top tab but a lower central cut-out/notch.",
+    "Back face is a plain square panel without the front tab shape.",
+    "Side face keeps its asymmetrical lower notch and no new openings.",
+    "Coloured indicator squares remain on the face panels in the same general positions."
+  ],
+  "avoid": [
+    "Adding holes, sockets, vents, handles, or hinges not present in the original.",
+    "Turning the coloured marks into writing, runes, or circuitry traces.",
+    "Changing the face-specific silhouettes or making all faces identical."
+  ],
+  "faces": {
+    "minecraft:block/command_block_back": {
+      "part": "back panel",
+      "direction": "A full square face framed by a warm copper-brown border, with a pale grey inset plate centered inside and six small coloured squares scattered across it in a tidy grid-like arrangement."
+    },
+    "minecraft:block/command_block_conditional": {
+      "part": "conditional face",
+      "direction": "A face with the same pale grey central plate and coloured squares, but the lower middle is cut away into a shallow notch and the top tab still rises above the square body."
+    },
+    "minecraft:block/command_block_front": {
+      "part": "front face",
+      "direction": "A square grey control plate set in the copper-brown body, with a small centered tab protruding from the top edge and six coloured indicator squares across the plate."
+    },
+    "minecraft:block/command_block_side": {
+      "part": "side face",
+      "direction": "A side panel with the same grey inset plate and coloured squares, framed by the copper-brown body, but the lower edge is notched into an asymmetric cut-out rather than staying a full square."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "Whether the outer casing should lean more copper or more bronze across the whole block."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "1d463b178e9def5ca457452712623c4334d6394023a2f6591299bf703c385e44",
+    "suggested_materials": [
+      "bronze"
+    ],
+    "generated": {
+      "family": "61fc734af76956d332587ffa16d1e4a9541cfec0fa2f5eff9505e5b03370f584",
+      "materials": "1ae777c11854690e397c82e3ec496eafdf335fe63ff4fdc7e0dbb7304cfe1e62",
+      "identity": "f8c2f3a0d99eeb10aadf04b1d22431452fe2c1c35c678018cda969eeba65f97c",
+      "art_direction": "f324c7936c162405cfef42b221185371b0a6611dbcd56e034885343699ef033e",
+      "preserve": "5fd7fa50fd387be6fc8437e6dbeffb319fa43b06ca8c63864a36581a354b04af",
+      "avoid": "86230a1136bbc73c65ce175fab5e88615da6c51be8e4916d1afd7d425a416cd1",
+      "faces": "21b4f0ce7207b67deae05eb6ec9783a3d7cb55698ca357d5c37a722fd31bada9",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "16b00033d832d66470bb88f3e58415b3b64d414577990dd83a8a1e02c6a2a82e"
+    }
+  }
+}

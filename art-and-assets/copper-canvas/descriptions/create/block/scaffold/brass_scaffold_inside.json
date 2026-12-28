@@ -1,0 +1,59 @@
+{
+  "asset": "create:block/scaffold/brass_scaffold_inside",
+  "name": "Brass Scaffold Inside",
+  "family": "architecture.metal",
+  "materials": [
+    "brass",
+    "forged_iron",
+    "honey_oak"
+  ],
+  "identity": "The inner face of a brass scaffold panel, seen as a flat square section with a narrow brown top rail and dark brown vertical side rails. Across the upper band it has a broken row of small openings and below that a larger open lattice area that reads as empty scaffold space.",
+  "art_direction": {
+    "composition": "Keep the sprite as a simple orthographic inset framed by sturdy rails, with the central opening taking most of the area and the top strip carrying the small cutouts. Use bold, clean shapes and a few crisp worn edges so the metal reads clearly at a glance.",
+    "palette": "Warm golden brass dominates the central field, tempered by brown structural timber and darker brown or iron-toned edging. Shadows should be compact and graphic, with brighter polished touches along exposed edges.",
+    "details": "Paint the upper perforations as small rectangular gaps cut through the top band, not as decoration, and keep the lower field as a broad open void of scaffold interior. Let the frame feel hammered and utilitarian, with slight wear at corners and along the bridge-like top strip.",
+    "character": "Sturdy and workshop-made, with a bright brass body that feels carefully fitted into a simple dark frame. The overall impression should be compact, mechanical, and visibly hollow in the middle.",
+    "surface_treatment": "Use subtle tonal shifts in the brass so the flat planes feel hand-finished, with only a few darker seams and contact wear.",
+    "readability": "Preserve the strong contrast between frame, top openings, and the large open center so the inside face is instantly recognizable in-game."
+  },
+  "preserve": [
+    "Square scaffold face with a surrounding frame",
+    "Narrow top band with a broken row of small rectangular openings",
+    "Large open central area below the top band",
+    "Dark vertical side rails framing the left and right edges"
+  ],
+  "avoid": [
+    "Adding new holes, fittings, straps, or protrusions",
+    "Turning the open center into a solid panel",
+    "Introducing decorative motifs or text"
+  ],
+  "faces": {
+    "create:block/scaffold/brass_scaffold_inside": {
+      "part": "full inside face",
+      "direction": "A square brass scaffold interior framed by dark brown side rails and a brown top rail, with small broken cutouts along the upper strip and a large open void filling the lower field."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "88df629ff22b3a3836bb069138671c1484a5eff4dd9ed75aee92c3be0ef18e8b",
+    "suggested_materials": [
+      "brass-wood composite"
+    ],
+    "generated": {
+      "family": "23e1e3d8a77796d09f8c1cee376379cdc5aad19d13283131117c67701db738ed",
+      "materials": "1ee7e630c049e6b33516387e3531123cf4ccd60f504a654b7a1220b8f0f657f8",
+      "identity": "96fe35a725a3899df65b56b75782ef6b2ce368245b102394eca1c0b336fa27f8",
+      "art_direction": "258b11fbda2d9f5b43ba8f0b9cc23ef6ac8d0cc4b6cf03a0dc82529841925663",
+      "preserve": "f2aac567fef53c47473d8a6c8b518f477d1e8698971db56a51852096c473ca56",
+      "avoid": "44fa615aae0328a0d6b19a0be859e2a4ee7e627ccb09656c4fcf9377655512ce",
+      "faces": "c320030e414a572d1aa0b300bc25656b9fe9b1b03d3217aae7310d670a914eb7",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

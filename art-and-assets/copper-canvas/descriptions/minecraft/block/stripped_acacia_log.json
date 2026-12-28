@@ -1,0 +1,67 @@
+{
+  "asset": "minecraft:block/stripped_acacia_log",
+  "name": "Stripped Acacia Log",
+  "family": "flora.wood",
+  "materials": [
+    "honey_oak"
+  ],
+  "identity": "A stripped acacia log: a smooth cylindrical trunk with bark removed, showing warm orange wood on the long sides and a square cut end with visible rings. It should read as a plain log block with no knots, bands, hardware or extra features.",
+  "art_direction": {
+    "composition": "Keep the long side as a simple vertical run of stripped grain with only slight tonal shifts and no seam or plank rhythm. On the end face, paint concentric growth rings as a square spiral of bands centered in the block, with the outer rim slightly darker.",
+    "palette": "Warm acacia orange with honeyed amber midtones, deeper russet accents in the rings, and subtle lighter highlights on worn grain planes.",
+    "details": "Use broad, clean wood planes with a few soft grain breaks and mild facet-like shifts, but keep the surface smooth and stripped. The end grain should be clearly square and centered, with ring layers stepping inward in a blocky, target-like pattern.",
+    "character": "Dry, sun-warmed timber with a neat, freshly peeled finish and a calm handcrafted look.",
+    "surface_treatment": "Let the side texture feel like a continuous stripped trunk, not boards, with vertical wood flow and gentle irregularity.",
+    "end_grain": "Make the top/bottom face distinctly different from the side: a compact ringed cut end with square framing and a small central core."
+  },
+  "preserve": [
+    "This is a stripped acacia log block.",
+    "The side texture is a smooth stripped-wood surface running along the trunk.",
+    "The end texture shows a centered cut face with square, concentric growth rings.",
+    "No openings, fittings, or separate parts are present."
+  ],
+  "avoid": [
+    "Do not add bark, straps, metal, joints, knots, or planks.",
+    "Do not turn the end face into a hole, cap, or framed socket.",
+    "Do not introduce visible damage, cracks, text, or a painted motif."
+  ],
+  "faces": {
+    "minecraft:block/stripped_acacia_log": {
+      "part": "long side wrap",
+      "direction": "A flat, warm orange stripped-wood surface with subtle vertical grain movement, slightly varied panels of tone, and no bark or seam details.",
+      "avoid": [
+        "A sawn end, growth rings, ring-shaped knots or a cap at the top or bottom: this face is the trunk's length, edge to edge, and stacks seamlessly with the block above and below",
+        "Any magenta or pink: this texture is solid with no empty space"
+      ],
+      "alone": true,
+      "preserve": [
+        "Smooth stripped grain painted from scratch along the guide's light and dark stripes, with painted, irregular edges, never square blocks"
+      ]
+    },
+    "minecraft:block/stripped_acacia_log_top": {
+      "part": "cut end",
+      "direction": "A square end grain with concentric ring bands centered in the face, a darker outer frame, and a small middle core in the same stripped acacia wood."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "48edebdb40c67a34388cdbe213ef295a5345df1108d16636afe0d101f069dd99",
+    "suggested_materials": [],
+    "generated": {
+      "family": "ea3afdc24acc2ee25cfee65326aef519bae973def88e73a648e26d689b60ea40",
+      "materials": "14b7261e92f4b559fa582cbe61e7a67cfb57a92da9d95b0739c12e0e0f3a349e",
+      "identity": "df922032b1ef294a6f9bbcff6dba215f6a9923b3978f57871195ed91d22f62f6",
+      "art_direction": "bea4ee5ca6103a46eb4b8b7957aa17a55778ce4403b8096506ccb9cc4fda6ae5",
+      "preserve": "3c3a6255087dcf4091c822f6c331ea9b5dfc284261f639ff2c94f62e4e2fe38b",
+      "avoid": "b2390766d32a43a1dd8f5f2f407d33059e71064cfb8e2a0b3443cd6166e76e11",
+      "faces": "f32e7ef346e41bdbac379687acb221e0ac37cf8681db2152b2915c113fb69e52",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

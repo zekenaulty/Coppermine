@@ -1,0 +1,54 @@
+{
+  "asset": "minecraft:entity/signs/hanging/oak",
+  "name": "Oak",
+  "family": "architecture.models",
+  "materials": [
+    "honey_oak",
+    "forged_iron"
+  ],
+  "identity": "A hanging oak sign made of a narrow oak plank suspended from dark iron chains, with a separate rectangular sign board below. The plank sits above and the board hangs beneath it; both are centered and read as a vertical hanging placard, with no extra openings or fittings.",
+  "art_direction": {
+    "composition": "Keep the two-part hanging sign silhouette: a slim top plank, short chain links between, and a wider lower board. Paint it as a sturdy clockwork-world sign with clean edges, readable separations, and modest wear on contact points.",
+    "palette": "Warm honey-oak browns against cool blue-grey iron, with midtone shadows and a few brighter worn catches on edges. Keep the oak luminous and hand-planed, while the chains stay dark, restrained, and mechanical.",
+    "details": "The oak pieces should show straight grain and lightly faceted wood planes, with darker joints where parts meet. The chains should be simple linked iron, slightly polished on the outer edges and darker in the recesses, with no added ornament.",
+    "character": "Practical and slightly refined, like a workshop-made sign meant to hang neatly and endure. It should feel handmade but exact, with a compact silhouette and clear separation between wood and metal.",
+    "readability": "Make the top plank and lower board distinct at a glance, with the chains visibly bridging the gap.",
+    "wear": "Add only light edge wear and touch-polish on the iron, and subtle handling wear on the oak ends."
+  },
+  "preserve": [
+    "A hanging sign made of one upper wooden plank and one lower wooden board.",
+    "Dark chains connect the plank and board in the exact hanging layout shown.",
+    "The object remains a front-facing, flat, vertically stacked hanging placard silhouette."
+  ],
+  "avoid": [
+    "Do not add text, symbols, brackets, lanterns, hooks, or extra metal fittings not present in the sprite.",
+    "Do not turn the board into a framed plaque or the plank into a full beam; keep the narrow top piece and wider lower piece separate."
+  ],
+  "faces": {
+    "minecraft:entity/signs/hanging/oak": {
+      "part": "top plank",
+      "direction": "A narrow honey-oak beam with visible grain and flat cut ends, painted as the upper support piece of the hanging sign. By part: plank: The upper hanging plank, a honey-oak support strip with straight grain and a lightly worn wooden surface; chainL1 + chainR1: The outer chain segments, painted as dark forged-iron links with small edge highlights and tighter shadow in the link gaps; chainL2 + chainR2: The remaining short chain spans, matched to the same forged-iron link look and kept visually separate as hanging connectors; vChains: The central vertical chain drop, a darker forged-iron line of links that reads as the main suspension between wood pieces; board: The lower sign board, a broader honey-oak panel with clearer grain, slightly richer warmth, and clean flat edges."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "b1ef5808daac6bb772470602a508082f7977eca3821a85645dcc1e356f6bad7e",
+    "suggested_materials": [],
+    "generated": {
+      "family": "ce3c7fe53f8ce5a9de11a0c8a7cecc39a27d88fd447c072d6413db182e3b8857",
+      "materials": "367af44cb9404f41c0a1940bc98372f3b5b7425f1174b9fa03313553f4ffc07b",
+      "identity": "b4a2a2047954b1b375bc99da3ae0e7b022f5545ac6d2f42a7320a4feeb14d888",
+      "art_direction": "fb39936a5f43a828d7539bf37bc25bed96cc211e979cccbc3aa8813b52b805ef",
+      "preserve": "822558ba3df1964dca4a469f68f71240db947c76032b1c87284740aa7d2fd4af",
+      "avoid": "49dc12db0c98b6815647051e5f6333c9fe75c292831781d7669fcff9a8a279b7",
+      "faces": "a666167d0a53d28bee82b4aef7923ac5cd410459b4d30c7f99ec53fce33c85a0",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

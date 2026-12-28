@@ -1,0 +1,56 @@
+{
+  "asset": "minecraft:item/glowstone_dust",
+  "name": "Glowstone Dust",
+  "family": "items.materials",
+  "materials": [
+    "gold",
+    "sand"
+  ],
+  "identity": "A small loose pile of glowstone dust, shown as a single inventory icon with no container or hardware. It reads as a rounded, faceted mound made of several chunky grains clustered together.",
+  "art_direction": {
+    "composition": "Build the icon as a compact pebble-like heap with irregular facets and a few brighter top planes, keeping the silhouette low and rounded. Use a simple central mass with smaller side clumps so it feels like granular material rather than a solid nugget.",
+    "palette": "Warm golden amber with pale honey highlights and deeper brown-gold shadow planes. Let the brightest faces sit near the upper center and keep the underside and overlaps a little darker for depth.",
+    "details": "Paint each grain as a soft-edged crystal lump with crisp pixel highlights and small shadow wedges where pieces overlap. Keep the overall shape airy and slightly translucent in feeling, but still clearly a dust pile rather than a gem or ingot.",
+    "character": "Precious, dusty, and faintly magical, like powdered sunstone gathered into a hand-sized heap.",
+    "lighting": "Use gentle internal glow in the brightest facets, but no halo or spill outside the icon.",
+    "surface": "Vary the facets subtly so the mound feels granular and broken, not smooth or polished."
+  },
+  "preserve": [
+    "Single loose item icon with transparent background.",
+    "Compact rounded mound silhouette.",
+    "Clustered grain-like pieces with brighter upper faces and darker lower overlaps."
+  ],
+  "avoid": [
+    "Do not add a bag, jar, frame, or any support.",
+    "Do not make it a flat powder smear or a single gem-shaped object."
+  ],
+  "faces": {
+    "minecraft:item/glowstone_dust": {
+      "part": "entire inventory icon",
+      "direction": "A small clustered heap of amber dust grains with a brighter crown, darker side facets, and a few separate rounded lumps around the base; no opening, fire, or glass is shown."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "9776520639f50d4b4aacce736ad5f871a3ee9a93290ec680da49435ce8cfb621",
+    "suggested_materials": [
+      "glowstone"
+    ],
+    "generated": {
+      "family": "e88d53dd0f2c744db39f1e1f78b4f431256ef1acdae1b6a531a5ed8beca21e29",
+      "materials": "b3ab3c1539af135d374050aad82635b48d5e6a25beb5c81e087bb3c5dc2da067",
+      "identity": "1cb911573fb50a095f471fac9efbb1bb02df32fffa7ef4575427d510effd8797",
+      "art_direction": "dd8a464e0edd9934a463301886e0de6762b3561fd5cf7bb0df212fdc27ec440c",
+      "preserve": "a24bc23ca9cb8c0dd844169a3321ca73144e386e55f0a623b4dda3c4f6e96e7e",
+      "avoid": "469f1eeb24b6d0fcba940fa476edbe7b41aad86f5373dbbad4120feccd8f7e8a",
+      "faces": "b2bd381c4608990b1b59dc334bba5fbd6e48493b232b8615c089c692febf82aa",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

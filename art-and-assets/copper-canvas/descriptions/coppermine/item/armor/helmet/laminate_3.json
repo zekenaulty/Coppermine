@@ -1,0 +1,58 @@
+{
+  "asset": "coppermine:item/armor/helmet/laminate_3",
+  "name": "Laminate 3",
+  "family": "items.wearables",
+  "materials": [
+    "andesite_alloy",
+    "copper"
+  ],
+  "identity": "A compact lamellar helmet icon with a central pale metal cap and a small forward brim, seen front-on as a wearable armor piece. Its silhouette is simple and blocky, with a wider upper crown and a shorter lower extension that reads as the face guard.",
+  "art_direction": {
+    "composition": "Paint the helmet as a small, symmetrical front view with a muted pale-metal shell and a few stronger accent planes suggesting laminated plates. Keep the shape crisp and readable against transparency, with the main mass centered and the lower face portion offset by a short projecting band.",
+    "palette": "Cool pale alloy greys with faint greenish cast, paired with restrained coppery accents and soft darker edge shadows. Overall it should feel clean, mechanical, and slightly weathered rather than bright or ornate.",
+    "details": "Show a layered metal construction: a rounded upper cap, a short horizontal brow piece, and a lower cheek or face plate indicated by compact stepped facets. Use dark overlap lines and tiny chipped highlights only where the plates meet, with no extra emblem or ornament.",
+    "character": "Functional frontier armor, sturdy and practical, with a clockwork-world metal finish that feels crafted rather than polished to mirror shine.",
+    "material_read": "Let the shell read as pale alloy with copper-tinted laminated sections, so the helmet feels built from stacked plates rather than a single cast form.",
+    "lighting": "Keep the lighting even and flat, using only small contact shadows under overlaps to preserve the inventory-icon clarity."
+  },
+  "preserve": [
+    "Front-facing wearable helmet silhouette.",
+    "Central upper cap with a short horizontal brow/visor-like band.",
+    "Lower face/cheek portion remains centered beneath the crown.",
+    "Transparent background and compact icon scale."
+  ],
+  "avoid": [
+    "Adding horns, spikes, feathers, or a crest.",
+    "Turning it into a full character head or a three-dimensional scene.",
+    "Introducing openings, vents, or markings not present in the sprite."
+  ],
+  "faces": {
+    "coppermine:item/armor/helmet/laminate_3": {
+      "part": "The whole front-facing helmet icon, including the upper crown, brow band, and lower face plate.",
+      "direction": "Paint this as a compact pale-metal laminate helmet with a centered crown mass and a short projecting band beneath it; keep the plate edges crisp and blocky, with small darker seams and a few bright worn corners."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The sprite is extremely minimal; the exact separation between cap and lower plate is subtle and may be read as a single stacked laminate form."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "950d4d50ae3813d9c03e0930706832d3eaa2e5d3474437b5767e41d5c0e8a0a3",
+    "suggested_materials": [],
+    "generated": {
+      "family": "103f7b3004ce74de2560201db235fcfa4ff148c297e21cc9bf2ace145c284740",
+      "materials": "dd50ecfe9dddb2572cd33076b272f1851dfe1718ea3541be113a1ebfa1c6de12",
+      "identity": "32bca4572f8701f82a0c3b609f9b37eb1b0de74b93b12ac0aece567afdfce127",
+      "art_direction": "f98fef9798094f8855422dd14e8dc8e7f5440902d82ab206e386cd3fd482a683",
+      "preserve": "0291d26ec52151c3cce7c10c4ec37135ea42b9519e36374aadab5ed111e92a78",
+      "avoid": "5107d9f92dc9f436ba0c50f26e243e23fd94247332a2a014ce31513e36931d57",
+      "faces": "4f9cdefb5b02f7cdd2bf8712c1c821bca0638c400ed338044d2743d6d0d473e2",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "208d8b9512b9f4d793726eff14ac89732011d84c89387488a95ce318d23e75f3"
+    }
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "asset": "create:block/indicator/5",
+  "name": "5",
+  "family": "items.goods",
+  "materials": [
+    "paper"
+  ],
+  "identity": "A square indicator tile marked with the numeral 5, shown as a simple flat sprite with transparent background around the mark. It is a single self-contained icon rather than a block face with openings or fittings.",
+  "art_direction": {
+    "composition": "Bold, centered numeral art with chunky block geometry and a clean silhouette, leaving generous empty space around the figure. The number is built from flat colored planes with slight tonal modulation so it reads clearly at inventory scale.",
+    "palette": "Hot magenta and red-pink with a few deeper crimson steps, against transparency. Keep the result punchy and graphic, with no extra colours beyond the numbered mark and its shade changes.",
+    "details": "Make the 5 feel like a painted stencil or decal, with crisp edges and a little stepped pixel rhythm along the vertical and curved strokes. The form should stay readable first and ornamental second, as a compact icon for quick recognition.",
+    "character": "Alert, mechanical, and slightly playful, like a signal tag in a clockwork interface. It should feel bright and emphatic rather than decorative.",
+    "edge_treatment": "Use sharp contouring and a few small shadow blocks to suggest thickness without turning it into a 3D object."
+  },
+  "preserve": [
+    "The object is only a single numeral 5 icon.",
+    "The sprite is square and isolated with transparent background.",
+    "The number must remain immediately legible at small size."
+  ],
+  "avoid": [
+    "Do not add frame, border, bezel, or surrounding panel.",
+    "Do not add switches, holes, hardware, or any extra symbol beyond the 5."
+  ],
+  "faces": {
+    "create:block/indicator/5": {
+      "part": "number mark",
+      "direction": "A compact blocky numeral 5 fills most of the square, built from red-pink planes with darker crimson steps and no other object parts."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The source appears extremely minimal and may be a plain placeholder-style indicator rather than a fully illustrated icon."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "05329b26625ca6887266d614f560e3b5e134ab77ecd1561c3fe75faca5b43ad3",
+    "suggested_materials": [
+      "dye"
+    ],
+    "generated": {
+      "family": "8142ae713c28a08935652aaa62d5eb50946115cd67cc060f8a40bb7a3c0d728c",
+      "materials": "fab0ace1197b9531dd90046bc86a76a0e185fd1d93ec849c30825ecd245d8f12",
+      "identity": "e322b5fa8264165a537fae47c408394d3adec8789e2c099e8666d15583c4ead2",
+      "art_direction": "a00be3f2c3227868a3e45bab2a40e28228db222dabd3ebb91ba9529ab3d2d856",
+      "preserve": "32846e093ae39a215f3ad25338008a0a0252d45df53b1a3a61eb4a156b2ae516",
+      "avoid": "63463605dd5f7ff867c2a7ee04db654ce3ac2c466c8569e5fe8575fe0f2560a6",
+      "faces": "cdf807694d0fdca5d2868bf56900f50eaca29a3303bee101958f2b63b5c09a1b",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "1f56eb64bbad2690162ef5017e1af2fd98a5450e322c446afae5258584e195a8"
+    }
+  }
+}

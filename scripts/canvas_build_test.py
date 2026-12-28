@@ -32,6 +32,39 @@ class BuildTest(unittest.TestCase):
             self.put(f"assets/{ns}/textures/block/t.png", "fixture")
         self.put("pack.mcmeta", '{"pack":{"pack_format":34}}')
 
+    def test_font_fallback_across_build_and_publish(self):
+        import canvas_publish
+        self.example()
+        for name in build.LICENSES:
+            (self.folder / name).unlink()
+        hashes = build.package(self.folder, self.zip, size=16)
+        canvas_publish.check_zip(self.zip, hashes, size=16)
+        for size in (32, 64, 128, None):
+            with self.subTest(size=size):
+                with self.assertRaisesRegex(ValueError, "licences"):
+                    build.inspect_zip(self.zip, size=size)
+                with self.assertRaisesRegex(ValueError, "notices"):
+                    canvas_publish.check_zip(self.zip, hashes, size=size)
+
+    def test_16x_cannot_bypass_notices(self):
+        import canvas_publish
+        self.example()
+        for name in build.LICENSES:
+            (self.folder / name).unlink()
+        for i, name in enumerate(("assets/copper_canvas/textures/font/sheet.png",
+                                  "assets/minecraft/font/include/default.json",
+                                  build.LICENSES[0])):
+            with self.subTest(name=name):
+                path = self.put(name, "fixture")
+                target = self.base / f"derived-{i}.zip"
+                with self.assertRaisesRegex(ValueError, "licences"):
+                    build.package(self.folder, target, size=16)
+                with zipfile.ZipFile(target) as archive:
+                    hashes = {n: hashlib.sha256(archive.read(n)).hexdigest() for n in archive.namelist()}
+                with self.assertRaisesRegex(ValueError, "notices"):
+                    canvas_publish.check_zip(target, hashes, size=16)
+                path.unlink()
+
     def test_replay(self):
         self.example()
         hashes = build.package(self.folder, self.zip)

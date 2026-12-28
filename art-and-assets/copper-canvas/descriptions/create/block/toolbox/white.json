@@ -1,0 +1,59 @@
+{
+  "asset": "create:block/toolbox/white",
+  "name": "White",
+  "family": "architecture.metal",
+  "materials": [
+    "andesite_alloy",
+    "brass",
+    "copper",
+    "iron",
+    "stone_brick"
+  ],
+  "identity": "A compact rectangular Create-style toolbox with a pale metal body, warmer trim bands, and a small front latch/handle assembly; the visible layout reads as a lidded storage box with a top band, a wider front panel, and a narrow vertical side piece. Keep the blocky silhouette, the split upper/lower body, and the small centered hardware details exactly where they are.",
+  "art_direction": {
+    "composition": "Paint it as a sturdy workshop container with broad quiet planes and crisp metal edging, using the existing panel breaks to suggest a fabricated shell rather than carved wood. Give the trim and fittings a slightly more handcrafted, clockwork finish while preserving the clean, utilitarian block geometry.",
+    "palette": "Pale grey alloy body, muted warm grey panels, small brass-gold highlights, and a restrained brown-gold accent on the latch area. Keep the overall tone light and neutral, with only modest warmth in the hardware.",
+    "details": "The sprite shows a top lid band with two small bright corner fittings, a larger front face with a darker inset panel, and a slim side strip carrying a small roundish knob or latch mark. Use dark overlap lines for the seams and a few polished edge catches on the trim, but leave the broad surfaces mostly calm.",
+    "character": "Functional, tidy, and slightly refined, like a portable machinist’s tool case built for a clockwork workshop. It should feel solid and dependable rather than ornate.",
+    "surface": "Use subtle hammered-metal texture and restrained pigment variation, with the darker inset read as a recessed panel and the brighter strips as reinforced edging.",
+    "fittings": "Keep the tiny hardware as simple brass accents with crisp highlights, not elaborate clasps or extra bolts."
+  },
+  "preserve": [
+    "Rectangular toolbox silhouette with a split upper and lower body.",
+    "Small bright corner fittings on the top band.",
+    "Dark inset front panel and narrow side latch/knob detail in the same positions.",
+    "Clean orthographic layout with no added openings, ports, or extra attachments."
+  ],
+  "avoid": [
+    "Wood grain or plank construction.",
+    "Visible hinges, vents, or new handles not present in the sprite.",
+    "Heavy rust, grime, or deep surface damage."
+  ],
+  "faces": {
+    "create:block/toolbox/white": {
+      "part": "top lid band",
+      "direction": "A pale grey metal lid surface divided by a central seam, with two small brass corner fittings and a thin warm trim line near the edges."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "751f220b917d502a4f189878c9c7430f044658443ee6cc5a064a390e8313fba8",
+    "suggested_materials": [],
+    "generated": {
+      "family": "23e1e3d8a77796d09f8c1cee376379cdc5aad19d13283131117c67701db738ed",
+      "materials": "cd4e8b0bd9a5a520a0549fade8871538ed285fb3bae5e6bdbae4161edaebf085",
+      "identity": "e95e6a1ca118badf55955621dae016c62c92a4e3f915cd624aac4f3efc756796",
+      "art_direction": "f5f9aaaf08807ce6a452f97631f10db5fcde32dc06a8145f9440ea61a6a6dcac",
+      "preserve": "e5d90a49a6365e8ffc19bd2357e92b29ce15b7895858b821ba5c6f6af499be95",
+      "avoid": "4d8baf531bf7b5a2fedbd7aa1941775b5b6a779c07d8cb7971e0a52733017c6f",
+      "faces": "5aad4c2cae2028f188e1d33e07c591bb672f0854eb3ccdd1b67011f86b805cf8",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

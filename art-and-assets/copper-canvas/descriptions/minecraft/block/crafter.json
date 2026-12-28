@@ -1,0 +1,112 @@
+{
+  "asset": "minecraft:block/crafter",
+  "name": "Crafter",
+  "family": "mechanisms.redstone",
+  "materials": [
+    "andesite_alloy",
+    "brass",
+    "honey_oak",
+    "iron",
+    "redstone"
+  ],
+  "identity": "A compact square crafter block with a metal frame, wooden side panels, and a central mechanical face that changes state when crafting or triggered. Its top and bottom stay solid and framed, while the main sides keep the same recess-and-panel layout for recognition.",
+  "art_direction": {
+    "composition": "Build the block as a stout machine cube with a pale alloy shell and darker inset seams, then contrast the warm wooden side panels against the cooler metal cap and base. Keep the central face as a bold mechanical assembly with a readable recessed core, and use the state changes only to swap the inner center from idle to active redstone-lit parts.",
+    "palette": "Pale grey alloy, warm honey oak, muted iron, and brass accents, with a redstone core that shifts from dark maroon to bright powered scarlet. Use restrained shadows, crisp edge highlights, and a few darker joint lines to give the block weight without losing its clean flat readability.",
+    "details": "The top and bottom are framed metal plates with a square, machine-made outline; the sides are mostly wood-faced with a centered mechanical inset. The crafting and triggered variants alter only the central face area, where the core becomes more open or more vividly powered, while the outer frame and silhouette remain fixed.",
+    "character": "A precise workshop automaton with a sturdy, practical feel and a faint clockwork elegance. It should read as industrial and obedient rather than magical, with the powered state feeling like a tight burst of stored mechanism.",
+    "state_contrast": "Make the idle version feel closed and dormant, the crafting version active and assembled, and the triggered version sharply energized with a brighter red core.",
+    "surface_treatment": "Use brushed alloy edges, slightly worn contact faces, and wood grain with broad planar facets rather than busy detail."
+  },
+  "preserve": [
+    "Square block silhouette with a framed metal top and bottom.",
+    "Wooden side faces with the same inset layout and central mechanical opening/assembly.",
+    "Distinct idle, crafting, and triggered states that change the center while keeping the outer structure intact."
+  ],
+  "avoid": [
+    "Adding new holes, sockets, handles, or extra fittings not present in the original layout.",
+    "Turning the sides into a chest-like lid or any other different workstation shape.",
+    "Replacing the metal frame with ornate ornament or cluttering the face with unrelated symbols."
+  ],
+  "faces": {
+    "minecraft:block/crafter_bottom": {
+      "part": "lower base plate",
+      "direction": "A flat dark grey metal underside with broad quiet planes, faint panel seams, and a slightly darker perimeter rim."
+    },
+    "minecraft:block/crafter_east": {
+      "part": "east side panel",
+      "direction": "A framed honey-oak side with a wide wooden inset, a pale alloy border, and a dark vertical mechanical recess near the right edge."
+    },
+    "minecraft:block/crafter_east_crafting": {
+      "part": "east side panel, crafting state",
+      "direction": "The same wooden side panel and metal frame, but the recessed right-edge mechanism looks more engaged and open, with clearer layered parts inside the cutout."
+    },
+    "minecraft:block/crafter_east_triggered": {
+      "part": "east side panel, triggered state",
+      "direction": "The same side layout with the dark recess still in place, but the inner mechanism reads hotter and more activated, with stronger contrast around the opening."
+    },
+    "minecraft:block/crafter_north": {
+      "part": "north side panel",
+      "direction": "A framed honey-oak panel with a central lower opening or cavity under a narrow brass-toned upper bridge, all enclosed by pale metal trim."
+    },
+    "minecraft:block/crafter_north_crafting": {
+      "part": "north side panel, crafting state",
+      "direction": "The same front-facing panel, but the lower cavity appears more explicitly worked by the machine, with a clearer inner dark assembly beneath the upper bridge."
+    },
+    "minecraft:block/crafter_south": {
+      "part": "south side panel",
+      "direction": "A split wooden face with two warm oak panels and a pale central seam, set inside the same alloy frame and topped by small brass-toned supports."
+    },
+    "minecraft:block/crafter_south_triggered": {
+      "part": "south side panel, triggered state",
+      "direction": "The same split oak face, but the central seam reads more active and energized, with a stronger redstone impression in the middle of the panel."
+    },
+    "minecraft:block/crafter_top": {
+      "part": "top cap",
+      "direction": "A square metal top with a pale alloy border and a central redstone device inset, showing a dark maroon cross-like mechanism around a small light center."
+    },
+    "minecraft:block/crafter_top_crafting": {
+      "part": "top cap, crafting state",
+      "direction": "The same top device, but the central mechanism glows brighter red and reads more fully engaged, while the surrounding alloy frame stays unchanged."
+    },
+    "minecraft:block/crafter_top_triggered": {
+      "part": "top cap, triggered state",
+      "direction": "The same top inset with a much brighter scarlet core and stronger contrast in the redstone parts, still contained cleanly inside the square frame."
+    },
+    "minecraft:block/crafter_west": {
+      "part": "west side panel",
+      "direction": "A framed honey-oak side with a broad wood field, pale metal border, and a dark vertical recess positioned near the left edge."
+    },
+    "minecraft:block/crafter_west_crafting": {
+      "part": "west side panel, crafting state",
+      "direction": "The same wooden side panel, but the left-edge recess shows a more active internal machine arrangement, with the opening reading deeper and more worked."
+    },
+    "minecraft:block/crafter_west_triggered": {
+      "part": "west side panel, triggered state",
+      "direction": "The same left-edge recess and oak panel, but the inner dark mechanism is more strongly energized and contrasted, matching the powered state of the block."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "66aaf6fcf87cf86444d552f5c44f90c1b1e0db8cd8d631cdb3d6d4a18e770b3b",
+    "suggested_materials": [
+      "dark lacquered wood"
+    ],
+    "generated": {
+      "family": "61fc734af76956d332587ffa16d1e4a9541cfec0fa2f5eff9505e5b03370f584",
+      "materials": "c9e4b904c274ab2bc4a8d981c46e569ebf7f87ca25089f88e9fbeb7eb41ddb26",
+      "identity": "eab90f9baa8d9d76ce81013ec649dccaff7e280bf89756f60bc2d0e75626a7d3",
+      "art_direction": "45637af336e8798ca6049de9df7d36539c86c55d7e25a0bb618bc874736a44e5",
+      "preserve": "9f19ec884aa891ed58af0aa1f1ef1e2029982eb2ff721aa4121394bcaafac22c",
+      "avoid": "4f7a62ab13dad157ab834714cba0042e8d5e1e13b8043c4c99243de810ee42f7",
+      "faces": "f8e2e383aa32ea5b16ca62cdc7585f48fc04ee25bd63e7a73860afe1a62aea28",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

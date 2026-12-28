@@ -1,0 +1,60 @@
+{
+  "asset": "coppermine:item/mill_gear_stage",
+  "name": "Mill Gear Stage",
+  "family": "machinery.create",
+  "materials": [
+    "brass",
+    "copper",
+    "iron",
+    "andesite_alloy"
+  ],
+  "identity": "A small clockwork mill-gear stage or gear assembly, seen as a compact stacked mechanism with a broad base and a toothed gear body above it. The silhouette is blocky and asymmetrical, with a short support under the left side and a central axle-like mass behind the gear.",
+  "art_direction": {
+    "composition": "Build it as a layered mechanical icon: a warm metal gear head sitting on a sturdy grey support, with the brightest metal reserved for the tooth tips and worn edges. Keep the whole form compact and dense, with strong overlap shadows under the gear and across the base.",
+    "palette": "Use a restrained palette of warm brass, muted copper, and cool iron-grey, with a few pale alloy highlights and a small dark shadow mass under the left support. Let the gear read brighter and richer than the base, while the shaft and underside stay darker and more utilitarian.",
+    "details": "The upper mass should read as a gear wheel with evenly spaced teeth around its rim, while the lower strip is a flat machine support or track-like base. Keep the central hub darker and more solid, with a tiny pale top nub and a small left-side protrusion that anchors the stage visually.",
+    "character": "Hand-built and workmanlike, with a frontier-engineering feel: sturdy, slightly worn, and precise without being delicate. It should feel like a small part of a larger milling machine rather than a decorative emblem.",
+    "metal_finish": "Paint contact edges brighter and smoother, with subtle scuffs on the gear rim and a darker, oiled core in the middle.",
+    "shadow_grouping": "Use two compact shadow shapes: one beneath the gear body and one under the left support, keeping the rest open and legible."
+  },
+  "preserve": [
+    "Compact mill-gear silhouette with a toothed circular top section and a flat supporting base beneath it.",
+    "Small pale top nub and darker central hub/axle area.",
+    "Left-side lower protrusion and overall asymmetrical placement of the support.",
+    "No added holes, handles, text, or extra fittings not present in the sprite."
+  ],
+  "avoid": [
+    "Do not turn the base into a separate crate, pipe, or decorative pedestal.",
+    "Do not add perspective, scene elements, or background machinery around the object.",
+    "Do not place openings or sockets anywhere the sprite does not already show them."
+  ],
+  "faces": {
+    "coppermine:item/mill_gear_stage": {
+      "part": "front",
+      "direction": "The whole item sprite: a compact gear stage with the toothed wheel occupying the upper mass, the darker hub in the center, the small pale nub at the top, and the flat base/support running along the bottom with a left-side footing."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "0abe45b50cbe06ab6519dd58ca258c75ce3d479a87d5c2ddfc10a824ec5b518e",
+    "suggested_materials": [
+      "oiled_steel"
+    ],
+    "generated": {
+      "family": "61fc734af76956d332587ffa16d1e4a9541cfec0fa2f5eff9505e5b03370f584",
+      "materials": "0317e8d5e48c93d3fc1c3964a2090dab7559da93a837f0770c935b7650e0a6cc",
+      "identity": "e08379c7bdc72f6ea9cfed90c9c731f44418d23da8572f8f38add4bec417add8",
+      "art_direction": "bf7a5582a4595d18ddab22f8de73f4e12fe6afd8256a3619eb030b7009fea479",
+      "preserve": "53bdc75521cac4eb4d189f1001b7a8db51b2532ad9f60cc6f5d090c032274138",
+      "avoid": "abe64f07c6ebbc3786a7b0245f69aaca240ef9da877c13dd6e6ea5af94453159",
+      "faces": "24cfcab02328147e238288dbee46197f3dbba22c0bf7d37c39ac912d9511013d",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

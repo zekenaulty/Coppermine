@@ -1,0 +1,59 @@
+{
+  "asset": "minecraft:item/clock_47",
+  "name": "Clock 47",
+  "family": "items.goods",
+  "materials": [
+    "gold",
+    "stone",
+    "iron"
+  ],
+  "identity": "A single pocket clock with a round gold case and a dark clock face, seen front-on as an inventory icon. The face fills most of the circle, with a central black pivot and bright hands/segments arranged around it.",
+  "art_direction": {
+    "composition": "Keep the compact circular silhouette, the thick rim, and the high-contrast face centered inside it. Paint the casing as a warm metal ring with clear front glazing implied by the bright face surface, and let the dark interior shapes read crisply at this small scale.",
+    "palette": "Rich buttery gold against deep charcoal and a small amount of cool blue-violet tone, with bright yellow highlights and a few amber shadows. Use strong contrast so the time-reading shapes stay legible.",
+    "details": "Emphasise a polished gold bezel with a slightly faceted hand-crafted look, plus the dark clockwork dial beneath. The interior should feel mechanical and precise, but still simple enough to read instantly in inventory.",
+    "character": "Compact, ornate, and useful, like a refined clockwork charm rather than a bulky instrument. It should feel bright, precious, and slightly magical through the contrast of gold and shadow.",
+    "lighting": "Keep the highlight on the metal rim crisp and localized, with the face remaining mostly matte and dark for readability.",
+    "shape_language": "Preserve the round medallion silhouette and the centered dark clock core; do not add any extra knobs or hanging parts."
+  },
+  "preserve": [
+    "Round pocket-clock silhouette",
+    "Thick gold outer rim",
+    "Dark central face with readable clock hand shapes",
+    "Front-facing, compact inventory-icon framing"
+  ],
+  "avoid": [
+    "Do not add chains, hooks, or a case clasp",
+    "Do not turn it into a wall clock or a full watch with straps",
+    "Do not scatter extra markings across the rim or face"
+  ],
+  "faces": {
+    "minecraft:item/clock_47": {
+      "part": "inventory icon",
+      "direction": "A circular gold clock case with a thick bright rim enclosing a dark dial, a central pivot, and angular hand shapes that read clearly against the face. The sprite should stay simple and icon-like, with polished metal highlights and no added attachments or text."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "7bd65d47f2ccc86511e4c54879217ca35e11e0ffdbc7266870fa8a9ecfe438d9",
+    "suggested_materials": [
+      "dark lacquer"
+    ],
+    "generated": {
+      "family": "8142ae713c28a08935652aaa62d5eb50946115cd67cc060f8a40bb7a3c0d728c",
+      "materials": "005137fabfeb2d0d774287ed9bc77fcf983a4e68d592149b4dd7b2c08af9c9cf",
+      "identity": "7b717f66ade4aac4d67f5a9b797eb47eb9fb39ba4aaaf720c506101f14ccdec4",
+      "art_direction": "71911982afce3b0ce41d8b955b23ca24b3efcc93c5dd87a97f9cbf834ac46e8e",
+      "preserve": "80945dcd18033a46b3fff7095cc397ca8106aff8f782650244eb0aef8a8f82cc",
+      "avoid": "697dc1c283d446ea35a73568909ddc6ff3ac1966576b5ce5d2cfc6a303d89c7d",
+      "faces": "0dc0c802f9ea41d5d6cf763b8865f8e10b4d96848634d1f4b352172e16667791",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

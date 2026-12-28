@@ -1,0 +1,56 @@
+{
+  "asset": "create:item/refined_radiance",
+  "name": "Refined Radiance",
+  "family": "items.materials",
+  "materials": [
+    "crystal"
+  ],
+  "identity": "A small refined radiance crystal shard or orb-like gem, drawn as a single inventory item with an irregular rounded silhouette and translucent body. It has a bright white core, pale greenish-grey outer mass, and a few sharper protrusions that read as faceted crystal edges.",
+  "art_direction": {
+    "composition": "Keep the compact asymmetrical gem shape with a luminous center and softer surrounding shell. The sprite should read as a polished magical material rather than a tool or container.",
+    "palette": "Use near-white highlights with faint mint, celadon and cream tones, plus a slightly cooler grey-green in the shaded edges. Keep the overall value very bright and airy, with only gentle internal contrast.",
+    "details": "Paint broad faceted planes and a concentrated glowing core, with subtle translucent layering toward the edges. Use a few crisp highlight facets and soft shadow wedges to make it feel crystalline without adding any markings.",
+    "character": "Precious, arcane and refined, like a cleanly cut fragment of condensed light.",
+    "finish": "Make the surface feel glassy-crystal, with smooth luminous planes and minimal grain.",
+    "shadow": "Keep shadows small and clustered under overlaps so the item stays bright and readable on a dark inventory background."
+  },
+  "preserve": [
+    "Single item icon with no separate parts beyond the crystal mass itself.",
+    "Irregular rounded silhouette with slight protrusions on the left and lower edges.",
+    "Bright central mass and paler surrounding crystal body.",
+    "No opening, frame, handle, socket or mechanical fittings."
+  ],
+  "avoid": [
+    "Do not add metal prongs, a ring, or any container-like structure.",
+    "Do not introduce text, symbols, or hard gem cuts that change the simple item silhouette."
+  ],
+  "faces": {
+    "create:item/refined_radiance": {
+      "part": "entire gem icon",
+      "direction": "A compact faceted crystal body with a brilliant white center, pale translucent outer planes, and a few angular lobes around the rim; paint it as a single glowing mineral object with no interior cavity."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "3cbffccf23bae0df86626eb13fe8ade536cb8a2f2403df21d511046ba98d7b2b",
+    "suggested_materials": [
+      "luminescent crystal"
+    ],
+    "generated": {
+      "family": "e88d53dd0f2c744db39f1e1f78b4f431256ef1acdae1b6a531a5ed8beca21e29",
+      "materials": "96a6d31d28f715d7ac8a4eb0cc07f36bda0b7d4408f6d1bf33c989a85c62cbc8",
+      "identity": "91b5c43d2f046c10ef5ba3f817db91f2699ff9697f0072de3f93c39fa3ecbf88",
+      "art_direction": "b6de44e0021be5cf7c7c25e74831e15213565b1ac81e4b65be6e9407b80b74ee",
+      "preserve": "2fa069a65fb21505b15374d202dbf59bef6f9a1ec099b95fe49cb2c862e48599",
+      "avoid": "9c5e1f84c56a4f521bea6c4b0238360668a8859eb8d65e3ef437d1caac083ad1",
+      "faces": "f8d0becf44b190eecec59799c4db43fb313b678a41f5fa079d723f3fc4f2550b",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

@@ -1,0 +1,55 @@
+{
+  "asset": "minecraft:block/cobblestone",
+  "name": "Cobblestone",
+  "family": "terrain.rock",
+  "materials": [
+    "stone"
+  ],
+  "identity": "A repeating cobblestone block texture made of irregular rounded stones and dark mortar gaps, with no special face or directional feature. The same tile covers all six cube faces and must read as a generic stone block at a glance.",
+  "art_direction": {
+    "composition": "Pack the tile with interlocking cobble stones of varied sizes, each stone edged by darker joints and small chipped corners. Keep the surface evenly repeating, with no border or landmark and no single stone dominating the pattern.",
+    "palette": "Cool mid-grey stone with a few lighter worn cobbles and darker charcoal joints, using muted natural variation rather than strong color contrast.",
+    "details": "Paint broad pebble-like blocks with softened faceted edges, tiny mineral specks, and occasional thin fractures. Group the shadows into a few bold contact shapes between stones, while leaving quiet midtone planes across each cobble.",
+    "character": "Sturdy, weathered, and practical, like an old road or wall stone that has been worn smooth by time and impact.",
+    "repetition": "The tile should loop cleanly in every direction, with the stone shapes distributed so no seam or cluster stands out on repeat.",
+    "surface_rhythm": "Alternate larger and smaller cobbles to keep the pattern lively, but avoid any organized rows or visible construction logic."
+  },
+  "preserve": [
+    "A full 16x16 repeating cobblestone surface with no alpha, animation, tint, or directional state.",
+    "Irregular rounded stones separated by darker mortar lines across the entire sprite.",
+    "The block must still read immediately as minecraft cobblestone from any face."
+  ],
+  "avoid": [
+    "Do not add bricks, cut block seams, moss, cracks that imply a damaged special block, or any built hardware.",
+    "Do not introduce a top-bottom distinction, frame, border, or a single focal stone."
+  ],
+  "faces": {
+    "minecraft:block/cobblestone": {
+      "part": "up, down, north, south, east, west",
+      "direction": "The entire cube surface, treated as one continuous cobble field."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "3a0cd97a17383d2070982627fb5a7b18ed917b83f84e2f1ef4a0b9c504079a31",
+    "suggested_materials": [
+      "None"
+    ],
+    "generated": {
+      "family": "add9af30e553a96e1e8123e64fe634a18e826222871306fe5128db4339de9f24",
+      "materials": "055ef6a5030cff1d5ab2e6a20bebad1cbc2e59179318e9d5b78d9f1140ac1360",
+      "identity": "b10ef90397523b95671e73567b0c54f9c4a81ed026bf50215e086afe66598c1e",
+      "art_direction": "8cede0a33f427842107fa9f83090052f6268d98ee227477fc172a82dbdd5ec6d",
+      "preserve": "99218d9355c7ef3214d81fa6f582afb8c08da0967173dba4c15723c84d803657",
+      "avoid": "1bf71cbe58a281147a94694007c829f5508e8fca5ce6da501047e9be15d1d20d",
+      "faces": "d87a9e0601458695a0d34436d31d057e8c8e9fb4d5983cab0de58a7f145cb968",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

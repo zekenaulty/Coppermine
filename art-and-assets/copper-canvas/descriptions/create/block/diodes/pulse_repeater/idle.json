@@ -1,0 +1,63 @@
+{
+  "asset": "create:block/diodes/pulse_repeater/idle",
+  "name": "Idle",
+  "family": "mechanisms.redstone",
+  "materials": [
+    "andesite_alloy",
+    "copper",
+    "brass",
+    "iron",
+    "redstone"
+  ],
+  "identity": "A Create pulse repeater in its idle state, seen as a compact square module with a central timing plate, pale metal framing, and dark connector marks on the top and bottom centers. The sprite reads as a symmetric machine face rather than a block with openings, with the lit core kept inactive.",
+  "art_direction": {
+    "composition": "Keep the strong square symmetry and the centered core, with a pale frame around a warm mechanical middle. Use bold banded metal shapes and a few darker inset joints to suggest a precise clockwork diode assembly.",
+    "palette": "Soft pale alloy greys, warm brass-gold, muted copper-brown, and a dark red accent for the idle signal marks. The centre should stay lighter and warmer than the frame, with restrained contrast and a few darker seam shadows.",
+    "details": "The face is built around a square central plate with a smaller raised square inside it, bordered by a pale frame and narrow metallic side columns. A dark red slot-like mark sits at the top center and bottom center, while the left and right edges carry bright vertical accent strips.",
+    "character": "Clean, engineered, and slightly ornamental, like a precise instrument panel in a clockwork workshop. Idle should feel restrained and dormant, not glowing or active.",
+    "surface_treatment": "Paint the frame with crisp chamfers and tiny wear on the corners, while the central plate stays smoother and more deliberate.",
+    "lighting": "Keep the whole sprite evenly lit with only small contact shadows around overlaps; no bloom or emitted light."
+  },
+  "preserve": [
+    "Square compact silhouette with full-frame coverage.",
+    "Central raised timing core with nested square shapes.",
+    "Dark red center marks at the top edge and bottom edge.",
+    "Vertical bright accents at left and right sides.",
+    "Overall symmetric repeater-like machine face."
+  ],
+  "avoid": [
+    "Do not add new holes, sockets, arrows, or moving parts.",
+    "Do not turn the side accents into separate devices or lamps.",
+    "Do not make the centre glow as an active state.",
+    "Do not introduce perspective, depth blur, or background elements."
+  ],
+  "faces": {
+    "create:block/diodes/pulse_repeater/idle": {
+      "part": "entire module face",
+      "direction": "A square metal-faced repeater plate with a pale outer frame, darker corner joints, warm central timing square, bright vertical side strips, and small dark red connector marks at the top and bottom centers."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "ccf211fb69e4971a1ff8c742a2d42441a3ec342ee7e0027a7dc1c8e41ebaca71",
+    "suggested_materials": [
+      "tin"
+    ],
+    "generated": {
+      "family": "7c055a1d8651cc24599ef889ba5934f9b584e8524a14e478f0828d4ecde09d06",
+      "materials": "c009d44d82cfb0aaead7425734d3c4220d8d9c77742b8635fc15980e6db9de74",
+      "identity": "bb382a5f53ce066c32d7dd6e30077be51121d042f98903be10a7d875bdeb7ed4",
+      "art_direction": "20d331b80f7bef83617b4e4ddc0e1f926a5c4cd22a9054020cd916b5b8f545be",
+      "preserve": "700d3640f30325d0a1130b80027b1688161ddac073cf86f875a6c1181e0c5540",
+      "avoid": "51fd1e0c7d5f1110003c91f755275b0ce2948e2a40e6ce9598edc793c6756a5c",
+      "faces": "6d0255d8c885c8df14e1f2698ac97729b449c964a90469592b9bb9539d54fee2",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

@@ -1,0 +1,63 @@
+{
+  "asset": "minecraft:item/recovery_compass_19",
+  "name": "Recovery Compass 19",
+  "family": "items.goods",
+  "materials": [
+    "iron",
+    "copper",
+    "glass"
+  ],
+  "identity": "A circular recovery compass with a dark central core, a metallic ring, and a pointed needle-like diagonal highlight across the face. It is a flat item icon with transparent corners and no extra fittings or text.",
+  "art_direction": {
+    "composition": "Keep the round compass body centered and slightly inset, with the rim reading as a thick metal bezel around a dark glassy interior. Preserve the bright cyan pointer segment and the small white indicator marks as the main state cues.",
+    "palette": "Cool graphite and pale iron with a few turquoise/cyan glows, set against a deep near-black center and small white highlights. Use restrained contrast, with the brightest accents reserved for the pointer and lower arc.",
+    "details": "Paint the outer ring as a hammered metal bezel with soft bevels and small worn edges, while the inside stays like a dark glazed lens or polished void. The diagonal cyan needle should cut cleanly through the center, with a small pale notch at the lower edge and minimal extra ornament.",
+    "character": "Give it a precise, engineered feel, like a navigation instrument built from salvaged workshop metal and calibrated glass. It should feel compact, readable, and slightly mysterious rather than decorative.",
+    "surface_treatment": "Use chunky faceted highlights on the ring and a smooth, inky finish in the center so the contrast reads instantly at inventory scale.",
+    "state_cues": "Keep the cyan element as the only vivid active cue, with small white ticks or glints that make the compass state legible without adding new markings."
+  },
+  "preserve": [
+    "Circular compass silhouette with a thick surrounding ring.",
+    "Dark central face occupying most of the interior.",
+    "Bright cyan diagonal pointer element across the center.",
+    "Small pale/white highlight marks at the lower and upper portions of the ring.",
+    "Transparent background around the item.",
+    "No added text, symbols, ports, or extra attachments."
+  ],
+  "avoid": [
+    "Do not turn it into a pocket watch, clock, or full instrument panel.",
+    "Do not add hands, numbers, or map-like markings.",
+    "Do not fill the background or square the silhouette."
+  ],
+  "faces": {
+    "minecraft:item/recovery_compass_19": {
+      "part": "full icon",
+      "direction": "A compact circular compass seen front-on, with a thick metal rim surrounding a dark oval core and cyan-lit needle shapes crossing the middle. The sprite shows only the object itself on transparency, with no separate scene or frame."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The center may read as glass, polished void, or a dark stone inset; keep it visually deep and reflective without overcommitting to one material."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "0afce447eb80f0060b61694e069db6ae0298b919f9f28bc796283dd712e619ac",
+    "suggested_materials": [
+      "darkened steel"
+    ],
+    "generated": {
+      "family": "8142ae713c28a08935652aaa62d5eb50946115cd67cc060f8a40bb7a3c0d728c",
+      "materials": "9566fa90575b8604e7ee47c7f64b99fac99bd05b023f14e4f06c97962dd3cfbb",
+      "identity": "e9140f25c73acd8ed2f0905a3a23073173b1a78a8b189e513ee705466c83efc3",
+      "art_direction": "91675f5833caba9e2d44b793c8923b436cbf43e47b9810ab3dea9f0add7f43bb",
+      "preserve": "8271122828f3f47793b18f5057198a3e1e72c0865f58c27ba14aae8a4acae378",
+      "avoid": "55c1377af0f6bda95f30fb44a1fe6d50dd7e1330e00b10b5926603fdcb5e0558",
+      "faces": "0099ffd4cdb6585b06797c1324334f10054207d8c5f62a3ce400cbb9dc3624d2",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "b5baca94f50a0184d00e0061ba997d1289ac7c76c569c73b6a39fdb8294b19de"
+    }
+  }
+}

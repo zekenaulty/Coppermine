@@ -1,0 +1,58 @@
+{
+  "asset": "minecraft:entity/blaze",
+  "name": "Blaze",
+  "family": "creatures.monsters",
+  "materials": [
+    "organic"
+  ],
+  "identity": "A Blaze: a floating fiery mob with a bright central head and a ring of separate ember rods around it.",
+  "art_direction": {
+    "composition": "Paint the head as a compact glowing core with a square face and hotter upper mass, then the body as twelve slender hovering rods arranged around it in the same loose orbit the original model uses. Keep the silhouette open and irregular, with no added limbs or attachments.",
+    "palette": "Use molten yellows, amber oranges and deep burnt brown-red shadows, with the brightest yellow concentrated in the core and the darkest tones tucked into overlaps and undersides.",
+    "details": "The head should read as a blazing cube of fire with uneven heat patches and darker singed pockets, while the rods are short segmented ember bars that feel heated through and slightly sooty at the ends. Preserve the strong contrast between the luminous head and the smaller surrounding pieces, and leave the empty space between rods clearly visible.",
+    "character": "A volatile furnace-spirit, aggressive and incandescent, with a crisp readable game silhouette and a hand-painted heat shimmer look in the colour alone.",
+    "lighting": "Let the brightest planes sit on upper and forward-facing areas, with bold shadow shapes underneath and inside the gaps so the mob feels lit from within."
+  },
+  "preserve": [
+    "One central head piece and twelve separate surrounding rod pieces.",
+    "The floating, disconnected layout around the head.",
+    "No wings, arms, mouth, helmet or extra attachments.",
+    "The sprite’s open negative space between the rods."
+  ],
+  "avoid": [
+    "Copying the source pixel pattern exactly.",
+    "Adding any facial features beyond the cube-like blaze core.",
+    "Making the rods merge into a solid shell."
+  ],
+  "faces": {
+    "minecraft:entity/blaze": {
+      "part": "head",
+      "direction": "A square blazing core with a bright yellow crown, orange middle bands and deep brown-red heat pockets, painted as a compact fiery cube with no separate opening. By part: head: The blaze’s central head/core, a bright cubic fire mass with hotter highlights and darker charred recesses; part0 + part1 + part10 + part11 + part2 + part3 + part4 + part5 + part6 + part7 + part8 + part9: The twelve orbiting blaze rods, each a separate ember staff segment painted as a glowing floating piece with slight darkening in the joints and tips."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "Whether the head should feel more like a mask or a living fire core; keep it broadly readable as both."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "8d3cea8d1b55be7756884bd384500ba5f713174e4d58dc48be4c2957b3d46395",
+    "suggested_materials": [
+      "ember"
+    ],
+    "generated": {
+      "family": "e5f8ce66c0d19993ab67e25ae679d3c9b92c2316490b7370b577fd016e8489f1",
+      "materials": "2ad15e2361d7e15e21eea0c46223c7ed112e77afa6196affed26e0d8bd363dc7",
+      "identity": "46e20a531c7fa91e46c541246b55c6d968602da81e8969b4bc6b7597c5628dc3",
+      "art_direction": "44e14b0b0d249a7c116c959fe3db7ebde0735ba57aa7c07c2d50dfaf24795fca",
+      "preserve": "8f946a2cc0d503af3d274a32afb27147ce048611e2255de292f88743f1f81168",
+      "avoid": "4690a166f5453f733ce77652c8f96841b4337cd4879cc8fad632973db08efb0f",
+      "faces": "bc8864dfe038ce8528567f085b65ad83e2c01fc802707ebad6e7d3ef9d22dccd",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "635e7a116d9eb80ec52cbf7d27792ffaf28c67c828f642379a12673feeeb3ef3"
+    }
+  }
+}

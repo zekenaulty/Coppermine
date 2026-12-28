@@ -1,0 +1,59 @@
+{
+  "asset": "minecraft:block/piston_top_sticky",
+  "name": "Piston Top Sticky",
+  "family": "mechanisms.redstone",
+  "materials": [
+    "organic",
+    "honey_oak",
+    "stone"
+  ],
+  "identity": "Sticky piston top: a square slime-coated push plate with a central wooden hub and a thin surrounding rim, seen as one flat 16x16 top-face sprite.",
+  "art_direction": {
+    "composition": "Build the sprite around a dark central cross of the piston head with broad green sticky mass filling most of the square, and keep the outer corners as the same compact rim and edge blocks the game uses to read the mechanism. The surface should feel like a tight mechanical cap with soft organic padding pressed into a rigid frame.",
+    "palette": "Layer warm brown wood, muted grey edge blocks, and saturated grassy greens with a few pale slime highlights; keep the colours earthy and not neon. Use heavier dark joins where the parts overlap and leave small quiet planes for the lighter green stretches.",
+    "details": "The wood core should read as a small central hub under the slime, with the sticky material wrapping around it in chunky, layered facets. Preserve the strong cross-like structure and the square silhouette so the state reads instantly as the piston’s sticky top.",
+    "character": "Practical and slightly gooey, like a workshop mechanism wearing a living adhesive skin.",
+    "surface_handling": "Paint the green mass with soft rounded facets and irregular lighter patches, but keep it flat and sprite-like rather than glossy or wet.",
+    "mechanical_read": "Let the brown structural parts remain crisp and blocky so the head still feels engineered, not organic all over."
+  },
+  "preserve": [
+    "Square 16x16 top-face piston head silhouette.",
+    "Central wooden hub/cross structure remains visible.",
+    "Green sticky coating occupies the broad surrounding areas.",
+    "No added openings, sockets, hinges, or extra parts."
+  ],
+  "avoid": [
+    "Do not turn it into a slime block or fully organic blob.",
+    "Do not change it into a side view or add perspective depth.",
+    "Do not add metal hardware that is not present in the sprite."
+  ],
+  "faces": {
+    "minecraft:block/piston_top_sticky": {
+      "part": "top face",
+      "direction": "A flat square piston cap with a central brown wooden hub and surrounding green sticky coating, laid out as a cross-like mechanical core embedded in adhesive mass; no opening or fire."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "85b1900209050c8893250666e734d96d392cd4149513bd8ac9cb0cdc85ca81a0",
+    "suggested_materials": [
+      "slime"
+    ],
+    "generated": {
+      "family": "7c055a1d8651cc24599ef889ba5934f9b584e8524a14e478f0828d4ecde09d06",
+      "materials": "17dd8b87543c23bc1ed59f2a2320ec13ab177004c998fe7fd0ade12fe6217566",
+      "identity": "7dad2268a082ade0e7ebbc8e3384aa268ab93b478902ec5e4cb658d77b28c2de",
+      "art_direction": "31851349b3d7cf18b2ec2c74f7a70d0db1bf4925071fe83bd94798cbc386d774",
+      "preserve": "b21f9d8cb6bde57a9d517fe400e8321c8dc73b01576feac1d3b85f8d80a8ded7",
+      "avoid": "b14f068ad1571225c8a9d4da038713c663b627ab27becdc24f6a7e438fe3b0fd",
+      "faces": "3b5de998bbdc926b99fbc0cd2f302682a3c94981d7bce5c8e6e4b9736952d11b",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

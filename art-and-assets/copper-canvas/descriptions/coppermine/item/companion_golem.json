@@ -1,0 +1,60 @@
+{
+  "asset": "coppermine:item/companion_golem",
+  "name": "Companion Golem",
+  "family": "items.goods",
+  "materials": [
+    "iron",
+    "copper",
+    "brass",
+    "crystal"
+  ],
+  "identity": "A small Companion Golem inventory icon: a compact clockwork golem head-and-body with a dark metal helmet, pale glowing eyes, a copper-brown central torso strip, a tiny brass peg or antenna on top, and stubby side arms resting at the lower sides.",
+  "art_direction": {
+    "composition": "Front-facing, centered silhouette with a broad dark upper mass, two bright square eye windows, a narrow vertical body column, and a low base with small lateral arms; the sprite reads as a simple stacked figure with clear top, face, torso, and feet-like lower edge.",
+    "palette": "Cool graphite and grey metal balanced by warm copper-brown plating, a bright brass accent on top, and pale aqua crystal eyes; overall muted and mechanical with a small luminous focal point.",
+    "details": "The head is a squat dark metal cap with stepped shoulders, the face broken by two square glowing eye panes. Below, a slim copper-toned vertical body panel runs down the center, flanked by small grey arm blocks and a darker grey lower base.",
+    "character": "Friendly but engineered, like a tiny escort automaton with a steady gaze and sturdy little posture.",
+    "lighting": "Let the eye panes glow softly and evenly, without spilling light beyond their squares.",
+    "metal_finish": "Use worn highlights on the dark metal edges and warmer hand-polished shine on the copper strip."
+  },
+  "preserve": [
+    "Centered front-view silhouette of a small golem figure.",
+    "Dark helmet-like upper section with two bright square eyes.",
+    "Vertical copper-toned center body panel.",
+    "Small top peg/antenna and short side arms.",
+    "Compact lower base and overall stacked, symmetrical read."
+  ],
+  "avoid": [
+    "Adding extra limbs, tools, wings, or a face other than the two eye windows.",
+    "Turning the eyes into a single visor or changing the figure into a full-body character icon."
+  ],
+  "faces": {
+    "coppermine:item/companion_golem": {
+      "part": "The entire inventory icon",
+      "direction": "front view: the upper helmet, eye face, central torso strip, side arms, and lower base are all shown in one flat sprite"
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "Whether the top peg is brass or another pale metal; treat it as a small warm metal accent."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "12d92d6f23a49df304f54e6aa34dbd855a5005fa9f699f408a95fdc27ebbe933",
+    "suggested_materials": [],
+    "generated": {
+      "family": "8142ae713c28a08935652aaa62d5eb50946115cd67cc060f8a40bb7a3c0d728c",
+      "materials": "6e8bcf6a2b61bf7afd62e600b34fcb2b164e8e2f48352198f247bbdfc698ce79",
+      "identity": "24cb134c833f66776e5750a0c2abdf8085d9134f0d179c6a254de617cf8a3722",
+      "art_direction": "40d61ac0818da367975ba6ee871047a880725e003daefac578222c1c6de6ac8c",
+      "preserve": "6ca8c39ddbb919575d1ff33aef88daf7a3a14a146e13d8ffc81675e371d6a6aa",
+      "avoid": "93b486e5aa822087830589bbe685b12926390f546dcecdcb4a0e0cdb8f679a98",
+      "faces": "f28e215af8cbd910c28a4cc0dff867b3e0c1d3ad97d88f9853f0fcc24dc2f83e",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "d06b2391b70fdb09537fe8d0f78f0851e2ebdd1f2982353de05aaf2847f3863f"
+    }
+  }
+}

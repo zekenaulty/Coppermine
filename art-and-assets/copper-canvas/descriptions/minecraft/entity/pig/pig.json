@@ -1,0 +1,61 @@
+{
+  "asset": "minecraft:entity/pig/pig",
+  "name": "Pig",
+  "family": "creatures.beasts",
+  "materials": [
+    "skin",
+    "organic"
+  ],
+  "identity": "A blocky pig skin for the classic Minecraft pig, with a separate square head, rectangular body, four short legs, and a small snout overlay placed on the face. The head turns left in the sprite layout, the body spans the wide center-right area, and the legs are split into the usual four limb rectangles with the overlay adding only the snout details.",
+  "art_direction": {
+    "composition": "Paint it as a warm, rounded farm animal with soft form shading, clear facial placement, and clean seam matching between adjoining body faces. Keep the silhouette simple and readable, with gentle comic-style contours and broad calm highlights rather than heavy spots or texture noise.",
+    "palette": "Soft pink flesh tones with peach midtones, rose shadows, and a few deeper mauve accents in the facial recesses and leg seams. Use slightly brighter pink on the snout and body highlights, with muted red-brown depth only in the smallest creases.",
+    "details": "The head should read as a pink pig face with small ears, tiny dark eyes, and a short snout area that stays centered on the front face. The body is smooth and rounded with a subtle vertical form shift, and each leg is a short cylindrical pink block with consistent shading and no added markings.",
+    "character": "Cute, sturdy, and gently cheerful, with a calm barnyard presence and simple toy-like clarity. Keep the pig recognisable at a glance, but give it a hand-painted warmth and slightly more luminous animation-style flesh tones than vanilla.",
+    "shape_language": "Use soft chunky planes and modest shadow blocks so the pig feels sculpted rather than flatly airbrushed.",
+    "surface": "Let the skin vary subtly between peach and rose within each part, but keep the overall look smooth and even."
+  },
+  "preserve": [
+    "Square pig head with facial features kept on the front face",
+    "Large rectangular torso occupying the main body area",
+    "Four separate short legs in the standard Minecraft pig layout",
+    "Small snout overlay on the face only, with no extra openings or parts added",
+    "Overall left-facing sprite arrangement and recognizable pig silhouette"
+  ],
+  "avoid": [
+    "Adding harnesses, harness rings, armor, horns, tusks, or other extra anatomy",
+    "Turning the snout overlay into a hole, socket, or mechanical part",
+    "Heavy fur, wool, mud, scars, or patch patterns that change the pig's recognisable look"
+  ],
+  "faces": {
+    "minecraft:entity/pig/pig": {
+      "part": "head",
+      "direction": "A cube head with soft pink skin, darker rose shading in the side planes and under the brow, tiny dark eye placements, and a compact snout face on the front. The top and sides stay mostly smooth with gentle form transitions and only minimal crease detail at the ears and jaw. By part: head: A pig head in soft pink skin, with small ears, dark eyes, and gentle facial shading that keeps the cube readable from every side; body: A rounded pig torso with smooth pink skin and subtle rose shadowing, built as a simple sturdy farm-animal barrel; left front leg + left hind leg + right front leg + right hind leg: Four short pink legs with minimal shading and a solid planted look, matching the body skin and ending in simple hoof-like feet; head 2: A small snout overlay piece that paints the nose detail and nostrils only, leaving the surrounding pixels empty."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The overlay region is partially painted and may be intended only for the snout and facial detail, so keep it light and localized."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "5797e4be312f429aa76cfbca8f98102b0c54ff38f5b800735e0e10acd2af03f0",
+    "suggested_materials": [
+      "pigskin"
+    ],
+    "generated": {
+      "family": "a4d1af5678d290dd9740c18ac9340239288fc545c1303b06f291c5569d5febd5",
+      "materials": "a1d3bbfba939aa57a5e3a1773bac4580775b37f005de6036df602dc3ae54897a",
+      "identity": "21c396718147174d81a7725e689ca58e477be6f9721f4fc4aab23c1457954805",
+      "art_direction": "5bdc14368ae28dcde7183226112ae7775969f321b055f173d936a1e477311f66",
+      "preserve": "9d5bd1d84c8ad7216cd2109560cb559f9f06175e38bf825981e15e7ab8ad6bd9",
+      "avoid": "b78479805a3815c3c34c19a3be88d7288f580660b5cd577cb89fe4f872c7d600",
+      "faces": "b5a484103f88ae74c0050a60470d5c791f452eb25480cd49830504b14607a855",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "a597f966ff71dc34a72ab26f57b92242a99dd4d968fde54d2c32687aad29c3aa"
+    }
+  }
+}

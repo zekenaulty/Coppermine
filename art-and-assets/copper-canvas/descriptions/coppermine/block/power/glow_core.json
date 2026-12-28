@@ -1,0 +1,59 @@
+{
+  "asset": "coppermine:block/power/glow_core",
+  "name": "Glow Core",
+  "family": "machinery.coppermine",
+  "materials": [
+    "copper",
+    "brass"
+  ],
+  "identity": "A compact glowing power core block with a flat, repeating inset pattern of bright square nodes in a dark brown grid. It reads as a machine power component rather than a container or lamp.",
+  "art_direction": {
+    "composition": "Tiled dark copper-brown base with evenly spaced warm square pads, each pad set into the grid like a powered contact. Keep the pattern straight and modular, with crisp separations and no added frame, vents or openings.",
+    "palette": "Deep umber and bronzed brown with muted honey-gold highlights, plus slightly warmer lit squares that feel energized but not neon.",
+    "details": "Use chunky, hand-painted geometric blocks with clean dark joints and small tonal shifts between the raised squares and recessed channels. Let the brighter pads feel polished and active while the background stays matte and work-worn.",
+    "character": "Solid, engineered, and quietly powered, like a sturdy workshop core with a measured glow.",
+    "surface_rhythm": "Keep the checker-like spacing regular and mechanical, with each square reading as an individual contact point.",
+    "lighting": "Suggest power through warmer value and sheen on the square pads, not through bloom or spill outside the block."
+  },
+  "preserve": [
+    "Square padded pattern repeated across the full face.",
+    "Dark grid channels separating the pads.",
+    "Flat, centered, symmetrical, block-filling silhouette with no openings or protrusions."
+  ],
+  "avoid": [
+    "Circular motifs.",
+    "Extra sockets, seams or indicator marks not present in the sprite.",
+    "Glow spilling beyond the block outline."
+  ],
+  "faces": {
+    "coppermine:block/power/glow_core": {
+      "part": "Entire block face showing the repeating power-contact surface.",
+      "direction": "All visible directions share this same tiled layout: a dark brown mechanical grid with evenly spaced warm square nodes inset across the surface."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "Whether the brighter squares are copper, brass, or a mixed alloy treatment; treat them as warm metal pads."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "1252fd3a3b042ff5a92f1bebcce78f0fe98783f8990d0847dbc2514a4f94e1c3",
+    "suggested_materials": [
+      "warm alloy"
+    ],
+    "generated": {
+      "family": "da35141abd735555f698d6fca75fff7fe2615fcd730cae3d5114a3c84e6b8473",
+      "materials": "784a9b955385827f2d6db28443e524312c2a51a3cb2d2617641d26459af831f8",
+      "identity": "83511e97ee0ed146389fe9de4768a871e3376a1759155ee60274dc61c3e8e9cd",
+      "art_direction": "ec2b2c3f279a5ea6287aafc2c109b904d5637e7e7f133e12477f780d6c10ba29",
+      "preserve": "b95f8740915571f648335c173da3cb7d271dbedfcf137813dbf12302e781fde6",
+      "avoid": "a6994610a1ba67a71fe80d631df89e384216965cfd7326d598c55300a515522d",
+      "faces": "085496b92c9b709a6ba10e77207caf9eb92f5a09947fda0579d381104b1eff9d",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "dac7494c93910e7611f1babf76bedc12fe048bbcba39ba6f52349e2b9f1bef90"
+    }
+  }
+}

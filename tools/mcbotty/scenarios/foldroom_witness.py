@@ -11,6 +11,8 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+from recovery_save import read_live  # noqa: E402
+from recovery_stop import stop_and_verify  # noqa: E402
 import world_files  # noqa: E402
 import ui  # noqa: E402
 from rcon import Rcon, properties  # noqa: E402
@@ -124,10 +126,10 @@ class Witness:
         if stop:
             self.s.disconnect()
             self.wait("leave", lambda _: self.cmd("list").startswith("There are 0 "))
-        require("Saved the game" in self.cmd("save-all flush"), "failed flush")
-        if stop:
-            self.r.stop()
-        data = read_save(self.world, label)
+            stop_and_verify(SERVER, self.r)
+            data = read_save(self.world, label)
+        else:
+            data = read_live(self.world, self.cmd, [self.s], lambda: read_save(self.world, label))
         with (self.ev / (label + ".json")).open("x", encoding="utf-8") as record:
             record.write(json.dumps(data, indent=2) + "\n")
         return data
@@ -249,19 +251,8 @@ class Witness:
         data = self.save(label, stop)
         check_stock(data, self.ev, placed)
         if not stop:
-            if label == "issued" and self.cmd("list").startswith("There are 0 "):
-                self.rejoin_issued()
             require(self.cmd("list").endswith(": " + PLAYER) and self.s.status()["in_world"],
                     "disconnected after flush")
-
-    def rejoin_issued(self):
-        # A slow first flush may time out the client. No native action has happened yet.
-        check(read_save(self.world, "issued"))
-        self.join(False)
-        self.s.wait_for("support", lambda _: self.aimed(), timeout=90)
-        require(self.s.state()["player"]["gamemode"] == "survival"
-                and self.s.state()["player"]["selected_slot"] == 0, "lost the original setup")
-        self.s.frame("issued-again", 10)
 
     def aimed(self):
         target = self.s.state().get("crosshair") or {}

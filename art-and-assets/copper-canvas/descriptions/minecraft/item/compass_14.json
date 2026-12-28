@@ -1,0 +1,61 @@
+{
+  "asset": "minecraft:item/compass_14",
+  "name": "Compass 14",
+  "family": "items.goods",
+  "materials": [
+    "iron",
+    "andesite_alloy",
+    "redstone"
+  ],
+  "identity": "A round handheld compass seen front-on, with a dark circular case, a lighter metallic rim, and a small central needle pivot. The sprite is a single inventory icon with a compact silhouette and no extra attachments, text, or markings beyond the needle shapes.",
+  "art_direction": {
+    "composition": "Paint it as a small mechanical compass face with a dark body, a pale metal ring, and a central needle cluster that reads clearly at inventory scale. Keep the object squat and circular, with the top notch and lower highlight shaping the silhouette.",
+    "palette": "Mostly cool charcoal and graphite with bright silver-grey rim accents, a small white gleam, and a sharp red needle as the only vivid colour. Use restrained contrast and a few polished highlights to suggest worn precision.",
+    "details": "The face should read as a layered instrument: dark outer shell, lighter inner ring, and a raised center with the needle crossing it. Preserve the tiny top protrusion, the left-lower white highlight, and the red indicator near the center.",
+    "character": "A sturdy clockwork navigation tool, practical and slightly worn, like a field compass made for an industrial adventurer.",
+    "lighting": "Use small metallic edge catches and one or two bright planes on the rim, leaving the body mostly matte.",
+    "shape": "Keep the circle slightly faceted by pixel blocks, but avoid making it look like a perfect flat disk."
+  },
+  "preserve": [
+    "Round compass silhouette with a dark circular body",
+    "Small top protrusion/notch",
+    "Light metallic rim around the face",
+    "Central needle/pointer cluster with a red accent",
+    "White highlight at the lower-left area",
+    "Front-on inventory icon presentation"
+  ],
+  "avoid": [
+    "Adding numbers, cardinal labels, or decorative markings",
+    "Turning it into a map or watch face",
+    "Adding hands, straps, or a visible hinge"
+  ],
+  "faces": {
+    "minecraft:item/compass_14": {
+      "part": "entire icon",
+      "direction": "A compact circular instrument with a dark charcoal body, a pale metal ring, a tiny top notch, and a central red-and-white needle cluster on a black face."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "d8ae24f41210594b15879fcd1d04a1725ffb5249d4fa77897108c0a0eac4593d",
+    "suggested_materials": [
+      "blackened_iron"
+    ],
+    "generated": {
+      "family": "8142ae713c28a08935652aaa62d5eb50946115cd67cc060f8a40bb7a3c0d728c",
+      "materials": "edb85dfb6d1dd9f66970dfaf0475aefaf6613fd24317b4d7eb8a7d05f52dd49a",
+      "identity": "3e885985bd513b70e032d3f71c59a7da37ec423cd40d58f439286402fbd0d217",
+      "art_direction": "e40b9396b1fa893ec15af4dced283979ad0abd043e06f63cbc46af21376564de",
+      "preserve": "05642519bd82671e2f8c5bb5b53f118a5ab5e958d95bba690ad12f60167ece3e",
+      "avoid": "78a1e2bdc73b580467f6933962754bbddd157add707e3bc927bf4b288bdad3ce",
+      "faces": "1b4960585794b0f5076d37ed5d0f240b3c764e991c983ddcdf71adba0d96b136",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

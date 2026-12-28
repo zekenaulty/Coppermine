@@ -1,0 +1,56 @@
+{
+  "asset": "minecraft:block/dead_bubble_coral_block",
+  "name": "Dead Bubble Coral Block",
+  "family": "flora.blocks",
+  "materials": [
+    "organic"
+  ],
+  "identity": "A dead bubble coral block, shown as a compact coral colony block with no openings, fittings, or separate parts; it reads as a rough living-turned-inert mass filling the full cube. The surface is irregular and porous-looking, with rounded lobes and cavities implied by tonal patches rather than any distinct hardware or geometry.",
+  "art_direction": {
+    "composition": "Build a dense, all-over coral texture of clustered bulbous forms and shallow recesses, keeping the block visually busy but still cube-filling. Use large soft-edged patches to suggest the coral’s lobed structure without turning it into a rock or a patterned ornament.",
+    "palette": "Muted dead-sea tones: dusty mauve, greyed taupe, desaturated lavender-brown, and pale chalky beige highlights, with cooler shadow notes in the deeper gaps. Keep the colours subdued and slightly marine, as if bleached and dried.",
+    "details": "Make the surface feel brittle and calcified, with small rounded pits, uneven nodules, and a few stronger shadow wells between protrusions. The lighting should stay flat and even, with only tiny contact shadows and no shine or wetness.",
+    "character": "Dry, pale, and reef-like, with a soft organic silhouette translated into a blocky voxel skin. It should feel abandoned and fossilised rather than lively.",
+    "surface_rhythm": "Repeat clustered coral lumps at varied sizes so the sprite reads as a natural mass, not a tiled stone pattern.",
+    "edge_treatment": "Keep the transitions soft and organic, letting darker creases separate the rounded forms while preserving a clean block texture."
+  },
+  "preserve": [
+    "Single full cube block with no cutouts, ports, or attached pieces.",
+    "Irregular coral-like surface that reads as dead bubble coral.",
+    "Overall muted, organic massing rather than masonry, wood, or metal."
+  ],
+  "avoid": [
+    "Glossy or translucent wet coral.",
+    "Visible branching stems, fins, or seaweed-like fronds.",
+    "Any man-made seams, brackets, or carved stone joints."
+  ],
+  "faces": {
+    "minecraft:block/dead_bubble_coral_block": {
+      "part": "full block face",
+      "direction": "The sprite shows an all-over dead coral surface made of rounded lobes, shallow pits, and soft irregular patches, with no distinct opening or framed component. Paint it as a dense organic crust of bleached coral forms with varied midtone islands and darker creases between them."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "73e509d88a27ebdd60f3848cf2656bcd58dc3fc199dc07a4ac38d152fbe8789b",
+    "suggested_materials": [
+      "coral"
+    ],
+    "generated": {
+      "family": "f617b09d96a69b974775be3dbff4764fd6d54f7767c4fa8844dab519b1f83f4d",
+      "materials": "2ad15e2361d7e15e21eea0c46223c7ed112e77afa6196affed26e0d8bd363dc7",
+      "identity": "29e417cd01ee955acc259e59ce2af1c8be11aa39126998276dce0008baa5020e",
+      "art_direction": "63ba8b4b44aeefb302849f2987036c771f1409b30b15c56313ce8ca4458ef2fd",
+      "preserve": "8f31ee5d54ed6f6d2f1a57be91ac62a5bbcea16cdf3e2b574ca54f18dc126d4c",
+      "avoid": "f237559430ea480e01c36d0938584e405d027bd75bfd003f312ad973347db90b",
+      "faces": "2c1f35a0ce52e48530d4c7eb8e1f80ae506b8d9b6888f49617d2ef45ea09ba5c",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

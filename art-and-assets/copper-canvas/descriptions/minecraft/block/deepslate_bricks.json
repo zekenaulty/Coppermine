@@ -1,0 +1,54 @@
+{
+  "asset": "minecraft:block/deepslate_bricks",
+  "name": "Deepslate Bricks",
+  "family": "architecture.masonry",
+  "materials": [
+    "slate",
+    "stone_brick"
+  ],
+  "identity": "A deepslate brick block: a full cubic masonry surface covered in dark, tightly fitted rectangular bricks. The sprite is one continuous tile used on all six faces, with no openings, fittings or state changes.",
+  "art_direction": {
+    "composition": "Build it as a compact field of medium to large brick units with a few irregular stone faces so the block reads dense and heavy. Keep the silhouette plain and repeating, with subtle variation only in brick size, edge wear and joint depth.",
+    "palette": "Deep charcoal blue-grey and soot-black slate tones, lifted by muted cool-grey stone edges and faintly lighter mortar seams. The contrast should stay restrained and heavy rather than bright.",
+    "details": "Use broken, angular brick facets with crisp dark joints and a few chipped corners to suggest cut deepslate. Let the surface feel dry, hard and stratified, with quiet tonal variation and no decorative pattern beyond the masonry itself.",
+    "character": "Solid, ancient and weight-bearing, like underground masonry cut from bedrock and squared by hand.",
+    "surface_rhythm": "Keep the brick layout readable at a glance, with staggered courses and no obvious focal brick.",
+    "wear": "Add only slight edge softening and mineral scuffs; avoid dramatic cracks or ruined gaps."
+  },
+  "preserve": [
+    "A plain full-block cube texture that repeats on every face.",
+    "Brick courses and mortar seams must remain the only structure.",
+    "Dark deepslate coloration and the block's heavy masonry identity."
+  ],
+  "avoid": [
+    "Any openings, frames, metal fittings or inset panels.",
+    "Bright colours, ornate carving, moss, cracks that break the block's solidity, or a wood/stone hybrid look."
+  ],
+  "faces": {
+    "minecraft:block/deepslate_bricks": {
+      "part": "full block face",
+      "direction": "A dense field of dark deepslate bricks laid in staggered courses, with rough rectangular stones, thin mortar seams and a few chipped edges catching lighter grey along the topmost facets."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "ee3d440e10cb825fa5258ff84253c56247aedb80e2a35158d0a21f3c68d6e1a8",
+    "suggested_materials": [],
+    "generated": {
+      "family": "87b90911a81fefaedf4db215bb65e87d301d5122c4a7e013a3279aef77b72022",
+      "materials": "fb79867e74db0a5317811e3377ede34d78ce2a609579890c3d999bc346785f97",
+      "identity": "1b8f514df97a7f065fd9bcbd035a1fcfc1a7606d6c483af03746a4751d3e98b1",
+      "art_direction": "b3210ff3cfaa0ae9155e83527c90b60e7eb0d229c0098c0ee19a75ee8197697e",
+      "preserve": "e238c1391e8ab621808c109fc469664cef5ad9109dad334d1384bb4adde3c53b",
+      "avoid": "5a1da325d5e0474e1cf256cf77f318ae1d3c5a5f82a34d38a058f9651ed49d4e",
+      "faces": "c2a7b9bbf7da5f74c3304a694929de4f6b1db6f86990c6f738e8c3d6a0ee584d",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

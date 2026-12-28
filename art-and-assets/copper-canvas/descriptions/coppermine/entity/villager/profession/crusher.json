@@ -1,0 +1,57 @@
+{
+  "asset": "coppermine:entity/villager/profession/crusher",
+  "name": "Crusher",
+  "family": "creatures.folk",
+  "materials": [
+    "skin",
+    "wool",
+    "leather"
+  ],
+  "identity": "Villager profession skin for the Crusher, with a compact cap on the head and a work robe over the torso.",
+  "art_direction": {
+    "composition": "Front-facing character skin with a small hat piece and a dark work robe layer, kept simple and blocky for a utilitarian profession look. The silhouette stays modest and square-shouldered, with the hat sitting low and the robe reading as a sturdy apron-like garment.",
+    "palette": "Muted grey-brown and charcoal with a warm ochre band, using soft skin tones only where the base model shows them. Keep the colours subdued and workshop-like, with the hat slightly lighter than the robe and small bright accents only on trim.",
+    "details": "The hat is a short, squared cap with a pale grey crown, a darker grey lower band, and a thin warm band across the middle. The robe layer is mostly charcoal with a small warm brown accent near the chest, leaving the rest plain and workmanlike.",
+    "character": "Practical, heavy, and industrial, like a craftsman who spends time beside grinding machinery and stone dust. The look should feel plain but specialised, with a no-nonsense profession badge rather than decorative clothing.",
+    "finish": "Use clean flat shapes and restrained shadowing, with crisp edges and only a few painted folds.",
+    "readability": "Keep the hat and robe visually separate at a glance, with the hat brighter and the robe darker for quick profession recognition."
+  },
+  "preserve": [
+    "A small hat sits on the head area and does not extend into a broad brim.",
+    "The robe layer covers the torso and remains dark and compact.",
+    "No extra gear, tools, straps, or decorative emblems are added beyond the visible profession clothing."
+  ],
+  "avoid": [
+    "Do not add a wide-brim hat, goggles, mask, or extra headgear details.",
+    "Do not turn the robe into armor, a coat with lapels, or a patterned uniform."
+  ],
+  "faces": {
+    "coppermine:entity/villager/profession/crusher": {
+      "part": "hat",
+      "direction": "A short square cap with a pale grey top, a darker grey lower section, and a thin ochre band wrapping around the middle; the rest is plain and solid with no opening or plume. By part: hat: Short profession cap in muted grey tones with a narrow warm band, sitting snugly on the head; robe: Dark work robe for the torso, mostly charcoal with a small brown accent, plain and sturdy like workshop clothing."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "bb535d2febc4a770ade7b65e22c02a6f1d0e53f9555fdd9046d14c71e09dab3d",
+    "suggested_materials": [
+      "coal"
+    ],
+    "generated": {
+      "family": "8c6cfbe9005638c555a2ae2fb007d583396ec618959c09c5b9060d6dfcd3c63a",
+      "materials": "b3ba37bea67b8daf2bb9ae1affcde59632d5e2f77dfb11c1bf17b9e5f5a24a3b",
+      "identity": "95f768cca485ad77393c0f2d6a16d4be9c69ad1ef5f9fe617b502deceb7cbd7b",
+      "art_direction": "c1d99598187d2b51e154661de9ad69af5b410caa07520fa619eaf973b6cd79f2",
+      "preserve": "dee3c8f2cde2ed007fa1ff605c81ba93e27df68488d9a04b13d54f32ff3d71b6",
+      "avoid": "a654216488cb8777197cf29b86f4ae74b76e54a2094841adb419d4c8dd8e833e",
+      "faces": "05886ea064728795bf14dd39319e1e895af5cad7246e28d12c5b97aa9c5d5377",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

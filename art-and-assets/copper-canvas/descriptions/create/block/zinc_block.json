@@ -1,0 +1,57 @@
+{
+  "asset": "create:block/zinc_block",
+  "name": "Block of Zinc",
+  "family": "architecture.metal",
+  "materials": [
+    "iron",
+    "brass"
+  ],
+  "identity": "A solid zinc storage block, a simple metal cube with vertical striping and no openings or moving parts.",
+  "art_direction": {
+    "composition": "Paint it as a compact cube of rolled zinc with broad vertical bands and a few softer inset bars, keeping the face flat and symmetrical. The surface should feel dense and engineered, with only shallow panel breaks and edge bevels to suggest a cast-and-pressed block.",
+    "palette": "Muted grey-green metal with pale oxidized highlights, darker olive-grey bands, and faint warm metallic undertones.",
+    "details": "Use alternating wide and narrow vertical panels, with one or two panels carrying a slightly lighter central strip and subtle corner darkening. Keep the texture calm and industrial, with fine scratches, gentle wear on raised edges, and no rivets, seams, labels, or cutouts.",
+    "character": "Quiet, weighty, and utilitarian, like a refined warehouse ingot turned into a decorative block.",
+    "readability": "Preserve the strong vertical banding and the block’s plain, sealed silhouette so it reads instantly as a metal storage block.",
+    "surface_treatment": "Let the lighter strips feel like polished zinc faces catching light, while the darker columns sit back as subdued structural ribs."
+  },
+  "preserve": [
+    "Solid cube silhouette with no openings or attached fittings.",
+    "Vertical striped layout and the overall rhythm of alternating light and dark metal bands.",
+    "Flat, sealed faces with only subtle panel variation and edge wear."
+  ],
+  "avoid": [
+    "Do not add bolts, hinges, handles, grilles, vents, or any functional ports.",
+    "Do not turn any band into a separate inset object or imply transparent material.",
+    "Do not add rust, heavy corrosion, or ornate decoration."
+  ],
+  "faces": {
+    "create:block/zinc_block": {
+      "part": "full block face",
+      "direction": "A flat zinc surface built from broad vertical bands of pale grey-green metal, alternating with darker muted columns and a few lighter inset strips. The face is sealed and opaque, with only shallow panel divisions and soft worn edges."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "65fc9335c38ec1cb612bd92d0311854ec71f9087089ddc72c4c86ecf6ceece72",
+    "suggested_materials": [
+      "zinc"
+    ],
+    "generated": {
+      "family": "23e1e3d8a77796d09f8c1cee376379cdc5aad19d13283131117c67701db738ed",
+      "materials": "af7f3e94c4510ced2df916285a0a4ab7c962274141b91d48ff9462ecece47b03",
+      "identity": "6cefb438703055a54dfcd1cddecba108421cc04cca8624fc1798cd87ac2cf3c9",
+      "art_direction": "28a38a3615615133c95c1dc7ff9be3272a3e8e635cd2b7a809bbae9b4000b464",
+      "preserve": "c7087541410b8669db46f4fb1519ec960b64cdb76a83b6a37e864bda02ac0155",
+      "avoid": "fb87c6a6155680e2b1e744ab579cf67bd47d14012350eb63a695c9ff7975d4a8",
+      "faces": "c65782be59466794918f54134c86cd889b25ee3ebf9a0335e204f055a14e94be",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

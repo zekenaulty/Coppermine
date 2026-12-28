@@ -1,0 +1,54 @@
+{
+  "asset": "create:block/vault/vault_top_small",
+  "name": "Vault Top Small",
+  "family": "architecture.metal",
+  "materials": [
+    "iron",
+    "andesite_alloy"
+  ],
+  "identity": "A compact vault top cap: a broad dark blue-grey central field with a thin pale metal lip at the upper and lower edges, reading as the small top segment of a vaulted block. It has no openings or extra fittings, just a simple capped surface with a centered vertical banding in the main panel.",
+  "art_direction": {
+    "composition": "Flat, centered plate with a wide main panel and narrow border bands, keeping the silhouette plain and block-like. Use stronger edge contrast on the lip and a calmer middle field with subtle vertical tonal shifts.",
+    "palette": "Cool slate-blue iron body with pale grey alloy edging and a muted, slightly warm off-white highlight in the trim. Keep the value range restrained and mechanical, with only gentle sheen on raised edges.",
+    "details": "Show the main face as a smooth metal panel divided by soft vertical bands, with darker overlap at the top edge and a lighter lower strip. The border should feel like a thin fitted cap, not a frame with any openings or hardware.",
+    "character": "Sturdy, quiet, and engineered rather than decorative; it should feel like a precision-made vault component with worn but orderly metal surfaces.",
+    "surface_finish": "Keep the center matte and slightly brushed, while the edge strips carry a cleaner worn highlight as if frequently handled.",
+    "shape_read": "Preserve the simple capped rectangle impression so the piece still reads clearly as the small vault top segment."
+  },
+  "preserve": [
+    "Small single-piece top segment with no holes, vents, knobs, or hinges.",
+    "Broad central panel flanked by narrow pale top and bottom edging.",
+    "Straight orthographic layout filling the full sprite area."
+  ],
+  "avoid": [
+    "Do not add bolts, seams, or recesses that imply extra mechanisms.",
+    "Do not turn the trim into a separate frame, grille, or opening."
+  ],
+  "faces": {
+    "create:block/vault/vault_top_small": {
+      "part": "top cap face",
+      "direction": "A broad slate-blue iron panel fills most of the sprite, with a narrow pale alloy strip at the top and bottom edges and subtle darker vertical banding through the center. The surface is closed and opaque, with no openings or inserted parts."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "c9c1ff93178e0a91577baabc2f1da741a2caf66f30a519f83761dda0a8bd572f",
+    "suggested_materials": [],
+    "generated": {
+      "family": "23e1e3d8a77796d09f8c1cee376379cdc5aad19d13283131117c67701db738ed",
+      "materials": "532011347486758a892b74f17f00dddc2c4f1b1d62e70d1899d34f61bfa848d5",
+      "identity": "1066f29b045976b485584db5fbfb8eaad5f65016a4ab2a55fd3f07cdea0f1757",
+      "art_direction": "dc8d19cb6debde4057fd711ecb863e12cc3ee6cbe21e876f12e3b30fdd3594bf",
+      "preserve": "b17e748a2d515aa4b3126555a28b4ca57f687df8bfb3dba5035ed0e4e2dbe045",
+      "avoid": "29ce8ed8474923c865abed02e6174481ff01fd95f6e3aec5a984fdc66a4e45e4",
+      "faces": "4fc733682bd2328daf51729786952ab82d5f84f61c5d0bc045aececf4122f650",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "asset": "coppermine:item/netherite_fleck",
+  "name": "Netherite Fleck",
+  "family": "items.materials",
+  "materials": [
+    "forged_iron"
+  ],
+  "identity": "A single small netherite fleck, drawn as an irregular chunky shard with a diagonal dark core and lighter metallic facets around it.",
+  "art_direction": {
+    "composition": "A compact faceted nugget silhouette, angled from lower left to upper right, with one bright midsection and darker mass tucked behind it.",
+    "palette": "Deep charcoal and brown-black with pale grey-violet metallic highlights and a few warm taupe reflections.",
+    "details": "Keep the sprite as one isolated fragment with crisp angular planes, heavier shadow on the lower-left underside, and a brighter top ridge that suggests a dense metal chip. The magenta background is transparency, not color.",
+    "character": "Heavy, mineral, and forged-looking, like a tiny broken sliver from a heat-scarred alloy surface.",
+    "readability": "Make the shard legible at inventory size with a strong diagonal profile and clear separation between the bright upper facets and the dark base."
+  },
+  "preserve": [
+    "Single isolated fleck with no handle, socket, or attached parts.",
+    "Diagonal orientation from lower left to upper right.",
+    "Irregular compact shard silhouette with a darker body and lighter metallic facets.",
+    "Transparent background around the object."
+  ],
+  "avoid": [
+    "Extra debris, sparks, glow, or surrounding flame.",
+    "Round gem-like shaping or polished jewelry appearance.",
+    "Any added ports, markings, or functional hardware."
+  ],
+  "faces": {
+    "coppermine:item/netherite_fleck": {
+      "part": "The whole inventory icon of the fleck",
+      "direction": "All visible surfaces of the shard are wrapped into this single sprite: paint the chunky dark body as broken forged metal, with pale worn facets catching the light along the upper and central planes, and keep the lower-left mass in deep shadow."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "5e3827f9f54ed991a1472b7af9123e6bccdff66752d1a2e84fd925095185054e",
+    "suggested_materials": [
+      "netherite"
+    ],
+    "generated": {
+      "family": "e88d53dd0f2c744db39f1e1f78b4f431256ef1acdae1b6a531a5ed8beca21e29",
+      "materials": "2dd9c795d65e460a202a8f58d60957f0708873dcd517ee8baac110e85fc2bfe5",
+      "identity": "d1f49f787a655fdb3ee35a73bdd2d2683c5afe09b5406fbff3e3c646492a3eb8",
+      "art_direction": "2296fb7510537a71a366dcdcbe4415a7cf991ad5271b4d62581838318e9352e6",
+      "preserve": "e4b7a97d18f272043b8bff495ac83a5fd945fbe7fde007bd040d0b7e4f71ab5c",
+      "avoid": "44fb76769808ba2164cdbdbe15280e056b12076c298cab2fe2a027f828620c93",
+      "faces": "bd20bf647757b1d17cfd3ac611bf5405f8931ddf1fbaaa4b4897c1b920a79000",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

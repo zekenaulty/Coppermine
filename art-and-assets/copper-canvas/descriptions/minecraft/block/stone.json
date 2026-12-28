@@ -1,0 +1,53 @@
+{
+  "asset": "minecraft:block/stone",
+  "name": "Stone",
+  "family": "terrain.rock",
+  "materials": [
+    "stone"
+  ],
+  "identity": "A plain cubic stone block used for terrain, with the same repeating mineral face on every side and no distinct opening, trim, or hardware.",
+  "art_direction": {
+    "composition": "Build a quiet all-over field of irregular stone planes and soft blocky fractures that can tile seamlessly on every face. Keep the surface fully unified rather than suggesting a specific rock type or a single large slab.",
+    "palette": "Cool mid-grey stone with slightly lighter chipped planes, darker recesses, and a few muted charcoal seams; keep the value range modest and even.",
+    "details": "Use broad angular patches and small broken facets to suggest rough quarried rock, with subtle mineral speckling and a few thin cracks. Let the texture read as naturally weathered but restrained, with no landmark features and no strong directional pattern.",
+    "character": "Solid, plain, and workmanlike, with a calm mineral texture that feels dependable in a clockwork world without becoming decorative.",
+    "surface_rhythm": "Vary the stone in scattered blocky patches so repetition stays gentle, but avoid any obvious strata, cobbles, or carved geometry.",
+    "lighting": "Keep the illumination flat and even, with only small local shadow pockets between chips and fractures."
+  },
+  "preserve": [
+    "Single 16x16 stone texture used on all six faces.",
+    "Uniform stone surface with no openings, fittings, or separate components.",
+    "Neutral, repeating rock appearance suitable for terrain placement."
+  ],
+  "avoid": [
+    "Do not add brick courses, polished masonry, moss, ores, crystals, or visible seams that imply a constructed block.",
+    "Do not introduce a strong directional grain, perspective, vignette, or framed border."
+  ],
+  "faces": {
+    "minecraft:block/stone": {
+      "part": "the full block face used for up, down, north, south, east, and west; a continuous stone surface with no separate regions",
+      "direction": "Show the block’s outer rock skin as an even mosaic of chipped grey planes and narrow fractures, with no openings or hardware and no distinction between different sides."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "9a5d368c1bcd3834f5708182a71c68173d48fa8af9688cf54732b7ebf66e4576",
+    "suggested_materials": [],
+    "generated": {
+      "family": "add9af30e553a96e1e8123e64fe634a18e826222871306fe5128db4339de9f24",
+      "materials": "055ef6a5030cff1d5ab2e6a20bebad1cbc2e59179318e9d5b78d9f1140ac1360",
+      "identity": "1c7dc0018b0f3cfd08a905950347558ab04581743317ffff5eb8dec47837c25a",
+      "art_direction": "0b94f716ce43f90b084a5655cbddc879238f101134327c68d622c30f6bf531c2",
+      "preserve": "82467d1fe6b7fb69bd66b3f8eaaaaf61f7094e31526e9a66e07179910174183b",
+      "avoid": "90aba54a6df739a3a154632fecfae272f286d6b4dddc39fdefd7e271898f239c",
+      "faces": "60b343d87e0ac6cb2f282592ba1056885b0e1c07a9aec9222752429bd0f48f4a",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}
