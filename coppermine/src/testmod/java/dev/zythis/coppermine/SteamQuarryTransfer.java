@@ -56,20 +56,44 @@ public final class SteamQuarryTransfer {
     private final Outlet outlet = new Outlet();
     private final Intake intake = new Intake();
     private FluidStack ticket;
+    private boolean receiving;
     private boolean closed = true;
     private int limit = Integer.MAX_VALUE;
     private int attempts, lastOffer, received;
 
     static SteamQuarryTransfer connect(ServerLevel level, BlockPos source, SteamReserve reserve, SteamTrialDrive.Drive drive) {
-        return new SteamQuarryTransfer(level, source.immutable(), reserve, drive);
+        return new SteamQuarryTransfer(level, source.immutable(), reserve, drive, false);
     }
 
-    private SteamQuarryTransfer(ServerLevel level, BlockPos source, SteamReserve reserve, SteamTrialDrive.Drive drive) {
+    static boolean canReattach(ServerLevel level, BlockPos source, SteamCheckpoint lot) {
+        var from = level.getCapability(Capabilities.FluidHandler.BLOCK, source, Direction.EAST);
+        var to = level.getCapability(Capabilities.FluidHandler.BLOCK, source.east(14), Direction.WEST);
+        // A reloaded endpoint has no transient handler. Never overwrite a different attachment.
+        return (from == null || from instanceof Outlet out && lot.replaces(out.owner()))
+                && (to == null || to instanceof Intake in && lot.replaces(in.owner()));
+    }
+
+    static SteamQuarryTransfer reattach(ServerLevel level, BlockPos source, SteamReserve reserve, SteamTrialDrive.Drive drive) {
+        return new SteamQuarryTransfer(level, source.immutable(), reserve, drive, true);
+    }
+
+    private SteamQuarryTransfer(ServerLevel level, BlockPos source, SteamReserve reserve, SteamTrialDrive.Drive drive,
+                                boolean reattach) {
         this.level = level;
         this.source = source;
         this.sink = source.east(14);
         this.reserve = reserve;
         this.drive = drive;
+        if (reattach) {
+            // The checkpoint has already verified both attachments and the original pair.
+            near = (CopperlineConduitEntity) level.getBlockEntity(source.east());
+            far = (CopperlineConduitEntity) level.getBlockEntity(sink.west());
+            ConduitTestEndpoint.place(level, source, 1, 1).receiver = outlet;
+            ConduitTestEndpoint.place(level, sink, 1, 1).receiver = intake;
+            limit = 0;
+            closed = false;
+            return;
+        }
         ConduitTestEndpoint.place(level, source, 1, 1).receiver = outlet;
         ConduitTestEndpoint.place(level, sink, 1, 1).receiver = intake;
         near = remote(source.east());
@@ -97,9 +121,9 @@ public final class SteamQuarryTransfer {
                 && level.getBlockEntity(far.getBlockPos()) == far;
     }
 
-    private boolean live() {
+    boolean live() {
         // A new attachment can replace a handler even on the same block entity.
-        return !closed && paired() && level.hasChunkAt(source) && level.hasChunkAt(sink)
+        return !closed && drive.accepts(this) && paired() && level.hasChunkAt(source) && level.hasChunkAt(sink)
                 && drive.getLevel() == level && !drive.isRemoved() && level.hasChunkAt(drive.getBlockPos())
                 && level.getBlockEntity(drive.getBlockPos()) == drive
                 && level.getCapability(Capabilities.FluidHandler.BLOCK, source, Direction.EAST) == outlet
@@ -107,11 +131,13 @@ public final class SteamQuarryTransfer {
     }
 
     void disconnect() {
+        boolean attached = live();
         closed = true;
-        if (paired()) RemotePair.connect(level, near, far, false);
+        if (attached) RemotePair.connect(level, near, far, false);
     }
 
     void limit(int maxPerCommit) { limit = Math.max(0, maxPerCommit); }
+    boolean receiving() { return receiving; }
     int received() { return received; }
     int attempts() { return attempts; }
     int lastOffer() { return lastOffer; }
@@ -119,6 +145,7 @@ public final class SteamQuarryTransfer {
     // ConduitTestEndpoint exposes a FluidTank. Project the actual balance instead of copying it into storage.
     private abstract class Port extends FluidTank {
         Port() { super(SteamReserve.CAPACITY, SteamQuarryTransfer::clean); }
+        SteamCheckpoint owner() { return drive.checkpoint(); }
         abstract int balance();
         @Override public int getFluidAmount() { return live() ? balance() : 0; }
         @Override public FluidStack getFluid() { return stack(getFluidAmount()); }
@@ -157,6 +184,7 @@ public final class SteamQuarryTransfer {
                 }
             });
             received += used;
+            if (used > 0) drive.recordPayment();
             return used;
         }
     }
@@ -171,7 +199,12 @@ public final class SteamQuarryTransfer {
             ticket = null;
             attempts++;
             lastOffer = request.getAmount();
-            return drive.fill(Math.min(lastOffer, limit));
+            receiving = true;
+            try {
+                return drive.fill(Math.min(lastOffer, limit));
+            } finally {
+                receiving = false;
+            }
         }
     }
 
