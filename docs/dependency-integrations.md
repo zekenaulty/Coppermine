@@ -32,7 +32,9 @@ The [placed-well tests](../coppermine/src/testmod/java/dev/zythis/coppermine/Con
 
 ## Arena defeat and Hunger (#767)
 
-In Minecraft 1.21.1, an empty-handed husk applies Hunger with itself as the source after the melee damage call returns. The arena has already intercepted death and may have discarded that husk. NeoForge 21.1.268 still passes the attacker to `MobEffectEvent.Applicable`. [MonsterArena](../coppermine/src/main/java/dev/zythis/coppermine/MonsterArena.java) refuses one matching application to the defeated player. Nothing is written into the travel receipt. On upgrade, run the [arenaHusk cases](../coppermine/src/testmod/java/dev/zythis/coppermine/MonsterArenaGameTests.java) to check source identity after discard, ordinary hits, interruption and later effects across blocked travel.
+[The pack lock](../pack.lock.json) pins Minecraft 1.21.1 and NeoForge 21.1.268. An empty-handed husk applies Hunger with itself as the source after melee damage returns. The arena has already intercepted death and may have discarded that husk. NeoForge still passes the attacker to `MobEffectEvent.Applicable`. [MonsterArena](../coppermine/src/main/java/dev/zythis/coppermine/MonsterArena.java) refuses one matching application to the defeated player. Nothing is written into the travel receipt.
+
+When either version changes, check that `Husk.doHurtTarget` still calls `addEffect` with the husk as source and that NeoForge still checks the application result before changing active effects. Run the [arenaHusk cases](../coppermine/src/testmod/java/dev/zythis/coppermine/MonsterArenaGameTests.java) and [replay the lethal and nonlethal controls](evidence/arena-defeat-767/README.md). Treat Hunger after defeat or its absence after voluntary exit as a regression.
 
 ## Audited Revision & Provenance
 
