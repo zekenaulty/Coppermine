@@ -3,6 +3,7 @@
 Every test works in a temporary folder: a small fake library, a bare repository standing in for GitHub, and the
 tool's state folder. Nothing touches the network, the real library or this checkout's refs.
 """
+import hashlib
 import json
 import os
 import random
@@ -91,6 +92,140 @@ class Fixture:
 
     def checkpoint(self):
         return json.loads((self.state / "checkpoint.json").read_text())
+
+
+class SnapshotChainTest(unittest.TestCase):
+    def setUp(self):
+        temp = tempfile.TemporaryDirectory()
+        self.addCleanup(temp.cleanup)
+        self.root = Path(temp.name)
+        for name in ca.ROOT_FILES:
+            (self.root / name).touch()
+        manifests = self.root / "manifest"
+        manifests.mkdir()
+        self.first = manifests / "snapshot-0001.json"
+        self.second = manifests / "snapshot-0002.json"
+
+        self.old = self.snapshot(1, {"states.json": b"{}", "derived.json": b"[]"})
+        self.new = self.snapshot(2, {"derived.json": b"[1]", "recolored.json": b"{}"})
+
+    def snapshot(self, number, contents):
+        files = []
+        for name, data in contents.items():
+            files.append(dict(path=name, size=len(data), sha256=hashlib.sha256(data).hexdigest()))
+            if number == 2:
+                (self.root / name).parent.mkdir(exist_ok=True, parents=True)
+                (self.root / name).write_bytes(data)
+        doc = dict(snapshot=number, files=files, snapshot_id=ca.snapshot_id(sorted(files, key=lambda r: r["path"])))
+        if number == 2:
+            doc["based_on"] = dict(snapshot=1, snapshot_id=self.old["snapshot_id"], changed=["states.json", *contents])
+        return doc
+
+    def check(self):
+        self.first.write_text(json.dumps(self.old))
+        self.second.write_text(json.dumps(self.new))
+        return "\n".join(ca.check_tree(self.root))
+
+    def test_only_the_latest_bytes_are_required_but_every_identity_is_checked(self):
+        self.assertEqual(self.check(), "")
+        # The original incremental imports used NUL where snapshot_id uses TAB.
+        data = "".join(f"{r['path']}\0{r['sha256']}\n" for r in sorted(self.old["files"], key=lambda r: r["path"]))
+        self.new["based_on"]["snapshot_id"] = self.old["snapshot_id"] = hashlib.sha256(data.encode()).hexdigest()
+        problems = self.check()
+        self.assertIn("snapshot-0001.json: its snapshot id", problems)
+        self.assertIn("snapshot-0002.json: wrong parent", problems)
+
+    def test_parent_and_exact_delta_are_required(self):
+        parent = self.new["based_on"]
+        for change in ({"snapshot": True}, {"snapshot": 0}, {"snapshot_id": "a" * 64}):
+            self.new["based_on"] = dict(parent, **change)
+            self.assertIn("wrong parent", self.check())
+        for changed in (None, ["derived.json"], list(ca.CONFIG_FILES) + ["states.json"], ["derived.json"] * 3,
+                        ["derived.json", "recolored.json", "../missing.json"]):
+            self.new["based_on"] = dict(parent, changed=changed)
+            self.assertIn("based_on.changed", self.check())
+        del self.new["based_on"]
+        self.assertIn("wrong parent", self.check())
+        self.old["based_on"] = parent
+        self.assertIn("cannot have a parent", self.check())
+
+    def test_history_cannot_hide_duplicate_or_unsafe_paths(self):
+        for name in ("states.json", "masters/../x.png", "masters/a\\b.png", "masters//x.png", "masters/x\t.png",
+                     "masters/CON.png", "masters/block/Aux.json", "masters/com1/x.png", "masters/private/x.png",
+                     "/x.png", "C:/x.png", ".git", "jobs/x.png", "fonts/extra.zip"):
+            with self.subTest(name=name):
+                self.old["files"].append(dict(self.old["files"][0], path=name))
+                self.assertIn("inventory path", self.check())
+                self.old["files"].pop()
+        for name in ("masters/x.png", "masters/X.png"):
+            self.new["files"].append(dict(self.old["files"][0], path=name))
+        self.assertIn("duplicate inventory path", self.check())
+
+    def test_bad_rows_and_stray_metadata_are_refused(self):
+        for field in ("source", "mtime_ns", "git_blob"):
+            self.old["files"][0][field] = "private"
+            self.assertIn("public inventory rows", self.check())
+            del self.old["files"][0][field]
+        for change in ({"size": False}, {"size": -1}, {"sha256": "short"}):
+            self.old["files"].append(dict(self.old["files"][0], path="masters/old.json", **change))
+            self.assertIn("invalid size or SHA-256", self.check())
+            self.old["files"].pop()
+        (self.second.parent / "snapshot-3.json").write_text("{}")
+        self.assertIn("expected snapshot-0003.json", self.check())
+        (self.root / ".git").write_bytes(b"unrelated data")
+        self.assertIn("invalid .git marker", self.check())
+
+    def test_fonts_and_notices_travel_together_even_in_earlier_snapshots(self):
+        for name in ("fonts/ZillaSlab-Bold.ttf", "fonts/ZillaSlab-OFL.txt"):
+            self.old = self.snapshot(1, {name: b"old"})
+            self.assertIn("snapshot-0001.json: ZillaSlab-Bold.ttf and ZillaSlab-OFL.txt", self.check())
+
+    def test_a_matching_digest_does_not_establish_the_font_licence(self):
+        face = font({14: "http://www.apache.org/licenses/LICENSE-2.0"})
+        apache = b"Apache License\nVersion 2.0\nTERMS AND CONDITIONS"
+        ofl = b"SIL OPEN FONT LICENSE Version 1.1"
+        for binary, text, expected in ((face, apache, ""), (face, ofl, "expected the Apache License"),
+                                       (font({14: "http://scripts.sil.org/OFL"}), apache, "font does not declare"),
+                                       (b"bad", apache, "unreadable font")):
+            self.new = self.snapshot(2, {"derived.json": b"[1]", "recolored.json": b"{}",
+                                         "fonts/NotoSerif-Bold.ttf": binary, "fonts/NotoSerif-LICENSE.txt": text})
+            problems = self.check()
+            if expected:
+                self.assertIn(expected, problems)
+            else:
+                self.assertEqual(problems, "")
+
+    def test_only_the_documented_asset_workflow_is_allowed_under_github(self):
+        workflows = self.root / ".github/workflows"
+        workflows.mkdir(parents=True)
+        (workflows / "assets.yml").touch()
+        self.assertEqual(self.check(), "")
+        (workflows / "other.yml").touch()
+        (workflows.parent / "receipt.json").touch()
+        problems = self.check()
+        self.assertIn(".github/workflows/other.yml: not in the manifest", problems)
+        self.assertIn(".github/receipt.json: name is on the deny list", problems)
+
+    def test_malformed_or_missing_manifest_is_a_check_failure(self):
+        self.new["snapshot"] = 3
+        self.assertIn("wrong snapshot number", self.check())
+        self.first.unlink()
+        self.assertIn("expected snapshot-0001.json", ca.check_tree(self.root)[0])
+        self.first.write_text('{"snapshot": 1, "snapshot": 1}')
+        self.assertIn("duplicate JSON field", ca.check_tree(self.root)[0])
+        self.first.write_text("{")
+        result = subprocess.run([sys.executable, str(SCRIPT), "check-tree", str(self.root)], capture_output=True)
+        self.assertEqual(result.returncode, ca.FAILED)
+        self.assertIn(b"snapshot-0001.json", result.stdout)
+
+    def test_a_link_is_not_an_inventory_or_an_asset(self):
+        self.assertEqual(self.check(), "")
+        actual = self.root / "derived.json"
+        try:
+            (self.root / "stray").symlink_to(actual)
+        except OSError as error:
+            self.skipTest(str(error))
+        self.assertIn("links", ca.check_tree(self.root)[0])
 
 
 class CanvasAssetsTest(unittest.TestCase):
@@ -348,6 +483,10 @@ class CanvasAssetsTest(unittest.TestCase):
         subprocess.run(["git", "-c", "core.autocrlf=true", "clone", "-q", "--branch", self.staging,
                         str(self.f.remote), str(clone)], check=True)
         self.assertEqual(ca.check_tree(clone), [])
+        linked = self.f.root / "linked"
+        subprocess.run(["git", "-C", str(clone), "worktree", "add", "-q", "--detach", str(linked), "HEAD"], check=True)
+        self.assertTrue((linked / ".git").is_file())
+        self.assertEqual(ca.check_tree(linked), [])
         (clone / "masters/minecraft/block/face_02.png").write_bytes(png(48, 48, 4321))
         (clone / "masters/minecraft/block/stray.png").write_bytes(png(4, 4, 1))
         (clone / "LICENSE-ART.md").unlink()
