@@ -1,0 +1,26 @@
+{
+ "action": "a70a4ca24249",
+ "game_time_after": 2899,
+ "game_time_before": 2897,
+ "image": "af-enabled.png",
+ "screen": {
+  "class": "dev.zythis.coppermine.client.ConduitScreen",
+  "height": 360,
+  "present": true,
+  "title": "Coppermine Conduit",
+  "width": 480
+ },
+ "step": "af-enabled",
+ "wall": "2026-12-28T04:36:28",
+ "window": {
+  "active": true,
+  "fullscreen": false,
+  "gui_height": 360,
+  "gui_scale": 2.0,
+  "gui_width": 480,
+  "height": 720,
+  "screen_height": 720,
+  "screen_width": 960,
+  "width": 960
+ }
+}

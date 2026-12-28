@@ -1,0 +1,58 @@
+[
+  [
+    "West \u00b7 Fluid Tank \u00b7 From block",
+    181,
+    126,
+    22,
+    20,
+    true
+  ],
+  [
+    "Extract: on",
+    368,
+    107,
+    92,
+    22,
+    true
+  ],
+  [
+    "Extract channel: white",
+    368,
+    131,
+    18,
+    18,
+    true
+  ],
+  [
+    "Extraction rate: 100 mB/t",
+    390,
+    131,
+    70,
+    18,
+    true
+  ],
+  [
+    "Extraction redstone rule: Without signal",
+    368,
+    152,
+    18,
+    18,
+    true
+  ],
+  [
+    "Extraction signal source: Direct",
+    388,
+    152,
+    18,
+    18,
+    true
+  ],
+  [
+    "Routing: round robin",
+    408,
+    152,
+    18,
+    18,
+    true
+  ]
+]

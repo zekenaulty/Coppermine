@@ -1,0 +1,26 @@
+{
+ "action": "1a6b10ce9fc2",
+ "game_time_after": 2142,
+ "game_time_before": 2141,
+ "image": "af-nearest.png",
+ "screen": {
+  "class": "dev.zythis.coppermine.client.ConduitScreen",
+  "height": 360,
+  "present": true,
+  "title": "Coppermine Conduit",
+  "width": 480
+ },
+ "step": "af-nearest",
+ "wall": "2026-12-28T04:35:02",
+ "window": {
+  "active": true,
+  "fullscreen": false,
+  "gui_height": 360,
+  "gui_scale": 2.0,
+  "gui_width": 480,
+  "height": 720,
+  "screen_height": 720,
+  "screen_width": 960,
+  "width": 960
+ }
+}
