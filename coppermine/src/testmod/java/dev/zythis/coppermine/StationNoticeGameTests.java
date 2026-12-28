@@ -65,7 +65,46 @@ public final class StationNoticeGameTests {
         int belt = held;
         var locked = told(p, () -> menu.clicked(belt, 0, ClickType.QUICK_MOVE, p));
         h.assertTrue(locked.equals(List.of(StationNotice.Kind.HELD_OPEN)) && p.getOffhandItem().is(BeltContent.BELT.get()), "moving the open belt: " + locked);
+        cappedGroupInPlacedTable(h);
         h.succeed();
+    }
+
+    private static void cappedGroupInPlacedTable(GameTestHelper h) {
+        var bench = new ProjectTableGameTests.Bench(h);
+        var p = bench.p;
+        var belt = new ItemStack(BeltContent.BELT.get());
+        BeltContent.identify(belt);
+        var data = BeltContent.read(belt);
+        data.putInt("Pages", 5);
+        var stock = BeltContent.storage(data, p.registryAccess());
+        int last = stock.size() - 1;
+        var sand = new ItemStack(Items.SAND);
+        int cap = stock.capacity(sand);
+        for (int left = cap - 2; left > 0; left -= 64)
+            h.assertTrue(stock.deposit(last, sand.copyWithCount(Math.min(left, 64)), false).isEmpty(), "belt setup");
+        BeltContent.saveStorage(belt, data, stock, p.registryAccess());
+        BeltCursorTransitionGameTests.wear(p, belt);
+        bench.table.depositDrawer(-1, sand.copyWithCount(64), false);
+        bench.table.depositDrawer(-1, sand.copyWithCount(6), false);
+        var menu = bench.open(p);
+        var panel = menu.playerInventory();
+        h.assertTrue(menu.clickMenuButton(p, StationPlayerInventory.BELT)
+            && menu.clickMenuButton(p, StationPlayerInventory.BELT_PAGE - 4), "select last Belt page");
+        var group = panel.beltSlot(last);
+        Runnable shift = () -> menu.clicked(ProjectTableMenu.drawerMenuSlot(0), 0, ClickType.QUICK_MOVE, p);
+        h.assertTrue(told(p, shift).isEmpty() && bench.table.countItem(Items.SAND) == 68
+            && panel.beltCount(group) == cap, "partial transfer must be silent");
+        h.assertTrue(told(p, () -> panel.beltRoom(sand)).isEmpty(), "a room probe sent a notice");
+        var refused = told(p, shift);
+        h.assertTrue(refused.equals(List.of(StationNotice.Kind.BELT_FULL)) && panel.beltPage() == 4
+            && panel.beltCount(group) == cap && bench.table.countItem(Items.SAND) == 68
+            && p.getInventory().countItem(Items.SAND) == 0 && menu.getCarried().isEmpty(), "group refusal " + refused);
+        menu.clicked(group.index, 0, ClickType.SWAP, p);
+        h.assertTrue(panel.beltCount(group) == cap - 64 && told(p, shift).isEmpty()
+            && panel.beltCount(group) == cap && bench.table.countItem(Items.SAND) == 4, "retry after freeing space");
+        h.assertTrue(menu.clickMenuButton(p, StationPlayerInventory.INVENTORY) && told(p, shift).isEmpty()
+            && bench.table.countItem(Items.SAND) == 0 && p.getInventory().countItem(Items.SAND) == 68
+            && panel.beltCount(group) == cap && menu.getCarried().isEmpty(), "selected bag destination");
     }
 
     @GameTest(template = "test_room", timeoutTicks = 20)
