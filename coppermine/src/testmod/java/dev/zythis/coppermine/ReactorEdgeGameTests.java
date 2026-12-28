@@ -99,8 +99,10 @@ public final class ReactorEdgeGameTests {
             observer(level, at.north());
             var core = reactor(level, at, lit);
             cold(h, at.east(), "setup");
+            core.setChanged();
+            cold(h, at.east(), "unchanged rack");
             h.assertTrue(!ticks.hasScheduledTick(at.west(), Blocks.COMPARATOR)
-                    && !ticks.hasScheduledTick(at.north(), Blocks.OBSERVER), "fixture already scheduled a signal");
+                    && !ticks.hasScheduledTick(at.north(), Blocks.OBSERVER), "unchanged output queued a signal");
             if (lit) core.deliver(0);
             else core.publish(24_000);
             cold(h, at.east(), "signal change");
@@ -111,6 +113,70 @@ public final class ReactorEdgeGameTests {
         } finally {
             for (var pos : new BlockPos[]{at.west(), at.west().below(), at.north(), at})
                 level.setBlock(pos, Blocks.AIR.defaultBlockState(), QUIET);
+        }
+        h.succeed();
+    }
+
+    @GameTest(template = "test_room", batch = BATCH)
+    public static void outwardReaderDoesNotProbeBeyondAnUnrelatedConductor(GameTestHelper h) {
+        var level = h.getLevel();
+        var end = edge(level, 845_646);
+        var at = end.west(3);
+        try {
+            comparator(level, end.west(), Direction.EAST, false);
+            level.setBlock(end, Blocks.STONE.defaultBlockState(), QUIET);
+            level.setBlock(at.east(), Blocks.STONE.defaultBlockState(), QUIET);
+            var core = reactor(level, at, true);
+            cold(h, end.east(), "outward setup");
+            core.deliver(0);
+            cold(h, end.east(), "outward reader");
+            h.assertTrue(!level.getBlockTicks().hasScheduledTick(end.west(), Blocks.COMPARATOR),
+                    "wrong-facing reader queued");
+        } finally {
+            for (var pos : new BlockPos[]{end.west(), end.west().below(), end, at.east(), at})
+                level.setBlock(pos, Blocks.AIR.defaultBlockState(), QUIET);
+        }
+        h.succeed();
+    }
+
+    @GameTest(template = "test_room", batch = BATCH)
+    public static void correctionChecksTheReturningComparatorAndCurrentPath(GameTestHelper h) {
+        var level = h.getLevel();
+        var edge = edge(level, 845_678);
+        var ticks = level.getBlockTicks();
+        var readers = new BlockPos[]{edge.east().north(5), edge.east().north(2), edge.east().south(), edge.east().south(4)};
+        var cores = new CompactReactorEntity[readers.length];
+        try {
+            for (int i = 0; i < readers.length; i++) {
+                var source = readers[i].west();
+                if (i == 3) {
+                    level.setBlock(source, Blocks.STONE.defaultBlockState(), QUIET);
+                    source = source.west();
+                }
+                cores[i] = reactor(level, source, true);
+                cores[i].deliver(0);
+            }
+            cold(h, edge.east(), "waiting for readers");
+            // Load the fixture explicitly and simulate the reminder reaching the head of the queue.
+            level.getChunk(edge.east());
+            level.setBlock(readers[3].west(), Blocks.AIR.defaultBlockState(), QUIET);
+            for (int i = 0; i < readers.length; i++) {
+                var reader = readers[i];
+                comparator(level, reader, i == 1 ? Direction.NORTH : Direction.WEST, i != 2);
+                h.assertTrue(!ticks.hasScheduledTick(reader, Blocks.COMPARATOR), "unexpected setup tick " + i);
+                cores[i].refreshOutput(level, Direction.EAST);
+                h.assertTrue(ticks.hasScheduledTick(reader, Blocks.COMPARATOR) == (i == 0),
+                        "only the stale, facing reader should get a tick, case " + i);
+            }
+        } finally {
+            for (var reader : readers) {
+                if (level.hasChunkAt(reader)) {
+                    level.setBlock(reader, Blocks.AIR.defaultBlockState(), QUIET);
+                    level.setBlock(reader.below(), Blocks.AIR.defaultBlockState(), QUIET);
+                }
+                level.setBlock(reader.west(), Blocks.AIR.defaultBlockState(), QUIET);
+                level.setBlock(reader.west(2), Blocks.AIR.defaultBlockState(), QUIET);
+            }
         }
         h.succeed();
     }
