@@ -277,6 +277,10 @@ class Sources:
         return slots, data.get("elements", elements)
 
     def textures_of_model(self, model):
+        return {t for t in self.sprites_of_model(model) if self.has(t)}
+
+    def sprites_of_model(self, model):
+        """Names referenced by a model, including atlas sprites without a standalone PNG."""
         slots, elements = self.model_textures(model)
 
         def settle(value, depth=0):
@@ -289,7 +293,7 @@ class Sources:
         for value in values:
             if isinstance(value, str) and not value.startswith("#"):
                 found.add(value if ":" in value else "minecraft:" + value)
-        return {t for t in found if self.has(t)}
+        return found
 
     def regions(self, texture):
         """The rectangles of a texture that its namespace's models sample, from their elements' face UVs, as
