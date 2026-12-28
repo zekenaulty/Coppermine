@@ -225,7 +225,32 @@ public final class HomeMoveGameTests {
                 && original.equals(registry.get(owner, wilds)) && states(level, min, top).equals(before)
                 && player.position().equals(inset), "move ignored the exterior lid or changed the base: " + failure);
 
-        // Removing only the shulker permits a retry even though the entrance remains blocked.
+        // Both entrance cells are air, but the open lid also intersects the centered fallback.
+        registry.setArrival(owner, wilds, origin.east(2));
+        var besideLid = registry.get(owner, wilds);
+        var entrance = target.east(2);
+        var centered = player.getBoundingBox().move(Vec3.atBottomCenterOf(entrance).subtract(player.position()));
+        h.assertTrue(besideLid.pos().equals(origin.east(2)) && HubContent.safeHome(level, entrance)
+                && HubContent.safeHome(level, besideLid.pos()) && !level.noBlockCollision(player, centered),
+            "open lid should reach the centered body across clear entrance cells");
+        failure = HomeRelocation.move(level, owner, origin, min, max, target, null, player);
+        h.assertTrue(failure.orElse("").contains("both blocked") && !Files.exists(file)
+                && besideLid.equals(registry.get(owner, wilds)) && states(level, min, top).equals(before)
+                && player.position().equals(inset) && spawn.equals(player.getRespawnPosition()),
+            "move missed the centered obstruction or changed the sites: " + failure + ", undo=" + Files.exists(file));
+        box.triggerEvent(1, 0);
+        for (int tick = 0; tick < 10; tick++) ShulkerBoxBlockEntity.tick(level, boxPos, boxState, box);
+        h.assertTrue(level.noBlockCollision(player, centered) && level.noBlockCollision(player, body),
+            "closing only the lid should clear both positions");
+        failure = HomeRelocation.move(level, owner, origin, min, max, target, null, player);
+        h.assertTrue(failure.isEmpty() && registry.get(owner, wilds).pos().equals(entrance),
+            "could not retry after closing only the lid: " + failure);
+        failure = HomeRelocation.revert(level, owner, player);
+        h.assertTrue(failure.isEmpty() && !Files.exists(file) && states(level, min, top).equals(before),
+            "could not restore the closed-lid control: " + failure);
+        registry.setArrival(owner, wilds, original.pos());
+
+        // A clear offset still permits a move even though the entrance remains blocked.
         level.removeBlock(boxPos, false);
         failure = HomeRelocation.move(level, owner, origin, min, max, target, null, player);
         h.assertTrue(failure.isEmpty(), "clear offset could not retry the move: " + failure);

@@ -49,6 +49,7 @@ import net.minecraft.world.level.chunk.LevelChunk;
 import net.minecraft.world.level.material.FluidState;
 import net.minecraft.world.level.storage.LevelResource;
 import net.minecraft.world.phys.AABB;
+import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.phys.shapes.BooleanOp;
 import net.minecraft.world.phys.shapes.EntityCollisionContext;
 import net.minecraft.world.phys.shapes.Shapes;
@@ -553,8 +554,12 @@ final class HomeRelocation {
         var shift = undo ? BlockPos.ZERO.subtract(record.shift) : record.shift;
         var blocks = new SwappedBlocks(level, record, undo ? record.min : record.targetMin(),
             undo ? record.targetMin() : record.min);
+        var body = player.getBoundingBox();
+        if (!blocks.obstructed(player, body.move(shift))) return Optional.empty();
+        // A neighboring shape can reach into the centered arrival even when both entrance cells are clear.
         var entrance = undo ? record.home : record.home.offset(record.shift);
-        if (blocks.obstructed(player, player.getBoundingBox().move(shift)) && !HubContent.safeHome(blocks, entrance))
+        var centered = body.move(Vec3.atBottomCenterOf(entrance).subtract(player.position()));
+        if (!HubContent.safeHome(blocks, entrance) || blocks.obstructed(player, centered))
             return Optional.of("your landing and home entrance are both blocked. Stand somewhere clear and try again");
         return Optional.empty();
     }
