@@ -1,0 +1,59 @@
+{
+  "asset": "minecraft:entity/slime/magmacube",
+  "name": "Magmacube",
+  "family": "creatures.monsters",
+  "materials": [
+    "netherrack",
+    "organic"
+  ],
+  "identity": "A squat magma cube, read as a stacked, squarish monster with several horizontal body bands and a glowing inner core that only shows through the middle opening. Its silhouette stays blocky and compressed, with the dark outer shell wrapping the body and the bright lava center appearing as the state cue.",
+  "art_direction": {
+    "composition": "Paint the creature as stacked boxy segments with a dark crusted shell and one molten interior pocket. Keep the blackish outer faces heavy and the hot core centered in the cut-open band, with no extra limbs or features.",
+    "palette": "Near-black charred reds for the shell, with a small ember range inside from deep orange to bright gold. Keep the glow localized and the rest subdued, matte, and soot-dark.",
+    "details": "The outer skin should feel like cracked volcanic crust with broad dark planes and only faint red-brown variation. The interior opening is a jagged lava cavity with a few bright specks and a stronger warm rim, but no smoke or dripping.",
+    "character": "Bulky, furnace-hot, and slightly menacing, like a living coal seam compressed into a cube stack.",
+    "readability": "Preserve the layered banded body and the single visible molten opening as the main state cue.",
+    "surface": "Use chunky angular facets and heavy inked overlaps on the shell, with softer luminous paint inside the cavity."
+  },
+  "preserve": [
+    "Stacked cube-like body with multiple horizontal segments",
+    "Dark outer shell covering nearly all visible faces",
+    "Single central molten interior opening on the middle band",
+    "Blocky, compact silhouette with no added appendages"
+  ],
+  "avoid": [
+    "A round or amorphous slime shape",
+    "Extra eyes, mouths, horns, or limbs",
+    "Large flames, smoke, or dripping lava outside the body",
+    "Bright surface markings that would break the dark crusted read"
+  ],
+  "faces": {
+    "minecraft:entity/slime/magmacube": {
+      "part": "upper shell band",
+      "direction": "A nearly solid dark crusted face in deep netherrack reds and blackened maroon, with slightly mottled panels and a few darker seams; no opening or glow. By part: cube0: Upper body band, a solid dark volcanic shell panel with matte black-red crust and no opening; cube1: Second upper band, another opaque shell tier in the same charred red-black palette; cube4: Middle body band, a dark shell frame that helps hold the creature's central opening in place; cube5: Lower middle band, a solid molten-rock crust panel with heavy shadow and faint red-brown variation; cube6: Lower band, another dark shell layer continuing the stacked cube silhouette; cube7: Lowest front band, a compact charred plate that finishes the body with no glow; cube2: Side band, a dark lateral shell face with soot-black and maroon volcanic shading; inside cube: The inner lava core visible through the middle opening, bright orange to gold with an ember-hot rim; cube3: Rear band, a final dark shell plate that keeps the creature's blocky, layered mass intact."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "f7642296bce4a6e8340253a641d8c37b084382917187153859d704cf29e8ea6f",
+    "suggested_materials": [
+      "magma"
+    ],
+    "generated": {
+      "family": "e5f8ce66c0d19993ab67e25ae679d3c9b92c2316490b7370b577fd016e8489f1",
+      "materials": "016ae826e643c0e656d9161f168a4c7aadd7c109e0be074db3ffd2f3779df459",
+      "identity": "44e6e5ee325673733d42e9ef209391a588f4c6f0f91001d64bb28c997954a152",
+      "art_direction": "743cc363574851cbe549145795667592648f221825cd476d5a439c6962a614f7",
+      "preserve": "b4cfb8af97ecefa5bc5e5be9dd8b06f753a648fb74f3077333aae401b818cddf",
+      "avoid": "31881e33272aabd0fb7a1b551dbf871166ae6263c424b0728d4be5e995986de3",
+      "faces": "4ecad889da2930cb9ad8ade0c4063abb3fa2be701b4ff5935401c50080ece3e8",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

@@ -1,0 +1,59 @@
+{
+  "asset": "coppermine:item/bronze_cartridge",
+  "name": "Bronze Cartridge",
+  "family": "items.materials",
+  "materials": [
+    "brass",
+    "forged_iron"
+  ],
+  "identity": "A single bronze cartridge, shown as a compact rounded brass-and-metal shell with a domed top and a darker crimped lower body. It reads as a small ammunition component, centered in the sprite and isolated on transparency.",
+  "art_direction": {
+    "composition": "Keep the object as one squat cylindrical cartridge with a bright bronze upper body, a lighter cap-like highlight on top, and a dark iron-grey lower rim and base hardware. Preserve the simple front-facing inventory silhouette and the small protruding side tabs that make it feel mechanically crimped.",
+    "palette": "Warm bronze, honey-gold highlights, muted brown shadows, and charcoal iron-grey at the base, with a tiny pale highlight at the top.",
+    "details": "Paint the upper shell as smooth bronze with faceted comic-style shading and a soft highlight band across the crown. The lower section should be darker and more engineered, with compact claw-like feet or tabs implied by the outline rather than extra openings or seams.",
+    "character": "Sturdy, industrial, and slightly old-fashioned, like a carefully machined cartridge from a frontier workshop.",
+    "rendering": "Use crisp contour lines and chunky shadow shapes, but keep the overall form clean and legible at item-icon scale.",
+    "surface": "Give the bronze a hand-polished sheen with subtle tonal variation, not a mirror finish."
+  },
+  "preserve": [
+    "Single compact cartridge silhouette.",
+    "Rounded bronze top over a darker lower body.",
+    "Small side protrusions/feet visible around the base.",
+    "No visible hole, nozzle, or extra opening added."
+  ],
+  "avoid": [
+    "Do not make it look like a bottle, shell casing with an open mouth, or a cylindrical canister.",
+    "Do not add text, stamps, or decorative engraving not present in the sprite."
+  ],
+  "faces": {
+    "coppermine:item/bronze_cartridge": {
+      "part": "The whole item icon: a domed bronze cartridge body with a darker lower band and small base protrusions around the bottom edge.",
+      "direction": "Front-on inventory view; show the upper bronze shell, the top highlight cap, and the dark iron-grey lower hardware in the same compact layout."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The exact purpose of the lower dark protrusions is ambiguous; treat them as part of the cartridge hardware rather than separate legs or a stand."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "a3f0eb37c7e3c8f8629005204bbca86cda1353734e046140afb7db400c4867cc",
+    "suggested_materials": [
+      "bronze"
+    ],
+    "generated": {
+      "family": "e88d53dd0f2c744db39f1e1f78b4f431256ef1acdae1b6a531a5ed8beca21e29",
+      "materials": "837f10184c74330d7f13c2d164cc98c61c1ff1714f04fce434a7c1ca9ab13c6d",
+      "identity": "6ddafac8d0998c00614dd882b9eb942d69fe2055efb8ec1b3d5f58edf3ef8603",
+      "art_direction": "2089c5f5fe9c7db58060d0fa504d83dc7a75f8aa3c4a64ef22dd3e5a4ed1b3ce",
+      "preserve": "4192884d19d126c9eaa264e1a4e9148c21ae809ba624fddee10ce2dfcc13360e",
+      "avoid": "efa47956508ee49ed69ed3b311d7943135694cacf53f982b098f83e184deb7ac",
+      "faces": "63234001666947507833c5ee199abbea728fec765fae5050ab7a24efe9a82f9e",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "3e920e44bdfb5597a435e016e92e0acfa4119e7ea24c849906c8a496e9639253"
+    }
+  }
+}

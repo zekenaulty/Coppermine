@@ -1,0 +1,53 @@
+{
+  "asset": "minecraft:block/jungle_leaves",
+  "name": "Jungle Leaves",
+  "family": "flora.leaves",
+  "materials": [
+    "foliage"
+  ],
+  "identity": "A block of dense jungle leaves, read as a single repeating canopy texture that wraps all six faces of the cube. The sprite is an opaque leaf mass with irregular gaps and scattered lighter leaf clusters, not a branchy canopy or vine mat.",
+  "art_direction": {
+    "composition": "Build a busy overlapping leaf field with small clustered shapes and dark voids between them, keeping the texture evenly tileable across the cube. Preserve the strong scattered pattern and the chunky leaf silhouettes, but reinterpret them with Copper & Canvas's crisp ink edges and hand-painted depth.",
+    "palette": "Deep jungle greens with a few warmer yellow-green highlights and muted shadowed greens, set against a dark interior void. Keep the overall value range lively but natural, with no bright flowers or bark tones.",
+    "details": "Make the leaf clusters feel layered and slightly angular, with soft lighter upper facets and darker undersides where leaves overlap. Leave some open gaps so the block reads as breathable foliage rather than a solid green slab.",
+    "character": "Thick tropical canopy foliage, compact and slightly wild, with a warm humid feel and a little more golden light in the highlights than temperate leaves.",
+    "tiling": "Repeat cleanly and evenly in all directions so the mass can tile without obvious seams.",
+    "surface": "Use small clustered leaf shapes rather than a single painted silhouette, and keep the gaps irregular and readable."
+  },
+  "preserve": [
+    "It is a leaves block that covers a full cube.",
+    "The sprite is alpha-cut with empty spaces between leaf clusters.",
+    "The overall layout is a scattered repeating foliage pattern, not a framed object or a branch model."
+  ],
+  "avoid": [
+    "Do not add branches, trunks, flowers, fruit, or vines.",
+    "Do not turn it into a flat solid green square or a patterned cloth."
+  ],
+  "faces": {
+    "minecraft:block/jungle_leaves": {
+      "part": "full cube foliage sheet",
+      "direction": "A dense all-over leaf canopy with scattered overlapping leaf clusters, dark gaps, and a few lighter yellow-green leaf patches spread through the field. The sprite is cut out by transparency and shows no wood, fruit, or branch structure."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "c134ad1126954dc7a6c19fd92d7a030eb3d0094ed052b4baee41c11acaa0d311",
+    "suggested_materials": [],
+    "generated": {
+      "family": "ed49d1394511895c8dbce720082c3183dcbde63ee6d1827c24ba986053d3e641",
+      "materials": "3076deba36708a4efa1601fe6b49466921b336d40ebcf2218c8b864a354719a3",
+      "identity": "7c8e06537d764ef278e2eaa876c620bdb0474195b5b2684d78f0fbfe911748f7",
+      "art_direction": "2f72368d5819b6254ed1dce20d90c7145c549cd3deb8a258b161834daa2cbe95",
+      "preserve": "d48638b083823c24332be7438e01e9e02cae1fa880616e22d6fe97d23a528408",
+      "avoid": "83ce70b48c7e2afe98f247883a9a1a5d9e8df071c36eea0b2a6dd91b69a2e90c",
+      "faces": "3b04645642792a33e0b4d8953d8e7394558adb67239b7ca6af2f089aa8652703",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

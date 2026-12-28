@@ -1,0 +1,56 @@
+{
+  "asset": "minecraft:item/cooked_rabbit",
+  "name": "Cooked Rabbit",
+  "family": "items.food",
+  "materials": [
+    "organic"
+  ],
+  "identity": "A cooked rabbit meat item seen as a small whole roasted carcass, compact and irregular with a rounded body, a short leg or forelimb dangling at the lower left, and darker browned extremities. It reads as a single inventory icon with no container, bone props, or extra garnish.",
+  "art_direction": {
+    "composition": "Paint it as a plump roasted rabbit chunk with soft uneven contours, a pale cooked center, and deeper browned edges and joints. Keep the silhouette chunky and asymmetrical so the rabbit shape stays instantly readable at icon scale.",
+    "palette": "Warm cooked tan, pale beige meat, toasted brown crust, and a few darker caramel shadows. Keep the lighting even and appetising, with gentle contrast rather than glossy shine.",
+    "details": "Use soft browned patches to suggest roasted skin and muscle fibers, with a lighter underside and a darker tail-end mass. The lower-left limb should remain a distinct small protrusion, while the rest stays as a compact meat form with no visible bone or eyes.",
+    "character": "Plain, hearty, and rustic, like a simple cooked ration from a frontier kitchen. It should feel handmade and nourishing rather than stylised or cute.",
+    "shading": "Group shadows into a few bold contact shapes under overlaps and at the lower edge, leaving broad calm planes on the meat.",
+    "surface": "Add subtle cooked texture with small tonal shifts and soft edge-darkening, but no crisp skin pattern or grill marks."
+  },
+  "preserve": [
+    "Single cooked rabbit item silhouette.",
+    "Rounded main body with one small leg-like protrusion at the lower left.",
+    "Darker browned ends and underside, lighter center meat mass.",
+    "No added plate, bone rack, garnish, or sauce.",
+    "Transparent background outside the item shape."
+  ],
+  "avoid": [
+    "Making it look like a steak, cutlet, or skewer.",
+    "Adding visible bones, teeth, eyes, or a whole head shape.",
+    "Using glossy glaze, sauce drips, or strong grill striping."
+  ],
+  "faces": {
+    "minecraft:item/cooked_rabbit": {
+      "part": "inventory icon",
+      "direction": "A compact roasted rabbit body with a pale cooked center, browned outer flesh, and a small dangling limb at the lower left. The sprite shows a single food item on a transparent background, with no separate props or openings."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "d090e9a018a6bd35d2805fb59cc5d981fada5038687cb39786b2b7da1b910de3",
+    "suggested_materials": [],
+    "generated": {
+      "family": "eb328c80b2b4dc64099bf4dd055eb8b728ef6b2b590117e117bea7673a0a96d1",
+      "materials": "2ad15e2361d7e15e21eea0c46223c7ed112e77afa6196affed26e0d8bd363dc7",
+      "identity": "95f6195da1bf3b2f2707973510abbdcfde4b6d58eea4f99ea7c2d995af715acf",
+      "art_direction": "317ade154db86c2853bf07de122f93904e0c18d8093c901b0ce1fc8b8c1a5858",
+      "preserve": "5666ebc139b44cb88a68f5cea315be22eabdf410b35d396bb76827870f0c287d",
+      "avoid": "38fa35e3ebd0d5d8a04d447c02618dfaa889235961d8c13c5bde8efc2ed6d527",
+      "faces": "07e60eb5620e29ca4e7718840349a8c9c37fa2261dd69b83320df06273634657",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

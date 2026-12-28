@@ -1,0 +1,57 @@
+{
+  "asset": "minecraft:block/cyan_concrete_powder",
+  "name": "Cyan Concrete Powder",
+  "family": "terrain.loose",
+  "materials": [
+    "fired_clay",
+    "sand"
+  ],
+  "identity": "A loose block of cyan concrete powder, shown as a full square sprite with no openings, fittings, or internal parts. It reads as a compact granular material rather than a solid stone block, with the whole face occupied by the substance.",
+  "art_direction": {
+    "composition": "Keep the sprite as a flat, evenly lit square filled edge to edge with a softly mottled powder surface. Use blocky tonal patches and subtle grain variation to suggest packed dust without any motif, border, or landmark.",
+    "palette": "Bright cyan through teal and blue-green, with slightly darker cyan shadows and a few lighter aqua planes for hand-painted variation.",
+    "details": "Paint it as a matte, dry powder surface with small irregular clumps and soft granular transitions, not as a smooth slab. The texture should feel compacted and weighty, with no cracks, seams, symbols, or visible construction.",
+    "character": "Calm, mineral and chalky, with a clean game-ready read at a glance and a lightly handmade pigment feel.",
+    "surface_rhythm": "Use broad, quiet patches broken by small angular grain changes so the block does not become noisy when tiled.",
+    "shadowing": "Keep shadows minimal and local, grouped into only a few subtle shapes to preserve the flat, orthographic look."
+  },
+  "preserve": [
+    "A single full block texture with no holes, openings, or attached parts.",
+    "The powdery, loose-material read of the block rather than a hard masonry surface.",
+    "The cyan overall hue and the square, evenly filled sprite silhouette."
+  ],
+  "avoid": [
+    "Board lines, stone joints, metal fittings, or any crafted-looking hardware.",
+    "Any repeating decorative motif, emblem, or visible pattern that would dominate the tile.",
+    "Glassy shine or wet-looking highlights that would make it read as another material."
+  ],
+  "faces": {
+    "minecraft:block/cyan_concrete_powder": {
+      "part": "full block face",
+      "direction": "A square field of packed cyan powder with softly varied grain, blocky tonal patches, and no openings or hardware."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "22aa3570054c23828a747b47d21b68e3276bd75738682161facc6ab159b6eb20",
+    "suggested_materials": [
+      "chalky mineral dust"
+    ],
+    "generated": {
+      "family": "8286e2a1587a554bc0fc9477ad9ddddde38f352a944f5da646a25959131d71c7",
+      "materials": "e13db366f25580206f03b68604eab77295e0029cad168909bdeb8bde06102b2c",
+      "identity": "d09daebb56101629d2ea5384f207ac9cd13c20aabc7cb03958b446c7d2a04d2d",
+      "art_direction": "fb3874df7b208d4e38d00cc97fcb905d7b69dccf3df285b65587f0a4edc6e929",
+      "preserve": "75e8cbd84e624850abfd911b00c82b1ec16feed88ddba67d9736def8f676dfa2",
+      "avoid": "7949819f6dc73e010b42fc6ab5c9957ea2a9af2e5bd2ec51dfc1ad6e1be6f285",
+      "faces": "548004973e809c10adea4281cee66ed7ce6f3629c45b9c2108b2631d5b34af81",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

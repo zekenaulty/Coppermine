@@ -1,0 +1,61 @@
+{
+  "asset": "coppermine:block/conduit_window_span",
+  "name": "Conduit Window Span",
+  "family": "architecture.glass",
+  "materials": [
+    "glass",
+    "copper"
+  ],
+  "identity": "A tall, narrow glowing window span with a bright magenta core and amber-orange side bands, reading as a conduit-like vertical inlaid panel rather than a solid block. It is a simple flat opening/insert shape with no visible frame hardware, markings, or extra fittings.",
+  "art_direction": {
+    "composition": "Keep the sprite as a single centered vertical panel, with the warm side margins and the luminous inner field staying clearly separated. Preserve the tiny pale highlight patch near the upper-left area as the only distinct interruption in the glow.",
+    "palette": "Hot magenta and pink for the body, with saturated orange-amber edges and a tiny pale cream accent; overall bright, jewel-like, and electric. Shadows should be minimal, using soft color steps rather than dark contrast.",
+    "details": "Paint the center as a smooth translucent glow with a slightly brighter inner column and softer edges toward the sides. The left-side pale fleck should remain small and isolated, like a sharp reflection or conduit glint, not a larger symbol or opening.",
+    "character": "Elegant and arcane, like a powered glass span lit from within by a steady conduit current. It should feel refined, luminous, and slightly mechanical without becoming ornate.",
+    "surface": "Use clean flat color fields with subtle hand-painted variation, letting the glow feel even but not airbrushed.",
+    "edges": "Strengthen the outer borders with warm orange tones so the panel reads as framed or set into a copper structure, while keeping the form flat."
+  },
+  "preserve": [
+    "Vertical 16x16 span silhouette.",
+    "Bright central magenta/pink field.",
+    "Warm orange bands at both outer sides.",
+    "Small pale highlight patch in the upper-left interior area.",
+    "No added text, symbols, hinges, or extra openings."
+  ],
+  "avoid": [
+    "Any perspective or 3D depth.",
+    "Grids, repeated tiles, or ornamental filigree.",
+    "Dark framing that would make it read as a solid door or machine casing."
+  ],
+  "faces": {
+    "coppermine:block/conduit_window_span": {
+      "part": "the full vertical window span",
+      "direction": "all faces combined in one flat atlas texture, with the central field, side bands, and tiny upper-left glint arranged exactly as shown"
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "Whether the bright center represents glass, energy, or an emissive insert; keep it visually clear but noncommittal."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "d761a1a78693fb209172bb8fd841e006b434ecaed5f37eed824b9c3c73d687d5",
+    "suggested_materials": [
+      "glow_glass"
+    ],
+    "generated": {
+      "family": "cc20a6dcfbb432f6504c36539d8bfe6c7d03d23ca59cd7e1058c89ab0bcef9ae",
+      "materials": "7f91a3f10a7a169f18f894486bdaeeb8bbda61c3fb0499ed18906f6177659dd2",
+      "identity": "11864a1cfa3a09f58bfe756dddbc470976a50b7aa69b285cff48733293cc2b0f",
+      "art_direction": "4b2c8f48276ffa298ef7ad369db928d11b0e934bda273fd39f6755855e06b98f",
+      "preserve": "3c22b210063e829ec2ba89b750c13e9e37a49adbe178616984bb38dfd39b7ca7",
+      "avoid": "9f2c373192884209cc01c1ad44dfa8250d0734bdce4bcf593926a62b5ed8a99d",
+      "faces": "3c56cfe80a39633b0034fe8e9e585f64c1223b7df46c34a9bad66cc4f60e4660",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "2f6cfc63ab8902d34c992c93b44bcb6643546c527203dbdad0fa71397f347616"
+    }
+  }
+}

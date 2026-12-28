@@ -1,0 +1,57 @@
+{
+  "asset": "minecraft:item/light_gray_dye",
+  "name": "Light Gray Dye",
+  "family": "items.materials",
+  "materials": [
+    "stone",
+    "paper"
+  ],
+  "identity": "A small pinch-shaped pile of light gray dye, read as a loose powder or crushed pigment chunk for an inventory icon. Its silhouette is an irregular rounded mound with a few angular lobes and no container or handle.",
+  "art_direction": {
+    "composition": "Paint it as a compact, softly faceted pigment heap with several overlapping clumps and stepped edges, keeping the object centered and isolated on transparency. Let the forms feel hand-placed and slightly uneven, like powdered mineral pressed into a tidy icon shape.",
+    "palette": "Use pale light gray with cooler lavender-gray shadows and a few darker slate-gray accents for depth. Keep the overall value range soft and muted, with only small, crisp highlight planes.",
+    "details": "Show the dye as a single clustered mass with a broken, chalky surface and a few darker seams between clumps. The icon should read instantly as dye or pigment, not as a tool, crystal, or food.",
+    "character": "Dry, powdery, and utilitarian, with a quiet mineral look rather than a glossy one. It should feel like a small crafting ingredient from a workshop shelf.",
+    "shading": "Group the shadows into one or two compact shapes tucked under the overhangs, leaving most of the surface flat and calm.",
+    "edges": "Use slightly sharper facets on the upper ridges and softer rounded contours on the lower body so the pile feels organic but controlled."
+  },
+  "preserve": [
+    "Single inventory item silhouette with no added parts or container.",
+    "Irregular clustered mound shape with the larger bulk leaning to the lower right and a smaller raised protrusion toward the upper left.",
+    "Light gray body with darker gray internal shading and a transparent background."
+  ],
+  "avoid": [
+    "Any bottle, pouch, or hand-held applicator.",
+    "Bright white highlights or metallic shine.",
+    "Text, label shapes, or decorative symbols."
+  ],
+  "faces": {
+    "minecraft:item/light_gray_dye": {
+      "part": "entire dye pile",
+      "direction": "A compact irregular mound of pale gray pigment clumps, with stepped overlapping plates and a few darker seams; no opening, glass, or fire."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "f813dbf4a3247251124aa1fa3be234913ae5cf33c395e7f6aeb6078b7946a7cc",
+    "suggested_materials": [
+      "chalk"
+    ],
+    "generated": {
+      "family": "e88d53dd0f2c744db39f1e1f78b4f431256ef1acdae1b6a531a5ed8beca21e29",
+      "materials": "9afaeff123b9efb73eece8c2d20cf3c254576ef4a957a178cf42f452ec89f0fb",
+      "identity": "66a647e34f3e394859e278c0f996aa7dbfe33e3ed70cd693a070686a3539cf64",
+      "art_direction": "ad458f03543c2ec9e58cf7af95d2624cf71e860b73f7fb5d409e2ea9a6b5339a",
+      "preserve": "bd10176b44f62eb067a57aefcf181b9c4c0c60a437cc66c6bfe955fb210a48c5",
+      "avoid": "1432c883b25e2a89dbad92f0b5f9692a4cf610eca0710f36b20e368179081706",
+      "faces": "863bc0d8ea9fbecae5b730e2acd28c922415c657c5bc5e86db1744d2e2ad3ea5",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

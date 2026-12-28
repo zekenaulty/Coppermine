@@ -1,0 +1,57 @@
+{
+  "asset": "minecraft:entity/dolphin",
+  "name": "Dolphin",
+  "family": "creatures.beasts",
+  "materials": [
+    "skin"
+  ],
+  "identity": "A sleek dolphin skin with a blunt rounded head, long tapered body, thin side fins, a small dorsal fin, and a broad split tail fin. The face layout must keep the head front, body torso, nose tip, tail section, and separate left/right fins exactly where the creature model expects them.",
+  "art_direction": {
+    "composition": "Paint it as a streamlined marine hide with smooth form shading and crisp edge contours, preserving the compact, aerodynamic silhouette and the narrow fin shapes. Keep the head, body, nose, tail, and fins clearly separated by the model's seams, with gentle highlights on the upper planes and deeper blue-grey shadows under the belly and fin undersides.",
+    "palette": "Cool aquatic blue-grey skin with pale icy highlights, softened teal midtones, and darker slate-blue shading in recesses. Use clean, luminous planes rather than mottled speckling, with the brighter tones concentrated along the back and upper face.",
+    "details": "The head should read as rounded and streamlined with a short blunt snout and small dark eye placement, the body as a smooth cylindrical mass, and the tail as a narrow taper leading into the broad tail fin. Keep the dorsal fin small and upright, the side fins thin and slightly swept back, and use only subtle seam shading to suggest muscle and wet sheen.",
+    "character": "Elegant, swift, and serene, with a cool glassy marine presence rather than a cartoony or bulky one. The finish should feel polished and agile, like a precise naturalist plate translated into voxel texture.",
+    "surface_finish": "Use broad, clean highlights and restrained shadows to suggest a slick wet surface without adding bubbles, foam, or splash marks.",
+    "readability": "Maintain strong contrast between the pale top planes and darker lower planes so the dolphin reads clearly at a distance."
+  },
+  "preserve": [
+    "The creature is a dolphin.",
+    "Keep the head, body, back fin, nose, tail, tail fin, and paired side fins in their original positions.",
+    "Preserve the streamlined silhouette and the pointed nose-to-tail flow.",
+    "Keep each model box fully painted with no empty areas."
+  ],
+  "avoid": [
+    "Do not add extra fins, teeth, straps, harnesses, scars, or markings.",
+    "Do not change the creature into a shark, whale, or fish with a different body plan.",
+    "Do not introduce armor, clothing, or block-like mechanical parts."
+  ],
+  "faces": {
+    "minecraft:entity/dolphin": {
+      "part": "head",
+      "direction": "Rounded front head with pale blue-grey upper planes, a darker lower cheek and jaw, and soft seam shading around the muzzle and eye area; the head is fully painted and reads as smooth marine skin. By part: head: Rounded dolphin head with a short blunt snout, small eye placement, and smooth pale blue-grey skin; body: Long streamlined torso with gentle shading and a sleek aquatic form; back fin: Small dorsal fin rising from the back as a narrow blue-grey ridge; nose: Short front snout piece with a blunt taper and clean, smooth skin; tail: Tapered tail stalk leading into the fluke, shaped as a narrow muscular extension; tail fin: Wide split tail fluke with two broad lobes, fully painted in cool blue-grey tones; left fin + right fin: Matched side fins, thin and swept back, with pale tops and darker undersides."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "a82a22bc39deb1a4faf824b02866a762e1585126f7d00e7440587ed05b79d541",
+    "suggested_materials": [
+      "wet_skin"
+    ],
+    "generated": {
+      "family": "a4d1af5678d290dd9740c18ac9340239288fc545c1303b06f291c5569d5febd5",
+      "materials": "d1d5235f42ff53844612aa045e14c96e88a6d782ae06ac0612bb68a453030335",
+      "identity": "a7fd13b0fd674fa4afbcbe943b530c78f0781c2d0a937389c412973c17861fa2",
+      "art_direction": "bc267819bbb0479b872c4be744acfabf85f51a39d95d56898ea0451adb0e8f62",
+      "preserve": "f86be7257fe86836222b3c09ce686b337229775c5d7d74e9f1c7c33fad2e9737",
+      "avoid": "cea29a37e3f5b12af2f5fcc14a24705a3c40bfe4734ad5a61e268c06fcda36e2",
+      "faces": "427922b1d768ffeb81432e317853da91473e83f7bcdfb132d878c07d6ef5b64a",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

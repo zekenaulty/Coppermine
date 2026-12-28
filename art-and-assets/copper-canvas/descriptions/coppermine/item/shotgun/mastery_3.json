@@ -1,0 +1,61 @@
+{
+  "asset": "coppermine:item/shotgun/mastery_3",
+  "name": "Mastery 3",
+  "family": "items.goods",
+  "materials": [
+    "gold",
+    "brass"
+  ],
+  "identity": "A small mastery emblem shown as a tiny, sparse sprite with just a few isolated marks on transparent space; it reads as a minimal item icon rather than a full object silhouette. The essential state is the same at any size: a mostly empty badge-like mark with two tiny accent pixels and no functional openings or attached parts.",
+  "art_direction": {
+    "composition": "Keep the icon extremely compact and airy, with the visible marks clustered as a simple diagonal pair and one separate accent lower left. Treat the sprite as deliberate punctuation in open space, not a filled shape or framed token.",
+    "palette": "Bright magenta placeholder transparency with tiny warm metallic accents in yellow-gold and brass, using a high-contrast, jewel-like read. The visible marks should feel like polished indicator sparks against emptiness.",
+    "details": "Paint only the few small visible accents: a tiny paired highlight near the upper right and a lone smaller mark lower left, each crisp and flat. Leave the rest transparent and uncluttered so the icon stays readable as a mastery marker.",
+    "character": "Sparse, precise, and slightly celebratory, like a rank insignia distilled to its simplest signal. It should feel intentional and technical rather than decorative.",
+    "readability": "Preserve the extreme emptiness of the sprite so the few pixels remain the whole design cue.",
+    "style": "Use clean comic-ink edges on the tiny marks, with subtle metallic warmth rather than texture noise."
+  },
+  "preserve": [
+    "Mostly transparent sprite with only a few isolated visible pixels",
+    "Two small accent marks near the upper right",
+    "One separate tiny accent lower left",
+    "No frame, no text, no added icon outline"
+  ],
+  "avoid": [
+    "Filling in a complete silhouette",
+    "Adding tools, weapons, ports, or mechanical detail",
+    "Turning the marks into a symbol with letters or numbers",
+    "Adding background shapes or a border"
+  ],
+  "faces": {
+    "coppermine:item/shotgun/mastery_3": {
+      "part": "front view",
+      "direction": "The full icon field itself, treated as a tiny mastery mark with isolated accent pixels rather than a solid object."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "Whether the sprite is meant to be a mastery badge, marker, or other progression icon; the observable layout is still just sparse accents."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "b8f77eed4305f6193f788bc22b60c43dfe2833edd0f9d6cffaa67df117c5bd81",
+    "suggested_materials": [
+      "glow pigment"
+    ],
+    "generated": {
+      "family": "8142ae713c28a08935652aaa62d5eb50946115cd67cc060f8a40bb7a3c0d728c",
+      "materials": "6c6e511e92f8bd3365d6c53f6b8a552fcd6b01a8aa84deeace7ec165ee39ff6e",
+      "identity": "69982323090e7a72cdfd03495a33c47b1f6e1efe1baa243dbc542e3b045b2e8e",
+      "art_direction": "031a4b0384ec40c1437ad84a2345e7e650643a44d6d46d0b517a322270af8693",
+      "preserve": "68d8ff8f42d0b6328a0ed996824ce221afb1b91fbac9d4cb9def5dff7a6c8c7c",
+      "avoid": "9aec0dc249330a2be9cbecce4c6f6e954137552d25ef4b05ffc428a94f9979ea",
+      "faces": "5d983b6c3e50362841fec493b8d18956c0b84f34d1db85b8f138fe8277e3fbd5",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "f280eaaf6ac339f13a68e3edf9eb2342fb34961d7476cdd5377eeadb326a1011"
+    }
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "asset": "coppermine:item/omni/mode_survey_compass_fixed",
+  "name": "Mode Survey Compass Fixed",
+  "family": "items.goods",
+  "materials": [
+    "brass",
+    "glass",
+    "andesite_alloy"
+  ],
+  "identity": "A small fixed mode survey compass icon: a compact rounded device with a dark top cap and a pale cyan body, angled slightly up-right in the sprite. It reads as a handheld survey instrument rather than a full compass face, with no dial, needle, or extra fittings beyond the simple body shape.",
+  "art_direction": {
+    "composition": "A tight, floating icon with a short dark upper segment, a broader luminous midsection, and a tiny pale protrusion at the upper-right edge. Keep the silhouette simple and blocky with a slight diagonal tilt, leaving the lower-left corner darker and heavier.",
+    "palette": "Deep charcoal and near-black for the cap, cool teal and mint for the body, and a small warm pale highlight at the right edge. Use crisp contrast and a clean mechanical glow without any background colour field.",
+    "details": "Paint the body as faceted and glassy, with a brighter central plane and darker underside, while the cap stays matte and almost black. The right edge should feel like a small metallic tab or bezel catching light, not a separate opening.",
+    "character": "Precise, calibrated, and utilitarian, like a survey tool meant for careful clockwork exploration. It should feel compact, dependable, and slightly luminous, with a restrained engineered elegance.",
+    "surface": "Use hard-edged highlights and a couple of small shadow planes to give the instrument a cut-glass, machined feel.",
+    "readability": "Keep the dark top segment clearly separated from the cyan body so the icon remains legible at inventory size."
+  },
+  "preserve": [
+    "Compact survey-compass silhouette with a short dark upper cap and a larger pale cyan body.",
+    "Slight diagonal orientation up-right.",
+    "Tiny pale protrusion or tab at the upper-right edge.",
+    "Transparent alpha around the object; no added background or frame."
+  ],
+  "avoid": [
+    "Any circular compass dial, needle, markings, or numerals.",
+    "Extra buttons, ports, hinges, straps, or decorative rings.",
+    "A full handheld grip or long stem."
+  ],
+  "faces": {
+    "coppermine:item/omni/mode_survey_compass_fixed": {
+      "part": "The whole inventory icon, including the dark cap, cyan body, and small pale right-edge protrusion.",
+      "direction": "Show a compact angled survey tool: a dark matte cap above a glowing cyan faceted body, with a tiny bright metallic or glassy accent at the upper-right edge and no visible dial or needle."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "Whether the pale right-edge protrusion is a metal tab, highlight, or tiny housing detail."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "2a7e8faa9a2e99aa3356dc23a8014dbbda4989883271ed2499d87388914f44e0",
+    "suggested_materials": [
+      "ceramic"
+    ],
+    "generated": {
+      "family": "8142ae713c28a08935652aaa62d5eb50946115cd67cc060f8a40bb7a3c0d728c",
+      "materials": "bc340dde52541bfbc537a8ca1edca8b4b99e0e84595f1be82ee5600587442737",
+      "identity": "c54c76dc461ddf88bb3ad812306f4ebf5d1163cba3a1b8473a9da2880ff60e12",
+      "art_direction": "6fa22a0483878a21f0b0c33b00ce2529a767d729404b97c3586770231f4daa8e",
+      "preserve": "00aef42b41149b3ac8003781aa2df45b4ae88a3a9d7d781efe82b95011984781",
+      "avoid": "90658a5138f0d3d833646dd179fe06d0b4f105c701e7d64e4309e062cd4aa31d",
+      "faces": "78da450c3eb4d9dd86d7de78fc70d7a0af5dd778c4fa4efc556441bb78400fbe",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "3668f6553abd60128b297fc2601be3564952d9f0fe0dc7cc92dfb68f2947cbf1"
+    }
+  }
+}

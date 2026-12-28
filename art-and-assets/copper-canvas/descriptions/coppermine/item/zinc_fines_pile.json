@@ -1,0 +1,56 @@
+{
+  "asset": "coppermine:item/zinc_fines_pile",
+  "name": "Pile of Zinc Fines",
+  "family": "items.materials",
+  "materials": [
+    "andesite_alloy"
+  ],
+  "identity": "A small loose pile of zinc fines, heaped into a low irregular mound with a jagged silhouette and no container or tool parts. It reads as a granular metal powder cluster in inventory form, with transparent empty space around the sprite.",
+  "art_direction": {
+    "composition": "Build the mound from overlapping angular lumps and powdered facets, with darker under-shapes tucked beneath brighter top planes. Keep the outline asymmetrical and slightly flattened, as if the grains have settled into a compact pile.",
+    "palette": "Cold pale grey-green metal tones with muted bluish shadows and a few brighter chalky highlights. Let the colour feel matte and dusty rather than shiny.",
+    "details": "Use broken, faceted shading to suggest many tiny zinc particles fused into a single icon, with a few lighter specks breaking up the mass. Reserve the deepest darks for the lower edges and the tight spaces between clumps.",
+    "character": "Dry, heavy and industrial, like sifted metal fines from a workshop floor. It should feel utilitarian and slightly rough, not polished or decorative.",
+    "lighting": "Keep the lighting flat and even, with only small contact shadows inside the pile to show depth."
+  },
+  "preserve": [
+    "A single mound-like pile with an uneven top and compact base.",
+    "Transparent background around the object.",
+    "No added vessel, handle, rim, label or separate parts."
+  ],
+  "avoid": [
+    "Do not make it look like ingots, nuggets, ore chunks or a full solid rock.",
+    "Do not add sparks, glow, liquid shine or any container shape."
+  ],
+  "faces": {
+    "coppermine:item/zinc_fines_pile": {
+      "part": "The whole item silhouette and interior mass of the pile.",
+      "direction": "Front-on inventory icon view; paint the pile as a clustered heap of fine metallic granules with brighter upper facets, darker packed seams underneath, and empty transparent space outside the mound."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "Whether the underlying material should read more as zinc than generic pale alloy dust."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "20b73f85a78781a958a3448b5ebbcc28ee77f2ff9b4a8f5ff4ba794fbc3ba446",
+    "suggested_materials": [
+      "zinc"
+    ],
+    "generated": {
+      "family": "e88d53dd0f2c744db39f1e1f78b4f431256ef1acdae1b6a531a5ed8beca21e29",
+      "materials": "106a78296b07d54bd9aa2e0eeeaa00a7e567d866ef9d1494d87a13a858320d32",
+      "identity": "0a7851c97dd7cb95e8f94ad3090910afba63b2533da2b5ebd399b58d313f3875",
+      "art_direction": "15fdf6409a133ee69dbf29cf7285d1d2bd7179941b624fbd68836e4c9bc5ab3f",
+      "preserve": "478e0d4aa6e58c43c05a8c3290e3ef89d30c275802d69db0d7b1207bca5ac193",
+      "avoid": "f0c91744efcb246d42694239f806ef07345c1f5423377414f8a29e0883a4ba6c",
+      "faces": "26f9d60041d83b07329ce091990fe1cfed193558f5002640bcd1df23da66f11a",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "b6a01100c89e8aedb43195ef663076a62d89ca6e4de16f2dac976f7225949b8c"
+    }
+  }
+}

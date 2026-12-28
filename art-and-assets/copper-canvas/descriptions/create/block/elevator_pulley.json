@@ -1,0 +1,74 @@
+{
+  "asset": "create:block/elevator_pulley",
+  "name": "Elevator Pulley",
+  "family": "machinery.create",
+  "materials": [
+    "brass",
+    "forged_iron",
+    "copper"
+  ],
+  "identity": "A brass-and-iron elevator pulley block for a clockwork lift, shown as a compact square housing with a central dark bore/opening and a framed square face. It also includes two separate rope textures: a narrow hanging belt strip and a small rope coil/loop piece.",
+  "art_direction": {
+    "composition": "Keep the block as a squat mechanical housing with a bright brass outer frame, dark recessed inner chamber, and iron structural bands and corners. The belt sprite should read as two narrow vertical rope-like runs separated by a central gap, while the coil sprite should read as a bundled looped section with a denser lower half.",
+    "palette": "Warm brass golds against charcoal iron and muted brown-black recesses, with a little cooler grey metal and only restrained highlights. The ropes/belts stay subdued and utilitarian so the mechanism remains the focus.",
+    "details": "The main block should preserve the square opening centered in the face and the strong frame around it, with the side faces reading as layered plates and brackets rather than a solid cube. The belt texture is two parallel dark runs with pale grey contact patches, and the coil texture is a compact rounded wrap with a small central knot-like light mark.",
+    "character": "Sturdy frontier machinery with polished wear where the belt runs, subdued grime in sheltered corners, and precise, hand-built geometry. It should feel engineered and dependable, not ornate.",
+    "surface_handling": "Use crisp chamfers, rubbed edges, and small contact-polish on the frame, with darker soot or oil tucked into inner recesses.",
+    "rope/belt_treatment": "Paint the rope/belt parts as taut utilitarian loops with soft fibrous shading, keeping them distinct from the metal housing and without adding hardware beyond what is already shown."
+  },
+  "preserve": [
+    "A square, centered dark opening in the main face.",
+    "The block’s compact square silhouette and framed front face.",
+    "Separate belt and coil textures as their own pieces, with their narrow vertical/looped layouts intact.",
+    "The strong contrast between bright outer frame and dark interior recess."
+  ],
+  "avoid": [
+    "Adding extra ports, vents, knobs, or decorative markings to the housing.",
+    "Turning the belt or coil into metal chain or adding visible clamps not present in the sprites.",
+    "Changing the object into a lantern, gear, or full gearbox shape."
+  ],
+  "faces": {
+    "create:block/elevator_pulley": {
+      "part": "front housing face",
+      "direction": "A square brass frame surrounds a dark circular bore, with a warm golden outer border, a brown inner plate, and a deep black center that reads as the pulley opening. The corners and edges carry iron-like structural accents and small shaded seams, with the lower edge slightly heavier and more mechanical."
+    },
+    "create:block/elevator_pulley_belt": {
+      "part": "hanging belt strip",
+      "direction": "A narrow transparent-backed strip with two dark vertical rope/belt bands flanking a central grey contact area, broken by small lighter wear patches. The strip stays long and straight, reading as a suspended belt segment rather than a solid slab."
+    },
+    "create:block/elevator_pulley_coil": {
+      "part": "rope coil piece",
+      "direction": "A compact transparent-backed coil section with a muted dark wrap and a small pale grey highlight near the center, the lower half heavier and fuller than the top. It should read as a bundled loop of rope or band material with soft contact shading, not as metal or stone."
+    }
+  },
+  "shared": [
+    "create:block/axis",
+    "create:block/axis_top",
+    "create:block/brass_gearbox"
+  ],
+  "uncertain": [
+    "The exact metal mix of the unseen internal support is slightly ambiguous; keep it visually subordinate to brass and iron.",
+    "The belt sprite reads like rope or a wrapped band, so keep its material treatment understated and flexible."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "02e33651f3fa9f0b1b606f121171f1bbd5fc5aa6e9d018f7594e8044da0c9d2f",
+    "suggested_materials": [
+      "rubber"
+    ],
+    "generated": {
+      "family": "61fc734af76956d332587ffa16d1e4a9541cfec0fa2f5eff9505e5b03370f584",
+      "materials": "ebe8ac76a9b1617fbef4c777bc17866170f3efe2ba71b728728057663b41e194",
+      "identity": "1e3b27b2ef9b714ffa344eb535c7a45a0a88f35e0f0d9a3fb41a740936c39711",
+      "art_direction": "e6a4adcaefebaef35577880cad19bc0bd3de856e21d216e7da77aca22afa9746",
+      "preserve": "447ae43d1c39f1668fc11d7004d95319b6f243668946787374208e14feb0cbb4",
+      "avoid": "f50067fd83de79a060ef36d7b9637636eacdc7498cb27ea4615c8a47630dba77",
+      "faces": "a0b0f49f852bf75ffd0a9bb97eab5c5f13e8217b6bcd470dbd884cbbf77039f3",
+      "shared": "dbbfa6be346d67cfbeb56c2255d1ac5c85d36e9c44488f7dc28e2de489eeb09a",
+      "uncertain": "09366510ab65c344b7ad10d22c4f8e51bb51894d21839ff69d005703fb768829"
+    }
+  }
+}

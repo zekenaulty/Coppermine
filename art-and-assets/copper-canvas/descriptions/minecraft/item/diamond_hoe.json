@@ -1,0 +1,56 @@
+{
+  "asset": "minecraft:item/diamond_hoe",
+  "name": "Diamond Hoe",
+  "family": "items.tools",
+  "materials": [
+    "honey_oak",
+    "crystal"
+  ],
+  "identity": "A single diamond hoe viewed as an inventory icon: a short wooden handle set diagonally with a small teal diamond working head at the upper end. The silhouette is simple and tool-like, with the head clearly distinct from the shaft and no extra fittings.",
+  "art_direction": {
+    "composition": "Paint it as a clean, front-facing item icon on transparency, with the handle running from lower left to upper right and the head perched at the upper right. Keep the form compact and readable at small size, with strong outline contrast and only modest faceting in the metal head.",
+    "palette": "Warm honey-brown wood against a vivid teal-blue crystal head, with darker brown shadow planes and a few bright highlight accents on the blade edges. The overall look should feel crisp and prized, with the gem head more luminous than the handle.",
+    "details": "The handle is narrow and tapered, made of straight-grained wood with a few darker joints and tiny worn highlights. The hoe head is a small angular diamond piece with two broad arms and a short neck, edged in brighter cyan and shaded with deeper blue-green.",
+    "character": "Practical and well-kept, with a slightly enchanted, high-value feel rather than a heavy industrial one.",
+    "shading": "Use two or three bold shadow shapes to define the underside of the handle and the lower edge of the head.",
+    "finish": "Let the crystal head read as polished and hard, while the wood stays matte and fibrous."
+  },
+  "preserve": [
+    "One diagonal wooden handle",
+    "One small diamond hoe head at the upper end",
+    "Clear separation between handle and head",
+    "No extra tools, sockets, straps, or ornaments"
+  ],
+  "avoid": [
+    "Turning it into a pickaxe, axe, or shovel",
+    "Adding metal bands, rivets, or wrapping",
+    "Making the head oversized or curved beyond the hoe shape"
+  ],
+  "faces": {
+    "minecraft:item/diamond_hoe": {
+      "part": "full icon",
+      "direction": "A diagonal wooden shaft rises from the lower left to the upper right, ending in a small teal crystal hoe head with a short neck and broad angled blade form. The sprite shows the tool on transparent space with the handle darker at the lower end and the head brighter at the top end, with no extra components."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "b5f187fa085d9f3af4e51605ca469c3829bd049193b3ea0d0e78f0c6121c3423",
+    "suggested_materials": [],
+    "generated": {
+      "family": "1dc3bb4c3611f87f2cc2b447a9844fdf7dea7005da1d7eb0a3de11d7afb17c55",
+      "materials": "8a1972bc17176193b322edbe0e216ee42fd58a18e74229d7f0fff79726468d8a",
+      "identity": "05e45d0f8d321423642a809c7c2015b39b3777a017b895656bf37c23ce35837e",
+      "art_direction": "1d314486d435af74416343c659c32b2bbb5d1454e912ab9adc1029579a478336",
+      "preserve": "c4602f4601230fa400bbe6f941cccdcc1f1aa3b561bfadedf3407ed5945ae7ce",
+      "avoid": "4f297046fe5f2871149ef47b406fd4d98ae0cce7c627ae629f0f47fb5997b82b",
+      "faces": "ea43a1b39a505b6328b22d2b94fa7e5c6f624f33d0bfce628b958d80ee97b854",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

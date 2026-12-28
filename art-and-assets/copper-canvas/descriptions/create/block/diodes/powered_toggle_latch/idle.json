@@ -1,0 +1,61 @@
+{
+  "asset": "create:block/diodes/powered_toggle_latch/idle",
+  "name": "Idle",
+  "family": "mechanisms.redstone",
+  "materials": [
+    "iron",
+    "redstone",
+    "gold"
+  ],
+  "identity": "A Create-powered toggle latch in its idle state, read as a square metallic housing with a recessed central circuit plate. The sprite is a top-down atlas region that also represents the block’s top and all four horizontal sides in one texture, with a clear square frame around a centered inset.",
+  "art_direction": {
+    "composition": "Keep the hard square outline, the raised outer frame, and the centered inset plate exactly where they are. The middle should read as a compact powered mechanism rather than a decorative panel, with the surrounding metal enclosing it on all sides.",
+    "palette": "Use cool grey iron for the outer frame, deep red-brown idle redstone tones in the inner recesses, and a warm muted gold for the central plate. Keep the contrast crisp but subdued, with only small bright worn edges and no glowing effect.",
+    "details": "Emphasize chamfered corners, clean panel breaks, and the slightly inset central square. The idle state should feel shut down and still, with darkened recesses and only restrained mechanical sheen.",
+    "character": "Compact, utilitarian, and precise, like a small engineered diode assembly resting in neutral power. It should feel sturdy and readable at a glance, with a neat clockwork-industrial charm rather than organic detail.",
+    "surface_treatment": "Use flat hand-painted planes with a few selective scratches and worn edge highlights, especially on the iron border.",
+    "state": "Show the center as inactive and unlit, with the redstone parts dark rather than energized."
+  },
+  "preserve": [
+    "Square 16x16 footprint with one central inset region.",
+    "Outer frame surrounding the center on all sides.",
+    "Top-down atlas layout that stands in for the block’s top and horizontal sides.",
+    "Idle, non-glowing state."
+  ],
+  "avoid": [
+    "Any added holes, ports, screws, or protruding fittings not present in the sprite.",
+    "Circular forms, organic shapes, or extra decorative markings.",
+    "A lit or powered glow spilling outside the object’s shape."
+  ],
+  "faces": {
+    "create:block/diodes/powered_toggle_latch/idle": {
+      "part": "entire atlas square",
+      "direction": "A square iron-framed mechanism with a centered warm inset plate, dark red recesses around it, and small pale highlights on the frame corners and edges."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "Whether the central plate is meant to read as gold-toned metal or a warm ceramic insulator; keep it warm and opaque either way."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "fd1d822c5dcb462e5b4a8d1037fd2fccab9de9ceddf92614ae839b8d025295ef",
+    "suggested_materials": [
+      "bronze"
+    ],
+    "generated": {
+      "family": "7c055a1d8651cc24599ef889ba5934f9b584e8524a14e478f0828d4ecde09d06",
+      "materials": "3e0dccb6c3370ef08f857b56205adc6198020f14f839cb0ee7462fb3f03c31e7",
+      "identity": "91ce13b384ad6b51a97f5fd79ddefdcf1f30f06b8578fce56d916fa32651c3d4",
+      "art_direction": "97fab2061bd2386c311c155122a397f60b975bc8e38168ff91da4a6c89c51ab3",
+      "preserve": "3a462559e15480a6ee60fdf5cc8d541e832b8a771d1617b3d519d83efbc99689",
+      "avoid": "ec32a59edd0aeadf325d24643f1edf64c55f9b8585c4b4c39f16c061fbfa5c5b",
+      "faces": "91602a7069c1e67d1f3d39c598d5c6ef1531068065073ff3c24673b23ffe95fb",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "11b618c6ba02f37d58c842eb96c7523fb16d75c7452975442ca584edaaf0201c"
+    }
+  }
+}

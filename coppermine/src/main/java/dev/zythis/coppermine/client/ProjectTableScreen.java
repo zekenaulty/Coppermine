@@ -133,11 +133,15 @@ public final class ProjectTableScreen extends TransferDockScreen<ProjectTableMen
                 b->sendAction(ProjectTableMenu.RESET_SIDES)));
         resetSides.setTooltip(Tooltip.create(label("reset_tip","Restore Storage on all six faces. Contents and pattern stay in place.")));
         take=addRenderableWidget(new TableButton(leftPos+131,topPos+53,39,14,Component.empty(),b->sendAction(ProjectTableMenu.TAKE_BUFFER)));
+        // Returning from JEI rebuilds widgets on this screen. Keep the target of
+        // the next role edit here, without sharing it with a newly opened menu.
+        var previousEditor=sideEditor;
         sideEditor=new MachineItemSidePanel<>(leftPos+7,topPos+74,this::addRenderableWidget,menu::front,menu::mode,
                 (f,m)->sendAction(ProjectTableMenu.sideButton(f,m)),List.of(
                         role(PortMode.STORAGE,"storage"),role(PortMode.INPUT,"input"),
                         role(PortMode.CRAFTED_OUTPUT,"output"),role(PortMode.DISABLED,"off"),
                         role(PortMode.PRODUCTS,"products")),r->r!=PortMode.PRODUCTS||menu.supportsProducts());
+        if(previousEditor!=null&&menu.showingSides())sideEditor.select(previousEditor.selected());
         neighbours=new StationNeighbourView(leftPos+7,topPos+15,this::addRenderableWidget,menu,sideEditor,
                 ProjectTableScreen::roleColour,this::sendAction);
         // 44 wide: a button keeps two pixels each side of its label, and "Request" is 40 in the default font (#626).

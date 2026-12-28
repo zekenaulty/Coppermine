@@ -1,0 +1,56 @@
+{
+  "asset": "minecraft:item/beetroot",
+  "name": "Beetroot",
+  "family": "items.food",
+  "materials": [
+    "organic"
+  ],
+  "identity": "A single beetroot as an inventory item, shown as one small root with a rounded body and a jagged leafy stem tuft at one end. The sprite is angled diagonally, with a pale highlight on the upper body and dark root tips breaking the silhouette.",
+  "art_direction": {
+    "composition": "Paint it as a compact, chunky root with one main bulb and a short stem cluster emerging from the top-right side. Keep the silhouette irregular and organic, with broad faceted shading rather than smooth gradients.",
+    "palette": "Deep beet red with muted wine shadows, a small pale pink highlight, and a dark brown-maroon stem tuft. Use a slightly richer, fresher red on the body and keep the stem dry and earthy.",
+    "details": "The body should read as firm and fresh, with simple angular planes and a few soft lighter patches suggesting sheen on the skin. The stem tuft is sparse and blocky, with only a few short leaves/roots implied by dark, angular protrusions.",
+    "character": "Fresh, humble, and slightly earthy, with a clean harvested look rather than a muddy one. It should feel appetising but plain, like a raw crop pulled from the ground.",
+    "shading": "Use one broad highlight on the upper-left body and deeper maroon shadow under the lower-right bulk, with minimal interior detail.",
+    "silhouette": "Preserve the lopsided root shape and the small dark protrusions at the stem end, since those cues make it read immediately as beetroot."
+  },
+  "preserve": [
+    "Single beetroot item with one compact root body",
+    "Diagonal orientation in the icon",
+    "Pale highlight patch on the upper body",
+    "Dark, jagged stem/root tuft at the top end",
+    "Irregular root silhouette with small protruding tips"
+  ],
+  "avoid": [
+    "Adding leaves, soil, cut surfaces or multiple roots",
+    "Making it look like a round fruit or a bulb with a flat top",
+    "Introducing any container, plate, or background"
+  ],
+  "faces": {
+    "minecraft:item/beetroot": {
+      "part": "inventory icon",
+      "direction": "A single diagonal beetroot root with a rounded red body, a small pale highlight on the upper mass, and a dark brown-maroon tuft of stem/root tips at one end. The sprite has no cut face or extra parts, just the compact root silhouette against transparency."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "2c5d5b446138140a30f627a8fa5f851286520f98879a96eeee0a72c98de26e13",
+    "suggested_materials": [],
+    "generated": {
+      "family": "eb328c80b2b4dc64099bf4dd055eb8b728ef6b2b590117e117bea7673a0a96d1",
+      "materials": "2ad15e2361d7e15e21eea0c46223c7ed112e77afa6196affed26e0d8bd363dc7",
+      "identity": "26125d96a289cc24c95df6a46fc5e8f2ba9d0569ff0a4a1173a6fc89a5b89cb1",
+      "art_direction": "7a3ae331e2e52990478b8e7b3767e62263c9b52f8bf210693532c64ab78689dd",
+      "preserve": "4d0282b9ec8ca2f52050f3c076c204a1ec4c42ac592f2afa012f7663fd988ed7",
+      "avoid": "bd6f01ee061a773f624caaa484ba2c94795af2fa0a5d130e7e171eb9e442b4f1",
+      "faces": "0688f102adcadfc2b85e144bbcb41d88c6873a38b73349fde3d4dad8f5dd0fbc",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

@@ -1,0 +1,59 @@
+{
+  "asset": "create:block/brass_bars",
+  "name": "Brass Bars",
+  "family": "architecture.metal",
+  "materials": [
+    "brass"
+  ],
+  "identity": "A brass bar grating made of two vertical slats with a narrow central bar, read as a simple barred block section rather than a full frame or cage.",
+  "art_direction": {
+    "composition": "Keep the two broad vertical openings dominant, with a slim brass strip running between them and matching brass borders at the outer edges. Let the piece feel flat and mechanical, with the bar thickness and edge strips clearly separated by clean inked seams.",
+    "palette": "Warm golden brass with brighter worn ridges and slightly darker amber recesses, plus a vivid magenta placeholder cutout for the transparent openings in the sprite layout.",
+    "details": "Paint the visible metal as hammered brass with crisp bevels along the top and outer margins, and leave the two large cut-through areas empty/transparent. The center strip should be narrower and cleaner than the side borders, so the silhouette reads as a sturdy industrial barrier.",
+    "character": "Precise, polished, and clockwork-made, like a brass workshop fitting that has been handled often but kept well maintained.",
+    "lighting": "Use small contact shadows only where the bars overlap the frame edges; keep the openings flat and fully clear.",
+    "surface": "Give the brass a lightly brushed finish with subtle tonal shifts rather than heavy ornament or rivets."
+  },
+  "preserve": [
+    "Two large vertical opening areas with a narrow brass divider between them.",
+    "A separate edge texture for the top, bottom, north, and south portions of the center bar.",
+    "The object must still read immediately as brass bars with transparent gaps."
+  ],
+  "avoid": [
+    "Adding locks, hinges, bolts, or decorative latticework that the sprite does not show.",
+    "Turning the openings into glass panes or solid panels."
+  ],
+  "faces": {
+    "create:block/bars/brass_bars": {
+      "part": "The left and right bar sections, including the outer side faces and the broad visible faces around the openings, as two parallel brass rails with empty cutouts between them.",
+      "direction": "Show a brass rail on each side with a narrow central clearance; the sprite should read as the broad side-facing body of the bars and the transparent gaps beside it."
+    },
+    "create:block/bars/brass_bars_edge": {
+      "part": "The thin edge strip of the central bar, including its top, bottom, north, and south edge faces, as a narrow vertical brass spine.",
+      "direction": "Paint this as a slim brass edge band with a continuous metallic strip down the middle, matching the main bars but narrower and more tightly framed."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "5d122255388bfaaf0a427071c49fda5a6ba0b9b2856c8837bd46e2d4e1b35f09",
+    "suggested_materials": [
+      "brass"
+    ],
+    "generated": {
+      "family": "23e1e3d8a77796d09f8c1cee376379cdc5aad19d13283131117c67701db738ed",
+      "materials": "8e17127ace5be44abcf90870ed40934c3e5f85ecca742b29004be4ab85bfca07",
+      "identity": "c294b9e955c2575ae86ac44c079515bf7059b90c44bf7721267c7d44a28eda12",
+      "art_direction": "26fc32a831803d258143531554e5537f85c868f5913195becaaa604cb4023c99",
+      "preserve": "4334c607f55216dce5f7abb3ee5591185d82c3f865a411d5455b0e65dea2a3c3",
+      "avoid": "31e8e64cda3f1bb80cf6df761a0ceaab9e6260151da2deb04d498e6ab1b3987d",
+      "faces": "3d59f676ad8b174fc0da1cca252d12e076f53f1a28d29cadf9aec9318b05f0c3",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

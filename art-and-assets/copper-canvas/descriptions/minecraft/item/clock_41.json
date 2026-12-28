@@ -1,0 +1,61 @@
+{
+  "asset": "minecraft:item/clock_41",
+  "name": "Clock 41",
+  "family": "items.goods",
+  "materials": [
+    "gold",
+    "brass",
+    "iron"
+  ],
+  "identity": "A round pocket clock face with a golden case, a bright yellow dial, and a dark central mechanism that reads as a late-stage clock hand cluster. The object is centered, circular, and rimmed, with a small lower protrusion and no extra attachments.",
+  "art_direction": {
+    "composition": "Paint it as a compact jeweled clock seen straight on, with a warm metal bezel enclosing a sunlit dial and a dark, mechanical core. Keep the silhouette bold and simple, but let the interior feel layered and clockwork-made rather than flatly graphic.",
+    "palette": "Use rich gold and amber for the case, bright yellow for the dial, deep charcoal and blue-grey for the inner mechanism, with a few cool highlights and a tiny violet-grey accent in the central mass. The overall feel should be warm, polished, and slightly weighty, with strong contrast against a transparent background.",
+    "details": "Preserve the circular bezel, the bright inner ring, the dark irregular center, and the small downward tab at the bottom. The face should remain readable as a clock icon at a glance, with the hands/mechanism implied by the dark clustered shapes rather than by literal numbers.",
+    "character": "Give it the feel of a finely made brass-and-gold instrument, a little antique and a little magical, with crisp edging and soft painted facets. It should look dependable and ornate, like a trusted navigator’s timepiece.",
+    "lighting": "Keep the highlights concentrated on the upper and left portions of the rim and dial, with compact shadow shapes tucked under the inner cluster and lower edge.",
+    "surface": "Use subtle hand-painted variation in the gold, with darker wear in protected areas and a slightly smoother, brighter finish on the raised rim."
+  },
+  "preserve": [
+    "Round pocket-clock silhouette.",
+    "Golden outer case encircling the full face.",
+    "Bright yellow dial area filling most of the interior.",
+    "Dark central clockwork cluster and hand region.",
+    "Small protruding nub at the bottom edge.",
+    "Transparent background and centered icon composition."
+  ],
+  "avoid": [
+    "Adding numbers, markings, or a visible glass cover.",
+    "Introducing extra knobs, winding stems, lugs, or hanging hardware.",
+    "Turning the center into a literal face or scene."
+  ],
+  "faces": {
+    "minecraft:item/clock_41": {
+      "part": "full inventory icon",
+      "direction": "A round gold-rimmed clock face with a bright yellow interior, a dark clustered mechanism in the center, and a small lower nub, all packed tightly into a single circular silhouette."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The dark central shape may represent hands, a shadowed hub, or both; keep it abstract but clearly mechanical."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "675ff37b1c1fb16588a7e58ebb296d6de61528e9def71fada788408ecc0cb494",
+    "suggested_materials": [],
+    "generated": {
+      "family": "8142ae713c28a08935652aaa62d5eb50946115cd67cc060f8a40bb7a3c0d728c",
+      "materials": "03d2e830871752aca5da90d80ae2320e49acb8c43e0c1a959bc8d356242a8941",
+      "identity": "4a3ea67a35a7f246b6501fe86751926b23e7efc4b9560ff803740436e1f47835",
+      "art_direction": "528ac14ca7b1d72c4b654ac53be4e983dee82b7eb7f676061b24b32834bd6d29",
+      "preserve": "7f7895ad44adbaf4a1a0f403c2d54e0423da3aac8b76bb8735e2ba4fd522be4c",
+      "avoid": "dbd96442973f980749bc3bf4847451ba0e5d98f9490854bb93701c5a5d317631",
+      "faces": "e3ceafe91d75d4cab789aafc83e20fdff0baa6319b7178773062d5120ec4c2a0",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "c657bbeecb0acbaeaffa2b63bf11327dfaeeba1127bba8da3d572393c97cd424"
+    }
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "asset": "minecraft:item/netherite_axe",
+  "name": "Netherite Axe",
+  "family": "items.tools",
+  "materials": [
+    "forged_iron",
+    "andesite_alloy",
+    "leather"
+  ],
+  "identity": "A single inventory axe with a dark, heavy head and a short diagonal handle, shown isolated on transparency. The head sits near the upper right, with the shaft descending toward the lower left and a small top spike/heel visible in the silhouette.",
+  "art_direction": {
+    "composition": "Treat it as a compact, weighty tool with a broad blade mass, a tucked-in eye, and a tapering haft. Keep the diagonal presentation and the clear distinction between the metal head and the wrapped handle.",
+    "palette": "Dark graphite and smoky grey with muted purple-brown undertones, small silvery edge catches, and a worn near-black handle wrap. Use restrained highlights and deep overlap shadows to make the head feel dense without bright shine.",
+    "details": "The blade should read as one solid forged head with faceted planes, a darker cutting edge, and a slightly lighter top block where the poll rises. The handle is a short straight grip with banded wrapping or worn grip texture, ending in a blunt lower tip; no extra fittings or symbols.",
+    "character": "A brutal, utilitarian mining axe with a clockwork-world toughness, more engineered than ornate. It should feel chipped, practical, and well-used, but still cleanly legible at inventory size.",
+    "edge_treatment": "Shape the axe edge with a crisp but subdued gleam, as if the metal has been honed and repeatedly worked.",
+    "grip": "Keep the haft dark and compact, with subtle wrapped texture and no flashy ornament."
+  },
+  "preserve": [
+    "Single axe tool on transparent background.",
+    "Diagonal orientation from lower left handle to upper right head.",
+    "Large dark axe head with a visible upper protrusion and broad cutting mass.",
+    "Short handle continuing cleanly beneath the head without extra parts.",
+    "Readable inventory silhouette with no change to the object's function or state."
+  ],
+  "avoid": [
+    "Any extra blades, spikes, or sockets not present in the sprite.",
+    "A long polearm-like handle.",
+    "Bright decorative highlights, runes, or inset gems.",
+    "Background, frame, text, or environmental context."
+  ],
+  "faces": {
+    "minecraft:item/netherite_axe": {
+      "part": "inventory icon silhouette",
+      "direction": "A compact axe head and short haft shown diagonally, with the head clustered in the upper right and the handle stepping down toward the lower left; the sprite reads as a single tool with no separate background or border."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The handle wrap may be leather-like or darkened alloy in the original pixel layout; keep it dark and worn either way."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "8a486951d1cac25186b5317dd2862fc599df9c5f25c815dccb6dcd2622c10b6f",
+    "suggested_materials": [],
+    "generated": {
+      "family": "1dc3bb4c3611f87f2cc2b447a9844fdf7dea7005da1d7eb0a3de11d7afb17c55",
+      "materials": "6fe63f6655c368b3f90f4cb94db661787aac40f53a4454bef236bf6daa11ef0d",
+      "identity": "39128c64c774316fdd74b76f223fd19e484171e61f8e4478d6d80312065a0a5a",
+      "art_direction": "2513b6410e0152ba4b260fec45e4545c922b9cc17e0f67643609436988f4c45e",
+      "preserve": "9f078bc40a18177d55838ed398c6d35d853e5a029c61b5224eece6195f9517b6",
+      "avoid": "ae09b3feb0240cfbaffc4211ef49508bfa4c902493a821e2af9be0d451db0100",
+      "faces": "79ab538d0beec009ebda09ad05dd79ca84dfcc2c14b66be2159e05219db1ea95",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "ad875f1cc701fd4ce3b27bd6acf0339ba14805575989922c77a730702ac47261"
+    }
+  }
+}

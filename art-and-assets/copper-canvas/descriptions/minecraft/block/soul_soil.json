@@ -1,0 +1,54 @@
+{
+  "asset": "minecraft:block/soul_soil",
+  "name": "Soul Soil",
+  "family": "terrain.soil",
+  "materials": [
+    "soil",
+    "netherrack"
+  ],
+  "identity": "Soul soil, a flat terrain block of dark nether earth with no openings or hardware. It reads as a compact, porous mass of irregular clods rather than a constructed surface.",
+  "art_direction": {
+    "composition": "An even field of blocky, interlocking soil clumps with softly stepped edges and a few larger lump shapes breaking up the surface. Keep the silhouette fully square and the surface uninterrupted, with no seams, borders or repeated motif.",
+    "palette": "Deep umber, soot-brown and muted reddish brown, with slightly warmer midtones and darker recesses in the pits. Let the highlights stay subdued and earthy, avoiding any bright mineral gleam.",
+    "details": "Paint it as dry, compacted soul-rich earth with porous little voids and chunky aggregate, using chunky facets and restrained contact shadows. The surface should feel heavy, aged and slightly ashen, with just enough tonal variation to suggest depth when tiled.",
+    "character": "Brooding and ancient, like cold nether soil that has absorbed soot and spirit heat. It should feel dense, quiet and a little uncanny rather than muddy or fertile.",
+    "surface_rhythm": "Break the block into irregular, squared soil masses of different sizes, with dark grooves between them and no visible directionality.",
+    "tiling": "Keep the texture tile-friendly and uniform in density so copies blend without a focal point."
+  },
+  "preserve": [
+    "This is a solid soul soil block with a fully filled square sprite.",
+    "The surface is dark brown earth with irregular clods and shallow pits.",
+    "No openings, fittings, plants, markings or constructed edges."
+  ],
+  "avoid": [
+    "Do not make it look like stone, wood, mud, or ash dust.",
+    "Do not add cracks that read as a crack overlay or any repeated decorative pattern."
+  ],
+  "faces": {
+    "minecraft:block/soul_soil": {
+      "part": "entire block surface",
+      "direction": "A compact soil face made of dark, uneven clumps and porous recesses across the full square, with no separate feature or opening."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "b47af52ebcaf6372e0163a324b823653605a8c668415e2e35e4eda9a9735c0da",
+    "suggested_materials": [],
+    "generated": {
+      "family": "117ed0fb8f54d5f97e062c0ec44acddb84a4f9d2d3d0f55b84d130f6113f814e",
+      "materials": "1442c4f00f2faebd5292d7ca230cccae2ad4d3639f87de975b302270b7886916",
+      "identity": "e202e28821efb5f6e28b23f2906db79919a67f8de68072474c48b1e5e56c179b",
+      "art_direction": "4141c273f400450802414f11668d993ff081c374ed05dc15932620333db77e8c",
+      "preserve": "0a7810620348bedc9fbea2b71c0ed1b6f2e5c6a3f3a359cd9b80e99d1c31ae84",
+      "avoid": "472cda90ac6ba51f2a4520f462a66e7e01634fa44d6c5c3e15936eece5227863",
+      "faces": "1da92b0557462d0180f6f6a09d428041745add8e13b5c0179b43baef1f01d32c",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

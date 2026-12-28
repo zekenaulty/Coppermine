@@ -1,0 +1,63 @@
+{
+  "asset": "minecraft:block/chiseled_tuff_bricks",
+  "name": "Chiseled Tuff Bricks",
+  "family": "architecture.masonry",
+  "materials": [
+    "stone"
+  ],
+  "identity": "Chiseled tuff bricks: a dressed stone block with regular brick courses and a centered chiseled relief that reads as a carved masonry panel. The side texture keeps stacked horizontal courses; the top texture is a quieter cap with a recessed central field and a slightly framed edge.",
+  "art_direction": {
+    "composition": "Build it as compact cut masonry with crisp horizontal bands and a single carved inset motif, using blocky, slightly softened edges rather than sharp geometric ornament. Keep the forms heavy and planar, with the carved center breaking the surface rhythm without introducing any openings.",
+    "palette": "Cool grey-green tuff tones with muted olive and slate shadows, plus pale chalky highlights on exposed edges. The surface should feel dusty and mineral, with low-contrast variation and occasional warmer grey notes in the recesses.",
+    "details": "Use a fine porous stone grain across the faces, with darker joints separating the brick courses and faint tool-chipped interruptions at the edges. The chiseled motif should be subtle and architectural, like a shallow carved emblem or panel frame, not a separate object.",
+    "character": "A weathered frontier masonry block with a restrained ceremonial feel, sturdy and ancient but still neatly dressed. It should read as carved stonework first, decorative stone second.",
+    "surface_rhythm": "Keep the repeated brick course pattern clear and regular, but break it with the chiseled center so the block does not become visually flat.",
+    "weathering": "Add only light wear: tiny chips, soft rounding, and dust in recesses, avoiding heavy cracks or ruinous damage."
+  },
+  "preserve": [
+    "Recognizable as a full cube block of chiseled tuff bricks.",
+    "Side face shows stacked horizontal brick courses with a carved central band/panel.",
+    "Top face shows a centered chiseled inset with a framed stone border.",
+    "No openings, ports, hardware, or extruded fixtures.",
+    "Maintain the block’s clear masonry silhouette and face-specific texture layout."
+  ],
+  "avoid": [
+    "Do not add metal fittings, moss, vines, or decorative inlays.",
+    "Do not turn the chiseled area into a hole, window, or separate emblem object.",
+    "Do not use large crack networks or dramatic color contrast.",
+    "Do not blur the brick course structure into a uniform stone slab."
+  ],
+  "faces": {
+    "minecraft:block/chiseled_tuff_bricks": {
+      "part": "side face",
+      "direction": "A layered tuff masonry face with three broad horizontal brick bands, darker mortar seams, and a centered chiseled strip that interrupts the courses with shallow carved geometry. The stone is cool grey-green with dusty olive shifts, chipped edges, and small porous specks, all kept flat and evenly lit."
+    },
+    "minecraft:block/chiseled_tuff_bricks_top": {
+      "part": "top cap",
+      "direction": "A square stone cap with a slightly framed perimeter and a recessed central panel, the chiseled relief sitting as a shallow carved inset rather than a separate object. Keep the tuff surface chalky and muted, with soft mineral mottling and gentle edge wear."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The exact carved motif reads only as shallow geometric relief; keep it understated rather than literal."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "f2068dd2129bc669834addf85a7c07200c5e3c8b8a9cdfa357814248fdbefaf5",
+    "suggested_materials": [],
+    "generated": {
+      "family": "87b90911a81fefaedf4db215bb65e87d301d5122c4a7e013a3279aef77b72022",
+      "materials": "055ef6a5030cff1d5ab2e6a20bebad1cbc2e59179318e9d5b78d9f1140ac1360",
+      "identity": "cdedd40ed313cce116a415b7e900042528ddd517dfd6fab064a8c33ea658cb38",
+      "art_direction": "1c775d7be88e72fd319bd3c4b8e54aa98173466f4296eab6984231fa7c2db76a",
+      "preserve": "fc04d90c178984a1646870bb93827b94e240a5ea98c8ec28b160db0e3aa0d968",
+      "avoid": "b264fb79532756e34a10be1f0bb986c0f73b69eb712732a70b524fa281accaa2",
+      "faces": "673b1936810ca286e3e8faf97b68e36c112533368ba800ce29708f620d24b7e6",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "057b79ed6589aebc4e27eca56e16ee92be41476cd2928c209b7acda0fa3f7907"
+    }
+  }
+}

@@ -1,0 +1,59 @@
+{
+  "asset": "coppermine:entity/villager/profession/washer",
+  "name": "Washer",
+  "family": "creatures.folk",
+  "materials": [
+    "wool",
+    "skin"
+  ],
+  "identity": "Villager profession skin for the washer, an overlay that paints a simple tall hat and robe on the villager model.",
+  "art_direction": {
+    "composition": "Front-on character skin with a very plain, blocky hat shape and a broad robe area, both using flat graphic fields with only a few tiny light accents. The design reads as utilitarian workwear rather than a detailed portrait, keeping the villager silhouette clear.",
+    "palette": "Washer's blues: a deep indigo-blue cap, a mid-blue linen smock and pale sky-blue highlights where the cloth catches light. No violet, magenta or pink anywhere.",
+    "details": "The hat is a broad, simple cap-like block covering the upper head area, while the robe fills most of the body overlay with a large uninterrupted field. Only a few small pale marks break the robe near the lower left, suggesting seams or worn details without adding extra structure.",
+    "character": "Plain, practical and damp at the hems, like someone who works the washing troughs all day.",
+    "surface": "Use smooth, flat colour fields with minimal shading, letting the silhouette and a few tiny accents do the recognition work.",
+    "readability": "Keep the hat and robe distinct in colour and placement, with the robe dominant and the hat clearly separated at the top."
+  },
+  "preserve": [
+    "This is a villager profession overlay for the washer.",
+    "The hat sits on the head area and the robe covers the body area.",
+    "No extra equipment, badges, tools, pockets, or anatomy should be added.",
+    "The rest of the skin layer stays empty where the original layer has no paint."
+  ],
+  "avoid": [
+    "Do not add buttons, straps, trims, embroidery, or patterned cloth.",
+    "Do not turn the robe into armor or a coat with separate sleeves.",
+    "Do not introduce new openings, tabs, or accessories."
+  ],
+  "faces": {
+    "coppermine:entity/villager/profession/washer": {
+      "part": "hat",
+      "direction": "A washer's work clothes. By part: hat: a plain deep indigo-blue cloth cap, squared and close-fitting, with a slightly lighter edge; robe: a mid-blue linen smock over the body, lighter sky-blue at the hem and two small pale buttons down the front, the cloth a little darker and creased where it is wet.",
+      "facesheet": true
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "09df9aaa26cf2b5d321ddcb595db81d7125a9f5ed4a1086528e6b8618cb732ac",
+    "suggested_materials": [
+      "dyed_wool"
+    ],
+    "generated": {
+      "family": "8c6cfbe9005638c555a2ae2fb007d583396ec618959c09c5b9060d6dfcd3c63a",
+      "materials": "e91bb53e25fb4ff318d036ea9a728c8fb7d7f4aac5159de4f3d63e90819c2357",
+      "identity": "585125466b7672d2f83a663cbc4bf3417314679e8edbd2a072b7a0c52488e53d",
+      "art_direction": "fceab6d9849769959446b55b416065d4c8f0069cd809a17e756ba52ebfd0c1d6",
+      "preserve": "026882dc4e9b5e97e1e59a8a6131bc91ed7b234d23a3060e0dc39f840aebea04",
+      "avoid": "cc33aa645da6d6f76dd954e3488af24ffb499342089691bca3a19d5a2d6d31f9",
+      "faces": "753f997a0c323f0caf366c2d6f1dea6c8b692e3dbde621d1dcc8b8c7c3598690",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

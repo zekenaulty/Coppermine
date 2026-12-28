@@ -1,0 +1,57 @@
+{
+  "asset": "minecraft:entity/warden/warden_heart",
+  "name": "Warden Heart",
+  "family": "creatures.monsters",
+  "materials": [
+    "organic"
+  ],
+  "identity": "The Warden Heart is a tiny, floating organic core used as an overlay on the warden skin, reading as a compact glowing organ rather than a separate item. It is a very small irregular cluster set slightly left of center in the sprite, with no frame, handle, or secondary parts.",
+  "art_direction": {
+    "composition": "A sparse compact cluster of jagged pixel facets with a dark inner mass and brighter teal edges, leaving most of the 128x128 canvas empty. The shape should feel like a biological pulse-node: compact, asymmetric, and slightly split into two close lobes.",
+    "palette": "Deep abyssal teal, black-green shadow, and a small amount of brighter cyan-teal sparkle, with the rest of the square empty/transparent.",
+    "details": "Keep the silhouette tiny and irregular, with a mottled core and a few sharp bright flecks that suggest a faint internal pulse. The sprite should read as a living embedded heart-organ, eerie and subtle, with no mechanical housing or added anatomy.",
+    "character": "Ancient, subterranean, and ominously alive; like a buried glow seen through mineral-dark skin.",
+    "placement": "Keep the cluster in the same upper-left area of the sprite with the same small scale and isolated presence.",
+    "opacity": "Use transparent empty pixels for almost the entire canvas; only the little heart cluster should carry paint."
+  },
+  "preserve": [
+    "A very small isolated heart-like cluster rather than a full figure or icon.",
+    "Upper-left placement within the sprite.",
+    "Irregular organic outline with dark center and brighter teal highlights.",
+    "No added hardware, frame, text, or surrounding anatomy."
+  ],
+  "avoid": [
+    "Making it large, centered, or symmetrical.",
+    "Turning it into a mechanical core, gemstone, or full body part.",
+    "Adding outlines, labels, borders, or extra ornaments."
+  ],
+  "faces": {
+    "minecraft:entity/warden/warden_heart": {
+      "part": "heart core",
+      "direction": "A tiny organic cluster of dark teal and black-green pixels with brighter cyan-teal accents, irregularly split into a few close lobes and surrounded by empty transparent space; no opening, glass, or fire. By part: body: A very small hidden heart-organ overlay, painted as a compact glowing biological core with mottled dark teal shading and a few brighter pulse flecks; the rest of the layer is empty."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "2473acb9732c0ee9707397dc5171d7728c5f5fdd5dd209b5f85ea8f80741423a",
+    "suggested_materials": [
+      "glow_organ"
+    ],
+    "generated": {
+      "family": "e5f8ce66c0d19993ab67e25ae679d3c9b92c2316490b7370b577fd016e8489f1",
+      "materials": "2ad15e2361d7e15e21eea0c46223c7ed112e77afa6196affed26e0d8bd363dc7",
+      "identity": "eb18841d0a365ab8632cf7406dc54ca738dcaba432423312d951ecf7f896e653",
+      "art_direction": "5aceba9f6142a9f94f9c4e4f63d1b8bf1514af62c404189f12d2bf7b51089767",
+      "preserve": "5ff10dd85816c8eb6431c1e22dc026a31997818f8bcb6a0f99d657de2d4e4b76",
+      "avoid": "9eb340661f18b8cf52874299f8aee0997170d6c3abc7ced5be843316ed123544",
+      "faces": "ecb299f3dd750b8bafb7ea2943931e4c35a837a8f1781768992ef29d94de420e",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

@@ -1,0 +1,65 @@
+{
+  "asset": "create:block/schematic_table",
+  "name": "Schematic Table",
+  "family": "architecture.furnishing",
+  "materials": [
+    "stained_timber",
+    "stone",
+    "andesite_alloy"
+  ],
+  "identity": "A compact Create schematic table with a wooden body, a narrow dark band near the top, and a pale stone-grey working area on the front-facing texture. Its silhouette is a simple square workstation block with a darker top edge and a lighter lower panel, and the top texture is a single timber slab.",
+  "art_direction": {
+    "composition": "Keep the block read as a utilitarian drafting/work table: a warm timber shell with crisp, straight board geometry and a restrained grey inset for the schematic surface. Let the upper band feel like a built-in trim or rail, while the large lower area stays plain and readable.",
+    "palette": "Use dark brown stained wood, muted amber-brown midtones, a cool blue-violet accent strip in the upper band, and a flat pale stone-grey panel with soft shaded variations. The overall mood should be practical and workshop-clean, with no ornamental flourish.",
+    "details": "The side texture should preserve the narrow top trim, the broad central grey work panel, and the lower pale strip, all aligned as flat, stacked bands. The top texture should remain a plain wooden tabletop with visible plank grain and a slightly darker border at the edges.",
+    "character": "A precise, hand-built engineer’s table: sturdy, orderly, and slightly technical, but still warm from wood and wear.",
+    "surface_treatment": "Paint the grey face as a quiet inset surface with broad, blocky tonal shifts rather than a detailed printed image.",
+    "wear": "Add subtle contact wear on edges and corners only, keeping the center areas calm and legible."
+  },
+  "preserve": [
+    "Two-texture layout: one side texture and one top texture.",
+    "Side face must keep the upper dark band, middle grey field, and lower lighter strip in that vertical order.",
+    "Top face must remain a single wooden slab with no added openings or fixtures.",
+    "Block must read as a workstation table, not a cabinet or chest."
+  ],
+  "avoid": [
+    "No extra drawers, hinges, handles, or legs.",
+    "No text, symbols, blueprints, or control markings.",
+    "No perspective tricks, cast shadows, or background elements."
+  ],
+  "faces": {
+    "create:block/schematic_table_side": {
+      "part": "side body and inset work face",
+      "direction": "A stacked horizontal layout: a dark brown wooden top rail, a thin blue-violet band just beneath it, a large cool grey central panel, and a narrow pale grey strip along the bottom. The grey regions read as flat workstation panels with no openings, while the wood remains solid and plank-like."
+    },
+    "create:block/schematic_table_top": {
+      "part": "tabletop",
+      "direction": "A single square wooden top made of warm stained boards with visible grain and slightly darker edge framing. The surface is plain and closed, with gentle tonal variation only and no holes, tools, or fittings."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The bright magenta on the source appears to be transparency/unused atlas space rather than part of the object; leave it empty in the painted asset."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "9cd91a0ea6178a42cde5d0865d133d0b67acc429fd723d8f696a715be0ce54c4",
+    "suggested_materials": [
+      "chalk"
+    ],
+    "generated": {
+      "family": "17837a35074f38e88a6859f21b9b105f5018f21b9c7dc14030f62dc2ee160480",
+      "materials": "72261055ea8a45529e509608d09014fcf2e3c62f9d53f7f96b92d11270409732",
+      "identity": "9244e2bb545e8449708d1fc4ee934fb18645971ced09c26900eca0bdc56a4957",
+      "art_direction": "2953a474238a1775ce88c7d29c1b10b56275bc56416196fe71fbd0266805a372",
+      "preserve": "20deaa7d585e1ee70ebb70217810eb4e75c11bc9d309ac3aa3bc50ccf0d8f8b9",
+      "avoid": "2e85f029fb9ba6d1575b78aafe5ebc6195d52e2387526e0ec98f998d3497a556",
+      "faces": "f9964592dd4e5953558b0796390a075b5778cfd86b3185600d491b50804e3381",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "080e699026de9316a990f8880678df05fb77af50ec3fad3ce1d0c40fbe7cb476"
+    }
+  }
+}

@@ -1,0 +1,80 @@
+{
+  "asset": "minecraft:block/observer",
+  "name": "Observer",
+  "family": "mechanisms.redstone",
+  "materials": [
+    "stone",
+    "iron",
+    "redstone"
+  ],
+  "identity": "A blocky observer module: a compact square-faced machine with a dark rear panel, a distinct sensor face, and a separate top face. The back state differs by a small central red indicator while the front keeps the twin eye sockets and central nose-like ridge.",
+  "art_direction": {
+    "composition": "Keep the observer as a tight, symmetrical cube with a banded frame at top and bottom, dark side casing, and a distinct front sensor plate. Preserve the exact face roles and the centered indicator elements, including the lit-vs-unlit rear state.",
+    "palette": "Cool charcoal and slate greys with medium iron highlights, a pale silver sensor face, and a single vivid red power dot when active. Use restrained contrast, with the lit rear version adding a warmer red accent instead of changing the form.",
+    "details": "The rear texture is a dark square panel with a thin light cap and base strip, and a tiny centered red core that becomes brighter on the powered version. The front texture is a pale mechanical face with two small dark square apertures near the upper corners and a narrow central projection; the side texture is a plain dark casing with a light top and bottom band, and the top texture is a mottled stone-iron cap with a lighter central raised shape.",
+    "character": "A terse, watchful device with a clinical industrial feel, like a sealed sensor brick built for precise timing. It should feel engineered rather than decorative, with hard edges and a quiet red pulse when active.",
+    "surface_style": "Use flat, controlled planes with slightly worn edges and small contact highlights, keeping the surfaces compact and utilitarian.",
+    "powered_state": "In the lit back version, make only the center indicator glow brighter and slightly more saturated red; do not add any aura or extra lights."
+  },
+  "preserve": [
+    "Square observer silhouette with separate front, back, side, and top faces.",
+    "Rear face has a centered red indicator and a thin light strip at top and bottom.",
+    "Front face has two dark upper apertures and a centered narrow protrusion.",
+    "Side face remains a plain dark casing with only the existing top and bottom bands.",
+    "Top face is a mottled cap with a lighter central raised form.",
+    "No extra openings, ports, labels, or fittings beyond those already present."
+  ],
+  "avoid": [
+    "Do not add pipes, vents, screws, or new seams that change the block's read.",
+    "Do not turn the front face into a lens, screen, or grille; keep the twin eye-like apertures.",
+    "Do not add glow spill, haloing, or animated effects outside the powered rear dot."
+  ],
+  "faces": {
+    "minecraft:block/observer_back": {
+      "part": "rear panel",
+      "direction": "A dark square back plate with a thin light grey cap strip and matching base strip, plus a tiny centered deep red indicator set into the middle of the face."
+    },
+    "minecraft:block/observer_back_on": {
+      "part": "powered rear panel",
+      "direction": "The same back plate and framing strips, but the central indicator is brighter scarlet and slightly more luminous while the rest stays dark and matte."
+    },
+    "minecraft:block/observer_front": {
+      "part": "sensor face",
+      "direction": "A pale mechanical front with two small dark square apertures near the upper left and right, a narrow central ridge below them, and a light grey lower band that closes the face."
+    },
+    "minecraft:block/observer_side": {
+      "part": "side casing",
+      "direction": "A plain charcoal side wall with a darker central field, a thin light grey band across the top, and a matching band across the bottom, with no openings."
+    },
+    "minecraft:block/observer_top": {
+      "part": "top cap",
+      "direction": "A mottled grey cap with a lighter central raised shape and soft blocky patches around it, reading as a solid upper housing rather than an opening."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The top face reads as a pale central raised block over a rougher stone-like cap; exact material balance can be interpreted conservatively.",
+    "The side face may be nearly identical on both lateral sides, with only minor tonal variation."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "9a12c33a8a2585caaaea2e67ead3f319abbcd55847b1951848046a290baf76cd",
+    "suggested_materials": [
+      "pale ceramic"
+    ],
+    "generated": {
+      "family": "7c055a1d8651cc24599ef889ba5934f9b584e8524a14e478f0828d4ecde09d06",
+      "materials": "0e19f91386022bc8d9ad8c272fa0ce21ad2c51784cbf0bfded4589b124256f04",
+      "identity": "be16a839a4ec1d79c2ef3bfb6fd9a0634727d683967f1e004f60aada66aca560",
+      "art_direction": "74dec404c9c2864e233d89ed29c89e590d0a05455521eaa7e238ef74ca79e19d",
+      "preserve": "9dd16ed290f4d24f7b10008639ba41c6f7b9dd9ffb6845d31166c1bad2d30e27",
+      "avoid": "eb099f48067babaee458c3421fc6d99e7802fed30c5c062b06a3ff76e2497b06",
+      "faces": "20906113fb97923619b98e9797730ada4f22442e809c0afd8cee8396e5f5f640",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "1caa6fc80f18cfece8073fc1e27073f956091a5f15525c0b95cdfd91336d07e8"
+    }
+  }
+}

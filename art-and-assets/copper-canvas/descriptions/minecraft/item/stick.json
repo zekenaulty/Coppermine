@@ -1,0 +1,54 @@
+{
+  "asset": "minecraft:item/stick",
+  "name": "Stick",
+  "family": "items.materials",
+  "materials": [
+    "honey_oak"
+  ],
+  "identity": "A single slim wooden stick, shown as a short diagonal rod running from lower left to upper right. It has no joints, bindings, tips, or extra parts; just a simple tapered shaft with transparency around it.",
+  "art_direction": {
+    "composition": "Paint it as one narrow splintered twig-like rod with a few faceted turns, slightly thicker at one end and thinner at the other. Keep the silhouette clean and spare, with the wood mass centered on the diagonal and empty space all around.",
+    "palette": "Warm honey-brown wood with darker brown accents in the grain and tiny shadowed notches; keep the overall look dry and natural against transparency.",
+    "details": "Use a few broken grain strokes and small angular shade planes to suggest cut wood rather than a crafted dowel. The shape should read instantly as a plain stick, with no metal, bark plates, bands, or markings.",
+    "character": "A humble, slightly rough-handled twig with handcrafted warmth, rendered with restrained comic-plate clarity.",
+    "ink_contour": "Use a crisp dark outline along the lower and shaded edges, tapering into thinner broken strokes where the wood turns.",
+    "surface": "Keep the middle planes quieter and flatter, with only subtle tonal shifts so the stick stays legible at inventory size."
+  },
+  "preserve": [
+    "Single diagonal stick silhouette from lower left to upper right.",
+    "Plain shaft only, with no added fittings, openings, or separate segments.",
+    "Transparent background around the object."
+  ],
+  "avoid": [
+    "Hooks, knots, leaves, lashings, or carved details.",
+    "Metallic shine or polished tool-like finish.",
+    "Any surrounding scene or backdrop."
+  ],
+  "faces": {
+    "minecraft:item/stick": {
+      "part": "whole stick sprite",
+      "direction": "A narrow diagonal wooden rod with a slightly thicker upper-right end and a slimmer lower-left end, shaded in two to three simple wood planes with a few dark grain strokes and no attached parts."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "3db8388eddbe3d0f02e9f128e51846b354ce924801a681bea7651548a8c589b6",
+    "suggested_materials": [],
+    "generated": {
+      "family": "e88d53dd0f2c744db39f1e1f78b4f431256ef1acdae1b6a531a5ed8beca21e29",
+      "materials": "14b7261e92f4b559fa582cbe61e7a67cfb57a92da9d95b0739c12e0e0f3a349e",
+      "identity": "385eb427f2e83619793f91f57b9c7875e4f0bbbb28c40dea75c073997fd64a1d",
+      "art_direction": "9dc28b260dd107911992fcbcfc90bc007a29cf6de3cf5040bf7fa5809763f169",
+      "preserve": "c64baf51cab0aa9e58e94af314ae6d955499825bc5e4bd8302f8cd3f01c3edda",
+      "avoid": "6dcc0087012348a009cd42071fa2d43f9e6c48b957dd42fa91f9b51c089829dd",
+      "faces": "f3e62a1f038ea252de7df5b1de21b87f04786e8c4f86df3441a6a1c3111986f0",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

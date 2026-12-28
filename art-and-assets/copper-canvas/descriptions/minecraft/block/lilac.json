@@ -1,0 +1,60 @@
+{
+  "asset": "minecraft:block/lilac",
+  "name": "Lilac",
+  "family": "flora.plants",
+  "materials": [
+    "organic",
+    "foliage"
+  ],
+  "identity": "A lilac flower stalk, shown as a cut-out plant sprite with no pot or ground, split into a lower leafy stem texture and an upper blossom texture. The plant is a slim upright sprig with clustered petals and leaves that read clearly as a lilac from the two stacked parts.",
+  "art_direction": {
+    "composition": "Keep the tall, narrow, upright silhouette and the separation between the leafy lower section and the blossom-heavy upper section. Paint it as a clean cut-out sprite with the stem centered and the flower clusters stepping outward asymmetrically, leaving transparent space around the plant.",
+    "palette": "Use bright magenta-lilac blossoms, medium green stems and leaves, and a few softer lavender highlights and shadowed purples. Keep the colours lively and saturated, with small darker accents in overlaps.",
+    "details": "The lower texture should concentrate on the stem and the lower leaf clusters, with petals beginning only where the sprig starts to flower. The upper texture should read as the main bloom cluster, denser with lilac florets and lighter lavender tips, still thin enough to stay recognisably plant-like against transparency.",
+    "character": "Delicate, springlike, and slightly windswept, with the blossoms forming a loose cone rather than a perfect bouquet. Give it a hand-painted, ornamental garden feel without adding any vase, soil, or extra foliage mass.",
+    "cutout_readability": "Keep the edges crisp against empty transparency so the silhouette stays legible in inventory and world placement.",
+    "botanical_structure": "Use small grouped florets and narrow leaves, with gentle overlap and no repeated decorative motif."
+  },
+  "preserve": [
+    "A single lilac plant with an upright, slender silhouette.",
+    "Two separate textures: a lower leafy/stem section and an upper blossom section.",
+    "Transparent background around the plant.",
+    "No pot, vase, roots, or ground attachment."
+  ],
+  "avoid": [
+    "Adding a container, stem bundle, or any extra flowers not implied by the lilac shape.",
+    "Turning it into a full bouquet or bush.",
+    "Hard outlines that make it look like a sticker with no painted form."
+  ],
+  "faces": {
+    "minecraft:block/lilac_bottom": {
+      "part": "lower stem and leaf section",
+      "direction": "A narrow green central stem with a few angled leaf clusters and the first lilac petals beginning near the upper edge, all arranged as a vertical cut-out plant fragment."
+    },
+    "minecraft:block/lilac_top": {
+      "part": "upper blossom cluster",
+      "direction": "A denser spray of lilac florets and small leaves around the stem, forming the main flower head while keeping the plant slender and open at the edges."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "9b3ab7c99741ce13b5a17375296989db024d35894a2fdb5bf4f61fb3583724ac",
+    "suggested_materials": [],
+    "generated": {
+      "family": "f617b09d96a69b974775be3dbff4764fd6d54f7767c4fa8844dab519b1f83f4d",
+      "materials": "775fe30ab48965955a57556ae62654eed960bb25eb0b207e5f33df86c1a26de3",
+      "identity": "66e5a70a9a365b3cdd3bfaf1da6cf2acac4e441299725d4fd04443b8e77a05ce",
+      "art_direction": "9842cfca9085651735e440ad05e52dde2e1dcafd617f7a1c7e237830bd96bffd",
+      "preserve": "880e7ee794cc68e25d29bfd9d33704ad751f9e75b23b2a43ab49a379fd54c45c",
+      "avoid": "e8f5a71fed46ad017ccd00881a3894155c49f484c76d854e95069ccfe2666040",
+      "faces": "e3bca778372bb4930e4e3735966bf91b18b84eb98737d0c4287b4114a98a6cf6",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

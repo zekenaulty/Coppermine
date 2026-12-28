@@ -1,0 +1,58 @@
+{
+  "asset": "coppermine:block/tin_block",
+  "name": "Block of Tin",
+  "family": "architecture.metal",
+  "materials": [
+    "iron"
+  ],
+  "identity": "A solid block of tin metal, read as a compact cast or rolled ingot block with no openings or separate fittings. Its silhouette is a plain full cube texture with subtle hammered facets and a brighter worn face-catching sheen.",
+  "art_direction": {
+    "composition": "Paint a single seamless metal block with broad cool-grey planes, soft bevels at the edges, and a few brighter worn patches that suggest smooth worked tin. Keep the surface mostly quiet and even, with only small facet shifts and gentle tonal variation.",
+    "palette": "Pale silvery grey with colder mid-grey shadows, faint bluish tint in the recesses, and small bright highlights on exposed planes.",
+    "details": "The surface should feel dense, matte-satin, and slightly industrial, with tiny scratches and restrained mottling rather than strong patterning. Let the lighting read as a soft glow from the top-left, but keep the block itself fully solid and unbroken.",
+    "character": "Clean, utilitarian, and lightly polished, like a simple cast metal stock block in a clockwork workshop.",
+    "surface_rhythm": "Use chunky angular facets and a few broken highlight shapes so the metal feels hand-finished rather than perfectly smooth.",
+    "wear": "Concentrate the brightest wear on exposed corners and the most open central planes, leaving sheltered areas a little duller."
+  },
+  "preserve": [
+    "Solid cube-like block form with no holes, seams, or added hardware.",
+    "Single continuous tin-metal texture covering the entire block.",
+    "Subtle faceted metal surface with brighter worn areas and darker recessed tones."
+  ],
+  "avoid": [
+    "Adding rivets, straps, vents, panels, or mechanical fixtures.",
+    "Making it look like stone, glass, or a container.",
+    "Strong gradients, deep rust, or heavy weathering."
+  ],
+  "faces": {
+    "coppermine:block/tin_block": {
+      "part": "all visible cube faces",
+      "direction": "the full block surface shown on the texture atlas, painted as one continuous metal face set rather than separate components"
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The sprite is very small and low-detail, so the exact distribution of highlights and micro-scratches is approximate."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "e03f38007247447d3e1b05e02a5f972960fc4b94be74ee344c894910559267a1",
+    "suggested_materials": [
+      "tin"
+    ],
+    "generated": {
+      "family": "23e1e3d8a77796d09f8c1cee376379cdc5aad19d13283131117c67701db738ed",
+      "materials": "856432cc663923a7e5e5abc4d782bd6060925d6329e1c77787faa31ba9388e6d",
+      "identity": "0333c21778adf658d220459b45e437a5320f14782a3a23b1216024b7217033b2",
+      "art_direction": "73c7e62c88a614d1df84cea89a2c4ae9aa412792b5540ddea925aba82e329d79",
+      "preserve": "c63f30136bbc4f099eb8d3e3a1780789b0fecedc620a7182502f2062df120aeb",
+      "avoid": "ba05166f9ea642cffe499be26bd954902cbb4b5704cfcab13bb2b8fcce4ad20d",
+      "faces": "c02fe3e11ed727e5877fa18c9950f8cec1e97ed4b694b8468a94b8f19e647833",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "5438b05942593b360f98f513ed59ca6d310e6d9a6686461836ef7ff57930326a"
+    }
+  }
+}

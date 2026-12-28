@@ -1,0 +1,58 @@
+{
+  "asset": "coppermine:block/column_outlet_plate",
+  "name": "Column Outlet Plate",
+  "family": "machinery.create",
+  "materials": [
+    "copper",
+    "andesite_alloy"
+  ],
+  "identity": "A square copper outlet plate for a vertical column machine, with a centered left-pointing nozzle form and a small top throat detail. It reads as a mounted mechanical faceplate with a distinct front outlet and a rear service opening implied by the atlas layout.",
+  "art_direction": {
+    "composition": "A flat plate framed by darker machine body colour, with a central warm copper outlet shape and crisp angular cut-ins around its throat. Keep the silhouette compact and geometric, with the outlet projecting visually from the plate without adding any extra ports.",
+    "palette": "Muted teal-green machine body against salmon copper, with pale grey-green edge accents and a few darker shadow wedges. Use warm highlights on the copper and cooler, subdued tones in the surrounding frame.",
+    "details": "The sprite shows a solid square mount with a central outlet form, a top throat segment, and darker side recesses that make the opening state readable. Paint the outlet as a clean mechanical cutout with bold overlap shadows and small worn edge accents, but no extra markings or text.",
+    "character": "Sturdy and industrial, like a compact component from a hand-built clockwork factory. It should feel precise, functional, and slightly worn at the contact edges.",
+    "shape_language": "Preserve the centered outlet shape and the small top-linked throat geometry exactly as the readable machine feature.",
+    "surface_treatment": "Use crisp chamfers, subtle polish on contact edges, and darker sheltered recesses to suggest a working copper assembly."
+  },
+  "preserve": [
+    "Square 16x16 plate silhouette.",
+    "Centered outlet geometry with a left-facing nozzle form.",
+    "Small top throat detail connected to the outlet.",
+    "Dark surrounding frame and recessed cut-ins that define the opening state."
+  ],
+  "avoid": [
+    "Adding extra sockets, handles, bolts, or vents not shown.",
+    "Turning the outlet into a tube, pipe, or hollow cylinder.",
+    "Changing the silhouette into a rounded or ornate shape."
+  ],
+  "faces": {
+    "coppermine:block/column_outlet_plate": {
+      "part": "The whole atlas tile, including the bottom chute throat, the north front outlet latch, and the south rear byproduct port as one mapped machine face.",
+      "direction": "Paint it as a compact copper machine plate with the outlet mass in warm copper and the surrounding body in darker teal-green metal, keeping the atlas regions readable as separate mechanical zones."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "616f304221ceb87a1544f1bb25f2f5117763a1dd874da0c27b8a3e376cb7c1bd",
+    "suggested_materials": [
+      "patinated_copper"
+    ],
+    "generated": {
+      "family": "61fc734af76956d332587ffa16d1e4a9541cfec0fa2f5eff9505e5b03370f584",
+      "materials": "08666c782f01409405e954cd8e4259593fa5ffce83f1e63f6c4fdcd4e517f04e",
+      "identity": "69f34db70be72a9b8221ae5187b6976eb90830e4fd12c0b69251148d6d71db7d",
+      "art_direction": "7135d67c18eec6abb4334082059e3ce1bdcd0959aee29f67cb7237612236796e",
+      "preserve": "0246f0cc0978ccf32037a01ed99f46c99dc39a74b8717c751e314aee531e3df5",
+      "avoid": "68a3e5be9d50139eb834aae51ce3f5a841342ce1d51256c9f03efd31eadde4d1",
+      "faces": "b9cfedcb1b198f9561dcc9a81c4f7c20c38be684e338a499bbb22ca19a7ba97f",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

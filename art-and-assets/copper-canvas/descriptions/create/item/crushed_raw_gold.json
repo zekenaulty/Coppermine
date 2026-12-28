@@ -1,0 +1,53 @@
+{
+  "asset": "create:item/crushed_raw_gold",
+  "name": "Crushed Raw Gold",
+  "family": "items.materials",
+  "materials": [
+    "gold"
+  ],
+  "identity": "A small loose pile of crushed raw gold flakes and nuggets, shown as a single inventory item with an irregular mound silhouette and transparent empty space around it. The mass is low and compact, with brighter gold pieces sitting on top of darker shadowed gold below.",
+  "art_direction": {
+    "composition": "Build the pile from chunky broken gold fragments and powdery clumps, keeping the irregular rounded mound centered in the sprite. Use a few bright planes for reflective chips and a darker base to make the crushed mass feel dense and heavy.",
+    "palette": "Rich yellow gold with amber shadows, pale buttery highlights, and a few deeper brown-gold recesses; keep the background fully transparent.",
+    "details": "The sprite reads as scattered crushed metal rather than a polished nugget, with several angular glints and little separated bits fused into one pile. Leave the outline jagged and uneven, with no container, tool, or extra marking.",
+    "character": "Make it feel like freshly crushed ore with a bright mineral sparkle and a slightly rough, granular texture. The overall impression should be precious, heavy, and hand-sorted.",
+    "lighting": "Use small high highlights on the top fragments and soft darker undershadows to anchor the pile without making it glossy."
+  },
+  "preserve": [
+    "Single inventory icon for crushed raw gold.",
+    "Irregular compact mound silhouette with transparent background.",
+    "Bright gold fragments grouped into one pile, with lighter highlights above and darker mass below."
+  ],
+  "avoid": [
+    "Any container, tray, or surrounding surface.",
+    "Any non-gold material, text, or decorative symbol.",
+    "A smooth ingot or coin-like shape."
+  ],
+  "faces": {
+    "create:item/crushed_raw_gold": {
+      "part": "inventory icon",
+      "direction": "A compact broken pile of gold pieces and crumbs, with several angular bright facets on the upper clumps, darker amber-gold underlayers, and transparent empty space around the irregular outline."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "13f018cc659814b21b59249a1124b91ce8fa7571523e0f7448d091269728b497",
+    "suggested_materials": [],
+    "generated": {
+      "family": "e88d53dd0f2c744db39f1e1f78b4f431256ef1acdae1b6a531a5ed8beca21e29",
+      "materials": "ffa94ea444e5ac43a3b31aa2c17b81a8dc115dda4ca18f7748bfe7533b2079fd",
+      "identity": "7e25a2a97a6620daaba78b67601e9c20a0efb907b2f3d07447a5d70e749e463f",
+      "art_direction": "72c0ba49c825be9d0f4c53ddd04047db2ee142966c8629305e4fa03c0595f1ff",
+      "preserve": "9a205f9186eee8c8927a876e17ca048f58154ad63746769ce48946a5ca2f4b2a",
+      "avoid": "597b77b872361b33e8686cb7e522a49f8db626d31fa8091cae891f9c81003dd2",
+      "faces": "884439a9f77c9c866bf915a80733286c919d87fcb119194b7edce2ccaefa5368",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "about": "Lumina's matched comparison on #504: the same assets, descriptions, model, quality, style reference and finishing, painted individually and on sheets. Paint with --only the targets in compare-targets.txt; sheets with --out a trial folder so no master is replaced.",
+  "jobs": [
+    {
+      "object": "minecraft:block/oak_planks"
+    },
+    {
+      "object": "minecraft:block/stone"
+    },
+    {
+      "object": "create:block/brass_casing"
+    },
+    {
+      "object": "coppermine:block/integrated_kiln"
+    },
+    {
+      "object": "minecraft:block/dirt"
+    },
+    {
+      "object": "minecraft:block/cobblestone"
+    },
+    {
+      "object": "create:block/andesite_casing"
+    },
+    {
+      "object": "create:block/mechanical_press"
+    },
+    {
+      "object": "create:item/precision_mechanism"
+    }
+  ]
+}

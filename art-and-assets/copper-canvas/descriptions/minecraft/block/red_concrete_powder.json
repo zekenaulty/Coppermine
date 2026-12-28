@@ -1,0 +1,54 @@
+{
+  "asset": "minecraft:block/red_concrete_powder",
+  "name": "Red Concrete Powder",
+  "family": "terrain.loose",
+  "materials": [
+    "sand"
+  ],
+  "identity": "A single block of red concrete powder, read as a loose, compacted mineral powder cube with no seams, fittings, or openings. Its state is an ordinary full block with a flat, uninterrupted silhouette on every face.",
+  "art_direction": {
+    "composition": "Paint it as an even, granular block whose surface is made of tight-packed powder with soft, irregular mottling and no directional structure. Keep the face abstract and uniform so it reads as a simple loose material rather than a constructed block.",
+    "palette": "Deep brick red with slightly darker crimson patches and a few muted scarlet flecks, all kept matte and dry. Use subtle value shifts only, so the cube stays legible without becoming noisy.",
+    "details": "The texture should show fine powder grains and small cloudy clusters distributed evenly across the square, with no borders, joints, or inset features. Let the shading stay minimal and flat, with only gentle tonal variation to suggest compacted dust.",
+    "character": "Dry, heavy, and chalky, like red mineral sand pressed into a clean cube. It should feel simple and utilitarian, with the quiet texture of a building material.",
+    "surface": "Use irregular but restrained mottling so the block does not look patterned or tiled.",
+    "lighting": "Keep illumination even and neutral, with no glossy shine or strong directional shadow."
+  },
+  "preserve": [
+    "Full cube silhouette with identical, uninterrupted faces.",
+    "No openings, hardware, trim, or carved details.",
+    "Red powdery appearance with soft granular variation."
+  ],
+  "avoid": [
+    "Bricks, seams, cracks, or panel lines.",
+    "Glossy concrete sheen or wet-looking highlights.",
+    "Any symbol, face, or repeated motif."
+  ],
+  "faces": {
+    "minecraft:block/red_concrete_powder": {
+      "part": "block face",
+      "direction": "A flat red powder surface with a dry granular finish, softly mottled in darker and lighter crimson patches and no visible joints or features."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "60b3b60136c93ef7daabf43ddfd59ba3734ddc0f708fda1e2eea0a1621bda570",
+    "suggested_materials": [],
+    "generated": {
+      "family": "8286e2a1587a554bc0fc9477ad9ddddde38f352a944f5da646a25959131d71c7",
+      "materials": "8b4f0eae58009470eea930c27b5b62b8907bb5d91d3aabe0410531b20709b66e",
+      "identity": "9707d36c9e92820511c526e99f7cf6ec5d6409488488a5902de4222e26baa71d",
+      "art_direction": "41aa258dc04e24fbdbc5727d681ce748b402e6e106ef5f8d27b0fe47d8def0a4",
+      "preserve": "2e93c90d79de6880b0ab0fea11e87f032902bae9601194f00f5f3acaf88e455c",
+      "avoid": "9d4ff7a5b940c9d92b6541124fd3e7e192fd4892c2ff74016b9b45ce30f55359",
+      "faces": "f1b5bb3cb55cc63e8e2f08c0409f5454e4e6e2ecf8186d52392b93311aa36f3d",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

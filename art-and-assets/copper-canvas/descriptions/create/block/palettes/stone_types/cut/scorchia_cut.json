@@ -1,0 +1,56 @@
+{
+  "asset": "create:block/palettes/stone_types/cut/scorchia_cut",
+  "name": "Scorchia Cut",
+  "family": "architecture.masonry",
+  "materials": [
+    "stone"
+  ],
+  "identity": "A cut scorchia stone block with a flat, tightly tiled surface and no distinct hardware, openings, or decorative trim. It reads as a dense mineral block with angular fracture planes and an even, repeating layout on all faces.",
+  "art_direction": {
+    "composition": "Use a compact stone field of irregular cut facets that repeat cleanly across the cube, with only subtle plane breaks and no standout motif. Keep the silhouette fully blocky and the surface visually heavy, as if dressed stone has been cut into small interlocking pieces.",
+    "palette": "Dark charcoal and blue-grey stone with muted greenish-grey notes, low contrast, and a few slightly lighter chips to suggest cut mineral edges. Shadows should sit in a few bold shapes rather than many tiny ones.",
+    "details": "Paint the whole atlas as one continuous stone surface with crisp seams and uneven slab-like fragments, but no bricks, veins, or visible mortar. The texture should feel cold, hard, and slightly worn, with broken edges gently emphasized by the linework.",
+    "character": "Stoic, industrial, and volcanic-cold, like a precision-cut stone from a deep workshop wall. It should feel mined rather than ornamental.",
+    "surface_rhythm": "Break the face into irregular angular fields that read as cut stone plates, avoiding any symmetry or repeated emblem-like shapes.",
+    "lighting": "Use subdued neutral lighting with small contact shadows tucked into the seam lines, keeping the overall block flat and readable."
+  },
+  "preserve": [
+    "Single block cube texture used on all six faces.",
+    "Dense cut-stone appearance with irregular angular seams.",
+    "No openings, fittings, borders, or separate top/bottom motifs."
+  ],
+  "avoid": [
+    "Visible bricks or masonry courses.",
+    "Metal, wood, glass, or glowing details.",
+    "Strong directional shading or scene-like perspective."
+  ],
+  "faces": {
+    "create:block/palettes/stone_types/cut/scorchia_cut": {
+      "part": "entire block surface",
+      "direction": "A full-cube cut stone face made of irregular dark mineral plates and angular seams, with a few lighter chipped edges and no distinct emblem, opening, or separate panel."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "c0aa65a398cc95423f1aedac85f1e866181a952b86bae469e04cd0b0a2012612",
+    "suggested_materials": [
+      "scorchia stone"
+    ],
+    "generated": {
+      "family": "87b90911a81fefaedf4db215bb65e87d301d5122c4a7e013a3279aef77b72022",
+      "materials": "055ef6a5030cff1d5ab2e6a20bebad1cbc2e59179318e9d5b78d9f1140ac1360",
+      "identity": "38a006f1f5798a2314588ac474f448380b5fefa5184f41a536a675e742fec6f4",
+      "art_direction": "f3ebfbc72f17f121a69fde70a007aa5d3657b53b9beb73e3f59b69aaec14fc4a",
+      "preserve": "f232fd25b94fbb2d2800c2066b09592880d20e959ef78de6459abb1d43f1a1da",
+      "avoid": "17aefc4f7417ee7acbdc1fed3b79ec97f06138668c8901dcb746020d526de8b3",
+      "faces": "56fc2a179a38a7b44e3e70aa23091cff9fd0bb3d5ee7690fc320684b01a8600d",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

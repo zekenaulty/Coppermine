@@ -1,0 +1,53 @@
+{
+  "asset": "minecraft:item/cooked_chicken",
+  "name": "Cooked Chicken",
+  "family": "items.food",
+  "materials": [
+    "organic"
+  ],
+  "identity": "A cooked chicken drumstick shown as a single inventory food icon, with the rounded meaty body centered and the small bone stub extending from the lower-left edge. The silhouette is compact and asymmetrical, and the brown-to-pale cooked flesh must still read clearly as poultry.",
+  "art_direction": {
+    "composition": "Paint it as a plump roasted meat piece with one pale bone end, using chunky faceted shading to suggest the rounded flesh and crisp cooked skin. Keep the sprite isolated on transparency with no added garnish or plate.",
+    "palette": "Use warm roasted browns, caramel, tan, and pale beige, with a slightly darker toasted edge and a small bright highlight on the upper flesh.",
+    "details": "The body should have broad, curved meat lobes and a lighter central patch where the flesh catches the light, while the bone tip stays small and pale. Shadows should sit in two or three bold shapes to emphasize the underside and the tucked-over curve of the drumstick.",
+    "character": "Make it look appetising, hearty, and slightly stylised, like a freshly cooked piece from a rustic feast. It should feel compact and weighty rather than greasy or glossy.",
+    "shading": "Use a few deliberate color bands and soft pigment variation to imply roasted texture without adding any crust pattern that repeats visibly."
+  },
+  "preserve": [
+    "Single cooked chicken drumstick icon.",
+    "One pale bone end at the lower-left of the piece.",
+    "Rounded, asymmetrical silhouette with the meat mass occupying most of the sprite.",
+    "Transparent background with no extra objects or text."
+  ],
+  "avoid": [
+    "Do not turn it into a whole roast, a wing, a leg with a second bone, or a plated meal.",
+    "Do not add bones, sauce, steam, garnish, or charcoal marks not implied by the sprite."
+  ],
+  "faces": {
+    "minecraft:item/cooked_chicken": {
+      "part": "whole food icon",
+      "direction": "A single roasted chicken drumstick with the meaty bulb filling most of the sprite and a small bone stub protruding from the lower-left end. The sprite shows browned cooked flesh in layered lumps, a pale highlight on the upper surface, and darker toasted edges around the underside."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "66999b0e5aea6c146041123baaafc45fcfe52f4edabba42882cd229d2697c10f",
+    "suggested_materials": [],
+    "generated": {
+      "family": "eb328c80b2b4dc64099bf4dd055eb8b728ef6b2b590117e117bea7673a0a96d1",
+      "materials": "2ad15e2361d7e15e21eea0c46223c7ed112e77afa6196affed26e0d8bd363dc7",
+      "identity": "778473471e43c13950f53ee2d59a1b7fb9545207fd8cb2fcb05a9ceb762d70e8",
+      "art_direction": "9c89fbbd63d95f80d5ab84e9d5a204b136d4bf7f5d4264a15233dabdc27a1790",
+      "preserve": "74613da184791bdc4bccf23d8f162227cbb4bf641ba1501232a738a4425f6aa4",
+      "avoid": "3be03fcf9b9dfbc2a45217490acb855b9e30983aa88c9dd69831c6a61c007486",
+      "faces": "d055d0bc0a99c3e0efeb9abe30d58c9e49736400b3974a5f654493f093e4fbe0",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

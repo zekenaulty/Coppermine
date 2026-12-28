@@ -1,0 +1,62 @@
+{
+  "asset": "minecraft:entity/illager/illusioner",
+  "name": "Illusioner",
+  "family": "creatures.folk",
+  "materials": [
+    "skin",
+    "wool",
+    "leather"
+  ],
+  "identity": "Illusioner, an illager mage with a grey face, long nose, dark tunic body, folded arms, blue hooded robe, and blue sleeves and hands laid out in the standard humanoid skin template.",
+  "art_direction": {
+    "composition": "Paint it as a front-facing character skin with the same Minecraft box layout: head, nose, hat, body, legs, arms, robe and hands all clearly separated and aligned to their usual places.",
+    "palette": "Cold grey skin and charcoal clothing against saturated blue garments, with small teal and magenta speckles in the robe for a magical, stage-lit feel.",
+    "details": "Keep the illusioner's face readable with the nose centered low on the head and the hat sitting above it; the robe should read as the outer garment, while the darker body stays beneath and the folded arms cross the chest. Use crisp inked edges, soft hand-painted shading, and a few broken highlight strokes on the blue cloth to suggest woven fabric and spellcraft.",
+    "character": "Reserved, sly and theatrical, with cool ceremonial colors and a slightly ominous magician's presence.",
+    "surface": "Let the blue cloth have subtle speckling and mottled pigment variation, but keep it controlled and evenly distributed.",
+    "shading": "Use two or three bold shadow masses on the robe and body, with gentle transitions on the face and hands.",
+    "silhouette": "Preserve the broad hooded upper shape, narrow nose, and the tucked-in crossed-arm stance."
+  },
+  "preserve": [
+    "Humanoid illager skin layout with separate head, nose, hat, body, robe, folded arms, folded hands, legs, and side arms.",
+    "Grey face with prominent nose and darker clothing beneath the robe.",
+    "Blue hood/hat and robe elements, with the robe acting as the outer layer.",
+    "Folded arms across the chest and hands visible in front.",
+    "Standard front-facing Minecraft skin placement for all parts."
+  ],
+  "avoid": [
+    "Adding any extra accessories, belts, emblems, pouches, or weapons.",
+    "Changing the pose or moving the nose, hands, arms, or robe openings from their original places.",
+    "Making the robe transparent, open, or decorative with symbols not present in the sprite.",
+    "Turning the skin into a full-body costume that hides the illager structure."
+  ],
+  "faces": {
+    "minecraft:entity/illager/illusioner": {
+      "part": "head",
+      "direction": "A grey illager head with flat pale stone-grey planes, darker side shading, and small dark eye sockets; the face is stern and unadorned except for the long nose attachment and the hood edge above. By part: head: The head is the illager's grey face and skull block, plain and stern with soft stone-grey shading; nose: The nose is the long central villager-style nose, rendered as a dark grey protruding block; hat: The hat is the blue hood or cap around the top of the head, cloth-like and shadowed; body: The body is the dark torso garment, a charcoal tunic beneath the outer robe; left leg + right leg: The legs are the pair of simple dark lower limbs, plain and vertical; folded arms: The folded arms are the crossed blue sleeves across the chest, forming the main gesture; robe: The robe is the large outer blue garment, speckled and magical-looking, wrapping the lower body; folded hands: The folded hands are the small front hands tucked beneath the crossed sleeves, painted in brighter blue-grey cloth tones; left arm + right arm: The side arms are the narrow blue sleeves at the sides, aligned with the robe and hands."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "2bad1427aba0f7ddc49df1c2892c7b8077e826a231ff50d1bc6cdc650d575376",
+    "suggested_materials": [
+      "dyed_cloth"
+    ],
+    "generated": {
+      "family": "8c6cfbe9005638c555a2ae2fb007d583396ec618959c09c5b9060d6dfcd3c63a",
+      "materials": "b3ba37bea67b8daf2bb9ae1affcde59632d5e2f77dfb11c1bf17b9e5f5a24a3b",
+      "identity": "675a14f7da48c9b10a47474c1403e859e39737467558e4ae474d32e8debfec8e",
+      "art_direction": "0476d652254589e0567c1646375389c66574cf721ae90f2b384fa435189ec5e7",
+      "preserve": "1e3ea37a45a98d55d6674275ef969b524520b4414ad6bd8dab0bfb9cf468ce5b",
+      "avoid": "0659579a14855b2c74f4599ad6fadb54b47410621c6ce52e8d74716de6f48238",
+      "faces": "17078a4a20734e0721f8c36b462d06bca2b78ccf3a4fb073ba11cc10bb70d3a7",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

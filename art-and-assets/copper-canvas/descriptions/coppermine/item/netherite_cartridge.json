@@ -1,0 +1,58 @@
+{
+  "asset": "coppermine:item/netherite_cartridge",
+  "name": "Netherite Cartridge",
+  "family": "items.goods",
+  "materials": [
+    "forged_iron",
+    "netherrack"
+  ],
+  "identity": "A squat, faceted netherite cartridge with a dark tapered body and a lighter inset top block, shown as a single inventory item. The silhouette is compact and angular, with small protruding lower corners and no openings, labels or moving parts.",
+  "art_direction": {
+    "composition": "Paint it as a heavy mechanical core in blocky stepped planes: a pale grey-metal cap sits on top of a broad charcoal body with hard black shadow breaks underneath. Keep the form centered and dense, with the lower edges flaring slightly outward like a sealed cartridge shell.",
+    "palette": "Muted graphite, soot-black and bruised purple-brown with a tiny warm grey highlight on the upper mass. Shadows should be deep but controlled, giving the object a forged, heat-scarred presence without bright glow.",
+    "details": "Use crisp facet edges and a few worn bright nicks on the upper corners, with darker mass gathering around the lower body. The sprite should read as metal or mineral rather than fabric or stone, with no transparent areas.",
+    "character": "Stoic, industrial and valuable, like a sealed ammunition cell from a deep forge. It should feel compact, dense and dangerous even at small scale.",
+    "lighting": "Keep the lighting flat and even, with only small contact shadows and no halo or emission.",
+    "surface": "Suggest subtle hammered wear and heat-darkened tonal shifts instead of engraved ornament."
+  },
+  "preserve": [
+    "Single compact cartridge-like object.",
+    "Upper lighter cap over a darker main body.",
+    "Broad, low silhouette with slightly flared lower corners.",
+    "No openings, ports, seams or labels beyond the visible blocky faceting."
+  ],
+  "avoid": [
+    "Do not make it cylindrical or tube-like.",
+    "Do not add flames, sparks, glowing cores or visible mechanisms.",
+    "Do not introduce text, symbols, straps, handles or extra attachments."
+  ],
+  "faces": {
+    "coppermine:item/netherite_cartridge": {
+      "part": "The main body of the cartridge, including the dark lower mass and side planes.",
+      "direction": "Show a compact, heavy shell in dark netherrack-like tones with forged-iron faceting and soft bevels, using stacked angular shadows to define the blocky form."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "b7323c94b5988ff132aec64a6696d15c28948a6c756c92489c88c39a38a8f593",
+    "suggested_materials": [
+      "obsidian"
+    ],
+    "generated": {
+      "family": "8142ae713c28a08935652aaa62d5eb50946115cd67cc060f8a40bb7a3c0d728c",
+      "materials": "f8f11dd65866270e0126860402d81742607249c110e1008b8dcdf5b24acee965",
+      "identity": "2c236276f89c2948d54b5f165be7d6f029dd8b5b89b2bfebb4d35a380cbb70af",
+      "art_direction": "48be9597a405423b7d1c5a93b821e580a638f1e588507a1a2a45b2fa2a5b75c4",
+      "preserve": "6516dba5faa5e20d4154e1a36d2ce408f548d00b67baea732f3b28f5b869003a",
+      "avoid": "c7b997c5cc9f7b8a2b4ba074400ca189fb8371e264d8b9a0b83a9a507944c265",
+      "faces": "a6376f548beff75140e827609c8fb3dd5e07088f0946b17d44af640e4428857e",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

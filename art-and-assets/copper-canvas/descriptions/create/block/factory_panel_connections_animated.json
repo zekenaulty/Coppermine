@@ -1,0 +1,55 @@
+{
+  "asset": "create:block/factory_panel_connections_animated",
+  "name": "Factory Panel Connections Animated",
+  "family": "machinery.create",
+  "materials": [
+    "andesite_alloy",
+    "iron"
+  ],
+  "identity": "An animated Create factory panel connection marker: a small square cluster of pale metal connection pads laid on transparent space, used to show panel linkage points.",
+  "art_direction": {
+    "composition": "Keep the sprite as a sparse atlas of separate connector pads, with each pale grey square or short bar floating cleanly against empty space. The layout should read like mechanical contact points rather than a solid plate, with a few larger blocks and a few smaller stepping links arranged in a loose diagonal rhythm.",
+    "palette": "Use a muted pale alloy grey with cool iron undertones, lightly varied from chip to chip, and let the empty space dominate. Shadows should be minimal and local, with only a faint darker edge where pieces overlap or touch.",
+    "details": "Paint the shapes as crisp, chamfered factory hardware with tiny wear at corners and a clean, engineered finish. Preserve the animated, inset-looking read of connection nodes: each pad should feel like a discrete contact surface, not a decorative motif.",
+    "character": "Calm, technical, and modular, like a workshop signal tile meant to be instantly legible in motion.",
+    "readability": "Maintain strong separation between the individual pads so the connection pattern stays easy to parse at a glance.",
+    "finish": "Give the metal a lightly worn Create-style sheen, with subtle polish on exposed edges and slightly duller centers."
+  },
+  "preserve": [
+    "Transparent background with scattered pale grey connector pieces only.",
+    "The overall arrangement of small square and short rectangular pads.",
+    "Animated connection-mark appearance rather than a solid block or frame."
+  ],
+  "avoid": [
+    "Adding any screws, text, symbols, or decorative filigree.",
+    "Turning the sprite into a filled panel, machine face, or framed plate.",
+    "Introducing new openings, ports, or extra structural parts."
+  ],
+  "faces": {
+    "create:block/factory_panel_connections_animated": {
+      "part": "connector pads",
+      "direction": "A sparse set of pale alloy contact squares and short bars, each a separate floating piece on empty space, with a few larger blocks and smaller linking tiles arranged in a stepped pattern."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "078263eff24f25cb117bf28c34b3a9cfa39c01185cc980ea1180861341740520",
+    "suggested_materials": [],
+    "generated": {
+      "family": "61fc734af76956d332587ffa16d1e4a9541cfec0fa2f5eff9505e5b03370f584",
+      "materials": "f7f7c596788a6897b17feafd1abd98007a26765e57739f8948dbb4281a8d3580",
+      "identity": "ecc797674348c20bf45512b2d35f05a1c1f93ab969420ab9c14f4d7c3eac85cb",
+      "art_direction": "65744b8ae3dde207eedefd96717b911fde28054c7d3279176a000b9ac9ddfc49",
+      "preserve": "92b6c7c70fc5917c0d6d81186f64c043713751691b354d7449771fdb440b5a20",
+      "avoid": "696a9623f2406c2af0514264a94bd81335fc20b189007134bccbcfd6399b0641",
+      "faces": "d5f4094b099f2db59bb0d81dedc9694ffd41924ecbd27567b8301a63ca9a1d28",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

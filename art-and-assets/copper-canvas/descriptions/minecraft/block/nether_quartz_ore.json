@@ -1,0 +1,54 @@
+{
+  "asset": "minecraft:block/nether_quartz_ore",
+  "name": "Nether Quartz Ore",
+  "family": "terrain.ore",
+  "materials": [
+    "netherrack",
+    "crystal"
+  ],
+  "identity": "A single ore block of rough nether rock studded with pale quartz veins and chunks. The block reads as a dark crimson-brown stone surface with scattered bright mineral inclusions, with no openings or fittings.",
+  "art_direction": {
+    "composition": "Use a mottled porous crimson-brown host with irregular light quartz clusters embedded across the whole tile. Keep the ore scattered rather than banded, with the mineral pieces breaking the surface in uneven diagonal flecks.",
+    "palette": "Deep warm maroon and rusty brown for the host rock, with creamy off-white to pale pink quartz highlights and small muted tan shadow notes.",
+    "details": "Let the host rock feel rough, pitted and volcanic, with soft-edged dark seams and a few stronger faceted quartz glints. The quartz should appear as jagged embedded lumps of varying size, not as a continuous vein.",
+    "character": "Harsh, ancient and mineral-rich, with a subdued glow from the pale ore against the dark nether stone.",
+    "value_contrast": "Keep the quartz noticeably lighter than the rock, but avoid high sparkle; it should read as embedded mineral rather than polished gem.",
+    "surface_rhythm": "Distribute the ore clusters irregularly so the tile repeats naturally without forming a recognizable pattern."
+  },
+  "preserve": [
+    "Single solid block silhouette with no cutouts, hardware or openings.",
+    "Dark nether-stone host with scattered pale quartz ore inclusions.",
+    "Ore clusters positioned as embedded patches across the block, as shown by the sprite."
+  ],
+  "avoid": [
+    "Do not add bricks, seams, carved edges or any manufactured stonework.",
+    "Do not turn the quartz into glass, crystals on stalks, or a continuous vein."
+  ],
+  "faces": {
+    "minecraft:block/nether_quartz_ore": {
+      "part": "full ore block face",
+      "direction": "A rough crimson-brown nether rock field with scattered pale quartz chunks embedded through the surface, using irregular clustered highlights and dark porous gaps between them."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "0cdfb65941f1881bf6568cb5a812e256103557728ff4673d28f1e3c9804099a2",
+    "suggested_materials": [],
+    "generated": {
+      "family": "32c8e5002cb26ed0da685d0d6b2e95450065e6a2d4f85dc8a0a08c93f5a77801",
+      "materials": "00f30c8de06b607c842b9576cfc2585086b26694172976f276977e28bba28f60",
+      "identity": "054688d405da666bcf530e8c06f9c0b4f17f071708eb781ee7fa5cf9992afcb9",
+      "art_direction": "a60f426a4884b896519a173c6240c874ac71d4accbb69930eecf210c2adf41b9",
+      "preserve": "7e651ecb8af8965a7752efed1748d98eb235bf6f1c9926430cb567d3c488fb7d",
+      "avoid": "00378e26bc18b35a3c5597f95172f82145d02d6fdead42d1f3d5b7599f6e1061",
+      "faces": "8a2fa0fc87193c92d025d472736a822a16e166914b84ea048cd84695db4b41f3",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

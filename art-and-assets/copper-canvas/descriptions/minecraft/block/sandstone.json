@@ -1,0 +1,66 @@
+{
+  "asset": "minecraft:block/sandstone",
+  "name": "Sandstone",
+  "family": "architecture.masonry",
+  "materials": [
+    "sand",
+    "stone"
+  ],
+  "identity": "A plain sandstone building block, with a shared side texture and distinct top and bottom caps.",
+  "art_direction": {
+    "composition": "Keep the block read as a quiet, evenly lit stone unit with all six faces flat and square. The side texture should stay broadly mottled and stratified, while the top and bottom are simpler cap surfaces with their own grain.",
+    "palette": "Warm pale cream and light beige, with slightly deeper sandy bands and soft chalky highlights. Use subdued shadows and gentle variation rather than strong contrast.",
+    "details": "The side sprite shows broad, blocky sandstone layering with soft rectangular patches and faint banding that reads as quarried strata. The bottom sprite is flatter and more uniform, while the top sprite is the smoothest and most lightly speckled of the three.",
+    "character": "Dry, sun-warmed, and modestly weathered, like a neatly cut desert stone that has lost any sharpness to age and dust. It should feel sturdy and quiet rather than ornate.",
+    "surface_treatment": "Use simple mineral mottling and soft-edged tonal blocks, keeping the faces readable at a glance from a distance.",
+    "edge_behavior": "Let the cube remain crisp and geometric, with no bevels, seams, or carved ornament beyond the natural texture pattern."
+  },
+  "preserve": [
+    "Cube-shaped sandstone block with three separate textures: one shared side texture, one bottom texture, and one top texture.",
+    "Side texture applies to all four vertical faces and should remain recognisably layered sandstone.",
+    "Top and bottom faces are distinct caps and must stay visually different from the side texture.",
+    "No openings, fittings, joints, or functional details; the object is a solid block."
+  ],
+  "avoid": [
+    "Any carved pattern, glyph, or ruin-like motif.",
+    "Metallic sheen, polished stone gloss, or visible mortar lines.",
+    "Perspective, scene elements, labels, or extra objects outside the block face."
+  ],
+  "faces": {
+    "minecraft:block/sandstone": {
+      "part": "main side body",
+      "direction": "A warm sandstone field of soft rectangular patches and shallow layered bands, with quiet sandy mottling and no openings or hardware."
+    },
+    "minecraft:block/sandstone_bottom": {
+      "part": "lower cap",
+      "direction": "A flatter underside in the same pale stone family, with more even coloration and only faint speckling and grain."
+    },
+    "minecraft:block/sandstone_top": {
+      "part": "upper cap",
+      "direction": "A smooth top slab of light sandstone, slightly cleaner and more uniform than the sides, with delicate pale mottling and no added features."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "c5faf3d280f6472d488d8c008a5b9e1e23a402381401a414d325970f185bd144",
+    "suggested_materials": [
+      "chalky_sandstone"
+    ],
+    "generated": {
+      "family": "87b90911a81fefaedf4db215bb65e87d301d5122c4a7e013a3279aef77b72022",
+      "materials": "6c272b15f24e826d5c73162a3fa7473fbf10679b328b53ae5b3bacd6dfc0477a",
+      "identity": "af8036e67f2560c9d8415959f06c55d4b0481a130a98dbf32ee6e2465c9c0d4b",
+      "art_direction": "158a8ebd156c97e1e6f4b125f835a88113e8fca1314bf7b15766519ffb2c0245",
+      "preserve": "b6c5849ce231ece90fe2d3a017856229aa1f5f418dc896d7950cb54b78b0b9bc",
+      "avoid": "b176141be5b60931fcd823bc0b0dffea1a8639589b1d4d2ff766398fd3f45b6d",
+      "faces": "0b08f987c8724e98d0f6f248b6083d9d5a66241a88c36ceb6049dc34b50724b1",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

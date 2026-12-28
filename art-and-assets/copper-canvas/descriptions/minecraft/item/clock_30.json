@@ -1,0 +1,60 @@
+{
+  "asset": "minecraft:item/clock_30",
+  "name": "Clock 30",
+  "family": "items.goods",
+  "materials": [
+    "brass",
+    "gold",
+    "iron"
+  ],
+  "identity": "A small round brass-rimmed clock face with a dark dial, pale central hand cluster, and blue lower accents, shown as a single inventory icon with transparent background.",
+  "art_direction": {
+    "composition": "Keep the object as a compact circular timepiece with a thick warm rim, dark interior face, and centered hand mechanism. The silhouette should stay coin-like and slightly beveled, with the dial details arranged exactly around the center.",
+    "palette": "Use rich brass and gold for the outer casing, near-black and charcoal for the dial, a pale iron-grey hand assembly, and a few deep blue accent blocks near the lower half. Let the gold read bright but not neon, with soft shaded transitions and compact highlights.",
+    "details": "Paint the rim as a continuous metallic ring with brighter wear on the upper edges and darker recesses at the bottom. Inside, keep the face mostly dark with a central vertical hand and a few simple angular markers, leaving the sprite clean and readable at small scale.",
+    "character": "A sturdy clockwork instrument, practical and slightly ornate, like a maintained pocket chronometer from a mechanical workshop.",
+    "lighting": "Keep the highlights local and metallic, with no glow or spill beyond the clock’s shape.",
+    "clarity": "Preserve the simple readable dial, central hand, and lower blue accents so the item is instantly recognisable at icon size."
+  },
+  "preserve": [
+    "Circular clock silhouette",
+    "Thick outer rim",
+    "Dark central dial",
+    "Pale central hand mechanism",
+    "Blue lower accents",
+    "Transparent background"
+  ],
+  "avoid": [
+    "Adding numbers or text",
+    "Turning it into a wall clock or placed block",
+    "Adding extra hands, gears, or a chain",
+    "Making the face bright or glowing"
+  ],
+  "faces": {
+    "minecraft:item/clock_30": {
+      "part": "whole icon",
+      "direction": "A round brass case frames a dark clock face, with a pale grey hand assembly rising through the center and two blue accent blocks sitting low on the dial; the lower edge is finished with a warm golden band."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "ef7eeb483f9ee6abef60ee79490d2b7a8b1fb3f6a96f7cb30f89800b07fb5897",
+    "suggested_materials": [],
+    "generated": {
+      "family": "8142ae713c28a08935652aaa62d5eb50946115cd67cc060f8a40bb7a3c0d728c",
+      "materials": "b7c0b1a3cb33d04a614ea2c699bc50d29bb63d4f739dec2e58d07dfb43d4af3c",
+      "identity": "0a211b3b9f6bf8633051435b2b55d5ee7b1b23fba8b89e2934a1c259929d339a",
+      "art_direction": "91bf859de75fed453657b83e17731da09b9b89afb9e55666448d75ef34df2c69",
+      "preserve": "179e4c97635a7845408f604c7aeb6bc391144d2ac0f510c8b038492d891e8ce7",
+      "avoid": "56ebd56e4d5689c9614b17f00463ae695bd91c77f2f903e5b7c325eef64a1e9f",
+      "faces": "e42d07f2cc559e0e927caac0a25c18c37ef0bd77a2fe203e07de8fb9b9f9277e",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

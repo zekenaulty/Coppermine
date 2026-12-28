@@ -1,0 +1,55 @@
+{
+  "asset": "create:item/chocolate_glazed_berries",
+  "name": "Chocolate Glazed Berries",
+  "family": "items.food",
+  "materials": [
+    "organic"
+  ],
+  "identity": "A small cluster of berries coated in glossy chocolate glaze, shown as a single cut-out inventory icon with several rounded berry forms overlapping around a central mass. Tiny leaf bits peek out between the berries, and the whole shape sits isolated on transparency.",
+  "art_direction": {
+    "composition": "Paint it as a compact, irregular bunch of berries with chunky rounded highlights on the glazed surfaces and a few dark gaps where berries overlap. Keep the silhouette lumpy and clustered, with the leaves tucked between the fruit rather than forming a separate spray.",
+    "palette": "Deep cocoa browns, warm reddish berry tones, and a few muted green leaf accents, with brighter caramel-like glints on the glaze. Use rich midtones and dark creases to separate the berries, while keeping the overall icon appetising and softly lit.",
+    "details": "The glaze should read as smooth and slightly sticky, with broad reflective patches rather than fine texture. Preserve the small leaf fragments and the dense overlap of berry shapes, but keep the icon clean and readable at inventory size.",
+    "character": "Sweet, rich, and slightly rustic, like hand-dipped berries from a confectioner's tray. Give it a handcrafted, appealing look with comic-ink definition and soft painted volume.",
+    "surface": "Use glossy chocolate highlights on the upper curves and darker shade tucked beneath overlaps, so the coating feels thick and shiny.",
+    "shape": "Keep each berry simple and rounded, with only a few angular faceting strokes to suggest the voxel form."
+  },
+  "preserve": [
+    "Single isolated food icon on transparent background.",
+    "Clustered berry arrangement with overlapping fruit.",
+    "Small green leaf pieces visible between berries.",
+    "No container, plate, stem, or extra garnish."
+  ],
+  "avoid": [
+    "Adding drips, crumbs, or syrup trails that are not present.",
+    "Turning the berries into a full bowl or plant sprig.",
+    "Using a repeated pattern or background texture."
+  ],
+  "faces": {
+    "create:item/chocolate_glazed_berries": {
+      "part": "inventory icon",
+      "direction": "A compact cluster of chocolate-coated berries with several rounded fruit forms packed tightly together, dark gaps between overlaps, and a few small green leaf fragments peeking out from the sides and lower edge."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "f436ef344d6a849507f1c75ef52e7aaf127032c2d34c712ac0460d80c669d0db",
+    "suggested_materials": [],
+    "generated": {
+      "family": "eb328c80b2b4dc64099bf4dd055eb8b728ef6b2b590117e117bea7673a0a96d1",
+      "materials": "2ad15e2361d7e15e21eea0c46223c7ed112e77afa6196affed26e0d8bd363dc7",
+      "identity": "2100a04ecd6a7200933743480082c54912b67f0550b02586b1985663251ed75e",
+      "art_direction": "96654a01f10133ed47fd5105a007bb8632767557244ce0f29e6d96ff7ee30c3f",
+      "preserve": "3d072b5f872deb52ce2b979d0c4b2815de76fd872a387a2f5cdda030c43b1171",
+      "avoid": "77240167030b078fd2fd4b2d53fac3db21962fd21e4f98d04e3cac546c0ca198",
+      "faces": "26d2d125318c04992e4c27d26b3730254de56e5e15604d8fbe2833cc985d9351",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

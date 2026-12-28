@@ -1,0 +1,56 @@
+{
+  "asset": "create:block/flap_display_front",
+  "name": "Flap Display Front",
+  "family": "machinery.create",
+  "materials": [
+    "andesite_alloy",
+    "iron"
+  ],
+  "identity": "A flat flap display front for Create machinery, shown as one square face with no openings or extra fittings. It reads as a layered display panel with broad horizontal bands across the whole surface.",
+  "art_direction": {
+    "composition": "A compact 16x16 square built from stacked horizontal strips, with the upper and lower thirds alternating between darker and lighter bands. Keep the surface planar and mechanical, with the banding serving as the whole design rather than separate parts.",
+    "palette": "Muted graphite, charcoal and pale grey with slight cool-metal variation; use restrained highlights on the lighter bands and deeper shadow in the darker ones.",
+    "details": "Paint the bands as crisp machined strips with subtle chamfered edges and tiny worn flecks, like a mechanical shutter or segmented panel. The look should be orderly, heavy and utilitarian, with strong horizontal rhythm and no visible text or symbols.",
+    "character": "Industrial and precise, like a clockwork readout plate built from dark steel and alloy segments.",
+    "surface_rhythm": "Keep the horizontal striping evenly spaced and clean, with small tonal shifts between bands rather than busy texture.",
+    "finish": "Use matte metal planes with slightly brighter wear along edges, not glossy reflections."
+  },
+  "preserve": [
+    "Single square front-face sprite filling the full canvas.",
+    "Horizontal banded layout across the entire face.",
+    "No openings, vents, handles, labels or moving parts visible on the sprite."
+  ],
+  "avoid": [
+    "Circular dials, digits, or indicator marks.",
+    "Perspective, depth, frame shadow, or separate subcomponents not present in the original layout."
+  ],
+  "faces": {
+    "create:block/flap_display_front": {
+      "part": "full display face",
+      "direction": "A single flat square panel of alternating dark and light horizontal metal bands, with the whole sprite devoted to the striped face and no cutouts or attachments. The surface should read as layered machine metal with subtle wear and a few softer grey steps between the darker bars. "
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "bccf17f3226d4e63365adba6d307c9d9f144a23451a7a9d775870a0a996e7a58",
+    "suggested_materials": [
+      "dark steel"
+    ],
+    "generated": {
+      "family": "61fc734af76956d332587ffa16d1e4a9541cfec0fa2f5eff9505e5b03370f584",
+      "materials": "f7f7c596788a6897b17feafd1abd98007a26765e57739f8948dbb4281a8d3580",
+      "identity": "862d6af8c0dfc45db1a5874a87cc16bb74bbb4fa319c419774780a7352c097e7",
+      "art_direction": "943e739a737998ca573987f4f76b6e23161bda79a4af236be96414e41c021d7f",
+      "preserve": "c91fa37188084037f1d4b673ef9f941cdce5bdfcfb0cc5c39eccaff6bbfc1536",
+      "avoid": "6e3d0d2124c563e0aafca20da18df027eac229884f1388667f6c37448566d6ee",
+      "faces": "ea953cc5e55bd1b1dc609784a99aad5f5132104d377f4a8505b2ef288dd28d06",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

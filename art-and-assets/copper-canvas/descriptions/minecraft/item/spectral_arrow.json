@@ -1,0 +1,56 @@
+{
+  "asset": "minecraft:item/spectral_arrow",
+  "name": "Spectral Arrow",
+  "family": "items.tools",
+  "materials": [
+    "gold",
+    "paper",
+    "forged_iron"
+  ],
+  "identity": "A spectral arrow as a slender diagonal dart with a small fletched tail and a pointed head, shown as a single inventory icon on transparent space. Its silhouette is the familiar arrow shape: shaft through the middle, pale tip at one end, and a short tail at the other.",
+  "art_direction": {
+    "composition": "Keep the arrow compact and crisp, with a bright enchanted shaft running diagonally from lower left to upper right. Use simple blocky facets and a clean pointed profile so the item reads instantly at small size.",
+    "palette": "Luminous pale gold and warm amber against a tiny amount of dark brown and near-white highlight, with the transparent background left empty. The glow should feel spectral and clean rather than fiery.",
+    "details": "Paint the shaft as a narrow alternating band of gold and brown segments, with the head rendered as a brighter gold block and the tail as a small pale fletching. Let the form feel lightly radiant, but keep the brightness inside the arrow itself and avoid any halo.",
+    "character": "Lean, enchanted, and precise, like a crafted mark of light suspended in motion.",
+    "readability": "Preserve the clear diagonal arrow silhouette and the contrast between shaft, tip, and tail so it remains legible at icon scale."
+  },
+  "preserve": [
+    "Diagonal arrow orientation from lower left to upper right.",
+    "Small pointed head at one end and short fletching at the other.",
+    "Single compact inventory-icon silhouette with transparent negative space around it."
+  ],
+  "avoid": [
+    "Adding a trailing effect, glow halo, or particle streaks outside the arrow body.",
+    "Turning it into a full-sized shafted weapon or changing it into a bolt, dart, or spear."
+  ],
+  "faces": {
+    "minecraft:item/spectral_arrow": {
+      "part": "arrow head and upper shaft",
+      "direction": "Brightened pointed head with a short run of shaft below it, built from pale gold facets and a few darker seam blocks."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "2dc54a2d150afa8fad521ebb504006abbb1aa35b3d2109c18d505fddf9b58896",
+    "suggested_materials": [
+      "glowing crystal"
+    ],
+    "generated": {
+      "family": "1dc3bb4c3611f87f2cc2b447a9844fdf7dea7005da1d7eb0a3de11d7afb17c55",
+      "materials": "1d7c6e584174cb58466d4082639e63b3d256c512d371ec835233a29e26c0defc",
+      "identity": "c82fc990d64dab41ba9f24dc599e7558585d8b0ef94c2ae5b8474f5dd31a62d8",
+      "art_direction": "6311dcea79d82876b8770884d8da7b966e8ca300e9b5e1d55a27c5bad15a3875",
+      "preserve": "41110cc99d8931d5a9c9c86fd919ca866734d1884f8b335014610d8d53fd69c0",
+      "avoid": "bb6fa6f26c4ec9f24b29062b4deee01898638643eb7dec22b835dd63a1a56838",
+      "faces": "7e197bddb24fbb49ff09aa2f7b9ad73da77077a2006508452dd0410d7722f024",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

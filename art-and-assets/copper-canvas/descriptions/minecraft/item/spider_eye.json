@@ -1,0 +1,57 @@
+{
+  "asset": "minecraft:item/spider_eye",
+  "name": "Spider Eye",
+  "family": "items.goods",
+  "materials": [
+    "organic"
+  ],
+  "identity": "A single Spider Eye inventory icon: a small organic eyeball with a rounded dark maroon body, one pale central pupil spot, and a short dangling lower stalk or tendon. It is shown as one isolated object floating on transparency, angled slightly so the upper mass sits left of the lower extension.",
+  "art_direction": {
+    "composition": "Paint it as a compact, squashed sphere with a heavier upper lobe and a narrow bottom taper, using chunky facets and a few sharp shadow blocks to keep the silhouette readable. Keep the object centered with empty transparent space around it and no added blood, shell, or surrounding tissue.",
+    "palette": "Deep burgundy, wine red, dark plum shadows, and a small pale pinkish-white highlight for the eye spot. Keep the tones moist and organic but restrained, with a single brighter accent at the pupil area.",
+    "details": "The main body should read as fleshy and slightly glossy, with the bright pupil spot offset near the upper-left of the bulk and darker shading wrapping the right and lower edges. The lower stalk is slimmer, darker, and more vertical, ending in a blunt point.",
+    "character": "Unsettling but cleanly rendered, like a tiny preserved organ rather than a monster head. Give it a slightly wet, beadlike look without dripping or gore.",
+    "finish": "Use a smooth organic sheen with soft local highlights, not glassy shine.",
+    "shape_language": "Keep the eye asymmetrical and compact, with a clear top-heavy silhouette and a narrow hanging lower tip."
+  },
+  "preserve": [
+    "Single isolated spider eye icon.",
+    "Rounded upper body with a pale eye spot.",
+    "Short lower extension/stalk beneath the body.",
+    "Transparent background and compact silhouette."
+  ],
+  "avoid": [
+    "Do not add legs, multiple eyes, a socket, or a face.",
+    "Do not turn it into a whole spider or a cutaway organ.",
+    "Do not add text, frame, or background scene."
+  ],
+  "faces": {
+    "minecraft:item/spider_eye": {
+      "part": "whole icon",
+      "direction": "A compact maroon organic eye body with a pale central spot near the upper-left, darker shading on the right and bottom, and a short narrow stalk dropping from the lower edge. The sprite is a single floating object with transparent empty space around it and no extra parts."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "cb4095b655680991c275087b0a6206286b982fc4f5b85cafe00bcb55f483cf11",
+    "suggested_materials": [
+      "wet organic tissue"
+    ],
+    "generated": {
+      "family": "8142ae713c28a08935652aaa62d5eb50946115cd67cc060f8a40bb7a3c0d728c",
+      "materials": "2ad15e2361d7e15e21eea0c46223c7ed112e77afa6196affed26e0d8bd363dc7",
+      "identity": "488e9ca7bc9fd3135d8d708cb9887dfc5c6443f2723c81d2a9eb032268d7baac",
+      "art_direction": "f868f96c59b567b7fbd72dd6a531dd2ea817277039c5e26ba75efddde57ffc6f",
+      "preserve": "37745093d9ade37ce8c9a948a375c2cd87583a8f226974767703df9a0641cd3e",
+      "avoid": "2b244bff6c88d8fe402f8b2b2dec3087a640a8c5a8fee0a0c558f1dd421fb7ba",
+      "faces": "1298c7abc7a83c005aff2b9798a04e91a7469ac0f814b7513a40c4175f4125b6",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

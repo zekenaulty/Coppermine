@@ -1,0 +1,62 @@
+{
+  "asset": "minecraft:block/quartz_block",
+  "name": "Block of Quartz",
+  "family": "architecture.masonry",
+  "materials": [
+    "stone"
+  ],
+  "identity": "A solid quartz block with two textures: a matching pale side face and top face, both reading as clean cut stone with subtle crystalline banding. It is a full cube with no openings, trims, or separate parts.",
+  "art_direction": {
+    "composition": "Keep the block as a plain, seamless cube with soft internal mottling and very restrained tonal shifts. The side texture should suggest stacked mineral layers without any strong seams, while the top stays similarly quiet and uniform.",
+    "palette": "Warm ivory and pale stone-cream, with slightly deeper beige in the shallowest recesses and faint cool-grey notes in the shadows. Overall the colour should stay bright, chalky, and lightly luminous rather than stark white.",
+    "details": "Paint only the gentle blocky patches and soft crystalline variation visible in the sprite, with crisp but very low-contrast edges between tonal zones. Avoid any explicit bricks, cracks, holes, or visible joints; the surface should feel polished in a matte mineral way.",
+    "character": "Quiet, refined, and mineral-clean, like a carved ceremonial stone that catches light softly instead of sparkling.",
+    "surface_handling": "Use broad, calm planes with just a few angular value changes, so the texture reads as monolithic at distance and delicate up close.",
+    "edge_treatment": "Keep the silhouette itself unchanged and let the volume come from subtle tonal blocks rather than outline decoration."
+  },
+  "preserve": [
+    "Solid full cube silhouette.",
+    "No openings, fittings, or separate hardware.",
+    "Side and top textures remain distinct but visually consistent in colour and material.",
+    "Very pale, nearly uniform mineral face with only mild internal variation."
+  ],
+  "avoid": [
+    "Do not add veins, crystals, chips, cracks, or heavy speckling.",
+    "Do not introduce wood grain, brick courses, mortar lines, or metal trim.",
+    "Do not darken the block into grey stone or make it look porous.",
+    "Do not place any feature that suggests an opening or inset panel."
+  ],
+  "faces": {
+    "minecraft:block/quartz_block_side": {
+      "part": "vertical side face",
+      "direction": "A pale quartz face with soft rectangular tonal patches and faintly layered mineral shading, kept nearly uniform and matte across the whole square."
+    },
+    "minecraft:block/quartz_block_top": {
+      "part": "top face",
+      "direction": "A matching pale quartz cap with the same quiet, blocky tonal variation, slightly brighter and smoother in feel, with no distinct seams or ornament."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "277a7230742ac9218d20717ae93da05a497ff0e8bdbf22f08a543f38886810fa",
+    "suggested_materials": [
+      "quartz"
+    ],
+    "generated": {
+      "family": "87b90911a81fefaedf4db215bb65e87d301d5122c4a7e013a3279aef77b72022",
+      "materials": "055ef6a5030cff1d5ab2e6a20bebad1cbc2e59179318e9d5b78d9f1140ac1360",
+      "identity": "dcf0fbb53eca58c8d8b83b1af6846013be69a969d4a483b92f7d0df0d5e7f087",
+      "art_direction": "15ca9980f7e9a5341cce2ad98abff6a0d76cc2a492ee53466a1c7f4af2ea2ac8",
+      "preserve": "9f7cb1cbd239e24f791702195946150fe32deebd451cd7335694a10f4490643a",
+      "avoid": "337a17365104ad25d103d942ecdfc7dd7bd0a365685ef49fdf75deb17ff9b16c",
+      "faces": "e6140fe94140d0c10317568c78bc2911a712cbd24dd2819a723694ec7b2f14ee",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

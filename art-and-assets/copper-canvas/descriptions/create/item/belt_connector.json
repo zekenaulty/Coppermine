@@ -1,0 +1,59 @@
+{
+  "asset": "create:item/belt_connector",
+  "name": "Mechanical Belt",
+  "family": "machinery.create",
+  "materials": [
+    "andesite_alloy",
+    "iron",
+    "brass"
+  ],
+  "identity": "A compact mechanical belt connector: a dark rectangular blocky fitting with a slightly raised center and uneven stepped edges, seen as a single inventory icon. Its silhouette is squat and compact with no visible openings, handle, or moving armature.",
+  "art_direction": {
+    "composition": "Build it as a solid, heavy connector body with a darker outer shell and a slightly more worn, lighter center mass. Keep the form blocky and industrial, with subtle stepped facets and crisp contact edges rather than anything tubular or hollow.",
+    "palette": "Mostly soot-brown and graphite with muted olive-grey undertones, lifted by a few pale worn highlights on the edges. Use restrained contrast and small warm metallic touches only where the surface would polish from use.",
+    "details": "The sprite reads as a chunky joined fitting made of interlocking plates, with darker recesses under the overhangs and a few small bright wear nicks on corners. Keep the surface plain and utilitarian, with the deepest shadows concentrated in the center seams and along the lower edge.",
+    "character": "Sturdy, utilitarian, and slightly grimy from constant motion in a clockwork workshop. It should feel engineered rather than decorative, with mass and friction more important than shine.",
+    "shape_language": "Emphasize a low, compressed profile with a modest raised ridge near the top center and uneven stepped shoulders.",
+    "surface_treatment": "Use matte metal planes with subtle rubbed edges and a few dark oil-stained patches, but no bolts, slots, or added hardware."
+  },
+  "preserve": [
+    "Single 16x16 icon with transparent background.",
+    "Overall dark compact connector silhouette.",
+    "Raised central mass and asymmetrical stepped contour.",
+    "No openings, pipes, handles, or separate attachments visible."
+  ],
+  "avoid": [
+    "Do not turn it into a wheel, pulley, or hollow socket.",
+    "Do not add labels, seams that imply a box lid, or bright copper ornament.",
+    "Do not introduce perspective or a background field."
+  ],
+  "faces": {
+    "create:item/belt_connector": {
+      "part": "connector body",
+      "direction": "A squat dark central mass with irregular stepped plates, a slightly lighter worn top ridge, and deeper shadow pockets around the lower middle; paint it as solid hammered metal with no apertures."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "ed7137acf54c830a19ed03513f3f6ae5b6c039855809c147adb7ed6940bfc7ce",
+    "suggested_materials": [
+      "darkened steel"
+    ],
+    "generated": {
+      "family": "61fc734af76956d332587ffa16d1e4a9541cfec0fa2f5eff9505e5b03370f584",
+      "materials": "2bfdf9214c139d9bbd3e0e1daf76a91fdd51d313807580a31b73999de643ba4f",
+      "identity": "7c6e8999d1e72deea932516022fc4bf7dca94d95fa72b9bf68b69483e2604c58",
+      "art_direction": "4bdecd9d2af9d92d6a1f102942909600beff7487618bcae14f574f2662d61d16",
+      "preserve": "fbafcff281731f3ce630beaf6a51a79569658ae5312a23310fb412389f87a534",
+      "avoid": "27b4b9db54d18c4cc16b7d9ff09c984af2b535875692a47e3f2664ac6761d3e9",
+      "faces": "fb8f675d26b6c6c734057083a2c20c48af0da58c16746fa868c4a09c123f985e",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

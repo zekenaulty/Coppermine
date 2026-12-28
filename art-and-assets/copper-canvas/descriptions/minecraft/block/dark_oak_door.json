@@ -1,0 +1,68 @@
+{
+  "asset": "minecraft:block/dark_oak_door",
+  "name": "Dark Oak Door",
+  "family": "architecture.doors",
+  "materials": [
+    "honey_oak",
+    "stained_timber"
+  ],
+  "identity": "A two-block dark oak door with a top half and bottom half, each a flat wooden slab framed by darker trim and split into two vertical panels. The item icon is the same door shown front-on as a compact single object with the same dark wood paneling.",
+  "art_direction": {
+    "composition": "Keep the door’s rectangular silhouette, the straight central split, and the two-panel layout on both halves. Preserve the small handle/latch placement on the right side of the item icon and the continuous framing that implies one hinged leaf.",
+    "palette": "Deep umber and espresso browns with slightly warmer mid-brown panels, restrained honey highlights on the worn edges, and a muted golden latch accent. Use dark local contrast with broad quiet planes so the door reads solid and heavy.",
+    "details": "Paint the upper and lower block textures as matching wooden door halves with darker borders and recessed center panels, the top half carrying the upper rail and the bottom half the lower rail. On the item icon, compress the same structure into a small front-facing door with the bright latch point visible on the right.",
+    "character": "Sturdy, old workshop timber: plain, weighty, and slightly worn, with a disciplined Victorian-plate clarity rather than rustic roughness. The mood should feel dependable and engineered, not ornate.",
+    "surface_treatment": "Use fine wood grain that follows the boards and broad tonal facets instead of busy knots or decorative carving.",
+    "shadow_structure": "Group the inset-panel shadows into two bold shapes per half, keeping edges crisp and readable at small scale."
+  },
+  "preserve": [
+    "Two distinct textures for the lower and upper door blocks.",
+    "Flat front-facing door leaf with no added openings, windows, or extra fittings.",
+    "The item icon remains a recognizable door silhouette with the latch detail on the right side.",
+    "Dark framing around the panels and the central vertical division that helps read the door state."
+  ],
+  "avoid": [
+    "No glass panes or cutout windows.",
+    "No added hinges, straps, bolts, or handles beyond the original visible latch/knob placement.",
+    "No carved motif, ironwork, or bright decorative inlays.",
+    "No perspective view or scene background in the item icon."
+  ],
+  "faces": {
+    "minecraft:block/dark_oak_door_bottom": {
+      "part": "lower door half",
+      "direction": "A dark wooden lower slab split into two tall recessed panels, with a thicker outer frame and a heavier base rail. The wood should be deep brown with subtle vertical grain and slightly darker shadowing in the panel recesses.",
+      "linked": "minecraft:block/dark_oak_door_top"
+    },
+    "minecraft:block/dark_oak_door_top": {
+      "part": "upper door half",
+      "direction": "A matching upper slab with the same two-panel arrangement, framed by dark trim and a strong top rail. Keep the panel faces smooth and slightly lighter than the borders so the upper half reads as the companion piece."
+    },
+    "minecraft:item/dark_oak_door": {
+      "part": "inventory icon",
+      "direction": "A front-on compact door icon showing the same dark two-panel wooden leaf, with a small bright latch point on the right side and no transparent cutouts. The sprite should read cleanly as a single door object, with simple framing and a clear vertical center split."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The exact hinge side is not visible in the sprite set, so keep the latch emphasis conservative and do not imply a specific swing direction."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "9f52534dfc5377c7f00a955748f93e7e48fe6c7f721fe7d7e319cec126d30ed6",
+    "suggested_materials": [],
+    "generated": {
+      "family": "4ee92eea3ddf485778edf1ce562c585b4af38114afdbc3ef1c8fa80cc8d98868",
+      "materials": "aad8c0fa840b901536a24ab971b6f8f100f8a4872395d97e4293de6c50d0a86e",
+      "identity": "3a0478a8ae6d46d6b160257c22e5e6bcd37a57aa949a8954030421a042fb1012",
+      "art_direction": "49efa53e4231188758b0661d213ecf1e7c02551db1ca9b329b6b4e066e954203",
+      "preserve": "0cd7d4280456e6145dd460db5d18daa03423cf928771749109c5098391f623e2",
+      "avoid": "26ba14d103c5fa43b6c70e4c99fd3090c8c5f456e3db56ac306ef2d3dda88b73",
+      "faces": "fcd98929f8a97c20f6dceb653bbf12c5abf20129f2c14ca7f63f7ef019900f13",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "f5bf923e5f18889fa541282817856c7cecd0dad750916151b14f5f3f2c8c5c89"
+    }
+  }
+}

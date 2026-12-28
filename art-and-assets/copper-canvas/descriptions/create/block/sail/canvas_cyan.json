@@ -1,0 +1,54 @@
+{
+  "asset": "create:block/sail/canvas_cyan",
+  "name": "Canvas Cyan",
+  "family": "architecture.cloth",
+  "materials": [
+    "wool"
+  ],
+  "identity": "A square cyan sail canvas stretched flat, with a simpler central field and a darker border band around the edge. Its silhouette is an even 16×16 cloth tile with no holes, fittings or seams beyond the painted border treatment.",
+  "art_direction": {
+    "composition": "Paint it as a taut cloth panel with a broad turquoise center and slightly darker edge bands, keeping the surface flat and evenly tensioned. Let the border read as stitched or reinforced cloth rather than hardware, with a few soft tonal shifts to suggest weave.",
+    "palette": "Bright cyan and teal with muted shadowed blue-green along the perimeter, plus a slightly lighter mid-panel field. Keep the mood clean, maritime and clockwork-fresh rather than weathered.",
+    "details": "The sprite is a single sail surface, so treat the whole square as one continuous fabric piece. Emphasise quiet textile grain, mild edge darkening and a subtle framed look without adding symbols, seams or attachments.",
+    "character": "Neat, functional and lightly nautical, like a workshop sail dyed in a vivid cyan pigment. It should feel crisp and engineered rather than ragged or decorative.",
+    "material_read": "Use soft felted cloth texture with restrained weave detail, no visible pattern repeat.",
+    "edge_treatment": "Keep the border darker and heavier than the center, as a reinforced hem or shading band."
+  },
+  "preserve": [
+    "Single square sail canvas filling the full texture.",
+    "Darkened border around the perimeter with a flatter central field.",
+    "No openings, poles, ties, grommets or printed markings."
+  ],
+  "avoid": [
+    "Do not add rigging, ropes, knots or hardware.",
+    "Do not introduce motifs, emblems, stripes or stitching that reads as separate parts.",
+    "Do not make it look translucent, torn or wind-blown."
+  ],
+  "faces": {
+    "create:block/sail/canvas_cyan": {
+      "part": "entire sail canvas",
+      "direction": "A flat cyan cloth square with a darker perimeter band framing a calmer central field, reading as one stretched textile panel rather than a segmented object."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "650d1da04038212c04088b843951e9003695d8ac833d58bce015c396a5dfd510",
+    "suggested_materials": [],
+    "generated": {
+      "family": "241630097185f43f9b116f6d3405095cbc80d5be595ddac1fa8448d392bc3266",
+      "materials": "3d3222707171738e85aacb6e316b1f413169d8937bf7e40250fd7884e9814d8e",
+      "identity": "d4b81cb88ff82990265c3d91b62d931370d8f6053d48a221ad28936a6ac5011d",
+      "art_direction": "995daee0417529a5482ae98e661a4a18c6ca312476645ad2582fa0315a2f4ced",
+      "preserve": "631c28201bb25708b574657ed94f16968b5359f48b9b444d3f6b2d21857cc68a",
+      "avoid": "c22eae496578fe29a16df34ba8c954fc286f34075afdb43d4f02f40c287dbb51",
+      "faces": "710a68a648c6cf5e0e4cb7465300840a3fe071584b0c7126d25eb9bdd008726f",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

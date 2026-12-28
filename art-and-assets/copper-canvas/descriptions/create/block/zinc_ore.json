@@ -1,0 +1,55 @@
+{
+  "asset": "create:block/zinc_ore",
+  "name": "Zinc Ore",
+  "family": "terrain.ore",
+  "materials": [
+    "stone"
+  ],
+  "identity": "Zinc ore block: a grey stone host scattered with pale green mineral flecks across the full tile, with no cut face, frame or separate paneling. The ore specks are irregular and broken, reading as embedded clusters rather than a surface pattern.",
+  "art_direction": {
+    "composition": "A compact stone field with scattered zinc inclusions, using a calm mid-grey base and a few cool mint-to-seafoam mineral flashes. Keep the ore pieces small, angular and unevenly distributed so the block reads as a natural vein-bearing rock.",
+    "palette": "Muted grey stone with soft greenish zinc highlights, restrained contrast, and a few slightly lighter host planes for depth. The mineral accents should feel cool and faintly luminous without becoming bright gems.",
+    "details": "Paint the stone as broad chipped facets with fine mineral specks and quiet darker recesses, then break the zinc into tiny clustered shards and flecks that interrupt the surface. Let the ore read clearly at a glance, but avoid any large continuous vein or decorative motif.",
+    "character": "Plain, useful, and geologically believable, with the zinc notes giving the block a subtle cool shimmer inside the rock. It should feel like a mined resource block rather than a polished decorative stone.",
+    "readability": "Keep the ore flecks legible from a distance as scattered embedded clusters, not as a repeating dotted wallpaper.",
+    "style": "Use chunky angular facets and hand-painted pigment variation, but keep the overall value range moderate so the block stays grounded and earthy."
+  },
+  "preserve": [
+    "Single full-block ore tile in grey stone with scattered green zinc inclusions.",
+    "No openings, seams, hardware, or separate structural parts.",
+    "Ore flecks remain irregularly placed across the tile and do not form a border or frame."
+  ],
+  "avoid": [
+    "Do not turn the ore into crystals, veins, or metallic plates.",
+    "Do not add non-stone host colors or a decorative surface pattern."
+  ],
+  "faces": {
+    "create:block/zinc_ore": {
+      "part": "ore block tile",
+      "direction": "A grey stone surface with scattered pale green zinc specks and tiny mineral clusters, evenly spread across the square and embedded in the rock. No opening, glass, fire, or separate inset parts are shown."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "68af3ecffce1bac2bf369e6a1c0febbc31777d005c686cf83881eaa011067694",
+    "suggested_materials": [
+      "zinc"
+    ],
+    "generated": {
+      "family": "32c8e5002cb26ed0da685d0d6b2e95450065e6a2d4f85dc8a0a08c93f5a77801",
+      "materials": "055ef6a5030cff1d5ab2e6a20bebad1cbc2e59179318e9d5b78d9f1140ac1360",
+      "identity": "b142107e46a693ed87d54957df9492cc42aa9deb13ba9131b436aa09367c4dbe",
+      "art_direction": "a9c5ef9fbf7f6b4a3aace96e04893aa349360deabf19573e05f4e48566849b9a",
+      "preserve": "0d0264d60420ae1f3e2616413d946d4adc78949832252a51bc0337cc3359a6c2",
+      "avoid": "94687320b01b6d32edd611ea463c2fa3da56f48336b97de71e6b84dde87f5e48",
+      "faces": "87c09808f36b2789e78206b4729683675a3baa086066a8cab60a18ad5dbc1a6f",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

@@ -1,0 +1,60 @@
+{
+  "asset": "create:block/piston_inner",
+  "name": "Piston Inner",
+  "family": "machinery.create",
+  "materials": [
+    "stained_timber",
+    "andesite_alloy",
+    "iron"
+  ],
+  "identity": "Create piston inner core: a compact square metal-and-wood shaft section with a brown housing border and a centered pale metal block, read as the inner moving face of a piston assembly. It is a single 16x16 atlas piece used for the upper inward face and the top-facing underside region.",
+  "art_direction": {
+    "composition": "A simple centered core set within a thick brown frame, with the upper brown panel, middle pale metal mass, and lower dark joint stacked vertically. Keep the silhouette blocky and mechanical, with the central element slightly inset and the surrounding frame visually enclosing it.",
+    "palette": "Warm brown timber, pale grey-green alloy, and cool charcoal shading with a few brighter worn edges. The contrast should stay modest and workmanlike, with the metal reading lighter than the frame.",
+    "details": "Paint the border as dark stained timber with straight grain and softened corners, and the center as a squared metal insert with a muted highlight on one side and a darker step-shadow on the other. Add a small lower dark connector block and keep the whole sprite flat, sturdy, and clearly engineered.",
+    "character": "Chunky, utilitarian, and slightly worn from repeated motion, like a precision piston part built for a clockwork workshop. It should feel solid and compact rather than decorative.",
+    "surface_treatment": "Use crisp chamfered edges and small contact wear on the metal face, but keep the wood broad and plain with only subtle grain.",
+    "readability": "Preserve the strong three-part vertical organization so the piston inner is instantly readable at a glance."
+  },
+  "preserve": [
+    "Square 16x16 single-piece atlas texture.",
+    "Brown outer frame around a centered pale metal core.",
+    "Vertical arrangement with a top brown section, central metal section, and lower dark connector area.",
+    "Mechanical piston-inner identity and compact silhouette."
+  ],
+  "avoid": [
+    "Do not add seams, vents, pipes, bolts, or extra moving parts not present in the sprite.",
+    "Do not turn the center into a hollow opening or window; it is a solid inset face.",
+    "Do not add perspective, lighting effects, or decorative ornament.",
+    "Do not extend the texture into a full block model or show side faces."
+  ],
+  "faces": {
+    "create:block/piston_inner": {
+      "part": "atlas face for the inner core",
+      "direction": "A compact vertical arrangement with a brown top cap, a centered pale grey metal block, and a darker lower joint, all enclosed by a brown border. The sprite reads as a solid piston interior surface with no opening, just layered material blocks and slight edge wear."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The exact material split between timber and metal is stylized in the sprite; keep the border wood-like and the inner square clearly metallic without over-specifying construction hardware."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "4c801923a5996258a1a4059b4748934411a0bd08790762964c219c37d68badf2",
+    "suggested_materials": [],
+    "generated": {
+      "family": "61fc734af76956d332587ffa16d1e4a9541cfec0fa2f5eff9505e5b03370f584",
+      "materials": "f474e8aefea4e50cd8e4856be1925354bfbb84242e5500b741334668a6cf3293",
+      "identity": "1d806312c1e0a7e9ac27b4c5506d3bd3648064ec130b153bc8cd2ec6242383ae",
+      "art_direction": "4d5f733af19c36d20f8a4c16b5113aabe5b97704d217c0f6d66b5af3783c137f",
+      "preserve": "cb8e07366aa25034b1f7e439f94fb48c5f94809872f6db147718d79fab7e9b86",
+      "avoid": "2ea3831a3f6ab87fe04c57d420e00f361b211dd3ea1a4b8cc474b0262de8c331",
+      "faces": "480e406421e76ab5465d07af4342251798750ceb6f90bc143355645f2171e609",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "8a4014206a1d2d33cdc1bfde7fb2c93ae532071e23acc049ee289c7117ce2674"
+    }
+  }
+}

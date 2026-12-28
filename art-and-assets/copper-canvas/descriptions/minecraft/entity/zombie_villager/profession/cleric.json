@@ -1,0 +1,60 @@
+{
+  "asset": "minecraft:entity/zombie_villager/profession/cleric",
+  "name": "Cleric",
+  "family": "creatures.folk",
+  "materials": [
+    "wool",
+    "leather",
+    "skin"
+  ],
+  "identity": "Zombie villager cleric profession layer: a hooded cleric hat and a long robe overlay for the zombie villager skin.",
+  "art_direction": {
+    "composition": "Paint the overlay as a compact clerical hood above and a long sleeved robe below, with the body areas left transparent so the base zombie villager still reads through. Keep the mass simple and front-facing, with the robe hanging straight and the hat sitting low over the head.",
+    "palette": "Use dusky plum, eggplant, and muted brown-violet tones with restrained warm highlights, keeping the overall look subdued and monastic. Let the colours sit in soft hand-painted planes with darker folds at overlaps and slightly lighter worn edges.",
+    "details": "The hat should read as a small cleric cap with a square crown and a short lower band, while the robe should be a long vertical garment with sleeve and hem shaping on the unfolded skin faces. Keep the texture sparse and readable, with only a few folded shadows and stitched or panel-like transitions implied by value changes.",
+    "character": "Quiet, austere, and scholarly, with a faintly ritualistic medieval cleric feel rather than ornate church decoration.",
+    "surface_treatment": "Use matte cloth-like shading with a few gentle creases and no decorative emblem, trim, or pattern repeat.",
+    "silhouette": "Preserve the hooded cleric outline and the long robe shape so the profession remains instantly recognisable in-game."
+  },
+  "preserve": [
+    "This is the zombie villager cleric profession overlay, not a full body skin.",
+    "Keep the hat on the head area and the robe on the torso and limbs exactly as laid out by the model.",
+    "Leave the rest of the base zombie villager skin empty where this layer does not paint."
+  ],
+  "avoid": [
+    "Do not add a face, hands, feet, or body texture outside the hat and robe areas.",
+    "Do not add books, crosses, vials, metal fittings, or other props.",
+    "Do not invent symbols, embroidery, or bright priestly ornamentation."
+  ],
+  "faces": {
+    "minecraft:entity/zombie_villager/profession/cleric": {
+      "part": "hat",
+      "direction": "The head overlay shows a small hooded cleric cap with a dark central crown, a slightly lighter lower band, and compact fold shading around the sides; the rest of the head area stays empty. By part: hat: A cleric hood or cap, painted as a modest fabric headpiece with subdued fold shading and a low, plain silhouette; robe: A long clerical robe, painted as draped cloth over the body with straight hanging panels, sleeves, and a simple hem."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The source layout is mostly transparent in the preview, so the exact fold placement is only approximate."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "96d9da80cacafbc9cefc3187180c8fe0aed2475abb90711459a50837cae27c54",
+    "suggested_materials": [
+      "velvet"
+    ],
+    "generated": {
+      "family": "8c6cfbe9005638c555a2ae2fb007d583396ec618959c09c5b9060d6dfcd3c63a",
+      "materials": "bd615ef974f696220b33a2ecff04c7608e54d0d8aa7f157c1a6da8a5ed202732",
+      "identity": "d2b587350b5f1ecc9cfb648bc7853f86df5285fb0050d118bf9de71dfba10919",
+      "art_direction": "e0d940a1ff766ff5f6f96954a22ab3943d5e582344b78f406f1f2c7a0cc58172",
+      "preserve": "30913bdedce14905a0c7412779a3fea44563ab1d98b29c3d16d0f7292b31c2fe",
+      "avoid": "9d44cd4b675903755720f68da754419877c8eb0211ba93680572579a15702efa",
+      "faces": "85639f21eebffe709b0c3cc8757151ca8ea35297b01819f53183d4ceab935b9e",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "6736e84d43141c99cc73bda70e9ad4dba29c285c486b39ba1a0092481e509cda"
+    }
+  }
+}

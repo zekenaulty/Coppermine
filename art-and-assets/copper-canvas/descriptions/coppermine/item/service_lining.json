@@ -1,0 +1,58 @@
+{
+  "asset": "coppermine:item/service_lining",
+  "name": "Service Lining",
+  "family": "architecture.cloth",
+  "materials": [
+    "wool",
+    "leather"
+  ],
+  "identity": "A small irregular service-lining patch, like a flexible cloth or hide insert with a dark backing and a pale tan face. It reads as a single inventory sprite with no openings, fittings or separate parts.",
+  "art_direction": {
+    "composition": "Paint as a compact, slightly crooked rectangle with soft rounded corners and a darker underlayer peeking around the edges. Keep the face mostly pale tan with a heavier dark cap along the top and a shadowy wedge at the lower right.",
+    "palette": "Warm beige and honey tan, with muted cream highlights, dark brown-black edging and a subdued blue-green shadow accent in one corner.",
+    "details": "Use broad flat planes broken by a few blocky tonal steps, suggesting worn fabric or hide rather than a hard panel. Let the edge be uneven and hand-cut, with tiny darker seams where layers overlap.",
+    "character": "Practical and utilitarian, like a serviceable insert patched into a machine or garment.",
+    "finish": "Keep the surface matte and quiet, with only slight fibre or grain variation and no repeated motif.",
+    "shadow": "Reserve the darkest tones for the top band and lower-right corner so the sprite still feels compact and readable at small size."
+  },
+  "preserve": [
+    "Single small irregular patch shape.",
+    "Dark backing visible around the perimeter, especially top and lower right.",
+    "Pale tan main face with no markings or openings."
+  ],
+  "avoid": [
+    "Any buttons, straps, seams or stitched details that imply a wearable object beyond a simple lining piece.",
+    "Glossy metal, wood grain, glass, or bright decorative patterning."
+  ],
+  "faces": {
+    "coppermine:item/service_lining": {
+      "part": "the full front face of the lining piece",
+      "direction": "front view"
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The sprite may represent cloth, leather, or a hybrid lining material; treat it as a soft layered insert rather than a rigid part."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "663838c357a679e48fd2aad55e53c1ef49db80483e3fc0ecfaa6212689441f1f",
+    "suggested_materials": [
+      "canvas"
+    ],
+    "generated": {
+      "family": "241630097185f43f9b116f6d3405095cbc80d5be595ddac1fa8448d392bc3266",
+      "materials": "dc21cfc5113bbb9698a9f04aadbe44b1f1215a26932b2fa6f461050188dff4e2",
+      "identity": "237ef52b07e7354850da34686beded66c272969d52a0909a9b4fe567015b27ff",
+      "art_direction": "d4dc77e309d7e3c3101f1a8ef069ee9095c80b621ae8d68aae07375dedaa685d",
+      "preserve": "d176a127802c03125a7b3ef67a26b872a5b8d348b4befb161546775c9d7e620c",
+      "avoid": "aab7d0e6b3863ecb9b16c7cd195e95b344247dcc11ec68ab3643ba3e3b6d0d08",
+      "faces": "14cd00541e33eddb25e5183f994cc365e3febbaae692bf1b0330763a2aeff511",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "de300725aec4314084a29f4686c4b6f98ff943cb85c9d4f331259af0ed36fb36"
+    }
+  }
+}

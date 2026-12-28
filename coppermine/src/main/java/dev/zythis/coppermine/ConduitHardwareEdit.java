@@ -134,9 +134,23 @@ final class ConduitHardwareEdit {
     }
 
     private static Reading inspect(ServerLevel level, CopperlineConduitEntity node, Key key, Source source) {
+        return examine(level, node, key, source).reading();
+    }
+
+    private static int signal(ServerLevel level, BlockPos at, ConduitPort port) {
+        if (port.control == ConduitPort.Control.ALWAYS) return 0;
+        if (port.signalChannel >= 0) return ConduitRedstone.sampledLevel(level, at, port.signalChannel);
+        return !ConduitRedstone.signalAreaLoaded(level, at) ? -1 : level.hasNeighborSignal(at) ? 15 : 0;
+    }
+
+    // Only used synchronously. Keep the rule that provided a usable handler, not a
+    // sibling of the same color with a different target face.
+    private record Inspection(Reading reading, ConduitPort rule) {}
+
+    private static Inspection examine(ServerLevel level, CopperlineConduitEntity node, Key key, Source source) {
         var at = node.getBlockPos();
         var from = at.relative(key.arm());
-        boolean configured = false, usable = false, unknown = false;
+        boolean configured = false, unknown = false;
         boolean open = node.getLevel() == level && !node.isRemoved() && Postmark.loaded(level, at)
                 && level.getBlockEntity(at) == node && Postmark.loaded(level, from) && node.supportsDomain(key.domain())
                 && !node.isSideClosed(key.arm()) && !(key.domain() == ConduitDomain.ITEM && node.fitted(key.arm()));
@@ -144,17 +158,14 @@ final class ConduitHardwareEdit {
             if (!port.extract || key.domain() != ConduitDomain.ENERGY && port.extractChannel != key.color()) continue;
             configured = true;
             if (!open || source == null || port.control == ConduitPort.Control.NEVER) continue;
-            if (port.control != ConduitPort.Control.ALWAYS) {
-                int signal = port.signalChannel >= 0 ? ConduitRedstone.sampledLevel(level, at, port.signalChannel)
-                        : !ConduitRedstone.signalAreaLoaded(level, at) ? -1 : level.hasNeighborSignal(at) ? 15 : 0;
-                if (signal < 0) {
-                    unknown = true;
-                    continue;
-                }
-                if (!port.allows(signal)) continue;
+            int sample = signal(level, at, port);
+            if (sample < 0) {
+                unknown = true;
+                continue;
             }
+            if (!port.allows(sample)) continue;
             if (!source.current(level)) break;
-            usable = switch (key.domain()) {
+            boolean usable = switch (key.domain()) {
                 case ITEM -> allowsItemOutput(level, from, port.target)
                         && level.getCapability(Capabilities.ItemHandler.BLOCK, from, port.target) != null;
                 case FLUID -> !(level.getBlockEntity(from) instanceof GardenPotEntity)
@@ -166,11 +177,11 @@ final class ConduitHardwareEdit {
                 default -> false;
             };
             if (usable) {
-                usable = source.current(level);
-                break;
+                if (!source.current(level)) break;
+                return new Inspection(new Reading(key, node.hardware().count(key), true, true), port);
             }
         }
-        return new Reading(key, node.hardware().count(key), configured, usable, unknown && !usable);
+        return new Inspection(new Reading(key, node.hardware().count(key), configured, false, unknown), null);
     }
 
     // Some handlers are present for insertion only. Check known roles on the rule's target
@@ -262,10 +273,12 @@ final class ConduitHardwareEdit {
             if (!current(player, menu, node, level)) return Verdict.STALE;
             boolean buying = action == Action.INSTALL;
             if (buying ? installed == ConduitHardware.MAX : installed == 0) return Verdict.UNCHANGED;
+            ConduitPort rule = null;
             if (buying) {
                 if (!apply) source = Source.capture(level, node.getBlockPos().relative(key.arm()), player);
                 if (source == null) return Verdict.UNAVAILABLE;
-                if (!inspect(level, node, key, source).usable()) return Verdict.UNAVAILABLE;
+                rule = examine(level, node, key, source).rule();
+                if (rule == null) return Verdict.UNAVAILABLE;
                 // A capability provider can invalidate reach or a station path without changing this block.
                 if (!current(player, menu, node, level)) return Verdict.STALE;
                 if (!permitted(player, menu, node)) return Verdict.DENIED;
@@ -279,6 +292,12 @@ final class ConduitHardwareEdit {
                     return Verdict.DENIED;
             }
             if (!current(player, menu, node, level)) return Verdict.STALE;
+            if (apply && rule != null && rule.control != ConduitPort.Control.ALWAYS) {
+                // Capability and permission calls can change power without editing the arm.
+                int sample = signal(level, node.getBlockPos(), rule);
+                if (sample < 0 || !rule.allows(sample)) return Verdict.UNAVAILABLE;
+                if (!current(player, menu, node, level)) return Verdict.STALE;
+            }
             var part = ConduitHardware.stage();
             var inventory = player.getInventory();
             int slot = -1;

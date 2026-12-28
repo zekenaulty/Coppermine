@@ -1,0 +1,55 @@
+{
+  "asset": "minecraft:block/deepslate_emerald_ore",
+  "name": "Deepslate Emerald Ore",
+  "family": "terrain.ore",
+  "materials": [
+    "slate",
+    "crystal"
+  ],
+  "identity": "A single deepslate ore block with a dark slate host rock and bright emerald mineral clusters embedded through it. The ore flecks are scattered asymmetrically across the face, with no cut opening or frame.",
+  "art_direction": {
+    "composition": "Keep the block as a dense repeating stone surface, using broad chipped slate planes and a few embedded gem clusters that interrupt the rock without forming veins or borders. Let the emeralds read as angular mineral inclusions with crisp faceting and compact placement.",
+    "palette": "Deep blue-black slate with cool grey fracture planes, accented by vivid emerald green and a few pale mint highlights on the ore glints.",
+    "details": "Paint the host rock as heavy deepslate with quiet chipped facets and sparse light seams, then set the emerald clusters as small bright shards with sharp edges and saturated centers. Preserve the simple mined-block readability and the uneven scatter of ore across the tile.",
+    "character": "Solid, cold, and mineral-rich, with a restrained dark base that makes the emerald flashes feel rare and valuable.",
+    "surface_rhythm": "Keep the stone field calm and blocky so the ore spots remain the main visual punctuation.",
+    "ore_treatment": "Give the emerald inclusions a clean gem-like shine, but keep them embedded and irregular rather than floating or banded."
+  },
+  "preserve": [
+    "Single full block texture with no openings, frame, or hardware.",
+    "Dark deepslate host rock covering most of the tile.",
+    "Bright emerald ore clusters placed in scattered positions across the face."
+  ],
+  "avoid": [
+    "Do not turn the ore into a crack pattern, vein, or glowing seam.",
+    "Do not add extra minerals, labels, or decorative ornament.",
+    "Do not lighten the host rock into ordinary stone or add a border."
+  ],
+  "faces": {
+    "minecraft:block/deepslate_emerald_ore": {
+      "part": "whole block face",
+      "direction": "A dark deepslate surface of angular slate plates and chipped grey seams, with several bright emerald crystal clusters embedded irregularly across it; no opening, glass, or separate fitted parts."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "614b04d07808642103e23ef1c7412e61131b42981e746bb3c7ef4fd2786f5c8d",
+    "suggested_materials": [],
+    "generated": {
+      "family": "32c8e5002cb26ed0da685d0d6b2e95450065e6a2d4f85dc8a0a08c93f5a77801",
+      "materials": "643a486009ea8e30ffc9f5a3fc8d44c82b2fe44bc9f623b1ac0e9804fec9137d",
+      "identity": "237efd766a1ea600c63cb4ece1a1a12c4d436123941c3b869b5e96e2a5f3d61f",
+      "art_direction": "6fbd49473b2ee31f61e6727c212971e0af9422a0b3b9077f7cf199a7b72a126d",
+      "preserve": "7ea3271412b1726cd814f36ab9afd8eec272b1a52b6fe9df1e344fe62a9a1d46",
+      "avoid": "6a72eb2364534c0bd3742886b66e1c0dabca7e1eb6735a6358cd10f3ee27afe8",
+      "faces": "dfe65138992d96e25a65d57529390f9b8562e7bc4e2cf5e7c9a10b75542df900",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

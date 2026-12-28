@@ -1,0 +1,57 @@
+{
+  "asset": "coppermine:item/omni/honed_1_metal",
+  "name": "Honed 1 Metal",
+  "family": "items.materials",
+  "materials": [
+    "copper"
+  ],
+  "identity": "A single honed metal item icon shown as a tiny centered rectangular bar, with no other parts, markings, or openings.",
+  "art_direction": {
+    "composition": "Paint it as one small, cleanly cut metal ingot-like form floating alone in the center of an otherwise transparent square. Keep the silhouette simple and compact, with a straight top and bottom and slightly softened corners.",
+    "palette": "Warm pale copper body with subtle peach highlights and a few cooler shadow accents; the surrounding space remains fully transparent.",
+    "details": "The sprite should read as polished but plain metal, with a smooth faceted plane and only minimal edge definition to suggest weight and hardness. Because it is an inventory material icon, keep the shape isolated and centered, with no texture seams, hardware, or ornament.",
+    "character": "Quiet, utilitarian, and slightly refined, like a workshop metal sample prepared for crafting.",
+    "surface": "Use a restrained brushed-metal treatment with gentle tonal variation rather than heavy scratches or elaborate wear.",
+    "outline": "Keep the edges crisp enough to read instantly against transparency, but avoid a thick cartoon border."
+  },
+  "preserve": [
+    "One centered rectangular metal piece.",
+    "No extra attachments, holes, handles, or labels.",
+    "Transparent background around the object."
+  ],
+  "avoid": [
+    "Any scene, shadow cast outside the object, or background fill.",
+    "Multiple items, stacked pieces, or decorative embossing."
+  ],
+  "faces": {
+    "coppermine:item/omni/honed_1_metal": {
+      "part": "The whole item silhouette, painted as one compact honed metal piece.",
+      "direction": "Front-on inventory view with the main metal mass centered and slightly brighter on its upper-left area, using the few pixels to suggest a flat top plane and clean side edges."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "Whether the original intends a bar, plate, or ingot-like metal sample; keep the silhouette small and neutral enough to suit any of those readings."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "311ce73dce151a50128512e160c174f59cd68d8941f45190e8da153bca115645",
+    "suggested_materials": [
+      "honed_metal"
+    ],
+    "generated": {
+      "family": "e88d53dd0f2c744db39f1e1f78b4f431256ef1acdae1b6a531a5ed8beca21e29",
+      "materials": "82ebc6ebc158ec3750ae434f3e5405d72f48ab4f25f5648e33bd646acd54bc2e",
+      "identity": "3de7a1fd2feb09dca8ce184c9ef223ca436c83359ad12ac3b1f1e5fe8b00b5b5",
+      "art_direction": "10d7cfe941a0f63b59076dbf85a37050d6df716328539a19641502e8991bb750",
+      "preserve": "42ee12d71d221cd8634543315eaa74826e0a94b39c77488c901d4d131778292e",
+      "avoid": "f8a9606c8e5f4a1a9584626545f68cefac6c73df61505dbbe1aa8016d385c62d",
+      "faces": "17269e6b35bb05a2be2de6ff40a1cb05b31ccc9db96e6a15b9f1d93eb613082e",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "ef3ce4bc4400b3b91f958af6fb4916f5c63436dd1fa6d3f545e8543ebfc08347"
+    }
+  }
+}

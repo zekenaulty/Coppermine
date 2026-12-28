@@ -1,0 +1,59 @@
+{
+  "asset": "create:block/mangrove_window",
+  "name": "Mangrove Window",
+  "family": "architecture.glass",
+  "materials": [
+    "glass",
+    "honey_oak"
+  ],
+  "identity": "A mangrove window block with a square central opening framed by mangrove wood, designed as a single block that reads like a window inset in a timber surround. The opening stays centered and square, with the wooden frame wrapping around it and continuing cleanly across the connected faces.",
+  "art_direction": {
+    "composition": "Use a compact square window opening with a thick wooden surround and a small clear inset at the center. Keep the frame rectangular and regular, with the wood dominating the silhouette and the glass reading as a neat inset rather than a full pane.",
+    "palette": "Deep mangrove browns and reddish wood tones with a small bright magenta-tinted clear opening, plus muted darker seams and softly lit midtones.",
+    "details": "Paint the wood as layered planks or carved timber with subtle grain and darker joints, giving the surround a sturdy handcrafted feel. The center should be the clear window opening, framed tightly and kept visually distinct from the wood.",
+    "character": "A warm, workshop-built mangrove window with a sturdy, slightly ornate timber frame and a vivid clear center that feels like a precise inset panel.",
+    "surface_mood": "Keep the wood solid and handmade, with gentle tonal shifts rather than repeating stripes.",
+    "glass_treatment": "Make the opening read as clear and bright, with only a small pale highlight and no extra hardware."
+  },
+  "preserve": [
+    "Square central window opening.",
+    "Wooden frame surrounding the opening on the connected faces.",
+    "Blocky, compact silhouette with the frame continuing consistently around the inset."
+  ],
+  "avoid": [
+    "Adding extra openings, hinges, handles or metal fittings.",
+    "Turning the opening into a full pane that fills the whole sprite.",
+    "Introducing carved symbols or decorative motifs."
+  ],
+  "faces": {
+    "create:block/palettes/mangrove_window": {
+      "part": "broad framed face with opening",
+      "direction": "A thick reddish-brown timber surround encloses a centered square clear opening, with the wood forming a stepped frame around the inset and darker joints at the corners."
+    }
+  },
+  "shared": [
+    "minecraft:block/mangrove_planks"
+  ],
+  "uncertain": [
+    "The source sprite is extremely minimal, so the exact amount of bevel and internal edge depth may be subtle in the final texture."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "862fb56c801d1543c8b7b792fa656ea080bfcab879f9b4deb7f10bcc30219cb0",
+    "suggested_materials": [],
+    "generated": {
+      "family": "cc20a6dcfbb432f6504c36539d8bfe6c7d03d23ca59cd7e1058c89ab0bcef9ae",
+      "materials": "a9d95f3be74ee4ef831c5aab2fa44d17550989e7b3f84c59a306e3bf8b954089",
+      "identity": "963add4b5d11053e042bf11b3e347609d89a6e9b2f686af538113730ffe4d281",
+      "art_direction": "9a0e247144694d14f306e84b754c338f3861e3b598c67d4f49bc2f1623c9ce18",
+      "preserve": "42bd5296605f70a20985c5f89d45936ce7f4b95956cff51b47c7a928c2ace372",
+      "avoid": "e94d8f298d728a6adacd416a35ef4fcf259c664bf5c36f98e02a82d577cc8bad",
+      "faces": "354fe26408bd4fc056720f6ff7637d10fa8ab8dcb44269855abbaa60f138a88d",
+      "shared": "48666cf0a3504a58f473ff0f71930b126cb9778332067703d48aaac594ee6480",
+      "uncertain": "9f31489cee2bfce72164922602e109115f1665690e8f77e0eb5e7254269c2d0b"
+    }
+  }
+}

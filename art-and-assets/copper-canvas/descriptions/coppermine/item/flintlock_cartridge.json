@@ -1,0 +1,60 @@
+{
+  "asset": "coppermine:item/flintlock_cartridge",
+  "name": "Flintlock Cartridge",
+  "family": "items.goods",
+  "materials": [
+    "paper",
+    "forged_iron",
+    "organic"
+  ],
+  "identity": "A single flintlock cartridge bundle seen as an inventory item, with a rounded pale top mass and a darker wrapped lower body, read cleanly against transparency.",
+  "art_direction": {
+    "composition": "Keep the object centered and compact, with the pale cartridge body swelling at the top and the darker wrapped base narrowing below in a squat silhouette. Preserve the chunky black side tabs and the two short lower legs/points that make the item instantly readable.",
+    "palette": "Use cool off-white, blue-grey and charcoal with a few muted tan notes, keeping the top lighter than the base and the outline crisp and dark. Let the highlights stay small and hard-edged, with soft midtone shading rather than bright metallic shine.",
+    "details": "Paint the upper mass like folded paper or cartridge wadding with a smooth, slightly faceted dome and a few cool grey planes. The lower portion should read as a tight dark wrap or casing, with the side protrusions and feet as solid, angular attachments, not separate parts.",
+    "character": "Make it feel practical, compact and martial, like a prepared ammunition packet from a clockwork frontier workshop.",
+    "rendering": "Use bold local shadows under the top bulge and along the lower wrap, but keep the center readable and not too noisy."
+  },
+  "preserve": [
+    "Single compact cartridge object with no extra openings or moving parts.",
+    "Rounded pale upper section over a darker lower section.",
+    "Black protruding side tabs and short lower points/legs in the same positions as the original silhouette.",
+    "Transparent background and centered icon framing."
+  ],
+  "avoid": [
+    "Do not add a fuse, cap, nozzle, or any new functional hardware.",
+    "Do not turn it into a bottle, bullet, shell casing, or powder horn.",
+    "Do not add text, insignia, or repeating patterning."
+  ],
+  "faces": {
+    "coppermine:item/flintlock_cartridge": {
+      "part": "entire item icon",
+      "direction": "front view of the cartridge bundle; the pale upper body, dark lower wrap, and side tabs/feet are all visible in one flat inventory sprite"
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "Whether the pale top represents paper wrapping, cloth, or a packed projectile core; keep it visually light and folded rather than literal."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "038fb7817134947f0469583aa73d10547b0f19a5bb26e87204aa1544ee908dcb",
+    "suggested_materials": [
+      "charred_paper"
+    ],
+    "generated": {
+      "family": "8142ae713c28a08935652aaa62d5eb50946115cd67cc060f8a40bb7a3c0d728c",
+      "materials": "8678e2e3e8401371a2d2470ccf2f9b8d0d771d5de70f0aea22e1281f1e47dba3",
+      "identity": "14d54b5e0d4db49dde7828d8a38a9b5d4e54e05ce93bfb845af39b4d01b3f95a",
+      "art_direction": "06ef15134e3e880605abb69ff083d441ab8892be82795d4f36daf59acf9b063b",
+      "preserve": "f23dbdcd2b1890e0b74b1defd83519fe60cc6d8631936686fe6d17f228b3a690",
+      "avoid": "8984dc4356bee6dc8c86e03527c3eaac5d47f51a9743e8c793cdade0bfcf9ec6",
+      "faces": "89e6268ffffe35c60c5d16a52a6176a3190311de6e7f33a9350bf5fac060ccdb",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "102b1c9489e3640bfba47c2c2b8b93ce5aa185c50d1e31e8176969ec6f630186"
+    }
+  }
+}

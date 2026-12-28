@@ -1,0 +1,63 @@
+{
+  "asset": "minecraft:entity/llama/white",
+  "name": "White",
+  "family": "creatures.beasts",
+  "materials": [
+    "wool",
+    "leather",
+    "hide",
+    "organic"
+  ],
+  "identity": "A white llama, shown as an unfolded creature skin with head, body, four legs and two hanging chest packs in the usual llama layout. The head faces forward with its muzzle, ears and face markings placed where the game expects them, and the chest packs sit separately on the sides of the body.",
+  "art_direction": {
+    "composition": "Soft woolly hide with gentle blocky form shading, keeping the llama’s clear head, barrel body, long legs and side saddlebags distinct. The chest packs read as strapped load-carrying gear rather than decoration, with bold dark leather framing and warm wooden slat-like panels.",
+    "palette": "Mostly pale cream and white, cooled by light grey shading and a few muted tan notes in the face. The attached chest gear is dark brown leather with warm golden-brown accents and black strap outlines for strong contrast.",
+    "details": "Keep the llama’s recognisable long-necked body, small upright ears, pale muzzle, and the separate side chest packs exactly where they belong. The surface should feel plush and dry rather than glossy, with soft wool texture on the animal and sturdier leather on the load packs.",
+    "character": "Calm pack animal, tidy and dependable, with a clean white coat and practical travel gear.",
+    "rendering": "Use broad, simple shadow shapes on the body and chest packs, with slightly heavier contouring at overlaps and under the belly and jaw.",
+    "texture": "Let the llama coat read as thick wool over hide, with subtle directional fibre suggestion and no visible patterning beyond natural shading.",
+    "gear": "Paint the chest attachments as two matching strapped pouches or crates, dark and sturdy, hanging squarely from the flanks."
+  },
+  "preserve": [
+    "White llama silhouette with long neck, small head, compact body and four legs.",
+    "Forward-facing face placement and the game’s llama head layout, including ears and muzzle positions.",
+    "Separate left and right chest packs attached to the body sides.",
+    "No added openings, horns, harness parts or markings beyond what the original shows."
+  ],
+  "avoid": [
+    "Repeating motifs or decorative fabric patterns.",
+    "Making the chest gear look like a saddle or a backpack.",
+    "Adding extra straps, buckles, pockets or openings not present in the sprite."
+  ],
+  "faces": {
+    "minecraft:entity/llama/white": {
+      "part": "head",
+      "direction": "Front-facing llama head with a pale cream face, small dark eyes, and a short muzzle; the top is mostly white wool with soft grey shading and two small ears rising from the crown. By part: head: The llama’s head, including the face, ears and muzzle, painted as soft white wool with pale grey form shading and a small dark-eyed expression; head 3 + head 4: The upper and rear head surfaces, forming the back of the skull and neck crown in the same fluffy white coat with gentle shading; body: The main body, a rounded woolly torso in pale cream and grey with a calm, sturdy pack-animal shape; head 2: The side and neck mass below and behind the head, continuing the wool coat down into the torso with smooth blocky contours; right chest: One side chest pack, a compact strapped cargo box with dark leather trim and warm brown wooden paneling; left front leg + left hind leg + right front leg + right hind leg: All four legs, slender and evenly painted in pale wool tones with small darker joints and simple hoof ends; left chest: The other side chest pack, matching the first as a sturdy hanging cargo box with leather framing and wood-faced panels."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The exact construction of the chest gear is stylized in the sprite; it reads as strapped cargo packs with wooden faces, but the underlying object is not fully explicit."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "7399f97cbea031e46e6a341d1abdd45d47729b46dc0c3c8bd74d91f28e771ad3",
+    "suggested_materials": [
+      "rope"
+    ],
+    "generated": {
+      "family": "a4d1af5678d290dd9740c18ac9340239288fc545c1303b06f291c5569d5febd5",
+      "materials": "5e2df6fa2d5c945a07c7aec835ae7b49f3dfaaa9d44bf01a4ba3431a206df09a",
+      "identity": "fd1fba8ba769966fcf74703d36ae74025bdf548e30fadddc6efd8b540047fa04",
+      "art_direction": "93c6c8ff60aa5a1935045ca5c38090096e2bd4441f08473a5f951e3b8a93f1a0",
+      "preserve": "9091b8e9c02ed61f17799d8f386c970b41bc114698739af5cd7fc1def6442f27",
+      "avoid": "31987142dc29ae020d177ac81fc4becbd238c29198f03818cc4ddd56281313ec",
+      "faces": "ac81430e8b8c9400c360941187ad8926b08115f45519dcbb2b740b47fc7ad1f0",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "eb82b37d1b5fbe55adf66f72debd767e907ddfdacd492bdd941badad2890af55"
+    }
+  }
+}

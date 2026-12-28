@@ -1,0 +1,60 @@
+{
+  "asset": "coppermine:item/omni/counterweight_fixed",
+  "name": "Counterweight Fixed",
+  "family": "machinery.coppermine",
+  "materials": [
+    "stone",
+    "iron"
+  ],
+  "identity": "A small fixed counterweight block, shown as a compact two-tone metal mass with a stepped corner highlight and no openings or moving parts.",
+  "art_direction": {
+    "composition": "Paint it as a squat, solid weight with a dark lower body and a slightly lighter cap or side face, using one crisp stepped shape near a corner to read as a machined mass. Keep the silhouette simple and blocky, with flat orthographic shading and a few tight contact shadows at the edges.",
+    "palette": "Muted industrial grey-green and cool iron tones, with a restrained lighter face for contrast and no bright accents.",
+    "details": "The sprite is mostly an even solid block, with only a small offset highlight structure at the lower left that suggests a stepped metal casting. Let the surfaces feel heavy, slightly worn, and precisely cut, with no extra fittings or marks.",
+    "character": "Heavy, utilitarian, and quietly engineered, like a weight from a frontier machine shop.",
+    "surface": "Use broad flat planes with tiny chipped corners and faint wear on the exposed edges.",
+    "readability": "Keep the two-tone layout very simple so the object reads instantly as a fixed mass."
+  },
+  "preserve": [
+    "Single compact counterweight form.",
+    "No openings, sockets, handles, straps, or moving parts.",
+    "Small stepped light area positioned at the lower left of the sprite.",
+    "Overall blocky silhouette and solid, heavy read."
+  ],
+  "avoid": [
+    "Do not add holes, chains, hooks, bolts, or suspension points.",
+    "Do not turn it into a hanging weight or a pulley part.",
+    "Do not introduce text, symbols, or decorative ornament."
+  ],
+  "faces": {
+    "coppermine:item/omni/counterweight_fixed": {
+      "part": "The whole inventory icon mass, including the small stepped corner at the lower left.",
+      "direction": "All visible faces of the counterweight should read as one solid machined block, with a darker main body and a lighter adjoining face forming the step."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The sprite is extremely minimal, so the exact material split is interpreted as dark iron body with a lighter stone-like or alloy-like cap."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "fd86955ece62376a0c78bbb447b1a5fa91e002fd342c0e12dbc57fb133e71628",
+    "suggested_materials": [
+      "cast_iron"
+    ],
+    "generated": {
+      "family": "da35141abd735555f698d6fca75fff7fe2615fcd730cae3d5114a3c84e6b8473",
+      "materials": "2ce497713241749c6456013c520084635451945c0aeef0f6971ef46d9cf7ebca",
+      "identity": "a61985e11edc6c928ce9472f1af2e2da9d16bc9c3dc8a208c678ce97fdd123c0",
+      "art_direction": "c65316277ba2957ec8309aaa23974018cdf0fc8c95a9e011f608b5c0de8c3a1b",
+      "preserve": "22e0768ebd6d20f9ab5ef60f05aacf7c3e01c0065111f2669542bd39f163fd0b",
+      "avoid": "4526ebd3a81dfdfd9ad01347911649ab0796b542221ffdedc88680083c4c4310",
+      "faces": "0cc9f7a402babfa79302b4ec9fe067b865c86ad669bfa6c073c6e386c4c619bd",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "5254f3edfd29dabfe2c9342a1ff3f909161bd0d376494020819008875c1e23e6"
+    }
+  }
+}

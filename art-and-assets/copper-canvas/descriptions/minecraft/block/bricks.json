@@ -1,0 +1,54 @@
+{
+  "asset": "minecraft:block/bricks",
+  "name": "Bricks",
+  "family": "architecture.masonry",
+  "materials": [
+    "fired_clay"
+  ],
+  "identity": "A single repeating brick masonry block made of staggered rectangular bricks and mortar joints. It reads as a compact, uniform wall surface with no openings, fittings, or directional features beyond the laid courses.",
+  "art_direction": {
+    "composition": "Build the face from offset rows of brick units with thin mortar seams, keeping the block’s all-over, tileable masonry rhythm. Use bold brick masses and restrained joints so the surface stays readable at a glance when repeated.",
+    "palette": "Warm brick reds and muted terracotta with deeper russet shadows and pale clay mortar lines. Keep the tones earthy, sun-baked, and slightly varied from brick to brick without becoming noisy.",
+    "details": "Each brick should feel slightly irregular in tone and edge, with subtle handmade variation and crisp mortar lines between courses. Preserve the simple staggered pattern and the flat, even wall-like read.",
+    "character": "Solid, practical, and old-world, like weathered kiln-fired masonry in a frontier workshop or city wall.",
+    "shading": "Group shadows into a few blocky underlaps beneath brick edges and inside mortar recesses, with no strong directional lighting.",
+    "surface_variation": "Introduce small tonal shifts between bricks and gentle edge wear, but keep the pattern calm and repeatable."
+  },
+  "preserve": [
+    "Full 16x16 brick wall pattern on every face",
+    "Staggered brick layout with visible mortar joints",
+    "No openings, hardware, or decorative motifs"
+  ],
+  "avoid": [
+    "Perspective depth or individual protruding bricks",
+    "Cracks that break the repeating masonry rhythm",
+    "Any fittings, seams, or windows"
+  ],
+  "faces": {
+    "minecraft:block/bricks": {
+      "part": "up, down, north, south, east, west",
+      "direction": "The entire block face on all six sides"
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "f6c9eb529b40694c76a3f1d29fd517ba3744d7f7a08ca1295e50efd475e9d686",
+    "suggested_materials": [],
+    "generated": {
+      "family": "87b90911a81fefaedf4db215bb65e87d301d5122c4a7e013a3279aef77b72022",
+      "materials": "f3f163973ee992972bdcbaca26f3e2b9fc2176e66498d13dbaba595bee65016b",
+      "identity": "7e1bf51b0d78f2fd8763a576b6f0b2d9c00d5b5d0a433b2057f2322f183ce585",
+      "art_direction": "db4096cb3cc937155c28acbddc114b34b284d533ec1a8cb06ca8f5265fa0467b",
+      "preserve": "26f8537525234d1e6674552544cd7d143028bb0c73e9d2fa958e3d0db6b30a17",
+      "avoid": "dcc850596048b3411bf3dbca10e31da4764db63c501993e01d23e659019e2cf4",
+      "faces": "350f5d7ee4d518623a8a8c98eab1bd911787ac7fd3cda650613386df30df5d9d",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}
