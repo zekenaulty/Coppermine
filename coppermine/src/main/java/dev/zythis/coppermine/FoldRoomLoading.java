@@ -53,32 +53,44 @@ final class FoldRoomLoading {
     }
 
     record Plan(Map<UUID, UUID> roomSources, Set<Long> chunks, Set<UUID> producing,
-                Map<UUID, Integer> inheritedByTeam, int visitChunks, Set<Stop> stops) {}
+                Map<UUID, UUID> sourceTeams, Map<UUID, Integer> inheritedByTeam, int visitChunks, Set<Stop> stops) {}
 
     private record Request(UUID room, Optional<UUID> parent) {}
 
     /**
      * Stable root and door order decides sponsorship. Recompute on any evidence change, including
      * restart. A previously requested or still-resident chunk is never an independent source.
-     * Work counts sources, links (including duplicates) and inspected chunk keys across all roots.
+     * Work counts sources, the team reservation census, links (including duplicates) and
+     * inspected chunk keys across all roots.
      */
     static Plan plan(List<? extends Root> roots, Map<UUID, Allowance> teams, Map<UUID, Interior> rooms,
                      int visitLimit, int work) {
         var sources = new HashMap<UUID, UUID>();
+        var sponsors = new HashMap<UUID, UUID>();
         var charges = new HashMap<UUID, Integer>();
         var chunks = new HashSet<Long>();
         var producing = new HashSet<UUID>();
         var stops = EnumSet.noneOf(Stop.class);
         int visits = 0;
+        // Census before spending. A party handoff can report the same exterior under two
+        // budgets. Even the first request is unsafe until we have ruled out a second owner.
+        long census = (long) roots.size() + teams.size();
+        if (census <= work) {
+            for (var team : teams.values()) census += team.exterior.size();
+        }
+        if (census > work) return new Plan(Map.of(), Set.of(), Set.of(), Map.of(), Map.of(), 0, Set.of(Stop.WORK));
+        work -= (int) census;
+        var ambiguous = new HashSet<UUID>();
+        var originsSeen = new HashSet<UUID>();
+        for (var root : roots) if (!originsSeen.add(root.source())) ambiguous.add(root.source());
+        var reserved = new HashSet<UUID>();
+        for (var team : teams.values()) {
+            for (var site : team.exterior) if (!reserved.add(site)) ambiguous.add(site);
+        }
         origins: for (var root : roots) {
-            if (work <= 0) {
-                stops.add(Stop.WORK);
-                break;
-            }
-            work--;
             var team = root instanceof Exterior e ? e.team.orElse(null) : null;
             var allowance = team == null ? null : teams.get(team);
-            if (!root.authorized() || !root.ticking() || (team != null && (allowance == null
+            if (ambiguous.contains(root.source()) || !root.authorized() || !root.ticking() || (team != null && (allowance == null
                     || !allowance.policyAllows || !allowance.exterior.contains(root.source())))) {
                 stops.add(Stop.SOURCE);
                 continue;
@@ -145,7 +157,10 @@ final class FoldRoomLoading {
                 sources.put(id, root.source());
                 chunks.addAll(room.chunks);
                 if (team == null) visits += cost;
-                else charges.merge(team, cost, Integer::sum);
+                else {
+                    sponsors.put(root.source(), team);
+                    charges.merge(team, cost, Integer::sum);
+                }
 
                 // Reserve the whole room first. Wait for observed ticking before forwarding.
                 if (!room.ticking) {
@@ -162,6 +177,6 @@ final class FoldRoomLoading {
             }
         }
         return new Plan(Map.copyOf(sources), Set.copyOf(chunks), Set.copyOf(producing),
-                Map.copyOf(charges), visits, Set.copyOf(stops));
+                Map.copyOf(sponsors), Map.copyOf(charges), visits, Set.copyOf(stops));
     }
 }
