@@ -1,0 +1,168 @@
+{
+  "clientTicks": {
+    "writer": {
+      "proposal": [
+        4165,
+        4169
+      ],
+      "receipt": [
+        4211,
+        4215
+      ],
+      "saved": [
+        4323,
+        4328
+      ]
+    },
+    "peer": {
+      "proposal": [
+        4145,
+        4149
+      ],
+      "receipt": [
+        4219,
+        4223
+      ],
+      "saved": [
+        4411,
+        4415
+      ]
+    },
+    "writerApply": 4181,
+    "followup": {
+      "uncommitted": [
+        5475,
+        5479
+      ],
+      "revoked": [
+        5513,
+        5517
+      ],
+      "restored": [
+        5829,
+        5833
+      ],
+      "hidden-preview": [
+        6385,
+        6389
+      ],
+      "hidden-stale": [
+        6425,
+        6429
+      ],
+      "maximum": [
+        7401,
+        7405
+      ],
+      "minimum": [
+        8109,
+        8113
+      ]
+    },
+    "rejoined": {
+      "reloaded": [
+        9387,
+        9391
+      ]
+    }
+  },
+  "serverTicks": {
+    "claimActions": [
+      {
+        "step": "create",
+        "before": 5361,
+        "after": 5368
+      },
+      {
+        "step": "interact",
+        "before": 5368,
+        "after": 5375,
+        "receipt": "Set property Block Interact Mode to public"
+      },
+      {
+        "step": "check-interact",
+        "before": 5376,
+        "after": 5382,
+        "receipt": "Block Interact Mode = public"
+      },
+      {
+        "step": "edit",
+        "before": 5382,
+        "after": 5390,
+        "receipt": "Set property Block Edit Mode to private"
+      },
+      {
+        "step": "check-edit",
+        "before": 5390,
+        "after": 5398,
+        "receipt": "Block Edit Mode = private"
+      },
+      {
+        "step": "claim",
+        "before": 5481,
+        "after": 5489,
+        "receipt": "Claimed chunks: 1"
+      },
+      {
+        "step": "release",
+        "before": 5746,
+        "after": 5753,
+        "receipt": "Unclaimed chunks: 1"
+      },
+      {
+        "step": "leave",
+        "before": 5855,
+        "after": 5863
+      }
+    ],
+    "hidden": {
+      "before": 6391,
+      "baseline": "48, -59, 40 has the following block data: {Domains: [\"heat\", \"item\", \"energy\", \"fluid\", \"redstone\"], Speed: 0.0f, NeedsSpeedUpdate: 1b, x: 48, Ports: {}, y: -59, z: 40, id: \"coppermine:copperline_conduit\"}",
+      "closed": "48, -59, 40 has the following block data: {Domains: [\"heat\", \"item\", \"energy\", \"fluid\", \"redstone\"], Speed: 0.0f, NeedsSpeedUpdate: 1b, ClosedSides: 32, x: 48, Ports: {}, y: -59, z: 40, id: \"coppermine:copperline_conduit\"}",
+      "restored": "48, -59, 40 has the following block data: {Domains: [\"heat\", \"item\", \"energy\", \"fluid\", \"redstone\"], Speed: 0.0f, NeedsSpeedUpdate: 1b, x: 48, Ports: {}, y: -59, z: 40, id: \"coppermine:copperline_conduit\"}",
+      "after": 6391
+    },
+    "sameAsFallback": {
+      "baseline": [
+        5399,
+        5399
+      ],
+      "pending": [
+        5481,
+        5481
+      ],
+      "claimed": [
+        5745,
+        5746
+      ],
+      "released": [
+        5864,
+        5864
+      ],
+      "before-hidden": [
+        6390,
+        6391
+      ],
+      "after-hidden": [
+        6431,
+        6431
+      ],
+      "maximum": [
+        7429,
+        7429
+      ],
+      "minimum": [
+        8139,
+        8139
+      ],
+      "restart": [
+        9153,
+        9154
+      ],
+      "visible": [
+        9413,
+        9413
+      ]
+    }
+  }
+}

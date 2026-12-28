@@ -8,6 +8,7 @@ import java.util.WeakHashMap;
 import java.util.function.Predicate;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
@@ -118,6 +119,7 @@ public final class StationExplorer {
     public enum Kind { STATION, CONDUIT, ENDPOINT }
     public enum Filter {
         NONE, ALLOW, DENY, STOCK;
+        private static final Filter[] VALUES = values();
         static Filter of(ConduitDomain domain, ConduitFilter filter) {
             boolean used = domain == ConduitDomain.ITEM && !filter.emptyItems()
                     || domain == ConduitDomain.FLUID && !filter.emptyFluids();
@@ -127,12 +129,35 @@ public final class StationExplorer {
 
     /** A physical arm may address several different faces on the same machine. -1 means disabled. */
     public record Rule(Direction arm, ConduitDomain domain, Direction target, int number,
-                       int insert, Filter inFilter, int extract, Filter outFilter) {
+                       int insert, Filter inFilter, int extract, Filter outFilter, int priority) {
         static Rule of(Direction arm, ConduitPort port) {
             boolean extract = port.extract && !(port.domain == ConduitDomain.REDSTONE && port.insert);
+            boolean receives = port.insert && (port.domain == ConduitDomain.ITEM || port.domain == ConduitDomain.FLUID);
             return new Rule(arm, port.domain, port.target, port.rule,
                     port.insert ? port.insertChannel : -1, Filter.of(port.domain, port.insertFilter),
-                    extract ? port.extractChannel : -1, Filter.of(port.domain, port.extractFilter));
+                    extract ? port.extractChannel : -1, Filter.of(port.domain, port.extractFilter),
+                    receives ? port.priority : 0);
+        }
+
+        // Two bits per filter leave room for signed priority without growing a full scene.
+        private static void write(FriendlyByteBuf out, Rule rule) {
+            out.writeEnum(rule.arm);
+            out.writeEnum(rule.domain);
+            out.writeEnum(rule.target);
+            out.writeByte(rule.number).writeByte(rule.insert).writeByte(rule.extract);
+            out.writeByte(rule.inFilter.ordinal() | rule.outFilter.ordinal() << 2).writeByte(rule.priority);
+        }
+
+        private static Rule read(FriendlyByteBuf in) {
+            var arm = in.readEnum(Direction.class);
+            var domain = in.readEnum(ConduitDomain.class);
+            var target = in.readEnum(Direction.class);
+            int number = in.readByte(), insert = in.readByte(), extract = in.readByte();
+            int filters = in.readUnsignedByte(), priority = in.readByte();
+            if (filters > 15 || priority < ConduitPort.MIN_PRIORITY || priority > ConduitPort.MAX_PRIORITY)
+                throw new IllegalArgumentException("Invalid station rule settings");
+            return new Rule(arm, domain, target, number, insert, Filter.VALUES[filters & 3],
+                    extract, Filter.VALUES[filters >> 2], priority);
         }
     }
 
@@ -179,15 +204,7 @@ public final class StationExplorer {
                     buf.writeVarInt(Block.getId(node.model));
                     buf.writeEnum(node.kind);
                     buf.writeByte(node.links).writeByte(node.closed).writeByte(node.boundary).writeBoolean(node.clipped);
-                    buf.writeCollection(node.rules, (out, rule) -> {
-                        out.writeEnum(rule.arm);
-                        out.writeEnum(rule.domain);
-                        out.writeEnum(rule.target);
-                        out.writeByte(rule.number).writeByte(rule.insert);
-                        out.writeEnum(rule.inFilter);
-                        out.writeByte(rule.extract);
-                        out.writeEnum(rule.outFilter);
-                    });
+                    buf.writeCollection(node.rules, Rule::write);
                 });
                 b.writeInt(s.scene.exits).writeLong(s.cursor).writeLong(s.view);
                 if (s.view != 0) for (int mask : s.editable) b.writeInt(mask);
@@ -201,9 +218,7 @@ public final class StationExplorer {
                     var kind = buf.readEnum(Kind.class);
                     int links = buf.readByte(), closed = buf.readByte(), boundary = buf.readByte();
                     boolean clipped = buf.readBoolean();
-                    List<Rule> rules = buf.readCollection(n -> bounded(n, MAX_RULES), in -> new Rule(
-                            in.readEnum(Direction.class), in.readEnum(ConduitDomain.class), in.readEnum(Direction.class),
-                            in.readByte(), in.readByte(), in.readEnum(Filter.class), in.readByte(), in.readEnum(Filter.class)));
+                    List<Rule> rules = buf.readCollection(n -> bounded(n, MAX_RULES), Rule::read);
                     return new Node(pos, model, kind, links, closed, boundary, rules, clipped);
                 });
                 int exits = b.readInt();
