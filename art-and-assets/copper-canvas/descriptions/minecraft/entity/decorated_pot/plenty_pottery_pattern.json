@@ -1,0 +1,56 @@
+{
+  "asset": "minecraft:entity/decorated_pot/plenty_pottery_pattern",
+  "name": "Plenty Pottery Pattern",
+  "family": "architecture.models",
+  "materials": [
+    "fired_clay"
+  ],
+  "identity": "A decorated pot side overlay with a single squared pottery motif centered on the panel. It reads as a flat painted pattern that sits on the pot’s side, with transparent empty space around the motif.",
+  "art_direction": {
+    "composition": "A compact central emblem made from blocky terracotta bands and a darker inset square, leaving the surrounding pixels transparent. The design should feel like hand-painted pottery decoration, not a full-body illustration.",
+    "palette": "Warm clay reds and muted brown-maroon shadows, with a slightly lighter terracotta frame band and a deeper inner brown for the central recess.",
+    "details": "The motif is a broad square-within-square arrangement: a lighter border zone, a darker central block, and a few angular stepped accents that make the emblem feel carved or painted into the clay. Keep the shape crisp, symmetrical, and readable at small scale, with soft hand-painted variation inside the flat color areas.",
+    "character": "Quietly ceremonial and earthy, like a village potter’s mark baked into fired clay. It should feel sturdy, handmade, and slightly weathered, without looking glossy or metallic.",
+    "edge_treatment": "Let the transparent pixels remain empty; only the pottery emblem is painted.",
+    "surface_feel": "Use matte clay shading with subtle pigment pooling in recess-like areas and no hard shine."
+  },
+  "preserve": [
+    "A single centered pottery pattern for a decorated pot side overlay.",
+    "Transparent empty space outside the motif.",
+    "The square, symmetrical layout and layered banded structure of the emblem."
+  ],
+  "avoid": [
+    "Adding any new openings, handles, or vessel parts.",
+    "Turning the motif into a framed picture, label, or scene.",
+    "Using glossy glass, metal, or wood textures."
+  ],
+  "faces": {
+    "minecraft:entity/decorated_pot/plenty_pottery_pattern": {
+      "part": "pottery pattern overlay",
+      "direction": "A centered square clay emblem with a lighter terracotta outer band, a darker brown-maroon inset square, and stepped inner accents forming a compact decorative mark. The rest is transparent, with no fire, glass, or opening shown."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "6b0bfc1ac03e294b8e0c1fbf608dcfa6d5d7c8bf6e02f84a6624a4dfb1947bd5",
+    "suggested_materials": [
+      "terracotta"
+    ],
+    "generated": {
+      "family": "ce3c7fe53f8ce5a9de11a0c8a7cecc39a27d88fd447c072d6413db182e3b8857",
+      "materials": "f3f163973ee992972bdcbaca26f3e2b9fc2176e66498d13dbaba595bee65016b",
+      "identity": "e5b0e7e75397e61a3f61ef83cda6ea5ff59c53c18577500223e5e604852d13bb",
+      "art_direction": "ab8a65fce8fdf16821578ec39437d91c2e24a49f0fc7ce9c835a5579a3d8ac97",
+      "preserve": "b4dc9ee5243efb22cfb665fc53caf58fd54106c9a304bcea8d0be4e5c7be04d7",
+      "avoid": "9522b64951e851d394df2d4531f8d7baa604bdfdd891ade7e7e1d53e75f53a06",
+      "faces": "1441496ad897506f61199f3e1366e60cb3161ffee6aa36f0608ea1d9fb0e9521",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

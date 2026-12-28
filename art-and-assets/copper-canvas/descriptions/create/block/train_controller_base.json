@@ -1,0 +1,53 @@
+{
+  "asset": "create:block/train_controller_base",
+  "name": "Train Controller Base",
+  "family": "machinery.create",
+  "materials": [
+    "brass",
+    "honey_oak"
+  ],
+  "identity": "A square train controller base or mounting plate, seen front-on as a framed panel with a darker inner inset and a bright outer rim. The sprite reads as a single block face with no openings or moving parts visible.",
+  "art_direction": {
+    "composition": "Build a compact square plate with a warm brass border surrounding a recessed timber-like center, keeping the layout symmetrical and blocky. Use chunky chamfered edges and a slight inset to suggest a fitted machine face.",
+    "palette": "Bright honey-gold on the rim, with muted brown-gold inner planes and deeper amber shadows in the recesses. Keep the contrast clean and mechanical, with a little worn warmth on contact edges.",
+    "details": "Paint the outer frame as polished brass with darker corner joints and lighter edge catches, while the center stays a quieter brown-gold panel with subtle vertical wood-like grain. The middle should feel like a solid control housing, not a screen or window.",
+    "character": "Precise, sturdy, and slightly ceremonial, like a clockwork interface plate built to be touched often. It should feel engineered but warmly hand-finished.",
+    "finish": "Use crisp ink contours and a few broad shadow blocks to separate the rim from the inset center, but keep the surface calm and flat overall."
+  },
+  "preserve": [
+    "Square 16x16 face with a full border around a recessed center.",
+    "Outer rim must stay brighter than the inner field and run continuously around all four edges.",
+    "The darker center must remain a single central panel with no added sockets, buttons, seams, or openings."
+  ],
+  "avoid": [
+    "Do not add glass, vents, handles, bolts, labels, or any visible mechanism parts the sprite does not show.",
+    "Do not turn the center into a display, window, or cut-out."
+  ],
+  "faces": {
+    "create:block/train_controller_base": {
+      "part": "entire block face",
+      "direction": "A square brass-framed panel with a warm inset center, the rim running continuously around the edge and the interior kept darker and flatter."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "8d6128ff42334f7dc7bc092e9cc340eb35c00c3985a99484a0494eb62c1a6fc7",
+    "suggested_materials": [],
+    "generated": {
+      "family": "61fc734af76956d332587ffa16d1e4a9541cfec0fa2f5eff9505e5b03370f584",
+      "materials": "fc6758775a9cc7df30622b3927d93a414ee2443142bcb98d6607189c77d8a799",
+      "identity": "f9ce6140e57a2708c86aa505c12e81758462cea97f9b591f381fe2ef9ca35ada",
+      "art_direction": "f30e16a0f817e5ee27134263978b6f899b13db4ed2b97e3bddbb41313a7d3202",
+      "preserve": "6ebdcb69ec6cb120366ddc89bd6a06182867e32aad02d16c2937929582025e15",
+      "avoid": "0a80b9aedd3f03de82d8ba878ceb2462f67fff024754dc09f4ec59e6e4af58de",
+      "faces": "206da1021191131cb7eedcb687c0f1bd0445952fef452041544a4c00ab821988",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

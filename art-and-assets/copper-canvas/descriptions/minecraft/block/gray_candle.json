@@ -1,0 +1,69 @@
+{
+  "asset": "minecraft:block/gray_candle",
+  "name": "Gray Candle",
+  "family": "architecture.lighting",
+  "materials": [
+    "wool",
+    "organic"
+  ],
+  "identity": "A small gray candle standing upright as a thin wax column with a tiny wick at the top. The block texture is a simple vertical candle shaft, and the item icon is the same candle shown as a compact object.",
+  "art_direction": {
+    "composition": "Keep the candle as a narrow, straight-sided cylinder with a flat top and a tiny centered wick. The lit version should differ only by the flame at the wick, while the item icon stays a single readable candle form.",
+    "palette": "Muted charcoal-gray wax with softer blue-grey highlights and a faint warm tint in the lit version. Use a tiny dark wick and a restrained yellow-orange flame only on the lit sprite.",
+    "details": "Paint the candle with slightly faceted wax planes and gentle vertical shading, leaving most of the body calm and matte. The top should read as a cut wax cap rather than a broad melted pool, with the wick as a small dark mark.",
+    "character": "Plain, sturdy, and utilitarian, like a workshop candle made for steady light rather than decoration. The lit state should feel modest and calm, not flashy.",
+    "lighting": "In the lit block sprite, keep the flame small and contained to the wick, with no halo beyond the candle silhouette.",
+    "texture": "Use subtle wax softness and slightly uneven hand-poured surface variation, but preserve the candle's clean blocky profile."
+  },
+  "preserve": [
+    "The object is a single gray candle.",
+    "It stands upright as a narrow vertical candle body.",
+    "The top wick remains centered near the upper edge.",
+    "The lit and unlit block textures must keep the same candle shape and layout.",
+    "The item icon must stay a clear single candle with its top wick visible."
+  ],
+  "avoid": [
+    "Adding a holder, plate, or wax drips that change the silhouette.",
+    "Adding extra decorative bands, labels, or multiple flames.",
+    "Turning the item icon into a bundle or candlestick."
+  ],
+  "faces": {
+    "minecraft:block/gray_candle": {
+      "part": "candle body",
+      "direction": "A narrow gray wax shaft fills the vertical candle form, with a tiny dark wick near the top and flat understated shading down the sides. The sprite shows no visible flame, only the candle itself."
+    },
+    "minecraft:block/gray_candle_lit": {
+      "part": "lit candle body",
+      "direction": "The same slim gray wax candle appears with a small warm flame at the wick on top, while the body stays upright and compact. The flame is the only active light element and should remain tightly inside the candle silhouette."
+    },
+    "minecraft:item/gray_candle": {
+      "part": "inventory candle icon",
+      "direction": "A compact front-on candle with a short gray wax body and a dark wick at the top, shaped for quick recognition in the inventory. It should read as a single candle object, not a stand or cluster."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The provided candle textures appear very minimal, so the exact wick and flame shapes may need slight adjustment for readability."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "980b85e1fd2cf263aaa91aab3a90ab67ac42e495aaee6828b7871513a0e2612f",
+    "suggested_materials": [
+      "wax"
+    ],
+    "generated": {
+      "family": "faea15d55113c772ecafd0c889197bb1807bd80f92c5ad60f5b08c57150801bf",
+      "materials": "bb0cf51c0e214df05fbebbaef8f8b5c57662ed2e9d9033301a423ed30c2a7ff0",
+      "identity": "76e30c5f89378ff77ff19a5074a521b2112ed87b7120b7f3a368d25f0104cc69",
+      "art_direction": "7764c0d76c03bebe6934d4cf0dc3fd80827968ae78856cce09d55d0d97dfbd41",
+      "preserve": "e9e07f611a03bbfcb028389dcec9480304d8a650ff4fd7640e1c8813f41e8aa1",
+      "avoid": "885b4cfd3ab1c4be8f636f9f4b50e4c3501036946a27b5df2eb25a0f494396e8",
+      "faces": "639471ab63e427335ad628508ece9a73cae6d5b9e07cb0d711d080f67c0d07a5",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "72f54350474820cf80f18d40fa5141bb4d3fbdeede56b9e213830088448ff562"
+    }
+  }
+}

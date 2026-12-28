@@ -1,0 +1,56 @@
+{
+  "asset": "create:block/belt_diagonal_scroll",
+  "name": "Belt Diagonal Scroll",
+  "family": "machinery.create",
+  "materials": [
+    "leather"
+  ],
+  "identity": "A Create mechanical belt: a dark rubberised conveyor band that scrolls along its length.",
+  "art_direction": {
+    "composition": "Keep the sprite as a tall, straight belt panel divided into repeating horizontal sections, with a darker central run and slightly lighter edge rails. Preserve the simple rectangular silhouette and the evenly spaced cleat pattern that makes it readable as a belt piece.",
+    "palette": "Muted charcoal and grey-brown with restrained pale highlights on worn edges, plus a touch of warm brown in the body to suggest belted material. Use low-contrast shading and thin bright catches on the metal edges.",
+    "details": "Paint the belt as layered dark bands with subtle rivets or fasteners at the repeating divisions, and let the center strip feel slightly sunken or more polished from wear. Keep the surface mostly matte, with only small bright edge accents and shallow contact shadows at each repeated section.",
+    "character": "Industrial and utilitarian, like a well-used factory conveyor part built for function first. It should feel compact, sturdy, and slightly worn without becoming ornate.",
+    "lighting": "Use even flat lighting with only modest internal shadowing between the belt sections; no glow or dramatic cast shadow."
+  },
+  "preserve": [
+    "The original's light and dark stripes stay where they are along the belt's length"
+  ],
+  "avoid": [
+    "Wood, planks or boards",
+    "Metal plates or frames",
+    "A glowing, bright or shaded centre stripe",
+    "Fading or darkened long edges"
+  ],
+  "faces": {
+    "create:block/belt_diagonal_scroll": {
+      "part": "belt surface",
+      "direction": "A long mechanical conveyor belt seen flat, its length running top to bottom: a dark olive-grey rubberised band with a faint stitched seam inside each long edge and short darker slanted ribs at even steps. The belt scrolls lengthwise in the game, so every rib is alike and the top and bottom edges join seamlessly."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "Whether the central diagonal read is a tread seam, arrowing texture, or belt weave; keep it as a subtle directional band rather than a literal symbol."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "d6bc609389b04c0d00b7c78e893148a977edba7d7302752a0d639e36486e9c63",
+    "suggested_materials": [
+      "rubber"
+    ],
+    "generated": {
+      "family": "7c055a1d8651cc24599ef889ba5934f9b584e8524a14e478f0828d4ecde09d06",
+      "materials": "1fde47b2b76d37f9b56256f543d17d60cbe4c11ecd2009489acab287585ec6d9",
+      "identity": "05f13ff85ec1ae511bf673bf303b0865ca0388e6908d172ca3b393110c66202f",
+      "art_direction": "6bb810e9f3fd7e46b08af3e070d9ec05dc648a1aac4b9bf70fb5030eadf5ee67",
+      "preserve": "3cf14cd61ba357026ebfa31fbbd4003ebc7751386aa37de121733c6af42da619",
+      "avoid": "57af15950b3d927394b31fcff6e781de6e9970354bd4e5a11d5f277aed81d8be",
+      "faces": "a2834f61662881278db893729007126b5e91153ac51bdda0f9a8cc03a9ef627b",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "affbf0e395037686f1edb595944ecb8436112def48b7dcf1cb28abc232d56f4b"
+    }
+  }
+}

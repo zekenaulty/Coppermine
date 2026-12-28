@@ -1,0 +1,58 @@
+{
+  "asset": "minecraft:block/soul_torch",
+  "name": "Soul Torch",
+  "family": "architecture.lighting",
+  "materials": [
+    "forged_iron",
+    "redstone"
+  ],
+  "identity": "A single upright soul torch: a short dark stick with a small cool flame on top, seen as one centered cut-out sprite. The silhouette is narrow and vertical, with the flame perched directly on the shaft and no base or extra fittings.",
+  "art_direction": {
+    "composition": "Keep the torch slender and centered, with most of the canvas empty around it. Paint the shaft as a compact dark column and give the flame a small, tidy crown that reads clearly at tiny scale.",
+    "palette": "Deep charcoal-brown and soot black for the shaft, with a cold cyan-blue flame accented by pale turquoise and a tiny bright core. The overall mood should be dim, eerie, and crisp rather than warm.",
+    "details": "Use a simple stacked flame shape with two or three banded color steps, and keep the lower shaft flat with only a few subtle facet changes. The torch should feel hand-made and slightly charred, with no smoke plume or halo beyond the sprite shape.",
+    "character": "A cold, spectral torch with a quiet blue burn and a sturdy utilitarian stem. It should feel like a small arcane machine-light rather than a campfire flame.",
+    "lighting": "Let the blue flame be the only luminous area, with the brightest color concentrated near the top and softer darkening down the shaft.",
+    "style": "Keep the flame graphic and angular, with clear comic-ink edges and small hand-painted transitions inside the glow."
+  },
+  "preserve": [
+    "Single upright torch silhouette.",
+    "Small cyan flame centered above a straight vertical shaft.",
+    "No visible handle, bracket, or wall mount.",
+    "Transparent empty space around the torch remains part of the sprite."
+  ],
+  "avoid": [
+    "Adding a smoke trail, halo, or drifting embers.",
+    "Making the torch wooden or warmly lit.",
+    "Adding any extra hardware, socket, or base that the original does not show."
+  ],
+  "faces": {
+    "minecraft:block/soul_torch": {
+      "part": "full torch sprite",
+      "direction": "A narrow vertical torch with a small blue flame crowning a dark straight shaft, painted as one centered cut-out with empty transparent space around it."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "a2338196b60db9cfa2b378ab1c1d36fb253de0d36342d26799f45868efb3fcee",
+    "suggested_materials": [
+      "charred_wood"
+    ],
+    "generated": {
+      "family": "faea15d55113c772ecafd0c889197bb1807bd80f92c5ad60f5b08c57150801bf",
+      "materials": "2416714fe9ac83ce423bb94e56031d99fef28eed4f49bbd4c4b90480022ae59d",
+      "identity": "45ee0553533a665bc6c2ae22e89c409dce5a2b7b5e1e2486fb231346df4812fc",
+      "art_direction": "21e85159251ddd41edbec2854894dcaa7004d22e6cf29e1f80f61d1e356c432c",
+      "preserve": "d6d649238b3ae9de23fc9d2b55ab043a74d7bc778f194c19a95948cee50051ca",
+      "avoid": "c98b59a11df1ab07ead3b7aba9e6946b47c5904cfa6de54d6dd6cc1e7f264c83",
+      "faces": "88646c165e93be4f799ace003722837f7d51420eb29a7441a198b69ca6cb45e2",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

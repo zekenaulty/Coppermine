@@ -1,0 +1,60 @@
+{
+  "asset": "coppermine:item/barrel_drawer",
+  "name": "Barrel Drawer",
+  "family": "architecture.furnishing",
+  "materials": [
+    "honey_oak",
+    "forged_iron",
+    "copper"
+  ],
+  "identity": "A compact front-facing barrel drawer front, shown as a square cabinet face with a central recessed pull and dark metal corner guards. It reads as a small storage drawer built into a barrel-like wooden frame, with no extra openings beyond the pull recess.",
+  "art_direction": {
+    "composition": "Keep the square, centered layout with a warm wooden body, darker side staves, and a shallow central recess that acts as the drawer pull. Preserve the dark metal corner caps and the broad horizontal timber bands that make the front feel like a barrel front turned into a drawer.",
+    "palette": "Honey oak browns with amber highlights, deep walnut shadowing, and cool grey-black iron accents; a few muted copper notes can warm the trim. Use soft, hand-painted midtones and crisp dark overlap lines, with the recess slightly darker than the surrounding boards.",
+    "details": "Paint the front as a tightly fitted wooden panel with a bright upper board, a darker middle band, and a lower band that frames the pull cavity. The corners should carry chunky forged-iron protectors, and the center should have a shallow rectangular notch with a darker lip to show the grasp point.",
+    "character": "Sturdy, workshop-made, and slightly worn, like a small cabinet piece salvaged from a barrel maker’s bench. It should feel practical and sturdy rather than decorative.",
+    "surface_finish": "Use subtle plank grain and a few worn edges, with stronger dark strokes where the wood slips under the iron corners.",
+    "metalwork": "Make the corner guards look hammered and utilitarian, with small cool highlights on the exposed edges and no extra rivets beyond what the sprite suggests."
+  },
+  "preserve": [
+    "Square front-facing silhouette.",
+    "Central recessed pull opening positioned in the middle of the face.",
+    "Dark metal corner guards at all four corners.",
+    "Upper and lower wooden bands with a darker central body.",
+    "No added handles, hinges, or side openings."
+  ],
+  "avoid": [
+    "Extra slots, labels, locks, or latch hardware.",
+    "Rounded barrel curvature that changes the square front silhouette.",
+    "Visible scene elements or background framing."
+  ],
+  "faces": {
+    "coppermine:item/barrel_drawer": {
+      "part": "entire inventory icon face",
+      "direction": "front-on square drawer front with a central pull recess, wooden body bands, and metal corner guards"
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "c17c0f015be38b5998e35bed896ce1ca975874a4b69282c619dbf2facd68021c",
+    "suggested_materials": [
+      "dark_timber"
+    ],
+    "generated": {
+      "family": "17837a35074f38e88a6859f21b9b105f5018f21b9c7dc14030f62dc2ee160480",
+      "materials": "82896ad03f6a8e322a1fe40928051d39db91b5f94a3334000f15975782137499",
+      "identity": "374ef5c7e4c1a7537e7144a3b9f15b86a82db8def45aa4790558df044e4e85c2",
+      "art_direction": "693141b000b570fb3fc2085efbf9a1f5b9b2a13ec5a09c8eea7489a122aef759",
+      "preserve": "b71aaeedbc38ceb0507929368c1b21b7c5fdccccf9fcd399860691be1e8d3dc1",
+      "avoid": "7820ba36ca3fbb755bc51d35a6115a875aa4eb876976d995e69f5916a98ee4b2",
+      "faces": "4e79b5df00d9f8126c6d5f5bf47f431f9e3103a332dcbdac03a7e8181901171d",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

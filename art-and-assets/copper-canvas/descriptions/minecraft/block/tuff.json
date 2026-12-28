@@ -1,0 +1,57 @@
+{
+  "asset": "minecraft:block/tuff",
+  "name": "Tuff",
+  "family": "terrain.rock",
+  "materials": [
+    "stone",
+    "slate"
+  ],
+  "identity": "A single tuff block: a dense, rough stone surface with no seams, hardware, or directional features, meant to read as a plain mineral cube from every side. The block is an even rocky mass with scattered lighter and darker flecks and irregular chunky patches.",
+  "art_direction": {
+    "composition": "Build the texture as a quiet mosaic of blocky mineral chips and softened fractures, with irregular pebble-like patches drifting across the whole tile. Keep the surface flat and readable, avoiding any obvious strata, borders, or repeating motif.",
+    "palette": "Muted grey-green and cool grey with restrained beige and olive notes, plus a few pale chalky flecks and deeper slate recesses.",
+    "details": "Use broad, broken angular shapes and small speckled inclusions to suggest compact volcanic rock. Shadows should sit in a few bold clusters between raised chips, with modest tonal variation and no sharp highlights.",
+    "character": "Dense, dry, and slightly crumbly in character, like weathered ash-stone with a heavy hand-hewn feel.",
+    "surface_rhythm": "Vary the patch sizes so the tile feels naturally fractured, but keep the overall value balanced for seamless tiling.",
+    "edge_treatment": "Let darker seams tuck between the larger stone fragments, with only faint light catching the higher planes."
+  },
+  "preserve": [
+    "A plain tuff block with the same all-over rocky texture on every face.",
+    "No openings, fittings, or distinct top/bottom orientation.",
+    "The surface must stay mineral, rough, and evenly tileable."
+  ],
+  "avoid": [
+    "Wood grain, brick courses, metal parts, or crafted panel lines.",
+    "Large crystals, moss, dirt clumps, or dramatic erosion marks.",
+    "Any face-specific landmark that would make one side read differently from another."
+  ],
+  "faces": {
+    "minecraft:block/tuff": {
+      "part": "full block face",
+      "direction": "An all-over field of irregular tuff chips and compact stone fragments, with scattered pale flecks, darker slate pockets, and no directional landmark or special opening."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "770cc8f51761391d1b7ebbe3da62760cb335a97a09334285f71c5bc8fbf30aa6",
+    "suggested_materials": [
+      "tuff"
+    ],
+    "generated": {
+      "family": "add9af30e553a96e1e8123e64fe634a18e826222871306fe5128db4339de9f24",
+      "materials": "288d5fe1bb895e31cfa8e817642ec3d6ae5e250d3091e1b9b9f6005bd2582015",
+      "identity": "6f58d1c863218cd333ea9ead9d4fe3ade4196a170b9f291b7fc962c49b07a997",
+      "art_direction": "d09d695f5093c3c87d5949becf5929781db1eeb49c91e6f868d67daff8799335",
+      "preserve": "316961bb808d2e53428ffb02fa222d4e5913332086ec0cf037f07941afd75fe9",
+      "avoid": "b1d5f762e01530824b338b07ed4843527216b4b5de8ec86c7ef2178021904fb0",
+      "faces": "65d42e011d99b1df6f237400535f2d6246c8fafe5561c9dd2abe67b4411c0d51",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

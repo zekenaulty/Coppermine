@@ -1,0 +1,58 @@
+{
+  "asset": "create:item/lapis_sheet",
+  "name": "Lapis Sheet",
+  "family": "items.materials",
+  "materials": [
+    "brass",
+    "crystal"
+  ],
+  "identity": "A small irregular lapis-blue metal sheet or plate, shown as a single inventory item with a jagged, flattened silhouette and no cutouts or extra fittings. It reads as a thin manufactured slab with overlapping facets and a darker underside edge.",
+  "art_direction": {
+    "composition": "Paint it as a compact loose plate with a broad central body and slightly stepped protrusions at the left, top, right and lower edges. Keep the form asymmetrical and low, with a few angular planes that suggest a stamped or chipped sheet rather than a perfect ingot.",
+    "palette": "Deep lapis blue with muted periwinkle highlights, cooler slate shadows, and a few brighter lilac-edged facets. Use one darker band to anchor the underside and a small pale glint to imply polished wear.",
+    "details": "Show a mostly solid sheet with crisp angular edges and simple faceting, not a woven or perforated surface. The top should read lighter and smoother, while the lower edge and overlaps carry the darkest shadow shapes.",
+    "character": "Clean, mineral and slightly mechanical, like a refined craft component with a calm blue sheen. It should feel sturdy, precise and a little heavy despite its small size.",
+    "shape": "Keep the silhouette compact and uneven, with the left side slightly wider and the lower edge stepping down into a dark lip.",
+    "lighting": "Use restrained highlights on the upper faces and a single deeper shadow mass underneath to give a layered, cut-metal feel."
+  },
+  "preserve": [
+    "Single 16x16 inventory icon with an alpha background.",
+    "Irregular flat sheet silhouette with no holes, handles, rivets or openings.",
+    "Dark underside edge and lighter upper planes arranged as a small stacked plate."
+  ],
+  "avoid": [
+    "Do not add text, symbols, gemstones, or visible mechanisms.",
+    "Do not make it circular, framed, folded, or cloth-like."
+  ],
+  "faces": {
+    "create:item/lapis_sheet": {
+      "part": "whole icon",
+      "direction": "A compact lapis-blue sheet fills the sprite as one uneven flat plate, with stepped corners and a darker lower mass under lighter top planes. The surface is smooth and faceted rather than patterned, and there are no openings or separate attachments."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The original may be intended as a lapis-colored metal or mineral plate rather than a literal lapis stone sheet."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "41d0fbb3e43e1c03bb0b560af417af2a50c367e1a5977770ecff6f64790473ad",
+    "suggested_materials": [
+      "lapis"
+    ],
+    "generated": {
+      "family": "e88d53dd0f2c744db39f1e1f78b4f431256ef1acdae1b6a531a5ed8beca21e29",
+      "materials": "f74c94e3d35ed6002faaf980397eaa82abebad1d0a19303e2048d6a7f7193743",
+      "identity": "d664e7107ac5b3d5fc8b67d4a4f3af52130fe7a6dba14662d056e2bf956b619a",
+      "art_direction": "03ce4c9e3aa49881ebe68e08a9d101f6fe82f862c86ac2ae12c9f4b72cf58d14",
+      "preserve": "58bf662a5c7fa6c81e8863e934b06c0d7e33479182bf86d1671689fabcc58f08",
+      "avoid": "888459e762168c07bb1d06ac0f785c86836c8dddbc55c4600b8cc4df4c0fc2ef",
+      "faces": "6e28bea846b4a0ae4d9ae21f24d1730f6d94bf019c8d98a1e89a289950d407cb",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "478767899da1cf729bb469a8e2da0c65304707a827e0a4855dcc93dabcca8ab1"
+    }
+  }
+}

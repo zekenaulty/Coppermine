@@ -1,0 +1,60 @@
+{
+  "asset": "minecraft:item/leather_chestplate",
+  "name": "Leather Tunic",
+  "family": "items.wearables",
+  "materials": [
+    "leather"
+  ],
+  "identity": "A front-facing leather tunic chestpiece for the player avatar, with two broad shoulder pads, a short neck opening at the top center, and a tapered torso that narrows to a small lower point.",
+  "art_direction": {
+    "composition": "Keep the chestplate silhouette crisp and symmetrical, with the two textures reading as base leather and a separate overlay layer that only adds tintable trim or edging where the sprite already permits it. Use a compact, readable center seam and gently faceted planes to suggest stitched hide without changing the armor’s outline or opening.",
+    "palette": "Base it on warm brown leather tones with slightly darker seams and worn folds, while the overlay remains a separate tintable layer that can carry subtler accent colour when dyed. Preserve the clear empty cutout around the neck and the strong contrast between shaded recesses and lighter raised panels.",
+    "details": "The chest area should feel like a single shaped hide panel with simplified stitched divisions, darker at overlaps and softer on the broad flat surfaces. The overlay texture should stay sparse and transparent except where it reinforces edges, trims, or decorative highlights already implied by the armor form.",
+    "character": "Sturdy frontier leatherwork, practical and slightly rugged, with a hand-finished feel rather than polished elegance.",
+    "readability": "Make the top shoulder masses and lower taper instantly legible at inventory scale, with the center neck cutout kept clean and open.",
+    "surface": "Use subtle grain, seams, and worn shading instead of ornate tooling; let the form do most of the recognition work."
+  },
+  "preserve": [
+    "Leather chest armor silhouette with two raised shoulders, a centered neck opening, and a tapered lower body.",
+    "Separate base texture and overlay texture, both aligned to the same armor shape.",
+    "Transparent background outside the armor shape.",
+    "No added pockets, straps, buckles, sleeves, or extra openings."
+  ],
+  "avoid": [
+    "Metal plates, studs, or rigid armored segments that would change the item away from leather.",
+    "Any markings or accessories that imply a different garment shape or an alternate equipment slot."
+  ],
+  "faces": {
+    "minecraft:item/leather_chestplate": {
+      "part": "base chestplate body",
+      "direction": "A front-on leather torso piece with broad shoulder corners, a squared upper chest, a small central neck cutout, and a narrow pointed lower hem rendered as layered hide panels."
+    },
+    "minecraft:item/leather_chestplate_overlay": {
+      "part": "overlay trim layer",
+      "direction": "A matching chestplate-shaped overlay that sits only over the same silhouette, leaving the background empty and adding sparse tintable accents along the shoulders, chest edges, and lower point without changing the cutout."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "4ea60a8654af0505665eef60ddd2ce8e5884832e0bbd5207808645cf73215044",
+    "suggested_materials": [
+      "dyed leather"
+    ],
+    "generated": {
+      "family": "103f7b3004ce74de2560201db235fcfa4ff148c297e21cc9bf2ace145c284740",
+      "materials": "6add565f970b1e427a1f695d606e27580e7e718079ff1fde4cb1253de511486e",
+      "identity": "a3c1578e6bf9a66e69e7138aca61d6f303fe3a1b10d8abb2fe0f02821b4c2786",
+      "art_direction": "d99ab83753a81321c311f46a5d34c9a83eba06d137f85362346ccd636e24a123",
+      "preserve": "5a96d28e78d16b6d7e83f1dbf404630f29cbf6d90fd78ba8d7566e7ac0e0dab6",
+      "avoid": "342eb12c8a3be6b8499c69306587c286cd09b6c2eeb0d7c641311f708150a35c",
+      "faces": "1edc86c440cf544c3f72c992e49116a51432a6f07b048220514fdbe75f771a00",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

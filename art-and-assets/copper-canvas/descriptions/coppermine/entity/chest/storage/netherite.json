@@ -1,0 +1,58 @@
+{
+  "asset": "coppermine:entity/chest/storage/netherite",
+  "name": "Netherite",
+  "family": "architecture.models",
+  "materials": [
+    "forged_iron",
+    "slate"
+  ],
+  "identity": "A Netherite chest storage texture: a compact double-chest body with a hinged lid above, a central front lock, and a lower storage half beneath. The silhouette stays blocky and symmetrical, with the lid seam and latch clearly marking the openable upper section.",
+  "art_direction": {
+    "composition": "Paint it as a heavy blackened metal chest with cool grey plate facets, darker seam bands, and a slightly worn industrial latch. Keep the lid, lock, and bottom as distinct unfolded model parts with matching alignment and restrained contrast.",
+    "palette": "Near-black graphite metal, medium charcoal grey, and a muted violet-grey highlight for the lid ridges and inner plate edges. Use small silvery worn edges sparingly so the chest reads as forged and reinforced rather than bright.",
+    "details": "The lid is a broad top plate with central ribbing and dark edge bands, the lock is a compact vertical clasp centered on the front, and the bottom is a larger plain body panel with subdued side framing. Keep the surface mostly matte with only a few crisp metal glints and no extra openings or fittings.",
+    "character": "Sturdy, austere, and vault-like, with a cold nether-metal feel and precise mechanical restraint. It should read as valuable storage hardened for a dangerous workshop or fortress.",
+    "surface_treatment": "Use angular facets and thin contour lines to suggest forged plates and joined segments, not smooth plastic shading.",
+    "wear": "Add only slight corner scuffs and edge polishing where hands would touch, keeping the chest mostly intact and formal."
+  },
+  "preserve": [
+    "Two-block chest storage silhouette with a hinged lid on top and a larger lower body below.",
+    "Centered front lock/latch aligned on the chest front.",
+    "Symmetrical front-facing layout and the seam between lid and body.",
+    "No added handles, vents, windows, or side ornaments."
+  ],
+  "avoid": [
+    "Wood grain, planks, or cloth textures.",
+    "Extra rivet rows that would change the original’s simple chest hardware.",
+    "Bright gold trim or decorative ornamentation."
+  ],
+  "faces": {
+    "coppermine:entity/chest/storage/netherite": {
+      "part": "lid panel",
+      "direction": "A dark reinforced upper chest half with a central vertical brace, boxed plate segments, and pale grey edge accents around the lid outline. The sprite shows the lid hardware continuing across the front edge, with no opening revealed and no glass. By part: lid: The lid is the upper armored chest cap, painted as a heavy dark metal cover with central reinforcing ribs and slightly lighter worn edges; lock: The lock is the front clasp hardware, a compact block of dark metal with a brighter inner plate and crisp mechanical edges; bottom: The bottom is the main storage body, a closed lower shell of broad dark plates and muted seams with no extra openings."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "ded3a11d276ba0ee0d59ffce5d241932d8c8c164840ab8257672e8656d1e2ef8",
+    "suggested_materials": [
+      "netherite"
+    ],
+    "generated": {
+      "family": "ce3c7fe53f8ce5a9de11a0c8a7cecc39a27d88fd447c072d6413db182e3b8857",
+      "materials": "dbf63b1a3dfbe3db8a0fb24e16bf7ba93b1ff1feb4bb3db1fdb682170c59106d",
+      "identity": "aaa08ef27962ea545754fb38bbc7dcbaa5a696eeafcf8c9c84738a07e8947453",
+      "art_direction": "4afd9819c22086fb04cf71077d4b69fdc073950e4cd8e53070725bba57cd068f",
+      "preserve": "298e07ec609b4f2482b7128d2c3431290b740377671692c614b6177f70af3493",
+      "avoid": "dc29ce3850fb1531c61401d969b5f6dc67ac3b6aea3ede0a35a7bc1e2de99f1b",
+      "faces": "4acb011aefb5d0867fbcdfaace53241eed77bf5e1d3fab8480f860d2ae43f853",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

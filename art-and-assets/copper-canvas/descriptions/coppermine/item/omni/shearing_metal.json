@@ -1,0 +1,58 @@
+{
+  "asset": "coppermine:item/omni/shearing_metal",
+  "name": "Shearing Metal",
+  "family": "items.materials",
+  "materials": [
+    "andesite_alloy",
+    "iron"
+  ],
+  "identity": "A small shearing-metal item icon, shown as a single tiny metallic component with a compact cross-like silhouette around a pale central core. The sprite is mostly transparent with only the object itself visible, so its size and centered placement are important to recognition.",
+  "art_direction": {
+    "composition": "Paint it as a minimal cut-metal token with a neat, compact center and only a few surrounding facets, keeping the silhouette tiny and crisp. Use a mostly open sprite with very little filled area so the item reads as a small crafting component rather than a full tool.",
+    "palette": "Pale grey alloy with a slightly cooler metallic accent and a very restrained midtone contrast. Keep the form bright and clean, with only small darker edge notes to separate the little pieces.",
+    "details": "The icon should read as a small shearing-metal piece with a central square-ish core and short protruding metal tabs, all evenly lit and sharply edged. Preserve the transparent empty canvas around it and avoid adding any handle, blade, or fastener.",
+    "character": "A precise, utilitarian workshop component with a light mechanical feel, more like a stamped fitting than a weapon part. It should feel exact and minimal, with a tidy engineered look.",
+    "shape": "Keep the object tiny and centered, with a compact cluster of metal forms rather than a broad silhouette.",
+    "finish": "Use clean chamfers and a matte-metal read, with only slight wear on the edges."
+  },
+  "preserve": [
+    "Single centered item icon with large transparent margins.",
+    "Tiny compact metallic silhouette with a pale central square and short surrounding extensions.",
+    "No added openings, handles, blades, text, or extra attachments."
+  ],
+  "avoid": [
+    "Do not turn it into scissors, shears, or a full tool.",
+    "Do not fill the whole canvas or add a background shape."
+  ],
+  "faces": {
+    "coppermine:item/omni/shearing_metal": {
+      "part": "front",
+      "direction": "the entire item silhouette and its tiny central core"
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The original sprite is extremely minimal, so the exact outline of the metal tabs is hard to determine."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "9bf3eca1108a4f848e895a28b8164cadfbeda51fffa2c1367364c51510718dc8",
+    "suggested_materials": [
+      "tinned_iron"
+    ],
+    "generated": {
+      "family": "e88d53dd0f2c744db39f1e1f78b4f431256ef1acdae1b6a531a5ed8beca21e29",
+      "materials": "f7f7c596788a6897b17feafd1abd98007a26765e57739f8948dbb4281a8d3580",
+      "identity": "ebb8556f2f816aea9a79f00f240fda08fbe49658be3ac94a98d98acb7b019466",
+      "art_direction": "de3bb77d86fe1c3ea0c0638649432e7a062138f722e3c7775e59f9d79ef9a11f",
+      "preserve": "982816bdcd921be914001faf6f0c50678f03da95888a9cf418dfff52eafa8f3f",
+      "avoid": "a42ec35b7b9d5c9bbe5706dc6e904c0ecdcb495b4e9cb31124ae9946d4dd538a",
+      "faces": "981c6e71f397f5480a1ad84370f17c797c9899022aa77a55195772fd537fd65f",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "078ade4314c95e22849fccb0c3fff7a91a02258eb66a9b5e304dbf81bbb14424"
+    }
+  }
+}

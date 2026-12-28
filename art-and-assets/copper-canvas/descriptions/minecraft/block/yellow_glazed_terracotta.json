@@ -1,0 +1,63 @@
+{
+  "asset": "minecraft:block/yellow_glazed_terracotta",
+  "name": "Yellow Glazed Terracotta",
+  "family": "architecture.masonry",
+  "materials": [
+    "fired_clay"
+  ],
+  "identity": "A glazed terracotta block, read as a solid decorative ceramic tile with a rotating geometric motif and no openings or fittings. Its recognisable state comes from the whole-face pattern and the way it tiles seamlessly when placed beside copies of itself.",
+  "art_direction": {
+    "composition": "Paint a flat ceramic surface built from chunky angular fragments, with a few larger pale blocks crossing through the centre and warmer ochre pieces orbiting them. Keep the pattern balanced and mirrorable rather than pictorial, so it feels like a crafted tile design rather than a scene.",
+    "palette": "Bright marigold, golden yellow and pale cream, with small warm tan accents in the recess-like corners. Use a sunlit ceramic range with slightly matte, baked surfaces and soft color transitions.",
+    "details": "Let the surface read as glazed fired clay with crisp blocky edges in the motif and gentle shaded steps between shapes. Keep the design evenly lit and ornamental, with no extra hardware, border, or depth beyond the tile pattern itself.",
+    "character": "Cheerful, ornate, and clockwork-clean, like a ceramic panel from a bright workshop mural. It should feel hand-painted yet precise, with a lively geometric rhythm and a warm, sturdy finish.",
+    "pattern_logic": "Preserve the strong symmetry and rotation-friendly layout so the texture remains convincing on all six faces when the block is placed.",
+    "surface_treatment": "Use subtle glaze variation and tiny tonal shifts to suggest fired ceramic without adding cracks, stains, or embossed relief."
+  },
+  "preserve": [
+    "A full-face decorative glaze pattern covering the entire block",
+    "Seamless tiling across all faces of the cube",
+    "Bright yellow dominant color with pale cream highlights and small tan accents",
+    "No openings, frames, straps, labels, or functional parts"
+  ],
+  "avoid": [
+    "Any pictorial subject, symbol, or text",
+    "Heavy outline that turns the motif into a sticker",
+    "Visible wear, damage, grime, or stone-like texture"
+  ],
+  "faces": {
+    "minecraft:block/yellow_glazed_terracotta": {
+      "part": "entire block face",
+      "direction": "A seamless ceramic tile pattern fills the full square with interlocking yellow, gold, cream, and tan geometric shapes, including a brighter central cross-like flow and scattered angular patches toward the edges. There is no opening or separate hardware; the whole face is the glazed ornament.",
+      "preserve": [
+        "Smooth painted curves and diagonals: where the guide shows a staircase of squares, paint the curve, swirl or slanted edge it stands for, in the same place and meeting the edges at the same points"
+      ],
+      "avoid": [
+        "Squares or stair-steps copied from the guide's pixels"
+      ]
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "355c12873e7854fa69fee0efd830d498ffeb7cc79c6549fca7d8718f6e264884",
+    "suggested_materials": [
+      "glazed_clay"
+    ],
+    "generated": {
+      "family": "87b90911a81fefaedf4db215bb65e87d301d5122c4a7e013a3279aef77b72022",
+      "materials": "f3f163973ee992972bdcbaca26f3e2b9fc2176e66498d13dbaba595bee65016b",
+      "identity": "238082f46199a90d776a64597b45cdb769e56a0a7a78bb3eb64e86f1fbaa6927",
+      "art_direction": "f77db9740db95906687044642092395627a4b313b8d670c599c8fec4d97e0abb",
+      "preserve": "bcf5d6fe6afb8c752799f263c357ee1ec35ffb777842e644fca961aa7e52a78b",
+      "avoid": "c1adec161c22185fc8abaf579610f116b1a44129451182b34bd0af3d368a56df",
+      "faces": "e969a112dc5edd95a95e3ced94524ab30fd7bf954309dc2d181ca9254f3c500e",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

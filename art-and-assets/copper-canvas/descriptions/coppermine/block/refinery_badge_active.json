@@ -1,0 +1,63 @@
+{
+  "asset": "coppermine:block/refinery_badge_active",
+  "name": "Refinery Badge Active",
+  "family": "machinery.coppermine",
+  "materials": [
+    "copper",
+    "iron",
+    "brass"
+  ],
+  "identity": "A compact square refinery badge plate with a dark inset center, framed by a coppery border. The active state is signaled by two bright horizontal indicator bands across the upper and middle area and a warm lit emblem-like motif below.",
+  "art_direction": {
+    "composition": "A flat metal badge with a thick outer border, a recessed dark interior, and layered horizontal bars inside the field. The lower area carries a simple industrial emblem shape set into the plate, with strong contrast between the lit bands and the muted body.",
+    "palette": "Deep teal-black interior metal, warm copper border, muted brass-gold indicator bands, and a small orange-lit lower emblem with dark brown shadowing.",
+    "details": "Keep the badge strictly square and front-facing, with the glowing bars aligned horizontally and the lower emblem tucked beneath them. The surface should read as painted and worn metal, with crisp edges, tiny corner highlights, and no extra vents, text, or hardware.",
+    "character": "Sturdy frontier refinery hardware: utilitarian, slightly worn, and quietly energized. The lit elements should feel controlled and mechanical rather than magical.",
+    "lighting": "Make the active bands feel internally lit, with only small edge glints around them and no outer glow beyond the plate.",
+    "surface_wear": "Use subtle scuffs and darker recesses to separate the layers, but keep the design clean and legible at small size."
+  },
+  "preserve": [
+    "Square 16x16 badge sprite, front-on and centered.",
+    "Thick outer frame around a recessed interior field.",
+    "Two bright horizontal lit bands across the upper and middle portions.",
+    "Lower emblem-like orange-lit shape inside the bottom half.",
+    "No openings, ports, hinges, or additional fittings.",
+    "Clear active/inactive contrast through the lit bands only."
+  ],
+  "avoid": [
+    "Perspective, bevelled 3D view, or any background scene.",
+    "Text, symbols that read as letters, or extra interface markings.",
+    "Adding holes, screws, handles, or moving parts not shown in the sprite."
+  ],
+  "faces": {
+    "coppermine:block/refinery_badge_active": {
+      "part": "maker plate north",
+      "direction": "front face of the badge plate; the full square sprite shows the badge field, border, lit bars, and lower emblem layout"
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The exact function of the lower orange shape is unclear; it may be an emblem, conduit, or internal mechanism display."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "7e4e9bcc0196a0c11832a2a8a8b31e855292946e9f265b8858111b8585c0580f",
+    "suggested_materials": [
+      "enameled_copper"
+    ],
+    "generated": {
+      "family": "da35141abd735555f698d6fca75fff7fe2615fcd730cae3d5114a3c84e6b8473",
+      "materials": "e1a5f335d2cc347dacb58d5f05fe9ff3d5714e1e41a27a92d20d1d811a6d9373",
+      "identity": "beeb8ff0f62917afba07463c12bc36bc4da2c87164298aeb64f62dd116db22cb",
+      "art_direction": "bde2a48cc2bfb894d40b63a253cf30777ec295bdff3f72c7e97fb63f95d843fe",
+      "preserve": "250ae27d21c7fde721ec37b50414bf32cef8b8e3da1529faaf250be6566984f4",
+      "avoid": "5fc28daa03a737928a02b5b595fd88c03a3d00107818c73b0676b2b9ae226fc7",
+      "faces": "72385d4d1548585e6922e4edb0ca3d2bfd15242f25dd1c61032e0f8134e66dd1",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "353db12fee1fe3b6ab33440bf84429d3a1274bcc68f17f3112b6c37f68d4ea70"
+    }
+  }
+}

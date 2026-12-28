@@ -1,0 +1,60 @@
+{
+  "asset": "minecraft:block/quartz_pillar",
+  "name": "Quartz Pillar",
+  "family": "architecture.masonry",
+  "materials": [
+    "stone",
+    "crystal"
+  ],
+  "identity": "A quartz pillar block: a tall decorative stone column with one long side texture and one cut-end top texture, both reading as pale quartz with subtle banding.",
+  "art_direction": {
+    "composition": "Keep the pillar as a clean, rectangular stone column with a calm vertical rhythm on the side face and a centered circular/spiral cut pattern on the end face. The forms should stay simple and symmetrical, with no added seams, hardware, or openings.",
+    "palette": "Use creamy white quartz tones with faint warm beige and cool grey shading, plus soft chalky highlights and very restrained shadowing. The side face should feel lightly striped and mineral; the end face should be a pale polished cross-section with a centered ring-like structure.",
+    "details": "Paint the side as vertical quartz striations in alternating light bands, soft and straight, with slight irregular mineral mottling. Paint the top/end texture as a flat cut stone face with a small centered square core and broad concentric pale bands around it, all very subdued and clean.",
+    "character": "Quiet, refined, and architectural, like a ceremonial stone element that is both polished and natural. It should feel luminous but not glossy, with a disciplined masonry presence.",
+    "surface_handling": "Keep the texture spare and orderly, with large quiet areas and only gentle tonal shifts between bands.",
+    "readability": "Preserve the block's strong vertical identity on the side and the centered cut-stone emblem on the end so players recognize orientation instantly."
+  },
+  "preserve": [
+    "Rectangular quartz pillar shape with a dedicated side texture and a dedicated cut-end top texture.",
+    "Side face is vertically banded; end face is a centered cut pattern rather than vertical stripes.",
+    "No openings, no fittings, no added ornament beyond the stone's natural patterning."
+  ],
+  "avoid": [
+    "Do not turn the end texture into a hollow, socket, or decorative frame.",
+    "Do not add cracks, veins, or strong marbling that would overwhelm the clean quartz read."
+  ],
+  "faces": {
+    "minecraft:block/quartz_pillar": {
+      "part": "pillar shaft",
+      "direction": "A pale vertical shaft of quartz with long straight bands running top to bottom, alternating creamy white and slightly warmer ivory tones. The surface is smooth and stony with quiet mineral variation, no openings or separate fittings."
+    },
+    "minecraft:block/quartz_pillar_top": {
+      "part": "cut end cap",
+      "direction": "A flat cut end with a centered square core and soft concentric pale rings around it, like a polished quartz cross-section. The face is clean, symmetrical, and stone-like, with no opening or glass."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "bcac7a59266bff2dd67fd3cdb28e816f8ea816fa464c094bae9b72188b1d59df",
+    "suggested_materials": [
+      "quartz"
+    ],
+    "generated": {
+      "family": "87b90911a81fefaedf4db215bb65e87d301d5122c4a7e013a3279aef77b72022",
+      "materials": "2cdf6966311a96785316a50fa54630954e2bbcb4cd43ff6b5d94d8f8c9e420da",
+      "identity": "6af9ce8bf39f7ecae9004f7a69354bcac85ea361d8ace11cfec5b4285f4a334d",
+      "art_direction": "699b4d0e11fc47e663d370055c0307b3682ec416fbe091e20d6e1edf821a05ec",
+      "preserve": "bf5e560e7120ca5c4b95b7afaa489a11d754b404a6fe3d0076e873d89a73ca89",
+      "avoid": "02a2aa9bab043f50efdf80d9ed150f30140fa3ea4c4daf929c54d253d1a9ae45",
+      "faces": "6c0a538f6348715ff8054accf3125000c5a0dd0cc22a479c3d57412bd43295d7",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

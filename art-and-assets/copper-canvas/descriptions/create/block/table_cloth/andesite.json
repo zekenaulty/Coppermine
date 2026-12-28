@@ -1,0 +1,57 @@
+{
+  "asset": "create:block/table_cloth/andesite",
+  "name": "Andesite",
+  "family": "architecture.cloth",
+  "materials": [
+    "andesite_alloy",
+    "stained_timber"
+  ],
+  "identity": "A square tabletop cloth or banner panel for an andesite-themed Create table, hanging like a fitted cover with a top face, a wrapped skirt around the sides, a bottom strip, and narrow vertical support/fastener bands. It reads as a simple machine dressing rather than a loose textile, with the cloth body centered and the small bands positioned as part of the same assembly.",
+  "art_direction": {
+    "composition": "Keep the silhouette as a rectangular cloth panel with a distinct top surface, vertical side drape, and a slim underside edge. Use clean modular bands and seams so the piece feels engineered and mounted, not patterned or wrinkled.",
+    "palette": "Pale grey and charcoal andesite tones against warm brown timber, with restrained metallic highlights and a slightly cooler shadowed underside.",
+    "details": "The main cloth should be an even andesite-alloy surface with subtle grain, while the surrounding frame/fittings are darker and more structural. The narrow vertical bands and lower strip should read as attached machine hardware, crisp and regular, with only small contact shadows at overlaps.",
+    "character": "Solid, utilitarian, and neatly workshop-made, with the quiet precision of a maintained Create component.",
+    "surface_treatment": "Make the andesite body matte and slightly granular, with gentle value shifts rather than mottling or large texture noise.",
+    "construction": "Let the timber-like support areas feel straight and fitted, as if clamped into place around the cloth rather than sewn loosely."
+  },
+  "preserve": [
+    "Rectangular tabletop-cloth silhouette.",
+    "Top face plus wrapped side skirt and underside strip.",
+    "Narrow vertical bands/fittings in the same positions as the original.",
+    "No added openings, logos, or extra hardware."
+  ],
+  "avoid": [
+    "Folds, tassels, lace, or decorative fabric motifs.",
+    "Perspective tilt or drape that changes the blocky silhouette.",
+    "Any new slots, holes, buttons, or straps not present in the source layout."
+  ],
+  "faces": {
+    "create:block/table_cloth/andesite": {
+      "part": "main cloth field",
+      "direction": "A broad square face of pale andesite cloth with straight-edged paneling and a calm, slightly grainy matte surface.",
+      "kind": "guided"
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "7de14ec2cc62465b4e80b4464226eb963e3f464f5d25041e51f8974f35f872ff",
+    "suggested_materials": [],
+    "generated": {
+      "family": "241630097185f43f9b116f6d3405095cbc80d5be595ddac1fa8448d392bc3266",
+      "materials": "922970658f533a7e84d0aa44d910e58eee0f215e0f92677dc4109b112c7d88e4",
+      "identity": "b3e660c88f34dd8a9f15c6750d5d1b0df8e4d2069d0742c702c005483fa9f173",
+      "art_direction": "143e8f4e96365131496a2d8f3ed9016dee696bd42c20642a9009459f7ec687da",
+      "preserve": "50a0e44bc3e17dc92697e69e8d48ed099a4de8a18cca77bfb9de00eb233e45e6",
+      "avoid": "ed6957254e1ca2bf8e8b092670a22f4c80323520e279cf081b8d2beb2bb999be",
+      "faces": "b1c0d9fbb48cd279dab108c11140b2d2ea6b48dff1bb702a27d1f996fccd293e",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

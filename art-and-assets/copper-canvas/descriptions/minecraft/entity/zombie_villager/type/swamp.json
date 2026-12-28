@@ -1,0 +1,61 @@
+{
+  "asset": "minecraft:entity/zombie_villager/type/swamp",
+  "name": "Swamp",
+  "family": "creatures.folk",
+  "materials": [
+    "zombie_flesh",
+    "organic",
+    "wool"
+  ],
+  "identity": "Swamp zombie villager skin, with a mossy swamp-camouflage hat, dark torso, thin arms and legs, and a short robe layer. The original layout keeps the villager body parts in the standard skin arrangement, with the overlayer adding clothing only where the robe, hat and garment pieces appear.",
+  "art_direction": {
+    "composition": "Paint it as a grim swamp-dweller in blocky folk-cloth tones: a dark olive-brown hat layer, a bruised charcoal body, and nearly black limbs, with the robe reading as a sparse patched garment rather than a full outfit. Keep the creature readable at a glance, with strong silhouette shapes and restrained surface variation.",
+    "palette": "Muted marsh greens, swamp-brown olives, soot black, and dusky plum-grey shadows, with tiny sickly green flecks in the darkest areas.",
+    "details": "Use heavy contour breaks where layers overlap, especially around the hat brim, sleeves, and robe edge. Let the fabric and skin look dry, dull, and worn, with only a few soft highlights and no bright accents.",
+    "character": "A sunken marsh villager, mud-stained and stale, like it has been living half-submerged in reed water for too long.",
+    "surface_treatment": "Keep the shading compact and local, with small angular folds and simple blocky forms rather than elaborate mottling.",
+    "swamp_mood": "Suggest damp decay through colour and contrast, not through slime, dripping, or wet shine."
+  },
+  "preserve": [
+    "Villager zombie silhouette and standard body-part layout.",
+    "Separate hat, body, arms, legs, and robe layer as the original skin arranges them.",
+    "Dark, swampy colour placement with the hat clearly distinct from the torso and robe.",
+    "No new equipment, accessories, openings, symbols, or face markings beyond what the skin already shows."
+  ],
+  "avoid": [
+    "Bright clean cloth colours.",
+    "Anything that looks metallic, armored, or mechanical.",
+    "Extra pockets, straps, buttons, or emblems not present in the skin."
+  ],
+  "faces": {
+    "minecraft:entity/zombie_villager/type/swamp": {
+      "part": "hat",
+      "direction": "A swampy cap and brim area in dark moss-brown and olive tones, with irregular earthy patches and the hat banding laid out across the unfolded head surfaces. The painted area reads as worn cloth or soaked felt, with the rest of the hat layer kept mostly empty where the atlas leaves it clear. By part: hat: A swampy hat or hood layer in dark moss-brown cloth, with uneven earthy shading and a worn, damp look; body: The torso and chest in deep charcoal-purple skin and robe tones, broad and plain so the villager shape stays readable; left leg + right leg: Both legs in near-black, mud-dark tones with only faint greenish contamination in the shadows; left arm + right arm: Both arms in dark plum-black tones, slim and understated, with simple worn shading; robe: A sparse swamp-brown robe layer with olive and bark hues, patchy and faded rather than decorated."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The exact face area is not visible in the provided crop, so facial details should stay conservative and consistent with a swamp zombie villager skin."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "8298324c085fc4d79bb35963bd9c211f08b74a9c23c116de8031982c92187581",
+    "suggested_materials": [
+      "muddy_cloth"
+    ],
+    "generated": {
+      "family": "8c6cfbe9005638c555a2ae2fb007d583396ec618959c09c5b9060d6dfcd3c63a",
+      "materials": "bb91c24e4469880ca74d07cbd13b48a85d86f1b2b8c45c10fa602a8064782c79",
+      "identity": "b0d2ac6252b5a997d4d0d1e28cb7b24c56c4e28e8d2dcf96d6d3ad589218680f",
+      "art_direction": "def3591b8cf3b2d69e0158b3d21ec5585afb6b4940f3205ab2212ddf9c89c8e7",
+      "preserve": "4e5067d123677d8d6fa332750e232e2503a60ff09f7c055e73caabe9540f6416",
+      "avoid": "bc4e3718d1e83cc1dc9809b3501110551d09ba73e2e5fed145761f04b9d6a764",
+      "faces": "57e3eb9f9efe4824685405284f5751ffcf631cd0050005d91055b56af5db6e54",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "c90a1274e6c3d84d8707438449370ecbcf21136347525401f3fb7ef52430ed21"
+    }
+  }
+}

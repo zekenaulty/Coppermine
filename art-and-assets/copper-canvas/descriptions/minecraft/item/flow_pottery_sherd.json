@@ -1,0 +1,55 @@
+{
+  "asset": "minecraft:item/flow_pottery_sherd",
+  "name": "Flow Pottery Sherd",
+  "family": "items.goods",
+  "materials": [
+    "fired_clay"
+  ],
+  "identity": "A pottery sherd shard with an irregular broken silhouette, broad flat face, and no holes or fittings; it reads as a single fragment of broken ceramic. The visible design is a large flowing wedge-like motif that steps diagonally across the shard and must stay centered within the cutout shape.",
+  "art_direction": {
+    "composition": "Paint it as a flat ceramic fragment with chunky planar facets and crisp blocky edges, using the shard’s jagged outline as the main silhouette. Keep the motif bold and asymmetrical so it feels like a worn piece of a larger decorated vessel.",
+    "palette": "Muted terracotta, warm brown, and darker cocoa shadows, with a slightly lighter clay highlight to separate the motif from the base. The contrast should be earthy and subdued, never glossy.",
+    "details": "The face shows a broken pottery fragment with an angular flowing emblem laid over the clay body, built from stepped blocks and broad shadow shapes. Keep the decorative mark as the only feature beyond the shard’s chipped perimeter, with no text or extra symbols.",
+    "character": "A weathered archaeological shard, sturdy and ancient, with a quiet handmade feel rather than a polished ceramic look.",
+    "surface_treatment": "Use soft pigment variation and subtle edge wear so the shard feels fired and aged, not perfectly uniform.",
+    "motif_shape": "Let the internal mark sweep diagonally in a thick, blocky flow that suggests motion without becoming literal flames or water."
+  },
+  "preserve": [
+    "Single pottery sherd fragment with an irregular chipped outline.",
+    "One decorative flow-like motif positioned across the face.",
+    "No openings, attachments, handles, or three-dimensional parts."
+  ],
+  "avoid": [
+    "Bright saturated colors.",
+    "Symmetrical or repeating ornament.",
+    "Cracks or damage marks that would read as a separate overlay.",
+    "Any extra symbols, lettering, or border frame."
+  ],
+  "faces": {
+    "minecraft:item/flow_pottery_sherd": {
+      "part": "shard face",
+      "direction": "A flat fired-clay fragment fills the cutout shape, with a broad stepped brown flow motif crossing the center and darker clay masses around it; no opening or glass is shown."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "f1efa67916a47cce69d156343e9aac22ff0ac0313e0932e1afe886b4b10d851f",
+    "suggested_materials": [],
+    "generated": {
+      "family": "8142ae713c28a08935652aaa62d5eb50946115cd67cc060f8a40bb7a3c0d728c",
+      "materials": "f3f163973ee992972bdcbaca26f3e2b9fc2176e66498d13dbaba595bee65016b",
+      "identity": "7fa9cee71b0af4adbca651ed291348bcd934d82b12a2361e38175a6eeb4a15b2",
+      "art_direction": "2ba767d5ea20a5c413c0f40dd6b85f710aa7f2daabb026503df0cd7853b53621",
+      "preserve": "b50ce8cc41e9cfa4dc42669e2ef82da7dd7598ce9c74699eaf00a7d1e1c37552",
+      "avoid": "018cfff22996adada0db6259f5cf6e6997ac48f081748979882d094ecacf2627",
+      "faces": "b8e26ce1495a4c5feb64835e92e0a54ff2721cdca3730c3d2c2a6937bddfb04d",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

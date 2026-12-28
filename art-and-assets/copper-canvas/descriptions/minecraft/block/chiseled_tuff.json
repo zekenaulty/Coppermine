@@ -1,0 +1,60 @@
+{
+  "asset": "minecraft:block/chiseled_tuff",
+  "name": "Chiseled Tuff",
+  "family": "architecture.masonry",
+  "materials": [
+    "stone",
+    "slate"
+  ],
+  "identity": "Chiseled tuff is a carved stone block made of two matching tile textures: a wrapped side face and a framed top face with a recessed square spiral motif. It reads as a hard, decorative masonry block with no openings or moving parts.",
+  "art_direction": {
+    "composition": "Keep the side face as a dense, carved field of interlocking angular bands, with the motif stepping across the whole square and the edges staying blocky and weighty. Keep the top face as a centered geometric square spiral, crisply framed and aligned to the block edges.",
+    "palette": "Use a subdued tuff palette of cool grey-green, muted slate blue, and dusty olive stone, with slightly lighter worn edges and deeper shadow in the carved grooves.",
+    "details": "The carving should feel chiseled rather than painted, with shallow bevels, crisp corners, and a quiet stone grain under the forms. Let the pattern remain symmetrical and readable at a glance, but soften it with natural mineral variation and small chipped flecks.",
+    "character": "Ancient, orderly, and a little weathered, like a ceremonial stone block from a forgotten workshop or ruin.",
+    "surface_rhythm": "Use broad quiet planes broken by angular cut lines, with only a few bold shadow shapes to separate the carved bands.",
+    "wear": "Add slight edge abrasion and faint pitting in the recesses, but keep the silhouette clean and architectural."
+  },
+  "preserve": [
+    "A cubic carved stone block with two distinct textures: side and top.",
+    "The top texture must show a centered square spiral/chiseled frame motif.",
+    "The side texture must remain a flat, repeating carved stone pattern without openings, hardware, or depth features.",
+    "No new ports, sockets, handles, text, or inset mechanisms."
+  ],
+  "avoid": [
+    "Do not make it look like wood, metal, glass, or machinery.",
+    "Do not introduce cracks large enough to read as damage overlays.",
+    "Do not add any face-specific opening or symbol that would change the block’s identity."
+  ],
+  "faces": {
+    "minecraft:block/chiseled_tuff": {
+      "part": "side wrap",
+      "direction": "A square stone tile field of muted grey-green tuff with interlocking carved bands running across the full face, broken by a few lighter worn blocks and darker groove seams."
+    },
+    "minecraft:block/chiseled_tuff_top": {
+      "part": "top cap",
+      "direction": "A centered square spiral medallion carved into stone, with nested rectangular lines stepping inward and a crisp outer border framing the motif."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "d71ffde87fa72dd07be059fe23fee60f59b71915ef2b16630f479ea13503f500",
+    "suggested_materials": [],
+    "generated": {
+      "family": "87b90911a81fefaedf4db215bb65e87d301d5122c4a7e013a3279aef77b72022",
+      "materials": "288d5fe1bb895e31cfa8e817642ec3d6ae5e250d3091e1b9b9f6005bd2582015",
+      "identity": "691be7f9e4a4d6cd3668a883f57cafca5f71b185fcb617e67fab463592668ec1",
+      "art_direction": "0beaebadc53e8a4683a3cbb242a92f4c2dd240b675110381e24717cb10ece26a",
+      "preserve": "efb16678dce8e33144f57c8944e6daf3b9e68880e169f67a0bddee4b02cbb9d4",
+      "avoid": "bac0f377fcb9c240d69898c68d3c8409b08b384d4c7b68f25f97b823257ef405",
+      "faces": "4ff6631797726a5de279606b4944ffd86be511984601bd1d3a9c07d3c006540e",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

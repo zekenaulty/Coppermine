@@ -1,0 +1,496 @@
+{
+  "baseline": {
+    "packs": [
+      {
+        "name": "Baseline64.zip",
+        "sha256": "c05a162838a994d882466d252c426d3e4591b65b5838605e9bab7b482e3e0822",
+        "entries": 4513,
+        "hallmark_sha256": "205c657d6eee2fcf43bd0a43c0417b133c7d90af657184d3236d56953076c5d2"
+      }
+    ],
+    "reload": [
+      "vanilla, mod_resources, mod/sodium, mod/kuma_api, mod/fabric_api_base, mod/fabric_renderer_api_v1, mod/jade, mod/commonnetworking, mod/curios, mod/invtweaks, mod/journeymap, mod/controlling, mod/neoforge, mod/searchables, mod/fabric_block_view_api_v2, mod/iris, mod/ftbultimine, mod/architectury, mod/ftblibrary, mod/lootr, mod/mineclient_bridge, mod/balm, mod/fusion, mod/fabric_rendering_data_attachment_v1, mod/colorwheel, mod/flywheel, mod/ponder, mod/create, mod/ftbteams, mod/ftbquests, mod/ftbchunks, mod/coppermine, mod/journeymap_api, mod/mezz_config, mod/jei, mod/defaultoptions, file/Baseline64.zip"
+    ],
+    "conduit-close": {
+      "capture": {
+        "image": "conduit-close.png",
+        "game_time_before": 3132,
+        "game_time_after": 3134
+      },
+      "sha256": "4d680aaed220b7de10c1b2d50ff5948890dca4223bd0be441bcef3bf66186e29"
+    },
+    "conduit-far": {
+      "capture": {
+        "image": "conduit-far.png",
+        "game_time_before": 3178,
+        "game_time_after": 3179
+      },
+      "sha256": "28fdede4995aed23b2864d64951c583716ce089d2a586b124252e3ae723b9844"
+    },
+    "conduit-hand": {
+      "capture": {
+        "image": "conduit-hand.png",
+        "game_time_before": 3233,
+        "game_time_after": 3235
+      },
+      "sha256": "ce54c6e28c65dd0128652fc590038482b7dc44de89acd833156c6d87a895bc0e"
+    },
+    "conduit-zoom": {
+      "capture": {
+        "image": "conduit-zoom.png",
+        "game_time_before": 3347,
+        "game_time_after": 3347
+      },
+      "sha256": "9cdcc3d476c5d1be98d62aa186d765320babc0d2a9d15f4b6a3a1e4c908cc9d6"
+    },
+    "reference": {
+      "capture": {
+        "image": "reference.png",
+        "game_time_before": 3465,
+        "game_time_after": 3466
+      },
+      "sha256": "6a5f31782e9c0f96b9d33235b09ab22777fac2cfa78390cdb7b0971e08c6b5f5"
+    },
+    "empty": {
+      "capture": {
+        "image": "empty.png",
+        "game_time_before": 3502,
+        "game_time_after": 3502
+      },
+      "sha256": "c8f7fb93e5948273efed3f4507a2c26a945ed477b653536330085034c3d78ef7"
+    }
+  },
+  "full": {
+    "packs": [
+      {
+        "name": "Full64.zip",
+        "sha256": "dbb2bd2ee8181d9a16fcc229250e69e6d16eba4cf367448703d075d804a83ca7",
+        "entries": 4513,
+        "hallmark_sha256": "a00fddfd53653afcc1836aac8b46626c53750da1727a4a7e07e8cf3989df4da7"
+      }
+    ],
+    "reload": [
+      "vanilla, mod_resources, mod/sodium, mod/kuma_api, mod/fabric_api_base, mod/fabric_renderer_api_v1, mod/jade, mod/commonnetworking, mod/curios, mod/invtweaks, mod/journeymap, mod/controlling, mod/neoforge, mod/searchables, mod/fabric_block_view_api_v2, mod/iris, mod/ftbultimine, mod/architectury, mod/ftblibrary, mod/lootr, mod/mineclient_bridge, mod/balm, mod/fusion, mod/fabric_rendering_data_attachment_v1, mod/colorwheel, mod/flywheel, mod/ponder, mod/create, mod/ftbteams, mod/ftbquests, mod/ftbchunks, mod/coppermine, mod/journeymap_api, mod/mezz_config, mod/jei, mod/defaultoptions, file/Full64.zip"
+    ],
+    "conduit-close": {
+      "capture": {
+        "image": "conduit-close.png",
+        "game_time_before": 1968,
+        "game_time_after": 1968
+      },
+      "sha256": "b8f95cd7ed65235fd2edb1211d8f28648338d4466a8a7d6e4adeeb1e394e83eb",
+      "feet": {
+        "x": 250.5,
+        "y": -60.0,
+        "z": -199.5,
+        "yaw": 0.0,
+        "pitch": 15.0,
+        "gamemode": "creative",
+        "on_ground": true,
+        "selected_slot": 0,
+        "effects_total": 0
+      },
+      "world": {
+        "dimension": "minecraft:overworld",
+        "game_time": 1964,
+        "day_time": 6000,
+        "raining": false,
+        "thundering": false,
+        "rain_level": 0.0,
+        "thunder_level": 0.0
+      },
+      "displays": [
+        {
+          "type": "minecraft:item_frame",
+          "x": 251.5,
+          "y": -58.5,
+          "z": -197.03125,
+          "yaw": 180.0,
+          "pitch": 0.0
+        }
+      ],
+      "hud": false,
+      "settle_ticks": 2
+    },
+    "conduit-far": {
+      "capture": {
+        "image": "conduit-far.png",
+        "game_time_before": 2016,
+        "game_time_after": 2017
+      },
+      "sha256": "6acc33e6134215820167a9093efc9f4a1692a0d0f8888b8ede144dbb1aad17d0",
+      "feet": {
+        "x": 250.5,
+        "y": -60.0,
+        "z": -205.5,
+        "yaw": 0.0,
+        "pitch": 8.0,
+        "gamemode": "creative",
+        "on_ground": true,
+        "selected_slot": 0,
+        "effects_total": 0
+      },
+      "world": {
+        "dimension": "minecraft:overworld",
+        "game_time": 2013,
+        "day_time": 6000,
+        "raining": false,
+        "thundering": false,
+        "rain_level": 0.0,
+        "thunder_level": 0.0
+      },
+      "displays": [
+        {
+          "type": "minecraft:item_frame",
+          "x": 251.5,
+          "y": -58.5,
+          "z": -197.03125,
+          "yaw": 180.0,
+          "pitch": 0.0
+        }
+      ],
+      "hud": false,
+      "settle_ticks": 2
+    },
+    "conduit-hand": {
+      "capture": {
+        "image": "conduit-hand.png",
+        "game_time_before": 2074,
+        "game_time_after": 2080
+      },
+      "sha256": "36eaf67b789912691b4125739d385fc5b37a91b897dc5eb3f475bb2ea75b0d6f",
+      "feet": {
+        "x": 250.5,
+        "y": -60.0,
+        "z": -199.5,
+        "yaw": 0.0,
+        "pitch": 15.0,
+        "gamemode": "creative",
+        "on_ground": true,
+        "selected_slot": 0,
+        "effects_total": 0
+      },
+      "world": {
+        "dimension": "minecraft:overworld",
+        "game_time": 2069,
+        "day_time": 6000,
+        "raining": false,
+        "thundering": false,
+        "rain_level": 0.0,
+        "thunder_level": 0.0
+      },
+      "displays": [
+        {
+          "type": "minecraft:item_frame",
+          "x": 251.5,
+          "y": -58.5,
+          "z": -197.03125,
+          "yaw": 180.0,
+          "pitch": 0.0
+        }
+      ],
+      "hud": true,
+      "settle_ticks": 2
+    },
+    "conduit-zoom": {
+      "capture": {
+        "image": "conduit-zoom.png",
+        "game_time_before": 2196,
+        "game_time_after": 2201
+      },
+      "sha256": "de538b06e0d28243fe7c84c89e0374678ba429bee7e5a284dc20435d46701697",
+      "feet": {
+        "x": 250.5,
+        "y": -60.0,
+        "z": -199.5,
+        "yaw": 0.0,
+        "pitch": 0.0,
+        "gamemode": "creative",
+        "on_ground": true,
+        "selected_slot": 0,
+        "effects_total": 0
+      },
+      "world": {
+        "dimension": "minecraft:overworld",
+        "game_time": 2191,
+        "day_time": 6000,
+        "raining": false,
+        "thundering": false,
+        "rain_level": 0.0,
+        "thunder_level": 0.0
+      },
+      "displays": [
+        {
+          "type": "minecraft:item_display",
+          "x": 250.5,
+          "y": -58.38,
+          "z": -196.5,
+          "yaw": 0.0,
+          "pitch": 0.0
+        }
+      ],
+      "hud": false,
+      "settle_ticks": 2
+    },
+    "reference": {
+      "capture": {
+        "image": "reference.png",
+        "game_time_before": 2324,
+        "game_time_after": 2327
+      },
+      "sha256": "6a5f31782e9c0f96b9d33235b09ab22777fac2cfa78390cdb7b0971e08c6b5f5",
+      "feet": {
+        "x": 250.5,
+        "y": -60.0,
+        "z": -199.5,
+        "yaw": 0.0,
+        "pitch": 0.0,
+        "gamemode": "creative",
+        "on_ground": true,
+        "selected_slot": 0,
+        "effects_total": 0
+      },
+      "world": {
+        "dimension": "minecraft:overworld",
+        "game_time": 2320,
+        "day_time": 6000,
+        "raining": false,
+        "thundering": false,
+        "rain_level": 0.0,
+        "thunder_level": 0.0
+      },
+      "displays": [],
+      "hud": false,
+      "settle_ticks": 2
+    },
+    "empty": {
+      "capture": {
+        "image": "empty.png",
+        "game_time_before": 2365,
+        "game_time_after": 2365
+      },
+      "sha256": "c8f7fb93e5948273efed3f4507a2c26a945ed477b653536330085034c3d78ef7",
+      "feet": {
+        "x": 250.5,
+        "y": -60.0,
+        "z": -199.5,
+        "yaw": 0.0,
+        "pitch": 0.0,
+        "gamemode": "creative",
+        "on_ground": true,
+        "selected_slot": 0,
+        "effects_total": 0
+      },
+      "world": {
+        "dimension": "minecraft:overworld",
+        "game_time": 2360,
+        "day_time": 6000,
+        "raining": false,
+        "thundering": false,
+        "rain_level": 0.0,
+        "thunder_level": 0.0
+      },
+      "displays": [],
+      "hud": false,
+      "settle_ticks": 2
+    }
+  },
+  "patched": {
+    "packs": [
+      {
+        "name": "Patched64.zip",
+        "sha256": "f99f5d9abc47c722f0967843003f8738abde6154d567ae0af5bb31a8483c0962",
+        "entries": 4513,
+        "hallmark_sha256": "a00fddfd53653afcc1836aac8b46626c53750da1727a4a7e07e8cf3989df4da7"
+      }
+    ],
+    "reload": [
+      "vanilla, mod_resources, mod/sodium, mod/kuma_api, mod/fabric_api_base, mod/fabric_renderer_api_v1, mod/jade, mod/commonnetworking, mod/curios, mod/invtweaks, mod/journeymap, mod/controlling, mod/neoforge, mod/searchables, mod/fabric_block_view_api_v2, mod/iris, mod/ftbultimine, mod/architectury, mod/ftblibrary, mod/lootr, mod/mineclient_bridge, mod/balm, mod/fusion, mod/fabric_rendering_data_attachment_v1, mod/colorwheel, mod/flywheel, mod/ponder, mod/create, mod/ftbteams, mod/ftbquests, mod/ftbchunks, mod/coppermine, mod/journeymap_api, mod/mezz_config, mod/jei, mod/defaultoptions, file/Patched64.zip"
+    ],
+    "conduit-close": {
+      "capture": {
+        "image": "conduit-close.png",
+        "game_time_before": 4145,
+        "game_time_after": 4145
+      },
+      "sha256": "a73d46d9f2ba4805fd1fc45892a8e99edd8bf2ca39e4eeec02583d71ddac7af3"
+    },
+    "conduit-far": {
+      "capture": {
+        "image": "conduit-far.png",
+        "game_time_before": 4191,
+        "game_time_after": 4192
+      },
+      "sha256": "10bf10458440cd7a431f3d205917682d5629e900e25194ef86f32280a047b3ed"
+    },
+    "conduit-hand": {
+      "capture": {
+        "image": "conduit-hand.png",
+        "game_time_before": 4251,
+        "game_time_after": 4253
+      },
+      "sha256": "8f63f046a52f296a949c6b8c12eab170d3316b20085b29b353286bbbc4b20bac"
+    },
+    "conduit-zoom": {
+      "capture": {
+        "image": "conduit-zoom.png",
+        "game_time_before": 4365,
+        "game_time_after": 4366
+      },
+      "sha256": "8f7c1b9e542fbbc23948d9d1d550b916ddb5af3877e389cba7e0f049f8ed27be"
+    },
+    "reference": {
+      "capture": {
+        "image": "reference.png",
+        "game_time_before": 4483,
+        "game_time_after": 4484
+      },
+      "sha256": "6a5f31782e9c0f96b9d33235b09ab22777fac2cfa78390cdb7b0971e08c6b5f5"
+    },
+    "empty": {
+      "capture": {
+        "image": "empty.png",
+        "game_time_before": 4518,
+        "game_time_after": 4519
+      },
+      "sha256": "c8f7fb93e5948273efed3f4507a2c26a945ed477b653536330085034c3d78ef7"
+    }
+  },
+  "overlay": {
+    "packs": [
+      {
+        "name": "Baseline64.zip",
+        "sha256": "c05a162838a994d882466d252c426d3e4591b65b5838605e9bab7b482e3e0822",
+        "entries": 4513,
+        "hallmark_sha256": "205c657d6eee2fcf43bd0a43c0417b133c7d90af657184d3236d56953076c5d2"
+      },
+      {
+        "name": "Overlay64.zip",
+        "sha256": "4b7bb8036cdbc0532b132586a5f6cec7cfc2f6ec2e7f98020a71d7c2833ed8eb",
+        "entries": 2,
+        "hallmark_sha256": "a00fddfd53653afcc1836aac8b46626c53750da1727a4a7e07e8cf3989df4da7"
+      }
+    ],
+    "reload": [
+      "vanilla, mod_resources, mod/sodium, mod/kuma_api, mod/fabric_api_base, mod/fabric_renderer_api_v1, mod/jade, mod/commonnetworking, mod/curios, mod/invtweaks, mod/journeymap, mod/controlling, mod/neoforge, mod/searchables, mod/fabric_block_view_api_v2, mod/iris, mod/ftbultimine, mod/architectury, mod/ftblibrary, mod/lootr, mod/mineclient_bridge, mod/balm, mod/fusion, mod/fabric_rendering_data_attachment_v1, mod/colorwheel, mod/flywheel, mod/ponder, mod/create, mod/ftbteams, mod/ftbquests, mod/ftbchunks, mod/coppermine, mod/journeymap_api, mod/mezz_config, mod/jei, mod/defaultoptions, file/Baseline64.zip, file/Overlay64.zip"
+    ],
+    "conduit-close": {
+      "capture": {
+        "image": "conduit-close.png",
+        "game_time_before": 5185,
+        "game_time_after": 5186
+      },
+      "sha256": "dd37db912f5e84d77fc6dd2fa5e8568cf18847ed9e6ce2da23e55f5da2195a09"
+    },
+    "conduit-far": {
+      "capture": {
+        "image": "conduit-far.png",
+        "game_time_before": 5236,
+        "game_time_after": 5237
+      },
+      "sha256": "6acc33e6134215820167a9093efc9f4a1692a0d0f8888b8ede144dbb1aad17d0"
+    },
+    "conduit-hand": {
+      "capture": {
+        "image": "conduit-hand.png",
+        "game_time_before": 5292,
+        "game_time_after": 5293
+      },
+      "sha256": "5e823440928294247c781ef92b2ec845d6b79126316a36bcb5b4baf1a7be1682"
+    },
+    "conduit-zoom": {
+      "capture": {
+        "image": "conduit-zoom.png",
+        "game_time_before": 5402,
+        "game_time_after": 5403
+      },
+      "sha256": "b201120320ef73505d19d62c199087f90ac92ce5e8364997d64430a2706221a1"
+    },
+    "reference": {
+      "capture": {
+        "image": "reference.png",
+        "game_time_before": 5521,
+        "game_time_after": 5521
+      },
+      "sha256": "6a5f31782e9c0f96b9d33235b09ab22777fac2cfa78390cdb7b0971e08c6b5f5"
+    },
+    "empty": {
+      "capture": {
+        "image": "empty.png",
+        "game_time_before": 5555,
+        "game_time_after": 5558
+      },
+      "sha256": "c8f7fb93e5948273efed3f4507a2c26a945ed477b653536330085034c3d78ef7"
+    },
+    "phase-04.png": "de538b06e0d28243fe7c84c89e0374678ba429bee7e5a284dc20435d46701697",
+    "phase-00.png": "b201120320ef73505d19d62c199087f90ac92ce5e8364997d64430a2706221a1",
+    "phase-02.png": "45185fc864f1ebc807a2cf4bd006ed3089409f10ec3e910b62946a70cda49529",
+    "phase-06.png": "ea03800676ce11d3cd4c1ecb7cff96709b8fe98d327d4e62365584a5616cdfe3"
+  },
+  "rollback": {
+    "packs": [
+      {
+        "name": "Baseline64.zip",
+        "sha256": "c05a162838a994d882466d252c426d3e4591b65b5838605e9bab7b482e3e0822",
+        "entries": 4513,
+        "hallmark_sha256": "205c657d6eee2fcf43bd0a43c0417b133c7d90af657184d3236d56953076c5d2"
+      }
+    ],
+    "reload": [
+      "vanilla, mod_resources, mod/sodium, mod/kuma_api, mod/fabric_api_base, mod/fabric_renderer_api_v1, mod/jade, mod/commonnetworking, mod/curios, mod/invtweaks, mod/journeymap, mod/controlling, mod/neoforge, mod/searchables, mod/fabric_block_view_api_v2, mod/iris, mod/ftbultimine, mod/architectury, mod/ftblibrary, mod/lootr, mod/mineclient_bridge, mod/balm, mod/fusion, mod/fabric_rendering_data_attachment_v1, mod/colorwheel, mod/flywheel, mod/ponder, mod/create, mod/ftbteams, mod/ftbquests, mod/ftbchunks, mod/coppermine, mod/journeymap_api, mod/mezz_config, mod/jei, mod/defaultoptions, file/Baseline64.zip"
+    ],
+    "conduit-close": {
+      "capture": {
+        "image": "conduit-close.png",
+        "game_time_before": 6283,
+        "game_time_after": 6283
+      },
+      "sha256": "dd35735c19624cf9837d88f6275842049876fdff680869e966a048e472210838"
+    },
+    "conduit-far": {
+      "capture": {
+        "image": "conduit-far.png",
+        "game_time_before": 6329,
+        "game_time_after": 6330
+      },
+      "sha256": "fea62878fbc93f3232aafc1cd713ea2f190d324eecb745d79edf1ab800a9130c"
+    },
+    "conduit-hand": {
+      "capture": {
+        "image": "conduit-hand.png",
+        "game_time_before": 6386,
+        "game_time_after": 6387
+      },
+      "sha256": "b42889edecccbb75954ab7ed2215339261270aaed5a2ff152cb874fe4b32524d"
+    },
+    "conduit-zoom": {
+      "capture": {
+        "image": "conduit-zoom.png",
+        "game_time_before": 6495,
+        "game_time_after": 6496
+      },
+      "sha256": "3db63b84a51e7116b4d3d3a817fa56832edc0ea8be5dca3c8a4460b65c59d8c3"
+    },
+    "reference": {
+      "capture": {
+        "image": "reference.png",
+        "game_time_before": 6614,
+        "game_time_after": 6615
+      },
+      "sha256": "6a5f31782e9c0f96b9d33235b09ab22777fac2cfa78390cdb7b0971e08c6b5f5"
+    },
+    "empty": {
+      "capture": {
+        "image": "empty.png",
+        "game_time_before": 6649,
+        "game_time_after": 6650
+      },
+      "sha256": "c8f7fb93e5948273efed3f4507a2c26a945ed477b653536330085034c3d78ef7"
+    },
+    "phase-04.png": "9cdcc3d476c5d1be98d62aa186d765320babc0d2a9d15f4b6a3a1e4c908cc9d6",
+    "phase-05.png": "3db63b84a51e7116b4d3d3a817fa56832edc0ea8be5dca3c8a4460b65c59d8c3",
+    "phase-09.png": "e1525815d26895d8c07af8acc6ccda82e18158724a20a9ac26ae75c8d60a7839",
+    "phase-00.png": "d8d777003cd2cbedda54ae264bf7c672f28e79a4caf4fa296134e4955052b286",
+    "phase-02.png": "d93516e58eef16e6bab0688f33c46ab187405d93f14c3c06da10fe9740c3cff6"
+  }
+}

@@ -1,0 +1,55 @@
+{
+  "asset": "create:block/fan_side",
+  "name": "Fan Side",
+  "family": "machinery.create",
+  "materials": [
+    "stained_timber",
+    "andesite_alloy"
+  ],
+  "identity": "Create fan side panel: a square central wooden hub framed by a metal lattice and outer rim, seen as one flat atlas sprite for the fan's side parts.",
+  "art_direction": {
+    "composition": "Keep the object as a compact square mechanical panel with a centered wooden core and a surrounding squared frame. Preserve the clear separation between the inner wood mass, the pale metal bars, and the darker outer edge.",
+    "palette": "Muted brown timber against pale grey alloy, with deeper brown shadows in recesses and a restrained warm olive cast overall. Use small highlights on the frame edges and softer, hand-painted variation within the wood.",
+    "details": "Paint the central block as a faceted timber hub with subtle grain and a few darker seam lines. The surrounding ring should read as a rigid alloy lattice and border, with crisp chamfers and narrow contact shadows where the metal overlaps the wood.",
+    "character": "Solid, engineered, and a little worn, like a dependable workshop fan part with hand-finished metal and a sturdy wooden core.",
+    "finish": "Let the wood feel slightly burnished and the metal lightly polished on edges, but keep the whole sprite matte and workmanlike.",
+    "shadow": "Use only a couple of bold shadow shapes to separate the hub from the frame; avoid any glow or motion cues."
+  },
+  "preserve": [
+    "Square 16x16 side-panel silhouette.",
+    "Centered wooden hub inside a surrounding metal frame.",
+    "Pale alloy border elements on all four sides of the panel.",
+    "The sprite must still read as a fan side component, not a full fan or a different machine part."
+  ],
+  "avoid": [
+    "Adding vents, screws, knobs, or openings that are not already implied by the lattice.",
+    "Turning the panel into a decorative emblem, window, or blade."
+  ],
+  "faces": {
+    "create:block/fan_side": {
+      "part": "central hub",
+      "direction": "The middle square is a wooden block face with simple grain and a slightly darker core, painted as the hub's end and flat face rather than a separate object."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "8d6612db9ef056a8f509ea471e688d0122d3a370592fa81959ae1754a4c706c0",
+    "suggested_materials": [],
+    "generated": {
+      "family": "61fc734af76956d332587ffa16d1e4a9541cfec0fa2f5eff9505e5b03370f584",
+      "materials": "960811298ee47705ea002ad27ab867cad124bde4a70c2817894a54aec5a024b1",
+      "identity": "559aac6949b0e76f99dfab75076b243bc7645fb270d015effd743c30a7e78f42",
+      "art_direction": "95f6dcdebd7f5764ccd5892d1af4ec0dab076c5ece1239350c4161bccfd21187",
+      "preserve": "acb3abd320742f0c6b6acb0ed522f38454bb761757b66eb5d1d2639eb7ca73ae",
+      "avoid": "68dd24ec616cd20c26d41dce44edd9b3ca4bdb5fa9d1a2b1cc213fd522edd7fe",
+      "faces": "a895532b353f51a548199c3670cd4241783e704147700452b9e838ef75c0bfeb",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

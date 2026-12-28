@@ -1,0 +1,58 @@
+{
+  "asset": "create:item/copper_diving_helmet",
+  "name": "Copper Diving Helmet",
+  "family": "items.wearables",
+  "materials": [
+    "copper",
+    "glass",
+    "brass"
+  ],
+  "identity": "A front-facing copper diving helmet icon with a rounded copper shell and a square glass face window centered on it. The helmet reads as a compact headpiece with a broad top cap, side cheek housings, and a darker lower collar beneath the window.",
+  "art_direction": {
+    "composition": "Paint it as a simple centered inventory icon with a blocky dome silhouette and a crisp square visor. Keep the copper shell wrapping around the front window, with the lower section darker and denser to anchor the form.",
+    "palette": "Warm salmon copper, pale brass-gold highlights, and cool aquamarine glass tones with a deep teal lower visor shadow. Keep the lighting even and gently luminous, with small bright edge catches and soft internal shifts.",
+    "details": "Emphasize the metal shell as smooth, slightly faceted plates with subtle hand-worked shading and a few bright worn spots. The visor should read as a single glass opening with layered aqua reflections, darker toward the bottom and edged by the copper frame.",
+    "character": "Sturdy, vintage, and slightly luxurious, like a carefully maintained expedition helmet from a clockwork deep-sea workshop. It should feel engineered rather than ornate, with a practical but elegant brass-and-copper presence.",
+    "shape": "Keep the silhouette compact and symmetrical, with the top cap wider than the lower face and the side copper pads clearly visible.",
+    "glass_treatment": "Let the window feel translucent and heavy, with a pale central glow and darker teal depth below, but no extra openings or fixtures."
+  },
+  "preserve": [
+    "Front-on helmet icon with a rounded copper shell.",
+    "Centered square visor opening in the front.",
+    "Side copper housings flanking the visor.",
+    "Darker lower collar/face section beneath the window.",
+    "Compact, symmetrical silhouette recognizable as a diving helmet."
+  ],
+  "avoid": [
+    "Adding tubes, hoses, knobs, gauges, or extra vents not shown by the sprite.",
+    "Turning the visor into separate panes or multiple windows.",
+    "Adding a background, scene, or perspective tilt."
+  ],
+  "faces": {
+    "create:item/copper_diving_helmet": {
+      "part": "helmet front icon",
+      "direction": "A centered copper headpiece with a rounded top cap, broad side cheek plates, and a square glass visor inset in the middle. The visor area shows a bright aqua glass opening over a darker teal lower section, with warm copper framing around it and no extra attachments."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "817aa7f4c97c5b23dede6a52d4dae3907ddf986d7c5841f86a6876bb84427174",
+    "suggested_materials": [],
+    "generated": {
+      "family": "103f7b3004ce74de2560201db235fcfa4ff148c297e21cc9bf2ace145c284740",
+      "materials": "9b3455ed1cd8b953bf5df422922f2a851b07135cc165154d72702a83567da5fa",
+      "identity": "6ba8c290ad0772c1fa44ae636638fafe6fcf4c85c9b0796f452d843064384213",
+      "art_direction": "ae584789507df5b657eea80f2b94d76a4a39c0ecbe1916f047f5cf93c13c64f5",
+      "preserve": "43bf75b3ebbf18883f3db3a17989775190dfd9fa677849e47ec20974c313210a",
+      "avoid": "00494fbb1f83a2727ce02c51fa3adcc248da411b9f2ecb5f1a50194f773ffac1",
+      "faces": "ea5e3f89ec8db237e47018e7d6888b2188d7020a82725a66d505e213ec448627",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

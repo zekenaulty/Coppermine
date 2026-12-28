@@ -1,0 +1,59 @@
+{
+  "asset": "coppermine:item/flintlock/core_bronze",
+  "name": "Core Bronze",
+  "family": "items.materials",
+  "materials": [
+    "brass",
+    "copper"
+  ],
+  "identity": "A small bronze core component for a flintlock, shown as a single compact square metal part. It reads as one isolated piece with no visible openings, fasteners, or extra attachments.",
+  "art_direction": {
+    "composition": "Keep the sprite extremely sparse: a tiny centered bronze form with a bit of stepped geometry, painted as a simple mechanical component rather than a whole device. Use one main blocky body with a smaller offset nub, leaving most of the canvas empty.",
+    "palette": "Warm bronze with peach-copper body colour and a muted golden highlight, plus a slightly darker brown-bronze shadow edge. The empty space stays fully transparent.",
+    "details": "The visible form is a two-part geometric core: a larger squareish body and a smaller attached block offset to one side, both rendered with crisp metal facets. Let the part feel machined and sturdy, with only subtle edge wear and no decorative markings.",
+    "character": "Practical, compact, and precision-made, like a small mechanism insert from a frontier firearm. It should feel weighty despite its size, with clean industrial simplicity.",
+    "silhouette": "Preserve the tiny clustered silhouette: one main square mass with a smaller adjoining square, separated by open transparent space around it.",
+    "finish": "Paint it as polished bronze with gentle planar highlights and darker sheltered faces, avoiding any engraved ornament or text."
+  },
+  "preserve": [
+    "A single small bronze mechanical part.",
+    "The offset two-block-like layout of the visible body.",
+    "Large amounts of transparent empty space around the part."
+  ],
+  "avoid": [
+    "Any extra ports, holes, screws, or straps.",
+    "Turning it into a full weapon part or a decorative jewel.",
+    "Background fill or framing shapes."
+  ],
+  "faces": {
+    "coppermine:item/flintlock/core_bronze": {
+      "part": "the main body of the core on the sprite",
+      "direction": "front-facing inventory view"
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "Whether the smaller adjacent block is a mounting nub, connector, or stepped protrusion."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "ff3b929ac46a16ec53415f6260f7a65b69bf7bed710876fa776c3d72328cc8cd",
+    "suggested_materials": [
+      "bronze"
+    ],
+    "generated": {
+      "family": "e88d53dd0f2c744db39f1e1f78b4f431256ef1acdae1b6a531a5ed8beca21e29",
+      "materials": "e07cd588e6e8888e58177e83b7ded613d7c3d7c4e60b85334ec22430a131a2cb",
+      "identity": "e6541a220a7a3b97f4e09c332b7252ca0820d0510b45716392f1a496674f986d",
+      "art_direction": "28184d54523a80617a09f6fc73765b2ae94b91f4c68668b47b12e7735820bd39",
+      "preserve": "ed82ee3de0a2dfd0825188e9716fdae22a130c42fb8a3665ca53d55ee3ede4c2",
+      "avoid": "2f53586252483fa1b697d0cde398631e1ffd917bd483ede0bd7091d727ddcfb2",
+      "faces": "e2c21176f7f1f073438ed5b59906cbdc73168aad37ead91c6169dd2edbf5c9c9",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "3560057dafb15e47864f08c2ca2aa25e9ea6cde92f0fcbc6e9d2564156790479"
+    }
+  }
+}

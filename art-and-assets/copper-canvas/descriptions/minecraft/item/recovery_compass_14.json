@@ -1,0 +1,59 @@
+{
+  "asset": "minecraft:item/recovery_compass_14",
+  "name": "Recovery Compass 14",
+  "family": "items.goods",
+  "materials": [
+    "iron",
+    "copper",
+    "crystal",
+    "redstone"
+  ],
+  "identity": "A recovery compass shown as a round, dark instrument with a segmented grey-metal rim and a cyan inner glow around a bright central needle shape. It reads as a compact handheld navigation device, front-on in a simple inventory-icon silhouette.",
+  "art_direction": {
+    "composition": "Keep the circular ring, dark inner face, and centered cyan indicator exactly where they are, with the outer frame reading as metal and the core as a luminous compass lens. The form should stay compact and symmetrical, with strong contrast between the cool rim and the deep face.",
+    "palette": "Use cool iron grey for the rim, near-black for the body, and vivid cyan-blue for the compass energy, with a few pale highlights to suggest polished metal and glassy glow. Small touches of warm grey and turquoise can give it a clockwork feel without changing its recognisable look.",
+    "details": "Paint the outer ring as faceted metal segments with a few bright worn edges, and make the inner disc a dark, glassy field with a single cyan pointer-like mark near the centre. Let the glow stay contained inside the compass face, with no spill beyond the object’s outline.",
+    "character": "Give it a precise, handcrafted expedition-tool mood: sturdy, slightly mysterious, and quietly powered by an inner beacon. It should feel like a relic instrument from a clockwork world rather than a modern compass.",
+    "surface": "Use crisp contour lines and two or three bold shadow shapes to separate the rim from the dark core.",
+    "glow": "Keep the cyan light concentrated in the central indicator and lower arc, as if lit from within the lens."
+  },
+  "preserve": [
+    "Circular compass silhouette with a segmented outer ring.",
+    "Dark central face with a cyan inner indicator at the centre.",
+    "Front-on inventory icon orientation with no added parts or markings."
+  ],
+  "avoid": [
+    "Do not add a needle arm, map markings, cardinal letters, or a visible needle pivot.",
+    "Do not turn it into a pocket watch, lantern, or other device with extra fittings."
+  ],
+  "faces": {
+    "minecraft:item/recovery_compass_14": {
+      "part": "entire icon",
+      "direction": "A round compass with a dark central disc, a segmented cool-grey metal rim, and a bright cyan inner marker sitting slightly above centre, all framed tightly by the sprite edge."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "812b53729bd8de2bcf7c3fb043395e9d3d71f431bc48fcb8f72f42d7611e40fe",
+    "suggested_materials": [
+      "obsidian",
+      "glowglass"
+    ],
+    "generated": {
+      "family": "8142ae713c28a08935652aaa62d5eb50946115cd67cc060f8a40bb7a3c0d728c",
+      "materials": "82902f1983f52ca6b18126b2b5f79efb71776202635d59c1b206c2a3e87079f8",
+      "identity": "77493a641f05d43426da592382980681ae7e7b0519720149a7bac1e341d9e3fa",
+      "art_direction": "9dc7f8f48dd70ffaeabd492c3fd2209f280f6802e412c7c65a60a8ed2f308fd0",
+      "preserve": "3b801600d49ad544ad724539a16fd366b7c6fb85dffea26a99d4b5df876a0559",
+      "avoid": "af5dba44e49cb0a1d1bcd5501ddd13c3a07c088d5354143cdac9621efc27ebe8",
+      "faces": "7884901c54875e7754157c3e6a24e85fe4bd95e7c8a0dd5994ed92a17c4763d1",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

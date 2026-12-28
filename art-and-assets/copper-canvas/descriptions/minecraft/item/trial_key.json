@@ -1,0 +1,58 @@
+{
+  "asset": "minecraft:item/trial_key",
+  "name": "Trial Key",
+  "family": "items.goods",
+  "materials": [
+    "copper",
+    "brass",
+    "iron"
+  ],
+  "identity": "A Trial Key: a small vertical key with a flat, squared head, a short central collar, and a long shaft ending in an L-shaped tooth. It reads as a compact mechanical key with the loopless top, stem, and rightward tip exactly where the original places them.",
+  "art_direction": {
+    "composition": "Keep the key centered and upright, with the broad head at the top, the narrow neck below it, and the shaft dropping straight down before turning to the right at the bottom. Preserve the sharp silhouette, the stepped head, and the distinct offset tooth.",
+    "palette": "Use warm oxidized copper for the shaft and tooth, muted brass for the upper head, and cool iron-grey for the structural cap and inner shadows. Keep the metal lively but restrained, with peach highlights, deep brown-red shadow planes, and a faint aged sheen.",
+    "details": "Paint the head as a stacked mechanical cap with a bright central accent and darker side masses, while the shaft is a single solid metal bar with subtle facet shifts. The lower L-turn should feel like a forged notch, not a separate attachment, and the sprite should stay crisp against transparency.",
+    "character": "Make it feel like an official relic from a clockwork trial vault: precise, worn, and slightly ceremonial. The metal should suggest repeated handling and latent mechanism rather than ornament.",
+    "surface_treatment": "Use clean hard-edged shading with a few narrow highlight planes and small worn corners, avoiding smooth gradients.",
+    "readability": "Keep the top mass blocky and the bottom tooth unmistakably rightward so the key remains legible at inventory size."
+  },
+  "preserve": [
+    "Vertical orientation with a compact squared head at the top.",
+    "Short central neck/collar beneath the head.",
+    "Long straight shaft descending from the head.",
+    "Bottom end bends to the right into a single L-shaped tooth.",
+    "Single isolated inventory sprite with transparent background."
+  ],
+  "avoid": [
+    "Extra holes, rings, or looped bow shapes.",
+    "Any second tooth, branch, or dangling charm.",
+    "Engraved text, symbols, or extra fittings not present in the original silhouette."
+  ],
+  "faces": {
+    "minecraft:item/trial_key": {
+      "part": "entire key sprite",
+      "direction": "A single front-on inventory key with a blocky cap at the top, a narrow stem through the middle, and a right-angled tooth at the bottom right. The top reads as layered metal plates, the shaft as a warm copper bar, and the foot as a forged bend with a brighter wear edge."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "cf5784c5811fb9b887eedbe034d6e9b7a026e6702a89c33b3460c5acbc7cda2f",
+    "suggested_materials": [],
+    "generated": {
+      "family": "8142ae713c28a08935652aaa62d5eb50946115cd67cc060f8a40bb7a3c0d728c",
+      "materials": "b7780f384f2d5a920c53dafdfc92d3866a43fb97e79a13933882a7fe505cf82b",
+      "identity": "8d1ece24d1a08eb8635f36072ec550c88acedf6dcd4845454f036a52d99255aa",
+      "art_direction": "765e04448d06e1b5eb9cbfc2fe8a1ded1b0b8562a33648c801c4c1b385f49f00",
+      "preserve": "d52543b2a09c8abf3c774c0ad7e0948ce328f4c85364c0eec387ddc66cb34eba",
+      "avoid": "6ff79df628769e10d7c7a7258545250c81223267743cf5153bbf1107f8d83537",
+      "faces": "bc39cb096afb58b3dec342b328db8b6c15c9815738d97af27eb8bcdc9c6ba08c",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

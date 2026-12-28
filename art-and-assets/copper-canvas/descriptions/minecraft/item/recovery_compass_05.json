@@ -1,0 +1,60 @@
+{
+  "asset": "minecraft:item/recovery_compass_05",
+  "name": "Recovery Compass 05",
+  "family": "items.goods",
+  "materials": [
+    "iron",
+    "copper",
+    "crystal"
+  ],
+  "identity": "An inventory compass with a dark circular rim and a bright cyan directional needle crossing a central dark face. It reads as a recovery compass by its ringed metal body and vivid, off-center pointer.",
+  "art_direction": {
+    "composition": "Keep the object as a compact front-on compass icon with a round metallic bezel, a dark recessed center, and a bold cyan needle spanning the face. Preserve the small bright top and bottom highlights that make the compass feel glossy and readable.",
+    "palette": "Cool graphite grey, pale silver highlights, deep teal-black center, and saturated cyan accents, with a few soft turquoise glints.",
+    "details": "Paint the rim as segmented metal with crisp worn edges and a few bright catches, while the center stays flat and shadowed for contrast. Let the needle feel glassy or enamel-coated, with sharp angular ends and a brighter core than the surrounding ring.",
+    "character": "Precise, mechanical, and slightly arcane, like a navigational instrument built for a clockwork expedition.",
+    "readability": "Make the cyan directional element the clearest shape in the sprite so the compass state is instantly legible at inventory scale.",
+    "surface_finish": "Use small polished highlights on the bezel and restrained shading inside the dark center, avoiding busy ornament."
+  },
+  "preserve": [
+    "Circular compass silhouette with a surrounding ring.",
+    "Dark central face with a bright cyan needle crossing it.",
+    "Small bright highlight at the top and a matching bright accent near the lower edge.",
+    "Front-on inventory icon with no added parts or labels."
+  ],
+  "avoid": [
+    "Do not add a visible map face, cardinal letters, or extra buttons.",
+    "Do not turn it into a pocket watch, lantern, or full body tool."
+  ],
+  "faces": {
+    "minecraft:item/recovery_compass_05": {
+      "part": "inventory icon",
+      "direction": "A round iron-like bezel frames a dark recessed center, with a vivid cyan pointer cutting diagonally across the face and small bright metallic highlights at the top and bottom."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "Whether the bright cyan element is meant to read as glass, enamel, or energized metal; it can be interpreted as a glossy inlaid pointer."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "7a54cbdbf88677a185fc07d556382db020bac412b127318e36d7c2faa52ffe3d",
+    "suggested_materials": [
+      "enamel"
+    ],
+    "generated": {
+      "family": "8142ae713c28a08935652aaa62d5eb50946115cd67cc060f8a40bb7a3c0d728c",
+      "materials": "d9e563a4a5086288a55efaa56621a79a796852cf4bf1f4b2064e95446762c685",
+      "identity": "b5d003a82fe7bff84490810787e58671754698d215b1beb7ef04cd4dc40bffee",
+      "art_direction": "01cef82c189a43b5cb3e3fdb34005e6cbc1b52422349bb4bd55f9e59eee81e53",
+      "preserve": "82f8e21ee048fbf46a44bc397e861de184cb0f6d103b395884161db5ebb703ce",
+      "avoid": "d66011dd9238b595a07f01f7f119f5d7b74e35351e7880385a3971d2a6499b62",
+      "faces": "63020af9f179c8843e8d7428e784bbdd3e6fc6c48eb63d993050c4996cd65449",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "6568fb930c35e385354b809ea968bee3e3e9e78d22393b1ffa5f904eb43fd5a1"
+    }
+  }
+}

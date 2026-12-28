@@ -1,0 +1,71 @@
+{
+  "asset": "create:block/adjustable_chain_gearshift",
+  "name": "Adjustable Chain Gearshift",
+  "family": "machinery.create",
+  "materials": [
+    "honey_oak",
+    "andesite_alloy",
+    "iron",
+    "redstone"
+  ],
+  "identity": "Adjustable chain gearshift: a compact wooden gearbox block with a small square centre indicator on the front and a long chain/shaft passage shown through the shared atlas regions.",
+  "art_direction": {
+    "composition": "A boxy timber housing with a pale alloy rim, a darker central mechanical inset, and a tiny square status window that shifts from dark idle to bright powered red. Keep the block’s front-facing square core, its surrounding frame, and the side-through chain/shaft opening exactly where they are, with the powered state only changing the lit centre.",
+    "palette": "Warm honey-brown wood, cool grey alloy framing, dark iron mechanical core, and a vivid red powered insert when active. Use subdued midtones and crisp contact shadows, with only a small bright emphasis in the powered texture.",
+    "details": "The wood face should read as stacked boards and trim panels, while the metal parts stay thin and utilitarian with chamfered edges and a few worn highlights. In the powered variant, the central square becomes a brighter red glowing indicator rather than a new shape or extra hardware.",
+    "character": "Practical, engineered, and slightly old-fashioned, like a hand-built workshop transmission set into a timber casing.",
+    "surface_treatment": "Give the wood clear grain direction and a little tonal variation, but keep it calm and evenly lit.",
+    "mechanical_feel": "Make the alloy border look precise and sturdy, with minimal rivet or bolt suggestion only where the original layout already implies joints."
+  },
+  "preserve": [
+    "The block remains a compact square machine with the same outer silhouette in both states.",
+    "A small square centre element stays centered on the visible face and is the only obvious state change.",
+    "The pale frame and darker core placement must remain consistent with the original layout.",
+    "Do not add new openings, ports, handles, straps, or moving parts beyond what the sprite already shows."
+  ],
+  "avoid": [
+    "Do not turn the centre into a large lamp, window, or exposed cavity.",
+    "Do not add extra gears, chains, or brackets that change the silhouette.",
+    "Do not place markings, labels, or decorative motifs across the face."
+  ],
+  "faces": {
+    "create:block/adjustable_chain_gearshift": {
+      "part": "The main front-facing housing and its centred status inset on the visible square face.",
+      "direction": "Show a honey-oak timber body with a darker mechanical core in the middle and a small square centre indicator that reads dark red when idle."
+    },
+    "create:block/adjustable_chain_gearshift_powered": {
+      "part": "The same main housing and centred status inset on the visible square face.",
+      "direction": "Keep the same wood and frame layout, but brighten the centre square to a vivid powered red while leaving the surrounding structure unchanged."
+    }
+  },
+  "shared": [
+    "create:block/axis",
+    "create:block/axis_top",
+    "create:block/encased_chain_drive",
+    "create:block/encased_chain_drive_end",
+    "create:block/encased_chain_drive_middle",
+    "create:block/gearbox"
+  ],
+  "uncertain": [
+    "The non-front atlas regions are very minimal and may represent repeated sides rather than distinct mechanisms; keep them understated and structurally consistent."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "ca536e93e5742431b97ca16f5bc3e0e4176da64561a1967e715e6af5c7251c3c",
+    "suggested_materials": [],
+    "generated": {
+      "family": "61fc734af76956d332587ffa16d1e4a9541cfec0fa2f5eff9505e5b03370f584",
+      "materials": "cc99d67a0ea486ad8064a7b797edc0888983e28b52e04c31b73c9fbf395f72f9",
+      "identity": "cd8131ac94a883ee9a5ecad60d2e8d07195b7f39439563e9dc7586d6f6f9840c",
+      "art_direction": "c25c14d887bdf1cb864813c0b40bc98bda9df23701ef571802d2b5b3a6bc9494",
+      "preserve": "262aab6d3f2eb539eaeb8fd544f2059390d09a2dae48b0f3a3e51a26f4890938",
+      "avoid": "fdc7cd399d527d01002e14cefe99374d75b2c02bcb7958e1bb4b3c34dda17063",
+      "faces": "a38ddaa18affdb761a49c907399650d61b69648a45399306f32b6cda93ab84ef",
+      "shared": "65a8cebe059bf4a1f33c9d985963c76948e36654732a59452f99b425f7679ea8",
+      "uncertain": "0052b4b3b8ac3373d43d0a054c7c217b0e8f434c3d47515ea9da9c7f8b33f8eb"
+    }
+  }
+}

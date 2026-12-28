@@ -1,0 +1,59 @@
+{
+  "asset": "create:block/smart_observer",
+  "name": "Smart Observer",
+  "family": "machinery.create",
+  "materials": [
+    "copper",
+    "andesite_alloy",
+    "stone",
+    "iron",
+    "redstone"
+  ],
+  "identity": "A compact clockwork observer block: a dark central face with two red sensor windows left and right, a lighter grey housing around it, and a warm copper-gold cap across the top. The front reads as a single machine block with a clear central lens/port area and a solid base strip.",
+  "art_direction": {
+    "composition": "Keep the block squat and symmetrical, with the central sensor face dominating the middle and the top band reading as a separate cap. Use crisp panel breaks and inset layers to show the machine's stacked construction without adding any new openings or fittings.",
+    "palette": "Warm copper-gold above, cool graphite and pale alloy below, with restrained red sensor points as the only saturated accents. Finish with soft midtone greys and a few brighter worn edges.",
+    "details": "The upper band is a broad coppery plate with two lighter rectangular highlights, while the lower body is mostly dark grey with a shallow central recess and red apertures on each side. A pale horizontal strip grounds the bottom edge and should feel like a sturdy trim rather than a separate opening.",
+    "character": "Precise, compact, and purposeful, like a refined factory sensor built with polished trim and hardened casing. It should feel engineered and slightly worn at touchpoints, not decorative.",
+    "surface_treatment": "Give the grey body a matte, slightly granular machine finish with darker overlap lines and tiny bright wear on the edges.",
+    "sensor_detail": "Keep the left and right red elements small and inset, like powered optical windows rather than glowing lamps."
+  },
+  "preserve": [
+    "Single 16x16 front-facing sprite for the block's south face.",
+    "Warm top cap, dark central face, red sensor windows on left and right, and pale bottom strip in the same positions.",
+    "No extra ports, hinges, labels, or side details beyond what the sprite already shows.",
+    "Strong bilateral symmetry and a squat rectangular silhouette."
+  ],
+  "avoid": [
+    "Turning the face into a screen, mouth, or decorative mask.",
+    "Adding pipes, screws, vents, or grilles not present in the sprite.",
+    "Making the red sensor areas spill light beyond their inset shapes."
+  ],
+  "faces": {
+    "create:block/smart_observer": {
+      "part": "south face",
+      "direction": "A compact machine front with a warm copper-gold top band, a dark graphite central housing, two small red inset sensor windows at left and right, and a pale grey bottom trim; the sprite reads as a solid block face with no open cavity, glass pane, or fire."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "1493c05decb661a2d92323cd26c02e12ba426a222713421ccf3c0c2d8018dc83",
+    "suggested_materials": [],
+    "generated": {
+      "family": "61fc734af76956d332587ffa16d1e4a9541cfec0fa2f5eff9505e5b03370f584",
+      "materials": "69fb7992528596fc91676e3ae553579bf7b0c7a2c3181a5d1ca84d1f4b7e1662",
+      "identity": "7ba9931bf4ad468a162f2fdc1d9cdcb9a97405617513073247adc4c58936019e",
+      "art_direction": "539e7780b69d4cd809f675b4a64d5c0685c69bc24ab89d96c71ef74bf0125e6a",
+      "preserve": "e256733153bc82dace019f4ec696366c5710af2cf0b12d9f9b75ae84ff3cced5",
+      "avoid": "a179fad6aa451d26e606f65e4e376df3060c884c6372e35209ca3bf48b710178",
+      "faces": "6637cba0ff6ea87ad538046068ae9f36cbfbc5971e1180d9562ac516f9a7384b",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

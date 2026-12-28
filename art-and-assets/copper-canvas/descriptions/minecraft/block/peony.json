@@ -1,0 +1,64 @@
+{
+  "asset": "minecraft:block/peony",
+  "name": "Peony",
+  "family": "flora.plants",
+  "materials": [
+    "organic",
+    "foliage"
+  ],
+  "identity": "A tall peony plant made of two stacked sprites: the lower half and the upper blossom half, each shown as a cut-out flower face on all four sides.",
+  "art_direction": {
+    "composition": "Keep the plant slender and vertical, with the bottom texture reading as stem-and-lower foliage and the top texture reading as the clustered flower crown. Preserve the airy, cross-shaped cut-out silhouette and the loose gaps around the petals.",
+    "palette": "Deep leafy greens against pale lilac-pink blossoms, with a few darker rose and shadowed green notes.",
+    "details": "Paint the lower sprite as layered green leaves and stem segments with a few small pale petals peeking through, while the upper sprite becomes a fuller bloom of soft pink-lavender petals around a dark green center. Keep the edges crisp and the flower mass light, with no pot, soil, or extra foliage beyond the plant shape.",
+    "character": "Graceful and garden-soft, like a decorative spring flower with a slightly luminous pastel bloom.",
+    "surface_treatment": "Use gentle hand-painted variation inside the petals and leaves, with darker ink at overlaps and small quiet highlights on the upper petal planes.",
+    "silhouette": "Preserve the tall, narrow plant profile and the open gaps that make it read as a peony from a distance."
+  },
+  "preserve": [
+    "Two textures only: a lower half and an upper half.",
+    "Cut-out plant silhouette with empty transparency around the form.",
+    "Lower half stays predominantly green; upper half stays predominantly blossom-colored.",
+    "No added pot, stem base, or landscape context."
+  ],
+  "avoid": [
+    "Visible repeating floral patterning.",
+    "Hard geometric petals or metallic-looking surfaces.",
+    "Any extra buds, leaves, or blossoms not implied by the original shape."
+  ],
+  "faces": {
+    "minecraft:block/peony_bottom": {
+      "part": "lower stem and leaf cluster",
+      "direction": "Only the lower half of a tall peony: a dense mass of dark green leafy stems filling the shape, with a few pale pink petal patches among the leaves. The stems run off the top edge into the upper half; there is no single large bloom and no ground.",
+      "alone": true
+    },
+    "minecraft:block/peony_top": {
+      "part": "upper blossom cluster",
+      "direction": "Only the upper half of a tall peony: a rounded crown of soft lilac-pink blossoms among green leaves, its stems running off the bottom edge into the lower half. No ground, soil or pot.",
+      "alone": true
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The exact botanical structure is simplified in-game, so the bloom can be interpreted as a stylized peony cluster rather than anatomically exact petals."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "9a88210a716a107c587e59dd8b33cc763461bfa531502efb9e2ddd86fd80fb3c",
+    "suggested_materials": [],
+    "generated": {
+      "family": "f617b09d96a69b974775be3dbff4764fd6d54f7767c4fa8844dab519b1f83f4d",
+      "materials": "775fe30ab48965955a57556ae62654eed960bb25eb0b207e5f33df86c1a26de3",
+      "identity": "7f0bce4162063d94125e91e47bf19703ac026675d943a9b6a9327531d1220c45",
+      "art_direction": "f8607dbd97b6a3e754ad6fb17d567e7ffddca55ae59612c1cdb5256772641c79",
+      "preserve": "341539db263b4b158e6d052aa9beed67d2305ad1dc016c6668b905794076d0d9",
+      "avoid": "d52d6c915cd97cce7efa46a9f58afcde692585423879ab448a34ec3e1e008e0e",
+      "faces": "c42c2565439f67ea1bab3a48fa61666f2d9820425aaf3ea60b79e7bfa5c102c2",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "8435828012d60db9c3190c89f80199cfd0ad73286370ab554f91ea706e3c4d48"
+    }
+  }
+}

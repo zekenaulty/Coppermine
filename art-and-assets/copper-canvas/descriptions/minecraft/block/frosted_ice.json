@@ -1,0 +1,69 @@
+{
+  "asset": "minecraft:block/frosted_ice",
+  "name": "Frosted Ice",
+  "family": "architecture.glass",
+  "materials": [
+    "ice",
+    "glass"
+  ],
+  "identity": "A translucent frosted ice block that gradually cracks more deeply across four animation stages. The sprite stays a mostly even square of ice with no frame, openings, or hardware; only the internal fracture pattern changes from sparse to dense.",
+  "art_direction": {
+    "composition": "Paint it as a flat, nearly uniform field of pale icy violet-blue with soft square pixel facets and faint cloudy streaks. Let the later stages introduce branching crack lines and brighter stressed patches, while keeping the block’s full-square silhouette clean and uninterrupted.",
+    "palette": "Cool lavender ice with pale blue highlights, soft periwinkle midtones, and slightly brighter frosty stress marks in the cracked stages.",
+    "details": "Stage 0 is almost featureless apart from a few soft, blocky tonal patches. Stages 1 to 3 add progressively thicker webbing of icy fractures, with the final stage carrying the widest, most central crack network and the brightest pale-blue stress lines.",
+    "character": "Fragile, cold, and quietly luminous, like ice that is slowly whitening from the inside as it nears collapse.",
+    "surface": "Keep the texture evenly lit and flat, with only small internal tonal shifts; the animation should read through the crack pattern rather than through strong shading.",
+    "fracture_progression": "Each stage should feel like a more advanced version of the same ice, not a new design: first hints, then connected cracks, then a broad fractured lattice."
+  },
+  "preserve": [
+    "Single square ice block silhouette with full-frame coverage.",
+    "No openings, borders, fittings, or separate parts.",
+    "Four distinct crack stages that escalate from nearly clear to heavily fractured."
+  ],
+  "avoid": [
+    "Do not add a visible container, frame, or metal edging.",
+    "Do not introduce stars, snowflakes, or decorative motifs.",
+    "Do not make the block opaque stone or clouded glass; it must still read as ice."
+  ],
+  "faces": {
+    "minecraft:block/frosted_ice_0": {
+      "part": "base ice stage",
+      "direction": "A mostly uniform icy field with only a few soft square patches of slightly different tone and no obvious fracture network."
+    },
+    "minecraft:block/frosted_ice_1": {
+      "part": "early crack stage",
+      "direction": "The same pale ice surface with a first small cluster of light blue stress lines near the center, still leaving most of the block quiet."
+    },
+    "minecraft:block/frosted_ice_2": {
+      "part": "mid crack stage",
+      "direction": "A stronger central fracture pattern with several branching pale-blue lines spreading outward through the ice, balanced by larger calm areas."
+    },
+    "minecraft:block/frosted_ice_3": {
+      "part": "late crack stage",
+      "direction": "The most broken stage, with the widest and most visible icy crack lattice crossing the square and bright stress patches around it."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "354c61585138720efc145d2ae25e6ca0edf44a31c0520753890681caa0e3fd7c",
+    "suggested_materials": [
+      "frosted_ice"
+    ],
+    "generated": {
+      "family": "cc20a6dcfbb432f6504c36539d8bfe6c7d03d23ca59cd7e1058c89ab0bcef9ae",
+      "materials": "6dba3e9611145d37f2d3e7256dc093f15b360f69d33f51f206499dae3a49a815",
+      "identity": "48a874a18f3b9695422663d6e938f62eab474e18ade285a2535db6b04cdbce8d",
+      "art_direction": "cf107fc8ba90c8770c359167602ab5dd05b40bed2e117c6f5d91e504d3c32931",
+      "preserve": "047f14e9674e037bab6edb68ef4a7997d26fe79e3209230267e75ace5708f96c",
+      "avoid": "9f65f4cd9e0b9e1505bacbf8cdc5d4d8c0f4b325b6ecdb7791c71cd2ff9053aa",
+      "faces": "196292fc4c658689d37306858ea6bd2778a209268c36977c6010ca2468dd34da",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

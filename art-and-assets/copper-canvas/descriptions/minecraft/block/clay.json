@@ -1,0 +1,55 @@
+{
+  "asset": "minecraft:block/clay",
+  "name": "Clay",
+  "family": "terrain.soil",
+  "materials": [
+    "fired_clay"
+  ],
+  "identity": "A full clay block used as a terrain cube, shown as a flat stone-like mass with no seams, hardware, or openings. Its silhouette is a plain solid block and the same clay surface continues across the visible face for easy recognition in a stack.",
+  "art_direction": {
+    "composition": "Keep the texture as an even repeating field of compact clay plates and soft angular lumps, with subtle blocky variation but no distinct feature or border. The surface should read as dense, dry earth-clay with quiet planar shading and minimal contrast.",
+    "palette": "Muted bluish grey with pale lavender and cool slate notes, lightly variegated and matte. The overall value stays near mid-light, with only gentle shifts between adjacent clay fragments.",
+    "details": "Use soft-edged shard shapes and faint clay seams to suggest compressed earth baked smooth, with small darker recesses between platelets. Let the texture feel hand-painted and slightly mineral, but never cracked, wet, or ornamental.",
+    "character": "Calm, utilitarian, and naturally subdued, like a compacted block of kiln-dried clay in a clockwork world.",
+    "readability": "Preserve a uniform, non-directional repeat so the block tiles cleanly without a visible motif or landmark.",
+    "surface_treatment": "Keep the texture matte and softly mottled, with only modest pigment drift and no glossy highlights."
+  },
+  "preserve": [
+    "A plain full cube of clay with no openings, joints, hardware, or markings.",
+    "The quiet low-contrast, slightly mottled look of the clay surface.",
+    "The block should remain instantly readable as a simple clay terrain block when repeated."
+  ],
+  "avoid": [
+    "Do not add cracks, bricks, seams, decorative stamping, or embedded stones.",
+    "Do not introduce any directional grain, border, or centered emblem."
+  ],
+  "faces": {
+    "minecraft:block/clay": {
+      "part": "single block face",
+      "direction": "An even clay surface made of soft rectangular patches and subtle mineral flecks, with no hole, inset, or edge feature; paint it as a quiet tiled field that continues seamlessly."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "4ab76068b39ec0fd3cd05b1fafe0fd0d65168e81e0d8ff1074a1df450904ac6b",
+    "suggested_materials": [
+      "clay"
+    ],
+    "generated": {
+      "family": "117ed0fb8f54d5f97e062c0ec44acddb84a4f9d2d3d0f55b84d130f6113f814e",
+      "materials": "f3f163973ee992972bdcbaca26f3e2b9fc2176e66498d13dbaba595bee65016b",
+      "identity": "e8d6ad9014275cb6958165cafe305e7abd74a14ed80752fd8119d82741b4be45",
+      "art_direction": "afb35f96152123a1aa5de6d2707361404984c8bb7619611b861fdbe2011fa56f",
+      "preserve": "140508170e4b21eea5272531b1e7c0961f0384e387c29c983a68dd4b4bb634f1",
+      "avoid": "f14d5881e21bef41a3a52fdf47bacabbd4cff4a7937ea3c975994e5ec85f4deb",
+      "faces": "15ae12d31b93ec7adb29da6ea6c8e7e7e5c2da95e4bff63fbd9fdcb3d5ab72ff",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

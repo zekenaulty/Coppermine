@@ -1,0 +1,59 @@
+{
+  "asset": "coppermine:item/flintlock/core_steel",
+  "name": "Core Steel",
+  "family": "items.materials",
+  "materials": [
+    "iron",
+    "andesite_alloy"
+  ],
+  "identity": "A small square core-steel insert or component for a flintlock, shown as a single isolated metal piece with no visible opening or moving parts. It reads as a compact inset plate with one tiny highlighted corner detail near the upper-right area.",
+  "art_direction": {
+    "composition": "Paint it as a tiny, self-contained steel part floating in a field of transparency, with the visible mass concentrated into a compact square form. Keep the silhouette minimal and mechanical, relying on the single corner accent to suggest a manufactured fitting.",
+    "palette": "Cool graphite grey with pale alloy highlights and a restrained, slightly blue metallic cast. Use one brighter face and one darker face for a subtle forged-steel read.",
+    "details": "The sprite is almost entirely transparent, with only a small square metal patch placed near the upper-right quadrant. That patch should look like a flat steel cap or core segment with crisp edges and a slight tonal step rather than any engraved symbol.",
+    "character": "Precise, austere, and utilitarian, like a spare internal part from a clockwork weapon. It should feel engineered and unadorned, with no decorative flourish.",
+    "transparency": "Leave the rest of the canvas empty and transparent, preserving the object's tiny footprint and isolated placement.",
+    "metal_finish": "Give the visible square a clean, machined edge and a modest worn sheen, not a polished gem-like shine."
+  },
+  "preserve": [
+    "Single small square element positioned near the upper-right area of the 16x16 sprite.",
+    "All other pixels remain transparent; no extra parts, handles, seams, or markings.",
+    "The object must remain a compact, isolated core-steel component with no change to its overall tiny silhouette."
+  ],
+  "avoid": [
+    "Adding any new openings, vents, screws, straps, or decorative motifs.",
+    "Filling the canvas with a larger object or background shape.",
+    "Turning the visible square into a full block, icon frame, or patterned emblem."
+  ],
+  "faces": {
+    "coppermine:item/flintlock/core_steel": {
+      "part": "the tiny upper-right steel piece",
+      "direction": "front-facing sprite detail"
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "Whether the tiny visible square is meant as a highlight, inset, or the entire rendered part is unclear from the source sprite."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "60381ae846e30fa16e4eaaa61f636a3169839b99cf5c3f9342fb0138b0523a67",
+    "suggested_materials": [
+      "steel"
+    ],
+    "generated": {
+      "family": "e88d53dd0f2c744db39f1e1f78b4f431256ef1acdae1b6a531a5ed8beca21e29",
+      "materials": "532011347486758a892b74f17f00dddc2c4f1b1d62e70d1899d34f61bfa848d5",
+      "identity": "6636cff35e8d735df35141293b4c6e0f34dafa8b4fafe5791f96c985f291c59f",
+      "art_direction": "2e785be35e324b365a410c3b018ed07ab964898c566211fe7376ec1d450e45b9",
+      "preserve": "7338a5678ff5b09b767846a8f4ab8ea8d0683ba387945d2ff7ff81e792a4159f",
+      "avoid": "dbb7d2d73feb2502edc4b10bec542e7beb52d17a6902798ae72d2ebb85edfd2a",
+      "faces": "44025770748ce5cb5d892abf663813ab027c8be3588fbfb600ba16ae68b45dd7",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "c69bc539b7fc7f68a45db1adfab51ac15af3e5bde4a375ee05a4d8bc2a2772ac"
+    }
+  }
+}

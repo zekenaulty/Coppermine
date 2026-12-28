@@ -1,0 +1,54 @@
+{
+  "asset": "create:block/content_observer_inner_powered",
+  "name": "Content Observer Inner Powered",
+  "family": "mechanisms.redstone",
+  "materials": [
+    "gold",
+    "copper"
+  ],
+  "identity": "A powered Create content observer inner face: a simple square inset with a bright central field and a narrow warm border, read as the lit interior component of the observer block. It has no openings or moving parts shown, just the enclosed inner panel silhouette.",
+  "art_direction": {
+    "composition": "Paint it as a flat, straight-on component with a strong central glow-like plane framed by a slim beveled rim. Keep the shape perfectly square and centered, with the border reading as a mechanical frame around the active interior.",
+    "palette": "Hot magenta-pink core with a buttery gold border and warmer orange-peach edging, using small tonal shifts rather than many colors. The overall effect should be vivid, powered, and slightly luminous without spilling beyond the square.",
+    "details": "The sprite is almost entirely a smooth bright inner field, with a consistent narrow frame around all four edges and subtle darker corners where the rim turns. Any texture should be restrained and even, so the face remains clean, readable, and distinctly powered.",
+    "character": "Compact, energized, and slightly synthetic, like an active sensor window or power core tucked inside a machine. It should feel precise rather than ornate.",
+    "lighting": "Keep the center as the brightest zone and let the border step down gently in value, with no halo outside the square.",
+    "edge_treatment": "Use crisp inked contours and soft faceted shading only at the rim corners, preserving the flat atlas look."
+  },
+  "preserve": [
+    "One 16x16 square sprite with a centered inset field and a continuous frame on all four sides.",
+    "The powered inner-observer read: bright center, warmer border, no openings, no extra components.",
+    "Clean straight-on orthographic layout with the object filling the canvas."
+  ],
+  "avoid": [
+    "Do not add bolts, hinges, vents, arrows, text, or any mechanical detail not present in the sprite.",
+    "Do not introduce perspective, background, or glow extending beyond the square."
+  ],
+  "faces": {
+    "create:block/content_observer_inner_powered": {
+      "part": "The entire inner powered face: a square central panel with a narrow surrounding rim.",
+      "direction": "Paint the central field as a saturated active surface, and the edge band as the frame around that powered interior; the corners should read as slightly deeper rim material."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "366c8ca04915794e9e18143602f52a2d15f71a6512a1a44d203907b13231a483",
+    "suggested_materials": [],
+    "generated": {
+      "family": "7c055a1d8651cc24599ef889ba5934f9b584e8524a14e478f0828d4ecde09d06",
+      "materials": "aeaf15053822b5f17e85fe2bd397094a22220bfe115c027660c7161d7cd622c3",
+      "identity": "aa1d6b389b7b1437312521d0961477efb95f28f2b759b4b2d78a666434103f3c",
+      "art_direction": "4d1cbb5bdffd5a5dfc142f3c90c89c7827dc1f3156c1f463b97628cdbeb30288",
+      "preserve": "955d956de197dc1404a63d65692fd85193e1b5b99ea7899d81fd30033baed478",
+      "avoid": "b5d6ea92ed2deda966ff4042b3c692f9717a78e1f1f6e49f8bbbcbc05a7984fb",
+      "faces": "3df15e5c44f1abc83e999476be53be92956c911f2568335194cbd20bdeccc6bd",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

@@ -1,0 +1,60 @@
+{
+  "asset": "create:block/seat/side_lime",
+  "name": "Side Lime",
+  "family": "architecture.furnishing",
+  "materials": [
+    "wool",
+    "honey_oak",
+    "stone"
+  ],
+  "identity": "A low side panel or seat-side cushion piece for a Create-style seat, shown as a simple horizontal band with a thick green upholstered upper section and a narrow wood-toned lower strip with small grey end caps.",
+  "art_direction": {
+    "composition": "Keep the sprite as a flat horizontal slab: a broad lime-green cushioned body above, a thin warm wooden strip below, and tiny pale corner blocks at the far left and right ends.",
+    "palette": "Bright lime green over muted honey-brown wood, with small neutral grey accents and subdued shadowing to keep the shape readable.",
+    "details": "The upper area should read as felted upholstery with blocky stitched shading and a few darker folds, while the lower band stays smoother and wood-grained. Leave the full upper half of the canvas empty/transparent, matching the original alpha fill, so only the lower seat side is visible.",
+    "character": "Cheerful and sturdy, like a padded workshop seat edge made to feel practical rather than plush.",
+    "shape_language": "Preserve the long low silhouette and the small raised end blocks, since they help the player read the part as a side-facing seat component.",
+    "surface_treatment": "Use crisp but simple material transitions: woolly top, wooden base, and tiny stone-like end fittings with no extra hardware."
+  },
+  "preserve": [
+    "One continuous horizontal lower-body element occupying only the bottom portion of the sprite.",
+    "Green upholstered band across the full width above the base strip.",
+    "Small pale grey end caps at both outer ends of the lower band.",
+    "Transparent/empty upper portion of the texture.",
+    "No new openings, seams, buttons, handles, or decorative motifs."
+  ],
+  "avoid": [
+    "Do not turn the empty upper area into a filled background or pattern.",
+    "Do not add legs, straps, buttons, or a backrest.",
+    "Do not introduce perspective, scene elements, or any object other than the seat side itself."
+  ],
+  "faces": {
+    "create:block/seat/side_lime": {
+      "part": "seat side body",
+      "direction": "The lower region shows a lime-green cushioned band spanning the full width, with darker segmented shading suggesting padded sections and a soft upholstered face."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The exact in-game function of the piece is not visible from the sprite alone, so the brief treats it as a seat-side furnishing component."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "89b4cd0c15a887c0431f1043a7c383c982fe536a0130a20f037af0a6dbe96000",
+    "suggested_materials": [],
+    "generated": {
+      "family": "17837a35074f38e88a6859f21b9b105f5018f21b9c7dc14030f62dc2ee160480",
+      "materials": "1954e2e53ac4b5369428c96860cf8b7d149f69d8e12211ffc568d28592966a1d",
+      "identity": "a89ce010ee24108ada6e1f1debaaf623fe95dabf271e03c6866bd804a980eaea",
+      "art_direction": "062626b24ffaafc60a45d0922cd5e956c98ab60b0e173182e1379a6328fcc15f",
+      "preserve": "e2b40de08321ac67a6a4b3ca4fd08acef03b7f998a42891f73a5a4025fcfd5fd",
+      "avoid": "38842a8443d10a9d7e99a0920acb261a2d9dcf9dea9c99384fc16e75bb29ff73",
+      "faces": "647e7f432b8c77fa21b723d868f14a100eaffc0bc11aa46b47cc5cf1eae0bdf2",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "f4c7939d55a6940ba666b5d90941e048d29e2a711ac69322ef4cffdcfd5fb188"
+    }
+  }
+}

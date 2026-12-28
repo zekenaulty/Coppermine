@@ -1,0 +1,57 @@
+{
+  "asset": "coppermine:item/armor/boots/damper_3",
+  "name": "Damper 3",
+  "family": "items.wearables",
+  "materials": [
+    "fired_clay"
+  ],
+  "identity": "A pair of boots seen as a front-on wearable icon, with a very simple low boot silhouette and two pale side panels flanking a wide central upper. The sprite is mostly transparent around the object, and the shape is compact and symmetrical.",
+  "art_direction": {
+    "composition": "Keep the object as a flat front-view boot icon with a broad body and two narrow vertical side sections, leaving the rest transparent. Use a single smooth material treatment with only gentle edge emphasis and no added straps, seams or hardware.",
+    "palette": "Muted cream-yellow on a transparent field, with slight tonal variation to separate the central boot body from the side panels. Shadowing should stay minimal and graphic, with a warm pale finish rather than a heavy metallic look.",
+    "details": "The visible art is reduced to two pale rectangular side masses and a wider central upper, all aligned horizontally across the middle of the sprite. There are no openings, laces, buckles or decorative marks; the recognition comes from the boot-like front silhouette alone.",
+    "character": "Plain, utilitarian and slightly padded, like a simple workshop boot built for function rather than ornament. Keep it calm and understated, with the clean clarity of a small inventory icon.",
+    "edge_treatment": "Use crisp but soft-edged contouring so the boot reads clearly against transparency without introducing any inner patterning.",
+    "surface": "Let the surface feel like smooth fired clay or coated fabric, with very subtle shading only at the outer edges and lower corners."
+  },
+  "preserve": [
+    "Front-on wearable boot icon.",
+    "Symmetrical silhouette with a broad central body and two pale side sections.",
+    "Large transparent surrounding area.",
+    "No laces, straps, buckles, eyelets, soles or opening details visible on the sprite."
+  ],
+  "avoid": [
+    "Any added hardware or seams not present in the sprite.",
+    "Heavy texture, stitching, or repeating pattern.",
+    "Perspective, cast shadow, background, or frame."
+  ],
+  "faces": {
+    "coppermine:item/armor/boots/damper_3": {
+      "part": "The whole front-facing boot icon, including the central upper and the two side panels that define the silhouette.",
+      "direction": "Front view; paint the boot as a single flat inventory sprite with the side blocks kept pale and the middle kept slightly fuller in tone, all against transparency."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "Whether the pale side sections represent separate panels or highlights of the same boot body."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "89b1dd0db8cffc1693c4661d76310c8e31e440f7d985257b6d4de2776e456308",
+    "suggested_materials": [],
+    "generated": {
+      "family": "103f7b3004ce74de2560201db235fcfa4ff148c297e21cc9bf2ace145c284740",
+      "materials": "f3f163973ee992972bdcbaca26f3e2b9fc2176e66498d13dbaba595bee65016b",
+      "identity": "fc5a383a8ee2f00cbb73209a80136a9df3904adbdfa6d0da03d06cdfae4b4cb6",
+      "art_direction": "61dd0fc03855cb970504fa7865192e68630a6b03fee60be9afc0d8740c7aa480",
+      "preserve": "c4fdd4e4c17c6718d01527747cf3c8b76f32c2d0813686f0b1c8e40bbb3d8068",
+      "avoid": "ddc67ddf12cfdaba1f3f2c6fea344dfa434a7d38469d1640ab05173a2d94a83c",
+      "faces": "d768350544cf0776c543bfe46587abb74ceaa7c904375533f9a1eb87d636f473",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "890f5f7895e9478d48c9b0f39dd0c948de69a005476a6f9ec1ccb5add6ac53af"
+    }
+  }
+}

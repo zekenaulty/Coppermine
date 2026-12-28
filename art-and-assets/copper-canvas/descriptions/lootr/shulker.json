@@ -1,0 +1,58 @@
+{
+  "asset": "lootr:shulker",
+  "name": "Shulker",
+  "family": "creatures.monsters",
+  "materials": [
+    "chitin",
+    "skin",
+    "gold"
+  ],
+  "identity": "A shulker shell skin with a two-part body: a larger upper lid and a smaller lower base, both shown front-on in the unfolded creature layout. The lid sits above the base and the layer overlay belongs only to the shell surface, leaving the body shapes and openings exactly where the original places them.",
+  "art_direction": {
+    "composition": "A compact, boxy shell creature with the upper lid occupying most of the canvas and the lower base forming a shorter band beneath it. Keep the clear separation between lid and base, the squared silhouette, and the visible shell edges and panel seams that make the creature readable.",
+    "palette": "Muted mauves and plum purples with a few dusty rose notes, lifted by small warm yellow accents on the shell edges and tiny highlights. The overlay stays pale and airy, while the base tones remain deeper and slightly duskier for contrast.",
+    "details": "Paint the lid as a broad mauve shell with darker purple seams, soft angular shading, and a small bright eye mark near the upper area. Paint the base as a slimmer block with a central spiral-panel motif and a row of pale yellow edge highlights, keeping the underside and side folds distinct.",
+    "character": "Quiet, protective, and a little uncanny, like a living lacquered shell in twilight. The form should feel heavy and self-closing, with crisp panel geometry rather than organic softness.",
+    "surface": "Use chunky faceted shading and dark overlap lines, but keep the overall shell smooth and evenly lit.",
+    "overlay": "The white shulker overlay should only paint the decorative shell layer and leave empty pixels elsewhere."
+  },
+  "preserve": [
+    "Two-part shell body with a larger lid above a smaller base.",
+    "Front-on unfolded creature skin layout with the original part placement.",
+    "The visible seam and panel structure that distinguish lid from base.",
+    "The small bright eye mark on the upper shell area.",
+    "The spiral-like central motif on the lower base area."
+  ],
+  "avoid": [
+    "Adding extra limbs, mouths, vents, or openings.",
+    "Turning the shell into a chest, block, or plant.",
+    "Making the overlay cover areas outside the shell parts."
+  ],
+  "faces": {
+    "lootr:shulker": {
+      "part": "lid",
+      "direction": "A broad upper shell panel in layered mauve and plum, with darker seam lines, soft angular shading, and a small bright yellow eye mark set in the upper area; the surface reads as a closed armored cap rather than an open opening. By part: lid: The upper shell cap, painted as a large protective lid with mauve-purple plates, darker joints, and one small bright eye mark; base: The lower shell body, painted as a shorter matching base with a spiral center panel and pale yellow rim highlights."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "92a98e1dc8779b4f5e1145a10938fee1aa78d41e885143f1b9a35aa731d5753b",
+    "suggested_materials": [],
+    "generated": {
+      "family": "e5f8ce66c0d19993ab67e25ae679d3c9b92c2316490b7370b577fd016e8489f1",
+      "materials": "d1d5235f42ff53844612aa045e14c96e88a6d782ae06ac0612bb68a453030335",
+      "identity": "1b254d43dfb5c2ad106715a567b08ba8b25d1ad2a9f0401454325581eea361af",
+      "art_direction": "7781d96a1e3cf4d3e6378bac7f37d1c00c2261ef911c137cb2775ed4290a26e7",
+      "preserve": "187abe73f03469add0093ef21e2047c83a8e2bac24e2f8c8947444fdb57bfc44",
+      "avoid": "1b171f4c5f14aa4b58b6b9dcbfeb979ccfa65fd32c9ffac87463acbedd21c8c3",
+      "faces": "e96126aa90898996423a329fecc4a9f9fa11db335038280df647eec942115445",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

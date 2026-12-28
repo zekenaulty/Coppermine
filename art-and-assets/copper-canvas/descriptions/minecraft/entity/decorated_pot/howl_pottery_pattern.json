@@ -1,0 +1,59 @@
+{
+  "asset": "minecraft:entity/decorated_pot/howl_pottery_pattern",
+  "name": "Howl Pottery Pattern",
+  "family": "architecture.models",
+  "materials": [
+    "fired_clay"
+  ],
+  "identity": "A decorated pot side-pattern overlay showing a simple howling beast motif in dark clay tones. It is a single translucent pattern layer for the pot body, with no separate openings, lids or hardware.",
+  "art_direction": {
+    "composition": "A compact vertical emblem built from a broad central body shape and two darker leg-like strokes beneath it, framed by faint blocky clay bars near the top and bottom edges. The design should read as a painted pottery motif rather than a full scene, with the empty pixels left transparent.",
+    "palette": "Muted terracotta and brick-brown with a deeper umber silhouette, plus a few lighter clay accents at the upper and lower margins. Keep the contrast restrained and earthy, like pigment fired into the pot surface.",
+    "details": "The pattern is centered and symmetrical enough to read instantly on a pot side, with the strongest dark mass in the middle and softer brown fill around it. Preserve the transparent background and keep the motif flat, decorative and slightly worn-looking.",
+    "character": "Primitive, ceremonial and quietly bestial, like an old kiln-mark or clan emblem pressed into clay. It should feel hand-made and a little weathered, not glossy or ornate.",
+    "paint_handling": "Use chunky, brushy block shapes with softened edges and subtle tonal variation inside the clay fields.",
+    "readability": "Keep the beast silhouette bold enough to recognise at a glance when repeated around the pot."
+  },
+  "preserve": [
+    "Transparent background outside the motif.",
+    "Vertical decorated-pot side pattern layout.",
+    "Central howling beast emblem with darker body and leg shapes.",
+    "Faint lighter clay bands near the top and bottom edges."
+  ],
+  "avoid": [
+    "Adding any new pot geometry, rim, handles or openings.",
+    "Turning the motif into a full illustration or landscape.",
+    "Using bright colours or high gloss."
+  ],
+  "faces": {
+    "minecraft:entity/decorated_pot/howl_pottery_pattern": {
+      "part": "pot side pattern",
+      "direction": "A narrow vertical pottery emblem with a dark beast-shaped figure in the center, two sturdy lower strokes beneath it, and muted terracotta blocks framing the design above and below. The rest is transparent so the decorated pot base can show through around the motif."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The motif reads as a howling wolf or similar beast, but the exact species is intentionally stylised."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "2cd629802e0f93b50d038e01d5f8185daa5cd920f89695b5d589f76fdf11f3f7",
+    "suggested_materials": [
+      "clay_pigment"
+    ],
+    "generated": {
+      "family": "ce3c7fe53f8ce5a9de11a0c8a7cecc39a27d88fd447c072d6413db182e3b8857",
+      "materials": "f3f163973ee992972bdcbaca26f3e2b9fc2176e66498d13dbaba595bee65016b",
+      "identity": "65375160b5c99477e2c2d8c910f538a93390b0926de270bf0c107fab69167aba",
+      "art_direction": "d559c83adf842aa09cce5119d804ae1221e8c226cd9fe33fd384f402c52f0c03",
+      "preserve": "b0a3daeed7eb179be3d105f2b80290f33070e0af9df77c503f57ebfaea9e0900",
+      "avoid": "69e2f02c43bf0cdcca3321610a23fa82e50d3e489428e5f4142ff95b76dba016",
+      "faces": "2aef3ede196a10151b268ba80b4cc7233c621ed4ffff65cc2a112fdf1be3de32",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "861d3858c0e4758aad592fd39801d036b343256a10897b8b7761835d627124f8"
+    }
+  }
+}

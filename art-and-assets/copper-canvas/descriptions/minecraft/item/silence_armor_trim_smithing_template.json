@@ -1,0 +1,59 @@
+{
+  "asset": "minecraft:item/silence_armor_trim_smithing_template",
+  "name": "Smithing Template",
+  "family": "items.materials",
+  "materials": [
+    "andesite_alloy",
+    "crystal"
+  ],
+  "identity": "A smithing template item, shown as a small dark metal-and-crystal voucher with a pointed, asymmetric silhouette and a bright cyan trim motif across its center. It has no visible text or functional openings, only the item’s decorative cut-in shape and layered face.",
+  "art_direction": {
+    "composition": "Front-on inventory icon with a chunky irregular outline, a darker body behind, and a bright diagonal trim emblem crossing the middle. Keep the overall compact, jagged silhouette and the contrast between the pale inset and the deep frame.",
+    "palette": "Charcoal grey, blue-black, and cyan ice-glow accents with a cool pale grey highlight. The look should feel mineral and technical, with the brightest color concentrated in the central emblem.",
+    "details": "Paint the body as a dark, faceted metal plate with a few sharp planes and a slightly lighter grey upper section. The center mark reads as a clean cyan crystalline inlay or stamp, surrounded by deep shadowed edges.",
+    "character": "Precise, rare, and ceremonial, like a workshop pattern token meant to feel valuable rather than flashy.",
+    "shape_language": "Preserve the asymmetrical pointed form and the broad dark mass on the right side, with the bright accent crossing diagonally through the middle.",
+    "surface_treatment": "Use crisp inked edges, small faceted highlights, and two or three strong shadow shapes instead of smooth gradients."
+  },
+  "preserve": [
+    "Small inventory-item silhouette with a jagged, slightly vertical orientation.",
+    "Dark outer body with a brighter central cyan emblem.",
+    "A pale grey upper portion and deeper blue-black lower/right mass.",
+    "No added handles, holes, loops, or readable markings."
+  ],
+  "avoid": [
+    "Do not make it look like a book, card, gem, or weapon.",
+    "Do not add text, borders, or extra symbols beyond the observed central trim-like shape."
+  ],
+  "faces": {
+    "minecraft:item/silence_armor_trim_smithing_template": {
+      "part": "inventory icon",
+      "direction": "A compact, irregular template-shaped object with a dark charcoal body, a pale grey top mass, and a bright cyan diagonal emblem cutting across the center. The sprite shows no openings; the cyan area should read as a decorative inlaid trim mark rather than transparent glass. "
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The exact material read is ambiguous; it may be read as dark metal with a crystalline inlay rather than a fully metallic object."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "455d1798ba6f6dfac3a344b1389ab6816a5e36d98bd6fdad8786672bd04e28f7",
+    "suggested_materials": [
+      "obsidian"
+    ],
+    "generated": {
+      "family": "e88d53dd0f2c744db39f1e1f78b4f431256ef1acdae1b6a531a5ed8beca21e29",
+      "materials": "167fc2ff9849da64d2babd0bf42b986fbfeeadfe061cf60a93e456a80756f5c3",
+      "identity": "63658df28e13faf3f305675a2f26d89852fea7e81d5538fa761cbb3ddc5be9d6",
+      "art_direction": "9a46ad3aa845ddb04c58a66fbb0ccec6850e5c40e6dc8041c3eb2da881ce4d5e",
+      "preserve": "ebfb34b3f27e8a2bfbe9cdc9dbeb3220558807398a6e6d496414e90e9cd248ce",
+      "avoid": "e564a6ecac12d7f1bb6f3be34dc359cc0d91a1e41dfdd73b80c4cfbc85f624ec",
+      "faces": "8c26e3463eda2811c3f1f4067000bc05793c547e2503d2986e3dd106616a8154",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "74248e97fbfdf945fe2c31df9d4a2902e638ce6f24be3ce5b6056e789349f49c"
+    }
+  }
+}

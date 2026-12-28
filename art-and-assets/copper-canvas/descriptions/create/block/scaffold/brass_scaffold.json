@@ -1,0 +1,57 @@
+{
+  "asset": "create:block/scaffold/brass_scaffold",
+  "name": "Brass Scaffold",
+  "family": "machinery.create",
+  "materials": [
+    "brass"
+  ],
+  "identity": "A brass scaffold block made from a square outer frame with an open center. The same wraparound texture covers every side and the top, so the silhouette reads as a pale brass structural ring around a hollow middle.",
+  "art_direction": {
+    "composition": "Keep the block as a simple square scaffold frame with thick corner posts, horizontal crossbars, and a large square opening through the center. Preserve the flat, centered layout and the continuous frame feel across all drawn faces.",
+    "palette": "Warm brass gold with brighter highlights on exposed edges, muted brown-gold in the recessed joints, and a vivid magenta transparent placeholder for the open interior. The metal should feel polished but lightly worn, with only small shifts in tone to separate rails and supports.",
+    "details": "Paint the outer border as a sturdy brass beam with chunkier corners and narrower inner rails. Let the central opening stay fully clear/transparent, and use compact shaded bars to suggest the internal scaffold lattice without adding extra fittings.",
+    "character": "A precise, clockwork scaffold: light, engineered, and ornamental in its brass finish, but still obviously a buildable support piece. It should feel crisp and mechanical rather than heavy or industrial.",
+    "material_finish": "Use smooth brass planes with slight hand-worked irregularity and tiny wear on edges, not rough corrosion.",
+    "readability": "Keep the hollow center unmistakable and the frame geometry bold, so the object reads cleanly in-game at a glance."
+  },
+  "preserve": [
+    "Square scaffold frame surrounding a large central opening.",
+    "Continuous border geometry on the same texture for the outer sides and top.",
+    "Corner supports and horizontal members positioned exactly as shown.",
+    "Transparent/open center with no new solid insert or extra hardware."
+  ],
+  "avoid": [
+    "Adding straps, bolts, hinges, ladders, or other fittings not present in the sprite.",
+    "Turning the opening into a window, grate, or solid panel.",
+    "Making the frame cylindrical, ornate, or asymmetrically damaged."
+  ],
+  "faces": {
+    "create:block/scaffold/brass_scaffold": {
+      "part": "wraparound scaffold frame",
+      "direction": "A square brass border with thick corner posts and horizontal inner bars, framing a large magenta transparent center. The top band is a continuous brass cap, while the middle and lower bands show the same framed opening structure and narrow support rails."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "2673f53be3046c9be90a7e94b242dd03bff2b26376ab7876b439fdbc002fc6ea",
+    "suggested_materials": [
+      "none"
+    ],
+    "generated": {
+      "family": "61fc734af76956d332587ffa16d1e4a9541cfec0fa2f5eff9505e5b03370f584",
+      "materials": "8e17127ace5be44abcf90870ed40934c3e5f85ecca742b29004be4ab85bfca07",
+      "identity": "9349f7038715676e3b424e4cabc0aa125ce25ce73acc633a53294ec361c1c9d7",
+      "art_direction": "f87da64859e28cae5dd3e58c53ca03bae0036246b4b8697143d978500fbcdce0",
+      "preserve": "4b3c245a7fdd2b0488035c4bda9eb52e1f0eedca293bab1664242a9bfee700b4",
+      "avoid": "26c9553b3fc6e780315cff5b7ac452ab7fab9491f6bc92ae5742de6d0c8821d4",
+      "faces": "eda3ec35eb1174dbb3e1b6a9548f86230cb3e724f65ee97007d754139e98228f",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

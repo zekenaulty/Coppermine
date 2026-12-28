@@ -1,0 +1,59 @@
+{
+  "asset": "minecraft:entity/zombie/husk",
+  "name": "Husk",
+  "family": "creatures.monsters",
+  "materials": [
+    "organic",
+    "zombie_flesh",
+    "leather"
+  ],
+  "identity": "A husk, the desert-worn zombie variant: a tall humanoid undead figure with a square head, blocky torso, long arms and long legs. The skin is wrapped in pale sun-baked strips over a dark, decayed base, with the head top-knot and the face opening kept in the usual zombie placement.",
+  "art_direction": {
+    "composition": "Paint it as an emaciated undead body wrapped in frayed desert bandages and torn coverings, with darker rotten structure still visible beneath. Keep the silhouette lean and ragged, and let the wrappings read as dry, sun-bleached layers rather than cloth armor.",
+    "palette": "Dusty ochres, beige sand, faded tan, brown umber, and dull olive-grey flesh, with deeper shadow in the hollows and under overlaps. Use warm highlights on the sun-struck strips and keep the core tones muted and dry.",
+    "details": "Preserve the familiar zombie-faced head with the same eye and mouth placement, the squared torso, and the long dangling limbs. The wrappings should break into irregular strips and patches around the body, especially across the torso, limbs, and crown, with the face left readable and the figure unmistakably a husk.",
+    "character": "Sun-struck, mummified, and weathered, like an undead survivor dried out by desert heat. The look should feel brittle, aged, and hostile without adding gore.",
+    "shading": "Use bold, simple shadow masses under the brow, around the torso overlaps, and beneath the limbs, with only slight local highlights on the bandage ridges.",
+    "surface": "Give the wrappings a fibrous, worn texture with frayed edges and uneven staining, while the exposed flesh remains dry, dull, and mottled."
+  },
+  "preserve": [
+    "Humanoid zombie/husk silhouette with square head, torso, arms, and legs.",
+    "Standard zombie face placement and readable front expression.",
+    "Bandage-like wrapping across the body and head, with the same major coverage pattern the original uses.",
+    "Arms and legs remain long and separate, with no added gear or props."
+  ],
+  "avoid": [
+    "Adding weapons, clothing layers, belts, or armor pieces not present in the sprite.",
+    "Changing the creature into a skeleton, mummy, or fully clothed character.",
+    "Adding extra openings, markings, or accessories that alter the recognizable husk layout."
+  ],
+  "faces": {
+    "minecraft:entity/zombie/husk": {
+      "part": "head",
+      "direction": "A square head with a wrapped crown, dark eye sockets, and a sun-faded face banded in pale strips over dull brown-green undead flesh. By part: head: The head is the husk’s wrapped skull-like head, with dry bandages across the brow and crown and the zombie face still clearly readable beneath; left leg + right leg: The legs are thin, bandage-wrapped lower limbs with a dry, mummified look and darker worn shading toward the feet; body: The body is a narrow, desiccated torso swathed in sun-bleached strips, with the wrappings layered over a dim rotten core; left arm + right arm: The arms are long undead arms with partial wrappings and exposed dull flesh, keeping a ragged, weathered, desert-dried appearance."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "df27b383a09c1d23f20e12722d4da147e08cfb748256e21d768fe58954030965",
+    "suggested_materials": [
+      "linen"
+    ],
+    "generated": {
+      "family": "e5f8ce66c0d19993ab67e25ae679d3c9b92c2316490b7370b577fd016e8489f1",
+      "materials": "4293cc9a9fd0aa3f2839c9248e53b1f8212263e5c3014c09182d0f106a88fe51",
+      "identity": "203fc4e1a6c25f2aa71470f5208e87246fa40bf1b351280ca7a59b3ff989b3cc",
+      "art_direction": "c47e035f98b48448c5e9c1aa9d3c871a67b9d81d8d6c8cd426d6bdfa54340a7e",
+      "preserve": "52f00c42e838ecddb3e5bf7c6a64433c69a77b2a250e32a363186729abc7a3ce",
+      "avoid": "60ec0ca67f6bd3cc5a1177045279e9ea8fa043d79d3d1e125f2b4474c5023c67",
+      "faces": "03a4b8ea1c5921ece775ae6f2fc169360964b36bedafc8a624e6f896fcbbacad",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

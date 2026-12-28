@@ -1,0 +1,72 @@
+{
+  "asset": "minecraft:block/spruce_door",
+  "name": "Spruce Door",
+  "family": "architecture.doors",
+  "materials": [
+    "honey_oak",
+    "forged_iron",
+    "glass"
+  ],
+  "identity": "A spruce hinged door made as a two-block leaf, with the lower half and upper half matching in width and wood panel rhythm. The item icon shows the same closed door silhouette front-on, with one small inset window opening near the upper section.",
+  "art_direction": {
+    "composition": "Paint it as a sturdy vertical plank door with broad boards, a heavy iron banding language and crisp panel divisions, keeping the two block halves aligned as one continuous leaf. Use strong dark overlaps at the seams and a few calm wood fields so the surface stays readable at a glance.",
+    "palette": "Deep spruce-brown wood, muted olive-brown midtones, cool graphite iron accents and a pale grey glass opening. Keep the contrast modest, with warm highlights on the wood grain and slightly brighter metal edges.",
+    "details": "The wood reads as vertical boards with darker joints, while the upper section includes the small clear inset pane framed by darker trim. Keep the plank rhythm and the hinge-side hardware placement consistent between the two halves and the item icon.",
+    "character": "Solid and practical, with a quiet frontier-workshop dignity rather than ornate carving. The grain should feel hand-finished and slightly worn where hands would push and pull.",
+    "surface_treatment": "Use long, straight grain strokes and a few blocky shadow shapes to suggest depth without adding new panels or decorations.",
+    "metal_fittings": "Render the straps and edge hardware as dark hammered iron accents with clean bevels, staying faithful to the original placement."
+  },
+  "preserve": [
+    "Two-block door leaf split into upper and lower textures.",
+    "Closed front-facing silhouette with wood boards running vertically.",
+    "Small upper window opening in the top half only.",
+    "Hinge-side fittings and edge bands remain in the original positions.",
+    "Item icon must read as the same door, not a new object."
+  ],
+  "avoid": [
+    "Adding extra windows, panels or cutouts.",
+    "Turning the inset window into a solid panel or relocating it.",
+    "Adding knobs, locks or hardware not shown by the sprite.",
+    "Changing the door into a double door or a different wood species silhouette."
+  ],
+  "faces": {
+    "minecraft:block/spruce_door_bottom": {
+      "part": "lower door half",
+      "direction": "Vertical spruce planks with darker joints, a few iron strap accents near the edges, and a solid closed lower panel with no opening.",
+      "linked": "minecraft:block/spruce_door_top"
+    },
+    "minecraft:block/spruce_door_top": {
+      "part": "upper door half",
+      "direction": "Vertical spruce planks continuing the same rhythm, with the small inset window opening near the upper section and dark framing around it."
+    },
+    "minecraft:item/spruce_door": {
+      "part": "inventory icon",
+      "direction": "Front-on closed door sprite with the same vertical board pattern, dark iron banding, and the upper window opening shown as a small pale clear inset."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The item icon is partially obscured by the atlas background, so the exact translucency of the window area is only lightly inferred."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "17b5e566033b65ba3bb0a251e41452150f8ecc0a1b89af0b59564d6e2c1d5e86",
+    "suggested_materials": [
+      "spruce"
+    ],
+    "generated": {
+      "family": "4ee92eea3ddf485778edf1ce562c585b4af38114afdbc3ef1c8fa80cc8d98868",
+      "materials": "b5d90d5e8f9d9e78bb17e1bfd7202f7660c712ffd102a56ca08f12e6e844440d",
+      "identity": "011084bfd7e24a399324791c49bb89610d78129a63ab07813d36cefa668b0d59",
+      "art_direction": "8ce1a589cfaea58530dd06bef23cc30294d39db0b2178935fe2842136c8b9f30",
+      "preserve": "2cad2021620d2fc5c1922cfec99d46fc8ef58720c5a0954e2384f04a320234b9",
+      "avoid": "6c4038d5a3612d1658e780a6d8073ca8a651e33f5018c870b92bb20a09e051a5",
+      "faces": "696eb193f25329a9abfd0c95831f8d3ea5228eb80fd9549149970699b1fb40b0",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "91da4c0a764a681a2744731bc810d35caf8b85c883a9360ac7ebcaa08181c19d"
+    }
+  }
+}

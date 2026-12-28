@@ -1,0 +1,56 @@
+{
+  "asset": "minecraft:item/iron_leggings",
+  "name": "Iron Leggings",
+  "family": "items.wearables",
+  "materials": [
+    "iron"
+  ],
+  "identity": "Iron leggings as a front-on inventory icon: a single pair of leg armor with two separated leg tubes joined by a broad waist panel, open at the crotch and lower cuffs, and shaped to read clearly as wearable greaves.",
+  "art_direction": {
+    "composition": "Keep the centered, symmetrical silhouette with a wide top band, a narrow inner gap, and two straight lower legs descending evenly. Preserve the flat front view and the simple blocky armor outline that players use to recognise leggings at a glance.",
+    "palette": "Use cool grey iron with soft graphite shadows, bright worn highlights on the top edges and outer corners, and slightly darker recesses inside the leg openings. A restrained, hand-painted metallic range should make the piece feel sturdy rather than glossy.",
+    "details": "Paint the waist as a broad armored plate with a slightly lighter central band and darker edge caps, then step the leg sections down in simple planar facets. Keep the inner crotch cut-out, the two vertical leg openings, and the blunt lower hems crisp and readable.",
+    "character": "Give it a forged, practical feel with minimal ornament, like compact field armor from a clockwork frontier. The finish should suggest use through subtle edge polish and tiny tonal shifts, not scratches or decoration.",
+    "shading": "Group shadows into a few bold shapes under the waist and along the inner leg faces, with lighter planes on the front-facing armor surfaces.",
+    "surface": "Use fine metallic texture only sparingly, letting broad clean planes dominate so the icon stays legible at small size."
+  },
+  "preserve": [
+    "Front-facing iron leggings silhouette.",
+    "Two separate leg tubes with the central inner gap open.",
+    "Broad waist section across the top.",
+    "Lower cuffs and side edges positioned exactly as the original draws them.",
+    "Single-item inventory icon readability and orientation."
+  ],
+  "avoid": [
+    "Adding straps, buckles, joints, or extra armor parts not present in the sprite.",
+    "Turning the icon into a 3D scene or adding perspective.",
+    "Decorative emblems, seams, or vents that would change the recognizable leggings shape."
+  ],
+  "faces": {
+    "minecraft:item/iron_leggings": {
+      "part": "inventory icon",
+      "direction": "A front-on pair of iron leggings with a broad upper waist band, two straight descending leg tubes, and a clear central cut-out between them; the metal is shown as layered grey planes with bright edge catches and darker inner recesses."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "5e07f260118ac8567e0b895f28c8993307c91d876ba1d4dfbeb77126f0a4d35e",
+    "suggested_materials": [],
+    "generated": {
+      "family": "103f7b3004ce74de2560201db235fcfa4ff148c297e21cc9bf2ace145c284740",
+      "materials": "856432cc663923a7e5e5abc4d782bd6060925d6329e1c77787faa31ba9388e6d",
+      "identity": "7a0282c198e66cdeea18d768c128496d82ca98a611b9b6a8ebeccbaf2709d914",
+      "art_direction": "c15f787334862db7e82c4745e6b2ddae553b3dffbaf524f05009137a70979c9a",
+      "preserve": "9b07f14eee026228d10089ae842f5acca4a7ed1870e633447195ede57b670b84",
+      "avoid": "ca2abc8fe694de4dd988f82adb9db5a2c143c236ab7199185a357db39f1d9e91",
+      "faces": "a2b53e29735f8f5923ec42ce51df03f2dd1c8a799a15ff4c2ab4751b88837b18",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

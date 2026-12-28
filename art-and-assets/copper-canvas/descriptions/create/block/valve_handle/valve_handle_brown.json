@@ -1,0 +1,62 @@
+{
+  "asset": "create:block/valve_handle/valve_handle_brown",
+  "name": "Valve Handle Brown",
+  "family": "machinery.create",
+  "materials": [
+    "honey_oak",
+    "andesite_alloy",
+    "forged_iron"
+  ],
+  "identity": "A small brown valve handle icon: a chunky horizontal wooden grip with a short central metal stem and a darker square socket/backplate behind it. It reads as a compact hand-crank part rather than a full wheel.",
+  "art_direction": {
+    "composition": "Front-on inventory sprite centered in the square, with the wooden handle spanning most of the width and the shaft rising from its middle into the rear square mount. Keep the silhouette crisp and blocky, with the handle’s ends squared and the backplate offset to one side to preserve the original read.",
+    "palette": "Warm brown wood against a cool grey-green metal stem and a darker brown mounting block, with modest contrast and no bright highlights beyond small worn edges.",
+    "details": "Paint the grip as a simple plank-like bar with subtle grain and darker end caps, while the stem is a narrow matte metal strip with a clean seam at the join. The rear mount should stay a flat dark square with a recessed centre, giving the handle a readable mechanical anchor.",
+    "character": "Sturdy, utilitarian, and slightly worn, like a well-used crank from a workshop machine.",
+    "material_emphasis": "Let the wood feel hand-finished and slightly polished on contact surfaces, while the metal remains restrained and practical rather than ornate.",
+    "readability": "Preserve the simple three-part hierarchy: wooden bar, central shaft, and square socket block."
+  },
+  "preserve": [
+    "Horizontal handle spanning most of the sprite",
+    "Short centered metal stem rising from the grip",
+    "Dark square socket/backplate behind the stem",
+    "Chunky, compact valve-handle silhouette"
+  ],
+  "avoid": [
+    "Adding extra knobs, spokes, or a circular wheel",
+    "Turning the socket into a visible pipe opening",
+    "Introducing straps, rivets, or decorative fittings not present in the sprite"
+  ],
+  "faces": {
+    "create:block/valve_handle/valve_handle_brown": {
+      "part": "handle and central mount",
+      "direction": "A horizontal brown wooden grip with a darker central band, a narrow grey metal stem attached near the middle, and a square dark mount offset behind it. The sprite also includes a small lower-left metal-and-wood segment that reads as the underside of the same handle assembly.",
+      "avoid": [
+        "Bevelled, raised or embossed edges and drop shadows on each rectangle: each rectangle in the guide is a flat strip of the handle's surface, painted flat to its edges like an unfolded box"
+      ]
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The backplate may be a slightly recessed square mount rather than a fully open socket."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "f207c9f130406c062547965c332de9796810b54a5c391c05694813b9bc7d844d",
+    "suggested_materials": [],
+    "generated": {
+      "family": "61fc734af76956d332587ffa16d1e4a9541cfec0fa2f5eff9505e5b03370f584",
+      "materials": "641b6fca55fb73ddd9be200e2a9a2441635ac0e2ced6015c72c598fc5c2e48a9",
+      "identity": "b759b36ff89ea3f919406b2e2fe7070a89df3655e6ca705d59169b8647f1740a",
+      "art_direction": "ced78157a605a5d4e50a12fc78e45e51bb5f3d3c641c8a83320966cc09d2ffad",
+      "preserve": "9898cee82bb51c2a2fac5d343cb987f029e8fcdbafe2a5672518e0f6fe854784",
+      "avoid": "0da6f3ef23d4c6c9a752add9c3e99cfa5834082c81a7c274b913ad21488b85d7",
+      "faces": "929adcf5196d4aa677c9f09bfcb9f526297ae2b7dd2fbb545f3fb70e55ef0c89",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "cea379b81f2fe4c79e73d20275aaf0bb1d7120a8d4b4314109a902d328cd95db"
+    }
+  }
+}

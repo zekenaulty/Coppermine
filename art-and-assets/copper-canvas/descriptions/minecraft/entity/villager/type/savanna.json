@@ -1,0 +1,57 @@
+{
+  "asset": "minecraft:entity/villager/type/savanna",
+  "name": "Savanna",
+  "family": "creatures.folk",
+  "materials": [
+    "skin",
+    "wool"
+  ],
+  "identity": "A savanna villager skin with a small brimless hat, dark face and torso, folded red arms, red robe, pale legs, and a separate head/upper-body layer worn over the base body.",
+  "art_direction": {
+    "composition": "Unfolded villager skin layout with the base body and limbs painted on the main skin, plus a separate overlayer for the hat and robe pieces. The silhouette stays compact and blocky, with the head, torso, arms and legs clearly separated in the standard villager arrangement.",
+    "palette": "Muted savanna browns and ochres on the body, with deep maroon-red cloth accents and pale beige-grey skin tones. The hat is olive-brown and weathered, keeping the overall look dry and sunbaked.",
+    "details": "Keep the folded arms as a strong red band across the front and continue the robe’s red cloth across the lower body. The hat remains a low, simple cap with only a small crown and brim, while the face and body stay plain and utilitarian.",
+    "character": "A practical, sun-hardened villager in warm dry tones, with a reserved, workmanlike presence and modest clothing.",
+    "form_shading": "Use gentle face-by-face shading to separate the villager’s head, torso, arms and legs without adding extra accessories or marks.",
+    "cloth_finish": "Paint the robe and hat as matte, slightly worn cloth with soft folds and no repeating motif."
+  },
+  "preserve": [
+    "Standard villager skin layout with separate head, torso, arms and legs.",
+    "Small savanna-style hat sitting on the head area.",
+    "Folded arms across the front of the torso.",
+    "Red robe and pale legs in the usual villager positions.",
+    "No added openings, tools, badges or facial markings beyond the original layout."
+  ],
+  "avoid": [
+    "Do not turn the hat into a wide brimmed cap or add ornaments.",
+    "Do not add pockets, belts, buttons or embroidery that are not present.",
+    "Do not alter the folded-arm pose or relocate any body part textures."
+  ],
+  "faces": {
+    "minecraft:entity/villager/type/savanna": {
+      "part": "hat",
+      "direction": "A small low cap with muted olive-brown cloth, lightly shaded and plain, sitting as a simple top piece with no extra trim. By part: hat: A small flat savanna hat, painted as muted olive-brown cloth with a simple low profile and soft worn shading; body: The torso and upper body are dark earthy brown cloth, plain and compact, with gentle shading around the edges; left leg + right leg: Both legs are pale beige-grey skin, smooth and simple with light creases at the joints; folded arms: The folded arms are deep maroon red sleeves crossing the front, forming a solid horizontal band; robe: The robe is a rich red cloth garment on the lower body, with darker folds and a slightly heavier hem; folded hands: The folded hands are a small brown-red clasped shape centered in front, tucked into the arm fold."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "eb9c6dcfb9be2c7e3e9e26d8aad89fde517374292d9d12a98aa775e8d2d78f05",
+    "suggested_materials": [],
+    "generated": {
+      "family": "8c6cfbe9005638c555a2ae2fb007d583396ec618959c09c5b9060d6dfcd3c63a",
+      "materials": "ce42275800ddcda28502188bfc80879d0e9df1e0283e4ed9b01486b38a843258",
+      "identity": "e96961184860e7b57e95515ca513f8a8d40eb928d1b36c4ba4e889d8639b01f0",
+      "art_direction": "90920756fa1a8187c3d206e306c8120f56b249bf88d0d25281a5e4fee06c1d75",
+      "preserve": "40aa9b2d4f7418cf485ec68010a220ddbb8f7d25decacf1802d0fefecddd41cc",
+      "avoid": "6f95e00ccaf34999e402ed03036b4b0637ec93a72d7db3577f4ec38b9d8f41a9",
+      "faces": "089e774d2cdf4da0150bce7cf76024b98ed033a026d1ee4cf56f5e33c8496578",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

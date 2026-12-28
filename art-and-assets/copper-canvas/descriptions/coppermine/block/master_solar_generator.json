@@ -1,0 +1,72 @@
+{
+  "asset": "coppermine:block/master_solar_generator",
+  "name": "Master Solar Generator",
+  "family": "machinery.coppermine",
+  "materials": [
+    "copper",
+    "forged_iron",
+    "andesite_alloy",
+    "glass"
+  ],
+  "identity": "A compact square solar generator block with a dark central panel on top, framed by a bright cyan rim, and a tall dark machine body on the sides. The top has a clear inactive version and a lit version that swaps the panel glow to brighter blue tones, while the silhouette stays the same.",
+  "art_direction": {
+    "composition": "Build it as a tidy square machine with a recessed central collector plate, cross-braced top panel, and a low, stacked industrial body beneath. Keep the edges crisp and mechanical, with the glowing state only changing the top panel’s light and colour.",
+    "palette": "Cool graphite body, pale alloy braces, cyan copper-trimmed rim, and deep blue solar glazing with a brighter electric blue lit state.",
+    "details": "The side texture is mostly a dark machine casing with a clean cyan band near the top and a warm copper-red strip lower down, suggesting a power module rather than a windowed appliance. The top textures show a framed square grid with a diagonal brace and four darker corner fields, with the lit version turning the inner panes brighter and more luminous.",
+    "character": "A practical frontier power device, sturdy and engineered, with a restrained high-tech glow when charged.",
+    "state_change": "Make the lit top feel energized through brighter blue glassy planes and stronger highlights, not by adding new shapes or a halo.",
+    "surface_finish": "Use worn contact sheen on the rim and brace edges, but keep the broad planes flat and readable."
+  },
+  "preserve": [
+    "Square block form with identical top silhouette in both states.",
+    "Bright cyan rim around the top edge.",
+    "Central crossed/grid solar panel layout on the top.",
+    "Dark vertical side casing with the same banding and proportions.",
+    "No added ports, vents, handles, or openings."
+  ],
+  "avoid": [
+    "Perspective or scene-like lighting.",
+    "Extra decals, labels, or mechanical fittings not present in the sprite.",
+    "Glow spilling outside the block outline."
+  ],
+  "faces": {
+    "coppermine:block/power/master_solar_generator_side": {
+      "part": "The side casing of the generator body, painted as a dark graphite machine wall with a pale cyan band near the top, a warm red-brown power strip below, and slim lighter edge accents at the corners.",
+      "direction": "Side face; show the solid machine wall and the horizontal trim bands exactly where they sit, with no openings or windows."
+    },
+    "coppermine:block/power/master_solar_generator_top": {
+      "part": "The inactive top collector, showing a bright cyan perimeter frame around a deep blue square panel divided by pale crossbars and a diagonal brace, with four darker corner panes.",
+      "direction": "Top face; paint the flat solar grid and braces as separate physical strips and panes, keeping the center dark and unlit."
+    },
+    "coppermine:block/power/master_solar_generator_top_lit": {
+      "part": "The powered top collector, with the same cyan frame and grid layout but brighter cobalt and electric-blue panes, a stronger diagonal highlight, and a more radiant central panel.",
+      "direction": "Top face in the lit state; keep the same brace positions and panel layout, only raising the brightness and saturation of the collector surfaces."
+    }
+  },
+  "shared": [
+    "coppermine:block/power/power_base",
+    "coppermine:block/power/power_trim"
+  ],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "77bfdf8ceaae1549cb26d099420904122c00d780f63760b0154823205f125779",
+    "suggested_materials": [
+      "tinted solar glass"
+    ],
+    "generated": {
+      "family": "da35141abd735555f698d6fca75fff7fe2615fcd730cae3d5114a3c84e6b8473",
+      "materials": "77fee8be2c9c0365460fc4ae08543186f4ebc99324944b5bf75fd6a8f55ba111",
+      "identity": "bd9665725c79600dd5053695ba3e3b1df884ec3e925ac142ce828353c59d3f26",
+      "art_direction": "f5fbe2fb51c62b0448dec7d2591f1d7fdff78f630d98201c3b8454e2a2dcb245",
+      "preserve": "1f1b9b4aea1651cdbae1941f6d3e90f4aed7450defdc8a8368939a4b1d296140",
+      "avoid": "bcf21492bc8ddd6ae776107b774aa5dfd659eaa723edf1b42cd263b0ea5d3161",
+      "faces": "a783a0f7472f877a271d834a162fdaf537d10e10f45b7640549cd2d8044a5ca2",
+      "shared": "780e79eb21ae5460f490d4c6f18ba40b79951dbcfaa1d5998b181dc9367bc440",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

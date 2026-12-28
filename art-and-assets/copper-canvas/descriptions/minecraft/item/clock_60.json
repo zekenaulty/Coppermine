@@ -1,0 +1,60 @@
+{
+  "asset": "minecraft:item/clock_60",
+  "name": "Clock 60",
+  "family": "items.goods",
+  "materials": [
+    "gold",
+    "brass",
+    "glass"
+  ],
+  "identity": "An inventory clock icon: a round brass-and-gold watchface with a tan outer rim, a blue clock field, and a dark hand/indicator inside. It is centered, circular, and readable at a glance as a timepiece.",
+  "art_direction": {
+    "composition": "Paint it as a compact circular medallion with a bright golden body, a slightly darker brass rim, and a clear pale face inset inside. Keep the interior split into a blue field and a darker moving indicator, with the whole icon filling a square sprite and no extra hardware.",
+    "palette": "Warm gold and brass against a saturated blue face, with a small near-black indicator and a few pale highlights. Keep the colors bold, clean, and jewel-like, with only limited shading.",
+    "details": "Use chunky, smooth contours and small faceted highlights to suggest polished metal, while preserving the simple watch silhouette. The rim should read as a continuous ring, and the face should stay flat enough to remain legible as a clock icon.",
+    "character": "A bright, mechanical pocket-clock charm with a crisp, adventurous feel, as if made for a clockwork atlas.",
+    "lighting": "Keep the face evenly lit with only small local shadows; let the gold read through contrast rather than heavy gradients.",
+    "surface": "Add subtle worn shine on the rim and a soft glassy sheen over the clock face, without turning it into a realistic watch illustration."
+  },
+  "preserve": [
+    "Circular clock silhouette.",
+    "Tan/gold outer rim around the face.",
+    "Blue clock field occupying most of the center.",
+    "Dark hand/indicator shape inside the face.",
+    "Centered inventory icon layout with transparent background."
+  ],
+  "avoid": [
+    "Extra numbers, ticks, or labels not present in the sprite.",
+    "Adding knobs, chains, or a watch case that changes the silhouette.",
+    "Turning the icon into a full scene or background image."
+  ],
+  "faces": {
+    "minecraft:item/clock_60": {
+      "part": "entire icon",
+      "direction": "A round brass-and-gold clock medallion with a pale rim, a blue interior face, and a dark rectangular hand/indicator crossing the center-right area; the background remains transparent."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "d7be2fdeafed270b4909307799e6b56627d650d1ba0cfacae28145f082652cfd",
+    "suggested_materials": [
+      "transparent glass"
+    ],
+    "generated": {
+      "family": "8142ae713c28a08935652aaa62d5eb50946115cd67cc060f8a40bb7a3c0d728c",
+      "materials": "d7eae08785e757f20e421e18758adc015cbcb251269e7467d4e051465766b239",
+      "identity": "10fb495de236a0581ab764eceb3581f4ffa0a5462fafc92a89aa0502726752bc",
+      "art_direction": "1c6d4da347d7f94bcef4b88aecd279260fc6bd143fc4a7ca5a5adec9c9c0bbbc",
+      "preserve": "973daf72211ac47eeb9a7fe93f0dcf3bd7eff0be9af5bdb55a435af98ba8cf4e",
+      "avoid": "a5ab65d747d60fd565ea70e84d0b390dfb39cf40a29bbbb437c9bfda5252467c",
+      "faces": "5631428c7e6a45a59cf5317c9b39351d512e2238dd44512f31b15758a57532b4",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

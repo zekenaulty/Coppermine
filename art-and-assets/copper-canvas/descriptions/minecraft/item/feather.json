@@ -1,0 +1,57 @@
+{
+  "asset": "minecraft:item/feather",
+  "name": "Feather",
+  "family": "items.goods",
+  "materials": [
+    "organic"
+  ],
+  "identity": "A single feather item, angled from lower left to upper right, with a short central quill and a tapering vane of staggered barbs. It is a small inventory icon with transparent background and no extra parts.",
+  "art_direction": {
+    "composition": "Keep the feather as one slim diagonal object with a compact base and a broader, broken-edged plume that narrows toward the tip. Paint the barbs as stepped overlapping segments so the silhouette stays crisp and readable at small size.",
+    "palette": "Pale grey-white feathering with soft cool grey shadows and a slightly darker stem, tinted to accept biome colour. Use quiet midtones and a few brighter highlights along the upper edge.",
+    "details": "The vane should read as layered feathers rather than a smooth ribbon, with the darker quill running through the lower half and the tip finishing in a small pointed tuft. Preserve the airy gaps and jagged edge rhythm that make it instantly recognisable as a feather.",
+    "character": "Light, clean and slightly downy, with a careful hand-painted feel rather than a soft blur. It should feel natural and delicate, but still bold enough to read clearly in-game.",
+    "edge_treatment": "Keep the outer edge irregular and feathered, with tiny stepped breaks between barbs instead of a smooth contour.",
+    "lighting": "Use gentle volume through restrained shadow shapes, avoiding heavy contrast so the item stays bright and lightweight."
+  },
+  "preserve": [
+    "Single feather item silhouette.",
+    "Diagonal orientation from lower left to upper right.",
+    "Short quill/base with a longer tapering plume.",
+    "Transparent background and no added attachments or markings."
+  ],
+  "avoid": [
+    "Extra stems, tassels or multiple feathers.",
+    "Any hard metal, wood or fabric fittings.",
+    "Symmetrical wings or a broad leaf-like shape."
+  ],
+  "faces": {
+    "minecraft:item/feather": {
+      "part": "entire feather icon",
+      "direction": "A slim diagonal feather with a pale grey-white plume, stepped barbs along both sides, and a slightly darker quill and base; the sprite is fully cut out with transparent empty space around it."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "4a6cc81a73ed1351c5c44278d1c463641f3a9a53306bc434e881ebcb343acc01",
+    "suggested_materials": [
+      "down"
+    ],
+    "generated": {
+      "family": "8142ae713c28a08935652aaa62d5eb50946115cd67cc060f8a40bb7a3c0d728c",
+      "materials": "2ad15e2361d7e15e21eea0c46223c7ed112e77afa6196affed26e0d8bd363dc7",
+      "identity": "0f31d8de300586cf391df763bb883d7b8b7758e8235355129183efe6a5ac71d0",
+      "art_direction": "8e705e932be1fcbca4d96defcc5d7618923f75c2ba0cd002f2eb064d6c3258f0",
+      "preserve": "1af426f46ffd23f0024696309d4e53ce6bdd58fa452d0b44682ed2923876d3d9",
+      "avoid": "d4ce4f64801963e4d7c0be33aecd968756e556a0759807539dd61a84a8bb0edb",
+      "faces": "8a695cc9d4751283f0917ff2b96c559f5c7fa73f3aa75406504666b548eee9d7",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

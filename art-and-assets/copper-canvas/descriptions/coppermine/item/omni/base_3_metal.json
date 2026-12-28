@@ -1,0 +1,59 @@
+{
+  "asset": "coppermine:item/omni/base_3_metal",
+  "name": "Base 3 Metal",
+  "family": "items.materials",
+  "materials": [
+    "iron",
+    "andesite_alloy"
+  ],
+  "identity": "A small metal base or blank metal component, shown as a simple diagonal cluster of a few square-ish metal pixels with transparent space around it.",
+  "art_direction": {
+    "composition": "Paint it as a tiny, isolated metal piece with a compact stepped silhouette and no extra fittings, using a pale core and cooler grey edges for a cut-out inventory icon feel.",
+    "palette": "Keep the metal in cool light greys with a slight green-grey cast and bright white highlights, against full transparency.",
+    "details": "The sprite shows two separated little metallic clusters, each formed from blocky diagonal squares with one brighter top pixel and softer grey lower pixels. Preserve the open empty space around them and the simple, utilitarian read of a crafted metal part.",
+    "character": "Plain, engineered, and slightly unfinished, like a small stock metal sample for a workshop system.",
+    "shape": "Keep the two clusters in the same diagonal arrangement and scale, with crisp square pixels and no added ornament.",
+    "finish": "Use subtle facet shading and a faint worn gleam, but keep the overall look matte and functional."
+  },
+  "preserve": [
+    "Two separate metal clusters arranged diagonally across the canvas.",
+    "Transparent background with no framing or added object body.",
+    "Small blocky square pixels and the bright upper highlight on each cluster."
+  ],
+  "avoid": [
+    "Any extra tools, bolts, handles, or container shape.",
+    "A single continuous bar or gem-like faceting.",
+    "Text, borders, shadows beyond the object, or background color fill."
+  ],
+  "faces": {
+    "coppermine:item/omni/base_3_metal": {
+      "part": "front",
+      "direction": "upper tiny metal cluster"
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "Whether this represents a generic base component, a crafting ingredient, or an atlas element rather than a standalone item."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "e915dd5d398d75550c7b8b08de7f09f1090f29961a50e2028ff908bebf09f48b",
+    "suggested_materials": [
+      "pale steel"
+    ],
+    "generated": {
+      "family": "e88d53dd0f2c744db39f1e1f78b4f431256ef1acdae1b6a531a5ed8beca21e29",
+      "materials": "532011347486758a892b74f17f00dddc2c4f1b1d62e70d1899d34f61bfa848d5",
+      "identity": "1f1be22ec4e2c51777bece8a27940a4999556508013a16944226e0d0d254e582",
+      "art_direction": "a941e8404962a4ecb413e94b7fd37b88b08e3399cf117b94d139196bd2c7d474",
+      "preserve": "7e6f2303447d4bbe756660b678ae49f4ca4e7e901d8eb0f4c9dde301680c9ef3",
+      "avoid": "d9f5988a95c7f1564636581ac7d5d0d4c86abf896821dcdffe77518facc832c3",
+      "faces": "a221f7ca1f4fa7230cf172e9d620aaeee5954e445df076c884e166449d63877f",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "82b4357db6e85f1e5fd2d2a349d606a4b62b03dcf7431812303c338994ae00be"
+    }
+  }
+}

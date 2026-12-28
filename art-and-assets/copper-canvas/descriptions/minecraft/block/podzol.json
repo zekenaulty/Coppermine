@@ -1,0 +1,80 @@
+{
+  "asset": "minecraft:block/podzol",
+  "name": "Podzol",
+  "family": "terrain.soil",
+  "materials": [
+    "soil",
+    "organic"
+  ],
+  "identity": "A podzol ground block with a dark organic surface layer over dirt and a dirt-like side that reveals the soil beneath. The top face reads as a forest-floor patch with mottled brown litter, while the side face shows a shallow greenish-brown mantle above the earth.",
+  "art_direction": {
+    "composition": "Keep the block’s simple square silhouette and the clear separation between the darker top skin and the brown earth on the side. The top should feel like a thin natural blanket laid over the dirt rather than a raised crust.",
+    "palette": "Deep umber, bark brown and olive-brown on top; warm medium browns and muted sienna on the sides, with a few cool grey pebbly flecks. Overall it should stay earthy and subdued, with the top noticeably darker than plain dirt.",
+    "details": "The top sprite is a dense, irregular patchwork of dark brown soil and decomposed organic matter with soft mossy olive notes, broken into chunky pixel facets. The side sprite is mostly earthy brown dirt with a darker upper band and scattered grey stones, no roots or openings.",
+    "character": "Quiet, damp woodland earth with a slightly shadowed, fertile feel; natural but not grassy. It should look like a block collected from under trees, heavy with leaf litter and humus.",
+    "surface_rhythm": "Use uneven blotches and soft-edged patches rather than stripes, so the top reads as mixed organic debris spread across soil.",
+    "material_separation": "Make the side feel more like compact earth than the top, with only a thin darker layer near the upper edge."
+  },
+  "preserve": [
+    "Square terrain block silhouette.",
+    "Top face darker than the side and clearly distinct from plain dirt.",
+    "Side face remains a dirt/soil wall with no added openings, roots, or hardware."
+  ],
+  "avoid": [
+    "Do not turn the top into grass, moss, or a leafy carpet with visible stems.",
+    "Do not add logs, roots, stones as large landmarks, or any decorative border between top and side."
+  ],
+  "faces": {
+    "minecraft:block/podzol_side": {
+      "part": "side soil wall",
+      "direction": "A compact dirt face with a darker earthy band along the top edge, mottled medium-brown ground below, and a few tiny grey pebble flecks; no openings or separate parts.",
+      "kind": "guided",
+      "wrap": "x",
+      "avoid": [
+        "A repeated band or stripes down the face: one crust band only, along the top edge as in the guide, with soil below it"
+      ]
+    },
+    "minecraft:block/podzol_top": {
+      "part": "top humus layer",
+      "direction": "A dark mottled forest-floor surface of brown earth and decomposed organic matter, broken into irregular patches of olive-brown, umber, and muted gold-brown with no single repeated motif.",
+      "avoid": [
+        "A dirt band, an earth wall or a side view: this is the top seen from above, podzol edge to edge",
+        "Horizontal bands or stripes, or a lighter or darker strip along any edge: the game turns this face at random, so any band shows as a zigzag"
+      ],
+      "alone": true,
+      "individual": true,
+      "preserve": [
+        "Podzol seen from directly above, the same mottled brown litter of needles and leaf scraps edge to edge, with no band, edge or soil wall"
+      ]
+    }
+  },
+  "shared": [
+    "minecraft:block/dirt",
+    "minecraft:block/grass_block_snow",
+    "minecraft:block/grass_block_top"
+  ],
+  "uncertain": [
+    "The exact biological mix in the top layer is ambiguous; treat it as woodland humus and podzol-like organic debris rather than a specific plant species."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "2151bac315aed867a76931e2eec4a199c1504d8db08cca57821728e15113b98b",
+    "suggested_materials": [
+      "humus"
+    ],
+    "generated": {
+      "family": "117ed0fb8f54d5f97e062c0ec44acddb84a4f9d2d3d0f55b84d130f6113f814e",
+      "materials": "1e12b0c3e1eb049513d2172de234d879f6638c17bf97508e73b5fe33b2797ddf",
+      "identity": "76118ea4e002e9cc6dca20c114e5bd7c51101b1962edfc6f41b6838ebb72868d",
+      "art_direction": "58131e2d16db98fe51e92bf0aeda8ca2d237b3d7d53b7b37a3145848ce84f0df",
+      "preserve": "2bf6cb91705e0f433355b12c07329b7ce3a6e7206cb2bf676cce21e32fbd23f1",
+      "avoid": "11a87dbfefc3991e4c9702797f4bffdcd5314bcdfde5cbf5bd1ac3decc1ebf31",
+      "faces": "aa38c45eec37869a9a3d0b16097927e4502b4ba6b7c10f1eda6d582d4f153bfe",
+      "shared": "05f36cbe5d0280fda7415fad67b5faeb5d3804b5e614ddf64b5491efdcd6ae5b",
+      "uncertain": "35b5bb88f543878659532689831c357bc6f5e78c97d41feda1f0ba78adcc0ba0"
+    }
+  }
+}

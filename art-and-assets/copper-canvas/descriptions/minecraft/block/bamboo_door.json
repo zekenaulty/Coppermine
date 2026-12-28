@@ -1,0 +1,69 @@
+{
+  "asset": "minecraft:block/bamboo_door",
+  "name": "Bamboo Door",
+  "family": "architecture.doors",
+  "materials": [
+    "stained_timber",
+    "bark",
+    "honey_oak"
+  ],
+  "identity": "A bamboo door: one hinged leaf split into a lower half and upper half, with the frame and slatted bamboo pattern continuing across both blocks. The top half contains the window opening, while the bottom half is solid paneling, and the leaf keeps its tall rectangular silhouette and vertical orientation.",
+  "art_direction": {
+    "composition": "Build it as a flat woven bamboo leaf with vertical frame stiles, horizontal crossbars, and narrow slats that read clearly at a glance. Keep the upper window opening centered in the top half, and let the lower half stay more solid and weighty.",
+    "palette": "Sun-warmed honey golds and muted straw browns, with slightly darker joints and edge shadows. Use a gentle range from pale bamboo highlights to deeper ochre lines so the door feels crafted, tidy, and organic.",
+    "details": "Give the surface a lightly planed bamboo look, with soft fibrous grain and tidy segmented joints rather than broad boards. Let the top half read lighter and more open around the window, while the lower half feels denser and more protected.",
+    "character": "A neat, hand-made bamboo leaf with a calm workshop feel, balancing natural cane texture with the crisp geometry of a clockwork world.",
+    "overall_finish": "Keep the whole door evenly lit and front-on, with only small contact shadows inside the frame and around the slats.",
+    "construction_feel": "Emphasize the bamboo segmentation and the door's rigid rectangular grid, but avoid adding any extra straps, metal fittings, or new openings."
+  },
+  "preserve": [
+    "Two textures for the block: a lower half and an upper half, each covering all four sides of its model region.",
+    "The upper half includes the central window opening; the lower half is solid paneling.",
+    "The door remains a single hinged leaf with the original tall rectangular silhouette and vertical bamboo framing."
+  ],
+  "avoid": [
+    "Do not add hinges, handles, locks, or straps that the original texture does not show.",
+    "Do not move or resize the top opening, or add any extra holes or decorative motifs.",
+    "Do not turn it into a plank door or a metal-framed door; keep it recognizably bamboo."
+  ],
+  "faces": {
+    "minecraft:block/bamboo_door_bottom": {
+      "part": "lower door half",
+      "direction": "A solid woven bamboo panel with vertical side stiles, a central horizontal rail, and layered slats arranged in a tall rectangular grid. The sprite shows no opening, only bamboo planking and frame lines that should be painted as a sturdier lower leaf.",
+      "linked": "minecraft:block/bamboo_door_top"
+    },
+    "minecraft:block/bamboo_door_top": {
+      "part": "upper door half",
+      "direction": "A matching bamboo frame with the same vertical stiles and crossbars, but with a centered clear opening for the window. The opening is ringed by bamboo slats and thin frame members, so the transparent center should stay empty while the surrounding wood reads as the door's upper lattice."
+    },
+    "minecraft:item/bamboo_door": {
+      "part": "inventory icon",
+      "direction": "A front-on miniature door with the same bamboo grid and central upper opening, simplified into a readable icon shape. The icon keeps the tall rectangular leaf and warm bamboo framing, with the hole left transparent against the background."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The item icon suggests a simplified front view with the same bamboo framing and central opening, but the exact in-hand shape is less important than the block textures."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "5032a149adbb52b1a4d515d8cab7d72914b6a25af43eead8ebba701f8ad6e87a",
+    "suggested_materials": [
+      "bamboo"
+    ],
+    "generated": {
+      "family": "4ee92eea3ddf485778edf1ce562c585b4af38114afdbc3ef1c8fa80cc8d98868",
+      "materials": "59d113cae750b8b50aecf03762a13acfad8d4aebc8bc8ca1657046a0874e7a8c",
+      "identity": "c8f154e7902859ca5bd6ef9e4f994cac989f6b64cc9864264e22e3eeff0c3b5e",
+      "art_direction": "f56e14b7b9f54b147ada19d1fde249e7bc6407e7fd9f0c5b10adb7d8c08e28f0",
+      "preserve": "0863a8ec4d31576af700029e528ce092d7d1c9569fe815b24462f723d6fbbd62",
+      "avoid": "6796a553ba2f29e9bb55a3051902fd7c93d15c1dfb7ae69d03518baa9160e522",
+      "faces": "8dea1246c5c449537b37df6095f5ad440901ea3d4e5c4b338eeccb830097fca3",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "c0650e7d754d995c5b7bde3a7d881a7ff72314c9ff1be5037f5269228fbb0284"
+    }
+  }
+}

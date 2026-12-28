@@ -1,0 +1,57 @@
+{
+  "asset": "minecraft:item/iron_shovel",
+  "name": "Iron Shovel",
+  "family": "items.tools",
+  "materials": [
+    "iron",
+    "honey_oak"
+  ],
+  "identity": "A simple iron shovel item, drawn diagonally with a brown wooden handle and a flat pale metal blade at the upper right. The silhouette is a narrow shaft with a small spade head and no extra fittings or markings.",
+  "art_direction": {
+    "composition": "Keep the tool compact and readable at inventory scale, with the handle tapering down-left and the shovel head turning slightly broad at the top-right. Use bold contouring on the blade and a slimmer, stepped shaft so the metal head and wood handle read instantly.",
+    "palette": "Cool grey iron for the blade, warm honey-brown wood for the handle, with a few bright edge highlights and darker contact shadows at the join. Let the metal stay mostly pale and clean, while the shaft carries a darker, earthy grain.",
+    "details": "Paint the blade as a small squared scoop with a brighter face and darker underside, and make the handle a simple segmented wooden shaft with minimal grain. Preserve the little dark cap-like end at the lower-left and the clean transition where wood meets metal.",
+    "character": "Practical, sturdy, and lightly worn, like a reliable frontier tool rather than a polished ceremonial object. The mood should be utilitarian with crisp ink edges and restrained shine.",
+    "rendering": "Keep the background fully transparent and the object centered on the 16x16 canvas, with no cast shadow or surrounding scene."
+  },
+  "preserve": [
+    "Diagonal orientation from lower-left handle to upper-right blade.",
+    "Single shovel head with no second prong or extra attachments.",
+    "Clear separation between wooden shaft and iron blade.",
+    "Compact item silhouette recognizable as an iron shovel."
+  ],
+  "avoid": [
+    "Adding straps, rivets, sockets, or ornamental bands.",
+    "Making the blade oversized or changing it into a spade or pick shape.",
+    "Introducing any text, emblem, or extra hardware."
+  ],
+  "faces": {
+    "minecraft:item/iron_shovel": {
+      "part": "shovel icon",
+      "direction": "The sprite shows a diagonal wooden handle rising from the lower-left to the upper-right, ending in a small pale iron blade with a darker edge and a simple joint where the materials meet."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "b1961d61e9cb65355e05b03628653f0b9fad832eb368df0450097d6c0d290a6a",
+    "suggested_materials": [
+      "charcoal_steel"
+    ],
+    "generated": {
+      "family": "1dc3bb4c3611f87f2cc2b447a9844fdf7dea7005da1d7eb0a3de11d7afb17c55",
+      "materials": "d8f9dfe4f82e6c6ec190310909b4d28a4a017549c73265f26ee629d9d54faf4d",
+      "identity": "e1db75258fa2e13fcef808860ebece71934e3938075f43fbc1ba9091424eeb2d",
+      "art_direction": "407d08c755d382a88ec6e8fb10f4fb09105b5cf7b2737c01923c49f8cb75be93",
+      "preserve": "2188ac84e19271fcf6f9fae557436f49b2237302d0520d440da80d18c79cb3a4",
+      "avoid": "117ea2060231df0f6d5dc183526bbf94f3fd2185e989fea2eda685273956dd38",
+      "faces": "99db222c6fa883635f98c1c45e001be25ca7f1d2fc7cc1e6f286141e3bee8b6c",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

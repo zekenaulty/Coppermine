@@ -1,0 +1,55 @@
+{
+  "asset": "minecraft:item/crossbow_pulling_2",
+  "name": "Crossbow Pulling 2",
+  "family": "items.tools",
+  "materials": [
+    "honey_oak",
+    "stained_timber",
+    "forged_iron"
+  ],
+  "identity": "A drawn inventory icon of a crossbow at full pull, shown diagonally with the stock at lower left, the front limb and bow at upper right, and the loaded string drawn tight between them. The silhouette stays compact and angular, with the central body, curved limb assembly, and a visible crossbow span that reads clearly as the weapon's cocked state.",
+  "art_direction": {
+    "composition": "Use a blocky wooden body with a darker reinforced stock and a separate forward bow unit, all set on a clean diagonal. Keep the pulled string line taut and the front arm bent back to show tension and readiness.",
+    "palette": "Warm honey brown and dark timber brown for the stock, with cool graphite iron fittings and tiny silvery highlights on edges. Let the pulling state read through a slightly brighter worn contact line along the moving parts.",
+    "details": "Emphasize the thick wooden grip and stock, the hooked front bow piece, and the compact loaded form rather than decorative ornament. Keep the metal as thin braces, clamps, and tip fittings, with crisp overlap shadows where the parts lock together.",
+    "character": "A sturdy frontier weapon with practical workshop craftsmanship, more engineered than ornate. It should feel tense, ready, and mechanically precise.",
+    "shadowing": "Group the underside and overlaps into two bold shadow shapes, leaving the wood planes largely open and readable.",
+    "metal_wear": "Use small bright wear marks only on the moving contact edges and bow fittings, with darker sheltered recesses."
+  },
+  "preserve": [
+    "The item is a crossbow in its pulled state, shown diagonally as an inventory icon.",
+    "The front bow/limb assembly, central stock, and taut drawn string must remain clearly legible.",
+    "No extra mechanisms, ammo port, or added fittings beyond what the sprite shows."
+  ],
+  "avoid": [
+    "Do not turn it into a generic bow or a firearm.",
+    "Do not add extra straps, bolts, scope parts, or a visible projectile."
+  ],
+  "faces": {
+    "minecraft:item/crossbow_pulling_2": {
+      "part": "inventory icon",
+      "direction": "A diagonal crossbow with a brown wooden stock, a bent forward bow segment, and a taut pull line crossing the middle. The sprite shows a compact pulled silhouette with dark iron fittings at the joints and no background."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "946192a197398b7a66ea5b0237583780dbb0ff2463acb04996b61bc84ff6d0e1",
+    "suggested_materials": [],
+    "generated": {
+      "family": "1dc3bb4c3611f87f2cc2b447a9844fdf7dea7005da1d7eb0a3de11d7afb17c55",
+      "materials": "0cd0b6b94680b5d3f26a5ca7073659d7cc3dd96f7df7fb2f50d0e78e45eaa1d2",
+      "identity": "789519e8c08b5081852f2f3215174a9822ed49ebb3e432f43a3a0cb90348080f",
+      "art_direction": "c67d96570ad327ef2a7ab892d00b647cd4576ec96357a26b623e655f81420ac9",
+      "preserve": "0084cdba2008a162d790712420140fd624fac35ba8ad50a5524028b48bbb80ea",
+      "avoid": "0c88396bbae4ed2aebda53568577fb5c31ed8d5ac6c5603209dfb28810c65a57",
+      "faces": "97798b18d0e7229ff984f836750f4b5c09801dfaed750e3d56db2ab292051ad5",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

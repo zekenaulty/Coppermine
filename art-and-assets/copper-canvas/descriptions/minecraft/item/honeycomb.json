@@ -1,0 +1,58 @@
+{
+  "asset": "minecraft:item/honeycomb",
+  "name": "Honeycomb",
+  "family": "items.goods",
+  "materials": [
+    "gold",
+    "organic"
+  ],
+  "identity": "A single honeycomb lump, a roughly hexagonal cluster of waxy cells seen as a compact inventory icon. It reads as a small uneven honeycomb piece with no handle, container, or attached stem.",
+  "art_direction": {
+    "composition": "Keep the sprite as a compact clustered mass of interlocking cells, with the irregular hexagonal silhouette and soft central hollowing implied by the cell pattern. Paint it as a small held object with chunky facets and a tidy outer edge, not as a full beehive.",
+    "palette": "Warm amber and golden yellow with a few deeper orange-brown cell shadows and tiny honey-dark recesses. The overall feel should be bright, sweet, and glossy without becoming metallic.",
+    "details": "Show a mottled wax lattice of rounded hexagonal pockets, with brighter raised rims and darker seams between cells. Keep the cell cluster dense and recognisable, with small uneven protrusions around the edge and no extra marks or labels.",
+    "character": "Cheerful and tactile, like a freshly cut piece of honeyed wax with a soft sugary shine. It should feel handmade and edible rather than mechanical.",
+    "shading": "Use bold grouped shadows in the inner gaps and under the lower protrusions, leaving the raised faces luminous and simple.",
+    "surface": "Add subtle waxy variation and a few tiny darker amber flecks so the piece feels organic and sweet, not uniform."
+  },
+  "preserve": [
+    "Single isolated honeycomb piece.",
+    "Compact irregular hexagonal silhouette.",
+    "Clustered cell pattern with visible honeycomb cells.",
+    "No openings, fittings, handles, or extra parts."
+  ],
+  "avoid": [
+    "Do not turn it into a hive block or a beehive container.",
+    "Do not add translucent wings, bees, or dripping honey.",
+    "Do not introduce metal, wood, or stone materials."
+  ],
+  "faces": {
+    "minecraft:item/honeycomb": {
+      "part": "entire item sprite",
+      "direction": "A small clustered honeycomb mass made of interlocking wax cells, with bright golden cell faces and darker orange seams between them; the shape is uneven but reads as one compact piece with no opening or hardware."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "69803a9ceff5848bf83f4bae0d005051ffb6bd94e5ae3c5ea78bd0ad7c77fe6f",
+    "suggested_materials": [
+      "wax"
+    ],
+    "generated": {
+      "family": "8142ae713c28a08935652aaa62d5eb50946115cd67cc060f8a40bb7a3c0d728c",
+      "materials": "d95c8bfb0925478742d77df7e2dea699806bf2b74c1c467953c701e8046eac0d",
+      "identity": "65379a5da4fabea5f51025908685c096d468b4f4adb12f9ec52b2fa3447336dc",
+      "art_direction": "9f54786726ff28e6ef944d1d2893eb4add29e379d0bd87ef04715fa9f34bc025",
+      "preserve": "d5a7479da01a86a15511a64d7570af786183a9f4fa7bb28c6cd20d8508cd9beb",
+      "avoid": "96597a65146bb26ee15783341e70d2fed8081db0b287e59a027381dfd0495382",
+      "faces": "772752131c6ac1626d4af41d26804945bc108e72df9dcbdc5538077c866b2df5",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

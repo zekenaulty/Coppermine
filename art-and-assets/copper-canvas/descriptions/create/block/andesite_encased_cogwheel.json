@@ -1,0 +1,64 @@
+{
+  "asset": "create:block/andesite_encased_cogwheel",
+  "name": "Andesite Encased Cogwheel",
+  "family": "machinery.create",
+  "materials": [
+    "andesite_alloy",
+    "honey_oak",
+    "stained_timber"
+  ],
+  "identity": "An andesite-encased cogwheel segment with a square stone frame and a central wooden gear opening, shown as one side texture. The visible face keeps the gear’s circular void centered inside the casing and the rimwork aligned around it.",
+  "art_direction": {
+    "composition": "Build a square, centered casing around the cogwheel opening, with the stone frame reading as a rigid border and the wood parts forming the gear body inside it. Keep the layout flat and symmetrical, with the central dark void and surrounding ring clearly legible.",
+    "palette": "Pale grey-green andesite, muted brown wood, and warm tan timber tones, with darker brown seams and a deep black opening at the center.",
+    "details": "Paint the casing as a chunky encirclement with beveled stone edges and a few restrained worn highlights, while the wood shows broad planked bands and subtle grain. Keep the central opening clean and perfectly round, with no extra fittings or markings.",
+    "character": "Solid, functional, and a little weathered, like a workshop part that has been handled often but kept in good repair.",
+    "surface_feel": "Use crisp overlap shadows where the stone frame meets the wood, but keep the overall lighting even and flat.",
+    "wood_treatment": "Give the inner gear body a stable timber look with broad grain direction and simple panel-like divisions rather than decorative carving."
+  },
+  "preserve": [
+    "Square outer silhouette with a stone encasement around the gear",
+    "Central circular opening shown as a dark void",
+    "Wooden gear body remains centered within the casing",
+    "No new holes, ports, hinges, or moving parts"
+  ],
+  "avoid": [
+    "Do not add metal straps, bolts, or extra mechanical fittings not shown by the sprite",
+    "Do not turn the center into a solid disk; it must stay open",
+    "Do not introduce perspective or depth beyond the flat texture layout"
+  ],
+  "faces": {
+    "create:block/andesite_encased_cogwheel_side": {
+      "part": "The outer rim regions on the north, south, east, and west faces are the andesite casing: a square stone border with chamfered edges and darker corner seams, painted as a sturdy encasement.",
+      "direction": "The upper and lower bands and the side bands all read as the casing frame around the cogwheel."
+    }
+  },
+  "shared": [
+    "create:block/andesite_casing",
+    "create:block/cogwheel",
+    "create:block/gearbox",
+    "minecraft:block/stripped_spruce_log_top"
+  ],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "ff3f65e1258c51a50617f90e8ef6cc875cb58fe227280e7bd0ca81fcfc7a4ea3",
+    "suggested_materials": [
+      "None"
+    ],
+    "generated": {
+      "family": "61fc734af76956d332587ffa16d1e4a9541cfec0fa2f5eff9505e5b03370f584",
+      "materials": "a89bf4e808a1da781bc2578f7609df562e1395d7458792131fd47316ca30bde6",
+      "identity": "d215f01e23e58e1446c01f7bc6957a6a619417022e189e9bdff8c4d346d02ffc",
+      "art_direction": "e17616628b762b1b8d1018c658475f10018781ea9208daa5a4988326e029f2fc",
+      "preserve": "f2bbedd117f9966a5ecc7affc2e469df3bd73b1cd76d551c5215a64c053822cd",
+      "avoid": "dbbbd6d516d403779a90259b87de95fb4a7eb31340d35b4eb358e74ac1543974",
+      "faces": "d157d7349687edffee2e7549e4df57ee090db7448559131fa8f045dc10d6114b",
+      "shared": "529d14111b69be6a2262d5dab9bdffd82fd3fa763a32e2c909388ac9f883fdc7",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

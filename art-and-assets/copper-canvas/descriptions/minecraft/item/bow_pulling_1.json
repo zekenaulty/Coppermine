@@ -1,0 +1,57 @@
+{
+  "asset": "minecraft:item/bow_pulling_1",
+  "name": "Bow Pulling 1",
+  "family": "items.tools",
+  "materials": [
+    "honey_oak",
+    "leather",
+    "iron"
+  ],
+  "identity": "Drawn bow at full draw, shown as a single inventory icon with the grip on the left, the upper and lower limbs arcing rightward, and a taut diagonal string with an arrow shaft nocked along it. The silhouette stays slim and angled, with the drawn state reading clearly from the pulled string and the forward-leaning arrow.",
+  "art_direction": {
+    "composition": "Paint it as a compact comic-plate object with a warm wooden bow body, a wrapped grip, and a tense arrow set diagonally across the string. Keep the shape crisp and compact, with dark overlap lines and a few bold shadow facets under the limbs and near the grip.",
+    "palette": "Warm honey browns, muted tan wrap, cool grey iron arrowhead, and a little soft charcoal for the string and shadows. Keep the colors saturated enough to read at inventory scale but restrained and earthy.",
+    "details": "The bow is a simple curved wooden stave with squared pixel bends, a darker inner edge, and a lighter outer face. The string is a thin dark line, and the arrow adds a short shaft and a small iron tip extending from the pulled centre toward the right.",
+    "character": "Functional, tense, and slightly handcrafted, like a well-used field bow held under strain. Give it a clean adventure-comic clarity with subtle hand-painted grain rather than decorative flourish.",
+    "shading": "Use two or three bold shadow shapes to show the bend and the pull of the string, with small contact darkening where the grip and arrow meet the bow.",
+    "surface": "Keep the wood grain understated and directional, while the wrapped grip reads as a tighter, darker band with a softer texture."
+  },
+  "preserve": [
+    "Single inventory icon of a drawn bow, not a loose bow or crossbow.",
+    "Left-side grip and stave with the limbs extending to the right.",
+    "Visible taut string and nocked arrow in the pulling state.",
+    "Slim diagonal silhouette and clear arrow placement."
+  ],
+  "avoid": [
+    "Adding a second arrow, extra fittings, or decorative braces.",
+    "Turning the icon into a front-facing object or changing it into a different weapon.",
+    "Introducing openings, mechanisms, or metal hardware beyond the small arrowhead."
+  ],
+  "faces": {
+    "minecraft:item/bow_pulling_1": {
+      "part": "full inventory icon",
+      "direction": "A compact drawn bow with the grip on the left, the upper and lower limbs stretching rightward in a shallow curve, and a taut dark string pulling diagonally across the centre. The arrow is nocked on the string with a small iron head, while the bow body reads as warm wood and the grip as a darker wrapped section."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "4814cfaa474eefb46d800119a22a681aa5079d4277c939f507885ab90632d606",
+    "suggested_materials": [],
+    "generated": {
+      "family": "1dc3bb4c3611f87f2cc2b447a9844fdf7dea7005da1d7eb0a3de11d7afb17c55",
+      "materials": "393c68b3b85ccd256a6fbcab43230bee74ac4e235960d2f7c48c297a5284007a",
+      "identity": "a318839ccc8595ed8348e3ad03406161eb63065516ace107ff44b0b8195c58d3",
+      "art_direction": "8f3abfce7440a3e2804f260dcf5a5f8581eb41a7f121ac21d4f4a00b3924e9ab",
+      "preserve": "01330c76b601605d8c8a6c163339baf3128b5fb03ab1a6598829f02aa4f76212",
+      "avoid": "0bff2d04236bbebf383667ae78082902f899f8954747e95ccc959fc518b2f0cb",
+      "faces": "a9b77bb38604ed52c02fc32abf8d3c36d8df135374e51bd2da561c662bcf70a4",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

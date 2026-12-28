@@ -1,0 +1,57 @@
+{
+  "asset": "coppermine:item/armor/boots/laminate_3",
+  "name": "Laminate 3",
+  "family": "items.wearables",
+  "materials": [
+    "andesite_alloy",
+    "iron"
+  ],
+  "identity": "A front-on inventory icon for a pair of laminate boots, shown as two separated boot forms with a narrow gap between them and an open magenta transparent background. The left boot reads as broader and slightly longer, with the right boot slimmer; both are cropped to the sprite and have no extra straps, buckles, or seams beyond the simple boot silhouette.",
+  "art_direction": {
+    "composition": "Paint the boots as compact angular pieces of pale alloy and cool iron, with clean flat planes and a little worn edge emphasis rather than heavy ornament. Keep the silhouette simple and readable, using the two boot shapes and their spacing as the main design cue.",
+    "palette": "Pale grey-green metal, cool grey iron, and restrained silvery highlights, with slightly darker joints and undersides for separation.",
+    "details": "Each boot is a small blocky form with a bright upper face, a darker lower edge, and minimal contouring to show depth. The sprite is transparent everywhere except the two boot shapes, so the empty space between them and around them must stay clear.",
+    "character": "Practical, sturdy, and slightly technical, like compact workshop footwear made from laminated metal plates.",
+    "shading": "Use only a few bold shadow shapes to define the lower and inner edges of each boot, keeping the highlights crisp and the overall reading flat.",
+    "surface": "Suggest laminated construction with subtle segmented plate transitions, but do not add visible laces, soles, or decorative trim."
+  },
+  "preserve": [
+    "Two separate boot shapes on a transparent background.",
+    "Left boot wider and more blocky; right boot narrower and more upright.",
+    "No added hardware, openings, or decorations not already implied by the silhouette."
+  ],
+  "avoid": [
+    "Glowing effects or environment lighting.",
+    "Stitching, laces, buckles, or long straps.",
+    "Complex tread patterns or obvious cloth parts."
+  ],
+  "faces": {
+    "coppermine:item/armor/boots/laminate_3": {
+      "part": "the left boot body",
+      "direction": "front-left boot shape in the icon; paint the upper block as the boot's main vamp and shaft, with a pale metal face and a darker lower edge to separate the sole area."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "96cf07b61b5278729eb95b431e79c986f163e873731d0bab3f320cfca192d257",
+    "suggested_materials": [
+      "steel"
+    ],
+    "generated": {
+      "family": "103f7b3004ce74de2560201db235fcfa4ff148c297e21cc9bf2ace145c284740",
+      "materials": "f7f7c596788a6897b17feafd1abd98007a26765e57739f8948dbb4281a8d3580",
+      "identity": "5d9efc56f38f57a79a2c1e6866899d27b0d6174e8b3e2b2e4c35f67effca3eb8",
+      "art_direction": "47b20d1efc93326268c83809cfdd4d6a854994e0dfae929cd828e3030fb59682",
+      "preserve": "e1c353de250a710639b406ed6184d90c559eceeea7ce9954a6de0089e4a07567",
+      "avoid": "d3b9849942c38712cab1daf772f9f8e379cc184b33931bb7e63f74625cfaa94c",
+      "faces": "efa42cc94b5ccd2e858f29596cbfb82859185e1d05c4f8b98f2cc73900f0646a",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

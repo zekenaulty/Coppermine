@@ -1,0 +1,68 @@
+{
+  "asset": "minecraft:block/suspicious_sand",
+  "name": "Suspicious Sand",
+  "family": "terrain.loose",
+  "materials": [
+    "sand"
+  ],
+  "identity": "A suspicious sand block: a compact cube of sandy terrain with the same quiet, pitted surface on every visible face, carrying the buried-artifact cue only through a few darker embedded flecks. It has no openings, fittings, or separate parts; the block reads as solid sand throughout.",
+  "art_direction": {
+    "composition": "Use an even, repeating sandy field with soft blocky grains and a few irregular darker patches that imply disturbed buried material. Keep the surface flat and quiet overall, with only subtle variation from tile to tile and no strong landmark or border.",
+    "palette": "Warm pale beige sand with cream highlights, tan midtones, and a few muted ochre-brown specks for the suspicious areas. The contrast should stay gentle and sun-bleached rather than gritty or dramatic.",
+    "details": "Paint the texture as loose sand grains arranged in soft, chunky mosaic-like clusters, with the darker flecks scattered sparsely and never forming a readable symbol. The effect should feel slightly unearthed and ancient, but still like ordinary sand at a glance.",
+    "character": "Dry, sunwarmed, and understated, with a faint archaeological quality hidden in the surface noise.",
+    "surface_rhythm": "Keep the grain pattern small and even so the block repeats cleanly without a visible seam or obvious motif.",
+    "buried_cue": "Use the darker embedded patches as subtle disturbances in the sand rather than as separate objects or markings."
+  },
+  "preserve": [
+    "Solid sand cube with no openings or hardware.",
+    "Quiet repeating sandy surface on all faces.",
+    "Subtle darker suspicious flecks embedded within the sand."
+  ],
+  "avoid": [
+    "Do not add stones, pebbles, plants, cracks, borders, or carved symbols.",
+    "Do not introduce any rim, frame, cavity, or layered top crust.",
+    "Do not make the dark areas into a picture, arrow, or pattern that reads as a label."
+  ],
+  "faces": {
+    "minecraft:block/suspicious_sand_0": {
+      "part": "base sand field",
+      "direction": "A pale sandy square with soft blocky patches and a few muted darker inclusions, otherwise evenly quiet and grainy."
+    },
+    "minecraft:block/suspicious_sand_1": {
+      "part": "base sand field",
+      "direction": "A similar sandy square with slightly shifted tan blocks and sparse darker flecks, keeping the same flat, loose-grain feel."
+    },
+    "minecraft:block/suspicious_sand_2": {
+      "part": "base sand field",
+      "direction": "A warm beige sand tile with gentle grain variation and scattered subtle ochre-brown disturbance marks."
+    },
+    "minecraft:block/suspicious_sand_3": {
+      "part": "base sand field",
+      "direction": "A sandy tile with a slightly larger central darker patch among the pale grain blocks, still reading as compact loose sand."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "Whether the four textures differ only by the placement and density of the embedded flecks rather than by any structural change."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "1e2828547a0723b48fcda713cbb0ee729a76944bcac2b2b47b8d462c08649a26",
+    "suggested_materials": [],
+    "generated": {
+      "family": "8286e2a1587a554bc0fc9477ad9ddddde38f352a944f5da646a25959131d71c7",
+      "materials": "8b4f0eae58009470eea930c27b5b62b8907bb5d91d3aabe0410531b20709b66e",
+      "identity": "05f35f0a95e2442df84b3ed9d0e8c0b8de5bd8c73868a1f8075129cffa166680",
+      "art_direction": "71ae765726903c88f0ec7c4c1fb4c1889288f54cabf977b8cfa63f99ce1502d9",
+      "preserve": "9be0dedeb3d3dc981dd3fd22f0c18c066669b88c983443f5350789d08fa2777f",
+      "avoid": "fe752e9bb7f72386a70d74ba31d158c162cb5aa6ca750583c0ebbf509509e4b3",
+      "faces": "faa8a2150abfd5c0f075f52b844f666fac224a39172aa9a61b74a21e5781dd8b",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "a3a44bbc8e6c99748ae485c8280e07ec4075510cd851f1062e0b6af6875fbe40"
+    }
+  }
+}

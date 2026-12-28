@@ -1,0 +1,58 @@
+{
+  "asset": "coppermine:item/fired_carbon_pellet",
+  "name": "Fired Carbon Pellet",
+  "family": "items.materials",
+  "materials": [
+    "stone",
+    "netherrack",
+    "forged_iron"
+  ],
+  "identity": "A small fired carbon pellet, shown as a single chunky lump with an irregular rounded-square silhouette and no separate parts beyond its surface facets.",
+  "art_direction": {
+    "composition": "Paint it as a compact charcoal-like pellet with faceted sides and a slightly flattened top, keeping the silhouette uneven but self-contained. Let the form read as dense and baked, with no functional openings or added hardware.",
+    "palette": "Deep soot-black and warm charcoal browns with a few muted ember-brown planes, plus a small pale tan highlight near the upper-left edge. Keep the contrast modest and earthy, with one or two lighter chips to suggest fired texture.",
+    "details": "Use blocky angular shading with a matte, carbon-scorched surface and a few subtle warm patches where the pellet has been fired through. The edges should feel worn and compressed, with only sparse bright specks and no glossy shine.",
+    "character": "Sturdy, industrial, and slightly rough like a pressed fuel pellet from a frontier foundry.",
+    "surface_treatment": "Show broken facets and a dark baked crust, with the lighter upper-left cap reading as a singed highlight rather than a separate material.",
+    "readability": "Keep the object centered and clearly pellet-like at inventory size, with the darkest mass forming the body and a small lighter crown helping silhouette recognition."
+  },
+  "preserve": [
+    "Single compact pellet shape with an irregular rounded-square outline.",
+    "Dark central body with lighter tan/grey upper-left highlight.",
+    "No holes, handles, seams, or separate components."
+  ],
+  "avoid": [
+    "Bright flames, glowing core, or ember spill.",
+    "Metallic gleam or polished finish.",
+    "Anything that makes it look like a rock fragment, coal chunk, or machine part."
+  ],
+  "faces": {
+    "coppermine:item/fired_carbon_pellet": {
+      "part": "the whole pellet surface",
+      "direction": "all views combined as one inventory sprite; paint the upper-left cap as a lighter fired crust, the center as the darkest carbon body, and the remaining facets as staggered baked planes around it."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "09c88a7e46486612f0d8bc51de814d441568a26c291b9303f39d989b4c63a503",
+    "suggested_materials": [
+      "charcoal"
+    ],
+    "generated": {
+      "family": "e88d53dd0f2c744db39f1e1f78b4f431256ef1acdae1b6a531a5ed8beca21e29",
+      "materials": "c0ed241b400bf42527819ebe5d7a6903d747a720695bcf7346992e70cdc6fa92",
+      "identity": "01eb97289b0bb740a68c8c18e0e7a4e4421ab8f67208b40b5a88812a550494fd",
+      "art_direction": "caa5b9575f8a644ac5dc2b12448ac39622be506965e1f1ec9e350f108a1d32d3",
+      "preserve": "161bbe3fa9572fba9e3ab32cc5ec6bf30a7218e6c139350809b507fde09d850c",
+      "avoid": "699b4349e5deb23bba5fbcadefe6a4848360109a859c249d3adffc2697ddc709",
+      "faces": "f4cb9792137ffc73b1f969b41a483a873dff52219a8bd31832c6df362b765f64",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

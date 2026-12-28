@@ -1,0 +1,54 @@
+{
+  "asset": "minecraft:block/amethyst_cluster",
+  "name": "Amethyst Cluster",
+  "family": "terrain.ore",
+  "materials": [
+    "crystal"
+  ],
+  "identity": "A jagged amethyst crystal cluster rising as several pointed spires from a single base, with the tallest shard near the center and shorter crystals flaring low on both sides. The sprite is cut out on transparency and reads as a compact mineral growth rather than a blocky cube.",
+  "art_direction": {
+    "composition": "Build the cluster from chunky angular crystal facets stacked in uneven vertical spikes, with the central mass slightly taller and the side crystals stepping down into a low, broken silhouette. Keep the overall form symmetrical enough to read instantly, but let each shard feel individually grown and slightly offset.",
+    "palette": "Use saturated lavender, violet, and pale lilac with darker indigo-violet cores and bright icy highlights on the outer facet edges. Let the colors shift softly from light tips to deeper bases, with only a few crisp dark separations between shards.",
+    "details": "Paint the crystals as translucent faceted mineral with sharp planar faces, strong light catches on the upper edges, and shadow pooling in the narrow gaps between spikes. The lower cluster should feel denser and darker, while the upper points open into brighter, thinner facets.",
+    "character": "Make it feel precious, magical, and coldly luminous, like a polished mineral specimen grown in a deep cavern. It should read as delicate but dense, with a refined gemlike sparkle rather than raw rock.",
+    "transparency": "Preserve the cut-out alpha silhouette and let the empty background show through around and between the spikes.",
+    "facet_rhythm": "Use broken, geometric facet shapes and avoid smooth curves so the cluster keeps a crystalline, hand-drawn angularity."
+  },
+  "preserve": [
+    "Jagged amethyst cluster silhouette with one central tallest shard and smaller side shards",
+    "Transparent cut-out sprite with no base plate, container, or extra ornament",
+    "Crystal growth arranged as a single compact mineral cluster"
+  ],
+  "avoid": [
+    "Adding stems, roots, mounting hardware, or a stone pedestal",
+    "Turning it into a gem item, bottle, or inventory icon",
+    "Soft rounded blob shapes or repeated decorative patterning"
+  ],
+  "faces": {
+    "minecraft:block/amethyst_cluster": {
+      "part": "cluster shard face",
+      "direction": "A faceted crystal mass filling the square, built from staggered lavender and violet spikes with bright lilac tips and deeper purple inner planes; the sprite reads as the mineral cluster itself on transparency."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "6054c2953a8e4e408a9cb9d0f956a23ceff9a763f92d60de08a46ec3147a308c",
+    "suggested_materials": [],
+    "generated": {
+      "family": "32c8e5002cb26ed0da685d0d6b2e95450065e6a2d4f85dc8a0a08c93f5a77801",
+      "materials": "96a6d31d28f715d7ac8a4eb0cc07f36bda0b7d4408f6d1bf33c989a85c62cbc8",
+      "identity": "1e04d18c9d4174e5ad13141e3c82213dd9f1493930a8b0d15272c365e3eb0891",
+      "art_direction": "dc61e15dbe4d159805be04241f82eda37bb904431db30a83432d3622c810cd74",
+      "preserve": "38b2663cd66fe8cd9f99e60e5854024f13ba83fa9ac33f554d738a1725486753",
+      "avoid": "1bc308fdc57f883277117d2753bb0c1cfcb55b4db0ba3390cb32cf1cb4476b4e",
+      "faces": "b007732a1a58937ff2782b4f123f1ace06661b41e063a5dc0d27ed0d5c7c6188",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

@@ -1,0 +1,72 @@
+{
+  "asset": "minecraft:block/grindstone",
+  "name": "Grindstone",
+  "family": "architecture.furnishing",
+  "materials": [
+    "stone",
+    "iron",
+    "andesite_alloy",
+    "honey_oak"
+  ],
+  "identity": "A wall-mounted grindstone with a square pivot hub, a circular abrasive wheel, and a flat side support assembled as a compact hand-cranked sharpening tool.",
+  "art_direction": {
+    "composition": "Keep the object’s chunky, readable silhouette: a square pivot block, a round wheel section, and a separate side support, all aligned for a mounted workshop tool. Paint each texture as a flat mechanical component with crisp edges, worn contact faces, and restrained shadow shapes.",
+    "palette": "Use cool grey stone and iron for the working parts, with pale alloy accents and a muted brown wooden axle or support piece. Let the wheel read slightly lighter than the frame so the shape stays clear against the background of the atlas.",
+    "details": "The pivot texture should read as a small square block with three differently oriented regions: a broader face for the east-west sides, a narrower band for the north-south sides, and a small top/bottom cap. The round texture is the abrasive wheel surface, while the side texture is a taller rectangular support plate; keep their edges clean and functional, with no added holes, tools, or ornament.",
+    "character": "Practical, sturdy, and lightly worn, like a workshop implement that sees frequent use but little decoration. Favor hand-finished precision over fantasy flourish.",
+    "wear": "Add subtle polishing on the edges and corners where hands and the wheel would touch, with darker grime tucked into recesses.",
+    "surface_treatment": "Use rougher stone grain on the wheel and firmer metal or alloy edges on the pivot and support, so the parts feel mechanically distinct."
+  },
+  "preserve": [
+    "Square pivot hub remains separate from the round grinding wheel.",
+    "Round wheel stays a distinct circular element with its own face texture.",
+    "Side support remains a single tall rectangular piece with no extra openings or fittings.",
+    "All three sprites keep their original layout and part positions as a mounted grindstone assembly."
+  ],
+  "avoid": [
+    "Do not add handles, gears, clamps, sockets, or new openings.",
+    "Do not turn the wheel into a solid disc without its distinct readable face.",
+    "Do not add decorative carving or extra hardware beyond the original structure."
+  ],
+  "faces": {
+    "minecraft:block/grindstone_pivot": {
+      "part": "pivot hub",
+      "direction": "A small square block divided into three mapped regions: a wider main face for the east-west sides, a narrower strip for the north-south sides, and a small cap for the top and bottom. Paint it as a compact wooden or bracket-like hub with simple planes and tight edges, not as a full scene."
+    },
+    "minecraft:block/grindstone_round": {
+      "part": "grinding wheel",
+      "direction": "A pale square sprite that reads as the circular abrasive wheel surface on its visible faces, with the wheel body filling the region and leaving the alpha edges clean. Keep the surface stony and slightly worn, with the read of a rotating grindstone rather than a solid block."
+    },
+    "minecraft:block/grindstone_side": {
+      "part": "side support",
+      "direction": "A tall rectangular support plate rendered as a single mechanical face, broad and vertical, with the full region occupied by the support’s material. It should read as the side framework of the mounted tool, simple and sturdy, with no openings or extra attachments."
+    }
+  },
+  "shared": [
+    "minecraft:block/dark_oak_log"
+  ],
+  "uncertain": [
+    "The shared log-like texture suggests the pivot may include a wooden axle or mounting timber; treat this as a restrained support material rather than a dominant feature."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "189711e317473e0910f4b86d367ba1993bfa1a8aa5eb30d7f7635fdeb2d29ca6",
+    "suggested_materials": [
+      "dark_oak"
+    ],
+    "generated": {
+      "family": "61fc734af76956d332587ffa16d1e4a9541cfec0fa2f5eff9505e5b03370f584",
+      "materials": "0d5a0c3634d22119a5007fd9cf44698d51e4e32eb82f4e11aec7937108d43d0d",
+      "identity": "b74ab64da6941365c7e999904ad341064293515d1cb6084d5f549d093e907abb",
+      "art_direction": "2c2a33b11951be0d3763956121b7989cbaa58ea68c0884285c970db95343e412",
+      "preserve": "2ce0322f97669f5eb6dda2f3cbcf48f52f46de0a819c475dbfc3e109ef51f4f6",
+      "avoid": "bb1c1787fefe1900e25543b09ea542408ca4eaebce2efb0b37a8a827ece9c0fe",
+      "faces": "ae1bd7179b2bfa20d154788cffb07d998cf82806a903098a54c8ce6e9db3a667",
+      "shared": "cdc03993bbe14ed0861150938a34ac6169554956ec18588fae629a2db46a0443",
+      "uncertain": "23ca1a6bed1938e765bd82675cfdbc27a403c97ed9350c49beb69e20d4947007"
+    }
+  }
+}

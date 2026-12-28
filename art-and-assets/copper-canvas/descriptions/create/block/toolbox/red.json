@@ -1,0 +1,61 @@
+{
+  "asset": "create:block/toolbox/red",
+  "name": "Red",
+  "family": "architecture.furnishing",
+  "materials": [
+    "honey_oak",
+    "stained_timber",
+    "brass"
+  ],
+  "identity": "A compact red toolbox from Create, shown as a rectangular wooden chest with a pale metal latch area on the front and a small central handle/fastener on the lid. It reads as a closed storage box with a darker base and a brighter upper band, with the front face split into left and right panel regions by the atlas layout.",
+  "art_direction": {
+    "composition": "Paint it as a sturdy little workshop box with warm stained timber body panels, a slightly brighter lid band, and crisp brass fittings that catch the light. Keep the silhouette boxy and slightly squat, with the front face organized into distinct upper and lower bands and a compact handle detail near the lid center.",
+    "palette": "Deep chestnut brown, reddish mahogany, warm amber wood, and small accents of polished brass; shadows stay rich but local, with a few bright golden highlights on hardware and edges.",
+    "details": "The lid/top regions should show the box’s upper wood paneling and tiny central fastening detail, while the front regions should read as a front panel with a lighter inset latch plate on the left and a darker right-hand section with a vertical metal catch. Keep the texture flat and orthographic, with clean separations between lid, body, and hardware, and no extra openings or vents.",
+    "character": "Solid, tool-room practical, and slightly refined by polished brass trim; it should feel hand-built and dependable rather than ornate.",
+    "wear": "Use gentle edge wear on contact points and the latch, with slightly darkened recesses and softened corners.",
+    "surface_treatment": "Let the wood grain stay broad and directional, with only subtle plank seams and no repeating decorative motif."
+  },
+  "preserve": [
+    "Rectangular toolbox silhouette with a closed lid and boxy body.",
+    "Small centered lid fitting/handle detail at the top.",
+    "Front face divided into distinct left and right regions with a lighter metal latch plate on the left and darker body on the right.",
+    "Dark lower body/base area and brighter upper band.",
+    "No added openings, drawers, or extra hardware."
+  ],
+  "avoid": [
+    "Curved barrel shapes or rounded chest lids.",
+    "Visible hinges, locks, vents, or sockets that are not present in the sprite.",
+    "Patterns, labels, text, or decorative emblems.",
+    "Perspective, scene lighting, or cast shadows beyond the object itself."
+  ],
+  "faces": {
+    "create:block/toolbox/red": {
+      "part": "top cap and lid band",
+      "direction": "A dark wooden lid surface with two small bright brass tabs near the back edge and a narrow lighter band running across the upper front, reading as the toolbox’s top hardware and lid seam."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The exact material of the fittings is ambiguous; brass is a safe interpretation, but a lighter coppery metal could also fit."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "3804e51a29d2bfa33b4b9c849a52a93d1d29ffa10a3f667d36964d5ac5674f8b",
+    "suggested_materials": [],
+    "generated": {
+      "family": "17837a35074f38e88a6859f21b9b105f5018f21b9c7dc14030f62dc2ee160480",
+      "materials": "c6c8463ea3ba446f93049de2dfaac1aa20b3df201ee7b69cd65b731ec519bd30",
+      "identity": "a389179bf52375b7e61e7bb2f6b9391ea944a24f2aa75187d8c9db2f78f53301",
+      "art_direction": "374d979a1b8ec1f203a6746f16a65f7da2b44acdb8417dca08fedd8d37b3d5d1",
+      "preserve": "b2f9d08fbd5a694083a7a8ca77d0d77c4969b066629668f6626ebd900f934109",
+      "avoid": "a9b138e39a0b48a40fea0c7f25ad497aea1e27b0c8a6dea0147a46df827170dd",
+      "faces": "184dbaa595076e96925edff4e52d3b701ce0c446e20b96aa7cdebbe40b8b7e69",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "2936820aa7d4e06c9cece6471bb6cb6b6ec8a8f2f568d180b6b2cfd92aa8a487"
+    }
+  }
+}
