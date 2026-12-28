@@ -1,0 +1,26 @@
+{
+ "action": "8c12e7b3b7e4",
+ "game_time_after": 3402,
+ "game_time_before": 3400,
+ "image": "gold.png",
+ "screen": {
+  "class": "dev.zythis.coppermine.client.ToolmakingClient$Bench",
+  "height": 342,
+  "present": true,
+  "title": "Equipment",
+  "width": 550
+ },
+ "step": "gold",
+ "wall": "2026-12-28T03:38:33",
+ "window": {
+  "active": true,
+  "fullscreen": false,
+  "gui_height": 342,
+  "gui_scale": 2.0,
+  "gui_width": 550,
+  "height": 684,
+  "screen_height": 684,
+  "screen_width": 1100,
+  "width": 1100
+ }
+}

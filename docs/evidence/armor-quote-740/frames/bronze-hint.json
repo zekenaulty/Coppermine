@@ -1,0 +1,26 @@
+{
+ "action": "54020f978ea5",
+ "game_time_after": 5554,
+ "game_time_before": 5553,
+ "image": "bronze-hint.png",
+ "screen": {
+  "class": "dev.zythis.coppermine.client.ToolmakingClient$Bench",
+  "height": 342,
+  "present": true,
+  "title": "Equipment",
+  "width": 550
+ },
+ "step": "bronze-hint",
+ "wall": "2026-12-28T03:40:21",
+ "window": {
+  "active": true,
+  "fullscreen": false,
+  "gui_height": 342,
+  "gui_scale": 2.0,
+  "gui_width": 550,
+  "height": 684,
+  "screen_height": 684,
+  "screen_width": 1100,
+  "width": 1100
+ }
+}

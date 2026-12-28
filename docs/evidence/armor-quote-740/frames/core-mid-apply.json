@@ -1,0 +1,26 @@
+{
+ "action": "df01ef2d6906",
+ "game_time_after": 4840,
+ "game_time_before": 4839,
+ "image": "core-mid-apply.png",
+ "screen": {
+  "class": "dev.zythis.coppermine.client.ToolmakingClient$Bench",
+  "height": 240,
+  "present": true,
+  "title": "Equipment",
+  "width": 427
+ },
+ "step": "core-mid-apply",
+ "wall": "2026-12-28T03:39:45",
+ "window": {
+  "active": true,
+  "fullscreen": false,
+  "gui_height": 240,
+  "gui_scale": 2.0,
+  "gui_width": 427,
+  "height": 480,
+  "screen_height": 480,
+  "screen_width": 854,
+  "width": 854
+ }
+}

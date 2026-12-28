@@ -1,0 +1,26 @@
+{
+ "action": "4f953995b324",
+ "game_time_after": 4638,
+ "game_time_before": 4637,
+ "image": "core-settled-status.png",
+ "screen": {
+  "class": "dev.zythis.coppermine.client.ToolmakingClient$Bench",
+  "height": 240,
+  "present": true,
+  "title": "Equipment",
+  "width": 320
+ },
+ "step": "core-settled-status",
+ "wall": "2026-12-28T03:39:35",
+ "window": {
+  "active": true,
+  "fullscreen": false,
+  "gui_height": 240,
+  "gui_scale": 2.0,
+  "gui_width": 320,
+  "height": 480,
+  "screen_height": 480,
+  "screen_width": 640,
+  "width": 640
+ }
+}

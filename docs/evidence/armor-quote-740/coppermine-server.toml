@@ -1,0 +1,391 @@
+[advancedRefinery]
+	#Fresh source items discarded per point of vanilla XP on a running Work Belt.
+	# Default: 64
+	# Range: 1 ~ 1000000
+	reclamationItemsPerXp = 64
+	#Minimum game ticks between Reclamation payments per player. Extra whole points expire.
+	# Default: 100
+	# Range: 1 ~ 1000000
+	reclamationCooldownTicks = 100
+	#Diamond chance per mineral washed after station level 5 and 128 Mining XP. Zero disables.
+	# Default: 1.0E-4
+	# Range: 0.0 ~ 1.0
+	masteryDiamondChance = 1.0E-4
+	#Fraction of each component line's throughput retained when integrated into the Advanced Refinery. Also scales source startup time.
+	# Default: 0.85
+	# Range: 0.1 ~ 1.0
+	sourceEfficiency = 0.85
+
+#Golem crafting batches: a golem crafts as many at once as its stock and the order allow.
+[golems]
+	#Most crafts in one batch. A batch is also capped at one stack of its product.
+	# Default: 64
+	# Range: 1 ~ 64
+	batchMax = 64
+	#Work for each craft after the first in a batch, as a fraction of one craft's work.
+	#1 means batching saves no time; 0 means a whole batch takes as long as one craft.
+	# Default: 0.25
+	# Range: 0.0 ~ 1.0
+	batchExtraWork = 0.25
+	#Worker experience per successful recipe run, assembly step or gardening action. Idle and failed work earn nothing.
+	# Default: 1.0
+	# Range: 0.0 ~ 100.0
+	skillXpRate = 1.0
+	#Additional work speed per level in the active discipline. Levels above ten add a quarter of this rate. Does not change shaft RPM or stress.
+	# Default: 0.04
+	# Range: 0.0 ~ 0.25
+	skillSpeedPerLevel = 0.04
+	#Maximum additional work speed from a worker's own skills. Tool bonuses remain separate and action-specific.
+	# Default: 0.5
+	# Range: 0.0 ~ 1.0
+	skillMaxBonus = 0.5
+	#Golem crafting rolls the Building bench dividends a player's crafts roll, with the golem's own talents.
+	#The gift goes to the workstation's drawer or storage in reach. Off: golem crafts pay no dividends.
+	craftDividends = true
+	#Maximum distance of an explicitly registered mobile worker port. Loaded chunks only; at most eight ports per worker.
+	# Default: 32
+	# Range: 4 ~ 48
+	mobileRange = 32
+
+#The Advanced Refinery's crafting grid (Mechanical Crafting Module).
+[craftingGrid]
+	#Largest grid side. The grid is the largest square the fitted Mechanical Crafters fill, up to this.
+	# Default: 9
+	# Range: 3 ~ 9
+	maxSize = 9
+
+#The Omni-Tool: repair, material investment at the Toolmaking Module, and use experience.
+[omniTool]
+	#Durability one unit of the tool's base material restores, as a fraction of its maximum.
+	# Default: 0.25
+	# Range: 0.01 ~ 1.0
+	repairPerUnit = 0.25
+	#Durability one copper core unit restores during manual Project Table servicing only.
+	#Does not change crafting-grid, anvil, golem or portable repair, or repair of later cores.
+	# Default: 0.5
+	# Range: 0.01 ~ 1.0
+	copperBenchRepairPerUnit = 0.5
+	#Maximum banked XP an enabled maintenance fitting may spend each second.
+	#The player's protected balance and explicitly assigned remaining allowance also apply. Each point repairs two durability.
+	# Default: 4
+	# Range: 1 ~ 64
+	maintenanceXpPerPulse = 4
+	#Items the first investment of a material costs.
+	# Default: 1.0
+	# Range: 1.0 ~ 64.0
+	investBaseCost = 1.0
+	#Each investment of the same material costs this much more, as a fraction of the base cost.
+	#With 0.5 the first five cost 1, 2, 2, 3 and 3.
+	# Default: 0.5
+	# Range: 0.0 ~ 8.0
+	investCostGrowth = 0.5
+	#Diminishing returns: each further unit of one material adds this fraction of the previous unit's bonus.
+	#0.8 caps a material at five times its first unit; 1 means no falloff.
+	# Default: 0.8
+	# Range: 0.0 ~ 1.0
+	investFalloff = 0.8
+	#Multiplier on all tool experience from use, by players and golems.
+	# Default: 1.0
+	# Range: 0.0 ~ 100.0
+	xpRate = 1.0
+	#Harvest rank a player needs to add tilling (with a hoe) to their tool.
+	# Default: 2
+	# Range: 1 ~ 10
+	tillingHarvestRank = 2
+	#Harvest rank a player needs to add shearing (with shears) to their tool.
+	# Default: 3
+	# Range: 1 ~ 10
+	shearingHarvestRank = 3
+	#Building rank a player needs to add engineering (with a Create Wrench) to their tool.
+	# Default: 2
+	# Range: 1 ~ 10
+	engineeringRank = 2
+	#Tool levels (summed over its functions) for each treatment slot beyond the first.
+	# Default: 3
+	# Range: 1 ~ 50
+	levelsPerTreatmentSlot = 3
+
+[equipment]
+	#Drive units in one spring cell. Matrix and core tiers hold four and sixteen cells.
+	# Default: 24000
+	# Range: 1000 ~ 1000000
+	springCapacity = 24000
+	#Drive units per flight tick in Survey. Cruise and Express add 10 and 20.
+	# Default: 16
+	# Range: 1 ~ 500
+	flightCost = 16
+	#Drive units wound per RPM per tick at a turning refinery Toolmaking bench, capped at 256.
+	# Default: 0.5
+	# Range: 0.05 ~ 4.0
+	windingRate = 0.5
+	# Default: 1.0
+	# Range: 0.25 ~ 1.5
+	flightSpeedScale = 1.0
+	#Maximum additional armor per developed armor piece.
+	# Default: 2.0
+	# Range: 0.0 ~ 5.0
+	armorBonusCap = 2.0
+
+[playtesting]
+	#Issue one base clockwork armor set and a usable basic storage belt per player, including existing saves.
+	#Enabled for this playtest pack. Disable for ordinary Survival starts; claimed kits are never issued again automatically.
+	playtestEquipmentKit = false
+	#Let any player use a Proving Gate and the /coppermine qa commands. Off keeps the Proving Ground,
+	#its exports and its live templates to operators.
+	provingGroundOpen = true
+	#Absolute folder for Proving Ground exports, history and the agent's inbox. Empty uses qa/ in the game folder.
+	provingGroundFolder = ""
+
+[worldEdit]
+	#Command permission level a player needs in addition to carrying a WorldEdit Wand.
+	#0 lets any wand holder edit. Set 2 to keep WorldEdit to operators who also carry the wand.
+	# Default: 0
+	# Range: 0 ~ 4
+	permissionLevel = 0
+	#Most positions one WorldEdit operation may read or change: a selection, clipboard, shape, stack or move.
+	# Default: 1048576
+	# Range: 1 ~ 50000000
+	maxBlocks = 1048576
+	#Allow 'template save --export' and 'template pool add' to write into a Coppermine source checkout.
+	#Exports need a resources folder: exportRoot, or coppermine/src/main/resources found above the game directory.
+	export = true
+	#Absolute resources folder for exports. Empty searches upward from the game directory.
+	exportRoot = ""
+
+#Wilds home searches: finding a native village and a fresh clearing beside it.
+[wilds]
+	#Searches that may run at once, one per team. They share one chunk-loading budget,
+	#so more searches do not load more terrain per tick; each just gets a smaller share.
+	# Default: 6
+	# Range: 1 ~ 32
+	maxConcurrentSearches = 6
+	#Clearings prepared in the background while players are online and nobody is searching,
+	#so a new team can be given one at once. Each is checked again before use; 0 turns this off.
+	# Default: 2
+	# Range: 0 ~ 8
+	reserveSize = 2
+
+#Settings apply to new rewards in the active industrial profile.
+#Stop the server or close the save before editing. Zero rank disables that family of bonus finds.
+#These settings never remove native ore drops or paid processing outputs.
+[progression]
+
+	[progression.easy]
+		#Grant one starter companion and Omni-Tool per founding team across Hub homes.
+		oneStarterPair = false
+		#Game ticks to restore one of 24 Defense practice points for non-hostile damage.
+		#Zero allows unlimited training. Hostile monsters always give full practice.
+		# Default: 0
+		# Range: 0 ~ 72000
+		defenseRefillTicks = 0
+
+		[progression.easy.mining]
+			#Original pocket tables and stack sizes. Overrides rank and rarity settings below.
+			#Set false to use tuned pockets. The operator limit is independent.
+			classicPockets = true
+			#Use the lower Mining trade rank of a linked worker and its operator for bonus eligibility.
+			capByOperator = false
+			#Require proof of gold and diamond work for personal rare finds as well.
+			#Tuned companions always need proof and only find fines and coal dust.
+			requireProof = false
+			# Default: 3
+			# Range: 0 ~ 40
+			rawMetalRank = 3
+			#Redstone, lapis and quartz.
+			# Default: 6
+			# Range: 0 ~ 40
+			mineralRank = 6
+			# Default: 6
+			# Range: 0 ~ 40
+			goldRank = 6
+			#Applies to personal diamonds and companion coal dust.
+			# Default: 9
+			# Range: 0 ~ 40
+			diamondRank = 9
+			#One single rare item per N eligible pockets on average. Rolls are mutually exclusive.
+			# Default: 28
+			# Range: 2 ~ 1000000
+			goldOneIn = 28
+			# Default: 15
+			# Range: 2 ~ 1000000
+			diamondOneIn = 15
+			# Default: 15
+			# Range: 2 ~ 1000000
+			companionDustOneIn = 15
+
+		[progression.easy.building]
+			#Percent of the Project Table dividend XP bonus.
+			# Default: 100
+			# Range: 0 ~ 100
+			benchXpPercent = 100
+			#Maximum matching block returns as a percent of qualifying placements.
+			# Default: 50
+			# Range: 0 ~ 50
+			reservePercent = 50
+			#Keep bonus gifts from skipping workshop production.
+			restrictDividends = false
+
+	[progression.normal]
+		#Grant one starter companion and Omni-Tool per founding team across Hub homes.
+		oneStarterPair = true
+		#Game ticks to restore one of 24 Defense practice points for non-hostile damage.
+		#Zero allows unlimited training. Hostile monsters always give full practice.
+		# Default: 100
+		# Range: 0 ~ 72000
+		defenseRefillTicks = 100
+
+		[progression.normal.mining]
+			#Original pocket tables and stack sizes. Overrides rank and rarity settings below.
+			#Set false to use tuned pockets. The operator limit is independent.
+			classicPockets = false
+			#Use the lower Mining trade rank of a linked worker and its operator for bonus eligibility.
+			capByOperator = true
+			#Require proof of gold and diamond work for personal rare finds as well.
+			#Tuned companions always need proof and only find fines and coal dust.
+			requireProof = false
+			# Default: 4
+			# Range: 0 ~ 40
+			rawMetalRank = 4
+			#Redstone, lapis and quartz.
+			# Default: 6
+			# Range: 0 ~ 40
+			mineralRank = 6
+			# Default: 7
+			# Range: 0 ~ 40
+			goldRank = 7
+			#Applies to personal diamonds and companion coal dust.
+			# Default: 11
+			# Range: 0 ~ 40
+			diamondRank = 11
+			#One single rare item per N eligible pockets on average. Rolls are mutually exclusive.
+			# Default: 28
+			# Range: 2 ~ 1000000
+			goldOneIn = 28
+			# Default: 128
+			# Range: 2 ~ 1000000
+			diamondOneIn = 128
+			# Default: 15
+			# Range: 2 ~ 1000000
+			companionDustOneIn = 15
+
+		[progression.normal.building]
+			#Percent of the Project Table dividend XP bonus.
+			# Default: 50
+			# Range: 0 ~ 100
+			benchXpPercent = 50
+			#Maximum matching block returns as a percent of qualifying placements.
+			# Default: 35
+			# Range: 0 ~ 50
+			reservePercent = 35
+			#Keep bonus gifts from skipping workshop production.
+			restrictDividends = true
+
+	[progression.expert]
+		#Grant one starter companion and Omni-Tool per founding team across Hub homes.
+		oneStarterPair = true
+		#Game ticks to restore one of 24 Defense practice points for non-hostile damage.
+		#Zero allows unlimited training. Hostile monsters always give full practice.
+		# Default: 100
+		# Range: 0 ~ 72000
+		defenseRefillTicks = 100
+
+		[progression.expert.mining]
+			#Original pocket tables and stack sizes. Overrides rank and rarity settings below.
+			#Set false to use tuned pockets. The operator limit is independent.
+			classicPockets = false
+			#Use the lower Mining trade rank of a linked worker and its operator for bonus eligibility.
+			capByOperator = true
+			#Require proof of gold and diamond work for personal rare finds as well.
+			#Tuned companions always need proof and only find fines and coal dust.
+			requireProof = true
+			# Default: 5
+			# Range: 0 ~ 40
+			rawMetalRank = 5
+			#Redstone, lapis and quartz.
+			# Default: 7
+			# Range: 0 ~ 40
+			mineralRank = 7
+			# Default: 9
+			# Range: 0 ~ 40
+			goldRank = 9
+			#Applies to personal diamonds and companion coal dust.
+			# Default: 15
+			# Range: 0 ~ 40
+			diamondRank = 15
+			#One single rare item per N eligible pockets on average. Rolls are mutually exclusive.
+			# Default: 28
+			# Range: 2 ~ 1000000
+			goldOneIn = 28
+			# Default: 256
+			# Range: 2 ~ 1000000
+			diamondOneIn = 256
+			# Default: 15
+			# Range: 2 ~ 1000000
+			companionDustOneIn = 15
+
+		[progression.expert.building]
+			#Percent of the Project Table dividend XP bonus.
+			# Default: 50
+			# Range: 0 ~ 100
+			benchXpPercent = 50
+			#Maximum matching block returns as a percent of qualifying placements.
+			# Default: 25
+			# Range: 0 ~ 50
+			reservePercent = 25
+			#Keep bonus gifts from skipping workshop production.
+			restrictDividends = true
+
+	[progression.extreme]
+		#Grant one starter companion and Omni-Tool per founding team across Hub homes.
+		oneStarterPair = true
+		#Game ticks to restore one of 24 Defense practice points for non-hostile damage.
+		#Zero allows unlimited training. Hostile monsters always give full practice.
+		# Default: 100
+		# Range: 0 ~ 72000
+		defenseRefillTicks = 100
+
+		[progression.extreme.mining]
+			#Original pocket tables and stack sizes. Overrides rank and rarity settings below.
+			#Set false to use tuned pockets. The operator limit is independent.
+			classicPockets = false
+			#Use the lower Mining trade rank of a linked worker and its operator for bonus eligibility.
+			capByOperator = true
+			#Require proof of gold and diamond work for personal rare finds as well.
+			#Tuned companions always need proof and only find fines and coal dust.
+			requireProof = true
+			# Default: 0
+			# Range: 0 ~ 40
+			rawMetalRank = 0
+			#Redstone, lapis and quartz.
+			# Default: 0
+			# Range: 0 ~ 40
+			mineralRank = 0
+			# Default: 0
+			# Range: 0 ~ 40
+			goldRank = 0
+			#Applies to personal diamonds and companion coal dust.
+			# Default: 0
+			# Range: 0 ~ 40
+			diamondRank = 0
+			#One single rare item per N eligible pockets on average. Rolls are mutually exclusive.
+			# Default: 28
+			# Range: 2 ~ 1000000
+			goldOneIn = 28
+			# Default: 256
+			# Range: 2 ~ 1000000
+			diamondOneIn = 256
+			# Default: 15
+			# Range: 2 ~ 1000000
+			companionDustOneIn = 15
+
+		[progression.extreme.building]
+			#Percent of the Project Table dividend XP bonus.
+			# Default: 50
+			# Range: 0 ~ 100
+			benchXpPercent = 50
+			#Maximum matching block returns as a percent of qualifying placements.
+			# Default: 25
+			# Range: 0 ~ 50
+			reservePercent = 25
+			#Keep bonus gifts from skipping workshop production.
+			restrictDividends = true

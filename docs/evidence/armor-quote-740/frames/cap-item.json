@@ -1,0 +1,26 @@
+{
+ "action": "3466575ca9c2",
+ "game_time_after": 2947,
+ "game_time_before": 2945,
+ "image": "cap-item.png",
+ "screen": {
+  "class": "dev.zythis.coppermine.client.ToolmakingClient$Bench",
+  "height": 240,
+  "present": true,
+  "title": "Equipment",
+  "width": 320
+ },
+ "step": "cap-item",
+ "wall": "2026-12-28T03:38:11",
+ "window": {
+  "active": true,
+  "fullscreen": false,
+  "gui_height": 240,
+  "gui_scale": 2.0,
+  "gui_width": 320,
+  "height": 480,
+  "screen_height": 480,
+  "screen_width": 640,
+  "width": 640
+ }
+}
