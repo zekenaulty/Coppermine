@@ -65,6 +65,15 @@ class SeamProfileTest(unittest.TestCase):
                 self.assertEqual((row["score"], row["support"]), (0, 0))
                 self.assertEqual((row["first"], row["last"], row["percentile"]), (1, 64, 50))
 
+    def test_equal_strength_at_different_support(self):
+        field = np.zeros((64, 64, 3), dtype=np.uint8)
+        # Same strength because 243 * 56**2 == 192 * 63**2.
+        field[:56, [-1, 0], 0] = 243
+        field[:63, [31, 32], 0] = 192
+        axis = seam_profile.measure(Image.fromarray(field))["axes"]["x"]
+        self.assertEqual(axis["stripe_peak"]["cuts"], [0, 32])
+        self.assertEqual((axis["stripe"]["first"], axis["stripe"]["last"]), (1, 2))
+
     def test_single_edge_is_a_step_and_not_a_stripe(self):
         field = np.full((64, 64), 96, dtype=np.uint8)
         field[:, 32:] = 204

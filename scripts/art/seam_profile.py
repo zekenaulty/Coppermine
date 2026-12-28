@@ -40,7 +40,8 @@ def _axis(lines):
         for cut in range(n):
             contrast = int(total[cut]) / (1000 * n * width)
             support = int(same[cut]) / n if contrast else 0.0
-            score = abs(contrast) * support
+            # Multiplying rounded contrast and support can split a tie.
+            score = abs(int(total[cut])) * int(same[cut]) / (1000 * n * n * width)
             old = profiles[kind][cut]
             if old is None or score > old["score"]:
                 profiles[kind][cut] = dict(width=width, contrast=contrast, support=support, score=score)
