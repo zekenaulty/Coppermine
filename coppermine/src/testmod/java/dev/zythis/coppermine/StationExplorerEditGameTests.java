@@ -9,18 +9,28 @@ import dev.ftb.mods.ftbteams.data.TeamManagerImpl;
 import dev.zythis.coppermine.StationExplorer.*;
 import dev.zythis.coppermine.StationExplorerEdit.*;
 import io.netty.buffer.Unpooled;
+import io.netty.channel.embedded.EmbeddedChannel;
 import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
+import java.util.Map;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.network.Connection;
+import net.minecraft.network.ConnectionProtocol;
 import net.minecraft.network.RegistryFriendlyByteBuf;
+import net.minecraft.network.protocol.PacketFlow;
+import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Blocks;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
+import net.neoforged.neoforge.network.registration.ChannelAttributes;
+import net.neoforged.neoforge.network.registration.NetworkRegistry;
 
 @GameTestHolder("coppermine")
 @PrefixGameTestTemplate(false)
@@ -97,13 +107,17 @@ public final class StationExplorerEditGameTests {
                 if (liquid ? rule.domain() == ConduitDomain.FLUID
                         : rule.domain() == ConduitDomain.ITEM && rule.target() == Direction.UP && rule.number() == 3) {
                     bench.h.assertTrue(snapshot.canEdit(n, i), "permitted rule not editable");
-                    return new Apply(snapshot.request().menuId(), snapshot.view(), n, i, liquid, channel);
+                    return new Apply(snapshot.request().menuId(), snapshot.view(), n, i, liquid ? Field.FROM : Field.TO, channel);
                 }
             }
             throw new AssertionError("missing active rule " + node);
         }
 
         Verdict submit(Apply a) { return menu.explorer.edits.apply(player, menu, a, pos -> true); }
+    }
+
+    private static Apply priority(Apply selection, int value) {
+        return new Apply(selection.menuId(), selection.view(), selection.node(), selection.rule(), Field.PRIORITY, value);
     }
 
     /** One unbranched run folded into test_room. The first 31 conduits fill the page with the station. */
@@ -185,7 +199,7 @@ public final class StationExplorerEditGameTests {
         Apply change(Snapshot page) {
             int index = rule(page);
             bench.h.assertTrue(page.canEdit(0, index), "remote rule not editable");
-            return new Apply(menu.containerId, page.view(), 0, index, false, 4);
+            return new Apply(menu.containerId, page.view(), 0, index, Field.TO, 4);
         }
     }
 
@@ -256,6 +270,13 @@ public final class StationExplorerEditGameTests {
             run.root.setSideClosed(EAST, false);
             h.assertTrue(edits.apply(run.bench.p, run.menu, changed, pos -> true) == Verdict.STALE
                     && run.item.insertChannel == 3, "hidden closure and reopening failed to revoke draft");
+            var priority = priority(run.change(run.follow(run.read(0, -1))), -37);
+            long revision = run.pivot.portRevision();
+            run.root.setSideClosed(EAST, true);
+            run.root.setSideClosed(EAST, false);
+            h.assertTrue(edits.apply(run.bench.p, run.menu, priority, pos -> true) == Verdict.STALE
+                    && run.item.priority == 7 && run.pivot.portRevision() == revision,
+                    "hidden closure and reopening failed to revoke priority edit");
             var replaced = run.change(run.follow(run.read(0, -1)));
             var level = h.getLevel();
             var state = run.root.getBlockState();
@@ -310,7 +331,7 @@ public final class StationExplorerEditGameTests {
                     && scene.at(run.barrel.subtract(run.bench.at)) != null, "missing contact at hop 64");
             int n = scene.nodes().indexOf(far), r = far.rules().indexOf(Rule.of(run.arm, run.item));
             h.assertTrue(page.canEdit(n, r), "contact at hop 64 not editable");
-            var edit = new Apply(run.menu.containerId, page.view(), n, r, false, 4);
+            var edit = new Apply(run.menu.containerId, page.view(), n, r, Field.TO, 4);
             h.assertTrue(run.menu.explorer.edits.apply(run.bench.p, run.menu, edit, pos -> true) == Verdict.APPLIED
                     && run.item.insertChannel == 4, "failed to change the last legal contact");
         });
@@ -351,7 +372,7 @@ public final class StationExplorerEditGameTests {
             var expected = rig.item.save(registries);
             expected.putByte("InsertChannel", (byte)11);
             rig.item.cursor = 42;
-            h.assertTrue(a.channel() != b.channel() && a.node() == b.node() && a.rule() == b.rule(),
+            h.assertTrue(a.value() != b.value() && a.node() == b.node() && a.rule() == b.rule(),
                     "expected different proposals for the same rule");
             h.assertTrue(a.view() != b.view() && a.view() == rig.read().view(), "view shared or invalidated by traffic");
 
@@ -359,7 +380,7 @@ public final class StationExplorerEditGameTests {
             var replay = rig.submit(a);
             var competing = second.explorer.edits.apply(other, second, b, pos -> true);
             var saved = rig.item.save(registries);
-            String outcome = "first " + a.channel() + "=" + first + ", replay=" + replay + ", second " + b.channel()
+            String outcome = "first " + a.value() + "=" + first + ", replay=" + replay + ", second " + b.value()
                     + "=" + competing + ", live=" + rig.item.insertChannel + ", saved=" + saved.getByte("InsertChannel");
             LogUtils.getLogger().info("Explorer competing editors: {}", outcome);
             h.assertTrue(first == Verdict.APPLIED && replay == Verdict.STALE && competing == Verdict.STALE,
@@ -372,6 +393,94 @@ public final class StationExplorerEditGameTests {
                     && rig.pipe.port(ConduitDomain.ITEM, EAST).insertChannel == 0 && rig.fluid.extractChannel == 0,
                     "wrong winner or other settings changed: " + outcome);
         });
+    }
+
+    @GameTest(template = "test_room", batch = "explorer_edits")
+    public static void explorerRegistersNewVersionsOnlyForChangedPackets(GameTestHelper h) {
+        var wire = new Connection(PacketFlow.SERVERBOUND);
+        var channel = new EmbeddedChannel(wire);
+        try {
+            NetworkRegistry.configureMockConnection(wire);
+            var setup = ChannelAttributes.getPayloadSetup(wire);
+            // Each version applies to all following registrations until the next version change.
+            Map<CustomPacketPayload.Type<?>, String> expected = Map.ofEntries(
+                    Map.entry(DrawerViewPayload.TYPE, "1"), Map.entry(Request.TYPE, "4"),
+                    Map.entry(Snapshot.TYPE, "5"), Map.entry(StationExplorerSupply.Cancel.TYPE, "4"),
+                    Map.entry(StationExplorerSupply.Report.TYPE, "4"), Map.entry(Apply.TYPE, "3"),
+                    Map.entry(Result.TYPE, "2"), Map.entry(StationExplorerClipboard.Request.TYPE, "1"),
+                    Map.entry(StationExplorerClipboard.Reply.TYPE, "1"), Map.entry(DrawerCountsPayload.TYPE, "2"),
+                    Map.entry(DrawerReserveViewPayload.TYPE, "1"), Map.entry(DrawerReservePayload.TYPE, "1"),
+                    Map.entry(StationChannelsMenu.Label.TYPE, "1"), Map.entry(StationChannelsMenu.Operate.TYPE, "1"),
+                    Map.entry(ProjectTableReturnPayload.TYPE, "1"), Map.entry(ProjectTableReturnClosedPayload.TYPE, "1"));
+            expected.forEach((type, version) -> {
+                var registered = setup.getChannel(ConnectionProtocol.PLAY, type.id());
+                h.assertTrue(registered != null && version.equals(registered.chosenVersion()),
+                        "expected " + type.id() + " version " + version + ", got " + registered);
+            });
+        } finally { channel.finishAndReleaseAll(); }
+        h.succeed();
+    }
+
+    private static Snapshot fullPage(List<Rule> rules) {
+        var request = new Request(Integer.MAX_VALUE, 42, Direction.NORTH, EAST, 87L, 31,
+                new StationExplorerSupply.Focus(31, 23, 9));
+        var nodes = new ArrayList<Node>();
+        for (int n = 0; n < StationExplorer.MAX_NODES; n++)
+            nodes.add(new Node(new BlockPos(n + 1, 0, 0), SolarThermalContent.CONDUIT.get().defaultBlockState(),
+                    Kind.CONDUIT, 63, 0, 0, rules, true));
+        return new Snapshot(request, new Scene(nodes, Stop.LIMIT, 1 << 31), 88L, 89L,
+                Collections.nCopies(nodes.size(), (1 << rules.size()) - 1));
+    }
+
+    @GameTest(template = "test_room", batch = "explorer_edits")
+    public static void fullExplorerPageKeepsEightByteRulesAndSignedPriority(GameTestHelper h) {
+        var rules = new ArrayList<Rule>();
+        var filters = Filter.values();
+        for (int i = 0; i < StationExplorer.MAX_RULES; i++) {
+            // Cover all sixteen filter pairs, both channel limits and a disabled direction.
+            rules.add(new Rule(EAST, i < 16 ? ConduitDomain.ITEM : ConduitDomain.FLUID, Direction.UP, i & 15,
+                    i & 15, filters[i & 3], i == 0 ? -1 : 15, filters[(i >> 2) & 3], (i & 1) == 0 ? -99 : 99));
+        }
+        var page = fullPage(rules);
+        var buf = new RegistryFriendlyByteBuf(Unpooled.buffer(), h.getLevel().registryAccess());
+        try {
+            Snapshot.CODEC.encode(buf, fullPage(List.of()));
+            int overhead = buf.readableBytes();
+            buf.clear();
+            Snapshot.CODEC.encode(buf, page);
+            int size = buf.readableBytes();
+            h.assertTrue(size < 7 * 1024 && size - overhead == 32 * 24 * 8,
+                    "unexpected full scene size " + size + " with overhead " + overhead);
+            // The last rule precedes exits, cursor, view and the 32 edit masks.
+            int settings = size - (4 + 8 + 8 + 32 * 4) - 2;
+            h.assertTrue(buf.getUnsignedByte(settings) == (Filter.STOCK.ordinal() | Filter.ALLOW.ordinal() << 2)
+                    && buf.getByte(settings + 1) == 99, "incorrect packed filter order or priority byte");
+            var decoded = Snapshot.CODEC.decode(buf);
+            h.assertTrue(page.equals(decoded) && decoded.canEdit(31, 23) && !buf.isReadable(),
+                    "maximum scene lost a rule, setting or mask bit");
+            for (int i = 0; i < 2; i++) {
+                int previous = buf.getByte(settings + i);
+                buf.setByte(settings + i, i == 0 ? 16 : -100);
+                buf.readerIndex(0);
+                boolean refused = false;
+                try { Snapshot.CODEC.decode(buf); } catch (IllegalArgumentException expected) { refused = true; }
+                h.assertTrue(refused, "accepted malformed rule setting " + i);
+                buf.setByte(settings + i, previous);
+            }
+            for (int value : new int[]{-99, 99}) {
+                var edit = new Apply(page.request().menuId(), page.view(), 31, 23, Field.PRIORITY, value);
+                buf.clear();
+                Apply.CODEC.encode(buf, edit);
+                h.assertTrue(edit.equals(Apply.CODEC.decode(buf)) && !buf.isReadable(), "lost signed priority " + value);
+            }
+            rules.add(rules.getFirst());
+            buf.clear();
+            Snapshot.CODEC.encode(buf, fullPage(rules));
+            boolean refused = false;
+            try { Snapshot.CODEC.decode(buf); } catch (IllegalArgumentException expected) { refused = true; }
+            h.assertTrue(refused, "accepted 25 rules on one node");
+        } finally { buf.release(); }
+        h.succeed();
     }
 
     @GameTest(template = "test_room", batch = "explorer_edits")
@@ -399,12 +508,102 @@ public final class StationExplorerEditGameTests {
     }
 
     @GameTest(template = "test_room", batch = "explorer_edits")
+    public static void explorerRejectsInvalidAndInapplicablePriorities(GameTestHelper h) {
+        onEditTick(h, 11, () -> {
+            var rig = new Rig(h);
+            rig.fluid.priority = 47;
+            rig.pipe.portsChanged();
+            var registries = h.getLevel().registryAccess();
+            var item = rig.item.save(registries);
+            var fluid = rig.fluid.save(registries);
+            long revision = rig.pipe.portRevision();
+            var page = rig.read();
+            var extract = rig.change(page, true);
+            var rule = page.scene().nodes().get(extract.node()).rules().get(extract.rule());
+            h.assertTrue(rule.insert() == -1 && rule.priority() == 0
+                    && rig.submit(priority(extract, -1)) == Verdict.DENIED && rig.submit(extract) == Verdict.STALE,
+                    "extract-only rule exposed priority or retained its edit right");
+            var energy = new ConduitPort(ConduitDomain.ENERGY);
+            energy.priority = 32;
+            h.assertTrue(energy.insert && Rule.of(EAST, energy).priority() == 0, "energy exposed insertion priority");
+
+            var buf = new RegistryFriendlyByteBuf(Unpooled.buffer(), registries);
+            try {
+                for (int value : new int[]{7, -100, 100, -128, 127, 256}) {
+                    var selection = rig.change(rig.read(), false);
+                    var bad = priority(selection, value);
+                    buf.clear();
+                    if (value == 256) {
+                        boolean refused = false;
+                        try { Apply.CODEC.encode(buf, bad); } catch (IllegalArgumentException expected) { refused = true; }
+                        h.assertTrue(refused, "out-of-byte priority wrapped to zero");
+                    } else {
+                        Apply.CODEC.encode(buf, bad);
+                        h.assertTrue(bad.equals(Apply.CODEC.decode(buf)) && !buf.isReadable(),
+                                "wire changed invalid priority " + value);
+                    }
+                    h.assertTrue(rig.submit(bad) == Verdict.DENIED && rig.submit(selection) == Verdict.STALE,
+                            "unchanged or out-of-range priority accepted or reusable " + value);
+                }
+            } finally { buf.release(); }
+            h.assertTrue(rig.pipe.portRevision() == revision && item.equals(rig.item.save(registries))
+                    && fluid.equals(rig.fluid.save(registries)), "invalid priority mutated a setting or revision");
+        });
+    }
+
+    @GameTest(template = "test_room", batch = "explorer_edits")
+    public static void itemAndFluidPrioritiesSurviveRefreshAndReloadWithoutOtherChanges(GameTestHelper h) {
+        onEditTick(h, 12, () -> {
+            var rig = new Rig(h);
+            var registries = h.getLevel().registryAccess();
+            rig.fluid.insert = true;
+            rig.fluid.insertChannel = 15;
+            rig.fluid.extractChannel = 11;
+            rig.pipe.portsChanged();
+            rig.item.cursor = 8;
+            rig.fluid.cursor = 5;
+            var item = rig.item.save(registries);
+            var fluid = rig.fluid.save(registries);
+            var sibling = rig.pipe.port(ConduitDomain.ITEM, EAST).save(registries);
+            item.putInt("Priority", -99);
+            fluid.putInt("Priority", 99);
+            var first = priority(rig.change(rig.read(), false), -99);
+            h.assertTrue(rig.submit(first) == Verdict.APPLIED && rig.submit(first) == Verdict.STALE,
+                    "minimum item priority refused or replayed");
+            var second = priority(rig.change(rig.read(), true), 99);
+            h.assertTrue(rig.submit(second) == Verdict.APPLIED && rig.submit(second) == Verdict.STALE,
+                    "maximum fluid priority refused or replayed");
+            var page = rig.read();
+            var toItem = rig.change(page, false);
+            var toFluid = rig.change(page, true);
+            var rules = page.scene().nodes().get(toItem.node()).rules();
+            h.assertTrue(rules.get(toItem.rule()).priority() == -99 && rules.get(toFluid.rule()).priority() == 99
+                    && item.equals(rig.item.save(registries)) && fluid.equals(rig.fluid.save(registries))
+                    && rig.item.cursor == 8 && rig.fluid.cursor == 5, "priority edit lost settings or a turn");
+
+            rig.pipe.loadWithComponents(rig.pipe.saveWithFullMetadata(registries), registries);
+            var savedItem = rig.pipe.routes(ConduitDomain.ITEM, EAST).stream()
+                    .filter(p -> p.target == Direction.UP && p.rule == 3).findFirst().orElseThrow();
+            var savedFluid = rig.pipe.port(ConduitDomain.FLUID, Direction.SOUTH);
+            h.assertTrue(rig.submit(priority(toItem, 0)) == Verdict.STALE
+                    && item.equals(savedItem.save(registries)) && fluid.equals(savedFluid.save(registries))
+                    && savedItem.cursor == 8 && savedFluid.cursor == 5
+                    && sibling.equals(rig.pipe.port(ConduitDomain.ITEM, EAST).save(registries)),
+                    "reload retained a draft or changed a rule");
+            item.remove("Priority");
+            h.assertTrue(rig.submit(priority(rig.change(rig.read(), false), 0)) == Verdict.APPLIED
+                    && item.equals(savedItem.save(registries)) && fluid.equals(savedFluid.save(registries)),
+                    "fresh reset to default changed unrelated settings");
+        });
+    }
+
+    @GameTest(template = "test_room", batch = "explorer_edits")
     public static void explorerRejectsMalformedClosedAndRevokedEdits(GameTestHelper h) {
         var rig = new Rig(h);
         for (int i = 0; i < 6; i++) {
             var a = rig.change(rig.read(), true);
             var bad = new Apply(a.menuId() + (i == 0 ? 1 : 0), a.view(), i == 1 ? -1 : a.node(),
-                    i == 2 ? 24 : a.rule(), i != 3, i == 4 ? 16 : i == 5 ? -1 : 11);
+                    i == 2 ? 24 : a.rule(), i == 3 ? Field.TO : Field.FROM, i == 4 ? 16 : i == 5 ? -1 : 11);
             h.assertTrue(rig.submit(bad) == Verdict.DENIED, "accepted bad field " + i);
         }
         var a = rig.change(rig.read(), false);
@@ -459,8 +658,10 @@ public final class StationExplorerEditGameTests {
     public static void explorerChecksNewClaimOnApply(GameTestHelper h) {
         var rig = new Rig(h);
         var neighbor = rig.bench.viewer("Neighbor");
+        var peer = rig.bench.viewer("Peer");
         CommissionRewardGameTests.login(rig.player);
         CommissionRewardGameTests.login(neighbor);
+        CommissionRewardGameTests.login(peer);
         var manager = FTBChunksAPI.api().getManager();
         var teams = (TeamManagerImpl) FTBTeamsAPI.api().getManager();
         var level = h.getLevel();
@@ -469,11 +670,21 @@ public final class StationExplorerEditGameTests {
         h.assertTrue(manager.getChunk(chunk) == null, "test land already claimed");
         try {
             var a = rig.change(rig.read(), false);
+            var menu = rig.sides(peer);
+            var b = priority(rig.change(rig.read(peer, menu), false), 32);
+            var before = rig.item.save(level.registryAccess());
             h.assertTrue(manager.getOrCreateData(neighbor).claim(source, chunk, false).isSuccess(), "neighbor claim failed");
-            h.assertTrue(rig.submit(a) != Verdict.APPLIED && rig.item.insertChannel == 3, "changed a newly protected port");
+            long revision = rig.pipe.portRevision();
+            var channel = rig.submit(a);
+            var priority = menu.explorer.edits.apply(peer, menu, b, pos -> true);
+            h.assertTrue((channel == Verdict.STALE || channel == Verdict.DENIED)
+                    && (priority == Verdict.STALE || priority == Verdict.DENIED)
+                    && before.equals(rig.item.save(level.registryAccess())) && rig.pipe.portRevision() == revision,
+                    "new claim did not protect both edits: " + channel + ", " + priority);
         } finally {
             var claim = manager.getChunk(chunk);
             if (claim != null) claim.unclaim(source, true);
+            teams.playerLoggedOut(peer);
             teams.playerLoggedOut(rig.player);
             teams.playerLoggedOut(neighbor);
         }

@@ -7,6 +7,7 @@ import dev.zythis.coppermine.ProjectTableMenu;
 import dev.zythis.coppermine.StationUpgradeOrder;
 import dev.zythis.coppermine.StationExplorer.*;
 import dev.zythis.coppermine.StationExplorerEdit.Apply;
+import dev.zythis.coppermine.StationExplorerEdit.Field;
 import dev.zythis.coppermine.StationExplorerSupply.Cancel;
 import dev.zythis.coppermine.StationExplorerCamera;
 import dev.zythis.coppermine.StationExplorerCamera.Hit;
@@ -42,7 +43,7 @@ final class StationExplorerScreen extends Screen {
     private final Direction branch, front;
     private final Button[] faces = new Button[6];
     private Button chooseEdge, follow, start;
-    private Button nextRule, edit, to, from, previousColor, nextColor, apply, cancel;
+    private Button nextRule, edit, to, from, priority, decrease, increase, apply, cancel;
     private Button supply, source, counts, again, settings, upgrades;
     private boolean ordering;
     private List<Button> cameraButtons;
@@ -135,12 +136,15 @@ final class StationExplorerScreen extends Screen {
         });
         settings = add(text("settings"), text("settings_tip"), left, TOP + viewH - 41, 60, this::stopWatching);
         again = add(text("again"), text("again_tip"), right, TOP + viewH - 41, 60, this::observe);
-        to = add(text("to"), text("to_tip"), left, TOP + 80, 60, () -> direction(false));
-        from = add(text("from"), text("from_tip"), right, TOP + 80, 60, () -> direction(true));
-        previousColor = add(Component.literal("-"), text("prev_color"), left, TOP + 115, 18, () -> color(-1));
-        nextColor = add(Component.literal("+"), text("next_color"), left + 106, TOP + 115, 18, () -> color(1));
+        to = add(text("to"), text("to_tip"), left, TOP + 80, 60, () -> chooseField(Field.TO));
+        from = add(text("from"), text("from_tip"), right, TOP + 80, 60, () -> chooseField(Field.FROM));
+        priority = add(text("priority"), text("priority_tip"), left + 72, TOP + 80, 52, () -> chooseField(Field.PRIORITY));
+        priority.visible = false;
+        decrease = add(Component.literal("-"), text("prev_color"), left, TOP + 115, 18, () -> adjust(-1));
+        increase = add(Component.literal("+"), text("next_color"), left + 106, TOP + 115, 18, () -> adjust(1));
         cancel = add(text("cancel"), text("cancel_tip"), left, TOP + 137, 60, () -> draft = null);
         apply = add(text("apply"), text("apply_tip"), right, TOP + 137, 60, this::submit);
+        if (draft != null) draftControls();
         home();
         if (ticks == 0 && pending == null) refresh();
     }
@@ -204,7 +208,7 @@ final class StationExplorerScreen extends Screen {
             var result = menu.explorer.edits.received();
             if (result != null && result.view() == submitted.view()) {
                 notice(switch (result.verdict()) {
-                    case APPLIED -> "applied";
+                    case APPLIED -> submitted.field() == Field.PRIORITY ? "priority_saved" : "applied";
                     case STALE -> "stale";
                     case DENIED -> "denied";
                     case BUSY -> "try_again";
@@ -305,7 +309,7 @@ final class StationExplorerScreen extends Screen {
         if (!snapshot.canEdit(n, r)) return;
         notice = null;
         if (useClipboard) {
-            if (!supportsClipboard(entry)) return;
+            if (!itemOrFluid(entry)) return;
             pending = null;
             drag = -1;
             reviewing = true;
@@ -320,12 +324,17 @@ final class StationExplorerScreen extends Screen {
             }));
             return;
         }
-        boolean extracting = entry.insert() < 0;
-        draft = new Apply(menu.containerId, snapshot.view(), n, r, extracting, extracting ? entry.extract() : entry.insert());
+        var field = entry.insert() < 0 ? Field.FROM : Field.TO;
+        draft = new Apply(menu.containerId, snapshot.view(), n, r, field, current(entry, field));
+        draftControls();
     }
 
-    private static boolean supportsClipboard(Rule entry) {
+    private static boolean itemOrFluid(Rule entry) {
         return entry.domain() == ConduitDomain.ITEM || entry.domain() == ConduitDomain.FLUID;
+    }
+
+    private static boolean supportsPriority(Rule entry) {
+        return itemOrFluid(entry) && entry.insert() >= 0;
     }
 
     private static boolean acceptsItems(Rule entry) {
@@ -357,22 +366,50 @@ final class StationExplorerScreen extends Screen {
     }
 
     private Rule entry() { return scene.nodes().get(draft.node()).rules().get(draft.rule()); }
-    private int current(boolean extracting) { return extracting ? entry().extract() : entry().insert(); }
 
-    private void direction(boolean extracting) {
-        if (draft == null || current(extracting) < 0) return;
-        draft = new Apply(menu.containerId, draft.view(), draft.node(), draft.rule(), extracting, current(extracting));
+    private static int current(Rule entry, Field field) {
+        return switch (field) {
+            case TO -> entry.insert();
+            case FROM -> entry.extract();
+            case PRIORITY -> entry.priority();
+        };
     }
 
-    private void color(int delta) {
+    private String valueName(int value) {
+        if (draft.field() != Field.PRIORITY) return ConduitPort.channelName(value);
+        return value > 0 ? "+" + value : Integer.toString(value);
+    }
+
+    private void draftControls() {
+        boolean showPriority = supportsPriority(entry());
+        to.setWidth(showPriority ? 32 : 60);
+        from.setX(to.getX() + (showPriority ? 34 : 64));
+        from.setWidth(showPriority ? 36 : 60);
+        boolean editingPriority = draft.field() == Field.PRIORITY;
+        decrease.setTooltip(Tooltip.create(text(editingPriority ? "lower_priority" : "prev_color")));
+        increase.setTooltip(Tooltip.create(text(editingPriority ? "raise_priority" : "next_color")));
+    }
+
+    private void chooseField(Field field) {
         if (draft == null) return;
-        draft = new Apply(menu.containerId, draft.view(), draft.node(), draft.rule(), draft.extracting(),
-                (draft.channel() + delta) & 15);
+        var entry = entry();
+        int value = current(entry, field);
+        if (field == Field.PRIORITY ? !supportsPriority(entry) : value < 0) return;
+        draft = new Apply(menu.containerId, draft.view(), draft.node(), draft.rule(), field, value);
+        draftControls();
+    }
+
+    private void adjust(int delta) {
+        if (draft == null) return;
+        int value = draft.value() + delta;
+        value = draft.field() == Field.PRIORITY
+                ? Math.clamp(value, ConduitPort.MIN_PRIORITY, ConduitPort.MAX_PRIORITY) : value & 15;
+        draft = new Apply(menu.containerId, draft.view(), draft.node(), draft.rule(), draft.field(), value);
     }
 
     private void submit() {
         if (draft == null || snapshot == null || draft.view() != snapshot.view()
-                || current(draft.extracting()) == draft.channel()) return;
+                || current(entry(), draft.field()) == draft.value()) return;
         submittedAt = ticks;
         submitted = draft;
         draft = null;
@@ -537,7 +574,8 @@ final class StationExplorerScreen extends Screen {
         nextRule.visible = edit.visible = supply.visible = clipboard.visible = false;
         for (var button : cameraButtons) button.visible = watch == null;
         source.visible = counts.visible = settings.visible = again.visible = watch != null;
-        to.visible = from.visible = previousColor.visible = nextColor.visible = cancel.visible = apply.visible = draft != null;
+        to.visible = from.visible = decrease.visible = increase.visible = cancel.visible = apply.visible = draft != null;
+        priority.visible = draft != null && supportsPriority(entry());
         if (node != null) {
             if (watch == null) renderScene(g, mx, my);
             inspect(g, node);
@@ -551,7 +589,8 @@ final class StationExplorerScreen extends Screen {
         upgrades.setWidth(CARD - (watch == null ? 10 : 46));
         if (submitted != null) line(g, text("saving"), viewH - 16, StationUi.WARNING);
         else if (notice != null && ticks < noticeUntil)
-            line(g, text(notice), viewH - 16, notice.equals("applied") ? StationUi.SUCCESS : StationUi.WARNING);
+            line(g, text(notice), viewH - 16, notice.equals("applied") || notice.equals("priority_saved")
+                    ? StationUi.SUCCESS : StationUi.WARNING);
         else if (node != null && watch == null && !upgrades.visible) line(g, text(draft != null ? "proposal" : refreshing ? "waiting"
                 : edit.visible ? "channel" : "readonly"), viewH - 16, StationUi.SUCCESS);
         int y = TOP + sceneH + 2;
@@ -698,12 +737,15 @@ final class StationExplorerScreen extends Screen {
             line(g, text("target", MachineItemSidePanel.direction(entry.target())), 67, StationUi.PANEL_TEXT);
             to.active = entry.insert() >= 0;
             from.active = entry.extract() >= 0;
-            StationUi.select(to, !draft.extracting());
-            StationUi.select(from, draft.extracting());
-            int now = current(draft.extracting());
-            apply.active = now != draft.channel();
-            line(g, text("current", ConduitPort.channelName(now)), 101, StationUi.PANEL_TEXT);
-            g.drawCenteredString(font, text("new", ConduitPort.channelName(draft.channel())),
+            StationUi.select(to, draft.field() == Field.TO);
+            StationUi.select(from, draft.field() == Field.FROM);
+            StationUi.select(priority, draft.field() == Field.PRIORITY);
+            decrease.active = draft.field() != Field.PRIORITY || draft.value() > ConduitPort.MIN_PRIORITY;
+            increase.active = draft.field() != Field.PRIORITY || draft.value() < ConduitPort.MAX_PRIORITY;
+            int now = current(entry, draft.field());
+            apply.active = now != draft.value();
+            line(g, text("current", valueName(now)), 101, StationUi.PANEL_TEXT);
+            g.drawCenteredString(font, text("new", valueName(draft.value())),
                     cardX + CARD / 2, TOP + 119, StationUi.WARNING);
             return;
         }
@@ -732,7 +774,7 @@ final class StationExplorerScreen extends Screen {
             var cycle = text("cycle", index + 1, rules.size(), conduit.clipped() ? "+" : "");
             edit.visible = snapshot != null && snapshot.canEdit(scene.nodes().indexOf(conduit), conduit.rules().indexOf(entry));
             edit.active = edit.visible && submitted == null && !refreshing;
-            clipboard.visible = edit.visible && supportsClipboard(entry);
+            clipboard.visible = edit.visible && itemOrFluid(entry);
             clipboard.active = edit.active && !reviewing;
             supply.visible = acceptsItems(entry) && snapshot != null && snapshot.cursor() != 0;
             supply.active = canTravel();
