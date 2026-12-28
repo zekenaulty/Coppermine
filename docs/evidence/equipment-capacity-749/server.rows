@@ -1,0 +1,58 @@
+start N740 setup 1728 case=- menu=closed other=- free=36 dirt=0 stock= loose=
+one N740 one 1745 case=one menu=closed other=- free=0 dirt=2176 stock=9.gear.0.320.0.0,10.copper_block.2 loose=
+one.tool N740 see 1906 case=one menu=2 state=3 rev=2 status=0 tool=gear.0.320.0.0 mat=- preview=-/- cost=0/0 change=0/0 hand=- other=- free=1 dirt=2176 stock=10.copper_block.2 loose=
+one.quote N740 see 1996 case=one menu=2 state=6 rev=4 status=2 tool=gear.0.320.0.0 mat=copper_block.1 preview=gear.1.344.1.0/- cost=1/0 change=8/0 hand=- other=- free=1 dirt=2176 stock=10.copper_block.1 loose=
+one.pre N740 see 1998 case=one menu=2 state=6 rev=4 status=2 tool=gear.0.320.0.0 mat=copper_block.1 preview=gear.1.344.1.0/- cost=1/0 change=8/0 hand=- other=- free=1 dirt=2176 stock=10.copper_block.1 loose=
+one.refused N740 see 2049 case=one menu=2 state=6 rev=4 status=2 tool=gear.0.320.0.0 mat=copper_block.1 preview=gear.1.344.1.0/- cost=1/0 change=8/0 hand=- other=- free=1 dirt=2176 stock=10.copper_block.1 loose=
+one.closed N740 see 2069 case=one menu=closed other=- free=0 dirt=2176 stock=9.gear.0.320.0.0,10.copper_block.2 loose=
+stop.before N740 see 2200 case=one menu=closed other=- free=0 dirt=2176 stock=9.gear.0.320.0.0,10.copper_block.2 loose=
+restart.after N740 see 2535 case=one menu=closed other=- free=0 dirt=2176 stock=9.gear.0.320.0.0,10.copper_block.2 loose=
+one.escrow N740 stow 2536 case=- menu=closed other=- free=36 dirt=0 stock= loose=
+merge N740 merge 2611 case=merge menu=closed other=- free=0 dirt=2112 stock=9.gear.0.320.0.0,10.copper_block.2,11.copper_ingot.56 loose=
+merge.tool N740 see 2733 case=merge menu=2 state=3 rev=2 status=0 tool=gear.0.320.0.0 mat=- preview=-/- cost=0/0 change=0/0 hand=- other=- free=1 dirt=2112 stock=10.copper_block.2,11.copper_ingot.56 loose=
+merge.quote N740 see 2811 case=merge menu=2 state=5 rev=3 status=2 tool=gear.0.320.0.0 mat=copper_block.1 preview=gear.1.344.1.0/gear.4.391.4.0 cost=1/1 change=8/1 hand=- other=- free=1 dirt=2112 stock=10.copper_block.1,11.copper_ingot.56 loose=
+merge.taken N740 see 2839 case=merge menu=2 state=11 rev=4 status=0 tool=- mat=- preview=-/- cost=0/0 change=0/0 hand=- other=- free=0 dirt=2112 stock=9.gear.4.391.4.0,10.copper_block.1,11.copper_ingot.57 loose=
+merge.closed N740 see 2857 case=merge menu=closed other=- free=0 dirt=2112 stock=9.gear.4.391.4.0,10.copper_block.1,11.copper_ingot.57 loose=
+merge.escrow N740 stow 2904 case=- menu=closed other=- free=36 dirt=0 stock= loose=
+two N740 two 2905 case=two menu=closed other=- free=0 dirt=2176 stock=9.gear.0.320.0.0,10.copper_block.1 loose=
+two.tool N740 see 3013 case=two menu=4 state=3 rev=2 status=0 tool=gear.0.320.0.0 mat=- preview=-/- cost=0/0 change=0/0 hand=- other=- free=1 dirt=2176 stock=10.copper_block.1 loose=
+two.quote N740 see 3056 case=two menu=4 state=7 rev=3 status=2 tool=gear.0.320.0.0 mat=copper_block.1 preview=gear.1.344.1.0/gear.4.391.4.0 cost=1/1 change=8/1 hand=- other=- free=2 dirt=2176 stock= loose=
+two.taken N740 see 3083 case=two menu=4 state=13 rev=4 status=0 tool=- mat=- preview=-/- cost=0/0 change=0/0 hand=- other=- free=0 dirt=2176 stock=9.copper_ingot.1,10.gear.4.391.4.0 loose=
+two.closed N740 see 3100 case=two menu=closed other=- free=0 dirt=2176 stock=9.copper_ingot.1,10.gear.4.391.4.0 loose=
+two.escrow N740 stow 3156 case=- menu=closed other=- free=36 dirt=0 stock= loose=
+late N740 late 3158 case=late menu=closed other=- free=0 dirt=2176 stock=9.gear.0.320.0.0,10.copper_block.1 loose=
+late.tool N740 see 3264 case=late menu=6 state=3 rev=2 status=0 tool=gear.0.320.0.0 mat=- preview=-/- cost=0/0 change=0/0 hand=- other=- free=1 dirt=2176 stock=10.copper_block.1 loose=
+late.quote N740 see 3304 case=late menu=6 state=7 rev=3 status=2 tool=gear.0.320.0.0 mat=copper_block.1 preview=gear.1.344.1.0/gear.4.391.4.0 cost=1/1 change=8/1 hand=- other=- free=2 dirt=2176 stock= loose=
+late.pre N740 see 3361 case=late menu=6 state=8 rev=4 status=2 tool=gear.0.320.0.0 mat=copper_block.1 preview=gear.1.344.1.0/- cost=1/0 change=8/0 hand=- other=- free=1 dirt=2176 stock= loose=
+late.refused N740 see 3386 case=late menu=6 state=8 rev=4 status=2 tool=gear.0.320.0.0 mat=copper_block.1 preview=gear.1.344.1.0/- cost=1/0 change=8/0 hand=- other=- free=1 dirt=2176 stock= loose=
+late.restored N740 see 3443 case=late menu=6 state=9 rev=5 status=2 tool=gear.0.320.0.0 mat=copper_block.1 preview=gear.1.344.1.0/gear.4.391.4.0 cost=1/1 change=8/1 hand=- other=- free=2 dirt=2176 stock= loose=
+late.taken N740 see 3471 case=late menu=6 state=15 rev=6 status=0 tool=- mat=- preview=-/- cost=0/0 change=0/0 hand=- other=- free=0 dirt=2176 stock=9.copper_ingot.1,10.gear.4.391.4.0 loose=
+late.closed N740 see 3491 case=late menu=closed other=- free=0 dirt=2176 stock=9.copper_ingot.1,10.gear.4.391.4.0 loose=
+late.escrow N740 stow 3554 case=- menu=closed other=- free=36 dirt=0 stock= loose=
+full N740 full 3557 case=full menu=closed other=- free=0 dirt=2176 stock=9.gear.0.320.0.0,10.copper_block.2 loose=
+full.tool N740 see 3700 case=full menu=8 state=3 rev=2 status=0 tool=gear.0.320.0.0 mat=- preview=-/- cost=0/0 change=0/0 hand=- other=- free=1 dirt=2176 stock=10.copper_block.2 loose=
+full.quote N740 see 3785 case=full menu=8 state=6 rev=4 status=2 tool=gear.0.320.0.0 mat=copper_block.1 preview=gear.1.344.1.0/- cost=1/0 change=8/0 hand=- other=- free=1 dirt=2176 stock=10.copper_block.1 loose=
+full.blocked N740 see 3852 case=full menu=8 state=7 rev=5 status=43 tool=gear.0.320.0.0 mat=copper_block.1 preview=-/- cost=0/0 change=0/0 hand=- other=- free=0 dirt=2176 stock=10.copper_block.1 loose=
+full.after N740 see 3882 case=full menu=8 state=7 rev=5 status=43 tool=gear.0.320.0.0 mat=copper_block.1 preview=-/- cost=0/0 change=0/0 hand=- other=- free=0 dirt=2176 stock=10.copper_block.1 loose=
+full.space N740 see 3959 case=full menu=8 state=8 rev=6 status=2 tool=gear.0.320.0.0 mat=copper_block.1 preview=gear.1.344.1.0/- cost=1/0 change=8/0 hand=- other=- free=1 dirt=2176 stock=10.copper_block.1 loose=
+full.closed N740 see 3979 case=full menu=closed other=- free=0 dirt=2176 stock=9.gear.0.320.0.0,10.copper_block.2 loose=
+full.escrow N740 stow 4030 case=- menu=closed other=- free=36 dirt=0 stock= loose=
+hotbar N740 hotbar 4035 case=hotbar menu=closed other=- free=0 dirt=2176 stock=0.gear.0.320.0.0,10.copper_block.2 loose=
+hotbar.tool N740 see 4192 case=hotbar menu=10 state=3 rev=2 status=0 tool=gear.0.320.0.0 mat=- preview=-/- cost=0/0 change=0/0 hand=- other=- free=1 dirt=2176 stock=10.copper_block.2 loose=
+hotbar.quote N740 see 4292 case=hotbar menu=10 state=6 rev=4 status=2 tool=gear.0.320.0.0 mat=copper_block.1 preview=gear.1.344.1.0/- cost=1/0 change=8/0 hand=- other=- free=1 dirt=2176 stock=10.copper_block.1 loose=
+hotbar.refused N740 see 4320 case=hotbar menu=10 state=7 rev=4 status=2 tool=gear.0.320.0.0 mat=copper_block.1 preview=gear.1.344.1.0/- cost=1/0 change=8/0 hand=- other=- free=1 dirt=2176 stock=10.copper_block.1 loose=
+hotbar.closed N740 see 4342 case=hotbar menu=closed other=- free=0 dirt=2176 stock=0.gear.0.320.0.0,10.copper_block.2 loose=
+hotbar.escrow N740 stow 4412 case=- menu=closed other=- free=36 dirt=0 stock= loose=
+worn N740 worn 4415 case=worn menu=closed other=- free=0 dirt=2240 stock=10.copper_block.1,38.gear.0.320.0.0 loose=
+worn.target N740 see 4557 case=worn menu=12 state=2 rev=2 status=0 tool=- mat=- preview=-/- cost=0/0 change=0/0 hand=- other=- free=0 dirt=2240 stock=10.copper_block.1,38.gear.0.320.0.0 loose=
+worn.quote N740 see 4614 case=worn menu=12 state=6 rev=3 status=2 tool=- mat=copper_block.1 preview=gear.1.344.1.0/gear.4.391.4.0 cost=1/1 change=8/1 hand=- other=- free=1 dirt=2240 stock=38.gear.0.320.0.0 loose=
+worn.applied N740 see 4658 case=worn menu=12 state=12 rev=4 status=0 tool=- mat=- preview=-/- cost=0/0 change=0/0 hand=- other=- free=0 dirt=2240 stock=10.copper_ingot.1,38.gear.4.391.4.0 loose=
+worn.closed N740 see 4680 case=worn menu=closed other=- free=0 dirt=2240 stock=10.copper_ingot.1,38.gear.4.391.4.0 loose=
+worn.escrow N740 stow 4861 case=- menu=closed other=- free=36 dirt=0 stock= loose=
+single N740 single 4867 case=single menu=closed other=- free=0 dirt=2112 stock=9.gear.0.320.0.0,10.copper_block.2 loose=
+single.tool N740 see 5046 case=single menu=14 state=3 rev=2 status=0 tool=gear.0.320.0.0 mat=- preview=-/- cost=0/0 change=0/0 hand=- other=- free=1 dirt=2112 stock=10.copper_block.2 loose=
+single.quote N740 see 5142 case=single menu=14 state=6 rev=4 status=2 tool=gear.0.320.0.0 mat=copper_block.1 preview=gear.1.344.1.0/- cost=1/0 change=8/0 hand=- other=- free=1 dirt=2112 stock=10.copper_block.1 loose=
+single.cursor N740 see 5165 case=single menu=14 state=11 rev=5 status=0 tool=- mat=- preview=-/- cost=0/0 change=0/0 hand=gear.1.344.1.0 other=- free=0 dirt=2112 stock=9.copper_ingot.8,10.copper_block.1 loose=
+single.closed N740 see 5228 case=single menu=closed other=- free=0 dirt=2112 stock=9.copper_ingot.8,10.copper_block.1,12.gear.1.344.1.0 loose=
+single.escrow N740 stow 5452 case=- menu=closed other=- free=36 dirt=0 stock= loose=
+done N740 see 5454 case=- menu=closed other=- free=36 dirt=0 stock= loose=

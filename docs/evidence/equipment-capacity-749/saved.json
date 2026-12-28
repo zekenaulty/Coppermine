@@ -1,0 +1,69 @@
+{
+  "chunk": 5453,
+  "entity_region_bytes": 0,
+  "loose": 0,
+  "starter": 1,
+  "stock": {
+    "full": [
+      0,
+      320,
+      {
+        "minecraft:copper_block": 2
+      }
+    ],
+    "hotbar": [
+      0,
+      320,
+      {
+        "minecraft:copper_block": 2
+      }
+    ],
+    "late": [
+      4,
+      391,
+      {
+        "minecraft:copper_ingot": 1
+      }
+    ],
+    "merge": [
+      4,
+      391,
+      {
+        "minecraft:copper_block": 1,
+        "minecraft:copper_ingot": 57
+      }
+    ],
+    "one": [
+      0,
+      320,
+      {
+        "minecraft:copper_block": 2
+      }
+    ],
+    "single": [
+      1,
+      344,
+      {
+        "minecraft:copper_block": 1,
+        "minecraft:copper_ingot": 8
+      }
+    ],
+    "two": [
+      4,
+      391,
+      {
+        "minecraft:copper_ingot": 1
+      }
+    ],
+    "worn": [
+      4,
+      391,
+      {
+        "minecraft:copper_ingot": 1
+      }
+    ]
+  },
+  "tickets": 0,
+  "unique": 8,
+  "world": 5455
+}
