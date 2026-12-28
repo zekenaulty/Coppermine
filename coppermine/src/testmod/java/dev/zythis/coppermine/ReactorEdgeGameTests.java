@@ -9,7 +9,9 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.ChestBlock;
 import net.minecraft.world.level.block.entity.ComparatorBlockEntity;
+import net.minecraft.world.level.block.state.properties.ChestType;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
@@ -127,22 +129,34 @@ public final class ReactorEdgeGameTests {
     public static void outwardReaderDoesNotProbeBeyondAnUnrelatedConductor(GameTestHelper h) {
         var level = h.getLevel();
         var end = edge(level, 845_646);
-        var at = end.west(3);
+        outward(h, end, false);
+        outward(h, end.north(4), true);
+        h.succeed();
+    }
+
+    private static void outward(GameTestHelper h, BlockPos end, boolean chest) {
+        var level = h.getLevel();
+        var reader = end.west(chest ? 2 : 1);
+        var at = reader.west(2);
         try {
-            comparator(level, end.west(), Direction.EAST, false);
-            level.setBlock(end, Blocks.STONE.defaultBlockState(), QUIET);
+            comparator(level, reader, Direction.EAST, false);
+            level.setBlock(reader.east(), Blocks.STONE.defaultBlockState(), QUIET);
+            if (chest) {
+                level.setBlock(end, Blocks.CHEST.defaultBlockState().setValue(HORIZONTAL_FACING, Direction.NORTH)
+                        .setValue(ChestBlock.TYPE, ChestType.LEFT), QUIET);
+            }
             level.setBlock(at.east(), Blocks.STONE.defaultBlockState(), QUIET);
             var core = reactor(level, at, true);
             cold(h, end.east(), "outward setup");
+            core.setChanged();
             core.deliver(0);
             cold(h, end.east(), "outward reader");
-            h.assertTrue(!level.getBlockTicks().hasScheduledTick(end.west(), Blocks.COMPARATOR),
+            h.assertTrue(!level.getBlockTicks().hasScheduledTick(reader, Blocks.COMPARATOR),
                     "wrong-facing reader queued");
         } finally {
-            for (var pos : new BlockPos[]{end.west(), end.west().below(), end, at.east(), at})
+            for (var pos : new BlockPos[]{reader, reader.below(), reader.east(), end, at.east(), at})
                 level.setBlock(pos, Blocks.AIR.defaultBlockState(), QUIET);
         }
-        h.succeed();
     }
 
     @GameTest(template = "test_room", batch = BATCH)
