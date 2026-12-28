@@ -7,10 +7,12 @@ import static dev.zythis.coppermine.StorageTier.NETHERITE;
 import com.mojang.authlib.GameProfile;
 import com.simibubi.create.api.contraption.BlockMovementChecks;
 import com.simibubi.create.foundation.utility.BlockHelper;
+import io.netty.buffer.Unpooled;
 import java.util.ArrayList;
 import java.util.UUID;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.core.NonNullList;
 import net.minecraft.core.component.DataComponentMap;
 import net.minecraft.core.component.DataComponentPatch;
 import net.minecraft.core.component.DataComponents;
@@ -18,9 +20,12 @@ import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.Tag;
+import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.inventory.ClickType;
+import net.minecraft.world.inventory.ContainerSynchronizer;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.material.Fluids;
@@ -249,6 +254,48 @@ public final class TieredStorageUseGameTests {
                 "gallery or comparator read visible stacks only");
         for (int i = 10; i < 225; i++) s.stock().insert(copper(64), false);
         h.assertTrue(s.stock().total(copper(1)) == 14_400 && s.signal() == 15, "full depth signal");
+        wideMenuCounts(h);
         h.succeed();
+    }
+
+    /** A full store crosses 32 bits. Reproduce the signed shorts used by vanilla menu updates. */
+    private static void wideMenuCounts(GameTestHelper h) {
+        var s = place(h, NETHERITE, false);
+        var reg = h.getLevel().registryAccess();
+        for (int i = 0; i < s.slots(); i++) s.setItem(i, copper(1));
+        for (int grade = 0; grade < 9; grade++) {
+            int sockets = StorageMatrixItem.sockets(grade);
+            h.assertTrue(s.fit(new ItemStack(ProjectTableContent.MATRICES.get(grade).get(), sockets)) == sockets,
+                    "maximum menu grade " + grade);
+        }
+        int capacity = 64 * 16_126_385;
+        long total = 126L * capacity;
+        var saved = s.saveWithoutMetadata(reg);
+        var cells = saved.getCompound(DATA).getList("Cells", Tag.TAG_COMPOUND);
+        for (int i = 0; i < cells.size(); i++) cells.getCompound(i).putLong("Count", capacity);
+        s.loadWithComponents(saved, reg);
+        var player = open(h, s);
+        var server = (TieredStorageMenu) player.containerMenu;
+        var buf = new RegistryFriendlyByteBuf(Unpooled.buffer(), reg);
+        buf.writeVarInt(s.slots());
+        var client = new TieredStorageMenu(1, player.getInventory(), buf);
+        buf.release();
+        server.setSynchronizer(new ContainerSynchronizer() {
+            public void sendInitialData(AbstractContainerMenu menu, NonNullList<ItemStack> slots, ItemStack held, int[] data) {
+                for (int i = 0; i < data.length; i++) client.setData(i, (short) data[i]);
+            }
+            public void sendDataChange(AbstractContainerMenu menu, int id, int value) { client.setData(id, (short) value); }
+            public void sendSlotChange(AbstractContainerMenu menu, int slot, ItemStack stack) {}
+            public void sendCarriedChange(AbstractContainerMenu menu, ItemStack stack) {}
+        });
+        server.sendAllDataToRemote();
+        h.assertTrue(client.depth() == 16_126_385 && client.quantity(53) == capacity
+                && client.total(53) == total && s.signal() == 15, "full client totals truncated");
+        server.clicked(0, 0, ClickType.PICKUP, player);
+        h.assertTrue(ItemStack.matches(server.getCarried(), copper(64)) && client.quantity(0) == capacity - 64
+                && client.total(53) == total - 64 && s.signal() == 14, "hidden high-count change lost");
+        server.clicked(0, 0, ClickType.PICKUP, player);
+        h.assertTrue(server.getCarried().isEmpty() && client.total(53) == total, "wide count did not recover");
+        player.closeContainer();
     }
 }
