@@ -1,0 +1,71 @@
+{
+  "phase-200-early-1": {
+    "action": "3253684e639c",
+    "game_time_before": 16937,
+    "game_time_after": 16939,
+    "screen": {
+      "class": "dev.zythis.coppermine.client.StationExplorerScreen",
+      "height": 240,
+      "present": true,
+      "title": "Conduit explorer",
+      "width": 320
+    },
+    "window": {
+      "active": true,
+      "fullscreen": false,
+      "gui_height": 240,
+      "gui_scale": 3.0,
+      "gui_width": 320,
+      "height": 720,
+      "screen_height": 720,
+      "screen_width": 960,
+      "width": 960
+    }
+  },
+  "phase-200-edge-1": {
+    "action": "ceb6a8ef27f1",
+    "game_time_before": 18647,
+    "game_time_after": 18650,
+    "screen": {
+      "class": "dev.zythis.coppermine.client.StationExplorerScreen",
+      "height": 240,
+      "present": true,
+      "title": "Conduit explorer",
+      "width": 320
+    },
+    "window": {
+      "active": true,
+      "fullscreen": false,
+      "gui_height": 240,
+      "gui_scale": 3.0,
+      "gui_width": 320,
+      "height": 720,
+      "screen_height": 720,
+      "screen_width": 960,
+      "width": 960
+    }
+  },
+  "phase-200-edge-1-east": {
+    "action": "51abd5553e32",
+    "game_time_before": 18684,
+    "game_time_after": 18686,
+    "screen": {
+      "class": "dev.zythis.coppermine.client.StationExplorerScreen",
+      "height": 240,
+      "present": true,
+      "title": "Conduit explorer",
+      "width": 320
+    },
+    "window": {
+      "active": true,
+      "fullscreen": false,
+      "gui_height": 240,
+      "gui_scale": 3.0,
+      "gui_width": 320,
+      "height": 720,
+      "screen_height": 720,
+      "screen_width": 960,
+      "width": 960
+    }
+  }
+}
