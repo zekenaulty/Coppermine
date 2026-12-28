@@ -6,6 +6,8 @@ python scripts/art_descriptions.py generate [--target ASSET ...] [--plan PLAN ..
     Existing records are skipped, so a rerun on complete inputs makes no calls and changes no file.
 python scripts/art_descriptions.py generate --target ASSET --refresh
     Write a proposal beside an existing record and print the diff; the record itself is untouched.
+    An existing proposal or unfinished request blocks another call. Reconcile usage and the private
+    jobs/descriptions/<target hash>.jsonl file before retrying an interrupted request.
 python scripts/art_descriptions.py accept --target ASSET
     Take a proposal. Fields edited by hand since they were generated are kept unless --overwrite-edits is given.
 python scripts/art_descriptions.py preview --target ASSET
@@ -346,26 +348,44 @@ def generate(args, art=None, sources=None, library=None, caller=call):
     def describe(target):
         nonlocal made
         request = gather(target, sources, art, library, args.style)
+        path = art.record_path(target)
+        path.parent.mkdir(parents=True, exist_ok=True)
+        proposal = path.with_suffix(".proposed.json")
+        destination = proposal if args.refresh and path.is_file() else path
+        # Lock the target across workers and restarts, including refreshes with changed inputs.
+        pending = library.root / "jobs" / "descriptions" / f"{sha(target)}.jsonl"
+        pending.parent.mkdir(parents=True, exist_ok=True)
+        try:
+            with pending.open("x", encoding="utf-8") as marker:
+                marker.write(json.dumps({"time": time.strftime("%Y-%m-%dT%H:%M:%S"), "target": target,
+                                         "model": args.model, "inputs_sha256": request["inputs_sha256"]}) + "\n")
+        except FileExistsError:
+            raise RuntimeError(f"Unfinished description. Check usage and reconcile {pending.name} first.") from None
+        if proposal.exists() or destination.exists():
+            pending.unlink()
+            raise FileExistsError("A record or proposal already exists. Review it before requesting another.")
+        with lock:
+            made += 1
         out, usage = caller(args.model, request["prompt"], request["images"], request["schema"], key)
+        # Keep the answer private and recoverable if conversion, ledger or publication fails.
+        with pending.open("a", encoding="utf-8") as marker:
+            marker.write(json.dumps({"output": out, "usage": usage}) + "\n")
         row = {"time": time.strftime("%Y-%m-%dT%H:%M:%S"), "kind": "text", "model": args.model,
                "usage": usage, "usd": round(cost(args.model, usage), 5), "tags": {"describe": target}}
         with lock:
             with (library.root / "ledger.jsonl").open("a", encoding="utf-8") as ledger:
                 ledger.write(json.dumps(row, sort_keys=True) + "\n")
-            made += 1
             if not isinstance(out, dict):
                 raise ValueError("No usable description in the response. Check the receipt before continuing.")
             record = to_record(target, out, request, art, args.model, args.style, request["inputs"]["name"])
-            path = art.record_path(target)
-            path.parent.mkdir(parents=True, exist_ok=True)
-            if path.is_file():
-                proposal = path.with_suffix(".proposed.json")
-                proposal.write_text(dump(record), encoding="utf-8")
+            with destination.open("x", encoding="utf-8") as result:
+                result.write(dump(record))
+            pending.unlink()
+            if destination == proposal:
                 print(f"proposed {target} -> {proposal.name}")
                 sys.stdout.writelines(difflib.unified_diff(path.read_text(encoding="utf-8").splitlines(True),
                                                            dump(record).splitlines(True), path.name, proposal.name))
             else:
-                path.write_text(dump(record), encoding="utf-8")
                 print(f"described {target} -> {path.relative_to(art.root).as_posix()}", flush=True)
 
     batch = todo[:args.max_calls]
@@ -378,10 +398,10 @@ def generate(args, art=None, sources=None, library=None, caller=call):
             target = futures[future]
             try:
                 future.result()
-            except Exception as exc:  # one failure never stops the others; a rerun resumes with what is missing
+            except Exception as exc:  # unreconciled requests remain blocked on the next run
                 failed.append(target)
                 print(f"failed {target}: {type(exc).__name__}: {exc}", flush=True)
-    print(f"{made} request(s); {len(failed)} failed{': ' + ', '.join(failed) if failed else ''}")
+    print(f"{made} request(s) attempted; {len(failed)} failed{': ' + ', '.join(failed) if failed else ''}")
     return 1 if failed else 0
 
 

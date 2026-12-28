@@ -7,6 +7,7 @@ needed: a finish (quilting a seamless face, cutting a sheet) can change without 
 The library is private and lives outside Git:
     blobs/<sha256>.png          every input image, stored once
     jobs/<hash>/request.json    prompt, parameters and the labelled images
+    jobs/<hash>/pending         held until the response and accounting are both complete
     jobs/<hash>/raw.png         the response
     jobs/<hash>/receipt.json    HTTP status, request ID, token usage and the response's SHA-256
     ledger.jsonl                paid requests with estimated costs, plus refusals marked separately
@@ -138,22 +139,45 @@ class Library:
         return self.root / "jobs" / job.name()
 
     def raw(self, job):
-        path = self.folder(job) / "raw.png"
-        return path.read_bytes() if path.is_file() else None
+        folder = self.folder(job)
+        # A writer could still be between raw.png and the receipt or ledger. Keep all of it for reconciliation.
+        def check_pending():
+            if (folder / "pending").exists() or (folder / "raw.png.partial").exists():
+                raise RuntimeError(f"An earlier request for {folder.name[:12]} has an unknown outcome. Check usage "
+                                   "first, then reconcile the pending marker.")
+        check_pending()
+        data = self._saved(folder)
+        check_pending()
+        return data
 
-    def spent(self):
-        """Estimated dollars and the number of paid requests in this library's ledger."""
+    @staticmethod
+    def _saved(folder):
+        path, receipt = folder / "raw.png", folder / "receipt.json"
+        data = path.read_bytes() if path.is_file() else None
+        if receipt.is_file():
+            record = json.loads(receipt.read_text(encoding="utf-8"))
+            if data is None or record.get("sha256") != digest(data):
+                raise RuntimeError(f"Missing or mismatched image for receipt {folder.name[:12]}. Restore the saved job.")
+        return data
+
+    def _paid_rows(self):
         path = self.root / "ledger.jsonl"
         if not path.is_file():
-            return 0.0, 0
-        rows = [json.loads(line) for line in path.read_text(encoding="utf-8").splitlines() if line.strip()]
+            return []
+        with _LEDGER:
+            rows = [json.loads(line) for line in path.read_text(encoding="utf-8").splitlines() if line.strip()]
 
         def refused(row):
             # Earlier libraries kept the refusal marker in tags only.
             old = str((row.get("tags") or {}).get("outcome", "")).startswith("refused (attempt ")
             return row["usd"] == 0 and (row.get("outcome") == "refused" or old)
 
-        return sum(row["usd"] for row in rows), sum(not refused(row) for row in rows)
+        return [row for row in rows if not refused(row)]
+
+    def spent(self):
+        """Estimated dollars and the number of paid requests in this library's ledger."""
+        rows = self._paid_rows()
+        return sum(row["usd"] for row in rows), len(rows)
 
     def paint(self, job, key=None, *, allow=True):
         """The saved response, or one new paid request when allow is true. Returns (png bytes, paid)."""
@@ -163,6 +187,8 @@ class Library:
             return saved, False
         if not allow:
             raise RuntimeError(f"Not painted yet and no request allowed: {folder.name[:12]}")
+        if any(row.get("job") == folder.name for row in self._paid_rows()):
+            raise RuntimeError(f"Job {folder.name[:12]} was already paid for. Restore the saved response.")
         key = key or os.environ.get("OPENAI_API_KEY", "").strip()
         if not key:
             raise RuntimeError("Set OPENAI_API_KEY in the environment for a paid request.")
@@ -181,7 +207,7 @@ class Library:
             raise RuntimeError(f"An earlier request for {folder.name[:12]} has an unknown outcome. Check usage first, "
                                "then reconcile the pending marker.") from None
         # A concurrent worker may have finished after our first lookup.
-        saved = self.raw(job)
+        saved = self._saved(folder)
         if saved is not None:
             pending.unlink()
             return saved, False
@@ -203,7 +229,11 @@ class Library:
             raise
         receipt["sha256"] = digest(data)
         receipt["attempts"] = 1
-        (folder / "raw.png").write_bytes(data)
+        # Never let a concurrent reader see a partial PNG.
+        temporary = folder / "raw.png.partial"
+        with temporary.open("xb") as output:
+            output.write(data)
+        temporary.replace(folder / "raw.png")
         (folder / "receipt.json").write_bytes(encode(receipt))
         row = {"time": time.strftime("%Y-%m-%dT%H:%M:%S"), "job": folder.name, "model": job.model,
                "quality": job.quality, "size": job.size, "images": len(job.images), "usage": receipt.get("usage"),

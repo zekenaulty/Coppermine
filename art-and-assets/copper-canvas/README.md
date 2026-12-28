@@ -97,7 +97,16 @@ Check the [spending rules](../../.agents/skills/copperline-retexture/SKILL.md#sp
 Give `waterline` and `compare_layouts` new output directories. Use fresh disposable profiles for the
 capture scenarios. They place blocks, change player state and can leave chunks loaded in the fixture.
 
-This is the whole workflow for one block, from the list of its textures to the block in game.
+If a request stops early, keep the whole job folder. Check the private usage history and reconcile
+the receipt and ledger before continuing. An image job's `pending` marker or a description in
+`jobs/descriptions/<target hash>.jsonl` can be the only trace of an interrupted call. A description
+may also have a recoverable answer there. Review existing proposals before refreshing. A completed
+repair changes its input painting, so running it again with a positive cap can buy another request.
+Use `--dry-run` to inspect it. A checkpoint's matching, intact masters can skip a paint job even
+when the private response is absent. Restore incomplete jobs before paying for more work.
+
+For inventory art see [one tool or a whole sheet](../../docs/canvas-items.md). For a block,
+follow the steps below from the list of its textures to the block in game.
 
 To find a block worth repairing, `python -m art.face_audit --pack ZIP --out DIR` (from `scripts`) ranks the faces that
 look least like the game's texture.

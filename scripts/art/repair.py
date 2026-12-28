@@ -41,8 +41,13 @@ def selection(piece, source, boxes=None):
     width, height = source.size
     mask = np.zeros((height, width), bool)
     for x, y in piece.get("texels", []):
+        if type(x) is not int or type(y) is not int or not (0 <= x < width and 0 <= y < height):
+            raise ValueError(f"Invalid texel {(x, y)} for {source.size}")
         mask[y, x] = True
     for x0, y0, x1, y1 in piece.get("rects", []):
+        if (any(type(v) is not int for v in (x0, y0, x1, y1))
+                or not (0 <= x0 < x1 <= width and 0 <= y0 < y1 <= height)):
+            raise ValueError(f"Invalid rectangle {(x0, y0, x1, y1)} for {source.size}")
         mask[y0:y1, x0:x1] = True
     for name in piece.get("faces", []):
         found = [rect for label, rect in model_faces(boxes or []) if label == name]

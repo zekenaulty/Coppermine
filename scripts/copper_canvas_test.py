@@ -508,6 +508,39 @@ class LibraryTest(unittest.TestCase):
         with self.assertRaisesRegex(RuntimeError, "no request allowed"):
             self.library.paint(canvas.Job(prompt="dirt"), allow=False)
 
+    def test_ledger_failure_retains_png_but_blocks_reuse_and_repayment(self):
+        def interrupted(job, key):
+            (self.root / "ledger.jsonl").mkdir()  # make the append fail after a response arrives
+            return b"raw-png", {"http_status": 200, "usage": {"output_tokens": 100}}
+
+        with mock.patch.object(canvas, "request", side_effect=interrupted) as request:
+            with self.assertRaises(OSError):
+                self.library.paint(self.job, key="dummy")
+            folder = self.library.folder(self.job)
+            self.assertEqual((folder / "raw.png").read_bytes(), b"raw-png")
+            self.assertTrue((folder / "receipt.json").is_file())
+            self.assertTrue((folder / "pending").is_file())
+            with self.assertRaisesRegex(RuntimeError, "unknown outcome"):
+                self.library.raw(self.job)
+            with self.assertRaisesRegex(RuntimeError, "unknown outcome"):
+                self.library.paint(self.job, key="dummy")
+            request.assert_called_once()
+
+    def test_a_paid_job_with_missing_or_damaged_files_is_not_sent_again(self):
+        with mock.patch.object(canvas, "request", return_value=(b"raw-png", {"http_status": 200})) as request:
+            self.library.paint(self.job, key="dummy")
+            folder = self.library.folder(self.job)
+            (folder / "raw.png").write_bytes(b"damaged")
+            with self.assertRaisesRegex(RuntimeError, "receipt"):
+                self.library.raw(self.job)
+            (folder / "raw.png").unlink()
+            with self.assertRaisesRegex(RuntimeError, "receipt"):
+                self.library.paint(self.job, key="dummy")
+            (folder / "receipt.json").unlink()
+            with self.assertRaisesRegex(RuntimeError, "already paid"):
+                self.library.paint(self.job, key="dummy")
+            request.assert_called_once()
+
     def test_a_refusal_stops_after_one_request_and_never_logs_provider_text(self):
         refused = canvas.RefusedError({"http_status": 400, "error": "safety system: private detail",
                                        "error_code": "moderation_blocked"})
@@ -592,7 +625,7 @@ class LibraryTest(unittest.TestCase):
         record = json.loads(self.library.master_path("minecraft:block/stone").with_suffix(".json").read_text())
         self.assertEqual(record["job"], "b")
 
-    def test_paint_leaves_a_master_already_finished_from_its_saved_request(self):
+    def test_paint_leaves_finished_masters_even_without_the_private_response(self):
         class Job:
             def __init__(self, target):
                 self.target, self.tags, self.images = target, {}, []
@@ -601,7 +634,7 @@ class LibraryTest(unittest.TestCase):
                 return "job-" + self.target
 
         library = self.library
-        library.raw = lambda job: b"saved"
+        library.raw = lambda job: None if job.target == "a:block/done" else b"saved"
         library.save_master("a:block/done", Image.new("RGB", (4, 4)), {"kind": "tile", "job": "job-a:block/done"})
         library.save_master("a:block/old", Image.new("RGB", (4, 4)), {"kind": "tile", "job": "an earlier request"})
         units = [(None, [{"target": "a:block/done", "kind": "tile"}]), (None, [{"target": "a:block/old", "kind": "tile"}])]
@@ -617,10 +650,37 @@ class LibraryTest(unittest.TestCase):
                 mock.patch.object(copper_canvas, "units", return_value=units), \
                 mock.patch.object(copper_canvas, "paintable", return_value=True), \
                 mock.patch.object(copper_canvas, "prepare", side_effect=lambda name, group, *a, **k: (Job(group[0]["target"]), lambda raw: [])), \
-                mock.patch.object(copper_canvas, "keep") as keep, contextlib.redirect_stdout(io.StringIO()):
+                mock.patch.object(copper_canvas, "keep") as keep, mock.patch.object(library, "paint") as paint, \
+                contextlib.redirect_stdout(io.StringIO()):
             self.assertEqual(copper_canvas.paint(args), 0)
+        paint.assert_not_called()
         # Only the master finished from another request is finished again from the saved one.
         self.assertEqual([call.args[1].target for call in keep.call_args_list], ["a:block/old"])
+
+    def test_checkpoint_requires_every_door_half_frame_and_matching_png(self):
+        for entry, resources in [
+            ({"target": "a:t", "bottom": "a:b"}, ["a:t", "a:b"]),
+            ({"target": "a:f@00", "texture": "a:f", "kind": "frames", "frames": [0, 2]}, ["a:f@00", "a:f@02"]),
+            ({"target": "a:tile", "save_as": "a:variant"}, ["a:variant"]),
+        ]:
+            with self.subTest(entry=entry):
+                self.assertFalse(copper_canvas.finished(self.library, [entry], self.job))
+                for resource in resources:
+                    path = self.library.save_master(resource, texture(), {"job": self.job.name()})
+                self.assertTrue(copper_canvas.finished(self.library, [entry], self.job))
+                path.write_bytes(b"damaged")
+                self.assertFalse(copper_canvas.finished(self.library, [entry], self.job, cached=True))
+                with self.assertRaisesRegex(ValueError, "Incomplete masters"):
+                    copper_canvas.finished(self.library, [entry], self.job)
+                path.unlink()
+                with self.assertRaisesRegex(ValueError, "Incomplete masters"):
+                    copper_canvas.finished(self.library, [entry], self.job)
+
+    def test_matching_sheet_words_cannot_hide_damaged_paint(self):
+        path = self.library.save_master("a:tile", texture(), {"cell_sha256": "cell"})
+        path.write_bytes(b"damaged")
+        with self.assertRaisesRegex(ValueError, "recorded master"):
+            copper_canvas.current_cell(self.library, "a:tile", "sheet", "cell")
 
     def test_saves_within_one_second_keep_every_earlier_master(self):
         with mock.patch("time.strftime", return_value="20261223-120000"):
@@ -920,6 +980,14 @@ class RepairTest(unittest.TestCase):
     def painted_everywhere(self, colour=(250, 10, 10)):
         """A response that repainted the whole sheet, the gutters included: the worst a model can do."""
         return Image.new("RGB", (1024, 1024), colour)
+
+    def test_repair_coordinates_never_wrap_clip_or_select_backwards(self):
+        source = texture(16)
+        for selection in ({"texels": [[-1, -1]]}, {"texels": [[16, 2]]}, {"texels": [[False, 0]]},
+                          {"rects": [[0, 0, 17, 1]]}, {"rects": [[3, 4, 2, 8]]}, {"rects": [[0, 1, 2, 1]]}):
+            with self.subTest(selection=selection), self.assertRaisesRegex(ValueError, "Invalid"):
+                self.repair.selection(selection, source)
+        self.assertTrue(self.repair.selection({"rects": [[0, 0, 16, 16]]}, source).all())
 
     def test_only_selected_texels_change_and_alpha_is_kept(self):
         source = texture(16, alpha=True)                 # the top four rows are clear in the game
@@ -2269,6 +2337,9 @@ class PaintWavesTest(unittest.TestCase):
             def raw(self, job):
                 return None
 
+            def master_path(self, target):
+                return Path(folder) / target.replace(":", "_")
+
             def paint(self, job):
                 events.append(("paint", job.target))
                 return b"png", True
@@ -2318,6 +2389,9 @@ class PaintWavesTest(unittest.TestCase):
 
             def raw(self, job):
                 return None
+
+            def master_path(self, target):
+                return Path(folder) / target.replace(":", "_")
 
             def paint(self, job):
                 events.append(("paint", job.target))
@@ -2427,6 +2501,15 @@ class TwinsTest(unittest.TestCase):
 
 
 class ZipTest(unittest.TestCase):
+    def test_a_preexisting_partial_is_never_touched(self):
+        with tempfile.TemporaryDirectory() as folder:
+            pack = Path(folder) / "pack"
+            pack.mkdir()
+            partial = Path(folder) / "Test.zip.partial"
+            partial.write_text("previous work")
+            copper_canvas.zip_pack(pack, Path(folder) / "Test.zip")
+            self.assertEqual(partial.read_text(), "previous work")
+
     def test_nested_zip_is_refused_before_writing_any_files(self):
         with tempfile.TemporaryDirectory() as folder:
             pack = Path(folder)

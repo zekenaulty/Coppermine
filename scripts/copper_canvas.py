@@ -29,6 +29,7 @@ import threading
 import zipfile
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
+from tempfile import TemporaryDirectory
 
 import numpy as np
 from PIL import Image, ImageDraw, ImageFilter
@@ -829,6 +830,12 @@ def units(entries):
     return found
 
 
+def intact_master(library, resource, record):
+    path = library.master_path(resource)
+    return (record.get("resource") == resource and path.is_file()
+            and record.get("sha256") == sha(path.read_bytes()))
+
+
 def current_cell(library, target, name, digest, reference_sha=None):
     """Whether a texture's master was painted from exactly these words and guide, with this style reference, on
     this sheet or any other: the hash leaves out the sheet and position, so regrouping sheets never repaints an
@@ -837,7 +844,11 @@ def current_cell(library, target, name, digest, reference_sha=None):
     if not path.is_file():
         return False
     record = json.loads(path.read_text(encoding="utf-8"))
-    return record.get("cell_sha256") == digest and record.get("reference_sha256") == reference_sha
+    if record.get("cell_sha256") != digest or record.get("reference_sha256") != reference_sha:
+        return False
+    if not intact_master(library, target, record):
+        raise ValueError(f"Check the recorded master for {target} before requesting another sheet")
+    return True
 
 
 def prepare(name, entries, library, sources, words, art, repaint=False):
@@ -853,7 +864,7 @@ def prepare(name, entries, library, sources, words, art, repaint=False):
     job, info = build_sheet(name, entries, library, sources, words, art)
     if repaint and library.raw(job) is None:
         changed = [(e, i) for e, i in zip(entries, info)
-                   if not current_cell(library, e["target"], name, i[2], i[3])]
+                   if not current_cell(library, e.get("save_as", e["target"]), name, i[2], i[3])]
         if not changed:
             return None, None
         if len(changed) == 1:
@@ -1280,15 +1291,32 @@ def repair(args):
     return 0
 
 
-def finished(library, group, job):
+def finished(library, group, job, *, cached=False):
     """Whether every texture of a unit already has a master finished from this very request. Paint leaves such a
     unit alone; the finish command re-applies finishing. Re-finishing some 900 unchanged masters took three hours
     a run and filed a copy of each in history (#504)."""
+    resources = []
     for entry in group:
-        path = library.master_path(entry.get("save_as", entry["target"])).with_suffix(".json")
-        if not path.is_file() or json.loads(path.read_text(encoding="utf-8")).get("job") != job.name():
-            return False
-    return True
+        if entry.get("kind") == "frames":
+            resources.extend(f"{entry['texture']}@{index:02d}" for index in entry["frames"])
+        else:
+            resources.append(entry.get("save_as", entry["target"]))
+            if entry.get("bottom"):
+                resources.append(entry["bottom"])
+    # Public checkpoints retain the master and its job hash, but omit the paid
+    # response. A partial match calls for recovery, never an automatic repurchase.
+    name = job.name()
+    matches = complete = 0
+    for resource in resources:
+        path = library.master_path(resource).with_suffix(".json")
+        if path.is_file():
+            record = json.loads(path.read_text(encoding="utf-8"))
+            if record.get("job") == name:
+                matches += 1
+                complete += intact_master(library, resource, record)
+    if matches and complete != len(resources) and not cached:
+        raise ValueError(f"Incomplete masters for {name[:12]}. Recover the matching paintings or saved response first.")
+    return complete == len(resources)
 
 
 def paint(args):
@@ -1329,7 +1357,7 @@ def paint(args):
                     print(f"current {label}: every cell is painted from its present words")
                     continue
                 saved = library.raw(job)
-                if saved is not None and finished(library, group, job):
+                if finished(library, group, job, cached=saved is not None):
                     unchanged.append(label)
                     continue
                 if saved is not None:
@@ -3456,15 +3484,16 @@ def zip_pack(folder, target):
     """The pack folder as a resource-pack ZIP (pack.mcmeta at its root), written beside TARGET and moved into place
     only when complete, so a game watching the folder never reads half a file."""
     folder, target = Path(folder), Path(target)
-    partial = target.with_name(target.name + ".partial")
-    if any(path.resolve().is_relative_to(folder.resolve()) for path in (target, partial)):
+    if target.parent.resolve().is_relative_to(folder.resolve()) or target.resolve().is_relative_to(folder.resolve()):
         raise ValueError("the ZIP and its temporary file must be outside the pack folder")
     target.parent.mkdir(parents=True, exist_ok=True)
-    with zipfile.ZipFile(partial, "w", zipfile.ZIP_DEFLATED) as archive:
-        for path in sorted(folder.rglob("*")):
-            if path.is_file():
-                archive.write(path, path.relative_to(folder).as_posix())
-    partial.replace(target)
+    with TemporaryDirectory(dir=target.parent) as scratch:
+        partial = Path(scratch) / "pack.partial"
+        with zipfile.ZipFile(partial, "x", zipfile.ZIP_DEFLATED) as archive:
+            for path in sorted(folder.rglob("*")):
+                if path.is_file():
+                    archive.write(path, path.relative_to(folder).as_posix())
+        partial.replace(target)
     return target
 
 

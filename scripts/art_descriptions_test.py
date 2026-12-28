@@ -239,15 +239,55 @@ class DescriptionsTest(unittest.TestCase):
         self.assertIn("stale: t:block/loam: painted before a change to materials/soil.json", out)
         self.assertEqual(code, 0)
 
-    def test_failures_are_isolated_and_a_rerun_resumes(self):
+    def test_failures_are_isolated_and_an_unknown_outcome_needs_reconciliation(self):
         code, out = self.generate(Caller(fail={"t:block/gate"}), target=["t:block/gate", "t:block/loam"])
         self.assertEqual(code, 1)
         self.assertIn("failed t:block/gate", out)
+        self.assertIn("2 request(s) attempted", out)
         self.assertIsNone(self.art.record("t:block/gate"))
         self.assertIsNotNone(self.art.record("t:block/loam"))
         caller = Caller()
+        code, out = self.generate(caller, target=["t:block/gate", "t:block/loam"])
+        self.assertEqual((code, caller.calls), (1, []))
+        self.assertIn("Unfinished description", out)
+        pending, = (self.library.root / "jobs/descriptions").glob("*.jsonl")
+        self.assertEqual(json.loads(pending.read_text())["target"], "t:block/gate")
+        pending.rename(pending.with_suffix(".reconciled"))  # simulated manual usage review
         self.generate(caller, target=["t:block/gate", "t:block/loam"])
         self.assertEqual(caller.calls, ["t:block/gate"])
+
+    def test_a_second_worker_and_a_repeat_refresh_cannot_replace_a_proposal(self):
+        target = ["t:block/loam"]
+        self.generate(Caller(), target=target)
+        proposal = self.art.record_path(target[0]).with_suffix(".proposed.json")
+        other = Caller()
+
+        def first(*params):
+            code, out = self.generate(other, target=target, refresh=True)
+            self.assertEqual((code, other.calls), (1, []))
+            self.assertIn("Unfinished description", out)
+            return Caller()(*params)
+
+        self.assertEqual(self.generate(first, target=target, refresh=True)[0], 0)
+        proposal.write_text("keep this draft")
+        code, out = self.generate(other, target=target, refresh=True)
+        self.assertEqual((code, other.calls), (1, []))
+        self.assertIn("proposal already exists", out)
+        self.assertEqual(proposal.read_text(), "keep this draft")
+
+    def test_a_proposal_that_appears_during_the_request_survives(self):
+        target = ["t:block/loam"]
+        self.generate(Caller(), target=target)
+        proposal = self.art.record_path(target[0]).with_suffix(".proposed.json")
+
+        def race(*params):
+            proposal.write_text("another draft")
+            return Caller()(*params)
+
+        self.assertEqual(self.generate(race, target=target, refresh=True)[0], 1)
+        self.assertEqual(proposal.read_text(), "another draft")
+        pending, = (self.library.root / "jobs/descriptions").glob("*.jsonl")
+        self.assertEqual(json.loads(pending.read_text().splitlines()[1])["output"], answer(target[0]))
 
     def test_dry_run_counts_and_estimates_without_calls(self):
         caller = Caller()
@@ -278,6 +318,11 @@ class DescriptionsTest(unittest.TestCase):
         self.assertGreater(cost, 0)
         self.assertEqual(count, 1)
         self.assertIsNone(self.art.record("t:block/loam"))
+        next_caller = Caller()
+        self.assertEqual(self.generate(next_caller, target=["t:block/loam"])[0], 1)
+        self.assertEqual(next_caller.calls, [])
+        pending, = (self.library.root / "jobs/descriptions").glob("*.jsonl")
+        self.assertEqual(json.loads(pending.read_text().splitlines()[1])["output"], answer("t:block/loam"))
 
     def test_http_error_omits_provider_body_and_malformed_answer_keeps_usage(self):
         http = mock.Mock()
