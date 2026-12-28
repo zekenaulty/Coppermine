@@ -93,6 +93,11 @@ def _check_record(resource, record):
             raise ValueError(f"Invalid PNG digest for {resource}")
 
 
+def is_native(record):
+    """Either marker is sufficient to require the full checks, even after a partial edit."""
+    return record.get("kind") == KIND or record.get("layout") == _LAYOUT
+
+
 def validate_set(records):
     """Accept a legacy library or the entire approved set, before applying --only."""
     if not isinstance(records, dict):
@@ -101,7 +106,7 @@ def validate_set(records):
     for resource, record in records.items():
         if not isinstance(record, dict):
             raise ValueError(f"Invalid master record for {resource!r}")
-        if record.get("kind") == KIND or record.get("layout") == _LAYOUT:
+        if is_native(record):
             _check_record(resource, record)
             found.add(resource)
     if found and found != RESOURCES:
