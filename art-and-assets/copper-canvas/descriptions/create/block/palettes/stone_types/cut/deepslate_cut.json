@@ -1,0 +1,56 @@
+{
+  "asset": "create:block/palettes/stone_types/cut/deepslate_cut",
+  "name": "Deepslate Cut",
+  "family": "architecture.masonry",
+  "materials": [
+    "slate"
+  ],
+  "identity": "A cut deepslate building block used as a solid structural stone in the Create palette. It is a single seamless cube with no openings, fittings, or special state markers.",
+  "art_direction": {
+    "composition": "Keep the block fully filled and read as heavy cut stone, with a quiet repeating slab pattern that can tile cleanly on all sides. Use broad horizontal bands and stepped shard-like patches to suggest dressed deepslate without introducing mortar or brick courses.",
+    "palette": "Deep blue-black slate greys with a few lighter cool grey planes and muted charcoal seams. The contrast should stay restrained, with only small pale chips and edge highlights to break the surface.",
+    "details": "Paint the surface as layered cut stone with angular facets, faint chisel-like breaks, and a few subtle rectangular strata. Let the texture feel dense and mineral, with soft variation in the stone rather than any ornament.",
+    "character": "Stoic, engineered stone with a cold industrial calm, like a quarry block selected for precision rather than decoration.",
+    "surface_rhythm": "Keep the pattern low-contrast and tileable, with long quiet stretches interrupted by staggered slab shapes.",
+    "lighting": "Use only small local highlights on chipped planes; avoid glossy shine and keep the finish matte."
+  },
+  "preserve": [
+    "A full solid cube with the same texture on all faces.",
+    "No openings, trims, hardware, or distinct front face.",
+    "The cut-stone deepslate silhouette and dark mineral character."
+  ],
+  "avoid": [
+    "Bricks, mortar lines, carvings, or decorative banding.",
+    "Any metallic parts, seams, or carved recesses.",
+    "High-contrast mottling that would read as ore or damage."
+  ],
+  "faces": {
+    "create:block/palettes/stone_types/cut/deepslate_cut": {
+      "part": "all cube faces",
+      "direction": "A seamless sheet of cut deepslate rendered as interlocking dark slate slabs and blocky strata, with a few lighter grey cuts and chipped planes scattered across the surface."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "4f3717ad695bf575f84bea76e36c1cbbd191be9d74b17ac8ef38725246c241a0",
+    "suggested_materials": [
+      "deepslate"
+    ],
+    "generated": {
+      "family": "87b90911a81fefaedf4db215bb65e87d301d5122c4a7e013a3279aef77b72022",
+      "materials": "d114b25d9519e3f126b03ccf68e83f35eb370af8075ddd40226c571080c49873",
+      "identity": "8ee353623eaf47384f2128894f95096b0fb4791276ff8a66a8c5c17d2463d0ef",
+      "art_direction": "f30e5149a319b4f0680d79266c71a4d1456181f7559694c2a776777a967cd46c",
+      "preserve": "46d2e65979df92349baf7eeba73ae88fbb2c86381d4f1d34b234f736d5b23b8c",
+      "avoid": "3a3f3d68bb6e9ab612d38669932132d73eeab23e030dfac7191d0097c0ed3804",
+      "faces": "4272d1c3d3f374520d565adfb1e12c0f5870e84c9f61b8d4d48ae45202bcd788",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

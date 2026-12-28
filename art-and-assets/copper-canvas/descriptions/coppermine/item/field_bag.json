@@ -1,0 +1,62 @@
+{
+  "asset": "coppermine:item/field_bag",
+  "name": "Work Belt (legacy bag)",
+  "family": "items.goods",
+  "materials": [
+    "leather",
+    "forged_iron",
+    "honey_oak"
+  ],
+  "identity": "A compact leather work belt bag, seen as a square satchel with a dark arched strap across the top, a lighter front flap, and a small square buckle or patch near the center-right of the front. The silhouette stays boxy with rounded corners and a slight bulge, reading as a worn tool pouch rather than a purse.",
+  "art_direction": {
+    "composition": "Paint it as a small front-facing utility bag with the top strap bridging over a dark mouth opening, a broad lighter body below, and darker side and bottom seams that keep the pouch compact and sturdy. Use simple layered planes and heavier overlap shadows to make the flap and strap separate clearly.",
+    "palette": "Warm tan and honey-brown leather with deeper cocoa shadows, a dark nearly black opening under the strap, and a small muted brass-to-wooden accent on the fastening detail. Keep the overall tone earthy and workworn, with soft sun-faded highlights on the front.",
+    "details": "The front face is mostly light tan leather with a single centered fastening detail and darker edge shading; the top shows a thick dark strap/handle arching over the opening. The sides and lower edge are darker brown, framing the pouch and giving it a stitched, used look without extra pockets or hardware.",
+    "character": "Practical, rugged, and slightly battered, like a belt pouch used for tools and small parts on a clockwork expedition.",
+    "finish": "Give the leather a worn matte sheen with subtle grain and softened corners, not glossy polish.",
+    "construction": "Emphasize stitched seams and folded edges so the pouch feels hand-made and durable."
+  },
+  "preserve": [
+    "Square pouch silhouette with rounded corners.",
+    "Dark arched top strap/handle crossing above the opening.",
+    "Light front panel with a small central fastening detail.",
+    "Darker side and bottom edges that define the bag's depth.",
+    "Single-item icon composition with no added straps, pockets, or labels."
+  ],
+  "avoid": [
+    "Extra compartments or side flaps not shown in the sprite.",
+    "Metal rings, buckles, or decorative studs beyond the single visible fastening detail.",
+    "Perspective tilt, background, or scene elements."
+  ],
+  "faces": {
+    "coppermine:item/field_bag": {
+      "part": "front",
+      "direction": "Front view of the pouch body"
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "Whether the small center-right detail is a buckle, patch, or stitched reinforcement."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "bd578012808aa38c113b89f4baa6b288918a7d8b394201bb264387cc08513e44",
+    "suggested_materials": [
+      "canvas"
+    ],
+    "generated": {
+      "family": "8142ae713c28a08935652aaa62d5eb50946115cd67cc060f8a40bb7a3c0d728c",
+      "materials": "b7fb803598ec4b20990a9a7be50fb2ac0ea26ca43e80973f88444c3cb2de37e5",
+      "identity": "85e2eb9bd30dd9ad1b0e384e46ec518c017582e2426ee9d838f832ffa8f1aedb",
+      "art_direction": "2800e2722abd2f7f33defc9f2d26649109dd7775ad81641ac06d882b98f8f672",
+      "preserve": "4c9e9debfeec51aa7d4d3843c31b82e6a73b142045abeb7cb5ce8c59b93c830c",
+      "avoid": "acbccc76232e934a462adbc4efd42329ad3137ecb053631233ccd63f1a35c702",
+      "faces": "e03f3d82f51ceb85d5bd40f96c58cc6eddbf7a2fd127fa575a5d1587c899f25a",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "b696f403dd2eeddbe3fcfffe9da8f719f27c04d58023663dedaf5bffe1a36168"
+    }
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "asset": "minecraft:block/vine",
+  "name": "Vines",
+  "family": "flora.plants",
+  "materials": [
+    "foliage"
+  ],
+  "identity": "A wall vine: a mesh of branching vine strands with leaf clusters covering the whole square, with holes between the strands. The single texture is used on the north and south faces only.",
+  "art_direction": {
+    "composition": "Paint a mesh of branching strands, each one or two sprite pixels wide, with small leaf clusters at the joins, covering the square edge to edge with holes only where the shape shows them. No central emblem or border.",
+    "palette": "Use muted jungle greens and yellow-green highlights over darker mossy shadows, with slight biome-tint readiness so the same sprite can shift greener or browner in world use.",
+    "details": "Let the forms break into blocky leaf clusters and strand segments, with thicker knots where strands join.",
+    "character": "Wild, slightly untamed growth with a hand-painted, comic-book crispness.",
+    "alpha_and_spacing": "Keep the holes between strands as the shape shows them: a mesh over the whole square, not a wall of leaves.",
+    "texture_rhythm": "Vary the leaf cluster sizes so the pattern feels natural, with no obvious repeating motif or border band."
+  },
+  "preserve": [
+    "A single vine texture mapped to both north and south faces",
+    "A mesh of strands covering the whole square, with holes between them",
+    "Irregular strands and leaf clusters rather than a solid panel"
+  ],
+  "avoid": [
+    "Solid foliage coverage that hides the transparency.",
+    "Flowers, fruit, roots, or any added supports.",
+    "A framed, bordered, or symmetrical pattern."
+  ],
+  "faces": {
+    "minecraft:block/vine": {
+      "part": "vine sheet",
+      "direction": "A mesh of branching vine strands with small leaf clusters covering the whole square, with holes between the strands and no frame."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "05930032871ec065c16aa372bf2698dec8df67c9c3d02b383aa874c80db8dd23",
+    "suggested_materials": [],
+    "generated": {
+      "family": "f617b09d96a69b974775be3dbff4764fd6d54f7767c4fa8844dab519b1f83f4d",
+      "materials": "3076deba36708a4efa1601fe6b49466921b336d40ebcf2218c8b864a354719a3",
+      "identity": "19efb830cd637a819935b0f2df24003f4bca99a6d3c55e053ce759ef2a1af364",
+      "art_direction": "99858adb8899e76836ea9ec368c0e9a3d2873a57da0e102a7396c1fb1ba69656",
+      "preserve": "f5939dae8e0cfb560aada363b8f584ad939589554a7f924b594657bd4a676f7e",
+      "avoid": "86e5814f4147331a7c65086fa93358346d1ce863c6aef5386a20a1b1e181549d",
+      "faces": "5216fc2a30fc3a8c2555de2ccdc684e43f7a24894348ab79a0fc400e63452e21",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

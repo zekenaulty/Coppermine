@@ -1,0 +1,57 @@
+{
+  "asset": "coppermine:item/six_stage_gear_train",
+  "name": "Six-Stage Gear Train",
+  "family": "machinery.create",
+  "materials": [
+    "brass",
+    "forged_iron",
+    "andesite_alloy"
+  ],
+  "identity": "A compact six-stage gear train module seen as a single inventory item, read as a stacked mechanical block with a rounded row of gear teeth across the top and a darker base beneath.",
+  "art_direction": {
+    "composition": "Build it as a small rectangular machine body with a toothed brass crown, darker iron side mass, and a slim supporting foot that makes the silhouette feel dense and engineered. Keep the top profile slightly stepped and the lower edge simple so the gear train reads clearly at inventory scale.",
+    "palette": "Warm brass highlights, muted brown-gold metal, cool graphite iron, and a pale alloy accent for tiny edge notes; shadows should be deep but compact, with a little verdigris or oil-darkening only in recesses.",
+    "details": "Use crisp rivets, chamfered corners, and compact mechanical separations between the gear stages, but keep the overall shape blocky and legible. Let the teeth and side gearing imply internal motion without adding extra ports, hoses, or labels.",
+    "character": "Precise, sturdy, and workshop-made, like a maintenance part that has seen regular use but is still well cared for.",
+    "surface_wear": "Put polished wear on the most handled edges and darker oil shading in protected seams, with only a few small chips or scuffs.",
+    "gear_rhythm": "Differentiate the six stages through alternating tooth sizes and stepwise spacing, but keep them unified as one compact assembly."
+  },
+  "preserve": [
+    "Single inventory icon for a six-stage gear train.",
+    "Overall compact rectangular silhouette with a toothed top edge and darker lower mass.",
+    "Mechanical, layered construction must remain readable at small scale."
+  ],
+  "avoid": [
+    "Extra knobs, pipes, sockets, or openings not present in the sprite.",
+    "Organic textures, glassy parts, or decorative motifs that would distract from the mechanism."
+  ],
+  "faces": {
+    "coppermine:item/six_stage_gear_train": {
+      "part": "The upper row of gear stages and their teeth",
+      "direction": "top edge and top-facing surfaces; show a stepped brass-and-iron run of interlocked teeth with bright worn rims and darker sheltered valleys."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "821c5f1e0d6c03d4996e8adaaff286d07dd6061df23039928e150fa02a018eb3",
+    "suggested_materials": [
+      "dark_oiled_steel"
+    ],
+    "generated": {
+      "family": "61fc734af76956d332587ffa16d1e4a9541cfec0fa2f5eff9505e5b03370f584",
+      "materials": "42a974720503cde5412f30109bd05ba59f0ccb26d085c166e16660c4ae4cefd1",
+      "identity": "ef9c4221c051ceb87cad2ebf6a50e530efeac5f593dc389e3e45f4a3a5081190",
+      "art_direction": "f2faddaf65e118d2453ce83a8825a44ae03a59edc28e22a0601e529d2d938358",
+      "preserve": "a7cbbc632013ac709b74f700fa07d455ca634bfdc69552f1de46e5feea23245b",
+      "avoid": "34db0f07acbda64de17836455851d20d17a5f75abbdd78293855c35116444c49",
+      "faces": "a1833e2ef1f3e90def3bfa64773a771c5b9e9950b8f9c6a02a26ec6b207e19f1",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

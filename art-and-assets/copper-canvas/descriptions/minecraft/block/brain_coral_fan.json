@@ -1,0 +1,57 @@
+{
+  "asset": "minecraft:block/brain_coral_fan",
+  "name": "Brain Coral Fan",
+  "family": "flora.plants",
+  "materials": [
+    "organic"
+  ],
+  "identity": "A low, flat brain coral fan spread with multiple rounded lobes branching from a small central base, seen as a cut-out sprite on transparency. It reads as a delicate coral thicket with no stem or pot, just the clustered fan shape filling the atlas square.",
+  "art_direction": {
+    "composition": "Paint it as a compact sea-coral cluster with bulbous forked fronds and small gaps between them, keeping the silhouette airy and irregular. The form should feel buoyant and organic, with layered lobes overlapping in a few bold shadow shapes rather than a full solid mass.",
+    "palette": "Use pinks and rose-magenta tones with lighter blush highlights and deeper mauve shadows, plus a few warm coral notes. Keep the values soft and luminous, with the transparent background reserved as empty space.",
+    "details": "Model the surface as smooth fleshy coral with gentle bumps and rounded edges, using small tonal shifts to suggest living texture. The base should be slightly denser and darker, while the upper lobes catch lighter highlights on their outer curves.",
+    "character": "Fragile, reef-like, and living, with a plush organic feel rather than a hard mineral one. It should look like a small sea growth that sways visually even though it is static.",
+    "shape": "Keep the fan low and clustered, with several rounded branches reaching outward in a loose semicircle and leaving open gaps between tips.",
+    "shading": "Use only a few clear shadow masses tucked under overlaps and along inner curves, letting the coral remain bright and readable against the transparent background."
+  },
+  "preserve": [
+    "Transparent cut-out sprite with no background or frame.",
+    "Low brain coral fan silhouette with rounded branching lobes.",
+    "Small denser base and wider clustered top.",
+    "Open gaps between fronds so the shape stays airy and recognisable."
+  ],
+  "avoid": [
+    "Hard stone-like edges or angular geometry.",
+    "Any pot, seabed, or attached block.",
+    "Extra appendages, stems, or markings not implied by the fan shape."
+  ],
+  "faces": {
+    "minecraft:block/brain_coral_fan": {
+      "part": "full fan sprite",
+      "direction": "A compact branching coral cluster with rounded lobes spreading from a denser center, painted as a translucent cut-out with pink-magenta body tones, pale blush highlights, and deeper mauve shadows in the overlaps. The sprite shows only the coral form itself and empty transparency around it, with no opening or fire."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "fb40acf7fadccfc61cf2f841798b97d0ee99bb49aaf3a4b24248a730316e84ce",
+    "suggested_materials": [
+      "coral"
+    ],
+    "generated": {
+      "family": "f617b09d96a69b974775be3dbff4764fd6d54f7767c4fa8844dab519b1f83f4d",
+      "materials": "2ad15e2361d7e15e21eea0c46223c7ed112e77afa6196affed26e0d8bd363dc7",
+      "identity": "d7ca57b55bc9011118d5d1b50007415c52fcce87af95901ed612cbf3b1f59a94",
+      "art_direction": "25c21f1e2c2c668cf2cf8354796be0c496baff2716d3503488bd5d988ef2606d",
+      "preserve": "f7b81db98e0abe006fbc0131f772af094e6b21f69c6e3e2e2506998c0b27b9b0",
+      "avoid": "1bf64325416323b34b2fe2d1a964bfc24b5bc08748f1247a678dfac0c568cb15",
+      "faces": "3f9c662cb3214a0714690b16b2c880ce8c862342fe3f9eacbc6cdb0568dda963",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

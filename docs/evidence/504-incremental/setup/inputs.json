@@ -1,0 +1,68 @@
+{
+  "options": {
+    "enableVsync": false,
+    "fov": 0.0,
+    "fovEffectScale": 0.0,
+    "fullscreen": false,
+    "gamma": 0.5,
+    "guiScale": 2,
+    "maxFps": 60,
+    "mipmapLevels": 4,
+    "particles": 2,
+    "renderDistance": 6,
+    "simulationDistance": 5,
+    "bobView": false,
+    "resourcePacks": [
+      "vanilla",
+      "mod_resources",
+      "file/Full64.zip"
+    ]
+  },
+  "packs": [
+    {
+      "name": "Full64.zip",
+      "sha256": "dbb2bd2ee8181d9a16fcc229250e69e6d16eba4cf367448703d075d804a83ca7",
+      "entries": 4513,
+      "hallmark_sha256": "a00fddfd53653afcc1836aac8b46626c53750da1727a4a7e07e8cf3989df4da7"
+    }
+  ],
+  "loaded": [
+    "vanilla, mod_resources, mod/sodium, mod/kuma_api, mod/fabric_api_base, mod/fabric_renderer_api_v1, mod/jade, mod/commonnetworking, mod/curios, mod/invtweaks, mod/journeymap, mod/controlling, mod/neoforge, mod/searchables, mod/fabric_block_view_api_v2, mod/iris, mod/ftbultimine, mod/architectury, mod/ftblibrary, mod/lootr, mod/mineclient_bridge, mod/balm, mod/fusion, mod/fabric_rendering_data_attachment_v1, mod/colorwheel, mod/flywheel, mod/ponder, mod/create, mod/ftbteams, mod/ftbquests, mod/ftbchunks, mod/coppermine, mod/journeymap_api, mod/mezz_config, mod/jei, mod/defaultoptions, file/Full64.zip"
+  ],
+  "renderer": "llvmpipe (LLVM 19.1.7, 256 bits)",
+  "gl_version": "4.5 (Core Profile) Mesa 25.0.7-2+deb13u1",
+  "bridge": {
+    "name": "mineclient-bridge-neoforge-1.21.1-1.1.8.jar",
+    "sha256": "c539e78855b26b460aac9ba27db7bbf194562e7ec8bb71030b7159d58baaf92d"
+  },
+  "release": {
+    "name": "coppermine-0.41.0.jar",
+    "sha256": "a938f95bf1b1cb15705dcb81bbbf47f059161c79df0919eb4e7a5a227bd976cd"
+  },
+  "minecraft": "1.21.1",
+  "neoforge": "21.1.268",
+  "mod_version": "0.41.0",
+  "game_commit": "07fe98a8eb0a78afed4f3209a4eeaee169e362db",
+  "scenario_at": "3b8de3bcc8043bb59a04a617e808f2a4aa375588",
+  "scenario_original": "30432d8d130202dd004e5efb1e27ecba0495702e",
+  "window": [
+    1280,
+    720
+  ],
+  "crop": "none",
+  "reference_pack": "Full64.zip alone above native game and mod providers",
+  "world": "Creative, Superflat, Overworld, seed 665, noon, no weather, first person",
+  "entity": {
+    "billboard": "fixed",
+    "item_display": "none",
+    "transformation.scale": [
+      3,
+      3,
+      3
+    ],
+    "brightness": {
+      "sky": 15,
+      "block": 15
+    }
+  }
+}

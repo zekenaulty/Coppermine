@@ -1,0 +1,61 @@
+{
+  "asset": "create:item/integrated_circuit",
+  "name": "Integrated Circuit",
+  "family": "items.goods",
+  "materials": [
+    "iron",
+    "copper",
+    "brass"
+  ],
+  "identity": "A small Create-style integrated circuit or logic chip, shown as a compact tilted module with layered rectangular body and a darker banded edge. It reads as a single handheld component with no extra attachments, openings, or moving parts.",
+  "art_direction": {
+    "composition": "A chunky stacked chip form made of a dark base plate and stepped upper layers, with the silhouette tapering slightly toward one end. Keep the flat, blocky layering and the clear separation between the darker lower body and the lighter top surface.",
+    "palette": "Cool indigo-blue and slate purple for the main body, with deep navy shadows and warm brown-copper side accents. Use restrained metallic highlights rather than bright glow, so it feels like a precise machine part.",
+    "details": "Paint the top as a faceted board-like surface with two broad stepped tiers and soft worn edges. The lower rim should feel like a compact metal frame with a few warm-toned contact areas and no visible ports or text.",
+    "character": "Precise, compact, and industrial, like a carefully machined control component kept slightly worn by handling. It should feel technical rather than electronic-glossy, with hand-finished warmth in the metals.",
+    "lighting": "Use even illumination with only small contact shadows where layers overlap, keeping the chip readable at inventory size.",
+    "shape": "Preserve the angled, slightly diamond-like overall silhouette and the staggered upper plate profile."
+  },
+  "preserve": [
+    "Single compact integrated circuit object.",
+    "Layered stepped top with a darker lower band.",
+    "Left and right side edges remain distinctly different in height and color placement.",
+    "No sockets, labels, wires, or extra protrusions."
+  ],
+  "avoid": [
+    "Do not turn it into a full circuit board with traces or components.",
+    "Do not add screws, buttons, ports, or glowing elements.",
+    "Do not make it circular, bulky, or handheld-tool shaped."
+  ],
+  "faces": {
+    "create:item/integrated_circuit": {
+      "part": "main chip body",
+      "direction": "A compact stepped module with a darker navy lower mass, a broad slate-purple top plate, and warm brown side edges tucked under the overhang. The sprite should read as layered machine material with crisp bevels and no printed circuitry, ports, or screens."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The sprite is very small, so the exact material read is ambiguous; treat it as a mixed metal-and-plate component rather than literal electronics."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "5be040d596863742e94f5dc9780ab6355dd9d642b14e2a8be954343a0eabcd07",
+    "suggested_materials": [
+      "silicon"
+    ],
+    "generated": {
+      "family": "8142ae713c28a08935652aaa62d5eb50946115cd67cc060f8a40bb7a3c0d728c",
+      "materials": "4b920c4dadcddf6c9d6101534a97e552c0c109fd884be6aeb212ff9755f89f9e",
+      "identity": "605a7ed5ad2606706718f551d8aac5843aacfdd8395876e105fd3e3b7b31c8e1",
+      "art_direction": "7cb25a9233cc1d37c50560181addd810936cd570514e239fbc43340d57c819a3",
+      "preserve": "30e051b2db6849edd854dde8c9ccb267d5387988f2d9659540184343a6e1d35c",
+      "avoid": "f51c7ecd5108dbea7c09cca7b8f68c430425ea79d8fcdefa8bcfde1f755d26ab",
+      "faces": "19ca71aba292b45e8aece7afecbebf470135f807edacb02f2554197c1f4cac7f",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "95246e5cfc08320a46434419aa99482de21a88b5eb93c9bd9bbbb2303adfaee4"
+    }
+  }
+}

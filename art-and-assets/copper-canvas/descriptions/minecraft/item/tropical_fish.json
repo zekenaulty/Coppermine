@@ -1,0 +1,55 @@
+{
+  "asset": "minecraft:item/tropical_fish",
+  "name": "Tropical Fish",
+  "family": "items.food",
+  "materials": [
+    "organic"
+  ],
+  "identity": "A small tropical fish seen as an inventory icon, angled up-right with a compact body, pointed snout, dorsal fin, tail fin and a few stubby side fins. The silhouette is compact and asymmetrical, with the bright body reading clearly against empty transparency.",
+  "art_direction": {
+    "composition": "Paint it as a single fish body built from chunky faceted shapes, with the head at the upper right and the tail tapering to the lower left. Keep the fins as small projecting accents that preserve the original outline, not extra anatomy.",
+    "palette": "Warm orange and coral over creamy peach highlights, with deeper rust-brown shadows and a small accent of brighter tangerine. Keep the tones lively and sunlit, but compact and plain enough to read instantly as a fish icon.",
+    "details": "Use broad flat planes for the body, with soft pale patches along the midsection and cheek, and darker edges under the belly, tail and fin roots. The eye is tiny and subdued, and there are no bubbles, water, or background elements.",
+    "character": "Friendly and fresh, like a sunlit reef catch rendered in a crisp hand-painted adventure-comic style.",
+    "shape_handling": "Preserve the diagonal swim pose and the simple fin placements, since the icon relies on that silhouette for recognition.",
+    "surface_treatment": "Let the color changes feel like natural fish markings rather than stripes or spots with repeating pattern logic."
+  },
+  "preserve": [
+    "Diagonal up-right orientation.",
+    "Compact fish silhouette with pointed snout and tapering tail.",
+    "Small dorsal, tail, and side fins in their original positions.",
+    "Transparent background around the fish."
+  ],
+  "avoid": [
+    "Adding a bowl, hook, lure, or any fishing equipment.",
+    "Turning the fish into a symmetrical or front-facing design.",
+    "Adding scenery, water, or a cast shadow."
+  ],
+  "faces": {
+    "minecraft:item/tropical_fish": {
+      "part": "entire fish icon",
+      "direction": "A single small tropical fish body angled from lower left to upper right, with the head at the upper right and the tail at the lower left. The sprite shows a warm orange body with pale peach patches, darker rust shading along the underside and fins, and transparent empty space around it."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "eaea4fbfb818a54f3073a8f4af52da02a8527644021df46ada8c8836a085626f",
+    "suggested_materials": [],
+    "generated": {
+      "family": "eb328c80b2b4dc64099bf4dd055eb8b728ef6b2b590117e117bea7673a0a96d1",
+      "materials": "2ad15e2361d7e15e21eea0c46223c7ed112e77afa6196affed26e0d8bd363dc7",
+      "identity": "02a081053c00b49308430dcecd7677b22f7eea1177c2749c80d30fcaf65635c7",
+      "art_direction": "c6913f122d579b51b85baf5491d548477aeabe131b6603586f2a054ea76fb485",
+      "preserve": "492f84006290ca7401e8c0e39794d5857d851c4422a5be480f676a204819fa6a",
+      "avoid": "9ad8a781456148e1729d783f71a5772d446ae7ce7ffb2f151b6075e6d565e859",
+      "faces": "bf05efa0a9d7f5728e0aa6281854df1a61631787064193f77a88a5b488dc9f69",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

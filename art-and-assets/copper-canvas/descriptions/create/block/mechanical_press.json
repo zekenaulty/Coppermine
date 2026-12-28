@@ -19,7 +19,6 @@
   },
   "preserve": [
     "Every region of every face stays where it is in the original: frames, panels, sockets and the transparent margins",
-    "The top and the underside both show the dark I-shaped shaft socket in a pale alloy frame",
     "No ports, vents, windows, labels, emblems, brackets or new moving parts"
   ],
   "avoid": [
@@ -30,7 +29,10 @@
   "faces": {
     "create:block/mechanical_press_bottom": {
       "part": "Underside base face",
-      "direction": "Vertical dark stained timber boards with dark edges at left and right, a short dark iron bar near the top and the bottom, and in the centre a pale alloy frame around the same dark I-shaped shaft socket."
+      "direction": "Vertical dark stained timber boards with dark edges at left and right, a short dark iron bar near the top and the bottom, and in the centre a pale alloy frame around the same dark I-shaped shaft socket.",
+      "preserve": [
+        "The dark I-shaped shaft socket in its pale alloy frame at the centre"
+      ]
     },
     "create:block/mechanical_press_head": {
       "part": "Main press head with central throat",
@@ -38,7 +40,10 @@
     },
     "create:block/mechanical_press_pole": {
       "part": "Vertical support pole",
-      "direction": "Two pieces: on the left, a plain column of light honey wood blocks with vertical grain separated by three pale alloy bands, with no sockets or fittings at its ends; on the right, a narrow smooth pale alloy rod of short stacked segments, metal rather than stone. The transparent margins stay empty."
+      "direction": "Two pieces: on the left, a plain column of light honey wood blocks with vertical grain separated by three pale alloy bands, with no sockets or fittings at its ends; on the right, a narrow smooth pale alloy rod of short stacked segments, metal rather than stone. The transparent margins stay empty.",
+      "preserve": [
+        "Both ends of the wooden column and the rod stay plain: no socket, cap, hole or frame"
+      ]
     },
     "create:block/mechanical_press_side": {
       "part": "Side housing and banded support",
@@ -46,7 +51,10 @@
     },
     "create:block/mechanical_press_top": {
       "part": "Top cap and frame",
-      "direction": "All pale andesite alloy, no wood: a square riveted alloy frame, a darker shadowed alloy band inside it, and an inner stepped alloy frame around a dark iron I-shaped shaft socket at the centre, as in the original."
+      "direction": "All pale andesite alloy, no wood: a square riveted alloy frame, a darker shadowed alloy band inside it, and an inner stepped alloy frame around a dark iron I-shaped shaft socket at the centre, as in the original.",
+      "preserve": [
+        "The dark I-shaped shaft socket in its pale alloy frame at the centre"
+      ]
     }
   },
   "shared": [

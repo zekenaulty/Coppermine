@@ -1,0 +1,59 @@
+{
+  "asset": "create:item/crushed_raw_silver",
+  "name": "Crushed Raw Silver",
+  "family": "items.materials",
+  "materials": [
+    "iron",
+    "stone"
+  ],
+  "identity": "A small irregular heap of crushed raw silver ore fragments, shown as a single inventory icon with no container or tooling. It reads as a compact metallic lump with a few bright exposed faces and darker broken mass around it.",
+  "art_direction": {
+    "composition": "Build the sprite as a clustered nugget shape with jagged facets and uneven chunks, keeping the silhouette compact and slightly flattened. Use a brighter central break and darker under-mass to make it feel like fractured ore rather than a smooth ingot.",
+    "palette": "Cold silvery greys with graphite shadows and a few pale near-white glints. Keep the overall value range tight, with one crisp highlight area and subdued darker edges.",
+    "details": "Paint chipped metallic shards, broken planes and small angular separations across the heap, with subtle facet shifts rather than smooth gradients. Leave the outline irregular and blocky, and suggest a dusty crushed texture without adding dirt or a host rock.",
+    "character": "A stark, mined, freshly crushed look with a utilitarian workshop feel rather than polished treasure. It should feel heavy, raw and mechanically prepared.",
+    "lighting": "Use a single strong highlight on the upper broken faces and reserve darker contact shadows underneath the mass.",
+    "surface": "Let the metal read as fractured and slightly granular, with crisp edge accents on the sharpest pieces."
+  },
+  "preserve": [
+    "Single inventory icon for crushed raw silver.",
+    "Irregular compact heap silhouette with no handle, socket, or separate parts.",
+    "Bright exposed silver faces near the center and darker fragments around the outside.",
+    "Alpha-transparent background outside the object."
+  ],
+  "avoid": [
+    "Polished jewelry-like shine.",
+    "Ore embedded in stone or a mined block silhouette.",
+    "Any added tools, sacks, plates, or container shapes.",
+    "Strong color accents beyond cold silver greys."
+  ],
+  "faces": {
+    "create:item/crushed_raw_silver": {
+      "part": "entire inventory icon",
+      "direction": "A compact pile of broken silver fragments with chunky angular faces, a pale bright core, and darker fractured pieces around the lower edges. The sprite shows only the loose crushed material on transparency, with no extra object or opening. "
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "35c4918f6af67aedeaad7c7cb3101cbaf2b5f48647b2f48ec757c1b639c27904",
+    "suggested_materials": [
+      "silver"
+    ],
+    "generated": {
+      "family": "e88d53dd0f2c744db39f1e1f78b4f431256ef1acdae1b6a531a5ed8beca21e29",
+      "materials": "a6040a665e854a8b47804b55a5be3c911f7c82b01fa763d3e8c5a9fd7b0a3d90",
+      "identity": "bfd89e54d25d64b057c1bafc86a4db37c86ab3a62890506ae21aaf265b813138",
+      "art_direction": "6b9e38e8f0864ad4d26d32d3d51acb6fdda6758db88ce8f2a3e5443e07e0ca34",
+      "preserve": "11fdc781cbc2ff40ec84e3446807d3b4f0114deaa387a9d24e301b4508264c2c",
+      "avoid": "48a1e4975a9a902b364fcadaf58cd4b5921fa4b0b40a45bd056303b2e18340a2",
+      "faces": "6280600ffc4626d71d6f116fd0284aefc4feb10bcd2ae66875e9dbdd1d3e2834",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

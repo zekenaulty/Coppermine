@@ -1,0 +1,59 @@
+{
+  "asset": "coppermine:block/power/dynamo_lid",
+  "name": "Dynamo Lid",
+  "family": "machinery.coppermine",
+  "materials": [
+    "copper",
+    "forged_iron"
+  ],
+  "identity": "A square copper machine lid for a dynamo, seen front-on as a flat top plate with a centered circular hub and no visible openings. The silhouette is a simple 16x16 square with a raised-looking inner ring and a small central insert that marks the mechanism’s core.",
+  "art_direction": {
+    "composition": "Paint it as a compact copper plate with a darker recessed center, framed by a thin border and a concentric ring around the hub. Keep the geometry symmetrical and mechanical, with the central part reading as a fitted cap rather than a hole.",
+    "palette": "Warm salmon copper, amber-brown shading, dark brown seams, and a small deep red center accent with only minimal pale highlights.",
+    "details": "Use heavier ink at the inner ring and outer frame, then let the copper planes open into broad calm areas. The central insert should feel like a seated power node, not a glowing lamp, with crisp edges and slight wear on contact points.",
+    "character": "Sturdy, utilitarian, and slightly heat-polished, like a well-used workshop cover plate. It should feel engineered and centered, with a compact clockwork dignity rather than decoration.",
+    "surface": "Give the outer field a smooth copper panel treatment with subtle facet shifts and a few darker seam shadows, keeping the surface flat overall.",
+    "center": "Render the middle as a small inset core with a dark surround and a redened metal plug or gem-like cap at the very center."
+  },
+  "preserve": [
+    "Square 16x16 lid sprite.",
+    "Centered circular hub/cap motif.",
+    "No extra ports, vents, hinges, or openings.",
+    "Strong outer border and concentric inner ring layout.",
+    "Top-down, front-on flat icon read."
+  ],
+  "avoid": [
+    "Adding bolts, grilles, handles, or pipes.",
+    "Turning the center into a hole or glass window.",
+    "Asymmetry or busy surface noise that obscures the hub."
+  ],
+  "faces": {
+    "coppermine:block/power/dynamo_lid": {
+      "part": "entire lid face",
+      "direction": "front-on top surface with central hub"
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "70897c8374e4d8f32796ec80754dc09e199fe38f9944c4e73a2404f276d5774e",
+    "suggested_materials": [
+      "patinated copper"
+    ],
+    "generated": {
+      "family": "da35141abd735555f698d6fca75fff7fe2615fcd730cae3d5114a3c84e6b8473",
+      "materials": "2c4deea166cdcf623e3ebe526b373844e3a6571918ef4aa2fbc923c02b0eb6cd",
+      "identity": "b6e3626ccdafb53768956194014adcfb8943fbce757e09af3140226d1b515c4b",
+      "art_direction": "2e1770adf7a55e4dfd772db48fb2c145953ddad4280502ac954d832c8b977f33",
+      "preserve": "f339625a0a026f7677b666f0d9c12b2acfec34f29a501de68c5ede62b7454d5c",
+      "avoid": "e2f844ea4418fdb3eb202186ed54ccc2a179603a07a7b201b0309ce6b6ae6b7a",
+      "faces": "08eb6b745beede66a65a199c8ee72f8c7b4b6cc3befa396cc5c5890162af2db3",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

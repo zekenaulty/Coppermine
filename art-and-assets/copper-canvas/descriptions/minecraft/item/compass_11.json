@@ -1,0 +1,59 @@
+{
+  "asset": "minecraft:item/compass_11",
+  "name": "Compass 11",
+  "family": "items.goods",
+  "materials": [
+    "iron",
+    "redstone",
+    "stone"
+  ],
+  "identity": "A small round handheld compass, seen as a single inventory icon with a dark circular body, a pale rim, and a bright needle set across the face. It reads as a navigational instrument with no extra straps, buttons, or visible latch.",
+  "art_direction": {
+    "composition": "Paint it front-on as a compact disc-shaped device with a thick dark housing, a segmented pale ring around the edge, and a needle assembly crossing the center. Keep the silhouette squat and circular, with the needle and inner ring doing most of the recognisable work.",
+    "palette": "Charcoal black, cool grey, off-white highlights, and a vivid red needle accent. Keep the tones muted and mechanical, with a small warm gleam only where the metal catches light.",
+    "details": "Show a dark central dial with a lighter grey inner ring and a bright triangular needle pointing across the face, plus a small pale notch-like highlight near the lower left. Use chunky inked facets and a few crisp metallic highlights so the compass feels worn but precise.",
+    "character": "A sturdy, utilitarian compass with a clockwork-world feel: compact, reliable, and slightly industrial rather than ornate.",
+    "shape": "Preserve the round overall silhouette and the layered rim-and-dial structure so it is instantly read as a compass.",
+    "state": "Keep the needle visibly offset against the dark face, since that is the main state cue in the sprite."
+  },
+  "preserve": [
+    "Round compass silhouette",
+    "Dark central face with lighter rim",
+    "Bright needle crossing the center",
+    "Single inventory icon with transparent background"
+  ],
+  "avoid": [
+    "Extra hands or markers not present in the sprite",
+    "Buttons, hinges, or a clasp",
+    "A map face or decorative compass rose"
+  ],
+  "faces": {
+    "minecraft:item/compass_11": {
+      "part": "main body and dial",
+      "direction": "A compact circular housing with a dark charcoal face, a pale grey outer ring, and a slightly lighter inner ring around the center. The sprite also shows a bright needle-like wedge crossing the dial and a small pale highlight at the lower-left edge, all on transparent background."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "08a878002fc88f5af6860128cf3f9711c5538e7820c75492d34440d9cc94d627",
+    "suggested_materials": [
+      "steel"
+    ],
+    "generated": {
+      "family": "8142ae713c28a08935652aaa62d5eb50946115cd67cc060f8a40bb7a3c0d728c",
+      "materials": "efad0e97d31da249b277842ce25c17f19687591c9c0024e92fa70a2371c7bc84",
+      "identity": "973480445da7b2a971c830120f8bc83ea397a0fa1eea87a03671d8b07b76a415",
+      "art_direction": "de6f8759eb2a64995b357e2502fa6fba246776b2add550d5902be6b6c5e9e724",
+      "preserve": "30ef2f8e2f62d61e9f3350c153358400321f6180a3b5c6889db0ce38955996a5",
+      "avoid": "2c1c994e6c8fe5fcd7959359ab24adf71f196a2f065ee80d809014ac42c7904c",
+      "faces": "5e004ecdbb6add5afd9fd20a2e9b0514a5cee9c858e1df760bb907d3160ac285",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

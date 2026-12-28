@@ -1,0 +1,61 @@
+{
+  "asset": "coppermine:item/flintlock/body",
+  "name": "Body",
+  "family": "items.tools",
+  "materials": [
+    "honey_oak",
+    "iron",
+    "andesite_alloy"
+  ],
+  "identity": "The wooden flintlock gun body, shown as a single diagonal stock-and-barrel assembly with the thicker butt at lower left and the narrow muzzle end at upper right. It keeps the smooth curved underside, the stepped top line, and the small metal-capped end pieces that make it read as a firearm body rather than a loose plank.",
+  "art_direction": {
+    "composition": "A clean diagonal silhouette with a broad wooden grip swelling through the middle and tapering toward both ends, broken by a few compact metal segments near the top ridge and muzzle. The form should feel hand-shaped and functional, with broad rested wood planes and crisp metal accents only where the original sprite places them.",
+    "palette": "Warm honey-brown wood balanced by cool grey iron and pale alloy, with a muted blue-grey metal note near the upper section. Keep the wood rich but subdued, and let the metal read brighter and cooler against it.",
+    "details": "Paint the main body as a carved wooden stock with subtle grain flow following the curve, darker joins at the transitions, and small worn highlights on the edges. The upper metal banding and cap pieces should be compact, angular, and mechanically precise, with no extra fittings or openings.",
+    "character": "Sturdy, pragmatic, and slightly weathered, like a reliable frontier tool made with good joinery and a few machined parts. It should feel plain but carefully built, with a comic-plate clarity and restrained shadow grouping.",
+    "shading": "Use one or two bold shadow shapes to define the underside and the metal transitions, keeping the rest of the planes softly lit.",
+    "surface": "Let the wood show hand-planed facets and faint grain strokes, while the metal stays smoother with crisp edge wear."
+  },
+  "preserve": [
+    "Single 16x16 diagonal body silhouette.",
+    "Thicker lower-left butt and narrower upper-right muzzle end.",
+    "Small metal-capped section near the upper-right end.",
+    "Compact metal segment near the top-middle transition.",
+    "No extra openings, triggers, sights, or attachments."
+  ],
+  "avoid": [
+    "Adding a barrel hole, muzzle opening, or any functional port.",
+    "Turning the body into a complete gun with separate stock hardware not shown in the sprite.",
+    "Decorative engraving, markings, or straps not present in the original layout."
+  ],
+  "faces": {
+    "coppermine:item/flintlock/body": {
+      "part": "The whole item sprite: a diagonal firearm body with the butt and grip at lower left, the main stock through the center, and the tapered front end at upper right.",
+      "direction": "Front-facing inventory sprite, showing the full silhouette and its simple stepped material changes along the length."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "Whether the upper grey section is a distinct iron band or a worn metal sleeve.",
+    "Whether the central brown area represents one continuous wooden stock or two joined wooden pieces."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "a40b95e8c43c6a1dfd8183cacdec9a23960e72104141ae2b5510ed71d4c87f04",
+    "suggested_materials": [],
+    "generated": {
+      "family": "1dc3bb4c3611f87f2cc2b447a9844fdf7dea7005da1d7eb0a3de11d7afb17c55",
+      "materials": "26f1371fc6c527b5abe23c6d65dda23c5beea72af070df3bd1b6e5943fded532",
+      "identity": "fc9d2ac2a9d612ee8bf7f5525822f579cce18f4c946a38864223ebc26ef3a2a2",
+      "art_direction": "65eba68dea7cb1ad126aa4c8403607906baf26c90fd54032c9fa0d1774f1dd0f",
+      "preserve": "9d67b477e077c6cdfe0b2a1409ed02884529dd63ee55db08bcf542cc8cfca4a8",
+      "avoid": "285fb17beb51bc91f346627b83123a447bb72cb3ec6a978a4a24ceaac383f28b",
+      "faces": "885048c72e4eeb762dcbed2794bdeb46f2f69c04773a72ce4bc2a2811f14b8d6",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "d9ea35e4a435e5cfca483f9f73b7503fecdcf7518b50ba1db6b6cabf5ef00003"
+    }
+  }
+}

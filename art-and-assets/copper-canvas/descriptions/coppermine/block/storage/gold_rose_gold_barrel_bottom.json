@@ -1,0 +1,56 @@
+{
+  "asset": "coppermine:block/storage/gold_rose_gold_barrel_bottom",
+  "name": "Gold Rose Gold Barrel Bottom",
+  "family": "architecture.metal",
+  "materials": [
+    "gold",
+    "copper"
+  ],
+  "identity": "The bottom face of a gold rose gold barrel, shown as a flat circular-ended storage base with a central open void and a thick surrounding rim. It reads as the underside cap of a barrel piece, with the outer edge and inner opening staying centered and square in the sprite layout.",
+  "art_direction": {
+    "composition": "Paint a ring-shaped metal bottom with a bright outer band, darker inner collar, and a large central opening left empty/transparent. Keep the silhouette compact and symmetrical, with the barrel’s underside rim emphasized by strong edge contour and simple panel divisions.",
+    "palette": "Rose-gold copper, warm gold, and pale peach highlights, with deeper amber shading in protected seams and a muted brownish-red structural band.",
+    "details": "The sprite shows four corner anchoring blocks tied into the rim, plus a continuous top and bottom band around the opening. The center is a clear hole/transparent void, while the metal around it should feel polished, slightly worn, and mechanically fitted.",
+    "character": "Precise and ornate, like a refined industrial barrel base made from precious metal rather than plain wood. Give it a hand-finished, clockwork-luxe feel with crisp bevels and soft glowing warmth in the metal tones.",
+    "surface_treatment": "Use smooth hammered plates and subtle contact wear on the rim, with darker seams where parts meet.",
+    "readability": "Keep the open center immediately legible as a hollow barrel opening, not a solid disk."
+  },
+  "preserve": [
+    "The object is the bottom face of a barrel storage block.",
+    "A large central opening/void must remain in the middle.",
+    "The outer rim stays square in the sprite and centered with the same overall layout.",
+    "Corner connection pieces and banded framing must remain in their original positions."
+  ],
+  "avoid": [
+    "Do not add extra ports, latches, handles, or new cutouts.",
+    "Do not turn the center into a solid plate or decorate it with a motif.",
+    "Do not shift the corner anchors or change the face into a top/lid view."
+  ],
+  "faces": {
+    "coppermine:block/storage/gold_rose_gold_barrel_bottom": {
+      "part": "bottom face",
+      "direction": "The underside ring and corner anchoring blocks"
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "b65f8c5736bd665b26944306b5c8fa2e963c98a0571ef852728e3e5b5a1e4fad",
+    "suggested_materials": [],
+    "generated": {
+      "family": "23e1e3d8a77796d09f8c1cee376379cdc5aad19d13283131117c67701db738ed",
+      "materials": "aeaf15053822b5f17e85fe2bd397094a22220bfe115c027660c7161d7cd622c3",
+      "identity": "96e9a16b8de02a29b538ec1177609ee152ca91c8f0ba72789e8d5eeee883230a",
+      "art_direction": "e1d0590ce503f5195bdf8e787c4c47a8c1a2e82b5f2febb5ce727ea5b1529e98",
+      "preserve": "b8759bf6f46a36f3204c78ea2765c6b6af6215abc22b5a5b3dbedb6b437d6e8d",
+      "avoid": "fcb0b179af74ebb2a71788b5f16e9f1bdc08f7820504c30c0d474002942edb6a",
+      "faces": "04bd937d6033fd9093477e3d7740bb313a75ad912658230e56b9d5bae05b1d8c",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

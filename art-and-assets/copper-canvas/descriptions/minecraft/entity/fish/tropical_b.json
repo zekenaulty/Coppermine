@@ -1,0 +1,61 @@
+{
+  "asset": "minecraft:entity/fish/tropical_b",
+  "name": "Tropical B",
+  "family": "creatures.beasts",
+  "materials": [
+    "skin",
+    "organic"
+  ],
+  "identity": "A small tropical fish with a rounded silver-grey body, a short forked tail, a tall top fin, paired side fins, and a tiny lower fin. Its body is the main read, with the fins and tail set in the usual fish positions so the silhouette stays unmistakable.",
+  "art_direction": {
+    "composition": "Paint it as a compact fish skin with broad pale grey body planes and slightly different greys on the fins and tail. Keep the form simple and readable, with bold dark outline accents at overlaps and soft form shading across the curved body.",
+    "palette": "Cool grey fish tones with a muted silver body, lighter fins, and a few darker graphite accents around the edges and face. Keep the colours soft and quiet, with only subtle variation between the parts.",
+    "details": "The body should feel smooth and slightly glossy, with gentle banding or mottling in the greys rather than distinct markings. Preserve the small black eye placement and the light, delicate fin shapes, while keeping the overall fish compact and streamlined.",
+    "character": "A calm, plain tropical fish with a clean aquarium feel rather than a flashy reef pattern. It should read as neat, tidy, and lightly metallic in tone.",
+    "fins": "Shape the top fin as a small upright sheet, the side fins as short slivers, and the bottom fin as a tiny tapering tab.",
+    "tail": "Keep the tail short and narrow, with a modest fork and no exaggerated spread."
+  },
+  "preserve": [
+    "Rounded fish body with the same overall proportions and orientation.",
+    "Distinct top fin, left fin, right fin, bottom fin, and tail in their original positions.",
+    "Small visible eye placement near the front of the body.",
+    "Compact silhouette that clearly reads as a tropical fish."
+  ],
+  "avoid": [
+    "Adding scales with heavy patterning or bright striping.",
+    "Changing the fish into a long, eel-like, or deep-bodied shape.",
+    "Adding extra fins, whiskers, spines, or mouth parts not present in the original."
+  ],
+  "faces": {
+    "minecraft:entity/fish/tropical_b": {
+      "part": "top fin",
+      "direction": "A small upright fin sheet in pale silver-grey, with a slightly darker inner half and a clean tapered edge that stays light and delicate. By part: top fin: An upright dorsal fin, pale silver-grey and narrow, with a lightly shaded inner face; left fin: A small pectoral fin on the left side, short and simple, in light grey; right fin: A matching pectoral fin on the right side, short and simple, in light grey; tail: A compact tail fin, forked but modest, shaded in two soft greys; body: The main fish body, rounded and smooth, painted in muted silver-grey with gentle tonal variation and a tiny dark eye; bottom fin: A small ventral fin beneath the body, tiny and tapering, kept light and understated.",
+      "tint": true
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The sprite is very small, so the exact edge shapes of the fins are simplified in the brief."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "94983c3bd3b8fb7e17985729b20a48169a8e4745d883e34806cf28b7712764bc",
+    "suggested_materials": [
+      "pearl"
+    ],
+    "generated": {
+      "family": "a4d1af5678d290dd9740c18ac9340239288fc545c1303b06f291c5569d5febd5",
+      "materials": "a1d3bbfba939aa57a5e3a1773bac4580775b37f005de6036df602dc3ae54897a",
+      "identity": "e4782cd7f4000f83340106f9cb08a295861f9d543247ebe0b0cee35abab3c94e",
+      "art_direction": "5d80622b571b50bb5654c2f9dd909583f053652017cbaee227b8d69ff6158690",
+      "preserve": "d29f3c5ba3594c45cac287c79a6590844cb52ab97aba040bfe4da498e2ceaac6",
+      "avoid": "0f4af3b9ac6083421813ed13b967b03b81f2b6be1e2126f77516420eacac68d1",
+      "faces": "56cf17e56475646a1b4d86b55c71128032e93669209e4f21b363163c964ceb56",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "a36a0135a2ff1caadc93f10fc23bf69f83c81026ce5b0a88376c697478e5148d"
+    }
+  }
+}

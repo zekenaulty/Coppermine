@@ -1,0 +1,56 @@
+{
+  "asset": "minecraft:block/water",
+  "name": "Water",
+  "family": "effects.overlay",
+  "materials": [
+    "glass"
+  ],
+  "identity": "Still water as a full 16x16 liquid tile, filling the square with no rim, container, surface break, or separate parts. It reads as a uniform translucent pool whose edges are only the sprite boundary.",
+  "art_direction": {
+    "composition": "A nearly even watery field with soft pixel-level drift, subtle tonal blocks, and a few brighter patches that imply gentle surface shimmer. The whole square is open and featureless, with transparency doing most of the work.",
+    "palette": "Cool pale blue-green water shifted by biome tint, with soft lavender casts in the sample and brighter milky highlights floating across a mid-tone body.",
+    "details": "Keep the texture calm, flat, and continuous, with only slight rippling variation and no foam, shoreline, bubbles, or directional wave crest. Let the alpha do the sense of depth, and keep the surface quiet enough to tile seamlessly.",
+    "character": "Serene, glassy, and elemental, like still water held in shade. It should feel lucid rather than textured, with only faint shimmer and no visible structure.",
+    "animation": "Design the still frame so the animated version can drift smoothly without introducing new shapes or a hard edge.",
+    "tiling": "Make the tone variations soft and non-repeating, so the tile can repeat without forming a visible pattern."
+  },
+  "preserve": [
+    "It is still water as a transparent liquid tile.",
+    "The sprite fills the full square and has no contained object silhouette.",
+    "No added openings, hardware, borders, or solid frame.",
+    "The texture remains biome-tinted and animated as water."
+  ],
+  "avoid": [
+    "Foam, bubbles, splashes, shoreline, or wave crests.",
+    "Any container, basin, or block-like edging.",
+    "Hard geometric patterning or strong directional motion."
+  ],
+  "faces": {
+    "minecraft:block/water_still": {
+      "part": "entire water tile",
+      "direction": "A full-square translucent water surface with soft layered patches of pale blue-green and lavender-tinted highlights, showing only gentle shimmer and no discrete features or opening.",
+      "tint": true
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "3389d8483ddc6d6d0d69153625af4e33f23d7458cec2e1c5e3b02c31a4264328",
+    "suggested_materials": [],
+    "generated": {
+      "family": "cdf8029dbf584b6200a824c8edf254fcf0668eb1da350fb4df05a9d22d11487d",
+      "materials": "aa4ba403ec64a6d050346d7da04ebb3a89bad28b6c0260f77fcfb30e0ddf671a",
+      "identity": "c0d6d9e1e9ba1cc9059981ef888092821a9f5132512c32689c0aefe39cf64694",
+      "art_direction": "f9f6f45c3b298f6afcdf3926a314c17949083d93e575f290ba145d14a47abb69",
+      "preserve": "a0ef61e34e06f59fd6bb1b4e35230512072e1142b8b80764314fc612506bc830",
+      "avoid": "3280063b24616da093c98cac4979e694fca4a7dc5f2620073c779b4cc4e55cee",
+      "faces": "2de8303dbdac12fc36a1c5b80743211680946a3defd7dcf456ad991f1c80b4b1",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

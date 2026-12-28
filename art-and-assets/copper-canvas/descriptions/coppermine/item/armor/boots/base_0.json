@@ -1,0 +1,65 @@
+{
+  "asset": "coppermine:item/armor/boots/base_0",
+  "name": "Base 0",
+  "family": "items.wearables",
+  "materials": [
+    "honey_oak",
+    "leather",
+    "forged_iron"
+  ],
+  "identity": "A pair of front-facing boots with tall ankle shafts, broad rounded toes, and dark soles, shown as an armor item sprite rather than a worn in-world model. The silhouette stays compact and symmetric, with the shaft opening implied at the top and the sole wrapping under both feet.",
+  "art_direction": {
+    "composition": "Paint the boots as sturdy stitched leather with warm brown panels, a darker toe and heel structure, and a separate metal accent layer for the clasping hardware. Keep the forms blocky and readable, with clear seams, overlaps, and a grounded weight at the sole.",
+    "palette": "Use honey-brown, chestnut, and umber leather tones, with near-black shadow pockets and a small cool metal accent in pale iron. Let the metal version read as muted silver-grey rather than bright chrome, with restrained highlights.",
+    "details": "The main sprite shows a boot pair with a tall leg section, a central opening notch at the top, and layered leather sections around the vamp, ankle, and sole. The metal sprite shows the hardware accents only: a small pale plate near the upper side and a narrow horizontal strap element across the midsection, both kept minimal and biomechanically simple.",
+    "character": "Practical frontier gear with a clockwork-world feel: hardy, hand-made, and slightly rugged, like a boot built for workshops and dusty paths. The finish should feel worn at the bends but still carefully maintained.",
+    "surface_treatment": "Use crisp inked seams and a few broad shadow blocks to separate the leather panels, with subtle grain and worn edges instead of decorative stitching everywhere.",
+    "metal_layer": "On the metal texture, keep the accents small and functional, with polished wear on the most touched edges and no extra ornament."
+  },
+  "preserve": [
+    "Front-facing boot pair silhouette with both boots visible together.",
+    "Tall ankle shafts, rounded toes, and a dark sole line at the bottom.",
+    "Top opening/shaft notch and layered upper-to-lower boot structure.",
+    "Metal accents belong only where the original sprite places them."
+  ],
+  "avoid": [
+    "Do not add buckles, laces, straps, spikes, or seams in new positions.",
+    "Do not turn the boots into tall greaves, shoes without shafts, or separate single boots.",
+    "Do not introduce any new openings, logos, or decorative motifs."
+  ],
+  "faces": {
+    "coppermine:item/armor/boots/base_0": {
+      "part": "front",
+      "direction": "The full boot pair body: upper shafts, front vamps, ankle wraps, and the dark sole band across the bottom. Paint the leather as stacked panels with the opening kept at the top edge and the toes rounded and compact."
+    },
+    "coppermine:item/armor/boots/base_0_metal": {
+      "part": "front",
+      "direction": "The small hardware layer: a pale metal plate near the upper boot and a narrow horizontal fastening piece across the middle, both floating separately on the atlas. Paint them as worn iron accents with sharp edges and minimal detail."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The exact material split between leather body and metal hardware is inferred from the sprite layout, not from any model geometry."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "00671d28bb2db4d3f11e0675c7c2cd20e3eafc6046500f85d898ae7882b1327d",
+    "suggested_materials": [
+      "bronze"
+    ],
+    "generated": {
+      "family": "103f7b3004ce74de2560201db235fcfa4ff148c297e21cc9bf2ace145c284740",
+      "materials": "fd938e6411d5db1f70521e2d3364fb64605148701b28396ed4135ce2836c1582",
+      "identity": "471564400738c27aa806656836058edb516a854e6b8a133619fe9054541a360e",
+      "art_direction": "61bf2784d51a67f33a90b063cff3f1bc4d5089588df01bb16ffde8aea771b6cb",
+      "preserve": "1b0e1b9ef8d434f3b539df4fc52ffd30260d635989f43503b56d4497035e678e",
+      "avoid": "f07ce26eca9cfc4e29093d16d19c8be000e680adbb0992326d154489962cb82d",
+      "faces": "0dbf890fb0f530d7bfb6c727168272ef27dc44348bb1cb8710dcacf1f5d29b97",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "b16f590c565a6afef6ab5a156e716c19413f3982d62f718d89a0a543149d1329"
+    }
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "asset": "minecraft:item/spire_armor_trim_smithing_template",
+  "name": "Smithing Template",
+  "family": "items.goods",
+  "materials": [
+    "paper",
+    "crystal"
+  ],
+  "identity": "A spire armor trim smithing template: a small shield-like crafting pattern plaque with a pointed lower tip, broader rounded top, and a single centered cutout-like emblem shape. It is seen front-on as one inventory icon with no moving parts or functional openings.",
+  "art_direction": {
+    "composition": "Paint it as a neat, compact template card with an uneven faceted silhouette, the outer body slightly rounded and the center broken by a clear emblem-shaped void or inset. Keep the icon simple and readable, with the shape centered and the edges tapering into the pointed bottom.",
+    "palette": "Cool lavender and mauve parchment with a soft cyan-blue inset accent, plus slightly darker plum shadowing along the lower and right edges. Use pale highlights sparingly so it feels like a crafted template rather than a bright gem.",
+    "details": "The surface should feel like a decorative paper pattern plate with subtle grain and a faintly worn, handmade finish. Let the inner spire-like shape read as the template’s motif, with crisp contouring and gentle tonal shifts instead of busy ornament.",
+    "character": "Elegant, arcane, and slightly ceremonial, like a workshop pattern kept in a treasured case. It should feel precise but not ornate, with a calm, crafted charm.",
+    "shape_language": "Preserve the asymmetric rounded-hex silhouette and the centered spire-like cutout/motif that makes the item instantly recognizable.",
+    "rendering": "Use flat icon painting with clean edges and soft internal shading; no perspective, text, border, or extraneous markings."
+  },
+  "preserve": [
+    "Small inventory icon proportions.",
+    "Rounded top with pointed lower tip.",
+    "Centered spire-like emblem/opening shape.",
+    "Overall flat, front-facing silhouette."
+  ],
+  "avoid": [
+    "Adding tools, handles, straps, or metallic hardware.",
+    "Turning the center motif into a separate object floating off the surface.",
+    "Busy runes, labels, or decorative borders.",
+    "Strong lighting effects or environmental background."
+  ],
+  "faces": {
+    "minecraft:item/spire_armor_trim_smithing_template": {
+      "part": "inventory icon",
+      "direction": "A front-on template card with a rounded upper mass, narrow pointed lower end, and a centered cyan spire-shaped motif set into the middle. The sprite should show a flat paper-like object with soft mauve body tones and a darker edge on the right and bottom, without any added frame or hardware."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The original reads more like a flat template card than a literal paper sheet, so the exact material is interpreted as parchment-like paper with crystal-tinted accenting."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "3a34604401a8c92c4b4727f6af1821a30828c44fec5cadaf5240698a3d58c67d",
+    "suggested_materials": [
+      "vellum"
+    ],
+    "generated": {
+      "family": "8142ae713c28a08935652aaa62d5eb50946115cd67cc060f8a40bb7a3c0d728c",
+      "materials": "feea1048678278dcc8862188cda79885b5dfe97d30f7d2c8dc938b2af2df8e13",
+      "identity": "13e8e521e82bc0d9016074bd9eddbc36cabf4022cea79a29838436ceb29cc09e",
+      "art_direction": "8d5bdd4c47b3932aa5bc55828cce00858d01bb1965fe10ef495bb5f86ac1b30e",
+      "preserve": "126fe38deb69d9ea04bfd50ffb05a09cb4c7585092a4d2ca3b0b8e85e2afdf48",
+      "avoid": "2f8d21f54713193d0ac7b52b24b88b8ff182d877bce0ee88008756da6e4a43fb",
+      "faces": "e81f7a2f7bf9230009582010d67a900109a7f31fd2cb0af85dae4ffbb8a7798e",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "fe9ae4282721dd326a72fcdd2d77ddc1448ce8683c1a88dec696883e513e6d5e"
+    }
+  }
+}

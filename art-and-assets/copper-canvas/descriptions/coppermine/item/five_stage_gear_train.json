@@ -1,0 +1,62 @@
+{
+  "asset": "coppermine:item/five_stage_gear_train",
+  "name": "Five-Stage Gear Train",
+  "family": "machinery.coppermine",
+  "materials": [
+    "copper",
+    "forged_iron",
+    "andesite_alloy"
+  ],
+  "identity": "A compact five-stage gear train assembly, read as a single inventory object with a central blocky gearbox body and two short axle stubs projecting left and right. The silhouette is a squat horizontal mechanism with a darker base and stepped top teeth/gear towers, with no extra openings or dangling parts.",
+  "art_direction": {
+    "composition": "Build it as a small layered mechanical cluster: warm copper forms the main gear bodies and stepped upper modules, while forged-iron caps, collars and side hardware lock the shape together. Keep the base as a darker heavy support and let the whole object feel dense, engineered and compact.",
+    "palette": "Warm salmon copper against dark graphite iron and a cool pale grey base, with restrained brightness on worn edges and muted shadow planes under the top stages. Use a few amber highlights and low, earthy contrast rather than flashy shine.",
+    "details": "Show five stacked gear stages implied by stepped copper blocks, with the center mass reading as a mechanical train rather than a single wheel. Preserve the short side axles, the dark lower foundation, and the small pale side collars at the far left and right ends.",
+    "character": "Sturdy, frontier-engineered and workmanlike, like a compact power transmission component from a hand-built clockwork factory.",
+    "surface_treatment": "Use crisp chamfers and contact wear on the copper edges, with darker grime in seams and around the axle junctions.",
+    "shadow_shape": "Group the underside and inner overlaps into a couple of bold dark shapes so the stacked stages read clearly at small size."
+  },
+  "preserve": [
+    "Single compact item silhouette, wider than tall.",
+    "Two short horizontal axle stubs on the left and right.",
+    "Stepped, layered upper gear structure with five-stage feel.",
+    "Dark heavy base/support under the mechanism.",
+    "No added ports, handles, text or extra protrusions."
+  ],
+  "avoid": [
+    "Making it look like a full machine block or a room-scale device.",
+    "Adding visible glass, fire, gauges, or open sockets.",
+    "Turning the side stubs into pipes or horns."
+  ],
+  "faces": {
+    "coppermine:item/five_stage_gear_train": {
+      "part": "The whole item sprite, showing the central gearbox body with its stepped upper stages, dark base, and left-right axle ends.",
+      "direction": "front-on inventory view of the entire object; paint the copper housing, iron side collars, and pale lower support as one compact mechanical assembly."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "Whether the tiny top highlights represent individual teeth or narrow caps; keep them as subtle mechanical accents rather than literal exposed gears."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "86446b26500dfa5abeb5c30e0e5d744961f75944777324958991a61b759e5b3f",
+    "suggested_materials": [
+      "darkened copper alloy"
+    ],
+    "generated": {
+      "family": "da35141abd735555f698d6fca75fff7fe2615fcd730cae3d5114a3c84e6b8473",
+      "materials": "86c6e6b6a7c1e6e0087da722b6d8e4f10a6577cc1c223703a9d1126887443b5f",
+      "identity": "db833671f7163bdcadf79f1e08c489e52b12fb3a440c8763779c45f6ca88a5b0",
+      "art_direction": "4b678d89cf013411cfe6b8a8e1de33be7c78432d9cfc20084096a9e3d64c4189",
+      "preserve": "7247e11a5b6774cd7b6724aee5d11ced6c6f7c515ed3531652ef421da7dff5c3",
+      "avoid": "f10965014d6f4b35f827ea923f70c8813b48610f528217cc55e686885afabeb3",
+      "faces": "105e9dad08672191411c3b6a4664b0abe63e72a65db4a045914173e547902860",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "3ac49548990c0c024b983631e0079b3ea97a4e3f2f1a79f94746bc5f6bea38b0"
+    }
+  }
+}

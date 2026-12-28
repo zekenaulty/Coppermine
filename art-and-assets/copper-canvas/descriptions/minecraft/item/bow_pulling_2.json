@@ -1,0 +1,54 @@
+{
+  "asset": "minecraft:item/bow_pulling_2",
+  "name": "Bow Pulling 2",
+  "family": "items.tools",
+  "materials": [
+    "honey_oak",
+    "forged_iron"
+  ],
+  "identity": "A drawn bow at full draw, shown diagonally with the upper limb stretched across the top, the lower limb running down the left, and the taut string cutting across the right side. The center grip stays near the left-middle, and the open magenta background remains transparent space around the weapon shape.",
+  "art_direction": {
+    "composition": "Keep the slim bent wooden bow silhouette with a clear diagonal pull pose, the limb tips at opposite ends, and the string held tight in a straight line between them. The grip remains thicker and darker near the middle, with the limbs tapering cleanly toward the ends.",
+    "palette": "Warm honey-brown wood against cool grey iron accents, with darker shadow planes under the bends and a few lighter worn edges on the grip and limb tips. Use restrained contrast so the bow reads crisply against transparency.",
+    "details": "Paint the wood as layered, faceted grain with small angular shadow shapes along the curve, and make the reinforcement or wrapping at the grip a darker iron-grey band. The string should be a thin, taut dark line with only slight highlight at the anchors, and the pulled form should feel tense and slightly asymmetrical.",
+    "character": "A sturdy frontier hunting bow, plain but well-kept, with functional tension and a hand-made wooden feel. It should read as a ready-to-fire item rather than a decorative arch.",
+    "silhouette": "Preserve the exact diagonal pulling pose and the open gap inside the bent limbs so the item remains instantly recognizable as a drawn bow.",
+    "surface_treatment": "Use dark local-color contours and small polished wear on touched edges, but keep the overall finish matte and practical."
+  },
+  "preserve": [
+    "Single bow item in a pulled-draw state.",
+    "Upper limb across the top, lower limb descending on the left, string on the right side.",
+    "Thicker central grip and tapered limbs with no added parts."
+  ],
+  "avoid": [
+    "Do not add arrows, hands, quiver, metal fittings that do not belong, or any new openings.",
+    "Do not turn it into a flat icon, crossbow, or decorative curved staff."
+  ],
+  "faces": {
+    "minecraft:item/bow_pulling_2": {
+      "part": "drawn bow icon",
+      "direction": "A single diagonally posed bow with a thick dark grip at left-middle, a long upper limb stretching across the top, a lower limb dropping down the left edge, and a taut string running along the right side. The sprite is transparent around the bow and shows only the bow’s wooden body with small iron-grey accent areas at the grip and limb ends."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "0df4138b6aecae0e00da1f5f614242322271b3f1be665527e47e88414f9ec4e5",
+    "suggested_materials": [],
+    "generated": {
+      "family": "1dc3bb4c3611f87f2cc2b447a9844fdf7dea7005da1d7eb0a3de11d7afb17c55",
+      "materials": "367af44cb9404f41c0a1940bc98372f3b5b7425f1174b9fa03313553f4ffc07b",
+      "identity": "1f2d56002333451cff46f1368560090e879b440173706d409e3642b6422c30e0",
+      "art_direction": "212c6759a75d3c2d9b9089c1251661229b86b8c8329375e264469b7c2819b33e",
+      "preserve": "f9e23c28cc05753e539332c7daed3f03a7389874c4abbb4fdef8c53e7b550f6a",
+      "avoid": "0d02f4e3a97082c51b9ece0bfd691792dca0b8cb6edbd179bf3bb8779b1ceec6",
+      "faces": "c5fd7c36912b928ed7dbba3c772c2a2e6051528ad11a2bcd0aa6d0f5bc75d6ed",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

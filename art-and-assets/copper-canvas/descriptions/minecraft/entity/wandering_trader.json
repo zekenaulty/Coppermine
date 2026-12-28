@@ -1,0 +1,62 @@
+{
+  "asset": "minecraft:entity/wandering_trader",
+  "name": "Wandering Trader",
+  "family": "creatures.folk",
+  "materials": [
+    "skin",
+    "wool",
+    "stained_timber",
+    "leather"
+  ],
+  "identity": "A wandering trader villager skin with a hooded turban, long robe, folded arms and visible hands and legs in the standard Minecraft box layout.",
+  "art_direction": {
+    "composition": "Use a compact front-facing trader silhouette with a covered head, broad upper robe, tucked arms, and separate legs. Keep the model readable as a robed merchant with a wrapped headpiece and cross-body folds.",
+    "palette": "Deep indigo, dusk blue, muted olive, warm brown, and tan skin tones, with a few small gold accents for trim. Shadows should sit in broad, clean blocks, while the highlights stay soft and painterly.",
+    "details": "The head is mostly dark cloth and face, with a brown nose and a wrapped blue hat that reads as layered fabric. The body is a dark green robe with a darker central opening, the arms are blue sleeves folded inward, the hands are exposed tan skin, and the legs are dark brown with blue lower cloth and small warm trim accents.",
+    "character": "Make the trader feel weathered, practical, and quietly ceremonial, like a road merchant carrying his wares with calm dignity. The costume should suggest travel and barter rather than wealth.",
+    "surface_treatment": "Keep the cloth matte and slightly felted, with subtle stitched seams and a few soft fold planes rather than hard ornament.",
+    "identity_cue": "Preserve the wrapped headgear, folded arms, robe mass, and exposed hands so the figure reads immediately as the wandering trader."
+  },
+  "preserve": [
+    "Wrapped head and hat silhouette with the face opening centered near the top of the head.",
+    "Long robe shape covering most of the torso and hanging lower than the body box.",
+    "Folded arms held across the front of the chest.",
+    "Separate exposed hands and separate legs in the standard villager stance."
+  ],
+  "avoid": [
+    "Do not add new accessories, pouches, straps, or openings that are not present in the original skin.",
+    "Do not turn the robe into armor or the hat into a hard helmet.",
+    "Do not change the character into a different villager profession or a desert-themed costume."
+  ],
+  "faces": {
+    "minecraft:entity/wandering_trader": {
+      "part": "head",
+      "direction": "The head box shows a dark blue hooded wrap with a small tan face opening and strong shadowed planes around the cheeks and crown. By part: head: A wrapped head covering and face area, mostly dark blue cloth with a small visible face opening; nose: A short protruding nose in warm brown skin tones; hat: A soft layered turban-like hat made of blue cloth folds; body: A simple torso robe in dark olive cloth with a muted merchant feel; left leg + right leg: Two straight trouser legs in dark brown with blue lower cloth accents; folded arms: Crossed sleeves in blue cloth, compact and tucked against the chest; robe: The outer robe layer, long and draped, painted in deep blue cloth tones; folded hands: Exposed clasped hands in warm tan skin, small and centered in front."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The exact seam placement on the lower robe is partly hidden by the low-resolution sprite, so keep the pattern simple and structurally consistent rather than overly specific."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "1d682c04dd692453f2f63fc226bff1bc5b0cdd22bdc79950e4db13aa87edb270",
+    "suggested_materials": [
+      "dark cloth"
+    ],
+    "generated": {
+      "family": "8c6cfbe9005638c555a2ae2fb007d583396ec618959c09c5b9060d6dfcd3c63a",
+      "materials": "bcc256f458b522df04287a30e34392d68285534fcedc5c8d35d9fa1734bbc497",
+      "identity": "f81a249cb9214c37a924f4997c0a3c98fa81186e2dfb0dc38397f0de7995c45a",
+      "art_direction": "a17d894d60179d91356c088578993b2162a00b15663278b2bb569559b61998b3",
+      "preserve": "00a2cfa950eb9ce8cea84d3c304666b28f334a4d4b73a00eb67bd7b0a1ac884d",
+      "avoid": "d6150fd9ed3b8c55cfa9b2439b7747468ee6b4723c22c32a477194758739486b",
+      "faces": "890ed545b1e9efed43c89ae31919234fab96d1544351eda9a03e93239a2cc4e1",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "d965b10d1011e7459064f22ba856c0a6adb4bea8cc60b360002932713219d766"
+    }
+  }
+}

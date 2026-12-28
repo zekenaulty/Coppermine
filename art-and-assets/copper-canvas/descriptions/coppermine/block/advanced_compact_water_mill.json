@@ -1,0 +1,79 @@
+{
+  "asset": "coppermine:block/advanced_compact_water_mill",
+  "name": "Advanced Compact Water Mill",
+  "family": "machinery.coppermine",
+  "materials": [
+    "copper",
+    "brass",
+    "forged_iron",
+    "honey_oak"
+  ],
+  "identity": "A compact water mill block with a framed central aperture or inset on one face, a broad slatted lid texture, and a separate plain plate texture for a rotating or structural segment. The object reads as a small industrial water-power module with a square frame, an inner dark cavity/insert, and a simple banded outer rim.",
+  "art_direction": {
+    "composition": "Keep the object squat and square, with the lid texture acting like the top housing around a centered inset, the plate as a plain working disk or cover, and the rim as the encircling outer band. Preserve the strong contrast between warm wooden framing, dark inner recesses, and a bright mechanical border.",
+    "palette": "Warm copper and honeyed brown with cool dark recesses, mint-green accents, and a small blue mechanical strip at the lower edge. Use polished highlights sparingly on edges and keep the center visually heavy and functional.",
+    "details": "The lid sprite shows a square wooden frame around a dark central opening or glazed mechanism, with vertical green-tinted inner bars and a blue strip along the bottom edge. The plate is a plain copper surface with soft diagonal shading, and the rim is a simple banded wooden ring with repeated horizontal slats and small pale corner accents.",
+    "character": "Sturdy, compact, and workshop-built, with a frontier-engineering feel rather than ornate decoration. It should suggest efficient water-driven machinery, slightly weathered but well maintained.",
+    "surface_treatment": "Use restrained wear on edges and joints, with darker grime tucked into corners and stronger highlights only where hands or moving parts would polish the surface.",
+    "mechanical_feel": "Keep the central opening/inset visually legible as the active working part, while the rim and lid read as protective housing around it."
+  },
+  "preserve": [
+    "Square compact silhouette with a framed outer edge.",
+    "Central dark inset/opening on the lid face, flanked by vertical green-toned internal elements.",
+    "A separate plain plate texture with no added openings.",
+    "A rim texture that reads as a simple banded surround with horizontal wood slats.",
+    "No new ports, handles, hinges, or extra fittings."
+  ],
+  "avoid": [
+    "Do not turn the lid’s center into a window with unrelated ornament.",
+    "Do not add pipes, bolts, gears, or spouts that are not present in the sprite layout.",
+    "Do not make the plate noisy or detailed; it should stay broad and plain."
+  ],
+  "faces": {
+    "coppermine:block/advanced_compact_water_mill_lid": {
+      "part": "The lid face of the mill housing, showing the square outer frame, the dark central recess, the tall inner green bars, and the blue lower strip as a separate accent band.",
+      "direction": "Paint the frame as warm wood or copper-trimmed housing around a darker center, with the inner vertical elements cleanly separated and the blue band kept narrow along the bottom edge."
+    },
+    "coppermine:block/advanced_compact_water_mill_plate": {
+      "part": "The plain working plate or cover, seen as a broad uninterrupted surface with soft tonal shifts and no openings.",
+      "direction": "Render it as a smooth coppery sheet with gentle shading and subtle edge wear, keeping the face spare and mechanically flat."
+    },
+    "coppermine:block/advanced_compact_water_mill_rim": {
+      "part": "The encircling rim, laid out as stacked horizontal slats or bands with small pale corner touches and a simple framed border.",
+      "direction": "Paint the rim as a banded wooden collar with repeated plank-like stripes, darker joints between bands, and restrained light chips at the corners."
+    }
+  },
+  "shared": [
+    "coppermine:block/project_table_copper",
+    "coppermine:block/quarry_band",
+    "create:block/axis",
+    "create:block/axis_top",
+    "minecraft:block/iron_block",
+    "minecraft:block/stripped_spruce_log"
+  ],
+  "uncertain": [
+    "Whether the central lid inset represents glass, water, or a shadowed mechanical chamber.",
+    "Whether the blue strip at the bottom of the lid is a water line, metal trim, or another functional accent."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "18c06b65cc79bece1c3cd41b92df3b7069960c6ec97a9cc9f3dea99dca283226",
+    "suggested_materials": [
+      "tin"
+    ],
+    "generated": {
+      "family": "da35141abd735555f698d6fca75fff7fe2615fcd730cae3d5114a3c84e6b8473",
+      "materials": "0431d7b56cc79c24a33c82cbc5d512b7f30bae9bc8102d781bcde8b68089debb",
+      "identity": "22b097f45eb164073638c0a213fe8c1be627994aaf685514a84867d5e38c82ff",
+      "art_direction": "a82b590382a75ce71a788149de98ce5996305e8fe2281e6800ebd48cb19503af",
+      "preserve": "f665d4b1a2552b480633fb770b81851df4e4cf780d544b9dcc3721fbf95704fc",
+      "avoid": "1d0fcca97211fa96d44d3614e5d795d90fa1c9202621bd8ddbc3c5c48cf6808d",
+      "faces": "cd3c96186074b9be932cf55c65d62e14a9ae04ebffb917f185ff79aec789ac2c",
+      "shared": "d8a17d4b09874c7306067cd1858173bb5bd67ce783b0585c2a35c47372f20590",
+      "uncertain": "ca822cc89c3a41a7e3c2b47b71fb169bbe02a63c2fc45bce2308270d90960588"
+    }
+  }
+}

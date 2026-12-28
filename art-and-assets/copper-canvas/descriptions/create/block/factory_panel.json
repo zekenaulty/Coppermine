@@ -1,0 +1,61 @@
+{
+  "asset": "create:block/factory_panel",
+  "name": "Factory Panel",
+  "family": "machinery.create",
+  "materials": [
+    "brass",
+    "andesite_alloy",
+    "iron",
+    "stone"
+  ],
+  "identity": "A square factory panel made of a framed upper assembly with two inset top sections, a large dark lower block, and a narrow horizontal strip of small status details across the lower right of the sprite. It reads as a compact Create machine face rather than a wall block, with the distinct panel layout preserved.",
+  "art_direction": {
+    "composition": "Paint it as a crisp mechanical plate with warm brass faceplates, pale alloy edging, and a heavy dark iron body below. Keep the upper area split into two separate inset squares, and reserve the lower strip for tiny contrasting indicator blocks.",
+    "palette": "Muted brass gold, pale alloy grey, charcoal iron, and a small accent of deep red. The upper left can feel warmer and more saturated, while the upper right stays paler and cooler.",
+    "details": "The top left inset should feel like a golden brass cap with soft beveled edges, and the top right inset like a pale metallic panel with faint segmenting. The lower mass is a solid dark machine body, with a slim band of three small fitted modules along the lower right edge in grey, red, and white.",
+    "character": "Sturdy, engineered, and slightly ornamental, like a workshop control face built to be legible at a glance. It should feel polished where hands would touch and subdued in the recessed body.",
+    "surface_treatment": "Use dark local-color contours at the panel joins and small worn highlights on edges, but keep the block overall flat and graphic.",
+    "readability": "Preserve the strong separation between the two upper inserts, the broad lower block, and the small three-part strip so the machine remains instantly recognizable."
+  },
+  "preserve": [
+    "Square 16x16 factory panel sprite with transparent background.",
+    "Two distinct inset upper regions, one left and one right, positioned across the top half.",
+    "A large darker lower body occupying the lower left and center.",
+    "A narrow horizontal detail strip of three small modules along the lower right.",
+    "No new openings, ports, handles, or moving parts beyond what the sprite already suggests."
+  ],
+  "avoid": [
+    "Adding perspective, scene lighting, or background.",
+    "Turning the small lower strip into a window, grille, or vent.",
+    "Replacing the clear block layout with a single uninterrupted slab."
+  ],
+  "faces": {
+    "create:block/factory_panel": {
+      "part": "upper left inset cap",
+      "direction": "A warm brass square inset with soft beveled edges and a brighter center, framed by darker border pixels and a small darker corner accent. It reads as a separate faceplate rather than an opening."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "01ac319a0c2858bbf1c36261897381fdb3e1e700add74bbd707cad5ab9c4537e",
+    "suggested_materials": [
+      "clean steel"
+    ],
+    "generated": {
+      "family": "61fc734af76956d332587ffa16d1e4a9541cfec0fa2f5eff9505e5b03370f584",
+      "materials": "e5a9f7137ebad661b037c235e6a364f5ceae858fe2aca129b4274a5db22844d3",
+      "identity": "4f2a1a233a79efed5fc1f94b3083787a52030272988a2cc25a2e176c586f2e59",
+      "art_direction": "47090f3646f3b3c7b71c9dd567fad19b03ea9e3b89eb75ce092f55f8fc9c41b4",
+      "preserve": "197a21f0084a1da019e5ef45356c15b70652f144fd25ae4a232b5afdcbbbdc05",
+      "avoid": "733b8ee2de4ffb95e2dee75d5bd2e4f977894ee0e2349748e1c17c284fe1ad37",
+      "faces": "72d2e6a61817829f578f5a229cb06feef900659592a1e5b84e3bc163f16a07f0",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

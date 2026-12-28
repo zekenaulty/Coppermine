@@ -1,0 +1,62 @@
+{
+  "asset": "minecraft:item/clock_46",
+  "name": "Clock 46",
+  "family": "items.goods",
+  "materials": [
+    "gold",
+    "brass",
+    "iron"
+  ],
+  "identity": "A round pocket clock with a golden bezel and a dark central face, shown as a single inventory icon with a small top notch and no separate hands protruding beyond the dial. The silhouette stays circular and compact, with the bright face elements clustered inside the rim.",
+  "art_direction": {
+    "composition": "Paint it as a warm circular timepiece with a polished gold rim, a dark recessed dial, and a small upper notch that reads as the winding crown or mounting piece. Keep the face simple and centered, with the bright highlight shapes and darker clock core arranged to preserve the original read at a glance.",
+    "palette": "Rich amber golds and buttery yellow highlights against deep charcoal and muted blue-grey, with a few warm brown accents at the lower edge. The overall look should feel bright, metallic, and slightly worn rather than jewel-like.",
+    "details": "Use chunky comic shading on the rim, with a few crisp specular edges and small shadow blocks to define the circular form. Let the dial remain mostly flat and dark, with the light elements inside it arranged as clear clock cues rather than decorative patterning.",
+    "character": "A sturdy clockwork heirloom, more practical than ornate, with a confident brass-and-iron personality. It should feel like a compact instrument from a mechanical adventure world.",
+    "readability": "Keep the top notch and the circular bezel unmistakable so the item reads as a clock even at tiny size.",
+    "surface_finish": "Use polished metal only on the raised rim and bright spots, while the inner face stays matte and subdued."
+  },
+  "preserve": [
+    "Circular pocket-watch silhouette.",
+    "Small dark notch/opening at the top edge.",
+    "Bright golden outer rim with a darker interior face.",
+    "Central blue-grey and black clock-face shapes laid out as in the original icon."
+  ],
+  "avoid": [
+    "Adding extra knobs, chains, numerals, or a second face.",
+    "Turning the item into a wall clock or a full handheld tool.",
+    "Making the center transparent or glassy."
+  ],
+  "faces": {
+    "minecraft:item/clock_46": {
+      "part": "inventory icon face",
+      "direction": "A round gold clock body with a bright brass rim, a dark central dial, a small black top notch, and compact blue-grey and yellow clock-face shapes clustered within the circle."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The small top shape may read as a crown, hook, or notch; keep it minimal and dark.",
+    "The exact hands are abstracted in the source, so preserve the same simplified clock-face geometry rather than literal clock hands."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "402cd6c4388abadefaa93e11eff88f3cec0654c2a50f18005cc18b331b390119",
+    "suggested_materials": [
+      "patinated_brass"
+    ],
+    "generated": {
+      "family": "8142ae713c28a08935652aaa62d5eb50946115cd67cc060f8a40bb7a3c0d728c",
+      "materials": "03d2e830871752aca5da90d80ae2320e49acb8c43e0c1a959bc8d356242a8941",
+      "identity": "bb1280beb812aa8132b56020113a5d319eebf5afef2ef92148f46ebacc9bc035",
+      "art_direction": "7caa4ab1f39213efe3e241f082abf67ed314c2b41bb8706fe4040db8938272e3",
+      "preserve": "328aa49eb2a7746fba88088102b037367b4a89bbb30db694c7d190c67c7b81bc",
+      "avoid": "1594ea84958179361a821e9018df109bdf9c7b5b1357290810ca6af5e393e2b2",
+      "faces": "467056fe21cf838b8d91640f12ba004c91e8fc7f29b557538e9b4ddd4ddeda1b",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "32ffcc2b817ed25e73c4d0d65ebd8d5665993ded3865a9ac83cf36d52fcd587b"
+    }
+  }
+}

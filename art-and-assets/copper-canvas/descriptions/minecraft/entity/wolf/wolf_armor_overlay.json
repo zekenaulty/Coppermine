@@ -1,0 +1,58 @@
+{
+  "asset": "minecraft:entity/wolf/wolf_armor_overlay",
+  "name": "Wolf Armor Overlay",
+  "family": "creatures.beasts",
+  "materials": [
+    "iron"
+  ],
+  "identity": "A wolf armor overlay for the wolf skin, covering the head, upper back and body, with four leg wraps; it is an overlay only and leaves the rest of the wolf skin empty. Its layout stays in the creature-skin box pattern, with each painted region matched to the wolf’s head, torso and legs.",
+  "art_direction": {
+    "composition": "Paint the overlay as a fitted set of pale metal plates and wraps, broken into separate painted regions for head, back, belly and legs. Keep the silhouette compact and body-hugging, with the overlay reading as protective gear rather than a full-body coat.",
+    "palette": "Cool grey iron with slightly varied pale and mid-grey planes, softened by a little darker shading in overlaps and edges.",
+    "details": "Use crisp panel edges, small chamfered highlights and restrained shadow blocks to suggest shaped armor without adding straps, buckles or extra openings. The overlay should feel lightweight and clean, with only the armor pieces themselves painted and all other pixels transparent.",
+    "character": "Plain, practical wolf protection with a sturdy forged look and no ornament beyond clean metal shaping.",
+    "surface": "Keep the finish matte with just a few brighter worn touches on edges and contact points.",
+    "readability": "Make each armor segment easy to separate at a glance while keeping the underlying wolf form readable."
+  },
+  "preserve": [
+    "Overlay layer only; the wolf body beneath is not painted here.",
+    "Paint the real head, upper body, body and all four legs in the original skin-box positions.",
+    "Leave all non-armor pixels empty/transparent.",
+    "Keep the armor snug to the wolf silhouette with no added parts, openings or hardware."
+  ],
+  "avoid": [
+    "Do not turn this into a full wolf body texture.",
+    "Do not add straps, clasps, gems, spikes, fur, or decorative trim that the sprite does not show.",
+    "Do not imply any fire, glass, glow, or other material not present in the overlay."
+  ],
+  "faces": {
+    "minecraft:entity/wolf/wolf_armor_overlay": {
+      "part": "real head armor cap",
+      "direction": "A small pale-grey metal cap and cheek coverage for the wolf’s head, with smooth blocky planes and slightly darker edge shading; it is a solid armor piece with no opening. By part: real head: A small fitted head cap and cheek guard in pale iron-grey, keeping the wolf’s face readable while covering the skull; upper body: A compact shoulder-and-back armor section with smooth metal planes and subtle darker seams; body: A larger torso-and-belly armor piece, broad and snug, painted as a continuous protective shell; left front leg + left hind leg + right front leg + right hind leg: Four slim leg wraps, each a short metallic guard with simple pale-grey shading and tight proportions.",
+      "tint": true
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "e969257aaacc50dd2cf3206f97807761cccec462916995e989bff1ceb556f1c7",
+    "suggested_materials": [
+      "pale iron alloy"
+    ],
+    "generated": {
+      "family": "a4d1af5678d290dd9740c18ac9340239288fc545c1303b06f291c5569d5febd5",
+      "materials": "856432cc663923a7e5e5abc4d782bd6060925d6329e1c77787faa31ba9388e6d",
+      "identity": "d8ca24b73d89953479ef192b88dcb719908c9376bd8ddc6950e6ddec2f3ea590",
+      "art_direction": "4597ef4b43bcdc482f0f36256d4ad56141495fb232d1f33c6c7944acdaa937f4",
+      "preserve": "ab9bce8402c8cae32d98ba6b39641fb16b8f5f67c027771ae6c715ee0ec7d301",
+      "avoid": "42ddb40ef449619e83ac071928d4734d279c460a619489bf1b2b917c280ce9bc",
+      "faces": "9c281b48be264e525a5efa6b062c5950cd6a051a01341c71644f80098d009dd5",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

@@ -1,0 +1,64 @@
+{
+  "asset": "minecraft:item/recovery_compass_06",
+  "name": "Recovery Compass 06",
+  "family": "items.goods",
+  "materials": [
+    "iron",
+    "glass",
+    "redstone",
+    "andesite_alloy"
+  ],
+  "identity": "A small round recovery compass seen as an inventory icon, with a dark circular body, a bright inner needle, and a thin segmented metal rim. Its silhouette is a compact disc with the compass face centered and open magenta transparency around it.",
+  "art_direction": {
+    "composition": "Paint it front-on as a crisp mechanical compass medallion with a dark central dial, a cyan-tinted needle sweep, and a cool grey outer housing. Keep the object compact and symmetrical, with the rim broken into chunky metal segments and the center reading as the active navigational face.",
+    "palette": "Cool graphite and pale grey metal against a deep teal-black face, with electric cyan and turquoise accents and a few bright white glints. Use restrained contrast and a slightly luminous central accent so the compass feels functional rather than ornate.",
+    "details": "Preserve the circular emblem shape, the segmented outer ring, and the centered needle-like marking that makes the item readable as a compass. Keep the transparent background empty and avoid adding numbers, map markings, or extra fittings.",
+    "character": "A precise, clockwork navigational charm with a calibrated, high-tech feel and a faintly mystical recovery signal. It should look sturdy, compact, and immediately readable at inventory size.",
+    "surface_treatment": "Use hammered, lightly worn metal on the rim and cleaner, flatter color fields in the center so the face stays legible.",
+    "lighting": "Give the cyan inner accent a soft lit quality, but keep it contained within the compass face rather than spilling outward."
+  },
+  "preserve": [
+    "Round compass silhouette with a centered face",
+    "Segmented grey outer rim",
+    "Dark central dial with cyan-turquoise needle/marking",
+    "Transparent empty corners/background",
+    "No added text, numbers, or extra attachments"
+  ],
+  "avoid": [
+    "A pointer extending beyond the compass body",
+    "Decorative runes or map details",
+    "A fully gold or wooden appearance",
+    "Glowing halo outside the item silhouette"
+  ],
+  "faces": {
+    "minecraft:item/recovery_compass_06": {
+      "part": "whole inventory icon",
+      "direction": "A front-on circular compass medallion with a dark teal-black inner face, a bright cyan directional accent crossing the center, and a chunky segmented grey metal rim around the edge. The corners remain transparent, and the sprite reads as a compact active recovery compass with no extra markings or attachments."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "Whether the inner marking is best read as a needle, shard, or directional glow; keep it as a compass-like cyan indicator."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "5e0d92411a3319d177274806a1b35b1f148fe071906a096aa5d0b77b8ee0c6c1",
+    "suggested_materials": [
+      "lapis"
+    ],
+    "generated": {
+      "family": "8142ae713c28a08935652aaa62d5eb50946115cd67cc060f8a40bb7a3c0d728c",
+      "materials": "e5712bfc230f20b5ef080f9be4967ba74b797aef5e31e91c911556e5e64f71cd",
+      "identity": "a38594b54316450fc95d2c6784e22566590b1daca7cc2130a2f0c04f7d1c5a91",
+      "art_direction": "4357d13f93e13863dbbd378e1bedde7bc62a0100fc9b0ceac7f14c21717d550c",
+      "preserve": "7edbdf042d3bbcb81ef84422e9a4980a8735dd6618505493f3cb23621b765ac2",
+      "avoid": "e3879705a5f8beba02e33b58b4be96f13276599aa2535f9bdb5b92a1af389104",
+      "faces": "f16ad50d4d796052379e185df9886b86d05d976ecff5f3055b317827afde8e7f",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "955328c0bec5ae0bc7c30912c5d8271eb8281b68ec9f862d210f4e9333ab0a01"
+    }
+  }
+}

@@ -1,0 +1,63 @@
+{
+  "asset": "minecraft:item/clock_58",
+  "name": "Clock 58",
+  "family": "items.goods",
+  "materials": [
+    "gold",
+    "iron",
+    "glass"
+  ],
+  "identity": "A round pocket watch clock icon with a gold rim, a blue face, and a dark hour window on the right side. The whole object reads as a single handheld timepiece, centered and front-facing, with no extra attachments.",
+  "art_direction": {
+    "composition": "Paint it as a compact circular watch with a thick warm-gold casing, a broad blue dial, and a dark inset window that breaks the face on the right. Keep the silhouette chunky and simple, with the rim wrapping evenly around the clock and a heavier base curve at the bottom.",
+    "palette": "Use rich yellow gold with amber shadows, deep cobalt blue for the face, and a near-black accent for the right-hand window. Keep the lighting bright and clean, with small warm highlights and one or two bold shadow masses.",
+    "details": "The face should feel lacquered and slightly worn, with the blue area occupying most of the upper half and a bright yellow lower sweep. The outer rim is stepped and metallic, while the dark right-side opening stays crisp and readable as the clock's state marker.",
+    "character": "Give it the charm of a sturdy brass-and-gold guild instrument: dependable, polished, and a little old-fashioned. It should feel like a crafted mechanical keepsake rather than a modern digital icon.",
+    "finish": "Use smooth painted surfaces with tight edge highlights and restrained texture, so the icon stays legible at tiny size.",
+    "shadowing": "Group the darker accents into a few blocky shapes instead of many small details, preserving the bold clock silhouette."
+  },
+  "preserve": [
+    "Circular pocket-watch silhouette",
+    "Gold outer rim surrounding the dial",
+    "Blue main face area",
+    "Dark inset window on the right side",
+    "Front-on inventory icon view"
+  ],
+  "avoid": [
+    "Added hands or numerals unless clearly implied by the original layout",
+    "Extra knobs, chains, straps, or hanging parts",
+    "Perspective tilt or background scene",
+    "Splitting the object into separate pieces"
+  ],
+  "faces": {
+    "minecraft:item/clock_58": {
+      "part": "full icon",
+      "direction": "A round gold-cased clock face with a blue upper dial, a bright yellow lower sweep, and a dark rectangular-to-rounded inset on the right; the sprite is one compact object with no separate back or side view."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The dark right-side area may read as a window, void, or shadowed dial segment rather than a literal opening."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "b99e035d52fdfbf08627c721532d60fa0beedd6e5bf854d78f692404a218a2f1",
+    "suggested_materials": [
+      "none"
+    ],
+    "generated": {
+      "family": "8142ae713c28a08935652aaa62d5eb50946115cd67cc060f8a40bb7a3c0d728c",
+      "materials": "e445eb3c5b51b5c717dd45bb991f80e523e367208807e14d0bdf7a78f67a610c",
+      "identity": "a8222245b4eb981cb017504a83ec8118900361ed1f1e6c4d5494010b83a590b1",
+      "art_direction": "6097027b7ee751cebf0ab8edf0cca2eac9f8da3fcdb678762f91e6f3dc2e888e",
+      "preserve": "622e7f83f34c5b56bce911205fbcbb3279c7d4ea3ccb1c3d2d59d00a3a893395",
+      "avoid": "6ef4229114a5e231e4ed4170ce84196db0d9dfb8d8faaec01f5a3dc9ba441d09",
+      "faces": "81c0b6cf274e59e6bdcc9033f8ded3da0ee06eec9437f60aa06c9217e0222b54",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "657d811e9ac288596caaad24c974939ee9a2fb252f65779ff34b4ca0824ff82a"
+    }
+  }
+}

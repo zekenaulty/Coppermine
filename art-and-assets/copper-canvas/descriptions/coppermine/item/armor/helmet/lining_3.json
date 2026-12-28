@@ -1,0 +1,55 @@
+{
+  "asset": "coppermine:item/armor/helmet/lining_3",
+  "name": "Lining 3",
+  "family": "items.wearables",
+  "materials": [
+    "wool"
+  ],
+  "identity": "An armor helmet lining piece, shown as a tiny flat textile pad with a single small stepped patch near the lower centre-right. The rest is empty transparent space, so the silhouette reads as a minimal inset rather than a full helmet.",
+  "art_direction": {
+    "composition": "Keep the sprite almost entirely clear, with only the small lining patch occupying the lower middle area. Paint it as a simple padded insert with crisp pixel edges and no extra straps, seams or hardware.",
+    "palette": "Mostly transparent, with a subdued grey-violet textile patch that sits quietly against the empty canvas. Any colour should stay soft and muted, with a slight cool cast rather than bright saturation.",
+    "details": "The visible patch is a compact stepped block with one taller left section and a lower right step, reading as the lining’s only solid area. Give it a gently felted or woven look, lightly shaded to suggest thickness without adding decoration.",
+    "character": "Plain, utilitarian, and nearly invisible when worn, like a small protective cushion tucked inside armor. It should feel soft and practical rather than ornate.",
+    "edge_treatment": "Keep the patch’s borders clean and pixel-sharp, with no bleed into the surrounding transparent area.",
+    "surface_feel": "Use a soft woolen or felted treatment, but keep the form flat and simple, with only minimal shading."
+  },
+  "preserve": [
+    "This is a helmet lining item, not a standalone helmet.",
+    "The sprite is mostly transparent and only has one small solid patch near the lower centre-right.",
+    "The patch keeps its stepped, L-like footprint and stays in the same position."
+  ],
+  "avoid": [
+    "Do not add any straps, buckles, visor parts, or helmet shell.",
+    "Do not fill the empty magenta area with colour or pattern beyond the existing solid patch."
+  ],
+  "faces": {
+    "coppermine:item/armor/helmet/lining_3": {
+      "part": "the lining pad’s only solid region, a small stepped insert near the lower centre-right of the sprite",
+      "direction": "front-on item icon area; paint this as a simple padded textile block with a higher left step and a lower right step, while the rest remains transparent"
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The exact in-game purpose of the lining is unclear from the sprite alone, so treat it as an interior padding component."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "3d70b5d8a829b4d171c9ae302911deaaae927aa7dece88208ce0c2bf9c3f3bd5",
+    "suggested_materials": [],
+    "generated": {
+      "family": "103f7b3004ce74de2560201db235fcfa4ff148c297e21cc9bf2ace145c284740",
+      "materials": "3d3222707171738e85aacb6e316b1f413169d8937bf7e40250fd7884e9814d8e",
+      "identity": "de0b92e2f1204c1b2f6351b0da0adf82bfcd01caf4b8e41a3ca2eb85ec6098e8",
+      "art_direction": "2ff8d5092b06219a9d5d52e4704c9c4e7108bcf1836e0416655153e23b0bd882",
+      "preserve": "7106c1f3c703e08340baa69627c86d2c377bada1c3234d6fa379ae31e929b91f",
+      "avoid": "e9376c8a9ab43ef04e5d54460a5afd425ca3518bda3e0ad46e98b134124b4013",
+      "faces": "0887466e4c9256879b2d848f00a6184bb6fbfc76fdcdaf8f119c4f5c5527afa0",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "085382c72b7ce29e8dd8155ae03dba944e6a0279c0d6ab657bedcccc4faf4cdf"
+    }
+  }
+}

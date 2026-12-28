@@ -63,7 +63,8 @@ class PublisherTests(unittest.TestCase):
             entries = {}
             with zipfile.ZipFile(path, "w") as pack:
                 sprites = {f"assets/{ns}/textures/block/test.png" for ns in ("minecraft", "create", "coppermine")}
-                for name in sorted(cp.NOTICE_FILES | {"pack.mcmeta"} | sprites):
+                notices = set() if size == 16 else cp.NOTICE_FILES
+                for name in sorted(notices | {"pack.mcmeta"} | sprites):
                     content = b'{"pack":{"pack_format":34}}' if name == "pack.mcmeta" else b"test"
                     pack.writestr(name, content)
                     entries[name] = hashlib.sha256(content).hexdigest()

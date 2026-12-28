@@ -1,0 +1,57 @@
+{
+  "asset": "coppermine:item/omni/mode_link_metal",
+  "name": "Mode Link Metal",
+  "family": "items.goods",
+  "materials": [
+    "iron"
+  ],
+  "identity": "A tiny mode-link metal token for a Coppermine UI item, shown as a fully transparent sprite with no visible drawn form. It functions as an invisible placeholder-style icon rather than a depicted object.",
+  "art_direction": {
+    "composition": "Leave the canvas empty and transparent, with only the sprite bounds existing as the item's shape. No internal parts, silhouette, or markings should appear.",
+    "palette": "Invisible/transparent overall; if any support color is needed, keep it as the faintest neutral ghosting only.",
+    "details": "The texture appears blank at full size, so the correct interpretation is an empty alpha sprite with no visible metal mass or ornament. Preserve complete transparency and avoid adding any outline, glow, or fill.",
+    "character": "Minimal, utilitarian, and deliberately unseen, like a hidden linkage or mode flag in the interface.",
+    "readability": "The item should read as absent rather than decorative; the empty icon is the point."
+  },
+  "preserve": [
+    "Full transparency across the entire 16x16 sprite.",
+    "No visible silhouette, hardware, symbol, or text.",
+    "Alpha-only presentation with no drawn interior detail."
+  ],
+  "avoid": [
+    "Any visible metal body or frame.",
+    "Glow, halo, vignette, or placeholder pattern.",
+    "Letters, icons, or ornamental marks."
+  ],
+  "faces": {
+    "coppermine:item/omni/mode_link_metal": {
+      "part": "entire sprite area",
+      "direction": "front-on full canvas; no physical part is depicted"
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "Whether the invisible sprite is meant to be completely blank in all contexts or relies on engine-side tinting not shown here."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "1eb7e647b1edac31bca1928117d102c878f133223bfb8946e5f1cd223798292b",
+    "suggested_materials": [
+      "none"
+    ],
+    "generated": {
+      "family": "8142ae713c28a08935652aaa62d5eb50946115cd67cc060f8a40bb7a3c0d728c",
+      "materials": "856432cc663923a7e5e5abc4d782bd6060925d6329e1c77787faa31ba9388e6d",
+      "identity": "caa426ae349dc75e5a15ae08dac7381fb7a41f5381fa15bf52f189dfa107b8f5",
+      "art_direction": "f901831e201d8e6f2e9ca7cc7f1c607906f6d472eb354858d12c9c422afa7316",
+      "preserve": "259fff9ac4ba83ec2a21859822a365bf97ab74dbe401b06014cac701abb38518",
+      "avoid": "b3a5c4cfa35d5bd3ca97856712142a35da817d0ab739cbf0f2f421e7c4a60653",
+      "faces": "1f1919a35e758cddc386db3c6c6f5763093ca407f41cc2c744d47ef9dfd1aa7d",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "c9faa63f9915e9bee0e7288c3b83f42bf534846f81069c7ff05d88a79b334372"
+    }
+  }
+}

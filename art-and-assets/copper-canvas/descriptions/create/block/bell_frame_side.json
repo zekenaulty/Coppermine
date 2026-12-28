@@ -1,0 +1,55 @@
+{
+  "asset": "create:block/bell_frame_side",
+  "name": "Bell Frame Side",
+  "family": "architecture.planks",
+  "materials": [
+    "stained_timber"
+  ],
+  "identity": "A bell frame side panel from Create, read as a heavy wooden structural piece with a flat side body and separate top and bottom caps. It keeps the simple blocky silhouette and the segmented atlas layout used by the model regions, with no openings or moving parts visible.",
+  "art_direction": {
+    "composition": "Paint it as a sturdy dark timber member built from broad vertical faces with a more distinct cap strip at the top and bottom. Keep the surface plain and utilitarian, with the wood grain doing most of the visual work and only light edge emphasis where the parts meet.",
+    "palette": "Deep walnut-brown timber with slightly warmer highlights and near-black joints, keeping the value range restrained and mechanical. Use a little hue shift between panels so the piece feels hand-finished rather than flatly uniform.",
+    "details": "The long body should read as stacked wooden boards or a single timber beam broken into narrow vertical sections, with darker seams between regions and slightly lighter wear on the foremost planes. The top and bottom strips are thinner, flatter caps that frame the side piece and should feel like separate fitted parts rather than decorative trim.",
+    "character": "Solid, practical, and quietly old-world, like a workshop timber that has been handled for years but not ornamented. It should feel engineered and dependable rather than rustic or ornate.",
+    "shadow": "Use just two or three bold shadow shapes to separate the vertical sections and the cap pieces, keeping the rest of the surface open and calm.",
+    "surface": "Let the grain run vertically on the main body with subtle board variation, while the cap pieces can be smoother and slightly more compressed in texture."
+  },
+  "preserve": [
+    "Keep the object as a single side face for the bell frame, with the same flat rectangular silhouette and no added hardware, holes, or windows.",
+    "Preserve the split atlas structure: long central body areas plus thin top and bottom strips, all aligned to the original model regions."
+  ],
+  "avoid": [
+    "Do not add metal straps, hinges, handles, or fasteners that are not present in the sprite.",
+    "Do not turn the panel into a carved sign, door, or framed opening."
+  ],
+  "faces": {
+    "create:block/bell_frame_side": {
+      "part": "north, south, east, west main body sections",
+      "direction": "long side panels of the frame; paint each region as a dark timber face with vertical grain, slightly different board values, and darker seams where the sections meet",
+      "kind": "guided"
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The sprite is very dark and low-contrast, so the exact wood species and whether the upper strip is slightly lighter are not fully certain."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "964e5befceee87013f8e2d443071e0f12c39f989eb2919117361f5017d2e34eb",
+    "suggested_materials": [],
+    "generated": {
+      "family": "bd011e4fee56b9c08adb29cc010306e56190ea401c633c780622e2a95c6c9f3f",
+      "materials": "4f945b0b6509bb275419ace872fd50f6fe11fc1edc007c12cbc58f8c142d2039",
+      "identity": "379ea075433b2407f512429281e1a4588b37578447243bf4cc1811115bb2b4e6",
+      "art_direction": "3d1ef277f858737fc032bb21566cc29fd89ae83bbde0a50ec9449eb9734f4546",
+      "preserve": "6c941a6c3f8cfcdaa52814b91cd6728876d61c955341f7df73b9e3516a416133",
+      "avoid": "2eb8545d15c5447ffd3abf56ce23f7cf4f50bd453be0dd1c9a57afcf1f2d2912",
+      "faces": "2fc492c1ddb0550b4e4cfa73b425f1c5f4e8c90d8c1fdcb5829356fe03aa681b",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "89770eb96709793f415d503c60b165fce5b34bec3473cb650362fbb01048a2eb"
+    }
+  }
+}

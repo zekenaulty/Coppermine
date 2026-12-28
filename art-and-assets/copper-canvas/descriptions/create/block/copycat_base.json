@@ -1,0 +1,58 @@
+{
+  "asset": "create:block/copycat_base",
+  "name": "Copycat Base",
+  "family": "machinery.create",
+  "materials": [
+    "andesite_alloy",
+    "copper"
+  ],
+  "identity": "Create copycat base block, a square framed panel with a hollow center and a centered cross-like support motif visible through the middle. The outer border, inner cutout, and corner geometry must stay exactly where they are, since the block’s recognisability comes from that open framed silhouette.",
+  "art_direction": {
+    "composition": "A compact mechanical frame with a pale alloy outer rim and a darker inner lattice, using bold angular masses to separate the open center from the surrounding border. Keep the surface flat and orthographic, with the ornament reading as engineered structure rather than decoration.",
+    "palette": "Muted pale grey-green alloy against deep graphite shadows, with selective salmon-copper accents and a few warmer worn edges. The open void is represented by transparent/empty areas, while the solid parts stay subdued and industrial.",
+    "details": "Paint the border as a stepped square frame with thick corners and slim straight runs along each edge, and render the interior as a symmetrical four-way support that converges around the central opening. Use crisp overlap shadows at the joints and keep the middle cutout clear so the block reads as a copycat base rather than a solid plate.",
+    "character": "Sturdy, modular, and workshop-made, like a precision casting meant to be skinned by other blocks while still showing its structural core. It should feel engineered and reusable, with slight wear on exposed edges but no decorative flourish.",
+    "lighting": "Use even front lighting with only small contact shadows under the frame overlaps and at the inner corners.",
+    "surface_treatment": "Give the metal a gently worn hand-finished look, with subtle chamfers and a few tiny chips on the most exposed edges."
+  },
+  "preserve": [
+    "Square 16x16 block texture with transparent/open areas where the sprite is hollow.",
+    "Outer frame on all four sides, with corner masses connecting the border into a continuous ring.",
+    "Central open void and the symmetrical cross-like inner support arrangement around it.",
+    "No added ports, hinges, handles, text, or extra protrusions beyond the shown frame geometry."
+  ],
+  "avoid": [
+    "Closing the central opening with opaque material.",
+    "Turning the inner structure into a full solid panel or a different machine shape.",
+    "Adding bolts, grates, vents, or decorative embossing not present in the original layout."
+  ],
+  "faces": {
+    "create:block/copycat_base": {
+      "part": "the full block atlas for the up, down, north, south, east, and west faces",
+      "direction": "All six faces share the same framed copycat layout: a pale alloy square border around a transparent center, with the inner cross-support and corner connections painted as the visible structural parts. Treat the border as the outer rim, the inner dark shapes as the braces around the opening, and keep the cutout fully clear wherever the original sprite leaves it open."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "421e5103261b3105e75b0bc86a79c29ba0616c38e4f40fd523040e221bc55189",
+    "suggested_materials": [
+      "graphite"
+    ],
+    "generated": {
+      "family": "61fc734af76956d332587ffa16d1e4a9541cfec0fa2f5eff9505e5b03370f584",
+      "materials": "dd50ecfe9dddb2572cd33076b272f1851dfe1718ea3541be113a1ebfa1c6de12",
+      "identity": "1fbc81e0d803dcea1e48074e31df177d4bf238a6624b3d67caafa674a00eeee7",
+      "art_direction": "4aa9f2fccd6168b87c1875635ad2fde6d269fef604e629fb75f14cce38857df7",
+      "preserve": "01759d43b8df032081c7e494f8cccbb9d09d52c9b5e04f4a9de397bccbd0c919",
+      "avoid": "97982f16effea0e90630bd9a45f961dc055675582c6140d2553588a00c06bedc",
+      "faces": "ca8b643769beb865cd8dfb358a25343cee68406b76f15c15829b716159586290",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

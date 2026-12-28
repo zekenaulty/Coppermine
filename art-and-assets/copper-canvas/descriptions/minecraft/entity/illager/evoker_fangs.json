@@ -1,0 +1,59 @@
+{
+  "asset": "minecraft:entity/illager/evoker_fangs",
+  "name": "Evoker Fangs",
+  "family": "creatures.monsters",
+  "materials": [
+    "stone",
+    "skin",
+    "bone"
+  ],
+  "identity": "A compact pair of evoker fangs rising from a low base, with two toothy jaws emerging from the centre and a small side support at the right edge. The silhouette is squat and blocky, with the teeth kept centered and the overall form reading as a snapping magical trap.",
+  "art_direction": {
+    "composition": "Paint it as a short, heavy creature skin with a broad grounded base and a smaller raised jaw assembly, keeping the central bite shape and side support exactly where they are. Use chunky angular planes and dark overlap lines to give the fangs a carved, enchanted-beast feel rather than a literal animal mouth.",
+    "palette": "Muted grey-browns and mossy stone hues, with a paler worn highlight on the teeth and a little cooler darkness in the base recesses. Keep the colours restrained and earthy, with the brightest notes reserved for the tooth edges.",
+    "details": "The base should read as a dense, low body with a rough, layered surface and darker bands along its lower edge. The jaws are pale, blocky, and slightly cleaner than the base, with a simple serrated tooth profile that still feels organic and dangerous.",
+    "character": "It should feel like a compact predatory mechanism grown from stone and flesh, tense and ready to snap shut. The mood is eerie, ancient, and restrained rather than gory.",
+    "surface_treatment": "Use broken contour lines and two or three bold shadow masses to separate the base from the jaws clearly at a glance.",
+    "material_read": "Let the base feel like weathered stone-flesh, while the jaws look firmer and bone-like with sharper highlights."
+  },
+  "preserve": [
+    "The object is a small snapping fang creature, not a block, weapon, or pillar.",
+    "Keep the central pair of jaws and the narrow support piece on the right in their original positions.",
+    "Preserve the low squat silhouette and the open-toothed threatening stance.",
+    "Do not add new openings, eyes, limbs, ports, or extra appendages."
+  ],
+  "avoid": [
+    "Do not turn it into a full monster head or a separate jawless base.",
+    "Do not add gore, slime, or exaggerated teeth beyond the original layout.",
+    "Do not shift the side support or widen the silhouette."
+  ],
+  "faces": {
+    "minecraft:entity/illager/evoker_fangs": {
+      "part": "base body",
+      "direction": "A low rectangular body of dark grey-brown planes, with a rough layered surface and heavier shadowing near the bottom. The sprite shows a solid grounded mass with no openings, carrying the main weight of the creature. By part: base: The body and ground-hugging lower mass, painted as a sturdy dark stone-flesh block with muted brown-grey shading; lower jaw + upper jaw: The paired fang assembly, painted as pale bone-like jaws with sharp tooth edges and brighter worn tips."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "1e999f19bab9476ad6a8f346bb34c0234d6ca64e151896953ad406bd7d023110",
+    "suggested_materials": [
+      "spirit_wood"
+    ],
+    "generated": {
+      "family": "e5f8ce66c0d19993ab67e25ae679d3c9b92c2316490b7370b577fd016e8489f1",
+      "materials": "4bc7f0c07fc19d5d0abd87ba6e0cdb54ccd0f54c6e4a9a6f6a3c7c42a5b6fdb0",
+      "identity": "09168b8a761335a588d925990a298a4174937f49ae2e6e6a8c3ce2dc05496e9a",
+      "art_direction": "6edc0bedc3cfc2102a1b712b852478e01eea26dfdcb17c59c1746d19c7d288f4",
+      "preserve": "2752df92a6982cef9be3dacdbf6deaee2aefbf2d6239f446c9348a5641ef7efc",
+      "avoid": "42ab02e52c0bbce26a67fcc42f6a5107f5f371eff132c0c622b320d0f3ffbdf4",
+      "faces": "2ba450f2a770a9da8461dc8820d75b4813f5dc2e9b406538e5db402690d6bb01",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

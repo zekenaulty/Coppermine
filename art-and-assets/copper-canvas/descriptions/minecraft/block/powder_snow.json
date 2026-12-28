@@ -1,0 +1,57 @@
+{
+  "asset": "minecraft:block/powder_snow",
+  "name": "Powder Snow",
+  "family": "terrain.loose",
+  "materials": [
+    "ice",
+    "wool"
+  ],
+  "identity": "A full cube of loose powder snow, read as a soft white block with a faint icy-blue cast and no openings or hardware. Its single texture wraps every face evenly so the block stays visually quiet from all directions.",
+  "art_direction": {
+    "composition": "Keep it as a flat, nearly uniform snow surface with only scattered pale blue flecks and soft value breaks to imply powdery depth. The cube should feel matte, airy and compressible, with no hard edges beyond the block silhouette.",
+    "palette": "Mostly chalk white with very light cyan and cool blue-grey shadows, restrained and low-contrast. Any variation should be gentle and cloudlike, never streaky or dirty.",
+    "details": "Use a subtle granular-snow texture with a few larger soft-edged patches to stop it from reading as plain white paint. Let the shading stay minimal and even, with small local contact darkening only in the faintest seams between abstract snow clumps.",
+    "character": "Quiet, cold and feathery, like packed drifting snow that has settled into a block. It should feel fragile and soft rather than dense or crystalline.",
+    "surface_rhythm": "Break the white field with irregular pixel-sized powder clusters so the face feels alive but still calm when tiled.",
+    "lighting": "Keep illumination even and pale; the block should not look glossy, wet or shadowed like ice."
+  },
+  "preserve": [
+    "Single cube block with the same soft snow texture on every face.",
+    "No openings, fittings, borders, labels or directional markings.",
+    "Overall white powder-snow silhouette and its readable snowy identity."
+  ],
+  "avoid": [
+    "Hard crystalline sparkle or transparent ice-like facets.",
+    "Dirty grit, mud, footprints, drifts, or heavy shadow bands.",
+    "Any added hardware, seams, or decorative pattern."
+  ],
+  "faces": {
+    "minecraft:block/powder_snow": {
+      "part": "entire cube skin",
+      "direction": "A nearly uniform snowy field of soft white with sparse pale blue mottling and faint powdery clustering across the full face."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "3b65cdcc748cd7b7557e526359f8dab7df1c11b175b80ed6791d1b327418efd6",
+    "suggested_materials": [
+      "powder_snow"
+    ],
+    "generated": {
+      "family": "8286e2a1587a554bc0fc9477ad9ddddde38f352a944f5da646a25959131d71c7",
+      "materials": "f57e642f113fe33449a3e2f14420f189d472aac8032507e4e78f4c11a6460300",
+      "identity": "390e6e34b8586820c71915b485ac27bd273ec6420b7a9b3d87838bba2f9a572f",
+      "art_direction": "1337005d078a61295533983458aec5eb985d12175df83c1cbe6461fdb2df9814",
+      "preserve": "0a097695a75c0f2dc732bf262af748a3461beabe966e84150019f998b576bdf5",
+      "avoid": "78cdd8cda3c8968e1677e0e6abefbdf51345c41696e089bddf732b1315c3dcce",
+      "faces": "e7f185afbcba7bc3ff764f5128dfc28d348f8c6dd9a0203a4cfe2685dc3bcc9c",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

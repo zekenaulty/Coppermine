@@ -1,0 +1,59 @@
+{
+  "asset": "minecraft:block/glowstone",
+  "name": "Glowstone",
+  "family": "architecture.lighting",
+  "materials": [
+    "crystal",
+    "stone"
+  ],
+  "identity": "A full block of glowstone: a solid irregular mineral mass with no openings, fittings, or separate parts, read as a glowing rocky cube in-game. Its surface is a tight mosaic of bright amber crystal patches and darker brown stone-like recesses across the whole face.",
+  "art_direction": {
+    "composition": "Paint it as a dense, faceted luminous block with broken angular cells and uneven embedded bright cores. Keep the silhouette plain and blocky, with the light suggested by the material itself rather than any halo or external flame.",
+    "palette": "Warm gold, honey amber, pale cream highlights, and deep brown umber in the gaps; overall rich and mineral rather than smoky or fiery.",
+    "details": "Use chunky irregular patches that alternate between bright glowing planes and darker support material, with crisp edges and a few softer transitions where facets meet. The pattern should feel carved and geologic, not symmetrical, and remain evenly distributed to support tiling.",
+    "character": "Ancient and precious, like a mineral lamp sealed inside rough stone; luminous but heavy, with a hand-made fantasy feel.",
+    "lighting": "Keep the brightness trapped inside the block’s own cells, with small bright centers and no spill beyond the texture boundary.",
+    "surface": "Let darker seams and tiny angular void-like cracks separate the lit patches, but do not create any true opening or cavity."
+  },
+  "preserve": [
+    "Single solid cube block.",
+    "No openings, hardware, or distinct top/bottom features.",
+    "Irregular all-over mosaic of bright luminous patches in darker mineral matrix.",
+    "Readable as glowstone at a glance."
+  ],
+  "avoid": [
+    "Smooth glassy gradients.",
+    "Metal rivets, frames, or mechanical parts.",
+    "Fire, smoke, torches, or a halo extending outside the block.",
+    "A repeated tile motif that feels patterned or decorative."
+  ],
+  "faces": {
+    "minecraft:block/glowstone": {
+      "part": "entire block face",
+      "direction": "A dense field of bright honey-gold glowing mineral patches broken by darker brown stone matrix, with chunky angular cells and scattered pale highlights across the whole square."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "02581dfe37a05d0bfc29af315d41126b938ac2f03e385c8ba930e7e7b3eb7afb",
+    "suggested_materials": [
+      "glowstone"
+    ],
+    "generated": {
+      "family": "faea15d55113c772ecafd0c889197bb1807bd80f92c5ad60f5b08c57150801bf",
+      "materials": "6187e30d7a24fc0c4af5026166b27d35d781aaa91e12be10d5e09352af7bb301",
+      "identity": "a111b0e07f53754e2e164f06981def375fa4423dc347f2b45629d194869363a8",
+      "art_direction": "eef7fe4c34b906b193a8be655a1d6e0131a891e2b2585c83aab2241c5840cb50",
+      "preserve": "643dda1a2538eca87e694a29f01667c2b4c70635b0d8746b450bfc52cb4b2c84",
+      "avoid": "c7a97d00fd0bd9b1f40131b3d492ce64f0848daa868eed5d4e47600620a3de8a",
+      "faces": "39caa047d6527917a9a8dec4bb4693fe57ee1a103eb0c29d6aee5405084a1b41",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

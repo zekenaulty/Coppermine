@@ -1,0 +1,58 @@
+{
+  "asset": "minecraft:item/golden_sword",
+  "name": "Golden Sword",
+  "family": "items.tools",
+  "materials": [
+    "gold",
+    "stone"
+  ],
+  "identity": "A single golden sword inventory icon, angled from lower left to upper right with a compact hilt, short crossguard, straight blade, and a bright pointed tip.",
+  "art_direction": {
+    "composition": "Keep the sword as one clean diagonal silhouette with the blade occupying the upper-right half and the hilt clustered in the lower-left. Preserve the narrow tang, small crossguard, and simple faceted pommel shape that make it read instantly as a sword.",
+    "palette": "Use rich warm gold for the metal with a few darker amber shadows and bright pale highlights on the raised edges. Let the hilt and guard be slightly deeper-toned than the blade so the grip reads clearly against the brighter metal.",
+    "details": "Paint the blade as a smooth golden strip with angular facet breaks and a crisp light tip. The guard should be a small blocky bar, the grip a short darker handle, and the pommel a compact cap at the base.",
+    "character": "Make it feel ceremonial and valuable rather than battle-worn, with polished surfaces and clean geometry. The form should still be lean and practical, like a classic voxel-era sword icon.",
+    "lighting": "Keep the highlights sharp and local, with no glow or shine spilling outside the sword silhouette.",
+    "edge_treatment": "Use thicker dark contouring where the blade overlaps the hilt, then thinner broken strokes along the blade edges."
+  },
+  "preserve": [
+    "Diagonal sword orientation from lower left to upper right.",
+    "Single pointed blade with a bright tip.",
+    "Small crossguard, short handle, and compact pommel.",
+    "Clear separation between hilt and blade for immediate readability."
+  ],
+  "avoid": [
+    "Adding gems, runes, ornaments, or an elaborate hilt.",
+    "Changing the sword into a broader cleaver or a curved saber.",
+    "Any visible background element or cast shadow outside the icon shape."
+  ],
+  "faces": {
+    "minecraft:item/golden_sword": {
+      "part": "blade",
+      "direction": "A straight golden blade with stepped faceting, brighter along the upper-right edge and tapering to a pale pointed tip."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "365758a83b3a87592486472e2b121307e1c829757fda95a915f11bf8d3551180",
+    "suggested_materials": [
+      "None"
+    ],
+    "generated": {
+      "family": "1dc3bb4c3611f87f2cc2b447a9844fdf7dea7005da1d7eb0a3de11d7afb17c55",
+      "materials": "305f8a21ac60f96167beff54af98993da74659376d2a49406b5f9fdc64be79aa",
+      "identity": "15bd79431a5b9577a19a48b89389d2c1b71986d0dd722dc46f4a8a820276826e",
+      "art_direction": "a40219ccb53903fe9b4aa375c65987ab2d827e2870557d2a989fb4f8e79a1dbd",
+      "preserve": "83f53e3e2cf7d33ca4010684be1a6d0ca3c2c321e60f82c5d6ee405240f61bbf",
+      "avoid": "46d70fcacf3b731f23df83942ad65e836c495bd887bd5925b132becc70de1a0b",
+      "faces": "624e0516091db9737569788dc148535589ac2d874623eb75724aebca7e4cf591",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

@@ -1,0 +1,77 @@
+{
+  "asset": "minecraft:block/calibrated_sculk_sensor",
+  "name": "Calibrated Sculk Sensor",
+  "family": "mechanisms.redstone",
+  "materials": [
+    "crystal",
+    "slate",
+    "andesite_alloy",
+    "redstone"
+  ],
+  "identity": "A calibrated sculk sensor: a squat sensor block with a pale crystal core and a dark sculk base, read as a compact, slightly asymmetrical cube with distinct top, side and input faces.",
+  "art_direction": {
+    "composition": "Keep the block compact and low, with the pale crystal mass centered in the upper body and the darker base wrapping beneath it. Preserve the separate top cap, the wrapped side body, and the special input-side face as distinct surfaces with crisp UV edges.",
+    "palette": "Use a cold violet crystal glow against deep teal-black sculk, with lavender highlights, ink-dark recesses and a few faint cyan glints. Let the calibrated version feel a little cleaner and more tuned than the standard sensor, but still eerie and biological-mechanical.",
+    "details": "The top texture shows a small upright crystal seed or lens rising from dark sculk, with the upper core in pale pink-lilac and the base dissolving into deeper purple. The side texture keeps the pale crystal column centered above a darker lower mass, while the input-side texture is mostly dark teal-black sculk with a narrow pale vertical insert near one edge.",
+    "character": "Precise and uncanny, like a tuned occult instrument rather than a raw growth. It should feel calibrated, restrained and watchful, with the crystal reading as the active sensing element.",
+    "surface_treatment": "Paint the crystal with soft faceted planes and bright inner highlights, while the sculk body stays matte, porous and shadowy with only a few luminous flecks.",
+    "state_read": "Preserve the easy readability of the sensor’s active core versus its dark housing, so the player can instantly recognise the calibrated variant at a glance."
+  },
+  "preserve": [
+    "Overall cubic sensor silhouette with a small central crystal-like core.",
+    "Distinct top face, side body, and input-side face as separate textures.",
+    "Dark sculk body surrounding the pale crystal element.",
+    "No added openings, ports, straps, hinges or external fittings."
+  ],
+  "avoid": [
+    "Mechanical panels, bolts or visible gears.",
+    "Luminous halo spilling beyond the block shape.",
+    "Organic tendrils that look like roots or vines.",
+    "Extra sockets or vents not present in the original."
+  ],
+  "faces": {
+    "minecraft:block/calibrated_sculk_sensor_amethyst": {
+      "part": "core and upper side body",
+      "direction": "A pale amethyst-like crystal mass rises from the dark housing, with a light pink-lilac center and deeper violet edges tucked into the lower half."
+    },
+    "minecraft:block/calibrated_sculk_sensor_input_side": {
+      "part": "input-side panel",
+      "direction": "A mostly dark teal-black sculk face with a centered pale vertical crystal strip and a small pale crosspiece near the top, leaving the rest quiet and shadowy."
+    },
+    "minecraft:block/calibrated_sculk_sensor_top": {
+      "part": "top cap",
+      "direction": "A dark sculk top field with scattered teal flecks and a single pale crystal post or node near the center, surrounded by broad empty dark planes."
+    }
+  },
+  "shared": [
+    "minecraft:block/sculk_sensor_bottom",
+    "minecraft:block/sculk_sensor_side",
+    "minecraft:block/sculk_sensor_tendril_active",
+    "minecraft:block/sculk_sensor_tendril_inactive"
+  ],
+  "uncertain": [
+    "The shared bottom, side and tendril textures belong to the parent sculk sensor set and are not unique to this calibrated variant.",
+    "The exact functional meaning of the input-side face is inferred from its marked side texture, not from visible hardware."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "22bc88fd63cf32bb764aef7e7a60e0e307b3dd87afa5443ada83767be75d40d3",
+    "suggested_materials": [
+      "obsidian"
+    ],
+    "generated": {
+      "family": "61fc734af76956d332587ffa16d1e4a9541cfec0fa2f5eff9505e5b03370f584",
+      "materials": "931577a7bcf8f194895bab5be5801349cf51e23edbfcf3f8a01790bcbd9a8e2b",
+      "identity": "428c4a3b3771d0213d24c578130c2096dccc4e79b73e17143f904e6ce058bec2",
+      "art_direction": "79fed5f8d8211f26520e5ea9fe8bd53d13cba3eb17b8327d930e48ec364f3c9a",
+      "preserve": "eb6341bf27bc9194dace730b85626d43b35e93c7ddce072bd40084f0ec6454b4",
+      "avoid": "cb51846ea3c21a719b28a0fde7fa8eae4ad8a72f3efcae3afcdb4834cf268e3e",
+      "faces": "7d59de2d7eedee99f56a3f65dc9a1910e94e73cc63d88359163921e80f3d1c88",
+      "shared": "92a44246df42372e5a9903173d90607211a22fdf5ec5a0dfb53a1a9805428aaa",
+      "uncertain": "ea9ade96fb3a1d0b34fc8a933797591ddb1288f170c67dbf06133b53a5464a5d"
+    }
+  }
+}

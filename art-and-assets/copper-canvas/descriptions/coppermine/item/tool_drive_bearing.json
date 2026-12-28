@@ -1,0 +1,60 @@
+{
+  "asset": "coppermine:item/tool_drive_bearing",
+  "name": "Geared Tool Bearing",
+  "family": "machinery.create",
+  "materials": [
+    "brass",
+    "iron",
+    "andesite_alloy"
+  ],
+  "identity": "A compact geared bearing or drive hub seen front-on, with a round brass-like rim and a dark central socket/shaft opening. Its silhouette is a simple circle with a darker inner core and a small raised top notch, meant to read as a mechanical coupling part.",
+  "art_direction": {
+    "composition": "Center the dark hub inside a thick circular metal ring, with the rim broken into faceted segments and a tiny top tab/bridge that interrupts the circle. Keep the form symmetrical and blocky, with the inner disc clearly separated from the outer ring by a bold shadow band.",
+    "palette": "Warm golden brass around a cool dark steel center, with pale worn highlights and a few muted brown-orange transitions. Use a restrained palette and let the center read almost charcoal against the brighter rim.",
+    "details": "Paint the outer ring as polished metal with angular facets and darker seams between segments, while the inner bearing face stays smooth, nearly black-blue, and slightly reflective. Add a small bright highlight at the upper-left and a few compact wear marks on the rim, but keep the opening clean and centered.",
+    "character": "A sturdy precision-made coupling part, industrial and trustworthy, with a slightly ornate brass finish but no extra decoration.",
+    "lighting": "Use flat even illumination with only tiny contact shadows inside the seam between rim and core.",
+    "readability": "Make the circular outline and central socket unmistakable at inventory scale, with strong contrast between outer metal and inner bearing."
+  },
+  "preserve": [
+    "Circular geared bearing silhouette with a thick outer rim.",
+    "Dark central hub/socket centered within the ring.",
+    "Small raised interruption or tab at the top of the circle.",
+    "No added pipes, screws, or side openings."
+  ],
+  "avoid": [
+    "Do not turn it into a full gear with teeth around the edge.",
+    "Do not add text, symbols, or extra attachments."
+  ],
+  "faces": {
+    "coppermine:item/tool_drive_bearing": {
+      "part": "entire inventory sprite",
+      "direction": "front view: circular rim, central bearing face, and the small top interruption"
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "Whether the inner dark area is a shallow socket or a solid hub face; keep it visually read as the bearing center."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "f89d45734266e0f9fc66b68330ae3c6262274136b77f5aa002b83dd2da6baa53",
+    "suggested_materials": [
+      "blackened_steel"
+    ],
+    "generated": {
+      "family": "61fc734af76956d332587ffa16d1e4a9541cfec0fa2f5eff9505e5b03370f584",
+      "materials": "7c3e8cf0d368827e0346ec4136d5b6023b7c396ae66d25f13afb3fbf8432327d",
+      "identity": "12c7f7e067f29ddb35c4f0d183fea1a7fbd18162b28c31f5424644798f77fd5e",
+      "art_direction": "f77e4dd8581469f793ab7186c6d4c43a18f65a66f78b6387925025824b5af40c",
+      "preserve": "38787911b6a72ad82e2758aa09a9cbdc90269b0996a102348875d6308228649b",
+      "avoid": "c37a1532989196e25624b8dd674c8fca83cc7a1ac73e588f36a0a9cb4eecbf7c",
+      "faces": "dfeeccb5a1a8ed5f1d9b9eaffab1624b9471311cc0ad0abbf308d8e1b1400b71",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "9b83c622b88601bb85274170664046ebc830cb1382c54ef2ce3e4aeb5814d5bd"
+    }
+  }
+}

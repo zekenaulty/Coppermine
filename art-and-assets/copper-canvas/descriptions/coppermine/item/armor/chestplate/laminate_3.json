@@ -1,0 +1,59 @@
+{
+  "asset": "coppermine:item/armor/chestplate/laminate_3",
+  "name": "Laminate 3",
+  "family": "items.wearables",
+  "materials": [
+    "copper",
+    "andesite_alloy",
+    "iron"
+  ],
+  "identity": "A chestplate armor texture laid out as a single flat sprite, with a broad central body shape and a few small blocky accents placed near the upper left and right. The piece reads as front-facing wearable gear for a torso, with no visible openings or moving parts in the texture itself.",
+  "art_direction": {
+    "composition": "Use a mostly open magenta-clear atlas background with the armor mass defined by a few compact faceted patches, keeping the silhouette simple and readable. Build the form from crisp angular plates and small inset segments rather than dense surface coverage.",
+    "palette": "Copper-focused salmon and peach metal with pale grey alloy highlights and a cool iron note, keeping the overall look bright and spare against the transparent background.",
+    "details": "Paint the chestplate as a minimal laminate assembly: one main blocky torso plate with a stepped shoulder suggestion on the left and a small pale inset on the right. Give the metal only a few sharp contour lines and tiny worn edges so the sprite stays clean at inventory size.",
+    "character": "Lightweight, engineered, and tidy, like a refined plated cuirass made for a clockwork adventurer rather than a heavy medieval breastplate.",
+    "surface_treatment": "Keep the metal surfaces flat and graphic, with only slight shading on edges and overlaps; avoid busy rivets or engraved ornament.",
+    "readability": "Preserve the small separated accent pieces and the overall compact chestplate silhouette so the item remains instantly recognisable."
+  },
+  "preserve": [
+    "Chestplate wearable silhouette for front-on inventory view.",
+    "Single 16x16 transparent sprite with the body mass arranged as distinct blocky metal regions.",
+    "Small accent patches positioned near the upper left and right as in the original layout."
+  ],
+  "avoid": [
+    "Adding straps, buckles, seams, or openings that are not present in the sprite.",
+    "Turning the texture into a full character image, scene, or patterned fabric."
+  ],
+  "faces": {
+    "coppermine:item/armor/chestplate/laminate_3": {
+      "part": "The chestplate body and its small accent regions, painted as separate flat armor plates within the sprite.",
+      "direction": "Front-facing wearable torso plate with a large central metal mass and smaller upper-side pieces, all kept crisp and angular."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "Whether the small pale right-hand patch represents a highlight, inset plate, or separate trim piece."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "5d8d60366b13152c045e75c5880ebc97bace53351891af8887fd61e91e3c8cfc",
+    "suggested_materials": [
+      "polished cuprous laminate"
+    ],
+    "generated": {
+      "family": "103f7b3004ce74de2560201db235fcfa4ff148c297e21cc9bf2ace145c284740",
+      "materials": "4225f2dd3eb975610a4cd1078e0f91a2a14ff486b9ff54f509ba9eadd331a2e1",
+      "identity": "66f605c54aa230b49d12b17f63b8f35271f363f7cfd7c7e8516420207743451c",
+      "art_direction": "846069ae9af3fa17a61407fe448d62b4802bab463d61c03777b095ca03ea3137",
+      "preserve": "29a9b18f4636dbfa34eaedb89ae5fe68178dcd0041bed22f8b48b51a4405cc71",
+      "avoid": "4ab6b5f040b54561b38e834481450c656df67a0749c2671c227baac7ac16866d",
+      "faces": "d5656772d3378fe334bd903f2068f4e4784092434c466490413ac9590c6eced3",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "5cea65550d389c23fd8189fcf7e0b3743ba367977eb6a2003e75d15d4f7d1180"
+    }
+  }
+}

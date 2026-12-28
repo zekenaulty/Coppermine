@@ -1,0 +1,65 @@
+{
+  "asset": "minecraft:item/wolf_armor",
+  "name": "Wolf Armor",
+  "family": "items.wearables",
+  "materials": [
+    "leather",
+    "iron",
+    "wool"
+  ],
+  "identity": "A fitted wolf armor harness for a wolf, shown as a compact brown chest-and-back wrap with small projecting side pieces and a lower hanging strap. The first texture carries the leather body and hardware; the overlay texture carries the decorative accent patches in the same silhouette.",
+  "art_direction": {
+    "composition": "Keep the harness compact and slightly angular, with a broad central body, shorter side extensions, and a small lower tab that reads as a strapped-on protective rig. Paint the main body as layered leather panels with a few iron fittings, while the overlay adds separate pale accent plates that sit only where the original sprite places them.",
+    "palette": "Base it on warm brown leather with darker seam shadows, muted reddish-brown mids, and small cool-grey metal touches. The overlay should use pale grey-white accents with soft, slightly translucent handling so the coat markings remain readable.",
+    "details": "Show stitched leather segments, worn edge highlights, and a few flat metal reinforcement strips or clasps integrated into the harness shape. Preserve the sparse, asymmetrical accent placement of the overlay without turning it into a new panel layout.",
+    "character": "Practical frontier gear, sturdy and hand-made rather than ornate, with a weathered but cared-for look. It should feel like protective tack built for a working wolf, not ceremonial armour.",
+    "paint_handling": "Use chunky ink contours at the outer edges and keep the interior surfaces broad and calm, with only a few bold shadow shapes.",
+    "material_contrast": "Let the leather dominate visually, and keep the metal accents small, crisp, and slightly brighter than the surrounding hide."
+  },
+  "preserve": [
+    "The object is wolf armor, not a saddle or harness for another creature.",
+    "The overall sprite silhouette stays compact and horizontally stretched, with the same side protrusions and lower hanging piece.",
+    "The overlay texture remains separate and only covers the accent areas already present in the original layout.",
+    "No new openings, buckles, straps, or panels are added beyond what the sprite already implies."
+  ],
+  "avoid": [
+    "Turning the item into a full body suit or horse armour shape.",
+    "Adding visible seams, holes, or fasteners in places the original sprite does not show.",
+    "Using a busy pattern or repeating motif across the whole surface."
+  ],
+  "faces": {
+    "minecraft:item/wolf_armor": {
+      "part": "main armor body",
+      "direction": "A compact brown harness form with a broad central leather mass, a darker left-side projection, a thinner lower hanging tab, and a short right extension; small iron-like accents are tucked into the silhouette rather than forming separate hardware pieces."
+    },
+    "minecraft:item/wolf_armor_overlay": {
+      "part": "decorative overlay patches",
+      "direction": "Sparse pale accent shapes that sit in the same overall footprint as the armor, with a few small vertical and horizontal marks and lots of empty transparent space around them; this layer reads as light trim or marking rather than structure."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The exact functional distinction between leather padding and metal trim is a little ambiguous in the source sprite, so keep the metallic details restrained and secondary."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "66223313994f06695f726fefb1a92a3fa4a57dfa124f17be8c9def41886b9c27",
+    "suggested_materials": [
+      "dyed_leather"
+    ],
+    "generated": {
+      "family": "103f7b3004ce74de2560201db235fcfa4ff148c297e21cc9bf2ace145c284740",
+      "materials": "a68116c9bc519dc945b2351b3bb55eb3a813c6ae79a8327643041dd07290372b",
+      "identity": "46446039da58053bbf23a635f6cfec480716da1c7f7470316b4807bf13765c41",
+      "art_direction": "3e82b757ab13d539b53485de21341494eae04c98c2dfdce5f4cd94c43fccaefd",
+      "preserve": "a3a96f5738b141f3ea9ead8798747dff6fe38f073a70e8b41eff9d74ebe57d25",
+      "avoid": "2a6785c2210ee8705a27d606475930f3338817146d70695e219f6f1b6bc9c062",
+      "faces": "8ec314799e3ead0e29477426f85d55048aa305bfb81db385222ebbeaed3d40d6",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "173b2ded230a5e476d60d0e0a624d14641b0ced74b6c7bd0155696a909c92138"
+    }
+  }
+}

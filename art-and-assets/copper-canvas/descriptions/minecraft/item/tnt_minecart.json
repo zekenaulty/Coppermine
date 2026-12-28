@@ -1,0 +1,61 @@
+{
+  "asset": "minecraft:item/tnt_minecart",
+  "name": "Minecart with TNT",
+  "family": "items.goods",
+  "materials": [
+    "iron",
+    "fired_clay",
+    "redstone"
+  ],
+  "identity": "A compact minecart carrying a single TNT block, seen as one inventory icon with the cart rim below and the explosive block nested in it. The silhouette is squat and centered, with the cart’s open top and the TNT sitting proud above the metal lip.",
+  "art_direction": {
+    "composition": "Keep the cart as a low, rounded metal tub with thick dark supports and a blocky cargo mass seated inside. Let the TNT read as a separate top block with crisp stacked faces and the cart cupping it from below.",
+    "palette": "Cool grey iron against warm red-orange TNT, with dark charcoal supports and small pale highlights on the metal edges. Use muted, slightly dusty midtones and a few brighter accents on the TNT corners.",
+    "details": "Preserve the open cart shape, the raised rim, and the visible wheel/support mass tucked beneath the body. The TNT should remain the clear focal block, with its top face visible and its sides stepping down into the cart.",
+    "character": "Make it feel like a sturdy clockwork delivery cart carrying a volatile payload, more engineered than playful. Give the metal a slightly worn, hand-finished look and the TNT a crisp, warning-bright industrial presence.",
+    "shading": "Use two or three bold shadow shapes under the rim and inside the cart, with clean local shading rather than soft gradients.",
+    "material_feel": "Give the cart a hammered iron look with chamfered edges, while the TNT reads as matte fired clay with dense red mineral color."
+  },
+  "preserve": [
+    "The object is a minecart carrying TNT.",
+    "The TNT sits inside the cart and rises above the rim.",
+    "The cart remains an open-topped, low, rounded metal vehicle silhouette.",
+    "Keep the icon centered and readable at small size."
+  ],
+  "avoid": [
+    "Do not add ropes, fuses, wheels in new places, or extra cargo details not present in the sprite.",
+    "Do not turn it into a full scene or perspective illustration."
+  ],
+  "faces": {
+    "minecraft:item/tnt_minecart": {
+      "part": "upper TNT block",
+      "direction": "A red-orange TNT cube with a darker top face, pale corner bands, and blocky side faces dropping into the cart."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The darkest lower support shapes may represent cart undercarriage detail rather than separate wheels."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "6b00d4d0e50e8059e9c19540bb829555d9103a4e005c86d32f511349ada1bb33",
+    "suggested_materials": [
+      "soot",
+      "blackened iron"
+    ],
+    "generated": {
+      "family": "8142ae713c28a08935652aaa62d5eb50946115cd67cc060f8a40bb7a3c0d728c",
+      "materials": "26b7b9c9d86d6d7ce58ff1447f3c7b90527e97217c6af75a70d021015fbe9462",
+      "identity": "193ce4458d1ed9940034661eb0bd74270aff17589081a3ec7dcec64ad9bd1aaa",
+      "art_direction": "8d9f78f63e1cac4ac830c091c3601cdcacc5efb21f1946a6aebbf84541a7eb98",
+      "preserve": "c0b368932484799c3e9b99a89acd490515e124518c0227ea38a84342a535064d",
+      "avoid": "37fc306f8d9280a1520599d49a3cb04f8378dae38ff448cc56dcca98d127bd2d",
+      "faces": "ce861dca4330aa906e408b313ba077594377ddb88330fadf9af9fb54294ac8c6",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "cbd47eb1a9506a4c97cf58ff8a40e1716622063028abb4cea60b5721203bf716"
+    }
+  }
+}

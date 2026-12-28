@@ -1,0 +1,58 @@
+{
+  "asset": "coppermine:item/focused_belt_magnet",
+  "name": "Focused Belt Magnet",
+  "family": "items.tools",
+  "materials": [
+    "copper",
+    "andesite_alloy",
+    "iron"
+  ],
+  "identity": "A compact U-shaped belt magnet, viewed front-on as a single inventory item with two upright arms and a curved base. It reads as a metal magnetic tool or component, with the open gap centered between the prongs and a darker underside block at the bottom.",
+  "art_direction": {
+    "composition": "Paint it as a small, symmetrical magnet with a rounded copper body forming the U, two vertical arms, and a dark base block tucked under the curve. Keep the silhouette chunky and readable, with the top ends capped by lighter metal faces and the lower body heavier and darker.",
+    "palette": "Warm coppery golds against cool blue-grey metal and a near-black shadowed base, with a few bright highlights on the top caps. Use muted contrast overall so the object feels sturdy rather than flashy.",
+    "details": "The sprite shows two upright metal ends with pale caps, blue-grey middle bands, and a thick golden copper span connecting them into a U shape. The lower curve and small bottom block are much darker, giving the magnet a weighted, industrial feel without adding any extra fittings.",
+    "character": "Make it feel precise, utilitarian, and slightly mass-produced, like a workshop component meant to hold or focus force. Keep the paint crisp and mechanical, with clean edges and modest wear on the contact faces.",
+    "surface_treatment": "Use smooth copper planes with subtle hand-finished sheen and darker recesses where the form turns inward. Let the top caps feel cooler and more technical than the warmer body."
+  },
+  "preserve": [
+    "U-shaped silhouette with a clear central opening between the two arms",
+    "two upright arms of equal height with pale top caps",
+    "dark lower block/foot centered beneath the curve",
+    "front-on inventory icon orientation and compact proportions"
+  ],
+  "avoid": [
+    "Extra holes, screws, wires, or clamps not present in the sprite",
+    "Turning it into a full belt or adding straps",
+    "Soft organic shaping or decorative ornament"
+  ],
+  "faces": {
+    "coppermine:item/focused_belt_magnet": {
+      "part": "Whole item icon",
+      "direction": "front-on inventory sprite; the full U-shaped magnet body with both upright arms, the inner opening, and the darker lower base block"
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "d9b036305f34070c99094c52f36c66aaf40c0b675d1575d77c773719b057cec9",
+    "suggested_materials": [
+      "magnetite"
+    ],
+    "generated": {
+      "family": "1dc3bb4c3611f87f2cc2b447a9844fdf7dea7005da1d7eb0a3de11d7afb17c55",
+      "materials": "4225f2dd3eb975610a4cd1078e0f91a2a14ff486b9ff54f509ba9eadd331a2e1",
+      "identity": "7127c1c87675cb9f492b0be6c935551901535bc833397cab973f202f50f26c54",
+      "art_direction": "91e3afc4fa3cf19ea8872a18577b519b40411afb9553f83e35b26dd93c7eef0f",
+      "preserve": "ed8c3c94f5a9c4f005e6527ba8924266c316724a4a3e7a1793c03f251cfc2020",
+      "avoid": "4be4bdfcf5d29f4286eb9f920fc7dfa23865f3e15d0e3aff241b94bce6cc8cce",
+      "faces": "3b2492437ab7c76c9cee92efd61ffe814cc58704380cc9ed1139a18090153854",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

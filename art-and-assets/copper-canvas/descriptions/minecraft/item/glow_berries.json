@@ -1,0 +1,57 @@
+{
+  "asset": "minecraft:item/glow_berries",
+  "name": "Glow Berries",
+  "family": "flora.plants",
+  "materials": [
+    "organic",
+    "foliage"
+  ],
+  "identity": "A small hanging cluster of glowing berries on a short green vine, shown as a single inventory icon with the fruit mass on the left and the stem curling up and right. It has no container or extra parts beyond the berries, stem, and a few attached leaves.",
+  "art_direction": {
+    "composition": "Paint it as a compact dangling sprig with two or three rounded berry bulbs grouped tightly together and a thin bent stem arcing upward. Keep the silhouette simple and readable, with the fruit occupying the lower-left bulk and the leafier growth lifted to the upper-right.",
+    "palette": "Warm orange and amber berries against a deep leafy green stem, with a few bright yellow highlights to suggest glow and ripeness. Use darker brown-orange folds and olive shadows to separate the berries without making them look glossy metal or glass.",
+    "details": "The fruit should read as soft and ripe, with one main front berry and adjacent berries tucked behind it. Let the glow be implied by brighter yellow-orange faces rather than any halo or spill outside the sprite.",
+    "character": "Cheerful, luminous, and slightly wild, like a little harvest of enchanted berries. Keep it organic and appetising rather than ornamental.",
+    "lighting": "Use bright warm accents on the berry faces and a lighter edge on the stem, but keep all light contained within the object.",
+    "shape": "Preserve the compact droplet-like cluster and the upward-curving vine silhouette that makes the item instantly recognisable."
+  },
+  "preserve": [
+    "The object is a glow berries item icon, not a plant block or hanging vine.",
+    "The berry cluster sits low and left, with the stem and leaves rising toward the upper-right.",
+    "The sprite is a single cut-out item with transparency around it."
+  ],
+  "avoid": [
+    "Do not add flowers, roots, a pot, or a larger branch.",
+    "Do not make it look like a gemstone, lantern, or mechanical part.",
+    "Do not introduce any background, label, or extra fruit not implied by the sprite."
+  ],
+  "faces": {
+    "minecraft:item/glow_berries": {
+      "part": "inventory icon",
+      "direction": "A tight cluster of rounded orange-amber berries with soft faceted shading, a short brown stem, and a green leafed curl rising to the upper-right; the sprite is transparent around the object and has no opening or fire."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "676f0940cddebf01dd764866ffa680e70707f9b50bad40e7d7f0e0b12482b126",
+    "suggested_materials": [
+      "glowing fruit flesh"
+    ],
+    "generated": {
+      "family": "f617b09d96a69b974775be3dbff4764fd6d54f7767c4fa8844dab519b1f83f4d",
+      "materials": "775fe30ab48965955a57556ae62654eed960bb25eb0b207e5f33df86c1a26de3",
+      "identity": "0a87c67028dda71c3bb8033f09f2888a0b938274c283141cf7b95b2f5434c40a",
+      "art_direction": "8f08953aa84e2e3c7a72620b10aaf357512970b1ac0e4be7f1f0fbf9e092d44c",
+      "preserve": "65f6b9e91957345baf24612d256d608784e9413540445254fd881fc2ece29d0a",
+      "avoid": "d176940d9462f699dd5a9b21c85b38959491c53f4b0ca1f1e8e2bffbba196619",
+      "faces": "f8124e3bf4c93579a2495c79d90d3717a71f3a3aae84bcdc37df5dbfaa8452a0",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

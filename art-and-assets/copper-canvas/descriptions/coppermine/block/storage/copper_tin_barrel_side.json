@@ -1,0 +1,59 @@
+{
+  "asset": "coppermine:block/storage/copper_tin_barrel_side",
+  "name": "Copper Tin Barrel Side",
+  "family": "architecture.metal",
+  "materials": [
+    "copper",
+    "iron"
+  ],
+  "identity": "The side texture for a copper-tin barrel: a mostly open face with two wide horizontal bands divided by narrow dark separators, intended to read as the barrel’s wrapped midsection. Keep the rectangular silhouette and the clean transparent gaps between the bands.",
+  "art_direction": {
+    "composition": "Flat horizontal striping with a broad warm copper band through the center, thinner pale grey metal bands above and below, and dark seam lines separating the layers. The design should stay simple and graphic, with the barrel-side wrap feeling built from metal hoops rather than wood staves.",
+    "palette": "Salmon copper, cool grey tin/iron, deep charcoal seams, and a little bright edge shine; overall low-detail and industrial.",
+    "details": "Use smooth hammered metal planes with subtle wear on the band edges and tiny brighter catches where the hoops would rub. Keep the large transparent areas clean so the sprite still reads as a side panel rather than a solid block.",
+    "character": "A compact frontier workshop barrel look, sturdy and utilitarian, with a crisp copper-and-tin contrast and only minimal ornament.",
+    "readability": "The wide central band should dominate the read at a glance, with the thinner bands acting like metal reinforcement straps.",
+    "surface_treatment": "Let the copper feel slightly warmer and more handled than the grey metal, with restrained shine and no decorative patterning."
+  },
+  "preserve": [
+    "Single 16x16 side texture with alpha.",
+    "Three horizontal bands arranged top, center, and bottom, separated by dark divider lines.",
+    "Open transparent space between the bands as shown by the source layout.",
+    "No added openings, handles, labels, or panel hardware."
+  ],
+  "avoid": [
+    "Wood grain or plank seams.",
+    "Rivets, bolts, or extra fittings not present in the source.",
+    "Any diagonal or curved silhouette.",
+    "Dense surface texture that would fill the transparent gaps."
+  ],
+  "faces": {
+    "coppermine:block/storage/copper_tin_barrel_side": {
+      "part": "upper band and its narrow separator",
+      "direction": "top portion of the side face"
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "fcefce5b48790dd899d77572cc1798fc9546b1eacdc582454e63d3a2f17873a4",
+    "suggested_materials": [
+      "tin"
+    ],
+    "generated": {
+      "family": "23e1e3d8a77796d09f8c1cee376379cdc5aad19d13283131117c67701db738ed",
+      "materials": "1564d6052d23209e71b7c5fc6b822b32ecbdfd14f5d8c4c561a7bd104c40ad53",
+      "identity": "07cea62fcf61a8504f6841e778e9f8f30bc3deab777668e0c5d67d4dd0673989",
+      "art_direction": "3b16e725c36807cf9712fe80885375643c78a5c180ecce926042f6e7c6cc6d1f",
+      "preserve": "4d85d95c3cca06124580b9c3a1a59cd7a2ec09422d0b41c3bcf25253db63dc7b",
+      "avoid": "cc51edd221768775a90baf973e32296fa7eff0581f82ec790eb6bea0bf463b3e",
+      "faces": "69fc45bef2824ebf5aea16cf151effe9cf037f77a653940fd7eb3e74121b941a",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

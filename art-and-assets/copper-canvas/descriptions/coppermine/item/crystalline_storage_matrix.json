@@ -1,0 +1,62 @@
+{
+  "asset": "coppermine:item/crystalline_storage_matrix",
+  "name": "Crystalline Storage Matrix",
+  "family": "machinery.coppermine",
+  "materials": [
+    "stone",
+    "iron",
+    "crystal"
+  ],
+  "identity": "A small square crystalline storage device with a grey metal housing and a dark central chamber holding a blue-white crystal core. It reads as a compact machine component or item icon, front-on and symmetrical, with a pale top strip, side brackets, and a recessed center.",
+  "art_direction": {
+    "composition": "Front-on square icon with a thick outer frame, a shallow top band, and a recessed central cavity divided by dark crossbars around the crystal. The silhouette stays blocky and compact, with the metal frame enclosing the luminous core.",
+    "palette": "Cool greys and slate tones with a soft cyan-blue crystal glow, plus a small pale highlight near the upper-left corner. Keep the contrast restrained: dark cavity, bright crystal, and muted metal surfaces.",
+    "details": "Paint the housing as worn grey metal with squared corners, a slightly brighter top edge, and darker side faces. In the center, show a cross-shaped dark support around four glowing crystal panes or facets, with the brightest light concentrated near the left and right inner blocks.",
+    "character": "Precise, engineered, and slightly arcane, like a calibrated storage module made to hold energy or data. The design should feel solid and functional, but with a clean crystalline heart rather than a purely mechanical core.",
+    "readability": "Keep the outer frame and the inner crystal chamber clearly separated so the object reads at inventory size.",
+    "finish": "Use crisp inked edges on the metal and soft luminous transitions in the crystal, with only small local shadows inside the recess."
+  },
+  "preserve": [
+    "Square front-facing silhouette with a thick grey frame.",
+    "Pale strip across the top edge and darker side edge blocks.",
+    "Central recessed opening or chamber with a dark cross-like support.",
+    "Blue-white crystalline core visible in the center.",
+    "Compact symmetrical layout with the brightest material inside, not on the outer shell."
+  ],
+  "avoid": [
+    "Adding extra ports, hinges, labels, or unrelated fittings.",
+    "Turning the center into a solid gem without the surrounding dark support.",
+    "Introducing perspective, background scene, or glow that spills beyond the object shape."
+  ],
+  "faces": {
+    "coppermine:item/crystalline_storage_matrix": {
+      "part": "The full item sprite: a square metal housing surrounding the central crystal chamber.",
+      "direction": "Front view of the complete icon, with the outer frame, top strip, side brackets, and inner cross-shaped chamber all visible in one flat face."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The exact function of the object is not explicit; it may be a storage or processing component rather than a literal container."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "9bc915a9891006e55985e05c0dcb95e3da9e15cb6df3494683a5485e891d50ac",
+    "suggested_materials": [
+      "obsidian"
+    ],
+    "generated": {
+      "family": "da35141abd735555f698d6fca75fff7fe2615fcd730cae3d5114a3c84e6b8473",
+      "materials": "2e116c274633ae7405063de2d0d0519f6f0fbe4ca6199fff4bd62be857cea30f",
+      "identity": "f76ac63341c53a3ac82577c8c1f1c16ccee6d5164afc40241acc7e8bc1538ad8",
+      "art_direction": "230cef5a8dafed2c04aef66174ffa30ad35e795ee4f627f1dea1007ed555bd14",
+      "preserve": "a5529e259f1381282ec675fbc3bcf0d12a0bb4a3c3cb97bc3b16b06889f2e559",
+      "avoid": "000d421381f862b1c40fdda853da5a1044e33e5b37502ae6adc4511ce5d22e9e",
+      "faces": "fedc3d05466d8f7861425f595b3186a094bb30311cd450a866619af1857b721f",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "8d4b23d565c8e4145a54fdbd7ce110c9c62b3d42e63db93c46693057ff2f9b0f"
+    }
+  }
+}

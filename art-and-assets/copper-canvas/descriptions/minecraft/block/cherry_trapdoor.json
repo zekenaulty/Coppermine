@@ -1,0 +1,57 @@
+{
+  "asset": "minecraft:block/cherry_trapdoor",
+  "name": "Cherry Trapdoor",
+  "family": "architecture.doors",
+  "materials": [
+    "honey_oak"
+  ],
+  "identity": "A square cherry-wood trapdoor panel with a small central cross-shaped cutout pattern and a softly framed border around the edge. It is a flat hinged access panel meant to read as a thin wooden hatch, with the same layout on its single sprite and no extra hardware shown separately.",
+  "art_direction": {
+    "composition": "Paint it as a single cherry-wood plank panel with a neat perimeter frame and a lighter inset center, keeping the cutout cross and the surrounding square symmetry clear. Use flat orthographic woodwork with subtle board grain and slightly darker edge joints to suggest the trapdoor's thin layered construction.",
+    "palette": "Warm cherry pinks and pale peach wood tones, with deeper rosy shadows in the recesses and a brighter pink accent at the center cutout area. Keep the overall feel light, sweet, and polished rather than rustic.",
+    "details": "The sprite shows a square door leaf with a pale outer border, a thinner inner frame, and a centered plus-shaped opening made of four small square voids around a central square. Preserve the open cutouts and the flat, evenly lit wood surface; the opening should read as negative space, not as a painted mark.",
+    "character": "Delicate and ornamental, like a finely planed cherry hatch from a tidy clockwork workshop. It should feel crisp, lightweight, and carefully finished, with gentle warmth instead of heavy weathering.",
+    "surface_treatment": "Use fine wood grain and soft hand-painted value shifts, but keep the silhouette clean and the geometry strict.",
+    "cutout_reading": "Make the central cross of openings immediately legible at a glance, with the surrounding frame remaining solid wood."
+  },
+  "preserve": [
+    "Square trapdoor silhouette with a centered cross-like set of openings",
+    "Light outer border and inset inner panel layout",
+    "No extra ports, hinges, handles, or fittings beyond what the sprite shows",
+    "Flat, orthographic presentation with the sprite filling the canvas"
+  ],
+  "avoid": [
+    "Adding metal straps, hinges, latches, or knobs that are not present in the sprite",
+    "Turning the openings into painted symbols or decorative motifs",
+    "Heavy knotting, warped boards, or rustic damage that obscures the clean geometry"
+  ],
+  "faces": {
+    "minecraft:block/cherry_trapdoor": {
+      "part": "full trapdoor panel",
+      "direction": "A square wooden hatch with a pale outer frame, a thinner inner frame, and a centered plus-shaped cutout made of four small square openings around a central square. The surface is flat cherry wood with soft plank grain and slightly darker seams, and the openings read as clear negative space."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "b9e75b3678c0ad1d580c1aaa0d4459f15b87e60c7d62b30a96b476052fbab179",
+    "suggested_materials": [
+      "cherry_wood"
+    ],
+    "generated": {
+      "family": "4ee92eea3ddf485778edf1ce562c585b4af38114afdbc3ef1c8fa80cc8d98868",
+      "materials": "14b7261e92f4b559fa582cbe61e7a67cfb57a92da9d95b0739c12e0e0f3a349e",
+      "identity": "83bb8b84f0b977f0f94cee1703714fa77598b8ef442930e45ed36026771f6cdb",
+      "art_direction": "5820e556717dd6fafed563b3d4470a08aa069275edcc5f45d7326e2039ac2885",
+      "preserve": "ca338d65d6fc6f88d512f2fca0511c1a21a7e7e55cb08d9c4016b829e78d21b6",
+      "avoid": "63c38b6f5ab9a0290f623f209b2f09b5dda8cacabda5ed3d9da9d22bb62c1606",
+      "faces": "4f01cb5b794b27a3f4fa76b09dcb001d5443b3b3f8dc519de7b3f5d055e4c316",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

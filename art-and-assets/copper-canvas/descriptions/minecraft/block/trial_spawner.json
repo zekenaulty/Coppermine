@@ -1,0 +1,104 @@
+{
+  "asset": "minecraft:block/trial_spawner",
+  "name": "Trial Spawner",
+  "family": "architecture.furnishing",
+  "materials": [
+    "andesite_alloy",
+    "brass",
+    "copper",
+    "iron",
+    "slate"
+  ],
+  "identity": "A blocky trial spawner: a compact square machine with a framed top, gridded glowing side bands, and a dark central cavity on the top-state sprites.",
+  "art_direction": {
+    "composition": "Build the block as a heavy square frame with crisp inner steps and a recessed center, keeping the exact top, side, and bottom silhouette the game shows. Treat the active, ominous, inactive, and reward-ejecting top states as the same mechanism with different internal glow and rim accents.",
+    "palette": "Cool blue-grey alloy and slate with vivid magenta glow for the active lattice, switching to orange copper or cyan-teal accents for the ominous edge variants and a dark void for the inactive center. Keep the lighting contained and graphic, with bright contact edges and deep shadow seams.",
+    "details": "The side faces read as a stacked mechanical grille: horizontal and vertical bars form a neat labyrinth-like lattice around small dark joints, with a slim darker band near the bottom and a slightly lighter cap at the top. The top faces keep a square frame around a centered opening or core, with the active versions showing a tiny dark nucleus while the reward-ejecting version replaces it with a larger black square and the ominous variants tint the border corners and glow accents.",
+    "character": "A disciplined arcane machine, equal parts foundry device and ritual core, precise in structure but charged with unstable energy.",
+    "material_finish": "Use hammered alloy planes and shallow bevels, with polished wear only on the edges that would be handled or scraped.",
+    "state_read": "Make the active glow bold and saturated but still bounded by the lattice; the inactive version should feel cold and sealed rather than dimly lit."
+  },
+  "preserve": [
+    "Square block silhouette with a framed top and matching four-sided side textures.",
+    "Top center remains a recessed core/opening area, while the reward-ejecting state expands that dark center into a larger square void.",
+    "Side textures must keep the exact gridded band layout and dark lower strip seen in the original.",
+    "Ominous variants must preserve the same structure and only shift edge coloration and glow treatment."
+  ],
+  "avoid": [
+    "Do not add knobs, pipes, handles, vents, or extra sockets.",
+    "Do not turn the top into a full window or expose interior machinery beyond the existing central opening/void.",
+    "Do not imply separate parts that would change the block's readable state."
+  ],
+  "faces": {
+    "minecraft:block/trial_spawner_bottom": {
+      "part": "bottom plate",
+      "direction": "A subdued square base plate with a muted blue-grey border and a darker recessed center, reading as the machine's underside rather than a decorative panel."
+    },
+    "minecraft:block/trial_spawner_side_active": {
+      "part": "active side grille",
+      "direction": "A four-sided lattice of dark alloy bars with bright magenta glow threaded through the openings, capped by a cool frame and anchored by a darker lower band."
+    },
+    "minecraft:block/trial_spawner_side_active_ominous": {
+      "part": "ominous active side grille",
+      "direction": "The same lattice and frame as the active side, but with orange-tinted corner accents and a colder, more severe glow along the edges."
+    },
+    "minecraft:block/trial_spawner_side_inactive": {
+      "part": "inactive side grille",
+      "direction": "The same gridded metal structure with no glow, showing a quiet blue-grey frame, dark joints, and a sealed mechanical feel."
+    },
+    "minecraft:block/trial_spawner_side_inactive_ominous": {
+      "part": "ominous inactive side grille",
+      "direction": "The inactive lattice preserved exactly, with a cyan-teal edge tint and the same cold, silent central bars."
+    },
+    "minecraft:block/trial_spawner_top_active": {
+      "part": "active top cap",
+      "direction": "A square framed top with nested stepped borders around a tiny dark central core, lit by the same restrained magenta energy from within the opening."
+    },
+    "minecraft:block/trial_spawner_top_active_ominous": {
+      "part": "ominous active top cap",
+      "direction": "The framed top and central core remain, but the border corners shift to orange and the internal glow feels harsher and more ritualistic."
+    },
+    "minecraft:block/trial_spawner_top_ejecting_reward": {
+      "part": "reward-ejecting top cap",
+      "direction": "A framed top with a much larger black square opening in the center, surrounded by the same stepped metal border and orange corner accents."
+    },
+    "minecraft:block/trial_spawner_top_ejecting_reward_ominous": {
+      "part": "ominous reward-ejecting top cap",
+      "direction": "The larger central void is preserved, but the border corners and rim read in cyan-teal, making the opening feel colder and more charged."
+    },
+    "minecraft:block/trial_spawner_top_inactive": {
+      "part": "inactive top cap",
+      "direction": "A quiet square top with nested blue-grey frame rings around a tiny dark center, with no visible glow and a sealed, dormant look."
+    },
+    "minecraft:block/trial_spawner_top_inactive_ominous": {
+      "part": "ominous inactive top cap",
+      "direction": "The same dormant nested frame and small center, tinted with cyan-teal edge accents to keep the state legible without adding motion."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The exact base material under the glowing lattice is interpreted as alloyed metal and slate rather than a specific in-game block material.",
+    "The bottom face appears as a subdued structural plate; its role is kept minimal to avoid inventing hidden detail."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "7394160db2389a1e7265451ca5678142bb5940b6b4381db0fc3f6e38d3a8ff16",
+    "suggested_materials": [
+      "obsidian"
+    ],
+    "generated": {
+      "family": "61fc734af76956d332587ffa16d1e4a9541cfec0fa2f5eff9505e5b03370f584",
+      "materials": "6400873bb1f37dc31d442ea1a5baab9a092eaf45480613810972f349472abf7e",
+      "identity": "3c47aef8c7f9bbb6e2448a3471f29dc1d2a2020c9a813e5772646536f0367048",
+      "art_direction": "ae3f981fe60ca7b18100f636c601ca3434cf5bdffc2b1fbd0252a9447a2e885c",
+      "preserve": "9d715401d7ec3ee7d0bb12f1a08594161c84ce55f3bb6ed8aae7830fefffc8d5",
+      "avoid": "081f54ab6685d53b0f1ec1a36714971b2ac6e0f7b49ce247725c17a35f3e857c",
+      "faces": "f966cf0faea721783007ab0665ed9764b50810ecd17e7fa9c8774050614b3da4",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "57ac2756f2861d78f8ff44d4f9e879e4052c243d14cd267f89c34c3600554cb3"
+    }
+  }
+}

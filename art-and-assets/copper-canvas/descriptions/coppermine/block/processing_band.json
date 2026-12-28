@@ -1,0 +1,56 @@
+{
+  "asset": "coppermine:block/processing_band",
+  "name": "Processing Band",
+  "family": "machinery.coppermine",
+  "materials": [
+    "copper"
+  ],
+  "identity": "A rectangular copper processing band: a flat strap-like module with three broad horizontal sections and no openings or fittings. It reads as a simple banded plate, with the central run slightly lighter and the ends framed by darker copper edges.",
+  "art_direction": {
+    "composition": "Broad horizontal bands fill the square sprite, with a darker top strip, a lighter middle span, and a darker lower strip broken by a small offset notch of shading. The form stays very flat and mechanical, with only simple edge emphasis and contact-shadow weight at the band transitions.",
+    "palette": "Warm salmon copper, peach-brown midtones, and darker burnt-copper shadows with a few subtle turquoise hints only if needed in seams.",
+    "details": "Paint the surface as worn copper sheet with soft hammered facet changes, keeping the band divisions crisp and readable. Let the darkest shapes sit under the overlaps and along the lower edge transitions, while the middle plane stays smoother and lighter.",
+    "character": "Sturdy, industrial, and slightly aged, like a workhorse component from a frontier machine room.",
+    "surface_wear": "Use gentle polished scuffing on the broad planes rather than heavy pitting, so the band feels handled and functional.",
+    "shape_clarity": "Preserve the strong horizontal stacking and the small stepped shadow break near the left-center area as the main identifying rhythm."
+  },
+  "preserve": [
+    "Rectangular, strap-like silhouette.",
+    "Three horizontal banded sections across the sprite.",
+    "No holes, ports, bolts, or separate attachments.",
+    "Flat mechanical read with a slightly lighter central span.",
+    "Darker framing at the top and bottom edges."
+  ],
+  "avoid": [
+    "Do not add vents, seams that imply separate moving parts, or rivets.",
+    "Do not turn it into a ring, pipe, or enclosed housing.",
+    "Do not introduce text, symbols, or decorative engraving."
+  ],
+  "faces": {
+    "coppermine:block/processing_band": {
+      "part": "The full visible band face",
+      "direction": "front sprite: a layered copper strap with a darker top strip, a broad lighter middle band, and a darker lower strip with a small shaded step near the left-center"
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "175364b457940a75bdf11ba922f06ce55f568325fdb165dad0f4a3088938b524",
+    "suggested_materials": [],
+    "generated": {
+      "family": "da35141abd735555f698d6fca75fff7fe2615fcd730cae3d5114a3c84e6b8473",
+      "materials": "82ebc6ebc158ec3750ae434f3e5405d72f48ab4f25f5648e33bd646acd54bc2e",
+      "identity": "2fb805a104c899701c9c4c614a49eca0f792915d712d674cda2abd70aaf2dfc6",
+      "art_direction": "9bce6863ac68d66f9476a4660b9d5eb3edc43921452371bd84dda0ae666bc781",
+      "preserve": "bdf7705f76f293bf9f93d61ca6dbda11a3d93b535fe751bd3a52e036aa78d5de",
+      "avoid": "ed2dba64bf5d0332393db1ad5acc257a50a1ac57b7d2d19dc4d4c85ba8f69521",
+      "faces": "3ba0b6102485c6687a4b6112d8cc2cd7f96453235ed062eeb90885991696ef21",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

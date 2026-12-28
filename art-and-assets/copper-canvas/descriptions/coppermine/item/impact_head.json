@@ -1,0 +1,60 @@
+{
+  "asset": "coppermine:item/impact_head",
+  "name": "Steel Impact Head",
+  "family": "items.tools",
+  "materials": [
+    "forged_iron",
+    "brass"
+  ],
+  "identity": "A compact steel impact head for a tool, shown as a diagonal metal head with a broad striking face, a thicker shoulder behind it, and a narrower lower neck that suggests attachment to a handle off-sprite. Its silhouette is angular and weighted, with the mass concentrated toward the upper blade and the lower tip tapering inward.",
+  "art_direction": {
+    "composition": "Build the head from cool forged-iron planes with crisp chamfers and a darkened overlap seam, then accent the lower band with a warm brass insert or collar. Keep the form compact and asymmetric, with the upper striking mass reading as the dominant block and the lower section as a slimmer support.",
+    "palette": "Use graphite grey metal with pale worn edges, a muted yellow highlight on one upper corner, and a restrained amber-gold accent at the lower band. Shadows should be deep but compact, with the brightest notes reserved for wear on the edges and the brass strip.",
+    "details": "The sprite shows a pale top-left highlight on the upper mass, a dark central body, and a gold diagonal band crossing the lower half before the piece narrows at the bottom. Preserve the stepped metal planes and the small blue-grey shadowed facets that separate the head into clear structural parts.",
+    "character": "Tough, utilitarian, and slightly refined, like a reinforced striking head made for hard impacts rather than ornament. It should feel dense and engineered, with clean mechanical edges and only modest wear.",
+    "readability": "Keep the upper striking area instantly legible as the main mass, with the lower gold band acting as a secondary functional collar rather than decoration.",
+    "lighting": "Use small, sharp highlights on the chamfers and avoid broad shine; the object should read as heavy matte steel with selective polish."
+  },
+  "preserve": [
+    "Diagonal tool-head orientation.",
+    "Broad upper striking mass with a smaller tapered lower section.",
+    "Pale highlight near the upper-left edge.",
+    "Gold/brass band crossing the lower half.",
+    "No extra ports, sockets, handles, or holes."
+  ],
+  "avoid": [
+    "Adding spikes, teeth, or blade serrations.",
+    "Turning the brass band into a separate ring or open fitting.",
+    "Making the head symmetrical or hammer-like.",
+    "Introducing text, emblems, or decorative engraving."
+  ],
+  "faces": {
+    "coppermine:item/impact_head": {
+      "part": "The upper striking face and shoulder of the tool head, including the pale highlight on the left and the main grey metal body.",
+      "direction": "front of the item sprite; paint as layered forged-iron planes with a bright worn corner and darker underside seams."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "Whether the lower gold element is a wrapped collar, inlaid band, or separate metal cap; keep it visually integrated either way."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "be2f3f7c6bff84f78cabf18c5092d00b2990364c16c5f890a9c29f4d1c0aff16",
+    "suggested_materials": [],
+    "generated": {
+      "family": "1dc3bb4c3611f87f2cc2b447a9844fdf7dea7005da1d7eb0a3de11d7afb17c55",
+      "materials": "064e0562415c7e99779f0fd484e26bff56ef010ce5626c5ed5fb75581faaf0c6",
+      "identity": "35a25cf1d31b20dc8d35e91b8c3b421d231adc8a13199cbb961f8d926cabbb67",
+      "art_direction": "a6c3402ddea16253e9f33d87c3a23ce3f3845b584f5316e14ac37e24c9a3ccbd",
+      "preserve": "cbd0fbb6f78078bc0eeef068bb5ceff9243d27fb6e51df2bd521ac821c5397ec",
+      "avoid": "af56305d119df0e7cfacdff7b8926d94b7c819eb968b2fb886efd825d9c134c7",
+      "faces": "19410909a1ea732db2adb98edf4bbc431d3176573401691f8b1330b3b1193d05",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "8dd017397224983d032c25ca5751f95a223c93cf62bae34db1c910532fd0f94e"
+    }
+  }
+}

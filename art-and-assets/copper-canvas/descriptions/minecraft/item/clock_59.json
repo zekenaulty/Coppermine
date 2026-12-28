@@ -1,0 +1,62 @@
+{
+  "asset": "minecraft:item/clock_59",
+  "name": "Clock 59",
+  "family": "items.goods",
+  "materials": [
+    "gold",
+    "brass",
+    "paper"
+  ],
+  "identity": "A round pocket clock with a gold rim and a blue-and-yellow face, shown as a single inventory icon. The face has a dark central pivot, a strong diagonal split of blue and yellow areas, and no hands or numerals.",
+  "art_direction": {
+    "composition": "Paint it as a compact circular timepiece with a bright outer bezel, a flat face under glass, and a simple dark center mechanism. Keep the silhouette perfectly round and the internal colour blocks bold and readable at inventory scale.",
+    "palette": "Warm gold and amber around the edge, with saturated cobalt-blue and lemon-yellow face fields, a small near-black center, and a touch of pale highlight for the glassy surface.",
+    "details": "Use chunky comic-like contouring on the rim and a few crisp shadow shapes to separate the bezel from the dial. Keep the internal layout as a graphic clock face readout, with the blue and yellow regions arranged to preserve the original’s recognisable state.",
+    "character": "Precise and mechanical, but slightly magical in the way the face is simplified into luminous colour fields. It should feel like a finely made brass instrument rather than a literal watch illustration.",
+    "surface": "Give the bezel a polished brass look with subtle worn shine on the outer curve and darker recesses at the inner lip.",
+    "face": "Treat the dial as a flat inserted plate with strong colour blocking and a small dark pivot point, avoiding extra markings or numerals."
+  },
+  "preserve": [
+    "Circular clock silhouette.",
+    "Gold outer rim with a lighter inner face and darker outer edge.",
+    "Central dark pivot/hub.",
+    "Blue and yellow face layout with the same general arrangement and orientation.",
+    "Transparent item-sprite cutout with no background or frame."
+  ],
+  "avoid": [
+    "Adding numbers, tick marks, hands, or text.",
+    "Turning it into a wall clock, watch with strap, or any other different form.",
+    "Adding extra knobs, buttons, ports, or mechanical parts not present in the sprite."
+  ],
+  "faces": {
+    "minecraft:item/clock_59": {
+      "part": "whole clock icon",
+      "direction": "A round brass bezel surrounds a flat dial with broad yellow lower areas, a large blue upper-right field, a smaller blue patch on the left, and a dark square-ish center pivot."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "Whether the face is meant to imply a specific time or merely a stylised moving clock state."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "6d3bd97f1611036ad5df872311049bb169e06ffe2cd55349d601aa1943547a35",
+    "suggested_materials": [
+      "None"
+    ],
+    "generated": {
+      "family": "8142ae713c28a08935652aaa62d5eb50946115cd67cc060f8a40bb7a3c0d728c",
+      "materials": "bcd2bf59b8499cd17cf651d8c299c6149e6d639a0f6a3bfa5e1429f5d2132b79",
+      "identity": "63137c72ac4efd90abe59b5a6196e3f6edc4d07d10b53e021edbec369a754301",
+      "art_direction": "13f3cc313fc759a8f306cf987d410fb3b0492632a9fdf6310df13c9c6538cfe1",
+      "preserve": "43b0feec806db4842cbd1a2bc99f2bb14e7c2d55f36f12c562137361a8ab6be5",
+      "avoid": "d4615493442601253a8faf95bb0924b6bb68b82bde9d3d4a62dc0b5321cc1f74",
+      "faces": "d16f97009e973f08d5a0731759a34fc3791b08d9b41c2f02a6fc898e5e45aac4",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "c18387d34b6ade1174563a552b13a58a1503b55ec12076baaa12068001d43e5c"
+    }
+  }
+}
