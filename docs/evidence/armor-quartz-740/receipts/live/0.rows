@@ -1,0 +1,27 @@
+initial 0 bag 0 16 4 4 5 0 102 5 89 2311
+ready 0 bag 0 16 4 4 5 0 102 5 89 2311
+offer 0 placed 8 16 4 4 5 0 102 5 89 2311
+quote 0 1 3 1073741891 false minecraft:quartz 11 0 0 0 0 0 0
+refused 0 placed 8 16 4 4 5 0 102 5 89 2311
+closed 0 bag 0 16 4 4 5 0 102 5 89 2311
+offer 1 placed 8 16 4 4 5 0 102 5 89 2311
+quote 1 2 3 1610612803 true minecraft:quartz 11 0 0 0 0 0 0
+refused 1 placed 8 16 4 4 5 0 102 5 89 2311
+closed 1 bag 0 16 4 4 5 0 102 5 89 2311
+offer 2 placed 2 16 4 4 5 0 102 5 89 2311
+quote 2 3 3 1073741891 false minecraft:quartz_block 11 0 0 0 0 0 0
+refused 2 placed 2 16 4 4 5 0 102 5 89 2311
+closed 2 bag 0 16 4 4 5 0 102 5 89 2311
+offer 3 placed 2 16 4 4 5 0 102 5 89 2311
+quote 3 4 3 1610612803 true minecraft:quartz_block 11 0 0 0 0 0 0
+refused 3 placed 2 16 4 4 5 0 102 5 89 2311
+closed 3 bag 0 16 4 4 5 0 102 5 89 2311
+offer 4 placed 2 16 4 4 5 0 102 5 89 2311
+quote 4 5 3 1073741891 false coppermine:compressed_quartz_1 11 0 0 0 0 0 0
+refused 4 placed 2 16 4 4 5 0 102 5 89 2311
+closed 4 bag 0 16 4 4 5 0 102 5 89 2311
+offer 5 placed 2 16 4 4 5 0 102 5 89 2311
+quote 5 6 3 1610612803 true coppermine:compressed_quartz_1 11 0 0 0 0 0 0
+refused 5 placed 2 16 4 4 5 0 102 5 89 2311
+closed 5 bag 0 16 4 4 5 0 102 5 89 2311
+seal 6 bag 0 16 4 4 5 0 102 5 89 2311
