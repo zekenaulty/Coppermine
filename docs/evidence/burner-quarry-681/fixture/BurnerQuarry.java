@@ -64,7 +64,8 @@ public final class BurnerQuarry {
     private final long[] loaded = new long[4];
     private final boolean[] ready = new boolean[4];
     private final ItemStack seed;
-    private ItemStack bank = ItemStack.EMPTY;
+    private ItemStack bank = ItemStack.EMPTY, staged = ItemStack.EMPTY;
+    private final long built;
     private BlazeBurnerBlockEntity burner;
     private FluidTankBlockEntity bottom;
     private KineticBlockEntity motor;
@@ -76,6 +77,7 @@ public final class BurnerQuarry {
         this.h = h;
         this.mill = mill;
         level = h.getLevel();
+        built = level.getGameTime();
         check(IndustrialProfile.active(level.getServer()) == IndustrialProfile.NORMAL, "profile");
         axis = h.absolutePos(new BlockPos(9, 5, 12));
         base = axis.west(3).below(2);
@@ -159,19 +161,19 @@ public final class BurnerQuarry {
         motor = (KineticBlockEntity) level.getBlockEntity(axis);
         start = level.getGameTime();
         phase = Phase.START;
-        log("start");
+        log("start formationTicks=" + (start - built));
     }
 
     private void supply() {
         check(burner.getRemainingBurnTime() > 0 && burner.getRemainingBurnTime() == 1600 * inserted - now,
                 "fuel elapsed");
-        if (burner.getRemainingBurnTime() <= 500 && !bank.isEmpty()) fuel(bank, false);
         var inlet = level.getCapability(Capabilities.FluidHandler.BLOCK, base.above(3), Direction.UP);
         var sample = water.drain(10, SIMULATE);
         check(inlet != null && sample.getAmount() == 10 && inlet.fill(sample, SIMULATE) == 10, "water unavailable");
         int accepted = inlet.fill(water.drain(10, EXECUTE), EXECUTE);
         offered += accepted;
         check(accepted == 10 && water.getFluidAmount() + offered == water.getCapacity(), "water loss");
+        if (burner.getRemainingBurnTime() <= 500 && !bank.isEmpty()) fuel(bank, false);
     }
 
     private boolean running() {
@@ -390,15 +392,22 @@ public final class BurnerQuarry {
         var coal = recipe.value().assemble(grid, level.registryAccess());
         check(recipe.id().equals(Copperline.id("coal_from_dust")) && coal.is(Items.COAL) && coal.getCount() == 1
                 && recipe.value().getRemainingItems(grid).stream().allMatch(ItemStack::isEmpty), "coal recipe");
-        if (bank.isEmpty()) bank = coal;
-        else bank.grow(1);
+        // Keep this order's coal out of supply() until the barrels reconcile.
+        if (staged.isEmpty()) staged = coal;
+        else staged.grow(1);
         products.merge("coppermine:coal_dust", -8, Integer::sum);
         if (++crafted % 3 != 0) return;
         verifyBins();
+        check(staged.getCount() == 3 && crafted == order * 3, "wrong batch");
+        if (bank.isEmpty()) bank = staged;
+        else bank.grow(staged.getCount());
+        staged = ItemStack.EMPTY;
         check(bank.getCount() == crafted - (mill ? 0 : inserted - 3), "coal custody");
         log("finish dustLeft=" + products.get("coppermine:coal_dust"));
         if (order == 3) {
-            check(mill || (seed.isEmpty() && offered == 10 * now && inserted > 3), "unmeasured inputs");
+            check(mill || (seed.isEmpty() && offered == 10 * now && inserted > 3
+                    && burner.getRemainingBurnTime() == inserted * 1600 - now), "unmeasured inputs");
+            log("remainingWater=" + water.getFluidAmount() + " crafted=" + crafted);
             h.succeed();
             return;
         }
