@@ -1,0 +1,61 @@
+{
+  "asset": "create:block/diodes/powered_latch/powering",
+  "name": "Powering",
+  "family": "mechanisms.redstone",
+  "materials": [
+    "stone",
+    "redstone",
+    "iron",
+    "andesite_alloy"
+  ],
+  "identity": "Create powered latch powering state: a square redstone diode indicator with a central lit core framed by a metal circuit housing. The sprite is front-on and reads as a compact powered face with a bright center, dark side contacts, and a pale mechanical border.",
+  "art_direction": {
+    "composition": "Keep the image as a flat mechanical component with a broad pale frame, a centered warm glowing block, and dark side notches that suggest current paths. Use chunky, neatly inked geometry and restrained shading so the powered state reads instantly.",
+    "palette": "Cool grey and off-white housing, deep red power marks, and a warm amber-lit center with small dark maroon accents. Shadows stay compact and graphic, with the brightest tone reserved for the powered core.",
+    "details": "The outer ring is a pale segmented square frame with slightly darker corner and edge blocks, while the middle is a large even amber panel. Thin red bars hug the top and bottom of the core, and two dark vertical side elements plus a small red notch at the bottom establish the powered latch read.",
+    "character": "Precise, utilitarian, and slightly industrial, like a clockwork circuit plate energized from within. The state should feel active and locked on, not decorative.",
+    "surface_treatment": "Paint the frame as matte stone-and-iron with crisp edges and a few small worn highlights, while the lit center stays smooth and luminous.",
+    "power_reading": "Make the red elements clearly signal power without turning into a glow halo; the energy should be contained inside the sprite's geometry."
+  },
+  "preserve": [
+    "Square 16x16 powered-latch indicator layout.",
+    "Large central lit rectangle with red trim at the top and bottom.",
+    "Pale segmented frame surrounding the center.",
+    "Dark side contact marks and a small bottom-center red element.",
+    "Front-on orthographic read with no added openings or extra parts."
+  ],
+  "avoid": [
+    "Any perspective, depth, or separate background.",
+    "Adding tubes, buttons, holes, or new mechanical fittings.",
+    "Turning the center into glass or a flame source."
+  ],
+  "faces": {
+    "create:block/diodes/powered_latch/powering": {
+      "part": "circuit up",
+      "direction": "A pale square mechanical frame encloses a broad amber central pad, with red bands at the top and bottom of the core and darker side contacts inset along the left and right edges. A small red notch sits at the bottom edge, and the whole face reads as an energized redstone plate with contained internal power."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "77b557b912a810ec23177403a3735f8a938ec03e2cd7c10e64c164a2a24745a7",
+    "suggested_materials": [
+      "obsidian"
+    ],
+    "generated": {
+      "family": "7c055a1d8651cc24599ef889ba5934f9b584e8524a14e478f0828d4ecde09d06",
+      "materials": "5c83653479b3c18cf3acc6ffbb4db0da78e875c6eccf0e2baaf0153c6907ee81",
+      "identity": "246585c3098fed6d896237c9ef98ce8045cb9437292af89614423a37b2e94303",
+      "art_direction": "a6e6b78ac3d504d5301a4422f2f337e654ee0a85dae05ca91b3c8eb9b2b36878",
+      "preserve": "302a905d0ecbd13943bfc9d5b71372391905aa40165a3e6346542a7c851d0e1e",
+      "avoid": "668c0c4dbcca20eadb9b060cd1b84b588348dfc3a0dce834b47a975b017a3690",
+      "faces": "8277cff6ce0aa60354548ed8eca713e61b70dd1842e90a07b4c5089a46a8204a",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

@@ -1,0 +1,59 @@
+{
+  "asset": "minecraft:entity/cat/persian",
+  "name": "Persian",
+  "family": "creatures.beasts",
+  "materials": [
+    "organic",
+    "hide"
+  ],
+  "identity": "Persian cat skin, a fluffy long-haired cat with a small rounded head, compact body, four slender legs and a two-segment tail, posed in the usual Minecraft cat layout.",
+  "art_direction": {
+    "composition": "Full-body skin with soft, plush forms and broad cream-and-apricot masses, keeping the cat's head, torso, legs, tail segments and facial placement exactly readable.",
+    "palette": "Warm sandy beige, pale cream and soft peach with a few deeper apricot shadows; small cool blue accents for the eyes and nose.",
+    "details": "The fur reads as long and silky, with gentle facial striping, pale muzzle and chest, darker ear rims and softly shaded paws. The tail is split into a thicker base and a pale lighter tip, and the overall silhouette stays fluffy and rounded rather than lean.",
+    "character": "Elegant, pampered and quiet, with a drowsy domestic expression and a luxurious coat.",
+    "fur_treatment": "Paint the coat as plush long hair with smooth directional flow and soft clumped edges, not short fur.",
+    "face": "Keep the narrow blue eyes and small pink nose delicate and centered so the cat remains instantly recognisable."
+  },
+  "preserve": [
+    "Rounded Persian cat silhouette with a fluffy head, compact torso, four legs and two tail segments.",
+    "Exact Minecraft cat skin layout and facial placement.",
+    "Pale face, chest and leg markings with warmer apricot shading on the coat.",
+    "Small blue eyes and tiny nose area as the key facial accents."
+  ],
+  "avoid": [
+    "Do not add collars, harnesses, bells or any extra accessories.",
+    "Do not make the coat striped like a tabby or spotted like another breed.",
+    "Do not change the proportions into a lean or wild cat."
+  ],
+  "faces": {
+    "minecraft:entity/cat/persian": {
+      "part": "head",
+      "direction": "A fluffy cream-and-apricot cat head with a pale muzzle, small blue eyes, darker ear rims and soft cheek shading, all wrapped in long fur rather than hard markings. By part: head: The cat's head is a fluffy Persian head with long cream-and-apricot fur, a pale muzzle, small blue eyes and a tiny nose area. The head's front square holds the whole face; its two sides, its back and its top are plain fur with no ear, eye or second face on them, because the ears are their own small boxes; body: The body is a compact plush torso with a cream coat, soft peach shading and a rounded, luxurious domestic-cat shape; left front leg + right front leg: The front legs are slim, pale furred legs with soft paws and gentle shading at the joints; head 3: This head side strip is the left or right side of the fluffy head, painted as pale fur with warm beige contouring; head 4: This second head side strip matches the first, a narrow flank of head fur with soft apricot shadow and no added features; left hind leg + right hind leg: The hind legs are slightly fuller furred legs, pale cream with warmer shading around the lower limbs and paws; tail1: The tail base is a thicker warm apricot fur segment with soft directional shading and a rounded, plush contour; tail2: The tail tip is the lighter end segment, mostly pale cream with a faint peach accent and a soft fluffy finish.",
+      "facesheet": true
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "f15d6e0e68daf83be2d1dc46605f499d90f6583c68e0c40a198de74cd43052a5",
+    "suggested_materials": [
+      "fur"
+    ],
+    "generated": {
+      "family": "a4d1af5678d290dd9740c18ac9340239288fc545c1303b06f291c5569d5febd5",
+      "materials": "c666c6ac3a22dec22a04e743dda057dbad790d64324d1277e714e95f6f49233a",
+      "identity": "1e24cb340bb1f1c3aec94aceee85b5ea0b35ea43b20eff4c7be2d0ff717f5ffd",
+      "art_direction": "b6d5f60c9eee853c3c29930e629c06661d20cbc7a315e0e1bd8a19be8a341096",
+      "preserve": "e68052cc3fb8d335620a5e1cba4a673d9a3e89cfbe29b60cb77009b51b36a927",
+      "avoid": "a7a8ade6d844aa9fcf3b085e96aa828d3f7ec4d93e7bac479e3251710aca17c6",
+      "faces": "b09281f004cc5ecf349bd7d85f395205e6b2efa6022939aaceb37b989059825e",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

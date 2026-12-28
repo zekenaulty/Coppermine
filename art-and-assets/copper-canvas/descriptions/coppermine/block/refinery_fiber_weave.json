@@ -1,0 +1,59 @@
+{
+  "asset": "coppermine:block/refinery_fiber_weave",
+  "name": "Refinery Fiber Weave",
+  "family": "architecture.furnishing",
+  "materials": [
+    "stained_timber",
+    "paper",
+    "iron"
+  ],
+  "identity": "A square removable refinery tray insert made of woven fiber, seen as a framed panel with a central open lattice. The weave fills the inset area and the outer rim stays intact on all sides.",
+  "art_direction": {
+    "composition": "Keep the object as a flat square panel with a thick border and a woven center. The central weave should read as a fitted removable tray surface, with the border framing it cleanly and no extra hardware added.",
+    "palette": "Warm tan and honey-brown border against a muted sage-grey weave, with deep charcoal gaps and small pale corner highlights. Use subdued industrial colors, slightly warmer on the rim and cooler in the woven field.",
+    "details": "Paint the center as a tight crossing fiber grid with four dark square voids arranged in a simple lattice. The border should feel like worn timber or reinforced trim, slightly brighter at the corners and darker along the lower edge.",
+    "character": "Practical and workshop-made, with a sturdy hand-crafted look rather than decoration. It should feel like an insert used for sorting or filtering in a refinery machine.",
+    "surface": "Use crisp, blocky fibers with dark separation lines and a few lighter worn strands along the crossings.",
+    "wear": "Add subtle edge polishing and scuffing on the frame, but keep the weave itself evenly tensioned and readable."
+  },
+  "preserve": [
+    "Square 16x16 panel silhouette.",
+    "Thick outer border around a central woven lattice.",
+    "The lattice opening pattern and its centered placement.",
+    "No added ports, hinges, handles, text, or decorative motifs."
+  ],
+  "avoid": [
+    "Any perspective or 3D depth beyond the flat sprite.",
+    "Round, cloth-like drape or soft fabric folds.",
+    "Extra openings or metal fittings not present in the original layout."
+  ],
+  "faces": {
+    "coppermine:block/refinery_fiber_weave": {
+      "part": "The whole removable tray face, including the surrounding rim and the fitted weave inset.",
+      "direction": "This sprite shows the tray as a square framed panel: a warm border around a central woven field with dark open gaps. Paint the rim as sturdy trim and the center as a taut cross-lattice of fibers, keeping the openings exactly in the middle grid."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "c188287bf289065e06a17bbb5af0d73a5665b9c5246e527bf755ce99ccce1e3c",
+    "suggested_materials": [
+      "fiber"
+    ],
+    "generated": {
+      "family": "17837a35074f38e88a6859f21b9b105f5018f21b9c7dc14030f62dc2ee160480",
+      "materials": "42c9c27fed6ed72be5021c64a9d1fe88677992fc4ac89dea2ecaaa5ba52c4ae5",
+      "identity": "cdad769daa0b5dbea9b5bfb4f70cacbe6a3b0e07744839ce922bbe0943edabb0",
+      "art_direction": "dea1a8b3645c14500da386f356239c20df861f7a6f054fa2f119aac048262130",
+      "preserve": "033cb3026e848157a44916a6e4f0643ea45ebbffeda0bdba0a7dbc7db95b87e5",
+      "avoid": "d4dc5746a4e970de9fc12ec95fb5481935b55e2df65e84a155f87a07fdde93b6",
+      "faces": "b0a2c11bcbeb975915ca6c6052f5ce29b3da1c69b1124f1070e395db418a4f58",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

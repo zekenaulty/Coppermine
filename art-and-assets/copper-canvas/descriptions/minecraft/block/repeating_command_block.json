@@ -1,0 +1,74 @@
+{
+  "asset": "minecraft:block/repeating_command_block",
+  "name": "Repeating Command Block",
+  "family": "machinery.create",
+  "materials": [
+    "andesite_alloy",
+    "stone",
+    "redstone"
+  ],
+  "identity": "A repeating command block: a compact square command core with a different face for the back, the conditional front, the normal front, and the side casing. The silhouette stays a flat block-face square with a centered inset panel and dark corner framing.",
+  "art_direction": {
+    "composition": "Build it as a pale machine plate set into a purple-lilac housing, with a darker border ring and a slightly recessed central module. Keep the read of a technical control block, but give the surfaces hand-painted chamfered facets and restrained wear.",
+    "palette": "Cool lavender-violet body tones with pale grey alloy faces, deep charcoal edge shadows, and small red, green, and amber indicator marks. Use quiet midtones and only modest contrast, with the colored dots standing out like status lights.",
+    "details": "The face panels each carry a neat cluster of tiny square indicator marks arranged around the center, with one or two brighter colored pixels acting as signal lamps. Preserve the strong dark outline around the inset square, the lighter top-left catchlight, and the distinct alternate front variants, including the conditional notch-like shape on one front sprite.",
+    "character": "Precise, clockwork, and slightly arcane, like a control core from a disciplined workshop rather than a mystical altar. The repeated block reads as engineered and signal-driven, with a calm violet shell and crisp electronic logic.",
+    "surface_finish": "Keep the block-face geometry readable at a glance, with clean bevels and shallow panel shading instead of soft gradients.",
+    "status_marks": "Paint the small colored squares as embedded indicator points, not as decals or text, and vary their placement to match each texture exactly.",
+    "edge_treatment": "Let the outer purple casing feel thicker and darker at the corners, while the inner grey panel stays flatter and smoother."
+  },
+  "preserve": [
+    "Square command block silhouette and centered inset face.",
+    "Separate back, conditional front, normal front, and side textures with their distinct layouts.",
+    "Dark outer framing with a pale central panel.",
+    "Small colored indicator squares placed only where the original sprites show them.",
+    "The conditional front's notch/opening shape and the front face's emblem-like central geometry."
+  ],
+  "avoid": [
+    "Adding ports, screws, vents, handles, or extra openings.",
+    "Turning the colored squares into runes, text, or symbols.",
+    "Making the block look worn, broken, or heavily industrial.",
+    "Changing the face layouts or merging the four variants into one shared design."
+  ],
+  "faces": {
+    "minecraft:block/repeating_command_block_back": {
+      "part": "back face panel",
+      "direction": "A square pale grey inset panel framed by a dark violet border, with a small cluster of tiny colored indicator squares near the center and a slightly darker lower edge; no opening is shown."
+    },
+    "minecraft:block/repeating_command_block_conditional": {
+      "part": "conditional front panel",
+      "direction": "A pale grey inset face with the same dark frame, but with a central notch-like cut shape at the top and a small dark cut-out at the bottom, plus the tiny colored indicator squares clustered around the middle; the opening-like notch is part of the face design only."
+    },
+    "minecraft:block/repeating_command_block_front": {
+      "part": "main front panel",
+      "direction": "A rounded pale grey front plate inside the violet casing, marked by a central red indicator square and a few smaller colored squares arranged around it; no opening is shown, only a compact command face."
+    },
+    "minecraft:block/repeating_command_block_side": {
+      "part": "side casing",
+      "direction": "A side square of the violet housing with the same pale inset center and dark edge frame, again carrying the small colored indicator squares around the middle; the side reads as a matching machine wall rather than a separate port."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "20a7a168d14f139a5296b2fd0a5624d152b7867e1c032c90c7552e9a1ba93b97",
+    "suggested_materials": [
+      "violet_enamel"
+    ],
+    "generated": {
+      "family": "61fc734af76956d332587ffa16d1e4a9541cfec0fa2f5eff9505e5b03370f584",
+      "materials": "41841ebef7ef587743c4bbd21215545be35830dcd02daee65bbeef4d264df652",
+      "identity": "f581867d985309c79d31301058aa00b4e1febedbff4a2b0cfd05616cda063468",
+      "art_direction": "83d0d4c832d6a5e98a9dc0997daeeb705de71e34d90d4e11ef67818fd828baf2",
+      "preserve": "77fadb37942a7dd4112e8a50462842341959dc396282e6d6524b06777d9ab4de",
+      "avoid": "48680e47065037de13b8b30fd7ec5d5f410a6e1333e45685b83c71bf4eb2fe7a",
+      "faces": "1d7a4c929cf8419d0ab0cc26db0367ec3bdc30fa64bc3eb62f025aaa4af15d12",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

@@ -1,0 +1,73 @@
+{
+  "asset": "create:block/blaze_burner",
+  "name": "Blaze Burner",
+  "family": "architecture.lighting",
+  "materials": [
+    "gold",
+    "copper",
+    "netherrack"
+  ],
+  "identity": "A small animated blaze-burner flame sprite, drawn as a horizontal tongue of fire with a bright crest and darker core, tapering into a few hanging lick shapes below.",
+  "art_direction": {
+    "composition": "Paint it as a compact, layered flame with a broad upper glow, a darker molten band through the middle, and a few short downward flickers that break the lower edge. Keep the silhouette lively but contained, with the brightest mass near the top and the hottest core sitting slightly low and central.",
+    "palette": "Hot gold and lemon yellow at the top, shifting through amber and orange into deep red-brown and sooty maroon in the core. Use a tiny amount of warm copper-brown at the lower edges and keep the background fully transparent.",
+    "details": "The sprite reads as pure fire, not a vessel: no frame, no burner body, and no hard mechanical parts inside the texture. Let the shapes overlap in chunky angular facets with dark ink-like separations, while the brightest zones stay broad and simple.",
+    "character": "Aggressive, furnace-hot, and energetic, like a concentrated industrial burn with a volatile living edge. It should feel radiant and dangerous without becoming smoky or explosive.",
+    "motion": "Suggest upward convection with the top edge flaring wider and the lower tongues narrowing as they fall.",
+    "rendering": "Use bold grouped shadows and a few bright highlight planes, keeping the center visually dense and the edges lighter and thinner."
+  },
+  "preserve": [
+    "Transparent background.",
+    "Single flame sprite with a wide upper body and narrower lower licks.",
+    "Bright yellow-orange upper flame with darker orange-red core.",
+    "Overall horizontal arrangement and compact silhouette."
+  ],
+  "avoid": [
+    "Any brazier, cage, metal ring, or burner base.",
+    "Smoke, sparks, halos, or spill glow outside the sprite.",
+    "Symmetry so strict that the flame feels mechanical or static."
+  ],
+  "faces": {
+    "create:block/blaze_burner_flame": {
+      "part": "Entire flame body",
+      "direction": "All visible regions of the flame sprite; paint the upper flare, central hot mass, and lower hanging tongues as one continuous fire form."
+    }
+  },
+  "shared": [
+    "create:block/blaze_active",
+    "create:block/blaze_heater_brazier",
+    "create:block/blaze_heater_brazier_soul",
+    "create:block/blaze_idle",
+    "create:block/blaze_inert",
+    "create:block/blaze_super",
+    "create:block/blaze_super_active",
+    "create:block/dark_metal_block",
+    "create:block/hat_test",
+    "minecraft:block/campfire_fire",
+    "minecraft:block/soul_campfire_fire"
+  ],
+  "uncertain": [
+    "Whether the flame should lean slightly left or right in motion."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "e394a561ded7ac7f9823a615e27f4268e7b5c52d7a5be8aa311dd5589b5b2b59",
+    "suggested_materials": [
+      "ember"
+    ],
+    "generated": {
+      "family": "faea15d55113c772ecafd0c889197bb1807bd80f92c5ad60f5b08c57150801bf",
+      "materials": "e397fe8548d5e380127a1810dd0106ff3dba0bc64d9ab6b62d904cabb6d3938e",
+      "identity": "636f88380b08c894e98ce9c2afd291b192c4e10c308f12a8d2ce9441339a43c4",
+      "art_direction": "819fea95aa85b8fc1154a8b68b1559ceca459359f5fdb9a92f6cfe9a96c199f1",
+      "preserve": "9bc7c773ba1bf175c22a4c3a76ec853664ce058eb4d180a356a38edc166459df",
+      "avoid": "fed838f00d0d4fbdd8f889d936c4e3adaf8d5ec66b35e3da6ac68a01803e221f",
+      "faces": "0a9a7b261e500430e8bc3557c3590e188b9b35df12047b1ecfdaa6d175f2a828",
+      "shared": "b949eae78e677e31da41fa027383327b12f81370560fee7de233c7c5163c796e",
+      "uncertain": "8cc89a6e807a8f6efbc2924f10f1bc18eb2cbb046bc83a2ecd9a81b79373d609"
+    }
+  }
+}

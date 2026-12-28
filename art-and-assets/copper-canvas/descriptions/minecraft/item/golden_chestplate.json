@@ -1,0 +1,55 @@
+{
+  "asset": "minecraft:item/golden_chestplate",
+  "name": "Golden Chestplate",
+  "family": "items.wearables",
+  "materials": [
+    "gold"
+  ],
+  "identity": "A front-facing golden chestplate item icon: a broad chest piece with shoulder ends, a shallow neck opening at the top center, and a tapered lower point.",
+  "art_direction": {
+    "composition": "Keep the icon compact and symmetrical, with the chestplate filling most of the square and the negative-space neck notch clearly cutting into the top edge. Shape the torso plate as a broad shield-like form with short arm stubs and a small central dip below.",
+    "palette": "Use rich yellow gold with brighter lemon highlights on raised planes, deeper amber in shaded recesses, and a few warm brown shadow notes at the edges.",
+    "details": "Paint the chestplate as a single metal garment with faceted planar shading, clean edge accents, and darker overlap shadows where the shoulder sections fold toward the center. The center opening must read clearly as an empty neck gap, not a jewel or clasp.",
+    "character": "Make it feel like polished royal armor: substantial, ceremonial, and slightly worn from use, but still luminous and precious.",
+    "finish": "Give the gold a hand-painted sheen with crisp highlight bands and small darker wear notes rather than mirror shine.",
+    "silhouette": "Preserve the recognizable chestplate outline: wide shoulders, inward neck cut, and a pointed lower hem."
+  },
+  "preserve": [
+    "Single chestplate item icon with a top-center neck opening.",
+    "Symmetrical shoulder extensions left and right.",
+    "Tapered lower point and compact torso coverage.",
+    "Transparent background around the armor shape."
+  ],
+  "avoid": [
+    "Adding straps, buckles, gems, inscriptions, or decorative emblems.",
+    "Changing it into a helmet, shield, or full suit.",
+    "Filling the neck opening or adding extra holes."
+  ],
+  "faces": {
+    "minecraft:item/golden_chestplate": {
+      "part": "overall item icon",
+      "direction": "A front-view golden chestplate silhouette with a central neck notch, broad shoulder flares, and a pointed lower tab; the body is flat-shaded gold with darker edge accents and small highlight facets."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "803b7d740f4c8ef22f8261258bb53e43c69355d8f06c4394ddc5564871785b7e",
+    "suggested_materials": [],
+    "generated": {
+      "family": "103f7b3004ce74de2560201db235fcfa4ff148c297e21cc9bf2ace145c284740",
+      "materials": "ffa94ea444e5ac43a3b31aa2c17b81a8dc115dda4ca18f7748bfe7533b2079fd",
+      "identity": "c1eebef8ac306f5303899e95e9f318e0c2f420ab2cc22854a692efbd8645e094",
+      "art_direction": "9b4d7006e36c41ce0d12b6526296d1a49aaa47277b2f3932150876a4da046226",
+      "preserve": "3ed95d2a5183d61fb4d325ba50a82f723374dc54f25c5d62cf77eb00394e0c06",
+      "avoid": "a312f9ca4414c5af7b7593cbca7c99a52488c29a098037e5b039554ee0f7055e",
+      "faces": "9dae543812c817cd27c2845a8b1a7c1c76a541555b5448d0796e5869582b8a30",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

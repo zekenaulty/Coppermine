@@ -1,0 +1,60 @@
+{
+  "asset": "create:item/crushed_raw_quicksilver",
+  "name": "Crushed Raw Quicksilver",
+  "family": "items.materials",
+  "materials": [
+    "iron",
+    "andesite_alloy",
+    "crystal"
+  ],
+  "identity": "A small irregular pile of crushed raw quicksilver, shown as a single inventory mineral clump with no container or handle. It reads as dense metallic fragments packed into a low heap with a few brighter mineral flecks on top.",
+  "art_direction": {
+    "composition": "Compact, squat mound with a broad dark base, a lighter central mass, and a few raised chips breaking the silhouette. Keep the shape asymmetrical and chunky, with the brightest highlights sitting on the upper facets.",
+    "palette": "Cold blue-grey and graphite with pale silver-green notes, plus a few near-white glints on the highest chips. Shadows stay deep and cool, while the body remains muted and metallic.",
+    "details": "Paint the heap with layered, faceted fragments rather than smooth liquid forms, using broken angular planes and a few tiny bright specks to suggest crushed ore. The lower edge should feel heavier and denser, while the top has sharper reflective chips.",
+    "character": "Heavy, raw, and slightly wet-looking in a mineral way, but still clearly a dry crushed-metal item rather than a fluid. It should feel valuable, cold, and freshly broken.",
+    "finish": "Use crisp rim highlights on the upper fragments and darker occlusion where pieces overlap, with no glow or magical effects.",
+    "silhouette": "Preserve the low mound shape and the darker side lobes so the item remains instantly readable as a compact crushed heap."
+  },
+  "preserve": [
+    "Single loose mineral pile icon, not a tool or container.",
+    "Low broad heap silhouette with dark clustered sides and a lighter center.",
+    "A few bright pale flecks near the top and middle.",
+    "No added openings, fittings, handles, or text."
+  ],
+  "avoid": [
+    "Do not make it look like a liquid puddle or molten metal.",
+    "Do not turn it into a gem, ingot, or powder cloud."
+  ],
+  "faces": {
+    "create:item/crushed_raw_quicksilver": {
+      "part": "inventory icon",
+      "direction": "A compact asymmetrical heap of crushed metallic ore, with a dark chunky lower mass, a lighter grey-green center, and small pale reflective fragments scattered across the top. The sprite shows no opening, fire, or glass, only a dense mineral clump with irregular edges. "
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The exact mineral sheen of quicksilver is ambiguous in the source; treat it as a cold metallic ore pile with pale reflective chips."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "76117a48aa5945bfa12998ef47ad674f7ccc99fbb454e56220935e61e78ed8f9",
+    "suggested_materials": [
+      "quicksilver"
+    ],
+    "generated": {
+      "family": "e88d53dd0f2c744db39f1e1f78b4f431256ef1acdae1b6a531a5ed8beca21e29",
+      "materials": "814afaaea1940c34dd9d518e05af8880e6c6093b5f2619d19f5733b543581952",
+      "identity": "dea966c4763755801126ec87238026382f9036d175957fdcc4e0ca873e20627f",
+      "art_direction": "6c3169d903a5a5a56dbb0abcb73b8718ad6cedf20c0af73b945f80e6f3547a4c",
+      "preserve": "4f5552fc1a0330cac57b43b9ec39937663583f7691a633a32c1d982030247895",
+      "avoid": "0ce31f43b21181587011e71e6302977c9efcb6f90253721ea5e417ef58f44fe9",
+      "faces": "99e38b4c4df4d96732f76810e3b24412810dabe1f106799e2dcb250464a2a61d",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "1ce7e61fbab691df4e876647bc85d4e6e4ec9d985ca8e86a71080734786492b2"
+    }
+  }
+}

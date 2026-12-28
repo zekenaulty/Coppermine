@@ -1,0 +1,5 @@
+{
+  "id": "architecture.lighting",
+  "kind": "guided",
+  "text": "Light sources: lamps, lanterns, torches, candles and glowing blocks. Light lives inside the lit parts only, never as a halo spilling past the original's shape; unlit versions are the same object, cold."
+}

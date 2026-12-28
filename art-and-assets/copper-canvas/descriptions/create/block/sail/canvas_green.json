@@ -1,0 +1,58 @@
+{
+  "asset": "create:block/sail/canvas_green",
+  "name": "Canvas Green",
+  "family": "architecture.cloth",
+  "materials": [
+    "wool",
+    "stained_timber"
+  ],
+  "identity": "A square green canvas sail panel with a stitched border and simple support bands around the edge. It reads as a taut fabric sheet rather than a flag, with no openings or hardware.",
+  "art_direction": {
+    "composition": "Flat even fabric field fills the center, while darker edge bands and corner joins frame the square like reinforced hems. Keep the silhouette perfectly square and the border structure clearly separated from the plain middle.",
+    "palette": "Deep moss and forest greens with muted olive shadows, softened by dull tan-grey seam bands and restrained midtone variation.",
+    "details": "The center is a broad uninterrupted cloth plane with subtle woven grain and gentle tonal shifts. Around it, the border breaks into short reinforced segments and corner blocks, suggesting stitched attachment points without adding any new fittings.",
+    "character": "Practical and weathered, with the calm weight of a working sail kept tidy and serviceable. The look should feel hand-made, sturdy, and slightly softened by use.",
+    "surface_feel": "Use fine fibre texture and a few darker thread-like seams, but keep the body of the sail visually restful and flat.",
+    "edge_treatment": "Make the perimeter darker and more structural than the center, as if the cloth is wrapped or bound at the edges."
+  },
+  "preserve": [
+    "One square sail texture only.",
+    "A plain central fabric field.",
+    "A reinforced border visible around all sides and corners.",
+    "No holes, hardware, ropes, markings, or printed motifs."
+  ],
+  "avoid": [
+    "Perspective or folds that change the square silhouette.",
+    "Decorative patterns or emblems.",
+    "Any added mast, rigging, or attachment device."
+  ],
+  "faces": {
+    "create:block/sail/canvas_green": {
+      "part": "sail panel",
+      "direction": "A full square cloth surface in green, with a plain central field and darker reinforced edge bands wrapping the perimeter. The sprite shows only fabric texture and seam-like border segments, with no openings, rigging, or markings."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "017585217d5ec43935d40d976f78460eab76d57e5f427130ef8874f3f00fe465",
+    "suggested_materials": [
+      "canvas"
+    ],
+    "generated": {
+      "family": "241630097185f43f9b116f6d3405095cbc80d5be595ddac1fa8448d392bc3266",
+      "materials": "1e9fea040e4618d8b918e7e17094540a1e0932e090228a2d31df4dfc1201d24b",
+      "identity": "f30f3baabd728bff4f100375de54bd8726ba31240f9df7753cb8d4a0f35cae84",
+      "art_direction": "ab3285b1d30c7fdab5143ee2400add443f7c109f3092fa26bd2dbbc85dadf55e",
+      "preserve": "33276673dc3e21ba4bed17aa00752b00dcdd426477bef2ee57c192f54014c692",
+      "avoid": "de41019e126721433120926bc2e5f09205e6d0f8277dbcf3b30519e64b4e1d68",
+      "faces": "bd5476ebd9045536b9a71c70baf5158e2c5d2645783b27195d864560fe3fc6e0",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

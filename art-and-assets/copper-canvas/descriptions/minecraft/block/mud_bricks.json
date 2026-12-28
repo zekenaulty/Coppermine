@@ -1,0 +1,55 @@
+{
+  "asset": "minecraft:block/mud_bricks",
+  "name": "Mud Bricks",
+  "family": "architecture.masonry",
+  "materials": [
+    "fired_clay",
+    "soil"
+  ],
+  "identity": "A full cube of mud bricks made from roughly rectangular earthen blocks, with the same brick pattern continuing across every face. The silhouette is a standard solid block with no openings, fittings or special state.",
+  "art_direction": {
+    "composition": "Paint it as a quiet repeating masonry surface built from irregular mud-brick rectangles, with slightly offset courses and softened edges. Keep the block read solid and planar, with only the brick joints and shallow color variation giving it structure.",
+    "palette": "Warm brown mud tones with muted clay-red and tan blocks, plus deeper umber joints and shadow pockets. Overall it should feel earthy, dry and low-contrast, with no bright highlights.",
+    "details": "Use chunky brick shapes with hand-laid irregularity, but keep the repeat calm and readable at a glance. Add only subtle pits, softened corners and a few darker seam lines; the face should stay flat and evenly lit.",
+    "character": "Primitive, sturdy, and handmade, like sunbaked earth bricks stacked into a humble wall block.",
+    "surface_rhythm": "Let the brick pattern feel slightly uneven and organic, with staggered block sizes rather than a strict uniform grid.",
+    "lighting": "Use small contact shadows in the joints only, avoiding any strong directional shading or edge darkening."
+  },
+  "preserve": [
+    "Solid cube block with no openings, cutouts, or attached hardware.",
+    "Mud-brick pattern covering the full 16x16 texture on all sides.",
+    "Earthy rectangular brick layout with visible joints and softened edges."
+  ],
+  "avoid": [
+    "Any cracks large enough to read as damage.",
+    "Stone, metal, wood grain, or painted ornament.",
+    "Perspective, borders, labels, or a framed icon look."
+  ],
+  "faces": {
+    "minecraft:block/mud_bricks": {
+      "part": "single block face",
+      "direction": "A full field of irregular mud bricks in staggered rows, with tan and brown rectangles separated by darker earthen joints and softened mortar-like seams."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "ee1456628d7b06cc1d6f56342dcfd70547d45ccef65243af53b8b5aa3b5e7ba5",
+    "suggested_materials": [],
+    "generated": {
+      "family": "87b90911a81fefaedf4db215bb65e87d301d5122c4a7e013a3279aef77b72022",
+      "materials": "8feaaf3c58031d2b0f5dc289baac84feb53933af27352317729f13d4be9cfa66",
+      "identity": "442ebe544ac4edea6fcce9596585ae021ca8f5f5fa824d3d8c5be241e5d7b738",
+      "art_direction": "fab6bbfbbedca45178a04471ee3e9e2883fb48a2da2953c479cd2e3f29b459a0",
+      "preserve": "8a386e0801b59061014972076a6e80ea428c248c017cb40cc6cff0854226bc8c",
+      "avoid": "9a772ee506b84b4ad811aa5523653d39557dd2f58bc6c432f2f3ace1a2cd4efb",
+      "faces": "af61b41bd2dcaadc00fcb6181605af9093b12b3b005303231330ebce4458804b",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

@@ -1,0 +1,62 @@
+{
+  "asset": "coppermine:item/flintlock_repair_kit",
+  "name": "Field Repair Kit",
+  "family": "items.goods",
+  "materials": [
+    "leather",
+    "iron",
+    "copper"
+  ],
+  "identity": "A compact field repair kit in a soft brown leather pouch, shown as a single inventory item with a folded top edge and a small exposed metal tool tucked across the front. Its silhouette is squat and slightly slanted, with the kit filling most of the sprite and no extra compartments or closures beyond the visible flap and hardware.",
+  "art_direction": {
+    "composition": "Paint it as a worn travel pouch with a cinched, folded upper edge, a darker body, and a short metal repair implement crossing the lower-right front. Keep the form blocky and readable, with the leather mass taking most of the shape and the hardware breaking the silhouette only slightly.",
+    "palette": "Deep saddle brown leather with warm tan wear on the upper fold, a muted coppery accent at the fastening, and cool pale grey iron for the tool. Use a few brighter cream highlights only on the most worn leather edges and the metal catch.",
+    "details": "The pouch should feel practical and well-used, with broad leather planes, a lighter flap edge near the top-left, and a darker body shaded by a couple of bold folds. The metal piece reads as a short repair tool or wrench-like implement, angled diagonally and partly obscured by the pouch.",
+    "character": "A rugged frontier maintenance kit, simple, utilitarian, and a little weathered from being carried in the field.",
+    "rendering": "Keep the sprite compact and legible with strong contour contrast at overlaps, but avoid adding straps, buckles, or extra pockets not visible in the original."
+  },
+  "preserve": [
+    "Single small kit shape occupying most of the icon.",
+    "Folded or flapped top edge with a lighter worn patch near the upper-left.",
+    "Dark brown leather body beneath the flap.",
+    "Short pale metal tool visible on the lower-right/front, angled diagonally.",
+    "No extra openings, labels, or attachments."
+  ],
+  "avoid": [
+    "No visible text or emblem.",
+    "No new compartments, zippers, hinges, or stitched lacing not present in the sprite.",
+    "No perspective view or background setting."
+  ],
+  "faces": {
+    "coppermine:item/flintlock_repair_kit": {
+      "part": "The whole inventory icon: a leather pouch body with its folded top edge, plus the small metal repair tool crossing the front.",
+      "direction": "Front-on sprite; paint the top fold as a lighter worn band, the main body as dark brown leather, and the exposed tool as cool pale iron with a small warm metal accent where it catches the light."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The exact function of the metal piece is ambiguous; it reads as a repair implement rather than a fully specific tool.",
+    "The pouch may be leather with a copper fastening rather than a purely metal case."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "5633fdffc29b2e8ef0aa3861419589356d8d4a5027a3e812cc777d224556ea5d",
+    "suggested_materials": [
+      "none"
+    ],
+    "generated": {
+      "family": "8142ae713c28a08935652aaa62d5eb50946115cd67cc060f8a40bb7a3c0d728c",
+      "materials": "aa213273e99481a4bcfe7e7a76d9c9961440fe94dd2647d30f7c6100f71886af",
+      "identity": "d1ff075ce819a13eebf4a4f71597acfe3cf16863c06eb0ff6d7443f02cd23240",
+      "art_direction": "13459f8d2369f10fb0e83d029c4c6434bac82d5d3bc05b663a8c7886384ca2cb",
+      "preserve": "77da6eed157e83022abf443b1cea14bce74c1295663ef1e1d3f206254c8ded7f",
+      "avoid": "278e70026573c169219b3d15ef39067e88ff76a28176dd33a7fc9766c6bff136",
+      "faces": "7d61aa138c92c3b14d998d1d098d4574d148cd8309988d5e0c4df4b21f85abed",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "8be947c0ff87abcca1aa60cbf49e63fae9a9bf0f5a8a2ea96b1a3fbf9dd56e13"
+    }
+  }
+}

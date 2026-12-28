@@ -1,0 +1,57 @@
+{
+  "asset": "minecraft:block/destroy_stage_0",
+  "name": "Destroy Stage 0",
+  "family": "effects.overlay",
+  "materials": [
+    "stone",
+    "iron"
+  ],
+  "identity": "A block damage overlay for the first crack stage: a mostly empty transparent sprite with a tiny broken grey mark near the centre-lower area. It is not a physical object, only the beginning damage indication that sits over another block.",
+  "art_direction": {
+    "composition": "Keep the sprite overwhelmingly empty, with only a small angular chip-and-crack mark placed slightly below centre. The mark should feel like a single fracture shard with a short adjoining split, not a full web of damage.",
+    "palette": "Near-transparent empty space with a muted cool grey fracture mark, lightly shaded and low contrast. Let the emptiness dominate so the overlay reads at a glance without obscuring the block beneath.",
+    "details": "Paint the crack as a compact L-shaped nick with a darker core and a faint lighter edge, crisp and blocky in the pack’s style. No extra debris, no border, and no added texture outside the damage mark.",
+    "character": "Sparse, restrained, and utilitarian, like the first faint chip in a hard mineral surface.",
+    "opacity": "The sprite should remain mostly transparent, with the damage mark the only solid visible element.",
+    "shape": "Keep the mark small, angular, and slightly offset from centre, matching the minimal first-stage crack cue."
+  },
+  "preserve": [
+    "This is the destroy-stage overlay sprite, not a block face.",
+    "Only one small damage mark appears, with large transparent areas around it.",
+    "The visible crack sits near the centre-lower region of the 16x16 canvas."
+  ],
+  "avoid": [
+    "Do not turn it into a full fracture web or multiple cracks.",
+    "Do not add a frame, background, material body, or decorative pattern.",
+    "Do not move the mark to the corners or edges."
+  ],
+  "faces": {
+    "minecraft:block/destroy_stage_0": {
+      "part": "damage mark",
+      "direction": "A tiny dark grey fracture nick with a short adjoining crack, floating on transparent space and placed slightly below centre."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "05dd7e06828a7d7646aa8d19df80a181d72c20860f01e669f46423d9127a5197",
+    "suggested_materials": [
+      "glass"
+    ],
+    "generated": {
+      "family": "cdf8029dbf584b6200a824c8edf254fcf0668eb1da350fb4df05a9d22d11487d",
+      "materials": "2ce497713241749c6456013c520084635451945c0aeef0f6971ef46d9cf7ebca",
+      "identity": "06969b6dc95ffca93bd86e573b2a5f3ac85345a3a9f9a99a171336d4812c2b1d",
+      "art_direction": "902654565901565b7cb353738c9f76b50fa96560cafaaf64fd4b72d9912555f4",
+      "preserve": "f0b39638f025a713e06c4cc9662b5fe3b0aef769ff8fc8e68c246146fba90d9e",
+      "avoid": "f36531d537df4ada9ab19ad9cd3955cc963d6ac2daf1a70a178b48f0e862f656",
+      "faces": "cc8c16f9a6a0955e86b21dc800dfd29bb99f174b1a9c32881ad209e29ca5898a",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

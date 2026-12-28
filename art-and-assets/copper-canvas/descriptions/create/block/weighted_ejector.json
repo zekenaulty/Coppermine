@@ -1,0 +1,76 @@
+{
+  "asset": "create:block/weighted_ejector",
+  "name": "Weighted Ejector",
+  "family": "machinery.create",
+  "materials": [
+    "andesite_alloy",
+    "iron",
+    "stained_timber"
+  ],
+  "identity": "A weighted ejector block for Create: a compact square machine with a hollow inner mouth and a separate top cap, read as a sturdy ejector housing set into a block face. The silhouette stays boxy and centered, with the inner opening kept on the front and the top piece clearly distinct from the casing.",
+  "art_direction": {
+    "composition": "Build the casing as a grey alloy frame with a darker recessed center, then give the front a wood-lined cavity and a small metal throat within it. Keep the top cap as a separate inset plate with a simpler, flatter treatment than the body.",
+    "palette": "Cool grey alloy, muted iron, and medium brown timber, with a little deeper shadow in joints and a restrained warm accent inside the front opening.",
+    "details": "Use crisp chamfered edges and neat panel breaks, with darker overlap lines where the frame meets the inset wood and metal. The inner face should feel like a shallow socket rather than a deep tunnel, and the top cap should read as a solid plate with a centered metal detail.",
+    "character": "Practical and engineered, with a weighty, sprung-industrial feel rather than decorative ornament. It should suggest force and alignment, like a machine part made to launch or push with control.",
+    "surface_treatment": "Keep the metal slightly worn on edges and corners, but avoid heavy rust or grime.",
+    "contrast": "Separate the grey frame, brown insert, and pale inner metal with clear value steps so the functional opening reads instantly."
+  },
+  "preserve": [
+    "Square compact block body with a distinct front opening/inner cavity.",
+    "Top cap as a separate visible part from the main casing.",
+    "Front opening remains centered and clearly readable as the ejector's active face.",
+    "Overall machine is symmetrical and mechanically assembled, not organic or ornate."
+  ],
+  "avoid": [
+    "Do not add extra vents, pipes, handles, or extra openings.",
+    "Do not change the block into a fully open cage or a rounded device.",
+    "Do not place front-specific details onto all sides."
+  ],
+  "faces": {
+    "create:block/weighted_ejector_casing": {
+      "part": "main casing",
+      "direction": "The casing sprite shows a grey alloy frame surrounding a square brown inset on the front, with the body sides reading as darker framed panels and the lower edge carrying a small warm metal accent near the opening. The layout is stepped and blocky, with the metal border, wood-like center, and narrow trim pieces kept distinct and symmetrical."
+    },
+    "create:block/weighted_ejector_inner": {
+      "part": "inner throat",
+      "direction": "This sprite is a simple dark-centered opening framed by a grey square lip, with the cavity reading as a centered socket or chute wall. Keep it minimal and recessed, with the opening itself as the main readable feature."
+    },
+    "create:block/weighted_ejector_top": {
+      "part": "top cap",
+      "direction": "The top cap sprite shows a flat grey plate with a smaller inset square and a slightly darker center, like a bolted or pressed lid. Paint it as a solid mechanical cover with a crisp border and a restrained central detail."
+    }
+  },
+  "shared": [
+    "create:block/andesite_casing",
+    "create:block/axis",
+    "create:block/axis_top",
+    "minecraft:block/stripped_spruce_log",
+    "minecraft:block/stripped_spruce_log_top"
+  ],
+  "uncertain": [
+    "The original front cavity appears wood-framed with a dark inner center; the exact depth and inset layering are slightly ambiguous.",
+    "The top sprite suggests a centered metal plate or bolt-like detail, but its precise form is subtle."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "1e58924b6d34d027a015e12434903eb93eef6e5f08e4d6024775f6316b30cb6a",
+    "suggested_materials": [
+      "dark_oiled_wood"
+    ],
+    "generated": {
+      "family": "61fc734af76956d332587ffa16d1e4a9541cfec0fa2f5eff9505e5b03370f584",
+      "materials": "752a7b8c793da7aa96aec6aa912053aac026bc045cdc695afb5cb309c39a09d1",
+      "identity": "e2935d168bd26ac97aaadad8485af02ed12c31aa2dad353b5a18ec38b7f6c9b8",
+      "art_direction": "1ba03f628abe8d02dcc64e59b21d6a4e1204337e11b80147697009290f073afb",
+      "preserve": "51f5fe36cf5010e29eea5f06c48ce8969b3851421abb22995b23ac72d4a288bb",
+      "avoid": "278206f8d39c5d8c2f5e976981145b0f4b2d3477b829a4977e562bc1a21f43fe",
+      "faces": "ebdba4782d70c8392a6f50131297046e58d28e1ecd47ca475bf1c22ee22d2671",
+      "shared": "0ba2be9e87118dcc3874d5156e47c43be2a7737e57d0da43629fbcf45e910f3e",
+      "uncertain": "0032cfab8a93080ac77668d811dd8a6d7667569e3395e09cd3857bfed767ec3c"
+    }
+  }
+}

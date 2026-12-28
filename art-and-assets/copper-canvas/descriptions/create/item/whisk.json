@@ -1,0 +1,56 @@
+{
+  "asset": "create:item/whisk",
+  "name": "Whisk",
+  "family": "items.tools",
+  "materials": [
+    "iron",
+    "forged_iron",
+    "andesite_alloy"
+  ],
+  "identity": "A small handheld whisk with a dark wrapped handle and a compact oval wire head, angled diagonally across the sprite. The head is an open loop of metal with a bright central highlight and the handle sits lower-left, tapering slightly where it meets the ferrule.",
+  "art_direction": {
+    "composition": "Paint the whisk as a simple utilitarian tool with a chunky, graphic silhouette and strong contrast between the dark handle and the lighter wire loop. Keep the metal head compact and slightly irregular, as if bent from a few sturdy strands rather than a perfect ring.",
+    "palette": "Cool grey metal over charcoal and mid-grey shadows, with a crisp white highlight on the upper wire and a subdued darker handle. Use restrained value shifts and a few silvery edge catches to keep it readable at inventory size.",
+    "details": "Give the handle a worn, wrapped look with broad dark planes and a short lighter grip segment near the head. The whisk loop should read as a single bent metal frame with an inner opening and a bright reflective face at its upper-left curve.",
+    "character": "Practical, kitchen-made, and slightly mechanical, like a tool from a workshop galley rather than a polished utensil. It should feel sturdy and handmade, with clean readability and no decorative flair.",
+    "shape_language": "Emphasize a diagonal, wrench-like balance so the tool feels compact and easy to identify at a glance.",
+    "surface_treatment": "Use hard-edged highlights on the metal strands and a softer matte treatment on the handle to separate materials clearly."
+  },
+  "preserve": [
+    "Keep a single small whisk tool with one open wire head and one handle.",
+    "Preserve the diagonal orientation, with the handle in the lower-left and the looped head in the upper-right.",
+    "Keep the open center of the whisk head visible and the silhouette compact and oval.",
+    "Do not add extra parts, sockets, blades, or any attachments beyond the whisk's existing handle and wire head."
+  ],
+  "avoid": [
+    "Avoid making it look like a balloon whisk with many thin wires.",
+    "Avoid ornate kitchen styling, wood grain that would change the material read, or any food attached to the tool."
+  ],
+  "faces": {
+    "create:item/whisk": {
+      "part": "whole whisk icon",
+      "direction": "A compact diagonal whisk with a dark handled grip at the lower-left and a rounded metal loop head at the upper-right, shown as one clear inventory object with an open center and bright metal highlights."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "d8a1347ddc94686c26f6595364b7dd3bf6f7bcc0a0c9e19a0fc8966d7786314f",
+    "suggested_materials": [],
+    "generated": {
+      "family": "1dc3bb4c3611f87f2cc2b447a9844fdf7dea7005da1d7eb0a3de11d7afb17c55",
+      "materials": "6533a29c55d9e88595a9e3a3a88e2716589bc5c2f9ac2de5d09115781a15aee9",
+      "identity": "35a4bc62c6bb38ac39d94fe8a734f94c23ef9382ebc79ea73e44c1c841515a36",
+      "art_direction": "49be589166e5f2ca716d7d2dc6040e8a9519ae7802612c099e55f378af4b1b22",
+      "preserve": "66ba90fe42d13b8c1a85bb209125204bb939b7b99a25ab48d4d5e566390959e5",
+      "avoid": "13f5244042100cdbcc250b5f86cfff31d04ace913b9de0b23a55bda23b271d57",
+      "faces": "99b0d8415b189137cfb3821dad818551c8f8759a1c5c18c14761b985e0c6d2aa",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

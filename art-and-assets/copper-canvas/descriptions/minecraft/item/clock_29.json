@@ -1,0 +1,57 @@
+{
+  "asset": "minecraft:item/clock_29",
+  "name": "Clock 29",
+  "family": "items.goods",
+  "materials": [
+    "gold",
+    "iron",
+    "glass"
+  ],
+  "identity": "A round pocket clock face with a thick gold rim, a dark circular dial, and a central spindle carrying a small hand cluster. The face reads as a tiny handheld timepiece seen front-on, with the dial filling most of the circle and the rim forming a complete ring around it.",
+  "art_direction": {
+    "composition": "Keep the circular medallion silhouette, the surrounding metal rim, and the centered dial with its fixed hand cluster exactly where they are. The design should stay flat and icon-like, with the bright lower half, darker upper dial, and small asymmetrical hand detail preserved for instant recognition.",
+    "palette": "Use rich buttery gold for the rim and lower body, with a deeper amber-gold shadow in the recesses. Set the dial in very dark charcoal and cool slate-black, with a restrained blue-grey hand and a small pale highlight at center.",
+    "details": "Paint the rim as a chunky polished gold ring with soft worn edges and a few darker protected corners. Inside, keep the dial mostly black with a clean central vertical spindle shape and a short hand cluster, using only subtle light catches and no extra markings or numerals.",
+    "character": "Make it feel like a finely made clockwork charm: simple, warm, and a little antique, with confident comic-style contours and bright reflective metal. The mood should be precise and mechanical rather than ornate, like a useful device from a brass-and-iron workshop.",
+    "lighting": "Use even frontal light with compact highlights on the rim and no glow or halo beyond the object.",
+    "surface": "Let the metal read as smooth worked gold with tiny hand-polished facets, while the dial stays matte and opaque."
+  },
+  "preserve": [
+    "Circular clock silhouette with a continuous outer rim.",
+    "Dark central dial occupying most of the interior.",
+    "Small central hand cluster/spindle detail.",
+    "Overall front-facing inventory icon framing with transparent background."
+  ],
+  "avoid": [
+    "Do not add numerals, ticks, or extra decorative markings.",
+    "Do not change the object into a full wall clock, watch, or lantern.",
+    "Do not add perspective, scene elements, or background shapes."
+  ],
+  "faces": {
+    "minecraft:item/clock_29": {
+      "part": "inventory icon",
+      "direction": "A round gold-rimmed clock face fills the square, with a thick warm gold ring around a dark circular dial and a small centered hand cluster in cool grey-blue. The lower interior is brighter gold, the upper dial is mostly black, and the sprite is transparent outside the clock's silhouette."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "15436c3cc2929b454910c2a5959c64f1817fda9ab2cc4fb7072ef71fcbe4d0fc",
+    "suggested_materials": [],
+    "generated": {
+      "family": "8142ae713c28a08935652aaa62d5eb50946115cd67cc060f8a40bb7a3c0d728c",
+      "materials": "e445eb3c5b51b5c717dd45bb991f80e523e367208807e14d0bdf7a78f67a610c",
+      "identity": "c1dcae0f14eb1c9ed6a8180f93076f6f2e23295bbbb124b72f1d4c8e38ad2168",
+      "art_direction": "711e6124612ea7926b8cfb8e2f93a8a79e935679358d97d726f4ca532195e5be",
+      "preserve": "195b4c11ebae44cdffe823d9ad622668bddd8595d8b4d31b66e14d4bad5d7b5e",
+      "avoid": "3dbf5912909357e5a78389dd4a8219acd99d11d07a3f167760e83a54c5b7d7f4",
+      "faces": "536d635d6879d7cb4b41375b94cf35ccea0b017f2bd5b5485478be32df4d40e7",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

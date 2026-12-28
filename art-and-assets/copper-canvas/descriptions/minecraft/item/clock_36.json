@@ -1,0 +1,61 @@
+{
+  "asset": "minecraft:item/clock_36",
+  "name": "Clock 36",
+  "family": "items.goods",
+  "materials": [
+    "gold",
+    "stone",
+    "andesite_alloy"
+  ],
+  "identity": "A small round pocket clock with a gold outer case, a pale yellow face, and a dark central dial with a grey hand angled up-right. It reads as a simple hand-held timepiece with no extra fittings beyond the bezel and face.",
+  "art_direction": {
+    "composition": "Paint it as a compact circular medallion-like clock with a thick gold rim, a bright face, and a slightly inset dark dial. Keep the silhouette clean and centered, with the hand and inner blocks forming the only readable state change.",
+    "palette": "Rich buttery gold, warm yellow face tones, a charcoal-black dial, and a cool grey hand with a small blue accent on the lower-left of the face.",
+    "details": "Use bold ring shadows to separate the outer bezel from the face, and keep the inner dial crisp and graphic rather than mechanical. The gold should feel polished on the outer curve and a little darker in the lower recesses, with modest hand-painted variation across the face.",
+    "character": "A compact, cheerful clock with a sturdy antique feel, like a treasured brass timepiece simplified into a clean icon.",
+    "lighting": "Keep the illumination even and flat, with only small contact shadows between the rim, face, and dial.",
+    "state_readability": "Preserve the hand’s angled position and the contrast between the dark dial and pale face so the clock reads instantly at inventory size."
+  },
+  "preserve": [
+    "Circular clock silhouette.",
+    "Thick outer rim around the face.",
+    "Dark central dial with a single visible hand angled up-right.",
+    "Blue accent patch on the lower-left area of the face."
+  ],
+  "avoid": [
+    "Adding numbers, tick marks, or extra hands.",
+    "Turning it into a full watch case, compass, or lantern.",
+    "Adding hinges, chains, or any new functional parts."
+  ],
+  "faces": {
+    "minecraft:item/clock_36": {
+      "part": "inventory icon",
+      "direction": "A round pocket clock shown front-on, with a broad gold bezel around a pale yellow face, a dark inner dial, a grey hand pointing up-right, and a small blue-toned segment on the lower-left of the face."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The small blue patch may be part of the lower face shading rather than a separate component."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "ce0a29c5673d2c162be817a938b8b9625bfa7e5239b5a1db1b1215a0d9583100",
+    "suggested_materials": [
+      "brass"
+    ],
+    "generated": {
+      "family": "8142ae713c28a08935652aaa62d5eb50946115cd67cc060f8a40bb7a3c0d728c",
+      "materials": "cc20beecbce04ec19654da6fe8bdaa0e3ba3171839d98c60a3bcbb62c8ac4f21",
+      "identity": "31781a1de9cb0b595c8d35a427e907633ef1c5b31dd290d912986e0754faf0fb",
+      "art_direction": "8f94667acd2159cbf2662e5501f9a6a48bf7b35a6981bcd1d72c27856035613c",
+      "preserve": "6b94d692be920bde2fbdc5ee2ff370fbda72ce087ab8bb0a2a2a8444fbe5fe65",
+      "avoid": "c2ada4780290d69cfa0762801ff6f53944b39dd4c5d86d91e49833f3ef976c42",
+      "faces": "b4e49255e75be2c03cb1e9c70061f83fda990a353939f845a0963f826f344062",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "50dcae16317b4941ec2d1804a2b1010ab9aa71e5afb7842ae34c16dfefc3134f"
+    }
+  }
+}

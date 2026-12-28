@@ -1,0 +1,60 @@
+{
+  "asset": "create:item/empty_clipboard",
+  "name": "Empty Clipboard",
+  "family": "items.goods",
+  "materials": [
+    "honey_oak",
+    "paper",
+    "iron"
+  ],
+  "identity": "A small handheld clipboard seen as an inventory icon, with a brown backing board, a tan paper sheet clipped near the top, and a chunky metal clip across the upper edge. The silhouette is slightly angled and rounded, with the paper filling most of the front and a little board and clip protruding around it.",
+  "art_direction": {
+    "composition": "Keep the simple layered read: dark board behind, pale sheet in front, and a compact clip bridging the top edge. Use bold flat shapes and only a few small shadow cuts to separate the layers clearly at icon scale.",
+    "palette": "Warm honey-brown wood, creamy parchment, and cool grey metal with a few bright worn highlights. The overall look should feel sunlit and clean, with the metal slightly cooler than the board.",
+    "details": "The clip should be broad and blocky, with a bent metal form and a couple of pale reflective facets on top. The board edges are visible around the paper as a thin brown frame, making the clipboard read as a sturdy carried object rather than a loose page.",
+    "character": "Practical and tidy, like a well-used field form board kept in a workshop or expedition kit. The materials should feel solid and slightly worn, but not damaged.",
+    "lighting": "Use even light with a few controlled highlight planes on the clip and soft contact shadows where the paper overlaps the board."
+  },
+  "preserve": [
+    "Single clipboard object with no extra tools, pages, straps, or markings.",
+    "Brown backing board visible around the paper, especially along the left, bottom, and right edges.",
+    "Pale paper sheet centered on the front and clipped at the top.",
+    "Metal clip occupying the upper edge and reading as the attachment piece.",
+    "Compact icon silhouette with a slight diagonal lean.",
+    "Transparent background outside the object."
+  ],
+  "avoid": [
+    "Do not add writing, symbols, labels, or extra papers.",
+    "Do not turn the clip into a hinge, handle, or hook.",
+    "Do not add holes, fasteners, or decorative trim not implied by the sprite."
+  ],
+  "faces": {
+    "create:item/empty_clipboard": {
+      "part": "full inventory icon",
+      "direction": "A single angled clipboard sprite with a rounded brown board behind a cream paper sheet, and a chunky grey metal clip crossing the upper edge. The board peeks out around the paper as a narrow border, while the clip sits at the top as the only distinct hardware."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The exact wood species is stylized; honey oak is a best-fit interpretation for the backing board."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "ee81233c650eacf8cc99a4f2506cb45a9a1cb6154cc45816e4d1e7e1118a4670",
+    "suggested_materials": [],
+    "generated": {
+      "family": "8142ae713c28a08935652aaa62d5eb50946115cd67cc060f8a40bb7a3c0d728c",
+      "materials": "707b23c65809a4baca0a6abd7cf9af6aab631b205b6da0a810001cef6c72679e",
+      "identity": "fd132d02446508df89e06b28def296373b48df05d6dd2da43a34fdbcd4f09725",
+      "art_direction": "7c8d8afb68174ea9d3aff13ccea414d0709e3939962889deefdd6e14446f3310",
+      "preserve": "2e5838be49f5d8449de694549d969b4316772e029681eaa782133d03b616a9ce",
+      "avoid": "4fafacb1886923800f0391f681806ceb31b2bff1d7a958b53a31c8ec42a05009",
+      "faces": "291404d8b3af65f9e4506544e6ea8a897b164849e863a849d643f491ace67be0",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "a3eea06ac2991444864f83e138ceb74c84bcbded1179efe971ae35e4e6f22927"
+    }
+  }
+}

@@ -1,0 +1,59 @@
+{
+  "asset": "minecraft:entity/pig/pig_saddle",
+  "name": "Pig Saddle",
+  "family": "creatures.beasts",
+  "materials": [
+    "leather",
+    "hide",
+    "organic"
+  ],
+  "identity": "A pig saddle layer: a narrow brown harness strap running across the pig’s back, with small side ties and a rounded rear pad. It reads as tack only, not the pig body, and keeps the saddle’s low profile and position on the animal.",
+  "art_direction": {
+    "composition": "Paint the saddle as a simple fitted harness with a slim central strap and tiny fastening ends, keeping the silhouette compact and low. Give it a hand-made, utilitarian shape with slightly asymmetrical wear and no extra hardware beyond the original ties and pad.",
+    "palette": "Deep saddle brown with warm russet highlights and darker umber shadows, plus a touch of burnt orange on the rounded pad. Keep the colours earthy and matte, with gentle hand-painted variation rather than shine.",
+    "details": "Use dark contour lines where the strap overlaps itself and small worn edges where the leather bends. The rounded pad should be the clearest visual anchor, while the side ties stay thin and understated.",
+    "character": "Practical, rugged livestock tack with a hand-crafted frontier feel. It should look sturdy, familiar, and lightly worn rather than decorative.",
+    "surface": "Keep the leather matte with soft fibre grain and subtle crease shading, especially around the bends and attachment points.",
+    "shape": "Preserve the thin strap on the left, the small central gap, and the larger rounded pad on the right exactly as the readable silhouette.",
+    "wear": "Add slight edge scuffing and uneven dye saturation, but do not add studs, buckles, or new fasteners."
+  },
+  "preserve": [
+    "The saddle layer is a thin back strap with small side ties and one rounded rear pad.",
+    "The original empty space around the saddle must stay empty; no extra cloth, blanket, or body parts appear in the layer.",
+    "The size and placement of the strap elements must remain compact and centered as shown."
+  ],
+  "avoid": [
+    "Buckles, studs, metal rings, or decorative stitching not present in the sprite.",
+    "Turning the saddle into a blanket, armor plate, or full harness.",
+    "Adding shading that suggests volume beyond the flat pixel art silhouette."
+  ],
+  "faces": {
+    "minecraft:entity/pig/pig_saddle": {
+      "part": "saddle strap and rear pad",
+      "direction": "A compact brown leather harness segment with a thin left strap, a tiny central connector, and a rounded orange-brown pad on the right; no openings, only the saddle layer elements on transparent background. By part: body: The saddle layer paints only the harness pieces: a narrow strap, small side ties, and the rounded rear pad in worn leather tones. The rest of the pig stays empty in this texture."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "3d20f7761dae89b1ad2a20fba85cd8ec0b0ac9c9693298afef6ff6b82750a0e0",
+    "suggested_materials": [
+      "none"
+    ],
+    "generated": {
+      "family": "a4d1af5678d290dd9740c18ac9340239288fc545c1303b06f291c5569d5febd5",
+      "materials": "ef8fb2c93922b03d72ed159d09bf0a358e52e88151fd169c4c0a7eed15d5fee6",
+      "identity": "5d240dba4926e0477d2dd5f9687ecc035a8aa9cb0834f84b35e8642968a02b76",
+      "art_direction": "a8235c45de60fbfe3cbf8d9d316a9c57be1fe388455dd52658d7c708bea9d48d",
+      "preserve": "0e042fd120b3013ac93023cb8b8c2ed1a39a4a980ece5aac250e47953893106b",
+      "avoid": "827a68f607a3acdb8522f84de7dda139fa94c7b7810e84c5caf51c25d2fba2bd",
+      "faces": "597cd6bc6308b69a802c88aada2fac16f8468ec0ab5f6320822db3cf63abf599",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

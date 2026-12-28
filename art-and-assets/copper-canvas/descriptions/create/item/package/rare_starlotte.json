@@ -1,0 +1,64 @@
+{
+  "asset": "create:item/package/rare_starlotte",
+  "name": "Rare Starlotte",
+  "family": "items.goods",
+  "materials": [
+    "paper",
+    "stained_timber",
+    "organic"
+  ],
+  "identity": "A small wrapped package of the Rare Starlotte, a rectangular parcel tied and padded like a collectible shipment bundle. It reads as a compact box with a distinct top face, bottom face, and four side regions, with no visible mechanism or opening.",
+  "art_direction": {
+    "composition": "Keep the parcel blocky and gift-like, with the upper face a decorative wrap panel and the sides reading as stitched or folded wrapping around a rigid core. Let the form stay flat and centered, with clear separation between the top cap, lower body, and each side strip.",
+    "palette": "Use warm beige paper, muted honey-brown wrapping, soft turquoise accents, and a few restrained lavender and pale gold notes. The mood should feel delicate, rare, and lightly whimsical, while staying grounded and handmade.",
+    "details": "The top region should show the package’s folded crest and tied bundle feel, with a lighter central band and small accent patches that suggest a special presentation piece. The side regions should remain mostly plain and layered, with subtle fold seams and soft material shifts rather than busy ornament.",
+    "character": "Precious, hand-wrapped, and slightly ceremonial, like a scarce cargo item prepared with care. It should feel fragile and collectible rather than heavy or industrial.",
+    "surface_treatment": "Paint with soft paper fibres and faint wrapped-fabric softness, using gentle tonal transitions and a few crisp contour accents at overlaps.",
+    "ornament": "Keep the rare identification impression abstract and tasteful, as if the package itself is special by color and arrangement rather than by text or emblem."
+  },
+  "preserve": [
+    "Rectangular parcel silhouette with separate top, bottom, east, north/south, and west UV regions.",
+    "The top face’s wrapped, embellished look distinct from the plainer side wrapping.",
+    "A compact tied-package reading with no extra ports, lids, handles, or openings."
+  ],
+  "avoid": [
+    "Do not add straps, seals, labels, text, or logos that are not already implied by the sprite.",
+    "Do not turn it into a container, crate, or box with an opening.",
+    "Do not introduce mechanical fittings or metal hardware."
+  ],
+  "faces": {
+    "create:item/package/rare_starlotte": {
+      "part": "top panel",
+      "direction": "A light beige wrapped cap with a central folded band and a few soft turquoise and tan accents, reading like the parcel’s decorated crown rather than a separate object. No opening or glass is shown.",
+      "avoid": [
+        "An inventory icon, or the whole object drawn on a backdrop: this is the unfolded texture sheet of a 3D model, so paint each region of the guide flat and in place"
+      ]
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The exact nature of the pale central motif on the top is unclear; keep it decorative and folded-looking rather than literal.",
+    "The small coloured accent on the lower area may be a ribbon-like or floral mark; preserve it as a soft special-detail patch."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "b8cba0bec82b9f92c5be9ddd2e2e5cd46019fff8fcd67f1c495b325c15a6d45f",
+    "suggested_materials": [
+      "fabric"
+    ],
+    "generated": {
+      "family": "8142ae713c28a08935652aaa62d5eb50946115cd67cc060f8a40bb7a3c0d728c",
+      "materials": "f32cc9f2bcddb4eaf5032c8667ecf7439a63ff57ebcf7448a376015fee388ca2",
+      "identity": "fa717b9f028a3172062392b27e84823aa1edfb35893c9cbbbe9cca060da05229",
+      "art_direction": "0cbd813fce09b841f0792e978c1f995cc2245f5cf046ab45724257cea6894ee3",
+      "preserve": "b7814964f874194c6c32b86c5b30772737b4020a68e8d086fbb0af3cc18865ff",
+      "avoid": "8ae8c7d1e90d706d7255d391bc243b5bfa095ae2d0193c69b2f18ffecc6240c9",
+      "faces": "efd70e648a2ebc96831a57b8665e3247f4dcb0598f158aee81c95eb696b00148",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "6e0a89327b767f1f6b35233c9545e5a82608a153ec6b656ce1270a83c0547312"
+    }
+  }
+}

@@ -1,0 +1,57 @@
+{
+  "asset": "create:block/smart_observer_top",
+  "name": "Smart Observer Top",
+  "family": "machinery.create",
+  "materials": [
+    "gold",
+    "stained_timber"
+  ],
+  "identity": "The top face of a smart observer block: a square plate with a concentric, target-like inset and a tiny central dot, all framed by a darker outer border. It reads as a single top-facing mechanical tile with no openings or moving parts on this texture.",
+  "art_direction": {
+    "composition": "Paint the sprite as a flat square engineering plate with broad stepped bands marching inward to a centered hub. Keep the silhouette perfectly blocky and symmetrical, with the outer frame heavier and the inner rings slightly recessed by color and shade alone.",
+    "palette": "Warm brass-gold and honeyed amber with darker brown edging, plus a small muted center and soft peachy highlights. Use restrained shadow blocks rather than bright shine, so it feels metallic but slightly aged.",
+    "details": "The surface should be organized as nested square rings, each step a little darker or lighter to show the layered housing. Give the center a compact sensor-like nub, while the surrounding bands stay clean, regular, and crisply edged.",
+    "character": "A precise clockwork sensing cap, calm and purposeful, with a refined industrial warmth rather than a raw machine look.",
+    "shading": "Use three or four broad stepped tones to imply depth, with inked corners and small worn edges where the rings overlap.",
+    "finish": "Keep the metal surface matte-satin instead of mirror-bright, as if polished by use but not plated."
+  },
+  "preserve": [
+    "Square top-only observer face with a centered target motif.",
+    "Concentric stepped ring layout and tiny central dot exactly as the sprite shows.",
+    "Dark outer border framing the lighter interior.",
+    "No added ports, hinges, lenses, arrows, or openings."
+  ],
+  "avoid": [
+    "Perspective, bevels that break the flat tile read, or any rounded mechanism parts.",
+    "Text, symbols, or extra markings beyond the concentric layout."
+  ],
+  "faces": {
+    "create:block/smart_observer_top": {
+      "part": "top plate",
+      "direction": "A square brass-gold face with a dark outer frame, a lighter stepped square band inside it, a smaller nested square ring, and a tiny centered dot."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "838791a68fef8cd2e780b562381099db5a9e9cd1f844b6b426d62f0efe8d9031",
+    "suggested_materials": [
+      "bronze"
+    ],
+    "generated": {
+      "family": "61fc734af76956d332587ffa16d1e4a9541cfec0fa2f5eff9505e5b03370f584",
+      "materials": "19a49a979c2d2d147b26527b6c03cecc7c6117f4769c63a9fe07ccf7fd5534bb",
+      "identity": "83c70120de2018695917b05487ae2226f8153c8eabe95ff2967f42bdb49aa328",
+      "art_direction": "f4554c3aca425e673c5d269e2798bfb3068e68e292c0fe1f6ee83ef6aa51b023",
+      "preserve": "d310c294c5051746370d7a4f3e80d77aa3c982d0ce6667bcc7754781fca0d218",
+      "avoid": "ebf69134184424846d823c45784e0d3756106a8063f154db3bd8278b59ed97b1",
+      "faces": "10f34abb7f3133bf178d35942b86ecf93d1c94ca5650d42a6e4cfa09a8d2f8d2",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

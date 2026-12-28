@@ -1,0 +1,60 @@
+{
+  "asset": "minecraft:item/arrow",
+  "name": "Arrow",
+  "family": "items.tools",
+  "materials": [
+    "forged_iron",
+    "honey_oak",
+    "paper"
+  ],
+  "identity": "A single angled arrow in inventory view, with a light grey metal head at the upper-right, a straight brown shaft running diagonally down-left, and a pale fletching cluster at the lower-left. The silhouette is slim and broken into three recognisable parts with transparent empty space around it.",
+  "art_direction": {
+    "composition": "Keep the arrow as one clean diagonal object with a compact head, a narrow shaft, and a small tail feathering. Emphasise crisp segment breaks and a light, swift profile.",
+    "palette": "Cool grey metal, warm brown wood, and pale cream tail vanes against transparent space.",
+    "details": "Paint the head as a simple faceted iron point with a brighter edge and a darker inner facet. Let the shaft read as a short, even wooden rod, and keep the fletching as two pale, angular feather shapes with minimal shading.",
+    "character": "Lean, utilitarian, and lightly crafted, like a practical projectile rather than a decorative dart.",
+    "edge_treatment": "Use a thin dark contour where the metal overlaps the shaft, then taper the line weight toward the feather ends.",
+    "surface_finish": "Keep the metal slightly worn and matte, with only a few bright catches, while the wood stays smooth and plain."
+  },
+  "preserve": [
+    "Single arrow silhouette at the same diagonal angle.",
+    "Metal arrowhead at the upper-right end.",
+    "Wooden shaft through the middle.",
+    "Fletching at the lower-left end.",
+    "Transparent background and no extra fittings."
+  ],
+  "avoid": [
+    "Extra shafts, barbs, ropes, or decorative bands.",
+    "A broader spear-like head or a crossbow bolt silhouette.",
+    "Any background, shadow cast outside the arrow, or text."
+  ],
+  "faces": {
+    "minecraft:item/arrow": {
+      "part": "upper head",
+      "direction": "A compact arrow tip with a pale grey iron point, a small darker support block behind it, and a clean faceted outline. The head should read as solid metal with a bright edge and no opening."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "508af02f334a90a47953b9cb242e91a6cac9fda80d60e2e468e43f60eced00b6",
+    "suggested_materials": [
+      "quill"
+    ],
+    "generated": {
+      "family": "1dc3bb4c3611f87f2cc2b447a9844fdf7dea7005da1d7eb0a3de11d7afb17c55",
+      "materials": "4335d61907805773055af5e405746b3108a59202dc2d237be4ad4df4334f952d",
+      "identity": "51b508e3aa2e77d3fdf741c00753c09e8b148386f1801ae71aa7cef5d3bb3717",
+      "art_direction": "e3b6bea404fd03edb2df3b612aca2abc77441fde153b6b1292cb18d90e682092",
+      "preserve": "4889fb34b9e0bd820a61f490dae525bde7750d948a8ddcc07f881721b9eef96c",
+      "avoid": "8ef14f727dc1c0aae657db99c77736cef5ab604e69d17114d62443112482f141",
+      "faces": "d64b9e12cd9edb0ea9cc46124d7e40aeacbdd8282a6da7d48fff3ccff6d102a4",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

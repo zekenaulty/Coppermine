@@ -1,0 +1,59 @@
+{
+  "asset": "create:block/andesite_casing_piston",
+  "name": "Andesite Casing Piston",
+  "family": "machinery.create",
+  "materials": [
+    "andesite_alloy",
+    "brass",
+    "copper"
+  ],
+  "identity": "Create andesite casing piston: a square mechanical casing with a central piston head motif, read as a block face with a light outer frame, a darker middle band, and a recessed central core. The layout is symmetrical and clearly keyed to the piston’s front-oriented mechanism, with the top strip, main side field, and bottom strip kept distinct.",
+  "art_direction": {
+    "composition": "Build the texture from crisp alloy plates and a compact central mechanism, with the outer field feeling like a fitted machine housing around a square piston socket. Use clean geometric framing and a strong central read, while keeping the surface mostly planar and engineered rather than organic.",
+    "palette": "Pale grey-green alloy, muted graphite shadows, and a restrained warm brown-brass accent in the inner frame, with a slightly darker central recess. Keep the palette mechanical and subdued, with just enough warmth to separate the moving core from the casing.",
+    "details": "The face should show a broad light alloy border, a darker horizontal band near the upper third, and a square inner assembly with a central dark dot or recess. Preserve the blocky symmetry and the layered casing look, with no extra ports, bolts, or openings beyond the original piston layout.",
+    "character": "Sturdy, practical, and slightly industrial, like a precision-built actuator housed in an armored shell. It should feel engineered for repeated motion, not decorative.",
+    "surface_treatment": "Use subtle wear on edges and contact points, with small chamfered highlights and muted grime in the joints.",
+    "readability": "Keep the center mechanism obvious at a glance so the block remains instantly recognisable as a piston casing."
+  },
+  "preserve": [
+    "Square 16x16 face with strong bilateral symmetry.",
+    "Light outer casing framing a darker inner field.",
+    "Central piston-core motif with a small dark center.",
+    "Distinct top strip, main middle field, and bottom strip as separate model regions."
+  ],
+  "avoid": [
+    "Adding any new holes, vents, handles, or visible fasteners not present in the sprite.",
+    "Making the face look three-dimensional with perspective or cast shadows outside the block silhouette.",
+    "Turning the center into a literal open socket or glass window."
+  ],
+  "faces": {
+    "create:block/andesite_casing_piston": {
+      "part": "Side up, down, north, south, east, west",
+      "direction": "The main side field is the casing body: a pale alloy frame around a darker inner square, with warm brown-brass accents bracketing the center and a small dark core at the middle. Paint it as a compact mechanical plate with crisp frame lines and layered inset panels, not as a scene or emblem."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "87c9ddb5cc01f4359dfdea7c449baedc85b5d7e243fed321cbadabe4f9015a58",
+    "suggested_materials": [
+      "dark_oiled_steel"
+    ],
+    "generated": {
+      "family": "61fc734af76956d332587ffa16d1e4a9541cfec0fa2f5eff9505e5b03370f584",
+      "materials": "0fa5f9f81b95a4008bda4f35394900a30800089b12d33a2f08f21376a0b16c9c",
+      "identity": "5a4418e7f9acc1f5144b699efb41f92ecb2143f4472dbdd771e825c3a1cffb6f",
+      "art_direction": "bb9711df21f1eeca56d311d5e21ec44b265298de8dc04f63f1920057426cd842",
+      "preserve": "993594a96ca76613bab489cd84c3e2d51363d5eb4618163b5e11f080b44e0c7f",
+      "avoid": "230886695b92294a84d6018ab4dd68cb4bf4016610b88ccae2e692e6adf89aab",
+      "faces": "08b5720fd4eddd8eefff3da51629cdc2b6880de91138aa48fae194180358b73a",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

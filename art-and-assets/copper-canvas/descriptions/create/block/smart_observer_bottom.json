@@ -1,0 +1,57 @@
+{
+  "asset": "create:block/smart_observer_bottom",
+  "name": "Smart Observer Bottom",
+  "family": "machinery.create",
+  "materials": [
+    "andesite_alloy",
+    "iron"
+  ],
+  "identity": "The underside of a Create smart observer, a square metal module with a recessed central sensing panel set inside a thick framed face. It reads as a compact machine bottom with a shallow inset and no openings, ports, or moving parts visible.",
+  "art_direction": {
+    "composition": "A flat square plate with a pale outer frame surrounding a darker inset field and a lighter central strip-like assembly. Keep the inset centered and the border evenly squared, with crisp mechanical edges and only slight relief from paneling.",
+    "palette": "Muted grey-green alloy, cool iron grey, and a few lighter stone-grey highlights for the raised framing. Shadows should be compact and angular, with the center slightly darker than the rim.",
+    "details": "Paint the frame as a clean chamfered border with a subtle inner ledge and a darker recess around the center. The middle region should feel like a compact sensor housing or contact block, but remain abstract and flush.",
+    "character": "Precise, utilitarian, and slightly refined, like a carefully machined component from a clockwork workshop. It should feel engineered rather than decorative, with restrained wear on edges and no extraneous flourish.",
+    "surface_treatment": "Use smooth plate-like planes with thin contour lines and tiny wear brightening on the most exposed edges.",
+    "shadow_grouping": "Keep the inset and frame separated by two or three bold shadow shapes, not many tiny gradients."
+  },
+  "preserve": [
+    "Square underside face with a thick outer border and a centered inset inner area.",
+    "Relative layout of the pale frame, darker inner field, and lighter central vertical element.",
+    "No holes, sockets, lenses, or protruding attachments added to this texture."
+  ],
+  "avoid": [
+    "Any circular optics or obvious camera lens language.",
+    "Heavy rust, grime, or ornate ornamentation.",
+    "Deep 3D bevels that would make the face read as a sculpted block instead of a flat machined plate."
+  ],
+  "faces": {
+    "create:block/smart_observer_bottom": {
+      "part": "bottom face",
+      "direction": "A square framed plate with a pale outer rim, a darker recessed center, and a lighter vertical core-like strip set in the middle."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "098ddd027552fce68eb11130397e5d741a6ba3fbd092e6dbaf6cd08645628c21",
+    "suggested_materials": [
+      "dark alloy"
+    ],
+    "generated": {
+      "family": "61fc734af76956d332587ffa16d1e4a9541cfec0fa2f5eff9505e5b03370f584",
+      "materials": "f7f7c596788a6897b17feafd1abd98007a26765e57739f8948dbb4281a8d3580",
+      "identity": "c61fa88b364fe7df1b91da66158ddbb3cb09e892badfe0270923ff5dbef25fb7",
+      "art_direction": "2270e9a069b5af79e7fd6a9d69b3a8dfd89e8f072b0e0e56b29c2b6491b84024",
+      "preserve": "b2087d04bf2282f66211d64065de260090d786fb482e1b09ae2e4dc6bdd5b467",
+      "avoid": "d1be22e5f8330356fd0d1394843a0b017505547ee3f49fa38d722e8ad806d945",
+      "faces": "95a1673777b98f1be7f4cba140ee5077ae351b0d54493da01be54c456f47fb54",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

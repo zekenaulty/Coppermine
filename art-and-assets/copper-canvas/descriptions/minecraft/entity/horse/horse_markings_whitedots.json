@@ -1,0 +1,55 @@
+{
+  "asset": "minecraft:entity/horse/horse_markings_whitedots",
+  "name": "Horse Markings Whitedots",
+  "family": "creatures.beasts",
+  "materials": [
+    "organic"
+  ],
+  "identity": "A horse coat-marking overlay of scattered white dots and flecks, arranged as a sparse constellation across the horse skin. It follows the horse model’s existing head, mouth, body, and leg UVs without changing silhouette or adding any new features.",
+  "art_direction": {
+    "composition": "Paint the markings as irregular rounded spots and tiny flecks, denser over the body and lower areas, with a few isolated dots on the head and legs. Keep the pattern airy and broken, leaving most of the base coat visible beneath.",
+    "palette": "Mostly bright chalky white with a few soft light-grey transition pixels, so the spots read as pale markings rather than solid blobs.",
+    "details": "The dots should have gently uneven edges and a hand-painted scatter, with small clusters and single specks balancing each other across the UV islands. The overall effect is clean, light, and readable at a glance on a brown horse coat.",
+    "character": "A playful, spotted horse marking with a crisp fairytale look, like painted flecks on a field of warm hide.",
+    "distribution": "Keep the spots scattered rather than banded, with the largest cluster across the body and fewer marks on the head, mouth, and legs.",
+    "edge_treatment": "Use soft-edged dabs and a few tiny detached pixels so the pattern feels organic instead of geometric."
+  },
+  "preserve": [
+    "Keep the marking overlay confined to the horse’s existing model parts: head, upper mouth, body, and all four legs.",
+    "Preserve the sparse white-dot pattern and its scattered placement; do not turn it into stripes, patches, or face markings that weren’t present.",
+    "Keep the texture transparent everywhere except the painted markings."
+  ],
+  "avoid": [
+    "Do not add outlines, harness pieces, facial features, or any body shading from the base horse layer.",
+    "Do not fill the whole sprite or create repeating motifs."
+  ],
+  "faces": {
+    "minecraft:entity/horse/horse_markings_whitedots": {
+      "part": "head markings",
+      "direction": "Small scattered white flecks on the head UV, with one slightly larger dot and a few tiny nearby specks on transparent background. By part: head: The horse’s head overlay, shown as a few small white specks and one modest dot on transparent pixels; left front baby leg + left front leg + left hind baby leg + left hind leg + right front baby leg + right front leg + right hind baby leg + right hind leg: The leg overlay, painted with tiny separated white marks that stay light and sparse on each leg face; upper mouth: The muzzle overlay, carrying just a couple of small pale spots so the mouth area remains mostly clear; body: The main torso overlay, covered by the densest scatter of white dots and little flecks, with uneven spacing and soft edges; head parts: The remaining head-facing UV pieces, painted with a few more pale flecks and a slightly heavier spotting than the muzzle."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "b59405dc98dab2b4ae6c556846d91441e0c66220f8811ab498f522868330f9bb",
+    "suggested_materials": [
+      "paint"
+    ],
+    "generated": {
+      "family": "a4d1af5678d290dd9740c18ac9340239288fc545c1303b06f291c5569d5febd5",
+      "materials": "2ad15e2361d7e15e21eea0c46223c7ed112e77afa6196affed26e0d8bd363dc7",
+      "identity": "074415f92bde8ec4d11fb2d0f3fe6f01ce543d600a609342933138eb575ad9b3",
+      "art_direction": "2a3a8cf20b576c1ce20d449903fe4d2cfebd83cbd02147915c886b4a76bc7066",
+      "preserve": "9f6bd55f9060445f8f22780183252a5075553a01a94085201d20621ad470f3c8",
+      "avoid": "fd0bb6147848ba11c347d502026482cab3f955cf60585676ed79fd2d67d4cb1e",
+      "faces": "9c46b8852cf20f836e3e01c6bd1117341c91f7ac5c662a49431e5e5fb328b5fe",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

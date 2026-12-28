@@ -1,0 +1,59 @@
+{
+  "asset": "minecraft:item/furnace_minecart",
+  "name": "Minecart with Furnace",
+  "family": "items.goods",
+  "materials": [
+    "stone",
+    "iron",
+    "andesite_alloy"
+  ],
+  "identity": "A compact furnace mounted in a small minecart, shown as a single inventory icon with the cart implied by the dark lower frame and the furnace body centered above it. The silhouette is squat and rounded, with a broad top cap, darker side shoulders, and a visible front opening area on the furnace face.",
+  "art_direction": {
+    "composition": "Keep the object centered and blocky, with the furnace mass reading as the upper volume and the cart as the darker support ring below. Use chunky angular facets and clear metal-to-stone separation, but keep the icon compact and immediately readable at small size.",
+    "palette": "Cool grey stone and iron with near-black shadow planes, softened by pale alloy highlights and a few warmer mid-grey notes. The overall read should stay industrial and restrained, with no bright accent colors.",
+    "details": "Paint the furnace as a soot-darkened cube with a lighter top band and a front opening suggested by the darkest central recess. The minecart support should wrap around as a dark iron cradle with pale worn edges and small chamfers, keeping the lower outline open and wheel-like without adding separate wheels.",
+    "character": "Sturdy, utilitarian, and slightly heat-worn, like a portable workshop contraption that has seen heavy use. It should feel hand-made and practical rather than sleek or decorative.",
+    "lighting": "Use small metallic edge catches on the top and cart rim, with deeper shadow in the furnace mouth and under the body.",
+    "surface": "Let the stone read as dense and slightly rough, while the cart frame is smoother, harder, and more worn at contact edges."
+  },
+  "preserve": [
+    "Furnace body centered above the cart frame.",
+    "Dark open-looking furnace face on the front.",
+    "Squat minecart silhouette with a low cradle around the furnace.",
+    "No extra attachments, handles, ports, or visible wheels beyond the original shape."
+  ],
+  "avoid": [
+    "Glass, flames, gauges, pipes, or decorative grilles.",
+    "Changing the object into a full cart or a standalone furnace.",
+    "Any added opening besides the furnace mouth already implied by the original."
+  ],
+  "faces": {
+    "minecraft:item/furnace_minecart": {
+      "part": "upper furnace body",
+      "direction": "A compact grey furnace block with a lighter top plate, darker side shoulders, and a deep central front recess suggesting the firebox opening."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "218b82fcb660f720d357c51ffbb204a006c6957bbfd2202ee29cdd3d2c2a3e3c",
+    "suggested_materials": [
+      "dark iron"
+    ],
+    "generated": {
+      "family": "61fc734af76956d332587ffa16d1e4a9541cfec0fa2f5eff9505e5b03370f584",
+      "materials": "c6eaceb5dbd006cc55b2d82ae42f07a336f78230aa59d7609e7e68acfcb0b254",
+      "identity": "60eafd6ee80ce99ba894283fdf26b6d2790499b920c49f044f9c45b9b2db7784",
+      "art_direction": "5948be7fafc69a0d8b935bdcb4ffc010160c6a9c3abb23c144b83e3c37c8969c",
+      "preserve": "5645c1594ea03557c34020645dae77bf0b2d6efe9f04793aa8fbb2d82c835cdd",
+      "avoid": "643523e8cb5fd9f1e39782b39bfa73c8ae7d26609f40925c0b06a36f7e2b1595",
+      "faces": "82926bf136f8e14cf6948e088e5455d67d63e45b35382541eaa6d79f0f6cdf9a",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

@@ -1,0 +1,81 @@
+{
+  "visits": [
+    {
+      "before": [
+        "Top ↑",
+        "Input"
+      ],
+      "after": [
+        "Top ↑",
+        "Input"
+      ]
+    },
+    {
+      "before": [
+        "Left W",
+        "Store"
+      ],
+      "after": [
+        "Left W",
+        "Store"
+      ]
+    },
+    {
+      "before": [
+        "Right E",
+        "Store"
+      ],
+      "after": [
+        "Right E",
+        "Store"
+      ]
+    },
+    {
+      "before": [
+        "Back N",
+        "Store"
+      ],
+      "after": [
+        "Back N",
+        "Store"
+      ]
+    },
+    {
+      "before": [
+        "Bottom ↓",
+        "Store"
+      ],
+      "after": [
+        "Bottom ↓",
+        "Store"
+      ]
+    },
+    {
+      "before": [
+        "Front S",
+        "Store"
+      ],
+      "after": [
+        "Front S",
+        "Store"
+      ]
+    }
+  ],
+  "output": {
+    "top": "crafted_output"
+  },
+  "changed_menu": [
+    "Front S",
+    "Store"
+  ],
+  "other_table": [
+    "Front S",
+    "Store"
+  ],
+  "reopened": [
+    "Front S",
+    "Store"
+  ],
+  "unchanged_stock": true,
+  "passed": true
+}

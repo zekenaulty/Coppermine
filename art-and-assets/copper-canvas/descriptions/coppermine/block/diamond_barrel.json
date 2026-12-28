@@ -1,0 +1,73 @@
+{
+  "asset": "coppermine:block/diamond_barrel",
+  "name": "Diamond Barrel",
+  "family": "architecture.metal",
+  "materials": [
+    "andesite_alloy",
+    "brass",
+    "stained_timber"
+  ],
+  "identity": "A barrel-shaped storage block with a wooden body and turquoise diamond-metal trim, recognisable as a barrel by its rounded stave sides and flat top and bottom faces. It has a closed top face and a plain bottom face, with the side texture wrapping vertical planks between metal bands.",
+  "art_direction": {
+    "composition": "Keep the overall barrel silhouette: a square texture field that reads as a round-sided wooden cask from the side, with metal hoops crossing the staves and a separate top and bottom lid. The diamond version should feel jewel-bright and mechanical, but still clearly a barrel rather than a crate or machine.",
+    "palette": "Use a warm brown timber base with bright turquoise-teal metal trim, pale mint highlights, and darker teal shadow bands. Let the body stay earthy and subdued so the decorative metal ringed framing reads strongly at a glance.",
+    "details": "On the side texture, show horizontal wooden staves with two dark hoop bands and small bright corner fittings, with a tiny grey latch detail on one face. The top is a square wooden lid framed by the same teal metal edging, while the bottom is simpler and more restrained, keeping the barrel's storage-block readability.",
+    "character": "Make it feel like a refined frontier storage barrel upgraded with mineral-inlaid metalwork: practical, sturdy, and slightly precious. The teal frame should suggest cut gemstone metalwork without adding any new openings or hardware.",
+    "surface_treatment": "Paint the wood as broad flat boards with soft grain variation, and reserve the strongest contrast for the hoop bands and corner caps.",
+    "metal_finish": "Give the trim a polished but slightly matte alloy look with crisp edges and small chamfers, not glitter or faceting."
+  },
+  "preserve": [
+    "Barrel form with a flat top, flat bottom, and side staves that read as a curved cask body.",
+    "Two dark hoop bands across the side texture and the small latch-like detail on one side face.",
+    "No openings on the closed textures; the top remains a lid, not a hole."
+  ],
+  "avoid": [
+    "Extra handles, spouts, taps, locks, hinges or sockets not present in the original.",
+    "Changing the side into crates, drums, or a generic metal chest.",
+    "Adding visible perspective or a scene background."
+  ],
+  "faces": {
+    "coppermine:block/storage/diamond_barrel_bottom": {
+      "part": "The bottom lid of the barrel, kept plain and closed, with the teal frame wrapping the square edge and the center read as solid wood rather than an opening.",
+      "direction": "Show a simple wooden base panel with the same jewel-toned border treatment, darker at the perimeter and smoother toward the center."
+    },
+    "coppermine:block/storage/diamond_barrel_side": {
+      "part": "The curved side body made of vertical wooden staves, crossed by two dark metal hoops and punctuated by the small latch detail on one stave.",
+      "direction": "Paint staggered plank segments with banded hoops, letting the side read as a wrapped barrel wall with no gaps or ports."
+    },
+    "coppermine:block/storage/diamond_barrel_top": {
+      "part": "The top lid of the barrel, a closed square wooden top framed by teal trim and laid out as the storage face players see from above.",
+      "direction": "Keep the lid solid and centered, with a clean wooden panel and the same metallic edging, not an opening or grating."
+    }
+  },
+  "shared": [
+    "minecraft:block/barrel_bottom",
+    "minecraft:block/barrel_side",
+    "minecraft:block/barrel_top",
+    "minecraft:block/barrel_top_open"
+  ],
+  "uncertain": [
+    "The bright magenta center in the reference appears to be atlas placeholder space rather than a literal material; the final art should replace it with the intended wooden lid or body surface according to the texture's role."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "b090891088b8a72fa76ada2b6fb7d4a2de2e657bec63a0304e48b85bb7729f19",
+    "suggested_materials": [
+      "diamond alloy"
+    ],
+    "generated": {
+      "family": "23e1e3d8a77796d09f8c1cee376379cdc5aad19d13283131117c67701db738ed",
+      "materials": "e8b66a4162cfe2ff02cf4ec162ac14abc2e25ca87d7e099ac5e09e322a10017a",
+      "identity": "2646b85fca1f27de17b06126e4cb1ff7ed7dbc5f37f23f884471dd1f3b161751",
+      "art_direction": "27781ce1632c8ebffd48fafda5669b5972d30f9ee4bdc413428f66217b26ad3d",
+      "preserve": "adc1dc9ef3f120b55168d69bc1a7c029bafaa2a97a3856fe63291dbc7220fe83",
+      "avoid": "80a88f93a80a1fa6c5a4a509bbd446ef293cf389ff7981d1debc22c2008d73d5",
+      "faces": "ef288db57ad3c32fe18c2f0a490d06625a56f82a55c8b45e614d98d306acb057",
+      "shared": "447ff836e88f57073ecaae397a9f1138fa5be8dce5141d399f04b83e31320942",
+      "uncertain": "309c71b6c3f274fd961fe0621e8e9162d708d52d89b45dbc782e33409eee31be"
+    }
+  }
+}

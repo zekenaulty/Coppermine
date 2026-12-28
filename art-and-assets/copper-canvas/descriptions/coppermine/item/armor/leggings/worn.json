@@ -1,0 +1,55 @@
+{
+  "asset": "coppermine:item/armor/leggings/worn",
+  "name": "Worn",
+  "family": "items.wearables",
+  "materials": [
+    "copper"
+  ],
+  "identity": "Worn copper mine leggings overlay for the lower armor slot, shown as two small separated coverage patches on a transparent sprite with no straps, seams, or trim. The patches sit left-of-center in the upper half and right-of-center in the lower half, preserving the sparse worn-state placement and overall silhouette.",
+  "art_direction": {
+    "composition": "Keep the sprite mostly empty, with only the two worn copper patches carrying the design. Paint them as simple blocky wear marks with darkened edges and a few scuffed facets, leaving clear transparent gaps around them.",
+    "palette": "Muted salmon copper with darker umber-brown wear, tiny peach highlights, and a few subdued turquoise stains in the scuffed seams.",
+    "details": "Treat the marks as abrasion and patched plating rather than a full garment, since the original reads as a minimal worn overlay. Use crisp inked edges and small shaded planes so each patch stays readable at inventory scale.",
+    "character": "Plain, service-worn, and functional, like heavily used protective gear that has lost most of its surface finish.",
+    "surface": "Make the copper look rubbed thin in places, with darker contact edges and slightly uneven shading to suggest repeated use.",
+    "silhouette": "Preserve the two isolated patch shapes exactly, with no new connections or extra decorative elements."
+  },
+  "preserve": [
+    "Transparent empty background between and around the worn marks.",
+    "Two separate worn patches in the same positions as the source sprite.",
+    "The tiny, compact lower-armor worn-state silhouette with no added hardware or limb detail."
+  ],
+  "avoid": [
+    "Do not add straps, buckles, cloth backing, panels, or readable garment construction.",
+    "Do not fill the empty space or turn the sprite into a full leggings item."
+  ],
+  "faces": {
+    "coppermine:item/armor/leggings/worn": {
+      "part": "upper-left worn patch",
+      "direction": "front region of the leggings overlay"
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "Whether the source marks represent front or back wear state; keep the same placement without interpreting it further."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "49d211a8acb7de40892062bf3c783c0d1d7e5d7489670b61f5449b56f7d189ba",
+    "suggested_materials": [],
+    "generated": {
+      "family": "103f7b3004ce74de2560201db235fcfa4ff148c297e21cc9bf2ace145c284740",
+      "materials": "82ebc6ebc158ec3750ae434f3e5405d72f48ab4f25f5648e33bd646acd54bc2e",
+      "identity": "e03329c054932621040c4db6fdfcf902aca1011a8814745bfc5c8a89408fa5e0",
+      "art_direction": "a5c3ca83ed9dbb2ce71a5d32820fc092d5f9eb0bbdcf053679b981b94f6fb03c",
+      "preserve": "3c0b10529e22c4857322934824ee815390c588e082c52fbb70060c37dfac0265",
+      "avoid": "e459b669a5de1bd29a5a7a5880eb0c7ff8d53f45318418d610b62f4a29f5413a",
+      "faces": "53d509f11ed6d86c1efa197d93ae357c56e9720a6fbcecf261bf3b1b0a5c64bf",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "c9635c38298784eaa6dd5993a9d3ea0d9899b4809fab98d6064710207367674f"
+    }
+  }
+}

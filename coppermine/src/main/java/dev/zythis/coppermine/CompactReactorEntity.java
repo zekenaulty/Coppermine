@@ -14,7 +14,6 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.component.CustomData;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
@@ -34,6 +33,8 @@ public final class CompactReactorEntity extends BlockEntity implements StationSi
     // Telemetry from the latest paid step only. Never saved, packed or used to allocate heat.
     private boolean shortfall;
     private int remaining, xp, cycle, lastWatts;
+    private int missedOutputs;
+    private long outputDue;
 
     static class Rack extends ItemStackHandler {
         Rack() { super(4); }
@@ -92,7 +93,15 @@ public final class CompactReactorEntity extends BlockEntity implements StationSi
 
     @Override public void onLoad() {
         super.onLoad();
-        if (level instanceof ServerLevel server) ConduitRedstone.invalidate(server);
+        if (level instanceof ServerLevel server) {
+            ConduitRedstone.invalidate(server);
+            ReactorOutput.track(server, worldPosition, 0, missedOutputs);
+        }
+    }
+
+    @Override public void setRemoved() {
+        if (level instanceof ServerLevel server) ReactorOutput.track(server, worldPosition, missedOutputs, 0);
+        super.setRemoved();
     }
 
     /** A channel may add a stop, never override the local safety interlock or arm a packed reactor. */
@@ -209,15 +218,42 @@ public final class CompactReactorEntity extends BlockEntity implements StationSi
 
     void publish(int watts) { publish(watts, false); }
 
+    // BlockEntity.setChanged also walks through conductors, even for a rack edit.
+    @Override public void setChanged() {
+        if (!(level instanceof ServerLevel server)) {
+            super.setChanged();
+            return;
+        }
+        server.blockEntityChanged(worldPosition);
+        if (!getBlockState().isAir()) ReactorOutput.notify(server, worldPosition, getBlockState().getBlock(), false);
+    }
+
+    private void notifyOutputs(ServerLevel server) {
+        int missed = ReactorOutput.notify(server, worldPosition, getBlockState().getBlock(), true);
+        if (isRemoved()) return;
+        ReactorOutput.track(server, worldPosition, missedOutputs, missed);
+        if ((missedOutputs & missed) == 0) outputDue = server.getGameTime() + 2;
+        missedOutputs = missed;
+    }
+
+    void refreshOutput(ServerLevel server, Direction side) {
+        int bit = 1 << side.get2DDataValue();
+        if ((missedOutputs & bit) == 0 || isRemoved()) return;
+        missedOutputs &= ~bit;
+        server.blockEntityChanged(worldPosition);
+        int delay = (int) Mth.clamp(outputDue - server.getGameTime(), 0L, 2L);
+        ReactorOutput.resample(server, worldPosition, side, delay, signal());
+    }
+
     private void publish(int watts, boolean insufficient) {
         shortfall = insufficient;
         lastWatts = watts;
         BlockState state = getBlockState();
         boolean signalChanged = state.getValue(BlockStateProperties.LIT) != (watts > 0);
         if (level != null && (signalChanged || state.getValue(CompactReactorBlock.JACKET) != jacket.mask())) {
-            level.setBlock(worldPosition, state.setValue(BlockStateProperties.LIT, watts > 0)
-                    .setValue(CompactReactorBlock.JACKET, jacket.mask()), Block.UPDATE_CLIENTS);
-            if (signalChanged) level.updateNeighbourForOutputSignal(worldPosition, state.getBlock());
+            CompactReactorBlock.publishState(level, worldPosition, state.setValue(BlockStateProperties.LIT, watts > 0)
+                    .setValue(CompactReactorBlock.JACKET, jacket.mask()));
+            if (signalChanged && level instanceof ServerLevel server) notifyOutputs(server);
         }
     }
 
@@ -257,12 +293,18 @@ public final class CompactReactorEntity extends BlockEntity implements StationSi
         super.saveAdditional(tag, registries);
         tag.merge(payload(registries));
         tag.putBoolean("Enabled", enabled);
+        if (missedOutputs != 0) {
+            tag.putInt("MissedOutputs", missedOutputs);
+            tag.putLong("OutputDue", outputDue);
+        }
         jacket.save(tag);
     }
     @Override protected void loadAdditional(CompoundTag tag, HolderLookup.Provider registries) {
         super.loadAdditional(tag, registries);
         restore(tag, registries);
         enabled = tag.getBoolean("Enabled");
+        missedOutputs = tag.getInt("MissedOutputs") & 15;
+        outputDue = tag.getLong("OutputDue");
         jacket.load(tag);
     }
     @Override protected void collectImplicitComponents(DataComponentMap.Builder builder) {

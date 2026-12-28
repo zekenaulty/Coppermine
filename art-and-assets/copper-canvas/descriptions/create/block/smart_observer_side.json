@@ -1,0 +1,58 @@
+{
+  "asset": "create:block/smart_observer_side",
+  "name": "Smart Observer Side",
+  "family": "mechanisms.redstone",
+  "materials": [
+    "honey_oak",
+    "iron",
+    "redstone",
+    "stone"
+  ],
+  "identity": "A compact smart observer side face: a square mechanical panel with a warm wooden cap at the top, a dark central sensor window, and a pale metal base frame below. The silhouette stays blocky and symmetrical, with the sensor centered and the frame wrapping the lower edge.",
+  "art_direction": {
+    "composition": "Paint it as a flat front-on machine plate with a wood-toned header, a recessed observation slit in the middle, and layered iron framing around a heavier pale lower rail. Keep the forms crisp and centered, with strong contrast between the dark sensor core and the lighter structural trim.",
+    "palette": "Warm honey wood, cool charcoal iron, muted grey stone, and a deep red sensor band with a faint ember glow. Use subdued metallic highlights and only a little warm light in the lens area.",
+    "details": "The top band reads as smooth timber with a brighter worn strip through its center. The middle is a dark recessed opening with a red glassy or lit band, and the lower section is a solid pale frame with a thin darker lip.",
+    "character": "A tidy, utilitarian clockwork sensor with a measured, vigilant expression. It should feel precise and engineered rather than decorative.",
+    "surface_language": "Use chunky angular facets and small worn edges on the metal, with the wood kept flatter and more planar.",
+    "lighting": "Let the red sensor area be the only active-looking element; keep the rest neutral and matte."
+  },
+  "preserve": [
+    "Square observer-side silhouette with the top wood strip, central dark sensor slit, and lower pale base exactly in their original positions.",
+    "Symmetrical layout with no added openings, ports, buttons, or side details.",
+    "The face must read immediately as a smart observer side panel at a glance."
+  ],
+  "avoid": [
+    "Do not add extra vents, screws, cables, or indicator lights beyond the single central sensor area.",
+    "Do not turn the panel into a full machine body or change the blocky rectangle into a rounded device."
+  ],
+  "faces": {
+    "create:block/smart_observer_side": {
+      "part": "full side panel",
+      "direction": "A square mechanical face with a honey-oak top cap, a dark recessed central sensor band, and a pale iron or stone-like lower frame, all arranged in stacked horizontal tiers."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "232002df9b43f40a0e94f9335480025a3883d2d329cc0d6f1720854187abd09c",
+    "suggested_materials": [
+      "dark glass"
+    ],
+    "generated": {
+      "family": "7c055a1d8651cc24599ef889ba5934f9b584e8524a14e478f0828d4ecde09d06",
+      "materials": "7d4080232be18467f062dbfa65fc1ad3bddd300d7590d1e802abf9bfc190cc28",
+      "identity": "a654e00c0cdd19148d878f336a0c6a28380e0a14101731e15b73d1047420fe0c",
+      "art_direction": "d65b014e776a065af2bd8222843c8d23a6f299e16fde30b66fcbdd355d1367eb",
+      "preserve": "cca7b3c96247b1e54ba9590d7cb3f0f849c77c589f0efc2cc132532deeb9f474",
+      "avoid": "e37d16c41a3afe9576afeead515cae214622325de26bfc31c2ce862018411f8e",
+      "faces": "dfae770ab08348a08bd00436d0e5575523b157d2f33457245e2b42c698a801a1",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

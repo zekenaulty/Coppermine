@@ -1,0 +1,55 @@
+{
+  "asset": "minecraft:block/tinted_glass",
+  "name": "Tinted Glass",
+  "family": "architecture.glass",
+  "materials": [
+    "glass"
+  ],
+  "identity": "A single flat tinted glass pane block, read as a dark translucent square with no frame, fittings, or openings. Its silhouette is a simple full cube-face fill, meant to connect seamlessly to adjacent glass.",
+  "art_direction": {
+    "composition": "Keep the sprite as a nearly uniform pane of tinted glass with only slight edge variation and a few soft internal streaks. The whole square should feel transparent and dim, with the edges just a touch darker than the center.",
+    "palette": "Deep violet-magenta tint over very dark glass, with subtle cooler shadowing and a faint luminous rim on the lighter pixels. Overall it should stay saturated but restrained, like coloured architectural glazing in shade.",
+    "details": "Paint the surface as smooth clear glazing with minimal streaking, avoiding any pattern that reads as a frame or symbol. Preserve the block's plain, uninterrupted square fill and its see-through material character.",
+    "character": "Quiet, moody, and refined, like a darkened observatory pane in a clockwork city. It should feel elegant and slightly mysterious rather than decorative.",
+    "light_behavior": "Let the center remain semi-transparent and even, with only gentle edge darkening and tiny soft streaks to suggest thickness.",
+    "surface_treatment": "Use restrained hand-painted variation so the glass feels crafted, not noisy; keep the texture almost plain at a glance."
+  },
+  "preserve": [
+    "Single full-square glass block with no frame or border.",
+    "Tinted, see-through appearance with dark purple-magenta coloration.",
+    "No openings, hinges, seams, or hardware of any kind.",
+    "Flat orthographic fill that reads cleanly when tiled or placed beside copies."
+  ],
+  "avoid": [
+    "Adding metal leading, mullions, or decorative tracery.",
+    "Introducing a bright highlight, vignette, or cloudy glass fog.",
+    "Making it opaque, gridded, or framed like a window panel."
+  ],
+  "faces": {
+    "minecraft:block/tinted_glass": {
+      "part": "entire pane",
+      "direction": "A uniform translucent square of dark violet-tinted glass filling the full sprite, with slight edge darkening and a few soft lighter patches that suggest thickness and reflectance."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "8f62c46a8d73838f8e810b5e06d2c24e1198c06ad991631e7f853219731cb285",
+    "suggested_materials": [],
+    "generated": {
+      "family": "cc20a6dcfbb432f6504c36539d8bfe6c7d03d23ca59cd7e1058c89ab0bcef9ae",
+      "materials": "aa4ba403ec64a6d050346d7da04ebb3a89bad28b6c0260f77fcfb30e0ddf671a",
+      "identity": "fbfb12a3bd2b6ecb619b632d3d42d9a69ee4c529c795b67ed163e1030adc7c46",
+      "art_direction": "31679108d6ff3a1076ce77fa40b8c955a5df6f453a39d2317b7fc6e381938c96",
+      "preserve": "4c2ce0893658b424ae747be786c7b06431205f0f6e8bdc933aa933c9b68732d9",
+      "avoid": "c26caa5a477a6e967406d93538f67863d45fda509c7cf5bb24b3bd99ebd38af2",
+      "faces": "b500f87a3d39af91331dfc487ab3deaa936b07d9cba91faea855780f5903054a",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

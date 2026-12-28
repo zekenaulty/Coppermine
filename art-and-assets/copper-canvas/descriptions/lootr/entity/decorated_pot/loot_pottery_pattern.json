@@ -1,0 +1,56 @@
+{
+  "asset": "lootr:entity/decorated_pot/loot_pottery_pattern",
+  "name": "Loot Pottery Pattern",
+  "family": "architecture.models",
+  "materials": [
+    "fired_clay"
+  ],
+  "identity": "A decorated pot side pattern: a banded pottery motif with a central angular emblem, meant to overlay the pot’s side without changing its shape. It reads as a carved or painted medallion centered on the jar’s curved wall.",
+  "art_direction": {
+    "composition": "A single centered decorative band fills the square, with a darker emblem shape in the middle and lighter clay bands above and below. The design should sit flat as an overlay, leaving all non-pattern pixels empty.",
+    "palette": "Warm terracotta and brick-red clay tones, with muted tan accents and deeper brown-red shadowing in the recesses.",
+    "details": "Keep the motif compact and symmetrical, with the central mark feeling stamped or incised rather than illustrated as a scene. Use simple blocky contours, strong midtone masses, and a few darker inset shadows to suggest relief.",
+    "character": "Ancient, utilitarian, and slightly ceremonial, like a maker’s mark pressed into fired clay. The pattern should feel sturdy and readable at a glance.",
+    "layer_behavior": "Paint only the visible pottery pattern pieces; everything else stays transparent so the base decorated pot shows through untouched."
+  },
+  "preserve": [
+    "Single side overlay for a decorated pot pattern.",
+    "Centered emblem and banding aligned to the pot side.",
+    "Transparent empty pixels outside the pattern.",
+    "No added openings, hardware, or extra pot parts."
+  ],
+  "avoid": [
+    "Do not depict the whole pot body.",
+    "Do not add text, symbols, handles, or windows.",
+    "Do not turn the pattern into a scene or frame."
+  ],
+  "faces": {
+    "lootr:entity/decorated_pot/loot_pottery_pattern": {
+      "part": "pot side pattern",
+      "direction": "A centered horizontal band with a dark angular emblem in the middle, flanked by lighter clay blocks above and below. The sprite shows a flat decorative overlay only, with transparent space around the motif."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "b46dbe91c15dd1f0ac405111d8a43a5e6bed93edd0bd3dfe21078498a1b01ca7",
+    "suggested_materials": [
+      "terracotta"
+    ],
+    "generated": {
+      "family": "ce3c7fe53f8ce5a9de11a0c8a7cecc39a27d88fd447c072d6413db182e3b8857",
+      "materials": "f3f163973ee992972bdcbaca26f3e2b9fc2176e66498d13dbaba595bee65016b",
+      "identity": "0aa5222570f7c8f06755049b2ff63ae18b20e1fbbeb18d666464496ed3fce1af",
+      "art_direction": "3f3282a0243f88c2eff3155e64df59d47a20b5bedf61aaf875ef5b2b04b9a8b0",
+      "preserve": "0b13bb268cfdb550ee606400b87701d837590c3f19a1fc0002addb39742c50ea",
+      "avoid": "e11165a8fd7452d00d5fa3b25b7e08fff326986f44588336025fa44299aa35f7",
+      "faces": "ed0eba5c32603a09e7d75282277a083d1502a18a4cae3de02bf2107eb50f09fa",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

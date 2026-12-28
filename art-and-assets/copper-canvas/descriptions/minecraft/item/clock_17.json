@@ -1,0 +1,60 @@
+{
+  "asset": "minecraft:item/clock_17",
+  "name": "Clock 17",
+  "family": "items.goods",
+  "materials": [
+    "gold",
+    "iron",
+    "brass"
+  ],
+  "identity": "A round pocket watch or clock face shown as a single inventory icon, with a thick gold-toned rim and a central two-tone dial. The face is circular and fully contained, with no hands, numbers, chain, or extra fittings.",
+  "art_direction": {
+    "composition": "Paint the watch as a compact disk centered in the square, with a warm metal rim wrapping around a luminous inner face. Keep the silhouette clean and symmetrical, using strong curved contour lines and a simple stacked construction of rim, bezel, and dial.",
+    "palette": "Bright amber gold, warm ochre, dark charcoal, deep blue-grey, and a small band of pale yellow light. Let the metal read rich and polished, while the inner face stays flatter and cooler.",
+    "details": "Use a broad golden outer ring with darker shadowing along the lower edge and a small dark cap-like notch at the top. Inside, divide the dial into a dark upper-left sector and a blue-violet right half, with a soft yellow crescent pooling across the lower half.",
+    "character": "Give it a precise, mechanical, slightly antique feel, like a well-kept instrument from a clockwork workshop. The face should feel readable at a glance, but stylized and emblematic rather than literal.",
+    "lighting": "Keep the illumination even and icon-like, with only small contact shadows where the rim overlaps the face.",
+    "surface": "Suggest polished wear on the metal rim and a satin, painted finish in the dial fields."
+  },
+  "preserve": [
+    "Circular watch-like silhouette with a thick outer rim",
+    "Small dark top notch/cap at the 12 o'clock position",
+    "Two-tone dial layout with dark upper-left area, blue right side, and bright yellow lower area",
+    "No hands, numerals, chain, or added mechanisms"
+  ],
+  "avoid": [
+    "Perspective tilt or oblique view",
+    "Visible text, numerals, or branding",
+    "Extra studs, straps, or attached parts",
+    "Making the face look transparent or glassy"
+  ],
+  "faces": {
+    "minecraft:item/clock_17": {
+      "part": "inventory icon body",
+      "direction": "A round brass-gold case with a darker upper cap and a thick rim enclosing the face; the lower rim is brighter and the silhouette stays perfectly circular."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "87c9135fbb44ea25563b5c962e02c7e82937c63b9abde16156af078a2379b2f1",
+    "suggested_materials": [
+      "verdigris_touched_brass"
+    ],
+    "generated": {
+      "family": "8142ae713c28a08935652aaa62d5eb50946115cd67cc060f8a40bb7a3c0d728c",
+      "materials": "43d13a9a6b482e9078868c264c36c035e81babfc2c5142a7013721fac4e17b81",
+      "identity": "d1e632f3ea72bf0b378fb217be0738dfb745497ebe8bfd4aa55088842f8a1456",
+      "art_direction": "8dea1645bcbc5ed96402d2249f9ce2cbf7102d86b8b56e2554d2a8549bc9be95",
+      "preserve": "ed92bbcd923f51d08d1931ae10f18c2637da6d78d8ba2a9feb05ded53bcbf139",
+      "avoid": "a7c7b66ca89f66603bf9e56c340e2b860ca9dd1a75752c0e77a1c38926720fbb",
+      "faces": "972d3c1c5fb03eed38cb9f7c5c87d0b838a22db610c5962bcb4fa3eeef5972b9",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

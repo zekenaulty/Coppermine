@@ -1,0 +1,71 @@
+{
+  "asset": "coppermine:block/radiant_solar_generator",
+  "name": "Radiant Solar Generator",
+  "family": "machinery.create",
+  "materials": [
+    "andesite_alloy",
+    "copper",
+    "brass",
+    "iron"
+  ],
+  "identity": "A compact radiant solar generator block with a square top plate and four matching sides, built as a powered machine rather than a container. Its state is read from the top panel: the unlit top is a dark blue grid, while the lit top swaps to a brighter electric blue glow pattern.",
+  "art_direction": {
+    "composition": "Keep the block’s simple cubic silhouette and the distinct top-versus-side read, with the top framed by a warm copper border and the sides as a darker machine housing. Paint the paneling as clean inset sections with crisp mechanical edges, bold contrast in the center, and restrained contact shadows around seams.",
+    "palette": "Cool slate-blue and charcoal for the body, with vivid cobalt and pale cyan for the top panel. Use warm copper and brass accents at the trim, plus small iron-grey structural details.",
+    "details": "The side sprite shows a mostly dark grey machine face with a broad warm red-orange band crossing near the upper third, a narrow deep teal recess beneath it, and a small amber-gold central latch or indicator near the lower middle. The top sprite shows a square framed panel with a dark blue grid on the unlit version and a brighter lit version where diagonal and crosswise light bars flare in pale blue across the darker blue field.",
+    "character": "Sturdy, precise, and power-oriented, like a workshop module that stores or channels sunlight into internal machinery. It should feel engineered and dependable, with the lit state reading as energized rather than fiery.",
+    "lighting": "On the lit top, concentrate the brightness in the panel channels only; leave the outer frame solid and the glow contained within the grid geometry.",
+    "surface": "Use crisp faceted shading and slight wear on edges, but keep the side body comparatively flat and subdued so the top remains the clear state cue."
+  },
+  "preserve": [
+    "Cube-shaped generator block with a clearly framed top panel.",
+    "Top panel must have two states: unlit dark blue grid and lit brighter blue grid.",
+    "Sides remain dark industrial housing with the warm red-orange band and small lower amber detail in the same positions.",
+    "No new openings, vents, ports, or moving parts."
+  ],
+  "avoid": [
+    "Do not turn the side into a window, grille, or hatch.",
+    "Do not add extra lamps, sun motifs, pipes, or exposed mechanisms.",
+    "Do not move the bright state cue from the top panel to the sides."
+  ],
+  "faces": {
+    "coppermine:block/power/radiant_solar_generator_side": {
+      "part": "The generator’s side housing: a dark machine wall with a broad horizontal warm band near the upper third, a thin darker recess below it, and a small central amber-gold fitting near the lower middle.",
+      "direction": "Paint the housing as matte and compact, with the band reading as a trim or energy strip rather than an opening."
+    },
+    "coppermine:block/power/radiant_solar_generator_top": {
+      "part": "The top plate in its unlit state: a square blue grid set inside a warm border, with darker blue corner fields and pale crossbars dividing the panel.",
+      "direction": "Treat this as the flat top surface of the block, with the grid lines crisp and the center remaining subdued and cold."
+    },
+    "coppermine:block/power/radiant_solar_generator_top_lit": {
+      "part": "The top plate in its powered state: the same square grid, but with brighter cyan-blue channels and diagonal light bands cutting across the panel.",
+      "direction": "Paint the same top surface, keeping the geometry identical while raising the contrast and glow within the panel lines only."
+    }
+  },
+  "shared": [
+    "coppermine:block/power/power_base",
+    "coppermine:block/power/power_trim"
+  ],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "2c720b6efb5d77f7be7647748119c9b1af44c9034f1e153e632b92dca59b9081",
+    "suggested_materials": [
+      "blue glass"
+    ],
+    "generated": {
+      "family": "61fc734af76956d332587ffa16d1e4a9541cfec0fa2f5eff9505e5b03370f584",
+      "materials": "2ea1fee82df29d2640efa79f9cf9eecfa9a4f0074ec40da8a38e29d490917636",
+      "identity": "6e693dc75a89824d0beea939b7b8f747ae0ba4231611bbfc9b57291a211ac373",
+      "art_direction": "2f3b1ac146fbafb152a8104fe1f7162b3e85a169dd8d444ed7b9440badcfd4d4",
+      "preserve": "d12988e6e63a8e4969d74bf5e26cead507b11244b5bee1191b42a67920c4ff64",
+      "avoid": "06b9b7c0741300cc1767eeded30e6cb0beb325cf61744a73423566fa3a0505bd",
+      "faces": "35b276da2636c75e8b5463e96b37a15cfa2938ff3ed8bfc95539b8044ae2bd26",
+      "shared": "780e79eb21ae5460f490d4c6f18ba40b79951dbcfaa1d5998b181dc9367bc440",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

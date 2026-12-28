@@ -1,0 +1,56 @@
+{
+  "asset": "minecraft:entity/fish/tropical_a_pattern_2",
+  "name": "Tropical A Pattern 2",
+  "family": "creatures.beasts",
+  "materials": [
+    "organic"
+  ],
+  "identity": "A tropical fish pattern skin for the fish model, with a bright patterned body, a slim tail at one end, a small top fin, and two side fins placed low on the body.",
+  "art_direction": {
+    "composition": "Keep the fish’s slim profile and fin placement exactly as laid out in the skin, with the pattern concentrated along the upper body and extending into the tail while the fins stay small and separate.",
+    "palette": "Use a pale white main pattern with tiny black accent marks, keeping the look light and high-contrast against the underlying fish.",
+    "details": "Paint the body as a mostly pale, clean pattern with a few small dark markings clustered along the upper side, and carry the same pale treatment into the tail and fins so the whole fish reads as one coordinated design. Preserve the creature’s readable silhouette and the simple fin-and-tail geometry without adding new stripes, spots, or markings beyond the sprite’s existing layout.",
+    "character": "Fresh, bright, and neatly patterned, like a small ornamental reef fish with a crisp graphic design.",
+    "clarity": "Keep the white areas dominant and the dark marks sparse so the pattern remains readable at a glance.",
+    "finish": "Use smooth hand-painted shading with only gentle form emphasis; the texture should feel clean and airy rather than busy."
+  },
+  "preserve": [
+    "Slim fish body with the same head-to-tail orientation as the original.",
+    "Small top fin, paired side fins, and narrow tail in the same positions and proportions.",
+    "Existing distribution of light body pattern and tiny dark accents."
+  ],
+  "avoid": [
+    "Adding new fins, stripes, eyes, or mouth details not present in the sprite.",
+    "Turning the fin shapes into large opaque blocks or changing the fish into a different species silhouette."
+  ],
+  "faces": {
+    "minecraft:entity/fish/tropical_a_pattern_2": {
+      "part": "tail",
+      "direction": "A pale tail section with the same light pattern treatment as the body, edged by a few tiny dark marks and otherwise mostly white. By part: tail: The tail is a slim pale extension with the fish’s bright pattern continuing into it and only tiny dark accents; top fin: The top fin is a small pale dorsal fin, clean and lightly shaded, with no extra ornament; body: The body is the main patterned mass, mostly white with a few small black marks clustered along the upper side; left fin: The left fin is a small pale side fin, simple and separate from the body pattern; right fin: The right fin is the matching small pale side fin, equally clean and unornamented.",
+      "tint": true
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The exact natural species is not identifiable from the pattern alone, so keep it as a decorative tropical fish design rather than a specific real fish."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "515f6dd9652a384850a38ab8aa7820ec5f49b2750ba81728e78ff9673dee8e82",
+    "suggested_materials": [],
+    "generated": {
+      "family": "a4d1af5678d290dd9740c18ac9340239288fc545c1303b06f291c5569d5febd5",
+      "materials": "2ad15e2361d7e15e21eea0c46223c7ed112e77afa6196affed26e0d8bd363dc7",
+      "identity": "d196788f039e30db35cb8e0e28a97e6423e046cd46aa5e6a20389a9bc8e1679b",
+      "art_direction": "acb8cf6b972f260e52d6cca415dbfeae21a27588e9b8ab2003e72de72a6c0bce",
+      "preserve": "350e522e833c2159900d13f3faa97d71b2b4b58c16227e138556d7141656db7c",
+      "avoid": "db3a8099a8a3d219fb36a9e477acbe765b50dc12f1a9f383cdd582b5a6acfc7a",
+      "faces": "a8a7db5349a4a4f8d30af79408e82ef824eadb2c68bfe52cdfc131ad0c0d0968",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "dadac81b7e03b38b761ba15c8cbcb8c5bf43adfacaef93581cf61fa997c6769d"
+    }
+  }
+}

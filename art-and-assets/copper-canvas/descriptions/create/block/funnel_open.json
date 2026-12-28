@@ -1,0 +1,55 @@
+{
+  "asset": "create:block/funnel_open",
+  "name": "Funnel Open",
+  "family": "machinery.create",
+  "materials": [
+    "forged_iron"
+  ],
+  "identity": "An open square funnel mouth: a dark central opening set inside a simple square rim, shown front-on as a single block face. The visible form is just the framed aperture with no extra fittings, spout, or markings.",
+  "art_direction": {
+    "composition": "A flat, centered square frame with a large open void taking most of the sprite, leaving only a narrow border and four small corner anchors. Keep the silhouette strict and blocky, with the opening reading clearly at a glance.",
+    "palette": "Near-black iron with very subdued cool grey wear on the corners and edges, keeping the whole piece dark and understated. The opening itself stays almost pure black, with only faint shape separation from the frame.",
+    "details": "Paint the rim as a heavy engineered border with crisp chamfers and tiny worn corner facets, while the inner void remains clean and opaque-black in appearance. Use sparse highlights only on the outermost edges so the mouth feels deep and functional without adding hardware.",
+    "character": "Reserved, industrial and carefully machined, like a tool intake waiting to receive material. The design should feel sturdy and precise rather than decorative.",
+    "surface_treatment": "Keep the face mostly flat and quiet, with minimal texture interruption so the open center dominates.",
+    "edge_wear": "Add only subtle polished scuffing on the rim corners and a few darkened overlap lines."
+  },
+  "preserve": [
+    "Square front-facing funnel opening centered in the sprite.",
+    "Large uninterrupted black opening occupying most of the face.",
+    "Thin surrounding rim with small corner anchors visible at all four corners.",
+    "No extra ports, labels, hinges, or protruding attachments."
+  ],
+  "avoid": [
+    "Do not turn it into a hopper, grate, or lidded container.",
+    "Do not add seams, bolts, or side details that suggest a different machine.",
+    "Do not brighten the opening or make it look reflective."
+  ],
+  "faces": {
+    "create:block/funnel_open": {
+      "part": "front mouth",
+      "direction": "A square dark opening fills most of the sprite, ringed by a narrow forged-iron border with tiny lighter corner pads and no visible interior detail."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "f34d60f25f52e1a99b5253a2f06546954f84ef0e6df5585f4ed74c80833021da",
+    "suggested_materials": [],
+    "generated": {
+      "family": "61fc734af76956d332587ffa16d1e4a9541cfec0fa2f5eff9505e5b03370f584",
+      "materials": "2dd9c795d65e460a202a8f58d60957f0708873dcd517ee8baac110e85fc2bfe5",
+      "identity": "b1161902fb6a2520e720362ba9af57720afcc609f0e85306e7367c17621f2b2c",
+      "art_direction": "52f210f0071c66a320cd6c5ae1c13ab8b24de28525c2c4196e32eac33b333fc4",
+      "preserve": "78d20ce840a93125f85fdcd04001ae6461aeb365b210ab2962b5e1a4395f1a0c",
+      "avoid": "874e0b05f2d57838d466c7127dc70b86776bf821e2adc2be68719508de84dcbf",
+      "faces": "6b83981e8905261484f718ceabd81d65af7d6e67f68f62657d489ddc3725a191",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

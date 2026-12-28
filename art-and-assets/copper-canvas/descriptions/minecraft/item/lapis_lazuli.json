@@ -1,0 +1,54 @@
+{
+  "asset": "minecraft:item/lapis_lazuli",
+  "name": "Lapis Lazuli",
+  "family": "items.materials",
+  "materials": [
+    "crystal"
+  ],
+  "identity": "A single cut gemstone lump of lapis lazuli, shown as a chunky irregular shard with faceted planes and small bright edge flashes. It reads as one loose mineral item, not a tool, container or block.",
+  "art_direction": {
+    "composition": "Paint it as a compact oval-to-angular gem mass tilted slightly on its axis, with one brighter upper plane and darker lower planes stepping around the form. Keep the silhouette uneven and chunky, with clear faceted breaks and no separate pieces.",
+    "palette": "Deep lapis blue with medium cobalt planes, a few lighter azure highlights, and tiny near-navy shadow cuts; keep the magenta background strictly transparent, not painted.",
+    "details": "Use crisp angular facets and a few soft gleams to suggest polished mineral surfaces, while preserving the item's simple single-object read. The darkest accents should sit in creases and the brightest on the upper left-facing planes.",
+    "character": "Give it a precious but utilitarian fantasy-mineral feel, slightly hand-hewn rather than perfectly cut. It should feel dense, cool, and valuable.",
+    "lighting": "Keep illumination even and compact, with only small contact shadows inside the gem's folds.",
+    "finish": "Balance clean comic contours with painterly midtone blends so the item stays readable at inventory size."
+  },
+  "preserve": [
+    "Single isolated gem item with transparent background.",
+    "Irregular faceted lump silhouette, wider in the middle and tapering unevenly at the ends.",
+    "Bright highlight cluster near the upper area and darker blue body below.",
+    "No setting, no frame, no text, no added symbols or seams."
+  ],
+  "avoid": [
+    "Do not turn it into a pile, dust, crystal cluster or polished cabochon.",
+    "Do not add metal fittings, handles, cracks that split it apart, or a visible container."
+  ],
+  "faces": {
+    "minecraft:item/lapis_lazuli": {
+      "part": "entire inventory icon",
+      "direction": "A compact lapis shard with a faceted top plane, darker lower body, and a few sharp lighter-blue highlight planes stepping across the surface."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "6ab7b651a6e1436652a017963f15380e6eb3588f07feed6d4d8b3bcf950b248d",
+    "suggested_materials": [],
+    "generated": {
+      "family": "e88d53dd0f2c744db39f1e1f78b4f431256ef1acdae1b6a531a5ed8beca21e29",
+      "materials": "96a6d31d28f715d7ac8a4eb0cc07f36bda0b7d4408f6d1bf33c989a85c62cbc8",
+      "identity": "72b51d46112754a3f6698abb24057de698f57c6698f9065e597aaf54b1900f19",
+      "art_direction": "1f64ddcb07d59a5d732d4d6687de123cf7761aa78452975229edfd09dc66c31b",
+      "preserve": "554790071a16a02e79fbe0279f49b709b4b04d47b77900a27fb445fdc9ee0943",
+      "avoid": "b7832b61bf479ff30a3d9e74cc83c44d3e10cf9e2ee6d0ccb261ba8c58cd4317",
+      "faces": "f2a11f18a54f76d01bff1e5805d7c4455224d79933ddc82c178eeca06d2576c5",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

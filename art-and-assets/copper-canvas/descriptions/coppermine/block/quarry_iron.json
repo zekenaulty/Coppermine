@@ -1,0 +1,56 @@
+{
+  "asset": "coppermine:block/quarry_iron",
+  "name": "Quarry Iron",
+  "family": "machinery.coppermine",
+  "materials": [
+    "stone",
+    "forged_iron"
+  ],
+  "identity": "A plain square plate of grey iron used as bare plating by many Coppermine machine models: a dull grey field inside a darker teal-grey border, with a small pale bolt at each corner.",
+  "art_direction": {
+    "composition": "Paint it as a sturdy industrial component with broad grey stone planes and dark iron framing, keeping the blocky silhouette and the laid-out functional edges very clear. Use confident chamfers, a few inset seams, and restrained worn highlights to suggest weight and workshop use.",
+    "palette": "Muted quarry greys, charcoal iron, and a little pale worn edge-light on the metal; keep the overall tone dry, utilitarian, and slightly soot-muted.",
+    "details": "The sprite reads as a centered square body with the fitted machine parts arranged around the perimeter: sill, wheel stop, rear gear pin, rear guard, rear header, side rail, top output bearing cheek, and track landing rail. Keep the surfaces flat and legible, with only small contact wear and no extra openings or fittings beyond the listed regions.",
+    "character": "Heavy, practical, and frontier-industrial, with a hand-built workshop feel rather than decorative machinery.",
+    "surface_treatment": "Give the stone face broad quiet planes with subtle chipped facets, while the iron regions get crisp edges, tiny rivets, and darker joints.",
+    "wear": "Use worn polish only on touch points and edges; let sheltered areas stay matte and slightly grimy."
+  },
+  "preserve": [
+    "The border along all four edges and the four corner bolts",
+    "A plain middle with no opening, part or symbol"
+  ],
+  "avoid": [
+    "Round decorative plating.",
+    "Bright copper trim or brass accents.",
+    "Extra vents, windows, or exposed moving parts."
+  ],
+  "faces": {
+    "coppermine:block/quarry_iron": {
+      "part": "iron plate",
+      "direction": "A dull grey iron field with faint hammer marks inside a narrow darker teal-grey border along all four edges, and a small pale bolt head in each corner. Evenly lit, plain, nothing in the middle."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The exact division between stone body and iron framing is subtle in the source, so keep the transition understated rather than sharply contrasting."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "c19acf0ac9b037afd687affbaacc67ba2b4c550e42c68ab1900e340f020c694f",
+    "suggested_materials": [],
+    "generated": {
+      "family": "da35141abd735555f698d6fca75fff7fe2615fcd730cae3d5114a3c84e6b8473",
+      "materials": "0e215a5bf1984ad18dcf85af98bc9781c7ff9fdbfc18a302ef2ca8f7b33da807",
+      "identity": "a20ff15da4ccfed8ba53470e0520e2e2469282b0b50141f2f26064071befd323",
+      "art_direction": "60ee9d62697940c46cda44e6994057e2b5c6e1d9d24748b29375e50e522be916",
+      "preserve": "4c1fa1b32bf71be2430cde41b5dd57c26a53fc3b812f957c1e515d81e21b784e",
+      "avoid": "bcf1bfe3628749c147c4ecff3254851d00b0ca60fa8aca5ac4a7f0d089ac9563",
+      "faces": "202a2d815b12197d61d227551455ce5dc65b90eb503731f49b00d19bc8860233",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "b4b5b422df753cacbc5b16785c893a5a2047958c7c83b0906c401782b17d43b3"
+    }
+  }
+}

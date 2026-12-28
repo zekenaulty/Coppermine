@@ -2,6 +2,10 @@
 
 On the second Explorer page, one player changed the barrel's insertion channel while the other had a clipboard comparison open. The server refused the older comparison. A fresh selection changed only priority. The peer's channel survived, as did the filter, routing, self-feed, extraction control and speed.
 
+The [chunk boundary and delivery trial](unload/) follows a separate preview through loss of tracking, return and full departure, then checks the buyer’s inventory against Supply.
+
+The [claim trial](claim/) keeps the same buyer tracked and ticking while the second player changes its FTB protection. It separates permission to inspect from permission to write.
+
 ## Reproduce the contest
 
 Use [the McBotty replay](../../../tools/mcbotty/scenarios/explorer_clipboard.py) with a fresh marked flat world, seed 232, Peaceful, Normal industry, no operators, and two English Survival clients at 960×720. The writer uses GUI scale 2 and the peer uses scale 3. Empty hotbar slot 8 and offhand on both. Start with neither ingot in either bag and no other RCON readers.

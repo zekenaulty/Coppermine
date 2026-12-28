@@ -1,0 +1,61 @@
+{
+  "asset": "create:item/builders_tea",
+  "name": "Builder's Tea",
+  "family": "items.food",
+  "materials": [
+    "glass",
+    "organic",
+    "paper"
+  ],
+  "identity": "A small inventory mug of Builder's Tea, shown as a simple drink icon with a blue cup and handle, a brown tea fill, and a green tea bag tag rising at the top right. The silhouette is compact and rounded, with the handle on the left and the mug body tapering gently toward the base.",
+  "art_direction": {
+    "composition": "Paint it as a clean icon with a clear blue vessel, a warm tea volume inside, and a crisp tea-bag tab or tag peeking above the rim. Keep the form chunky and readable at small size, with soft highlight planes on the cup and one or two bold shadow shapes under the lip and around the base.",
+    "palette": "Cool pale blue glass against reddish-brown tea, with a fresh green accent for the tag and a few muted lavender-blue shadow notes. Use bright highlights on the rim and a deeper amber-brown core in the drink.",
+    "details": "Keep the mug’s left-side handle, the open top, and the little upright tea-bag tag exactly where they appear. The cup should read as a filled drink icon rather than a container with extra fittings.",
+    "character": "Friendly, practical, and slightly whimsical, like a well-used workshop brew served in a sturdy little cup.",
+    "highlighting": "Use thin bright edge catches on the rim and handle, with restrained shading so the object stays legible on a transparent background.",
+    "surface": "Let the tea surface feel dense and warm, while the cup itself stays smooth and lightly reflective."
+  },
+  "preserve": [
+    "Single mug-like drink icon with a left-side handle.",
+    "Open top visible with tea inside.",
+    "Green tea-bag tag or tab extending above the cup on the upper right.",
+    "Compact rounded silhouette and readable small-scale proportions."
+  ],
+  "avoid": [
+    "Adding steam, saucers, labels, or extra utensils.",
+    "Turning the green tag into a leaf or adding extra openings.",
+    "Making the cup look like a bottle, jar, or canteen."
+  ],
+  "faces": {
+    "create:item/builders_tea": {
+      "part": "inventory icon body",
+      "direction": "A small blue mug or cup with a rounded body, left handle, brown tea filling most of the center, and a green tag rising from the upper right edge; the sprite shows an open top and no other fittings."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "Whether the blue outer shape is glass, ceramic, or enamel; interpret it as a pale blue vessel with a soft sheen."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "eb715d00f354ff1c4f4738f5c8d1937ded6bb43c021db0b5bebbb05bfc3fc050",
+    "suggested_materials": [
+      "ceramic"
+    ],
+    "generated": {
+      "family": "eb328c80b2b4dc64099bf4dd055eb8b728ef6b2b590117e117bea7673a0a96d1",
+      "materials": "de26daace42cc02d1070ec3cc695777db983d24b29bf6522ec6c93910d515bb1",
+      "identity": "cc472ec592d015a6c54047772fd45037f2b104bc40313f30315bc93c5a8b8543",
+      "art_direction": "4959b5a83a78166bb298d531159facea10a0c66b195e08ef9793e3264bc70ce5",
+      "preserve": "23b8e9e26a4edc15ce123170e4a0c9fe6e1b3408d5c6f7a84b1b7a51ba7c8300",
+      "avoid": "3f42ac68b8a7d6085e496ce9068bef01a2310cd792f6c1fa97bb079b1a0a4712",
+      "faces": "da68bbb7c72b95e5da2e8709a308e797a28e9516e8b2596a41baf1acc903f2e1",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4b7a505a6a0c22534e667741c623dc73bebb53853e4105b1760e0884af217aff"
+    }
+  }
+}

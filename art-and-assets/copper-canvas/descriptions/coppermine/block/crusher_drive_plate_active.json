@@ -1,0 +1,60 @@
+{
+  "asset": "coppermine:block/crusher_drive_plate_active",
+  "name": "Crusher Drive Plate Active",
+  "family": "machinery.coppermine",
+  "materials": [
+    "copper",
+    "andesite_alloy",
+    "glass"
+  ],
+  "identity": "A square active crusher drive plate, read as a mechanical faceplate with a central directional emblem and no separate frame, ports or openings.",
+  "art_direction": {
+    "composition": "Paint a compact square plate with a dark central field, a warm copper border, and a bold angular symbol formed from lighter inlaid segments. Keep the emblem centered and symmetrical enough to read instantly as an active motion marker.",
+    "palette": "Deep blue-green and dark teal body with salmon-copper edging, pale alloy highlights, and a small mint-glow accent in the lower center.",
+    "details": "Use heavy contouring along the outer rim and at the emblem overlaps, with chunky faceted shading and a few bright worn edges where motion would polish the metal. The lower narrow highlight should feel like an active indicator rather than a window or slot.",
+    "character": "Sturdy, industrial, and energized, like a heavy machine part waking up for a cycle.",
+    "surface_treatment": "Keep the main field mostly flat and dark, with subtle pigment variation and only a few bold shadow blocks so the plate stays readable at small scale.",
+    "wear": "Suggest contact wear on the copper border and the emblem edges, but do not add dents, screws, or extra hardware beyond what the sprite implies."
+  },
+  "preserve": [
+    "Square 16x16 plate silhouette.",
+    "Copper perimeter around a darker central face.",
+    "Centered angular emblem/rotation-arrow motif occupying most of the face.",
+    "Small pale greenish bar-like highlight near the lower center.",
+    "No openings, sockets, hinges or protruding parts."
+  ],
+  "avoid": [
+    "Adding any hole, vent, lens or mechanical aperture.",
+    "Turning the center mark into text or a literal symbol panel.",
+    "Extra rivets, bolts or layered frame parts not present in the sprite."
+  ],
+  "faces": {
+    "coppermine:block/crusher_drive_plate_active": {
+      "part": "north",
+      "direction": "the full front face of the drive plate, including the centered rotation-arrow emblem"
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "c38bd9eadfb5f9c239f8a81d4198ddd9825062b2971b991f04eb06a7081b726a",
+    "suggested_materials": [
+      "darkened copper"
+    ],
+    "generated": {
+      "family": "da35141abd735555f698d6fca75fff7fe2615fcd730cae3d5114a3c84e6b8473",
+      "materials": "0ec4080f03d9d23529f6dc63feba490b0161716198c1e41f7e0d8f7cc59f5e5f",
+      "identity": "5465add53e4698c95520030bc1719462d5afee6c8f2bd9538f7cfaac2d09a9b2",
+      "art_direction": "721a095dbb8f9f6750b57a020ff304c6f7f5e050e2fda094f130621c2dfbf7a4",
+      "preserve": "db309afe060b55f9fd7949705842fdc06dbe9122f914a0223a3580014c2d7b47",
+      "avoid": "7098dfc7b349bdc2896b6cc99442824765ab9e9c749bb670775c0e0cbba1f9bd",
+      "faces": "06fd3c4c71539051ad8ea146d8b4e201c840cb540875d59a875f97324cdf35ed",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

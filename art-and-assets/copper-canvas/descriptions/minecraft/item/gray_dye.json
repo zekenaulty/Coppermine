@@ -1,0 +1,56 @@
+{
+  "asset": "minecraft:item/gray_dye",
+  "name": "Gray Dye",
+  "family": "items.materials",
+  "materials": [
+    "stone"
+  ],
+  "identity": "A small pile of gray dye powder as an inventory item, shown as a compact irregular mound with no container or handle. It sits centered in the square sprite and reads as a loose mineral pigment rather than a solid object.",
+  "art_direction": {
+    "composition": "Paint it as a low, chunky heap with soft broken edges and a few stepped facets, keeping the silhouette compact and slightly wider than tall. Use a simple central mass with minor irregular lumps so it reads clearly at small scale.",
+    "palette": "Muted neutral greys from pale cool gray to mid gray, with slightly darker undershadows and a few lighter chips on the top planes.",
+    "details": "The surface should feel like fine pigment compressed into a powdery clump, with blocky pixel facets instead of smooth shading. Keep the sprite plain and readable, with only subtle tonal variation and no sparkle, labels, or added props.",
+    "character": "Dry, utilitarian, and unglamorous, like a workshop material ready for crafting. It should feel dense enough to handle yet still unmistakably powdered.",
+    "silhouette": "Preserve the squat, uneven mound shape with a broad top and small downward taper.",
+    "readability": "Keep the center slightly lighter than the edges so the item pops against any background."
+  },
+  "preserve": [
+    "A single centered dye pile with no extra parts.",
+    "The irregular low mound silhouette and compact scale.",
+    "Gray coloration and powder-like appearance."
+  ],
+  "avoid": [
+    "Glass-like shine or crystalline facets.",
+    "Any bottle, sack, cup, or other container.",
+    "Text, symbols, or decorative markings."
+  ],
+  "faces": {
+    "minecraft:item/gray_dye": {
+      "part": "inventory icon",
+      "direction": "A compact gray powder mound with uneven blocky edges, a slightly lighter top, and darker shadowing under the lower lip; it shows no opening, hardware, or separate parts."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "beaa14f7548eb39a88d1d9e1aa74f434d520cbd637cacf7e2178cf2e34cc9878",
+    "suggested_materials": [
+      "chalk dust"
+    ],
+    "generated": {
+      "family": "e88d53dd0f2c744db39f1e1f78b4f431256ef1acdae1b6a531a5ed8beca21e29",
+      "materials": "055ef6a5030cff1d5ab2e6a20bebad1cbc2e59179318e9d5b78d9f1140ac1360",
+      "identity": "597c39322a6c89a11be1e1ff55c9990755cf2ca05aa67b9385f30d48d2db7b02",
+      "art_direction": "8ff64aa506d63b7fca532db654c3e7c896b25dd9b7baa7a893571826d7da2fcf",
+      "preserve": "6a24a2ce74bec5d5e632e3767c7bbbba669e82cbb4b032f9c5a63f21727ca355",
+      "avoid": "dc8bda6b232c78204dd9199e3cd78fec1d66edde3a000a34744a4b34132909a4",
+      "faces": "469cd886934a5d020f1232a6bdf2917b2f4f4026adba900ec53a3380a278c986",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

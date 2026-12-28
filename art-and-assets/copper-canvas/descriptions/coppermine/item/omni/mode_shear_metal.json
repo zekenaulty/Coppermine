@@ -1,0 +1,59 @@
+{
+  "asset": "coppermine:item/omni/mode_shear_metal",
+  "name": "Mode Shear Metal",
+  "family": "items.materials",
+  "materials": [
+    "copper"
+  ],
+  "identity": "A single inventory icon for a mode-shear metal part, shown as one plain cutout sprite with transparency around it. It reads as a compact metal component rather than a tool, with no openings, handle, or moving subparts visible.",
+  "art_direction": {
+    "composition": "Paint it as a simple, centered metal emblem with a clean silhouette and broad flat areas, using the pack’s crisp comic contours and restrained contact shading. Keep the form self-contained and readable at small size, with no added hardware or internal detail beyond the object itself.",
+    "palette": "Use bright salmon-copper tones with warm peach highlights and a few deeper copper shadows, plus tiny turquoise verdigris hints in recesses if any are needed. Let the surrounding transparency stay empty and untouched.",
+    "details": "The sprite area is fully transparent in the source, so the design should preserve a very clear isolated shape with no background field or framing. Any shading should be minimal and local, treating the object as a single solid metal piece.",
+    "character": "Give it a precise, workshop-made feel: clean, compact, and slightly refined rather than rough or ornamental. It should feel like a functional copper mechanism token in a clockwork world.",
+    "silhouette": "Keep the outline simple and instantly legible at inventory scale, with no stray spikes or dangling elements.",
+    "surface_treatment": "Use polished wear on the most touched edges and darker copper in sheltered recesses, but avoid heavy weathering."
+  },
+  "preserve": [
+    "Single isolated inventory sprite with transparency around all sides.",
+    "One compact metal object only, with no extra parts, ports, handles, or openings.",
+    "Recognisable as a metal mode-shear component at a glance."
+  ],
+  "avoid": [
+    "Background fills, borders, labels, or scene elements.",
+    "Any glass, wood, stone, cloth, or mechanical subassemblies not implied by the sprite.",
+    "Complex cutouts, multiple separate pieces, or visible internal cavities."
+  ],
+  "faces": {
+    "coppermine:item/omni/mode_shear_metal": {
+      "part": "the entire inventory sprite silhouette",
+      "direction": "all views combined as one cutout icon; paint the whole compact metal piece as a single copper component with any subtle bevels, wear, and shadow shapes contained inside its outline"
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The source image is blank/fully transparent, so the exact silhouette is not observable.",
+    "No face layout or part arrangement can be inferred from the provided sprite."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "cd62fb5e4b4a195f0bd29c4023f99213a1aa42965afe920c6f04f093538357c8",
+    "suggested_materials": [
+      "copper_alloy"
+    ],
+    "generated": {
+      "family": "e88d53dd0f2c744db39f1e1f78b4f431256ef1acdae1b6a531a5ed8beca21e29",
+      "materials": "82ebc6ebc158ec3750ae434f3e5405d72f48ab4f25f5648e33bd646acd54bc2e",
+      "identity": "ed78fec8deda511cfd98d15bce46a689e4281a3af72b20d33ded685ba6ed6e4e",
+      "art_direction": "b269152720b47ba247530348672f6f249e64f26c41644f7d9c2a7c7d43d08d3b",
+      "preserve": "fd91f2279241ea7da0f43ed72aedee7a7653dede8ce4c9a97f6c741fd12436f0",
+      "avoid": "f6a853b3488ece0ab990e27de278b311aa52f91b530fedace3457004bfb7826d",
+      "faces": "c0082662c7a6ab720b108e5ee8a7f90a49ad9df6252753ab5e99c9c1e82ca62d",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4faa3042583501ffc57776decfec37e3769798434cf4505507c04f73df90312c"
+    }
+  }
+}

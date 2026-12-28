@@ -29,14 +29,19 @@ public final class StationExplorerEdit {
     private Result received;
 
     public enum Verdict { APPLIED, STALE, DENIED, BUSY }
+    public enum Field { TO, FROM, PRIORITY }
 
-    public record Apply(int menuId, long view, int node, int rule, boolean extracting, int channel)
+    public record Apply(int menuId, long view, int node, int rule, Field field, int value)
             implements CustomPacketPayload {
         static final Type<Apply> TYPE = new Type<>(Copperline.id("station_channel"));
         static final StreamCodec<RegistryFriendlyByteBuf, Apply> CODEC = StreamCodec.of(
-                (b, a) -> b.writeVarInt(a.menuId).writeLong(a.view).writeByte(a.node).writeByte(a.rule)
-                        .writeBoolean(a.extracting).writeByte(a.channel),
-                b -> new Apply(b.readVarInt(), b.readLong(), b.readByte(), b.readByte(), b.readBoolean(), b.readByte()));
+                (b, a) -> {
+                    if (a.value != (byte)a.value) throw new IllegalArgumentException("Invalid station edit value");
+                    b.writeVarInt(a.menuId).writeLong(a.view).writeByte(a.node).writeByte(a.rule);
+                    b.writeEnum(a.field);
+                    b.writeByte(a.value);
+                },
+                b -> new Apply(b.readVarInt(), b.readLong(), b.readByte(), b.readByte(), b.readEnum(Field.class), b.readByte()));
         @Override public Type<Apply> type() { return TYPE; }
 
         static void handle(Apply a, IPayloadContext ctx) {
@@ -152,7 +157,7 @@ public final class StationExplorerEdit {
         return new View(result, path, identities, level.getGameTime() + 60);
     }
 
-    // A hardware selection takes over from channel editing. Returning to Explorer discards it.
+    // A hardware selection takes over from rule editing. Returning to Explorer discards it.
     View takeForUpgrades(long cursor, long now) {
         if (current == null || cursor == 0 || cursor != current.snapshot.cursor() || now > current.expires)
             return null;
@@ -208,7 +213,7 @@ public final class StationExplorerEdit {
         return snapshot;
     }
 
-    // A draft consumes the same edit right as a direct channel change.
+    // A clipboard draft consumes the same edit right as a direct change.
     View take(long token) {
         if (current == null || activeEdit == 0 || activeEdit != token) return null;
         cancelEdit();
@@ -250,14 +255,21 @@ public final class StationExplorerEdit {
     Verdict apply(ServerPlayer player, ProjectTableMenu menu, Apply a, Predicate<BlockPos> tracked) {
         var view = take(a.view);
         if (view == null) return Verdict.STALE;
-        if (menu.containerId != a.menuId || !view.snapshot.canEdit(a.node, a.rule)
-                || a.channel < 0 || a.channel > 15) return Verdict.DENIED;
+        if (menu.containerId != a.menuId || !view.snapshot.canEdit(a.node, a.rule)) return Verdict.DENIED;
         var rule = view.snapshot.scene().nodes().get(a.node).rules().get(a.rule);
-        int old = a.extracting ? rule.extract() : rule.insert();
-        if (old < 0 || old == a.channel) return Verdict.DENIED;
+        boolean valid = switch (a.field) {
+            case PRIORITY -> rule.insert() >= 0 && a.value >= ConduitPort.MIN_PRIORITY
+                    && a.value <= ConduitPort.MAX_PRIORITY && a.value != rule.priority();
+            case TO, FROM -> {
+                int old = a.field == Field.FROM ? rule.extract() : rule.insert();
+                yield old >= 0 && a.value >= 0 && a.value <= 15 && old != a.value;
+            }
+        };
+        if (!valid) return Verdict.DENIED;
         var target = resolve(player, menu, view, a.node, a.rule, view.expires, tracked);
         if (target.refusal != null) return target.refusal;
-        ConduitMenu.setChannel(target.port, a.extracting, a.channel);
+        if (a.field == Field.PRIORITY) target.port.priority = a.value;
+        else ConduitMenu.setChannel(target.port, a.field == Field.FROM, a.value);
         target.conduit.portsChanged();
         return Verdict.APPLIED;
     }

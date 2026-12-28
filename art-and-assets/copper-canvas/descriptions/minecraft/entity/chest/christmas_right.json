@@ -1,0 +1,60 @@
+{
+  "asset": "minecraft:entity/chest/christmas_right",
+  "name": "Christmas Right",
+  "family": "architecture.models",
+  "materials": [
+    "gold",
+    "stained_timber"
+  ],
+  "identity": "A right-half Christmas chest skin: the upper lid, small red lock, and lower chest body for the chest's right-facing variant. The silhouette stays a two-part chest with the lid above the base and the tiny lock fixed on the front edge near the right side.",
+  "art_direction": {
+    "composition": "Paint the chest as a compact wooden holiday chest with dark evergreen panels and a separate lid/body split. Keep the right-side orientation, the lid seam, and the small front lock exactly where they read in the sprite.",
+    "palette": "Deep pine greens and near-black forest shadows, with a few lighter olive highlights and a bright festive red lock accent.",
+    "details": "Use broad blocky shadow shapes and crisp inked edges to suggest carved planks and the lid’s bevel without adding new hardware. Keep the finish hand-painted and slightly worn, with quiet wood grain and only modest festive brightness.",
+    "character": "Sturdy, gift-like, and a little ceremonial, as if trimmed for winter storage rather than everyday use.",
+    "surface_treatment": "Let the green wood read as painted timber with subtle grain showing through the darker areas and faint lighter facets on raised edges.",
+    "lock": "Make the lock a small, vivid red metal fitting that stays compact and centered on the chest's front edge without spreading onto other parts."
+  },
+  "preserve": [
+    "Upper lid above the lower body.",
+    "Small lock fixed near the right-front edge.",
+    "Right-half chest orientation and the overall chest silhouette.",
+    "Clear separation between lid and base, with no extra openings or fittings."
+  ],
+  "avoid": [
+    "Extra hinges, straps, handles, or keyholes not shown in the sprite.",
+    "Changing the chest into a single block or adding perspective.",
+    "Decorative patterns that repeat across the whole surface."
+  ],
+  "faces": {
+    "minecraft:entity/chest/christmas_right": {
+      "part": "lid",
+      "direction": "The lid shows dark evergreen wooden panels with a slightly lighter olive top plane, a narrow lighter seam at the front edge, and deeper forest shadow under the overhang. By part: lid: The lid is the upper chest half, painted as dark green timber with a lifted front edge and a slightly lighter top plane; lock: The lock is the small front clasp, painted as a compact red metal fitting with a bright face and darker recess; bottom: The bottom is the lower chest body, painted as the broad green wooden base with darker side and front faces."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The exact wood species is stylized; treat it as painted timber rather than a literal plank type."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "64dfb634096b21ac0c44c00b84811e2d8ecda6e4975ef33e9988a8c1a5708ea7",
+    "suggested_materials": [
+      "painted_wood"
+    ],
+    "generated": {
+      "family": "ce3c7fe53f8ce5a9de11a0c8a7cecc39a27d88fd447c072d6413db182e3b8857",
+      "materials": "436cb5d0823415b058e05d03388a5d2a7fc666194ddd1f99f9154df690946579",
+      "identity": "260aa5293fa89f35863561773a3949e2151d2097aa58b64aab4535693b258e98",
+      "art_direction": "9114644b5bc0875d85754e27d8a5facb3a177aae49de66f22d71a14a69d35721",
+      "preserve": "11c44a8b1c4e330736a1791b3282b891307d4067741f5270acd9aec69b4f75eb",
+      "avoid": "4dc919bc094e85f1f7c2858c77fd966618a3c788491d9bfc721935b64ac3b734",
+      "faces": "6bab77b7871718866f25d706b954e940b996fcb3c3d0109cfe4a9784f33351b1",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "8a636d2a865b28c859979e27ab453cc71aa702401fae28c01fc3a3b9dd27969a"
+    }
+  }
+}

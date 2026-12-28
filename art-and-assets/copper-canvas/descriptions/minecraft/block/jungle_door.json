@@ -1,0 +1,67 @@
+{
+  "asset": "minecraft:block/jungle_door",
+  "name": "Jungle Door",
+  "family": "architecture.doors",
+  "materials": [
+    "honey_oak",
+    "forged_iron"
+  ],
+  "identity": "A two-block jungle wooden door with a central vertical seam, plain plank faces, and a narrow metal handle and hinge hardware on the side edge. The upper half has a small barred cut-out window near the top center, while the lower half is solid boards.",
+  "art_direction": {
+    "composition": "Paint it as a sturdy tropical plank door with broad vertical boards, darker join lines, and the upper panel reading lighter around its inset window. Keep the silhouette flat and readable, with the window, edge hardware, and panel breaks exactly where the original places them.",
+    "palette": "Warm brown jungle wood with honey and chestnut variation, plus restrained dark graphite iron accents and small pale worn highlights on edges. The window opening should sit in a softer mid-brown frame so it reads clearly without adding extra ornament.",
+    "details": "Use long vertical grain and a few blocky board divisions, with heavier ink at overlaps and around the seam between the door halves. The iron latch/hinge detail is small and dark, and the top texture should preserve the cut-out window shape with transparent voids.",
+    "character": "Weathered but well-kept, like a practical tropical workshop door built from dense timber. It should feel handmade and solid rather than ornate.",
+    "surface_treatment": "Keep the wood face mostly quiet, using only a few stronger grain strokes and panel edges so the door stays legible at game distance.",
+    "window_treatment": "Paint the upper opening as a simple barred cut-out with dark interior voids and no glass, letting the surrounding boards frame it cleanly."
+  },
+  "preserve": [
+    "Two stacked door halves with matching vertical plank orientation.",
+    "Upper half includes the small centered opening near the top; lower half stays solid.",
+    "Handle/hinge hardware remains on the side edge where the original shows it.",
+    "Flat front-on door silhouette with no added studs, panels, or extra openings."
+  ],
+  "avoid": [
+    "No new windows, peepholes, latches, straps, or carvings beyond the original layout.",
+    "No perspective, bevelled 3D rendering, or decorative border frames.",
+    "No added glass panes or glowing elements in the opening."
+  ],
+  "faces": {
+    "minecraft:block/jungle_door_bottom": {
+      "part": "lower door half",
+      "direction": "A solid field of vertical honey-oak boards with darker seams, a central panel break, and a small dark iron fitting peeking at the side edge.",
+      "linked": "minecraft:block/jungle_door_top"
+    },
+    "minecraft:block/jungle_door_top": {
+      "part": "upper door half",
+      "direction": "Vertical wood boards continue around a centered barred opening near the top, with lighter wood framing the cut-out and a small side-edge iron fitting."
+    },
+    "minecraft:item/jungle_door": {
+      "part": "inventory icon",
+      "direction": "A flat front-on door icon showing the same warm plank face, the upper cut-out window, and a narrow dark side-edge hardware strip on one side."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The exact iron hardware shape is small and partially obscured, so keep it minimal and close to the original silhouette."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "cc3b025b18b0afa63992294c385aaaf63902a6e17ac7e7ac425f7f292aa9ad75",
+    "suggested_materials": [],
+    "generated": {
+      "family": "4ee92eea3ddf485778edf1ce562c585b4af38114afdbc3ef1c8fa80cc8d98868",
+      "materials": "367af44cb9404f41c0a1940bc98372f3b5b7425f1174b9fa03313553f4ffc07b",
+      "identity": "5a3cd24a379968c7a4b91e0d591c8b302977cd5786d7a98752671f5afd18d1ab",
+      "art_direction": "dcc288e4d749c621a4daabbbc80af0a91ddb895f24fb9ef9bc0f3434071d0b75",
+      "preserve": "0c4ac0def15ef1af49fa9e98c53dd135e1b4a8b83a9cc95c5a30f3c9dfb903e3",
+      "avoid": "986a9d5c513e709ed613e2bba9c898b060aeb66d327b66b93913f1337e775d37",
+      "faces": "9fe7f6807df0d95932c7fb3295ec7a25ba09020e38feec7a2c988ea94851d11c",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "c3cf0ce2df9a3df325a1fe5295082ca4ed7bd0946b0901de5132929a49590b99"
+    }
+  }
+}

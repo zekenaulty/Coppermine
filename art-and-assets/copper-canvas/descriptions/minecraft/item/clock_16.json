@@ -1,0 +1,57 @@
+{
+  "asset": "minecraft:item/clock_16",
+  "name": "Clock 16",
+  "family": "items.goods",
+  "materials": [
+    "gold",
+    "brass",
+    "iron"
+  ],
+  "identity": "A round pocket clock face with a bright brass rim and a blue-and-gold dial, shown as a single inventory icon with transparent background.",
+  "art_direction": {
+    "composition": "Keep the compact circular medallion silhouette, with the outer ring framing the dial and the dark central hand cluster slightly left of center. The face should read as a flat mechanical timepiece, not a full case or a hanging clock.",
+    "palette": "Warm gold and brass around the edge, deep blue for the upper dial, with a dark graphite core and bright sunlit yellow in the lower half.",
+    "details": "Use chunky comic shadows to separate the rim, dial, and hand shapes, while preserving the simple readable clock symbol. The glow is painted as colored highlights on the dial only, not as a light source or halo.",
+    "character": "A finely made mechanical instrument with a cheerful, antique brass warmth and a slightly enchanted blue face.",
+    "readability": "Preserve the clear circular clock icon and the distinct pointer cluster so the item is instantly recognizable at inventory scale.",
+    "surface": "Give the brass rim polished worn edges and slightly darker protected corners, with subtle hand-painted variation across the dial."
+  },
+  "preserve": [
+    "Circular clock medallion silhouette.",
+    "Brass outer ring around the entire face.",
+    "Blue upper dial area and bright yellow lower dial area.",
+    "Dark central pointer cluster slightly left of center."
+  ],
+  "avoid": [
+    "Turning it into a framed wall clock or a full hanging clock case.",
+    "Adding numbers, ticks, gears, straps, chains, or any new openings.",
+    "Making the face symmetrical if that would lose the original pointer placement."
+  ],
+  "faces": {
+    "minecraft:item/clock_16": {
+      "part": "inventory icon body",
+      "direction": "A round brass-rimmed clock face with a blue upper half, yellow lower half, and a dark central hand cluster slightly left of center; it is a solid icon with no openings or see-through parts."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "d2863262c61af42edc0bed7a157c830a88b06657c95116d89fdec5d832b716a5",
+    "suggested_materials": [],
+    "generated": {
+      "family": "8142ae713c28a08935652aaa62d5eb50946115cd67cc060f8a40bb7a3c0d728c",
+      "materials": "03d2e830871752aca5da90d80ae2320e49acb8c43e0c1a959bc8d356242a8941",
+      "identity": "12e86ed9771d9e8bdaa3c82d8889d4e70cdfb6587fe79f7969b4f3145d5a61ce",
+      "art_direction": "f6ddca7b9ff7cfd017f45c0b37f5437f717b633df14b4a488fcd9ee37bc13b83",
+      "preserve": "4ee2100f171c050aff547e8fa2f206cac4331cf320d7aeaaba248403f2202689",
+      "avoid": "d0133458462b0f305194321ca7c89f51c0de0e49ab5a3899be350c2298c9ac69",
+      "faces": "7edc5dd7a7a2776d0d82d43e0994dad1e2c3063b57963e5181719c4d86ebcb27",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

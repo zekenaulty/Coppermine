@@ -1,0 +1,54 @@
+{
+  "asset": "minecraft:block/lily_pad",
+  "name": "Lily Pad",
+  "family": "flora.plants",
+  "materials": [
+    "foliage"
+  ],
+  "identity": "A small flat lily pad floating on water, with a rounded irregular outline and a shallow notch/open center shape that makes it read as a leaf from above. It has no stem, rim, or extra hardware; the whole sprite is one cut-out plant surface.",
+  "art_direction": {
+    "composition": "Paint as a single broad leaf with a slightly uneven oval silhouette, split into two higher side lobes and a lower central bulge. Keep the interior simple and softly faceted, with a few lighter patches to suggest natural variation across the leaf.",
+    "palette": "Muted pond-green to grey-green with a cooler shadowed underside and a few pale highlights; keep it calm and matte, suited to a water plant. The colour should feel biome-tinted rather than decorative.",
+    "details": "Use chunky, clean leaf planes and darken the overlaps and inner notches so the pad reads crisply at a glance. Keep the shading minimal and organic, with no veins drawn as hard lines.",
+    "character": "Quiet, buoyant, and natural, like a tough little leaf resting low on still water.",
+    "edge_treatment": "Let the outer contour stay jagged only where the original silhouette breaks, but avoid adding serration or veins that would imply a different plant.",
+    "surface_paint": "Use soft tonal patches and hand-painted variation rather than patterning, so the pad feels alive without becoming decorative."
+  },
+  "preserve": [
+    "Single lily pad leaf seen from above.",
+    "Asymmetrical rounded silhouette with two upper lobes and a lower center mass.",
+    "Transparent background with the leaf isolated.",
+    "No stem, flower, or attached float hardware."
+  ],
+  "avoid": [
+    "Do not turn it into a lotus flower, broad reed leaf, or a pad with visible veins.",
+    "Do not add water ripples, shadows beyond the sprite, or any border frame."
+  ],
+  "faces": {
+    "minecraft:block/lily_pad": {
+      "part": "entire pad",
+      "direction": "A single cut-out leaf body fills the atlas square, with a broad irregular green shape and small tonal patches that read as one floating plant surface."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "4bc0f2f597153a0d39d0cc86b1fe2d38bb5a6a5fed9f6ec842345c57b892109b",
+    "suggested_materials": [],
+    "generated": {
+      "family": "f617b09d96a69b974775be3dbff4764fd6d54f7767c4fa8844dab519b1f83f4d",
+      "materials": "3076deba36708a4efa1601fe6b49466921b336d40ebcf2218c8b864a354719a3",
+      "identity": "58bea55673b9b463f85dc1c6a247ddc749108e30514f5cc402f0482ad7a5c8e9",
+      "art_direction": "5ed28627ce5e8c8182ad42068397c4bae1376006ba22a70bf78dd76fdc4c69f0",
+      "preserve": "c87468ab18907f9334ba24f9e0488358db325606b6e22e31a33084895a5bde97",
+      "avoid": "3277981ea82b43e875b9f10ba65395c6deff90ab949abeff1d2192670ee60da8",
+      "faces": "77ed62f01122b20b4a7cbc3586db9a6b54ab12ec284d54a7498d3624c22fe829",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

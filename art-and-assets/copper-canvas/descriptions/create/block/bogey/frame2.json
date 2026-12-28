@@ -1,0 +1,62 @@
+{
+  "asset": "create:block/bogey/frame2",
+  "name": "Frame2",
+  "family": "machinery.create",
+  "materials": [
+    "andesite_alloy",
+    "brass",
+    "iron",
+    "copper"
+  ],
+  "identity": "A compact mechanical bogey frame plate with a dark square body, a vertical pale central brace, and a small three-bar detail on the right. It reads as a single industrial carriage component with a dark circular mount at the lower left and a secondary bracket-like corner at the lower right.",
+  "art_direction": {
+    "composition": "Keep the blocky 32x32 layout: a broad dark plate base, a bright vertical center strip, a compact right-side three-segment marking, and small metal corner fittings. Preserve the visible empty cutout areas and the strong contrast between the central brace and the surrounding body.",
+    "palette": "Dark graphite and charcoal body metal with pale grey alloy accents, muted brass highlights, and a few warm copper-toned notes. Use restrained illumination and crisp edge wear so the bright center element stands out against the heavier frame.",
+    "details": "Paint the main body as layered worked metal with subtle chamfers and worn contact edges, then make the middle bar a pale alloy strip with a warm highlight down its length. The right-hand detail should stay as three short horizontal metal bars, while the lower-left circle remains a dark mechanical opening or socket shape.",
+    "character": "Solid, practical, and slightly heavy, like a well-used drivetrain part from a hand-built clockwork machine. The finish should feel precise but weathered, with polished touch points and soot-dark recesses.",
+    "surface_finish": "Use dark oiling in sheltered seams and brighter rub marks on exposed edges.",
+    "readability": "Keep the central vertical brace and right-side three-bar marking clearly separated from the body mass."
+  },
+  "preserve": [
+    "Single square mechanical frame silhouette.",
+    "Vertical light-colored center brace.",
+    "Three short horizontal bars on the right side.",
+    "Dark circular mount/opening at lower left.",
+    "Small bracket-like fitting at lower right.",
+    "No new ports, holes, or moving parts beyond those shown."
+  ],
+  "avoid": [
+    "Adding extra vents, rivets, or attachments not present in the sprite.",
+    "Turning the central brace into a window, gauge, or glowing core.",
+    "Soft organic shaping or ornate decoration."
+  ],
+  "faces": {
+    "create:block/bogey/frame2": {
+      "part": "The whole atlas sprite for the frame piece",
+      "direction": "Front-facing 2D texture showing the square body, the central vertical brace, the right-side three-bar marking, and the lower corner fittings as flat mechanical surfaces."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The lower-right dark detail may be a clipped bracket or recessed connector; keep it compact and ambiguous rather than explicit."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "5c949a1c71d5f5dc936afe4ae2bfda1ec0c55b54b32f7ed8fb99d87868dccb49",
+    "suggested_materials": [],
+    "generated": {
+      "family": "61fc734af76956d332587ffa16d1e4a9541cfec0fa2f5eff9505e5b03370f584",
+      "materials": "126b0b832bb8478e5b1160464d84bbb74f7e5b96f0deb621d93771cd7422e98a",
+      "identity": "6bebf9478e2fb0ac3966a8a55217d88695f046f682282632fb38d32951575a26",
+      "art_direction": "9c07de0340e6be4e4881ff3f2bb164d57f7dc82ed6cfb0f6e9ecc5c6efa624f3",
+      "preserve": "c1378ee512c08c6256341ad50b34021cf2ac8b70e1ac547be68c119aeb428038",
+      "avoid": "b145a4f24b4888a78800cb06be1c93d6f720f0113716ed2fc1169e509a1b94c9",
+      "faces": "1c99827f99c0871487ea4c99468ee1160f9ccd629938e7985e4f33c53d984244",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "e9495829af9e3f008fe55ef7e154897a389285ae1c467b882ce3a9d716aae60a"
+    }
+  }
+}

@@ -1,0 +1,59 @@
+{
+  "asset": "minecraft:item/minecart",
+  "name": "Minecart",
+  "family": "items.goods",
+  "materials": [
+    "iron",
+    "andesite_alloy"
+  ],
+  "identity": "A single empty minecart seen in inventory, front-facing and slightly low, with an open-top basin, squared side walls, small end posts, and a dark central undercarriage. Its silhouette must stay compact and wagon-like, with the open interior and the two brighter inner side panels clearly readable.",
+  "art_direction": {
+    "composition": "Keep the cart as a chunky hand-built metal vessel with a dark rolled frame and lighter worn inner panels. Use crisp chamfers, rivets, and contact wear to suggest a practical clockwork rail cart without adding any new parts.",
+    "palette": "Cool graphite iron, pale grey alloy, and a few brighter worn edges, with soft charcoal shadows and minimal warm tint. The interior should read slightly lighter than the outer shell so the open basin stays legible.",
+    "details": "Emphasize the thick rim, the inward-sloping sides, and the dark central base that visually anchors the cart. Paint the wheel area as compact shadowed mass beneath the body rather than separate visible wheels.",
+    "character": "A sturdy frontier workshop cart, utilitarian and slightly rugged, with a precise mechanical feel and heavy service wear. It should look built for hauling ore and tools through a clockwork world.",
+    "surface_treatment": "Use broad matte planes broken by a few scratched highlights and edge wear where hands and rails would rub.",
+    "shadow_language": "Group the underside and inner recesses into two or three strong shadow shapes, leaving the top rim cleaner and brighter."
+  },
+  "preserve": [
+    "Empty minecart form with open top",
+    "Front-facing inventory silhouette",
+    "Dark undercarriage mass beneath the body",
+    "Brighter inner side panels flanking the opening",
+    "Compact, low wagon proportions"
+  ],
+  "avoid": [
+    "Adding a canopy, cargo, or visible wheels outside the original silhouette",
+    "Introducing doors, hinges, lamps, or other fittings not present on the minecart",
+    "Making it look like a fully enclosed box or a different vehicle"
+  ],
+  "faces": {
+    "minecraft:item/minecart": {
+      "part": "inventory icon body",
+      "direction": "A compact open-topped iron cart shell with a broad upper rim, slanted side walls, bright inner side panels, and a darker base tucked underneath."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "c669364f074285583f4e0b6b558f5196e2236485039fb07484d4451e5fcd568d",
+    "suggested_materials": [
+      "wrought_iron"
+    ],
+    "generated": {
+      "family": "61fc734af76956d332587ffa16d1e4a9541cfec0fa2f5eff9505e5b03370f584",
+      "materials": "532011347486758a892b74f17f00dddc2c4f1b1d62e70d1899d34f61bfa848d5",
+      "identity": "b24838b18d849657a855594d7f278b353464f51ff7d788949ca11ef5bcc8657f",
+      "art_direction": "dc66d9a79101d2262e0e023feec99005e6291628e55969d14fc21612a278456e",
+      "preserve": "280e2b4d7dd5666c8422367ded224476e8a5bfb7ef4a56db68fd920062ad5ab3",
+      "avoid": "0df5a5e375df6bb57b8517fc7a4adbe05914f46f3f047ca7df86f243506a19f1",
+      "faces": "96c83b4819715b6035fded2cc743ff738702035b04a6227242cb2c8ac80c6cfd",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

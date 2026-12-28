@@ -1,0 +1,59 @@
+{
+  "asset": "coppermine:item/omni/mode_path_fixed",
+  "name": "Mode Path Fixed",
+  "family": "items.goods",
+  "materials": [
+    "glass",
+    "iron"
+  ],
+  "identity": "A tiny fixed mode-path glyph: a small square-cornered marker sitting near the upper-right of an otherwise empty transparent canvas. It reads as a compact interface token with no moving parts, openings, or body beyond the little block cluster.",
+  "art_direction": {
+    "composition": "Keep the sprite mostly empty and transparent, with only the small upper-right cluster painted as a crisp geometric emblem. Shape it as a neat two-part tile-like mark with a pale lit face, a cool cyan tint on one side, and a darker grey anchor edge.",
+    "palette": "Use bright magenta transparency as the empty background in the source layout, but the art itself should resolve to pale white, icy cyan, and muted grey with a restrained metallic accent. The mark should feel clean and high-contrast, like a tiny UI sigil.",
+    "details": "Paint the cluster as a sharp little stepped block: a light square cap, a cyan lower-left facet, and a darker grey right edge. Keep the rest of the sprite blank so the icon stays instantly readable at inventory scale.",
+    "character": "Precise, minimal, and technical, like a small control indicator stamped into a machine interface.",
+    "placement": "Hold the emblem in the upper-right corner with generous empty space around it.",
+    "finish": "Use crisp edges and very small shaded facets rather than any soft glow or texture noise."
+  },
+  "preserve": [
+    "A single small cluster in the upper-right of the 16x16 sprite.",
+    "Large transparent empty area across the rest of the canvas.",
+    "Compact square-like silhouette with a pale top, cyan-tinted lower-left, and darker grey right edge."
+  ],
+  "avoid": [
+    "Adding any extra symbols, text, border, or frame.",
+    "Turning it into a full object, panel, or button with hardware.",
+    "Spreading detail across the whole canvas."
+  ],
+  "faces": {
+    "coppermine:item/omni/mode_path_fixed": {
+      "part": "the entire icon sprite",
+      "direction": "front view"
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The original sprite is so minimal that its exact in-world function is unclear; it appears to be a generic mode/path indicator rather than a physical item."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "6f3c19e346dbad01c320ac89dcce2db34c2062d496bbaf36bd526ef5091ba32c",
+    "suggested_materials": [
+      "glow"
+    ],
+    "generated": {
+      "family": "8142ae713c28a08935652aaa62d5eb50946115cd67cc060f8a40bb7a3c0d728c",
+      "materials": "55ac163551986816adfbf754cc65e983b241014c5789429bf40a58de3bf44809",
+      "identity": "a6009e49fbf1cbdbf0741a69a7b0b5dd20e137ae544a8d385bb68c703e523c0e",
+      "art_direction": "e282bf27744209116df0353bc116e7bd582cb1e06609857ab1a821c2922ce7c0",
+      "preserve": "fcd791d4e74779c3e0a38e3c5ff496c4f94185defac25becf3d37b61bc006d66",
+      "avoid": "492e615d177703d5205382b6e0964ce26588adec7d199392069ed26fd4c80fb3",
+      "faces": "88ae2b5d8c20b46308cd7de2420ab05f6c10ed523c6d9352cd0c0488279a2b17",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "83b13cc75ef9314a143a3d0f69de70486879d770e35a899e0ac069c8010832b7"
+    }
+  }
+}

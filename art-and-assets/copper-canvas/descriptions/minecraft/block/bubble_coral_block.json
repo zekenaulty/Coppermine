@@ -1,0 +1,56 @@
+{
+  "asset": "minecraft:block/bubble_coral_block",
+  "name": "Bubble Coral Block",
+  "family": "flora.blocks",
+  "materials": [
+    "organic"
+  ],
+  "identity": "A single full block of bubble coral, shown as a dense living coral mass with no openings, frame, or separate parts. Its silhouette is the full cube and the texture reads as a continuous organic surface on every face.",
+  "art_direction": {
+    "composition": "Build the block from clustered coral lobes that interlock tightly across the face, with no visible gaps or stems. Keep the surface evenly packed and blocky, so it still reads as a solid cube at a glance.",
+    "palette": "Vivid magenta and hot pink with a few deeper violet shadows and brighter pink highlights, all kept luminous and saturated.",
+    "details": "Use irregular rounded coral pads and chunky branching bulges arranged in a repeating but non-motif pattern. Let the shading form broad, soft-edged patches between the lobes rather than a hard grid, preserving the living reef feel.",
+    "character": "Energetic and bioluminescent, like a glowing reef fragment frozen into voxel form.",
+    "surface_rhythm": "Keep the texture busy but balanced, with alternating protruding lumps and softer receding pockets so the block feels organic rather than tiled.",
+    "lighting": "Use even illumination with only small local shadows tucked into the overlaps, avoiding any directional lighting or cast shadow."
+  },
+  "preserve": [
+    "A complete solid cube of coral with no openings or functional parts.",
+    "The dense clustered coral silhouette and fully filled surface on every face.",
+    "The object must remain clearly recognizable as bubble coral."
+  ],
+  "avoid": [
+    "Adding tubes, sockets, hinges, or any architectural details.",
+    "Making it look like a plant with stems, leaves, or flowers.",
+    "Introducing a background, frame, or separate border around the block."
+  ],
+  "faces": {
+    "minecraft:block/bubble_coral_block": {
+      "part": "whole block face",
+      "direction": "A tightly packed mosaic of rounded coral lobes and chunky buds, all in saturated pink-magenta with deeper purple interlocks and a few brighter highlights between protrusions; no opening or translucent part is shown."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "2b04b330d97fc9e16d784ee783224bc630f7bb56d1924fef3a9921893398607b",
+    "suggested_materials": [
+      "amethyst"
+    ],
+    "generated": {
+      "family": "f617b09d96a69b974775be3dbff4764fd6d54f7767c4fa8844dab519b1f83f4d",
+      "materials": "2ad15e2361d7e15e21eea0c46223c7ed112e77afa6196affed26e0d8bd363dc7",
+      "identity": "2fae60ba4b7bea1781589b196f86f8e46033a5cbe1fdb84817caa0118ccb3975",
+      "art_direction": "504137e5938aa9116843f6780da793171ad1fbfc41d47fb019a01b40a3c246c0",
+      "preserve": "55cc4b1c6f9ad03b8bac4fe6596eb4f04df29fd2022fa4bb088a212a7021351d",
+      "avoid": "0c68d0ab53b07d79de7a54a28e57d20133c3ac8bb3962b7291dbf2db9fcb9d6d",
+      "faces": "0f95ee5574939ccc2de511bdebe9bd4f1957c4d374b9e2ecf1be7b8f890d7fd4",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

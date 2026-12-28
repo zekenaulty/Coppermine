@@ -1,0 +1,54 @@
+{
+  "asset": "minecraft:block/redstone_dust_line0",
+  "name": "Redstone Dust Line0",
+  "family": "mechanisms.redstone",
+  "materials": [
+    "redstone"
+  ],
+  "identity": "A flat redstone dust line, shown as a thin continuous strip running straight through the block from one side to the opposite side with no branch or junction. It is a simple centered path with jagged pixel steps and clear empty space around it.",
+  "art_direction": {
+    "composition": "Paint it as a narrow, slightly irregular redstone trail that keeps a crisp straight-through silhouette. Use bold, readable segmentation and a few stepped bends within the line so it feels hand-painted yet mechanically clear.",
+    "palette": "Deep red mineral tones with bright scarlet highlights where the dust catches power, and darker maroon shading in the body. Keep the surrounding canvas fully transparent.",
+    "details": "The sprite is only the dust path itself, with no plate, socket, or background fill beyond the line. Make the line feel granular and powdered, with small broken edges and a subtle center ridge rather than a smooth tube.",
+    "character": "Spare, utilitarian, and vividly electrical, like a live circuit mark drafted with confident comic ink. It should read instantly at a glance as a redstone connection.",
+    "readability": "Preserve the straight line orientation and the simple uninterrupted connection across the tile.",
+    "surface": "Suggest powdery redstone with tiny clumps and a slight glow at the brightest reds, but no halo outside the sprite."
+  },
+  "preserve": [
+    "A single redstone dust line crossing the tile straight through.",
+    "Transparent empty space around the line.",
+    "The centered, narrow silhouette with stepped pixel irregularity."
+  ],
+  "avoid": [
+    "Any branching, crossroads, or corner turn.",
+    "Any added plate, frame, arrow, connector nub, or surrounding block material.",
+    "Any background color or halo beyond the dust itself."
+  ],
+  "faces": {
+    "minecraft:block/redstone_dust_line0": {
+      "part": "the full dust line",
+      "direction": "A centered redstone trail drawn as one thin vertical strip with jagged stepped edges and small bright blocks along its length, isolated on transparency with no extra hardware or fill."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "fca7c4373d2b95c0f3f68340e92695e5f604c847761065df91baa7e8a4b4ea62",
+    "suggested_materials": [],
+    "generated": {
+      "family": "7c055a1d8651cc24599ef889ba5934f9b584e8524a14e478f0828d4ecde09d06",
+      "materials": "258f0616ff57fb2921368858fdbc026008dbe21a4172183b32c18ff0a4ca5d56",
+      "identity": "03d1bf3bc8e9c7fc459c75d0b8edc3ff388c0944d90dcdaa3171a875edc6571b",
+      "art_direction": "7bfc8b9cc075dbae80152ababbd0fcc2bb13f10a60bcc56bf351e2a2522db13e",
+      "preserve": "1171761dc125548bd938916ba690c84cd90d79eb1a2399ded2d57b1e30233b24",
+      "avoid": "2a781c5799e2c5d833a901e96c063a0480e87b3119eb4d84d23d88c9c702938c",
+      "faces": "9907ebaa05f9e13fbfb2cc15576dc2637d37e689425d81dc4cc2f265f3a5171f",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

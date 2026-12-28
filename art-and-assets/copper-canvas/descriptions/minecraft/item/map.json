@@ -1,0 +1,56 @@
+{
+  "asset": "minecraft:item/map",
+  "name": "Empty Map",
+  "family": "items.goods",
+  "materials": [
+    "paper"
+  ],
+  "identity": "A folded paper map icon shown as a small cream parchment sheet with uneven, slightly pointed corners and a bright empty center. It reads as an unfilled map item, with the paper shape floating alone on transparency.",
+  "art_direction": {
+    "composition": "Keep the simple irregular map silhouette centered on the sprite, with a pale parchment body and a narrow darker edging that suggests folded or worn paper. Preserve the empty, blank interior and the clear cutout around the object.",
+    "palette": "Warm cream paper with muted olive-beige edge tones and very light off-white highlights, set against full transparency. The look should stay flat and clean, with only subtle fibre variation.",
+    "details": "Paint soft paper fibres and slightly ragged, hand-cut corners, but keep the interior blank and featureless. Use gentle edge shading to keep the map readable without adding any markings, folds, or terrain content.",
+    "character": "Plain, utilitarian, and slightly aged, like a field map that has never been drawn on. The mood should be practical rather than decorative.",
+    "lighting": "Use even illumination with only tiny contact shadows at the paper's edge, no cast shadow or glow."
+  },
+  "preserve": [
+    "Single map-shaped paper icon on transparent background.",
+    "Blank interior with no lines, symbols, labels, or land features.",
+    "Irregular parchment silhouette with the same overall small, folded-paper feel.",
+    "No added handle, frame, string, or other accessory."
+  ],
+  "avoid": [
+    "Compass markings",
+    "Terrain drawing",
+    "Border frame",
+    "Handwriting",
+    "Extra objects or hardware"
+  ],
+  "faces": {
+    "minecraft:item/map": {
+      "part": "inventory icon",
+      "direction": "A small cream parchment map silhouette with slightly pointed, uneven corners and a blank pale center, edged by a thin muted olive-beige rim that suggests worn paper."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "7a27eb7a6f9711eb37402a6afd77a4aae9ae3ede74b68e943faaba5bfabb6518",
+    "suggested_materials": [],
+    "generated": {
+      "family": "8142ae713c28a08935652aaa62d5eb50946115cd67cc060f8a40bb7a3c0d728c",
+      "materials": "fab0ace1197b9531dd90046bc86a76a0e185fd1d93ec849c30825ecd245d8f12",
+      "identity": "c4e884e4693f3023939004d36e8762ccbc6f2abbad71ebd799e9bb52058acb9d",
+      "art_direction": "7a3b904ab4a46178364a8010c9580f7ff82e1ad3ed0d2fa039223bbea7f7250c",
+      "preserve": "7b1f413d6fef67355c7c4113111d7815f3f4c967fc626fa7977a4043689a8410",
+      "avoid": "2b0c9c155e646dde33a9f436890661317d38a1908821bdd5a7ef09780d520f8b",
+      "faces": "294c1b348e50cda7713de6d8662a71efb7bfa48730d9250452b55ba5f558cea3",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

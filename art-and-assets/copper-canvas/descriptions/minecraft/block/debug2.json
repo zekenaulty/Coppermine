@@ -1,0 +1,59 @@
+{
+  "asset": "minecraft:block/debug2",
+  "name": "Debug2",
+  "family": "effects.overlay",
+  "materials": [
+    "paper",
+    "redstone",
+    "crystal"
+  ],
+  "identity": "A developer debug texture block used as a placeholder surface, divided into four equal quadrants of strong reference colours. It has no physical parts, openings, or functional fittings; the whole sprite is the object.",
+  "art_direction": {
+    "composition": "Keep the image as a stark four-panel test pattern with flat blocks of colour separated by clean boundaries. Treat each quadrant as a deliberately simple swatch field rather than a constructed object.",
+    "palette": "High-contrast black, white, red, green, blue, and violet with a touch of yellow-green; colours should read saturated and diagnostic rather than naturalistic.",
+    "details": "Preserve the rigid 2x2 layout of four distinct square quarters. One quarter is a red-heavy block with white along the left edge, one is a green-on-black block with pale vertical green bands, one is a blue-violet block with a black corner, and one is a white-and-olive banded block.",
+    "character": "Clinical, placeholder-like, and unmistakably artificial, as if used for testing UV layout and colour channels.",
+    "surface_treatment": "Paint the four quarters as flat, poster-like fields with crisp separations and no texture noise beyond minimal pigment variation.",
+    "graphic_handling": "Let the quadrants feel like calibration swatches, with bold simple shapes and no attempt at depth, wear, or material realism."
+  },
+  "preserve": [
+    "Exactly four quadrants arranged in a 2x2 grid.",
+    "The strong black negative space around the coloured blocks.",
+    "The distinct colour identity of each quadrant and their simple blocky layout.",
+    "No added symbols, labels, seams, or 3D object cues."
+  ],
+  "avoid": [
+    "Any interpretation as a real machine, device, or decorative block.",
+    "Perspective, shading that suggests volume, or added hardware.",
+    "Extra markings, text, icons, or subtle patterns that break the test-sprite feel."
+  ],
+  "faces": {
+    "minecraft:block/debug2": {
+      "part": "entire debug sprite",
+      "direction": "A 2x2 grid of four flat square swatches: upper-left a red field with a white left strip, upper-right a black field with pale green vertical bands, lower-left a blue-violet field with a dark corner, and lower-right a white field with an olive band and thin dark divider."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "2b8e905cf8515d8a8038f0f75fd908d8ba1d5dc93cc7d560cec4e02e4fc73200",
+    "suggested_materials": [
+      "synthetic pigment"
+    ],
+    "generated": {
+      "family": "cdf8029dbf584b6200a824c8edf254fcf0668eb1da350fb4df05a9d22d11487d",
+      "materials": "03edf2872b233d5a2d198cfbc6f20b20c149756af24a034a4ca76987072ebc6d",
+      "identity": "504a101844959f854ab36a43073d3a6c71475ced6a61b9141b5717dda0c812f2",
+      "art_direction": "243a964aaa087d2201be122e37f3c7fbc18fec6a2bfd69c27c898329b01b7877",
+      "preserve": "8789fdf504ca4c8cb9cf07c5052e9cbc675455b03b0f92435dd20c3f4a05a7f2",
+      "avoid": "d1f80a9b88f504517ff91dfb3054547c2e5c95c135ea6b3207230f3354dad54c",
+      "faces": "92f7a86364657c91d4f44c26df9e397ecc283143558f4d43f06e9f25dcc59b6a",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

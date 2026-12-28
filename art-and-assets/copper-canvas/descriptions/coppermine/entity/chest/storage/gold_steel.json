@@ -1,0 +1,56 @@
+{
+  "asset": "coppermine:entity/chest/storage/gold_steel",
+  "name": "Gold Steel",
+  "family": "architecture.models",
+  "materials": [
+    "gold",
+    "iron"
+  ],
+  "identity": "A reinforced gold-and-steel chest with a bright metal latch, shown as a two-part storage box with a hinged lid above a larger lower body.",
+  "art_direction": {
+    "composition": "Paint it as a compact metal chest with a heavy upper lid, a central lock plate, and a deeper lower box beneath. Keep the broad rectangular silhouette and the chest’s readable hinge-and-latch layout exactly where the game places them.",
+    "palette": "Use cool grey iron plates with darker graphite seams, bright gold accents on the latch and trim, and small pale worn edges where hands would catch the metal. Let the gold read warm and polished against the restrained steel body, with only light local shading.",
+    "details": "The chest should feel forged and practical, with crisp panel breaks, narrow strap lines, and a slightly segmented lid. Keep the front-facing lock centered and prominent, while the rest stays plain, sturdy, and machine-made.",
+    "character": "A secure frontier strongbox with a noble gold latch and disciplined steel plating, more workshop vault than ornate treasure chest.",
+    "surface": "Use angular faceted shading and clean riveted strips, with darker recessed bands and brighter wear on edges and the latch.",
+    "finish": "Keep the surfaces mostly matte metal, reserving the brightest highlights for the lock and the most exposed edges."
+  },
+  "preserve": [
+    "Two-piece chest structure with a separate lid above a lower body.",
+    "Central front lock/latch aligned with the seam between lid and base.",
+    "Rectangular storage-chest silhouette and original face layout.",
+    "No added openings, side fittings, or extra hardware beyond the chest’s existing straps and lock."
+  ],
+  "avoid": [
+    "Wood grain, cloth padding, glass, or decorative carving.",
+    "Extra hinges, vents, handles, or panel changes not present in the original layout.",
+    "Rounded barrel shapes or fantasy ornament that would obscure the chest reading."
+  ],
+  "faces": {
+    "coppermine:entity/chest/storage/gold_steel": {
+      "part": "lid",
+      "direction": "A flat lid plate with a dark steel field broken by two vertical banded seams and pale rimmed edges, with the chest’s upper front edge and hinge line kept readable. The lid shows the reinforced metal paneling of the top half and no opening on its own. By part: lid: The chest lid panel, painted as the upper metal cover with its reinforced seams and worn edges; lock: The front lock and latch plate, painted as the central fastening hardware with a brighter gold-steel emphasis; bottom: The lower storage body, painted as the main box with heavy steel plating and darker recessed joints."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "0dba2bc1b1359771c7d219d516a6bb049730d8cd38b7dc5c1e2d713c212020ef",
+    "suggested_materials": [],
+    "generated": {
+      "family": "ce3c7fe53f8ce5a9de11a0c8a7cecc39a27d88fd447c072d6413db182e3b8857",
+      "materials": "a55b321693f1dba44b9cbc80083da3e7792ba5cd74daa57a9df8e8fc11409418",
+      "identity": "d09422b6385eba6dfb0f63c0ccf19a973fe4188223494b03b8a3b674e2584620",
+      "art_direction": "62d2dc01b1c18715d6e395393f0ec7432055bf24bd84a77e01d32bdaf4180f3f",
+      "preserve": "5a34d5c8538f9f486bcd0dfd49b4f2e93e2f69fea2c5c982801a65963083f176",
+      "avoid": "8bd29c1626f2379930607763a79555fa87a6626a065c0df709dd8d2359fd13d4",
+      "faces": "a92d990ece2e8e8cfd72e549436356eacc5f1deb4fc8507120ec261ea7d1d43a",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

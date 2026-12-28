@@ -1,0 +1,60 @@
+{
+  "asset": "minecraft:block/pumpkin_stem",
+  "name": "Pumpkin Stem",
+  "family": "flora.plants",
+  "materials": [
+    "organic",
+    "foliage"
+  ],
+  "identity": "A young pumpkin stem, shown as a thin upright sprout with a small angled bend and a few short side nubs. The sprite is transparent around the plant and reads as a single isolated growth with no base, pot, or fruit attached.",
+  "art_direction": {
+    "composition": "Keep the stem narrow and segmented, with the main stalk running upward and a small hooked top. Preserve the few lateral nubs and the sparse, cut-out silhouette that makes it instantly readable as a crop stem.",
+    "palette": "Use muted green-grey plant tones with slightly darker lower segments and lighter highlights on the upper edges. Let the colour stay quiet and earthy, with only subtle variation between segments.",
+    "details": "Paint each joint as a simple stem segment with crisp edges and tiny side protrusions, giving the plant a slightly angular, voxel-grown look. Use only small contact shadows within the stalk and keep the empty space fully clear.",
+    "character": "A modest, early-growth sprout with a sturdy but delicate feel. It should look healthy, natural, and unripe rather than lush or decorative.",
+    "silhouette": "Preserve the tall narrow profile, the slight bend near the top, and the short offshoots along the stem.",
+    "opacity": "Keep the sprite cut out cleanly against transparency, with no ground, container, or background fill."
+  },
+  "preserve": [
+    "Single upright pumpkin stem with a small angled top",
+    "Short side nubs along the stalk",
+    "Transparent empty space around the plant",
+    "Readable crop-stem silhouette"
+  ],
+  "avoid": [
+    "Any fruit, flower, leaf cluster, or root mass",
+    "Pot, soil patch, or ground attachment",
+    "A thick leafy sapling shape or woody trunk"
+  ],
+  "faces": {
+    "minecraft:block/pumpkin_stem": {
+      "part": "whole stem sprite",
+      "direction": "A thin segmented green-grey stalk rises vertically with a slight bend near the top, plus a few short side nubs jutting from the middle and upper sections. The shape is narrow, cut out on transparency, and has no base or attached fruit."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The exact number and placement of the tiny stem nubs may vary slightly in the original due to pixel size."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "8c54e22498c3bcb1ec3e14d696be90df5961d3a9a9dbe156e71da00b20c894a9",
+    "suggested_materials": [
+      "young stem tissue"
+    ],
+    "generated": {
+      "family": "f617b09d96a69b974775be3dbff4764fd6d54f7767c4fa8844dab519b1f83f4d",
+      "materials": "775fe30ab48965955a57556ae62654eed960bb25eb0b207e5f33df86c1a26de3",
+      "identity": "898492ff832179d57169ba7e672a51e2890da9aa28ca4c0b7c38b8ac92971775",
+      "art_direction": "707e052d46064e03f4956a80491bd3be21de524253dee73fe73b4efd61fe888e",
+      "preserve": "246f75d49ac29afc447bf91484f173504ba22b7558c5ed7d95184b34279fb05f",
+      "avoid": "22b314b3d69293b4b86d79b8151da41604cb5864f5f8e84e39cc9d27f208eb0b",
+      "faces": "a02ab69107e11a891221e7f75aecc176094718b580013f305e445d620977d5c6",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "e1defc76496e0ab64cb10427f57fc4db3dab795afd8970f5068f64d3962a3774"
+    }
+  }
+}

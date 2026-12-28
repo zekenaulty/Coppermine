@@ -1,0 +1,55 @@
+{
+  "asset": "minecraft:block/white_tulip",
+  "name": "White Tulip",
+  "family": "flora.plants",
+  "materials": [
+    "organic",
+    "foliage"
+  ],
+  "identity": "A single white tulip bloom with a slim green stem and a few narrow leaves, shown as a cut-out plant sprite with transparent background. The flower head sits at the top, the stem runs straight down from it, and the leaves sprout from the lower stem in the original arrangement.",
+  "art_direction": {
+    "composition": "Paint it as a delicate upright garden flower, with the bloom compact and slightly tapered, and the stem and leaves slender enough to read clearly at small scale. Keep the silhouette airy and asymmetric, with the plant occupying the center-left of the sprite and empty space around it.",
+    "palette": "Soft creamy white petals, cool pale grey-white shading in the bloom, and fresh medium-to-deep spring greens for stem and leaves. Use gentle contrast and a clean, lightly luminous finish.",
+    "details": "The flower head is a small two-part white blossom with a pale shaded underside and a simple blocky silhouette, while the stem is a thin vertical green shaft. The leaves are angular and narrow, one larger leaf extending to the right and smaller leaf forms lower on the stalk, all with crisp edges and minimal interior detail.",
+    "character": "Fresh, quiet, and slightly delicate, like a spring bloom painted with restrained confidence. It should feel natural and readable rather than decorative or ornate.",
+    "brushwork": "Use compact inked contours and a couple of bold shadow shapes, with soft hand-painted transitions inside the petals and leaves.",
+    "silhouette": "Preserve the tall thin stem, the top bloom, and the side leaf placements so the plant is instantly recognisable in-game."
+  },
+  "preserve": [
+    "Single white tulip flower on a slender green stem.",
+    "Bloom positioned at the top of the sprite.",
+    "Leaves clustered low on the stem, including the rightward leaf shape.",
+    "Transparent cut-out plant silhouette with no pot, ground, or extra stem parts."
+  ],
+  "avoid": [
+    "Do not add extra blossoms, buds, pollen, or a vase.",
+    "Do not thicken the stem into a stalk or change the leaf placement into a bush."
+  ],
+  "faces": {
+    "minecraft:block/white_tulip": {
+      "part": "entire plant sprite",
+      "direction": "A single upright tulip drawn as one cut-out figure: white bloom at the top, pale green stem below, and narrow green leaves branching from the lower half. The sprite shows only the plant itself and empty transparency around it, with no background or container."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "445c3501561c35777b21840d63de1578e6a9f1f7692c34cdf3f4b1eba7ee3a72",
+    "suggested_materials": [],
+    "generated": {
+      "family": "f617b09d96a69b974775be3dbff4764fd6d54f7767c4fa8844dab519b1f83f4d",
+      "materials": "775fe30ab48965955a57556ae62654eed960bb25eb0b207e5f33df86c1a26de3",
+      "identity": "4078d3f7e1855c52e67eb112bf7992133007683b8e7ba5572ce4c359efe0d044",
+      "art_direction": "142fb9690a0fea349967322ad036f39444c4f364f15bb42922159089ca4c95aa",
+      "preserve": "c858392132532a9af42b4692ed13080bd616d0a013b5c4568e9801495bed4576",
+      "avoid": "2f01f9544512adcee37047f056149da233ea1fde0d86763560deab569777dca7",
+      "faces": "c359b47423c66547aeeb8de21d3a0b707a31e39b2160dbc65faf179b178f1580",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

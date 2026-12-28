@@ -1,0 +1,52 @@
+{
+  "asset": "minecraft:entity/decorated_pot/shelter_pottery_pattern",
+  "name": "Shelter Pottery Pattern",
+  "family": "architecture.models",
+  "materials": [
+    "fired_clay"
+  ],
+  "identity": "The shelter pattern of a decorated pot: one whole terracotta side panel with the shelter motif pressed into the clay. The panel is solid clay edge to edge, never a motif on its own.",
+  "art_direction": {
+    "composition": "Warm terracotta clay fills the whole face edge to edge, with the lighter clay bands along its top and bottom edges as on the plain pot side, and the shelter motif sits in the middle, pressed into the clay in darker maroon-brown.",
+    "palette": "Muted terracotta browns with darker umber shading and a few lighter clay accents along the outer blocks.",
+    "details": "Keep the emblem angular and symmetrical enough to read at a glance, with the top bar wider than the stem and the lower point tapering cleanly into the pot surface.",
+    "character": "Dry, utilitarian and protective, like a hand-pressed badge burned into clay rather than a decorative flourish.",
+    "surface": "Use only the pattern shapes themselves; the rest of the texture must stay transparent so the decorated pot side remains visible underneath."
+  },
+  "preserve": [
+    "A single centered shelter-like emblem on one pot-side texture.",
+    "The emblem’s silhouette: broad top crossbar, central vertical stem, tapered lower point.",
+    "Transparent empty space around the motif, with no added border or extra symbols."
+  ],
+  "avoid": [
+    "Adding a full pot body, handle, lid, or any extra ornament.",
+    "Turning the motif into text, a scene, or a repeated border pattern."
+  ],
+  "faces": {
+    "minecraft:entity/decorated_pot/shelter_pottery_pattern": {
+      "part": "pottery pattern overlay",
+      "direction": "The whole pot side panel, painted edge to edge in fired terracotta: lighter clay bands along the top and bottom, the shelter motif pressed into the clay in the middle in darker maroon-brown. No part of the panel is empty, black, dark or glowing."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "30b3bd84f6f4f01012df1e6eece5dd0dbe7c78617b25982c5a3d3dff3fbc6f18",
+    "suggested_materials": [],
+    "generated": {
+      "family": "ce3c7fe53f8ce5a9de11a0c8a7cecc39a27d88fd447c072d6413db182e3b8857",
+      "materials": "f3f163973ee992972bdcbaca26f3e2b9fc2176e66498d13dbaba595bee65016b",
+      "identity": "f6ae148f2d2df0772a1f6f58aa8161ee21eb57946073e1a1c1224c541882f167",
+      "art_direction": "a95a66d0be30cf4dd656eff232057fff0193b1fb2e61bb141a49c21f94d653b8",
+      "preserve": "c627f04d484ecae75dec321cf2cf72edf21cb9e2fc8ce33a27112a005272cd03",
+      "avoid": "0c4d7f1caf29f7fbd40b3a0eaa2e55e3c899527f0e0ce34f3a676591225419bb",
+      "faces": "44c223959c4d2341d1d671121d465a5ca86a5a19d83b1d12f4c953e0dda7b795",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

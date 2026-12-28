@@ -1,0 +1,58 @@
+{
+  "asset": "minecraft:entity/zombie_villager/profession/nitwit",
+  "name": "Nitwit",
+  "family": "creatures.folk",
+  "materials": [
+    "skin",
+    "organic"
+  ],
+  "identity": "Nitwit villager profession layer for a zombie villager, painting the robe and both arms over the base skin.",
+  "art_direction": {
+    "composition": "A sparse overlay skin with two mottled arm wraps and a simple torso robe panel, each kept as a separate box-unfolded part with empty magenta around them. The shapes are blocky and front-facing, with the robe a taller garment mass and the arm pieces split across the arm unwraps.",
+    "palette": "Muted swamp greens and grey-green olive tones, with low-contrast shading and slightly bruised organic colour.",
+    "details": "The robe reads as a plain, worn tunic with soft uneven patches and no decoration, while the arms are coated in the same dull green cloth-like coloration. Keep the painting restrained and patchy, with a few darker folds and seams but no extra accessories or symbols.",
+    "character": "A dull, idle, slightly shabby village layer that feels utilitarian and unremarkable, with the green tones leaning toward wilted cloth and grime rather than bright clothing.",
+    "transparency": "Preserve the alpha background exactly; only the clothing pieces are painted.",
+    "shading": "Use simple blocky folds and gentle darker pools in overlaps, not elaborate wrinkles.",
+    "style": "Match the pack’s crisp comic contours and hand-painted flat shading, but keep the layer quiet and minimal."
+  },
+  "preserve": [
+    "Two painted arm sections and one robe section only.",
+    "The robe remains a separate torso overlay with no added hood, belt, pockets or insignia.",
+    "The background stays empty/transparent outside the painted regions."
+  ],
+  "avoid": [
+    "Do not add hats, tools, buttons, straps, patches or profession markers.",
+    "Do not extend paint into body areas this layer does not own.",
+    "Do not copy the original pixels literally; reinterpret the layout with original brushwork."
+  ],
+  "faces": {
+    "minecraft:entity/zombie_villager/profession/nitwit": {
+      "part": "left arm wrap",
+      "direction": "A mottled green-grey arm covering with blocky folded shading and darker overlap edges, painted as one of the two arm parts and leaving the rest transparent. By part: left arm + right arm: Both arms are wrapped in dull green-grey cloth-like sleeves with soft worn shading and patchy organic tones; robe: The torso robe is a simple shabby tunic in muted olive green, with quiet folds and no decoration."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "039a03f1f41d9a39c29abbe91e9ee0f0c5df8dc501eaa68455ad6a25bab6bdb6",
+    "suggested_materials": [
+      "cloth"
+    ],
+    "generated": {
+      "family": "8c6cfbe9005638c555a2ae2fb007d583396ec618959c09c5b9060d6dfcd3c63a",
+      "materials": "a1d3bbfba939aa57a5e3a1773bac4580775b37f005de6036df602dc3ae54897a",
+      "identity": "86fc9f2af18d9dcb147a29b3418ff465e7a210b66be1248127c76e923a8d2cec",
+      "art_direction": "57398eff09b96885c8f07a93682814daa3cc3d5b39c45f45ef8e61c7c56aaf83",
+      "preserve": "4ca34e2aa0e90743497b3ed70853deae75ffadc5ad8a9aeb9e86357e37997326",
+      "avoid": "9a01706150017ac6ea611e95b2e172c30a6d9b667ead900418c541eb908c39ab",
+      "faces": "a106a69ffc066cc85bd6a00d0716a9f6fb816307efaa74790f42131e6255ec60",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

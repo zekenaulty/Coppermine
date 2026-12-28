@@ -1,0 +1,56 @@
+{
+  "asset": "coppermine:block/steel_block",
+  "name": "Block of Steel",
+  "family": "architecture.metal",
+  "materials": [
+    "iron",
+    "andesite_alloy"
+  ],
+  "identity": "A solid steel storage block, presented as a plain cubic metal block with no openings or fittings. Its face reads as a heavy worked-metal plate with subtle stepped bevels and a slightly darker central field.",
+  "art_direction": {
+    "composition": "Keep the block’s simple cube silhouette and full-face metal coverage. Paint the surface as broad rolled plates broken by shallow diagonal facet bands and a few softer panel-like value shifts, with the brightest wear along the upper-left edge and corners.",
+    "palette": "Cool graphite blue-grey steel with muted slate shadows, pale silvery edge wear, and a small warm reflection near the upper-left corner.",
+    "details": "Use crisp but restrained contours to suggest a dense, machined block rather than a raw ore or stone surface. Let the shading form large angular planes and only a few thin scratches, with no seams, vents, or decorative hardware.",
+    "character": "Heavy, industrial, and utilitarian, like a polished steel mass that has been handled and lightly burnished over time.",
+    "lighting": "Keep the illumination even and flat overall, with a small warm highlight patch near the upper-left and darker cooling toward the lower-right."
+  },
+  "preserve": [
+    "Single solid cube block with no holes, sockets, handles, or moving parts.",
+    "Metallic steel appearance covering the entire visible face.",
+    "The broad diagonal shading layout and darker lower-right massing that make it read as a heavy block."
+  ],
+  "avoid": [
+    "Wood grain, stone chips, brick joints, or any ornamental pattern.",
+    "Any added seams, rivets, vents, grates, or inset panels that are not already implied by the sprite.",
+    "A glossy chrome look or bright mirrored reflections."
+  ],
+  "faces": {
+    "coppermine:block/steel_block": {
+      "part": "The entire visible block face, including the upper-left highlight, central steel field, and darker lower-right shadow mass.",
+      "direction": "A flat steel plate surface with broad angular facet shading, a pale worn corner glow, and subtle scratches and tonal shifts across the rest of the metal."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "e773fa31447be3e6b87bc6ce14d659efbeb35c14a1995fb7fc83a270a5e5000b",
+    "suggested_materials": [
+      "steel"
+    ],
+    "generated": {
+      "family": "23e1e3d8a77796d09f8c1cee376379cdc5aad19d13283131117c67701db738ed",
+      "materials": "532011347486758a892b74f17f00dddc2c4f1b1d62e70d1899d34f61bfa848d5",
+      "identity": "9941bcb7f127c21eb9e16267f70d205b8d7464a8a25d91c528ca28863444a3e0",
+      "art_direction": "bb39afe4657328820e18006bff9358f30dbc81d802140516c2e70dfcd725cdbb",
+      "preserve": "33c6ff3e639927590af2be6a034dcbdf6c75c6228b67590a286de780c4e84e32",
+      "avoid": "5d55d44a76a37670a06187bc478d49b45b8dbe6e1b1fd63ff116da351e5c9a57",
+      "faces": "32fee64692cca1cd8ba9ea9298492980fd43ae288d9fc751147d1e5007e852fa",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

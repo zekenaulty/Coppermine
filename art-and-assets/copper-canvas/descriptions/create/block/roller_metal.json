@@ -1,0 +1,61 @@
+{
+  "asset": "create:block/roller_metal",
+  "name": "Roller Metal",
+  "family": "machinery.create",
+  "materials": [
+    "forged_iron",
+    "andesite_alloy"
+  ],
+  "identity": "A compact clockwork roller assembly with a central open cage and paired vertical axle columns at the left edge. It reads as a machine block with a dark chute body, a top roller housing, and a visible roller/cage opening through the middle.",
+  "art_direction": {
+    "composition": "Build it as a boxed industrial mechanism: dark iron chute plates below, a lighter alloy-and-iron roller frame above, and two small axle stubs anchored on the left. Keep the open central window clearly readable as the machine’s working gap.",
+    "palette": "Cool graphite metal, pale alloy grey, and restrained soot-black shadowing with tiny worn silver edges. Use a few muted highlights on contact faces and keep the overall look heavy, precise, and mechanically sober.",
+    "details": "Preserve the stacked silhouette, the left-side twin axle elements, and the open middle cage/window exactly where they are. Keep the top bar, side frame, and lower chute mass distinct so the machine still reads instantly as a roller block.",
+    "character": "A sturdy frontier-industrial press with a disciplined, hand-built feel and slightly worn working surfaces. It should feel engineered rather than ornate, with crisp edges and dark, greasy recesses.",
+    "surface_treatment": "Use polished wear only on the most handled edges and around the axle contact points, with darker oil settled in sheltered joints.",
+    "shadow_language": "Group the darkest tones into two or three bold shapes so the roller cavity and lower chute feel deep without adding extra parts."
+  },
+  "preserve": [
+    "Central open cage/window visible through the upper middle.",
+    "Paired axle stubs on the left side, separated vertically as in the original layout.",
+    "Top roller housing spanning the upper portion of the sprite.",
+    "Dark lower chute body occupying the bottom area.",
+    "Overall compact, rectangular machine silhouette with no added ports or fittings."
+  ],
+  "avoid": [
+    "Do not turn the opening into a sealed grill or add extra vents.",
+    "Do not add belts, pipes, handles, or bolts that are not present in the original layout.",
+    "Do not make it look like wood, stone, or a furnace-like block."
+  ],
+  "faces": {
+    "create:block/roller_metal": {
+      "part": "upper roller housing and cage opening",
+      "direction": "A horizontal iron-and-alloy cap spans the top, with a darker central window beneath it and a thin bright rim where the frame catches light."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The exact internal shape of the roller assembly is ambiguous at this resolution; treat the visible middle opening as a cage or roller gap rather than a solid drum."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "41b76835b51f7d48a5e471d85eab11eabb8261ad2bf46a1d230e71b0f63e6335",
+    "suggested_materials": [
+      "dark rubberized roller lining"
+    ],
+    "generated": {
+      "family": "61fc734af76956d332587ffa16d1e4a9541cfec0fa2f5eff9505e5b03370f584",
+      "materials": "f6a145ed0906f536037df3cc83e15416f477d41fdc31bec35cd9881d6b56e28e",
+      "identity": "e3e38b4ecce73b83436cb510959aece2bfa5639f7bc29fc06635e717d88c2a4c",
+      "art_direction": "be8416b1badb875938db0d3c8ff6514cfab8cad74e35b859eb2257e69d614b70",
+      "preserve": "e847f55cf806591852552ec1bc820faa8818e2d8bcfb67cbcbd417d32a9580d5",
+      "avoid": "10fabe9e71346d38d83ab71e0efcd61194db79565dde724c4f2a0d5ed3196b6e",
+      "faces": "66933e7abc91e2c4db7c75249a13d53e3f829ab6824b0a129382a65323777970",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "c3b77e88e3b278e383ecffd3e1f516507cdd09a51a0b41aa436066cbd66e27db"
+    }
+  }
+}

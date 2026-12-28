@@ -1,0 +1,57 @@
+{
+  "asset": "minecraft:entity/fish/tropical_b_pattern_4",
+  "name": "Tropical B Pattern 4",
+  "family": "creatures.beasts",
+  "materials": [
+    "organic",
+    "skin"
+  ],
+  "identity": "A tropical fish pattern skin: a tiny fish with a compact oval body, a pointed tail to one side, a small dorsal fin on top, paired side fins, and a little bottom fin underneath. The body silhouette and fin positions must stay readable at a glance, with the face placement and orientation preserved exactly as the game shows them.",
+  "art_direction": {
+    "composition": "Paint it as a pale silver-white fish with a cool grey body mass, white fins and tail, and a tiny black eye mark near the front. Keep the creature flat and cleanly legible, with the small fin shapes and narrow tail tip standing out against the empty pixels.",
+    "palette": "Mostly pearl white and soft grey, with a few near-black accents for the eye and tiny contrast points. Keep the overall look bright, aquarium-clean and lightly shaded rather than strongly patterned.",
+    "details": "Use delicate body shading and only a few compact dark marks, so the fish reads clearly without becoming busy. The fin edges should feel crisp and lightly tapered, with the body slightly rounded and smooth.",
+    "character": "A small, bright tropical fish with a simple pale pattern and a calm, clean profile. It should feel light, tidy and aquatic rather than flashy.",
+    "finish": "Use gentle form shading and small ink-dark accents, but keep most surfaces open and luminous.",
+    "readability": "Preserve the exact fin and tail placement so the fish silhouette stays recognizable from the inventory view."
+  },
+  "preserve": [
+    "Small fish silhouette with compact body and pointed tail.",
+    "Top fin, left fin, right fin, bottom fin and tail in their original positions.",
+    "Tiny dark eye mark near the front of the body.",
+    "Clear empty pixels around the fish; no added parts or markings."
+  ],
+  "avoid": [
+    "Adding stripes, spots or extra fin structures not present in the sprite.",
+    "Changing the fish into a different species shape or a broader-bodied fish.",
+    "Filling the empty space around the creature or adding background elements."
+  ],
+  "faces": {
+    "minecraft:entity/fish/tropical_b_pattern_4": {
+      "part": "top fin",
+      "direction": "A small pale dorsal fin with a white main shape and a slight grey edge, narrow and upright on the body’s top line. By part: top fin: The dorsal fin is a small upright pale fin, mostly white with a clean edge and no extra pattern; left fin: The left side fin is a tiny white paddle-like fin, simple and bright; right fin: The right side fin matches the left, a small pale fin with a crisp outline; tail: The tail is a compact white fin fan with a pointed, slightly forked shape; body: The body is a smooth oval fish torso in light grey and white, with one tiny black eye mark near the front; bottom fin: The bottom fin is a very small pale fin under the body, understated and clean.",
+      "tint": true
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "2be2cf9d05488a76ed3cc1b92aa89a804013b6c4c463aaee732a53bbe76df274",
+    "suggested_materials": [],
+    "generated": {
+      "family": "a4d1af5678d290dd9740c18ac9340239288fc545c1303b06f291c5569d5febd5",
+      "materials": "36b7989ebaf56267cacf468825ea73bf2ff5a89a4970bbff52ff0030333dcebf",
+      "identity": "92d75d8516e562b49f03581bcc13100b89a762e73b20035eb3e4dcd81de4276d",
+      "art_direction": "7f6dfe316fc9c32642176bce4c365466ca62f2be779bdede037819a6be13d639",
+      "preserve": "1c0c0f14e4ec4561a85e5335bbe9b7c4ed5470c4e6534f0b80d05b0ada6a0673",
+      "avoid": "bac3e8453f478b3788f0ca32b9cc1ff415f86f634b662a5610be9329629fc3e6",
+      "faces": "f266f55fab21dcf4c645204c6e1dba736b5ac291e49816448991db9ed256dc88",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

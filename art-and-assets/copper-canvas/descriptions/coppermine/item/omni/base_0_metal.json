@@ -1,0 +1,59 @@
+{
+  "asset": "coppermine:item/omni/base_0_metal",
+  "name": "Base 0 Metal",
+  "family": "items.materials",
+  "materials": [
+    "iron",
+    "andesite_alloy"
+  ],
+  "identity": "A tiny metal base component shown as two small diagonal grey metal nubs on a transparent sprite, each with a pale highlight and a darker underside. It reads like a generic coppermine item-part token rather than a full tool or block.",
+  "art_direction": {
+    "composition": "Keep the sprite mostly empty, with the two small components separated diagonally in opposite halves of the canvas. Paint each as a compact faceted metal piece with crisp edges and a simple light-to-shadow split.",
+    "palette": "Cool pale grey metal with a near-white highlight and a softer mid-grey body, set against full transparency.",
+    "details": "The upper-left piece is slightly taller and more vertical, while the lower-right piece is a matching smaller angled piece; both are simple, blocky, and lightly shaded. Preserve the large negative space and the clean isolation of each token.",
+    "character": "Plain, utilitarian, and mechanical, like a cataloged spare part from a clockwork workshop.",
+    "rendering": "Use sharp pixel-like shaping with minimal shading, letting the metal read through a bright top face and a darker lower face."
+  },
+  "preserve": [
+    "Two separate small metal shapes, one in the upper-left area and one in the lower-right area.",
+    "Transparent background with no frame, text, border, or extra markings.",
+    "Each piece’s compact diagonal silhouette and simple light/dark metal shading."
+  ],
+  "avoid": [
+    "Any additional parts, sockets, rivets, or assembly details.",
+    "Turning the sprite into a single joined object or a full tool head.",
+    "Background color, scene elements, or decorative ornament.",
+    "Strong material texture beyond plain faceted metal."
+  ],
+  "faces": {
+    "coppermine:item/omni/base_0_metal": {
+      "part": "upper-left metal piece",
+      "direction": "front-on sprite region: a small upright faceted nub with a white top facet, pale grey middle, and darker grey lower facet"
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "Whether the intended in-game use is as a crafting component, icon, or placeholder base item."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "f5e51c69a4901c861d6b2838002a63d9a03da0ca8e524228c4cd67167facc24d",
+    "suggested_materials": [
+      "None needed."
+    ],
+    "generated": {
+      "family": "e88d53dd0f2c744db39f1e1f78b4f431256ef1acdae1b6a531a5ed8beca21e29",
+      "materials": "532011347486758a892b74f17f00dddc2c4f1b1d62e70d1899d34f61bfa848d5",
+      "identity": "76182429cfa9153ff6c75bc6f3720c807a5b315c246e3a1452110409ecace8ed",
+      "art_direction": "32378aedf70d57080d21d67ef8691da184dba99eb570051a2fa917684b712e67",
+      "preserve": "8a423c78c594e114413f6e7c3abc52cdc9162acb109172ff06375d4e6a8e1b0c",
+      "avoid": "505df758ef1dc39843b4dedceaab4700a91dbfd2b914df6e8bd4ab24a5e22599",
+      "faces": "45616fe698932ef443ca440c3d2f50ad890b24ff2db4407a8c23f5690f3af6e5",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "a2081c57fbac8df0ddf3ea98629e9ed9eb7b26a427e8afa5351f1f1dde853729"
+    }
+  }
+}

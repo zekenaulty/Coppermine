@@ -1,0 +1,85 @@
+{
+  "asset": "create:block/brass_funnel",
+  "name": "Brass Funnel",
+  "family": "machinery.create",
+  "materials": [
+    "brass",
+    "forged_iron"
+  ],
+  "identity": "A brass funnel block for a Create-style machine: a square-topped hopper-like funnel with a central throat and a small back assembly, shown in several state textures. Its silhouette stays a shallow square frame with a recessed opening on the relevant faces and a darker inner chute.",
+  "art_direction": {
+    "composition": "Build the funnel from polished brass plates and trim, with darker forged-iron inner lining and contacts where the mechanism recesses inward. Keep the square frame, central void, and back-mounted plate details crisp and mechanically regular.",
+    "palette": "Warm golden brass with soft amber shading, small bright highlights on edges, and dark charcoal-grey iron in the throat and internal faces. Use restrained red accents only in the powered state, and keep the overall look clean and metallic.",
+    "details": "The unpowered and neutral versions should read as a brass funnel with a dark central opening and stepped interior faces. The pull and push variants add a visible vertical side indicator strip on the right-hand side of the sprite, while the powered state replaces that with a stronger red-lit emphasis near the back assembly.",
+    "character": "Precise, sturdy, and workshop-made, with polished wear on touched edges and deep shadow in the recesses. It should feel like a dependable clockwork part rather than a decorative vessel.",
+    "finish": "Let brass faces vary subtly between satin and burnished patches, with darker protected corners and thin bright rims on the outer frame.",
+    "mechanical_readability": "Keep the opening and the back plate distinctly legible at a glance, using strong contrast between the pale brass rim and the dark interior chute."
+  },
+  "preserve": [
+    "Square funnel body with a central opening and framed rim.",
+    "Back assembly and internal throat remain in the same positions across states.",
+    "Pull and push states keep the vertical indicator on the right side of the sprite.",
+    "Powered state uses a red-lit back accent without changing the object's silhouette."
+  ],
+  "avoid": [
+    "Do not add new ports, pipes, handles, or bolts that the original sprite does not show.",
+    "Do not turn the opening into a hole on faces where the original texture is solid.",
+    "Do not introduce perspective, background scenery, or decorative ornament unrelated to the machine."
+  ],
+  "faces": {
+    "create:block/funnel/brass_funnel": {
+      "part": "The main funnel shell and back-mounted plate pieces laid out across the atlas; the visible sections should read as brass panels with a dark throat and small iron-dark interior faces.",
+      "direction": "Treat each region as a flat machine surface: the large upper-left region is the main shell and opening surround, the lower-left is the back face, the upper-middle is the underside/back edge, and the right-side regions are the inner throat and side hardware strips."
+    },
+    "create:block/funnel/brass_funnel_frame": {
+      "part": "The thin brass frame and inner rim of the funnel opening.",
+      "direction": "Paint this as a narrow square border with a brighter brass edge around a central clear opening, keeping the inner lip slightly darker than the outer rim."
+    },
+    "create:block/funnel/brass_funnel_neutral": {
+      "part": "The neutral-state funnel body and its inner faces, including the main shell, rim, and throat surfaces.",
+      "direction": "Use the large left region for the main funnel face, the middle regions for the side and back surfaces, and the thin right strips for edge slivers and underside faces; keep the center visually open and dark where the throat recesses."
+    },
+    "create:block/funnel/brass_funnel_powered": {
+      "part": "The powered-state back and body faces, with a stronger energized accent on the rear assembly and darker iron in the main shell.",
+      "direction": "Treat the left region as the back-facing shell area and the narrow right region as the front/body strip, with red emphasis confined to the powered back details and no change to the overall block shape."
+    },
+    "create:block/funnel/brass_funnel_pull": {
+      "part": "The pull-state funnel body, including the external shell, the top/back rim, and the slim side indicator element.",
+      "direction": "Map the large left regions to the main shell and lower body, the upper-right region to the external top/side face, and the lower-right region to the right-side indicator strip that marks the pull state."
+    },
+    "create:block/funnel/brass_funnel_push": {
+      "part": "The push-state funnel body, with the same shell layout but a different right-side state marker arrangement.",
+      "direction": "Keep the large left regions as the main body and lower shell, use the upper-right region for the external top/side face, and paint the lower-right strip as the push-state indicator with the same narrow mechanical scale."
+    },
+    "create:block/funnel/brass_funnel_unpowered": {
+      "part": "The unpowered-state body and back assembly, with a dark idle throat and no red illumination.",
+      "direction": "Use the left region for the main shell and the right strip for the back-facing mechanical edge, keeping the idle version colder and darker than the neutral or powered state."
+    }
+  },
+  "shared": [
+    "create:block/brass_block",
+    "create:block/funnel/funnel_back",
+    "create:block/funnel/funnel_closed",
+    "create:block/funnel/funnel_open"
+  ],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "33d99203487b431634ac9a1096e16d0af274ad1fe9cb580ebd1cd1d57b1e28e8",
+    "suggested_materials": [],
+    "generated": {
+      "family": "61fc734af76956d332587ffa16d1e4a9541cfec0fa2f5eff9505e5b03370f584",
+      "materials": "837f10184c74330d7f13c2d164cc98c61c1ff1714f04fce434a7c1ca9ab13c6d",
+      "identity": "2b52987807983024ce2c7bd2297c70b3df4f53fc292380623f467980c4195595",
+      "art_direction": "a9190a7081d146930128c876b9fea7b338aff4dc79ceb17b53886451ad373bbf",
+      "preserve": "3fe70d59253a0824432c5e00fedfccedda1d4994790ad63a88c9df2148feec3e",
+      "avoid": "547d24c2c0c17d5b3e5b839758afe949da27a86960f6ff7814636d0ba1f9ac36",
+      "faces": "79fda552013a948e013b82be32bdbbded11fbffdc3aa831e064ba854689c4b23",
+      "shared": "9055ab6cc59036c6e747fb437dd5150abd6f6c349d142ad30d64b2f575059730",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

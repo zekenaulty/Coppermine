@@ -1,0 +1,52 @@
+{
+  "asset": "create:item/copper_sheet",
+  "name": "Copper Sheet",
+  "family": "items.materials",
+  "materials": [
+    "copper"
+  ],
+  "identity": "A thin copper sheet seen as a single inventory item, irregularly cut with a broad rounded body and a small pointed tail dropping from the bottom center.",
+  "art_direction": {
+    "composition": "Paint it as one compact, flat metal piece with faceted hand-cut edges and a slightly uneven silhouette. Keep the object centered with empty transparent space around it, and let the form read as a lightweight sheet rather than a rigid plate.",
+    "palette": "Warm salmon copper with peach highlights, darker burnt-orange edge masses, and a few soft lighter planes where the metal catches light.",
+    "details": "Use chunky angular facets and a soft hammered sheen, with brighter wear on the upper-left face and deeper shadow tucked under the right edge and lower point. Preserve the simple, abstract sheet shape with no holes, rivets, text, or extra fittings.",
+    "character": "A hand-worked copper blank, bright but utilitarian, like stock metal waiting to be shaped.",
+    "lighting": "Keep the lighting even and icon-like, with only small local shadows and no background or cast shadow."
+  },
+  "preserve": [
+    "Single copper sheet as one loose inventory icon.",
+    "Irregular rounded silhouette with a small downward point at the bottom center.",
+    "No openings, fittings, seams, or attached hardware."
+  ],
+  "avoid": [
+    "Do not turn it into a coin, shield, ingot, ore chunk, or tool part.",
+    "Do not add embossing, holes, lettering, borders, or decorative patterns."
+  ],
+  "faces": {
+    "create:item/copper_sheet": {
+      "part": "inventory icon",
+      "direction": "A single flat copper sheet fills the sprite as one compact rounded mass, with a broad upper body, a slight bulge to the right, and a short tapered point hanging from the bottom center. The surface shows simple faceted copper planes and brighter worn patches, with transparent empty space around the object."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "253531b8f4154b7fd1092535580dfb008d367f739f9770d443ad6aebe795e31d",
+    "suggested_materials": [],
+    "generated": {
+      "family": "e88d53dd0f2c744db39f1e1f78b4f431256ef1acdae1b6a531a5ed8beca21e29",
+      "materials": "82ebc6ebc158ec3750ae434f3e5405d72f48ab4f25f5648e33bd646acd54bc2e",
+      "identity": "e68bbdbae104d4aba36a46219e57c7d06419180660d7a2b84515d3eeb3f38a2d",
+      "art_direction": "71ba874bfd3731209a2213c221b1ad3789310c31750c4a15d4262591317989ff",
+      "preserve": "cc8beed6bb4f36da1f8e7676771efc5fd085a15a069cee8f0177070342be7d88",
+      "avoid": "0ef1da3175c603187a4335e74ccc96d7f9253b8b661a47d4a913db64a915424f",
+      "faces": "052b6f0aa6780b3ddb8e36358d3104a77e01f0e4eec8ed00100d2e7c85837aca",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

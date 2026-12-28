@@ -1,0 +1,59 @@
+{
+  "asset": "minecraft:item/red_dye",
+  "name": "Red Dye",
+  "family": "items.materials",
+  "materials": [
+    "organic"
+  ],
+  "identity": "A small pile of red dye powder or pigment granules, shown as a single inventory item with an irregular rounded mound silhouette and transparent background.",
+  "art_direction": {
+    "composition": "Paint it as a compact heap of mineral-red dye crystals and dust, with blocky facets of darker red massing under brighter cherry-red facets. Keep the shape loose and uneven, like a pinch of pigment gathered into a soft little mound.",
+    "palette": "Use vivid crimson, cherry red, and deep wine-red shadows, with a few warmer pinkish highlights and no extra colours beyond subtle red variation.",
+    "details": "Give the pile a dry, powdery look with chunky angular clumps and a few brighter planar flecks catching light. The edges should break up into irregular little projections, while the centre reads as denser and slightly darker.",
+    "character": "Make it feel rich, concentrated, and artisanal, like finely ground dye rather than wet liquid or a jewel.",
+    "silhouette": "Keep the irregular blob-like outline and the small upward bump near the top edge, so it still reads instantly as red dye powder.",
+    "lighting": "Use gentle top-left highlight logic with soft contact shadows tucked into the lower folds of the mound."
+  },
+  "preserve": [
+    "Single inventory icon with transparent background.",
+    "Irregular red pile silhouette with no container, bottle, or label.",
+    "Compact central mass with small uneven protrusions and stepped pixel edges.",
+    "Overall red dye identity and dry powder/pigment read."
+  ],
+  "avoid": [
+    "Do not turn it into a liquid, gem, berry, or flower.",
+    "Do not add a flask, bag, or any functional container.",
+    "Do not introduce text, symbols, or extra materials like glass or metal."
+  ],
+  "faces": {
+    "minecraft:item/red_dye": {
+      "part": "inventory icon",
+      "direction": "A small irregular heap of red powder-like material fills the sprite, with darker red masses in the middle and brighter red facets around the upper edges. The shape is compact and uneven, with transparent background around it and no container or opening. "
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The sprite could also be read as a small clump of dye crystals rather than pure powder; keep that ambiguity gentle."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "21a4d7664af55a355421b9e4e72f856f764fa462da07e9951e8c734d8ffbddc8",
+    "suggested_materials": [
+      "pigment"
+    ],
+    "generated": {
+      "family": "e88d53dd0f2c744db39f1e1f78b4f431256ef1acdae1b6a531a5ed8beca21e29",
+      "materials": "2ad15e2361d7e15e21eea0c46223c7ed112e77afa6196affed26e0d8bd363dc7",
+      "identity": "290928be9825b57d762ee9a8d0c7f9fcb6628063d343f43083573f8da8a18fcf",
+      "art_direction": "8435835db9415798dccc0caa9a9b1a20245b7b0e0aa3ac3f96226c8a8a32f6fc",
+      "preserve": "600fa72240eb0ab700e3650540e5f89bcb746e29c5b82b7a2f920f4a6f77368e",
+      "avoid": "b8902e4a432f91afb3c9c626664c3a0631d4dd8fc37f51d3c2ff64198734f422",
+      "faces": "901c0cd572d04f1d8e9b2c0bab195bac65991d8ee69a5ada9e89ac7cb2d35384",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "061655cc4ae16f03f1a528e6fa2cb559f059e26a26da9d889be274897ddbafa5"
+    }
+  }
+}

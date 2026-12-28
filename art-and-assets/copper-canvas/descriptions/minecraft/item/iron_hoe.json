@@ -1,0 +1,55 @@
+{
+  "asset": "minecraft:item/iron_hoe",
+  "name": "Iron Hoe",
+  "family": "items.tools",
+  "materials": [
+    "iron",
+    "honey_oak"
+  ],
+  "identity": "A single iron hoe as an inventory icon, shown diagonally with a short handle and a broad metal head at the upper end. The head is the recognisable hoe blade with its hooked neck; the tool has no extra fittings or markings beyond the handle and iron working end.",
+  "art_direction": {
+    "composition": "Keep the hoe slim and angular, with the handle stepping down-left and the iron head perched at the upper-right end. Use strong contrast between the pale metal head and the darker wooden shaft, with crisp overlap shadows where the neck meets the handle.",
+    "palette": "Cool grey iron with bright worn edges, paired with warm brown wood and a little muted shadowing. Let the metal read slightly lighter than the handle so the tool stays legible on a bright magenta transparency field.",
+    "details": "Paint the iron head as a flat, sturdy working plate with a squared shoulder and a bent neck, not a decorative blade. The shaft should be a simple wooden pole with a few straight grain strokes and small value shifts, keeping the silhouette clean and instantly readable.",
+    "character": "Plain, practical farm tool with a hand-forged look: compact, utilitarian, and slightly worn from use. It should feel durable rather than fancy.",
+    "edge_wear": "Add tiny bright nicks and silvery rubs only on exposed metal edges and the most touched part of the neck.",
+    "wood_grain": "Use long, sparse grain strokes along the handle so it feels cut from a real stick or haft without becoming busy."
+  },
+  "preserve": [
+    "One continuous hoe tool set on a diagonal from lower-left handle to upper-right metal head.",
+    "The iron working end must remain at the upper end, with the hooked transition into the shaft clearly visible.",
+    "No extra parts, sockets, straps, or decorations beyond the plain hoe silhouette."
+  ],
+  "avoid": [
+    "Adding a fancy forged emblem, bolts, or ornamental guard.",
+    "Making the blade curved like a scythe or adding a second prong.",
+    "Turning the handle into wrapped leather or metal."
+  ],
+  "faces": {
+    "minecraft:item/iron_hoe": {
+      "part": "iron head and neck",
+      "direction": "The sprite shows the pale iron working end at the upper-right, with a short hooked neck and a compact flat blade profile, separated cleanly from the handle by a sharp corner."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "91e32b5dbb46d78467b5ccef554774d350ce7b7741e4e9dcd11374c1d6245d59",
+    "suggested_materials": [],
+    "generated": {
+      "family": "1dc3bb4c3611f87f2cc2b447a9844fdf7dea7005da1d7eb0a3de11d7afb17c55",
+      "materials": "d8f9dfe4f82e6c6ec190310909b4d28a4a017549c73265f26ee629d9d54faf4d",
+      "identity": "05807cb5fbadf0c4b7f009190a1540ad0ad4a7c94b28be2680dae8cb9e4c615b",
+      "art_direction": "dec8b461830045dbaa8fb0bc8927c257da9b15cc8fb64ceb0b500141bfa56ef6",
+      "preserve": "b1f74bb9cfb992f9c095f74eb0d158c9e7fd4fdbdd2ee050a71b66aa1528411f",
+      "avoid": "1099c4ede06b3b7051bfc3dae9fa58c927de30961c175f0de060d8a3eafb9be2",
+      "faces": "3139ba81bc7ef21d2374ccfba997fe65cf4bcb0b7402ef346bf15a9bd811e9b3",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "asset": "create:block/andesite_block",
+  "name": "Andesite Block",
+  "family": "architecture.masonry",
+  "materials": [
+    "stone"
+  ],
+  "identity": "A single square andesite block from Create, a plain industrial stone cube with no openings or fittings. Its face reads as a layered stone plate with a darker border and a lighter central field, keeping a simple blocky silhouette.",
+  "art_direction": {
+    "composition": "Paint a compact stone slab-like block with a darker perimeter, a broad midtone field, and a slightly lighter inner patch that suggests subtle paneling rather than decoration. Keep the surface flat and architectural, with only small chipped facets and quiet tonal variation.",
+    "palette": "Cool grey stone with muted blue-grey shadows, soft pale highlights, and a slightly darker charcoal edge.",
+    "details": "Use broad chipped planes and faint mineral speckling, with the darkest tone reserved for the outer framing and corner seams. The center should feel smoother and a little lighter, as if a dressed stone face sits within a rougher border.",
+    "character": "Solid, utilitarian, and quietly engineered, like a block cut for a machine foundation.",
+    "surface_read": "Make the block feel evenly lit and heavy, with only gentle contact shading implied by the layout, not by cast shadows."
+  },
+  "preserve": [
+    "Square full-face block silhouette.",
+    "A darker outer border framing a lighter interior field.",
+    "No holes, ports, handles, hinges, or separate moving parts.",
+    "Simple stone appearance with minimal texture complexity."
+  ],
+  "avoid": [
+    "Any visible opening or cavity.",
+    "Metal trim, wood grain, or decorative ornament.",
+    "Perspective, lighting effects, or scene elements."
+  ],
+  "faces": {
+    "create:block/andesite_block": {
+      "part": "The full cube face shown by the atlas rectangle, including the darker outer frame and the lighter central stone field.",
+      "direction": "up, down, north on the RearBackPlate and Top regions; the left-side back plate regions are the matching stone continuation."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "de53142eeb83d6aede3d5a7471f2759da167bde6cac23b24d8db797db38cd20a",
+    "suggested_materials": [],
+    "generated": {
+      "family": "87b90911a81fefaedf4db215bb65e87d301d5122c4a7e013a3279aef77b72022",
+      "materials": "055ef6a5030cff1d5ab2e6a20bebad1cbc2e59179318e9d5b78d9f1140ac1360",
+      "identity": "ed240349b1e7eedf68b47d25d3c49da4b4d0ba12ae2fc54d5b7a19e9f095c4f5",
+      "art_direction": "247ff7437a846d9a8801e3f0a31d7ef9b126135f5c7d4a5e786a1a22fe296c44",
+      "preserve": "899eeeffea620a628e06f00e81328f68b97d4e7b3f1830fa475154ca060ef49b",
+      "avoid": "091002aaf035ff9474408410b5648b8b65430469386fd801f24e096688f0f3dd",
+      "faces": "098881e7c5146238f536cea003082ff1c33ff60e5dbc4414baeaa1c946e28c63",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

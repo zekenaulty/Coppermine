@@ -1,0 +1,54 @@
+{
+  "asset": "minecraft:item/wooden_pickaxe",
+  "name": "Wooden Pickaxe",
+  "family": "items.tools",
+  "materials": [
+    "honey_oak"
+  ],
+  "identity": "A simple wooden pickaxe seen as an inventory icon, with a diagonal wooden handle rising from lower left to upper right and a compact pick head set across the top. The head reads as two short arms around the shaft, with the blade mass on the right and the left arm shorter and flatter.",
+  "art_direction": {
+    "composition": "Keep the pickaxe small, centered, and clearly diagonal, with the handle forming the long lower-left to upper-right line and the head offset near the top-right. Preserve the blocky silhouette and the clear separation between handle and head.",
+    "palette": "Use warm honey-brown wood with slightly darker joints and richer shadow blocks, leaving the form readable against transparency. Keep the overall tone earthy and worked, with a modest satiny highlight on the worn edges.",
+    "details": "Paint the handle as a tapered wooden shaft with visible grain and a slightly darker wrapped or worn grip feel only through shading, not added bindings. Make the pick head a single wooden assembly with angular facets and modest edge wear, darker where parts overlap.",
+    "character": "Plain, sturdy, and handmade, like a first-tier tool cut from seasoned timber. It should feel practical and lightly worn rather than ornate.",
+    "shading": "Use two or three bold shadow shapes to show the head underlap and the shaft overlap, with fine broken contour strokes at the edges.",
+    "surface": "Add subtle grain direction along the handle and shorter grain on the head, keeping the material read as wood rather than metal or stone."
+  },
+  "preserve": [
+    "One wooden pickaxe silhouette with a long diagonal handle.",
+    "Head positioned near the upper-right end of the shaft.",
+    "Blocky, compact icon proportions with transparent empty space around the tool."
+  ],
+  "avoid": [
+    "Any metal-looking blade or reinforced fitting.",
+    "Extra straps, nails, sockets, or decorative markings.",
+    "Changing the tool into a shovel, axe, or hoe."
+  ],
+  "faces": {
+    "minecraft:item/wooden_pickaxe": {
+      "part": "full icon",
+      "direction": "A single diagonal wooden pickaxe with a long shaft from lower left to upper right and a small, asymmetrical head at the top-right end. The sprite shows a separate head mass crossing the shaft, with darker overlap beneath and clear transparent background around the tool."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "fda66b73d7eca3498cd8017eed96ec19666129df3430205f47c45fc0c5f99d46",
+    "suggested_materials": [],
+    "generated": {
+      "family": "1dc3bb4c3611f87f2cc2b447a9844fdf7dea7005da1d7eb0a3de11d7afb17c55",
+      "materials": "14b7261e92f4b559fa582cbe61e7a67cfb57a92da9d95b0739c12e0e0f3a349e",
+      "identity": "999052b639cc6a4f9bb45a52ff33ed20bed826d926fbfed576185864277fc056",
+      "art_direction": "72e77bdd643d75830c082721072f397d454d639af32cec283358e75cdfac021d",
+      "preserve": "a515a8044a3038024cd7e6a3018adf88ced7861cfd8647e3a4abdb4d18e21642",
+      "avoid": "dbcaf6744140e1e8b2d6909eebb757a91da09ceb74a770171feeae50c12930d8",
+      "faces": "586b56f0ad1edc1ced777b0d50fc15d0fcafc2f22d67f3da81a13778243bcf6d",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

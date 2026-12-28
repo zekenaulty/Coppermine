@@ -1,0 +1,54 @@
+{
+  "asset": "minecraft:item/melon_slice",
+  "name": "Melon Slice",
+  "family": "items.food",
+  "materials": [
+    "organic"
+  ],
+  "identity": "A single wedge of melon, shown as a cut fruit slice with a curved rind, a red flesh body, and a pale seedless inner edge. It is angled in profile with the rind forming the outer arc and the cut face open toward the viewer.",
+  "art_direction": {
+    "composition": "Paint it as a compact triangular fruit wedge with chunky voxel facets, a thick green rind wrapping the outer edge, and a fleshy red interior that steps down toward a pale creamy strip at the cut edge. Keep the silhouette crisp and appetising, with the main mass reading clearly as a slice rather than a whole melon.",
+    "palette": "Use ripe melon reds and warm pinks for the flesh, olive to yellow-green for the rind, and a small pale beige highlight where the inner pith catches light. Keep the tones saturated but natural, with darker accent shadows tucked under the rind and along the lower edge.",
+    "details": "Show a smooth curved rind band on the outside, a blocky red flesh wedge above it, and a small lighter inner strip where the slice has been cut. Leave the center clean and seedless, with only simple colour transitions and no extra garnish or damage.",
+    "character": "Fresh, juicy, and simple, like a cleanly cut fruit wedge in a hand-painted adventure sprite.",
+    "lighting": "Use soft even illumination with only a few compact shadow shapes to separate rind, flesh, and the lower underside."
+  },
+  "preserve": [
+    "Single melon slice only, not a whole melon.",
+    "Curved outer rind on the outside edge and red flesh filling the interior.",
+    "Triangular wedge silhouette with the cut face exposed.",
+    "No seeds, stem, leaves, bite marks, or added garnish."
+  ],
+  "avoid": [
+    "Do not turn it into a fruit bowl, stack, or plate.",
+    "Do not add a plate, knife, or background.",
+    "Do not add visible seeds or a glossy syrupy coating."
+  ],
+  "faces": {
+    "minecraft:item/melon_slice": {
+      "part": "entire fruit slice",
+      "direction": "A single angled melon wedge sprite with a thick olive-green rind wrapping the outer curve, a red flesh mass stepping up toward the top-left, and a pale cut strip along the inner edge."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "63497d2dad2b1d3ea9d086fc02fde1db6275123fb18a9c47eac5a5dbe7d34fa6",
+    "suggested_materials": [],
+    "generated": {
+      "family": "eb328c80b2b4dc64099bf4dd055eb8b728ef6b2b590117e117bea7673a0a96d1",
+      "materials": "2ad15e2361d7e15e21eea0c46223c7ed112e77afa6196affed26e0d8bd363dc7",
+      "identity": "3be5e6af1b15fb90476228ec45295d78060a694a7f3e36d96db68340aa3c5149",
+      "art_direction": "f4a8327cb32fe4b0c0f13d2a0796c9434eec533e91adecf81a7988db64b8a3bf",
+      "preserve": "2434f4bb46172f1b49a20e0237cca90a0de5d30236f85aef73f101acd0f7b269",
+      "avoid": "6fce1c8f04d4df89822e0efb8159deaccf61d232058526d078d9921b12d9a868",
+      "faces": "467c6008d5a184589a85eb09ebdb5d2f2b2b70bf7b9a925cd882b3702c29a804",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

@@ -1,0 +1,59 @@
+{
+  "asset": "minecraft:item/bone_meal",
+  "name": "Bone Meal",
+  "family": "items.materials",
+  "materials": [
+    "stone",
+    "paper"
+  ],
+  "identity": "A loose heap of bone meal powder as an inventory item, shown as an irregular clustered pile with no container or tool parts. It reads as a compact scattering of pale bone fragments and dust, with open magenta transparency around the shape.",
+  "art_direction": {
+    "composition": "Build the icon from overlapping angular chips and powdery clumps, keeping the silhouette jagged and uneven rather than round. Use a few larger pale masses to anchor the pile, then break the edges into smaller shards and flecks.",
+    "palette": "Off-white, light grey, and cool bluish grey, with tiny darker shadow notes to separate the fragments. Keep the overall value high and the contrast soft so it feels chalky and dry.",
+    "details": "Suggest a chalk-dust surface with a few faceted bone-like pieces nested together, using crisp pixel steps to imply grain without any single dominant bone shape. The cluster should feel light, crumbly, and slightly translucent at the margins.",
+    "character": "Plain, utilitarian, and mineral-dry, like ground bone prepared for crafting. The mood is clean and workmanlike rather than organic or bloody.",
+    "shading": "Group the shadows into two or three compact blocks tucked under overlaps, leaving most of the form bright and simple.",
+    "edge_treatment": "Keep the contour broken and slightly irregular, with a few isolated pixels suggesting dust escaping the pile."
+  },
+  "preserve": [
+    "A single inventory icon with transparent background.",
+    "An irregular pile silhouette made of several pale fragments clustered together.",
+    "No handle, bottle, bowl, or other carrier object."
+  ],
+  "avoid": [
+    "Any explicit container or packaging.",
+    "Bones rendered as a skull, limb, or recognizable anatomy.",
+    "Strong colour, dirt, or gore."
+  ],
+  "faces": {
+    "minecraft:item/bone_meal": {
+      "part": "inventory icon",
+      "direction": "An irregular heap of pale bone meal fragments filling the sprite, with larger off-white blocks interlocked among smaller grey-shadowed chips and open transparent gaps around the outline."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "Whether the brightest areas read more as powdered dust or small bone chips in the original."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "53b598dd917e8dc3442cb83bb9b0a5b55789b56b29f279ebecde18ef9c7c4af7",
+    "suggested_materials": [
+      "chalk"
+    ],
+    "generated": {
+      "family": "e88d53dd0f2c744db39f1e1f78b4f431256ef1acdae1b6a531a5ed8beca21e29",
+      "materials": "9afaeff123b9efb73eece8c2d20cf3c254576ef4a957a178cf42f452ec89f0fb",
+      "identity": "d15beb9da18168e118653cc659ad4be3186f1c87748ea57d77cc564d89b75b57",
+      "art_direction": "772021d3674365b2c1045ac0cd2a2598fdfaa24954805e6b519295ca2069c0f6",
+      "preserve": "43518dd6e8085d9a5d23dc30cd7f203474d4857a395f5f54759954ea045e82b8",
+      "avoid": "e9b9e62d21424173fdbd3c3a3bf2409694e3631053fe31d009fcdef4345c1b58",
+      "faces": "2fb6b9c94ab5be99a4917c1fb7c6f65946124cc7812ab3e8409a470ec0271925",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "b26917035538ecaf99ebd34825f6c8e9c22f267e0efd41e99f6c7ddb8676b902"
+    }
+  }
+}

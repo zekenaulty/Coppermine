@@ -1,0 +1,60 @@
+{
+  "asset": "minecraft:block/lodestone",
+  "name": "Lodestone",
+  "family": "architecture.masonry",
+  "materials": [
+    "stone",
+    "stone_brick"
+  ],
+  "identity": "A square lodestone block with a framed, concentric stone target on the side face and a plain inset stone top. The side face reads as a centered circular mechanism motif within a square block, while the top is a quieter flat cap with a shallow central depression.",
+  "art_direction": {
+    "composition": "Blocky cut-stone mass with a stronger dark frame around the side emblem and a simpler, flatter top plane. Keep the geometry rigid and symmetrical, with the circular center softly nested inside squared borders.",
+    "palette": "Cool mid-grey stone with darker slate-grey framing and pale grey highlight blocks, all kept muted and even. Use small value shifts rather than color variety, so the pattern stays legible without looking ornate.",
+    "details": "The side texture shows a square stone border, a darker rounded inner ring, and a central grey disc-like core set into the face. The top texture is mostly plain stone with a subtle square border and a faintly recessed center, with no openings or fittings.",
+    "character": "Heavy, precise, and a little archaic, like a carved calibration stone for a clockwork surveyor. It should feel weighty and exact rather than decorative.",
+    "surface_treatment": "Use crisp chipped edges and faint tool-squared planes, with only minimal wear at corners and joins.",
+    "motif_clarity": "Make the side emblem read immediately as a centered target-like inlay, not as a picture or symbol panel."
+  },
+  "preserve": [
+    "Square block silhouette with no protrusions or openings.",
+    "Side face has a centered circular inlay framed by darker stone.",
+    "Top face stays plain and inset, with a subtle central depression.",
+    "Overall orientation and symmetry of the lodestone pattern."
+  ],
+  "avoid": [
+    "Adding seams, sockets, handles, or glowing elements.",
+    "Turning the side motif into text, machinery parts, or a portal-like opening.",
+    "Using strong decorative contrast or ornate masonry detailing."
+  ],
+  "faces": {
+    "minecraft:block/lodestone_side": {
+      "part": "side emblem face",
+      "direction": "A square stone face with a darker outer frame, a broad inner ring, and a centered round core nested like an inset calibration disk."
+    },
+    "minecraft:block/lodestone_top": {
+      "part": "top cap",
+      "direction": "A mostly flat stone top with a lighter rim, muted inner squares, and a shallow central recess that stays quiet and plain."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "541df847176fd977f149814e1b50b89c9a809ddce621c9ad98b6ca92b6b07c1d",
+    "suggested_materials": [],
+    "generated": {
+      "family": "87b90911a81fefaedf4db215bb65e87d301d5122c4a7e013a3279aef77b72022",
+      "materials": "aa8203a7c068bfd4fbcb542f84c9d4f1718795f402bdc4bc4227d924b2be5f51",
+      "identity": "a91d92025e4b5b38d7f2c70711a24cf74ce59a4b2dc9b5ed8d16da82d2c1888a",
+      "art_direction": "2f743176fd194202cdee59db81adbd0955c7bd6cf11e6158a729a78ae28659db",
+      "preserve": "d89ad0c1d44d40a916a12cd96d1affc85d1f705a11bc877f7f57f132b7fda60a",
+      "avoid": "0b7fe098c4d0359f1997cae718505f2ab8efdacc75389f1ab79b987e639d952b",
+      "faces": "84fa7bd706a6c341f71050f434bbf469abf55c91630236c9f2d886a8ce250088",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

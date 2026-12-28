@@ -1,0 +1,59 @@
+{
+  "asset": "create:block/threshold_switch/level_2",
+  "name": "Level 2",
+  "family": "machinery.create",
+  "materials": [
+    "brass",
+    "forged_iron",
+    "redstone"
+  ],
+  "identity": "A Create threshold switch at level 2: a small wall-mounted mechanical indicator with a bright upper face and a darker lower band, centered around a vertical red-lit core. It reads as a compact gauge panel whose state is shown by the glowing red center and the warm brass-like housing around it.",
+  "art_direction": {
+    "composition": "Keep the sprite as a simple rectangular block face with a wide pale-gold upper section, a deep dark lower section, and a centered vertical red column running through the middle. Preserve the crisp horizontal separation and the blocky, symmetrical layout that makes the level read instantly.",
+    "palette": "Warm honey-gold and amber metal against dark brown iron shadows, with a saturated red core that feels powered and active. Use restrained highlights and a few deeper maroon recesses so the indicator feels mechanical rather than decorative.",
+    "details": "The upper half should look like a smooth brass plate with a darker inset center, while the lower half is a heavier iron casing with a red glowing window or indicator strip in the middle. Keep the edges simple and squared, with only small contact-darkening and wear around the joints.",
+    "character": "Tight, engineered, and slightly industrial, like a precision switch in a clockwork factory. The glow should feel contained and deliberate, not magical or flame-like.",
+    "lighting": "Make the red central area the only lit element, with the surrounding metal staying matte and subdued.",
+    "surface_treatment": "Use bold flat shadow shapes and thin broken contour strokes to suggest stamped metal and worn edges without adding extra parts."
+  },
+  "preserve": [
+    "Rectangular single-face sprite layout.",
+    "Wide warm upper band, darker lower band, and a centered vertical red core.",
+    "No added openings, knobs, handles, text, or side hardware.",
+    "Symmetrical, compact indicator-like silhouette with clearly readable level state."
+  ],
+  "avoid": [
+    "Do not turn the center into a flame, lens, or glass window.",
+    "Do not add bolts, pipes, or extra mechanical attachments not present in the original.",
+    "Do not soften the block into a rounded gauge; keep the crisp voxel geometry."
+  ],
+  "faces": {
+    "create:block/threshold_switch/level_2": {
+      "part": "single switch face",
+      "direction": "A flat rectangular panel with a pale brass upper field, a dark brown iron lower field, and a centered vertical red-lit column that anchors the whole design. The sprite should read as a level indicator with a contained powered strip rather than a full device drawing."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "5c440a5b51947ba3f3e82fde59e78c5ec84c0c3cba29ded529ba7d576a1f15fc",
+    "suggested_materials": [
+      "glowing red crystal"
+    ],
+    "generated": {
+      "family": "61fc734af76956d332587ffa16d1e4a9541cfec0fa2f5eff9505e5b03370f584",
+      "materials": "b951592cbe7c1a94e0bff7e1c7cab88c087431a72a8020da816e4983dd7e3d4e",
+      "identity": "c1de5c160c5e5d8809c47aa974b7ff8c356de210af0e01bf228c9d5420a10216",
+      "art_direction": "c4b4d51889e4e3dddc3711118eecd4aed5e22ae78ee94c5d18521ce6fcea0844",
+      "preserve": "1ba08ea3043bb3d192fcf95050ccacd4a82716a1ee23fd4000574de817483055",
+      "avoid": "1feffb111729ba5560367f4240e1145ab50c10498976d60ee375ed328c24b4fb",
+      "faces": "29f847231983650b7b7d0bad32ca1910ea569cb6dca93fee924ef89b290915fe",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

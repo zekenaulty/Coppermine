@@ -1,0 +1,57 @@
+{
+  "asset": "create:block/palettes/natural_scoria",
+  "name": "Natural Scoria",
+  "family": "terrain.rock",
+  "materials": [
+    "netherrack",
+    "stone"
+  ],
+  "identity": "A natural scoria block: a roughly hewn volcanic stone surface with no seams, hardware, or distinct constructed parts. It reads as a dense, irregular rock mass rather than a manufactured block.",
+  "art_direction": {
+    "composition": "Fill the square with an even, repeating rocky field built from chunky irregular facets and scattered darker pits. Keep the texture non-directional and blocky, with only small tonal shifts and no visible edge, border, or landmark.",
+    "palette": "Deep umber, dark chocolate brown, burnt sienna, and a few near-black recesses, with sparse muted reddish notes in the midtones.",
+    "details": "Use broken angular patches, soft porous dimples, and occasional lighter brown flecks to suggest volcanic roughness. Shadows should stay local and compact, forming only a few bold shapes rather than a fine granular noise.",
+    "character": "Heavy, dry, and heat-darkened, with a coarse lava-rock character that feels primitive and resilient.",
+    "surface_rhythm": "Keep the pattern distributed across the whole tile so copies tile cleanly without forming bands or motifs.",
+    "value_structure": "Reserve the darkest browns for recessed pockets and the warmest browns for raised chips and worn facets."
+  },
+  "preserve": [
+    "Single natural rock block with no openings, fittings, or separate parts.",
+    "Rough volcanic scoria look with irregular dark pits and chunky mottled facets.",
+    "No directional feature or recognizable face orientation; it must tile as a plain terrain block."
+  ],
+  "avoid": [
+    "Any bricks, cracks in a pattern, or engineered surface details.",
+    "Bright mineral specks, glassy shine, or wet-looking highlights.",
+    "A strong repeating grid, stripe, or radial motif."
+  ],
+  "faces": {
+    "create:block/palettes/natural_scoria": {
+      "part": "entire block surface",
+      "direction": "A full 16x16 tile of rough volcanic rock, packed with dark porous cavities, uneven brown facets, and scattered warmer patches that sit flush with the surface. No openings, rims, or separate elements appear; the block should read as one solid scoria mass. "
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "8d17e15cdbf5ea4e0257de71f9d11cc234426f4636d82d8ae89bc9e46b6c7808",
+    "suggested_materials": [
+      "scoria"
+    ],
+    "generated": {
+      "family": "add9af30e553a96e1e8123e64fe634a18e826222871306fe5128db4339de9f24",
+      "materials": "f0e243c4125b1320a86483b8964b0bce86733d2fa7cd30c4d6c631124dbb97b1",
+      "identity": "71db6e5af49569f390e819d1e937530101b27b91813021bdc9e397e512fc3dfd",
+      "art_direction": "fab5fdd8824082c99115fb735e183b98e8191973c53850105d3db899a3a12c31",
+      "preserve": "9aeaf7138e6d2711d4384c03ec7b09578cd7b71b85340d14b029dfcf015120bf",
+      "avoid": "9555a3afbdf1627572141760051e9e8e57e7e9b61198f0b6f522d70b3daeae1b",
+      "faces": "3d75e1f1eecfd4fbbc4535350ac20b3444ba143d27ddd5737a0563e5967d8701",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}
