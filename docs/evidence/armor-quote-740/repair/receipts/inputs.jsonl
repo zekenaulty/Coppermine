@@ -1,0 +1,97 @@
+{"action": "2b8ab02898aa", "cmd": "key", "game_time_before": 1558, "request": {"action": "click", "exact": false, "mapping": "key.hotbar.9"}}
+{"action": "d688d29d44de", "cmd": "key", "game_time_before": 1567, "request": {"action": "click", "exact": false, "mapping": "key.use"}}
+{"action": "99a9e0166f3b", "cmd": "mouse", "game_time_before": 1602, "request": {"action": "click", "button": 0, "x": 132.0, "y": 93.0}}
+{"action": "68d530c45902", "cmd": "mouse", "game_time_before": 1623, "request": {"action": "click", "button": 0, "x": 132.0, "y": 75.0}}
+{"action": "a96d98e4a52a", "cmd": "mouse", "game_time_before": 1650, "request": {"action": "click", "button": 0, "x": 298.0, "y": 78.0}}
+{"action": "e025f26797ad", "cmd": "mouse", "game_time_before": 1670, "request": {"action": "click", "button": 0, "x": 328.0, "y": 98.0}}
+{"action": "d1bf9d5fb3c1", "cmd": "raw-key", "game_time_before": 1689, "request": {"action": "down", "key": "key.keyboard.left.shift"}}
+{"action": "619f8911c842", "cmd": "mouse", "game_time_before": 1699, "request": {"action": "click", "button": 0, "x": 239.0, "y": 259.0}}
+{"action": "464f051e0200", "cmd": "raw-key", "game_time_before": 1717, "request": {"action": "up", "key": "key.keyboard.left.shift"}}
+{"action": "42fa39446066", "cmd": "mouse", "game_time_before": 1878, "request": {"action": "click", "button": 0, "x": 199.0, "y": 116.0}}
+{"action": "29b14ea36344", "cmd": "raw-key", "game_time_before": 2135, "request": {"action": "down", "key": "key.keyboard.left.control"}}
+{"action": "0a778edd8125", "cmd": "raw-key", "game_time_before": 2165, "request": {"action": "up", "key": "key.keyboard.left.control"}}
+{"action": "d960e501bca0", "cmd": "raw-key", "game_time_before": 2175, "request": {"action": "click", "key": "key.keyboard.escape"}}
+{"action": "962bb198a40e", "cmd": "key", "game_time_before": 2204, "request": {"action": "click", "exact": false, "mapping": "key.inventory"}}
+{"action": "75c30cb7a87d", "cmd": "raw-key", "game_time_before": 2228, "request": {"action": "down", "key": "key.keyboard.left.shift"}}
+{"action": "ae7bdb87b5a2", "cmd": "mouse", "game_time_before": 2236, "request": {"action": "click", "button": 0, "x": 203.0, "y": 104.0}}
+{"action": "4744585e76f5", "cmd": "raw-key", "game_time_before": 2253, "request": {"action": "up", "key": "key.keyboard.left.shift"}}
+{"action": "ab321953d4b6", "cmd": "raw-key", "game_time_before": 2265, "request": {"action": "down", "key": "key.keyboard.left.shift"}}
+{"action": "9ea06e65e2e9", "cmd": "mouse", "game_time_before": 2274, "request": {"action": "click", "button": 0, "x": 203.0, "y": 122.0}}
+{"action": "3c97b48dec8f", "cmd": "raw-key", "game_time_before": 2291, "request": {"action": "up", "key": "key.keyboard.left.shift"}}
+{"action": "5f46fd12d594", "cmd": "raw-key", "game_time_before": 2301, "request": {"action": "down", "key": "key.keyboard.left.shift"}}
+{"action": "7b998b10afd1", "cmd": "mouse", "game_time_before": 2310, "request": {"action": "click", "button": 0, "x": 203.0, "y": 140.0}}
+{"action": "3d53d13a1129", "cmd": "raw-key", "game_time_before": 2326, "request": {"action": "up", "key": "key.keyboard.left.shift"}}
+{"action": "1358ad0dc04c", "cmd": "raw-key", "game_time_before": 2335, "request": {"action": "down", "key": "key.keyboard.left.shift"}}
+{"action": "e2618c3d2740", "cmd": "mouse", "game_time_before": 2342, "request": {"action": "click", "button": 0, "x": 203.0, "y": 158.0}}
+{"action": "5206ed45bb52", "cmd": "raw-key", "game_time_before": 2360, "request": {"action": "up", "key": "key.keyboard.left.shift"}}
+{"action": "7ce8b3b611ff", "cmd": "raw-key", "game_time_before": 2369, "request": {"action": "click", "key": "key.keyboard.escape"}}
+{"action": "7eaa5e16c38a", "cmd": "key", "game_time_before": 2438, "request": {"action": "click", "exact": false, "mapping": "key.hotbar.9"}}
+{"action": "d0f97ec89271", "cmd": "key", "game_time_before": 2446, "request": {"action": "click", "exact": false, "mapping": "key.use"}}
+{"action": "c56ba399c5b5", "cmd": "mouse", "game_time_before": 2478, "request": {"action": "click", "button": 0, "x": 132.0, "y": 93.0}}
+{"action": "50d7b3adde9a", "cmd": "mouse", "game_time_before": 2496, "request": {"action": "click", "button": 0, "x": 132.0, "y": 75.0}}
+{"action": "d66f346b1e34", "cmd": "mouse", "game_time_before": 2516, "request": {"action": "click", "button": 0, "x": 298.0, "y": 78.0}}
+{"action": "312c8e507157", "cmd": "raw-key", "game_time_before": 2533, "request": {"action": "down", "key": "key.keyboard.left.shift"}}
+{"action": "1505e855f340", "cmd": "mouse", "game_time_before": 2544, "request": {"action": "click", "button": 0, "x": 239.0, "y": 259.0}}
+{"action": "2265cec6f7cb", "cmd": "raw-key", "game_time_before": 2563, "request": {"action": "up", "key": "key.keyboard.left.shift"}}
+{"action": "abc077e14eed", "cmd": "raw-key", "game_time_before": 2612, "request": {"action": "down", "key": "key.keyboard.left.shift"}}
+{"action": "2758f488d62c", "cmd": "raw-key", "game_time_before": 2638, "request": {"action": "up", "key": "key.keyboard.left.shift"}}
+{"action": "780304337ba0", "cmd": "raw-key", "game_time_before": 2646, "request": {"action": "down", "key": "key.keyboard.left.shift"}}
+{"action": "f2c28df52d00", "cmd": "mouse", "game_time_before": 2654, "request": {"action": "click", "button": 0, "x": 199.0, "y": 116.0}}
+{"action": "a7e6a2dcfa63", "cmd": "raw-key", "game_time_before": 2670, "request": {"action": "up", "key": "key.keyboard.left.shift"}}
+{"action": "18e13ed9f473", "cmd": "raw-key", "game_time_before": 2758, "request": {"action": "down", "key": "key.keyboard.left.control"}}
+{"action": "02d02c57ef5c", "cmd": "raw-key", "game_time_before": 2784, "request": {"action": "up", "key": "key.keyboard.left.control"}}
+{"action": "80d2ed51fac0", "cmd": "mouse", "game_time_before": 2798, "request": {"action": "click", "button": 0, "x": 199.0, "y": 116.0}}
+{"action": "d4d63309d99a", "cmd": "raw-key", "game_time_before": 2823, "request": {"action": "down", "key": "key.keyboard.left.shift"}}
+{"action": "e6e7fc07e43e", "cmd": "mouse", "game_time_before": 2830, "request": {"action": "click", "button": 0, "x": 199.0, "y": 116.0}}
+{"action": "5490c467a887", "cmd": "raw-key", "game_time_before": 2848, "request": {"action": "up", "key": "key.keyboard.left.shift"}}
+{"action": "613e8bb65b8a", "cmd": "raw-key", "game_time_before": 2897, "request": {"action": "down", "key": "key.keyboard.left.control"}}
+{"action": "6601fbde32fe", "cmd": "raw-key", "game_time_before": 2927, "request": {"action": "up", "key": "key.keyboard.left.control"}}
+{"action": "7362492709de", "cmd": "raw-key", "game_time_before": 2936, "request": {"action": "down", "key": "key.keyboard.left.shift"}}
+{"action": "ad2692266598", "cmd": "mouse", "game_time_before": 2946, "request": {"action": "click", "button": 0, "x": 248.0, "y": 134.0}}
+{"action": "9a4a07c11f03", "cmd": "raw-key", "game_time_before": 2963, "request": {"action": "up", "key": "key.keyboard.left.shift"}}
+{"action": "126fc19fc797", "cmd": "raw-key", "game_time_before": 2974, "request": {"action": "down", "key": "key.keyboard.left.shift"}}
+{"action": "2d0b913dcf9d", "cmd": "mouse", "game_time_before": 2985, "request": {"action": "click", "button": 0, "x": 257.0, "y": 259.0}}
+{"action": "8aab27dfdde0", "cmd": "raw-key", "game_time_before": 3003, "request": {"action": "up", "key": "key.keyboard.left.shift"}}
+{"action": "335b8b343bd7", "cmd": "mouse", "game_time_before": 3051, "request": {"action": "click", "button": 0, "x": 298.0, "y": 167.0}}
+{"action": "036b252c5b13", "cmd": "raw-key", "game_time_before": 3075, "request": {"action": "click", "key": "key.keyboard.escape"}}
+{"action": "8e58a0f8a1d3", "cmd": "key", "game_time_before": 3103, "request": {"action": "click", "exact": false, "mapping": "key.inventory"}}
+{"action": "e2c7bbc3f87c", "cmd": "raw-key", "game_time_before": 3125, "request": {"action": "down", "key": "key.keyboard.left.shift"}}
+{"action": "cf1014318037", "cmd": "mouse", "game_time_before": 3131, "request": {"action": "click", "button": 0, "x": 203.0, "y": 122.0}}
+{"action": "fa0e97e1e2e7", "cmd": "raw-key", "game_time_before": 3148, "request": {"action": "up", "key": "key.keyboard.left.shift"}}
+{"action": "0416d9d865f1", "cmd": "raw-key", "game_time_before": 3156, "request": {"action": "click", "key": "key.keyboard.escape"}}
+{"action": "f7cdb2c504af", "cmd": "key", "game_time_before": 3218, "request": {"action": "click", "exact": false, "mapping": "key.hotbar.9"}}
+{"action": "3b7422193607", "cmd": "key", "game_time_before": 3227, "request": {"action": "click", "exact": false, "mapping": "key.use"}}
+{"action": "0b4701c3d4ab", "cmd": "mouse", "game_time_before": 3261, "request": {"action": "click", "button": 0, "x": 132.0, "y": 93.0}}
+{"action": "1b50beb92b68", "cmd": "mouse", "game_time_before": 3279, "request": {"action": "click", "button": 0, "x": 132.0, "y": 75.0}}
+{"action": "cade4742f23f", "cmd": "mouse", "game_time_before": 3303, "request": {"action": "click", "button": 0, "x": 298.0, "y": 78.0}}
+{"action": "83c70434d139", "cmd": "raw-key", "game_time_before": 3321, "request": {"action": "down", "key": "key.keyboard.left.shift"}}
+{"action": "ff64608955d1", "cmd": "mouse", "game_time_before": 3332, "request": {"action": "click", "button": 0, "x": 239.0, "y": 259.0}}
+{"action": "580a67a2995f", "cmd": "raw-key", "game_time_before": 3352, "request": {"action": "up", "key": "key.keyboard.left.shift"}}
+{"action": "b4b7a852f68e", "cmd": "mouse", "game_time_before": 3442, "request": {"action": "click", "button": 0, "x": 199.0, "y": 116.0}}
+{"action": "d7da2a0d869f", "cmd": "raw-key", "game_time_before": 3706, "request": {"action": "down", "key": "key.keyboard.left.shift"}}
+{"action": "91f4f10d3f09", "cmd": "raw-key", "game_time_before": 3728, "request": {"action": "up", "key": "key.keyboard.left.shift"}}
+{"action": "9d771d2a6744", "cmd": "raw-key", "game_time_before": 3736, "request": {"action": "down", "key": "key.keyboard.left.shift"}}
+{"action": "b405d2dd8760", "cmd": "raw-key", "game_time_before": 3761, "request": {"action": "up", "key": "key.keyboard.left.shift"}}
+{"action": "89bfea83a361", "cmd": "raw-key", "game_time_before": 3770, "request": {"action": "down", "key": "key.keyboard.left.shift"}}
+{"action": "aea1b3c9dff2", "cmd": "raw-key", "game_time_before": 3792, "request": {"action": "up", "key": "key.keyboard.left.shift"}}
+{"action": "6d281bc2c6f6", "cmd": "raw-key", "game_time_before": 3833, "request": {"action": "down", "key": "key.keyboard.left.shift"}}
+{"action": "7209f6ddae8c", "cmd": "raw-key", "game_time_before": 3856, "request": {"action": "up", "key": "key.keyboard.left.shift"}}
+{"action": "adf15e080ae0", "cmd": "raw-key", "game_time_before": 3932, "request": {"action": "down", "key": "key.keyboard.left.shift"}}
+{"action": "9bcdf3b72bd0", "cmd": "raw-key", "game_time_before": 3958, "request": {"action": "up", "key": "key.keyboard.left.shift"}}
+{"action": "50936615657e", "cmd": "raw-key", "game_time_before": 3999, "request": {"action": "down", "key": "key.keyboard.left.shift"}}
+{"action": "59caee18c255", "cmd": "mouse", "game_time_before": 4007, "request": {"action": "click", "button": 0, "x": 199.0, "y": 116.0}}
+{"action": "55e92097989c", "cmd": "raw-key", "game_time_before": 4024, "request": {"action": "up", "key": "key.keyboard.left.shift"}}
+{"action": "e91569886d6b", "cmd": "mouse", "game_time_before": 4041, "request": {"action": "click", "button": 0, "x": 199.0, "y": 116.0}}
+{"action": "6c2d19e34f04", "cmd": "raw-key", "game_time_before": 4061, "request": {"action": "down", "key": "key.keyboard.left.shift"}}
+{"action": "37b30635958d", "cmd": "mouse", "game_time_before": 4069, "request": {"action": "click", "button": 0, "x": 199.0, "y": 116.0}}
+{"action": "62e1f59e9fa7", "cmd": "raw-key", "game_time_before": 4086, "request": {"action": "up", "key": "key.keyboard.left.shift"}}
+{"action": "3315855c39ab", "cmd": "raw-key", "game_time_before": 4130, "request": {"action": "down", "key": "key.keyboard.left.control"}}
+{"action": "feb9af0fe0e2", "cmd": "raw-key", "game_time_before": 4155, "request": {"action": "up", "key": "key.keyboard.left.control"}}
+{"action": "6a88f5b24d22", "cmd": "raw-key", "game_time_before": 4300, "request": {"action": "down", "key": "key.keyboard.left.shift"}}
+{"action": "f4ad3aa0a7f7", "cmd": "raw-key", "game_time_before": 4327, "request": {"action": "up", "key": "key.keyboard.left.shift"}}
+{"action": "ffec217ae9c0", "cmd": "raw-key", "game_time_before": 4335, "request": {"action": "down", "key": "key.keyboard.left.shift"}}
+{"action": "14e10da59906", "cmd": "mouse", "game_time_before": 4343, "request": {"action": "click", "button": 0, "x": 248.0, "y": 134.0}}
+{"action": "f0d8a2c9f331", "cmd": "raw-key", "game_time_before": 4360, "request": {"action": "up", "key": "key.keyboard.left.shift"}}
+{"action": "365f173a78a2", "cmd": "raw-key", "game_time_before": 4372, "request": {"action": "click", "key": "key.keyboard.escape"}}
+{"action": "30dbd7ffb4fa", "cmd": "raw-key", "game_time_before": null, "request": {"action": "click", "key": "key.keyboard.escape"}}
+{"action": "30ea64b289ac", "cmd": "mouse", "game_time_before": null, "request": {"action": "click", "button": 0, "x": 326.0, "y": 233.0}}

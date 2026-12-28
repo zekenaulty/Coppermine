@@ -1,0 +1,225 @@
+[
+  {
+    "Slot": 0,
+    "count": 1,
+    "id": "minecraft:written_book"
+  },
+  {
+    "Slot": 1,
+    "count": 2,
+    "id": "minecraft:iron_ingot"
+  },
+  {
+    "Slot": 2,
+    "count": 8,
+    "id": "minecraft:gold_ingot"
+  },
+  {
+    "Slot": 3,
+    "count": 10,
+    "id": "coppermine:bronze_ingot"
+  },
+  {
+    "Slot": 7,
+    "count": 1,
+    "id": "coppermine:bronze_block"
+  },
+  {
+    "Slot": 8,
+    "count": 2,
+    "id": "minecraft:iron_block"
+  },
+  {
+    "Slot": 9,
+    "components": {
+      "minecraft:custom_data": {
+        "CopperEquipment": {
+          "ArmorCredits": {
+            "minecraft:copper_ingot": [
+              0,
+              1
+            ]
+          },
+          "Id": [
+            0,
+            740,
+            764,
+            1
+          ],
+          "Investments": {
+            "minecraft:copper_ingot": 1
+          },
+          "Protection": 2304
+        }
+      },
+      "minecraft:max_damage": 388
+    },
+    "count": 1,
+    "id": "coppermine:clockwork_helmet"
+  },
+  {
+    "Slot": 10,
+    "components": {
+      "minecraft:custom_data": {
+        "CopperEquipment": {
+          "ArmorCredits": {
+            "minecraft:iron_ingot": [
+              0,
+              32
+            ]
+          },
+          "Core": "minecraft:iron_ingot",
+          "CoreTier": 1,
+          "Id": [
+            0,
+            740,
+            764,
+            2
+          ],
+          "Investments": {
+            "minecraft:iron_ingot": 32
+          },
+          "Protection": 2304
+        }
+      },
+      "minecraft:max_damage": 614
+    },
+    "count": 1,
+    "id": "coppermine:clockwork_chestplate"
+  },
+  {
+    "Slot": 11,
+    "components": {
+      "minecraft:custom_data": {
+        "CopperEquipment": {
+          "ArmorCredits": {
+            "minecraft:copper_ingot": [
+              0,
+              2
+            ],
+            "minecraft:iron_ingot": [
+              0,
+              1
+            ]
+          },
+          "Id": [
+            0,
+            740,
+            764,
+            3
+          ],
+          "Investments": {
+            "minecraft:copper_ingot": 2,
+            "minecraft:iron_ingot": 1
+          },
+          "Protection": 2304
+        }
+      },
+      "minecraft:max_damage": 517
+    },
+    "count": 1,
+    "id": "coppermine:clockwork_leggings"
+  },
+  {
+    "Slot": 12,
+    "components": {
+      "minecraft:custom_data": {
+        "CopperEquipment": {
+          "ArmorCredits": {
+            "minecraft:copper_ingot": [
+              0,
+              10
+            ],
+            "minecraft:iron_ingot": [
+              0,
+              4
+            ]
+          },
+          "Core": "minecraft:iron_ingot",
+          "CoreTier": 1,
+          "Id": [
+            0,
+            740,
+            764,
+            4
+          ],
+          "Investments": {
+            "minecraft:copper_ingot": 10,
+            "minecraft:iron_ingot": 4
+          },
+          "Protection": 2304
+        }
+      },
+      "minecraft:max_damage": 600
+    },
+    "count": 1,
+    "id": "coppermine:clockwork_boots"
+  },
+  {
+    "Slot": 13,
+    "components": {
+      "minecraft:custom_data": {
+        "CopperEquipment": {
+          "ArmorCredits": {
+            "minecraft:copper_ingot": [
+              0,
+              15
+            ],
+            "minecraft:diamond": [
+              0,
+              2
+            ],
+            "minecraft:gold_ingot": [
+              0,
+              1
+            ],
+            "minecraft:iron_ingot": [
+              0,
+              32
+            ]
+          },
+          "Core": "minecraft:iron_ingot",
+          "CoreTier": 1,
+          "Id": [
+            0,
+            740,
+            764,
+            5
+          ],
+          "Investments": {
+            "minecraft:copper_ingot": 15,
+            "minecraft:diamond": 2,
+            "minecraft:gold_ingot": 1,
+            "minecraft:iron_ingot": 32
+          },
+          "Protection": 144
+        }
+      },
+      "minecraft:max_damage": 766
+    },
+    "count": 1,
+    "id": "coppermine:clockwork_chestplate"
+  },
+  {
+    "Slot": 102,
+    "components": {
+      "minecraft:custom_data": {
+        "CopperEquipment": {
+          "Id": [
+            -194910874,
+            -104510614,
+            -1707216319,
+            -1744290807
+          ],
+          "Investments": {
+            "coppermine:bronze_ingot": 4
+          }
+        }
+      },
+      "minecraft:damage": 379,
+      "minecraft:max_damage": 380
+    },
+    "count": 1,
+    "id": "coppermine:clockwork_chestplate"
+  }
+]

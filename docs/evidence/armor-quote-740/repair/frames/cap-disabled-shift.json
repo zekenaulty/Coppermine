@@ -1,0 +1,26 @@
+{
+ "action": "853873979c34",
+ "game_time_after": 2747,
+ "game_time_before": 2746,
+ "image": "cap-disabled-shift.png",
+ "screen": {
+  "class": "dev.zythis.coppermine.client.ToolmakingClient$Bench",
+  "height": 240,
+  "present": true,
+  "title": "Equipment",
+  "width": 320
+ },
+ "step": "cap-disabled-shift",
+ "wall": "2026-12-28T03:54:15",
+ "window": {
+  "active": true,
+  "fullscreen": false,
+  "gui_height": 240,
+  "gui_scale": 2.0,
+  "gui_width": 320,
+  "height": 480,
+  "screen_height": 480,
+  "screen_width": 640,
+  "width": 640
+ }
+}

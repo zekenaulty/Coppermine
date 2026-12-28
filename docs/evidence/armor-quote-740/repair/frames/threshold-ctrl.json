@@ -1,0 +1,26 @@
+{
+ "action": "bcedfe475c86",
+ "game_time_after": 1847,
+ "game_time_before": 1845,
+ "image": "threshold-ctrl.png",
+ "screen": {
+  "class": "dev.zythis.coppermine.client.ToolmakingClient$Bench",
+  "height": 240,
+  "present": true,
+  "title": "Equipment",
+  "width": 320
+ },
+ "step": "threshold-ctrl",
+ "wall": "2026-12-28T03:53:30",
+ "window": {
+  "active": true,
+  "fullscreen": false,
+  "gui_height": 240,
+  "gui_scale": 2.0,
+  "gui_width": 320,
+  "height": 480,
+  "screen_height": 480,
+  "screen_width": 640,
+  "width": 640
+ }
+}
