@@ -1,0 +1,55 @@
+{
+  "asset": "minecraft:block/glass_pane",
+  "name": "Glass Pane",
+  "family": "architecture.glass",
+  "materials": [
+    "glass"
+  ],
+  "identity": "A thin glass pane with a single narrow vertical bar centered in the sprite, used for the pane’s top/edge piece and shared on the up, down, north, and south faces. It has no extra openings or fittings beyond the clear pane shape.",
+  "art_direction": {
+    "composition": "Keep the pane as a slender translucent strip with crisp straight edges and a faintly brighter rim where light catches it. Let the bar read as one continuous clear support, with very light internal streaking and soft blue-grey shading.",
+    "palette": "Pale cool glass with near-clear transparency, touched by muted aqua and silvery highlights. Keep the overall look airy and understated, with only a slight tint and minimal shadow mass.",
+    "details": "Paint the strip as a simple vertical run of glass with subtle thickness and tiny variations in clarity. The clear area should feel smooth and cut, not framed or ornamented, and should remain readable as a thin pane component.",
+    "character": "Clean, delicate, and precise, like a carefully cut sheet of workshop glass. The mood is airy and technical rather than decorative.",
+    "edge_treatment": "Use a crisp bright edge on the glass bar, with a few soft streaks and no heavy border.",
+    "surface_feel": "Keep the center mostly clear and quiet, reserving pigment for faint internal haze and small glints."
+  },
+  "preserve": [
+    "A single narrow vertical pane element centered in the texture.",
+    "The same strip layout used for the up, down, north, and south faces.",
+    "No added hardware, hinges, sockets, or window openings."
+  ],
+  "avoid": [
+    "Do not turn it into a framed window or a full block face.",
+    "Do not add lattice, lead came, cracks, or decorative etching."
+  ],
+  "faces": {
+    "minecraft:block/glass_pane_top": {
+      "part": "pane strip",
+      "direction": "A slim translucent vertical bar runs from top to bottom in the center, with clear glass on both sides and a faint bright rim along its edges."
+    }
+  },
+  "shared": [
+    "minecraft:block/glass"
+  ],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "b382cb8f4545e077e7fc314b3f64066c5ce26d61f961e13aa9b7904573ce0d14",
+    "suggested_materials": [],
+    "generated": {
+      "family": "cc20a6dcfbb432f6504c36539d8bfe6c7d03d23ca59cd7e1058c89ab0bcef9ae",
+      "materials": "aa4ba403ec64a6d050346d7da04ebb3a89bad28b6c0260f77fcfb30e0ddf671a",
+      "identity": "6de17c278da6f19577e72abc112363a75a2b92004fab863e6c61a0ba1319e604",
+      "art_direction": "b62f4c226a1791ada5393b6ff25a76475fe1235680e307ef8f15de52d59b4ae2",
+      "preserve": "c3be239f98fe925f76a9d151d2e9d853db59c1719ff2952c60f0b00b65dcc0ea",
+      "avoid": "64b0eabd0f692b26eb6d09ec71b32de97319cbe2add8e1c4f50b681c9c7217ff",
+      "faces": "3af537a9a65a04d28623dda3121d5c474df55b581be60a4f8ff391b36af02da0",
+      "shared": "448eeb1488a45dceb4c1cd3f48ddd53816a95e2a7694ff69f4b8174ee621c9f4",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

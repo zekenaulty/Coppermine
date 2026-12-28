@@ -1,0 +1,57 @@
+{
+  "asset": "coppermine:item/flintlock/core_iron",
+  "name": "Core Iron",
+  "family": "items.materials",
+  "materials": [
+    "iron"
+  ],
+  "identity": "A small isolated iron core icon for the flintlock, shown as a single compact square token with one pale metal face and no other attached parts. It sits alone on transparent space, with the iron piece placed in the upper-right area of the sprite.",
+  "art_direction": {
+    "composition": "Keep it as a minimal flat inventory icon: one tiny blocky iron form with crisp edges and a simple, slightly beveled read. Use generous empty space so the icon feels like a precise component rather than a full mechanism.",
+    "palette": "Cool grey iron with a bright worn edge and a little darker toning in the body; the rest remains empty transparent space.",
+    "details": "Paint the visible iron piece as a compact metal core with a clean squared silhouette and a softly lighter top-right face. Let the surrounding canvas stay empty, emphasizing that this is a small component rather than a complete object.",
+    "character": "Functional, exact, and spare, like a machined internal part catalogued for assembly.",
+    "negative_space": "Preserve the large transparent field around the core so the icon reads instantly at small size.",
+    "finish": "Give the metal a neat hand-worn sheen rather than a glossy shine."
+  },
+  "preserve": [
+    "One small iron core shape only.",
+    "Placement in the upper-right quadrant of the 16x16 sprite.",
+    "Transparent empty space everywhere else."
+  ],
+  "avoid": [
+    "Adding straps, handles, barrels, springs, seams, or any extra mechanism parts.",
+    "Filling the canvas with a full object silhouette or background."
+  ],
+  "faces": {
+    "coppermine:item/flintlock/core_iron": {
+      "part": "front",
+      "direction": "The whole icon is a single compact iron core piece, occupying the upper-right portion of the sprite as a small square component."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The exact 3D role of the core iron within the flintlock is not shown, so treat it strictly as a small standalone component icon."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "c20ebefbf79715e0517223bb6a5d529b959d54076f5379f57d5d878df6595aad",
+    "suggested_materials": [
+      "steel"
+    ],
+    "generated": {
+      "family": "e88d53dd0f2c744db39f1e1f78b4f431256ef1acdae1b6a531a5ed8beca21e29",
+      "materials": "856432cc663923a7e5e5abc4d782bd6060925d6329e1c77787faa31ba9388e6d",
+      "identity": "debf9d50ff3612b8e2721bd286536eb49984fcac594d441a93101a9fdd18ea1f",
+      "art_direction": "0a191dc5bbfd69f46c83ba54272f0f9193a6db26f813edb3d018c3e56ec4d827",
+      "preserve": "664c37424194822a0c24d047f34234de174c34e5269e434f5c7bd01ab2e32080",
+      "avoid": "66e9f2cee5e0836ebe16ca05ee6339cc1ae16b54e58327ea7ad0b49da4fbe991",
+      "faces": "92d6e7c7d624cc7dfd99c63e9a2d9b5e4f53194c5417807cb039b8e234c69597",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "1cdf93ceb8f29c9fea42e557f2e509b360e57fe248beb5e1ada8b722785afc00"
+    }
+  }
+}

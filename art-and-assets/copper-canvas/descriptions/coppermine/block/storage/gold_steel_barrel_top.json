@@ -1,0 +1,61 @@
+{
+  "asset": "coppermine:block/storage/gold_steel_barrel_top",
+  "name": "Gold Steel Barrel Top",
+  "family": "architecture.metal",
+  "materials": [
+    "gold",
+    "iron"
+  ],
+  "identity": "The top face of a metal barrel lid, seen as a square plate with a centered inset opening or placeholder panel and a metallic border around it. The border is thickest at the corners and the inner square is a solid cutout area, so the silhouette reads as a capped storage top rather than a flat slab.",
+  "art_direction": {
+    "composition": "Paint it as a square metal frame with a broad central square opening or inset panel, using crisp corner blocks and straight edge bands. Keep the layout very spare and geometric, with the frame carrying most of the detail and the center left visually empty.",
+    "palette": "Warm gold paired with cool steel grey, with brighter highlights on exposed rims and darker recessed seams. Use subdued, even lighting so the metal reads as a sturdy utility fitting rather than a decorative ornament.",
+    "details": "Show a hammered or rolled metal rim with square corner caps and narrow side runs, all aligned to the sprite's simple barrel-top layout. The center should remain a plain open or inset square with no extra fittings, labels, or decoration.",
+    "character": "Practical and industrial, like a heavy storage lid built for workshop use. It should feel durable, slightly worn, and mechanically precise.",
+    "edge_treatment": "Emphasize clean bevels and worn bright edges on the metal frame, with darker shadow in the inner seams and around the corner joints.",
+    "surface_character": "Keep the central square much quieter than the border, so the top reads instantly as a framed hatch or lid surface."
+  },
+  "preserve": [
+    "Square top-face silhouette.",
+    "Thick metal border around all four sides.",
+    "Four corner blocks/caps.",
+    "Large centered square opening or inset area.",
+    "No added handles, hinges, labels, or extra ports."
+  ],
+  "avoid": [
+    "Round barrel staves or wood grain.",
+    "Any mechanism not present in the sprite.",
+    "Perspective, embossing, or extra depth beyond the flat UV layout."
+  ],
+  "faces": {
+    "coppermine:block/storage/gold_steel_barrel_top": {
+      "part": "The entire top lid, including the outer rim, corner caps, and central square opening or inset.",
+      "direction": "Top; paint the outer band as a gold-and-iron frame with crisp joints, and leave the middle square as the plain cutout or inset area."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "Whether the bright center represents an open hole, an inset panel, or an atlas placeholder; keep it visually empty either way."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "51472218c4e88af69f6a724fab085faad12d5e40d92fda699aab072535880b7f",
+    "suggested_materials": [
+      "steel"
+    ],
+    "generated": {
+      "family": "23e1e3d8a77796d09f8c1cee376379cdc5aad19d13283131117c67701db738ed",
+      "materials": "4e490c2eff8d31f7a6190b1eba63d7ec3c4e58470b9321247fd91de09f9d5e71",
+      "identity": "f8e5c3f6ba65c0a197e1e9736aa473dced895b2d0939baf0f99b811fe665f7f4",
+      "art_direction": "ad8a57ed2bc21a225a70793cc4c34a61085765aad1ca56d097916d946151d6f7",
+      "preserve": "cce0e221c7b69389a6fd2c1a0d254631e010044694c2a612d7d3939a6467eba0",
+      "avoid": "ca83d0f0208e1764fce4e4cf6a0bd75180784ee10f138fff0cb29a946c2514c8",
+      "faces": "21df13fddef999315bb146e71f007d8e15af537035786861d88edee9bbb7e415",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "c067f4b169683f8d61ab8cd3f1a0bde6f82455de6c696de085ea4af87818d33e"
+    }
+  }
+}

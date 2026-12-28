@@ -1,0 +1,57 @@
+{
+  "asset": "minecraft:block/torch",
+  "name": "Torch",
+  "family": "architecture.lighting",
+  "materials": [
+    "bark",
+    "fired_clay"
+  ],
+  "identity": "A wall-or-floor torch: a slim vertical wooden stick with a small lit head, centered in the sprite and tapering to a tiny point at the bottom. The visible parts are the brown shaft and the bright flame cap; the rest is transparent alpha.",
+  "art_direction": {
+    "composition": "Keep the torch as a single centered column with a short glowing tip, using simple blocky facets and a narrow silhouette. Give the shaft a carved wooden feel and make the flame a compact, stacked ember-and-flame form without expanding the object’s overall footprint.",
+    "palette": "Warm bark brown with a small high-contrast flame in orange, white, and a hint of yellow; the lit area should feel bright but contained, against full transparency elsewhere.",
+    "details": "Paint the shaft as a straight wooden stick with slight tonal bands and darker edges, then crown it with a tiny square flame core and a brighter top edge. The sprite should read instantly at a glance as a torch, with no extra hardware, smoke, or halo.",
+    "character": "A compact, practical torch with a sturdy hand-made feel and a lively little flame, suited to a clockwork voxel world while staying plain and readable.",
+    "lighting": "Keep the flame self-contained inside the torch silhouette; do not add glow spilling beyond the sprite or any separate light aura."
+  },
+  "preserve": [
+    "Single torch silhouette centered in the 16x16 square.",
+    "Transparent background around the torch.",
+    "Brown vertical shaft with a small lit cap at the top.",
+    "No extra parts, supports, brackets, or smoke."
+  ],
+  "avoid": [
+    "Do not turn it into a candle, lantern, or wall sconce.",
+    "Do not add metallic fittings or a larger fire plume.",
+    "Do not fill the transparent area with background color or pattern."
+  ],
+  "faces": {
+    "minecraft:block/torch": {
+      "part": "full torch sprite",
+      "direction": "A slim vertical wooden shaft rises to a tiny flame head, with the body mostly brown and the top capped by a compact bright ember block. The rest of the square is transparent, so the torch reads as a simple freestanding light source rather than a mounted fixture."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "2edaa128f1cd5c32005897ccdac76f1546ce79dda9546ced319aa277802badcf",
+    "suggested_materials": [
+      "charcoal"
+    ],
+    "generated": {
+      "family": "faea15d55113c772ecafd0c889197bb1807bd80f92c5ad60f5b08c57150801bf",
+      "materials": "31d40226a2f8d2e94ad57147acb01405ebc8cdcc1a19478e1962621dd6e44fb9",
+      "identity": "36f07f56bac060d35659a01d383808e241168bead8f5b2abaadf770ef0d032b8",
+      "art_direction": "bd42446f555aa3c5d0d7479132d469bdcd617ca3ed94112a5726519dfbe635c3",
+      "preserve": "b7e2232c6fb904da3ef8399835c7a79d1b81466dd30b7cfe6c1a315e3b9e610c",
+      "avoid": "6e0877cd0f528dafdd4d26cd5268c90ad196d582e8da6e28baf1b04241265496",
+      "faces": "ebb0726c2641ce47acf41e945b349cb29ee485875f0f2d0fe671d9039e6b5501",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

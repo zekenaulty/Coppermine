@@ -1,0 +1,62 @@
+{
+  "asset": "coppermine:block/quarry_grate",
+  "name": "Quarry Grate",
+  "family": "machinery.coppermine",
+  "materials": [
+    "copper",
+    "andesite_alloy",
+    "iron"
+  ],
+  "identity": "A square coppermine quarry grate block with a framed top opening, vertical mesh bars, and a recessed discharge collar underneath. Its silhouette stays a compact machine block with the grate reading clearly from above and the outlet hidden in the lower center.",
+  "art_direction": {
+    "composition": "Build it as a rigid workshop grate: a warm copper frame enclosing dark iron mesh bars, with pale alloy structure implied in the edges and collar. Keep the design flat and blocklike, with the vertical bars dominating the face and the lower outlet only suggested as a recessed interior.",
+    "palette": "Salmon copper, dark graphite iron, and muted pale alloy with restrained turquoise patina in seams. Use deep dark gaps between bars and small bright edge hits on the worn metal.",
+    "details": "The visible face is a grid-like grate made of tall vertical slats and narrow voids, evenly spaced across the square. Let the lower discharge area read as a darker recessed band beneath the grate rather than a new opening or extra hardware.",
+    "character": "Practical, heavy, and industrial, like a frontier mine machine that has been worked and polished by constant use. It should feel sturdy and mechanical rather than decorative.",
+    "surface_treatment": "Use crisp hammered facets and worn edges on the metal bars, with darker sheltered seams and a few bright rubs on contact points.",
+    "lighting": "Keep the illumination even and flat, with only small contact shadows inside the slots and along the inner frame."
+  },
+  "preserve": [
+    "Square 16x16 block sprite with a centered grated face.",
+    "Vertical bars and dark gaps across the full visible face.",
+    "A recessed discharge collar/void below the grate, not a separate side port.",
+    "No added handles, bolts, labels, or openings beyond the original layout."
+  ],
+  "avoid": [
+    "Wood, stone, or glass elements.",
+    "Round vents, pipes, or extra grilles.",
+    "Busy engraving or ornate decoration.",
+    "Strong perspective, cast shadow, or vignette."
+  ],
+  "faces": {
+    "coppermine:block/quarry_grate": {
+      "part": "up, down, north, south, east, west",
+      "direction": "The full block face, showing the grate top and the recessed outlet region below."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The exact depth of the lower discharge collar is unclear from the sprite, so keep it as a subtle recess."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "c9144e2f61e24bf6e3ecdc554559ae2eb981989f95ed1e78b989593ceb8aa541",
+    "suggested_materials": [
+      "darkened_copper"
+    ],
+    "generated": {
+      "family": "da35141abd735555f698d6fca75fff7fe2615fcd730cae3d5114a3c84e6b8473",
+      "materials": "4225f2dd3eb975610a4cd1078e0f91a2a14ff486b9ff54f509ba9eadd331a2e1",
+      "identity": "2299c5fa59155e62db37e99840fb8faa1b1965d77b48fbc997d3027eb9ff778c",
+      "art_direction": "7939e33aceeb4a84712803b7f767e95d08f3739db37528587d51282a5c508522",
+      "preserve": "35af1097850fdbdbaf593b513d2d4f9843d59536cec1bb85abf09fe0a25b7766",
+      "avoid": "8fc418e4021c6a5844531c002b710fbd8efafd002960f1db23a0f4a46d8301dc",
+      "faces": "76d3c67e83a8f870213db77b125ed1eb53d50ce9551eab3f60bb6dec7199d9df",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "0bf5cfe641c5dbfb4e78bbc37f1582ce50ade6041f4e647e49e21ce8e216e5a6"
+    }
+  }
+}

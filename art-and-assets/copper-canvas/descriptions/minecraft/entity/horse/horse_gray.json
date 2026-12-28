@@ -1,0 +1,56 @@
+{
+  "asset": "minecraft:entity/horse/horse_gray",
+  "name": "Horse Gray",
+  "family": "creatures.beasts",
+  "materials": [
+    "hide",
+    "leather"
+  ],
+  "identity": "Gray horse skin with the horse’s head, body, four legs, mane and tail in the usual Minecraft layout, plus saddle gear and muzzle straps placed where the model expects them. The saddle, lines, wrap and mouth pieces stay in their exact positions so the mounted state reads clearly.",
+  "art_direction": {
+    "composition": "A dark charcoal horse with a compact, sturdy silhouette and broad mid-grey body planes, finished with worn brown leather tack. The coat uses blocky shaded facets and crisp edge accents, while the mane and tail read as darker, rougher masses.",
+    "palette": "Muted greys from charcoal to slate with warm brown leather and a few lighter grey highlights on the muzzle and legs. The tack is tobacco brown and umber, with slightly lighter worn edges.",
+    "details": "Keep the horse’s neutral stance, squared head shape, pointed ears, four separate legs and the long tail and mane exactly where they are. The saddle and bridle pieces should remain readable as fitted gear, with the mouth straps crossing the muzzle and the side lines running down the body.",
+    "character": "A practical pack horse with a calm, heavy-duty feel, more draftlike than sleek. The leather gear should look serviceable and slightly worn, giving it a frontier working-animal character.",
+    "shading": "Use bold shadow blocks on the barrel and neck, with smaller broken strokes in the mane, tail and lower legs.",
+    "tack": "Paint the saddle as plain, functional leather with subtle seam emphasis and a restrained worn sheen, not decorative trim."
+  },
+  "preserve": [
+    "Horse silhouette with head, torso, four legs, mane and tail in the standard locations.",
+    "Leather saddle and bridle parts, including the muzzle wrap and side straps, exactly where the original places them.",
+    "Readable horse face with the muzzle, ears and head markings kept in their original arrangement.",
+    "No new openings, hardware or markings beyond the horse and its tack."
+  ],
+  "avoid": [
+    "Decorative patterns on the coat or saddle.",
+    "Changing the horse into another animal shape.",
+    "Adding metal armor, reins attachments, bags or extra harness parts not present in the original."
+  ],
+  "faces": {
+    "minecraft:entity/horse/horse_gray": {
+      "part": "mouth saddle wrap",
+      "direction": "A narrow brown leather wrap around the muzzle, painted as a small fitted strap segment with warm worn edges and darker stitched recesses. By part: mouth saddle wrap: A narrow leather muzzle wrap around the horse’s mouth, painted in warm brown with stitched seams and worn edges; saddle: The main saddle on the back, a broad brown leather riding seat with simple padding and shaded edges; head saddle: The brow-and-cheek head strap, a fitted leather piece that sits over the horse’s face; left saddle line + right saddle line: The two side straps hanging from the saddle, painted as slim brown leather lines; left saddle mouth + right saddle mouth: The mouth straps crossing the muzzle, shown as pale grey leather band segments around the snout; head: The horse’s head, a dark grey hide form with a readable muzzle and eye area; left ear + right ear: The pair of upright ears, small pointed dark-grey hide shapes; left front baby leg + left front leg + left hind baby leg + left hind leg + right front baby leg + right front leg + right hind baby leg + right hind leg: All four legs, each a sturdy grey hide limb with darker shading at the joints and small hooves; upper mouth: The upper snout and nose bridge, a darker grey hide section with a rounded muzzle shape; body: The main body and barrel, a broad grey hide torso under the saddle; head parts: The remaining head surfaces, including cheek, brow and neck transition areas, painted to match the horse’s dark grey hide; tail: The long tail, a dense dark hair tuft tapering downward; mane: The mane along the neck, a short coarse ridge of dark hair."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "c889bb5e2db04dc5d2331d6613da2ac589726b2ffbe6743641aa8f66e054f543",
+    "suggested_materials": [],
+    "generated": {
+      "family": "a4d1af5678d290dd9740c18ac9340239288fc545c1303b06f291c5569d5febd5",
+      "materials": "e1985150216120a64bcdb0f2b0ff9db43054e0ee7d34310e112cadae0242848a",
+      "identity": "7c79cc2b7d7d532911bc8ff0c6befc20cd90249657d954a70f08aa03ad4ddda6",
+      "art_direction": "4f8d35bd14e98a88c943455141c66d904b980364c568dd7c9399faf96a4c8211",
+      "preserve": "807d9d32b8bf8734e121822333e62fd0ef83800b9d6cb04cbda3e7fc6c6d91ab",
+      "avoid": "899f124ceaf400068b28e8dbedf4c149877fe2ba3da05964d3f174e7cfc9d5b0",
+      "faces": "5da7db4cad96c807cd98c40ce8783851265f4d54028e10d744070b6da7c7606e",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

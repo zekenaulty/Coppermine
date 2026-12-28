@@ -1,0 +1,55 @@
+{
+  "asset": "minecraft:block/mossy_stone_bricks",
+  "name": "Mossy Stone Bricks",
+  "family": "architecture.masonry",
+  "materials": [
+    "stone_brick",
+    "foliage"
+  ],
+  "identity": "Mossy stone bricks, a repeating masonry block with the same small brick pattern on all visible faces. The block reads as dressed grey stone interrupted by irregular moss patches, with no special openings or fittings.",
+  "art_direction": {
+    "composition": "Lay down a clean grid of slightly chipped stone bricks, then break it up with uneven moss growth that creeps across mortar lines and settles in corners and seams. Keep the pattern compact and tileable, with each brick face distinct but quiet.",
+    "palette": "Cool grey stone with muted olive and yellow-green moss, using low contrast and soft earthy variation. The stone stays dominant, while the moss sits in broad patches and thin seam fills.",
+    "details": "Use rounded chipped brick edges, faint mortar joints, and a few darker stone flecks to keep the masonry legible. The moss should feel damp and organic, with small clustered leaf textures rather than a fuzzy blanket.",
+    "character": "Weathered and old, like a wall block in a shaded ruin that has been colonised by moisture and time. It should feel sturdy and architectural, not crumbling or overgrown.",
+    "surface_rhythm": "Keep the brick courses readable at a glance, but vary the moss so it does not form a repeating motif.",
+    "age": "Suggest long-term dampness with softened edges, darker seams, and scattered moss in the recesses."
+  },
+  "preserve": [
+    "A full 16x16 block texture that tiles seamlessly on every face.",
+    "The visible masonry pattern of mossy stone bricks on all sides.",
+    "No new holes, trims, emblems, or structural additions."
+  ],
+  "avoid": [
+    "Uniform green coverage that hides the stone bricks.",
+    "Large vines, flowers, or leaf clumps that read as separate plants.",
+    "Perspective, scene lighting, or background framing."
+  ],
+  "faces": {
+    "minecraft:block/mossy_stone_bricks": {
+      "part": "entire block face",
+      "direction": "A full surface of small stone bricks with chipped grey blocks, dark mortar seams, and irregular moss filling some joints and spreading in patches across the masonry."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "e91b6325326f5bea1f4fea9e3f5c4d0d6cfb5129e4945568183dd9d8fe5aa81f",
+    "suggested_materials": [],
+    "generated": {
+      "family": "87b90911a81fefaedf4db215bb65e87d301d5122c4a7e013a3279aef77b72022",
+      "materials": "ae9b1f331f13e02aaf8e4202813933a02b3023313aefa3d144ed7055b90dcd3a",
+      "identity": "5c4d550f491d98b3ea77d6f31f4bdc5383410ef4a7d3020148997eed5ddaceff",
+      "art_direction": "7a7698c2d7c65fc5181dab2431019b330cd50e712b0b3abf8b73c8cd4a9b95f6",
+      "preserve": "864e3260fb6690adb49c1fb8599736629b412d1b72f81e80c262a3d29b659f51",
+      "avoid": "05931165d96e6f40867a2127c5356510894068f1ab5d4973d4c35db8c786d30e",
+      "faces": "42c9c39df90be700669c3bb2f783ddebe5cfbd3fc2077eb36b829e36f5923ffd",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

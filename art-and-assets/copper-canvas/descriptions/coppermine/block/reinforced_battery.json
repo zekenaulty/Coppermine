@@ -1,0 +1,72 @@
+{
+  "asset": "coppermine:block/reinforced_battery",
+  "name": "Reinforced Battery",
+  "family": "machinery.coppermine",
+  "materials": [
+    "copper",
+    "iron",
+    "andesite_alloy"
+  ],
+  "identity": "A reinforced battery block built as a compact vertical power cell with a strapped shell and a separate band texture for its reinforced casing. It reads as a sturdy industrial accumulator, with the shell keeping the battery body and indicator area centered and upright.",
+  "art_direction": {
+    "composition": "Keep the battery as a tight rectangular industrial unit with a strong wrapped casing, clean stacked bands, and a small centered gauge window on the shell face. Emphasize layered metal plates and insulated segments rather than exposed machinery.",
+    "palette": "Use dark teal-grey body metal, hot copper-gold reinforcement bands, and small warm red or amber energized accents. Let the shell stay subdued and matte while the band textures carry the brighter metallic warmth.",
+    "details": "The band texture should read as broad reinforced straps with alternating darker and brighter horizontal sections, like clamped metal insulation. The shell texture should frame a small centered vertical gauge panel with simple status blocks, leaving the rest of the face quiet and solid.",
+    "character": "Make it feel heavy, reliable, and workshop-built, with crisp industrial order and a slightly worn frontier-engineering finish.",
+    "surface_treatment": "Use sharp bevels, subtle wear on contact edges, and restrained grime in recesses, but keep the overall block clean and legible.",
+    "lighting": "Treat any glowing status color as contained within the gauge area only, with no bloom spilling beyond the battery body."
+  },
+  "preserve": [
+    "Compact upright battery silhouette.",
+    "Reinforced strap/band layout that wraps the body in horizontal tiers.",
+    "Centered small gauge area on the shell face.",
+    "No new openings, ports, handles, or protruding hardware."
+  ],
+  "avoid": [
+    "Do not turn the shell into a machine with vents, sockets, or pipes.",
+    "Do not add decorative motifs, labels, or extra indicators beyond the original gauge area."
+  ],
+  "faces": {
+    "coppermine:block/power/reinforced_battery_band": {
+      "part": "The wrapped reinforcement band around the battery body, shown as stacked horizontal straps across the full square face.",
+      "direction": "Paint it as alternating coppery-gold and deep red insulated bands, with broad flat segments and darker seams between them."
+    },
+    "coppermine:block/power/reinforced_battery_shell": {
+      "part": "The battery shell face with the centered gauge inset, shown as a dark metal plate surrounding a small vertical status window.",
+      "direction": "Paint it as a teal-grey metal housing with a narrow central indicator panel, keeping the gauge area crisp and the surrounding shell plain."
+    }
+  },
+  "shared": [
+    "coppermine:block/power/battery_coil",
+    "coppermine:block/power/battery_gauge_0",
+    "coppermine:block/power/battery_gauge_1",
+    "coppermine:block/power/battery_gauge_2",
+    "coppermine:block/power/battery_gauge_3",
+    "coppermine:block/power/power_trim",
+    "coppermine:block/quarry_band"
+  ],
+  "uncertain": [
+    "The exact meaning of the shared battery gauge icons is unclear, so keep the shell's center window simple and status-like rather than highly literal."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "328580f6221382d76f746210e4c7f6de4c3438e784f9f5f3710eb0ce11a43ed8",
+    "suggested_materials": [
+      "rubber"
+    ],
+    "generated": {
+      "family": "da35141abd735555f698d6fca75fff7fe2615fcd730cae3d5114a3c84e6b8473",
+      "materials": "030e266cc1665548ef9c1addb55680f799485f62d571135c852cc5a1d8cbb5be",
+      "identity": "d872bcd3d0cba7833f58cf89acecae1ea3aa4471914dedd9e926b418212c4d7f",
+      "art_direction": "cc7ac4d478d5a83681f40d327e422626167445f58ec38072801634270fcf7bcf",
+      "preserve": "ba349ab67f5d855a38dffeea07edf346094d1f923cede600c87609dcb8c8cd81",
+      "avoid": "d0f2bc904a738fae02b8839dec61797a8600bebe3e158829fcacdeebc3ec4ec8",
+      "faces": "d1746c8886eff76cb7da47dfe75d8a5c739cd120363c44bc14e80ce2b3547fe7",
+      "shared": "02f4caf9d3c2d509c78883a7e8dff0da4c161728a1463b19cd13525783e90a77",
+      "uncertain": "db2631f1b1127faa55a1459477551388e403505f320bca5ca7b0180948f4bbac"
+    }
+  }
+}

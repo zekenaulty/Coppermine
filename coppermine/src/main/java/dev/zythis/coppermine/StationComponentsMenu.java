@@ -31,6 +31,7 @@ public final class StationComponentsMenu extends StationInventoryMenu implements
     private RefineryComponents.Category category = RefineryComponents.Category.ALL;
     private int page;
     public CompoundTag snapshot = new CompoundTag();
+    private boolean snapshotSent;
 
     public static boolean open(ServerPlayer player, ProjectTableEntity table) {
         if (table == null || table.isRemoved() || !table.stillValid(player) || !table.canOpen(player)
@@ -236,12 +237,14 @@ public final class StationComponentsMenu extends StationInventoryMenu implements
             if (!ItemStack.matches(icon, icons.getItem(i))) icons.setItem(i, icon);
         }
         var next = RefineryComponents.buildSnapshot(table, category, page, ROWS, getCarried());
-        if (!next.equals(snapshot)) {
-            snapshot = next;
-            if (owner instanceof ServerPlayer sp && sp.connection != null && sp.connection.getConnection().channel() != null
-                    && sp.containerMenu == this) {
-                PacketDistributor.sendToPlayer(sp, new CoordinatorMenu.View(containerId, next));
-            }
+        // Construction computes the rows before the player owns the menu. Deliver them on the first live tick.
+        if (snapshotSent && next.equals(snapshot)) return;
+        snapshot = next;
+        snapshotSent = false;
+        if (owner instanceof ServerPlayer sp && sp.connection != null && sp.connection.getConnection().channel() != null
+                && sp.containerMenu == this) {
+            PacketDistributor.sendToPlayer(sp, new CoordinatorMenu.View(containerId, next));
+            snapshotSent = true;
         }
     }
 

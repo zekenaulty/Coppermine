@@ -1,0 +1,58 @@
+{
+  "asset": "create:block/post_box/post_box_white_closed",
+  "name": "Post Box White Closed",
+  "family": "architecture.furnishing",
+  "materials": [
+    "iron",
+    "stone_brick",
+    "glass"
+  ],
+  "identity": "A closed white post box: a compact front-facing mail box with a pale body, a darker inset mail slot near the upper center, and a small base foot visible below. The silhouette is a simple rounded rectangle with a shallow curved cap and a narrow darker underside opening at the bottom.",
+  "art_direction": {
+    "composition": "Keep the object as a single upright box with its front face dominant and its slot centered high on that face. Use clean, mechanical planes and a simple inset lip to suggest the sealed lid without adding hinges or extra fittings.",
+    "palette": "Cool off-white and light grey with a charcoal slot opening, soft graphite trim, and faint blue-grey shadowing in recessed edges. Let the surface stay mostly matte and quiet, with only a few brighter worn highlights on corners.",
+    "details": "The front sprite should show the main white panel, a dark square mail opening near the upper middle, and a small darker foot or shadow block at the base. Preserve the narrow side edges and the slight top cap so the box reads as a closed receptacle rather than a generic cabinet.",
+    "character": "Plain, sturdy, and municipal, with a restrained industrial neatness rather than ornament. It should feel like a carefully painted street fixture from a clockwork town.",
+    "surface_treatment": "Paint the face as smooth enamelled metal with subtle tonal variation and a few soft scuffs around the slot and lower edge.",
+    "form_language": "Keep the front slightly bulbous and the edges crisp, so the box feels manufactured and closed, not hollow or openable."
+  },
+  "preserve": [
+    "Closed state only; the dark mail opening stays in the upper center of the front face.",
+    "Overall upright mailbox silhouette with a rounded top and a small base foot.",
+    "Front-facing layout and the simple side edges that frame the central panel."
+  ],
+  "avoid": [
+    "Extra latches, handles, hinges, labels, or decorative emblems.",
+    "Any visible paper, contents, or open flap beyond the existing dark slot.",
+    "Perspective view or strong cast shadows."
+  ],
+  "faces": {
+    "create:block/post_box/post_box_white_closed": {
+      "part": "front panel",
+      "direction": "A pale square front plate fills most of the sprite, with a darker inset border, a small nearly black mail slot near the upper center, and a light grey lower body that reads as a closed box face."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "8e83b6ac81365daa17f38fd2ec326cdeca2560a7c8fb0095b94e8173f486ad7c",
+    "suggested_materials": [
+      "enamel"
+    ],
+    "generated": {
+      "family": "17837a35074f38e88a6859f21b9b105f5018f21b9c7dc14030f62dc2ee160480",
+      "materials": "ff90731e89e6dac4865a0e01ac293a4170deba70e077de03488bf1e5408ab554",
+      "identity": "2e4b41af2376136fe06e22dfda54794e51af1dfca449f4afb10e7151b25fd85c",
+      "art_direction": "2b1d3dd6b5b1048706e24bfacebde9367909f3aa407efce266a77c424363390a",
+      "preserve": "a397d96c637060c82cc0dedd0c0311a5a4bb130d296f98f0bcca7d63c16a2d15",
+      "avoid": "88feb49f97e872954fbe3dcc4b11cbf5a07448fb6a1275e5225832518242a60b",
+      "faces": "13cd028374988f71f1799a8d336f5f40d6776223ea63cbb207b0223d82314ef7",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

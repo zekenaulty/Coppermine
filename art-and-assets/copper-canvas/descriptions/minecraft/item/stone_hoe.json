@@ -1,0 +1,59 @@
+{
+  "asset": "minecraft:item/stone_hoe",
+  "name": "Stone Hoe",
+  "family": "items.tools",
+  "materials": [
+    "stone",
+    "honey_oak",
+    "forged_iron"
+  ],
+  "identity": "A simple stone hoe inventory icon, diagonally angled with a short haft and a flat, hooked stone head at the upper end. The silhouette is narrow and tool-like, with the head offset to one side and the handle tapering down to a point.",
+  "art_direction": {
+    "composition": "Paint it as a compact hand tool with a chunky stone head, a warm wooden shaft, and a small wrapped or bound collar where the head meets the handle. Keep the diagonal, readable Minecraft icon shape and the clear contrast between handle and head.",
+    "palette": "Cool mid-grey stone, warm brown wood, and a small dark metal binding, with restrained highlights and a few darker contact shadows.",
+    "details": "The stone head should read as a flat, blocky blade with a stepped underside and a thicker shoulder at the top. Let the wood show straight grain along the shaft, and keep the binding minimal so the tool stays crisp at inventory scale.",
+    "character": "Practical and rugged, like a well-used frontier digging tool made for rough soil and old masonry.",
+    "edge_treatment": "Use sharper ink on the stone corners and a softer worn edge on the wooden shaft, with tiny chips only where the tool would take stress.",
+    "shadow_grouping": "Group the underside of the head and the lower side of the shaft into a couple of bold shadow shapes rather than many small ones."
+  },
+  "preserve": [
+    "One stone hoe icon shown on a transparent background.",
+    "Diagonal orientation from lower left handle to upper right head.",
+    "Flat stone head at the upper end and a long wooden handle below it.",
+    "No extra parts, sockets, or decorative markings beyond the tool’s basic construction."
+  ],
+  "avoid": [
+    "Turning it into a shovel, pickaxe, or axe.",
+    "Adding metal bands, studs, straps, or holes not present in the original silhouette.",
+    "Changing the recognizable hoe head shape or the simple single-tool icon layout."
+  ],
+  "faces": {
+    "minecraft:item/stone_hoe": {
+      "part": "hoe head and upper collar",
+      "direction": "A chunky grey stone blade with a squared shoulder and a short dark binding where the head joins the handle; paint the stone as a solid mass with one brighter upper facet and a darker underside."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "b1eae7c49b04e4db63ba0dea21047cf3acb2d91c8ae57fdbdf0c92c7ef56baff",
+    "suggested_materials": [
+      "wood"
+    ],
+    "generated": {
+      "family": "1dc3bb4c3611f87f2cc2b447a9844fdf7dea7005da1d7eb0a3de11d7afb17c55",
+      "materials": "5f2c4047529d9b9edecb462725e84f2d043966688b0790762d3d67c3c536ac75",
+      "identity": "df14c1d7cef844b1d295a29ce0c2bb9cc1a7852511566658cdc44391b9a3420e",
+      "art_direction": "bd079c664d93c4830162ea65633af7afa64387a88d6f4d471800a0b1bddceee1",
+      "preserve": "3e707c8cc3e69497009caf6aa7ee7b09302185beb72d864329e51029fa07b43a",
+      "avoid": "79a32c4bc61bcdd7de199025f7d786c4bd05749760ca2068d0a887ed10eb2539",
+      "faces": "d79f156a21fcfcba5616fbb6c452a2dd03a590240dcf2747dc72d1b2d8772d2d",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

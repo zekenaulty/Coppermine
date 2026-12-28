@@ -1,0 +1,65 @@
+{
+  "asset": "minecraft:item/music_disc_11",
+  "name": "Music Disc",
+  "family": "items.goods",
+  "materials": [
+    "iron",
+    "stone",
+    "slate"
+  ],
+  "identity": "A circular music disc with a small square center hole, shown as a compact inventory icon with a dark ring and uneven broken-notched silhouette. The disc stays front-on and readable as a record, with the center opening clearly cut out.",
+  "art_direction": {
+    "composition": "Paint it as a flat dark record with chunky angular segments around the rim and a crisp square center void. Keep the silhouette slightly irregular and mechanical, like a worn stamped disc with a few raised lobes and cut-in gaps.",
+    "palette": "Use deep charcoal, cool graphite grey and muted slate-blue shadows, with only a faint lighter rim on a few edges. The tone should feel heavy and cold, not glossy, with the background fully transparent.",
+    "details": "The surface should read as layered hard material rather than a smooth label, with blocky tonal steps and small bright edge catches on protrusions. Leave the center hole clean and empty, and keep the overall disc compact with no text or emblem.",
+    "character": "Give it a spare industrial feel, as if it were a forged playback disc from a clockwork archive. The form should feel worn but deliberate, with strong geometry and restrained highlights.",
+    "edge_treatment": "Emphasize the jagged stepped outline and a few thicker protruding lobes, but keep the object clearly circular overall.",
+    "surface_treatment": "Use subtle tonal variation across the dark face so the disc feels solid and dimensional without adding any symbol or groove pattern."
+  },
+  "preserve": [
+    "A single round music disc icon",
+    "A square center hole",
+    "Dark compact silhouette with uneven rim notches and protrusions",
+    "Front-on inventory readability"
+  ],
+  "avoid": [
+    "Any printed label, emblem or text",
+    "A solid center without the hole",
+    "A shiny polished chrome look",
+    "Extra mechanical parts or a visible case"
+  ],
+  "faces": {
+    "minecraft:item/music_disc_11": {
+      "part": "whole disc icon",
+      "direction": "A dark circular record with an empty square center hole, built from blocky stepped rim segments and a few protruding lobes around the edge.",
+      "avoid": [
+        "A gear, cog, teeth or a notched or octagonal rim: this is a round vinyl record with a smooth circular edge, fine grooves and a coloured centre label"
+      ]
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The exact intended symbolism of the dark segmented shape is unclear, so keep it abstract and record-like rather than decorative."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "bf2a77946e6417f75082b1881051d9e49872fe71bc5de6bbe26d04ce9556cf86",
+    "suggested_materials": [
+      "graphite"
+    ],
+    "generated": {
+      "family": "8142ae713c28a08935652aaa62d5eb50946115cd67cc060f8a40bb7a3c0d728c",
+      "materials": "510eb4b3a580b0ac6de04eb000a00a50393a04d346a90d0a686362c270f34ec4",
+      "identity": "a7d34676dd57462a23f40e134524a40913d09ee2f5d04b8477aaea0d21785b84",
+      "art_direction": "fbdb9af08417676a6e4823d9a80276ff0b4985e2c996b161b544e29e3493b965",
+      "preserve": "d14f2a723a0aefa5cf30c041335b145428d06b4c8aa0da70c8341982db393af7",
+      "avoid": "aa86e0f96381b847f01068ecf879c248fb503e2e7a4e9bf947aee7452a77c86f",
+      "faces": "d720a8037c398ad64c4900ee23023a86d3d7e066ec591b6d6563cdb1838baf80",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "93b29e25e16e13ee28df02b97d4e9f1c6984126e2ff904052860adb7029a3825"
+    }
+  }
+}

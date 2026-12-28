@@ -1,0 +1,60 @@
+{
+  "asset": "minecraft:block/red_glazed_terracotta",
+  "name": "Red Glazed Terracotta",
+  "family": "architecture.masonry",
+  "materials": [
+    "fired_clay"
+  ],
+  "identity": "A glazed terracotta block with a red geometric pattern that tiles seamlessly across every face. It reads as a solid decorative masonry block with no openings, hardware, or directional parts.",
+  "art_direction": {
+    "composition": "Paint it as a flat, repeating terracotta mosaic built from angular red facets and stepped blocks, with the pattern continuing uniformly over all six sides. Keep the surface entirely planar and tileable, with the block’s shape implied only by the UV edge boundaries.",
+    "palette": "Deep brick red, warm crimson, and a few lighter coral and clay highlights with tiny pale accents. Use quiet tonal shifts rather than strong contrast, so the design stays ornamental and dense without becoming noisy.",
+    "details": "The sprite should show interlocking red geometric shapes with softened square edges and a few brighter inset patches that suggest the glazed motif. Keep the pattern abstract and symmetrical in feel, but avoid any symbol, frame, or center medallion that would make it read as a picture rather than a block texture.",
+    "character": "Sturdy, ornamental, and kiln-fired, like a carved tile translated into a clockwork-world masonry surface. It should feel crafted and slightly luxurious, but still compact and architectural.",
+    "surface_rhythm": "Use large contiguous red planes broken by smaller angular steps, with occasional lighter clay flashes to keep the block from flattening into a single flat red square.",
+    "tiling": "Make the pattern feel able to repeat cleanly on adjacent blocks, with no obvious top or bottom emphasis."
+  },
+  "preserve": [
+    "A full-face seamless decorative pattern that covers the entire block texture.",
+    "The block must remain a red glazed terracotta material read, with no added fittings, seams, or openings.",
+    "The face should work equally on all six directions as one repeating block texture."
+  ],
+  "avoid": [
+    "Do not introduce cracks, wear, embossing, or separate border trim.",
+    "Do not add any symbol, starburst, flower, or central emblem.",
+    "Do not make it look like cloth, metal, or painted wood."
+  ],
+  "faces": {
+    "minecraft:block/red_glazed_terracotta": {
+      "part": "entire block face",
+      "direction": "A seamless red glazed terracotta mosaic of angular tiles and stepped shapes fills the whole square, with darker red blocks and lighter coral-red patches arranged as an abstract repeating pattern.",
+      "preserve": [
+        "Smooth painted curves and diagonals: where the guide shows a staircase of squares, paint the curve, swirl or slanted edge it stands for, in the same place and meeting the edges at the same points"
+      ],
+      "avoid": [
+        "Squares or stair-steps copied from the guide's pixels"
+      ]
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "221728ce6f7bf1098e5858dfaef308fd6daf129ddfda1e2111e84e7c8fcd4e72",
+    "suggested_materials": [],
+    "generated": {
+      "family": "87b90911a81fefaedf4db215bb65e87d301d5122c4a7e013a3279aef77b72022",
+      "materials": "f3f163973ee992972bdcbaca26f3e2b9fc2176e66498d13dbaba595bee65016b",
+      "identity": "c443fb3c75399b81c709817d87a82e2036e90c4b869f629a93ef5859b9ec9ca4",
+      "art_direction": "bfd28c21d0147e37e3ec2cb1053546e71a20b0ac0a4118ac9eb81b01f26c9840",
+      "preserve": "1543b73b8080685d23e3d0e6cbef293010003a79b25f2d15f3d7cab1caf07d71",
+      "avoid": "abd728e19b7e766dd75c23d897af90ea4dab012370f8082145545f80415d07a4",
+      "faces": "2e7c0529286b29d3bc092629ea274cf20c99d3281c02846543a7d22b20eeeda2",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

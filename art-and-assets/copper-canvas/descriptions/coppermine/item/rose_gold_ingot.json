@@ -1,0 +1,56 @@
+{
+  "asset": "coppermine:item/rose_gold_ingot",
+  "name": "Rose Gold Ingot",
+  "family": "items.materials",
+  "materials": [
+    "gold",
+    "copper"
+  ],
+  "identity": "A rose-gold ingot, a compact bevelled bar with a slanted top and flattened ends, shown as a single inventory item silhouette.",
+  "art_direction": {
+    "composition": "Paint it as a hefty forged ingot with a warm rose-gold body, one broad top facet catching light and darker side planes stepping down around the edges. Keep the form simple and blocky, with the mass reading clearly as a refined metal billet rather than a coin or nugget.",
+    "palette": "Blend buttery gold highlights into salmon-pink copper mids, with deep brown-rose shadows and small bright peach flashes on the upper faces.",
+    "details": "Use crisp angular facets and a few clean dark separations to show the ingot’s cut edges and thickness. Let the surface feel polished but not mirror-bright, with subtle wear and a slightly richer red tone in the recesses.",
+    "character": "Luxurious and industrial at once, like a precious alloy bar freshly cast and cooled on a foundry bench.",
+    "lighting": "Keep the light direction stable and readable, with the brightest plane across the upper-left ridge and heavier shadow under the lower-right mass."
+  },
+  "preserve": [
+    "Single ingot shape with no handle, seam, hole, inscription or extra fittings.",
+    "Overall slanted bar silhouette and flattened, blocky ends.",
+    "High-contrast inventory icon readability against transparency."
+  ],
+  "avoid": [
+    "Circular, coin-like or gem-like styling.",
+    "Any engraved marks, stamps or text.",
+    "Tapering into a point or splitting into multiple pieces."
+  ],
+  "faces": {
+    "coppermine:item/rose_gold_ingot": {
+      "part": "The whole ingot sprite: the top broad face, the stepped side faces, and the small end planes that define its bar shape.",
+      "direction": "Show the upper plane as the brightest rose-gold facet, with the side faces turning darker and redder toward the lower-right edge. Keep the bevels and corners clearly separated so the blocky ingot reads at a glance."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "ad738221828557a04872e86abdda0609b3bb8b21f03c4da974c586518054bf45",
+    "suggested_materials": [
+      "rose_gold"
+    ],
+    "generated": {
+      "family": "e88d53dd0f2c744db39f1e1f78b4f431256ef1acdae1b6a531a5ed8beca21e29",
+      "materials": "aeaf15053822b5f17e85fe2bd397094a22220bfe115c027660c7161d7cd622c3",
+      "identity": "c9e3c0e26865f8d30ba443fbac026c3860b3f95befb52fdd2c4d4daac4752422",
+      "art_direction": "e12b50d2c35562177d17fc12ed2be64141dda292da62c1480200383f307c96a3",
+      "preserve": "eb4092d49ffdb2efdda91f8cb427137486cf60d7534feff15735a419b30eb0a8",
+      "avoid": "8ceffb14d0a33951790c04f968353292dcec167b2bdfd48fdce40e46f3200b32",
+      "faces": "d7ce43c23fdd8f58153fcb7a5753faca497daa3caef59019b444ffd4dbf8e5a4",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

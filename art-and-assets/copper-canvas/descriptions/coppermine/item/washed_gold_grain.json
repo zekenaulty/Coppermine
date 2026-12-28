@@ -1,0 +1,56 @@
+{
+  "asset": "coppermine:item/washed_gold_grain",
+  "name": "Washed Gold Grain",
+  "family": "items.materials",
+  "materials": [
+    "gold"
+  ],
+  "identity": "A small trio of washed gold grains, shown as three separate nugget-like lumps drifting on transparency. The sprites read as loose mineral pieces rather than a single bar or cluster, with each grain isolated and differently sized.",
+  "art_direction": {
+    "composition": "Arrange three distinct gold grains diagonally across the 16x16 canvas, with the largest piece low-left, a mid-sized piece near the upper center, and a tiny stray grain low-right. Keep the silhouette compact and scattered, with no connecting strand or container.",
+    "palette": "Rich yellow gold with amber-brown shadowing and bright buttery highlights, plus a few darker occlusion notes where pieces turn away from the light.",
+    "details": "Paint each grain as a rounded, irregular metal lump with faceted edges and a softly hammered look, using simple highlight planes and deep local shadow to separate the pieces. The transparent background should remain empty, with only the three gold forms visible.",
+    "character": "Precious but rough-washed, like recovered placer gold still carrying a little grit and unevenness.",
+    "surface": "Use subtly different shapes and sheen on each grain so they feel individually gathered, not copied.",
+    "lighting": "Keep the lighting even and inventory-friendly, with tiny contact shadows only inside each nugget form."
+  },
+  "preserve": [
+    "Three separate gold grain pieces on a transparent background.",
+    "Largest grain positioned in the lower-left area, one medium grain above it, and one small grain in the lower-right area.",
+    "Irregular nugget-like silhouettes with no added tools, container, or ore matrix."
+  ],
+  "avoid": [
+    "Any visible background, frame, or text.",
+    "Making the pieces into a pile, ingot, coin, or ore block.",
+    "Adding sockets, seams, or other functional parts."
+  ],
+  "faces": {
+    "coppermine:item/washed_gold_grain": {
+      "part": "the largest grain",
+      "direction": "lower-left piece"
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "4e3bfa4ac4e144c1dda9891c9b4de1faa7bddccb37b0195df2139bcd0e5a88f1",
+    "suggested_materials": [
+      "placer_gold"
+    ],
+    "generated": {
+      "family": "e88d53dd0f2c744db39f1e1f78b4f431256ef1acdae1b6a531a5ed8beca21e29",
+      "materials": "ffa94ea444e5ac43a3b31aa2c17b81a8dc115dda4ca18f7748bfe7533b2079fd",
+      "identity": "77797e585dd34aed4754b649808b0b33ab7464c094e2bf641d52aa7e5ce8d0a3",
+      "art_direction": "1e09da3829975c6cb4317d4022d3be514d7ef7a8eb736b97dc8e1bad007952e3",
+      "preserve": "19c667ba77518936a36e105cc2be157f924dd897958eddb428ae69d06be50a13",
+      "avoid": "57659c867726821e1d1258757195e558f8d917dabf66b5f30587c9a32661ac37",
+      "faces": "1c42b62cf83aefc60147b6bc3469d6d25107e7f3021b808cab7405d3fadca2fe",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

@@ -1,0 +1,65 @@
+{
+  "asset": "coppermine:item/verdant_cartridge",
+  "name": "Verdant Cartridge",
+  "family": "items.goods",
+  "materials": [
+    "copper",
+    "brass",
+    "andesite_alloy",
+    "crystal"
+  ],
+  "identity": "A small vertical cartridge or capsule with a coppery cap and base, seen front-on as a single centered item sprite. It reads as a compact machine component with a bright green core inside a darker metal shell.",
+  "art_direction": {
+    "composition": "Keep the tall narrow silhouette, the capped top and bottom, and the centered glowing inner column. The outer shell should stay symmetrical and blocky, with the bright core framed by darker bands and side flanges.",
+    "palette": "Warm salmon copper and muted brass around a vivid lime-green center, with a little pale alloy-grey for structural edges. Use darker brown-green shadow bands and a small peach highlight at the top cap.",
+    "details": "Paint the top as a small copper cap, the middle as a luminous translucent green cartridge body, and the bottom as a matching darker base. The side nubs and midsection bands should stay crisp and mechanical, with compact contact shadows only.",
+    "character": "Precise, utilitarian, and slightly alchemical, like a loaded component waiting to slot into a clockwork device.",
+    "lighting": "Let the green core glow softly but keep it contained within the cartridge shape, not as an external halo.",
+    "finish": "Give the metal edges polished wear and a few darker recessed seams so the object feels handled and engineered."
+  },
+  "preserve": [
+    "Tall vertical cartridge silhouette",
+    "Copper-toned cap at the top",
+    "Copper-toned base at the bottom",
+    "Bright green central body",
+    "Dark side bands/flanges near the upper and lower thirds",
+    "Single centered item with transparent background"
+  ],
+  "avoid": [
+    "Extra ports, buttons, or sockets",
+    "Any text, symbols, or labels",
+    "A rounded bottle or bulb silhouette",
+    "Spilling glow outside the object outline"
+  ],
+  "faces": {
+    "coppermine:item/verdant_cartridge": {
+      "part": "The whole item sprite",
+      "direction": "front view of the cartridge body"
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "Whether the inner green section is glass, crystal, or a sealed reagent chamber"
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "ad22811310214a7635c07f621e6f2cb07e9360cb31cc6ff04f420a3142535b03",
+    "suggested_materials": [
+      "verdant crystal"
+    ],
+    "generated": {
+      "family": "8142ae713c28a08935652aaa62d5eb50946115cd67cc060f8a40bb7a3c0d728c",
+      "materials": "68af0532fd8fe2399af43b1cfef344d4391ce675132d8123607371529e9fce69",
+      "identity": "0faaa1212915fa8b255ca4fc250e3722ee3fdf83755f44f67fa4c808c34c7041",
+      "art_direction": "7fbb7b6b41a622acbab672e59eac4e8a20f071a5ab8ef7d46182e010e20a1da6",
+      "preserve": "2ba6ffb894fdf7eec4a16a1f8ebcee2d3beddba92ebdb6cf59abe38be0e3e8ff",
+      "avoid": "93016714c9470fe5904aaeb1c542286dd0bf83b6b3c1c08f40bf38a26bc2e51e",
+      "faces": "154da0a7c2bc7a502a2960899834878cab724093d86821d6af80a8dc50d76343",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4879d04715ce2e7aee25332b6b5cefb2b6ffa2c85e7dd0d600ad120c2686beb3"
+    }
+  }
+}

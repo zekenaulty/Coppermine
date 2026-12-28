@@ -1,0 +1,56 @@
+{
+  "asset": "coppermine:item/armor/boots/worn",
+  "name": "Worn",
+  "family": "items.wearables",
+  "materials": [
+    "forged_iron",
+    "leather"
+  ],
+  "identity": "A single worn boot armor icon, shown as one small asymmetrical boot shape with a short ankle above a larger foot and a slight heel. The sprite is isolated on transparency and reads as one footwear piece, not a pair.",
+  "art_direction": {
+    "composition": "Paint it as a compact front-on inventory icon with a simple stepped silhouette, using the boot's blocky upper and broader sole to carry the form. Keep the shape sparse and readable, with the worn areas concentrated at the toe, heel, and ankle crease.",
+    "palette": "Muted dark brown leather with cool grey iron wear, restrained highlights, and slightly darker seams and folds. Use a few stronger contact shadows to separate the upper from the sole and to keep the worn edges legible.",
+    "details": "Show scuffed leather planes with thin stitched seams and small metal abrasion marks where the boot bends and takes weight. The worn look should feel used and functional, with chipped highlights rather than damage holes.",
+    "character": "Practical frontier gear, sturdy but well-used, with a slightly rough handmade finish and a believable patina of wear.",
+    "lighting": "Keep the lighting even and inventory-flat, with only small local shadows tucked under overhangs and in the ankle notch.",
+    "shape": "Preserve the small top bulge, the inward step at the instep, and the separate lower foot block that makes the icon instantly read as a boot."
+  },
+  "preserve": [
+    "Single boot, not a pair.",
+    "Asymmetrical silhouette with a short ankle section over a broader foot.",
+    "Clear separation between upper and sole.",
+    "Visible worn state as part of the icon's identity."
+  ],
+  "avoid": [
+    "Adding laces, buckles, or straps not present in the original shape.",
+    "Turning it into a tall boot, shoe, or leg armor.",
+    "Introducing background, scene elements, or extra accessories."
+  ],
+  "faces": {
+    "coppermine:item/armor/boots/worn": {
+      "part": "Whole item icon",
+      "direction": "front-on inventory view; the upper and foot are read as one compact boot with a small ankle rise, a stepped instep, and a short heel block"
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "9f914eb21273be8a602eb9ab33f3e9a8555c66f3fdc6a4291de81af7c8cb9324",
+    "suggested_materials": [],
+    "generated": {
+      "family": "103f7b3004ce74de2560201db235fcfa4ff148c297e21cc9bf2ace145c284740",
+      "materials": "76f63582dc1036bdd80638b2c6a4d4c84c8c162334ee7615e3a624b550656b1d",
+      "identity": "2f8dd8642813506362d9ef21a80b7089c2cf44074d856ddb967868ff5944e39d",
+      "art_direction": "bb3e30831dc847e74f5f36206d21b246888816ea46b16916232df873cd240b7c",
+      "preserve": "9f8f2ba6c2ce16bd9703e00afae5a35a589fec6570f89118c3665459334ae284",
+      "avoid": "a00182412bbe750763b55962284e3055fb015afabfdd027ac6af2f204ed5af52",
+      "faces": "e77ec8df8ba40923de9025b6e670e91af330562fd27edf56b451c04d722587d6",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

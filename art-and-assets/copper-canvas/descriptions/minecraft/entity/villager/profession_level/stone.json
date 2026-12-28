@@ -1,0 +1,58 @@
+{
+  "asset": "minecraft:entity/villager/profession_level/stone",
+  "name": "Stone",
+  "family": "creatures.folk",
+  "materials": [
+    "stone",
+    "wool"
+  ],
+  "identity": "Villager profession badge for the Stone career, shown as a tiny embroidered robe emblem on the skin overlay.",
+  "art_direction": {
+    "composition": "A very small circular badge sits low on the robe overlay, with a simple stone-toned mark against empty transparent space around it. Keep the mark compact and readable at sprite scale, with no added body parts or trim.",
+    "palette": "Muted greys with a faint violet-tinted stone cast, using one darker core, a mid grey body, and a few pale specks for highlight.",
+    "details": "The badge should feel like a stitched or printed profession token rather than a full garment pattern, with slight roughness and soft hand-painted edges. Leave the rest of the overlay blank and transparent.",
+    "character": "Plain, practical, and quarry-like, with the feel of a small trade mark worn on cloth.",
+    "scale": "Preserve the tiny size and low placement of the emblem; it should remain a small accent, not expand into a large symbol.",
+    "finish": "Use soft, matte shading with a few blocky stone facets so the mark reads as mineral rather than metal."
+  },
+  "preserve": [
+    "A single small stone badge on the robe overlay.",
+    "Transparent empty space everywhere else.",
+    "The icon's tiny, low-left placement within the 64x64 texture."
+  ],
+  "avoid": [
+    "Any additional clothing pieces, seams, or borders.",
+    "Turning the badge into a tool, block, or full emblem with text."
+  ],
+  "faces": {
+    "minecraft:entity/villager/profession_level/stone": {
+      "part": "robe badge",
+      "direction": "A tiny circular stone-grey emblem with a darker center and a few lighter specks, floating alone on transparent ground. By part: robe: A very small profession badge on the robe layer, rendered as a compact stone-toned mark with no surrounding cloth pattern."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "Whether the original mark is intended as a literal stone chip or a simplified career icon; keep it minimal either way."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "b1be0321d4c7cd1e28e0b1a754694d59e663e305e8c345ac411ca2de14c86c9a",
+    "suggested_materials": [
+      "quartz"
+    ],
+    "generated": {
+      "family": "8c6cfbe9005638c555a2ae2fb007d583396ec618959c09c5b9060d6dfcd3c63a",
+      "materials": "2ba5fb199100bff5c13bde3d5c27d549ba98e12c49bf46a3a5d2a612b1070cd8",
+      "identity": "1489e950b9abc2fae8209bbd077e862a8774e77ba03dfbff549424319c0ead79",
+      "art_direction": "15fa8440a2ccf4493642fe195f3790c85ab048d538fd26a20dbc4f5bc7d86d20",
+      "preserve": "4dda1dbf8065e840fa23da3d3f6ce134443d36a721012aedfa2ccf7ff2a90d64",
+      "avoid": "ca06f3cd4b78443bb18e00d5a8f94008b78a546c478cb64706a2111729916b1c",
+      "faces": "d62dded21b85645f4587f1c3feae9927e9859d480203129eaa854a2d0d118840",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "e59d68d858ca2030f0d216083022bfb1baf831821fb67ed13a4b984ab4a769c1"
+    }
+  }
+}

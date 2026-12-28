@@ -1,0 +1,61 @@
+{
+  "asset": "coppermine:item/andesite_storage_matrix",
+  "name": "Andesite Storage Matrix",
+  "family": "machinery.coppermine",
+  "materials": [
+    "andesite_alloy",
+    "copper",
+    "iron"
+  ],
+  "identity": "A compact square storage component with a pale frame and a dark recessed center, read as a mechanical matrix or grid plate. The middle is divided by a cross-like arrangement of dark channels with four warm coppery inserts, while the outer edge stays blocky and enclosed.",
+  "art_direction": {
+    "composition": "Front-on icon with a heavy square rim around a recessed central mechanism. Keep the dark inner grid, the four bright copper cells, and the layered border thickness exactly where they sit.",
+    "palette": "Pale grey-green alloy, graphite darks, muted copper-peach highlights, and a small creamy light patch at the upper left. Use restrained contrast with one bright accent and cool neutral body tones.",
+    "details": "Paint the outer rim as a worked alloy housing with crisp corners and a small light-toned corner highlight. The center should feel like a protected mechanical lattice with four copper inserts set into dark slots and no extra openings or markings.",
+    "character": "Precise, utilitarian, and a little antiquarian, like a calibration plate for a clockwork storage system. It should feel solid and engineered rather than decorative.",
+    "surface_treatment": "Use subtle wear on the rim edges and slightly brighter contact points on the copper inserts.",
+    "shadow": "Group the inner recesses into two or three bold dark shapes so the grid reads clearly at small size."
+  },
+  "preserve": [
+    "Square 16x16 icon silhouette with a thick surrounding border.",
+    "Dark recessed central grid with four warm inserts arranged symmetrically.",
+    "Small pale highlight patch at the upper-left corner of the frame.",
+    "No extra ports, handles, text, or visible moving parts."
+  ],
+  "avoid": [
+    "Round or organic silhouette.",
+    "Additional sockets, hinges, buttons, or labels.",
+    "Overly glossy chrome finish or deep perspective shading."
+  ],
+  "faces": {
+    "coppermine:item/andesite_storage_matrix": {
+      "part": "the full inventory icon",
+      "direction": "front view"
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The exact function of the central matrix is unclear; it reads as a storage or control component rather than a container with a visible opening."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "180e087891914e5f3edb404b2a5a2d413cd5e398633ee9c44615e6c16bec0a91",
+    "suggested_materials": [
+      "cobalt"
+    ],
+    "generated": {
+      "family": "da35141abd735555f698d6fca75fff7fe2615fcd730cae3d5114a3c84e6b8473",
+      "materials": "4fe171cc9539a7dc4b38c06ce19a1beb1757a46cab0c7eca629d145cd3a88974",
+      "identity": "586e3c731a76ad53e4f4b9a28dc9027c2d2c244eb6f13a29c9f42292c7364923",
+      "art_direction": "7bc03075e03108d4a5578b89eeb6a62aecfe202cff1712302e1c4691b297e22d",
+      "preserve": "1320528974aaba1b13880e3901d8cfa1492531870ae2d0085d1cead7a69b0f84",
+      "avoid": "4f0ed5ddd5b1fa232627e960b4764b76a2dea5095ae637690871136a0bfaef88",
+      "faces": "713a733b4468ff671f80fbd08bc78387e7e16ce0fae5a7f2aaba7e04e05cf8a0",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "d6a9f9a1d33deafb964586f0e0e7e857277fc9c9326096853052b3eb8781ad0f"
+    }
+  }
+}

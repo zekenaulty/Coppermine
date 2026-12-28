@@ -1,0 +1,57 @@
+{
+  "asset": "minecraft:block/dark_oak_sign",
+  "name": "Dark Oak Sign",
+  "family": "items.goods",
+  "materials": [
+    "honey_oak",
+    "bark"
+  ],
+  "identity": "A dark oak sign, seen as a hanging wooden placard with a rectangular board and a short centered post below it. The board is front-facing and blank except for the carved sign area, and the post is visible only as the narrow stem beneath the center.",
+  "art_direction": {
+    "composition": "A compact square signboard with a slightly darker lower stem, keeping the silhouette simple and readable. Paint it as a flat wooden object with the board taking most of the canvas and the support dropping straight down from the middle.",
+    "palette": "Deep walnut brown with warmer honey-brown highlights and a muted shadowed underside. Use small contrast shifts rather than bright accents, so the sign reads as aged dark wood.",
+    "details": "The board should feel like a single carved plank with subtly lighter inset patches for the lettering area, while the stem remains narrower and darker. Keep the outline crisp and blocky, with soft wood grain and no extra hardware or ornament.",
+    "character": "Weathered but sturdy, like a practical village notice board made from dark timber. It should feel plain, handcrafted, and slightly worn at the edges.",
+    "lighting": "Use even front lighting with only a modest shadow under the lower edge of the board and around the stem joint."
+  },
+  "preserve": [
+    "Rectangular signboard above a centered supporting post.",
+    "Front-facing item silhouette with no extra attachments.",
+    "Blank sign surface area implied by lighter inset regions.",
+    "Simple dark oak wood identity and proportions."
+  ],
+  "avoid": [
+    "Any metal brackets, chains, or rope.",
+    "Extra holes, nails, carved symbols, or text.",
+    "Turning it into a post-only stake or a framed placard."
+  ],
+  "faces": {
+    "minecraft:item/dark_oak_sign": {
+      "part": "sign face",
+      "direction": "A square dark wooden board fills most of the sprite, with a slightly lighter inset sign area across the upper and middle section and a narrow vertical support dropping from the center bottom."
+    }
+  },
+  "shared": [
+    "minecraft:block/dark_oak_planks"
+  ],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "2c693af1133c3cde2c492e4362f92d2f0d869a3cd37cf666d207fd949843abdd",
+    "suggested_materials": [],
+    "generated": {
+      "family": "8142ae713c28a08935652aaa62d5eb50946115cd67cc060f8a40bb7a3c0d728c",
+      "materials": "882ec5ce35932b77fb152568ec5246897f3cc0de87066881f11ffa8932bc481f",
+      "identity": "3c4b3c67e620160a641d327ea2dcc173bc1585a70c54467445d7f2e511ef4b7d",
+      "art_direction": "962172d7a95733af4442c03dee4dd93631fddd0ad480c1cd4d0bad6666e44590",
+      "preserve": "3b0a1426d259e3b0eb0800f60782a164f80a80bd25e56cab12d79fd7bb3e8736",
+      "avoid": "7ce1766c57dd0289e29127102425f58df1719ea22dc209b0e37e28f664e169e0",
+      "faces": "e1070c7cf5bf95fa7378b2448c79b465d1fd165b25bd7675e9afe86181f0305c",
+      "shared": "1b8c1b0db5180677c897315e324e7bdabdd0cf494eb5cc6ba484f01e16764944",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

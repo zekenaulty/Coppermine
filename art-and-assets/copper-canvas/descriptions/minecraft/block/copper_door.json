@@ -1,0 +1,68 @@
+{
+  "asset": "minecraft:block/copper_door",
+  "name": "Copper Door",
+  "family": "architecture.doors",
+  "materials": [
+    "copper",
+    "brass",
+    "iron"
+  ],
+  "identity": "A copper door made of two stacked halves, with the lower half carrying a fuller panel and handle area and the upper half carrying the inset window opening. The door is a flat front-facing leaf with its frame, panels, and fittings aligned exactly to the block silhouette.",
+  "art_direction": {
+    "composition": "Build it as a clean two-part door leaf with warm copper plates, darker seam lines, and a slightly brighter worn edge on the active border and fittings. Keep the top half visually lighter around the window opening and the bottom half more solid and grounded.",
+    "palette": "Salmon copper with peachy highlights, muted brown-orange shadowing, small brass-gold wear points, and cool dark iron accents in the joints.",
+    "details": "Use chunky angular facets and inked overlap lines to separate the leaf, frame, and hardware while leaving broad calm planes of copper. The top half should read as the window-bearing section, and the bottom half as the solid lower panel with the latch/handle area implied by darker metal accents.",
+    "character": "A refined clockwork door with a warm forged-metal feel, sturdy but elegant, like a workshop entry plate in a copper age city.",
+    "surface_finish": "Let the copper feel hand-polished on raised areas and slightly duller in recesses, with subtle verdigris only in seams and protected corners.",
+    "state_readability": "Preserve the clear distinction between the plain lower half and the upper half with its open window cutout so the door state remains instantly readable."
+  },
+  "preserve": [
+    "Two separate textures for bottom and top halves.",
+    "Top half contains the window opening; bottom half is solid.",
+    "Door leaf stays straight and vertical, with no new holes, straps, or fittings added beyond the original layout.",
+    "The item icon must still read as the same copper door silhouette with a cutout and frame."
+  ],
+  "avoid": [
+    "Adding extra panels, knobs, hinges, rivets, or ornamental cutouts not present in the original layout.",
+    "Turning the window opening into glass or filling it in on the block textures.",
+    "Using a radically different silhouette that would make the door hard to recognize."
+  ],
+  "faces": {
+    "minecraft:block/copper_door_bottom": {
+      "part": "lower door half",
+      "direction": "A mostly solid copper panel with a narrow frame around the edge, darker seam bands near the joints, and a small darker metal accent area where the latch region sits; it is opaque and shows no opening.",
+      "linked": "minecraft:block/copper_door_top"
+    },
+    "minecraft:block/copper_door_top": {
+      "part": "upper door half",
+      "direction": "A copper-framed upper panel with a centered window opening cut through the leaf, leaving the inner void shown as bright magenta placeholder space in the atlas; the frame stays copper and the opening is clearly empty."
+    },
+    "minecraft:item/copper_door": {
+      "part": "inventory icon",
+      "direction": "A front-on copper door icon showing the full two-part leaf with the upper window opening and the lower solid panel, compressed into a single readable sprite with the same copper frame and dark metal accents."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "4ee788863326579bf537f6ea32fe6362e70686b09807e02395ad854867e0a25f",
+    "suggested_materials": [
+      "verdigris"
+    ],
+    "generated": {
+      "family": "4ee92eea3ddf485778edf1ce562c585b4af38114afdbc3ef1c8fa80cc8d98868",
+      "materials": "b7780f384f2d5a920c53dafdfc92d3866a43fb97e79a13933882a7fe505cf82b",
+      "identity": "b406e383623dd7fdf1bd8765e9f6245ced18673c9855319ed88e0eee2613a134",
+      "art_direction": "a8f7a8410abf0f8ce35d1c81a447ac3d8b5faf138701d76651c84a4b39b71ccd",
+      "preserve": "5f35db9e8d81abb708124e527d77fba92b9549b4c8dd3084547ce83ed77eccab",
+      "avoid": "378832f77347f7ee4c0db5165645227422eb132c4f8c71b4af917876503c1025",
+      "faces": "29a033f213907a6e8a3311a06812bcd40132cf295404c651afa404652c7dc94d",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

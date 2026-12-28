@@ -1,0 +1,58 @@
+{
+  "asset": "minecraft:entity/fish/tropical_a_pattern_4",
+  "name": "Tropical A Pattern 4",
+  "family": "creatures.beasts",
+  "materials": [
+    "organic"
+  ],
+  "identity": "A tropical fish pattern layer for the tropical A fish, laid over the base fish skin and read on the body, fins and tail as a pale ornamental marking set.",
+  "art_direction": {
+    "composition": "Use a sparse, high-contrast marking scheme with broad pale patches broken into small stepped blocks, leaving much of the layer empty so the base fish remains visible. Keep the mark placements aligned to the fish parts: a larger body cluster, smaller fin accents, and a tail accent that reads as the same motif continued.",
+    "palette": "Bioluminescent pearl-white against the underlying fish colours, with soft cool edges and tiny warm-neutral shading to keep it readable without heavy fill.",
+    "details": "Paint the motif as a crisp, blocky ornamental stripe-and-spot arrangement rather than a realistic scale pattern, with the brightest mass concentrated on the body and lighter echoes on the fins and tail. Preserve the cutout feel and the uneven, hand-placed rhythm of the marks so the pattern stays instantly recognisable in motion.",
+    "character": "Delicate and marine, like a small ceremonial fish marking that feels clean, bright and slightly precious rather than naturalistic.",
+    "readability": "Keep the pattern asymmetric and broken into clear islands so it can be recognised at inventory size and in water.",
+    "surface": "Let the pale paint sit flat and opaque on the layer, with only gentle shading at the edges of each block."
+  },
+  "preserve": [
+    "This is a fish pattern layer, not the whole fish body.",
+    "The layer only places markings on the body, top fin, left fin, right fin and tail, with the rest empty.",
+    "The sparse white motif layout and its placement on the tropical A fish must remain recognisable.",
+    "The sprite is an overlay drawn over the base tropical_a skin."
+  ],
+  "avoid": [
+    "Do not add new fins, eyes, mouth, stripes, or body parts.",
+    "Do not fill the whole square; most of the texture should remain transparent.",
+    "Do not turn it into a solid fish icon or a fully painted creature skin."
+  ],
+  "faces": {
+    "minecraft:entity/fish/tropical_a_pattern_4": {
+      "part": "tail accent",
+      "direction": "A pale stepped marking on the tail region, mostly a narrow white band with a few broken blocks, reading as a clean ornamental tip mark over empty pixels. By part: tail: The tail carries a pale ornamental tip accent, a narrow blocky white mark that reads clearly without covering the whole fin; top fin: The top fin has a small bright patch, a compact pearl-white accent with lots of empty space around it; body: The body holds the main motif, a larger white cluster of stepped blocks and short bars that makes the pattern immediately identifiable; left fin: The left fin shows a small clipped white accent, matching the motif’s blocky language in miniature; right fin: The right fin repeats that small clipped white accent, keeping the overlay balanced while still sparse.",
+      "tint": true
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "691a401fdbf3ba46fe9fdd75af4da374ee5f6cf681edbbaaf8b70daa421501c8",
+    "suggested_materials": [
+      "pearl"
+    ],
+    "generated": {
+      "family": "a4d1af5678d290dd9740c18ac9340239288fc545c1303b06f291c5569d5febd5",
+      "materials": "2ad15e2361d7e15e21eea0c46223c7ed112e77afa6196affed26e0d8bd363dc7",
+      "identity": "8bb065233ee3bfdc9a0a665acc5227c062dfdf3105f921ca8ff2a992f2768ad2",
+      "art_direction": "edae0cf4f3152e4705b0e232a1d039ed720743e8eab87c5e9b44cfff0a8e78e1",
+      "preserve": "1128712bceba065dc2b02bb7cc8df846af876404041b48735eb617ea3aa943ec",
+      "avoid": "dc6b2258071a439420e8a7ff06c42e3cf5497b23ef39f40c86f61f00ed4ca337",
+      "faces": "b680e60fb2c37063239729a2357af786f38abf1a1284b421e042ac56d11622a6",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

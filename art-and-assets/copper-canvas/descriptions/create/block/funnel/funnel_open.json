@@ -1,0 +1,58 @@
+{
+  "asset": "create:block/funnel/funnel_open",
+  "name": "Funnel Open",
+  "family": "machinery.create",
+  "materials": [
+    "andesite_alloy",
+    "iron"
+  ],
+  "identity": "An open funnel insert: a simple square mouth seen front-on, with a dark empty center and a thin frame implied only by the sprite's inset edges. It reads as a hollow opening rather than a closed container, and the state should stay visibly open.",
+  "art_direction": {
+    "composition": "Paint a compact inset square with a nearly full black void in the center and only small corner touches of frame material. Keep the silhouette strictly square and centered, with the open cavity dominating the texture.",
+    "palette": "Near-black interior with very dark graphite framing, touched by faint pale grey wear at the corners. Keep contrast low and utilitarian, like oiled machinery in shadow.",
+    "details": "Use minimal contact shading and crisp angular edges to suggest the funnel's inner lip without adding any spout, latch, or extra hardware. The open center should stay flat and empty, with only subtle corner reinforcement visible.",
+    "character": "Sparse, engineered, and slightly soot-darkened, like a well-used Create machine part. The mood is practical and precise rather than decorative.",
+    "surface": "Let the frame read as tough metal with softened worn corners, while the center remains a uniform dark opening.",
+    "lighting": "Keep illumination even and flat, with no glow or internal fire; the opening is simply dark."
+  },
+  "preserve": [
+    "Square funnel opening centered in the sprite.",
+    "Open hollow center must remain the dominant feature.",
+    "Only a thin surrounding frame, with no added ports, seams, or side details.",
+    "Small corner-visible frame material at the inset edges."
+  ],
+  "avoid": [
+    "Do not close the opening or turn it into a filled block.",
+    "Do not add a spout, handle, grille, or decorative trim.",
+    "Do not depict perspective, depth vignette, or cast shadow outside the object."
+  ],
+  "faces": {
+    "create:block/funnel/funnel_open": {
+      "part": "open funnel mouth",
+      "direction": "A centered square opening with a nearly solid dark interior and tiny corner patches of frame material at the inset edges."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The sprite is extremely minimal; the exact material read is subtle, so the frame can lean dark iron or darkened alloy as long as it stays mechanical."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "21251b483524f1ba780f1d9583bf1adc346ebbae93cb4bf3267e4bdc5351dde3",
+    "suggested_materials": [],
+    "generated": {
+      "family": "61fc734af76956d332587ffa16d1e4a9541cfec0fa2f5eff9505e5b03370f584",
+      "materials": "f7f7c596788a6897b17feafd1abd98007a26765e57739f8948dbb4281a8d3580",
+      "identity": "c3916bda6b7de4fce08890ad412cb8ec4262f3283ec9e541ed305679d57caf81",
+      "art_direction": "bcc5646fa078c8c3d263ad2bedaa4feb4beda885be9c8626e0d8edbdd0cdf746",
+      "preserve": "ded23014749cbae5e6e07d5d15491927d5f52c9070b69fdd1d4d1a504e5db3d1",
+      "avoid": "30b8b75cab6f749aa21da877efff6e102fa90f17d8a40767300ef1171c3dcc28",
+      "faces": "62e94c565f30fce560d1cdbdfac2279f441cb9d704e1f886b4c166dc8b0a93ea",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "ab80baaf08536c0b76b952a946c24e857d6707b0b0baec2446e4871621f32cfe"
+    }
+  }
+}

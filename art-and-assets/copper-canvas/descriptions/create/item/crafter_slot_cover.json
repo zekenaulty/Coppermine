@@ -1,0 +1,61 @@
+{
+  "asset": "create:item/crafter_slot_cover",
+  "name": "Crafter Slot Cover",
+  "family": "machinery.create",
+  "materials": [
+    "honey_oak",
+    "brass",
+    "stained_timber"
+  ],
+  "identity": "A small square slot cover for the Crafter item, read as a flat framed panel with a centered inset opening or recess. It is a simple 1:1 inventory icon with a pale border, warmer inner panel, and darker lower edge for depth.",
+  "art_direction": {
+    "composition": "Keep the object as a centered square plate with a bright outer frame, a recessed inner square, and a darker base strip anchoring the bottom edge. Preserve the strong blocky silhouette and the clear distinction between rim, inset center, and shadowed underside.",
+    "palette": "Warm honey-gold and amber tones with creamy highlights, brown shadows, and a small amount of darker timber-brown edging. The overall feel should be polished but handmade, with soft mechanical warmth rather than cold metal.",
+    "details": "Paint the frame with crisp chamfered edges and slightly brighter worn corners, while the inner square stays flatter and more matte. Use a compact contact shadow along the lower and right edges to make the recess read clearly without adding extra parts.",
+    "character": "A tidy, utilitarian cover with a crafted clockwork feel, like a small fitted panel made to conceal and protect a slot. It should feel precise, simple, and lightly worn from handling.",
+    "surface_treatment": "Use a smooth, hand-finished look with subtle wood grain or lamination-like banding, not obvious planks.",
+    "depth": "Suggest the inset by value shift and edge shading only; do not add new holes, hinges, or fasteners."
+  },
+  "preserve": [
+    "Square compact icon silhouette.",
+    "Bright outer border surrounding a recessed center.",
+    "Darker band along the bottom edge.",
+    "No extra openings, fittings, or moving parts."
+  ],
+  "avoid": [
+    "Circular forms.",
+    "Metal bolts, straps, or latch hardware.",
+    "Any text, symbols, or decorative motif."
+  ],
+  "faces": {
+    "create:item/crafter_slot_cover": {
+      "part": "entire inventory icon",
+      "direction": "A square framed cover with a pale cream outer rim, a warm golden inset center, and a dark brown base strip along the bottom edge; the sprite reads as a shallow layered panel with a slight recess in the middle."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "Whether the center is meant to imply a shallow recess or a covered aperture; treat it as a simple inset panel."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "f30a12576e49e04f75265d9e19289b0bc6925e90a2b007aa320b6c1c142d8d82",
+    "suggested_materials": [
+      "lacquered wood"
+    ],
+    "generated": {
+      "family": "61fc734af76956d332587ffa16d1e4a9541cfec0fa2f5eff9505e5b03370f584",
+      "materials": "de8d6e87440273e5d9b6d82d7073a107066bce57bc4df1019bc00ef6a8d975a7",
+      "identity": "7d88bbc45f67be79ebbd1678365d16b5f75f4534596dfc9758df12e23cfbee40",
+      "art_direction": "a097ac408c17bfc6ffd8e59d585d59d760e3827264ca588eb825ad9ed0f228a6",
+      "preserve": "34d923be6c55aa7ec0a53e50d6a0fce8832fe9921c6ecf987a15424f52161429",
+      "avoid": "4c3182456d174cc801fce0e4a6340bc2c7e726a00709389bda4c88c5ef86bfbd",
+      "faces": "51f6065240cc5741d0b41dfe81ea9bb333b5bc6ea5cd806ddd347b4e6e7fff67",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "e558956cd261be6a665af47ea47ccb33bced3227571340f15a078a7bedb60b0c"
+    }
+  }
+}

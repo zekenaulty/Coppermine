@@ -1,0 +1,58 @@
+{
+  "asset": "coppermine:entity/zombie_villager/profession/ore_dresser",
+  "name": "Ore Dresser",
+  "family": "creatures.folk",
+  "materials": [
+    "organic",
+    "wool"
+  ],
+  "identity": "A zombie villager profession skin for the Ore Dresser, with a small squat hat/cap and a long robe layer. The hat sits on the head and the robe wraps the body; both are simple, blocky clothing pieces with no extra accessories.",
+  "art_direction": {
+    "composition": "Front-facing profession layer on a zombie villager skin, with broad empty areas and two painted garment parts: a dark cap-like hat and a dark work robe. The layout is sparse and utilitarian, reading as a practical workshop uniform rather than ornate clothing.",
+    "palette": "Muted charcoal green and grey with cool slate accents, plus a tiny warm brown-orange trim note near the robe's upper front. Keep the colors subdued, matte, and slightly worn, with only small contrast to separate the hat from the robe.",
+    "details": "The hat is a compact dark block with a lighter grey band and a small warm accent stripe near its lower edge. The robe is mostly dark and plain, with a narrow lighter vertical accent down the front and soft shadow blocks that suggest folded cloth.",
+    "character": "Practical, weathered, and craftsperson-like, as if suited to dusty ore sorting and workshop labor. It should feel sturdy and a little severe, not decorative.",
+    "surface_treatment": "Use flat cloth-like shading with a few angular shadow shapes and worn edges, keeping the skin readable at a glance.",
+    "silhouette": "Preserve the simple profession silhouette: a small cap above a plain robe, with no added tools, pouches, or headgear extensions."
+  },
+  "preserve": [
+    "The texture is a creature skin layer for a zombie villager profession.",
+    "The hat and robe are the only painted parts of this layer.",
+    "The hat is on the head and the robe covers the body; no extra attachments appear.",
+    "The design is sparse, blocky, and front-readable, with empty space kept where the original leaves it."
+  ],
+  "avoid": [
+    "Do not add goggles, belts, tools, straps, buttons, or emblems.",
+    "Do not turn the robe into armor or a coat with sleeves and hardware.",
+    "Do not fill every pixel; keep the large empty regions and minimal forms."
+  ],
+  "faces": {
+    "coppermine:entity/zombie_villager/profession/ore_dresser": {
+      "part": "hat",
+      "direction": "A compact dark headpiece with a low profile, mostly charcoal green-grey with a lighter grey side band and a small warm brown-orange trim note near the lower front edge. It reads as a simple worker's cap with soft cloth shading and no openings or fittings. By part: hat: A small ore-dresser cap, dark and practical, with a subdued band and a slight worn accent along the lower edge; robe: A plain workshop robe, mostly dark green-grey cloth with a thin cooler accent and minimal front detail."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "63085808ad28e5618dc6d9b49b198caf75fee54e8254e2edb28c508802820f70",
+    "suggested_materials": [
+      "dyed_cloth"
+    ],
+    "generated": {
+      "family": "8c6cfbe9005638c555a2ae2fb007d583396ec618959c09c5b9060d6dfcd3c63a",
+      "materials": "3ec52147c8d75b38fa75f7d0ad147fca56ac14793c2b96fa23906692df12b240",
+      "identity": "525b8519131dc9f361181a54b0ad21a0b83ed7dd90fc5a96184d64acdc3e5b49",
+      "art_direction": "2a63a074164af01b22c6048583bed8b92a734188fceb446169282641030b8fd8",
+      "preserve": "52d3c0bcc1a9073c422f54befc0e9efb955da451c98d589627f88fd17e80ed2f",
+      "avoid": "e129f66243b47c6d572fb43baf7aa2b2ff6c715fc6e30e80bc900341f0e73390",
+      "faces": "7d2c36ac5099abcf43d9641c98384335134713289b1d11f1f8a8593a30220994",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

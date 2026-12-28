@@ -1,0 +1,57 @@
+{
+  "asset": "minecraft:item/empty_slot_emerald",
+  "name": "Empty Slot Emerald",
+  "family": "items.goods",
+  "materials": [
+    "andesite_alloy"
+  ],
+  "identity": "An empty emerald-slot icon: a simple central emblem shaped like a squared arch or bracketed frame with a narrow vertical gap in the middle and a short base below. It is a transparent item sprite, centered and isolated with no extra decoration.",
+  "art_direction": {
+    "composition": "Paint the emblem as a compact, symmetrical, flat symbol with thick angular strokes and a clear open center. Keep the silhouette crisp and readable, with the inner void and lower notch defining the slot shape.",
+    "palette": "Use a muted pale-grey metal tone against transparency, with slightly darker inner planes and tiny brighter edge catches. Keep the overall look restrained and utilitarian, with no color accents beyond subtle metallic variation.",
+    "details": "The sprite shows a blocky frame-like form made of two upper shoulders, a centered vertical opening, and a short lower bar. Edges should feel machined and neatly chamfered, with the negative space remaining fully empty.",
+    "character": "A clean, mechanical placeholder emblem, like a spare socket marker stamped from pale alloy. It should feel precise, minimal, and slightly industrial rather than ornate.",
+    "shape": "Preserve the exact centered symmetry and the open middle channel, since that is what makes the slot instantly legible.",
+    "finish": "Use flat graphic shading and small contact shadows only within the shape; keep the surrounding canvas fully transparent."
+  },
+  "preserve": [
+    "Centered symmetrical icon silhouette.",
+    "Narrow vertical opening through the middle.",
+    "Short base bar and matching upper shoulders.",
+    "Transparent background with no added parts or markings."
+  ],
+  "avoid": [
+    "Any gem, jewel, or emerald rendering.",
+    "Extra outlines, text, sparkles, or background panel.",
+    "Changing the icon into a container, ring, or full frame."
+  ],
+  "faces": {
+    "minecraft:item/empty_slot_emerald": {
+      "part": "entire inventory icon",
+      "direction": "A flat, centered emblem in dark pale-metal tones, shaped like a squared arch with a vertical cutout in the middle and a short bar beneath it; the sprite is transparent everywhere else."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "0d63cb64a76d7a4d66f10c665c95c74f1c291676f52a777a32fdb830bbe2c9b1",
+    "suggested_materials": [
+      "emerald"
+    ],
+    "generated": {
+      "family": "8142ae713c28a08935652aaa62d5eb50946115cd67cc060f8a40bb7a3c0d728c",
+      "materials": "106a78296b07d54bd9aa2e0eeeaa00a7e567d866ef9d1494d87a13a858320d32",
+      "identity": "91a11ac5b556598153d15e35d104d90adabec64d88328b11f79570dc7ee68fcf",
+      "art_direction": "f4f8743622d4a24faf9a38f1b829df2e4a08419a192efd0e1e5339b50d6934b0",
+      "preserve": "743dc48864a631dae7b0b7dfaebcd8051bb0109c3b6258b53d6bb94e463dfad2",
+      "avoid": "1ab88377576be9f6797c39b34d318e788aa739111c8445be3af2acc41dceef84",
+      "faces": "b5d7f16188fac5c82eaf3d0a5f8fe02a852f52acea63cd5457531cfca425247e",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

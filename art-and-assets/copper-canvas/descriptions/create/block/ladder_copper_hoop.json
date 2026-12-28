@@ -1,0 +1,56 @@
+{
+  "asset": "create:block/ladder_copper_hoop",
+  "name": "Ladder Copper Hoop",
+  "family": "machinery.create",
+  "materials": [
+    "copper",
+    "andesite_alloy"
+  ],
+  "identity": "A copper-hoop ladder segment from Create: a narrow vertical ladder rail with two small hoop fittings near the upper end, arranged as one flat sprite with transparent empty space around it.",
+  "art_direction": {
+    "composition": "Paint the ladder as a slim mechanical strip occupying the left-to-right band of the atlas region, with the rail running the full height and the hoop parts packed at the top end. Keep the silhouette simple and readable, with the fittings visually attached to the rail rather than floating.",
+    "palette": "Warm salmon copper against pale grey alloy, with muted peach highlights, deeper bronze seams, and a few turquoise verdigris hints in sheltered joints.",
+    "details": "The rail should read as a sturdy clockwork ladder piece with crisp chamfers, small rivets, and contact wear on the edges. The hoop fittings are compact rings and brackets that feel forged and bolted on, not decorative, with darker inner shadow where they overlap the rail.",
+    "character": "Practical frontier engineering, slightly refined but utilitarian, with hand-finished metal and clear construction logic.",
+    "lighting": "Use even flat lighting with only small local shadows under overlaps and inside the hoop openings.",
+    "surface": "Give the copper a polished hand-touched sheen on raised edges and softer duller tones in recessed areas."
+  },
+  "preserve": [
+    "The object is a ladder-copper-hoop block texture from Create.",
+    "It has one tall ladder rail portion and small hoop fittings near the top.",
+    "The sprite is transparent around the object and must remain read as a single narrow component."
+  ],
+  "avoid": [
+    "Do not add rungs, hooks, bolts, openings, or extra fittings beyond the shown hoop parts.",
+    "Do not turn the piece into a full ladder frame or a different metal device."
+  ],
+  "faces": {
+    "create:block/ladder_copper_hoop": {
+      "part": "ladder rail and backface strip",
+      "direction": "A tall narrow copper-and-alloy strip that reads as the main ladder rail, with subtle segmented construction and worn edges running the full height of the sprite."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The exact 3D placement of the hoop parts within the model is implied by the atlas regions, so keep them compact and mechanically attached without exaggerating their depth."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "c1b727f8f4a7c12f352c38ddf6bf5dcfe4dbfa5816ca010b1993c73fbc963a31",
+    "suggested_materials": [],
+    "generated": {
+      "family": "61fc734af76956d332587ffa16d1e4a9541cfec0fa2f5eff9505e5b03370f584",
+      "materials": "08666c782f01409405e954cd8e4259593fa5ffce83f1e63f6c4fdcd4e517f04e",
+      "identity": "8ca55f858b8e5f95bcdf6efc81928d651870bd4c425e8a4368ee91df7ef42654",
+      "art_direction": "d067301f248deca5cf7226495793ec4687ec380dee12ce33c02b2d3994a7e2fd",
+      "preserve": "438fa5a92556c695edaaa710ee4849bc43704d4e23af8a4b7678590c68479793",
+      "avoid": "be2fa2c93413471643e407d2a2167dfe1d9c518c271918958490201237db0910",
+      "faces": "9abcd142f5d90775e6f8a60e86b4795980b6d153ba0c2c899a84d7121079dc2f",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "cd74e4df6ad6cdf42cec60e2fdef1bad5faedb2bdb4441a42a13f32b83d04a9b"
+    }
+  }
+}

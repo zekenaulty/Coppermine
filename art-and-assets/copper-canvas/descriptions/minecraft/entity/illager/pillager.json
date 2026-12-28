@@ -1,0 +1,62 @@
+{
+  "asset": "minecraft:entity/illager/pillager",
+  "name": "Pillager",
+  "family": "creatures.folk",
+  "materials": [
+    "skin",
+    "wool",
+    "leather"
+  ],
+  "identity": "A pillager illager skin with a square grey head, a long protruding nose, a dark hooded body, a short robe, blocky arms, and long legs. The face keeps the crossed-eye band placement and the body silhouette reads as a raider with a burgundy coat and muted grey headgear.",
+  "art_direction": {
+    "composition": "Paint the head and face as a flat, stern illager with the nose centered and the facial markings kept in their original positions. Build the torso and limbs as a compact raider outfit with dark layered cloth and leather, using crisp seams and simple block shading.",
+    "palette": "Cool grey skin against deep burgundy and brown clothing, with charcoal shadows and a few muted teal-grey accents in the face and trim. Keep the overall look subdued, dusty, and military.",
+    "details": "Give the head a pale stone-like grey tone with subtle darker planes around the brow and nose, and keep the eyes tight and severe. The robe and coat should read as heavy worn cloth with broad dark bands, while the legs and sleeves stay darker and more practical than decorative.",
+    "character": "Severe, disciplined, and slightly ragged, like a trained raider in weathered field gear. The expression should remain cold and watchful rather than monstrous or comic.",
+    "surface_treatment": "Use broad cloth planes and narrow inked overlaps, with only small highlights on the nose and facial ridges.",
+    "garment_feel": "Make the robe feel layered and utilitarian, with no ornament beyond the original shape breaks and hem shifts."
+  },
+  "preserve": [
+    "Square illager head with the long central nose.",
+    "Crossed-eye facial placement and stern expression.",
+    "Dark hooded torso, short robe, and blocky arms and legs.",
+    "The original silhouette and part proportions of head, body, arms, legs, and robe.",
+    "Empty alpha areas outside the skin layout."
+  ],
+  "avoid": [
+    "Adding extra straps, pouches, weapons, or insignia not present in the sprite.",
+    "Turning the robe into a full cloak or changing the head shape.",
+    "Inventing facial markings beyond the original eye and nose placement."
+  ],
+  "faces": {
+    "minecraft:entity/illager/pillager": {
+      "part": "head skin",
+      "direction": "A pale grey head with darker shaded planes, including the brow, cheeks, and crown, and the face openings placed for the pillager's eyes and long nose. By part: head: A square illager head in pale grey skin with stern shaded planes and the face laid out for the pillager's severe expression; nose: A long central nose in dark grey, projecting forward as the creature's defining facial feature; body: A compact torso in dark burgundy-brown raider clothing, reading as a heavy tunic or coat; left leg + right leg: Two plain blocky legs in dark trousers, practical and subdued with little ornament; robe: A short outer robe or hemmed coat section in burgundy and brown cloth, with darker folds at the edges; left arm + right arm: Two dark sleeves and forearms in worn brown-black cloth, kept simple and sturdy."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The sprite suggests a very small teal-grey accent near the upper garment area, but its exact material role is unclear."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "ef7ca9ad65e298ea121d06561703786ba74f2b0cd09ae2d699c48c5be0f5152e",
+    "suggested_materials": [
+      "dark_cloth"
+    ],
+    "generated": {
+      "family": "8c6cfbe9005638c555a2ae2fb007d583396ec618959c09c5b9060d6dfcd3c63a",
+      "materials": "b3ba37bea67b8daf2bb9ae1affcde59632d5e2f77dfb11c1bf17b9e5f5a24a3b",
+      "identity": "297e30626b069581badeccedb2ace45bee32ee4696b0fd622137a5d2dbaf05b4",
+      "art_direction": "32452ba670974a248a202c2999be57d748f9891eba523ce004504fb20c3bbd5e",
+      "preserve": "1b576ad9b0849069bb0d4cdbf1ca1ad5afd58e236423168d6a5fbaf55dc2fbb6",
+      "avoid": "805e6d66b027d3bf4ac4e910443a0e4af1c5230ba84f0945d746269ef6d702b7",
+      "faces": "ecdc2ec36be9bb6124e485a48f94889846ab0aedfc2b87273f44beac2175ed89",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "f5bb1ce088cd36eed4e796cf1483c0b928b9a2d776e0d6c6584c291d1f5e1c57"
+    }
+  }
+}

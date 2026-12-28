@@ -1,0 +1,56 @@
+{
+  "asset": "create:block/piston_bottom",
+  "name": "Piston Bottom",
+  "family": "machinery.create",
+  "materials": [
+    "andesite_alloy",
+    "iron"
+  ],
+  "identity": "The bottom face of a Create piston, shown as a compact square mechanical cap with a centered recessed socket-like opening and a surrounding frame. It reads as a single sturdy machine part, oriented flat and symmetrical, with the inner dark core marking the piston shaft area.",
+  "art_direction": {
+    "composition": "A square nested construction with an outer pale frame, a mid-tone mechanical ring, and a dark central recess. Keep the design tightly centered and symmetrical, with the socket clearly set into the middle rather than drawn as a separate object.",
+    "palette": "Cool grey and pale alloy tones with a darker graphite center, using subtle contrast between worn edges, mid-grey plates, and shadowed recesses. The surface should feel muted and industrial, with only small bright catches on chamfers.",
+    "details": "Use chunky beveled contours and tidy, engineered geometry, with the outer border slightly lighter than the inner ring. The central opening should stay dark and crisp, reading as a functional cavity rather than decoration.",
+    "character": "Solid, precise, and utilitarian, like a compact machine component built for repeated motion. It should feel slightly worn at the edges but otherwise clean and dependable.",
+    "surface": "Paint the outer plate as matte alloy with narrow seam lines and tiny edge chips, while the inner band is a darker iron tone with stronger shadow breaks.",
+    "opening": "Keep the middle recess clearly open and deep, with a near-black core and a simple squared rim that reinforces the piston mechanism."
+  },
+  "preserve": [
+    "A centered square piston-bottom face with a symmetrical layout.",
+    "A distinct dark central recess/socket.",
+    "A pale outer frame surrounding the darker middle area.",
+    "Flat orthographic presentation with no extra fittings, ports, or added hardware."
+  ],
+  "avoid": [
+    "Any handle, pipe, grille, or extra opening not present in the original.",
+    "Rounded organic forms or decorative motifs.",
+    "Perspective, bevel exaggeration, or shadow spilling beyond the sprite shape."
+  ],
+  "faces": {
+    "create:block/piston_bottom": {
+      "part": "entire bottom cap",
+      "direction": "A square mechanical plate with a pale outer alloy border, a darker inner ring, and a centered recessed opening that reads as the piston shaft socket."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "3537140d7565f00d4efdcc943f825ec64152f6f6bd9532f93816e43bd34f8f57",
+    "suggested_materials": [],
+    "generated": {
+      "family": "61fc734af76956d332587ffa16d1e4a9541cfec0fa2f5eff9505e5b03370f584",
+      "materials": "f7f7c596788a6897b17feafd1abd98007a26765e57739f8948dbb4281a8d3580",
+      "identity": "678af679aa099bc7765f54c7badfe89bc92f932dcc78b58fff74674407cdb2b9",
+      "art_direction": "3b5223b98a64f4d2b4decbf646d0fb1e80919b523e0b47cfa0ef8d157eb3793f",
+      "preserve": "eee32dc2c15fd8e78588e965044e7c1b9534bf2ba27170e8699d7b54978ee47f",
+      "avoid": "91136794d6845025081926125bc33a4376bc9e8578a42ffc6c81e173b3097a32",
+      "faces": "15b145a81ec0f041b298e466ab29bf65a5dbb45a2115bc5bfaee0a2d314813a5",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

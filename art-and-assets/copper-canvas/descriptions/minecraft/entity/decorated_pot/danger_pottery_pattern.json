@@ -1,0 +1,55 @@
+{
+  "asset": "minecraft:entity/decorated_pot/danger_pottery_pattern",
+  "name": "Danger Pottery Pattern",
+  "family": "architecture.models",
+  "materials": [
+    "fired_clay"
+  ],
+  "identity": "A decorated pot danger pattern: a narrow terracotta band that wraps the pot’s side, centered on a small dark hazard motif. The design stays vertical and compact, with empty pixels outside the pattern because this layer only paints an overlay on the pot.",
+  "art_direction": {
+    "composition": "Use a warm terracotta base with a darker rust-brown symbol built from blocky, stepped shapes. Keep the pattern centered and symmetrical enough to read at a glance, with the surrounding field sparse and quiet.",
+    "palette": "Dusty red-brown, brick red, and muted clay orange, with deep umber shadows and a few lighter kiln-fired accents.",
+    "details": "Paint a small, abstract danger mark that feels carved or stamped into fired clay rather than printed. Keep the edges angular and slightly worn, with strong contrast in the central mark and calmer colour around it.",
+    "character": "Ancient, warning-like, and kiln-made, as if a caution sigil was pressed into a potter’s glaze by hand.",
+    "surface": "Let the clay look matte and hand-fired, with subtle pigment variation and no glossy sheen.",
+    "motif": "Keep the hazard emblem simple and readable, using only the shapes already present in the sprite’s layout."
+  },
+  "preserve": [
+    "This is a decorated pot side overlay, not a full object.",
+    "The design is a single narrow vertical band that wraps around the pot side.",
+    "The central danger symbol must stay centered and compact.",
+    "The texture uses transparency outside the painted pattern."
+  ],
+  "avoid": [
+    "Any extra symbols, text, borders, or additional ornament.",
+    "Turning the pattern into a whole pot or changing it into a different icon.",
+    "Glossy ceramic highlights or painted scenery."
+  ],
+  "faces": {
+    "minecraft:entity/decorated_pot/danger_pottery_pattern": {
+      "part": "side pattern band",
+      "direction": "A centered vertical terracotta strip with a darker hazard emblem in the middle, painted as a flat pot decal with empty transparent space around it."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "65a6b0ca86d04a22764a54237a66d3ca00b5ffdc563acaa37e1f19effdb27606",
+    "suggested_materials": [],
+    "generated": {
+      "family": "ce3c7fe53f8ce5a9de11a0c8a7cecc39a27d88fd447c072d6413db182e3b8857",
+      "materials": "f3f163973ee992972bdcbaca26f3e2b9fc2176e66498d13dbaba595bee65016b",
+      "identity": "395dc8f5aedff32fb99974f31797052ba28a6f0429dc00a1744216505b0b5e20",
+      "art_direction": "0bd08745c387fa666b8c68389d8a38e1c0095acf64a89257c2a88c21f1608d21",
+      "preserve": "6978fc396730a34da34682e0b721eeb3419c412c4e202ed162e9676ab8e86a34",
+      "avoid": "1e94dfba3dacee9c04b76a61f3d076956431496c6e972bd2ef6732e189607cd6",
+      "faces": "961f7e91fafcf0db95bbe3fb1db72b167ea80cf8123f67f2f5332475e0702509",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

@@ -1,0 +1,59 @@
+{
+  "asset": "minecraft:entity/allay/allay",
+  "name": "Allay",
+  "family": "creatures.folk",
+  "materials": [
+    "skin",
+    "organic"
+  ],
+  "identity": "An allay, a tiny floating helper creature with a cubic head, slim torso, two small arms, and two translucent wings spread off the back.",
+  "art_direction": {
+    "composition": "Keep the compact hovering silhouette, the square head, narrow body, short side arms, and the paired wings placed behind the body. Preserve the readable front-facing creature layout and the asymmetry of the wing shapes and body banding.",
+    "palette": "Use luminous cyan and sky-blue skin tones with deeper cobalt in the lower body, plus a bright pale-cyan accent for highlights and wing glow. Keep the overall look airy and cool, with soft hand-painted transitions and only a few darker contact shadows.",
+    "details": "Paint the head as a glossy, translucent-looking blue face block with bright upper planes and a lighter central sheen. Give the body a darker lower section, slim sides, and a small lighter midsection; keep the wings thin, delicate, and semi-transparent with a bright top edge and darker blue lower strokes.",
+    "character": "Make it feel gentle, curious, and slightly magical, like a glassy clockwork sprite made of light and cool pigment rather than flesh.",
+    "finish": "Use crisp inked edges with smooth gouache fills, letting the brightest cyan read as a luminous highlight rather than a hard outline.",
+    "wings": "Keep the wings narrow and airy, with only a small portion of the square occupied, so they read as fragile attachments rather than broad feathers."
+  },
+  "preserve": [
+    "Square head centered above the body.",
+    "Short arms extending from the sides at about mid-height.",
+    "Two separate wings attached behind the torso, one on each side.",
+    "Lower body section darker than the upper body.",
+    "Creature remains front-readable and compact in silhouette."
+  ],
+  "avoid": [
+    "Adding any extra limbs, gear, facial markings, or accessories not present in the sprite.",
+    "Turning the wings into solid feathers or large membranes.",
+    "Changing the creature into a bird, fairy, or humanoid with clothing."
+  ],
+  "faces": {
+    "minecraft:entity/allay/allay": {
+      "part": "head",
+      "direction": "A small cubic head painted in bright aqua and cyan with a pale luminous forehead, darker side planes, and a compact face area kept clean and readable. By part: head: A small cubic head with bright cyan sheen and pale highlight planes, keeping the creature’s calm, floating expression area simple and clear; right arm: A short, slim blue arm with a light top and darker lower edge, drawn as a tiny hovering appendage; left arm: A matching short blue arm, similarly narrow and delicate, with the same cool gradient shading; body: The upper torso, a slim mid-blue body section with a lighter front and darker sides to emphasize its narrow shape; left wing + right wing: Two delicate translucent wings, each thin and airy with bright cyan edges and darker blue interior strokes, leaving most of the surrounding canvas empty; body 2: The lower torso, a deeper blue base piece that anchors the silhouette and reads as the creature’s darker underside."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "79e061c379294431a43193b77baf52b8232f47f82a82bf56338d48e6604f4650",
+    "suggested_materials": [
+      "glowglass"
+    ],
+    "generated": {
+      "family": "8c6cfbe9005638c555a2ae2fb007d583396ec618959c09c5b9060d6dfcd3c63a",
+      "materials": "a1d3bbfba939aa57a5e3a1773bac4580775b37f005de6036df602dc3ae54897a",
+      "identity": "3dc3bcf486f7ff619071362efbc2d9ba15ed177bf1f2c538b311607b8e4ccc73",
+      "art_direction": "d1cb52233c6f2a81b3dbdf2a2032c83502c7b4d274596cca8d65d7392f459052",
+      "preserve": "89d221527c3284639f7e19c45767dae2fa13a91c74691c8d37b10d7f6a48fd59",
+      "avoid": "b51ee94b9ac48b6193ff2141770c3a4bc5cfb95847e436da91f196020d62923a",
+      "faces": "c9778708fc73c045d23784cc25f84ece98d05cf1069c96c71f7265d2b1b8da4a",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

@@ -1,0 +1,58 @@
+{
+  "asset": "minecraft:item/compass_01",
+  "name": "Compass 01",
+  "family": "items.goods",
+  "materials": [
+    "iron",
+    "stone",
+    "redstone"
+  ],
+  "identity": "A small round handheld compass with a dark circular body, a silver-grey rim, a pale lower-left reflective wedge, and a red needle or pointer at the center. The magenta background is transparency, not part of the object.",
+  "art_direction": {
+    "composition": "Front-facing inventory icon with a compact disc-like silhouette, thick outer rim, and a central needle shape set against an open dark face. Keep the asymmetry of the pale highlight on the lower-left and the red vertical pointer near center.",
+    "palette": "Charcoal black, cool grey metal, off-white highlight, and a vivid red needle, with restrained contrast and a few brighter edge catches.",
+    "details": "Paint the rim as a worn metal ring with chunky facets and a couple of bright catches, while the face stays mostly matte and dark. Let the lower-left pale shape read as a glossy reflection or raised marker, not a separate part.",
+    "character": "Practical, sturdy, and slightly weathered, like a reliable navigator’s instrument built for a clockwork world.",
+    "lighting": "Use a small hard highlight on the metal rim and keep the center flat and legible, with no glow."
+  },
+  "preserve": [
+    "Circular compass silhouette.",
+    "Dark central face with a red pointer near the middle.",
+    "Pale reflective wedge in the lower-left interior.",
+    "Thick surrounding rim and compact handheld proportions."
+  ],
+  "avoid": [
+    "Adding numerals, tick marks, labels, or extra needles.",
+    "Turning it into a pocket watch or clock face.",
+    "Changing the icon into a full scene or giving it a background."
+  ],
+  "faces": {
+    "minecraft:item/compass_01": {
+      "part": "front icon face",
+      "direction": "A dark round compass body with a heavy grey rim, a pale reflective wedge at lower left, and a red central needle-like mark set over the middle."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "c853dedaf68d44a547133b4e927bcb8391308cb3598f68f2bf6c31da6e35720d",
+    "suggested_materials": [
+      "burnished steel"
+    ],
+    "generated": {
+      "family": "8142ae713c28a08935652aaa62d5eb50946115cd67cc060f8a40bb7a3c0d728c",
+      "materials": "6654f63dceac7a925dadeaf5eab603f7344f5f95aaa42bdc1b24b155b6c4756a",
+      "identity": "ae3d400ed691ce31605b4539ec35e2023b971225f13a8b268d36aeeb72c23616",
+      "art_direction": "f3fd2e93de09750d6968dfa9142b3327ed24c44a2801169c885820998816dc49",
+      "preserve": "5590da125ed09d323d6a298d759f6f748a68d202c7d1b12c4941e804d9313afb",
+      "avoid": "14ed355a2119442fe4234113deeac5005cbb8cca72104b7f1a390c65b63a0a6e",
+      "faces": "18177a644fdda866058f19260e321c582330fca31882182eae07097b14353f09",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

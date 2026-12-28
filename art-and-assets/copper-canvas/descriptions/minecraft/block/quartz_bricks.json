@@ -1,0 +1,54 @@
+{
+  "asset": "minecraft:block/quartz_bricks",
+  "name": "Quartz Bricks",
+  "family": "architecture.masonry",
+  "materials": [
+    "stone_brick"
+  ],
+  "identity": "A block of quartz bricks made of pale masonry tiles in a regular brick-and-mortar pattern. The sprite is a flat square surface with no openings or fittings, read as a clean repeating building block.",
+  "art_direction": {
+    "composition": "Keep the surface as a neat grid of rectangular pale blocks with slightly varied tones and thin mortar seams. Let the brick pattern feel crisp and evenly laid, with only subtle chipped edges and soft surface irregularity.",
+    "palette": "Very light ivory and warm off-white stone with faint beige-grey shadows in the joints. Use restrained contrast so the block stays bright, quiet, and architectural.",
+    "details": "Paint a compact masonry pattern of rectangular bricks with clear horizontal courses and offset vertical joints. Add only tiny edge wear, shallow bevels, and soft tonal variation between bricks; no cracks, symbols, or extra relief.",
+    "character": "Clean, bright, and ordered, like dressed quartz stone used for refined clockwork architecture. It should feel sturdy and polished without becoming glossy.",
+    "surface_rhythm": "Use alternating brick lengths and offset seams to make the pattern read as masonry rather than a tiled slab.",
+    "shading": "Reserve the darkest marks for mortar joints and the lowest seams, keeping the faces themselves softly lit."
+  },
+  "preserve": [
+    "A plain cubic building block with a full-face brick pattern.",
+    "The repeating quartz-brick layout and light stone coloration.",
+    "No openings, hardware, or distinct directional features beyond the surface pattern."
+  ],
+  "avoid": [
+    "Any metallic sheen, glassiness, or crystalline facets.",
+    "Large cracks, ornate carving, or strong weathering.",
+    "Adding borders, labels, or a different block silhouette."
+  ],
+  "faces": {
+    "minecraft:block/quartz_bricks": {
+      "part": "entire block face",
+      "direction": "A pale masonry surface of offset quartz bricks laid in tidy courses, with thin mortar seams and slight bevels between the rectangular stones."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "06c035c475685e6650d3c72ec54b2b931c9f3bff37c1a5858f1fad92d4d28b8d",
+    "suggested_materials": [],
+    "generated": {
+      "family": "87b90911a81fefaedf4db215bb65e87d301d5122c4a7e013a3279aef77b72022",
+      "materials": "4f661fe145b275e3064dbd956dac20dc8a4f00563df7405d2d2742a0a34d22da",
+      "identity": "da52da0dd649d2727c778f16a141c3c834e632ac15fcb2cf17d70d7c077f26b8",
+      "art_direction": "bff24fcf9e312c1bf234633f2b9d70a399d352e85dbb74e3959583425975e4b2",
+      "preserve": "e95e2e80ef8753282bf7d3d5553880cc60d5ebc9b58c01b7c3ae4c4e89e8defc",
+      "avoid": "e0030d1a0981a232e43d46eab9f7894d0c1e35a62be1e6413d69ec528376a7a8",
+      "faces": "fc1275961ec597d7d1dcfe54dfc0b96f5bbd84dcd41f9e33940a17403234c4e8",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

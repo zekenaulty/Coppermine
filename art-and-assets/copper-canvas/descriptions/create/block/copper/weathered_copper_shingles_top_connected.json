@@ -1,0 +1,54 @@
+{
+  "asset": "create:block/copper/weathered_copper_shingles_top_connected",
+  "name": "Weathered Copper Shingles Top Connected",
+  "family": "architecture.metal",
+  "materials": [
+    "copper"
+  ],
+  "identity": "A connected top surface of weathered copper shingles, arranged as overlapping roof tiles that interlock across the square sprite. The silhouette is fully filled by the shingle field with no openings, and the pattern reads as a continuous roof cap rather than separate loose plates.",
+  "art_direction": {
+    "composition": "Paint the tile field as a repeating network of small angled shingles, each plate slightly offset so the seams form a connected lattice across the whole texture. Keep the design flat and top-down in feel, with only the shingle edges, overlaps and corner caps defining the surface.",
+    "palette": "Aged copper in muted sea-green and soft teal weathering over salmon-peach metal, with darker oxidised seams and a few brighter worn ridges. Use subdued midtones and small warm highlights so the surface still feels metallic beneath the patina.",
+    "details": "The sprite shows connected shingle geometry with a central clustered junction and surrounding overlapping scales, all tightly tessellated. Emphasise the repeated plate edges, shallow bevels and patchy verdigris while keeping the surface even and readable at a glance.",
+    "character": "Weathered, ornate and slightly antique, like a roof exposed to long damp seasons. It should feel sturdy and crafted, with elegant copper wear rather than heavy rust.",
+    "surface_treatment": "Layer the oxidation in irregular patches that follow seams and overlaps, leaving a few cleaner copper edges catching light.",
+    "readability": "Preserve the strong connected tiling so adjacent copies blend cleanly into one roof field without obvious borders."
+  },
+  "preserve": [
+    "Connected weathered copper shingle pattern filling the entire square.",
+    "Interlocking plate layout with a central junction and outward tile seams.",
+    "No openings, hardware or separate framed elements."
+  ],
+  "avoid": [
+    "Flat uniform green without copper body colour.",
+    "Wood grain, stone joints, or any new mechanical fittings.",
+    "Large isolated motifs that break the continuous roof-like repeat."
+  ],
+  "faces": {
+    "create:block/copper/weathered_copper_shingles_top_connected": {
+      "part": "the full top-connected shingle field",
+      "direction": "A tessellated roof surface of overlapping copper plates, with each shingle edge and seam painted as a slightly raised metal overlap and the weathering pooled in the joints."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "360cab9e8e9438215b8fb8c7f6960fdf75e9cc5682c69fcf7d790e2202d19a9e",
+    "suggested_materials": [],
+    "generated": {
+      "family": "23e1e3d8a77796d09f8c1cee376379cdc5aad19d13283131117c67701db738ed",
+      "materials": "82ebc6ebc158ec3750ae434f3e5405d72f48ab4f25f5648e33bd646acd54bc2e",
+      "identity": "b4815d7141aaae948ce412c2e9f3f73e6fc6846ad54ca5d1648c1cc434a6317b",
+      "art_direction": "084eed3da8cfec7fad9e2f3b30b4441b339d38f0700240592108cab9e6e89613",
+      "preserve": "e134e34039d062236a0642226348249672f9adcfd282d43f83ecc1692488c79f",
+      "avoid": "f8fc6552a1e6e971d0fa915c9b5ce33eb14792c2e55a5499a6c0fbb5ab8db51e",
+      "faces": "4d7dea393db70c43d37f2047ddb17e2e881afa7faa23e09ab1a0a53cbc65cac8",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

@@ -1,0 +1,66 @@
+{
+  "asset": "create:item/extendo_grip",
+  "name": "Extendo Grip",
+  "family": "items.tools",
+  "materials": [
+    "brass",
+    "iron",
+    "andesite_alloy"
+  ],
+  "identity": "A compact extendo grip tool head, shown as a single inventory icon with a central bracketed body and two narrow extending prongs. Its silhouette is asymmetrical and mechanical, with the shared pole-like form running through the middle and small fittings clustered around one end.",
+  "art_direction": {
+    "composition": "Build it from a warm brass body with cool iron braces and pale alloy hardware, keeping the long, segmented mechanical layout clearly legible. Use crisp angular facets and a few bold shadow masses to separate the grip, shaft and terminal head.",
+    "palette": "Golden brass, muted grey iron and pale alloy accents, with restrained darker seams and worn highlights on edges.",
+    "details": "The object should read as a precision clamp or extender, with tight joints, narrow bars and a slightly heavier head than handle. Keep the sprite clean and compact, with polished contact edges and a few small inset panels or bolts implied by value changes rather than extra parts.",
+    "character": "Engineered, practical and slightly refined, like a tool from a clockwork workshop rather than a rough utility implement.",
+    "surface": "Give the brass broad luminous planes with subtle hand-worked variation, and let the iron recede into cooler, flatter structural bands.",
+    "shadow": "Group shadows into two or three clear shapes so the central body and terminal pieces separate instantly at inventory scale."
+  },
+  "preserve": [
+    "One inventory tool icon only, not a placeable block.",
+    "A long mechanical extender profile with a central shaft and a more complex end assembly.",
+    "The original asymmetrical layout and the clustered fittings at the same relative positions.",
+    "Clear separation between brass body, iron structure and pale alloy parts."
+  ],
+  "avoid": [
+    "Adding blades, hoses, cables, flames or glowing parts.",
+    "Turning it into a weapon, hand tool, or everyday clamp with a different silhouette.",
+    "Inventing new openings, ports, text, or decorative markings."
+  ],
+  "faces": {
+    "create:item/extendo_grip": {
+      "part": "main shaft and grip body",
+      "direction": "A long brass-and-alloy body with dark vertical seams and a few narrow iron bands, reading as the central extender form rather than a solid slab.",
+      "avoid": [
+        "An inventory icon, or the whole object drawn on a backdrop: this is the unfolded texture sheet of a 3D model, so paint each region of the guide flat and in place"
+      ]
+    }
+  },
+  "shared": [
+    "create:block/mechanical_press_pole"
+  ],
+  "uncertain": [
+    "Whether the small darker block on the right is a solid cap or a recess; keep it readably mechanical but simple."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "4e2237f02783d6188f370a12255549f9991fb1f193707a3f0befce5f1385194a",
+    "suggested_materials": [
+      "rubber"
+    ],
+    "generated": {
+      "family": "1dc3bb4c3611f87f2cc2b447a9844fdf7dea7005da1d7eb0a3de11d7afb17c55",
+      "materials": "7c3e8cf0d368827e0346ec4136d5b6023b7c396ae66d25f13afb3fbf8432327d",
+      "identity": "341a10e9148c336aade4763e10d6229efc5401b739939211ffe390cfffc1349c",
+      "art_direction": "22f528805e6a45f8e63d9160159ed2ae43196a3fceb9b2cf11a5f31b45d1a8e6",
+      "preserve": "40538601bcbc289e680413661d9bcff98bf18e5df82bf4d17f4f915843d24165",
+      "avoid": "35ecf83400b3a495c50a2f579ff468a9b587f2b10434f7c771fd6cec73629fd0",
+      "faces": "727dc2f64d91c52b5305b0019b0b0ed9486cfcf2e9bf13aa4735f68303890032",
+      "shared": "283a7183ba9620a2c46665377156f73cbb39e55931c16532c0e37fa9aa1ef5ee",
+      "uncertain": "0ccdc50fb7885bc9299fa37ece73795412fd45a7c08dbb5c62cfcd2fba5e28b7"
+    }
+  }
+}

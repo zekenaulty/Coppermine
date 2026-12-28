@@ -1,0 +1,107 @@
+{
+  "asset": "create:block/packager",
+  "name": "Packager",
+  "family": "machinery.create",
+  "materials": [
+    "andesite_alloy",
+    "iron",
+    "stained_timber",
+    "copper",
+    "redstone"
+  ],
+  "identity": "A Create packager block: a compact machine with a square front opening, a central tray/iris assembly, and a metal frame that changes between unlinked, linked, and powered states. The visible openings and fittings stay exactly where the original places them, including the small front iris and the separate upper tray pieces used by the linked and powered variants.",
+  "art_direction": {
+    "composition": "Build it as a tight industrial square with a pale alloy frame, dark inset machinery, and a wood-faced tray element that reads as a package carrier. Keep the silhouette crisp and blocky, with the state-specific linked or powered accents confined to their original strips and inserts.",
+    "palette": "Cool grey-green alloy, dark graphite recesses, muted timber brown, with small red and green machine indicators and occasional warm copper accents.",
+    "details": "Use crisp chamfers, rivets, and panel seams to suggest a refined clockwork apparatus rather than a simple crate. The iris face should feel like a mechanical shutter or pack-clamp, with the open version reading as a dark void and the closed version as a tight circular mechanism.",
+    "character": "Neat, utilitarian, and precise, like a workshop machine meant for careful material handling.",
+    "surface_finish": "Give the alloy faces worn contact polish on edges and sheltered grime in seams, but keep the overall form clean and readable.",
+    "state_accents": "Use small colored highlights for powered or linked states only where the original sprites place them, so the variants remain instantly distinguishable."
+  },
+  "preserve": [
+    "Square machine body with a surrounding frame.",
+    "Separate front iris/opening state with the opening centered exactly as shown.",
+    "Tray and linked/powered overlays stay in their original positions and sizes.",
+    "No new ports, handles, vents, or extra cutouts.",
+    "Strong orthographic readability with distinct state variants."
+  ],
+  "avoid": [
+    "Round or organic silhouette changes.",
+    "Adding windows, pipes, or side fittings not present in the sprites.",
+    "Letting straps, indicators, or trims cross any area that is meant to remain open.",
+    "Turning the iris into a full door or changing the opening size."
+  ],
+  "faces": {
+    "create:block/packager_details": {
+      "part": "detail inset and moving subcomponents",
+      "direction": "A compact square assembly of dark machinery with a tiny central 3-by-3 magenta-free inset area in the original layout, plus separate wood, alloy, and thin bar-like parts arranged as small mechanical overlays. It reads as the packager’s internal trim, tray edge, and fine fittings rather than a whole machine face."
+    },
+    "create:block/packager_frame": {
+      "part": "outer frame and inner lining",
+      "direction": "A pale alloy border with a darker inner channel, laid out as the block’s structural frame pieces and interior lining. Paint it as a sturdy chamfered surround with clean joints and quiet recesses, not as a window."
+    },
+    "create:block/packager_horizontal_linked": {
+      "part": "horizontal linked frame and top segment",
+      "direction": "A linked-state frame strip with a small upper machine piece, using the same square industrial border and a distinct top element to signal the linked horizontal variant. Keep the overlay compact and mechanical, with no added openings."
+    },
+    "create:block/packager_horizontal_powered": {
+      "part": "horizontal powered frame and top segment",
+      "direction": "A two-part horizontal state texture with the same frame mass and an upper mechanical insert, now marked by powered-state accents in the original positions. The added color should read as energized machinery trim, not glowing light."
+    },
+    "create:block/packager_horizontal_unpowered": {
+      "part": "horizontal unpowered frame and top segment",
+      "direction": "A two-part horizontal state texture with the same frame and upper insert, but left cold and idle. Keep the powered accents absent so the face feels dormant and ready to cycle."
+    },
+    "create:block/packager_iris_closed": {
+      "part": "front iris shutter",
+      "direction": "A square opening plate with a tight circular iris at center, rendered as layered dark machinery within a pale frame. The opening is sealed shut, so it should read as a closed mechanical aperture rather than a door."
+    },
+    "create:block/packager_iris_open": {
+      "part": "front iris opening",
+      "direction": "A square plate with the iris pulled open into a dark central void, with the surrounding frame still intact. The open center is the only true opening and should remain clearly empty and readable."
+    },
+    "create:block/packager_particle": {
+      "part": "particle sprite",
+      "direction": "A tiny dark machinic fragment with no broad structure, meant to read as a compact puff or shard of packager activity. Keep it simple and abstract, like a small piece of debris or motion effect."
+    },
+    "create:block/packager_vertical_linked": {
+      "part": "vertical linked frame and top segment",
+      "direction": "A vertical linked-state frame with the same sturdy border language and a compact upper machine piece. The composition should remain clean and blocklike, with the linked indicator confined to the original region."
+    },
+    "create:block/packager_vertical_powered": {
+      "part": "vertical powered frame and top segment",
+      "direction": "A vertical powered-state frame with an added upper mechanical insert and the original powered accents in place. Preserve the strong square outline and make the energized parts feel like small status trims rather than lamps."
+    },
+    "create:block/packager_vertical_unpowered": {
+      "part": "vertical unpowered frame and top segment",
+      "direction": "A vertical idle-state frame with the same upper insert but no powered coloration. It should look mechanically complete yet dormant, with all mass and edges staying crisp and subdued."
+    }
+  },
+  "shared": [
+    "create:block/vault/vault_front_small"
+  ],
+  "uncertain": [
+    "The exact in-world depth of the tray and linked assemblies is ambiguous from the atlas regions alone, so keep them as shallow mechanical layers rather than projecting bulky geometry."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "960e794f6ef1062db7aaf9e3ef9f14c6736c6411f8f7a350700596bbfd7a43bf",
+    "suggested_materials": [
+      "rubber"
+    ],
+    "generated": {
+      "family": "61fc734af76956d332587ffa16d1e4a9541cfec0fa2f5eff9505e5b03370f584",
+      "materials": "a0379ec9f638924c6c5670c403f5459847dad0dd522a336aa56585bbd8a3d1b6",
+      "identity": "d832a03639b5c202542346e7663a9b705387b953641ed220453f1b8adf03177a",
+      "art_direction": "4da288d7f0eb4b4d9f42bbe619c6e2ae5e3d89441d26c23474536e8011f8c8a2",
+      "preserve": "b3aa74bdda9bbfaa8615519037b45e81194d30cc5f1da12d8eb40413cad6015d",
+      "avoid": "2e107af8a43832098344c17cbef72997dfd72d803ed6c8cfd8f2f872b113721f",
+      "faces": "3dd2daea24cb3b7ba5f23b3be39803c8ef25b35a3dd7732350f8dd15ccdd1315",
+      "shared": "9f8d455b0a6e9c2b32043fd8a725f986769ea857915ddab69621f5e4133a508d",
+      "uncertain": "5088cc94519da42c8d1deba156017b69b4d71d3cefe57574f20907672f1d61b8"
+    }
+  }
+}

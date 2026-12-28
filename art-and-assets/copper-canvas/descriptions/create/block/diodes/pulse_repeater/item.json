@@ -1,0 +1,63 @@
+{
+  "asset": "create:block/diodes/pulse_repeater/item",
+  "name": "Item",
+  "family": "machinery.create",
+  "materials": [
+    "andesite_alloy",
+    "copper",
+    "honey_oak",
+    "redstone"
+  ],
+  "identity": "A handheld pulse repeater component from Create, shown as a square industrial circuit item with a central wooden-looking module, a red frame, pale metal edging, and dark connector bands at the top and bottom. The sprite reads as a compact mechanical logic part rather than a block, with the whole face filled by one front-facing icon.",
+  "art_direction": {
+    "composition": "Center the object as a flat square device with a warm timber core, a bold red circuit body around it, and pale alloy corner framing. Keep the design symmetrical and blocky, with the top and bottom dark contacts clearly anchored on the vertical axis.",
+    "palette": "Pale grey alloy, saturated red body, honey-gold wood, and small deep maroon connector accents, with soft warm highlights and restrained shadowing.",
+    "details": "Paint the central square as a small wooden plate or hub with a lighter inset square, surrounded by a red mechanical casing. Add bright side bars and a crisp pale frame so the icon reads as an engineered repeating component, not a decorative tile.",
+    "character": "Precise, compact, and clockwork-industrial, with a sturdy workshop feel and a clean readable silhouette.",
+    "lighting": "Use even front lighting with only tiny contact shadows inside the recesses and around the central inset.",
+    "surface": "Keep the edges crisp and slightly worn, with polished touchpoints on the metal and flatter color fields on the red body."
+  },
+  "preserve": [
+    "Square item silhouette filling the canvas.",
+    "Central inset core with a larger surrounding red body.",
+    "Pale metal corner frame and side bars.",
+    "Dark connector bands centered on the top and bottom edges.",
+    "No added ports, hinges, labels, or extra openings."
+  ],
+  "avoid": [
+    "Perspective tilt or 3D depth illusion.",
+    "Extra symbols, text, or decorative filigree.",
+    "Changing the symmetric placement of the top and bottom connector marks."
+  ],
+  "faces": {
+    "create:block/diodes/pulse_repeater/item": {
+      "part": "entire item icon",
+      "direction": "A square front-facing circuit assembly with a pale alloy border, red body, warm wooden central module, bright side inserts, and dark vertical connector marks at the top and bottom."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The center may be a wooden component or a wooden-faced mechanical hub; keep it warm and timber-like without overdefining the function."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "bd8550e2f9e14a365a6eb5650dd0aee8f7e80d7b3dc5b32997c1b4733b7218fe",
+    "suggested_materials": [
+      "circuit_glass"
+    ],
+    "generated": {
+      "family": "61fc734af76956d332587ffa16d1e4a9541cfec0fa2f5eff9505e5b03370f584",
+      "materials": "72a896b531dba9ccffd4832d8d36d8a5cabed0e65bc2bb4a18c92f28770da72c",
+      "identity": "5f7606daecb06381b56d3de8ef12ecc8a8c4457ab833263ebb82d38ef1e0b0a3",
+      "art_direction": "aa393d8ff337e38af185529c703c500c5df598f5b481fc6519f3c1665e7d154e",
+      "preserve": "824637950f9053e0616fdfd053782b324f8f95a88256e5aac8058f13becb8093",
+      "avoid": "d2e948fe2cfe17acfdb986941963f07ab0c269f290e2254baa89f00bc655177b",
+      "faces": "e8f17f66d29c30b56073bb4f33fac4dad2f7aa7f581433b45ca0165b31bb0b7a",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "5583bc61b28ff469f7ec53e6229f448c909f181173e564df3bff7ee1a343e1e5"
+    }
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "asset": "create:item/iron_sheet",
+  "name": "Iron Sheet",
+  "family": "items.materials",
+  "materials": [
+    "iron"
+  ],
+  "identity": "A thin cut iron sheet used as a crafting component, shown as a single flattened scrap with an irregular rounded silhouette and no holes or fasteners.",
+  "art_direction": {
+    "composition": "Paint it as a small overlapping metal plate with stepped edges and a slightly bent profile, using chunky facets and a few darker overlap shadows to keep the shape readable.",
+    "palette": "Cool grey iron with soft silver highlights, darker charcoal edging, and a little muted blue-grey tint in the shadows.",
+    "details": "The sprite should read as one plain sheet of rolled metal with uneven corners, a broader pale central area, and darker edge massing where the metal turns under or overlaps. Keep the surface mostly smooth and quiet, with only light scratches, worn rims, and small blocky value shifts to suggest thickness.",
+    "character": "Practical, dense and hand-worked, like a cut piece of stock metal laid on a table.",
+    "lighting": "Use even illumination with only small contact shadows and bright worn edges, so the sheet feels solid but not bulky."
+  },
+  "preserve": [
+    "Single iron sheet item with one clear silhouette.",
+    "No openings, sockets, straps, or separate parts.",
+    "Irregular rounded outline with stepped protrusions and a slightly thicker dark lower/right mass.",
+    "Alpha transparency around the sheet shape."
+  ],
+  "avoid": [
+    "Holes or punched details.",
+    "Rivets, bolts, engravings, or machine fittings.",
+    "Perspective, background, or cast shadow outside the item."
+  ],
+  "faces": {
+    "create:item/iron_sheet": {
+      "part": "inventory icon",
+      "direction": "A compact flattened iron plate with an uneven rounded diamond-like outline, pale grey center, darker grey blocks along the lower and right edges, and a small stepped notch near the upper side; the sprite is a single cut sheet with transparent background around it."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "2012ede11f66aa0c43bd939a3a202c9321235b95d9b9d9cff8f3910a8380bf95",
+    "suggested_materials": [],
+    "generated": {
+      "family": "e88d53dd0f2c744db39f1e1f78b4f431256ef1acdae1b6a531a5ed8beca21e29",
+      "materials": "856432cc663923a7e5e5abc4d782bd6060925d6329e1c77787faa31ba9388e6d",
+      "identity": "e46ef9827084b61661131d53a07bf0c80e234501c7258588707683da48e14f4a",
+      "art_direction": "9955cdf0404dcfbe7543c28dee06531fa4b408c59875ac32c0fc373a0f163f2a",
+      "preserve": "6ababc48d646fdc8badcc52483d86dcd4febea310e413f220bfa34f4845731b8",
+      "avoid": "b29f69f4c530848759f4caa4312e0300024b50aaa2666e5558c8bc8fe2090a4d",
+      "faces": "14c3266ed628083906dadd65530577a8f6ef2cb0a3b0a2542cb9acb3965f46c1",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

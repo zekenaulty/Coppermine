@@ -1,0 +1,54 @@
+{
+  "asset": "minecraft:block/purple_concrete_powder",
+  "name": "Purple Concrete Powder",
+  "family": "terrain.loose",
+  "materials": [
+    "sand"
+  ],
+  "identity": "A single full-block pile of purple concrete powder, shown as one seamless cube texture with no openings, fittings or separate parts. It reads as loose granular material rather than a hard block, with the whole face covered by mottled pigment and soft blocky variation.",
+  "art_direction": {
+    "composition": "Build it as an even repeating field of compacted powder grains and tiny clumps, with subtle pixel-scale faceting and no fixed landmark. Keep the silhouette completely square and uninterrupted.",
+    "palette": "Rich violet and magenta-purple, varied across neighboring pixel clusters with slightly darker plum shadows and brighter lilac flecks.",
+    "details": "Use broad, soft-edged patchwork shapes to suggest powder density changes, while keeping the surface quiet and uniform at Minecraft scale. Avoid any seams, cracks, symbols or stone-like structure; the texture should feel dry, matte and compressible.",
+    "character": "A dense, dusty violet mineral powder with a softly heaped, hand-dusted feel and restrained comic-style shadowing.",
+    "surface_rhythm": "Let the color break into blocky, irregular patches that imply scattered grains and compressed lumps, not a repeating pattern.",
+    "finish": "Keep the shading matte and powdery, with only gentle local contrast and no glossy highlights."
+  },
+  "preserve": [
+    "Single flat 16x16 block texture with no visible edges, openings or hardware.",
+    "Overall purple powder appearance with mottled tonal variation across the whole face."
+  ],
+  "avoid": [
+    "No bricks, panels, seams or carved geometry.",
+    "No icons, symbols, labels, borders or perspective cues."
+  ],
+  "faces": {
+    "minecraft:block/purple_concrete_powder": {
+      "part": "entire block face",
+      "direction": "A seamless field of purple powder clumps and dusted grain, with irregular lilac and plum patches spread across the square and no distinct feature to anchor the eye."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "5c4eb36ad752e4c9eeb179ae62ebcdd8a3491a4b262bbe07e0131b941870a04d",
+    "suggested_materials": [
+      "concrete_powder"
+    ],
+    "generated": {
+      "family": "8286e2a1587a554bc0fc9477ad9ddddde38f352a944f5da646a25959131d71c7",
+      "materials": "8b4f0eae58009470eea930c27b5b62b8907bb5d91d3aabe0410531b20709b66e",
+      "identity": "bcc4648f1776af8766333a06a42f045b81c2dc0d7ea6696124b6690ac823ce6b",
+      "art_direction": "f11ac254b67dbff66fc971db0c792ec973ff53a1c0ad70c50b8f8f93ac81d4e0",
+      "preserve": "f3df21163f71aa3c3de92fbf16f1185d5c95a33628f3ed1398af79ef9a769278",
+      "avoid": "78e148a812171bae66d22428de6ba383f82437605f13b188cf870c51ee4afef9",
+      "faces": "3d6c25091adf215aef810632948aea0d8288ef2f43c818c5d2a000b76505008a",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

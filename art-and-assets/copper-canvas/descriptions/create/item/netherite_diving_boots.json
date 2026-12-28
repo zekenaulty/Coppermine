@@ -1,0 +1,62 @@
+{
+  "asset": "create:item/netherite_diving_boots",
+  "name": "Netherite Diving Boots",
+  "family": "items.wearables",
+  "materials": [
+    "forged_iron",
+    "netherrack"
+  ],
+  "identity": "A pair of netherite diving boots shown as a single inventory icon, with two separate boots standing side by side and angled slightly inward. Each boot has a tall cuff, a simple leg tube, a curved foot, and a blunt sole; the silhouette is compact and blocky with no straps, buckles, or extra hardware.",
+  "art_direction": {
+    "composition": "Front-on icon composition with the left and right boot mirrored loosely around the center, leaving bright empty space above them. Heavy dark massing defines the soles and lower boot, with a lighter inner stripe on each cuff for readable form.",
+    "palette": "Deep charcoal and soot-black netherite tones with muted warm brown undertones, plus a faint pale grey highlight on the upper inner edge. Keep the overall look low-key and mineral, with only small contrast accents.",
+    "details": "Paint the boots as rugged, compact diving gear with layered dark plates and slightly separated toe and heel masses. Use crisp inked edges and a few restrained highlight planes to suggest metal weight and worn contact surfaces without adding seams or decorations that the sprite does not show.",
+    "character": "Sturdy, practical, and heavy, like sealed work boots made for dangerous depths rather than elegant footwear. The mood should feel industrial and resilient, with a subtle undersea utility vibe.",
+    "surface_treatment": "Use matte, dark metallic planes with tiny worn-edge accents and slightly warmer brownish shadows in the lower portions.",
+    "shape_emphasis": "Keep the cuffs tall and the feet squat and blunt so the item reads immediately as boots from a distance."
+  },
+  "preserve": [
+    "Two separate boots in one icon.",
+    "Tall upper shafts with a lighter inner highlight on each cuff.",
+    "Broad dark soles and compact rounded feet.",
+    "No laces, buckles, metal studs, or openings beyond the boot tops.",
+    "Strong left-right symmetry with the boots placed side by side."
+  ],
+  "avoid": [
+    "Adding decorative stitching, straps, or fasteners.",
+    "Turning the icon into a single combined object.",
+    "Bright colors, glossy chrome shine, or obvious fabric textures."
+  ],
+  "faces": {
+    "create:item/netherite_diving_boots": {
+      "part": "inventory icon",
+      "direction": "Two dark diving boots shown side by side on a transparent background, each with a tall cuff, straight shaft, and squat rounded foot with a blunt sole. The upper inner edge of each boot carries a pale grey highlight while the rest stays in charcoal and muted brown netherite tones; there are no visible openings, glass parts, or flames."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The exact material identity is visually dark and netherite-like rather than clearly showing a specific crafting material.",
+    "The icon may be intended for a particular armor layer rather than standalone footwear, but it should still read as boots."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "843c121e187ec6a07c89a54872ec1e5525ff07be136e6f0d44c302f683a5a00c",
+    "suggested_materials": [
+      "netherite"
+    ],
+    "generated": {
+      "family": "103f7b3004ce74de2560201db235fcfa4ff148c297e21cc9bf2ace145c284740",
+      "materials": "f8f11dd65866270e0126860402d81742607249c110e1008b8dcdf5b24acee965",
+      "identity": "d6708d80bc386026a1909b252a97b4f72501791baba011f2074708c5a0c9878e",
+      "art_direction": "83ef01134ead405c9edd4e291fd5548c12f9ad327f5262560fcbff4ea4119af9",
+      "preserve": "40b23f47e64d4937edb24d8088b99d004d5607249f89ce5208c038721121b8a5",
+      "avoid": "2abea4560dd54cc22bf37f4ba7c1a0424c213110df27a184915dc1f9350e9894",
+      "faces": "bb231a469b7649d2f884d308e01caa95de0bea5ba2702646e74b7cd828e6121c",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "9b8d8e5c3bac20020b6427e716d97bbd67643e6caf310b8799a7dcd36aada566"
+    }
+  }
+}

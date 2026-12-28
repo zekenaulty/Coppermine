@@ -1,0 +1,56 @@
+{
+  "asset": "minecraft:block/shroomlight",
+  "name": "Shroomlight",
+  "family": "architecture.lighting",
+  "materials": [
+    "organic"
+  ],
+  "identity": "A glowing shroomlight block, a roughly cubical luminous fungus stone with no visible frame, cutout, or separate fittings.",
+  "art_direction": {
+    "composition": "Paint it as a dense, irregular mass of fungal light with faceted lumps and soft blocky transitions, keeping the whole sprite filled edge to edge. The silhouette should read as a single solid cube-face texture rather than a separate lamp housing.",
+    "palette": "Warm pumpkin orange, apricot, peach, and pale cream highlights, with deeper amber-orange in the recesses.",
+    "details": "Use chunky organic patches and broken, rounded facets to suggest a living glowing core, with a few brighter cream cells scattered through the surface. Keep the lighting self-contained inside the block and avoid any metal, glass, or hardware cues.",
+    "character": "Bright, alive, and slightly fungal, like a lantern grown from a glowing mushroom rather than built by hand.",
+    "surface_rhythm": "Let the sprite feel mottled and cell-like, with broad luminous fields interrupted by smaller bright nodules and darker orange seams.",
+    "paint_treatment": "Use soft hand-painted transitions between orange values, but keep the contours crisp enough to read cleanly at block scale."
+  },
+  "preserve": [
+    "Single full-block shroomlight identity.",
+    "No openings, sockets, straps, or separate components.",
+    "Overall warm glowing orange cube texture with irregular bright patches."
+  ],
+  "avoid": [
+    "Mechanical parts or metal framing.",
+    "Glass panes or transparent areas.",
+    "A flame, wick, or lantern structure."
+  ],
+  "faces": {
+    "minecraft:block/shroomlight": {
+      "part": "block face",
+      "direction": "A packed luminous fungal surface of irregular orange and peach plates, with scattered cream-bright cells and deeper amber pockets, filling the square edge to edge."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "dbabcac2a5515c9c1f619e892510dbf208407ecee6ab5ebe29b8c4b34894a829",
+    "suggested_materials": [
+      "glowing_fungus"
+    ],
+    "generated": {
+      "family": "faea15d55113c772ecafd0c889197bb1807bd80f92c5ad60f5b08c57150801bf",
+      "materials": "2ad15e2361d7e15e21eea0c46223c7ed112e77afa6196affed26e0d8bd363dc7",
+      "identity": "53ec5be66611fd5e77afd189a690792b190d86d980fcdcc982414e6cca9e0495",
+      "art_direction": "fac790e73b9240ee2cf9c22938895727954953e2e2f2833458829c0871efd6a6",
+      "preserve": "0881adc48db92a1e1e47b8f0ecdb3e69de66a40d7b43a5a96ed2dcda5403d3d7",
+      "avoid": "ba0c0daaa71bf44208d22120f84ebc3efad21dfdf2da6ca38b6d008bea790f0a",
+      "faces": "08810237f193f8a96346bc5d7fa1a59b567bae053fa0283d9321a673b575836f",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

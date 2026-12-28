@@ -1,0 +1,53 @@
+{
+  "asset": "create:block/copper/copper_tiles_top_connected",
+  "name": "Copper Tiles Top Connected",
+  "family": "architecture.metal",
+  "materials": [
+    "copper"
+  ],
+  "identity": "A flat copper tile surface made of tightly packed diamond-oriented tiles with connected seams across the top face, reading as a continuous roof or floor panel.",
+  "art_direction": {
+    "composition": "Build a repeating field of small square copper tiles turned on the diagonal, with each tile edge snapping into its neighbours and a few larger connected seam blocks interrupting the pattern as raised junctions. Keep the whole sprite planar and orthographic, with the tile grid carrying the form rather than any frame or border.",
+    "palette": "Warm salmon copper with peach highlights, darker baked-orange seams, and a little muted verdigris in the joints and tiny pits.",
+    "details": "Paint crisp diagonal edges, shallow bevels, and slight surface wear on the tile faces so the pattern reads as hammered copper sheet assembled into a connected lattice. The seams should feel mechanically precise and regular, with subtle tonal shifts between raised strips and flatter tile centers.",
+    "character": "Clean, engineered, and decorative in a clockwork-industrial way, like a polished copper roof panel that has been carefully fitted and burnished by use.",
+    "surface_reading": "Let the diagonal grid stay highly legible at a glance, with the connected top seams forming the strongest structure in the sprite.",
+    "wear": "Use restrained edge polish and tiny oxidation stains only at joints and corners, not broad corrosion."
+  },
+  "preserve": [
+    "A fully tiled copper surface on a flat orthographic sprite.",
+    "Diagonal diamond layout with connected seam lines that continue across the panel.",
+    "No openings, hardware, or separate parts beyond the tile field itself."
+  ],
+  "avoid": [
+    "Do not add bolts, vents, grates, or inset openings.",
+    "Do not turn the texture into loose plates with gaps larger than the original seam rhythm."
+  ],
+  "faces": {
+    "create:block/copper/copper_tiles_top_connected": {
+      "part": "top face",
+      "direction": "The entire visible top surface of the connected copper tile block."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "8172180217df57835eca8a2cae3a2de6bcdfebfbc7a1a22e573d7c3550bf718d",
+    "suggested_materials": [],
+    "generated": {
+      "family": "23e1e3d8a77796d09f8c1cee376379cdc5aad19d13283131117c67701db738ed",
+      "materials": "82ebc6ebc158ec3750ae434f3e5405d72f48ab4f25f5648e33bd646acd54bc2e",
+      "identity": "4f63737aa7d0db5c2fcbbd2346741a05cc2426596c75b5b50e8d4d1f52e094e2",
+      "art_direction": "5208f249be332717140838a84c234fe48b9bec8fb9d3f9febcb1f81b16a8b6d0",
+      "preserve": "60062a4e1695f60a5e02612520d4a51efd07cd7b37f43d741a4b402c022d6fc3",
+      "avoid": "fd654f0be6797278e44546b17db7f4a772d84f911501f72508fe2e35e0d507d4",
+      "faces": "d89a652803b22e5348deb7d5f3c225a336bfb829478e04a8dff262725d7c95c9",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

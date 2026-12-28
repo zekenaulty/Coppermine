@@ -1,0 +1,57 @@
+{
+  "asset": "create:block/standard_track_mip",
+  "name": "Standard Track Mip",
+  "family": "machinery.create",
+  "materials": [
+    "iron",
+    "brass",
+    "copper"
+  ],
+  "identity": "A standard Create rail track piece drawn as three separate horizontal rail runs with no ties, each run a thin grey metal strip with a small darker brown central joint. It reads as a simple repeating track element, with one long top surface region and a narrow repeating side band region.",
+  "art_direction": {
+    "composition": "Keep the form minimal and mechanical: three evenly spaced track strips, each a straight metallic bar with slight bevels and a single darker splice near the middle. The upper strip carries the broad top face, while the narrow band texture wraps the rail sides in a compact, modular way.",
+    "palette": "Cool grey metal with soft graphite shadows, tiny warm brown accents at the joints, and restrained worn highlights along edges. The overall look should be muted and utilitarian, with just enough warmth to suggest handled machinery.",
+    "details": "Paint the rails as hammered rolled metal with crisp edges, faint scratches, and tiny polished wear on the contact line. The darker brown spots should feel like fastening blocks or worn inserts, not decorative markings.",
+    "character": "Practical, compact, and industrial, like a precision-made track component from a workshop line. It should feel sturdy and interchangeable rather than ornate.",
+    "surface_rhythm": "Use quiet repetition across the three rails, but vary the tiny wear and tonal shifts so the texture does not look flat or tiled.",
+    "edge_treatment": "Keep the metal edges clean and angular, with subtle chamfers and only minimal shadow grouping to preserve readability at small scale."
+  },
+  "preserve": [
+    "Three horizontal rail runs stacked vertically with clear gaps between them.",
+    "A long top-face region for each rail and a separate narrow side-band region.",
+    "The small darker brown joint/splice mark centered on each rail run."
+  ],
+  "avoid": [
+    "Adding sleepers, bolts, wheels, arrows, text, or extra fittings not shown.",
+    "Turning the rails into a full scene or perspective drawing."
+  ],
+  "faces": {
+    "create:block/standard_track_mip": {
+      "part": "rail top surfaces",
+      "direction": "Three straight horizontal metal rail crowns with flat grey planes, subtle beveled edges, and a small darker central insert on each run; the bars are evenly spaced and read as repeated track segments."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "62a5cbeb977e5d8976319b251b98b673028e59f5d436fe738fd71c833574e277",
+    "suggested_materials": [
+      "wrought_steel"
+    ],
+    "generated": {
+      "family": "61fc734af76956d332587ffa16d1e4a9541cfec0fa2f5eff9505e5b03370f584",
+      "materials": "55f66e08c38b53e364a890d8019303f8eec2722329b9a09ae4f70d738eb12f34",
+      "identity": "90758473837a636aeceb9db6ada1ad89ae913b6107dac63d38af94bbae31b36a",
+      "art_direction": "28e74917514006d23a38cb2e4d95101e6b12a09be9973c1277a148e487d2b400",
+      "preserve": "cb98d9fab6ecddab130ce4acdf0071f445e2b1c27f7201005ecd04f507969f64",
+      "avoid": "79dd269fbbdb704c4f8bc12a7f4b76858cefd7eb6b4d5e7d3b6c46710db4a05e",
+      "faces": "750edf3ed568c7dabb9961e42db6177aebd969d6b04abd7cb009284e3e5ed519",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

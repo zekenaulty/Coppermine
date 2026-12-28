@@ -1,0 +1,56 @@
+{
+  "asset": "create:item/cinder_flour",
+  "name": "Cinder Flour",
+  "family": "items.materials",
+  "materials": [
+    "netherrack",
+    "organic"
+  ],
+  "identity": "A small loose heap of dark cinder flour, shaped like an irregular mound of soot-dust with a few chunky clots and angled protrusions. It reads as a single inventory item with no container, label or extra hardware.",
+  "art_direction": {
+    "composition": "Keep the silhouette as a compact, uneven pile with stepped edges and a slightly taller central lump. Use a few distinct clod shapes around the base so the sprite feels granular rather than liquid or powder-flat.",
+    "palette": "Deep charred burgundy, smoky brown and muted ember-red with only slight warm highlights. The overall value should stay dark and ashy, with faint reddish undertones instead of bright fire colour.",
+    "details": "Paint clustered powdery lumps with coarse soot shading, broken facets and tiny softened edges, as if flour mixed with ash and cinders. Leave the surrounding transparent; no bowl, scoop, spark, glow or visible background.",
+    "character": "Dry, burnt and crumbly, like forge residue that still carries a little heat in its colour.",
+    "readability": "Keep the heap compact and centered so the item stays instantly legible at inventory size."
+  },
+  "preserve": [
+    "One single irregular mound occupying the sprite center.",
+    "Dark cinder-like material with several small protruding clumps.",
+    "Transparent background around the item."
+  ],
+  "avoid": [
+    "Any container, plate, sack or handled object.",
+    "Flames, smoke trails, glow or embers floating outside the pile.",
+    "Smooth floury purity; it should feel sooty and burnt."
+  ],
+  "faces": {
+    "create:item/cinder_flour": {
+      "part": "entire item silhouette",
+      "direction": "A compact central heap of cinder dust with angular clots, darker mass on one side and lighter dusty facets catching the top edges. The sprite shows only the pile itself on transparency, with no opening, glass or fire."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "2efa696569a16ef797f11b7807095707e2167149162fe886f150fe62f4ca6021",
+    "suggested_materials": [
+      "ash"
+    ],
+    "generated": {
+      "family": "e88d53dd0f2c744db39f1e1f78b4f431256ef1acdae1b6a531a5ed8beca21e29",
+      "materials": "016ae826e643c0e656d9161f168a4c7aadd7c109e0be074db3ffd2f3779df459",
+      "identity": "35d9912544bb0c1bd983b7e3d3774dd61d20f45a6753d6388df02a4e85956ca0",
+      "art_direction": "e19ffd6576fff28970ee9f3d6a366df90485aa2d1dbebf37dcc5c25e1c901c55",
+      "preserve": "6eadcb0e3556a944150a1dc95b34d683402559649ae3094c600ffbb2dd5d91d8",
+      "avoid": "d1337e9a1809b20902ec0a5ec003f430ad820bf9abd4d9818d4cbe5555a85649",
+      "faces": "ca944b6c35c4c47d5923da7d09dca73cdee1943c023260b006625211c72a8340",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

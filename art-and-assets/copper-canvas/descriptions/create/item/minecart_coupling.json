@@ -1,0 +1,60 @@
+{
+  "asset": "create:item/minecart_coupling",
+  "name": "Minecart Coupling",
+  "family": "mechanisms.redstone",
+  "materials": [
+    "andesite_alloy",
+    "iron",
+    "stone"
+  ],
+  "identity": "A small diagonal minecart coupling made of two rounded link ends joined by a short central neck. It reads as a compact metal connector with pale end caps and darker inner openings or sockets at each end.",
+  "art_direction": {
+    "composition": "Keep the object as one compact diagonal assembly with two linked ends, preserving the stepped silhouette and the small dark cavities at both tips. Use chunky faceted planes and crisp edge accents to give the link a mechanical, readable profile.",
+    "palette": "Muted grey and beige metal tones with pale highlights, warm mid-greys, and a few near-black recesses. The contrast should stay modest, with the darkest notes reserved for the inner sockets and overlaps.",
+    "details": "Paint each end as a rounded blocky fitting, with a lighter outer shell and a darker central opening or recess. Let the middle connector be narrower and more shadowed, so the two ends feel mechanically joined rather than separate parts.",
+    "character": "Sturdy, utilitarian, and slightly worn, like a hand-built connector that has seen repeated coupling and uncoupling. It should feel precise but not polished, with subtle abrasion on the contact faces.",
+    "lighting": "Use soft top-left highlights and small contact shadows under the overhangs to keep the form legible without making it glossy.",
+    "edge_treatment": "Taper the ink lines at overlaps and keep the ends chunkier than the neck, so the sprite reads clearly at inventory scale."
+  },
+  "preserve": [
+    "Two distinct end fittings connected by a short diagonal bridge.",
+    "Dark inner recesses/openings at both ends.",
+    "Overall compact diagonal silhouette and stepped, mechanical profile."
+  ],
+  "avoid": [
+    "Adding extra arms, hooks, chains, or fasteners not present in the sprite.",
+    "Turning the ends into open rings or full tubes.",
+    "Using a decorative or ornate style that obscures the coupling function."
+  ],
+  "faces": {
+    "create:item/minecart_coupling": {
+      "part": "lower end fitting",
+      "direction": "A rounded metal coupling end with a pale outer cap, a darker central recess, and a small shadowed underside; paint it as a compact socket-like block with worn edges."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "Whether the pale cap on the upper end is a highlight, a plate, or part of the fitting's body."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "0af296eaeb6183410443777efdb5371249ab8a54a57c5fb62f51e4fe1956dc7f",
+    "suggested_materials": [
+      "steel"
+    ],
+    "generated": {
+      "family": "7c055a1d8651cc24599ef889ba5934f9b584e8524a14e478f0828d4ecde09d06",
+      "materials": "42556e35a09838774a3ebf883c0dad0e13410c625f2dd2d77011e63f1f2213fc",
+      "identity": "453aa601828ce4694b6ae9786ecac74d2bdd6f81005738922f36f4a6694ce937",
+      "art_direction": "b90335eed13604c6452e3def52dbc3e591c8506d9041dd9da0988be36fa232f8",
+      "preserve": "da5ab9cc463623cb261192b25e9699e6134700b6ed9c48f2c32e5940119d707b",
+      "avoid": "24aa9dfafc431156b860aea85b28c502f6f3ba8631b9ce6692327f3850b6257c",
+      "faces": "9697f303e6aa7d3795c71c1a35ef041faf4127fca3a58ff17adc35cfad637e9f",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f153bd91615f035e7c06655b201e53f19fff1a378442bd8f5f28c6344e5ec15"
+    }
+  }
+}

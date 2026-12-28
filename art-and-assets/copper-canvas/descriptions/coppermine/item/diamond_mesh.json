@@ -1,0 +1,59 @@
+{
+  "asset": "coppermine:item/diamond_mesh",
+  "name": "Diamond Mesh",
+  "family": "items.goods",
+  "materials": [
+    "forged_iron",
+    "brass",
+    "copper"
+  ],
+  "identity": "A flat diamond mesh or grating insert: a square lattice framed by a narrow border, with open black cells between the bars and a simple centered cross-like weave. It reads as a small item icon, not a placed block, and its silhouette stays square with the mesh pattern filling most of the face.",
+  "art_direction": {
+    "composition": "Paint it as a compact woven metal screen with a sturdy outer rim and alternating horizontal and vertical bars crossing through the center. Keep the openings clearly cut through the mesh so the dark voids read at a glance.",
+    "palette": "Use pale grey metal for the main lattice, warm brown-gold accents in the border, and a few cooler teal-tinted wear notes at corners and seams. Keep the value range modest, with crisp dark gaps and brighter worn edges for readability.",
+    "details": "Show a square frame around a regular grid of thick bars, with the center intersections slightly reinforced and the four corners subtly chamfered. The interior holes remain open and dark, and the outer edge should feel like hammered workshop metal rather than delicate wire.",
+    "character": "Give it a practical frontier-engineering feel: solid, functional, and a little worn at the corners, like a reusable component from a machine shop. The metal should feel carefully made but not ornate.",
+    "readability": "Make the lattice pattern bold and symmetrical so the openings are unmistakable even at inventory size.",
+    "surface": "Use gentle facet changes and tiny edge highlights to suggest rolled and forged stock, not smooth plastic."
+  },
+  "preserve": [
+    "Square mesh silhouette with a continuous outer frame.",
+    "Regular open cells cut through the middle.",
+    "Central woven crossing pattern and reinforced intersections.",
+    "Corner color accents and dark voids between bars."
+  ],
+  "avoid": [
+    "Solid-filling the openings.",
+    "Adding hinges, handles, sockets, or other functional hardware.",
+    "Turning it into a full panel, cage, or decorative grate with extra ornament."
+  ],
+  "faces": {
+    "coppermine:item/diamond_mesh": {
+      "part": "entire icon face",
+      "direction": "front view of the flat mesh insert; the outer rim, crossing bars, and open cells all appear together on one square sprite"
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "edc3bfbd4d43238eca45cb08083f1e0b1bddc3c7eb47c348b995837cfb5a94db",
+    "suggested_materials": [
+      "pale steel"
+    ],
+    "generated": {
+      "family": "8142ae713c28a08935652aaa62d5eb50946115cd67cc060f8a40bb7a3c0d728c",
+      "materials": "1e53958086be00fbe8429803bff160722fa0aebbdffe711f8ec21ff296ea8826",
+      "identity": "a3f01fd1094e2ef4e5ec550a70afb337978d664957b7c002dc8fc42e0ddbf29d",
+      "art_direction": "9262160b0bb6e18bf51a72db2a515a59006fb693965adce93444665f38c98e13",
+      "preserve": "c8648edb6a59682959c3533e8dc5319ef924c8126aec1ffcd27406991f7cffeb",
+      "avoid": "6d73ada901b17a458b6594fa4d1773f80dd4c9b9a63239bc0433dde8d8f8b001",
+      "faces": "f48be649b9a18f3e93ac09b6bffe7e41b96991165f3b18f3b64c89abaa306bdc",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

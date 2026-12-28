@@ -16,6 +16,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+from functools import cache
 from pathlib import Path
 
 ART = Path(__file__).resolve().parents[2] / "art-and-assets/copper-canvas"
@@ -32,6 +33,27 @@ def sha(data):
 
 def words(name):
     return name.split("/")[-1].replace("_", " ")
+
+
+@cache
+def legacy_order():
+    """The last checkpoint whose direction hashes discarded key order. Never refresh this from live edits."""
+    path = Path(__file__).with_name("legacy_direction_order.json")
+    order = json.loads(path.read_text(encoding="utf-8"))
+    if sha(order) != "bb446ea6cd1999f80db173ca95b97886579570f555fd7dff37182edacc84538a":
+        raise ValueError(f"Restore the original direction order table at {path}")
+    return order
+
+
+def fingerprint_value(record, field):
+    """Use ordered pairs for direction, except for the one order already represented by a legacy hash."""
+    value = record.get(field)
+    if field == "art_direction" and isinstance(value, dict):
+        # Prompt sentences follow insertion order, but sha() sorts mapping keys. Keep the original
+        # encoding for exactly one permutation per existing asset. New assets always use pairs.
+        if list(value) != legacy_order().get(record.get("asset")):
+            return list(value.items())
+    return value
 
 
 class Art:
@@ -97,12 +119,18 @@ class Art:
         for texture, face in record["faces"].items():
             if face.get("linked"):
                 continue
+            if face.get("keep_original"):
+                continue  # the pack leaves the game's or mod's own texture (the reason is the value)
             kind = face.get("kind") or ("silhouette" if ":item/" in texture else family.get("kind", "guided"))
             entry = {"target": texture, "kind": kind, "object": asset}
-            for key in ("layout", "anchors", "base", "boxes", "regions", "guide", "calibrate", "quality"):
+            for key in ("layout", "anchors", "base", "boxes", "regions", "guide", "calibrate", "quality", "wrap", "individual",
+                        "facesheet", "tint"):
                 value = face.get(key, family.get(key) if key in ("layout", "anchors", "calibrate") else None)
                 if value is not None:
                     entry[key] = value
+            if kind == "door" and not face.get("kind") and not any(
+                    f.get("linked") == texture for f in record["faces"].values()):
+                kind = entry["kind"] = "guided"  # a door's edge or trim texture, not one of its halves
             if kind == "door":
                 bottom = [t for t, f in record["faces"].items() if f.get("linked") == texture]
                 if len(bottom) != 1:
@@ -126,8 +154,13 @@ class Art:
         direction = " ".join(f"{key.replace('_', ' ').capitalize()}: {value.rstrip('.')}."
                              for key, value in record["art_direction"].items() if value)
         subject = f"Subject: {record['identity'].rstrip('.')}. {direction}".strip()
-        found.append(("object", source, sha({k: record.get(k) for k in ("identity", "art_direction", "materials",
-                                                                           "family")}), subject))
+        alone = record["faces"][texture].get("alone")
+        if not alone:
+            # A face marked "alone" paints from its own words: the object's subject and its whole-object "keep
+            # exactly" list would make it paint the whole object or its other faces, such as a table's drawers on a
+            # plain copper sheet or sawn ends on a log's side. Record-level avoids still apply.
+            fields = ("identity", "art_direction", "materials", "family")
+            found.append(("object", source, sha({k: fingerprint_value(record, k) for k in fields}), subject))
         faces = [texture] + [t for t, f in record["faces"].items() if f.get("linked") == texture]
         for name in faces:
             face = record["faces"][name]
@@ -135,7 +168,7 @@ class Art:
             label = "This texture" if name == texture else "Its lower half"
             words = {key: face.get(key) for key in ("part", "direction", "linked")}  # not finish settings like calibrate
             found.append(("face", source, sha(words), f"{label}{part}: {face['direction'].rstrip('.')}."))
-        keep = list(record.get("preserve", [])) + [p for n in faces for p in record["faces"][n].get("preserve", [])]
+        keep = ([] if alone else list(record.get("preserve", []))) + [p for n in faces for p in record["faces"][n].get("preserve", [])]
         if keep:
             found.append(("preserve", source, sha(keep), "Keep exactly: " + "; ".join(k.rstrip(".") for k in keep) + "."))
         avoid = list(record.get("avoid", [])) + [a for n in faces for a in record["faces"][n].get("avoid", [])]
@@ -228,20 +261,28 @@ class Art:
         """The rule sources that changed since a master was painted: its recorded rules against the current ones."""
         if not painted.get("object") or "rules" not in painted:
             return []
+        recorded = {tuple(rule) for rule in painted["rules"]}
         try:
             current = {(layer, source, digest) for layer, source, digest, _ in
-                       self.rules(painted["object"], painted["target"])}
+                       self.rules(painted["object"], painted.get("texture", painted["target"]))}
             if painted.get("style"):
-                current.add(("style", *self.source(self.layer_path("styles", painted["style"]))))
+                path = self.layer_path("styles", painted["style"])
+                source = path.relative_to(self.root).as_posix()
+                # Styles use whole-file hashes. Compare both checkout forms without
+                # rewriting historical hashes or ignoring edits to the JSON.
+                data = path.read_bytes()
+                lf = data.replace(b"\r\n", b"\n")
+                equivalents = {("style", source, sha(raw)) for raw in (data, lf, lf.replace(b"\n", b"\r\n"))}
+                current.update(recorded & equivalents or {("style", source, sha(data))})
             # A master painted since profiles were tracked also records its technical profile's words.
-            kinds = json.loads((self.root / "profiles.json").read_text(encoding="utf-8"))["kinds"]
+            profiles = json.loads((self.root / "profiles.json").read_text(encoding="utf-8"))
             for layer, source, _ in painted["rules"]:
                 if layer == "profile":
-                    text = kinds.get(source.split("#", 1)[1])
+                    key = source.split("#", 1)[1]
+                    text = profiles["kinds"].get(key) or (profiles.get(key) if key != "kinds" else None)
                     current.add(("profile", source, sha(text) if text else "missing"))
         except (KeyError, ValueError) as exc:
             return [str(exc)]
-        recorded = {tuple(rule) for rule in painted["rules"]}
         return sorted({source for _, source, _ in recorded ^ current})
 
     def coverage(self, texture_names, derived=()):

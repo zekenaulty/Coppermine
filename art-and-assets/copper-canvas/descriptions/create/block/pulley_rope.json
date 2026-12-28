@@ -1,0 +1,57 @@
+{
+  "asset": "create:block/pulley_rope",
+  "name": "Pulley Rope",
+  "family": "machinery.create",
+  "materials": [
+    "leather"
+  ],
+  "identity": "A short vertical pulley rope segment used by Create machinery, shown as one narrow 4-pixel-wide strip repeated for all faces. It reads as a simple rope cylinder with no fittings, hooks, knots, or attachments.",
+  "art_direction": {
+    "composition": "Paint it as a tight, twisted rope column with evenly spaced spiralling bands and slight blocky facet shifts to suggest the twist. Keep the silhouette plain and continuous, with the texture repeating cleanly around the shaft.",
+    "palette": "Deep umber and warm brown with darker chocolate seams, plus a few muted golden highlights on the raised rope ridges.",
+    "details": "Use alternating light and shadow bands to imply the braided twist, with the darkest ink tucked into the grooves and a softer midtone on the rounded ridges. The sprite should feel compact and mechanical rather than frayed, with no loose fibers or damage.",
+    "character": "Sturdy, utilitarian, and slightly worn by use, like a dependable rope in a clockwork hoist.",
+    "surface_rhythm": "Keep the twist pattern regular and vertical, so the rope reads clearly from any angle without a visible end or cap.",
+    "shading": "Group the shading into a few bold diagonal steps per twist, avoiding speckling or noise."
+  },
+  "preserve": [
+    "One narrow 4-pixel-wide rope texture that tiles for up, down, north, south, east, and west.",
+    "No metal hardware, knots, hooks, or terminal ends.",
+    "Continuous rope body only, with the same layout on every face."
+  ],
+  "avoid": [
+    "Frayed strands",
+    "Braided decorative cord",
+    "Any attached pulley wheel or clasp",
+    "Visible rope ends or fraying tassels"
+  ],
+  "faces": {
+    "create:block/pulley_rope": {
+      "part": "rope shaft strip",
+      "direction": "A vertical rope body rendered as a tight twisted cylinder, with repeating brown bands and shadowed grooves across the full strip."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "811b98d99656d9fd720c2802f1fb329753a60330e37099844d1651dd1836157e",
+    "suggested_materials": [
+      "hemp"
+    ],
+    "generated": {
+      "family": "61fc734af76956d332587ffa16d1e4a9541cfec0fa2f5eff9505e5b03370f584",
+      "materials": "6add565f970b1e427a1f695d606e27580e7e718079ff1fde4cb1253de511486e",
+      "identity": "9e9967e7824da1f845f5c81a0aadc07c3098ec46a8ab9bdfdd5ee71b31ee619b",
+      "art_direction": "fe17d73c1a28b962b8ae20a50bf9fc574df76d25e7a67cf38e9b6531da5db67e",
+      "preserve": "ce2a0297dd0c887adb9e53dc48b8674d8632b08c2ca925376ef716b1c8f5daf7",
+      "avoid": "7ba99c5f4ca6d112971753908a8e0128f11b2dcc561544da96ec52bce8ea32f4",
+      "faces": "6de8db8be2c4a4b1bb224b15582d1050125ebca16e7d64eba23a41359ee5290b",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

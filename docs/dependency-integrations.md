@@ -10,6 +10,12 @@ This document is the maintained integration reference for **Create: Coppermine 0
 
 An engine changes what the whole tank exposes through NeoForge’s fluid capability. Query the current controller and a second member after formation. Check ordinary stored water, simulated and executed fills, and both drains. The active boiler samples water supply over time. Wait through the history window after cutting water. On upgrades, check an actual stamped sheet as well as RPM, capacity and stress. Compare the live registry and recipes before relying on any transferable working fluid.
 
+## Reactor signals (#148)
+
+On NeoForge 21.1.268, `Block.UPDATE_CLIENTS` still propagates neighbor shapes. `BlockEntity.setChanged` also calls `Level.updateNeighbourForOutputSignal`, which checks the adjacent block before looking one position farther through a conductor. A comparator can sample direct power around its input before checking the analog override. [ReactorOutput](../coppermine/src/main/java/dev/zythis/coppermine/ReactorOutput.java) keeps ordinary notifications in loaded areas and checks each destination at the boundary. The [controller block](../coppermine/src/main/java/dev/zythis/coppermine/CompactReactorBlock.java) has no indirect shape updates. Verify that assumption, shape order, incoming direction, flags and recursion depth if the controller or game changes.
+
+The placed controller records missed directions and the due tick. The server indexes positions by reader chunk. `ChunkTicketLevelUpdatedEvent` signals a change of interest before the chunk is necessarily usable. `LevelTickEvent.Pre` runs before the scheduled block pass. A reader can tick while its source is accessible but idle. Check both event timings, ticket semantics, comparator delay and priority, duplicate scheduling and block entity unload order on upgrades. Run [ReactorEdgeGameTests](../coppermine/src/testmod/java/dev/zythis/coppermine/ReactorEdgeGameTests.java) and repeat the [paired return and restart trials](evidence/reactor-signals-148/). Record the first tick that **begins** eligible, the reader value and downstream dust. Verify that ordinary registry or save changes do not turn checks for an accessible chunk into requests for one.
+
 ## Reactor harvest (#148)
 
 The [controller](../coppermine/src/main/java/dev/zythis/coppermine/CompactReactorBlock.java) keeps fuel, spent products, core and progress in one item. On NeoForge 21.1.268, `ServerPlayerGameMode.destroyBlock` checks break cancellation and player restrictions before Survival drop eligibility. The controller starts that final `PlayerEvent.HarvestCheck` with an eligible drop and uses the listeners’ result. The ordinary loot table copies the cargo. Creative keeps its separate cargo path. The header and fin use their usual tool rules.
@@ -107,6 +113,8 @@ Recheck the vanilla `GalleryInputMixin` on `ServerGamePacketListenerImpl.shouldH
 The [isolated transfer fixture](../tools/mcbotty/fixtures/foldtransfer/) listens to FTB Teams 2101.1.12 `TeamEvent.PLAYER_CHANGED` and compares `getTeamForPlayerID` with FTB Chunks 2101.1.24 claim ownership at the callback and first server post-tick. On upgrade check event order against claim migration, cached personal rank and membership, reservation timestamps and the NeoForge `ftbchunks:default` ticking entity entries. Repeat the test with an actual party change. Cached rank can still say owner while the effective team has changed. Keep the test listener in the disposable server only.
 
 Check `FTBChunksExpectedImpl.getPlatformSpecificProperties` as well. On NeoForge it registers `BLOCK_EDIT_MODE` and `BLOCK_INTERACT_MODE` separately. The probe requires both server-side checks on the exterior in addition to room permission and route consent. That conservative fixture rule establishes no general policy for automation.
+
+In the [two-player comparison](evidence/foldstone-party-396/), leadership changes fired `TeamEvent.OWNERSHIP_TRANSFERRED` while both players remained party members. The previous owner became an officer. Removal and rejoining fired `PLAYER_CHANGED`. On upgrade recheck both events, effective ranks and both block permissions with a second member keeping the original claim active. The test probe explicitly withdraws route consent after removal.
 
 ## Dependency Integration Matrix
 
@@ -269,6 +277,10 @@ Two headless dedicated-server smoke probes were run on `35e413dd` using the ship
   - The bridge drives Minecraft's `KeyboardHandler` and `MouseHandler`, so NeoForge input events fire as for a real device.
   - Virtual Shift and Alt reach `Screen.hasShiftDown()` and `hasAltDown()`.
   - Coppermine's client input has no direct GLFW reads.
+
+### Explorer preview fixture (#232)
+
+The [disposable observer](../tools/mcbotty/fixtures/cliptrace/) compiles separately against the locked Minecraft 1.21.1 and NeoForge artifacts. Check both logical sides of `ChunkEvent.Load` and `Unload` after upgrades. The client records the active screen during the native drop. The server samples `getChunkNow`, `isPositionTicking`, `getChunkTrackingView().contains` and `chunkSender.isPending` at tick boundaries. Preserve access checks that never request a chunk. Repeat the [two-player trial](evidence/explorer-clipboard-232/unload/) on a fresh world to check the callback order, game clock, English command replies and barrel layout. The observer ships only as local QA source.
 
 ### Expert Hub fixture (#446)
 

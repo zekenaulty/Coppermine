@@ -1,0 +1,57 @@
+{
+  "asset": "minecraft:item/chainmail_boots",
+  "name": "Chainmail Boots",
+  "family": "items.wearables",
+  "materials": [
+    "iron",
+    "forged_iron"
+  ],
+  "identity": "A pair of chainmail boots shown as a front-on inventory icon, with two separate boot shapes standing side by side and the toes toward the viewer. Each boot is a short, blocky lower-leg shape with a dark sole, a lighter upper section, and a central band of linked mail texture.",
+  "art_direction": {
+    "composition": "Keep the twin boot silhouette, their front-facing orientation, and the simple left-right spacing. Preserve the dark toe-and-sole mass at the bottom of each boot and the pale metallic body above it.",
+    "palette": "Cool grey iron with soft graphite shadows, small silver highlights on edges, and a few lighter plates or links catching the light. Use only muted metal tones, with the strongest contrast reserved for the boot outlines and the lower sole blocks.",
+    "details": "Paint each boot as a compact wearable with a smooth upper cuff, a vertically stacked chainmail body, and a darker reinforced base. Let the mail read as a tidy column of interlocked metal cells rather than a woven cloth texture, with crisp highlights on the upper-left areas and heavier shadow at the lower edges.",
+    "character": "Sturdy, utilitarian, and lightly worn, like practical armour issued for fieldwork rather than ceremonial gear. The finish should feel hand-forged and dependable, with restrained shine and clear readability at inventory scale.",
+    "rendering": "Use chunky angular facets and broken ink strokes to suggest metal links without crowding the tiny sprite.",
+    "material_feel": "Separate the dark sole from the lighter body with a clean edge so the boot shape stays readable at a glance."
+  },
+  "preserve": [
+    "Two distinct boots only, with no laces, straps, buckles, or extra decoration.",
+    "Front-on inventory view and the same overall boot proportions in both halves.",
+    "Dark lower sole areas and lighter upper boot areas, with the central chainmail texture kept visible."
+  ],
+  "avoid": [
+    "Do not add openings, side profiles, or visible soles beyond the existing silhouette.",
+    "Do not turn the mail into cloth, leather, or plate armour.",
+    "Do not add logos, patterns, seams that imply a different boot design, or any glowing effect."
+  ],
+  "faces": {
+    "minecraft:item/chainmail_boots": {
+      "part": "left boot",
+      "direction": "A front-facing boot sprite with a dark blocky sole, a pale metallic upper, and a narrow vertical chainmail column through the center; the toe and heel remain squat and compact."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "46a6da5e7a03048bfb3204856fef6bb7190c052514c6c210961ccaea9b0fa68a",
+    "suggested_materials": [
+      "mail"
+    ],
+    "generated": {
+      "family": "103f7b3004ce74de2560201db235fcfa4ff148c297e21cc9bf2ace145c284740",
+      "materials": "50fe5f5fe3e0001953e4d8f91af8adcb2f7128880b3b23bf4d34158879c6da00",
+      "identity": "af114093136042eac7bd046f96562d92d87fe4a055ad70cdd95390d5e20077a8",
+      "art_direction": "1d4b302564af3bac8199d6fb467c6e7b8b6d6ed1ce51ecf3432dcf0e921c313b",
+      "preserve": "8c1a0535cb7062b9be0384d2e4d36ac773980a61193527e929ec80735a4fe656",
+      "avoid": "23fbbc2a53e14b806570be681ca99d3d03b92d65b8968247e245ae10698e1aae",
+      "faces": "0dc52b5309ac80f4da66848aefa723aac866ba87d5cd721fddddb63caba264f4",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

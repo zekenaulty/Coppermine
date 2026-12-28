@@ -1,0 +1,57 @@
+{
+  "asset": "minecraft:item/orange_dye",
+  "name": "Orange Dye",
+  "family": "items.materials",
+  "materials": [
+    "crystal",
+    "organic"
+  ],
+  "identity": "A small pile of orange dye crystals or powder, shown as a single inventory item icon with an irregular rounded mound and no container or label. The silhouette is compact and slightly lumpy, with bright orange body colour and darker brown-orange shadowing around the lower edges.",
+  "art_direction": {
+    "composition": "Paint it as a clustered pigment lump made of angular little facets and granular clumps, with a few brighter planar chips catching the light. Keep the mass centered and readably piled, not like a flat stain or liquid.",
+    "palette": "Vivid pumpkin orange with amber midtones, golden highlights, and small russet-brown shadows in the recesses. Use a warmer, more mineral glow than a fruit-like orange.",
+    "details": "The sprite shows one self-contained blob with a few stepped protrusions, brighter on the upper-left and denser shadow at the base. The background is fully transparent, and the item should read instantly as orange dye at inventory scale.",
+    "character": "A bright, useful crafting pigment with a handcrafted, slightly crystalline look rather than a smooth paint swatch.",
+    "lighting": "Keep the highlight concentrated in a few small bright planes, with soft midtone transitions and one or two deeper shadow pockets."
+  },
+  "preserve": [
+    "Single orange dye item icon with transparent background.",
+    "Irregular compact pile shape with a rounded top and uneven edges.",
+    "Bright orange body with darker lower shading and small lighter facets.",
+    "No handle, bottle, dust cloud, or other attached object."
+  ],
+  "avoid": [
+    "Do not turn it into a liquid spill, powder cloud, or bottle of dye.",
+    "Do not add markings, text, seams, or packaging.",
+    "Do not make it spherical, symmetrical, or obviously metallic."
+  ],
+  "faces": {
+    "minecraft:item/orange_dye": {
+      "part": "entire inventory icon",
+      "direction": "A small central mound of orange dye shown as one compact irregular cluster, with stepped facets on top, warmer midtones through the middle, and darker brown-orange shading tucked under the lower edges."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "137f8f8939da4832a54f3ce0455c6b06c76e4a972f7ec0a657177bf3f78922b4",
+    "suggested_materials": [
+      "pigment"
+    ],
+    "generated": {
+      "family": "e88d53dd0f2c744db39f1e1f78b4f431256ef1acdae1b6a531a5ed8beca21e29",
+      "materials": "c6cf2d9332fe5d0ca287c4064cf8d6b5a02d606816f15f878d30dd2a4e54c2b3",
+      "identity": "d7869b8a8cf2a9b1dbe2a876f93465606c322c85db8eb6306f9f34457c9324b8",
+      "art_direction": "95ccf42d0be3305bf2a96b42ac5f3ae361f4ad01ba0241ef80a9754bf2c72252",
+      "preserve": "2b8a7a591467f82bd7e71a90949fbea1da9409de37d0a44b021f1e7749c2c2c4",
+      "avoid": "e1d60c56419341d836e5797c214536b896d360bec0230cc53f8197720f941e40",
+      "faces": "67cc27763b54e3018390982b056c94923e2e6d89ebe45667b3eb18c285401ed6",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

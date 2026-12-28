@@ -1,0 +1,59 @@
+{
+  "asset": "coppermine:item/armor/chestplate/laminate_1",
+  "name": "Laminate 1",
+  "family": "items.wearables",
+  "materials": [
+    "crystal"
+  ],
+  "identity": "A chestplate armor texture, seen as a front-on inventory icon with a simple torso-shaped silhouette and no extra trim or markings. The sprite is effectively a mostly empty alpha canvas with one tiny filled mark near the upper-left area, so the object reads as an almost blank laminate placeholder.",
+  "art_direction": {
+    "composition": "Keep the icon extremely minimal: a near-empty flat field with one small, crisp inset square near the upper-left quadrant. Preserve the clean chestplate read through the overall atlas slot rather than through built detail.",
+    "palette": "Predominantly transparent, with a single bright pale lavender-pink note against empty space; if painted more fully, keep it very light and subdued, with only faint cool-metal accents.",
+    "details": "The sprite contains one small square/diamond-like patch offset left of center and slightly above the midpoint, with no visible straps, seams, emblems, or hardware. The rest should remain open transparent space so the item stays readable as a sparse laminate texture.",
+    "character": "Sparse, prototype-like, and deliberately understated, as if an unfinished component plate with only one calibration mark. It should feel precise and mechanical rather than decorative.",
+    "opacity": "Keep most of the texture transparent, with only the small mark opaque.",
+    "finish": "Make the visible mark clean-edged and softly luminous, like a polished inset crystal or indicator tile."
+  },
+  "preserve": [
+    "Chestplate item silhouette and front-on inventory framing.",
+    "Single small light mark positioned in the upper-left region of the sprite.",
+    "Large transparent/empty surrounding area.",
+    "No added straps, buckles, chest seams, or emblem shapes."
+  ],
+  "avoid": [
+    "Do not fill the canvas with a full garment shape.",
+    "Do not add any extra panels, rivets, borders, or ornaments.",
+    "Do not place details in multiple regions; keep the sprite sparse."
+  ],
+  "faces": {
+    "coppermine:item/armor/chestplate/laminate_1": {
+      "part": "The full chestplate icon field, with the tiny inset mark acting as the only visible laminate detail.",
+      "direction": "Front-on inventory view; paint the small pale square/diamond near the upper-left area and leave the rest transparent."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "Whether the visible mark is meant to be a square or slightly faceted diamond due to the tiny size."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "8f782eda46df6149669310ce4426c65b830c783dd6191ca7d70ade7d22ab7a7c",
+    "suggested_materials": [
+      "translucent crystal lacquer"
+    ],
+    "generated": {
+      "family": "103f7b3004ce74de2560201db235fcfa4ff148c297e21cc9bf2ace145c284740",
+      "materials": "96a6d31d28f715d7ac8a4eb0cc07f36bda0b7d4408f6d1bf33c989a85c62cbc8",
+      "identity": "cc35bbca213eca8cf989f1eef2168cae7800fbb36a2ca8a5c499f31f0ada609d",
+      "art_direction": "13e163ce95d2377b92f352ba77caa783c2724dddaf27af264fb2a22da4550e97",
+      "preserve": "efd87172d26a5300b7c9b276625f7666e9277acf281618e69944ad574d143a8e",
+      "avoid": "92db2e63b366ee77a74bc865e6ac26b930c5ef0918dd7a318eef54def767bc21",
+      "faces": "3268748560672441af176a981ae86c828ce03a73afbd276706a5698b06718e4a",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "f1f706557c25a134cb53302dea2ee7d1da079fae1fc9b1bfa21ec93d6e315ad7"
+    }
+  }
+}

@@ -1,0 +1,57 @@
+{
+  "asset": "minecraft:block/crimson_trapdoor",
+  "name": "Crimson Trapdoor",
+  "family": "architecture.doors",
+  "materials": [
+    "stained_timber"
+  ],
+  "identity": "A crimson wooden trapdoor: a square hinged leaf with three horizontal slat openings/bands across the panel and a thick outer rim. It reads as a flat door panel with no extra hardware shown in the sprite.",
+  "art_direction": {
+    "composition": "Keep the trapdoor as a simple square panel filling the 16x16 sprite, with broad top and bottom rails and three centered horizontal cutouts or inset bands. Emphasize the blocky frame and panel divisions rather than any surrounding scene.",
+    "palette": "Deep crimson-plum wood with darker maroon joints and a brighter magenta-violet glow in the slit openings, all under even flat light.",
+    "details": "Use chunky plank-like boards with subtle grain and slightly darker seams at the rails and slat edges. The openings should stay crisp and rectangular, with the surrounding wood staying solid and planar.",
+    "character": "Craft it like a compact clockwork-era hatch: sturdy, painted, and slightly theatrical, with bold comic contours and restrained surface grain.",
+    "edge_treatment": "Keep the outer border thick and regular, with the darkest ink concentrated where boards overlap or recess.",
+    "openings": "Render the three horizontal gaps as clean bright cut-throughs or inset openings, aligned evenly down the center."
+  },
+  "preserve": [
+    "Square trapdoor silhouette occupying the full sprite.",
+    "Three horizontal openings/bands arranged one near the top, one in the middle, and one near the bottom.",
+    "Thick surrounding wooden rim and internal horizontal divisions.",
+    "No hinges, latch, handle, or extra fittings visible in the texture."
+  ],
+  "avoid": [
+    "Do not add metal straps, bolts, or a glass inset.",
+    "Do not turn the slats into a lattice, circle, or diagonal pattern.",
+    "Do not add perspective or a background scene."
+  ],
+  "faces": {
+    "minecraft:block/crimson_trapdoor": {
+      "part": "full trapdoor leaf",
+      "direction": "A flat square wooden panel with a dark outer rim and three centered horizontal cutouts or inset slat bands, all evenly spaced across the face. The sprite reads as solid crimson timber around bright magenta interior gaps, with no hardware or opening mechanism shown."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "0aec28eb157baf36230a8c87d8c3e9fe7cb49455126736d61f06fd036e681bac",
+    "suggested_materials": [
+      "crimson_wood"
+    ],
+    "generated": {
+      "family": "4ee92eea3ddf485778edf1ce562c585b4af38114afdbc3ef1c8fa80cc8d98868",
+      "materials": "4f945b0b6509bb275419ace872fd50f6fe11fc1edc007c12cbc58f8c142d2039",
+      "identity": "3c34f956105a4758e5bebd132fff5001357ab554b840576bdccc5fb82d5fc4e8",
+      "art_direction": "698a5115f264297219f9229b31176400f76ecdae2fc8af5b55054daeffeb106f",
+      "preserve": "b65b512fd9892a69612c3261f16786ab82b038d274c15a68e45420c06aa5ae2f",
+      "avoid": "18d049ba30bb932fb4f15720d16e1a6093a878b4c45cc8c2c23e6b023e892d12",
+      "faces": "131cd10719897f5152edd2faa2666d7bc108e56faf3d7114d44a3a29d480f41c",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

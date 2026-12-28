@@ -1,0 +1,60 @@
+{
+  "asset": "minecraft:item/elytra",
+  "name": "Elytra",
+  "family": "items.wearables",
+  "materials": [
+    "iron",
+    "slate"
+  ],
+  "identity": "Pair of folded elytra wings shown as a single inventory icon, with two mirrored wing halves separated by a narrow central gap and the lower tips tapering inward. The silhouette is broad at the upper outer corners and narrows to pointed lower ends, with no extra fittings or openings.",
+  "art_direction": {
+    "composition": "Front-on symmetrical icon with the wings angled slightly outward from a small central join, each half built from layered angular panels. Use chunky faceted shading and strong overlap shadows to keep the folded form readable at a glance.",
+    "palette": "Cool iron grey and blue-black slate with muted lilac-grey midtones, plus darker charcoal seams and small pale edge catches. Keep the overall read subdued, metallic and slightly weathered rather than bright or decorative.",
+    "details": "Each wing face shows stacked feather plates as stepped polygonal bands, with darker leading edges and softer inner planes. The lower tips are narrow and blunt-pointed, and the central top connection stays compact and dark.",
+    "character": "Lean, engineered and quiet, like a pair of precision-built flight vanes rather than soft feathers. The mood should feel light but sturdy, with restrained wear on contact edges.",
+    "shading": "Group the form into two or three bold shadow masses per wing, with small pale highlights on the outer ridges and no busy feather rendering.",
+    "surface": "Suggest metallic lamination and worn feather-plates through slight tonal steps, not by adding rivets, seams or ornament."
+  },
+  "preserve": [
+    "Two mirrored wings as one icon",
+    "Narrow central gap and compact top join",
+    "Broad upper outer silhouette with pointed lower ends",
+    "Folded, slightly angled wing shape",
+    "No added straps, buckles, openings or hardware"
+  ],
+  "avoid": [
+    "Feather fluff or organic plumage detail",
+    "Extra costume parts or body attachment hardware",
+    "Glow, fire, glass, or any transparent sections",
+    "Asymmetry that would obscure the elytra silhouette"
+  ],
+  "faces": {
+    "minecraft:item/elytra": {
+      "part": "left wing panel",
+      "direction": "A layered wing half with stepped feather-plates, darker outer rim, and a tapered lower tip; paint it as iron-like folded plating with slate shadows and pale worn edges."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "b7a75578589df0d82f24488128221af10ccbca85b0a52d4e4a7efd81a45e16f1",
+    "suggested_materials": [
+      "scaled fabric"
+    ],
+    "generated": {
+      "family": "103f7b3004ce74de2560201db235fcfa4ff148c297e21cc9bf2ace145c284740",
+      "materials": "ddbc706befe947e335b16c0b544b57fac80bd87248a9701e29761f7c297b1e12",
+      "identity": "6dffd7afa485ca141b204e570a026ff2c5005d07359d14ff957369b541bc9e1b",
+      "art_direction": "abe5fb498728eb0acb44f4abb6f65a85a9115bf5e42ebfcd5135fff756251242",
+      "preserve": "e51a9ee563c6e67cc9a192b20ecfca62051a00dbe97223cbdcf67b57f9182e8c",
+      "avoid": "924a729406d18264d9622629ca8aee66e98a2fd84247b142dd65c3ce3ba688eb",
+      "faces": "9160c834d3bce65a519587324e9687c195cb8c0e816c4918d3cdc5a39a1b0d24",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

@@ -1,0 +1,58 @@
+{
+  "asset": "create:block/signal_glow",
+  "name": "Signal Glow",
+  "family": "architecture.lighting",
+  "materials": [
+    "glass"
+  ],
+  "identity": "The lamp lenses of a Create train signal, laid out as an atlas: four square lens panels in two columns. The left pair are unlit lenses of dark smoked-grey glass; the right pair are lit lenses glowing a deep warm signal red, brightest in the middle. A tiny swatch in the top-left corner holds the same red and grey.",
+  "art_direction": {
+    "composition": "A strict atlas of flat square lens panels, each filling its own region; nothing drawn between or around them.",
+    "palette": "Dark smoked grey for the unlit lenses and a clean red for the lit ones. No other colour.",
+    "details": "Plain glass lenses: a thin rim, faint fine texture, the lit ones evenly lit. No symbols beyond what the layout names.",
+    "character": "A railway signal lamp: clear, readable and plain.",
+    "luminance": "The lit lenses glow within their own panels; no halo beyond them.",
+    "texture": "Smooth glass with a little fine variation; no crystal facets."
+  },
+  "preserve": [
+    "Four square lens panels in two columns, as the game's layout places them.",
+    "Unlit lenses dark; lit lenses red."
+  ],
+  "avoid": [
+    "Crystal, gems, tubes, faceted shapes or any housing.",
+    "Pink, purple, violet or magenta anywhere: magenta in the guide is empty space, never a colour."
+  ],
+  "faces": {
+    "create:block/signal_glow": {
+      "part": "signal lamp lenses",
+      "direction": "Four square lens panels in two columns. Left column: unlit dark smoked-grey glass with faint fine texture. Right column: lit red glass, glowing evenly with a slightly brighter middle. Flat lenses seen face on, with a thin darker rim.",
+      "avoid": [
+        "Pink, purple or magenta anywhere: magenta in the guide is empty space around the object, never a colour of it"
+      ]
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "e7d53427b910f60b2e7c35f69d6a6d813ee4411871ed5328fac452d7e7dadd24",
+    "suggested_materials": [
+      "luminous crystal"
+    ],
+    "generated": {
+      "family": "faea15d55113c772ecafd0c889197bb1807bd80f92c5ad60f5b08c57150801bf",
+      "materials": "603424e4c333178154837758f62909c09b703ca3789593e73fa30d7c05330057",
+      "identity": "e3371c1b4f0c5607c533301c31e039aee8c673656e9234dada2a64dd054d5ba8",
+      "art_direction": "9114c04a7d487c3489ff880ec6a82a42ca1b5690ff698bea153106194516bae6",
+      "preserve": "24e99c72cfc0c18c5cc73c141d1a4be946d4ffaa29b12ba5a7d41370d66a891c",
+      "avoid": "d4cc5dc93e55307a8a91fb3b36f703c13e41ae784cdfb22f34e94b5ff031510c",
+      "faces": "d62423b37f0d36588d5cd7e4e8469afb332c2e56c6d25b1c4b0f6014d4af4f58",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "edited": "2026-12-25: rewritten by hand from the game texture (the describer read the guide's magenta as the lamp's colour)"
+  }
+}

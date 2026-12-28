@@ -1,0 +1,57 @@
+{
+  "asset": "coppermine:block/storage/iron_brass_barrel_top",
+  "name": "Iron Brass Barrel Top",
+  "family": "architecture.metal",
+  "materials": [
+    "iron",
+    "brass"
+  ],
+  "identity": "Top face of a barrel lid: a square iron-brass rim surrounding a central open mouth, with corner fasteners and a clear circular/rounded square opening implied by the frame.",
+  "art_direction": {
+    "composition": "Paint the sprite as a flat top-down metal ring with a broad brass frame and a darker iron inner edge around a large empty center. Keep the corners heavier and the inner opening clean and readable.",
+    "palette": "Warm brass-gold against cool dark iron, with restrained worn highlights and a deep shadowed opening.",
+    "details": "The rim should feel bolted and reinforced, with the brass outer border catching light and the iron edging the cavity. Leave the center as a plain transparent void, not a filled surface.",
+    "character": "A sturdy frontier storage lid with a crafted, utilitarian feel—more engineered than decorative.",
+    "wear": "Add gentle edge wear on the brass corners and small rubbed highlights where hands would grip the lid.",
+    "shadow": "Use only small contact shadows at the inner lip and under the corner hardware, keeping the center open and flat."
+  },
+  "preserve": [
+    "Square barrel-top silhouette with a large central opening.",
+    "Brass outer frame and darker iron inner rim in the same positions.",
+    "Small corner fittings/fasteners at all four corners.",
+    "Transparent center opening with no added panels or ports."
+  ],
+  "avoid": [
+    "Do not add hinges, handles, labels, or extra compartments.",
+    "Do not turn the opening into a grate, window, or filled lid panel."
+  ],
+  "faces": {
+    "coppermine:block/storage/iron_brass_barrel_top": {
+      "part": "top",
+      "direction": "the entire top lid face, including its rim and corner fittings"
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "Whether the corner pieces are separate bolts or just reinforced corner blocks; keep them small and functional."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "ab41f0a64a61f219f2e0d37c34c3fc07509888c0b864dee1b5f9b697cbf76e6e",
+    "suggested_materials": [],
+    "generated": {
+      "family": "23e1e3d8a77796d09f8c1cee376379cdc5aad19d13283131117c67701db738ed",
+      "materials": "af7f3e94c4510ced2df916285a0a4ab7c962274141b91d48ff9462ecece47b03",
+      "identity": "a4d4463bb8b410a509fdc17eb2347b0ddb033d1cf89b819582abfa405e69fdb0",
+      "art_direction": "e82a158a2282730bccb34fc3f219f658b1b6c6daf34452f3fa5e094cb235fda8",
+      "preserve": "906d7b5b913465db1b1c6ab6e1e73aab3aef2fad6d45f6040e99d2afc27f24d0",
+      "avoid": "b80ac30c91be53d8b44297f23ae17ab23d5ced237a669b29b04d24fbc66ae6c7",
+      "faces": "e61c1f9eaa19ee2976c34bb73bf3023d6be825a622e1fca4abda5cc121a84f26",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "58e518adc9ff88980d6a29a57f745bba7850eca277e0483c92e61702fdca967d"
+    }
+  }
+}

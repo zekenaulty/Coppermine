@@ -1,0 +1,64 @@
+{
+  "asset": "minecraft:block/cyan_candle",
+  "name": "Cyan Candle",
+  "family": "architecture.lighting",
+  "materials": [
+    "wool",
+    "glass"
+  ],
+  "identity": "A small cyan candle: a slim wax column with a tiny wick on top, shown as a block with a separate unlit and lit texture plus a compact inventory icon. Its silhouette is a narrow upright cylinder with the wick centered at the crown.",
+  "art_direction": {
+    "composition": "Paint it as a simple wax candle with a clean vertical body and a tiny dark wick, keeping the block faces readable and the item icon as a single upright candle. The lit version should add a small flame only at the wick, without changing the candle’s shape.",
+    "palette": "Cool cyan and teal wax with deeper blue-green shadows, plus a small dark wick and a modest warm glow in the lit state. Keep the overall look bright and jewel-like, with soft tonal shifts rather than heavy patterning.",
+    "details": "The block sprite reads as one narrow candle body on each side face, a short top cap with the wick centered, and a small bottom base. The lit sprite keeps the same layout but shows a flame rising just above the wick, while the item icon shows a single standing candle with a pointed flame-like top.",
+    "character": "Neat, luminous, and slightly glassy in feel, like a refined workshop candle made for a clockwork altar or desk. The surfaces should feel smooth and deliberate, with subtle hand-painted variation rather than rough wax lumps.",
+    "wick": "Make the wick a tiny dark vertical accent at the top center, readable but understated.",
+    "flame": "For the lit texture, keep the flame small and self-contained, glowing from the wick rather than spilling beyond the candle shape."
+  },
+  "preserve": [
+    "A single slender candle body with a centered wick on top.",
+    "The lit and unlit textures must keep the same candle silhouette and orientation.",
+    "The item icon must clearly read as one cyan candle, front-on and upright."
+  ],
+  "avoid": [
+    "Adding a holder, plate, or wax drips that would change the object’s simple silhouette.",
+    "Adding extra flames, smoke, or glow outside the candle’s own shape."
+  ],
+  "faces": {
+    "minecraft:block/cyan_candle": {
+      "part": "candle body side",
+      "direction": "A narrow vertical wax column fills the face in cyan-teal tones, with the body extending almost the full height and a small darker base at the bottom edge."
+    },
+    "minecraft:block/cyan_candle_lit": {
+      "part": "candle body side",
+      "direction": "The same slim wax column returns with a slightly brighter cyan body and deeper teal shading, keeping the candle’s clean vertical form."
+    },
+    "minecraft:item/cyan_candle": {
+      "part": "inventory icon",
+      "direction": "A single upright cyan candle is shown front-on, with a compact rounded body, a small dark wick, and a neat flame-like point at the top."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "99f074971061f240761722bbf215c53d8f95f6cfe09295cb4d0744bd555dd942",
+    "suggested_materials": [
+      "wax"
+    ],
+    "generated": {
+      "family": "faea15d55113c772ecafd0c889197bb1807bd80f92c5ad60f5b08c57150801bf",
+      "materials": "6e49793b9d4a78b85633e037dbe95c45cb9a5bb79f16b4f674aa9297fa4c2120",
+      "identity": "810b916cc32d4a3681ea18b4648b19bd9fa263665b3de8d0b8896efb93eb4d3a",
+      "art_direction": "ba6f517d8ab3c2312a4f8256e047eabaa65a31ce63d209073276024255896517",
+      "preserve": "5a49f3c2641793c33cfbca231efeb737f62ef9105dc4cacd3ebb635f8e7f2268",
+      "avoid": "8885662a15c71e8a37621f415644c3cc5c05ed6ae74f02ffc97b934387371c74",
+      "faces": "be44a960a9edde0f624cb627d114e6309fe3d067711a6208a2097759ffeab8f3",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

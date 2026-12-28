@@ -1,0 +1,57 @@
+{
+  "asset": "minecraft:item/netherite_upgrade_smithing_template",
+  "name": "Smithing Template",
+  "family": "items.goods",
+  "materials": [
+    "paper",
+    "crystal"
+  ],
+  "identity": "A small smithing template card, shown front-on as a compact rectangular plate with a shallow notch at the bottom center. It reads as a Netherite upgrade template by the centered cyan inlay on a dark red-brown body.",
+  "art_direction": {
+    "composition": "Paint it as a flat inventory icon with a blocky, slightly tapered card silhouette and crisp cut corners implied by the outline. Keep the central emblem vertically centered and the lower notch clearly visible so the object stays instantly recognisable.",
+    "palette": "Deep oxblood and burgundy for the template body, with a vivid cyan-blue emblem and a few darker maroon edge shadows. Use restrained highlights and a small amount of softer rose-brown variation so the card feels hand-painted rather than flatly digital.",
+    "details": "The surface should feel like a sturdy patterned template plate, with the central cyan mark occupying most of the middle and tapering into a small cross-like form. Keep the emblem simple and emblematic, with no extra symbols, text, or added hardware.",
+    "character": "A ceremonial workshop pattern card with a cool, alchemical core set against a warm, utilitarian backing. It should feel precise, rare, and slightly mystical without becoming ornate.",
+    "rendering": "Use clean, straight-on icon framing with even lighting and dark local contours around the silhouette and central mark.",
+    "paint_treatment": "Let the body carry quiet tonal shifts across broad planes, while the cyan center gets the sharpest contrast and the cleanest edge highlights."
+  },
+  "preserve": [
+    "Rectangular template silhouette with a small bottom-center notch.",
+    "Centered cyan netherite-upgrade emblem.",
+    "Front-facing inventory icon with no added openings, handles, or moving parts."
+  ],
+  "avoid": [
+    "Any extra text, runes, or border decoration.",
+    "Metal fittings, holes, or layered paper folds not present in the sprite.",
+    "Perspective tilt or background scene."
+  ],
+  "faces": {
+    "minecraft:item/netherite_upgrade_smithing_template": {
+      "part": "main template body",
+      "direction": "A compact dark red-brown card with slightly irregular edges and a small centered notch cut out of the bottom edge, painted as a single flat object with subtle darker edge shading."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "573513d407ec3d1ebe07e3ed03c170e2ec4b4e682db78be818a996f48592a28e",
+    "suggested_materials": [
+      "lapis"
+    ],
+    "generated": {
+      "family": "8142ae713c28a08935652aaa62d5eb50946115cd67cc060f8a40bb7a3c0d728c",
+      "materials": "feea1048678278dcc8862188cda79885b5dfe97d30f7d2c8dc938b2af2df8e13",
+      "identity": "2516a6ffa30d83ae593bd6eee174b03a94db4b339134c38dabf2fe7a649c7a25",
+      "art_direction": "4d45a9be7f166fef722d26673c0753bc264de75e0d6dc496f8069ee2356c75e9",
+      "preserve": "881261f1e961546669c8468756236f74ff3bc7879a70d6cb4130f1d7830f5fe1",
+      "avoid": "71b032396c8d7e089511d9fe5cdafef6ccbcc9ea68cde1bb8c1dcc986bdee99f",
+      "faces": "e6fe9397eb4103098b1e2193a1144fe6c5e9d3f40ce8da0c7fac8ef7bf1a93df",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

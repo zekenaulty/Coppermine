@@ -1,0 +1,56 @@
+{
+  "asset": "create:block/sail/canvas_red",
+  "name": "Canvas Red",
+  "family": "architecture.cloth",
+  "materials": [
+    "wool"
+  ],
+  "identity": "A square red canvas sail panel for a Create windmill or sail assembly, read as a single stretched cloth sheet with no cutouts or extra hardware. It is shown front-on as one flat sprite that must stay a simple cloth surface with a subtle stitched or reinforced edge rhythm.",
+  "art_direction": {
+    "composition": "Paint it as a taut square sail with a broad, even red body and darker reinforced borders along the edges. Keep the center open and calm, with the impression of tension and slight fabric sag only through shading, not through added seams or fittings.",
+    "palette": "Deep canvas red with muted crimson shadows, a few warmer red highlights, and restrained brownish-dark edge shading. Let the color read dense and fabric-like rather than glossy or painted metal.",
+    "details": "Use fine woven fibres and soft cloth shading, with darker bands near the perimeter and small corner emphasis to suggest fastening points without drawing any separate hardware. The sprite should feel like a single cloth panel under even light, with no emblem, text, pattern repeat, or visible frame.",
+    "character": "Sturdy, utilitarian, and wind-worn, like an expedition sail dyed in a strong mineral red. It should feel handmade and practical rather than decorative.",
+    "edge_treatment": "Make the border slightly darker and more structured than the center, as if the cloth is hemmed and tensioned.",
+    "surface": "Keep the central field plain and broad, with only subtle textile variation and no repeating motif."
+  },
+  "preserve": [
+    "Square sail silhouette filling the full 16x16 sprite",
+    "Single uninterrupted cloth panel with no openings",
+    "Darker reinforced edge rhythm and corner emphasis",
+    "Front-on orthographic read with no perspective or background"
+  ],
+  "avoid": [
+    "Any poles, rigging, ropes, grommets, or frame parts",
+    "Emblems, stripes, lettering, or repeating decorative motifs",
+    "A glossy leather or metallic appearance",
+    "Visible holes, tears, or transparent areas"
+  ],
+  "faces": {
+    "create:block/sail/canvas_red": {
+      "part": "full sail panel",
+      "direction": "A square red cloth sheet covering the entire sprite, with a broad central field and darker reinforced borders around all four edges; it shows no opening or hardware."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "c20dbbe401f6e7521277b5d96eb55926e114361b90cc17c2a009a9e5eb5f9157",
+    "suggested_materials": [],
+    "generated": {
+      "family": "241630097185f43f9b116f6d3405095cbc80d5be595ddac1fa8448d392bc3266",
+      "materials": "3d3222707171738e85aacb6e316b1f413169d8937bf7e40250fd7884e9814d8e",
+      "identity": "135bdde6a9a26d2f3f47502a2a28d40a29307a982554a678f773c80ac487bbe2",
+      "art_direction": "342f0adf0f43397a449023780c2d82d547982b17c1d311be7033ada771032583",
+      "preserve": "3c3ae3c8d8fa1352e0bfc2f5e6b845b7d0a60c6b34d9e69bb09c3274aaba2795",
+      "avoid": "d04885dfbe62435d191b80e6b4bebe8ea7b82ccdbbb0a67880016f5b33e9f47a",
+      "faces": "d3ba35db8c1b17b0fad2d12b88a75e97b26259b5a0803b09bd86d92f72fe67ad",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

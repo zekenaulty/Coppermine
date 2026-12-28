@@ -1,0 +1,58 @@
+{
+  "asset": "coppermine:block/power/power_trim",
+  "name": "Power Trim",
+  "family": "machinery.coppermine",
+  "materials": [
+    "copper",
+    "brass"
+  ],
+  "identity": "A flat power trim plate for a Coppermine machine: a narrow border band with one broad lower panel, read as a mechanical trim piece rather than a full block. The band runs continuously around the piece, with the lower region filling the rest of the sprite.",
+  "art_direction": {
+    "composition": "Use a simple two-part layout: a warm gold top border strip and a larger lower field below it, both built from horizontal bands. Keep the forms perfectly flat and edge-to-edge, with the trim reading as a wrapped metal inset on all four sides.",
+    "palette": "Warm copper-gold with darker brass shadows and a thin deep red band through the middle for mechanical warmth. Keep the contrast bold but restrained, with bright raised edges and darker recesses.",
+    "details": "Paint the upper strip as a polished metallic lip with a slightly darker underside, and the lower panel as a broader set of parallel metal bands. The red middle bands should feel like an inset heat-tinted seam, not a separate opening or glowing part.",
+    "character": "Sturdy, utilitarian, and a little ornate, like a frontier power fitting dressed in warm workshop metals. It should feel engineered and disciplined, with crisp striping rather than decorative filigree.",
+    "surface_treatment": "Use heavy inked separations between the bands and soft hand-painted variation within each strip, so the trim reads as layered metal plates.",
+    "wear": "Add only light edge wear and subtle tonal shifts; keep the piece clean enough to read as a trim component, not a damaged block."
+  },
+  "preserve": [
+    "A continuous horizontal trim band across the upper edge.",
+    "A broad lower field occupying the rest of the texture.",
+    "The central red banding placed exactly as part of the banded metal layout.",
+    "A flat, straight-on sprite with no openings, fittings, or protruding hardware."
+  ],
+  "avoid": [
+    "Any holes, sockets, bolts, or moving parts.",
+    "Perspective, curvature, or a framed emblem look.",
+    "Text, symbols, or additional decorative markings."
+  ],
+  "faces": {
+    "coppermine:block/power/power_trim": {
+      "part": "part down",
+      "direction": "the broad lower panel beneath the top border; paint it as stacked horizontal metal bands with a warm gold body and a deep red seam through the middle"
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "Whether the red band represents heated metal, enamel inlay, or a painted stripe; keep it visually integrated either way."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "273e6ccc1967c23d874365a7a5b401014a638b0081ea2c4117ac9f2de0f43d25",
+    "suggested_materials": [],
+    "generated": {
+      "family": "da35141abd735555f698d6fca75fff7fe2615fcd730cae3d5114a3c84e6b8473",
+      "materials": "784a9b955385827f2d6db28443e524312c2a51a3cb2d2617641d26459af831f8",
+      "identity": "08a01c13d71c28874e7f50a3a24adbada4ef03d64bb7317aca6b033e1409164d",
+      "art_direction": "3c3dfd8cb6d2eda2f06b0e88388061fe2a92d50e35f2fa4aa26c2ce12137f5ec",
+      "preserve": "91c7bd212de103d47afaa13a5edcd86d92939399e63ebb1e021bef65b0cca837",
+      "avoid": "7e8207044e382a59320b3e22ffb14af296162fc7a242b1ce27ab16910f7dc226",
+      "faces": "fc998e06334a474e7ad0f81934c2d706d27ebcd4d29e8e3d1095a0256cf15748",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "a5b0ec5ae7de6dd43a158a3326b19d438587d506d13bbfd75bb3ddcff5183d10"
+    }
+  }
+}

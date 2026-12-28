@@ -1,0 +1,61 @@
+{
+  "asset": "minecraft:item/compass_10",
+  "name": "Compass 10",
+  "family": "items.goods",
+  "materials": [
+    "iron",
+    "stone",
+    "redstone"
+  ],
+  "identity": "A handheld compass seen as a round metal instrument with a dark outer rim, a lighter inner ring, and a central magnetic needle pointing toward the upper left. It reads as a single inventory icon with no extra fittings or text.",
+  "art_direction": {
+    "composition": "Keep the compact circular silhouette, the raised-looking rim, and the central needle and hub exactly where they are. The face should remain front-on and self-contained, with the needle as the only clear state cue.",
+    "palette": "Use a restrained charcoal and grey metal body with a bright red needle accent and a few pale silver highlights on worn edges. Keep the overall look muted and mechanical, with the red as the main point of contrast.",
+    "details": "Paint the body as a dark iron instrument with layered concentric rings, slightly stepped at the edge, and a small central pivot. Let the needle have a blunt triangular shape with a red leading half and a darker trailing half, with one or two tiny highlight pixels for polish.",
+    "character": "A compact, utilitarian navigator's compass from a clockwork world, practical and slightly worn rather than decorative. It should feel precise, sturdy, and easy to read at a glance.",
+    "surface_finish": "Use hard-edged comic contours and small metallic sheen on the rim, but keep the face mostly matte so the needle stays legible.",
+    "readability": "Preserve the clear directional cue of the needle and the two-ring construction, since players rely on that to recognize the compass state."
+  },
+  "preserve": [
+    "Circular compass silhouette with a dark outer body",
+    "Central needle angled toward the upper left",
+    "Light inner ring and darker outer casing",
+    "Small central pivot/hub",
+    "No extra ports, buttons, or labels"
+  ],
+  "avoid": [
+    "Adding a case hinge, chain, or hanging loop",
+    "Turning the face into a map display",
+    "Adding numbers, markings, or decorative filigree",
+    "Making the needle glow or look like a pointer dial beyond the original"
+  ],
+  "faces": {
+    "minecraft:item/compass_10": {
+      "part": "compass body",
+      "direction": "The sprite shows a round dark iron housing with a lighter grey inner ring and a stepped outer rim, all front-on and centered in the square."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "a4c265e216f230699ca20ca490eca84282bf98a78e0ef0b8bed4040efe66911a",
+    "suggested_materials": [
+      "darkened steel"
+    ],
+    "generated": {
+      "family": "8142ae713c28a08935652aaa62d5eb50946115cd67cc060f8a40bb7a3c0d728c",
+      "materials": "6654f63dceac7a925dadeaf5eab603f7344f5f95aaa42bdc1b24b155b6c4756a",
+      "identity": "b27c0b5f2c3b74eb580737c7dbdbe974119e582b1ab25ed0593d3bb97fcebc25",
+      "art_direction": "ca2abf2547321a437d82b1399aab2636b4c82422ddcc70b3b270730800dffa89",
+      "preserve": "fe3d65311a4cd6e0fb691750a08001f4313ab8dad5c3d9237f5f70364cd8d2d9",
+      "avoid": "385aa34ea8ff5f0a25e446e2f24f7c038367d1fa40a01d69564479de16dffb28",
+      "faces": "bdda34700c7419dd9f1c9454c04c04343030ad89aad8046b011413ba646959f6",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

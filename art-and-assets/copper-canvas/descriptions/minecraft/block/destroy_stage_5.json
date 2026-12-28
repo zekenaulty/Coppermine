@@ -1,0 +1,56 @@
+{
+  "asset": "minecraft:block/destroy_stage_5",
+  "name": "Destroy Stage 5",
+  "family": "effects.overlay",
+  "materials": [
+    "stone"
+  ],
+  "identity": "A translucent block-breaking crack overlay at destroy stage 5, shown as an abstract web of damage over empty space. The sprite is just the fracture marks themselves, with irregular gaps and no solid object, opening, or hardware.",
+  "art_direction": {
+    "composition": "Arrange a broken lattice of jagged crack lines and small fracture islands scattered across the square, leaving large open gaps of transparency between them. Keep the marks asymmetrical and clipped to the sprite edges, with the densest break around the center and a few branching shards reaching outward.",
+    "palette": "Use dark charcoal and deep slate-grey crack shapes with a few slightly lighter grey fracture facets, sitting against full transparency. The look should feel stark and readable, with no glow or decorative colour.",
+    "details": "Paint the cracks as chunky angular shards with tapered ends and small stepped offsets, like fractured stone caught in a damage overlay. Let the marks vary from thicker blocks to thin broken strokes so the stage reads as mid-damage without forming a full image.",
+    "character": "Harsh, utilitarian, and easy to read at a glance, like a technical damage marker rather than a decorative effect. It should feel broken and brittle, but still cleanly ordered for gameplay clarity.",
+    "opacity": "Keep the crack marks fully opaque while the surrounding space remains empty and see-through.",
+    "silhouette": "Preserve the loose square footprint of the overlay and avoid adding any border, icon, or background fill."
+  },
+  "preserve": [
+    "A single 16x16 transparent overlay sprite for block damage stage 5.",
+    "Jagged crack marks only, with no solid underlying object.",
+    "Irregular fracture clusters positioned around the center and extending toward the edges."
+  ],
+  "avoid": [
+    "Any portal, symbol, tool, or physical block form.",
+    "Smooth gradients, glow, text, frame, or scene elements.",
+    "Symmetry or a circular motif that would change the damage-stage reading."
+  ],
+  "faces": {
+    "minecraft:block/destroy_stage_5": {
+      "part": "damage cracks",
+      "direction": "A scattered web of jagged charcoal fracture marks, with thicker blocky breaks near the center and thinner offshoots toward the edges; the rest is transparent empty space."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "177e4d817b1cc2fa8f320943349b1d38cddfa392c4d5c597f949f5d0674d2448",
+    "suggested_materials": [
+      "charcoal"
+    ],
+    "generated": {
+      "family": "cdf8029dbf584b6200a824c8edf254fcf0668eb1da350fb4df05a9d22d11487d",
+      "materials": "055ef6a5030cff1d5ab2e6a20bebad1cbc2e59179318e9d5b78d9f1140ac1360",
+      "identity": "fbc136528912a4d07c34a0841529262193d3619024b7f8efc4e8dda0662c7f49",
+      "art_direction": "b2474747f13d99ae14784418c5721b5059d67aa29fbe1ce035fd6fa5b8a133ce",
+      "preserve": "8b9f1c5021a701e76c5f15243effe349a646a605d334369b3af3098802cf6a04",
+      "avoid": "e16ca324b2bf7b0575eb94e01c24856354b21abcdc71e75f4a0c8d412ab0f14f",
+      "faces": "87c6717f49a07e3f614ef8638713c6e553c8f207b9200ae72504dd7c09a61964",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

@@ -1,0 +1,64 @@
+{
+  "asset": "create:block/stock_ticker",
+  "name": "Stock Ticker",
+  "family": "machinery.create",
+  "materials": [
+    "andesite_alloy",
+    "stained_timber",
+    "brass",
+    "iron"
+  ],
+  "identity": "A compact stock ticker module for a Create machine, built as a small framed block with a front display and a wood-trimmed lower housing. It reads as a mechanical readout unit rather than a container, with no extra openings beyond the display and panel divisions already shown.",
+  "art_direction": {
+    "composition": "A square, front-facing machine face with a grey alloy frame around a darker central panel, plus slimmer mechanical strips and fittings packed along the edges. The silhouette stays blocky and tidy, with the decorative hardware concentrated near the upper and side margins and a simpler lower section.",
+    "palette": "Muted grey-green alloy, dark brown timber, subdued iron, and small brass accents. Keep the contrast crisp but restrained, with warm wood and metal highlights against the cooler frame.",
+    "details": "Paint the central readout area as a sober mechanical panel with layered bars, narrow trims, and inset segments, all aligned to the sprite’s rectangular regions. Give the wood a lightly worn, vertical grain and the metal a brushed, utilitarian finish with small chamfers and edge wear.",
+    "character": "Precise, industrial, and slightly ornate, like a stock indicator mounted into a workshop control panel. It should feel engineered and readable at a glance, with a little polished brass emphasis but no flourish that would distract from the machine form.",
+    "surface_treatment": "Use dark contact shading where the frame overlaps the inset parts, and keep the largest planes calm so the icon stays legible at small size.",
+    "accents": "Let the brass details read as slim indicators or trim pieces rather than bright jewelry, with only modest gleam on the most exposed edges."
+  },
+  "preserve": [
+    "Square machine icon with a central framed display and distinct upper and lower sections.",
+    "Grey outer frame, darker inner panel, and wood-toned lower face remain in the same positions.",
+    "Small edge fittings and narrow mechanical strips stay where the original places them.",
+    "No new ports, holes, handles, text, or extra components."
+  ],
+  "avoid": [
+    "Do not turn the central panel into a window, screen, or glass opening.",
+    "Do not add gauges, dials, pipes, or moving arms that are not present in the sprite."
+  ],
+  "faces": {
+    "create:block/stock_ticker": {
+      "part": "upper display assembly",
+      "direction": "A grey framed top section with a darker inset center, slim side hardware, and a small brass-toned accent near the upper edge. It should look like layered machine plates and trim, not a doorway or window."
+    }
+  },
+  "shared": [
+    "create:block/andesite_casing"
+  ],
+  "uncertain": [
+    "Some tiny edge pixels may read as brass trim versus iron hardware; keep those accents minimal and tidy.",
+    "The shared casing texture suggests the block mounts into an andesite frame, but the stock ticker sprite itself should still be treated as its own inset machine face."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "a40c09a8271256beabf789c5b16524cba324377eb08ef758af84def268b3ac04",
+    "suggested_materials": [
+      "darkened brass"
+    ],
+    "generated": {
+      "family": "61fc734af76956d332587ffa16d1e4a9541cfec0fa2f5eff9505e5b03370f584",
+      "materials": "a70f1fb40b28adbcc17a7b2df35ed5c01180412c9cffbd9a39846d5f52ce0313",
+      "identity": "f52e1a82f210e7d1fc357b0bc0eaf6f0f8e83abdde2f9d3624eeac0e11462879",
+      "art_direction": "777dd5d489d5456bb0fd3b6f89a1556f2bd6ae39972a19c562aa78dcaacc1585",
+      "preserve": "f25d25ea485156dc2e3c4ea53594793dccdc06379bf03c126781fdea1a6b4b4d",
+      "avoid": "db3cc5ef0552f303d1829fcb064545ef7c1415e21853f22d7c6fe87c8bbbf456",
+      "faces": "e8d7dbfe53df95e4420dd73d862261d2a33bff450b94185b15f0148d74a0d77a",
+      "shared": "15b3bdf2d1efd77250d964b0aefeb340fae60ffd1875984cc6a74d1df2e0b0ca",
+      "uncertain": "a5b3295b2105a5bf34f3091a385fb20892b87b2961c729ad49e0afcd578d64b4"
+    }
+  }
+}
