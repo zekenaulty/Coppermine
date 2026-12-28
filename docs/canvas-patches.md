@@ -44,3 +44,6 @@ The tool checks affected PNGs and animation geometry, frame indices and timing. 
 motion and the wrap between loops in game. For separate client QA, try the
 patched ZIP alone, then the overlay above the untouched baseline. Restore the baseline alone
 and reload to check rollback. Record texture processing, archive work and reload time separately.
+
+[The 64× handoff](evidence/504-incremental/) has the two-build recipe, exact patch commands,
+before and after views, matched rollback and independent camera check.

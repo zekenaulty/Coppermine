@@ -110,6 +110,24 @@ Read the selected file's opening instructions for arguments and initial state. T
 | [scenarios/waterline.py](scenarios/waterline.py) · #579 | Run it in the pack scene's world with the Fusion waterline probe or accent pack; `--build` places a cobblestone bank 23 blocks long at x 376 to 398, with a pool along 15 of them, an inner corner and a pillar in the pool. It shoots the bank, the waterline, the corner and a run along the bank: dry, at one and two blocks of still water, drained, with flowing water, and with waterlogged slabs. Compare the markers or accent against the dry ends and the return wall's dry back. |
 | [scenarios/grass_field.py](scenarios/grass_field.py) · #504 | Run it in a superflat world of a disposable client. Spectator at noon, HUD hidden. Compare the down and low frames to see whether a grass top moves and how the field reads. |
 | [scenarios/villager_lineup.py](scenarios/villager_lineup.py) · #504 | Run it in the pack scene's world; `--build` places the lit stage and summons the line-up. Compare painted villager and zombie villager skins by biome, profession and level. |
+| [scenarios/one_block.py](scenarios/one_block.py) · #504 | Inspect a single placed, framed and held item in a fresh disposable world. Supply `--block`, optionally `--item`. The enlarged view uses `--zoom` as the display scale. |
+| [scenarios/animated_pilot.py](scenarios/animated_pilot.py) · #504 | Capture the portal and kelp tank at two times. Use a separate live playback review to judge motion. |
+| [scenarios/animated.py](scenarios/animated.py) · #504 | Sample the animation gallery twice per view. A pair of stills cannot establish loop timing. |
+| [scenarios/armour.py](scenarios/armour.py) · #504 | Compare equipment on armour stands and a husk. Use `--build` once in the disposable fixture. |
+| [scenarios/grained_armour.py](scenarios/grained_armour.py) · #504 | Inspect painted material grain on worn armour. |
+| [scenarios/banner_cloth.py](scenarios/banner_cloth.py) · #504 | Compare dyed and patterned banners over their painted fabric. |
+| [scenarios/boat_planks.py](scenarios/boat_planks.py) · #504 | Check plank direction across the boat and chest boat rows. |
+| [scenarios/candles.py](scenarios/candles.py) · #504 | Compare lit and unlit wicks with the particle effects. |
+| [scenarios/cloths_pipes.py](scenarios/cloths_pipes.py) · #504 | Check Create tablecloths and the open end of a fluid pipe. |
+| [scenarios/create_screens.py](scenarios/create_screens.py) · #504 | Inspect each Create screen in the interface pilot. |
+| [scenarios/creatures.py](scenarios/creatures.py) · #504 | Compare the Coppermine creature lineup and its shared materials. |
+| [scenarios/environment.py](scenarios/environment.py) · #504 | Inspect sky and environmental details, including the sun, moon and beacon beam. |
+| [scenarios/fires.py](scenarios/fires.py) · #504 | Compare regular fire and its recoloured soul fire variant. |
+| [scenarios/minecarts.py](scenarios/minecarts.py) · #504 | Inspect the daylight rail lineup, including specialized minecarts. |
+| [scenarios/potion_tanks.py](scenarios/potion_tanks.py) · #504 | Compare tinted potion tanks against water and milk. |
+| [scenarios/propagules.py](scenarios/propagules.py) · #504 | Inspect all five hanging propagule ages beneath the leaves. |
+| [scenarios/sheets.py](scenarios/sheets.py) · #504 | Check the repaired turtle egg, sea pickle and bamboo layouts on their models. |
+| [scenarios/shields.py](scenarios/shields.py) · #504 | Inspect shields and the armour stands carrying them. |
 | [scenarios/pack_gallery.py](scenarios/pack_gallery.py) · #504 | Pass catalogue plans from `art-and-assets/copper-canvas/plans/full/`. It builds the rows in the current world (`--no-build` reuses them) and photographs a page at a time. Compare against the plan's list. |
 | [scenarios/interface_shots.py](scenarios/interface_shots.py) · #504 | Joins the most recent world in Survival. It shoots the HUD, inventory, a burning furnace and a chest. Compare the pack's interface against the game's. |
 | [scenarios/screen_gallery.py](scenarios/screen_gallery.py) · #504 | Joins the most recent world in Survival and opens each vanilla screen block in front of the player, then a villager's trades, the recipe book and the options. Use a fresh disposable world. Inventory, effects and XP can change. |
