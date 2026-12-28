@@ -60,6 +60,10 @@ def stored_chunks(world):
     for path in sorted(world.rglob("r.*.*.mca")):
         if path.parent.name not in ("region", "entities"):
             continue
+        # Minecraft also creates zero-byte files for probed, unallocated regions.
+        if path.stat().st_size == 0:
+            continue
+        require(path.stat().st_size >= 8192, f"truncated region {path}")
         _, rx, rz = path.stem.split(".")
         with path.open("rb") as f:
             header = f.read(4096)
