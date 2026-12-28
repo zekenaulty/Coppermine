@@ -1,0 +1,815 @@
+{
+  "39,-59,35": {
+    "state": "minecraft:chest[facing=north,type=left,waterlogged=false]",
+    "data": {
+      "Items": [],
+      "id": "minecraft:chest"
+    }
+  },
+  "40,-59,35": {
+    "state": "minecraft:chest[facing=north,type=right,waterlogged=false]",
+    "data": {
+      "Items": [],
+      "id": "minecraft:chest"
+    }
+  },
+  "39,-59,37": {
+    "state": "minecraft:chest[facing=north,type=left,waterlogged=false]",
+    "data": {
+      "Items": [
+        {
+          "count": 64,
+          "Slot": 0,
+          "id": "minecraft:copper_ingot"
+        },
+        {
+          "count": 64,
+          "Slot": 1,
+          "id": "minecraft:copper_ingot"
+        },
+        {
+          "count": 64,
+          "Slot": 2,
+          "id": "minecraft:copper_ingot"
+        },
+        {
+          "count": 64,
+          "Slot": 3,
+          "id": "minecraft:copper_ingot"
+        },
+        {
+          "count": 64,
+          "Slot": 4,
+          "id": "minecraft:copper_ingot"
+        },
+        {
+          "count": 64,
+          "Slot": 5,
+          "id": "minecraft:copper_ingot"
+        },
+        {
+          "count": 64,
+          "Slot": 6,
+          "id": "minecraft:copper_ingot"
+        },
+        {
+          "count": 64,
+          "Slot": 7,
+          "id": "minecraft:copper_ingot"
+        },
+        {
+          "count": 64,
+          "Slot": 8,
+          "id": "minecraft:copper_ingot"
+        },
+        {
+          "count": 64,
+          "Slot": 9,
+          "id": "minecraft:copper_ingot"
+        },
+        {
+          "count": 64,
+          "Slot": 10,
+          "id": "minecraft:copper_ingot"
+        },
+        {
+          "count": 64,
+          "Slot": 11,
+          "id": "minecraft:copper_ingot"
+        },
+        {
+          "count": 64,
+          "Slot": 12,
+          "id": "minecraft:copper_ingot"
+        },
+        {
+          "count": 64,
+          "Slot": 13,
+          "id": "minecraft:copper_ingot"
+        },
+        {
+          "count": 64,
+          "Slot": 14,
+          "id": "minecraft:copper_ingot"
+        },
+        {
+          "count": 64,
+          "Slot": 15,
+          "id": "minecraft:copper_ingot"
+        },
+        {
+          "count": 64,
+          "Slot": 16,
+          "id": "minecraft:copper_ingot"
+        },
+        {
+          "count": 64,
+          "Slot": 17,
+          "id": "minecraft:copper_ingot"
+        },
+        {
+          "count": 64,
+          "Slot": 18,
+          "id": "minecraft:copper_ingot"
+        },
+        {
+          "count": 64,
+          "Slot": 19,
+          "id": "minecraft:copper_ingot"
+        },
+        {
+          "count": 64,
+          "Slot": 20,
+          "id": "minecraft:copper_ingot"
+        },
+        {
+          "count": 64,
+          "Slot": 21,
+          "id": "minecraft:copper_ingot"
+        },
+        {
+          "count": 64,
+          "Slot": 22,
+          "id": "minecraft:copper_ingot"
+        }
+      ],
+      "id": "minecraft:chest"
+    }
+  },
+  "40,-59,36": {
+    "state": "coppermine:copperline_conduit[down_link=none,east_link=conduit,north_link=extract,south_link=extract,transparent=false,up_link=none,west_link=none]",
+    "data": {
+      "Domains": [
+        "heat",
+        "item",
+        "energy",
+        "fluid",
+        "redstone"
+      ],
+      "Speed": 0.0,
+      "NeedsSpeedUpdate": 1,
+      "Ports": {
+        "item": {
+          "south": {
+            "InsertChannel": 2,
+            "Extract": 0,
+            "Insert": 1
+          },
+          "north": {
+            "Speed": 7,
+            "ExtractChannel": 4,
+            "RoundRobin": 0,
+            "Extract": 1,
+            "Insert": 0
+          }
+        }
+      },
+      "id": "coppermine:copperline_conduit",
+      "BlockFaces": [
+        {
+          "InsertFilter": {
+            "Items": [
+              {
+                "count": 1,
+                "Slot": 0,
+                "id": "minecraft:copper_ingot"
+              }
+            ]
+          },
+          "Speed": 3,
+          "ExtractChannel": 11,
+          "Target": "up",
+          "Priority": 7,
+          "InsertChannel": 4,
+          "Extract": 1,
+          "Rule": 3,
+          "Insert": 1,
+          "Domain": "item",
+          "Arm": "south"
+        }
+      ]
+    }
+  },
+  "41,-59,36": {
+    "state": "coppermine:copperline_conduit[down_link=none,east_link=conduit,north_link=none,south_link=none,transparent=false,up_link=none,west_link=conduit]",
+    "data": {
+      "Domains": [
+        "heat",
+        "item",
+        "energy",
+        "fluid",
+        "redstone"
+      ],
+      "Speed": 0.0,
+      "NeedsSpeedUpdate": 1,
+      "Ports": {},
+      "id": "coppermine:copperline_conduit"
+    }
+  },
+  "40,-59,37": {
+    "state": "minecraft:chest[facing=north,type=right,waterlogged=false]",
+    "data": {
+      "Items": [
+        {
+          "count": 64,
+          "Slot": 0,
+          "id": "minecraft:copper_ingot"
+        },
+        {
+          "count": 64,
+          "Slot": 1,
+          "id": "minecraft:copper_ingot"
+        },
+        {
+          "count": 64,
+          "Slot": 2,
+          "id": "minecraft:copper_ingot"
+        },
+        {
+          "count": 64,
+          "Slot": 3,
+          "id": "minecraft:copper_ingot"
+        },
+        {
+          "count": 64,
+          "Slot": 4,
+          "id": "minecraft:copper_ingot"
+        },
+        {
+          "count": 64,
+          "Slot": 5,
+          "id": "minecraft:copper_ingot"
+        },
+        {
+          "count": 64,
+          "Slot": 6,
+          "id": "minecraft:copper_ingot"
+        },
+        {
+          "count": 64,
+          "Slot": 7,
+          "id": "minecraft:copper_ingot"
+        },
+        {
+          "count": 64,
+          "Slot": 8,
+          "id": "minecraft:copper_ingot"
+        },
+        {
+          "count": 64,
+          "Slot": 9,
+          "id": "minecraft:copper_ingot"
+        },
+        {
+          "count": 64,
+          "Slot": 10,
+          "id": "minecraft:copper_ingot"
+        },
+        {
+          "count": 64,
+          "Slot": 11,
+          "id": "minecraft:copper_ingot"
+        },
+        {
+          "count": 64,
+          "Slot": 12,
+          "id": "minecraft:copper_ingot"
+        },
+        {
+          "count": 64,
+          "Slot": 13,
+          "id": "minecraft:copper_ingot"
+        },
+        {
+          "count": 64,
+          "Slot": 14,
+          "id": "minecraft:copper_ingot"
+        },
+        {
+          "count": 64,
+          "Slot": 15,
+          "id": "minecraft:copper_ingot"
+        },
+        {
+          "count": 64,
+          "Slot": 16,
+          "id": "minecraft:copper_ingot"
+        },
+        {
+          "count": 64,
+          "Slot": 17,
+          "id": "minecraft:copper_ingot"
+        },
+        {
+          "count": 64,
+          "Slot": 18,
+          "id": "minecraft:copper_ingot"
+        },
+        {
+          "count": 64,
+          "Slot": 19,
+          "id": "minecraft:copper_ingot"
+        },
+        {
+          "count": 64,
+          "Slot": 20,
+          "id": "minecraft:copper_ingot"
+        },
+        {
+          "count": 64,
+          "Slot": 21,
+          "id": "minecraft:copper_ingot"
+        },
+        {
+          "count": 64,
+          "Slot": 22,
+          "id": "minecraft:copper_ingot"
+        },
+        {
+          "count": 64,
+          "Slot": 23,
+          "id": "minecraft:copper_ingot"
+        },
+        {
+          "count": 64,
+          "Slot": 24,
+          "id": "minecraft:copper_ingot"
+        },
+        {
+          "count": 64,
+          "Slot": 25,
+          "id": "minecraft:copper_ingot"
+        },
+        {
+          "count": 64,
+          "Slot": 26,
+          "id": "minecraft:copper_ingot"
+        }
+      ],
+      "id": "minecraft:chest"
+    }
+  },
+  "42,-59,36": {
+    "state": "coppermine:copperline_conduit[down_link=none,east_link=conduit,north_link=none,south_link=none,transparent=false,up_link=none,west_link=conduit]",
+    "data": {
+      "Domains": [
+        "heat",
+        "item",
+        "energy",
+        "fluid",
+        "redstone"
+      ],
+      "Speed": 0.0,
+      "NeedsSpeedUpdate": 1,
+      "Ports": {},
+      "id": "coppermine:copperline_conduit"
+    }
+  },
+  "43,-59,36": {
+    "state": "coppermine:copperline_conduit[down_link=none,east_link=conduit,north_link=none,south_link=none,transparent=false,up_link=none,west_link=conduit]",
+    "data": {
+      "Domains": [
+        "heat",
+        "item",
+        "energy",
+        "fluid",
+        "redstone"
+      ],
+      "Speed": 0.0,
+      "NeedsSpeedUpdate": 1,
+      "Ports": {},
+      "id": "coppermine:copperline_conduit"
+    }
+  },
+  "44,-59,36": {
+    "state": "coppermine:copperline_conduit[down_link=none,east_link=conduit,north_link=none,south_link=none,transparent=false,up_link=none,west_link=conduit]",
+    "data": {
+      "Domains": [
+        "heat",
+        "item",
+        "energy",
+        "fluid",
+        "redstone"
+      ],
+      "Speed": 0.0,
+      "NeedsSpeedUpdate": 1,
+      "Ports": {},
+      "id": "coppermine:copperline_conduit"
+    }
+  },
+  "40,-59,40": {
+    "state": "coppermine:project_table[facing=south]",
+    "data": {
+      "Items": [],
+      "id": "coppermine:project_table"
+    }
+  },
+  "41,-59,40": {
+    "state": "coppermine:copperline_conduit[down_link=none,east_link=conduit,north_link=none,south_link=none,transparent=false,up_link=none,west_link=insert]",
+    "data": {
+      "Domains": [
+        "heat",
+        "item",
+        "energy",
+        "fluid",
+        "redstone"
+      ],
+      "Speed": 0.0,
+      "NeedsSpeedUpdate": 1,
+      "Ports": {
+        "item": {
+          "west": {
+            "InsertChannel": 12,
+            "Extract": 0,
+            "Insert": 1
+          }
+        }
+      },
+      "id": "coppermine:copperline_conduit"
+    }
+  },
+  "45,-59,36": {
+    "state": "coppermine:copperline_conduit[down_link=none,east_link=conduit,north_link=none,south_link=none,transparent=false,up_link=none,west_link=conduit]",
+    "data": {
+      "Domains": [
+        "heat",
+        "item",
+        "energy",
+        "fluid",
+        "redstone"
+      ],
+      "Speed": 0.0,
+      "NeedsSpeedUpdate": 1,
+      "Ports": {},
+      "id": "coppermine:copperline_conduit"
+    }
+  },
+  "42,-59,40": {
+    "state": "coppermine:copperline_conduit[down_link=none,east_link=conduit,north_link=none,south_link=none,transparent=false,up_link=none,west_link=conduit]",
+    "data": {
+      "Domains": [
+        "heat",
+        "item",
+        "energy",
+        "fluid",
+        "redstone"
+      ],
+      "Speed": 0.0,
+      "NeedsSpeedUpdate": 1,
+      "Ports": {},
+      "id": "coppermine:copperline_conduit"
+    }
+  },
+  "46,-59,36": {
+    "state": "coppermine:copperline_conduit[down_link=none,east_link=conduit,north_link=none,south_link=none,transparent=false,up_link=none,west_link=conduit]",
+    "data": {
+      "Domains": [
+        "heat",
+        "item",
+        "energy",
+        "fluid",
+        "redstone"
+      ],
+      "Speed": 0.0,
+      "NeedsSpeedUpdate": 1,
+      "Ports": {},
+      "id": "coppermine:copperline_conduit"
+    }
+  },
+  "47,-59,36": {
+    "state": "coppermine:copperline_conduit[down_link=none,east_link=conduit,north_link=none,south_link=none,transparent=false,up_link=none,west_link=conduit]",
+    "data": {
+      "Domains": [
+        "heat",
+        "item",
+        "energy",
+        "fluid",
+        "redstone"
+      ],
+      "Speed": 0.0,
+      "NeedsSpeedUpdate": 1,
+      "Ports": {},
+      "id": "coppermine:copperline_conduit"
+    }
+  },
+  "43,-59,40": {
+    "state": "coppermine:copperline_conduit[down_link=none,east_link=conduit,north_link=none,south_link=none,transparent=false,up_link=none,west_link=conduit]",
+    "data": {
+      "Domains": [
+        "heat",
+        "item",
+        "energy",
+        "fluid",
+        "redstone"
+      ],
+      "Speed": 0.0,
+      "NeedsSpeedUpdate": 1,
+      "Ports": {},
+      "id": "coppermine:copperline_conduit"
+    }
+  },
+  "44,-59,40": {
+    "state": "coppermine:copperline_conduit[down_link=none,east_link=conduit,north_link=none,south_link=none,transparent=false,up_link=none,west_link=conduit]",
+    "data": {
+      "Domains": [
+        "heat",
+        "item",
+        "energy",
+        "fluid",
+        "redstone"
+      ],
+      "Speed": 0.0,
+      "NeedsSpeedUpdate": 1,
+      "Ports": {},
+      "id": "coppermine:copperline_conduit"
+    }
+  },
+  "45,-59,40": {
+    "state": "coppermine:copperline_conduit[down_link=none,east_link=conduit,north_link=none,south_link=none,transparent=false,up_link=none,west_link=conduit]",
+    "data": {
+      "Domains": [
+        "heat",
+        "item",
+        "energy",
+        "fluid",
+        "redstone"
+      ],
+      "Speed": 0.0,
+      "NeedsSpeedUpdate": 1,
+      "Ports": {},
+      "id": "coppermine:copperline_conduit"
+    }
+  },
+  "46,-59,40": {
+    "state": "coppermine:copperline_conduit[down_link=none,east_link=conduit,north_link=none,south_link=none,transparent=false,up_link=none,west_link=conduit]",
+    "data": {
+      "Domains": [
+        "heat",
+        "item",
+        "energy",
+        "fluid",
+        "redstone"
+      ],
+      "Speed": 0.0,
+      "NeedsSpeedUpdate": 1,
+      "Ports": {},
+      "id": "coppermine:copperline_conduit"
+    }
+  },
+  "47,-59,40": {
+    "state": "coppermine:copperline_conduit[down_link=none,east_link=conduit,north_link=none,south_link=none,transparent=false,up_link=none,west_link=conduit]",
+    "data": {
+      "Domains": [
+        "heat",
+        "item",
+        "energy",
+        "fluid",
+        "redstone"
+      ],
+      "Speed": 0.0,
+      "NeedsSpeedUpdate": 1,
+      "Ports": {},
+      "id": "coppermine:copperline_conduit"
+    }
+  },
+  "48,-59,36": {
+    "state": "coppermine:copperline_conduit[down_link=none,east_link=conduit,north_link=none,south_link=none,transparent=false,up_link=none,west_link=conduit]",
+    "data": {
+      "Domains": [
+        "heat",
+        "item",
+        "energy",
+        "fluid",
+        "redstone"
+      ],
+      "Speed": 0.0,
+      "NeedsSpeedUpdate": 1,
+      "Ports": {},
+      "id": "coppermine:copperline_conduit"
+    }
+  },
+  "49,-59,36": {
+    "state": "coppermine:copperline_conduit[down_link=none,east_link=conduit,north_link=none,south_link=none,transparent=false,up_link=none,west_link=conduit]",
+    "data": {
+      "Domains": [
+        "heat",
+        "item",
+        "energy",
+        "fluid",
+        "redstone"
+      ],
+      "Speed": 0.0,
+      "NeedsSpeedUpdate": 1,
+      "Ports": {},
+      "id": "coppermine:copperline_conduit"
+    }
+  },
+  "50,-59,36": {
+    "state": "coppermine:copperline_conduit[down_link=none,east_link=conduit,north_link=none,south_link=none,transparent=false,up_link=none,west_link=conduit]",
+    "data": {
+      "Domains": [
+        "heat",
+        "item",
+        "energy",
+        "fluid",
+        "redstone"
+      ],
+      "Speed": 0.0,
+      "NeedsSpeedUpdate": 1,
+      "Ports": {},
+      "id": "coppermine:copperline_conduit"
+    }
+  },
+  "51,-59,36": {
+    "state": "coppermine:copperline_conduit[down_link=none,east_link=conduit,north_link=none,south_link=none,transparent=false,up_link=none,west_link=conduit]",
+    "data": {
+      "Domains": [
+        "heat",
+        "item",
+        "energy",
+        "fluid",
+        "redstone"
+      ],
+      "Speed": 0.0,
+      "NeedsSpeedUpdate": 1,
+      "Ports": {},
+      "id": "coppermine:copperline_conduit"
+    }
+  },
+  "52,-59,36": {
+    "state": "coppermine:copperline_conduit[down_link=none,east_link=conduit,north_link=none,south_link=none,transparent=false,up_link=none,west_link=conduit]",
+    "data": {
+      "Domains": [
+        "heat",
+        "item",
+        "energy",
+        "fluid",
+        "redstone"
+      ],
+      "Speed": 0.0,
+      "NeedsSpeedUpdate": 1,
+      "Ports": {},
+      "id": "coppermine:copperline_conduit"
+    }
+  },
+  "48,-59,40": {
+    "state": "coppermine:copperline_conduit[down_link=none,east_link=conduit,north_link=none,south_link=none,transparent=false,up_link=none,west_link=conduit]",
+    "data": {
+      "Domains": [
+        "heat",
+        "item",
+        "energy",
+        "fluid",
+        "redstone"
+      ],
+      "Speed": 0.0,
+      "NeedsSpeedUpdate": 1,
+      "Ports": {},
+      "id": "coppermine:copperline_conduit"
+    }
+  },
+  "49,-59,40": {
+    "state": "coppermine:copperline_conduit[down_link=none,east_link=conduit,north_link=none,south_link=none,transparent=false,up_link=none,west_link=conduit]",
+    "data": {
+      "Domains": [
+        "heat",
+        "item",
+        "energy",
+        "fluid",
+        "redstone"
+      ],
+      "Speed": 0.0,
+      "NeedsSpeedUpdate": 1,
+      "Ports": {},
+      "id": "coppermine:copperline_conduit"
+    }
+  },
+  "53,-59,36": {
+    "state": "coppermine:copperline_conduit[down_link=none,east_link=none,north_link=none,south_link=conduit,transparent=false,up_link=none,west_link=conduit]",
+    "data": {
+      "Domains": [
+        "heat",
+        "item",
+        "energy",
+        "fluid",
+        "redstone"
+      ],
+      "Speed": 0.0,
+      "NeedsSpeedUpdate": 1,
+      "Ports": {},
+      "id": "coppermine:copperline_conduit"
+    }
+  },
+  "50,-59,40": {
+    "state": "coppermine:copperline_conduit[down_link=none,east_link=conduit,north_link=none,south_link=none,transparent=false,up_link=none,west_link=conduit]",
+    "data": {
+      "Domains": [
+        "heat",
+        "item",
+        "energy",
+        "fluid",
+        "redstone"
+      ],
+      "Speed": 0.0,
+      "NeedsSpeedUpdate": 1,
+      "Ports": {},
+      "id": "coppermine:copperline_conduit"
+    }
+  },
+  "53,-59,37": {
+    "state": "coppermine:copperline_conduit[down_link=none,east_link=none,north_link=conduit,south_link=conduit,transparent=false,up_link=none,west_link=none]",
+    "data": {
+      "Domains": [
+        "heat",
+        "item",
+        "energy",
+        "fluid",
+        "redstone"
+      ],
+      "Speed": 0.0,
+      "NeedsSpeedUpdate": 1,
+      "Ports": {},
+      "id": "coppermine:copperline_conduit"
+    }
+  },
+  "51,-59,40": {
+    "state": "coppermine:copperline_conduit[down_link=none,east_link=conduit,north_link=none,south_link=none,transparent=false,up_link=none,west_link=conduit]",
+    "data": {
+      "Domains": [
+        "heat",
+        "item",
+        "energy",
+        "fluid",
+        "redstone"
+      ],
+      "Speed": 0.0,
+      "NeedsSpeedUpdate": 1,
+      "Ports": {},
+      "id": "coppermine:copperline_conduit"
+    }
+  },
+  "53,-59,38": {
+    "state": "coppermine:copperline_conduit[down_link=none,east_link=none,north_link=conduit,south_link=conduit,transparent=false,up_link=none,west_link=none]",
+    "data": {
+      "Domains": [
+        "heat",
+        "item",
+        "energy",
+        "fluid",
+        "redstone"
+      ],
+      "Speed": 0.0,
+      "NeedsSpeedUpdate": 1,
+      "Ports": {},
+      "id": "coppermine:copperline_conduit"
+    }
+  },
+  "53,-59,39": {
+    "state": "coppermine:copperline_conduit[down_link=none,east_link=none,north_link=conduit,south_link=conduit,transparent=false,up_link=none,west_link=none]",
+    "data": {
+      "Domains": [
+        "heat",
+        "item",
+        "energy",
+        "fluid",
+        "redstone"
+      ],
+      "Speed": 0.0,
+      "NeedsSpeedUpdate": 1,
+      "Ports": {},
+      "id": "coppermine:copperline_conduit"
+    }
+  },
+  "52,-59,40": {
+    "state": "coppermine:copperline_conduit[down_link=none,east_link=conduit,north_link=none,south_link=none,transparent=false,up_link=none,west_link=conduit]",
+    "data": {
+      "Domains": [
+        "heat",
+        "item",
+        "energy",
+        "fluid",
+        "redstone"
+      ],
+      "Speed": 0.0,
+      "NeedsSpeedUpdate": 1,
+      "Ports": {},
+      "id": "coppermine:copperline_conduit"
+    }
+  },
+  "53,-59,40": {
+    "state": "coppermine:copperline_conduit[down_link=none,east_link=none,north_link=conduit,south_link=none,transparent=false,up_link=none,west_link=conduit]",
+    "data": {
+      "Domains": [
+        "heat",
+        "item",
+        "energy",
+        "fluid",
+        "redstone"
+      ],
+      "Speed": 0.0,
+      "NeedsSpeedUpdate": 1,
+      "Ports": {},
+      "id": "coppermine:copperline_conduit"
+    }
+  }
+}

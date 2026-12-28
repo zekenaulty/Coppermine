@@ -1,0 +1,346 @@
+{
+  "phaseMod5": 3,
+  "before": {
+    "exit": "{item: {west: {InsertChannel: 12b, Extract: 0b, Insert: 1b}}}",
+    "ports": "{item: {south: {InsertChannel: 2b, Extract: 0b, Insert: 1b}, north: {Speed: 7b, ExtractChannel: 4b, RoundRobin: 0b, Extract: 1b, Insert: 0b}}}",
+    "rules": "[{InsertFilter: {Items: [{count: 1, Slot: 0b, id: \"minecraft:copper_ingot\"}]}, Speed: 3b, ExtractChannel: 11b, Target: \"up\", Priority: 7, InsertChannel: 3b, Extract: 1b, Rule: 3, Insert: 1b, Domain: \"item\", Arm: \"south\"}]"
+  },
+  "after": {
+    "exit": "{item: {west: {InsertChannel: 12b, Extract: 0b, Insert: 1b}}}",
+    "ports": "{item: {south: {InsertChannel: 2b, Extract: 0b, Insert: 1b}, north: {Speed: 7b, ExtractChannel: 4b, RoundRobin: 0b, Extract: 1b, Insert: 0b}}}",
+    "rules": "[{InsertFilter: {Items: [{count: 1, Slot: 0b, id: \"minecraft:copper_ingot\"}]}, Speed: 3b, ExtractChannel: 11b, Target: \"up\", Priority: 7, InsertChannel: 4b, Extract: 1b, Rule: 3, Insert: 1b, Domain: \"item\", Arm: \"south\"}]"
+  },
+  "windows": {
+    "mismatch": {
+      "beforeClick": 2013,
+      "visibleBy": 2034,
+      "finishedBySample": 2168
+    },
+    "limit": {
+      "beforeClick": 2549,
+      "visibleBy": 2568,
+      "finishedBySample": 2698
+    }
+  },
+  "samples": [
+    {
+      "stage": "before",
+      "tick": 1849,
+      "end": 1850,
+      "north": 3200,
+      "south": 0,
+      "counts": {
+        "39,35": 1600,
+        "40,35": 1600,
+        "39,37": 0,
+        "40,37": 0
+      },
+      "inventory": {
+        "39,35": "[{count: 64, Slot: 0b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 1b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 2b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 3b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 4b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 5b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 6b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 7b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 8b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 9b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 10b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 11b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 12b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 13b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 14b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 15b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 16b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 17b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 18b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 19b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 20b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 21b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 22b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 23b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 24b, id: \"minecraft:copper_ingot\"}]",
+        "40,35": "[{count: 64, Slot: 0b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 1b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 2b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 3b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 4b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 5b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 6b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 7b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 8b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 9b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 10b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 11b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 12b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 13b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 14b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 15b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 16b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 17b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 18b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 19b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 20b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 21b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 22b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 23b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 24b, id: \"minecraft:copper_ingot\"}]",
+        "39,37": "[]",
+        "40,37": "[]"
+      }
+    },
+    {
+      "stage": "mismatch-after",
+      "tick": 2168,
+      "end": 2168,
+      "north": 3200,
+      "south": 0,
+      "counts": {
+        "39,35": 1600,
+        "40,35": 1600,
+        "39,37": 0,
+        "40,37": 0
+      },
+      "inventory": {
+        "39,35": "[{count: 64, Slot: 0b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 1b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 2b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 3b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 4b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 5b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 6b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 7b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 8b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 9b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 10b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 11b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 12b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 13b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 14b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 15b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 16b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 17b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 18b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 19b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 20b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 21b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 22b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 23b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 24b, id: \"minecraft:copper_ingot\"}]",
+        "40,35": "[{count: 64, Slot: 0b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 1b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 2b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 3b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 4b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 5b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 6b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 7b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 8b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 9b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 10b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 11b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 12b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 13b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 14b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 15b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 16b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 17b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 18b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 19b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 20b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 21b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 22b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 23b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 24b, id: \"minecraft:copper_ingot\"}]",
+        "39,37": "[]",
+        "40,37": "[]"
+      }
+    },
+    {
+      "stage": "preview",
+      "tick": 2288,
+      "end": 2288,
+      "north": 3200,
+      "south": 0,
+      "counts": {
+        "39,35": 1600,
+        "40,35": 1600,
+        "39,37": 0,
+        "40,37": 0
+      },
+      "inventory": {
+        "39,35": "[{count: 64, Slot: 0b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 1b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 2b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 3b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 4b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 5b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 6b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 7b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 8b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 9b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 10b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 11b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 12b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 13b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 14b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 15b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 16b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 17b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 18b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 19b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 20b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 21b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 22b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 23b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 24b, id: \"minecraft:copper_ingot\"}]",
+        "40,35": "[{count: 64, Slot: 0b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 1b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 2b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 3b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 4b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 5b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 6b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 7b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 8b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 9b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 10b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 11b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 12b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 13b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 14b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 15b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 16b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 17b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 18b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 19b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 20b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 21b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 22b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 23b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 24b, id: \"minecraft:copper_ingot\"}]",
+        "39,37": "[]",
+        "40,37": "[]"
+      }
+    },
+    {
+      "stage": "decision",
+      "tick": 2528,
+      "end": 2529,
+      "north": 3200,
+      "south": 0,
+      "counts": {
+        "39,35": 1600,
+        "40,35": 1600,
+        "39,37": 0,
+        "40,37": 0
+      },
+      "inventory": {
+        "39,35": "[{count: 64, Slot: 0b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 1b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 2b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 3b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 4b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 5b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 6b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 7b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 8b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 9b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 10b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 11b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 12b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 13b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 14b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 15b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 16b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 17b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 18b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 19b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 20b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 21b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 22b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 23b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 24b, id: \"minecraft:copper_ingot\"}]",
+        "40,35": "[{count: 64, Slot: 0b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 1b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 2b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 3b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 4b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 5b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 6b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 7b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 8b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 9b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 10b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 11b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 12b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 13b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 14b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 15b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 16b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 17b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 18b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 19b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 20b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 21b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 22b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 23b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 24b, id: \"minecraft:copper_ingot\"}]",
+        "39,37": "[]",
+        "40,37": "[]"
+      }
+    },
+    {
+      "stage": "loaded",
+      "tick": 2549,
+      "end": 2549,
+      "north": 3008,
+      "south": 192,
+      "counts": {
+        "39,35": 1600,
+        "40,35": 1408,
+        "39,37": 0,
+        "40,37": 192
+      },
+      "inventory": {
+        "39,35": "[{count: 64, Slot: 0b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 1b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 2b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 3b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 4b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 5b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 6b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 7b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 8b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 9b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 10b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 11b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 12b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 13b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 14b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 15b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 16b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 17b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 18b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 19b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 20b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 21b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 22b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 23b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 24b, id: \"minecraft:copper_ingot\"}]",
+        "40,35": "[{count: 64, Slot: 3b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 4b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 5b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 6b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 7b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 8b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 9b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 10b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 11b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 12b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 13b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 14b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 15b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 16b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 17b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 18b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 19b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 20b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 21b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 22b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 23b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 24b, id: \"minecraft:copper_ingot\"}]",
+        "39,37": "[]",
+        "40,37": "[{count: 64, Slot: 0b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 1b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 2b, id: \"minecraft:copper_ingot\"}]"
+      }
+    },
+    {
+      "stage": "limit-after",
+      "tick": 2698,
+      "end": 2698,
+      "north": 1088,
+      "south": 2112,
+      "counts": {
+        "39,35": 1088,
+        "40,35": 0,
+        "39,37": 384,
+        "40,37": 1728
+      },
+      "inventory": {
+        "39,35": "[{count: 64, Slot: 8b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 9b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 10b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 11b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 12b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 13b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 14b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 15b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 16b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 17b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 18b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 19b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 20b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 21b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 22b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 23b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 24b, id: \"minecraft:copper_ingot\"}]",
+        "40,35": "[]",
+        "39,37": "[{count: 64, Slot: 0b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 1b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 2b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 3b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 4b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 5b, id: \"minecraft:copper_ingot\"}]",
+        "40,37": "[{count: 64, Slot: 0b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 1b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 2b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 3b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 4b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 5b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 6b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 7b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 8b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 9b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 10b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 11b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 12b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 13b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 14b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 15b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 16b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 17b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 18b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 19b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 20b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 21b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 22b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 23b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 24b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 25b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 26b, id: \"minecraft:copper_ingot\"}]"
+      }
+    },
+    {
+      "stage": "drained",
+      "tick": 3023,
+      "end": 3023,
+      "north": 0,
+      "south": 3200,
+      "counts": {
+        "39,35": 0,
+        "40,35": 0,
+        "39,37": 1472,
+        "40,37": 1728
+      },
+      "inventory": {
+        "39,35": "[]",
+        "40,35": "[]",
+        "39,37": "[{count: 64, Slot: 0b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 1b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 2b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 3b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 4b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 5b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 6b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 7b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 8b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 9b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 10b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 11b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 12b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 13b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 14b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 15b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 16b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 17b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 18b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 19b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 20b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 21b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 22b, id: \"minecraft:copper_ingot\"}]",
+        "40,37": "[{count: 64, Slot: 0b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 1b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 2b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 3b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 4b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 5b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 6b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 7b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 8b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 9b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 10b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 11b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 12b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 13b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 14b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 15b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 16b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 17b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 18b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 19b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 20b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 21b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 22b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 23b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 24b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 25b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 26b, id: \"minecraft:copper_ingot\"}]"
+      }
+    }
+  ],
+  "frames": {
+    "first": {
+      "action": "627c0a3dcee9",
+      "game_time_before": 1929,
+      "game_time_after": 1932,
+      "window": {
+        "active": true,
+        "fullscreen": false,
+        "gui_height": 240,
+        "gui_scale": 3.0,
+        "gui_width": 320,
+        "height": 720,
+        "screen_height": 720,
+        "screen_width": 960,
+        "width": 960
+      },
+      "screen": {
+        "class": "dev.zythis.coppermine.client.StationExplorerScreen",
+        "height": 240,
+        "present": true,
+        "title": "Conduit explorer",
+        "width": 320
+      }
+    },
+    "receiver": {
+      "action": "a26c32150ed4",
+      "game_time_before": 2008,
+      "game_time_after": 2011,
+      "window": {
+        "active": true,
+        "fullscreen": false,
+        "gui_height": 240,
+        "gui_scale": 3.0,
+        "gui_width": 320,
+        "height": 720,
+        "screen_height": 720,
+        "screen_width": 960,
+        "width": 960
+      },
+      "screen": {
+        "class": "dev.zythis.coppermine.client.StationExplorerScreen",
+        "height": 240,
+        "present": true,
+        "title": "Conduit explorer",
+        "width": 320
+      }
+    },
+    "proposal": {
+      "action": "548b91156de0",
+      "game_time_before": 2282,
+      "game_time_after": 2284,
+      "window": {
+        "active": true,
+        "fullscreen": false,
+        "gui_height": 240,
+        "gui_scale": 3.0,
+        "gui_width": 320,
+        "height": 720,
+        "screen_height": 720,
+        "screen_width": 960,
+        "width": 960
+      },
+      "screen": {
+        "class": "dev.zythis.coppermine.client.StationExplorerScreen",
+        "height": 240,
+        "present": true,
+        "title": "Conduit explorer",
+        "width": 320
+      }
+    },
+    "mismatch": {
+      "action": "ee7b53cdea2e",
+      "game_time_before": 2178,
+      "game_time_after": 2180,
+      "window": {
+        "active": true,
+        "fullscreen": false,
+        "gui_height": 240,
+        "gui_scale": 3.0,
+        "gui_width": 320,
+        "height": 720,
+        "screen_height": 720,
+        "screen_width": 960,
+        "width": 960
+      },
+      "screen": {
+        "class": "dev.zythis.coppermine.client.StationExplorerScreen",
+        "height": 240,
+        "present": true,
+        "title": "Conduit explorer",
+        "width": 320
+      }
+    },
+    "mismatch-counts": {
+      "action": "0b3f7e7e12ad",
+      "game_time_before": 2211,
+      "game_time_after": 2214,
+      "window": {
+        "active": true,
+        "fullscreen": false,
+        "gui_height": 240,
+        "gui_scale": 3.0,
+        "gui_width": 320,
+        "height": 720,
+        "screen_height": 720,
+        "screen_width": 960,
+        "width": 960
+      },
+      "screen": {
+        "class": "dev.zythis.coppermine.client.StationExplorerScreen",
+        "height": 240,
+        "present": true,
+        "title": "Conduit explorer",
+        "width": 320
+      }
+    },
+    "limit": {
+      "action": "7ceccb06ffae",
+      "game_time_before": 2707,
+      "game_time_after": 2710,
+      "window": {
+        "active": true,
+        "fullscreen": false,
+        "gui_height": 240,
+        "gui_scale": 3.0,
+        "gui_width": 320,
+        "height": 720,
+        "screen_height": 720,
+        "screen_width": 960,
+        "width": 960
+      },
+      "screen": {
+        "class": "dev.zythis.coppermine.client.StationExplorerScreen",
+        "height": 240,
+        "present": true,
+        "title": "Conduit explorer",
+        "width": 320
+      }
+    },
+    "limit-counts": {
+      "action": "119c6dbc2ea6",
+      "game_time_before": 2741,
+      "game_time_after": 2744,
+      "window": {
+        "active": true,
+        "fullscreen": false,
+        "gui_height": 240,
+        "gui_scale": 3.0,
+        "gui_width": 320,
+        "height": 720,
+        "screen_height": 720,
+        "screen_width": 960,
+        "width": 960
+      },
+      "screen": {
+        "class": "dev.zythis.coppermine.client.StationExplorerScreen",
+        "height": 240,
+        "present": true,
+        "title": "Conduit explorer",
+        "width": 320
+      }
+    },
+    "yellow": {
+      "action": "50ee22e141cc",
+      "game_time_before": 2783,
+      "game_time_after": 2787,
+      "window": {
+        "active": true,
+        "fullscreen": false,
+        "gui_height": 240,
+        "gui_scale": 3.0,
+        "gui_width": 320,
+        "height": 720,
+        "screen_height": 720,
+        "screen_width": 960,
+        "width": 960
+      },
+      "screen": {
+        "class": "dev.zythis.coppermine.client.StationExplorerScreen",
+        "height": 240,
+        "present": true,
+        "title": "Conduit explorer",
+        "width": 320
+      }
+    }
+  }
+}
