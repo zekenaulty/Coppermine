@@ -399,7 +399,7 @@ final class HomeRelocation {
         return Optional.empty();
     }
 
-    private static AABB box(BlockPos min, BlockPos max) {
+    static AABB box(BlockPos min, BlockPos max) {
         return new AABB(min.getX(), min.getY(), min.getZ(), max.getX() + 1, max.getY() + 1, max.getZ() + 1);
     }
 
@@ -465,14 +465,22 @@ final class HomeRelocation {
     private static void carryPlayers(ServerLevel level, UUID owner, AABB site, BlockPos shift) {
         for (var player : List.copyOf(level.getServer().getPlayerList().getPlayers())) {
             if (!HubContent.owner(player).equals(owner)) continue;
-            if (player.serverLevel() == level && site.contains(player.position()))
-                player.teleportTo(level, player.getX() + shift.getX(), player.getY() + shift.getY(),
-                    player.getZ() + shift.getZ(), player.getYRot(), player.getXRot());
-            var respawn = player.getRespawnPosition();
-            if (respawn != null && player.getRespawnDimension() == level.dimension() && site.contains(respawn.getCenter()))
-                player.setRespawnPosition(level.dimension(), respawn.offset(shift), player.getRespawnAngle(),
-                    player.isRespawnForced(), false);
+            carryPlayer(player, level, site, shift);
         }
+    }
+
+    static boolean travelsWithBase(ServerPlayer player, ServerLevel level, AABB site) {
+        return player.serverLevel() == level && site.contains(player.position());
+    }
+
+    static void carryPlayer(ServerPlayer player, ServerLevel level, AABB site, BlockPos shift) {
+        if (travelsWithBase(player, level, site))
+            player.teleportTo(level, player.getX() + shift.getX(), player.getY() + shift.getY(),
+                player.getZ() + shift.getZ(), player.getYRot(), player.getXRot());
+        var respawn = player.getRespawnPosition();
+        if (respawn != null && player.getRespawnDimension() == level.dimension() && site.contains(respawn.getCenter()))
+            player.setRespawnPosition(level.dimension(), respawn.offset(shift), player.getRespawnAngle(),
+                player.isRespawnForced(), false);
     }
 
     private static void write(MinecraftServer server, Record record) throws IOException {
@@ -549,7 +557,8 @@ final class HomeRelocation {
         }
         var wanted = new ArrayList<>(chunks(record.min, record.max));
         wanted.addAll(chunks(record.targetMin(), record.targetMax()));
-        active.add(new Revert(level, owner, player.getUUID(), wanted, level.getGameTime() + REVERT_TICKS));
+        active.add(new Revert(level, owner, player.getUUID(), wanted,
+            box(record.targetMin(), record.targetMax()), level.getGameTime() + REVERT_TICKS));
         Copperline.say(player, "Moving your base back: loading both sites. Both are restored exactly as they were"
             + " before the move, so anything built at either site since then is replaced.");
         return 1;
@@ -559,14 +568,16 @@ final class HomeRelocation {
         final ServerLevel level;
         final UUID owner, playerId;
         final List<ChunkPos> wanted;
+        final AABB departing;
         final long deadline;
         int requested;
 
-        Revert(ServerLevel level, UUID owner, UUID playerId, List<ChunkPos> wanted, long deadline) {
+        Revert(ServerLevel level, UUID owner, UUID playerId, List<ChunkPos> wanted, AABB departing, long deadline) {
             this.level = level;
             this.owner = owner;
             this.playerId = playerId;
             this.wanted = wanted;
+            this.departing = departing;
             this.deadline = deadline;
         }
 
@@ -591,10 +602,12 @@ final class HomeRelocation {
                 level.getChunkSource().addRegionTicket(TICKET, pos, 2, pos);
             }
             if (requested < wanted.size() || !wanted.stream().allMatch(pos -> NearbyWildsHomes.ready(level, pos))) return false;
+            // Check at commit, since the requester can walk while the two sites load.
+            boolean carried = travelsWithBase(player, level, departing);
             var failure = revert(level, owner);
             tell(failure.map(reason -> "Your base was not moved back: " + reason + ".")
                 .orElse("Your base is back where it was. The other site is as it was before the move."));
-            if (failure.isEmpty()) HubContent.goHome(player, HubContent.Home.WILDS, false);
+            if (failure.isEmpty() && !carried) HubContent.goHome(player, HubContent.Home.WILDS, false);
             return true;
         }
 

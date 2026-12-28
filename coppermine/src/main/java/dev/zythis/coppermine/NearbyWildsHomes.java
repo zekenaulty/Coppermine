@@ -1020,6 +1020,8 @@ public final class NearbyWildsHomes {
                 }
                 if (cloneOrigin != null && move) {
                     // Same tick as the checks above: the destination is still exactly the terrain that was verified.
+                    // A normal home trip would replace a carried player's offset and forced respawn.
+                    boolean carried = HomeRelocation.travelsWithBase(player, level, HomeRelocation.box(cloneMin, cloneMax));
                     var failure = HomeRelocation.move(level, owner, cloneOrigin, cloneMin, cloneMax, home, bell);
                     if (failure.isPresent()) {
                         tell("Wilds base move stopped. " + failure.get());
@@ -1027,7 +1029,7 @@ public final class NearbyWildsHomes {
                     }
                     tell("Your base moved to " + home.toShortString() + ", beside the native village at " + bell.toShortString()
                         + ". /coppermine rtp home revert moves it back.");
-                    HubContent.goHome(player, HubContent.Home.WILDS, false);
+                    if (!carried) HubContent.goHome(player, HubContent.Home.WILDS, false);
                     return "Moved";
                 }
                 if (cloneOrigin != null) {

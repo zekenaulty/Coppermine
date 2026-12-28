@@ -126,6 +126,40 @@ public final class HomeMoveGameTests {
         h.succeed();
     }
 
+    @GameTest(template = "test_room", batch = "home_move_requester")
+    public static void requesterKeepsOffsetAndAngledRespawnAcrossBothTrips(GameTestHelper h) {
+        var level = h.getLevel();
+        var player = CopperlineGameTests.actor(level, new com.mojang.authlib.GameProfile(UUID.randomUUID(), "Mover"));
+        var origin = h.absolutePos(new BlockPos(3, 2, 3));
+        var site = HomeRelocation.box(origin.offset(-2, -1, -2), origin.offset(2, 2, 2));
+        var feet = Vec3.atBottomCenterOf(origin.east());
+        var spawn = origin.north();
+        var shift = new BlockPos(0, 10, 0);
+        player.setPos(feet);
+        player.setYRot(62);
+        player.setXRot(13);
+        player.setRespawnPosition(level.dimension(), spawn, 37, true, false);
+        for (int direction : new int[]{1, -1}) {
+            var from = direction == 1 ? site : site.move(shift);
+            var delta = shift.multiply(direction);
+            var expected = direction == 1 ? shift : BlockPos.ZERO;
+            h.assertTrue(HomeRelocation.travelsWithBase(player, level, from), "requester would take a second home trip");
+            HomeRelocation.carryPlayer(player, level, from, delta);
+            h.assertTrue(player.position().equals(feet.add(Vec3.atLowerCornerOf(expected)))
+                    && player.getYRot() == 62 && player.getXRot() == 13, "requester lost position or facing");
+            h.assertTrue(spawn.offset(expected).equals(player.getRespawnPosition())
+                    && player.isRespawnForced() && player.getRespawnAngle() == 37, "forced respawn overwritten");
+        }
+        // Just outside the exclusive upper bound. Keep the separate home trip available.
+        var outside = feet.add(1.5, 0, 0);
+        player.setPos(outside);
+        h.assertFalse(HomeRelocation.travelsWithBase(player, level, site), "outside requester counted as carried");
+        HomeRelocation.carryPlayer(player, level, site, shift);
+        h.assertTrue(player.position().equals(outside) && spawn.offset(shift).equals(player.getRespawnPosition()),
+            "player and respawn must be checked independently");
+        h.succeed();
+    }
+
     @GameTest(template = "test_room")
     public static void changingArrivalKeepsTheBuildCenteredAcrossMoveReloadAndRevert(GameTestHelper h) {
         var level = h.getLevel();
