@@ -130,6 +130,7 @@ public final class EquipmentProgress {
             var id=net.minecraft.resources.ResourceLocation.tryParse(key);if(id==null)continue;
             var material=OmniMaterial.of(net.minecraft.core.registries.BuiltInRegistries.ITEM.get(id));
             if(material==null||material.core().isEmpty())continue;var core=material.core().get();
+            if(gear.getItem() instanceof EquipmentContent.Armor&&!ArmorInvestments.reachable(core))continue;
             if(core.tier()>data.getInt("CoreTier")&&investments.getInt(key)>=core.units()&&rank(gear)>=core.tier()*2){
                 data.putString("Core",key);data.putInt("CoreTier",core.tier());changed=true;
             }

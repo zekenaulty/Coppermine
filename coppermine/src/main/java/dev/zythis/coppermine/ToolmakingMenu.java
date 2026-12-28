@@ -623,6 +623,9 @@ public final class ToolmakingMenu extends StationInventoryMenu implements Statio
     }
     private boolean bulkToBelt(){return !equippedMode()&&playerInventory.showingBelt();}
     private boolean bulkToBag(){return !equippedMode()&&!playerInventory.showingBelt();}
+    private boolean armorTermsChanged(){
+        return quoted!=null&&!java.util.Objects.equals(quoted.armorTerms(),ArmorInvestments.terms(gear(),plannedMaterial));
+    }
     private boolean changeNeedsRefresh(ServerPlayer sp){
         // Bag clicks and pickups can both free and consume room without changing either bench input.
         return plan.status()==CHANGE_NEEDS_ROOM||batch.status()==CHANGE_NEEDS_ROOM
@@ -635,7 +638,7 @@ public final class ToolmakingMenu extends StationInventoryMenu implements Statio
                 ||plannedCompanionAllowed!=CompanionEquipment.canWork(gear(),sp)
                 ||equippedMode()&&targetValid.get()!=(selectedItemValid()?1:0)
                 ||!ItemStack.matches(plannedWorkpiece,gear())||!ItemStack.matches(plannedMaterial,inputs.getItem(MATERIAL))
-                ||sp.tickCount%10==0&&changeNeedsRefresh(sp)))replan(sp);
+                ||sp.tickCount%10==0&&(armorTermsChanged()||changeNeedsRefresh(sp))))replan(sp);
         // Automatic winding remains a physical-bench operation; choosing equipped gear is read-only until Apply.
         if(!equippedMode() && advanced() && table.getLevel() instanceof net.minecraft.server.level.ServerLevel level && lastChargeTick!=level.getGameTime()
                 && level.getBlockEntity(table.getBlockPos()) instanceof AdvancedRefineryEntity refinery
@@ -650,7 +653,7 @@ public final class ToolmakingMenu extends StationInventoryMenu implements Statio
     private boolean validInputs(Player p){
         if(!(p instanceof ServerPlayer sp))return true;
         if(quoted==null||quoted.item()!=gear()||!ItemStack.matches(gear(),plannedWorkpiece)||!ItemStack.matches(inputs.getItem(MATERIAL),plannedMaterial)
-                ||!java.util.Objects.equals(quoted.armorTerms(),ArmorInvestments.terms(gear(),plannedMaterial))
+                ||armorTermsChanged()
                 ||plannedAdvanced!=advanced()||plan.materialUse()>plannedMaterial.getCount()){
             replan(sp);broadcastChanges();return false;
         }

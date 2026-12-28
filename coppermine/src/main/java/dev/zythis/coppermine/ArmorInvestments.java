@@ -1,7 +1,11 @@
 package dev.zythis.coppermine;
 
 import java.util.Arrays;
+import java.util.Map;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 
 /** The old Units/MetalBonuses/MetalOffsets ledger stays frozen. Investments includes every payment.
@@ -11,13 +15,21 @@ final class ArmorInvestments {
     private ArmorInvestments(){}
     private static final String CREDITS="ArmorCredits";
 
-    // A server reload can leave the single price unchanged while altering a whole Shift batch.
-    record Terms(OmniMaterial material,double base,double growth,double falloff,double armorCap){}
+    // A reload can change the payment item, its loose value or how much room an earlier
+    // metal leaves under a cap. Snapshot the data map, never retain the mutable registry view.
+    record Terms(Metalwork.Payment payment,Map<ResourceKey<Item>,OmniMaterial> materials,
+                 double base,double growth,double falloff,double armorCap){}
     static Terms terms(ItemStack piece,ItemStack offer){
         if(!(piece.getItem() instanceof EquipmentContent.Armor))return null;
         var payment=Metalwork.payment(offer);
-        return payment==null?null:new Terms(OmniMaterial.of(payment.item()),CopperlineConfig.investBaseCost(),
+        return payment==null?null:new Terms(payment,Map.copyOf(BuiltInRegistries.ITEM.getDataMap(OmniMaterial.MAP)),
+            CopperlineConfig.investBaseCost(),
             CopperlineConfig.investCostGrowth(),CopperlineConfig.investFalloff(),CopperlineConfig.gearArmorCap());
+    }
+
+    static boolean reachable(OmniMaterial.Core core){
+        // Compare before multiplying. Even a data-defined tier at Integer.MAX_VALUE cannot wrap.
+        return core.tier()>=0&&core.tier()<=EquipmentProgress.MAX_RANK/2;
     }
 
     static CompoundTag credits(CompoundTag data){return data.getCompound(CREDITS);}

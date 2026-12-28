@@ -70,7 +70,7 @@ public final class EquipmentGuide {
         if(omni)m.trait().ifPresent(t->lines.add(Component.literal(OmniMaterial.TRAIT_UNITS+" units • ")
             .append(Component.translatable("trait.coppermine."+t.getSerializedName())).append(" • ")
             .append(Component.translatable("trait.coppermine."+t.getSerializedName()+".hint"))));
-        m.core().filter(c->c.units()>0).ifPresent(c->{
+        m.core().filter(c->c.units()>0&&(!(gear.getItem() instanceof EquipmentContent.Armor)||ArmorInvestments.reachable(c))).ifPresent(c->{
             int total=0;
             for(int i=0;i<Math.min(c.units(),128);i++)total+=Metalwork.cost(i);
             lines.add(Component.literal(name(m)+" core • "+c.units()+" units"+(c.units()<=128?" ("+total+" items)":"")+" • "
@@ -116,7 +116,8 @@ public final class EquipmentGuide {
         int active=EquipmentProgress.coreTier(gear);
         Metalwork.history(gear).forEach((item,paid)->{
             var m=OmniMaterial.of(item);
-            if(m!=null)m.core().filter(c->c.tier()>active&&paid>=c.units()).ifPresent(c->pending.putIfAbsent(c.tier(),item));
+            if(m!=null)m.core().filter(c->ArmorInvestments.reachable(c)&&c.tier()>active&&paid>=c.units())
+                .ifPresent(c->pending.putIfAbsent(c.tier(),item));
         });
         return pending;
     }

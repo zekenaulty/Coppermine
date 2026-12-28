@@ -159,6 +159,7 @@ public final class Metalwork {
         var spec=m.core().get();
         if(OmniTool.is(stack))return spec.tier()>=OmniTool.coreSpec(stack).tier();
         if(PistolProgression.is(stack))return PistolProgression.better(item,spec,core(stack),PistolProgression.core(stack));
+        if(stack.getItem() instanceof EquipmentContent.Armor&&!ArmorInvestments.reachable(spec))return false;
         if(spec.tier()<=EquipmentProgress.coreTier(stack))return false;
         // Armor cores in the same tier unlock at the same rank and never replace one another.
         // Once that tier is paid, another metal can still improve stats but cannot buy more core progress.
