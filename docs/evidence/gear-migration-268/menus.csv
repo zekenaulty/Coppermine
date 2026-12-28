@@ -1,0 +1,8 @@
+stage,game_tick,checkpoint,player,preview,menu_2,menu_4,menu_5,menu_6,menu_8,inventory_boxes
+OLD,6360,A02-preview,Maker268,1,create:shaft,create:large_cogwheel,create:andesite_casing,create:cogwheel,create:shaft,0
+OLD,6434,A03-crafted,Maker268,0,,,,,,1
+NEW,10840,first-table,Maker268,1,create:shaft,create:large_cogwheel,create:andesite_casing,create:cogwheel,create:shaft,0
+NEW,11322,first-table,Peer268,0,create:shaft,create:large_cogwheel,create:andesite_casing,create:cogwheel,create:shaft,1
+NEW,11441,refused,Peer268,0,create:shaft,create:large_cogwheel,create:andesite_casing,create:cogwheel,create:shaft,1
+NEW,12182,reopened,Peer268,0,create:shaft,create:large_cogwheel,create:andesite_casing,create:cogwheel,create:shaft,1
+NEW,12558,reopened,Maker268,1,create:shaft,create:large_cogwheel,create:andesite_casing,create:cogwheel,create:shaft,0

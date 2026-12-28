@@ -1,0 +1,5 @@
+stage,player,crafted,dropped,picked_up,inventory_boxes,old_recipe_known,old_recipe_pending,shafts,large_cog,casing,small_cog,table_count,knowledge,gear_train,made_case
+OLD,Maker268,1,1,0,0,1,1,2,1,1,1,0,0,NA,NA
+OLD,Peer268,0,0,1,1,0,0,2,1,1,1,0,0,NA,NA
+NEW,Maker268,1,1,0,0,0,0,0,0,0,0,5,262144,1,0
+NEW,Peer268,0,0,1,1,0,0,0,0,0,0,5,0,0,0

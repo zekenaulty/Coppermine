@@ -1,0 +1,8 @@
+file,stage,player,before_tick,after_tick,sha256
+01-old-recipe.png,OLD,Maker268,6369,6372,84607b79b5b13682c4db007d4dd0ad2efff68353cf0910ecac7e1fd304ec36d8
+02-old-craft.png,OLD,Maker268,6442,6444,711d021d62a9d66b6b8edc09064a0cce3e2789fe73ac5e0dea4c32d93a5da060
+03-old-pickup.png,OLD,Peer268,6985,6987,8f93398c0be5ed1d904f48cea62ee3d72ed742a5025e0fb1abad5561b5a50b39
+04-maker.png,NEW,Maker268,10848,10855,5a5ccf430aed104b5786351a73f1dc98d0632e806bcccf89211beff38d8f12cb
+05-holder-refused.png,NEW,Peer268,11456,11460,e311c40da25001a0508463f6926149d49c000a1cc4d9e65a3cf6467428591de9
+06-holder-relog.png,NEW,Peer268,12197,12200,dede6a78a7c86b8c106f046ceb20ccb70f2eee0ebfcd9ead61ee9b7ba0ae7a23
+07-maker-relog.png,NEW,Maker268,12577,12589,ad14ba29568e26445fd2498c39058ed46e5db838d17f6b6e142dcabfcd453d30
