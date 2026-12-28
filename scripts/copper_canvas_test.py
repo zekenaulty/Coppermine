@@ -3286,3 +3286,72 @@ class AuditTest(unittest.TestCase):
                                     "targets": report, "kits": {}, "masters": found})
         self.assertIn("`jei:gui/sprites/gone` (original indexed)", text)
         self.assertIn("`curios:gui/curios/button` (no original)", text)
+
+
+class SmallInterfaceAuditTest(unittest.TestCase):
+    def setUp(self):
+        folder = tempfile.TemporaryDirectory()
+        self.addCleanup(folder.cleanup)
+        self.root = Path(folder.name) / "pack"
+        self.sources = FakeSources(copper_canvas.audit_targets(None))
+        for resource in ("minecraft:block/stone", "minecraft:block/dirt", "create:block/andesite_casing",
+                         "coppermine:block/conduit_hallmark", *copper_canvas.PANORAMA_TWINS):
+            path = self.root / copper_canvas.Sources.entry(resource)
+            path.parent.mkdir(parents=True, exist_ok=True)
+            texture().save(path)
+        self.metadata = self.root / "pack.mcmeta"
+        self.metadata.write_text(json.dumps({"pack": {"pack_format": copper_canvas.PACK_FORMAT,
+                                                      "description": "Copper & Canvas test 0030 (16x)"}}))
+
+    def audit(self, expected, archive=None):
+        output = self.root.parent / "audit.json"
+        args = argparse.Namespace(pack=self.root, zip=str(archive) if archive else None, json=output)
+        with mock.patch.object(canvas, "Library", return_value=canvas.Library(self.root.parent)), \
+                mock.patch.object(copper_canvas, "Sources", wraps=copper_canvas.Sources, return_value=self.sources), \
+                contextlib.redirect_stdout(io.StringIO()) as log:
+            self.assertEqual(copper_canvas.audit(args), expected, log.getvalue())
+        return json.loads(output.read_text()), log.getvalue()
+
+    def test_exact_fallbacks_keep_active_counts_and_skipped_png_checks(self):
+        report, log = self.audit(0)
+        self.assertIn("16x planned interface fallbacks", log)
+        rows = report["targets"].values()
+        self.assertEqual(sum(r["present"] for r in rows), 11)
+        self.assertFalse(any(r["missing"] for r in rows))
+        planned = {m["target"] for r in rows for m in r["fallbacks_16x"]}
+        self.assertEqual(planned, self.sources.images.keys() - copper_canvas.PANORAMA_TWINS.keys())
+        self.assertEqual(len(planned), 94)
+        dirty = self.root / copper_canvas.Sources.entry("othermod:gui/skipped")
+        dirty.parent.mkdir(parents=True)
+        Image.new("RGBA", (1, 1), (255, 0, 255, 255)).save(dirty)
+        report, _ = self.audit(1)
+        self.assertEqual(report["skips"]["checked"]["othermod:gui/skipped"]["magenta"], 1)
+
+    def test_missing_active_target_fails_even_without_an_indexed_original(self):
+        resource = "create:gui/title/background/panorama_0"
+        (self.root / copper_canvas.Sources.entry(resource)).unlink()
+        del self.sources.images[resource]
+        report, _ = self.audit(1)
+        self.assertEqual(report["targets"]["Create"]["missing"], [{"target": resource, "indexed": False}])
+
+    def test_partial_fallback_or_unrelated_missing_target_fails(self):
+        extra = {**self.sources.images, "assets/othermod/theme.json": "Future"}
+        with mock.patch.object(copper_canvas, "audit_targets", return_value=extra):
+            self.audit(1)
+        (self.root / copper_canvas.STATION_THEME).write_text("{}")
+        self.audit(1)
+
+    def test_larger_edition_or_wrong_size_block_cannot_claim_the_fallbacks(self):
+        original = self.metadata.read_text()
+        self.metadata.write_text(original.replace("(16x)", "(64x)"))
+        report, _ = self.audit(1)
+        self.assertNotIn("fallbacks_16x", report["targets"]["Create"])
+        self.metadata.write_text(original)
+        texture(64).save(self.root / copper_canvas.Sources.entry("create:block/andesite_casing"))
+        self.audit(1)
+
+    def test_zip_must_match_the_folder_even_when_all_names_agree(self):
+        archive = copper_canvas.zip_pack(self.root, self.root.parent / "pack.zip")
+        self.audit(0, archive)
+        texture(seed=9).save(self.root / copper_canvas.Sources.entry("minecraft:block/stone"))
+        self.audit(1, archive)

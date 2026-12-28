@@ -3490,6 +3490,8 @@ AUDIT_KITS = {"Coppermine station kit": "assets/coppermine/textures/gui/sprites/
               "FTB Library": "assets/ftblibrary/textures/gui/", "FTB Quests": "assets/ftbquests/textures/gui/",
               "Create": "assets/create/textures/gui/"}
 FONT_SHEETS = f"assets/{canvas_font.NAMESPACE}/textures/font/"
+FTB_THEME = "assets/ftbquests/ftb_quests_theme.txt"
+JADE_THEME = "assets/jade/jade_themes/dark.json"
 # The fonts' licence texts and the notice on what the sheets took from each (art-and-assets/copper-canvas/licences).
 FONT_LICENCES = Path(__file__).resolve().parents[1] / "art-and-assets" / "copper-canvas" / "licences"
 
@@ -3505,25 +3507,73 @@ def audit_targets(sources):
         for resource in table:
             targets[resource] = AUDIT_MODS.get(namespace(resource), namespace(resource))
     targets[canvas_mods.QUEST_BACKGROUND] = "FTB Quests"
-    targets["assets/ftbquests/ftb_quests_theme.txt"] = "FTB Quests"
-    targets["assets/jade/jade_themes/dark.json"] = "Jade"
+    targets[FTB_THEME] = "FTB Quests"
+    targets[JADE_THEME] = "Jade"
     for resource in list(canvas_mods.CREATE_SHEETS) + list(PANORAMA_TWINS) + list(canvas_mods.CREATE_TWINS):
         targets[resource] = "Create"
     targets[STATION_THEME] = "Coppermine stations"
     return targets
 
 
+def audit_16x_interface(root, archive, coverage):
+    """Only the 16x edition keeps the original station, mod and sprite kits. Verify that edition before
+    separating those planned omissions from missing targets. Return a diagnostic on inconsistent evidence."""
+    try:
+        pack = json.loads((root / "pack.mcmeta").read_text(encoding="utf-8"))["pack"]
+        description = pack["description"]
+    except (OSError, ValueError, KeyError, TypeError):
+        return  # No edition claim. The ordinary indexed-target checks still apply.
+    if not (isinstance(description, str) and description.startswith("Copper & Canvas ")
+            and description.endswith(" (16x)")):
+        return
+    if type(pack.get("pack_format")) is not int or pack["pack_format"] != PACK_FORMAT:
+        return "Unexpected 16x pack format."
+    # Static, single-tile blocks from all three namespaces scale with the edition, unlike GUI sheets.
+    for resource in ("minecraft:block/stone", "minecraft:block/dirt", "create:block/andesite_casing",
+                     "coppermine:block/conduit_hallmark"):
+        path = root / Sources.entry(resource)
+        if not path.is_file() or path.with_suffix(".png.mcmeta").exists():
+            return f"Expected a static 16x block for {resource}."
+        with Image.open(path) as image:
+            if image.format != "PNG" or image.size != (16, 16) or image.is_animated:
+                return f"Invalid 16x block for {resource}."
+    if archive:
+        files = {p.relative_to(root).as_posix(): p for p in root.rglob("*") if p.is_file()}
+        with zipfile.ZipFile(archive) as z:
+            if (sorted(z.namelist()) != sorted(files)
+                    or any(z.read(name) != p.read_bytes() for name, p in files.items())):
+                return "The 16x ZIP and audited folder differ."
+
+    # Match the exact passes skipped below 32x. interface_pass still writes PANORAMA_TWINS at every size.
+    planned = {STATION_THEME, FTB_THEME, JADE_THEME, canvas_mods.QUEST_BACKGROUND, *canvas_mods.JEI,
+               *canvas_mods.LOOTR, *canvas_mods.FTB_BUTTONS, *canvas_mods.CREATE_SHEETS, *canvas_mods.CREATE_TWINS}
+    planned.update(t for t in INTERFACE_SPRITES if not t.startswith("minecraft:"))
+    planned.difference_update(PANORAMA_TWINS)
+    missing = {m["target"] for row in coverage.values() for m in row["missing"]}
+    if not planned <= missing:
+        return "The 16x pack contains targets from a skipped interface pass."
+    for row in coverage.values():
+        row["fallbacks_16x"] = [m for m in row["missing"] if m["target"] in planned]
+        row["missing"] = [m for m in row["missing"] if m["target"] not in planned]
+    print(f"16x planned interface fallbacks: {len(planned)} targets left to the station, mod and sprite kits.")
+    if missing - planned:
+        return "The 16x pack is missing required interface targets."
+
+
 def audit(args):
     """The pack's coverage audit (art/pack_audit.py): the PNGs the clean-up and the magenta scan skipped, by reason,
     each checked directly; every mod interface target against the ZIP; the mods' interface originals the pack leaves
     to them; painted masters with nothing to replace. Prints Markdown; --json writes the full report. Returns 1 when
-    a skipped file has hidden colour or magenta, or a target whose original is indexed is missing."""
+    a skipped file has hidden colour or magenta, an indexed target is missing, or the 16x interface is inconsistent."""
     sources, library, root = Sources(), canvas.Library(), Path(args.pack)
     entries = pack_audit.zip_entries(args.zip) if args.zip else [
         p.relative_to(root).as_posix() for p in root.rglob("*") if p.is_file()]
     report = {"pack": str(root), "zip": args.zip}
     report["skips"] = pack_audit.skip_reasons(root, sources.has, MAGENTA_KEEP, GREY_OVERLAYS, late=(FONT_SHEETS,))
     report["targets"] = pack_audit.target_coverage(audit_targets(sources), entries, sources.has)
+    error = audit_16x_interface(root, args.zip, report["targets"])
+    if error:
+        print(error)
     report["kits"] = {name: pack_audit.originals_not_replaced(prefix, sources.index, entries)
                       for name, prefix in AUDIT_KITS.items()}
     painted = [(record["resource"], record.get("kind")) for record, _ in masters(library)]
@@ -3537,7 +3587,7 @@ def audit(args):
         Path(args.json).write_text(json.dumps(report, indent=1) + "\n", encoding="utf-8")
     dirty = any(c["hidden"] or c["magenta"] for c in report["skips"]["checked"].values())
     lost = any(m["indexed"] for row in report["targets"].values() for m in row["missing"])
-    return 1 if dirty or lost else 0
+    return 1 if dirty or lost or error else 0
 
 
 def text_report(args):
