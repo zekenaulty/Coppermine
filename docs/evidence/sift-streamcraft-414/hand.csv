@@ -1,0 +1,17 @@
+rinse,mesh,streamcraft,stroke_tick,gravel_before,gravel_after,marks_after,wallet_xp_added,quartz_chips,tin_fines,luminous_grit,gold_fines,lapis_concentrate,amethyst_shard,flint,coal_dust,uranium_fleck,netherite_fleck,recipe_total,extra_source,extra_item,extra_count
+1,diamond,0,3208,64,60,367818,0,1,1,1,2,2,2,0,0,0,0,9,,,0
+2,diamond,0,3332,60,56,367820,0,1,1,1,1,2,1,0,0,0,0,7,,,0
+3,diamond,0,3380,56,52,367822,0,1,1,1,2,1,1,1,1,0,0,9,stream,create:copper_nugget,5
+4,diamond,0,3427,52,48,367824,29,1,1,1,1,1,1,0,0,0,0,6,pocket,create:raw_zinc,3
+5,netherite,0,3474,48,44,367826,25,1,1,1,1,1,2,0,0,0,0,7,pocket,create:zinc_nugget,10
+6,netherite,0,3522,44,40,367828,25,1,1,1,2,1,1,0,1,0,0,8,pocket,create:raw_zinc,3
+7,netherite,0,3567,40,36,367830,0,1,1,1,1,1,1,0,1,0,0,7,stream,minecraft:flint,2
+8,netherite,0,3613,36,32,367832,0,1,1,1,1,2,1,0,0,0,0,7,stream,coppermine:coal_dust,2
+9,diamond,20,4171,32,28,367834,0,2,1,1,1,2,1,1,0,0,0,9,stream,minecraft:flint,2
+10,diamond,20,4218,28,24,367836,25,1,1,1,1,1,1,1,0,0,0,7,pocket,create:raw_zinc,4
+11,diamond,20,4265,24,20,367838,0,1,1,1,1,1,1,0,0,0,0,6,,,0
+12,diamond,20,4310,20,16,367840,4,1,1,1,1,2,2,0,0,0,0,8,,,0
+13,netherite,20,4357,16,12,367842,0,1,1,1,2,1,1,0,0,0,0,7,stream,create:copper_nugget,6
+14,netherite,20,4404,12,8,367844,4,2,1,1,1,1,1,0,0,0,0,7,,,0
+15,netherite,20,4452,8,4,367846,0,1,1,1,2,3,2,0,1,0,0,11,stream,coppermine:coal_dust,2
+16,netherite,20,4500,4,0,367848,25,1,1,1,1,1,1,0,0,0,0,6,pocket,create:raw_zinc,3

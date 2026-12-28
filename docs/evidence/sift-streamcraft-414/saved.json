@@ -1,0 +1,78 @@
+{
+  "survival": true,
+  "allocation": {
+    "Spent": 367816,
+    "Ranks": {
+      "mining_deep_work": 3,
+      "mining_rhythm": 2,
+      "mining_streamcraft_mastery": 20
+    },
+    "Format": 2
+  },
+  "marks": 367848,
+  "playerHoldings": {
+    "minecraft:written_book": 1,
+    "coppermine:fiber_mesh": 1,
+    "coppermine:clockwork_boots": 1,
+    "coppermine:clockwork_leggings": 1,
+    "coppermine:clockwork_chestplate": 1,
+    "coppermine:clockwork_helmet": 1,
+    "coppermine:foldstone_grain": 1,
+    "minecraft:andesite": 1,
+    "minecraft:iron_nugget": 1,
+    "create:copper_nugget": 15,
+    "coppermine:quartz_chips": 18,
+    "coppermine:tin_fines": 16,
+    "coppermine:luminous_grit": 16,
+    "coppermine:gold_fines": 21,
+    "coppermine:lapis_concentrate": 23,
+    "minecraft:amethyst_shard": 20,
+    "minecraft:flint": 7,
+    "coppermine:coal_dust": 8,
+    "create:raw_zinc": 13,
+    "create:zinc_nugget": 10
+  },
+  "xp": [
+    9,
+    0.31999993324279785
+  ],
+  "plants": {
+    "diamond": {
+      "refiner": {
+        "Mesh": {
+          "count": 1,
+          "id": "coppermine:diamond_mesh"
+        },
+        "Overflow": "EXCESS"
+      },
+      "hopper": {},
+      "barrel": {
+        "coppermine:quartz_chips": 2,
+        "coppermine:tin_fines": 2,
+        "coppermine:luminous_grit": 2,
+        "coppermine:lapis_concentrate": 3,
+        "coppermine:gold_fines": 2,
+        "minecraft:amethyst_shard": 2
+      }
+    },
+    "netherite": {
+      "refiner": {
+        "Mesh": {
+          "count": 1,
+          "id": "coppermine:netherite_mesh"
+        },
+        "Overflow": "EXCESS"
+      },
+      "hopper": {},
+      "barrel": {
+        "coppermine:quartz_chips": 2,
+        "coppermine:tin_fines": 2,
+        "coppermine:coal_dust": 1,
+        "coppermine:luminous_grit": 2,
+        "coppermine:gold_fines": 3,
+        "coppermine:lapis_concentrate": 3,
+        "minecraft:amethyst_shard": 2
+      }
+    }
+  }
+}

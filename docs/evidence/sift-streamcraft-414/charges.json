@@ -1,0 +1,424 @@
+[
+  {
+    "kind": "diamond",
+    "sample": 1,
+    "before": {
+      "crusher": {
+        "Mesh": {
+          "count": 1,
+          "id": "coppermine:diamond_mesh"
+        },
+        "Overflow": "EXCESS"
+      },
+      "rpm": 32.0,
+      "network": {
+        "Capacity": 1024.0,
+        "Size": 3,
+        "AddedStress": 24.0,
+        "Id": 1924145389511,
+        "Stress": 768.0
+      },
+      "hopper": {},
+      "barrel": {}
+    },
+    "start": 5535,
+    "probe": {
+      "0": {
+        "tick": 5538,
+        "Working": {
+          "count": 1,
+          "id": "minecraft:cobblestone"
+        },
+        "Recipe": "create:milling/cobblestone",
+        "Duration": 250,
+        "Remaining": 250.0
+      },
+      "1": {
+        "tick": 5665,
+        "Working": {
+          "count": 1,
+          "id": "minecraft:sand"
+        },
+        "Recipe": "coppermine:milling/sand",
+        "Duration": 250,
+        "Remaining": 248.0
+      },
+      "2": {
+        "tick": 5791,
+        "Working": {
+          "count": 1,
+          "id": "minecraft:gravel"
+        },
+        "Recipe": "create:crushing/gravel",
+        "SiftRecipe": "coppermine:sifting/diamond_mesh",
+        "Duration": 250,
+        "Remaining": 210.0,
+        "MeshOrder": "diamond",
+        "SiftDefinition": "minecraft:gravel/coppermine:diamond_mesh|coppermine:quartz_chips*1@100|minecraft:flint*1@25|coppermine:tin_fines*1@100|coppermine:coal_dust*1@25|coppermine:luminous_grit*1@100|coppermine:gold_fines*1@30|coppermine:lapis_concentrate*1@100|coppermine:lapis_concentrate*1@20|minecraft:amethyst_shard*1@25|coppermine:gold_fines*1@100|minecraft:amethyst_shard*1@100|coppermine:uranium_fleck*1@2"
+      }
+    },
+    "after": {
+      "crusher": {
+        "Mesh": {
+          "count": 1,
+          "id": "coppermine:diamond_mesh"
+        },
+        "Overflow": "EXCESS"
+      },
+      "rpm": 32.0,
+      "network": {
+        "Capacity": 1024.0,
+        "Size": 3,
+        "AddedStress": 24.0,
+        "Id": 1924145389511,
+        "Stress": 768.0
+      },
+      "hopper": {},
+      "barrel": {
+        "coppermine:quartz_chips": 1,
+        "coppermine:tin_fines": 1,
+        "coppermine:luminous_grit": 1,
+        "coppermine:lapis_concentrate": 2,
+        "coppermine:gold_fines": 1,
+        "minecraft:amethyst_shard": 1
+      }
+    },
+    "items": {
+      "coppermine:quartz_chips": 1,
+      "coppermine:tin_fines": 1,
+      "coppermine:luminous_grit": 1,
+      "coppermine:lapis_concentrate": 2,
+      "coppermine:gold_fines": 1,
+      "minecraft:amethyst_shard": 1
+    },
+    "marks": [
+      367848,
+      367848
+    ],
+    "paid": {
+      "minecraft:cobblestone": 1
+    },
+    "received": {}
+  },
+  {
+    "kind": "diamond",
+    "sample": 2,
+    "before": {
+      "crusher": {
+        "Mesh": {
+          "count": 1,
+          "id": "coppermine:diamond_mesh"
+        },
+        "Overflow": "EXCESS"
+      },
+      "rpm": 32.0,
+      "network": {
+        "Capacity": 1024.0,
+        "Size": 3,
+        "AddedStress": 24.0,
+        "Id": 1924145389511,
+        "Stress": 768.0
+      },
+      "hopper": {},
+      "barrel": {
+        "coppermine:quartz_chips": 1,
+        "coppermine:tin_fines": 1,
+        "coppermine:luminous_grit": 1,
+        "coppermine:lapis_concentrate": 2,
+        "coppermine:gold_fines": 1,
+        "minecraft:amethyst_shard": 1
+      }
+    },
+    "start": 6289,
+    "probe": {
+      "0": {
+        "tick": 6292,
+        "Working": {
+          "count": 1,
+          "id": "minecraft:cobblestone"
+        },
+        "Recipe": "create:milling/cobblestone",
+        "Duration": 250,
+        "Remaining": 248.0
+      },
+      "1": {
+        "tick": 6418,
+        "Working": {
+          "count": 1,
+          "id": "minecraft:sand"
+        },
+        "Recipe": "coppermine:milling/sand",
+        "Duration": 250,
+        "Remaining": 248.0
+      },
+      "2": {
+        "tick": 6543,
+        "Working": {
+          "count": 1,
+          "id": "minecraft:gravel"
+        },
+        "Recipe": "create:crushing/gravel",
+        "SiftRecipe": "coppermine:sifting/diamond_mesh",
+        "Duration": 250,
+        "Remaining": 230.0,
+        "MeshOrder": "diamond",
+        "SiftDefinition": "minecraft:gravel/coppermine:diamond_mesh|coppermine:quartz_chips*1@100|minecraft:flint*1@25|coppermine:tin_fines*1@100|coppermine:coal_dust*1@25|coppermine:luminous_grit*1@100|coppermine:gold_fines*1@30|coppermine:lapis_concentrate*1@100|coppermine:lapis_concentrate*1@20|minecraft:amethyst_shard*1@25|coppermine:gold_fines*1@100|minecraft:amethyst_shard*1@100|coppermine:uranium_fleck*1@2"
+      }
+    },
+    "after": {
+      "crusher": {
+        "Mesh": {
+          "count": 1,
+          "id": "coppermine:diamond_mesh"
+        },
+        "Overflow": "EXCESS"
+      },
+      "rpm": 32.0,
+      "network": {
+        "Capacity": 1024.0,
+        "Size": 3,
+        "AddedStress": 24.0,
+        "Id": 1924145389511,
+        "Stress": 768.0
+      },
+      "hopper": {},
+      "barrel": {
+        "coppermine:quartz_chips": 2,
+        "coppermine:tin_fines": 2,
+        "coppermine:luminous_grit": 2,
+        "coppermine:lapis_concentrate": 3,
+        "coppermine:gold_fines": 2,
+        "minecraft:amethyst_shard": 2
+      }
+    },
+    "items": {
+      "coppermine:quartz_chips": 1,
+      "coppermine:tin_fines": 1,
+      "coppermine:luminous_grit": 1,
+      "coppermine:lapis_concentrate": 1,
+      "coppermine:gold_fines": 1,
+      "minecraft:amethyst_shard": 1
+    },
+    "marks": [
+      367848,
+      367848
+    ],
+    "paid": {
+      "minecraft:cobblestone": 1
+    },
+    "received": {}
+  },
+  {
+    "kind": "netherite",
+    "sample": 1,
+    "before": {
+      "crusher": {
+        "Mesh": {
+          "count": 1,
+          "id": "coppermine:netherite_mesh"
+        },
+        "Overflow": "EXCESS"
+      },
+      "rpm": 32.0,
+      "network": {
+        "Capacity": 1024.0,
+        "Size": 3,
+        "AddedStress": 24.0,
+        "Id": 4123168645063,
+        "Stress": 768.0
+      },
+      "hopper": {},
+      "barrel": {}
+    },
+    "start": 5908,
+    "probe": {
+      "0": {
+        "tick": 5911,
+        "Working": {
+          "count": 1,
+          "id": "minecraft:cobblestone"
+        },
+        "Recipe": "create:milling/cobblestone",
+        "Duration": 250,
+        "Remaining": 250.0
+      },
+      "1": {
+        "tick": 6037,
+        "Working": {
+          "count": 1,
+          "id": "minecraft:sand"
+        },
+        "Recipe": "coppermine:milling/sand",
+        "Duration": 250,
+        "Remaining": 250.0
+      },
+      "2": {
+        "tick": 6164,
+        "Working": {
+          "count": 1,
+          "id": "minecraft:gravel"
+        },
+        "Recipe": "create:crushing/gravel",
+        "SiftRecipe": "coppermine:sifting/netherite_mesh",
+        "Duration": 250,
+        "Remaining": 210.0,
+        "MeshOrder": "netherite",
+        "SiftDefinition": "minecraft:gravel/coppermine:netherite_mesh|coppermine:quartz_chips*1@100|minecraft:flint*1@25|coppermine:tin_fines*1@100|coppermine:coal_dust*1@25|coppermine:luminous_grit*1@100|coppermine:gold_fines*1@30|coppermine:lapis_concentrate*1@100|coppermine:lapis_concentrate*1@20|minecraft:amethyst_shard*1@25|coppermine:gold_fines*1@100|minecraft:amethyst_shard*1@100|coppermine:uranium_fleck*1@2|coppermine:netherite_fleck*1@1"
+      }
+    },
+    "after": {
+      "crusher": {
+        "Mesh": {
+          "count": 1,
+          "id": "coppermine:netherite_mesh"
+        },
+        "Overflow": "EXCESS"
+      },
+      "rpm": 32.0,
+      "network": {
+        "Capacity": 1024.0,
+        "Size": 3,
+        "AddedStress": 24.0,
+        "Id": 4123168645063,
+        "Stress": 768.0
+      },
+      "hopper": {},
+      "barrel": {
+        "coppermine:quartz_chips": 1,
+        "coppermine:tin_fines": 1,
+        "coppermine:coal_dust": 1,
+        "coppermine:luminous_grit": 1,
+        "coppermine:gold_fines": 2,
+        "coppermine:lapis_concentrate": 1,
+        "minecraft:amethyst_shard": 1
+      }
+    },
+    "items": {
+      "coppermine:quartz_chips": 1,
+      "coppermine:tin_fines": 1,
+      "coppermine:coal_dust": 1,
+      "coppermine:luminous_grit": 1,
+      "coppermine:gold_fines": 2,
+      "coppermine:lapis_concentrate": 1,
+      "minecraft:amethyst_shard": 1
+    },
+    "marks": [
+      367848,
+      367848
+    ],
+    "paid": {
+      "minecraft:cobblestone": 1
+    },
+    "received": {}
+  },
+  {
+    "kind": "netherite",
+    "sample": 2,
+    "before": {
+      "crusher": {
+        "Mesh": {
+          "count": 1,
+          "id": "coppermine:netherite_mesh"
+        },
+        "Overflow": "EXCESS"
+      },
+      "rpm": 32.0,
+      "network": {
+        "Capacity": 1024.0,
+        "Size": 3,
+        "AddedStress": 24.0,
+        "Id": 4123168645063,
+        "Stress": 768.0
+      },
+      "hopper": {},
+      "barrel": {
+        "coppermine:quartz_chips": 1,
+        "coppermine:tin_fines": 1,
+        "coppermine:coal_dust": 1,
+        "coppermine:luminous_grit": 1,
+        "coppermine:gold_fines": 2,
+        "coppermine:lapis_concentrate": 1,
+        "minecraft:amethyst_shard": 1
+      }
+    },
+    "start": 6651,
+    "probe": {
+      "0": {
+        "tick": 6654,
+        "Working": {
+          "count": 1,
+          "id": "minecraft:cobblestone"
+        },
+        "Recipe": "create:milling/cobblestone",
+        "Duration": 250,
+        "Remaining": 250.0
+      },
+      "1": {
+        "tick": 6780,
+        "Working": {
+          "count": 1,
+          "id": "minecraft:sand"
+        },
+        "Recipe": "coppermine:milling/sand",
+        "Duration": 250,
+        "Remaining": 250.0
+      },
+      "2": {
+        "tick": 6906,
+        "Working": {
+          "count": 1,
+          "id": "minecraft:gravel"
+        },
+        "Recipe": "create:crushing/gravel",
+        "SiftRecipe": "coppermine:sifting/netherite_mesh",
+        "Duration": 250,
+        "Remaining": 230.0,
+        "MeshOrder": "netherite",
+        "SiftDefinition": "minecraft:gravel/coppermine:netherite_mesh|coppermine:quartz_chips*1@100|minecraft:flint*1@25|coppermine:tin_fines*1@100|coppermine:coal_dust*1@25|coppermine:luminous_grit*1@100|coppermine:gold_fines*1@30|coppermine:lapis_concentrate*1@100|coppermine:lapis_concentrate*1@20|minecraft:amethyst_shard*1@25|coppermine:gold_fines*1@100|minecraft:amethyst_shard*1@100|coppermine:uranium_fleck*1@2|coppermine:netherite_fleck*1@1"
+      }
+    },
+    "after": {
+      "crusher": {
+        "Mesh": {
+          "count": 1,
+          "id": "coppermine:netherite_mesh"
+        },
+        "Overflow": "EXCESS"
+      },
+      "rpm": 32.0,
+      "network": {
+        "Capacity": 1024.0,
+        "Size": 3,
+        "AddedStress": 24.0,
+        "Id": 4123168645063,
+        "Stress": 768.0
+      },
+      "hopper": {},
+      "barrel": {
+        "coppermine:quartz_chips": 2,
+        "coppermine:tin_fines": 2,
+        "coppermine:coal_dust": 1,
+        "coppermine:luminous_grit": 2,
+        "coppermine:gold_fines": 3,
+        "coppermine:lapis_concentrate": 3,
+        "minecraft:amethyst_shard": 2
+      }
+    },
+    "items": {
+      "coppermine:quartz_chips": 1,
+      "coppermine:tin_fines": 1,
+      "coppermine:luminous_grit": 1,
+      "coppermine:gold_fines": 1,
+      "coppermine:lapis_concentrate": 2,
+      "minecraft:amethyst_shard": 1
+    },
+    "marks": [
+      367848,
+      367848
+    ],
+    "paid": {
+      "minecraft:cobblestone": 1
+    },
+    "received": {}
+  }
+]

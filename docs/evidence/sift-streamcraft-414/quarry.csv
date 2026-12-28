@@ -1,0 +1,5 @@
+mesh,charge,cobble,rpm,stress,capacity,quartz_chips,tin_fines,luminous_grit,gold_fines,lapis_concentrate,amethyst_shard,flint,coal_dust,uranium_fleck,netherite_fleck,recipe_total
+diamond,1,1,32,768,1024,1,1,1,1,2,1,0,0,0,0,7
+diamond,2,1,32,768,1024,1,1,1,1,1,1,0,0,0,0,6
+netherite,1,1,32,768,1024,1,1,1,2,1,1,0,1,0,0,8
+netherite,2,1,32,768,1024,1,1,1,1,2,1,0,0,0,0,7

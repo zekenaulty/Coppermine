@@ -1,0 +1,2017 @@
+[
+  {
+    "before": {
+      "label": "before-0",
+      "tick": 3206,
+      "mining": {
+        "Dry": 1,
+        "Marks": 367816,
+        "LastStroke": 2004,
+        "LastSift": {
+          "Xp": 2,
+          "Mesh": "item.coppermine.fiber_mesh",
+          "Products": {
+            "block.minecraft.andesite": 1,
+            "item.minecraft.iron_nugget": 1
+          },
+          "Grain": 1,
+          "Feed": "block.minecraft.cobblestone"
+        }
+      },
+      "balance": {
+        "minecraft:written_book": 1,
+        "coppermine:fiber_mesh": 1,
+        "coppermine:diamond_mesh": 1,
+        "coppermine:netherite_mesh": 1,
+        "coppermine:clockwork_boots": 1,
+        "coppermine:clockwork_leggings": 1,
+        "coppermine:clockwork_chestplate": 1,
+        "coppermine:clockwork_helmet": 1,
+        "minecraft:gravel": 64,
+        "coppermine:foldstone_grain": 1,
+        "minecraft:andesite": 1,
+        "minecraft:iron_nugget": 1,
+        "create:copper_nugget": 4
+      },
+      "skills": {
+        "Spent": 456,
+        "Ranks": {
+          "mining_deep_work": 3,
+          "mining_rhythm": 2
+        },
+        "Format": 2
+      },
+      "vanilla": [
+        0,
+        0.8571429
+      ]
+    },
+    "after": {
+      "label": "after-0",
+      "tick": 3214,
+      "mining": {
+        "Dry": 2,
+        "Marks": 367818,
+        "LastStroke": 3208,
+        "LastSift": {
+          "Mesh": "item.coppermine.diamond_mesh",
+          "Products": {
+            "item.coppermine.lapis_concentrate": 2,
+            "item.coppermine.quartz_chips": 1,
+            "item.minecraft.amethyst_shard": 2,
+            "item.coppermine.gold_fines": 2,
+            "item.coppermine.luminous_grit": 1,
+            "item.coppermine.tin_fines": 1
+          },
+          "Grain": 0,
+          "Feed": "block.minecraft.gravel"
+        }
+      },
+      "balance": {
+        "minecraft:written_book": 1,
+        "coppermine:fiber_mesh": 1,
+        "coppermine:diamond_mesh": 1,
+        "coppermine:netherite_mesh": 1,
+        "coppermine:clockwork_boots": 1,
+        "coppermine:clockwork_leggings": 1,
+        "coppermine:clockwork_chestplate": 1,
+        "coppermine:clockwork_helmet": 1,
+        "minecraft:gravel": 60,
+        "coppermine:foldstone_grain": 1,
+        "minecraft:andesite": 1,
+        "minecraft:iron_nugget": 1,
+        "create:copper_nugget": 4,
+        "coppermine:quartz_chips": 1,
+        "coppermine:tin_fines": 1,
+        "coppermine:luminous_grit": 1,
+        "coppermine:gold_fines": 2,
+        "coppermine:lapis_concentrate": 2,
+        "minecraft:amethyst_shard": 2
+      },
+      "skills": {
+        "Spent": 456,
+        "Ranks": {
+          "mining_deep_work": 3,
+          "mining_rhythm": 2
+        },
+        "Format": 2
+      },
+      "vanilla": [
+        0,
+        0.8571429
+      ]
+    }
+  },
+  {
+    "before": {
+      "label": "before-1",
+      "tick": 3330,
+      "mining": {
+        "Dry": 2,
+        "Marks": 367818,
+        "LastStroke": 3208,
+        "LastSift": {
+          "Mesh": "item.coppermine.diamond_mesh",
+          "Products": {
+            "item.coppermine.lapis_concentrate": 2,
+            "item.coppermine.quartz_chips": 1,
+            "item.minecraft.amethyst_shard": 2,
+            "item.coppermine.gold_fines": 2,
+            "item.coppermine.luminous_grit": 1,
+            "item.coppermine.tin_fines": 1
+          },
+          "Grain": 0,
+          "Feed": "block.minecraft.gravel"
+        }
+      },
+      "balance": {
+        "minecraft:written_book": 1,
+        "coppermine:fiber_mesh": 1,
+        "coppermine:diamond_mesh": 1,
+        "coppermine:netherite_mesh": 1,
+        "coppermine:clockwork_boots": 1,
+        "coppermine:clockwork_leggings": 1,
+        "coppermine:clockwork_chestplate": 1,
+        "coppermine:clockwork_helmet": 1,
+        "minecraft:gravel": 60,
+        "coppermine:foldstone_grain": 1,
+        "minecraft:andesite": 1,
+        "minecraft:iron_nugget": 1,
+        "create:copper_nugget": 4,
+        "coppermine:quartz_chips": 1,
+        "coppermine:tin_fines": 1,
+        "coppermine:luminous_grit": 1,
+        "coppermine:gold_fines": 2,
+        "coppermine:lapis_concentrate": 2,
+        "minecraft:amethyst_shard": 2
+      },
+      "skills": {
+        "Spent": 456,
+        "Ranks": {
+          "mining_deep_work": 3,
+          "mining_rhythm": 2
+        },
+        "Format": 2
+      },
+      "vanilla": [
+        0,
+        0.8571429
+      ]
+    },
+    "after": {
+      "label": "after-1",
+      "tick": 3339,
+      "mining": {
+        "Dry": 3,
+        "Marks": 367820,
+        "LastStroke": 3332,
+        "LastSift": {
+          "Mesh": "item.coppermine.diamond_mesh",
+          "Products": {
+            "item.coppermine.lapis_concentrate": 2,
+            "item.coppermine.quartz_chips": 1,
+            "item.minecraft.amethyst_shard": 1,
+            "item.coppermine.gold_fines": 1,
+            "item.coppermine.luminous_grit": 1,
+            "item.coppermine.tin_fines": 1
+          },
+          "Grain": 0,
+          "Feed": "block.minecraft.gravel"
+        }
+      },
+      "balance": {
+        "minecraft:written_book": 1,
+        "coppermine:fiber_mesh": 1,
+        "coppermine:diamond_mesh": 1,
+        "coppermine:netherite_mesh": 1,
+        "coppermine:clockwork_boots": 1,
+        "coppermine:clockwork_leggings": 1,
+        "coppermine:clockwork_chestplate": 1,
+        "coppermine:clockwork_helmet": 1,
+        "minecraft:gravel": 56,
+        "coppermine:foldstone_grain": 1,
+        "minecraft:andesite": 1,
+        "minecraft:iron_nugget": 1,
+        "create:copper_nugget": 4,
+        "coppermine:quartz_chips": 2,
+        "coppermine:tin_fines": 2,
+        "coppermine:luminous_grit": 2,
+        "coppermine:gold_fines": 3,
+        "coppermine:lapis_concentrate": 4,
+        "minecraft:amethyst_shard": 3
+      },
+      "skills": {
+        "Spent": 456,
+        "Ranks": {
+          "mining_deep_work": 3,
+          "mining_rhythm": 2
+        },
+        "Format": 2
+      },
+      "vanilla": [
+        0,
+        0.8571429
+      ]
+    }
+  },
+  {
+    "before": {
+      "label": "before-2",
+      "tick": 3341,
+      "mining": {
+        "Dry": 3,
+        "Marks": 367820,
+        "LastStroke": 3332,
+        "LastSift": {
+          "Mesh": "item.coppermine.diamond_mesh",
+          "Products": {
+            "item.coppermine.lapis_concentrate": 2,
+            "item.coppermine.quartz_chips": 1,
+            "item.minecraft.amethyst_shard": 1,
+            "item.coppermine.gold_fines": 1,
+            "item.coppermine.luminous_grit": 1,
+            "item.coppermine.tin_fines": 1
+          },
+          "Grain": 0,
+          "Feed": "block.minecraft.gravel"
+        }
+      },
+      "balance": {
+        "minecraft:written_book": 1,
+        "coppermine:fiber_mesh": 1,
+        "coppermine:diamond_mesh": 1,
+        "coppermine:netherite_mesh": 1,
+        "coppermine:clockwork_boots": 1,
+        "coppermine:clockwork_leggings": 1,
+        "coppermine:clockwork_chestplate": 1,
+        "coppermine:clockwork_helmet": 1,
+        "minecraft:gravel": 56,
+        "coppermine:foldstone_grain": 1,
+        "minecraft:andesite": 1,
+        "minecraft:iron_nugget": 1,
+        "create:copper_nugget": 4,
+        "coppermine:quartz_chips": 2,
+        "coppermine:tin_fines": 2,
+        "coppermine:luminous_grit": 2,
+        "coppermine:gold_fines": 3,
+        "coppermine:lapis_concentrate": 4,
+        "minecraft:amethyst_shard": 3
+      },
+      "skills": {
+        "Spent": 456,
+        "Ranks": {
+          "mining_deep_work": 3,
+          "mining_rhythm": 2
+        },
+        "Format": 2
+      },
+      "vanilla": [
+        0,
+        0.8571429
+      ]
+    },
+    "after": {
+      "label": "after-2",
+      "tick": 3387,
+      "mining": {
+        "Dry": 4,
+        "Marks": 367822,
+        "LastStroke": 3380,
+        "LastSift": {
+          "Products": {
+            "item.coppermine.quartz_chips": 1,
+            "item.coppermine.gold_fines": 2,
+            "item.coppermine.lapis_concentrate": 1,
+            "item.coppermine.coal_dust": 1,
+            "item.minecraft.amethyst_shard": 1,
+            "item.minecraft.flint": 1,
+            "item.coppermine.luminous_grit": 1,
+            "item.coppermine.tin_fines": 1
+          },
+          "Grain": 0,
+          "Find": "item.create.copper_nugget",
+          "Pocket": 0,
+          "Mesh": "item.coppermine.diamond_mesh",
+          "Count": 5,
+          "Feed": "block.minecraft.gravel"
+        }
+      },
+      "balance": {
+        "minecraft:written_book": 1,
+        "coppermine:fiber_mesh": 1,
+        "coppermine:diamond_mesh": 1,
+        "coppermine:netherite_mesh": 1,
+        "coppermine:clockwork_boots": 1,
+        "coppermine:clockwork_leggings": 1,
+        "coppermine:clockwork_chestplate": 1,
+        "coppermine:clockwork_helmet": 1,
+        "minecraft:gravel": 52,
+        "coppermine:foldstone_grain": 1,
+        "minecraft:andesite": 1,
+        "minecraft:iron_nugget": 1,
+        "create:copper_nugget": 9,
+        "coppermine:quartz_chips": 3,
+        "coppermine:tin_fines": 3,
+        "coppermine:luminous_grit": 3,
+        "coppermine:gold_fines": 5,
+        "coppermine:lapis_concentrate": 5,
+        "minecraft:amethyst_shard": 4,
+        "minecraft:flint": 1,
+        "coppermine:coal_dust": 1
+      },
+      "skills": {
+        "Spent": 456,
+        "Ranks": {
+          "mining_deep_work": 3,
+          "mining_rhythm": 2
+        },
+        "Format": 2
+      },
+      "vanilla": [
+        0,
+        0.8571429
+      ]
+    }
+  },
+  {
+    "before": {
+      "label": "before-3",
+      "tick": 3389,
+      "mining": {
+        "Dry": 4,
+        "Marks": 367822,
+        "LastStroke": 3380,
+        "LastSift": {
+          "Products": {
+            "item.coppermine.quartz_chips": 1,
+            "item.coppermine.gold_fines": 2,
+            "item.coppermine.lapis_concentrate": 1,
+            "item.coppermine.coal_dust": 1,
+            "item.minecraft.amethyst_shard": 1,
+            "item.minecraft.flint": 1,
+            "item.coppermine.luminous_grit": 1,
+            "item.coppermine.tin_fines": 1
+          },
+          "Grain": 0,
+          "Find": "item.create.copper_nugget",
+          "Pocket": 0,
+          "Mesh": "item.coppermine.diamond_mesh",
+          "Count": 5,
+          "Feed": "block.minecraft.gravel"
+        }
+      },
+      "balance": {
+        "minecraft:written_book": 1,
+        "coppermine:fiber_mesh": 1,
+        "coppermine:diamond_mesh": 1,
+        "coppermine:netherite_mesh": 1,
+        "coppermine:clockwork_boots": 1,
+        "coppermine:clockwork_leggings": 1,
+        "coppermine:clockwork_chestplate": 1,
+        "coppermine:clockwork_helmet": 1,
+        "minecraft:gravel": 52,
+        "coppermine:foldstone_grain": 1,
+        "minecraft:andesite": 1,
+        "minecraft:iron_nugget": 1,
+        "create:copper_nugget": 9,
+        "coppermine:quartz_chips": 3,
+        "coppermine:tin_fines": 3,
+        "coppermine:luminous_grit": 3,
+        "coppermine:gold_fines": 5,
+        "coppermine:lapis_concentrate": 5,
+        "minecraft:amethyst_shard": 4,
+        "minecraft:flint": 1,
+        "coppermine:coal_dust": 1
+      },
+      "skills": {
+        "Spent": 456,
+        "Ranks": {
+          "mining_deep_work": 3,
+          "mining_rhythm": 2
+        },
+        "Format": 2
+      },
+      "vanilla": [
+        0,
+        0.8571429
+      ]
+    },
+    "after": {
+      "label": "after-3",
+      "tick": 3434,
+      "mining": {
+        "Dry": 0,
+        "Marks": 367824,
+        "Found": 1,
+        "LastStroke": 3427,
+        "LastSift": {
+          "Products": {
+            "item.coppermine.lapis_concentrate": 1,
+            "item.coppermine.quartz_chips": 1,
+            "item.minecraft.amethyst_shard": 1,
+            "item.coppermine.gold_fines": 1,
+            "item.coppermine.luminous_grit": 1,
+            "item.coppermine.tin_fines": 1
+          },
+          "Grain": 0,
+          "Find": "item.create.raw_zinc",
+          "Pocket": 1,
+          "Xp": 29,
+          "Mesh": "item.coppermine.diamond_mesh",
+          "Count": 3,
+          "Feed": "block.minecraft.gravel"
+        }
+      },
+      "balance": {
+        "minecraft:written_book": 1,
+        "coppermine:fiber_mesh": 1,
+        "coppermine:diamond_mesh": 1,
+        "coppermine:netherite_mesh": 1,
+        "coppermine:clockwork_boots": 1,
+        "coppermine:clockwork_leggings": 1,
+        "coppermine:clockwork_chestplate": 1,
+        "coppermine:clockwork_helmet": 1,
+        "minecraft:gravel": 48,
+        "coppermine:foldstone_grain": 1,
+        "minecraft:andesite": 1,
+        "minecraft:iron_nugget": 1,
+        "create:copper_nugget": 9,
+        "coppermine:quartz_chips": 4,
+        "coppermine:tin_fines": 4,
+        "coppermine:luminous_grit": 4,
+        "coppermine:gold_fines": 6,
+        "coppermine:lapis_concentrate": 6,
+        "minecraft:amethyst_shard": 5,
+        "minecraft:flint": 1,
+        "coppermine:coal_dust": 1,
+        "create:raw_zinc": 3
+      },
+      "skills": {
+        "Spent": 456,
+        "Ranks": {
+          "mining_deep_work": 3,
+          "mining_rhythm": 2
+        },
+        "Format": 2
+      },
+      "vanilla": [
+        3,
+        0.61538464
+      ]
+    }
+  },
+  {
+    "before": {
+      "label": "before-4",
+      "tick": 3438,
+      "mining": {
+        "Dry": 0,
+        "Marks": 367824,
+        "Found": 1,
+        "LastStroke": 3427,
+        "LastSift": {
+          "Products": {
+            "item.coppermine.lapis_concentrate": 1,
+            "item.coppermine.quartz_chips": 1,
+            "item.minecraft.amethyst_shard": 1,
+            "item.coppermine.gold_fines": 1,
+            "item.coppermine.luminous_grit": 1,
+            "item.coppermine.tin_fines": 1
+          },
+          "Grain": 0,
+          "Find": "item.create.raw_zinc",
+          "Pocket": 1,
+          "Xp": 29,
+          "Mesh": "item.coppermine.diamond_mesh",
+          "Count": 3,
+          "Feed": "block.minecraft.gravel"
+        }
+      },
+      "balance": {
+        "minecraft:written_book": 1,
+        "coppermine:fiber_mesh": 1,
+        "coppermine:diamond_mesh": 1,
+        "coppermine:netherite_mesh": 1,
+        "coppermine:clockwork_boots": 1,
+        "coppermine:clockwork_leggings": 1,
+        "coppermine:clockwork_chestplate": 1,
+        "coppermine:clockwork_helmet": 1,
+        "minecraft:gravel": 48,
+        "coppermine:foldstone_grain": 1,
+        "minecraft:andesite": 1,
+        "minecraft:iron_nugget": 1,
+        "create:copper_nugget": 9,
+        "coppermine:quartz_chips": 4,
+        "coppermine:tin_fines": 4,
+        "coppermine:luminous_grit": 4,
+        "coppermine:gold_fines": 6,
+        "coppermine:lapis_concentrate": 6,
+        "minecraft:amethyst_shard": 5,
+        "minecraft:flint": 1,
+        "coppermine:coal_dust": 1,
+        "create:raw_zinc": 3
+      },
+      "skills": {
+        "Spent": 456,
+        "Ranks": {
+          "mining_deep_work": 3,
+          "mining_rhythm": 2
+        },
+        "Format": 2
+      },
+      "vanilla": [
+        3,
+        0.61538464
+      ]
+    },
+    "after": {
+      "label": "after-4",
+      "tick": 3481,
+      "mining": {
+        "Dry": 0,
+        "Marks": 367826,
+        "Found": 1,
+        "LastStroke": 3474,
+        "LastSift": {
+          "Products": {
+            "item.coppermine.lapis_concentrate": 1,
+            "item.coppermine.quartz_chips": 1,
+            "item.minecraft.amethyst_shard": 2,
+            "item.coppermine.gold_fines": 1,
+            "item.coppermine.luminous_grit": 1,
+            "item.coppermine.tin_fines": 1
+          },
+          "Grain": 0,
+          "Find": "item.create.zinc_nugget",
+          "Pocket": 1,
+          "Xp": 25,
+          "Mesh": "item.coppermine.netherite_mesh",
+          "Count": 10,
+          "Feed": "block.minecraft.gravel"
+        }
+      },
+      "balance": {
+        "minecraft:written_book": 1,
+        "coppermine:fiber_mesh": 1,
+        "coppermine:diamond_mesh": 1,
+        "coppermine:netherite_mesh": 1,
+        "coppermine:clockwork_boots": 1,
+        "coppermine:clockwork_leggings": 1,
+        "coppermine:clockwork_chestplate": 1,
+        "coppermine:clockwork_helmet": 1,
+        "minecraft:gravel": 44,
+        "coppermine:foldstone_grain": 1,
+        "minecraft:andesite": 1,
+        "minecraft:iron_nugget": 1,
+        "create:copper_nugget": 9,
+        "coppermine:quartz_chips": 5,
+        "coppermine:tin_fines": 5,
+        "coppermine:luminous_grit": 5,
+        "coppermine:gold_fines": 7,
+        "coppermine:lapis_concentrate": 7,
+        "minecraft:amethyst_shard": 7,
+        "minecraft:flint": 1,
+        "coppermine:coal_dust": 1,
+        "create:raw_zinc": 3,
+        "create:zinc_nugget": 10
+      },
+      "skills": {
+        "Spent": 456,
+        "Ranks": {
+          "mining_deep_work": 3,
+          "mining_rhythm": 2
+        },
+        "Format": 2
+      },
+      "vanilla": [
+        5,
+        0.2941176
+      ]
+    }
+  },
+  {
+    "before": {
+      "label": "before-5",
+      "tick": 3484,
+      "mining": {
+        "Dry": 0,
+        "Marks": 367826,
+        "Found": 1,
+        "LastStroke": 3474,
+        "LastSift": {
+          "Products": {
+            "item.coppermine.lapis_concentrate": 1,
+            "item.coppermine.quartz_chips": 1,
+            "item.minecraft.amethyst_shard": 2,
+            "item.coppermine.gold_fines": 1,
+            "item.coppermine.luminous_grit": 1,
+            "item.coppermine.tin_fines": 1
+          },
+          "Grain": 0,
+          "Find": "item.create.zinc_nugget",
+          "Pocket": 1,
+          "Xp": 25,
+          "Mesh": "item.coppermine.netherite_mesh",
+          "Count": 10,
+          "Feed": "block.minecraft.gravel"
+        }
+      },
+      "balance": {
+        "minecraft:written_book": 1,
+        "coppermine:fiber_mesh": 1,
+        "coppermine:diamond_mesh": 1,
+        "coppermine:netherite_mesh": 1,
+        "coppermine:clockwork_boots": 1,
+        "coppermine:clockwork_leggings": 1,
+        "coppermine:clockwork_chestplate": 1,
+        "coppermine:clockwork_helmet": 1,
+        "minecraft:gravel": 44,
+        "coppermine:foldstone_grain": 1,
+        "minecraft:andesite": 1,
+        "minecraft:iron_nugget": 1,
+        "create:copper_nugget": 9,
+        "coppermine:quartz_chips": 5,
+        "coppermine:tin_fines": 5,
+        "coppermine:luminous_grit": 5,
+        "coppermine:gold_fines": 7,
+        "coppermine:lapis_concentrate": 7,
+        "minecraft:amethyst_shard": 7,
+        "minecraft:flint": 1,
+        "coppermine:coal_dust": 1,
+        "create:raw_zinc": 3,
+        "create:zinc_nugget": 10
+      },
+      "skills": {
+        "Spent": 456,
+        "Ranks": {
+          "mining_deep_work": 3,
+          "mining_rhythm": 2
+        },
+        "Format": 2
+      },
+      "vanilla": [
+        5,
+        0.2941176
+      ]
+    },
+    "after": {
+      "label": "after-5",
+      "tick": 3529,
+      "mining": {
+        "Dry": 0,
+        "Marks": 367828,
+        "Found": 1,
+        "LastStroke": 3522,
+        "LastSift": {
+          "Products": {
+            "item.coppermine.quartz_chips": 1,
+            "item.coppermine.gold_fines": 2,
+            "item.coppermine.lapis_concentrate": 1,
+            "item.coppermine.coal_dust": 1,
+            "item.minecraft.amethyst_shard": 1,
+            "item.coppermine.luminous_grit": 1,
+            "item.coppermine.tin_fines": 1
+          },
+          "Grain": 0,
+          "Find": "item.create.raw_zinc",
+          "Pocket": 1,
+          "Xp": 25,
+          "Mesh": "item.coppermine.netherite_mesh",
+          "Count": 3,
+          "Feed": "block.minecraft.gravel"
+        }
+      },
+      "balance": {
+        "minecraft:written_book": 1,
+        "coppermine:fiber_mesh": 1,
+        "coppermine:diamond_mesh": 1,
+        "coppermine:netherite_mesh": 1,
+        "coppermine:clockwork_boots": 1,
+        "coppermine:clockwork_leggings": 1,
+        "coppermine:clockwork_chestplate": 1,
+        "coppermine:clockwork_helmet": 1,
+        "minecraft:gravel": 40,
+        "coppermine:foldstone_grain": 1,
+        "minecraft:andesite": 1,
+        "minecraft:iron_nugget": 1,
+        "create:copper_nugget": 9,
+        "coppermine:quartz_chips": 6,
+        "coppermine:tin_fines": 6,
+        "coppermine:luminous_grit": 6,
+        "coppermine:gold_fines": 9,
+        "coppermine:lapis_concentrate": 8,
+        "minecraft:amethyst_shard": 8,
+        "minecraft:flint": 1,
+        "coppermine:coal_dust": 2,
+        "create:raw_zinc": 6,
+        "create:zinc_nugget": 10
+      },
+      "skills": {
+        "Spent": 456,
+        "Ranks": {
+          "mining_deep_work": 3,
+          "mining_rhythm": 2
+        },
+        "Format": 2
+      },
+      "vanilla": [
+        6,
+        0.6842104
+      ]
+    }
+  },
+  {
+    "before": {
+      "label": "before-6",
+      "tick": 3532,
+      "mining": {
+        "Dry": 0,
+        "Marks": 367828,
+        "Found": 1,
+        "LastStroke": 3522,
+        "LastSift": {
+          "Products": {
+            "item.coppermine.quartz_chips": 1,
+            "item.coppermine.gold_fines": 2,
+            "item.coppermine.lapis_concentrate": 1,
+            "item.coppermine.coal_dust": 1,
+            "item.minecraft.amethyst_shard": 1,
+            "item.coppermine.luminous_grit": 1,
+            "item.coppermine.tin_fines": 1
+          },
+          "Grain": 0,
+          "Find": "item.create.raw_zinc",
+          "Pocket": 1,
+          "Xp": 25,
+          "Mesh": "item.coppermine.netherite_mesh",
+          "Count": 3,
+          "Feed": "block.minecraft.gravel"
+        }
+      },
+      "balance": {
+        "minecraft:written_book": 1,
+        "coppermine:fiber_mesh": 1,
+        "coppermine:diamond_mesh": 1,
+        "coppermine:netherite_mesh": 1,
+        "coppermine:clockwork_boots": 1,
+        "coppermine:clockwork_leggings": 1,
+        "coppermine:clockwork_chestplate": 1,
+        "coppermine:clockwork_helmet": 1,
+        "minecraft:gravel": 40,
+        "coppermine:foldstone_grain": 1,
+        "minecraft:andesite": 1,
+        "minecraft:iron_nugget": 1,
+        "create:copper_nugget": 9,
+        "coppermine:quartz_chips": 6,
+        "coppermine:tin_fines": 6,
+        "coppermine:luminous_grit": 6,
+        "coppermine:gold_fines": 9,
+        "coppermine:lapis_concentrate": 8,
+        "minecraft:amethyst_shard": 8,
+        "minecraft:flint": 1,
+        "coppermine:coal_dust": 2,
+        "create:raw_zinc": 6,
+        "create:zinc_nugget": 10
+      },
+      "skills": {
+        "Spent": 456,
+        "Ranks": {
+          "mining_deep_work": 3,
+          "mining_rhythm": 2
+        },
+        "Format": 2
+      },
+      "vanilla": [
+        6,
+        0.6842104
+      ]
+    },
+    "after": {
+      "label": "after-6",
+      "tick": 3575,
+      "mining": {
+        "Dry": 1,
+        "Marks": 367830,
+        "Found": 1,
+        "LastStroke": 3567,
+        "LastSift": {
+          "Products": {
+            "item.coppermine.quartz_chips": 1,
+            "item.coppermine.gold_fines": 1,
+            "item.coppermine.lapis_concentrate": 1,
+            "item.coppermine.coal_dust": 1,
+            "item.minecraft.amethyst_shard": 1,
+            "item.coppermine.luminous_grit": 1,
+            "item.coppermine.tin_fines": 1
+          },
+          "Grain": 0,
+          "Find": "item.minecraft.flint",
+          "Pocket": 0,
+          "Mesh": "item.coppermine.netherite_mesh",
+          "Count": 2,
+          "Feed": "block.minecraft.gravel"
+        }
+      },
+      "balance": {
+        "minecraft:written_book": 1,
+        "coppermine:fiber_mesh": 1,
+        "coppermine:diamond_mesh": 1,
+        "coppermine:netherite_mesh": 1,
+        "coppermine:clockwork_boots": 1,
+        "coppermine:clockwork_leggings": 1,
+        "coppermine:clockwork_chestplate": 1,
+        "coppermine:clockwork_helmet": 1,
+        "minecraft:gravel": 36,
+        "coppermine:foldstone_grain": 1,
+        "minecraft:andesite": 1,
+        "minecraft:iron_nugget": 1,
+        "create:copper_nugget": 9,
+        "coppermine:quartz_chips": 7,
+        "coppermine:tin_fines": 7,
+        "coppermine:luminous_grit": 7,
+        "coppermine:gold_fines": 10,
+        "coppermine:lapis_concentrate": 9,
+        "minecraft:amethyst_shard": 9,
+        "minecraft:flint": 3,
+        "coppermine:coal_dust": 3,
+        "create:raw_zinc": 6,
+        "create:zinc_nugget": 10
+      },
+      "skills": {
+        "Spent": 456,
+        "Ranks": {
+          "mining_deep_work": 3,
+          "mining_rhythm": 2
+        },
+        "Format": 2
+      },
+      "vanilla": [
+        6,
+        0.6842104
+      ]
+    }
+  },
+  {
+    "before": {
+      "label": "before-7",
+      "tick": 3577,
+      "mining": {
+        "Dry": 1,
+        "Marks": 367830,
+        "Found": 1,
+        "LastStroke": 3567,
+        "LastSift": {
+          "Products": {
+            "item.coppermine.quartz_chips": 1,
+            "item.coppermine.gold_fines": 1,
+            "item.coppermine.lapis_concentrate": 1,
+            "item.coppermine.coal_dust": 1,
+            "item.minecraft.amethyst_shard": 1,
+            "item.coppermine.luminous_grit": 1,
+            "item.coppermine.tin_fines": 1
+          },
+          "Grain": 0,
+          "Find": "item.minecraft.flint",
+          "Pocket": 0,
+          "Mesh": "item.coppermine.netherite_mesh",
+          "Count": 2,
+          "Feed": "block.minecraft.gravel"
+        }
+      },
+      "balance": {
+        "minecraft:written_book": 1,
+        "coppermine:fiber_mesh": 1,
+        "coppermine:diamond_mesh": 1,
+        "coppermine:netherite_mesh": 1,
+        "coppermine:clockwork_boots": 1,
+        "coppermine:clockwork_leggings": 1,
+        "coppermine:clockwork_chestplate": 1,
+        "coppermine:clockwork_helmet": 1,
+        "minecraft:gravel": 36,
+        "coppermine:foldstone_grain": 1,
+        "minecraft:andesite": 1,
+        "minecraft:iron_nugget": 1,
+        "create:copper_nugget": 9,
+        "coppermine:quartz_chips": 7,
+        "coppermine:tin_fines": 7,
+        "coppermine:luminous_grit": 7,
+        "coppermine:gold_fines": 10,
+        "coppermine:lapis_concentrate": 9,
+        "minecraft:amethyst_shard": 9,
+        "minecraft:flint": 3,
+        "coppermine:coal_dust": 3,
+        "create:raw_zinc": 6,
+        "create:zinc_nugget": 10
+      },
+      "skills": {
+        "Spent": 456,
+        "Ranks": {
+          "mining_deep_work": 3,
+          "mining_rhythm": 2
+        },
+        "Format": 2
+      },
+      "vanilla": [
+        6,
+        0.6842104
+      ]
+    },
+    "after": {
+      "label": "after-7",
+      "tick": 3620,
+      "mining": {
+        "Dry": 2,
+        "Marks": 367832,
+        "Found": 1,
+        "LastStroke": 3613,
+        "LastSift": {
+          "Products": {
+            "item.coppermine.lapis_concentrate": 2,
+            "item.coppermine.quartz_chips": 1,
+            "item.minecraft.amethyst_shard": 1,
+            "item.coppermine.gold_fines": 1,
+            "item.coppermine.luminous_grit": 1,
+            "item.coppermine.tin_fines": 1
+          },
+          "Grain": 0,
+          "Find": "item.coppermine.coal_dust",
+          "Pocket": 0,
+          "Mesh": "item.coppermine.netherite_mesh",
+          "Count": 2,
+          "Feed": "block.minecraft.gravel"
+        }
+      },
+      "balance": {
+        "minecraft:written_book": 1,
+        "coppermine:fiber_mesh": 1,
+        "coppermine:diamond_mesh": 1,
+        "coppermine:netherite_mesh": 1,
+        "coppermine:clockwork_boots": 1,
+        "coppermine:clockwork_leggings": 1,
+        "coppermine:clockwork_chestplate": 1,
+        "coppermine:clockwork_helmet": 1,
+        "minecraft:gravel": 32,
+        "coppermine:foldstone_grain": 1,
+        "minecraft:andesite": 1,
+        "minecraft:iron_nugget": 1,
+        "create:copper_nugget": 9,
+        "coppermine:quartz_chips": 8,
+        "coppermine:tin_fines": 8,
+        "coppermine:luminous_grit": 8,
+        "coppermine:gold_fines": 11,
+        "coppermine:lapis_concentrate": 11,
+        "minecraft:amethyst_shard": 10,
+        "minecraft:flint": 3,
+        "coppermine:coal_dust": 5,
+        "create:raw_zinc": 6,
+        "create:zinc_nugget": 10
+      },
+      "skills": {
+        "Spent": 456,
+        "Ranks": {
+          "mining_deep_work": 3,
+          "mining_rhythm": 2
+        },
+        "Format": 2
+      },
+      "vanilla": [
+        6,
+        0.6842104
+      ]
+    }
+  },
+  {
+    "before": {
+      "label": "before-8",
+      "tick": 4167,
+      "mining": {
+        "Dry": 2,
+        "Marks": 367832,
+        "Found": 1,
+        "LastStroke": 3613,
+        "LastSift": {
+          "Products": {
+            "item.coppermine.lapis_concentrate": 2,
+            "item.coppermine.quartz_chips": 1,
+            "item.minecraft.amethyst_shard": 1,
+            "item.coppermine.gold_fines": 1,
+            "item.coppermine.luminous_grit": 1,
+            "item.coppermine.tin_fines": 1
+          },
+          "Grain": 0,
+          "Find": "item.coppermine.coal_dust",
+          "Pocket": 0,
+          "Mesh": "item.coppermine.netherite_mesh",
+          "Count": 2,
+          "Feed": "block.minecraft.gravel"
+        }
+      },
+      "balance": {
+        "minecraft:written_book": 1,
+        "coppermine:fiber_mesh": 1,
+        "coppermine:diamond_mesh": 1,
+        "coppermine:netherite_mesh": 1,
+        "coppermine:clockwork_boots": 1,
+        "coppermine:clockwork_leggings": 1,
+        "coppermine:clockwork_chestplate": 1,
+        "coppermine:clockwork_helmet": 1,
+        "minecraft:gravel": 32,
+        "coppermine:foldstone_grain": 1,
+        "minecraft:andesite": 1,
+        "minecraft:iron_nugget": 1,
+        "create:copper_nugget": 9,
+        "coppermine:quartz_chips": 8,
+        "coppermine:tin_fines": 8,
+        "coppermine:luminous_grit": 8,
+        "coppermine:gold_fines": 11,
+        "coppermine:lapis_concentrate": 11,
+        "minecraft:amethyst_shard": 10,
+        "minecraft:flint": 3,
+        "coppermine:coal_dust": 5,
+        "create:raw_zinc": 6,
+        "create:zinc_nugget": 10
+      },
+      "skills": {
+        "Spent": 367816,
+        "Ranks": {
+          "mining_deep_work": 3,
+          "mining_rhythm": 2,
+          "mining_streamcraft_mastery": 20
+        },
+        "Format": 2
+      },
+      "vanilla": [
+        6,
+        0.6842104
+      ]
+    },
+    "after": {
+      "label": "after-8",
+      "tick": 4177,
+      "mining": {
+        "Dry": 3,
+        "Marks": 367834,
+        "Found": 1,
+        "LastStroke": 4171,
+        "LastSift": {
+          "Products": {
+            "item.coppermine.quartz_chips": 2,
+            "item.coppermine.gold_fines": 1,
+            "item.coppermine.lapis_concentrate": 2,
+            "item.minecraft.amethyst_shard": 1,
+            "item.minecraft.flint": 1,
+            "item.coppermine.luminous_grit": 1,
+            "item.coppermine.tin_fines": 1
+          },
+          "Grain": 0,
+          "Find": "item.minecraft.flint",
+          "Pocket": 0,
+          "Mesh": "item.coppermine.diamond_mesh",
+          "Count": 2,
+          "Feed": "block.minecraft.gravel"
+        }
+      },
+      "balance": {
+        "minecraft:written_book": 1,
+        "coppermine:fiber_mesh": 1,
+        "coppermine:diamond_mesh": 1,
+        "coppermine:netherite_mesh": 1,
+        "coppermine:clockwork_boots": 1,
+        "coppermine:clockwork_leggings": 1,
+        "coppermine:clockwork_chestplate": 1,
+        "coppermine:clockwork_helmet": 1,
+        "minecraft:gravel": 28,
+        "coppermine:foldstone_grain": 1,
+        "minecraft:andesite": 1,
+        "minecraft:iron_nugget": 1,
+        "create:copper_nugget": 9,
+        "coppermine:quartz_chips": 10,
+        "coppermine:tin_fines": 9,
+        "coppermine:luminous_grit": 9,
+        "coppermine:gold_fines": 12,
+        "coppermine:lapis_concentrate": 13,
+        "minecraft:amethyst_shard": 11,
+        "minecraft:flint": 6,
+        "coppermine:coal_dust": 5,
+        "create:raw_zinc": 6,
+        "create:zinc_nugget": 10
+      },
+      "skills": {
+        "Spent": 367816,
+        "Ranks": {
+          "mining_deep_work": 3,
+          "mining_rhythm": 2,
+          "mining_streamcraft_mastery": 20
+        },
+        "Format": 2
+      },
+      "vanilla": [
+        6,
+        0.6842104
+      ]
+    }
+  },
+  {
+    "before": {
+      "label": "before-9",
+      "tick": 4190,
+      "mining": {
+        "Dry": 3,
+        "Marks": 367834,
+        "Found": 1,
+        "LastStroke": 4171,
+        "LastSift": {
+          "Products": {
+            "item.coppermine.quartz_chips": 2,
+            "item.coppermine.gold_fines": 1,
+            "item.coppermine.lapis_concentrate": 2,
+            "item.minecraft.amethyst_shard": 1,
+            "item.minecraft.flint": 1,
+            "item.coppermine.luminous_grit": 1,
+            "item.coppermine.tin_fines": 1
+          },
+          "Grain": 0,
+          "Find": "item.minecraft.flint",
+          "Pocket": 0,
+          "Mesh": "item.coppermine.diamond_mesh",
+          "Count": 2,
+          "Feed": "block.minecraft.gravel"
+        }
+      },
+      "balance": {
+        "minecraft:written_book": 1,
+        "coppermine:fiber_mesh": 1,
+        "coppermine:diamond_mesh": 1,
+        "coppermine:netherite_mesh": 1,
+        "coppermine:clockwork_boots": 1,
+        "coppermine:clockwork_leggings": 1,
+        "coppermine:clockwork_chestplate": 1,
+        "coppermine:clockwork_helmet": 1,
+        "minecraft:gravel": 28,
+        "coppermine:foldstone_grain": 1,
+        "minecraft:andesite": 1,
+        "minecraft:iron_nugget": 1,
+        "create:copper_nugget": 9,
+        "coppermine:quartz_chips": 10,
+        "coppermine:tin_fines": 9,
+        "coppermine:luminous_grit": 9,
+        "coppermine:gold_fines": 12,
+        "coppermine:lapis_concentrate": 13,
+        "minecraft:amethyst_shard": 11,
+        "minecraft:flint": 6,
+        "coppermine:coal_dust": 5,
+        "create:raw_zinc": 6,
+        "create:zinc_nugget": 10
+      },
+      "skills": {
+        "Spent": 367816,
+        "Ranks": {
+          "mining_deep_work": 3,
+          "mining_rhythm": 2,
+          "mining_streamcraft_mastery": 20
+        },
+        "Format": 2
+      },
+      "vanilla": [
+        6,
+        0.6842104
+      ]
+    },
+    "after": {
+      "label": "after-9",
+      "tick": 4227,
+      "mining": {
+        "Dry": 0,
+        "Marks": 367836,
+        "Found": 1,
+        "LastStroke": 4218,
+        "LastSift": {
+          "Products": {
+            "item.coppermine.quartz_chips": 1,
+            "item.coppermine.gold_fines": 1,
+            "item.coppermine.lapis_concentrate": 1,
+            "item.minecraft.amethyst_shard": 1,
+            "item.minecraft.flint": 1,
+            "item.coppermine.luminous_grit": 1,
+            "item.coppermine.tin_fines": 1
+          },
+          "Grain": 0,
+          "Find": "item.create.raw_zinc",
+          "Pocket": 1,
+          "Xp": 25,
+          "Mesh": "item.coppermine.diamond_mesh",
+          "Count": 4,
+          "Feed": "block.minecraft.gravel"
+        }
+      },
+      "balance": {
+        "minecraft:written_book": 1,
+        "coppermine:fiber_mesh": 1,
+        "coppermine:diamond_mesh": 1,
+        "coppermine:netherite_mesh": 1,
+        "coppermine:clockwork_boots": 1,
+        "coppermine:clockwork_leggings": 1,
+        "coppermine:clockwork_chestplate": 1,
+        "coppermine:clockwork_helmet": 1,
+        "minecraft:gravel": 24,
+        "coppermine:foldstone_grain": 1,
+        "minecraft:andesite": 1,
+        "minecraft:iron_nugget": 1,
+        "create:copper_nugget": 9,
+        "coppermine:quartz_chips": 11,
+        "coppermine:tin_fines": 10,
+        "coppermine:luminous_grit": 10,
+        "coppermine:gold_fines": 13,
+        "coppermine:lapis_concentrate": 14,
+        "minecraft:amethyst_shard": 12,
+        "minecraft:flint": 7,
+        "coppermine:coal_dust": 5,
+        "create:raw_zinc": 10,
+        "create:zinc_nugget": 10
+      },
+      "skills": {
+        "Spent": 367816,
+        "Ranks": {
+          "mining_deep_work": 3,
+          "mining_rhythm": 2,
+          "mining_streamcraft_mastery": 20
+        },
+        "Format": 2
+      },
+      "vanilla": [
+        7,
+        0.9047618
+      ]
+    }
+  },
+  {
+    "before": {
+      "label": "before-10",
+      "tick": 4228,
+      "mining": {
+        "Dry": 0,
+        "Marks": 367836,
+        "Found": 1,
+        "LastStroke": 4218,
+        "LastSift": {
+          "Products": {
+            "item.coppermine.quartz_chips": 1,
+            "item.coppermine.gold_fines": 1,
+            "item.coppermine.lapis_concentrate": 1,
+            "item.minecraft.amethyst_shard": 1,
+            "item.minecraft.flint": 1,
+            "item.coppermine.luminous_grit": 1,
+            "item.coppermine.tin_fines": 1
+          },
+          "Grain": 0,
+          "Find": "item.create.raw_zinc",
+          "Pocket": 1,
+          "Xp": 25,
+          "Mesh": "item.coppermine.diamond_mesh",
+          "Count": 4,
+          "Feed": "block.minecraft.gravel"
+        }
+      },
+      "balance": {
+        "minecraft:written_book": 1,
+        "coppermine:fiber_mesh": 1,
+        "coppermine:diamond_mesh": 1,
+        "coppermine:netherite_mesh": 1,
+        "coppermine:clockwork_boots": 1,
+        "coppermine:clockwork_leggings": 1,
+        "coppermine:clockwork_chestplate": 1,
+        "coppermine:clockwork_helmet": 1,
+        "minecraft:gravel": 24,
+        "coppermine:foldstone_grain": 1,
+        "minecraft:andesite": 1,
+        "minecraft:iron_nugget": 1,
+        "create:copper_nugget": 9,
+        "coppermine:quartz_chips": 11,
+        "coppermine:tin_fines": 10,
+        "coppermine:luminous_grit": 10,
+        "coppermine:gold_fines": 13,
+        "coppermine:lapis_concentrate": 14,
+        "minecraft:amethyst_shard": 12,
+        "minecraft:flint": 7,
+        "coppermine:coal_dust": 5,
+        "create:raw_zinc": 10,
+        "create:zinc_nugget": 10
+      },
+      "skills": {
+        "Spent": 367816,
+        "Ranks": {
+          "mining_deep_work": 3,
+          "mining_rhythm": 2,
+          "mining_streamcraft_mastery": 20
+        },
+        "Format": 2
+      },
+      "vanilla": [
+        7,
+        0.9047618
+      ]
+    },
+    "after": {
+      "label": "after-10",
+      "tick": 4271,
+      "mining": {
+        "Dry": 1,
+        "Marks": 367838,
+        "Found": 1,
+        "LastStroke": 4265,
+        "LastSift": {
+          "Mesh": "item.coppermine.diamond_mesh",
+          "Products": {
+            "item.coppermine.lapis_concentrate": 1,
+            "item.coppermine.quartz_chips": 1,
+            "item.minecraft.amethyst_shard": 1,
+            "item.coppermine.gold_fines": 1,
+            "item.coppermine.luminous_grit": 1,
+            "item.coppermine.tin_fines": 1
+          },
+          "Grain": 0,
+          "Feed": "block.minecraft.gravel"
+        }
+      },
+      "balance": {
+        "minecraft:written_book": 1,
+        "coppermine:fiber_mesh": 1,
+        "coppermine:diamond_mesh": 1,
+        "coppermine:netherite_mesh": 1,
+        "coppermine:clockwork_boots": 1,
+        "coppermine:clockwork_leggings": 1,
+        "coppermine:clockwork_chestplate": 1,
+        "coppermine:clockwork_helmet": 1,
+        "minecraft:gravel": 20,
+        "coppermine:foldstone_grain": 1,
+        "minecraft:andesite": 1,
+        "minecraft:iron_nugget": 1,
+        "create:copper_nugget": 9,
+        "coppermine:quartz_chips": 12,
+        "coppermine:tin_fines": 11,
+        "coppermine:luminous_grit": 11,
+        "coppermine:gold_fines": 14,
+        "coppermine:lapis_concentrate": 15,
+        "minecraft:amethyst_shard": 13,
+        "minecraft:flint": 7,
+        "coppermine:coal_dust": 5,
+        "create:raw_zinc": 10,
+        "create:zinc_nugget": 10
+      },
+      "skills": {
+        "Spent": 367816,
+        "Ranks": {
+          "mining_deep_work": 3,
+          "mining_rhythm": 2,
+          "mining_streamcraft_mastery": 20
+        },
+        "Format": 2
+      },
+      "vanilla": [
+        7,
+        0.9047618
+      ]
+    }
+  },
+  {
+    "before": {
+      "label": "before-11",
+      "tick": 4274,
+      "mining": {
+        "Dry": 1,
+        "Marks": 367838,
+        "Found": 1,
+        "LastStroke": 4265,
+        "LastSift": {
+          "Mesh": "item.coppermine.diamond_mesh",
+          "Products": {
+            "item.coppermine.lapis_concentrate": 1,
+            "item.coppermine.quartz_chips": 1,
+            "item.minecraft.amethyst_shard": 1,
+            "item.coppermine.gold_fines": 1,
+            "item.coppermine.luminous_grit": 1,
+            "item.coppermine.tin_fines": 1
+          },
+          "Grain": 0,
+          "Feed": "block.minecraft.gravel"
+        }
+      },
+      "balance": {
+        "minecraft:written_book": 1,
+        "coppermine:fiber_mesh": 1,
+        "coppermine:diamond_mesh": 1,
+        "coppermine:netherite_mesh": 1,
+        "coppermine:clockwork_boots": 1,
+        "coppermine:clockwork_leggings": 1,
+        "coppermine:clockwork_chestplate": 1,
+        "coppermine:clockwork_helmet": 1,
+        "minecraft:gravel": 20,
+        "coppermine:foldstone_grain": 1,
+        "minecraft:andesite": 1,
+        "minecraft:iron_nugget": 1,
+        "create:copper_nugget": 9,
+        "coppermine:quartz_chips": 12,
+        "coppermine:tin_fines": 11,
+        "coppermine:luminous_grit": 11,
+        "coppermine:gold_fines": 14,
+        "coppermine:lapis_concentrate": 15,
+        "minecraft:amethyst_shard": 13,
+        "minecraft:flint": 7,
+        "coppermine:coal_dust": 5,
+        "create:raw_zinc": 10,
+        "create:zinc_nugget": 10
+      },
+      "skills": {
+        "Spent": 367816,
+        "Ranks": {
+          "mining_deep_work": 3,
+          "mining_rhythm": 2,
+          "mining_streamcraft_mastery": 20
+        },
+        "Format": 2
+      },
+      "vanilla": [
+        7,
+        0.9047618
+      ]
+    },
+    "after": {
+      "label": "after-11",
+      "tick": 4318,
+      "mining": {
+        "Dry": 2,
+        "Marks": 367840,
+        "Found": 1,
+        "LastStroke": 4310,
+        "LastSift": {
+          "Xp": 4,
+          "Mesh": "item.coppermine.diamond_mesh",
+          "Products": {
+            "item.coppermine.lapis_concentrate": 2,
+            "item.coppermine.quartz_chips": 1,
+            "item.minecraft.amethyst_shard": 2,
+            "item.coppermine.gold_fines": 1,
+            "item.coppermine.luminous_grit": 1,
+            "item.coppermine.tin_fines": 1
+          },
+          "Grain": 0,
+          "Feed": "block.minecraft.gravel"
+        }
+      },
+      "balance": {
+        "minecraft:written_book": 1,
+        "coppermine:fiber_mesh": 1,
+        "coppermine:diamond_mesh": 1,
+        "coppermine:netherite_mesh": 1,
+        "coppermine:clockwork_boots": 1,
+        "coppermine:clockwork_leggings": 1,
+        "coppermine:clockwork_chestplate": 1,
+        "coppermine:clockwork_helmet": 1,
+        "minecraft:gravel": 16,
+        "coppermine:foldstone_grain": 1,
+        "minecraft:andesite": 1,
+        "minecraft:iron_nugget": 1,
+        "create:copper_nugget": 9,
+        "coppermine:quartz_chips": 13,
+        "coppermine:tin_fines": 12,
+        "coppermine:luminous_grit": 12,
+        "coppermine:gold_fines": 15,
+        "coppermine:lapis_concentrate": 17,
+        "minecraft:amethyst_shard": 15,
+        "minecraft:flint": 7,
+        "coppermine:coal_dust": 5,
+        "create:raw_zinc": 10,
+        "create:zinc_nugget": 10
+      },
+      "skills": {
+        "Spent": 367816,
+        "Ranks": {
+          "mining_deep_work": 3,
+          "mining_rhythm": 2,
+          "mining_streamcraft_mastery": 20
+        },
+        "Format": 2
+      },
+      "vanilla": [
+        8,
+        0.086956404
+      ]
+    }
+  },
+  {
+    "before": {
+      "label": "before-12",
+      "tick": 4325,
+      "mining": {
+        "Dry": 2,
+        "Marks": 367840,
+        "Found": 1,
+        "LastStroke": 4310,
+        "LastSift": {
+          "Xp": 4,
+          "Mesh": "item.coppermine.diamond_mesh",
+          "Products": {
+            "item.coppermine.lapis_concentrate": 2,
+            "item.coppermine.quartz_chips": 1,
+            "item.minecraft.amethyst_shard": 2,
+            "item.coppermine.gold_fines": 1,
+            "item.coppermine.luminous_grit": 1,
+            "item.coppermine.tin_fines": 1
+          },
+          "Grain": 0,
+          "Feed": "block.minecraft.gravel"
+        }
+      },
+      "balance": {
+        "minecraft:written_book": 1,
+        "coppermine:fiber_mesh": 1,
+        "coppermine:diamond_mesh": 1,
+        "coppermine:netherite_mesh": 1,
+        "coppermine:clockwork_boots": 1,
+        "coppermine:clockwork_leggings": 1,
+        "coppermine:clockwork_chestplate": 1,
+        "coppermine:clockwork_helmet": 1,
+        "minecraft:gravel": 16,
+        "coppermine:foldstone_grain": 1,
+        "minecraft:andesite": 1,
+        "minecraft:iron_nugget": 1,
+        "create:copper_nugget": 9,
+        "coppermine:quartz_chips": 13,
+        "coppermine:tin_fines": 12,
+        "coppermine:luminous_grit": 12,
+        "coppermine:gold_fines": 15,
+        "coppermine:lapis_concentrate": 17,
+        "minecraft:amethyst_shard": 15,
+        "minecraft:flint": 7,
+        "coppermine:coal_dust": 5,
+        "create:raw_zinc": 10,
+        "create:zinc_nugget": 10
+      },
+      "skills": {
+        "Spent": 367816,
+        "Ranks": {
+          "mining_deep_work": 3,
+          "mining_rhythm": 2,
+          "mining_streamcraft_mastery": 20
+        },
+        "Format": 2
+      },
+      "vanilla": [
+        8,
+        0.086956404
+      ]
+    },
+    "after": {
+      "label": "after-12",
+      "tick": 4364,
+      "mining": {
+        "Dry": 3,
+        "Marks": 367842,
+        "Found": 1,
+        "LastStroke": 4357,
+        "LastSift": {
+          "Products": {
+            "item.coppermine.lapis_concentrate": 1,
+            "item.coppermine.quartz_chips": 1,
+            "item.minecraft.amethyst_shard": 1,
+            "item.coppermine.gold_fines": 2,
+            "item.coppermine.luminous_grit": 1,
+            "item.coppermine.tin_fines": 1
+          },
+          "Grain": 0,
+          "Find": "item.create.copper_nugget",
+          "Pocket": 0,
+          "Mesh": "item.coppermine.netherite_mesh",
+          "Count": 6,
+          "Feed": "block.minecraft.gravel"
+        }
+      },
+      "balance": {
+        "minecraft:written_book": 1,
+        "coppermine:fiber_mesh": 1,
+        "coppermine:diamond_mesh": 1,
+        "coppermine:netherite_mesh": 1,
+        "coppermine:clockwork_boots": 1,
+        "coppermine:clockwork_leggings": 1,
+        "coppermine:clockwork_chestplate": 1,
+        "coppermine:clockwork_helmet": 1,
+        "minecraft:gravel": 12,
+        "coppermine:foldstone_grain": 1,
+        "minecraft:andesite": 1,
+        "minecraft:iron_nugget": 1,
+        "create:copper_nugget": 15,
+        "coppermine:quartz_chips": 14,
+        "coppermine:tin_fines": 13,
+        "coppermine:luminous_grit": 13,
+        "coppermine:gold_fines": 17,
+        "coppermine:lapis_concentrate": 18,
+        "minecraft:amethyst_shard": 16,
+        "minecraft:flint": 7,
+        "coppermine:coal_dust": 5,
+        "create:raw_zinc": 10,
+        "create:zinc_nugget": 10
+      },
+      "skills": {
+        "Spent": 367816,
+        "Ranks": {
+          "mining_deep_work": 3,
+          "mining_rhythm": 2,
+          "mining_streamcraft_mastery": 20
+        },
+        "Format": 2
+      },
+      "vanilla": [
+        8,
+        0.086956404
+      ]
+    }
+  },
+  {
+    "before": {
+      "label": "before-13",
+      "tick": 4366,
+      "mining": {
+        "Dry": 3,
+        "Marks": 367842,
+        "Found": 1,
+        "LastStroke": 4357,
+        "LastSift": {
+          "Products": {
+            "item.coppermine.lapis_concentrate": 1,
+            "item.coppermine.quartz_chips": 1,
+            "item.minecraft.amethyst_shard": 1,
+            "item.coppermine.gold_fines": 2,
+            "item.coppermine.luminous_grit": 1,
+            "item.coppermine.tin_fines": 1
+          },
+          "Grain": 0,
+          "Find": "item.create.copper_nugget",
+          "Pocket": 0,
+          "Mesh": "item.coppermine.netherite_mesh",
+          "Count": 6,
+          "Feed": "block.minecraft.gravel"
+        }
+      },
+      "balance": {
+        "minecraft:written_book": 1,
+        "coppermine:fiber_mesh": 1,
+        "coppermine:diamond_mesh": 1,
+        "coppermine:netherite_mesh": 1,
+        "coppermine:clockwork_boots": 1,
+        "coppermine:clockwork_leggings": 1,
+        "coppermine:clockwork_chestplate": 1,
+        "coppermine:clockwork_helmet": 1,
+        "minecraft:gravel": 12,
+        "coppermine:foldstone_grain": 1,
+        "minecraft:andesite": 1,
+        "minecraft:iron_nugget": 1,
+        "create:copper_nugget": 15,
+        "coppermine:quartz_chips": 14,
+        "coppermine:tin_fines": 13,
+        "coppermine:luminous_grit": 13,
+        "coppermine:gold_fines": 17,
+        "coppermine:lapis_concentrate": 18,
+        "minecraft:amethyst_shard": 16,
+        "minecraft:flint": 7,
+        "coppermine:coal_dust": 5,
+        "create:raw_zinc": 10,
+        "create:zinc_nugget": 10
+      },
+      "skills": {
+        "Spent": 367816,
+        "Ranks": {
+          "mining_deep_work": 3,
+          "mining_rhythm": 2,
+          "mining_streamcraft_mastery": 20
+        },
+        "Format": 2
+      },
+      "vanilla": [
+        8,
+        0.086956404
+      ]
+    },
+    "after": {
+      "label": "after-13",
+      "tick": 4409,
+      "mining": {
+        "Dry": 4,
+        "Marks": 367844,
+        "Found": 1,
+        "LastStroke": 4404,
+        "LastSift": {
+          "Xp": 4,
+          "Mesh": "item.coppermine.netherite_mesh",
+          "Products": {
+            "item.coppermine.lapis_concentrate": 1,
+            "item.coppermine.quartz_chips": 2,
+            "item.minecraft.amethyst_shard": 1,
+            "item.coppermine.gold_fines": 1,
+            "item.coppermine.luminous_grit": 1,
+            "item.coppermine.tin_fines": 1
+          },
+          "Grain": 0,
+          "Feed": "block.minecraft.gravel"
+        }
+      },
+      "balance": {
+        "minecraft:written_book": 1,
+        "coppermine:fiber_mesh": 1,
+        "coppermine:diamond_mesh": 1,
+        "coppermine:netherite_mesh": 1,
+        "coppermine:clockwork_boots": 1,
+        "coppermine:clockwork_leggings": 1,
+        "coppermine:clockwork_chestplate": 1,
+        "coppermine:clockwork_helmet": 1,
+        "minecraft:gravel": 8,
+        "coppermine:foldstone_grain": 1,
+        "minecraft:andesite": 1,
+        "minecraft:iron_nugget": 1,
+        "create:copper_nugget": 15,
+        "coppermine:quartz_chips": 16,
+        "coppermine:tin_fines": 14,
+        "coppermine:luminous_grit": 14,
+        "coppermine:gold_fines": 18,
+        "coppermine:lapis_concentrate": 19,
+        "minecraft:amethyst_shard": 17,
+        "minecraft:flint": 7,
+        "coppermine:coal_dust": 5,
+        "create:raw_zinc": 10,
+        "create:zinc_nugget": 10
+      },
+      "skills": {
+        "Spent": 367816,
+        "Ranks": {
+          "mining_deep_work": 3,
+          "mining_rhythm": 2,
+          "mining_streamcraft_mastery": 20
+        },
+        "Format": 2
+      },
+      "vanilla": [
+        8,
+        0.26086944
+      ]
+    }
+  },
+  {
+    "before": {
+      "label": "before-14",
+      "tick": 4423,
+      "mining": {
+        "Dry": 4,
+        "Marks": 367844,
+        "Found": 1,
+        "LastStroke": 4404,
+        "LastSift": {
+          "Xp": 4,
+          "Mesh": "item.coppermine.netherite_mesh",
+          "Products": {
+            "item.coppermine.lapis_concentrate": 1,
+            "item.coppermine.quartz_chips": 2,
+            "item.minecraft.amethyst_shard": 1,
+            "item.coppermine.gold_fines": 1,
+            "item.coppermine.luminous_grit": 1,
+            "item.coppermine.tin_fines": 1
+          },
+          "Grain": 0,
+          "Feed": "block.minecraft.gravel"
+        }
+      },
+      "balance": {
+        "minecraft:written_book": 1,
+        "coppermine:fiber_mesh": 1,
+        "coppermine:diamond_mesh": 1,
+        "coppermine:netherite_mesh": 1,
+        "coppermine:clockwork_boots": 1,
+        "coppermine:clockwork_leggings": 1,
+        "coppermine:clockwork_chestplate": 1,
+        "coppermine:clockwork_helmet": 1,
+        "minecraft:gravel": 8,
+        "coppermine:foldstone_grain": 1,
+        "minecraft:andesite": 1,
+        "minecraft:iron_nugget": 1,
+        "create:copper_nugget": 15,
+        "coppermine:quartz_chips": 16,
+        "coppermine:tin_fines": 14,
+        "coppermine:luminous_grit": 14,
+        "coppermine:gold_fines": 18,
+        "coppermine:lapis_concentrate": 19,
+        "minecraft:amethyst_shard": 17,
+        "minecraft:flint": 7,
+        "coppermine:coal_dust": 5,
+        "create:raw_zinc": 10,
+        "create:zinc_nugget": 10
+      },
+      "skills": {
+        "Spent": 367816,
+        "Ranks": {
+          "mining_deep_work": 3,
+          "mining_rhythm": 2,
+          "mining_streamcraft_mastery": 20
+        },
+        "Format": 2
+      },
+      "vanilla": [
+        8,
+        0.26086944
+      ]
+    },
+    "after": {
+      "label": "after-14",
+      "tick": 4459,
+      "mining": {
+        "Dry": 5,
+        "Marks": 367846,
+        "Found": 1,
+        "LastStroke": 4452,
+        "LastSift": {
+          "Products": {
+            "item.coppermine.quartz_chips": 1,
+            "item.coppermine.gold_fines": 2,
+            "item.coppermine.lapis_concentrate": 3,
+            "item.coppermine.coal_dust": 1,
+            "item.minecraft.amethyst_shard": 2,
+            "item.coppermine.luminous_grit": 1,
+            "item.coppermine.tin_fines": 1
+          },
+          "Grain": 0,
+          "Find": "item.coppermine.coal_dust",
+          "Pocket": 0,
+          "Mesh": "item.coppermine.netherite_mesh",
+          "Count": 2,
+          "Feed": "block.minecraft.gravel"
+        }
+      },
+      "balance": {
+        "minecraft:written_book": 1,
+        "coppermine:fiber_mesh": 1,
+        "coppermine:diamond_mesh": 1,
+        "coppermine:netherite_mesh": 1,
+        "coppermine:clockwork_boots": 1,
+        "coppermine:clockwork_leggings": 1,
+        "coppermine:clockwork_chestplate": 1,
+        "coppermine:clockwork_helmet": 1,
+        "minecraft:gravel": 4,
+        "coppermine:foldstone_grain": 1,
+        "minecraft:andesite": 1,
+        "minecraft:iron_nugget": 1,
+        "create:copper_nugget": 15,
+        "coppermine:quartz_chips": 17,
+        "coppermine:tin_fines": 15,
+        "coppermine:luminous_grit": 15,
+        "coppermine:gold_fines": 20,
+        "coppermine:lapis_concentrate": 22,
+        "minecraft:amethyst_shard": 19,
+        "minecraft:flint": 7,
+        "coppermine:coal_dust": 8,
+        "create:raw_zinc": 10,
+        "create:zinc_nugget": 10
+      },
+      "skills": {
+        "Spent": 367816,
+        "Ranks": {
+          "mining_deep_work": 3,
+          "mining_rhythm": 2,
+          "mining_streamcraft_mastery": 20
+        },
+        "Format": 2
+      },
+      "vanilla": [
+        8,
+        0.26086944
+      ]
+    }
+  },
+  {
+    "before": {
+      "label": "before-15",
+      "tick": 4462,
+      "mining": {
+        "Dry": 5,
+        "Marks": 367846,
+        "Found": 1,
+        "LastStroke": 4452,
+        "LastSift": {
+          "Products": {
+            "item.coppermine.quartz_chips": 1,
+            "item.coppermine.gold_fines": 2,
+            "item.coppermine.lapis_concentrate": 3,
+            "item.coppermine.coal_dust": 1,
+            "item.minecraft.amethyst_shard": 2,
+            "item.coppermine.luminous_grit": 1,
+            "item.coppermine.tin_fines": 1
+          },
+          "Grain": 0,
+          "Find": "item.coppermine.coal_dust",
+          "Pocket": 0,
+          "Mesh": "item.coppermine.netherite_mesh",
+          "Count": 2,
+          "Feed": "block.minecraft.gravel"
+        }
+      },
+      "balance": {
+        "minecraft:written_book": 1,
+        "coppermine:fiber_mesh": 1,
+        "coppermine:diamond_mesh": 1,
+        "coppermine:netherite_mesh": 1,
+        "coppermine:clockwork_boots": 1,
+        "coppermine:clockwork_leggings": 1,
+        "coppermine:clockwork_chestplate": 1,
+        "coppermine:clockwork_helmet": 1,
+        "minecraft:gravel": 4,
+        "coppermine:foldstone_grain": 1,
+        "minecraft:andesite": 1,
+        "minecraft:iron_nugget": 1,
+        "create:copper_nugget": 15,
+        "coppermine:quartz_chips": 17,
+        "coppermine:tin_fines": 15,
+        "coppermine:luminous_grit": 15,
+        "coppermine:gold_fines": 20,
+        "coppermine:lapis_concentrate": 22,
+        "minecraft:amethyst_shard": 19,
+        "minecraft:flint": 7,
+        "coppermine:coal_dust": 8,
+        "create:raw_zinc": 10,
+        "create:zinc_nugget": 10
+      },
+      "skills": {
+        "Spent": 367816,
+        "Ranks": {
+          "mining_deep_work": 3,
+          "mining_rhythm": 2,
+          "mining_streamcraft_mastery": 20
+        },
+        "Format": 2
+      },
+      "vanilla": [
+        8,
+        0.26086944
+      ]
+    },
+    "after": {
+      "label": "after-15",
+      "tick": 4507,
+      "mining": {
+        "Dry": 0,
+        "Marks": 367848,
+        "Found": 1,
+        "LastStroke": 4500,
+        "LastSift": {
+          "Products": {
+            "item.coppermine.lapis_concentrate": 1,
+            "item.coppermine.quartz_chips": 1,
+            "item.minecraft.amethyst_shard": 1,
+            "item.coppermine.gold_fines": 1,
+            "item.coppermine.luminous_grit": 1,
+            "item.coppermine.tin_fines": 1
+          },
+          "Grain": 0,
+          "Find": "item.create.raw_zinc",
+          "Pocket": 1,
+          "Xp": 25,
+          "Mesh": "item.coppermine.netherite_mesh",
+          "Count": 3,
+          "Feed": "block.minecraft.gravel"
+        }
+      },
+      "balance": {
+        "minecraft:written_book": 1,
+        "coppermine:fiber_mesh": 1,
+        "coppermine:diamond_mesh": 1,
+        "coppermine:netherite_mesh": 1,
+        "coppermine:clockwork_boots": 1,
+        "coppermine:clockwork_leggings": 1,
+        "coppermine:clockwork_chestplate": 1,
+        "coppermine:clockwork_helmet": 1,
+        "coppermine:foldstone_grain": 1,
+        "minecraft:andesite": 1,
+        "minecraft:iron_nugget": 1,
+        "create:copper_nugget": 15,
+        "coppermine:quartz_chips": 18,
+        "coppermine:tin_fines": 16,
+        "coppermine:luminous_grit": 16,
+        "coppermine:gold_fines": 21,
+        "coppermine:lapis_concentrate": 23,
+        "minecraft:amethyst_shard": 20,
+        "minecraft:flint": 7,
+        "coppermine:coal_dust": 8,
+        "create:raw_zinc": 13,
+        "create:zinc_nugget": 10
+      },
+      "skills": {
+        "Spent": 367816,
+        "Ranks": {
+          "mining_deep_work": 3,
+          "mining_rhythm": 2,
+          "mining_streamcraft_mastery": 20
+        },
+        "Format": 2
+      },
+      "vanilla": [
+        9,
+        0.31999993
+      ]
+    }
+  }
+]
