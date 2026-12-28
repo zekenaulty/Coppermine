@@ -99,6 +99,7 @@
   "reactor_jacket:0": 8,
   "reactor_service:0": 7,
   "refinery_hall:0": 8,
+  "remote_pair:0": 7,
   "room_latch:0": 6,
   "room_placement:0": 4,
   "room_transfer:0": 8,
