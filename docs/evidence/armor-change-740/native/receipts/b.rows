@@ -1,0 +1,86 @@
+1 407 content.1 id=2 state=1 rev=0 status=0 tool=- mat=- hand=- family=- preview=-/- cost=0/0 change=0/0 bits=0/0 shift=false
+2 407 data.0.0 id=2 state=1 rev=0 status=0 tool=- mat=- hand=- family=- preview=-/- cost=0/0 change=0/0 bits=0/0 shift=false
+3 407 data.1.0 id=2 state=1 rev=0 status=0 tool=- mat=- hand=- family=- preview=-/- cost=0/0 change=0/0 bits=0/0 shift=false
+4 407 data.2.0 id=2 state=1 rev=0 status=0 tool=- mat=- hand=- family=- preview=-/- cost=0/0 change=0/0 bits=0/0 shift=false
+5 407 data.3.0 id=2 state=1 rev=0 status=0 tool=- mat=- hand=- family=- preview=-/- cost=0/0 change=0/0 bits=0/0 shift=false
+6 407 data.4.1 id=2 state=1 rev=0 status=0 tool=- mat=- hand=- family=- preview=-/- cost=0/0 change=0/0 bits=0/0 shift=false
+7 407 data.5.0 id=2 state=1 rev=0 status=0 tool=- mat=- hand=- family=- preview=-/- cost=0/0 change=0/0 bits=0/0 shift=false
+8 407 data.6.1 id=2 state=1 rev=1 status=0 tool=- mat=- hand=- family=- preview=-/- cost=0/0 change=0/0 bits=0/0 shift=false
+9 407 data.7.0 id=2 state=1 rev=1 status=0 tool=- mat=- hand=- family=- preview=-/- cost=0/0 change=0/0 bits=0/0 shift=false
+10 407 data.8.0 id=2 state=1 rev=1 status=0 tool=- mat=- hand=- family=- preview=-/- cost=0/0 change=0/0 bits=0/0 shift=false
+11 407 data.9.0 id=2 state=1 rev=1 status=0 tool=- mat=- hand=- family=- preview=-/- cost=0/0 change=0/0 bits=0/0 shift=false
+12 407 data.10.0 id=2 state=1 rev=1 status=0 tool=- mat=- hand=- family=- preview=-/- cost=0/0 change=0/0 bits=0/0 shift=false
+13 407 data.11.0 id=2 state=1 rev=1 status=0 tool=- mat=- hand=- family=- preview=-/- cost=0/0 change=0/0 bits=0/0 shift=false
+14 407 data.12.0 id=2 state=1 rev=1 status=0 tool=- mat=- hand=- family=- preview=-/- cost=0/0 change=0/0 bits=0/0 shift=false
+15 407 data.13.0 id=2 state=1 rev=1 status=0 tool=- mat=- hand=- family=- preview=-/- cost=0/0 change=0/0 bits=0/0 shift=false
+16 407 data.14.0 id=2 state=1 rev=1 status=0 tool=- mat=- hand=- family=- preview=-/- cost=0/0 change=0/0 bits=0/0 shift=false
+17 407 data.15.0 id=2 state=1 rev=1 status=0 tool=- mat=- hand=- family=- preview=-/- cost=0/0 change=0/0 bits=0/0 shift=false
+18 407 data.16.0 id=2 state=1 rev=1 status=0 tool=- mat=- hand=- family=- preview=-/- cost=0/0 change=0/0 bits=0/0 shift=false
+19 407 data.17.54289 id=2 state=1 rev=1 status=0 tool=- mat=- hand=- family=- preview=-/- cost=0/0 change=0/0 bits=0/0 shift=false
+20 407 data.18.10 id=2 state=1 rev=1 status=0 tool=- mat=- hand=- family=- preview=-/- cost=0/0 change=0/0 bits=0/0 shift=false
+21 407 data.19.0 id=2 state=1 rev=1 status=0 tool=- mat=- hand=- family=- preview=-/- cost=0/0 change=0/0 bits=0/0 shift=false
+22 407 data.20.0 id=2 state=1 rev=1 status=0 tool=- mat=- hand=- family=- preview=-/- cost=0/0 change=0/0 bits=0/0 shift=false
+23 407 data.21.0 id=2 state=1 rev=1 status=0 tool=- mat=- hand=- family=- preview=-/- cost=0/0 change=0/0 bits=0/0 shift=false
+24 407 data.22.0 id=2 state=1 rev=1 status=0 tool=- mat=- hand=- family=- preview=-/- cost=0/0 change=0/0 bits=0/0 shift=false
+25 407 data.23.0 id=2 state=1 rev=1 status=0 tool=- mat=- hand=- family=- preview=-/- cost=0/0 change=0/0 bits=0/0 shift=false
+26 407 data.24.0 id=2 state=1 rev=1 status=0 tool=- mat=- hand=- family=- preview=-/- cost=0/0 change=0/0 bits=0/0 shift=false
+27 407 data.25.0 id=2 state=1 rev=1 status=0 tool=- mat=- hand=- family=- preview=-/- cost=0/0 change=0/0 bits=0/0 shift=false
+28 407 data.26.0 id=2 state=1 rev=1 status=0 tool=- mat=- hand=- family=- preview=-/- cost=0/0 change=0/0 bits=0/0 shift=false
+29 407 data.27.0 id=2 state=1 rev=1 status=0 tool=- mat=- hand=- family=- preview=-/- cost=0/0 change=0/0 bits=0/0 shift=false
+30 407 data.28.0 id=2 state=1 rev=1 status=0 tool=- mat=- hand=- family=- preview=-/- cost=0/0 change=0/0 bits=0/0 shift=false
+31 437 before.3.0.QUICK_MOVE id=2 state=1 rev=1 status=0 tool=- mat=- hand=- family=- preview=-/- cost=0/0 change=0/0 bits=0/0 shift=true
+32 437 after.3.0.QUICK_MOVE id=2 state=1 rev=1 status=0 tool=- mat=- hand=- family=- preview=-/- cost=0/0 change=0/0 bits=0/0 shift=true
+33 437 slot.0.2 id=2 state=2 rev=1 status=0 tool=gear.0.320 mat=- hand=- family=- preview=-/- cost=0/0 change=0/0 bits=0/0 shift=true
+34 437 slot.3.3 id=2 state=3 rev=1 status=0 tool=gear.0.320 mat=- hand=- family=- preview=-/- cost=0/0 change=0/0 bits=0/0 shift=true
+35 437 data.6.2 id=2 state=3 rev=2 status=0 tool=gear.0.320 mat=- hand=- family=- preview=-/- cost=0/0 change=0/0 bits=0/0 shift=true
+36 462 before.4.0.QUICK_MOVE id=2 state=3 rev=2 status=0 tool=gear.0.320 mat=- hand=- family=- preview=-/- cost=0/0 change=0/0 bits=0/0 shift=true
+37 462 after.4.0.QUICK_MOVE id=2 state=3 rev=2 status=0 tool=gear.0.320 mat=- hand=- family=- preview=-/- cost=0/0 change=0/0 bits=0/0 shift=true
+38 463 slot.1.4 id=2 state=4 rev=2 status=0 tool=gear.0.320 mat=copper_block.1 hand=- family=copper_ingot.9 preview=-/- cost=0/0 change=0/0 bits=0/0 shift=true
+39 463 slot.2.5 id=2 state=5 rev=2 status=0 tool=gear.0.320 mat=copper_block.1 hand=- family=copper_ingot.9 preview=gear.1.344/- cost=0/0 change=0/0 bits=0/0 shift=true
+40 463 slot.4.6 id=2 state=6 rev=2 status=0 tool=gear.0.320 mat=copper_block.1 hand=- family=copper_ingot.9 preview=gear.1.344/- cost=0/0 change=0/0 bits=0/0 shift=true
+41 463 slot.3451.7 id=2 state=7 rev=2 status=0 tool=gear.0.320 mat=copper_block.1 hand=- family=copper_ingot.9 preview=gear.1.344/gear.4.391 cost=0/0 change=0/0 bits=0/0 shift=true
+42 463 data.0.2 id=2 state=7 rev=2 status=2 tool=gear.0.320 mat=copper_block.1 hand=- family=copper_ingot.9 preview=gear.1.344/gear.4.391 cost=0/0 change=0/0 bits=0/0 shift=true
+43 463 data.1.1 id=2 state=7 rev=2 status=2 tool=gear.0.320 mat=copper_block.1 hand=- family=copper_ingot.9 preview=gear.1.344/gear.4.391 cost=0/0 change=0/0 bits=0/0 shift=true
+44 463 data.5.1 id=2 state=7 rev=2 status=2 tool=gear.0.320 mat=copper_block.1 hand=- family=copper_ingot.9 preview=gear.1.344/gear.4.391 cost=1/0 change=0/0 bits=0/0 shift=true
+45 463 data.6.3 id=2 state=7 rev=3 status=2 tool=gear.0.320 mat=copper_block.1 hand=- family=copper_ingot.9 preview=gear.1.344/gear.4.391 cost=1/0 change=0/0 bits=0/0 shift=true
+46 463 data.19.1 id=2 state=7 rev=3 status=2 tool=gear.0.320 mat=copper_block.1 hand=- family=copper_ingot.9 preview=gear.1.344/gear.4.391 cost=1/1 change=0/0 bits=0/0 shift=true
+47 463 data.20.1 id=2 state=7 rev=3 status=2 tool=gear.0.320 mat=copper_block.1 hand=- family=copper_ingot.9 preview=gear.1.344/gear.4.391 cost=1/1 change=0/1 bits=0/0 shift=true
+48 463 data.23.8 id=2 state=7 rev=3 status=2 tool=gear.0.320 mat=copper_block.1 hand=- family=copper_ingot.9 preview=gear.1.344/gear.4.391 cost=1/1 change=8/1 bits=0/0 shift=true
+49 463 help id=2 state=7 rev=3 status=2 tool=gear.0.320 mat=copper_block.1 hand=- family=copper_ingot.9 preview=gear.1.344/gear.4.391 cost=1/1 change=8/1 bits=0/0 shift=true
+50 463 returned id=2 state=7 rev=3 status=2 tool=gear.0.320 mat=copper_block.1 hand=- family=copper_ingot.9 preview=gear.1.344/gear.4.391 cost=1/1 change=8/1 bits=0/0 shift=true display=Returns_1_×_Copper_Ingot
+51 467 help id=2 state=7 rev=3 status=2 tool=gear.0.320 mat=copper_block.1 hand=- family=copper_ingot.9 preview=gear.1.344/gear.4.391 cost=1/1 change=8/1 bits=0/0 shift=false
+52 467 returned id=2 state=7 rev=3 status=2 tool=gear.0.320 mat=copper_block.1 hand=- family=copper_ingot.9 preview=gear.1.344/gear.4.391 cost=1/1 change=8/1 bits=0/0 shift=false display=Returns_8_×_Copper_Ingot
+53 480 before.5.0.PICKUP id=2 state=7 rev=3 status=2 tool=gear.0.320 mat=copper_block.1 hand=- family=copper_ingot.9 preview=gear.1.344/gear.4.391 cost=1/1 change=8/1 bits=0/0 shift=false
+54 480 after.5.0.PICKUP id=2 state=7 rev=3 status=2 tool=gear.0.320 mat=copper_block.1 hand=quartz_block.1 family=copper_ingot.9 preview=gear.1.344/gear.4.391 cost=1/1 change=8/1 bits=0/0 shift=false
+55 480 help id=2 state=7 rev=3 status=2 tool=gear.0.320 mat=copper_block.1 hand=quartz_block.1 family=copper_ingot.9 preview=gear.1.344/gear.4.391 cost=1/1 change=8/1 bits=0/0 shift=false
+56 480 returned id=2 state=7 rev=3 status=2 tool=gear.0.320 mat=copper_block.1 hand=quartz_block.1 family=copper_ingot.9 preview=gear.1.344/gear.4.391 cost=1/1 change=8/1 bits=0/0 shift=false display=Returns_8_×_Copper_Ingot
+57 488 before.1.0.PICKUP id=2 state=7 rev=3 status=2 tool=gear.0.320 mat=copper_block.1 hand=quartz_block.1 family=copper_ingot.9 preview=gear.1.344/gear.4.391 cost=1/1 change=8/1 bits=0/0 shift=false
+58 488 after.1.0.PICKUP id=2 state=7 rev=3 status=2 tool=gear.0.320 mat=quartz_block.1 hand=copper_block.1 family=quartz.4 preview=gear.1.344/gear.4.391 cost=1/1 change=8/1 bits=0/0 shift=false
+59 488 slot.2.8 id=2 state=8 rev=3 status=2 tool=gear.0.320 mat=quartz_block.1 hand=copper_block.1 family=quartz.4 preview=gear.1.320/gear.4.391 cost=1/1 change=8/1 bits=0/0 shift=false
+60 488 slot.3451.9 id=2 state=9 rev=3 status=2 tool=gear.0.320 mat=quartz_block.1 hand=copper_block.1 family=quartz.4 preview=gear.1.320/gear.2.320 cost=1/1 change=8/1 bits=0/0 shift=false
+61 488 data.6.4 id=2 state=9 rev=4 status=2 tool=gear.0.320 mat=quartz_block.1 hand=copper_block.1 family=quartz.4 preview=gear.1.320/gear.2.320 cost=1/1 change=8/1 bits=0/0 shift=false
+62 488 data.23.3 id=2 state=9 rev=4 status=2 tool=gear.0.320 mat=quartz_block.1 hand=copper_block.1 family=quartz.4 preview=gear.1.320/gear.2.320 cost=1/1 change=3/1 bits=0/0 shift=false
+63 488 help id=2 state=9 rev=4 status=2 tool=gear.0.320 mat=quartz_block.1 hand=copper_block.1 family=quartz.4 preview=gear.1.320/gear.2.320 cost=1/1 change=3/1 bits=0/0 shift=false
+64 488 returned id=2 state=9 rev=4 status=2 tool=gear.0.320 mat=quartz_block.1 hand=copper_block.1 family=quartz.4 preview=gear.1.320/gear.2.320 cost=1/1 change=3/1 bits=0/0 shift=false display=Returns_3_×_Nether_Quartz
+65 509 before.5.0.PICKUP id=2 state=9 rev=4 status=2 tool=gear.0.320 mat=quartz_block.1 hand=copper_block.1 family=quartz.4 preview=gear.1.320/gear.2.320 cost=1/1 change=3/1 bits=0/0 shift=false
+66 509 after.5.0.PICKUP id=2 state=9 rev=4 status=2 tool=gear.0.320 mat=quartz_block.1 hand=- family=quartz.4 preview=gear.1.320/gear.2.320 cost=1/1 change=3/1 bits=0/0 shift=false
+67 509 help id=2 state=9 rev=4 status=2 tool=gear.0.320 mat=quartz_block.1 hand=- family=quartz.4 preview=gear.1.320/gear.2.320 cost=1/1 change=3/1 bits=0/0 shift=false
+68 509 returned id=2 state=9 rev=4 status=2 tool=gear.0.320 mat=quartz_block.1 hand=- family=quartz.4 preview=gear.1.320/gear.2.320 cost=1/1 change=3/1 bits=0/0 shift=false display=Returns_3_×_Nether_Quartz
+69 513 before.5.0.PICKUP id=2 state=9 rev=4 status=2 tool=gear.0.320 mat=quartz_block.1 hand=- family=quartz.4 preview=gear.1.320/gear.2.320 cost=1/1 change=3/1 bits=0/0 shift=false
+70 513 after.5.0.PICKUP id=2 state=9 rev=4 status=2 tool=gear.0.320 mat=quartz_block.1 hand=copper_block.1 family=quartz.4 preview=gear.1.320/gear.2.320 cost=1/1 change=3/1 bits=0/0 shift=false
+71 513 help id=2 state=9 rev=4 status=2 tool=gear.0.320 mat=quartz_block.1 hand=copper_block.1 family=quartz.4 preview=gear.1.320/gear.2.320 cost=1/1 change=3/1 bits=0/0 shift=false
+72 513 returned id=2 state=9 rev=4 status=2 tool=gear.0.320 mat=quartz_block.1 hand=copper_block.1 family=quartz.4 preview=gear.1.320/gear.2.320 cost=1/1 change=3/1 bits=0/0 shift=false display=Returns_3_×_Nether_Quartz
+73 521 before.1.0.PICKUP id=2 state=9 rev=4 status=2 tool=gear.0.320 mat=quartz_block.1 hand=copper_block.1 family=quartz.4 preview=gear.1.320/gear.2.320 cost=1/1 change=3/1 bits=0/0 shift=false
+74 521 after.1.0.PICKUP id=2 state=9 rev=4 status=2 tool=gear.0.320 mat=copper_block.1 hand=quartz_block.1 family=copper_ingot.9 preview=gear.1.320/gear.2.320 cost=1/1 change=3/1 bits=0/0 shift=false
+75 521 help id=2 state=9 rev=4 status=2 tool=gear.0.320 mat=copper_block.1 hand=quartz_block.1 family=copper_ingot.9 preview=gear.1.320/gear.2.320 cost=1/1 change=3/1 bits=0/0 shift=false
+76 521 returned id=2 state=9 rev=4 status=2 tool=gear.0.320 mat=copper_block.1 hand=quartz_block.1 family=copper_ingot.9 preview=gear.1.320/gear.2.320 cost=1/1 change=3/1 bits=0/0 shift=false display=Returns_3_×_Copper_Ingot
+77 522 slot.2.10 id=2 state=10 rev=4 status=2 tool=gear.0.320 mat=copper_block.1 hand=quartz_block.1 family=copper_ingot.9 preview=gear.1.344/gear.2.320 cost=1/1 change=3/1 bits=0/0 shift=false
+78 522 slot.3451.11 id=2 state=11 rev=4 status=2 tool=gear.0.320 mat=copper_block.1 hand=quartz_block.1 family=copper_ingot.9 preview=gear.1.344/gear.4.391 cost=1/1 change=3/1 bits=0/0 shift=false
+79 522 data.6.5 id=2 state=11 rev=5 status=2 tool=gear.0.320 mat=copper_block.1 hand=quartz_block.1 family=copper_ingot.9 preview=gear.1.344/gear.4.391 cost=1/1 change=3/1 bits=0/0 shift=false
+80 522 data.23.8 id=2 state=11 rev=5 status=2 tool=gear.0.320 mat=copper_block.1 hand=quartz_block.1 family=copper_ingot.9 preview=gear.1.344/gear.4.391 cost=1/1 change=8/1 bits=0/0 shift=false
+81 522 help id=2 state=11 rev=5 status=2 tool=gear.0.320 mat=copper_block.1 hand=quartz_block.1 family=copper_ingot.9 preview=gear.1.344/gear.4.391 cost=1/1 change=8/1 bits=0/0 shift=false
+82 522 returned id=2 state=11 rev=5 status=2 tool=gear.0.320 mat=copper_block.1 hand=quartz_block.1 family=copper_ingot.9 preview=gear.1.344/gear.4.391 cost=1/1 change=8/1 bits=0/0 shift=false display=Returns_8_×_Copper_Ingot
+83 528 before.5.0.PICKUP id=2 state=11 rev=5 status=2 tool=gear.0.320 mat=copper_block.1 hand=quartz_block.1 family=copper_ingot.9 preview=gear.1.344/gear.4.391 cost=1/1 change=8/1 bits=0/0 shift=false
+84 528 after.5.0.PICKUP id=2 state=11 rev=5 status=2 tool=gear.0.320 mat=copper_block.1 hand=- family=copper_ingot.9 preview=gear.1.344/gear.4.391 cost=1/1 change=8/1 bits=0/0 shift=false
+85 528 help id=2 state=11 rev=5 status=2 tool=gear.0.320 mat=copper_block.1 hand=- family=copper_ingot.9 preview=gear.1.344/gear.4.391 cost=1/1 change=8/1 bits=0/0 shift=false
+86 528 returned id=2 state=11 rev=5 status=2 tool=gear.0.320 mat=copper_block.1 hand=- family=copper_ingot.9 preview=gear.1.344/gear.4.391 cost=1/1 change=8/1 bits=0/0 shift=false display=Returns_8_×_Copper_Ingot

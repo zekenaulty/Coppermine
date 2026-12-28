@@ -1,0 +1,63 @@
+{
+  "chunk": 7147,
+  "loose": 0,
+  "starter": 1,
+  "stock": {
+    "full": [
+      0,
+      320,
+      {
+        "minecraft:copper_block": 2
+      }
+    ],
+    "merge": [
+      4,
+      391,
+      {
+        "minecraft:copper_block": 1,
+        "minecraft:copper_ingot": 57
+      }
+    ],
+    "one": [
+      4,
+      391,
+      {
+        "minecraft:copper_block": 1,
+        "minecraft:copper_ingot": 1
+      }
+    ],
+    "quick": [
+      0,
+      320,
+      {
+        "minecraft:copper_block": 1,
+        "minecraft:quartz_block": 1
+      }
+    ],
+    "remove": [
+      0,
+      320,
+      {
+        "minecraft:copper_block": 1
+      }
+    ],
+    "single": [
+      1,
+      344,
+      {
+        "minecraft:copper_ingot": 8
+      }
+    ],
+    "swap": [
+      1,
+      320,
+      {
+        "minecraft:copper_block": 1,
+        "minecraft:quartz": 3
+      }
+    ]
+  },
+  "tickets": 0,
+  "unique": 7,
+  "world": 7148
+}
