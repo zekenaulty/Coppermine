@@ -5,6 +5,8 @@ Use fresh Minecraft flat seed 480, Survival, Peaceful, Normal industry, no opera
 Run once per GUI scale (2 and 3), with a fresh pair and evidence directory each time:
   python3 tools/mcbotty/scenarios/tiered_matrix.py run --scale 2 --evidence NEW_DIR
 Wait for the server launcher to exit, then repeat with verify in place of run.
+Optional cold read: restart the same pair without preparing or resetting anything.
+Use restart --previous OLD_DIR with a fresh evidence directory, then verify that new directory.
 Use --pair matrix480s3 on both commands for a separate second pair.
 Inspect the captured depth labels, exact quantities, Find highlighting and refusal frames.
 """
@@ -49,7 +51,7 @@ def fixture(pair):
 
 
 class Trial(Scene):
-    def setup(self, scale):
+    def join(self, scale, restarting):
         s = self.session
         status = s.status()
         window = status["window"]
@@ -57,11 +59,12 @@ class Trial(Scene):
                 and (window["width"], window["height"], window["gui_scale"]) == (1280, 720, scale),
                 "start at the isolated title screen with the requested scale")
         cmd = self.server.run
-        require(not any((self.server.dir / "world/playerdata").glob("*.dat"))
+        require(len(list((self.server.dir / "world/playerdata").glob("*.dat"))) == int(restarting)
                 and cmd("players", "list").startswith("There are 0 ")
                 and "peaceful" in cmd("settings", "difficulty").lower()
                 and "normal" in cmd("settings", "coppermine difficulty").lower(), "wrong server settings")
-        cmd("fixture", "gamerule doMobSpawning false")
+        if not restarting:
+            cmd("fixture", "gamerule doMobSpawning false")
         s.join_server(self.server.address)
         s.wait_for("clock", lambda v: v["in_world"] and s.bridge.game_time() is not None)
         s.act("join", "settle", 40)
@@ -71,6 +74,10 @@ class Trial(Scene):
                 "need one Survival player in the Overworld")
         self.face(CHEST)
         s.act("site", "settle", 40)
+
+    def setup(self, scale):
+        self.join(scale, False)
+        cmd = self.server.run
         for pos, kind, stacks in ((CHEST, "chest", 18), (BARREL, "barrel", 2)):
             entries = [item(i, CU, 64) for i in range(stacks)] + [item(80, GEM, 3)]
             block = f"coppermine:gold_{kind}[facing=north]" + "{Items:[" + ",".join(entries) + "]}"
@@ -244,6 +251,33 @@ class Trial(Scene):
         self.setup(args.scale)
         self.exercise(CHEST)
         self.exercise(BARREL)
+        self.finish(args)
+
+    def restart(self, args):
+        prior = json.loads((args.previous / "live.json").read_text())
+        stopped = json.loads((args.previous / "stopped.json").read_text())
+        require((prior["pair"], prior["scale"], prior["bag"]) == (args.pair, args.scale, FINAL)
+                and stopped["bag"] == {k: n for k, n in FINAL.items() if n}, "wrong prior run")
+        self.join(args.scale, True)
+        self.kind, self.pos = "chest", CHEST
+        require(self.is_block(CHEST, "coppermine:diamond_chest[facing=north]")
+                and self.is_block(BARREL, "minecraft:air"), "blocks changed after restart")
+        expected = [(0, CU, 1088), (1, GEM, 3)]
+        self.check("loaded", (4, 0), expected)
+        for key, count in FINAL.items():
+            self.has(key, count)
+        self.open()
+        require(container_items(self.session.screen()) == [(0, CU, 64), (1, GEM, 3)], "wrong reopened previews")
+        self.slot(0, hover=True)
+        self.session.frame("reopened", 6)
+        self.slot(0)
+        self.check("taken", (4, 0), [(0, CU, 1024), (1, GEM, 3)])
+        self.slot(0)
+        self.check("restored", (4, 0), expected)
+        close(self.session)
+        self.finish(args)
+
+    def finish(self, args):
         bag = {key: self.has(key, count) for key, count in FINAL.items()}
         require(self.server.passed("drops", "execute unless entity @e[type=item,x=512,y=-64,z=384,dx=15,dy=16,dz=15]"),
                 "loose items in the fixture")
@@ -272,7 +306,7 @@ def verify(args, world):
         require("Items" not in stock and "LootTable" not in stock and stock["id"] == "coppermine:tiered_chest",
                 "missing fitted store or second inventory")
         matrix = stock["TieredMatrix"]
-        expected = live["chest-refunded"]
+        expected = live["chest-restored" if "chest-loaded" in live else "chest-refunded"]
         require(matrix["Size"] == 108 and matrix["Version"] == 1 and matrix["Matrices"] == expected["sockets"]
                 and [[c["Slot"], c["Item"]["id"], c["Count"]] for c in matrix["Cells"]] == expected["cells"]
                 and all(c["Item"].get("count", 1) == 1 for c in matrix["Cells"]), "stopped stock changed")
@@ -304,15 +338,21 @@ def verify(args, world):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("mode", choices=("run", "verify"))
+    parser.add_argument("mode", choices=("run", "restart", "verify"))
+    parser.add_argument("--previous", type=Path)
     parser.add_argument("--scale", type=int, choices=(2, 3), required=True)
     parser.add_argument("--pair", choices=("matrix480", "matrix480s3"), default="matrix480")
     parser.add_argument("--evidence", type=Path, required=True)
     args = parser.parse_args()
     server, client = fixture(args.pair)
-    if args.mode == "run":
+    if (args.previous is not None) != (args.mode == "restart"):
+        parser.error("only restart requires --previous")
+    if args.mode != "verify":
         args.evidence.mkdir(parents=True, exist_ok=False)
         scene = Trial(Server(server, args.evidence, None, None), ui.Session(client, args.evidence, PLAYER), PLAYER, {})
-        scene.run(args)
+        if args.mode == "restart":
+            scene.restart(args)
+        else:
+            scene.run(args)
     else:
         verify(args, server / "world")
