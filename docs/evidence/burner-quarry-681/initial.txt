@@ -1,0 +1,83 @@
+[04:35:33] [Server thread/INFO] [minecraft/GameTestRunner]: Running test batch 'burner_quarry:0' (2 tests)...
+BURNER_QUARRY fire t=0 order=1 pass=1 phase=START start coal=3 burn=4800 water=0 bank=0 rpm=0.0 load=0.0 cap=0.0 drill=0.0 rock=0 progress=0 moves=0 switches=0
+BURNER_QUARRY mill t=0 order=1 pass=1 phase=START start coal=0 burn=0 water=0 bank=0 rpm=0.0 load=0.0 cap=0.0 drill=0.0 rock=0 progress=0 moves=0 switches=0
+BURNER_QUARRY fire t=6 order=1 pass=1 phase=DRILL couple coal=3 burn=4794 water=60 bank=0 rpm=-64.0 load=0.0 cap=16384.0 drill=0.0 rock=0 progress=0 moves=0 switches=1
+BURNER_QUARRY mill t=1 order=1 pass=1 phase=DRILL couple coal=0 burn=0 water=0 bank=0 rpm=256.0 load=0.0 cap=16384.0 drill=0.0 rock=0 progress=0 moves=0 switches=1
+BURNER_QUARRY fire t=8 order=1 pass=1 phase=DRILL first-drill-step coal=3 burn=4792 water=80 bank=0 rpm=-64.0 load=1024.0 cap=16384.0 drill=-256.0 rock=0 progress=256 moves=0 switches=1
+BURNER_QUARRY mill t=3 order=1 pass=1 phase=DRILL first-drill-step coal=0 burn=0 water=0 bank=0 rpm=256.0 load=1024.0 cap=16384.0 drill=256.0 rock=0 progress=256 moves=0 switches=1
+BURNER_QUARRY fire t=3079 order=1 pass=1 phase=DRILL rock-ready coal=3 burn=1721 water=30790 bank=0 rpm=-64.0 load=1024.0 cap=16384.0 drill=-256.0 rock=256 progress=0 moves=0 switches=1
+BURNER_QUARRY fire t=3079 order=1 pass=1 phase=SWITCH couple coal=3 burn=1721 water=30790 bank=0 rpm=-64.0 load=0.0 cap=16384.0 drill=0.0 rock=256 progress=0 moves=0 switches=2
+BURNER_QUARRY mill t=3074 order=1 pass=1 phase=DRILL rock-ready coal=0 burn=0 water=0 bank=0 rpm=256.0 load=1024.0 cap=16384.0 drill=256.0 rock=256 progress=0 moves=0 switches=1
+BURNER_QUARRY mill t=3074 order=1 pass=1 phase=SWITCH couple coal=0 burn=0 water=0 bank=0 rpm=256.0 load=0.0 cap=16384.0 drill=0.0 rock=256 progress=0 moves=0 switches=2
+BURNER_QUARRY fire t=3080 order=1 pass=1 phase=SWITCH rolls-ready coal=3 burn=1720 water=30800 bank=0 rpm=-64.0 load=16384.0 cap=16384.0 drill=0.0 rock=256 progress=0 moves=0 switches=2
+BURNER_QUARRY fire t=3080 order=1 pass=1 phase=FEED first-in coal=3 burn=1720 water=30800 bank=0 rpm=-64.0 load=16384.0 cap=16384.0 drill=0.0 rock=192 progress=0 moves=1 switches=2
+BURNER_QUARRY mill t=3075 order=1 pass=1 phase=SWITCH rolls-ready coal=0 burn=0 water=0 bank=0 rpm=256.0 load=16384.0 cap=16384.0 drill=0.0 rock=256 progress=0 moves=0 switches=2
+BURNER_QUARRY mill t=3075 order=1 pass=1 phase=FEED first-in coal=0 burn=0 water=0 bank=0 rpm=256.0 load=16384.0 cap=16384.0 drill=0.0 rock=192 progress=0 moves=1 switches=2
+BURNER_QUARRY fire t=3152 order=1 pass=1 phase=WAIT released coal=3 burn=1648 water=31520 bank=0 rpm=-64.0 load=16384.0 cap=16384.0 drill=0.0 rock=0 progress=0 moves=4 switches=2
+BURNER_QUARRY mill t=3147 order=1 pass=1 phase=WAIT released coal=0 burn=0 water=0 bank=0 rpm=256.0 load=16384.0 cap=16384.0 drill=0.0 rock=0 progress=0 moves=4 switches=2
+BURNER_QUARRY fire t=3168 order=1 pass=1 phase=COLLECT products={coppermine:redstone_grit=303, minecraft:bone_meal=61, minecraft:gravel=256} coal=3 burn=1632 water=31680 bank=0 rpm=-64.0 load=16384.0 cap=16384.0 drill=0.0 rock=0 progress=0 moves=20 switches=2
+BURNER_QUARRY mill t=3163 order=1 pass=1 phase=COLLECT products={coppermine:redstone_grit=303, minecraft:bone_meal=64, minecraft:gravel=256} coal=0 burn=0 water=0 bank=0 rpm=256.0 load=16384.0 cap=16384.0 drill=0.0 rock=0 progress=0 moves=20 switches=2
+BURNER_QUARRY fire t=3169 order=1 pass=2 phase=FEED first-in coal=3 burn=1631 water=31690 bank=0 rpm=-64.0 load=16384.0 cap=16384.0 drill=0.0 rock=0 progress=0 moves=21 switches=2
+BURNER_QUARRY mill t=3164 order=1 pass=2 phase=FEED first-in coal=0 burn=0 water=0 bank=0 rpm=256.0 load=16384.0 cap=16384.0 drill=0.0 rock=0 progress=0 moves=21 switches=2
+BURNER_QUARRY fire t=3241 order=1 pass=2 phase=WAIT released coal=3 burn=1559 water=32410 bank=0 rpm=-64.0 load=16384.0 cap=16384.0 drill=0.0 rock=0 progress=0 moves=24 switches=2
+BURNER_QUARRY mill t=3236 order=1 pass=2 phase=WAIT released coal=0 burn=0 water=0 bank=0 rpm=256.0 load=16384.0 cap=16384.0 drill=0.0 rock=0 progress=0 moves=24 switches=2
+BURNER_QUARRY fire t=3269 order=1 pass=2 phase=COLLECT products={coppermine:clay_dust=256, coppermine:coal_dust=180, coppermine:copper_fines=256, coppermine:iron_fines=256, coppermine:redstone_grit=303, coppermine:zinc_fines=256, minecraft:bone_meal=61, minecraft:clay_ball=12, minecraft:flint=27, minecraft:gravel=0} coal=3 burn=1531 water=32690 bank=0 rpm=-64.0 load=16384.0 cap=16384.0 drill=0.0 rock=0 progress=0 moves=52 switches=2
+BURNER_QUARRY mill t=3264 order=1 pass=2 phase=COLLECT products={coppermine:clay_dust=256, coppermine:coal_dust=169, coppermine:copper_fines=256, coppermine:iron_fines=256, coppermine:redstone_grit=303, coppermine:zinc_fines=256, minecraft:bone_meal=64, minecraft:clay_ball=15, minecraft:flint=29, minecraft:gravel=0} coal=0 burn=0 water=0 bank=0 rpm=256.0 load=16384.0 cap=16384.0 drill=0.0 rock=0 progress=0 moves=52 switches=2
+BURNER_QUARRY fire t=3272 order=1 pass=2 phase=CRAFT finish dustLeft=156 coal=3 burn=1528 water=32720 bank=3 rpm=-64.0 load=16384.0 cap=16384.0 drill=0.0 rock=0 progress=0 moves=52 switches=2
+BURNER_QUARRY fire t=3272 order=2 pass=1 phase=DRILL couple coal=3 burn=1528 water=32720 bank=3 rpm=-64.0 load=0.0 cap=16384.0 drill=0.0 rock=0 progress=0 moves=52 switches=3
+BURNER_QUARRY mill t=3267 order=1 pass=2 phase=CRAFT finish dustLeft=145 coal=0 burn=0 water=0 bank=3 rpm=256.0 load=16384.0 cap=16384.0 drill=0.0 rock=0 progress=0 moves=52 switches=2
+BURNER_QUARRY mill t=3267 order=2 pass=1 phase=DRILL couple coal=0 burn=0 water=0 bank=3 rpm=256.0 load=0.0 cap=16384.0 drill=0.0 rock=0 progress=0 moves=52 switches=3
+BURNER_QUARRY fire t=3274 order=2 pass=1 phase=DRILL first-drill-step coal=3 burn=1526 water=32740 bank=3 rpm=-64.0 load=1024.0 cap=16384.0 drill=-256.0 rock=0 progress=256 moves=52 switches=3
+BURNER_QUARRY mill t=3269 order=2 pass=1 phase=DRILL first-drill-step coal=0 burn=0 water=0 bank=3 rpm=256.0 load=1024.0 cap=16384.0 drill=256.0 rock=0 progress=256 moves=52 switches=3
+BURNER_QUARRY fire t=4300 order=2 pass=1 phase=DRILL earned-refill coal=4 burn=2100 water=42990 bank=2 rpm=-64.0 load=1024.0 cap=16384.0 drill=-256.0 rock=85 progress=1792 moves=52 switches=3
+BURNER_QUARRY fire t=5900 order=2 pass=1 phase=DRILL earned-refill coal=5 burn=2100 water=58990 bank=1 rpm=-64.0 load=1024.0 cap=16384.0 drill=-256.0 rock=218 progress=2816 moves=52 switches=3
+BURNER_QUARRY fire t=6345 order=2 pass=1 phase=DRILL rock-ready coal=5 burn=1655 water=63450 bank=1 rpm=-64.0 load=1024.0 cap=16384.0 drill=-256.0 rock=256 progress=0 moves=52 switches=3
+BURNER_QUARRY fire t=6345 order=2 pass=1 phase=SWITCH couple coal=5 burn=1655 water=63450 bank=1 rpm=-64.0 load=0.0 cap=16384.0 drill=0.0 rock=256 progress=0 moves=52 switches=4
+BURNER_QUARRY mill t=6340 order=2 pass=1 phase=DRILL rock-ready coal=0 burn=0 water=0 bank=3 rpm=256.0 load=1024.0 cap=16384.0 drill=256.0 rock=256 progress=0 moves=52 switches=3
+BURNER_QUARRY mill t=6340 order=2 pass=1 phase=SWITCH couple coal=0 burn=0 water=0 bank=3 rpm=256.0 load=0.0 cap=16384.0 drill=0.0 rock=256 progress=0 moves=52 switches=4
+BURNER_QUARRY fire t=6346 order=2 pass=1 phase=SWITCH rolls-ready coal=5 burn=1654 water=63460 bank=1 rpm=-64.0 load=16384.0 cap=16384.0 drill=0.0 rock=256 progress=0 moves=52 switches=4
+BURNER_QUARRY fire t=6346 order=2 pass=1 phase=FEED first-in coal=5 burn=1654 water=63460 bank=1 rpm=-64.0 load=16384.0 cap=16384.0 drill=0.0 rock=192 progress=0 moves=53 switches=4
+BURNER_QUARRY mill t=6341 order=2 pass=1 phase=SWITCH rolls-ready coal=0 burn=0 water=0 bank=3 rpm=256.0 load=16384.0 cap=16384.0 drill=0.0 rock=256 progress=0 moves=52 switches=4
+BURNER_QUARRY mill t=6341 order=2 pass=1 phase=FEED first-in coal=0 burn=0 water=0 bank=3 rpm=256.0 load=16384.0 cap=16384.0 drill=0.0 rock=192 progress=0 moves=53 switches=4
+BURNER_QUARRY fire t=6418 order=2 pass=1 phase=WAIT released coal=5 burn=1582 water=64180 bank=1 rpm=-64.0 load=16384.0 cap=16384.0 drill=0.0 rock=0 progress=0 moves=56 switches=4
+BURNER_QUARRY mill t=6413 order=2 pass=1 phase=WAIT released coal=0 burn=0 water=0 bank=3 rpm=256.0 load=16384.0 cap=16384.0 drill=0.0 rock=0 progress=0 moves=56 switches=4
+BURNER_QUARRY fire t=6518 order=2 pass=1 phase=HOLD reopen coal=5 burn=1482 water=65180 bank=1 rpm=-64.0 load=16384.0 cap=16384.0 drill=0.0 rock=0 progress=0 moves=56 switches=4
+BURNER_QUARRY mill t=6513 order=2 pass=1 phase=HOLD reopen coal=0 burn=0 water=0 bank=3 rpm=256.0 load=16384.0 cap=16384.0 drill=0.0 rock=0 progress=0 moves=56 switches=4
+BURNER_QUARRY fire t=6534 order=2 pass=1 phase=COLLECT products={coppermine:redstone_grit=318, minecraft:bone_meal=68, minecraft:gravel=256} coal=5 burn=1466 water=65340 bank=1 rpm=-64.0 load=16384.0 cap=16384.0 drill=0.0 rock=0 progress=0 moves=72 switches=4
+BURNER_QUARRY mill t=6529 order=2 pass=1 phase=COLLECT products={coppermine:redstone_grit=297, minecraft:bone_meal=67, minecraft:gravel=256} coal=0 burn=0 water=0 bank=3 rpm=256.0 load=16384.0 cap=16384.0 drill=0.0 rock=0 progress=0 moves=72 switches=4
+BURNER_QUARRY fire t=6535 order=2 pass=2 phase=FEED first-in coal=5 burn=1465 water=65350 bank=1 rpm=-64.0 load=16384.0 cap=16384.0 drill=0.0 rock=0 progress=0 moves=73 switches=4
+BURNER_QUARRY mill t=6530 order=2 pass=2 phase=FEED first-in coal=0 burn=0 water=0 bank=3 rpm=256.0 load=16384.0 cap=16384.0 drill=0.0 rock=0 progress=0 moves=73 switches=4
+BURNER_QUARRY fire t=6607 order=2 pass=2 phase=WAIT released coal=5 burn=1393 water=66070 bank=1 rpm=-64.0 load=16384.0 cap=16384.0 drill=0.0 rock=0 progress=0 moves=76 switches=4
+BURNER_QUARRY mill t=6602 order=2 pass=2 phase=WAIT released coal=0 burn=0 water=0 bank=3 rpm=256.0 load=16384.0 cap=16384.0 drill=0.0 rock=0 progress=0 moves=76 switches=4
+BURNER_QUARRY fire t=6635 order=2 pass=2 phase=COLLECT products={coppermine:clay_dust=256, coppermine:coal_dust=166, coppermine:copper_fines=256, coppermine:iron_fines=256, coppermine:redstone_grit=318, coppermine:zinc_fines=256, minecraft:bone_meal=68, minecraft:clay_ball=12, minecraft:flint=31, minecraft:gravel=0} coal=5 burn=1365 water=66350 bank=1 rpm=-64.0 load=16384.0 cap=16384.0 drill=0.0 rock=0 progress=0 moves=104 switches=4
+BURNER_QUARRY mill t=6630 order=2 pass=2 phase=COLLECT products={coppermine:clay_dust=256, coppermine:coal_dust=184, coppermine:copper_fines=256, coppermine:iron_fines=256, coppermine:redstone_grit=297, coppermine:zinc_fines=256, minecraft:bone_meal=67, minecraft:clay_ball=16, minecraft:flint=27, minecraft:gravel=0} coal=0 burn=0 water=0 bank=3 rpm=256.0 load=16384.0 cap=16384.0 drill=0.0 rock=0 progress=0 moves=104 switches=4
+BURNER_QUARRY fire t=6638 order=2 pass=2 phase=CRAFT finish dustLeft=142 coal=5 burn=1362 water=66380 bank=4 rpm=-64.0 load=16384.0 cap=16384.0 drill=0.0 rock=0 progress=0 moves=104 switches=4
+BURNER_QUARRY fire t=6638 order=3 pass=1 phase=DRILL couple coal=5 burn=1362 water=66380 bank=4 rpm=-64.0 load=0.0 cap=16384.0 drill=0.0 rock=0 progress=0 moves=104 switches=5
+BURNER_QUARRY mill t=6633 order=2 pass=2 phase=CRAFT finish dustLeft=160 coal=0 burn=0 water=0 bank=6 rpm=256.0 load=16384.0 cap=16384.0 drill=0.0 rock=0 progress=0 moves=104 switches=4
+BURNER_QUARRY mill t=6633 order=3 pass=1 phase=DRILL couple coal=0 burn=0 water=0 bank=6 rpm=256.0 load=0.0 cap=16384.0 drill=0.0 rock=0 progress=0 moves=104 switches=5
+BURNER_QUARRY fire t=6640 order=3 pass=1 phase=DRILL first-drill-step coal=5 burn=1360 water=66400 bank=4 rpm=-64.0 load=1024.0 cap=16384.0 drill=-256.0 rock=0 progress=256 moves=104 switches=5
+BURNER_QUARRY mill t=6635 order=3 pass=1 phase=DRILL first-drill-step coal=0 burn=0 water=0 bank=6 rpm=256.0 load=1024.0 cap=16384.0 drill=256.0 rock=0 progress=256 moves=104 switches=5
+BURNER_QUARRY fire t=7500 order=3 pass=1 phase=DRILL earned-refill coal=6 burn=2100 water=74990 bank=3 rpm=-64.0 load=1024.0 cap=16384.0 drill=-256.0 rock=71 progress=2304 moves=104 switches=5
+BURNER_QUARRY fire t=9100 order=3 pass=1 phase=DRILL earned-refill coal=7 burn=2100 water=90990 bank=2 rpm=-64.0 load=1024.0 cap=16384.0 drill=-256.0 rock=205 progress=256 moves=104 switches=5
+BURNER_QUARRY fire t=9711 order=3 pass=1 phase=DRILL rock-ready coal=7 burn=1489 water=97110 bank=2 rpm=-64.0 load=1024.0 cap=16384.0 drill=-256.0 rock=256 progress=0 moves=104 switches=5
+BURNER_QUARRY fire t=9711 order=3 pass=1 phase=SWITCH couple coal=7 burn=1489 water=97110 bank=2 rpm=-64.0 load=0.0 cap=16384.0 drill=0.0 rock=256 progress=0 moves=104 switches=6
+BURNER_QUARRY mill t=9706 order=3 pass=1 phase=DRILL rock-ready coal=0 burn=0 water=0 bank=6 rpm=256.0 load=1024.0 cap=16384.0 drill=256.0 rock=256 progress=0 moves=104 switches=5
+BURNER_QUARRY mill t=9706 order=3 pass=1 phase=SWITCH couple coal=0 burn=0 water=0 bank=6 rpm=256.0 load=0.0 cap=16384.0 drill=0.0 rock=256 progress=0 moves=104 switches=6
+BURNER_QUARRY fire t=9712 order=3 pass=1 phase=SWITCH rolls-ready coal=7 burn=1488 water=97120 bank=2 rpm=-64.0 load=16384.0 cap=16384.0 drill=0.0 rock=256 progress=0 moves=104 switches=6
+BURNER_QUARRY fire t=9712 order=3 pass=1 phase=FEED first-in coal=7 burn=1488 water=97120 bank=2 rpm=-64.0 load=16384.0 cap=16384.0 drill=0.0 rock=192 progress=0 moves=105 switches=6
+BURNER_QUARRY mill t=9707 order=3 pass=1 phase=SWITCH rolls-ready coal=0 burn=0 water=0 bank=6 rpm=256.0 load=16384.0 cap=16384.0 drill=0.0 rock=256 progress=0 moves=104 switches=6
+BURNER_QUARRY mill t=9707 order=3 pass=1 phase=FEED first-in coal=0 burn=0 water=0 bank=6 rpm=256.0 load=16384.0 cap=16384.0 drill=0.0 rock=192 progress=0 moves=105 switches=6
+BURNER_QUARRY fire t=9784 order=3 pass=1 phase=WAIT released coal=7 burn=1416 water=97840 bank=2 rpm=-64.0 load=16384.0 cap=16384.0 drill=0.0 rock=0 progress=0 moves=108 switches=6
+BURNER_QUARRY mill t=9779 order=3 pass=1 phase=WAIT released coal=0 burn=0 water=0 bank=6 rpm=256.0 load=16384.0 cap=16384.0 drill=0.0 rock=0 progress=0 moves=108 switches=6
+BURNER_QUARRY fire t=9800 order=3 pass=1 phase=COLLECT products={coppermine:redstone_grit=301, minecraft:bone_meal=53, minecraft:gravel=256} coal=7 burn=1400 water=98000 bank=2 rpm=-64.0 load=16384.0 cap=16384.0 drill=0.0 rock=0 progress=0 moves=124 switches=6
+BURNER_QUARRY mill t=9795 order=3 pass=1 phase=COLLECT products={coppermine:redstone_grit=304, minecraft:bone_meal=62, minecraft:gravel=256} coal=0 burn=0 water=0 bank=6 rpm=256.0 load=16384.0 cap=16384.0 drill=0.0 rock=0 progress=0 moves=124 switches=6
+BURNER_QUARRY fire t=9801 order=3 pass=2 phase=FEED first-in coal=7 burn=1399 water=98010 bank=2 rpm=-64.0 load=16384.0 cap=16384.0 drill=0.0 rock=0 progress=0 moves=125 switches=6
+BURNER_QUARRY mill t=9796 order=3 pass=2 phase=FEED first-in coal=0 burn=0 water=0 bank=6 rpm=256.0 load=16384.0 cap=16384.0 drill=0.0 rock=0 progress=0 moves=125 switches=6
+BURNER_QUARRY fire t=9873 order=3 pass=2 phase=WAIT released coal=7 burn=1327 water=98730 bank=2 rpm=-64.0 load=16384.0 cap=16384.0 drill=0.0 rock=0 progress=0 moves=128 switches=6
+BURNER_QUARRY mill t=9868 order=3 pass=2 phase=WAIT released coal=0 burn=0 water=0 bank=6 rpm=256.0 load=16384.0 cap=16384.0 drill=0.0 rock=0 progress=0 moves=128 switches=6
+BURNER_QUARRY fire t=9901 order=3 pass=2 phase=COLLECT products={coppermine:clay_dust=256, coppermine:coal_dust=194, coppermine:copper_fines=256, coppermine:iron_fines=256, coppermine:redstone_grit=301, coppermine:zinc_fines=256, minecraft:bone_meal=53, minecraft:clay_ball=24, minecraft:flint=25, minecraft:gravel=0} coal=7 burn=1299 water=99010 bank=2 rpm=-64.0 load=16384.0 cap=16384.0 drill=0.0 rock=0 progress=0 moves=156 switches=6
+BURNER_QUARRY mill t=9896 order=3 pass=2 phase=COLLECT products={coppermine:clay_dust=256, coppermine:coal_dust=171, coppermine:copper_fines=256, coppermine:iron_fines=256, coppermine:redstone_grit=304, coppermine:zinc_fines=256, minecraft:bone_meal=62, minecraft:clay_ball=12, minecraft:flint=33, minecraft:gravel=0} coal=0 burn=0 water=0 bank=6 rpm=256.0 load=16384.0 cap=16384.0 drill=0.0 rock=0 progress=0 moves=156 switches=6
+BURNER_QUARRY fire t=9904 order=3 pass=2 phase=CRAFT finish dustLeft=170 coal=7 burn=1296 water=99040 bank=5 rpm=-64.0 load=16384.0 cap=16384.0 drill=0.0 rock=0 progress=0 moves=156 switches=6
+BURNER_QUARRY mill t=9899 order=3 pass=2 phase=CRAFT finish dustLeft=147 coal=0 burn=0 water=0 bank=9 rpm=256.0 load=16384.0 cap=16384.0 drill=0.0 rock=0 progress=0 moves=156 switches=6
+[04:35:39] [Server thread/INFO] [minecraft/GameTestServer]: All 2 required tests passed :)
+BUILD SUCCESSFUL in 55s
