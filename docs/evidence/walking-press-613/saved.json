@@ -1,0 +1,92 @@
+[
+  {
+    "checkpoint": "WAIT",
+    "clocks": {
+      "level": 5815,
+      "chunk_0_0": 5815,
+      "chunk_1_0": 5815
+    },
+    "chunks": {
+      "entities": 147,
+      "region": 10084
+    },
+    "deck_sha256": "77334a3cc524bc184a66aa29a7b06b4ee02bebe36741b4889c2a9029579857ed",
+    "holders": {
+      "Bent": "minecraft:emerald",
+      "Carrier": "create:copper_sheet",
+      "Feed": null,
+      "Straight": null
+    },
+    "members": 30,
+    "phase": "PRESSED",
+    "players": 1,
+    "pose": 12,
+    "stop": "WAIT",
+    "totals": {
+      "create:copper_sheet": 1,
+      "minecraft:copper_ingot": 0,
+      "minecraft:emerald": 1
+    },
+    "uuid_sha256": "b1b58057252d17888ace8afabb2484728c9733c5f7febce1accc4c5033efbf90"
+  },
+  {
+    "checkpoint": "DONE",
+    "clocks": {
+      "level": 7107,
+      "chunk_0_0": 5818,
+      "chunk_1_0": 7059
+    },
+    "chunks": {
+      "entities": 147,
+      "region": 10613
+    },
+    "deck_sha256": "77334a3cc524bc184a66aa29a7b06b4ee02bebe36741b4889c2a9029579857ed",
+    "holders": {
+      "Bent": "create:copper_sheet",
+      "Carrier": null,
+      "Feed": null,
+      "Straight": null
+    },
+    "members": 30,
+    "phase": "DELIVERED",
+    "players": 1,
+    "pose": 16,
+    "stop": "DONE",
+    "totals": {
+      "create:copper_sheet": 1,
+      "minecraft:copper_ingot": 0,
+      "minecraft:emerald": 0
+    },
+    "uuid_sha256": "b1b58057252d17888ace8afabb2484728c9733c5f7febce1accc4c5033efbf90"
+  },
+  {
+    "checkpoint": "RETRY",
+    "clocks": {
+      "level": 7716,
+      "chunk_0_0": 7312,
+      "chunk_1_0": 7111
+    },
+    "chunks": {
+      "entities": 147,
+      "region": 10613
+    },
+    "deck_sha256": "77334a3cc524bc184a66aa29a7b06b4ee02bebe36741b4889c2a9029579857ed",
+    "holders": {
+      "Bent": "create:copper_sheet",
+      "Carrier": null,
+      "Feed": null,
+      "Straight": null
+    },
+    "members": 30,
+    "phase": "DELIVERED",
+    "players": 1,
+    "pose": 16,
+    "stop": "DONE",
+    "totals": {
+      "create:copper_sheet": 1,
+      "minecraft:copper_ingot": 0,
+      "minecraft:emerald": 0
+    },
+    "uuid_sha256": "b1b58057252d17888ace8afabb2484728c9733c5f7febce1accc4c5033efbf90"
+  }
+]
