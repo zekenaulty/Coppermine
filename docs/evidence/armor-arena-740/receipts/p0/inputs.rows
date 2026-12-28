@@ -1,0 +1,117 @@
+723 walk 1
+733 pursue minecraft:zombie 23.07
+746 pursue minecraft:zombie 20.14
+760 pursue minecraft:zombie 15.56
+773 pursue minecraft:zombie 11.27
+786 pursue minecraft:zombie 6.98
+797 pursue minecraft:zombie 3.35
+800 attack minecraft:zombie 2.69
+802 walk 0
+806 walk 1
+815 attack minecraft:zombie 2.7
+816 pursue minecraft:zombie 2.18
+818 walk 0
+827 walk 1
+830 attack minecraft:zombie 2.09
+832 walk 0
+832 pursue minecraft:zombie 1.71
+834 walk 1
+843 walk 0
+845 attack minecraft:zombie 1.9
+848 pursue minecraft:zombie 1.61
+852 walk 1
+860 attack minecraft:zombie 2.59
+863 walk 0
+863 pursue minecraft:zombie 1.92
+867 walk 1
+875 attack minecraft:zombie 2.1
+877 walk 0
+879 pursue minecraft:zombie 1.56
+890 attack minecraft:zombie 1.09
+893 pursue minecraft:zombie 0.82
+903 walk 1
+905 attack minecraft:zombie 2.08
+906 walk 0
+909 pursue minecraft:zombie 2.03
+910 walk 1
+919 attack minecraft:zombie 2.84
+921 walk 0
+925 pursue minecraft:zombie 1.9
+927 walk 1
+934 attack minecraft:zombie 2.72
+938 walk 0
+943 pursue minecraft:zombie 1.72
+948 walk 1
+949 attack minecraft:zombie 2.13
+951 walk 0
+955 walk 1
+959 pursue minecraft:zombie 2.98
+964 attack minecraft:zombie 3.0
+962 walk 0
+1071 walk 1
+1079 pursue minecraft:spider 5.72
+1091 attack minecraft:spider 3.21
+1093 pursue minecraft:spider 2.1
+1095 walk 0
+1101 walk 1
+1105 attack minecraft:spider 2.2
+1107 walk 0
+1109 pursue minecraft:spider 0.7
+1114 walk 1
+1119 attack minecraft:spider 2.99
+1124 pursue minecraft:zombie 5.07
+1133 attack minecraft:zombie 2.53
+1135 walk 0
+1139 walk 1
+1139 pursue minecraft:zombie 2.15
+1148 attack minecraft:zombie 2.23
+1150 walk 0
+1157 pursue minecraft:zombie 1.49
+1162 attack minecraft:zombie 1.88
+1164 walk 1
+1173 pursue minecraft:zombie 3.45
+1176 attack minecraft:zombie 2.78
+1178 walk 0
+1187 walk 1
+1189 pursue minecraft:zombie 2.18
+1190 attack minecraft:zombie 2.18
+1192 walk 0
+1199 walk 1
+1204 attack minecraft:zombie 2.56
+1208 pursue minecraft:spider 3.61
+1213 walk 0
+1218 attack minecraft:spider 0.68
+1223 walk 1
+1223 pursue minecraft:spider 2.1
+1230 walk 0
+1233 attack minecraft:spider 1.74
+1238 walk 1
+1238 pursue minecraft:spider 2.28
+1246 walk 0
+1248 attack minecraft:spider 1.98
+1361 walk 1
+1365 pursue minecraft:zombie 8.25
+1379 pursue minecraft:zombie 5.27
+1390 attack minecraft:zombie 2.99
+1398 pursue minecraft:zombie 2.43
+1402 walk 0
+1405 attack minecraft:zombie 1.63
+1410 walk 1
+1414 pursue minecraft:zombie 2.71
+1420 attack minecraft:zombie 2.22
+1421 walk 0
+1430 pursue minecraft:zombie 1.95
+1432 walk 1
+1437 attack minecraft:zombie 2.08
+1450 pursue minecraft:spider 6.71
+1461 attack minecraft:spider 2.85
+1462 walk 0
+1469 pursue minecraft:spider 1.94
+1472 walk 1
+1474 walk 0
+1476 attack minecraft:spider 1.81
+1484 walk 1
+1488 pursue minecraft:spider 2.52
+1490 walk 0
+1494 attack minecraft:spider 1.59
+1490 end defeat
