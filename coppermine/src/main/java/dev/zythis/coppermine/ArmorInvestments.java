@@ -20,9 +20,9 @@ final class ArmorInvestments {
     record Terms(Metalwork.Payment payment,Map<ResourceKey<Item>,OmniMaterial> materials,
                  double base,double growth,double falloff,double armorCap){}
     static Terms terms(ItemStack piece,ItemStack offer){
-        if(!(piece.getItem() instanceof EquipmentContent.Armor))return null;
-        var payment=Metalwork.payment(offer);
-        return payment==null?null:new Terms(payment,Map.copyOf(BuiltInRegistries.ITEM.getDataMap(OmniMaterial.MAP)),
+        if(!(piece.getItem() instanceof EquipmentContent.Armor)||offer.isEmpty())return null;
+        // Laminate has no metal payment, but existing metals determine how many plates still fit under the cap.
+        return new Terms(Metalwork.payment(offer),Map.copyOf(BuiltInRegistries.ITEM.getDataMap(OmniMaterial.MAP)),
             CopperlineConfig.investBaseCost(),
             CopperlineConfig.investCostGrowth(),CopperlineConfig.investFalloff(),CopperlineConfig.gearArmorCap());
     }
