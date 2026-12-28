@@ -1,0 +1,29 @@
+trial 0 candidate 740801 NORMAL 2.0 1.0 0.5 0.8
+pass 0 32 60
+pass 1 14 91
+pass 2 13 132
+pass 3 14 177
+pass 4 14 233
+pass 5 14 292
+pass 6 13 359
+pass 7 14 431
+pass 8 12 506
+pass 9 13 588
+pass 10 11 669
+pass 11 8 726
+pass 12 5 765
+pass 13 5 806
+pass 14 9 883
+pass 15 9 960
+pass 16 9 1043
+pass 17 5 1092
+pass 18 4 1134
+pass 19 3 1166
+pass 20 3 1198
+pass 21 2 1221
+pass 22 1 1233
+pass 23 0 1233
+aged 0 2774 2772 8000 227 105
+aged 1 584 582 8000 2 16
+aged 2 320 318 0 0 12
+seal 0 1623 20.0 0 7.0 7 2.0 0.0 0 0.0 2772 2774 8000 false 12 2304 227 2.0 2.0 0.1 0
