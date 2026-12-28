@@ -1,0 +1,56 @@
+{
+  "alpha": false,
+  "anchors": [],
+  "calibrate": 0.0,
+  "canvas": "1536x1024",
+  "cell": 4,
+  "checks": {
+    "dark_intrusion": 0.0193,
+    "grid": 1.18,
+    "magenta": 0.0
+  },
+  "crop": [
+    1034,
+    11,
+    1353,
+    330
+  ],
+  "frame": 3,
+  "grid": "4x3",
+  "job": "d5466017d84d1ef2559b48baab7c6a9ad683eccde4ad0f5c71c9b901989a30aa",
+  "kind": "guided",
+  "layout": "frame 3 of coppermine:item/omni/drive_bearing from coppermine",
+  "object": null,
+  "origin": "coppermine",
+  "plan": "animated.json",
+  "prompt_sha256": "21db261d7be6f0eb5f4010d2bc7bc0f40c7135d46ae068b818374588630a8d68",
+  "resource": "coppermine:item/omni/drive_bearing@03",
+  "returned": [
+    1536,
+    1024
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#frames",
+      "a5c9e8e79e05cf9b44a45d6b3569dbb421233bcbd187a32e940085ec502ef4ac"
+    ]
+  ],
+  "saved": "2026-12-26T17:43:07",
+  "sha256": "b7640f55a71b3e3e403f10c5f4bf7f1414e8b8d6ee92b02882c74cc8336fd793",
+  "sheet": "coppermine:item/omni/drive_bearing frames 1",
+  "size": [
+    319,
+    319
+  ],
+  "style": "copper-canvas",
+  "target": "coppermine:item/omni/drive_bearing@00",
+  "texture": "coppermine:item/omni/drive_bearing",
+  "tint": false,
+  "wrap": false
+}

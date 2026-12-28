@@ -1,0 +1,58 @@
+{
+  "alpha": true,
+  "anchors": [
+    "coppermine:item/omni/wrench_cog@00"
+  ],
+  "calibrate": 0.0,
+  "canvas": "1536x1024",
+  "cell": 4,
+  "checks": {
+    "dark_intrusion": 0.0385,
+    "grid": 1.01,
+    "magenta": 0.0
+  },
+  "crop": [
+    1034,
+    11,
+    1353,
+    330
+  ],
+  "frame": 13,
+  "grid": "4x3",
+  "job": "3b2da17ab5fd038194a67e3ffc5293069651b52de0a5369958f49ca903c82f49",
+  "kind": "guided",
+  "layout": "frame 13 of coppermine:item/omni/wrench_cog from coppermine",
+  "object": null,
+  "origin": "coppermine",
+  "plan": "animated.json",
+  "prompt_sha256": "d6ed9ee881113481e0af7a6e8a06342e5e9e016d2c482c3b0dbea6d57706f52d",
+  "resource": "coppermine:item/omni/wrench_cog@13",
+  "returned": [
+    1536,
+    1024
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#frames",
+      "a5c9e8e79e05cf9b44a45d6b3569dbb421233bcbd187a32e940085ec502ef4ac"
+    ]
+  ],
+  "saved": "2026-12-26T17:51:39",
+  "sha256": "f281ec9c004dcdb8cc5185e6526b2742f35fb9ed278691f3eeae9c1f4c53344a",
+  "sheet": "coppermine:item/omni/wrench_cog frames 2",
+  "size": [
+    319,
+    319
+  ],
+  "style": "copper-canvas",
+  "target": "coppermine:item/omni/wrench_cog@12",
+  "texture": "coppermine:item/omni/wrench_cog",
+  "tint": false,
+  "wrap": false
+}
