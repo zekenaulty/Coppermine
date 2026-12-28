@@ -1,0 +1,30 @@
+[05:04:54] [Render thread/INFO] [de.zy.co.cl.StationClickTrace/]: INVENTORY INPUT (#250) remote ProjectTableMenu menu=1 action=1025 slot=-1 state=1->1 page or view changed after 47 ms
+[05:05:06] [Render thread/INFO] [de.zy.co.cl.StationClickTrace/]: INVENTORY INPUT (#250) remote ProjectTableMenu menu=1 PICKUP button=0 slot=64 state=1->1 cursor changed after 46 ms
+[05:05:09] [Render thread/INFO] [de.zy.co.cl.StationClickTrace/]: INVENTORY INPUT (#250) remote ProjectTableMenu menu=1 PICKUP button=0 slot=108 state=1->1 cursor changed after 124 ms
+[05:05:17] [Render thread/INFO] [de.zy.co.cl.StationClickTrace/]: INVENTORY INPUT (#250) remote ProjectTableMenu menu=1 PICKUP button=0 slot=66 state=2->2 cursor changed after 39 ms
+[05:05:24] [Render thread/INFO] [de.zy.co.cl.StationClickTrace/]: INVENTORY INPUT (#250) remote ProjectTableMenu menu=2 action=1025 slot=-1 state=1->1 page or view changed after 45 ms
+[05:05:37] [Render thread/INFO] [de.zy.co.cl.StationClickTrace/]: INVENTORY INPUT (#250) remote ProjectTableMenu menu=2 PICKUP button=0 slot=66 state=2->2 cursor changed after 41 ms
+[05:05:37] [Render thread/INFO] [de.zy.co.cl.StationClickTrace/]: INVENTORY INPUT (#250) remote ProjectTableMenu menu=2 PICKUP button=0 slot=108 state=2->2 cursor changed after 29 ms
+[05:05:38] [Render thread/INFO] [de.zy.co.cl.StationClickTrace/]: INVENTORY INPUT (#250) remote ProjectTableMenu menu=2 PICKUP button=0 slot=64 state=2->2 cursor changed after 29 ms
+[05:05:49] [Render thread/INFO] [de.zy.co.cl.StationClickTrace/]: INVENTORY INPUT (#250) remote ProjectTableMenu menu=2 PICKUP button=0 slot=64 state=2->2 cursor changed after 50 ms
+[05:05:51] [Render thread/INFO] [de.zy.co.cl.StationClickTrace/]: INVENTORY INPUT (#250) remote ProjectTableMenu menu=2 PICKUP button=0 slot=108 state=2->2 cursor changed after 55 ms
+[05:06:04] [Render thread/INFO] [de.zy.co.cl.StationClickTrace/]: INVENTORY INPUT (#250) remote ProjectTableMenu menu=2 PICKUP button=0 slot=66 state=3->3 cursor changed after 48 ms
+[05:06:12] [Render thread/INFO] [de.zy.co.cl.StationClickTrace/]: INVENTORY INPUT (#250) remote ProjectTableMenu menu=3 action=1025 slot=-1 state=1->1 page or view changed after 32 ms
+[05:06:27] [Render thread/INFO] [de.zy.co.cl.StationClickTrace/]: INVENTORY INPUT (#250) remote ProjectTableMenu menu=3 PICKUP button=0 slot=66 state=2->2 cursor changed after 35 ms
+[05:06:28] [Render thread/INFO] [de.zy.co.cl.StationClickTrace/]: INVENTORY INPUT (#250) remote ProjectTableMenu menu=3 PICKUP button=0 slot=108 state=2->2 cursor changed after 38 ms
+[05:06:29] [Render thread/INFO] [de.zy.co.cl.StationClickTrace/]: INVENTORY INPUT (#250) remote ProjectTableMenu menu=3 PICKUP button=0 slot=64 state=2->2 cursor changed after 34 ms
+[05:06:35] [Render thread/INFO] [de.zy.co.cl.StationClickTrace/]: INVENTORY INPUT (#250) remote ProjectTableMenu menu=3 PICKUP button=0 slot=64 state=2->2 cursor changed after 46 ms
+[05:06:39] [Render thread/INFO] [de.zy.co.cl.StationClickTrace/]: INVENTORY INPUT (#250) remote ProjectTableMenu menu=3 PICKUP button=0 slot=108 state=2->2 cursor changed after 36 ms
+[05:06:49] [Render thread/INFO] [de.zy.co.cl.StationClickTrace/]: INVENTORY INPUT (#250) remote ProjectTableMenu menu=3 PICKUP button=0 slot=66 state=3->3 cursor changed after 28 ms
+[05:06:56] [Render thread/INFO] [de.zy.co.cl.StationClickTrace/]: INVENTORY INPUT (#250) remote ProjectTableMenu menu=4 action=1025 slot=-1 state=1->1 page or view changed after 32 ms
+[05:07:11] [Render thread/INFO] [de.zy.co.cl.StationClickTrace/]: INVENTORY INPUT (#250) remote ProjectTableMenu menu=4 PICKUP button=0 slot=66 state=2->2 cursor changed after 35 ms
+[05:07:12] [Render thread/INFO] [de.zy.co.cl.StationClickTrace/]: INVENTORY INPUT (#250) remote ProjectTableMenu menu=4 PICKUP button=0 slot=108 state=2->2 cursor changed after 37 ms
+[05:07:13] [Render thread/INFO] [de.zy.co.cl.StationClickTrace/]: INVENTORY INPUT (#250) remote ProjectTableMenu menu=4 PICKUP button=0 slot=64 state=2->2 cursor changed after 44 ms
+[05:07:18] [Render thread/INFO] [de.zy.co.cl.StationClickTrace/]: INVENTORY INPUT (#250) remote ProjectTableMenu menu=4 PICKUP button=0 slot=65 state=2->2 cursor changed after 28 ms
+[05:07:20] [Render thread/INFO] [de.zy.co.cl.StationClickTrace/]: INVENTORY INPUT (#250) remote ProjectTableMenu menu=4 PICKUP button=0 slot=108 state=2->2 cursor changed after 32 ms
+[05:07:24] [Render thread/INFO] [de.zy.co.cl.StationClickTrace/]: INVENTORY INPUT (#250) remote ProjectTableMenu menu=4 PICKUP button=0 slot=108 state=2->2 cursor changed after 30 ms
+[05:07:25] [Render thread/INFO] [de.zy.co.cl.StationClickTrace/]: INVENTORY INPUT (#250) remote ProjectTableMenu menu=4 PICKUP button=0 slot=65 state=2->2 cursor changed after 38 ms
+[05:07:32] [Render thread/INFO] [de.zy.co.cl.StationClickTrace/]: INVENTORY INPUT (#250) remote ProjectTableMenu menu=4 PICKUP button=0 slot=65 state=2->2 cursor changed after 32 ms
+[05:07:34] [Render thread/INFO] [de.zy.co.cl.StationClickTrace/]: INVENTORY INPUT (#250) remote ProjectTableMenu menu=4 PICKUP button=0 slot=108 state=2->2 cursor changed after 26 ms
+[05:07:46] [Render thread/INFO] [de.zy.co.cl.StationClickTrace/]: INVENTORY INPUT (#250) remote ProjectTableMenu menu=4 PICKUP button=0 slot=66 state=3->3 cursor changed after 41 ms
+[05:07:54] [Render thread/INFO] [de.zy.co.cl.StationClickTrace/]: INVENTORY INPUT (#250) remote ProjectTableMenu menu=5 action=1025 slot=-1 state=1->1 page or view changed after 27 ms

@@ -1,0 +1,3 @@
+[05:05:59] [Server thread/INFO] [de.zy.co.StationInventoryMenu/]: INVENTORY FULL (#250) ProjectTableMenu menu=2 state=4 in 7175 us
+[05:06:42] [Server thread/INFO] [de.zy.co.StationInventoryMenu/]: INVENTORY FULL (#250) ProjectTableMenu menu=3 state=4 in 2573 us
+[05:07:41] [Server thread/INFO] [de.zy.co.StationInventoryMenu/]: INVENTORY FULL (#250) ProjectTableMenu menu=4 state=6 in 2327 us
