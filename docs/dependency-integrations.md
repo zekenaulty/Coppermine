@@ -102,6 +102,10 @@ On upgrade check `GalleryHungerMixin` against Player.tick, causeFoodExhaustion a
 
 Recheck the vanilla `GalleryInputMixin` on `ServerGamePacketListenerImpl.shouldHandleMessage` when upgrading Minecraft or NeoForge. Inventory, interaction and custom payload requests must stay blocked during a visit, including from an unmodified client. Keep movement, connection acknowledgements and `/coppermine unfold` working. The empty-shell tests require both FTB managers, a real connection fixture and native dimension changes.
 
+### Foldstone workshop transfer probe (#396)
+
+The [isolated transfer fixture](../tools/mcbotty/fixtures/foldtransfer/) listens to FTB Teams 2101.1.12 `TeamEvent.PLAYER_CHANGED` and compares `getTeamForPlayerID` with FTB Chunks 2101.1.24 claim ownership at the callback and first server post-tick. On upgrade check event order against claim migration, cached personal rank and membership, reservation timestamps and the NeoForge `ftbchunks:default` ticking entity entries. Repeat the test with an actual party change. Cached rank can still say owner while the effective team has changed. Keep the test listener in the disposable server only.
+
 ## Dependency Integration Matrix
 
 All 22 locked JARs from `coppermine/mods.lock.json`, plus 7 embedded JarInJar libraries (the client renderers' own Fabric API and shader-parsing libraries are not listed):
