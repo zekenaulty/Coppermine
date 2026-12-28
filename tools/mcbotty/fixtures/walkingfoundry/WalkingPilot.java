@@ -48,7 +48,9 @@ public final class WalkingPilot {
                 .then(argument("height", IntegerArgumentType.integer(1, 4))
                 .then(argument("width", IntegerArgumentType.integer(1, 5))
                 .executes(run("bind")))))));
-        for (String op : new String[]{"status", "step", "back", "out", "home", "stop"})
+        for (String op : new String[]{"survey", "line"})
+            root.then(literal(op).then(argument("origin", BlockPosArgument.blockPos()).executes(run(op))));
+        for (String op : new String[]{"advance", "status", "step", "back", "out", "home", "stop"})
             root.then(literal(op).executes(run(op)));
         event.getDispatcher().register(root);
     }
@@ -92,6 +94,7 @@ public final class WalkingPilot {
         UUID owner;
         BlockPos start;
         Deck deck;
+        PressRun press;
         int pose, steps;
         // Not persisted. A reload needs a fresh command.
         int heading;
@@ -112,7 +115,8 @@ public final class WalkingPilot {
         private static Crossing load(CompoundTag tag, HolderLookup.Provider provider) {
             var c = new Crossing();
             c.invalid = true;
-            if (tag.getInt("Version") != 1 || !tag.hasUUID("Owner") || !tag.contains("Origin", Tag.TAG_LONG)
+            int version = tag.getInt("Version");
+            if ((version != 1 && version != 2) || !tag.hasUUID("Owner") || !tag.contains("Origin", Tag.TAG_LONG)
                     || !tag.contains("Pose", Tag.TAG_INT) || !tag.contains("Steps", Tag.TAG_INT)) return c;
             c.owner = tag.getUUID("Owner");
             c.start = BlockPos.of(tag.getLong("Origin"));
@@ -122,12 +126,17 @@ public final class WalkingPilot {
                     tag.getList("Members", Tag.TAG_COMPOUND));
             c.invalid = c.pose < 0 || c.pose > SPAN || c.steps < c.pose || (c.steps - c.pose) % 2 != 0
                     || !c.deck.validSize() || c.deck.members().isEmpty();
+            if (version == 2) {
+                c.press = PressRun.load(tag.getCompound("Press"), c.pose);
+                c.invalid |= c.press == null || c.steps != c.pose || c.deck.x() != 5 || c.deck.y() != 4 || c.deck.z() != 5;
+            } else c.invalid |= tag.contains("Press");
             return c;
         }
 
         @Override public CompoundTag save(CompoundTag tag, HolderLookup.Provider provider) {
             if (invalid || owner == null) return tag;
-            tag.putInt("Version", 1);
+            tag.putInt("Version", press == null ? 1 : 2);
+            if (press != null) tag.put("Press", press.save());
             tag.putUUID("Owner", owner);
             tag.putLong("Origin", start.asLong());
             tag.putInt("Pose", pose);
@@ -143,13 +152,31 @@ public final class WalkingPilot {
             if (invalid) return "Untrusted journey";
             if (owner == null) return "Unbound";
             return "Deck " + pose + "/" + SPAN + " | " + deck.members().size() + " blocks | " + steps
-                    + " steps | " + (heading == 0 ? "stopped" : heading > 0 ? "east" : "west");
+                    + " steps | " + (heading == 0 ? "stopped" : heading > 0 ? "east" : "west")
+                    + (press == null ? "" : " | " + press.report());
         }
 
         void command(ServerPlayer p, String op, CommandContext<CommandSourceStack> ctx) throws CommandSyntaxException {
             require(!invalid, "untrusted receipt");
             require(p.serverLevel().dimension() == Level.OVERWORLD, "Overworld only");
             if (op.equals("status")) return;
+            if (op.equals("line") || op.equals("survey")) {
+                require(owner == null, "one installation per world");
+                var at = BlockPosArgument.getBlockPos(ctx, "origin");
+                var layout = new Deck(5, 4, 5, new ListTag());
+                if (op.equals("survey")) {
+                    layout.bind(p, at);
+                    boolean bend = PressRun.survey(p.serverLevel(), at);
+                    p.sendSystemMessage(Component.literal(bend ? "Bent route" : "Straight route"));
+                    return;
+                }
+                press = PressRun.bind(p, at, layout);
+                start = at;
+                deck = layout;
+                owner = p.getUUID();
+                setDirty();
+                return;
+            }
             if (op.equals("bind")) {
                 require(owner == null, "one installation per world");
                 var at = BlockPosArgument.getBlockPos(ctx, "origin");
@@ -168,6 +195,11 @@ public final class WalkingPilot {
                 return;
             }
             require(heading == 0, "stop before changing course");
+            if (op.equals("advance")) {
+                require(press != null, "no press bound");
+                press.advance(p, this);
+                return;
+            }
             int direction = op.equals("step") || op.equals("out") ? 1 : -1;
             move(p, direction);
             if ((op.equals("out") || op.equals("home")) && pose > 0 && pose < SPAN) heading = direction;
@@ -175,9 +207,10 @@ public final class WalkingPilot {
 
         void move(ServerPlayer p, int delta) {
             require(p != null && p.getUUID().equals(owner), "pilot absent");
+            require(press == null, "use advance for press");
             int next = pose + delta;
             require(next >= 0 && next <= SPAN, "already at berth");
-            deck.translate(p, start, pose, next);
+            deck.translate(p, start, pose, next, null);
             pose = next;
             steps++;
             if (pose == 0 || pose == SPAN) heading = 0;
