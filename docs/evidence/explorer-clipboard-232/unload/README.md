@@ -1,6 +1,6 @@
 # Losing the buyer during a clipboard preview · [#232](https://github.com/zekenaulty/Coppermine/issues/232)
 
-A writer at a Project Table staged **Priority 7 → 31** for a distant barrel. Twice the writer's client dropped that chunk with the clipboard open. Both submissions showed the stale warning and left the rule unchanged. Only a separate departure produced a **server unload event**. After returning, the players delivered exactly 12 copper through the selected rule.
+A writer at a Project Table staged **Priority 7 → 31** for a distant barrel. The writer's client dropped that chunk three times with the clipboard open. Both submissions during the drop showed the stale warning and left the rule unchanged. The third submission succeeded after the buyer returned. Only a separate departure produced a **server unload event**. The players then delivered exactly 12 copper through the selected rule.
 
 ## What changed while the comparison was open
 

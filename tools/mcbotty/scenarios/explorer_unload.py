@@ -348,6 +348,8 @@ def verify_cases(cases, server, client):
         if name in ("absent", "untracked"):
             require(all(not s["tracked"] and s["target"] == (name == "untracked") for s in states),
                     "Receiver returned before deliberate reentry")
+            if name == "untracked":
+                require(all(s["ticking"] for s in states), "Peer did not keep the buyer ticking")
         else:
             if name == "returned":
                 require(any(begin <= r["tick"] <= e["changed"] and not r["state"]["target"] for r in samples)

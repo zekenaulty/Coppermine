@@ -41,6 +41,12 @@ class ExplorerUnloadTest(unittest.TestCase):
         sample["state"]["target"] = True
         self.reject("before deliberate reentry")
 
+    def test_loaded_control_must_stay_ticking(self):
+        case = self.trial["cases"][0]
+        sample = next(r for r in self.server if case["attempt"] < r["tick"] < case["hold"])
+        sample["state"]["ticking"] = False
+        self.reject("keep the buyer ticking")
+
     def test_full_chunk_miss_alone_is_not_eviction(self):
         self.server.remove(next(r for r in self.server if r["phase"] == "unload"))
         self.reject("eviction and return")
