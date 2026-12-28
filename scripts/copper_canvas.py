@@ -1109,7 +1109,9 @@ def selected(plan, only, art=None):
                 print(f"missing description: {exc.args[0]}")
         elif entry["kind"] not in ("derive", "recolor", "state"):
             entries.append(entry)
-    return [e for e in entries if not only or e["target"] in only or e.get("object") in only]
+    # A door has a single request and two outputs. Pick it once for either half.
+    return [e for e in entries if not only or e["target"] in only or e.get("object") in only
+            or (e["kind"] == "door" and e.get("bottom") in only)]
 
 
 def stored_resources(entries, library):

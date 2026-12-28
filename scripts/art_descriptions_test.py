@@ -142,6 +142,31 @@ class DescriptionsTest(unittest.TestCase):
         layers = [layer for layer, _, _, _ in self.art.rules("t:block/gate", "t:block/gate_top")]
         self.assertEqual(layers, ["material", "material", "family", "object", "face", "face", "preserve", "avoid"])
 
+    def test_selecting_either_door_half_is_one_paired_job(self):
+        self.generate(Caller(), target=["t:block/gate"])
+        plan = {"jobs": [{"object": "t:block/gate"}]}
+        top, bottom = "t:block/gate_top", "t:block/gate_bottom"
+        for selection in ([bottom], [top], [bottom, top]):
+            with self.subTest(selection=selection):
+                jobs = copper_canvas.selected(plan, selection, self.art)
+                self.assertEqual([entry["target"] for entry in jobs], [top])
+                self.assertEqual(copper_canvas.unit_resources(jobs), [top, bottom])
+        self.assertEqual(copper_canvas.selected(plan, ["t:block/other"], self.art), [])
+        self.assertEqual(len(copper_canvas.selected(plan, ["t:block/gate"], self.art)), 2)
+
+    def test_preview_reports_the_missing_style_reference_and_fails(self):
+        self.generate(Caller(), target=["t:block/loam"])
+        request = args(target="t:block/loam")
+        status, preview = self.run_quiet(art_descriptions.preview, request, self.art, self.sources, self.library)
+        self.assertEqual(status, 0)
+        self.assertIn("  prompt ", preview)
+        empty = canvas.Library(self.root / "no_reference")
+        status, preview = self.run_quiet(art_descriptions.preview, request, self.art, self.sources, empty)
+        self.assertNotEqual(status, 0)
+        self.assertIn("clockwork-caretaker.png", preview)
+        self.assertNotIn("  prompt ", preview)
+        self.assertNotIn("None", preview)
+
     def test_a_door_edge_texture_is_painted_as_a_guided_face(self):
         self.generate(Caller(), target=["t:block/gate"])
         path = self.art.record_path("t:block/gate")

@@ -429,6 +429,7 @@ def accept(args, art=None):
 def preview(args, art=None, sources=None, library=None):
     art, sources, library = art or Art(ART), sources or Sources(), library or canvas.Library()
     words = copper_canvas.style(args.style, art)
+    incomplete = False
     for entry in art.entries(args.target):
         print(f"== {entry['target']} ({entry['kind']}{', with ' + entry['bottom'] if entry.get('bottom') else ''})")
         print(f"  style     {words['style_source'][0]}  {words['style_source'][1][:12]}")
@@ -437,13 +438,14 @@ def preview(args, art=None, sources=None, library=None):
         try:
             job, _, _ = copper_canvas.build(entry, library, sources, words, art)
         except FileNotFoundError as exc:
-            print(f"  (an anchor or base has no master yet: {exc.filename})")
+            print(f"  preview unavailable: {exc}")
+            incomplete = True
             continue
         for index, (label, _) in enumerate(job.images):
             print(f"  image {index + 1}   {label}")
         print(f"  prompt    {sha(job.prompt.encode('utf-8'))[:12]}  job {job.name()[:12]}\n")
         print(job.prompt + "\n")
-    return 0
+    return int(incomplete)
 
 
 def affected(args, art=None, library=None):
