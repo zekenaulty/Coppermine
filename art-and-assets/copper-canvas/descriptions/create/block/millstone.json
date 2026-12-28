@@ -1,0 +1,67 @@
+{
+  "asset": "create:block/millstone",
+  "name": "Millstone",
+  "family": "machinery.create",
+  "materials": [
+    "stone",
+    "stained_timber",
+    "andesite_alloy"
+  ],
+  "identity": "A Create millstone block: a compact square stone machine with a dark central opening on the wooden-faced side, a pale stone bearing face, and separate inner, outer, gear, and bottom regions arranged as the model maps them.",
+  "art_direction": {
+    "composition": "Build it as a heavy square stone assembly with crisp chamfered edges, a recessed center, and distinct mapped subparts that read as layered machinery rather than a single stone block. Keep the silhouette flat and symmetrical, with the wooden-framed opening and the pale stone top face clearly separated from the surrounding body.",
+    "palette": "Cool grey stone with muted blue-grey shadows, pale alloy accents, and a restrained brown timber frame around the opening. Use a slightly warmer, worn tone in the wood and keep the overall value range moderate so the cutout reads immediately.",
+    "details": "The top-left atlas region is the inner and outer gear casing and top cap: a square pale alloy-stone frame with a smaller nested center, plus the separate top face as a simple stone cap. The brown square region is the wooden-framed opening, while the long grey strip, the lower broad plate, the small connector band, and the bottom edge each stay as their own mechanical stone parts with clean joints and dark recesses.",
+    "character": "Sturdy, utilitarian, and hand-finished, like a workshop stone wheel built for grinding grain rather than decoration. It should feel dense and slightly worn at contact edges, with the opening reading as a functional hollow rather than a void of depth.",
+    "shading": "Group the shadows into a few bold contact shapes under lips and inside recesses, while leaving broad planes quiet and even.",
+    "surface": "Use subtle mineral speckling and faint edge wear on stone, with a smoother, more controlled finish on the timber frame."
+  },
+  "preserve": [
+    "Square millstone silhouette and compact blocky profile.",
+    "Dark circular/round central opening on the wooden-framed face.",
+    "Separate top cap, side body, inner casing, gear ring, lower base, and small connector regions exactly where the model maps them.",
+    "The object must remain readable as a millstone machine block from all angles of the mapped texture."
+  ],
+  "avoid": [
+    "Adding extra ports, handles, vents, seams, or bolts not shown by the sprite layout.",
+    "Turning the central opening into glass, fire, or a filled socket.",
+    "Over-detailing the stone into masonry bricks or the wood into planks with visible boards."
+  ],
+  "faces": {
+    "create:block/millstone": {
+      "part": "inner and outer gear casing with top cap",
+      "direction": "A pale square stone-and-alloy frame surrounds a smaller centered inner square, with the upper-left region reading as the top cap and casing face and the rest as wrapped side casing around the same block."
+    }
+  },
+  "shared": [
+    "create:block/axis",
+    "create:block/axis_top",
+    "create:block/crushing_wheel_plates",
+    "create:block/gearbox",
+    "create:block/palettes/stone_types/cap/andesite_cut_cap"
+  ],
+  "uncertain": [
+    "The tiny lower white ticks may be worn teeth or decorative notches; treat them as minimal mechanical wear unless clarified by the model."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "fa7f5b0b16b6f697c693949262152e70eaf5245be17f230365a3dd7ab459d819",
+    "suggested_materials": [
+      "quartz"
+    ],
+    "generated": {
+      "family": "61fc734af76956d332587ffa16d1e4a9541cfec0fa2f5eff9505e5b03370f584",
+      "materials": "c6d462caf4b01d9c00370d38d4216911e6b057c2b319493204e26f5140b8bdf8",
+      "identity": "33a2baa9ab1e41b8e3acc4560ee1d212dabf1d4cfb23668a65d2b6be6491d264",
+      "art_direction": "96eb62a2cc6e8f1e8c748a981c0764961b25864c2208a91d64d5732ec1a5dd87",
+      "preserve": "4a896dd9986d79eaf32d4c01be6d3fa03e3c0818019bfd23f5dcb5ab80a9ad3e",
+      "avoid": "14bd566d3b4ecf5bfeb099e72bd90c32a009c5bcf5d42cc6c9e6911795c8615f",
+      "faces": "36078966b993a562ad619b7d5eac1d556600f78e4c811929354899552a4bf928",
+      "shared": "0fce1d3fe8473c91550a6cbc337e0bdb47b9527dd3ebe1b210c6991aeb80c657",
+      "uncertain": "014900e4937adea9feaa8f09512b66eee1a66be223194fdb5fa2134217292d96"
+    }
+  }
+}

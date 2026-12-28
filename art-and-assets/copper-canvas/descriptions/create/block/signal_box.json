@@ -1,0 +1,62 @@
+{
+  "asset": "create:block/signal_box",
+  "name": "Signal Box",
+  "family": "machinery.create",
+  "materials": [
+    "stained_timber",
+    "iron",
+    "andesite_alloy"
+  ],
+  "identity": "A compact clockwork signal box: a dark iron front panel with a small pale central inset, framed by brown timber capping at the top and bottom. Its silhouette is a flat square housing with a recessed center and heavier edges.",
+  "art_direction": {
+    "composition": "Keep the object as a simple square machine face with a broad dark body, a narrow lighter inner frame, and the centered vertical inset. Preserve the strong top and bottom timber bands and the symmetrical side framing.",
+    "palette": "Muted charcoal iron, pale grey-green alloy, and warm brown timber with restrained highlights. The center reads lighter and cleaner than the surrounding plate, with only small touches of wear.",
+    "details": "Paint the outer shell as dark, slightly worn rolled metal with crisp overlap lines and a few beveled edges. The central inset should feel like a small fitted plate or indicator housing, lighter than the body and set cleanly into the middle.",
+    "character": "Functional, sturdy, and slightly refined, like a dependable industrial control box from a clockwork workshop.",
+    "surface_rhythm": "Use bold shadow blocks under the top cap and around the inner recess, with thinner contour strokes on the metal edges.",
+    "finish": "Let the timber bands feel planed and stained, while the metal stays matte with only small worn highlights on corners and rims."
+  },
+  "preserve": [
+    "Square machine face with a centered vertical inset.",
+    "Wide brown timber band across the top and another across the bottom.",
+    "Dark main panel surrounding a lighter inner frame.",
+    "Symmetrical left and right side framing.",
+    "No extra openings, ports, labels, or controls beyond the original layout."
+  ],
+  "avoid": [
+    "Adding visible screws, vents, handles, or gauges not present in the sprite.",
+    "Turning the central inset into a window or an open cavity.",
+    "Breaking the flat front-facing silhouette or adding perspective."
+  ],
+  "faces": {
+    "create:block/signal_box": {
+      "part": "main front panel and frame",
+      "direction": "A dark iron face with a lighter inset frame around the center, plus strong timber strips capping the top and bottom edges."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The central pale inset may read as a small plate, latch housing, or indicator panel; keep it minimal and centered."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "2d77e57adae6e98f368af6681570ac983c912c03e64de7a0e64a674e610d4b30",
+    "suggested_materials": [
+      "polished steel"
+    ],
+    "generated": {
+      "family": "61fc734af76956d332587ffa16d1e4a9541cfec0fa2f5eff9505e5b03370f584",
+      "materials": "400d2577f1de09924e0ac0ee00cab4a8c52d816a5ddc02ae9f895243ee34beb3",
+      "identity": "56707bc55fce2878015430dc38646c14c000452f69f7e20c967d48aac93f19e1",
+      "art_direction": "fd83d1a4f54d2ff3bd552e1391a662cc2bebc1101ef8b947e57bcd84df25976d",
+      "preserve": "b5b1dcded55690a275c36bedbac5d0800b1f1231f9a2c848b0cb40152dcc7ec8",
+      "avoid": "a3ce1e3be81a429407609f2250cba3917c6d391ac09933c91a312a733444341c",
+      "faces": "b95353ef5f99e4a864d0b2d8007f5ed217702e29cb9005792add5121f74a4d92",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "775348123abed537de935a33c3cdec63d6ebccb42918105a6b2a170f079446d4"
+    }
+  }
+}

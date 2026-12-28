@@ -1,0 +1,62 @@
+{
+  "asset": "coppermine:item/companion_cargo_rack",
+  "name": "Companion Cargo Rack",
+  "family": "items.goods",
+  "materials": [
+    "honey_oak",
+    "stained_timber",
+    "andesite_alloy",
+    "iron"
+  ],
+  "identity": "A compact wooden cargo rack or crate with an open front and a small centered top handle, seen as a single inventory icon. The body is a square box frame with a dark interior opening and two pale hanging or mounted cargo pieces inside, all kept in the same positions as the source.",
+  "art_direction": {
+    "composition": "Paint it as a squat framed rack with thick outer timber, a darker inset opening, and two vertical inner supports or cargo bundles visible through the front. Keep the top handle centered and the silhouette boxy and slightly inset at the middle.",
+    "palette": "Warm honey oak and deeper brown timber with pale beige highlights, muted iron-grey fittings, and a dark brown interior opening. Use soft amber light on the upper edges and a few cool grey notes in the hardware.",
+    "details": "The front face should read as a hollow rack with a broad timber border, a shadowed center, and two symmetrical lighter forms inside that suggest stored cargo or supports. The top piece is a small rectangular handle or cap with a lighter face and darker sides.",
+    "character": "Sturdy, practical, and lightly worn, like a hand-built carrier made for a clockwork workshop companion. Give it a neat engineered feel without making it ornate.",
+    "surface_treatment": "Use chunky flat planes, darker seam lines, and a few worn edge highlights rather than detailed carving.",
+    "hardware": "Keep the fittings minimal and practical, with only the implied metal brackets and the central handle visible."
+  },
+  "preserve": [
+    "Square wooden rack silhouette with an open front",
+    "Small centered top handle/cap",
+    "Two pale vertical interior elements visible inside the opening",
+    "Dark central recess framed by thicker outer wood"
+  ],
+  "avoid": [
+    "Adding extra compartments, doors, straps, wheels, or side openings",
+    "Turning the center into a solid crate face",
+    "Decorative motifs or text"
+  ],
+  "faces": {
+    "coppermine:item/companion_cargo_rack": {
+      "part": "entire inventory sprite",
+      "direction": "front view of the rack body and opening"
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "Whether the inner pale forms are cargo, straps, or support bars; keep them simple and symmetric."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "80b1daba50d8632f134b4ac34f448f8860bfb49020b920732d38416a6fb208d2",
+    "suggested_materials": [
+      "canvas"
+    ],
+    "generated": {
+      "family": "8142ae713c28a08935652aaa62d5eb50946115cd67cc060f8a40bb7a3c0d728c",
+      "materials": "042b92459847f0b401628345d89c840648804b2c065fb8921dd9cdd85477903b",
+      "identity": "e3c8469fbf4959315740bf7095afa158817624caf829ee78fb6439050d9445a0",
+      "art_direction": "16824be49ef281274cd1a6f9bcc46a894615e6db854398a5de22dda66004bab6",
+      "preserve": "4e9b987c57cc6a4950b646c64aa2468ea7d8de9fc36f526dc93e398559db5460",
+      "avoid": "c26eb73815977096a1cd718dffe74c4f039fa9b8d24bb09fc450c997775ca747",
+      "faces": "beb9687e6fc70835775c664c75c8ca120cc92fadd7b482e1eae8d3afaaa887e9",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "2906309e8e35aa142b50f161c4bfdc70dcce1fb9c7708655c89b68f545e4340e"
+    }
+  }
+}

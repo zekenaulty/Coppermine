@@ -1,0 +1,78 @@
+{
+  "about": "Owner, Test 7: wolves still show painted ears on the front of the head as well as their modelled ears; the earlier approval of the fronts does not cover this.",
+  "words": "In each wolf's real head front cell only the top two texel rows are selected: paint them as that wolf's forehead fur, continuing the fur, markings and lighting of the face below and of its head top cell, with no ear, ear tip, ear outline or inner-ear pink. A wolf's ears are separate small boxes standing on top of its head, so the face must not show a second pair. The eyes, brow and muzzle below the selection stay as they are.",
+  "pieces": [
+    {
+      "target": "minecraft:entity/wolf/wolf_snowy",
+      "label": "wolf snowy",
+      "rects": [
+        [
+          4,
+          4,
+          10,
+          6
+        ]
+      ],
+      "show": [
+        "real head top",
+        "real head right",
+        "real head front",
+        "real head left"
+      ]
+    },
+    {
+      "target": "minecraft:entity/wolf/wolf_spotted",
+      "label": "wolf spotted",
+      "rects": [
+        [
+          4,
+          4,
+          10,
+          6
+        ]
+      ],
+      "show": [
+        "real head top",
+        "real head right",
+        "real head front",
+        "real head left"
+      ]
+    },
+    {
+      "target": "minecraft:entity/wolf/wolf_striped",
+      "label": "wolf striped",
+      "rects": [
+        [
+          4,
+          4,
+          10,
+          6
+        ]
+      ],
+      "show": [
+        "real head top",
+        "real head right",
+        "real head front",
+        "real head left"
+      ]
+    },
+    {
+      "target": "minecraft:entity/wolf/wolf_woods",
+      "label": "wolf woods",
+      "rects": [
+        [
+          4,
+          4,
+          10,
+          6
+        ]
+      ],
+      "show": [
+        "real head top",
+        "real head right",
+        "real head front",
+        "real head left"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,55 @@
+{
+  "asset": "coppermine:item/washed_copper_grain",
+  "name": "Washed Copper Grain",
+  "family": "items.materials",
+  "materials": [
+    "copper",
+    "gold"
+  ],
+  "identity": "A small pile of washed copper grain: two larger rounded nuggets and one tiny loose chip, each separated on transparent space. The pieces read as irregular ore-like clumps rather than a single formed object, with no openings or hardware.",
+  "art_direction": {
+    "composition": "Cluster the grains as three distinct lumpy forms, with the largest mass low-left, a second smaller mass high-right, and a tiny pellet low-right. Keep the silhouette chunky and asymmetric, with faceted edges and soft rounded tops.",
+    "palette": "Salmon copper bodies with warm peach highlights, amber-gold sunlit faces, and darker brown shadow pockets; a few thin warm-rust accents in the deepest recesses.",
+    "details": "Paint the surfaces like freshly washed metallic granules, smooth in the brightest planes but broken by tiny angular facets and shadow breaks. Let each nugget have a slightly different shape and value so the pile feels hand-sorted and natural.",
+    "character": "Precious but utilitarian, like refined ore ready for smelting, with a modest handcrafted gleam rather than jewelry polish.",
+    "readability": "Keep the three pieces clearly separable at inventory size, with strong outline contrast against transparency.",
+    "surface": "Use restrained sparkle only on the most exposed corners; avoid a glossy gem look."
+  },
+  "preserve": [
+    "Three separate copper grain pieces arranged in the same general positions: largest lower-left, medium upper-right, smallest lower-right.",
+    "Transparent background around the pieces.",
+    "Irregular rounded-clump silhouette for each piece, with no added parts, holes, or markings."
+  ],
+  "avoid": [
+    "Do not turn the grain into a single ingot, nugget, or tool.",
+    "Do not add stems, containers, labels, or decorative symbols.",
+    "Do not make the pieces overly smooth, faceted like crystal, or heavily speckled."
+  ],
+  "faces": {
+    "coppermine:item/washed_copper_grain": {
+      "part": "front/main sprite area",
+      "direction": "The largest grain's upper and front surfaces, painted as a squat washed-copper clump with a bright peach highlight across the top and deeper brown shadow underneath."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "34c93e635e82cabc2e287a4fa26ad1d27810d948130300366cbdb0599f1418ab",
+    "suggested_materials": [],
+    "generated": {
+      "family": "e88d53dd0f2c744db39f1e1f78b4f431256ef1acdae1b6a531a5ed8beca21e29",
+      "materials": "ca51d96becb896b15f08ee62170ee32c165a5615b17188c763c7e0fe2af264ad",
+      "identity": "5c535de277181269693c7e0e8dfcb1396a281c058ba3371c004771c76b204e4c",
+      "art_direction": "9f8d3072491f48e48a3e8f6e09a68c817b519dfdabc1b0088a576c7737b1e90a",
+      "preserve": "a8f713dab742c68ea1411ed8bcaf77fc157fee480de594d655523bcfbc7f48e2",
+      "avoid": "71fdc013e4517ad54020f87c60b2d656b323dfa233a69f593afaf68f790ecad0",
+      "faces": "57da6a760dabff3c8c316dd8f44e9a31d873ead2cf20f3b36ccbfeb27737ea08",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

@@ -1,0 +1,60 @@
+{
+  "asset": "minecraft:item/trident",
+  "name": "Trident",
+  "family": "items.tools",
+  "materials": [
+    "forged_iron",
+    "andesite_alloy",
+    "copper"
+  ],
+  "identity": "A three-pronged trident viewed as a single inventory item, angled from lower left to upper right with a long shaft and a forked head. The head keeps three prongs with a central opening between them and a small forked collar where the spear meets the shaft.",
+  "art_direction": {
+    "composition": "Keep the silhouette slim and diagonal, with the long haft tapering into a compact, barbed head. Treat the shaft and head as separate mechanical pieces joined cleanly, with clear overlap at the collar and prongs.",
+    "palette": "Use cool graphite metal and pale grey-green alloy for the body, with a restrained copper accent in the head or binding seams. Add small bright wear on edges and deeper blue-grey shadow in overlaps, keeping the item luminous but utilitarian.",
+    "details": "Paint the shaft as faceted segments that step up toward the head, with darker breaks between sections and tiny worn corners. The trident head should read as a precise metal fork with three pointed tines, the center tine tallest, and a narrow socket/collar where the shaft enters.",
+    "character": "Make it feel like a disciplined clockwork harpoon rather than a ceremonial relic: compact, engineered, and slightly hardened by use. Strong edge highlights and crisp inked overlaps should give it a practical, weapon-like clarity.",
+    "surface_treatment": "Use hammered metal planes and narrow chamfers rather than smooth chrome, with a few subtle scuffs along the shaft and tine edges.",
+    "readability": "Preserve the diagonal balance and the three-prong silhouette so the item is instantly recognizable at small size."
+  },
+  "preserve": [
+    "Single trident item with a long shaft and a forked three-prong head.",
+    "Diagonal orientation from lower left to upper right.",
+    "Three distinct prongs at the top with the center prong between the outer tines.",
+    "A small neck/collar where the head connects to the shaft.",
+    "No extra attachments, sockets, chains, or decorations beyond the original silhouette."
+  ],
+  "avoid": [
+    "Do not turn it into a staff, spear, or polearm with a single point.",
+    "Do not add a hand guard, rope wrap, or any emblem on the shaft.",
+    "Do not change the number of tines or obscure the open space between them."
+  ],
+  "faces": {
+    "minecraft:item/trident": {
+      "part": "whole item sprite",
+      "direction": "A slim diagonal trident with a long green-grey shaft, a compact three-pronged metal head at the upper end, and a small connecting collar; the prongs are separated by open gaps and the body is shaded with simple faceted metal planes."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "f83898c114411900b7428f2bb4424105f40f1840e8069e0cd40f0bdfbcf8b0ce",
+    "suggested_materials": [
+      "bronze"
+    ],
+    "generated": {
+      "family": "1dc3bb4c3611f87f2cc2b447a9844fdf7dea7005da1d7eb0a3de11d7afb17c55",
+      "materials": "1793228ba1687439cd9086918ceb0164822ca596300d26092d070e9e85424823",
+      "identity": "be51eba35c3c2ee86286cf6b89db3aedbbc7aa0b064787b2cdaac3411991ed1e",
+      "art_direction": "2cf555e9a84ee8c5dc700708dcb8ecc6d04b56e8a3472bd79a3dfdb160479975",
+      "preserve": "4cacb73fa9022f4c934c29f6f315c5114b03312575a8e33933f402349c8187ff",
+      "avoid": "557d92f764fb3d592c11f567cacd576d6d9a56bd26e4ed6575d7ffcbad83be1d",
+      "faces": "d0f1e74dea15d3cc88be2bafdea294f32cfaad2dfeb4fb83c1f84dde222ccb1b",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

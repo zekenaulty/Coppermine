@@ -1,0 +1,60 @@
+{
+  "asset": "minecraft:item/knowledge_book",
+  "name": "Knowledge Book",
+  "family": "items.goods",
+  "materials": [
+    "paper",
+    "organic"
+  ],
+  "identity": "A small closed book with a bright green cover, seen as a single inventory icon with its top edge and page block visible. It reads as a compact, slightly askew tome with a darker base and a pale page wedge along the lower left.",
+  "art_direction": {
+    "composition": "Paint it as a simple stacked book icon with two visible masses: a leafy green cover body above and a lighter page block below, both kept chunky and angular. Use the silhouette to show a closed, slightly tilted volume rather than any readable emblem or lettering.",
+    "palette": "Fresh leaf greens with darker forest folds, muted moss shadows, and a pale off-white page edge. Keep the contrast lively but natural, with no metallic shine.",
+    "details": "The upper mass should feel like a thick cover with stepped facets and a few darker overlap shadows, while the lower edge shows the page block as a clean pale strip. Preserve the small black undershadow and the uneven diagonal profile that makes it instantly read as a book.",
+    "character": "Quietly magical and scholarly, but still grounded and handmade, like a well-loved field manual bound in spring foliage colours.",
+    "surface_treatment": "Let the cover carry soft tonal variation and hand-painted planar shading rather than a flat solid fill.",
+    "readability": "Keep the lower page edge distinct from the cover so the icon remains legible at small size."
+  },
+  "preserve": [
+    "Closed book silhouette",
+    "Green cover occupying most of the icon",
+    "Pale page block along the lower left edge",
+    "Dark underside and lower shadow shapes",
+    "Slightly tilted, compact inventory-icon pose"
+  ],
+  "avoid": [
+    "Any open pages",
+    "Any clasp, strap, or bookmark not present in the source",
+    "Any text, emblem, or runic marking",
+    "Any extra binding hardware or corners that change the book's outline"
+  ],
+  "faces": {
+    "minecraft:item/knowledge_book": {
+      "part": "inventory icon",
+      "direction": "a closed green book with a stepped leafy cover, pale page edge along the lower left, and a dark base shadow underneath; no opening or hardware is shown."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "d24ac654be5e423dfce133601e044e1c4b97b3b833f56279a70f7928498ddd21",
+    "suggested_materials": [
+      "plant fibre binding"
+    ],
+    "generated": {
+      "family": "8142ae713c28a08935652aaa62d5eb50946115cd67cc060f8a40bb7a3c0d728c",
+      "materials": "4ce7c4846bc5077f3d45672f1e8b20e935ee607b71decd8583333ea01b99a31a",
+      "identity": "9195dbaf59894ddc95be3fcc0ebc71bee2ad2ffc5b391c29943ce62a67f49d22",
+      "art_direction": "5e3d87ba3c8dd19d4a5319167e3627a4ef93ea13d80343d484a2f4916d62bd1e",
+      "preserve": "bd96e22cd6b14ee9d4cbb52820cb9ad4a224ab18671608a0bff309ff5f57cf09",
+      "avoid": "700f2d8fd800d5845f4f38310f3a74eec6c35a1fb60e6d8b4f34ef5f4ac3987a",
+      "faces": "67039dc1c9156d44abe50f46ad31d5b133f08d176f206af736494f0dc0a2c97b",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

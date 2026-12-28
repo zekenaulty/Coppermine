@@ -1,0 +1,55 @@
+{
+  "asset": "minecraft:block/warped_roots",
+  "name": "Warped Roots",
+  "family": "flora.plants",
+  "materials": [
+    "organic",
+    "foliage"
+  ],
+  "identity": "A loose tuft of warped roots, drawn as a small irregular cluster of dangling root strands with no container or base. It reads as a cut-out plant sprite with open magenta-transparent space around the roots.",
+  "art_direction": {
+    "composition": "Build the silhouette from a few tall, crooked root stems that split into short side threads, with the mass concentrated in the center and lower half. Keep the form airy and asymmetrical, with several gaps punched through the cluster.",
+    "palette": "Use luminous warped teal and cyan-greens with deeper blue-green shadows, set against transparency. Let the colours stay cool and saturated, with only small dark accents where strands overlap.",
+    "details": "Paint the roots as smooth organic strands with simple blocky bends, soft leafy-tint highlights, and darker inner seams where segments overlap. Preserve the scattered, dangling look and the uneven spacing between root tips.",
+    "character": "Give it a strange fungal-marsh feel: wet, alien, and lightly glowing without actual emission. The overall impression should be delicate but untamed, like a root tangle lifted from a strange swamp.",
+    "edge_treatment": "Keep the outer edges crisp and cut-out, with no ground or shadow beneath the sprite.",
+    "surface_style": "Use a few bold shadow shapes and restrained highlight bands so each strand reads clearly at inventory scale."
+  },
+  "preserve": [
+    "Single plant tuft with no pot, stem, or soil base.",
+    "Irregular dangling root cluster occupying the center of the 16x16 sprite.",
+    "Transparent background around and between the roots."
+  ],
+  "avoid": [
+    "Adding leaves, flowers, or a visible bulb.",
+    "Turning it into a solid block or a framed icon.",
+    "Including any ground, pot, or attached terrain."
+  ],
+  "faces": {
+    "minecraft:block/warped_roots": {
+      "part": "root tuft sprite",
+      "direction": "An irregular tangle of vertical and sideways root strands in warped teal tones, with several narrow dangling tips and open gaps between them. The sprite shows only the roots themselves on transparency, with no extra object or enclosure."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "811be070ae90ff8c749b82ea24ffd1d8c439fd693c0e3e67d782f5d96e7a9659",
+    "suggested_materials": [],
+    "generated": {
+      "family": "f617b09d96a69b974775be3dbff4764fd6d54f7767c4fa8844dab519b1f83f4d",
+      "materials": "775fe30ab48965955a57556ae62654eed960bb25eb0b207e5f33df86c1a26de3",
+      "identity": "bfa55a3ae2520324053788b64669447db86e1d196f6c94f1b65b26aef99cf35e",
+      "art_direction": "c7a56a9956005f76c7360aa8b0303ac37bb7e2612e3dcc539d7fd57ae652e44b",
+      "preserve": "105ef7caa4dbcc1e44f18440af1957ecc61aa11dfb897535afa2bb849aed4643",
+      "avoid": "dded5becbe1bd09f5f3bc27f46c20d0a0c10fef814da50c68b04eac808b9efb9",
+      "faces": "64fe87233dbfe565d869e9dfffdfdbae715c093a2fbe163c55e04e4eb16f4a99",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

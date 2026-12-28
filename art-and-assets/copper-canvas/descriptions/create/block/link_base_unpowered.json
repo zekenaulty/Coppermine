@@ -1,0 +1,59 @@
+{
+  "asset": "create:block/link_base_unpowered",
+  "name": "Link Base Unpowered",
+  "family": "machinery.create",
+  "materials": [
+    "honey_oak",
+    "stained_timber",
+    "forged_iron",
+    "brass"
+  ],
+  "identity": "A compact unpowered Create link base: a small timber-and-metal mount with a square central socket on the top, a banded front face, and thin side profiles. It reads as a mechanical connector block with no moving parts or openings beyond the dark central recess.",
+  "art_direction": {
+    "composition": "Keep the object boxy and centered, with the top face dominated by a dark square inset and the other faces built from layered boards and metal straps. Use crisp edged facets and small contact shadows to separate the wood body from the metal bands.",
+    "palette": "Warm brown wood with muted grey iron, a narrow brass accent, and a deep charcoal recess in the socket. Keep the tones earthy and slightly worn, with brighter metal only on edges and catches.",
+    "details": "The top face should feel like a wooden cap with a square opening or socket cut into the middle, while the larger vertical face shows a simple timber panel framed by metal trim. Side faces are narrower and more mechanical, with a dark horizontal bar, thin iron edging, and a small brass highlight near the lower edge.",
+    "character": "Sturdy, practical, and slightly weathered, like a workshop junction piece that has seen regular use but no power yet. It should feel engineered rather than decorative.",
+    "surface_treatment": "Use broad quiet planes on the wood and concentrate wear on corners, seams, and the metal contact edges.",
+    "shadow_language": "Shape the socket and underlaps with two or three bold shadow masses, then taper to fine broken strokes in the grain and metal scratches."
+  },
+  "preserve": [
+    "Keep the square dark central socket on the top face.",
+    "Keep the block as a low, compact link base with no added hoses, knobs, or extra apertures.",
+    "Keep the different face layouts distinct: top socket, broad front panel, and slimmer side bands."
+  ],
+  "avoid": [
+    "Do not turn the socket into a glowing part; it is unpowered and should stay dark.",
+    "Do not add bolts, vents, chains, or ornament beyond the original’s simple metal edging.",
+    "Do not imply perspective, cast shadow, or background elements."
+  ],
+  "faces": {
+    "create:block/link_base_unpowered": {
+      "part": "top cap",
+      "direction": "A square wooden top with a centered dark recess, ringed by slightly darker timber and a thin metal edge at the perimeter."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The exact function of the thin dark band on the side faces is unclear; treat it as a metal strap or trim element rather than a separate mechanism."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "b02143cf16ef2bfaeaca92a1477cd52077a0894fa1417a960dcfdbcf3b92c45a",
+    "suggested_materials": [],
+    "generated": {
+      "family": "61fc734af76956d332587ffa16d1e4a9541cfec0fa2f5eff9505e5b03370f584",
+      "materials": "0376881cdd7af2c2b450c1e0040b67b1210b94c17beb261a940075f131a0a07e",
+      "identity": "c61443851f3f7eee672e65661b7e81731f0be516547721281137eb84b81ed3f1",
+      "art_direction": "e51ed9107efe85d15ff5eceaa437919f940987d6cc7f85c407eb8b3a13d05576",
+      "preserve": "2d8a75e20921b23fa3720ad8d506efea68921e2080b896c4f58de87379de96ab",
+      "avoid": "503b7fe5e1d36ac0ed8f3203a4da2b640fa00f0e1c340ab598514100eceb981d",
+      "faces": "726514b45d50d033b9ee450b816ba8a3e8e17e493621fa1232e81523f0d81bf9",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "05461eefa3c41ba185b18898d53d2f0cf80fb4c18d41f3966352d705e8159e49"
+    }
+  }
+}

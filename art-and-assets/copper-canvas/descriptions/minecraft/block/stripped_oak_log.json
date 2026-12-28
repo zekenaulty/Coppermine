@@ -1,0 +1,77 @@
+{
+  "asset": "minecraft:block/stripped_oak_log",
+  "name": "Stripped Oak Log",
+  "family": "flora.wood",
+  "materials": [
+    "honey_oak"
+  ],
+  "identity": "A stripped oak log block, a smooth rectangular timber trunk with long side bark removed and pale cut ends on the top and bottom. Its state is a simple vertical log with no openings or fittings, just the wood grain and circular end rings that players read for orientation.",
+  "art_direction": {
+    "composition": "Keep the block as a clean, upright timber form with broad, nearly flat side faces and square end faces. Emphasise the log’s continuous vertical flow on the sides and the concentric growth rings on the ends.",
+    "palette": "Warm honey oak with muted amber highlights, tan midtones, and deeper brown grain lines. The end faces should read slightly lighter and cleaner than the sides, with a small darker knot or crack at the centre of the top end.",
+    "details": "Make the side texture feel stripped and planed, with long flowing grain bands and a few gentle tonal shifts rather than bark ridges. On the end texture, paint concentric rings that stay clear and readable at small scale, with one subtle dark knot/crack near the centre.",
+    "character": "Freshly stripped timber with a warm workshop feel, smooth but not sterile, like a carefully prepared beam from a clockwork build.",
+    "surface_treatment": "Use broad, confident grain shapes and soft hand-painted variation, avoiding bark textures or busy knots on the sides.",
+    "lighting": "Keep illumination even and neutral, with only small contact shadows tucked into grain recesses and ring grooves."
+  },
+  "preserve": [
+    "One rectangular log block with continuous side faces and distinct end faces.",
+    "Vertical wood grain on the sides, not bark.",
+    "Concentric growth rings on the top and bottom ends.",
+    "A small darker knot/crack near the centre of the end grain.",
+    "No new holes, sockets, hardware, or decorative markings."
+  ],
+  "avoid": [
+    "Bark plates, rough furrows, or stripped patches that imply partial removal.",
+    "Perspective, cast shadows, vignette, or environmental context.",
+    "Repeated motifs or carved symbols.",
+    "Metal bands, nails, or joins."
+  ],
+  "faces": {
+    "minecraft:block/stripped_oak_log": {
+      "part": "long side face",
+      "direction": "A smooth timber side with vertical honey-oak grain running the full height, softly varied tan and amber bands, and no bark or fittings.",
+      "avoid": [
+        "A sawn end, growth rings, ring-shaped knots or a cap at the top or bottom: this face is the trunk's length, edge to edge, and stacks seamlessly with the block above and below",
+        "Any magenta or pink: this texture is solid with no empty space"
+      ],
+      "alone": true,
+      "preserve": [
+        "Smooth stripped grain painted from scratch along the guide's light and dark stripes, with painted, irregular edges, never square blocks"
+      ]
+    },
+    "minecraft:block/stripped_oak_log_top": {
+      "part": "end grain cap",
+      "direction": "A flat cut end with concentric growth rings in warm honey oak, a slightly darker centre knot or crack, and a clean squared edge around it.",
+      "avoid": [
+        "Bark along a trunk, boards, or a log lying on its side: this face is the sawn end seen straight on, rings centred",
+        "Any magenta or pink: this texture is solid with no empty space"
+      ],
+      "alone": true,
+      "preserve": [
+        "Concentric growth rings painted from scratch, centred as in the guide, inside a thin outer band of pale wood: the flat sawn end seen straight on"
+      ]
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "0b7463b4489693eccb2bc4e6e3967ec7998ddf6338744cf302dd0485af6b97b0",
+    "suggested_materials": [],
+    "generated": {
+      "family": "ea3afdc24acc2ee25cfee65326aef519bae973def88e73a648e26d689b60ea40",
+      "materials": "14b7261e92f4b559fa582cbe61e7a67cfb57a92da9d95b0739c12e0e0f3a349e",
+      "identity": "576ec7c80ca8b369caf287266745162aacd42de0e0828f35632bcad052df19a2",
+      "art_direction": "563582887d455da9eae4943bd9f6e330ebd2eafb8704add7c206ffc606c91144",
+      "preserve": "95e648f8c9897b8cac6122b0678788aa6bc47ca853158774c9a7477ddd72a4ff",
+      "avoid": "8453582f7bc85dcbd5ab1fbafdf3d09e1389aa25748ef01761b0e5eeab58a240",
+      "faces": "fd6af44713fd71aff1bc4fe3f0a5d3843ba0e553e944d7001626d5e01fc83669",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

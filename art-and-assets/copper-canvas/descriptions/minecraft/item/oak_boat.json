@@ -1,0 +1,58 @@
+{
+  "asset": "minecraft:item/oak_boat",
+  "name": "Oak Boat",
+  "family": "items.goods",
+  "materials": [
+    "honey_oak",
+    "bark"
+  ],
+  "identity": "A small oak rowboat seen as an inventory icon, angled three-quarter view with the pointed bow to the left and the stern to the right. It reads as a shallow wooden hull with no mast, sail, oars, seats, or cargo visible.",
+  "art_direction": {
+    "composition": "Keep the compact boat silhouette and its angled orientation, with a low rim around the hull and a darker interior basin. Build the form from broad hull planks and a few darker structural timbers, preserving the open top and tapered ends.",
+    "palette": "Warm honey oak with darker brown plank shadows, deep umber seams, and small lighter highlights on worn edges. Use a restrained range of browns so the boat stays legible against varied backgrounds.",
+    "details": "Show a plank-built hull with curved side walls, a slightly raised gunwale, and dark joints where boards overlap. The underside and ends should feel heavier and more shadowed, while the upper planks catch the light with subtle grain and hand-worked facets.",
+    "character": "Plain, sturdy, and handcrafted, like a dependable river skiff from a clockwork frontier. It should feel practical and weathered rather than decorative.",
+    "style": "Use chunky, angular plank facets and confident inked overlaps to suggest the hull curvature without outlining every board equally.",
+    "surface": "Let the wood grain vary gently across panels, with a few knots and worn edges, but keep the interior calm and uncluttered."
+  },
+  "preserve": [
+    "Small open boat silhouette with a clearly empty interior.",
+    "Bow points left and stern points right in the sprite.",
+    "Low wooden hull with no extra fittings, sails, mast, or oars.",
+    "Readable rim and curved side walls that distinguish the boat from a crate or plank object."
+  ],
+  "avoid": [
+    "Adding metal hardware, ropes, lanterns, or any seating that is not visible in the original.",
+    "Turning the boat into a cutaway or adding water, waves, or a background scene.",
+    "Making it look like a canoe, barrel, or chest."
+  ],
+  "faces": {
+    "minecraft:item/oak_boat": {
+      "part": "whole boat icon",
+      "direction": "The sprite shows a shallow oak hull in angled view, with the left end tapering into the bow, the right end forming the stern, and a dark open cavity in the middle. Broad honey-oak planks wrap around the sides and bottom, with deeper brown seams and a few darker shadow blocks under the rim and at the ends."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "d59279967d52573a6c2f8e0fe2a9fa0e3da79ba5d34c69e8d7427e1ebfe4fd8a",
+    "suggested_materials": [
+      "sapwood"
+    ],
+    "generated": {
+      "family": "8142ae713c28a08935652aaa62d5eb50946115cd67cc060f8a40bb7a3c0d728c",
+      "materials": "882ec5ce35932b77fb152568ec5246897f3cc0de87066881f11ffa8932bc481f",
+      "identity": "6d91b535df84bc9b9f2bcfe4f3c3c0c3e26c576a0a3df38858248cdd27bcfaee",
+      "art_direction": "9c397b809a42ef4d3e306a8b1d4c4017c29320190457038dda1618378aec2045",
+      "preserve": "3d83ca52a45146f0c6010a759d0d8fcaf86a8af81fe5729d7a2cabd55b12f4d2",
+      "avoid": "12a9b873964b8f092bc01f491ef5722523f7f608b87091b01f2b3922ff788d62",
+      "faces": "d7d793c426d8fcf7eb37cd3b27be4135b1f5f4100fabd54ee39126398815d0d5",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

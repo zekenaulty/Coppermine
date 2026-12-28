@@ -1,0 +1,57 @@
+{
+  "asset": "create:item/experience_nugget",
+  "name": "Nugget of Experience",
+  "family": "items.materials",
+  "materials": [
+    "crystal",
+    "foliage"
+  ],
+  "identity": "A small floating experience nugget, read as a faceted clockwork-alchemy shard rather than a coin. It is a single rounded gem-like icon with a compact silhouette and no separate parts, openings, or fittings.",
+  "art_direction": {
+    "composition": "A tiny near-circular nugget built from chunky angular facets, with a brighter core and darker outer planes that make it feel solid and cut. Keep the shape centered and self-contained, with soft irregular edges but no extra appendages.",
+    "palette": "Fresh spring green and yellow-green over deeper leaf-green shadows, with a pale mint highlight at the top and a darker teal-green lower rim. The overall mood should be luminous and slightly magical, but still mineral and compact.",
+    "details": "Paint it as a faceted glowing bead with a brighter inner mass and a ring of darker green planes around the edge. Use only a few bold shadow shapes and tiny highlight breaks so the nugget reads instantly at inventory size.",
+    "character": "Cheerful, charged, and alchemically precious; it should feel like condensed experience energy given a gem form.",
+    "lighting": "Give the center a soft luminous lift, but do not add a halo beyond the nugget's silhouette.",
+    "surface": "Suggest polished crystal-like facets with slight organic softness, as if energy has grown into a nugget."
+  },
+  "preserve": [
+    "Single small floating nugget silhouette.",
+    "Bright mint highlight at the top and darker green shading around the lower and outer edges.",
+    "Round, compact, faceted read with no added symbols, seams, or mechanical parts."
+  ],
+  "avoid": [
+    "Coins, rings, bottles, or any object with a hole.",
+    "Hard metallic shine or gold coloration.",
+    "Text, sparks extending outside the shape, or particle trails."
+  ],
+  "faces": {
+    "create:item/experience_nugget": {
+      "part": "entire inventory icon",
+      "direction": "A centered rounded nugget made of chunky faceted green planes, with a pale mint cap highlight, a bright yellow-green central mass, and darker teal-green facets wrapping the lower and outer edges; no openings or separate components are shown."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "2a7c79ece1415f0404e64975dfd93f8c732bbfb49b1a0aa995ca8aee0e0b17ec",
+    "suggested_materials": [
+      "glowing crystal"
+    ],
+    "generated": {
+      "family": "e88d53dd0f2c744db39f1e1f78b4f431256ef1acdae1b6a531a5ed8beca21e29",
+      "materials": "cc817596364ae19f1f9703c6b4da8744abaa76eaeaf558936353fdd292c45f98",
+      "identity": "99554cb932089e3496ee50a6c1b5ac8343419f9cfa5b64f2069b6fd244a69a8f",
+      "art_direction": "d15cd61a3aca75fb282d0d77e1d8819cfbe677e0b61b40778869ad94b4ca62e8",
+      "preserve": "b86229ff54717b7aa1f0464fddf15c711559481bac4ec37aeeb57bafdd8babc0",
+      "avoid": "a0e0281fde50a3622e6055e3165b2fa001d8032795ffbf2c0811ab8c6797c6da",
+      "faces": "915872214cd3b176ee5f21e7d3214f581c044b689116d4d78cb325fadfd60b9d",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

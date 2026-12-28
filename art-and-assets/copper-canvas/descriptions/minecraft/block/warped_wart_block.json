@@ -1,0 +1,57 @@
+{
+  "asset": "minecraft:block/warped_wart_block",
+  "name": "Warped Wart Block",
+  "family": "flora.blocks",
+  "materials": [
+    "organic",
+    "foliage"
+  ],
+  "identity": "A full cube block of warped wart growth, a dense teal fungal surface with irregular chunky patches across all visible faces. It reads as an even organic block with no openings, hardware or directional features.",
+  "art_direction": {
+    "composition": "Build a tightly tiled wart mat of blocky, stepped patches that interlock like swollen fungal lobes, with no single stem or leaf silhouette. Keep the surface busy but evenly distributed, so it feels like a solid growth mass rather than a patterned fabric.",
+    "palette": "Deep teal and blue-green overall, with brighter aqua accents tucked into a few raised patches and darker cyan-shadowed seams between them. Keep the contrast moderate and saturated, like damp bioluminescent fungus under even light.",
+    "details": "Use chunky square-edged forms and small notch-like shadows to suggest thick, fleshy growth. Let a few brighter cells break up the field, but avoid any repeating motif or directional flow.",
+    "character": "Mysterious, damp, and slightly luminous, like a living wart bed grown in a clockwork grotto. It should feel organic and dense rather than leafy or slimy.",
+    "surface_rhythm": "Vary the patch sizes subtly so the block feels alive and irregular without becoming noisy.",
+    "lighting": "Keep the highlights soft and local, with only small bright flecks and no glowing halo."
+  },
+  "preserve": [
+    "A seamless full-block cube texture with the same teal warped-wart look on every face.",
+    "No windows, seams, openings, fittings, or edge hardware.",
+    "The recognisable warped wart block silhouette as a plain cube block."
+  ],
+  "avoid": [
+    "Any wood grain, metal trim, stone joints, or crafted panel structure.",
+    "Round mushroom caps, vines, stems, or large leaf shapes.",
+    "Strong directional lighting or a separate top/bottom treatment."
+  ],
+  "faces": {
+    "minecraft:block/warped_wart_block": {
+      "part": "full cube surface",
+      "direction": "An even field of irregular teal wart patches and blocky fungal lumps, packed across the entire sprite with darker seams and a few brighter aqua cells; no openings, glass, or fire."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "d9c1e7dbeb4d5f43228a213d0033bd6d3c5d224dafd8bfaa0b206c6ac8ede471",
+    "suggested_materials": [
+      "bioluminescent_fungus"
+    ],
+    "generated": {
+      "family": "f617b09d96a69b974775be3dbff4764fd6d54f7767c4fa8844dab519b1f83f4d",
+      "materials": "775fe30ab48965955a57556ae62654eed960bb25eb0b207e5f33df86c1a26de3",
+      "identity": "4ac2f1f7d94bc48804877f615c7fd09863738bba7c99a8974dbe313026f7fe0c",
+      "art_direction": "b939a500db74fd81d900bd1eedbbf333fae0dbec0d821f4abd4098d1ee92765a",
+      "preserve": "e7b5e3c97a50588f55ac8e571ca54f42e9b47ccc29e165a1f935942c05b28fb2",
+      "avoid": "a8aaf9baeac065f72531ce0036267befff6fdb9378524e7c784890f6edd4aade",
+      "faces": "393335845ee3d9f1c34d04bc145fdb37315400c424fdd60426ccf7beec058aed",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

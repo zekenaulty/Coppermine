@@ -1,0 +1,56 @@
+{
+  "asset": "minecraft:item/diamond_axe",
+  "name": "Diamond Axe",
+  "family": "items.tools",
+  "materials": [
+    "crystal",
+    "honey_oak"
+  ],
+  "identity": "A diagonal diamond axe item icon with a short brown handle and a broad teal blade set high to the right. The silhouette is the familiar single-tool profile with the head crossing the haft near the top and no extra parts.",
+  "art_direction": {
+    "composition": "Paint it as a compact inventory icon on a transparent ground, with the handle running from lower left to upper right and the blade attached near the upper end. Keep the chunky voxel angle and the simple readable overlap between haft and head.",
+    "palette": "Deep brown wood and vivid blue-green crystal, with darker teal shadows and small bright edge accents. Use restrained contrast so the head reads as faceted and the handle as warm, worn timber.",
+    "details": "The blade should feel like a cut gem or enchanted mineral head, with two or three large planar facets and a crisp inner notch where it meets the shaft. The handle is slim, slightly tapered, and plainly carved, with a few darker wear marks near the grip and socket.",
+    "character": "Make it look sturdy, practical, and a little arcane, as if a miner's tool had been upgraded with a polished crystalline edge. Keep the form bold and clean rather than ornate.",
+    "lighting": "Use small hard highlights on the upper blade and muted shading under the head, with no glow or aura beyond the tool itself."
+  },
+  "preserve": [
+    "Single axe icon on transparency.",
+    "Handle slants diagonally from lower left to upper right.",
+    "Axe head sits high on the shaft and reads as a broad diamond-like blade.",
+    "No extra fittings, straps, or secondary tools."
+  ],
+  "avoid": [
+    "Adding a haft wrap, pommel, or other grip detail not present.",
+    "Turning the blade into a metal axe head or adding visible damage."
+  ],
+  "faces": {
+    "minecraft:item/diamond_axe": {
+      "part": "axe head",
+      "direction": "The upper portion shows a faceted turquoise crystal blade with a squared top, angled cutting edge, and a darker lower corner where it overlaps the shaft."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "f34d7bc94f780286d419852ef6a9ac3b4b3e624b38bf34851a3b786c926066f6",
+    "suggested_materials": [
+      "diamond"
+    ],
+    "generated": {
+      "family": "1dc3bb4c3611f87f2cc2b447a9844fdf7dea7005da1d7eb0a3de11d7afb17c55",
+      "materials": "12c91489147f149b38f888d07659306ac8aac131f5927cf07bdcbe3b3ba0288d",
+      "identity": "432f06710b454b03434503cf3915dcddb85175ea6a161b7be792f42f840c6dd6",
+      "art_direction": "a112d31609de0ba5a0750a2693c5ffac9f94e6f426ccef2463d9a556ff36851b",
+      "preserve": "d4588688b43a3ed15f791ccbd689f48b272de4b028ca0a89816c9e6cad08e9d5",
+      "avoid": "4dcfb54736775b722d020d538c3d7f423be325d7d5f7522ce803ddc5e2f6f2e6",
+      "faces": "f8bdec46a055cc2320009876e4fd3f497069fc1316fa2d7a4e4ce3845b8e2b73",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

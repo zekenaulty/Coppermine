@@ -1,0 +1,56 @@
+{
+  "asset": "minecraft:item/iron_axe",
+  "name": "Iron Axe",
+  "family": "items.tools",
+  "materials": [
+    "iron",
+    "honey_oak"
+  ],
+  "identity": "An iron axe inventory icon, shown diagonally with the wooden handle running from lower left to upper right and the metal head perched near the top. The head keeps a clear axe-bit shape with a small rear poll, and the icon stays cut out on transparency.",
+  "art_direction": {
+    "composition": "A compact, angled hand axe with a simple straight haft and a heavy, compact head. The silhouette should read immediately as a practical tool, with the blade mass concentrated near the top and the handle tapering gently downward.",
+    "palette": "Cool grey iron against warm brown wood, with bright edge highlights and a few darker contact shadows. Keep the metal slightly lighter on its upper faces and the handle deep honey-brown with restrained grain.",
+    "details": "Paint the head as a faceted iron wedge with a bright cutting edge, darker underside, and a small darker socket area where it meets the haft. The handle should be plain sawn wood with a subtle grain, a slightly thicker grip near the head, and no extra wraps or fittings.",
+    "character": "Sturdy and utilitarian, with a clean adventuring-tool look rather than a decorative one. Give it crisp, readable geometry and a faintly worn working edge.",
+    "rendering": "Use bold comic-like contouring on the overlap between head and handle, then soften within each material with a few controlled midtone shifts.",
+    "wear": "Add only light wear on the iron edges and a couple of subdued scuffs in the wood, keeping the tool crisp and not damaged."
+  },
+  "preserve": [
+    "Diagonal icon orientation.",
+    "Single iron axe head near the upper end of the handle.",
+    "Straight wooden haft running through the lower half.",
+    "Transparent background and clear cutout silhouette."
+  ],
+  "avoid": [
+    "Adding a second blade or any elaborate carpentry details.",
+    "Making the head oversized or changing the recognizable axe profile.",
+    "Adding a hand, shadowed backdrop, or ornamental markings."
+  ],
+  "faces": {
+    "minecraft:item/iron_axe": {
+      "part": "axe head and handle",
+      "direction": "A small iron head sits near the top of the sprite, built from pale grey metal planes with a bright cutting edge and a darker lower mass, while the handle extends diagonally downward as a warm brown wooden shaft."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "b27aafc930a21acf5b475272d19194a6ab4e4419a8ea3c98e79ea06b689f9335",
+    "suggested_materials": [],
+    "generated": {
+      "family": "1dc3bb4c3611f87f2cc2b447a9844fdf7dea7005da1d7eb0a3de11d7afb17c55",
+      "materials": "d8f9dfe4f82e6c6ec190310909b4d28a4a017549c73265f26ee629d9d54faf4d",
+      "identity": "e5cb34aee0a6d03a6a6c7fdb34e21f5660aaad786238059e2d46c633fad5e0c0",
+      "art_direction": "166168971d1c0d3f30e597ec8efa1eb57051c47b0fd1db80f46f7852314b41d3",
+      "preserve": "26a2bb93b8a894a7e96402881190f60830bf371fc2c93e1735507666ba8bfe40",
+      "avoid": "a083988a1017ffb664b943fa6f99ce66f6311bc1714c62cc70543915b85a6acc",
+      "faces": "ab486f300699a104a32f8bcd5bdf1ccf01ca7cd8b9a32d019ab48f80531d0949",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

@@ -1,0 +1,59 @@
+{
+  "asset": "create:block/crimson_window",
+  "name": "Crimson Window",
+  "family": "architecture.glass",
+  "materials": [
+    "glass",
+    "honey_oak"
+  ],
+  "identity": "A crimson window block with a central bright glass opening set in a dark plum wooden frame, reading as a square framed aperture rather than a full shutter or door. The frame is split into three model regions: two broad outer sides and a narrow center band, with the opening staying centered and vertical.",
+  "art_direction": {
+    "composition": "Keep the sprite as a compact square frame around a single centered window opening, with the border thickness and inner cutout position matching the original. Let the broad outer frame planes feel like timber and the center strip read as the inner mullion or brace.",
+    "palette": "Deep crimson-plum wood with warmer mauve highlights, near-black seams, and a vivid magenta-glass glow in the opening.",
+    "details": "Paint the frame with strong angular plank facets and dark joint lines, using slightly lighter worn edges where the wood catches light. The clear center should stay bright, flat, and see-through, with only a few soft streaks or reflections and no extra fittings.",
+    "character": "A compact, ornate workshop window with a mysterious violet-red glow, feeling handmade and slightly arcane while still mechanically precise.",
+    "surface_treatment": "Use bold comic-style contour shadows on the frame and keep the glass area luminous and uncluttered.",
+    "readability": "Preserve the centered cross-like bright opening so the block remains instantly recognisable as a window in every orientation."
+  },
+  "preserve": [
+    "Square overall silhouette.",
+    "Single centered opening through the middle.",
+    "Three-region layout: two outer frame areas and one narrow central band.",
+    "Vertical symmetry and the original border thickness.",
+    "No added hinges, latches, or extra apertures."
+  ],
+  "avoid": [
+    "Do not turn the opening into a grille or pane pattern.",
+    "Do not add metal hardware or carved ornament that changes the silhouette.",
+    "Do not fill the opening with opaque color or make it look sealed."
+  ],
+  "faces": {
+    "create:block/palettes/crimson_window": {
+      "part": "east, west",
+      "direction": "The left outer frame and mirrored right outer frame; these are the thick vertical timber surrounds and their corner joins."
+    }
+  },
+  "shared": [
+    "minecraft:block/crimson_planks"
+  ],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "b737d0cbcde8c2986b570fd28cf05651ba7aea22dbe67349644999a97771aef7",
+    "suggested_materials": [],
+    "generated": {
+      "family": "cc20a6dcfbb432f6504c36539d8bfe6c7d03d23ca59cd7e1058c89ab0bcef9ae",
+      "materials": "a9d95f3be74ee4ef831c5aab2fa44d17550989e7b3f84c59a306e3bf8b954089",
+      "identity": "753ad6379afec7bf19d4fc1e4a03367ce3c581e630045131146d77740798253b",
+      "art_direction": "6f4c2207b695ef92c9335de4f3a3d45fc8ed1761febc58b78c0c1190ec10e3ae",
+      "preserve": "4fbb52edfa3fc09c3bbd78bb7d0f4abb9f4e4550a54741ada2d2d90698b337cd",
+      "avoid": "2ad1d868d3f1b4877fc9a73e79fc56eaf593fdef6c67e4c94eb37a3225886705",
+      "faces": "c0ff0fece74ca4b43670f9ee39c4d2843c3197f2b156f327c934e067c2d87e2b",
+      "shared": "25280ee9c81d9569d07101afc83e61e948af6909bc08a431b3658eab973fab7b",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

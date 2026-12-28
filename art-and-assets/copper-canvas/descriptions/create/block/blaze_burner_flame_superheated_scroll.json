@@ -1,0 +1,60 @@
+{
+  "asset": "create:block/blaze_burner_flame_superheated_scroll",
+  "name": "Blaze Burner Flame Superheated Scroll",
+  "family": "effects.overlay",
+  "materials": [
+    "redstone",
+    "ice"
+  ],
+  "identity": "A superheated flame scroll effect for the blaze burner, shown as a vertical, looping heat banner with no object body beyond the animated flame shape. It reads as two stacked flame bands separated by a clear middle gap, with the same form mirrored above and below.",
+  "art_direction": {
+    "composition": "Keep the sprite as a simple centered overlay with strong horizontal banding and transparent space around it. The top and bottom flame bands should mirror each other, with crisp pixel steps and no added silhouette parts.",
+    "palette": "Electric magenta dominates the flame body, with cyan and pale blue bands along the upper and lower edges, plus darker blue-violet shadow steps between them. Use bright, saturated glow colors against full transparency for the negative space.",
+    "details": "Paint the flame as layered pixel strata: a hot pink core, a bright cyan cap, and a darker blue transition band that steps down in blocky tiers. The whole sprite should feel like a looping thermal flare, flat but vivid, with no smoke, sparks, or physical container.",
+    "character": "Severe, magical heat rendered as a clean game icon, more like a furnace aura than a natural flame. It should feel intense, schematic, and unstable, with sharp color breaks and a vibrating neon quality.",
+    "shape": "Preserve the two-banded vertical structure and the transparent center void, because that is what makes the effect readable in-game.",
+    "edge_treatment": "Use crisp stepped edges and short blocky notches rather than soft gradients, so the flame keeps its pixel-art mechanical clarity."
+  },
+  "preserve": [
+    "Transparent background with only the flame effect visible.",
+    "Two matching flame bands, one in the upper half and one in the lower half.",
+    "A clear horizontal gap through the center.",
+    "The mirrored, stacked reading of the sprite."
+  ],
+  "avoid": [
+    "Adding a solid burner, frame, scroll paper, or any physical hardware.",
+    "Adding text, runes, smoke plumes, embers, or extra flame tongues.",
+    "Turning the effect into a single blob instead of separated horizontal bands."
+  ],
+  "faces": {
+    "create:block/blaze_burner_flame_superheated_scroll": {
+      "part": "Entire effect sprite",
+      "direction": "front-facing overlay; the upper flame band and lower flame band are the two repeated visible regions, each a stacked thermal strip with cyan-lit edges and a magenta core."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "Whether the sprite is intended to represent a looping animation frame or a static superheated state; the layout suggests a reusable effect tile."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "a38b072b43acc029d4809e39912ca5e2c232c185684df6f6ce783668065452d6",
+    "suggested_materials": [
+      "plasma"
+    ],
+    "generated": {
+      "family": "cdf8029dbf584b6200a824c8edf254fcf0668eb1da350fb4df05a9d22d11487d",
+      "materials": "844f81915291f8e17b49c1a6fbb610cb63819e885cd5bd915b5ca7e7766df6a6",
+      "identity": "4278505749ae7f1423982f47ac12f78eeccb6c227abe8e232a0cd75487a2f85a",
+      "art_direction": "4c72bb7fa831cf33d7a4e0794c217c0ed42cd932efe1b989983b70ea3a19b3ae",
+      "preserve": "dd594707b50d754827a1de0246e98bf6dbdadc00b9ad75fa0bee9c8ccb2086f7",
+      "avoid": "667c6433fa8312a615e529fbd891589634b5111fb3b4ccd8c7d4d7a77a06f931",
+      "faces": "47013ce7adcda9ca2708ab8e57cfb2b5f25d7ba4df889b65b198472544b62649",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "39379a96f19887150006a84802dccf7176df2f3631e2bf319a0a28db1302e234"
+    }
+  }
+}

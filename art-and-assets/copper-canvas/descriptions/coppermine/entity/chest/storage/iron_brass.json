@@ -1,0 +1,58 @@
+{
+  "asset": "coppermine:entity/chest/storage/iron_brass",
+  "name": "Iron Brass",
+  "family": "architecture.models",
+  "materials": [
+    "iron",
+    "brass"
+  ],
+  "identity": "A front-on copper and brass storage chest for the coppermine set, with a hinged lid above a matching lower body and a central lock/hasp on the front. The silhouette is a compact rectangular chest, and the upper and lower halves must read as one stacked container.",
+  "art_direction": {
+    "composition": "Paint it as an unfolded chest model: the lid, lock and lower body each keep their own mapped rectangles, with the front hardware crossing the seam between the two halves. Preserve the empty cutouts where the texture is transparent and keep the chest read as a closed container with no extra openings.",
+    "palette": "Warm brass highlights over darker bronzed metal, with muted copper-brown shadow planes and small amber glints at edges and intersections. Keep the overall tone earthy and mechanical rather than bright gold.",
+    "details": "The lid should feel like a reinforced metal cap with a darker broad face and lighter banded edges, while the lower body is heavier and slightly darker. The lock/hasp is the brightest element, a small central brass fitting that anchors the front and signals the chest state.",
+    "character": "Sturdy frontier machinery with a polished-but-used brass face and subdued copper structure, like a well-made storage box in a clockwork workshop.",
+    "finish": "Use crisp chamfers, tiny rivet-like accents and restrained edge wear, with darker recesses under the lid lip and around the central lock.",
+    "layout": "Keep the lid and base visually aligned so the front straps and latch form a continuous vertical-and-horizontal cross on the chest face."
+  },
+  "preserve": [
+    "Closed chest silhouette with a lid above a lower storage body.",
+    "Central front lock/hasp exactly where the original places it.",
+    "The seam between lid and body and the stacked two-part construction.",
+    "Transparent empty pixels around the model where the sprite leaves them."
+  ],
+  "avoid": [
+    "Adding a window, opening, side hatch or extra fittings not present in the original.",
+    "Turning the chest into wood planks or adding visible grain.",
+    "Soft organic curves that would weaken the blocky mechanical read."
+  ],
+  "faces": {
+    "coppermine:entity/chest/storage/iron_brass": {
+      "part": "lid",
+      "direction": "The lid maps as a broad top cap with a dark bronze field, brighter brass edging, and the front strap/trim continuing down toward the center seam; it reads as a solid closed lid with no opening. By part: lid: The lid is the top cap of the chest, painted as a sturdy brass-and-copper metal cover with a darker main field and brighter rim accents; lock: The lock is the central front latch hardware, a compact brass fitting that reads as the chest’s secure closure; bottom: The bottom is the lower storage body, a heavier metal box section with darker bronze panels and brass edge trim."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "2aede3626f026cf02b7dbb616f29d58e1fe771a583757f16cea618c1aa494adc",
+    "suggested_materials": [
+      "bronze"
+    ],
+    "generated": {
+      "family": "ce3c7fe53f8ce5a9de11a0c8a7cecc39a27d88fd447c072d6413db182e3b8857",
+      "materials": "e07cd588e6e8888e58177e83b7ded613d7c3d7c4e60b85334ec22430a131a2cb",
+      "identity": "aaaf9fc1384fad6ff7b548fe174fe06a93c6b25298dbbb78e48961e5ac3ee2a3",
+      "art_direction": "9454b06316511896616504186fb70b503d0f144f329d98f7ef065bca240b1c95",
+      "preserve": "4b01ccf6822067492faa97b0c3bb606a25b942c803225f3dfe7bfde70c3f3ee8",
+      "avoid": "916ed0b76ff1433324315f84721c5b2be7df5521a120fd6db8705fdadbaa7941",
+      "faces": "7c0f6802ddf90dce7b3cd8973d55d89e96ce7034705a28337855999e7edb9e9c",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

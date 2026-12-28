@@ -1,0 +1,54 @@
+{
+  "asset": "minecraft:block/blue_ice",
+  "name": "Blue Ice",
+  "family": "terrain.soil",
+  "materials": [
+    "ice"
+  ],
+  "identity": "A solid cube of blue ice, an opaque frozen block with no openings, fittings or hardware. Its face is a flat crystalline ice surface with soft cloudy patches and a few brighter pale facets, read as a continuous repeating mineral ice block.",
+  "art_direction": {
+    "composition": "Keep the block as a simple full cube with an even icy fill, using large quiet blue planes broken by a few lighter crystalline islands. Let the surface feel dense and cold rather than transparent, with only subtle facet breaks and no edge framing.",
+    "palette": "Cold mid-blue base with lighter powder-blue patches and small pale highlights, overall luminous but subdued. Shadows stay soft and cool, never dark or glassy.",
+    "details": "Paint the sprite as an abstract ice mass with blocky, irregular lighter shapes drifting through the blue field. Preserve the calm, low-contrast look and the impression of frozen translucency without adding cracks, bubbles, or seams that read as structure.",
+    "character": "Clean, arctic and weighty, like compacted glacier ice rendered in a stylized voxel plate. It should feel chill and dense rather than sparkling.",
+    "surface_rhythm": "Use broad, geometric blotches and gentle internal value shifts so the face reads as natural ice, not a patterned tile."
+  },
+  "preserve": [
+    "Single solid blue-ice cube silhouette.",
+    "Opaque frozen appearance with no openings or attached parts.",
+    "Soft irregular lighter patches distributed across the face.",
+    "Overall cold blue value range and low-contrast crystalline feel."
+  ],
+  "avoid": [
+    "Transparent glass-like clarity.",
+    "Visible cracks, frost veins, or trapped bubbles.",
+    "Any frame, border, hardware, or directional opening."
+  ],
+  "faces": {
+    "minecraft:block/blue_ice": {
+      "part": "ice face",
+      "direction": "A flat blue ice surface with broad cloudy patches and a few brighter crystalline blocks drifting across the plane; no seams, openings or hardware, just a dense frozen field."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "0753546ee3061c9c1be1de6723940ced9340c01e9df0522275fc37a28d3751a7",
+    "suggested_materials": [],
+    "generated": {
+      "family": "117ed0fb8f54d5f97e062c0ec44acddb84a4f9d2d3d0f55b84d130f6113f814e",
+      "materials": "1c683977ec650882ce62951576e4a234df35e13644e500c71a5b482b5f945e4c",
+      "identity": "ee43d3b92bda3eda0f4dbb2f7cf4b0ba72e4f7ea6779a2e5d4e587ab059e2f5c",
+      "art_direction": "75704522c16ffda94a17ff10b76cc796affb6629d0cfb1b29254f79a4ab7c165",
+      "preserve": "c18aa468119b02acc64ff902b2cdc866de78dac931cd98dbc841d3bd51c4d576",
+      "avoid": "c875148a09a78c490924e2e4e6c0280b0f7a9c406df3938092ad250dea3b65da",
+      "faces": "79a55feaf78268da4808fd12b4b4ac98304f606e1cc447bdc86a4632ae1cfe67",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

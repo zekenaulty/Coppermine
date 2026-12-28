@@ -1,0 +1,56 @@
+{
+  "asset": "minecraft:entity/chest/christmas",
+  "name": "Christmas",
+  "family": "architecture.models",
+  "materials": [
+    "gold",
+    "stained_timber"
+  ],
+  "identity": "A festive Christmas chest with a red lid, a bright gold central latch, and a darker red lower body. The lid sits above the base as a single hinged box, and the front keeps the chest's familiar lock centered near the seam.",
+  "art_direction": {
+    "composition": "Paint it as a compact present-like chest with clean rectangular panels, a strong horizontal seam between lid and base, and a small metal clasp that anchors the front. Keep the silhouette stout and readable, with the lid darker and more decorated than the body.",
+    "palette": "Deep wine red, dark oxblood, and warm cherry highlights, set against rich gold trim and a pale yellow latch glow.",
+    "details": "The lid should feel lacquered and holiday-bright, with broad red planes broken by a few darker panel shadows and slim gold bands near the edges. The base stays heavier and deeper in tone, with only restrained gold accents so the latch remains the brightest focal point.",
+    "character": "Cheerful but sturdy, like a gift chest made by a careful clockwork carpenter for a winter festival.",
+    "finish": "Use bold comic-shadow blocks and fine edge wear sparingly, letting the red surfaces stay smooth and ceremonial rather than heavily battered.",
+    "metalwork": "Make the latch ornate but compact, like polished brass or gold hardware with crisp edges and a warm gleam."
+  },
+  "preserve": [
+    "A two-part chest with a separate lid above a lower body.",
+    "The gold latch centered on the front.",
+    "The lid-to-base seam and the chest's blocky, upright silhouette."
+  ],
+  "avoid": [
+    "Extra hinges, straps, windows, or side fixtures not present on the original.",
+    "Adding new openings or decorative elements that would change the chest's readable shape."
+  ],
+  "faces": {
+    "minecraft:entity/chest/christmas": {
+      "part": "lid",
+      "direction": "The lid sprite shows a red upper chest half with dark maroon panel blocks, brighter cherry-red highlights, and thin gold trim accents near the top edge; it reads as the hinged wooden cap and contains no opening. By part: lid: The lid is the upper chest half, painted as a festive red wooden cap with darker inset panels and warm highlights; lock: The lock is the central gold latch hardware, bright and polished like a small brass fitting; bottom: The bottom is the lower chest body, a heavier dark-red storage block with a solid closed front."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "12b9eb54b12e88fa3a9602ef998b0c0ab66a36078cab92ae435533e79e82962a",
+    "suggested_materials": [
+      "brass"
+    ],
+    "generated": {
+      "family": "ce3c7fe53f8ce5a9de11a0c8a7cecc39a27d88fd447c072d6413db182e3b8857",
+      "materials": "19a49a979c2d2d147b26527b6c03cecc7c6117f4769c63a9fe07ccf7fd5534bb",
+      "identity": "4093504c15bd5848d5c1dd702a8b29da91312a85687e6609478471d5fc1ee859",
+      "art_direction": "f0b57c245420405f222a94dc8d774ad09c8aedf63a98edfbae66debf4b8ba7b3",
+      "preserve": "77ab41bbad988f903fc0547d4ff7a57c6ac0229089155bfcb66ebed79113811e",
+      "avoid": "9a38859549a5d0469113fe5cf7ba6e328d625771c9d9b94ae14b9a5c2a475fd8",
+      "faces": "50e090267978f66f4a623904b6753ae80fc5c43269f387256e00682050e7b28a",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

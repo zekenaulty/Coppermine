@@ -1,0 +1,59 @@
+{
+  "asset": "minecraft:block/fern",
+  "name": "Fern",
+  "family": "flora.plants",
+  "materials": [
+    "organic",
+    "foliage"
+  ],
+  "identity": "A small cut-out fern frond as a flat plant sprite, with a single upright central stem and short paired leaflets fanning out left and right in a loose, crossed silhouette. The lower portion is broader and denser, tapering to a tiny top tip, and the transparent background must stay open around the plant.",
+  "art_direction": {
+    "composition": "Paint it as a simple, airy wild fern with chunky angular leaf clusters and a slight asymmetry between the upper and lower fronds. Keep the form compact and readable against transparency, with dark contour accents only where leaflets overlap.",
+    "palette": "Use muted forest greens and greyed olive tones, with a few deeper shadow greens tucked into the centre and between overlapping leaves. Keep the highlights soft and restrained so the sprite feels natural, cool, and lightly lit.",
+    "details": "The sprite should read as a single thin stem with several short, blocky fronds stepping outward at alternating heights. Preserve the broad middle mass, the narrower top sprig, and the open gaps between leaflets; no pot, ground, flower, or added stem parts.",
+    "character": "Quiet, hardy woodland undergrowth with a crisp, hand-painted voxel silhouette and subtle layered foliage texture.",
+    "opacity": "Keep the background fully transparent, with the plant alone as the cut-out shape.",
+    "surface": "Use small leaf clusters and soft shadow grouping rather than repeating vein detail."
+  },
+  "preserve": [
+    "Single fern plant only.",
+    "Transparent cut-out sprite with no ground, pot, or border.",
+    "Upright central stem with left-right leaflet spread.",
+    "Broader clustered lower half and smaller top tip."
+  ],
+  "avoid": [
+    "Any added flowers, berries, roots, or soil.",
+    "A vase, pot, or terrain base.",
+    "Symmetrical leaf geometry or a leafy bush silhouette.",
+    "Hard outlines around the entire sprite."
+  ],
+  "faces": {
+    "minecraft:block/fern": {
+      "part": "entire cut-out frond",
+      "direction": "A single slender fern with a central vertical stem and staggered leaflets branching to both sides, shown as one transparent sprite with the densest leaf mass in the middle-lower area and a small top sprig above."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "2c7525389593f1bbcc02ea5e8956b9aa04dba9b5d7589ae36d5275450b0b0e89",
+    "suggested_materials": [
+      "fern"
+    ],
+    "generated": {
+      "family": "f617b09d96a69b974775be3dbff4764fd6d54f7767c4fa8844dab519b1f83f4d",
+      "materials": "775fe30ab48965955a57556ae62654eed960bb25eb0b207e5f33df86c1a26de3",
+      "identity": "4ac45297361bb6095c4fdc0be2dbb9d2efdeea00fe93e5d99e901447a514bbaf",
+      "art_direction": "3b1f33a7ddb7c5b417b9bf5c5edfb3cab0e96a12df28a09b3a59694f0ee4fca3",
+      "preserve": "2a25b2479454331a066645a975ce732cff776ce370c9953e5b14562c28f5cb86",
+      "avoid": "e3cac58499ce36709fd7424cc0b4be0a620dd8a41245f15c218f7b5dde8f22ac",
+      "faces": "114be14b13f7a736e931f166ee02a1624057dd94401eb8a0811bafa1833640f6",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

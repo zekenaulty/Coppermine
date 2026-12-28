@@ -1,0 +1,64 @@
+{
+  "asset": "minecraft:block/rose_bush",
+  "name": "Rose Bush",
+  "family": "flora.plants",
+  "materials": [
+    "organic",
+    "foliage"
+  ],
+  "identity": "A low, cut rose bush with thin green stems and scattered red blossoms, split into a denser lower clump and a lighter upper sprig. The silhouette stays airy and upright, with visible gaps between the leaves and flowers.",
+  "art_direction": {
+    "composition": "Paint the lower sprite as a fuller tangle of vertical stems with several blossom clusters concentrated around the middle and lower half. Paint the upper sprite as a sparser crown of stems and a few separated flowers that reads as the top growth continuing the same plant.",
+    "palette": "Deep leaf greens with warm red roses, using dark forest shadows and a few brighter spring-green accents. Keep the background fully transparent and let the flowers carry the brightest notes.",
+    "details": "Use angular pixel clusters for leaves and short petal blocks for each bloom, with darker inner seams where stems overlap. Keep the forms lightweight and natural, with no soil base, pot, or added thorns.",
+    "character": "Fresh, wild, and slightly untamed, like a garden rose trimmed into a simple voxel hedge piece. The blossoms should feel lively but compact, with a hand-painted softness inside the crisp sprite shape.",
+    "readability": "Preserve the separation between the lower, fuller mass and the upper, sparser section so the block reads clearly in world placement.",
+    "shape": "Keep the plant narrow and upright, with no broad fan of leaves beyond the original silhouette."
+  },
+  "preserve": [
+    "A transparent cut-out plant sprite with no ground, pot, or background.",
+    "Two distinct textures: a fuller bottom section and a lighter top section.",
+    "Thin vertical green stems and several red rose blooms distributed as the original layout shows."
+  ],
+  "avoid": [
+    "Do not turn it into a shrub ball or a bouquet.",
+    "Do not add thorns, buds, berries, or extra leaves that change the silhouette.",
+    "Do not paint any dirt, vase, or stem base outside the original plant shape."
+  ],
+  "faces": {
+    "minecraft:block/rose_bush_bottom": {
+      "part": "lower clump",
+      "direction": "A dense upright tangle of green stems with several red flower clusters, heavier around the middle and lower half, cut out on transparency. The sprite shows no pot or soil, only the plant mass with blossoms interleaved among the stems."
+    },
+    "minecraft:block/rose_bush_top": {
+      "part": "upper sprig",
+      "direction": "A lighter continuation of the bush with fewer stems and smaller separated red blooms, still transparent around the edges. The sprite reads as the upper growth of the same rose bush, with open gaps between the clusters."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The original sprite is very abstracted, so leaf and petal shapes should remain simplified rather than botanical.",
+    "Exact blossom count can be adjusted slightly, but keep the same overall density pattern."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "64702ec6fd944c1d7cf331a407e4ca9acf8418ea6bcc0eba3c35a8832f0eac20",
+    "suggested_materials": [
+      "petal"
+    ],
+    "generated": {
+      "family": "f617b09d96a69b974775be3dbff4764fd6d54f7767c4fa8844dab519b1f83f4d",
+      "materials": "775fe30ab48965955a57556ae62654eed960bb25eb0b207e5f33df86c1a26de3",
+      "identity": "f9b8d4737dbcf44dac3808c2acfaacd5320f1264ecfc6471a3244274c824014f",
+      "art_direction": "c257ba97f820a0d29db50b3bb96b5d78a8a715387fffb22c000e98fb55c8d751",
+      "preserve": "5bd7ec3ec4ffe27d5ec383777f9ecf126f08d67e3fe674a9120259821c4c9fb5",
+      "avoid": "634fe0cbbe258e3fce6cb3fe53f8001c0f4bdf2f3bc9c68752d7d56be1791736",
+      "faces": "485b027141e65f801d6f6b65793277f8289da05ef4d8ead8fab148b647c90122",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "a4a76cde63dd1de680ab872b74e12346ec2534e131667c68b484cba5647d64c5"
+    }
+  }
+}

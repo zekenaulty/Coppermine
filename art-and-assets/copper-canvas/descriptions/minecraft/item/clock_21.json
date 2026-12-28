@@ -1,0 +1,60 @@
+{
+  "asset": "minecraft:item/clock_21",
+  "name": "Clock 21",
+  "family": "items.goods",
+  "materials": [
+    "gold",
+    "iron",
+    "stone"
+  ],
+  "identity": "A round pocket clock face with a golden rim and a dark central dial, shown as a single inventory icon. It has a bright lower gold half, a small dark top notch, a left grey hand area, and a blue right hand area.",
+  "art_direction": {
+    "composition": "Build a compact circular medallion with a thick gold frame wrapping a dark inner face, keeping the slight top bite and the asymmetrical hand shapes inside. Use bold simple massing so the icon reads instantly at small size.",
+    "palette": "Rich buttery gold with amber shadows, a charcoal dial, muted iron-grey on the left indicator, and a vivid cobalt-blue accent on the right indicator.",
+    "details": "Keep the rim chunky and warm, with darker recesses tucked under the upper edge and around the lower curve. The center should stay mostly dark, with the two inner hand forms sitting like flat mechanical markers rather than reflective glass.",
+    "character": "Precise and slightly ornate, like a well-made brass timepiece that has been simplified into a clean voxel emblem.",
+    "surface": "Use layered gold facets and a few controlled shadow blocks instead of busy engraving.",
+    "readability": "Preserve the strong silhouette and the left-grey/right-blue contrast inside the dial."
+  },
+  "preserve": [
+    "Circular clock silhouette.",
+    "Thick golden outer rim.",
+    "Dark central face with a small top notch.",
+    "Left grey inner hand area and right blue inner hand area.",
+    "Bright lower gold sector and overall icon-like flatness."
+  ],
+  "avoid": [
+    "Adding numbers, ticks, or text.",
+    "Turning it into a full hanging wall clock or a framed block.",
+    "Introducing glass, hinges, or extra mechanical parts not present in the sprite."
+  ],
+  "faces": {
+    "minecraft:item/clock_21": {
+      "part": "inventory icon",
+      "direction": "A round gold-rimmed clock face with a dark central disk, a small black notch at the top, a grey blocky hand shape on the left, a blue blocky hand shape on the right, and a bright gold lower half. The sprite is opaque and shows no glass or opening."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "573a9afcef336c21dafcb20b45e0fe713f14d4c97dde3269808ca8e5dc983666",
+    "suggested_materials": [
+      "bronze"
+    ],
+    "generated": {
+      "family": "8142ae713c28a08935652aaa62d5eb50946115cd67cc060f8a40bb7a3c0d728c",
+      "materials": "b3c420bc55fa9e3326937a4b224b76980f435198921f774c298713224193981e",
+      "identity": "277f6e04961c5a0405a9728e92f97a36e9e2fd13e6048644198b2aa1bde5aacf",
+      "art_direction": "14f67de3a59e5a2c5e541c86f98bf4c0e865cde0d7644c991cee4cb77d0864e3",
+      "preserve": "497630f1a54ad1c14b4a8e2eefd32456987a7104a5255810b8393f56c7ca7486",
+      "avoid": "85074bb000b4b288c333cddde85401212766f07c6b0735b55a6881b9b5536d95",
+      "faces": "c0bd08ad4c7e6c12d9aa0c40bb1e6eeed8190e59e5fb8b88c64288592adb5206",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

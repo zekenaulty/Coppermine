@@ -1,0 +1,58 @@
+{
+  "asset": "minecraft:block/oak_hanging_sign",
+  "name": "Oak Hanging Sign",
+  "family": "architecture.planks",
+  "materials": [
+    "honey_oak",
+    "forged_iron"
+  ],
+  "identity": "A small oak hanging sign with a narrow top rail, two dark hanging straps, and a rectangular wooden signboard below. The signboard is blank and the whole object reads as a suspended placard rather than a post-mounted sign.",
+  "art_direction": {
+    "composition": "Paint the signboard as a compact plank plaque with slightly uneven board tones and soft beveled edges, while the top rail and hangers stay slender and mechanical. Keep the silhouette simple and centered, with the suspension parts clearly detached above the board.",
+    "palette": "Warm honey oak with muted tan and amber variation, set against dark cool iron-grey hangers and a few deeper brown shadow accents.",
+    "details": "The board should be a flat wood panel with subtle grain blocks and a little darker edging, not a carved or lettered surface. The upper bar is short and straight, and the two straps drop cleanly to the board with a crisp, readable gap between the hardware and the wood.",
+    "character": "Quiet, sturdy, and utilitarian, like a neatly made workshop label suspended from a beam.",
+    "shadowing": "Use only small contact shadows under the rail and where the hangers meet the board, keeping the rest evenly lit.",
+    "surface_rhythm": "Let the wood shift gently between lighter and darker plank tones without any repeating motif or ornament."
+  },
+  "preserve": [
+    "Rectangular hanging sign shape with a narrow top rail above the board.",
+    "Two hanging straps descending from the rail to support the sign.",
+    "Blank front face on the signboard with no text, symbol, or cutout.",
+    "Overall upright orientation and compact silhouette."
+  ],
+  "avoid": [
+    "Adding a post, chain loops, or extra brackets not present in the sprite.",
+    "Turning the board into a framed plaque with holes, hinges, or decorative carving.",
+    "Writing letters, symbols, or any readable marking on the sign face."
+  ],
+  "faces": {
+    "minecraft:item/oak_hanging_sign": {
+      "part": "front icon",
+      "direction": "A suspended oak sign with a dark horizontal rail on top, two straight hanging straps, and a blank rectangular wooden board below. The board is a simple honey-oak plaque with mild grain blocks and a darker lower edge, while the metal hangs in flat charcoal-grey shapes."
+    }
+  },
+  "shared": [
+    "minecraft:block/stripped_oak_log"
+  ],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "15e51156b81ece88f9bf3e10c22912a22dddd4f02dfeaa29a50839f051646e9e",
+    "suggested_materials": [],
+    "generated": {
+      "family": "bd011e4fee56b9c08adb29cc010306e56190ea401c633c780622e2a95c6c9f3f",
+      "materials": "367af44cb9404f41c0a1940bc98372f3b5b7425f1174b9fa03313553f4ffc07b",
+      "identity": "4d1e671260ed77dadc5b4d5151758d168585942211da18d131687004eeb94a08",
+      "art_direction": "edc4bc0d2731e6efd872f42908f6e5252ea4849b043bff2e80aa732b2f6fe802",
+      "preserve": "a077d08218c7e6d4407dee2b1d518c93c2486571926dda0ec949021211b0e2b4",
+      "avoid": "adb58e6f66c73f462c4b0aaba20a240409d84af02d7bc6ad94ebaf6bc74eac14",
+      "faces": "c96324b93c0937f6f2ddafcfe5bb106a4f9d5edc7cc4def5906028d5f36c12d7",
+      "shared": "ff5bad7a7397c9003d90a10917adc856fbc0337c62f374a5104b3df0f945a736",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

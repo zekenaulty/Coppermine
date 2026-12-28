@@ -1,0 +1,64 @@
+{
+  "asset": "coppermine:block/electric_lantern",
+  "name": "Electric Lantern",
+  "family": "architecture.lighting",
+  "materials": [
+    "copper",
+    "glass",
+    "brass",
+    "iron"
+  ],
+  "identity": "Electric lantern: a copper-framed lamp with a bright central glass chamber, dark top cap, lower base, and small side fittings, read as a compact hanging lantern. The block texture is an atlas for the lantern’s faces and trim, while the item sprite shows the full lantern front-on.",
+  "art_direction": {
+    "composition": "Give it a sturdy clockwork lantern silhouette with a warm copper housing, bright pale glass core, and restrained dark metal caps and brackets. Keep the forms compact and symmetrical, with crisp edges and small painted wear on the most handled metal parts.",
+    "palette": "Salmon copper, warm amber highlights, pale creamy glass glow, deep brown shadows, and small cool grey metal accents. Use a brighter warm center and darker enclosed edges to suggest the lamp’s internal light without spilling beyond the lantern shape.",
+    "details": "Keep the glass chamber vertically centered and framed by copper sides, with the darker top cap above and the base below. The face texture should preserve the separate trim regions, including the small side fittings and top and bottom caps, while the item icon should read as a complete lantern with a strong upper cap, central glow, and lower bracket.",
+    "character": "Elegant and utilitarian, like a polished frontier device built for workshops and signal posts. It should feel warm, precise, and slightly antique, with hand-finished metal and a calm internal light.",
+    "surface_treatment": "Use layered hand-painted gradients inside the glass and soft brushed transitions on the copper, with sharper inked edges at overlaps.",
+    "lighting": "Let the lit core appear contained within the lantern body, bright but not blooming outside the silhouette."
+  },
+  "preserve": [
+    "Compact lantern shape with a clear central body, top cap, lower base, and side trim as shown.",
+    "Atlas layout on the block texture: separate regions for the main side faces, top and bottom faces, and the small side fittings.",
+    "Visible glass chamber in the center, framed by metal rather than exposed as a bare bulb.",
+    "No extra ports, chains, handles, or openings beyond what the sprite already shows."
+  ],
+  "avoid": [
+    "No rustic flame or candle look.",
+    "No oversized industrial cage or bulb.",
+    "No extra vents, screws, or mechanical parts not present in the sprite."
+  ],
+  "faces": {
+    "coppermine:block/power/electric_lantern": {
+      "part": "north, south, east, west region",
+      "direction": "The lantern’s main side walls are a copper frame around a pale glowing glass window, with darker metal at the lower edge and small side fittings near the upper half. Paint the glass as a broad light panel and keep the frame slim and sturdy around it."
+    },
+    "coppermine:item/electric_lantern": {
+      "part": "entire item icon",
+      "direction": "Show the full lantern front-on: a dark top cap, a broad warm copper body, a bright pale glass center, and a small dark base. Keep the silhouette compact and readable, with the glow strongest in the middle and the metal framing it cleanly."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "fb4eb6008dac3383a676ffaf1343d84367c0c56706502b6d9b142fd5f6499626",
+    "suggested_materials": [
+      "aged_copper"
+    ],
+    "generated": {
+      "family": "faea15d55113c772ecafd0c889197bb1807bd80f92c5ad60f5b08c57150801bf",
+      "materials": "57a874edeb9a8aa9df0e5c6d0c598512f3525c373eab8503a55d1bc0152c5d14",
+      "identity": "4e9303c76b8c1f79394e08e7c75d100d14c0afd1bf0c529976b0d837b2d50a75",
+      "art_direction": "4c882ee87154ea2db9db7f084ed3f353e49f481dab0a284072770afeed746b56",
+      "preserve": "cf37a03d3aeda0b3268bbbf8e9ffb8169aea58998d598544c466a3732152d897",
+      "avoid": "5ea71f7e0f6a1eb533e2395ce7b57f8cc342409015e02bb4f695a3c6e09ae3f6",
+      "faces": "02319ee27646947d78e07c26b6b5315263ebb66c82f98945e5de738c3692f91b",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

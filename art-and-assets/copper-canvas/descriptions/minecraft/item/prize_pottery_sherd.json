@@ -1,0 +1,57 @@
+{
+  "asset": "minecraft:item/prize_pottery_sherd",
+  "name": "Prize Pottery Sherd",
+  "family": "items.goods",
+  "materials": [
+    "fired_clay"
+  ],
+  "identity": "A single broken pottery sherd, shown as an item icon with an irregular shard silhouette and no hole, handle, or rim. It reads as a prize-themed fragment of decorated ceramic, tilted slightly and filling the square with jagged corners and a compact body.",
+  "art_direction": {
+    "composition": "Paint the shard as a thick ceramic fragment with blocky broken edges, broad flat planes, and a few stepped chips that keep the silhouette rough and asymmetrical. Let the surface decoration sit as bold darker clay shapes embedded in the shard, not as separate raised parts.",
+    "palette": "Use warm terracotta, muted reddish-brown, and deeper cocoa shadows, with a bright magenta cutout background only as transparency in the sprite. Keep the ceramic surface matte and earthy, with the pattern slightly darker and more saturated than the base.",
+    "details": "Show the fragment’s top face as the largest plane, with angular side facets and a short broken lower edge that makes the shard feel snapped from a larger pot. The decoration should be abstract and prize-like, built from thick dark strokes and compact blocks that follow the shard’s shape without becoming lettering or a full emblem.",
+    "character": "A sturdy, museum-like pottery fragment with a little ceremonial flair, as if it came from a special vessel rather than an everyday pot. Keep it grounded, handmade, and slightly worn at the breaks.",
+    "paint_handling": "Use chunky comic shadows and hand-painted ceramic variation, with clear edge separation and a few softer pigment shifts across the clay.",
+    "surface": "Keep the shard opaque and matte, with no glaze shine; the darker motif should look painted or fired into the clay."
+  },
+  "preserve": [
+    "Single isolated sherd silhouette.",
+    "Irregular broken ceramic fragment with no intact vessel opening.",
+    "Dark prize motif placed within the shard’s surface area.",
+    "Item icon orientation and compact diagonal massing."
+  ],
+  "avoid": [
+    "Do not add a full pot, rim, or handle.",
+    "Do not add metal, gems, straps, or mechanical fittings.",
+    "Do not turn the dark marking into readable text or a symbol outside the shard’s shape."
+  ],
+  "faces": {
+    "minecraft:item/prize_pottery_sherd": {
+      "part": "whole sherd icon",
+      "direction": "A single broken terracotta shard with broad flat clay planes, jagged chipped edges, and darker inset decoration crossing the face in blocky, angular shapes. The surface stays matte and earthy, with no opening, glass, or fire."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The exact historical or in-game motif is unclear; keep the decoration abstract and prize-like rather than literal."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "f10a3d8791fd9166766dd0bd0adc9d0e98e9b2d6a9d7390ac9b24c721d972e84",
+    "suggested_materials": [],
+    "generated": {
+      "family": "8142ae713c28a08935652aaa62d5eb50946115cd67cc060f8a40bb7a3c0d728c",
+      "materials": "f3f163973ee992972bdcbaca26f3e2b9fc2176e66498d13dbaba595bee65016b",
+      "identity": "cdb57ddb03848b092e2ec8b0549c20b27217b37299d2a0866440b498192f4c72",
+      "art_direction": "2cd434401e8d75a65a17e88f26f5a237b36d6b3ffc432ec5b51a158b48c7e860",
+      "preserve": "809a7170007eca89b40f3d07a83d76ea24a8391a689f9f3c8a159561e0f90aa6",
+      "avoid": "0995657398d1e1375d3e5c0f8ce33c9b6b5bcd9fc325139275a37eb557154a41",
+      "faces": "b6165033b651c8aaba88fd50e8a843e3507d22455788484569db619d760b2b4c",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "b1a5256cdc7181bba0aa1fc3f4951db12da356d7d8da74b6580f57ab664d665e"
+    }
+  }
+}

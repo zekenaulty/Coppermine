@@ -1,0 +1,55 @@
+{
+  "asset": "minecraft:block/dripstone_block",
+  "name": "Dripstone Block",
+  "family": "terrain.rock",
+  "materials": [
+    "stone"
+  ],
+  "identity": "A solid dripstone block: a rough, natural stone mass with no openings, fittings, or separate parts. It reads as a compact mineral block meant to match pointed dripstone terrain.",
+  "art_direction": {
+    "composition": "Paint it as an even repeating rock face made of chunky, irregular facets and embedded mineral patches, with no clear brick or layered structure. Keep the silhouette fully filled and the surface dense, broken, and cave-made rather than manufactured.",
+    "palette": "Warm brown and dusty clay-brown with muted tan and mauve-grey notes, plus a few pale ochre flecks for mineral variation. Shadows should stay soft and local, with the whole block feeling earthy and dry rather than cold or polished.",
+    "details": "Use broad uneven stone patches, sparse lighter chips, and darker creases to suggest a porous sedimentary mass. The surface should feel rough and compact, with the texture broken into blocky planes instead of fine grain.",
+    "character": "Earthy, blunt, and slightly brittle-looking, like a cave mineral that has been baked by age and pressure. It should feel naturally weathered, not carved.",
+    "surface_rhythm": "Break the face into irregular, stepping planes with a few larger tan patches interrupting the darker base colour.",
+    "material_feel": "Keep the finish matte and rocky, with subtle chalky variation rather than shine or wetness."
+  },
+  "preserve": [
+    "Solid full cube block with no holes, seams, borders, or hardware.",
+    "Rough natural stone appearance with irregular tan-brown mottling across the whole surface.",
+    "Readable as dripstone-related rock, not masonry or a crafted block."
+  ],
+  "avoid": [
+    "Do not add bricks, tiles, cracks that imply a manufactured block, or any metal fittings.",
+    "Do not introduce openings, carved faces, roots, or stalactite-like protrusions on the block texture."
+  ],
+  "faces": {
+    "minecraft:block/dripstone_block": {
+      "part": "whole block surface",
+      "direction": "A dense rocky plane of irregular brown stone patches and muted tan mineral flecks, with blocky faceted shapes and darker seams scattered through the mass. No openings, no inset details, and no distinct top-versus-side feature; every visible face should feel like the same rough mineral body."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "cfa18e335dd6b55a2594f4600fee70997a81f5ea39746faa7bea923a8f3b36b2",
+    "suggested_materials": [
+      "mudstone"
+    ],
+    "generated": {
+      "family": "add9af30e553a96e1e8123e64fe634a18e826222871306fe5128db4339de9f24",
+      "materials": "7c2ac568c1aa3fb2e366ac93cc44202bc39300a57e013e9ac26457470fcb09c3",
+      "identity": "14264a3890d7e08c0a2b877a4932b7561c2196ad287b4dcb3b5997000120aaf5",
+      "art_direction": "338356603122318b243f35b93ca8f22d2d0f5674e8fb0c012fa42f2f99daa469",
+      "preserve": "9dbac0d296785f25087d0d469c34baf4fe2d482482764d36d436a711e90a8e7c",
+      "avoid": "42b0d28532f192a83a23be984b1f09f0fafa32ad93487de1c1d4bf815a2e98d7",
+      "faces": "6b5287d8a16747fc75538fc2307b2db5aa848b85058caa52df7ca66edda9470c",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

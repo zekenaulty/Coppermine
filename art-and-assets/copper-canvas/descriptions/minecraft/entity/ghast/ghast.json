@@ -1,0 +1,57 @@
+{
+  "asset": "minecraft:entity/ghast/ghast",
+  "name": "Ghast",
+  "family": "creatures.monsters",
+  "materials": [
+    "organic"
+  ],
+  "identity": "A floating ghast with a large square white body, a simple face on the front, and nine dangling tentacles arranged beneath it. The body stays broad and cubic, with the face centered and the tentacles hanging in uneven lengths around the lower edge so the creature reads instantly at a glance.",
+  "art_direction": {
+    "composition": "Paint it as a pale hovering flesh-sack with soft blocky shading, a few smoky grey shadows, and slightly darker undersides where the form turns away. Keep the design eerie but clean, with the tentacles as thin dangling appendages rather than separate limbs with joints or claws.",
+    "palette": "Mostly chalky white with faint cool grey shading, a little darker grey in the face and undersides, and small black accents for the mouth and eyes.",
+    "details": "The body is nearly featureless except for the face, with a plush, cloudlike surface and subtle rounded volume. Each tentacle is a narrow pale hanging strip, varied in length, with no extra ornaments or segmentation beyond the simple Minecraft silhouette.",
+    "character": "Make it feel spectral and weightless, like a drifting lantern-shaped creature of ash-white flesh. The expression should be vacant and unsettling rather than angry, with a muted, almost sleepy menace.",
+    "surface": "Use soft mottled shading and tiny hand-painted tonal shifts so the body feels alive without becoming busy.",
+    "silhouette": "Preserve the square head-body block and the irregularly spaced dangling tentacles as the main recognisable shape."
+  },
+  "preserve": [
+    "Square floating body with a simple front face.",
+    "Nine dangling tentacles of uneven lengths attached beneath the body.",
+    "Open mouth and dark square eyes placed on the front face.",
+    "No extra limbs, wings, horns, ports, or attachments."
+  ],
+  "avoid": [
+    "Adding texture details that suggest hard armour, fabric, or machinery.",
+    "Making the face overly expressive or giving the body a mouth shape different from the original.",
+    "Turning the tentacles into thick ropes, claws, or separate segmented legs."
+  ],
+  "faces": {
+    "minecraft:entity/ghast/ghast": {
+      "part": "body front and sides",
+      "direction": "A pale square body with soft white planes, faint grey mottling, and the front face placed centrally; the face shows small dark eyes and a dark open mouth, while the surrounding body stays smooth and lightly shaded. By part: body: The main floating body, a large square ghost-white mass with soft grey shading and the simple face centered on one side; tentacle0: One short dangling tentacle, a plain pale strip hanging from the lower edge; tentacle1: One long dangling tentacle, thin and smooth, painted in near-solid white; tentacle2 + tentacle7: Two matching dangling tentacles, both narrow pale strips with slight length variation; tentacle3 + tentacle4: Two dangling tentacles, simple and ghost-white, hanging from the underside at different lengths; tentacle5: One medium-length tentacle, cleanly tapered and softly shaded; tentacle6 + tentacle8: Two slender hanging tentacles, plain white and unsegmented, forming part of the irregular fringe beneath the body."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "5aac6f8892cdcc85a5299463e949454a13d8eff971a953023fd3b75f559e2698",
+    "suggested_materials": [
+      "mist"
+    ],
+    "generated": {
+      "family": "e5f8ce66c0d19993ab67e25ae679d3c9b92c2316490b7370b577fd016e8489f1",
+      "materials": "2ad15e2361d7e15e21eea0c46223c7ed112e77afa6196affed26e0d8bd363dc7",
+      "identity": "e24d4f414532e8cb4bf81c1c1ddae62477fb174fa0773bcf03d25bd29d1eec58",
+      "art_direction": "1bc198832f53c7048e3d3de6ac3251ce8f74bfbf8b5c15603cb949ba21680254",
+      "preserve": "fe537c5502246c696b29a9962f2ae62fbe4116f9a60311010992ecb5d8171598",
+      "avoid": "324db7b4cba7468ee20a2dff7a68a17d13e2ded622af0443c25d537a02a35146",
+      "faces": "3b47af442df65f37e6fbce5d2e4ba774d98d37b6958e6e5189169a4befcafa75",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

@@ -1,0 +1,63 @@
+{
+  "asset": "minecraft:block/candle",
+  "name": "Candle",
+  "family": "architecture.lighting",
+  "materials": [
+    "organic",
+    "paper"
+  ],
+  "identity": "A single slim wax candle with a short dark wick, shown as an unlit block variant, a lit block variant, and a separate inventory icon. The model is a narrow vertical candle body centered in the atlas regions, with a tiny wick at the top and no holder or base fitting.",
+  "art_direction": {
+    "composition": "Keep the candle as a compact tapered wax column with flat sides, a tiny top wick, and the same simple silhouette in both block states. For the lit version, add a small contained flame rising directly from the wick while preserving the body shape exactly.",
+    "palette": "Use warm creamy wax tones with honeyed beige side shading, pale buttery highlights, and a very dark blue-black wick. The lit state should add a small white-hot core and soft gold-orange flame colors, all still contained within the candle’s own outline.",
+    "details": "Paint the candle body as smooth wax with a slight hand-poured irregularity, soft vertical shading, and subtle edge planes. The unlit block keeps only the wick and wax; the lit block adds the flame above the wick without any halo beyond the sprite.",
+    "character": "A calm, hand-made taper candle with a modest workshop feel rather than ornate ceremony. The lit version should read warm and steady, while the unlit version feels cold and unused.",
+    "lighting": "Keep the flame tight and compact, with no glow spilling outside the candle silhouette.",
+    "surface": "Use quiet wax planes and a few gentle streaks of melted sheen rather than heavy texture."
+  },
+  "preserve": [
+    "Slim vertical candle body centered in the block sprite.",
+    "Tiny dark wick at the top.",
+    "Separate unlit and lit block textures, plus a separate inventory icon.",
+    "No holder, no plate, no extra fittings or markings."
+  ],
+  "avoid": [
+    "Do not add a cup, stand, or wax drips that change the object’s silhouette.",
+    "Do not create a large halo, smoke plume, or background glow around the lit candle."
+  ],
+  "faces": {
+    "minecraft:block/candle": {
+      "part": "candle body on the sides",
+      "direction": "A narrow wax column with flat cream-beige sides and a small darker wick segment near the top edge, shaped as a simple vertical prism."
+    },
+    "minecraft:block/candle_lit": {
+      "part": "candle body on the sides",
+      "direction": "The same slim wax column, but with a bright flame rising from the top and warm highlights climbing the upper body."
+    },
+    "minecraft:item/candle": {
+      "part": "inventory candle icon",
+      "direction": "A small upright wax candle with a rounded rectangular body, cream-gold shading, and a dark wick at the top; the icon shows the candle alone with no holder."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "6fcb0c53fbaac854e5926a99ac705b31e6ea95a03f401f711b8f62059e94ba23",
+    "suggested_materials": [],
+    "generated": {
+      "family": "faea15d55113c772ecafd0c889197bb1807bd80f92c5ad60f5b08c57150801bf",
+      "materials": "c37fe68fd06e3a4586cf0697449612e264a9dc28129dfd04efd972354dfb51f0",
+      "identity": "16ecf282d674f9fd45b51ab1b63e13fc442b80ee18bcdc49928a99398472082a",
+      "art_direction": "7dabc16e8df2fc675f46f4c82ef37dd052782c8f459664a47a3f931c70d9260a",
+      "preserve": "88bda59807d72c9c61f6d4ef7f99dd8cf9053a3cc7dd5f9e6eeb7fe93971f578",
+      "avoid": "bed75622cbc80800b02203e73e68169ce61ca43a2df70c2b25639a0b5fbedfba",
+      "faces": "43ab4d1f109ebc169c92fee81c3aee77d14a0353e14cb89e66fec13be6f097db",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

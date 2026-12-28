@@ -1,0 +1,59 @@
+{
+  "asset": "coppermine:item/iron_mesh",
+  "name": "Iron Mesh",
+  "family": "architecture.metal",
+  "materials": [
+    "iron",
+    "andesite_alloy"
+  ],
+  "identity": "A square iron mesh panel for a coppermine build item, framed by a narrow border with a woven grid of metal bars inside. The center is open between the crossing bars, so the sprite reads as a see-through grate rather than a solid plate.",
+  "art_direction": {
+    "composition": "Keep the square silhouette, the outer frame, and the evenly spaced crossbars that create the open lattice. The bars should stay aligned to the sprite grid with a clear central opening and darker overlap nodes where the strips cross.",
+    "palette": "Cool rolled iron greys with pale worn highlights, muted charcoal seams, and a few warm beige-cream reflections on the border. Use bright edge catches sparingly so the mesh still feels thin and airy.",
+    "details": "Paint the frame as compact hammered iron with slightly brighter corners and darker joints, and the interior as flat metal strips with small overlap shadows at each crossing. Leave the gaps transparent so the mesh reads as an actual opening, not a pattern printed on a plate.",
+    "character": "A sturdy, utilitarian grate with a hand-forged, workshop-made feel. It should look light but durable, like a practical fitted mesh used for screening or reinforcement.",
+    "surface_rhythm": "Use alternating light and dark bands on the bars so the weave remains readable at inventory size.",
+    "edges": "Keep the perimeter slightly thicker than the inner strips to anchor the square shape."
+  },
+  "preserve": [
+    "Square mesh silhouette.",
+    "Outer frame enclosing the lattice.",
+    "Open gaps between the crossing bars.",
+    "Thin, evenly spaced grid structure.",
+    "No extra fittings, hinges, or ports."
+  ],
+  "avoid": [
+    "Solid filling that closes the openings.",
+    "Round wire coils or chain links.",
+    "Bolts, rivets, handles, or any added attachment points."
+  ],
+  "faces": {
+    "coppermine:item/iron_mesh": {
+      "part": "entire sprite",
+      "direction": "front view of the mesh panel, showing the surrounding frame and the open lattice inside"
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "1ce2b66ef932c831baff858a7dcb16be0732d64a1771c8821a859333253578d0",
+    "suggested_materials": [
+      "wire iron"
+    ],
+    "generated": {
+      "family": "23e1e3d8a77796d09f8c1cee376379cdc5aad19d13283131117c67701db738ed",
+      "materials": "532011347486758a892b74f17f00dddc2c4f1b1d62e70d1899d34f61bfa848d5",
+      "identity": "e2fe0917b0442bc7231c3bc89e316e2d20782505595bcd9eccc6b8577429dc3b",
+      "art_direction": "dfcbe0b3be31ff2faca52fa1d1619463dd0e1ad2baf639ee0fdecfaa3d97499b",
+      "preserve": "763d8d25a52a3f8f159743bda363ad705bbe83b3d85b741e6539c11532b57d45",
+      "avoid": "f10521c023fd53175e568c6f44c0edfe8cf7837d5300ef1a9618298e79a8999d",
+      "faces": "9e08c1038d5b7f6366064aaa0286cf12fe6f10a4f263925a3c2e6943586f2fbf",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

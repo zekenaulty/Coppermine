@@ -1,0 +1,57 @@
+{
+  "asset": "minecraft:entity/conduit/open_eye",
+  "name": "Open Eye",
+  "family": "architecture.models",
+  "materials": [
+    "crystal"
+  ],
+  "identity": "A glowing conduit eye, a compact open iris with a central dark pupil and bright cyan-blue outer glow shapes, meant to sit over the conduit base as its awakened eye state.",
+  "art_direction": {
+    "composition": "Keep the eye as a small, centered emblem with a squared, mechanical-irised silhouette and a clear sense of forward focus. The sprite should read as a luminous floating organ with layered inner rings rather than a natural eyeball.",
+    "palette": "Deep ocean teal and blue-black in the core, with brighter cyan and turquoise accents on the upper-left glow and cooler navy in the lower shadow. The overall read should be aquatic, luminous, and slightly arcane, with strong contrast between the dark pupil and the bright rim.",
+    "details": "Use chunky angular facets and simple stepped shading to suggest a hard, glassy eye with an inner mechanical sheen. Preserve the open, alert expression and the asymmetric glow clustering toward the upper-left side of the form.",
+    "character": "Ancient and watchful, like a sealed engine mind briefly awakened. It should feel precise, alien, and faintly aquatic rather than organic.",
+    "surface_treatment": "Paint the surface as translucent crystal-glass with a bright catch on the upper edge and darker depth in the center.",
+    "readability": "Keep the silhouette compact and icon-like so the eye remains instantly recognisable at inventory scale."
+  },
+  "preserve": [
+    "Single open eye icon only; no extra rings, limbs, sockets, or surrounding conduit shell.",
+    "Central dark pupil with bright blue-green body around it.",
+    "Asymmetric bright cyan area on the upper-left and darker blue mass below/right.",
+    "Clear empty surrounding pixels outside the eye shape."
+  ],
+  "avoid": [
+    "Adding eyelashes, veins, eyelids, or a fleshy sclera.",
+    "Turning it into a full face or adding any new ports, markings, or mechanical attachments.",
+    "Soft circular realism; keep the geometric voxel-friendly shape."
+  ],
+  "faces": {
+    "minecraft:entity/conduit/open_eye": {
+      "part": "open eye emblem",
+      "direction": "A compact squared eye with a dark central pupil, layered teal-blue iris blocks around it, and a brighter cyan highlight mass toward the upper-left; the rest is transparent empty space. By part: eye: The eye is the whole painted part: a floating open iris with a dark core, cyan-to-blue gradients, and a crisp mechanical-glass expression."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "f9e3f8483b473a1c330eaf51633eb5328ea1d33d79ececf4a001d9de06691e8e",
+    "suggested_materials": [
+      "prismarine"
+    ],
+    "generated": {
+      "family": "e5f8ce66c0d19993ab67e25ae679d3c9b92c2316490b7370b577fd016e8489f1",
+      "materials": "603424e4c333178154837758f62909c09b703ca3789593e73fa30d7c05330057",
+      "identity": "4c7fe21d1589a284515fa92c8ed86897d190dd527644ed81ae44206034e31aea",
+      "art_direction": "c8be22c685e37be9f93d38745a1911ec1d357f012a2c91b64643f4903061a8da",
+      "preserve": "0940042b9c82fd527b3ff815d366e05fca801ed030eadf69092d148930b2b064",
+      "avoid": "682b0c7606b29039a550c96d6f782f360e01c4fe0fcc2f224d2f3f82d6e9ed4d",
+      "faces": "4254fcd09d25f693448a5bab6b365eff72536247d1cc42c1abc815ee93e11004",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

@@ -1,0 +1,64 @@
+{
+  "asset": "create:block/diodes/pulse_repeater/powering",
+  "name": "Powering",
+  "family": "mechanisms.redstone",
+  "materials": [
+    "iron",
+    "gold",
+    "redstone",
+    "copper"
+  ],
+  "identity": "Create pulse repeater powering overlay: a small square circuit indicator with a centered warm core, a grey metal frame around it, side terminals, and a short red bar at the top with a darker red notch at the bottom.",
+  "art_direction": {
+    "composition": "Keep the sprite as a compact symmetric tile with a bright central square, a pale frame, and narrow coloured signal bars anchored to the top and bottom edges. Preserve the flat atlas layout and the clear separation between the middle core, the rim, and the edge accents.",
+    "palette": "Cool light grey metal with a warm golden center, muted tan supports, and strong red signal accents; use small dark shadows and a few brighter wear highlights.",
+    "details": "Paint the center as a layered glowing insert with a slightly darker square nested inside a luminous gold face. The surrounding frame should read as neat machine metal with crisp corners, while the red top and bottom marks stay bold and unmistakable.",
+    "character": "Precise, compact, and mechanically alive, like a tiny energized indicator in a hand-built clockwork device.",
+    "readability": "Make the state signal immediate at a glance, with the red top bar and bottom notch clearly separated from the pale frame.",
+    "surface": "Use clean chamfers and restrained wear, with only subtle shading to suggest depth in a flat icon."
+  },
+  "preserve": [
+    "Single 16x16 square sprite.",
+    "Centered square core with surrounding pale metal frame.",
+    "Short red vertical bar centered on the top edge.",
+    "Small dark red mark centered on the bottom edge.",
+    "Symmetrical left and right side treatment.",
+    "No added openings, handles, text, or extra parts."
+  ],
+  "avoid": [
+    "Do not turn it into a full machine block or add new fittings.",
+    "Do not blur the simple geometry or make the indicator glow spill outside the sprite.",
+    "Do not change the top and bottom signal marks into side markers."
+  ],
+  "faces": {
+    "create:block/diodes/pulse_repeater/powering": {
+      "part": "entire powering tile",
+      "direction": "A square metal-framed indicator with a bright golden center, pale grey edging, tan inner supports at the sides, a red vertical signal bar at the top, and a small dark red signal mark at the bottom."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "Whether the central core is meant to imply glass or a lit metal insert; keep it reading as a bright mechanical core rather than a transparent window."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "d42311a69248e2a6c64ee1fd5bc37defaf52ec7830d9cd06f04a6802a5891459",
+    "suggested_materials": [
+      "glowing brass"
+    ],
+    "generated": {
+      "family": "7c055a1d8651cc24599ef889ba5934f9b584e8524a14e478f0828d4ecde09d06",
+      "materials": "f254f54f3de8223ce291ba62b57c8955a8a0ae92e48706abac583e53ffa24e87",
+      "identity": "587e6f6b1efe0281be693067a8a527611456c67e256d18bc3a44a8dab25aca78",
+      "art_direction": "887b340073fc329ddaa2b46214663018b01ce3bb5d83590f0f75908c53618adf",
+      "preserve": "28a74fecd70b763f786e27d637f3ce1215253b200d055863866362c6d5a36956",
+      "avoid": "b30d6197ee7cdfe4386a4461180ad679b7d1c8f4f4a95e3dcbecfc9cbe0764c7",
+      "faces": "8f6f1f7a361aba8d1efea3f2127165cad43e941875f81a5561e2f59ccd828514",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "95c6131ddc0a894fd3a367d5283c318c872091aff9e23d3b7d536b5cf24e99a9"
+    }
+  }
+}

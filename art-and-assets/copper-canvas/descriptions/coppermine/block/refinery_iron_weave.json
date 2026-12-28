@@ -1,0 +1,63 @@
+{
+  "asset": "coppermine:block/refinery_iron_weave",
+  "name": "Refinery Iron Weave",
+  "family": "machinery.coppermine",
+  "materials": [
+    "iron",
+    "copper",
+    "andesite_alloy"
+  ],
+  "identity": "A square refinery tray insert or grate panel, seen from above, with a dark outer rim and a lattice of pale metal bars over a shadowed interior. It reads as a removable sorting weave for a machine top, with the frame enclosing the full square and the central openings staying in a fixed grid.",
+  "art_direction": {
+    "composition": "Keep the object as a flat, centered 16×16 mechanical insert: a sturdy border, four bright corner fasteners, and a woven interior grid that suggests a lifted tray or sieve. Let the center remain mostly open and dark so the lattice feels functional, not decorative.",
+    "palette": "Cool graphite and pale grey metal with a few warm copper-gold bands and small bright highlights at the corners. Use muted browns and deep charcoal in the recesses for a soot-stained refinery feel.",
+    "details": "Paint the border as a darkened iron frame with slightly worn edges, and give the weave bars a lighter alloy tone with subtle stepped crossings and contact wear. The inner openings should stay clearly readable as dark square voids, with only slight green-grey tinting and no extra fittings.",
+    "character": "Practical and industrial, with the crisp geometry of a workshop filtration part. It should feel heavy, reusable, and slightly heat-worn without looking ornate.",
+    "surface_treatment": "Use compact shadow shapes under the crossings and at the frame joints, but keep the surface mostly flat and evenly lit.",
+    "wear": "Add mild polishing where hands would lift or scrape the tray, especially on the rim and the most exposed bars."
+  },
+  "preserve": [
+    "Square removable tray shape filling the full sprite",
+    "Dark enclosing rim around the perimeter",
+    "Four bright corner accents/fasteners",
+    "Central woven grid with open dark gaps",
+    "Top-down, flat orthographic read"
+  ],
+  "avoid": [
+    "Adding pipes, handles, hinges, gauges, or ports",
+    "Turning the weave into chain mesh or fabric",
+    "Breaking the square silhouette",
+    "Decorative motifs or repeating ornament"
+  ],
+  "faces": {
+    "coppermine:block/refinery_iron_weave": {
+      "part": "removable sorting tray up; sample of fitted weave north",
+      "direction": "all faces in one atlas sprite, read as the top surface of the tray insert and its laid-in lattice"
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "Whether the corner bright spots are rivets, latches, or reflective corner plates"
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "7c102c5e6de2a4811f41e3c8d996727069d5a35bd1aa80541d19a1d06200fabf",
+    "suggested_materials": [
+      "pale steel"
+    ],
+    "generated": {
+      "family": "da35141abd735555f698d6fca75fff7fe2615fcd730cae3d5114a3c84e6b8473",
+      "materials": "dd9343a91c0ed5251fa827ce0f33cbbab2ae8451234d2e06c844a4b42f2b9bfa",
+      "identity": "678a06596ed857398ac86ac55294b62eddc0f7b995a1a3408dcddbd674571614",
+      "art_direction": "0774d05c080bf113dac6d68e18a82ee88d36c3b9130edd72d826a1fa837c4fa1",
+      "preserve": "9b676fbe1b78c9a0cdb20091998842a779f6d0544a79e1dd5d21c31d70e56630",
+      "avoid": "0ef861f584d0d1bcf411b523363d4ae42bb61a33ac0a4e749c28211ba2d5fb57",
+      "faces": "f15964e687756cc9f4d7158afb4d8756bd4b3c0beda2d40020f3d9419dca2006",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "72faef1efa2ab3269edb8de34fb908450fd4727df409c172349ea6bf498a9267"
+    }
+  }
+}

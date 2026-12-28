@@ -1,0 +1,55 @@
+{
+  "asset": "create:block/seat/top_green",
+  "name": "Top Green",
+  "family": "architecture.furnishing",
+  "materials": [
+    "wool"
+  ],
+  "identity": "A square green seat top: a flat cushion-like top surface with no openings, fittings, or border details. It reads as the top face of a Create seat block and should stay plain and centered.",
+  "art_direction": {
+    "composition": "A simple single-surface sprite made of broad quilted-looking patches and soft blocky tonal shifts, with the centre slightly more prominent than the edges. The layout should remain flat and uninterrupted, preserving the even seat-top silhouette.",
+    "palette": "Deep leafy greens with a few darker olive transitions and tiny warm yellow-green flecks at the patch seams. Keep the value range modest and cushioned rather than bright or glossy.",
+    "details": "Paint the surface as upholstered and lightly segmented, with subtle square-ish tonal blocks that suggest padded stuffing. Use soft fibre texture and restrained seam-like transitions, but no visible stitches, buttons, or pattern motif.",
+    "character": "Calm, comfortable, and slightly plush, like a utilitarian upholstered pad in a clockwork workshop. It should feel sturdy but soft, with a handmade textile character.",
+    "lighting": "Use even orthographic light with only gentle contact-darkening between the large patches, avoiding shine or strong shadow."
+  },
+  "preserve": [
+    "Square 16x16 top face only, filling the entire sprite.",
+    "Plain green seat top with no openings, handles, straps, or hardware.",
+    "The central area remains the broadest continuous region, with edge patches framing it."
+  ],
+  "avoid": [
+    "Buttons, tufting, seams that read as stitching, or any added trim.",
+    "Wood grain, metal brackets, or visible underside construction.",
+    "A repeated textile motif that would turn the surface into a patterned cloth."
+  ],
+  "faces": {
+    "create:block/seat/top_green": {
+      "part": "top cushion",
+      "direction": "A flat green upholstered top with a broad central panel and darker patch-like surrounding areas, plus a few small warm seam-like flecks near the quadrants. The whole sprite reads as a soft padded seat surface with no openings or fittings."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "86fbdb0bf847f0ce87b1222f49b4f4e960222f8f217869898ed5a9f19ef9f88c",
+    "suggested_materials": [
+      "upholstery cloth"
+    ],
+    "generated": {
+      "family": "17837a35074f38e88a6859f21b9b105f5018f21b9c7dc14030f62dc2ee160480",
+      "materials": "3d3222707171738e85aacb6e316b1f413169d8937bf7e40250fd7884e9814d8e",
+      "identity": "e6dc3945c5bfa9c67d34fd2016b15770fd3ec98d7da8c974e835c58ce3728a4b",
+      "art_direction": "9643ec9196c166af4941f66622b667edfd9443969046554fa5f08f219dd18ff3",
+      "preserve": "0936661a611abdec166878748b8e4b8c04678af2658c3ef7c54c990a6ce17e5f",
+      "avoid": "470e7c6968c39568b848542a25283cc5d63c21e584d5a10bcc044cde679742e8",
+      "faces": "a1f7005d418f741bd3d97df0f2cfdeda973af8c0ba0ab05245eb8571868dfa18",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

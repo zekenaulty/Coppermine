@@ -1,0 +1,5 @@
+{
+  "id": "terrain.ore",
+  "kind": "guided",
+  "text": "Ore in its host rock: the host rock matches the plain block it sits in, and the mineral shows as glinting clusters exactly where the original places them."
+}

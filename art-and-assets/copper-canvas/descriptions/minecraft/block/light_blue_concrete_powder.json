@@ -1,0 +1,54 @@
+{
+  "asset": "minecraft:block/light_blue_concrete_powder",
+  "name": "Light Blue Concrete Powder",
+  "family": "terrain.loose",
+  "materials": [
+    "fired_clay"
+  ],
+  "identity": "A loose block of light blue concrete powder, shown as a flat, fill-the-canvas material tile with no parts, openings or hardware.",
+  "art_direction": {
+    "composition": "An even mosaic of chunky powdery squares, with soft stepped tonal variation that reads as compacted dust rather than a solid slab. Keep the surface flat and uniform across the whole sprite, with only subtle grain and no directional features.",
+    "palette": "Light sky-blue and aqua-blue values, gently varied from square to square, with a slightly brighter midtone and muted teal shadows.",
+    "details": "Use small blocky facets and soft pigment shifts to suggest loose concrete dust packed into a repeating surface. The texture should feel matte, dry and granular, but still clean and readable at a glance.",
+    "character": "Quiet, powdery and lightly chalky, with a calm mechanical neatness rather than visible motion or structure.",
+    "surface_rhythm": "Build the image from irregular square patches and gentle tonal stepping, avoiding any motif that repeats as a pattern.",
+    "finish": "Keep the color even and opaque, with no shine, cracks, borders or inset shapes."
+  },
+  "preserve": [
+    "A single full-block material texture with no openings, attachments, seams or distinct pieces.",
+    "Light blue powdery appearance with a mostly uniform silhouette and no directional state to communicate."
+  ],
+  "avoid": [
+    "Do not add fabric weave, stone joints, wood grain or concrete panels.",
+    "Do not introduce shadows, outlines, symbols, noise clusters or any 3D depth cues beyond subtle tonal variation."
+  ],
+  "faces": {
+    "minecraft:block/light_blue_concrete_powder": {
+      "part": "entire block surface",
+      "direction": "A flat field of light blue powder rendered as uneven square-like patches, with soft aqua variation across the whole sprite and no separate component or edge detail."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "31af31054aa90366b8b808e37a5cf59dc6732bd610d17fe7db87861178a174e4",
+    "suggested_materials": [
+      "powdered_concrete"
+    ],
+    "generated": {
+      "family": "8286e2a1587a554bc0fc9477ad9ddddde38f352a944f5da646a25959131d71c7",
+      "materials": "f3f163973ee992972bdcbaca26f3e2b9fc2176e66498d13dbaba595bee65016b",
+      "identity": "8d6c3c69f1e478a210aa0c8885ba6b6f0c80605e4f245e4a43bb25d2d0315a0e",
+      "art_direction": "df51c3b23f2905b702105950b0371a1c41cd64a99a5b51f6b01e63bdee1b6b04",
+      "preserve": "b08a7fbbd4f3e542e21d5bbe65883df0a6b709709fd441b64b4a0974d153704c",
+      "avoid": "64851525ed3d6bbaeb23da23a43d269cc21a7f0e69920357966f9b739c029f85",
+      "faces": "fb8e8b1180f6dd40be0537a5a1b9cda5ad66fe09718b74f747f127b0ef47fd11",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

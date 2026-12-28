@@ -1,0 +1,61 @@
+{
+  "asset": "create:block/toolbox/brown",
+  "name": "Brown",
+  "family": "architecture.furnishing",
+  "materials": [
+    "honey_oak",
+    "brass",
+    "forged_iron"
+  ],
+  "identity": "A brown wooden toolbox with a hinged lid, boxy body, side handle details, and a small front latch/plate arrangement that identifies the storage box. The sprite is laid out as a single flat atlas for all visible parts of the model, with the lid, body sides, bottom and small fittings kept in fixed places.",
+  "art_direction": {
+    "composition": "Build it as a compact rectangular toolbox with warm plank-like wooden faces, darker seams, and small metal fittings concentrated around the lid edges and latch area. Keep the silhouette sturdy and simple, with the lid/top panel reading as a separate movable section from the lower box.",
+    "palette": "Deep walnut browns, toasted honey-oak highlights, and muted brass-gold accents, all under soft warm shadowing. Use darker brown in recesses and along joints, with tiny bright glints on the metal pieces.",
+    "details": "The lid area should read as a broad upper wooden surface with narrow metal corner accents, while the body panels remain flatter and darker. Preserve the small central latch/plate on one face and the handle-like side elements, but keep them understated and integral to the box.",
+    "character": "Practical, well-made, and slightly worn from workshop use, with tidy fittings and a reassuring, utilitarian heft.",
+    "surface_treatment": "Paint the wood with visible grain and slightly varied boards, but keep it cleanly packed and not rustic or splintered.",
+    "metal_finish": "Use warm brass for the brighter fasteners and a darker forged-iron tone for structural trim, with only small worn edges catching light."
+  },
+  "preserve": [
+    "Rectangular toolbox silhouette with a distinct lid over a lower box body.",
+    "Small handle/fitting details placed on the sides and top exactly as the original layout implies.",
+    "Front latch/plate feature and other tiny hardware kept in their original positions and scale.",
+    "Flat atlas arrangement for the model regions, with each rectangle reading as its own physical face or fitting."
+  ],
+  "avoid": [
+    "Adding extra compartments, vents, locks, hinges, or handles not present in the sprite.",
+    "Turning any region into a full scene, label, or pictorial emblem.",
+    "Overtexturing the wood so it loses the clear toolbox read."
+  ],
+  "faces": {
+    "create:block/toolbox/brown": {
+      "part": "top lid and upper cap",
+      "direction": "A broad dark wooden lid with brass corner touches and a slightly lighter central wear band, separated cleanly from the lower body by a seam."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The exact functional role of the small central front fitting is unclear; treat it as a latch or hardware plate without exaggerating its mechanism."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "9bc21040d60d7f313cb9a7d9c42cf13fbce06165ffe47a53ddd7e519c9c5943c",
+    "suggested_materials": [
+      "dark_stained_wood"
+    ],
+    "generated": {
+      "family": "17837a35074f38e88a6859f21b9b105f5018f21b9c7dc14030f62dc2ee160480",
+      "materials": "f0d13c1639dff4fa5d8daa0acac5f184d7da304e8474e33a213a5fa69e9e3492",
+      "identity": "770957aaefa40c2da4c27d5101b33ff49bd73f392e789101aa8cc0df7adaaa20",
+      "art_direction": "2e96fc7c50fde9f920194c17290cba2be0fdd57208271926c44c2fd7a36b81c1",
+      "preserve": "9dd269ef72c3ce729d2faf685c78c48b7ecca6365a6fceae9ec21f5300360a33",
+      "avoid": "9bf4a34e906598a1adc561583aaae7157170b4435bffbaf33a507b20cb864a4f",
+      "faces": "0bd59421198345ec311768e94eecbb0e97fd97483e7d34a995877b643446dc7b",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "ffd76a03fd99848260a14ef83733d5821ab78b9c6e0f8f61e8464169481b1c6a"
+    }
+  }
+}

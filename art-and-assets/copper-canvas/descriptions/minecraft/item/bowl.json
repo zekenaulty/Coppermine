@@ -1,0 +1,55 @@
+{
+  "asset": "minecraft:item/bowl",
+  "name": "Bowl",
+  "family": "items.goods",
+  "materials": [
+    "honey_oak"
+  ],
+  "identity": "A small wooden bowl seen as a single inventory item, with a rounded rim and a shallow hollow opening in the top. Its silhouette is widest at the middle and tightens slightly toward the base, with no handle, lid, or extra fittings.",
+  "art_direction": {
+    "composition": "Paint it as a simple carved bowl with a compact oval rim and a dark recessed interior opening centered on top. Keep the form chunky and readable, with the lower half slightly narrower and the wood mass wrapping continuously around the sides.",
+    "palette": "Warm honey-brown wood with a darker toasted shadow in the cavity and under the rim. Use a restrained range of brown values so the bowl feels plain, sturdy, and slightly worn.",
+    "details": "Show a smooth turned-wood look with a few soft grain bands and subtle facet breaks along the rim and belly. The opening should read as an empty hollow rather than a solid top, with only a small hint of inner wall and no decorative carving.",
+    "character": "Plain, practical, and handmade, like a common utilitarian wooden vessel from a workshop or hearth.",
+    "shadow": "Use one bold shadow shape under the rim and a second softer one across the lower body to give the bowl depth without making it glossy.",
+    "surface": "Let the wood grain flow around the curve instead of running flat across it, with slightly darker edges where the wood turns away from light."
+  },
+  "preserve": [
+    "It is a single wooden bowl item.",
+    "The top is an open hollow, not a lid or solid cap.",
+    "The silhouette stays low, rounded, and slightly wider through the middle.",
+    "No handle, feet, spout, or added hardware."
+  ],
+  "avoid": [
+    "Do not add metal bands, glaze, paint, or carved ornament.",
+    "Do not turn it into a plate, cup, bucket, or container with a visible rim lip beyond the bowl form.",
+    "Do not introduce text, symbols, or a filled interior."
+  ],
+  "faces": {
+    "minecraft:item/bowl": {
+      "part": "main bowl silhouette",
+      "direction": "A small carved wooden bowl in one compact sprite, with the open cavity centered near the top and the outer wood wrapping around a rounded middle. The visible layout should read as a shallow vessel with darker interior space, lighter rim highlights, and no extra parts beyond the bowl body."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "42874825ea3ecb8d9bc8db66043f1b3d29b2508cb87b8205efe773a8c3124e33",
+    "suggested_materials": [],
+    "generated": {
+      "family": "8142ae713c28a08935652aaa62d5eb50946115cd67cc060f8a40bb7a3c0d728c",
+      "materials": "14b7261e92f4b559fa582cbe61e7a67cfb57a92da9d95b0739c12e0e0f3a349e",
+      "identity": "2265a48517efca5f1b9edf6b520b87a48a48b519ad3072f7de5bd14bf8c5bd5b",
+      "art_direction": "44345be321d08556746f8279fc6caa85b714028921dcb24afba1c67054d0ab60",
+      "preserve": "605cccd3bb8a8976f8e6911e301f1b3e1fcb8973513daa83b548abf9bf9ec44d",
+      "avoid": "6eb4335f10e596b16379e87a9d92f8e9a0cfa232ae95eebe8d9e9d433e3a7f8b",
+      "faces": "81a6265db5675f0bb4b57c826f3e2978cf69ee2ab30b1b5ca4d8080c4e505177",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

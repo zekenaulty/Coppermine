@@ -1,0 +1,54 @@
+{
+  "asset": "minecraft:item/flint",
+  "name": "Flint",
+  "family": "items.materials",
+  "materials": [
+    "stone"
+  ],
+  "identity": "A single flint shard, a rough dark stone chip with an irregular pointed silhouette and a lighter central facet catching the eye. It reads as one compact mineral fragment with no separate parts, holes, or fittings.",
+  "art_direction": {
+    "composition": "Paint it as a small jagged chip with chunky angular faces and a few abrupt plane changes, keeping the silhouette uneven and slightly asymmetrical. Use a darker body with a few lighter grey facets to suggest fractured fresh stone.",
+    "palette": "Deep charcoal grey with mid-grey highlights and a few cooler pale grey planes, all kept subdued and mineral.",
+    "details": "The sprite should show a broken stone chip with one brighter central facet and darker surrounding mass, edged by sharp, irregular corners. Keep the form dense and opaque, with no glow, markings, or manufactured detail.",
+    "character": "Crude, hard, and freshly fractured, like a useful little sparkstone picked from a flake of rock.",
+    "shadow": "Group the darker masses into two or three bold shapes, leaving only a small crisp highlight on the most exposed planes."
+  },
+  "preserve": [
+    "One isolated flint shard only.",
+    "Irregular compact silhouette with a pointed, chipped outline.",
+    "Lighter central highlight facet amid a darker body.",
+    "No openings, handles, sockets, or added components."
+  ],
+  "avoid": [
+    "Do not make it look polished, gemlike, metallic, or glassy.",
+    "Do not add cracks that read as decoration rather than fracture.",
+    "Do not change it into a tool head, arrow tip, or stone block."
+  ],
+  "faces": {
+    "minecraft:item/flint": {
+      "part": "entire shard",
+      "direction": "A jagged dark flint chip with a brighter grey facet running through the middle and darker stone masses around it, all in a compact irregular outline."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "516003d369851de0c1b60f58ba10864c01e5aad73362af9f2828ae3406cc0fc5",
+    "suggested_materials": [],
+    "generated": {
+      "family": "e88d53dd0f2c744db39f1e1f78b4f431256ef1acdae1b6a531a5ed8beca21e29",
+      "materials": "055ef6a5030cff1d5ab2e6a20bebad1cbc2e59179318e9d5b78d9f1140ac1360",
+      "identity": "34493a578c07edc2597c1cdd22e66af7e8cc62ca9209847cb88a297573062fef",
+      "art_direction": "6ebfc70bc9ab976bdceb88207cce4085659847f599a439ff204b61a15f17f752",
+      "preserve": "9876dd5a2555ee4233c348097c7f7fa26ae2a0790bddc1570f15903400a9f9e3",
+      "avoid": "841881d434390268b15cabba0b336598deec94f37121945b335fc25bc6b96eec",
+      "faces": "63d00f9921a7a0c3d10cd19c64540e12d69842d217de7d31fb47fc3944ce3a8e",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

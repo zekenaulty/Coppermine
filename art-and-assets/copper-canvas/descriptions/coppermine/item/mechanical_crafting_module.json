@@ -1,0 +1,59 @@
+{
+  "asset": "coppermine:item/mechanical_crafting_module",
+  "name": "Mechanical Crafting Module",
+  "family": "machinery.create",
+  "materials": [
+    "copper",
+    "brass",
+    "forged_iron"
+  ],
+  "identity": "A compact mechanical crafting module, a boxy copper-and-brass component with a dark inset upper mechanism and a broad base plate. Its silhouette is a squat square device with three vertical dark apertures or recesses across the top section and a solid lower body.",
+  "art_direction": {
+    "composition": "Front-on inventory icon with strong geometric symmetry: a dark upper assembly divided into three vertical bays above a warm metallic base. Keep the mass compact, with crisp chamfered edges and a heavier lower band supporting the mechanism.",
+    "palette": "Warm copper orange, golden brass highlights, and deep graphite-black shadowed cavities, with small amber midtones and a few bright edge catches.",
+    "details": "The upper portion reads as three tall dark slots or panels separated by glowing metal uprights, while the lower portion is a continuous broad plate with a lighter lip and darker underside. Use polished wear on touched edges, small rivet-like accents, and bold blocky shadow shapes without adding extra openings.",
+    "character": "Sturdy, hand-built, and slightly industrial, like a precision module from a frontier workshop.",
+    "finish": "Make the metal feel cleaned and oiled at contact points, but keep the recesses dark and functional rather than decorative.",
+    "shape": "Preserve the stepped two-part silhouette: a more intricate top assembly over a simpler rectangular base."
+  },
+  "preserve": [
+    "Single compact square module.",
+    "Three dark vertical upper recesses separated by metallic dividers.",
+    "Broad solid lower band/base plate.",
+    "Front-facing, centered, and symmetrical read."
+  ],
+  "avoid": [
+    "Adding buttons, pipes, gauges, or extra ports.",
+    "Turning the upper recesses into windows or glass.",
+    "Making the object round, thin, or asymmetrical."
+  ],
+  "faces": {
+    "coppermine:item/mechanical_crafting_module": {
+      "part": "entire item sprite",
+      "direction": "front-on inventory view showing the full module: a dark upper mechanism with three vertical recesses, metallic dividers, and a wide coppery base plate"
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "d56ea726d067eb00bff97259ca294291bf6295e00ca9215d08e7a9e2b62be428",
+    "suggested_materials": [
+      "darkened brass"
+    ],
+    "generated": {
+      "family": "61fc734af76956d332587ffa16d1e4a9541cfec0fa2f5eff9505e5b03370f584",
+      "materials": "1e0b6994cb7457042d160f5cccb22df045288cd0ef9e1e3c2965f46c5ceb7c11",
+      "identity": "f515a5146c9b00cb21857feb59b5e5b1f732d233083ddff005d9dda4d246b41b",
+      "art_direction": "08714968e51ed7c836f6a567f647711404bfcd2c5ba7b73feaff454011f13b4c",
+      "preserve": "0d447985535aec9a6afc8507776de07b6266fa005018b96b1fd86780dfd7c125",
+      "avoid": "ee7657df19e6339561633def460bf665142ffc0d47dd1ffb1ffcbda28cf9cd17",
+      "faces": "e3cac255aab0eaabed2ea10361e5fdb495e0d5a6c614859ee4541e381753f1db",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

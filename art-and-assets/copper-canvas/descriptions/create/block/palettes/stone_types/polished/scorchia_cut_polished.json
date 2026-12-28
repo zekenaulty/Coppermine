@@ -1,0 +1,53 @@
+{
+  "asset": "create:block/palettes/stone_types/polished/scorchia_cut_polished",
+  "name": "Scorchia Cut Polished",
+  "family": "architecture.masonry",
+  "materials": [
+    "stone"
+  ],
+  "identity": "A polished cut stone block made from scorchia, read as a compact square masonry unit with no openings or added hardware. The whole sprite is a single seamless surface used on every face, so the block should still read as one dressed stone cube from all directions.",
+  "art_direction": {
+    "composition": "Tight, slab-like stone planes with softly stepped faceting and a few broader shadow blocks, keeping the surface flat and even rather than carved or layered. The texture should feel quarried and refined, with subtle irregular stone patches but no visible joints or ornaments.",
+    "palette": "Deep charcoal green-grey stone with muted olive and slate undertones, broken by darker crevices and a few softer mid-tone patches. Keep the lighting restrained and matte, with only gentle value shifts to suggest polished cut stone.",
+    "details": "Use quiet, blocky mineral variation across the whole tile, with crisp but understated edges and no repeatable motif. The surface should suggest dense polished scorchia stone, slightly weathered in tone but cleanly cut.",
+    "character": "Sturdy, austere, and volcanic in mood, like a disciplined stone prepared for a machine age construction. It should feel heavy, precise, and quietly refined rather than glossy.",
+    "surface_reading": "Preserve a mostly uniform cube-facing stone texture that can tile seamlessly on all six sides without revealing directionality.",
+    "shadowing": "Group the darker areas into a few angular masses instead of fine grain, so the block stays legible at game scale."
+  },
+  "preserve": [
+    "Single 16x16 seamless texture applied to all six faces.",
+    "Compact square stone block silhouette with no cutouts, ports, seams, or fittings.",
+    "Polished cut-stone reading with subtle mineral variation and dark recesses."
+  ],
+  "avoid": [
+    "Do not introduce bricks, mortar lines, metal trims, cracks, or ornamental carving.",
+    "Do not add any openings, channels, symbols, or face-specific features."
+  ],
+  "faces": {
+    "create:block/palettes/stone_types/polished/scorchia_cut_polished": {
+      "part": "full block face",
+      "direction": "A seamless polished scorchia stone surface covering the entire square, with broad dark stone planes, quieter mid-tone islands, and a few softened angular recesses. It reads as a dressed volcanic stone tile with no openings or separate components."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "3e3559d8748acb5c2a38d0f51e19268fa4255c6bdec19759410acbd6cd74dc35",
+    "suggested_materials": [],
+    "generated": {
+      "family": "87b90911a81fefaedf4db215bb65e87d301d5122c4a7e013a3279aef77b72022",
+      "materials": "055ef6a5030cff1d5ab2e6a20bebad1cbc2e59179318e9d5b78d9f1140ac1360",
+      "identity": "c7f7338dbd6b27d2f9935db18221d15cc3239363f5b8e4b62ae88b0b6a5bc00a",
+      "art_direction": "3eadc3673abc24bddfb748dfcad0502c918338a22fd6fbbb716051d2b74ecda2",
+      "preserve": "eec47a393d84beeab32d8c8c5936d29ca66a9b3ade57944b8c5b624329c5ccb0",
+      "avoid": "977435e66dcb2f41f9656c68bcc48c228226d8f08540032e53f22d534a6f28d3",
+      "faces": "de8bd229bbaa2cef97a87bcae64dca1779057491b3da4cfd303e79d6baa807b7",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

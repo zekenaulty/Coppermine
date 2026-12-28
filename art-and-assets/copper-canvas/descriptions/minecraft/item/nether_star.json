@@ -1,0 +1,58 @@
+{
+  "asset": "minecraft:item/nether_star",
+  "name": "Nether Star",
+  "family": "items.materials",
+  "materials": [
+    "crystal",
+    "andesite_alloy"
+  ],
+  "identity": "A floating four-pointed star gem with a bright cross-shaped core and four blunt diamond arms. It has no frame, handle, or extra fittings; the silhouette is the whole object.",
+  "art_direction": {
+    "composition": "Paint it as a compact faceted star seen front-on, with a pale central glow and four tapered arms stepping out evenly in a cross. Keep the form symmetrical and crisp, with chunky angular planes and a little depth in the overlaps.",
+    "palette": "Cool pale aqua-grey with a soft buttery yellow center and darker blue-grey shading at the outer points. Use brighter highlights on the upper facets and keep the overall tone luminous but restrained.",
+    "details": "Show a faceted mineral star with a bright central cross and short beveled arms, each point ending in a slightly darker cap. The edges should read as hard crystal-like planes rather than soft fluff or metal spikes.",
+    "character": "Precious, arcane, and mechanical at once, like a refined power component from a clockwork cosmos. It should feel rare and concentrated, not fiery or alive.",
+    "shading": "Group shadows into a few bold facet shapes under the arms and around the center, leaving clear rest areas between them.",
+    "finish": "Use clean ink contours with subtle pigment variation so the star feels polished but hand-painted, not mirrored."
+  },
+  "preserve": [
+    "Four-pointed star silhouette with equal arms.",
+    "Bright central core and lighter inner cross.",
+    "Darker outer tips and compact symmetrical layout.",
+    "Transparent background around the star."
+  ],
+  "avoid": [
+    "Any hole, socket, ring, or mounting hardware.",
+    "Any flame, halo, or particle effects beyond the star itself.",
+    "Any asymmetry or extra points."
+  ],
+  "faces": {
+    "minecraft:item/nether_star": {
+      "part": "entire star icon",
+      "direction": "A centered four-pointed crystal star with a pale yellow core, light grey-blue inner arms, and darker grey-blue tips on all four points. The sprite is isolated on transparency and shows no openings, labels, or attached parts."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "7b07cd69226c2e6f070c6f2e1ce2ff14852c865cb6bb7acda97491a41aecefde",
+    "suggested_materials": [
+      "aether_crystal"
+    ],
+    "generated": {
+      "family": "e88d53dd0f2c744db39f1e1f78b4f431256ef1acdae1b6a531a5ed8beca21e29",
+      "materials": "96ef49eb2aa9d678af4becc4738492ce8cd9abffa38e75fd297f0d9cc37d3b60",
+      "identity": "40c0a2a96980080115a256d664b97b4f9e1799ad3d347c7222f116cfb34cc9b7",
+      "art_direction": "8b1ca04564c26093745d849ce8d5ddd9efed255ad60f9d22c3068343ba1f1c08",
+      "preserve": "6b01619cd330f2de4155e165500b29298d7874db7d2d36226766d403b3618356",
+      "avoid": "3bfa7ac4270f5c87ae568fd0eb7d5ea2aa2ae073336c523b788b414fa4f33d38",
+      "faces": "4cb937c56adf100b7c0ab313e766625859d9bdb77a87e29000678fb0b9d114e8",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

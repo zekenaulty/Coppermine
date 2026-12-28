@@ -1,0 +1,77 @@
+{
+  "asset": "coppermine:block/heavy_water_mill",
+  "name": "Heavy Water Mill",
+  "family": "machinery.coppermine",
+  "materials": [
+    "copper",
+    "andesite_alloy",
+    "iron",
+    "honey_oak"
+  ],
+  "identity": "A heavy water mill block made of a square outer rim, a top lid, and a visible central plate; the lid shows a narrow dark opening with three vertical interior bars, while the plate is a plain horizontal panel with no opening.",
+  "art_direction": {
+    "composition": "Keep the block as a compact square machine with a framed top, a recessed central opening on the lid, and a separate flat plate texture for the running face. Emphasize sturdy layered construction, with the rim reading as the structural border and the plate and lid as distinct replaceable parts.",
+    "palette": "Salmon copper, pale blue-grey alloy, dark iron shadows, and a warm honey-brown mechanical core with soft amber highlights.",
+    "details": "The lid should read as a copper frame around a dark slot, with three evenly spaced internal bars or vanes and brighter worn corners. The plate should stay broad and plain, with only subtle horizontal banding and a smooth metallic sheen.",
+    "character": "Solid, utilitarian, and slightly old-fashioned, like a river-driven workshop machine built to endure wet wear and constant turning.",
+    "surface_wear": "Place brighter polish only on touched edges and corners, with darker soot-like recesses inside the opening and under overlaps.",
+    "material_contrast": "Let the rim feel cooler and more structural than the warmer lid and plate surfaces, so the parts separate clearly at a glance."
+  },
+  "preserve": [
+    "Square heavy mill silhouette with a framed border on all sides.",
+    "Lid texture includes a central dark opening with three vertical internal bars.",
+    "Plate texture stays closed and flat, without any new ports or cutouts.",
+    "Rim texture remains a continuous outer band that reads as the block's edge."
+  ],
+  "avoid": [
+    "Adding extra knobs, pipes, gears, spouts, or bolt heads not shown in the sprite.",
+    "Turning the lid opening into a full window or transparent glass part.",
+    "Introducing decorative patterns or texturing that breaks the plain mechanical read."
+  ],
+  "faces": {
+    "coppermine:block/heavy_water_mill_lid": {
+      "part": "The lid face, including the outer copper frame and the recessed central opening with three vertical interior bars.",
+      "direction": "Paint the frame as a cool copper border around a dark cavity, with the bars reading as slim structural vanes inside the opening and brighter wear on the corners."
+    },
+    "coppermine:block/heavy_water_mill_plate": {
+      "part": "The plate face, a broad flat working cover with soft horizontal banding and no opening.",
+      "direction": "Treat this as a smooth copper-metal panel with gentle tonal steps across the surface and only subtle edge wear."
+    },
+    "coppermine:block/heavy_water_mill_rim": {
+      "part": "The rim face, the continuous outer shell that wraps the mill block.",
+      "direction": "Paint a sturdy pale metal band with squared edges and a clean framed outline, keeping it uninterrupted so it reads as the block's perimeter."
+    }
+  },
+  "shared": [
+    "coppermine:block/project_table_copper",
+    "coppermine:block/quarry_band",
+    "create:block/axis",
+    "create:block/axis_top",
+    "minecraft:block/iron_block",
+    "minecraft:block/stripped_spruce_log"
+  ],
+  "uncertain": [
+    "The exact function of the three inner bars in the lid is unclear; treat them as fixed structural vanes rather than moving teeth."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "0244eb418dde4cf7cd88455fabe5d9fce3468ea342efb92373dc0b1f53096e41",
+    "suggested_materials": [
+      "worn dark bronze"
+    ],
+    "generated": {
+      "family": "da35141abd735555f698d6fca75fff7fe2615fcd730cae3d5114a3c84e6b8473",
+      "materials": "1a3169f17963d4fc901904382d8f2d12f6ef0685ef6bb3dd4f390cfbaf2288fa",
+      "identity": "ade665a5f461f4075855dd97d259dc699c7ada7d910a56c3be31b19617cdec30",
+      "art_direction": "d36cdacda4e15e6cbb8eee406abf4434fccaa3ae2c85d29def34b60ce0db49a0",
+      "preserve": "c67bf4e9789b0ed9c76a5c386ac9f515c4321729c4140c4c2cfb52fc6a642496",
+      "avoid": "b19fedf17c4a343be202191711801f29a65f4e8ded8595a94d9085cd495ddf7f",
+      "faces": "590869dfe0c7499751bd2cc7f5cda5c872cc1c22e31babbe1d694e98bc1c30e5",
+      "shared": "d8a17d4b09874c7306067cd1858173bb5bd67ce783b0585c2a35c47372f20590",
+      "uncertain": "694d22d76191603f6dd9d164471dafe2efe8d02f45fac1970445f58eda451196"
+    }
+  }
+}

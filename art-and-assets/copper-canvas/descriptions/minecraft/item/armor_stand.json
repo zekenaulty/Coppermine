@@ -1,0 +1,58 @@
+{
+  "asset": "minecraft:item/armor_stand",
+  "name": "Armor Stand",
+  "family": "items.goods",
+  "materials": [
+    "honey_oak",
+    "stone"
+  ],
+  "identity": "An inventory icon of an armor stand: a simple wooden display frame with a narrow central post, a small head nub, two short outstretched arms near the top, and two leg posts joined to a low base. It is upright and front-facing, with the feet planted on a flat stand and no extra fittings or openings.",
+  "art_direction": {
+    "composition": "Paint it as a plain carved wood stand with clear blocky joints and slim limbs, keeping the silhouette tall, narrow, and slightly tapered from base to head. Give the base a separate solid slab in a cooler stone tone so the object reads as a display stand rather than a mannequin.",
+    "palette": "Warm honey-brown wood with a slightly darker core and lighter edge wear, contrasted by a cool pale grey base. Keep the overall look subdued and workshop-like, with only small brighter touches on the most worn edges.",
+    "details": "The torso is a vertical timber post with a darker center strip, the shoulders branch into short horizontal arms, and the lower body splits into two straight leg supports. The base is a simple low rectangular plate, and the whole sprite should feel cleanly cut and lightly worn rather than decorative.",
+    "character": "Functional, spare, and hand-made, like a utility stand from a clockmaker’s workshop. It should feel sturdy and practical, with just enough carved refinement to suggest careful craftsmanship.",
+    "surface": "Use subtle grain and facet changes in the wood, with a few darker seams where parts meet and small worn highlights on edges.",
+    "readability": "Keep the arms, head top, and two leg posts clearly separated at a glance, with no extra ornament crowding the silhouette."
+  },
+  "preserve": [
+    "Upright front-facing armor stand silhouette.",
+    "Small top head piece, short lateral arms near the upper body, and two lower leg posts.",
+    "Flat base under the feet, centered beneath the stand.",
+    "No added straps, tools, hooks, or openings."
+  ],
+  "avoid": [
+    "Making it look like a person or full mannequin.",
+    "Adding metal hardware, clothing, or armor pieces.",
+    "Changing the proportions so the stand becomes bulky or tripod-like."
+  ],
+  "faces": {
+    "minecraft:item/armor_stand": {
+      "part": "inventory icon",
+      "direction": "A full front-view sprite of a slender wooden stand: a small square head block at the top, a narrow central shaft, two short arms projecting left and right near the upper third, and two straight leg posts descending to a thin grey base. The wood is mostly flat honey-brown with darker central shading and a separate pale base plate, all crisply cut against transparency."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "09969a2cf323cf0e67dc49d5e3c4f47a1c30542384777fb5ad0391fac74d98e7",
+    "suggested_materials": [
+      "wood"
+    ],
+    "generated": {
+      "family": "8142ae713c28a08935652aaa62d5eb50946115cd67cc060f8a40bb7a3c0d728c",
+      "materials": "bfbfb57cfc2f57f5ad4f8fd61483b294ada5d72486da20a9a77721aadd7778f2",
+      "identity": "91974ba4772441a26fc3ef97a0a8fde6c9565a35bca6d74e7b4ac81fe73d963d",
+      "art_direction": "8366aaade947cc238dbcb882a6d16da92cacf7500a81a9cb1f129cd22b8d643c",
+      "preserve": "358ed68c8d388fa12a118aefe2f34d5ac6969bcf75cc882e878732b72dd17a47",
+      "avoid": "35d704440ceca68d36411143fd01482a396e2745ff3609c7f1059efe29e0929d",
+      "faces": "623072acb614876924f3dfb15f7070850e9570e1aee6f545ebdafe034cab3315",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "asset": "minecraft:block/dead_bubble_coral_fan",
+  "name": "Dead Bubble Coral Fan",
+  "family": "flora.plants",
+  "materials": [
+    "organic"
+  ],
+  "identity": "A dead bubble coral fan: a flat, branching coral silhouette with many stubby lobes and open gaps, seen as a cut-out plant-like block piece rather than a solid object.",
+  "art_direction": {
+    "composition": "Keep the same tangled fan shape with irregular coral fingers rising from a low base, read as a fragile branching silhouette with transparent empty spaces between the lobes. Paint it as a dry, brittle sea-organism form with no added stem, pot, frame or base block.",
+    "palette": "Use muted reefbone greys and chalky taupes with cooler shadow notes, keeping the overall look pale, dried and slightly ashy. Let the darkest accents sit in the interior gaps and under overlapping branches.",
+    "details": "Emphasise the jagged coral branches, small knuckles and split tips, with the sprite’s transparency preserved as clean cut-out holes. Use soft matte shading and a few darker undercuts to separate the clustered arms without making it look lush or alive.",
+    "character": "Fragile, mineral and weathered, like a dried seabed relic with a light, airy silhouette.",
+    "surface_mood": "Keep the finish chalky and deadened, with subtle uneven pigment and no wet shine.",
+    "readability": "Make the branching mass instantly recognisable at a glance, with the open negative space doing much of the shape work."
+  },
+  "preserve": [
+    "The object is a dead bubble coral fan, not a full block or a vase.",
+    "The silhouette is a low, branching fan with multiple stubby coral arms and gaps between them.",
+    "Transparency must remain where the sprite is empty; no added background fill."
+  ],
+  "avoid": [
+    "Do not add any new fittings, base, frame, stem or enclosure.",
+    "Do not make it leafy, floral, glassy or luminous.",
+    "Do not invent textures that suggest living coral or a seafloor scene."
+  ],
+  "faces": {
+    "minecraft:block/dead_bubble_coral_fan": {
+      "part": "fan cut-out",
+      "direction": "A compact branching coral mass made of pale grey-beige lobes, with irregular vertical stubs and open spaces between them; the sprite reads as a fragile dead coral silhouette with darker interior pockets and no solid background."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "0fbb5d492ff3631ea5ef927360aa5764718eb6a1f346e9bcf5ce102c0b9dd212",
+    "suggested_materials": [
+      "coral"
+    ],
+    "generated": {
+      "family": "f617b09d96a69b974775be3dbff4764fd6d54f7767c4fa8844dab519b1f83f4d",
+      "materials": "2ad15e2361d7e15e21eea0c46223c7ed112e77afa6196affed26e0d8bd363dc7",
+      "identity": "b7d4e3ea94045462d5c46ac850779c3e9fd09bd8a11618124f640b7a7c87598e",
+      "art_direction": "ee66648b8661f88a31607713596af17d6fcd5a86595da6f1ab217d00bb11f231",
+      "preserve": "653af267ed3437aaaf7590a81acaa45685c209822368bedf68cc692132f3cbeb",
+      "avoid": "278da0abcb005745c73bd99c191831a4bc281d1b5fd26bdaf07c4a235e67e830",
+      "faces": "5b2509405e43ef33fa6a22860165b7cdbe53635faf4eae625298039343198838",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

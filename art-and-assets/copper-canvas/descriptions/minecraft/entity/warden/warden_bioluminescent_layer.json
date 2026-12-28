@@ -1,0 +1,57 @@
+{
+  "asset": "minecraft:entity/warden/warden_bioluminescent_layer",
+  "name": "Warden Bioluminescent Layer",
+  "family": "creatures.monsters",
+  "materials": [
+    "organic"
+  ],
+  "identity": "A bioluminescent overlay for the Warden, adding faint glowing patches to the head, both arms, and both legs while leaving the base body shape unchanged. The sprite is sparse and asymmetrical, with small luminous accents placed as separate patches rather than a full coat.",
+  "art_direction": {
+    "composition": "Cut-out skin layer with very limited coverage, built from a few small glowing accents and edge markings that follow the Warden's existing model boxes. The shapes are compact and readable, with empty space dominating the texture.",
+    "palette": "Deep teal-green and near-black tones with muted blue-green glow accents, kept low-saturation and dusk-like.",
+    "details": "The layer should feel like a dim inner current or fungus-like bioluminescence, with rough organic edges and a few tiny clustered flickers rather than broad bright panels. Keep the marks understated and ghostly, as if light is seeping through the creature's surface in select places.",
+    "character": "Quiet, eerie, and primal, like a subterranean pulse of living light.",
+    "coverage": "Paint only the small overlay patches the model uses; most pixels remain empty, and the effect should never read as a solid garment or full-body glow.",
+    "shape_language": "Use compact crown-like marks for the head, narrow streaks for the arms, and short clustered bands for the legs, all aligned to the creature's box layout.",
+    "lighting": "The glow is subtle and internal, not a halo; let the brightest teal appear only in the centers of the marked patches."
+  },
+  "preserve": [
+    "This is an overlay layer only; it must align to the Warden's existing head, right arm, left arm, right leg, and left leg boxes.",
+    "The head piece is small and sits high on the head, while the arm and leg pieces are separate vertical patches.",
+    "Do not add any new body parts, seams, face features, or accessories."
+  ],
+  "avoid": [
+    "Full-body coverage or a continuous glowing suit.",
+    "Extra markings on the torso or other parts not listed by the model boxes.",
+    "Bright neon color, flames, or magical symbols."
+  ],
+  "faces": {
+    "minecraft:entity/warden/warden_bioluminescent_layer": {
+      "part": "head glow patch",
+      "direction": "A small arched teal marking near the top of the head area, with a darker cap-like rim and a sparse inner glow, leaving most of the head region empty. By part: head: A small crown-like bioluminescent accent on the head, painted as a faint teal arc with dark organic edging; right leg: A lower-leg glow strip made of short stacked luminous marks, broken and uneven like living light; right arm: A slim arm overlay of teal streaks and tiny clusters, concentrated along the limb with plenty of empty space; left arm: A matching slim arm overlay with irregular teal dashes, slightly rougher in spacing but the same dim glow language; left leg: A lower-leg overlay of compact glow bands, dark between the marks and subtle rather than bright."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "3047ce619559e8cd71159fda2052c85aaa854e9c7c648ef3377f52ef428b1ad5",
+    "suggested_materials": [
+      "bioluminescent_organics"
+    ],
+    "generated": {
+      "family": "e5f8ce66c0d19993ab67e25ae679d3c9b92c2316490b7370b577fd016e8489f1",
+      "materials": "2ad15e2361d7e15e21eea0c46223c7ed112e77afa6196affed26e0d8bd363dc7",
+      "identity": "1d938dc73e48e8023db72245bcff888bb6aab0d86df12e7453e7f0f4f25e7358",
+      "art_direction": "baa57dca2b6ceb5e6100e76bb4e6116975ed70c3ae92a0725b0695144878006e",
+      "preserve": "1620287483e27a8b2dde967b646221d36c3b8860dbe1f595ab85a04b96797928",
+      "avoid": "1cee339ae50e2fc95bc071e7dd04386385c6d817f7383ee8ed2fd4f9c638ccec",
+      "faces": "cfc816802b0d6265fae3181a5d82f6b7236e3d6a554addcd1e199c3d3ea2ed88",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

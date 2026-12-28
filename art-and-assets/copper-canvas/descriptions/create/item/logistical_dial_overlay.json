@@ -1,0 +1,59 @@
+{
+  "asset": "create:item/logistical_dial_overlay",
+  "name": "Logistical Dial Overlay",
+  "family": "effects.overlay",
+  "materials": [
+    "andesite_alloy",
+    "iron"
+  ],
+  "identity": "A tiny transparent overlay for a logistical dial, made of several detached grey indicator plates and blocks floating in a loose diagonal arrangement. It has no container shape, border, text, or frame; only the scattered dial marks are part of the sprite.",
+  "art_direction": {
+    "composition": "Place the marks as a few small, separate mechanical chips with strong negative space between them, keeping the overall spread sparse and readable. Give them crisp edges and tiny beveled faces so they feel like precision dial markings rather than a full object.",
+    "palette": "Pale grey metal against full transparency, with a few darker graphite accents and one brighter worn edge on each chip. Keep the tones muted and technical, with no glow or colour fill beyond the metal itself.",
+    "details": "The sprite shows four small detached forms: one compact top-right block, one smaller central step-like mark, and two lower-left offset chips that read as a staggered trail. Paint them as flat metal fragments with slight corner highlights and darker underside shading, leaving the rest of the canvas empty.",
+    "character": "Precise, utilitarian, and lightly worn, like a clockwork readout overlay for a machine interface.",
+    "spacing": "Keep the pieces clearly separated, with generous empty space around each one and no connective line or background plate.",
+    "surface": "Use subtle scratched metal planes and tiny chamfers, not glossy glass or painted symbols."
+  },
+  "preserve": [
+    "Transparent sprite with no background fill.",
+    "Only the small detached grey dial marks shown in the original layout.",
+    "Loose diagonal distribution of the marks and their relative sizes.",
+    "No extra icons, numbers, needles, or frame."
+  ],
+  "avoid": [
+    "Any solid panel, ring, bezel, or bounding border.",
+    "Text, ticks, labels, or decorative ornament.",
+    "Glow, halo, or powered redstone treatment.",
+    "Adding symmetry or connecting the fragments into one continuous shape."
+  ],
+  "faces": {
+    "create:item/logistical_dial_overlay": {
+      "part": "upper-right indicator chip",
+      "direction": "A compact pale-grey metal block with a dark lower half and a brighter top edge, floating alone with clean squared corners."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "c31b66eb6e0db460d4a5b546650b360762513095538bd05abd7010036806ae75",
+    "suggested_materials": [
+      "graphite"
+    ],
+    "generated": {
+      "family": "cdf8029dbf584b6200a824c8edf254fcf0668eb1da350fb4df05a9d22d11487d",
+      "materials": "f7f7c596788a6897b17feafd1abd98007a26765e57739f8948dbb4281a8d3580",
+      "identity": "7443a2ebbcb95f9d3cc6d3282b1921eac56108d472fe42493299744368aa7232",
+      "art_direction": "37ab4d7c6daf041e8135aeafde441e73164823f4d24b2388850ebd567d73dde6",
+      "preserve": "31b36656b3f314bd0029ea4e70170ca0d908b9388b3257fed601d7d87e0a7541",
+      "avoid": "81df1874ede61c1805942ab6d7ba13f3df4a139fdf9765bd762e37a718fd7b09",
+      "faces": "3e37ea643d9f782721934ec513b40a606986e2b7824a002fc257d07d46b7dec2",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

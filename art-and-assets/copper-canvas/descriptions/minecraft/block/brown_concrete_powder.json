@@ -1,0 +1,55 @@
+{
+  "asset": "minecraft:block/brown_concrete_powder",
+  "name": "Brown Concrete Powder",
+  "family": "terrain.loose",
+  "materials": [
+    "sand",
+    "soil"
+  ],
+  "identity": "A loose block of brown concrete powder, shown as a single even surface with no seams, hardware or embedded parts. Its shape reads as a plain cube face covered in dry particulate material.",
+  "art_direction": {
+    "composition": "Keep it as a flat, evenly lit square of compacted powder with soft pixel clusters and no distinct patterning. Use subtle blocky variation to suggest grain and grit, but keep the surface quiet and uniform at normal distance.",
+    "palette": "Muted cocoa-brown with warm umber and slightly lighter dusty flecks, keeping the value even and earthy. Avoid strong contrast; the colour should feel dry, matte and grounded.",
+    "details": "Paint the texture as dense fine grains with small irregular patches of lighter and darker brown, like settled powder compressed into a block face. Let the surface feel slightly mottled and granular, but do not introduce cracks, borders, or any visible hardware.",
+    "character": "Plain, dry, and utilitarian, with a dusty earthen feel rather than a crafted one. It should read instantly as loose material packed into a block form.",
+    "surface_rhythm": "Use gentle irregular speckling and clustered pixels to imply granular material without creating a repeating motif.",
+    "finish": "Keep the finish matte and chalky, with no sheen, gloss, or directional lighting cues beyond soft local shading."
+  },
+  "preserve": [
+    "Single continuous block face with no openings, fittings, or separate components.",
+    "Overall brown powder identity and muted earthy tone.",
+    "Even, front-on orthographic presentation with a quiet, uniform silhouette."
+  ],
+  "avoid": [
+    "Planks, fabric, stone joints, or any constructed detail.",
+    "Strong noise, visible cracks, or a tiled pattern that would draw attention at repetition.",
+    "Glossy highlights or wet-looking patches."
+  ],
+  "faces": {
+    "minecraft:block/brown_concrete_powder": {
+      "part": "main block face",
+      "direction": "A uniform brown powder surface made of soft granular pixels, with slightly darker pooled clusters and lighter dusty flecks scattered across the square."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "d3607df4b0c282aab9059b49dd5ed21d79d3eace0d389469efd35ce3ef74dcda",
+    "suggested_materials": [],
+    "generated": {
+      "family": "8286e2a1587a554bc0fc9477ad9ddddde38f352a944f5da646a25959131d71c7",
+      "materials": "a3877e6b9e2b36456488380874b9984d5e09857906baf50f377e7e1bea900132",
+      "identity": "f289106ebd8ddbe9d30d7d712935a6b57f2c061d73f484231fe679be776291c8",
+      "art_direction": "047346d62ab338a462ea572d0e6e02e793a4feccf8acd5c1bd641b8f61e9a81c",
+      "preserve": "4edca1caed7b92a63c8212198070d7dfac3dce724627ed51d38e4ed1dcede089",
+      "avoid": "bc4c855243509611fcef1096f1390f4d164483701ec430447a0dfee633329be0",
+      "faces": "4afda82d2b25058fdf71dfdaddfe8c7abc46ae133bce0822175a6b9709ee97be",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

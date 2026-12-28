@@ -1,0 +1,66 @@
+{
+  "asset": "coppermine:item/armor/chestplate/base_1",
+  "name": "Base 1",
+  "family": "items.wearables",
+  "materials": [
+    "gold",
+    "forged_iron",
+    "leather"
+  ],
+  "identity": "A front-facing chestplate armor icon with a broad shoulder yoke, a central torso plate, short side wings, and a narrow lower point. The silhouette is symmetrical and reads as a wearable chest piece with no openings or extra fittings.",
+  "art_direction": {
+    "composition": "Paint it as a compact ceremonial cuirass with layered plates over a darker backing, using strong angular facets and a clear central vertical emphasis. Keep the shoulders broad and the lower hem tapering to a point, with the metal and trim arranged to feel engineered rather than fabric-heavy.",
+    "palette": "Warm brass-gold and amber highlights over dark blue-grey and near-black support, with muted leather-brown undertones and a tiny pale metal accent in the second texture. Shadows should be grouped and crisp, while the highlights stay luminous and hand-painted.",
+    "details": "The main sprite shows a gold-toned chestplate with a darker top band, pale shoulder highlights, and darker teal-blue side areas that frame the torso. The metal-only sprite is nearly empty, carrying just a tiny pale rectangular mark near the upper left, so treat it as a minimal mask or trim cue rather than a full surface.",
+    "character": "Sturdy and ornate, like a ranked frontier cuirass with a formal, slightly heavy presence. It should feel practical first, but with enough polished warmth to read as an important crafted item.",
+    "surface": "Use clean blocky facets and darker overlap lines to separate the layered chestplate sections, especially where the shoulder band meets the torso plate.",
+    "finish": "Let the gold areas feel softly burnished, with restrained wear on edges and a little darker staining in recesses."
+  },
+  "preserve": [
+    "Front-facing wearable chestplate silhouette.",
+    "Broad shoulders, narrow torso center, and pointed lower taper.",
+    "Dark side sections flanking the central front plate.",
+    "The metal-mask texture is almost blank except for a tiny pale mark near the upper left."
+  ],
+  "avoid": [
+    "Adding straps, buckles, windows, or openings not present in the sprite.",
+    "Turning the metal-mask texture into a full detailed object; it should stay minimal.",
+    "Making the chestplate look like cloth, robes, or a helmet."
+  ],
+  "faces": {
+    "coppermine:item/armor/chestplate/base_1": {
+      "part": "The whole front-facing chestplate body, including the upper shoulder span, the central breast section, and the lower pointed skirt.",
+      "direction": "Show the layered gold and dark-blue armor structure: bright shoulder caps, a darker crown band, a central warm chest plate, and shadowed side panels that wrap the torso."
+    },
+    "coppermine:item/armor/chestplate/base_1_metal": {
+      "part": "The metal overlay/mask for the chestplate.",
+      "direction": "Paint only the tiny pale rectangular accent near the upper left as a small highlight or trim cue, leaving the rest empty."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "Whether the tiny pale mark on the metal texture is a highlight, emblem, or atlas mask cue.",
+    "How much of the dark side area is intended as exposed backing versus shadowed armor plate."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "33d0b30af8200ab3fd39a33ed61457449a9d24a5e77766e10282387a9e4a3f61",
+    "suggested_materials": [
+      "bronze"
+    ],
+    "generated": {
+      "family": "103f7b3004ce74de2560201db235fcfa4ff148c297e21cc9bf2ace145c284740",
+      "materials": "0637bd8c26154e4016a30b094b39f0da9bf23748b821ec445b8d6586b9b31a82",
+      "identity": "e3d95cadd9884d6d2889c35c276907d6f7b108815d9d5bc0b6634efa55611446",
+      "art_direction": "3c2faf2ebf5c3a95df23b36a51a69b3b2092005a3d8cd0e5f92bd1d6d947102b",
+      "preserve": "ffdd8ebedcba8eeeaa738fa156e7a9ce8e5a6086ac51285afcd22c816e55e341",
+      "avoid": "fef285814850c1f3e763ffdfc01194b424644a701f556f515dbf914fe99db071",
+      "faces": "f1a372efc03a3df6c8b9d51df80598832c259fab37159214580d4fe03e8d9061",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "c4d51f4be02ad787e378e112063ede6789826388aac521f133aa3adf09f90333"
+    }
+  }
+}

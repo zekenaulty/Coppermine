@@ -1,0 +1,56 @@
+{
+  "asset": "create:item/factory_panel_connector",
+  "name": "Factory Panel Connector",
+  "family": "machinery.create",
+  "materials": [
+    "andesite_alloy",
+    "iron",
+    "glass"
+  ],
+  "identity": "A compact factory panel connector: two small grey-white connector heads joined by a short stepped shaft, angled diagonally from lower left to upper right. The silhouette is blocky and mechanical, with the two heads clearly separated by the central link.",
+  "art_direction": {
+    "composition": "Paint it as a small precision assembly of pale alloy and iron plates with crisp chamfers and a narrow connector body between the two ends. Keep the stepped diagonal profile and the two distinct terminal heads, with the form reading as a single linked part rather than two separate items.",
+    "palette": "Cool grey and blue-grey metal with bright white highlights on the top faces, deeper slate shadows under overlaps, and a restrained dark outline. Use slight cool tinting in recessed planes so the piece feels technical and manufactured.",
+    "details": "The upper-right head is larger and squarer, with a bright top cap and a darker inner band; the lower-left head is smaller, with the same stepped framing and a pale face. The central connector should taper through offset blocky segments, with small contact shadows at each join and no extra fittings, sockets or markings.",
+    "character": "Neat, utilitarian, and lightly worn where parts meet, like a handled component from a clockwork factory system.",
+    "lighting": "Keep the shading flat and orthographic, with only small contact shadows and no glow or perspective falloff."
+  },
+  "preserve": [
+    "Two connector heads linked by one central shaft.",
+    "Diagonal orientation from lower left to upper right.",
+    "Blocky stepped silhouette and the visible separation between the two ends.",
+    "No added ports, handles, text, or decorative markings."
+  ],
+  "avoid": [
+    "Curved tubing or rounded organic shapes.",
+    "Extra bolts, vents, or sockets not present in the sprite.",
+    "Strong rust, dirt buildup, or dramatic lighting effects."
+  ],
+  "faces": {
+    "create:item/factory_panel_connector": {
+      "part": "full icon",
+      "direction": "A diagonally placed connector assembly made of pale metal blocks, with a larger upper-right terminal and a smaller lower-left terminal joined by a short stepped bridge. The sprite shows bright top faces, darker side bands, and crisp edge shadows, with no opening or glass element."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "4266452516ebdbd70e2d0b6f00f33e554b2eae84532e197ee7c19788bb167361",
+    "suggested_materials": [],
+    "generated": {
+      "family": "61fc734af76956d332587ffa16d1e4a9541cfec0fa2f5eff9505e5b03370f584",
+      "materials": "3d8e68d95d6ced43a38f7a0e05cf2eb55c897b626fca92b6b7a536b1463f9898",
+      "identity": "f6e086b45260a25bce493cfcec35e7250343b557c4026bb0b8bea61337ce2a27",
+      "art_direction": "3af35cf208f6d8b2e29c5a48e70919d090d970beaff6ecb4ea933ac9f4e4dca0",
+      "preserve": "c23d5f5d89d1c50e602f90766a34850ba18af7db01b14390e3913a356b5ecbf1",
+      "avoid": "39e7432b6b50b077054d2a5841542c57940c11f712499911ca3c5057721ecb5a",
+      "faces": "9a5450cb7f6f0170927358b9ff3d3b3c3160c76902787e6c8a8a8021d52649b4",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

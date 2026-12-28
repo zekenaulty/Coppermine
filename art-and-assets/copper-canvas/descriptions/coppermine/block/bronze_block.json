@@ -1,0 +1,59 @@
+{
+  "asset": "coppermine:block/bronze_block",
+  "name": "Block of Bronze",
+  "family": "architecture.metal",
+  "materials": [
+    "copper",
+    "gold"
+  ],
+  "identity": "A solid bronze storage block, read as a dense metal cube with no openings or fittings.",
+  "art_direction": {
+    "composition": "A near-uniform hammered bronze surface with broad, softly faceted planes and a few darker seam-like shifts in tone. Keep the cube reading as a single heavy cast block, with only subtle edge wear and patchy sheen to break the flatness.",
+    "palette": "Warm bronze oranges and burnt amber, with a small bright golden highlight and deeper rust-brown shadows.",
+    "details": "The sprite shows a mostly plain bronze face with a brighter glow near the upper left and a softer lit patch below it, while the rest settles into darker orange metal. Paint it as polished but slightly weathered cast bronze, with gentle mottling and no separate panels, holes, or trim.",
+    "character": "Sturdy, warm, and industrial, like a finished metal ingot scaled up into a blocky machine part.",
+    "surface": "Use broad angular highlight shapes and restrained dark creases to suggest cast metal without turning it into patterned plating.",
+    "readability": "Keep the block immediately legible as bronze from a distance, with the brightest area concentrated on one upper corner and the body dropping into rich midtones."
+  },
+  "preserve": [
+    "Single solid cube silhouette.",
+    "No openings, sockets, hinges, straps, or inset parts.",
+    "Bright highlight concentrated toward the upper-left area, with darker bronze across the rest of the face.",
+    "Overall material reads as bronze metal rather than stone or wood."
+  ],
+  "avoid": [
+    "Any visible seams that imply separate panels.",
+    "Rivets, bolts, grates, or decorative embossing.",
+    "Glass-like transparency or liquid shine.",
+    "Wood grain, masonry joints, or cloth texture."
+  ],
+  "faces": {
+    "coppermine:block/bronze_block": {
+      "part": "The entire visible block face, painted as one continuous bronze surface.",
+      "direction": "Show a bright molten-gold highlight patch near the upper-left area, fading into warm copper-brown metal across the rest of the face with a few soft darker patches."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "77c615e78f81ac34ec19ef4cd83efe439b01d944646d2b091966c29c39a5d99e",
+    "suggested_materials": [
+      "bronze"
+    ],
+    "generated": {
+      "family": "23e1e3d8a77796d09f8c1cee376379cdc5aad19d13283131117c67701db738ed",
+      "materials": "ca51d96becb896b15f08ee62170ee32c165a5615b17188c763c7e0fe2af264ad",
+      "identity": "88f5ef04b4734933908768142cee209f281cbd273c900bc8353b29ec29e537ac",
+      "art_direction": "3f3c89ca504469b8ff1c8577a79a32873cf4df60a06cc4d382eb76cba2708b76",
+      "preserve": "d6b763a95aa4d57d662553ce34eb0ae7312a48de43ca008df856bf1a02609dc9",
+      "avoid": "7b088f06ab1b73fa5fc694e969d4959fec0005a2f6146d1485186a909e5e087d",
+      "faces": "d1730374dec0ed7da457de86c179c68d84a1e47490f29f66cc459e893520bc1f",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

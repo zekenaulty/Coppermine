@@ -1,0 +1,58 @@
+{
+  "asset": "coppermine:block/storage/gold_rose_gold_barrel_top",
+  "name": "Gold Rose Gold Barrel Top",
+  "family": "machinery.coppermine",
+  "materials": [
+    "copper",
+    "brass"
+  ],
+  "identity": "A rose-gold barrel lid seen from above, with a square central opening/void in the middle and a thick rim around it. The lid reads as a barrel top only; keep the square cutout, corner fittings, and circular-stave edge arrangement exactly where they are.",
+  "art_direction": {
+    "composition": "Paint a flat top-down lid with a broad rose-gold rim framing a centered square void, using the four corner caps and the narrow edge band to hold the barrel shape. Keep the middle empty and the outer rim slightly heavier and more metallic than the inset edge pieces.",
+    "palette": "Warm rose-gold copper, softened peach highlights, muted salmon shadows, and a few brighter brass-gold accents on the corner hardware.",
+    "details": "The sprite shows a square magenta transparency in the center, a thin raised rim running along all four sides, and four pale corner blocks that read as clamp or band hardware. The rim should feel plated and worn, with crisp edge highlights and darker seams where the segments meet.",
+    "character": "Sturdy, polished, and slightly ornamental, like a refined storage barrel fitting from a clockwork workshop.",
+    "surface": "Use subtle hammered-metal facets and gentle tonal variation so the top feels forged rather than painted flat wood.",
+    "edge_treatment": "Make the perimeter band read as a fitted metal collar, with the corner pieces slightly brighter and more solid than the side strips."
+  },
+  "preserve": [
+    "Square 16x16 lid silhouette.",
+    "Central square opening/transparent void.",
+    "Four corner fittings and the narrow perimeter band.",
+    "Top-down orientation and barrel-top identity."
+  ],
+  "avoid": [
+    "Adding extra holes, latches, handles, or a central plug.",
+    "Turning the center into a solid disk or changing the square opening to another shape.",
+    "Introducing wood grain or plank seams."
+  ],
+  "faces": {
+    "coppermine:block/storage/gold_rose_gold_barrel_top": {
+      "part": "top face",
+      "direction": "Entire lid texture"
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "Whether the corner fittings are separate clamps or just reinforced band ends."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "d3284b6b55dfcc32984a494ccf0696fefeef0b10141b86dd98024aba150308ff",
+    "suggested_materials": [],
+    "generated": {
+      "family": "da35141abd735555f698d6fca75fff7fe2615fcd730cae3d5114a3c84e6b8473",
+      "materials": "784a9b955385827f2d6db28443e524312c2a51a3cb2d2617641d26459af831f8",
+      "identity": "ff58381b4b898196f7a551f18380a53dd6e31692327f1d9ddd0431da679e329d",
+      "art_direction": "bf8b4d46f66c8c7582834d405798b79488d1d0fa59bd9c689589aae8db2296b2",
+      "preserve": "ac888e1b46c1f80902cda5eee8e2ba554f8851e1b3b04762892054f5d4c6ca9a",
+      "avoid": "c75ebfe8020c6cf37ed1d44e13ef9c3d098ae1591f742933c4fd7644c3e38054",
+      "faces": "04715f33e13cbe7278ea1fd96e7f107b8eafdae22d715f0ea89f7c53151300bf",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "84b7a41417488a0e92d6cfcec90a64b94ba915f82654ece5f7c6a6a8bcb1369a"
+    }
+  }
+}

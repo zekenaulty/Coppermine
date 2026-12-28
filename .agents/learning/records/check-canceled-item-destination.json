@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "id": "check-canceled-item-destination",
+  "scope": "coppermine",
+  "kind": "practice",
+  "status": "accepted",
+  "recorded_on": "2026-12-27",
+  "title": "Check both veto and redirected delivery before retrying a drop",
+  "trigger": "Minecraft NeoForge break event, item spawn, canceled EntityJoinLevelEvent, mining, stage custody, upgrade refunds, duplicate inventory",
+  "guidance": "In a disposable fixture, compare ordinary pickup, a veto before removal, a canceled stage join and a redirected grant followed by the same join veto. Scope the listener to the exact host, item and level, then unregister it in finally. Check both inventories and cursors, host and nearby entities, plus replay of any pending return. Two identical failed joins can leave different recipients. Hold an uncertain exchange until independent evidence identifies its outcome. A blind refund can duplicate the redirected grant.",
+  "evidence": [
+    {
+      "kind": "offline_test",
+      "reference": "docs/evidence/conduit-custody-638/README.md",
+      "revision": "a0191ba1",
+      "note": "Disposable GameTests with injected cancellation and redirection. The detached interruption model covers a separate writer."
+    },
+    {
+      "kind": "source_review",
+      "reference": "coppermine/src/main/java/dev/zythis/coppermine/ConduitHardware.java",
+      "revision": "a0191ba1",
+      "note": "The block releases stage stacks through Block.popResource without a delivery receipt."
+    }
+  ],
+  "recheck": "Repeat after a change to removal order, drop capture, item join semantics, the stage component or durable custody records. Recheck the particular destination and allowed drop rules for each investigation.",
+  "tags": [
+    "custody",
+    "inventory",
+    "drop",
+    "refund",
+    "neoforge",
+    "conduit",
+    "recovery",
+    "spawn"
+  ]
+}
