@@ -1,0 +1,20 @@
+Running test batch 'partner681:0' (1 tests)...
+PARTNER681 Block{coppermine:copperline_conduit} create=false piston=false
+PARTNER681 Block{coppermine:remote_conduit} create=true piston=false
+PARTNER681 Block{coppermine:insulated_thermal_cell} create=false piston=false
+PARTNER681 Block{coppermine:reinforced_thermal_cell} create=true piston=false
+PARTNER681 fresh target=false live=false simulatedFE=0
+PARTNER681 select=13828265, -58, 9031231 message=Unpaired. Crouch-use another free end to link.
+PARTNER681 select=13828268, -58, 9031231 message=Linked to 13828265, -58, 9031231
+PARTNER681 linked target=true live=true simulatedFE=200
+PARTNER681 removed target=true live=false simulatedFE=0
+PARTNER681 select=13828265, -58, 9031231 message=Unpaired. Crouch-use another free end to link.
+PARTNER681 select=13828265, -58, 9031231 message=Selection cleared.
+PARTNER681 replaced target=true live=false simulatedFE=0
+PARTNER681 select=13828265, -58, 9031231 message=Unpaired. Crouch-use another free end to link.
+PARTNER681 select=13828268, -58, 9031231 message=Linked to 13828265, -58, 9031231
+PARTNER681 relinked target=true live=true simulatedFE=200
+PARTNER681 select=13828268, -58, 9031231 message=Paired with 13828265, -58, 9031231. Select that end to unlink.
+PARTNER681 select=13828265, -58, 9031231 message=Pair disconnected.
+PARTNER681 unlinked target=false live=false simulatedFE=0
+All 1 required tests passed :)
