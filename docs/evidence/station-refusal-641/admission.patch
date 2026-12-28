@@ -1,0 +1,244 @@
+--- a/coppermine/src/testmod/java/dev/zythis/coppermine/StationUpgradeOrderGameTests.java
++++ b/coppermine/src/testmod/java/dev/zythis/coppermine/StationUpgradeOrderGameTests.java
+@@ -4,2 +4,3 @@
+ import dev.zythis.coppermine.StationUpgradeOrder.*;
++import dev.zythis.coppermine.StationUpgradeGameTests.Desk;
+ import io.netty.buffer.Unpooled;
+@@ -71,3 +72,6 @@
+
+-        Order(GameTestHelper h) {
++        final String label;
++        Order(GameTestHelper h) { this(h, names.getOrDefault(h, "base" + h.getTick())); }
++        Order(GameTestHelper h, String label) {
++            this.label = label;
+             r = new Rig(h);
+@@ -85,3 +89,3 @@
+             var request = order.request(desk.menu.containerId, operation, token, mask, false);
+-            return order.accept(desk.player, desk.menu, request, desk::tracked);
++            return observe(r, desk, request, label);
+         }
+@@ -243,2 +247,224 @@
+     }
++
++    // Isolated testmod observer. No writes to the order, the clocks or the admission budget.
++    private static Object peek(Class<?> type, Object owner, String name) {
++        try {
++            var field = type.getDeclaredField(name);
++            field.setAccessible(true);
++            return field.get(owner);
++        } catch (ReflectiveOperationException e) {
++            throw new AssertionError(e);
++        }
++    }
++
++    private record Snapshot(long next, int used, long held, int quoted, boolean running, String stock) {}
++
++    private static Snapshot snapshot(Rig r, Desk actor, long token) {
++        var server = r.h.getLevel().getServer();
++        var tick = server.getTickCount();
++        var map = (java.util.Map<?, ?>)peek(StationUpgradeOrder.class, null, "BUDGETS");
++        var budget = (Budget)map.get(server);
++        int used = budget == null || (int)peek(Budget.class, budget, "tick") != tick
++                ? 0 : (int)peek(Budget.class, budget, "used");
++        long held = budget == null ? 0 : ((java.util.List<?>)peek(Budget.class, budget, "reservations"))
++                .stream().filter(slot -> ((StationUpgradeOrder.Slot)slot).held(tick)).count();
++        long next = (long)peek(StationUpgradeOrder.class, actor.menu.order, "nextAction");
++        int fitted = java.util.stream.Stream.of(r.lower, r.upper)
++                .flatMap(node -> node.hardware().installed().stream()).mapToInt(ConduitHardware.Installation::count).sum();
++        var near = new net.minecraft.world.phys.AABB(r.lower.getBlockPos()).inflate(2);
++        int loose = r.h.getLevel().getEntitiesOfClass(net.minecraft.world.entity.item.ItemEntity.class, near)
++                .stream().filter(e -> e.isAlive() && e.getItem().is(WaterMillContent.gearStage()))
++                .mapToInt(e -> e.getItem().getCount()).sum();
++        r.h.assertTrue(actor.player.containerMenu.getCarried().isEmpty()
++                && actor.player.inventoryMenu.getCarried().isEmpty(), "unexpected cursor");
++        return new Snapshot(next, used, held, actor.upgrades.quoted(token), actor.upgrades.running(),
++                actor.balance() + "/" + fitted + "/" + loose);
++    }
++
++    private static Report observe(Rig r, Desk actor, Request req, String label) {
++        var level = r.h.getLevel();
++        long world = level.getGameTime();
++        int server = level.getServer().getTickCount();
++        var before = snapshot(r, actor, req.token());
++        var result = actor.menu.order.accept(actor.player, actor.menu, req, actor::tracked);
++        var after = snapshot(r, actor, req.token());
++        boolean checked = after.used == before.used + 1;
++        String gate = checked ? before.used >= 2 ? "reads"
++                : req.operation() == CONFIRM && before.held >= 4 ? "slots" : "in"
++                : !before.running && req.operation() != STOP && world < before.next
++                && (result == null || result.state() == BUSY) ? "menu" : "bypass";
++        r.h.assertTrue(before.stock.equals(after.stock) && world == level.getGameTime()
++                && server == level.getServer().getTickCount() && !StationUpgradeOrder.enabled(), "accept mutated stock or time");
++        System.out.println("Q641 " + label + " " + r.h.getTick() + " " + world + " " + server
++                + " " + req.operation() + " " + req.serial() + " " + req.mask()
++                + " " + before.next + "/" + after.next + " " + before.used + "/" + after.used
++                + " " + before.held + "/" + after.held + " " + before.quoted + "/" + after.quoted
++                + " " + gate + " " + (result == null ? "-" : result.state())
++                + " " + (result == null ? "-" : result.completed()) + " " + after.running + " " + after.stock);
++        return result;
++    }
++
++    private static void peer(Order target, Desk other, String label, State expected) {
++        var r = target.r;
++        var order = other.menu.order;
++        var request = order.request(other.menu.containerId, SURVEY, other.read(0, -1).cursor(), 0, false);
++        var result = observe(r, other, request, label);
++        r.h.assertTrue(result != null && result.state() == expected && other.balance() == 1
++                && (expected != LIST || result.available() == 1), "viewer admission");
++    }
++
++    private static void finish(Order o, String mode) {
++        var r = o.r;
++        var h = r.h;
++        boolean reverse = mode.equals("reverse");
++        int count = mode.equals("one") ? 1 : mode.equals("two") || reverse ? 2 : 0;
++        var peers = new java.util.ArrayList<Desk>();
++        for (int i = 0; i < count; i++) {
++            var d = r.line.east();
++            h.assertTrue(!d.player.getUUID().equals(r.desk.player.getUUID())
++                    && peers.stream().noneMatch(p -> p.player.getUUID().equals(d.player.getUUID()))
++                    && !d.menu.pos().equals(r.desk.menu.pos()) && d.balance() == 1, "competing actor");
++            peers.add(d);
++            if (!reverse) peer(o, d, mode + (i+1), LIST);
++        }
++        boolean blocked = mode.equals("same") || mode.equals("two");
++        if (blocked) {
++            var result = o.send(CONFIRM, o.quote.token(), 0);
++            h.assertTrue(result.state() == BUSY && result.serial() == 8 && result.completed() == 0
++                    && !r.batch.running() && r.batch.quoted(o.quote.token()) == 0, "expected discard");
++        } else {
++            o.start();
++            if (reverse) {
++                peer(o, peers.get(0), "reverse1", LIST);
++                peer(o, peers.get(1), "reverse2", BUSY);
++            }
++        }
++        r.check(0, 0, 0, 3);
++        r.desk.menu.broadcastChanges();
++        r.desk.menu.broadcastChanges();
++        int fitted = blocked ? 0 : 1;
++        r.check(fitted, 0, 0, 3 - fitted);
++        var s = snapshot(r, r.desk, o.quote.token());
++        h.assertTrue(s.stock.equals((3 - fitted) + "/" + fitted + "/0") && s.running == !blocked
++                && peers.stream().allMatch(p -> p.balance() == 1 && !p.upgrades.running()), "post-broadcast stock");
++        System.out.println("Z641 " + mode + " " + h.getTick() + " " + h.getLevel().getGameTime()
++                + " " + h.getLevel().getServer().getTickCount() + " " + s.stock + " " + count + " " + s.running);
++        Runnable close = () -> {
++            if (blocked) {
++                var replay = o.send(CONFIRM, o.quote.token(), 0);
++                h.assertTrue(replay.state() == STALE && replay.serial() == 8 && !r.batch.running(), "replayed a refusal");
++                r.check(0, 0, 0, 3);
++            }
++            for (var p : peers) p.menu.removed(p.player);
++            r.desk.menu.removed(r.desk.player);
++            h.assertTrue(!r.batch.running(), "unclosed order");
++            h.succeed();
++        };
++        if (blocked) h.runAfterDelay(1, close);
++        else close.run();
++    }
++
++    @GameTest(template = "test_room", batch = "clock641_same")
++    public static void admission641same(GameTestHelper h) { control(h, "same"); }
++
++    @GameTest(template = "test_room", batch = "clock641_next")
++    public static void admission641next(GameTestHelper h) { control(h, "next"); }
++
++    @GameTest(template = "test_room", batch = "clock641_one")
++    public static void admission641one(GameTestHelper h) { control(h, "one"); }
++
++    @GameTest(template = "test_room", batch = "clock641_two")
++    public static void admission641two(GameTestHelper h) { control(h, "two"); }
++
++    @GameTest(template = "test_room", batch = "clock641_reverse")
++    public static void admission641reverse(GameTestHelper h) { control(h, "reverse"); }
++
++    private static void control(GameTestHelper h, String mode) {
++        var budget = new Budget();
++        var batch = new StationUpgradeBatch();
++        h.assertTrue(budget.admit(11, true) && budget.admit(11, true) && !budget.admit(11, false),
++                "server read allowance");
++        // Four preceding orders all completed on tick 12 before either new confirmation.
++        for (int i = 0; i < 4; i++) budget.reserve(batch).spent = 12;
++        h.assertTrue(!budget.admit(12, true) && !budget.admit(12, true) && budget.admit(13, true),
++                "reused a slot on the tick of its final exchange");
++        h.runAfterDelay(7, () -> {
++            var o = new Order(h, mode);
++            var fast = o.send(INSTALL, o.list.token(), 7);
++            h.assertTrue(fast != null && fast.state() == BUSY
++                    && o.send(INSTALL, o.list.token(), 7) == null, "same-tick refusal missing or unbounded");
++            h.runAfterDelay(1, () -> h.assertTrue(o.send(INSTALL, o.list.token(), 8).state() == STALE,
++                    "selected a missing row"));
++            h.runAfterDelay(2, () -> {
++                o.preview();
++                var result = o.send(CONFIRM, o.quote.token(), 0);
++                h.assertTrue(result != null && result.state() == BUSY, "same-tick confirmation unanswered");
++            });
++            h.runAfterDelay(3, () -> {
++                h.assertTrue(o.send(CONFIRM, o.quote.token(), 0).state() == STALE, "busy payment replayed");
++                o.r.check(0, 0, 0, 3);
++            });
++            h.runAfterDelay(4, o::preview);
++            h.runAfterDelay(5, () -> {
++                h.assertTrue(o.send(CONFIRM, o.quote.token(), 1).state() == STALE, "mask on confirmation accepted");
++                o.r.check(0, 0, 0, 3);
++                if (mode.equals("same")) finish(o, mode);
++            });
++            if (!mode.equals("same")) h.runAfterDelay(6, () -> finish(o, mode));
++        });
++    }
++
++    // Start three intact existing test bodies on distinct rigs, in observed callback order.
++    // Shift only the fixture start, never server clocks or internal test schedules.
++    private static final java.util.Map<GameTestHelper, String> names = new java.util.WeakHashMap<>();
++
++    private static final class Group {
++        private int ready;
++        private long barrier;
++        private int seen;
++
++        void enter(GameTestHelper h, boolean skew) {
++            if (++ready == 3) barrier = h.getLevel().getGameTime() + 3;
++            h.runAfterDelay(1, () -> waitForAll(h, skew));
++        }
++
++        private void waitForAll(GameTestHelper h, boolean skew) {
++            long now = h.getLevel().getGameTime();
++            if (ready != 3 || now < barrier) {
++                h.runAfterDelay(1, () -> waitForAll(h, skew));
++                return;
++            }
++            h.assertTrue(now == barrier, "missed barrier");
++            int actor = ++seen;
++            int offset = !skew || actor == 1 ? 0 : actor == 2 ? 1 : 3;
++            h.runAfterDelay(1 + offset, () -> {
++                h.assertTrue(h.getLevel().getGameTime() == barrier + 1 + offset, "missed fixture start");
++                System.out.println("S641 " + (skew ? "skew" : "aligned") + " " + actor + " " + h.getTick()
++                        + " " + h.getLevel().getGameTime() + " " + h.getLevel().getServer().getTickCount());
++                names.put(h, (skew ? "skew" : "aligned") + actor);
++                switch (actor) {
++                    case 1 -> stopIsBoundToTheConfirmedQuoteAndReportsUnspentRows(h);
++                    case 2 -> aLongReadDoesNotExtendAPaymentOrChangeTheSelection(h);
++                    case 3 -> invalidMasksAndExcessRequestsCannotConsumeAnOrder(h);
++                    default -> throw new AssertionError("unexpected participant");
++                }
++            });
++        }
++    }
++
++    private static final Group aligned = new Group();
++    @GameTest(template = "test_room", batch = "siblings641_aligned", timeoutTicks = 320)
++    public static void order641aligned1(GameTestHelper h) { aligned.enter(h, false); }
++    @GameTest(template = "test_room", batch = "siblings641_aligned", timeoutTicks = 320)
++    public static void order641aligned2(GameTestHelper h) { aligned.enter(h, false); }
++    @GameTest(template = "test_room", batch = "siblings641_aligned", timeoutTicks = 320)
++    public static void order641aligned3(GameTestHelper h) { aligned.enter(h, false); }
++
++    private static final Group skew = new Group();
++    @GameTest(template = "test_room", batch = "siblings641_skew", timeoutTicks = 320)
++    public static void order641skew1(GameTestHelper h) { skew.enter(h, true); }
++    @GameTest(template = "test_room", batch = "siblings641_skew", timeoutTicks = 320)
++    public static void order641skew2(GameTestHelper h) { skew.enter(h, true); }
++    @GameTest(template = "test_room", batch = "siblings641_skew", timeoutTicks = 320)
++    public static void order641skew3(GameTestHelper h) { skew.enter(h, true); }
+ }
