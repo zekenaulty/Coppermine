@@ -15,6 +15,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from rcon import Rcon, properties  # noqa: E402
 import ui  # noqa: E402
+from recovery_stop import stop_and_verify  # noqa: E402
 import world_files  # noqa: E402
 from belt_reach import press, use  # noqa: E402
 from industrial_capacity import number  # noqa: E402
@@ -271,8 +272,7 @@ class Room:
     def stop(self):
         self.s.disconnect()
         self.wait("logout", lambda: self.cmd("list").startswith("There are 0 "))
-        require("Saved the game" in self.cmd("save-all flush"), "save failed")
-        self.r.stop()
+        stop_and_verify(SERVER, self.r)
         self.saved()
 
     def saved(self):

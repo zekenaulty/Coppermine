@@ -12,6 +12,8 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import ui  # noqa: E402
+from recovery_save import read_live  # noqa: E402
+from recovery_stop import stop_and_verify  # noqa: E402
 import world_files  # noqa: E402
 from rcon import Rcon, properties  # noqa: E402
 
@@ -102,10 +104,10 @@ def run(phase, evidence):
                 time.sleep(1)
             else:
                 raise RuntimeError("player still present")
-        require("Saved the game" in cmd("save-all flush"), "flush failed")
-        if stop:
-            r.stop()
-        record = read_save(world, step)
+            stop_and_verify(SERVER, r)
+            record = read_save(world, step)
+        else:
+            record = read_live(world, cmd, [s], lambda: read_save(world, step))
         with (evidence / f"{step}.json").open("x", encoding="utf-8") as out:
             json.dump(record, out, indent=2)
         check(record)
