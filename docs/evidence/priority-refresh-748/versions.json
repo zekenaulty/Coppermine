@@ -1,0 +1,26 @@
+{
+ "action": "06514b6b0a5b",
+ "game_time_after": null,
+ "game_time_before": null,
+ "image": "versions.png",
+ "screen": {
+  "class": "net.neoforged.neoforge.client.gui.ModMismatchDisconnectedScreen",
+  "height": 240,
+  "present": true,
+  "title": "Connection Lost",
+  "width": 320
+ },
+ "step": "versions",
+ "wall": "2026-12-28T05:04:14",
+ "window": {
+  "active": true,
+  "fullscreen": false,
+  "gui_height": 240,
+  "gui_scale": 3.0,
+  "gui_width": 320,
+  "height": 720,
+  "screen_height": 720,
+  "screen_width": 960,
+  "width": 960
+ }
+}

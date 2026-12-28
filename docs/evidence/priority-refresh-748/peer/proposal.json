@@ -1,0 +1,26 @@
+{
+ "action": "3bb109c1e3d1",
+ "game_time_after": 5008,
+ "game_time_before": 4997,
+ "image": "proposal.png",
+ "screen": {
+  "class": "dev.zythis.coppermine.client.StationExplorerScreen",
+  "height": 240,
+  "present": true,
+  "title": "Conduit explorer",
+  "width": 320
+ },
+ "step": "proposal",
+ "wall": "2026-12-28T05:07:16",
+ "window": {
+  "active": true,
+  "fullscreen": false,
+  "gui_height": 240,
+  "gui_scale": 3.0,
+  "gui_width": 320,
+  "height": 720,
+  "screen_height": 720,
+  "screen_width": 960,
+  "width": 960
+ }
+}

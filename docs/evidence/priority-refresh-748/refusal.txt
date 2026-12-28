@@ -1,0 +1,4 @@
+[05:04:13] [Render thread/WARN] [ne.ne.ne.cl.gu.ModMismatchDisconnectedScreen/]: Channel [coppermine:station_channel] failed to connect: Channel of mod "Coppermine" failed to connect: The client wants the payload to be version: 2, but the server wants it to be version: 3!
+[05:04:13] [Render thread/WARN] [ne.ne.ne.cl.gu.ModMismatchDisconnectedScreen/]: Channel [coppermine:station_scene] failed to connect: Channel of mod "Coppermine" failed to connect: The client wants the payload to be version: 4, but the server wants it to be version: 5!
+There are 0 of a max of 4 players online:
+ False ModMismatchDisconnectedScreen
