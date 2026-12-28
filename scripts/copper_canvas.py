@@ -1112,6 +1112,17 @@ def selected(plan, only, art=None):
     return [e for e in entries if not only or e["target"] in only or e.get("object") in only]
 
 
+def stored_resources(entries, library):
+    """Include saved frame masters even when the source strip or its timeline has since changed."""
+    for target in unit_resources(entries):
+        yield target
+        path = library.master_path(target)
+        for frame in sorted(path.parent.glob(f"{path.stem}@*.png")):
+            stem, _, number = frame.stem.rpartition("@")
+            if stem == path.stem and number.isascii() and number.isdigit() and number == f"{int(number):02d}":
+                yield f"{target}@{number}"
+
+
 def retire_rejected(plan, library, art=None, dry_run=False, plan_name=None):
     """Move the masters a plan painted from its rejected entries into history, so pack can never ship them. An
     object entry marked rejected retires every face of that object. A master painted by another plan (a repaint
@@ -1119,9 +1130,8 @@ def retire_rejected(plan, library, art=None, dry_run=False, plan_name=None):
     for entry in plan["jobs"]:
         if not entry.get("rejected"):
             continue
-        targets = [entry["target"]] if "target" in entry else \
-            [e["target"] for e in (art or Art(ART)).entries(entry["object"])]
-        for target in targets:
+        entries = [entry] if "target" in entry else (art or Art(ART)).entries(entry["object"])
+        for target in stored_resources(entries, library):
             record_path = library.master_path(target).with_suffix(".json")
             if not record_path.is_file():
                 continue

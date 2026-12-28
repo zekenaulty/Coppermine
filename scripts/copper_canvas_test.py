@@ -707,6 +707,39 @@ class LibraryTest(unittest.TestCase):
         notes = list((self.root / "history" / "create" / "block").glob("cogwheel-*-rejected.txt"))
         self.assertEqual(notes[0].read_text(encoding="utf-8"), "Rejected: cog icons\n")
 
+    def test_rejection_retires_only_the_plans_saved_frames_even_after_a_timeline_change(self):
+        texture = "minecraft:block/seagrass"
+        plan = {"jobs": [{"target": texture, "kind": "guided", "rejected": "merged blades"}]}
+        own = [texture, texture + "@00", texture + "@04", texture + "@123"]
+        other = [texture + "@01", texture + "@04_alt", texture + "_top@00"]
+        for name in own + other:
+            self.library.save_master(name, Image.new("RGB", (4, 4)),
+                                     {"plan": "retry.json" if name.endswith("@01") else "animated.json"})
+        log = io.StringIO()
+        with contextlib.redirect_stdout(log):
+            copper_canvas.retire_rejected(plan, self.library, dry_run=True, plan_name="animated.json")
+            self.assertEqual(log.getvalue().count("would retire"), len(own))
+            self.assertTrue(all(self.library.master_path(name).exists() for name in own + other))
+            copper_canvas.retire_rejected(plan, self.library, plan_name="animated.json")
+            copper_canvas.retire_rejected(plan, self.library, plan_name="animated.json")
+        self.assertFalse(any(self.library.master_path(name).exists() for name in own))
+        self.assertTrue(all(self.library.master_path(name).exists() for name in other))
+        self.assertEqual(len(list((self.root / "history").rglob("*-rejected.txt"))), len(own))
+
+    def test_rejected_object_expands_faces_and_saved_outputs_without_rejecting_the_base(self):
+        base = "minecraft:block/stone"
+        outputs = [base + "_alt", "minecraft:block/door_top", "minecraft:block/door_bottom"]
+        plan = {"jobs": [{"object": "fixture", "rejected": "wrong palette"}]}
+        art = mock.Mock()
+        art.entries.return_value = [{"target": base, "save_as": outputs[0], "kind": "tile"},
+                                    {"target": outputs[1], "kind": "door", "bottom": outputs[2]}]
+        for name in outputs + [base]:
+            self.library.save_master(name, Image.new("RGB", (4, 4)), {"plan": "old.json"})
+        with contextlib.redirect_stdout(io.StringIO()):
+            copper_canvas.retire_rejected(plan, self.library, art, plan_name="old.json")
+        self.assertTrue(self.library.master_path(base).exists())
+        self.assertFalse(any(self.library.master_path(name).exists() for name in outputs))
+
 
 class GuidesTest(unittest.TestCase):
     def test_layouts_continue_across_opposite_edges(self):
