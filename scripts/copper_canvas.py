@@ -22,6 +22,7 @@ text live in art-and-assets/copper-canvas. OPENAI_API_KEY is read from the envir
 import argparse
 import io
 import json
+import math
 import shutil
 import sys
 import threading
@@ -38,6 +39,7 @@ from art.descriptions import Art, sha
 ROOT = Path(__file__).resolve().parents[1]
 ART = ROOT / "art-and-assets/copper-canvas"
 DEFAULT_STYLE = "copper-canvas"
+REQUEST_ESTIMATE = 0.07  # USD reserved per image when checking the cumulative estimated budget
 CLIENT_JAR = Path.home() / ".gradle/caches/neoformruntime/artifacts/minecraft_1.21.1_client.jar"
 MOD_CACHE = ROOT / ".local/mod-cache/coppermine"
 COPPERMINE = ROOT / "coppermine/src/main/resources"
@@ -1173,6 +1175,23 @@ def plan_boxes(target, folder=None):
     return None
 
 
+def within_budget(spent, budget, requests=1):
+    return math.isfinite(budget) and spent + REQUEST_ESTIMATE * requests <= budget
+
+
+def repair_record(path, target, data):
+    """Check the master and its provenance together before paying for or applying a repair."""
+    try:
+        record = json.loads(path.with_suffix(".json").read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        raise SystemExit(f"{target}: missing or unreadable master record") from None
+    if (not isinstance(record, dict) or record.get("resource") != target or
+            record.get("sha256") != canvas.digest(data) or not isinstance(record.get("repairs", []), list) or
+            any(not isinstance(r, dict) or not r.get("job") for r in record.get("repairs", []))):
+        raise SystemExit(f"{target}: invalid or mismatched master record")
+    return record
+
+
 def repair(args):
     """Masked repair (art/repair.py): one request repaints only the selected texels of finished masters."""
     library, sources = canvas.Library(), Sources()
@@ -1180,45 +1199,61 @@ def repair(args):
     if not spec_path.is_file():
         spec_path = ART / "repairs" / f"{args.spec}.json"
     spec, name = repairs.load(spec_path), spec_path.stem
-    resolved = []
+    resolved, records = [], {}
     for piece in spec["pieces"]:
         target = piece["target"]
+        if target in records:
+            raise SystemExit(f"{target}: combine all repair selections for this master in one piece")
         master_path = library.master_path(target)
         if not master_path.is_file():
             raise SystemExit(f"{target} has no master to repair")
+        data = master_path.read_bytes()
+        records[target] = repair_record(master_path, target, data)
         source = sources.image(target)
         boxes = plan_boxes(target)
         mask = repairs.selection(piece, source, boxes)
         if any(piece.get(k) for k in ("texels", "rects", "faces")) and not mask.any():
             raise SystemExit(f"{target}: the selection lies only on texels the game leaves clear")
-        with Image.open(master_path) as opened:
+        with Image.open(io.BytesIO(data)) as opened:
             master = opened.copy()
+        if records[target].get("size") != list(master.size):
+            raise SystemExit(f"{target}: master dimensions disagree with its record")
         resolved.append((piece, master, source, mask, repairs.cells(piece, source, mask, boxes)))
     work, guide = repairs.sheets(resolved)
     words = spec["words"]
     job = canvas.Job(prompt=repairs.prompt(resolved, words), images=[("work sheet", canvas.png(work)),
                                                                       ("selection guide", canvas.png(guide))],
                      tags={"repair": name, "targets": [p["target"] for p in spec["pieces"]]})
-    review = library.root / "review" / "repairs" / name
-    review.mkdir(parents=True, exist_ok=True)
-    work.save(review / "work.png")
-    guide.save(review / "guide.png")
     selected = sum(int(mask.sum()) for _, _, _, mask, _ in resolved)
     cells = sum(len(c) for *_, c in resolved)
     saved = library.raw(job)
     print(f"repair {name}: {selected} texels selected over {cells} cells; job {job.name()[:12]}; "
-          + ("response saved, no request needed" if saved else "1 paid request"))
+          + ("response saved, no request needed" if saved is not None else "1 paid request needed"))
+    if args.dry_run:
+        print("dry run: no changes or requests")
+        return 0
+    review = library.root / "review" / "repairs" / name
+    review.mkdir(parents=True, exist_ok=True)
+    work.save(review / "work.png")
+    guide.save(review / "guide.png")
     print(f"work sheet and guide in {review}")
+    if args.max_requests <= 0:
+        print("prepared only: no request or change to masters")
+        return 0
     if saved is None:
-        spent, count = library.spent()
-        if args.max_requests < 1 or args.dry_run:
-            print("dry run: no request sent")
-            return 0
-        if spent >= args.budget:
-            raise SystemExit(f"the library's estimated total ${spent:.2f} has reached the budget ${args.budget:.2f}")
-    data, paid = library.paint(job)
+        spent, _ = library.spent()
+        if not within_budget(spent, args.budget):
+            raise SystemExit("the estimated request cost exceeds the available budget")
+        data, paid = library.paint(job)
+    else:
+        data, paid = saved, False
     raw = Image.open(io.BytesIO(data))
     raw.save(review / "result.png")
+    # A long request can outlive the inputs. Recheck the whole set before changing even its first master.
+    for target, record in records.items():
+        path = library.master_path(target)
+        if not path.is_file() or repair_record(path, target, path.read_bytes()) != record:
+            raise SystemExit(f"{target}: master or record changed during repair")
     slots = iter(facesheet.layout([c for *_, piece_cells in resolved for c in piece_cells])[3])
     before_after = []
     for piece, master, source, mask, piece_cells in resolved:
@@ -1226,8 +1261,7 @@ def repair(args):
         if not mask.any():
             continue
         target = piece["target"]
-        record_path = library.master_path(target).with_suffix(".json")
-        record = json.loads(record_path.read_text(encoding="utf-8"))
+        record = records[target]
         made = repairs.entry(job.name(), name, words, mask, piece_cells, piece_slots, library)
         record["repairs"] = [r for r in record.get("repairs", []) if r["job"] != job.name()] + [made]
         repaired = repairs.apply(master, raw, source, mask, piece_cells, piece_slots)
@@ -1262,9 +1296,12 @@ def paint(args):
     plan = json.loads(Path(args.plan).read_text(encoding="utf-8"))
     words = style(plan.get("style", DEFAULT_STYLE), art)
     plan_name = Path(args.plan).name
-    if not args.dry_run:  # a dry run writes nothing
+    dry_run = args.dry_run or args.max_requests <= 0
+    trial = args.out is not None
+    if not dry_run and not trial:
         register_derived(plan, library)
-    retire_rejected(plan, library, art, dry_run=args.dry_run, plan_name=plan_name)
+    if not trial:
+        retire_rejected(plan, library, art, dry_run=dry_run, plan_name=plan_name)
     spent, count = library.spent()
     print(f"Library {library.root}: {count} paid requests so far, about ${spent:.2f}")
     # Waves: a texture whose style anchor is painted in this run waits for it, so its request shows the new painting
@@ -1296,7 +1333,7 @@ def paint(args):
                     unchanged.append(label)
                     continue
                 if saved is not None:
-                    if args.dry_run:
+                    if dry_run:
                         print(f"saved {label} (job {job.name()[:12]})")
                     else:
                         keep(finisher(saved), job, plan_name, library, sources, words, art, "master", args.out)
@@ -1318,7 +1355,7 @@ def paint(args):
                 print(f"failed {label}: its anchor {', '.join(sorted(anchors & set(failed)))} failed in this run")
             elif anchors & (painting | later):
                 waiting.append((name, group))
-                if args.dry_run:
+                if dry_run:
                     print(f"would paint {label} after its anchor {', '.join(sorted(anchors & (painting | later)))}")
             elif any(not library.master_path(a).is_file() for a in anchors):
                 print(f"skip {label}: an anchor has no master yet")
@@ -1327,12 +1364,12 @@ def paint(args):
         prepared += prepared_of(now)
         todo = []
         for name, group, label, job, finisher in prepared:
-            if args.dry_run:
+            if dry_run:
                 what = f"{len(job.tags['targets'])} cells" if "sheet" in job.tags else group[0]["kind"]
                 print(f"would paint {label} ({what}, {len(job.images)} images, job {job.name()[:12]})")
                 continue
             todo.append((label, job, finisher))
-        if args.dry_run:
+        if dry_run:
             break
         if not prepared and waiting and len(waiting) == len(remaining):
             for name, group in waiting:  # every texture left waits on another left: anchors that name each other
@@ -1344,7 +1381,7 @@ def paint(args):
                 print(f"stop: --max-requests {args.max_requests} reached before {label}")
                 waiting = []
                 break
-            if spent + 0.07 * (len(allowed) + 1) > args.budget:
+            if not within_budget(spent, args.budget, len(allowed) + 1):
                 print(f"stop: --budget ${args.budget:.2f} would be passed before {label}")
                 waiting = []
                 break
@@ -3419,8 +3456,10 @@ def zip_pack(folder, target):
     """The pack folder as a resource-pack ZIP (pack.mcmeta at its root), written beside TARGET and moved into place
     only when complete, so a game watching the folder never reads half a file."""
     folder, target = Path(folder), Path(target)
-    target.parent.mkdir(parents=True, exist_ok=True)
     partial = target.with_name(target.name + ".partial")
+    if any(path.resolve().is_relative_to(folder.resolve()) for path in (target, partial)):
+        raise ValueError("the ZIP and its temporary file must be outside the pack folder")
+    target.parent.mkdir(parents=True, exist_ok=True)
     with zipfile.ZipFile(partial, "w", zipfile.ZIP_DEFLATED) as archive:
         for path in sorted(folder.rglob("*")):
             if path.is_file():
@@ -3662,7 +3701,7 @@ def main(argv=None):
     p = sub.add_parser("paint")
     p.add_argument("plan")
     p.add_argument("--only", nargs="+")
-    p.add_argument("--max-requests", type=int, default=1)
+    p.add_argument("--max-requests", type=int, default=1, help="maximum image requests (default 1, 0 previews only)")
     p.add_argument("--budget", type=float, default=5.0, help="stop before the library's estimated total passes this")
     p.add_argument("--dry-run", action="store_true")
     p.add_argument("--workers", type=int, default=1, help="requests to run side by side")

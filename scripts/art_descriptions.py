@@ -256,14 +256,21 @@ def call(model, prompt, images, schema_, key, timeout=(15, 300)):
         for _, data in images]
     body = {"model": model, "input": [{"role": "user", "content": content}],
             "text": {"format": {"type": "json_schema", "name": "art_description", "strict": True, "schema": schema_}}}
-    response = requests.post("https://api.openai.com/v1/responses", json=body, timeout=timeout, allow_redirects=False,
-                             headers={"Authorization": "Bearer " + key})
+    try:
+        response = requests.post("https://api.openai.com/v1/responses", json=body, timeout=timeout, allow_redirects=False,
+                                 headers={"Authorization": "Bearer " + key})
+    except requests.RequestException as exc:
+        raise RuntimeError(f"Responses request interrupted ({type(exc).__name__}), outcome unknown") from None
     if response.status_code != 200:
-        raise RuntimeError(f"Responses API returned {response.status_code}: {response.text[:300]}")
+        raise RuntimeError(f"Responses API returned HTTP {response.status_code}")
     data = response.json()
-    text = next(part["text"] for item in data["output"] if item.get("type") == "message"
-                for part in item["content"] if part.get("type") == "output_text")
-    return json.loads(text), data.get("usage", {})
+    try:
+        text = next(part["text"] for item in data["output"] if item.get("type") == "message"
+                    for part in item["content"] if part.get("type") == "output_text")
+        result = json.loads(text)
+    except (AttributeError, KeyError, TypeError, ValueError, StopIteration):
+        result = None  # Even an unusable answer can have billable usage.
+    return result, data.get("usage") or {}
 
 
 def cost(model, usage):
@@ -318,13 +325,13 @@ def generate(args, art=None, sources=None, library=None, caller=call):
     targets = list(args.target or []) + objects_in_plans(args.plan or [])
     if not targets:
         targets = objects_in_plans(sorted((art.root / "plans").glob("*.json")))
-    todo = [t for t in targets if args.refresh or art.record(t) is None]
+    todo = [t for t in dict.fromkeys(targets) if args.refresh or art.record(t) is None]
     for target in targets:
         if target not in todo:
             print(f"have {target}")
     missing = [t for t in todo if art.record(t) is None]
     print(f"{len(missing)} missing record(s){': ' + ', '.join(missing) if missing else ''}")
-    if args.dry_run or not todo:
+    if args.dry_run or args.max_calls <= 0 or not todo:
         rate_in, rate_out = RATES.get(args.model, (0, 0))
         print(f"would make {len(todo)} text request(s) to {args.model}, about "
               f"${len(todo) * (ESTIMATE[0] * rate_in + ESTIMATE[1] * rate_out):.2f}")
@@ -337,14 +344,18 @@ def generate(args, art=None, sources=None, library=None, caller=call):
     lock = threading.Lock()
 
     def describe(target):
+        nonlocal made
         request = gather(target, sources, art, library, args.style)
         out, usage = caller(args.model, request["prompt"], request["images"], request["schema"], key)
         row = {"time": time.strftime("%Y-%m-%dT%H:%M:%S"), "kind": "text", "model": args.model,
                "usage": usage, "usd": round(cost(args.model, usage), 5), "tags": {"describe": target}}
-        record = to_record(target, out, request, art, args.model, args.style, request["inputs"]["name"])
         with lock:
             with (library.root / "ledger.jsonl").open("a", encoding="utf-8") as ledger:
                 ledger.write(json.dumps(row, sort_keys=True) + "\n")
+            made += 1
+            if not isinstance(out, dict):
+                raise ValueError("No usable description in the response. Check the receipt before continuing.")
+            record = to_record(target, out, request, art, args.model, args.style, request["inputs"]["name"])
             path = art.record_path(target)
             path.parent.mkdir(parents=True, exist_ok=True)
             if path.is_file():
@@ -367,7 +378,6 @@ def generate(args, art=None, sources=None, library=None, caller=call):
             target = futures[future]
             try:
                 future.result()
-                made += 1
             except Exception as exc:  # one failure never stops the others; a rerun resumes with what is missing
                 failed.append(target)
                 print(f"failed {target}: {type(exc).__name__}: {exc}", flush=True)
@@ -480,7 +490,7 @@ def main(argv=None):
     p.add_argument("--missing", action="store_true", help="the default: only objects with no record")
     p.add_argument("--refresh", action="store_true", help="propose a new record beside an existing one")
     p.add_argument("--dry-run", action="store_true")
-    p.add_argument("--max-calls", type=int, default=5)
+    p.add_argument("--max-calls", type=int, default=1, help="maximum text requests (default 1, 0 previews only)")
     p.add_argument("--workers", type=int, default=1, help="requests to run side by side")
     p.add_argument("--model", default=MODEL)
     p.add_argument("--style", default=DEFAULT_STYLE)

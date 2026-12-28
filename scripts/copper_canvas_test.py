@@ -508,33 +508,73 @@ class LibraryTest(unittest.TestCase):
         with self.assertRaisesRegex(RuntimeError, "no request allowed"):
             self.library.paint(canvas.Job(prompt="dirt"), allow=False)
 
-    def test_a_safety_refusal_is_retried_unchanged_and_each_attempt_recorded(self):
-        refused = canvas.RefusedError({"http_status": 400, "error": "Your request was rejected by the safety system. "
-                                                                    "safety_violations=[illicit]."})
-        ok = (b"raw-png", {"http_status": 200, "usage": {"output_tokens": 100}})
-        with mock.patch.object(canvas, "request", side_effect=[refused, ok]) as request:
-            data, paid = self.library.paint(self.job, key="k")
-        self.assertEqual((data, paid, request.call_count), (b"raw-png", True, 2))
+    def test_a_refusal_stops_after_one_request_and_never_logs_provider_text(self):
+        refused = canvas.RefusedError({"http_status": 400, "error": "safety system: private detail",
+                                       "error_code": "moderation_blocked"})
+        with mock.patch.object(canvas, "request", side_effect=refused) as request:
+            with self.assertRaises(canvas.RefusedError) as raised:
+                self.library.paint(self.job, key="dummy")
+            request.assert_called_once()
         folder = self.library.folder(self.job)
-        self.assertTrue((folder / "refused-1.json").is_file())
         self.assertFalse((folder / "pending").exists())
-        rows = [json.loads(l) for l in (self.root / "ledger.jsonl").read_text(encoding="utf-8").splitlines()]
-        self.assertEqual([r["usd"] for r in rows[:1]], [0.0])
-        self.assertIn("attempt 1", rows[0]["tags"]["outcome"])
-        self.assertEqual(json.loads((folder / "receipt.json").read_text())["attempts"], 2)
+        self.assertEqual(json.loads((folder / "refused-1.json").read_text()), {"http_status": 400})
+        row = json.loads((self.root / "ledger.jsonl").read_text())
+        self.assertEqual((row["usd"], row["outcome"]), (0, "refused"))
+        self.assertNotIn("private detail", str(raised.exception) + json.dumps(row))
+        self.assertEqual(self.library.spent(), (0, 0))
 
-    def test_refusals_stop_after_the_retries_and_other_errors_are_not_retried(self):
-        refused = canvas.RefusedError({"http_status": 400, "error": "Your request was rejected by the safety system."})
-        with mock.patch.object(canvas, "request", side_effect=[refused] * 5) as request:
-            with self.assertRaises(canvas.RefusedError):
-                self.library.paint(self.job, key="k")
-        self.assertEqual(request.call_count, 1 + canvas.SAFETY_RETRIES)
-        self.assertFalse((self.library.folder(self.job) / "pending").exists())
-        bad = canvas.RefusedError({"http_status": 400, "error": "Invalid size"})
-        with mock.patch.object(canvas, "request", side_effect=[bad, bad]) as request:
-            with self.assertRaises(canvas.RefusedError):
-                self.library.paint(canvas.Job(prompt="dirt"), key="k")
-        self.assertEqual(request.call_count, 1)
+    def test_separate_attempts_keep_each_receipt_and_ignore_legacy_refusals_in_paid_count(self):
+        (self.root / "ledger.jsonl").write_text('{"usd":0,"tags":{"outcome":"refused (attempt 1): old"}}\n')
+        for code in (400, 401):
+            with mock.patch.object(canvas, "request", side_effect=canvas.RefusedError({"http_status": code})):
+                with self.assertRaises(canvas.RefusedError):
+                    self.library.paint(self.job, key="dummy")
+        folder = self.library.folder(self.job)
+        self.assertEqual([json.loads((folder / f"refused-{i}.json").read_text())["http_status"]
+                          for i in (1, 2)], [400, 401])
+        self.assertEqual(self.library.spent(), (0, 0))
+
+    def test_server_error_keeps_pending_and_does_not_echo_response(self):
+        http = mock.Mock()
+        http.post.return_value.status_code = 503
+        http.post.return_value.text = "private detail"
+        with mock.patch.dict("sys.modules", requests=http):
+            with self.assertRaisesRegex(RuntimeError, "unknown") as error:
+                self.library.paint(self.job, key="dummy")
+        self.assertNotIn("private detail", str(error.exception))
+        self.assertTrue((self.library.folder(self.job) / "pending").is_file())
+        http.post.assert_called_once()
+
+    def test_paint_previews_do_not_apply_cached_responses_and_default_cap_is_one(self):
+        plan = self.root / "plan.json"
+        jobs = [{"kind": "tile", "target": f"t:block/{name}"} for name in ("a", "b", "c")]
+        plan.write_text(json.dumps({"jobs": jobs}))
+
+        def prepare(name, group, *a, **k):
+            return canvas.Job(prompt=group[0]["target"]), lambda raw: []
+
+        with mock.patch.object(canvas, "Library", return_value=self.library), \
+                mock.patch.object(copper_canvas, "Sources"), mock.patch.object(copper_canvas, "style"), \
+                mock.patch.object(copper_canvas, "frame_batches", side_effect=lambda entries, _: entries), \
+                mock.patch.object(copper_canvas, "paintable", return_value=True), \
+                mock.patch.object(copper_canvas, "prepare", side_effect=prepare), \
+                mock.patch.object(copper_canvas, "keep") as keep, \
+                mock.patch.object(self.library, "raw", side_effect=lambda j: b"cached" if j.prompt.endswith("a") else None), \
+                mock.patch.object(self.library, "paint", return_value=(b"png", True)) as request, \
+                contextlib.redirect_stdout(io.StringIO()):
+            command = ["paint", str(plan), "--workers", "4"]
+            for flags in (["--dry-run"], ["--max-requests", "0"], ["--max-requests", "-1"]):
+                self.assertEqual(copper_canvas.main(command + flags), 0)
+                request.assert_not_called()
+                keep.assert_not_called()
+            self.assertEqual(copper_canvas.main(command), 0)
+            request.assert_called_once()
+            self.assertEqual(keep.call_count, 2)
+            with mock.patch.object(copper_canvas, "register_derived") as register, \
+                    mock.patch.object(copper_canvas, "retire_rejected") as retire:
+                self.assertEqual(copper_canvas.main(command + ["--out", str(self.root / "trial")]), 0)
+                register.assert_not_called()
+                retire.assert_not_called()
 
     def test_saving_a_master_keeps_the_earlier_one(self):
         first = self.library.save_master("minecraft:block/stone", Image.new("RGB", (8, 8), "red"), {"kind": "tile"})
@@ -794,6 +834,80 @@ class OnModelTest(unittest.TestCase):
         for _, x0, y0, x1, y1 in guides.box_faces(0, 0, 2, 4, 2):
             clear.paste((200, 100, 50, 255), (x0, y0, x1, y1))
         self.assertIs(guides.on_model(clear, [("head", 0, 0, 2, 4, 2)]), clear)
+
+
+class RepairCommandTest(unittest.TestCase):
+    def setUp(self):
+        self.root = Path(tempfile.mkdtemp())
+        self.addCleanup(shutil.rmtree, self.root)
+        self.library = canvas.Library(self.root)
+        pieces = [{"target": f"t:block/{name}", "texels": [[0, 0]]} for name in ("one", "two")]
+        self.spec = self.root / "patch.json"
+        self.spec.write_text(json.dumps({"words": "blue", "pieces": pieces}))
+        self.sources = FakeSources({p["target"]: texture(16) for p in pieces})
+        self.paths = [self.library.save_master(p["target"], texture(64), {"job": "first"}) for p in pieces]
+        self.data = canvas.png(Image.new("RGB", (1024, 1024), "blue"))
+        self.send = mock.Mock(return_value=(self.data, True))
+
+    def repair(self, *flags, cached=False):
+        with mock.patch.object(canvas, "Library", return_value=self.library), \
+                mock.patch.object(copper_canvas, "Sources", return_value=self.sources), \
+                mock.patch.object(copper_canvas, "plan_boxes", return_value=None), \
+                mock.patch.object(self.library, "raw", return_value=self.data if cached else None), \
+                mock.patch.object(self.library, "paint", self.send), contextlib.redirect_stdout(io.StringIO()):
+            return copper_canvas.main(["repair", str(self.spec), *flags])
+
+    def test_preview_never_applies_a_cached_result_and_zero_only_writes_review_sheets(self):
+        before = {p: p.read_bytes() for p in (self.root / "masters").rglob("*") if p.is_file()}
+        self.assertEqual(self.repair("--dry-run", "--max-requests", "1", cached=True), 0)
+        self.assertFalse((self.root / "review").exists())
+        for flags in ([], ["--max-requests", "0"], ["--max-requests", "-1"]):
+            self.assertEqual(self.repair(*flags, cached=True), 0)
+            self.assertEqual({p: p.read_bytes() for p in before}, before)
+        self.assertEqual({p.name for p in (self.root / "review").rglob("*.png")}, {"guide.png", "work.png"})
+        self.assertEqual(self.repair("--max-requests", "1", cached=True), 0)
+        self.send.assert_not_called()
+        self.assertNotEqual(self.paths[0].read_bytes(), before[self.paths[0]])
+
+    def test_all_records_checked_before_spending_or_writing_the_first_master(self):
+        record = self.paths[1].with_suffix(".json")
+        before = self.paths[0].read_bytes()
+        valid = json.loads(record.read_text())
+        record.unlink()
+        for bad in (None, "{", "[]", json.dumps(dict(valid, sha256="stale")), json.dumps(dict(valid, repairs=[{}]))):
+            if bad is not None:
+                record.write_text(bad)
+            with self.assertRaisesRegex(SystemExit, "record"):
+                self.repair("--max-requests", "1")
+            self.send.assert_not_called()
+            self.assertEqual(self.paths[0].read_bytes(), before)
+
+    def test_one_request_for_all_masters_and_no_writes_if_a_record_changes_during_it(self):
+        before = self.paths[0].read_bytes()
+
+        def interrupt(job):
+            self.paths[1].with_suffix(".json").unlink()
+            return self.data, True
+
+        self.send.side_effect = interrupt
+        with self.assertRaisesRegex(SystemExit, "record"):
+            self.repair("--max-requests", "1")
+        self.send.assert_called_once()
+        self.assertEqual(self.paths[0].read_bytes(), before)
+
+    def test_repair_respects_remaining_estimated_budget(self):
+        for budget in ("nan", "0.01"):
+            with self.assertRaisesRegex(SystemExit, "budget"):
+                self.repair("--max-requests", "1", "--budget", budget)
+            self.send.assert_not_called()
+
+    def test_repeated_target_cannot_overwrite_its_earlier_piece(self):
+        spec = json.loads(self.spec.read_text())
+        spec["pieces"][1]["target"] = spec["pieces"][0]["target"]
+        self.spec.write_text(json.dumps(spec))
+        with self.assertRaisesRegex(SystemExit, "combine"):
+            self.repair("--max-requests", "1")
+        self.send.assert_not_called()
 
 
 class RepairTest(unittest.TestCase):
@@ -2313,6 +2427,13 @@ class TwinsTest(unittest.TestCase):
 
 
 class ZipTest(unittest.TestCase):
+    def test_nested_zip_is_refused_before_writing_any_files(self):
+        with tempfile.TemporaryDirectory() as folder:
+            pack = Path(folder)
+            with self.assertRaisesRegex(ValueError, "outside"):
+                copper_canvas.zip_pack(pack, pack / "build" / "Test.zip")
+            self.assertEqual(list(pack.iterdir()), [])
+
     def test_a_pack_zips_with_its_metadata_at_the_root(self):
         import zipfile
         with tempfile.TemporaryDirectory() as folder:

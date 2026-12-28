@@ -9,7 +9,7 @@ The library is private and lives outside Git:
     jobs/<hash>/request.json    prompt, parameters and the labelled images
     jobs/<hash>/raw.png         the response
     jobs/<hash>/receipt.json    HTTP status, request ID, token usage and the response's SHA-256
-    ledger.jsonl                one line per paid request, with its estimated cost
+    ledger.jsonl                paid requests with estimated costs, plus refusals marked separately
     masters/<ns>/<path>.png     the largest finished master of each texture, with a .json record
 
 Costs are estimates from the token counts in each receipt and the published per-token rates below. Check the
@@ -106,41 +106,25 @@ def request(job, key, timeout=(120, 420)):  # a long connect/write limit: severa
         response = requests.post("https://api.openai.com/v1/images/" + endpoint, headers=headers, timeout=timeout,
                                  allow_redirects=False, **call)
     except requests.RequestException as exc:
-        # The reason and timing help tell a dropped upload from a dropped generation; neither carries the key.
-        reason = str(exc).replace("\n", " ")[:200]
+        # Network exceptions and error bodies may echo headers, submitted content or account details.
         raise RuntimeError(f"Image request interrupted ({type(exc).__name__} after "
-                           f"{time.monotonic() - started:.0f}s: {reason}), outcome unknown") from None
+                           f"{time.monotonic() - started:.0f}s), outcome unknown") from None
     receipt = {"http_status": response.status_code, "request_id": response.headers.get("x-request-id"),
                "seconds": round(time.monotonic() - started, 1), "endpoint": endpoint}
-    if response.status_code != 200:
-        try:
-            error = response.json().get("error", {})
-            receipt["error"] = error.get("message", "")[:400]
-            receipt.update({f"error_{k}": error[k] for k in ("code", "type", "param") if error.get(k)})
-        except ValueError:
-            pass
+    if 400 <= response.status_code < 500:
         raise RefusedError(receipt)
+    if response.status_code != 200:
+        raise RuntimeError(f"Image API returned HTTP {response.status_code}, outcome unknown")
     body = response.json()
     receipt["usage"] = body.get("usage")
     return base64.b64decode(body["data"][0]["b64_json"], validate=True), receipt
 
 
 class RefusedError(RuntimeError):
-    """The API answered and refused (a 4xx or 5xx): the outcome is known, no image came back and no usage was
-    reported, unlike a dropped connection."""
+    """A rejected request. Keep only receipt metadata and stop for review."""
     def __init__(self, receipt):
-        super().__init__(f"Image API returned {receipt}")
-        self.receipt = receipt
-
-    @property
-    def safety(self):
-        return "safety system" in self.receipt.get("error", "") or self.receipt.get("error_code") == "moderation_blocked"
-
-
-# A safety refusal of the finished image is not repeatable: Lumina's identical retry of the refused shotgun passed
-# (#504, Dec 23). A refused request is sent again unchanged this many more times; a refusal of the words comes back
-# within seconds each time, and needs a description repair instead.
-SAFETY_RETRIES = 2
+        super().__init__(f"Image API refused the request (HTTP {receipt['http_status']}). Review before continuing.")
+        self.receipt = {k: receipt[k] for k in ("http_status", "request_id", "seconds", "endpoint") if k in receipt}
 
 
 _LEDGER = threading.Lock()  # paint may run requests side by side; ledger lines are written one at a time
@@ -163,7 +147,13 @@ class Library:
         if not path.is_file():
             return 0.0, 0
         rows = [json.loads(line) for line in path.read_text(encoding="utf-8").splitlines() if line.strip()]
-        return sum(row["usd"] for row in rows), len(rows)
+
+        def refused(row):
+            # Earlier libraries kept the refusal marker in tags only.
+            old = str((row.get("tags") or {}).get("outcome", "")).startswith("refused (attempt ")
+            return row["usd"] == 0 and (row.get("outcome") == "refused" or old)
+
+        return sum(row["usd"] for row in rows), sum(not refused(row) for row in rows)
 
     def paint(self, job, key=None, *, allow=True):
         """The saved response, or one new paid request when allow is true. Returns (png bytes, paid)."""
@@ -183,34 +173,36 @@ class Library:
             blob = blobs / f"{digest(data)}.png"
             if not blob.exists():
                 blob.write_bytes(data)
-        (folder / "request.json").write_bytes(encode(job.record()))
         pending = folder / "pending"
-        if pending.exists():
+        try:
+            with pending.open("x", encoding="utf-8") as marker:
+                marker.write(time.strftime("%Y-%m-%dT%H:%M:%S"))
+        except FileExistsError:
             raise RuntimeError(f"An earlier request for {folder.name[:12]} has an unknown outcome. Check usage first, "
-                               f"then delete {pending} to try again.")
-        pending.write_text(time.strftime("%Y-%m-%dT%H:%M:%S"), encoding="utf-8")
-        attempt = 0
-        while True:
-            try:
-                data, receipt = request(job, key)
-                break
-            except RefusedError as exc:
-                # Known outcome: record it at no cost (no usage came back), each attempt in its own file.
-                attempt += 1
-                (folder / f"refused-{attempt}.json").write_bytes(encode(exc.receipt))
-                (folder / "refused.json").write_bytes(encode(exc.receipt))
-                why = str(exc.receipt.get("error", exc.receipt.get("http_status")))
-                row = {"time": time.strftime("%Y-%m-%dT%H:%M:%S"), "job": folder.name, "model": job.model,
-                       "quality": job.quality, "size": job.size, "images": len(job.images), "usage": None, "usd": 0.0,
-                       "tags": dict(job.tags or {}, outcome=f"refused (attempt {attempt}): {why}")}
-                with _LEDGER, (self.root / "ledger.jsonl").open("a", encoding="utf-8") as ledger:
-                    ledger.write(json.dumps(row, sort_keys=True) + "\n")
-                if exc.safety and attempt <= SAFETY_RETRIES:
-                    continue
-                pending.unlink()  # clear the marker, so a rerun may try again
-                raise
+                               "then reconcile the pending marker.") from None
+        # A concurrent worker may have finished after our first lookup.
+        saved = self.raw(job)
+        if saved is not None:
+            pending.unlink()
+            return saved, False
+        (folder / "request.json").write_bytes(encode(job.record()))
+        try:
+            data, receipt = request(job, key)
+        except RefusedError as exc:
+            number = 1
+            while (folder / f"refused-{number}.json").exists():
+                number += 1
+            (folder / f"refused-{number}.json").write_bytes(encode(exc.receipt))
+            (folder / "refused.json").write_bytes(encode(exc.receipt))
+            row = {"time": time.strftime("%Y-%m-%dT%H:%M:%S"), "job": folder.name, "model": job.model,
+                   "quality": job.quality, "size": job.size, "images": len(job.images), "usage": None, "usd": 0.0,
+                   "outcome": "refused", "http_status": exc.receipt["http_status"], "tags": job.tags}
+            with _LEDGER, (self.root / "ledger.jsonl").open("a", encoding="utf-8") as ledger:
+                ledger.write(json.dumps(row, sort_keys=True) + "\n")
+            pending.unlink()
+            raise
         receipt["sha256"] = digest(data)
-        receipt["attempts"] = attempt + 1
+        receipt["attempts"] = 1
         (folder / "raw.png").write_bytes(data)
         (folder / "receipt.json").write_bytes(encode(receipt))
         row = {"time": time.strftime("%Y-%m-%dT%H:%M:%S"), "job": folder.name, "model": job.model,

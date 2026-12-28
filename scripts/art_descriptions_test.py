@@ -7,6 +7,7 @@ import shutil
 import tempfile
 import types
 import unittest
+from unittest import mock
 
 try:
     from PIL import Image
@@ -253,6 +254,42 @@ class DescriptionsTest(unittest.TestCase):
         code, out = self.generate(caller, target=["t:block/gate", "t:block/loam"], dry_run=True)
         self.assertEqual((code, caller.calls), (0, []))
         self.assertIn("would make 2 text request(s)", out)
+
+    def test_nonpositive_limits_make_no_call_and_default_submits_one_even_with_workers(self):
+        caller = Caller()
+        targets = ["t:block/gate", "t:block/loam"]
+        for limit in (0, -1):
+            code, _ = self.generate(caller, target=targets, max_calls=limit)
+            self.assertEqual((code, caller.calls), (0, []))
+            self.assertFalse((self.library.root / "ledger.jsonl").exists())
+        with mock.patch.object(art_descriptions, "generate") as generate:
+            art_descriptions.main(["generate", "--target", *targets, "--workers", "4"])
+        parsed = generate.call_args.args[0]
+        self.assertEqual(parsed.max_calls, 1)
+        self.run_quiet(art_descriptions.generate, parsed, self.art, self.sources, self.library, caller)
+        self.assertEqual(caller.calls, targets[:1])
+
+    def test_paid_call_is_recorded_before_local_conversion_failure(self):
+        with mock.patch.object(art_descriptions, "to_record", side_effect=ValueError("invalid record")):
+            code, out = self.generate(Caller(), target=["t:block/loam"])
+        self.assertEqual(code, 1)
+        self.assertIn("1 request(s)", out)
+        cost, count = self.library.spent()
+        self.assertGreater(cost, 0)
+        self.assertEqual(count, 1)
+        self.assertIsNone(self.art.record("t:block/loam"))
+
+    def test_http_error_omits_provider_body_and_malformed_answer_keeps_usage(self):
+        http = mock.Mock()
+        response = http.post.return_value
+        response.status_code, response.text = 401, "private detail"
+        with mock.patch.dict("sys.modules", requests=http):
+            with self.assertRaises(RuntimeError) as error:
+                art_descriptions.call("test", "", [], {}, "dummy")
+            self.assertNotIn("private detail", str(error.exception))
+            response.status_code = 200
+            response.json.return_value = {"usage": {"output_tokens": 2}, "output": []}
+            self.assertEqual(art_descriptions.call("test", "", [], {}, "dummy"), (None, {"output_tokens": 2}))
 
     def test_validation_reports_bad_references_and_double_owners(self):
         self.generate(Caller(), target=["t:block/gate", "t:block/loam"])
