@@ -91,6 +91,7 @@ public final class TieredStorageUseGameTests {
         for (var broken : new CompoundTag[]{bad, conflict}) {
             s.loadWithComponents(broken.copy(), reg);
             h.assertTrue(s.protectedStock() && s.stock() == null && s.getContainerSize() == 0
+                    && !GalleryView.readable(s)
                     && s.fit(matrix(1)) == 0 && s.refund().isEmpty()
                     && StorageUpgrade.upgrade(level, s.getBlockPos(), IRON) == StorageUpgrade.Result.FAILED
                     && level.getCapability(Capabilities.ItemHandler.BLOCK, s.getBlockPos(), Direction.UP) == null,
@@ -101,7 +102,8 @@ public final class TieredStorageUseGameTests {
                     && java.util.Objects.equals(saved.get("Items"), broken.get("Items")), "lost recovery data");
         }
         s.loadWithComponents(good, reg);
-        h.assertTrue(s.stock() != null && s.quantity(3) == 4, "clean restore failed");
+        h.assertTrue(s.stock() != null && s.quantity(3) == 4 && GalleryView.readable(s)
+                && GalleryView.inspect(s).getFirst().count() == 4, "clean restore failed");
         h.succeed();
     }
 

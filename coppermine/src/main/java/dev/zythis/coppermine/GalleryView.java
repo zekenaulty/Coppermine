@@ -34,10 +34,15 @@ public record GalleryView(UUID visit, BlockPos center, boolean ada, List<Bay> ba
         bays = List.copyOf(bays);
     }
 
+    static boolean readable(TieredStorageEntity barrel) {
+        return barrel.getLootTable() == null && barrel.slots() <= LIMIT
+                && (!barrel.protectedStock() || barrel.stock() != null);
+    }
+
     // Only run on the server thread after source validation. Direct slots avoid unpacking loot or opening a menu.
     // First occupied slot determines order. Component-bearing variants get local ordinals, never custom names.
     static List<Bay> inspect(TieredStorageEntity barrel) {
-        if (barrel.getLootTable() != null || barrel.slots() > LIMIT)
+        if (!readable(barrel))
             throw new IllegalArgumentException("Unsupported gallery source");
         var keys = new ArrayList<ItemStack>();
         var result = new ArrayList<Bay>();

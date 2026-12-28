@@ -50,6 +50,10 @@ final class TieredStorageStock {
     /** Candidate for the next in-place kit. Only the owner can publish it in place of the old store. */
     Optional<TieredStorageStock> upgrade(StorageTier next) {
         if (next == null || tier.next() != next) return Optional.empty();
+        return Optional.of(copyFor(next));
+    }
+
+    private TieredStorageStock copyFor(StorageTier next) {
         var larger = new TieredStorageStock(next);
         System.arraycopy(matrices, 0, larger.matrices, 0, matrices.length);
         larger.depth = depth;
@@ -57,7 +61,7 @@ final class TieredStorageStock {
             larger.keys[slot] = keys[slot].copy();
             larger.counts[slot] = counts[slot];
         }
-        return Optional.of(larger);
+        return larger;
     }
 
     int size() { return keys.length; }
@@ -255,6 +259,22 @@ final class TieredStorageStock {
         return simulate ? remainder(stack, offer.accepted()) : offer.commit(this, stack);
     }
 
+    /** Consecutive offers in a golem payout must see the earlier writes in the same batch. */
+    final class Deposit {
+        private final long start = revision;
+        private final TieredStorageStock staged = copyFor(tier);
+
+        ItemStack insert(ItemStack stack) { return staged.insert(stack, false); }
+        boolean current() { return revision == start; }
+
+        void publish() {
+            if (!current()) throw new IllegalStateException("Stale storage deposit");
+            if (staged.revision != 0) replaceCells(staged);
+        }
+
+        boolean changed() { return staged.revision != 0; }
+    }
+
     /** Merge only identical variants. Work is bounded by physical addresses, even for a full Industrial store. */
     void sort() {
         var order = new ArrayList<Integer>();
@@ -272,8 +292,12 @@ final class TieredStorageStock {
             }
             if (remaining > 0) sorted.add(end++, keys[source], remaining);
         }
-        System.arraycopy(sorted.keys, 0, keys, 0, size());
-        System.arraycopy(sorted.counts, 0, counts, 0, size());
+        replaceCells(sorted);
+    }
+
+    private void replaceCells(TieredStorageStock source) {
+        System.arraycopy(source.keys, 0, keys, 0, size());
+        System.arraycopy(source.counts, 0, counts, 0, size());
         revision++;
     }
 

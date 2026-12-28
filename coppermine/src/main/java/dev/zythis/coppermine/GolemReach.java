@@ -145,32 +145,45 @@ public final class GolemReach {
     public boolean putAll(List<ItemStack> stacks) {
         if (stacks.stream().allMatch(ItemStack::isEmpty)) return true;
         if (stores.stream().allMatch(Port::takeOnly)) return false;
+        return putAll(stacks, stores.stream().filter(p -> !p.takeOnly()).map(Port::handler).toList());
+    }
+
+    static boolean putAll(List<ItemStack> stacks, List<IItemHandler> receivers) {
         // Plan slot by slot, counting what earlier stacks in this same batch would already have put there.
         record Slot(IItemHandler h, int i) {}
         Map<Slot, ItemStack> planned = new HashMap<>();
         var moves = new ArrayList<Object[]>();
+        TieredStoragePort.Deposits deposits = null;
         for (var stack : stacks) {
             if (stack.isEmpty()) continue;
             int left = stack.getCount();
-            for (var p : stores) {
-                if (p.takeOnly()) continue;
-                for (int i = 0; i < p.handler().getSlots() && left > 0; i++) {
-                    var key = new Slot(p.handler(), i);
+            for (var handler : receivers) {
+                if (handler instanceof TieredStoragePort port) {
+                    if (deposits == null) deposits = new TieredStoragePort.Deposits();
+                    left = deposits.offer(port, stack.copyWithCount(left)).getCount();
+                    if (left == 0) break;
+                    continue;
+                }
+                for (int i = 0; i < handler.getSlots() && left > 0; i++) {
+                    var key = new Slot(handler, i);
                     var before = planned.get(key);
                     if (before != null && !ItemStack.isSameItemSameComponents(before, stack)) continue;
                     int already = before == null ? 0 : before.getCount();
                     var trial = stack.copyWithCount(already + left);
-                    int fits = trial.getCount() - p.handler().insertItem(i, trial, true).getCount() - already;
+                    int fits = trial.getCount() - handler.insertItem(i, trial, true).getCount() - already;
                     if (fits <= 0) continue;
                     planned.put(key, stack.copyWithCount(already + fits));
-                    moves.add(new Object[]{p.handler(), i, stack.copyWithCount(fits)});
+                    moves.add(new Object[]{handler, i, stack.copyWithCount(fits)});
                     left -= fits;
                 }
                 if (left <= 0) break;
             }
             if (left > 0) return false;
         }
+        if (deposits != null && !deposits.publish()) return false;
+        // As before, ordinary handlers must honour their simulation on the server thread.
         for (var m : moves) ((IItemHandler) m[0]).insertItem((int) m[1], (ItemStack) m[2], false);
+        if (deposits != null) deposits.notifyStores();
         return true;
     }
 

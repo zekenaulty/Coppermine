@@ -3,10 +3,16 @@ package dev.zythis.coppermine;
 import static dev.zythis.coppermine.StorageTier.COPPER;
 
 import com.simibubi.create.AllBlocks;
+import com.simibubi.create.content.kinetics.belt.BeltBlockEntity;
+import com.simibubi.create.content.kinetics.belt.item.BeltConnectorItem;
 import com.simibubi.create.content.logistics.chute.ChuteBlockEntity;
+import com.simibubi.create.content.logistics.funnel.BeltFunnelBlock;
 import com.simibubi.create.content.logistics.funnel.FunnelBlock;
 import com.simibubi.create.content.logistics.funnel.FunnelBlockEntity;
+import com.simibubi.create.foundation.blockEntity.behaviour.filtering.FilteringBehaviour;
 import com.simibubi.create.foundation.blockEntity.behaviour.inventory.InvManipulationBehaviour;
+import com.simibubi.create.foundation.item.ItemHelper.ExtractionCountMode;
+import java.util.List;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.component.DataComponents;
@@ -19,10 +25,12 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.HopperBlock;
 import net.minecraft.world.level.block.entity.HopperBlockEntity;
+import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 import net.neoforged.neoforge.items.IItemHandler;
+import net.neoforged.neoforge.items.ItemStackHandler;
 
 /** Exercise the real transfer callers against placed, fitted chests and barrels. */
 @GameTestHolder("coppermine")
@@ -124,7 +132,48 @@ public final class TieredStorageIOGameTests {
         var fresh = port(h, next, Direction.DOWN);
         h.assertTrue(ItemStack.matches(fresh.extractItem(0, 1, false), copper(1)) && next.quantity(0) == 2,
                 "new port could not reach the upgraded stock");
+        golemPayout(h);
         h.succeed();
+    }
+
+    /** Exercise the tagged-store planner directly. Do not change which blocks a golem can reach. */
+    private static void golemPayout(GameTestHelper h) {
+        var store = place(h, false);
+        fit(h, store);
+        var port = port(h, store, Direction.NORTH);
+        var pair = List.of(copper(64), copper(64));
+        var tool = new ItemStack(Items.IRON_AXE);
+        h.assertTrue(GolemReach.putAll(pair, List.of(port)) && store.quantity(0) == 128
+                && store.stock().total(copper(1)) == 128 && pair.stream().allMatch(s -> s.getCount() == 64)
+                && GolemReach.putAll(List.of(tool, tool.copy()), List.of(port)) && store.stock().total(tool) == 2,
+                "later golem outputs lost when a matching slot opened in the same batch");
+
+        var nearlyFull = lastSpace(h, true, 44, -1);
+        var top = port(h, nearlyFull, Direction.UP);
+        var below = port(h, nearlyFull, Direction.DOWN);
+        var two = List.of(copper(1), copper(1));
+        h.assertTrue(!GolemReach.putAll(two, List.of(top, below)) && nearlyFull.quantity(44) == 319,
+                "two faces sold the same remaining space twice");
+        var changed = new ItemStackHandler(1) {
+            @Override public ItemStack insertItem(int slot, ItemStack stack, boolean simulate) {
+                if (simulate) {
+                    var registries = h.getLevel().registryAccess();
+                    nearlyFull.loadWithComponents(nearlyFull.saveWithoutMetadata(registries), registries);
+                }
+                return super.insertItem(slot, stack, simulate);
+            }
+        };
+        h.assertTrue(!GolemReach.putAll(two, List.of(top, changed)) && nearlyFull.quantity(44) == 319
+                && changed.getStackInSlot(0).isEmpty() && top.getSlots() == 0,
+                "stale golem simulation paid another receiver");
+        var last = new ItemStackHandler(1);
+        last.setStackInSlot(0, copper(63));
+        var receivers = List.of(port(h, nearlyFull, Direction.UP), last);
+        h.assertTrue(!GolemReach.putAll(List.of(copper(1), copper(2)), receivers)
+                && nearlyFull.quantity(44) == 319 && last.getStackInSlot(0).getCount() == 63,
+                "refused second placement left a partial payout");
+        h.assertTrue(GolemReach.putAll(two, receivers) && nearlyFull.quantity(44) == 320
+                && ItemStack.matches(last.getStackInSlot(0), copper(64)), "mixed payout did not fill both stores");
     }
 
     private static InvManipulationBehaviour funnel(GameTestHelper h, TieredStorageEntity store) {
@@ -156,7 +205,7 @@ public final class TieredStorageIOGameTests {
         h.succeed();
     }
 
-    @GameTest(template = "test_room", batch = "tiered_matrix_io")
+    @GameTest(template = "test_room", batch = "tiered_matrix_io", timeoutTicks = 180)
     public static void matrixCreateFunnelPartialAndFullRemainders(GameTestHelper h) {
         var store = lastSpace(h, false, 44, -1);
         var input = funnel(h, store);
@@ -169,7 +218,49 @@ public final class TieredStorageIOGameTests {
         h.assertTrue(ItemStack.matches(input.simulate().insert(rest), copper(1))
                 && ItemStack.matches(input.insert(rest), copper(1)) && store.stock().total(copper(1)) == 320,
                 "full storage did not return the whole stack");
-        h.succeed();
+        // Let the running belt make the exact decision. Start with no vacancy, then open a
+        // lower-numbered cell while the two paid items are still waiting at the funnel.
+        var target = lastSpace(h, true, 44, -1);
+        var level = h.getLevel();
+        var end = target.getBlockPos().east().below();
+        var start = end.east(2);
+        var shaft = AllBlocks.SHAFT.getDefaultState().setValue(BlockStateProperties.AXIS, Direction.Axis.Z);
+        level.setBlockAndUpdate(end, shaft);
+        level.setBlockAndUpdate(start, shaft);
+        BeltConnectorItem.createBelts(level, end, start);
+        RollCrusherGameTests.motor(level, start.north(), Direction.SOUTH, 64);
+        var belt = (BeltBlockEntity) level.getBlockEntity(end);
+        level.setBlockAndUpdate(end.above(), AllBlocks.BRASS_BELT_FUNNEL.getDefaultState()
+                .setValue(BlockStateProperties.HORIZONTAL_FACING, Direction.EAST)
+                .setValue(BeltFunnelBlock.SHAPE, BeltFunnelBlock.Shape.PULLING));
+        var funnel = (FunnelBlockEntity) level.getBlockEntity(end.above());
+        var filter = funnel.getBehaviour(FilteringBehaviour.TYPE);
+        h.startSequence().thenWaitUntil(() -> h.assertTrue(belt.getSpeed() == 64
+                && belt.getMovementFacing() == Direction.WEST
+                && level.getCapability(Capabilities.ItemHandler.BLOCK, start, Direction.EAST) != null,
+                "waiting for a westbound belt"))
+            .thenExecute(() -> {
+                TableExtractionTransportGameTests.filter(filter, Items.COPPER_INGOT, 2);
+                var feed = level.getCapability(Capabilities.ItemHandler.BLOCK, start, Direction.EAST);
+                h.assertTrue(funnel.getModeToExtract() == ExtractionCountMode.EXACTLY
+                        && funnel.getAmountToExtract() == 2 && feed.insertItem(0, copper(2), false).isEmpty(),
+                        "belt did not receive an exact pair");
+            }).thenWaitUntil(() -> h.assertTrue(ItemStack.matches(
+                    level.getCapability(Capabilities.ItemHandler.BLOCK, end, Direction.UP).getStackInSlot(0), copper(2)),
+                    "waiting for the pair to reach the funnel"))
+            .thenIdle(12).thenExecute(() -> {
+                var held = level.getCapability(Capabilities.ItemHandler.BLOCK, end, Direction.UP);
+                h.assertTrue(ItemStack.matches(held.getStackInSlot(0), copper(2)) && target.quantity(44) == 319,
+                        "exact funnel paid a partial delivery");
+                var removed = port(h, target, Direction.DOWN).extractItem(0, 64, false);
+                h.assertTrue(ItemStack.matches(removed, new ItemStack(Items.STONE, 64)), "opening the vacancy");
+            }).thenWaitUntil(() -> h.assertTrue(target.quantity(44) == 320
+                    && ItemStack.matches(target.display(0), copper(1))
+                    && level.getCapability(Capabilities.ItemHandler.BLOCK, end, Direction.UP).getStackInSlot(0).isEmpty(),
+                    "exact belt did not deliver 319 + 2 across the boundary"))
+            .thenIdle(12).thenExecute(() -> h.assertTrue(target.stock().total(copper(1)) == 321
+                    && target.stock().total(new ItemStack(Items.STONE)) == 43 * 64, "replayed delivery"))
+            .thenSucceed();
     }
 
     @GameTest(template = "test_room", batch = "tiered_matrix_io", timeoutTicks = 80)
@@ -217,6 +308,31 @@ public final class TieredStorageIOGameTests {
 
     @GameTest(template = "test_room", batch = "tiered_matrix_io", timeoutTicks = 80)
     public static void matrixPrecisionLimitIncludesHiddenStock(GameTestHelper h) {
+        var source = place(h, false);
+        source.setItem(0, copper(64));
+        source.setItem(44, copper(1));
+        fit(h, source);
+        source.stock().sort();
+        var ratio = new ExtractionPolicy();
+        ratio.mode = ExtractionPolicy.Mode.RECIPE_RATIO;
+        ratio.ghosts[0] = copper(64);
+        ratio.ghosts[1] = copper(1);
+        var from = port(h, source, Direction.NORTH);
+        h.assertTrue(source.quantity(0) == 65 && source.quantity(44) == 0, "sort must consolidate the two stacks");
+        var paid = ratio.reserve(from);
+        h.assertTrue(paid.size() == 2 && ItemStack.matches(paid.getFirst(), copper(64))
+                && ItemStack.matches(paid.getLast(), copper(1)) && source.stock().total(copper(1)) == 0,
+                "ratio did not take 64 + 1 from the same sorted cell");
+        h.assertTrue(from.insertItem(0, copper(64), false).isEmpty() && ratio.reserve(from).isEmpty()
+                && source.quantity(0) == 64, "under-supplied ratio took a partial payment");
+        var tool = new ItemStack(Items.IRON_AXE);
+        ratio.ghosts[0] = tool.copyWithCount(2);
+        ratio.ghosts[1] = ItemStack.EMPTY;
+        h.assertTrue(GolemReach.putAll(List.of(tool, tool), List.of(from)), "seed paired tools");
+        var tools = ratio.reserve(from);
+        h.assertTrue(tools.size() == 2 && tools.stream().allMatch(s -> ItemStack.matches(s, tool))
+                && source.stock().total(tool) == 0, "ratio must pay two ordinary tools");
+
         var store = place(h, true);
         store.setItem(0, copper(63));
         fit(h, store);

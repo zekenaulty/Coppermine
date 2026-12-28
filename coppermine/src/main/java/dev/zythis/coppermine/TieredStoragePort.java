@@ -1,5 +1,6 @@
 package dev.zythis.coppermine;
 
+import java.util.IdentityHashMap;
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.neoforge.items.IItemHandler;
 import net.neoforged.neoforge.items.wrapper.InvWrapper;
@@ -65,6 +66,32 @@ public final class TieredStoragePort implements IItemHandler {
     private ItemStack finish(ItemStack stack, ItemStack left, boolean simulate) {
         if (!simulate && stack.getCount() != left.getCount()) storage.stockChanged();
         return left;
+    }
+
+    /** One draft per backing store, even when multiple faces return different port instances. */
+    static final class Deposits {
+        private record Entry(TieredStoragePort port, TieredStorageStock.Deposit draft) {}
+        private final IdentityHashMap<TieredStorageStock, Entry> entries = new IdentityHashMap<>();
+
+        ItemStack offer(TieredStoragePort port, ItemStack stack) {
+            if (!port.live()) return stack;
+            return entries.computeIfAbsent(port.stock, s -> new Entry(port, s.new Deposit())).draft.insert(stack);
+        }
+
+        boolean publish() {
+            for (var entry : entries.values()) {
+                if (!entry.port.live() || !entry.draft.current()) return false;
+            }
+            // No external handler calls or neighbour updates between validation and the last copy.
+            for (var entry : entries.values()) entry.draft.publish();
+            return true;
+        }
+
+        void notifyStores() {
+            for (var entry : entries.values()) {
+                if (entry.draft.changed() && entry.port.live()) entry.port.storage.stockChanged();
+            }
+        }
     }
 
     /** Match with the reader's existing predicate, then count the entire matched address. */
