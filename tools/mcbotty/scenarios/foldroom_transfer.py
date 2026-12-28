@@ -210,19 +210,26 @@ def stopped(evidence, check):
     require(receipt["tick"] >= last["tick"], "save precedes logout")
     for x in (24, 56):
         chunk = world_files.chunk(WORLD / "region", x, 24)
+        require(chunk is not None and (chunk["xPos"], chunk["zPos"]) == (x, 24), f"wrong saved chunk at {x}")
         blocks = {(b["x"], b["y"], b["z"]): b for b in chunk["block_entities"]}
+        require(len(blocks) == len(chunk["block_entities"]), f"duplicate block entity at {x}")
         counts = []
         for y, kind in RIG:
             block = blocks[x * 16 + 8, y, 392]
             items = block["Items"]
+            slots = {i["Slot"] for i in items}
+            require(len(slots) == len(items) and slots.issubset(range(5 if kind == "hopper" else 27)),
+                    f"invalid {kind} slots at {x}")
             require(block["id"] == "minecraft:" + kind and all(i["id"] == "minecraft:cobblestone"
                     and 0 < i["count"] <= 64 for i in items), f"wrong rig at {x}")
             counts.append(sum(i["count"] for i in items))
         require(sum(counts) == 1024 and counts[2] > 0, f"missing stock at {x}")
         receipt[str(x)] = counts
         entities = world_files.chunk(WORLD / "entities", x, 24)
-        require(not any(e["id"] == "minecraft:item" for e in (entities or {}).get("Entities", [])),
-                f"loose stack at {x}")
+        if entities is not None:
+            require(tuple(entities["Position"]) == (x, 24) and isinstance(entities["Entities"], list),
+                    f"wrong entity record at {x}")
+            require(not any(e["id"] == "minecraft:item" for e in entities["Entities"]), f"loose stack at {x}")
         if x == 56:
             for pos, n in ((902, 12), (903, 4)):
                 barrel = blocks[pos, -59, 392]

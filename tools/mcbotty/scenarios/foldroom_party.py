@@ -41,11 +41,25 @@ def check(v, action):
             f"unexpected party change at {phase}")
     # Record the actual land policy, even if a former member can still interact.
     require(p["editA"] == v["mayEdit"] and p["interactA"] == v["mayInteract"], "policy readings disagree")
+    events = p["changes"]
+    require([e["event"] for e in events] == ["leader"] * transfers + ["out", "in"][:changes],
+            "unexpected callback history")
+    previous = -1
+    for e, stage in zip(events, ("handover", "back", "beforekick", "lost", "restored")):
+        require(previous <= e["tick"] <= v["tick"] and e["sameClaim"] and e["ticket"] and e["ticking"],
+                "claim service interrupted in callback")
+        _, expected_a, expected_b, _, _ = STAGES[stage]
+        require(e["memberA"] == (expected_a is not None) and e["rankA"] == (expected_a or "NONE")
+                and e["rankB"] == expected_b, "rank drift in callback")
+        previous = e["tick"]
+    if action == "finishparty":
+        require(p["deliveries"] == dict(handover=0, back=0, lost=0, restored=0, fresh=4, replay=0),
+                "unexplained delivery")
     moved = 4 if phase == "done" else 0
     require(p["transferred"] == moved and v["stock"] == [16 - moved, moved], f"stock drift at {phase}")
     for x in ("24", "56"):
         rig = v[x]
-        require(rig["present"] and rig["ticking"] and rig["out"] >= 0
+        require(rig["present"] and rig["ticking"] and min(rig["top"], rig["hopper"], rig["out"]) >= 0
                 and rig["top"] + rig["hopper"] + rig["out"] == 1024, f"lost control {x} at {phase}")
 
 

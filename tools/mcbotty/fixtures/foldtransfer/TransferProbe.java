@@ -348,7 +348,7 @@ public final class TransferProbe {
         values.put("edges", edges);
         party.describe(values);
         var now = input == null ? null : inspect();
-        values.put("ready", now != null && now.member() && now.claimsAllow() && now.open()
+        if (input != null) values.put("ready", now != null && now.member() && now.claimsAllow() && now.open()
                 && consent.team().equals(now.effectiveTeam()) && consent.team().equals(now.claimTeam())
                 && now.plan().producing().contains(consent.door().binding().room()));
         return JSON.toJson(values);

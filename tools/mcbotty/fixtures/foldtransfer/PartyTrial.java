@@ -36,6 +36,7 @@ final class PartyTrial {
     private FoldRoomInput.Offer held, returning, beforeKick, delayed;
     private int transfers, teamEvents;
     private final List<Change> changes = new ArrayList<>();
+    private final Map<String, Integer> deliveries = new java.util.LinkedHashMap<>();
 
     PartyTrial(TransferProbe rig) {
         this.rig = rig;
@@ -117,10 +118,12 @@ final class PartyTrial {
     }
 
     private FoldRoomInput.Inspection inspect() {
-        if (consent == null || !service()) return null;
+        if (consent == null) return null;
+        check(service(), "interrupted service during inspection");
         var p = player(consent.writer());
         var data = claim.getTeamData();
-        if (data.getForceLoadedChunks().size() != 1 || !data.getForceLoadedChunks().contains(claim)) return null;
+        check(data.getForceLoadedChunks().size() == 1 && data.getForceLoadedChunks().contains(claim),
+                "incomplete reservation census");
         // Keep the party's sponsorship independent of which writer is trying to deliver.
         var room = consent.door().binding().room();
         var root = new Exterior(ORIGIN, Optional.of(party.getId()), true, true, List.of(room));
@@ -136,6 +139,13 @@ final class PartyTrial {
 
     private Optional<FoldRoomInput.Offer> preview(FoldRoomInput.Route route) {
         return input.preview(route, rig.barrel(FROM).getItem(0).copyWithCount(4));
+    }
+
+    private int send(String name, FoldRoomInput.Offer offer) {
+        check(!deliveries.containsKey(name), "repeated step");
+        int sent = rig.send(offer);
+        deliveries.put(name, sent);
+        return sent;
     }
 
     private void prime() {
@@ -182,12 +192,12 @@ final class PartyTrial {
             case "handover" -> {
                 expect("primed", 1, 0, b);
                 // The former leader remains an officer, a room builder and the approved writer.
-                check(rig.send(held) == 0 && preview(writer).isPresent(), "leadership vs membership");
+                check(send("handover", held) == 0 && preview(writer).isPresent(), "leadership vs membership");
                 rig.phase = "handed";
             }
             case "back" -> {
                 expect("handed", 2, 0, a);
-                check(rig.send(returning) == 0 && preview(writer).isPresent(), "offer survived leadership return");
+                check(send("back", returning) == 0 && preview(writer).isPresent(), "offer survived leadership return");
                 rig.phase = "back";
             }
             case "beforekick" -> {
@@ -200,14 +210,15 @@ final class PartyTrial {
             case "lost" -> {
                 expect("pending", 3, 1, b);
                 // Probe the still-named writer first, with independent production and room access intact.
-                check(!member(player(a)) && rig.send(beforeKick) == 0 && preview(writer).isEmpty(), "removed member");
+                check(consent == writer && !member(player(a)) && send("lost", beforeKick) == 0
+                        && preview(writer).isEmpty(), "removed member");
                 input.invalidate();
                 consent = null;
                 rig.phase = "lost";
             }
             case "restored" -> {
                 expect("lost", 3, 2, b);
-                check(member(player(a)) && rig.send(delayed) == 0 && preview(writer).isEmpty()
+                check(member(player(a)) && send("restored", delayed) == 0 && preview(writer).isEmpty()
                         && preview(replacement).isEmpty(), "rejoin restored revoked consent");
                 rig.phase = "restored";
             }
@@ -217,7 +228,7 @@ final class PartyTrial {
                 consent = replacement;
                 check(preview(writer).isEmpty(), "old route selected");
                 var fresh = preview(replacement).orElseThrow();
-                check(rig.send(fresh) == 4 && rig.send(fresh) == 0, "successor or replay");
+                check(send("fresh", fresh) == 4 && send("replay", fresh) == 0, "successor or replay");
                 rig.phase = "done";
             }
             default -> throw new IllegalArgumentException(action);
@@ -225,7 +236,8 @@ final class PartyTrial {
     }
 
     record Status(String rankA, String rankB, boolean sameClaim, boolean memberA, boolean editA, boolean interactA,
-                  int teamEvents, int transfers, int transferred, int chunkB, boolean opB, List<Change> changes) {}
+                  int teamEvents, int transfers, int transferred, int chunkB, boolean opB, List<Change> changes,
+                  Map<String, Integer> deliveries) {}
 
     void describe(Map<String, Object> status) {
         if (input == null || player(a) == null || player(b) == null || !sameClaim()) return;
@@ -233,6 +245,7 @@ final class PartyTrial {
         status.put("party", new Status(rank(a), rank(b), sameClaim(), member(player(a)),
                 data.canPlayerUse(player(a), FTBChunksProperties.BLOCK_EDIT_MODE),
                 data.canPlayerUse(player(a), FTBChunksProperties.BLOCK_INTERACT_MODE),
-                teamEvents, transfers, rig.moved, player(b).chunkPosition().x, player(b).hasPermissions(2), changes));
+                teamEvents, transfers, rig.moved, player(b).chunkPosition().x, player(b).hasPermissions(2),
+                changes, deliveries));
     }
 }
