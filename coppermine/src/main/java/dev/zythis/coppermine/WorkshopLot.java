@@ -1,0 +1,99 @@
+package dev.zythis.coppermine;
+
+import java.util.HashSet;
+import java.util.Set;
+import java.util.UUID;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.level.levelgen.structure.BoundingBox;
+
+/** Coordinates are measured right, up and forward from the clicked corner. The door stays on the street. */
+public record WorkshopLot(BlockPos ground, Direction forward, int height) {
+    public static final int WIDTH = 9, ENTRY = 2;
+    private static final String ID = "BuildingId";
+
+    static WorkshopLot of(VillageBlueprint plan, BlockPos ground, Direction forward) {
+        return plan == null || !plan.workshop() ? null : new WorkshopLot(ground, forward, plan == VillageBlueprint.MILL_HOUSE ? 16 : 6);
+    }
+
+    static VillageBlueprint family(CompoundTag ticket) {
+        return ConstructionPlan.works(ticket.getString(ticket.contains("Job") ? "Job" : "Design"));
+    }
+
+    public static WorkshopLot preview(String design, BlockPos ground, Direction forward) {
+        return of(ConstructionPlan.works(design), ground, forward);
+    }
+
+    BlockPos local(int right, int up, int depth) {
+        return ground.relative(forward.getClockWise(), right).above(up).relative(forward, depth);
+    }
+
+    public BoundingBox bounds() {
+        return BoundingBox.fromCorners(local(ENTRY - WIDTH / 2, 0, 0), local(ENTRY + WIDTH / 2, height - 1, WIDTH - 1));
+    }
+
+    /** The authored industrial templates run to the player's left and have a central street connector. */
+    BlockPos industrialOrigin() { return local(ENTRY + WIDTH / 2, 0, 0); }
+
+    static void identify(CompoundTag ticket) {
+        var plan = family(ticket);
+        if (plan != null && plan.workshop() && !ticket.hasUUID(ID)) ticket.putUUID(ID, UUID.randomUUID());
+    }
+
+    static void keepIdentity(CompoundTag previous, CompoundTag pending) {
+        if (previous.hasUUID(ID) && previous.getString("Job").equals(pending.getString("Job")))
+            pending.putUUID(ID, previous.getUUID(ID));
+    }
+
+    Set<Long> accessible(ServerPlayer player, boolean silent) {
+        var result = new HashSet<Long>();
+        var box = bounds();
+        for (var pos : BlockPos.betweenClosed(box.minX(), box.minY(), box.minZ(), box.maxX(), box.maxY(), box.maxZ())) {
+            if (!Blueprints.access(player, pos, silent)) {
+                if (!silent) Copperline.say(player, "Check building access within the violet lot, including " + height + " layers from the ground.");
+                return null;
+            }
+            result.add(pos.asLong());
+        }
+        return result;
+    }
+
+    /** Commit only at paid inspection or successful personal completion. No rewards or plot credit here. */
+    void record(ServerPlayer player, VillageBlueprint plan, CompoundTag project, String village) {
+        var ticket = project.getCompound(Blueprints.PAPER);
+        var id = ticket.hasUUID(ID) ? ticket.getUUID(ID) : UUID.randomUUID();
+        var data = new CompoundTag();
+        data.putUUID(ID, id);
+        data.putUUID("Builder", player.getUUID());
+        data.putString("Dimension", player.level().dimension().location().toString());
+        data.putString("Village", village);
+        data.putString("Family", plan.name());
+        data.putString("Branch", "manual");
+        data.putInt("Stage", 1);
+        data.putInt("LayoutVersion", 1);
+        data.putLong("Ground", ground.asLong());
+        data.putString("Facing", forward.getName());
+        data.putLong("Entrance", local(ENTRY, 0, 0).asLong());
+        data.putLong("Drive", switch (plan) {
+            case MILL_HOUSE -> local(1, 1, 2).asLong();
+            case PRESS_HOUSE -> local(2, 3, 2).asLong();
+            case MIX_HOUSE -> local(2, 2, 2).asLong();
+            default -> throw new IllegalArgumentException("No drive for " + plan);
+        });
+        data.putLong("IndustrialOrigin", industrialOrigin().asLong());
+        var box = bounds();
+        data.putLong("Min", BlockPos.asLong(box.minX(), box.minY(), box.minZ()));
+        data.putLong("Max", BlockPos.asLong(box.maxX(), box.maxY(), box.maxZ()));
+        VillageCommissions.Villages.in(player.serverLevel()).establish(id, data);
+        Copperline.say(player, "Workshop established. Its 9×9 expansion lot is reserved against other workshops and commissions.");
+    }
+
+    static boolean intersects(CompoundTag data, Set<Long> positions) {
+        var box = BoundingBox.fromCorners(BlockPos.of(data.getLong("Min")), BlockPos.of(data.getLong("Max")));
+        for (long pos : positions)
+            if (box.isInside(BlockPos.getX(pos), BlockPos.getY(pos), BlockPos.getZ(pos))) return true;
+        return false;
+    }
+}

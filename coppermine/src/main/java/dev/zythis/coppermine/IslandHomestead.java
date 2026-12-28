@@ -177,7 +177,14 @@ final class IslandHomestead {
         return x >= -8 && x <= 8 && z >= -9 && z <= 8; // shared stations and arrival court
     }
 
+    static final BlockPos BOARD = new BlockPos(1, 0, -2);
+
     void finish() {
+        var board = origin.offset(BOARD);
+        if (level.isEmptyBlock(board) && level.isEmptyBlock(board.above()))
+            level.setBlock(board, VillageBoardContent.BOARD.get().defaultBlockState()
+                .setValue(net.minecraft.world.level.block.state.properties.BlockStateProperties.HORIZONTAL_FACING,
+                    Direction.SOUTH), Block.UPDATE_CLIENTS);
         boolean village = NearbyVillageLookup.startAt(level, origin.below()) != null;
         // Corner lamps keep every planted wheat block productive after sunset without hanging over it.
         for (int x : new int[]{2, 8}) for (int z : new int[]{-3, 3}) lampPost(x, z);

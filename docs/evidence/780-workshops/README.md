@@ -1,0 +1,34 @@
+# First workshops and village noticeboards
+
+McBotty drove an isolated client at 1280 × 720 with Coppermine's mod set. The development JAR had SHA-256 `7ea70a1a6737ccfe90688acea7431cb338522746e3168ab96336326d9021b154`. This pilot predates the new quest cards and the centered expansion lots described below. The screenshots show the board, placement and operating paths. They do not attest to quest text or every seed.
+
+## Four starts
+
+The client created fresh worlds through the normal world creation screen using seed `780028`. The board, villagers and bell were generated. No commands supplied any of them. Board interaction was in Survival. Commands enabled travel, lighting, inventory setup, staging the block changes and inspecting machine output.
+
+| Start | Where the board appeared | Interaction |
+| --- | --- | --- |
+| Ocean | [Landing](oceanhome.png) at 1, 64, −2 | [Open notices](initialocean.png), [lock reason](ocean-locked.png) and [filters](ocean-filter.png) |
+| Sky | [Landing](skyhome.png) at 1, 64, −2 | [Open notices](skynotice.png), [anchor a job](sky-plan.png), [confirm cancellation](sky-confirm.png), [reopen](sky-cancel.png) |
+| Stone | [Village square](stone-board.png) at 156, 64, 0, near the bell at 158, 65, 0 | [Read the board](stone-open.png) in the village found 160 blocks away |
+| Wilds | [Plains village](wilds-board.png) at −350, 88, 724, by the bell at −348, 88, 722 | [Read a local resident's notices](wilds-open.png) |
+
+## Three hand-cranked workshops
+
+Accepted each job on Ocean's board. Used its blueprint on the ground, staged the 4×4 construction with ordinary blocks and connected Create machines, and used the in-game crank with an empty hand. The resident inspection is the existing structure check. A running demonstration is useful for teaching and testing, and is optional for these three jobs.
+
+| House | Position and test |
+| --- | --- |
+| [Milling guide](mill-guidance.png) · [built](mill-built.png) | Ground 5, 63, 11. One wheat produced two flour and seeds in the Millstone. |
+| [Pressing guide](pressguide.png) · [built](press-built.png) | The board [refused an overlap](lot-blocked.png) at 0, 63, 11 after the mill was inspected. The same sheet anchored at −7, 63, −13. The Depot held one copper sheet after pressing a copper ingot. |
+| [Mixing guide](mix-guide.png) · [built](mix-built.png) | Ground 33, 63, 26 on a founding terrace. Crank from **inside** the shelter. The first approach hit the terrace fence. After inspection, turning from the doorway mixed sand, gravel and one clay ball into two dirt. |
+
+[All three notices](three-paid.png) changed to Done with 225 total village reputation. The inspection taught each design and reserved the corresponding expansion lot. This pilot used a corner-aligned outline and 12 layers for the mill.
+
+## Independent workshops
+
+Following [#784](https://github.com/zekenaulty/Coppermine/issues/784), the [final lots](../../village-works.md#the-first-three-workshops) center the entrance and allow 16 layers for the mill. The starter structures and drives are unchanged. The `starter_workshops` GameTests cover all four orientations, paid inspection, two personal copies nine blocks apart, recovery, a save round trip and the fit of each authored mill and crusher layout. The branch independence check changes a detached record only. There is no playable upgrade action yet.
+
+## An existing specialist design
+
+In Stone, the Line Fitter's [Cobble feed ore mill](ore-full.png) used the same physical projection at 157, 63, 4. Crouch-use with an empty hand [returned the sheet](ore-recovered.png). [The board still showed the accepted contract](ore-status.png). Set aside canceled it. This trial did not attempt industrial payout.

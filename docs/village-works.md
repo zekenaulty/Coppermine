@@ -7,6 +7,9 @@ A resident's offer and a noticeboard job both issue a handheld blueprint. Keep a
 | Commission | Matching supply | Vanilla XP | Base skill marks | Village reputation / resident trust |
 | --- | --- | ---: | --- | ---: |
 | Footpath lanterns | Survey Cord | 384 | 256 Mining | 100 / 40 |
+| Milling house | 4 wheat | 448 | 320 Mining | 75 / 30 |
+| Pressing house | 2 copper ingots | 512 | 384 Building | 75 / 30 |
+| Mixing house | 4 clay balls | 640 | 448 Building | 75 / 30 |
 | Meeting canopy | Barrel Drawer | 768 | 768 Building | 180 / 75 |
 | Village growing beds | Crop Pot | 1,024 | 1,024 Harvest | 200 / 80 |
 | Public receiving depot | Precision Funnel | 2,048 | 2,048 Building | 300 / 120 |
@@ -17,7 +20,25 @@ The commission system uses meeting bells in existing vanilla villages and the ex
 
 Mining, Harvest and Building now run to rank 40. The first ten ranks retain their bonuses. Each further rank adds one percentage point to that trade's commission marks. Omni-Tool functions and golem disciplines have 20 levels. Beyond level 10, each level adds one quarter of the earlier speed increase. Golem work speed also follows the server's configured maximum. Existing worlds with an explicit 40% maximum retain that setting.
 
+## The first three workshops
+
+Start with any resident. These three tier I jobs are optional. Each builds a working 4×4 shelter for one machine. Bring 16 floor blocks, 12 fence or wall posts for the four corners, 16 roof blocks and the equipment below. Leave the front open. The normal resident inspection covers the structure and drive alignment. Try the first batch to learn the machine. There is no ongoing production requirement.
+
+| Workshop | Assemble | Try it |
+| --- | --- | --- |
+| Milling | Mount a Millstone with a one-block gap below it. Attach the Hand Crank underneath. | Drop wheat in the top, hold use on the crank and collect the flour from the mill. Try gravel to begin the first assay. |
+| Pressing | Leave one empty block between a Depot and the Mechanical Press above it. Add a Hand Crank to the right end of the horizontal shaft as you face into the doorway. | Put a copper ingot on the Depot and crank until the head presses a sheet. |
+| Mixing | Leave one block between the Basin and Mechanical Mixer. Fit a small Cogwheel beside the mixer, vertical axle, and a Hand Crank underneath the cog. | Put one sand, one gravel and one clay ball in the Basin. Turn the crank to make two dirt. |
+
+Face into the front of the workshop. The **violet box** spans two blocks to the left of the clicked corner, six to the right and eight forward. Count the corner itself for a 9×9 lot. Allow 16 layers including the floor for a mill and six for a press or mixer. Put two parallel workshops nine blocks apart to fit their lots side by side. You need building access across the whole box. Excavate and build only what the small guide shows.
+
+A resident reserves the lot at inspection. A personal copy reserves its own lot on completion without any village or reward credit. You can recover an unfinished sheet without leaving a claim. Finished lots keep other workshops and commissions out, even if you later remove the blocks by hand. Ordinary building is still allowed. Choose a lasting site. Retirement and in-place upgrades are future work in [#784](https://github.com/zekenaulty/Coppermine/issues/784).
+
+Each completed workshop has its own ID, retained through sheet recovery. The dimension's commission ledger tracks the builder, settlement if present, ground, facing, entrance, crank, bounds, stage, branch and layout version. The door stays two blocks right of the ground anchor. A future industrial template starts six blocks right and runs left, putting its central connector at that door. Both advanced mill branches fit within the lot. Moving or reusing live machines safely is a separate step.
+
 ## The village noticeboard
+
+On a fresh Sky Island or Ocean World, look beside the arrival path between the landing and the square. In Stone Block and the Wilds, travel to a village. Newly generated meeting squares get a board where the bell has a safe, accessible spot nearby. There is no automatic retrofit. If village generation is disabled, a board still needs a functioning settlement before it can offer jobs.
 
 A **Village Noticeboard** pins up every job a village offers in one place. Craft one from three paper, three planks of any wood and two sticks, and place it within 40 blocks of the village's meeting bell, where its residents gather. Anyone can use it. You don't need a command or operator rights. Placing the board changes nothing else in the village: it reads the bell and residents already there.
 

@@ -91,6 +91,7 @@ public final class Blueprints {
 
     static boolean issue(ServerPlayer player, CompoundTag pending, String title) {
         var previous = VillageCommissions.ledger(player).getCompound(VillageBoard.PENDING);
+        WorkshopLot.keepIdentity(previous, pending);
         if (!find(player, previous).isEmpty()) {
             if (!previous.getUUID("Requester").equals(pending.getUUID("Requester"))) {
                 pending.putUUID("Copy", previous.getUUID("Copy"));
@@ -120,9 +121,14 @@ public final class Blueprints {
     }
 
     static boolean access(ServerPlayer player, BlockPos pos) {
+        return access(player, pos, false);
+    }
+
+    static boolean access(ServerPlayer player, BlockPos pos, boolean silent) {
         var level = player.serverLevel();
         return level.hasChunkAt(pos) && !level.isOutsideBuildHeight(pos) && level.getWorldBorder().isWithinBounds(pos)
-            && IntegrationContent.mayModify(player, pos, InteractionHand.MAIN_HAND);
+            && (silent ? IntegrationContent.mightModify(player, pos, InteractionHand.MAIN_HAND)
+                : IntegrationContent.mayModify(player, pos, InteractionHand.MAIN_HAND));
     }
 
     static boolean place(ServerPlayer player, ItemStack sheet, BlockPos ground, Direction facing) {
@@ -155,6 +161,15 @@ public final class Blueprints {
                 return false;
             }
         }
+        var lot = WorkshopLot.of(WorkshopLot.family(ticket), ground, facing);
+        if (lot != null) {
+            var area = lot.accessible(player, false);
+            if (area == null) return false;
+            if (VillageCommissions.Villages.in(player.serverLevel()).overlaps(area)) {
+                Copperline.say(player, "Keep the violet lot clear of completed commissions and workshops.");
+                return false;
+            }
+        }
         var plot = Copperline.child(data, PERSONAL);
         plot.putLong("Ground", ground.asLong());
         plot.putString("Facing", facing.getName());
@@ -165,6 +180,7 @@ public final class Blueprints {
     }
 
     static void anchor(ServerPlayer player, CompoundTag project, CompoundTag ticket, ItemStack sheet) {
+        WorkshopLot.identify(ticket);
         project.put(PAPER, ticket);
         project.put("OriginalSheet", sheet.save(player.registryAccess()));
         sheet.shrink(1);
@@ -276,6 +292,19 @@ public final class Blueprints {
         }
         var ledger = VillageCommissions.ledger(player);
         if (plot == ledger.getCompound(PERSONAL)) {
+            var family = WorkshopLot.family(ticket);
+            var lot = WorkshopLot.of(family, anchor, direction);
+            if (lot != null) {
+                // An unfinished guide never locks land. A neighbor may have finished first.
+                var area = lot.accessible(player, true);
+                if (area == null || VillageCommissions.Villages.in(level).overlaps(area)) {
+                    if (!plot.getBoolean("Conflict"))
+                        Copperline.say(player, "Workshop lot unavailable. Check access or recover your plan to relocate.");
+                    plot.putBoolean("Conflict", true);
+                    return;
+                }
+                lot.record(player, family, plot, VillageCommissions.settlementAt(level, anchor));
+            }
             ledger.remove(PERSONAL);
             plot.remove(PAPER);
             Copperline.say(player, "Personal build complete.");

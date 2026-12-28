@@ -1,6 +1,9 @@
 package dev.zythis.coppermine;
 
+import com.simibubi.create.AllBlocks;
 import java.util.List;
+import net.minecraft.world.level.block.Rotation;
+import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import java.util.function.Supplier;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -19,6 +22,12 @@ enum VillageBlueprint {
             List.of("FFFFF", "FFFFF", "FFFFF"),
             List.of("PAAAP", ".AAA.", "PAAAP"),
             List.of("LA.AL", ".AAA.", "LAAAL"))),
+    MILL_HOUSE("Milling house", "Mining", 448, 320, 75, 30,
+        () -> new ItemStack(Items.WHEAT, 4), workshop("AKAA", "AMAA", "AAAA")),
+    PRESS_HOUSE("Pressing house", "Building", 512, 384, 75, 30,
+        () -> new ItemStack(Items.COPPER_INGOT, 2), workshop("ADAA", "AAAA", "AHXA")),
+    MIX_HOUSE("Mixing house", "Building", 640, 448, 75, 30,
+        () -> new ItemStack(Items.CLAY_BALL, 4), workshop("AVAA", "AAKA", "AIGA")),
     CANOPY("Meeting canopy", "Building", 768, 768, 180, 75,
         () -> new ItemStack(ProjectTableContent.BARREL_DRAWER.get()), List.of(
             List.of("FFFFF", "FFFFF", "FFFFF", "FFFFF", "FFFFF"),
@@ -54,7 +63,20 @@ enum VillageBlueprint {
         this.layers = layers;
     }
 
-    record Cell(BlockPos pos, char symbol) {}
+    // The drive sits in the third row. Both front bays and the top of the mill must stay accessible.
+    private static List<List<String>> workshop(String bottom, String middle, String top) {
+        return List.of(List.of("FFFF", "FFFF", "FFFF", "FFFF"),
+            List.of("PAAP", "AAAA", bottom, "PAAP"),
+            List.of("PAAP", "AAAA", middle, "PAAP"),
+            List.of("P..P", "....", top, "P..P"),
+            List.of("RRRR", "RRRR", "RRRR", "RRRR"));
+    }
+
+    boolean workshop() { return this == MILL_HOUSE || this == PRESS_HOUSE || this == MIX_HOUSE; }
+
+    record Cell(BlockPos pos, char symbol, Rotation rotation) {
+        BlockState sample(boolean hot) { return VillageBlueprint.sample(symbol, hot).rotate(rotation); }
+    }
 
     List<Cell> cells(BlockPos anchor, Direction forward) {
         var cells = new java.util.ArrayList<Cell>();
@@ -65,7 +87,7 @@ enum VillageBlueprint {
                 for (int x = 0; x < row.length(); x++) {
                     char symbol = row.charAt(x);
                     if (symbol != '.') cells.add(new Cell(anchor.relative(forward, z)
-                        .relative(forward.getClockWise(), x).above(y - 1), symbol));
+                        .relative(forward.getClockWise(), x).above(y - 1), symbol, VillageSchematics.rotation(forward)));
                 }
             }
         }
@@ -83,6 +105,13 @@ enum VillageBlueprint {
             case 'C' -> hot ? "mature Nether wart above soul sand" : "ripe crop above farmland";
             case 'B' -> "barrel";
             case 'D' -> "Create Depot";
+            case 'K' -> "hand crank under the shaft";
+            case 'M' -> "millstone";
+            case 'H' -> "mechanical press, shaft toward crank";
+            case 'X' -> "hand crank on the press shaft";
+            case 'V' -> "basin";
+            case 'I' -> "mechanical mixer";
+            case 'G' -> "small cogwheel, vertical axle";
             default -> throw new IllegalArgumentException("Unknown plan symbol " + symbol);
         };
     }
@@ -98,32 +127,49 @@ enum VillageBlueprint {
             case 'C' -> hot ? Blocks.NETHER_WART.defaultBlockState().setValue(net.minecraft.world.level.block.NetherWartBlock.AGE, 3)
                 : Blocks.WHEAT.defaultBlockState().setValue(CropBlock.AGE, 7);
             case 'B' -> Blocks.BARREL.defaultBlockState();
-            case 'D' -> com.simibubi.create.AllBlocks.DEPOT.getDefaultState();
+            case 'D' -> AllBlocks.DEPOT.getDefaultState();
+            case 'K', 'X' -> AllBlocks.HAND_CRANK.getDefaultState().setValue(BlockStateProperties.FACING,
+                symbol == 'K' ? Direction.DOWN : Direction.WEST);
+            case 'M' -> AllBlocks.MILLSTONE.getDefaultState();
+            case 'H' -> AllBlocks.MECHANICAL_PRESS.getDefaultState().setValue(BlockStateProperties.HORIZONTAL_FACING, Direction.EAST);
+            case 'V' -> AllBlocks.BASIN.getDefaultState();
+            case 'I' -> AllBlocks.MECHANICAL_MIXER.getDefaultState();
+            case 'G' -> AllBlocks.COGWHEEL.getDefaultState().setValue(BlockStateProperties.AXIS, Direction.Axis.Y);
             default -> throw new IllegalArgumentException("Unknown plan symbol " + symbol);
         };
     }
 
     static boolean matches(Level level, Cell cell) {
-        var state = level.getBlockState(cell.pos);
+        return matches(level, cell.pos, cell.symbol, cell.sample(level.dimensionType().ultraWarm()));
+    }
+
+    static boolean matches(Level level, BlockPos pos, char symbol, BlockState expected) {
+        var state = level.getBlockState(pos);
         boolean hot = level.dimensionType().ultraWarm();
-        return switch (cell.symbol) {
-            case 'A' -> state.getCollisionShape(level, cell.pos).isEmpty() && state.getFluidState().isEmpty();
-            case 'F' -> gardenSoil(level, cell.pos, state) || ((state.is(BlockTags.PLANKS)
+        return switch (symbol) {
+            case 'A' -> state.getCollisionShape(level, pos).isEmpty() && state.getFluidState().isEmpty();
+            case 'F' -> gardenSoil(level, pos, state) || ((state.is(BlockTags.PLANKS)
                 || state.is(Blocks.COBBLESTONE) || state.is(Blocks.STONE_BRICKS) || state.is(Blocks.SMOOTH_STONE)
                 || state.is(Blocks.POLISHED_BLACKSTONE_BRICKS) || state.is(Blocks.END_STONE_BRICKS)
                 || state.is(Blocks.CUT_SANDSTONE) || state.is(Blocks.TERRACOTTA))
-                && state.isCollisionShapeFullBlock(level, cell.pos));
+                && state.isCollisionShapeFullBlock(level, pos));
             case 'P' -> state.is(BlockTags.FENCES) || state.is(BlockTags.WALLS);
             case 'L' -> state.is(Blocks.LANTERN) || state.is(Blocks.SOUL_LANTERN);
             case 'R' -> state.is(BlockTags.PLANKS) || state.is(BlockTags.SLABS) || state.is(BlockTags.STAIRS);
             case 'W' -> hot ? state.is(Blocks.SOUL_SAND)
                 : state.is(Blocks.WATER) && state.getFluidState().isSource();
             case 'C' -> hot ? state.is(Blocks.NETHER_WART) && state.getValue(net.minecraft.world.level.block.NetherWartBlock.AGE) == 3
-                && level.getBlockState(cell.pos.below()).is(Blocks.SOUL_SAND)
+                && level.getBlockState(pos.below()).is(Blocks.SOUL_SAND)
                 : state.getBlock() instanceof CropBlock crop && crop.isMaxAge(state)
-                && level.getBlockState(cell.pos.below()).is(Blocks.FARMLAND);
+                && level.getBlockState(pos.below()).is(Blocks.FARMLAND);
             case 'B' -> state.is(Blocks.BARREL);
-            case 'D' -> state.is(com.simibubi.create.AllBlocks.DEPOT.get());
+            case 'D', 'M', 'V', 'I' -> state.is(expected.getBlock());
+            case 'K', 'X' -> state.is(expected.getBlock())
+                && state.getValue(BlockStateProperties.FACING) == expected.getValue(BlockStateProperties.FACING);
+            case 'H' -> state.is(expected.getBlock())
+                && state.getValue(BlockStateProperties.HORIZONTAL_FACING).getAxis()
+                    == expected.getValue(BlockStateProperties.HORIZONTAL_FACING).getAxis();
+            case 'G' -> state.is(expected.getBlock()) && state.getValue(BlockStateProperties.AXIS) == Direction.Axis.Y;
             default -> false;
         };
     }

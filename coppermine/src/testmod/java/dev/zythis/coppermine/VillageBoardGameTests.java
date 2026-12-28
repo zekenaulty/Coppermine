@@ -26,6 +26,7 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.levelgen.structure.BoundingBox;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.Rotation;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
@@ -400,5 +401,174 @@ public final class VillageBoardGameTests {
             }
         }
         helper.succeed();
+    }
+
+    @GameTest(template = "test_room", batch = "starter_workshops")
+    public static void fourBlockWorkshopsTurnWithTheirDrivesAndReserveOnlyTheirLots(GameTestHelper helper) {
+        var level = helper.getLevel();
+        var ground = helper.absolutePos(new BlockPos(4, 3, 4));
+        for (var plan : java.util.List.of(VillageBlueprint.MILL_HOUSE, VillageBlueprint.PRESS_HOUSE, VillageBlueprint.MIX_HOUSE)) {
+            for (var facing : Direction.Plane.HORIZONTAL) {
+                var cells = plan.cells(ground.above(), facing);
+                var guide = ConstructionPlan.preset(plan.name(), false, false).oriented(facing);
+                var lot = WorkshopLot.of(plan, ground, facing);
+                var area = lot.bounds();
+                helper.assertTrue(area.getXSpan() == 9 && area.getZSpan() == 9
+                    && area.getYSpan() == (plan == VillageBlueprint.MILL_HOUSE ? 16 : 6)
+                    && area.isInside(lot.local(-2, 0, 0)) && area.isInside(lot.local(6, lot.height() - 1, 8))
+                    && !area.isInside(lot.local(7, 0, 0)) && !area.isInside(lot.local(0, 0, 9))
+                    && VillageSchematics.at(lot.industrialOrigin(), new BlockPos(4, 0, 0), VillageSchematics.rotation(facing))
+                        .equals(lot.local(2, 0, 0)), "reservation or street entrance drifted for " + plan);
+                for (int i = 0; i < cells.size(); i++) {
+                    var cell = cells.get(i);
+                    var state = cell.sample(false);
+                    helper.assertTrue(ground.offset(guide.get(i).offset()).equals(cell.pos()) && guide.get(i).sample().equals(state)
+                        && area.isInside(cell.pos()) && Math.abs(ground.getX() - cell.pos().getX()) < 4
+                        && Math.abs(ground.getZ() - cell.pos().getZ()) < 4, "incorrect workshop guide for " + plan);
+                    if (cell.symbol() == 'X' || cell.symbol() == 'K') {
+                        var face = state.getValue(BlockStateProperties.FACING);
+                        var shaft = cell.pos().relative(face.getOpposite());
+                        char expected = plan == VillageBlueprint.MILL_HOUSE ? 'M' : plan == VillageBlueprint.PRESS_HOUSE ? 'H' : 'G';
+                        helper.assertTrue(cells.stream().anyMatch(c -> c.pos().equals(shaft) && c.symbol() == expected),
+                            "crank does not reach the drive for " + plan + " " + facing);
+                    }
+                }
+            }
+        }
+        helper.succeed();
+    }
+
+    @GameTest(template = "test_room", batch = "starter_workshops")
+    public static void aDrivablePressLeavesTheExpansionSpaceUntouchedAndBlocksOtherCommissions(GameTestHelper helper) {
+        var v = footpath(helper, "FirstPress");
+        var p = v.player;
+        var level = helper.getLevel();
+        helper.runAfterDelay(3, () -> {
+            var offer = VillageBoard.listing(p, v.board);
+            for (String id : java.util.List.of("mill_house", "press_house", "mix_house"))
+                helper.assertTrue(offer.find(id).status() == VillageBoard.Status.AVAILABLE && offer.find(id).tier() == 1,
+                    "a starter workshop needed specialist progression");
+            var future = v.floor.west(6).south(6).above();
+            level.setBlock(future, Blocks.GOLD_BLOCK.defaultBlockState(), 3);
+            level.setBlock(v.floor, Blocks.DIRT.defaultBlockState(), 3);
+            helper.assertTrue(VillageBoard.accept(p, v.board, "press_house") && VillageBoard.start(p) == 1, "could not anchor press");
+            var ledger = VillageCommissions.ledger(p);
+            var project = ledger.getCompound(VillageCommissions.PROJECT);
+            var cells = VillageBlueprint.PRESS_HOUSE.cells(v.floor.above(), Direction.SOUTH);
+            var press = v.floor.west().south(2).above(3);
+            for (var c : cells) if (c.symbol() != 'X') level.setBlock(c.pos(), c.sample(false), 3);
+            for (var c : cells) if (c.symbol() == 'X') level.setBlock(c.pos(), c.sample(false), 3);
+            var correct = level.getBlockState(press);
+            level.setBlock(press, correct.setValue(BlockStateProperties.HORIZONTAL_FACING, Direction.NORTH), 3);
+            Blueprints.refresh(p, project);
+            helper.assertTrue(!project.getBoolean("Built"), "a disconnected crank passed");
+            level.setBlock(press, correct, 3);
+            for (var c : cells) if (c.symbol() == 'X') level.setBlock(c.pos(), c.sample(false), 3);
+            Blueprints.refresh(p, project);
+            helper.assertTrue(project.getBoolean("Built"), "complete workshop still missing " + cells.stream()
+                .filter(c -> !VillageBlueprint.matches(level, c)).toList());
+            level.getServer().getCommands().performPrefixedCommand(p.createCommandSourceStack(), "coppermine village inspect");
+            var registry = VillageCommissions.Villages.in(level);
+            var lot = registry.workshop(project.getCompound(Blueprints.PAPER).getUUID("BuildingId"));
+            helper.assertTrue(lot.getInt("Stage") == 1 && lot.getLong("Ground") == v.floor.asLong()
+                && lot.getString("Facing").equals("south") && lot.getUUID("Builder").equals(p.getUUID())
+                && registry.overlaps(java.util.Set.of(future.asLong())) && !registry.overlaps(java.util.Set.of(v.floor.west(9).asLong()))
+                && level.getBlockState(future).is(Blocks.GOLD_BLOCK) && ledger.getCompound(Blueprints.LEARNED).getBoolean("press_house"),
+                "lost stage, expansion site or learning");
+            helper.assertTrue(VillageBoard.accept(p, v.board, "mill_house"), "second workshop missing");
+            p.setPos(v.floor.getX() - 5.5, v.floor.getY() + 1, v.floor.getZ() + .5);
+            helper.assertTrue(VillageBoard.start(p) == 0 && !Blueprints.find(p, ledger.getCompound(VillageBoard.PENDING)).isEmpty(),
+                "a second workshop occupied the future wings");
+            helper.succeed();
+        });
+    }
+
+    @GameTest(template = "test_room", batch = "starter_workshops")
+    public static void meetingBoardNeedsABellAndAnAccessibleSafeSiteInsideTheGenerationClip(GameTestHelper helper) {
+        var level = helper.getLevel();
+        var base = helper.absolutePos(new BlockPos(2, 3, 2));
+        var square = BoundingBox.fromCorners(base, base.offset(7, 4, 7));
+        var bell = base.offset(3, 1, 3);
+        for (var pos : BlockPos.betweenClosed(base, base.offset(7, 4, 7)))
+            level.setBlock(pos, (pos.getY() == base.getY() ? Blocks.STONE : Blocks.AIR).defaultBlockState(), 3);
+        helper.assertTrue(!VillageBoards.furnishSquare(level, square, square), "furnished a bell-less structure");
+        level.setBlock(bell, Blocks.BELL.defaultBlockState(), 3);
+        var small = BoundingBox.fromCorners(bell.below(), bell.above());
+        helper.assertTrue(!VillageBoards.furnishSquare(level, square, small), "crossed the generation clip");
+        var chest = base.offset(1, 1, 1);
+        level.setBlock(chest, Blocks.CHEST.defaultBlockState(), 3);
+        helper.assertTrue(VillageBoards.furnishSquare(level, square, square)
+            && !VillageBoards.furnishSquare(level, square, square) && level.getBlockState(chest).is(Blocks.CHEST)
+            && level.getBlockState(bell).is(Blocks.BELL), "overwrote the square or issued duplicate boards");
+        var board = BlockPos.betweenClosedStream(base, base.offset(7, 4, 7))
+            .filter(at -> level.getBlockState(at).is(VillageBoardContent.BOARD.get())).findFirst().orElseThrow().immutable();
+        var front = board.relative(level.getBlockState(board).getValue(BlockStateProperties.HORIZONTAL_FACING));
+        helper.runAfterDelay(3, () -> {
+            helper.assertTrue(level.isEmptyBlock(front) && level.isEmptyBlock(front.above())
+                && !VillageCommissions.settlementAt(level, board).isEmpty(), "board is inaccessible or has no village");
+            helper.succeed();
+        });
+    }
+
+    @GameTest(template = "test_room", batch = "starter_workshops")
+    public static void adjacentPersonalMillsKeepTheirOwnRecoveryIdentityAndBothIndustrialBranchesFit(GameTestHelper helper) {
+        var v = footpath(helper, "TwoMills");
+        var p = v.player;
+        var level = helper.getLevel();
+        var table = v.floor.north(2).east(2).above();
+        level.setBlock(table, SurveyContent.TABLE.get().defaultBlockState(), 3);
+        var registry = VillageCommissions.Villages.in(level);
+        var ledger = VillageCommissions.ledger(p);
+        Blueprints.learn(p, "MILL_HOUSE", "Milling House");
+        p.getInventory().add(new ItemStack(Items.PAPER, 2));
+        p.getInventory().add(new ItemStack(Items.INK_SAC, 2));
+        helper.runAfterDelay(3, () -> {
+            var ids = new UUID[2];
+            var family = VillageBlueprint.MILL_HOUSE;
+            for (int i = 0; i < 2; i++) {
+                p.setPos(v.floor.getX() + .5, v.floor.getY() + 1, v.floor.getZ() + .5);
+                helper.assertTrue(SchematicShelf.act(p, table, "print", "mill_house").startsWith("Personal blueprint"),
+                    "could not print another mill");
+                var sheet = p.getInventory().items.stream().filter(s -> s.is(VillageBoardContent.BLUEPRINT.get())).findFirst().orElseThrow();
+                var ground = v.floor.east(i * 9);
+                level.setBlock(ground, Blocks.DIRT.defaultBlockState(), 3);
+                if (i == 1) helper.assertTrue(!Blueprints.place(p, sheet, v.floor, Direction.SOUTH) && !sheet.isEmpty(),
+                    "a duplicate personal copy could claim the first building");
+                p.setPos(ground.getX() + .5, ground.getY() + 1, ground.getZ() + .5);
+                helper.assertTrue(Blueprints.place(p, sheet, ground, Direction.SOUTH), "adjacent footprint blocked");
+                var ticket = ledger.getCompound(Blueprints.PERSONAL).getCompound(Blueprints.PAPER);
+                ids[i] = ticket.getUUID("BuildingId");
+                helper.assertTrue(Blueprints.recover(p) == 1 && registry.workshop(ids[i]).isEmpty()
+                    && Blueprints.place(p, Blueprints.find(p, ticket), ground, Direction.SOUTH), "recovery left a claim");
+                var project = ledger.getCompound(Blueprints.PERSONAL);
+                var cells = family.cells(ground.above(), Direction.SOUTH);
+                for (var c : cells) if (c.symbol() != 'K') level.setBlock(c.pos(), c.sample(false), 3);
+                for (var c : cells) if (c.symbol() == 'K') level.setBlock(c.pos(), c.sample(false), 3);
+                Blueprints.refresh(p, project);
+                helper.assertTrue(!Blueprints.occupied(ledger) && registry.workshop(ids[i]).getLong("Ground") == ground.asLong()
+                    && p.totalExperience == 0 && !ledger.contains("Paid"), "identity or personal reward boundary changed");
+            }
+            var saved = VillageCommissions.Villages.load(registry.save(new CompoundTag(), level.registryAccess()),
+                level.registryAccess());
+            var first = saved.workshop(ids[0]);
+            var second = saved.workshop(ids[1]);
+            helper.assertTrue(!ids[0].equals(ids[1]) && !first.getString("Village").isEmpty()
+                && first.getString("Village").equals(second.getString("Village"))
+                && second.getLong("Drive") == v.floor.east(8).south(2).above().asLong(), "lost mill records across reload");
+            var origin = BlockPos.of(first.getLong("IndustrialOrigin"));
+            for (var name : java.util.List.of("ore_mill", "wash_mill", "ore_crusher", "wash_crusher")) {
+                for (var cell : VillageSchematics.get(name).cells()) {
+                    var pos = java.util.Set.of(VillageSchematics.at(origin, cell.offset(), Rotation.NONE).asLong());
+                    helper.assertTrue(WorkshopLot.intersects(first, pos) && !WorkshopLot.intersects(second, pos),
+                        name + " spills into a neighboring lot");
+                }
+            }
+            // Model a branch choice only on the detached save. No in-game upgrade or production credit.
+            first.putString("Branch", "crushing");
+            first.putInt("Stage", 4);
+            helper.assertTrue(second.getInt("Stage") == 1 && second.getString("Branch").equals("manual")
+                && registry.workshop(ids[0]).getInt("Stage") == 1, "branch leaked into a sibling or live world");
+            helper.succeed();
+        });
     }
 }
