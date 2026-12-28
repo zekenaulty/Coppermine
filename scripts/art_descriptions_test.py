@@ -206,6 +206,33 @@ class DescriptionsTest(unittest.TestCase):
         self.assertEqual(accepted["provenance"]["revision"], 2)
         self.assertFalse(path.with_suffix(".proposed.json").exists())
 
+    def test_checkout_newlines_do_not_invalidate_styles_or_hide_other_changes(self):
+        target = "t:block/loam"
+        self.generate(Caller(), target=[target])
+        entry = self.art.entries(target)[0]
+        path = self.art.layer_path("styles", "copper-canvas")
+        relative = "styles/copper-canvas.json"
+        lf = path.read_bytes().replace(b"\r\n", b"\n")
+        crlf = lf.replace(b"\n", b"\r\n")
+        self.assertNotEqual(lf, crlf)
+        for original, checkout in ((lf, crlf), (crlf, lf)):
+            path.write_bytes(original)
+            words = copper_canvas.style("copper-canvas", self.art)
+            rules = copper_canvas.recorded_rules(entry, words, self.art)
+            self.assertIn(["style", relative, sha(original)], rules)
+            record = dict(target=target, object=target, style="copper-canvas", rules=rules)
+            path.write_bytes(checkout)
+            self.assertEqual(self.art.stale(record), [])
+            self.assertIn(["style", relative, sha(original)], rules)
+            changed = json.loads(checkout)
+            changed["text"] += " Extra detail."
+            path.write_text(json.dumps(changed), encoding="utf-8")
+            self.assertEqual(self.art.stale(record), [relative])
+            path.write_bytes(checkout)
+            profile = next(rule for rule in rules if rule[0] == "profile")
+            profile[2] = "0" * 64
+            self.assertEqual(self.art.stale(record), [profile[1]])
+
     def test_a_shared_rule_change_lists_and_flags_dependents_without_repainting(self):
         self.generate(Caller(), target=["t:block/gate", "t:block/loam"])
         words = copper_canvas.style("copper-canvas", self.art)

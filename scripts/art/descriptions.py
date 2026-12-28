@@ -239,11 +239,19 @@ class Art:
         """The rule sources that changed since a master was painted: its recorded rules against the current ones."""
         if not painted.get("object") or "rules" not in painted:
             return []
+        recorded = {tuple(rule) for rule in painted["rules"]}
         try:
             current = {(layer, source, digest) for layer, source, digest, _ in
                        self.rules(painted["object"], painted.get("texture", painted["target"]))}
             if painted.get("style"):
-                current.add(("style", *self.source(self.layer_path("styles", painted["style"]))))
+                path = self.layer_path("styles", painted["style"])
+                source = path.relative_to(self.root).as_posix()
+                # Styles use whole-file hashes. Compare both checkout forms without
+                # rewriting historical hashes or ignoring edits to the JSON.
+                data = path.read_bytes()
+                lf = data.replace(b"\r\n", b"\n")
+                equivalents = {("style", source, sha(raw)) for raw in (data, lf, lf.replace(b"\n", b"\r\n"))}
+                current.update(recorded & equivalents or {("style", source, sha(data))})
             # A master painted since profiles were tracked also records its technical profile's words.
             profiles = json.loads((self.root / "profiles.json").read_text(encoding="utf-8"))
             for layer, source, _ in painted["rules"]:
@@ -253,7 +261,6 @@ class Art:
                     current.add(("profile", source, sha(text) if text else "missing"))
         except (KeyError, ValueError) as exc:
             return [str(exc)]
-        recorded = {tuple(rule) for rule in painted["rules"]}
         return sorted({source for _, source, _ in recorded ^ current})
 
     def coverage(self, texture_names, derived=()):
