@@ -144,6 +144,42 @@ class SpritesTest(unittest.TestCase):
         swatch = lambda colour: Image.new("RGB", (32, 32), colour)
         return canvas_sprites.Materials(swatch((180, 100, 55)), swatch((220, 150, 80)), swatch((100, 55, 34)))
 
+    def test_static_gui_pass_preserves_provider_animations(self):
+        prefix = "minecraft:gui/sprites/"
+        trial, expiry, plain = (prefix + s for s in ("icon/trial_available", "realm_status/expires_soon",
+                                                      "realm_status/open"))
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            data = {trial: ((16, 96), {"animation": {"frames": list(range(6))}}),
+                    expiry: ((10, 56), {"animation": {"height": 28, "frametime": 10}}),
+                    plain: ((10, 28), {"gui": {"scaling": {"type": "stretch"}}})}
+            for resource, (shape, meta) in data.items():
+                path = root / copper_canvas.Sources.entry(resource)
+                path.parent.mkdir(parents=True, exist_ok=True)
+                Image.new("RGBA", shape, "orange").save(path)
+                path.with_suffix(".png.mcmeta").write_bytes(json.dumps(meta).encode())
+            sources = copper_canvas.Sources(root / "absent.jar", root, root)
+            library = canvas.Library(root / "library")
+            with mock.patch.object(copper_canvas, "sprite_materials", return_value=self.materials()):
+                for size in (16, 32, 64):
+                    out = root / str(size)
+                    count = copper_canvas.sprites_pass(out, sources, size, library, None, None)
+                    self.assertEqual(count, int(size >= 32))
+                    for resource in (trial, expiry):
+                        path = out / sources.entry(resource)
+                        self.assertFalse(path.exists())
+                        self.assertFalse(path.with_suffix(".png.mcmeta").exists())
+                    if size >= 32:
+                        path = out / sources.entry(plain)
+                        self.assertEqual(path.with_suffix(".png.mcmeta").read_bytes(), sources.read(plain, ".mcmeta"))
+                        with Image.open(path) as image:
+                            self.assertEqual(image.size, (10 * size // 16, 28 * size // 16))
+                path = out / sources.entry(expiry)
+                path.write_bytes(sources.read(expiry))
+                with self.assertRaisesRegex(ValueError, "expires_soon"):
+                    copper_canvas.sprites_pass(out, sources, 64, library, None, None)
+                self.assertEqual(path.read_bytes(), sources.read(expiry))
+
     def test_scale2x_rounds_a_diagonal_and_keeps_straight_edges(self):
         import numpy as np
         from art import canvas_sprites

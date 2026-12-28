@@ -3335,14 +3335,21 @@ def sprite_materials(library, pieces, socket):
 def sprites_pass(out, sources, size, library, pieces, socket):
     """The small interface sprites of INTERFACE_SPRITES, in the pack's materials (canvas_sprites); each keeps the
     game's .mcmeta (its nine-slice borders are in GUI pixels, whatever the texture's size). A sprite with a painted
-    master of its own is left to it. Returns how many were written."""
+    master of its own is left to it. Animated sprites stay with the provider. Returns how many were written."""
+    out = Path(out)
+    where = lambda resource: out / Sources.entry(resource)
+    # Sources.image reads only the opening frame. Pairing that frame with the complete
+    # timeline can even produce a divisible but incorrect strip (Realms expires_soon).
+    inherited = {r for r in INTERFACE_SPRITES if animated(r, sources)}
+    for resource in sorted(inherited):
+        path = where(resource)
+        if path.exists() or path.with_suffix(".png.mcmeta").exists():
+            raise ValueError(f"Unexpected override for animated GUI sprite {resource}. Use a fresh output folder.")
     scale = size / 16
     if scale < 2:
         return 0  # a 16x edition keeps the game's pixel sprites, which suit it
-    out = Path(out)
-    where = lambda resource: out / Sources.entry(resource)
     materials = sprite_materials(library, pieces, socket)
-    made = {}
+    made = dict.fromkeys(inherited)  # Also skip derived states that need an animated base.
 
     def make(resource):
         if resource in made:
