@@ -102,11 +102,13 @@ public final class ToolmakingMenu extends StationInventoryMenu implements Statio
 
     /** Belt stock and processing can change in place. Developing gear also binds its component snapshot. */
     private record WorkQuote(EquippedWorkpiece.Source source,ItemStack item,int mainHandSlot,boolean valid,
-                             int operation,int detail,int cost,ItemStack material,ItemStack before,boolean advanced){
+                             int operation,int detail,int cost,ItemStack material,ItemStack before,boolean advanced,
+                             boolean bulkAvailable,boolean toBelt){
         boolean sameAs(WorkQuote other){
             return other!=null&&source==other.source&&item==other.item&&mainHandSlot==other.mainHandSlot
                 &&valid==other.valid&&operation==other.operation&&detail==other.detail&&cost==other.cost
-                &&advanced==other.advanced&&ItemStack.matches(material,other.material)&&ItemStack.matches(before,other.before);
+                &&advanced==other.advanced&&bulkAvailable==other.bulkAvailable&&toBelt==other.toBelt
+                &&ItemStack.matches(material,other.material)&&ItemStack.matches(before,other.before);
         }
     }
 
@@ -539,28 +541,33 @@ public final class ToolmakingMenu extends StationInventoryMenu implements Statio
         batch=!plan.result().isEmpty()&&plan.materialUse()>0
             &&(plan.status()==TANK_FIT||develops(tool)&&(Metalwork.payment(plannedMaterial)!=null||plan.status()==TREAT)&&plan.status()!=REPAIR)
             ?quote(tool,plannedMaterial,sp,investingCore(),plannedAdvanced,true):plan;
-        plan=roomForChange(sp,plannedMaterial,plan);batch=roomForChange(sp,plannedMaterial,batch);
+        plan=roomForChange(sp,plan,false);
+        batch=roomForChange(sp,batch,bulkToBag());
         batchView.setItem(0,batch.result().copy());batchCost.set(batch.materialUse());
         write(batchChange,batch.change());write(singleChange,plan.change());
         batchNuggets.set(batch.nuggets());singleNuggets.set(plan.nuggets());
         result.setItem(0,plan.result().copy());status.set(plan.status());detail.set(plan.detail());
         materialCost.set(plan.materialUse());
         var next=new WorkQuote(selectedTarget(),tool,selectedTarget()==EquippedWorkpiece.Source.MAIN_HAND?player.getInventory().selected:-1,
-            valid,plan.status(),plan.detail(),plan.materialUse(),plannedMaterial,develops(tool)?plannedWorkpiece:ItemStack.EMPTY,plannedAdvanced);
+            valid,plan.status(),plan.detail(),plan.materialUse(),plannedMaterial,develops(tool)?plannedWorkpiece:ItemStack.EMPTY,plannedAdvanced,
+            !batch.result().isEmpty(),bulkToBelt());
         if(!next.sameAs(quoted)){
             // Never reuse a token during one menu visit; exhausting the numeric range requires reopening the bench.
             int revision=issuedQuotes<MAX_QUOTE_REVISION?++issuedQuotes:0;
             quoteLow.set(revision&0xffff);quoteHigh.set(revision>>>16);quoted=next;
         }
     }
+    private boolean bulkToBelt(){return !equippedMode()&&playerInventory.showingBelt();}
+    private boolean bulkToBag(){return !equippedMode()&&!playerInventory.showingBelt();}
     private boolean changeNeedsRefresh(ServerPlayer sp){
         // Bag clicks and pickups can both free and consume room without changing either bench input.
         return plan.status()==CHANGE_NEEDS_ROOM||batch.status()==CHANGE_NEEDS_ROOM
-                ||!changeFits(sp,plan)||batch!=plan&&!changeFits(sp,batch);
+                ||!changeFits(sp,plan,false)||!changeFits(sp,batch,bulkToBag());
     }
     @Override public void broadcastChanges(){
         stationAvailable.set(table!=null&&!table.portable()&&table.owningRefinery()!=null&&!table.owningRefinery().isRemoved()?1:0);
         if(!applying&&player instanceof ServerPlayer sp&&(plannedAdvanced!=advanced()
+                ||quoted!=null&&quoted.toBelt()!=bulkToBelt()
                 ||plannedCompanionAllowed!=CompanionEquipment.canWork(gear(),sp)
                 ||equippedMode()&&targetValid.get()!=(selectedItemValid()?1:0)
                 ||!ItemStack.matches(plannedWorkpiece,gear())||!ItemStack.matches(plannedMaterial,inputs.getItem(MATERIAL))
@@ -584,25 +591,28 @@ public final class ToolmakingMenu extends StationInventoryMenu implements Statio
         }
         // The inventory can fill after the quote, from a pickup or a command. Ask for room again, as the quote does,
         // rather than take the work and drop its change at the player's feet (#379).
-        if(!changeFits(sp,plan)){replan(sp);broadcastChanges();return false;}
+        if(!changeFits(sp,plan,false)){replan(sp);broadcastChanges();return false;}
         return true;
     }
-    /** Whether {@code used}'s change still fits the player's inventory, as {@link #roomForChange} checked at the quote. */
-    private boolean changeFits(ServerPlayer sp,Plan used){
-        return used.result().isEmpty()||!used.givesChange()||fits(sp.getInventory().items,used.changeFor(inputs.getItem(MATERIAL)));
+    private boolean changeFits(ServerPlayer sp,Plan used,boolean resultInBag){
+        return roomForChange(sp,used,resultInBag)==used;
     }
     private void pay(ServerPlayer sp,Plan used){
         // Resolve the change from the material before it is spent; it never exceeds what the spent items were worth.
         var back=used.changeFor(inputs.getItem(MATERIAL));
         if(used.materialUse()>0)inputs.removeItem(MATERIAL,used.materialUse());
-        // The quote and the take both checked there was room; anything that still finds none lands at the player's feet.
+        // The final capacity check accounted for the result before any physical transfer.
         for(var stack:back)sp.getInventory().placeItemBackInInventory(stack);
     }
-    /** A quote whose change would not fit the player's inventory becomes a request to make room (#379). */
-    private static Plan roomForChange(ServerPlayer sp,ItemStack material,Plan plan){
-        if(plan.result().isEmpty()||!plan.givesChange())return plan;
-        var back=plan.changeFor(material);
-        return fits(sp.getInventory().items,back)?plan:Plan.says(CHANGE_NEEDS_ROOM,back.size());
+    /** The physical result arrives first. Reserve its space in the same simulation as every denomination
+     * of change (#749). Cursor pickup, equipped Apply and belt delivery leave all bag space for change. */
+    private Plan roomForChange(ServerPlayer sp,Plan used,boolean resultInBag){
+        if(used.result().isEmpty()||!used.givesChange())return used;
+        var back=used.changeFor(inputs.getItem(MATERIAL));
+        var delivery=new ArrayList<ItemStack>();
+        if(resultInBag)delivery.add(used.result());
+        delivery.addAll(back);
+        return fits(sp.getInventory().items,delivery)?used:Plan.says(CHANGE_NEEDS_ROOM,back.size());
     }
     /** Whether {@code stacks} all fit into {@code slots}, merging as the inventory does, without changing either. */
     static boolean fits(List<ItemStack> slots,List<ItemStack> stacks){
@@ -758,6 +768,11 @@ public final class ToolmakingMenu extends StationInventoryMenu implements Statio
         if(!stillValid(p)||p instanceof ServerPlayer&&p.containerMenu!=this||index>=slots.size()
                 ||index>=0&&!getSlot(index).isActive())return;
         if(playerInventory.clicked(index,button,type,p))return;
+        // Vanilla also places a single result in an empty number-key slot before calling onTake.
+        if(index==RESULT&&type==ClickType.SWAP&&button>=0&&button<9&&p instanceof ServerPlayer sp
+                &&sp.getInventory().getItem(button).isEmpty()&&!changeFits(sp,plan,true)){
+            replan(sp);broadcastFullState();return;
+        }
         super.clicked(index,button,type,p);
     }
     @Override public boolean canDragTo(Slot slot){return slot.isActive()&&super.canDragTo(slot);}
@@ -780,7 +795,9 @@ public final class ToolmakingMenu extends StationInventoryMenu implements Statio
         var slot=slots.get(index);if(!slot.hasItem()||!slot.mayPickup(p))return ItemStack.EMPTY;
         var s=slot.getItem();var copy=s.copy();
         if(index==RESULT){
-            if(p instanceof ServerPlayer sp&&!changeFits(sp,batch)){replan(sp);broadcastChanges();return ItemStack.EMPTY;}
+            if(p instanceof ServerPlayer sp&&(quoted.toBelt()!=bulkToBelt()||!changeFits(sp,batch,bulkToBag()))){
+                replan(sp);broadcastChanges();return ItemStack.EMPTY;
+            }
             var output=batch.result().copy();
             if(output.isEmpty()||!(playerInventory.showingBelt()?playerInventory.moveToBelt(output):moveItemStackTo(output,PLAYER_FIRST,PLAYER_END,true)))return ItemStack.EMPTY;
             plan=batch;
