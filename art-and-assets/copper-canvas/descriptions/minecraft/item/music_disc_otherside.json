@@ -1,0 +1,62 @@
+{
+  "asset": "minecraft:item/music_disc_otherside",
+  "name": "Music Disc",
+  "family": "items.goods",
+  "materials": [
+    "stone",
+    "redstone",
+    "copper"
+  ],
+  "identity": "A small circular music disc seen in inventory, with a dark charcoal record body and a centered label mark. The sprite shows a broad round silhouette with a square-ish central hub and no holes, handles, or text.",
+  "art_direction": {
+    "composition": "Keep the disc as a flat round slab with a simple centered label area and a slight beveled rim. Treat the body as a dark, dense material with a compact highlight around the center.",
+    "palette": "Mostly soot black and charcoal grey, with a muted cyan accent and a small mossy green note at the center. Use restrained metallic coolness and only a little color contrast against the dark disc.",
+    "details": "The face should read as a record surface with faint concentric wear and a small central emblem made of two simple color blocks. Preserve the clean round edge and the blocky central mark, with no grooves exaggerated into rings or added symbols.",
+    "character": "Quiet, mechanical, and slightly enigmatic, like a recovered archival disc from a clockwork world. It should feel sturdy and collectible rather than glossy or fragile.",
+    "surface_treatment": "Use broad flat shading with subtle scuffs and tiny chipped highlights, keeping the disc legible at small size.",
+    "center_mark": "Render the center as a simple contrasting patch of cool cyan and green, nested inside the dark hub without turning it into a full icon."
+  },
+  "preserve": [
+    "Circular disc silhouette",
+    "Dark main body with a slightly lighter rim",
+    "Centered square-like label mark",
+    "No openings, holes, or protruding parts"
+  ],
+  "avoid": [
+    "Adding a case, sleeve, or stand",
+    "Introducing text, runes, or a full picture scene",
+    "Making the disc glossy like plastic"
+  ],
+  "faces": {
+    "minecraft:item/music_disc_otherside": {
+      "part": "disc face",
+      "direction": "A dark round record surface with a soft charcoal body, lighter grey worn patches around the upper-left and right areas, and a small centered emblem of cyan above green on the hub. Keep the edge clean and the icon-like center compact, with no extra markings or openings.",
+      "avoid": [
+        "A gear, cog, teeth or a notched or octagonal rim: this is a round vinyl record with a smooth circular edge, fine grooves and a coloured centre label"
+      ]
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "31fce50aea0ebc08f1545866a50ad4067366d54d24aa18b4c4fb9d2c9718842b",
+    "suggested_materials": [
+      "obsidian"
+    ],
+    "generated": {
+      "family": "8142ae713c28a08935652aaa62d5eb50946115cd67cc060f8a40bb7a3c0d728c",
+      "materials": "258ac50d9f8e65933ff707fca233e28108ab04ae9f21845cb5e07ceb83e71b60",
+      "identity": "6969c85aa68a5c2618ba9d98d32c5cc30136be1890f6cd6e3e8fb7882bb46f63",
+      "art_direction": "ce6fdbef83c7928fffacc572f1c023139b986b5fc7547fa3ae3b93f41c24156e",
+      "preserve": "b10548fe1882a066636bb4f946414cca4aac6b7de82e072eb6d0b8560b75096c",
+      "avoid": "6ec1dbd25f816d8a9513e1a4bdb0a0005d9e777867a6921a09cb8db5246e7a74",
+      "faces": "4ae7f66556b460e7792a58266512f34d200dad46e96e133fa02ea1687fd6b667",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

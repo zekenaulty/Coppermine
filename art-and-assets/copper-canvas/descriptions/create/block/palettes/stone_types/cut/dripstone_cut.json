@@ -1,0 +1,55 @@
+{
+  "asset": "create:block/palettes/stone_types/cut/dripstone_cut",
+  "name": "Dripstone Cut",
+  "family": "terrain.rock",
+  "materials": [
+    "stone"
+  ],
+  "identity": "A cut dripstone stone block from Create’s palette, read as a compact mineral block with no openings or fittings and the same texture wrapping all six faces.",
+  "art_direction": {
+    "composition": "Paint it as a dense repeating stone surface with irregular angular patches, soft chipped planes, and quiet mottling that tiles cleanly from face to face. Keep the block visually solid and built from mineral facets rather than masonry courses or carved ornament.",
+    "palette": "Warm brown-grey stone with muted tan and mauve notes, softly varied midtones, and slightly darker seams between facets.",
+    "details": "Use broad blocky patches and a few sharper chipped shapes to suggest cut mineral faces, with subtle tonal shifts instead of strong cracks or borders. The surface should feel worn, dry, and naturally fractured, but still orderly enough to read as a crafted cut stone palette block.",
+    "character": "Reserved and workmanlike, with a weathered quarry feel and a little warmth in the stone color.",
+    "tiling": "Make the pattern feel seamless and repeatable, with no obvious center or directional grain.",
+    "surface": "Favor chunky faceted shapes and small shadow wedges over fine speckling or veins."
+  },
+  "preserve": [
+    "A full cube block with the same stone texture on every face.",
+    "No openings, seams, hardware, or decorative borders.",
+    "The overall impression of a cut, solid mineral block."
+  ],
+  "avoid": [
+    "Wood grain, bricks, polished slabs, or visible architectural joints.",
+    "Any symbol, carving, or directional motif."
+  ],
+  "faces": {
+    "create:block/palettes/stone_types/cut/dripstone_cut": {
+      "part": "full block face",
+      "direction": "A seamless cut-stone surface of irregular faceted patches and muted mineral mottling, with no cutout or separate element visible."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "Whether the original intends a very slight reddish cast or simply warm brown-grey stone."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "9ee6f2757765db67775516c5418f4be81f486bd727e33089d47f70bd623a9d8b",
+    "suggested_materials": [],
+    "generated": {
+      "family": "add9af30e553a96e1e8123e64fe634a18e826222871306fe5128db4339de9f24",
+      "materials": "055ef6a5030cff1d5ab2e6a20bebad1cbc2e59179318e9d5b78d9f1140ac1360",
+      "identity": "1a8f68b88bab16ed0553eb78b6ce6ba8bd9ca8cf1871c5ffd532bcf34799d20a",
+      "art_direction": "9e9fb9e73d303e7f5c65b24aef0bf47fac588392a7acaf0fc80de731ae6f797f",
+      "preserve": "7f9a257fcbddc877a9bc7868702981652c4587775cca8a7c7467f1d47c56a7e6",
+      "avoid": "b14099d32a2dba3ec6b6cb17d7a0b5d51318328bdad2a9b0f6ed3063ccbf03b1",
+      "faces": "ebbab5cbd6d03512fbd37c38a3ca85d9428bf4f5b8650250a961269e8cefde47",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "30d87337036cfe1e6be151c2bf7b2b49e0f354aedb5e249e374d9d0a1adf1160"
+    }
+  }
+}

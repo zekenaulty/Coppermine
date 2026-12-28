@@ -1,0 +1,55 @@
+{
+  "asset": "create:item/honey_bucket",
+  "name": "Honey Bucket",
+  "family": "items.goods",
+  "materials": [
+    "iron",
+    "organic",
+    "gold"
+  ],
+  "identity": "A metal bucket filled with honey, shown as a single inventory icon with a rounded grey pail and a visible amber fill near the top. The bucket’s handle area is not separate in the sprite, and the honey mass sits inside the rim rather than overflowing.",
+  "art_direction": {
+    "composition": "A compact front-on icon with a dark grey bucket body framing a bright honey interior, keeping the silhouette blocky and readable. Let the bucket read as a simple metal vessel and the honey as a thick, glossy mass nested within it.",
+    "palette": "Cool graphite greys for the pail, with rich amber and golden honey tones highlighted by a few pale warm gleams. Keep the contrast crisp and clean, with the honey clearly warmer than the metal.",
+    "details": "Paint the bucket with hammered iron planes, slightly brighter along the rim and lower edges, and keep the interior honey thick and opaque rather than watery. Add a small pale highlight on the honey to suggest its viscous sheen, while leaving the icon flat and uncluttered.",
+    "character": "Sturdy and practical, but with a warm syrupy richness that makes the contents feel heavy and luxurious. The overall read should be utilitarian first and appetising second.",
+    "surface_treatment": "Use strong angular facets and sparse highlight patches so the metal feels worked and the honey feels dense and glossy without becoming reflective glass."
+  },
+  "preserve": [
+    "Single bucket icon with a clear metal vessel shape.",
+    "Honey visible inside the bucket, occupying the upper interior.",
+    "Blocky rounded silhouette and front-on inventory presentation."
+  ],
+  "avoid": [
+    "Adding a separate lid, spout, or extra fittings.",
+    "Making the honey spill over or forming a distinct external drip shape.",
+    "Turning the icon into a scene or container with a visible background."
+  ],
+  "faces": {
+    "create:item/honey_bucket": {
+      "part": "inventory icon",
+      "direction": "A front-on bucket body in dark iron-grey with a bright amber honey fill nestled inside the top opening, plus a few pale highlight blocks on the honey surface."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "e3d338795eab371fb0965b74daa85e1521c6e1f5a55a45d7d184e88bcfbc334f",
+    "suggested_materials": [],
+    "generated": {
+      "family": "8142ae713c28a08935652aaa62d5eb50946115cd67cc060f8a40bb7a3c0d728c",
+      "materials": "161184a3dfabc0e9ee79771ed4b6b0459a96cf9cb2e41e817f45720ed595fa66",
+      "identity": "aac5c2da4591ec633a5be6863262c26dfd822c39f36534b65ce60ca1386bf9c5",
+      "art_direction": "272cd317ad4e9a84eac4aa56fcec7ebcbc5032dd553da4cbf6bb3bade5ab4936",
+      "preserve": "025dab184d40071381c452459b5767b0cf6a234b46bbe7c3c717cd1fb5a9f7e9",
+      "avoid": "7e0d43853019ec26696257e875a5b0cc7b85e8979e16d57c3da64a94ab7ee871",
+      "faces": "8ece1a0c017cf45330b3e07c85cccc92a7a7b5ed5359fc3652e0b6031981c0b1",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

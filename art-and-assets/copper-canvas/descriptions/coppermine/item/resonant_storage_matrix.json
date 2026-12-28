@@ -1,0 +1,64 @@
+{
+  "asset": "coppermine:item/resonant_storage_matrix",
+  "name": "Resonant Storage Matrix",
+  "family": "items.goods",
+  "materials": [
+    "iron",
+    "stone",
+    "crystal",
+    "redstone"
+  ],
+  "identity": "A square resonant storage matrix icon: a compact grey metal frame surrounds a dark central cavity with four pale violet resonant nodes arranged in a 2x2 pattern. A small pale-yellow indicator block sits at the upper-left corner and the whole piece reads as a contained power/storage component.",
+  "art_direction": {
+    "composition": "Front-on inventory icon with a thick outer frame, a recessed dark center, and four inner glowing elements spaced evenly inside the cavity. The silhouette stays nearly square, with the corner indicator and the inset core doing most of the visual identification.",
+    "palette": "Cool graphite and slate greys, muted lilac resonance, and a tiny warm yellow accent at the upper-left corner. Keep the lighting flat and even, with crisp contrast between the dark cavity and the pale nodes.",
+    "details": "Paint the frame as heavy worked metal with squared corners and a slightly chipped, engineered look, while the inner field remains nearly black and matte. The four node shapes should read as small crystal-lit compartments or lenses, with soft lavender faces and darker separators between them.",
+    "character": "Precise, industrial, and subtly arcane, like a machine part that stores or tunes energy rather than a decorative gem. It should feel compact, disciplined, and a little mysterious.",
+    "readability": "Keep the four inner nodes clearly separated and aligned, since that pattern is the main recognisable state cue.",
+    "material_contrast": "Let the frame stay dense and metallic while the inner resonance elements look smoother, softer, and faintly luminous."
+  },
+  "preserve": [
+    "Square, compact overall silhouette.",
+    "Thick grey outer frame surrounding a recessed center.",
+    "Four inner resonant elements arranged in a 2x2 layout.",
+    "Small pale accent at the upper-left corner.",
+    "No added openings, handles, or extra fittings."
+  ],
+  "avoid": [
+    "Any circular or domed housing.",
+    "Visible text, symbols, or runes.",
+    "Extra ports, sockets, or protruding hardware.",
+    "Busy ornament that weakens the simple 2x2 core pattern."
+  ],
+  "faces": {
+    "coppermine:item/resonant_storage_matrix": {
+      "part": "front",
+      "direction": "the full front-facing item sprite"
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The exact functional meaning of the pale upper-left accent is unclear; treat it as a small indicator or corner highlight rather than a separate control."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "5f4ceb31be3f21825d5d97eed76977873012a1bdd68429cb57a9da7d0c956613",
+    "suggested_materials": [
+      "resonant glass"
+    ],
+    "generated": {
+      "family": "8142ae713c28a08935652aaa62d5eb50946115cd67cc060f8a40bb7a3c0d728c",
+      "materials": "a82972ac64100640111ab695b5ea7108740689cbd87e30eefb22f1e8f3433eee",
+      "identity": "26b4261996b764999e0cad72c90e29ca622ab0d10c3a7683a6541eb59944ef2f",
+      "art_direction": "c3e35966d6083b3f04ee45f390f79ca07803252dfe19fecba6e1f72926c3724e",
+      "preserve": "f6b421c9337ee86413a53cdebec0b15c0c26b3ce4489262f49aeb7275eacad90",
+      "avoid": "d4bc0271800acad31494d68a080ebbeb09e4fc747d6ec6339491594263143527",
+      "faces": "80daeebb7dcf7e4a256f286ab1d32873f32fbbaca9d01dab380d8ccc65d75ef1",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "c57363f591688584c10c4e9bf01d099ee640edf875853311aeefb53a9780e5e2"
+    }
+  }
+}

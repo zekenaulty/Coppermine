@@ -1,0 +1,61 @@
+{
+  "asset": "create:block/smooth_dark_log_top",
+  "name": "Smooth Dark Log Top",
+  "family": "flora.wood",
+  "materials": [
+    "bark",
+    "honey_oak"
+  ],
+  "identity": "A smooth dark log top: a square cut end with concentric growth-ring blocks and a tiny darker heart at the center. It reads as a solid timber end face with no openings or hardware, and the whole sprite is one flat wood cross-section.",
+  "art_direction": {
+    "composition": "Keep the face as a simple nested-square wood end grain, with the center slightly darker and the outer rim a deeper bark-brown band. Use soft stepped rings and subtle corner shading to preserve the blocky, sawn-log silhouette.",
+    "palette": "Deep walnut and chocolate browns with a muted honey-brown inner ring, low-contrast and warmly earthy. Shadows should be only a little darker than the body so the end grain stays readable and calm.",
+    "details": "The sprite should show a clean cut end, with a square border, a broad middle ring, and a small darker square core. Texture should feel smooth and polished for a trimmed log, not rough bark, with the grain arranged concentrically rather than lengthwise.",
+    "character": "Quiet, sturdy timber with a crafted, slightly refined feel, like a well-finished log end in a clockwork woodwork set. It should feel practical and neutral, not decorative.",
+    "surface_treatment": "Paint the growth rings as blocky nested squares with gentle tonal shifts, using only a few firm shadow shapes.",
+    "edge_character": "Keep the outer edge slightly darker and heavier so the block reads clearly against neighboring textures."
+  },
+  "preserve": [
+    "Square log-end silhouette.",
+    "Concentric ring layout with a darker center.",
+    "Single solid timber face with no holes, fittings, or seams.",
+    "Overall wood end-grain orientation as the object's identity."
+  ],
+  "avoid": [
+    "Any bark strips running vertically along the face.",
+    "Metal bands, knots, cracks, or carved symbols.",
+    "A hollow center or any opening.",
+    "High-contrast circular rings that break the square log feel."
+  ],
+  "faces": {
+    "create:block/smooth_dark_log_top": {
+      "part": "log end cap",
+      "direction": "A square cut wood face with a dark central core, a mid-brown inner ring, and a deeper outer border, all arranged as nested blocky rings rather than straight grain."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "Whether the original wood should feel more like stripped dark timber or stained timber; the sprite reads as a dark, smooth wood end either way."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "05e53ebf3a1f7118c1f05e09e60bba881857f76dcda38dae502c85f5d465478f",
+    "suggested_materials": [
+      "dark timber"
+    ],
+    "generated": {
+      "family": "ea3afdc24acc2ee25cfee65326aef519bae973def88e73a648e26d689b60ea40",
+      "materials": "ca91efd50e789f10e9934d911bcc2c9f0a5394e1b4943b60f0bd28542ed0224b",
+      "identity": "d88131becb8b46df59df625ce3c5ae70e13dd2697e043b79531af9fc8c608467",
+      "art_direction": "fcbd69aa982fd2ff498bfb6b09eb766ca8ff41338a9629933c8ebf8c94f8ffa6",
+      "preserve": "c93fc46390aae878c5935963383c04d0f04ee2c5984df34112a01d55a6b42940",
+      "avoid": "db34235d1e5ceb8ebae987c619df1490bea12aef4cf8c89c9d3771f88e2fc633",
+      "faces": "d42cb0a85c5e6a081753b274eb7a6868a58c857c99be01094bd99c5e749d469c",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "8727285bce561ae5f9a1c99f93b6c1497a81904e6eb561f7327f3c9911e9672f"
+    }
+  }
+}

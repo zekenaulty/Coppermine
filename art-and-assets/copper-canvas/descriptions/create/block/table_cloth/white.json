@@ -1,0 +1,59 @@
+{
+  "asset": "create:block/table_cloth/white",
+  "name": "White",
+  "family": "architecture.cloth",
+  "materials": [
+    "wool",
+    "paper"
+  ],
+  "identity": "A white table cloth draped over a small tabletop, with a checked cloth top, a hanging front skirt, and narrow side drops on the left and right. The lower edge has a simple fringe, and the cloth reads as a soft decorative cover rather than a rigid block.",
+  "art_direction": {
+    "composition": "Keep the cloth as a flat, rectangular covering with a pale check pattern on the top and a longer hanging skirt below. Let the skirt and side drops feel lightly folded and gravity-led, with the fringe clearly separated at the bottom edge.",
+    "palette": "Warm white and cream with soft beige-grey checks, a muted taupe hem, and tiny off-white fringe accents. Shadows should stay gentle and grouped, with only slight cool tinting in folds.",
+    "details": "Make the fabric look woven and slightly plush, with alternating light and darker squares that stay orderly across the top. The hanging sections should be simpler and smoother than the tabletop, with a neat hem and small cut fringe at the bottom.",
+    "character": "Quiet, tidy, and domestic, like a well-kept cloth in a workshop or kitchen. It should feel clean and handmade, with subtle warmth rather than brightness.",
+    "folds": "Use only a few broad fold shapes, mostly where the cloth breaks over the table edge and at the lower hanging corners.",
+    "pattern": "Keep the check pattern understated and regular, avoiding any motif or embroidery beyond the woven grid effect."
+  },
+  "preserve": [
+    "A square top surface visible from above.",
+    "A hanging cloth skirt wrapping the front and sides below the tabletop.",
+    "A distinct lower fringe along the bottom edge.",
+    "Separate narrow side-drops on both sides, not a continuous solid block."
+  ],
+  "avoid": [
+    "Hard seams, buttons, or straps.",
+    "Any printed emblem, lace, or decorative border beyond the simple fringe.",
+    "A heavy curtain look; it must remain a table covering."
+  ],
+  "faces": {
+    "create:block/table_cloth/white": {
+      "part": "top cloth field",
+      "direction": "A flat square of pale woven cloth with a soft checker pattern, shown as the visible tabletop surface. The weave should read clearly, with subtle tonal blocks rather than a bold print.",
+      "kind": "guided"
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "6ad0ef7bf5a7de8ca1bac886a33cddc22ad85577d131b9359da9f96d32f4b4ab",
+    "suggested_materials": [
+      "linen"
+    ],
+    "generated": {
+      "family": "241630097185f43f9b116f6d3405095cbc80d5be595ddac1fa8448d392bc3266",
+      "materials": "fd8e8eb82edb8a1c3b1ae287cda9e703553d26e6d79159f21458301ea4967491",
+      "identity": "c83606c8dd16967805b06c1495bec39745c426d05c7fcb9e9fbbe1dc5a08cd0c",
+      "art_direction": "7cbdf8c35bca30509194fe3ef4fd1418a15a006e7c6634d4092886ce45499710",
+      "preserve": "a7665ae6764cdb75a108cf13dcbfd59b1968e0a5a8e94b9d465e1558e1efea5d",
+      "avoid": "71d18056295c73a1ba1487e38d90be475fea58dcf2f2ade9a3a053455c229de7",
+      "faces": "6dd4a1cf359d7a9e1d8bc2e73ac50280fc24f8f8e96fcbd8293c41b064e41474",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

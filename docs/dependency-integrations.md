@@ -108,6 +108,8 @@ The [isolated transfer fixture](../tools/mcbotty/fixtures/foldtransfer/) listens
 
 Check `FTBChunksExpectedImpl.getPlatformSpecificProperties` as well. On NeoForge it registers `BLOCK_EDIT_MODE` and `BLOCK_INTERACT_MODE` separately. The probe requires both server-side checks on the exterior in addition to room permission and route consent. That conservative fixture rule establishes no general policy for automation.
 
+In the [two-player comparison](evidence/foldstone-party-396/), leadership changes fired `TeamEvent.OWNERSHIP_TRANSFERRED` while both players remained party members. The previous owner became an officer. Removal and rejoining fired `PLAYER_CHANGED`. On upgrade recheck both events, effective ranks and both block permissions with a second member keeping the original claim active. The test probe explicitly withdraws route consent after removal.
+
 ## Dependency Integration Matrix
 
 All 22 locked JARs from `coppermine/mods.lock.json`, plus 7 embedded JarInJar libraries (the client renderers' own Fabric API and shader-parsing libraries are not listed):

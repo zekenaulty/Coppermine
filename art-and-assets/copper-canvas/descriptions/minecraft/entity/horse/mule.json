@@ -1,0 +1,63 @@
+{
+  "asset": "minecraft:entity/horse/mule",
+  "name": "Mule",
+  "family": "creatures.beasts",
+  "materials": [
+    "hide",
+    "leather",
+    "organic"
+  ],
+  "identity": "A mule’s unfolded skin with its tack: head, muzzle, ears, body, four legs, tail, chest patch and saddle pieces in the standard horse layout. The silhouette and placement of the face, mane, legs, saddle, straps and tail must stay readable, with the muzzle facing forward and the tail hanging at the rear.",
+  "art_direction": {
+    "composition": "Paint it as a sturdy pack animal with a compact, blocky build and clearly separated tack pieces. Keep the coat dark brown overall, with lighter muzzle and chest accents and a black tail tuft.",
+    "palette": "Deep umber hide, warmer brown highlights, pale tan muzzle and chest patch, and dark near-black tail and shadowed tack. Use restrained brass-like warmth only in reflective-looking hardware areas implied by the harness paint, while keeping the surface matte and hand-painted.",
+    "details": "Emphasise coarse animal hide with smooth, rounded shading on the head and body, darker folds around the legs and jaw, and a slightly lighter underside. The saddle and straps should read as worn leather with compact, functional seams and straps, not ornate decoration.",
+    "character": "A dependable, work-worn mule with a calm, sturdy presence and simple pack gear. The coat should feel practical and rugged rather than decorative.",
+    "paint_handling": "Use chunky inked contours and two or three strong shadow shapes per part, with subtle tonal variation inside each hide panel.",
+    "tack": "Make the saddle and straps look snug and utilitarian, with weathered leather edges and tidy fastening lines."
+  },
+  "preserve": [
+    "Mule anatomy and standard horse-skin layout.",
+    "Head, ears, muzzle, body, chest, legs and tail positions.",
+    "Saddle, saddle straps, muzzle wrap and chest harness pieces where the original places them.",
+    "Black tail tuft and the dark overall coat contrast.",
+    "All painted parts must remain fully readable in the same model regions and proportions."
+  ],
+  "avoid": [
+    "Adding new harness parts, openings, markings or ornaments not present in the sprite.",
+    "Turning the muzzle wrap or chest harness into metal hardware.",
+    "Changing the silhouette or relocating the saddle, ears, tail or legs."
+  ],
+  "faces": {
+    "minecraft:entity/horse/mule": {
+      "part": "mouth saddle wrap",
+      "direction": "A small leather noseband wrapped around the muzzle, painted in dark brown with warmer worn edges and a snug oval fit over the front of the head. By part: mouth saddle wrap: The muzzle wrap is a snug leather noseband around the front of the mouth, painted as dark brown worn hide with a rounded fit and slightly lighter rubbed edges; saddle: The saddle is the main back riding pad, a compact dark leather seat with seams and worn corners, sitting squarely on the spine; head saddle: The head saddle is the leather headpiece over the skull, with brown straps and a slightly raised top panel between the ears; left saddle line + right saddle line: These are the two side straps of the tack, thin leather lines dropping from the saddle with taut, weathered brown shading; left saddle mouth + right saddle mouth: These are the bit-side mouth fittings, shown as small pale grey metal pieces at the muzzle, compact and readable; left ear + right ear: The ears are upright mule ears in brown hide, pointed and sturdy with darker bases; head: The head is the main face and skull mass, dark brown hide with a blocky muzzle and subtle cheek planes; left chest + right chest: The chest is the front shoulder and breast area, marked by a lighter tan patch over the dark coat; left front baby leg + left front leg + left hind baby leg + left hind leg + right front baby leg + right front leg + right hind baby leg + right hind leg: The legs are all four sturdy limbs, painted in dark brown hide with simple joint shading and compact hoof ends; upper mouth: The upper mouth is the top of the snout and jaw, a dark brown muzzle section with a firm, square profile; body: The body is the main torso, broad and pack-animal heavy, in deep brown hide with quiet shading; head parts: These are the remaining head-adjacent skin pieces, matching the same brown coat and keeping the face seams neat; tail: The tail is a hanging black tuft, dense and nearly solid, with a narrow root and fuller lower mass."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "Whether the light tan chest patch is intended as fur or a worn tack highlight; keep it subdued and natural.",
+    "Exact trim colour on the saddle hardware areas; treat them as dark worn leather with only minimal warm highlights."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "a4e667e80afad3872eb36ba3f7f055ca1e30a90876d5080da96e1af4187073fc",
+    "suggested_materials": [
+      "felt"
+    ],
+    "generated": {
+      "family": "a4d1af5678d290dd9740c18ac9340239288fc545c1303b06f291c5569d5febd5",
+      "materials": "3037900e279940ad73b07088d7c36038361f91cfea5447b55b4d4609b80b632c",
+      "identity": "fe1a850553f47743d81dcc840bca013e74c86f4b6c1eb7856bd383dedc2925a8",
+      "art_direction": "b092777e6edc0ea4cc83237cf2a6184018a6011ea5cedde4750b5b4ee9a0557b",
+      "preserve": "9f7bd80b942e62b7e1db02a1f1eab1d21b2168f4b54fa4f36446aeb299414952",
+      "avoid": "fc9318b56cb700e8dc1928d446e4b7d080497361d1344296eec1eea49a07aaa1",
+      "faces": "cfd006c4a431431fbfbaedae0a45d2edfb5c858ae29dc016854a78dd2647ba8e",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "79df9cadab21f5b87ff1e4a340d651cff6e30e45e0f2c34e7ef4e67bbf72ddab"
+    }
+  }
+}

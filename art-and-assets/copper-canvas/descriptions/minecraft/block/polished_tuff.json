@@ -1,0 +1,59 @@
+{
+  "asset": "minecraft:block/polished_tuff",
+  "name": "Polished Tuff",
+  "family": "terrain.rock",
+  "materials": [
+    "stone"
+  ],
+  "identity": "Polished tuff block: a uniform stone surface used on all six faces, with no special seams, openings, or directional features. The sprite reads as a single full-face tile for the block, meant to repeat seamlessly across all sides.",
+  "art_direction": {
+    "composition": "Paint a compact, even field of squared rock facets and softened chips, with the surface reading as cut and honed rather than layered or granular. Keep the block visually quiet and regular so it tiles cleanly from any angle.",
+    "palette": "Muted blue-grey and olive-grey stone tones with a few slightly warmer khaki notes, all kept low-contrast and subdued. Shadows should be shallow and grouped into small, blocky patches rather than dramatic veining.",
+    "details": "Use broad, irregular rectangular patches and faint mineral mottling to suggest dense polished volcanic stone. Preserve the impression of a restrained, stone-like block with subtle facet breaks and no strong directional grain.",
+    "character": "Solid, calm, and utilitarian, with a hand-finished but weathered mineral feel. It should look durable and architectural, not ornamental.",
+    "surface_rhythm": "Let the blocks of tone drift across the face in an offset, masonry-like rhythm, but keep every mark soft enough to remain a single repeating stone texture.",
+    "lighting": "Use even illumination with only light contact shadows at internal breaks, so the texture stays readable as a flat block face."
+  },
+  "preserve": [
+    "One seamless 16x16 texture used identically on all six faces.",
+    "No openings, seams, hardware, or separate top/bottom features.",
+    "The block must remain instantly recognisable as polished tuff and tile cleanly in all directions."
+  ],
+  "avoid": [
+    "High-contrast cracks, heavy speckling, or obvious stratification.",
+    "Any added ornament, trim, inset panels, or directional wear."
+  ],
+  "faces": {
+    "minecraft:block/polished_tuff": {
+      "part": "full block face",
+      "direction": "A single flat stone tile made of muted rectangular facets and soft mineral patches, with no distinct border or inset; the whole sprite is the block surface and should read as polished tuff across every side.",
+      "kind": "guided",
+      "preserve": [
+        "The polished layout the guide shows: its bevelled frame or cut slabs, one block per square"
+      ]
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "f159e2ce0339ec47f5dfddcdd60a090784147334d432e9a85aa4931208239236",
+    "suggested_materials": [
+      "tuff"
+    ],
+    "generated": {
+      "family": "add9af30e553a96e1e8123e64fe634a18e826222871306fe5128db4339de9f24",
+      "materials": "055ef6a5030cff1d5ab2e6a20bebad1cbc2e59179318e9d5b78d9f1140ac1360",
+      "identity": "fbec0d8c09542cafd4f2570e83920315efd8527c4fada884fafecbb22753b07c",
+      "art_direction": "3bce248d3ce7fa627de7d101ca2974bde238ca44ff510e6951a9e8bb62c4beb3",
+      "preserve": "5912c268e74a88b2883a9a5830225be7d09684da50e3893873608a7d292fe938",
+      "avoid": "0ecae0f7599a96953c490a575837211f547a7a90d54ca66cf250704ee9219d88",
+      "faces": "cb1b13169be93fd80fbb3c667eccb007fcce52070da0291b2eb863e64fa37de8",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

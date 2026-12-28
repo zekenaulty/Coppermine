@@ -1,0 +1,68 @@
+{
+  "asset": "minecraft:block/red_candle",
+  "name": "Red Candle",
+  "family": "architecture.lighting",
+  "materials": [
+    "fired_clay",
+    "organic"
+  ],
+  "identity": "A small red candle with a short central wick on top, shown as a thin vertical wax stick in block form and a compact standalone item icon.",
+  "art_direction": {
+    "composition": "Paint the candle as a narrow, slightly faceted wax column with a flat top and squared lower body, keeping the tiny wick centered and exposed only at the crown. The lit version should add a small flame at the wick without changing the candle’s silhouette or adding any spill or halo.",
+    "palette": "Deep crimson wax with darker burgundy side planes, a warmer orange-red lift on the lit version, and a tiny dark navy-brown wick accent. Keep the lighting local and restrained, with soft hand-painted shifts rather than glossy shine.",
+    "details": "The block sprite is a simple upright candle body with the wick peeking from the top edge, while the lit sprite keeps the same body and replaces the wick tip with a tiny flame. The item icon shows the candle front-on as a short red wax stick with a small dark wick centered at the top.",
+    "character": "Quiet, handmade, and slightly rustic, like a small devotional candle from a clockwork workshop rather than a glossy decorative prop.",
+    "surface": "Use smooth wax planes with very subtle vertical streaking and a few soft edge facets, leaving most of the body plain and calm.",
+    "flame": "For the lit texture, keep the flame tiny and crisp, with a warm orange core and a darker base anchored directly on the wick."
+  },
+  "preserve": [
+    "Thin upright candle silhouette.",
+    "Single short wick centered at the top.",
+    "Lit and unlit states must keep the same candle body shape.",
+    "Item icon remains a compact front-on candle with a visible top wick."
+  ],
+  "avoid": [
+    "Do not add a holder, plate, or melted puddle.",
+    "Do not widen the candle into a taper or pillar with multiple wicks.",
+    "Do not add smoke, dripping wax, or a flame larger than the candle head."
+  ],
+  "faces": {
+    "minecraft:block/red_candle": {
+      "part": "wax body",
+      "direction": "A narrow vertical red wax column with darker side planes, a flat top, and a tiny dark wick peeking from the upper center."
+    },
+    "minecraft:block/red_candle_lit": {
+      "part": "wax body and flame crown",
+      "direction": "The same narrow red wax column, now topped by a small warm flame at the wick, with no glow extending beyond the candle shape."
+    },
+    "minecraft:item/red_candle": {
+      "part": "inventory candle icon",
+      "direction": "A compact front-on red candle stick with a short dark wick centered at the top, cleanly separated from the transparent background."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The block sprite reads very minimally, so the lower edge and any tiny bevels should stay understated."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "2e0bba8ac6f84bfe1bda8b093a017013074ebfd803b5c94ea97820725b408918",
+    "suggested_materials": [
+      "wax"
+    ],
+    "generated": {
+      "family": "faea15d55113c772ecafd0c889197bb1807bd80f92c5ad60f5b08c57150801bf",
+      "materials": "e40d616f8a9c9759bf7e43b84312da6eca086d66e311de0fe515f0723072a37a",
+      "identity": "c950a6e684498bb2ef20a97f0148f369592738b45155b22064ff0213df9733cd",
+      "art_direction": "9a9b97d1a4e0627ea262fa1378f750604cf2d0d7dd20ee57f7bfe1f261bdf4bd",
+      "preserve": "1d6c3240fc529f26e09e1b9d61de2edf81c06f8fd51525d124bd55e2aba2b2ed",
+      "avoid": "50793258e4a59cb4c1d757eee0ec2a5203f30913f52d64a994cc58807dabfb71",
+      "faces": "44f92286d172138339122c5434386fc623fb32d3eafcd14d1df8c2e2b70f1883",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "28e6bc3adbf1b2789f17da19e0fa4696f427871ba77a4875eb0792a3df0600ea"
+    }
+  }
+}

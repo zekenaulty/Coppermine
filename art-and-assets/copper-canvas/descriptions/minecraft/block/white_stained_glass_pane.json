@@ -1,0 +1,57 @@
+{
+  "asset": "minecraft:block/white_stained_glass_pane",
+  "name": "White Stained Glass Pane",
+  "family": "architecture.glass",
+  "materials": [
+    "glass"
+  ],
+  "identity": "A single white stained glass pane, shown as the thin upright crossbar that runs through the centre of the sprite and represents the pane’s connected glass edge.",
+  "art_direction": {
+    "composition": "Keep the sprite almost entirely open and transparent, with only the narrow central strip of pane glass painted as a continuous vertical form. Let the strip read as a slim, straight glass connector rather than a full block, with clean empty space on both sides.",
+    "palette": "Very pale milky white with faint cool-grey and lavender tinting, plus a slightly brighter rim on the lit edge and a few soft translucent streaks.",
+    "details": "Paint the centre strip as clear stained glass with subtle opacity, gentle vertical banding, and delicate edge highlights where the light catches. Preserve the pane’s narrow, exact silhouette and its see-through character, with no extra frame, hinges, or hardware.",
+    "character": "Delicate, airy, and precise, like a thin strip of hand-finished glazing in a clockwork conservatory.",
+    "surface": "Use faint irregular streaks and a softly luminous core so the pane feels glassy rather than opaque paint.",
+    "readability": "Keep the connected centre bar unmistakably slim and straight, with the surrounding canvas left empty to emphasize transparency."
+  },
+  "preserve": [
+    "A single narrow vertical pane element centered in the texture.",
+    "Transparent stained-glass appearance with only the pane itself drawn.",
+    "Straight upright orientation and slender silhouette.",
+    "No added frame, fittings, or side pieces."
+  ],
+  "avoid": [
+    "Thickening the pane into a solid rod.",
+    "Adding window mullions, sockets, or decorative patterns.",
+    "Turning the sprite into a full block of glass fill."
+  ],
+  "faces": {
+    "minecraft:block/white_stained_glass_pane_top": {
+      "part": "pane strip",
+      "direction": "A thin vertical glass strip occupies the centre of the sprite from top to bottom, with pale translucent white tint and soft streaks through the middle. The rest of the canvas stays empty so the piece reads as a narrow connected pane rather than a solid slab."
+    }
+  },
+  "shared": [
+    "minecraft:block/white_stained_glass"
+  ],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "72a583430c8ee372f1c842cb3df2794208f351961b1d13ee36b6b763304cc76a",
+    "suggested_materials": [],
+    "generated": {
+      "family": "cc20a6dcfbb432f6504c36539d8bfe6c7d03d23ca59cd7e1058c89ab0bcef9ae",
+      "materials": "aa4ba403ec64a6d050346d7da04ebb3a89bad28b6c0260f77fcfb30e0ddf671a",
+      "identity": "c2a11aee9200b188c8fabfacfbd069b46f6406166355cbf7914ebcbc420afed6",
+      "art_direction": "adcf01740a2a03f933946b7b84cfba2c80459c5a1f3dba0c0cbe00073351446c",
+      "preserve": "5ac5b49d09a68939f7ad8f182fe72b58c24b82f5f610316253ca50f467eb42df",
+      "avoid": "c462c1977073052278216d38da6153ab5e2e710a48e9ada8aec16e1711eedc90",
+      "faces": "cfb3f0c434fcd3744b951f763138a8f301624175512b8a63d02ae71d7a1d6601",
+      "shared": "2c2aa2802b38108a7ea265e38c2584dfa433b7a3ae38c7b29ff1bfa6607dc78f",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

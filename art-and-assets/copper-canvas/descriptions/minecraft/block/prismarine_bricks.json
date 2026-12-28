@@ -1,0 +1,56 @@
+{
+  "asset": "minecraft:block/prismarine_bricks",
+  "name": "Prismarine Bricks",
+  "family": "architecture.masonry",
+  "materials": [
+    "stone",
+    "crystal"
+  ],
+  "identity": "A prismarine brick block: a full cube of aqua-blue stone assembled from rectangular masonry units with a tight, repeating brick pattern. Its surface reads as a continuous all-over block texture with no openings, fittings, or directional features to preserve beyond the cube itself.",
+  "art_direction": {
+    "composition": "Build it as a small-scale masonry surface of interlocking rectangular blocks, keeping the pattern evenly tiled across the whole face so the cube feels like a manufactured reef-stone block. Use crisp joint geometry and slightly varied stone facets to give the brickwork a carved, underwater-engineered feel.",
+    "palette": "Cool seafoam teal, turquoise, and blue-green with darker aquatic seams and a few paler mineral planes. Keep the contrast gentle and luminous rather than gritty, with quiet midtones and selective shadow in the joints.",
+    "details": "The brick pattern should be chunky and regular, with blocky seams forming a loose grid of rectangular units and subtle tonal shifts between stones. Add only modest edge emphasis and small chipped planar breaks so the surface feels hard, polished, and mineral-rich without looking weathered.",
+    "character": "Ancient aquatic masonry with a clean, engineered calm; more reef fortress than rough quarry stone. It should feel sturdy, slightly magical, and cool to the touch.",
+    "surface_rhythm": "Let the masonry read in broad rectangular patches, but avoid overly busy micro-noise; keep the pattern legible at game distance.",
+    "lighting": "Use even illumination with just small contact shadows in the joints and a soft lift on a few faces for the animated-painted look."
+  },
+  "preserve": [
+    "A single cube texture that tiles on all six faces.",
+    "The visible prismarine-brick layout: interlocking rectangular stone blocks with darker joints.",
+    "No openings, hardware, borders, or separate parts; the block should read as solid masonry."
+  ],
+  "avoid": [
+    "Do not add cracks large enough to suggest damage stages or overlays.",
+    "Do not introduce metal, wood, glass, or organic growth."
+  ],
+  "faces": {
+    "minecraft:block/prismarine_bricks": {
+      "part": "full block face",
+      "direction": "The sprite shows a continuous field of prismarine masonry, arranged as offset rectangular bricks with darker seams and a few lighter stone planes breaking up the teal surface. Paint it as solid underwater stonework with no apertures or fittings, just the repeating brick pattern filling the whole square."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "cfc4ab364fb80b8d0114e0573af23055aafdd28e21c000a58c2fb8c36e5fedb2",
+    "suggested_materials": [
+      "prismarine"
+    ],
+    "generated": {
+      "family": "87b90911a81fefaedf4db215bb65e87d301d5122c4a7e013a3279aef77b72022",
+      "materials": "2cdf6966311a96785316a50fa54630954e2bbcb4cd43ff6b5d94d8f8c9e420da",
+      "identity": "12e0a4db8bdbac6f0d44c344e65e7fc6850735950cc652954678dfb4be791c6e",
+      "art_direction": "b93e4b3bb8d5f9c03a4945e032301f34bf6cfb41de7f21ed76379c00b0442c27",
+      "preserve": "fb0e6e4bdba771bdc19befe48251d93fa46d4154f5cd582a009c16b313405bf5",
+      "avoid": "618454d638d0eab525315e3790f0fe518f1f521ba2485c7896788f646a2077dc",
+      "faces": "6d4c283795c8b59e427b2e5c6fec3689b15462ff8f3746b80722ddf6f1af2f38",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

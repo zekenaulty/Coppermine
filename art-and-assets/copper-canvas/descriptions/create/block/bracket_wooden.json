@@ -1,0 +1,59 @@
+{
+  "asset": "create:block/bracket_wooden",
+  "name": "Bracket Wooden",
+  "family": "architecture.planks",
+  "materials": [
+    "honey_oak",
+    "iron"
+  ],
+  "identity": "A small wooden bracket made of stacked blocky pieces: a thick square-backed support with a large square opening on one end and stepped wooden arms extending from the opposite side.",
+  "art_direction": {
+    "composition": "Build it as a compact mechanical timber support with crisp plank faces, darker seams, and squared layered joints. Keep the silhouette blocky and offset, with the square opening clearly readable as a void in the main support.",
+    "palette": "Warm honey-oak browns with slightly lighter worn faces, deeper brown joints, and a near-black interior cavity; tiny grey metallic accents only where the bracket edge reads as hardware.",
+    "details": "Paint the wood with broad grain blocks, a few subtle knots, and heavier shadow at the overlaps between the stacked sections. The opening should stay dark and square, with the surrounding frame edged by sharp ink contours and small chamfers.",
+    "character": "Practical and workshop-made, like a sturdy bracket cut from well-used timber and fitted into a clockwork structure.",
+    "shadow": "Use two or three bold shadow shapes to separate the layered bracket pieces and emphasize the inset void.",
+    "surface": "Let the front and side faces differ slightly in grain direction so the form reads as assembled timber rather than a single plank."
+  },
+  "preserve": [
+    "Keep the object a compact bracket-like support with one large square opening.",
+    "Preserve the stepped, offset arrangement of the wooden masses.",
+    "Keep the opening on the same end and maintain the blocky silhouette and visible joints."
+  ],
+  "avoid": [
+    "Do not add hinges, straps, fasteners, or extra sockets.",
+    "Do not round the form into a curved bracket or turn it into a full frame."
+  ],
+  "faces": {
+    "create:block/bracket_wooden": {
+      "part": "The atlas’s shared large body region for the bracket’s main support faces and broad timber surfaces.",
+      "direction": "This region should paint the broad wooden blocks with honey-oak boards, slight tonal variation, and the dark square opening cut through one side.",
+      "kind": "guided"
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The sprite reads as a wooden bracket or support piece rather than a clearly named household object."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "5f904b098a3d5446c32e5336ab58b109d67318309d565f13752b8facc047783a",
+    "suggested_materials": [
+      "dark metal fitting"
+    ],
+    "generated": {
+      "family": "bd011e4fee56b9c08adb29cc010306e56190ea401c633c780622e2a95c6c9f3f",
+      "materials": "be3a9c207cc639d5ba7ed6c64e0e38e318674d47b90465803c9b558607f57fae",
+      "identity": "9b8804453c7ed83c2df0bc22218e441d346668a90beb57f54209c7cbb27f1b47",
+      "art_direction": "a5f7c5d0849958289dc0a13a61503f3ed407122d3bd5947678be17c844504e83",
+      "preserve": "56706939f1b0dcca74fc8398f4abd912814b74ac248a8448f4ddfd11836a523d",
+      "avoid": "8fbf4067a737a9f44b23d626746b5339f1238d0d39d4e1dc3d113af4ede006dd",
+      "faces": "eaa6562e5b82ef7866861f4b19869ca8e5194c79334b7e93d2126d7b631fd520",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "46f450a5fa085472af041f19ebcc55e5f84f500260ce63abcfd8797f19bf14d5"
+    }
+  }
+}

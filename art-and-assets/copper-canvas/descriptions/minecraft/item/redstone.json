@@ -1,0 +1,56 @@
+{
+  "asset": "minecraft:item/redstone",
+  "name": "Redstone Dust",
+  "family": "items.materials",
+  "materials": [
+    "redstone"
+  ],
+  "identity": "A small heap of redstone dust, shown as a loose triangular pile of glowing red mineral powder with jagged little clumps. It has no container, handle, or tool parts, only the compact mound silhouette the player reads at a glance.",
+  "art_direction": {
+    "composition": "Build it as a clustered nugget-pile of irregular red facets, with a denser center and a few stepped edges that imply scattered grains. Keep the sprite compact and emblematic rather than realistic, so it reads instantly as powdered redstone.",
+    "palette": "Deep crimson and scarlet with darker maroon shadows and a few brighter cherry-red facets; keep the color rich and saturated against the transparent background.",
+    "details": "Use chunky pixel clumps and tiny angular highlights to suggest crystalline dust without adding any extra markings. The form should feel like a little mound of gathered ore powder, with soft internal variation and no separate objects.",
+    "character": "Energetic and volatile, like a tiny charge waiting to be used; the pile should feel alive with heat and voltage even while still. It should be bold and readable, but still clearly a simple inventory material.",
+    "silhouette": "Preserve the low piled shape with a slightly broader base and a pointed rise near the upper center.",
+    "surface": "Let the texture break into a few faceted red patches, with darker gaps between clumps and no smooth uniform fill.",
+    "readability": "Keep the object centered and isolated on transparency so the dust reads cleanly in inventory scale."
+  },
+  "preserve": [
+    "Single item icon only, not a block or placed world object.",
+    "Loose mound silhouette with irregular stepped edges.",
+    "Transparent background around the dust.",
+    "Redstone’s identity as a powdered, collectable crafting material."
+  ],
+  "avoid": [
+    "Any container, gem setting, wire, torch, or device form.",
+    "Extra symbols, labels, runes, or glow halo beyond the dust itself.",
+    "Smooth paint-like blobs that erase the granular feel."
+  ],
+  "faces": {
+    "minecraft:item/redstone": {
+      "part": "inventory icon",
+      "direction": "A compact pile of redstone dust made of chunky red facets, darker maroon recesses, and a few brighter scarlet highlights. The sprite is cut out on transparency, with no opening, glass, fire, or separate hardware."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "16f5af1d55715ab3c069885a2db4e1263baa928e8a9cf9e9485052d539df73c4",
+    "suggested_materials": [],
+    "generated": {
+      "family": "e88d53dd0f2c744db39f1e1f78b4f431256ef1acdae1b6a531a5ed8beca21e29",
+      "materials": "258f0616ff57fb2921368858fdbc026008dbe21a4172183b32c18ff0a4ca5d56",
+      "identity": "ca25838e68a303f3896e7405d179a10c95960a61fac91a475da6004d045a0b46",
+      "art_direction": "f682fb7193548fc5326ed27d8888fb30c008e8d0513e3a732395a76a08f70cde",
+      "preserve": "fa53cea50041e52182c10fa914722d284c402f5b98c2ddc320497b61bdfd5c27",
+      "avoid": "ffb942a45526f4c30ea97aa209a07772127a8e93a0cb06f17404d6aeb53b5dcc",
+      "faces": "4f4cee763ead7fe08603b740b67e06707c02305c68321ece613c2d71d41f22c3",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

@@ -1,0 +1,76 @@
+{
+  "asset": "minecraft:block/smithing_table",
+  "name": "Smithing Table",
+  "family": "architecture.furnishing",
+  "materials": [
+    "andesite_alloy",
+    "stained_timber",
+    "forged_iron",
+    "copper"
+  ],
+  "identity": "A smithing table: a compact workbench with a metal-capped top, dark support frame, and a front panel marked by tool-like inlay. Its silhouette stays a simple square workstation block with no extra openings or moving parts.",
+  "art_direction": {
+    "composition": "Keep the object as a sturdy blocky workstation with a heavier dark frame around a central wooden body. Let the top read as a worn metal work surface, while the front and sides feel like stained timber faced with inset iron detailing.",
+    "palette": "Deep brown wood, smoky graphite grey, and muted blue-grey metal with a few warmer copper notes. Use restrained contrast, with the brightest accents reserved for worn edges and the front emblem.",
+    "details": "Give the wood a dark stained grain with soft panel divisions, and make the metal trim slightly chamfered and handled at the corners. The front should feel like a smith’s emblem worked into the face rather than a literal opening, with the top kept flat and utilitarian.",
+    "character": "Practical, compact, and workshop-worn, as if built for steady hammering and careful metal fitting. It should feel more like a precision craft station than a decorative table.",
+    "surface_wear": "Add subtle polish on the top edges and faint scuffing where tools would slide, but keep the surfaces mostly matte and solid.",
+    "metal_character": "Use a cool forged-iron look for the frame, with only a hint of copper warmth in small seams or highlights."
+  },
+  "preserve": [
+    "Square workstation silhouette and centered block proportions.",
+    "Distinct top, side, front, and bottom textures, each with its own layout.",
+    "Front face emblem/inset stays on the front only and does not become a hole or port.",
+    "Top remains a solid working surface with no new openings.",
+    "Dark border/frame around the body is retained.",
+    "Bottom stays plain and recessed compared with the visible faces."
+  ],
+  "avoid": [
+    "Do not add drawers, hinges, handles, vents, or extra sockets.",
+    "Do not turn the front motif into a window or opening.",
+    "Do not introduce ornate carvings, bright brass ornament, or glowing parts."
+  ],
+  "faces": {
+    "minecraft:block/smithing_table_bottom": {
+      "part": "underside",
+      "direction": "A plain recessed square of dark reddish-brown timber with a simple inner border and no fittings."
+    },
+    "minecraft:block/smithing_table_front": {
+      "part": "front panel",
+      "direction": "A stained timber face framed in dark metal, with a central abstract smithing emblem rendered as a pale blue-grey inlay and no opening."
+    },
+    "minecraft:block/smithing_table_side": {
+      "part": "side panel",
+      "direction": "A dark timber side band under a cool metal cap, with a small coppery vertical accent near the left and a heavy shadowed frame around it."
+    },
+    "minecraft:block/smithing_table_top": {
+      "part": "top surface",
+      "direction": "A flat square worktop of dark hammered metal, ringed by a muted frame and broken by subtle lighter wear in the center and along the edges."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The original front emblem is abstract and mechanical, so its exact shape can be reinterpreted as a crafted inlay rather than copied literally."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "a5cd8d57e2556c570d80cf7096eb70e8015ac8406a689e61def1d0dfc918ce18",
+    "suggested_materials": [
+      "darkened steel"
+    ],
+    "generated": {
+      "family": "17837a35074f38e88a6859f21b9b105f5018f21b9c7dc14030f62dc2ee160480",
+      "materials": "490fef9e7428d04acbcc75590d994779e08e4028b18772a9b54ad33d3516fd77",
+      "identity": "3ab6d8a959431c559c4ab2fc8f99cd9a726a4a16e8c1ec40aded68beaaecb4db",
+      "art_direction": "e78c4f56d5c0b7b49746e8dc098626b657dcd436e8c262c4bdc652aec652194f",
+      "preserve": "f9ead1b975f910b9ee9fa84a51599be22178c0a2e15bf0ae5a9e217a2dce69be",
+      "avoid": "8c6653f91f4d2a926f0c823549a191f9543c0c89bca5510764836c47729405b9",
+      "faces": "0d038f60f9776d8cc80209a5eafc8e45191df164320cafa302ac26494f406155",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "e2cb8cf10498f9d3eaeeab4724425bc68cbc5fb968d6b322449e7f1a860b27ec"
+    }
+  }
+}

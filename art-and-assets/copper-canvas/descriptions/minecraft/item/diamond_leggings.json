@@ -1,0 +1,60 @@
+{
+  "asset": "minecraft:item/diamond_leggings",
+  "name": "Diamond Leggings",
+  "family": "items.wearables",
+  "materials": [
+    "crystal",
+    "andesite_alloy"
+  ],
+  "identity": "Diamond leggings as a front-facing wearable icon: a high-waisted turquoise leg harness with two separate thigh tubes and a central crotch gap, read instantly by its symmetrical silhouette and dark side panels.",
+  "art_direction": {
+    "composition": "Keep the bold front-on leggings shape with the waist band across the top, the two leg panels descending evenly, and the inner negative space cutting down between them. Paint it as a compact gem-and-metal harness with crisp edges, centered symmetry, and small stepped tonal blocks that suggest articulated plates.",
+    "palette": "Bright aqua and teal crystal tones with pale mint highlights, deep cyan shadow planes, and a few near-black green-teal edge accents for structure.",
+    "details": "Use faceted crystal-like surfaces rather than cloth, with the brightest highlights on the upper hips and a darker central notch under the waist. The lower legs should taper slightly inward, with clean blocky shading that keeps the icon readable at small size.",
+    "character": "Polished, elite, and slightly magical, like crafted protective gear made from refined gem plates over a sturdy internal frame.",
+    "highlighting": "Place the strongest light on the upper left planes and keep shadows in two bold vertical masses along the inner and outer legs.",
+    "finish": "Let the surface feel hard and glassy but not mirror-bright, with restrained sparkle and no decorative seams beyond the garment structure."
+  },
+  "preserve": [
+    "Front-facing leggings silhouette",
+    "Waist band spanning the top",
+    "Two separate leg sections",
+    "Central inner gap opening",
+    "Symmetrical left-right layout",
+    "Dark side and inner shadow masses that define the leg channels"
+  ],
+  "avoid": [
+    "Adding straps, pockets, belts, or buckles not present in the sprite",
+    "Turning the opening into a filled panel or connecting the legs",
+    "Introducing cloth weave or leather stitching"
+  ],
+  "faces": {
+    "minecraft:item/diamond_leggings": {
+      "part": "inventory icon body",
+      "direction": "Front view of a symmetrical leggings icon with a wide top band, two descending leg tubes, and a centered open gap between them; paint the upper band and outer legs in bright aqua crystal with darker teal side planes and pale mint highlights along the top-left edges."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "8ad5e49c216ab3c02950db0c5cdf10d6f429bb4a17964d3dcd0a06f3009b5654",
+    "suggested_materials": [
+      "diamond"
+    ],
+    "generated": {
+      "family": "103f7b3004ce74de2560201db235fcfa4ff148c297e21cc9bf2ace145c284740",
+      "materials": "96ef49eb2aa9d678af4becc4738492ce8cd9abffa38e75fd297f0d9cc37d3b60",
+      "identity": "dff958b12fdcb4f0569e032d3424e5e472e3225e00f1e6f6cf7913378d22e801",
+      "art_direction": "755d80f05a9b0bf9076fc941c94c954c8263401745aa4f5b42c1d2374f5b0502",
+      "preserve": "98cc0c2ebac6e677ca0da39594d5297a657a080445415835be1a69b06701a5bb",
+      "avoid": "fbe0be0067fa290046bb1908e5ee708f00b8f6826a6373356bb2afabbf0a43f1",
+      "faces": "c7067b14c6147808d7f9d1248f9bd489bc70fd9b95f9dde4f059e8c8db0dd438",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

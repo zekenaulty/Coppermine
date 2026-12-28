@@ -1,0 +1,57 @@
+{
+  "asset": "coppermine:item/coal_dust",
+  "name": "Coal Dust",
+  "family": "items.materials",
+  "materials": [
+    "stone",
+    "slate"
+  ],
+  "identity": "A small irregular heap of coal dust, a loose dark pile with no container or tool parts and no opening.",
+  "art_direction": {
+    "composition": "A compact, low mound made of clustered angular crumbs and powdery clumps, spreading wider than it is tall with a few broken protrusions around the edges.",
+    "palette": "Deep charcoal and sooty graphite with cool grey highlights and faint brown-black warmth in the shadows; keep the magenta background as transparency only.",
+    "details": "Paint it as a scattered mineral pile with rough broken facets, tiny specks, and a few lighter dusty patches where grains catch the light. The silhouette should stay jagged and asymmetrical, with soft powdery transitions inside and harder edges at the outer lumps.",
+    "character": "Dry, heavy, and slightly greasy-looking, like coarse coal fines gathered after crushing or sifting.",
+    "surface": "Use matte dark planes with a few sharper chipped highlights, avoiding any glossy ore sparkle.",
+    "shape": "Keep the mass low and grounded, with uneven lumps and no regular symmetry."
+  },
+  "preserve": [
+    "One standalone pile of coal dust only.",
+    "Irregular low silhouette with scattered protruding clumps.",
+    "No container, handle, markings, or extra parts."
+  ],
+  "avoid": [
+    "Any metallic sheen or crystal glint.",
+    "A tidy circular heap or uniform mound.",
+    "Visible background color as part of the item."
+  ],
+  "faces": {
+    "coppermine:item/coal_dust": {
+      "part": "The full inventory icon silhouette of the dust heap, including the central mound and all surrounding crumbs.",
+      "direction": "Front view of the entire object; paint the clustered coal fragments and powder patches across the whole sprite, with the darkest mass in the center and smaller broken bits around the edges."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "0832b0fe3b8640358a36780bab9eff5095aabe752e6790b2061068961608af30",
+    "suggested_materials": [
+      "coal"
+    ],
+    "generated": {
+      "family": "e88d53dd0f2c744db39f1e1f78b4f431256ef1acdae1b6a531a5ed8beca21e29",
+      "materials": "288d5fe1bb895e31cfa8e817642ec3d6ae5e250d3091e1b9b9f6005bd2582015",
+      "identity": "c21d92161dddc3957435b914df2fa602fabd92fcedf360f527ce9b2bdbfa1c80",
+      "art_direction": "d1fcdd5bd0f5aacd08e8bc3677105493148513a617ca2ae9fa6c6f4bde22a1e5",
+      "preserve": "af60afd03d0779996089834c45a667eb37ce9ce70bea36c21e54c1a7b8abf4f7",
+      "avoid": "523574c18d4bb14a64074c3e5ef54cfd12b1516860ca5507f8e00d6dbe3cca74",
+      "faces": "b24c96d6c12fdc35fd854140dd4b79fe33a5cb483ee6f9c90dfb18d98f10e1f1",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

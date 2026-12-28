@@ -1,0 +1,60 @@
+{
+  "asset": "minecraft:entity/sniffer/sniffer",
+  "name": "Sniffer",
+  "family": "creatures.beasts",
+  "materials": [
+    "hide",
+    "organic"
+  ],
+  "identity": "Sniffer, a bulky four-legged beast with a long squared head, short ears, a broad yellow beak and deep red-brown body plating. Its skin is laid out as separate head, body and six leg boxes, with the body stretching wide and the nose/beak projecting from the front.",
+  "art_direction": {
+    "composition": "Paint the creature as a sturdy natural beast with blocky anatomy and heavy mass, keeping the oversized head, beak, ears and all six legs clearly readable in their original positions. Use broad faceted shadows and hand-painted hide textures, with the darker trunk and lighter yellow facial parts contrasting against the red-brown head and limbs.",
+    "palette": "Deep maroon, russet, oxblood and warm brown for the hide, with vivid golden-yellow on the nose and lower beak. Keep the overall mood earthy and prehistoric, with only small warm highlights and no bright decorative accents.",
+    "details": "The ears are short and square, the head is thick and angled, and the front face is dominated by a pale golden nose plate above a larger golden lower beak. The body is massive and dark, with the legs tall, column-like and evenly spaced beneath it; keep the silhouette blunt and heavy, not sleek.",
+    "character": "Ancient, lumbering and affectionate in presence, like a living digging machine built from warm earth and old hide. It should feel gentle but powerful, with a weathered, plant-foraging temperament.",
+    "surface": "Use coarse hide texture with subtle grain direction on the limbs and darker seams where parts overlap.",
+    "shading": "Group shadows into a few bold blocks under the jaw, along the belly and at the inner leg joints, leaving the broad surfaces calm.",
+    "readability": "Keep the bright beak and nose as the strongest identity cue, with the head and body colours clearly separated."
+  },
+  "preserve": [
+    "Keep the long front nose and lower beak exactly where they sit on the head.",
+    "Keep both ears short and upright near the top of the head.",
+    "Keep the body broad and rectangular with a separate rear body section.",
+    "Keep all six legs present, vertical and evenly distributed under the body.",
+    "Keep the creature as a four-legged sniffer with no added parts, openings or markings."
+  ],
+  "avoid": [
+    "No horns, wings, saddles, harnesses or extra facial features.",
+    "No stripes, spots or symbols that are not already implied by the hide pattern.",
+    "No glossy, slimy or reptilian finish."
+  ],
+  "faces": {
+    "minecraft:entity/sniffer/sniffer": {
+      "part": "left ear",
+      "direction": "A narrow ear box in dark maroon hide with mottled russet and oxblood shading, upright and compact with a soft furry edge feel. By part: left ear: A short upright ear of dark maroon hide, compact and square-edged; right ear: A matching short upright ear, shaded a little differently but still blunt and earthy; body 2: The upper back and shoulder mass, painted in subdued green-brown hide; head 2: The top/front crown of the head, a red-brown skull plane with angular shading; head: The main head and cheek mass, broad and blocky in red-brown hide; nose: The projecting bright yellow nose plate, the strongest facial feature; lower beak: The lower golden beak/jaw beneath the nose, broader and heavier than the nose plate; body: The main torso, a dark maroon bulk of heavy hide; body 3: The rear torso section, continuing the same dark body mass; left front leg: The front left supporting leg, straight and sturdy; right front leg: The front right supporting leg, straight and sturdy; left mid leg: The middle left supporting leg, narrow and vertical; right mid leg: The middle right supporting leg, narrow and vertical; left hind leg: The rear left supporting leg, dark and weight-bearing; right hind leg: The rear right supporting leg, dark and weight-bearing."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "e26d443b0f8f5d7cc9503bf872d80c8170524219e07e2f713fc5ddab392476c2",
+    "suggested_materials": [
+      "None"
+    ],
+    "generated": {
+      "family": "a4d1af5678d290dd9740c18ac9340239288fc545c1303b06f291c5569d5febd5",
+      "materials": "bdafd78901135279d7f4f6f06a01acdf12973e46077053fa3b1d875982d22a63",
+      "identity": "3575ea4aa5093f82d4373ce61e522c25fce4bf62f0c5d33e226f743e4a162f46",
+      "art_direction": "ac8371e40f9ebc50f959aadb1c4dca7627ca4bb8a78ff4fade749865720d3a04",
+      "preserve": "bc6bb2439be5aecfd3d43999be4a6b1e332135f1e1c6a2af7f0542f72e126fe8",
+      "avoid": "b126a1c984437a68468d6c269f514fba84820497b58d7452823b2c0403e654d6",
+      "faces": "48e8358ff01f1b323ea1d67c28d0f564d26ce53cf7ec7f017aa1312df54f88e9",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

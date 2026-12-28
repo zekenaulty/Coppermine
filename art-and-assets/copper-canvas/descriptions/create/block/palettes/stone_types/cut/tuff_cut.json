@@ -1,0 +1,56 @@
+{
+  "asset": "create:block/palettes/stone_types/cut/tuff_cut",
+  "name": "Tuff Cut",
+  "family": "architecture.masonry",
+  "materials": [
+    "stone"
+  ],
+  "identity": "A cut tuff block from Create, shown as a full cube with the same stone pattern carried uniformly across all six faces.",
+  "art_direction": {
+    "composition": "Paint it as a compact cut-stone mass with irregular tuff-like chunks, shallow chips, and softly faceted planes that repeat cleanly on every side. Keep the surface calm and blocky, with no seams, trim, or special face-specific features.",
+    "palette": "Muted grey-olive stone with slightly warmer and cooler patches, lifted by pale chalky flecks and subdued midtone contrast.",
+    "details": "Use a mottled, quarried-stone surface with broken angular patches and a few faint fracture notes, but no strong directional striations. The texture should read as a dressed mineral block rather than raw gravel, with crisp edge control and restrained noise.",
+    "character": "Solid, quiet, and workmanlike, with a slightly weathered quarry finish instead of a polished look.",
+    "surface_rhythm": "Break the face into broad irregular stone facets so the block stays legible at small scale.",
+    "shading": "Keep shadows grouped into a few soft, blocky shapes and avoid high-frequency speckling."
+  },
+  "preserve": [
+    "One uniform 16x16 texture applied to up, down, north, south, east, and west.",
+    "A cubical cut stone appearance with no openings, fittings, or face-specific hardware.",
+    "The overall tuff-like mottled stone read and muted mineral colouration."
+  ],
+  "avoid": [
+    "Any seams, borders, inscriptions, or carved ornament.",
+    "Wood grain, metal trim, bricks, tiles, or polished slab cues.",
+    "Strong directional streaking that would make one face differ from the others."
+  ],
+  "faces": {
+    "create:block/palettes/stone_types/cut/tuff_cut": {
+      "part": "shared cube surface",
+      "direction": "A uniform cut-stone face showing irregular tuff-like mineral patches, soft angular chips, and pale chalky flecks across the full sprite. It is opaque stone with no openings or transparent parts, and the same texture is reused for every cube side."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "1893a4c46fadf9e680a2051a5adbe8286d0d677cec3926bf5fe50c9be325cea5",
+    "suggested_materials": [
+      "tuff"
+    ],
+    "generated": {
+      "family": "87b90911a81fefaedf4db215bb65e87d301d5122c4a7e013a3279aef77b72022",
+      "materials": "055ef6a5030cff1d5ab2e6a20bebad1cbc2e59179318e9d5b78d9f1140ac1360",
+      "identity": "37daf9b326f2b0cc5154bc474848f615ca69e7f5ac4bc9ceb0f915c1a66d7858",
+      "art_direction": "d654f0eefd97a2b28f27c013f920a5f693b022dfabe3b409acc91c2abfc39108",
+      "preserve": "707307866837f3b03dfc53eca22fced531c06955a7efc2a79dbe35022bb90e26",
+      "avoid": "c158b58acb3353657e49d4b68c1c527835999cec10dc7928cea6d3a7bc929b9f",
+      "faces": "ea2f6a589498715d353f8b594466763e566e62192bb602c358b3b191a7fe0201",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

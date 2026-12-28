@@ -1,0 +1,55 @@
+{
+  "asset": "coppermine:block/storage/copper_zinc_barrel_top",
+  "name": "Copper Zinc Barrel Top",
+  "family": "architecture.metal",
+  "materials": [
+    "copper",
+    "andesite_alloy"
+  ],
+  "identity": "The top face of a copper-zinc barrel lid, drawn as a square inset surface with a pale rim around a dark central panel. It reads as a closed storage top with no openings, handle or fittings visible on this texture.",
+  "art_direction": {
+    "composition": "A simple square cap with a narrow light border and a broad darker inner field, keeping the edges clean and flat. The silhouette is rigid and mechanical, with the centre left open as a plain uninterrupted plane.",
+    "palette": "Muted coppery grey-green frame against a much darker teal-grey centre, with the lightest tone reserved for the outer rim. The look should stay subdued and industrial, with only gentle tonal shifts between rim and field.",
+    "details": "Paint the rim as a thin worn metal edge with crisp corners, and the inner square as a large flat panel with restrained brushed texture and slight value variation. No labels, vents, latches or barrel staves should be introduced on this texture.",
+    "character": "Sturdy, utilitarian and clockwork-industrial, like a practical metal cap made for a frontier workshop.",
+    "readability": "Keep the border clearly separated from the centre so the top reads instantly as a distinct lid surface at inventory scale."
+  },
+  "preserve": [
+    "Square barrel-top silhouette with a narrow outer rim and a large central panel.",
+    "No visible opening, handle, lock, strap or side hardware on this texture.",
+    "Flat orthographic layout with the entire sprite filled by the object texture."
+  ],
+  "avoid": [
+    "Any added vents, bolts, seams or markings not implied by the sprite.",
+    "A wooden barrel look or visible staves on this particular face."
+  ],
+  "faces": {
+    "coppermine:block/storage/copper_zinc_barrel_top": {
+      "part": "The barrel lid's outer metal rim and raised edge.",
+      "direction": "all around the perimeter"
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "142918c69738bb45401aaef981fd545cdf33b2febe30036bfe3136d4d217dfe5",
+    "suggested_materials": [
+      "zinc"
+    ],
+    "generated": {
+      "family": "23e1e3d8a77796d09f8c1cee376379cdc5aad19d13283131117c67701db738ed",
+      "materials": "08666c782f01409405e954cd8e4259593fa5ffce83f1e63f6c4fdcd4e517f04e",
+      "identity": "5609641e6ca83a97a9a774d4a95eaa4eb036c119e225dc3cd6267174520a0f2a",
+      "art_direction": "4f172801325f74adfe8ddad0804e8d5202fedadcc73e638ea8123e2e1ad8e4f2",
+      "preserve": "bd54e2ec958a97515def33fdbfd907fe68850dfa8096d031539554a6a3e693ae",
+      "avoid": "fa653d623cb80b4df8a3a5a307d109c0c9bc9aa73b7a5543ddec6a714cb2fef1",
+      "faces": "5468fcdc0e83523546a155beca1e32d89a1544be49123a8c4942d4e3820195a0",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

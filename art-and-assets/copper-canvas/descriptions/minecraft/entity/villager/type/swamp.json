@@ -1,0 +1,60 @@
+{
+  "asset": "minecraft:entity/villager/type/swamp",
+  "name": "Swamp",
+  "family": "creatures.folk",
+  "materials": [
+    "skin",
+    "wool",
+    "stained_timber",
+    "organic"
+  ],
+  "identity": "Swamp villager skin variant, an unfolded villager model texture with separate areas for head, hat, body, legs, folded arms, robe and folded hands. The skin keeps the villager’s recognisable proportions and clothing layers, with the overlaid hat and robe pieces in the same places the model expects.",
+  "art_direction": {
+    "composition": "A simple flat skin sheet with the villager parts packed tightly in a conventional character layout, using bold blocks of colour and compact shadow shapes. The overlayer paints only the hat and robe pieces, leaving the rest of the base figure to read cleanly beneath.",
+    "palette": "Swampy muted browns and moss greens over a deep plum-violet outfit, with very dark shadow accents and a few warm skin highlights. The overall mood is damp, earthy and subdued, but the colours stay saturated enough to read clearly at inventory scale.",
+    "details": "Keep the head broad and rounded with a warm brown face, darker eye and facial detail placement, and a green swamp hat layer with a low brim-like spread. The body, arms, hands and robe should read as layered villager clothing in dark violet and olive tones, with the legs nearly black and the shading grouped into chunky, comic-like facets.",
+    "character": "A swamp-dwelling villager with a heavy, mossy cloak and a calm, rustic look. The design should feel lived-in and natural, as if the clothing has absorbed the colour of reeds, mud and shadow.",
+    "style": "Use larger quiet colour planes on the clothes, then break them with a few crisp darker folds and edge accents.",
+    "readability": "Preserve the villager silhouette and the distinct clothing layers so the profession variant is instantly recognisable at a glance."
+  },
+  "preserve": [
+    "Villager skin layout with separate head, hat layer, body, arms, robe, legs and folded hands.",
+    "Swamp variant identity with green hat layer and dark earthy clothing.",
+    "The overlaid clothing pieces only cover their intended regions and do not add new body parts or openings."
+  ],
+  "avoid": [
+    "Any added accessories, tools, belts, buttons or emblems not present in the original layout.",
+    "Changing the model’s part arrangement or turning the clothing into a different profession shape."
+  ],
+  "faces": {
+    "minecraft:entity/villager/type/swamp": {
+      "part": "head",
+      "direction": "A villager head skin with warm brown skin, darker eye placement and simple facial shading, plus the hat base wrapping the upper head area in swamp green where visible. By part: head: The villager head, painted as warm brown skin with simple face placement and subdued shading; hat: The swamp hat layer, a muted green cap-like covering with olive shadows and a broad low silhouette; body: The torso garment, a dark plum tunic with blocky folds and a calm, shaded front; left leg + right leg: Both lower legs, rendered as nearly black trousers with very little contrast and a straight stance; folded arms: The crossed arms, shown as dark cloth-like arm shapes overlapping the torso with compact shadowing; robe: The outer robe, a mossy olive layer draped over the body with broad, irregular folds; folded hands: The small hand area, kept dark and understated so the folded pose remains clear."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The source sprite is very low-detail and some folds are ambiguous, so small fold placement can be interpreted creatively as long as the layer shapes remain faithful."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "70b5cc8d4f079290bd86299dc8a7d800e1ad926dec1517cde3fe6773a52bb368",
+    "suggested_materials": [
+      "muddy cloth"
+    ],
+    "generated": {
+      "family": "8c6cfbe9005638c555a2ae2fb007d583396ec618959c09c5b9060d6dfcd3c63a",
+      "materials": "e0dba5cb1ed84a77c39b5d06601d9c04832499cccd2f01925864e4fdb1e5ce3e",
+      "identity": "ad9220989d1cf9b64799fff44526bdcbd246e4792d497bc8e2e7cc9c797cbf68",
+      "art_direction": "4bf1a332a1abe9f4da9b6b07921cd18b78c0f4eb09e5eeb85231f9150988e4fd",
+      "preserve": "bf9cbbe610c271fe3a40dcc505bd182e0780d5791f04f352e468631d25571261",
+      "avoid": "fb5523675f13d530888a0ed488f6370bf1975aea423a2e6ca8a7841ee761776a",
+      "faces": "a96bdbbd3a54d3942a729b14eae8d4657d139c2b3ea8c5938dfedb55b29f319c",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "62519e24636bb82f065dbfebcf67a6321e1b6a6c119156e9e3936f9a4e667b95"
+    }
+  }
+}

@@ -1,0 +1,57 @@
+{
+  "asset": "coppermine:item/precision_cog_core",
+  "name": "Precision Cog Core",
+  "family": "machinery.create",
+  "materials": [
+    "brass",
+    "andesite_alloy"
+  ],
+  "identity": "A compact precision cog core: a round golden gear-like disk with a dark central hole and evenly spaced teeth around the rim. It reads as a small mechanical core rather than a full wheel, with a clear circular silhouette and a pierced center.",
+  "art_direction": {
+    "composition": "Build the form as a bright brass wheel with a darker inner hub and a slim ring of tooth segments projecting from the edge. Keep the center open and the outline symmetrical, with the face reading as a flat, carefully machined medallion.",
+    "palette": "Warm polished gold and amber brass against deep brown-black shadow, with a few pale highlights and muted olive-grey structural notes. Use strong contrast in the inner ring and between teeth, but keep the overall tone rich and compact.",
+    "details": "Emphasize crisp chamfers on the tooth edges, a slightly recessed middle, and a few worn bright spots where metal would be handled. The face should feel precise and engineered, with chunky facets and controlled shadow shapes rather than ornamental filigree.",
+    "character": "Tight, engineered, and jewel-like, as if it is the heart of a clockwork assembly. It should feel calibrated and valuable, not decorative or organic.",
+    "lighting": "Use small, hard highlights on the upper facets and deep local shadows tucked behind the teeth and around the center opening.",
+    "surface": "Let the brass surface alternate between smooth polished planes and softer matte areas so the object feels hand-finished rather than mirror-bright."
+  },
+  "preserve": [
+    "Circular cog silhouette with evenly spaced outer teeth.",
+    "Dark open center hole.",
+    "Single front-facing item sprite with no extra parts or attachments."
+  ],
+  "avoid": [
+    "Adding spokes, bolts, or a shaft.",
+    "Turning the center into a filled hub or gem.",
+    "Making the teeth irregular or asymmetrical."
+  ],
+  "faces": {
+    "coppermine:item/precision_cog_core": {
+      "part": "the whole inventory icon face",
+      "direction": "front view: a brass cog disk with a dark circular center opening, a bright inner ring, and blocky teeth around the perimeter"
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "48e2c7b5fdfd67aa76f520822d78ae352975f89c9e7005e237b4e53592b667ba",
+    "suggested_materials": [
+      "dark brass"
+    ],
+    "generated": {
+      "family": "61fc734af76956d332587ffa16d1e4a9541cfec0fa2f5eff9505e5b03370f584",
+      "materials": "052af85fb4675680dc666b0e17dd04b1249378003ca53c0aff39178e7b980742",
+      "identity": "19ef56f9d235c8495d79b0494a38ffce50753a2eec77226031493f6e9d99f475",
+      "art_direction": "97b9899f2e713745bbe30492410f1df5eccc847b0a5a4e5d59fac4625009009a",
+      "preserve": "6c8419032c16e68d5e7527d278f98b771259b432080a1049c9d556e1ec8cecab",
+      "avoid": "7871551804086ff5eb5cc6fce4a603b9be21b4194891e320f61ba2334d709334",
+      "faces": "4c6c78072e21a20b2d6dc60ce57d3695c453963bbabf5345fe94d1c5a827c792",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

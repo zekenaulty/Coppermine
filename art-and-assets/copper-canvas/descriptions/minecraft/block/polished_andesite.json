@@ -1,0 +1,54 @@
+{
+  "asset": "minecraft:block/polished_andesite",
+  "name": "Polished Andesite",
+  "family": "architecture.masonry",
+  "materials": [
+    "stone"
+  ],
+  "identity": "A polished andesite block, a full cube with no openings, fittings, or distinct top-facing features; the same stone surface is used for every side. Its silhouette is a plain solid block and the texture reads as a seamless all-around building stone.",
+  "art_direction": {
+    "composition": "Evenly tiled stone planes with subtle blocky facets and gently varied grey patches, kept flat and quiet so the cube reads as a clean dressed-stone surface. Use a restrained, hand-painted mineral look with soft mottling and crisp but minimal edge contrast.",
+    "palette": "Cool mid-grey stone with slightly lighter and darker grey patches, a few faint blue-grey notes, and very low-contrast mineral variation throughout.",
+    "details": "The face shows compact polished stone pieces and shallow tonal blocks, with no mortar, seams, rings, or decorative ornament. Keep the surface calm and uniform, with only small irregular chips and soft tonal shifts to suggest dressed andesite.",
+    "character": "Clean, sturdy, and understated, like a carefully cut civic stone in a clockwork city wall.",
+    "surface_read": "Make the texture feel polished but not glossy, with broad quiet planes and only light, scattered mineral flecks.",
+    "tiling": "Ensure the pattern can repeat cleanly on all six sides without any obvious directional grain or focal shape."
+  },
+  "preserve": [
+    "One solid cube with no openings or attached parts.",
+    "A uniform polished-stone material across all faces.",
+    "The same general stone texture on every side, suitable for seamless block tiling."
+  ],
+  "avoid": [
+    "Any cracks large enough to read as damage.",
+    "Mortar lines, bricks, panels, or beveled frame details that would imply a different block type.",
+    "Directional features, labels, or a top face that differs noticeably from the sides."
+  ],
+  "faces": {
+    "minecraft:block/polished_andesite": {
+      "part": "all cube faces",
+      "direction": "A flat polished stone surface of interlocking grey slabs and soft mineral mottling, with no openings, hardware, or inset details."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "3eeb871e87d5431c204a1c3bdb45436898871871eb7c143b36ad93e9afafc268",
+    "suggested_materials": [],
+    "generated": {
+      "family": "87b90911a81fefaedf4db215bb65e87d301d5122c4a7e013a3279aef77b72022",
+      "materials": "055ef6a5030cff1d5ab2e6a20bebad1cbc2e59179318e9d5b78d9f1140ac1360",
+      "identity": "6b3cff72d54e02790b9da184d69f22eebeaad3b713ac33ccbfbf877515f3242a",
+      "art_direction": "7b51502cc51fa93f34c25b785d04334defef2f3e48a5ef78f63bf63f43b7ee63",
+      "preserve": "583e3c4733f594b87c749c09cb9b66b998dbbf81b4a297e53da560a2a09bb144",
+      "avoid": "d5d6a42cca04cca495d7be6804560f30e5cde7270b5db54e2eea560819275a0a",
+      "faces": "f19cee86b9ac3523496d4c6d8485308d4ca1afbac0f747759c20495a741e5c26",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

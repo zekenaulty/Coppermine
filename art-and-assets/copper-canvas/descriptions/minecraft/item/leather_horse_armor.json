@@ -1,0 +1,58 @@
+{
+  "asset": "minecraft:item/leather_horse_armor",
+  "name": "Leather Horse Armor",
+  "family": "items.wearables",
+  "materials": [
+    "leather",
+    "iron"
+  ],
+  "identity": "Leather horse armor, a small front-facing horse tack piece with a central brown leather body and pale metal fittings at the upper and lower corners. It reads as a single wearable inventory icon with no extra openings or moving parts.",
+  "art_direction": {
+    "composition": "Keep the compact asymmetrical silhouette: a broad central leather panel, a raised pale fitting at the upper right, a matching pale fitting at the lower left, and a short dark underside extension toward the right. Paint it as a flat icon with chunky faceted shading and clear overlap between leather and metal.",
+    "palette": "Warm saddle brown leather against cool grey iron, with a lighter worn edge on the metal and a muted, slightly reddish leather body. Use restrained highlights and a few deeper brown shadows to keep the form readable at small size.",
+    "details": "The leather should look smooth and slightly worn rather than stitched, with the darkest tone tucked under the metal caps and along the lower edge. The iron pieces are compact bracket-like pads with bright rims and darker inner shadow, positioned exactly where the sprite shows them.",
+    "character": "Practical and sturdy, like gear made for use rather than display. Keep it plain, utilitarian, and easy to read at a glance.",
+    "finish": "Use soft hand-painted transitions on the leather and sharper inked edges on the metal fittings.",
+    "lighting": "Keep the lighting even and frontal, with only small local contact shadows where the fittings overlap the hide."
+  },
+  "preserve": [
+    "Single leather horse armor icon with transparent background.",
+    "Central brown leather body remains the dominant shape.",
+    "Pale metal fittings stay on the upper right and lower left, with the small dark underside extension on the right.",
+    "No new straps, buckles, seams, openings, or extra armor parts."
+  ],
+  "avoid": [
+    "Do not turn it into a full saddle, chest harness, or helmet-like shape.",
+    "Do not add decorative embossing, stitching rows, or visible holes.",
+    "Do not change the silhouette into a symmetric object."
+  ],
+  "faces": {
+    "minecraft:item/leather_horse_armor": {
+      "part": "inventory icon",
+      "direction": "A compact horse armor emblem with a central brown leather block, a bright pale metal cap near the upper right, a second pale fitting near the lower left, and a short dark bar extending from the lower right edge. The sprite is cut out on transparency and shows no background, fire, or opening."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The exact material of the fittings is read as iron-like; if the pack prefers a different metal tone, keep the same layout and value contrast."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "ec3f7bdc9f874e777c02ee2e4d1f8109719b4c5b1796cee1c1a2aeac3ef20906",
+    "suggested_materials": [],
+    "generated": {
+      "family": "103f7b3004ce74de2560201db235fcfa4ff148c297e21cc9bf2ace145c284740",
+      "materials": "6d24352819fc492a7edddf3ad194f5059e4d290d6bea38bf64a139146d611c65",
+      "identity": "fc3c8252781e565d8a91f2298227266c73f326b94c5989cdd614972e61bd5ac4",
+      "art_direction": "061f8be79daedb4e962c6f5f5e3bd352117c68969209ff65bb9b85e445244304",
+      "preserve": "5690995f9d6075b5f7d2286eda2c28e82afcabd9a4a5f97534e2a5df152f73af",
+      "avoid": "63f23021874dab5f12b39c7c3569cb463426c395f22d0a4baee788938d383422",
+      "faces": "63d11524ce71a879185e38e53a39710103583f65ad21ba76b62522d47190a4ae",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "9f83a8432a6449a6bfcb127a78a5335a918c1ff9779044aba027b00b19f56b85"
+    }
+  }
+}

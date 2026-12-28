@@ -1,0 +1,56 @@
+{
+  "asset": "coppermine:entity/villager/profession/line_fitter",
+  "name": "Line Fitter",
+  "family": "creatures.folk",
+  "materials": [
+    "leather"
+  ],
+  "identity": "Villager profession layer for the Line Fitter, showing only the robe overlay worn over the base villager skin.",
+  "art_direction": {
+    "composition": "A simple front-facing robe layer with a compact torso-and-skirt silhouette and no separate hat, sleeves, or accessories. The visible shape is kept sparse and readable, with the robe mass centered on the body and empty space around it.",
+    "palette": "Deep brown and plum leather tones with a muted honey-brown highlight, kept dark and workmanlike rather than bright. Use small shifts in value for folds and overlap, with the background remaining fully transparent.",
+    "details": "The robe reads as a plain profession garment with a short upper body and longer lower drape, painted as an overlay only. Keep the rest of the layer empty so the base villager underneath still shows through wherever the robe does not cover.",
+    "character": "Utilitarian and clockwork-factory practical, like a trade apron or work robe worn by a careful fitter. It should feel sturdy, modest, and slightly worn from handling precise linework and tools.",
+    "surface": "Use broad, flat cloth planes with a few angular fold shadows and restrained edge highlights.",
+    "finish": "Keep the garment matte and slightly rough, with subtle hand-painted shading rather than ornate trim."
+  },
+  "preserve": [
+    "This is a villager profession robe overlay, not a full body skin.",
+    "Only the robe is painted; all other pixels stay empty.",
+    "The robe stays centered on the torso and lower body in the same overall silhouette.",
+    "No new accessories, buttons, tools, pockets, or emblems are added."
+  ],
+  "avoid": [
+    "Do not paint the base villager head, arms, or legs as part of this texture.",
+    "Do not add hats, belts, straps, clasps, insignia, or decorative seams not already implied by the robe shape.",
+    "Do not fill the transparent background.",
+    "Do not turn this into a full outfit or a separate cloak."
+  ],
+  "faces": {
+    "coppermine:entity/villager/profession/line_fitter": {
+      "part": "robe overlay",
+      "direction": "A plain brown robe shape for the villager profession layer, with the torso and skirt portions painted in dark leather-like cloth tones and the surrounding pixels left transparent. By part: robe: A work robe for the line fitter profession, painted as a dark brown and plum overlay with a few muted honey-brown folds and no other body parts included."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "38fa3605ac0a1698f4a48703823f93bb3d4c540c7f56fce548cd191716246cca",
+    "suggested_materials": [],
+    "generated": {
+      "family": "8c6cfbe9005638c555a2ae2fb007d583396ec618959c09c5b9060d6dfcd3c63a",
+      "materials": "6add565f970b1e427a1f695d606e27580e7e718079ff1fde4cb1253de511486e",
+      "identity": "6bc11721e1bd199fe09583cbd462eafb2c6e915cf200423dbea28457b498f9c7",
+      "art_direction": "f5348a5573f7297a6eaccf4a59b83ff95481e6dde5d28c950f1c375d78b263de",
+      "preserve": "17e71498d0de399cc72ab0f07f4e5dc24a93d3428582f64e96a1ac3f5e9807fa",
+      "avoid": "c617ee93cc34ac7a46d6caa4af1023237a4e1e6bfe68f99c9d69e6628427063e",
+      "faces": "ab977c739c3914addad7772f77d454c86f4f82ab026b4205f024da60a582b8ab",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

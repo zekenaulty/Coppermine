@@ -1,0 +1,58 @@
+{
+  "asset": "minecraft:entity/horse/horse_markings_blackdots",
+  "name": "Horse Markings Blackdots",
+  "family": "creatures.beasts",
+  "materials": [
+    "organic"
+  ],
+  "identity": "A horse-marking overlay called black dots for the horse skin, adding scattered dark spotting to the body, head, and all four legs while leaving the base coat visible beneath.",
+  "art_direction": {
+    "composition": "A sparse overlay of clustered black spotting laid directly onto the horse's unfolded skin regions. The marks are broken and irregular, with heavier clusters on the torso and lower legs and smaller flecks on the head.",
+    "palette": "Near-black markings with the pack's biome-tinted brown base showing through around them, so the overall read stays dark, earthy, and natural.",
+    "details": "The dots are irregular blotches and specks rather than a repeat pattern, with a few denser smudged clusters and plenty of empty base skin between them. Keep the markings crisp at the edges but organic in shape, so the overlay reads as natural horse spotting rather than paint.",
+    "character": "Plain, natural-looking horse speckling, readable at a glance and understated in silhouette.",
+    "transparency": "Leave the rest of each face empty so the brown horse texture remains visible wherever no black marking is drawn.",
+    "distribution": "Make the body the most heavily spotted area, with smaller, lighter patches on the head and thin concentrations on the legs."
+  },
+  "preserve": [
+    "This is a horse marking overlay, not a full body texture.",
+    "Keep the markings on the body, head parts, and all eight leg sections where the skin map places them.",
+    "Do not add eyes, tack, mane, reins, seams, or any new anatomy.",
+    "The sprite must remain mostly transparent outside the black markings."
+  ],
+  "avoid": [
+    "Solid fill across the whole texture.",
+    "Symmetrical decorative patterns or repeated motifs.",
+    "Any new straps, patches, shadows, or harness details.",
+    "Changing the creature silhouette or adding missing body parts."
+  ],
+  "faces": {
+    "minecraft:entity/horse/horse_markings_blackdots": {
+      "part": "leg markings",
+      "direction": "Scattered black spotting broken across the unfolded leg areas, with small clustered patches and thin flecks that leave most pixels empty. By part: left front baby leg + left front leg + left hind baby leg + left hind leg + right front baby leg + right front leg + right hind baby leg + right hind leg: A leg overlay with scattered black flecks and a few small smudged clusters, mostly transparent so the base coat shows through; body: A torso overlay carrying the densest black spotting, with irregular blotches and broken clusters spread across the horse's sides; head parts: A head overlay with smaller, lighter black dots and tiny irregular patches, keeping the face readable beneath."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The exact intended edge raggedness of the smallest specks is hard to infer from the tiny source, so keep them irregular but restrained."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "a92d37058772563c3efa70fce29cc7a88989c3792cc406637e3a4276ce4be16d",
+    "suggested_materials": [],
+    "generated": {
+      "family": "a4d1af5678d290dd9740c18ac9340239288fc545c1303b06f291c5569d5febd5",
+      "materials": "2ad15e2361d7e15e21eea0c46223c7ed112e77afa6196affed26e0d8bd363dc7",
+      "identity": "7fa5c1304ed622ad6a56d0172f2ed131902cbd933364e8b386b5c2cc9a21c9b1",
+      "art_direction": "881c2d85d419ac079820855b9f2a8081d84a51c085a589c9988f2f16f315e17f",
+      "preserve": "ca10b79cded6bff3b3ad3e189cd7250675428c9939f6cab0e72b5b918ac6a7fd",
+      "avoid": "4040df1eae8944aca2cff4b93b359a2e07418179222bf0182b1e53a80feb49d9",
+      "faces": "1b844e6c60c8beab2eda37f65e5cd2f2476cde7870ba1d9144fe779fa7a628f4",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "bf85ecd0858efdc114f6f960859e85e6a201f2c9eaee82c9e9af58157d06a0d6"
+    }
+  }
+}

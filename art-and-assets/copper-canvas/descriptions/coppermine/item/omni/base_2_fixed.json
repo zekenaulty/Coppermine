@@ -1,0 +1,59 @@
+{
+  "asset": "coppermine:item/omni/base_2_fixed",
+  "name": "Base 2 Fixed",
+  "family": "items.tools",
+  "materials": [
+    "honey_oak",
+    "forged_iron",
+    "brass"
+  ],
+  "identity": "A small hand tool with a long angled wooden handle and a compact metal head set at the top, reading as a fixed-base implement rather than a wearable or machine part.",
+  "art_direction": {
+    "composition": "Diagonal inventory icon on transparency, with the handle running from lower left to upper right and the head clustered at the upper end. Keep the silhouette slim and slightly tapered, with the head offset to one side of the shaft.",
+    "palette": "Warm honey-brown wood, cool graphite iron, and a few muted brass-gold accents, with darker overlap shadows and bright worn edges.",
+    "details": "The shaft is mostly wood with a short darker ferrule area near the top, while the head is a compact faceted metal mass with a small bright cap and darker central body. Paint the tool as worn but intact, with simple angular planes and no extra fittings or labels.",
+    "character": "Practical, sturdy, and lightly timeworn, like a frontier workshop tool handled daily.",
+    "readability": "Keep the handle clearly separated from the head so the tool remains easy to recognize at small size.",
+    "finish": "Use crisp contour ink and a few broken highlight strokes on the metal to suggest polished wear without overdetailing."
+  },
+  "preserve": [
+    "Long diagonal handle from lower left to upper right.",
+    "Compact head attached at the upper end.",
+    "Single clean tool silhouette on transparent background."
+  ],
+  "avoid": [
+    "Adding buttons, sockets, straps, or other invented mechanisms.",
+    "Turning the head into a blade, hammer face, or pick-like spike unless implied by the sprite."
+  ],
+  "faces": {
+    "coppermine:item/omni/base_2_fixed": {
+      "part": "The full inventory sprite of the tool, including the long handle and the compact upper head.",
+      "direction": "Front-on icon view on transparency; paint the lower shaft as a narrow wooden grip with darker grain and the upper cluster as a small metal head with pale cap, darker body, and a few brass-toned facets."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The exact intended real-world tool type is ambiguous from the sprite, so the brief should stay generic and focus on the observed silhouette and material layout."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "2ea88a4d81684ffbef436e1bd0ae475e4853ce5860d4aa098cf81df4610a4ec8",
+    "suggested_materials": [
+      "bronze"
+    ],
+    "generated": {
+      "family": "1dc3bb4c3611f87f2cc2b447a9844fdf7dea7005da1d7eb0a3de11d7afb17c55",
+      "materials": "395c23676a82540dc09a9f4ab762d39ca1bd50f741fb4f100d2dfc94e114a4fe",
+      "identity": "4c58d7256e1657ada660048a09fde7c8c4c101af8041090ecab23ea893278375",
+      "art_direction": "aa8fb7c589ae06fb5ba873aca571f13eb68e5ab6ee8ac7c96f91344f186793b8",
+      "preserve": "3e163c8dc34c597552679c18f25f887f66a7ff1ad212767638c02d69219b438b",
+      "avoid": "0fe8befa0f61db7ec1873d118a1a00f051a95a57572b31b55f8f491be3967054",
+      "faces": "a656dd7e018f4c70bc378e46428da2229f4cbef93e8dfcacd74b7fef2e2fdef4",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "0e4a2260e2bd7ea0a99241260e7aac2f0c5cee70136a9481f3ea31ed261cbf6e"
+    }
+  }
+}

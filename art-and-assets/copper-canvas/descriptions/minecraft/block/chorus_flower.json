@@ -1,0 +1,63 @@
+{
+  "asset": "minecraft:block/chorus_flower",
+  "name": "Chorus Flower",
+  "family": "flora.blocks",
+  "materials": [
+    "organic",
+    "foliage"
+  ],
+  "identity": "A chorus flower: a small clustered bloom with a bright pale-white blossom on the living version and a dimmed, withered centre on the dead version.",
+  "art_direction": {
+    "composition": "Paint the 14x14 flower region as a compact, irregular bloom filling the square with layered petal masses and a soft centre. Keep the silhouette organic and slightly cross-like, with the same placement for both states and no stem or pot shown.",
+    "palette": "Living: pale lilac, white and soft lavender with deep plum shadows. Dead: muted olive-beige at the centre, surrounded by the same dark violet outer petals and subdued lilac highlights.",
+    "details": "Use chunky petal facets and a few bright inner planes to make the blossom feel crystalline but still plantlike. The dead texture should read as the same flower drained of colour, with the centre paling and the petals flatter and duller.",
+    "character": "Alien, delicate and otherworldly, like a flower that glows from within when alive and becomes hushed when spent.",
+    "lighting": "Keep the living bloom luminous in its pale centre, but do not add any glow outside the sprite.",
+    "surface": "Let the petal edges be crisp and slightly angular, with dark seams between overlapping layers."
+  },
+  "preserve": [
+    "One centered flower body occupying the 14x14 drawn area.",
+    "The same overall silhouette and petal arrangement for both textures.",
+    "No added stem, leaves, pot, or background objects.",
+    "The dead version must remain clearly the same flower, only dulled and with a pale centre."
+  ],
+  "avoid": [
+    "Repeating motifs that make it look like a patterned tile rather than a blossom.",
+    "Adding visible openings, sockets, or extra botanical parts not present in the original."
+  ],
+  "faces": {
+    "minecraft:block/chorus_flower": {
+      "part": "living blossom",
+      "direction": "A compact, irregular cluster of pale petals fills the square, with the brightest mass in the middle and darker violet petals around the edges; the centre reads as a luminous flower core rather than an opening."
+    },
+    "minecraft:block/chorus_flower_dead": {
+      "part": "withered blossom",
+      "direction": "The same clustered flower shape stays in place, but the centre turns a muted yellow-olive and the surrounding petals become flatter, darker violet, reading as a faded or dead bloom with no new parts added."
+    }
+  },
+  "shared": [
+    "minecraft:block/chorus_plant"
+  ],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "88d7ea2511f2afc458bcd1314b049a16ef08edb9a6a17f4ff61c3e317fb0ae6e",
+    "suggested_materials": [
+      "bioluminescent_petal"
+    ],
+    "generated": {
+      "family": "f617b09d96a69b974775be3dbff4764fd6d54f7767c4fa8844dab519b1f83f4d",
+      "materials": "775fe30ab48965955a57556ae62654eed960bb25eb0b207e5f33df86c1a26de3",
+      "identity": "561e93debca44a5d043ccf4711b0a7e959f7a2015d052889068cc1efdd7d7342",
+      "art_direction": "a2e00e4be558be43595ec7eb2acc700b0c6be70091e7cd33d31b66e77c7f479a",
+      "preserve": "279466856937ea1582cd2f8cc51b2876476bb544e813788a52b07e110704c3e5",
+      "avoid": "5f07c9c1209ce058a8f8ea0e32768b9edab6c38f5ad4361aff0f26bb5a8d8da9",
+      "faces": "fb15c20a2dc93791e93c6af5edf2d7e026fae0f6c9616ccba8fbd4f059bc6b3f",
+      "shared": "fb78dd7c5fce4c58282b1e461bc405ce0278e80f9e5d2f9fb0fb547565f21cd9",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

@@ -1,0 +1,80 @@
+{
+  "asset": "create:block/track",
+  "name": "Train Track",
+  "family": "architecture.metal",
+  "materials": [
+    "iron",
+    "honey_oak",
+    "stained_timber",
+    "andesite_alloy"
+  ],
+  "identity": "A short rail-track item, shown as a compact slanted section of track with two parallel metal rails and wooden ties beneath. It reads as a transport track piece rather than a full rail line, with a dark underside and bright rail tops.",
+  "art_direction": {
+    "composition": "Keep the item as a small diagonal track segment with the rails running across the length and the ties tucked under them. Preserve the compact silhouette, the bright rail edges, and the darker body mass beneath the track.",
+    "palette": "Cool iron greys with warm brass-like highlights, brown timber, and muted dark support pieces. Let the metals carry the brightest accents while the wood stays subdued and earthy.",
+    "details": "Paint the rails as worn, pale metal strips with crisp highlights, and give the ties a darker brown wood grain with small blocky separations. Use sparse angular shadow shapes under the rails to suggest thickness without changing the flat inventory-icon look.",
+    "character": "Practical and engineered, like a hand-finished piece from a workshop line. The mood should be sturdy, functional, and slightly weathered, not decorative.",
+    "lighting": "Keep the metal accents bright but restrained, with only small catchlights on edges and no glow.",
+    "finish": "Use clean Victorian-plate clarity in the metal and looser hand-painted grain in the wood, with modest wear at contact points."
+  },
+  "preserve": [
+    "Diagonal track segment silhouette.",
+    "Two parallel rails with a central wooden sleeper/tie structure.",
+    "Dark underside and compact mechanical look.",
+    "Readability as a single rail-track item."
+  ],
+  "avoid": [
+    "Adding extra fittings, couplers, bolts, or switches not present in the sprite.",
+    "Turning it into a full rail junction or a longer multi-piece track.",
+    "Perspective, background, or scene elements."
+  ],
+  "faces": {
+    "create:item/track": {
+      "part": "track body",
+      "direction": "A compact diagonal rail segment with two pale metal rails along the length, darker wooden ties nested between them, and a shadowed base underneath. The sprite shows a small piece of industrial track with bright edge highlights on the rails and no openings or moving parts."
+    }
+  },
+  "shared": [
+    "create:block/axis",
+    "create:block/axis_top",
+    "create:block/bogey/belt",
+    "create:block/bogey/frame",
+    "create:block/bogey/frame2",
+    "create:block/bogey/particle",
+    "create:block/bogey/piston",
+    "create:block/bogey/top",
+    "create:block/bogey/wheel",
+    "create:block/brass_block",
+    "create:block/palettes/stone_types/polished/andesite_cut_polished",
+    "create:block/portal_track",
+    "create:block/portal_track_mip",
+    "create:block/standard_track",
+    "create:block/standard_track_crossing",
+    "create:block/standard_track_mip"
+  ],
+  "uncertain": [
+    "The exact material of the rail heads is slightly ambiguous between iron and a lighter alloyed metal.",
+    "The underside support shape is small and partly stylized in the sprite."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "dbbaaebee0bd21ef5f9effe49a86aeae4fbb39dd9da3496c5a3bf607e92037ba",
+    "suggested_materials": [
+      "bronze"
+    ],
+    "generated": {
+      "family": "23e1e3d8a77796d09f8c1cee376379cdc5aad19d13283131117c67701db738ed",
+      "materials": "6072bd92551fca29115d12e150a4266feea3eae59b156edbc88826c02d2b4274",
+      "identity": "6439f6d7105ab7dae832e779d85201fe47c02a67f4d442735e4629d8660bcadd",
+      "art_direction": "ec253577e865671bed79c808e26cfdaba302e664eea811bc6402ac1ec5b5c581",
+      "preserve": "7095fa44e463973c47d74108ae351f9a3b83db04f9523848ef0e280dff8a6c5f",
+      "avoid": "60f6fed51fb15a04b4ed1f6c14bd92366517733d744e36b91fa5965ff98d89c7",
+      "faces": "195df445c7838c989bf5d7454bc8fc2b8e27a05a1109b97a902ded4a8fbcc703",
+      "shared": "0ae05c591e3306dc62b9a788badacbdf0562838838cde7937803ccd12bf97200",
+      "uncertain": "220b9e299d6975ba5c0b67023d99721beaba2da818bf4f6f7d78e9090f0be439"
+    }
+  }
+}

@@ -1,0 +1,65 @@
+{
+  "asset": "create:item/package/rare_simi",
+  "name": "Rare Simi",
+  "family": "items.goods",
+  "materials": [
+    "paper",
+    "organic"
+  ],
+  "identity": "A tied package or parcel wrapped in tan paper, shown as a compact rectangular bundle with two flat ends and four side faces. It reads as a packaged item rather than a container, with a broad purple band around the middle and a small pale tie or knot on the front.",
+  "art_direction": {
+    "composition": "Keep the parcel boxy and slightly squat, with the top and bottom ends distinct from the wrapped sides. Preserve the central band, the vertical tie marks on the front, and the simple stacked striping on the lower wrap.",
+    "palette": "Creamy tan paper, muted mauve-purple wrapping, and a small pale beige tie, with soft warm shading and slightly darker folds in the seams.",
+    "details": "Paint the surfaces like folded paper with gentle fibre texture and a few crisp crease lines, then add the wrap as a saturated painted band that circles the middle. The front should keep its two dark vertical tie marks and a lighter knot-like shape below them, while the other faces stay simpler and more banded.",
+    "character": "Neat, useful, and slightly handmade, like a carefully wrapped delivery from a workshop shelf.",
+    "finish": "Use flat comic-like shadows under the band and along the lower edge, but keep the overall read clean and bright.",
+    "construction": "Let the top and bottom feel like separate paper caps, with the side wrap continuing cleanly around the parcel."
+  },
+  "preserve": [
+    "Rectangular parcel silhouette.",
+    "Purple band around the middle.",
+    "Two dark vertical marks near the top front.",
+    "Light knot or tie shape below the marks.",
+    "Simple wrapped-paper striping on the lower section.",
+    "Distinct top and bottom faces.",
+    "No handles, labels, or extra closures."
+  ],
+  "avoid": [
+    "Metal buckles or straps.",
+    "Printed text or seals.",
+    "Rounded bag shapes.",
+    "Open seams or visible contents."
+  ],
+  "faces": {
+    "create:item/package/rare_simi": {
+      "part": "top cap",
+      "direction": "A tan paper top face with soft folded edges and a small continuation of the wrapping, kept plain and slightly creased.",
+      "avoid": [
+        "An inventory icon, or the whole object drawn on a backdrop: this is the unfolded texture sheet of a 3D model, so paint each region of the guide flat and in place"
+      ]
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "97c1bebe71ccf8b0193913e1dbf5abd7227d9787daf0e1f1111a6da73e31f5d5",
+    "suggested_materials": [
+      "twine"
+    ],
+    "generated": {
+      "family": "8142ae713c28a08935652aaa62d5eb50946115cd67cc060f8a40bb7a3c0d728c",
+      "materials": "4ce7c4846bc5077f3d45672f1e8b20e935ee607b71decd8583333ea01b99a31a",
+      "identity": "66d99ea8020867db49af664fcf93d1ca934ae2e7d4fba93aee9d3809bb4e4bab",
+      "art_direction": "da9a36d4c1676b0b76bb7bb8a703b3145eb90597b487ef4ed9e0b939ab258bb2",
+      "preserve": "54a4548b51ae5bea1db4a81e24b1b029ce6301d1da3e88b4666fc6d4a325f27f",
+      "avoid": "df39b2cbdf1d0611083f8b67d67f9921a9352545545def3ba775d813e2250fc0",
+      "faces": "49452160c2f56f9851f362a001eaa6bfbabfbe833b6cf209eebc23b3d5589089",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

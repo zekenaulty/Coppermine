@@ -1,0 +1,69 @@
+{
+  "asset": "minecraft:block/crimson_stem",
+  "name": "Crimson Stem",
+  "family": "flora.wood",
+  "materials": [
+    "organic",
+    "netherrack"
+  ],
+  "identity": "A crimson stem log block, a straight tree-trunk segment with bark on the long sides and a squared cut end on the top and bottom. It reads as a vertical organic pillar with no openings or fittings.",
+  "art_direction": {
+    "composition": "Paint the side texture as a dense, vertical bark field with twisting furrows and plate-like ridges running the full height, broken by darker crimson seams. Paint the end texture as concentric growth rings in a square cut face, with a darker center and a broad muted plum band around it.",
+    "palette": "Deep crimson and wine red dominate, with maroon shadows, plum midtones and a few near-black fissures. The cut end should shift slightly lighter and pinker than the bark, while staying muted and organic.",
+    "details": "Keep the side surface abstract and trunk-like, with a woven rhythm of bark plates rather than any panels or hardware. The end face should stay simple and blocky, with crisp square rings and a subdued central knot.",
+    "character": "Ancient and heat-warm, like a Nether-grown trunk with a rough, charred richness but no actual burning. It should feel dense, dry and stubborn rather than glossy.",
+    "surface_rhythm": "Use broken vertical strokes and irregular bark plates on the side, with strong dark separation at overlaps.",
+    "edge_treatment": "Let the cut end have a clean painted border and a softly stepped ring pattern, not a realistic circular cross-section."
+  },
+  "preserve": [
+    "Keep the block as a vertical stem/log with bark on the long faces and a distinct cut end on the top/bottom.",
+    "Preserve the square, centered ring pattern on the end texture.",
+    "Preserve the simple, uninterrupted silhouette with no added openings, sockets or attachments."
+  ],
+  "avoid": [
+    "Do not add leaves, roots, knots that protrude, or any manmade bands or hardware.",
+    "Do not turn the bark into planks, stone, or metal.",
+    "Do not place the end-face ring design on the side texture."
+  ],
+  "faces": {
+    "minecraft:block/crimson_stem": {
+      "part": "long bark side",
+      "direction": "A tall vertical bark surface of mottled crimson and maroon plates, with dark furrows and streaks running straight down the length.",
+      "avoid": [
+        "A sawn end, growth rings, ring-shaped knots or a cap at the top or bottom: this face is the trunk's length, edge to edge, and stacks seamlessly with the block above and below",
+        "Any magenta or pink that is not the wood's own colour: this texture is solid with no empty space"
+      ],
+      "alone": true,
+      "preserve": [
+        "Fungal stem skin painted from scratch along the guide's light and dark stripes, with painted, irregular edges, never square blocks"
+      ]
+    },
+    "minecraft:block/crimson_stem_top": {
+      "part": "cut end grain",
+      "direction": "A square cut face with concentric ring bands in plum and rose tones, a darker central core, and a clean painted border around the edge."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "07c6504ce158dafad1572bd6c26c0f9cc1d00f13a1117174972aaf8a024a1c56",
+    "suggested_materials": [
+      "crimson_wood"
+    ],
+    "generated": {
+      "family": "ea3afdc24acc2ee25cfee65326aef519bae973def88e73a648e26d689b60ea40",
+      "materials": "3d7f25a0c1186df59ea71a537814eaa92d61d7cb52a69c0fd335ba8f85cd85e7",
+      "identity": "55a82609f80e6e0fa74effadbfe95882b93c9f0a8926f0002cf1c835901139c2",
+      "art_direction": "5325d42943d62fb089111f078582a3c0bb39ebe4be066748e6e8fb353555ed34",
+      "preserve": "114a329657c0beea1ac2765784dba089b1713c7ca68a5cf772af42af4cea3e70",
+      "avoid": "c53c7d0c63741257d5a97f4b28d9ac7fe2f955261cdaa8d7a2aeb06cd47b227e",
+      "faces": "40d2ad4a0ac5807eb6563c6ae1dc2b82b2307b9ed31ef3446a9d6ddddbddb796",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

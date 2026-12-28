@@ -1,0 +1,56 @@
+{
+  "asset": "minecraft:block/iron_ore",
+  "name": "Iron Ore",
+  "family": "terrain.ore",
+  "materials": [
+    "stone",
+    "iron"
+  ],
+  "identity": "A solid iron ore block: a grey stone host peppered with irregular coppery ore flecks scattered across the face. It has no openings, fittings, or separate parts beyond the embedded mineral clusters.",
+  "art_direction": {
+    "composition": "Paint a quiet, repeating stone field with scattered mineral seams and chunky ore nodules breaking the surface. Keep the ore distributed as irregular patches rather than a border or emblem, with the host rock dominant.",
+    "palette": "Cool mid-grey stone with a few muted brown-grey chips, lit by warm salmon-orange ore highlights and small amber accents. Use subdued contrast so the mineral flecks read clearly without overpowering the rock.",
+    "details": "The stone should feel dense and slightly rough, with small chipped planes and soft mineral speckling. The ore appears as embedded glints and clustered shards, each cluster uneven in size and shape, with a few brighter facets catching light.",
+    "character": "Natural, sturdy, and a little precious, like raw metal still locked in mountain stone. The overall mood is calm and utilitarian, with the ore offering warm sparks against the cool host.",
+    "surface_rhythm": "Break the rock into broad, angled facets and let the ore clusters sit in shallow fractures and pockets.",
+    "lighting": "Use only small contact shadows around ore edges; keep the face evenly lit and readable from a distance."
+  },
+  "preserve": [
+    "Solid stone block silhouette with no holes or attachments.",
+    "Iron ore clusters remain scattered across the block face in the original positions and proportions.",
+    "The host remains mostly stone, with the mineral embedded rather than sitting on top."
+  ],
+  "avoid": [
+    "Do not add veins, machinery, borders, or crafted framing.",
+    "Do not turn the ore into a glossy gem, liquid metal, or a patterned emblem."
+  ],
+  "faces": {
+    "minecraft:block/iron_ore": {
+      "part": "all faces",
+      "direction": "The full block face of host stone with embedded ore clusters."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "6a069080db0bc5828a222c2a5e09cdf20ab474ce4cf74c124ca0d4130eab7338",
+    "suggested_materials": [
+      "copper_ore"
+    ],
+    "generated": {
+      "family": "32c8e5002cb26ed0da685d0d6b2e95450065e6a2d4f85dc8a0a08c93f5a77801",
+      "materials": "a036c2c8653ef1891a0d9a122a18b9207a4fbb4da2c7f8a3c6f4875cdb2df068",
+      "identity": "79681b502a423b13f9b80e2a4beabc6f521a4a48bda9297a5cb1b92fb88a6a74",
+      "art_direction": "362d573640c1ca0ffbe4888a69144f7e4180d715b1cea90be4a6c77b525156cd",
+      "preserve": "06bd729800940e9751e5deb2149e9e688c768348d9cb1e1cd7550588b4e8f64b",
+      "avoid": "77340229144cfb0beef3ec5425f10fd455c344d2c47c7c85e6b4c05f2735e86e",
+      "faces": "3d910f7d83fda318d8bcc088a66d44899cfcfe5c7ba966b0222fbcccc11e049d",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

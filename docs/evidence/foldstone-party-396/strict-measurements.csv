@@ -1,0 +1,14 @@
+step,tick,rankA,rankB,effectiveMemberA,editA,interactA,leaderEvents,teamEvents,sameClaim,nativeTicket,ticking24,out24,ticking56,out56,sender,receiver
+prime,2544,OWNER,MEMBER,True,True,True,0,0,True,1,True,27,True,6,16,0
+prime-start,2580,OWNER,MEMBER,True,True,True,0,0,True,1,True,32,True,10,16,0
+prime-end,2662,OWNER,MEMBER,True,True,True,0,0,True,1,True,42,True,20,16,0
+handover,2697,OFFICER,OWNER,True,True,True,1,0,True,1,True,46,True,25,16,0
+handover-start,2724,OFFICER,OWNER,True,True,True,1,0,True,1,True,50,True,28,16,0
+handover-end,2806,OFFICER,OWNER,True,True,True,1,0,True,1,True,60,True,38,16,0
+back,2840,OWNER,OFFICER,True,True,True,2,0,True,1,True,64,True,43,16,0
+beforekick,2901,OFFICER,OWNER,True,True,True,3,0,True,1,True,72,True,50,16,0
+lost,2963,NONE,OWNER,False,False,False,3,1,True,1,True,79,True,58,16,0
+lost-start,2994,NONE,OWNER,False,False,False,3,1,True,1,True,83,True,62,16,0
+lost-end,3075,NONE,OWNER,False,False,False,3,1,True,1,True,93,True,72,16,0
+restored,3147,MEMBER,OWNER,True,True,True,3,2,True,1,True,102,True,81,16,0
+finishparty,3178,MEMBER,OWNER,True,True,True,3,2,True,1,True,106,True,85,12,4

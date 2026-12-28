@@ -1,0 +1,55 @@
+{
+  "asset": "minecraft:item/ominous_bottle",
+  "name": "Ominous Bottle",
+  "family": "items.goods",
+  "materials": [
+    "glass",
+    "organic"
+  ],
+  "identity": "A small squat glass bottle with a narrow neck and a dark round body, capped by a wide teal stopper and a tiny cork-colored top. It is front-on as an inventory icon, with the bottle silhouette centered and the contents reading as a magical dark brew with a magenta glow inside.",
+  "art_direction": {
+    "composition": "Use a simple vertical bottle silhouette with a broad shoulder, thin neck, and rounded base, keeping the clear glass body and the opaque stopper distinct. The shape should feel compact and heavy at the bottom, with the neck pinched tightly above the dark contents.",
+    "palette": "Deep violet-black body, bright magenta inner glow, cool teal glass and stopper, with a small warm tan cork accent. Keep the highlights crisp and the shadows grouped into a few bold facets.",
+    "details": "Paint the lower bottle as a dark glass mass with a subtle translucent edge and two small hot-pink glints suggesting the ominous liquid inside. The neck and cap should read as a separate top assembly, with the cyan-teal glass flaring around a small brown stopper.",
+    "character": "Arcane, foreboding, and neatly contained, like a restrained potion with unstable power. It should feel ceremonial rather than messy, with the glow held deep inside the vessel.",
+    "surface_handling": "Use glossy glass highlights on the shoulder and rim, but keep the body mostly opaque and shadowy so the magenta interior stands out.",
+    "silhouette": "Preserve the very narrow neck and the broad, round base so the bottle stays instantly readable at item size."
+  },
+  "preserve": [
+    "Small front-facing bottle silhouette with a narrow neck and rounded base.",
+    "Wide teal stopper and cap assembly at the top.",
+    "Dark central body with two bright magenta interior accents.",
+    "Compact inventory-item proportions with no extra handles, labels, or side fittings."
+  ],
+  "avoid": [
+    "Do not add a cork, chain, handle, seal, label, or other accessory not visible in the sprite.",
+    "Do not turn it into a potion flask with a long spout or a fully transparent bottle."
+  ],
+  "faces": {
+    "minecraft:item/ominous_bottle": {
+      "part": "main bottle body",
+      "direction": "A squat round glass vessel with a dark purple-black fill, two bright magenta glowing facets near the center, and a small cyan-tinted glass edge around the sides. The lower half should feel dense and mysterious, with only a few glossy highlights to show the curved surface."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "da98ac708f064956aee8393c06602f7e4d7a1b9dc3727e0f3eef8d3ad5501635",
+    "suggested_materials": [],
+    "generated": {
+      "family": "8142ae713c28a08935652aaa62d5eb50946115cd67cc060f8a40bb7a3c0d728c",
+      "materials": "87b56dbde3bc2ad9d2a6ee213028b72ed81d683d2d29438e73b6a44b35ef91a7",
+      "identity": "276cd9e5186fd4c40de038f4a66a1237efbf9e5158e8125c3c05a6d573adc4e0",
+      "art_direction": "d32f4180e54fd0e7eba82da3bb6de1e1d3541e66916441eb01a72ea4ce7cfbbc",
+      "preserve": "21bc832fea3b899218fae9b90b5bda61ddb6023b0afffd46fc6a0e2bfeb648db",
+      "avoid": "f5c7b7ec7723f3ecadf269d09f75ee88f907249c568490116a82c81abb5112e0",
+      "faces": "1855ff984afc72851447b52b249aa7ab8808c570620f98c9736a92f96e9b53cb",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

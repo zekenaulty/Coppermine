@@ -1,0 +1,56 @@
+{
+  "asset": "create:block/fluid_chute_unpowered",
+  "name": "Fluid Chute Unpowered",
+  "family": "machinery.create",
+  "materials": [
+    "iron",
+    "forged_iron"
+  ],
+  "identity": "An unpowered Create fluid chute: a compact square metal chute opening with a dark red interior slot near the top and a solid grey body below. The sprite is a single centered block face with transparent corners around the object.",
+  "art_direction": {
+    "composition": "A boxy vertical chute front with a recessed top opening, thick side walls, and a broad plain lower body. Keep the silhouette tight and mechanical, with the opening reading clearly as a horizontal slot.",
+    "palette": "Muted graphite and iron greys with a deeper red-brown cavity at the opening, plus small lighter edge catches on the frame. The finish should feel matte and utilitarian, with restrained contrast and no glow.",
+    "details": "Paint the upper slot as a dark open channel set into the body, while the lower mass stays mostly flat and uninterrupted. Use crisp chamfered edges and a few hard contact shadows to suggest cast metal construction.",
+    "character": "Sturdy, industrial, and inactive, like a small unlit transfer part in a clockwork factory. It should feel precise and worn, but not decorative.",
+    "lighting": "Keep the chute unpowered and visually cold, with no light emission or heated accents.",
+    "surface": "Add subtle wear on the rim and corners, but preserve the simple readable block form."
+  },
+  "preserve": [
+    "Square chute-like silhouette with transparent empty corners around the object.",
+    "A horizontal dark opening/slot across the upper portion.",
+    "Solid metallic body beneath the slot with no extra fittings or side attachments.",
+    "Single centered sprite face for the block, with the object filling the middle of the canvas."
+  ],
+  "avoid": [
+    "Any glowing, fiery, or active fluid effect.",
+    "Extra pipes, valves, grates, handles, or decorative machinery parts not present in the original.",
+    "A complex frame that obscures the simple front-facing chute shape."
+  ],
+  "faces": {
+    "create:block/fluid_chute_unpowered": {
+      "part": "main chute front",
+      "direction": "A centered square metal face with a dark horizontal opening near the top and a solid grey body below, framed by a few darker side bands and lighter edge catches. The opening reads as a recessed channel, not a glass pane or separate attachment."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "b9ead2420c7d3aa2aa2b3a6a2070de71dff4d834516a9755623a660087eebc9f",
+    "suggested_materials": [],
+    "generated": {
+      "family": "61fc734af76956d332587ffa16d1e4a9541cfec0fa2f5eff9505e5b03370f584",
+      "materials": "50fe5f5fe3e0001953e4d8f91af8adcb2f7128880b3b23bf4d34158879c6da00",
+      "identity": "9a6421da4803c4ab834e3a4f29b793181443f1cf25de7b620144e85113ce4886",
+      "art_direction": "e242e1d50350d44034f7f82534990f365e1e3b067137fd7f85bfa47d2c5f7f01",
+      "preserve": "592f8c43077ad3f97e56304957c9889d501720a63d0fc7677647a625aa78be28",
+      "avoid": "4cb84e787212d07eab397a9f77fa6495af2747e764448d050ee8ee3b8935ba02",
+      "faces": "2f14e99e1c73a027b6231ce07c815f1ab2f31604ed7a1fd8756f7cf1aaa02553",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

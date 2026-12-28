@@ -1,0 +1,59 @@
+{
+  "asset": "minecraft:item/clock_50",
+  "name": "Clock 50",
+  "family": "items.goods",
+  "materials": [
+    "gold",
+    "iron"
+  ],
+  "identity": "A round hand-held clock face with a golden rim, centered dark hub, and bright yellow dial showing a turning pointer shape. The silhouette is a compact circle with no case handle, and the dark center plus pale pointer remain the key read at a glance.",
+  "art_direction": {
+    "composition": "Paint it as a flat inventory icon with a warm circular bezel, a luminous dial, and a bold dark clock hand anchored at the center. Keep the shape simple and legible, with the rim slightly uneven and the face divided by strong angular shadow shapes.",
+    "palette": "Rich gold and amber around the edge, bright buttery yellow across the dial, and deep graphite-black for the hand and center. Use small cooler grey notes only where the mechanism needs contrast.",
+    "details": "The outer ring should read as polished metal with a few faceted highlights, while the inner face stays smooth and bright with a subtle radial glow. The hand is broad and blocky, with the center socket darker than the rest so the time state reads clearly.",
+    "character": "Make it feel like a finely made brass-and-iron instrument from a clockwork workshop, practical rather than decorative. It should look sturdy, readable, and a little worn from use, with crisp ink contours and a few hand-painted color shifts.",
+    "edge_treatment": "Let the rim feel slightly thick and machined, with brighter wear on the most exposed edges and a darker lower arc for weight.",
+    "face_mood": "Keep the dial lively and luminous, as if catching light, but avoid adding numerals, marks, or extra fittings."
+  },
+  "preserve": [
+    "Round clock silhouette.",
+    "Central dark hub and bold pointer-like hand.",
+    "Golden outer rim surrounding a bright dial.",
+    "No added buttons, straps, or casing parts."
+  ],
+  "avoid": [
+    "Numerals or decorative tick marks.",
+    "A rectangular watch shape.",
+    "Extra hands or mechanical attachments.",
+    "A visible glass lens frame that changes the object's silhouette."
+  ],
+  "faces": {
+    "minecraft:item/clock_50": {
+      "part": "inventory icon",
+      "direction": "A round golden bezel encircles a bright yellow face, with a dark central hub and a broad black pointer shape sweeping across the dial. The sprite keeps the clock as a compact circular object with no extra attachments, and the interior reads as a simple open-faced mechanism rather than a framed device."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "d6eed4a33b1740ca606bdc9a7ecafa46bd0a3e5cf75ce46c40945ab42b035aea",
+    "suggested_materials": [
+      "bronze"
+    ],
+    "generated": {
+      "family": "8142ae713c28a08935652aaa62d5eb50946115cd67cc060f8a40bb7a3c0d728c",
+      "materials": "4e490c2eff8d31f7a6190b1eba63d7ec3c4e58470b9321247fd91de09f9d5e71",
+      "identity": "255d61a728e905e052f0b44c271b11df2d88d9c7a422056cc62b335bc226d49b",
+      "art_direction": "23a48346abba0fd4116d13aabb58ebabd2f8bd9725f16442aefc0eb52be66d65",
+      "preserve": "3c2a54e834fb01baf2db8b98c05e259e0f51023bc0c8d33bc9cd162856c9d384",
+      "avoid": "bd3e6a2cd5da6fe50f9a25dda4a44ecf052eaf1ccdc99c77fa9bbf13d621a3e8",
+      "faces": "ab17576c12ac9f8e8dc8b33a533400355ecd4d272b6625fa6cadbed2e2672579",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

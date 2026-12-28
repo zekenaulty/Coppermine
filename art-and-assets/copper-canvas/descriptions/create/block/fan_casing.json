@@ -1,0 +1,57 @@
+{
+  "asset": "create:block/fan_casing",
+  "name": "Fan Casing",
+  "family": "machinery.create",
+  "materials": [
+    "andesite_alloy"
+  ],
+  "identity": "A square fan casing with a chunky outer frame and a central cross-shaped lattice, read as a compact machine housing. The silhouette stays blocky and symmetrical, with a recessed center and a clear layered rim around it.",
+  "art_direction": {
+    "composition": "Build it as a flat mechanical plate: a sturdy outer border, a recessed inner field, and a centered lattice that divides the face into four bright openings or insets. Keep the geometry crisp and symmetrical, with the metal structure carrying the form rather than decorative trim.",
+    "palette": "Pale grey-green alloy with darker graphite joints and a few brighter worn edges, plus strong saturated magenta placeholder-like inset areas only where the original sprite reads as inner voids or colored surfaces. Keep the overall value even and clean, with heavier ink at overlaps and small shadow blocks under the cross members.",
+    "details": "The face is a square frame with a central vertical and horizontal bar meeting in a cross, leaving four corner panels around them. Preserve the small square corner accents, the thicker outer rim, and the darker central junction so the part reads as a mechanical casing rather than a plain slab.",
+    "character": "Practical, industrial, and slightly ornate in a Create-like way, with polished wear on the working edges and a precise engineered symmetry. It should feel like a durable component from a clockwork apparatus, not a decorative emblem.",
+    "surface_handling": "Paint the frame in matte alloy planes with subtle chamfers and tiny chips, while the lattice and junctions get slightly darker stress shading.",
+    "readability": "Keep the cross and corner blocks bold and simple so the casing reads instantly at inventory size."
+  },
+  "preserve": [
+    "Square 16x16 fan casing silhouette.",
+    "Central cross-shaped lattice dividing the face into four quadrants.",
+    "Thicker outer frame with small corner accents.",
+    "Symmetrical mechanical layout with a clear recessed center."
+  ],
+  "avoid": [
+    "Adding vents, screws, pipes, or openings not present in the sprite.",
+    "Turning the lattice into a windowed grille with extra bars or decorative cutouts.",
+    "Asymmetric wear or extra fittings on only one side."
+  ],
+  "faces": {
+    "create:block/fan_casing": {
+      "part": "full casing face",
+      "direction": "A square alloy frame encloses a recessed center split by a vertical and horizontal bar into four equal inset panels, with small corner blocks and a darker junction at the cross. The sprite reads as a solid mechanical casing with no separate opening beyond the lattice-like central division."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The bright magenta regions may represent placeholder or placeholder-like internal faces rather than a literal material; keep them as strongly colored inset surfaces without inventing a function."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "ad2fc5f800b9daf479bfbc1e95c8814eb1d9e092900450a1790df94558c0d6c0",
+    "suggested_materials": [],
+    "generated": {
+      "family": "61fc734af76956d332587ffa16d1e4a9541cfec0fa2f5eff9505e5b03370f584",
+      "materials": "106a78296b07d54bd9aa2e0eeeaa00a7e567d866ef9d1494d87a13a858320d32",
+      "identity": "0c129c0df702d1d26413382665549486dc675fe10a57fbc379ac108648546465",
+      "art_direction": "ec854f71c2b7fc9df05ad32807537b840797a9c0ef365bf589ea74575ed88328",
+      "preserve": "8882fc77b0a8e408e7796b25a328a63ec99239e2245b8d596ea19a7bb763e8cf",
+      "avoid": "3a7ec6a6f45cf16eebe7e66d520813b6178dd025619281a7abaa27a42bd88a9d",
+      "faces": "6806f1adca893339e981b38a2882dbb3968a9f03e6eee23900d3f83c22816317",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "bb295e6accc81a8348e98c187752dd44ca6002e925fe9ee755e97d64606ddb90"
+    }
+  }
+}

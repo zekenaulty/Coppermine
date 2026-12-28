@@ -1,0 +1,56 @@
+{
+  "asset": "minecraft:entity/slime/slime",
+  "name": "Slime",
+  "family": "creatures.monsters",
+  "materials": [
+    "organic"
+  ],
+  "identity": "A simple jelly slime, shown as two separate green cube masses with a tiny black face on the upper piece. The larger lower body sits left of centre as a squat stepped block, while a smaller detached upper blob hovers above it with the face placed near the front centre.",
+  "art_direction": {
+    "composition": "Keep the creature as a two-part gelatinous stack: a larger lower cube with a smaller upper cube above it, both compact and blocky with rounded implied softness only through shading. Preserve the tiny facial placement and the open grey negative space around the two masses.",
+    "palette": "Fresh slime greens in layered tones, with brighter yellow-green highlights and deeper moss-green shadows, plus near-black eyes and mouth.",
+    "details": "Paint the surface as a translucent, moist-looking but still voxel-solid jelly with simple blocky shading and soft internal tonal shifts, not a hard shell. The face should stay stark and readable, with a sleepy, neutral expression and no extra markings.",
+    "character": "A bouncy, docile gelatin creature with a clean, toy-like read and slight translucency in the green body.",
+    "shading": "Use broad, quiet shadow shapes to suggest volume inside each cube while keeping the silhouette crisp and uncomplicated.",
+    "surface": "Let the greens vary subtly across faces as if light passes through thick jelly, but do not add texture noise or pores."
+  },
+  "preserve": [
+    "Two distinct cube bodies, with the smaller cube positioned above the larger one.",
+    "Tiny dark eyes and a single small mouth on the upper cube, kept near the same front-facing placement.",
+    "Overall squat, simple slime silhouette with lots of empty space around it in the sprite."
+  ],
+  "avoid": [
+    "Adding limbs, antennae, fins, teeth, or any extra facial features.",
+    "Turning it into a blob that loses the two-cube structure.",
+    "Hard-edged stone, cloth, metal, or any non-organic surface treatment."
+  ],
+  "faces": {
+    "minecraft:entity/slime/slime": {
+      "part": "lower body cube",
+      "direction": "A squat green cube body with a broad top edge and stepped lower outline, shaded in layered slime greens with brighter upper planes and darker lower faces. By part: cube: Lower body mass: a squat green jelly cube with soft internal shading and brighter top planes; right eye: Tiny dark eye on the face, almost black with a faint greenish edge from the surrounding slime; left eye: Matching tiny dark eye on the face, equally small and simple; mouth: Small black mouth mark, minimal and neutral."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "5added966d15c6377d0ffc6a51fdac1ba5b516c7a45433e627cbc3042f6d59f0",
+    "suggested_materials": [
+      "slime_gel"
+    ],
+    "generated": {
+      "family": "e5f8ce66c0d19993ab67e25ae679d3c9b92c2316490b7370b577fd016e8489f1",
+      "materials": "2ad15e2361d7e15e21eea0c46223c7ed112e77afa6196affed26e0d8bd363dc7",
+      "identity": "ddcc6146dea5f9df78828fa1d209f87989774579af1ff50c08b6bdb71b1dc668",
+      "art_direction": "854afd7d90f2290278023061562d03d94886cd90aa2a7f21b94069ad27df3632",
+      "preserve": "7429cc9a0d1acafa54f253ffc4d7ee605d057421c292de03e1019bde44b3fa48",
+      "avoid": "37eb179d07f8fc54ff0a31bd4d4af26e93d38cff555f8046fd3c35446c428264",
+      "faces": "2b3faf85c9eaf0550fa15e0c6e6a0ca56a9152bbe2a900f0272e14b764c4166c",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

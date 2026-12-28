@@ -1,0 +1,54 @@
+{
+  "asset": "minecraft:block/prismarine",
+  "name": "Prismarine",
+  "family": "terrain.rock",
+  "materials": [
+    "stone"
+  ],
+  "identity": "A full cube of prismarine stone, the same mottled block on every face with no openings, fittings or directional parts. Its silhouette is a plain solid cube and the player reads it as a uniform building block.",
+  "art_direction": {
+    "composition": "Paint it as an even repeating mineral surface of interlocking angular chips, with the same pattern continuing across all six faces. Keep the block readable as a single quarried cube, but give it a cooler clockwork-world personality through crisp facets and subtle hand-painted variation.",
+    "palette": "Sea-glass teal and muted blue-green, with lighter aqua chips and darker blue-green seams. Use quiet midtones, small contrast shifts, and only a few soft contact shadows between the broken stone shapes.",
+    "details": "The surface should feel dense, chipped, and slightly blocky rather than smooth, with irregular polygonal patches that repeat cleanly. Keep the pattern busy but balanced, with no large cracks, trims, borders, or emblematic marks.",
+    "character": "Sturdy, archaic, and subtly mechanical, like a submerged mineral block pulled into a clean engineering plate. It should feel cool and durable, not ornate.",
+    "surface_rhythm": "Alternate larger muted panels with smaller bright chips so the texture has a slow mosaic pulse instead of fine static noise.",
+    "finish": "Use confident dark separations only where shapes meet, then let the lighter planes breathe with soft painted transitions."
+  },
+  "preserve": [
+    "A single opaque cube block.",
+    "The same prismarine texture across up, down, north, south, east, and west.",
+    "No openings, seams, hardware, or directional features."
+  ],
+  "avoid": [
+    "Do not add brick courses, metal trim, or carved motifs.",
+    "Do not turn it into a pane, tile stack, or layered structure.",
+    "Do not introduce visible depth, bevels, or large cracks."
+  ],
+  "faces": {
+    "minecraft:block/prismarine": {
+      "part": "whole block face",
+      "direction": "A full square field of mottled prismarine stone covering edge to edge, built from irregular teal and blue-green mineral patches with no border or inset feature."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "1379e70a76526df43444acbc368eba4359d7202ef47815d58f6e11e8d7dc16d1",
+    "suggested_materials": [],
+    "generated": {
+      "family": "add9af30e553a96e1e8123e64fe634a18e826222871306fe5128db4339de9f24",
+      "materials": "055ef6a5030cff1d5ab2e6a20bebad1cbc2e59179318e9d5b78d9f1140ac1360",
+      "identity": "cac73bbcb9e3037ab839ad8dfd83ceb85be5128448617c24928bfece6ffd2080",
+      "art_direction": "1df1d2b836b8248a15a1151480b2e675f6e6327ad108f93b40013461eff6e4bd",
+      "preserve": "fb6041ef922c20e6353898e610639012b0903fea4918ae1e833a8ea2c5edb688",
+      "avoid": "8933babaf8faf47eea62a1454b32c4aa21ad9c07ecbd3e11e24f8a539bec4d2e",
+      "faces": "a4cf448be9bae9c30eb3c55317a8d39e2baf67452672dc25d76c30300215881a",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

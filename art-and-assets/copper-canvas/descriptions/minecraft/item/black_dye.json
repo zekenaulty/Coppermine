@@ -1,0 +1,55 @@
+{
+  "asset": "minecraft:item/black_dye",
+  "name": "Black Dye",
+  "family": "items.materials",
+  "materials": [
+    "organic"
+  ],
+  "identity": "A small pile or clump of black dye for an inventory icon, read as a dark powdery ingredient rather than a container. It has no separate parts or openings; the whole silhouette is a single uneven mass angled slightly left-to-right.",
+  "art_direction": {
+    "composition": "Paint it as a compact irregular lump of deep charcoal-black pigment with a few angular folds and tiny jutting points. Keep the form simple and readable, with one darker core shape and a couple of softer edge planes.",
+    "palette": "Near-black charcoal, muted blue-grey shadows, and a few faint violet-black highlights for separation from the background.",
+    "details": "Use matte, dusty shading with only subtle sheen on the top ridges, as if the dye is dense and dry. Preserve the jagged, low-profile silhouette and the slightly stepped underside that makes it feel like a small material icon.",
+    "character": "Practical and understated, like a useful crafting reagent stored in a workshop drawer.",
+    "lighting": "Keep the value range narrow and the highlights minimal so it reads as black dye without becoming a shiny gem or liquid ink."
+  },
+  "preserve": [
+    "Single-item inventory icon silhouette.",
+    "Irregular low mound shape with a slight left-to-right lean.",
+    "No extra accessories, label, handle, or container."
+  ],
+  "avoid": [
+    "Glossy liquid appearance.",
+    "Blue saturation strong enough to read as lapis or ink bottle.",
+    "Circular, gem-like, or bottle-like outline."
+  ],
+  "faces": {
+    "minecraft:item/black_dye": {
+      "part": "inventory icon body",
+      "direction": "A compact dark dye mass with uneven blocky edges, a heavier upper ridge, and a small lower protrusion toward the left. The sprite should read as a single dry pigment clump in deep charcoal tones with no glass, fire, or opening."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "3586eda6e4fa55551dda58a898a0166c8182073357b5723f309995c9659dd0da",
+    "suggested_materials": [
+      "pigment"
+    ],
+    "generated": {
+      "family": "e88d53dd0f2c744db39f1e1f78b4f431256ef1acdae1b6a531a5ed8beca21e29",
+      "materials": "2ad15e2361d7e15e21eea0c46223c7ed112e77afa6196affed26e0d8bd363dc7",
+      "identity": "ef63708e4a3a7a5978e591dcb2d9e6fb1e6fcefb3f38d7a6df298baeea03f940",
+      "art_direction": "cac18392252be753ae14a30f841d7c893b1e7b1da4bdb37e2428bcdf711774e3",
+      "preserve": "d16248bb034cabaf3e85f92bfee990b5bf9b2783699498490dddc0e2d4d2d8ac",
+      "avoid": "04ea914d217be16fe2dc7a0d20f85add3209c3e9d7f0ae57a1250ce632565bb2",
+      "faces": "3bf435aa9ccbca8ee30772a64f7090cd47f633e33ea90b0ffc07b57c8dfdc7da",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

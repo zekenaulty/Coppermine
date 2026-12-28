@@ -1,0 +1,54 @@
+{
+  "asset": "minecraft:item/cocoa_beans",
+  "name": "Cocoa Beans",
+  "family": "items.food",
+  "materials": [
+    "organic"
+  ],
+  "identity": "A loose handful of cocoa beans, shown as several small bean shapes scattered in a ring-like cluster with empty space between them.",
+  "art_direction": {
+    "composition": "Paint the beans as compact, rounded seed forms with slight tapering and chunky pixel facets, each bean separated so the silhouette stays airy and readable. Keep the arrangement loose and asymmetrical, with no pod, stem, bowl, or extra garnish.",
+    "palette": "Deep cocoa brown with warmer milk-chocolate highlights and a few darker shadow pockets; preserve the bright transparent background around the beans.",
+    "details": "Each bean should feel plump and slightly glossy, with simple two-tone shading and small angular highlight patches rather than smooth gradients. The cluster should read as edible seed pieces, not a single mass.",
+    "character": "Rustic, earthy, and lightly appetising, like dry roasted cocoa seeds from a hand-coloured inventory icon.",
+    "lighting": "Use gentle top-left emphasis with small, crisp highlights and darker undersides to separate the pieces clearly."
+  },
+  "preserve": [
+    "Several separate cocoa beans, not fused together.",
+    "Loose scattered placement with empty gaps between beans.",
+    "Transparent background and no container or pod.",
+    "Small, seed-like bean silhouettes that instantly read as cocoa beans."
+  ],
+  "avoid": [
+    "Adding leaves, husk, pod segments, or stems.",
+    "Turning the beans into a pile, sack, or chocolate product.",
+    "Using mottled speckling or decorative markings that change the object’s identity."
+  ],
+  "faces": {
+    "minecraft:item/cocoa_beans": {
+      "part": "inventory icon",
+      "direction": "The sprite shows several small cocoa beans scattered diagonally across the canvas, each a short rounded seed with a warm brown body, darker lower shading, and a few lighter tan facets on top edges; the background stays fully transparent and there are no extra parts, openings, or container shapes."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "9855187ae9fdbb78c0f45d8207061354289e6719d141111546e24b36d8c65235",
+    "suggested_materials": [],
+    "generated": {
+      "family": "eb328c80b2b4dc64099bf4dd055eb8b728ef6b2b590117e117bea7673a0a96d1",
+      "materials": "2ad15e2361d7e15e21eea0c46223c7ed112e77afa6196affed26e0d8bd363dc7",
+      "identity": "3cc99ffb410bbf7a7fe74057d1cfe4168b06f26c95956d501673f10c3f6e696a",
+      "art_direction": "8be05d64f7ae16780956b76cafa1e21f9c0cf32440a01351d85d2dc4a969fc64",
+      "preserve": "29cd3faa223e5b1a60415c9fc3527d64cb52c268a12a4c53329b33edcb26d5ee",
+      "avoid": "c5afb3e3238b866cab3e52b0024891eaed5c2cb98f0f8f8d6c2d3f90e7dd454b",
+      "faces": "fae0c91759e3163a621e7c8268df5af1c5b0dd2bd49c67adf9081885fe8132cc",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

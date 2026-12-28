@@ -1,0 +1,58 @@
+{
+  "asset": "create:item/creative_blaze_cake",
+  "name": "Creative Blaze Cake",
+  "family": "items.food",
+  "materials": [
+    "organic",
+    "fired_clay"
+  ],
+  "identity": "A small round blaze cake, shown as a single inventory icon with a domed top, dark baked base, and a bright pink-magenta body. It reads as a magical dessert with a pale glazed top and a deeper layered underside.",
+  "art_direction": {
+    "composition": "Keep the compact circular silhouette, with the pale frosted crown occupying the upper half and the darker baked body wrapping around the lower half. The sprite should stay front-on and centered, with clean cut-out transparency around it.",
+    "palette": "Use luminous rose, bubblegum pink, lavender, and soft cream on the top, then shift into plum, wine purple, and nearly black shadow at the base. Let the highlights feel glossy and confection-like while the lower edge stays dense and baked.",
+    "details": "Paint the top as a soft, uneven glaze with a few bright creamy patches and rosy facets, not a smooth perfect disc. The underside should be a thick, slightly faceted cake ring with darker contact shadows and a rich magenta band separating top from base.",
+    "character": "Make it feel celebratory, arcane, and a little volatile, like a dessert infused with blaze energy rather than ordinary frosting. Keep the surfaces appetising but strange, with bold color and a warm incandescent mood.",
+    "lighting": "Use even icon lighting with small bright accents only on the upper frosting and a restrained shadow mass under the cake.",
+    "shape_language": "Preserve the rounded bowl-like profile and the heavy dark lower rim that anchors the icon."
+  },
+  "preserve": [
+    "Single centered inventory icon with transparent background.",
+    "Rounded cake silhouette with a pale top layer and darker lower body.",
+    "Bright cream-and-pink top patches and deep purple lower shading.",
+    "No added plate, stand, candle, flame, or extra garnish."
+  ],
+  "avoid": [
+    "Do not turn it into a slice, cupcake, or layered cake stack.",
+    "Do not add flames, sparks, handles, or a container.",
+    "Do not introduce text, scene elements, or background fill."
+  ],
+  "faces": {
+    "create:item/creative_blaze_cake": {
+      "part": "inventory icon",
+      "direction": "A front-on round cake sprite with a pale frosted crown, rosy midsection, and a dark plum baked underside, all cut cleanly against transparency. The top shows bright creamy highlights and the lower edge shows a heavy shadow band, with no separate vessel or garnish. "
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "64f71383be0eac649abbba9ff7b25427af9e21f846c6e96adc06832dec571834",
+    "suggested_materials": [
+      "sugar_glaze"
+    ],
+    "generated": {
+      "family": "eb328c80b2b4dc64099bf4dd055eb8b728ef6b2b590117e117bea7673a0a96d1",
+      "materials": "531910e8f27b2a56169d23db87cef9667a0e15dbb216e446152853c03e2e6205",
+      "identity": "90a241a718c56b1b8ff516eca8e6e97daa39f7506c2b7894ee1a3cdb2272d2b8",
+      "art_direction": "0520805480110f307014714d2044bd78a296045c0b47dff4cfdfacbfb4936eab",
+      "preserve": "60e8e9a75761568ba6d11c8337c2a2907b09c2c5dc721a3563bb0f6400c07aa5",
+      "avoid": "ba21e3500e9b2b8c4d70d2251554157a88c56368ef9588beaece2077dc284136",
+      "faces": "65081cb98e3c02ea517355b493885b3c97556f0819b94e2ef6ff3af4a7f0a460",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

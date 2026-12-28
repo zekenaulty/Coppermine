@@ -1,0 +1,56 @@
+{
+  "asset": "minecraft:block/dead_tube_coral_block",
+  "name": "Dead Tube Coral Block",
+  "family": "terrain.rock",
+  "materials": [
+    "stone"
+  ],
+  "identity": "A dead tube coral block: a dry, inert coral stone with no openings, fittings, or directional features, read as a compact natural block. Its silhouette is a plain full cube texture with no separate parts beyond the surface pattern.",
+  "art_direction": {
+    "composition": "Tight irregular coral-rock clusters fill the square evenly, with chunky broken-edged forms and small intervening seams. The surface should feel compact and mineral, not porous enough to imply holes or branching tubes.",
+    "palette": "Muted grey-brown and mauve-tinged stone tones with lighter chalky blocks and darker cool shadows. Keep the contrast modest and the overall impression dry, subdued, and mineral.",
+    "details": "Use blocky angular patches that interlock like weathered reef limestone, with a few larger pale knots breaking up the field. Shadow should fall in two or three bold shapes, leaving quiet midtone planes between them.",
+    "character": "Dead, weathered, and seabed-bleached, but still sturdier than loose coral debris. It should feel like a fossilized reef fragment translated into a natural stone block.",
+    "surface_rhythm": "Repeat the irregular cluster language without forming a visible motif or any branch-like coral fans.",
+    "finish": "Paint it matte and mineral, with slightly softened edges and occasional speckling rather than gloss or wetness."
+  },
+  "preserve": [
+    "Single full-block cube texture with no openings, sockets, or attached components.",
+    "Overall dead coral stone identity and its irregular clustered surface breakup.",
+    "Evenly distributed patterning that reads the same from all sides."
+  ],
+  "avoid": [
+    "Any bright living-coral color or translucent sea-glass look.",
+    "Holes, tubes, spines, or branching coral shapes.",
+    "A framed tile, brick course, or manufactured masonry appearance."
+  ],
+  "faces": {
+    "minecraft:block/dead_tube_coral_block": {
+      "part": "all-over block surface",
+      "direction": "A dense field of irregular dead-coral stone clusters, with pale chalky patches embedded among darker grey-brown masses and no distinct feature anchoring one face."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "209857547b20887cc14c2d342cfec9071e9ded61b7858af222715b043d669bf8",
+    "suggested_materials": [
+      "limestone"
+    ],
+    "generated": {
+      "family": "add9af30e553a96e1e8123e64fe634a18e826222871306fe5128db4339de9f24",
+      "materials": "055ef6a5030cff1d5ab2e6a20bebad1cbc2e59179318e9d5b78d9f1140ac1360",
+      "identity": "d32abc86b7b28c64e5e96493d845f5dbe217dd08fbc3cb3742d392a2f8fe39f9",
+      "art_direction": "fc44b7e9d950c083181788be02b9004af2675f9bfa79772dc5939c71b82fc30b",
+      "preserve": "ce1780d3f87dab0fd256d5e96e6432e781d16f2916c078162f851119e6d5f151",
+      "avoid": "396d0fee9095f96dc3f7147f2ace80adeafcca4e55c21d762a7f9b64d4e670b7",
+      "faces": "0d641806f9c6404b3b09eb0e66309fa111117bae3095a94fb555e88b876faf81",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

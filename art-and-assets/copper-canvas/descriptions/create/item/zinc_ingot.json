@@ -1,0 +1,55 @@
+{
+  "asset": "create:item/zinc_ingot",
+  "name": "Zinc Ingot",
+  "family": "items.materials",
+  "materials": [
+    "forged_iron"
+  ],
+  "identity": "A single zinc ingot, a chunky slightly tapered metal bar with beveled ends and a faceted top face. It reads as a small inventory metal piece with one clear silhouette and no extra parts.",
+  "art_direction": {
+    "composition": "Paint it as a compact ingot with crisp edge planes, a brighter top ridge, and darker wrapped shadows under the overhangs. Keep the shape simple and weighty, with the whole object centered and slightly tilted in the sprite.",
+    "palette": "Cool zinc-grey with a pale mint cast, dark blue-green shadows, and a few brighter silvery highlights on the upper edges.",
+    "details": "Give it a matte worked-metal surface with faint hammered facets and subtle wear on corners and ridges. Let the form feel dense and clean, with only a small contrast shift between the lit top and the shaded lower faces.",
+    "character": "Plain, utilitarian, and slightly industrial, with a cool mineral sheen rather than bright polish.",
+    "lighting": "Use even flat light with a single stronger highlight along the top-left edge and compact shadow planes under the lower-right faces."
+  },
+  "preserve": [
+    "Single ingot silhouette with no holes, handles, seams, or markings.",
+    "Angled presentation and compact blocky proportions.",
+    "Distinct top highlight, side shadowing, and beveled end shape."
+  ],
+  "avoid": [
+    "Any text, symbols, or stamps.",
+    "Making it look like a tool, nugget, or ore chunk.",
+    "Adding openings, rivets, straps, or moving parts."
+  ],
+  "faces": {
+    "create:item/zinc_ingot": {
+      "part": "full ingot icon",
+      "direction": "A single pale zinc bar with a broad lighter top plane, darker side planes, and softened beveled ends; the sprite shows one solid object with no opening or inset parts."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "33e66fd71c74175b1c0003a20bd1bf757b0a0396a79a9349b39455b41ca610e5",
+    "suggested_materials": [
+      "zinc"
+    ],
+    "generated": {
+      "family": "e88d53dd0f2c744db39f1e1f78b4f431256ef1acdae1b6a531a5ed8beca21e29",
+      "materials": "2dd9c795d65e460a202a8f58d60957f0708873dcd517ee8baac110e85fc2bfe5",
+      "identity": "105150b361ed6217c76cc78f5a4f70b6dd167cc88493d24fbefabb081ab2794f",
+      "art_direction": "27657490638a5f561fd67d491bbd75057e64b402ac64270bb945cca6fcd22ffd",
+      "preserve": "128d2fee0e03bac54e8c3b9d2c4d9009f4f3e1bedf724dfd2d6bb705b30f43c0",
+      "avoid": "4406a7ee7190457c7e668036ad82ad5b04945096d20b2ca6cc2d70d027d4caa3",
+      "faces": "0e1f135979108188afb5751b6af05b7d40766c6479f9a2d831f653639e448164",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

@@ -1,0 +1,63 @@
+{
+  "asset": "create:block/post_box/post_box_black",
+  "name": "Post Box Black",
+  "family": "architecture.metal",
+  "materials": [
+    "iron",
+    "brass",
+    "andesite_alloy"
+  ],
+  "identity": "A black post box for the Create world: a compact wall-mounted mail box with a front panel, a narrow slot near the top, and a small lower lock or latch detail. Its silhouette is a tidy rectangular box with dark metal trim and a faintly projecting lower lip.",
+  "art_direction": {
+    "composition": "Keep the box strict and blocky, with a dark iron body broken by a few warmer brass accents and pale alloy edgework. Use bold overlap shadows and restrained highlights to make the front panel read as a hinged, utilitarian mailbox without adding extra fittings.",
+    "palette": "Near-black charcoal iron with muted graphite shading, subdued brass-brown trims, and tiny pale grey wear on edges. Keep the contrast moderate so the slot and central hardware remain readable.",
+    "details": "The main body is a dark metal cabinet with a narrow horizontal opening near the upper front and a centered lower square detail like a latch or inspection plate. The finish should feel worn but intact, with crisp panel seams, thin rim lights, and only a little warm reflection on the metal bands.",
+    "character": "Practical, sturdy, and slightly old-fashioned, like a town post box adapted into a clockwork workshop. It should feel engineered rather than decorative, with just enough polish to suggest frequent use.",
+    "surface_treatment": "Use matte blackened iron planes with subtle brushed streaks and small worn corners, then separate the slot and trim with sharper ink lines.",
+    "hardware": "Let the lower detail read as a small inset lock or latch plate, not a knob or handle, and keep it centered on the front face."
+  },
+  "preserve": [
+    "Rectangular post box shape and upright orientation.",
+    "Narrow mail slot near the upper front.",
+    "Small lower front hardware detail.",
+    "Dark black body with contrasting trim and fittings.",
+    "No extra openings, handles, or side decorations beyond what the sprite shows."
+  ],
+  "avoid": [
+    "Adding windows, hinges, or a rear opening that the sprite does not show.",
+    "Making it look like a wall sign, chest, or furnace.",
+    "Bright saturated colours or ornate postal emblems."
+  ],
+  "faces": {
+    "create:block/post_box/post_box_black": {
+      "part": "east and west side walls",
+      "direction": "Tall dark metal side panels with vertical seams and a central inset panel line, finished in near-black iron with sparse brownish wear and narrow pale edge highlights."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The exact function of the small lower front detail is unclear; treat it as a latch or access plate.",
+    "Side-face trim is very subtle in the sprite; keep it minimal rather than heavily decorative."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "1370d7b43644bdf4e1e122b8fa08d4c0b288c5e3365bcc5402245addbbe33226",
+    "suggested_materials": [
+      "blackened iron"
+    ],
+    "generated": {
+      "family": "23e1e3d8a77796d09f8c1cee376379cdc5aad19d13283131117c67701db738ed",
+      "materials": "9348ce7e9ba6e546c5db74fdb8070af7379ca3c6793570d5043519c3aff7ead7",
+      "identity": "f2eefc6e3c5f08a62dff3fd27ac7babb750c3b5f7e8f91da9ee8cc8d426f625b",
+      "art_direction": "d006867a44e608c8f47fe5db74d534ee175c33a620eb12f9dc39964e11ddf8c2",
+      "preserve": "d6f67ba4475895a650d4a9049e6159c75d92379338d1cd538e0904d9aca8e2da",
+      "avoid": "a4d0d500b9efbc8ed51b69ecb39237fe1532e2ad3f69ea43bfd0962e1da0ee93",
+      "faces": "9f06ffe1e8e9b78d0008875bac3fbcb69257b3002f73440a68625ece910fc456",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "5ba812758541827da586528cb6d984fe38e46c92906ac629192fd7b23623ddd5"
+    }
+  }
+}

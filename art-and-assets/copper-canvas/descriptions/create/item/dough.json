@@ -1,0 +1,56 @@
+{
+  "asset": "create:item/dough",
+  "name": "Dough",
+  "family": "items.food",
+  "materials": [
+    "organic",
+    "sand"
+  ],
+  "identity": "A small lump of raw dough, shown as a single inventory icon with a rounded, slightly flattened mound and soft irregular edges. It reads as a pale mass with a brighter floury top and a darker underside shadow.",
+  "art_direction": {
+    "composition": "Keep the blob-like silhouette compact and edible-looking, with a domed center and uneven lobes that taper into the transparent corners. Use simple blocky shading to suggest a sticky, kneaded surface rather than a smooth ball.",
+    "palette": "Pale cream, warm beige, and muted tan with a soft buttery highlight and a slightly darker crustless base tone. The color should feel plain and fresh, with only mild warm shading.",
+    "details": "Paint a broad light patch across the upper middle, then step down into mid-tone sides and a deeper shadow tucked under the lower edge. The surface should look soft, slightly flour-dusted, and a little lumpy, with no added garnish or filling.",
+    "character": "Plain, humble, and kitchen-fresh, like uncooked dough just portioned for baking.",
+    "lighting": "Keep the highlight gentle and centralized, with the darkest tone reserved for the underside and a small side shadow."
+  },
+  "preserve": [
+    "Single dough lump only, centered in the sprite.",
+    "Rounded, squat silhouette with a wider middle and a lower bulge.",
+    "Bright top area, darker base, and transparent empty corners around the object."
+  ],
+  "avoid": [
+    "Do not add utensils, bowls, flour piles, filling, or toppings.",
+    "Do not make it bread, pastry, or a cooked item.",
+    "Do not introduce holes, seams, or any mechanical features."
+  ],
+  "faces": {
+    "create:item/dough": {
+      "part": "whole dough lump",
+      "direction": "A squat irregular mound with a pale floury crown, tan side planes, and a darker bottom mass, all painted as one soft edible piece against transparency."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "0272e3f0b319d78a7b50459dbd789640e4b1c2a719e5663101b5791ac8b554dc",
+    "suggested_materials": [
+      "flour"
+    ],
+    "generated": {
+      "family": "eb328c80b2b4dc64099bf4dd055eb8b728ef6b2b590117e117bea7673a0a96d1",
+      "materials": "cdb71cadf8f0a193ce20d7d2cacd90f33cc0fc8949db58f13eeed5a0653715d0",
+      "identity": "56730a261a6fe92faa0c28c708263b1c37d48212ffc8b5f08b33801af92e94cb",
+      "art_direction": "36fb47b9efbc9014236628745d03a87dc9caeb3d0031dd5bed73b3d36587b45f",
+      "preserve": "ab447a6cb495c475f882d87931ed9682f95c2864fb8031b153c8edefd613405c",
+      "avoid": "a293341044e067e6bec9c1637570d27aa0ce25181b1e3db6b89bd9e7a704b6ac",
+      "faces": "9df53f99f1730dbe2b7780ecc089815cd2827cca2184088f2444cc0d736f57d7",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

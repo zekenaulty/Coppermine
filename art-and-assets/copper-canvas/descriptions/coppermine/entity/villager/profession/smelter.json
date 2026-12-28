@@ -1,0 +1,59 @@
+{
+  "asset": "coppermine:entity/villager/profession/smelter",
+  "name": "Smelter",
+  "family": "creatures.folk",
+  "materials": [
+    "leather",
+    "brass"
+  ],
+  "identity": "The smelter's profession layer for a Coppermine villager: smoked goggles on the brow and a long heat-proof leather apron over the robe; nothing else.",
+  "art_direction": {
+    "composition": "Paint the head overlay as a compact work cap or mask accent with a narrow warm band and two small dark eye-like openings, while the robe overlay becomes a plain dark work garment with a single small front detail near the chest. Keep the silhouette blocky and utilitarian, with clear separation between head and robe and no extra accessories.",
+    "palette": "Deep soot-brown cloth and leather with a muted copper-brass accent and a tiny orange furnace glint, balanced by quiet dark neutrals. Use restrained warm highlights and soft shaded planes rather than bright ornament.",
+    "details": "The head region is a small strip with two square dark openings beneath a thin warm band, leaving the surrounding pixels transparent. The robe region is a broad dark brown block with a short horizontal collar line and one small warm rectangular mark on the left side of the chest area.",
+    "character": "A practical furnace worker look, compact and sturdy, with a slightly industrial and soot-touched feel. It should read as a villager profession layer for a smelter, not as a full body skin.",
+    "texture_treatment": "Keep the overlay flat and cut-out, with empty transparent space everywhere the layer does not paint.",
+    "material_feel": "Suggest heat-worn leather and dark cloth with a tiny metal or ember accent, but no visible tools or flames."
+  },
+  "preserve": [
+    "This is a villager profession layer, not a standalone creature body.",
+    "The texture owns two separate model boxes only: head and robe.",
+    "The head detail stays confined to the upper-left head region; the robe detail stays confined to the lower-left robe region.",
+    "Large transparent areas remain transparent.",
+    "No new openings, straps, pockets, or hardware beyond what is visible in the sprite."
+  ],
+  "avoid": [
+    "Do not add any full-body anatomy for the base villager.",
+    "Do not place head markings onto the robe or robe markings onto the head.",
+    "Do not invent buttons, belts, tools, or extra seams not shown by the sprite."
+  ],
+  "faces": {
+    "coppermine:entity/villager/profession/smelter": {
+      "part": "goggles and apron",
+      "direction": "Two pieces only: a pair of small smoked-glass goggles with brass rims on a warm leather strap across the front of the brow, and a long dark brown leather apron over the robe front with a stitched chest seam and a small glowing orange ember badge, exactly where the guide shows them. Everything else stays empty."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "e2ee99ecd5fa60accf03fb86ddab0add01832d3449451862b84dfa8270605dbc",
+    "suggested_materials": [
+      "smoked_cloth"
+    ],
+    "generated": {
+      "family": "8c6cfbe9005638c555a2ae2fb007d583396ec618959c09c5b9060d6dfcd3c63a",
+      "materials": "d5942c9008b4f8810aa921344123c5bfdf2c104f7fc5b0bd6ca8d848718a8904",
+      "identity": "53989b5743fc684e4456df9eeb10331ce2d74501b6fa49392c0a5e80a31a81cd",
+      "art_direction": "6a5ad8d2597f45d03024933ecf66fded66496caa64e57d0a67f26236370aac83",
+      "preserve": "2331738715c769b464f5a2765d74b01054607e40ce212fc7822ab52d3b05e5b7",
+      "avoid": "f956c65fb61888174ac286b5b820796d62fee8b55db86d91be3e841cdcc180e6",
+      "faces": "52eb42af438f5103b22d3cf3593beb5c669ae147c1e152f4a436614fd9f2ef99",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "ed79e18da120c9cc318561df11cd3642e862f1e97763862f8c3605647b0e4e21"
+    }
+  }
+}

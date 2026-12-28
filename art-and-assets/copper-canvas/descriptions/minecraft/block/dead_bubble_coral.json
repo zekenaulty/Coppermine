@@ -1,0 +1,54 @@
+{
+  "asset": "minecraft:block/dead_bubble_coral",
+  "name": "Dead Bubble Coral",
+  "family": "flora.plants",
+  "materials": [
+    "organic"
+  ],
+  "identity": "A dead bubble coral clump: a low, irregular coral mass with multiple short rounded branches and nubs that spread outward from a denser center. It reads as a single compact organic cluster with no base, stem, or opening.",
+  "art_direction": {
+    "composition": "Keep the silhouette as a tangled, flattened cluster of stubby coral fingers with uneven heights and gaps between them. Paint it as dry, brittle, and reef-like, with chunky faceted forms rather than smooth coral fronds.",
+    "palette": "Use muted grey-brown and ash-lilac tones with slightly darker creases and pale dusty highlights. Keep the overall look desaturated, chalky, and dead, with no vivid reef colour.",
+    "details": "Emphasize a packed central knot and several short offshoots that break the outline on all sides. Add small stepped planes and broken tips to suggest a fragile coral skeleton, with only subtle contact shadows between branches.",
+    "character": "The mood should be bleached, worn, and underwater-weathered, like a coral remnant drained of colour. It should still feel recognisably coral through its knobby branching structure, not like stone or wood.",
+    "paint_handling": "Use chunky, angular shading with a few soft transitions so the sprite feels carved but organic. Leave some quiet flat areas to preserve readability at small scale."
+  },
+  "preserve": [
+    "The object is a dead bubble coral clump with a compact branching silhouette.",
+    "It has no stem, pot, base, or opening; the whole sprite is just the coral mass.",
+    "The branches and nubs spread across the full square and are irregularly arranged."
+  ],
+  "avoid": [
+    "Do not make it look alive, translucent, or brightly coloured.",
+    "Do not add a reef base, sea floor, or any extra attached block element."
+  ],
+  "faces": {
+    "minecraft:block/dead_bubble_coral": {
+      "part": "coral cluster sprite",
+      "direction": "A single irregular coral mass fills the square, built from short stubby branches and rounded bumps that jut from a denser center and break outward toward all edges. The sprite shows only the dead coral body, with no opening or separate attached parts. "
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "578d63e3d60d9b3d0efc5297e248b2ae2a191a06b0dc0448e6ca2161c934ab10",
+    "suggested_materials": [
+      "calcified coral skeleton"
+    ],
+    "generated": {
+      "family": "f617b09d96a69b974775be3dbff4764fd6d54f7767c4fa8844dab519b1f83f4d",
+      "materials": "2ad15e2361d7e15e21eea0c46223c7ed112e77afa6196affed26e0d8bd363dc7",
+      "identity": "848a7abc3ae4103022df7e27be6b8b661674c5aabc38ba4666817bfef9016ef2",
+      "art_direction": "fcb70aa1db0ff9cf72f1b9a20594bf1b749911254116cc26a4811f4a999f600d",
+      "preserve": "6ed58353a74a33ca8abb3ae3908911cc7b0b565dd9cf409ba741b124a9fabad8",
+      "avoid": "5ad6cb15de580bc5f78ac9b8ea71804865cb3d65a23f99b1106cecb21b848c0d",
+      "faces": "40f75cf6b3ba1b28e8c6fce45cd4f85d8d84a9dade795af74b6ec1943fae08cf",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

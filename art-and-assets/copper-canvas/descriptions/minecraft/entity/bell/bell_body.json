@@ -1,0 +1,58 @@
+{
+  "asset": "minecraft:entity/bell/bell_body",
+  "name": "Bell Body",
+  "family": "architecture.metal",
+  "materials": [
+    "gold",
+    "iron"
+  ],
+  "identity": "A hanging bell body: a rounded yellow-gold bell with a separate broad lower base band and a flat top cap, meant to read as the main struck body of the bell. Keep the silhouette simple and centered, with the body above and the base ring below.",
+  "art_direction": {
+    "composition": "Paint the bell as a compact hammered metal form with broad faceted planes, stronger shading at the lower curve, and a distinct darker base band anchoring the body. Keep the sprite front-on and flat, with the top cap, main bell mass, and bottom base clearly separated by shape and value.",
+    "palette": "Warm golden yellow with buttery highlights, deeper amber shadows, and a few dark brown-gold recesses in the lower band. Use restrained cool-grey hints only if needed for metal structure, but keep the overall read as bright gold.",
+    "details": "The body should feel like polished cast metal with simple angular shading rather than ornate ornament. The lower base has the darkest accents and the clearest structural edge, while the top cap is lighter and smoother.",
+    "character": "Sturdy, ceremonial, and slightly old-fashioned, like a well-kept workshop bell that has been burnished by use. It should feel weighty and functional rather than delicate.",
+    "lighting": "Use small contact shadows under the top cap and around the lower band, but keep the rest evenly lit and readable.",
+    "surface": "Suggest subtle hammered irregularity and soft wear on raised edges, with no engraved emblem or extra fittings."
+  },
+  "preserve": [
+    "Recognisable bell body shape with a rounded upper mass and a separate lower base band.",
+    "Top cap remains centered above the body.",
+    "Lower base band stays at the bottom and reads as the bell's mounting/footing area.",
+    "No new openings, handles, clappers, straps, or decorative marks."
+  ],
+  "avoid": [
+    "Do not turn it into a full hanging bell with a visible yoke or rope.",
+    "Do not add text, symbols, or patterned decoration.",
+    "Do not make the form tall, tapered, or vase-like."
+  ],
+  "faces": {
+    "minecraft:entity/bell/bell_body": {
+      "part": "bell body",
+      "direction": "The main bell mass is painted as a bright golden front surface with a rounded upper dome and gently tapering sides, using broad yellow planes and darker amber shading below to show weight and curvature. By part: bell body: Main struck bell housing, painted as a rounded golden metal shell with smooth faceted shading and bright highlights; bell base: Lower mounting band or foot, painted as a darker, thicker gold-metal rim that anchors the body visually."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "248555e5da47a5c1ce8376f2c2b95ceded5493ee52cdec27c51a1d7fe2734674",
+    "suggested_materials": [
+      "brass"
+    ],
+    "generated": {
+      "family": "23e1e3d8a77796d09f8c1cee376379cdc5aad19d13283131117c67701db738ed",
+      "materials": "4e490c2eff8d31f7a6190b1eba63d7ec3c4e58470b9321247fd91de09f9d5e71",
+      "identity": "2f2ae806d86449553cb6c0cccdf1e77164e9bf5eb10d81de1bb93dc00db24171",
+      "art_direction": "1bd1b0b28c92d1f575c97e5cc17267f5565d24bbc730883055983ff40bac35de",
+      "preserve": "97dde39bf872bea927ec66353a1af453913a60263aaec7f8a163b9665c2e64b5",
+      "avoid": "2acf0e42a9e4c8c50bfee622b4f5e8af6666e9de4991f927571d140a86b6a9a7",
+      "faces": "087ae08238de7aa10145df1354f5858bf648e5f0035d7a727b122e0ba1a80c53",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

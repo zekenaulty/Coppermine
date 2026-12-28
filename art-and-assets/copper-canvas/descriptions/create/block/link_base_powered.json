@@ -1,0 +1,60 @@
+{
+  "asset": "create:block/link_base_powered",
+  "name": "Link Base Powered",
+  "family": "machinery.create",
+  "materials": [
+    "honey_oak",
+    "iron",
+    "andesite_alloy"
+  ],
+  "identity": "A compact mechanical link base made of timber with metal trim, shown as a blocky powered coupling component. It has a square top opening or socket, a darker central inset on the top face, and strapped wooden sides with a metallic band and pale end fittings.",
+  "art_direction": {
+    "composition": "Keep the block as a squat, rectilinear wooden body with one recessed socket on the top face and banded metal edging on the sides. Preserve the distinct face layout: a more framed top, a long strapped side, and narrower end faces with trim.",
+    "palette": "Warm honey-brown wood against cool grey metal, with restrained dark shadows and small worn highlights. Let the wood stay rich and earthy while the metal reads as pale, slightly darkened industrial hardware.",
+    "details": "Paint the wood as straight-grained planks with a few darker joints and subtle wear at corners. The metal should feel as a thin mechanical shell or brace, with crisp edges and darker overlap lines, not bulky hardware.",
+    "character": "Sturdy, precise, and a little worn, like a small connector block from a hand-built clockwork machine. It should read as functional and engineered rather than decorative.",
+    "surface_treatment": "Use crisp contact shadows where the trim meets the wood, and keep the central socket visually deeper through darker value only.",
+    "wear": "Add slight edge polishing on the metal and mild scuffing on the wood corners, but keep the silhouette clean and readable."
+  },
+  "preserve": [
+    "Single square top socket/recess centered on the top face.",
+    "Wooden block silhouette with metal trim and vertical side banding.",
+    "Distinct face separation between top, long side, and narrow end faces.",
+    "Powered state should remain visually the same object form, with no added openings or parts."
+  ],
+  "avoid": [
+    "Extra knobs, pipes, bolts, or vents not present in the original.",
+    "Perspective distortion, scene elements, labels, or decorative symbols."
+  ],
+  "faces": {
+    "create:block/link_base_powered": {
+      "part": "top face",
+      "direction": "A square wooden cap with a darker centered recessed inset, ringed by a slightly darker border and clean edge lines around the socket."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The exact function of the darker top inset is unclear; treat it as a recessed mechanical socket or cap area."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "d0904f79f98e6b8830bfe97b6ad3fd16642769ea1b01d1289f8efc87ab8eb9ae",
+    "suggested_materials": [
+      "None"
+    ],
+    "generated": {
+      "family": "61fc734af76956d332587ffa16d1e4a9541cfec0fa2f5eff9505e5b03370f584",
+      "materials": "26f1371fc6c527b5abe23c6d65dda23c5beea72af070df3bd1b6e5943fded532",
+      "identity": "630f6fcd1542f462b180587f4a847877407bd5fb07a45b1dec0fddc27fcc1c01",
+      "art_direction": "4bcf7835bba02bd774f550e461a6dcf2279c1baf4fc992b844ae1709b1d0452f",
+      "preserve": "807e87e1598dfd51ddee5b72c882347663f65b9589f4e452023218239297d607",
+      "avoid": "1f83b177102744ec209940329a2c6b56df3ae0b4d5ee00fbbdd36e43a05ef3e5",
+      "faces": "8d0347b6381c36b85945a312f82a7067d35184759115c1bfab60cc170600ed8c",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "46eb6ffc4816927522b3404bc28457173bc38ada227b104184b094967e17e1cb"
+    }
+  }
+}

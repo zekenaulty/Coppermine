@@ -1,0 +1,58 @@
+{
+  "asset": "minecraft:entity/zombie_villager/profession/shepherd",
+  "name": "Shepherd",
+  "family": "creatures.folk",
+  "materials": [
+    "skin",
+    "wool",
+    "leather"
+  ],
+  "identity": "Shepherd profession overlay for a zombie villager, with a brown head covering, a flat brown brim, and a pale robe panel on the lower half.",
+  "art_direction": {
+    "composition": "Paint the skin as a character overlay laid out in Minecraft box faces: the head and hat occupy the upper regions, the robe occupies the lower body regions, and the hat brim forms a separate flat band. Keep the zombie villager layer underneath implied by the overlaid pieces, with the rest transparent.",
+    "palette": "Use muted shepherd tones: warm brown leather for the headwear, darker brown accents for the crown and brim, and creamy off-white wool for the robe with soft greyed shadows.",
+    "details": "The head area reads as a worn brown hood or cap with simple shaded seams, while the robe is a pale wool garment with a blocky front fold and a small darker tie or cuff detail near one side. Keep the shapes clean and symmetrical enough to read instantly on the small skin atlas, with no extra badges or patterns.",
+    "character": "A practical, rustic shepherd look with dry, utilitarian wear rather than richness. It should feel like a humble village garment adapted to a zombie villager's flat, readable skin layer.",
+    "surface": "Use soft hand-painted shading and crisp dark contouring only where parts overlap, leaving broad calm areas on the robe.",
+    "age": "Add slight scuffing and uneven dye on the brown cloth so it feels used, but do not add holes or tears."
+  },
+  "preserve": [
+    "Upper headwear region stays a brown shepherd cap/hood.",
+    "A separate brown brim/rim remains below the cap and wraps the hat shape.",
+    "The lower body is a pale robe panel with cream wool tones.",
+    "This is a layered overlay for a zombie villager skin; remaining pixels outside the clothing stay empty."
+  ],
+  "avoid": [
+    "Do not add tools, staff, pouch, or buttons that are not present.",
+    "Do not turn the robe into a long coat with extra panels or break the clean layered skin layout."
+  ],
+  "faces": {
+    "minecraft:entity/zombie_villager/profession/shepherd": {
+      "part": "head",
+      "direction": "The head region shows the shepherd's brown hooded cap surface, mostly warm medium brown with darker creases and a few lighter worn facets, painted as the upper head covering on the skin atlas. By part: head: The head is the shepherd's hooded head covering, a warm brown cloth piece with worn shading and a simple village-worker look; hat: The hat is the darker brown crown of the shepherd cap, compact and plain, with no ornament beyond the cloth shading; robe: The robe is a pale wool garment panel, creamy and utilitarian, with soft folds and a little darker wear at the edges; hat rim: The hat rim is the flat brown brim band, a separate strip that frames the cap and helps it read as a shepherd's hat."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "2d00886cfd66e32dc87d0b39fd6616169531bfe351191545875b86df3ece4597",
+    "suggested_materials": [
+      "dull cloth"
+    ],
+    "generated": {
+      "family": "8c6cfbe9005638c555a2ae2fb007d583396ec618959c09c5b9060d6dfcd3c63a",
+      "materials": "b3ba37bea67b8daf2bb9ae1affcde59632d5e2f77dfb11c1bf17b9e5f5a24a3b",
+      "identity": "ddcc8a6f107156fc404f949b46adb3286637266631420f6db3012d70cfe8b418",
+      "art_direction": "cf33225a100a76d01cfa42bda0685dfbb3f5e804440aa1e0c7b1605dfb7193dc",
+      "preserve": "d08191c69ebaec5ad4041dc01fd43eb85095eff2479a446b116fa6ee531e4e8a",
+      "avoid": "25205ccc1bcf85d2031ef6826c67a6cddbe858c594fb28368f4d6fa1a35e2356",
+      "faces": "2c804b0bbe265c4b6bdc0ecaac64a09201ba43e9044fe1b329dc39d7d23e62f5",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

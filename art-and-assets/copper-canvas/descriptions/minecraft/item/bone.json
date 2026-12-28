@@ -1,0 +1,57 @@
+{
+  "asset": "minecraft:item/bone",
+  "name": "Bone",
+  "family": "items.goods",
+  "materials": [
+    "organic"
+  ],
+  "identity": "A single curved bone inventory item, with one thicker jointed end at the lower left and a narrower rounded tip at the upper right. Its silhouette is a gentle diagonal shaft with slight bumps and tapering rather than a straight rod.",
+  "art_direction": {
+    "composition": "Paint it as a small off-white bone with compact, chunky volume and a clean diagonal sweep from lower left to upper right. Keep the ends slightly bulbous and the middle slimmer, with simple planar shading that makes it read as a solid carved fragment.",
+    "palette": "Warm bone ivory with pale cream highlights, soft beige midtones, and a few cool grey shadows in the recesses. Keep the overall value light, with only modest contrast and no harsh staining.",
+    "details": "Use subtle grain and porous softness rather than hard polish, with the joint end a touch wider and flatter than the rest. Preserve the clean inventory-icon silhouette and the modest notches that suggest real bone without adding fractures or extra markings.",
+    "character": "Plain, utilitarian, and slightly weathered, like a cleaned animal bone kept as a crafting material. It should feel dry and lightweight, not glossy or decorative.",
+    "shading": "Group the shadows into a few small angular facets under the thicker end and along the lower edge of the shaft.",
+    "surface": "Suggest faint porous texture and soft mineral variation, but keep the sprite readable at a glance."
+  },
+  "preserve": [
+    "Single bone item only, no bundle or paired bones.",
+    "Diagonal orientation from lower left to upper right.",
+    "Thicker, joint-like end at lower left and narrower tip at upper right.",
+    "Simple curved shaft with a compact inventory silhouette."
+  ],
+  "avoid": [
+    "Adding cracks, splinters, blood, or heavy grime.",
+    "Turning it into a skull, fang, or tool handle.",
+    "Introducing straps, bindings, text, or decorative carving."
+  ],
+  "faces": {
+    "minecraft:item/bone": {
+      "part": "bone body",
+      "direction": "A single pale bone fragment with a thicker rounded lower-left end, a slimmer middle, and a narrow upper-right tip; the sprite shows soft planar shading and a few small bumps, with no openings or separate fittings."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "56dc942015c0a724d746e0c31e19a6d7cebfea33a832d2052a5523a209381f43",
+    "suggested_materials": [
+      "chalk"
+    ],
+    "generated": {
+      "family": "8142ae713c28a08935652aaa62d5eb50946115cd67cc060f8a40bb7a3c0d728c",
+      "materials": "2ad15e2361d7e15e21eea0c46223c7ed112e77afa6196affed26e0d8bd363dc7",
+      "identity": "792ce361567f0541ac42b17c63cfa9a75e80dbe5e9b879caf473e27b0c39ee57",
+      "art_direction": "3433faf03e434e722277751299c0bdfa3751f76c0ece16a6ff394ff5e54155aa",
+      "preserve": "bc2145751f7e70632da257aa6e653085b30e0c19e5b238b721d4488aa5c5cf4c",
+      "avoid": "f9e174b1dd25d463e3c3988d137f6fa9ed61a861bcdb1d8f9a24f72790194042",
+      "faces": "3d9f7732ca034933f4dfb9e8767d33d538d266b30a4554834a4c87a2e6699cb7",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

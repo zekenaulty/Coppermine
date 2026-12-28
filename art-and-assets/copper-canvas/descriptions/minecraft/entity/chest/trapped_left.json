@@ -1,0 +1,59 @@
+{
+  "asset": "minecraft:entity/chest/trapped_left",
+  "name": "Trapped Left",
+  "family": "architecture.models",
+  "materials": [
+    "honey_oak",
+    "forged_iron",
+    "redstone"
+  ],
+  "identity": "A trapped chest left half: a hinged wooden lid over a boxy lower body, with a small central metal lock and a latch handle extending to the right. The silhouette stays that of a single chest segment with the lid on top, the body below, and the lock centered on the front.",
+  "art_direction": {
+    "composition": "Paint it as a sturdy compact treasure chest with warm wood panels, darker seam lines, and a small bright mechanism at the front center. Keep the left-half chest proportions and the right-side latch projection exactly where the game places them.",
+    "palette": "Honey oak browns with deep chestnut shadows, muted brass-gold highlights, and a cool grey iron lock accented by tiny worn edges. Use dark local contrast around panel joints and the opening seam, with brighter hand-polished planes on the lid front.",
+    "details": "The lid reads as a broad wooden top with a darker front band and slightly brighter upper planks, while the base is heavier and more shadowed. The lock is a small square iron fitting with a pale metallic face, and the rightward handle is a narrow wooden-and-metal bar that projects from the chest at mid-height.",
+    "character": "Make it feel like a compact mechanical heirloom: practical, secure, and faintly dangerous, with the trap function suggested by the stark metal center and crisp fittings. The wood should feel worn but maintained, as if used often and closed with care.",
+    "surface_treatment": "Use confident ink contours around the panels and fittings, then soften the wood with painted grain and a few warm worn edges.",
+    "mechanical_mood": "Keep the lock more rigid and silvery than the wood, so it reads as the warning part of the object."
+  },
+  "preserve": [
+    "Left half of a chest only, not a full chest; the lid remains on top and the base below.",
+    "Central lock placement on the front face must stay aligned with the opening seam.",
+    "The right-side handle/latch projection must remain extending out from the chest.",
+    "Overall chest silhouette and panel layout must remain readable as a trapped chest."
+  ],
+  "avoid": [
+    "Adding new straps, hinges, vents, or extra fittings not present on the original sprite.",
+    "Changing the object into a double chest or moving the lock off-center.",
+    "Replacing the right-side projection with a different shape or removing it."
+  ],
+  "faces": {
+    "minecraft:entity/chest/trapped_left": {
+      "part": "lid",
+      "direction": "The top and upper front of the lid are warm honey-oak boards with a darker front band, a slightly brighter central panel, and crisp seam lines that suggest a sturdy hinged cap. By part: lid: Top chest lid: a broad honey-oak wooden cap with dark seam lines and a slightly brighter upper plane, like a hinged armor plate; lock: Front lock: a small square iron latch with pale metal faces and darker inner recesses, the most rigid and mechanical part; bottom: Lower body: the main wooden chest box, heavier and darker than the lid, with the right-side latch projection continuing from its middle."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "d824993d7ad15f4f4123d6d17baba10f13cdd1ac9895416ece6bb92fc86fa8ff",
+    "suggested_materials": [
+      "blackened_iron"
+    ],
+    "generated": {
+      "family": "ce3c7fe53f8ce5a9de11a0c8a7cecc39a27d88fd447c072d6413db182e3b8857",
+      "materials": "5aefe65bb50966cd881c3aa82555577c739bcdcc096879c3b3f782a4d6160bbc",
+      "identity": "28c686f29113598db5d101692b259e5255269c665379553bef814af711f5ba6a",
+      "art_direction": "f7c8b6f4f13b8581766a84b406800894d5155710cd30f30c6e1be5ab604010ca",
+      "preserve": "ff47bf77e0bc7fbdae0951574a9928cf80d44c4a684d903b6dd9d57ee6196dd5",
+      "avoid": "fd9b82e544e04c6cea59f4bb64d4f912ec750415e1d3aaf91d9c720c21bb98c8",
+      "faces": "f8b0a6314a7ca4a67abaa519b99cef18eeddb0a8dfeeeeb8ef5caa9862880eb7",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

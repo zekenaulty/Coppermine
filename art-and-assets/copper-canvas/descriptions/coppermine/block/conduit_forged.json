@@ -1,0 +1,58 @@
+{
+  "asset": "coppermine:block/conduit_forged",
+  "name": "Conduit Forged",
+  "family": "machinery.coppermine",
+  "materials": [
+    "copper",
+    "brass"
+  ],
+  "identity": "A compact forged conduit block: a central body with a surrounding rim and an inset core, read as a mechanical connector or chamber rather than a decorative tile. Its silhouette is a simple square block with the internal parts implied by layered color changes, and the texture is one atlas for all visible faces.",
+  "art_direction": {
+    "composition": "Paint it as a close-up of warm hammered copper with a narrow brass ring and a slightly darker copper throat around a softer inset center. Keep the block read very flat and self-contained, with the face divided into broad faceted regions instead of fine seams.",
+    "palette": "Salmon copper, peach-orange highlights, and deeper burnt orange shadows, with a thin bright brass accent and restrained warm tonal variation. The whole surface should feel hot-metal rich but not glowing.",
+    "details": "Use chunky angular copper facets with heavier dark lines where the rim overlaps the throat, then ease into softer midtone planes across the inset. Keep the surface mostly solid and quiet, with only a few polished touches on edges and no extra ports, vents, or markings.",
+    "character": "Sturdy and engineered, like a forged junction piece from a frontier machine shop. It should feel precise and durable, but still hand-worked and slightly warm from the metal shop.",
+    "finish": "Give the brass rim a cleaner, brighter polish than the copper field, with tiny worn highlights on the most exposed edges.",
+    "surface_rhythm": "Let the copper body read as large interlocking planes, not a busy pattern, so the part stays legible at a glance."
+  },
+  "preserve": [
+    "Square block silhouette.",
+    "A central inset/core area surrounded by a distinct rim.",
+    "Alluded axle/rim/throat layering on every face as the original atlas intends.",
+    "No added openings, sockets, text, or protruding fittings."
+  ],
+  "avoid": [
+    "Do not turn any face into a separate machine panel or grille.",
+    "Do not add holes, screws, or decorative embossing that the sprite does not show.",
+    "Do not make the center transparent or glassy."
+  ],
+  "faces": {
+    "coppermine:block/conduit_forged": {
+      "part": "The full atlas square that covers the block’s visible faces, including the axle, brass rim, enamel inset, and copper throat regions.",
+      "direction": "Paint it as a layered mechanical surface with a warm copper field, a narrow brass band, and a slightly darker inner throat, keeping each region broad and clearly separated by tone rather than linework."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "b90bf370ee9716d5ef98cf9363eb5a99ee5cf885447b9bb79a188a2cf38ecfd5",
+    "suggested_materials": [
+      "patinated bronze"
+    ],
+    "generated": {
+      "family": "da35141abd735555f698d6fca75fff7fe2615fcd730cae3d5114a3c84e6b8473",
+      "materials": "784a9b955385827f2d6db28443e524312c2a51a3cb2d2617641d26459af831f8",
+      "identity": "e7fa4c57171e146726c218881f26dc0a8019b2ee78f29192ab62f77d8d7806b3",
+      "art_direction": "278343141d4008cdbb56dfc396c0e13ec11ea5eb60bd4a37a7d62e4e9477212e",
+      "preserve": "226c3e3164e8b534f7f6670f498f2ca83001264dc845426cf728726956712dcb",
+      "avoid": "735077d0fc8fe446769450850db42dbe96527fb9c97aaf8db485df07f1e9350d",
+      "faces": "5a952675fbe5c023de3a4c9d5cd98833e842d5b8adcb8cadfef132136dd63798",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

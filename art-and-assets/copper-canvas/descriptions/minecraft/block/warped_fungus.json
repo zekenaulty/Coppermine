@@ -1,0 +1,56 @@
+{
+  "asset": "minecraft:block/warped_fungus",
+  "name": "Warped Fungus",
+  "family": "flora.plants",
+  "materials": [
+    "organic",
+    "foliage"
+  ],
+  "identity": "A small warped fungus with a flat, blocky cap and a single short stem centered beneath it. It reads as a simple mushroom-like plant silhouette with no extra parts, openings, or markings.",
+  "art_direction": {
+    "composition": "Paint the cap as a compact horizontal slab with a slightly uneven underside and a narrow stem dropping straight down from the center. Keep the silhouette crisp and asymmetrical in color blocks, with the cap broader than the stem and the plant sitting cleanly in empty space.",
+    "palette": "Use eerie warped hues: teal, blue-green, and a touch of bright cyan with a darker violet-brown stem. Keep the cap brighter on top and deeper along the lower band, while the stem stays subdued and shadowed.",
+    "details": "The cap should feel fleshy and fungus-like, with simple planar color breaks rather than visible pores or veining. The stem is short, straight, and cylindrical in impression, with a darker lower half to anchor it.",
+    "character": "Strange, swampy, and slightly luminous, like a resilient fungal sprout from a Nether grove. It should feel organic but stylized, with clean edges and a calm, game-readable shape.",
+    "shape_language": "Keep the top broad and slightly rectangular, with a compact profile and no extra frills or dangling growths.",
+    "surface_treatment": "Use soft hand-painted transitions between the teal bands, but retain bold graphic separation so the fungus remains readable at a glance."
+  },
+  "preserve": [
+    "Single warped fungus silhouette with a broad cap and centered short stem.",
+    "Cap spans the full width of the sprite and the stem hangs directly below the center.",
+    "No added openings, gills, eyes, or extra protrusions."
+  ],
+  "avoid": [
+    "Do not turn it into a potted plant, cluster, or full mushroom cap with spots.",
+    "Do not add realistic pores, veins, or decorative patterns."
+  ],
+  "faces": {
+    "minecraft:block/warped_fungus": {
+      "part": "entire plant sprite",
+      "direction": "A simple warped fungus with a flat teal cap divided into brighter and darker horizontal blocks, and a short dark stem centered beneath it; the sprite is transparent around the silhouette and shows no opening or fire."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "ab9268eccf6f9149a4eaad76d6cf6049b9dc867fb21ce52fec33ea0efa94d7de",
+    "suggested_materials": [
+      "warped_fungus"
+    ],
+    "generated": {
+      "family": "f617b09d96a69b974775be3dbff4764fd6d54f7767c4fa8844dab519b1f83f4d",
+      "materials": "775fe30ab48965955a57556ae62654eed960bb25eb0b207e5f33df86c1a26de3",
+      "identity": "32b55add95b46bdf6086116b8f6e0094e79cba5da25ed5cbadbb1b3ed81850f7",
+      "art_direction": "a136ee680b305493824903f4ee7be234b65de379095b0aa906b440a17b24c8bd",
+      "preserve": "9331123dc299b369e90129fe71550e309f06b79b931756c462d752fad1fd8c9a",
+      "avoid": "2754e89bc6a34c1e0ddf2fabffa1fad5b372de7d72f8700ddb8a167b97d8e91d",
+      "faces": "7164f0e7f0bcd0a1db3748a6f86a36ebbb24ba70b0164b2ba65f8f7710a4d1d9",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

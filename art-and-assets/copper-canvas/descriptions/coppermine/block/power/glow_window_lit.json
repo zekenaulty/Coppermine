@@ -1,0 +1,57 @@
+{
+  "asset": "coppermine:block/power/glow_window_lit",
+  "name": "Glow Window Lit",
+  "family": "architecture.glass",
+  "materials": [
+    "copper",
+    "glass"
+  ],
+  "identity": "A small square lit window inset in a copper machine block, with a dark recessed opening and a bright glowing pane centered inside it. The window sits as a simple horizontal slit within the block face, reading as an active illuminated port rather than a full-frame window.",
+  "art_direction": {
+    "composition": "A flat square face with a centered shallow recess, darker copper framing around the opening, and a bright warm-yellow glowing insert spanning the middle. Keep the silhouette plain and blocky, with the lit area as the main read and the frame only slightly thicker at the sides.",
+    "palette": "Warm copper browns and amber oranges, with a bright creamy yellow core and deeper brown shadow around the recess. The glow should feel warm and contained, not spilling beyond the opening.",
+    "details": "Show the inset window as a narrow horizontal lit rectangle with a soft pale center and slightly darker edges, enclosed by a square copper surround. The surrounding face should stay mostly smooth and planar, with only the opening and its frame carrying the form.",
+    "character": "Compact, industrial, and a little magical, like a machine sight-window or lantern port built into a copper casing. It should feel sturdy and warm, with the glow neatly trapped behind the frame.",
+    "lighting": "Keep the light contained inside the window opening; do not add bloom, halo, or spill beyond the block face.",
+    "surface": "Use subtle copper faceting and hand-painted value shifts to suggest metal around the frame, while the lit insert stays smooth and luminous."
+  },
+  "preserve": [
+    "Square block-face silhouette.",
+    "Centered horizontal lit opening.",
+    "Dark recessed frame around the glow.",
+    "No extra holes, knobs, hinges, or fittings."
+  ],
+  "avoid": [
+    "Open grillwork.",
+    "Large frame ornament.",
+    "External light rays or bloom.",
+    "Any added mechanical parts not visible in the sprite."
+  ],
+  "faces": {
+    "coppermine:block/power/glow_window_lit": {
+      "part": "The whole front face of the lit window block, including the copper surround and the glowing inset.",
+      "direction": "Paint a flat copper face with a darker recessed square in the center and a bright warm-yellow horizontal glow inside it. Keep the glow bounded by the opening, with the frame reading as solid metal around it."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "5a3a6983e20bf4e3a8b9448fc830567449ba091ae409027f40fac331fe103241",
+    "suggested_materials": [],
+    "generated": {
+      "family": "cc20a6dcfbb432f6504c36539d8bfe6c7d03d23ca59cd7e1058c89ab0bcef9ae",
+      "materials": "e31f30dc4dc291ec9eb26d02090557402f0202913ef8560d2a396a043d454c7d",
+      "identity": "657a2f3e563b8955fd246bcf6f66a2abc1d876b57f3326aa20c3c182c92f2970",
+      "art_direction": "4cdb8620fb07bca7d329914cba73ab850d318b9e1536f026b86ea4ace5033962",
+      "preserve": "2a499f1a51c9dc712b9596d675de9aa46d750084b20fb3d85d1289e48cb72511",
+      "avoid": "7a554ec310bfd21a53f556c7b947ebb3758b5efc38be7e60a1b76d87459f8740",
+      "faces": "5344a4879be5997f7c314700c2a0f16bea936e702712c54db476fa76daa1b80f",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

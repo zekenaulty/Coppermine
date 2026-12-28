@@ -1,0 +1,57 @@
+{
+  "asset": "create:item/minecart_contraption",
+  "name": "Minecart Contraption",
+  "family": "items.goods",
+  "materials": [
+    "honey_oak",
+    "andesite_alloy",
+    "iron"
+  ],
+  "identity": "A compact minecart contraption icon: a dark wooden cart body sits inside a pale metal cart frame, with a small central post rising from the middle and a few bright grey fittings around the rim. It reads as a single rounded vehicle-like machine part, viewed front-on in inventory form.",
+  "art_direction": {
+    "composition": "Keep the icon tightly centered with a squat circular silhouette, the wooden bowl filling the upper mass and the metal cradle wrapping around the lower half. Preserve the small vertical post at the top center and the darker underside that suggests the cart’s base.",
+    "palette": "Deep brown timber, cool grey metal, and a few near-black shadows, with restrained highlights on the rim and post. The look should stay muted and mechanical, avoiding bright color except for subtle edge sheen.",
+    "details": "Paint the wood as broad brown planes with a few darker grain strokes and softened facet breaks. Let the metal read as a thick pale-grey ring with darker joints, blocky highlights, and compact shadow shapes under the cart lip.",
+    "character": "Sturdy and utilitarian, like a hand-built transport device with a slightly worn workshop finish. It should feel engineered rather than cute, with clear weight and a simple readable silhouette.",
+    "finish": "Use crisp inked contours and a few bold shadow masses to separate the wood from the metal cradle.",
+    "wear": "Add mild edge wear on the brightest metal points, but keep the object clean and intact."
+  },
+  "preserve": [
+    "Round minecart-like silhouette with a dark wooden body inside a pale metal frame.",
+    "Small central upright post at the top center.",
+    "Metal rim and lower cradle wrapping around the body.",
+    "Single compact inventory icon with no added parts or openings."
+  ],
+  "avoid": [
+    "Do not add wheels, rails, tools, cargo, or extra machinery details.",
+    "Do not turn it into a full cart scene or add perspective depth.",
+    "Do not add text, labels, or background elements."
+  ],
+  "faces": {
+    "create:item/minecart_contraption": {
+      "part": "inventory icon",
+      "direction": "A compact roundish cart body of dark honey-oak wood fills the upper center, wrapped by a thick pale-grey metal cradle that curves around the lower half and leaves a small upright post on top. The sprite uses a few bright metal facets and darker inner shadows to read as a single sturdy minecart contraption, with no visible opening or fire."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "776aac78b5507d46f8024560ce35ada3766f00d701620c653e4bfbed48fc3df4",
+    "suggested_materials": [],
+    "generated": {
+      "family": "8142ae713c28a08935652aaa62d5eb50946115cd67cc060f8a40bb7a3c0d728c",
+      "materials": "81086876bf75ea967eca5a64c7b65646f66798a56634e1761d7335e71a3e5e80",
+      "identity": "2b598f75ead8d1b477c6ead6e78dfc104e7f9d3d11eac5f66749c53c621c7113",
+      "art_direction": "d6936eabc562ad4260d68ebaa1680201fa99989a9cbc9fdf34d3df125d16795f",
+      "preserve": "18f78d30fb276a266194554bc9904dfb88027fc79e164254eee7ef4ef4105e93",
+      "avoid": "71ee9a6de5e13fe416ee80a2cac81c8d9b80399dcc686dd044fc708e0f202e92",
+      "faces": "ff48a1174cc74e03ef19b95ded4e92314e421abafcc66674d7208be55186e549",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

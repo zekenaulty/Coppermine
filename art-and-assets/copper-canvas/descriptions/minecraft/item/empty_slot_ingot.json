@@ -1,0 +1,60 @@
+{
+  "asset": "minecraft:item/empty_slot_ingot",
+  "name": "Empty Slot Ingot",
+  "family": "items.goods",
+  "materials": [
+    "paper",
+    "iron"
+  ],
+  "identity": "A single ingot-shaped empty slot marker: a flat, hollow, blocky ring with a stepped top and a wider middle bar, centered in the square and fully transparent outside the shape. Its silhouette is a simple pixel icon rather than a physical item, and it reads as a missing-slot placeholder.",
+  "art_direction": {
+    "composition": "Keep the icon as a crisp cut-out with a compact central gap and squared shoulders, preserving the stepped outline and the open void through the middle. Paint it like a deliberate stencil or inset token, with clean edges and no added volume.",
+    "palette": "Muted cool grey and off-white with a slight worn paper cast, contrasted against transparent empty space. Use a restrained, utilitarian tone so the shape feels legible at a glance.",
+    "details": "Give the border a thin, engineered contour with subtle unevenness at the corners, as if stamped from a simple plate. The inner void should stay completely open and readable, with only minimal shading along the surrounding bands.",
+    "character": "Functional, spare, and slightly workshop-like, as if a catalog placeholder made for a clockwork inventory panel. It should feel quiet and practical rather than decorative.",
+    "surface_treatment": "Use soft grain or faint scratch marks on the solid bands, but keep the overall icon flat and uncluttered.",
+    "readability": "Maintain the stepped top, the broader mid span, and the lower side returns exactly so the missing-slot silhouette remains instantly recognizable."
+  },
+  "preserve": [
+    "Transparent background around the whole icon.",
+    "The stepped, angular ingot-like outer silhouette.",
+    "The central hollow opening and the cut-out side gaps.",
+    "Front-facing flat inventory-icon presentation."
+  ],
+  "avoid": [
+    "Adding any new holes, sockets, rivets, or markings.",
+    "Turning it into a solid ingot or a 3D rendered object.",
+    "Soft gradients that blur the crisp blocky outline."
+  ],
+  "faces": {
+    "minecraft:item/empty_slot_ingot": {
+      "part": "entire inventory icon",
+      "direction": "A single flat cut-out shaped like a stepped ingot frame, with a large transparent center and squared protrusions on the left and right of the middle band."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "Whether the intended read is a literal ingot outline or a generic empty-slot symbol, so keep the design neutral and icon-like."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "65836b9078c15b44c7c02d65505eb9aefafd2fe148db857ceaaffdc3917f9910",
+    "suggested_materials": [
+      "stained_timber"
+    ],
+    "generated": {
+      "family": "8142ae713c28a08935652aaa62d5eb50946115cd67cc060f8a40bb7a3c0d728c",
+      "materials": "921ec55ad8d14a9d0b2e22399e6ad4a5bd5ce6b70edb738ddf4cb873043ff842",
+      "identity": "863fd21c773371165ca5d1dd4ec2b95d7ff08f77af578570def51b1af67d1b7d",
+      "art_direction": "80a33030ab1bb03aaffe84f99ba6a252a6031336b26b24124ab91d619ca49ca1",
+      "preserve": "c6ff915e02cbff8ea32fe63ffa581ae2dc162cce8eaba75c9f09cf8297c20276",
+      "avoid": "fc76a5e0e270553d48bddb65cfdfe535fe03ba63d0efcc9d1b21e1543a62e38d",
+      "faces": "31fe70ad9c5792a55ff48b09d44a6ee08e9a16ef9c70485b6427fb99b5397124",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4b3896630b0489f09eb200333be203a9bcf49c7a2e6cd685bb9201e4fa06803f"
+    }
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "asset": "coppermine:item/flintlock_solar_focus",
+  "name": "Solar Focus",
+  "family": "items.tools",
+  "materials": [
+    "brass",
+    "copper",
+    "crystal"
+  ],
+  "identity": "A small handheld solar focus shaped like a compact brass-and-copper sun wheel around a glowing crystal core, seen front-on as a single inventory icon. Its silhouette is a circular hub with short radial tabs and a protruding handle-like stem below, and it reads as a bright powered mechanism rather than a simple gem.",
+  "art_direction": {
+    "composition": "Paint it as a compact round device with a warm metal ring encircling a faceted luminous centre, plus a short lower grip and small projecting lugs around the rim. Keep the form symmetrical and chunky, with crisp mechanical edges and a jewel-like heart.",
+    "palette": "Use polished brass golds and peachy copper with dark brown-gold shadowing in recesses, then a saturated cyan-to-sky-blue crystal glow at the centre. Let the brightest light sit in the core and soften outward into cooler blue facets.",
+    "details": "The outer ring is segmented with alternating brass and copper plates, each tab catching a sharp highlight and separated by dark joints. The centre is a translucent blue lens or gem with a brighter core and pale rim, while the lower stem is a short metal grip aligned straight down.",
+    "character": "Make it feel like an ornate clockwork sun talisman, precise and engineered but still magical, with crisp comic-line contours and glossy hand-painted sheen. It should read instantly as a powered focusing device, compact and ceremonial rather than industrial.",
+    "lighting": "Keep the glow confined to the crystal core and nearby inner facets, with no halo beyond the object’s silhouette."
+  },
+  "preserve": [
+    "Circular sun-like head with short radial protrusions around the edge.",
+    "Bright blue crystalline centre.",
+    "Short downward stem or grip beneath the head.",
+    "Front-on inventory icon orientation and compact silhouette."
+  ],
+  "avoid": [
+    "Adding a lens frame that turns into a full telescope or gun barrel.",
+    "Introducing buttons, screws, straps, or extra sockets not shown by the sprite.",
+    "Spreading emitted light outside the object’s outline."
+  ],
+  "faces": {
+    "coppermine:item/flintlock_solar_focus": {
+      "part": "entire icon",
+      "direction": "front view of the full handheld focus, including the rim, radial tabs, central core and lower stem"
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The exact intended use of the lower stem is unclear; treat it as a simple attached grip or mount.",
+    "The core may be gem-like or glass-like; paint it as translucent crystal with a luminous interior."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "fb5cf3d04f5718129a276914d3e448435a52700920ba74d280ce045fba51a45e",
+    "suggested_materials": [
+      "none"
+    ],
+    "generated": {
+      "family": "1dc3bb4c3611f87f2cc2b447a9844fdf7dea7005da1d7eb0a3de11d7afb17c55",
+      "materials": "2b811180a019473b8a42bb304fa0d57c6116f4e71767056f0db7f59716f79d09",
+      "identity": "9770794426d98141606b20e38818c7daff35eae1c4a6f65784870e420b6b5f04",
+      "art_direction": "791bedb76fd462c67bc48e14f9af8b86d575e0f02e0b0c51fbb71f016acc86b8",
+      "preserve": "e085c8d5ba6a1eb5322f490c9d63a8339d5de3c25408a151c8b42a45bb68ae0c",
+      "avoid": "a28e1a78be0f0d9eecb8b98c84b16504dd110e0d288d46e70212c1cb61f7b03e",
+      "faces": "e5363dbfa824533fe1ebe230b6996eee5ee8781c635e73ae0e0ff94119276672",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "9db658f3f9f32f15e31ae49ec2cb1d7c8699170b5309aaf04e63d6ef09965fce"
+    }
+  }
+}

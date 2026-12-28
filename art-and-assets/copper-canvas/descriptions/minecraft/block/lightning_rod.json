@@ -1,0 +1,61 @@
+{
+  "asset": "minecraft:block/lightning_rod",
+  "name": "Lightning Rod",
+  "family": "architecture.metal",
+  "materials": [
+    "copper"
+  ],
+  "identity": "A simple copper lightning rod: a vertical metal shaft with a square cap, read as a thin upright post on a block. The rod body is the narrow strip, and the cap is the small square top that marks the fitted tip.",
+  "art_direction": {
+    "composition": "Paint it as a compact copper fitting with a slender straight shaft and a slightly broader square head, keeping the silhouette clean and minimal. The lit version should use the same layout but read as brighter, cleaner copper with a pale energized feel rather than changing any shape.",
+    "palette": "Use warm salmon copper with peach highlights, deeper orange-brown shadows, and only a few subdued turquoise hints in seams for the unlit version. The on-state can shift to a paler, brighter copper-gold impression while staying flat and restrained.",
+    "details": "Keep the shaft smooth and uninterrupted, with only the subtle stepped shading that suggests a metal rod. The top cap should be the only distinct mass, a small squared termination that anchors the shape.",
+    "character": "A practical frontier conductor: sparse, sturdy, and slightly hand-finished, with the clean geometry of a workshop part rather than an ornate ornament. It should feel like a precise copper fitting that quietly belongs on a roof or post.",
+    "unlit_state": "Treat the idle texture as a matte copper piece with soft facet changes and no glow, reading as cold but still polished at the edges.",
+    "lit_state": "Treat the powered texture as the same rod and cap, but brighter and cleaner, with the copper turned into a luminous pale metal impression without adding any halo or spark shapes."
+  },
+  "preserve": [
+    "One vertical rod with a square top cap.",
+    "The same silhouette and proportions in both states.",
+    "No extra openings, straps, joints, or side fittings.",
+    "Alpha cutout around the object, with empty space outside the rod."
+  ],
+  "avoid": [
+    "Do not add coils, wires, glass, flames, or decorative brackets.",
+    "Do not widen the body into a lantern or post base.",
+    "Do not imply a separate lower socket or mounted armature."
+  ],
+  "faces": {
+    "minecraft:block/lightning_rod": {
+      "part": "shaft and cap",
+      "direction": "A narrow vertical copper shaft fills the strip, with a small square cap at the top that slightly broadens the silhouette. The body is mostly flat salmon copper with darker side shading and a few muted edge shifts, and there is no opening or glass."
+    },
+    "minecraft:block/lightning_rod_on": {
+      "part": "shaft and cap",
+      "direction": "The same narrow shaft and square cap are shown again, but in a much brighter pale copper-white tone that reads energized. The layout stays identical, with no opening, fire, or extra hardware."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The sprite is extremely minimal, so the exact edge beveling is subtle and may be read as a simple shaded strip rather than a heavily modeled metal part."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "5aecc1b297ee42b5b4ce95c7a86998b8d89f2138842f444ac9cdaa6d83c15669",
+    "suggested_materials": [],
+    "generated": {
+      "family": "23e1e3d8a77796d09f8c1cee376379cdc5aad19d13283131117c67701db738ed",
+      "materials": "82ebc6ebc158ec3750ae434f3e5405d72f48ab4f25f5648e33bd646acd54bc2e",
+      "identity": "11dda7a10575cfe5f190bfc872782b3ac44b6980997d646f8dbf0af88a006d85",
+      "art_direction": "9041dd0e4df09d20c3e88fe8f394edb7f30ad8d1fe8fc175dc67c88058696860",
+      "preserve": "01a27734795ec041113eacf41f239efb3ac57b5b9abdf34559382d92d967a5e1",
+      "avoid": "32abb75a59d084cac0e7dce46684e7c3acd822f8ee301306582644aeb933da76",
+      "faces": "493718da93fa30c00f1cc45d62dd4f15df8d857d40172fa98313807a27b44582",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "5c2a8f9726dc437cc0b3ae1d977dd6af49e5c46b0e8f32b9e13c9623514225ef"
+    }
+  }
+}

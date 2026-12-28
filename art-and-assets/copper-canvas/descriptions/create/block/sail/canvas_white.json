@@ -1,0 +1,56 @@
+{
+  "asset": "create:block/sail/canvas_white",
+  "name": "Canvas White",
+  "family": "architecture.cloth",
+  "materials": [
+    "wool"
+  ],
+  "identity": "A square white sail canvas stretched flat, with the same cloth surface wrapped to every face of the block. It reads as a simple cloth panel with slightly thicker boundary bands around the edges.",
+  "art_direction": {
+    "composition": "Keep the sail as a nearly full, pale central field with a soft framed edge all around, so the block still reads as a taut canvas sheet. Let the border feel like folded or reinforced cloth rather than hardware.",
+    "palette": "Warm off-white and light grey with a few cooler grey shadows, avoiding strong contrast or strong colour shifts.",
+    "details": "Paint a smooth cloth plane with faint fibre grain and subtle patchy tonal variation, then reinforce the perimeter with a slightly darker stitched-looking band. Use only small contact shadows and broken contour strokes so the surface feels gently tensioned rather than rigid.",
+    "character": "Quiet, handmade, and weather-soft, like a well-kept canvas sail on a clockwork vessel.",
+    "edges": "Make the outer ring slightly darker and denser than the centre, as if the canvas is turned over or reinforced at the hem.",
+    "surface": "Keep the centre broad and calm with only the lightest fibre texture, so the sail remains readable at a glance."
+  },
+  "preserve": [
+    "Square sail silhouette with a plain central cloth field.",
+    "Matching canvas texture on all six sides.",
+    "A visible border band near the edges rather than a plain empty square."
+  ],
+  "avoid": [
+    "Any seams, patches, buckles, eyelets, ropes, poles, or rigging hardware.",
+    "Any printed emblem, stripe, or motif.",
+    "Heavy wrinkles or deep folds that would break the flat sail read."
+  ],
+  "faces": {
+    "create:block/sail/canvas_white": {
+      "part": "whole sail wrap",
+      "direction": "A full pale cloth square with a slightly darker reinforced border around all edges and a softer centre. The texture is evenly distributed across the entire atlas, with no openings, glass, or separate fittings. "
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "e1ed324b3e8adb44331ace3e049ae93861c4efbee4dd10ffd2225c022fed717a",
+    "suggested_materials": [
+      "canvas"
+    ],
+    "generated": {
+      "family": "241630097185f43f9b116f6d3405095cbc80d5be595ddac1fa8448d392bc3266",
+      "materials": "3d3222707171738e85aacb6e316b1f413169d8937bf7e40250fd7884e9814d8e",
+      "identity": "1fd26f7b3d47423a348937dd0497ac2d52233d74d3c18f4496f7db45e39e4b18",
+      "art_direction": "2f6f445f388f72c0c9046205badbb624647f68eac27a7760ab4c5fb0aa575a1a",
+      "preserve": "b8287cb367fdccccbbcce4ae80a18f1b88251738357dce28cadfab98e8823588",
+      "avoid": "68e346a2dc01b31cdb7c48ddc7a3ea540058fa1546d1e0d2cbb112cb11809d9a",
+      "faces": "9540ebc0101a0a113f7094dd2551b0cdd44e8baec4caf075c2cbef2e7402f906",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

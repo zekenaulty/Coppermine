@@ -1,0 +1,58 @@
+{
+  "asset": "coppermine:block/index_forward",
+  "name": "Index Forward",
+  "family": "machinery.coppermine",
+  "materials": [
+    "copper",
+    "andesite_alloy"
+  ],
+  "identity": "A small square index panel or placard with a raised copper frame and a recessed inner sheet, shown front-on. The central field is a warm red-orange insert bordered by a darker inner edge, reading as a labelled plate rather than a solid block.",
+  "art_direction": {
+    "composition": "Keep the outer copper border as a clean, squared frame with a slightly darker inner lip, enclosing a flat central panel. Let the face feel like a mounted index tile: rigid, neatly edged, and mechanically finished.",
+    "palette": "Salmon copper, dark burnished brown, muted red-orange, with a pale cream highlight band near the upper left of the inset. Use restrained shading and one or two bold contact-shadow shapes to keep the plate legible at a glance.",
+    "details": "The sprite shows a square frame around a single inset field, with a dark vertical band at the left and a pale strip across the upper portion of the inner panel. Preserve the flat, plaque-like silhouette and the clear separation between border and center; there are no openings, hinges, or moving parts.",
+    "character": "A utilitarian coppermine index plate with a tidy workshop feel, more registry marker than ornament. It should look sturdy, hand-finished, and slightly worn at the edges.",
+    "surface": "Paint the copper frame with subtle facet changes and worn corners, while keeping the central insert smoother and more matte.",
+    "value": "Use stronger contrast at the inner border so the inset reads as a distinct plate nested in the frame."
+  },
+  "preserve": [
+    "Square front-facing plaque silhouette.",
+    "Raised outer border enclosing a single inner panel.",
+    "Dark left-side band and pale upper strip within the inset.",
+    "No holes, sockets, hinges, handles, or separate moving parts."
+  ],
+  "avoid": [
+    "Roundening the frame or turning it into a window.",
+    "Adding text, icons, bolts, or decorative hardware not present in the sprite.",
+    "Breaking the inner panel into multiple tiles or compartments."
+  ],
+  "faces": {
+    "coppermine:block/index_forward": {
+      "part": "front and back",
+      "direction": "the full square face of the index plate, including the outer border and the recessed center"
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "Whether the pale upper strip is intended as a highlight band or a separate material layer; keep it visually distinct but simple."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "ed235bdb6055eedf1e4eceeacce1be5922611e27b950b558a44780a3f46b7be6",
+    "suggested_materials": [],
+    "generated": {
+      "family": "da35141abd735555f698d6fca75fff7fe2615fcd730cae3d5114a3c84e6b8473",
+      "materials": "08666c782f01409405e954cd8e4259593fa5ffce83f1e63f6c4fdcd4e517f04e",
+      "identity": "3d3fe8ab14dc8f3df7c447ff4e7e2921b230840a783412437fcba3e06ec65264",
+      "art_direction": "6caa44df07e058db064b499214e4a576746c420b3d8d571003507be685ba04fa",
+      "preserve": "48ae55d25c1050619132597f7bcb293d754acca878010a6cafba0ab018f1acb0",
+      "avoid": "1b9f434a2a7b792157f8e85260161eb28dfcf2da3ea9323a7b0586280b7ba90d",
+      "faces": "17cc65e30cbbf3a4af83ed527c7b6a1a4358148f104229966b4084b3895fb9e4",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "361b7e81ba5a89ff08abaa76dc18429760a5b02ef08a8bd16e56aab3688c1b9e"
+    }
+  }
+}

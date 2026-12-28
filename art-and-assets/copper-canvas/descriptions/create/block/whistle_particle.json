@@ -1,0 +1,58 @@
+{
+  "asset": "create:block/whistle_particle",
+  "name": "Whistle Particle",
+  "family": "effects.overlay",
+  "materials": [
+    "gold",
+    "fired_clay"
+  ],
+  "identity": "A small vertical whistle particle sprite: a simple tapered shaft or pellet with a rounded top, a bright central body, and a dark band across the lower third. It reads as a floating mechanical whistle puff or token, not a full item with parts or attachments.",
+  "art_direction": {
+    "composition": "Paint it as a straight-on, compact vertical icon with a warm gold upper body, a lighter glowing center strip, and a deep maroon base band. Keep the silhouette blunt and simple, with the only structure coming from stacked color blocks and soft facet transitions.",
+    "palette": "Golden ochre, pale lemon highlight, and a deep burgundy shadow band, with a faint clay warmth in the midtones.",
+    "details": "Use broad flat planes and a few crisp vertical edges, with the brightest area centered near the top half and a small lighter notch below it. The lower dark band should feel like a dense shadow or combustion mark, not a separate mechanism or opening.",
+    "character": "Clean, whimsical, and slightly industrial, like a tiny animated plume fragment from a clockwork machine. It should feel buoyant and minimal, with strong color contrast and no extra ornament.",
+    "lighting": "Keep illumination even and graphic, with the highlight acting as an internal glow rather than a cast light.",
+    "shape": "Preserve the simple upright proportion and the clear separation between upper body, pale core, and lower dark base."
+  },
+  "preserve": [
+    "Single 16x16 upright sprite with transparent background.",
+    "Tall, centered form with a brighter upper section and a darker horizontal band near the bottom.",
+    "No added limbs, fittings, text, frame, or environmental context."
+  ],
+  "avoid": [
+    "No smoke trails, sparks, or halo beyond the sprite shape.",
+    "No metallic hardware details, openings, or recognizable tool parts."
+  ],
+  "faces": {
+    "create:block/whistle_particle": {
+      "part": "whole particle sprite",
+      "direction": "A compact upright blocky plume with a pale yellow core, warmer gold outer planes, and a broad dark maroon band across the lower third. The edges are straight and simple, with no visible opening or mechanism."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "Whether the lower dark band represents shadow, soot, or a separate color block; keep it as a strong opaque band either way."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "41076f35e13dbbf937e2c32228b9510d5ea051f649b2bd61b827728a7c1ad0a7",
+    "suggested_materials": [
+      "amber"
+    ],
+    "generated": {
+      "family": "cdf8029dbf584b6200a824c8edf254fcf0668eb1da350fb4df05a9d22d11487d",
+      "materials": "cafa0033432c3589d9d749511e393ae0abf6d0994125af4ad5c9a04008c8dea0",
+      "identity": "a94d41cc44f9f37ec155e5298a47c45238c3342007829ace2e9b45cfbebe3809",
+      "art_direction": "e7e9d696ab06301ab16dd6d0630b06bee6cfd30b80d4feede3fcd2cb3e858751",
+      "preserve": "8bfdd30729444f612c35b7913ae6adf99bc577fedd9a7490f94c2e12bddb867a",
+      "avoid": "036736ec5961fdc47c3edc3469fb3f592beab69a38f7afeca3c9018a164014c5",
+      "faces": "3f16ecfa6688504b65d7f5f3913505205a1bf579c3fbc6db607a681bcbd4041b",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "5c2c16e1b8564edd4fe7ad32fcae56439e69d7755141fb8aff746acdd4baa5c1"
+    }
+  }
+}
