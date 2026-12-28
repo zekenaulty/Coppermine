@@ -38,7 +38,6 @@ public final class TieredStorageScreen extends AbstractContainerScreen<TieredSto
     private EditBox find;
     private int findDelay;
     private Button eject;
-    private int findRight;
     private static final String KEY = "gui.coppermine.tiered_storage.";
 
     public TieredStorageScreen(TieredStorageMenu menu, Inventory inventory, Component title) {
@@ -61,8 +60,7 @@ public final class TieredStorageScreen extends AbstractContainerScreen<TieredSto
         }).bounds(leftPos + 96, topPos + 4, 40, 12).build());
         // Find fills the band under the rows, leaving room for the rows label when the storage scrolls.
         String query = find == null ? "" : find.getValue();
-        findRight = imageWidth - 8 - (menu.positions() > 1 ? font.width(rowsLabel(menu.rows(), menu.rows(), menu.rows())) + 6 : 0);
-        find = new EditBox(font, leftPos + 7, topPos + 18 + menu.shownRows() * 18, findRight - 7, 12,
+        find = new EditBox(font, leftPos + 7, topPos + 18 + menu.shownRows() * 18, findRight() - 7, 12,
                 Component.translatable("gui.coppermine.tiered_storage.find"));
         find.setMaxLength(TieredStorageFindPayload.MAX_LENGTH);
         find.setHint(Component.translatable("gui.coppermine.tiered_storage.find").withStyle(ChatFormatting.DARK_GRAY));
@@ -73,13 +71,18 @@ public final class TieredStorageScreen extends AbstractContainerScreen<TieredSto
         layoutFittings();
     }
 
+    private int findRight() {
+        int rows = menu.rows();
+        return imageWidth - 8 - (menu.positions() > 1 ? font.width(rowsLabel(rows, rows, rows)) + 6 : 0);
+    }
+
     // The first depth arrives as a menu property after the ordinary opening packet.
     private void layoutFittings() {
         eject.visible = menu.fitted();
-        int x = menu.fitted() ? 43 : 7;
+        int x = menu.fitted() ? 13 + font.width("×" + compact(menu.depth())) : 7;
         if (find.getX() != leftPos + x) {
             find.setX(leftPos + x);
-            find.setWidth(findRight - x);
+            find.setWidth(findRight() - x);
         }
     }
 
@@ -240,8 +243,8 @@ public final class TieredStorageScreen extends AbstractContainerScreen<TieredSto
         }
     }
 
-    private static Component rowsLabel(int first, int last, int total) {
-        return Component.translatable("gui.coppermine.tiered_storage.rows", first, last, total);
+    private Component rowsLabel(int first, int last, int total) {
+        return Component.translatable(KEY + (menu.fitted() ? "short_rows" : "rows"), first, last, total);
     }
 
     @Override protected void renderLabels(GuiGraphics graphics, int mouseX, int mouseY) {
@@ -260,8 +263,9 @@ public final class TieredStorageScreen extends AbstractContainerScreen<TieredSto
         super.render(graphics, mouseX, mouseY, partialTicks);
         renderTooltip(graphics, mouseX, mouseY);
         if (!menu.fitted()) return;
-        if (eject.isMouseOver(mouseX, mouseY)) graphics.renderComponentTooltip(font, ejectHelp(), mouseX, mouseY);
-        else if (isHovering(7, inventoryLabelY - 2, 34, 12, mouseX, mouseY))
+        // At scale 3 the upper left is occupied by the FTB strip. Keep the reason for a refusal below it.
+        if (eject.isMouseOver(mouseX, mouseY)) graphics.renderComponentTooltip(font, ejectHelp(), mouseX, Math.max(mouseY, 54));
+        else if (isHovering(7, inventoryLabelY - 2, find.getX() - leftPos - 7, 12, mouseX, mouseY))
             graphics.renderComponentTooltip(font, List.of(depthLabel(), Component.translatable(KEY + "controls")), mouseX, mouseY);
         else if (font.width(title) > 85 && isHovering(titleLabelX, titleLabelY, 85, 10, mouseX, mouseY))
             graphics.renderTooltip(font, title, mouseX, mouseY);
