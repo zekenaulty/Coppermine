@@ -4,6 +4,8 @@
 
 **Start with sandstone ceilings.** The same pale band crosses each row. A periodic correction on the assembled face removes most of the hard edge. Quilting the painting before assembly moves a stripe inside the tile. Neither change is enabled in a pack recipe.
 
+[Test 30 follow-up](rotations/README.md) checks a different way to expose a seam. The game can turn one floor tile independently of the next. Blue concrete powder passes the 64× straight comparison but flags every mixed rotation.
+
 | Test 28 at 8 m | Quilt the painting | Correct the assembled face |
 | --- | --- | --- |
 | ![Bright horizontal bands](shots/test28-sandstone_bottom-far.png) | ![Thinner bright stripes between rows](shots/quilt-sandstone_bottom-far.png) | ![Less abrupt joins with a repeating stone pattern](shots/periodic2-sandstone_bottom-far.png) |
