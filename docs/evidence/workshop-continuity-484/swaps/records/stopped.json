@@ -1,0 +1,212 @@
+{
+  "worn": {
+    "count": 1,
+    "Slot": 0,
+    "components": {
+      "minecraft:custom_data": {
+        "Pages": 1,
+        "BeltSocket": 1,
+        "BeltFormat": 1,
+        "BeltId": [
+          484,
+          11,
+          250,
+          1
+        ],
+        "BeltTable": {
+          "PinnedPlan": {
+            "Items": [
+              {
+                "components": {
+                  "minecraft:custom_name": "\"Guide\"",
+                  "minecraft:custom_data": {
+                    "Case": 92
+                  }
+                },
+                "count": 1,
+                "Slot": 0,
+                "id": "minecraft:oak_log"
+              }
+            ]
+          },
+          "Items": []
+        },
+        "Stock": [
+          {
+            "Type": {
+              "components": {
+                "minecraft:custom_name": "\"Lot\"",
+                "minecraft:custom_data": {
+                  "Case": 2
+                }
+              },
+              "count": 1,
+              "id": "minecraft:oak_log"
+            },
+            "Slot": 0,
+            "Quantity": 17
+          },
+          {
+            "Type": {
+              "components": {
+                "minecraft:custom_name": "\"Reserve\"",
+                "minecraft:custom_data": {
+                  "Case": 12
+                }
+              },
+              "count": 1,
+              "id": "minecraft:oak_log"
+            },
+            "Slot": 1,
+            "Quantity": 66
+          }
+        ],
+        "Depth": 0
+      }
+    },
+    "id": "coppermine:work_belt"
+  },
+  "bag": [
+    {
+      "count": 1,
+      "Slot": 0,
+      "components": {
+        "minecraft:custom_data": {
+          "Pages": 1,
+          "Pickup": 0,
+          "Filter": {
+            "0": "minecraft:oak_log"
+          },
+          "Magnet": 1,
+          "BeltFormat": 1,
+          "BeltId": [
+            484,
+            11,
+            250,
+            2
+          ],
+          "FilterMode": 1
+        }
+      },
+      "id": "coppermine:work_belt"
+    },
+    {
+      "count": 5,
+      "Slot": 8,
+      "components": {
+        "minecraft:custom_name": "\"Lot\"",
+        "minecraft:custom_data": {
+          "Case": 9
+        }
+      },
+      "id": "minecraft:oak_log"
+    },
+    {
+      "count": 3,
+      "Slot": 9,
+      "id": "minecraft:quartz"
+    },
+    {
+      "count": 7,
+      "Slot": -106,
+      "components": {
+        "minecraft:custom_name": "\"Lot\"",
+        "minecraft:custom_data": {
+          "Case": 40
+        }
+      },
+      "id": "minecraft:oak_log"
+    }
+  ],
+  "cursor": null,
+  "block": "coppermine:project_table",
+  "placed": {
+    "grid": [],
+    "guide": [
+      {
+        "count": 1,
+        "Slot": 0,
+        "components": {
+          "minecraft:custom_name": "\"Guide\"",
+          "minecraft:custom_data": {
+            "Case": 91
+          }
+        },
+        "id": "minecraft:oak_log"
+      }
+    ],
+    "stock": [
+      {
+        "Type": {
+          "components": {
+            "minecraft:custom_name": "\"Lot\"",
+            "minecraft:custom_data": {
+              "Case": 1
+            }
+          },
+          "count": 1,
+          "id": "minecraft:oak_log"
+        },
+        "Slot": 0,
+        "Quantity": 14
+      },
+      {
+        "Type": {
+          "components": {
+            "minecraft:custom_name": "\"Reserve\"",
+            "minecraft:custom_data": {
+              "Case": 11
+            }
+          },
+          "count": 1,
+          "id": "minecraft:oak_log"
+        },
+        "Slot": 1,
+        "Quantity": 65
+      }
+    ]
+  },
+  "traces": [
+    "ProjectTableMenu menu=1 SWAP button=8 slot=10 state=1->1 slot changed after 32 ms",
+    "ProjectTableMenu menu=2 SWAP button=8 slot=10 state=1->1 slot changed after 27 ms",
+    "ProjectTableMenu menu=2 SWAP button=40 slot=10 state=1->1 slot changed after 22 ms",
+    "ProjectTableMenu menu=3 SWAP button=40 slot=10 state=1->1 slot changed after 25 ms",
+    "ProjectTableMenu menu=3 SWAP button=8 slot=11 state=1->1 overlapping input after 1492 ms",
+    "ProjectTableMenu menu=3 SWAP button=40 slot=11 state=1->1 no observed change after 2023 ms",
+    "ProjectTableMenu menu=3 SWAP button=8 slot=1 state=1->1 slot changed after 22 ms",
+    "ProjectTableMenu menu=3 SWAP button=8 slot=1 state=1->1 slot changed after 27 ms",
+    "ProjectTableMenu menu=3 SWAP button=40 slot=1 state=1->1 slot changed after 29 ms",
+    "ProjectTableMenu menu=3 SWAP button=40 slot=1 state=1->1 slot changed after 18 ms",
+    "ProjectTableMenu menu=3 PICKUP button=0 slot=37 state=1->1 cursor changed after 26 ms",
+    "ProjectTableMenu menu=3 PICKUP button=0 slot=37 state=1->1 cursor changed after 21 ms",
+    "ProjectTableMenu menu=3 SWAP button=6 slot=10 state=1->1 slot changed after 22 ms",
+    "ProjectTableMenu menu=3 SWAP button=6 slot=10 state=1->1 slot changed after 20 ms",
+    "ProjectTableMenu menu=3 SWAP button=6 slot=10 state=1->1 slot changed after 21 ms",
+    "ProjectTableMenu menu=5 SWAP button=8 slot=10 state=1->1 slot changed after 38 ms",
+    "ProjectTableMenu menu=6 SWAP button=8 slot=10 state=1->1 slot changed after 27 ms",
+    "ProjectTableMenu menu=6 SWAP button=40 slot=10 state=3->3 slot changed after 29 ms",
+    "ProjectTableMenu menu=7 SWAP button=40 slot=10 state=1->1 slot changed after 20 ms",
+    "ProjectTableMenu menu=7 SWAP button=8 slot=11 state=3->3 overlapping input after 1488 ms",
+    "ProjectTableMenu menu=7 SWAP button=40 slot=11 state=3->3 no observed change after 2013 ms",
+    "ProjectTableMenu menu=7 SWAP button=8 slot=1 state=3->3 slot changed after 26 ms",
+    "ProjectTableMenu menu=7 SWAP button=8 slot=1 state=4->4 slot changed after 17 ms",
+    "ProjectTableMenu menu=7 SWAP button=40 slot=1 state=5->5 slot changed after 24 ms",
+    "ProjectTableMenu menu=7 SWAP button=40 slot=1 state=6->6 slot changed after 19 ms",
+    "ProjectTableMenu menu=7 PICKUP button=0 slot=37 state=7->7 cursor changed after 18 ms",
+    "ProjectTableMenu menu=7 PICKUP button=0 slot=37 state=7->7 cursor changed after 18 ms",
+    "ProjectTableMenu menu=7 SWAP button=7 slot=10 state=7->7 slot changed after 18 ms",
+    "ProjectTableMenu menu=7 SWAP button=7 slot=10 state=8->8 slot changed after 22 ms",
+    "ProjectTableMenu menu=7 SWAP button=7 slot=10 state=10->10 slot changed after 19 ms",
+    "BeltMenu menu=9 action=-126 slot=-1 state=1->1 page or view changed after 45 ms",
+    "BeltMenu menu=9 PICKUP button=0 slot=62 state=1->1 cursor changed after 13 ms",
+    "BeltMenu menu=9 PICKUP button=0 slot=0 state=1->3 slot changed after 47 ms",
+    "BeltMenu menu=9 PICKUP button=0 slot=62 state=3->3 cursor changed after 14 ms",
+    "BeltMenu menu=9 SWAP button=8 slot=0 state=3->3 overlapping input after 1427 ms",
+    "BeltMenu menu=9 SWAP button=40 slot=0 state=3->3 overlapping input after 1656 ms",
+    "BeltMenu menu=9 PICKUP button=0 slot=27 state=3->3 cursor changed after 13 ms",
+    "BeltMenu menu=9 PICKUP button=0 slot=27 state=3->3 cursor changed after 12 ms",
+    "BeltMenu menu=10 action=-126 slot=-1 state=1->2 page or view changed after 41 ms",
+    "BeltMenu menu=10 SWAP button=8 slot=0 state=2->2 overlapping input after 1399 ms",
+    "BeltMenu menu=10 SWAP button=40 slot=0 state=2->2 screen closed after 1027 ms"
+  ]
+}
