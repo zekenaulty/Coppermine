@@ -1,0 +1,405 @@
+{
+  "release": "93dbd3df52da904ec117941215fc1353ebfea7da",
+  "jarSha256": "4993122e46e77a6f6712aca9b4f22b74bbd910f2575a6b3d105452aa3c5ff341",
+  "relayQueueMs": {
+    "c2s": {
+      "count": 286,
+      "p50_ms": 145.78,
+      "p95_ms": 148.35
+    },
+    "s2c": {
+      "count": 707,
+      "p50_ms": 145.74,
+      "p95_ms": 147.79
+    }
+  },
+  "measurement": "Elapsed ms from opening the first click call to the end of each sampled game-server read. Timing includes polling and processing. Stock is read from the held Work Belt.",
+  "gestures": {
+    "ordinary": {
+      "single": {
+        "menuSlot": 37,
+        "material": "oak_log",
+        "clickCallsMs": [
+          0.0
+        ],
+        "observedStockChanges": [
+          {
+            "atMs": 144.1,
+            "quantity": 10
+          }
+        ]
+      },
+      "double": {
+        "menuSlot": 41,
+        "material": "oak_log",
+        "clickCallsMs": [
+          0.0,
+          143.2
+        ],
+        "observedStockChanges": [
+          {
+            "atMs": 110.1,
+            "quantity": 13
+          },
+          {
+            "atMs": 248.5,
+            "quantity": 26
+          }
+        ],
+        "bridgeCountAfterClicks": 26
+      },
+      "partial": {
+        "menuSlot": 37,
+        "material": "oak_log",
+        "clickCallsMs": [
+          0.0,
+          159.0
+        ],
+        "observedStockChanges": [
+          {
+            "atMs": 104.6,
+            "quantity": 90
+          },
+          {
+            "atMs": 249.3,
+            "quantity": 256
+          }
+        ]
+      },
+      "full": {
+        "menuSlot": 40,
+        "material": "oak_log",
+        "clickCallsMs": [
+          0.0,
+          84.9,
+          193.5,
+          280.9
+        ],
+        "observedStockChanges": []
+      },
+      "rapid": {
+        "menuSlot": 51,
+        "material": "glass",
+        "clickCallsMs": [
+          0.0,
+          106.6,
+          205.2,
+          299.3,
+          386.1,
+          519.3
+        ],
+        "observedStockChanges": [
+          {
+            "atMs": 137.5,
+            "quantity": 20
+          },
+          {
+            "atMs": 205.1,
+            "quantity": 100
+          }
+        ],
+        "closeRequestedMs": 792.6
+      }
+    },
+    "delayed": {
+      "single": {
+        "menuSlot": 37,
+        "material": "oak_log",
+        "clickCallsMs": [
+          0.0
+        ],
+        "observedStockChanges": [
+          {
+            "atMs": 301.4,
+            "quantity": 10
+          }
+        ]
+      },
+      "double": {
+        "menuSlot": 41,
+        "material": "oak_log",
+        "clickCallsMs": [
+          0.0,
+          186.6
+        ],
+        "observedStockChanges": [
+          {
+            "atMs": 243.8,
+            "quantity": 13
+          },
+          {
+            "atMs": 445.7,
+            "quantity": 26
+          }
+        ],
+        "bridgeCountAfterClicks": 13,
+        "earlyCaptureCallMs": [
+          455.5,
+          666.9
+        ]
+      },
+      "partial": {
+        "menuSlot": 37,
+        "material": "oak_log",
+        "clickCallsMs": [
+          0.0,
+          181.5
+        ],
+        "observedStockChanges": [
+          {
+            "atMs": 273.2,
+            "quantity": 90
+          },
+          {
+            "atMs": 485.1,
+            "quantity": 256
+          }
+        ]
+      },
+      "full": {
+        "menuSlot": 40,
+        "material": "oak_log",
+        "clickCallsMs": [
+          0.0,
+          117.8,
+          233.9,
+          340.8
+        ],
+        "observedStockChanges": []
+      },
+      "rapid": {
+        "menuSlot": 51,
+        "material": "glass",
+        "clickCallsMs": [
+          0.0,
+          115.6,
+          234.9,
+          348.8,
+          465.8,
+          575.2
+        ],
+        "observedStockChanges": [
+          {
+            "atMs": 270.9,
+            "quantity": 20
+          },
+          {
+            "atMs": 398.3,
+            "quantity": 100
+          }
+        ],
+        "closeRequestedMs": 956.9
+      }
+    }
+  },
+  "outcomes": {
+    "ready": {
+      "source": {
+        "oak_log": 26,
+        "stone": 20,
+        "birch_log": 16,
+        "named_oak": 4
+      },
+      "serverStock": {}
+    },
+    "single": {
+      "source": {
+        "oak_log": 16,
+        "stone": 20,
+        "birch_log": 16,
+        "named_oak": 4
+      },
+      "serverStock": {
+        "oak_log": 10
+      }
+    },
+    "pickup": {
+      "source": {
+        "oak_log": 16,
+        "birch_log": 16,
+        "named_oak": 4
+      },
+      "serverStock": {
+        "oak_log": 10
+      }
+    },
+    "double": {
+      "source": {
+        "birch_log": 16,
+        "named_oak": 4
+      },
+      "serverStock": {
+        "oak_log": 26
+      }
+    },
+    "closed": {
+      "source": {
+        "stone": 20,
+        "birch_log": 16,
+        "named_oak": 4
+      },
+      "serverStock": {
+        "oak_log": 26
+      }
+    },
+    "synced": {
+      "source": {
+        "stone": 20,
+        "birch_log": 16,
+        "named_oak": 4
+      },
+      "serverStock": {
+        "oak_log": 26
+      }
+    },
+    "loaded": {
+      "source": {
+        "stone": 20,
+        "oak_log": 261,
+        "birch_log": 16,
+        "named_oak": 4
+      },
+      "serverStock": {
+        "oak_log": 26
+      }
+    },
+    "partial": {
+      "source": {
+        "stone": 20,
+        "oak_log": 31,
+        "birch_log": 16,
+        "named_oak": 4
+      },
+      "serverStock": {
+        "oak_log": 256
+      }
+    },
+    "full": {
+      "source": {
+        "stone": 20,
+        "oak_log": 31,
+        "birch_log": 16,
+        "named_oak": 4
+      },
+      "serverStock": {
+        "oak_log": 256
+      }
+    },
+    "capacity": {
+      "source": {
+        "stone": 20,
+        "oak_log": 31,
+        "birch_log": 16,
+        "named_oak": 4
+      },
+      "serverStock": {
+        "oak_log": 256
+      }
+    },
+    "glass": {
+      "source": {
+        "stone": 20,
+        "oak_log": 31,
+        "birch_log": 16,
+        "named_oak": 4,
+        "glass": 100
+      },
+      "serverStock": {
+        "oak_log": 256
+      }
+    },
+    "rapid": {
+      "source": {
+        "stone": 20,
+        "oak_log": 31,
+        "birch_log": 16,
+        "named_oak": 4
+      },
+      "serverStock": {
+        "glass": 100,
+        "oak_log": 256
+      }
+    },
+    "reopened": {
+      "source": {
+        "stone": 20,
+        "oak_log": 31,
+        "birch_log": 16,
+        "named_oak": 4
+      },
+      "serverStock": {
+        "glass": 100,
+        "oak_log": 256
+      }
+    },
+    "rejoined": {
+      "source": {
+        "stone": 20,
+        "oak_log": 31,
+        "birch_log": 16,
+        "named_oak": 4
+      },
+      "serverStock": {
+        "glass": 100,
+        "oak_log": 256
+      }
+    }
+  },
+  "afterShutdown": {
+    "tick": 8910,
+    "mode": "Survival",
+    "sameBeltAsDelayed": true,
+    "matchingInventory": true,
+    "stock": [
+      {
+        "Type": {
+          "count": 1,
+          "id": "minecraft:oak_log"
+        },
+        "Slot": 0,
+        "Quantity": 256
+      },
+      {
+        "Type": {
+          "count": 1,
+          "id": "minecraft:glass"
+        },
+        "Slot": 1,
+        "Quantity": 100
+      }
+    ],
+    "items": {
+      "0": {
+        "count": 20,
+        "id": "minecraft:stone"
+      },
+      "2": {
+        "count": 5,
+        "id": "minecraft:oak_log"
+      },
+      "6": {
+        "count": 2,
+        "id": "minecraft:birch_log"
+      },
+      "12": {
+        "count": 26,
+        "id": "minecraft:oak_log"
+      },
+      "21": {
+        "count": 5,
+        "id": "minecraft:birch_log"
+      },
+      "22": {
+        "count": 4,
+        "components": {
+          "minecraft:custom_name": "\"Keepsake\""
+        },
+        "id": "minecraft:oak_log"
+      },
+      "29": {
+        "count": 9,
+        "id": "minecraft:birch_log"
+      }
+    }
+  }
+}
