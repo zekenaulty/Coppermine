@@ -7,6 +7,7 @@ import net.minecraft.core.component.DataComponentMap;
 import net.minecraft.core.component.DataComponentPatch;
 import net.minecraft.core.component.TypedDataComponent;
 import net.minecraft.network.chat.Component;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.CompoundContainer;
@@ -38,6 +39,15 @@ public final class StorageUpgrade {
 
     private StorageUpgrade() {}
 
+    // Server-thread callbacks during a fitted swap must not see the new shell as a plain inventory.
+    private record Swap(Level level, BlockPos pos) {}
+    private static final ThreadLocal<Swap> SWAP = new ThreadLocal<>();
+
+    static boolean changing(Level level, BlockPos pos) {
+        var swap = SWAP.get();
+        return swap != null && swap.level == level && swap.pos.equals(pos);
+    }
+
     /** The tier of a container a kit can work on: plain vanilla chests and barrels count as wood. Null for anything else. */
     public static StorageTier tierOf(BlockState state) {
         if (state.is(Blocks.CHEST) || state.is(Blocks.BARREL)) return StorageTier.WOOD;
@@ -65,7 +75,7 @@ public final class StorageUpgrade {
         if (!(level.getBlockEntity(pos) instanceof RandomizableContainerBlockEntity old)) return Result.NOT_STORAGE;
         // Upgrading an unopened loot container would bypass its loot, including Lootr's per-player loot.
         if (old.getLootTable() != null) return Result.LOOT;
-        if (inUse(level, old)) return Result.IN_USE;
+        if (changing(level, pos) || inUse(level, old)) return Result.IN_USE;
 
         BlockState next = chest(state)
                 ? TieredStorageContent.chest(target).defaultBlockState()
@@ -73,6 +83,9 @@ public final class StorageUpgrade {
                         .setValue(TieredChestBlock.WATERLOGGED, state.getValue(BlockStateProperties.WATERLOGGED))
                 : TieredStorageContent.barrel(target).defaultBlockState()
                         .setValue(TieredBarrelBlock.FACING, state.getValue(BlockStateProperties.FACING));
+        if (old instanceof TieredStorageEntity storage && storage.protectedStock())
+            return upgradeFitted(level, pos, storage, next, target, finish);
+
         // Contents travel inside the components, so the old block must not drop them as it goes.
         DataComponentPatch kept = patch(old.collectComponents());
         old.clearContent();
@@ -90,6 +103,63 @@ public final class StorageUpgrade {
             restored.setChanged();
         }
         return Result.FAILED;
+    }
+
+    /** A fitted upgrade never packs the inventory onto a block item or clears the live source. */
+    private static Result upgradeFitted(Level level, BlockPos pos, TieredStorageEntity source, BlockState next,
+            StorageTier target, StorageFinish finish) {
+        if (SWAP.get() != null || !source.available() || source.stock() == null) return Result.FAILED;
+        var state = source.getBlockState();
+        var original = source.stock();
+        long revision = original.revision();
+        var larger = original.upgrade(target).orElse(null);
+        if (larger == null) return Result.FAILED;
+
+        // Decode a complete rollback copy before touching the world. Carry the lock, name and
+        // attachments to the replacement, then install the larger stock independently of Items.
+        var restored = new TieredStorageEntity(source.getType(), pos, state);
+        var replacement = new TieredStorageEntity(source.getType(), pos, next);
+        var registries = level.registryAccess();
+        var snapshot = source.saveWithoutMetadata(registries);
+        restored.loadWithComponents(snapshot.copy(), registries);
+        if (restored.stock() == null) return Result.FAILED;
+        snapshot.remove(TieredStorageEntity.MATRIX_TAG);
+        replacement.loadWithComponents(snapshot, registries);
+        replacement.setFinish(finish);
+        if (!replacement.adopt(larger) || !source.available() || source.stock() != original
+                || original.revision() != revision || level.getBlockState(pos) != state || inUse(level, source))
+            return Result.FAILED;
+
+        SWAP.set(new Swap(level, pos.immutable()));
+        try {
+            boolean installed = false;
+            try {
+                installed = publish(level, pos, replacement);
+            } finally {
+                if (!installed && (level.getBlockState(pos) != state || level.getBlockEntity(pos) != source)
+                        && !publish(level, pos, restored))
+                    throw new IllegalStateException("Could not restore fitted storage at " + pos);
+            }
+            return installed ? Result.UPGRADED : Result.FAILED;
+        } finally {
+            SWAP.remove();
+            // A neighbour may have cached the temporarily unavailable port during the swap.
+            level.invalidateCapabilities(pos);
+        }
+    }
+
+    /** Both tiers have identical geometry. Send neighbour notifications only after installation. */
+    private static boolean publish(Level level, BlockPos pos, TieredStorageEntity prepared) {
+        var state = prepared.getBlockState();
+        if (level.getBlockState(pos) != state
+                && !level.setBlock(pos, state, Block.UPDATE_CLIENTS | Block.UPDATE_KNOWN_SHAPE)) return false;
+        if (level.getBlockState(pos) != state) return false;
+        level.setBlockEntity(prepared);
+        if (level.getBlockEntity(pos) != prepared || prepared.isRemoved()) return false;
+        prepared.setChanged();
+        level.sendBlockUpdated(pos, state, state, Block.UPDATE_CLIENTS);
+        level.updateNeighborsAt(pos, state.getBlock());
+        return level.getBlockEntity(pos) == prepared && !prepared.isRemoved();
     }
 
     private static DataComponentPatch patch(DataComponentMap components) {
@@ -142,6 +212,11 @@ public final class StorageUpgrade {
             if (tierOf(level.getBlockState(pos)) == null) return InteractionResult.PASS;
             if (level.isClientSide) return InteractionResult.SUCCESS;
             Player player = context.getPlayer();
+            if (level.getBlockEntity(pos) instanceof TieredStorageEntity storage && storage.protectedStock()
+                    && (!(player instanceof ServerPlayer server)
+                        || !TieredStorageGuard.canModify(server, storage, context.getHand())
+                        || stack.isEmpty() || !stack.is(this) || server.getItemInHand(context.getHand()) != stack
+                        || level.getBlockEntity(pos) != storage)) return InteractionResult.FAIL;
             Result result = upgrade(level, pos, tier, stack.get(TieredStorageContent.FINISH.get()));
             if (result == Result.UPGRADED) {
                 if (player == null || !player.getAbilities().instabuild) stack.shrink(1);

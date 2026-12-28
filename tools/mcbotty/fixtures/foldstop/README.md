@@ -20,7 +20,7 @@ python3 tools/mcbotty/coppermine_client.py launch-server hall396 "$digest" --off
 python3 tools/mcbotty/coppermine_client.py launch hall396 "$digest" --offline --window 1280x720 --heap 3G
 ```
 
-Use one controller. Set `mode=pending` first. Keep the server and evidence path together. The departure and resume steps disconnect the client, flush and stop the server. Wait for each server process to exit successfully before the offline verification. An RCON disconnect can precede the final write.
+Use one controller. Set `mode=pending` first. Keep the server and evidence path together. Departure and resume disconnect the client, request a normal stop and verify the final saves and world lock release. Wait for the server launcher to exit successfully before offline verification. An RCON disconnect can precede the final write.
 
 ```sh
 scenario=tools/mcbotty/scenarios/foldroom_stop.py
@@ -31,4 +31,4 @@ python3 "$scenario" resume --evidence ".local/$mode"
 python3 "$scenario" verify --evidence ".local/$mode"
 ```
 
-For `mode=pause` use another fresh server. Preserve the stopped pending server under a separate unused name, repeat prepare-server, settings and staging, then launch and run both steps again. The disconnected client can be reused. Close it through McBotty after both runs. If interrupted, check the last action before retrying, disconnect, flush and stop. Keep the interrupted world separate. Start with fresh evidence and a new server. Never publish connection logs or bridge credentials.
+For `mode=pause` use another fresh server. Preserve the stopped pending server under a separate unused name, repeat prepare-server, settings and staging, then launch and run both steps again. The disconnected client can be reused. Close it through McBotty after both runs. If interrupted, inspect the last action and disconnect. If the server is still running, request a normal stop. Verify final saves, world lock release and a clean launcher exit before continuing. Keep the interrupted world separate. Start with fresh evidence and a new server. Never publish connection logs or bridge credentials.

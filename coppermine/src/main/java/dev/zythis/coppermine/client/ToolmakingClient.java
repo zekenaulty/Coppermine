@@ -7,6 +7,7 @@ import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.components.Tooltip;
+import net.minecraft.client.gui.screens.inventory.tooltip.ClientTooltipPositioner;
 import net.minecraft.client.renderer.item.ItemProperties;
 import net.minecraft.client.renderer.Rect2i;
 import net.minecraft.network.chat.Component;
@@ -164,6 +165,20 @@ public final class ToolmakingClient {
 
         @Override protected void containerTick(){super.containerTick();capabilities.sync();syncChoice();}
 
+        @Override public void setTooltipForNextRenderPass(Tooltip tip,ClientTooltipPositioner position,boolean focused){
+            // Native button help can flip above the screen on a 240-high GUI. Keep its side,
+            // delay and keyboard behavior, leaving room for the icons in the upper left.
+            if(apply!=null&&tip==apply.getTooltip()&&menu.workpiece().getItem() instanceof EquipmentContent.Armor){
+                super.setTooltipForNextRenderPass(tip,(w,h,x,y,tw,th)->{
+                    var p=position.positionTooltip(w,h,x,y,tw,th);
+                    int bottom=Math.max(6,h-th-6);
+                    if(p.y()>=40&&p.y()<=bottom)return p;
+                    return new org.joml.Vector2i(Math.clamp(p.x(),6,Math.max(6,w-tw-6)),
+                        Math.clamp(apply.getY()+(apply.getHeight()-th)/2,6,bottom));
+                },focused);
+            }else super.setTooltipForNextRenderPass(tip,position,focused);
+        }
+
         private Button controlAt(double x,double y){
             for(var child:children())if(child instanceof Button button&&button.visible
                     &&x>=button.getX()&&x<button.getX()+button.getWidth()
@@ -229,13 +244,21 @@ public final class ToolmakingClient {
             var line=hasShiftDown()&&!menu.preview(true).isEmpty()&&menu.status()!=ToolmakingMenu.REPAIR
                 ?Component.literal("Batch • Uses "+menu.cost(true)+(menu.change(true)>0?" • Returns "+menu.change(true):"")):statusLine();
             if(menu.quoteReady()&&menu.status()==ToolmakingMenu.CHANGE_NEEDS_ROOM)line=text("status.43.short","Make room for change");
+            boolean noGain=noArmorGain();
+            if(noGain)line=text("armor.no_gain_short","No gain • Check other metals");
             StationUi.line(g,font,line,8,60,imageWidth-16,menu.preview().isEmpty()?StationUi.MUTED:0xff315f40);
-            if(!menu.equippedMode()){
+            if(!menu.equippedMode()&&!noGain){
                 int x=coreWork.visible?94:8;
                 StationUi.line(g,font,Component.literal(coreWork.visible?"Shift • Batch":"Take result • Shift for batch"),x,112,168-x,StationUi.MUTED);
-            }else if(!coreWork.visible){
+            }else if(menu.equippedMode()&&!coreWork.visible){
                 StationUi.line(g,font,text("stays_equipped","Stays equipped"),8,112,78,StationUi.MUTED);
             }
+        }
+
+        private boolean noArmorGain(){
+            return menu.quoteReady()&&menu.status()==ToolmakingMenu.NOTHING_TO_DO
+                &&menu.workpiece().getItem() instanceof EquipmentContent.Armor
+                &&Metalwork.payment(menu.getSlot(ToolmakingMenu.MATERIAL).getItem())!=null;
         }
 
         private Component statusLine(){
@@ -244,6 +267,7 @@ public final class ToolmakingClient {
                 return text("status.43.short","Make room for change");
             if(menu.status()==ToolmakingMenu.CHANGE_NEEDS_ROOM&&menu.detail()==1)
                 return text("status.43.one","Make room for 1 stack of change");
+            if(noArmorGain())return text("armor.no_gain","No stat or core gain from this metal. Check other materials.");
             if(menu.status()==ToolmakingMenu.NEEDS_ROOM&&EquipmentProgress.is(menu.workpiece()))
                 return Component.literal("No free fitting slots");
             if(menu.status()==ToolmakingMenu.TARGET_CHANGED)return text("target.changed","Equipped item changed. Select it again.");
@@ -286,11 +310,16 @@ public final class ToolmakingClient {
             return Component.translatable("gui.coppermine.toolmaking.status."+menu.status(),menu.detail());
         }
 
+        // Apply also requires a valid single preview. A batch may need less room for change.
+        private boolean unavailable(boolean bulk){
+            return menu.preview(bulk).isEmpty()||menu.preview().isEmpty()&&menu.workpiece().getItem() instanceof EquipmentContent.Armor;
+        }
+
         private List<Component> quoteLines(){
             boolean bulk=hasShiftDown();
             var material=menu.getSlot(ToolmakingMenu.MATERIAL).getItem();
             var lines=new ArrayList<Component>();
-            if(menu.preview(bulk).isEmpty()){lines.add(statusLine());return lines;}
+            if(unavailable(bulk)){lines.add(statusLine());return lines;}
             var payment=Metalwork.payment(material);
             long back=menu.change(bulk);
             int bits=menu.changeNuggets(bulk);
@@ -300,6 +329,11 @@ public final class ToolmakingClient {
             if(lines.isEmpty()||payment==null&&OmniTreatment.of(material)==null)lines.addFirst(statusLine());
             lines.add(menu.cost(bulk)==0?text("cost.none","Uses no materials.")
                 :Component.literal("Costs "+menu.cost(bulk)+" × ").append(material.getHoverName()));
+            boolean armor=output.getItem() instanceof EquipmentContent.Armor&&payment!=null&&menu.status()!=ToolmakingMenu.REPAIR;
+            if(armor){
+                if(payment.value()>1)lines.add(Component.literal("Net "+(payment.value()*menu.cost(bulk)-back)+" × ").append(payment.item().getDescription()));
+                lines.add(EquipmentGuide.effectiveArmor(minecraft.player,menu.selectedTarget(),menu.workpiece(),output));
+            }
             var nugget=payment==null?null:Metalwork.nugget(payment.item());
             if(back>0||bits>0&&nugget!=null){
                 var returns=Component.literal("Returns ");
@@ -317,13 +351,14 @@ public final class ToolmakingClient {
                 }
             }
             if(menu.cost(true)!=menu.cost(false)||menu.change(true)!=menu.change(false))
-                lines.add(Component.literal(bulk?"Shift • All affordable upgrades":"Shift-click • Apply all affordable upgrades")
+                lines.add(Component.literal(armor?(bulk?"Shift • Quoted batch":"Shift • Preview batch")
+                    :bulk?"Shift • All affordable upgrades":"Shift-click • Apply all affordable upgrades")
                     .withStyle(net.minecraft.ChatFormatting.AQUA));
             return lines;
         }
 
         private Component operationHelp(boolean wearing){
-            if(menu.preview(hasShiftDown()).isEmpty())return statusLine();
+            if(unavailable(hasShiftDown()))return statusLine();
             var help=Component.empty();
             for(var line:quoteLines())help.append(line).append("\n");
             return help.append(wearing?text("apply_help","Apply the work to the selected item while it remains equipped.")
@@ -332,8 +367,24 @@ public final class ToolmakingClient {
 
         @Override protected List<Component> getTooltipFromContainerItem(ItemStack stack){
             boolean result=hoveredSlot!=null&&hoveredSlot.index==ToolmakingMenu.RESULT;
-            if(result&&menu.preview(hasShiftDown()).isEmpty())return List.of(statusLine());
-            var lines=new ArrayList<>(super.getTooltipFromContainerItem(result?menu.preview(hasShiftDown()):stack));
+            if(result&&unavailable(hasShiftDown()))return List.of(statusLine());
+            var shown=result?menu.preview(hasShiftDown()):stack;
+            var lines=new ArrayList<>(super.getTooltipFromContainerItem(shown));
+            boolean armor=shown.getItem() instanceof EquipmentContent.Armor;
+            // If the combined card would clip, keep the ledger on Ctrl. Plain hover still
+            // shows the workpiece details or the current result quote.
+            if(armor&&hasControlDown()&&hoveredSlot!=null
+                    &&(result||hoveredSlot.index==ToolmakingMenu.TOOL||hoveredSlot.index==ToolmakingMenu.TARGET_VIEW)){
+                int slotX=leftPos+hoveredSlot.x;
+                int room=Math.max(1,Math.max(slotX,width-slotX-16)-16);
+                int rows=0;
+                for(var line:lines)rows+=Math.max(1,font.split(line,room).size());
+                if((rows+2)*(font.lineHeight+1)+12>height){
+                    lines.clear();
+                    lines.add(shown.getHoverName());
+                    EquipmentGuide.history(shown,lines);
+                }
+            }
             if(hoveredSlot!=null&&hoveredSlot.index==ToolmakingMenu.TARGET_VIEW){
                 lines.add(text("target.worn","Equipped in %s. The item stays equipped.",menu.selectedTarget().label()));
             }else if(result){
@@ -341,7 +392,7 @@ public final class ToolmakingClient {
                     lines.clear();
                     lines.add(menu.preview(hasShiftDown()).getHoverName());
                     lines.addAll(quoteLines());
-                    lines.add(Component.literal("Ctrl • Full item details").withStyle(net.minecraft.ChatFormatting.DARK_GRAY));
+                    lines.add(Component.literal(armor?"Ctrl • Metal history":"Ctrl • Full item details").withStyle(net.minecraft.ChatFormatting.DARK_GRAY));
                 }
                 if(menu.equippedMode())lines.add(Component.literal("Preview • Use Apply to confirm."));
             }

@@ -34,15 +34,22 @@ public record GalleryView(UUID visit, BlockPos center, boolean ada, List<Bay> ba
         bays = List.copyOf(bays);
     }
 
+    static boolean readable(TieredStorageEntity barrel) {
+        return barrel.getLootTable() == null && barrel.slots() <= LIMIT
+                && (!barrel.protectedStock() || barrel.stock() != null);
+    }
+
     // Only run on the server thread after source validation. Direct slots avoid unpacking loot or opening a menu.
     // First occupied slot determines order. Component-bearing variants get local ordinals, never custom names.
     static List<Bay> inspect(TieredStorageEntity barrel) {
-        if (barrel.getLootTable() != null || barrel.getContainerSize() > LIMIT)
+        if (!readable(barrel))
             throw new IllegalArgumentException("Unsupported gallery source");
         var keys = new ArrayList<ItemStack>();
         var result = new ArrayList<Bay>();
-        for (var slot : barrel.getItems()) {
+        for (int address = 0; address < barrel.slots(); address++) {
+            var slot = barrel.display(address);
             if (slot.isEmpty()) continue;
+            int units = barrel.quantity(address);
             int i = 0, variant = 1;
             while (i < keys.size() && !ItemStack.isSameItemSameComponents(keys.get(i), slot)) {
                 if (keys.get(i).is(slot.getItem()) && result.get(i).variant() != 0) variant++;
@@ -50,10 +57,10 @@ public record GalleryView(UUID visit, BlockPos center, boolean ada, List<Bay> ba
             }
             if (i == keys.size()) {
                 keys.add(slot);
-                result.add(new Bay(slot.getItem(), slot.isComponentsPatchEmpty() ? 0 : variant, slot.getCount()));
+                result.add(new Bay(slot.getItem(), slot.isComponentsPatchEmpty() ? 0 : variant, units));
             } else {
                 var old = result.get(i);
-                result.set(i, new Bay(old.item(), old.variant(), old.count() + slot.getCount()));
+                result.set(i, new Bay(old.item(), old.variant(), old.count() + units));
             }
         }
         return List.copyOf(result);

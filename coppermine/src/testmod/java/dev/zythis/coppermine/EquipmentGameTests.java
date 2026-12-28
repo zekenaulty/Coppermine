@@ -35,9 +35,9 @@ public final class EquipmentGameTests {
     public static void fullyPaidCappedEquipmentPromotesItsCoreWhenExperienceArrives(GameTestHelper h){
         var gear=new ItemStack(EquipmentContent.CHEST.get());var iron=new ItemStack(Items.IRON_INGOT,64);var p=actor(h);
         for(int i=0;i<32;i++)gear=ToolmakingMenu.plan(gear,iron,p).result();
-        h.assertTrue(EquipmentProgress.units(gear)==32&&EquipmentProgress.data(gear).getInt("CoreTier")==0,"fixture not capped before training");
+        h.assertTrue(EquipmentProgress.units(gear)==32&&EquipmentProgress.data(gear).getInt("CoreTier")==0,"missing 32 iron steps before training");
         var id=EquipmentProgress.identity(gear);EquipmentProgress.experience(gear,"Travel",256);
-        h.assertTrue(EquipmentProgress.data(gear).getInt("CoreTier")>=1&&EquipmentProgress.units(gear)==32&&EquipmentProgress.identity(gear).equals(id),"already-paid core required another unavailable investment");
+        h.assertTrue(EquipmentProgress.data(gear).getInt("CoreTier")>=1&&EquipmentProgress.units(gear)==32&&EquipmentProgress.identity(gear).equals(id),"already-paid core required another investment");
         h.succeed();
     }
     @GameTest(template="test_room")
