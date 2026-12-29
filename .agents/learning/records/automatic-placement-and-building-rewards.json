@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "id": "automatic-placement-and-building-rewards",
+  "scope": "coppermine",
+  "kind": "technical",
+  "status": "accepted",
+  "title": "Owner permission checks can also award manual Building practice",
+  "trigger": "A station worker places blocks and posts a NeoForge placement event for the owning player.",
+  "guidance": "Keep the owner event for protection checks. Trace manual reward listeners separately. Compare Building marks and reserve plus total XP before inspection, then repeat on a personal build from finished stock. A single paid commission record can hide automatic placement gains. Follow a golem placement with a normal hand placement to verify the exemption ends.",
+  "evidence": [
+    {
+      "kind": "live_test",
+      "reference": "docs/evidence/781-construction/README.md",
+      "revision": "7e8939a9c55206f754f39ea0a1a1c6c3a25fedc8"
+    },
+    {
+      "kind": "offline_test",
+      "reference": "coppermine/src/testmod/java/dev/zythis/coppermine/ConstructionGolemGameTests.java",
+      "revision": "7e8939a9c55206f754f39ea0a1a1c6c3a25fedc8"
+    }
+  ],
+  "recheck": "Recheck the exact event snapshot, veto behavior and both ledgers after changing BuilderSkill, construction placement or the NeoForge event path.",
+  "tags": [
+    "building",
+    "placement",
+    "xp",
+    "golem",
+    "claims",
+    "rewards"
+  ],
+  "recorded_on": "2026-12-29"
+}

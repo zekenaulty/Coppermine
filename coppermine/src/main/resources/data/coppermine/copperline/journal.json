@@ -646,7 +646,7 @@
       "coppermine:village/mill_house"
     ],
     "title": "Milling house",
-    "text": "A resident inspected my milling house. I can print its blueprint at a Schematic Table."
+    "text": "A resident inspected my milling house. I can print another at a Schematic Table or crouch-use a book on my millstone to plan a water drive."
   },
   {
     "id": "village_works.press_house",

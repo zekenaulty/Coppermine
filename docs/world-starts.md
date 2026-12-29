@@ -6,7 +6,11 @@ When you create a world, click **World Type** to choose a start. **Default** is 
 | --- | --- |
 | **Sky Island** | Scattered islands, villages and old installations across open sky. **Windward Terrace** spreads across connected grassy lobes and broad western stone workyards, above layered, tapering rock keels. |
 | **Stone Block** | Tunnel through tuff, stone, andesite, granite and diorite to find inhabited caverns and connected galleries. Deepslate lies below y 0. Start at y 64 in **Emberspring Hollow**, a compact lantern-lit cave with a stone work alcove, a spring, a small field and a taller oak grove. |
-| **Ocean World** | Open water over a seabed 40 blocks down, dotted with harbors, empty islands and old installations. **Tidebreak Cove** has a supported sandy shore, a sheltered western landing, a northwest power yard and a southern works terrace. |
+| **Ocean World** | Sail through Minecraft’s Deep Ocean to harbors, empty islands and old installations. Beneath the waves, kelp forests and seagrass grow on rolling beds of sand, gravel and stone. **Tidebreak Cove** has a supported sandy shore, a sheltered western landing, a northwest power yard and a southern works terrace. |
+
+In Ocean World and the Hub’s ocean home, open water is 35–53 blocks deep. The top water block stays at Y 63. In an existing Coppermine world, sail beyond previously generated chunks to find the new seabed. Keep older Mycraft saves in their [original installation](coppermine-migration.md).
+
+New villages in Sky, Ocean, Stone, the Wilds and the ordinary Overworld aim for **40 chunks (640 blocks) between their edges**. The [village spacing setting](exploration-sites.md#village-spacing) controls the gap. Your starting village can still be close to home.
 
 In every type, the Nether and the End generate normally. For bearings, example villages and a repeatable expedition route, see [Survey sites and new terrain](exploration-sites.md).
 

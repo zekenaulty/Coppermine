@@ -567,3 +567,9 @@ Two arena fixtures needed adjusting once the whole batch ran together rather tha
 `-PgameTests=word,word` runs only the tests whose name or batch contains one of the words, which turns a three-minute suite into a run of under a minute. For example: `gradlew.bat --offline --project-cache-dir .gradle/copper-tests -Pdemo -PcopperTests -PgameTests=arena,hydraulicplans runGameTestServer`.
 
 Tests that drive a menu directly must set `player.containerMenu = menu`. Since December 14 the Project Table ignores clicks from a player who does not have it open. An open Project Table relearns its viewer's fabrication knowledge once per server tick. A test that records a lesson and crafts in the same tick sees the old plan, so wait one tick between them.
+
+## December 28, 2026 · Ocean World seabed
+
+Ocean World and the Hub’s ocean home already had the Deep Ocean biome. New chunks now get rolling sand, gravel and stone beds with kelp and seagrass. The original preset layers still identify the world, and the general feature switch stays off so the home world keeps its existing ore and structure rules.
+
+On Coppermine 0.41.0, the first village checks the entire construction area for changed blocks. The ocean generator leaves the required water clear, including room for kelp to grow. Home previews compare each destination chunk against the original flat layers or the seeded seabed. A changed block can still prevent a preview. The [world guide](../world-starts.md) explains where to find the new terrain.

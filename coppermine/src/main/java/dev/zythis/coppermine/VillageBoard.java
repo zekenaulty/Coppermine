@@ -149,6 +149,7 @@ final class VillageBoard {
             : !industryProject.isEmpty() && VillageIndustry.contract(industryProject.getString("Plan")) != null
                 ? VillageIndustry.contract(industryProject.getString("Plan")).plan().title() : "";
         if (busy.isEmpty() && ledger.contains(Blueprints.PERSONAL)) busy = "personal build";
+        if (busy.isEmpty() && ledger.contains(MillUpgrade.KEY)) busy = "workshop upgrade";
         if (busy.isEmpty() && !pending.isEmpty()) busy = "accepted";
         boolean canBuild = VillageCommissions.mayBuild(player);
 
