@@ -1,0 +1,22 @@
+{
+ "action": "b46803e1811f",
+ "game_time_after": 86965,
+ "game_time_before": 86963,
+ "image": "copper_mesh-first.png",
+ "screen": {
+  "present": false
+ },
+ "step": "frame",
+ "wall": "2026-12-29T08:42:44",
+ "window": {
+  "active": true,
+  "fullscreen": false,
+  "gui_height": 340,
+  "gui_scale": 2.0,
+  "gui_width": 540,
+  "height": 680,
+  "screen_height": 680,
+  "screen_width": 1080,
+  "width": 1080
+ }
+}

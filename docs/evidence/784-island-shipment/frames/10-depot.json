@@ -1,0 +1,26 @@
+{
+ "action": "8f2a45b4c056",
+ "game_time_after": 59827,
+ "game_time_before": 59821,
+ "image": "10-depot.png",
+ "screen": {
+  "class": "dev.zythis.coppermine.client.VillageBoardScreen",
+  "height": 340,
+  "present": true,
+  "title": "Village Noticeboard",
+  "width": 540
+ },
+ "step": "frame",
+ "wall": "2026-12-29T08:20:06",
+ "window": {
+  "active": true,
+  "fullscreen": false,
+  "gui_height": 340,
+  "gui_scale": 2.0,
+  "gui_width": 540,
+  "height": 680,
+  "screen_height": 680,
+  "screen_width": 1080,
+  "width": 1080
+ }
+}
