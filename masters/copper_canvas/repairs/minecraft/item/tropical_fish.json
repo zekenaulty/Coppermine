@@ -1,0 +1,18 @@
+{
+  "editions": {
+    "16": "7e0c56a2dd149aff09e42c71785717cea47473e0c9ac8c51ffe5aaa75b3d2ed5",
+    "32": "030b14c616790ee19782360c007fe3909788aca439daf3ac40148c54488fbdd0",
+    "64": "e042ae3cdc8069c4809d72e47e05e32bcf1001809b89ba8674313b29a2b1d0c6"
+  },
+  "kind": "native_repair",
+  "layout": "repair-1",
+  "metadata": null,
+  "provider": "4a3e4a537d5ab774f35d13f573233b2750695d20434f513bf58411ba99699e03",
+  "resource": "copper_canvas:repairs/minecraft/item/tropical_fish",
+  "sha256": "8bc8f541966804557ee1e65e74df9d2733a3b9365e02be9033a08675cae15bd5",
+  "size": [
+    96,
+    64
+  ],
+  "target": "minecraft:item/tropical_fish"
+}

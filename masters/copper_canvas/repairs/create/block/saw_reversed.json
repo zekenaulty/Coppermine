@@ -1,0 +1,18 @@
+{
+  "editions": {
+    "16": "4e8d25a16ce64844fd209dced65b70eab4d78783cff73def8688f5e0d21af633",
+    "32": "115557b379e1828666af5fc49155cf280f61cf5d0306cc3dba3d2d5dbf9b2c6a",
+    "64": "ae79f53f917f90b2ca830a8c0cf01f472d74a5f7d43e409306b553ff092209c3"
+  },
+  "kind": "native_repair",
+  "layout": "repair-1",
+  "metadata": "11f424caedc78f9d71c69700b96142279540c87cfc7602915e9cc090aeb32548",
+  "provider": "16260a5d51a251b8eb544f5f32e6ceda8e0114bbf81ef35b34af9019749703af",
+  "resource": "copper_canvas:repairs/create/block/saw_reversed",
+  "sha256": "641a49e4629e3021082122886516d28e828ae6e6cdb1bfc5c20a60a9dea79e7c",
+  "size": [
+    96,
+    192
+  ],
+  "target": "create:block/saw_reversed"
+}

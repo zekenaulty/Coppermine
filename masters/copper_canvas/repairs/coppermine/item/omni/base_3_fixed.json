@@ -1,0 +1,18 @@
+{
+  "editions": {
+    "16": "d017dcce05113e009c8bf0d05cc18d9f07e398c43ef4854b8497ce115ae53f2c",
+    "32": "fa509d700e7e131d1c918c8f7b8aae3ed4a648f46fbfcf290675fb5c53d11c4d",
+    "64": "d2f8d19c56df517dff48dfdd375927c4fa36e3a22bba99b34cc00f9bd625bca6"
+  },
+  "kind": "native_repair",
+  "layout": "repair-1",
+  "metadata": null,
+  "provider": "5585bf5137019ff0b740fb8a721dc576f04f560da138f2b4eaa525b275c34117",
+  "resource": "copper_canvas:repairs/coppermine/item/omni/base_3_fixed",
+  "sha256": "8820e4c70470ffd24875a89ccce49a6bf6d9fcec1af049d913c24d5b6a389d1f",
+  "size": [
+    96,
+    64
+  ],
+  "target": "coppermine:item/omni/base_3_fixed"
+}

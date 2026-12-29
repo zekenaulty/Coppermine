@@ -1,0 +1,18 @@
+{
+  "editions": {
+    "16": "8971d6f41c79471dc326ae421926e6abc253e7a298a4ea6c4b6ece37e84471a9",
+    "32": "89bd7fc0ea64c8f7ff90ac4d0e3f4704f5a594b858bec32ba2add89762e91466",
+    "64": "11aeec4f5c8f2c976acfe335c319b8f113877adcffca034364239ccc2e87069f"
+  },
+  "kind": "native_repair",
+  "layout": "repair-1",
+  "metadata": null,
+  "provider": "d80198aab62618c015e419ca10123a311a4a2bdac3a1803c275dece6c25f9ad9",
+  "resource": "copper_canvas:repairs/minecraft/item/crossbow_standby",
+  "sha256": "3a00d87933358b45e6a212b7a4229dc86bfea59714b22b5efe184f7ac807989b",
+  "size": [
+    96,
+    64
+  ],
+  "target": "minecraft:item/crossbow_standby"
+}

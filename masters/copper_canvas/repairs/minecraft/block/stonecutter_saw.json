@@ -1,0 +1,18 @@
+{
+  "editions": {
+    "16": "4d00ea64369137c55bb8ee2a51adf1508ac680e3a359d56c4b66f3514f36c0c4",
+    "32": "2bdcc1c7f32695232cfe692084440279d883a94543270122c8170d5ddcf82a8c",
+    "64": "5f8f323c38c6ff12d460e420b477d77a31865801991be9f50a5401219292801d"
+  },
+  "kind": "native_repair",
+  "layout": "repair-1",
+  "metadata": "11f424caedc78f9d71c69700b96142279540c87cfc7602915e9cc090aeb32548",
+  "provider": "5f9db9aeb0faada6e0a1b892bfd5ab8fc3ab98bc00c721f90910e18a29d75b06",
+  "resource": "copper_canvas:repairs/minecraft/block/stonecutter_saw",
+  "sha256": "42bc62d8ed35987339b4ea2035cd679928afb25725a4b764c48f1026656bd183",
+  "size": [
+    96,
+    192
+  ],
+  "target": "minecraft:block/stonecutter_saw"
+}

@@ -1,0 +1,18 @@
+{
+  "editions": {
+    "16": "b459ea25a705eba34904c3f81fa9f7d856a74619d9c611d7c7fe0114ca996ae8",
+    "32": "b289833812233f3189ad20059443113ae089ac4f492eab5dad34c7c211dcad62",
+    "64": "7d3be28b2cc85114186ffc9cb12550e3efec6f91b6a096c6d94e7e00f92eb5f8"
+  },
+  "kind": "native_repair",
+  "layout": "repair-1",
+  "metadata": null,
+  "provider": "08b81d2d86d0d132d6bafa09b4355ca10860c00900957c696d93c2e717ad09d2",
+  "resource": "copper_canvas:repairs/coppermine/item/flintlock/core_bronze",
+  "sha256": "1c793e48e5f227c1efffb31cf26008861100be297ac079d75de39506537eef4d",
+  "size": [
+    96,
+    64
+  ],
+  "target": "coppermine:item/flintlock/core_bronze"
+}

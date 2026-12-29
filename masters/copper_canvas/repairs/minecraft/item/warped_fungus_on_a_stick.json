@@ -1,0 +1,18 @@
+{
+  "editions": {
+    "16": "b4a97a05e231c9b6ceb2cfa604d7b6cee68fa7e36e2bf88bad495db04ac5eca1",
+    "32": "6394c8cdd870a30658ab233bb31925472d5f3629449fc36ab3fe8bb74195b337",
+    "64": "593eb02fd555400563f2d08d5b9d4adb8dfdcd1fe12ca482d684fc9ffe26f95f"
+  },
+  "kind": "native_repair",
+  "layout": "repair-1",
+  "metadata": null,
+  "provider": "d89de095c5d0ff3466030ac770583f4fc6739d451bae99b189f9ef44454fd013",
+  "resource": "copper_canvas:repairs/minecraft/item/warped_fungus_on_a_stick",
+  "sha256": "6e5b98d46aceb25755a0b2c06d966b15e95bc77b52234755976e8eec321f8c8a",
+  "size": [
+    96,
+    64
+  ],
+  "target": "minecraft:item/warped_fungus_on_a_stick"
+}

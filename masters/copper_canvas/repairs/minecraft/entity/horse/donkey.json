@@ -1,0 +1,18 @@
+{
+  "editions": {
+    "16": "58ce5ab16c753841fc6dfc4df7f7cc465be99578327b4dd062f1c41a83fa9b91",
+    "32": "6693a7732989decfe82cf6a785a62ccde7cf1207d6fa0c45472e60776c0c969b",
+    "64": "a713cf2bd0887b9687becbc307d7e95e7e5ad68c230a559bd0ce389de3c8944c"
+  },
+  "kind": "native_repair",
+  "layout": "repair-1",
+  "metadata": null,
+  "provider": "ac25979cab02ad1839113b97f41a98656fe8494e07c93d52eae7339bed2969ff",
+  "resource": "copper_canvas:repairs/minecraft/entity/horse/donkey",
+  "sha256": "cf08a1c5a15c7c9464a2d9ccb0663c4cdc215e7f5704cb851e68ecc91ef2bfc6",
+  "size": [
+    384,
+    256
+  ],
+  "target": "minecraft:entity/horse/donkey"
+}

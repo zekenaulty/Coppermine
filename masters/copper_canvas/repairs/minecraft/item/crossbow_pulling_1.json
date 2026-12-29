@@ -1,0 +1,18 @@
+{
+  "editions": {
+    "16": "4032dde80e62817467f5e179c7a5f659837745afe006363fea54e33f56041fd6",
+    "32": "d67f12fa515275062faba8acddc331cd7f4e1952d16b87a0726512c31e4526ce",
+    "64": "cfd0f1301c4f763d47b60d44f1bab409655976c1bb3eb750c0d3360c9627b3fd"
+  },
+  "kind": "native_repair",
+  "layout": "repair-1",
+  "metadata": null,
+  "provider": "bb88f1f5ccd125106421fc7085dba231c4621866074a0a00a33eab296bf32956",
+  "resource": "copper_canvas:repairs/minecraft/item/crossbow_pulling_1",
+  "sha256": "7c7bed4ba9e63fe0b13c6106cf9e5cf76a41ad7e7a5f4927a96514fa37076cef",
+  "size": [
+    96,
+    64
+  ],
+  "target": "minecraft:item/crossbow_pulling_1"
+}

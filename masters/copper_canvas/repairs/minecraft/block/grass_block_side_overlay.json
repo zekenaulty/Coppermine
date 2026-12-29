@@ -1,0 +1,18 @@
+{
+  "editions": {
+    "16": "c03b33bbbb7d99b36c8d444529c9c0fe37e7e2e6b6b5de1a26609c2ebe5990c4",
+    "32": "e8cd199b0f5a4d6f21f8229a6b9499656394e228b87fda43f8b2903228423321",
+    "64": "e2b28c5ffa1dcabc325023e02d0fc39641e3670b515e8c43bda534177fa6bda8"
+  },
+  "kind": "native_repair",
+  "layout": "repair-1",
+  "metadata": null,
+  "provider": "43d98318407d9d122b83468cf183d18722e548c2144f9c2ffe2021b5c3e770e0",
+  "resource": "copper_canvas:repairs/minecraft/block/grass_block_side_overlay",
+  "sha256": "6ec3bce20a22233ba857758eba8babad7c79c27a5bd0558320f378eee7e0d936",
+  "size": [
+    96,
+    64
+  ],
+  "target": "minecraft:block/grass_block_side_overlay"
+}

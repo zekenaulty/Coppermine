@@ -1,0 +1,18 @@
+{
+  "editions": {
+    "16": "a52dca4e80443003c96e7deb8985b9f94168565a5824e2081301932157b0a849",
+    "32": "627a1bd46742d52ae387cce6763aaabbf22a78c62c7db7f9bd09c5e5eaab32c7",
+    "64": "023812aea22f7ed30c7b7f2c2cf5e8313dea9e56635d66c5dc4dad2a0336fb59"
+  },
+  "kind": "native_repair",
+  "layout": "repair-1",
+  "metadata": null,
+  "provider": "4d3fe558ab63d5d04a13b072cc8143e45acfc2da88126b59ffa59b84bfa20710",
+  "resource": "copper_canvas:repairs/minecraft/item/cherry_door",
+  "sha256": "78c72760a9210f7da342913779ef74bff1908b34cd63ff6b5f12b31c466ba638",
+  "size": [
+    96,
+    64
+  ],
+  "target": "minecraft:item/cherry_door"
+}

@@ -1,0 +1,18 @@
+{
+  "editions": {
+    "16": "8f60f662e5a9e24afb9ffe79d1bc21dfc5345796584aaddfe516d92e604953b4",
+    "32": "20611b2d61a3bda5fcc20d40268d8978d3a86a82624c8e0edd454721ec65bdc3",
+    "64": "c8ea70aeae2ed82d35d97f0b812b542e57e76bb330aa60e08467f203c22719a6"
+  },
+  "kind": "native_repair",
+  "layout": "repair-1",
+  "metadata": null,
+  "provider": "047c520b46fa3c6dfcdac68a140ce4fc4fde01f56beb44efa2fb631dabc08cc8",
+  "resource": "copper_canvas:repairs/minecraft/entity/horse/horse_creamy",
+  "sha256": "d38b9eb9757fc0756c1252ac2d4a2eecdd421799d121598c530ab062cbbf90dc",
+  "size": [
+    384,
+    256
+  ],
+  "target": "minecraft:entity/horse/horse_creamy"
+}

@@ -1,0 +1,18 @@
+{
+  "editions": {
+    "16": "805c4d07112d0e2de880a244adefe9b606b3fa4944b14fdffcced6f0b4483f7a",
+    "32": "570f7926f0050e063246e8269615b9c1a84f692ff79dad88a66f4afe6547380a",
+    "64": "842c68a0607dbbfd2f2d6a972f9327ccf6d789bb739fc3deb3ad942bcdc9099f"
+  },
+  "kind": "native_repair",
+  "layout": "repair-1",
+  "metadata": null,
+  "provider": "97733a0c679e40617e83bf09046d5a603f2177f44f141c6d5b2d9323a4a69391",
+  "resource": "copper_canvas:repairs/minecraft/item/jungle_door",
+  "sha256": "932190d65c1589205e6080529aa3520ca42a6ab3cd9957482476db0e38017916",
+  "size": [
+    96,
+    64
+  ],
+  "target": "minecraft:item/jungle_door"
+}

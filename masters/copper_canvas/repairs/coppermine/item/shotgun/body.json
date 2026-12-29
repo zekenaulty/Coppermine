@@ -1,0 +1,18 @@
+{
+  "editions": {
+    "16": "58c63fa3c846236662ed928801225e7ee190e55bf3d75524ef7c927221d07b8e",
+    "32": "e99471b4e2040afd2e448d61d9fa314db8ffa40522c1376bbfdf4bc2480921b6",
+    "64": "ba5dc906e7c4d85b05cf0b0398add8cbb9e67399caeb0554d1a6c871801783ee"
+  },
+  "kind": "native_repair",
+  "layout": "repair-1",
+  "metadata": null,
+  "provider": "525527a1f63446e6b7aaa8a64eaa1748dfc8a0248300144861f864dbf5f8b2b7",
+  "resource": "copper_canvas:repairs/coppermine/item/shotgun/body",
+  "sha256": "9f601e1fbf4605130b2e38de4e83b64d6e4b706996c111cebf871e1f9b23223b",
+  "size": [
+    192,
+    128
+  ],
+  "target": "coppermine:item/shotgun/body"
+}

@@ -1,0 +1,18 @@
+{
+  "editions": {
+    "16": "742546142a92469fc2205e2fffaa702fc40749a9f73dc3a9e52a5a3ebfa03058",
+    "32": "900a1ca9395aa5a463b57f9101ee534f20d69a1e49ca919897fcd1dff33f72ee",
+    "64": "ff5e18ce0beb63cfbb2b2902608bc4ba084c93b8094cdf3cd0f3aedaf228e377"
+  },
+  "kind": "native_repair",
+  "layout": "repair-1",
+  "metadata": null,
+  "provider": "ed7c4319a804af52cf6b05f10ca36748dca404a7a0aa950ce290f0590b60a6d7",
+  "resource": "copper_canvas:repairs/create/item/train_door",
+  "sha256": "637a343460abbfe58cfd42e4cb4dfd17b89cd7a8a7b9ad7422e475f3568455e7",
+  "size": [
+    96,
+    64
+  ],
+  "target": "create:item/train_door"
+}

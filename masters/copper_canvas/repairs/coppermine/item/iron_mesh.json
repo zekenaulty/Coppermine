@@ -1,0 +1,18 @@
+{
+  "editions": {
+    "16": "57d40c2572e880cfd9d0489a63e3637be73f1d7fd2daeda3d78657d1e9328608",
+    "32": "5f4b481426e069bf48501ff87be844e2b4433edb27bda14c3d608d68c160b87e",
+    "64": "b5bbbc2f844b7df45e459accddc8dba1bed1a599a12483a1648f2647d8d2b43f"
+  },
+  "kind": "native_repair",
+  "layout": "repair-1",
+  "metadata": null,
+  "provider": "484fa7f12d13ed788a8a0079d04851c65537538d4f84e657cd301f8d4100a6a9",
+  "resource": "copper_canvas:repairs/coppermine/item/iron_mesh",
+  "sha256": "2ca6b24087c742485c94199199d9e454a5d989bfe63893d67e15e120348d4fe7",
+  "size": [
+    96,
+    64
+  ],
+  "target": "coppermine:item/iron_mesh"
+}

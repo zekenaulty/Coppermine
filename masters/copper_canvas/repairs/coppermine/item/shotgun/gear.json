@@ -1,0 +1,18 @@
+{
+  "editions": {
+    "16": "7599d8dba8e875882cfee4774fbc52fcfd80e05c4d309c9844a2643ed70d1c29",
+    "32": "918bca31ab636d2462534c0c21ee08809038cddbb09b773ba1484079b933e714",
+    "64": "000d55f049608f5689abc2740537b4dd940d3f86e573e9f9886421e8af20087a"
+  },
+  "kind": "native_repair",
+  "layout": "repair-1",
+  "metadata": null,
+  "provider": "540b0fc23343569bccaf336df78dc96308d7789d2f702c5544cced164da59a4c",
+  "resource": "copper_canvas:repairs/coppermine/item/shotgun/gear",
+  "sha256": "7c595a903104655607af253383fe0540b4947ff36c36dd9ed4b443afc381deb4",
+  "size": [
+    192,
+    128
+  ],
+  "target": "coppermine:item/shotgun/gear"
+}

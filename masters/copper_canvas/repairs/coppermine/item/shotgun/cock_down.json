@@ -1,0 +1,18 @@
+{
+  "editions": {
+    "16": "b7c411bddb1d7fb0a3973ff5fb0e3b9e1183108ab496e70e207d7d5a80af2716",
+    "32": "0c1b8fd94bc1a12e3a4f4b2ebc5c432ec1202d7ae222c7d4dd02e6c1134154cc",
+    "64": "559ce57c1ccab7b2fdf2d27ac8f78d5d1f181d58d12ae050cba3473d6163f547"
+  },
+  "kind": "native_repair",
+  "layout": "repair-1",
+  "metadata": null,
+  "provider": "b1702f920d290f129cbb8b75c1d1a391e6b090f29c80c9643d595c6d667c2dfe",
+  "resource": "copper_canvas:repairs/coppermine/item/shotgun/cock_down",
+  "sha256": "13c3e0cbec9b5fcbd6365fa5541622d35ecf7346ccc892b69dd4e3c1528a492b",
+  "size": [
+    192,
+    128
+  ],
+  "target": "coppermine:item/shotgun/cock_down"
+}

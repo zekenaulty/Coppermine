@@ -1,0 +1,18 @@
+{
+  "editions": {
+    "16": "5b18a87073eeb3e8fba3924aaf6500ddc757c2d52b8db0cc0089894763582738",
+    "32": "eb55f85f9942963bc25cc9ee0e60ca11341546620b5558b0c80470ee0719e306",
+    "64": "2247eed102114120d731bcf5b0fa13d336a38141ad4b338884ed5c86aba7f51c"
+  },
+  "kind": "native_repair",
+  "layout": "repair-1",
+  "metadata": null,
+  "provider": "0a37374a19d468363a84e9496c45ab999c603e8bdf8daf3485964908a87d4725",
+  "resource": "copper_canvas:repairs/create/block/static_saw",
+  "sha256": "8318e3ec2cb437995bd22d5b120f6a122a9c2a01bf2437e3b5d8be1b1a20022d",
+  "size": [
+    96,
+    64
+  ],
+  "target": "create:block/static_saw"
+}

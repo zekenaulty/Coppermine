@@ -1,0 +1,18 @@
+{
+  "editions": {
+    "16": "da9315eb2dec0e48a126377491927aa311fc66a58ce6244a1cfeba4975996c0a",
+    "32": "d0634b3eefb9b944d2f33283842cf65d5591138c70c7eef2524e841a3614d2c1",
+    "64": "9b643003b51db36bd34600c748a71e0e092474332b6896bbe05f2b35ab780a1a"
+  },
+  "kind": "native_repair",
+  "layout": "repair-1",
+  "metadata": null,
+  "provider": "f4c642d2f12aa8ee7e7c9acbc1b197cf8209a91d9e69acdff1bba4b3193cd785",
+  "resource": "copper_canvas:repairs/minecraft/entity/fishing_hook",
+  "sha256": "e721086e636b149f82828e7a326d55b3532c268cf58e61739d02c5545d03ec0b",
+  "size": [
+    48,
+    32
+  ],
+  "target": "minecraft:entity/fishing_hook"
+}

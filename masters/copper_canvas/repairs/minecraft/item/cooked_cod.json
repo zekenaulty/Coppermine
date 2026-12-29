@@ -1,0 +1,18 @@
+{
+  "editions": {
+    "16": "dbe8d4daf309e8f5f961bdd220f183ff0df90e183354506ea04b85ebb161e5a7",
+    "32": "0cdbc508200c06cfc6581bda48f2b162adf5f00661cbbb8994ec92b7838249a9",
+    "64": "ae92abbcab99b7dfb6398f98eca474ad83c9586c558d25ac5dcd3861aafd5224"
+  },
+  "kind": "native_repair",
+  "layout": "repair-1",
+  "metadata": null,
+  "provider": "5c591167262e2b5bb05d84617be5db8adbceb246388e258c136ac7d46133a8cb",
+  "resource": "copper_canvas:repairs/minecraft/item/cooked_cod",
+  "sha256": "020681d36dc12a750b4847e731fbc849df85c93aa161ca3288b13f50cf220133",
+  "size": [
+    96,
+    64
+  ],
+  "target": "minecraft:item/cooked_cod"
+}

@@ -1,0 +1,18 @@
+{
+  "editions": {
+    "16": "d6967cab42e12791d6e519ffcc371bc902893b2ef9ba03381a7d80dfc79eddf0",
+    "32": "bb349ee5206a7dabae5a44688f6146b93eab3a79ed73fb880901f66078d713a9",
+    "64": "8e8e9164b5a00a34cb8e149d31e10fb3b3e02dd72395888c7f7b6adf618b3fed"
+  },
+  "kind": "native_repair",
+  "layout": "repair-1",
+  "metadata": null,
+  "provider": "503554123725458a5a3386b4b6751cad91f1f9393ad1031b214a9e5752f94ccf",
+  "resource": "copper_canvas:repairs/minecraft/item/fishing_rod_cast",
+  "sha256": "0e2a23b4ab730495d63d38236fb798685b960cd9707d46d10c29549b41dbe341",
+  "size": [
+    96,
+    64
+  ],
+  "target": "minecraft:item/fishing_rod_cast"
+}

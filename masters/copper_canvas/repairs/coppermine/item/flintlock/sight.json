@@ -1,0 +1,18 @@
+{
+  "editions": {
+    "16": "5b6230bfe35e5cdd9ac7b9cf7075c68061cfa21a252cf0439a4d84c071d6d200",
+    "32": "61a8db71883302da9cded7e5bb594d2d4258d0532c986ebb3ee91070f65bb5a8",
+    "64": "f040d1fb9ddd2835ff535a9703636020861cc8067656da31a921c1a1d20f0aee"
+  },
+  "kind": "native_repair",
+  "layout": "repair-1",
+  "metadata": null,
+  "provider": "fdc897788bc3616d1794f540ef811288dd19895cebfe0a9667a3d026de4be2b4",
+  "resource": "copper_canvas:repairs/coppermine/item/flintlock/sight",
+  "sha256": "213a42328c848d1a310bd8cd016469ca6585f3d3935ab9f0db463091d2c448a8",
+  "size": [
+    96,
+    64
+  ],
+  "target": "coppermine:item/flintlock/sight"
+}

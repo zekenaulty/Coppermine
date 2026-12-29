@@ -1,0 +1,18 @@
+{
+  "editions": {
+    "16": "38dd555643bdfb58c6c560f41b16d7a5c1d440aed9fb8628edf852f3f7dec4c1",
+    "32": "a0efa23db11b713169af973ca86a3a99656b52d7c934dffe258f9de591aca4c0",
+    "64": "77344fd7557c26c291886b2f927cd235bbac3c58848ced35a8d487fe1ef0a986"
+  },
+  "kind": "native_repair",
+  "layout": "repair-1",
+  "metadata": null,
+  "provider": "f33edfaadd4dfc05e885a84a1e38df2a222477847f404b97246511aca0550aa0",
+  "resource": "copper_canvas:repairs/minecraft/item/crossbow_arrow",
+  "sha256": "0c0858e7794e653c0853b19d4659269f703ca723589ea8e6d138bfe7937e601f",
+  "size": [
+    96,
+    64
+  ],
+  "target": "minecraft:item/crossbow_arrow"
+}

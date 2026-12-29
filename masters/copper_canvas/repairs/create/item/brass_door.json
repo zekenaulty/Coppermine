@@ -1,0 +1,18 @@
+{
+  "editions": {
+    "16": "b17ff0549e7aaf1b3964d163a6005c9f9c8d6c4d5e7bf10da00e9a1e1a5be2ad",
+    "32": "c37fe8af64430cdc935fb97f2e8053d4fbc3f6631fb6c5059d6bb32b0e8e2112",
+    "64": "5bb1f2d891035e3844bb225ebfa0b504c299080140ecba2fb765c1327929dfd6"
+  },
+  "kind": "native_repair",
+  "layout": "repair-1",
+  "metadata": null,
+  "provider": "5abe86cc06e82817bd6180bc0a009e65258287a0ffb7fe05b8a1cfed1b1f67ce",
+  "resource": "copper_canvas:repairs/create/item/brass_door",
+  "sha256": "971d8768b7c80ebc8cf75e07b8efcf220786cc3689a0a0001f3670e5e2aa8844",
+  "size": [
+    96,
+    64
+  ],
+  "target": "create:item/brass_door"
+}

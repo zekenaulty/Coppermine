@@ -1,0 +1,18 @@
+{
+  "editions": {
+    "16": "9caa7b212141ba86f7db8f9c259078978bc8b92231215dbd66d29c6c827b5887",
+    "32": "eb24c7357e37f19b7a1b25949ede10caa26ce330c3bffa30150a5d4a739a65a5",
+    "64": "5e210a63173f6321cdc48d33e3ded9ee2e816fe7596b2c789195401c7d0a6140"
+  },
+  "kind": "native_repair",
+  "layout": "repair-1",
+  "metadata": null,
+  "provider": "e9c0bb6d63372b2fd60fd51c0888a8f94fa3b4c085c756143d12135ea7654bc0",
+  "resource": "copper_canvas:repairs/coppermine/item/flintlock/loader",
+  "sha256": "cd905a0628c958be8cd6e4bd34f7a0e30e107486fcb7f4ca1e4ec67f4101805f",
+  "size": [
+    96,
+    64
+  ],
+  "target": "coppermine:item/flintlock/loader"
+}

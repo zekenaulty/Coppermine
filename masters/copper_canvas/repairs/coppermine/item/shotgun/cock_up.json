@@ -1,0 +1,18 @@
+{
+  "editions": {
+    "16": "8a25938295942173c56ed4ff865d0e0122c50e30b6530740a3ff81ee8b47e30f",
+    "32": "602df905992180091cfb5c4d7e3ffb38144d1e42e7676eba1f1c1b4cdf3b3fcc",
+    "64": "e0b30d8fcb6a5f91e31aaf134ec418f9451987ef355fd6e1d4241a620c075376"
+  },
+  "kind": "native_repair",
+  "layout": "repair-1",
+  "metadata": null,
+  "provider": "350e3a2f82a365fa63d6a3c946f9bb07fcfaa6081afccdea752cc1e3c3875006",
+  "resource": "copper_canvas:repairs/coppermine/item/shotgun/cock_up",
+  "sha256": "0a5ec332ce348692675f26eec9f4c32e86b047c01a0ec4bfd48b127f19ed0226",
+  "size": [
+    192,
+    128
+  ],
+  "target": "coppermine:item/shotgun/cock_up"
+}

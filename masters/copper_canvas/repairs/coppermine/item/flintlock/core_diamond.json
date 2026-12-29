@@ -1,0 +1,18 @@
+{
+  "editions": {
+    "16": "aa999aefd84059762178860ca3cf09aea6844fcda3e987d885a71b1885a5aa43",
+    "32": "08cf1e597a8f67f75f8b4d2c9cc541ce8dc9088df0521f3da05bcf3125df9791",
+    "64": "ba055dbabed36964f4ff716ec9148f4976dd43ec4f8708a60351531d3f6ab628"
+  },
+  "kind": "native_repair",
+  "layout": "repair-1",
+  "metadata": null,
+  "provider": "e8685342e27500bf21cfc87fd5c122e0ae2b72c5214a39ae3e82237a6c42c7a8",
+  "resource": "copper_canvas:repairs/coppermine/item/flintlock/core_diamond",
+  "sha256": "a38a16f8c4ffece13d774d4c8f5e385ae171ecb185954b2ce5093b40eecc44a3",
+  "size": [
+    96,
+    64
+  ],
+  "target": "coppermine:item/flintlock/core_diamond"
+}

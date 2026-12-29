@@ -1,0 +1,18 @@
+{
+  "editions": {
+    "16": "5da017c62c27dc2af2e1fc58448d33f47100533834ce684bb4966921f1fe542e",
+    "32": "cc7d84509ff881bad4334bfbadfbb2a897a42cee5b916251a1c830e3fab4ae30",
+    "64": "5b387157809ab3bed1ac49aba67a7370ae5a4afd6d9248735acc9edf3c70667e"
+  },
+  "kind": "native_repair",
+  "layout": "repair-1",
+  "metadata": null,
+  "provider": "b0c9fa32c04b577becdcd6b2b7f0be244342e8991ee288f88828cc0f79ae8752",
+  "resource": "copper_canvas:repairs/coppermine/item/flintlock/mastery_7",
+  "sha256": "520fd38556bcdc3721e23335daeeacf7914e98ae5a0b147b7c277c1f7574504e",
+  "size": [
+    96,
+    64
+  ],
+  "target": "coppermine:item/flintlock/mastery_7"
+}

@@ -1,0 +1,18 @@
+{
+  "editions": {
+    "16": "6bdc9bd32b40ebf6562d47e85a35d9c2608843e7a76d4a763883c2ff16dd4e59",
+    "32": "8da516124fec8f599e82c2a0a085ae2e941e9c1aa417441d33c6eaebfd453dcd",
+    "64": "62b1b114dee7b85db0065966d32e141b83aae5d1a993720ea376c73bff4770cc"
+  },
+  "kind": "native_repair",
+  "layout": "repair-1",
+  "metadata": null,
+  "provider": "9cf1db801e5581cac698f82b5cd060c2eb89464d85ffdfee75b8f865439f81ec",
+  "resource": "copper_canvas:repairs/minecraft/entity/horse/horse_chestnut",
+  "sha256": "c3db0d52c2cd5ff4630f72d75dffc7842b3d3a83d48ebaec9263c2fdc599e185",
+  "size": [
+    384,
+    256
+  ],
+  "target": "minecraft:entity/horse/horse_chestnut"
+}

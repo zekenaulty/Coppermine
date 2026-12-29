@@ -1,0 +1,18 @@
+{
+  "editions": {
+    "16": "59e77320d7eca50e29ad31ec35e18ea6a1345a0eaaa480d72b6f70793a0a0069",
+    "32": "e31bd954abb2517c7b4904734313355c9a5e49b45ca791bcc86f345e778577d6",
+    "64": "24608ab458c5202479d237f6daed35397de6e6f9ee830db39a18905cc1fa29c3"
+  },
+  "kind": "native_repair",
+  "layout": "repair-1",
+  "metadata": null,
+  "provider": "54c82c1291d63e65a87cbbfd4163c61106d92e98c1a4ad8a7e46b59f4c095595",
+  "resource": "copper_canvas:repairs/minecraft/entity/horse/horse_darkbrown",
+  "sha256": "5ee39cfa4d812413f4eb95d9c3125501ed2f9f221ccbadfa310db309bb69c89b",
+  "size": [
+    384,
+    256
+  ],
+  "target": "minecraft:entity/horse/horse_darkbrown"
+}

@@ -1,0 +1,18 @@
+{
+  "editions": {
+    "16": "55a705c79379303cdf50583544adfe42e315c41fbb1943e825cdeee68fde1c6e",
+    "32": "a37751778fe0c2b3754256b9b9a785e9da5e5c5aed10342399648628a18eeb42",
+    "64": "d99bf145a61e9a838701d044b979f697f3ef311fc512b2c344767e8ce051bee8"
+  },
+  "kind": "native_repair",
+  "layout": "repair-1",
+  "metadata": null,
+  "provider": "07ff8cc8729ebfd38130efaea7679b3b26f74661adb116b7679e16be66407eb6",
+  "resource": "copper_canvas:repairs/minecraft/block/sugar_cane",
+  "sha256": "8ff7c53a06535968f61759476e9e858b76f541f5a420954a99c31dbb9b852c87",
+  "size": [
+    96,
+    64
+  ],
+  "target": "minecraft:block/sugar_cane"
+}
