@@ -27,3 +27,13 @@ The pipeline at `45972d314e9044cdfe01f56d4139e3178c6ae653` reads [Snapshot 6](ht
 * The 32× and 64× ZIPs supply 33 of 61 GUI PNGs and the station theme. The shared station illustrations come from the mod. The 16× ZIP inherits the mod UI. Check the active Project Table renderer through StationUi and StationArt before painting any standalone background with a similar name.
 
 [Connected reload investigation and reproduction](font/README.md) · [Options comparison](font/options.png) · [Creative inventory](font/inventory.png) · [measurements](captures.json)
+
+[Optional cooked cod](cod/README.md) has separate in-game checks and stays outside the release.
+
+## Guarded 0033 client and fitted coats
+
+After the timed comparison on 0031, the guarded release client ran the local 64× 0033 pack through six ordinary F3+T reloads with another fresh player. All five areas retained the original bright-pixel counts. The glyph message rendered. The same run switched and rolled back one-item overlays at 64×, 16× and 32×. All 15 font applications including startup ended with an empty last-set cache, no traced worker font access and no closed glyph use. See the release case in [captures.json](captures.json).
+
+A second, uninstrumented run cold-started 16× at GUI scale 1. It checked the cod overlay and its rollback, then the three plain 0033 packs with a fitted saddle and corresponding bridle. The [front views](front.jpg) show three groups in 16×, 32× and 64× order. Each group contains chestnut, gray and donkey, bare above fitted. The [three-quarter views](angle.jpg) have the same coats across each row, with the three sizes top to bottom. The 16× front detail is softer, especially on the dark horse. The bridle pieces stay beside the muzzle. No new correction was applied.
+
+To repeat, use seed 50433, a cyan backdrop, fixed noon, night vision, three tame stationary adults facing north, horse variants 2 and 5 and a donkey. Set their positions to (3.5, −60, 10.5), (7.5, −60, 10.5) and (11.5, −60, 10.5). For each, stand at the same x and y with z 8.2 and camera yaw 0, pitch 4. Use the horse.saddle equipment slot and verify SaddleItem after fitting. Compare the matching [muzzle interiors](tack.json) with [tack.py](tack.py). All nine interior crops matched byte for byte between equipped and bare, while each full frame differed. The crop intentionally excludes the lateral cheek fittings. This covers stationary adults without riders. It does not establish every coat, horse armor, marking, pose or shader combination.

@@ -1,0 +1,92 @@
+{
+  "chestnut-16": {
+    "crop": [
+      582,
+      260,
+      698,
+      354
+    ],
+    "matching_interiors": true,
+    "sha256": "5e2219784294514d13945350e3bb58b0bba7007878bbadd62c8a170738147f01"
+  },
+  "gray-16": {
+    "crop": [
+      582,
+      260,
+      698,
+      354
+    ],
+    "matching_interiors": true,
+    "sha256": "8d7681e53149b99ba181410c8321f2197a823b0c7f27f0eadfcdfb627e076760"
+  },
+  "donkey-16": {
+    "crop": [
+      596,
+      442,
+      684,
+      509
+    ],
+    "matching_interiors": true,
+    "sha256": "6f440adc20a160099ba74515458aab505b623a5ff2beca7cfeb000d8ed7e250b"
+  },
+  "chestnut-32": {
+    "crop": [
+      582,
+      260,
+      698,
+      354
+    ],
+    "matching_interiors": true,
+    "sha256": "36ccc230f55413249bfa1a53c499afa700e0a599f7e1fc5c72862eea665c7a62"
+  },
+  "gray-32": {
+    "crop": [
+      582,
+      260,
+      698,
+      354
+    ],
+    "matching_interiors": true,
+    "sha256": "cd5c487908eaf0c87d07f4e9a4c93413c9d7c61d7759adb5e7ed9a04d90768fa"
+  },
+  "donkey-32": {
+    "crop": [
+      596,
+      442,
+      684,
+      509
+    ],
+    "matching_interiors": true,
+    "sha256": "de341677cc40762f6dc3d1924b48d48d0afdae6489c7c9d3724d54d450f9a5f5"
+  },
+  "chestnut-64": {
+    "crop": [
+      582,
+      260,
+      698,
+      354
+    ],
+    "matching_interiors": true,
+    "sha256": "43a5280d2a892c71776c34a226c4915eb10924950db3894ff61c1c83dc1f0273"
+  },
+  "gray-64": {
+    "crop": [
+      582,
+      260,
+      698,
+      354
+    ],
+    "matching_interiors": true,
+    "sha256": "d9a991bfe34821b21e9d690dbea8d67ff7e32b38202d9ae340ccb2e2c3d6b62f"
+  },
+  "donkey-64": {
+    "crop": [
+      596,
+      442,
+      684,
+      509
+    ],
+    "matching_interiors": true,
+    "sha256": "3f5c8ec96b18998bca17ec94810d93e15dcc6f7b9ad95a8d7cdb5887e1aec06b"
+  }
+}

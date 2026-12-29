@@ -262,5 +262,130 @@
         243
       ]
     }
+  },
+  {
+    "case": "release",
+    "loads": [
+      [
+        "Copper-and-Canvas-64x-0033.zip"
+      ],
+      [
+        "Copper-and-Canvas-64x-0033.zip"
+      ],
+      [
+        "Copper-and-Canvas-64x-0033.zip"
+      ],
+      [
+        "Copper-and-Canvas-64x-0033.zip"
+      ],
+      [
+        "Copper-and-Canvas-64x-0033.zip"
+      ],
+      [
+        "Copper-and-Canvas-64x-0033.zip"
+      ],
+      [
+        "Copper-and-Canvas-64x-0033.zip"
+      ],
+      [
+        "Copper-and-Canvas-64x-0033.zip",
+        "CC-Cooked-Cod-64x.zip"
+      ],
+      [
+        "Copper-and-Canvas-64x-0033.zip"
+      ],
+      [
+        "Copper-and-Canvas-16x-0033.zip"
+      ],
+      [
+        "Copper-and-Canvas-16x-0033.zip",
+        "CC-Cooked-Cod-16x.zip"
+      ],
+      [
+        "Copper-and-Canvas-16x-0033.zip"
+      ],
+      [
+        "Copper-and-Canvas-32x-0033.zip"
+      ],
+      [
+        "Copper-and-Canvas-32x-0033.zip",
+        "CC-Cooked-Cod-32x.zip"
+      ],
+      [
+        "Copper-and-Canvas-32x-0033.zip"
+      ]
+    ],
+    "observations": [
+      "apply cycle=1 thread=Render thread state=EMPTY set=0 key=- sets=7",
+      "apply cycle=2 thread=Render thread state=EMPTY set=0 key=- sets=7",
+      "apply cycle=3 thread=Render thread state=EMPTY set=0 key=- sets=7",
+      "apply cycle=4 thread=Render thread state=EMPTY set=0 key=- sets=7",
+      "apply cycle=5 thread=Render thread state=EMPTY set=0 key=- sets=7",
+      "apply cycle=6 thread=Render thread state=EMPTY set=0 key=- sets=7",
+      "apply cycle=7 thread=Render thread state=EMPTY set=0 key=- sets=7",
+      "apply cycle=8 thread=Render thread state=EMPTY set=0 key=- sets=7",
+      "apply cycle=9 thread=Render thread state=EMPTY set=0 key=- sets=7",
+      "apply cycle=10 thread=Render thread state=EMPTY set=0 key=- sets=7",
+      "apply cycle=11 thread=Render thread state=EMPTY set=0 key=- sets=7",
+      "apply cycle=12 thread=Render thread state=EMPTY set=0 key=- sets=7",
+      "apply cycle=13 thread=Render thread state=EMPTY set=0 key=- sets=7",
+      "apply cycle=14 thread=Render thread state=EMPTY set=0 key=- sets=7",
+      "apply cycle=15 thread=Render thread state=EMPTY set=0 key=- sets=7"
+    ],
+    "lookup_stacks": 0,
+    "writes_in_replacement": 0,
+    "ponder_frames": 0,
+    "upload_fault": false,
+    "menus": {
+      "release0-options": [
+        790,
+        678,
+        652,
+        395,
+        243
+      ],
+      "release1-options": [
+        790,
+        678,
+        652,
+        395,
+        243
+      ],
+      "release2-options": [
+        790,
+        678,
+        652,
+        395,
+        243
+      ],
+      "release3-options": [
+        790,
+        678,
+        652,
+        395,
+        243
+      ],
+      "release4-options": [
+        790,
+        678,
+        652,
+        395,
+        243
+      ],
+      "release5-options": [
+        790,
+        678,
+        652,
+        395,
+        243
+      ],
+      "release6-options": [
+        790,
+        678,
+        652,
+        395,
+        243
+      ]
+    }
   }
 ]

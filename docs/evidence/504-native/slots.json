@@ -1,0 +1,54 @@
+{
+  "16x": {
+    "scale": 2,
+    "changed_zero_based": [
+      0,
+      7
+    ],
+    "rollback_equal": true,
+    "sha256": {
+      "base16": "f505f3414bccd6f5ff9af74ccec5bf3bd9e684c7d9e82b364f5d048537cf07ee",
+      "roast16": "06cf336564fe3f7094ab2a10de79c4c06df44e928e0056a939734046be18a0ee",
+      "restored16": "f505f3414bccd6f5ff9af74ccec5bf3bd9e684c7d9e82b364f5d048537cf07ee"
+    }
+  },
+  "32x": {
+    "scale": 2,
+    "changed_zero_based": [
+      0,
+      7
+    ],
+    "rollback_equal": true,
+    "sha256": {
+      "base32": "166e1dd8272dbabb61600f7d6e5011688cb0ff3ce0c06acedcddee8deb9e2d5d",
+      "roast32": "4d552d9461cc234d0cc859eb8a710a2de15d19d0320a7c56e0d4451594c9205d",
+      "restored32": "166e1dd8272dbabb61600f7d6e5011688cb0ff3ce0c06acedcddee8deb9e2d5d"
+    }
+  },
+  "64x": {
+    "scale": 2,
+    "changed_zero_based": [
+      0,
+      7
+    ],
+    "rollback_equal": true,
+    "sha256": {
+      "release-base": "df20098211956120309609cce09ebaad83efb763d8f0100087a8d2131256c738",
+      "roast64": "322921ed97cdbad95d2a0e29956b5a04c4752baee057ce62a535cb021ef8ba2f",
+      "restored64": "df20098211956120309609cce09ebaad83efb763d8f0100087a8d2131256c738"
+    }
+  },
+  "16x-small": {
+    "scale": 1,
+    "changed_zero_based": [
+      0,
+      7
+    ],
+    "rollback_equal": true,
+    "sha256": {
+      "pocket-base": "7b8ff79435902f491b6f2b9f012d6fe88c68f68480e7b692a450cf7d9f76e12d",
+      "pocket-trial": "0303f388f766cb42464d966a063b285164d2e88c8c50799e4c5a4b3d8154b317",
+      "pocket-restored": "7b8ff79435902f491b6f2b9f012d6fe88c68f68480e7b692a450cf7d9f76e12d"
+    }
+  }
+}

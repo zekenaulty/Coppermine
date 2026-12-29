@@ -1,0 +1,80 @@
+{
+  "16": {
+    "old": {
+      "common": 63,
+      "union": 69,
+      "mean_rgb_diff": 19.43
+    },
+    "trial": {
+      "common": 60,
+      "union": 74,
+      "mean_rgb_diff": 66.29
+    },
+    "salmon": {
+      "common": 62,
+      "union": 89,
+      "mean_rgb_diff": 36.58
+    },
+    "parts": 1,
+    "box": [
+      1,
+      2,
+      15,
+      14
+    ],
+    "sha": "2be8175d4824a40fc246cc029f43b1f4a784c596934413c09c1e2ff237c3166f",
+    "pack": "dc05c217da722571cdb630f4096d406b7116fb2c8f795e64ad834dbc359855f5"
+  },
+  "32": {
+    "old": {
+      "common": 248,
+      "union": 286,
+      "mean_rgb_diff": 22.48
+    },
+    "trial": {
+      "common": 243,
+      "union": 295,
+      "mean_rgb_diff": 69.06
+    },
+    "salmon": {
+      "common": 242,
+      "union": 342,
+      "mean_rgb_diff": 43.02
+    },
+    "parts": 1,
+    "box": [
+      2,
+      4,
+      30,
+      29
+    ],
+    "sha": "91e69df8a41f139fb41fb9524a71d20ebccca09fd7a1ed2e3222b63969c72265",
+    "pack": "e1484bdf9332225016143d49586f2c9eef5078aa756972f98e7a093952595b26"
+  },
+  "64": {
+    "old": {
+      "common": 973,
+      "union": 1146,
+      "mean_rgb_diff": 27.77
+    },
+    "trial": {
+      "common": 946,
+      "union": 1204,
+      "mean_rgb_diff": 71.52
+    },
+    "salmon": {
+      "common": 966,
+      "union": 1362,
+      "mean_rgb_diff": 47.03
+    },
+    "parts": 1,
+    "box": [
+      3,
+      9,
+      61,
+      58
+    ],
+    "sha": "974d694311d05ae3aef6be22520d04fc46a693e71a310dc8f890a9cc40b4d219",
+    "pack": "ff1dc190e697068c5c6ec0a82fe7b7df8be4ca7175bbaea6e3376cd69227f02a"
+  }
+}
