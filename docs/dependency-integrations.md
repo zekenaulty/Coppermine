@@ -4,6 +4,10 @@
 
 This document is the maintained integration reference for **Create: Coppermine 0.41.0** (Minecraft Java **1.21.1**, NeoForge **21.1.268**). It records what connects where, which integrations are required or optional by side, which risks apply to saves and progression, and how to verify dependency changes. For the player-facing mod list, see [installed-mods.md](installed-mods.md). For persistence owners, including FTB team transitions and force-loading, see the [player reset investigation](player-reset-boundaries.md).
 
+## Create fan processing (#784)
+
+Create 6.0.10 reads the block tags `create:fan_transparent` and `create:fan_processing_catalysts/blasting` independently. The Sealed Blast Grate needs both. It is a solid block with no lava fluid. Leave Create in charge of the recipe and the Depot's existing Fanworks witness. On a Create update, check hot-air reach, direction with crouch-use, Depot top-face access, bucket return and the fan marks in `StarterDriveGameTests` and the generated forge in `VillageJobGameTests`. Hot air can still ignite entities. Keep the masonry stop and hood.
+
 ## Workbench recipe transfers (#773)
 
 With JEI 19.76.1.484, the optional client mixin `StationJeiPlan` intercepts execution in `BasicRecipeTransferHandler.transferRecipeInternal` at `requireCompleteSets`, after JEI builds the operations. Both Workbench handlers require complete sets. The client sends one `station_recipe` request and uses JEI's pending result when applicable. Client and server need matching Coppermine builds. The JEI-independent payload includes a menu ticket, recipe ID and component-bearing keys, capped at 64 moves and 30 KiB. An oversized plan stays local. The server derives its own slots, checks the live inputs, then calls the existing payment and stow transaction. A missing or unrecognized recipe fails closed.

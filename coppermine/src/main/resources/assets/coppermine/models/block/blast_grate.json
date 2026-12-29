@@ -1,0 +1,36 @@
+{
+  "parent": "minecraft:block/block",
+  "render_type": "minecraft:cutout_mipped",
+  "textures": {
+    "particle": "minecraft:block/cut_copper",
+    "grate": "minecraft:block/copper_grate",
+    "core": "minecraft:block/lava_still"
+  },
+  "elements": [
+    {
+      "from": [1, 1, 1],
+      "to": [15, 15, 15],
+      "shade": false,
+      "faces": {
+        "down":  { "texture": "#core", "cullface": "down" },
+        "up":    { "texture": "#core", "cullface": "up" },
+        "north": { "texture": "#core", "cullface": "north" },
+        "south": { "texture": "#core", "cullface": "south" },
+        "west":  { "texture": "#core", "cullface": "west" },
+        "east":  { "texture": "#core", "cullface": "east" }
+      }
+    },
+    {
+      "from": [0, 0, 0],
+      "to": [16, 16, 16],
+      "faces": {
+        "down":  { "texture": "#grate", "cullface": "down" },
+        "up":    { "texture": "#grate", "cullface": "up" },
+        "north": { "texture": "#grate", "cullface": "north" },
+        "south": { "texture": "#grate", "cullface": "south" },
+        "west":  { "texture": "#grate", "cullface": "west" },
+        "east":  { "texture": "#grate", "cullface": "east" }
+      }
+    }
+  ]
+}
