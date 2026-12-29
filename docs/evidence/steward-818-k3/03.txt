@@ -1,0 +1,6 @@
+After clicking “Queue 4 once · then pave”, before the first supply
+
+Live now says “Port once · path waits for 4”. The preview is still path 0, port 4. I still see 4 pavers left and assigned, port 0, repeat off, 64 protected, 0 free and 0 paid. The button says “Undo send · path first”. Its tooltip says I can cancel before pickup, nothing is reserved and after pickup I should use Recall at the courier. That last option is new to me. I'd check the Undo button and the Live line for whether I could still cancel here. An empty port on its own wouldn't tell me that if the courier is on the way.
+
+Prediction and requested first supply
+Leave the order in place and introduce four plain stone now. I expect the second table to get four bricks after delivery, the path to remain at four gaps, and the original table to end up with 64 protected bricks and no free ones. I expect the one-time send to clear so the next four can pave. Please show me the result at both jobs and the original table before supplying anything else.

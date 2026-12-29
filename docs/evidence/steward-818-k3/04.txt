@@ -1,0 +1,8 @@
+After the first supply
+
+I can see a long empty strip between rows of bricks and lanterns. The Trip screen says 4 pavers left, assigned. I see a stack of 4 brick blocks in Supplies at one table and 64 in the other, with no other stacks in either Supplies grid. Trip says Port 4 here, Repeat off, 64 protected, 0 free, 0 paid. So I take the table with 4 to be the second table, and the 64 to be the original table's protected stock. There is a small robot near the machines, but I didn't see the crafting, pickup or handoff itself.
+
+The outcome matches my prediction. I didn't change anything after queuing. Live now reads “Port supplied · path next”. The preview has gone back to path 4, port 0 by itself. I also see “Leave Deliver off until paved” where the undo option was. I assume the preview is for the next batch, so port 0 there makes sense even with 4 already in that table.
+
+Prediction and requested second supply
+Without changing any settings, introduce four more plain stone. I expect the open strip to fill with four pavers, zero left to lay. The second table should still have its four bricks and the original table should have its 64 protected bricks, no free ones left after paving. Please show me the path, both tables and Trip again after that batch.

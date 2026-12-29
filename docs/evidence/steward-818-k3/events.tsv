@@ -1,0 +1,48 @@
+utc	game_time_before	step	event	detail	frame_sha256
+2026-12-29T21:21:06+00:00	1688	00	frame	00.png	b28803e7348da3c546e081d44ada6649372ace2ab8919c4a2c23d2ae4517d8b3
+2026-12-29T21:22:02+00:00	2801	reader	mouse	click 370.5 211.0 button 0	-
+2026-12-29T21:22:03+00:00	2838	02	frame	02.png	8c43e5256fc13bb1925bf1f57d945d8163760d1dd4c3c73d5025a5cc283b46ba
+2026-12-29T21:22:26+00:00	3285	reader	mouse	click 320.0 239.0 button 0	-
+2026-12-29T21:22:27+00:00	3318	03	frame	03.png	8521e2ffb513021fd57dd693be6fc6ea851c0b23e5c9447cbd48edcca099f533
+2026-12-29T21:22:51+00:00	3788	operator	raw-key	key.keyboard.escape	-
+2026-12-29T21:23:12+00:00	4198	operator	command	tp @s 44.5 80 125.5 0 15	-
+2026-12-29T21:23:12+00:00	4207	operator	raw-key	key.keyboard.f1	-
+2026-12-29T21:23:13+00:00	4222	operator	command	data modify block 41 80 129 TableDrawerGroups append value {Slot:1,Type:{id:"minecraft:stone",count:1},Quantity:4}	-
+2026-12-29T21:23:21+00:00	4389	04a	frame	04a.png	0dc724f864c2b1ca0b0ec758e172bad01077c41fd7afc4339f9b4729507d2324
+2026-12-29T21:23:27+00:00	4516	operator	command	tp @s 28.5 85 130.5 0 54	-
+2026-12-29T21:23:28+00:00	4531	04b	frame	04b.png	447d58925f0753159cabc6b02c69b2ee3e536e98fcc9b47b77d4264829d88b52
+2026-12-29T21:23:29+00:00	4537	operator	raw-key	key.keyboard.f1	-
+2026-12-29T21:24:00+00:00	5157	operator	command	tp @s 47.5 80 126.5 0 20.5	-
+2026-12-29T21:24:00+00:00	5170	operator	key	key.use	-
+2026-12-29T21:24:01+00:00	5192	operator	mouse	move 90.0 183.0 button 0	-
+2026-12-29T21:24:02+00:00	5209	04c	frame	04c.png	e10b66939f736c7d11ef24d8b00789fa9512c0bf36da0248ac0c5b42d50fb1d4
+2026-12-29T21:24:03+00:00	5219	operator	raw-key	key.keyboard.escape	-
+2026-12-29T21:24:03+00:00	5233	operator	command	tp @s 41.5 80 126.5 0 20.5	-
+2026-12-29T21:24:04+00:00	5244	operator	key	key.use	-
+2026-12-29T21:24:05+00:00	5265	operator	mouse	move 90.0 183.0 button 0	-
+2026-12-29T21:24:06+00:00	5289	04d	frame	04d.png	5c98b3c734fc9893add6308a3860bb9904b62a7064e700cc2be1061058542ad7
+2026-12-29T21:24:07+00:00	5297	operator	mouse	click 385.0 49.0 button 0	-
+2026-12-29T21:24:08+00:00	5325	observer	mouse	click 355.0 85.0 button 0	-
+2026-12-29T21:24:09+00:00	5351	operator	mouse	move 90.0 183.0 button 0	-
+2026-12-29T21:24:10+00:00	5379	04e	frame	04e.png	202d8e78a6833ad1f2a50197b66946d0ddf15bd0ce73cf08894348606a57add3
+2026-12-29T21:26:49+00:00	8549	operator	raw-key	key.keyboard.escape	-
+2026-12-29T21:27:11+00:00	8989	operator	command	tp @s 44.5 80 125.5 0 15	-
+2026-12-29T21:27:11+00:00	8999	operator	raw-key	key.keyboard.f1	-
+2026-12-29T21:27:12+00:00	9013	operator	command	data modify block 41 80 129 TableDrawerGroups append value {Slot:1,Type:{id:"minecraft:stone",count:1},Quantity:4}	-
+2026-12-29T21:27:21+00:00	9190	05a	frame	05a.png	58a2111d95adc5831a43c0a97af1c87c4ae9dea1ee23d5d287613f7b437ee2f0
+2026-12-29T21:27:28+00:00	9326	operator	command	tp @s 28.5 85 130.5 0 54	-
+2026-12-29T21:27:28+00:00	9342	05b	frame	05b.png	a4be9bc8fa4520e4cff8155f60f366df99acd5ddcc066587f440c864de51cba1
+2026-12-29T21:27:29+00:00	9348	operator	raw-key	key.keyboard.f1	-
+2026-12-29T21:28:00+00:00	9970	operator	command	tp @s 47.5 80 126.5 0 20.5	-
+2026-12-29T21:28:01+00:00	9984	operator	key	key.use	-
+2026-12-29T21:28:02+00:00	10016	operator	mouse	move 90.0 183.0 button 0	-
+2026-12-29T21:28:03+00:00	10035	05c	frame	05c.png	41afbcca086bb0dcf760afcf91bc79ebbc99a51a7ff846d7cd549935241f4821
+2026-12-29T21:28:04+00:00	10048	operator	raw-key	key.keyboard.escape	-
+2026-12-29T21:28:05+00:00	10060	operator	command	tp @s 41.5 80 126.5 0 20.5	-
+2026-12-29T21:28:05+00:00	10074	operator	key	key.use	-
+2026-12-29T21:28:07+00:00	10100	operator	mouse	move 90.0 183.0 button 0	-
+2026-12-29T21:28:07+00:00	10123	05d	frame	05d.png	4fef2b0460aacf64149e83e47994c95085aa7a9a17aa5648111bfc37bc440337
+2026-12-29T21:28:09+00:00	10143	operator	mouse	click 385.0 49.0 button 0	-
+2026-12-29T21:28:11+00:00	10187	observer	mouse	click 355.0 85.0 button 0	-
+2026-12-29T21:28:12+00:00	10212	operator	mouse	move 90.0 183.0 button 0	-
+2026-12-29T21:28:13+00:00	10229	05e	frame	05e.png	39643a658f88390bd883c5025ac0aee2cd666613e6586c0657ad8b2dbadab46a

@@ -1,0 +1,7 @@
+After the second supply, with no further changes to the workshop
+
+I can see a continuous brick surface between the lanterns where the open strip was. Both tables still show the same stacks in Supplies, 4 at the second table and 64 at the original table. Trip says “Port · 4 here · Deliver off”, 64 protected, 0 free and 0 paid.
+
+I infer that the second batch filled the four gaps and the send only happened once, just as I hoped. I didn't watch the blocks get placed. The path picture was the clearest evidence for me. I was surprised Trip still says “Short 4 · Add 4 free stone” and 64 / 68. Instead of seeing zero pavers left or a completion message, I see “Path · Anchor a personal Footpath la...” and “Compare at four open pavers”. I suspect the shortage refers to the stock target. I wouldn't add more stone on that evidence because the path looks finished and the second table already has its four.
+
+That finishes my trial. No more inputs requested.

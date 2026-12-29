@@ -1,0 +1,6 @@
+After my first click on “If I send first”, before any supply
+
+The preview flipped to path 0 and port 4. Live still reads “Path first · port waits”. I see the same 4 pavers left, 0 at the port, 64 protected, 0 free and 0 paid. The tooltip says “Preview only, assuming four free bricks. Use the action below to change the live choice.” That's what I expected. I'd still predict the path gets all four if supplied right now, assuming the four plain stone get made into four free bricks.
+
+Next input requested
+Click “Queue 4 once · then pave” once and show me the result before adding stone. I expect Live to change to sending four to the port before paving, with no materials moved yet.
