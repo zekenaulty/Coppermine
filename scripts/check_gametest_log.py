@@ -10,7 +10,8 @@ import production_benchmark as benchmark
 # numbered shards. Review both floors when retiring, moving or making tests optional.
 # #613 isolates ten Foundry tests and one claim transfer. Preserve the earlier batch floors.
 # #285 adds the requester move and undo check in home_move_requester.
-MIN_REQUIRED = 2131
+# #786 and #796 add four ocean floor and four village spacing checks.
+MIN_REQUIRED = 2139
 BATCHES = json.loads((Path(__file__).parent / "fixtures/gametest_batches.json").read_text(encoding="utf-8"))
 BATCH = re.compile(r"Running test batch '([^']+)' \((\d+) tests\)\.\.\.")
 MARKERS = (

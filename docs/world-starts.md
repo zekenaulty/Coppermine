@@ -10,6 +10,8 @@ When you create a world, click **World Type** to choose a start. **Default** is 
 
 In Ocean World and the Hub’s ocean home, open water is 35–53 blocks deep. The top water block stays at Y 63. In an existing Coppermine world, sail beyond previously generated chunks to find the new seabed. Keep older Mycraft saves in their [original installation](coppermine-migration.md).
 
+New villages in Sky, Ocean, Stone, the Wilds and the ordinary Overworld aim for **40 chunks (640 blocks) between their edges**. The [village spacing setting](exploration-sites.md#village-spacing) controls the gap. Your starting village can still be close to home.
+
 In every type, the Nether and the End generate normally. For bearings, example villages and a repeatable expedition route, see [Survey sites and new terrain](exploration-sites.md).
 
 For a server, or a single-player world you may open to friends later, choose **Coppermine Hub (multiplayer)** instead. See [The hub](#the-hub).

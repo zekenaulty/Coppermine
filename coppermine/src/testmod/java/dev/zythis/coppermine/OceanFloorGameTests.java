@@ -47,7 +47,7 @@ public final class OceanFloorGameTests {
         return chunk;
     }
 
-    @GameTest(template="test_room",timeoutTicks=40)
+    @GameTest(template="test_room",batch="ocean_floor",timeoutTicks=40)
     public static void bothOceansGenerateTheSameLivingSeabed(GameTestHelper h) {
         var level = h.getLevel();
         var solo = ocean(level, false);
@@ -85,7 +85,7 @@ public final class OceanFloorGameTests {
         h.succeed();
     }
 
-    @GameTest(template="test_room",timeoutTicks=20)
+    @GameTest(template="test_room",batch="ocean_floor",timeoutTicks=20)
     public static void oceanPlantsLeaveRoomForLandfallAndFutureVillages(GameTestHelper h) {
         var level = h.getLevel().getServer().getLevel(HubContent.Home.OCEAN.dimension);
         h.assertTrue(level != null, "missing ocean home");
@@ -112,7 +112,7 @@ public final class OceanFloorGameTests {
         h.succeed();
     }
 
-    @GameTest(template="test_room",timeoutTicks=20)
+    @GameTest(template="test_room",batch="ocean_floor",timeoutTicks=20)
     public static void oceanPreviewAcceptsBothSeabedsButRefusesEdits(GameTestHelper h) {
         var level = h.getLevel();
         var generator = ocean(level, true);
@@ -132,7 +132,7 @@ public final class OceanFloorGameTests {
         h.succeed();
     }
 
-    @GameTest(template="test_room",timeoutTicks=20)
+    @GameTest(template="test_room",batch="ocean_floor",timeoutTicks=20)
     public static void legacyOceansRespectIslandAndDimensionLimits(GameTestHelper h) {
         var level = h.getLevel();
         var settings = ocean(level, false).settings();

@@ -22,7 +22,7 @@ import net.minecraft.world.phys.AABB;
 
 /** Native Wilds village discovery. These reads never request block chunks, place terrain or claim a home. */
 final class NearbyVanillaVillages {
-    static final int SEARCH_RADIUS = 2048;
+    private static final int BASE_RADIUS = 2048;
     static final int CANDIDATE_LIMIT = 25;
     private static final int REFERENCE_REACH = 8;
     // A piece in the eighth neighboring chunk can extend past that chunk's center.
@@ -35,16 +35,26 @@ final class NearbyVanillaVillages {
      * and must still inspect the resulting native start and living settlement before accepting one.
      */
     static List<ChunkPos> candidates(ServerLevel level, BlockPos anchor) {
+        // The search still returns at most 25 sites. Only the seed calculations range farther.
+        int radius = Math.max(BASE_RADIUS, 5 * (VillageSpacing.VILLAGE_SPAN + CopperlineConfig.villageGapChunks()) * 16);
+        return candidates(level, anchor, radius, false);
+    }
+
+    static List<ChunkPos> nearExistingHome(ServerLevel level, BlockPos anchor) {
+        return candidates(level, anchor, NearbyVillageLookup.RADIUS + START_MARGIN, true);
+    }
+
+    private static List<ChunkPos> candidates(ServerLevel level, BlockPos anchor, int radius, boolean includeSaved) {
         if (!level.structureManager().shouldGenerateStructures()) return List.of();
         var state = level.getChunkSource().getGeneratorState();
         var order = Comparator.<ChunkPos>comparingDouble(pos -> distance(anchor, pos.getMiddleBlockX(), pos.getMiddleBlockZ()))
             .thenComparingInt(pos -> pos.x).thenComparingInt(pos -> pos.z);
         var nearest = new TreeSet<>(order);
         var seen = new HashSet<RandomSpreadStructurePlacement>();
-        int minX = (int)Math.floorDiv((long)anchor.getX() - SEARCH_RADIUS, 16L);
-        int maxX = (int)Math.floorDiv((long)anchor.getX() + SEARCH_RADIUS, 16L);
-        int minZ = (int)Math.floorDiv((long)anchor.getZ() - SEARCH_RADIUS, 16L);
-        int maxZ = (int)Math.floorDiv((long)anchor.getZ() + SEARCH_RADIUS, 16L);
+        int minX = (int)Math.floorDiv((long)anchor.getX() - radius, 16L);
+        int maxX = (int)Math.floorDiv((long)anchor.getX() + radius, 16L);
+        int minZ = (int)Math.floorDiv((long)anchor.getZ() - radius, 16L);
+        int maxZ = (int)Math.floorDiv((long)anchor.getZ() + radius, 16L);
         for (var holder : state.possibleStructureSets()) {
             var set = holder.value();
             if (!(set.placement() instanceof RandomSpreadStructurePlacement placement)
@@ -59,8 +69,12 @@ final class NearbyVanillaVillages {
                     if (centerX < Integer.MIN_VALUE || centerX > Integer.MAX_VALUE
                             || centerZ < Integer.MIN_VALUE || centerZ > Integer.MAX_VALUE) continue;
                     var center = new BlockPos((int)centerX, anchor.getY(), (int)centerZ);
-                    if (!within(anchor, center, SEARCH_RADIUS) || !level.getWorldBorder().isWithinBounds(center)
-                            || !placement.isStructureChunk(state, origin.x, origin.z)) continue;
+                    if (!within(anchor, center, radius) || !level.getWorldBorder().isWithinBounds(center)) continue;
+                    // An inhabited start from before the gap changed can still serve an established home.
+                    if (!placement.isStructureChunk(state, origin.x, origin.z) && !(includeSaved && set.structures().stream()
+                        .anyMatch(entry -> entry.structure().is(StructureTags.VILLAGE) && level.structureManager()
+                            .checkStructurePresence(origin, entry.structure().value(), placement, false)
+                                == StructureCheckResult.START_PRESENT))) continue;
                     nearest.add(origin);
                     if (nearest.size() > CANDIDATE_LIMIT) nearest.pollLast();
                 }

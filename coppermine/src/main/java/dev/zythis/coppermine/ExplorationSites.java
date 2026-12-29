@@ -129,7 +129,7 @@ public final class ExplorationSites {
         return true;
     }
 
-    private static long priority(long seed, ChunkPos pos) {
+    static long priority(long seed, ChunkPos pos) {
         return net.minecraft.util.Mth.getSeed(pos.x ^ (int)(seed >>> 32), 0, pos.z ^ (int)seed);
     }
 
@@ -160,8 +160,11 @@ public final class ExplorationSites {
         var candidates = new ArrayList<Site>();
         var origin = new ChunkPos(from);
         int spacing = placement.spacing();
-        // Seven cells on each axis covers about 2 km. Probe saved start metadata in distance order.
-        for (int dz=-3; dz<=3; dz++) for (int dx=-3; dx<=3; dx++) {
+        // Widen only village bearings. Keep both the candidate count and the metadata probes bounded.
+        int gap = CopperlineConfig.villageGapChunks();
+        int radius = requested == Type.VILLAGE && gap > 0
+            ? Math.clamp(Math.ceilDiv(3 * (gap + VillageSpacing.CAVERN_SPAN), spacing), 3, 16) : 3;
+        for (int dz=-radius; dz<=radius; dz++) for (int dx=-radius; dx<=radius; dx++) {
             var chunk = placement.getPotentialStructureChunk(state.getLevelSeed(), origin.x+dx*spacing, origin.z+dz*spacing);
             var site = survey.describe(kind, level.getSeed(), chunk);
             if (site != null && site.type()==requested && level.getWorldBorder().isWithinBounds(site.center())
@@ -171,7 +174,7 @@ public final class ExplorationSites {
         for (var site : candidates) {
             var chunk = new ChunkPos(site.center());
             var presence = level.structureManager().checkStructurePresence(chunk, structure, placement, false);
-            if (bearingAvailable(presence, spaced(kind, level.getSeed(), chunk, placement))) return Optional.of(site.center());
+            if (bearingAvailable(presence, VillageSpacing.allowsSurvey(survey, site, level.getSeed(), chunk, placement, gap))) return Optional.of(site.center());
         }
         return Optional.empty();
     }
