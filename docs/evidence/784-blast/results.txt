@@ -1,0 +1,16 @@
+[02:39:57] [Server thread/INFO] [minecraft/GameTestRunner]: Running test batch 'blast_firing_safety:0' (1 tests)...
+[02:39:58] [Server thread/INFO] [minecraft/GameTestRunner]: Running test batch 'blast_firing:0' (11 tests)...
+[02:39:59] [Server thread/INFO] [de.zy.co.BlastHouseGameTests/]: BLAST TRIAL tier=1 additional={blast_grate=1, depot=1, encased_fan=1, hand_crank=1, oak_fence=12, spruce_slab=20, stone_brick_slab=1, stone_bricks=21}
+[02:39:59] [Server thread/INFO] [de.zy.co.BlastHouseGameTests/]: BLAST TRIAL tier=2 additional={cobblestone=8, cogwheel=2, gearbox=1, shaft=2, water=1, water_wheel=1}
+[02:39:59] [Server thread/INFO] [de.zy.co.BlastHouseGameTests/]: BLAST TRIAL tier=3 additional={barrel=2, deepslate_tile_stairs=12, deepslate_tiles=23, glass=6, polished_andesite=6, precision_funnel=2, red_nether_brick_stairs=4, red_nether_bricks=3, shroomlight=2, stone_bricks=2, waxed_copper_grate=2}
+[02:39:59] [Server thread/INFO] [de.zy.co.BlastHouseGameTests/]: BLAST TRIAL tier=4 additional={barrel=2, deepslate_tiles=8, glass=2, hopper=3, integrated_kiln=1, ladder=7, red_nether_bricks=5, shroomlight=2, stone_bricks=7}
+[02:39:59] [Server thread/INFO] [de.zy.co.BlastHouseGameTests/]: BLAST TRIAL tier=5 additional={advanced_compact_water_mill=1, barrel=1, deepslate_tiles=5, glass=3, hopper=1, hydraulic_washing_chamber=1, red_nether_bricks=3, stone_bricks=2}
+[02:39:59] [Server thread/INFO] [de.zy.co.SmelteryLineGameTests/]: SMELTERY TRIAL empty=25 prepacked=64 loose=20 delivered=66+2n heat=1600+100
+[02:39:59] [Server thread/INFO] [de.zy.co.SmelteryLineGameTests/]: SMELTERY TRIAL lock=12 cutoff=12 hood=20 heat=1600/1475/1400 delivered=8
+[02:39:59] [Server thread/INFO] [de.zy.co.SmelteryLineGameTests$1Trial/]: SMELTERY TRIAL packed=false loads=1 rpm=256 pickup=35/35 ticks=5/36 at_shop_finish=3 SU=2064/475136 charcoal=1 spent=875 left=725 refinery_heat=solar
+[02:39:59] [Server thread/INFO] [de.zy.co.SmelteryLineGameTests$1Trial/]: SMELTERY TRIAL packed=true loads=1 rpm=256 pickup=35/35 ticks=1/2 at_shop_finish=0 SU=2064/475136 charcoal=1 spent=875 left=725 refinery_heat=solar
+[02:39:59] [Server thread/INFO] [de.zy.co.SmelteryLineGameTests$1Trial/]: SMELTERY TRIAL packed=false loads=4 rpm=256 pickup=140/140 ticks=20/142 at_shop_finish=19 SU=2064/475136 charcoal=3 spent=3500 left=1300 refinery_heat=solar
+[02:40:02] [Server thread/INFO] [minecraft/GameTestRunner]: Running test batch 'workshop_tiers:0' (41 tests)...
+[02:40:09] [Server thread/INFO] [minecraft/GameTestServer]: ========= 53 GAME TESTS COMPLETE IN 12.02 s ======================
+[02:40:09] [Server thread/INFO] [minecraft/GameTestServer]: All 53 required tests passed :)
+BUILD SUCCESSFUL in 1m 23s
