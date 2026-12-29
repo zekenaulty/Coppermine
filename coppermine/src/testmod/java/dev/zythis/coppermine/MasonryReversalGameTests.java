@@ -34,7 +34,7 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 public final class MasonryReversalGameTests {
     private static final String BATCH = "masonry_reversal";
     private enum Choice { PAVE, SEND, HOLD }
-    private enum Change { NONE, WHILE_PAID, WHEN_FREE, BEFORE_REFILL }
+    private enum Change { NONE, WHILE_PAID, WHEN_FREE, BEFORE_REFILL, ONCE, UNDO }
 
     @GameTest(template = "works_lot", batch = BATCH, timeoutTicks = 1100)
     public static void paveAndRefill(GameTestHelper h) {
@@ -71,6 +71,16 @@ public final class MasonryReversalGameTests {
         new Street(h, "SendPave", Choice.SEND, Change.BEFORE_REFILL);
     }
 
+    @GameTest(template = "works_lot", batch = BATCH, timeoutTicks = 1100)
+    public static void oneTripThenPaveWithoutTouchingEitherWorker(GameTestHelper h) {
+        new Street(h, "Once", Choice.SEND, Change.ONCE);
+    }
+
+    @GameTest(template = "works_lot", batch = BATCH, timeoutTicks = 1100)
+    public static void undoOneTripWhileProducerIsPaid(GameTestHelper h) {
+        new Street(h, "Undo", Choice.PAVE, Change.UNDO);
+    }
+
     private record Reading(int stone, long home, int floor, long free, long pending, int cargo,
                            long receiver, int placed, GolemMobility.Phase phase) {}
 
@@ -91,6 +101,7 @@ public final class MasonryReversalGameTests {
         long start, orderId, settled = -1;
         int batch = 1, pickups, arrivals;
         boolean paid, stopped;
+        boolean usingOffer() { return change == Change.ONCE || change == Change.UNDO; }
         Reading last;
 
         Street(GameTestHelper h, String name, Choice initial, Change change) {
@@ -207,7 +218,15 @@ public final class MasonryReversalGameTests {
             var empty = new Reading(0, 64, 64, 0, 0, 0, 0, 0, GolemMobility.Phase.DOCKED);
             h.assertTrue(read().equals(empty), "different opening state");
             trace(empty);
-            controls(initial);
+            if (usingOffer()) {
+                request(false);
+                if (change == Change.UNDO) h.runAfterDelay(20, () -> {
+                    var before = read();
+                    h.assertTrue(before.pending == 4 && before.free == 0 && before.cargo == 0, "undo timing");
+                    request(true);
+                    h.assertTrue(read().equals(before), "undo changed paid work");
+                });
+            } else controls(initial);
             h.assertTrue(read().equals(empty), "choice moved stock");
             feed();
             trace(read());
@@ -215,6 +234,23 @@ public final class MasonryReversalGameTests {
                 h.runAfterDelay(20, () -> reverse(Choice.HOLD));
                 h.runAfterDelay(40, () -> reverse(first));
             }
+        }
+
+        void request(boolean cancel) {
+            var menu = new CoordinatorMenu(cancel ? 7 : 6, player.getInventory(), home.getBlockPos(), home);
+            player.containerMenu = menu;
+            h.assertTrue(menu.clickMenuButton(player, CoordinatorMenu.TRIP), "reopen Trip");
+            menu.broadcastChanges();
+            var view = menu.snapshot.getCompound("Trip");
+            long token = view.getLong("Choice");
+            h.assertTrue(token != 0 && view.getBoolean("PreferPort") == cancel, "missing action " + view);
+            var action = cancel ? CoordinatorMenu.Action.UNDO_SEND : CoordinatorMenu.Action.SEND_ONCE;
+            menu.apply(player, new CoordinatorMenu.Edit(menu.containerId, action, token, ItemStack.EMPTY, null, false, 0));
+            var after = menu.snapshot.getCompound("Trip");
+            player.containerMenu = player.inventoryMenu;
+            h.assertTrue(after.getBoolean("PreferPort") == !cancel && !drive.enabled()
+                    && !builder.isPausedByRedstone(), "wrong state " + after);
+            LogUtils.getLogger().info("K2_STREET {} t={} preferPort={} {}", name, h.getTick() - start, !cancel, read());
         }
 
         Choice opposite(Choice choice) {
@@ -325,7 +361,9 @@ public final class MasonryReversalGameTests {
                 });
             }
             // One of each if the player switched. Otherwise the finished path cannot spend twice.
-            boolean switched = batch == 2 && change == Change.BEFORE_REFILL;
+            if (usingOffer())
+                h.assertTrue(!drive.enabled() && !builder.isPausedByRedstone(), "ordinary controls changed");
+            boolean switched = batch == 2 && (change == Change.BEFORE_REFILL || change == Change.ONCE);
             int deliveries = switched ? 1 : first == Choice.SEND ? batch : 0;
             int paving = first == Choice.PAVE || switched ? 4 : 0;
             h.assertTrue(r.placed <= paving && r.receiver + r.cargo <= 4 * deliveries, "wrong winner " + r);
@@ -352,6 +390,7 @@ public final class MasonryReversalGameTests {
                     e -> e.getItem().is(STONE_BRICKS) || e.getItem().is(STONE)).isEmpty(), "loose stock");
             LogUtils.getLogger().info("K2_STREET {} t={} settled={} brake={} Deliver={} trips={} {} DU={}",
                     name, h.getTick() - start, batch, builder.isPausedByRedstone(), drive.enabled(), arrivals, r, drive.charge());
+            if (usingOffer()) h.assertTrue(home.coordinator().preference() == null, "choice survived settlement");
             if (batch == 1) {
                 batch++;
                 if (change == Change.BEFORE_REFILL) controls(opposite(first));

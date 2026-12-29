@@ -47,6 +47,8 @@ The fixture reads the four world blocks and verifies the rest of the print. It c
 
 ## Candidate comparison for Dispatch
 
+The integrated test file already includes all nine cases. The patch below reproduces the original experiment from its pinned baseline. See the [client comparison](../trip-818/README.md) for the barrel and signal lamp.
+
 The [agreed action](https://github.com/zekenaulty/Coppermine/issues/818#issuecomment-8196503485) offers the next four to the empty receiver once. On [Dispatch’s first candidate f3689fcf](https://github.com/zekenaulty/Coppermine/commit/f3689fcfc98e3561829bf488ff439d0ecc83dfaa), use the baseline fixture with [candidate.patch](candidate.patch). It adds two tests against the new server menu actions. Keep the extra tests separate until that menu exists.
 
 From a clean disposable checkout of the candidate, run these commands with the warmed cache. The expected patched Java blob is `d4a6d7cff55f5aea5546e3844a353ea2361591e6`.
@@ -75,7 +77,7 @@ bash gradlew --offline --project-cache-dir .gradle/copper-tests -Pcoppermine -Pc
 - **Undo** at tick 20 cleared the preference with four pending and zero spendable. The same production finished at 129. At 168 all four gaps had stone bricks. There was no trip. After the refill, 68 remained at home, four free.
 - With an empty receiver, the one-batch instruction saved the return to the two workers. It did not supply the missing stone. To get both results the player still needs eight stone in total and the settlement must keep ticking.
 
-### HUD-hidden client replay still to capture
+### Reproducing the client check
 
 For a client replay, hide the HUD with F1 and use the same viewpoint over the four holes before and after each load. Capture the walker approaching the second table. A Project Table’s outside does not show its contents. Keep the HUD hidden for the world view and pair the capture with a live drawer read. For a disposable server, these optional read-only console checks use the home table’s actual integer coordinates in place of X Y Z.
 
