@@ -176,6 +176,7 @@ record ConstructionJob(UUID owner, UUID copy, UUID assignment, BlockPos station,
         // once per kind of flexible fitting, never once per cell.
         var stock = new java.util.LinkedHashMap<Item, ItemStack>();
         if (table == null) return "Construction · reconnect the drawer";
+        if (body == null && ws == table && masonry) table.coordinator().beforePaving(player, this);
         if (body != null) {
             var load = trip.load();
             if (!load.isEmpty() && safe(load.getItem())) stock.put(load.getItem(), load);

@@ -1,0 +1,34 @@
+scene	tickFrom	tickTo	stone	homeBricks	reserveStacks	target	paused	deliver	dock	cargo	portBricks	x11to14	west	east	charge
+A-ready	11607	11609	0	64	1	68	0b	0b	DOCKED	no	0	____	Construction · 4 left · existing order for Stone Bricks · Artisan Golem · Stone Bricks · Supply 4 × Stone to workshop stock	Supply 4 × Stone to workshop stock	24000
+A-pause	11796	11797	0	64	1	68	1b	0b	DOCKED	no	0	____	Construction · 4 left · supply Stone or fit a fuel-only Integrated Kiln under the station	Choose an output from JEI	24000
+A-send	12041	12042	0	64	1	68	1b	0b	DOCKED	no	0	____	Construction · 4 left · supply Stone or fit a fuel-only Integrated Kiln under the station	Choose an output from JEI	24000
+25-A-pre	12079	12079	0	64	1	68	1b	0b	DOCKED	no	0	____	Construction · 4 left · supply Stone or fit a fuel-only Integrated Kiln under the station	Choose an output from JEI	24000
+25-A-fed	12214	12224	0	64	1	68	1b	0b	DOCKED	no	0	BBBB	Choose an output from JEI	Choose an output from JEI	24000
+A-wait	12254	12255	0	64	1	68	1b	0b	DOCKED	no	0	BBBB	Choose an output from JEI	Choose an output from JEI	24000
+26-A-end	12417	12427	0	64	1	68	1b	0b	DOCKED	no	0	BBBB	Choose an output from JEI	Choose an output from JEI	24000
+B-ready	11726	11728	0	64	1	68	0b	0b	DOCKED	no	0	____	Construction · 4 left · existing order for Stone Bricks · Artisan Golem · Stone Bricks · Supply 4 × Stone to workshop stock	Supply 4 × Stone to workshop stock	24000
+B-paper	11808	11809	0	64	1	68	0b	0b	DOCKED	no	0	____	Supply 4 × Stone to workshop stock	Choose an output from JEI	24000
+B-on	12105	12105	0	64	1	68	0b	1b	DOCKED	no	0	____	Supply 4 × Stone to workshop stock	Choose an output from JEI	24000
+30-B-pre	12183	12196	0	64	1	68	0b	1b	DOCKED	no	0	____	Supply 4 × Stone to workshop stock	Choose an output from JEI	24000
+30-B-fed	12337	12348	0	68	1	68	0b	1b	DOCKED	no	0	____	Choose an output from JEI	Choose an output from JEI	24000
+B-wait	12557	12557	0	64	1	68	0b	1b	DOCKED	no	4	____	Supply 4 × Stone to workshop stock	Choose an output from JEI	23762
+31-B-end	12763	12771	0	64	1	68	0b	1b	DOCKED	no	4	____	Supply 4 × Stone to workshop stock	Choose an output from JEI	23762
+C-ready	12227	12234	0	64	1	68	0b	0b	DOCKED	no	0	____	Construction · 4 left · existing order for Stone Bricks · Artisan Golem · Stone Bricks · Supply 4 × Stone to workshop stock	Supply 4 × Stone to workshop stock	24000
+C-before	12599	12607	0	64	1	68	0b	0b	DOCKED	no	0	____	Construction · 4 left · existing order for Stone Bricks · Artisan Golem · Stone Bricks · Supply 4 × Stone to workshop stock	Supply 4 × Stone to workshop stock	24000
+C-preview	12951	12952	0	64	1	68	0b	0b	DOCKED	no	0	____	Construction · 4 left · existing order for Stone Bricks · Artisan Golem · Stone Bricks · Supply 4 × Stone to workshop stock	Supply 4 × Stone to workshop stock	24000
+33-on	13066	13068	0	64	1	68	0b	0b	DOCKED	no	0	____	Construction · 4 left · existing order for Stone Bricks · Artisan Golem · Stone Bricks · Supply 4 × Stone to workshop stock	Supply 4 × Stone to workshop stock	24000
+34-undo	13225	13225	0	64	1	68	0b	0b	DOCKED	no	0	____	Construction · 4 left · existing order for Stone Bricks · Artisan Golem · Stone Bricks · Supply 4 × Stone to workshop stock	Supply 4 × Stone to workshop stock	24000
+35-again	13352	13354	0	64	1	68	0b	0b	DOCKED	no	0	____	Construction · 4 left · existing order for Stone Bricks · Artisan Golem · Stone Bricks · Supply 4 × Stone to workshop stock	Supply 4 × Stone to workshop stock	24000
+C-paused	13601	13604	0	64	1	68	1b	0b	DOCKED	no	0	____	Construction · 4 left · supply Stone or fit a fuel-only Integrated Kiln under the station	Choose an output from JEI	24000
+C-resumed	13979	13980	0	64	1	68	0b	0b	DOCKED	no	0	____	Construction · 4 left · existing order for Stone Bricks · Artisan Golem · Stone Bricks · Supply 4 × Stone to workshop stock	Supply 4 × Stone to workshop stock	24000
+39-final	14083	14083	0	64	1	68	0b	0b	DOCKED	no	0	____	Construction · 4 left · existing order for Stone Bricks · Artisan Golem · Stone Bricks · Supply 4 × Stone to workshop stock	Supply 4 × Stone to workshop stock	24000
+40-C-pre	14139	14153	0	64	1	68	0b	0b	DOCKED	no	0	____	Construction · 4 left · existing order for Stone Bricks · Artisan Golem · Stone Bricks · Supply 4 × Stone to workshop stock	Supply 4 × Stone to workshop stock	24000
+40-C-fed	14305	14308	0	64	1	68	0b	0b	OUTBOUND	yes	0	____	Construction · 4 left · existing order for Stone Bricks · Artisan Golem · Stone Bricks · Supply 4 × Stone to workshop stock	Supply 4 × Stone to workshop stock	23928
+C-after	14426	14432	0	64	1	68	0b	0b	DOCKED	no	4	____	Construction · 4 left · existing order for Stone Bricks · Artisan Golem · Stone Bricks · Supply 4 × Stone to workshop stock	Supply 4 × Stone to workshop stock	23762
+C-counts	14674	14676	0	64	1	68	0b	0b	DOCKED	no	4	____	Construction · 4 left · existing order for Stone Bricks · Artisan Golem · Stone Bricks · Supply 4 × Stone to workshop stock	Supply 4 × Stone to workshop stock	23762
+42-C-end	14846	14847	0	64	1	68	0b	0b	DOCKED	no	4	____	Construction · 4 left · existing order for Stone Bricks · Artisan Golem · Stone Bricks · Supply 4 × Stone to workshop stock	Supply 4 × Stone to workshop stock	23762
+43-C-pre	15027	15030	0	64	1	68	0b	0b	DOCKED	no	4	____	Construction · 4 left · existing order for Stone Bricks · Artisan Golem · Stone Bricks · Supply 4 × Stone to workshop stock	Supply 4 × Stone to workshop stock	23762
+43-C-fed	15181	15184	0	64	1	68	0b	0b	DOCKED	no	4	BBBB	Choose an output from JEI	Supply 4 × Stone to workshop stock	23762
+C-second	15297	15302	0	64	1	68	0b	0b	DOCKED	no	4	BBBB	Supply 4 × Stone to workshop stock	Choose an output from JEI	23762
+44-C-end	15453	15454	0	64	1	68	0b	0b	DOCKED	no	4	BBBB	Supply 4 × Stone to workshop stock	Choose an output from JEI	23762
+C-end	15457	15457	0	64	1	68	0b	0b	DOCKED	no	4	BBBB	Supply 4 × Stone to workshop stock	Choose an output from JEI	23762

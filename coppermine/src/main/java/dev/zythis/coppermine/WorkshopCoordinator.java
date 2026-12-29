@@ -66,6 +66,33 @@ public final class WorkshopCoordinator {
     private UUID stationId = UUID.randomUUID();
     private long nextId = 1;
     private int cursor;
+    private NextBatch preference;
+    private long choiceVersion;
+
+    NextBatch preference() { return preference; }
+    long choiceVersion() { return choiceVersion; }
+    Job standing(long id) {
+        int i = index(id);
+        return i < 0 || queue.get(i).paused ? null : queue.get(i).job;
+    }
+    void prefer(NextBatch next) {
+        preference = next;
+        choiceVersion++;
+        table.setChanged();
+    }
+    private void forget(long id) {
+        if (preference != null && preference.order() == id) prefer(null);
+    }
+    void checkBuilder(ServerLevel level) {
+        if (preference != null && level.getGameTime() % 20 == 0 && level.isLoaded(preference.builder())
+                && !preference.assigned(level)) prefer(null);
+    }
+    void beforePaving(net.minecraft.server.level.ServerPlayer player, ConstructionJob job) {
+        var next = preference;
+        if (next == null || !next.path().equals(job) || table.availableSupply(NextBatch.bricks()) == 0) return;
+        prefer(null);
+        if (!next.pickup(player, table)) Copperline.say(player, "Trip changed · normal paving resumes.");
+    }
     private Collection<RecipeHolder<?>> catalog;
     private final Map<ResourceLocation,Task> tasks=new HashMap<>();
     private record SupplyRequest(UUID worker, Job order, List<Ingredient> inputs, long expires) {}
@@ -201,6 +228,7 @@ public final class WorkshopCoordinator {
         if (i < 0) return false;
         Job job = validated(level,id,target,recipe,keep,qty,knowledge,queue.get(i).job.version+1,once,issuer);
         if (job == null) return false;
+        forget(id);
         queue.set(i,new Entry(job,queue.get(i).paused));
         reasons.remove(id);
         table.setChanged();
@@ -209,15 +237,17 @@ public final class WorkshopCoordinator {
     public boolean pause(long id, boolean paused) {
         int i = index(id);
         if (i < 0) return false;
+        if (paused) forget(id);
         queue.set(i,new Entry(queue.get(i).job,paused)); table.setChanged(); return true;
     }
     public boolean remove(long id) {
         int i = index(id);
         if (i < 0) return false;
+        forget(id);
         queue.remove(i); reasons.remove(id); table.setChanged(); return true;
     }
     boolean configured(){return !queue.isEmpty();}
-    void clear(){queue.clear();supplies.clear();reasons.clear();cursor=0;stationId=UUID.randomUUID();nextId=1;nextSupply=-1;}
+    void clear(){preference=null;choiceVersion++;queue.clear();supplies.clear();reasons.clear();cursor=0;stationId=UUID.randomUUID();nextId=1;nextSupply=-1;}
     void write(CompoundTag tag,HolderLookup.Provider regs) {
         if (nextId == 1 && queue.isEmpty()) return;
         var data = new CompoundTag(); var list = new ListTag();
@@ -226,12 +256,14 @@ public final class WorkshopCoordinator {
         }
         data.put("Orders",list); data.putUUID("Id",stationId);
         data.putLong("Next", nextId); data.putInt("Cursor",cursor);
+        if (preference != null) data.put("NextBatch", preference.save());
         tag.put("Coordinator",data);
     }
     void read(CompoundTag tag,HolderLookup.Provider regs) {
         clear();
         var data=tag.getCompound("Coordinator");
         if (!data.hasUUID("Id")) return;
+        if (data.contains("NextBatch")) preference = NextBatch.read(data.getCompound("NextBatch"));
         stationId=data.getUUID("Id"); nextId=Math.max(1,data.getLong("Next")); cursor=Math.max(0,data.getInt("Cursor"));
         for (var t:data.getList("Orders",Tag.TAG_COMPOUND)) {
             if (queue.size() >= LIMIT) break;

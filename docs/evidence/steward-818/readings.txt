@@ -1,0 +1,337 @@
+A0 2026-12-29 12:56:27
+data get block 41 80 129 TableDrawerGroups -> 41, 80, 129 has the following block data: [{Type: {count: 1, id: "minecraft:stone_bricks"}, Slot: 0, Quantity: 64}]
+data get block 47 80 129 TableDrawerGroups -> Found no elements matching TableDrawerGroups
+data get block 41 80 129 SupplyReserves -> 41, 80, 129 has the following block data: [{Item: {count: 1, id: "minecraft:stone_bricks"}, Stacks: 1}]
+data get block 42 80 129 Mobility.Enabled -> 42, 80, 129 has the following block data: 0b
+data get block 42 80 129 Mobility.Phase -> 42, 80, 129 has the following block data: "DOCKED"
+data get block 42 80 129 Mobility.Cargo -> Found no elements matching Mobility.Cargo
+data get block 42 80 129 Mobility.Fittings.Items[0].components."minecraft:custom_data".DriveCharge -> 42, 80, 129 has the following block data: 24000
+data get block 41 80 130 Batches -> 41, 80, 130 has the following block data: 0L
+execute if block 40 80 128 lever[powered=true] -> Test passed
+execute if block 26 80 134 stone_bricks -> Test failed
+execute if block 27 80 134 stone_bricks -> Test failed
+execute if block 28 80 134 stone_bricks -> Test failed
+execute if block 29 80 134 stone_bricks -> Test failed
+
+A1 2026-12-29 12:57:31
+data get block 41 80 129 TableDrawerGroups -> 41, 80, 129 has the following block data: [{Type: {count: 1, id: "minecraft:stone_bricks"}, Slot: 0, Quantity: 64}]
+data get block 47 80 129 TableDrawerGroups -> 47, 80, 129 has the following block data: [{Type: {count: 1, id: "minecraft:stone_bricks"}, Slot: 0, Quantity: 4}]
+data get block 41 80 129 SupplyReserves -> 41, 80, 129 has the following block data: [{Item: {count: 1, id: "minecraft:stone_bricks"}, Stacks: 1}]
+data get block 42 80 129 Mobility.Enabled -> 42, 80, 129 has the following block data: 1b
+data get block 42 80 129 Mobility.Phase -> 42, 80, 129 has the following block data: "DOCKED"
+data get block 42 80 129 Mobility.Cargo -> Found no elements matching Mobility.Cargo
+data get block 42 80 129 Mobility.Fittings.Items[0].components."minecraft:custom_data".DriveCharge -> 42, 80, 129 has the following block data: 23810
+data get block 41 80 130 Batches -> 41, 80, 130 has the following block data: 1L
+execute if block 40 80 128 lever[powered=true] -> Test passed
+execute if block 26 80 134 stone_bricks -> Test failed
+execute if block 27 80 134 stone_bricks -> Test failed
+execute if block 28 80 134 stone_bricks -> Test failed
+execute if block 29 80 134 stone_bricks -> Test failed
+
+A2 2026-12-29 12:58:11
+data get block 41 80 129 TableDrawerGroups -> 41, 80, 129 has the following block data: [{Type: {count: 1, id: "minecraft:stone_bricks"}, Slot: 0, Quantity: 64}]
+data get block 47 80 129 TableDrawerGroups -> 47, 80, 129 has the following block data: [{Type: {count: 1, id: "minecraft:stone_bricks"}, Slot: 0, Quantity: 8}]
+data get block 41 80 129 SupplyReserves -> 41, 80, 129 has the following block data: [{Item: {count: 1, id: "minecraft:stone_bricks"}, Stacks: 1}]
+data get block 42 80 129 Mobility.Enabled -> 42, 80, 129 has the following block data: 1b
+data get block 42 80 129 Mobility.Phase -> 42, 80, 129 has the following block data: "DOCKED"
+data get block 42 80 129 Mobility.Cargo -> Found no elements matching Mobility.Cargo
+data get block 42 80 129 Mobility.Fittings.Items[0].components."minecraft:custom_data".DriveCharge -> 42, 80, 129 has the following block data: 23620
+data get block 41 80 130 Batches -> 41, 80, 130 has the following block data: 2L
+execute if block 40 80 128 lever[powered=true] -> Test passed
+execute if block 26 80 134 stone_bricks -> Test failed
+execute if block 27 80 134 stone_bricks -> Test failed
+execute if block 28 80 134 stone_bricks -> Test failed
+execute if block 29 80 134 stone_bricks -> Test failed
+
+B0 2026-12-29 12:58:56
+data get block 41 80 129 TableDrawerGroups -> 41, 80, 129 has the following block data: [{Type: {count: 1, id: "minecraft:stone_bricks"}, Slot: 0, Quantity: 64}]
+data get block 47 80 129 TableDrawerGroups -> Found no elements matching TableDrawerGroups
+data get block 41 80 129 SupplyReserves -> 41, 80, 129 has the following block data: [{Item: {count: 1, id: "minecraft:stone_bricks"}, Stacks: 1}]
+data get block 42 80 129 Mobility.Enabled -> 42, 80, 129 has the following block data: 0b
+data get block 42 80 129 Mobility.Phase -> 42, 80, 129 has the following block data: "DOCKED"
+data get block 42 80 129 Mobility.Cargo -> Found no elements matching Mobility.Cargo
+data get block 42 80 129 Mobility.Fittings.Items[0].components."minecraft:custom_data".DriveCharge -> 42, 80, 129 has the following block data: 24000
+data get block 41 80 130 Batches -> 41, 80, 130 has the following block data: 2L
+execute if block 40 80 128 lever[powered=true] -> Test passed
+execute if block 26 80 134 stone_bricks -> Test failed
+execute if block 27 80 134 stone_bricks -> Test failed
+execute if block 28 80 134 stone_bricks -> Test failed
+execute if block 29 80 134 stone_bricks -> Test failed
+data get block 40 80 129 ConstructionJob.Masonry -> 40, 80, 129 has the following block data: 1b
+
+B1 2026-12-29 12:59:28
+data get block 41 80 129 TableDrawerGroups -> 41, 80, 129 has the following block data: [{Type: {count: 1, id: "minecraft:stone_bricks"}, Slot: 0, Quantity: 64}]
+data get block 47 80 129 TableDrawerGroups -> 47, 80, 129 has the following block data: [{Type: {count: 1, id: "minecraft:stone_bricks"}, Slot: 0, Quantity: 4}]
+data get block 41 80 129 SupplyReserves -> 41, 80, 129 has the following block data: [{Item: {count: 1, id: "minecraft:stone_bricks"}, Stacks: 1}]
+data get block 42 80 129 Mobility.Enabled -> 42, 80, 129 has the following block data: 1b
+data get block 42 80 129 Mobility.Phase -> 42, 80, 129 has the following block data: "DOCKED"
+data get block 42 80 129 Mobility.Cargo -> Found no elements matching Mobility.Cargo
+data get block 42 80 129 Mobility.Fittings.Items[0].components."minecraft:custom_data".DriveCharge -> 42, 80, 129 has the following block data: 23810
+data get block 41 80 130 Batches -> 41, 80, 130 has the following block data: 3L
+execute if block 40 80 128 lever[powered=true] -> Test passed
+execute if block 26 80 134 stone_bricks -> Test failed
+execute if block 27 80 134 stone_bricks -> Test failed
+execute if block 28 80 134 stone_bricks -> Test failed
+execute if block 29 80 134 stone_bricks -> Test failed
+
+B2 2026-12-29 13:00:14
+data get block 41 80 129 TableDrawerGroups -> 41, 80, 129 has the following block data: [{Type: {count: 1, id: "minecraft:stone_bricks"}, Slot: 0, Quantity: 64}]
+data get block 47 80 129 TableDrawerGroups -> 47, 80, 129 has the following block data: [{Type: {count: 1, id: "minecraft:stone_bricks"}, Slot: 0, Quantity: 4}]
+data get block 41 80 129 SupplyReserves -> 41, 80, 129 has the following block data: [{Item: {count: 1, id: "minecraft:stone_bricks"}, Stacks: 1}]
+data get block 42 80 129 Mobility.Enabled -> 42, 80, 129 has the following block data: 0b
+data get block 42 80 129 Mobility.Phase -> 42, 80, 129 has the following block data: "DOCKED"
+data get block 42 80 129 Mobility.Cargo -> Found no elements matching Mobility.Cargo
+data get block 42 80 129 Mobility.Fittings.Items[0].components."minecraft:custom_data".DriveCharge -> 42, 80, 129 has the following block data: 23810
+data get block 41 80 130 Batches -> 41, 80, 130 has the following block data: 4L
+execute if block 40 80 128 lever[powered=true] -> Test failed
+execute if block 26 80 134 stone_bricks -> Test passed
+execute if block 27 80 134 stone_bricks -> Test passed
+execute if block 28 80 134 stone_bricks -> Test passed
+execute if block 29 80 134 stone_bricks -> Test passed
+
+C-pre 2026-12-29 13:01:02
+data get block 41 80 129 TableDrawerGroups -> 41, 80, 129 has the following block data: [{Type: {count: 1, id: "minecraft:stone_bricks"}, Slot: 0, Quantity: 64}]
+data get block 47 80 129 TableDrawerGroups -> Found no elements matching TableDrawerGroups
+data get block 41 80 129 SupplyReserves -> 41, 80, 129 has the following block data: [{Item: {count: 1, id: "minecraft:stone_bricks"}, Stacks: 1}]
+data get block 42 80 129 Mobility.Enabled -> 42, 80, 129 has the following block data: 0b
+data get block 42 80 129 Mobility.Phase -> 42, 80, 129 has the following block data: "DOCKED"
+data get block 42 80 129 Mobility.Cargo -> Found no elements matching Mobility.Cargo
+data get block 42 80 129 Mobility.Fittings.Items[0].components."minecraft:custom_data".DriveCharge -> 42, 80, 129 has the following block data: 24000
+data get block 41 80 130 Batches -> 41, 80, 130 has the following block data: 4L
+execute if block 40 80 128 lever[powered=true] -> Test failed
+execute if block 26 80 134 stone_bricks -> Test failed
+execute if block 27 80 134 stone_bricks -> Test failed
+execute if block 28 80 134 stone_bricks -> Test failed
+execute if block 29 80 134 stone_bricks -> Test failed
+
+C1 2026-12-29 13:02:29
+data get block 41 80 129 TableDrawerGroups -> 41, 80, 129 has the following block data: [{Type: {count: 1, id: "minecraft:stone_bricks"}, Slot: 0, Quantity: 64}]
+data get block 47 80 129 TableDrawerGroups -> 47, 80, 129 has the following block data: [{Type: {count: 1, id: "minecraft:stone_bricks"}, Slot: 0, Quantity: 4}]
+data get block 41 80 129 SupplyReserves -> 41, 80, 129 has the following block data: [{Item: {count: 1, id: "minecraft:stone_bricks"}, Stacks: 1}]
+data get block 42 80 129 Mobility.Enabled -> 42, 80, 129 has the following block data: 1b
+data get block 42 80 129 Mobility.Phase -> 42, 80, 129 has the following block data: "DOCKED"
+data get block 42 80 129 Mobility.Cargo -> Found no elements matching Mobility.Cargo
+data get block 42 80 129 Mobility.Fittings.Items[0].components."minecraft:custom_data".DriveCharge -> 42, 80, 129 has the following block data: 23810
+data get block 41 80 130 Batches -> 41, 80, 130 has the following block data: 5L
+execute if block 40 80 128 lever[powered=true] -> Test passed
+execute if block 26 80 134 stone_bricks -> Test failed
+execute if block 27 80 134 stone_bricks -> Test failed
+execute if block 28 80 134 stone_bricks -> Test failed
+execute if block 29 80 134 stone_bricks -> Test failed
+
+C2 2026-12-29 13:03:17
+data get block 41 80 129 TableDrawerGroups -> 41, 80, 129 has the following block data: [{Type: {count: 1, id: "minecraft:stone_bricks"}, Slot: 0, Quantity: 64}]
+data get block 47 80 129 TableDrawerGroups -> 47, 80, 129 has the following block data: [{Type: {count: 1, id: "minecraft:stone_bricks"}, Slot: 0, Quantity: 4}]
+data get block 41 80 129 SupplyReserves -> 41, 80, 129 has the following block data: [{Item: {count: 1, id: "minecraft:stone_bricks"}, Stacks: 1}]
+data get block 42 80 129 Mobility.Enabled -> 42, 80, 129 has the following block data: 0b
+data get block 42 80 129 Mobility.Phase -> 42, 80, 129 has the following block data: "DOCKED"
+data get block 42 80 129 Mobility.Cargo -> Found no elements matching Mobility.Cargo
+data get block 42 80 129 Mobility.Fittings.Items[0].components."minecraft:custom_data".DriveCharge -> 42, 80, 129 has the following block data: 23810
+data get block 41 80 130 Batches -> 41, 80, 130 has the following block data: 6L
+execute if block 40 80 128 lever[powered=true] -> Test failed
+execute if block 26 80 134 stone_bricks -> Test passed
+execute if block 27 80 134 stone_bricks -> Test passed
+execute if block 28 80 134 stone_bricks -> Test passed
+execute if block 29 80 134 stone_bricks -> Test passed
+
+C3 2026-12-29 13:03:45
+data get block 41 80 129 TableDrawerGroups -> 41, 80, 129 has the following block data: [{Type: {count: 1, id: "minecraft:stone_bricks"}, Slot: 0, Quantity: 68}]
+data get block 47 80 129 TableDrawerGroups -> 47, 80, 129 has the following block data: [{Type: {count: 1, id: "minecraft:stone_bricks"}, Slot: 0, Quantity: 4}]
+data get block 41 80 129 SupplyReserves -> 41, 80, 129 has the following block data: [{Item: {count: 1, id: "minecraft:stone_bricks"}, Stacks: 1}]
+data get block 42 80 129 Mobility.Enabled -> 42, 80, 129 has the following block data: 0b
+data get block 42 80 129 Mobility.Phase -> 42, 80, 129 has the following block data: "DOCKED"
+data get block 42 80 129 Mobility.Cargo -> Found no elements matching Mobility.Cargo
+data get block 42 80 129 Mobility.Fittings.Items[0].components."minecraft:custom_data".DriveCharge -> 42, 80, 129 has the following block data: 23810
+data get block 41 80 130 Batches -> 41, 80, 130 has the following block data: 6L
+execute if block 40 80 128 lever[powered=true] -> Test failed
+execute if block 26 80 134 stone_bricks -> Test passed
+execute if block 27 80 134 stone_bricks -> Test passed
+execute if block 28 80 134 stone_bricks -> Test passed
+execute if block 29 80 134 stone_bricks -> Test passed
+
+C4 2026-12-29 13:05:30
+data get block 41 80 129 TableDrawerGroups -> 41, 80, 129 has the following block data: [{Type: {count: 1, id: "minecraft:stone_bricks"}, Slot: 0, Quantity: 68}]
+data get block 47 80 129 TableDrawerGroups -> 47, 80, 129 has the following block data: [{Type: {count: 1, id: "minecraft:stone_bricks"}, Slot: 0, Quantity: 4}]
+data get block 41 80 129 SupplyReserves -> 41, 80, 129 has the following block data: [{Item: {count: 1, id: "minecraft:stone_bricks"}, Stacks: 1}]
+data get block 42 80 129 Mobility.Enabled -> 42, 80, 129 has the following block data: 0b
+data get block 42 80 129 Mobility.Phase -> 42, 80, 129 has the following block data: "DOCKED"
+data get block 42 80 129 Mobility.Cargo -> Found no elements matching Mobility.Cargo
+data get block 42 80 129 Mobility.Fittings.Items[0].components."minecraft:custom_data".DriveCharge -> 42, 80, 129 has the following block data: 23810
+data get block 41 80 130 Batches -> 41, 80, 130 has the following block data: 6L
+execute if block 40 80 128 lever[powered=true] -> Test failed
+execute if block 26 80 134 stone_bricks -> Test passed
+execute if block 27 80 134 stone_bricks -> Test passed
+execute if block 28 80 134 stone_bricks -> Test passed
+execute if block 29 80 134 stone_bricks -> Test passed
+
+K0 2026-12-29 13:10:37
+data get block 41 80 129 TableDrawerGroups -> 41, 80, 129 has the following block data: [{Type: {count: 1, id: "minecraft:stone_bricks"}, Slot: 0, Quantity: 64}]
+data get block 47 80 129 TableDrawerGroups -> Found no elements matching TableDrawerGroups
+data get block 41 80 129 SupplyReserves -> 41, 80, 129 has the following block data: [{Item: {count: 1, id: "minecraft:stone_bricks"}, Stacks: 1}]
+data get block 42 80 129 Mobility.Enabled -> 42, 80, 129 has the following block data: 0b
+data get block 42 80 129 Mobility.Phase -> 42, 80, 129 has the following block data: "DOCKED"
+data get block 42 80 129 Mobility.Cargo -> Found no elements matching Mobility.Cargo
+data get block 42 80 129 Mobility.Fittings.Items[0].components."minecraft:custom_data".DriveCharge -> 42, 80, 129 has the following block data: 24000
+data get block 41 80 130 Batches -> 41, 80, 130 has the following block data: 0L
+execute if block 40 80 128 lever[powered=true] -> Test failed
+execute if block 26 80 134 stone_bricks -> Test failed
+execute if block 27 80 134 stone_bricks -> Test failed
+execute if block 28 80 134 stone_bricks -> Test failed
+execute if block 29 80 134 stone_bricks -> Test failed
+data get block 40 80 129 Batches -> 40, 80, 129 has the following block data: 0L
+
+K1 2026-12-29 13:11:38
+data get block 41 80 129 TableDrawerGroups -> 41, 80, 129 has the following block data: [{Type: {count: 1, id: "minecraft:stone_bricks"}, Slot: 0, Quantity: 64}]
+data get block 47 80 129 TableDrawerGroups -> 47, 80, 129 has the following block data: [{Type: {count: 1, id: "minecraft:stone_bricks"}, Slot: 0, Quantity: 4}]
+data get block 41 80 129 SupplyReserves -> 41, 80, 129 has the following block data: [{Item: {count: 1, id: "minecraft:stone_bricks"}, Stacks: 1}]
+data get block 42 80 129 Mobility.Enabled -> 42, 80, 129 has the following block data: 0b
+data get block 42 80 129 Mobility.Phase -> 42, 80, 129 has the following block data: "DOCKED"
+data get block 42 80 129 Mobility.Cargo -> Found no elements matching Mobility.Cargo
+data get block 42 80 129 Mobility.Fittings.Items[0].components."minecraft:custom_data".DriveCharge -> 42, 80, 129 has the following block data: 23810
+data get block 41 80 130 Batches -> 41, 80, 130 has the following block data: 1L
+execute if block 40 80 128 lever[powered=true] -> Test failed
+execute if block 26 80 134 stone_bricks -> Test failed
+execute if block 27 80 134 stone_bricks -> Test failed
+execute if block 28 80 134 stone_bricks -> Test failed
+execute if block 29 80 134 stone_bricks -> Test failed
+data get block 40 80 129 Batches -> 40, 80, 129 has the following block data: 0L
+execute if block 26 80 134 air -> Test passed
+execute if block 27 80 134 air -> Test passed
+execute if block 28 80 134 air -> Test passed
+execute if block 29 80 134 air -> Test passed
+
+K2 2026-12-29 13:12:20
+data get block 41 80 129 TableDrawerGroups -> 41, 80, 129 has the following block data: [{Type: {count: 1, id: "minecraft:stone_bricks"}, Slot: 0, Quantity: 64}]
+data get block 47 80 129 TableDrawerGroups -> 47, 80, 129 has the following block data: [{Type: {count: 1, id: "minecraft:stone_bricks"}, Slot: 0, Quantity: 4}]
+data get block 41 80 129 SupplyReserves -> 41, 80, 129 has the following block data: [{Item: {count: 1, id: "minecraft:stone_bricks"}, Stacks: 1}]
+data get block 42 80 129 Mobility.Enabled -> 42, 80, 129 has the following block data: 0b
+data get block 42 80 129 Mobility.Phase -> 42, 80, 129 has the following block data: "DOCKED"
+data get block 42 80 129 Mobility.Cargo -> Found no elements matching Mobility.Cargo
+data get block 42 80 129 Mobility.Fittings.Items[0].components."minecraft:custom_data".DriveCharge -> 42, 80, 129 has the following block data: 23810
+data get block 41 80 130 Batches -> 41, 80, 130 has the following block data: 2L
+execute if block 40 80 128 lever[powered=true] -> Test failed
+execute if block 26 80 134 stone_bricks -> Test passed
+execute if block 27 80 134 stone_bricks -> Test passed
+execute if block 28 80 134 stone_bricks -> Test passed
+execute if block 29 80 134 stone_bricks -> Test passed
+data get block 40 80 129 Batches -> 40, 80, 129 has the following block data: 0L
+
+K3 2026-12-29 13:12:48
+data get block 41 80 129 TableDrawerGroups -> 41, 80, 129 has the following block data: [{Type: {count: 1, id: "minecraft:stone_bricks"}, Slot: 0, Quantity: 68}]
+data get block 47 80 129 TableDrawerGroups -> 47, 80, 129 has the following block data: [{Type: {count: 1, id: "minecraft:stone_bricks"}, Slot: 0, Quantity: 4}]
+data get block 41 80 129 SupplyReserves -> 41, 80, 129 has the following block data: [{Item: {count: 1, id: "minecraft:stone_bricks"}, Stacks: 1}]
+data get block 42 80 129 Mobility.Enabled -> 42, 80, 129 has the following block data: 0b
+data get block 42 80 129 Mobility.Phase -> 42, 80, 129 has the following block data: "DOCKED"
+data get block 42 80 129 Mobility.Cargo -> Found no elements matching Mobility.Cargo
+data get block 42 80 129 Mobility.Fittings.Items[0].components."minecraft:custom_data".DriveCharge -> 42, 80, 129 has the following block data: 23810
+data get block 41 80 130 Batches -> 41, 80, 130 has the following block data: 2L
+execute if block 40 80 128 lever[powered=true] -> Test failed
+execute if block 26 80 134 stone_bricks -> Test passed
+execute if block 27 80 134 stone_bricks -> Test passed
+execute if block 28 80 134 stone_bricks -> Test passed
+execute if block 29 80 134 stone_bricks -> Test passed
+data get block 40 80 129 Batches -> 40, 80, 129 has the following block data: 1L
+
+U0 2026-12-29 13:13:56
+data get block 41 80 129 TableDrawerGroups -> 41, 80, 129 has the following block data: [{Type: {count: 1, id: "minecraft:stone_bricks"}, Slot: 0, Quantity: 64}]
+data get block 47 80 129 TableDrawerGroups -> Found no elements matching TableDrawerGroups
+data get block 41 80 129 SupplyReserves -> 41, 80, 129 has the following block data: [{Item: {count: 1, id: "minecraft:stone_bricks"}, Stacks: 1}]
+data get block 42 80 129 Mobility.Enabled -> 42, 80, 129 has the following block data: 0b
+data get block 42 80 129 Mobility.Phase -> 42, 80, 129 has the following block data: "DOCKED"
+data get block 42 80 129 Mobility.Cargo -> Found no elements matching Mobility.Cargo
+data get block 42 80 129 Mobility.Fittings.Items[0].components."minecraft:custom_data".DriveCharge -> 42, 80, 129 has the following block data: 24000
+data get block 41 80 130 Batches -> 41, 80, 130 has the following block data: 2L
+execute if block 40 80 128 lever[powered=true] -> Test failed
+execute if block 26 80 134 stone_bricks -> Test failed
+execute if block 27 80 134 stone_bricks -> Test failed
+execute if block 28 80 134 stone_bricks -> Test failed
+execute if block 29 80 134 stone_bricks -> Test failed
+data get block 40 80 129 Batches -> 40, 80, 129 has the following block data: 1L
+execute if block 26 80 134 air -> Test passed
+execute if block 27 80 134 air -> Test passed
+execute if block 28 80 134 air -> Test passed
+execute if block 29 80 134 air -> Test passed
+
+U1 2026-12-29 13:14:41
+data get block 41 80 129 TableDrawerGroups -> 41, 80, 129 has the following block data: [{Type: {count: 1, id: "minecraft:stone_bricks"}, Slot: 0, Quantity: 64}]
+data get block 47 80 129 TableDrawerGroups -> Found no elements matching TableDrawerGroups
+data get block 41 80 129 SupplyReserves -> 41, 80, 129 has the following block data: [{Item: {count: 1, id: "minecraft:stone_bricks"}, Stacks: 1}]
+data get block 42 80 129 Mobility.Enabled -> 42, 80, 129 has the following block data: 0b
+data get block 42 80 129 Mobility.Phase -> 42, 80, 129 has the following block data: "DOCKED"
+data get block 42 80 129 Mobility.Cargo -> Found no elements matching Mobility.Cargo
+data get block 42 80 129 Mobility.Fittings.Items[0].components."minecraft:custom_data".DriveCharge -> 42, 80, 129 has the following block data: 24000
+data get block 41 80 130 Batches -> 41, 80, 130 has the following block data: 3L
+execute if block 40 80 128 lever[powered=true] -> Test failed
+execute if block 26 80 134 stone_bricks -> Test passed
+execute if block 27 80 134 stone_bricks -> Test passed
+execute if block 28 80 134 stone_bricks -> Test passed
+execute if block 29 80 134 stone_bricks -> Test passed
+data get block 40 80 129 Batches -> 40, 80, 129 has the following block data: 1L
+
+R0 2026-12-29 13:19:07
+data get block 41 80 129 TableDrawerGroups -> 41, 80, 129 has the following block data: [{Type: {count: 1, id: "minecraft:stone_bricks"}, Slot: 0, Quantity: 64}]
+data get block 47 80 129 TableDrawerGroups -> Found no elements matching TableDrawerGroups
+data get block 41 80 129 SupplyReserves -> 41, 80, 129 has the following block data: [{Item: {count: 1, id: "minecraft:stone_bricks"}, Stacks: 1}]
+data get block 42 80 129 Mobility.Enabled -> 42, 80, 129 has the following block data: 0b
+data get block 42 80 129 Mobility.Phase -> 42, 80, 129 has the following block data: "DOCKED"
+data get block 42 80 129 Mobility.Cargo -> Found no elements matching Mobility.Cargo
+data get block 42 80 129 Mobility.Fittings.Items[0].components."minecraft:custom_data".DriveCharge -> 42, 80, 129 has the following block data: 24000
+data get block 41 80 130 Batches -> 41, 80, 130 has the following block data: 0L
+execute if block 40 80 128 lever[powered=true] -> Test failed
+execute if block 26 80 134 stone_bricks -> Test failed
+execute if block 27 80 134 stone_bricks -> Test failed
+execute if block 28 80 134 stone_bricks -> Test failed
+execute if block 29 80 134 stone_bricks -> Test failed
+data get block 40 80 129 Batches -> 40, 80, 129 has the following block data: 0L
+
+R1 2026-12-29 13:19:45
+data get block 41 80 129 TableDrawerGroups -> 41, 80, 129 has the following block data: [{Type: {count: 1, id: "minecraft:stone_bricks"}, Slot: 0, Quantity: 64}]
+data get block 47 80 129 TableDrawerGroups -> 47, 80, 129 has the following block data: [{Type: {count: 1, id: "minecraft:stone_bricks"}, Slot: 0, Quantity: 4}]
+data get block 41 80 129 SupplyReserves -> 41, 80, 129 has the following block data: [{Item: {count: 1, id: "minecraft:stone_bricks"}, Stacks: 1}]
+data get block 42 80 129 Mobility.Enabled -> 42, 80, 129 has the following block data: 0b
+data get block 42 80 129 Mobility.Phase -> 42, 80, 129 has the following block data: "DOCKED"
+data get block 42 80 129 Mobility.Cargo -> Found no elements matching Mobility.Cargo
+data get block 42 80 129 Mobility.Fittings.Items[0].components."minecraft:custom_data".DriveCharge -> 42, 80, 129 has the following block data: 23810
+data get block 41 80 130 Batches -> 41, 80, 130 has the following block data: 1L
+execute if block 40 80 128 lever[powered=true] -> Test failed
+execute if block 26 80 134 stone_bricks -> Test failed
+execute if block 27 80 134 stone_bricks -> Test failed
+execute if block 28 80 134 stone_bricks -> Test failed
+execute if block 29 80 134 stone_bricks -> Test failed
+data get block 40 80 129 Batches -> 40, 80, 129 has the following block data: 0L
+execute if block 26 80 134 air -> Test passed
+execute if block 27 80 134 air -> Test passed
+execute if block 28 80 134 air -> Test passed
+execute if block 29 80 134 air -> Test passed
+
+R2 2026-12-29 13:20:17
+data get block 41 80 129 TableDrawerGroups -> 41, 80, 129 has the following block data: [{Type: {count: 1, id: "minecraft:stone_bricks"}, Slot: 0, Quantity: 64}]
+data get block 47 80 129 TableDrawerGroups -> 47, 80, 129 has the following block data: [{Type: {count: 1, id: "minecraft:stone_bricks"}, Slot: 0, Quantity: 4}]
+data get block 41 80 129 SupplyReserves -> 41, 80, 129 has the following block data: [{Item: {count: 1, id: "minecraft:stone_bricks"}, Stacks: 1}]
+data get block 42 80 129 Mobility.Enabled -> 42, 80, 129 has the following block data: 0b
+data get block 42 80 129 Mobility.Phase -> 42, 80, 129 has the following block data: "DOCKED"
+data get block 42 80 129 Mobility.Cargo -> Found no elements matching Mobility.Cargo
+data get block 42 80 129 Mobility.Fittings.Items[0].components."minecraft:custom_data".DriveCharge -> 42, 80, 129 has the following block data: 23810
+data get block 41 80 130 Batches -> 41, 80, 130 has the following block data: 2L
+execute if block 40 80 128 lever[powered=true] -> Test failed
+execute if block 26 80 134 stone_bricks -> Test passed
+execute if block 27 80 134 stone_bricks -> Test passed
+execute if block 28 80 134 stone_bricks -> Test passed
+execute if block 29 80 134 stone_bricks -> Test passed
+data get block 40 80 129 Batches -> 40, 80, 129 has the following block data: 0L
+
+R3 2026-12-29 13:20:46
+data get block 41 80 129 TableDrawerGroups -> 41, 80, 129 has the following block data: [{Type: {count: 1, id: "minecraft:stone_bricks"}, Slot: 0, Quantity: 68}]
+data get block 47 80 129 TableDrawerGroups -> 47, 80, 129 has the following block data: [{Type: {count: 1, id: "minecraft:stone_bricks"}, Slot: 0, Quantity: 4}]
+data get block 41 80 129 SupplyReserves -> 41, 80, 129 has the following block data: [{Item: {count: 1, id: "minecraft:stone_bricks"}, Stacks: 1}]
+data get block 42 80 129 Mobility.Enabled -> 42, 80, 129 has the following block data: 0b
+data get block 42 80 129 Mobility.Phase -> 42, 80, 129 has the following block data: "DOCKED"
+data get block 42 80 129 Mobility.Cargo -> Found no elements matching Mobility.Cargo
+data get block 42 80 129 Mobility.Fittings.Items[0].components."minecraft:custom_data".DriveCharge -> 42, 80, 129 has the following block data: 23810
+data get block 41 80 130 Batches -> 41, 80, 130 has the following block data: 2L
+execute if block 40 80 128 lever[powered=true] -> Test failed
+execute if block 26 80 134 stone_bricks -> Test passed
+execute if block 27 80 134 stone_bricks -> Test passed
+execute if block 28 80 134 stone_bricks -> Test passed
+execute if block 29 80 134 stone_bricks -> Test passed
+data get block 40 80 129 Batches -> 40, 80, 129 has the following block data: 1L

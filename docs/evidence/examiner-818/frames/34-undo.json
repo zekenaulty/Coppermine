@@ -1,0 +1,26 @@
+{
+ "action": "60a50d5e283c",
+ "game_time_after": 13212,
+ "game_time_before": 13204,
+ "image": "34-undo.png",
+ "screen": {
+  "class": "dev.zythis.coppermine.client.CoordinatorScreen",
+  "height": 340,
+  "present": true,
+  "title": "Workshop production",
+  "width": 540
+ },
+ "step": "frame",
+ "wall": "2026-12-29T13:13:38",
+ "window": {
+  "active": true,
+  "fullscreen": false,
+  "gui_height": 340,
+  "gui_scale": 2.0,
+  "gui_width": 540,
+  "height": 680,
+  "screen_height": 680,
+  "screen_width": 1080,
+  "width": 1080
+ }
+}

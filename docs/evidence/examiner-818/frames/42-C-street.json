@@ -1,0 +1,22 @@
+{
+ "action": "d2ae5e4bd982",
+ "game_time_after": 14753,
+ "game_time_before": 14751,
+ "image": "42-C-street.png",
+ "screen": {
+  "present": false
+ },
+ "step": "frame",
+ "wall": "2026-12-29T13:14:56",
+ "window": {
+  "active": true,
+  "fullscreen": false,
+  "gui_height": 340,
+  "gui_scale": 2.0,
+  "gui_width": 540,
+  "height": 680,
+  "screen_height": 680,
+  "screen_width": 1080,
+  "width": 1080
+ }
+}
