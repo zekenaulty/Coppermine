@@ -120,7 +120,7 @@ public final class MillTrial {
         }
     }
 
-    private static int flour(MillstoneBlockEntity mill) {
+    static int flour(MillstoneBlockEntity mill) {
         int count = 0;
         for (int i = 0; i < mill.outputInv.getSlots(); i++) {
             var stack = mill.outputInv.getStackInSlot(i);
@@ -131,7 +131,8 @@ public final class MillTrial {
 
     public static int beforeProcess(MillstoneBlockEntity mill) {
         var tag = trial(mill);
-        return tag != null && tag.hasUUID("Batch") && mill.inputInv.getStackInSlot(0).is(Items.WHEAT)
+        return (tag != null && tag.hasUUID("Batch") || mill.getPersistentData().contains(WorkshopTrial.KEY))
+            && mill.inputInv.getStackInSlot(0).is(Items.WHEAT)
             ? flour(mill) : -1;
     }
 

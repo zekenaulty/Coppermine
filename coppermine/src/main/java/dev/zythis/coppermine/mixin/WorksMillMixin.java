@@ -42,7 +42,7 @@ public abstract class WorksMillMixin {
         var mill = (MillstoneBlockEntity) (Object) this;
         if (copperline$input >= 0) {
             int left = mill.inputInv.getStackInSlot(0).getCount();
-            WorksProduction.ground(mill, copperline$input, left);
+            WorksProduction.ground(mill, copperline$input, left, copperline$flour);
             MillTrial.afterProcess(mill, copperline$flour, left < copperline$input);
         }
         copperline$input = -1;
