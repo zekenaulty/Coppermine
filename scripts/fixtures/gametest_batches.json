@@ -164,5 +164,6 @@
   "masonry_choice:0": 3,
   "courier_returns:0": 16,
   "trip_choice:0": 4,
-  "masonry_reversal:0": 9
+  "masonry_reversal:0": 9,
+  "courier_pickup:0": 12
 }
