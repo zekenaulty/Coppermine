@@ -1,0 +1,9 @@
+I haven't seen this workshop or done this task before. I've read the sheet and looked at the starting screen. I haven't made any inputs.
+
+My guess if we do nothing is that the first four stone will become four stone bricks for the path, filling all four gaps. I'd expect nothing new at the second table, and the original Project Table to end up with its grid and result empty and the stack of 64 still there. I can make out "Construction · 4 left · existing order" at the bottom and something about bricks and supplying 4. That sounds like a job already waiting for material. I don't see anything about a second job on the workbench. I'm guessing at which job gets served first, whether the blocks actually get placed automatically, and whether the 64 are already bricks. I can't tell what they are from the icon alone.
+
+I'd try to get the second table to take the batch instead. My intended first input is a left click on Production at the top. I expect that to change the view and show the jobs, without changing the order yet. I'd look for a way to pause the path order or move the other job ahead of it. If I can pause the path order I'd expect the second table to get the four, the path to stay four short and the original table to look the same. I'd guess a pause sticks for later batches until I undo it, so the second job could keep taking stone if it still needs it. If I only click Production I'd still predict the path gets the first batch.
+
+I'd look for the active job name or a paused indicator to change while the path still says 4 left and before anything shows up in a result or transfer slot. If the four are already marked for a destination I wouldn't assume switching at that point would work. I'd check which table got anything and count the gaps afterward to be sure.
+
+I want to try opening Production and finding a way to give the second table the first batch before supplying anything.
