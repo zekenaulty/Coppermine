@@ -80,7 +80,7 @@ The other five drives run at 8 RPM. Check that a cut log travels to the rear Dep
 
 Keep the flat roof under the new lit gable. Run two rows of bottom stairs up each slope, rising toward the ridge. Fit the two copper grilles in the street face with lights immediately behind them. Solid blocks also work in place of the stair courses. **Island** counts local materials by default. Choose **Style** to see the illustrated design. Switch back and forth without changing the building. Hover over a square to see **Also fits** for local materials. For example, oak can replace the spruce posts and dark oak planks. Use glowstone in place of shroomlights, polished andesite and stone bricks for the prismarine roof, and ordinary fired bricks for red nether bricks or waxed cut copper. The plan accepts either material at each marked spot. Machinery, blades, dams and guards have their own requirements.
 
-At **180 village reputation**, complete the Public receiving depot for your first pair of Precision Funnels. The job pays once for each player in that village. Leave them installed. A second pair by the ordinary recipe takes two Brass Funnels, four Electron Tubes, two Brass Sheets and two Comparators. The two Brass Funnels themselves take another tube, one brass ingot and one dried kelp.
+At **180 village reputation**, complete the Public receiving depot for your first pair of Precision Funnels. The job pays once for each player in that village. Leave both installed. After you prove the first line, it can [fit the next pair](#fit-the-next-pair).
 
 Fit two horizontal [Precision Funnels](precision-extraction.md) and two separate barrels. The narrow nozzles point in the direction of travel.
 
@@ -104,6 +104,21 @@ Open the output funnel with an empty hand. Drag **only the finished item** from 
 | Blast | 1 sand | Glass | 1 glass |
 
 Let both funnels work. The trial needs intake, processing and delivery. Leave the collection barrel free to receive the full batch.
+
+### Fit the next pair
+
+Start with whichever job you want. A sawmill can supply a press, and a mill can supply a wash house. Keep the original line on water power with both funnels enabled. Use the finished workshop’s original machine and book. Choose **How to → Fit 2 funnels**. Check the cost and confirm. The builder supplies plain parts from personal inventory or a worn Work Belt. Make room for both results. Canceling or failing a check costs nothing.
+
+| Parts for two Precision Funnels | Workshop fitting | Ordinary crafting |
+| --- | ---: | ---: |
+| Brass Funnels | 2 | 2 |
+| Brass Sheets | 2 | 2 |
+| Comparators | 2 | 2 |
+| Additional Electron Tubes | 0 | 4 |
+
+The installed ports act as templates. Their filters, contents and both barrels stay in place. You can use this option again at IV and V. If redstone pauses a port, enable it first. You can always use the ordinary recipe away from a village.
+
+**Island supplies.** Hand-feed your heated mixer twice for four brass ingots. Press two into sheets. Use one more brass ingot with one Electron Tube and dried kelp for both Brass Funnels. Make the tube from a pressed iron sheet and Polished Rose Quartz. Each comparator takes three redstone torches, one quartz and three stone. Counting the tube’s eight dust, the fitting route costs **14 redstone**. Ordinary crafting needs 46. With quarry grit and quartz chips that works out to 56 grit and 12 chips for the fitting. These are recipe totals before machinery, firing, fuel and extra rolls.
 
 ## IV and V · Grow into the back lot
 

@@ -10,6 +10,7 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.components.Tooltip;
+import net.minecraft.client.gui.screens.ConfirmScreen;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.Tag;
@@ -67,7 +68,7 @@ public final class MillUpgradeScreen extends Screen {
     private List<FormattedCharSequence> status;
     private int left, top, layer, page;
     private boolean layerOnly, help, island = true;
-    private Button lower, higher, scope, tips, prev, next, palette;
+    private Button lower, higher, scope, tips, prev, next, palette, fitting;
 
     private MillUpgradeScreen(CompoundTag data, MillUpgradeScreen parent) {
         super(Component.literal(data.getString("Title")));
@@ -125,6 +126,16 @@ public final class MillUpgradeScreen extends Screen {
             page = 0;
             show(layer);
         });
+        if (data.hasUUID("Fitting"))
+            fitting = button("Fit 2 funnels", RIGHT, 48, 116, "See the cost of a pair for your next workshop.", () ->
+                minecraft.setScreen(new ConfirmScreen(yes -> {
+                    if (!yes) minecraft.setScreen(this);
+                    else {
+                        onClose();
+                        PacketDistributor.sendToServer(new MillUpgrade.Choice(data.getUUID("Fitting"), MillUpgrade.FIT_PAIR));
+                    }
+                }, Component.literal("Fit two Precision Funnels?"), Component.literal("Spend " + data.getString("Parts")
+                    + " from your inventory or worn Work Belt. The installed pair stays in place."))));
         prev = button("Prev", RIGHT, 188, 43, "Previous page", () -> turn(page - 1));
         next = button("Next", 261, 188, 43, "Next page", () -> turn(page + 1));
         var alternate = data.getString("Alternative");
@@ -203,6 +214,7 @@ public final class MillUpgradeScreen extends Screen {
         higher.active = layer + 1 < layers;
         palette.visible = !help && cells.stream().anyMatch(c -> !c.item.equals(c.local));
         palette.setMessage(Component.literal(island ? "Style" : "Island"));
+        if (fitting != null) fitting.visible = help;
         scope.visible = !help;
         scope.setMessage(Component.literal(layerOnly ? "All layers" : "This layer"));
         tips.setMessage(Component.literal(help ? "Supplies" : "How to"));
@@ -297,7 +309,7 @@ public final class MillUpgradeScreen extends Screen {
     }
 
     private void instructions(GuiGraphics g) {
-        g.drawString(font, data.getBoolean("ReadOnly") && parent == null ? "Upkeep" : "Build steps", left + RIGHT, top + 53, GOLD);
+        if (fitting == null) g.drawString(font, data.getBoolean("ReadOnly") && parent == null ? "Upkeep" : "Build steps", left + RIGHT, top + 53, GOLD);
         if (steps.isEmpty()) return;
         int y = top + 73, previous = 0;
         for (var line : steps.get(page)) {

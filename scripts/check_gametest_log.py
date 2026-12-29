@@ -20,7 +20,8 @@ import production_benchmark as benchmark
 # #784 adds four alternative, shared power and safety checks.
 # #781 adds eight placed construction worker checks.
 # #784 adds five heat and hopper cases and a full-stack refinery comparison.
-MIN_REQUIRED = 2227
+# #784 adds four payment cases and a two-workshop shipping trial.
+MIN_REQUIRED = 2232
 BATCHES = json.loads((Path(__file__).parent / "fixtures/gametest_batches.json").read_text(encoding="utf-8"))
 BATCH = re.compile(r"Running test batch '([^']+)' \((\d+) tests\)\.\.\.")
 MARKERS = (

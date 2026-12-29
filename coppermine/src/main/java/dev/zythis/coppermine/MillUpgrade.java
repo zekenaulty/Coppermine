@@ -21,11 +21,12 @@ import net.minecraft.world.item.Items;
 import net.neoforged.neoforge.network.PacketDistributor;
 import net.neoforged.neoforge.network.registration.PayloadRegistrar;
 
-/** Owner-operated retrofit. No paper to lose, second reservation, block placement, stock movement or payout. */
+/** Owner-operated retrofit. No paper to lose, second reservation, block placement or commission payout. */
 public final class MillUpgrade {
     static final String KEY = "MillUpgrade";
+    public static final int FIT_PAIR = 24;
     private static final int CANCEL = 20, FINISH = 21, ALTERNATE = 22, TEST = 23;
-    private record Offer(UUID token, UUID building, UUID attempt, BlockPos stone, String dimension, long expires, WorkshopPlan target) {}
+    private record Offer(UUID token, UUID building, UUID attempt, BlockPos stone, String dimension, long expires, WorkshopPlan target, int stage) {}
     private static final Map<ServerPlayer, Offer> OFFERS = new WeakHashMap<>();
     private record Site(WorkshopLot lot, CompoundTag record, BlockEntity machine, UUID id, UUID attempt,
                         WorkshopPlan target, CompoundTag ticket) {
@@ -155,12 +156,14 @@ public final class MillUpgrade {
         var data = new CompoundTag();
         var target = site.target;
         var offer = new Offer(UUID.randomUUID(), site.id, site.attempt, stone.immutable(), dimension(player),
-            level.getGameTime() + 6000, target);
-        boolean complete = site.record.getInt("Stage") == 5;
+            level.getGameTime() + 6000, target, site.record.getInt("Stage"));
+        boolean complete = offer.stage == 5;
         if (complete) data.putBoolean("ReadOnly", true);
-        else {
-            OFFERS.put(player, offer);
-            data.putUUID("Token", offer.token);
+        else data.putUUID("Token", offer.token);
+        OFFERS.put(player, offer);
+        if (offer.stage >= 3) {
+            data.putUUID("Fitting", offer.token);
+            data.putString("Parts", WorkshopFitting.BILL);
         }
         data.putString("Mill", site.id.toString().substring(0, 8));
         data.putString("Title", target.plan().title());
@@ -226,14 +229,28 @@ public final class MillUpgrade {
 
     static boolean choose(ServerPlayer player, Choice choice) {
         var offer = OFFERS.remove(player);
-        if (offer == null || !offer.token.equals(choice.token) || choice.action < -1 || choice.action > TEST
+        if (offer == null || !offer.token.equals(choice.token) || choice.action < -1 || choice.action > FIT_PAIR
                 || !offer.dimension.equals(dimension(player)) || player.serverLevel().getGameTime() > offer.expires) return false;
         var site = resolve(player, offer.stone, offer.target.branch());
-        if (site == null || site.record.getInt("Stage") == 5 || !site.id.equals(offer.building) || !Objects.equals(site.attempt, offer.attempt)
+        if (site == null || site.record.getInt("Stage") != offer.stage || !site.id.equals(offer.building) || !Objects.equals(site.attempt, offer.attempt)
                 || site.target != offer.target) return false;
         var ledger = VillageCommissions.ledger(player);
         var level = player.serverLevel();
         var target = site.target;
+        if (choice.action == FIT_PAIR) {
+            if (offer.stage < 3 || player.containerMenu != player.inventoryMenu) return false;
+            // Use the original line as the jig. Extra rear machinery can remain under construction.
+            String issue = WorkshopTrial.fittingIssue(level, site.lot, target.family());
+            if (!issue.isEmpty()) {
+                Copperline.say(player, "Check your automatic line. " + issue);
+                return false;
+            }
+            if (!WorkshopFitting.pay(player)) return false;
+            player.inventoryMenu.broadcastChanges();
+            Copperline.say(player, "Fitted two Precision Funnels. The installed pair stays in service.");
+            return true;
+        }
+        if (offer.stage == 5) return false;
         if (choice.action == ALTERNATE)
             return site.alternate() && !open(player, offer.stone, site.other()).isEmpty();
         if (choice.action == CANCEL) return site.attempt != null && cancel(player);
