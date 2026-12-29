@@ -1,0 +1,40 @@
+[natural order]
+[16:22:24] [Server thread/INFO] [minecraft/GameTestRunner]: Running test batch 'world_starts:0' (19 tests)...
+LAYOUT275 writes=64485 name=fresh at=BlockPos{x=-8772500, y=-60, z=-1647671}
+LAYOUT275 writes=202534 name=hub at=BlockPos{x=-8772500, y=-60, z=-1647657}
+LAYOUT275 writes=700 name=hold at=BlockPos{x=-8772448, y=-60, z=-1647671}
+LAYOUT275 writes=22103 name=stone at=BlockPos{x=-8772435, y=-60, z=-1647671}
+LAYOUT275 writes=30836 name=home at=BlockPos{x=-8772500, y=-60, z=-1647643}
+LAYOUT275 writes=30836 name=sky at=BlockPos{x=-8772487, y=-60, z=-1647643}
+[16:22:45] [Server thread/INFO] [minecraft/GameTestServer]: All 19 required tests passed :)
+
+[four columns, Hold first]
+[16:20:23] [Server thread/INFO] [minecraft/GameTestRunner]: Running test batch 'world_starts:0' (5 tests)...
+LAYOUT275 after=hold exit=Block{coppermine:dungeon_gate}
+LAYOUT275 hold=true t=32 center=BlockPos{x=-9134067, y=30, z=-5121141} grid=BlockPos{x=-9134073, y=-60, z=-5121147} snapshot=700 sampled=0 changed=0
+LAYOUT275 after=stone exit=Block{minecraft:stone}
+LAYOUT275 hold=false t=33 center=BlockPos{x=-9134061, y=32, z=-5121143} grid=BlockPos{x=-9134125, y=-60, z=-5121147} snapshot=700 sampled=700 changed=550
+[16:20:26] [Server thread/INFO] [minecraft/GameTestServer]: All 5 required tests passed :)
+
+[four columns, Stone first]
+[16:21:04] [Server thread/INFO] [minecraft/GameTestRunner]: Running test batch 'world_starts:0' (5 tests)...
+LAYOUT275 after=stone exit=Block{minecraft:stone}
+LAYOUT275 hold=false t=34 center=BlockPos{x=-4855665, y=32, z=6504233} grid=BlockPos{x=-4855729, y=-60, z=6504229} snapshot=700 sampled=0 changed=0
+LAYOUT275 after=hold exit=Block{coppermine:dungeon_gate}
+LAYOUT275 hold=true t=39 center=BlockPos{x=-4855671, y=30, z=6504235} grid=BlockPos{x=-4855677, y=-60, z=6504229} snapshot=700 sampled=700 changed=550
+[16:21:06] [Server thread/INFO] [minecraft/GameTestServer]: All 5 required tests passed :)
+
+[one column, Hold first]
+[16:21:42] [Server thread/INFO] [minecraft/GameTestRunner]: Running test batch 'world_starts:0' (5 tests)...
+LAYOUT275 after=hold exit=Block{coppermine:dungeon_gate}
+LAYOUT275 hold=true t=41 center=BlockPos{x=-12643805, y=30, z=14532948} grid=BlockPos{x=-12643811, y=-60, z=14532942} snapshot=700 sampled=0 changed=0
+LAYOUT275 after=stone exit=Block{coppermine:dungeon_gate}
+LAYOUT275 hold=false t=42 center=BlockPos{x=-12643760, y=32, z=14532946} grid=BlockPos{x=-12643824, y=-60, z=14532942} snapshot=700 sampled=700 changed=0
+[16:21:45] [Server thread/INFO] [minecraft/GameTestServer]: All 5 required tests passed :)
+
+[seven village_lot spacers, home first]
+[16:24:06] [Server thread/INFO] [minecraft/GameTestRunner]: Running test batch 'world_starts:0' (9 tests)...
+LAYOUT275 writes=30836 name=home at=BlockPos{x=2273429, y=-60, z=-13227357}
+LAYOUT275 relative=BlockPos{x=-147, y=0, z=22} overlap=2225 changed=1712
+LAYOUT275 writes=22103 name=stone at=BlockPos{x=2273576, y=-60, z=-13227379}
+[16:24:08] [Server thread/INFO] [minecraft/GameTestServer]: All 9 required tests passed :)

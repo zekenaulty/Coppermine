@@ -1,0 +1,82 @@
+diff --git a/coppermine/src/testmixin/java/dev/zythis/coppermine/testmixin/GameTestServerMixin.java b/coppermine/src/testmixin/java/dev/zythis/coppermine/testmixin/GameTestServerMixin.java
+--- a/coppermine/src/testmixin/java/dev/zythis/coppermine/testmixin/GameTestServerMixin.java
++++ b/coppermine/src/testmixin/java/dev/zythis/coppermine/testmixin/GameTestServerMixin.java
+@@ -59,4 +59,11 @@
+         }
+         if (kept.isEmpty()) throw new IllegalArgumentException("No GameTest matches -PgameTests=" + wanted);
++        kept.sort(java.util.Comparator.comparing(TestFunction::testName));
++        var stone = kept.stream().filter(t -> t.testName().contains("thestonestartisacompact")).findFirst().orElseThrow();
++        var hold = kept.stream().filter(t -> t.testName().contains("dungeonholdsfitonechunk")).findFirst().orElseThrow();
++        kept.remove(stone);
++        kept.remove(hold);
++        kept.add(0,stone);
++        kept.add(4,hold);
+         return kept;
+     }
+diff --git a/coppermine/src/testmod/java/dev/zythis/coppermine/DungeonGameTests.java b/coppermine/src/testmod/java/dev/zythis/coppermine/DungeonGameTests.java
+--- a/coppermine/src/testmod/java/dev/zythis/coppermine/DungeonGameTests.java
++++ b/coppermine/src/testmod/java/dev/zythis/coppermine/DungeonGameTests.java
+@@ -46,4 +46,5 @@
+         h.assertTrue(second.getX()-first.getX()==4096,"adjacent claims too close");
+         var test=h.absolutePos(new net.minecraft.core.BlockPos(6,90,6));
++        if(!RoomProbe.ready(true)){h.runAfterDelay(1,()->dungeonHoldsFitOneChunkAndAreReservedFromVaults(h));return;}
+         DungeonContent.buildBase(h.getLevel(),test);
+         h.assertTrue(HubContent.safeHome(h.getLevel(),test),"hold has no clear arrival");
+@@ -51,4 +52,5 @@
+         h.assertTrue(h.getLevel().getBlockState(test.offset(0,0,-4)).is(Blocks.AIR),"hold has no exploration doorway");
+         h.assertTrue(DungeonLayout.reservedHome(first.getX()/64,first.getZ()/64,first.getY()-1),"hold overlaps a potential vault");
++        RoomProbe.inspect(h,true,test);
+         h.succeed();
+     }
+diff --git a/coppermine/src/testmod/java/dev/zythis/coppermine/RoomProbe.java b/coppermine/src/testmod/java/dev/zythis/coppermine/RoomProbe.java
+new file mode 100644
+--- /dev/null
++++ b/coppermine/src/testmod/java/dev/zythis/coppermine/RoomProbe.java
+@@ -0,0 +1,32 @@
++package dev.zythis.coppermine;
++import net.minecraft.core.BlockPos;
++import net.minecraft.gametest.framework.GameTestHelper;
++import net.minecraft.world.level.block.state.BlockState;
++import java.util.*;
++final class RoomProbe {
++    static final boolean holdFirst = true;
++    static BlockPos first;
++    static Map<BlockPos,BlockState> snapshot = new HashMap<>();
++    static boolean ready(boolean hold) {return hold == holdFirst || first != null;}
++    static void inspect(GameTestHelper h, boolean hold, BlockPos center) {
++        var level=h.getLevel();
++        var delta=new BlockPos(13*4-58,-2,2);
++        var room=hold?center:center.offset(delta);
++        var door=room.south(4);
++        if(first!=null)h.assertTrue((hold?center.subtract(first):first.subtract(center)).equals(delta),"actual placement differs");
++        int changes=0, samples=0;
++        for(var at:BlockPos.betweenClosed(room.offset(-4,-1,-4),room.offset(5,5,5))){
++            var resident=level.getChunkSource().getChunkNow(at.getX()>>4,at.getZ()>>4);
++            if(resident==null)continue;
++            var now=resident.getBlockState(at);
++            if(first==null)snapshot.put(at.immutable(),now);
++            else if(snapshot.containsKey(at)){
++                samples++;
++                if(!snapshot.get(at).equals(now))changes++;
++            }
++            if(at.equals(door))System.out.println("LAYOUT275 after="+(hold?"hold":"stone")+" exit="+now);
++        }
++        System.out.println("LAYOUT275 hold="+hold+" t="+level.getGameTime()+" center="+center+" grid="+h.absolutePos(BlockPos.ZERO)+" snapshot="+snapshot.size()+" sampled="+samples+" changed="+changes);
++        if(first==null)first=center;
++    }
++}
+diff --git a/coppermine/src/testmod/java/dev/zythis/coppermine/WorldStartGameTests.java b/coppermine/src/testmod/java/dev/zythis/coppermine/WorldStartGameTests.java
+--- a/coppermine/src/testmod/java/dev/zythis/coppermine/WorldStartGameTests.java
++++ b/coppermine/src/testmod/java/dev/zythis/coppermine/WorldStartGameTests.java
+@@ -152,4 +152,5 @@
+     public static void theStoneStartIsACompactConnectedCaveWithAnEarlyKit(GameTestHelper h){
+         var l=h.getLevel();var o=high(h,60);
++        if(!RoomProbe.ready(false)){h.runAfterDelay(1,()->theStoneStartIsACompactConnectedCaveWithAnEarlyKit(h));return;}
+         fillStone(l,o);
+         var spawn=WorldStarts.build(l,o,WorldStarts.Kind.STONE);
+@@ -214,4 +215,5 @@
+         for(int slot=0;slot<barrel.getContainerSize();slot++)
+             h.assertTrue(!barrel.getItem(slot).is(ItemTags.LOGS),"starter logs bypass the first tree harvest");
++        RoomProbe.inspect(h,false,o);
+         h.succeed();
+     }

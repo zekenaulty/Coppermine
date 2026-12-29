@@ -1,0 +1,138 @@
+diff --git a/coppermine/src/testmixin/java/dev/zythis/coppermine/testmixin/LayoutTraceMixin.java b/coppermine/src/testmixin/java/dev/zythis/coppermine/testmixin/LayoutTraceMixin.java
+new file mode 100644
+--- /dev/null
++++ b/coppermine/src/testmixin/java/dev/zythis/coppermine/testmixin/LayoutTraceMixin.java
+@@ -0,0 +1,14 @@
++package dev.zythis.coppermine.testmixin;
++import net.minecraft.core.BlockPos;
++import net.minecraft.world.level.Level;
++import net.minecraft.world.level.block.state.BlockState;
++import org.spongepowered.asm.mixin.Mixin;
++import org.spongepowered.asm.mixin.injection.*;
++import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
++@Mixin(Level.class)
++public abstract class LayoutTraceMixin {
++    @Inject(method="setBlock(Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/level/block/state/BlockState;II)Z",at=@At("HEAD"))
++    private void trace275(BlockPos pos, BlockState state, int flags, int recursion, CallbackInfoReturnable<Boolean> ci){
++        dev.zythis.coppermine.WriteMap.record((Level)(Object)this,pos);
++    }
++}
+diff --git a/coppermine/src/testmod/java/dev/zythis/coppermine/DungeonGameTests.java b/coppermine/src/testmod/java/dev/zythis/coppermine/DungeonGameTests.java
+--- a/coppermine/src/testmod/java/dev/zythis/coppermine/DungeonGameTests.java
++++ b/coppermine/src/testmod/java/dev/zythis/coppermine/DungeonGameTests.java
+@@ -46,6 +46,6 @@
+         h.assertTrue(second.getX()-first.getX()==4096,"adjacent claims too close");
+         var test=h.absolutePos(new net.minecraft.core.BlockPos(6,90,6));
+-        DungeonContent.buildBase(h.getLevel(),test);
+-        h.assertTrue(HubContent.safeHome(h.getLevel(),test),"hold has no clear arrival");
++        WriteMap.enter("hold",h); DungeonContent.buildBase(h.getLevel(),test);
++        WriteMap.leave(); h.assertTrue(HubContent.safeHome(h.getLevel(),test),"hold has no clear arrival");
+         h.assertTrue(h.getLevel().getBlockState(test.offset(0,0,4)).is(DungeonContent.GATE.get()),"hold has no exit");
+         h.assertTrue(h.getLevel().getBlockState(test.offset(0,0,-4)).is(Blocks.AIR),"hold has no exploration doorway");
+diff --git a/coppermine/src/testmod/java/dev/zythis/coppermine/HubWorkshopGameTests.java b/coppermine/src/testmod/java/dev/zythis/coppermine/HubWorkshopGameTests.java
+--- a/coppermine/src/testmod/java/dev/zythis/coppermine/HubWorkshopGameTests.java
++++ b/coppermine/src/testmod/java/dev/zythis/coppermine/HubWorkshopGameTests.java
+@@ -342,5 +342,5 @@
+     public static void freshHomesAcceptTheirSharedDirtPathsAndRejectObstructedArrivals(GameTestHelper h){
+         int offset=900;
+-        for(var kind:WorldStarts.Kind.values()){
++        WriteMap.enter("fresh",h); for(var kind:WorldStarts.Kind.values()){
+             var origin=WorldStartGameTests.high(h,offset);offset+=80;
+             var spawn=WorldStarts.build(h.getLevel(),origin,kind);
+@@ -372,5 +372,5 @@
+             h.assertTrue(HubContent.safeHome(h.getLevel(),HubContent.arrivalAt(Vec3.atBottomCenterOf(spawn).add(0,-.5,0))),"a safe slab arrival was rejected");
+         }
+-        h.succeed();
++        WriteMap.leave(); h.succeed();
+     }
+     @GameTest(template="test_room",timeoutTicks=20)
+diff --git a/coppermine/src/testmod/java/dev/zythis/coppermine/WorldStartGameTests.java b/coppermine/src/testmod/java/dev/zythis/coppermine/WorldStartGameTests.java
+--- a/coppermine/src/testmod/java/dev/zythis/coppermine/WorldStartGameTests.java
++++ b/coppermine/src/testmod/java/dev/zythis/coppermine/WorldStartGameTests.java
+@@ -78,6 +78,6 @@
+         // Four 13-block columns almost cancel Stone Start's +60 X offset. Keep Sky above its 31-wide fill.
+         var l=h.getLevel();var o=high(h,0).above(64);
+-        var spawn=WorldStarts.build(l,o,WorldStarts.Kind.SKY);
+-        var spot=o.offset(StartBuilder.GEN_SPOT);
++        WriteMap.enter("sky",h); var spawn=WorldStarts.build(l,o,WorldStarts.Kind.SKY);
++        WriteMap.leave(); var spot=o.offset(StartBuilder.GEN_SPOT);
+         var forgeTrace=new SkyForgeTrace(l,spot,h.getTick());
+         h.onEachTick(()->forgeTrace.observe(h.getTick(),false));
+@@ -152,7 +152,7 @@
+     public static void theStoneStartIsACompactConnectedCaveWithAnEarlyKit(GameTestHelper h){
+         var l=h.getLevel();var o=high(h,60);
+-        fillStone(l,o);
++        WriteMap.enter("stone",h); fillStone(l,o);
+         var spawn=WorldStarts.build(l,o,WorldStarts.Kind.STONE);
+-        h.assertTrue(spawn.equals(o)&&standingRoom(l,o),"stone spawn has no safe floor and headroom");
++        WriteMap.leave(); h.assertTrue(spawn.equals(o)&&standingRoom(l,o),"stone spawn has no safe floor and headroom");
+
+         // Measure the carved ground-level footprint, not a particular decorative outline.
+@@ -464,5 +464,5 @@
+     public static void theHubPlazaHasHomeGatesAndASafeArrival(GameTestHelper h){
+         var l=h.getLevel();var o=high(h,600);
+-        var spawn=HubBuilder.build(l,o);
++        WriteMap.enter("hub",h); var spawn=HubBuilder.build(l,o);
+         h.assertTrue(spawn.equals(o.offset(HubBuilder.SPAWN))&&l.getBlockState(spawn).isAir()&&l.getBlockState(spawn.above()).isAir()&&!l.getBlockState(spawn.below()).isAir(),"arrival is not a safe standing spot");
+         h.assertTrue(l.getBlockState(o.offset(HubBuilder.SKY)).getBlock()==HubContent.SKY_GATE.get(),"no Sky gate");
+@@ -482,5 +482,5 @@
+         h.assertTrue(l.getBlockState(o.offset(HubBuilder.RADIUS,0,0)).is(Blocks.STONE_BRICK_WALL),"no rim to stop falls");
+         h.assertTrue(!HubContent.isHub(l)&&!WorldStarts.exactSpawn(l),"the test world is not a hub");
+-        h.succeed();
++        WriteMap.leave(); h.succeed();
+     }
+     @GameTest(template="test_room",batch="world_starts",timeoutTicks=40)
+@@ -493,8 +493,8 @@
+         var saved=HubContent.Registry.load(reg.save(new net.minecraft.nbt.CompoundTag(),l.registryAccess()),l.registryAccess());
+         h.assertTrue(saved.get(b).equals(second)&&saved.founded(HubContent.Home.STONE)==1,"homes did not survive a save");
+-        var o=high(h,240);var spawn=HubContent.found(l,o,HubContent.Home.SKY);
++        WriteMap.enter("home",h); var o=high(h,240);var spawn=HubContent.found(l,o,HubContent.Home.SKY);
+         h.assertTrue(l.getBlockState(spawn.offset(StartBuilder.HUB_GATE)).getBlock()==HubContent.HUB_GATE.get(),"the homestead has no way back to the hub");
+         h.assertTrue(l.getBlockEntity(spawn.offset(StartBuilder.BARREL)) instanceof BarrelBlockEntity,"the homestead was not built");
+-        h.succeed();
++        WriteMap.leave(); h.succeed();
+     }
+     @GameTest(template="test_room",timeoutTicks=20)
+diff --git a/coppermine/src/testmod/java/dev/zythis/coppermine/WriteMap.java b/coppermine/src/testmod/java/dev/zythis/coppermine/WriteMap.java
+new file mode 100644
+--- /dev/null
++++ b/coppermine/src/testmod/java/dev/zythis/coppermine/WriteMap.java
+@@ -0,0 +1,30 @@
++package dev.zythis.coppermine;
++import net.minecraft.core.BlockPos;
++import net.minecraft.world.level.Level;
++import net.minecraft.gametest.framework.GameTestHelper;
++import java.util.*;
++import java.nio.file.*;
++public final class WriteMap {
++    private static final Map<String,Set<BlockPos>> points=new TreeMap<>();
++    private static Level active;
++    private static BlockPos origin;
++    private static Set<BlockPos> current;
++    private static String name;
++    static void enter(String label,GameTestHelper h){
++        if(active!=null)throw new IllegalStateException("nested");
++        origin=h.absolutePos(BlockPos.ZERO);
++        name=label;
++        current=points.computeIfAbsent(label,k->new HashSet<>());
++        active=h.getLevel();
++    }
++    public static void record(Level level,BlockPos pos){
++        if(active==level && level.getServer().isSameThread())current.add(pos.subtract(origin).immutable());
++    }
++    static void leave(){
++        active=null;
++        try(var out=Files.newBufferedWriter(Path.of("layout-"+name+".csv"))){
++            for(var p:current)out.write(p.getX()+","+p.getY()+","+p.getZ()+"\n");
++        }catch(java.io.IOException e){throw new IllegalStateException(e);}
++        System.out.println("LAYOUT275 writes="+current.size()+" name="+name+" at="+origin);
++    }
++}
+diff --git a/coppermine/src/testmod/resources/coppermine.gametest.mixins.json b/coppermine/src/testmod/resources/coppermine.gametest.mixins.json
+--- a/coppermine/src/testmod/resources/coppermine.gametest.mixins.json
++++ b/coppermine/src/testmod/resources/coppermine.gametest.mixins.json
+@@ -1 +1 @@
+-{"required":true,"minVersion":"0.8","package":"dev.zythis.coppermine.testmixin","compatibilityLevel":"JAVA_21","mixins":["GameTestServerMixin","BenchmarkRulesMixin","BenchmarkTalentHoldMixin","JourneyMapGameTestMixin"],"injectors":{"defaultRequire":1}}
+\ No newline at end of file
++{"required":true,"minVersion":"0.8","package":"dev.zythis.coppermine.testmixin","compatibilityLevel":"JAVA_21","mixins":["GameTestServerMixin","LayoutTraceMixin","BenchmarkRulesMixin","BenchmarkTalentHoldMixin","JourneyMapGameTestMixin"],"injectors":{"defaultRequire":1}}
+\ No newline at end of file
