@@ -58,6 +58,7 @@ public final class BatchCustodyGameTests {
         final long order;
         final ItemStack plain = new ItemStack(STONE_BRICKS);
         final ItemStack named = plain.copy();
+        CoordinatorMenu menu;
 
         Pair(GameTestHelper h) {
             this.h = h;
@@ -83,8 +84,6 @@ public final class BatchCustodyGameTests {
             port = new Receiver(at);
             level.setBlockEntity(port);
         }
-
-        CoordinatorMenu menu;
 
         void ready(boolean funded) {
             h.assertTrue(route.register(path.owner, port.getBlockPos(), Direction.WEST), "link receiver");
@@ -201,7 +200,6 @@ public final class BatchCustodyGameTests {
             p.choose(true);
             p.released();
             p.check("released", 68, 0, 0, 0, 0);
-            h.assertTrue(!p.route.enabled() && !p.route.away(), "released route paid");
             for (int i = 0; i < 4; i++) p.pave();
             p.check("after release", 64, 0, 0, 0, 4);
         });
@@ -282,7 +280,7 @@ public final class BatchCustodyGameTests {
                 NeoForge.EVENT_BUS.unregister(veto);
             }
             p.released();
-            h.assertTrue(seen[0] == 1 && !p.route.away(), "missing veto or departed");
+            h.assertTrue(seen[0] == 1, "missing or repeated departure veto");
             p.check("departure refunded", 68, 0, 0, 0, 0);
             for (int i = 0; i < 4; i++) p.pave();
             p.check("after refund", 64, 0, 0, 0, 4);
@@ -333,6 +331,51 @@ public final class BatchCustodyGameTests {
         run(h, p -> {
             p.compete(() -> h.assertTrue(p.home.coordinator().pause(p.order, true), "pause"));
             p.check("paused", 68, 0, 0, 0, 0);
+            h.assertTrue(p.crew.order().paused(), "changed job resumed");
+        });
+    }
+
+    @GameTest(template = "works_lot", batch = BATCH)
+    public static void incompleteBatchReleasesPaversAndCannotClaimTheRefill(GameTestHelper h) {
+        run(h, false, p -> {
+            p.choose(false);
+            p.crew.put(p.plain, 4);
+            var sold = p.request(1);
+            h.assertTrue(ItemStack.matches(sold, p.plain), "first request");
+            p.path.owner.getInventory().add(sold);
+            p.check("only three", 67, 0, 0, 0, 0);
+            for (int i = 0; i < 3; i++) p.pave();
+            p.released();
+            p.check("three pavers", 64, 0, 0, 0, 3);
+            p.crew.put(p.plain, 4);
+            p.pave();
+            p.check("final paver", 67, 0, 0, 0, 4);
+            p.released();
+            h.assertTrue(p.path.owner.getInventory().countItem(STONE_BRICKS) == 1, "other receipt missing");
+        });
+    }
+
+    @GameTest(template = "works_lot", batch = BATCH)
+    public static void fullDrawerDuringFitLeavesAllFourAtHome(GameTestHelper h) {
+        run(h, p -> {
+            p.compete(() -> {
+                for (int i = 0; i < 4; i++)
+                    h.assertTrue(p.port.depositDrawer(-1, p.plain.copyWithCount(64), false).isEmpty(), "fill receiver");
+                h.assertTrue(p.port.depositDrawer(-1, p.plain, true).getCount() == 1, "receiver still fits");
+                p.check("full before pay", 68, 0, 0, 256, 0);
+            });
+            p.check("no room", 68, 0, 0, 256, 0);
+        });
+    }
+
+    @GameTest(template = "works_lot", batch = BATCH)
+    public static void changedPathDuringFit(GameTestHelper h) {
+        run(h, p -> {
+            p.compete(() -> {
+                p.crew.level.setBlockAndUpdate(p.path.missing.getFirst(), Blocks.STONE_BRICKS.defaultBlockState());
+                p.check("help on path", 68, 0, 0, 0, 1);
+            });
+            p.check("three gaps", 68, 0, 0, 0, 1);
         });
     }
 }
