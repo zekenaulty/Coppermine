@@ -1,0 +1,767 @@
+{
+  "items": {
+    "coppermine:item/bronze_ingot": {
+      "outline": "coppermine:item/bronze_ingot",
+      "paint": "9fa6cb8451ec830eb6857201cb82e020566ca201cbb04a939d23188260f3eb39",
+      "source": "a1b3babfdb3797f03b86249a656610b03acfbb6ebdf43f464bd370ebfb32815c",
+      "rgba": {
+        "16": "4b2d4dc185bd20ca4d9737d8d50a9e32f3ad6c5115afae1a874e3d997af010e6",
+        "32": "b01b3d727f2da430d60ec77e037f1916a7b7b1e9a74c300c3275e1f17f2a0906",
+        "64": "d6d5047cff57aed36d29848530798633c542d20dfb0b47b9f221f16ed65784d7"
+      }
+    },
+    "coppermine:item/piercing_cartridge": {
+      "outline": "coppermine:item/piercing_cartridge",
+      "paint": "d7ce0066096098c2d579f755005d31f735939a1b8be6d3a7eca8957c9df02ab3",
+      "source": "66f5eeb284114ec8bf9dabd1f43d4d28ed17a7f953407591e442d740b363e4a8",
+      "rgba": {
+        "16": "ac3b42285099a67bea163c3ff6af3fae434a907849bcb8145f5cafe0e4786a51",
+        "32": "32413ed81f69746f758b16b9e9c53a5a4a22e1c95060cee2d893f66edb2ba4ed",
+        "64": "c1c08b8cdfcd17f92fbdd6c1567afb39e51948ac76f18c1bb68113c94ffa6bc8"
+      }
+    },
+    "coppermine:item/red_alloy_wire": {
+      "outline": "coppermine:item/red_alloy_wire",
+      "paint": "166af7586e53132b47775325049289eed0138728bec1860b0be50247657c413d",
+      "source": "02974471db4200b14a494514d4248b09c881355216a88216477d14c6fb68ea1b",
+      "rgba": {
+        "16": "d39b42ea2f9f9c5c262fdfaa6ecd197d4f42acf8cc7ba7a1ffa1f1734f51fb5d",
+        "32": "4a1056fa6a62a3953eae1f44a64c2b3aa21587db3939ec6cd39343777cc15a72",
+        "64": "95cdb3af1c9c2ff29ed9765bcd71634e126378ffc326e81ce0ac92bd20bd5dd2"
+      }
+    },
+    "coppermine:item/rose_gold_ingot": {
+      "outline": "coppermine:item/rose_gold_ingot",
+      "paint": "2cc04da5926841ac8e8a7dc44c2ccf233745b656d8fc33c2ef7c988d41f4967c",
+      "source": "d3469bc83e873d943f3e10ff07c6e0bbc39cfa79a74a1e7ad556efa2d1f98195",
+      "rgba": {
+        "16": "f31b61900cee689cf0a5f99ed45ee3a2c4ee868272224aca5b0bdc986ede2260",
+        "32": "bca104487089ab509e8c41d2dee71ed484a2ef3d952761250822e96b023f6e62",
+        "64": "823e536fbe4a72612326428ccf6f0db585243c21edf2fd1699d4e0bb7c7b0e32"
+      }
+    },
+    "coppermine:item/steel_ingot": {
+      "outline": "coppermine:item/steel_ingot",
+      "paint": "a666b71a6b7fcad1ed5dd6519c8f606607d3dc6ca58bc84af10505b04c57fe65",
+      "source": "ff0d301498e9c9adf121459d40145a1f2dcab4e0d41a608c0e43ab938b50aafa",
+      "rgba": {
+        "16": "95fd5838475d5e4d7ceaff93e943d7c2dc50ebafbe61bd4a534744469265fc37",
+        "32": "484c92d1d05c9853e7fa59dde83fb422511165f580e2b9b0e9c8e376f2d02757",
+        "64": "c097e1c7dcfaa30d71a155b2669e83824c7d15ce329b4449a707e07afd1e84fb"
+      }
+    },
+    "coppermine:item/tin_ingot": {
+      "outline": "coppermine:item/tin_ingot",
+      "paint": "980f1808ea42a4857786c9ff0fddf67cfc3fd07a7dbbceb1b3e602bf778b95f7",
+      "source": "8a9a4302228c5634cccc3da3350c51c81c06287327301c198a10091b0c21a204",
+      "rgba": {
+        "16": "f364e32e628d1820fd3e8bf4851a5e1e60c2f5614f7a6a8840a54e9f8599fefe",
+        "32": "cf3c63e0e29588a442e36fd2790590581cd7d8e316b42e36a105d1396bd76b6f",
+        "64": "3ab9372bd90bb86d65cf694cea328fbb3f354dfd2a26e668bb562a662aa97703"
+      }
+    },
+    "create:item/bar_of_chocolate": {
+      "outline": "create:item/bar_of_chocolate",
+      "paint": "0b364d45a603f4daf526c381833d494226cb67db706092f27db6edc15c2abde2",
+      "source": "27f4e80d69ca29ced17a1831de6112df5e9c121481949fe347f4d69d60ec757a",
+      "rgba": {
+        "16": "04b883d5c12e97d2c7e5443781141035a830a24a51d164976b9975557ab9a64f",
+        "32": "52699bfd00b7e75f679a2f3afa07e0910d418766956bebf4952297e55bb59fd1",
+        "64": "66fe3ee05ec712bdaa1ee6c57257cc6a4d726033c816fb1ccc0fee023655f287"
+      }
+    },
+    "create:item/brass_ingot": {
+      "outline": "create:item/brass_ingot",
+      "paint": "bc3c52094606206c9f6c01383bbf4b7cb06fa36c31b860ba4e3f5e2f0de51bf7",
+      "source": "07d0fbefd10a0b44865d4c8ccc4d4990e3ca16bfe629128a248231c6e7be6316",
+      "rgba": {
+        "16": "29c74127fb6ac98fa2839ed15ab22fdb58b592783d6094e8fd8db425b4ad055f",
+        "32": "d54d70fd382798ec5108f71dbc285ebe84f0366c9e22904d5717ca85278dec57",
+        "64": "4592e9ebd49de621d4b3b090bb9ba524a44fa6e979a6aa9da2c8c3260662985e"
+      }
+    },
+    "create:item/builders_tea": {
+      "outline": "create:item/builders_tea",
+      "paint": "2d37bdaa64065c12ed21d0406527a03ba98c8c62fe58c6a6622e0b5ffa7766b8",
+      "source": "1d260145766a67a170ab7e60bc1eb21271d1368391e385c21f80f03c2348387a",
+      "rgba": {
+        "16": "abfb63aa66be6d2c4252cd4e664423af462fffed63cf310c0874a864d9c34841",
+        "32": "5eaa6ac0243ed1f84bab9a37a5f42bd1a72812750968a347f59c66f5e1063b68",
+        "64": "27632aab07d78db913af3c1fda3f0421a55ed081b17a5a6cdfe254d54cc01389"
+      }
+    },
+    "create:item/propeller": {
+      "outline": "create:item/propeller",
+      "paint": "39b7f356a95516ebd48bb2ae0a5b604ac5a8d86ac262b83ead52da52865d0c6d",
+      "source": "7c7457a692db4306751e9dd7d7f0bef82f1855aff6bdecf5b6f18e72e7457351",
+      "rgba": {
+        "16": "f962e3b6faa0d8126ff67a4f1e5b7aceb132c891fd2eee6bcbc6116e082ed6c9",
+        "32": "c7a702f515d4aa5428487b27c8d8f4a41044233e16eedf5e3605920cbe2919b1",
+        "64": "2f5bf31a4ee93b1c95dc3d33d0f1e7a6c97583643340cb37a162752d854e5d70"
+      }
+    },
+    "create:item/track": {
+      "outline": "create:item/track",
+      "paint": "1a2c01201159e3b5a394d2f919d6e9a2a114b0a63195844c6aaff86762bf9576",
+      "source": "2e0a1aa5278508ca973dd061f3a9baa0283f823b38aebd8f46d0d0135a974a28",
+      "rgba": {
+        "16": "afb4a41bea7fdba903d93580e668e512e5428b9a3b26e1819b0c7e0b289f2e49",
+        "32": "9ee09e04a1395e4a320ed1aa37767060cf6e1bed789c7f4ce2af100edb20c86a",
+        "64": "2b7c3b74a152847a8cf60543286c2a6d9cd1bf9e8b9dffdedb8948e33c74ceec"
+      }
+    },
+    "create:item/whisk": {
+      "outline": "create:item/whisk",
+      "paint": "cb5e352f34f9d6c79404eff035da453f4a1a2c9a7d069f5fe21f8b8f2283dbc2",
+      "source": "375ba92355c50bf43ef7fb92c5006a87296640a2526ec79afb08261f969f6d55",
+      "rgba": {
+        "16": "77d96549e108f077556e235611e019d503173f144acd2165e685051da4c6caad",
+        "32": "efb71d84c6f580e3caaa7ef2ad7e3099ada02a6792539fb8bb1049436e72c3d3",
+        "64": "38552a44cf20a9cf3cdf280442f669d812ab963d04c657bcf6698f934962644b"
+      }
+    },
+    "create:item/zinc_ingot": {
+      "outline": "create:item/zinc_ingot",
+      "paint": "9aabe48556fc5d419c24bfe6d7c51f7d69c2328df2be0286c72ea04abdec66bb",
+      "source": "3d90b8bcf6007a8de3e5ec5b3ddcb3827a69dee255740201038aadee067e6261",
+      "rgba": {
+        "16": "dba090b6e29c8fcb118efafa3bd15f268f832e4c598bb4d93d7d683f9fc04890",
+        "32": "9c53082238099f82e2c99cc39055cd4bd4be24ee2da58f04426fce888d79db3f",
+        "64": "afa5c39d4264a1faec24d41727ca090b78283138b31a712194dff24e0705bf85"
+      }
+    },
+    "minecraft:item/acacia_boat": {
+      "outline": "minecraft:item/oak_boat",
+      "paint": "59bcaa49c6d02a95123bbd8f9b5591358e7c9d8ebcd646aae9d61199e5caefc6",
+      "source": "96002f4741fb65b92bc6d08ff1268a06812a8633d256de122d0c5ededb85a12f",
+      "rgba": {
+        "16": "f0ae9cfc48620ebf04e827e30bc0d811bbff574be047ab44c844568497532b16",
+        "32": "9343080df14bbaf66717a764deb065513c6c2b6955987f3510c0dc27f4556cad",
+        "64": "038dccbe34332f217ba7fc7b4b75adedb42a41647c260d98e51e37866bc4a891"
+      }
+    },
+    "minecraft:item/acacia_chest_boat": {
+      "outline": "minecraft:item/oak_chest_boat",
+      "paint": "c81a64bb57ee85da56201294fa796afb22c223c080a6940088d78212ee63d3b7",
+      "source": "fcd12ba8d447ce23b5df130072d298010b1043c4518157ced9eb1d5fdb539768",
+      "rgba": {
+        "16": "59d547298b967d6982abdc5fdb052f5f0e8a112c835031ffb26996d6d350fa9c",
+        "32": "dbe8d3dccffbc1b06d0cfddf524f9a811c6a8962ee577f92ec2d32e1f069696e",
+        "64": "bd42e4f3f9e4e44fe49061bcd422b192a23896a1cee375c4ccfbe4f6bdd0ac77"
+      }
+    },
+    "minecraft:item/bamboo_chest_raft": {
+      "outline": "minecraft:item/bamboo_chest_raft",
+      "paint": "a701f8f81b73cb15bf1e305dc118f5c857a447039b6b2b942544edd0baed50f3",
+      "source": "94e566fcbd4f2d85fd771a58c4b77a39afb9658e3f67c377d198903cfb0399a3",
+      "rgba": {
+        "16": "7194b956fee4fca078b41af87bab3b7c8e4cf9f477ee399bb7ecb650bbea6eee",
+        "32": "7bc2758866b354824dfa04e65ebe9066678c3e9392ad30475fee8566018f5370",
+        "64": "4b20ddd7eb721e86d3e0a70fe62d3a5f6eca081ec8c757296ea087b2b1234a8e"
+      }
+    },
+    "minecraft:item/bamboo_raft": {
+      "outline": "minecraft:item/bamboo_raft",
+      "paint": "48e333ee47311198fb45c383ebe071b5eb2b5378805aa5668a76add926c45456",
+      "source": "854cc673b6215f6ee75ed77fea13a439d1fe5cc1b9615ba83a87b1002a3509cc",
+      "rgba": {
+        "16": "8664552705390417677691d504da2542e9b501a8fa167eb684ed6368fb5b1fb0",
+        "32": "8cd520fd4f168baf1d5e26e4158260f2d1013ded62f21f86d60b09f37babcb52",
+        "64": "0037935bd80a5bce1c4e1ffa71d3291b440cf8fad3d55fbf16e4171f093486f1"
+      }
+    },
+    "minecraft:item/birch_boat": {
+      "outline": "minecraft:item/oak_boat",
+      "paint": "fb48e4d9ef59929e98af9d621fc5b2d6494ecb69d2110d36854a7210778c3b39",
+      "source": "d8ea8971fcd0042afd593c3065df83771b0895a04508c55eef1b49a24e2ea2b4",
+      "rgba": {
+        "16": "ba33e5409f1b0e4fa21ffc9597afeb36d7f5f077ea88a15231ebd1ef426eebd6",
+        "32": "64d965c73ba59c157efc5813e2b9e22085f922793f721788953b0cb5b99b6eca",
+        "64": "007195920a3f177eed1ccd22868f793f0ff4fbaaa51ff8a74f13f9f92fef0ef7"
+      }
+    },
+    "minecraft:item/birch_chest_boat": {
+      "outline": "minecraft:item/oak_chest_boat",
+      "paint": "24da1c2b667c0502cfb50fc74d1b61b1caf886a406f437469f2b609de4523688",
+      "source": "c92b04c652ff6c3e06fd3086f335c42bb361e570c7636e1fc5e68b7d7fd0710f",
+      "rgba": {
+        "16": "4d25c91020b74bc620ef0dc039c3bdaf90902795b764ec9e4a67c70d6f805a07",
+        "32": "3c4b40a94fe68516f527424c0835cc48fb5f267c384f7c6296704767b4218f73",
+        "64": "00a34fb1ad96002319dd5444f06bc86dd59bd961791511e58bf1bb6c9228d2af"
+      }
+    },
+    "minecraft:item/cherry_boat": {
+      "outline": "minecraft:item/oak_boat",
+      "paint": "54461ed02b48e66edb29ad3015f6cd045791e60407a516301a9e2d9c59bb22ee",
+      "source": "0c632c48b23e7a104d744d96b0152225395031db0fce049f8b5264ea3be833da",
+      "rgba": {
+        "16": "053c21a4acd5d6174fd39e82aaa0754cdeac28087bdb165be75689b1fae2a31e",
+        "32": "bcd2e60f9b31a01b7af47ce84da826d8b51eb08ef68c27a9fc23a4c92b7d5206",
+        "64": "2b585ed0a50ac28f74897d4ece4ba6b4983f58c4e2c0ad191670ee4396e48c91"
+      }
+    },
+    "minecraft:item/cherry_chest_boat": {
+      "outline": "minecraft:item/oak_chest_boat",
+      "paint": "37f9db532b6f246456f398c68d2d4d1a65694e317ec2c9a69f845f651e83d41e",
+      "source": "6fa707f1e996e0dfe869ce3d3eac346ad1d1760ec58e98210374c2d6dc09b8df",
+      "rgba": {
+        "16": "d6f98ba1f9a2335d685409037cc9c1b15585bdb6d0671b4e3fc109af5425b52f",
+        "32": "0a852b93e1753db5e3a23cc798ef78e72778c26ff259fddcc8e089f729db9da3",
+        "64": "789b98b5e8ba2cd4b9b40fea3ef83692cf7fbee86d7838cb290ced5731027525"
+      }
+    },
+    "minecraft:item/copper_ingot": {
+      "outline": "minecraft:item/copper_ingot",
+      "paint": "ef3375336dc9cda4225305a6997aa97af817c274dc44240bfda07b51b22e9b56",
+      "source": "e15b1bb8ee9e37a108ec9e63db6cc083c7847c81b1e1191a369ca7387abd75eb",
+      "rgba": {
+        "16": "72285f10f5c405329b40b28548aaf7b0d73320f5e4f670387c9a5342e2d01ef6",
+        "32": "95e22a5915de593daa54c267bdf6b598a306041a1239b8a35a46dbcc8bd2dfd3",
+        "64": "3efc1070d55f8bfd4d5bf5c76b08dbbfd8640701272a6e1c6500682f28e4331c"
+      }
+    },
+    "minecraft:item/dark_oak_boat": {
+      "outline": "minecraft:item/oak_boat",
+      "paint": "35937e554b0d163c5943b58d35d1faaf044f661d1fd7b14733bf397d6cd52e30",
+      "source": "d22a399c7d369e1230a53026d53b733862c08e77ac9ea5a80851af9e42f98421",
+      "rgba": {
+        "16": "8ddf01d88abcab3c15376756c46937585c90c50688a4700fa16f22ad93eed337",
+        "32": "f00a7dcece5bad40cf7105de26336acd970c6d83f6b3a17ad67ef089225ca3d8",
+        "64": "ef1172f58b5969fbe690051220195e0622d6637061549fef94c034d52fd69a00"
+      }
+    },
+    "minecraft:item/dark_oak_chest_boat": {
+      "outline": "minecraft:item/oak_chest_boat",
+      "paint": "6bea275532d7d7e8b3174dc5174d9aa3695e50faa437cd0776328fec1c532642",
+      "source": "ce7cfce6ed911f5c7badf391de6375bb20e56f72f793f066e5d016dbe27266cf",
+      "rgba": {
+        "16": "8dc2adc343d8bfacf522739fba33fac5df4c1986f075795d5ad7a028106984c1",
+        "32": "cfccc00474c7179e9e7656cbe6ea189d0cfa8cd9e16df620ec7994c185affc1a",
+        "64": "b95ff0d80be9541a55ae86e787616b2db83b1a97df760d0c637219e7b91d0c66"
+      }
+    },
+    "minecraft:item/gold_ingot": {
+      "outline": "minecraft:item/gold_ingot",
+      "paint": "02f2c74244e81907136f90b2877de86b3fa4a624c9e46943211d5184da5beb3e",
+      "source": "34c1dd6f3639ea2b65e22568aac2ec240898bedb51bd36fc410b3bbca745089f",
+      "rgba": {
+        "16": "ab874c2775cc138a772cc6479d7f7d5b6a058a16a783d83564a9f9193ee2b4a5",
+        "32": "7b245e08ddb015f392263b7e2150c6ecc02727b647cda9e895cc4eb56cf828c7",
+        "64": "fa8ccbaa44c247d73425e3144cab4a3824852725d0642ae55cf8a4da71fdc1df"
+      }
+    },
+    "minecraft:item/iron_ingot": {
+      "outline": "minecraft:item/iron_ingot",
+      "paint": "cf3fc7f8cba3f24436476d18aae03b198fc779d43813dc8988422e19d9306755",
+      "source": "5b855a75c0de56b154b73a05cd2785e3fdd2916e2265f5398678b497218c26d7",
+      "rgba": {
+        "16": "18f4ea4b0b9c52cd4e14f99bc7edd3c69b0aff95f7b675a45a66535ea903476d",
+        "32": "52eaf32268e717ea32e8b861b094797da859ca3993eb59c384d8e8f535ceb6da",
+        "64": "ecb9eabc50562d7cc8bfef596415199424c86ef5f1b64771834d50c3bbe79667"
+      }
+    },
+    "minecraft:item/jungle_boat": {
+      "outline": "minecraft:item/oak_boat",
+      "paint": "1579c211b2309fb5ce5eb71185141fa81e995a4d25bbe40c470d1b8e28ae6276",
+      "source": "d5c7e8b3c0095ecd02a6a935a7470e13a90299a6cc4fd9b3f3491a7944adb8e6",
+      "rgba": {
+        "16": "acc81539a68c52c0faa92184bb38850dada57d2287865764bed8dd51ebc10a97",
+        "32": "58d125c68dc3e90c8f848eaa4d5f06bb8f33bb5c0ac70fc44af1861c974f7be6",
+        "64": "e73c39f9d609155fdca1fca37f14756c8c5fb1b1f80517d40d154901a50cc61e"
+      }
+    },
+    "minecraft:item/jungle_chest_boat": {
+      "outline": "minecraft:item/oak_chest_boat",
+      "paint": "76e91660e983754ace0e3d1fa54886c59a32b52ba34eef45cdcc2f9e3b589b92",
+      "source": "41013eb4958894eb769473e88ab3a0ad6bb0a4c48e299ab71832464e69e2febd",
+      "rgba": {
+        "16": "9521c80e07f4b36c7931a7e2c080d20f5ca2a9d09b1ee0691f06e3b81823f3eb",
+        "32": "1cdbfa60b11c8677d40b341b2f2b4dac93184260adfd2ecec44a53eab8812ec5",
+        "64": "9f0b22d58019bb14390fa5d963f3d0f2a79dec52dc690071fb8fc226441d3b6a"
+      }
+    },
+    "minecraft:item/mangrove_boat": {
+      "outline": "minecraft:item/oak_boat",
+      "paint": "c2f929f270b0791c1cf85a29bdacdfd2c08113a62cfbd8a73c3aeff8f2256269",
+      "source": "1573b4990bee260cff8d14f1d53ddf5fbe88a6c982989d14900ed98cf6ba7842",
+      "rgba": {
+        "16": "93e397d8d4d052610789ebfa5f0caf3bade1f48b1ec69ed64c0bce1153a9214c",
+        "32": "1b3434d001c494fa7b4b60397f79d812fe216ff324f510cdcc45c4b03846392c",
+        "64": "69a0dffeebe3cf92be79672053b6fa64920757692aa1a3beef0a7f9c1f386780"
+      }
+    },
+    "minecraft:item/mangrove_chest_boat": {
+      "outline": "minecraft:item/oak_chest_boat",
+      "paint": "26171ca0f095d338f22386239eff50529728d81ecef2dca27d491c4877dc2c99",
+      "source": "ef32521fc1a6d4a80ef3b4eabc9a0265e9dd3567fc8f16015ff75520969a9379",
+      "rgba": {
+        "16": "1593060db5ad1d92ca3c4e90a7af21a79fb9879aaa58c9bdcf0b6fdff49661a2",
+        "32": "2e000feb9b5a45fda2e850c08beec8fb8cdfeea77cd2844b68e4aaeaf632d839",
+        "64": "1534f643231aef5a6515e0347a79c478c51bf4df10856df7dd55cb2e397ef428"
+      }
+    },
+    "minecraft:item/netherite_ingot": {
+      "outline": "minecraft:item/netherite_ingot",
+      "paint": "605729e1915ed8573a74f29077d1070728af270de9c8da59cd8bcc876149b7f9",
+      "source": "92911fd2d3e0b322b9a57db3b896e2ac08df0a78632d24e18299eb156b63c2d0",
+      "rgba": {
+        "16": "0617fcd8c9d6c81b128f4e8c401abdfa1d59d0482183a0cc941bd40f961777ed",
+        "32": "6917d2c723a1580b8c3cbb03cb796c27b21201a272e48290f4776eaef1b155b9",
+        "64": "c154c1c9bfb12eb6fe2088ad955cb2787b7350b828b305b492bd61d0a4c01749"
+      }
+    },
+    "minecraft:item/oak_boat": {
+      "outline": "minecraft:item/oak_boat",
+      "paint": "854b19d636e563e4899bc9bb90bf49a3e0d55f08d517e1cbce189bec3b9fd02e",
+      "source": "8d4b722f952d63044ab9f89a5b7927ab56239f451bf902f5a8841f05129518ee",
+      "rgba": {
+        "16": "4a72bd9387334108fe3d00854cb3b534d26944c9b9294153e77b87a0f2f61a63",
+        "32": "479f6ba8f1939fcd8249520eea189afc1dc8bb489d4e2d40a37c1fae7ed930e7",
+        "64": "849c5480d189c2bfa9a85302e37b0b15ff89f8206d372637d39e40bda22a6b35"
+      }
+    },
+    "minecraft:item/oak_chest_boat": {
+      "outline": "minecraft:item/oak_chest_boat",
+      "paint": "ed557d8c005290f610911b8dc6bfa38d2b4ffd16207d9bff56231cbc05ec2bcd",
+      "source": "895e9e9e0c2ec019a17e88280eecfacfcce30ebda22649e7bf9c0d2611e2b3df",
+      "rgba": {
+        "16": "7f99399369eeb92028ead1e2cc1405911887afd7f1f826c3eeccb1b739acb873",
+        "32": "fb7ba7acebd6e558cef80634ef73e3b7f29c4db4448fcf75dc8a33729d827cdf",
+        "64": "febe4a8068a77daf61a0c27bb7eaea43723c8e8e275d52d875f23438c2cf9726"
+      }
+    },
+    "minecraft:item/shears": {
+      "outline": "minecraft:item/shears",
+      "paint": "ec38e6f5396cdfb00c5db6d1198549b7d1861035f4288a4598c03f15c8238c5e",
+      "source": "c23ee240e1c92f9bdd264225c72c143c07f1d2ab6970e1fbf7cd03bdc88378b6",
+      "rgba": {
+        "16": "5a74b83477248f33e3afc580cc15653f20343b4133461d0574a7197482549854",
+        "32": "b0bd5ffa2b147dd1e2839233a21e0b1faee4497317b51d62a67cdde4b23f495d",
+        "64": "99fc9d99e73dc0c081e4bf75942ae2a5c3ec9f52195bf1bbc40d697ecdbd439e"
+      }
+    },
+    "minecraft:item/spruce_boat": {
+      "outline": "minecraft:item/oak_boat",
+      "paint": "e83db34d0b6082b5cf1c768e867f6eea9022b4483217462016e1535b7ef3b7a9",
+      "source": "c16917434768cc559473296a022db6db5f366f6f38e2a5f1367a691f53a9aba4",
+      "rgba": {
+        "16": "62431f3d5abd3c76d08d1c3131131c17fd564c24010b3a18ed0464abfc86b9ae",
+        "32": "e3ff0bbaeb9887541c29d30917574c6fa188a8d7d6841758f1db259a8332774d",
+        "64": "b21980043c08449474ba15761f5b5ddd66a3a66768f4422e38e374aedafe123e"
+      }
+    },
+    "minecraft:item/spruce_chest_boat": {
+      "outline": "minecraft:item/oak_chest_boat",
+      "paint": "fc96f7cfc69dae1eff118c6a11c4e4ad7fe473e37997693a5c9fa44da0048aa3",
+      "source": "ee295049abda18774bb2f8cb4eaa542ce8842d5bbf5c7e9c54ceb3e0a322fd66",
+      "rgba": {
+        "16": "f8c5853dae7adeb5f6803ac989e935dbdbd1069c6ad2f84b162b09a40b5020f0",
+        "32": "afb282e006b9dd10bf10480c33670ccf5758c605e6f066ce220453882ed2a8f6",
+        "64": "bf3b6d5d873edbac27481cfafae69c1edb35628cfd9915c4a0f7eaa33e616d7d"
+      }
+    },
+    "minecraft:item/wooden_axe": {
+      "outline": "minecraft:item/wooden_axe",
+      "paint": "ec49b2c08a7e07b73198d47a4e7bb27ab835180bc6d4e80a96a4156895cc7ba9",
+      "source": "06a763c9e6f29932279ba7f6c70826ccdba5b61a12a76295d72156f90fb5bfcd",
+      "rgba": {
+        "16": "0109529a2bdcb91b7f15581fc44ba67d7efc92012194fa438c67de2c5771c48d",
+        "32": "526269bf8501e522ba092c3e560808f54daa705082e0d30e4365c327ad5f43ae",
+        "64": "44134ab687051564d55fa3ce71a8199d0802ffee4c9d0ce89c6cacad6a2e2eac"
+      }
+    },
+    "minecraft:item/wooden_hoe": {
+      "outline": "minecraft:item/wooden_hoe",
+      "paint": "36ef2f1eacbbaaaef97a90e2514865463f69e6a339801100e4eca1654d75ad69",
+      "source": "7a6c74a11d4e3f190828cba8b72cb410e4bf27ea2fd48b60a3b6e1fc5e4beffb",
+      "rgba": {
+        "16": "e1d56a74cd794c583db835fcc1ab09f0e45e45fe4b01722671e3a88ec951ccf4",
+        "32": "9853de2d12c992fcb5c119b61a42e7310eb942853850cd60836338ef4287ec5e",
+        "64": "4aa20f4bd664ab21d3c8a391c4b1aa935c927e4f1b225387c50d2a1d111bcc23"
+      }
+    }
+  },
+  "outlines": {
+    "coppermine:item/bronze_ingot": {
+      "open": [
+        0,
+        0,
+        0
+      ]
+    },
+    "coppermine:item/piercing_cartridge": {
+      "open": [
+        0,
+        0,
+        0
+      ]
+    },
+    "coppermine:item/red_alloy_wire": {
+      "open": [
+        0,
+        0,
+        0
+      ]
+    },
+    "coppermine:item/rose_gold_ingot": {
+      "open": [
+        0,
+        0,
+        0
+      ]
+    },
+    "coppermine:item/steel_ingot": {
+      "open": [
+        0,
+        0,
+        0
+      ]
+    },
+    "coppermine:item/tin_ingot": {
+      "open": [
+        0,
+        0,
+        0
+      ]
+    },
+    "create:item/bar_of_chocolate": {
+      "open": [
+        0,
+        0,
+        0
+      ]
+    },
+    "create:item/brass_ingot": {
+      "open": [
+        0,
+        0,
+        0
+      ]
+    },
+    "create:item/builders_tea": {
+      "open": [
+        1,
+        1,
+        1
+      ]
+    },
+    "create:item/propeller": {
+      "open": [
+        0,
+        0,
+        0
+      ]
+    },
+    "create:item/track": {
+      "open": [
+        3,
+        3,
+        3
+      ]
+    },
+    "create:item/whisk": {
+      "open": [
+        2,
+        3,
+        3
+      ],
+      "joins": {
+        "16": [
+          [
+            12,
+            1
+          ],
+          [
+            10,
+            2,
+            11,
+            2
+          ],
+          [
+            11,
+            3
+          ],
+          [
+            10,
+            4
+          ],
+          [
+            9,
+            5
+          ],
+          [
+            9,
+            6,
+            8,
+            6
+          ],
+          [
+            8,
+            7
+          ]
+        ],
+        "32": [
+          [
+            26,
+            10
+          ],
+          [
+            25,
+            10,
+            26,
+            10
+          ],
+          [
+            24,
+            11,
+            25,
+            11
+          ],
+          [
+            23,
+            12
+          ]
+        ],
+        "64": [
+          [
+            56,
+            18
+          ],
+          [
+            55,
+            19
+          ]
+        ]
+      },
+      "open_edges": {
+        "16": [
+          [
+            9,
+            4
+          ]
+        ],
+        "32": [
+          [
+            26,
+            11
+          ],
+          [
+            25,
+            12
+          ],
+          [
+            24,
+            13
+          ],
+          [
+            27,
+            11
+          ],
+          [
+            26,
+            12
+          ],
+          [
+            25,
+            13
+          ]
+        ],
+        "64": [
+          [
+            55,
+            20
+          ],
+          [
+            54,
+            21
+          ],
+          [
+            53,
+            22
+          ],
+          [
+            52,
+            23
+          ],
+          [
+            46,
+            29
+          ],
+          [
+            55,
+            21
+          ],
+          [
+            54,
+            22
+          ],
+          [
+            53,
+            23
+          ]
+        ]
+      }
+    },
+    "create:item/zinc_ingot": {
+      "open": [
+        0,
+        0,
+        0
+      ]
+    },
+    "minecraft:item/bamboo_chest_raft": {
+      "open": [
+        0,
+        0,
+        0
+      ]
+    },
+    "minecraft:item/bamboo_raft": {
+      "open": [
+        0,
+        0,
+        0
+      ]
+    },
+    "minecraft:item/copper_ingot": {
+      "open": [
+        0,
+        0,
+        0
+      ]
+    },
+    "minecraft:item/gold_ingot": {
+      "open": [
+        0,
+        0,
+        0
+      ]
+    },
+    "minecraft:item/iron_ingot": {
+      "open": [
+        0,
+        0,
+        0
+      ]
+    },
+    "minecraft:item/netherite_ingot": {
+      "open": [
+        0,
+        0,
+        0
+      ]
+    },
+    "minecraft:item/oak_boat": {
+      "open": [
+        0,
+        0,
+        0
+      ]
+    },
+    "minecraft:item/oak_chest_boat": {
+      "open": [
+        0,
+        0,
+        0
+      ]
+    },
+    "minecraft:item/shears": {
+      "open": [
+        2,
+        2,
+        2
+      ],
+      "joins": {
+        "16": [
+          [
+            4,
+            8
+          ],
+          [
+            4,
+            12
+          ],
+          [
+            3,
+            14
+          ]
+        ],
+        "64": []
+      },
+      "open_edges": {
+        "16": [
+          [
+            11,
+            3
+          ],
+          [
+            10,
+            4
+          ]
+        ],
+        "64": [
+          [
+            60,
+            11
+          ],
+          [
+            37,
+            24
+          ],
+          [
+            36,
+            25
+          ]
+        ]
+      }
+    },
+    "minecraft:item/wooden_axe": {
+      "open": [
+        0,
+        0,
+        0
+      ]
+    },
+    "minecraft:item/wooden_hoe": {
+      "open": [
+        0,
+        0,
+        0
+      ],
+      "joins": {
+        "16": [
+          [
+            12,
+            3
+          ],
+          [
+            6,
+            8
+          ],
+          [
+            5,
+            9
+          ],
+          [
+            4,
+            10
+          ],
+          [
+            3,
+            11
+          ],
+          [
+            2,
+            14
+          ]
+        ],
+        "64": [
+          [
+            3,
+            60
+          ]
+        ]
+      }
+    }
+  }
+}
