@@ -1,0 +1,26 @@
+{
+ "action": "4951dbe504dc",
+ "game_time_after": 2940,
+ "game_time_before": 2936,
+ "image": "09-empty.png",
+ "screen": {
+  "class": "dev.zythis.coppermine.client.CoordinatorScreen",
+  "height": 340,
+  "present": true,
+  "title": "Workshop production",
+  "width": 540
+ },
+ "step": "frame",
+ "wall": "2026-12-29T12:56:45",
+ "window": {
+  "active": true,
+  "fullscreen": false,
+  "gui_height": 340,
+  "gui_scale": 2.0,
+  "gui_width": 540,
+  "height": 680,
+  "screen_height": 680,
+  "screen_width": 1080,
+  "width": 1080
+ }
+}
