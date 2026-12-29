@@ -28,3 +28,12 @@ The staged street used the #800 QA save, operator placement of the water-drive p
 1. Start a Tier II guide on the commissioned press. Leave an item on the Depot and check that Test is disabled. Clear it, start the test, drop one copper ingot and reopen the book. [Proven water press](p2trial.png).
 2. Finish. Reopen the same press. Compare [Island](island.png) and [Style](style.png) without changing the 56 additions or the building ID.
 3. Open [Clockmaker](bench.png), read How to and return via Workshop. No second lot or replacement building is needed. Automated trials separately exercise the Deployer in all four directions.
+
+## Keeping the first line operating
+
+[ac927261](https://github.com/zekenaulty/Coppermine/commit/ac9272613507ee162dec201c1992bd69ee524924) added the fitting. The focused server passed 46 cases. A second run with two activation callback tests passed 48. The activation tests remove the hood synchronously on the washer or furnace block update and check for a lost charge, premature product or retained speed bonus.
+
+* In `WorkshopStreetGameTests`, the first two ports come from the real depot reward stack. Structure placement, the initial Tier II record and crafting components are staged. The actual guide, test action and first delivery earn the sawmill its Tier III status. An earlier request fails. A paused port also blocks payment. The same confirmation cannot pay twice.
+* The fitting uses two Brass Funnels, two Brass Sheets and two Comparators. The first shop keeps both installed block entities, its outlet policy and its collected log. The staged press nine blocks away uses the resulting two ports. Both shops then deliver to separate barrels. The final counts are two stripped logs and one copper sheet.
+* `WorkshopFittingGameTests` covers the inventory and worn Work Belt. It checks insufficient plain stock, a named part, offhand items, split stacks, a full inventory and exact output capacity.
+* In a disposable McBotty session with jar SHA-256 `ddb04ba98407b2df9806da86ea3f94a060d0e23fd1f66c308fad692250776b57`, the builder opened the [Tier V Smeltery](upkeepguide.png) and declined the [fitting bill](confirm.png), then reopened it and accepted. The game reported two Precision Funnels and none of the three supplied component types remaining. The player held a plain book throughout. No survival gathering time is included.
