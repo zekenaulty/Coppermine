@@ -28,41 +28,47 @@ import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
-/** K1 street at 16 producer RPM. Change the manual controls while the producer owns the paid work. */
+/** K1 street at 16 producer RPM. Check both destinations for two real batches. */
 @GameTestHolder("coppermine")
 @PrefixGameTestTemplate(false)
 public final class MasonryReversalGameTests {
     private static final String BATCH = "masonry_reversal";
     private enum Choice { PAVE, SEND, HOLD }
+    private enum Change { NONE, WHILE_PAID, WHEN_FREE, BEFORE_REFILL }
 
     @GameTest(template = "works_lot", batch = BATCH, timeoutTicks = 1100)
     public static void paveAndRefill(GameTestHelper h) {
-        new Street(h, "Pave", Choice.PAVE, Choice.PAVE, false);
+        new Street(h, "Pave", Choice.PAVE, Change.NONE);
     }
 
     @GameTest(template = "works_lot", batch = BATCH, timeoutTicks = 1100)
     public static void sendAndRefill(GameTestHelper h) {
-        new Street(h, "Send", Choice.SEND, Choice.SEND, false);
+        new Street(h, "Send", Choice.SEND, Change.NONE);
     }
 
     @GameTest(template = "works_lot", batch = BATCH, timeoutTicks = 1100)
     public static void reverseBeforePickup(GameTestHelper h) {
-        new Street(h, "ToPave", Choice.SEND, Choice.PAVE, false);
+        new Street(h, "ToPave", Choice.SEND, Change.WHILE_PAID);
     }
 
     @GameTest(template = "works_lot", batch = BATCH, timeoutTicks = 1100)
     public static void reverseBeforePlacement(GameTestHelper h) {
-        new Street(h, "ToSend", Choice.PAVE, Choice.SEND, false);
+        new Street(h, "ToSend", Choice.PAVE, Change.WHILE_PAID);
+    }
+
+    @GameTest(template = "works_lot", batch = BATCH, timeoutTicks = 1100)
+    public static void stopDeliverWithFourFree(GameTestHelper h) {
+        new Street(h, "FourFree", Choice.SEND, Change.WHEN_FREE);
     }
 
     @GameTest(template = "works_lot", batch = BATCH, timeoutTicks = 1100)
     public static void sendAfterPaving(GameTestHelper h) {
-        new Street(h, "PaveSend", Choice.PAVE, Choice.PAVE, true);
+        new Street(h, "PaveSend", Choice.PAVE, Change.BEFORE_REFILL);
     }
 
     @GameTest(template = "works_lot", batch = BATCH, timeoutTicks = 1100)
     public static void paveAfterReturn(GameTestHelper h) {
-        new Street(h, "SendPave", Choice.SEND, Choice.SEND, true);
+        new Street(h, "SendPave", Choice.SEND, Change.BEFORE_REFILL);
     }
 
     private record Reading(int stone, long home, int floor, long free, long pending, int cargo,
@@ -73,7 +79,7 @@ public final class MasonryReversalGameTests {
         final ServerLevel level;
         final String name;
         final Choice first;
-        final boolean switchNext;
+        final Change change;
         final ServerPlayer player;
         final ProjectTableEntity home, receiver;
         final ArtisanGolemEntity producer, builder, courier;
@@ -84,14 +90,14 @@ public final class MasonryReversalGameTests {
         final ItemStack bricks = new ItemStack(STONE_BRICKS);
         long start, orderId, settled = -1;
         int batch = 1, pickups, arrivals;
-        boolean paid;
+        boolean paid, stopped;
         Reading last;
 
-        Street(GameTestHelper h, String name, Choice initial, Choice first, boolean switchNext) {
+        Street(GameTestHelper h, String name, Choice initial, Change change) {
             this.h = h;
             this.name = name;
-            this.first = first;
-            this.switchNext = switchNext;
+            this.change = change;
+            first = change == Change.WHILE_PAID || change == Change.WHEN_FREE ? opposite(initial) : initial;
             level = h.getLevel();
             for (var p : BlockPos.betweenClosed(1, 2, 1, 19, 2, 16)) h.setBlock(p, Blocks.STONE);
             player = VillageBoardGameTests.viewer(level, "K2" + name);
@@ -195,10 +201,14 @@ public final class MasonryReversalGameTests {
             h.assertTrue(read().equals(new Reading(4, 64, 64, 0, 0, 0, 0, 0, GolemMobility.Phase.DOCKED)),
                     "different initial state");
             controls(initial);
-            if (initial != first) {
+            if (change == Change.WHILE_PAID) {
                 h.runAfterDelay(20, () -> reverse(Choice.HOLD));
                 h.runAfterDelay(40, () -> reverse(first));
             }
+        }
+
+        Choice opposite(Choice choice) {
+            return choice == Choice.PAVE ? Choice.SEND : Choice.PAVE;
         }
 
         void reverse(Choice choice) {
@@ -253,8 +263,7 @@ public final class MasonryReversalGameTests {
                     order.pending(), cargo.getCount(), there, placed, drive.phase());
         }
 
-        void observe() {
-            var r = read();
+        void trace(Reading r) {
             if (!r.equals(last)) {
                 LogUtils.getLogger().info("K2_STREET {} t={} batch={} {} DU={}", name, h.getTick() - start,
                         batch, r, drive.charge());
@@ -274,22 +283,51 @@ public final class MasonryReversalGameTests {
                     arrivals++;
                 }
                 if (last != null && r.placed != last.placed)
-                    h.assertTrue(paid && r.placed == last.placed + 1 && r.home == last.home - 1, "paving debit");
+                    h.assertTrue(paid && r.placed == last.placed + 1 && r.home == last.home + last.pending - 1, "paving debit");
                 last = r;
             }
+        }
+
+        void observe() {
+            var r = read();
+            trace(r);
             h.assertTrue(r.floor == 64 && r.home >= 64 && r.free == r.home - 64
                     && r.stone + r.home + r.pending + r.cargo + r.receiver + r.placed == 64 + batch * 4
                     && (r.pending == 0 || r.pending == 4), "stock or reserve " + r);
-            if (r.pending == 4) paid = true;
+            if (r.pending == 4 && !paid) {
+                var worker = producer.pendingUnits(bricks) == 4 ? producer : builder;
+                h.assertTrue(worker.pendingUnits(bricks) == 4 && worker.stationJob() != null
+                        && worker.stationJob().orderId() == orderId && (batch == 2 || worker == producer),
+                        "missing paid station job");
+                LogUtils.getLogger().info("K2_STREET {} t={} batch={} paid_by={} rpm={}", name, h.getTick() - start,
+                        batch, worker == producer ? "east" : "west", Math.abs(worker.getSpeed()));
+                paid = true;
+            }
+            if (change == Change.WHEN_FREE && batch == 1 && !stopped && r.free == 4) {
+                h.assertTrue(r.pending == 0 && r.cargo == 0 && drive.enabled(), "expected free stock before pickup");
+                controls(Choice.HOLD);
+                stopped = true;
+                h.runAfterDelay(20, () -> {
+                    h.assertTrue(read().equals(r), "stock moved while both held");
+                    controls(Choice.PAVE);
+                });
+            }
             if (!paid || r.pending != 0 || drive.away() || r.cargo != 0) return;
 
-            int deliveries = batch == 1 ? (first == Choice.SEND ? 1 : 0)
-                    : switchNext ? 1 : first == Choice.SEND ? 2 : 0;
-            int paving = first == Choice.PAVE || batch == 2 && switchNext ? 4 : 0;
+            // One of each if the player switched. Otherwise the finished path cannot spend twice.
+            boolean switched = batch == 2 && change == Change.BEFORE_REFILL;
+            int deliveries = switched ? 1 : first == Choice.SEND ? batch : 0;
+            int paving = first == Choice.PAVE || switched ? 4 : 0;
+            h.assertTrue(r.placed <= paving && r.receiver + r.cargo <= 4 * deliveries, "wrong winner " + r);
             if (r.placed != paving || r.receiver != 4 * deliveries || plot().isEmpty() != (paving == 4)) return;
             if (settled < 0) settled = h.getTick();
             if (h.getTick() - settled < 85) return;
-            h.assertTrue(pickups == deliveries && arrivals == deliveries
+            checkSettlement(r, deliveries, paving);
+        }
+
+        void checkSettlement(Reading r, int deliveries, int paving) {
+            h.assertTrue(pickups == deliveries && arrivals == deliveries && r.stone == 0
+                    && (change != Change.WHEN_FREE || stopped)
                     && producer.batches() + builder.batches() == batch && courier.batches() == 0
                     && (paving == 4 ? builder.buildOrder() == null
                                     : builder.buildOrder() != null && builder.buildOrder().current(plot()))
@@ -304,8 +342,9 @@ public final class MasonryReversalGameTests {
                     name, h.getTick() - start, batch, builder.isPausedByRedstone(), drive.enabled(), arrivals, r, drive.charge());
             if (batch == 1) {
                 batch++;
-                if (switchNext) controls(first == Choice.PAVE ? Choice.SEND : Choice.PAVE);
+                if (change == Change.BEFORE_REFILL) controls(opposite(first));
                 feed();
+                trace(read());
                 paid = false;
                 settled = -1;
             } else {
