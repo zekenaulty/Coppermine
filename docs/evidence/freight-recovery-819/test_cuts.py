@@ -16,12 +16,13 @@ def fixture(image):
     """Give each synthetic participant the same generation, even for zero delta."""
     r = EXPECTED[image]
     parts = {
-        "north": [image.north, r.source_lot],
-        "book": [r.stamps, r.transit, r.account, r.received, r.held],
-        "west": [r.booked, r.local, r.free, r.spent],
-        "witness": [image.book],
+        "north": dict(total=image.north, lot_units=r.source_lot),
+        "book": dict(stamps=r.stamps, transit=r.transit, account=r.account, received=r.received, held=r.held),
+        "west": dict(booked=r.booked, local=r.local, free=r.free, spent=r.spent),
+        "witness": {},
     }
-    return {name: json.dumps(["ford-A", image.book, fields]).encode() for name, fields in parts.items()}
+    return {name: json.dumps(dict(lot="ford-A", phase=image.book, **fields)).encode()
+            for name, fields in parts.items()}
 
 
 def read(root):
@@ -128,3 +129,25 @@ class ReopenChecks(unittest.TestCase):
                     self.assertEqual(openings(read(root)), [end])
                     self.assertEqual(len(winners), 1 if recheck else 2)
                     self.assertEqual(len(winners) * units > 16, not recheck)
+
+    def test_delayed_repair_after_another_caller_finishes_and_spends(self):
+        # One caller plans the missing West write. While it waits, a second
+        # finishes the exact same repair and the recipient uses twelve.
+        with TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            target, spent = fixture(WITHDRAWN), fixture(USED)
+            replace_files(root, dict(target, west=fixture(ARRIVED)["west"]))
+            queued = read(root)
+            self.assertEqual(openings(queued), [])
+            replace_files(root, {"west": target["west"]})
+            self.assertEqual(openings(read(root)), [WITHDRAWN])
+            replace_files(root, spent)
+            self.assertNotEqual(read(root), queued)
+            # Deliberately force the obsolete write. Checking the balance on
+            # the local file alone would expose twelve already spent units.
+            replace_files(root, {"west": target["west"]})
+            conflict = read(root)
+            self.assertEqual(openings(conflict), [])
+            self.assertEqual(json.loads(conflict["west"])["local"], 16)
+            self.assertEqual(json.loads(conflict["book"])["received"], 16)
+            self.assertEqual(EXPECTED[USED].local, 4)
