@@ -1,6 +1,7 @@
 package dev.zythis.coppermine;
 
 import com.simibubi.create.AllBlocks;
+import com.simibubi.create.content.kinetics.base.DirectionalAxisKineticBlock;
 import java.util.List;
 import net.minecraft.world.level.block.Rotation;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
@@ -28,6 +29,17 @@ enum VillageBlueprint {
         () -> new ItemStack(Items.COPPER_INGOT, 2), workshop("ADAA", "AAAA", "AHXA")),
     MIX_HOUSE("Mixing house", "Building", 640, 448, 75, 30,
         () -> new ItemStack(Items.CLAY_BALL, 4), workshop("AVAA", "AAKA", "AIGA")),
+    SAWMILL("Sawmill", "Building", 512, 384, 75, 30,
+        () -> new ItemStack(Items.OAK_LOG, 2), List.of(
+            List.of("FFFF", "FFFF", "FFFF", "FFFF"),
+            List.of("PAAP", "AAAA", "ASXA", "PDAP"),
+            List.of("PAAP", "AAAA", "AAAA", "PAAP"),
+            List.of("P..P", "....", "....", "P..P"),
+            List.of("RRRR", "RRRR", "RRRR", "RRRR"))),
+    WASH_HOUSE("Wash house", "Mining", 576, 384, 75, 30,
+        () -> new ItemStack(Items.GRAVEL, 4), fanHouse(false)),
+    BLAST_HOUSE("Blast house", "Building", 640, 448, 75, 30,
+        () -> new ItemStack(Items.SAND, 4), fanHouse(true)),
     CANOPY("Meeting canopy", "Building", 768, 768, 180, 75,
         () -> new ItemStack(ProjectTableContent.BARREL_DRAWER.get()), List.of(
             List.of("FFFFF", "FFFFF", "FFFFF", "FFFFF", "FFFFF"),
@@ -72,7 +84,28 @@ enum VillageBlueprint {
             List.of("RRRR", "RRRR", "RRRR", "RRRR"));
     }
 
-    boolean workshop() { return this == MILL_HOUSE || this == PRESS_HOUSE || this == MIX_HOUSE; }
+    // The fan blows left, ending at a full stone stop. The hood leaves only a loading slot
+    // above the depot. Water needs front and rear dams. The sealed grate has no fluid.
+    private static List<List<String>> fanHouse(boolean blast) {
+        return List.of(List.of("FFFFF", "FFFFF", "FFFFF", "FFFFF"),
+            List.of("PAAAP", blast ? "AAAAA" : "AATAA", blast ? "TDENX" : "TDUNX", blast ? "PAAAP" : "PATAP"),
+            List.of("PAAAP", "AAAAA", blast ? "AJAAA" : "AAAAA", "PAAAP"),
+            List.of("P...P", ".....", ".....", "P...P"),
+            List.of("RRRRR", "RRRRR", "RRRRR", "RRRRR"));
+    }
+
+    boolean workshop() {
+        return switch (this) {
+            case MILL_HOUSE, PRESS_HOUSE, MIX_HOUSE, SAWMILL, WASH_HOUSE, BLAST_HOUSE -> true;
+            default -> false;
+        };
+    }
+
+    boolean needsCoolerWorld(Level level) {
+        return this == WASH_HOUSE && level.dimensionType().ultraWarm();
+    }
+
+    static final String WATER_WARNING = "Build the wash house where water can stay in the trough.";
 
     record Cell(BlockPos pos, char symbol, Rotation rotation) {
         BlockState sample(boolean hot) { return VillageBlueprint.sample(symbol, hot).rotate(rotation); }
@@ -108,7 +141,13 @@ enum VillageBlueprint {
             case 'K' -> "hand crank under the shaft";
             case 'M' -> "millstone";
             case 'H' -> "mechanical press, shaft toward crank";
-            case 'X' -> "hand crank on the press shaft";
+            case 'X' -> "hand crank on the right end of the shaft";
+            case 'S' -> "mechanical saw, blade up, shaft toward crank";
+            case 'T' -> "solid stone bricks";
+            case 'E' -> "Sealed Blast Grate";
+            case 'U' -> "water source between the dams";
+            case 'N' -> "encased fan facing the depot";
+            case 'J' -> "lower stone brick slab above the depot";
             case 'V' -> "basin";
             case 'I' -> "mechanical mixer";
             case 'G' -> "small cogwheel, vertical axle";
@@ -130,6 +169,13 @@ enum VillageBlueprint {
             case 'D' -> AllBlocks.DEPOT.getDefaultState();
             case 'K', 'X' -> AllBlocks.HAND_CRANK.getDefaultState().setValue(BlockStateProperties.FACING,
                 symbol == 'K' ? Direction.DOWN : Direction.WEST);
+            case 'S' -> AllBlocks.MECHANICAL_SAW.getDefaultState().setValue(BlockStateProperties.FACING, Direction.UP)
+                .setValue(DirectionalAxisKineticBlock.AXIS_ALONG_FIRST_COORDINATE, true);
+            case 'T' -> Blocks.STONE_BRICKS.defaultBlockState();
+            case 'E' -> BlastGrate.block().defaultBlockState();
+            case 'U' -> Blocks.WATER.defaultBlockState();
+            case 'N' -> AllBlocks.ENCASED_FAN.getDefaultState().setValue(BlockStateProperties.FACING, Direction.EAST);
+            case 'J' -> Blocks.STONE_BRICK_SLAB.defaultBlockState();
             case 'M' -> AllBlocks.MILLSTONE.getDefaultState();
             case 'H' -> AllBlocks.MECHANICAL_PRESS.getDefaultState().setValue(BlockStateProperties.HORIZONTAL_FACING, Direction.EAST);
             case 'V' -> AllBlocks.BASIN.getDefaultState();
@@ -164,7 +210,12 @@ enum VillageBlueprint {
                 && level.getBlockState(pos.below()).is(Blocks.FARMLAND);
             case 'B' -> state.is(Blocks.BARREL);
             case 'D', 'M', 'V', 'I' -> state.is(expected.getBlock());
-            case 'K', 'X' -> state.is(expected.getBlock())
+            case 'U' -> !hot && state.is(Blocks.WATER) && state.getFluidState().isSource();
+            case 'T', 'J', 'E' -> state.equals(expected);
+            case 'S' -> state.is(expected.getBlock()) && state.getValue(BlockStateProperties.FACING) == Direction.UP
+                && state.getValue(DirectionalAxisKineticBlock.AXIS_ALONG_FIRST_COORDINATE)
+                    == expected.getValue(DirectionalAxisKineticBlock.AXIS_ALONG_FIRST_COORDINATE);
+            case 'K', 'X', 'N' -> state.is(expected.getBlock())
                 && state.getValue(BlockStateProperties.FACING) == expected.getValue(BlockStateProperties.FACING);
             case 'H' -> state.is(expected.getBlock())
                 && state.getValue(BlockStateProperties.HORIZONTAL_FACING).getAxis()

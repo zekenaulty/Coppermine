@@ -528,12 +528,7 @@ public final class NearbyVillages {
         }
 
         private boolean chooseWilds() {
-            if (wildsCandidates == null) wildsCandidates = NearbyVanillaVillages.candidates(level, entry.anchor).stream()
-                .filter(chunk -> {
-                    long dx = (long)chunk.getMiddleBlockX() - entry.anchor.getX();
-                    long dz = (long)chunk.getMiddleBlockZ() - entry.anchor.getZ();
-                    return dx * dx + dz * dz <= 336L * 336L;
-                }).toList();
+            if (wildsCandidates == null) wildsCandidates = NearbyVanillaVillages.nearExistingHome(level, entry.anchor);
             if (entry.candidate >= wildsCandidates.size()) {
                 registry.block(entry.owner, "No living native village is within 12 chunks of this established Wilds home. Its address and terrain were retained");
                 return true;

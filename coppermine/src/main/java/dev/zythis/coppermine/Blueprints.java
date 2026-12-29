@@ -39,6 +39,7 @@ public final class Blueprints {
     static void register(IEventBus bus) {
         NeoForge.EVENT_BUS.addListener(Blueprints::tick);
         NeoForge.EVENT_BUS.addListener(Blueprints::pickUp);
+        bus.addListener((RegisterPayloadHandlersEvent e) -> MillUpgrade.register(e.registrar("1")));
         bus.addListener((RegisterPayloadHandlersEvent e) -> e.registrar("1")
             .playToClient(View.TYPE, View.CODEC, (payload, context) -> context.enqueueWork(
                 () -> dev.zythis.coppermine.client.BlueprintGuide.receive(payload.tag)))
@@ -117,7 +118,7 @@ public final class Blueprints {
     }
 
     static boolean occupied(CompoundTag ledger) {
-        return PROJECTS.stream().anyMatch(ledger::contains);
+        return ledger.contains(MillUpgrade.KEY) || PROJECTS.stream().anyMatch(ledger::contains);
     }
 
     static boolean access(ServerPlayer player, BlockPos pos) {
@@ -153,6 +154,11 @@ public final class Blueprints {
             Copperline.say(player, "This copy has expired. Check your noticeboard or Schematic Table.");
             return false;
         }
+        var family = WorkshopLot.family(ticket);
+        if (family != null && family.needsCoolerWorld(player.level())) {
+            Copperline.say(player, VillageBlueprint.WATER_WARNING);
+            return false;
+        }
         var plan = ConstructionPlan.read(player.level(), ticket);
         if (plan == null) return false;
         for (var cell : plan.oriented(facing)) {
@@ -161,7 +167,7 @@ public final class Blueprints {
                 return false;
             }
         }
-        var lot = WorkshopLot.of(WorkshopLot.family(ticket), ground, facing);
+        var lot = WorkshopLot.of(family, ground, facing);
         if (lot != null) {
             var area = lot.accessible(player, false);
             if (area == null) return false;
@@ -218,6 +224,7 @@ public final class Blueprints {
     }
 
     static int recover(ServerPlayer player) {
+        if (MillUpgrade.cancel(player)) return 1;
         var ledger = VillageCommissions.ledger(player);
         var plot = active(ledger);
         if (plot.isEmpty() || !VillageCommissions.mayBuild(player)) return 0;
@@ -323,7 +330,7 @@ public final class Blueprints {
         @Override public Type<? extends CustomPacketPayload> type() { return TYPE; }
     }
 
-    private record Sent(UUID id, boolean anchored, String dimension, long origin, Direction facing, boolean legacy) {}
+    private record Sent(UUID id, boolean anchored, String dimension, long origin, Direction facing, boolean legacy, int layer) {}
     private static final Map<ServerPlayer, Sent> LAST = new WeakHashMap<>();
 
     private static void tick(PlayerTickEvent.Post event) {
@@ -333,7 +340,11 @@ public final class Blueprints {
         if (!plot.isEmpty() && player.tickCount % 20 == 0) refresh(player, plot);
         boolean anchored = plot.contains(PAPER);
         var ticket = new CompoundTag();
-        if (anchored) {
+        if (!anchored && data.contains(MillUpgrade.KEY)) {
+            plot = data.getCompound(MillUpgrade.KEY);
+            anchored = true;
+            if (sameWorld(player, plot)) ticket = plot;
+        } else if (anchored) {
             if (sameWorld(player, plot) && !plot.getBoolean("Built")) ticket = plot.getCompound(PAPER);
         } else {
             var id = copy(player.getMainHandItem(), player.getUUID());
@@ -348,7 +359,7 @@ public final class Blueprints {
         if (id == null && !LAST.containsKey(player)) return;
         var next = new Sent(id, anchored, player.level().dimension().location().toString(),
             anchored ? ground(plot).asLong() : 0, anchored ? facing(plot) : Direction.SOUTH,
-            plot.getString("Layout").equals("legacy_v1"));
+            plot.getString("Layout").equals("legacy_v1"), ticket.getInt("Layer"));
         if (next.equals(LAST.get(player))) return;
         var tag = new CompoundTag();
         if (id != null) {

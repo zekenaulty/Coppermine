@@ -7,7 +7,7 @@ The early village now has five inhabited trades with working Create machinery. E
 | Miller | Mason's house | A cobble generator, drill and millstone fill a barrel with sand | Miller's Quern |
 | Crusher | Armorer's house | Two opposing crushing wheels process supplied gravel into metal fines and clay dust | Crusher's Anvil |
 | Washer | Tannery | A fan blows through water onto an accessible depot | Wash Tub |
-| Smelter | Weaponsmith | A fan blows through the existing forge lava onto a depot | Casting Bench |
+| Smelter | Weaponsmith | A fan blows through a [Sealed Blast Grate](village-jobs.md#making-an-older-blast-house-safe) onto a guarded depot | Casting Bench |
 | Presswright | Toolsmith's house | A mechanical press turns ingots on a depot into metal sheets | Presswright's Bench |
 
 These are ordinary water-powered machines. The Miller supplies its own cobblestone. The other workshops let the player choose and supply the material to process. Products remain in a barrel or on the working depot. The resident is a native merchant with a work site, a bed and five levels of stock; the villager does not secretly supply inputs or operate an invisible production system.

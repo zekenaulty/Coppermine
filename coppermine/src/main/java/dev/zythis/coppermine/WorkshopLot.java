@@ -37,6 +37,12 @@ public record WorkshopLot(BlockPos ground, Direction forward, int height) {
     /** The authored industrial templates run to the player's left and have a central street connector. */
     BlockPos industrialOrigin() { return local(ENTRY + WIDTH / 2, 0, 0); }
 
+    // The hand crank marks the removable drive coupling on each starter.
+    BlockPos drive(VillageBlueprint plan) {
+        return plan.cells(ground.above(), forward).stream().filter(c -> c.symbol() == 'K' || c.symbol() == 'X')
+            .findFirst().orElseThrow().pos();
+    }
+
     static void identify(CompoundTag ticket) {
         var plan = family(ticket);
         if (plan != null && plan.workshop() && !ticket.hasUUID(ID)) ticket.putUUID(ID, UUID.randomUUID());
@@ -69,6 +75,7 @@ public record WorkshopLot(BlockPos ground, Direction forward, int height) {
         data.putUUID("Builder", player.getUUID());
         data.putString("Dimension", player.level().dimension().location().toString());
         data.putString("Village", village);
+        data.putBoolean("Commissioned", project.contains("Village"));
         data.putString("Family", plan.name());
         data.putString("Branch", "manual");
         data.putInt("Stage", 1);
@@ -76,17 +83,14 @@ public record WorkshopLot(BlockPos ground, Direction forward, int height) {
         data.putLong("Ground", ground.asLong());
         data.putString("Facing", forward.getName());
         data.putLong("Entrance", local(ENTRY, 0, 0).asLong());
-        data.putLong("Drive", switch (plan) {
-            case MILL_HOUSE -> local(1, 1, 2).asLong();
-            case PRESS_HOUSE -> local(2, 3, 2).asLong();
-            case MIX_HOUSE -> local(2, 2, 2).asLong();
-            default -> throw new IllegalArgumentException("No drive for " + plan);
-        });
+        data.putLong("Drive", drive(plan).asLong());
         data.putLong("IndustrialOrigin", industrialOrigin().asLong());
         var box = bounds();
         data.putLong("Min", BlockPos.asLong(box.minX(), box.minY(), box.minZ()));
         data.putLong("Max", BlockPos.asLong(box.maxX(), box.maxY(), box.maxZ()));
         VillageCommissions.Villages.in(player.serverLevel()).establish(id, data);
+        Copperline.say(player, "Crouch-use a book on the " + MillUpgrade.machineName(plan)
+            + " for the water drive and later upgrades.");
         Copperline.say(player, "Workshop established. Its 9×9 expansion lot is reserved against other workshops and commissions.");
     }
 
