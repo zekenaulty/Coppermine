@@ -75,6 +75,7 @@ public record WorkshopLot(BlockPos ground, Direction forward, int height) {
         data.putUUID("Builder", player.getUUID());
         data.putString("Dimension", player.level().dimension().location().toString());
         data.putString("Village", village);
+        data.putBoolean("Commissioned", project.contains("Village"));
         data.putString("Family", plan.name());
         data.putString("Branch", "manual");
         data.putInt("Stage", 1);
@@ -88,6 +89,8 @@ public record WorkshopLot(BlockPos ground, Direction forward, int height) {
         data.putLong("Min", BlockPos.asLong(box.minX(), box.minY(), box.minZ()));
         data.putLong("Max", BlockPos.asLong(box.maxX(), box.maxY(), box.maxZ()));
         VillageCommissions.Villages.in(player.serverLevel()).establish(id, data);
+        if (plan == VillageBlueprint.MILL_HOUSE)
+            Copperline.say(player, "For a water drive, crouch-use a book on this millstone to see the upgrade plan.");
         Copperline.say(player, "Workshop established. Its 9×9 expansion lot is reserved against other workshops and commissions.");
     }
 
