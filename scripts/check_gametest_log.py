@@ -32,7 +32,8 @@ import production_benchmark as benchmark
 # #784 checks rack loss between the two legs of an Assay charge.
 # #784 adds four press and Clockworks delivery, cost and interruption checks.
 # #784 adds two mill growth, six recovery comparisons and two interruption checks.
-MIN_REQUIRED = 2299
+# #807 adds eleven mobile construction, path and refund checks.
+MIN_REQUIRED = 2310
 BATCHES = json.loads((Path(__file__).parent / "fixtures/gametest_batches.json").read_text(encoding="utf-8"))
 BATCH = re.compile(r"Running test batch '([^']+)' \((\d+) tests\)\.\.\.")
 MARKERS = (

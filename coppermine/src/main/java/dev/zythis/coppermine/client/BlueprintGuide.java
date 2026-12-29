@@ -129,7 +129,7 @@ public final class BlueprintGuide {
     @SubscribeEvent static void render(RenderLevelStageEvent event) {
         if (event.getStage() != RenderLevelStageEvent.Stage.AFTER_TRANSLUCENT_BLOCKS) return;
         var mc = Minecraft.getInstance();
-        showing = locate(mc);
+        showing = !mc.options.hideGui && locate(mc);
         if (!showing) return;
         var camera = event.getCamera().getPosition();
         var pose = event.getPoseStack();
