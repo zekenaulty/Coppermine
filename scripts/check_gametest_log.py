@@ -34,7 +34,9 @@ import production_benchmark as benchmark
 # #784 adds two mill growth, six recovery comparisons and two interruption checks.
 # #807 adds eleven mobile construction, path and refund checks.
 # #784 checks the mobile mixer socket, blocked refund and player heater.
-MIN_REQUIRED = 2339
+# #813 checks packet registration guards and FTB login and preview encoding.
+# #811 adds 6 accounting, 3 preview, 3 masonry and 16 courier checks.
+MIN_REQUIRED = 2341
 BATCHES = json.loads((Path(__file__).parent / "fixtures/gametest_batches.json").read_text(encoding="utf-8"))
 BATCH = re.compile(r"Running test batch '([^']+)' \((\d+) tests\)\.\.\.")
 MARKERS = (

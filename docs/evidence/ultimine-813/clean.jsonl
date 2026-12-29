@@ -1,0 +1,8 @@
+{"tool": "coppermine:omni_tool", "block": "oak_fence", "ultimine": false, "before": {"cells": "XXX", "damage": 0, "bag_belt": [12, 19]}, "after": {"cells": "X.X", "damage": 1, "bag_belt": [12, 20]}}
+{"tool": "coppermine:omni_tool", "block": "oak_fence", "ultimine": true, "before": {"cells": "XXX", "damage": 0, "bag_belt": [12, 20]}, "after": {"cells": "...", "damage": 3, "bag_belt": [12, 23]}}
+{"tool": "coppermine:omni_tool", "block": "oak_planks", "ultimine": false, "before": {"cells": "XXX", "damage": 0, "bag_belt": [12, 12]}, "after": {"cells": "X.X", "damage": 1, "bag_belt": [12, 13]}}
+{"tool": "coppermine:omni_tool", "block": "oak_planks", "ultimine": true, "before": {"cells": "XXX", "damage": 0, "bag_belt": [12, 13]}, "after": {"cells": "...", "damage": 3, "bag_belt": [12, 16]}}
+{"tool": "minecraft:iron_axe", "block": "oak_fence", "ultimine": false, "before": {"cells": "XXX", "damage": 0, "bag_belt": [12, 23]}, "after": {"cells": "X.X", "damage": 1, "bag_belt": [13, 23]}}
+{"tool": "minecraft:iron_axe", "block": "oak_fence", "ultimine": true, "before": {"cells": "XXX", "damage": 0, "bag_belt": [13, 23]}, "after": {"cells": "...", "damage": 3, "bag_belt": [16, 23]}}
+{"tool": "minecraft:iron_axe", "block": "oak_planks", "ultimine": false, "before": {"cells": "XXX", "damage": 0, "bag_belt": [12, 16]}, "after": {"cells": "X.X", "damage": 1, "bag_belt": [13, 16]}}
+{"tool": "minecraft:iron_axe", "block": "oak_planks", "ultimine": true, "before": {"cells": "XXX", "damage": 0, "bag_belt": [13, 16]}, "after": {"cells": "...", "damage": 3, "bag_belt": [16, 16]}}
