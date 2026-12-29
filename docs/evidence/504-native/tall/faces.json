@@ -1,0 +1,239 @@
+{
+ "16": {
+  "aspect_flags": 145,
+  "measured": 98,
+  "different_alpha": 4,
+  "changes": {
+   "minecraft:entity/strider/strider": {
+    "faces": [
+     30,
+     30
+    ],
+    "size": [
+     64,
+     128
+    ],
+    "before": [
+     2,
+     4
+    ],
+    "after": [
+     0,
+     0
+    ]
+   },
+   "minecraft:entity/strider/strider_cold": {
+    "faces": [
+     30,
+     30
+    ],
+    "size": [
+     64,
+     128
+    ],
+    "before": [
+     2,
+     4
+    ],
+    "after": [
+     0,
+     0
+    ]
+   },
+   "minecraft:entity/strider/strider_saddle": {
+    "faces": [
+     30,
+     30
+    ],
+    "size": [
+     64,
+     128
+    ],
+    "before": [
+     2,
+     6
+    ],
+    "after": [
+     0,
+     0
+    ]
+   },
+   "minecraft:entity/witch": {
+    "faces": [
+     84,
+     90
+    ],
+    "size": [
+     64,
+     128
+    ],
+    "before": [
+     24,
+     4
+    ],
+    "after": [
+     0,
+     0
+    ]
+   }
+  }
+ },
+ "32": {
+  "aspect_flags": 145,
+  "measured": 98,
+  "different_alpha": 4,
+  "changes": {
+   "minecraft:entity/strider/strider": {
+    "faces": [
+     30,
+     30
+    ],
+    "size": [
+     128,
+     256
+    ],
+    "before": [
+     2,
+     4
+    ],
+    "after": [
+     0,
+     0
+    ]
+   },
+   "minecraft:entity/strider/strider_cold": {
+    "faces": [
+     30,
+     30
+    ],
+    "size": [
+     128,
+     256
+    ],
+    "before": [
+     2,
+     4
+    ],
+    "after": [
+     0,
+     0
+    ]
+   },
+   "minecraft:entity/strider/strider_saddle": {
+    "faces": [
+     30,
+     30
+    ],
+    "size": [
+     128,
+     256
+    ],
+    "before": [
+     2,
+     6
+    ],
+    "after": [
+     0,
+     0
+    ]
+   },
+   "minecraft:entity/witch": {
+    "faces": [
+     90,
+     90
+    ],
+    "size": [
+     128,
+     256
+    ],
+    "before": [
+     24,
+     6
+    ],
+    "after": [
+     0,
+     0
+    ]
+   }
+  }
+ },
+ "64": {
+  "aspect_flags": 145,
+  "measured": 98,
+  "different_alpha": 4,
+  "changes": {
+   "minecraft:entity/strider/strider": {
+    "faces": [
+     30,
+     30
+    ],
+    "size": [
+     256,
+     512
+    ],
+    "before": [
+     2,
+     4
+    ],
+    "after": [
+     0,
+     0
+    ]
+   },
+   "minecraft:entity/strider/strider_cold": {
+    "faces": [
+     30,
+     30
+    ],
+    "size": [
+     256,
+     512
+    ],
+    "before": [
+     2,
+     4
+    ],
+    "after": [
+     0,
+     0
+    ]
+   },
+   "minecraft:entity/strider/strider_saddle": {
+    "faces": [
+     30,
+     30
+    ],
+    "size": [
+     256,
+     512
+    ],
+    "before": [
+     2,
+     6
+    ],
+    "after": [
+     0,
+     0
+    ]
+   },
+   "minecraft:entity/witch": {
+    "faces": [
+     90,
+     90
+    ],
+    "size": [
+     256,
+     512
+    ],
+    "before": [
+     24,
+     6
+    ],
+    "after": [
+     0,
+     0
+    ]
+   }
+  }
+ }
+}

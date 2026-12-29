@@ -1,0 +1,29 @@
+{
+  "16": {
+    "pngs": {
+      "assets/minecraft/textures/entity/witch.png": "160499b72e83ed9412d906dbff24fc57b2d24f8aa779760ea24a2569db1a4088",
+      "assets/minecraft/textures/entity/strider/strider.png": "1b34be607fbf43f702c01971cd37053f6397dbb19810b385257589717cdde5e3",
+      "assets/minecraft/textures/entity/strider/strider_cold.png": "abdc0d46d6b67853c77407375d897c2db8b03229a80e7072aa3385f598ccc686",
+      "assets/minecraft/textures/entity/strider/strider_saddle.png": "828244e8462b4a217f45f923873cea512156ac889dc952cd90e24212b10d6daf"
+    },
+    "overlay": "d63d38ccec9532652156655184ab7dc8459479cc9906b6e06985602c69046a70"
+  },
+  "32": {
+    "pngs": {
+      "assets/minecraft/textures/entity/witch.png": "1aa6deeeb4b196f2cc9cb85f5aaf0c86a098f268b40cc6b6d487cac5122ac332",
+      "assets/minecraft/textures/entity/strider/strider.png": "3689d75ab65f69bb409dff01550a0088815ba6f2e7cf6cf8186dd1aae9897950",
+      "assets/minecraft/textures/entity/strider/strider_cold.png": "f78cfec2b8e026093b58d5a3115ce27d3aa9c90c9a0b4d3f48fc4ff47f5f7c5c",
+      "assets/minecraft/textures/entity/strider/strider_saddle.png": "130c3729ed7bfbd63ee891fee858292c39c9a089f69ee12d511ceb0b4cb00ba5"
+    },
+    "overlay": "2d82813f08102b5b98557baccc73e15afb706be69d68291efe307063b34b4dba"
+  },
+  "64": {
+    "pngs": {
+      "assets/minecraft/textures/entity/witch.png": "3c3d52e5408a0f3778659408b7e34e51361625f65be96723670f985383e8d09e",
+      "assets/minecraft/textures/entity/strider/strider.png": "3bff13d802a7188e782e2ae2e6c62bbb626fa5571bae12d803af7eaad687f723",
+      "assets/minecraft/textures/entity/strider/strider_cold.png": "4f797963e9bdf50736e3003321598eaaa1062ee1530fee6b8031769ef6b04dac",
+      "assets/minecraft/textures/entity/strider/strider_saddle.png": "481518e813a1ab04f4f37758dc7abd024acb98a04855e22a5b4f6a4b59c079a1"
+    },
+    "overlay": "250ea30ca875e8fed86e2620b1039d24c9845dd314817fd95e64073d3977ae1c"
+  }
+}

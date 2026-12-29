@@ -1,0 +1,210 @@
+{
+  "commit": "88e181dc5563f3c211fdd163ac29f32ddfa80a6a",
+  "shared_model_inputs": [
+    "assets/minecraft/textures/block/blue_concrete.png",
+    "assets/minecraft/textures/block/copper_grate.png",
+    "assets/minecraft/textures/block/cut_copper.png",
+    "assets/minecraft/textures/block/cyan_terracotta.png",
+    "assets/minecraft/textures/block/dark_oak_planks.png",
+    "assets/minecraft/textures/block/gold_block.png",
+    "assets/minecraft/textures/block/lava_still.png",
+    "assets/minecraft/textures/block/snow.png"
+  ],
+  "editions": {
+    "16": {
+      "shared_inputs_present": 8,
+      "block": {
+        "total": 189,
+        "covered": 189,
+        "inherited": []
+      },
+      "item": {
+        "total": 314,
+        "covered": 314,
+        "inherited": []
+      },
+      "entity": {
+        "total": 35,
+        "covered": 34,
+        "inherited": [
+          "assets/coppermine/textures/entity/bench_golem.png"
+        ]
+      },
+      "gui": {
+        "total": 61,
+        "covered": 0,
+        "inherited": [
+          "assets/coppermine/textures/gui/container/project_table.png",
+          "assets/coppermine/textures/gui/sprites/station/board.png",
+          "assets/coppermine/textures/gui/sprites/station/button.png",
+          "assets/coppermine/textures/gui/sprites/station/button_danger.png",
+          "assets/coppermine/textures/gui/sprites/station/button_danger_highlighted.png",
+          "assets/coppermine/textures/gui/sprites/station/button_disabled.png",
+          "assets/coppermine/textures/gui/sprites/station/button_highlighted.png",
+          "assets/coppermine/textures/gui/sprites/station/button_primary.png",
+          "assets/coppermine/textures/gui/sprites/station/button_primary_highlighted.png",
+          "assets/coppermine/textures/gui/sprites/station/button_selected.png",
+          "assets/coppermine/textures/gui/sprites/station/button_selected_disabled.png",
+          "assets/coppermine/textures/gui/sprites/station/button_selected_highlighted.png",
+          "assets/coppermine/textures/gui/sprites/station/cover.png",
+          "assets/coppermine/textures/gui/sprites/station/frame.png",
+          "assets/coppermine/textures/gui/sprites/station/ghost_slot.png",
+          "assets/coppermine/textures/gui/sprites/station/panel.png",
+          "assets/coppermine/textures/gui/sprites/station/paper.png",
+          "assets/coppermine/textures/gui/sprites/station/progress_background.png",
+          "assets/coppermine/textures/gui/sprites/station/progress_fill.png",
+          "assets/coppermine/textures/gui/sprites/station/rule.png",
+          "assets/coppermine/textures/gui/sprites/station/scroll_grip.png",
+          "assets/coppermine/textures/gui/sprites/station/scroll_grip_disabled.png",
+          "assets/coppermine/textures/gui/sprites/station/scroll_thumb.png",
+          "assets/coppermine/textures/gui/sprites/station/scroll_thumb_disabled.png",
+          "assets/coppermine/textures/gui/sprites/station/scroll_thumb_highlighted.png",
+          "assets/coppermine/textures/gui/sprites/station/scroll_thumb_pressed.png",
+          "assets/coppermine/textures/gui/sprites/station/scroll_track.png",
+          "assets/coppermine/textures/gui/sprites/station/scroll_track_highlighted.png",
+          "assets/coppermine/textures/gui/sprites/station/slot.png",
+          "assets/coppermine/textures/gui/sprites/station/slot_disabled.png",
+          "assets/coppermine/textures/gui/sprites/station/tile.png",
+          "assets/coppermine/textures/gui/sprites/station/tile_on.png",
+          "assets/coppermine/textures/gui/sprites/station/wash.png",
+          "assets/coppermine/textures/gui/sprites/station/well.png",
+          "assets/coppermine/textures/gui/station/artisan.png",
+          "assets/coppermine/textures/gui/station/assembly.png",
+          "assets/coppermine/textures/gui/station/chute.png",
+          "assets/coppermine/textures/gui/station/column.png",
+          "assets/coppermine/textures/gui/station/coordinator.png",
+          "assets/coppermine/textures/gui/station/crew.png",
+          "assets/coppermine/textures/gui/station/drawer.png",
+          "assets/coppermine/textures/gui/station/engine.png",
+          "assets/coppermine/textures/gui/station/funnel.png",
+          "assets/coppermine/textures/gui/station/furnace.png",
+          "assets/coppermine/textures/gui/station/garden.png",
+          "assets/coppermine/textures/gui/station/gardener.png",
+          "assets/coppermine/textures/gui/station/grid.png",
+          "assets/coppermine/textures/gui/station/kiln.png",
+          "assets/coppermine/textures/gui/station/mixer.png",
+          "assets/coppermine/textures/gui/station/navigation.png",
+          "assets/coppermine/textures/gui/station/orders.png",
+          "assets/coppermine/textures/gui/station/parchment.png",
+          "assets/coppermine/textures/gui/station/plant.png",
+          "assets/coppermine/textures/gui/station/ports.png",
+          "assets/coppermine/textures/gui/station/press.png",
+          "assets/coppermine/textures/gui/station/quarry.png",
+          "assets/coppermine/textures/gui/station/smelt.png",
+          "assets/coppermine/textures/gui/station/table.png",
+          "assets/coppermine/textures/gui/station/tooling.png",
+          "assets/coppermine/textures/gui/station/watch.png",
+          "assets/coppermine/textures/gui/station/watermill.png"
+        ]
+      }
+    },
+    "32": {
+      "shared_inputs_present": 8,
+      "block": {
+        "total": 189,
+        "covered": 189,
+        "inherited": []
+      },
+      "item": {
+        "total": 314,
+        "covered": 314,
+        "inherited": []
+      },
+      "entity": {
+        "total": 35,
+        "covered": 34,
+        "inherited": [
+          "assets/coppermine/textures/entity/bench_golem.png"
+        ]
+      },
+      "gui": {
+        "total": 61,
+        "covered": 33,
+        "inherited": [
+          "assets/coppermine/textures/gui/container/project_table.png",
+          "assets/coppermine/textures/gui/station/artisan.png",
+          "assets/coppermine/textures/gui/station/assembly.png",
+          "assets/coppermine/textures/gui/station/chute.png",
+          "assets/coppermine/textures/gui/station/column.png",
+          "assets/coppermine/textures/gui/station/coordinator.png",
+          "assets/coppermine/textures/gui/station/crew.png",
+          "assets/coppermine/textures/gui/station/drawer.png",
+          "assets/coppermine/textures/gui/station/engine.png",
+          "assets/coppermine/textures/gui/station/funnel.png",
+          "assets/coppermine/textures/gui/station/furnace.png",
+          "assets/coppermine/textures/gui/station/garden.png",
+          "assets/coppermine/textures/gui/station/gardener.png",
+          "assets/coppermine/textures/gui/station/grid.png",
+          "assets/coppermine/textures/gui/station/kiln.png",
+          "assets/coppermine/textures/gui/station/mixer.png",
+          "assets/coppermine/textures/gui/station/navigation.png",
+          "assets/coppermine/textures/gui/station/orders.png",
+          "assets/coppermine/textures/gui/station/parchment.png",
+          "assets/coppermine/textures/gui/station/plant.png",
+          "assets/coppermine/textures/gui/station/ports.png",
+          "assets/coppermine/textures/gui/station/press.png",
+          "assets/coppermine/textures/gui/station/quarry.png",
+          "assets/coppermine/textures/gui/station/smelt.png",
+          "assets/coppermine/textures/gui/station/table.png",
+          "assets/coppermine/textures/gui/station/tooling.png",
+          "assets/coppermine/textures/gui/station/watch.png",
+          "assets/coppermine/textures/gui/station/watermill.png"
+        ]
+      }
+    },
+    "64": {
+      "shared_inputs_present": 8,
+      "block": {
+        "total": 189,
+        "covered": 189,
+        "inherited": []
+      },
+      "item": {
+        "total": 314,
+        "covered": 314,
+        "inherited": []
+      },
+      "entity": {
+        "total": 35,
+        "covered": 34,
+        "inherited": [
+          "assets/coppermine/textures/entity/bench_golem.png"
+        ]
+      },
+      "gui": {
+        "total": 61,
+        "covered": 33,
+        "inherited": [
+          "assets/coppermine/textures/gui/container/project_table.png",
+          "assets/coppermine/textures/gui/station/artisan.png",
+          "assets/coppermine/textures/gui/station/assembly.png",
+          "assets/coppermine/textures/gui/station/chute.png",
+          "assets/coppermine/textures/gui/station/column.png",
+          "assets/coppermine/textures/gui/station/coordinator.png",
+          "assets/coppermine/textures/gui/station/crew.png",
+          "assets/coppermine/textures/gui/station/drawer.png",
+          "assets/coppermine/textures/gui/station/engine.png",
+          "assets/coppermine/textures/gui/station/funnel.png",
+          "assets/coppermine/textures/gui/station/furnace.png",
+          "assets/coppermine/textures/gui/station/garden.png",
+          "assets/coppermine/textures/gui/station/gardener.png",
+          "assets/coppermine/textures/gui/station/grid.png",
+          "assets/coppermine/textures/gui/station/kiln.png",
+          "assets/coppermine/textures/gui/station/mixer.png",
+          "assets/coppermine/textures/gui/station/navigation.png",
+          "assets/coppermine/textures/gui/station/orders.png",
+          "assets/coppermine/textures/gui/station/parchment.png",
+          "assets/coppermine/textures/gui/station/plant.png",
+          "assets/coppermine/textures/gui/station/ports.png",
+          "assets/coppermine/textures/gui/station/press.png",
+          "assets/coppermine/textures/gui/station/quarry.png",
+          "assets/coppermine/textures/gui/station/smelt.png",
+          "assets/coppermine/textures/gui/station/table.png",
+          "assets/coppermine/textures/gui/station/tooling.png",
+          "assets/coppermine/textures/gui/station/watch.png",
+          "assets/coppermine/textures/gui/station/watermill.png"
+        ]
+      }
+    }
+  }
+}

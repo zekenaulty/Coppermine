@@ -1,0 +1,20 @@
+{
+  "16": {
+    "witch": "0628c493086aae3f6aab0c2064d83f021da12ea29fe7eed642029193a3bec299",
+    "strider/strider": "dc8e87fe700ca04fb11b00e12b0d4ea34bd0fbaaff13f722db65b7f3084c574d",
+    "strider/strider_cold": "c507e5e146ad3bbb654159293f1e6b5cc32d17ed9719b0b74f98c7067cadd847",
+    "strider/strider_saddle": "331df7bf35510f3d0590657b5fe2243ac4e1e9123c306177ce16899215a8e5a2"
+  },
+  "32": {
+    "witch": "82a4a0fa05e74677128449e06ee2b21be0e0c5d83bf324ed745a00992e055f8a",
+    "strider/strider": "b71ec4d7ae8af99244654147ecf156582d5fc23e4d17210e48f35fab40991086",
+    "strider/strider_cold": "b14f13130b088d9478eba98d51ad800c835182edec4ef3d682bc50b8e60234a2",
+    "strider/strider_saddle": "b2a4c1666011bd77f2b80940a509e8201c678ad6bbc7a7dca9ea67d89f3ad9cb"
+  },
+  "64": {
+    "witch": "ffbebd0043d0a1e0796523133b2c870583e37c3e41f7da6dd73fdb32ed17b920",
+    "strider/strider": "13b91d9217d2dd67ed5e196ff1b5236c62539486d159ffc0b9439b7b92864916",
+    "strider/strider_cold": "ddad823d96f086a3bb3065aae6cbfb836d01343374e86538e8f49897133aadc8",
+    "strider/strider_saddle": "f383470712db2172d7b014a68d884c8fdaf4c3f8ac9deadb0f16a460319c07b0"
+  }
+}
