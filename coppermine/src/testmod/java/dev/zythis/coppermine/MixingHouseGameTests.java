@@ -21,6 +21,7 @@ import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -171,7 +172,7 @@ public final class MixingHouseGameTests {
         }
 
         // Stage registration only. The annex must still pass its live structure, power and lease checks.
-        void register() {
+        ServerPlayer register() {
             var builder = IntegratedKilnGameTests.actor(h, lot.local(1, 1, 0));
             builder.setGameMode(GameType.SURVIVAL);
             var project = new CompoundTag();
@@ -180,7 +181,24 @@ public final class MixingHouseGameTests {
             lot.record(builder, HOUSE, project, "");
             var record = VillageCommissions.Villages.in(level).workshop(id);
             record.putString("Branch", plan.branch());
-            record.putInt("Stage", 5);
+            record.putInt("Stage", plan.stage());
+            return builder;
+        }
+
+        List<ItemStack> fit(List<ItemStack> parts) {
+            var builder = register();
+            builder.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Items.BOOK));
+            var inv = builder.getInventory();
+            for (int i = 0; i < parts.size(); i++) inv.setItem(9 + i, parts.get(i));
+            var view = MillUpgrade.open(builder, WorkshopPlan.anchor(lot, HOUSE));
+            h.assertTrue(view.hasUUID("Fitting") && MillUpgrade.choose(builder,
+                new MillUpgrade.Choice(view.getUUID("Fitting"), MillUpgrade.FIT_PAIR)), "mixer fitting refused");
+            var funnel = PrecisionContent.FUNNEL_ITEM.get();
+            h.assertTrue(inv.countItem(funnel) == 2 && inv.countItem(Items.COMPARATOR) == 0
+                && inv.countItem(AllItems.BRASS_SHEET.get()) == 0 && inv.countItem(AllBlocks.BRASS_FUNNEL.asItem()) == 0,
+                "wrong fitted bill or yield");
+            var pair = inv.items.stream().filter(s -> s.is(funnel)).findFirst().orElseThrow();
+            return List.of(pair.split(1), pair.split(1));
         }
     }
 
@@ -500,6 +518,16 @@ public final class MixingHouseGameTests {
     /** Repeatable upstream stock. No wheel reward, Millstone experiment or free ports in the recipe replay. */
     @GameTest(template = "works_lot", batch = "mixing_house", timeoutTicks = 4000)
     public static void payForSecondPairFromCrushedStoneAndFirstShopBrass(GameTestHelper h) {
+        supplySecondShop(h, false);
+    }
+
+    @GameTest(template = "works_lot", batch = "mixing_house", timeoutTicks = 4000)
+    public static void fitSecondPairFromCrushedStoneAndFirstShopBrass(GameTestHelper h) {
+        supplySecondShop(h, true);
+    }
+
+    private static void supplySecondShop(GameTestHelper h, boolean fitting) {
+        int cost = fitting ? 56 : 184;
         var line = new Line(h, Direction.EAST);
         line.level.setBlockAndUpdate(line.heat, SolarThermalContent.HEARTH.get().defaultBlockState());
         line.grow(3);
@@ -549,17 +577,18 @@ public final class MixingHouseGameTests {
             line.stock(2);
         }).thenWaitUntil(() -> {
             goods.receive();
-            h.assertTrue(goods.deliveredGrit >= 184, "waiting for 184 grit, have " + goods.deliveredGrit);
+            h.assertTrue(goods.deliveredGrit >= cost, "waiting for " + cost + " grit, have " + goods.deliveredGrit);
         }).thenExecute(() -> {
             line.level.setBlockAndUpdate(stop, Blocks.REDSTONE_BLOCK.defaultBlockState());
-            LOGGER.info("MIX784 grit threshold tick={} grit={} drill_SU={} rolls_SU={}",
-                h.getTick() - line.start, goods.deliveredGrit, RPM * source.calculateStressApplied(),
+            LOGGER.info("MIX784 grit threshold fitting={} tick={} grit={} drill_SU={} rolls_SU={}",
+                fitting, h.getTick() - line.start, goods.deliveredGrit, RPM * source.calculateStressApplied(),
                 RPM * rolls.a().calculateStressApplied());
             line.finish();
             LOGGER.info("MIX784 first_56_grit_ticks={}", goods.fittingThreshold);
-            var paid = new MixingHouseSupplies(h).nextPair(line.barrel(false).removeItem(0, 3), goods.deliveredGrit);
+            var paid = new MixingHouseSupplies(h).nextPair(line.barrel(false).removeItem(0, 3), goods.deliveredGrit, fitting);
+            h.assertTrue(goods.deliveredGrit - paid.surplusGrit() == cost, "wrong grit bill");
             goods.deliveredGrit = paid.surplusGrit();
-            neighbor.installPair(paid.ports());
+            neighbor.installPair(fitting ? line.fit(paid.goods()) : paid.goods());
             neighbor.grow(3);
             neighbor.port(false).policy.ghosts[0] = new ItemStack(Items.DIRT);
             neighbor.port(false).changed();
@@ -580,7 +609,7 @@ public final class MixingHouseGameTests {
                 && neighbor.port(false).policy.ghosts[0].is(Items.DIRT) && outlet.policy.ghosts[0].is(brass),
                 "two copies did not keep their own filters and goods");
             // Each stone returns one gravel, one or two grit and at most one bone meal.
-            int totalGrit = goods.deliveredGrit + 184;
+            int totalGrit = goods.deliveredGrit + cost;
             h.assertTrue(source.isPaused() && goods.gravel <= totalGrit && totalGrit <= 2 * goods.gravel
                 && goods.meal <= goods.gravel && goods.gravel == VillageSchematics.completed(rolls.a(), "crushing"),
                 "unfinished or repeated roll");

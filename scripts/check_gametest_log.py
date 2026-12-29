@@ -27,7 +27,8 @@ import production_benchmark as benchmark
 # #784 adds nine wash-house supply, recovery and outlet checks.
 # #784 adds seven assisted construction and independent workshop checks.
 # #784 adds the Assay upper barrel control and redstone interruption.
-MIN_REQUIRED = 2270
+# #784 adds eight Mixing House checks including both second-pair bills.
+MIN_REQUIRED = 2278
 BATCHES = json.loads((Path(__file__).parent / "fixtures/gametest_batches.json").read_text(encoding="utf-8"))
 BATCH = re.compile(r"Running test batch '([^']+)' \((\d+) tests\)\.\.\.")
 MARKERS = (

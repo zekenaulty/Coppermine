@@ -53,6 +53,7 @@ final class WorkshopInstructions {
             default -> throw new IllegalArgumentException("Unknown workshop upgrade");
         }
         add(out, "Keep the wheel running. Crouch-use the book on the machine and choose Finish.");
+        if (family == VillageBlueprint.MIX_HOUSE) MixingHouseOrders.append(out, plan.stage());
         return out;
     }
 
@@ -67,6 +68,7 @@ final class WorkshopInstructions {
         switch (family) {
             case PRESS_HOUSE, MIX_HOUSE, SAWMILL -> {
                 add(out, "Both crew members must face and reach the same Project Table. Check both shafts, even for a single order.");
+                if (family == VillageBlueprint.MIX_HOUSE) MixingHouseOrders.append(out, plan.stage());
                 if (family == VillageBlueprint.SAWMILL)
                     add(out, "Set the Artisan to Continuous for stock. At 256 RPM it needs 6,144 SU. Use an Industrial Compact drive or a shared mill with room.");
                 if (family == VillageBlueprint.PRESS_HOUSE)
