@@ -51,9 +51,9 @@ Both fan houses take a **5×4** floor and roof, with three posts at each corner.
 
 Face into the front of the workshop. The **violet box** spans two blocks to the left of the clicked corner, six to the right and eight forward. Count the corner itself for a 9×9 lot. Allow 16 layers including the floor for a mill and nine for each other starter. Put two parallel workshops nine blocks apart to fit their lots side by side. You need building access across the whole box. Excavate and build only what the small guide shows.
 
-A resident reserves the lot at inspection. A personal copy reserves its own lot on completion without any village or reward credit. You can recover an unfinished sheet without leaving a claim. Finished lots keep other workshops and commissions out, even if you later remove the blocks by hand. Ordinary building is still allowed. Choose a lasting site. Retirement and later branches are future work in [#784](https://github.com/zekenaulty/Coppermine/issues/784).
+A resident reserves the lot at inspection. A personal copy reserves its own lot on completion without any village or reward credit. You can recover an unfinished sheet without leaving a claim. Finished lots keep other workshops and commissions out, even if you later remove the blocks by hand. Ordinary building is still allowed. Choose a lasting site. See [all five workshop tiers](workshop-tiers.md) for drives, shipping and specialist production. Retirement is still tracked in [#784](https://github.com/zekenaulty/Coppermine/issues/784).
 
-Each completed workshop has its own ID, retained through sheet recovery. The dimension's commission ledger tracks the builder, settlement if present, ground, facing, entrance, drive coupling, bounds, stage, branch and layout version. The door stays two blocks right of the ground anchor. A future industrial template starts six blocks right and runs left, putting its central connector at that door. Both advanced mill branches fit within the lot. Moving or reusing live machines safely is a separate step.
+Each completed workshop has its own ID, retained through sheet recovery. The dimension's commission ledger tracks the builder, settlement if present, ground, facing, entrance, drive coupling, bounds, stage, branch and layout version. The door stays two blocks right of the ground anchor. Each mill route builds its tower beside the starter. The service gallery and both advanced branches fit within this same lot.
 
 ### Upgrade one mill to water power
 
@@ -97,7 +97,7 @@ A fresh set of drive parts takes eight shafts, fourteen planks and one Andesite 
 
 Start a **fresh wheat batch** after selecting a guide. Use the single local wheel for the trial. Extra generators, unloaded power sources and an overloaded line cannot qualify. Stockpiled flour and wheat already turning when you started the guide do not count. If you replace the wheel, run another batch. You can collect finished flour immediately.
 
-Crouch-use the book again. When **Batch proven** appears, choose **Finish** while the drive is still running. Only this mill advances to stage II. The building ID, lot, entrance, drive position and commission history stay attached. No new job reward is paid. The Millwright's Ledger still has its own requirements for compact mills.
+Crouch-use the book again. When **Proven** appears, choose **Finish** while the drive is still running. Only this mill advances to stage II. The building ID, lot, entrance, drive position and commission history stay attached. No new job reward is paid. The Millwright's Ledger still has its own requirements for compact mills.
 
 You can save mid-build. Reopen the book to see what remains. **Cancel** leaves every block and item in place and discards the trial. If you cannot reach the millstone, use `/coppermine village board recover`. Restart with the book and a fresh wheat batch. A canceled guide never releases the workshop's lot.
 

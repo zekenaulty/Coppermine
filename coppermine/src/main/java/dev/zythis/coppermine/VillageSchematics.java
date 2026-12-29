@@ -12,6 +12,7 @@ import net.minecraft.core.Direction;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Rotation;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
@@ -115,6 +116,11 @@ public final class VillageSchematics {
     }
 
     static void produced(BlockEntity machine, String stage, long units) {
+        produced(machine, stage, units, null);
+    }
+
+    /** The general production count includes every completed batch, even during a sample-specific trial. */
+    static void produced(BlockEntity machine, String stage, long units, Item output) {
         if (units <= 0 || !(machine.getLevel() instanceof ServerLevel level)) return;
         var data = machine.getPersistentData();
         var counters = data.getCompound("VillageProduction");
@@ -126,6 +132,7 @@ public final class VillageSchematics {
         }
         if (!counters.hasUUID("Stamp")) counters.putUUID("Stamp", java.util.UUID.randomUUID());
         counters.putLong(stage, Math.min(Long.MAX_VALUE - units, counters.getLong(stage)) + units);
+        if (data.contains(WorkshopTrial.KEY)) WorkshopTrial.produced(machine, stage, output);
         machine.setChanged();
     }
 
