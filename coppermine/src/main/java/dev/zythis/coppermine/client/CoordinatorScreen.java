@@ -79,7 +79,7 @@ public final class CoordinatorScreen extends StationInventoryScreen<CoordinatorM
         });
         tripTab = button("Trip", 112, 17, 58, () -> tab(false, true));
         tripTab.setTooltip(net.minecraft.client.gui.components.Tooltip.create(Component.literal(
-                "Compare both jobs. Only Send 4 once changes who gets a turn.")));
+                "Compare both jobs. Use the action below the preview to change the live choice.")));
         for (int i = 0; i < horizons.length; i++) {
             int duration = 30 * (i + 1);
             horizons[i] = button(duration + " min", 6 + 67*i, 36, 66, () -> minutes = duration);
@@ -218,13 +218,13 @@ public final class CoordinatorScreen extends StationInventoryScreen<CoordinatorM
         if (onceButton.visible) {
             boolean undo = view.getBoolean("PreferPort");
             onceButton.setMessage(Component.literal(undo ? view.getBoolean("Changed") ? "Cancel one send" : "Undo send · path first"
-                    : view.getLong("Free") >= 4 ? "Send 4 now · once" : "Send 4 once · then pave"));
+                    : view.getLong("Free") >= 4 ? "Send 4 now · once" : "Queue 4 once · then pave"));
             onceButton.setTooltip(net.minecraft.client.gui.components.Tooltip.create(Component.literal(undo
                     ? "Cancel before pickup. Nothing is reserved. After pickup use Recall at the courier."
                     : "Fill this empty port to four once. Path waits for four more. If the trip fails its checks, paving continues. Deliver stays off.")));
         }
-        StationUi.select(pave, paving);
-        StationUi.select(send, !paving);
+        // Mark the comparison with text. Reserve the bright selection for the live instruction.
+        StationUi.select(onceButton, view.getBoolean("PreferPort"));
         search.visible=editingOrders();
         filterOrders();
         int size=matches.size();
@@ -377,11 +377,13 @@ public final class CoordinatorScreen extends StationInventoryScreen<CoordinatorM
         line(g, minutes + " min · " + (minutes * 1200) + " ticks at 20 TPS", 8, 55, 196, StationUi.MUTED);
         boolean active = d.getBoolean("Sending"), building = d.getBoolean("Paving");
         boolean once = d.getBoolean("PreferPort");
-        String next = once ? d.getBoolean("Changed") ? "Trip changed · check before pickup" : "Port once · path waits for 4 more"
+        String next = once ? d.getBoolean("Changed") ? "Trip changed · check pickup" : "Port once · path waits for 4"
                 : building && active ? "Race · Deliver repeats"
                 : active ? "Port first · Deliver repeats" : !building ? "No active pick"
                 : d.getLong("AtPort") >= 4 ? "Port supplied · path next" : "Path first · port waits";
-        String path = "Path · " + d.getString("Path"), port = "Port · " + d.getString("Port");
+        String path = "Path · " + d.getString("Path");
+        String port = "Port · " + (d.contains("Pave") && !active
+                ? d.getLong("AtPort") + " here · Repeat off" : d.getString("Port"));
         String[] rows = {
             "Known · " + d.getString("Product") + "   " + d.getLong("OnHand") + " / " + d.getInt("Target"),
             "Protected " + d.getLong("Protected") + "    Free " + d.getLong("Free") + "    Paid " + d.getLong("Pending"),
@@ -389,7 +391,7 @@ public final class CoordinatorScreen extends StationInventoryScreen<CoordinatorM
                     : "Short " + d.getLong("Need") + " · " + d.getString("Reason"),
             d.contains("Path") ? path : d.getString("Status"),
             d.contains("Port") ? port : "Check Crew for worker details",
-            once || d.contains("Pave") ? next
+            once || d.contains("Pave") ? "Live · " + next
                     : d.contains("Path") ? "Compare at four open pavers" : "One local order only"
         };
         for (int i = 0; i < rows.length; i++) {

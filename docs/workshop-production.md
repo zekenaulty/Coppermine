@@ -27,12 +27,12 @@ Open **Production → Trip** at a placed Project Table with a Workshop Coordinat
 1. Keep **68 Stone Bricks** with the four-stone crafting recipe. Protect one stack and start with 64 plain bricks. Leave the order running and wait to add stone. Attach a powered producer and a separate powered Artisan.
 2. Anchor a personal **Footpath lanterns** print near the builder. Leave four paving cells open. Use plain paper on the idle Artisan with a clay brick in your offhand. Release its redstone brake. If the Artisan took an unpaid production order, pause that order first, assign the builder, then resume.
 3. Charge a separate courier. Register one local input face on an empty barrel or another Project Table with the Omni-Tool. Set **Order → Power and routes → Deliver**, give it a plain Stone Bricks sample and leave Deliver **off**. Unlock the receiver for the worker even if you have a key. Clear and relink a replaced or unverified port.
-4. Open **Trip**. Read who goes first above the two **If** buttons. Those buttons only compare alternatives. The action below the preview changes the next pickup.
+4. Open **Trip**. Read who goes first above the two **If** buttons. Those buttons only compare alternatives. The action below the preview changes the next pickup. **Repeat off** means the courier can make one requested trip without taking the next load too.
 
 | Before supplying four stone | First four | Four more stone without changing controls |
 | --- | --- | --- |
 | Leave the builder working | Path paved | Four spare at home |
-| **Send 4 once** | Receiver gets four, path waits | Path paved, receiver still has four |
+| **Queue 4 once** | Receiver gets four, path waits | Path paved, receiver still has four |
 | **Undo send** before pickup | Path paved | Four spare at home |
 
 **When the choice takes effect.** If four plain bricks are already free, **Send 4 now** tries immediately. Otherwise the courier gets one chance at the builder’s next funded turn. Keep the builder running. There is no extra reserve. Other consumers can still spend free stock. Undo leaves paid crafting intact. Pausing the order cancels its unpaid instruction. A builder can still craft and pave while the order is paused. Use its redstone brake to stop it.
