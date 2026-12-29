@@ -67,7 +67,9 @@ final class MixingHouseSupplies {
         return craft(3, SolarThermalContent.HEARTH.get().asItem(), p, core, p, p, receiver, p, p, cell, p);
     }
 
-    int nextPair(ItemStack brass, int grit) {
+    record Pair(List<ItemStack> ports, int surplusGrit) {}
+
+    Pair nextPair(ItemStack brass, int grit) {
         h.assertTrue(brass.is(AllItems.BRASS_INGOT.get()) && brass.getCount() == 3, "three delivered brass required");
         var level = h.getLevel();
         var sift = (SiftingRecipe) level.getRecipeManager().byKey(Copperline.id("sifting/fiber_mesh_from_sand"))
@@ -97,6 +99,7 @@ final class MixingHouseSupplies {
         }
         var funnels = craft(1, AllBlocks.BRASS_FUNNEL.asItem(), tubes.removeLast(), brass.split(1),
             new ItemStack(Items.DRIED_KELP));
+        var ports = new ArrayList<ItemStack>();
         var stone = new ItemStack(Items.STONE);
         for (int i = 0; i < 2; i++) {
             var torches = new ArrayList<ItemStack>();
@@ -107,9 +110,10 @@ final class MixingHouseSupplies {
             var port = craft(3, PrecisionContent.FUNNEL_ITEM.get(), ItemStack.EMPTY, funnels.split(1), ItemStack.EMPTY,
                 tubes.removeLast(), sheet("brass", brass.split(1)), tubes.removeLast(), ItemStack.EMPTY, comparator, ItemStack.EMPTY);
             h.assertTrue(port.getCount() == 1, "incorrect port yield");
+            ports.add(port);
         }
         h.assertTrue(dust.isEmpty() && quartz.isEmpty() && tubes.isEmpty() && funnels.isEmpty() && brass.isEmpty(),
             "second pair did not balance");
-        return grit;
+        return new Pair(ports, grit);
     }
 }
