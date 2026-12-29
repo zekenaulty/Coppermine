@@ -1,0 +1,26 @@
+{
+ "action": "9f04d197f028",
+ "game_time_after": 34712,
+ "game_time_before": 34707,
+ "image": "04-II.png",
+ "screen": {
+  "class": "dev.zythis.coppermine.client.MillUpgradeScreen",
+  "height": 340,
+  "present": true,
+  "title": "Water mill",
+  "width": 540
+ },
+ "step": "frame",
+ "wall": "2026-12-29T07:42:02",
+ "window": {
+  "active": true,
+  "fullscreen": false,
+  "gui_height": 340,
+  "gui_scale": 2.0,
+  "gui_width": 540,
+  "height": 680,
+  "screen_height": 680,
+  "screen_width": 1080,
+  "width": 1080
+ }
+}

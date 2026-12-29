@@ -1,0 +1,4 @@
+save	tick	family	stage	branch	commissioned	other_workshop_fields_equal	plot_record_equal	village_xp	paid_map_equal	trust_map_equal	rep_map_equal	mill_rpm	input_stacks	output_stacks	barrel_wheat	barrel_cane	carried_flour
+paid	30250	MILL_HOUSE	1	manual	1	True	True	75	True	True	True	0.0	0	0	3	4	4
+after_three	44966	MILL_HOUSE	2	water	1	True	True	75	True	True	True	8.0	0	0	0	0	10
+reloaded	47276	MILL_HOUSE	2	water	1	True	True	75	True	True	True	8.0	0	0	0	0	11

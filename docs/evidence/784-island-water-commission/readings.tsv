@@ -1,0 +1,136 @@
+UTC_2026-12-29	read	first_result_line
+13:38:20.282	coppermine difficulty	Industry • normal — Working machines and an XP shop for proven parts
+13:39:42.003	time query gametime	The time is 31872
+13:39:42.988	data get block -25 65 28 InputInventory.Items	-25, 65, 28 has the following block data: []
+13:39:42.996	data get block -25 65 28 OutputInventory.Items	-25, 65, 28 has the following block data: []
+13:39:42.997	data get block -25 65 28 Speed	-25, 65, 28 has the following block data: 0.0f
+13:41:15.119	time query gametime	The time is 33746
+13:41:40.259	time query gametime	The time is 34244
+13:41:56.670	time query gametime	The time is 34574
+13:42:50.992	time query gametime	The time is 35664
+13:43:44.884	time query gametime	The time is 36740
+13:43:57.432	execute if block -6 63 -1 minecraft:water[level=0]	Test passed
+13:43:59.037	execute if block -6 63 -1 minecraft:water[level=0]	Test passed
+13:44:02.728	execute if block -25 65 28 create:millstone	Test passed
+13:44:18.520	time query gametime	The time is 37415
+13:44:46.831	execute if block -25 64 31 minecraft:water[level=0]	Test passed
+13:44:46.852	execute if block -26 64 31 minecraft:water[level=1]	Test passed
+13:44:48.024	time query gametime	The time is 38006
+13:45:27.522	data get block -25 65 31 Speed	-25, 65, 31 has the following block data: -8.0f
+13:45:27.524	data get block -25 65 28 InputInventory.Items	-25, 65, 28 has the following block data: []
+13:45:27.524	data get block -25 65 28 OutputInventory.Items	-25, 65, 28 has the following block data: []
+13:45:27.525	data get block -25 65 28 Speed	-25, 65, 28 has the following block data: 8.0f
+13:45:28.753	time query gametime	The time is 38814
+13:45:41.960	data get block -25 65 28 Speed	-25, 65, 28 has the following block data: 8.0f
+13:45:41.961	time query gametime	The time is 39085
+13:45:43.287	data get block -25 65 28 InputInventory.Items	-25, 65, 28 has the following block data: []
+13:45:43.292	data get block -25 65 28 OutputInventory.Items	-25, 65, 28 has the following block data: []
+13:45:45.271	data get block -25 65 28 InputInventory.Items	-25, 65, 28 has the following block data: []
+13:47:36.401	data get block -25 65 28 InputInventory.Items	-25, 65, 28 has the following block data: []
+13:47:36.410	data get block -25 65 28 OutputInventory.Items	-25, 65, 28 has the following block data: []
+13:47:36.416	data get block -25 65 28 Speed	-25, 65, 28 has the following block data: 8.0f
+13:48:00.072	data get block -25 65 28 Speed	-25, 65, 28 has the following block data: 8.0f
+13:48:00.074	time query gametime	The time is 41847
+13:48:01.172	data get block -25 65 28 InputInventory.Items	-25, 65, 28 has the following block data: []
+13:48:01.172	data get block -25 65 28 OutputInventory.Items	-25, 65, 28 has the following block data: []
+13:48:02.310	data get block -25 65 28 InputInventory.Items	-25, 65, 28 has the following block data: []
+13:48:06.040	data get block -25 65 28 InputInventory.Items	-25, 65, 28 has the following block data: []
+13:48:06.041	data get block -25 65 28 OutputInventory.Items	-25, 65, 28 has the following block data: []
+13:48:06.042	data get block -25 65 28 Speed	-25, 65, 28 has the following block data: 8.0f
+13:48:12.526	data get block -25 65 28 Speed	-25, 65, 28 has the following block data: 8.0f
+13:48:12.528	time query gametime	The time is 42096
+13:48:13.675	data get block -25 65 28 InputInventory.Items	-25, 65, 28 has the following block data: []
+13:48:13.677	data get block -25 65 28 OutputInventory.Items	-25, 65, 28 has the following block data: []
+13:48:14.693	data get block -25 65 28 InputInventory.Items	"-25, 65, 28 has the following block data: [{count: 1, Slot: 0, id: ""minecraft:wheat""}]"
+13:48:14.697	data get block -25 65 28 Speed	-25, 65, 28 has the following block data: 8.0f
+13:48:14.698	data get block -25 65 28 Timer	-25, 65, 28 has the following block data: 133
+13:48:14.698	time query gametime	The time is 42139
+13:48:15.229	data get block -25 65 28 OutputInventory.Items	-25, 65, 28 has the following block data: []
+13:48:16.132	data get block -25 65 28 OutputInventory.Items	-25, 65, 28 has the following block data: []
+13:48:17.035	data get block -25 65 28 OutputInventory.Items	-25, 65, 28 has the following block data: []
+13:48:17.937	data get block -25 65 28 OutputInventory.Items	-25, 65, 28 has the following block data: []
+13:48:18.839	data get block -25 65 28 OutputInventory.Items	-25, 65, 28 has the following block data: []
+13:48:19.740	data get block -25 65 28 OutputInventory.Items	-25, 65, 28 has the following block data: []
+13:48:20.642	data get block -25 65 28 OutputInventory.Items	-25, 65, 28 has the following block data: []
+13:48:21.546	data get block -25 65 28 OutputInventory.Items	"-25, 65, 28 has the following block data: [{count: 2, Slot: 0, id: ""create:wheat_flour""}]"
+13:48:21.548	time query gametime	The time is 42276
+13:48:21.556	data get block -25 65 28 InputInventory.Items	-25, 65, 28 has the following block data: []
+13:48:23.817	data get block -25 65 28 OutputInventory.Items	-25, 65, 28 has the following block data: []
+13:48:23.942	time query gametime	The time is 42323
+13:48:52.055	time query gametime	The time is 42886
+13:48:55.515	data get block -25 65 28 Speed	-25, 65, 28 has the following block data: 8.0f
+13:48:55.515	time query gametime	The time is 42956
+13:48:56.681	data get block -25 65 28 InputInventory.Items	-25, 65, 28 has the following block data: []
+13:48:56.682	data get block -25 65 28 OutputInventory.Items	-25, 65, 28 has the following block data: []
+13:48:57.785	data get block -25 65 28 InputInventory.Items	"-25, 65, 28 has the following block data: [{count: 1, Slot: 0, id: ""minecraft:wheat""}]"
+13:48:57.791	data get block -25 65 28 Speed	-25, 65, 28 has the following block data: 8.0f
+13:48:57.793	data get block -25 65 28 Timer	-25, 65, 28 has the following block data: 132
+13:48:57.793	time query gametime	The time is 43001
+13:48:58.298	data get block -25 65 28 OutputInventory.Items	-25, 65, 28 has the following block data: []
+13:48:59.206	data get block -25 65 28 OutputInventory.Items	-25, 65, 28 has the following block data: []
+13:49:00.112	data get block -25 65 28 OutputInventory.Items	-25, 65, 28 has the following block data: []
+13:49:01.014	data get block -25 65 28 OutputInventory.Items	-25, 65, 28 has the following block data: []
+13:49:01.921	data get block -25 65 28 OutputInventory.Items	-25, 65, 28 has the following block data: []
+13:49:02.825	data get block -25 65 28 OutputInventory.Items	-25, 65, 28 has the following block data: []
+13:49:03.729	data get block -25 65 28 OutputInventory.Items	-25, 65, 28 has the following block data: []
+13:49:04.638	data get block -25 65 28 OutputInventory.Items	"-25, 65, 28 has the following block data: [{count: 2, Slot: 0, id: ""create:wheat_flour""}]"
+13:49:04.640	time query gametime	The time is 43138
+13:49:04.642	data get block -25 65 28 InputInventory.Items	-25, 65, 28 has the following block data: []
+13:49:06.796	data get block -25 65 28 OutputInventory.Items	-25, 65, 28 has the following block data: []
+13:49:06.909	time query gametime	The time is 43184
+13:49:09.206	data get block -25 65 28 Speed	-25, 65, 28 has the following block data: 8.0f
+13:49:09.208	time query gametime	The time is 43230
+13:49:10.260	data get block -25 65 28 InputInventory.Items	-25, 65, 28 has the following block data: []
+13:49:10.261	data get block -25 65 28 OutputInventory.Items	-25, 65, 28 has the following block data: []
+13:49:11.343	data get block -25 65 28 InputInventory.Items	"-25, 65, 28 has the following block data: [{count: 1, Slot: 0, id: ""minecraft:wheat""}]"
+13:49:11.348	data get block -25 65 28 Speed	-25, 65, 28 has the following block data: 8.0f
+13:49:11.348	data get block -25 65 28 Timer	-25, 65, 28 has the following block data: 132
+13:49:11.354	time query gametime	The time is 43273
+13:49:11.879	data get block -25 65 28 OutputInventory.Items	-25, 65, 28 has the following block data: []
+13:49:12.788	data get block -25 65 28 OutputInventory.Items	-25, 65, 28 has the following block data: []
+13:49:13.691	data get block -25 65 28 OutputInventory.Items	-25, 65, 28 has the following block data: []
+13:49:14.593	data get block -25 65 28 OutputInventory.Items	-25, 65, 28 has the following block data: []
+13:49:15.501	data get block -25 65 28 OutputInventory.Items	-25, 65, 28 has the following block data: []
+13:49:16.406	data get block -25 65 28 OutputInventory.Items	-25, 65, 28 has the following block data: []
+13:49:17.311	data get block -25 65 28 OutputInventory.Items	-25, 65, 28 has the following block data: []
+13:49:18.213	data get block -25 65 28 OutputInventory.Items	"-25, 65, 28 has the following block data: [{count: 2, Slot: 0, id: ""create:wheat_flour""}]"
+13:49:18.214	time query gametime	The time is 43410
+13:49:18.216	data get block -25 65 28 InputInventory.Items	-25, 65, 28 has the following block data: []
+13:49:20.623	data get block -25 65 28 OutputInventory.Items	-25, 65, 28 has the following block data: []
+13:49:20.756	time query gametime	The time is 43460
+13:50:31.801	time query gametime	The time is 44880
+13:50:31.811	data get block -25 65 28 InputInventory.Items	-25, 65, 28 has the following block data: []
+13:50:31.812	data get block -25 65 28 OutputInventory.Items	-25, 65, 28 has the following block data: []
+13:50:31.814	data get block -25 65 28 Speed	-25, 65, 28 has the following block data: 8.0f
+13:54:49.932	data get block -25 65 28 InputInventory.Items	-25, 65, 28 has the following block data: []
+13:54:49.944	data get block -25 65 28 OutputInventory.Items	-25, 65, 28 has the following block data: []
+13:54:49.983	data get block -25 65 28 Speed	-25, 65, 28 has the following block data: 8.0f
+13:54:50.535	time query gametime	The time is 46319
+13:54:52.089	execute if block 3 64 -1 minecraft:wheat[age=7]	Test passed
+13:54:54.431	execute if block 3 64 -1 minecraft:air	Test passed
+13:55:02.379	execute if block 3 64 -1 minecraft:wheat[age=0]	Test passed
+13:55:02.612	time query gametime	The time is 46566
+13:55:08.997	data get block -25 65 28 Speed	-25, 65, 28 has the following block data: 8.0f
+13:55:08.999	time query gametime	The time is 46698
+13:55:10.931	data get block -25 65 28 InputInventory.Items	-25, 65, 28 has the following block data: []
+13:55:10.936	data get block -25 65 28 OutputInventory.Items	-25, 65, 28 has the following block data: []
+13:55:13.450	data get block -25 65 28 InputInventory.Items	"-25, 65, 28 has the following block data: [{count: 1, Slot: 0, id: ""minecraft:wheat""}]"
+13:55:13.682	data get block -25 65 28 Speed	-25, 65, 28 has the following block data: 8.0f
+13:55:13.736	data get block -25 65 28 Timer	-25, 65, 28 has the following block data: 126
+13:55:13.774	time query gametime	The time is 46790
+13:55:14.330	data get block -25 65 28 OutputInventory.Items	-25, 65, 28 has the following block data: []
+13:55:15.233	data get block -25 65 28 OutputInventory.Items	-25, 65, 28 has the following block data: []
+13:55:16.137	data get block -25 65 28 OutputInventory.Items	-25, 65, 28 has the following block data: []
+13:55:17.045	data get block -25 65 28 OutputInventory.Items	-25, 65, 28 has the following block data: []
+13:55:17.946	data get block -25 65 28 OutputInventory.Items	-25, 65, 28 has the following block data: []
+13:55:18.855	data get block -25 65 28 OutputInventory.Items	-25, 65, 28 has the following block data: []
+13:55:19.756	data get block -25 65 28 OutputInventory.Items	-25, 65, 28 has the following block data: []
+13:55:20.658	data get block -25 65 28 OutputInventory.Items	"-25, 65, 28 has the following block data: [{count: 1, Slot: 0, id: ""create:wheat_flour""}]"
+13:55:20.659	time query gametime	The time is 46931
+13:55:20.660	data get block -25 65 28 InputInventory.Items	-25, 65, 28 has the following block data: []
+13:55:22.906	data get block -25 65 28 OutputInventory.Items	-25, 65, 28 has the following block data: []
+13:55:23.017	time query gametime	The time is 46977
+13:55:33.734	time query gametime	The time is 47192
+13:55:33.736	data get block -25 65 28 InputInventory.Items	-25, 65, 28 has the following block data: []
+13:55:33.736	data get block -25 65 28 OutputInventory.Items	-25, 65, 28 has the following block data: []
+13:55:33.737	data get block -25 65 28 Speed	-25, 65, 28 has the following block data: 8.0f

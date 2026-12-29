@@ -1,0 +1,26 @@
+{
+ "action": "c697e1ad0ab9",
+ "game_time_after": 43592,
+ "game_time_before": 43580,
+ "image": "16-III.png",
+ "screen": {
+  "class": "dev.zythis.coppermine.client.MillUpgradeScreen",
+  "height": 340,
+  "present": true,
+  "title": "Auto milling house",
+  "width": 540
+ },
+ "step": "frame",
+ "wall": "2026-12-29T07:49:26",
+ "window": {
+  "active": true,
+  "fullscreen": false,
+  "gui_height": 340,
+  "gui_scale": 2.0,
+  "gui_width": 540,
+  "height": 680,
+  "screen_height": 680,
+  "screen_width": 1080,
+  "width": 1080
+ }
+}
