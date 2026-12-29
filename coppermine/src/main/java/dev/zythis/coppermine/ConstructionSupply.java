@@ -108,12 +108,16 @@ final class ConstructionSupply {
             if (left == 0) continue;
             Shortage first = null;
             for (var item : demand.choices) {
+                if (search.budget <= 0) {
+                    first = new Shortage(item, left, "Planning limit");
+                    break;
+                }
                 var trial = new Balance(book);
                 var order = new Order(demand.site, item);
                 var failure = search.make(trial, routes.get(demand.site), order, left, new HashSet<>());
                 if (failure == null) {
                     book = trial;
-                    if (forecast.isEmpty() && !book.awaitingInput) {
+                    if (forecast.isEmpty() && !book.firstNeedsDelivery) {
                         var step = book.steps.getFirst();
                         if (!pending.containsKey(step.order)) next = Optional.of(step);
                     }
@@ -155,7 +159,7 @@ final class ConstructionSupply {
         final Map<Item, Long> free = new HashMap<>(), future = new HashMap<>();
         final List<Step> steps = new ArrayList<>();
         long heat;
-        boolean awaitingInput;
+        boolean firstNeedsDelivery;
 
         Balance() {}
         Balance(Balance previous) {
@@ -183,13 +187,14 @@ final class ConstructionSupply {
             if (!route.blocker.isEmpty()) return new Shortage(item, count, route.blocker);
 
             long runs = Math.ceilDiv(count, route.yield);
+            boolean needsDelivery = false;
             try {
                 for (var input : route.inputs.entrySet()) {
                     var part = input.getKey();
                     long need = Math.multiplyExact(runs, input.getValue());
                     need -= take(book.free, part, need);
                     long incoming = take(book.future, part, need);
-                    if (book.steps.isEmpty() && incoming > 0) book.awaitingInput = true;
+                    if (incoming > 0) needsDelivery = true;
                     need -= incoming;
                     if (need > 0) {
                         var failure = make(book, routes, new Order(order.site, part), need, path);
@@ -203,6 +208,7 @@ final class ConstructionSupply {
                 book.heat = Math.addExact(book.heat - ticks, Math.multiplyExact(charges, fuel.ticks));
                 long spare = Math.multiplyExact(runs, route.yield) - count;
                 if (spare > 0) book.future.merge(item, spare, Math::addExact);
+                if (book.steps.isEmpty()) book.firstNeedsDelivery = needsDelivery;
                 book.steps.add(new Step(order, route, runs, charges));
                 path.remove(item);
                 return null;

@@ -12,10 +12,13 @@ import java.util.Set;
 import java.util.UUID;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.core.component.DataComponents;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.RecipeType;
@@ -46,7 +49,7 @@ public final class ConstructionSupplyGameTests {
 
     // Read the selected fuel-lane recipe, and ask dispatch which workers may craft the selected grid recipe.
     private static Map<Item, Route> routes(ProjectTableEntity table, AbstractMechanicalGolemEntity... workers) {
-        var level = (net.minecraft.server.level.ServerLevel) table.getLevel();
+        var level = (ServerLevel) table.getLevel();
         var cobble = new SingleRecipeInput(new ItemStack(COBBLESTONE));
         var smelt = level.getRecipeManager().getRecipeFor(RecipeType.SMELTING, cobble, level).orElseThrow();
         var stone = smelt.value().assemble(cobble, level.registryAccess());
@@ -110,6 +113,12 @@ public final class ConstructionSupplyGameTests {
     public static void missingWorkerAssemblyOnlyAndLimitedCraftingStopBeforeSmelting(GameTestHelper h) {
         var table = WorkshopPlanningGameTests.table(h, new BlockPos(3, 3, 3));
         var site = site(h);
+        var named = new ItemStack(STONE_BRICKS);
+        named.set(DataComponents.CUSTOM_NAME, Component.literal("Keepsake"));
+        h.assertTrue(table.depositDrawer(-1, named, false).isEmpty()
+                && table.depositDrawer(-1, new ItemStack(STONE_BRICKS), false).isEmpty()
+                && table.setReserveStacks(new ItemStack(STONE_BRICKS), 1) && stock(table).isEmpty(),
+                "Named or protected bricks counted as plain stock");
         var stock = Map.of(COBBLESTONE, 4L, COAL, 1L);
         var pos = new BlockPos(4, 3, 3);
         h.setBlock(pos, GolemContent.ASSEMBLY_GOLEM.get().defaultBlockState()
@@ -129,9 +138,10 @@ public final class ConstructionSupplyGameTests {
             var plan = quote(List.of(job), stock, Map.of(), coal());
             h.assertTrue(plan.blocked().getFirst().shortage().reason().equals("Limited crafting is enabled")
                     && plan.next().isEmpty(), "Ignored crafting restriction");
-            var finished = quote(List.of(job), Map.of(STONE_BRICKS, 1L), Map.of(), coal());
+            table.setReserveStacks(new ItemStack(STONE_BRICKS), 0);
+            var finished = quote(List.of(job), stock(table), Map.of(), coal());
             h.assertTrue(finished.blocked().isEmpty() && finished.forecast().isEmpty()
-                    && finished.ready().size() == 1, "Finished stock required a crafting unlock");
+                    && finished.ready().size() == 1 && finished.unused().isEmpty(), "Wrong spendable stock or unlock");
         } finally {
             rule.set(old, h.getLevel().getServer());
         }
@@ -172,8 +182,8 @@ public final class ConstructionSupplyGameTests {
         h.assertTrue(after.blocked().isEmpty() && after.ready().get(new Order(b, OAK_PLANKS)) == 1
                 && after.forecast().isEmpty(), "Rotated below-grade help credited to wrong site");
         var recovered = quote(List.of(read(h, b, plan)), stock, Map.of(), coal());
-        h.assertTrue(recovered.unused().equals(Map.of(STONE_BRICKS, 1L))
-                && !recovered.ready().containsKey(new Order(a, STONE_BRICKS)), "Recovery held a reservation");
+        h.assertTrue(recovered.unused().equals(Map.of(OAK_PLANKS, 1L))
+                && recovered.ready().equals(Map.of(new Order(b, STONE_BRICKS), 2L)), "Recovery held a reservation");
         h.succeed();
     }
 
@@ -207,6 +217,9 @@ public final class ConstructionSupplyGameTests {
                 && restart.forecast().equals(List.of(first.forecast().getLast())),
                 "Replenished stock paid twice, or forecast spent stone before delivery");
 
+        var partial = quote(List.of(job), initial, Map.of(fire.order(), 4L), coal());
+        h.assertTrue(partial.next().isEmpty() && partial.forecast().getFirst().runs() == 4,
+                "Partial delivery duplicated the station order or hid the remaining shortage");
         var helped = quote(List.of(bricks(site, 3, recipes)), Map.of(STONE, 8L), Map.of(), coal());
         var craft = helped.next().orElseThrow();
         h.assertTrue(craft.runs() == 1 && helped.unused().equals(Map.of(STONE, 4L)),
