@@ -182,9 +182,12 @@ public final class IntegratedKilnEntity extends AbstractFurnaceBlockEntity imple
             int slot=baySlot(bay,i);var old=getItem(slot);
             if(old.isEmpty()!=(pass==1)||!fits(old,stack))continue;
             int n=Math.min(stack.getCount(),getMaxStackSize(stack)-old.getCount());if(n<=0)continue;
-            setItem(slot,stack.copyWithCount(old.getCount()+n));stack.shrink(n);
+            // Bank slots have no lane transition. Finish both sides before comparator callbacks.
+            items.set(slot,stack.copyWithCount(old.getCount()+n));stack.shrink(n);
         }
-        return before-stack.getCount();
+        int moved=before-stack.getCount();
+        if(moved>0)setChanged();
+        return moved;
     }
     private void retire(int lane,int bank){
         var stack=getItem(lane);
@@ -337,7 +340,10 @@ public final class IntegratedKilnEntity extends AbstractFurnaceBlockEntity imple
         boolean drive=k.heatMode!=HeatMode.FUEL_ONLY&&supplied;
         boolean permitFuel=k.heatMode!=HeatMode.MECHANICAL_ONLY;
         boolean tower = permitFuel && !drive && k.batch.isEmpty() && WorkshopSpecialists.active(k, k.changed);
-        if (tower) WorkshopTower.charge((ServerLevel) l, k);
+        if (tower) {
+            WorkshopTower.charge((ServerLevel) l, k);
+            if (k.isRemoved() || l.getBlockEntity(pos) != k) return;
+        }
         boolean recheck=k.changed||drive!=k.lastDrive||((l.getGameTime()+pos.asLong())&127)==0||k.dataAccess.get(0)==1;
         k.lastDrive=drive;
         k.heatState=below instanceof ThermalExchangeEntity?supplied?2:1:source==null?0:supplied?5:4;
@@ -375,8 +381,9 @@ public final class IntegratedKilnEntity extends AbstractFurnaceBlockEntity imple
         AbstractFurnaceBlockEntity.serverTick(l,pos,state,k);
         // Only a real, successful fuel tick can light the tower. Never advance an idle,
         // jammed, inhibited or borrowed fan charge. Vanilla owns fuel and its container.
+        if (k.isRemoved() || l.getBlockEntity(pos) != k) return;
         int cooked = k.dataAccess.get(2);
-        if (tower && cooked > previousCook && cooked + 1 < k.dataAccess.get(3)
+        if (tower && cooked > previousCook && cooked + 1 < k.dataAccess.get(3) && WorkshopSpecialists.active(k)
                 && !k.fireTowerCharge(heat, previousCook)) {
             k.dataAccess.set(2, Math.min(k.dataAccess.get(3) - 1, cooked + 7));
             k.setChanged();
@@ -390,7 +397,7 @@ public final class IntegratedKilnEntity extends AbstractFurnaceBlockEntity imple
         if(!k.getItem(1).isEmpty()&&!k.isCharge(k.getItem(1))&&!k.holdSpongeBucket()
                 &&(heat==0||hadInput&&k.getItem(0).isEmpty()))k.retire(1,FUEL);
         if((heat>0 && k.dataAccess.get(0)==0) || (hadInput&&k.getItem(0).isEmpty()))k.changed=true;
-        if (tower) WorkshopTower.collect((ServerLevel) l, k);
+        if (tower && WorkshopSpecialists.active(k)) WorkshopTower.collect((ServerLevel) l, k);
     }
 
     /** Admit at most one stack of the same washed metal. Charge the entire work against
@@ -404,8 +411,7 @@ public final class IntegratedKilnEntity extends AbstractFurnaceBlockEntity imple
         if (recipe == null || !recipe.id().equals(Copperline.id("smelting/" +
                 net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(first.getItem()).getPath()))) return false;
         var job = KilnFanHeat.find(level, first);
-        if (job == null || !job.recipe().equals(recipe.id()) || job.output().getCount() != 1
-                || !WorkshopSpecialists.metal(job.output())) return false;
+        if (job == null || !job.recipe().equals(recipe.id()) || !WorkshopSpecialists.matchesSmelt(first, job.output())) return false;
         int cost = Math.max(1, Math.ceilDiv(recipe.value().getCookingTime(), 8));
         int burn = dataAccess.get(0);
         int spent = previousHeat > 1 && burn == previousHeat - 1 ? 1 : 0;

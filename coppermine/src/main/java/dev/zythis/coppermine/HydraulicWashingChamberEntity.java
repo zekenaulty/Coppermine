@@ -14,6 +14,7 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.block.entity.HopperBlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.material.Fluids;
 import net.neoforged.neoforge.items.IItemHandler;
@@ -52,6 +53,24 @@ public final class HydraulicWashingChamberEntity extends FanModuleEntity {
         if(!simulate){head.shrink(n);if(head.isEmpty())discharge.removeFirst();inventoryChanged();}
         return out;
     }
+    /** Both slots change before either block notifies its neighbors. The down-port view
+     * includes any discharge reservation. Only its exact head stack may be taken. */
+    boolean dischargeInto(HopperBlockEntity hopper, int slot) {
+        var sample = outPort.getStackInSlot(0);
+        if (!WorkshopSpecialists.washed(sample)) return false;
+        var old = hopper.getItem(slot);
+        if (!old.isEmpty() && !ItemStack.isSameItemSameComponents(old, sample)) return false;
+        int count = Math.min(sample.getCount(), hopper.getMaxStackSize(sample) - old.getCount());
+        if (count <= 0 || !hopper.canPlaceItem(slot, sample)) return false;
+        var head = discharge.getFirst();
+        head.shrink(count);
+        if (head.isEmpty()) discharge.removeFirst();
+        hopper.setItem(slot, sample.copyWithCount(count + old.getCount()));
+        hopper.setChanged();
+        inventoryChanged();
+        return true;
+    }
+
     private final class Port implements IItemHandler {
         final boolean inlet;
         Port(boolean inlet){this.inlet=inlet;}
@@ -87,13 +106,15 @@ public final class HydraulicWashingChamberEntity extends FanModuleEntity {
             workLeft=requiredExposures(batch.getCount());
         }
         // The raised head race accelerates real fan work. No water or no drive still stops it.
+        setActive(true);
+        if (!current() || !workingDrive()) return;
         boolean specialist = WorkshopSpecialists.active(this);
         int currents = specialist ? Math.clamp(Math.round(Math.abs(getSpeed()) * 0.625f), 4, 160) : 4;
-        setActive(true);workLeft=Math.max(0,workLeft-currents);
+        workLeft=Math.max(0,workLeft-currents);
         if(workLeft>0){setChanged();return;}
         var products = AllFanProcessingTypes.SPLASHING.process(batch,level);
         if (specialist && products != null) {
-            var extra = WorkshopSpecialists.recovery(batch, products);
+            var extra = WorkshopSpecialists.recovery(level, batch, products);
             if (!extra.isEmpty()) {
                 products = new java.util.ArrayList<>(products);
                 for (var stack : products) if (ItemStack.isSameItemSameComponents(stack, extra)) {

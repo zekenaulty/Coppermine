@@ -133,6 +133,11 @@ public final class WorkshopProcessGameTests {
             shop.verified();
         }).thenExecute(() -> {
             h.assertTrue(VillageSchematics.completed(shop.original, "pressing") == 0, "compaction earned a sheet receipt");
+            var receipt = shop.original.getPersistentData().getCompound(WorkshopTrial.KEY);
+            receipt.remove("ProcessBatch");
+            h.assertFalse(WorkshopTrial.remaining(shop.level, shop.lot, shop.plan, shop.ticket).isEmpty(),
+                "legacy sheet receipt accepted a Basin");
+            receipt.putBoolean("ProcessBatch", true);
             shop.basin().getOutputInventory().extractItem(0, 1, false);
             shop.level.setBlockAndUpdate(shop.station, AllBlocks.DEPOT.getDefaultState());
             h.assertFalse(WorkshopTrial.remaining(shop.level, shop.lot, shop.plan, shop.ticket).isEmpty(),
@@ -183,13 +188,28 @@ public final class WorkshopProcessGameTests {
             outlet.policy.ghosts[1] = ItemStack.EMPTY;
             if (!press) shop.fuel();
             shop.arm();
+            outlet.policy.ghosts[0] = new ItemStack(Items.DIRT);
+            h.assertFalse(WorkshopTrial.acceptedInput(inlet, last, 1), "foreign order accepted a partial input");
+            var feed = inlet.getPersistentData().getCompound(WorkshopTrial.KEY);
+            h.assertTrue(!feed.contains("Ingredients") && !feed.contains("Stone"), "partial credit survived wrong filter");
+            outlet.policy.ghosts[0] = new ItemStack(result);
+            if (!press) outlet.policy.stockLimit = 1;
+            outlet.changed();
             supply.setItem(0, new ItemStack(first));
             if (press) supply.setItem(1, new ItemStack(last));
         }).thenWaitUntil(() -> {
             h.assertTrue(supply.isEmpty() && inlet.buffered() == 0, "waiting for the first ingredients");
             h.assertTrue(VillageSchematics.completed(inlet, "intake") == 0, "an incomplete batch counted as a full delivery");
         }).thenExecute(() -> supply.setItem(0, new ItemStack(last)))
-          .thenWaitUntil(() -> {
+          .thenWaitUntil(() -> h.assertTrue(goods.countItem(result) == 1, "waiting for the first delivery"))
+          .thenExecute(() -> {
+            if (!press) {
+                h.assertFalse(WorkshopTrial.remaining(shop.level, shop.lot, shop.plan, shop.ticket).isEmpty(),
+                    "approved half a brass order");
+                outlet.policy.stockLimit = 0;
+                outlet.changed();
+            }
+        }).thenWaitUntil(() -> {
             h.assertTrue(goods.countItem(result) == (press ? 1 : 2), "waiting for " + result + " via both funnels");
             shop.verified();
         }).thenExecute(() -> {

@@ -1,5 +1,8 @@
 package dev.zythis.coppermine;
 
+import com.simibubi.create.AllRecipeTypes;
+import com.simibubi.create.content.kinetics.fan.processing.SplashingRecipe;
+import com.simibubi.create.content.processing.recipe.ProcessingOutput;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -11,6 +14,8 @@ import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.Tag;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.crafting.SingleRecipeInput;
+import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntity;
 
 /** A specialist is a working installation, never a property carried by a packed machine. */
@@ -70,6 +75,14 @@ final class WorkshopSpecialists {
         };
     }
 
+    static boolean matchesSmelt(ItemStack input, ItemStack output) {
+        if (!washed(input) || !metal(output) || output.getCount() != 1) return false;
+        var path = BuiltInRegistries.ITEM.getKey(input.getItem()).getPath();
+        var metal = path.substring("washed_".length(), path.indexOf("_grain"));
+        var form = path.endsWith("_pile") ? "_ingot" : "_nugget";
+        return BuiltInRegistries.ITEM.getKey(output.getItem()).getPath().equals(metal + form);
+    }
+
     static boolean active(BlockEntity part) {
         return active(part, true);
     }
@@ -110,9 +123,20 @@ final class WorkshopSpecialists {
         return WorkshopTrial.check(level, site.lot, WorkshopPlan.of(site.family, 5, branch), false).isEmpty();
     }
 
+    static boolean standardRoll(List<ProcessingOutput> results, net.minecraft.resources.ResourceLocation product) {
+        int guaranteed = 0;
+        for (var result : results) {
+            var stack = result.getStack();
+            if (!BuiltInRegistries.ITEM.getKey(stack.getItem()).equals(product)) continue;
+            if (result.getChance() != 1 || !stack.isComponentsPatchEmpty()) return false;
+            guaranteed += stack.getCount();
+        }
+        return guaranteed == 2;
+    }
+
     /** Recover one extra matching grain per paid fine. Never repeat a roll or multiply byproducts.
      * A changed recipe, including an unexpected yield, keeps its datapack result. */
-    static ItemStack recovery(ItemStack charge, List<ItemStack> products) {
+    static ItemStack recovery(Level level, ItemStack charge, List<ItemStack> products) {
         if (charge.isEmpty() || !charge.isComponentsPatchEmpty()) return ItemStack.EMPTY;
         var id = BuiltInRegistries.ITEM.getKey(charge.getItem());
         if (!id.getNamespace().equals("coppermine")) return ItemStack.EMPTY;
@@ -123,6 +147,10 @@ final class WorkshopSpecialists {
         String metal = path.substring(0, split);
         if (!METALS.contains(metal)) return ItemStack.EMPTY;
         var product = Copperline.id("washed_" + metal + "_grain" + suffix);
+        var selected = AllRecipeTypes.SPLASHING.find(new SingleRecipeInput(charge), level).orElse(null);
+        if (selected == null || !selected.id().equals(Copperline.id("splashing/" + path))
+                || !(selected.value() instanceof SplashingRecipe wash)
+                || !standardRoll(wash.getRollableResults(), product)) return ItemStack.EMPTY;
         int count = 0;
         ItemStack sample = ItemStack.EMPTY;
         for (var stack : products) {

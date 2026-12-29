@@ -72,16 +72,24 @@ public final class WorkshopSpecialistGameTests {
 
     @GameTest(template = "works_lot", batch = "workshop_tiers")
     public static void recoveryRespectsTheRecipeAndLeavesByproductsAlone(GameTestHelper h) {
+        var grain = new ItemStack(item("coppermine:washed_iron_grain"), 2);
+        var chance = new com.simibubi.create.content.processing.recipe.ProcessingOutput(grain, 0.5f);
+        h.assertFalse(WorkshopSpecialists.standardRoll(List.of(chance), Copperline.id("washed_iron_grain")),
+            "a lucky roll earned guaranteed recovery");
+        h.assertTrue(WorkshopSpecialists.matchesSmelt(grain, new ItemStack(Items.IRON_NUGGET))
+                && !WorkshopSpecialists.matchesSmelt(grain, new ItemStack(Items.IRON_INGOT))
+                && !WorkshopSpecialists.matchesSmelt(grain, new ItemStack(Items.GOLD_NUGGET)),
+            "replacement smelt borrowed a bulk charge");
         for (String metal : List.of("iron", "copper", "zinc", "tin", "gold"))
             for (String suffix : List.of("", "_pile")) {
                 var charge = new ItemStack(item("coppermine:" + metal + "_fines" + suffix), 64);
                 var output = new ItemStack(item("coppermine:washed_" + metal + "_grain" + suffix), 64);
                 var powder = new ItemStack(Items.GUNPOWDER, 3);
-                var extra = WorkshopSpecialists.recovery(charge, List.of(output, powder, output.copy()));
+                var extra = WorkshopSpecialists.recovery(h.getLevel(), charge, List.of(output, powder, output.copy()));
                 h.assertTrue(extra.is(output.getItem()) && extra.getCount() == 64 && powder.getCount() == 3
                     && charge.getCount() == 64 && output.getCount() == 64, "wrong recovery " + metal);
-                h.assertTrue(WorkshopSpecialists.recovery(charge, List.of(output)).isEmpty()
-                    && WorkshopSpecialists.recovery(output, List.of(output, output)).isEmpty(), "unexpected recipe bonus");
+                h.assertTrue(WorkshopSpecialists.recovery(h.getLevel(), charge, List.of(output)).isEmpty()
+                    && WorkshopSpecialists.recovery(h.getLevel(), output, List.of(output, output)).isEmpty(), "unexpected recipe bonus");
             }
         h.succeed();
     }

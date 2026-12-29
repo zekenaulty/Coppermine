@@ -97,6 +97,7 @@ final class WorkshopClockmaker {
             "Fit the small cog right of the hand. The large cog sits one lower and one toward the street.",
             "Fit a horizontal Gearbox right of the large cog. Run two Shafts toward the street.",
             "Connect last with a horizontal Gearbox on the wheel's outer face. Check for 16 RPM at the hand.",
+            "Stop the supply barrel. Empty the Basin and swap it for the original Depot if needed. Keep the exit filtered to Copper Sheet.",
             "Press a gold ingot into a Golden Sheet. Put just that sheet on the bench Depot.",
             "Use the open brass hand with one small cog. Turn the lever OFF to run.",
             "Wait for the hand to empty. Give one large cog, then one iron nugget, one stroke at a time.",

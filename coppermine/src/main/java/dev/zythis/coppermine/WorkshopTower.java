@@ -44,14 +44,8 @@ final class WorkshopTower {
         var sample = out.getStackInSlot(0);
         if (WorkshopSpecialists.washed(sample)) {
             int dest = space(hopper, sample);
-            if (dest >= 0) {
-                var old = hopper.getItem(dest);
-                var paid = out.extractItem(0, hopper.getMaxStackSize(sample) - old.getCount(), false);
-                if (!paid.isEmpty()) {
-                    hopper.setItem(dest, paid.copyWithCount(paid.getCount() + old.getCount()));
-                    hopper.setChanged();
-                }
-            }
+            if (dest >= 0 && washer.dischargeInto(hopper, dest)
+                    && (drop(level, pos) != hopper || !WorkshopSpecialists.active(kiln))) return;
         }
         for (int i = 0; i < hopper.getContainerSize(); i++) {
             var stack = hopper.getItem(i);
@@ -73,7 +67,11 @@ final class WorkshopTower {
             int slot = IntegratedKilnEntity.baySlot(IntegratedKilnEntity.OUTPUT, i);
             var product = kiln.getItem(slot);
             if (product.isEmpty() || !kiln.canTakeItemThroughFace(slot, product, Direction.DOWN)) continue;
-            if (WorkshopSpecialists.metal(product) && move(kiln, slot, hopper)) break;
+            if (WorkshopSpecialists.metal(product) && move(kiln, slot, hopper)) {
+                if (drop(level, pos) != hopper || level.getBlockEntity(pos.below()) != barrel
+                        || barrel.getLootTable() != null || !WorkshopSpecialists.active(kiln)) return;
+                break;
+            }
         }
         for (int i = 0; i < hopper.getContainerSize(); i++) {
             if (WorkshopSpecialists.metal(hopper.getItem(i)) && move(hopper, i, barrel)) break;
@@ -98,7 +96,8 @@ final class WorkshopTower {
         int dest = space(to, sample);
         if (dest < 0) return false;
         int count = to.getItem(dest).getCount();
-        var paid = from.removeItem(slot, to.getMaxStackSize(sample) - count);
+        // These native containers expose their live stack. Defer notifications until both sides agree.
+        var paid = sample.split(to.getMaxStackSize(sample) - count);
         if (paid.isEmpty()) return false;
         to.setItem(dest, paid.copyWithCount(count + paid.getCount()));
         from.setChanged();
