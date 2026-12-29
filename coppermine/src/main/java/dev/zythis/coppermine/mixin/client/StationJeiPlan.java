@@ -12,7 +12,6 @@ import mezz.jei.common.transfer.RecipeTransferOperationsResult;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.AbstractContainerMenu;
-import net.minecraft.world.item.crafting.RecipeHolder;
 import net.neoforged.neoforge.network.PacketDistributor;
 import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;
@@ -34,14 +33,15 @@ abstract class StationJeiPlan {
             Player player, boolean maximum, boolean execute, IRecipeTransferContext<?, ?> context,
             CallbackInfoReturnable<IRecipeTransferError> result, @Local RecipeTransferOperationsResult plan) {
         if (!(container instanceof ProjectTableMenu menu) || !execute) return;
-        if (player.containerMenu != menu || !(recipe instanceof RecipeHolder<?> holder)) {
+        var id = StationRecipeRequest.selectedId(player.level(), recipe);
+        if (player.containerMenu != menu || id == null) {
             result.setReturnValue(handlerHelper.createInternalError());
             return;
         }
         var moves = plan.results.stream().map(op -> new StationRecipeRequest.Move(
                 op.inventorySlotId(), op.craftingSlotId(), op.count(),
                 menu.getSlot(op.inventorySlotId()).getItem().copyWithCount(1))).toList();
-        var request = new StationRecipeRequest(menu.containerId, menu.transferPlan(), holder.id(), maximum,
+        var request = new StationRecipeRequest(menu.containerId, menu.transferPlan(), id, maximum,
                 context == null ? -1 : context.getTransferId(), moves);
         if (!request.fits(player.registryAccess())) {
             result.setReturnValue(handlerHelper.createUserErrorWithTooltip(
