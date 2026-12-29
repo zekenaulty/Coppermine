@@ -1,0 +1,7 @@
+Focused GameTest run — red
+[23:10:19] [Server thread/INFO] [minecraft/GameTestRunner]: Running test batch 'defaultBatch:0' (6 tests)...
+[23:10:20] [Server thread/ERROR] [minecraft/LogTestReporter]: directionallinethicknesstoplevelaliasesandhelpwork failed at 237281, -60, -7096048! Unknown or incomplete command, see below for error at position 2: we<--[HERE]
+[23:10:20] [Server thread/INFO] [minecraft/GameTestServer]: 1 required tests failed :(
+Focused GameTest run — green
+[23:11:53] [Server thread/INFO] [minecraft/GameTestRunner]: Running test batch 'defaultBatch:0' (6 tests)...
+[23:11:54] [Server thread/INFO] [minecraft/GameTestServer]: All 6 required tests passed :)

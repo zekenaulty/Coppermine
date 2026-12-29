@@ -1,0 +1,90 @@
+{
+  "without.png": {
+    "action": "5f4ce6dc5c59",
+    "ticks": [
+      275,
+      277
+    ],
+    "sha256": "2ea5f0d415a016edfb459fbb117bc6475a63e46b5730c91ade0645e9c84695a7"
+  },
+  "overview.png": {
+    "action": "5b6e9f1588c0",
+    "ticks": [
+      402,
+      403
+    ],
+    "sha256": "5f895b70aad674d5cf097f01c90281ccfb50a0b345164a5180226974c1bb1f41"
+  },
+  "cyl.png": {
+    "action": "c23d5998d528",
+    "ticks": [
+      442,
+      443
+    ],
+    "sha256": "418220bb9f09ce87eb48195a4f1a8e20ccf647b6831c1ed83b82794e5ef13246"
+  },
+  "help3.png": {
+    "action": "ae9a01592cfe",
+    "ticks": [
+      1887,
+      1888
+    ],
+    "sha256": "f94cad2eddbc263f177c18e0ff5244480f430207a4209eaf98d2e820d3d1200b"
+  },
+  "sizes.png": {
+    "action": "6b4d25db2703",
+    "ticks": [
+      563,
+      564
+    ],
+    "sha256": "4c904349357319699c30979bd6ac053ffe7db64d3963b4393a355c0e65021683"
+  },
+  "pyramid.png": {
+    "action": "964cc349e981",
+    "ticks": [
+      602,
+      603
+    ],
+    "sha256": "08df78461ff82e8d516c28d4295435173fc18c04963bb595912f8057abeec6b0"
+  },
+  "longname3.png": {
+    "action": "461f39c1e6cc",
+    "ticks": [
+      1843,
+      1844
+    ],
+    "sha256": "6f824ec4a5b85bd73b7484bff6350ea96a7fdbc6351767dc4306ae1515054b23"
+  },
+  "origin3.png": {
+    "action": "3a3282d04207",
+    "ticks": [
+      1960,
+      1961
+    ],
+    "sha256": "261e9ced05d4ec23aa6e228aa86ad6f2cfcea95685fddee904c50fe4685638c4"
+  },
+  "example3.png": {
+    "action": "387402c1e895",
+    "ticks": [
+      2019,
+      2020
+    ],
+    "sha256": "955c8fb03f111314bc6def7c2d8ffd7bedce4ab46fed3cf4b2b351bab4ccc2fb"
+  },
+  "undo3.png": {
+    "action": "f88b978c7e8b",
+    "ticks": [
+      2077,
+      2078
+    ],
+    "sha256": "97ab8dbdfe782157bd78bf36ff3eed2ba02853b32afec261b37afe7a36d38c36"
+  },
+  "removed3.png": {
+    "action": "217b46d577cd",
+    "ticks": [
+      2160,
+      2161
+    ],
+    "sha256": "a39dd4d19c06be979dde5121b4aaca53ced5114a04d71ebbea83d5fbc88e8765"
+  }
+}
