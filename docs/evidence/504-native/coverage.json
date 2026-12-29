@@ -1,0 +1,410 @@
+{
+  "source": "45972d314e9044cdfe01f56d4139e3178c6ae653",
+  "test": "0032",
+  "art": "7c5d328565189b6b8c62407f813ae8d83e7b906d",
+  "snapshot_time": "2026-12-28T05:39:00Z",
+  "time_proxy_main": "35b107b0ba1f54a0dd5f387faf5c318379f0a9b0",
+  "assets_since_snapshot": [
+    "blockstates/blast_grate.json",
+    "lang/en_us.json",
+    "models/block/blast_grate.json",
+    "models/item/blast_grate.json",
+    "models/item/construction_blueprint.json"
+  ],
+  "assets_since_0032_pipeline": [],
+  "java_menu_constructor_refs": [
+    "ArtisanGolemScreen",
+    "AssemblyGolemScreen",
+    "BeltDockScreen",
+    "BeltScreen",
+    "Bench",
+    "CompactReactorScreen",
+    "CompactWaterMillScreen",
+    "CompanionScreen",
+    "ConduitScreen",
+    "CoordinatorScreen",
+    "DrawerReserveScreen",
+    "FoundryScreen",
+    "GardenPotScreen",
+    "GardenerGolemScreen",
+    "GolemMobilityScreen",
+    "GridScreen",
+    "KilnScreen",
+    "MillingOutletScreen",
+    "PlantScreen",
+    "PrecisionScreen",
+    "ProcessGolemScreen",
+    "ProjectTableScreen",
+    "QuarryOrderScreen",
+    "RefineryHallScreen",
+    "SkillTreeScreen",
+    "StationChannelsScreen",
+    "StationComponentsScreen",
+    "StationFluidsScreen",
+    "TieredStorageScreen",
+    "VillageBoardScreen",
+    "WorkerProductionScreen",
+    "WorkshopRequestScreen"
+  ],
+  "menu_count": 32,
+  "new_client_screen_classes": {
+    "MillUpgradeScreen": {
+      "open_from": [
+        "MillUpgrade.java"
+      ],
+      "fill_lines": [
+        247,
+        248,
+        249,
+        250,
+        260,
+        261,
+        273,
+        276,
+        281,
+        297,
+        304
+      ],
+      "uses_station_kit": false,
+      "blit_calls": 0
+    },
+    "SchematicScreen": {
+      "open_from": [
+        "Blueprints.java"
+      ],
+      "fill_lines": [
+        94,
+        95,
+        96
+      ],
+      "uses_station_kit": false,
+      "blit_calls": 0
+    }
+  },
+  "station_art_refs": {
+    "artisan": [
+      "ArtisanGolemScreen.java"
+    ],
+    "assembly": [
+      "AssemblyGolemScreen.java",
+      "CompanionScreen.java"
+    ],
+    "chute": [
+      "PrecisionScreen.java"
+    ],
+    "column": [
+      "MillingOutletScreen.java"
+    ],
+    "coordinator": [
+      "CoordinatorScreen.java"
+    ],
+    "crew": [
+      "BeltDockScreen.java",
+      "CoordinatorScreen.java"
+    ],
+    "drawer": [
+      "AdvancedWorksClient.java",
+      "BeltScreen.java",
+      "DrawerReserveScreen.java"
+    ],
+    "engine": [
+      "AdvancedWorksClient.java",
+      "CompactReactorScreen.java",
+      "GolemMobilityScreen.java"
+    ],
+    "funnel": [
+      "PrecisionScreen.java",
+      "TransferDockUi.java"
+    ],
+    "furnace": [
+      "AdvancedWorksClient.java"
+    ],
+    "garden": [
+      "GardenPotScreen.java"
+    ],
+    "gardener": [
+      "GardenerGolemScreen.java"
+    ],
+    "grid": [
+      "GridCraftingClient.java"
+    ],
+    "kiln": [
+      "KilnScreen.java"
+    ],
+    "mixer": [
+      "ProcessGolemScreen.java"
+    ],
+    "navigation": [
+      "OmniFunctionScreen.java",
+      "StationNavigation.java"
+    ],
+    "orders": [
+      "WorkerProductionScreen.java",
+      "WorkshopRequestScreen.java"
+    ],
+    "parchment": [
+      "StationUi.java"
+    ],
+    "plant": [
+      "AdvancedWorksClient.java",
+      "RefineryHallScreen.java",
+      "StationComponentsScreen.java"
+    ],
+    "ports": [
+      "AdvancedWorksClient.java",
+      "ConduitScene.java",
+      "ConduitScreen.java",
+      "KilnScreen.java",
+      "ProjectTableScreen.java",
+      "StationChannelsScreen.java",
+      "StationFluidsScreen.java"
+    ],
+    "press": [
+      "ProcessGolemScreen.java"
+    ],
+    "quarry": [
+      "QuarryOrderScreen.java"
+    ],
+    "smelt": [
+      "AdvancedWorksClient.java",
+      "FoundryScreen.java"
+    ],
+    "table": [
+      "ProjectTableScreen.java"
+    ],
+    "tooling": [
+      "OmniMaintenanceScreen.java",
+      "StationPlayerInventoryUi.java",
+      "ToolmakingClient.java"
+    ],
+    "watch": [
+      "SkillTreeScreen.java",
+      "WorkerProductionScreen.java"
+    ],
+    "watermill": [
+      "CompactWaterMillScreen.java"
+    ]
+  },
+  "source_files": {
+    "blockstates": 134,
+    "models/item": 491,
+    "models/block": 322
+  },
+  "new_model_slots": {
+    "models/block/blast_grate": [
+      "assets/minecraft/textures/block/copper_grate.png",
+      "assets/minecraft/textures/block/cut_copper.png",
+      "assets/minecraft/textures/block/lava_still.png"
+    ],
+    "models/item/blast_grate": [
+      "assets/minecraft/textures/block/copper_grate.png",
+      "assets/minecraft/textures/block/cut_copper.png",
+      "assets/minecraft/textures/block/lava_still.png"
+    ],
+    "models/item/construction_blueprint": [
+      "assets/minecraft/textures/block/blue_concrete.png",
+      "assets/minecraft/textures/block/cyan_terracotta.png",
+      "assets/minecraft/textures/block/dark_oak_planks.png",
+      "assets/minecraft/textures/block/gold_block.png",
+      "assets/minecraft/textures/block/snow.png"
+    ]
+  },
+  "editions": {
+    "16": {
+      "sha256": "de57a59f949fa4c4fd5e9257c1930c5db540eeda856684796e2e8ed0d40bad33",
+      "new_model_inputs_missing": [],
+      "station_theme": false,
+      "tiered_storage_background": true,
+      "gui": {
+        "source": 61,
+        "overridden": 0,
+        "fallbacks": [
+          "container/project_table.png",
+          "sprites/station/board.png",
+          "sprites/station/button.png",
+          "sprites/station/button_danger.png",
+          "sprites/station/button_danger_highlighted.png",
+          "sprites/station/button_disabled.png",
+          "sprites/station/button_highlighted.png",
+          "sprites/station/button_primary.png",
+          "sprites/station/button_primary_highlighted.png",
+          "sprites/station/button_selected.png",
+          "sprites/station/button_selected_disabled.png",
+          "sprites/station/button_selected_highlighted.png",
+          "sprites/station/cover.png",
+          "sprites/station/frame.png",
+          "sprites/station/ghost_slot.png",
+          "sprites/station/panel.png",
+          "sprites/station/paper.png",
+          "sprites/station/progress_background.png",
+          "sprites/station/progress_fill.png",
+          "sprites/station/rule.png",
+          "sprites/station/scroll_grip.png",
+          "sprites/station/scroll_grip_disabled.png",
+          "sprites/station/scroll_thumb.png",
+          "sprites/station/scroll_thumb_disabled.png",
+          "sprites/station/scroll_thumb_highlighted.png",
+          "sprites/station/scroll_thumb_pressed.png",
+          "sprites/station/scroll_track.png",
+          "sprites/station/scroll_track_highlighted.png",
+          "sprites/station/slot.png",
+          "sprites/station/slot_disabled.png",
+          "sprites/station/tile.png",
+          "sprites/station/tile_on.png",
+          "sprites/station/wash.png",
+          "sprites/station/well.png",
+          "station/artisan.png",
+          "station/assembly.png",
+          "station/chute.png",
+          "station/column.png",
+          "station/coordinator.png",
+          "station/crew.png",
+          "station/drawer.png",
+          "station/engine.png",
+          "station/funnel.png",
+          "station/furnace.png",
+          "station/garden.png",
+          "station/gardener.png",
+          "station/grid.png",
+          "station/kiln.png",
+          "station/mixer.png",
+          "station/navigation.png",
+          "station/orders.png",
+          "station/parchment.png",
+          "station/plant.png",
+          "station/ports.png",
+          "station/press.png",
+          "station/quarry.png",
+          "station/smelt.png",
+          "station/table.png",
+          "station/tooling.png",
+          "station/watch.png",
+          "station/watermill.png"
+        ]
+      },
+      "block": {
+        "source": 189,
+        "overridden": 189,
+        "fallbacks": []
+      },
+      "item": {
+        "source": 314,
+        "overridden": 313,
+        "fallbacks": [
+          "shotgun_double_barrel.png"
+        ]
+      }
+    },
+    "32": {
+      "sha256": "2ce2192f47218cf76e654999cb51ec522842dbf51331d1e472a4e9638dc8efb5",
+      "new_model_inputs_missing": [],
+      "station_theme": true,
+      "tiered_storage_background": true,
+      "gui": {
+        "source": 61,
+        "overridden": 33,
+        "fallbacks": [
+          "container/project_table.png",
+          "station/artisan.png",
+          "station/assembly.png",
+          "station/chute.png",
+          "station/column.png",
+          "station/coordinator.png",
+          "station/crew.png",
+          "station/drawer.png",
+          "station/engine.png",
+          "station/funnel.png",
+          "station/furnace.png",
+          "station/garden.png",
+          "station/gardener.png",
+          "station/grid.png",
+          "station/kiln.png",
+          "station/mixer.png",
+          "station/navigation.png",
+          "station/orders.png",
+          "station/parchment.png",
+          "station/plant.png",
+          "station/ports.png",
+          "station/press.png",
+          "station/quarry.png",
+          "station/smelt.png",
+          "station/table.png",
+          "station/tooling.png",
+          "station/watch.png",
+          "station/watermill.png"
+        ]
+      },
+      "block": {
+        "source": 189,
+        "overridden": 189,
+        "fallbacks": []
+      },
+      "item": {
+        "source": 314,
+        "overridden": 313,
+        "fallbacks": [
+          "shotgun_double_barrel.png"
+        ]
+      }
+    },
+    "64": {
+      "sha256": "eb67708c427fa6fc799be6efa7ff5efa8ab8b71689c8786248eb7112bcf369c8",
+      "new_model_inputs_missing": [],
+      "station_theme": true,
+      "tiered_storage_background": true,
+      "gui": {
+        "source": 61,
+        "overridden": 33,
+        "fallbacks": [
+          "container/project_table.png",
+          "station/artisan.png",
+          "station/assembly.png",
+          "station/chute.png",
+          "station/column.png",
+          "station/coordinator.png",
+          "station/crew.png",
+          "station/drawer.png",
+          "station/engine.png",
+          "station/funnel.png",
+          "station/furnace.png",
+          "station/garden.png",
+          "station/gardener.png",
+          "station/grid.png",
+          "station/kiln.png",
+          "station/mixer.png",
+          "station/navigation.png",
+          "station/orders.png",
+          "station/parchment.png",
+          "station/plant.png",
+          "station/ports.png",
+          "station/press.png",
+          "station/quarry.png",
+          "station/smelt.png",
+          "station/table.png",
+          "station/tooling.png",
+          "station/watch.png",
+          "station/watermill.png"
+        ]
+      },
+      "block": {
+        "source": 189,
+        "overridden": 189,
+        "fallbacks": []
+      },
+      "item": {
+        "source": 314,
+        "overridden": 313,
+        "fallbacks": [
+          "shotgun_double_barrel.png"
+        ]
+      }
+    }
+  },
+  "limits": [
+    "Static model, class and PNG census only. Models are files, not a runtime registry dump.",
+    "Menu constructor references exclude packet-opened screens. Check GUI paths in a real client.",
+    "Test ZIPs only. Counts all source PNGs including the missing fitting. Excludes pending overlays.",
+    "16x leaves station kit to the mod. Separate StationArt plates come from gui/station/ at every size.",
+    "gui/container/project_table.png has no direct Java user. ProjectTableScreen uses StationUi and StationArt."
+  ]
+}

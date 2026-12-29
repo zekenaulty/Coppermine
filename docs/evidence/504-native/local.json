@@ -1,0 +1,41 @@
+{
+  "16": {
+    "sha256": "d02cdcb3e46f9de65334842d899470e1776acd7e9fbf7f557406ffd0be41a4b1",
+    "entries": 3949,
+    "approved": 97,
+    "replaced": 96,
+    "added": [
+      "assets/coppermine/textures/item/shotgun_double_barrel.png"
+    ],
+    "removed": [],
+    "unexpected": [],
+    "unchanged": 3851,
+    "pngs": 3855
+  },
+  "32": {
+    "sha256": "704883e9ac163e6186f577f4284cf53c57202ee90041bedd017e35084f88b5fc",
+    "entries": 4512,
+    "approved": 97,
+    "replaced": 96,
+    "added": [
+      "assets/coppermine/textures/item/shotgun_double_barrel.png"
+    ],
+    "removed": [],
+    "unexpected": [],
+    "unchanged": 4414,
+    "pngs": 4354
+  },
+  "64": {
+    "sha256": "ca6720940617faaec1993cfadd0898c477e2a2b04bbf051a3c237275ac5fcba4",
+    "entries": 4512,
+    "approved": 97,
+    "replaced": 96,
+    "added": [
+      "assets/coppermine/textures/item/shotgun_double_barrel.png"
+    ],
+    "removed": [],
+    "unexpected": [],
+    "unchanged": 4414,
+    "pngs": 4354
+  }
+}
