@@ -11,6 +11,18 @@
 | [Mesh and doors](frames.jpg) · [fish](fish.jpg) · [redstone and riding sticks](displays.jpg) | Real item displays against green, black and white. Stock left, candidate right |
 | [Field tools](field-live.jpg) · [small entities](entities.jpg) | 64× stock above, candidate below |
 
+## Published download check
+
+[Test 0032](https://github.com/zekenaulty/Coppermine/releases/tag/copper-canvas/test/0032) is a test prerelease. [#820](https://github.com/zekenaulty/Coppermine/pull/820) and [#822](https://github.com/zekenaulty/Coppermine/pull/822) passed review and CI. A separate [post-820 main run](https://github.com/zekenaulty/Coppermine/actions/runs/52596640890) failed the Sky Start Cobbleforge persistence test. [Main at the recipe commit](https://github.com/zekenaulty/Coppermine/actions/runs/52599503944) passed all 2,401 required GameTests. No game files changed.
+
+Downloaded all three published ZIPs, manifest, build report and SHA256SUMS. All five file hashes passed. The definition commit, pipeline, artwork, snapshot, mod lock and editions matched. The [per-file comparison](release-check.json) recorded 3,948 entries at 16× and 4,511 each at 32× and 64×. Nothing added or removed. Only the pack description and 38 selected PNGs changed per archive. All 114 PNGs matched the approved packer output byte for byte and all 114 RGBA digests matched the contour plan.
+
+The scanner ran again on all 12,560 released PNGs. Only the approved keys changed. Of the 921 previously matching item masks, 884 remain identical to the provider at 16× and 883 at 32× and 64×. The 16× chocolate bar retains the provider outline at that resolution. The 95 candidate texture paths do not overlap the release changes and the two timing records match the release.
+
+Cold-launched the downloaded 64× ZIP in the same disposable client with no review overlays selected. [Live inventory proof](released.png) runs from 0031 stock to the prior 36-icon candidate, the independent whisk and propeller trial, then the published hero row and four rows of nine published items. [All 38 RGB slot crops](released-slots.json) match their individual trial captures. Compare hero slots 7 and 8 to pair slots 1 and 3, then each numbered row to its full64 row. The four unchanged hero controls also match 0031. [Live item displays](released-displays.jpg) show the track, zinc ingot and Builder’s Tea. Published 16× and 32× downloads were rescanned offline. Their earlier selective candidates were exercised live.
+
+[Final overlay check on the published 64× ZIP](release-toggle.png) shows stock, combined CC-Review-95 and stock again. The [nine slot hashes](release-toggle.json) show changes to slots 1–6 and 8 alone. The andesite door and released whisk remained identical. Removing the preview restored every slot. This run ended with clean client and dedicated server shutdowns.
+
 ## What the scan covers
 
 The [summary](audit/summary.json) and per-entry CSVs for [16×](audit/Copper-and-Canvas-16x-0031.csv), [32×](audit/Copper-and-Canvas-32x-0031.csv) and [64×](audit/Copper-and-Canvas-64x-0031.csv) screen **all 12,560 PNGs** in the verified 0031 downloads. The control has 3,854, 4,353 and 4,353 PNGs respectively. Per edition the scan finds 1,040 item, 532 entity and 2,159 block textures. It records provider, full sheet dimensions, SHA-256, alpha, model rig, aspect, hidden RGB, pink pixels and, for static cutouts, connected pieces and enclosed holes. No transparent texels retain RGB. An opaque gray matte can still be visible. This is exhaustive file coverage with sampled visual and in-game checks.

@@ -1,0 +1,602 @@
+{
+  "16": {
+    "alpha": {
+      "block": {
+        "empty": 1,
+        "independent": 132,
+        "opaque": 1213,
+        "same": 813
+      },
+      "entity": {
+        "independent": 23,
+        "opaque": 6,
+        "same": 503
+      },
+      "environment": {
+        "opaque": 3
+      },
+      "fluid": {
+        "independent": 1,
+        "opaque": 8,
+        "same": 1
+      },
+      "gui": {
+        "empty": 1,
+        "independent": 17,
+        "opaque": 33,
+        "same": 34
+      },
+      "item": {
+        "empty": 16,
+        "independent": 136,
+        "opaque": 4,
+        "same": 884
+      },
+      "models": {
+        "opaque": 5,
+        "same": 20
+      }
+    },
+    "changedPNG": 38,
+    "entries": 3948,
+    "metadata": true,
+    "pngs": 3854,
+    "sha256": "de57a59f949fa4c4fd5e9257c1930c5db540eeda856684796e2e8ed0d40bad33",
+    "tested": {
+      "assets/coppermine/textures/item/bronze_ingot.png": {
+        "byteMatch": true,
+        "rgba": "4b2d4dc185bd20ca4d9737d8d50a9e32f3ad6c5115afae1a874e3d997af010e6"
+      },
+      "assets/coppermine/textures/item/piercing_cartridge.png": {
+        "byteMatch": true,
+        "rgba": "ac3b42285099a67bea163c3ff6af3fae434a907849bcb8145f5cafe0e4786a51"
+      },
+      "assets/coppermine/textures/item/red_alloy_wire.png": {
+        "byteMatch": true,
+        "rgba": "d39b42ea2f9f9c5c262fdfaa6ecd197d4f42acf8cc7ba7a1ffa1f1734f51fb5d"
+      },
+      "assets/coppermine/textures/item/rose_gold_ingot.png": {
+        "byteMatch": true,
+        "rgba": "f31b61900cee689cf0a5f99ed45ee3a2c4ee868272224aca5b0bdc986ede2260"
+      },
+      "assets/coppermine/textures/item/steel_ingot.png": {
+        "byteMatch": true,
+        "rgba": "95fd5838475d5e4d7ceaff93e943d7c2dc50ebafbe61bd4a534744469265fc37"
+      },
+      "assets/coppermine/textures/item/tin_ingot.png": {
+        "byteMatch": true,
+        "rgba": "f364e32e628d1820fd3e8bf4851a5e1e60c2f5614f7a6a8840a54e9f8599fefe"
+      },
+      "assets/create/textures/item/bar_of_chocolate.png": {
+        "byteMatch": true,
+        "rgba": "04b883d5c12e97d2c7e5443781141035a830a24a51d164976b9975557ab9a64f"
+      },
+      "assets/create/textures/item/brass_ingot.png": {
+        "byteMatch": true,
+        "rgba": "29c74127fb6ac98fa2839ed15ab22fdb58b592783d6094e8fd8db425b4ad055f"
+      },
+      "assets/create/textures/item/builders_tea.png": {
+        "byteMatch": true,
+        "rgba": "abfb63aa66be6d2c4252cd4e664423af462fffed63cf310c0874a864d9c34841"
+      },
+      "assets/create/textures/item/propeller.png": {
+        "byteMatch": true,
+        "rgba": "f962e3b6faa0d8126ff67a4f1e5b7aceb132c891fd2eee6bcbc6116e082ed6c9"
+      },
+      "assets/create/textures/item/track.png": {
+        "byteMatch": true,
+        "rgba": "afb4a41bea7fdba903d93580e668e512e5428b9a3b26e1819b0c7e0b289f2e49"
+      },
+      "assets/create/textures/item/whisk.png": {
+        "byteMatch": true,
+        "rgba": "77d96549e108f077556e235611e019d503173f144acd2165e685051da4c6caad"
+      },
+      "assets/create/textures/item/zinc_ingot.png": {
+        "byteMatch": true,
+        "rgba": "dba090b6e29c8fcb118efafa3bd15f268f832e4c598bb4d93d7d683f9fc04890"
+      },
+      "assets/minecraft/textures/item/acacia_boat.png": {
+        "byteMatch": true,
+        "rgba": "f0ae9cfc48620ebf04e827e30bc0d811bbff574be047ab44c844568497532b16"
+      },
+      "assets/minecraft/textures/item/acacia_chest_boat.png": {
+        "byteMatch": true,
+        "rgba": "59d547298b967d6982abdc5fdb052f5f0e8a112c835031ffb26996d6d350fa9c"
+      },
+      "assets/minecraft/textures/item/bamboo_chest_raft.png": {
+        "byteMatch": true,
+        "rgba": "7194b956fee4fca078b41af87bab3b7c8e4cf9f477ee399bb7ecb650bbea6eee"
+      },
+      "assets/minecraft/textures/item/bamboo_raft.png": {
+        "byteMatch": true,
+        "rgba": "8664552705390417677691d504da2542e9b501a8fa167eb684ed6368fb5b1fb0"
+      },
+      "assets/minecraft/textures/item/birch_boat.png": {
+        "byteMatch": true,
+        "rgba": "ba33e5409f1b0e4fa21ffc9597afeb36d7f5f077ea88a15231ebd1ef426eebd6"
+      },
+      "assets/minecraft/textures/item/birch_chest_boat.png": {
+        "byteMatch": true,
+        "rgba": "4d25c91020b74bc620ef0dc039c3bdaf90902795b764ec9e4a67c70d6f805a07"
+      },
+      "assets/minecraft/textures/item/cherry_boat.png": {
+        "byteMatch": true,
+        "rgba": "053c21a4acd5d6174fd39e82aaa0754cdeac28087bdb165be75689b1fae2a31e"
+      },
+      "assets/minecraft/textures/item/cherry_chest_boat.png": {
+        "byteMatch": true,
+        "rgba": "d6f98ba1f9a2335d685409037cc9c1b15585bdb6d0671b4e3fc109af5425b52f"
+      },
+      "assets/minecraft/textures/item/copper_ingot.png": {
+        "byteMatch": true,
+        "rgba": "72285f10f5c405329b40b28548aaf7b0d73320f5e4f670387c9a5342e2d01ef6"
+      },
+      "assets/minecraft/textures/item/dark_oak_boat.png": {
+        "byteMatch": true,
+        "rgba": "8ddf01d88abcab3c15376756c46937585c90c50688a4700fa16f22ad93eed337"
+      },
+      "assets/minecraft/textures/item/dark_oak_chest_boat.png": {
+        "byteMatch": true,
+        "rgba": "8dc2adc343d8bfacf522739fba33fac5df4c1986f075795d5ad7a028106984c1"
+      },
+      "assets/minecraft/textures/item/gold_ingot.png": {
+        "byteMatch": true,
+        "rgba": "ab874c2775cc138a772cc6479d7f7d5b6a058a16a783d83564a9f9193ee2b4a5"
+      },
+      "assets/minecraft/textures/item/iron_ingot.png": {
+        "byteMatch": true,
+        "rgba": "18f4ea4b0b9c52cd4e14f99bc7edd3c69b0aff95f7b675a45a66535ea903476d"
+      },
+      "assets/minecraft/textures/item/jungle_boat.png": {
+        "byteMatch": true,
+        "rgba": "acc81539a68c52c0faa92184bb38850dada57d2287865764bed8dd51ebc10a97"
+      },
+      "assets/minecraft/textures/item/jungle_chest_boat.png": {
+        "byteMatch": true,
+        "rgba": "9521c80e07f4b36c7931a7e2c080d20f5ca2a9d09b1ee0691f06e3b81823f3eb"
+      },
+      "assets/minecraft/textures/item/mangrove_boat.png": {
+        "byteMatch": true,
+        "rgba": "93e397d8d4d052610789ebfa5f0caf3bade1f48b1ec69ed64c0bce1153a9214c"
+      },
+      "assets/minecraft/textures/item/mangrove_chest_boat.png": {
+        "byteMatch": true,
+        "rgba": "1593060db5ad1d92ca3c4e90a7af21a79fb9879aaa58c9bdcf0b6fdff49661a2"
+      },
+      "assets/minecraft/textures/item/netherite_ingot.png": {
+        "byteMatch": true,
+        "rgba": "0617fcd8c9d6c81b128f4e8c401abdfa1d59d0482183a0cc941bd40f961777ed"
+      },
+      "assets/minecraft/textures/item/oak_boat.png": {
+        "byteMatch": true,
+        "rgba": "4a72bd9387334108fe3d00854cb3b534d26944c9b9294153e77b87a0f2f61a63"
+      },
+      "assets/minecraft/textures/item/oak_chest_boat.png": {
+        "byteMatch": true,
+        "rgba": "7f99399369eeb92028ead1e2cc1405911887afd7f1f826c3eeccb1b739acb873"
+      },
+      "assets/minecraft/textures/item/shears.png": {
+        "byteMatch": true,
+        "rgba": "5a74b83477248f33e3afc580cc15653f20343b4133461d0574a7197482549854"
+      },
+      "assets/minecraft/textures/item/spruce_boat.png": {
+        "byteMatch": true,
+        "rgba": "62431f3d5abd3c76d08d1c3131131c17fd564c24010b3a18ed0464abfc86b9ae"
+      },
+      "assets/minecraft/textures/item/spruce_chest_boat.png": {
+        "byteMatch": true,
+        "rgba": "f8c5853dae7adeb5f6803ac989e935dbdbd1069c6ad2f84b162b09a40b5020f0"
+      },
+      "assets/minecraft/textures/item/wooden_axe.png": {
+        "byteMatch": true,
+        "rgba": "0109529a2bdcb91b7f15581fc44ba67d7efc92012194fa438c67de2c5771c48d"
+      },
+      "assets/minecraft/textures/item/wooden_hoe.png": {
+        "byteMatch": true,
+        "rgba": "e1d56a74cd794c583db835fcc1ab09f0e45e45fe4b01722671e3a88ec951ccf4"
+      }
+    }
+  },
+  "32": {
+    "alpha": {
+      "block": {
+        "empty": 1,
+        "independent": 133,
+        "opaque": 1213,
+        "same": 812
+      },
+      "entity": {
+        "independent": 23,
+        "opaque": 6,
+        "same": 503
+      },
+      "environment": {
+        "opaque": 3
+      },
+      "fluid": {
+        "independent": 1,
+        "opaque": 8,
+        "same": 1
+      },
+      "font": {
+        "no provider": 3
+      },
+      "gui": {
+        "empty": 1,
+        "independent": 344,
+        "opaque": 146,
+        "same": 90
+      },
+      "item": {
+        "empty": 16,
+        "independent": 137,
+        "opaque": 4,
+        "same": 883
+      },
+      "models": {
+        "opaque": 5,
+        "same": 20
+      }
+    },
+    "changedPNG": 38,
+    "entries": 4511,
+    "metadata": true,
+    "pngs": 4353,
+    "sha256": "2ce2192f47218cf76e654999cb51ec522842dbf51331d1e472a4e9638dc8efb5",
+    "tested": {
+      "assets/coppermine/textures/item/bronze_ingot.png": {
+        "byteMatch": true,
+        "rgba": "b01b3d727f2da430d60ec77e037f1916a7b7b1e9a74c300c3275e1f17f2a0906"
+      },
+      "assets/coppermine/textures/item/piercing_cartridge.png": {
+        "byteMatch": true,
+        "rgba": "32413ed81f69746f758b16b9e9c53a5a4a22e1c95060cee2d893f66edb2ba4ed"
+      },
+      "assets/coppermine/textures/item/red_alloy_wire.png": {
+        "byteMatch": true,
+        "rgba": "4a1056fa6a62a3953eae1f44a64c2b3aa21587db3939ec6cd39343777cc15a72"
+      },
+      "assets/coppermine/textures/item/rose_gold_ingot.png": {
+        "byteMatch": true,
+        "rgba": "bca104487089ab509e8c41d2dee71ed484a2ef3d952761250822e96b023f6e62"
+      },
+      "assets/coppermine/textures/item/steel_ingot.png": {
+        "byteMatch": true,
+        "rgba": "484c92d1d05c9853e7fa59dde83fb422511165f580e2b9b0e9c8e376f2d02757"
+      },
+      "assets/coppermine/textures/item/tin_ingot.png": {
+        "byteMatch": true,
+        "rgba": "cf3c63e0e29588a442e36fd2790590581cd7d8e316b42e36a105d1396bd76b6f"
+      },
+      "assets/create/textures/item/bar_of_chocolate.png": {
+        "byteMatch": true,
+        "rgba": "52699bfd00b7e75f679a2f3afa07e0910d418766956bebf4952297e55bb59fd1"
+      },
+      "assets/create/textures/item/brass_ingot.png": {
+        "byteMatch": true,
+        "rgba": "d54d70fd382798ec5108f71dbc285ebe84f0366c9e22904d5717ca85278dec57"
+      },
+      "assets/create/textures/item/builders_tea.png": {
+        "byteMatch": true,
+        "rgba": "5eaa6ac0243ed1f84bab9a37a5f42bd1a72812750968a347f59c66f5e1063b68"
+      },
+      "assets/create/textures/item/propeller.png": {
+        "byteMatch": true,
+        "rgba": "c7a702f515d4aa5428487b27c8d8f4a41044233e16eedf5e3605920cbe2919b1"
+      },
+      "assets/create/textures/item/track.png": {
+        "byteMatch": true,
+        "rgba": "9ee09e04a1395e4a320ed1aa37767060cf6e1bed789c7f4ce2af100edb20c86a"
+      },
+      "assets/create/textures/item/whisk.png": {
+        "byteMatch": true,
+        "rgba": "efb71d84c6f580e3caaa7ef2ad7e3099ada02a6792539fb8bb1049436e72c3d3"
+      },
+      "assets/create/textures/item/zinc_ingot.png": {
+        "byteMatch": true,
+        "rgba": "9c53082238099f82e2c99cc39055cd4bd4be24ee2da58f04426fce888d79db3f"
+      },
+      "assets/minecraft/textures/item/acacia_boat.png": {
+        "byteMatch": true,
+        "rgba": "9343080df14bbaf66717a764deb065513c6c2b6955987f3510c0dc27f4556cad"
+      },
+      "assets/minecraft/textures/item/acacia_chest_boat.png": {
+        "byteMatch": true,
+        "rgba": "dbe8d3dccffbc1b06d0cfddf524f9a811c6a8962ee577f92ec2d32e1f069696e"
+      },
+      "assets/minecraft/textures/item/bamboo_chest_raft.png": {
+        "byteMatch": true,
+        "rgba": "7bc2758866b354824dfa04e65ebe9066678c3e9392ad30475fee8566018f5370"
+      },
+      "assets/minecraft/textures/item/bamboo_raft.png": {
+        "byteMatch": true,
+        "rgba": "8cd520fd4f168baf1d5e26e4158260f2d1013ded62f21f86d60b09f37babcb52"
+      },
+      "assets/minecraft/textures/item/birch_boat.png": {
+        "byteMatch": true,
+        "rgba": "64d965c73ba59c157efc5813e2b9e22085f922793f721788953b0cb5b99b6eca"
+      },
+      "assets/minecraft/textures/item/birch_chest_boat.png": {
+        "byteMatch": true,
+        "rgba": "3c4b40a94fe68516f527424c0835cc48fb5f267c384f7c6296704767b4218f73"
+      },
+      "assets/minecraft/textures/item/cherry_boat.png": {
+        "byteMatch": true,
+        "rgba": "bcd2e60f9b31a01b7af47ce84da826d8b51eb08ef68c27a9fc23a4c92b7d5206"
+      },
+      "assets/minecraft/textures/item/cherry_chest_boat.png": {
+        "byteMatch": true,
+        "rgba": "0a852b93e1753db5e3a23cc798ef78e72778c26ff259fddcc8e089f729db9da3"
+      },
+      "assets/minecraft/textures/item/copper_ingot.png": {
+        "byteMatch": true,
+        "rgba": "95e22a5915de593daa54c267bdf6b598a306041a1239b8a35a46dbcc8bd2dfd3"
+      },
+      "assets/minecraft/textures/item/dark_oak_boat.png": {
+        "byteMatch": true,
+        "rgba": "f00a7dcece5bad40cf7105de26336acd970c6d83f6b3a17ad67ef089225ca3d8"
+      },
+      "assets/minecraft/textures/item/dark_oak_chest_boat.png": {
+        "byteMatch": true,
+        "rgba": "cfccc00474c7179e9e7656cbe6ea189d0cfa8cd9e16df620ec7994c185affc1a"
+      },
+      "assets/minecraft/textures/item/gold_ingot.png": {
+        "byteMatch": true,
+        "rgba": "7b245e08ddb015f392263b7e2150c6ecc02727b647cda9e895cc4eb56cf828c7"
+      },
+      "assets/minecraft/textures/item/iron_ingot.png": {
+        "byteMatch": true,
+        "rgba": "52eaf32268e717ea32e8b861b094797da859ca3993eb59c384d8e8f535ceb6da"
+      },
+      "assets/minecraft/textures/item/jungle_boat.png": {
+        "byteMatch": true,
+        "rgba": "58d125c68dc3e90c8f848eaa4d5f06bb8f33bb5c0ac70fc44af1861c974f7be6"
+      },
+      "assets/minecraft/textures/item/jungle_chest_boat.png": {
+        "byteMatch": true,
+        "rgba": "1cdbfa60b11c8677d40b341b2f2b4dac93184260adfd2ecec44a53eab8812ec5"
+      },
+      "assets/minecraft/textures/item/mangrove_boat.png": {
+        "byteMatch": true,
+        "rgba": "1b3434d001c494fa7b4b60397f79d812fe216ff324f510cdcc45c4b03846392c"
+      },
+      "assets/minecraft/textures/item/mangrove_chest_boat.png": {
+        "byteMatch": true,
+        "rgba": "2e000feb9b5a45fda2e850c08beec8fb8cdfeea77cd2844b68e4aaeaf632d839"
+      },
+      "assets/minecraft/textures/item/netherite_ingot.png": {
+        "byteMatch": true,
+        "rgba": "6917d2c723a1580b8c3cbb03cb796c27b21201a272e48290f4776eaef1b155b9"
+      },
+      "assets/minecraft/textures/item/oak_boat.png": {
+        "byteMatch": true,
+        "rgba": "479f6ba8f1939fcd8249520eea189afc1dc8bb489d4e2d40a37c1fae7ed930e7"
+      },
+      "assets/minecraft/textures/item/oak_chest_boat.png": {
+        "byteMatch": true,
+        "rgba": "fb7ba7acebd6e558cef80634ef73e3b7f29c4db4448fcf75dc8a33729d827cdf"
+      },
+      "assets/minecraft/textures/item/shears.png": {
+        "byteMatch": true,
+        "rgba": "b0bd5ffa2b147dd1e2839233a21e0b1faee4497317b51d62a67cdde4b23f495d"
+      },
+      "assets/minecraft/textures/item/spruce_boat.png": {
+        "byteMatch": true,
+        "rgba": "e3ff0bbaeb9887541c29d30917574c6fa188a8d7d6841758f1db259a8332774d"
+      },
+      "assets/minecraft/textures/item/spruce_chest_boat.png": {
+        "byteMatch": true,
+        "rgba": "afb282e006b9dd10bf10480c33670ccf5758c605e6f066ce220453882ed2a8f6"
+      },
+      "assets/minecraft/textures/item/wooden_axe.png": {
+        "byteMatch": true,
+        "rgba": "526269bf8501e522ba092c3e560808f54daa705082e0d30e4365c327ad5f43ae"
+      },
+      "assets/minecraft/textures/item/wooden_hoe.png": {
+        "byteMatch": true,
+        "rgba": "9853de2d12c992fcb5c119b61a42e7310eb942853850cd60836338ef4287ec5e"
+      }
+    }
+  },
+  "64": {
+    "alpha": {
+      "block": {
+        "empty": 1,
+        "independent": 133,
+        "opaque": 1213,
+        "same": 812
+      },
+      "entity": {
+        "independent": 23,
+        "opaque": 6,
+        "same": 503
+      },
+      "environment": {
+        "opaque": 3
+      },
+      "fluid": {
+        "independent": 1,
+        "opaque": 8,
+        "same": 1
+      },
+      "font": {
+        "no provider": 3
+      },
+      "gui": {
+        "empty": 1,
+        "independent": 346,
+        "opaque": 146,
+        "same": 88
+      },
+      "item": {
+        "empty": 16,
+        "independent": 137,
+        "opaque": 4,
+        "same": 883
+      },
+      "models": {
+        "opaque": 5,
+        "same": 20
+      }
+    },
+    "changedPNG": 38,
+    "entries": 4511,
+    "metadata": true,
+    "pngs": 4353,
+    "sha256": "eb67708c427fa6fc799be6efa7ff5efa8ab8b71689c8786248eb7112bcf369c8",
+    "tested": {
+      "assets/coppermine/textures/item/bronze_ingot.png": {
+        "byteMatch": true,
+        "rgba": "d6d5047cff57aed36d29848530798633c542d20dfb0b47b9f221f16ed65784d7"
+      },
+      "assets/coppermine/textures/item/piercing_cartridge.png": {
+        "byteMatch": true,
+        "rgba": "c1c08b8cdfcd17f92fbdd6c1567afb39e51948ac76f18c1bb68113c94ffa6bc8"
+      },
+      "assets/coppermine/textures/item/red_alloy_wire.png": {
+        "byteMatch": true,
+        "rgba": "95cdb3af1c9c2ff29ed9765bcd71634e126378ffc326e81ce0ac92bd20bd5dd2"
+      },
+      "assets/coppermine/textures/item/rose_gold_ingot.png": {
+        "byteMatch": true,
+        "rgba": "823e536fbe4a72612326428ccf6f0db585243c21edf2fd1699d4e0bb7c7b0e32"
+      },
+      "assets/coppermine/textures/item/steel_ingot.png": {
+        "byteMatch": true,
+        "rgba": "c097e1c7dcfaa30d71a155b2669e83824c7d15ce329b4449a707e07afd1e84fb"
+      },
+      "assets/coppermine/textures/item/tin_ingot.png": {
+        "byteMatch": true,
+        "rgba": "3ab9372bd90bb86d65cf694cea328fbb3f354dfd2a26e668bb562a662aa97703"
+      },
+      "assets/create/textures/item/bar_of_chocolate.png": {
+        "byteMatch": true,
+        "rgba": "66fe3ee05ec712bdaa1ee6c57257cc6a4d726033c816fb1ccc0fee023655f287"
+      },
+      "assets/create/textures/item/brass_ingot.png": {
+        "byteMatch": true,
+        "rgba": "4592e9ebd49de621d4b3b090bb9ba524a44fa6e979a6aa9da2c8c3260662985e"
+      },
+      "assets/create/textures/item/builders_tea.png": {
+        "byteMatch": true,
+        "rgba": "27632aab07d78db913af3c1fda3f0421a55ed081b17a5a6cdfe254d54cc01389"
+      },
+      "assets/create/textures/item/propeller.png": {
+        "byteMatch": true,
+        "rgba": "2f5bf31a4ee93b1c95dc3d33d0f1e7a6c97583643340cb37a162752d854e5d70"
+      },
+      "assets/create/textures/item/track.png": {
+        "byteMatch": true,
+        "rgba": "2b7c3b74a152847a8cf60543286c2a6d9cd1bf9e8b9dffdedb8948e33c74ceec"
+      },
+      "assets/create/textures/item/whisk.png": {
+        "byteMatch": true,
+        "rgba": "38552a44cf20a9cf3cdf280442f669d812ab963d04c657bcf6698f934962644b"
+      },
+      "assets/create/textures/item/zinc_ingot.png": {
+        "byteMatch": true,
+        "rgba": "afa5c39d4264a1faec24d41727ca090b78283138b31a712194dff24e0705bf85"
+      },
+      "assets/minecraft/textures/item/acacia_boat.png": {
+        "byteMatch": true,
+        "rgba": "038dccbe34332f217ba7fc7b4b75adedb42a41647c260d98e51e37866bc4a891"
+      },
+      "assets/minecraft/textures/item/acacia_chest_boat.png": {
+        "byteMatch": true,
+        "rgba": "bd42e4f3f9e4e44fe49061bcd422b192a23896a1cee375c4ccfbe4f6bdd0ac77"
+      },
+      "assets/minecraft/textures/item/bamboo_chest_raft.png": {
+        "byteMatch": true,
+        "rgba": "4b20ddd7eb721e86d3e0a70fe62d3a5f6eca081ec8c757296ea087b2b1234a8e"
+      },
+      "assets/minecraft/textures/item/bamboo_raft.png": {
+        "byteMatch": true,
+        "rgba": "0037935bd80a5bce1c4e1ffa71d3291b440cf8fad3d55fbf16e4171f093486f1"
+      },
+      "assets/minecraft/textures/item/birch_boat.png": {
+        "byteMatch": true,
+        "rgba": "007195920a3f177eed1ccd22868f793f0ff4fbaaa51ff8a74f13f9f92fef0ef7"
+      },
+      "assets/minecraft/textures/item/birch_chest_boat.png": {
+        "byteMatch": true,
+        "rgba": "00a34fb1ad96002319dd5444f06bc86dd59bd961791511e58bf1bb6c9228d2af"
+      },
+      "assets/minecraft/textures/item/cherry_boat.png": {
+        "byteMatch": true,
+        "rgba": "2b585ed0a50ac28f74897d4ece4ba6b4983f58c4e2c0ad191670ee4396e48c91"
+      },
+      "assets/minecraft/textures/item/cherry_chest_boat.png": {
+        "byteMatch": true,
+        "rgba": "789b98b5e8ba2cd4b9b40fea3ef83692cf7fbee86d7838cb290ced5731027525"
+      },
+      "assets/minecraft/textures/item/copper_ingot.png": {
+        "byteMatch": true,
+        "rgba": "3efc1070d55f8bfd4d5bf5c76b08dbbfd8640701272a6e1c6500682f28e4331c"
+      },
+      "assets/minecraft/textures/item/dark_oak_boat.png": {
+        "byteMatch": true,
+        "rgba": "ef1172f58b5969fbe690051220195e0622d6637061549fef94c034d52fd69a00"
+      },
+      "assets/minecraft/textures/item/dark_oak_chest_boat.png": {
+        "byteMatch": true,
+        "rgba": "b95ff0d80be9541a55ae86e787616b2db83b1a97df760d0c637219e7b91d0c66"
+      },
+      "assets/minecraft/textures/item/gold_ingot.png": {
+        "byteMatch": true,
+        "rgba": "fa8ccbaa44c247d73425e3144cab4a3824852725d0642ae55cf8a4da71fdc1df"
+      },
+      "assets/minecraft/textures/item/iron_ingot.png": {
+        "byteMatch": true,
+        "rgba": "ecb9eabc50562d7cc8bfef596415199424c86ef5f1b64771834d50c3bbe79667"
+      },
+      "assets/minecraft/textures/item/jungle_boat.png": {
+        "byteMatch": true,
+        "rgba": "e73c39f9d609155fdca1fca37f14756c8c5fb1b1f80517d40d154901a50cc61e"
+      },
+      "assets/minecraft/textures/item/jungle_chest_boat.png": {
+        "byteMatch": true,
+        "rgba": "9f0b22d58019bb14390fa5d963f3d0f2a79dec52dc690071fb8fc226441d3b6a"
+      },
+      "assets/minecraft/textures/item/mangrove_boat.png": {
+        "byteMatch": true,
+        "rgba": "69a0dffeebe3cf92be79672053b6fa64920757692aa1a3beef0a7f9c1f386780"
+      },
+      "assets/minecraft/textures/item/mangrove_chest_boat.png": {
+        "byteMatch": true,
+        "rgba": "1534f643231aef5a6515e0347a79c478c51bf4df10856df7dd55cb2e397ef428"
+      },
+      "assets/minecraft/textures/item/netherite_ingot.png": {
+        "byteMatch": true,
+        "rgba": "c154c1c9bfb12eb6fe2088ad955cb2787b7350b828b305b492bd61d0a4c01749"
+      },
+      "assets/minecraft/textures/item/oak_boat.png": {
+        "byteMatch": true,
+        "rgba": "849c5480d189c2bfa9a85302e37b0b15ff89f8206d372637d39e40bda22a6b35"
+      },
+      "assets/minecraft/textures/item/oak_chest_boat.png": {
+        "byteMatch": true,
+        "rgba": "febe4a8068a77daf61a0c27bb7eaea43723c8e8e275d52d875f23438c2cf9726"
+      },
+      "assets/minecraft/textures/item/shears.png": {
+        "byteMatch": true,
+        "rgba": "99fc9d99e73dc0c081e4bf75942ae2a5c3ec9f52195bf1bbc40d697ecdbd439e"
+      },
+      "assets/minecraft/textures/item/spruce_boat.png": {
+        "byteMatch": true,
+        "rgba": "b21980043c08449474ba15761f5b5ddd66a3a66768f4422e38e374aedafe123e"
+      },
+      "assets/minecraft/textures/item/spruce_chest_boat.png": {
+        "byteMatch": true,
+        "rgba": "bf3b6d5d873edbac27481cfafae69c1edb35628cfd9915c4a0f7eaa33e616d7d"
+      },
+      "assets/minecraft/textures/item/wooden_axe.png": {
+        "byteMatch": true,
+        "rgba": "44134ab687051564d55fa3ce71a8199d0802ffee4c9d0ce89c6cacad6a2e2eac"
+      },
+      "assets/minecraft/textures/item/wooden_hoe.png": {
+        "byteMatch": true,
+        "rgba": "4aa20f4bd664ab21d3c8a391c4b1aa935c927e4f1b225387c50d2a1d111bcc23"
+      }
+    }
+  }
+}
