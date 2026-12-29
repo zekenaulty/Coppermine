@@ -63,7 +63,7 @@ public class MobileGolem extends PathfinderMob {
     protected void showPower(int bits){entityData.set(POWER,bits);}
     void refreshEquipment(AbstractMechanicalGolemEntity dock){
         var battery=dock.mobility.fittings.getStackInSlot(0);int tier=battery.getItem() instanceof EquipmentContent.BatteryItem cell?cell.tier:0;
-        entityData.set(POWER,tier|(dock.mobility.fittings.getStackInSlot(1).isEmpty()?0:4));
+        entityData.set(POWER,(powerBits() & 24) | tier | (dock.mobility.fittings.getStackInSlot(1).isEmpty()?0:4));
     }
     public String role(){return entityData.get(ROLE);}
     public net.minecraft.world.item.DyeColor paint(){int color=entityData.get(PAINT);return color<0?null:net.minecraft.world.item.DyeColor.byId(color);}

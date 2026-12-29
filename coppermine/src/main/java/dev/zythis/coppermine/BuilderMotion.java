@@ -43,7 +43,13 @@ final class BuilderMotion {
 
     private boolean atGoal(MobileGolem body, BlockPos goal) {
         if (!building) return body.position().closerThan(Vec3.atBottomCenterOf(goal), .4);
-        return !body.getBoundingBox().intersects(new AABB(goal)) && visible(body, body.getEyePosition(), goal);
+        return !body.getBoundingBox().intersects(new AABB(goal))
+                && (!high(body, goal) || body.getY() >= goal.getY() - .1)
+                && visible(body, body.getEyePosition(), goal);
+    }
+
+    private static boolean high(MobileGolem body, BlockPos goal) {
+        return (body.powerBits() & 8) != 0 && goal.getY() > body.home().getY() + 1;
     }
 
     boolean ready(MobileGolem body, BlockPos goal) {
@@ -141,7 +147,7 @@ final class BuilderMotion {
             var p = node.pos();
             if (node.cost() > costs.get(p)) continue;
             var eyes = Vec3.atBottomCenterOf(p).add(0, body.getEyeHeight(), 0);
-            if (building ? !p.equals(goal) && p.getY() >= goal.getY() - 1 && visible(body, eyes, goal) : p.equals(goal)) {
+            if (building ? !p.equals(goal) && p.getY() >= goal.getY() - (high(body, goal) ? 0 : 1) && visible(body, eyes, goal) : p.equals(goal)) {
                 flying = rotor && body.builderFlying();
                 for (var n = node; n.previous() != null; n = n.previous()) {
                     steps.addFirst(n.pos());

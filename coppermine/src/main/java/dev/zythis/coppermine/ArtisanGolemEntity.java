@@ -607,7 +607,7 @@ public final class ArtisanGolemEntity extends AbstractMechanicalGolemEntity {
                 return;
             }
             construction.cancel(player);
-            if (builder.active()) mobility.recall();
+            builder.cancel();
             construction = null;
             Copperline.say(player, "Construction stopped. Paid work stays in the workshop.");
         } else {
@@ -656,7 +656,7 @@ public final class ArtisanGolemEntity extends AbstractMechanicalGolemEntity {
         }
         checkStationDispatch(ws);
         if(ws==null){idle(lastLeaseState==GolemWorkstation.LeaseResult.OCCUPIED?"Workshop already claimed":"Place a Project Table or Advanced Refinery in front");return;}
-        if (!builder.unload(ws.drawer(level))) { idle("Make room in the drawer for returning supplies"); return; }
+        if (!builder.unload(ws)) { idle("Make room in the drawer for returning supplies"); return; }
         if(isPausedByRedstone()){idle("Paused by redstone");return;}
         float rpm=Math.abs(workRpm());if(rpm==0||isOverStressed()){idle(isOverStressed()?"Dock overstressed · reduce load or add power":"Connect a working shaft");return;}
         var sl=(ServerLevel)level;

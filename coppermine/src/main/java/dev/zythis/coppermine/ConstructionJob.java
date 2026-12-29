@@ -123,7 +123,7 @@ record ConstructionJob(UUID owner, UUID copy, UUID assignment, BlockPos station,
     String advance(ServerPlayer player, ArtisanGolemEntity worker, GolemWorkstation ws, MobileGolem body) {
         var level = player.serverLevel();
         var trip = worker.builder;
-        if (mobile && (!equals(worker.buildOrder()) || worker.mobility.away() != (body != null)
+        if (mobile && (worker.getLevel() != level || !equals(worker.buildOrder()) || worker.mobility.away() != (body != null)
                 || body != null && (!worker.mobility.owns(body) || body.dock() != worker
                 || worker.mobility.phase() != GolemMobility.Phase.OUTBOUND))) return null;
         var plot = Blueprints.active(VillageCommissions.ledger(player));

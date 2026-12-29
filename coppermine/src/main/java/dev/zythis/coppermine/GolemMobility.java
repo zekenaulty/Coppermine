@@ -249,6 +249,21 @@ public final class GolemMobility {
         touch();
         return true;
     }
+    // Only explicit cancellation can reclaim an absent body. Any unloaded projection
+    // must present its original trip and worker UUID again before making another move.
+    boolean recallBuilder() {
+        if (mobileId != null && level().getEntity(mobileId) instanceof MobileGolem mobile
+                && owns(mobile) && mobile.isAlive() && !mobile.isNoAi() && phase != Phase.STRANDED) {
+            recall();
+            return false;
+        }
+        phase = Phase.DOCKED;
+        mobileId = trip = null;
+        state("Construction stopped · supplies recovered");
+        touch();
+        return true;
+    }
+
     void dockBuilder(MobileGolem worker) {
         phase = Phase.DOCKED;
         mobileId = trip = null;
@@ -258,7 +273,7 @@ public final class GolemMobility {
     }
     void step(MobileGolem worker){
         if(!owns(worker)){worker.discard();return;}
-        if(!DriveBattery.spend(fittings.getStackInSlot(0),2)){phase=Phase.STRANDED;worker.getNavigation().stop();state("Stranded · spring empty · fit an engine before departure");return;}
+        if(!DriveBattery.spend(fittings.getStackInSlot(0),2)){phase=Phase.STRANDED;worker.getNavigation().stop();worker.setDeltaMovement(Vec3.ZERO);state("Stranded · spring empty · fit an engine before departure");return;}
         dock.setChanged();
         if(charge()<512&&phase==Phase.OUTBOUND)returnHome("Return reserve low · returning to dock");
         if(phase==Phase.STRANDED){phase=Phase.RETURNING;touch();}

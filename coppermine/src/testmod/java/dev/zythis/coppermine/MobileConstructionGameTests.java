@@ -154,4 +154,64 @@ public final class MobileConstructionGameTests {
             }).thenWaitUntil(() -> h.assertTrue(s.dock.batches() == 1 && !s.empty(s.at) && s.stock() == 3
                     && s.bodies().isEmpty(), "resupply · " + s.info())).thenExecute(s::finish);
     }
+
+    @GameTest(template = "works_lot", batch = BATCH, timeoutTicks = 470)
+    public static void removedProjectionCannotPlaceOrReviveAfterReassignment(GameTestHelper h) {
+        var s = setup(h, "Revoked", 1, 0,0,0,0);
+        var level = h.getLevel();
+        var saved = new CompoundTag();
+        h.startSequence().thenWaitUntil(() -> h.assertTrue(s.body().tripTicks() >= 15, s.info()))
+            .thenExecute(() -> {
+                var old = s.body();
+                old.saveWithoutId(saved);
+                old.discard();
+            }).thenIdle(110).thenExecute(() -> {
+                h.assertTrue(s.empty(s.at) && s.bodies().isEmpty() && s.stock() == 0 && s.dock.builder.load().getCount() == 1,
+                        "absent body lost load or placed remotely · " + s.info());
+                s.dock.assignConstruction(s.owner);
+            }).thenIdle(10).thenExecute(() -> {
+                h.assertTrue(s.stock() == 1 && !s.dock.mobility.away(), "lost payment · " + s.info());
+                s.dock.assignConstruction(s.owner);
+            }).thenWaitUntil(() -> h.assertTrue(s.body().tripTicks() > 3, s.info()))
+            .thenExecute(() -> {
+                var stale = MobileGolemContent.TYPE.get().create(level);
+                stale.load(saved);
+                h.assertTrue(level.addFreshEntity(stale), "restore stale copy");
+            }).thenIdle(4).thenExecute(() -> s.body())
+            .thenWaitUntil(() -> h.assertTrue(!s.empty(s.at) && s.bodies().isEmpty() && s.stock() == 0
+                    && s.dock.builder.load().isEmpty(), "stale worker · " + s.info())).thenExecute(s::finish);
+    }
+
+    @GameTest(template = "works_lot", batch = BATCH, timeoutTicks = 720)
+    public static void changedAccessAndObstructionReturnPaidStock(GameTestHelper h) {
+        var s = setup(h, "Permission", 1, 0,0,0,0);
+        var level = h.getLevel();
+        h.startSequence().thenWaitUntil(() -> h.assertTrue(s.body().tripTicks() > 10, s.info()))
+            .thenExecute(() -> s.owner.getAbilities().mayBuild = false)
+            .thenWaitUntil(() -> h.assertTrue(s.empty(s.at) && s.stock() == 1 && !s.dock.mobility.away(), "spent · " + s.info()))
+            .thenExecute(() -> s.owner.getAbilities().mayBuild = true)
+            .thenWaitUntil(() -> h.assertTrue(s.body().tripTicks() > 10, s.info()))
+            .thenExecute(() -> level.setBlockAndUpdate(s.at, Blocks.CHEST.defaultBlockState()))
+            .thenWaitUntil(() -> h.assertTrue(level.getBlockState(s.at).is(Blocks.CHEST) && s.stock() == 1
+                    && !s.dock.mobility.away(), "overwrote chest or lost payment · " + s.info()))
+            .thenExecute(() -> level.removeBlock(s.at, false))
+            .thenWaitUntil(() -> h.assertTrue(level.getBlockState(s.at).is(Blocks.STONE_BRICKS) && s.stock() == 0
+                    && s.bodies().isEmpty(), "did not recover · " + s.info())).thenExecute(s::finish);
+    }
+
+    @GameTest(template = "works_lot", batch = BATCH, timeoutTicks = 1450)
+    public static void paidKilnAndSingleBuilderMakeAndDeliverFromCobble(GameTestHelper h) {
+        var s = setup(h, "KilnRunner", 0, 0,0,0,0);
+        var kiln = IntegratedKilnGameTests.kiln(h, BENCH.below());
+        kiln.setHeatMode(IntegratedKilnEntity.HeatMode.FUEL_ONLY);
+        put(s.table, "minecraft:cobblestone", 4);
+        put(s.table, "minecraft:coal", 1);
+        h.startSequence().thenWaitUntil(() -> h.assertTrue(s.body().tripTicks() > 4 && s.stock() == 3
+                && s.dock.batches() == 1 && s.dock.builder.load().getCount() == 1, "batch · " + s.info()))
+            .thenWaitUntil(() -> h.assertTrue(!s.empty(s.at) && s.stock() == 3 && s.dock.batches() == 1
+                    && s.table.physicalSupply(new ItemStack(Items.COAL)) == 0
+                    && s.table.physicalSupply(new ItemStack(Items.COBBLESTONE)) == 0
+                    && kiln.countItem(Items.COBBLESTONE) == 0 && kiln.countItem(Items.STONE) == 0
+                    && s.bodies().isEmpty(), "raw processing · " + s.info())).thenExecute(s::finish);
+    }
 }

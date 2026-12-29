@@ -7,7 +7,6 @@ import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.phys.Vec3;
 
 /** Durable state belongs to the dock. A body never owns a second copy of the shipment or fittings. */
 final class BuilderTrip {
@@ -41,6 +40,7 @@ final class BuilderTrip {
             rotor = ItemStack.EMPTY;
             Copperline.say(player, "Companion Rotor removed.");
         } else {
+            if (!held.is(CompanionContent.ROTOR.get())) return;
             rotor = held.copyWithCount(1);
             held.consume(1, player);
             Copperline.say(player, "Companion Rotor fitted. Fit a Spring Cell and assign with paper.");
@@ -48,6 +48,11 @@ final class BuilderTrip {
         restart();
         dock.setChanged();
         dock.sendData();
+    }
+
+    void cancel() {
+        if (!active()) return;
+        if (drive.recallBuilder()) exit = target = null;
     }
 
     void restart() {
@@ -63,8 +68,10 @@ final class BuilderTrip {
         return 2 + from.distManhattan(pos);
     }
 
-    boolean unload(ProjectTableEntity table) {
-        if (!load.isEmpty() && table != null) {
+    boolean unload(GolemWorkstation ws) {
+        if (load.isEmpty()) return true;
+        var table = ws.drawer(dock.getLevel());
+        if (table != null) {
             load = table.depositDrawer(-1, load, false);
             dock.setChanged();
         }
@@ -74,8 +81,6 @@ final class BuilderTrip {
     String dispatch(ProjectTableEntity table, BlockPos pos, ItemStack sample, int count) {
         var level = dock.getLevel();
         if (level.getGameTime() < retry) return delay;
-        if (!pos.closerThan(dock.getBlockPos(), CopperlineConfig.mobileRange()))
-            return "Move dock within " + CopperlineConfig.mobileRange() + " blocks of " + pos.toShortString();
         if (drive.fittings.getStackInSlot(0).isEmpty()) return "Refit the Spring Cell";
         if (drive.charge() < drive.reserve(pos)) return "Winding Spring Cell · need " + drive.reserve(pos) + " DU";
         if (!load.isEmpty() || drive.away()) return "Return supplies to the station first";
@@ -135,6 +140,7 @@ final class BuilderTrip {
         }
         if (body.tripTicks() % 40 == 1 && player instanceof ServerPlayer owner)
             owner.displayClientMessage(Component.literal(drive.status()), true);
+        if (body.tripTicks() % 20 == 1) body.refreshEquipment(dock);
         body.showBuilder(fitted(), load);
         var goal = outbound ? target : exit;
         var motion = body.buildMotion;
@@ -164,7 +170,7 @@ final class BuilderTrip {
                     dock.endBuild();
                     drive.returnHome("Construction ended · returning");
                 } else if (load.isEmpty()) drive.returnHome("Returning for supplies");
-                else if (!result.equals(drive.status())) pause(result);
+                else if (goal.equals(target) || target == null) pause(result);
             }
         }
     }
