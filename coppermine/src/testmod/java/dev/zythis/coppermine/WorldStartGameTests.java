@@ -78,6 +78,8 @@ public class WorldStartGameTests {
         var l=h.getLevel();var o=high(h,0);
         var spawn=WorldStarts.build(l,o,WorldStarts.Kind.SKY);
         var spot=o.offset(StartBuilder.GEN_SPOT);
+        var forgeTrace=new SkyForgeTrace(l,spot,h.getTick());
+        h.onEachTick(()->forgeTrace.observe(h.getTick(),false));
         h.assertTrue(spawn.equals(o)&&!l.getBlockState(o.below()).isAir(),"no ground under the spawn");
         h.assertTrue(l.getBlockState(o.offset(StartBuilder.WHEAT_SPRING)).is(StartContent.SPRING.get())&&l.getBlockState(o.offset(StartBuilder.CANE_SPRING)).is(StartContent.SPRING.get()),"springs missing");
         h.assertTrue(l.getBlockEntity(o.offset(StartBuilder.BARREL)) instanceof net.minecraft.world.level.block.entity.BarrelBlockEntity b
@@ -93,7 +95,14 @@ public class WorldStartGameTests {
         })
         .thenIdle(200)
         .thenExecute(()->{
-            h.assertTrue(l.getBlockState(spot).is(StartContent.COBBLEFORGE.get()),"the Cobbleforge did not persist");
+            var beforeAssertion=forgeTrace.observe(h.getTick(),true);
+            var actual=l.getBlockState(spot);
+            boolean persisted=actual.is(StartContent.COBBLEFORGE.get());
+            h.assertTrue(persisted,persisted?"the Cobbleforge did not persist":
+                "the Cobbleforge did not persist: origin="+o+", spot="+spot+", relative="+spot.subtract(o)
+                +", chunk="+forgeTrace.chunk+", initial="+forgeTrace.initial
+                +", firstUnavailable="+forgeTrace.firstUnavailable+", firstDifferent="+forgeTrace.firstDifferent
+                +", beforeAssertion="+beforeAssertion+", actual="+actual);
             int fire=0;
             for(var at:net.minecraft.core.BlockPos.betweenClosed(o.offset(-12,-1,-12),o.offset(12,8,12))){
                 var st=l.getBlockState(at);
@@ -104,6 +113,38 @@ public class WorldStartGameTests {
             originalWood.forEach((pos,block)->h.assertTrue(l.getBlockState(pos).is(block),
                 "original starter wood was lost at "+pos.subtract(o)));
         }).thenSucceed();
+    }
+
+    /** #275: observe the existing test's forge without loading a chunk or acquiring a ticket. */
+    private static final class SkyForgeTrace {
+        private record Observation(long tick,BlockState state,boolean blocksTicking,boolean entitiesLoaded,
+                                   boolean entitiesTicking,boolean forced) {}
+
+        private final ServerLevel level;
+        private final BlockPos spot;
+        private final ChunkPos chunk;
+        private final Observation initial;
+        private Observation firstUnavailable,firstDifferent;
+
+        private SkyForgeTrace(ServerLevel level,BlockPos spot,long tick){
+            this.level=level;this.spot=spot;this.chunk=new ChunkPos(spot);
+            initial=observe(tick,true);
+        }
+
+        private Observation observe(long tick,boolean snapshot){
+            var resident=level.getChunkSource().getChunkNow(chunk.x,chunk.z);
+            // A null state means the chunk is unavailable, not that the block is air.
+            var state=resident==null?null:resident.getBlockState(spot);
+            boolean unavailable=state==null&&firstUnavailable==null;
+            boolean different=state!=null&&!state.is(StartContent.COBBLEFORGE.get())&&firstDifferent==null;
+            if(!snapshot&&!unavailable&&!different)return null;
+            var observation=new Observation(tick,state,level.getChunkSource().isPositionTicking(chunk.toLong()),
+                level.areEntitiesLoaded(chunk.toLong()),level.isPositionEntityTicking(spot),
+                level.getForcedChunks().contains(chunk.toLong()));
+            if(unavailable)firstUnavailable=observation;
+            if(different)firstDifferent=observation;
+            return observation;
+        }
     }
 
     @GameTest(template="test_room",batch="world_starts",timeoutTicks=80)
