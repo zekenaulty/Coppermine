@@ -211,14 +211,18 @@ def washhouse():
 
 
 def blast_house():
-    """The weaponsmith's lava forge gets a fan in its back wall. It blows through the lava onto a depot in its front wall."""
+    """Replace both open lava cells. Keep the fan, depot and wheel on their original axis."""
     h = House("plains_weaponsmith_1")
     h.sink()
     h.extend(10)
     h.swap(7, 1, 1, "cobblestone", "create:encased_fan", facing="west")
-    h.expect(6, 1, 1, "lava")
+    h.swap(6, 1, 1, "lava", "coppermine:blast_grate")
+    h.swap(6, 1, 2, "lava", "stone_bricks")
     h.swap(5, 1, 1, "cobblestone", "create:depot")
-    h.expect(4, 1, 1, "air")                              # the depot faces the open forge yard
+    # End the hot draft before the porch. The narrow slot above the depot admits
+    # a click on its top face from the aisle, but not a standing villager.
+    h.swap(4, 1, 1, "air", "stone_bricks")
+    h.swap(5, 2, 1, "air", "stone_brick_slab", type="top", waterlogged="false")
     h.swap(8, 2, 1, "wall_torch", "air")                  # the torch would sit on the wheel
     h.race(8, 1, "east", "south")                         # trough (8,0,1)-(8,0,2) along the forge's back wall
     for z in range(0, 4):
@@ -232,6 +236,7 @@ def blast_house():
     from village_house_press import refine_blast_house
     refine_blast_house(h, sys.modules[__name__])
     h.check("coppermine:casting_bench", "smelter")
+    assert not any(name in ("minecraft:lava", "minecraft:fire") for name, _, _ in h.blocks.values())
     h.save("blast_house")
 
 

@@ -49,6 +49,9 @@ final class VillageBoard {
         Map.entry("mill_house", "Build a 4×4 mill. Fit the crank underneath. Drop wheat in the top, turn, then use the mill to collect flour. A 9×9 plot leaves room to grow."),
         Map.entry("press_house", "Build a 4×4 press. Leave one gap over the depot. Put copper on it and crank the side shaft for a sheet. Allow a 9×9 plot."),
         Map.entry("mix_house", "Build a 4×4 mixer. Crank beneath the small upright cog. Mix sand, gravel and a clay ball in the basin for two dirt. Allow a 9×9 plot."),
+        Map.entry("sawmill", "Build a 4×4 sawmill. Face the blade up with the crank on its right. Drop an oak log onto the saw, crank and feed the stripped log back for planks."),
+        Map.entry("wash_house", "Build a 5×4 wash house. Close the trough before adding water. Set iron fines on the depot and crouch-use the crank for washed grain."),
+        Map.entry("blast_house", "Build a 5×4 blast house. Fit the stop, hood and Sealed Blast Grate before the crank. Never pour lava. Crouch-use the crank to fire sand into glass on the depot."),
         Map.entry("canopy", "Raise a roof over an open meeting space from the plan."),
         Map.entry("garden", "Lay out the growing beds from the plan and raise their crops."),
         Map.entry("depot", "Build the covered public receiving depot from the plan."),
@@ -146,6 +149,7 @@ final class VillageBoard {
             : !industryProject.isEmpty() && VillageIndustry.contract(industryProject.getString("Plan")) != null
                 ? VillageIndustry.contract(industryProject.getString("Plan")).plan().title() : "";
         if (busy.isEmpty() && ledger.contains(Blueprints.PERSONAL)) busy = "personal build";
+        if (busy.isEmpty() && ledger.contains(MillUpgrade.KEY)) busy = "workshop upgrade";
         if (busy.isEmpty() && !pending.isEmpty()) busy = "accepted";
         boolean canBuild = VillageCommissions.mayBuild(player);
 
@@ -161,6 +165,7 @@ final class VillageBoard {
                 status = Status.ACTIVE;
                 progress = worksProgress(level, worksProject);
             } else {
+                if (plan.needsCoolerWorld(level)) notes.add(VillageBlueprint.WATER_WARNING);
                 if (plan == VillageBlueprint.DEPOT && reputation < 180)
                     notes.add("180 village reputation (you have " + reputation + ")");
                 if (anyone == null) notes.add("An adult resident near this board");

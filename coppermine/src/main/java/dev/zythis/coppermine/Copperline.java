@@ -71,6 +71,7 @@ public class Copperline {
         ExpeditionContent.register(modBus);
         LineFitter.register(modBus);
         VillageJobs.register(modBus);
+        BlastGrate.register(modBus);
         VillageCommissions.register();
         IntegrationContent.register(modBus);
         AssayContent.register(modBus);
@@ -247,7 +248,8 @@ public class Copperline {
         var block=l.getBlockState(at);
         // The Omni-Tool is also a wrench: it inspects only a station or kiln proper, so other barrels and furnaces still turn.
         boolean omni=OmniTool.usable(s);
-        return (s.is(IntegrationContent.TRANSIT_NODE.get())&&StationEndpoint.isBlock(block))
+        return (s.is(Items.BOOK) && MillUpgrade.machine(block))
+            || (s.is(IntegrationContent.TRANSIT_NODE.get())&&StationEndpoint.isBlock(block))
             || (inspector(s) && (HydraulicCommission.target(block)
             || block.is(Blocks.FURNACE) && (!omni || l instanceof ServerLevel sl && kilnShape(sl,at) || l.isClientSide && l.getBlockState(at.below()).is(Blocks.HOPPER))
             || StationEndpoint.isBlock(block) && (!omni || block.is(IntegrationContent.STATION.get()) || StationEndpoint.isWorkshop(block) || rod(l,at))
@@ -273,6 +275,10 @@ public class Copperline {
         ServerLevel l=p.serverLevel();
         if (!l.hasChunkAt(at) || !canUse(p,at,hand)) {say(p,"You cannot work on that block here.");return;}
         ItemStack s=p.getItemInHand(hand);
+        if (s.is(Items.BOOK) && MillUpgrade.machine(l.getBlockState(at))) {
+            MillUpgrade.open(p, at);
+            return;
+        }
         if(s.is(IntegrationContent.TRANSIT_NODE.get())){StationEndpoint.fitTransit(p,at,s);return;}
         var be=l.getBlockEntity(at);
         if (be instanceof com.simibubi.create.content.kinetics.millstone.MillstoneBlockEntity mill && inspector(s) && reader(s)) {readMillstone(p,at,mill);return;}

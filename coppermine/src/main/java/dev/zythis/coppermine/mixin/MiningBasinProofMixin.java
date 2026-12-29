@@ -23,6 +23,9 @@ abstract class MiningBasinProofMixin {
             at = @At("RETURN"))
     private static void copperline$pressed(BasinBlockEntity basin, Recipe<?> recipe, CallbackInfoReturnable<Boolean> result) {
         BasinWatch.apply(basin, recipe, result.getReturnValueZ());
-        if (result.getReturnValueZ()) MiningProof.pressed(basin, recipe);
+        if (result.getReturnValueZ()) {
+            MiningProof.pressed(basin, recipe);
+            dev.zythis.coppermine.WorksProduction.mixed(basin, recipe);
+        }
     }
 }
