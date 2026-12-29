@@ -1,0 +1,26 @@
+{
+ "action": "0fca4cf6ec30",
+ "game_time_after": 44251,
+ "game_time_before": 44249,
+ "image": "18-canopy.png",
+ "screen": {
+  "class": "dev.zythis.coppermine.client.VillageBoardScreen",
+  "height": 340,
+  "present": true,
+  "title": "Village Noticeboard",
+  "width": 540
+ },
+ "step": "frame",
+ "wall": "2026-12-29T07:49:59",
+ "window": {
+  "active": true,
+  "fullscreen": false,
+  "gui_height": 340,
+  "gui_scale": 2.0,
+  "gui_width": 540,
+  "height": 680,
+  "screen_height": 680,
+  "screen_width": 1080,
+  "width": 1080
+ }
+}
