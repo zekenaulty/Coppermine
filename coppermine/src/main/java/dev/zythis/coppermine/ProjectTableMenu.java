@@ -5,6 +5,7 @@ import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.chat.Component;
+import net.minecraft.network.protocol.game.ServerboundContainerClickPacket;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.Container;
 import net.minecraft.world.InteractionHand;
@@ -83,6 +84,8 @@ public final class ProjectTableMenu extends StationInventoryMenu implements Belt
     /** Where count updates go; tests read them here, a player's connection otherwise. */
     java.util.function.Consumer<DrawerCountsPayload> countSink;
     private int[] filteredCells;
+    private boolean usedDrawerFilter;
+    private int pickupRefresh = -1;
     /** Client only: the filter panel (#243) lies over the drawer rows, so its slots neither draw nor take clicks. */
     private boolean drawerCovered;
     public void coverDrawer(boolean covered){drawerCovered=covered;}
@@ -392,6 +395,7 @@ public final class ProjectTableMenu extends StationInventoryMenu implements Belt
         }
         if(Arrays.equals(cells,filteredCells))return false;
         filteredCells=cells;
+        usedDrawerFilter |= filtered;
         if(table==null){
             for(int ordinal=0;ordinal<MAX_DRAWER;ordinal++){
                 int cell=cells==null||cells[ordinal]<0?ordinal%PAGE:cells[ordinal];
@@ -607,6 +611,33 @@ public final class ProjectTableMenu extends StationInventoryMenu implements Belt
     @Override public boolean canDragTo(Slot slot) { return slot.isActive() && !(slot instanceof DisplaySlot) && super.canDragTo(slot); }
     @Override public boolean canTakeItemForPickAll(ItemStack stack, Slot slot) {
         return slot.isActive() && !(slot instanceof DisplaySlot) && super.canTakeItemForPickAll(stack, slot);
+    }
+
+    /**
+     * An ordinary empty-cursor pickup predicts the selected group on the cursor. Only use that
+     * prediction to veto. The normal server click still owns the amount, permissions and stock.
+     */
+    public boolean refuseStalePickup(ServerboundContainerClickPacket click) {
+        if (pickupRefresh >= 0) {
+            // A queued stow can otherwise become a withdrawal. On this ordered connection the first
+            // click made after our full refresh ends the fence. Vanilla state IDs wrap at 15 bits.
+            if (((click.getStateId() - pickupRefresh) & 0x7fff) > ((getStateId() - pickupRefresh) & 0x7fff))
+                return true;
+            pickupRefresh = -1;
+        }
+        int index = click.getSlotNum();
+        // Keep checking when Find closes, since the old address may also be active without a filter.
+        if (!usedDrawerFilter || table == null || portable() || table.owningRefinery() != null || !getCarried().isEmpty()
+                || click.getClickType() != ClickType.PICKUP || click.getButtonNum() < 0 || click.getButtonNum() > 1
+                || index < 0 || index >= slots.size() || !(getSlot(index) instanceof DrawerSlot drawer)) return false;
+        if (drawer.isActive() && ItemStack.isSameItemSameComponents(drawer.getItem(), click.getCarriedItem()))
+            return false;
+
+        clearGroupDrag();
+        resetQuickCraft();
+        broadcastFullState();
+        pickupRefresh = getStateId();
+        return true;
     }
 
     @Override public void clicked(int index, int button, ClickType type, Player p) {
