@@ -2630,6 +2630,12 @@ def still_edition(resource, record, path, library, sources, size, variants, quil
         image = guides.unmagenta(image, source)
     if resource in layers:
         image = layered(resource, image, layers[resource], library, sources, size, variants, cache, layers, under)
+    # #579: the cut rock's opposite edges have different lighting. Correct the finished
+    # edition, after sharpening. A replacement painting needs its own tiling review.
+    if (resource == "create:block/palettes/stone_types/cut/asurine_cut"
+            and size in (16, 32, 64) and image.size == (size, size) and image.mode == "RGB"
+            and canvas.digest(path.read_bytes()) == "48ab157280469fc8656909955cc8a0e08b0d6ee18eade0c612b4549f6009b84f"):
+        image = tiling.make_periodic(image)
     if cache is not None and under is None:
         cache[resource, size] = image
     return image

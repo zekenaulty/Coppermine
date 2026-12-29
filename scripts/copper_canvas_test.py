@@ -1787,6 +1787,37 @@ class PlanTest(unittest.TestCase):
         self.assertEqual(out.size, (320, 320))
         self.assertGreater(np.asarray(out)[:, 0].mean(), 60)
 
+    def test_cut_asurine_corrects_only_the_reviewed_opaque_editions_before_caching(self):
+        target = "create:block/palettes/stone_types/cut/asurine_cut"
+        control = "minecraft:block/polished_andesite"
+        sources = FakeSources({target: texture(), control: texture()})
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / "rock.png"
+            texture(128).convert("RGB").save(path)
+            cache = {}
+
+            def render(name, size):
+                return copper_canvas.still_edition(name, {"wrap": False}, path, None, sources,
+                                                   size, {}, quilt=set(), layers={}, cache=cache)
+
+            # A new painting must pass through unchanged, even with the same resource name.
+            baseline = render(target, 32)
+            self.assertEqual(baseline, render(control, 32))
+            cache.clear()
+            reviewed = "48ab157280469fc8656909955cc8a0e08b0d6ee18eade0c612b4549f6009b84f"
+            with mock.patch.object(canvas, "digest", return_value=reviewed):
+                for size in (16, 32, 64):
+                    original = render(control, size)
+                    expected = copper_canvas.tiling.make_periodic(original)
+                    self.assertNotEqual(expected, original)
+                    self.assertEqual(render(target, size), expected)
+                    self.assertEqual(cache[target, size], expected)
+                self.assertEqual(render(target, 128), render(control, 128))
+                cache.clear()
+                alpha = texture(32, alpha=True)
+                with mock.patch.object(copper_canvas, "edition", return_value=alpha):
+                    self.assertEqual(render(target, 32), alpha)
+
     def test_seam_fixed_trims_sheet_faces_and_quilts_only_the_listed(self):
         import numpy as np
         rng = np.random.default_rng(5)
