@@ -27,6 +27,10 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
       - name: Check rejection of incomplete and failed GameTest logs
         run: python -m unittest discover -s scripts -p check_gametest_log_test.py
+      - name: Replay the isolated K1 freight book
+        run: |
+          python -m unittest -v scripts.k1.book_test scripts.k1.interruption_test scripts.k1.replay_test
+          python -I -B -m unittest discover -s docs/evidence/freight-replay-812 -v
       - name: Check industrial recipes, mesh data, shop pricing and quest integration
         run: |
           python scripts/profile_costs.py --check
