@@ -34,6 +34,8 @@ To pick a repair, run `python -m art.face_audit --pack ZIP --out DIR` from `scri
 6. For a single texture, [build a patch or overlay](../../../docs/canvas-patches.md) with a verified ZIP and fresh `pack --only` output. Test reload and rollback in a disposable client. Compare the full result with an independent clean rebuild. On pack folders `compare BEFORE AFTER --expect PATH` rejects unexpected changes but permits a no-op. Check the complete changed, added and removed lists against the plan.
 7. `finish` can rebuild from saved jobs offline. Keep original masters and work on a disposable copy. If the saved input is unavailable, record that gap. `validate` lists masters whose rules have changed.
 
+For procedural animation of a normally static material, follow the [motion plan](../../../art-and-assets/copper-canvas/notes/animation-plan.md#main-pack-procedural-motion-december-29-504). Use the final packed still at each edition; scale texel-area thresholds by resolution, keep accepted timing and protected regions, and check the joined surface throughout the loop. Do not assume a mathematically dynamic 64px strip stays visibly animated when rebuilt at 16px. Keep native animation metadata and independently verify the loaded client.
+
 Reference images go out as labelled layout guides or style anchors, never as a base to retouch. Third-party packs are never sent.
 
 For a flat Copper & Canvas item, [try a transparent sheet offline](../../../docs/canvas-items.md).
