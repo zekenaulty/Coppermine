@@ -1,0 +1,43 @@
+proof1
+Running test batch 'construction_workshops:0' (7 tests)...
+Running test batch 'press_clockworks:0' (4 tests)...
+CLOCK784 starter {depot=1, hand_crank=1, mechanical_press=1, oak_fence=12, spruce_slab=16, stone_bricks=16}
+CLOCK784 add Water pressing house {cobblestone=8, cogwheel=2, shaft=2, water=1, water_wheel=1}
+CLOCK784 interrupted_track=104 ticks blockers=27
+CLOCK784 Basin ticks=121
+CLOCK784 add Clockmaker's bench {cobblestone=4, cogwheel=1, deployer=1, depot=1, gearbox=2, large_cogwheel=1, lever=1, shaft=2, stone_bricks=7}
+CLOCK784 track=8 sheets=8 ticks=96 control_track=4 control_sheets=8 control_ticks=192 crew_SU=5120 plant_SU=475136.0
+CLOCK784 gold ticks=129
+CLOCK784 Clockworks ticks=[64, 128, 192, 256, 320, 384, 448, 512] usable=6 rolls=[precision_mechanism, precision_mechanism, precision_mechanism, clock, precision_mechanism, andesite_alloy, precision_mechanism, precision_mechanism]
+CLOCK784 refinery ticks=[128, 256, 384, 512, 640, 768, 896, 1024] usable=8 rolls=[precision_mechanism, precision_mechanism, precision_mechanism, precision_mechanism, precision_mechanism, precision_mechanism, precision_mechanism, precision_mechanism]
+CLOCK784 cutoff=512 control_rolls=4 control_usable=4
+CLOCK784 15 strokes 1 create:andesite_alloy ticks=978
+CLOCK784 add Auto pressing house {barrel=2, deepslate_tile_stairs=12, deepslate_tiles=18, glass=4, polished_blackstone_brick_stairs=4, polished_blackstone_bricks=2, precision_funnel=2, shroomlight=2, stone_bricks=2, stripped_spruce_log=6, waxed_copper_grate=2}
+CLOCK784 barrel ticks=140
+CLOCK784 add Press shop {advanced_compact_water_mill=1, deepslate_tiles=18, glass=2, polished_blackstone_bricks=4, press_golem=1, project_table=1, stripped_spruce_log=12}
+CLOCK784 IV ticks=9
+Running test batch 'workshop_tiers:0' (49 tests)...
+All 60 required tests passed :)
+BUILD SUCCESSFUL in 55s
+
+proof2
+Running test batch 'press_clockworks:0' (4 tests)...
+CLOCK784 starter {depot=1, hand_crank=1, mechanical_press=1, oak_fence=12, spruce_slab=16, stone_bricks=16}
+CLOCK784 add Water pressing house {cobblestone=8, cogwheel=2, shaft=2, water=1, water_wheel=1}
+CLOCK784 interrupted_track=104 ticks blockers=27
+CLOCK784 Basin ticks=121
+CLOCK784 add Clockmaker's bench {cobblestone=4, cogwheel=1, deployer=1, depot=1, gearbox=2, large_cogwheel=1, lever=1, shaft=2, stone_bricks=7}
+CLOCK784 track=8 sheets=8 ticks=96 control_track=4 control_sheets=8 control_ticks=192 crew_SU=5120 plant_SU=475136.0
+CLOCK784 gold ticks=129
+CLOCK784 Clockworks ticks=[64, 128, 192, 256, 320, 384, 448, 512] usable=6 rolls=[precision_mechanism, precision_mechanism, precision_mechanism, precision_mechanism, precision_mechanism, andesite_alloy, precision_mechanism, cogwheel]
+CLOCK784 refinery ticks=[128, 256, 384, 512, 640, 768, 896, 1024] usable=7 rolls=[precision_mechanism, precision_mechanism, precision_mechanism, iron_ingot, precision_mechanism, precision_mechanism, precision_mechanism, precision_mechanism]
+CLOCK784 cutoff=512 control_rolls=4 control_usable=3
+CLOCK784 15 strokes 1 create:precision_mechanism ticks=978
+CLOCK784 add Auto pressing house {barrel=2, deepslate_tile_stairs=12, deepslate_tiles=18, glass=4, polished_blackstone_brick_stairs=4, polished_blackstone_bricks=2, precision_funnel=2, shroomlight=2, stone_bricks=2, stripped_spruce_log=6, waxed_copper_grate=2}
+CLOCK784 barrel ticks=142
+CLOCK784 add Press shop {advanced_compact_water_mill=1, deepslate_tiles=18, glass=2, polished_blackstone_bricks=4, press_golem=1, project_table=1, stripped_spruce_log=12}
+CLOCK784 IV ticks=9
+CLOCK784 add Clockworks {advanced_compact_water_mill=1, mechanical_assembly_golem=1, polished_blackstone_bricks=5, shroomlight=1, waxed_copper_grate=1}
+CLOCK784 V roll 1 create:precision_mechanism ticks=128
+All 4 required tests passed :)
+BUILD SUCCESSFUL in 48s
