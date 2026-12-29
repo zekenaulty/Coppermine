@@ -20,14 +20,28 @@ Open **Production → Trip** at a placed Project Table with a Workshop Coordinat
 
 **Read one drawer.** A target of 2,048 counts 2,044 on hand plus four paid as covered. Those four are still with a worker. They can belong to a different job. They become usable when deposited. Hover over a line for the reserve floor, variants and the crew's reason for waiting. With 64 protected plain bricks and four named bricks you can meet 68 while having zero plain bricks free.
 
-**Choose who gets the next four.** [Stage the two workshops](evidence/machinist-811/README.md) before feeding the producer. [See the table and both outcomes](evidence/expedition-811/README.md). Keep 68 plain Stone Bricks, reserve one stack and start with 64 plus four unprotected stone. Select the four-stone crafting recipe. Use an idle powered producer, a separate Artisan and a charged courier. Anchor a personal Footpath lanterns print and leave four paving cells open within 64 blocks of the Artisan. Register one local input face on a different Project Table or a barrel with the Omni-Tool. Give the courier a plain Stone Bricks sample in **Order → Power and routes → Deliver**.
+### One load for the landing
 
-- **Pave first.** Leave Deliver off. Use plain paper on the idle Artisan with a clay brick in your offhand. Release its redstone brake. Four placed pavers complete the floor. Personal copies grant no inspection payout.
-- **Send first.** Hold the builder with redstone, or stop its assignment with paper. Turn Deliver on. Check the receiving drawer after the walk. Turning the builder back on cannot divert the load. Deliver repeats and can carry up to 16. Only four are free here.
+[See both outcomes in the workshop](evidence/trip-818/README.md) · [Follow two batches through the crew](evidence/machinist-818/README.md)
 
-The **If** buttons only compare the same four pieces. Use those manual controls before pickup, then check the physical result. Both jobs enabled together can race. If the only Artisan has the build assignment and waits for a standing order, attach a powered partner or pause the order so the builder can craft. A pause leaves paid work intact.
+1. Keep **68 Stone Bricks** with the four-stone crafting recipe. Protect one stack and start with 64 plain bricks. Leave the order running and wait to add stone. Attach a powered producer and a separate powered Artisan.
+2. Anchor a personal **Footpath lanterns** print near the builder. Leave four paving cells open. Use plain paper on the idle Artisan with a clay brick in your offhand. Release its redstone brake. If the Artisan took an unpaid production order, pause that order first, assign the builder, then resume.
+3. Charge a separate courier. Register one local input face on an empty barrel or another Project Table with the Omni-Tool. Set **Order → Power and routes → Deliver**, give it a plain Stone Bricks sample and leave Deliver **off**. Unlock the receiver for the worker even if you have a key. Clear and relink a replaced or unverified port.
+4. Open **Trip**. Read who goes first above the two **If** buttons. Those buttons only compare alternatives. The action below the preview changes the next pickup.
 
-A missing receiver is unknown while unloaded. Last seen shows a count and game tick from this visit. It cannot fund a job. The [Sky mill travel replay](evidence/examiner-811/README.md) recorded both deliveries and stalls while away. A courier can take four for two spaces, leave two and bring two back. Turn Deliver off before withdrawal to protect the path. Unlock the receiver for the worker even if you have a key. Keep the original sending table accessible for a return. If a station or barrel was replaced, or a saved Deliver link predates identity checks, clear and relink the port before enabling it. Use the exact item sample you want to send. Check the dock for returning cargo before reconfiguring.
+| Before supplying four stone | First four | Four more stone without changing controls |
+| --- | --- | --- |
+| Leave the builder working | Path paved | Four spare at home |
+| **Send 4 once** | Receiver gets four, path waits | Path paved, receiver still has four |
+| **Undo send** before pickup | Path paved | Four spare at home |
+
+**When the choice takes effect.** If four plain bricks are already free, **Send 4 now** tries immediately. Otherwise the courier gets one chance at the builder’s next funded turn. Keep the builder running. There is no extra reserve. Other consumers can still spend free stock. Undo leaves paid crafting intact. Pausing the order cancels its unpaid instruction. A builder can still craft and pave while the order is paused. Use its redstone brake to stop it.
+
+**Check the trip.** If the path, stock, rights or destination no longer qualify at pickup, normal building continues. Check the path and the receiving inventory. After pickup use **Recall** at the courier. Keep the original sending table accessible until it docks. If someone supplies two plain bricks en route, the courier tops the receiver up to four and brings two back for the path. Named bricks do not meet that need. [Follow a changed receiver and returning cargo](evidence/archivist-818/README.md).
+
+**Ordinary Deliver repeats.** [Manual controls](evidence/expedition-811/README.md) still work. Brake the builder and enable Deliver for repeated loads of up to 16. It can take four for two spaces, leave two and bring two back. Recall alone allows another trip. Turn Deliver off before the next pickup and release the brake to favor paving. Both jobs enabled together can race.
+
+An unloaded receiver is unknown. Last seen shows a count and game tick from this visit. It cannot fund a job. The [Sky mill travel replay](evidence/examiner-811/README.md) recorded both deliveries and stalls while away.
 
 ## Request items from the workbench
 
