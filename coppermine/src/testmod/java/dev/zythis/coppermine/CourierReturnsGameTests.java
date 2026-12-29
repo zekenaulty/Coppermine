@@ -176,6 +176,37 @@ public final class CourierReturnsGameTests {
     }
 
     @GameTest(batch = BATCH, template = "test_room", timeoutTicks = 500)
+    public static void twoFreeInOneCountedGroupCannotPromiseFour(GameTestHelper h) {
+        var t = new Trip(h, "two-spaces", true);
+        var table = t.source;
+        var other = t.receiver();
+        t.route.configure(t.scene.owner());
+        t.put(other, 254);
+        h.assertTrue(table.installModule(new ItemStack(CoordinatorContent.MODULE.get()))
+                && table.coordinator().add(t.level, bricks(1), ResourceLocation.withDefaultNamespace("stone_bricks"),
+                        true, 68, 0) > 0, "source Keep 68");
+        var quote = new ExpeditionPreview(0);
+        var seq = h.startSequence().thenWaitUntil(() -> h.assertTrue(
+                table.coordinator().crew(table).contains(t.scene.worker()), "waiting for courier lease"))
+                .thenExecute(() -> {
+                    var face = MachineItemSides.Face.fromWorld(other.front(), Direction.WEST);
+                    other.setSideMode(face, ProjectTableEntity.PortMode.CRAFTED_OUTPUT);
+                    var rows = table.coordinator().orders(table);
+                    var closed = quote.read(t.scene.owner(), table, rows);
+                    h.assertTrue(closed.getString("Port").contains("input face"), "promised a closed input " + closed);
+                    other.setSideMode(face, ProjectTableEntity.PortMode.INPUT);
+                    t.route.configure(t.scene.owner());
+                    long revision = other.revision();
+                    var partial = quote.read(t.scene.owner(), table, rows);
+                    h.assertTrue(partial.getInt("Fits") == 2 && partial.getBoolean("Sending")
+                            && !partial.contains("Send") && other.revision() == revision, "double-counted drawer room " + partial);
+                    t.check("quoted", 68, 0, 254);
+                }).thenWaitUntil(() -> h.assertTrue(t.route.phase() == GolemMobility.Phase.OUTBOUND, "pickup"))
+                .thenExecute(() -> t.check("outbound", 64, 4, 254));
+        t.finish(seq, 2, 256);
+    }
+
+    @GameTest(batch = BATCH, template = "test_room", timeoutTicks = 500)
     public static void fullReceiverPreventsPaymentUntilSpaceOpens(GameTestHelper h) {
         var t = new Trip(h, "full-before", true);
         t.put(t.receiver(), 256);

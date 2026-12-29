@@ -27,7 +27,7 @@ Open **Production → Trip** at a placed Project Table with a Workshop Coordinat
 
 The **If** buttons only compare the same four pieces. Use those manual controls before pickup, then check the physical result. Both jobs enabled together can race. If the only Artisan has the build assignment and waits for a standing order, attach a powered partner or pause the order so the builder can craft. A pause leaves paid work intact.
 
-A missing receiver is unknown while unloaded. Last seen is a reading from this visit, never spendable stock. A courier can take four for two spaces, leave two and bring two back. Turn Deliver off before withdrawal to protect the path. Unlock the receiver for the worker even if you have a key. Keep the original sending table accessible for a return. If a station or barrel was replaced, or a saved Deliver link predates identity checks, clear and relink the port before enabling it. Use the exact item sample you want to send. Check the dock for returning cargo before reconfiguring.
+A missing receiver is unknown while unloaded. Last seen shows a count and game tick from this visit. It cannot fund a job. The [Sky mill travel replay](evidence/examiner-811/README.md) recorded both deliveries and stalls while away. A courier can take four for two spaces, leave two and bring two back. Turn Deliver off before withdrawal to protect the path. Unlock the receiver for the worker even if you have a key. Keep the original sending table accessible for a return. If a station or barrel was replaced, or a saved Deliver link predates identity checks, clear and relink the port before enabling it. Use the exact item sample you want to send. Check the dock for returning cargo before reconfiguring.
 
 ## Request items from the workbench
 

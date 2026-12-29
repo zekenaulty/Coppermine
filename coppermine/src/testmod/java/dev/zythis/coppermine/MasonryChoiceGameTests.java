@@ -42,6 +42,41 @@ public final class MasonryChoiceGameTests {
         new Street(h, true).run();
     }
 
+    @GameTest(template = "works_lot", batch = BATCH, timeoutTicks = 500)
+    public static void ordinaryDeliveryCanHoldSixteenForTwoSpaces(GameTestHelper h) {
+        var s = new Street(h, true);
+        var drive = s.courier.mobility;
+        h.startSequence().thenIdle(20).thenExecute(() -> {
+            s.choose();
+            // Replace the input kit with an existing surplus before the producer gets a turn.
+            for (int slot = ProjectTableEntity.GRID; slot < s.home.getContainerSize(); slot++)
+                if (s.home.drawerPreview(slot).is(STONE)) s.home.withdrawDrawer(slot, 4, false);
+            h.assertTrue(s.home.countItem(STONE) == 0 && s.home.depositDrawer(-1, s.bricks.copyWithCount(16), false).isEmpty(),
+                    "need 16 above the floor");
+            for (int n : new int[]{64, 64, 64, 62})
+                h.assertTrue(s.receiver.depositDrawer(-1, s.bricks.copyWithCount(n), false).isEmpty(), "receiver stock");
+            drive.clearPorts();
+            h.assertTrue(drive.register(s.player, s.receiver.getBlockPos(), Direction.NORTH), "relink");
+            s.enableBuilder();
+            var quote = new ExpeditionPreview(s.orderId).read(s.player, s.home, s.home.coordinator().orders(s.home));
+            h.assertTrue(quote.getBoolean("Paving") && quote.getBoolean("Sending") && quote.getInt("Fits") == 2
+                    && quote.getString("Port").contains("16") && !quote.contains("Send"), "both ready " + quote);
+            // Exercise the courier-first tick order deterministically. Neither preview button schedules it.
+            drive.tick();
+            h.assertTrue(drive.cargo().getCount() == 16 && s.home.physicalSupply(s.bricks) == 64
+                    && s.receiver.physicalSupply(s.bricks) == 254 && s.placed() == 0, "sixteen must travel together");
+        }).thenWaitUntil(() -> h.assertTrue(drive.phase() == GolemMobility.Phase.RETURNING, "waiting for delivery"))
+                .thenExecute(() -> h.assertTrue(drive.cargo().getCount() == 14 && s.receiver.physicalSupply(s.bricks) == 256
+                        && s.home.physicalSupply(s.bricks) == 64 && s.placed() == 0, "two accepted, fourteen returning"))
+                .thenWaitUntil(() -> h.assertTrue(!drive.away() && s.placed() == 4, "waiting for returned stock"))
+                .thenExecute(() -> {
+                    h.assertTrue(drive.cargo().isEmpty() && s.receiver.physicalSupply(s.bricks) == 256
+                            && s.home.physicalSupply(s.bricks) == 74 && s.home.availableSupply(s.bricks) == 10
+                            && s.home.protectedUnits(s.bricks) == 64, "four placed from the fourteen, ten still free");
+                    s.level.removePlayerImmediately(s.player, Entity.RemovalReason.DISCARDED);
+                }).thenSucceed();
+    }
+
     private static final class Street {
         final GameTestHelper h;
         final ServerLevel level;

@@ -22,7 +22,7 @@ import net.neoforged.neoforge.items.ItemHandlerHelper;
 final class ExpeditionPreview {
     private long selected;
     private GolemMobility.Port observed;
-    private long observedCount;
+    private long observedCount, observedTick;
 
     ExpeditionPreview(long selected) { this.selected = selected; }
 
@@ -204,7 +204,8 @@ final class ExpeditionPreview {
         var level = viewer.serverLevel();
         var pos = port.pos();
         if (!level.isLoaded(pos)) return Destination.blocked(port.equals(observed)
-                ? "Unknown · last seen " + observedCount + " plain" : "Unknown · load receiver");
+                ? "Unknown · last seen " + observedCount + " at tick " + observedTick : "Unknown · load receiver");
+        observed = null;
         if (!Blueprints.access(viewer, pos, true)) return Destination.blocked("Check receiver access");
         if (!port.current(level)) return Destination.blocked("Receiver changed · clear and relink");
         var store = StationEndpoint.storage(level, pos);
@@ -229,9 +230,15 @@ final class ExpeditionPreview {
         }
         observed = port;
         observedCount = held;
+        observedTick = level.getGameTime();
         var handler = level.getCapability(Capabilities.ItemHandler.BLOCK, pos, port.face());
         if (handler == null || handler.getSlots() == 0) return Destination.blocked("Open the linked input face");
-        int fits = 4 - ItemHandlerHelper.insertItemStacked(handler, sample.copyWithCount(4), true).getCount();
+        // All table faces and preferred slots converge on the same counted item group.
+        // A stacked simulation can count its last two spaces repeatedly via empty slots.
+        var offer = sample.copyWithCount(4);
+        var left = store instanceof ProjectTableEntity other ? other.depositDrawer(-1, offer, true)
+                : ItemHandlerHelper.insertItemStacked(handler, offer, true);
+        int fits = 4 - left.getCount();
         if (fits == 0) return Destination.blocked(held + " here · make room for four");
         if (!pos.closerThan(worker.getBlockPos(), CopperlineConfig.mobileRange()))
             return Destination.blocked("Move the dock closer");
@@ -246,7 +253,7 @@ final class ExpeditionPreview {
             // four here or imply that an enabled courier will wait for all four spaces.
             data.putInt("Fits", fits);
             return new Destination(null, 0, drive.enabled(),
-                    fits + " fit · Deliver " + (drive.enabled() ? "can take 4" : "off"));
+                    fits + " fit · Deliver " + (drive.enabled() ? "up to 16" : "off"));
         }
         var site = new ConstructionSupply.Site(viewer.getUUID(), port.receiver(), level.dimension().location(), pos, port.face());
         return new Destination(site, 4, drive.enabled(), held + " here · Deliver " + (drive.enabled() ? "on" : "off"));

@@ -30,3 +30,17 @@ The courier used 178 drive units on the first run. Its remaining charge carried 
 ![The four holes close when paving wins](pave-after.png)
 
 The [server replay](../machinist-811/observations.txt) starts both arrangements fresh and traces custody through payment, pending output, storage, cargo and placement. The integrated tests compare the snapshot against those stages. Neither setup demonstrates service while the simulation is unloaded.
+
+## Reading the order while it runs
+
+The [next runtime](https://github.com/zekenaulty/Coppermine/commit/fef4f80d28fae54a2b16156d03cd095f9d5f0c61), SHA-256 `eeef4e989b0e111f7f31e53964e4092ac545c116643454347ea4156b080501b4`, reopened the same disposable world. The player printed and anchored another personal path. The registered installation survived the restart. [Send first](live-send.png) predicted four at the port only if four became available. The [full table](live-max.png) and [locked table](live-lock.png) suppressed that choice.
+
+For the large order the builder stayed braked and Deliver stayed off. Commands staged Storage Matrices, removed the reserve, set Keep 2,048, added 2,048 plain bricks and eight stone, then reduced stock by four. The server was slowed temporarily to 3 TPS to catch the short payment interval and restored to 20 TPS. The duration row always uses the stated 20 TPS assumption.
+
+- [2,044 in the drawer and four paid](live-replace-0.png). The shortfall is zero. Free excludes the pending four.
+- [2,048 in the drawer and zero paid](live-done.png). See the [dedicated process restart](../crew-accounting-811/README.md) for the independent stop after payment.
+- [64 on hand and 64 protected](live-reserve.png). After resetting the drawer, setting Keep 64 and resuming the order, the target is satisfied and zero can travel.
+
+### One group can look like many slots
+
+A receiver holding 254 of 256 gave a false four-space quote on this build. Simulating stacked insertion over empty slots repeatedly credited space in the same matching drawer group. Trip now checks the linked face and simulates one deposit into the counted drawer. For the separate slots of a barrel, the sided handler still determines the fit.
