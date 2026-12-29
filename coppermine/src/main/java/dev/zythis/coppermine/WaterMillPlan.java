@@ -153,7 +153,9 @@ public final class WaterMillPlan {
             row.putString("Need", cell.label(false));
             row.putString("Have", state.getBlock().getDescriptionId());
             if (cell.symbol() == 0) {
-                if (!state.is(cell.sample().getBlock()) && !cell.sample().isAir()) {
+                // A sideways shared drive still blocks the trial, but the builder already owns the part.
+                if (!cell.sample().isAir() && !state.is(cell.sample().getBlock())
+                        && !cell.alternatives().contains(state.getBlock())) {
                     row.putString("Item", cell.sample().getBlock().getName().getString());
                     row.putString("ItemKey", cell.sample().getBlock().getDescriptionId());
                     if (!cell.alternatives().isEmpty()) {

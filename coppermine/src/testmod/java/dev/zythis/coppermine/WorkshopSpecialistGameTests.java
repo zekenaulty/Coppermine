@@ -104,10 +104,23 @@ public final class WorkshopSpecialistGameTests {
         var guard = level.getBlockState(hood);
         var drive = level.getBlockState(socket);
         var shaft = AllBlocks.SHAFT.getDefaultState();
+        java.util.function.Supplier<CompoundTag> socketRow = () -> WaterMillPlan.survey(level, shop.lot, shop.plan)
+            .stream().map(CompoundTag.class::cast)
+            .filter(c -> c.getInt("X") == 0 && c.getInt("Y") == 5 && c.getInt("Z") == 6).findFirst().orElseThrow();
         h.startSequence().thenWaitUntil(shop::ready).thenExecute(() -> {
+            level.setBlockAndUpdate(socket, Blocks.AIR.defaultBlockState());
+            var missing = socketRow.get();
+            h.assertTrue("add".equals(missing.getString("State"))
+                    && drive.getBlock().getDescriptionId().equals(missing.getString("ItemKey")),
+                "a missing drive was omitted from the bill");
             level.setBlockAndUpdate(socket, shaft.setValue(BlockStateProperties.AXIS, Direction.Axis.Z));
             h.assertFalse(shop.plan.ready(level, shop.lot), "sideways shaft accepted");
+            var sideways = socketRow.get();
+            h.assertTrue("blocked".equals(sideways.getString("State")) && !sideways.contains("Item")
+                    && !sideways.contains("ItemKey") && !sideways.contains("LocalKey"),
+                "the guide billed a new mill for a misaligned shaft");
             level.setBlockAndUpdate(socket, shaft.setValue(BlockStateProperties.AXIS, Direction.Axis.X));
+            h.assertTrue("keep".equals(socketRow.get().getString("State")), "aligned shaft still marked for repair");
             h.assertTrue(WorkshopSpecialists.blastLot(shop.kiln) != null, "lost the safety socket with power off");
         }).thenIdle(8).thenExecute(() -> {
             h.assertTrue(shop.plan.ready(level, shop.lot) && !WorkshopSpecialists.active(shop.kiln),
