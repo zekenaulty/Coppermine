@@ -269,8 +269,14 @@ public final class BuildersWand extends Item {
     public static Direction columnWay(Direction face, boolean lookingDown) {
         return face == Direction.UP ? Direction.UP : face == Direction.DOWN ? Direction.DOWN : lookingDown ? Direction.DOWN : Direction.UP;
     }
+    // BlockItem.place notifies neighbours. Even a loaded target on a chunk edge can synchronously
+    // load the next chunk, so keep the immediate update area loaded for both the plan and the reply.
+    private static boolean placementLoaded(Level level, BlockPos at) {
+        int x = at.getX(), z = at.getZ();
+        return level.isInWorldBounds(at) && level.hasChunksAt(x - 1, z - 1, x + 1, z + 1);
+    }
     private static boolean free(Level level, BlockPos at) {
-        return level.isLoaded(at) && level.isInWorldBounds(at) && level.getBlockState(at).canBeReplaced();
+        return placementLoaded(level, at) && level.getBlockState(at).canBeReplaced();
     }
 
     /** The most spots one preview asks about; more than any plan holds, and no more than a long has bits. */
@@ -282,7 +288,7 @@ public final class BuildersWand extends Item {
         long refused = 0;
         for (int i = 0; i < spots.size() && i < ASK_LIMIT; i++) {
             var at = spots.get(i);
-            if (!at.closerThan(player.blockPosition(), ASK_RANGE) || !player.level().isLoaded(at)
+            if (!at.closerThan(player.blockPosition(), ASK_RANGE) || !placementLoaded(player.level(), at)
                 || !IntegrationContent.mightModify(player, at, hand)) refused |= 1L << i;
         }
         return refused;
