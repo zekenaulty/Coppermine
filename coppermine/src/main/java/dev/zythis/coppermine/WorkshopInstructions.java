@@ -126,15 +126,15 @@ final class WorkshopInstructions {
 
     private static boolean processChoices(ListTag out, VillageBlueprint family) {
         if (family == VillageBlueprint.PRESS_HOUSE) {
-            add(out, "Fit an empty Depot or Basin two below the Press. Leave one air gap.");
-            add(out, "Depot. Press 1 Copper Ingot into a Copper Sheet.");
-            add(out, "Basin. Compact exactly 2 Stone and 1 Gravel into Cobbled Deepslate. Extra stone can make bricks.");
+            add(out, "Fit an empty Depot or Basin two blocks below the Press. Leave one air gap.");
+            add(out, "A Depot turns 1 Copper Ingot into a Copper Sheet.");
+            add(out, "A Basin makes Cobbled Deepslate from 2 Stone and 1 Gravel. Extra stone can make bricks.");
             return true;
         }
         if (family == VillageBlueprint.MIX_HOUSE) {
-            add(out, "Empty the Basin. Mix 1 Sand, 1 Gravel and 1 Clay Ball for 2 Dirt.");
-            add(out, "Or heat 1 Copper Ingot and 1 Zinc Ingot for 2 Brass Ingots.");
-            add(out, "For brass, put a Solar Heat Receiver, Solar Hearth or fueled Blaze Burner under the Basin. Reach Kindled heat. No open fire.");
+            add(out, "Empty the Basin. For 2 Dirt, use 1 Sand, 1 Gravel and 1 Clay Ball.");
+            add(out, "For 2 Brass Ingots, use 1 Copper Ingot and 1 Zinc Ingot.");
+            add(out, "Brass needs Kindled heat under the Basin. Use a Solar Heat Receiver, Solar Hearth or fueled Blaze Burner. Never use open fire.");
             return true;
         }
         return false;

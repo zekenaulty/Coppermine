@@ -1,6 +1,7 @@
 package dev.zythis.coppermine;
 
 import com.mojang.logging.LogUtils;
+import com.simibubi.create.content.kinetics.base.KineticBlockEntity;
 import com.simibubi.create.content.processing.burner.BlazeBurnerBlock.HeatLevel;
 import java.util.Comparator;
 import java.util.UUID;
@@ -12,7 +13,9 @@ import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraft.world.level.GameType;
+import net.minecraft.world.level.block.HopperBlock;
 import net.minecraft.world.level.block.entity.BarrelBlockEntity;
 import net.minecraft.world.level.block.entity.HopperBlockEntity;
 import net.minecraft.world.level.material.Fluids;
@@ -26,6 +29,7 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 @PrefixGameTestTemplate(false)
 public final class WorkshopBenchmarkGameTests {
     private static final int RPM = 256, PILES = 8;
+    private static final int PLANT_YIELD = 2 * PILES, SHOP_YIELD = 3 * PILES;
 
     @GameTest(template = "works_lot", batch = "workshop_tiers", timeoutTicks = 1500)
     public static void oreFoundryRecoveryAgainstFullDrive(GameTestHelper h) {
@@ -63,7 +67,7 @@ public final class WorkshopBenchmarkGameTests {
         final CompoundTag record;
         final HydraulicWashingChamberEntity washer;
         final IntegratedKilnEntity kiln;
-        final HopperBlockEntity charge, collection;
+        final HopperBlockEntity charge, collection, fuelHopper;
         final BarrelBlockEntity output, fuel;
 
         private Shop(GameTestHelper h, VillageBlueprint family, String branch) {
@@ -104,6 +108,7 @@ public final class WorkshopBenchmarkGameTests {
             collection = (HopperBlockEntity) level.getBlockEntity(lot.local(r, 2, d));
             output = (BarrelBlockEntity) level.getBlockEntity(lot.local(r, 1, d));
             fuel = (BarrelBlockEntity) level.getBlockEntity(lot.local(r + 1, 4, d));
+            fuelHopper = (HopperBlockEntity) level.getBlockEntity(lot.local(r + 1, 3, d));
 
             var builder = IntegratedKilnGameTests.actor(h, lot.local(1, 1, 0));
             builder.setGameMode(GameType.SURVIVAL);
@@ -130,6 +135,19 @@ public final class WorkshopBenchmarkGameTests {
         void loadFuel() {
             fuel.setItem(0, new ItemStack(Items.CHARCOAL, 8));
         }
+
+        int charcoal() {
+            return fuel.countItem(Items.CHARCOAL) + fuelHopper.countItem(Items.CHARCOAL) + kiln.countItem(Items.CHARCOAL);
+        }
+
+        // Count the running starter and upper tower too. A shared shaft only counts once.
+        long stress() {
+            return Math.round(plan.plan().oriented(lot.forward()).stream()
+                .map(cell -> h.getLevel().getBlockEntity(lot.ground().offset(cell.offset())))
+                .filter(KineticBlockEntity.class::isInstance).map(KineticBlockEntity.class::cast)
+                .filter(KineticBlockEntity::hasNetwork).map(KineticBlockEntity::getOrCreateNetwork)
+                .distinct().mapToDouble(network -> network.calculateStress()).sum());
+        }
     }
 
     private static void compare(GameTestHelper h, Shop shop) {
@@ -143,18 +161,38 @@ public final class WorkshopBenchmarkGameTests {
         var table = plant.table();
         var raw = stock("iron_fines_pile", PILES);
         var washed = stock("washed_iron_grain_pile", 1).getItem();
+        int charcoalTicks = new ItemStack(Items.CHARCOAL).getBurnTime(RecipeType.SMELTING);
         // Each observation runs once per world tick. Neither machine is manually stepped.
         class Run {
-            long start, plantWash, shopWash, plantSmelt, shopSmelt, delivered;
+            final boolean warm;
+            final int plantBase, shopBase;
+            long start, plantWash, shopWash, plantSmelt, shopSmelt, matched, delivered;
+            int atPlantFinish, fuelStart, burnStart, fuelLeft, burnLeft;
+
+            Run(boolean warm) {
+                this.warm = warm;
+                plantBase = warm ? PLANT_YIELD : 0;
+                shopBase = warm ? SHOP_YIELD : 0;
+            }
 
             void ready() {
                 shop.ready();
+                h.assertTrue(WorkshopSpecialists.active(shop.washer) && WorkshopSpecialists.active(shop.kiln),
+                    "Tier V registration missing at washer or kiln");
                 h.assertTrue(Math.abs(plant.getSpeed()) == RPM && !plant.isOverStressed()
                         && plant.workshopHeat().isAtLeast(HeatLevel.KINDLED), "waiting for the powered, hot refinery");
-                h.assertTrue(shop.kiln.countItem(Items.CHARCOAL) > 0, "waiting for workshop fuel");
+                if (!warm) h.assertTrue(shop.kiln.countItem(Items.CHARCOAL) > 0, "waiting for workshop fuel");
+                h.assertTrue(shop.fuelHopper.getBlockState().getValue(HopperBlock.ENABLED)
+                        && shop.charge.getBlockState().getValue(HopperBlock.ENABLED)
+                        && shop.collection.getBlockState().getValue(HopperBlock.ENABLED), "locked workshop hopper");
             }
 
             void start() {
+                fuelStart = shop.charcoal();
+                burnStart = shop.kiln.furnaceData(0);
+                h.assertTrue(warm ? burnStart > 0 : burnStart == 0 && fuelStart == 8, "wrong starting fuel state");
+                h.assertTrue(table.countItem(Items.IRON_INGOT) == plantBase
+                        && shop.output.countItem(Items.IRON_INGOT) == shopBase, "unexpected starting metal");
                 h.assertTrue(table.depositDrawer(-1, raw.copy(), false).isEmpty(), "refinery rejected ore");
                 shop.feed(PILES);
                 start = h.getTick();
@@ -162,43 +200,66 @@ public final class WorkshopBenchmarkGameTests {
 
             void observe() {
                 long elapsed = h.getTick() - start;
-                int ingots = table.countItem(Items.IRON_INGOT);
+                int ingots = table.countItem(Items.IRON_INGOT) - plantBase;
+                int stored = shop.output.countItem(Items.IRON_INGOT) - shopBase;
                 // At full drive the washed piles can enter the hot bay on the very tick they leave the wash.
-                if (plantWash == 0 && ingots + plant.kilnItems() + table.countItem(washed) == 2 * PILES)
+                if (plantWash == 0 && ingots + plant.kilnItems() + table.countItem(washed) == PLANT_YIELD)
                     plantWash = elapsed;
-                if (plantSmelt == 0 && ingots == 2 * PILES) plantSmelt = elapsed;
-                if (shopWash == 0 && VillageSchematics.completed(shop.washer, "washing") > 0
+                if (plantSmelt == 0 && ingots == PLANT_YIELD) {
+                    plantSmelt = elapsed;
+                    atPlantFinish = stored;
+                }
+                if (shopWash == 0 && VillageSchematics.completed(shop.washer, "washing") - shopBase == SHOP_YIELD
                         && shop.washer.workingStack().isEmpty() && shop.washer.itemPort(Direction.UP).getStackInSlot(0).isEmpty())
                     shopWash = elapsed;
-                int stored = shop.output.countItem(Items.IRON_INGOT);
                 int fired = stored + shop.collection.countItem(Items.IRON_INGOT) + shop.kiln.countItem(Items.IRON_INGOT);
-                if (shopSmelt == 0 && fired == 3 * PILES) shopSmelt = elapsed;
-                if (delivered == 0 && stored == 3 * PILES) delivered = elapsed;
+                if (shopSmelt == 0 && fired == SHOP_YIELD) shopSmelt = elapsed;
+                if (matched == 0 && stored >= PLANT_YIELD) matched = elapsed;
+                if (delivered == 0 && stored == SHOP_YIELD) {
+                    delivered = elapsed;
+                    fuelLeft = shop.charcoal();
+                    burnLeft = shop.kiln.furnaceData(0);
+                }
                 h.assertTrue(plantSmelt > 0 && delivered > 0, shop.plan.branch() + " refinery ingots " + ingots
                     + ", workshop fired " + fired + ", stored " + stored + ", wash tick " + shopWash);
             }
 
             void verify() {
                 shop.ready();
-                int plantYield = table.countItem(Items.IRON_INGOT);
-                int shopYield = shop.output.countItem(Items.IRON_INGOT);
-                h.assertTrue(plantWash > 0 && shopWash > 0 && plantSmelt >= plantWash && shopSmelt >= shopWash,
+                int plantYield = table.countItem(Items.IRON_INGOT) - plantBase;
+                int shopYield = shop.output.countItem(Items.IRON_INGOT) - shopBase;
+                h.assertTrue(plantWash > 0 && shopWash > 0 && plantSmelt >= plantWash && shopSmelt >= shopWash
+                        && matched >= shopWash && matched <= delivered && shopSmelt <= delivered,
                     "missed an intermediate wash or firing");
-                h.assertTrue(plantYield == 2 * PILES && shopYield == 3 * PILES, "incorrect recovery from identical ore");
+                h.assertTrue(plantYield == PLANT_YIELD && shopYield == SHOP_YIELD, "incorrect recovery from identical ore");
+                // Count consumed fuel and deduct credit still in the furnace at delivery. The vanilla
+                // ignition tick can cook before decrementing the timer. No other unpaid work is allowed.
+                int spent = (fuelStart - fuelLeft) * charcoalTicks + burnStart - burnLeft;
+                h.assertTrue(fuelStart >= fuelLeft && spent >= 25 * SHOP_YIELD - (burnStart == 0 ? 1 : 0)
+                        && spent <= 25 * SHOP_YIELD + delivered, "unexpected burn cost " + spent);
                 h.assertTrue(plant.sourceCharges() == 0 && plant.kilnItems() == 0
                     && table.countItem(raw.getItem()) == 0 && table.countItem(washed) == 0, "unfinished refinery charge");
-                h.assertTrue(shop.washer.itemPort(Direction.DOWN).getStackInSlot(0).isEmpty()
+                h.assertTrue(VillageSchematics.completed(shop.washer, "washing") - shopBase == SHOP_YIELD
+                    && shop.washer.itemPort(Direction.DOWN).getStackInSlot(0).isEmpty()
                     && shop.charge.isEmpty() && shop.collection.isEmpty() && shop.kiln.countItem(washed) == 0
                     && shop.kiln.countItem(Items.IRON_INGOT) == 0, "uncollected workshop stock");
                 LogUtils.getLogger().info("WORKSHOP_RECOVERY branch={} rpm={} iron_fines_piles={} refinery_drive={} "
                         + "refinery_ingots={} refinery_wash_ticks={} refinery_smelt_ticks={} "
-                        + "workshop_ingots={} workshop_wash_ticks={} workshop_smelt_ticks={} workshop_barrel_ticks={}",
+                        + "workshop_ingots={} workshop_wash_ticks={} workshop_smelt_ticks={} workshop_barrel_ticks={} "
+                        + "warm={} workshop_match_ticks={} workshop_stored_at_refinery_finish={} "
+                        + "refinery_su={} refinery_heat_cycle_ticks={} refinery_heat=solar_hearth "
+                        + "workshop_su={} charcoal_consumed={} burn_start={} burn_left={} burn_spent={}",
                     shop.plan.branch(), RPM, PILES, plant.driveMultiplier(), plantYield, plantWash, plantSmelt,
-                    shopYield, shopWash, shopSmelt, delivered);
+                    shopYield, shopWash, shopSmelt, delivered, warm, matched, atPlantFinish,
+                    Math.round(plant.networkLoad()), plant.heatTicks(), shop.stress(), fuelStart - fuelLeft,
+                    burnStart, burnLeft, spent);
             }
         }
-        var run = new Run();
-        h.startSequence().thenWaitUntil(run::ready).thenExecute(run::start).thenWaitUntil(run::observe)
-            .thenIdle(16).thenExecute(run::verify).thenSucceed();
+        var cold = new Run(false);
+        var warm = new Run(true);
+        // Leave all goods in place, keep the furnace hot, and restart both clocks together.
+        h.startSequence().thenWaitUntil(cold::ready).thenExecute(cold::start).thenWaitUntil(cold::observe)
+            .thenExecute(cold::verify).thenExecute(warm::ready).thenExecute(warm::start)
+            .thenWaitUntil(warm::observe).thenIdle(16).thenExecute(warm::verify).thenSucceed();
     }
 }

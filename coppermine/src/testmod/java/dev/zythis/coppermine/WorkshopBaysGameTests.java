@@ -7,6 +7,7 @@ import com.simibubi.create.AllBlocks;
 import com.simibubi.create.content.processing.burner.BlazeBurnerBlock;
 import com.simibubi.create.content.processing.burner.BlazeBurnerBlock.HeatLevel;
 import java.util.Comparator;
+import java.util.UUID;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.gametest.framework.GameTest;
@@ -17,9 +18,12 @@ import net.minecraft.tags.BlockTags;
 import net.minecraft.tags.FluidTags;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.level.GameType;
+import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.entity.BarrelBlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.HopperBlockEntity;
+import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.material.Fluids;
 import net.neoforged.neoforge.fluids.FluidStack;
 import net.neoforged.neoforge.fluids.capability.IFluidHandler.FluidAction;
@@ -154,6 +158,88 @@ public final class WorkshopBaysGameTests {
             h.assertTrue(table.countItem(Items.GOLD_INGOT) == 0 && table.countItem(AllBlocks.LARGE_COGWHEEL.asItem()) < 5,
                 "assembler and press did not consume the shared supply");
         });
+    }
+
+    @GameTest(template = "works_lot", batch = "workshop_tiers", timeoutTicks = 1200)
+    public static void sharedMillDrivesBothDocksAndLosesItsBonusOnABrokenBranch(GameTestHelper h) {
+        var bay = new Bay(h, VillageBlueprint.PRESS_HOUSE, Direction.SOUTH);
+        bay.install(5);
+        var level = h.getLevel();
+        var lot = bay.lot;
+        var table = (ProjectTableEntity) bay.at(0, 1, 6);
+        var press = (ProcessGolemEntity) bay.at(0, 1, 7);
+        var assembly = (AssemblyGolemEntity) bay.at(-1, 1, 6);
+        var builder = IntegratedKilnGameTests.actor(h, lot.local(1, 1, 0));
+        builder.setGameMode(GameType.SURVIVAL);
+        var project = new CompoundTag();
+        var id = UUID.randomUUID();
+        Copperline.child(project, Blueprints.PAPER).putUUID("BuildingId", id);
+        lot.record(builder, bay.family, project, "");
+        var record = VillageCommissions.Villages.in(level).workshop(id);
+        record.putString("Branch", bay.plan.branch());
+        record.putInt("Stage", 5);
+
+        // Only the two shafts at the former mill positions belong to the plan. The owner
+        // runs a common drive along the rear and left streets, outside the reserved box.
+        var x = AllBlocks.SHAFT.getDefaultState().setValue(BlockStateProperties.AXIS, Direction.Axis.X);
+        var z = AllBlocks.SHAFT.getDefaultState().setValue(BlockStateProperties.AXIS, Direction.Axis.Z);
+        var turn = AllBlocks.GEARBOX.getDefaultState().setValue(BlockStateProperties.AXIS, Direction.Axis.Y);
+        var branch = lot.local(-2, 1, 9);
+        var source = lot.local(-1, 1, 9);
+        h.assertFalse(lot.bounds().isInside(branch) || lot.bounds().isInside(source), "external drive claimed space");
+        var motor = level.getBlockState(lot.local(-2, 1, 6));
+        level.setBlockAndUpdate(lot.local(0, 1, 8), z);
+        level.setBlockAndUpdate(lot.local(-2, 1, 6), x);
+        level.setBlockAndUpdate(lot.local(0, 1, 9), turn);
+        level.setBlockAndUpdate(branch, x);
+        level.setBlockAndUpdate(lot.local(-3, 1, 9), turn);
+        level.setBlockAndUpdate(lot.local(-3, 1, 8), z);
+        level.setBlockAndUpdate(lot.local(-3, 1, 7), z);
+        level.setBlockAndUpdate(lot.local(-3, 1, 6), turn);
+        level.setBlockAndUpdate(source, motor);
+        var mill = (CompactWaterMillEntity) level.getBlockEntity(source);
+        h.assertTrue(mill.setSelectedRpm(64), "cannot gear the shared mill");
+
+        class Crew {
+            float before;
+
+            void connected() {
+                bay.ready();
+                var network = mill.getOrCreateNetwork();
+                h.assertTrue(press.getOrCreateNetwork() == network && assembly.getOrCreateNetwork() == network
+                    && network.sources.size() == 1 && network.sources.containsKey(mill), "docks do not share one mill");
+                h.assertTrue(Math.abs(press.workRpm()) == 64 && Math.abs(assembly.workRpm()) == 64
+                    && WorkshopSpecialists.active(press) && WorkshopSpecialists.active(assembly), "crew is not at full speed");
+            }
+        }
+        var crew = new Crew();
+        var sheet = item("create:golden_sheet");
+        h.startSequence().thenWaitUntil(crew::connected).thenExecute(() -> level.setBlockAndUpdate(branch, Blocks.AIR.defaultBlockState()))
+            .thenWaitUntil(() -> {
+                h.assertTrue(bay.plan.ready(level, lot) && Math.abs(press.workRpm()) == 64 && assembly.workRpm() == 0,
+                    "the break should stop only the assembly branch");
+                h.assertFalse(WorkshopSpecialists.active(press) || WorkshopSpecialists.active(assembly), "idle branch earned the bonus");
+                h.assertTrue(press.workSpeed(Math.abs(press.workRpm()), GolemSkills.Discipline.PRESSING) == 64,
+                    "the surviving press kept the crew multiplier");
+            }).thenExecute(() -> level.setBlockAndUpdate(branch, x)).thenWaitUntil(crew::connected)
+            .thenExecute(() -> {
+                bay.arm();
+                press.select(new ItemStack(sheet), null);
+                put(table, "minecraft:gold_ingot", 1);
+            }).thenWaitUntil(() -> h.assertTrue(press.remainingActionWork() > 512, "waiting for a paid press order"))
+            .thenExecute(() -> crew.before = press.remainingActionWork()).thenIdle(1)
+            .thenExecute(() -> h.assertTrue(crew.before - press.remainingActionWork() == 128, "press did not work at twice 64 RPM"))
+            .thenWaitUntil(() -> h.assertTrue(table.countItem(sheet) == 1, "waiting for gold sheet"))
+            .thenExecute(() -> {
+                h.assertTrue(assembly.applyPlayerTargetSelection(null, new ItemStack(item("create:precision_mechanism")), null),
+                    "missing assembly recipe");
+                put(table, "create:cogwheel", 5);
+                put(table, "create:large_cogwheel", 5);
+                put(table, "minecraft:iron_nugget", 5);
+            }).thenWaitUntil(() -> h.assertTrue(assembly.stepProgress() > 0, "waiting for the first assembly step"))
+            .thenExecute(() -> crew.before = assembly.stepProgress()).thenIdle(1)
+            .thenExecute(() -> h.assertTrue(assembly.stepProgress() - crew.before == 128, "assembly did not work at twice 64 RPM"))
+            .thenWaitUntil(bay::producing).thenExecute(() -> WorkshopTrial.clear(level, lot, bay.plan, bay.ticket)).thenSucceed();
     }
 
     @GameTest(template = "works_lot", batch = "workshop_tiers", timeoutTicks = 1200)

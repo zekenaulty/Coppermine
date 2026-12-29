@@ -147,6 +147,7 @@ record WorkshopPlan(VillageBlueprint family, int stage, String branch, Construct
                 // The line owns an axle, not its motor. A shared shaft must still carry real power.
                 var options = new ArrayList<net.minecraft.world.level.block.Block>();
                 options.add(AllBlocks.SHAFT.get());
+                options.add(AllBlocks.GEARBOX.get());
                 for (var mill : WaterMillContent.MILLS) if (!state.is(mill.get())) options.add(mill.get());
                 trim(r, y, d, state, label + " or shared axle", options, properties);
             } else trim(r, y, d, state, label, List.of(), properties);

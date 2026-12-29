@@ -28,7 +28,8 @@ final class WorkshopClockmaker {
 
     private static ConstructionPlan.Cell part(int right, int y, int depth, BlockState state,
                                                String description, String... properties) {
-        return new ConstructionPlan.Cell(new BlockPos(-right, y, depth), (char) 0, state, Set.of(properties), description);
+        return new ConstructionPlan.Cell(new BlockPos(-right, y, depth), state.isAir() ? 'A' : (char) 0, state,
+            Set.of(properties), description);
     }
 
     private static ConstructionPlan build() {

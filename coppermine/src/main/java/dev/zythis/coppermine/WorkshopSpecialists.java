@@ -43,6 +43,17 @@ final class WorkshopSpecialists {
         sockets.put(pos, sockets.containsKey(pos) ? null : site);
     }
 
+    static boolean washed(ItemStack stack) {
+        if (stack.isEmpty() || !stack.isComponentsPatchEmpty()) return false;
+        var id = BuiltInRegistries.ITEM.getKey(stack.getItem());
+        if (!id.getNamespace().equals("coppermine")) return false;
+        String name = id.getPath();
+        if (!name.startsWith("washed_")) return false;
+        String suffix = name.endsWith("_grain_pile") ? "_grain_pile" : "_grain";
+        return name.endsWith(suffix) && name.length() > 7 + suffix.length()
+            && METALS.contains(name.substring(7, name.length() - suffix.length()));
+    }
+
     static boolean active(BlockEntity part) {
         if (!(part.getLevel() instanceof ServerLevel level) || part.isRemoved()) return false;
         var site = VillageCommissions.Villages.in(level).specialists.sockets.get(part.getBlockPos().asLong());

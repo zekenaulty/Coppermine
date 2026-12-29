@@ -1,0 +1,95 @@
+package dev.zythis.coppermine;
+
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.HopperBlock;
+import net.minecraft.world.level.block.entity.BarrelBlockEntity;
+import net.minecraft.world.level.block.entity.HopperBlockEntity;
+
+/** The tower moves a stack through each of its two actual drop hoppers per turn.
+ * No inventory search, capability callback, skipped slot, or borrowed neighbor. */
+final class WorkshopTower {
+    private WorkshopTower() {}
+
+    private static HopperBlockEntity drop(ServerLevel level, BlockPos pos) {
+        var state = level.getBlockState(pos);
+        if (!state.is(Blocks.HOPPER) || !state.getValue(HopperBlock.ENABLED)
+                || state.getValue(HopperBlock.FACING) != Direction.DOWN) return null;
+        return level.getBlockEntity(pos) instanceof HopperBlockEntity h && h.getLootTable() == null ? h : null;
+    }
+
+    /** Only the head discharge and real furnace products can use the extra handling.
+     * The hopper remains the buffer if the next container is full. */
+    static void charge(ServerLevel level, IntegratedKilnEntity kiln) {
+        var pos = kiln.getBlockPos().above();
+        var hopper = drop(level, pos);
+        if (hopper == null || !(level.getBlockEntity(pos.above()) instanceof HydraulicWashingChamberEntity washer)) return;
+        var out = washer.itemPort(Direction.DOWN);
+        var sample = out.getStackInSlot(0);
+        if (WorkshopSpecialists.washed(sample)) {
+            int dest = space(hopper, sample);
+            if (dest >= 0) {
+                var old = hopper.getItem(dest);
+                var paid = out.extractItem(0, sample.getMaxStackSize() - old.getCount(), false);
+                if (!paid.isEmpty()) {
+                    hopper.setItem(dest, paid.copyWithCount(paid.getCount() + old.getCount()));
+                    hopper.setChanged();
+                }
+            }
+        }
+        for (int i = 0; i < hopper.getContainerSize(); i++) {
+            var stack = hopper.getItem(i);
+            if (!WorkshopSpecialists.washed(stack) || !kiln.canPlaceItemThroughFace(
+                    IntegratedKilnEntity.baySlot(IntegratedKilnEntity.INTAKE, 0), stack, Direction.UP)) continue;
+            if (kiln.deposit(IntegratedKilnEntity.INTAKE, stack) > 0) hopper.setChanged();
+            break;
+        }
+    }
+
+    static void collect(ServerLevel level, IntegratedKilnEntity kiln) {
+        var pos = kiln.getBlockPos().below();
+        var hopper = drop(level, pos);
+        if (hopper == null || !(level.getBlockEntity(pos.below()) instanceof BarrelBlockEntity barrel)
+                || barrel.getLootTable() != null) return;
+        for (int i = 0; i < kiln.capacity(); i++) {
+            int slot = IntegratedKilnEntity.baySlot(IntegratedKilnEntity.OUTPUT, i);
+            var product = kiln.getItem(slot);
+            if (product.isEmpty() || !kiln.canTakeItemThroughFace(slot, product, Direction.DOWN)) continue;
+            move(kiln, slot, hopper);
+            break;
+        }
+        for (int i = 0; i < hopper.getContainerSize(); i++) {
+            if (hopper.getItem(i).isEmpty()) continue;
+            move(hopper, i, barrel);
+            break;
+        }
+    }
+
+    private static int space(net.minecraft.world.Container target, ItemStack sample) {
+        int first = -1;
+        for (int i = 0; i < target.getContainerSize(); i++) {
+            var old = target.getItem(i);
+            if (!target.canPlaceItem(i, sample)) continue;
+            if (old.isEmpty()) {
+                if (first < 0) first = i;
+            } else if (ItemStack.isSameItemSameComponents(old, sample)
+                    && old.getCount() < target.getMaxStackSize(sample)) return i;
+        }
+        return first;
+    }
+
+    private static void move(net.minecraft.world.Container from, int slot, net.minecraft.world.Container to) {
+        var sample = from.getItem(slot);
+        int dest = space(to, sample);
+        if (dest < 0) return;
+        int count = to.getItem(dest).getCount();
+        var paid = from.removeItem(slot, to.getMaxStackSize(sample) - count);
+        if (paid.isEmpty()) return;
+        to.setItem(dest, paid.copyWithCount(count + paid.getCount()));
+        from.setChanged();
+        to.setChanged();
+    }
+}

@@ -150,9 +150,12 @@ final class WorkshopTrial {
                 return "Set kiln intake above, fuel at right, output below.";
             if (starting && plan.stage() <= 3 && !empty(be)) return "Clear the processing station and both funnel buffers.";
         }
-        if (starting && plan.stage() <= 3 && (f == VillageBlueprint.PRESS_HOUSE || f == VillageBlueprint.SAWMILL)
-                && !empty(level.getBlockEntity(lot.local(1, 1, f == VillageBlueprint.SAWMILL ? 3 : 2))))
-            return "Empty the Depot or Basin before testing.";
+        if (starting && plan.stage() <= 3 && (f == VillageBlueprint.PRESS_HOUSE || f == VillageBlueprint.SAWMILL)) {
+            var surface = level.getBlockEntity(lot.local(1, 1, f == VillageBlueprint.SAWMILL ? 3 : 2));
+            if (!(surface instanceof DepotBlockEntity || surface instanceof BasinBlockEntity))
+                return "Check the work surface before testing.";
+            if (!empty(surface)) return "Empty the Depot or Basin before testing.";
+        }
         return "";
     }
 

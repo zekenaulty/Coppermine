@@ -96,7 +96,11 @@ public final class HydraulicWashingChamberEntity extends FanModuleEntity {
             var extra = WorkshopSpecialists.recovery(batch, products);
             if (!extra.isEmpty()) {
                 products = new java.util.ArrayList<>(products);
-                products.add(extra);
+                for (var stack : products) if (ItemStack.isSameItemSameComponents(stack, extra)) {
+                    int fit = Math.min(extra.getCount(), stack.getMaxStackSize() - stack.getCount());
+                    if (fit > 0) { stack.grow(fit); extra.shrink(fit); }
+                }
+                if (!extra.isEmpty()) products.add(extra);
             }
         }
         finish(products);

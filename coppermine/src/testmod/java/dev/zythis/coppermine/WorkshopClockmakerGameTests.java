@@ -4,7 +4,6 @@ import com.simibubi.create.AllBlocks;
 import com.simibubi.create.AllItems;
 import com.simibubi.create.content.kinetics.deployer.DeployerBlockEntity;
 import com.simibubi.create.content.logistics.depot.DepotBlockEntity;
-import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
 import net.minecraft.core.BlockPos;

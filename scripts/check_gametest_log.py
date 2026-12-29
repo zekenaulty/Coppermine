@@ -17,7 +17,8 @@ import production_benchmark as benchmark
 # #784 adds twenty workshop upgrade and live production checks.
 # #786 and #796 add four ocean floor and four village spacing checks.
 # #784 adds eleven work surface, assembly bench and recovery tests.
-MIN_REQUIRED = 2209
+# #784 adds four alternative, shared power and safety checks.
+MIN_REQUIRED = 2213
 BATCHES = json.loads((Path(__file__).parent / "fixtures/gametest_batches.json").read_text(encoding="utf-8"))
 BATCH = re.compile(r"Running test batch '([^']+)' \((\d+) tests\)\.\.\.")
 MARKERS = (
