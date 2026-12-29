@@ -180,8 +180,8 @@ public final class MillRecoveryGameTests {
         class Run {
             long start, cut, dry, first, delivered, controlTick, firstWash, firstFire;
             int used, credit, atControl;
-            long surplus;
-            String atDelivery, atCutoff, sample;
+            long surplus, cleared;
+            String atDelivery, atSample, sample;
 
             void start() {
                 h.assertTrue(plant.driveMultiplier() == 32 && plant.activeMesh() == mesh && !plant.isOverStressed()
@@ -204,6 +204,18 @@ public final class MillRecoveryGameTests {
             long admitted() { return generated() - drill.totalCobble() - hopper.countItem(Items.COBBLESTONE); }
             int received() { return metals.stream().mapToInt(m -> shop.output.countItem(product(m, packed))).sum(); }
 
+            // Iron can arrive before flint, or the last zinc ahead of a full stack of loose dust.
+            boolean clearDryLine() {
+                var column = (MillingColumnEntity) level.getBlockEntity(lot.local(5, 11, 5));
+                var out = column.itemPort(Direction.DOWN);
+                for (int i = 0; i < out.getSlots(); i++) if (!out.getStackInSlot(i).isEmpty()) return false;
+                if (!((HopperBlockEntity) level.getBlockEntity(lot.local(5, 10, 5))).isEmpty()
+                    || !((HopperBlockEntity) level.getBlockEntity(lot.local(5, 8, 5))).isEmpty()) return false;
+                var middle = level.getBlockEntity(lot.local(5, 9, 5));
+                return rolls ? ((RollCrusherEntity) middle).itemPort(Direction.DOWN).getStackInSlot(0).isEmpty()
+                    : ((BarrelBlockEntity) middle).isEmpty();
+            }
+
             void observe() {
                 long tick = h.getTick() - start;
                 if (plant.cobbleEnabled && plant.sourceCharges() >= ROCKS) plant.control(1);
@@ -222,12 +234,12 @@ public final class MillRecoveryGameTests {
                 if (controlTick == 0 && baseline.stream().allMatch(m -> table.countItem(product(m, true)) == control)) {
                     controlTick = tick;
                     atControl = received();
-                    atCutoff = drawer(table);
                 }
                 if (tick == SAMPLE) {
                     var stockAtTick = new TreeMap<String, Integer>();
                     for (var metal : metals) stockAtTick.put(metal, shop.output.countItem(product(metal, packed)));
                     sample = stockAtTick.toString();
+                    atSample = drawer(table);
                 }
                 if (firstWash == 0 && VillageSchematics.completed(shop.washer, "washing") > 0) firstWash = tick;
                 if (firstFire == 0 && VillageSchematics.completed(shop.kiln, "smelting") > 0) firstFire = tick;
@@ -239,9 +251,10 @@ public final class MillRecoveryGameTests {
                     atDelivery = drawer(table);
                     surplus = generated() - admitted();
                 }
-                h.assertTrue(sample != null && controlTick > 0 && delivered > 0, feed + " " + shop.plan.branch() + " admitted "
+                if (delivered > 0 && cleared == 0 && clearDryLine()) cleared = tick;
+                h.assertTrue(sample != null && controlTick > 0 && cleared > 0, feed + " " + shop.plan.branch() + " admitted "
                     + admitted() + ", refinery " + plant.sourceCharges() + ", received " + received() + "/" + target
-                    + ", dry " + dry + ", first wash " + firstWash + ", first fire " + firstFire);
+                    + ", dry " + dry + ", first wash " + firstWash + ", first fire " + firstFire + ", clear " + cleared);
             }
 
             void take(Item goods, int count, boolean mill) {
@@ -265,11 +278,7 @@ public final class MillRecoveryGameTests {
                         == ROCKS * (rolls ? 2 : 3), "wrong pass count");
                     if (rolls) h.assertTrue(VillageSchematics.completed(level.getBlockEntity(lot.local(5, 9, 5)), "crushing")
                         == ROCKS, "wrong roll count");
-                    for (int y : new int[] {10, 8})
-                        h.assertTrue(((HopperBlockEntity) level.getBlockEntity(lot.local(5, y, 5))).isEmpty(),
-                            "dry product still in hopper " + y);
-                    if (!rolls) h.assertTrue(((BarrelBlockEntity) level.getBlockEntity(lot.local(5, 9, 5))).isEmpty(),
-                        "uncollected ore barrel");
+                    h.assertTrue(clearDryLine(), "uncollected dry products");
                     h.assertTrue(stock.countItem(rolls ? item("coppermine:clay_dust") : Items.FLINT) == ROCKS,
                         "missing guaranteed dry byproduct");
                 }
@@ -298,14 +307,14 @@ public final class MillRecoveryGameTests {
                 h.assertTrue(shop.output.isEmpty() && baseline.stream().allMatch(m -> table.countItem(product(m, true)) == 0),
                     "duplicate stock after collection");
                 LogUtils.getLogger().info("MILL_784 {} {} admitted={} cut={} extra_rock={} hand_pack={} wash={} fire={} "
-                    + "first={} last={} pieces_each={} at_control={} control_tick={} su={} refinery_su={} "
+                    + "first={} last={} clear={} pieces_each={} at_control={} control_tick={} su={} refinery_su={} "
                     + "charcoal={} burn={} left={} flint={} dust={} clay_ball={} clay_dust={} powder={} "
-                    + "mill_at_{}={} drawer_at_last={} drawer_at_control={}",
+                    + "mill_at_{}={} drawer_at_{}={} drawer_at_last={}",
                     shop.plan.branch(), feed, admitted(), cut, surplus, dry, firstWash, firstFire, first,
-                    delivered, pieces, atControl, controlTick, shop.stress(), Math.round(plant.networkLoad()), used, burn,
+                    delivered, cleared, pieces, atControl, controlTick, shop.stress(), Math.round(plant.networkLoad()), used, burn,
                     credit, stock.countItem(Items.FLINT), stock.countItem(item("coppermine:coal_dust")),
                     stock.countItem(Items.CLAY_BALL), stock.countItem(item("coppermine:clay_dust")), powder,
-                    SAMPLE, sample, atDelivery, atCutoff);
+                    SAMPLE, sample, SAMPLE, atSample, atDelivery);
             }
         }
         var run = new Run();
