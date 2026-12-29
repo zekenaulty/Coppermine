@@ -45,7 +45,7 @@ def simulate(state, commit, *, visit=None):
 
     while state.now <= end:
         if not state.stopped:
-            if state.now == recall:
+            if state.now == recall and any(t.pending for t in state.trips.values()):
                 apply("stop", OWNER, state.revision, "recall")
             elif state.now in plan.departures:
                 index = plan.departures.index(state.now)
@@ -111,8 +111,9 @@ def report(state, stops):
 
 def forecast(book, actor):
     """Westgate stock now, the paid subset still coming and a conditional final total."""
-    current = book.snapshot()
-    current.authorize(actor)
+    gate, current = book.inspect(actor)
+    if current is None:
+        return {"status": gate}
 
     def dry_run(state, method, *args):
         getattr(state, method)(*args)
