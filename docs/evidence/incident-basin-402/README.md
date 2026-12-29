@@ -13,9 +13,16 @@ This is an opt-in prototype for a single private integrated workstation. Keep th
 
 A new reader had access only to the three files for the unfiltered 4+1 case. In 17 seconds it recovered the order of intake, stopped press, orientation, hand, speed, exact applied recipe and before/after counts. Six existing quartz became seven, one existing seal and three clay balls were unchanged, and one dust remained. No chips, ground items or pending basin stock remained. Drop and collection gestures were inferred from count changes. Even a complete receipt cannot establish which competing recipe *should* have won.
 
-A minimal server replay loads four chips, waits for intake, adds one dust, waits for intake, cranks from the east and reconciles quartz, dust and possible seal output across every store. Compare with 2+1, 4+2 and filtered 4+1. Use the existing IndustrialRecipeGameTests named by the [offline inspector](../../../tools/mcbotty/scenarios/incident_basin.py). The unfiltered uneven test checks conservation. Turning the observed choice into a universal priority rule requires a separate design decision. This pilot generated no new gameplay verdict.
+To replay the unfiltered 4+1 case, drop four chips into the stopped basin, wait for intake, add one dust and wait again. Crank from the east and reconcile the player, basin, overflow and nearby drops. Compare with 2+1, 4+2 and filtered 4+1. The pilot used a hand crank. The server tests load two stopped basins in opposite orders and then apply power.
 
-The recovered load maps to [`oneSealsWorthWithExtraChipsIsRecordedAndConserved`](../../../coppermine/src/testmod/java/dev/zythis/coppermine/IndustrialRecipeGameTests.java#L350). This existing GameTest loads the stopped machine with four chips and one dust and checks conservation. The filtered comparison has a stronger expectation in [`aSealFilterMakesOneSealFromFourChipsAndOneClayDust`](../../../coppermine/src/testmod/java/dev/zythis/coppermine/IndustrialRecipeGameTests.java#L325). The paired live runs below reproduced the difference on the pilot build. Use those two cases and the exact and bulk controls to examine a report. An assertion that an unfiltered machine must prefer a seal would require a separate recipe priority decision.
+At the time of the pilot, the unfiltered GameTest checked conservation without requiring a particular product. [PR #648](https://github.com/zekenaulty/Coppermine/pull/648) added [exact product and leftover checks](../../../coppermine/src/testmod/java/dev/zythis/coppermine/IndustrialRecipeGameTests.java#L241-L257) for both input orders. The [offline inspector](../../../tools/mcbotty/scenarios/incident_basin.py#L32-L43) still points to the same test.
+
+| Four chips and one dust | Required product | Remaining input | Server replay |
+|---|---|---|---|
+| Unfiltered | 1 quartz | 1 clay dust | [`oneSealsWorthWithExtraChipsIsRecordedAndConserved`](../../../coppermine/src/testmod/java/dev/zythis/coppermine/IndustrialRecipeGameTests.java#L355-L359) |
+| Ceramic Seal filter | 1 seal | 2 quartz chips | [`aSealFilterMakesOneSealFromFourChipsAndOneClayDust`](../../../coppermine/src/testmod/java/dev/zythis/coppermine/IndustrialRecipeGameTests.java#L330-L333) |
+
+These expectations apply to the stopped, unheated fixtures. The pilot did not establish a general recipe priority rule.
 
 ## Paired observations
 
