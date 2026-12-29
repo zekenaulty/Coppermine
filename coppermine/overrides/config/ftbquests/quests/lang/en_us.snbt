@@ -1995,7 +1995,7 @@
     "Take this job at the board. Aim at the front left corner. Build the four-by-four shelter inside the blue line. Leave room for the violet nine-by-nine lot, two blocks left of the corner and six right. Only the shelter needs building today.",
     "Leave the top open. Mount a Millstone one block above the floor, then attach the Hand Crank to its underside. The gap at the front lets you reach the handle.",
     "Drop wheat into the top and hold use on the crank. Use the mill with an empty hand to collect the flour. Next, try gravel for the first assay.",
-    "Return to your contact for inspection. You can run the machine again whenever you need it."
+    "Return to your contact for inspection. To upgrade just this mill, crouch-use a book on its millstone. Start a guide, fit the water drive behind the shelter and mill fresh wheat. Open the book again to finish."
   ],
   "task.03B09E56B8E7A45F.title": "Build the milling house and have a resident inspect it",
   "quest.77F5CDD4284B28C0.title": "Pressing house",
@@ -2007,7 +2007,7 @@
     "Take this job at the board. Aim at the front left corner. Build the four-by-four shelter inside the blue line. Leave room for the violet nine-by-nine lot, two blocks left of the corner and six right. Only the shelter needs building today.",
     "Put a Depot on the floor and mount a Mechanical Press two blocks above it. Leave one empty block between them. The shaft runs across the doorway. Mount the Hand Crank on the right end as you face in.",
     "Place a copper ingot on the Depot. Hold use on the crank until the head comes down, then collect the sheet. A steady drive later leaves both hands free.",
-    "Return to your contact for inspection. You can run the machine again whenever you need it."
+    "Return to your contact for inspection. To upgrade just this mill, crouch-use a book on its millstone. Start a guide, fit the water drive behind the shelter and mill fresh wheat. Open the book again to finish."
   ],
   "task.0296DF9C9CE6AE0E.title": "Build the pressing house and have a resident inspect it",
   "quest.1E5EA7CDA4562706.title": "Mixing house",
@@ -2019,7 +2019,7 @@
     "Take this job at the board. Aim at the front left corner. Build the four-by-four shelter inside the blue line. Leave room for the violet nine-by-nine lot, two blocks left of the corner and six right. Only the shelter needs building today.",
     "Leave one empty block between a Basin and the Mechanical Mixer above it. Fit a small Cogwheel on the right beside the mixer. Its axle runs up and down. Attach the Hand Crank underneath the cog.",
     "Drop one sand, one gravel and one clay ball into the basin. Hold use on the crank to turn the mixer. Collect two dirt for the next planting bed.",
-    "Return to your contact for inspection. You can run the machine again whenever you need it."
+    "Return to your contact for inspection. To upgrade just this mill, crouch-use a book on its millstone. Start a guide, fit the water drive behind the shelter and mill fresh wheat. Open the book again to finish."
   ],
   "task.72D4AAA736EEB97F.title": "Build the mixing house and have a resident inspect it",
   "quest.5FE904C53A7620C6.title": "Sawmill",
