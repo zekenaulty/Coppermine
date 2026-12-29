@@ -15,9 +15,9 @@ A resident's offer and a noticeboard job both issue a handheld blueprint. Keep a
 | Blast house | 4 sand | 640 | 448 Building | 75 / 30 |
 | Meeting canopy | Barrel Drawer | 768 | 768 Building | 180 / 75 |
 | Village growing beds | Crop Pot | 1,024 | 1,024 Harvest | 200 / 80 |
-| Public receiving depot | Precision Funnel | 2,048 | 2,048 Building | 300 / 120 |
+| Public receiving depot | 2 Precision Funnels | 2,048 | 2,048 Building | 300 / 120 |
 
-Return to a resident of that village and select **Inspect and claim**. Inspection checks the built blocks and reports the coordinates of mismatches. Make space for the matching supply before claiming. The village and the inspecting resident remember your contribution. The receiving depot becomes available at 180 village reputation.
+Return to a resident of that village and select **Inspect and claim**. Inspection checks the built blocks and reports the coordinates of mismatches. Make space for the matching supply before claiming. The village and the inspecting resident remember your contribution. The receiving depot becomes available at 180 village reputation. Its one-time reward supplies both ports of your first [automatic workshop](workshop-tiers.md#iii--ship-a-batch).
 
 The commission system uses meeting bells in existing vanilla villages and the expedition settlements of Sky Island, Ocean World and Stone Block, including their Hub home dimensions. In an area without residents, build a safe room with an available bed, a Fitter's Vise and a bell nearby. Stand inside with two clear blocks directly in front of you and four emeralds in one stack. Run `/coppermine village recruit` to invite a native Line Fitter. This is also the way to found a settlement in the Nether or End. In ultrawarm worlds the garden uses mature Nether wart on soul sand. From the protected Exchange, take a gate to a home world to build.
 

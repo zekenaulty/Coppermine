@@ -6,8 +6,8 @@ Keep the first machine and build around it. Every workshop starts with a hand cr
 | --- | --- | --- | --- | --- | --- |
 | Mill, ore route | Millstone | Rear wheel | Wheat Flour | Ore mill with three milling passes | Ore foundry with washing and smelting |
 | Mill, crusher route | Millstone | Rear wheel | Wheat Flour | Crushing plant with gravel and paired rolls | Roll foundry with mixed metal recovery |
-| Pressing house | Mechanical Press | Side wheel | Copper Sheet | Press shop with Press Golem | Clockworks with Mechanical Assembly Golem |
-| Mixing house | Mechanical Mixer | Geared rear wheel | Dirt | Mixing shop with Mixer Golem | Whisk works with Press Golem |
+| Pressing house | Mechanical Press | Side wheel | Copper Sheet or Cobbled Deepslate | Press shop with Press Golem | Clockworks with Mechanical Assembly Golem |
+| Mixing house | Mechanical Mixer | Geared rear wheel | Dirt or Brass Ingots | Mixing shop with Mixer Golem | Whisk works with Press Golem |
 | Sawmill | Mechanical Saw | Side wheel | Stripped Oak Log | Timber yard with Gardener and Tree Pot | Forestry hall with Artisan Golem |
 | Wash house | Encased Fan | Rear wheel | Washed Iron Grain | Wash tower with Hydraulic Washing Chamber | Assay works with kiln below |
 | Blast house | Encased Fan | Rear wheel | Glass | Kiln house with Integrated Kiln | Smeltery with washer above |
@@ -72,9 +72,15 @@ Build a two-cell trough under one ordinary Water Wheel. Give both cells a solid 
 
 The other five drives run at 8 RPM. Check that a cut log travels to the rear Depot and both fans blow left through their treatment cell. For the trial, feed the matching batch below directly into the machine, Basin or Depot.
 
+**Press.** Keep one air gap below the press. Empty the Depot before swapping it for a Basin. Make one deepslate batch at a time. Extra stone can turn into bricks. Stonecut the result into tiles or bricks for the roof. Once you finish Tier II, open **Clockmaker** for an [optional side bench](workshop-clockmaker.md) that can make a Precision Mechanism before you own an assembly golem.
+
+**Mixer.** The floor block below the Basin can take a Solar Heat Receiver, Solar Hearth or fueled Blaze Burner. Supply Kindled heat for brass. Keep open fire away from the shop. Both new batches work for the Tier II hand-fed trial too.
+
 ## III · Ship a batch
 
-Keep the flat roof under the new lit gable. Run two rows of bottom stairs up each slope, rising toward the ridge. Fit the two copper grilles in the street face with lights immediately behind them. Solid blocks also work in place of the stair courses. The supply list counts the illustrated design. Hover over a square to see **Also fits** for local materials. For example, oak can replace the spruce posts and dark oak planks. Use glowstone in place of shroomlights, polished andesite and stone bricks for the prismarine roof, and ordinary fired bricks for red nether bricks or waxed cut copper. The plan accepts either material at each marked spot. Machinery, blades, dams and guards have their own requirements.
+Keep the flat roof under the new lit gable. Run two rows of bottom stairs up each slope, rising toward the ridge. Fit the two copper grilles in the street face with lights immediately behind them. Solid blocks also work in place of the stair courses. **Island** counts local materials by default. Choose **Style** to see the illustrated design. Switch back and forth without changing the building. Hover over a square to see **Also fits** for local materials. For example, oak can replace the spruce posts and dark oak planks. Use glowstone in place of shroomlights, polished andesite and stone bricks for the prismarine roof, and ordinary fired bricks for red nether bricks or waxed cut copper. The plan accepts either material at each marked spot. Machinery, blades, dams and guards have their own requirements.
+
+At **180 village reputation**, complete the Public receiving depot for your first pair of Precision Funnels. The job pays once for each player in that village. Leave them installed. A second pair by the ordinary recipe takes two Brass Funnels, four Electron Tubes, two Brass Sheets and two Comparators. The two Brass Funnels themselves take another tube, one brass ingot and one dried kelp.
 
 Fit two horizontal [Precision Funnels](precision-extraction.md) and two separate barrels. The narrow nozzles point in the direction of travel.
 
@@ -89,8 +95,10 @@ Open the output funnel with an empty hand. Drag **only the finished item** from 
 | Workshop | One trial batch | Output filter | Expected delivery |
 | --- | --- | --- | --- |
 | Mill | 1 wheat | Wheat Flour | 1–3 flour. Collect any seeds separately. |
-| Press | 1 copper ingot | Copper Sheet | 1 sheet |
+| Press over Depot | 1 copper ingot | Copper Sheet | 1 sheet |
+| Press over unheated Basin | 2 stone and 1 gravel | Cobbled Deepslate | 1 block |
 | Mixer | 1 sand, 1 gravel, 1 clay ball | Dirt | 2 dirt |
+| Mixer with Kindled heat | 1 copper ingot and 1 zinc ingot | Brass Ingot | 2 ingots |
 | Saw | 1 oak log | Stripped Oak Log | 1 stripped log |
 | Wash | 1 Iron Fines | Washed Iron Grain | 2 grains |
 | Blast | 1 sand | Glass | 1 glass |
@@ -99,7 +107,12 @@ Let both funnels work. The trial needs intake, processing and delivery. Leave th
 
 ## IV and V · Grow into the back lot
 
-Keep the original water line powered and its filters in place. These tests check fresh work in the new section. You can leave the starter supply barrel empty. At V, run the IV machines again alongside the new ones. Each powered addition uses its own [Advanced Compact Water Mill](waterwheel-gearing.md). Start at 64 RPM with the shaft pointing into the machine.
+Keep the original water line powered and its filters in place. These tests check fresh work in the new section. You can leave the starter supply barrel empty. At V, run the IV machines again alongside the new ones. Use a [compact water mill](waterwheel-gearing.md) at each drive socket, or turn a matching Shaft or horizontal Gearbox from a shared compact mill. Keep every source loaded. Check direction and available stress before connecting a second machine. Start at 64 RPM with the shaft pointing into the machine. The original water wheel stays on its own line.
+
+**At Tier V**, open the book on the first machine to see **Working** or **Paused**. Check the layer map for repairs and use **How to** for upkeep. A paused workshop keeps its tier. Restore the original line, rear power and guards to recover the benefit. Moving an individual machine elsewhere leaves its bonus behind.
+
+* **Clockworks, Whisk works and Forestry hall** double the crew’s work per turn when both workers are powered and linked to the same Project Table. You still need ingredients, the right order, heat where required and room for the product.
+* **Foundries, Assay works and Smeltery** recover three washed grains per fine or three washed piles per pile on the standard iron, copper, zinc, tin and gold recipes. The washer runs faster with RPM. Fuel heat can fire a batch of matching washed metal at once. Each standard ingot costs 25 ticks of heat. A hot kiln spends heat while waiting. Keep both vertical hoppers unlocked and make space below. See the [small and full-stack comparisons](evidence/784-workshop-progression/README.md).
 
 ### Mill towers
 
