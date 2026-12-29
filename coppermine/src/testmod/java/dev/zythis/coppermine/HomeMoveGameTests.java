@@ -420,9 +420,10 @@ public final class HomeMoveGameTests {
         // Block access can succeed before saved falling entities are visible. Wait as the command does.
         var chunks = HomeRelocation.chunks(origin.west(), origin.east());
         for (var c : chunks) TestChunkHolds.hold(wilds, c.x, c.z);
-        for (var c : chunks) wilds.getChunk(c.x, c.z);
-        h.startSequence().thenWaitUntil(() -> h.assertTrue(chunks.stream().allMatch(c -> NearbyWildsHomes.ready(wilds, c)),
-            "waiting for both terrain and entities")).thenExecute(() -> {
+        TestChunkHolds.prepareEntityTerrain(wilds, chunks);
+        h.startSequence().thenWaitUntil(() -> {
+            for (var c : chunks) TestChunkHolds.assertEntitiesReady(h, wilds, c);
+        }).thenExecute(() -> {
             try {
                 confirmUndo(h, wilds, origin);
             } catch (IOException | com.mojang.brigadier.exceptions.CommandSyntaxException failure) {
