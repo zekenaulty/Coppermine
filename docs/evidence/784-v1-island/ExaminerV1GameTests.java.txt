@@ -1,0 +1,147 @@
+package dev.zythis.coppermine;
+
+import com.mojang.logging.LogUtils;
+import com.simibubi.create.AllItems;
+import com.simibubi.create.content.kinetics.millstone.MillstoneBlockEntity;
+import com.simibubi.create.content.processing.burner.BlazeBurnerBlock.HeatLevel;
+import java.util.Arrays;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.gametest.framework.GameTest;
+import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.world.Container;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.item.crafting.CraftingInput;
+import net.minecraft.world.item.crafting.RecipeType;
+import net.minecraft.world.level.GameType;
+import net.minecraft.world.phys.BlockHitResult;
+import net.minecraft.world.phys.Vec3;
+import net.neoforged.neoforge.gametest.GameTestHolder;
+import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
+
+@GameTestHolder("coppermine")
+@PrefixGameTestTemplate(false)
+public final class ExaminerV1GameTests {
+    @GameTest(template="works_lot", batch="examiner_v1", timeoutTicks=1400)
+    public static void commonClockAssay(GameTestHelper h) { compare(h, VillageBlueprint.WASH_HOUSE, "assay"); }
+    @GameTest(template="works_lot", batch="examiner_v1", timeoutTicks=1400)
+    public static void commonClockSmeltery(GameTestHelper h) { compare(h, VillageBlueprint.BLAST_HOUSE, "smeltery"); }
+    @GameTest(template="works_lot", batch="examiner_v1", timeoutTicks=1400)
+    public static void commonClockOre(GameTestHelper h) { compare(h, VillageBlueprint.MILL_HOUSE, "ore"); }
+    @GameTest(template="works_lot", batch="examiner_v1", timeoutTicks=1400)
+    public static void commonClockCrusher(GameTestHelper h) { compare(h, VillageBlueprint.MILL_HOUSE, "crusher"); }
+
+    private static void compare(GameTestHelper h, VillageBlueprint family, String branch) {
+        var shop=WorkshopBenchmarkGameTests.shop(h,family,branch);
+        var plant=AdvancedWorksGameTests.plant(h,new BlockPos(3,2,3),256);
+        plant.cobbleEnabled=plant.deepslateEnabled=plant.andesiteEnabled=false;
+        plant.refiningEnabled=true;
+        for (var c:new int[]{1,2,4,8,8,8}) h.assertTrue(plant.fitCogCore(c),"core");
+        shop.loadFuel();
+        var table=plant.table();
+        var raw=new ItemStack(BuiltInRegistries.ITEM.getOptional(Copperline.id("iron_fines_pile")).orElseThrow(),8);
+        class Watch {
+            long start, firstRef=-1,firstBarrel=-1, matched=-1,lastBarrel=-1;
+            void ready() {
+                shop.ready();
+                h.assertTrue(plant.driveMultiplier()==32 && Math.abs(plant.getSpeed())==256 && !plant.isOverStressed()
+                    && plant.workshopHeat().isAtLeast(HeatLevel.KINDLED) && shop.kiln.countItem(Items.CHARCOAL)>0,"waiting");
+            }
+            void start() {
+                h.assertTrue(table.countItem(Items.IRON_INGOT)==0 && shop.output.isEmpty(),"old output");
+                h.assertTrue(table.depositDrawer(-1,raw.copy(),false).isEmpty(),"refused");
+                shop.feed(8);
+                start=h.getTick();
+            }
+            void sample() {
+                long t=h.getTick()-start;
+                int a=table.countItem(Items.IRON_INGOT), b=shop.output.countItem(Items.IRON_INGOT);
+                if(firstRef<0 && a==16)firstRef=t;
+                if(firstBarrel<0 && b>0)firstBarrel=t;
+                if(matched<0 && b>=16)matched=t;
+                if(lastBarrel<0 && b==24)lastBarrel=t;
+                if(t==3 || t==200 || t==435 || t==461 || t==634 || t==643 || t==700) {
+                    int charcoal=0;
+                    for(var pos:BlockPos.betweenClosed(shop.kiln.getBlockPos().offset(-2,-1,-2),shop.kiln.getBlockPos().offset(2,2,2)))
+                        if(h.getLevel().getBlockEntity(pos) instanceof Container box)charcoal+=box.countItem(Items.CHARCOAL);
+                    LogUtils.getLogger().info("V1_REPLAY {} t={} drawer={} barrel={} kiln={} hopper={} charcoalInContainers={} washerMb={} plantWater={} plantLava={} fullDrawerAt={} firstBarrelAt={} barrel16At={} barrel24At={}",
+                        branch,t,a,b,shop.kiln.countItem(Items.IRON_INGOT),shop.collection.countItem(Items.IRON_INGOT),
+                        charcoal,shop.washer.tank().getFluidAmount(),plant.water.getFluidAmount(),plant.lava.getFluidAmount(),
+                        firstRef,firstBarrel,matched,lastBarrel);
+                }
+                h.assertTrue(t>=700,"observing");
+            }
+            void done() {
+                shop.ready();
+                h.assertTrue(table.countItem(Items.IRON_INGOT)==16 && shop.output.countItem(Items.IRON_INGOT)==24,"end state");
+            }
+        }
+        var w=new Watch();
+        h.startSequence().thenWaitUntil(w::ready).thenExecute(w::start).thenWaitUntil(w::sample).thenExecute(w::done).thenSucceed();
+    }
+
+    private static void recipe(GameTestHelper h,int width,Item result,int n,Item... input) {
+        var level=h.getLevel();
+        var grid=CraftingInput.of(width,input.length/width,Arrays.stream(input).map(ItemStack::new).toList());
+        var recipes=level.getRecipeManager().getRecipesFor(RecipeType.CRAFTING,grid,level);
+        h.assertTrue(recipes.size()==1,"expected one recipe for "+result+" found "+recipes.size());
+        var actual=recipes.getFirst().value().assemble(grid,level.registryAccess());
+        h.assertTrue(ItemStack.matches(actual,new ItemStack(result,n)),"unexpected yield "+actual);
+        LogUtils.getLogger().info("V1_REPLAY recipe {} -> {}",recipes.getFirst().id(),actual);
+    }
+    @GameTest(template="test_room", batch="examiner_v1")
+    public static void firstParts(GameTestHelper h) {
+        var alloy=AllItems.ANDESITE_ALLOY.get();
+        var zinc=AllItems.ZINC_NUGGET.get();
+        var and=Items.ANDESITE;
+        var plank=Items.OAK_PLANKS;
+        var iron=Items.IRON_NUGGET;
+        var shaft=com.simibubi.create.AllBlocks.SHAFT.get().asItem();
+        var cog=com.simibubi.create.AllBlocks.COGWHEEL.get().asItem();
+        recipe(h,2,alloy,1,iron,and,and,iron);
+        recipe(h,2,alloy,1,zinc,and,and,zinc);
+        recipe(h,1,shaft,8,alloy,alloy);
+        recipe(h,2,cog,1,shaft,plank);
+        recipe(h,3,com.simibubi.create.AllBlocks.HAND_CRANK.get().asItem(),1,plank,plank,plank,Items.AIR,Items.AIR,alloy);
+        recipe(h,1,com.simibubi.create.AllBlocks.MILLSTONE.get().asItem(),1,cog,com.simibubi.create.AllBlocks.ANDESITE_CASING.get().asItem(),Items.STONE);
+        h.succeed();
+    }
+
+    @GameTest(template="test_room", batch="examiner_v1", timeoutTicks=800)
+    public static void handToFlour(GameTestHelper h) {
+        crank(h,Items.WHEAT,AllItems.WHEAT_FLOUR.get());
+    }
+    @GameTest(template="test_room",batch="examiner_v1",timeoutTicks=800)
+    public static void handToFines(GameTestHelper h) {
+        crank(h,Items.GRAVEL,BuiltInRegistries.ITEM.getOptional(Copperline.id("iron_fines")).orElseThrow());
+    }
+    static void crank(GameTestHelper h, Item input, Item expected) {
+        var l=h.getLevel();
+        var a=h.absolutePos(new BlockPos(2,4,2));
+        l.setBlockAndUpdate(a.above(),VillageBlueprint.sample('M',false));
+        l.setBlockAndUpdate(a,VillageBlueprint.sample('K',false));
+        var mill=(MillstoneBlockEntity)l.getBlockEntity(a.above());
+        var p=RollCrusherGameTests.actor(l);
+        p.gameMode.changeGameModeForPlayer(GameType.SURVIVAL);
+        p.setPos(a.getX()+.5,a.getY(),a.getZ()+1.5);
+        h.assertTrue(mill.inputInv.insertItem(0,new ItemStack(input),false).isEmpty(),"input full");
+        long start=h.getTick();
+        h.succeedWhen(()->{
+            long t=h.getTick()-start;
+            if (t%4==1) p.gameMode.useItemOn(p,l,p.getItemInHand(InteractionHand.MAIN_HAND),InteractionHand.MAIN_HAND,
+                new BlockHitResult(Vec3.atCenterOf(a),Direction.SOUTH,a,false));
+            int got=0;
+            for(int i=0;i<mill.outputInv.getSlots();i++){
+                var stack=mill.outputInv.getStackInSlot(i);
+                if(stack.is(expected))got+=mill.outputInv.extractItem(i,64,false).getCount();
+            }
+            h.assertTrue(got>0,"no product, speed="+mill.getSpeed());
+            h.assertTrue(mill.inputInv.getStackInSlot(0).isEmpty(),"input remains");
+            LogUtils.getLogger().info("V1_REPLAY hand mill input={} output={} ticks={} rpm={} extracted={} inputLeft={}",input,expected,t,mill.getSpeed(),got,mill.inputInv.getStackInSlot(0).getCount());
+        });
+    }
+}

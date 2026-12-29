@@ -1,0 +1,22 @@
+{
+ "action": "7522978fa6d2",
+ "game_time_after": 13481,
+ "game_time_before": 13479,
+ "image": "30-dig.png",
+ "screen": {
+  "present": false
+ },
+ "step": "frame",
+ "wall": "2026-12-29T02:46:00",
+ "window": {
+  "active": true,
+  "fullscreen": false,
+  "gui_height": 340,
+  "gui_scale": 2.0,
+  "gui_width": 540,
+  "height": 680,
+  "screen_height": 680,
+  "screen_width": 1080,
+  "width": 1080
+ }
+}

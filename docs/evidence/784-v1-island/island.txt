@@ -1,0 +1,80 @@
+2026-12-29 UTC. Samples on 06d4e669. Inventory shows new totals only for changed main inventory items. Zero means absent. Sampling time may lag an action. Commands and machine observations selected for replay.
+08:25:53 inventory minecraft:written_book=1
+08:25:53 data get entity ExaminerQA playerGameType => 0
+08:25:58 data get entity ExaminerQA playerGameType => 0
+08:26:10 data get entity ExaminerQA playerGameType => 0
+08:27:06 inventory coppermine:stone_hammer=1 minecraft:bucket=1 minecraft:coal=3 minecraft:cobblestone=3 minecraft:oak_sapling=6 minecraft:stone_axe=1 minecraft:stone_pickaxe=1
+08:27:12 inventory minecraft:gravel=3
+08:27:27 inventory create:zinc_nugget=4 minecraft:cobblestone=8 minecraft:iron_nugget=4
+08:28:22 inventory minecraft:coal=2 minecraft:cobblestone=0 minecraft:oak_log=2
+08:28:36 inventory minecraft:oak_log=5
+08:28:53 inventory minecraft:oak_sapling=5
+08:29:29 inventory minecraft:stone=8
+08:29:30 data get entity ExaminerQA playerGameType => 0
+08:29:53 inventory minecraft:oak_log=4 minecraft:oak_planks=4
+08:30:30 inventory minecraft:cobblestone=2
+08:31:48 inventory coppermine:construction_blueprint=1
+08:32:45 inventory coppermine:construction_blueprint=0
+08:33:09 inventory minecraft:stone=7
+08:33:40 inventory minecraft:oak_planks=3
+08:34:01 inventory minecraft:cobblestone=1
+08:34:12 data get entity ExaminerQA playerGameType => 0
+08:44:07 time set day
+08:45:49 data get entity ExaminerQA playerGameType => 0
+08:45:54 tp ExaminerQA -13.5 64 2.5
+08:46:00 inventory minecraft:cobblestone=5
+08:46:09 inventory minecraft:andesite=1
+08:46:09 tp ExaminerQA -14.5 64 2.5
+08:46:16 inventory minecraft:andesite=2 minecraft:cobblestone=9
+08:46:16 tp ExaminerQA -15.5 64 2.5
+08:46:23 inventory minecraft:andesite=3 minecraft:cobblestone=13
+08:46:23 tp ExaminerQA -15.5 64 3.5
+08:46:29 inventory minecraft:andesite=7 minecraft:cobblestone=17
+08:46:29 tp ExaminerQA -14.5 64 3.5
+08:46:36 inventory minecraft:andesite=8 minecraft:cobblestone=21
+08:46:36 tp ExaminerQA -13.5 64 3.5
+08:46:43 inventory minecraft:andesite=9 minecraft:cobblestone=25
+08:46:43 tp ExaminerQA -12.5 64 3.5
+08:46:49 inventory minecraft:andesite=10 minecraft:cobblestone=29
+08:46:49 tp ExaminerQA -12.5 64 2.5
+08:46:56 inventory create:zinc_nugget=8 minecraft:andesite=11 minecraft:cobblestone=33
+08:46:58 tp ExaminerQA -12.5 64 6.5
+08:47:04 inventory create:andesite_alloy=2 minecraft:andesite=7 minecraft:iron_nugget=0 minecraft:torch=4
+08:47:32 inventory create:cogwheel=1 create:shaft=7 create:zinc_nugget=4 minecraft:andesite=3 minecraft:crafting_table=1 minecraft:oak_log=2 minecraft:oak_planks=6
+08:47:55 inventory create:andesite_alloy=1 create:hand_crank=1 minecraft:crafting_table=0 minecraft:oak_planks=3
+08:47:56 inventory minecraft:oak_log=1
+08:48:06 tp ExaminerQA -12.5 64 8.5
+08:48:07 inventory create:andesite_alloy=0 create:andesite_casing=1
+08:48:16 tp ExaminerQA -12.5 64 6.5
+08:48:23 inventory create:andesite_casing=0 create:cogwheel=0 create:millstone=1 minecraft:andesite=6 minecraft:stone=6
+08:48:30 tp ExaminerQA -13.5 65 6.5
+08:48:33 tp ExaminerQA -13.5 66 6.5
+08:48:44 tp ExaminerQA -12.5 64 6.5
+08:48:44 inventory minecraft:cobblestone=31
+08:48:45 tp ExaminerQA -13.5 65 6.5
+08:48:46 inventory minecraft:cobblestone=30
+08:48:49 tp ExaminerQA -12.5 64 6.5
+08:48:49 inventory create:millstone=0
+08:48:59 inventory create:hand_crank=0
+08:49:07 tp ExaminerQA -14.5 67 6.5
+08:49:10 millstone InputInventory: {Size: 1, Items: [{count: 1, Slot: 0, id: "minecraft:gravel"}]}, Speed: 0.0f, OutputInventory: {Size: 9, Items: []}
+08:49:10 inventory minecraft:gravel=2
+08:49:10 tp ExaminerQA -12.5 64 6.5
+08:49:18 time query gametime => The time is 17436
+08:49:22 data get block -15 66 6 Speed => -32.0f
+08:49:27 time query gametime => The time is 17604
+08:49:27 data get block -15 66 6 InputInventory.Items => []
+08:49:27 data get block -15 66 6 OutputInventory.Items => [{count: 1, Slot: 0, id: "coppermine:iron_fines"}, {count: 1, Slot: 1, id: "minecraft:flint"}]
+08:49:28 data get block -15 66 6 OutputInventory.Items => []
+08:49:29 inventory coppermine:iron_fines=1 minecraft:flint=1
+08:49:34 tp ExaminerQA 0.5 64 4.5
+08:49:36 data get block 0 64 6 Items => []
+08:49:48 data get block 0 64 6 Items => [{count: 1, Slot: 0b, id: "coppermine:iron_fines"}]
+08:49:48 data get block 0 64 6 CookTimeTotal => 200
+08:49:48 data get block 0 64 6 BurnTime => 268
+08:49:59 data get block 0 64 6 Items => [{count: 1, Slot: 2b, id: "minecraft:iron_nugget"}]
+08:49:59 data get block 0 64 6 Items => [{count: 1, Slot: 2b, id: "minecraft:iron_nugget"}]
+08:50:01 data get block 0 64 6 Items => []
+08:50:02 inventory coppermine:iron_fines=0 minecraft:iron_nugget=1 minecraft:oak_planks=2
+08:50:04 time query gametime => The time is 18353
+08:50:04 data get entity ExaminerQA playerGameType => 0

@@ -1,0 +1,27 @@
+Running test batch 'sawmill_stock:0' (6 tests)...
+SAWMILL 256 RPM hall 64 tick 20 compact 0
+SAWMILL 64 RPM hall 0 tick 39 compact 64
+SAWMILL 256 RPM hall 64 tick 39 compact 64
+SAWMILL 64 RPM hall 64 tick 77 compact 64
+Running test batch 'blast_firing_safety:0' (1 tests)...
+Running test batch 'blast_firing:0' (11 tests)...
+SMELTERY TRIAL lock=12 cutoff=12 hood=20 heat=1600/1475/1400 delivered=8
+SMELTERY TRIAL empty=25 prepacked=64 loose=20 delivered=66+2n heat=1600+100
+SMELTERY TRIAL packed=true loads=1 rpm=256 pickup=35/35 ticks=1/2 at_shop_finish=0 SU=2064/475136 charcoal=1 spent=875 left=725 refinery_heat=solar
+SMELTERY TRIAL packed=false loads=1 rpm=256 pickup=35/35 ticks=5/36 at_shop_finish=3 SU=2064/475136 charcoal=1 spent=875 left=725 refinery_heat=solar
+SMELTERY TRIAL packed=false loads=4 rpm=256 pickup=140/140 ticks=20/142 at_shop_finish=19 SU=2064/475136 charcoal=3 spent=3500 left=1300 refinery_heat=solar
+Running test batch 'workshop_tiers:0' (48 tests)...
+WORKSHOP_RECOVERY branch=ore rpm=256 iron_fines_piles=8 refinery_drive=32 refinery_ingots=16 refinery_wash_ticks=2 refinery_smelt_ticks=3 workshop_ingots=24 workshop_wash_ticks=1 workshop_smelt_ticks=2 workshop_barrel_ticks=2 warm=false workshop_match_ticks=2 workshop_stored_at_refinery_finish=24 refinery_su=475136 refinery_heat_cycle_ticks=1 refinery_heat=solar_hearth workshop_su=6176 charcoal_consumed=1 burn_start=0 burn_left=1000 burn_spent=600
+WORKSHOP_RECOVERY branch=assay rpm=256 iron_fines_piles=8 refinery_drive=32 refinery_ingots=16 refinery_wash_ticks=2 refinery_smelt_ticks=3 workshop_ingots=24 workshop_wash_ticks=1 workshop_smelt_ticks=2 workshop_barrel_ticks=2 warm=false workshop_match_ticks=2 workshop_stored_at_refinery_finish=24 refinery_su=475136 refinery_heat_cycle_ticks=1 refinery_heat=solar_hearth workshop_su=2064 charcoal_consumed=1 burn_start=0 burn_left=1000 burn_spent=600
+WORKSHOP_RECOVERY branch=ore rpm=256 iron_fines_piles=8 refinery_drive=32 refinery_ingots=16 refinery_wash_ticks=2 refinery_smelt_ticks=3 workshop_ingots=24 workshop_wash_ticks=1 workshop_smelt_ticks=2 workshop_barrel_ticks=2 warm=true workshop_match_ticks=2 workshop_stored_at_refinery_finish=24 refinery_su=475136 refinery_heat_cycle_ticks=1 refinery_heat=solar_hearth workshop_su=6176 charcoal_consumed=0 burn_start=999 burn_left=398 burn_spent=601
+WORKSHOP_RECOVERY branch=assay rpm=256 iron_fines_piles=8 refinery_drive=32 refinery_ingots=16 refinery_wash_ticks=2 refinery_smelt_ticks=3 workshop_ingots=24 workshop_wash_ticks=1 workshop_smelt_ticks=2 workshop_barrel_ticks=2 warm=true workshop_match_ticks=2 workshop_stored_at_refinery_finish=24 refinery_su=475136 refinery_heat_cycle_ticks=1 refinery_heat=solar_hearth workshop_su=2064 charcoal_consumed=0 burn_start=999 burn_left=398 burn_spent=601
+WORKSHOP_RECOVERY branch=assay rpm=256 iron_fines_piles=64 refinery_drive=32 refinery_ingots=128 refinery_wash_ticks=4 refinery_smelt_ticks=5 workshop_ingots=192 workshop_wash_ticks=4 workshop_smelt_ticks=7 workshop_barrel_ticks=7 warm=false workshop_match_ticks=6 workshop_stored_at_refinery_finish=64 refinery_su=475136 refinery_heat_cycle_ticks=1 refinery_heat=solar_hearth workshop_su=2064 charcoal_consumed=3 burn_start=0 burn_left=0 burn_spent=4800
+WORKSHOP_RECOVERY branch=smeltery rpm=256 iron_fines_piles=8 refinery_drive=32 refinery_ingots=16 refinery_wash_ticks=2 refinery_smelt_ticks=3 workshop_ingots=24 workshop_wash_ticks=1 workshop_smelt_ticks=2 workshop_barrel_ticks=2 warm=false workshop_match_ticks=2 workshop_stored_at_refinery_finish=24 refinery_su=475136 refinery_heat_cycle_ticks=1 refinery_heat=solar_hearth workshop_su=2064 charcoal_consumed=1 burn_start=0 burn_left=1000 burn_spent=600
+WORKSHOP_RECOVERY branch=crusher rpm=256 iron_fines_piles=8 refinery_drive=32 refinery_ingots=16 refinery_wash_ticks=2 refinery_smelt_ticks=3 workshop_ingots=24 workshop_wash_ticks=1 workshop_smelt_ticks=2 workshop_barrel_ticks=2 warm=false workshop_match_ticks=2 workshop_stored_at_refinery_finish=24 refinery_su=475136 refinery_heat_cycle_ticks=1 refinery_heat=solar_hearth workshop_su=10272 charcoal_consumed=1 burn_start=0 burn_left=1000 burn_spent=600
+WORKSHOP_RECOVERY branch=smeltery rpm=256 iron_fines_piles=8 refinery_drive=32 refinery_ingots=16 refinery_wash_ticks=2 refinery_smelt_ticks=3 workshop_ingots=24 workshop_wash_ticks=1 workshop_smelt_ticks=2 workshop_barrel_ticks=2 warm=true workshop_match_ticks=2 workshop_stored_at_refinery_finish=24 refinery_su=475136 refinery_heat_cycle_ticks=1 refinery_heat=solar_hearth workshop_su=2064 charcoal_consumed=0 burn_start=999 burn_left=398 burn_spent=601
+WORKSHOP_RECOVERY branch=crusher rpm=256 iron_fines_piles=8 refinery_drive=32 refinery_ingots=16 refinery_wash_ticks=2 refinery_smelt_ticks=3 workshop_ingots=24 workshop_wash_ticks=1 workshop_smelt_ticks=2 workshop_barrel_ticks=2 warm=true workshop_match_ticks=2 workshop_stored_at_refinery_finish=24 refinery_su=475136 refinery_heat_cycle_ticks=1 refinery_heat=solar_hearth workshop_su=10272 charcoal_consumed=0 burn_start=999 burn_left=398 burn_spent=601
+Running test batch 'wash_house:0' (9 tests)...
+ASSAY_MIXED hopper=false rpm=256 piles=3Fe+4Cu copper_tick=1 solar32_drawer=6+8 t=5 tower_at_drawer=9+12 barrel=9+12 t=3 charcoal_ticks=525 water_mB=1000 sale_lots=0/2
+ASSAY_MIXED hopper=true rpm=256 piles=3Fe+4Cu copper_tick=1 solar32_drawer=6+8 t=5 tower_at_drawer=0+0 barrel=9+12 t=59 charcoal_ticks=567 water_mB=1000 sale_lots=0/2
+All 75 required tests passed :)
+BUILD SUCCESSFUL in 2m 33s
