@@ -337,6 +337,10 @@ public final class DepartureGameTests {
                 back = true;
                 log("first-map " + before + " " + stock + work(chunk));
                 rebind(chunk);
+            } else if (back && chunk.getBlockEntities().get(at) != home) {
+                // A transient FULL chunk can unload again before the player's ticking area is ready.
+                log("replacement-map " + before + " " + stock + work(chunk));
+                rebind(chunk);
             }
             if (back && !loadedAgain && level.getChunkSource().isPositionTicking(site.toLong())
                     && level.isPositionEntityTicking(at)) {
