@@ -377,6 +377,10 @@ public final class CoordinatorScreen extends StationInventoryScreen<CoordinatorM
         line(g, minutes + " min · " + (minutes * 1200) + " ticks at 20 TPS", 8, 55, 196, StationUi.MUTED);
         boolean active = d.getBoolean("Sending"), building = d.getBoolean("Paving");
         boolean once = d.getBoolean("PreferPort");
+        // Only explain a live offer to its owner. A changed route must keep its warning.
+        boolean waiting = once && d.contains("Choice") && !d.getBoolean("Changed");
+        boolean inTransit = d.getBoolean("SingleTrip");
+        boolean portRead = d.contains("AtPort") && !once && !active;
         String next = once ? d.getBoolean("Changed") ? "Trip changed · check pickup" : "Port once · path waits for 4"
                 : building && active ? "Race · Deliver repeats"
                 : active ? "Port first · Deliver repeats" : !building ? "No active pick"
@@ -392,6 +396,7 @@ public final class CoordinatorScreen extends StationInventoryScreen<CoordinatorM
             d.contains("Path") ? path : d.getString("Status"),
             d.contains("Port") ? port : "Check Crew for worker details",
             once || d.contains("Pave") ? "Live · " + next
+                    : inTransit ? "Paid counts production only"
                     : d.contains("Path") ? "Compare at four open pavers" : "One local order only"
         };
         for (int i = 0; i < rows.length; i++) {
@@ -402,12 +407,13 @@ public final class CoordinatorScreen extends StationInventoryScreen<CoordinatorM
                 case 0 -> rows[i] + ". On hand includes protected stock and " + d.getLong("Other")
                         + " with other components. The target counts all variants.";
                 case 1 -> rows[i] + ". Reserve floor " + d.getInt("Floor")
-                        + ". Free is matching stock above it. Paid is pending by type across workers. It belongs to no particular destination.";
+                        + ". Free is matching stock above it. Paid counts pending production by item type. Cargo is counted separately.";
                 case 2 -> d.getBoolean("Paused") && building
                         ? "Pausing cancels an unpaid send. The builder can still craft with stone and pave. Brake the builder to stop it."
                         : rows[i] + ". " + d.getString("Status") + ". Short excludes paid stock.";
-                case 3 -> rows[i] + " " + d.getString("Where") + ". A builder needs you within 128 blocks. Placed blocks and inspection are separate.";
-                case 4 -> rows[i] + " " + d.getString("Receiver") + ". Port stock is what is there now. Deliver repeats while enabled and can take up to 16.";
+                case 3 -> rows[i] + " " + d.getString("Where") + ". Stay less than 128 blocks from the plan anchor for paving. Placed blocks and inspection are separate.";
+                case 4 -> inTransit ? rows[i] + ". Cargo is on the courier. Only the port can show how many are there now."
+                        : rows[i] + " " + d.getString("Receiver") + ". Deliver repeats while enabled and can take up to 16.";
                 default -> rows[i] + ". One batch of four plain bricks. Other workers can still take stock. Existing cargo stays with its worker.";
             };
         }
@@ -425,19 +431,30 @@ public final class CoordinatorScreen extends StationInventoryScreen<CoordinatorM
                         + " Preview only. Wait for carried stock to settle first.";
         } else if (once) {
             line(g, "No hold · recheck at pickup", 8, 151, 195, StationUi.MUTED);
-        } else if (d.getBoolean("SingleTrip")) {
-            StationUi.status(g, font, Component.literal("Deliver stays off. Recall at the courier to bring cargo back."), 8, 147, 196, 3, StationUi.MUTED);
+        } else if (inTransit) {
+            StationUi.status(g, font, Component.literal("Stay in this dimension for delivery. Lost access can send cargo back. Repeat off · Recall at the courier."), 8, 147, 196, 4, StationUi.MUTED);
         } else {
             StationUi.status(g, font, Component.literal(d.contains("Fits")
                     ? "Make room for all four. Stop Deliver before pickup to protect the path."
                     : d.getBoolean("Paving") && d.getInt("Pavers") < 4
-                    ? "Keep the path loaded and stay within 128 blocks while building."
+                    ? "Keep the path loaded and stay less than 128 blocks from the plan."
+                    : portRead && d.getLong("AtPort") >= 4
+                    ? "Check the path before resupplying. Short is for your Keep target. Work can resume as you return."
                     : d.contains("Path") ? "Check the path and receiver above. Hover for details."
                     : "For the comparison, keep Stone Bricks in stock and leave four pavers open."), 8, 147, 196, 3, StationUi.MUTED);
         }
-        line(g, "Away · unknown output, no ETA", 8, 189, 196, StationUi.INK);
-        if (x >= 6 && x < 206 && (y >= 35 && y < 65 || y >= 185 && y < 198))
-            tripTip = "All three trips use this same demand. Workers need loaded chunks. Building also needs you nearby. No offline production is assumed.";
+        String footer = waiting ? "Pickup · stay <128 blocks from plan"
+                : inTransit ? "Check the port after docking"
+                : portRead ? "Port stock now · arrival time unknown"
+                : "Away · unknown output, no ETA";
+        line(g, footer, 8, 189, 196, StationUi.INK);
+        if (x >= 6 && x < 206 && (y >= 35 && y < 65 || y >= 185 && y < 198)) {
+            if (y >= 185 && waiting)
+                tripTip = "Stay less than 128 blocks from the plan anchor until you see OUTBOUND with cargo 4. Paid means production. Pickup does not guarantee arrival.";
+            else if (y >= 185 && (portRead || inTransit))
+                tripTip = "Check the port before sending again. Work can resume as you return. Current stock cannot tell you when or why it changed.";
+            else tripTip = "All three trips use this same demand. Workers need loaded chunks. Building also needs you nearby. No offline production is assumed.";
+        }
     }
 
     private void tip(GuiGraphics g,String value,int x,int y) {
