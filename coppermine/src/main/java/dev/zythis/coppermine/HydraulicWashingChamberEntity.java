@@ -71,13 +71,19 @@ public final class HydraulicWashingChamberEntity extends FanModuleEntity {
         return true;
     }
 
+    // Downward automation cannot take sorted stock, even when stopped. A player
+    // can still recover the same saved head using an empty hand.
+    private boolean reserved() {
+        return !discharge.isEmpty() && AssayRecovery.holds(this, WorkshopSpecialists.assayLot(this), discharge.peekFirst());
+    }
+
     private final class Port implements IItemHandler {
         final boolean inlet;
         Port(boolean inlet){this.inlet=inlet;}
         public int getSlots(){return 1;}
-        public ItemStack getStackInSlot(int i){return i!=0||!current()?ItemStack.EMPTY:inlet?intake.copy():discharge.isEmpty()?ItemStack.EMPTY:discharge.getFirst().copy();}
+        public ItemStack getStackInSlot(int i){return i!=0||!current()?ItemStack.EMPTY:inlet?intake.copy():discharge.isEmpty()||reserved()?ItemStack.EMPTY:discharge.getFirst().copy();}
         public ItemStack insertItem(int i,ItemStack s,boolean simulate){return inlet&&i==0?enter(s,simulate):s;}
-        public ItemStack extractItem(int i,int n,boolean simulate){return !inlet&&i==0?take(n,simulate):ItemStack.EMPTY;}
+        public ItemStack extractItem(int i,int n,boolean simulate){return !inlet&&i==0&&current()&&!reserved()?take(n,simulate):ItemStack.EMPTY;}
         public int getSlotLimit(int i){return i==0?64:0;}
         public boolean isItemValid(int i,ItemStack s){return inlet&&i==0&&current()&&acceptsManual(s);}
     }
@@ -98,6 +104,10 @@ public final class HydraulicWashingChamberEntity extends FanModuleEntity {
     private static String describe(ItemStack s){return s.isEmpty()?"empty":s.getCount()+" × "+s.getHoverName().getString();}
     @Override public void tick(){
         super.tick();if(level==null||level.isClientSide)return;
+        if (!discharge.isEmpty() && AssayRecovery.collect(this, WorkshopSpecialists.assayLot(this), discharge)) {
+            inventoryChanged();
+            if (!current()) return;
+        }
         // A blocked discharge holds the actual finished products and prevents starting another lot.
         if(!workingDrive() || !discharge.isEmpty() || (batch.isEmpty()&&intake.isEmpty())){setActive(false);return;}
         if(batch.isEmpty()){

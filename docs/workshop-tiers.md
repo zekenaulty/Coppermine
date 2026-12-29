@@ -160,6 +160,8 @@ Both grow down the same vertical line at **right 1, depth 6**. The wash house bu
 - **Lower half.** Place a downward charge hopper at height 4, Integrated Kiln at 3, downward output hopper at 2 and metal barrel at 1. At IV in a blast house, feed Washed Iron Grain into the charge hopper.
 - **Fuel and collection.** This arrangement also serves both mill towers. One block right of the kiln, point a hopper left into its side and put a charcoal barrel on top. Set the kiln to intake above, fuel on that side and output below. Use **Auto** or fuel heat. At V, feed the washer and let the grains travel to the kiln. Collect nuggets from the bottom barrel.
 
+**Assay Works.** To sort sand and gravel, stand in the street facing the door. Place two ordinary barrels with lids up beside the washing chamber. Put one behind at `(1,5,7)` for flint and clay and one on the right at `(2,5,6)` for iron nuggets and tin or gold fines. Rewash the fines. Leave the front clear to reach the chamber. Either barrel enables sorting. If a destination is missing or full, or the drive stops, take the waiting goods by hand or restore the line. For maximum speed, feed the chamber directly. The original top hopper can limit the whole line. See [recovery and feeder measurements](evidence/wash-house-784/README.md).
+
 ### Press, mixer and saw crews
 
 Build a Project Table at `(0,1,6)`. Face the first worker toward it from `(0,1,7)` with its drive at `(0,1,8)`. At V, put the second worker at `(-1,1,6)` facing right into the same table. Its drive goes at `(-2,1,6)`. Supply the table's drawer, leave output space and give each worker a fresh order after **Test**. Drag a target from JEI onto the worker and use the arrows to pick the recipe.

@@ -32,6 +32,7 @@ final class WorkshopInstructions {
         if (family == VillageBlueprint.PRESS_HOUSE && plan.stage() >= 3)
             add(out, "Choose Clockmaker to build a side bench for the first Precision Mechanism. The Assembly Golem needs one for its arm.");
         if (plan.stage() == 5) add(out, benefit(family));
+        if (family == VillageBlueprint.WASH_HOUSE && plan.stage() == 5) catches(out);
         if (family == VillageBlueprint.BLAST_HOUSE)
             add(out, "Keep the Sealed Blast Grate, hood and stone stop in place. Never pour lava.");
         if (family == VillageBlueprint.BLAST_HOUSE && plan.stage() >= 4)
@@ -77,6 +78,7 @@ final class WorkshopInstructions {
                     add(out, "Power the kiln with redstone to pause firing. Lock the hopper separately to stop feed. A broken guard or stopped fan holds the kiln cold.");
                     add(out, "Load washed grains in nines into the charge hopper. A stack of 63 makes 7 ingots. Loose remainders make nuggets.");
                 }
+                if (family == VillageBlueprint.WASH_HOUSE) catches(out);
                 if (family == VillageBlueprint.MILL_HOUSE)
                     add(out, "Keep the upper mill running and the Precision Chute filtered to this line's fines.");
                 add(out, "Fill the chamber with water. Feed fines or packed piles from above. Collect byproducts from the hopper.");
@@ -85,6 +87,11 @@ final class WorkshopInstructions {
             }
         }
         return out;
+    }
+
+    private static void catches(ListTag out) {
+        add(out, "For gravel or sand, fit two barrels lid up beside the chamber. Flint and clay go behind it. Iron nuggets and tin or gold fines go to its right.");
+        add(out, "Wash the recovered fines again. If either barrel fills, clear it or take the waiting goods from the chamber by hand.");
     }
 
     static String benefit(VillageBlueprint family) {

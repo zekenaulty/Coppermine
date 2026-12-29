@@ -78,9 +78,10 @@ final class AssayRecovery {
         if (slot < 0 || !WorkshopSpecialists.active(washer)) return false;
         int stored = bin.getItem(slot).getCount();
         int moved = Math.min(head.getCount(), bin.getMaxStackSize(head) - stored);
-        bin.setItem(slot, head.copyWithCount(stored + moved));
+        var payment = head.copyWithCount(stored + moved);
         head.shrink(moved);
         if (head.isEmpty()) discharge.removeFirst();
+        bin.setItem(slot, payment);
         bin.setChanged();
         return true;
     }

@@ -76,7 +76,7 @@ bash ./gradlew --offline --project-cache-dir .gradle/copper-tests -Pcoppermine -
 | `5a3898a2abc4bae53daec9d1e4a417662638810e` plus family | Append `,assayworksrecoveryagainstfulldrive` | 7 new + 4 existing |
 | `eff03f5ecb1f44292f5354c9b4516637262e3908` plus family and outlet adapter | Above, including the two outlet tests | 9 new + 3 existing |
 
-**Dispatch integration.** Use the indexed `WorkshopSpecialists.assayLot` even without power. In the server washer tick collect one retained head before the blocked-discharge return and dirty the inventory only on a move. In the down port guard peek, simulated extraction and actual extraction. Leave hand pickup alone. [Exact scratch wiring](assay-overlay.patch) is a replay aid. For a disposable copy of eff03f5e with the family files installed, the following gives the tested sources. The actual isolated run used an alternate Gradle source directory for that washer and the two tests, leaving the retained files intact.
+**Original overlay on [the pinned family return](https://github.com/zekenaulty/Coppermine/commit/0dfd3a1bdf4639b084e05c52b06d25a230a3692d).** Use the indexed `WorkshopSpecialists.assayLot` even without power. In the server washer tick collect one retained head before the blocked-discharge return and dirty the inventory only on a move. In the down port guard peek, simulated extraction and actual extraction. Leave hand pickup alone. [Exact scratch wiring](assay-overlay.patch) is a replay aid. For a disposable copy of eff03f5e with the family files installed, the following gives the tested sources. The actual isolated run used an alternate Gradle source directory for that washer and the two tests, leaving the retained files intact.
 
 ```bash
 git apply docs/evidence/wash-house-784/assay-overlay.patch
@@ -85,4 +85,4 @@ sha256sum coppermine/src/main/java/dev/zythis/coppermine/HydraulicWashingChamber
 # fd60ab0288ea7290467a5c2c2d3dfdfc48dcdf4e847291858d6d3e5e11b05c87
 ```
 
-For the integrated PR move [the two outlet checks](AssayOutletGameTests.java) into the test source tree, register **wash_house +9** centrally, reconcile the guide and rerun on the actual integrated SHA. Full CI, new fitting, multiplayer, player reach on the ladder and sustained export remain outside this measurement. The hopper result is the reason to keep the port and whole-line claims separate.
+The integrated suite includes [the two outlet checks](../../../coppermine/src/testmod/java/dev/zythis/coppermine/AssayOutletGameTests.java) in the nine wash-house tests. The integrated code removes the paid quantity from the chamber before notifying barrel neighbors. The [new fitting](../../workshop-tiers.md#fit-the-next-pair) is an alternative to the ordinary recipes used in this comparison. Full CI, new fitting, multiplayer, player reach on the ladder and sustained export remain outside this measurement. The hopper result is the reason to keep the port and whole-line claims separate.
