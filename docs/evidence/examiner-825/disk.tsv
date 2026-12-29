@@ -1,0 +1,7 @@
+scene	UTC	firstTick	lastTick	savedLastUpdate	stone	homeBricks	stacks	preference	phase	cargo	portBricks	cells	DU	paidPending	workLeft	free	accounted
+F-middle	21:18:45.069	15302	15302	14956	8	64	1	1	DOCKED	0	0	____	24000	0	0.0	0	72
+F-remote	21:19:00.848	15619	15619	14956	8	64	1	1	DOCKED	0	0	____	24000	0	0.0	0	72
+N-middle	21:22:45.069	12070	12070	11949	0	64	1	0	DOCKED	0	4	BBBB	23762	0	0.0	0	72
+N-remote	21:23:01.167	12391	12392	12360	0	64	1	0	DOCKED	0	4	BBBB	23762	0	0.0	0	72
+P-middle	21:26:44.635	12193	12194	11897	0	64	1	0	OUTBOUND	4	0	____	23998	4	1789.44	0	72
+P-remote	21:27:01.391	12529	12529	11897	0	64	1	0	OUTBOUND	4	0	____	23998	4	1789.44	0	72

@@ -1,0 +1,32 @@
+HIGH_CARGO tick=58 dt=-1 ms=503 outside template: [-614263, -864689] level=- resident=- block=false entity=false forced=false
+HIGH_CARGO tick=58 dt=-1 ms=702 LOAD #1
+HIGH_CARGO tick=156 dt=0 ms=149 choose Trip onHand=64 paid=0 free=0 prefer=true path=4 pavers left · assigned port=0 here · Deliver off reason=Add 4 free stone
+HIGH_CARGO tick=156 dt=0 ms=190 funded level=31 resident=ENTITY_TICKING block=true entity=true forced=false Stock[raw=8, home=64, floor=64, free=0, pending=0, cargo=0, there=0, cells=...., prefer=true, phase=DOCKED, charge=24000]
+HIGH_CARGO tick=157 dt=1 ms=219 source level=31 resident=ENTITY_TICKING block=true entity=true forced=false Stock[raw=4, home=64, floor=64, free=0, pending=4, cargo=0, there=0, cells=...., prefer=true, phase=DOCKED, charge=24000] work/1000=0
+HIGH_CARGO tick=157 dt=1 ms=222 stock Stock[raw=4, home=64, floor=64, free=0, pending=4, cargo=0, there=0, cells=...., prefer=true, phase=DOCKED, charge=24000] work/1000=0
+HIGH_CARGO tick=165 dt=9 ms=367 stock Stock[raw=4, home=68, floor=64, free=4, pending=0, cargo=0, there=0, cells=...., prefer=true, phase=DOCKED, charge=24000] work/1000=0
+HIGH_CARGO tick=170 dt=14 ms=596 stock Stock[raw=4, home=64, floor=64, free=0, pending=0, cargo=4, there=0, cells=...., prefer=false, phase=OUTBOUND, charge=24000] work/1000=0
+HIGH_CARGO tick=170 dt=14 ms=599 at-cut Trip onHand=64 paid=0 free=0 prefer=false path=4 pavers left · assigned port=Once · OUTBOUND · cargo 4 reason=Expected 4 stone → 4 bricks
+HIGH_CARGO tick=170 dt=14 ms=601 cut level=31 resident=ENTITY_TICKING block=true entity=true forced=false Stock[raw=4, home=64, floor=64, free=0, pending=0, cargo=4, there=0, cells=...., prefer=false, phase=OUTBOUND, charge=24000] work/1000=0
+HIGH_CARGO tick=170 dt=14 ms=602 away distance=160
+HIGH_CARGO tick=176 dt=20 ms=674 stock Stock[raw=0, home=64, floor=64, free=0, pending=4, cargo=4, there=0, cells=...., prefer=false, phase=OUTBOUND, charge=23988] work/1000=0
+HIGH_CARGO tick=184 dt=28 ms=712 stock Stock[raw=0, home=68, floor=64, free=4, pending=0, cargo=4, there=0, cells=...., prefer=false, phase=OUTBOUND, charge=23972] work/1000=0
+HIGH_CARGO tick=251 dt=95 ms=1226 stock Stock[raw=0, home=68, floor=64, free=4, pending=0, cargo=0, there=4, cells=...., prefer=false, phase=RETURNING, charge=23838] work/1000=0
+HIGH_CARGO tick=251 dt=95 ms=1230 receipt walkers=1 phase=RETURNING
+HIGH_CARGO tick=289 dt=133 ms=1365 stock Stock[raw=0, home=68, floor=64, free=4, pending=0, cargo=0, there=4, cells=...., prefer=false, phase=DOCKED, charge=23762] work/1000=0
+HIGH_CARGO tick=370 dt=214 ms=1503 mid level=31 resident=ENTITY_TICKING block=true entity=true forced=false Stock[raw=0, home=68, floor=64, free=4, pending=0, cargo=0, there=4, cells=...., prefer=false, phase=DOCKED, charge=23762] work/1000=0 builder=Construction · return to the site
+HIGH_CARGO tick=570 dt=414 ms=1779 away-end level=31 resident=ENTITY_TICKING block=true entity=true forced=false Stock[raw=0, home=68, floor=64, free=4, pending=0, cargo=0, there=4, cells=...., prefer=false, phase=DOCKED, charge=23762] work/1000=0
+HIGH_CARGO tick=570 dt=414 ms=1780 return-move level=31 resident=ENTITY_TICKING block=true entity=true forced=false Stock[raw=0, home=68, floor=64, free=4, pending=0, cargo=0, there=4, cells=...., prefer=false, phase=DOCKED, charge=23762] work/1000=0
+HIGH_CARGO tick=570 dt=414 ms=1781 first-map level=31 resident=ENTITY_TICKING block=true entity=true forced=false Stock[raw=0, home=68, floor=64, free=4, pending=0, cargo=0, there=4, cells=...., prefer=false, phase=DOCKED, charge=23762] work/1000=0
+HIGH_CARGO tick=570 dt=414 ms=1781 rebound newTable=false status=Construction · return to the site
+HIGH_CARGO tick=570 dt=414 ms=1782 first-both-ticking Stock[raw=0, home=68, floor=64, free=4, pending=0, cargo=0, there=4, cells=...., prefer=false, phase=DOCKED, charge=23762] work/1000=0
+HIGH_CARGO tick=570 dt=414 ms=1784 first-both-ticking Trip onHand=68 paid=0 free=4 prefer=false path=4 pavers left · assigned port=4 here · Deliver off reason=Ready · four free
+HIGH_CARGO tick=580 dt=424 ms=1804 stock Stock[raw=0, home=67, floor=64, free=3, pending=0, cargo=0, there=4, cells=...X, prefer=false, phase=DOCKED, charge=23762] work/1000=0
+HIGH_CARGO tick=590 dt=434 ms=2019 stock Stock[raw=0, home=66, floor=64, free=2, pending=0, cargo=0, there=4, cells=..XX, prefer=false, phase=DOCKED, charge=23762] work/1000=0
+HIGH_CARGO tick=600 dt=444 ms=2033 stock Stock[raw=0, home=65, floor=64, free=1, pending=0, cargo=0, there=4, cells=.XXX, prefer=false, phase=DOCKED, charge=23762] work/1000=0
+HIGH_CARGO tick=610 dt=454 ms=2062 stock Stock[raw=0, home=64, floor=64, free=0, pending=0, cargo=0, there=4, cells=XXXX, prefer=false, phase=DOCKED, charge=23762] work/1000=0
+HIGH_CARGO tick=695 dt=539 ms=2219 settled Trip onHand=64 paid=0 free=0 prefer=false path=Anchor a personal Footpath lanterns plan port=4 here · Deliver off reason=Add 4 free stone
+HIGH_CARGO tick=695 dt=539 ms=2226 end Stock[raw=0, home=64, floor=64, free=0, pending=0, cargo=0, there=4, cells=XXXX, prefer=false, phase=DOCKED, charge=23762] loads=1 unloads=0 absentSamples=0 checks=539 pickups=1
+Running test batch 'departure_825:0' (1 tests)...
+All 1 required tests passed :)
+BUILD SUCCESSFUL in 54s

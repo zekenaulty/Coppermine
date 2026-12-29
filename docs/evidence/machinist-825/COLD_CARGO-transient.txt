@@ -1,0 +1,35 @@
+Running test batch 'departure_825:0' (1 tests)...
+COLD_CARGO tick=61 dt=-1 ms=434 outside template: [92235, -590183] level=- resident=- block=false entity=false forced=false
+COLD_CARGO tick=61 dt=-1 ms=633 LOAD #1
+COLD_CARGO tick=158 dt=0 ms=34 choose Trip onHand=64 paid=0 free=0 prefer=true path=4 pavers left · assigned port=0 here · Deliver off reason=Add 4 free stone
+COLD_CARGO tick=158 dt=0 ms=55 funded level=31 resident=ENTITY_TICKING block=true entity=true forced=false Stock[raw=8, home=64, floor=64, free=0, pending=0, cargo=0, there=0, cells=...., prefer=true, phase=DOCKED, charge=24000]
+COLD_CARGO tick=158 dt=0 ms=56 source level=31 resident=ENTITY_TICKING block=true entity=true forced=false Stock[raw=8, home=64, floor=64, free=0, pending=0, cargo=0, there=0, cells=...., prefer=true, phase=DOCKED, charge=24000] work/1000=0
+COLD_CARGO tick=158 dt=0 ms=58 stock Stock[raw=8, home=64, floor=64, free=0, pending=0, cargo=0, there=0, cells=...., prefer=true, phase=DOCKED, charge=24000] work/1000=0
+COLD_CARGO tick=159 dt=1 ms=71 stock Stock[raw=4, home=64, floor=64, free=0, pending=4, cargo=0, there=0, cells=...., prefer=true, phase=DOCKED, charge=24000] work/1000=0
+COLD_CARGO tick=167 dt=9 ms=116 stock Stock[raw=4, home=68, floor=64, free=4, pending=0, cargo=0, there=0, cells=...., prefer=true, phase=DOCKED, charge=24000] work/1000=0
+COLD_CARGO tick=170 dt=12 ms=153 stock Stock[raw=4, home=64, floor=64, free=0, pending=0, cargo=4, there=0, cells=...., prefer=false, phase=OUTBOUND, charge=24000] work/1000=0
+COLD_CARGO tick=170 dt=12 ms=155 at-cut Trip onHand=64 paid=0 free=0 prefer=false path=4 pavers left · assigned port=Once · OUTBOUND · cargo 4 reason=Expected 4 stone → 4 bricks
+COLD_CARGO tick=170 dt=12 ms=156 cut level=31 resident=ENTITY_TICKING block=true entity=true forced=false Stock[raw=4, home=64, floor=64, free=0, pending=0, cargo=4, there=0, cells=...., prefer=false, phase=OUTBOUND, charge=24000] work/1000=0
+COLD_CARGO tick=170 dt=12 ms=157 away distance=647
+COLD_CARGO tick=171 dt=13 ms=182 source level=31 resident=ENTITY_TICKING block=false entity=false forced=false Stock[raw=4, home=64, floor=64, free=0, pending=0, cargo=4, there=0, cells=...., prefer=false, phase=OUTBOUND, charge=24000] work/1000=0
+COLD_CARGO tick=174 dt=16 ms=334 source level=45 resident=- block=false entity=false forced=false null
+COLD_CARGO tick=192 dt=34 ms=584 UNLOAD #1 map=Stock[raw=4, home=64, floor=64, free=0, pending=0, cargo=4, there=0, cells=...., prefer=false, phase=OUTBOUND, charge=24000] work/1000=0
+COLD_CARGO tick=193 dt=35 ms=1038 source level=- resident=- block=false entity=false forced=false null
+COLD_CARGO tick=570 dt=412 ms=1642 away-end level=- resident=- block=false entity=false forced=false null
+COLD_CARGO tick=570 dt=412 ms=1717 LOAD #2 map=Stock[raw=4, home=64, floor=64, free=0, pending=0, cargo=4, there=0, cells=...., prefer=false, phase=OUTBOUND, charge=24000] work/1000=0
+COLD_CARGO tick=570 dt=412 ms=1718 return-move level=33 resident=FULL block=false entity=false forced=false Stock[raw=4, home=64, floor=64, free=0, pending=0, cargo=4, there=0, cells=...., prefer=false, phase=OUTBOUND, charge=24000] work/1000=0
+COLD_CARGO tick=570 dt=412 ms=1719 source level=33 resident=FULL block=false entity=false forced=false Stock[raw=4, home=64, floor=64, free=0, pending=0, cargo=4, there=0, cells=...., prefer=false, phase=OUTBOUND, charge=24000] work/1000=0
+COLD_CARGO tick=570 dt=412 ms=1720 first-map level=33 resident=FULL block=false entity=false forced=false Stock[raw=4, home=64, floor=64, free=0, pending=0, cargo=4, there=0, cells=...., prefer=false, phase=OUTBOUND, charge=24000] work/1000=0
+COLD_CARGO tick=570 dt=412 ms=1720 rebound newTable=true status=Construction · 4 left · existing order for Stone Bricks · Supply Stone
+COLD_CARGO tick=572 dt=414 ms=1755 UNLOAD #2 map=Stock[raw=4, home=64, floor=64, free=0, pending=0, cargo=4, there=0, cells=...., prefer=false, phase=OUTBOUND, charge=24000] work/1000=0
+COLD_CARGO tick=572 dt=414 ms=1759 source level=45 resident=- block=false entity=false forced=false null
+COLD_CARGO tick=573 dt=415 ms=1855 source level=31 resident=- block=false entity=false forced=false null
+COLD_CARGO tick=585 dt=427 ms=1994 LOAD #3 map=Stock[raw=4, home=64, floor=64, free=0, pending=0, cargo=4, there=0, cells=...., prefer=false, phase=OUTBOUND, charge=24000] work/1000=0
+COLD_CARGO tick=586 dt=428 ms=1997 source level=31 resident=ENTITY_TICKING block=false entity=false forced=false Stock[raw=4, home=64, floor=64, free=0, pending=0, cargo=4, there=0, cells=...., prefer=false, phase=OUTBOUND, charge=24000] work/1000=0
+COLD_CARGO tick=599 dt=441 ms=2016 source level=31 resident=ENTITY_TICKING block=true entity=false forced=false Stock[raw=4, home=64, floor=64, free=0, pending=0, cargo=4, there=0, cells=...., prefer=false, phase=OUTBOUND, charge=24000] work/1000=0
+COLD_CARGO tick=631 dt=473 ms=2077 source level=31 resident=ENTITY_TICKING block=true entity=true forced=false Stock[raw=4, home=64, floor=64, free=0, pending=0, cargo=4, there=0, cells=...., prefer=false, phase=OUTBOUND, charge=24000] work/1000=0
+COLD_CARGO tick=631 dt=473 ms=2078 first-both-ticking Stock[raw=4, home=64, floor=64, free=0, pending=0, cargo=4, there=0, cells=...., prefer=false, phase=OUTBOUND, charge=24000] work/1000=0
+departurebeforepickup failed at 1475121, -60, -9442922! open Trip
+1 required tests failed :(
+COLD_CARGO tick=631 dt=473 ms=3857 UNLOAD #3 map=Stock[raw=4, home=64, floor=64, free=0, pending=0, cargo=4, there=0, cells=...., prefer=false, phase=OUTBOUND, charge=24000] work/1000=0
+BUILD FAILED in 1m 3s

@@ -1,0 +1,9 @@
+report	stopTick	cx	cz	listedChunks	matchingRows	level	inMemory	fullStatus	tickingReady	entityTickingReady	ticket	tickingTicket	tickingLevel	entityVisibility
+F-near	14034	0	0	1369	1	31	true	ENTITY_TICKING	done	done	player	player	26	TICKING/LOADED
+F-near	14034	0	1	1369	1	31	true	ENTITY_TICKING	done	done	player	no_ticket	27	-
+F-away	15330	0	0	1369	0	-	-	-	-	-	-	-	-	-
+F-away	15330	92	-22	1369	1	31	true	ENTITY_TICKING	done	done	player	player	26	TICKING/LOADED
+N-away	12096	0	0	1369	1	31	true	ENTITY_TICKING	done	done	player	no_ticket	27	-
+N-away	12096	0	1	1369	1	31	true	ENTITY_TICKING	done	done	player	player	26	TICKING/LOADED
+P-away	12218	0	0	1369	0	-	-	-	-	-	-	-	-	-
+P-away	12218	92	-22	1369	1	31	true	ENTITY_TICKING	done	done	player	player	26	TICKING/LOADED

@@ -1,0 +1,33 @@
+NEAR tick=26 dt=-1 ms=397 outside template: [-285826, 277179] level=- resident=- block=false entity=false forced=false
+NEAR tick=26 dt=-1 ms=606 LOAD #1
+NEAR tick=133 dt=0 ms=35 choose Trip onHand=64 paid=0 free=0 prefer=true path=4 pavers left · assigned port=0 here · Deliver off reason=Add 4 free stone
+NEAR tick=133 dt=0 ms=49 funded level=31 resident=ENTITY_TICKING block=true entity=true forced=false Stock[raw=8, home=64, floor=64, free=0, pending=0, cargo=0, there=0, cells=...., prefer=true, phase=DOCKED, charge=24000]
+NEAR tick=133 dt=0 ms=50 source level=31 resident=ENTITY_TICKING block=true entity=true forced=false Stock[raw=8, home=64, floor=64, free=0, pending=0, cargo=0, there=0, cells=...., prefer=true, phase=DOCKED, charge=24000] work/1000=0
+NEAR tick=133 dt=0 ms=51 stock Stock[raw=8, home=64, floor=64, free=0, pending=0, cargo=0, there=0, cells=...., prefer=true, phase=DOCKED, charge=24000] work/1000=0
+NEAR tick=134 dt=1 ms=63 stock Stock[raw=4, home=64, floor=64, free=0, pending=4, cargo=0, there=0, cells=...., prefer=true, phase=DOCKED, charge=24000] work/1000=0
+NEAR tick=134 dt=1 ms=66 at-cut Trip onHand=64 paid=4 free=0 prefer=true path=4 pavers left · assigned port=0 here · Deliver off reason=Paid · if plain stock arrives
+NEAR tick=134 dt=1 ms=66 cut level=31 resident=ENTITY_TICKING block=true entity=true forced=false Stock[raw=4, home=64, floor=64, free=0, pending=4, cargo=0, there=0, cells=...., prefer=true, phase=DOCKED, charge=24000] work/1000=0
+NEAR tick=134 dt=1 ms=67 away distance=11
+NEAR tick=142 dt=9 ms=113 stock Stock[raw=4, home=68, floor=64, free=4, pending=0, cargo=0, there=0, cells=...., prefer=true, phase=DOCKED, charge=24000] work/1000=0
+NEAR tick=150 dt=17 ms=156 stock Stock[raw=4, home=64, floor=64, free=0, pending=0, cargo=4, there=0, cells=...., prefer=false, phase=OUTBOUND, charge=24000] work/1000=0
+NEAR tick=153 dt=20 ms=190 stock Stock[raw=0, home=64, floor=64, free=0, pending=4, cargo=4, there=0, cells=...., prefer=false, phase=OUTBOUND, charge=23994] work/1000=0
+NEAR tick=161 dt=28 ms=213 stock Stock[raw=0, home=68, floor=64, free=4, pending=0, cargo=4, there=0, cells=...., prefer=false, phase=OUTBOUND, charge=23978] work/1000=0
+NEAR tick=170 dt=37 ms=251 stock Stock[raw=0, home=67, floor=64, free=3, pending=0, cargo=4, there=0, cells=...X, prefer=false, phase=OUTBOUND, charge=23960] work/1000=0
+NEAR tick=180 dt=47 ms=283 stock Stock[raw=0, home=66, floor=64, free=2, pending=0, cargo=4, there=0, cells=..XX, prefer=false, phase=OUTBOUND, charge=23940] work/1000=0
+NEAR tick=190 dt=57 ms=485 stock Stock[raw=0, home=65, floor=64, free=1, pending=0, cargo=4, there=0, cells=.XXX, prefer=false, phase=OUTBOUND, charge=23920] work/1000=0
+NEAR tick=200 dt=67 ms=568 stock Stock[raw=0, home=64, floor=64, free=0, pending=0, cargo=4, there=0, cells=XXXX, prefer=false, phase=OUTBOUND, charge=23900] work/1000=0
+NEAR tick=231 dt=98 ms=684 stock Stock[raw=0, home=64, floor=64, free=0, pending=0, cargo=0, there=4, cells=XXXX, prefer=false, phase=RETURNING, charge=23838] work/1000=0
+NEAR tick=231 dt=98 ms=684 receipt walkers=1 phase=RETURNING
+NEAR tick=269 dt=136 ms=827 stock Stock[raw=0, home=64, floor=64, free=0, pending=0, cargo=0, there=4, cells=XXXX, prefer=false, phase=DOCKED, charge=23762] work/1000=0
+NEAR tick=334 dt=201 ms=947 mid level=31 resident=ENTITY_TICKING block=true entity=true forced=false Stock[raw=0, home=64, floor=64, free=0, pending=0, cargo=0, there=4, cells=XXXX, prefer=false, phase=DOCKED, charge=23762] work/1000=0 builder=Supply 4 × Stone to workshop stock
+NEAR tick=534 dt=401 ms=1236 away-end level=31 resident=ENTITY_TICKING block=true entity=true forced=false Stock[raw=0, home=64, floor=64, free=0, pending=0, cargo=0, there=4, cells=XXXX, prefer=false, phase=DOCKED, charge=23762] work/1000=0
+NEAR tick=534 dt=401 ms=1237 return-move level=31 resident=ENTITY_TICKING block=true entity=true forced=false Stock[raw=0, home=64, floor=64, free=0, pending=0, cargo=0, there=4, cells=XXXX, prefer=false, phase=DOCKED, charge=23762] work/1000=0
+NEAR tick=534 dt=401 ms=1237 first-map level=31 resident=ENTITY_TICKING block=true entity=true forced=false Stock[raw=0, home=64, floor=64, free=0, pending=0, cargo=0, there=4, cells=XXXX, prefer=false, phase=DOCKED, charge=23762] work/1000=0
+NEAR tick=534 dt=401 ms=1238 rebound newTable=false status=Supply 4 × Stone to workshop stock
+NEAR tick=534 dt=401 ms=1238 first-both-ticking Stock[raw=0, home=64, floor=64, free=0, pending=0, cargo=0, there=4, cells=XXXX, prefer=false, phase=DOCKED, charge=23762] work/1000=0
+NEAR tick=534 dt=401 ms=1239 first-both-ticking Trip onHand=64 paid=0 free=0 prefer=false path=Anchor a personal Footpath lanterns plan port=4 here · Deliver off reason=Add 4 free stone
+NEAR tick=619 dt=486 ms=1353 settled Trip onHand=64 paid=0 free=0 prefer=false path=Anchor a personal Footpath lanterns plan port=4 here · Deliver off reason=Add 4 free stone
+NEAR tick=619 dt=486 ms=1356 end Stock[raw=0, home=64, floor=64, free=0, pending=0, cargo=0, there=4, cells=XXXX, prefer=false, phase=DOCKED, charge=23762] loads=1 unloads=0 absentSamples=0 checks=487 pickups=1
+Running test batch 'departure_825:0' (1 tests)...
+All 1 required tests passed :)
+BUILD SUCCESSFUL in 1m 23s
