@@ -56,7 +56,7 @@
       "text": [
         "The other clerk’s pencilled amount has run in the rain. Ada drew a shallow pan beside it. There are two little marks on its bottom.",
         "Turn an Encased Fan so its air blows through water. Put one iron fine downstream in the washing air, on a depot or as a dropped item. Keep it from drifting out. Pick up the two washed iron grains together. A whole dry pile in the same stream gives two washed piles. Either washed pile counts for the weighing.",
-        "Smelt the grains in a furnace or Integrated Kiln and collect the output yourself. Count it against the dry receipt. One fine yields two whole grains and each fires to one nugget. For a large shipment, pack nine matching grains and fire the pile into an ingot in one furnace cycle. A powered fan blowing through lava can fire workshop stock without coal. Collect from a furnace, blast furnace or kiln by hand when you need a signed receipt. Both clerks kept an honest book."
+        "Smelt the grains in a furnace or Integrated Kiln and collect the output yourself. Count it against the dry receipt. One fine yields two whole grains and each fires to one nugget. For a large shipment, pack nine matching grains and fire the pile into an ingot in one furnace cycle. A powered fan blowing through a Sealed Blast Grate onto a guarded Depot can fire workshop stock without coal. Collect from a furnace, blast furnace or kiln by hand when you need a signed receipt. Both clerks kept an honest book."
       ],
       "icon": "coppermine:washed_iron_grain", "x": 1, "y": -1.5, "requires": ["assay.dry_receipt"],
       "glance": {"benefit": "Washing gives two nuggets from each iron fine instead of one."},

@@ -153,6 +153,11 @@ public final class Blueprints {
             Copperline.say(player, "This copy has expired. Check your noticeboard or Schematic Table.");
             return false;
         }
+        var family = WorkshopLot.family(ticket);
+        if (family != null && family.needsCoolerWorld(player.level())) {
+            Copperline.say(player, VillageBlueprint.WATER_WARNING);
+            return false;
+        }
         var plan = ConstructionPlan.read(player.level(), ticket);
         if (plan == null) return false;
         for (var cell : plan.oriented(facing)) {
@@ -161,7 +166,7 @@ public final class Blueprints {
                 return false;
             }
         }
-        var lot = WorkshopLot.of(WorkshopLot.family(ticket), ground, facing);
+        var lot = WorkshopLot.of(family, ground, facing);
         if (lot != null) {
             var area = lot.accessible(player, false);
             if (area == null) return false;

@@ -413,10 +413,30 @@ public final class HomeMoveGameTests {
 
     /** #285: undoing a move only asks. One confirmation starts it, for the move it was asked about. */
     @GameTest(template = "test_room", timeoutTicks = 100)
-    public static void undoingAMoveWaitsForAConfirmation(GameTestHelper h) throws Exception {
+    public static void undoingAMoveWaitsForAConfirmation(GameTestHelper h) {
         var server = h.getLevel().getServer();
         var wilds = server.getLevel(WildsContent.WILDS);
         var origin = new BlockPos(52_000, 150, 52_000);
+        // Block access can succeed before saved falling entities are visible. Wait as the command does.
+        var chunks = HomeRelocation.chunks(origin.west(), origin.east());
+        for (var c : chunks) TestChunkHolds.hold(wilds, c.x, c.z);
+        TestChunkHolds.prepareEntityTerrain(wilds, chunks);
+        h.startSequence().thenWaitUntil(() -> {
+            for (var c : chunks) TestChunkHolds.assertEntitiesReady(h, wilds, c);
+        }).thenExecute(() -> {
+            try {
+                confirmUndo(h, wilds, origin);
+            } catch (IOException | com.mojang.brigadier.exceptions.CommandSyntaxException failure) {
+                h.fail("undo confirmation failed: " + failure);
+            } finally {
+                for (var c : chunks) TestChunkHolds.release(wilds, c.x, c.z);
+            }
+        }).thenSucceed();
+    }
+
+    private static void confirmUndo(GameTestHelper h, ServerLevel wilds, BlockPos origin)
+            throws IOException, com.mojang.brigadier.exceptions.CommandSyntaxException {
+        var server = wilds.getServer();
         var player = CopperlineGameTests.actor(wilds, new com.mojang.authlib.GameProfile(UUID.randomUUID(), "undoer"));
         player.setPos(origin.getX() + .5, origin.getY(), origin.getZ() + .5);
         var owner = HubContent.owner(player);
@@ -424,7 +444,6 @@ public final class HomeMoveGameTests {
         var source = player.createCommandSourceStack().withPermission(2);
         String undo = "coppermine rtp home revert", confirm = undo + " confirm";
         h.assertTrue(dispatcher.execute(undo, source) == 0, "there was a move to undo before any move");
-        for (int x = -1; x <= 1; x++) for (int z = -1; z <= 1; z++) wilds.getChunk((origin.getX() >> 4) + x, (origin.getZ() >> 4) + z);
         HubContent.Registry.of(server).register(owner, HubContent.Home.WILDS, origin);
         wilds.setBlockAndUpdate(origin, Blocks.COPPER_BLOCK.defaultBlockState());
         var failure = HomeRelocation.move(wilds, owner, origin, origin.west(), origin.east(), origin.above(10), null);
@@ -441,7 +460,6 @@ public final class HomeMoveGameTests {
             && HomeRelocation.reverting(server, owner), "a confirmed undo did not start");
         // The undo itself stops here, since this player never joined the server. home_move_confirm.py covers a real one.
         Files.delete(file);
-        h.succeed();
     }
 
     private static BlockState joined(ServerLevel level, BlockPos pos, Block block) {

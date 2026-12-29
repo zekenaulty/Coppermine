@@ -8,6 +8,7 @@
     },
     "village/jobs/blast_house.nbt": {
       "mycraft": "08d03e9d7758e57d5c2c5a87e60852f97435d02f3e8606998240f07f4b62d9c1",
+      "sealed": "618acb7f2c2a6542ef78c04add31efa24489da15d2fbfcc0b1a3ea399e6c276c",
       "coppermine": "f5215e5cf7a15b355e3e145faf404a70ee3aadd671be4afc7abc8e9b3306b448"
     },
     "village/jobs/crushing_house.nbt": {
@@ -116,6 +117,9 @@
     },
     "blast_house": {
       "mycraft": "705fb547e8d8dcfc40891c68282f46e70b5e2d6d0f977059ccd8c9b50377f5cc",
+      "sealed": "8ede58649f77c7776035b0b8347ab6719fe4414e186edc48a2d74334597ad886",
+      "request_cells": 4217,
+      "request_materials": 88,
       "coppermine": "e7e0c3989944b2589a90e5fc679f3a44adbc2681ead7cf6a4833b2daca93e2df",
       "request_gzip": "feaa375a144110536aad32dd1aa68481cc6b3b13d875f43e38ae42b70d1c2f7d"
     },
