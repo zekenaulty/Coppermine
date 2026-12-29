@@ -1,0 +1,266 @@
+[
+  {
+    "case": "live",
+    "loads": [
+      [],
+      [
+        "Copper-and-Canvas-16x-0032.zip"
+      ],
+      [],
+      [
+        "Copper-and-Canvas-16x-0032.zip"
+      ],
+      [],
+      [
+        "Copper-and-Canvas-16x-0032.zip"
+      ],
+      []
+    ],
+    "observations": [
+      "apply cycle=1 thread=Render thread state=EMPTY set=0 key=- sets=7",
+      "apply cycle=2 thread=Render thread state=EMPTY set=0 key=- sets=7",
+      "apply cycle=3 thread=Render thread state=EMPTY set=0 key=- sets=7",
+      "apply cycle=4 thread=Render thread state=EMPTY set=0 key=- sets=7",
+      "apply cycle=5 thread=Render thread state=EMPTY set=0 key=- sets=7",
+      "apply cycle=6 thread=Render thread state=EMPTY set=0 key=- sets=7",
+      "apply cycle=7 thread=Render thread state=EMPTY set=0 key=- sets=7"
+    ],
+    "lookup_stacks": 0,
+    "writes_in_replacement": 0,
+    "ponder_frames": 0,
+    "upload_fault": false,
+    "menus": {
+      "live1-options": [
+        768,
+        628,
+        644,
+        360,
+        228
+      ],
+      "live2-options": [
+        768,
+        628,
+        644,
+        360,
+        228
+      ],
+      "live3-options": [
+        768,
+        628,
+        644,
+        360,
+        228
+      ],
+      "live4-options": [
+        768,
+        628,
+        644,
+        360,
+        228
+      ],
+      "live5-options": [
+        768,
+        628,
+        644,
+        360,
+        228
+      ],
+      "live6-options": [
+        768,
+        628,
+        644,
+        360,
+        228
+      ]
+    }
+  },
+  {
+    "case": "stock",
+    "loads": [
+      [
+        "Copper-and-Canvas-64x-0031.zip"
+      ],
+      [
+        "Copper-and-Canvas-64x-0031.zip"
+      ],
+      [
+        "Copper-and-Canvas-64x-0031.zip"
+      ],
+      [
+        "Copper-and-Canvas-64x-0031.zip"
+      ],
+      [
+        "Copper-and-Canvas-64x-0031.zip"
+      ],
+      [
+        "Copper-and-Canvas-64x-0031.zip"
+      ],
+      [
+        "Copper-and-Canvas-64x-0031.zip"
+      ]
+    ],
+    "observations": [
+      "apply cycle=1 thread=Render thread state=EMPTY set=0 key=- sets=7",
+      "apply cycle=2 thread=Render thread state=LIVE set=3429c65f key=minecraft:default sets=7",
+      "apply cycle=3 thread=Render thread state=LIVE set=6cca6d33 key=minecraft:default sets=7",
+      "apply cycle=4 thread=Render thread state=LIVE set=7ea2191d key=minecraft:default sets=7",
+      "apply cycle=5 thread=Render thread state=LIVE set=7ba326f4 key=minecraft:default sets=7",
+      "apply cycle=6 thread=Render thread state=LIVE set=7257ec2d key=minecraft:default sets=7",
+      "apply cycle=7 thread=Render thread state=MISSING set=7d7f49f3 key=- sets=7"
+    ],
+    "lookup_stacks": 15,
+    "writes_in_replacement": 24,
+    "ponder_frames": 39,
+    "upload_fault": false,
+    "menus": {
+      "stock0-options": [
+        790,
+        678,
+        652,
+        395,
+        243
+      ],
+      "stock1-options": [
+        790,
+        678,
+        652,
+        395,
+        243
+      ],
+      "stock2-options": [
+        790,
+        678,
+        652,
+        395,
+        243
+      ],
+      "stock3-options": [
+        790,
+        678,
+        652,
+        395,
+        243
+      ],
+      "stock4-options": [
+        790,
+        678,
+        652,
+        395,
+        243
+      ],
+      "stock5-options": [
+        790,
+        678,
+        652,
+        395,
+        243
+      ],
+      "stock6-options": [
+        790,
+        678,
+        652,
+        395,
+        243
+      ]
+    }
+  },
+  {
+    "case": "delay",
+    "loads": [
+      [
+        "Copper-and-Canvas-64x-0031.zip"
+      ],
+      [
+        "Copper-and-Canvas-64x-0031.zip"
+      ]
+    ],
+    "observations": [
+      "apply cycle=1 thread=Render thread state=EMPTY set=0 key=- sets=7",
+      "write cycle=2 phase=1 thread=Worker-Main-2 key=minecraft:default set=70d18760 prior=true",
+      "stress cycle=2 pause=150ms before Map.clear",
+      "apply cycle=2 thread=Render thread state=CLOSED set=70d18760 key=minecraft:default sets=7",
+      "CLOSED getGlyph font=minecraft:default set=70d18760 codepoint=91 thread=Render thread",
+      "CLOSED bake font=minecraft:default set=70d18760 codepoint=64 thread=Render thread"
+    ],
+    "lookup_stacks": 4,
+    "writes_in_replacement": 1,
+    "ponder_frames": 5,
+    "upload_fault": true,
+    "menus": {
+      "delay0-options": [
+        790,
+        678,
+        652,
+        395,
+        243
+      ],
+      "delay1-options": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  {
+    "case": "fixed",
+    "loads": [
+      [
+        "Copper-and-Canvas-64x-0031.zip"
+      ],
+      [
+        "Copper-and-Canvas-64x-0031.zip"
+      ],
+      [
+        "Copper-and-Canvas-64x-0031.zip"
+      ],
+      [
+        "Copper-and-Canvas-64x-0031.zip"
+      ]
+    ],
+    "observations": [
+      "apply cycle=1 thread=Render thread state=EMPTY set=0 key=- sets=7",
+      "stress cycle=2 pause=150ms before Map.clear",
+      "apply cycle=2 thread=Render thread state=EMPTY set=0 key=- sets=7",
+      "stress cycle=3 pause=150ms before Map.clear",
+      "apply cycle=3 thread=Render thread state=EMPTY set=0 key=- sets=7",
+      "stress cycle=4 pause=150ms before Map.clear",
+      "apply cycle=4 thread=Render thread state=EMPTY set=0 key=- sets=7"
+    ],
+    "lookup_stacks": 0,
+    "writes_in_replacement": 0,
+    "ponder_frames": 0,
+    "upload_fault": false,
+    "menus": {
+      "fixed0-options": [
+        790,
+        678,
+        652,
+        395,
+        243
+      ],
+      "fixed1-options": [
+        790,
+        678,
+        652,
+        395,
+        243
+      ],
+      "fixed2-options": [
+        790,
+        678,
+        652,
+        395,
+        243
+      ],
+      "fixed3-options": [
+        790,
+        678,
+        652,
+        395,
+        243
+      ]
+    }
+  }
+]
