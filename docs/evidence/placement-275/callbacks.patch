@@ -1,0 +1,92 @@
+diff --git a/coppermine/src/testmod/resources/coppermine.gametest.mixins.json b/coppermine/src/testmod/resources/coppermine.gametest.mixins.json
+index 490df002..3d50a38a 100644
+--- a/coppermine/src/testmod/resources/coppermine.gametest.mixins.json
++++ b/coppermine/src/testmod/resources/coppermine.gametest.mixins.json
+@@ -1 +1 @@
+-{"required":true,"minVersion":"0.8","package":"dev.zythis.coppermine.testmixin","compatibilityLevel":"JAVA_21","mixins":["GameTestServerMixin","BenchmarkRulesMixin","BenchmarkTalentHoldMixin","JourneyMapGameTestMixin"],"injectors":{"defaultRequire":1}}
+\ No newline at end of file
++{"required":true,"minVersion":"0.8","package":"dev.zythis.coppermine.testmixin","compatibilityLevel":"JAVA_21","mixins":["GameTestServerMixin","CallbackMapMixin","LayoutTraceMixin","BenchmarkRulesMixin","BenchmarkTalentHoldMixin","JourneyMapGameTestMixin"],"injectors":{"defaultRequire":1}}
+\ No newline at end of file
+diff --git a/coppermine/src/testmod/java/dev/zythis/coppermine/WriteMap.java b/coppermine/src/testmod/java/dev/zythis/coppermine/WriteMap.java
+new file mode 100644
+index 00000000..340385b9
+--- /dev/null
++++ b/coppermine/src/testmod/java/dev/zythis/coppermine/WriteMap.java
+@@ -0,0 +1,35 @@
++package dev.zythis.coppermine;
++import net.minecraft.core.BlockPos;
++import net.minecraft.world.level.Level;
++import net.minecraft.gametest.framework.GameTestInfo;
++import it.unimi.dsi.fastutil.longs.LongOpenHashSet;
++import java.util.*;
++import java.nio.file.*;
++public final class WriteMap {
++    private static final Map<GameTestInfo,LongOpenHashSet> writes=new IdentityHashMap<>();
++    private static GameTestInfo test;
++    private static LongOpenHashSet points;
++    public static void enter(GameTestInfo info) {
++        if(test!=null)throw new IllegalStateException("nested test");
++        test=info;
++        points=writes.computeIfAbsent(test,k->new LongOpenHashSet());
++    }
++    public static void record(Level level,BlockPos pos){
++        if(test!=null && test.getLevel()==level && level.getServer().isSameThread())points.add(pos.asLong());
++    }
++    public static void leave(){
++        var info=test;
++        test=null;
++        if(!info.isDone())return;
++        var o=info.getStructureBlockPos();
++        var name=info.getTestName().toLowerCase(Locale.ROOT).replaceAll("[^a-z0-9_]","_");
++        try(var out=Files.newBufferedWriter(Path.of("cb-"+name+".csv"))){
++            for(var it=points.iterator();it.hasNext();){
++                var p=BlockPos.of(it.nextLong()).subtract(o);
++                out.write(p.getX()+","+p.getY()+","+p.getZ()+"\n");
++            }
++        }catch(java.io.IOException e){throw new IllegalStateException(e);}
++        System.out.println("CALLBACK275 count="+points.size()+" test="+name+" at="+o);
++        writes.remove(info);
++    }
++}
+diff --git a/coppermine/src/testmixin/java/dev/zythis/coppermine/testmixin/LayoutTraceMixin.java b/coppermine/src/testmixin/java/dev/zythis/coppermine/testmixin/LayoutTraceMixin.java
+new file mode 100644
+index 00000000..d37a757f
+--- /dev/null
++++ b/coppermine/src/testmixin/java/dev/zythis/coppermine/testmixin/LayoutTraceMixin.java
+@@ -0,0 +1,14 @@
++package dev.zythis.coppermine.testmixin;
++import net.minecraft.core.BlockPos;
++import net.minecraft.world.level.Level;
++import net.minecraft.world.level.block.state.BlockState;
++import org.spongepowered.asm.mixin.Mixin;
++import org.spongepowered.asm.mixin.injection.*;
++import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
++@Mixin(Level.class)
++public abstract class LayoutTraceMixin {
++    @Inject(method="setBlock(Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/level/block/state/BlockState;II)Z",at=@At("HEAD"))
++    private void trace275(BlockPos pos, BlockState state, int flags, int recursion, CallbackInfoReturnable<Boolean> ci){
++        dev.zythis.coppermine.WriteMap.record((Level)(Object)this,pos);
++    }
++}
+diff --git a/coppermine/src/testmixin/java/dev/zythis/coppermine/testmixin/CallbackMapMixin.java b/coppermine/src/testmixin/java/dev/zythis/coppermine/testmixin/CallbackMapMixin.java
+new file mode 100644
+index 00000000..6bd6f807
+--- /dev/null
++++ b/coppermine/src/testmixin/java/dev/zythis/coppermine/testmixin/CallbackMapMixin.java
+@@ -0,0 +1,16 @@
++package dev.zythis.coppermine.testmixin;
++import net.minecraft.gametest.framework.GameTestInfo;
++import org.spongepowered.asm.mixin.Mixin;
++import org.spongepowered.asm.mixin.injection.*;
++import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
++@Mixin(GameTestInfo.class)
++public abstract class CallbackMapMixin {
++    @Inject(method="tickInternal", at=@At("HEAD"))
++    private void startMap(CallbackInfo ci) {
++        dev.zythis.coppermine.WriteMap.enter((GameTestInfo)(Object)this);
++    }
++    @Inject(method="tickInternal", at=@At("RETURN"))
++    private void endMap(CallbackInfo ci) {
++        dev.zythis.coppermine.WriteMap.leave();
++    }
++}

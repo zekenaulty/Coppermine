@@ -62,3 +62,19 @@ bash ./gradlew --offline --no-build-cache --project-cache-dir .gradle/copper-tes
 The measured builders were Sky, the compact Stone cave, Dungeon Hold, the hub homestead, the hub plaza and fresh homes. The 13 other `world_starts` placements were screened from source. The grove is at +2,048 X, the village starts near (+262,144, −262,144) and eleven survey or dungeon scopes use distinct chunk-aligned offsets from 32,768 to 912,384. The three `island_starts` pairs start at +4,096, +4,608 and +5,120 X, with ocean +160 from its partner and a 32-block covered radius. These remote placements were not traced exhaustively.
 
 The recorded sets describe one synchronous construction per builder. Different generation, delayed writes, entities, shared state, unrelated batches and other runners are outside the proof. No new tickets, gameplay changes or test exclusions enter the repair. A separate follow-up could isolate compact Stone vertically from its neighbors and replay both orders plus the adjacent control before changing any other fixture.
+
+## Post-merge callback check
+
+I checked the previously untraced rooms in a new disposable checkout of [the landed squash](https://github.com/zekenaulty/Coppermine/commit/7024837e29f91c0f896479ffd817641325f08bbf). The [result and server lines](callbacks.txt) cover all 19 world starts and three island starts in natural order. All 22 passed. A separate test-only probe observed the four-argument Level.setBlock in the test level on the server thread during GameTestInfo.tickInternal, including scheduled test callbacks and sequences. It recorded 1,457,797 unique addresses summed per test, including one test with zero writes. All six earlier coordinate sets matched exactly.
+
+No further pair could touch in these maps. For every nonempty pair involving one of the other 16 tests, the gap between relative X ranges exceeded even seven maximum grid steps plus 15 blocks per side for chunk alignment. The remaining six gave the same two overlapping pairs. This is a check of observed writes on the landed revision. Independent world ticks, writes through other APIs or levels, reads, incidental shared state, and variation across all possible generation seeds remain outside the result.
+
+Use a fresh offline Java 21 disposable checkout of the squash with D pointing to this evidence directory. Apply only the callbacks patch. Its hooks collect coordinates without changing placement, test order, assertions, or chunk ownership. The checker compares the six original maps and screens all other pairs using the recorded X ranges. If a map or bound changes, inspect that case again.
+
+```sh
+git apply --check "$D/callbacks.patch"
+git apply "$D/callbacks.patch"
+bash ./gradlew --offline --no-build-cache --project-cache-dir .gradle/copper-tests \
+  -Pcoppermine -PcopperTests runGameTestServer -PgameTests=world_starts,island_starts --console=plain
+python3 -B "$D/callbacks.py" runs/coppermine-gametest
+```

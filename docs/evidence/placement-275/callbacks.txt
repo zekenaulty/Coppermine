@@ -1,0 +1,58 @@
+authoredreceiversandbuttonsworkineverynativerotation 26044 (32720, 32800) (252, 264) (32720, 32800)
+bellfoundrycontractpaysonceafterallthreerounds 11543 (360414, 360444) (252, 264) (360438, 360478)
+bothislandskeepdistinctspaciousworkplotsandanearnedstart 74513 (4072, 4292) (137, 167) (-28, 36)
+bothoriginalandfuturegrovescangrowvanillaoakrepeatedly 74513 (4584, 4804) (137, 167) (-28, 36)
+bothpowerplotsfitaworkinglargewheelquestline 74513 (5096, 5316) (137, 167) (-28, 36)
+cindercontractpaysonceafteritsblazebalconiesandbailiff 11543 (393209, 393239) (252, 264) (393168, 393208)
+colossuswarnsallowsadodgethenstrikesonthenextcycle 0
+hold 700 (2, 11) (89, 95) (2, 11)
+fresh 64485 (876, 1153) (73, 104) (-19, 29)
+galleryrequiresseatedweightsandremembersitsopenstrongroom 9927 (720856, 720884) (252, 262) (720888, 720928)
+galleryweightsmoveandretractineveryrotation 39708 (688077, 688157) (252, 262) (688078, 688158)
+home 30836 (216, 267) (73, 103) (-19, 26)
+nativevillagepreservesobstructionsandhasonediscoverablelivingresult 644110 (262028, 262180) (225, 282) (-262259, -262068)
+rehearsalcopiespendingeditsandfindswalkableentriesforeveryroom 16523 (819193, 819233) (252, 264) (819194, 819224)
+roomdraftkeepsterrainsignalsandfreshloot 6246 (786425, 786465) (252, 264) (786422, 786452)
+sequenceedgesandthefoundryclocksurvivereloadandretreat 12624 (98273, 98461) (252, 264) (98256, 98336)
+sixcompletedungeonplotsresumewithouttouchingdrafts 76140 (912368, 912411) (-1, 11) (912378, 912855)
+hub 202534 (566, 642) (83, 132) (-34, 42)
+sky 30836 (-24, 27) (137, 167) (-19, 26)
+thestonegroveandfieldstaylitandoakcanbereplanted 22103 (2037, 2067) (88, 110) (-11, 19)
+stone 22103 (49, 79) (88, 110) (-11, 19)
+warningsblockedanchorsandfinitewavesleadtooneexplicitsharedcache 6253 (131028, 131068) (252, 264) (131034, 131064)
+22 fixtures, 1457797 positions summed, all six builder maps matched
+No additional pair within the conservative X bound.
+64 shifts
+stone hold 9 overlaps, 56 to 700
+62 shifts
+stone hold 9 overlaps, 56 to 700
+964 shifts
+stone hold 29 overlaps, 14 to 700
+stone home 27 overlaps, 15 to 2225
+
+[16:49:19] [Server thread/INFO] [minecraft/GameTestRunner]: Running test batch 'world_starts:0' (19 tests)...
+CALLBACK275 count=64485 test=freshhomesaccepttheirshareddirtpathsandrejectobstructedarrivals at=BlockPos{x=-2109923, y=-60, z=2605114}
+CALLBACK275 count=700 test=dungeonholdsfitonechunkandarereservedfromvaults at=BlockPos{x=-2109871, y=-60, z=2605114}
+CALLBACK275 count=202534 test=thehubplazahashomegatesandasafearrival at=BlockPos{x=-2109923, y=-60, z=2605128}
+CALLBACK275 count=644110 test=nativevillagepreservesobstructionsandhasonediscoverablelivingresult at=BlockPos{x=-2109910, y=-60, z=2605114}
+CALLBACK275 count=6246 test=roomdraftkeepsterrainsignalsandfreshloot at=BlockPos{x=-2109897, y=-60, z=2605114}
+CALLBACK275 count=22103 test=thestonestartisacompactconnectedcavewithanearlykit at=BlockPos{x=-2109858, y=-60, z=2605114}
+CALLBACK275 count=30836 test=homesteadsclaimseparateplotsandcarryahubgate at=BlockPos{x=-2109923, y=-60, z=2605142}
+CALLBACK275 count=22103 test=thestonegroveandfieldstaylitandoakcanbereplanted at=BlockPos{x=-2109832, y=-60, z=2605114}
+CALLBACK275 count=16523 test=rehearsalcopiespendingeditsandfindswalkableentriesforeveryroom at=BlockPos{x=-2109897, y=-60, z=2605142}
+CALLBACK275 count=39708 test=galleryweightsmoveandretractineveryrotation at=BlockPos{x=-2109845, y=-60, z=2605114}
+CALLBACK275 count=76140 test=sixcompletedungeonplotsresumewithouttouchingdrafts at=BlockPos{x=-2109858, y=-60, z=2605128}
+CALLBACK275 count=0 test=colossuswarnsallowsadodgethenstrikesonthenextcycle at=BlockPos{x=-2109910, y=-60, z=2605128}
+CALLBACK275 count=9927 test=galleryrequiresseatedweightsandremembersitsopenstrongroom at=BlockPos{x=-2109845, y=-60, z=2605128}
+CALLBACK275 count=6253 test=warningsblockedanchorsandfinitewavesleadtooneexplicitsharedcache at=BlockPos{x=-2109884, y=-60, z=2605128}
+CALLBACK275 count=30836 test=theskystartisstockedfireproofandreadytomine at=BlockPos{x=-2109910, y=-60, z=2605142}
+CALLBACK275 count=12624 test=sequenceedgesandthefoundryclocksurvivereloadandretreat at=BlockPos{x=-2109871, y=-60, z=2605128}
+CALLBACK275 count=26044 test=authoredreceiversandbuttonsworkineverynativerotation at=BlockPos{x=-2109832, y=-60, z=2605128}
+CALLBACK275 count=11543 test=cindercontractpaysonceafteritsblazebalconiesandbailiff at=BlockPos{x=-2109897, y=-60, z=2605128}
+CALLBACK275 count=11543 test=bellfoundrycontractpaysonceafterallthreerounds at=BlockPos{x=-2109884, y=-60, z=2605114}
+[16:49:39] [Server thread/INFO] [minecraft/GameTestRunner]: Running test batch 'island_starts:0' (3 tests)...
+CALLBACK275 count=74513 test=bothoriginalandfuturegrovescangrowvanillaoakrepeatedly at=BlockPos{x=-2109884, y=-60, z=2605142}
+CALLBACK275 count=74513 test=bothpowerplotsfitaworkinglargewheelquestline at=BlockPos{x=-2109858, y=-60, z=2605142}
+CALLBACK275 count=74513 test=bothislandskeepdistinctspaciousworkplotsandanearnedstart at=BlockPos{x=-2109871, y=-60, z=2605142}
+[16:49:42] [Server thread/INFO] [minecraft/GameTestServer]: All 22 required tests passed :)
+BUILD SUCCESSFUL in 1m 42s
