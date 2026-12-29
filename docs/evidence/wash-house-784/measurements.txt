@@ -1,0 +1,35 @@
+Standalone 93debe8ef4a3e01ad34a67f6819ab7b36a40e9cc on 06d4e669
+Running test batch 'workshop_tiers:0' (3 tests)...
+Running test batch 'wash_house:0' (7 tests)...
+ASSAY_WATER rpm=16 sources=2 bucket_mB=1000 remaining=143 pause_at=1 elapsed=72 paid=2+1 retained=6+3
+ASSAY_MIXED hopper=false rpm=256 piles=3Fe+4Cu copper_tick=1 solar32_drawer=6+8 t=5 tower_at_drawer=0+0 barrel=9+12 t=565 charcoal_ticks=554 water_mB=1000 sale_lots=0/2
+ASSAY_MIXED hopper=true rpm=256 piles=3Fe+4Cu copper_tick=1 solar32_drawer=6+8 t=5 tower_at_drawer=0+0 barrel=9+12 t=574 charcoal_ticks=554 water_mB=1000 sale_lots=0/2
+All 10 required tests passed :)
+BUILD SUCCESSFUL in 53s
+ASSAY_BILL tier=1 new={depot=1, encased_fan=1, hand_crank=1, oak_fence=12, spruce_slab=20, stone_bricks=23, water=1}
+ASSAY_BILL tier=2 new={cobblestone=8, cogwheel=2, gearbox=1, shaft=2, water=1, water_wheel=1}
+ASSAY_BILL tier=3 new={barrel=2, glass=6, precision_funnel=2, prismarine=23, prismarine_brick_stairs=4, prismarine_bricks=3, prismarine_stairs=12, shroomlight=2, stone_bricks=2, stripped_spruce_log=6, waxed_copper_grate=2}
+ASSAY_BILL tier=4 new={advanced_compact_water_mill=1, barrel=1, glass=2, hopper=1, hydraulic_washing_chamber=1, ladder=7, prismarine=8, prismarine_bricks=5, shroomlight=2, stone_bricks=9}
+ASSAY_BILL tier=5 new={barrel=2, glass=4, hopper=3, integrated_kiln=1, prismarine=4, prismarine_bricks=2}
+
+Family sources over 5a3898a2, shared heat and construction
+Running test batch 'workshop_tiers:0' (4 tests)...
+WORKSHOP_RECOVERY branch=assay rpm=256 iron_fines_piles=8 refinery_drive=32 refinery_ingots=16 refinery_wash_ticks=2 refinery_smelt_ticks=3 workshop_ingots=24 workshop_wash_ticks=1 workshop_smelt_ticks=2 workshop_barrel_ticks=2 warm=false workshop_match_ticks=2 workshop_stored_at_refinery_finish=24 refinery_su=475136 refinery_heat_cycle_ticks=1 refinery_heat=solar_hearth workshop_su=2064 charcoal_consumed=1 burn_start=0 burn_left=1000 burn_spent=600
+WORKSHOP_RECOVERY branch=assay rpm=256 iron_fines_piles=8 refinery_drive=32 refinery_ingots=16 refinery_wash_ticks=2 refinery_smelt_ticks=3 workshop_ingots=24 workshop_wash_ticks=1 workshop_smelt_ticks=2 workshop_barrel_ticks=2 warm=true workshop_match_ticks=2 workshop_stored_at_refinery_finish=24 refinery_su=475136 refinery_heat_cycle_ticks=1 refinery_heat=solar_hearth workshop_su=2064 charcoal_consumed=0 burn_start=999 burn_left=398 burn_spent=601
+Running test batch 'wash_house:0' (7 tests)...
+ASSAY_MIXED hopper=false rpm=256 piles=3Fe+4Cu copper_tick=1 solar32_drawer=6+8 t=5 tower_at_drawer=9+12 barrel=9+12 t=3 charcoal_ticks=525 water_mB=1000 sale_lots=0/2
+ASSAY_WATER rpm=16 sources=2 bucket_mB=1000 remaining=143 pause_at=1 elapsed=72 paid=2+1 retained=6+3
+ASSAY_MIXED hopper=true rpm=256 piles=3Fe+4Cu copper_tick=1 solar32_drawer=6+8 t=5 tower_at_drawer=0+0 barrel=9+12 t=59 charcoal_ticks=567 water_mB=1000 sale_lots=0/2
+All 11 required tests passed :)
+BUILD SUCCESSFUL in 47s
+
+Family sources and two integration cases over eff03f5e, disposable outlet wiring
+Running test batch 'workshop_tiers:0' (3 tests)...
+Running test batch 'wash_house:0' (9 tests)...
+ASSAY_MIXED hopper=false rpm=256 piles=3Fe+4Cu copper_tick=1 solar32_drawer=6+8 t=5 tower_at_drawer=9+12 barrel=9+12 t=3 charcoal_ticks=525 water_mB=1000 sale_lots=0/2
+ASSAY_STOP missing=16 stopped=16 manual_flint=7 restart_nuggets=3
+ASSAY_WATER rpm=16 sources=2 bucket_mB=1000 remaining=143 pause_at=1 elapsed=72 paid=2+1 retained=6+3
+ASSAY_OUTLET gravel=64 sand=64 iron_pile=1 blocked_ticks=32 recovered={minecraft:flint=17, minecraft:clay_ball=17, minecraft:iron_nugget=7, coppermine:gold_fines=4, coppermine:tin_fines=18} tin_nuggets=54 gold_nuggets=12 iron_ingots=3 elapsed=79
+ASSAY_MIXED hopper=true rpm=256 piles=3Fe+4Cu copper_tick=1 solar32_drawer=6+8 t=5 tower_at_drawer=0+0 barrel=9+12 t=59 charcoal_ticks=567 water_mB=1000 sale_lots=0/2
+All 12 required tests passed :)
+BUILD SUCCESSFUL in 52s
