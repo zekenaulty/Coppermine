@@ -12,8 +12,11 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraft.world.level.block.AbstractFurnaceBlock;
+import net.minecraft.world.level.block.BarrelBlock;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.entity.BarrelBlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.block.entity.HopperBlockEntity;
 import net.minecraft.world.level.block.state.properties.BooleanProperty;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.level.BlockEvent.NeighborNotifyEvent;
@@ -81,6 +84,47 @@ public final class WorkshopCallbackGameTests {
                     && left >= credit - 1 && left <= credit && VillageSchematics.completed(kiln, "smelting") == 0
                     && kiln.countItem(Items.IRON_INGOT) == 0 && s.collection.isEmpty() && s.output.isEmpty(),
                 "the unguarded kiln took bulk heat, advanced extra work or released metal");
+        }).thenSucceed();
+    }
+
+    @GameTest(template = "works_lot", batch = "workshop_tiers", timeoutTicks = 400)
+    public static void assayLosesStackFeedWhenACatchTurnsDuringBarrelDebit(GameTestHelper h) {
+        var s = shop(h, VillageBlueprint.WASH_HOUSE, "assay");
+        var world = h.getLevel();
+        var upright = Blocks.BARREL.defaultBlockState().setValue(BarrelBlock.FACING, Direction.UP);
+        var metal = s.lot.local(2, 5, 6);
+        world.setBlockAndUpdate(metal, upright);
+        world.setBlockAndUpdate(s.lot.local(1, 5, 7), upright);
+        h.startSequence().thenWaitUntil(s::ready).thenExecute(() -> {
+            var top = s.lot.local(1, 7, 6);
+            var hopper = (HopperBlockEntity) world.getBlockEntity(top.below());
+            var fines = item("coppermine:iron_fines_pile");
+            // Only this barrel reacts to its own debit, between the two legs of the transfer.
+            var supply = new BarrelBlockEntity(top, world.getBlockState(top)) {
+                boolean armed;
+                @Override public void setChanged() {
+                    super.setChanged();
+                    if (!armed || !isEmpty()) return;
+                    armed = false;
+                    world.setBlockAndUpdate(metal, upright.setValue(BarrelBlock.FACING, Direction.NORTH));
+                }
+            };
+            world.removeBlockEntity(top);
+            world.setBlockEntity(supply);
+            supply.setItem(0, new ItemStack(fines, 8));
+            supply.armed = true;
+            s.washer.tick();
+            var inlet = s.washer.itemPort(Direction.UP);
+            h.assertTrue(!supply.armed && supply.isEmpty() && WorkshopSpecialists.active(s.washer)
+                    && world.getBlockState(metal).getValue(BarrelBlock.FACING) == Direction.NORTH,
+                "expected just the optional catch to turn on the supply debit");
+            h.assertTrue(hopper.countItem(fines) == 8 && inlet.getStackInSlot(0).isEmpty()
+                    && s.washer.workingStack().isEmpty() && VillageSchematics.completed(s.washer, "washing") == 0,
+                "the incomplete rack took the paid stack from the hopper");
+            hopper.setCooldown(0);
+            HopperBlockEntity.pushItemsTick(world, hopper.getBlockPos(), hopper.getBlockState(), hopper);
+            h.assertTrue(hopper.countItem(fines) == 7 && inlet.getStackInSlot(0).is(fines)
+                    && inlet.getStackInSlot(0).getCount() == 1, "ordinary hopper feed did not resume one at a time");
         }).thenSucceed();
     }
 }

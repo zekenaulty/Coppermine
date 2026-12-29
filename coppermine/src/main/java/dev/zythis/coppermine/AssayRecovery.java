@@ -44,6 +44,15 @@ final class AssayRecovery {
         return state.is(Blocks.BARREL) && state.getValue(BarrelBlock.FACING) == Direction.UP;
     }
 
+    private static boolean completeRack(ServerLevel level, WorkshopLot lot) {
+        for (var side : Catch.values()) {
+            var bin = side.at(lot);
+            if (!level.hasChunkAt(bin) || !upright(level, bin)
+                    || !(level.getBlockEntity(bin) instanceof BarrelBlockEntity barrel) || barrel.getLootTable() != null) return false;
+        }
+        return true;
+    }
+
     /** A complete sorting rack draws one charge through the original top hopper.
      * The first occupied slot determines the material. Never reach past a blocked head. */
     static void feed(HydraulicWashingChamberEntity washer, WorkshopLot lot) {
@@ -52,12 +61,7 @@ final class AssayRecovery {
         var feeder = WorkshopTower.drop(level, pos);
         if (feeder == null || !(level.getBlockEntity(pos.above()) instanceof BarrelBlockEntity supply)
                 || supply.getLootTable() != null || feeder.isEmpty() && supply.isEmpty()) return;
-        for (var side : Catch.values()) {
-            var bin = side.at(lot);
-            if (!level.hasChunkAt(bin) || !upright(level, bin)
-                    || !(level.getBlockEntity(bin) instanceof BarrelBlockEntity barrel) || barrel.getLootTable() != null) return;
-        }
-        if (!WorkshopSpecialists.active(washer)) return;
+        if (!completeRack(level, lot) || !WorkshopSpecialists.active(washer)) return;
         int slot = first(feeder);
         int source = first(supply);
         if (source >= 0) {
@@ -65,7 +69,9 @@ final class AssayRecovery {
             if ((slot < 0 || ItemStack.isSameItemSameComponents(feeder.getItem(slot), stack))
                     && eligible(stack) && washer.itemPort(Direction.UP).isItemValid(0, stack)
                     && WorkshopTower.move(supply, source, feeder)) {
-                if (WorkshopTower.drop(level, pos) != feeder || !WorkshopSpecialists.active(washer)) return;
+                // The debit can notify neighbors. The two optional bins are outside the tier survey.
+                if (WorkshopTower.drop(level, pos) != feeder || !completeRack(level, lot)
+                        || !WorkshopSpecialists.active(washer)) return;
                 slot = first(feeder);
             }
         }
