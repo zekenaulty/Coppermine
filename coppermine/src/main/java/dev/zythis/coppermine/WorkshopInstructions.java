@@ -19,7 +19,12 @@ final class WorkshopInstructions {
             add(out, "Island counts local blocks. Choose Style for the illustrated roof. A solid block fits a stair slot.");
             if (plan.stage() == 3) {
                 add(out, "At 180 village reputation, finish the Public receiving depot for both Precision Funnels. An automatic shop can fit the next pair.");
-                add(out, "Rinse 64 sand by hand with a Copper Mesh. Four Luminous Grit make one dust. Four dust make Glowstone. You have enough for both lights.");
+                add(out, "Rinse 64 sand or 128 cobblestone by hand with a Copper Mesh on Normal. Turn 32 Luminous Grit into eight dust, then two Glowstone.");
+                if (family == VillageBlueprint.MILL_HOUSE) {
+                    add(out, "Oak planks fit both grille positions. Use 32 planks in all if you skip the two iron bars.");
+                    add(out, "Mill 48 dirt for 96 Clay Dust. Pack 24 clay balls, fire them and craft the six brick blocks.");
+                    add(out, "Flour can ship before the gable is finished. Complete the roof, clear the line and start Test before feeding fresh wheat.");
+                }
                 if (family == VillageBlueprint.PRESS_HOUSE || family == VillageBlueprint.BLAST_HOUSE)
                     add(out, "Press two stone and one gravel in an unheated Basin. Stonecut the Cobbled Deepslate into bricks or tiles. Ada sells it at Mining 3.");
             }

@@ -96,13 +96,13 @@ The other five drives run at 8 RPM. Check that a cut log travels to the rear Dep
 
 ## III · Ship a batch
 
-Keep the flat roof under the new lit gable. Run two rows of bottom stairs up each slope, rising toward the ridge. Fit the two copper grilles in the street face with lights immediately behind them. Solid blocks also work in place of the stair courses. **Island** counts local materials by default. Choose **Style** to see the illustrated design. Switch back and forth without changing the building. Hover over a square to see **Also fits** for local materials. For example, oak can replace the spruce posts and dark oak planks. Use glowstone in place of shroomlights, polished andesite and stone bricks for the prismarine roof, and ordinary fired bricks for red nether bricks or waxed cut copper. The plan accepts either material at each marked spot. Machinery, blades, dams and guards have their own requirements.
+Keep the flat roof under the new lit gable. Run two rows of bottom stairs up each slope, rising toward the ridge. Put lights behind the two street-facing grille positions. At a mill you can fill both with solid oak planks or fit iron bars or copper grilles. Solid blocks also work in place of the stair courses. **Island** counts local materials by default. Choose **Style** to see the illustrated design. Switch back and forth without changing the building. Hover over a square to see **Also fits** for local materials. For example, oak can replace the spruce posts and dark oak planks. Use glowstone in place of shroomlights, polished andesite and stone bricks for the prismarine roof, and ordinary fired bricks for red nether bricks or waxed cut copper. The plan accepts either material at each marked spot. Machinery, blades, dams and guards have their own requirements.
 
 At **180 village reputation**, complete the Public receiving depot for your first pair of Precision Funnels. The job pays once for each player in that village. Leave both installed. After you prove the first line, it can [fit the next pair](#fit-the-next-pair).
 
-**Getting to 180.** The [Sky Island mill](evidence/784-mill-commission/README.md) earned 75 reputation. Water power left it at 75, **105 short**. Footpath lanterns add 100, leaving you five short. The Meeting canopy pays 180 on its own. Three different starter workshops also work, at 75 each. Claim the receiving depot in the same village. The [island replay](evidence/784-island-water-commission/README.md#where-the-first-shipment-stops) reached the Tier III preview with the depot locked. It did not earn the funnels or ship a batch.
+**Getting to 180.** The [Sky Island mill](evidence/784-mill-commission/README.md) earned 75 reputation. Water power left it at 75, **105 short**. Footpath lanterns add 100, leaving you five short. The Meeting canopy pays 180 on its own. Three different starter workshops also work, at 75 each. Claim the receiving depot in the same village. On [Sky Island 784](evidence/784-island-shipment/README.md#earn-the-public-works), the canopy raised reputation from 75 to 255. Inspecting and claiming the depot raised it to 555 and paid both funnels.
 
-**Planning the canopy and depot on Normal.** Choose one row based on what you have already built. Both rows estimate the same two jobs on clear sites. Neither includes the workshop roof or its own barrels.
+**Planning the canopy and depot on Normal.** Choose one row based on what you have already built. Both rows budget the same two jobs on clear sites. The water-first route was played in assisted Survival. Depot first is an estimate. Neither includes the workshop roof or its own barrels.
 
 | Order | Stock on hand | Gather for the canopy and depot together |
 | --- | --- | --- |
@@ -115,7 +115,7 @@ In both routes, build the canopy first to unlock the depot. The two jobs togethe
 * Turn nine logs into 36 planks. Make 48 slabs from 24 planks. Spend 41 slabs on the roofs and four slabs with the other 12 planks on two barrels. Three slabs remain.
 * Craft two Andesite Alloy from four andesite and four zinc nuggets. Apply one alloy to the tenth log after stripping it. Craft the resulting Andesite Casing with the other alloy for the Create Depot.
 
-Leave those barrels and the Create Depot in place. The reward covers the two funnels only. Allow separately for tools and site work.
+Leave those barrels and the Create Depot in place. The depot paid for the two funnels only. The water-first builder gathered 66 cobblestone, 11 logs, four andesite and six zinc nuggets. The surplus and three more logs covered the two **new** mill barrels. Allow separately for tools and site work.
 
 **Adding water power after the depot.** For the depot-first route only, budget **up to 24 more cobblestone, five logs and two wheat**, plus the plain book. Refill your bucket. This is a calculation from the hand mill stock and [staged rinses](evidence/784-v1-island/README.md).
 
@@ -131,6 +131,12 @@ Fit two horizontal [Precision Funnels](precision-extraction.md) and two separate
 | Saw | Front to back at right 1, height 1. Supply at depth 0 → funnel → saw → rear Depot → funnel → collection at depth 5. |
 | Press, mixer, wash, blast | Back to front at right 1, height 1. Supply at depth 4 → funnel → Depot or Basin → funnel → collection at depth 0. |
 
+**Ship before finishing the gable.** On the mill, these four additions already move flour. Set the filter, put one wheat in the inlet and check the collection barrel. A delivery at this point proves the line works. To earn Tier III you still need the other 52 blocks and a fresh trial.
+
+* For the [tested oak gable](evidence/784-island-shipment/README.md#build-around-the-old-roof), bring **32 oak planks** including two in place of the suggested bars, six stripped oak logs, six brick blocks, four glass, two stone bricks and two glowstone. Keep the old roof.
+* The two public floors returned 50 dirt on this island. Mill 48 dirt for 96 Clay Dust. The flour filter leaves it inside. Collect by hand, pack four dust per clay ball, fire all 24 and craft six brick blocks.
+* For both lights, the builder used the old crank and one shaft for a separate press, made a Copper Mesh and rinsed 128 cobblestone in 32 handfuls at the wheel. Turn 32 Luminous Grit into eight glowstone dust, then two glowstone. [The full supply record](evidence/784-island-shipment/README.md#what-the-last-52-blocks-actually-took) includes the press, sheets and fuel. This leaves **six** of the seven budgeted shafts. Keep the extra shafts and cogs of unknown origin out of the bill.
+
 Open the output funnel with an empty hand. Drag **only the finished item** from JEI into a ghost slot. An empty filter can pull raw materials out early. Use **First match**, one item per turn and **Always** on both funnels. Leave the inlet filter empty. Clear old stock before enclosing the Depot. Collect any seeds in the Millstone. If you have already fitted the funnels, empty the supply barrel, temporarily filter the outlet to the stranded item, and restore the product filter after collection. Choose **Test** before putting ingredients in the **supply barrel only**.
 
 | Workshop | One trial batch | Output filter | Expected delivery |
@@ -144,6 +150,8 @@ Open the output funnel with an empty hand. Drag **only the finished item** from 
 | Saw, second pass | 1 stripped oak log | Oak Planks | 6 boards |
 | Wash | 1 Iron Fines | Washed Iron Grain | 2 grains |
 | Blast | 1 sand | Glass | 1 glass |
+
+**Sign off the mill.** Clear both barrels, buffers and Millstone before **Test**. Feed one fresh wheat. When the flour arrives, use the book to check **Proven** and select **Finish**. You can leave the flour in the barrel until then. In [three separate deliveries](evidence/784-island-shipment/README.md#test-finish-and-ship-again), the player collected one flour before the gable, one in Test and one after Finish. The 11 earlier flour stayed in storage. A seed remained in the mill after the last batch. Clear byproducts by hand and check the line before leaving it unattended.
 
 For boards from a fresh log, collect it after stripping, change the filter and feed it through again. Choose one pass per trial. Let both funnels work. The trial needs intake, processing and delivery. Leave the collection barrel free to receive the full batch.
 
@@ -162,7 +170,7 @@ The installed ports act as templates. Their filters, contents and both barrels s
 
 **Island supplies.** Hand-feed your heated mixer twice for four brass ingots. Press two into sheets. Use one more brass ingot with one Electron Tube and dried kelp for both Brass Funnels. Make the tube from a pressed iron sheet and Polished Rose Quartz. Each comparator takes three redstone torches, one quartz and three stone. Counting the tube’s eight dust, the fitting route costs **14 redstone**. Ordinary crafting needs 46. With quarry grit and quartz chips that works out to 56 grit and 12 chips for the fitting. These are recipe totals before machinery, firing, fuel and extra rolls.
 
-**Save the lamp byproducts.** On Normal, sifting 64 sand for the first two lights leaves 32 Quartz Chips. Crafting both ports by hand uses 28 chips and leaves four. Fitting the pair uses 12 and leaves 20. That covers the quartz for one more fitting with eight chips to spare. Each pair still needs the other [parts and materials](evidence/mixing-house-784/README.md#the-next-shops-ports).
+**Save the lamp byproducts.** As an alternative to the tested cobblestone route, sifting 64 sand on Normal for the first two lights leaves 32 Quartz Chips. Budget those chips only if you use sand. Crafting both ports by hand uses 28 chips and leaves four. Fitting the pair uses 12 and leaves 20. That covers the quartz for one more fitting with eight chips to spare. Each pair still needs the other [parts and materials](evidence/mixing-house-784/README.md#the-next-shops-ports).
 
 ## IV and V · Grow into the back lot
 
@@ -191,7 +199,7 @@ These [Island bills and component recipes](evidence/mill-routes-784/README.md#ad
 | Ore | 3 | 9 | 49 | 32 |
 | Rolls | 4 | 9 | 50 | 48 |
 
-Gearboxes and loose shafts are in addition to the one motor. The [alloy estimate](evidence/mill-routes-784/README.md#one-shared-drive-tested-at-64-rpm) covers that motor and its branches, using your seven spare shafts once. Budget the machines separately. At 256 RPM the rear needs 6,144 or 10,240 SU. A single 4,096 SU motor will stall.
+Gearboxes and loose shafts are in addition to the one motor. The [alloy estimate](evidence/mill-routes-784/README.md#one-shared-drive-tested-at-64-rpm) covers that motor and its branches. Starting with six shafts after the press, craft 17 batches of eight. That leaves five shafts on ore or one on rolls. If you still have seven shafts, the alloy bill stays the same and you keep one more. Budget the machines separately. At 256 RPM the rear needs 6,144 or 10,240 SU. A single 4,096 SU motor will stall.
 
 Build the ladder and service landings early. The banded stone piers on the street side carry a skylight with a narrow line of glass. Fit the grilles between the piers at heights 4, 8 and 12. Leave the headroom above each landing clear. The main stack runs down **right 5, depth 5**. Place each drive one block left of its machine. Face the machines toward the rear and point the vertical hoppers down.
 

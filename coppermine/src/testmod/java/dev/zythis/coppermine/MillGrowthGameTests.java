@@ -89,8 +89,9 @@ public final class MillGrowthGameTests {
             };
             h.assertTrue(bill.values().stream().mapToInt(Integer::intValue).sum() == expected, "bill changed " + bill);
             if (plan.stage() == 3) {
-                h.assertTrue(bill.getOrDefault("precision_funnel", 0) == 2 && bill.getOrDefault("barrel", 0) == 2,
-                    "wrong starter ports " + bill);
+                h.assertTrue(bill.getOrDefault("precision_funnel", 0) == 2 && bill.getOrDefault("barrel", 0) == 2
+                    && bill.getOrDefault("iron_bars", 0) == 2 && bill.getOrDefault("oak_planks", 0) == 30,
+                    "wrong starter ports or gable " + bill);
             } else {
                 boolean rolls = plan.branch().equals("crusher");
                 boolean upper = plan.stage() == 4;
@@ -110,6 +111,9 @@ public final class MillGrowthGameTests {
             var state = cell.sample();
             if (state.getBlock() instanceof CompactWaterMillBlock)
                 state = AllBlocks.SHAFT.getDefaultState().setValue(BlockStateProperties.AXIS, Direction.Axis.X);
+            else if (plan == AUTO && state.is(Blocks.WAXED_COPPER_GRATE))
+                // The book quotes iron bars. Exercise the solid infill used on the paid island.
+                state = Blocks.OAK_PLANKS.defaultBlockState();
             else if (!cell.alternatives().isEmpty())
                 state = (state.is(Blocks.WAXED_COPPER_GRATE)
                     ? cell.alternatives().getFirst() : cell.alternatives().getLast()).defaultBlockState();
