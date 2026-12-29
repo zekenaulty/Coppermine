@@ -44,3 +44,7 @@ For the large order the builder stayed braked and Deliver stayed off. Commands s
 ### One group can look like many slots
 
 A receiver holding 254 of 256 gave a false four-space quote on this build. Simulating stacked insertion over empty slots repeatedly credited space in the same matching drawer group. Trip now checks the linked face and simulates one deposit into the counted drawer. For the separate slots of a barrel, the sided handler still determines the fit.
+
+On [0bd43956](https://github.com/zekenaulty/Coppermine/commit/0bd43956fecb9a61c9fd71c4c2847186700494aa), runtime SHA-256 `07f1e59899a65454c76b4585edf0c9385ae4c4ed57b7e9cb5a22205bce3c5f8e`, the client reopened the staged setup with the linked table at 254 of 256. Deliver was enabled and the builder braked. [Trip warned about the two spaces](fixed-room.png). Resuming Keep 68 spent four stone. [After the trip](partial-end.png), the actual drawers read 66 at home including 64 protected, 256 at the receiver, and no remaining stone. The braked path remained open.
+
+The integrated [wider load case](../../../coppermine/src/testmod/java/dev/zythis/coppermine/MasonryChoiceGameTests.java) gives both jobs access to 16 free bricks with two spaces in the second drawer. The fixture deliberately ticks the courier first. It takes 16 and returns 14. The builder finishes four pavers from that return. The final 74 at home include the protected 64 plus ten free. The four-unit comparison sets no limit on actual cargo.
