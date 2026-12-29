@@ -1,0 +1,740 @@
+{
+ "base64 vs reload64": {
+  "line": {
+   "xywh": [
+    0,
+    0,
+    1280,
+    720
+   ],
+   "different_rgb_pixels": [
+    143070
+   ],
+   "sha256_raw_rgb": [
+    "deb9816af636156cc76cfbac070e6569d1882ccbf142cfb05c565b3b1d98d80a",
+    "90dab15a561f747e4e185e9696d12c5972be1bf9683819abc3464e303fd3a3f6"
+   ]
+  },
+  "prop": {
+   "xywh": [
+    0,
+    0,
+    1280,
+    720
+   ],
+   "different_rgb_pixels": [
+    115775
+   ],
+   "sha256_raw_rgb": [
+    "31cd0e3322fe34d28f3e7c50bc32c4bf7182a96d4ac6eaf8c8a4001b902b1f92",
+    "42f1b0da0d635ff49900f6069e1166a8674c579d658b650d2dde7e07c4ea9312"
+   ]
+  },
+  "grip": {
+   "xywh": [
+    880,
+    270,
+    400,
+    450
+   ],
+   "different_rgb_pixels": [
+    102505
+   ],
+   "sha256_raw_rgb": [
+    "093d37c7fc82dc8d91e27fce69d628f1ca1a009fecebce434293f302c3bb8704",
+    "ccb9458862da2a69cda2f11689faf3d11d06bb617e033dafc9150d1e8d752e11"
+   ]
+  },
+  "fan": {
+   "xywh": [
+    880,
+    270,
+    400,
+    450
+   ],
+   "different_rgb_pixels": [
+    81582
+   ],
+   "sha256_raw_rgb": [
+    "9d02599d8bc82bbebc88e90eb765d36b27b6eee69abfc95a44546cbc2ef961d7",
+    "2747b90ce2c97195981bbc8032e282febfee7f42d8ef3782613fee0c8342a7a7"
+   ]
+  },
+  "machine": {
+   "xywh": [
+    880,
+    270,
+    400,
+    450
+   ],
+   "different_rgb_pixels": [
+    0
+   ],
+   "sha256_raw_rgb": [
+    "d191c6835f607126b3fb2a6199ccc8a145df0b8c39c475a412b60879ad7e1835",
+    "d191c6835f607126b3fb2a6199ccc8a145df0b8c39c475a412b60879ad7e1835"
+   ]
+  },
+  "bar": {
+   "xywh": [
+    456,
+    676,
+    360,
+    44
+   ],
+   "different_rgb_pixels": [
+    590,
+    0,
+    480,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "sha256_raw_rgb": [
+    "66c78e96b272c67d779911a4d74ef3aa4534104e79a3dc79e68606fecb545862",
+    "68dd4702a4d1bdd4d94aa77154dea2b68a99286e21b8e7fc50dc364615439f61"
+   ]
+  },
+  "bag": {
+   "xywh": [
+    444,
+    519,
+    324,
+    37
+   ],
+   "different_rgb_pixels": [
+    590,
+    0,
+    480,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "sha256_raw_rgb": [
+    "aa278d7abbaa5a0101684adc1738759ee81cd68b16c3137ba10ea06184872ebc",
+    "8be6cd6124970891ab12a4cd4d49051a8f15bdfc3b71e80da2427f8d91aa51ef"
+   ]
+  }
+ },
+ "base32 vs fixed32": {
+  "line": {
+   "xywh": [
+    0,
+    0,
+    1280,
+    720
+   ],
+   "different_rgb_pixels": [
+    143343
+   ],
+   "sha256_raw_rgb": [
+    "14aeb5a93ff0e21dd7b3628c50582c3ca9b141b80ca0f5cbe6a7f1e819886e6f",
+    "a63a7f321568e4e42edb576121c3ea0bf6668f366e9543838e72e0ef8db9e7b0"
+   ]
+  },
+  "prop": {
+   "xywh": [
+    0,
+    0,
+    1280,
+    720
+   ],
+   "different_rgb_pixels": [
+    120729
+   ],
+   "sha256_raw_rgb": [
+    "b54ec5323c29bf1cbfc3050d4ca4167c128a682b7240a0a3c8438dc8bc28a1a2",
+    "f3d658225a1d2ec1a1a41b1bd58dfa9295e22abfac3d0a17cef06fff8a153416"
+   ]
+  },
+  "grip": {
+   "xywh": [
+    880,
+    270,
+    400,
+    450
+   ],
+   "different_rgb_pixels": [
+    102219
+   ],
+   "sha256_raw_rgb": [
+    "a86d16733f96d00edb5e11e747422f5c88ce506019cecc82b882e763885ce64f",
+    "e3ad1be0b5e20afddb74af0db79277bb0d93b0d4aca04637de78820179a23007"
+   ]
+  },
+  "fan": {
+   "xywh": [
+    880,
+    270,
+    400,
+    450
+   ],
+   "different_rgb_pixels": [
+    83629
+   ],
+   "sha256_raw_rgb": [
+    "4b4bcce3891cc3433d369d662e2efd5881b0b0af6573ab545820cdb99e280ba5",
+    "eedf90ee8d65bcd4f00b0a2f26820b177fa9f522833e3fc67de7f2e5ffa00d59"
+   ]
+  },
+  "machine": {
+   "xywh": [
+    880,
+    270,
+    400,
+    450
+   ],
+   "different_rgb_pixels": [
+    0
+   ],
+   "sha256_raw_rgb": [
+    "8a51a155a629fdb42a2e2f40c33703e1be62f2ae9d383822698a90a073e26251",
+    "8a51a155a629fdb42a2e2f40c33703e1be62f2ae9d383822698a90a073e26251"
+   ]
+  },
+  "bar": {
+   "xywh": [
+    456,
+    676,
+    360,
+    44
+   ],
+   "different_rgb_pixels": [
+    592,
+    0,
+    494,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "sha256_raw_rgb": [
+    "618e191878cd28d45d3069ffec66351f356180f10080ecb76d6f2e0555a589d2",
+    "eb3bf2412e2f1114adadcd07bece226acd55e5227c2c2cbc56e6d4a9bb6ad912"
+   ]
+  },
+  "bag": {
+   "xywh": [
+    444,
+    519,
+    324,
+    37
+   ],
+   "different_rgb_pixels": [
+    592,
+    0,
+    494,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "sha256_raw_rgb": [
+    "6072232a81dfbd65ff71c8188f538a7e6d8f8ea2c1663b663a980fd4d6d67741",
+    "1bcd4a2dc321093884d63b611cdb8493e308379858176ca2e875d4d4b03b2df6"
+   ]
+  }
+ },
+ "base16 vs fixed16": {
+  "line": {
+   "xywh": [
+    0,
+    0,
+    1280,
+    720
+   ],
+   "different_rgb_pixels": [
+    146575
+   ],
+   "sha256_raw_rgb": [
+    "2f5dba68ad262665b674ddb4bd37089a76ebccf6cc73d2e21f4a5d03c47f62c7",
+    "e2003fef63727e77d36a1696f271c69e6ce859686a2a5aa08788e7ab6cffb824"
+   ]
+  },
+  "prop": {
+   "xywh": [
+    0,
+    0,
+    1280,
+    720
+   ],
+   "different_rgb_pixels": [
+    125676
+   ],
+   "sha256_raw_rgb": [
+    "bd8f1d965044452581570438a5714426641d1d60311ad93cb3308d93ba475ecd",
+    "da1ed6d0f214bfd2493d7b2d763e6c7de2adb68f014e67a6c5a04bd14ce8b7d4"
+   ]
+  },
+  "grip": {
+   "xywh": [
+    880,
+    270,
+    400,
+    450
+   ],
+   "different_rgb_pixels": [
+    106645
+   ],
+   "sha256_raw_rgb": [
+    "a19bebc32e4d5c7d1177b21771ff899d2ab5d5db9ae32d9f7c81c0343e944ee5",
+    "c63137685a1f36c9f636a9f08f36638c70bde76feae72203651753a6b9692f59"
+   ]
+  },
+  "fan": {
+   "xywh": [
+    880,
+    270,
+    400,
+    450
+   ],
+   "different_rgb_pixels": [
+    90031
+   ],
+   "sha256_raw_rgb": [
+    "83dc69cb1326cde98b89cdde9551aa17da7653638094bf39184b2eb7a1e06576",
+    "ef7421ed9198a2be7e31d8eb5ee0dab8be09c72ed01482f91740689c874538c4"
+   ]
+  },
+  "machine": {
+   "xywh": [
+    880,
+    270,
+    400,
+    450
+   ],
+   "different_rgb_pixels": [
+    0
+   ],
+   "sha256_raw_rgb": [
+    "4ad92bb310dbe59c47a897e9d2de0d9cdd00c61a8da7b0a20dfa2b9364914dbd",
+    "4ad92bb310dbe59c47a897e9d2de0d9cdd00c61a8da7b0a20dfa2b9364914dbd"
+   ]
+  },
+  "bar": {
+   "xywh": [
+    456,
+    676,
+    360,
+    44
+   ],
+   "different_rgb_pixels": [
+    608,
+    0,
+    512,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "sha256_raw_rgb": [
+    "3a77c9081c6b1da5700a5b1ecace8990304f39c148c0c63716f81a2b8f9d713c",
+    "f718b35d375995d4dbdf036f68e656eefb537bb56a07ed315412d1b3b3e9bebe"
+   ]
+  },
+  "bag": {
+   "xywh": [
+    444,
+    519,
+    324,
+    37
+   ],
+   "different_rgb_pixels": [
+    608,
+    0,
+    512,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "sha256_raw_rgb": [
+    "92e8b990e3963c8e50c95a28526f4e5943959906abd956038711c2081965c28b",
+    "7adc6ee7b8befae15e21925d699ae1f0af1f648489242583e72c838f946d36f7"
+   ]
+  }
+ },
+ "reload64 vs full64": {
+  "line": {
+   "xywh": [
+    0,
+    0,
+    1280,
+    720
+   ],
+   "different_rgb_pixels": [
+    0
+   ],
+   "sha256_raw_rgb": [
+    "90dab15a561f747e4e185e9696d12c5972be1bf9683819abc3464e303fd3a3f6",
+    "90dab15a561f747e4e185e9696d12c5972be1bf9683819abc3464e303fd3a3f6"
+   ]
+  },
+  "prop": {
+   "xywh": [
+    0,
+    0,
+    1280,
+    720
+   ],
+   "different_rgb_pixels": [
+    0
+   ],
+   "sha256_raw_rgb": [
+    "42f1b0da0d635ff49900f6069e1166a8674c579d658b650d2dde7e07c4ea9312",
+    "42f1b0da0d635ff49900f6069e1166a8674c579d658b650d2dde7e07c4ea9312"
+   ]
+  },
+  "grip": {
+   "xywh": [
+    880,
+    270,
+    400,
+    450
+   ],
+   "different_rgb_pixels": [
+    0
+   ],
+   "sha256_raw_rgb": [
+    "ccb9458862da2a69cda2f11689faf3d11d06bb617e033dafc9150d1e8d752e11",
+    "ccb9458862da2a69cda2f11689faf3d11d06bb617e033dafc9150d1e8d752e11"
+   ]
+  },
+  "fan": {
+   "xywh": [
+    880,
+    270,
+    400,
+    450
+   ],
+   "different_rgb_pixels": [
+    0
+   ],
+   "sha256_raw_rgb": [
+    "2747b90ce2c97195981bbc8032e282febfee7f42d8ef3782613fee0c8342a7a7",
+    "2747b90ce2c97195981bbc8032e282febfee7f42d8ef3782613fee0c8342a7a7"
+   ]
+  },
+  "machine": {
+   "xywh": [
+    880,
+    270,
+    400,
+    450
+   ],
+   "different_rgb_pixels": [
+    0
+   ],
+   "sha256_raw_rgb": [
+    "d191c6835f607126b3fb2a6199ccc8a145df0b8c39c475a412b60879ad7e1835",
+    "d191c6835f607126b3fb2a6199ccc8a145df0b8c39c475a412b60879ad7e1835"
+   ]
+  },
+  "bar": {
+   "xywh": [
+    456,
+    676,
+    360,
+    44
+   ],
+   "different_rgb_pixels": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "sha256_raw_rgb": [
+    "68dd4702a4d1bdd4d94aa77154dea2b68a99286e21b8e7fc50dc364615439f61",
+    "68dd4702a4d1bdd4d94aa77154dea2b68a99286e21b8e7fc50dc364615439f61"
+   ]
+  },
+  "bag": {
+   "xywh": [
+    444,
+    519,
+    324,
+    37
+   ],
+   "different_rgb_pixels": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "sha256_raw_rgb": [
+    "8be6cd6124970891ab12a4cd4d49051a8f15bdfc3b71e80da2427f8d91aa51ef",
+    "8be6cd6124970891ab12a4cd4d49051a8f15bdfc3b71e80da2427f8d91aa51ef"
+   ]
+  }
+ },
+ "back64 vs base64": {
+  "line": {
+   "xywh": [
+    0,
+    0,
+    1280,
+    720
+   ],
+   "different_rgb_pixels": [
+    0
+   ],
+   "sha256_raw_rgb": [
+    "deb9816af636156cc76cfbac070e6569d1882ccbf142cfb05c565b3b1d98d80a",
+    "deb9816af636156cc76cfbac070e6569d1882ccbf142cfb05c565b3b1d98d80a"
+   ]
+  },
+  "prop": {
+   "xywh": [
+    0,
+    0,
+    1280,
+    720
+   ],
+   "different_rgb_pixels": [
+    0
+   ],
+   "sha256_raw_rgb": [
+    "31cd0e3322fe34d28f3e7c50bc32c4bf7182a96d4ac6eaf8c8a4001b902b1f92",
+    "31cd0e3322fe34d28f3e7c50bc32c4bf7182a96d4ac6eaf8c8a4001b902b1f92"
+   ]
+  },
+  "grip": {
+   "xywh": [
+    880,
+    270,
+    400,
+    450
+   ],
+   "different_rgb_pixels": [
+    73
+   ],
+   "sha256_raw_rgb": [
+    "35a98cb116e6deff295fa9c0f4d3e358187cf1c7e3337037468fe86819d7d43c",
+    "093d37c7fc82dc8d91e27fce69d628f1ca1a009fecebce434293f302c3bb8704"
+   ]
+  },
+  "fan": {
+   "xywh": [
+    880,
+    270,
+    400,
+    450
+   ],
+   "different_rgb_pixels": [
+    0
+   ],
+   "sha256_raw_rgb": [
+    "9d02599d8bc82bbebc88e90eb765d36b27b6eee69abfc95a44546cbc2ef961d7",
+    "9d02599d8bc82bbebc88e90eb765d36b27b6eee69abfc95a44546cbc2ef961d7"
+   ]
+  },
+  "machine": {
+   "xywh": [
+    880,
+    270,
+    400,
+    450
+   ],
+   "different_rgb_pixels": [
+    0
+   ],
+   "sha256_raw_rgb": [
+    "d191c6835f607126b3fb2a6199ccc8a145df0b8c39c475a412b60879ad7e1835",
+    "d191c6835f607126b3fb2a6199ccc8a145df0b8c39c475a412b60879ad7e1835"
+   ]
+  },
+  "bar": {
+   "xywh": [
+    456,
+    676,
+    360,
+    44
+   ],
+   "different_rgb_pixels": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "sha256_raw_rgb": [
+    "66c78e96b272c67d779911a4d74ef3aa4534104e79a3dc79e68606fecb545862",
+    "66c78e96b272c67d779911a4d74ef3aa4534104e79a3dc79e68606fecb545862"
+   ]
+  },
+  "bag": {
+   "xywh": [
+    444,
+    519,
+    324,
+    37
+   ],
+   "different_rgb_pixels": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "sha256_raw_rgb": [
+    "aa278d7abbaa5a0101684adc1738759ee81cd68b16c3137ba10ea06184872ebc",
+    "aa278d7abbaa5a0101684adc1738759ee81cd68b16c3137ba10ea06184872ebc"
+   ]
+  }
+ },
+ "end64 vs base64": {
+  "line": {
+   "xywh": [
+    0,
+    0,
+    1280,
+    720
+   ],
+   "different_rgb_pixels": [
+    0
+   ],
+   "sha256_raw_rgb": [
+    "deb9816af636156cc76cfbac070e6569d1882ccbf142cfb05c565b3b1d98d80a",
+    "deb9816af636156cc76cfbac070e6569d1882ccbf142cfb05c565b3b1d98d80a"
+   ]
+  },
+  "prop": {
+   "xywh": [
+    0,
+    0,
+    1280,
+    720
+   ],
+   "different_rgb_pixels": [
+    0
+   ],
+   "sha256_raw_rgb": [
+    "31cd0e3322fe34d28f3e7c50bc32c4bf7182a96d4ac6eaf8c8a4001b902b1f92",
+    "31cd0e3322fe34d28f3e7c50bc32c4bf7182a96d4ac6eaf8c8a4001b902b1f92"
+   ]
+  },
+  "grip": {
+   "xywh": [
+    880,
+    270,
+    400,
+    450
+   ],
+   "different_rgb_pixels": [
+    0
+   ],
+   "sha256_raw_rgb": [
+    "093d37c7fc82dc8d91e27fce69d628f1ca1a009fecebce434293f302c3bb8704",
+    "093d37c7fc82dc8d91e27fce69d628f1ca1a009fecebce434293f302c3bb8704"
+   ]
+  },
+  "fan": {
+   "xywh": [
+    880,
+    270,
+    400,
+    450
+   ],
+   "different_rgb_pixels": [
+    0
+   ],
+   "sha256_raw_rgb": [
+    "9d02599d8bc82bbebc88e90eb765d36b27b6eee69abfc95a44546cbc2ef961d7",
+    "9d02599d8bc82bbebc88e90eb765d36b27b6eee69abfc95a44546cbc2ef961d7"
+   ]
+  },
+  "machine": {
+   "xywh": [
+    880,
+    270,
+    400,
+    450
+   ],
+   "different_rgb_pixels": [
+    0
+   ],
+   "sha256_raw_rgb": [
+    "d191c6835f607126b3fb2a6199ccc8a145df0b8c39c475a412b60879ad7e1835",
+    "d191c6835f607126b3fb2a6199ccc8a145df0b8c39c475a412b60879ad7e1835"
+   ]
+  },
+  "bar": {
+   "xywh": [
+    456,
+    676,
+    360,
+    44
+   ],
+   "different_rgb_pixels": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "sha256_raw_rgb": [
+    "66c78e96b272c67d779911a4d74ef3aa4534104e79a3dc79e68606fecb545862",
+    "66c78e96b272c67d779911a4d74ef3aa4534104e79a3dc79e68606fecb545862"
+   ]
+  },
+  "bag": {
+   "xywh": [
+    444,
+    519,
+    324,
+    37
+   ],
+   "different_rgb_pixels": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "sha256_raw_rgb": [
+    "aa278d7abbaa5a0101684adc1738759ee81cd68b16c3137ba10ea06184872ebc",
+    "aa278d7abbaa5a0101684adc1738759ee81cd68b16c3137ba10ea06184872ebc"
+   ]
+  }
+ }
+}

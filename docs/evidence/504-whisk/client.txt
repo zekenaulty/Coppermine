@@ -1,0 +1,93 @@
+Client A
+[11:20:04] [Render thread/INFO] [Iris/]: Shaders are disabled because no valid shaderpack is selected
+[11:20:16] [Render thread/INFO] [Iris/]: GPU: llvmpipe (LLVM 19.1.7, 256 bits) (Supports OpenGL 4.5 (Core Profile) Mesa 25.0.7-2+deb13u1)
+[11:20:16] External files from ResourceManager, low to high Copper-and-Canvas-64x-0031.zip
+[11:20:42] [Render thread/INFO] [minecraft/TextureAtlas]: Created: 8192x4096x4 minecraft:textures/atlas/blocks.png-atlas
+[11:20:42] [Render thread/WARN] [flywheel/]: Flywheel backend fell back from 'colorwheel:indirect' to 'flywheel:indirect'
+[11:20:58] [Render thread/INFO] [ChunkBuilder/]: Started 1 worker threads
+[11:27:17] External files from ResourceManager, low to high Copper-and-Canvas-64x-0031.zip, CC-0031-whisk-64x.zip, CC-0031-propeller-64x.zip
+OutOfMemoryError: Java heap space
+[11:28:18] External files from ResourceManager, low to high (none)
+
+Client B
+[11:29:26] [Render thread/INFO] [Iris/]: Shaders are disabled because no valid shaderpack is selected
+[11:29:35] [Render thread/INFO] [Iris/]: GPU: llvmpipe (LLVM 19.1.7, 256 bits) (Supports OpenGL 4.5 (Core Profile) Mesa 25.0.7-2+deb13u1)
+[11:29:36] External files from ResourceManager, low to high Copper-and-Canvas-64x-0031.zip, CC-0031-whisk-64x.zip, CC-0031-propeller-64x.zip
+[11:30:00] [Render thread/INFO] [minecraft/TextureAtlas]: Created: 8192x4096x4 minecraft:textures/atlas/blocks.png-atlas
+[11:30:01] [Render thread/WARN] [flywheel/]: Flywheel backend fell back from 'colorwheel:indirect' to 'flywheel:indirect'
+[11:30:16] [Render thread/INFO] [ChunkBuilder/]: Started 1 worker threads
+[11:32:46] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] [Debug]: Reloaded resource packs
+[11:32:46] External files from ResourceManager, low to high Copper-and-Canvas-64x-0031.zip, CC-0031-whisk-64x.zip, CC-0031-propeller-64x.zip
+[11:33:07] [Render thread/INFO] [minecraft/TextureAtlas]: Created: 8192x4096x4 minecraft:textures/atlas/blocks.png-atlas
+[11:33:08] [Render thread/INFO] [ChunkBuilder/]: Started 1 worker threads
+[11:33:46] External files from ResourceManager, low to high Copper-and-Canvas-64x-0031.zip
+[11:34:10] [Render thread/INFO] [minecraft/TextureAtlas]: Created: 8192x4096x4 minecraft:textures/atlas/blocks.png-atlas
+[11:34:11] [Render thread/INFO] [ChunkBuilder/]: Started 1 worker threads
+[11:35:06] External files from ResourceManager, low to high Copper-and-Canvas-32x-0031.zip
+[11:35:30] [Render thread/INFO] [minecraft/TextureAtlas]: Created: 8192x4096x4 minecraft:textures/atlas/blocks.png-atlas
+[11:35:30] [Render thread/INFO] [ChunkBuilder/]: Started 1 worker threads
+[11:35:57] External files from ResourceManager, low to high Copper-and-Canvas-32x-0031.zip, CC-0031-whisk-32x.zip, CC-0031-propeller-32x.zip
+[11:36:18] [Render thread/INFO] [minecraft/TextureAtlas]: Created: 8192x4096x4 minecraft:textures/atlas/blocks.png-atlas
+[11:36:19] [Render thread/INFO] [ChunkBuilder/]: Started 1 worker threads
+[11:36:52] External files from ResourceManager, low to high Copper-and-Canvas-16x-0031.zip
+[11:37:16] [Render thread/INFO] [minecraft/TextureAtlas]: Created: 8192x4096x4 minecraft:textures/atlas/blocks.png-atlas
+[11:37:17] [Render thread/INFO] [ChunkBuilder/]: Started 1 worker threads
+[11:37:45] External files from ResourceManager, low to high Copper-and-Canvas-16x-0031.zip, CC-0031-whisk-16x.zip, CC-0031-propeller-16x.zip
+[11:38:05] [Render thread/INFO] [minecraft/TextureAtlas]: Created: 8192x4096x4 minecraft:textures/atlas/blocks.png-atlas
+[11:38:06] [Render thread/INFO] [ChunkBuilder/]: Started 1 worker threads
+[11:38:37] External files from ResourceManager, low to high Review-64x.zip
+[11:38:58] [Render thread/INFO] [minecraft/TextureAtlas]: Created: 8192x4096x4 minecraft:textures/atlas/blocks.png-atlas
+[11:38:59] [Render thread/INFO] [ChunkBuilder/]: Started 1 worker threads
+[11:39:26] External files from ResourceManager, low to high Copper-and-Canvas-64x-0031.zip
+[11:39:46] [Render thread/INFO] [minecraft/TextureAtlas]: Created: 8192x4096x4 minecraft:textures/atlas/blocks.png-atlas
+[11:39:47] [Render thread/INFO] [ChunkBuilder/]: Started 1 worker threads
+
+Mixer queries in order. 12 andesite + 12 iron nuggets per fresh basin, reset between runs.
+data get block 67 -58 45 Speed -> 67, -58, 45 has the following block data: -128.0f
+data get block 67 -58 45 Speed -> 67, -58, 45 has the following block data: -128.0f
+data get block 67 -60 45 OutputItems -> 67, -60, 45 has the following block data: {Size: 9, Items: [{count: 12, Slot: 0, id: "create:andesite_alloy"}]}
+data get block 67 -58 45 Speed -> 67, -58, 45 has the following block data: -128.0f
+data get block 67 -58 45 Ticks -> 67, -58, 45 has the following block data: 7
+data get block 67 -58 45 Ticks -> 67, -58, 45 has the following block data: 20
+data get block 67 -58 45 Ticks -> 67, -58, 45 has the following block data: 20
+data get block 67 -58 45 Ticks -> 67, -58, 45 has the following block data: 20
+data get block 67 -58 45 Ticks -> 67, -58, 45 has the following block data: 20
+data get block 67 -60 45 OutputItems -> 67, -60, 45 has the following block data: {Size: 9, Items: [{count: 2, Slot: 0, id: "create:andesite_alloy"}]}
+data get block 67 -60 45 OutputItems -> 67, -60, 45 has the following block data: {Size: 9, Items: [{count: 12, Slot: 0, id: "create:andesite_alloy"}]}
+data get block 67 -58 45 Speed -> 67, -58, 45 has the following block data: -128.0f
+data get block 67 -58 45 Ticks -> 67, -58, 45 has the following block data: 8
+data get block 67 -58 45 Ticks -> 67, -58, 45 has the following block data: 20
+data get block 67 -58 45 Ticks -> 67, -58, 45 has the following block data: 20
+data get block 67 -58 45 Ticks -> 67, -58, 45 has the following block data: 20
+data get block 67 -58 45 Ticks -> 67, -58, 45 has the following block data: 20
+data get block 67 -60 45 OutputItems -> 67, -60, 45 has the following block data: {Size: 9, Items: [{count: 2, Slot: 0, id: "create:andesite_alloy"}]}
+data get block 67 -60 45 OutputItems -> 67, -60, 45 has the following block data: {Size: 9, Items: [{count: 9, Slot: 0, id: "create:andesite_alloy"}]}
+data get block 67 -60 45 OutputItems -> 67, -60, 45 has the following block data: {Size: 9, Items: [{count: 12, Slot: 0, id: "create:andesite_alloy"}]}
+
+Representative captures, local time and game tick
+2026-12-29T11:23:16 3940 base64-line.png
+2026-12-29T11:23:14 3890 base64-bag.png
+2026-12-29T11:23:31 4238 base64-work0.png
+2026-12-29T11:23:32 4266 base64-work2.png
+2026-12-29T11:30:30 12615 fixed64-line.png
+2026-12-29T11:30:28 12573 fixed64-bag.png
+2026-12-29T11:30:44 12892 fixed64-work0.png
+2026-12-29T11:30:45 12914 fixed64-work2.png
+2026-12-29T11:33:23 16078 reload64-line.png
+2026-12-29T11:33:21 16037 reload64-bag.png
+2026-12-29T11:34:21 17233 back64-line.png
+2026-12-29T11:34:19 17190 back64-bag.png
+2026-12-29T11:34:30 17418 back64-work0.png
+2026-12-29T11:34:31 17441 back64-work2.png
+2026-12-29T11:35:40 18808 base32-line.png
+2026-12-29T11:35:38 18769 base32-bag.png
+2026-12-29T11:36:29 19788 fixed32-line.png
+2026-12-29T11:36:27 19750 fixed32-bag.png
+2026-12-29T11:37:27 20961 base16-line.png
+2026-12-29T11:37:25 20921 base16-bag.png
+2026-12-29T11:38:15 21910 fixed16-line.png
+2026-12-29T11:38:13 21871 fixed16-bag.png
+2026-12-29T11:39:08 22981 full64-line.png
+2026-12-29T11:39:06 22942 full64-bag.png
+2026-12-29T11:39:58 23968 end64-line.png
+2026-12-29T11:39:56 23928 end64-bag.png
