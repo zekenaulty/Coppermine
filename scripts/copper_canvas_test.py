@@ -1787,6 +1787,39 @@ class PlanTest(unittest.TestCase):
         self.assertEqual(out.size, (320, 320))
         self.assertGreater(np.asarray(out)[:, 0].mean(), 60)
 
+    def test_sandstone_underside_keeps_x_join_column_color_and_center(self):
+        key = copper_canvas.SANDSTONE_BOTTOM
+        for size in (16, 32, 64):
+            image = texture(size).convert("RGB")
+            src = np.array(image, dtype=int)
+            self.assertIs(copper_canvas.balance_edges(key, image), image)
+            with mock.patch.dict(copper_canvas.EDGE_INPUTS[key], {size: canvas.digest(image.tobytes())}):
+                out = np.array(copper_canvas.balance_edges(key, image), dtype=int)
+                self.assertFalse(np.array_equal(src, out))
+                self.assertTrue(np.array_equal(src.sum(0), out.sum(0)))
+                self.assertTrue(np.array_equal(src[:, 0] - src[:, -1], out[:, 0] - out[:, -1]))
+                band = size // 8
+                self.assertTrue(np.array_equal(src[band:-band], out[band:-band]))
+                changed = image.copy()
+                changed.putpixel((0, 0), (0, 0, 0))
+                self.assertIs(copper_canvas.balance_edges(key, changed), changed)
+
+    def test_cut_tuff_adjusts_only_the_outer_sixteenth_and_skips_other_faces(self):
+        key = copper_canvas.CUT_TUFF
+        for size in (16, 32, 64):
+            image = texture(size).convert("RGB")
+            src = np.array(image, dtype=int)
+            with mock.patch.dict(copper_canvas.EDGE_INPUTS[key], {size: canvas.digest(image.tobytes())}):
+                out = np.array(copper_canvas.balance_edges(key, image), dtype=int)
+                band = size // 16
+                center = np.s_[band:-band, band:-band]
+                self.assertTrue(np.array_equal(src[center], out[center]))
+                for a, b in ((src, out), (src.swapaxes(0, 1), out.swapaxes(0, 1))):
+                    self.assertLess(np.abs(b[0] - b[-1]).mean(), np.abs(a[0] - a[-1]).mean())
+                self.assertIs(copper_canvas.balance_edges("minecraft:block/polished_andesite", image), image)
+                for other in (texture(size, alpha=True), image.resize((size, size * 2)), image.resize((128, 128))):
+                    self.assertIs(copper_canvas.balance_edges(key, other), other)
+
     def test_cut_asurine_corrects_only_the_reviewed_opaque_editions_before_caching(self):
         target = "create:block/palettes/stone_types/cut/asurine_cut"
         control = "minecraft:block/polished_andesite"

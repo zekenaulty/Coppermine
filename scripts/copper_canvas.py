@@ -2587,6 +2587,54 @@ def write_alternates(out, size, library, sources, path=ALTERNATES, variants=None
     return written, names
 
 
+# #579: pin the finished RGB pixels, including the base and mask of a layered
+# face. A new painting, changed composition or different edition needs review.
+SANDSTONE_BOTTOM = "minecraft:block/sandstone_bottom"
+CUT_TUFF = "create:block/palettes/stone_types/cut/tuff_cut"
+EDGE_INPUTS = {
+    SANDSTONE_BOTTOM: {
+        16: "113f48c6b5ce689c4297e57ad850bb5579ab3be3f83b1ba9d4c135b67135d556",
+        32: "45b4f669edfda9f3154df7f91b35b9c9960e205f806ed06595b6500539bedc82",
+        64: "97cb38a9998a9264427f3382bf0d76978f4114b3f55fff2f798e3497a1253635",
+    },
+    CUT_TUFF: {
+        16: "cd032e8bdba45433cdd3741bd15c71a3565b92a046a41d186568ca239e6036ec",
+        32: "6934b8fbeb1db8b20afd70c96dc7e14db7d34189e9b026cdcf95231a2b1f388a",
+        64: "b40a703c1a7a8b849e79bae465c6fb3fd780a0258de270e317b84031b9b48362",
+    },
+}
+
+
+def balance_edges(resource, image):
+    """Move part of each opposite edge difference into a narrow taper, without resampling the interior."""
+    expected = EDGE_INPUTS.get(resource, {}).get(image.width)
+    if (not expected or image.height != image.width or image.mode != "RGB"
+            or canvas.digest(image.tobytes()) != expected):
+        return image
+    pixels = np.array(image, dtype=float)
+    underside = resource == SANDSTONE_BOTTOM
+    width = image.width // (8 if underside else 16)
+    for axis in ((0,) if underside else (0, 1)):
+        rows = pixels.swapaxes(0, axis)
+        # Leave 30% of the jump as texture. Equal and opposite offsets keep each
+        # column's mean and let cut tuff retain its broad horizontal bands too.
+        offset = (rows[-1] - rows[0]) * 0.35
+        if underside:
+            # Keep the existing left/right join exactly, even at the corners.
+            offset[[0, -1]] = offset[[0, -1]].mean(axis=0)
+        for i in range(width):
+            shift = np.rint(offset * (1 - i / width))
+            # Bound the transfer before adding it so neither end clips.
+            first, last = rows[i], rows[-1 - i]
+            shift = np.clip(shift, np.maximum(-first, last - 255), np.minimum(255 - first, last))
+            if underside:
+                ends = shift[[0, -1]]
+                shift[[0, -1]] = np.sign(ends) * np.abs(ends).min(axis=0)
+            first += shift
+            last -= shift
+    return Image.fromarray(pixels.astype(np.uint8))
+
+
 def still_edition(resource, record, path, library, sources, size, variants, quilt=None, cache=None, layers=None,
                   under=None):
     """A still texture's edition as the main pack writes it: its painting (or its family's, for a variant), colour
@@ -2630,6 +2678,8 @@ def still_edition(resource, record, path, library, sources, size, variants, quil
         image = guides.unmagenta(image, source)
     if resource in layers:
         image = layered(resource, image, layers[resource], library, sources, size, variants, cache, layers, under)
+    if resource in EDGE_INPUTS:
+        image = balance_edges(resource, image)
     # #579: the cut rock's opposite edges have different lighting. Correct the finished
     # edition, after sharpening. A replacement painting needs its own tiling review.
     if (resource == "create:block/palettes/stone_types/cut/asurine_cut"
