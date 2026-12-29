@@ -81,6 +81,7 @@ final class VillageCommissions {
 
     static final class Villages extends SavedData {
         private final CompoundTag villages;
+        private final CompoundTag workshops = new CompoundTag();
         private final java.util.Map<Long, String> byStart = new java.util.HashMap<>();
         private final Set<String> unlinked = new java.util.HashSet<>();
 
@@ -96,7 +97,9 @@ final class VillageCommissions {
         }
 
         static Villages load(CompoundTag saved, HolderLookup.Provider lookup) {
-            return new Villages(saved.getCompound("Villages"));
+            var registry = new Villages(saved.getCompound("Villages"));
+            registry.workshops.merge(saved.getCompound("Workshops"));
+            return registry;
         }
 
         static Villages in(ServerLevel level) {
@@ -105,6 +108,7 @@ final class VillageCommissions {
 
         @Override public CompoundTag save(CompoundTag tag, HolderLookup.Provider lookup) {
             tag.put("Villages", villages.copy());
+            tag.put("Workshops", workshops.copy());
             return tag;
         }
 
@@ -162,6 +166,10 @@ final class VillageCommissions {
                 var plots = other.getCompound("Plots");
                 for (var key : plots.getAllKeys())
                     Copperline.child(town, "Plots").putLongArray(old.get(i) + "/" + key, plots.getLongArray(key));
+                for (var key : workshops.getAllKeys()) {
+                    var lot = workshops.getCompound(key);
+                    if (lot.getString("Village").equals(old.get(i))) lot.putString("Village", id);
+                }
                 if (!town.hasUUID("Fitter") && other.hasUUID("Fitter")) town.putUUID("Fitter", other.getUUID("Fitter"));
                 Copperline.child(town, "FormerBells").putBoolean(old.get(i), true);
                 villages.remove(old.get(i));
@@ -190,7 +198,17 @@ final class VillageCommissions {
             return BlockPos.of(site(id).getLong("Center"));
         }
 
+        CompoundTag workshop(UUID id) { return workshops.getCompound(id.toString()); }
+
+        void establish(UUID id, CompoundTag data) {
+            if (workshops.contains(id.toString())) return;
+            workshops.put(id.toString(), data);
+            setDirty();
+        }
+
         boolean overlaps(Set<Long> positions) {
+            for (var key : workshops.getAllKeys())
+                if (WorkshopLot.intersects(workshops.getCompound(key), positions)) return true;
             for (var id : villages.getAllKeys()) {
                 var plots = site(id).getCompound("Plots");
                 for (var key : plots.getAllKeys())
@@ -429,8 +447,8 @@ final class VillageCommissions {
         }
         var cells = plan.cells(anchor, direction);
         if (!validPlot(player, cells)) return 0;
-        var covered = new java.util.HashSet<Long>();
-        for (var cell : cells) covered.add(cell.pos().asLong());
+        var covered = footprint(player, plan, anchor.below(), direction, cells);
+        if (covered == null) return 0;
         if (Villages.in(level).overlaps(covered)) {
             Copperline.say(player, "Choose a fresh plot outside the other completed village works.");
             return 0;
@@ -453,6 +471,16 @@ final class VillageCommissions {
             default -> BuilderSkill.rank(player);
         }, plan.marks));
         return data.contains(VillageBoard.PENDING) ? 1 : describe(player);
+    }
+
+    /** Expansion space affects competing commissions only. It is never a list of blocks to clear or build. */
+    private static Set<Long> footprint(ServerPlayer player, VillageBlueprint plan, BlockPos ground, Direction forward,
+                                      java.util.List<VillageBlueprint.Cell> cells) {
+        var lot = WorkshopLot.of(plan, ground, forward);
+        if (lot != null) return lot.accessible(player, false);
+        var positions = new java.util.HashSet<Long>();
+        for (var cell : cells) positions.add(cell.pos().asLong());
+        return positions;
     }
 
     private static boolean validPlot(ServerPlayer player, java.util.List<VillageBlueprint.Cell> cells) {
@@ -511,8 +539,8 @@ final class VillageCommissions {
         if (!validPlot(player, cells)) return 0;
         var registry = Villages.in(level);
         var plots = Copperline.child(registry.site(id), "Plots");
-        var positions = cells.stream().map(VillageBlueprint.Cell::pos).mapToLong(BlockPos::asLong).toArray();
-        var positionSet = java.util.Arrays.stream(positions).boxed().collect(java.util.stream.Collectors.toSet());
+        var positionSet = footprint(player, plan, Blueprints.ground(project), Blueprints.facing(project), cells);
+        if (positionSet == null) return 0;
         if (registry.overlaps(positionSet)) {
             Copperline.say(player, "Another commission already claimed these blocks. Cancel and choose a fresh plot.");
             return 0;
@@ -538,7 +566,9 @@ final class VillageCommissions {
         VillageIndustry.civicContribution(registry, id, villager, plan.reputation, plan.trust);
         var guidance = commissionMarks(player, plan.skill, project.getInt("Marks"));
         player.giveExperiencePoints(plan.xp);
-        plots.putLongArray(player.getUUID() + "/" + plan.name(), positions);
+        plots.putLongArray(player.getUUID() + "/" + plan.name(), cells.stream().mapToLong(cell -> cell.pos().asLong()).toArray());
+        var lot = WorkshopLot.of(plan, Blueprints.ground(project), Blueprints.facing(project));
+        if (lot != null) lot.record(player, plan, project, id);
         registry.setDirty();
         Copperline.say(player, plan.title + " accepted · " + parcel.getHoverName().getString() + " · +" + plan.xp
             + " XP · +" + project.getInt("Marks") + " " + plan.skill + " marks · +" + plan.reputation + " village rep · +" + plan.trust + " trust.");
