@@ -1,0 +1,286 @@
+size,group,entry,operation,width,height,components,sha256
+16,Blade,assets/create/textures/block/saw_reversed.png,replacement,16,48,3,4e8d25a16ce64844fd209dced65b70eab4d78783cff73def8688f5e0d21af633
+16,Blade,assets/create/textures/block/static_saw.png,replacement,16,16,1,5b18a87073eeb3e8fba3924aaf6500ddc757c2d52b8db0cc0089894763582738
+16,Blade,assets/minecraft/textures/block/stonecutter_saw.png,replacement,16,48,3,4d00ea64369137c55bb8ee2a51adf1508ac680e3a359d56c4b66f3514f36c0c4
+16,Doors,assets/create/textures/item/brass_door.png,replacement,16,16,1,b17ff0549e7aaf1b3964d163a6005c9f9c8d6c4d5e7bf10da00e9a1e1a5be2ad
+16,Doors,assets/create/textures/item/copper_door.png,replacement,16,16,1,72a3ba8b5eba55ada6ce0d7ed3dcb87b2742e1ebc878243512dcda2686b0613d
+16,Doors,assets/create/textures/item/train_door.png,replacement,16,16,1,742546142a92469fc2205e2fffaa702fc40749a9f73dc3a9e52a5a3ebfa03058
+16,Doors,assets/minecraft/textures/item/cherry_door.png,replacement,16,16,1,a52dca4e80443003c96e7deb8985b9f94168565a5824e2081301932157b0a849
+16,Doors,assets/minecraft/textures/item/jungle_door.png,replacement,16,16,1,805c4d07112d0e2de880a244adefe9b606b3fa4944b14fdffcced6f0b4483f7a
+16,Equipment and muzzles,assets/coppermine/textures/item/flintlock/action.png,replacement,16,16,1,ccddc73064f3d30e5e0015e9edd0e50c05b9637526de261ddc70caf3d6a33b15
+16,Equipment and muzzles,assets/coppermine/textures/item/flintlock/atlas.png,replacement,16,64,1,e19f79b83090247eb7aa642f67bb469cebee167aec0cff43881afe57a6bed88f
+16,Equipment and muzzles,assets/coppermine/textures/item/flintlock/barrel.png,replacement,16,16,2,dba14d5a0a9ae16e4d8a55ff41092600e8e1819dd42c50f4a5bb71821dfd1e77
+16,Equipment and muzzles,assets/coppermine/textures/item/flintlock/body.png,replacement,16,16,1,55b1de2d3c463b8ccc1b415d4b48acb076308f7ecfe015be00d9f79ab5ae62d9
+16,Equipment and muzzles,assets/coppermine/textures/item/flintlock/broken.png,replacement,16,16,2,a242f287456853f4533040f1fc16adbebde85c2821139c0e89b45e69f2a10018
+16,Equipment and muzzles,assets/coppermine/textures/item/flintlock/cock_down.png,replacement,16,16,1,2ee3da015b9b6876a0cacf32bc7bc6eb3b65222041aa0ce7297142c83fb67782
+16,Equipment and muzzles,assets/coppermine/textures/item/flintlock/cock_up.png,replacement,16,16,2,15842409988401c2042ee12d81b4dc86ec8c36620d405628d4dcef128921bcd3
+16,Equipment and muzzles,assets/coppermine/textures/item/flintlock/core_bronze.png,replacement,16,16,3,b459ea25a705eba34904c3f81fa9f7d856a74619d9c611d7c7fe0114ca996ae8
+16,Equipment and muzzles,assets/coppermine/textures/item/flintlock/core_diamond.png,replacement,16,16,3,aa999aefd84059762178860ca3cf09aea6844fcda3e987d885a71b1885a5aa43
+16,Equipment and muzzles,assets/coppermine/textures/item/flintlock/core_iron.png,replacement,16,16,3,c61fdcc95466335795b99f5989026c60a7e233cd7c9b3ebf529691834a1503de
+16,Equipment and muzzles,assets/coppermine/textures/item/flintlock/core_netherite.png,replacement,16,16,3,3e5fe4d45c7bab1778b41d68bd09803faa14fae2b42652070c48534c47a2be36
+16,Equipment and muzzles,assets/coppermine/textures/item/flintlock/core_steel.png,replacement,16,16,3,1c63903e80d216e3357fe5e9618ab3136a906f71fe6046fc7b98268510171867
+16,Equipment and muzzles,assets/coppermine/textures/item/flintlock/gear.png,replacement,16,16,1,3b218988814dc09070b0a1e18fad3f19ea4c16796a7b852e1298913d96cb6ccd
+16,Equipment and muzzles,assets/coppermine/textures/item/flintlock/laser.png,replacement,16,16,1,a090fa03b6f8a0042ef4042b817a91a77787263906ccdeff27e040c02d573912
+16,Equipment and muzzles,assets/coppermine/textures/item/flintlock/loader.png,replacement,16,16,1,9caa7b212141ba86f7db8f9c259078978bc8b92231215dbd66d29c6c827b5887
+16,Equipment and muzzles,assets/coppermine/textures/item/flintlock/magazine.png,replacement,16,16,1,8e5c0400d0b421e5b21e000787708a8cd275eb70458104e3dddf5a8ad0d8963f
+16,Equipment and muzzles,assets/coppermine/textures/item/flintlock/mastery_3.png,replacement,16,16,4,4e65692f6867525837a15b2af99ff5403e2cfe68056a0ddf389c230ed3c3f569
+16,Equipment and muzzles,assets/coppermine/textures/item/flintlock/mastery_7.png,replacement,16,16,1,5da017c62c27dc2af2e1fc58448d33f47100533834ce684bb4966921f1fe542e
+16,Equipment and muzzles,assets/coppermine/textures/item/flintlock/repair.png,replacement,16,16,1,0feafbb6bda39e5ab445e8b260ac7c18153f13d1bc8deeb157e59af76dedea11
+16,Equipment and muzzles,assets/coppermine/textures/item/flintlock/sight.png,replacement,16,16,1,5b6230bfe35e5cdd9ac7b9cf7075c68061cfa21a252cf0439a4d84c071d6d200
+16,Equipment and muzzles,assets/coppermine/textures/item/omni/base_0_fixed.png,replacement,16,16,1,06b007558c02fecd6278938080b29c18f5aeb20076d5c520d5af756b205816a7
+16,Equipment and muzzles,assets/coppermine/textures/item/omni/base_0_metal.png,replacement,16,16,2,73dee629ab0e5427f79870c17e0f12ebb188cd01ff49a0130d5864e41d6cbc6a
+16,Equipment and muzzles,assets/coppermine/textures/item/omni/base_1_fixed.png,replacement,16,16,1,f94af96b9c623060602204938fe3c772d8f1a7a9d94b5b4558004848ba3fdf55
+16,Equipment and muzzles,assets/coppermine/textures/item/omni/base_1_metal.png,replacement,16,16,2,73dee629ab0e5427f79870c17e0f12ebb188cd01ff49a0130d5864e41d6cbc6a
+16,Equipment and muzzles,assets/coppermine/textures/item/omni/base_2_fixed.png,replacement,16,16,1,5a5aaaf3decee4bbce1fbc61a212b3501a659434460b4a9296ae56a2eda2b801
+16,Equipment and muzzles,assets/coppermine/textures/item/omni/base_2_metal.png,replacement,16,16,2,73dee629ab0e5427f79870c17e0f12ebb188cd01ff49a0130d5864e41d6cbc6a
+16,Equipment and muzzles,assets/coppermine/textures/item/omni/base_3_fixed.png,replacement,16,16,1,d017dcce05113e009c8bf0d05cc18d9f07e398c43ef4854b8497ce115ae53f2c
+16,Equipment and muzzles,assets/coppermine/textures/item/omni/base_3_metal.png,replacement,16,16,2,73dee629ab0e5427f79870c17e0f12ebb188cd01ff49a0130d5864e41d6cbc6a
+16,Equipment and muzzles,assets/coppermine/textures/item/omni/base_4_fixed.png,replacement,16,16,1,b5dd07b514950184296fbb9a2d1f74b4786006d73f00e1816a6bbd1a178c11fb
+16,Equipment and muzzles,assets/coppermine/textures/item/omni/base_4_metal.png,replacement,16,16,2,73dee629ab0e5427f79870c17e0f12ebb188cd01ff49a0130d5864e41d6cbc6a
+16,Equipment and muzzles,assets/coppermine/textures/item/omni/chassis.png,replacement,16,16,1,9ff3bfb1fab92f7bbb6c716f20b97ecb537bcf310b2b5233957602d4632a8d29
+16,Equipment and muzzles,assets/coppermine/textures/item/omni/hammer.png,replacement,16,16,1,4f19bf7516230a19a1e9a38ffb86ee0d7bf9f45ad129d29a303aee1853583821
+16,Equipment and muzzles,assets/coppermine/textures/item/shotgun/action.png,replacement,32,32,1,a34d5a29f83c7df254e285415379d35c85ea8e31adafdb6f5eb3e48039ebdf07
+16,Equipment and muzzles,assets/coppermine/textures/item/shotgun/barrel.png,replacement,32,32,1,7d6220296adeceb4ed5e1dbd440e0d8eecb390789d2f613c2a7432385e934a30
+16,Equipment and muzzles,assets/coppermine/textures/item/shotgun/body.png,replacement,32,32,1,58c63fa3c846236662ed928801225e7ee190e55bf3d75524ef7c927221d07b8e
+16,Equipment and muzzles,assets/coppermine/textures/item/shotgun/broken.png,replacement,32,32,2,964443e3cbf6a34bb5723e3c7559fc9551535b47cad00bda80b43d06c70dc5a6
+16,Equipment and muzzles,assets/coppermine/textures/item/shotgun/cock_down.png,replacement,32,32,1,b7c411bddb1d7fb0a3973ff5fb0e3b9e1183108ab496e70e207d7d5a80af2716
+16,Equipment and muzzles,assets/coppermine/textures/item/shotgun/cock_up.png,replacement,32,32,1,8a25938295942173c56ed4ff865d0e0122c50e30b6530740a3ff81ee8b47e30f
+16,Equipment and muzzles,assets/coppermine/textures/item/shotgun/core_bronze.png,replacement,32,32,2,f87419f923e21c8aed525e3f8260e930f7b4e1d233fe09f6b29a100838fb16ae
+16,Equipment and muzzles,assets/coppermine/textures/item/shotgun/core_diamond.png,replacement,32,32,2,7061a6dbe5c95b47b00ceaafa00138c29bfd0a33f15e5cf9b197f4ae0321b8da
+16,Equipment and muzzles,assets/coppermine/textures/item/shotgun/core_iron.png,replacement,32,32,2,4838a61ae50ccca60677934a635bd0708181e170f99dfcae909e023735fd7985
+16,Equipment and muzzles,assets/coppermine/textures/item/shotgun/core_netherite.png,replacement,32,32,2,b859ecad7226b5a33b1fba2cc5eeee17b9c6f47728a9c09525ce22a55d52e055
+16,Equipment and muzzles,assets/coppermine/textures/item/shotgun/core_steel.png,replacement,32,32,2,0c0ec64abd148251a17c48836c79cb4f4708050e0efa791898ba6222396e8f15
+16,Equipment and muzzles,assets/coppermine/textures/item/shotgun/double.png,replacement,32,32,1,c3f9fb85789f6d12121c29bec6dddcbbb2c8bee2d898130f4b89681350a39016
+16,Equipment and muzzles,assets/coppermine/textures/item/shotgun/gear.png,replacement,32,32,1,7599d8dba8e875882cfee4774fbc52fcfd80e05c4d309c9844a2643ed70d1c29
+16,Equipment and muzzles,assets/coppermine/textures/item/shotgun/loader.png,replacement,32,32,1,8334177e7115736d9f17f7a5e18e732a9c595a21a2e52caca039291cc659553a
+16,Equipment and muzzles,assets/coppermine/textures/item/shotgun/mastery_3.png,replacement,32,32,2,eea9abbadf26e3532df749581110a30eb868166c088daceb6758f38809ecae13
+16,Equipment and muzzles,assets/coppermine/textures/item/shotgun/mastery_7.png,replacement,32,32,1,c321887205cea34c065dcc310af41c50b0e388a61ace4b0e9827adb690cddf04
+16,Equipment and muzzles,assets/coppermine/textures/item/shotgun/repair.png,replacement,32,32,1,ae18a4df295e04628afc879558f36db4fa4616b0a426e11c35d82c5e035ccc51
+16,Equipment and muzzles,assets/coppermine/textures/item/shotgun/sight.png,replacement,32,32,1,90b66a52355b2e77b7c780c64295f9ddca1c2676efd225386a2fa0373ca72e77
+16,Equipment and muzzles,assets/coppermine/textures/item/shotgun_double_barrel.png,new,32,32,1,3424e764fd5362aa3a53e19914c63fe3620e838a4bbb0e5821b148547ad42f43
+16,Equipment and muzzles,assets/minecraft/textures/entity/horse/donkey.png,replacement,64,64,8,58ce5ab16c753841fc6dfc4df7f7cc465be99578327b4dd062f1c41a83fa9b91
+16,Equipment and muzzles,assets/minecraft/textures/entity/horse/horse_black.png,replacement,64,64,9,d1acf2a096d54615b0ff83e2ee061423b87ca8442f0c4042fe81060362dfe17e
+16,Equipment and muzzles,assets/minecraft/textures/entity/horse/horse_brown.png,replacement,64,64,10,7f6f8c62d4d68a110348187add2be144ea2c0044c04c5e14739857ec67fcb520
+16,Equipment and muzzles,assets/minecraft/textures/entity/horse/horse_chestnut.png,replacement,64,64,9,6bdc9bd32b40ebf6562d47e85a35d9c2608843e7a76d4a763883c2ff16dd4e59
+16,Equipment and muzzles,assets/minecraft/textures/entity/horse/horse_creamy.png,replacement,64,64,9,8f60f662e5a9e24afb9ffe79d1bc21dfc5345796584aaddfe516d92e604953b4
+16,Equipment and muzzles,assets/minecraft/textures/entity/horse/horse_darkbrown.png,replacement,64,64,9,59e77320d7eca50e29ad31ec35e18ea6a1345a0eaaa480d72b6f70793a0a0069
+16,Equipment and muzzles,assets/minecraft/textures/entity/horse/horse_gray.png,replacement,64,64,9,35bcb3905687758a42d29dfd665868f02a839dceebcf7229ddbd77da1dd347b2
+16,Equipment and muzzles,assets/minecraft/textures/entity/horse/horse_white.png,replacement,64,64,9,1ed756452541e288f060e5e30d145c7ee76b6c0d71d151889728a6eecfa8fd89
+16,Equipment and muzzles,assets/minecraft/textures/entity/horse/horse_zombie.png,replacement,64,64,15,ed7f895c151577e822474ebd402c651e74333fe95174b7a1cefc2d2a9cab2d31
+16,Equipment and muzzles,assets/minecraft/textures/entity/horse/mule.png,replacement,64,64,8,3b0f0e11d545027a2bc036d8023ca5ab66f32980b14644381f6b2e110b177935
+16,Field tools,assets/minecraft/textures/item/bow.png,replacement,16,16,1,5d5b16aed0648f9a1e480e7429b4fcbbd9984d4f657814587f4b9a3074b6beb6
+16,Field tools,assets/minecraft/textures/item/bow_pulling_0.png,replacement,16,16,1,0c323211ebc418974d7e89bb3dff00fa34e02353b8580e61ceeef51da98ffe8f
+16,Field tools,assets/minecraft/textures/item/bow_pulling_1.png,replacement,16,16,1,e67d92e3dbbf0424f56a28ae7060c38e90ea33c323faa8f97af037e39220dec2
+16,Field tools,assets/minecraft/textures/item/bow_pulling_2.png,replacement,16,16,1,64da65b9115c5b93c794b911c5899f467c8d0751402f8a5155a99ac79fbf8073
+16,Field tools,assets/minecraft/textures/item/crossbow_arrow.png,replacement,16,16,1,38dd555643bdfb58c6c560f41b16d7a5c1d440aed9fb8628edf852f3f7dec4c1
+16,Field tools,assets/minecraft/textures/item/crossbow_firework.png,replacement,16,16,1,0213a276120e021fc1830d71471433f0f011d0ca65c5b36bed87262d8130edd1
+16,Field tools,assets/minecraft/textures/item/crossbow_pulling_0.png,replacement,16,16,1,d41740a9e2e932c8f38b55fc73a4b50b7f95eec3f16f3ed745c8e0d2129d6e09
+16,Field tools,assets/minecraft/textures/item/crossbow_pulling_1.png,replacement,16,16,1,4032dde80e62817467f5e179c7a5f659837745afe006363fea54e33f56041fd6
+16,Field tools,assets/minecraft/textures/item/crossbow_pulling_2.png,replacement,16,16,1,19da26d72f3219fc96ae31fb6cf365522ac3099cf65bb4a94294763c92a0b1ca
+16,Field tools,assets/minecraft/textures/item/crossbow_standby.png,replacement,16,16,1,8971d6f41c79471dc326ae421926e6abc253e7a298a4ea6c4b6ece37e84471a9
+16,Field tools,assets/minecraft/textures/item/fishing_rod.png,replacement,16,16,1,c5de1d0865d3dd07d6cccbf5091572824482d6d9982adf9be9531a48c656f3ac
+16,Field tools,assets/minecraft/textures/item/fishing_rod_cast.png,replacement,16,16,1,d6967cab42e12791d6e519ffcc371bc902893b2ef9ba03381a7d80dfc79eddf0
+16,Fish,assets/minecraft/textures/item/cod.png,replacement,16,16,1,15817bcdf8b2016d67f357bfbf8477e38c4a0e1caf3f23c2fa19e46ebf6d2551
+16,Fish,assets/minecraft/textures/item/cooked_cod.png,replacement,16,16,1,dbe8d4daf309e8f5f961bdd220f183ff0df90e183354506ea04b85ebb161e5a7
+16,Fish,assets/minecraft/textures/item/cooked_salmon.png,replacement,16,16,1,b488753781b973e72b28e46fb0c98994b16fe5b9e67a172b35e763129be8f0f1
+16,Fish,assets/minecraft/textures/item/pufferfish.png,replacement,16,16,1,2ef785464a101f17222e5887f561f93dd6c9d61b684c319073f7353d6a33c30a
+16,Fish,assets/minecraft/textures/item/salmon.png,replacement,16,16,1,008b26f17384e46a5616ff8de1421b6005de4004eb04e95c069b23b1cd8722f8
+16,Fish,assets/minecraft/textures/item/tropical_fish.png,replacement,16,16,1,7e0c56a2dd149aff09e42c71785717cea47473e0c9ac8c51ffe5aaa75b3d2ed5
+16,Mesh,assets/coppermine/textures/item/iron_mesh.png,replacement,16,16,1,57d40c2572e880cfd9d0489a63e3637be73f1d7fd2daeda3d78657d1e9328608
+16,Redstone,assets/minecraft/textures/item/comparator.png,replacement,16,16,1,09321cba55a1bedeac6f1638e587ce0a17e9044bd9fdc5855d73315443b366f0
+16,Redstone,assets/minecraft/textures/item/repeater.png,replacement,16,16,1,dd90917b64e21d6572fdc5b49a61546e704861c5f5da34284a24028a385532cb
+16,Riding sticks and billboards,assets/minecraft/textures/entity/enderdragon/dragon_fireball.png,replacement,16,16,1,3bdc40592619b0f156605a1edaa0edc87691cc49c543a8b91d11fc7a635c9a1d
+16,Riding sticks and billboards,assets/minecraft/textures/entity/experience_orb.png,replacement,64,64,16,8c5342e6f20faa06e3e14bce1744c4269c5ac0b4fa04b26fb95cab422b34059f
+16,Riding sticks and billboards,assets/minecraft/textures/entity/fishing_hook.png,replacement,8,8,1,da9315eb2dec0e48a126377491927aa311fc66a58ce6244a1cfeba4975996c0a
+16,Riding sticks and billboards,assets/minecraft/textures/item/carrot_on_a_stick.png,replacement,16,16,1,68fb3df4aa1d1a2a8d6e0c37a6d56cc3594d730d710b8005a8744aedae364a00
+16,Riding sticks and billboards,assets/minecraft/textures/item/warped_fungus_on_a_stick.png,replacement,16,16,1,b4a97a05e231c9b6ceb2cfa604d7b6cee68fa7e36e2bf88bad495db04ac5eca1
+32,Blade,assets/create/textures/block/saw_reversed.png,replacement,32,96,3,115557b379e1828666af5fc49155cf280f61cf5d0306cc3dba3d2d5dbf9b2c6a
+32,Blade,assets/create/textures/block/static_saw.png,replacement,32,32,1,eb55f85f9942963bc25cc9ee0e60ca11341546620b5558b0c80470ee0719e306
+32,Blade,assets/minecraft/textures/block/stonecutter_saw.png,replacement,32,96,3,2bdcc1c7f32695232cfe692084440279d883a94543270122c8170d5ddcf82a8c
+32,Doors,assets/create/textures/item/brass_door.png,replacement,32,32,1,c37fe8af64430cdc935fb97f2e8053d4fbc3f6631fb6c5059d6bb32b0e8e2112
+32,Doors,assets/create/textures/item/copper_door.png,replacement,32,32,1,ff6add533bff59b460ce345ea998e758acaa1cbe1ed86922d31e827143ba880f
+32,Doors,assets/create/textures/item/train_door.png,replacement,32,32,1,900a1ca9395aa5a463b57f9101ee534f20d69a1e49ca919897fcd1dff33f72ee
+32,Doors,assets/minecraft/textures/item/cherry_door.png,replacement,32,32,1,627a1bd46742d52ae387cce6763aaabbf22a78c62c7db7f9bd09c5e5eaab32c7
+32,Doors,assets/minecraft/textures/item/jungle_door.png,replacement,32,32,1,570f7926f0050e063246e8269615b9c1a84f692ff79dad88a66f4afe6547380a
+32,Equipment and muzzles,assets/coppermine/textures/item/flintlock/action.png,replacement,32,32,1,369acb0192fe16594f5a58b962f8d19eb080c83ef655bfbd5dc9cafbedabc951
+32,Equipment and muzzles,assets/coppermine/textures/item/flintlock/atlas.png,replacement,32,128,1,4308fc78db3c31f7206437e66e5b1887d3e21d327e21c4b962752865320d5476
+32,Equipment and muzzles,assets/coppermine/textures/item/flintlock/barrel.png,replacement,32,32,1,fbb07683aa69929e07f9d522c7cd2674895f0981cc4c091deb7ae08cc1ecef94
+32,Equipment and muzzles,assets/coppermine/textures/item/flintlock/body.png,replacement,32,32,1,0dfab71c5e95833e0e8655a5974e1f981ee668b05f04f38caf4964439441938c
+32,Equipment and muzzles,assets/coppermine/textures/item/flintlock/broken.png,replacement,32,32,2,dc27297313ab5eaf73da3c41a3baebfe498e29dec2690ea725054215477f91dd
+32,Equipment and muzzles,assets/coppermine/textures/item/flintlock/cock_down.png,replacement,32,32,1,3207a4debe28438724e276a4887d0c902a24189c22451f44511274eb71f67711
+32,Equipment and muzzles,assets/coppermine/textures/item/flintlock/cock_up.png,replacement,32,32,1,7f9141ec114b4363d184fc85fd79ee463053748d6f7c273b0818233a012cbaa7
+32,Equipment and muzzles,assets/coppermine/textures/item/flintlock/core_bronze.png,replacement,32,32,2,b289833812233f3189ad20059443113ae089ac4f492eab5dad34c7c211dcad62
+32,Equipment and muzzles,assets/coppermine/textures/item/flintlock/core_diamond.png,replacement,32,32,2,08cf1e597a8f67f75f8b4d2c9cc541ce8dc9088df0521f3da05bcf3125df9791
+32,Equipment and muzzles,assets/coppermine/textures/item/flintlock/core_iron.png,replacement,32,32,2,a53823493655b1153d42f2fdf297184afcf84a6d6f66a85dda34106c6dbba780
+32,Equipment and muzzles,assets/coppermine/textures/item/flintlock/core_netherite.png,replacement,32,32,2,a637fac14f9a2452cd179f57bc1b74c2dffef9274b7131327abf8a525476cbb0
+32,Equipment and muzzles,assets/coppermine/textures/item/flintlock/core_steel.png,replacement,32,32,2,2173917da17c442c7be6b956f08df5b244f5a35396802850a87e18f0db223b16
+32,Equipment and muzzles,assets/coppermine/textures/item/flintlock/gear.png,replacement,32,32,1,e0fdb5ec40a234a111b3b47e61b6fe576a53cc8476e0fe60834908a6bd563243
+32,Equipment and muzzles,assets/coppermine/textures/item/flintlock/laser.png,replacement,32,32,1,3a32cfb58c6eb8fd0c2f15f452eba4a0bfbb19edd79fd68692ec0b9397c4288e
+32,Equipment and muzzles,assets/coppermine/textures/item/flintlock/loader.png,replacement,32,32,1,eb24c7357e37f19b7a1b25949ede10caa26ce330c3bffa30150a5d4a739a65a5
+32,Equipment and muzzles,assets/coppermine/textures/item/flintlock/magazine.png,replacement,32,32,1,ec472936b7c3c1c7771ff198016a76b40a6188906100b90c7c1ab103676a49ce
+32,Equipment and muzzles,assets/coppermine/textures/item/flintlock/mastery_3.png,replacement,32,32,2,82b65af63c809a54d1bae403066fea6121aac7091c3e4f633ac9aacb57a43f9b
+32,Equipment and muzzles,assets/coppermine/textures/item/flintlock/mastery_7.png,replacement,32,32,2,cc7d84509ff881bad4334bfbadfbb2a897a42cee5b916251a1c830e3fab4ae30
+32,Equipment and muzzles,assets/coppermine/textures/item/flintlock/repair.png,replacement,32,32,1,ec39b8ba116b0e438c46fbbf9ad505bc97d7d6c9e1f596b06c006ab8eb47d1c2
+32,Equipment and muzzles,assets/coppermine/textures/item/flintlock/sight.png,replacement,32,32,1,61a8db71883302da9cded7e5bb594d2d4258d0532c986ebb3ee91070f65bb5a8
+32,Equipment and muzzles,assets/coppermine/textures/item/omni/base_0_fixed.png,replacement,32,32,1,5ee10fa8476806718276a66ada32c2d027da4c4a5ad7aed25b3fddfdc16d742a
+32,Equipment and muzzles,assets/coppermine/textures/item/omni/base_0_metal.png,replacement,32,32,2,5d4e6e99ce5ff3e088af8d181bfb88258cedc9d84393e2c6b981521c74294624
+32,Equipment and muzzles,assets/coppermine/textures/item/omni/base_1_fixed.png,replacement,32,32,1,e953598afdb5e79c4f0ac5a6ee95827a6c5e67d51bee924a80bd4e8aae0e20ef
+32,Equipment and muzzles,assets/coppermine/textures/item/omni/base_1_metal.png,replacement,32,32,2,5d4e6e99ce5ff3e088af8d181bfb88258cedc9d84393e2c6b981521c74294624
+32,Equipment and muzzles,assets/coppermine/textures/item/omni/base_2_fixed.png,replacement,32,32,1,94f35b7ae4b7ed9310f2d270b19db0cc96be65b72b46088db76c4bc85b267774
+32,Equipment and muzzles,assets/coppermine/textures/item/omni/base_2_metal.png,replacement,32,32,2,5d4e6e99ce5ff3e088af8d181bfb88258cedc9d84393e2c6b981521c74294624
+32,Equipment and muzzles,assets/coppermine/textures/item/omni/base_3_fixed.png,replacement,32,32,1,fa509d700e7e131d1c918c8f7b8aae3ed4a648f46fbfcf290675fb5c53d11c4d
+32,Equipment and muzzles,assets/coppermine/textures/item/omni/base_3_metal.png,replacement,32,32,2,5d4e6e99ce5ff3e088af8d181bfb88258cedc9d84393e2c6b981521c74294624
+32,Equipment and muzzles,assets/coppermine/textures/item/omni/base_4_fixed.png,replacement,32,32,1,5f39d1a59a4d9dfa56301bf5842e64c8627d2d942419923efa15451814d76e16
+32,Equipment and muzzles,assets/coppermine/textures/item/omni/base_4_metal.png,replacement,32,32,2,5d4e6e99ce5ff3e088af8d181bfb88258cedc9d84393e2c6b981521c74294624
+32,Equipment and muzzles,assets/coppermine/textures/item/omni/chassis.png,replacement,32,32,1,f8358e5ea285d514d4d46d9f6bc56e79ce42b41620d96fd5c4bfbc62a91d11de
+32,Equipment and muzzles,assets/coppermine/textures/item/omni/hammer.png,replacement,32,32,1,62fee2899fd506a4b513e705942d73fb90c22d45af54e7e91be312d6072f940d
+32,Equipment and muzzles,assets/coppermine/textures/item/shotgun/action.png,replacement,64,64,1,fd329c61d8e49efe785321eebd29edcb259af675707730b55653c1ab59e450e3
+32,Equipment and muzzles,assets/coppermine/textures/item/shotgun/barrel.png,replacement,64,64,1,d7f3d76c4fc2fb00a150444f545de727d29acfdf70b13b1f6c95b97a1de0bcf3
+32,Equipment and muzzles,assets/coppermine/textures/item/shotgun/body.png,replacement,64,64,1,e99471b4e2040afd2e448d61d9fa314db8ffa40522c1376bbfdf4bc2480921b6
+32,Equipment and muzzles,assets/coppermine/textures/item/shotgun/broken.png,replacement,64,64,2,9c52b5f472bfc3c6b5397a1da190f4630867236e99946c0af25c06940e281c3f
+32,Equipment and muzzles,assets/coppermine/textures/item/shotgun/cock_down.png,replacement,64,64,1,0c1b8fd94bc1a12e3a4f4b2ebc5c432ec1202d7ae222c7d4dd02e6c1134154cc
+32,Equipment and muzzles,assets/coppermine/textures/item/shotgun/cock_up.png,replacement,64,64,1,602df905992180091cfb5c4d7e3ffb38144d1e42e7676eba1f1c1b4cdf3b3fcc
+32,Equipment and muzzles,assets/coppermine/textures/item/shotgun/core_bronze.png,replacement,64,64,2,b662759a5d906c69d103197388f4943ee55a240f4ecac25839667b097e40571e
+32,Equipment and muzzles,assets/coppermine/textures/item/shotgun/core_diamond.png,replacement,64,64,2,287f23111e2a7342db617c1a1d9791107a7d1dc153ce27581ca6910d824f319d
+32,Equipment and muzzles,assets/coppermine/textures/item/shotgun/core_iron.png,replacement,64,64,2,32a89db8871159e0111a57f15ca0e51c7b1c28b5c5191cb0f19d15f35d9bbcbd
+32,Equipment and muzzles,assets/coppermine/textures/item/shotgun/core_netherite.png,replacement,64,64,2,834f30c439ceae3fae132ea5e02ca3ba80cf9bf5fe579745acd06d20a7bbccce
+32,Equipment and muzzles,assets/coppermine/textures/item/shotgun/core_steel.png,replacement,64,64,2,1a285f8885cdf15e2749aec9582ab738c761af10248521832bb456f29937be35
+32,Equipment and muzzles,assets/coppermine/textures/item/shotgun/double.png,replacement,64,64,1,e2d90dcc45ce61507e1fd02a0b2b2ef9030aa118271a15490855459daab4781f
+32,Equipment and muzzles,assets/coppermine/textures/item/shotgun/gear.png,replacement,64,64,1,918bca31ab636d2462534c0c21ee08809038cddbb09b773ba1484079b933e714
+32,Equipment and muzzles,assets/coppermine/textures/item/shotgun/loader.png,replacement,64,64,1,ff6095b59449f206b5bca9a95fac6f85149021154f4200f13ec28fa708bd6eef
+32,Equipment and muzzles,assets/coppermine/textures/item/shotgun/mastery_3.png,replacement,64,64,2,63e9c7838d503421845d184667c7d7c96186371f8fd28fee37f59b9942f22cd9
+32,Equipment and muzzles,assets/coppermine/textures/item/shotgun/mastery_7.png,replacement,64,64,1,651fd1c1eaa9d3241a914abc8ebdcbbd066b871273aa10b4cee0c9cd8580654c
+32,Equipment and muzzles,assets/coppermine/textures/item/shotgun/repair.png,replacement,64,64,1,d98e5021bfa9a71b45aa872bb4b594b128287d37bc700c0ad76a071662df3cf3
+32,Equipment and muzzles,assets/coppermine/textures/item/shotgun/sight.png,replacement,64,64,1,37588de633e22e15539b0c84165869c6a692007b7870e9ea42f1973e87a9420c
+32,Equipment and muzzles,assets/coppermine/textures/item/shotgun_double_barrel.png,new,64,64,1,dcdc5ff35c845dae07feb387dea97dfacce52be1aebb3728fcd9581d38d924a7
+32,Equipment and muzzles,assets/minecraft/textures/entity/horse/donkey.png,replacement,128,128,8,6693a7732989decfe82cf6a785a62ccde7cf1207d6fa0c45472e60776c0c969b
+32,Equipment and muzzles,assets/minecraft/textures/entity/horse/horse_black.png,replacement,128,128,9,2a27c0a7106fdd9a8f8a73fd1346fbeb4e7c3a5335ace708e8a3ff5500a1197d
+32,Equipment and muzzles,assets/minecraft/textures/entity/horse/horse_brown.png,replacement,128,128,10,433b2a5213b1ccb55eb32e5d4b5850726298b8da39d3afd69f6341d9c4d58868
+32,Equipment and muzzles,assets/minecraft/textures/entity/horse/horse_chestnut.png,replacement,128,128,9,8da516124fec8f599e82c2a0a085ae2e941e9c1aa417441d33c6eaebfd453dcd
+32,Equipment and muzzles,assets/minecraft/textures/entity/horse/horse_creamy.png,replacement,128,128,9,20611b2d61a3bda5fcc20d40268d8978d3a86a82624c8e0edd454721ec65bdc3
+32,Equipment and muzzles,assets/minecraft/textures/entity/horse/horse_darkbrown.png,replacement,128,128,9,e31bd954abb2517c7b4904734313355c9a5e49b45ca791bcc86f345e778577d6
+32,Equipment and muzzles,assets/minecraft/textures/entity/horse/horse_gray.png,replacement,128,128,9,2e8136fae031b8d54cdda9187aa88775f0bbf310467df802e674df12b48b30d9
+32,Equipment and muzzles,assets/minecraft/textures/entity/horse/horse_white.png,replacement,128,128,9,88f825e1e9d3de7d580746f1e96d20ff2e3708958ee8e5b920c586afc801e744
+32,Equipment and muzzles,assets/minecraft/textures/entity/horse/horse_zombie.png,replacement,128,128,15,0a972c7d51516d3c79dcb177e57a1bdefd8ada6fbd1bcb40d23140fc3f09cd2f
+32,Equipment and muzzles,assets/minecraft/textures/entity/horse/mule.png,replacement,128,128,8,955236c16ab33611c894cdaf77a2f0597b4d6f46e031e6fe9467eff9d437dcc6
+32,Field tools,assets/minecraft/textures/item/bow.png,replacement,32,32,1,678ff483eeb018c9e6e1ccdb83784a376b5db9cf5c8f634c2661cd6a4de457b1
+32,Field tools,assets/minecraft/textures/item/bow_pulling_0.png,replacement,32,32,1,da89c9b6fc6335088c889e2690f1cc08eb4b7b4651934ffff427f8b919757169
+32,Field tools,assets/minecraft/textures/item/bow_pulling_1.png,replacement,32,32,1,c0edc0b9736318791c04005ffdce37f60761b69a2594230a8b0f051c8d1d9ab4
+32,Field tools,assets/minecraft/textures/item/bow_pulling_2.png,replacement,32,32,1,972f3ff918af72c2e3d943c89369afd54a722396ad5863c81a7ed5b7c01dffa9
+32,Field tools,assets/minecraft/textures/item/crossbow_arrow.png,replacement,32,32,1,a0efa23db11b713169af973ca86a3a99656b52d7c934dffe258f9de591aca4c0
+32,Field tools,assets/minecraft/textures/item/crossbow_firework.png,replacement,32,32,1,36b3dbd3544f01f241e89434d4ab17bcf6d0521b1f42d453c55caa5813a6aef8
+32,Field tools,assets/minecraft/textures/item/crossbow_pulling_0.png,replacement,32,32,1,c49c511f6d519a6d5259a4df62b7fccabd380cd03de33dc672ff4f160e1f927e
+32,Field tools,assets/minecraft/textures/item/crossbow_pulling_1.png,replacement,32,32,1,d67f12fa515275062faba8acddc331cd7f4e1952d16b87a0726512c31e4526ce
+32,Field tools,assets/minecraft/textures/item/crossbow_pulling_2.png,replacement,32,32,1,f0c01896dd97882fda49288c55ef8722cab37e89d06b8f3d36494cb51326b01d
+32,Field tools,assets/minecraft/textures/item/crossbow_standby.png,replacement,32,32,1,89bd7fc0ea64c8f7ff90ac4d0e3f4704f5a594b858bec32ba2add89762e91466
+32,Field tools,assets/minecraft/textures/item/fishing_rod.png,replacement,32,32,1,a0a17cdb2f2aa89be5712a61be76b9129cb656cccfb1b89cd9c57a61f4fe1f59
+32,Field tools,assets/minecraft/textures/item/fishing_rod_cast.png,replacement,32,32,1,bb349ee5206a7dabae5a44688f6146b93eab3a79ed73fb880901f66078d713a9
+32,Fish,assets/minecraft/textures/item/cod.png,replacement,32,32,1,56e482784e2edc964c23671198c66064df043fbdcaa5e0b0d75674f6df6a37b8
+32,Fish,assets/minecraft/textures/item/cooked_cod.png,replacement,32,32,1,0cdbc508200c06cfc6581bda48f2b162adf5f00661cbbb8994ec92b7838249a9
+32,Fish,assets/minecraft/textures/item/cooked_salmon.png,replacement,32,32,1,e7cd679a62eed4eba002fea8dd851d0ea1aedfd3702c7b3ef79feace1ff51d40
+32,Fish,assets/minecraft/textures/item/pufferfish.png,replacement,32,32,1,dee7baa799b32b8f87ce52477a4bba563e010f1e6da4ab8e719ad304c76d6956
+32,Fish,assets/minecraft/textures/item/salmon.png,replacement,32,32,1,f46dd4d07826eb2668470e4f214c43f7f45df5529a2887050cfb16ab74dc69c8
+32,Fish,assets/minecraft/textures/item/tropical_fish.png,replacement,32,32,1,030b14c616790ee19782360c007fe3909788aca439daf3ac40148c54488fbdd0
+32,Mesh,assets/coppermine/textures/item/iron_mesh.png,replacement,32,32,1,5f4b481426e069bf48501ff87be844e2b4433edb27bda14c3d608d68c160b87e
+32,Redstone,assets/minecraft/textures/item/comparator.png,replacement,32,32,1,6c0cb5a73d5c48d5439b7e69b802ded8e615e32c4ab108d59220eb3a5b554afc
+32,Redstone,assets/minecraft/textures/item/repeater.png,replacement,32,32,1,a2f7a0e84d32bdb1d437e2b39aa80135ec404aa3c1f31ae49d32252620e894cb
+32,Riding sticks and billboards,assets/minecraft/textures/entity/enderdragon/dragon_fireball.png,replacement,32,32,1,68ed6555791120a5caa8f79cb3025e6935fa79a4eb7ae5ab261831f850de8901
+32,Riding sticks and billboards,assets/minecraft/textures/entity/experience_orb.png,replacement,128,128,16,9f2587e64189919b52febcf32ad38cd34b2cf05e2ae5b2639f94468b91f05dab
+32,Riding sticks and billboards,assets/minecraft/textures/entity/fishing_hook.png,replacement,16,16,1,d0634b3eefb9b944d2f33283842cf65d5591138c70c7eef2524e841a3614d2c1
+32,Riding sticks and billboards,assets/minecraft/textures/item/carrot_on_a_stick.png,replacement,32,32,1,3e1d5aa3021c0bf03aa7e70ef0f82fcda1b3bcd5801c2c788ffd227fa642c01e
+32,Riding sticks and billboards,assets/minecraft/textures/item/warped_fungus_on_a_stick.png,replacement,32,32,1,6394c8cdd870a30658ab233bb31925472d5f3629449fc36ab3fe8bb74195b337
+64,Blade,assets/create/textures/block/saw_reversed.png,replacement,64,192,3,ae79f53f917f90b2ca830a8c0cf01f472d74a5f7d43e409306b553ff092209c3
+64,Blade,assets/create/textures/block/static_saw.png,replacement,64,64,1,2247eed102114120d731bcf5b0fa13d336a38141ad4b338884ed5c86aba7f51c
+64,Blade,assets/minecraft/textures/block/stonecutter_saw.png,replacement,64,192,3,5f8f323c38c6ff12d460e420b477d77a31865801991be9f50a5401219292801d
+64,Doors,assets/create/textures/item/brass_door.png,replacement,64,64,1,5bb1f2d891035e3844bb225ebfa0b504c299080140ecba2fb765c1327929dfd6
+64,Doors,assets/create/textures/item/copper_door.png,replacement,64,64,1,b9fc7d6cf4e6d4f3a06bb4a06707458532a94cf32bb9f02865134149f91f7dc7
+64,Doors,assets/create/textures/item/train_door.png,replacement,64,64,1,ff5e18ce0beb63cfbb2b2902608bc4ba084c93b8094cdf3cd0f3aedaf228e377
+64,Doors,assets/minecraft/textures/item/cherry_door.png,replacement,64,64,1,023812aea22f7ed30c7b7f2c2cf5e8313dea9e56635d66c5dc4dad2a0336fb59
+64,Doors,assets/minecraft/textures/item/jungle_door.png,replacement,64,64,1,842c68a0607dbbfd2f2d6a972f9327ccf6d789bb739fc3deb3ad942bcdc9099f
+64,Equipment and muzzles,assets/coppermine/textures/item/flintlock/action.png,replacement,64,64,1,7a9533f4c6068a02e0ec00fe89d2e20194358eeef172d33496416423ef4cbe80
+64,Equipment and muzzles,assets/coppermine/textures/item/flintlock/atlas.png,replacement,64,256,1,bd3f87090ed41071b083a184d5987d1bd12e80f4c54b6d6a7624879ebd901f97
+64,Equipment and muzzles,assets/coppermine/textures/item/flintlock/barrel.png,replacement,64,64,1,d76fcb85beb876ca5729c56fc02deef79fe68799032f5b5763922c6205177d17
+64,Equipment and muzzles,assets/coppermine/textures/item/flintlock/body.png,replacement,64,64,1,52ddc176af934680ca7929683fcee2ab6917c35b53d713e604b514d14325db5a
+64,Equipment and muzzles,assets/coppermine/textures/item/flintlock/broken.png,replacement,64,64,2,dcd89e46175aa4f1acc1282aaea49ed88581d51b51cd568ea2bae140775d987e
+64,Equipment and muzzles,assets/coppermine/textures/item/flintlock/cock_down.png,replacement,64,64,1,c55b3e24c6a4058b7dbb9ee095640dc1f5eb19ace27f42203c72d8dc65c0102a
+64,Equipment and muzzles,assets/coppermine/textures/item/flintlock/cock_up.png,replacement,64,64,1,e658edc99b070df4fde83cdb5c17dfcca52643e5d556982ae3c5919be9f9a964
+64,Equipment and muzzles,assets/coppermine/textures/item/flintlock/core_bronze.png,replacement,64,64,2,7d3be28b2cc85114186ffc9cb12550e3efec6f91b6a096c6d94e7e00f92eb5f8
+64,Equipment and muzzles,assets/coppermine/textures/item/flintlock/core_diamond.png,replacement,64,64,2,ba055dbabed36964f4ff716ec9148f4976dd43ec4f8708a60351531d3f6ab628
+64,Equipment and muzzles,assets/coppermine/textures/item/flintlock/core_iron.png,replacement,64,64,2,4cc225a8e30f11a4e13793bf6f922e72b32a23a9c2fd606a7d2be3f995678ffa
+64,Equipment and muzzles,assets/coppermine/textures/item/flintlock/core_netherite.png,replacement,64,64,2,a1391c3198a3f4c57fc1748f5701d4d47c0e9078af385efb6a234bd2f4500bd6
+64,Equipment and muzzles,assets/coppermine/textures/item/flintlock/core_steel.png,replacement,64,64,2,b1a98b1c72e323a73da24fae926b6c1e828ddad28eb3372b06b3430e713a6a68
+64,Equipment and muzzles,assets/coppermine/textures/item/flintlock/gear.png,replacement,64,64,1,547e589421d8f9eb9d839a5ca6329f66326e7708295f37fbcc7d1b87b109e8bc
+64,Equipment and muzzles,assets/coppermine/textures/item/flintlock/laser.png,replacement,64,64,1,aed9b528c9eb82c5475832942d5390dbfca3f7bda2a8f48262bc157159d9a4e2
+64,Equipment and muzzles,assets/coppermine/textures/item/flintlock/loader.png,replacement,64,64,1,5e210a63173f6321cdc48d33e3ded9ee2e816fe7596b2c789195401c7d0a6140
+64,Equipment and muzzles,assets/coppermine/textures/item/flintlock/magazine.png,replacement,64,64,1,b7f3bb6d6818a4b256070151d911fe249fd10fb6a69ba39d87504bba4ea3b222
+64,Equipment and muzzles,assets/coppermine/textures/item/flintlock/mastery_3.png,replacement,64,64,2,1f1d312e17474e42d6d6f0b9b61eeda1817517ccc43b59cf37cb7ecbee570324
+64,Equipment and muzzles,assets/coppermine/textures/item/flintlock/mastery_7.png,replacement,64,64,2,5b387157809ab3bed1ac49aba67a7370ae5a4afd6d9248735acc9edf3c70667e
+64,Equipment and muzzles,assets/coppermine/textures/item/flintlock/repair.png,replacement,64,64,1,dc8751f01fd4431bac18eb870c9fa15a87dc7bc2688a68ff1918873b0871342a
+64,Equipment and muzzles,assets/coppermine/textures/item/flintlock/sight.png,replacement,64,64,1,f040d1fb9ddd2835ff535a9703636020861cc8067656da31a921c1a1d20f0aee
+64,Equipment and muzzles,assets/coppermine/textures/item/omni/base_0_fixed.png,replacement,64,64,1,3f42b36f29fca749b336e729d654f687fd4da5f85a18453b42e3df4398483543
+64,Equipment and muzzles,assets/coppermine/textures/item/omni/base_0_metal.png,replacement,64,64,2,5b1349b6fafa540d4583f579f536a2e3f8536dbc1dd58ffc02760a07e9bce298
+64,Equipment and muzzles,assets/coppermine/textures/item/omni/base_1_fixed.png,replacement,64,64,1,d9055065798fb8e473e1ed3cf2294d113ae113feea2ecdedba323f04efc64008
+64,Equipment and muzzles,assets/coppermine/textures/item/omni/base_1_metal.png,replacement,64,64,2,5b1349b6fafa540d4583f579f536a2e3f8536dbc1dd58ffc02760a07e9bce298
+64,Equipment and muzzles,assets/coppermine/textures/item/omni/base_2_fixed.png,replacement,64,64,1,6151fb78ea0978ee9fcea74262ebb1acf61353825cbb183788a05a32c59fa212
+64,Equipment and muzzles,assets/coppermine/textures/item/omni/base_2_metal.png,replacement,64,64,2,5b1349b6fafa540d4583f579f536a2e3f8536dbc1dd58ffc02760a07e9bce298
+64,Equipment and muzzles,assets/coppermine/textures/item/omni/base_3_fixed.png,replacement,64,64,1,d2f8d19c56df517dff48dfdd375927c4fa36e3a22bba99b34cc00f9bd625bca6
+64,Equipment and muzzles,assets/coppermine/textures/item/omni/base_3_metal.png,replacement,64,64,2,5b1349b6fafa540d4583f579f536a2e3f8536dbc1dd58ffc02760a07e9bce298
+64,Equipment and muzzles,assets/coppermine/textures/item/omni/base_4_fixed.png,replacement,64,64,1,d591d562a8f552f3061310caa769505a5cc9394d9a2120e9e7716fa79105c09d
+64,Equipment and muzzles,assets/coppermine/textures/item/omni/base_4_metal.png,replacement,64,64,2,5b1349b6fafa540d4583f579f536a2e3f8536dbc1dd58ffc02760a07e9bce298
+64,Equipment and muzzles,assets/coppermine/textures/item/omni/chassis.png,replacement,64,64,1,4d6c4895c3ba288319146e4f170adc96bc498fae3208e42e5565ca87ba77955f
+64,Equipment and muzzles,assets/coppermine/textures/item/omni/hammer.png,replacement,64,64,1,71ba92284c5b9b9c78d682aea373e39bece80e8f7e4138c2355e0809ff2e1e5a
+64,Equipment and muzzles,assets/coppermine/textures/item/shotgun/action.png,replacement,128,128,1,a4c3a85eaaa92027331e0823bdec806c47e5e21db9fc2d70cdadd84f235ceb56
+64,Equipment and muzzles,assets/coppermine/textures/item/shotgun/barrel.png,replacement,128,128,1,49ec6a062e6d89b7427c813275c4f170288d642f40c56b3cec4b0ca429863c36
+64,Equipment and muzzles,assets/coppermine/textures/item/shotgun/body.png,replacement,128,128,1,ba5dc906e7c4d85b05cf0b0398add8cbb9e67399caeb0554d1a6c871801783ee
+64,Equipment and muzzles,assets/coppermine/textures/item/shotgun/broken.png,replacement,128,128,2,1d4fd22e6f6d34444573d9b38b5641001de958c314eb7a4822fc1e7c337ec73a
+64,Equipment and muzzles,assets/coppermine/textures/item/shotgun/cock_down.png,replacement,128,128,1,559ce57c1ccab7b2fdf2d27ac8f78d5d1f181d58d12ae050cba3473d6163f547
+64,Equipment and muzzles,assets/coppermine/textures/item/shotgun/cock_up.png,replacement,128,128,1,e0b30d8fcb6a5f91e31aaf134ec418f9451987ef355fd6e1d4241a620c075376
+64,Equipment and muzzles,assets/coppermine/textures/item/shotgun/core_bronze.png,replacement,128,128,2,716231b6939d53ecaf3ffc71f965a7b376726a968556a92a3ad2f724278d7110
+64,Equipment and muzzles,assets/coppermine/textures/item/shotgun/core_diamond.png,replacement,128,128,2,71b4c418f550b01563d89898bb64bb526b9808615c8973a8187683d3f338c09a
+64,Equipment and muzzles,assets/coppermine/textures/item/shotgun/core_iron.png,replacement,128,128,2,c1cc6e6787348f2b5277d127ce67effccc955be65f7df19609dd66ecd228dac6
+64,Equipment and muzzles,assets/coppermine/textures/item/shotgun/core_netherite.png,replacement,128,128,2,6e222bffe810de7017ee89408fc295462bd4fb30060c7d4c3fa2a26650a5513a
+64,Equipment and muzzles,assets/coppermine/textures/item/shotgun/core_steel.png,replacement,128,128,2,ee0c10b82101bcc7df0e40bb8ef2d5cd253c7a7f708311551b1731c71c2a4826
+64,Equipment and muzzles,assets/coppermine/textures/item/shotgun/double.png,replacement,128,128,1,967f709bbef06d520065fa953d41f9a943b3cc3f129c51cbea63a444b15f8b21
+64,Equipment and muzzles,assets/coppermine/textures/item/shotgun/gear.png,replacement,128,128,1,000d55f049608f5689abc2740537b4dd940d3f86e573e9f9886421e8af20087a
+64,Equipment and muzzles,assets/coppermine/textures/item/shotgun/loader.png,replacement,128,128,1,cf3b46e3a106df4ca44502eb7ef16ac8abf8fa3bd54bb191965eb845fe9a4768
+64,Equipment and muzzles,assets/coppermine/textures/item/shotgun/mastery_3.png,replacement,128,128,2,ddabee412ef860981522c7d4754c67a24b91c7a95fdddf0db6856b4b8265485b
+64,Equipment and muzzles,assets/coppermine/textures/item/shotgun/mastery_7.png,replacement,128,128,1,1d7bcd9a34bebc7afb1e3e18e1072e991e5ac270c255b8c27236d2bd1dfb897b
+64,Equipment and muzzles,assets/coppermine/textures/item/shotgun/repair.png,replacement,128,128,1,bd3a7f8d1a4c075359c9d6240d86675a1ad4e6088e4b932b05be8d5b8428becc
+64,Equipment and muzzles,assets/coppermine/textures/item/shotgun/sight.png,replacement,128,128,1,603c82ad44d4e99af02cbb7c7f74ef62ee045c2047e8d8cb04ac39d2779f9a92
+64,Equipment and muzzles,assets/coppermine/textures/item/shotgun_double_barrel.png,new,128,128,1,397093420968e102a5f5b69829e3933df4172f30414e0e7d1b76b4ced12ed068
+64,Equipment and muzzles,assets/minecraft/textures/entity/horse/donkey.png,replacement,256,256,8,a713cf2bd0887b9687becbc307d7e95e7e5ad68c230a559bd0ce389de3c8944c
+64,Equipment and muzzles,assets/minecraft/textures/entity/horse/horse_black.png,replacement,256,256,9,55259c9154179610309a8178442f76bce00ab58b12d54eb23af9eae9f339a162
+64,Equipment and muzzles,assets/minecraft/textures/entity/horse/horse_brown.png,replacement,256,256,10,51a9011cb9833f57f56f01515b15902e926d9d1628324e98b2968f0257ef4f66
+64,Equipment and muzzles,assets/minecraft/textures/entity/horse/horse_chestnut.png,replacement,256,256,9,62b1b114dee7b85db0065966d32e141b83aae5d1a993720ea376c73bff4770cc
+64,Equipment and muzzles,assets/minecraft/textures/entity/horse/horse_creamy.png,replacement,256,256,9,c8ea70aeae2ed82d35d97f0b812b542e57e76bb330aa60e08467f203c22719a6
+64,Equipment and muzzles,assets/minecraft/textures/entity/horse/horse_darkbrown.png,replacement,256,256,9,24608ab458c5202479d237f6daed35397de6e6f9ee830db39a18905cc1fa29c3
+64,Equipment and muzzles,assets/minecraft/textures/entity/horse/horse_gray.png,replacement,256,256,9,fa65ce92e22d02362e7f815ffaa73c105c1c517b2ba72c35a25141664888963c
+64,Equipment and muzzles,assets/minecraft/textures/entity/horse/horse_white.png,replacement,256,256,9,ebb2e73b74894a25b5074f0232111425196872a7b6d11d4a5ece7afc162cd5ad
+64,Equipment and muzzles,assets/minecraft/textures/entity/horse/horse_zombie.png,replacement,256,256,15,cbe932a9c1e4c9993ef9c4f06ade22f7d42ac64f8b507b4f057eee6efbd20a58
+64,Equipment and muzzles,assets/minecraft/textures/entity/horse/mule.png,replacement,256,256,8,e3320c38cbd371bba0fedf7c95d26a3209832e5e026d0d38b6bc14e8b1204cd6
+64,Field tools,assets/minecraft/textures/item/bow.png,replacement,64,64,1,1eb6ebba149add744725566fb2dadd225244d20eeabe6ec8f71e97d234e69cc4
+64,Field tools,assets/minecraft/textures/item/bow_pulling_0.png,replacement,64,64,1,30dd0a3d4f24acf1d166195e34c0a58cc96261dff1f4e919df7219fdd6bd470c
+64,Field tools,assets/minecraft/textures/item/bow_pulling_1.png,replacement,64,64,1,a922246658f3675524a31ead83805c9723f03b70525804ba7b0fc8fd017d9c75
+64,Field tools,assets/minecraft/textures/item/bow_pulling_2.png,replacement,64,64,1,2c81c1b44a947cbb76a22cc1af75416ae14105ab0fa57f1295b8bcde78da1d8d
+64,Field tools,assets/minecraft/textures/item/crossbow_arrow.png,replacement,64,64,1,77344fd7557c26c291886b2f927cd235bbac3c58848ced35a8d487fe1ef0a986
+64,Field tools,assets/minecraft/textures/item/crossbow_firework.png,replacement,64,64,1,56d5aabbbc1285897a78229734d6593f29876f82e907b7e5829816952b224796
+64,Field tools,assets/minecraft/textures/item/crossbow_pulling_0.png,replacement,64,64,1,ea1ac65d5624f7a7685f2a1cc9b89fdb1504395cba29af0fcac9632dc20ada40
+64,Field tools,assets/minecraft/textures/item/crossbow_pulling_1.png,replacement,64,64,1,cfd0f1301c4f763d47b60d44f1bab409655976c1bb3eb750c0d3360c9627b3fd
+64,Field tools,assets/minecraft/textures/item/crossbow_pulling_2.png,replacement,64,64,1,c87975db7250e8c5a5f8b6b3cbf1af617ec6a4da974995ec6427ee7d1c6991b0
+64,Field tools,assets/minecraft/textures/item/crossbow_standby.png,replacement,64,64,1,11aeec4f5c8f2c976acfe335c319b8f113877adcffca034364239ccc2e87069f
+64,Field tools,assets/minecraft/textures/item/fishing_rod.png,replacement,64,64,1,8bd68f1a5ba65acbea3f0127282f80f37b98bbb05b0b72cd56152c429de1bd77
+64,Field tools,assets/minecraft/textures/item/fishing_rod_cast.png,replacement,64,64,1,8e8e9164b5a00a34cb8e149d31e10fb3b3e02dd72395888c7f7b6adf618b3fed
+64,Fish,assets/minecraft/textures/item/cod.png,replacement,64,64,1,8316a1eec689416dde1657808e9129ed4e9af707e4236f3cd3e9ca6d351c93e1
+64,Fish,assets/minecraft/textures/item/cooked_cod.png,replacement,64,64,1,ae92abbcab99b7dfb6398f98eca474ad83c9586c558d25ac5dcd3861aafd5224
+64,Fish,assets/minecraft/textures/item/cooked_salmon.png,replacement,64,64,1,4fc8b0864d3b17c5c8ef22bb70c30729808625f16916912df7172b145331501c
+64,Fish,assets/minecraft/textures/item/pufferfish.png,replacement,64,64,1,b38fad589dd2dbc9d9bac2baafca1053446fb89ecdcb2f7b1f871192a61d6155
+64,Fish,assets/minecraft/textures/item/salmon.png,replacement,64,64,1,04b41de89f60fc2ea43c24ce6172538408f78ac5c76e77256903bd693a78649e
+64,Fish,assets/minecraft/textures/item/tropical_fish.png,replacement,64,64,1,e042ae3cdc8069c4809d72e47e05e32bcf1001809b89ba8674313b29a2b1d0c6
+64,Mesh,assets/coppermine/textures/item/iron_mesh.png,replacement,64,64,1,b5bbbc2f844b7df45e459accddc8dba1bed1a599a12483a1648f2647d8d2b43f
+64,Redstone,assets/minecraft/textures/item/comparator.png,replacement,64,64,1,3b29b68b33f121772a2303a006c07a6c52efb5d1561b85cde36de02c96e8e80b
+64,Redstone,assets/minecraft/textures/item/repeater.png,replacement,64,64,1,5e986c979ee95fa746fd90a6dab567cfb98d08a2c56b43955dd6cd90670dc741
+64,Riding sticks and billboards,assets/minecraft/textures/entity/enderdragon/dragon_fireball.png,replacement,64,64,1,7ec8b74d5141dbf86b033ca92cf436216b75b0f864254a09490777a00300b853
+64,Riding sticks and billboards,assets/minecraft/textures/entity/experience_orb.png,replacement,256,256,16,abfbbf65039ed7fc5e4da279daeb2c7e715cf094cdd2130f6544a040f8eaa98c
+64,Riding sticks and billboards,assets/minecraft/textures/entity/fishing_hook.png,replacement,32,32,1,9b643003b51db36bd34600c748a71e0e092474332b6896bbe05f2b35ab780a1a
+64,Riding sticks and billboards,assets/minecraft/textures/item/carrot_on_a_stick.png,replacement,64,64,1,82182fb4bd6fd38769158a0ae0c424552578e703a2d7b49fa63521b0a568317d
+64,Riding sticks and billboards,assets/minecraft/textures/item/warped_fungus_on_a_stick.png,replacement,64,64,1,593eb02fd555400563f2d08d5b9d4adb8dfdcd1fe12ca482d684fc9ffe26f95f
