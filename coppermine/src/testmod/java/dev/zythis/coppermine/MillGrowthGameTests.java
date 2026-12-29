@@ -88,6 +88,17 @@ public final class MillGrowthGameTests {
                 default -> 15;
             };
             h.assertTrue(bill.values().stream().mapToInt(Integer::intValue).sum() == expected, "bill changed " + bill);
+            if (plan.stage() == 3) {
+                h.assertTrue(bill.getOrDefault("precision_funnel", 0) == 2 && bill.getOrDefault("barrel", 0) == 2,
+                    "wrong starter ports " + bill);
+            } else {
+                boolean rolls = plan.branch().equals("crusher");
+                boolean upper = plan.stage() == 4;
+                h.assertTrue(bill.getOrDefault("advanced_compact_water_mill", 0) == (upper ? (rolls ? 3 : 2) : 1)
+                    && bill.getOrDefault("paired_roll_crusher", 0) == (upper && rolls ? 1 : 0)
+                    && bill.getOrDefault("barrel", 0) == (upper && rolls ? 1 : 2)
+                    && bill.getOrDefault("hopper", 0) == 3, "wrong fork or repeated machinery " + bill);
+            }
             LogUtils.getLogger().info("MILL_BILL {} {} additions={}", plan.branch(), plan.stage(), bill);
         }
         var cells = plan.plan().oriented(lot.forward()).stream()
@@ -192,6 +203,8 @@ public final class MillGrowthGameTests {
                                 "detached socket " + proof.activity());
                     }
                     load = Math.round(net.calculateStress());
+                    int upper = branch.equals("crusher") ? 2048 : 1024;
+                    h.assertTrue(load == upper + (plan.stage() == 5 ? 512 : 0), "shared drive load changed " + load);
                 }
                 LogUtils.getLogger().info("MILL_GROW {} stage={} finish_ticks={} flour={} shared_su={}", branch,
                     plan.stage(), h.getTick() - start, goods.countItem(flour), load);
