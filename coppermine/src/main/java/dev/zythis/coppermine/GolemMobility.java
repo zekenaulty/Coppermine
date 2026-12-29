@@ -227,6 +227,7 @@ public final class GolemMobility {
                 continue;
             }
             if(!allowed(port.pos())||!port.pos().closerThan(dock.getBlockPos(),CopperlineConfig.mobileRange()))continue;
+            long sourceRevision = table.revision();
             int deliverySlot=-1;
             ItemStack delivery=ItemStack.EMPTY;
             if(operation==Mode.DELIVER){
@@ -234,7 +235,9 @@ public final class GolemMobility {
                 if(target.isEmpty()){state("Choose a delivery item");return;}
                 if(!level().getBlockState(port.pos()).is(GolemReach.STORAGE)&&ProjectTableEntity.at(level(),port.pos())==null)continue;
                 if (!civicTrip && (!mayDeliver(port) || table == ProjectTableEntity.at(level(), port.pos()))) continue;
-                for(int i=ProjectTableEntity.GRID;i<table.getContainerSize();i++)if(ItemStack.isSameItemSameComponents(table.drawerPreview(i), target)){
+                for (int i = ProjectTableEntity.GRID; i < table.getContainerSize(); i++) {
+                    var held = table.drawerPreview(i);
+                    if (civicTrip ? !held.is(target.getItem()) : !ItemStack.isSameItemSameComponents(held, target)) continue;
                     var trial=table.withdrawAutomated(i,civicTrip ? Math.min(16, civic.remaining()) : 16,true);
                     var handler=level().getCapability(Capabilities.ItemHandler.BLOCK,port.pos(),port.face());
                     if(trial.isEmpty()||handler==null||net.neoforged.neoforge.items.ItemHandlerHelper.insertItemStacked(handler,trial,true).getCount()==trial.getCount())continue;
@@ -261,7 +264,14 @@ public final class GolemMobility {
             }
             if(charge()<reserve(port.pos())){charging=true;state("Charging · need "+reserve(port.pos())+" drive units for trip and return");continue;}
             if (deliverySlot >= 0) {
-                if (table != table() || !permitted(table.getBlockPos()) || !civicTrip && !mayDeliver(port)) continue;
+                if (table != table() || !permitted(table.getBlockPos())) continue;
+                if (!civicTrip) {
+                    var operator = level().getServer().getPlayerList().getPlayer(owner);
+                    if (!enabled || mode != Mode.DELIVER || !mayDeliver(port)
+                            || operator != null && !IntegrationContent.mayWorkAt(operator, level(), table.getBlockPos())
+                            || !ItemStack.isSameItemSameComponents(delivery, sample)
+                            || table.revision() != sourceRevision) continue;
+                }
                 var nowAvailable = table.withdrawAutomated(deliverySlot, delivery.getCount(), true);
                 if (!ItemStack.matches(nowAvailable, delivery)) continue;
                 cargo = table.withdrawAutomated(deliverySlot, delivery.getCount(), false);
@@ -340,11 +350,11 @@ public final class GolemMobility {
                 returnHome("Village order unavailable · returning with cargo safe");
                 return;
             }
-            if (villageOrder == null && mode == Mode.DELIVER && !mayDeliver(destination)) {
-                returnHome("Receiver unavailable · returning with cargo safe");
+            boolean ordinaryDelivery = villageOrder == null && mode == Mode.DELIVER;
+            if (ordinaryDelivery ? !mayDeliver(destination) : !allowed(destination.pos())) {
+                returnHome("Port unavailable · returning with cargo safe");
                 return;
             }
-            if(!allowed(destination.pos())){returnHome("Port unavailable · returning with cargo safe");return;}
             var approach=destination.pos().relative(destination.face());
             if(worker.position().distanceToSqr(Vec3.atBottomCenterOf(approach))<.64&&visiblePort(worker)){
                 visit();returnHome("Returning to workstation");return;

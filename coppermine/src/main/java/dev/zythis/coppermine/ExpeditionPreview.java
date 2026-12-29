@@ -6,7 +6,7 @@ import static net.minecraft.world.item.Items.STONE_BRICKS;
 import java.util.Collections;
 import java.util.List;
 import java.util.Map;
-import java.util.UUID;
+import net.minecraft.core.component.DataComponents;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.player.Player;
@@ -72,7 +72,7 @@ final class ExpeditionPreview {
         }
         var crew = table.coordinator().crew(table);
         var path = path(viewer, table, crew, data);
-        var port = receiver(viewer, table, crew);
+        var port = receiver(viewer, table, crew, data);
         data.putString("Path", path.detail());
         data.putString("Port", port.detail());
         data.putBoolean("Paving", path.active());
@@ -184,13 +184,15 @@ final class ExpeditionPreview {
                 + (others ? " · fittings left" : ""));
     }
 
-    private Destination receiver(ServerPlayer viewer, ProjectTableEntity table, List<AbstractMechanicalGolemEntity> crew) {
+    private Destination receiver(ServerPlayer viewer, ProjectTableEntity table, List<AbstractMechanicalGolemEntity> crew, CompoundTag data) {
         var couriers = crew.stream().filter(w -> w.mobility.mine(viewer) && w.mobility.mode() == GolemMobility.Mode.DELIVER
                 && !w.mobility.villageAssigned() && w.mobility.sample().is(STONE_BRICKS)).toList();
         if (couriers.size() != 1) return Destination.blocked("Set one Deliver worker to plain bricks");
         var worker = couriers.getFirst();
         var drive = worker.mobility;
         if (!Blueprints.access(viewer, worker.getBlockPos(), true)) return Destination.blocked("Check courier access");
+        if (worker instanceof ArtisanGolemEntity a && (a.buildOrder() != null || a.builder.active()))
+            return Destination.blocked("Use a separate courier");
         if (!drive.sample().isComponentsPatchEmpty()) return Destination.blocked("Use a plain Stone Bricks sample");
         if (drive.away() || !drive.cargo().isEmpty())
             return Destination.blocked(drive.phase() + " · cargo " + drive.cargo().getCount() + " · check dock");
@@ -203,10 +205,18 @@ final class ExpeditionPreview {
         if (!Blueprints.access(viewer, pos, true)) return Destination.blocked("Check receiver access");
         if (!port.current(level)) return Destination.blocked("Receiver changed · clear and relink");
         var store = StationEndpoint.storage(level, pos);
-        if (store == table || !(store instanceof ProjectTableEntity || store instanceof BarrelBlockEntity))
+        if (store == table || store != level.getBlockEntity(pos)
+                || !(store instanceof ProjectTableEntity || store instanceof BarrelBlockEntity))
             return Destination.blocked("Link another table or barrel");
-        if (store instanceof BarrelBlockEntity b && b.getLootTable() != null || !store.canOpen(viewer))
-            return Destination.blocked("Check receiver lock or loot");
+        // A key in the viewer's hand does not travel with the worker. Avoid canOpen's
+        // locked-container sound and message on every passive refresh.
+        if (store instanceof BarrelBlockEntity b && b.getLootTable() != null)
+            return Destination.blocked("Open receiver loot first");
+        var lock = store.collectComponents().get(DataComponents.LOCK);
+        if (lock != null && !lock.unlocksWith(ItemStack.EMPTY))
+            return Destination.blocked("Unlock receiver for courier");
+        if (store instanceof ProjectTableEntity other && other.getSlotsForFace(port.face()).length == 0)
+            return Destination.blocked("Open the linked input face");
         var sample = new ItemStack(STONE_BRICKS);
         long held = 0;
         if (store instanceof ProjectTableEntity other) held = other.physicalSupply(sample);
@@ -218,8 +228,8 @@ final class ExpeditionPreview {
         observedCount = held;
         var handler = level.getCapability(Capabilities.ItemHandler.BLOCK, pos, port.face());
         if (handler == null || handler.getSlots() == 0) return Destination.blocked("Open the linked input face");
-        if (!ItemHandlerHelper.insertItemStacked(handler, sample.copyWithCount(4), true).isEmpty())
-            return Destination.blocked(held + " here · make room for four");
+        int fits = 4 - ItemHandlerHelper.insertItemStacked(handler, sample.copyWithCount(4), true).getCount();
+        if (fits == 0) return Destination.blocked(held + " here · make room for four");
         if (!pos.closerThan(worker.getBlockPos(), CopperlineConfig.mobileRange()))
             return Destination.blocked("Move the dock closer");
         if (drive.charge() < drive.reserve(pos)) return Destination.blocked("Charge to " + drive.reserve(pos) + " DU");
@@ -228,6 +238,13 @@ final class ExpeditionPreview {
         var exit = worker.getBlockPos().relative(worker.facing());
         if (!level.isLoaded(exit) || !level.getBlockState(exit).getCollisionShape(level, exit).isEmpty())
             return Destination.blocked("Clear courier exit");
+        if (fits < 4) {
+            // Ordinary Deliver can withdraw a whole load for a partial fit. Never allocate
+            // four here or imply that an enabled courier will wait for all four spaces.
+            data.putInt("Fits", fits);
+            return new Destination(null, 0, drive.enabled(),
+                    fits + " fit · Deliver " + (drive.enabled() ? "can take 4" : "off"));
+        }
         var site = new ConstructionSupply.Site(viewer.getUUID(), port.receiver(), level.dimension().location(), pos, port.face());
         return new Destination(site, 4, drive.enabled(), held + " here · Deliver " + (drive.enabled() ? "on" : "off"));
     }

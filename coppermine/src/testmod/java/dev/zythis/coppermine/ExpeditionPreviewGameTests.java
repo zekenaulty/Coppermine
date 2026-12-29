@@ -64,6 +64,26 @@ public final class ExpeditionPreviewGameTests {
             h.assertTrue(view.equals(preview.read(path.owner, c.table, rows)) && !drive.enabled()
                     && before.equals(c.table.saveCustomOnly(level.registryAccess())) && path.laid() == 0 && c.paid() == 0,
                     "preview changed the site or station");
+            var barrel = (net.minecraft.world.level.block.entity.BarrelBlockEntity) level.getBlockEntity(port);
+            var regs = level.registryAccess();
+            var original = barrel.saveCustomOnly(regs);
+            var locked = original.copy();
+            new net.minecraft.world.LockCode("Test key").addToTag(locked);
+            barrel.loadCustomOnly(locked, regs);
+            var key = new ItemStack(net.minecraft.world.item.Items.STICK);
+            key.set(DataComponents.CUSTOM_NAME, Component.literal("Test key"));
+            path.owner.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, key);
+            drive.configure(path.owner);
+            var denied = preview.read(path.owner, c.table, rows);
+            h.assertTrue(barrel.canOpen(path.owner) && !denied.contains("Send") && !denied.getBoolean("Sending")
+                    && denied.getString("Port").contains("Unlock"), "courier borrowed the viewer's key " + denied);
+            barrel.loadCustomOnly(original, regs);
+            for (int i = 0; i < barrel.getContainerSize(); i++) barrel.setItem(i, c.bricks.copyWithCount(i == 0 ? 62 : 64));
+            var partial = preview.read(path.owner, c.table, rows);
+            h.assertTrue(!partial.contains("Send") && partial.getInt("Fits") == 2 && partial.getBoolean("Sending")
+                    && barrel.getItem(0).getCount() == 62, "partial fit hid an active courier " + partial);
+            drive.configure(path.owner);
+            barrel.loadCustomOnly(original, regs);
             level.setBlockAndUpdate(path.missing.getFirst(), Blocks.STONE_BRICKS.defaultBlockState());
             h.assertTrue(!preview.read(path.owner, c.table, rows).contains("Pave"), "stale fourth cell");
             level.setBlockAndUpdate(path.missing.getFirst(), Blocks.AIR.defaultBlockState());
