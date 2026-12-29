@@ -2,6 +2,7 @@ package dev.zythis.coppermine;
 
 import com.simibubi.create.AllBlocks;
 import com.simibubi.create.content.kinetics.base.DirectionalAxisKineticBlock;
+import com.simibubi.create.content.processing.burner.BlazeBurnerBlock;
 import java.util.List;
 import net.minecraft.world.level.block.Rotation;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
@@ -24,11 +25,11 @@ enum VillageBlueprint {
             List.of("PAAAP", ".AAA.", "PAAAP"),
             List.of("LA.AL", ".AAA.", "LAAAL"))),
     MILL_HOUSE("Milling house", "Mining", 448, 320, 75, 30,
-        () -> new ItemStack(Items.WHEAT, 4), workshop("AKAA", "AMAA", "AAAA")),
+        () -> new ItemStack(Items.WHEAT, 4), workshop("FFFF", "AKAA", "AMAA", "AAAA")),
     PRESS_HOUSE("Pressing house", "Building", 512, 384, 75, 30,
-        () -> new ItemStack(Items.COPPER_INGOT, 2), workshop("ADAA", "AAAA", "AHXA")),
+        () -> new ItemStack(Items.COPPER_INGOT, 2), workshop("FFFF", "AQAA", "AAAA", "AHXA")),
     MIX_HOUSE("Mixing house", "Building", 640, 448, 75, 30,
-        () -> new ItemStack(Items.CLAY_BALL, 4), workshop("AVAA", "AAKA", "AIGA")),
+        () -> new ItemStack(Items.CLAY_BALL, 4), workshop("FZFF", "AVAA", "AAKA", "AIGA")),
     SAWMILL("Sawmill", "Building", 512, 384, 75, 30,
         () -> new ItemStack(Items.OAK_LOG, 2), List.of(
             List.of("FFFF", "FFFF", "FFFF", "FFFF"),
@@ -52,7 +53,7 @@ enum VillageBlueprint {
             List.of("ACCCA", "ACACA", "ACCCA"),
             List.of("AAAAA", "AAAAA", "AAAAA"))),
     DEPOT("Public receiving depot", "Building", 2048, 2048, 300, 120,
-        () -> new ItemStack(PrecisionContent.FUNNEL.get()), List.of(
+        () -> new ItemStack(PrecisionContent.FUNNEL.get(), 2), List.of(
             List.of("FFFFF", "FFFFF", "FFFFF", "FFFFF", "FFFFF"),
             List.of("PAAAP", "AAAAA", "ABDBA", "AAAAA", "PAAAP"),
             List.of("PAAAP", "AAAAA", "AAAAA", "AAAAA", "PAAAP"),
@@ -76,8 +77,8 @@ enum VillageBlueprint {
     }
 
     // The drive sits in the third row. Both front bays and the top of the mill must stay accessible.
-    private static List<List<String>> workshop(String bottom, String middle, String top) {
-        return List.of(List.of("FFFF", "FFFF", "FFFF", "FFFF"),
+    private static List<List<String>> workshop(String floor, String bottom, String middle, String top) {
+        return List.of(List.of("FFFF", "FFFF", floor, "FFFF"),
             List.of("PAAP", "AAAA", bottom, "PAAP"),
             List.of("PAAP", "AAAA", middle, "PAAP"),
             List.of("P..P", "....", top, "P..P"),
@@ -138,6 +139,8 @@ enum VillageBlueprint {
             case 'C' -> hot ? "mature Nether wart above soul sand" : "ripe crop above farmland";
             case 'B' -> "barrel";
             case 'D' -> "Create Depot";
+            case 'Q' -> "Depot for sheets or Basin for compacting";
+            case 'Z' -> "Floor, Solar Heat Receiver, Solar Hearth or fueled Blaze Burner";
             case 'K' -> "hand crank under the shaft";
             case 'M' -> "millstone";
             case 'H' -> "mechanical press, shaft toward crank";
@@ -158,7 +161,7 @@ enum VillageBlueprint {
     static BlockState sample(char symbol, boolean hot) {
         return switch (symbol) {
             case 'A' -> Blocks.AIR.defaultBlockState();
-            case 'F' -> Blocks.STONE_BRICKS.defaultBlockState();
+            case 'F', 'Z' -> Blocks.STONE_BRICKS.defaultBlockState();
             case 'P' -> Blocks.OAK_FENCE.defaultBlockState();
             case 'L' -> Blocks.LANTERN.defaultBlockState();
             case 'R' -> Blocks.SPRUCE_SLAB.defaultBlockState();
@@ -166,7 +169,7 @@ enum VillageBlueprint {
             case 'C' -> hot ? Blocks.NETHER_WART.defaultBlockState().setValue(net.minecraft.world.level.block.NetherWartBlock.AGE, 3)
                 : Blocks.WHEAT.defaultBlockState().setValue(CropBlock.AGE, 7);
             case 'B' -> Blocks.BARREL.defaultBlockState();
-            case 'D' -> AllBlocks.DEPOT.getDefaultState();
+            case 'D', 'Q' -> AllBlocks.DEPOT.getDefaultState();
             case 'K', 'X' -> AllBlocks.HAND_CRANK.getDefaultState().setValue(BlockStateProperties.FACING,
                 symbol == 'K' ? Direction.DOWN : Direction.WEST);
             case 'S' -> AllBlocks.MECHANICAL_SAW.getDefaultState().setValue(BlockStateProperties.FACING, Direction.UP)
@@ -194,7 +197,8 @@ enum VillageBlueprint {
         boolean hot = level.dimensionType().ultraWarm();
         return switch (symbol) {
             case 'A' -> state.getCollisionShape(level, pos).isEmpty() && state.getFluidState().isEmpty();
-            case 'F' -> gardenSoil(level, pos, state) || ((state.is(BlockTags.PLANKS)
+            case 'Q' -> AllBlocks.DEPOT.has(state) || AllBlocks.BASIN.has(state);
+            case 'F', 'Z' -> (symbol == 'Z' && basinHeater(state)) || gardenSoil(level, pos, state) || ((state.is(BlockTags.PLANKS)
                 || state.is(Blocks.COBBLESTONE) || state.is(Blocks.STONE_BRICKS) || state.is(Blocks.SMOOTH_STONE)
                 || state.is(Blocks.POLISHED_BLACKSTONE_BRICKS) || state.is(Blocks.END_STONE_BRICKS)
                 || state.is(Blocks.CUT_SANDSTONE) || state.is(Blocks.TERRACOTTA))
@@ -223,6 +227,14 @@ enum VillageBlueprint {
             case 'G' -> state.is(expected.getBlock()) && state.getValue(BlockStateProperties.AXIS) == Direction.Axis.Y;
             default -> false;
         };
+    }
+
+    // Only the socket under the mixer may take a heater. A captured blaze stays installed
+    // between meals. Create still requires actual Kindled heat when it commits a brass batch.
+    static boolean basinHeater(BlockState state) {
+        return state.getBlock() instanceof SolarHeatReceiverBlock || state.getBlock() instanceof SolarHearthBlock
+            || AllBlocks.BLAZE_BURNER.has(state) && state.getValue(BlazeBurnerBlock.HEAT_LEVEL)
+                .isAtLeast(BlazeBurnerBlock.HeatLevel.SMOULDERING);
     }
 
     private static boolean gardenSoil(Level level, BlockPos pos, BlockState state) {

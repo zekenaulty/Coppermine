@@ -371,6 +371,13 @@ public final class IntegratedKilnEntity extends AbstractFurnaceBlockEntity imple
         // If fuel actually takes over, its own cook timer is authoritative for this charge.
         int heat=k.dataAccess.get(0), previousCook=k.dataAccess.get(2), previousOutput=k.getItem(2).getCount(); boolean hadInput=!k.getItem(0).isEmpty();
         AbstractFurnaceBlockEntity.serverTick(l,pos,state,k);
+        // A working Tier V tower recirculates the heat of a successful fuel tick.
+        // Vanilla still owns admission, fuel, the final tick, XP and the exact product.
+        int cooked = k.dataAccess.get(2);
+        if (cooked > previousCook && cooked + 1 < k.dataAccess.get(3) && WorkshopSpecialists.active(k)) {
+            k.dataAccess.set(2, Math.min(k.dataAccess.get(3) - 1, cooked + 7));
+            k.setChanged();
+        }
         if (k.getItem(2).getCount() > previousOutput)
             VillageSchematics.produced(k, "smelting", k.getItem(2).getCount() - previousOutput);
         if(!k.batch.isEmpty()&&(k.dataAccess.get(2)>previousCook||k.getItem(2).getCount()>previousOutput)){k.clearFanWork();k.setChanged();} // fuel took over

@@ -464,7 +464,9 @@ public abstract class AbstractMechanicalGolemEntity extends KineticBlockEntity i
     /** Work speed, not generated rotation: skill never bypasses a machine's RPM or stress requirements. */
     protected float workSpeed(float rpm, GolemSkills.Discipline skill) {
         float bonus=skillSpeedBonus(skill)+recipes.percent(workingRecipe())*.01f;
-        return rpm*(1+Math.min(CopperlineConfig.golemSkillMaxBonus(),bonus));
+        float rate = rpm*(1+Math.min(CopperlineConfig.golemSkillMaxBonus(),bonus));
+        // The two installed workers share jigs. Portable workers and detached docks cannot borrow them.
+        return !beltMounted() && docks == null && WorkshopSpecialists.active(this) ? rate * 2 : rate;
     }
     /** A tool visibly doing the current job; no invented equipment for workers without tool slots. */
     public ItemStack activeTool() { return ItemStack.EMPTY; }

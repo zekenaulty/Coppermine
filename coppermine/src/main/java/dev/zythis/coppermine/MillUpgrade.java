@@ -110,7 +110,6 @@ public final class MillUpgrade {
                 || !dimension(player).equals(record.getString("Dimension")) || record.getInt("LayoutVersion") != 1
                 || !WorkshopPlan.valid(family, current, branch))
             return reject(player, "The registered workshop layout or tier is unknown.");
-        if (current == 5) return reject(player, WorkshopPlan.name(family, current, branch) + " · Tier V complete.");
         if (level.dimensionType().ultraWarm()) return reject(player, "These drives need a world where water stays.");
         var lot = WorkshopLot.of(family, BlockPos.of(record.getLong("Ground")), facing);
         var box = lot.bounds();
@@ -127,7 +126,7 @@ public final class MillUpgrade {
             case 3 -> family == VillageBlueprint.MILL_HOUSE && selected.equals("crusher") ? "crusher" : WorkshopPlan.specialty(family);
             default -> branch;
         };
-        WorkshopPlan target = WorkshopPlan.of(family, current + 1, path);
+        WorkshopPlan target = WorkshopPlan.of(family, Math.min(current + 1, 5), path);
         if (ticket.isEmpty()) {
             if (Blueprints.occupied(ledger) || ledger.contains(VillageBoard.PENDING))
                 return reject(player, "Finish or set aside the other blueprint first.");
@@ -157,8 +156,12 @@ public final class MillUpgrade {
         var target = site.target;
         var offer = new Offer(UUID.randomUUID(), site.id, site.attempt, stone.immutable(), dimension(player),
             level.getGameTime() + 6000, target);
-        OFFERS.put(player, offer);
-        data.putUUID("Token", offer.token);
+        boolean complete = site.record.getInt("Stage") == 5;
+        if (complete) data.putBoolean("ReadOnly", true);
+        else {
+            OFFERS.put(player, offer);
+            data.putUUID("Token", offer.token);
+        }
         data.putString("Mill", site.id.toString().substring(0, 8));
         data.putString("Title", target.plan().title());
         data.putInt("Height", site.lot.height());
@@ -168,10 +171,32 @@ public final class MillUpgrade {
         data.put("Steps", WorkshopInstructions.steps(target));
         data.putInt("GroundY", site.lot.ground().getY());
         data.put("Cells", WaterMillPlan.survey(level, site.lot, target));
+        if (target.family() == VillageBlueprint.PRESS_HOUSE && site.record.getInt("Stage") >= 2) {
+            var bench = new CompoundTag();
+            bench.putString("Title", "Clockmaker bench");
+            bench.putBoolean("ReadOnly", true);
+            bench.putString("Mill", data.getString("Mill"));
+            bench.putInt("Height", site.lot.height());
+            bench.putInt("Stage", site.record.getInt("Stage"));
+            bench.putInt("GroundY", site.lot.ground().getY());
+            bench.put("Cells", WaterMillPlan.survey(level, site.lot, WorkshopClockmaker.plan(), null));
+            var steps = new net.minecraft.nbt.ListTag();
+            for (var step : WorkshopClockmaker.steps()) steps.add(net.minecraft.nbt.StringTag.valueOf(step));
+            bench.put("Steps", steps);
+            bench.putString("Status", WorkshopClockmaker.ready(level, site.lot)
+                ? "Bench powered. See How to for the five assembly rounds."
+                : "Optional side bench. Follow this plan by hand. Your tier and current guide stay put.");
+            data.put("Bench", bench);
+        }
         boolean active = site.attempt != null;
         data.putBoolean("Active", active);
         String status;
-        if (target.originalMill()) {
+        if (complete) {
+            String problem = WorkshopTrial.check(level, site.lot, target, false);
+            status = problem.isEmpty() ? "Specialist active. " + WorkshopInstructions.benefit(target.family())
+                : "Specialist paused. " + problem;
+            data.putBoolean("Working", problem.isEmpty());
+        } else if (target.originalMill()) {
             boolean proven = active && MillTrial.proven(site.mill(), site.lot, site.attempt);
             data.putBoolean("Proven", proven);
             data.putBoolean("Armed", active);
@@ -204,7 +229,7 @@ public final class MillUpgrade {
         if (offer == null || !offer.token.equals(choice.token) || choice.action < -1 || choice.action > TEST
                 || !offer.dimension.equals(dimension(player)) || player.serverLevel().getGameTime() > offer.expires) return false;
         var site = resolve(player, offer.stone, offer.target.branch());
-        if (site == null || !site.id.equals(offer.building) || !Objects.equals(site.attempt, offer.attempt)
+        if (site == null || site.record.getInt("Stage") == 5 || !site.id.equals(offer.building) || !Objects.equals(site.attempt, offer.attempt)
                 || site.target != offer.target) return false;
         var ledger = VillageCommissions.ledger(player);
         var level = player.serverLevel();

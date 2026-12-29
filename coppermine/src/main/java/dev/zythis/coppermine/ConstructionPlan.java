@@ -45,7 +45,16 @@ public record ConstructionPlan(String title, List<Cell> cells) {
         public boolean clearance() { return symbol == 'A' || sample.isAir(); }
 
         public boolean matches(Level level, BlockPos pos) {
-            if (!alternatives.isEmpty() && alternatives.contains(level.getBlockState(pos).getBlock())) return true;
+            if (!alternatives.isEmpty()) {
+                var actual = level.getBlockState(pos);
+                if (alternatives.contains(actual.getBlock())) {
+                    if (!(sample.getBlock() instanceof CompactWaterMillBlock)) return true;
+                    var expected = sample.getValue(net.minecraft.world.level.block.state.properties.BlockStateProperties.HORIZONTAL_AXIS);
+                    return actual.getFluidState().isEmpty() && (actual.getBlock() instanceof CompactWaterMillBlock
+                        ? actual.getValue(net.minecraft.world.level.block.state.properties.BlockStateProperties.HORIZONTAL_AXIS)
+                        : actual.getValue(net.minecraft.world.level.block.state.properties.BlockStateProperties.AXIS)) == expected;
+                }
+            }
             if (Character.isLowerCase(symbol)) return WaterMillPlan.matches(level, pos, symbol, sample);
             if (symbol != 0) return VillageBlueprint.matches(level, pos, symbol, sample);
             return VillageSchematics.matches(level.getBlockState(pos), sample, properties);

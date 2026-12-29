@@ -81,7 +81,7 @@ public final class PrecisionExtractorEntity extends BlockEntity implements MenuP
                         || receiver instanceof com.simibubi.create.content.kinetics.millstone.MillstoneBlockEntity
                         || receiver instanceof com.simibubi.create.content.kinetics.saw.SawBlockEntity
                         || receiver instanceof com.simibubi.create.content.processing.basin.BasinBlockEntity)
-                        && WorkshopTrial.acceptedInput(this, sample))
+                        && WorkshopTrial.acceptedInput(this, sample, moved))
                     VillageSchematics.produced(this, "intake", moved);
             }
             stack.shrink(moved);if(stack.isEmpty())buffer.remove(entry);

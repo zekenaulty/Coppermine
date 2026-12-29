@@ -91,6 +91,8 @@ public final class WaterMillPlan {
         return switch (cell.symbol()) {
             case 'A', 'f' -> "";
             case 'F' -> "Floor block";
+            case 'Q' -> "Depot or Basin";
+            case 'Z' -> "Floor or sealed heater";
             case 'P' -> "Post";
             case 'R' -> "Roof block";
             case 'G' -> "Cogwheel";
@@ -131,8 +133,11 @@ public final class WaterMillPlan {
     }
 
     static ListTag survey(ServerLevel level, WorkshopLot lot, WorkshopPlan upgrade) {
+        return survey(level, lot, upgrade.plan(), upgrade.stage() == 2 ? upgrade.family() : null);
+    }
+
+    static ListTag survey(ServerLevel level, WorkshopLot lot, ConstructionPlan plan, VillageBlueprint swap) {
         var report = new ListTag();
-        var plan = upgrade.plan();
         var oriented = plan.oriented(lot.forward());
         for (int i = 0; i < oriented.size(); i++) {
             var cell = oriented.get(i);
@@ -144,7 +149,7 @@ public final class WaterMillPlan {
             row.putInt("Y", offset.getY());
             row.putInt("Z", offset.getZ());
             row.putString("State", cell.matches(level, pos) ? "keep" : state.isAir() ? "add"
-                : upgrade.stage() == 2 && starterCrank(lot, pos, state, upgrade.family().name()) ? "swap" : "blocked");
+                : swap != null && starterCrank(lot, pos, state, swap.name()) ? "swap" : "blocked");
             row.putString("Need", cell.label(false));
             row.putString("Have", state.getBlock().getDescriptionId());
             if (cell.symbol() == 0) {
@@ -156,6 +161,12 @@ public final class WaterMillPlan {
                         for (var block : cell.alternatives())
                             options.add(net.minecraft.nbt.StringTag.valueOf(block.getDescriptionId()));
                         row.put("Alternatives", options);
+                        if (!(cell.sample().getBlock() instanceof CompactWaterMillBlock)) {
+                            // Grilles list iron bars first, roof slopes list a local solid block last.
+                            var local = cell.sample().is(Blocks.WAXED_COPPER_GRATE)
+                                ? cell.alternatives().getFirst() : cell.alternatives().getLast();
+                            row.putString("LocalKey", local.getDescriptionId());
+                        }
                     }
                 }
             } else row.putString("Item", cost(cell, state));

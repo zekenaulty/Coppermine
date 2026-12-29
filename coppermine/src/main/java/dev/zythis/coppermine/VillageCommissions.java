@@ -82,6 +82,7 @@ final class VillageCommissions {
     static final class Villages extends SavedData {
         private final CompoundTag villages;
         private final CompoundTag workshops = new CompoundTag();
+        final WorkshopSpecialists specialists = new WorkshopSpecialists();
         private final java.util.Map<Long, String> byStart = new java.util.HashMap<>();
         private final Set<String> unlinked = new java.util.HashSet<>();
 
@@ -99,6 +100,8 @@ final class VillageCommissions {
         static Villages load(CompoundTag saved, HolderLookup.Provider lookup) {
             var registry = new Villages(saved.getCompound("Villages"));
             registry.workshops.merge(saved.getCompound("Workshops"));
+            for (String key : registry.workshops.getAllKeys())
+                registry.specialists.index(key, registry.workshops.getCompound(key));
             return registry;
         }
 
@@ -223,6 +226,7 @@ final class VillageCommissions {
         void establish(UUID id, CompoundTag data) {
             if (workshops.contains(id.toString())) return;
             workshops.put(id.toString(), data);
+            specialists.index(id.toString(), data);
             setDirty();
         }
 

@@ -86,9 +86,20 @@ public final class HydraulicWashingChamberEntity extends FanModuleEntity {
             if(!acceptsManual(batch)){finish(null);return;} // a datapack removed the previously accepted recipe
             workLeft=requiredExposures(batch.getCount());
         }
-        setActive(true);workLeft=Math.max(0,workLeft-4);
+        // The raised head race accelerates real fan work. No water or no drive still stops it.
+        boolean specialist = WorkshopSpecialists.active(this);
+        int currents = specialist ? Math.clamp(Math.round(Math.abs(getSpeed()) * 0.625f), 4, 160) : 4;
+        setActive(true);workLeft=Math.max(0,workLeft-currents);
         if(workLeft>0){setChanged();return;}
-        finish(AllFanProcessingTypes.SPLASHING.process(batch,level));
+        var products = AllFanProcessingTypes.SPLASHING.process(batch,level);
+        if (specialist && products != null) {
+            var extra = WorkshopSpecialists.recovery(batch, products);
+            if (!extra.isEmpty()) {
+                products = new java.util.ArrayList<>(products);
+                products.add(extra);
+            }
+        }
+        finish(products);
     }
     private void finish(java.util.List<ItemStack> rolled){
         if(rolled==null)discharge.addLast(batch.copy()); // recipe disappeared while processing

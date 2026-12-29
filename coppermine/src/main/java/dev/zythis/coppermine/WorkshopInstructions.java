@@ -15,7 +15,20 @@ final class WorkshopInstructions {
             add(out, crusher ? "This route crushes gravel. For iron alone, select Ore mill first."
                 : "This route mills iron. For more metals, select Crushing plant first.");
         add(out, "Choose Guide all or Guide layer. Build by hand, facing in from the door.");
-        if (plan.stage() >= 3) add(out, "Hover a square for materials. Also fits lists local substitutes for the trim.");
+        if (plan.stage() >= 3) {
+            add(out, "Island counts local blocks. Choose Style for the illustrated roof. A solid block fits a stair slot.");
+            if (plan.stage() == 3) {
+                add(out, "At 180 village reputation, finish the Public receiving depot for both Precision Funnels. Or craft them in JEI.");
+                add(out, "Rinse 64 sand by hand with a Copper Mesh. Four Luminous Grit make one dust. Four dust make Glowstone. You have enough for both lights.");
+                if (family == VillageBlueprint.PRESS_HOUSE || family == VillageBlueprint.BLAST_HOUSE)
+                    add(out, "Press two stone and one gravel in an unheated Basin. Stonecut the Cobbled Deepslate into bricks or tiles. Ada sells it at Mining 3.");
+            }
+        }
+        if (plan.stage() >= 4) {
+            add(out, "Choose a sealed mill or fit a Shaft on the same axis and supply it from a shared compact mill. Count the load before connecting.");
+            add(out, "To learn compact drives, turn a gauge at 256 RPM with four water wheels. Crouch-use copper on the gauge.");
+        }
+        if (plan.stage() == 5) add(out, benefit(family));
         if (family == VillageBlueprint.BLAST_HOUSE)
             add(out, "Keep the Sealed Blast Grate, hood and stone stop in place. Never pour lava.");
         if (family == VillageBlueprint.WASH_HOUSE)
@@ -35,6 +48,14 @@ final class WorkshopInstructions {
         }
         add(out, "Keep the wheel running. Crouch-use the book on the machine and choose Finish.");
         return out;
+    }
+
+    static String benefit(VillageBlueprint family) {
+        return switch (family) {
+            case MILL_HOUSE, WASH_HOUSE, BLAST_HOUSE ->
+                "Working Tier V towers recover three grains per fine or three washed piles per pile. More RPM speeds up the washer. Fuel cooks in about an eighth of the time.";
+            default -> "Tier V shares the crew's tools. Both installed workers earn twice the work per turn. Orders still need their ingredients and heat.";
+        };
     }
 
     private static void add(ListTag out, String text) {
@@ -91,12 +112,32 @@ final class WorkshopInstructions {
         if (family == VillageBlueprint.MILL_HOUSE)
             add(out, "The guide counts fresh milling automatically. Leave room for flour and seeds.");
         else {
-            add(out, family == VillageBlueprint.MIX_HOUSE ? "Check the Mixer reaches 32 RPM. Empty the Basin."
-                : "Clear all workpieces from the machine and Depots.");
+            if (family == VillageBlueprint.MIX_HOUSE) add(out, "Check the Mixer reaches 32 RPM.");
+            if (!processChoices(out, family)) add(out, "Clear all workpieces from the machine and Depots.");
             test(out);
         }
-        var trial = batch(family);
-        add(out, "Put " + trial.ingredients() + " " + trial.where() + ". Wait for " + trial.product() + ".");
+        if (family == VillageBlueprint.PRESS_HOUSE || family == VillageBlueprint.MIX_HOUSE)
+            add(out, "Load just the chosen batch. Wait for the result.");
+        else {
+            var trial = batch(family);
+            add(out, "Put " + trial.ingredients() + " " + trial.where() + ". Wait for " + trial.product() + ".");
+        }
+    }
+
+    private static boolean processChoices(ListTag out, VillageBlueprint family) {
+        if (family == VillageBlueprint.PRESS_HOUSE) {
+            add(out, "Fit an empty Depot or Basin two below the Press. Leave one air gap.");
+            add(out, "Depot. Press 1 Copper Ingot into a Copper Sheet.");
+            add(out, "Basin. Compact exactly 2 Stone and 1 Gravel into Cobbled Deepslate. Extra stone can make bricks.");
+            return true;
+        }
+        if (family == VillageBlueprint.MIX_HOUSE) {
+            add(out, "Empty the Basin. Mix 1 Sand, 1 Gravel and 1 Clay Ball for 2 Dirt.");
+            add(out, "Or heat 1 Copper Ingot and 1 Zinc Ingot for 2 Brass Ingots.");
+            add(out, "For brass, put a Solar Heat Receiver, Solar Hearth or fueled Blaze Burner under the Basin. Reach Kindled heat. No open fire.");
+            return true;
+        }
+        return false;
     }
 
     private static void shipping(ListTag out, VillageBlueprint family) {
@@ -108,12 +149,14 @@ final class WorkshopInstructions {
         add(out, "Keep the flat roof under the gable. Aim both Precision Funnels " + direction + ".");
         add(out, "Put the supply barrel before the feed funnel and a barrel past the exit funnel.");
         add(out, "Use First match, Always and 1 per turn on both. Keep the feed filter empty.");
+        boolean choice = processChoices(out, family);
         var trial = batch(family);
-        add(out, "Open the output funnel empty-handed. Drag only " + trial.product() + " from JEI into its filter.");
-        add(out, "Empty the supply barrel. Clear the funnels, starter machine and any Depots.");
+        String product = choice ? "your chosen product" : trial.product();
+        add(out, "Open the exit funnel empty-handed. Drag only " + product + " from JEI into its filter.");
+        add(out, "Clear the supply barrel, funnels, starter machine and any Depots.");
         test(out);
-        add(out, "Put " + trial.ingredients() + " in the supply barrel. Let both funnels do the work.");
-        add(out, "Watch for " + trial.product() + " in the goods barrel.");
+        add(out, "Put " + (choice ? "one matching batch" : trial.ingredients()) + " in the supply barrel. Let both funnels work.");
+        add(out, "Watch for " + product + " in the goods barrel.");
     }
 
     private static void tower(ListTag out, boolean crusher, boolean top) {

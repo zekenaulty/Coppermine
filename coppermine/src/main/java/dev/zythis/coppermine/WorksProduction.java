@@ -2,7 +2,13 @@ package dev.zythis.coppermine;
 
 import com.simibubi.create.AllItems;
 import com.simibubi.create.content.kinetics.millstone.MillstoneBlockEntity;
+import com.simibubi.create.content.kinetics.mixer.MechanicalMixerBlockEntity;
+import com.simibubi.create.content.kinetics.press.MechanicalPressBlockEntity;
 import com.simibubi.create.content.kinetics.saw.SawBlockEntity;
+import com.simibubi.create.content.processing.burner.BlazeBurnerBlock.HeatLevel;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.Recipe;
@@ -12,20 +18,35 @@ import net.minecraft.world.level.block.entity.BlockEntity;
 public final class WorksProduction {
     private WorksProduction() {}
 
+    /** Called only after BasinRecipe.apply commits. Ignore simulations and lookalike recipes. */
     public static void mixed(BlockEntity basin, Recipe<?> recipe) {
-        if (basin.getLevel() instanceof net.minecraft.server.level.ServerLevel level
-                && level.getBlockEntity(basin.getBlockPos().above(2)) instanceof
-                    com.simibubi.create.content.kinetics.mixer.MechanicalMixerBlockEntity mixer
+        if (!(basin.getLevel() instanceof ServerLevel level)) return;
+        var operator = level.getBlockEntity(basin.getBlockPos().above(2));
+        if (operator instanceof MechanicalPressBlockEntity press) {
+            // A Basin charge cannot earn a sheet receipt in a village press shed.
+            if (press.getPersistentData().contains(WorkshopTrial.KEY)
+                    && isRecipe(level, recipe, Copperline.id("compacting/cobbled_deepslate"))) {
+                WorkshopTrial.produced(press, "pressing", recipe.getResultItem(level.registryAccess()).getItem());
+                press.setChanged();
+            }
+        } else if (operator instanceof MechanicalMixerBlockEntity mixer
                 && HydraulicCommission.running(mixer) && mixer.isSpeedRequirementFulfilled()) {
-            // Only the committed three-ingredient mixing recipe counts. The crafting recipe also makes dirt.
-            boolean loam = basin.getPersistentData().contains(WorkshopTrial.KEY)
-                && level.getRecipeManager().byKey(Copperline.id("mixing/loam")).filter(h -> h.value() == recipe).isPresent();
-            VillageSchematics.produced(basin, "mixing", 1, loam ? recipe.getResultItem(level.registryAccess()).getItem() : null);
+            Item sample = null;
+            if (basin.getPersistentData().contains(WorkshopTrial.KEY)
+                    && (isRecipe(level, recipe, Copperline.id("mixing/loam"))
+                        || isRecipe(level, recipe, ResourceLocation.parse("create:mixing/brass_ingot"))
+                            && WorkshopHeat.below(level, basin.getBlockPos()).isAtLeast(HeatLevel.KINDLED)))
+                sample = recipe.getResultItem(level.registryAccess()).getItem();
+            VillageSchematics.produced(basin, "mixing", 1, sample);
         }
     }
 
+    private static boolean isRecipe(ServerLevel level, Recipe<?> recipe, ResourceLocation id) {
+        return level.getRecipeManager().byKey(id).filter(holder -> holder.value() == recipe).isPresent();
+    }
+
     public static void pressed(BlockEntity press, ItemStack result) {
-        if (press.getLevel() instanceof net.minecraft.server.level.ServerLevel level
+        if (press.getLevel() instanceof ServerLevel level
                 && level.getBlockEntity(press.getBlockPos().below(2)) instanceof
                     com.simibubi.create.content.logistics.depot.DepotBlockEntity)
             VillageSchematics.produced(press, "pressing", 1, result.getItem());

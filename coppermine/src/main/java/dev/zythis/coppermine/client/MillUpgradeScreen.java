@@ -41,7 +41,7 @@ public final class MillUpgradeScreen extends Screen {
         }
     }
 
-    private record Cell(int x, int y, int z, Mark mark, String item, String have, String need) {
+    private record Cell(int x, int y, int z, Mark mark, String item, String local, String have, String need) {
         int left() { return GRID_X + (x + 2) * STEP; }
         int top() { return GRID_Y + (8 - z) * STEP; }
 
@@ -58,6 +58,7 @@ public final class MillUpgradeScreen extends Screen {
     private record Line(int number, FormattedCharSequence text) {}
 
     private final CompoundTag data;
+    private final MillUpgradeScreen parent;
     private final int layers;
     private final List<Cell> cells = new ArrayList<>();
     private final Map<Mark, Integer> counts = new EnumMap<>(Mark.class);
@@ -65,11 +66,12 @@ public final class MillUpgradeScreen extends Screen {
     private List<Map.Entry<String, Integer>> bill;
     private List<FormattedCharSequence> status;
     private int left, top, layer, page;
-    private boolean layerOnly, help;
-    private Button lower, higher, scope, tips, prev, next;
+    private boolean layerOnly, help, island = true;
+    private Button lower, higher, scope, tips, prev, next, palette;
 
-    private MillUpgradeScreen(CompoundTag data) {
+    private MillUpgradeScreen(CompoundTag data, MillUpgradeScreen parent) {
         super(Component.literal(data.getString("Title")));
+        this.parent = parent;
         this.data = data;
         layers = data.getInt("Height") == 16 ? 16 : 9;
         var rows = data.getList("Cells", Tag.TAG_COMPOUND);
@@ -85,10 +87,12 @@ public final class MillUpgradeScreen extends Screen {
             var key = row.getString("ItemKey");
             String item = key.isBlank() ? row.getString("Item") : Component.translatable(key).getString();
             String need = row.getString("Need");
+            var localKey = row.getString("LocalKey");
+            String local = localKey.isBlank() ? item : Component.translatable(localKey).getString();
             for (var alt : row.getList("Alternatives", Tag.TAG_STRING))
                 need += "\nAlso fits  " + Component.translatable(alt.getAsString()).getString();
             var cell = new Cell(row.getInt("X"), row.getInt("Y"), row.getInt("Z"), mark,
-                item, Component.translatable(row.getString("Have")).getString(), need);
+                item, local, Component.translatable(row.getString("Have")).getString(), need);
             cells.add(cell);
             if (mark != Mark.KEEP) first = Math.min(first, cell.y);
         }
@@ -96,7 +100,7 @@ public final class MillUpgradeScreen extends Screen {
     }
 
     public static void open(CompoundTag data) {
-        Minecraft.getInstance().setScreen(new MillUpgradeScreen(data));
+        Minecraft.getInstance().setScreen(new MillUpgradeScreen(data, null));
     }
 
     @Override public boolean isPauseScreen() { return false; }
@@ -108,6 +112,10 @@ public final class MillUpgradeScreen extends Screen {
         paginateSteps();
         lower = button("<", 8, 48, 20, "Lower layer", () -> show(layer - 1));
         higher = button(">", 100, 48, 20, "Higher layer", () -> show(layer + 1));
+        palette = button("", RIGHT, 48, 51, "Switch the bill between island supplies and the illustrated design. You can mix both.", () -> {
+            island = !island;
+            show(layer);
+        });
         scope = button("", 183, 48, 65, "Change which layers count toward the bill.", () -> {
             layerOnly = !layerOnly;
             show(layer);
@@ -122,6 +130,15 @@ public final class MillUpgradeScreen extends Screen {
         var alternate = data.getString("Alternative");
         if (!alternate.isBlank())
             button(fit(alternate, 104), 8, 188, 112, "View the other plan for this site.\n" + alternate, () -> choose(22));
+        if (data.contains("Bench"))
+            button("Clockmaker", 8, 188, 112, "Build the side bench for your first Precision Mechanism.", () ->
+                minecraft.setScreen(new MillUpgradeScreen(data.getCompound("Bench"), this)));
+        if (data.getBoolean("ReadOnly")) {
+            if (parent != null) button("Workshop", 8, 211, 82, "Return to the workshop.", () -> minecraft.setScreen(parent));
+            button("Back", 250, 211, 54, "Close the book.", this::onClose);
+            show(layer);
+            return;
+        }
         boolean active = data.getBoolean("Active");
         boolean trial = !data.getBoolean("OriginalMill");
         button("Guide all", 8, 211, trial ? 54 : 61, "Project all layers. Build by hand.", () -> choose(-1));
@@ -184,6 +201,8 @@ public final class MillUpgradeScreen extends Screen {
         layer = Math.clamp(target, 0, layers - 1);
         lower.active = layer > 0;
         higher.active = layer + 1 < layers;
+        palette.visible = !help && cells.stream().anyMatch(c -> !c.item.equals(c.local));
+        palette.setMessage(Component.literal(island ? "Island" : "Style"));
         scope.visible = !help;
         scope.setMessage(Component.literal(layerOnly ? "All layers" : "This layer"));
         tips.setMessage(Component.literal(help ? "Supplies" : "How to"));
@@ -192,7 +211,7 @@ public final class MillUpgradeScreen extends Screen {
         for (var cell : cells) {
             if (layerOnly && cell.y != layer) continue;
             counts.merge(cell.mark, 1, Integer::sum);
-            if (cell.mark != Mark.KEEP && !cell.item.isBlank()) remaining.merge(cell.item, 1, Integer::sum);
+            if (cell.mark != Mark.KEEP && !cell.item.isBlank()) remaining.merge(island ? cell.local : cell.item, 1, Integer::sum);
         }
         bill = List.copyOf(remaining.entrySet());
         turn(help ? page : 0);
@@ -220,7 +239,8 @@ public final class MillUpgradeScreen extends Screen {
         g.drawCenteredString(font, "Tier " + data.getInt("Stage"), x + 27, y + 9, GOLD);
         g.drawString(font, fit(getTitle().getString(), 129), x + 51, y + 9, TEXT);
         g.drawString(font, data.getString("Mill"), x + 185, y + 9, MUTED);
-        String mode = data.getBoolean("Proven") ? "Proven" : data.getBoolean("Armed") ? "Testing"
+        String mode = parent != null ? "Side bench" : data.getBoolean("ReadOnly") ? data.getBoolean("Working") ? "Working" : "Paused"
+            : data.getBoolean("Proven") ? "Proven" : data.getBoolean("Armed") ? "Testing"
             : data.getBoolean("Active") ? "Building" : "Preview";
         g.drawString(font, mode, x + 303 - font.width(mode), y + 9, Mark.KEEP.ink);
         for (int i = 0; i < Math.min(status.size(), 2); i++)
@@ -250,20 +270,20 @@ public final class MillUpgradeScreen extends Screen {
             g.drawCenteredString(font, cell.mark.symbol, cx + 5, cy + 2, cell.mark.ink);
         }
         g.drawCenteredString(font, "Front", left + 64, top + 179, GOLD);
-        if (data.getString("Alternative").isBlank())
+        if (data.getString("Alternative").isBlank() && !data.contains("Bench"))
             g.drawCenteredString(font, "Scroll for layers", left + 64, top + 193, MUTED);
     }
 
     private void materials(GuiGraphics g) {
         int x = left + RIGHT;
-        g.drawString(font, layerOnly ? "Layer " + layer : "All layers", x, top + 53, GOLD);
+        if (!palette.visible) g.drawString(font, layerOnly ? "Layer " + layer : "All layers", x, top + 53, GOLD);
         for (Mark mark : Mark.values()) {
             int n = mark.ordinal();
             g.drawString(font, mark.symbol + " " + mark.label + " " + counts.getOrDefault(mark, 0),
                 x + 85 * (n % 2), top + 72 + 11 * (n / 2), mark.ink);
         }
         g.fill(x, top + 96, left + 304, top + 97, RULE);
-        g.drawString(font, "Still needed", x, top + 101, GOLD);
+        g.drawString(font, layerOnly ? "Needed on layer " + layer : "Needed on all layers", x, top + 101, GOLD);
         if (bill.isEmpty()) g.drawString(font, "No materials missing", x, top + BILL_Y + 1, MUTED);
         for (int i = 0; i < ROWS && page * ROWS + i < bill.size(); i++) {
             var entry = bill.get(page * ROWS + i);
