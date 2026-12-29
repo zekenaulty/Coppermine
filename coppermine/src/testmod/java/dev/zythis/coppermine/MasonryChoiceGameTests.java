@@ -288,6 +288,9 @@ public final class MasonryChoiceGameTests {
                 h.assertTrue(view.getLong("Pending") == order.pending() && view.getLong("OnHand") == physical
                         && view.getLong("Free") == physical - 64 && view.getLong("Protected") == 64,
                         "preview lost a stage " + counts + " " + view);
+                if (now > 0) h.assertTrue(!view.contains("Pave") && !view.contains("Send")
+                        && view.getInt("Pavers") == 4 - now && (now == 4 || view.getBoolean("Paving")
+                        && view.getString("Path").contains("assigned")), "lost live builder progress " + view);
                 if (cargo > 0) h.assertTrue(!view.contains("Send") && view.getString("Port").contains("cargo 4"),
                         "offered paid cargo twice " + view);
                 previous = counts;

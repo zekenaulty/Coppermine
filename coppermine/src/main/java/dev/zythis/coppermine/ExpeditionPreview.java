@@ -163,7 +163,7 @@ final class ExpeditionPreview {
             else others = true;
         }
         if (need == 0) return Destination.blocked(others ? "Paved · finish fittings" : "Blocks match · check Finish");
-        if (need != 4) return Destination.blocked(need + " pavers left · leave four to compare");
+        data.putInt("Pavers", need);
         boolean assigned = false;
         for (var worker : crew) {
             if (!(worker instanceof ArtisanGolemEntity artisan) || artisan.buildOrder() == null
@@ -181,9 +181,13 @@ final class ExpeditionPreview {
         if (!assigned && !data.getBoolean("Brake") && crew.stream().noneMatch(w -> w instanceof ArtisanGolemEntity
                 && w.getBlockPos().closerThan(ground, 64)))
             return Destination.blocked("Attach Artisan within 64 of path");
-        var site = new ConstructionSupply.Site(viewer.getUUID(), paper.getUUID("Copy"), level.dimension().location(),
-                ground, Blueprints.facing(plot));
-        return new Destination(site, need, assigned, "4 pavers · " + (assigned ? "assigned" : data.getBoolean("Brake") ? "braked" : "needs paper")
+        // Keep the actual assignment visible as each paver lands. Only four open cells
+        // participate in the comparison, so no winner is inferred from a partly built path.
+        var site = need == 4 ? new ConstructionSupply.Site(viewer.getUUID(), paper.getUUID("Copy"),
+                level.dimension().location(), ground, Blueprints.facing(plot)) : null;
+        String remaining = need == 1 ? "1 paver left" : need + " pavers left";
+        return new Destination(site, need, assigned, remaining + " · "
+                + (assigned ? "assigned" : data.getBoolean("Brake") ? "braked" : "needs paper")
                 + (others ? " · fittings left" : ""));
     }
 

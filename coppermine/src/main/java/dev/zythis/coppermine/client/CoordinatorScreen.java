@@ -365,7 +365,8 @@ public final class CoordinatorScreen extends StationInventoryScreen<CoordinatorM
             "Short " + d.getLong("Need") + " · " + d.getString("Reason"),
             d.contains("Path") ? path : d.getString("Status"),
             d.contains("Port") ? port : "Check Crew for worker details",
-            d.contains("Path") ? next + " · " + d.getInt("Batch") + "/4 possible" : "One local order only"
+            d.contains("Pave") ? next + " · " + d.getInt("Batch") + "/4 possible"
+                    : d.contains("Path") ? "Compare at four open pavers" : "One local order only"
         };
         for (int i = 0; i < rows.length; i++) {
             int at = 67 + i * 12;
@@ -396,7 +397,9 @@ public final class CoordinatorScreen extends StationInventoryScreen<CoordinatorM
         } else {
             StationUi.status(g, font, Component.literal(d.contains("Fits")
                     ? "Make room for all four. Stop Deliver before pickup to protect the path."
-                    : d.contains("Path") ? "Compare four open pavers with one linked receiver. Hover for details."
+                    : d.getBoolean("Paving") && d.getInt("Pavers") < 4
+                    ? "Keep the path loaded and stay within 128 blocks while building."
+                    : d.contains("Path") ? "Check the path and receiver above. Hover for details."
                     : "For the comparison, keep Stone Bricks in stock and leave four pavers open."), 8, 147, 196, 3, StationUi.MUTED);
         }
         line(g, "Away · unknown output, no ETA", 8, 187, 196, StationUi.INK);
