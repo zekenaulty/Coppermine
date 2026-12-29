@@ -1,0 +1,14 @@
+
+    @GameTest(template = "works_lot", batch = BATCH)
+    public static void receiverFillsAfterFitBeforePayment(GameTestHelper h) {
+        run(h, p -> {
+            for (int n : new int[]{64,64,64,60})
+                h.assertTrue(p.port.depositDrawer(-1, p.plain.copyWithCount(n), false).isEmpty(), "setup receiver");
+            p.compete(() -> {
+                h.assertTrue(p.port.depositDrawer(-1, p.plain.copyWithCount(4), false).isEmpty(), "other request");
+                h.assertTrue(p.port.depositDrawer(-1, p.plain, true).getCount() == 1, "receiver still fits");
+                p.check("full before pay", 68, 0, 0, 256, 0);
+            });
+            p.check("no room", 68, 0, 0, 256, 0);
+        });
+    }
