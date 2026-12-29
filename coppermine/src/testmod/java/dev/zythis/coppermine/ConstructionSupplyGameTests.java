@@ -39,6 +39,13 @@ public final class ConstructionSupplyGameTests {
                 h.absolutePos(new BlockPos(3, 4, 3)), Direction.WEST);
     }
 
+    private static Site anchored(CompoundTag plot) {
+        var paper = plot.getCompound(Blueprints.PAPER);
+        var identity = paper.getUUID(paper.hasUUID("BuildingId") ? "BuildingId" : "Copy");
+        return new Site(plot.getUUID("Player"), identity, ResourceLocation.parse(plot.getString("Dimension")),
+                Blueprints.ground(plot), Blueprints.facing(plot));
+    }
+
     private static Assignment bricks(Site site, int count, Map<Item, Route> routes) {
         return new Assignment(site, Collections.nCopies(count, List.of(STONE_BRICKS)), routes);
     }
@@ -194,6 +201,40 @@ public final class ConstructionSupplyGameTests {
     }
 
     @GameTest(template = "test_room", batch = BATCH)
+    public static void workshopFloorUsesLotIdentityAcrossAReplacementSheet(GameTestHelper h) {
+        var plot = new CompoundTag();
+        plot.putUUID("Player", UUID.randomUUID());
+        plot.putString("Dimension", h.getLevel().dimension().location().toString());
+        plot.putLong("Ground", h.absolutePos(new BlockPos(5, 2, 2)).asLong());
+        plot.putString("Facing", "south");
+        var paper = new CompoundTag();
+        paper.putString("Job", "MILL_HOUSE");
+        paper.putUUID("Copy", UUID.randomUUID());
+        WorkshopLot.identify(paper);
+        plot.put(Blueprints.PAPER, paper);
+        var site = anchored(plot);
+        var plan = ConstructionPlan.preset(paper.getString("Job"), false, false);
+        var floor = quote(List.of(read(h, site, plan)), Map.of(OAK_PLANKS, 16L), Map.of(), coal());
+        h.assertTrue(floor.ready().equals(Map.of(new Order(site, OAK_PLANKS), 16L))
+                && floor.blocked().size() == 1 && floor.blocked().getFirst().choices().isEmpty()
+                && floor.forecast().isEmpty(), "Unmapped machinery must stay blocked alongside the 4x4 floor");
+
+        var replacement = new CompoundTag();
+        replacement.putString("Job", "MILL_HOUSE");
+        replacement.putUUID("Copy", UUID.randomUUID());
+        WorkshopLot.keepIdentity(paper, replacement);
+        plot.put(Blueprints.PAPER, replacement);
+        h.assertTrue(anchored(plot).equals(site), "Reprinting created another supply identity");
+        var separate = new CompoundTag();
+        separate.putString("Job", "MILL_HOUSE");
+        separate.putUUID("Copy", UUID.randomUUID());
+        WorkshopLot.identify(separate);
+        plot.put(Blueprints.PAPER, separate);
+        h.assertTrue(!anchored(plot).equals(site), "Same design and coordinates inherited a previous assignment");
+        h.succeed();
+    }
+
+    @GameTest(template = "test_room", batch = BATCH)
     public static void pendingSurvivesRestartHelpAndCancellationWithoutResubmitting(GameTestHelper h) {
         var table = WorkshopPlanningGameTests.table(h, new BlockPos(3, 3, 3));
         var artisan = ArtisanGolemGameTests.artisan(h, table, Direction.NORTH);
@@ -209,14 +250,15 @@ public final class ConstructionSupplyGameTests {
         // Fixture journal at admission. Escrow now owns the eight cobble and one coal.
         var saved = new CompoundTag();
         saved.putUUID("Player", site.player());
-        saved.putUUID("Copy", site.copy());
+        var paper = new CompoundTag();
+        paper.putUUID("Copy", site.identity());
+        saved.put(Blueprints.PAPER, paper);
         saved.putString("Dimension", site.dimension().toString());
         saved.putLong("Ground", site.ground().asLong());
         saved.putString("Facing", site.facing().getName());
         saved.putLong("StoneDue", fire.runs() * fire.route().yield());
         var loaded = saved.copy();
-        var recovered = new Site(loaded.getUUID("Player"), loaded.getUUID("Copy"),
-                ResourceLocation.parse(loaded.getString("Dimension")), Blueprints.ground(loaded), Blueprints.facing(loaded));
+        var recovered = anchored(loaded);
         var paid = Map.of(new Order(recovered, STONE), loaded.getLong("StoneDue"));
         var restart = quote(List.of(bricks(recovered, 5, routes(table, artisan))), initial, paid, coal());
         h.assertTrue(recovered.equals(site) && restart.next().isEmpty() && restart.unused().equals(initial)

@@ -23,7 +23,8 @@ import net.minecraft.world.item.Item;
  * This only prices their certain, plain-item outputs against one shared snapshot. No queue or world writes.
  */
 final class ConstructionSupply {
-    record Site(UUID player, UUID copy, ResourceLocation dimension, BlockPos ground, Direction facing) {
+    // Use the anchored BuildingId for workshop lots and the active paper Copy elsewhere.
+    record Site(UUID player, UUID identity, ResourceLocation dimension, BlockPos ground, Direction facing) {
         Site {
             ground = ground.immutable();
         }
