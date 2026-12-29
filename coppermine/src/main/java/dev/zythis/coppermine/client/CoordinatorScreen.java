@@ -239,6 +239,12 @@ public final class CoordinatorScreen extends StationInventoryScreen<CoordinatorM
             String count=row.getBoolean("Once")?row.getInt("Quantity")+" left":row.getBoolean("Keep") ? row.getLong("Stock")+"/"+row.getInt("Quantity") : "Continuous";
             String suffix=(row.getBoolean("Paused")?"  Ⅱ ":"  ")+count;
             String name=names.get(matches.get(offset+i));
+            // Only Trip checks destinations. Invite comparison without promising a second job.
+            if (tripTab.visible && !row.getBoolean("Paused") && row.getBoolean("Keep") && !row.getBoolean("Once")
+                    && menu.snapshot.getInt("Crew") >= 2 && item(row,"Target").is(net.minecraft.world.item.Items.STONE_BRICKS)) {
+                String hint=" · Who first? Trip";
+                if (font.width(name+suffix+hint)<=184) suffix+=hint;
+            }
             b.setMessage(Component.literal(font.plainSubstrByWidth(name,184-font.width(suffix))+suffix));
             StationUi.select(b,row.getLong("Id")==selected);
         }
