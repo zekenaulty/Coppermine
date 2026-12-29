@@ -20,7 +20,7 @@ import net.neoforged.neoforge.network.handling.IPayloadContext;
 
 /** Per-viewer draft and readouts. Only an explicit Save changes the station's orders. */
 public final class CoordinatorMenu extends AbstractContainerMenu implements StationNavigationMenu {
-    public enum Action { INSPECT, SAVE, PAUSE, RESUME, REMOVE }
+    public enum Action { INSPECT, SAVE, PAUSE, RESUME, REMOVE, SEND_ONCE, UNDO_SEND }
     private final Player viewer;
     public final boolean onBelt;
     public final ItemStack initialTarget;
@@ -32,7 +32,7 @@ public final class CoordinatorMenu extends AbstractContainerMenu implements Stat
     private String notice = "";
     private long savedId;
     private int saveReceipt;
-    // The client can request a view only. No destinations, counts or priorities cross back to the server.
+    // Only an explicit Edit can act on the quoted server-side pair.
     public static final int TRIP = 1, LEAVE_TRIP = 2;
     private ExpeditionPreview trip;
     private long selectedOrder;
@@ -87,7 +87,17 @@ public final class CoordinatorMenu extends AbstractContainerMenu implements Stat
         return true;
     }
     void apply(ServerPlayer player, Edit change) {
-        if (player.containerMenu!=this||!stillValid(player)||trip!=null) return;
+        if (player.containerMenu!=this||!stillValid(player)) return;
+        if (change.action == Action.SEND_ONCE || change.action == Action.UNDO_SEND) {
+            if (trip == null || onBelt || !getCarried().isEmpty() || change.menu != containerId
+                    || !change.target.isEmpty() || change.recipe != null || change.quantity != 0 || change.keep || change.once) return;
+            if (!trip.choose(player, station, change.id, change.action == Action.UNDO_SEND))
+                Copperline.say(player, "Trip changed · check the table before choosing again.");
+            nextUpdate = 0;
+            broadcastChanges();
+            return;
+        }
+        if (trip != null) return;
         var queue = station.coordinator();
         notice = "";
         if (!onBelt && change.action != Action.INSPECT && !IntegrationContent.mayModify(player, pos, InteractionHand.MAIN_HAND)) {

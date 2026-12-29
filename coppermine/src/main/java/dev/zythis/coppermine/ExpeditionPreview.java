@@ -17,10 +17,43 @@ import net.neoforged.neoforge.items.ItemHandlerHelper;
 
 /**
  * One viewer, one standing order and one drawer. Compare the next four plain bricks, never
- * extrapolate a clock rate. Only the player's existing paper and Deliver controls can choose a job.
+ * extrapolate a clock rate. Reading and comparing never grant a courier a turn.
  */
 final class ExpeditionPreview {
     private long selected;
+    private ArtisanGolemEntity builder;
+    private AbstractMechanicalGolemEntity courier;
+    private NextBatch offer;
+    private record Choice(NextBatch request, long version, boolean cancel, boolean immediate) {}
+    private Choice shown;
+    private long token;
+
+    NextBatch offer() { return offer; }
+
+    /** Echo only the action shown in this menu. A newer snapshot cannot retarget a delayed click. */
+    boolean choose(ServerPlayer player, ProjectTableEntity table, long receipt, boolean cancel) {
+        if (shown == null || receipt == 0 || token != receipt || shown.cancel() != cancel
+                || !shown.request().path().owner().equals(player.getUUID())
+                || player.level() != table.getLevel() || table.isRemoved() || table.portable()
+                || !Blueprints.access(player, table.getBlockPos()) || !table.canOpen(player)
+                || player.level().getBlockEntity(table.getBlockPos()) != table) return false;
+        var queue = table.coordinator();
+        var expected = shown;
+        shown = null;
+        token = 0;
+        var current = new ExpeditionPreview(selected);
+        current.read(player, table, queue.orders(table));
+        if (!expected.equals(current.shown) || queue.choiceVersion() != expected.version()) return false;
+        if (cancel) {
+            queue.prefer(null);
+            return true;
+        }
+        var next = expected.request();
+        queue.prefer(next);
+        if (!expected.immediate()) return true;
+        queue.prefer(null);
+        return next.pickup(player, table);
+    }
     private GolemMobility.Port observed;
     private long observedCount, observedTick;
 
@@ -34,6 +67,29 @@ final class ExpeditionPreview {
     }
 
     CompoundTag read(ServerPlayer viewer, ProjectTableEntity table, List<WorkshopCoordinator.OrderView> orders) {
+        builder = null;
+        courier = null;
+        offer = null;
+        var data = inspect(viewer, table, orders);
+        var queue = table.coordinator();
+        Choice choice = null;
+        var pending = queue.preference();
+        if (!data.contains("Problem") && pending != null && pending.order() == selected) {
+            data.putBoolean("PreferPort", true);
+            if (pending.path().owner().equals(viewer.getUUID()))
+                choice = new Choice(pending, queue.choiceVersion(), true, false);
+        } else if (pending == null && offer != null) {
+            choice = new Choice(offer, queue.choiceVersion(), false, data.getLong("Free") >= NextBatch.SIZE);
+        }
+        if (!java.util.Objects.equals(shown, choice)) {
+            shown = choice;
+            token = choice == null ? 0 : java.util.concurrent.ThreadLocalRandom.current().nextLong(1, Long.MAX_VALUE);
+        }
+        if (choice != null) data.putLong("Choice", token);
+        return data;
+    }
+
+    private CompoundTag inspect(ServerPlayer viewer, ProjectTableEntity table, List<WorkshopCoordinator.OrderView> orders) {
         var data = new CompoundTag();
         if (table.portable() || table.isRemoved() || table.getLevel() != viewer.level()
                 || !Blueprints.access(viewer, table.getBlockPos(), true)
@@ -87,6 +143,15 @@ final class ExpeditionPreview {
         if (path.site() != null && port.site() != null && !path.site().equals(port.site())) {
             data.put("Pave", compare(path, port, 4, true));
             data.put("Send", compare(path, port, 4, false));
+            var job = table.coordinator().standing(order.id());
+            if (job != null && path.active() && builder != null && !builder.builder.active()
+                    && !builder.mobility.away() && !builder.isOverStressed() && courier != null && !port.active()
+                    && data.getLong("AtPort") == 0 && (available == 0 || available >= NextBatch.SIZE)
+                    && sample.isComponentsPatchEmpty() && table.hasModule(StationModule.COORDINATOR)) {
+                offer = new NextBatch(job.station(), job.orderId(), job.version(), table.protectedUnits(sample),
+                        builder.buildOrder(), builder.getBlockPos(), courier.workerId(), courier.getBlockPos(),
+                        courier.mobility.ports().getFirst());
+            }
         }
         return data;
     }
@@ -137,7 +202,7 @@ final class ExpeditionPreview {
         return result;
     }
 
-    private static Destination path(ServerPlayer viewer, ProjectTableEntity table, List<AbstractMechanicalGolemEntity> crew, CompoundTag data) {
+    private Destination path(ServerPlayer viewer, ProjectTableEntity table, List<AbstractMechanicalGolemEntity> crew, CompoundTag data) {
         // Peek rather than creating a new commission ledger when the viewer has never built anything.
         var ledger = viewer.getPersistentData().getCompound(Player.PERSISTED_NBT_TAG)
                 .getCompound("CoppermineCopperline").getCompound("VillageCommissions");
@@ -176,6 +241,7 @@ final class ExpeditionPreview {
                 break;
             }
             if (artisan.workRpm() == 0) return Destination.blocked("Power the builder");
+            builder = artisan;
             assigned = true;
         }
         if (!assigned && !data.getBoolean("Brake") && crew.stream().noneMatch(w -> w instanceof ArtisanGolemEntity
@@ -201,8 +267,13 @@ final class ExpeditionPreview {
         if (worker instanceof ArtisanGolemEntity a && (a.buildOrder() != null || a.builder.active()))
             return Destination.blocked("Use a separate courier");
         if (!drive.sample().isComponentsPatchEmpty()) return Destination.blocked("Use a plain Stone Bricks sample");
-        if (drive.away() || !drive.cargo().isEmpty())
+        if (drive.away() || !drive.cargo().isEmpty()) {
+            if (drive.sendingOnce()) {
+                data.putBoolean("SingleTrip", true);
+                return Destination.blocked("Once · " + drive.phase() + " · cargo " + drive.cargo().getCount());
+            }
             return Destination.blocked(drive.phase() + " · cargo " + drive.cargo().getCount() + " · check dock");
+        }
         if (!drive.localPorts() || drive.ports().size() != 1) return Destination.blocked("Link one local receiver");
         var port = drive.ports().getFirst();
         var level = viewer.serverLevel();
@@ -226,12 +297,8 @@ final class ExpeditionPreview {
         if (store instanceof ProjectTableEntity other && other.getSlotsForFace(port.face()).length == 0)
             return Destination.blocked("Open the linked input face");
         var sample = new ItemStack(STONE_BRICKS);
-        long held = 0;
-        if (store instanceof ProjectTableEntity other) held = other.physicalSupply(sample);
-        else for (int i = 0; i < store.getContainerSize(); i++) {
-            var stack = store.getItem(i);
-            if (ItemStack.isSameItemSameComponents(stack, sample)) held += stack.getCount();
-        }
+        long held = NextBatch.plainCount(store);
+        data.putLong("AtPort", held);
         observed = port;
         observedCount = held;
         observedTick = level.getGameTime();
@@ -259,6 +326,7 @@ final class ExpeditionPreview {
             return new Destination(null, 0, drive.enabled(),
                     fits + " fit · Deliver " + (drive.enabled() ? "up to 16" : "off"));
         }
+        courier = worker;
         var site = new ConstructionSupply.Site(viewer.getUUID(), port.receiver(), level.dimension().location(), pos, port.face());
         return new Destination(site, 4, drive.enabled(), held + " here · Deliver " + (drive.enabled() ? "on" : "off"));
     }
