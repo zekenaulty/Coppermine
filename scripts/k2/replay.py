@@ -6,7 +6,7 @@ import json
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
-from scripts.k1.book import OWNER, RECEIVER, Refused
+from scripts.k1.book import OWNER, RECEIVER
 from .seal import ACTIONS, LOCAL, Vault
 
 KEYS = (*LOCAL, "witness")
@@ -140,9 +140,8 @@ def replay():
         root = Path(temp)
         path = root / "crossing"
         history, images = trace(path, PATH)
-        final = history[-1]
-        demand = min(8, final["available"])
-        output = dict(crossing=history, demand_eight=dict(usable=demand, short=8 - demand),
+        demand = Vault(path).demand(RECEIVER, 8)
+        output = dict(crossing=history, demand_eight=dict(usable=demand["covered"], short=demand["missing"]),
                       original=mixed(path, images), independent=independently_saved(path, images),
                       interruptions=cuts(root))
         for name in ("recall", "revoke"):

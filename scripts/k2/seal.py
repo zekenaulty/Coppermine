@@ -10,6 +10,7 @@ from pathlib import Path
 from scripts.k1.book import MINUTE, OWNER, RECEIVER, Plan, Refused, State
 
 LOCAL = ("north", "book", "west")
+REGISTRAR = "Fixture registrar"
 MAX_EVENTS = 20  # send, arrive, withdraw, up to 16 single spends and one revocation
 ACTIONS = {
     "send": OWNER, "take": OWNER, "recall": OWNER, "revoke": OWNER, "release": OWNER,
@@ -141,12 +142,13 @@ class Vault:
         with vault._lock(OWNER) as fd:
             for key, data in shipment.images().items():
                 vault._write(fd, key, data)
-            vault._write(fd, "witness", encode(dict(lot=lot, events=[], pending=None)))
+            vault._write(fd, "witness", encode(dict(
+                lot=lot, events=[], pending=None, directory={"north": 1, "west": 1, "access": 1})))
         return vault
 
     @contextmanager
-    def _lock(self, actor):
-        if actor not in (OWNER, RECEIVER):
+    def _lock(self, actor, *, registrar=False):
+        if actor not in ((REGISTRAR,) if registrar else (OWNER, RECEIVER)):
             raise Refused("access denied")
         fd = os.open(self.root, os.O_RDONLY | os.O_DIRECTORY)
         try:
@@ -173,47 +175,85 @@ class Vault:
     def _read(self, key):
         try:
             return (self.root / (key + ".json")).read_bytes()
-        except FileNotFoundError:
+        except (FileNotFoundError, IsADirectoryError, PermissionError):
             return None
 
-    def _decision(self):
-        """Replay only the bounded, separately retained decisions. Never infer a debit from totals."""
+    def _record(self):
+        """Read the authority and event envelope before looking at inventory."""
         raw = self._read("witness")
         if raw is None:
             return None
         try:
             record = json.loads(raw)
-            if (not isinstance(record, dict) or set(record) != {"lot", "events", "pending"}
+            if (not isinstance(record, dict) or set(record) != {"lot", "events", "pending", "directory"}
                     or encode(record) != raw or not isinstance(record["events"], list)
                     or len(record["events"]) > MAX_EVENTS):
                 return None
-            current = Shipment.start(record["lot"])
-            for event in record["events"]:
-                if not isinstance(event, list) or len(event) != 3 or event[0] not in ACTIONS:
-                    return None
-                current.change(*event)
-            pending = record["pending"]
-            if pending is None:
-                return record, current, None
-            if (not isinstance(pending, list) or len(pending) != 3 or pending[0] not in ACTIONS
-                    or len(record["events"]) == MAX_EVENTS):
+            directory = record["directory"]
+            if (not isinstance(directory, dict) or set(directory) != {"north", "west", "access"}
+                    or any(type(n) is not int or n < 1 for n in directory.values())):
                 return None
-            before = current.images()
-            current.change(*pending)
-            return record, current, before
+            events = record["events"].copy()
+            if record["pending"] is not None:
+                events.append(record["pending"])
+            if len(events) > MAX_EVENTS or any(
+                    not isinstance(e, list) or len(e) != 3 or e[0] not in ACTIONS for e in events):
+                return None
+            return record
         except (ValueError, TypeError, RecursionError):
             return None
 
+    @staticmethod
+    def _decision(record):
+        """Reconstruct custody from accepted commands only after authorization."""
+        try:
+            current = Shipment.start(record["lot"])
+            for event in record["events"]:
+                current.change(*event)
+            before = None
+            if record["pending"] is not None:
+                before = current.images()
+                current.change(*record["pending"])
+            return current, before
+        except (ValueError, TypeError):
+            return None
+
+    def rotate(self, actor, key, expected, operation):
+        """Fixture authority changes a live grant or replaces a site without rewriting the lot."""
+        with self._lock(actor, registrar=True) as fd:
+            record = self._record()
+            if record is None or self._decision(record) is None:
+                raise Refused("sealed")
+            directory = record["directory"]
+            allowed = "replace"
+            if key == "access":
+                allowed = "suspend" if directory[key] % 2 else "restore"
+            if type(expected) is not int or directory.get(key) != expected or operation != allowed:
+                raise Refused("stale or invalid rotation")
+            directory[key] += 1
+            self._write(fd, "witness", encode(record))
+
     def _check(self, actor, *, repairing=False):
-        decision = self._decision()
+        record = self._record()
+        if record is None:
+            return None
+        directory = record["directory"]
+        actions = {event[0] for event in record["events"]}
+        pending = record["pending"]
+        if pending is not None:
+            actions.add(pending[0])
+        stopped = actions.intersection(("revoke", "recall"))
+        if actor == RECEIVER and (directory["access"] % 2 == 0 or (stopped and "arrive" not in actions)):
+            raise Refused("access denied")
+        if actor == OWNER and stopped and "arrive" in actions:
+            if not repairing or not pending or pending[0] != "revoke":
+                raise Refused("access denied")
+        decision = self._decision(record)
         if decision is None:
             return None
-        record, target, before = decision
-        if actor == RECEIVER and target.state.stopped and not target.state.received:
-            raise Refused("access denied")
-        if actor == OWNER and target.state.stopped and target.state.received:
-            if not repairing or not record["pending"] or record["pending"][0] != "revoke":
-                raise Refused("access denied")
+        target, before = decision
+        if directory["north"] != target.state.source or directory["west"] != target.state.destination:
+            return None
         after = target.images()
         actual = {k: self._read(k) for k in LOCAL}
         for key in LOCAL:
@@ -227,8 +267,18 @@ class Vault:
             result = self._check(actor)
             if result is None or result[0]["pending"] is not None:
                 return {"status": "sealed"}
-            _, current, _ = result
-            return dict(status="ready", token=current.token, **current.balances())
+            record, current, _ = result
+            token = (*current.token, record["directory"]["access"])
+            return dict(status="ready", token=token, **current.balances())
+
+    def demand(self, actor, quantity):
+        if type(quantity) is not int or quantity <= 0:
+            raise Refused("invalid demand")
+        view = self.view(actor)
+        if view["status"] != "ready":
+            raise Refused("sealed")
+        covered = min(view["available"], quantity)
+        return dict(available=view["available"], covered=covered, missing=quantity - covered)
 
     def apply(self, actor, token, action, *, amount=0, tick=0, reverse=False, cut=None):
         with self._lock(actor) as fd:
@@ -238,8 +288,8 @@ class Vault:
             if result is None or result[0]["pending"] is not None:
                 raise Refused("sealed")
             record, target, actual = result
-            if (not isinstance(token, tuple) or len(token) != 2 or type(token[1]) is not int
-                    or token != target.token):
+            if (not isinstance(token, tuple) or len(token) != 3 or any(type(n) is not int for n in token[1:])
+                    or token != (*target.token, record["directory"]["access"])):
                 raise Refused("stale request")
             target.change(action, amount, tick)
             record["pending"] = [action, amount, tick]

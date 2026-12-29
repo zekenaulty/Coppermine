@@ -1,5 +1,6 @@
 """Apply Foldsmith's whole-file permutations to real K2 files without sharing logic."""
 
+from itertools import product
 from pathlib import Path
 import runpy
 from tempfile import TemporaryDirectory
@@ -7,7 +8,7 @@ from unittest import TestCase
 
 from scripts.k1.book import OWNER, RECEIVER, Refused
 from scripts.k2.replay import PATH, Cut, command, interrupt, snapshot, substitute, trace
-from scripts.k2.seal import Vault
+from scripts.k2.seal import ACTIONS, LOCAL, Vault
 
 CASES = runpy.run_path(str(Path(__file__).resolve().parents[2] / "docs/evidence/freight-recovery-819/cases.py"))
 
@@ -34,7 +35,7 @@ class IndependentSaves(TestCase):
                             self.assertEqual({"status": "sealed"}, view)
                             for actor, action in ((OWNER, "take"), (RECEIVER, "withdraw"), (RECEIVER, "spend")):
                                 with self.assertRaises(Refused):
-                                    vault.apply(actor, ("ford", 0), action)
+                                    vault.apply(actor, ("ford", 0, 1), action)
                                 with self.assertRaises(Refused):
                                     vault.repair(actor)
                         else:
@@ -47,6 +48,35 @@ class IndependentSaves(TestCase):
                     self.assertEqual(snapshot(trial), files)
             # Five edges leave one local file unchanged, so some masks produce identical files.
             self.assertEqual(counts, [26, 86])
+
+    def test_repair_only_with_independently_retained_intent(self):
+        # Same three local files, but a durable pending decision instead of a completed acknowledgment.
+        with TemporaryDirectory() as temp:
+            root = Path(temp)
+            _, forward = trace(root / "forward", PATH)
+            _, recall = trace(root / "recall", ("send", "recall", "release"))
+            images = dict(zip((*CASES["COHERENT"], CASES["USED"], CASES["RECALLED"], CASES["RETURNED"]),
+                              forward + recall[2:], strict=True))
+            path = root / "trial"
+            vault = Vault.create(path, "ford")
+            repairs = 0
+            for edge in CASES["EDGES"]:
+                actor = ACTIONS[edge.name]
+                before, after = images[edge.before], images[edge.after]
+                substitute(path, before)
+                with self.assertRaises(Cut):
+                    command(vault, edge.name, cut=interrupt(1))
+                witness = snapshot(path)["witness"]
+                options = [tuple(dict.fromkeys((before[k], after[k]))) for k in LOCAL]
+                for local in product(*options):
+                    substitute(path, dict(zip(LOCAL, local), witness=witness))
+                    self.assertEqual(Vault(path).view(actor), {"status": "sealed"})
+                    Vault(path).repair(actor)
+                    self.assertEqual(after, snapshot(path))
+                    with self.assertRaises(Refused):
+                        vault.repair(actor)
+                    repairs += 1
+            self.assertEqual(repairs, 28)
 
     def test_previously_open_client_cannot_repeat_a_repaired_effect(self):
         with TemporaryDirectory() as temp:

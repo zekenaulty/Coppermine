@@ -66,7 +66,7 @@ class Seals(TestCase):
     def test_grant_visibility_and_finality(self):
         vault = self.vault
         self.rejected(vault.view, "stranger")
-        self.rejected(vault.apply, RECEIVER, ("ford", 0), "send")
+        self.rejected(vault.apply, RECEIVER, ("ford", 0, 1), "send")
         command(vault, "send")
         paid = vault.view(RECEIVER)
         self.assertEqual(16, paid["booked"])
@@ -105,8 +105,8 @@ class Seals(TestCase):
 
     def test_clock_identity_and_stale_withdrawals(self):
         v = self.vault
-        self.rejected(v.apply, OWNER, ("other", 0), "send")
-        self.rejected(v.apply, OWNER, ("ford", False), "send")
+        self.rejected(v.apply, OWNER, ("other", 0, 1), "send")
+        self.rejected(v.apply, OWNER, ("ford", False, 1), "send")
         command(v, "send")
         self.rejected(command, v, "arrive", tick=5999)
         self.rejected(command, v, "withdraw")
@@ -152,7 +152,7 @@ class Seals(TestCase):
             for _ in range(2):
                 reopened = Vault(self.path)
                 self.assertEqual({"status": "sealed"}, reopened.view(RECEIVER))
-                self.rejected(reopened.apply, RECEIVER, ("ford", 4), "spend", amount=4)
+                self.rejected(reopened.apply, RECEIVER, ("ford", 4, 1), "spend", amount=4)
                 self.rejected(reopened.repair, RECEIVER)
             substitute(self.path, clean)
             self.assertEqual(4, self.vault.view(RECEIVER)["available"])
@@ -206,18 +206,30 @@ class Seals(TestCase):
             with ThreadPoolExecutor(max_workers=2) as pool:
                 winners = list(pool.map(compete, (first, second)))
             self.assertEqual(1, winners.count(None))
+            return next(w for w in winners if w is not None)
 
         initial = snapshot(self.path)
-        race("take", "send")
+        winner = race("take", "send")
         won = self.vault.view(OWNER)
-        self.assertIn((won["home"], won["taken"], won["booked"], won["stamps"]),
-                      ((48, 16, 0, 4), (48, 0, 16, 3)))
+        self.assertEqual((won["home"], won["taken"], won["booked"], won["stamps"]),
+                         (48, 16, 0, 4) if winner == "take" else (48, 0, 16, 3))
         substitute(self.path, initial)
         race("send", "send")
         command(self.vault, "arrive")
         race("withdraw", "withdraw")
         race("spend", "spend")
         self.assertEqual(4, self.vault.view(RECEIVER)["available"])
+
+    def test_maximum_history_still_reopens(self):
+        publications = []
+        for action in ("send", "arrive", "withdraw", "revoke", *(["spend"] * 16)):
+            command(self.vault, action, amount=int(action == "spend"), cut=publications.append)
+        report = Vault(self.path).view(RECEIVER)
+        self.assertEqual(report["token"], ("ford", 20, 1))
+        self.assertEqual((report["timely"], report["available"], report["room"], report["spent"]),
+                         (16, 0, 16, 16))
+        self.assertEqual(len(publications), 81)
+        self.rejected(command, self.vault, "spend", amount=1)
 
     def test_process_exit_and_restart_during_repair(self):
         child = """
