@@ -239,13 +239,14 @@ public final class CoordinatorScreen extends StationInventoryScreen<CoordinatorM
             String count=row.getBoolean("Once")?row.getInt("Quantity")+" left":row.getBoolean("Keep") ? row.getLong("Stock")+"/"+row.getInt("Quantity") : "Continuous";
             String suffix=(row.getBoolean("Paused")?"  Ⅱ ":"  ")+count;
             String name=names.get(matches.get(offset+i));
+            String label=font.plainSubstrByWidth(name,184-font.width(suffix))+suffix;
             // Only Trip checks destinations. Invite comparison without promising a second job.
             if (tripTab.visible && !row.getBoolean("Paused") && row.getBoolean("Keep") && !row.getBoolean("Once")
-                    && menu.snapshot.getInt("Crew") >= 2 && item(row,"Target").is(net.minecraft.world.item.Items.STONE_BRICKS)) {
-                String hint=" · Who first? Trip";
-                if (font.width(name+suffix+hint)<=184) suffix+=hint;
+                    && menu.snapshot.getInt("Crew") >= 2 && row.getCompound("Target").getString("id").equals("minecraft:stone_bricks")) {
+                String hint="Who first? Trip  ";
+                if (font.width(hint+name+suffix)<=188) label=hint+label;
             }
-            b.setMessage(Component.literal(font.plainSubstrByWidth(name,184-font.width(suffix))+suffix));
+            b.setMessage(Component.literal(label));
             StationUi.select(b,row.getLong("Id")==selected);
         }
         for (var b:editButtons) b.visible=editingOrders();
