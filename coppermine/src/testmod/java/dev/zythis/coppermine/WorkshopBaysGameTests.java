@@ -94,7 +94,7 @@ public final class WorkshopBaysGameTests {
             h.assertTrue(issue.isEmpty(), issue);
             // Two workers may share an activity and a drawer. Each dock must earn its own receipt.
             var pending = WorkshopTrial.remaining(h.getLevel(), lot, plan, ticket);
-            h.assertTrue(pending.isEmpty(), pending);
+            h.assertTrue(pending.isEmpty(), family + " tier " + plan.stage() + " " + pending);
         }
 
         void run(Runnable supplyFirst, Runnable verifyFirst, Runnable supplyBoth, Runnable verifyBoth) {
@@ -128,6 +128,8 @@ public final class WorkshopBaysGameTests {
             h.assertTrue(table.countItem(sheet) == 1, "no pressed gold sheet in the shared drawer");
         }, () -> {
             h.assertTrue(table == bay.at(0, 1, 6) && table.countItem(sheet) == 1, "lost gold sheet or drawer");
+            // The tier IV one-shot order is finished. Reorder for the new trial, as in the guide.
+            press.configureProduction(ProductionSettings.NEW_ORDER);
             var assembly = (AssemblyGolemEntity) bay.at(-1, 1, 6);
             h.assertTrue(assembly.applyPlayerTargetSelection(null,
                 new ItemStack(item("create:precision_mechanism")), null), "no precision mechanism recipe");
@@ -162,7 +164,9 @@ public final class WorkshopBaysGameTests {
             h.assertTrue(table.countItem(brass) == 2, "heated mixer did not return brass");
         }, () -> {
             var press = (ProcessGolemEntity) bay.at(-1, 1, 6);
+            mixer.configureProduction(ProductionSettings.NEW_ORDER);
             press.select(new ItemStack(sheet), null);
+            press.configureProduction(new ProductionSettings(ProductionPolicy.CRAFT_COUNT, 4));
             put(table, "minecraft:copper_ingot", 1);
             put(table, "create:zinc_ingot", 1);
         }, () -> {
