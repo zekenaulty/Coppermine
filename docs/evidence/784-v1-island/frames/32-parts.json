@@ -1,0 +1,26 @@
+{
+ "action": "1d882c06d4e7",
+ "game_time_after": 15335,
+ "game_time_before": 15333,
+ "image": "32-parts.png",
+ "screen": {
+  "class": "net.minecraft.client.gui.screens.inventory.InventoryScreen",
+  "height": 340,
+  "present": true,
+  "title": "Crafting",
+  "width": 540
+ },
+ "step": "frame",
+ "wall": "2026-12-29T02:47:33",
+ "window": {
+  "active": true,
+  "fullscreen": false,
+  "gui_height": 340,
+  "gui_scale": 2.0,
+  "gui_width": 540,
+  "height": 680,
+  "screen_height": 680,
+  "screen_width": 1080,
+  "width": 1080
+ }
+}
