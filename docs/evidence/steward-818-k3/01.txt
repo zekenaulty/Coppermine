@@ -1,0 +1,12 @@
+First impression from 00.png, before any input or supply
+
+I have no previous exposure to this workshop or task. I've seen just the sheet and this screen. Please timestamp and keep this record unchanged and take its digest before making my first input.
+
+Left alone, I think the first four plain stone will get made into four Stone Bricks for the path, filling all four gaps. I expect zero at the second table, which I'm taking to be the port. I think the original table will still have its 64 protected bricks, with none of the new four left free after paving. I'm guessing where the 64 are kept, that four stone make four pavers and that the work will finish while we're here. I wouldn't predict how long that takes. The strongest clues are “Live · Path first · port waits” and “Preview · path 4 · port 0”, plus four pavers left and assigned, 64 of 68 known, 64 protected and “Short 4 · Add 4 free stone”. The 60 minutes looks like a trip setting to me, not a delivery time.
+
+For the opposite result I'd try “If I send first” first. It sounds like a way to see the split before committing. I'd look for path 0 and port 4 in Preview and check whether Live still says Path first. If that's only a preview I'd then click “Queue 4 once · then pave”. I expect that to actually give the next four to the second table and leave all four gaps, with the old 64 still protected. For a later four I'd expect the path to get all four, the second table to get no more and the original 64 to stay put, because it says “once · then pave” and “Repeat off”.
+
+I'd trust the Live line over the Preview to tell if I changed my mind in time. If I wanted to switch back I'd look for an option to cancel the queued four and check for Path first and port waits again while the port is still empty, four pavers are left and nothing's been paid out. I don't know exactly when it locks in or if I can undo a send once work starts.
+
+Requested trial and first input
+I want to send the first four to the second table and let the following batch pave. Click “If I send first” once, then show me the screen before any supply or other clicks. No input or resulting change observed yet.
