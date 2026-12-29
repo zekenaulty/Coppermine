@@ -1,0 +1,47 @@
+Branch with shared files at 06d4e669
+
+Running test batch 'sawmill_stock:0' (5 tests)...
+SAWMILL -32.0 RPM 1 minecraft:stripped_oak_log ticks 50 stress/RPM 4.0
+SAWMILL IV 6 logs in 1 ticks after meal, water 1000
+SAWMILL -32.0 RPM 6 minecraft:oak_planks ticks 50 stress/RPM 4.0
+SAWMILL 64 RPM hall 0 tick 39 compact 64
+SAWMILL 256 RPM hall 64 tick 20 compact 0
+SAWMILL 256 RPM hall 64 tick 39 compact 64
+SAWMILL stress/RPM artisan 24.0 gardener 4.0 plant 1856.0
+SAWMILL 64 RPM hall 64 tick 77 compact 64
+SAWMILL stress/RPM artisan 24.0 gardener 4.0 plant 1856.0
+SAWMILL -8.0 RPM 1 minecraft:stripped_oak_log ticks 66 stress/RPM 4.0
+SAWMILL armed STRIP rejected BOARDS and credited the original order
+SAWMILL -8.0 RPM 6 minecraft:oak_planks ticks 66 stress/RPM 4.0
+SAWMILL automatic stripping ticks 79
+SAWMILL blocked tick 80 buffered 1 depot 5 minecraft:oak_planks
+SAWMILL blocked tick 112 buffered 1 depot 5 minecraft:oak_planks
+SAWMILL restarted 6 boards after 48 ticks
+SAWMILL V 6 + 5 logs, 44 boards in 1863 ticks, water 1000, side stock saplings 0 sticks 0 apples 0
+Running test batch 'workshop_tiers:0' (3 tests)...
+8 GAME TESTS COMPLETE IN 8.734 s
+All 8 required tests passed :)
+
+Private hook preview with the reciprocal test
+
+Running test batch 'sawmill_stock:0' (6 tests)...
+SAWMILL -32.0 RPM 1 minecraft:stripped_oak_log ticks 50 stress/RPM 4.0
+SAWMILL IV 4 logs in 1 ticks after meal, water 1000
+SAWMILL -32.0 RPM 6 minecraft:oak_planks ticks 50 stress/RPM 4.0
+SAWMILL 64 RPM hall 0 tick 39 compact 64
+SAWMILL 256 RPM hall 64 tick 20 compact 0
+SAWMILL 256 RPM hall 64 tick 39 compact 64
+SAWMILL stress/RPM artisan 24.0 gardener 4.0 plant 1856.0
+SAWMILL 64 RPM hall 64 tick 77 compact 64
+SAWMILL stress/RPM artisan 24.0 gardener 4.0 plant 1856.0
+SAWMILL -8.0 RPM 1 minecraft:stripped_oak_log ticks 66 stress/RPM 4.0
+SAWMILL armed STRIP rejected BOARDS and credited the original order
+SAWMILL armed BOARDS rejected STRIP and credited the original order
+SAWMILL -8.0 RPM 6 minecraft:oak_planks ticks 66 stress/RPM 4.0
+SAWMILL automatic stripping ticks 79
+SAWMILL blocked tick 80 buffered 1 depot 5 minecraft:oak_planks
+SAWMILL blocked tick 112 buffered 1 depot 5 minecraft:oak_planks
+SAWMILL restarted 6 boards after 48 ticks
+SAWMILL V 4 + 6 logs, 40 boards in 1871 ticks, water 1000, side stock saplings 0 sticks 0 apples 0
+6 GAME TESTS COMPLETE IN 7.405 s
+All 6 required tests passed :)
