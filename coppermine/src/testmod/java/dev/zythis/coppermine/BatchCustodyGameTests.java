@@ -16,6 +16,10 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
+import net.neoforged.bus.api.EventPriority;
+import net.neoforged.neoforge.common.NeoForge;
+import net.neoforged.neoforge.event.entity.EntityJoinLevelEvent;
+import net.neoforged.neoforge.event.level.BlockEvent;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
@@ -98,6 +102,10 @@ public final class BatchCustodyGameTests {
         }
 
         void check(String step, int stock, int other, int cargo, int delivered, int placed) {
+            check(step, stock, other, cargo, delivered, placed, 64);
+        }
+
+        void check(String step, int stock, int other, int cargo, int delivered, int placed, int floor) {
             var row = crew.order();
             long demand = new ProductionSettings(ProductionPolicy.KEEP_STOCK, 68).deficit(home, crew.level, plain);
             var load = route.cargo();
@@ -106,13 +114,14 @@ public final class BatchCustodyGameTests {
                     + "/" + home.physicalSupply(named) + "/" + row.pending() + "/" + load.getCount()
                     + "/" + port.physicalSupply(plain) + "/" + path.laid() + "/" + demand;
             LogUtils.getLogger().info("K2CUSTODY {}", trace);
-            h.assertTrue(home.physicalSupply(plain) == stock && home.protectedUnits(plain) == 64
-                    && home.availableSupply(plain) == stock - 64 && home.physicalSupply(named) == other
-                    && row.id() == order && row.stock() == stock + other && row.pending() == 0 && crew.paid() == 0
+            h.assertTrue(home.physicalSupply(plain) == stock && home.protectedUnits(plain) == floor
+                    && home.availableSupply(plain) == Math.max(0, stock - floor) && home.physicalSupply(named) == other
+                    && row.id() == order && row.keepStock() && row.quantity() == 68
+                    && row.stock() == stock + other && row.pending() == 0 && crew.paid() == 0
                     && demand == Math.max(0, 68 - stock - other) && path.laid() == placed
                     && (cargo == 0 ? load.isEmpty() : ItemStack.matches(load, plain.copyWithCount(cargo)))
                     && port.physicalSupply(plain) == delivered && port.physicalSupplyType(STONE_BRICKS) == delivered
-                    && crew.level.getEntitiesOfClass(ItemEntity.class, new AABB(home.getBlockPos()).inflate(16),
+                    && crew.level.getEntitiesOfClass(ItemEntity.class, new AABB(home.getBlockPos()).minmax(new AABB(port.getBlockPos())).inflate(2),
                             e -> e.getItem().is(STONE_BRICKS)).isEmpty(), trace);
         }
 
@@ -120,6 +129,10 @@ public final class BatchCustodyGameTests {
             port.afterFit = action;
             route.tick();
             h.assertTrue(port.afterFit == null, "missed the simulated insertion");
+        }
+
+        ItemStack request(int count) {
+            return home.tryWithdrawMatching(stack -> ItemStack.isSameItemSameComponents(stack, plain), count);
         }
 
         void pave() {
@@ -163,6 +176,86 @@ public final class BatchCustodyGameTests {
             h.assertTrue(!p.route.enabled() && !p.route.away(), "released route paid");
             for (int i = 0; i < 4; i++) p.pave();
             p.check("after release", 64, 0, 0, 0, 4);
+        });
+    }
+
+    @GameTest(template = "works_lot", batch = BATCH)
+    public static void sameTotalCannotAuthorizeNamedReplacements(GameTestHelper h) {
+        run(h, p -> {
+            p.compete(() -> {
+                var sold = p.request(4);
+                h.assertTrue(ItemStack.matches(sold, p.plain.copyWithCount(4)), "competing withdrawal");
+                p.path.owner.getInventory().add(sold);
+                p.check("withdrawn", 64, 0, 0, 0, 0);
+                p.crew.put(p.named, 4);
+            });
+            p.check("named instead", 64, 4, 0, 0, 0);
+            h.assertTrue(!p.route.away() && p.request(1).isEmpty() && p.home.availableSupply(p.named) == 4
+                    && p.path.owner.getInventory().countItem(STONE_BRICKS) == 4, "the other request lost its payment");
+            p.crew.worker.buildOrder().advance(p.path.owner, p.crew.worker, p.home);
+            p.check("no plain pavers", 64, 4, 0, 0, 0);
+        });
+    }
+
+    @GameTest(template = "works_lot", batch = BATCH)
+    public static void floorRaisedDuringFitStopsPayment(GameTestHelper h) {
+        run(h, p -> {
+            p.compete(() -> h.assertTrue(p.home.setReserveStacks(p.plain, 2), "raise reserve"));
+            p.check("higher floor", 68, 0, 0, 0, 0, 128);
+            h.assertTrue(!p.route.away() && p.request(1).isEmpty(), "spent below the new floor");
+            h.assertTrue(p.home.setReserveStacks(p.plain, 1), "restore reserve");
+            p.check("restored floor", 68, 0, 0, 0, 0);
+        });
+    }
+
+    @GameTest(template = "works_lot", batch = BATCH)
+    public static void vetoedPaverRestoresExactlyOneBeforeCourierPayment(GameTestHelper h) {
+        run(h, p -> {
+            int[] seen = {0};
+            Consumer<BlockEvent.EntityPlaceEvent> veto = e -> {
+                if (e.getEntity() != p.path.owner || !p.path.missing.contains(e.getPos())) return;
+                seen[0]++;
+                p.check("provisional paver", 67, 0, 0, 0, 1);
+                h.assertTrue(p.request(4).isEmpty(), "request reached the reserved stack");
+                e.setCanceled(true);
+            };
+            NeoForge.EVENT_BUS.addListener(EventPriority.HIGHEST, veto);
+            try {
+                p.crew.worker.buildOrder().advance(p.path.owner, p.crew.worker, p.home);
+            } finally {
+                NeoForge.EVENT_BUS.unregister(veto);
+            }
+            h.assertTrue(seen[0] == 1, "missing or repeated placement veto");
+            p.check("placement refunded", 68, 0, 0, 0, 0);
+            p.route.tick();
+            p.check("courier paid", 64, 0, 4, 0, 0);
+            h.assertTrue(p.route.phase() == GolemMobility.Phase.OUTBOUND && p.request(1).isEmpty(),
+                    "cargo was spendable a second time");
+        });
+    }
+
+    @GameTest(template = "works_lot", batch = BATCH)
+    public static void failedDepartureRefundsTheFourBeforeBuilderPayment(GameTestHelper h) {
+        run(h, p -> {
+            int[] seen = {0};
+            Consumer<EntityJoinLevelEvent> veto = e -> {
+                if (e.getLevel() != p.crew.level || !(e.getEntity() instanceof MobileGolem body)
+                        || !p.courier.workerId().equals(body.worker())) return;
+                seen[0]++;
+                p.check("paid before spawn", 64, 0, 4, 0, 0);
+                h.assertTrue(p.request(1).isEmpty(), "paid cargo still spendable");
+                e.setCanceled(true);
+            };
+            NeoForge.EVENT_BUS.addListener(EventPriority.HIGHEST, veto);
+            try {
+                p.route.tick();
+            } finally {
+                NeoForge.EVENT_BUS.unregister(veto);
+            }
+            h.assertTrue(seen[0] == 1 && !p.route.away(), "missing veto or departed");
+            p.check("departure refunded", 68, 0, 0, 0, 0);
+            for (int i = 0; i < 4; i++) p.pave();
+            p.check("after refund", 64, 0, 0, 0, 4);
         });
     }
 }
