@@ -12,6 +12,7 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Rotation;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 
 /** Shared, relative construction rules. No player, plot, contract or progress lives in a design. */
 public record ConstructionPlan(String title, List<Cell> cells) {
@@ -29,12 +30,12 @@ public record ConstructionPlan(String title, List<Cell> cells) {
             var state = sample.rotate(rotation);
             // Directional ports without a Block.rotate override still need the authored direction.
             if (!instruction.isEmpty()) {
-                for (var property : java.util.List.of(net.minecraft.world.level.block.state.properties.BlockStateProperties.FACING,
-                        net.minecraft.world.level.block.state.properties.BlockStateProperties.HORIZONTAL_FACING))
+                for (var property : java.util.List.of(BlockStateProperties.FACING,
+                        BlockStateProperties.HORIZONTAL_FACING))
                     if (sample.hasProperty(property))
                         state = state.setValue(property, rotation.rotate(sample.getValue(property)));
-                for (var property : java.util.List.of(net.minecraft.world.level.block.state.properties.BlockStateProperties.AXIS,
-                        net.minecraft.world.level.block.state.properties.BlockStateProperties.HORIZONTAL_AXIS))
+                for (var property : java.util.List.of(BlockStateProperties.AXIS,
+                        BlockStateProperties.HORIZONTAL_AXIS))
                     if (sample.hasProperty(property) && sample.getValue(property).isHorizontal())
                         state = state.setValue(property, rotation.rotate(Direction.fromAxisAndDirection(sample.getValue(property),
                             Direction.AxisDirection.POSITIVE)).getAxis());
@@ -45,7 +46,18 @@ public record ConstructionPlan(String title, List<Cell> cells) {
         public boolean clearance() { return symbol == 'A' || sample.isAir(); }
 
         public boolean matches(Level level, BlockPos pos) {
-            if (!alternatives.isEmpty() && alternatives.contains(level.getBlockState(pos).getBlock())) return true;
+            if (!alternatives.isEmpty()) {
+                var actual = level.getBlockState(pos);
+                if (alternatives.contains(actual.getBlock())) {
+                    if (!(sample.getBlock() instanceof CompactWaterMillBlock)) return true;
+                    if (com.simibubi.create.AllBlocks.GEARBOX.has(actual))
+                        return actual.getFluidState().isEmpty() && actual.getValue(BlockStateProperties.AXIS) == Direction.Axis.Y;
+                    var expected = sample.getValue(BlockStateProperties.HORIZONTAL_AXIS);
+                    return actual.getFluidState().isEmpty() && (actual.getBlock() instanceof CompactWaterMillBlock
+                        ? actual.getValue(BlockStateProperties.HORIZONTAL_AXIS)
+                        : actual.getValue(BlockStateProperties.AXIS)) == expected;
+                }
+            }
             if (Character.isLowerCase(symbol)) return WaterMillPlan.matches(level, pos, symbol, sample);
             if (symbol != 0) return VillageBlueprint.matches(level, pos, symbol, sample);
             return VillageSchematics.matches(level.getBlockState(pos), sample, properties);

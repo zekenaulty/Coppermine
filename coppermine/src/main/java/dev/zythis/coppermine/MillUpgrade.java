@@ -21,11 +21,12 @@ import net.minecraft.world.item.Items;
 import net.neoforged.neoforge.network.PacketDistributor;
 import net.neoforged.neoforge.network.registration.PayloadRegistrar;
 
-/** Owner-operated retrofit. No paper to lose, second reservation, block placement, stock movement or payout. */
+/** Owner-operated retrofit. No paper to lose, second reservation, block placement or commission payout. */
 public final class MillUpgrade {
     static final String KEY = "MillUpgrade";
+    public static final int FIT_PAIR = 24;
     private static final int CANCEL = 20, FINISH = 21, ALTERNATE = 22, TEST = 23;
-    private record Offer(UUID token, UUID building, UUID attempt, BlockPos stone, String dimension, long expires, WorkshopPlan target) {}
+    private record Offer(UUID token, UUID building, UUID attempt, BlockPos stone, String dimension, long expires, WorkshopPlan target, int stage) {}
     private static final Map<ServerPlayer, Offer> OFFERS = new WeakHashMap<>();
     private record Site(WorkshopLot lot, CompoundTag record, BlockEntity machine, UUID id, UUID attempt,
                         WorkshopPlan target, CompoundTag ticket) {
@@ -110,7 +111,6 @@ public final class MillUpgrade {
                 || !dimension(player).equals(record.getString("Dimension")) || record.getInt("LayoutVersion") != 1
                 || !WorkshopPlan.valid(family, current, branch))
             return reject(player, "The registered workshop layout or tier is unknown.");
-        if (current == 5) return reject(player, WorkshopPlan.name(family, current, branch) + " · Tier V complete.");
         if (level.dimensionType().ultraWarm()) return reject(player, "These drives need a world where water stays.");
         var lot = WorkshopLot.of(family, BlockPos.of(record.getLong("Ground")), facing);
         var box = lot.bounds();
@@ -127,7 +127,7 @@ public final class MillUpgrade {
             case 3 -> family == VillageBlueprint.MILL_HOUSE && selected.equals("crusher") ? "crusher" : WorkshopPlan.specialty(family);
             default -> branch;
         };
-        WorkshopPlan target = WorkshopPlan.of(family, current + 1, path);
+        WorkshopPlan target = WorkshopPlan.of(family, Math.min(current + 1, 5), path);
         if (ticket.isEmpty()) {
             if (Blueprints.occupied(ledger) || ledger.contains(VillageBoard.PENDING))
                 return reject(player, "Finish or set aside the other blueprint first.");
@@ -148,7 +148,7 @@ public final class MillUpgrade {
 
     static CompoundTag open(ServerPlayer player, BlockPos stone) { return open(player, stone, ""); }
 
-    private static CompoundTag open(ServerPlayer player, BlockPos stone, String branch) {
+    static CompoundTag open(ServerPlayer player, BlockPos stone, String branch) {
         OFFERS.remove(player);
         var site = resolve(player, stone, branch);
         if (site == null) return new CompoundTag();
@@ -156,22 +156,50 @@ public final class MillUpgrade {
         var data = new CompoundTag();
         var target = site.target;
         var offer = new Offer(UUID.randomUUID(), site.id, site.attempt, stone.immutable(), dimension(player),
-            level.getGameTime() + 6000, target);
+            level.getGameTime() + 6000, target, site.record.getInt("Stage"));
+        boolean complete = offer.stage == 5;
+        if (complete) data.putBoolean("ReadOnly", true);
+        else data.putUUID("Token", offer.token);
         OFFERS.put(player, offer);
-        data.putUUID("Token", offer.token);
+        if (offer.stage >= 3) {
+            data.putUUID("Fitting", offer.token);
+            data.putString("Parts", WorkshopFitting.BILL);
+        }
         data.putString("Mill", site.id.toString().substring(0, 8));
         data.putString("Title", target.plan().title());
         data.putInt("Height", site.lot.height());
         data.putInt("Stage", target.stage());
         data.putBoolean("OriginalMill", target.originalMill());
         if (site.alternate()) data.putString("Alternative", WorkshopPlan.name(target.family(), 4, site.other()));
-        data.put("Steps", WorkshopInstructions.steps(target));
+        data.put("Steps", complete ? WorkshopInstructions.maintenance(target) : WorkshopInstructions.steps(target));
         data.putInt("GroundY", site.lot.ground().getY());
         data.put("Cells", WaterMillPlan.survey(level, site.lot, target));
+        if (target.family() == VillageBlueprint.PRESS_HOUSE && site.record.getInt("Stage") >= 2) {
+            var bench = new CompoundTag();
+            bench.putString("Title", "Clockmaker bench");
+            bench.putBoolean("ReadOnly", true);
+            bench.putString("Mill", data.getString("Mill"));
+            bench.putInt("Height", site.lot.height());
+            bench.putInt("Stage", site.record.getInt("Stage"));
+            bench.putInt("GroundY", site.lot.ground().getY());
+            bench.put("Cells", WaterMillPlan.survey(level, site.lot, WorkshopClockmaker.plan(), null));
+            var steps = new net.minecraft.nbt.ListTag();
+            for (var step : WorkshopClockmaker.steps()) steps.add(net.minecraft.nbt.StringTag.valueOf(step));
+            bench.put("Steps", steps);
+            bench.putString("Status", WorkshopClockmaker.ready(level, site.lot)
+                ? "Bench powered. See How to for the five assembly rounds."
+                : "Optional side bench. Follow this plan by hand. Your tier and current guide stay put.");
+            data.put("Bench", bench);
+        }
         boolean active = site.attempt != null;
         data.putBoolean("Active", active);
         String status;
-        if (target.originalMill()) {
+        if (complete) {
+            String problem = WorkshopTrial.check(level, site.lot, target, false);
+            status = problem.isEmpty() ? "Specialist active. Open How to for output, power and upkeep."
+                : "Specialist paused. " + problem;
+            data.putBoolean("Working", problem.isEmpty());
+        } else if (target.originalMill()) {
             boolean proven = active && MillTrial.proven(site.mill(), site.lot, site.attempt);
             data.putBoolean("Proven", proven);
             data.putBoolean("Armed", active);
@@ -201,14 +229,28 @@ public final class MillUpgrade {
 
     static boolean choose(ServerPlayer player, Choice choice) {
         var offer = OFFERS.remove(player);
-        if (offer == null || !offer.token.equals(choice.token) || choice.action < -1 || choice.action > TEST
+        if (offer == null || !offer.token.equals(choice.token) || choice.action < -1 || choice.action > FIT_PAIR
                 || !offer.dimension.equals(dimension(player)) || player.serverLevel().getGameTime() > offer.expires) return false;
         var site = resolve(player, offer.stone, offer.target.branch());
-        if (site == null || !site.id.equals(offer.building) || !Objects.equals(site.attempt, offer.attempt)
+        if (site == null || site.record.getInt("Stage") != offer.stage || !site.id.equals(offer.building) || !Objects.equals(site.attempt, offer.attempt)
                 || site.target != offer.target) return false;
         var ledger = VillageCommissions.ledger(player);
         var level = player.serverLevel();
         var target = site.target;
+        if (choice.action == FIT_PAIR) {
+            if (offer.stage < 3 || player.containerMenu != player.inventoryMenu) return false;
+            // Use the original line as the jig. Extra rear machinery can remain under construction.
+            String issue = WorkshopTrial.fittingIssue(level, site.lot, target.family());
+            if (!issue.isEmpty()) {
+                Copperline.say(player, "Check your automatic line. " + issue);
+                return false;
+            }
+            if (!WorkshopFitting.pay(player)) return false;
+            player.inventoryMenu.broadcastChanges();
+            Copperline.say(player, "Fitted two Precision Funnels. The installed pair stays in service.");
+            return true;
+        }
+        if (offer.stage == 5) return false;
         if (choice.action == ALTERNATE)
             return site.alternate() && !open(player, offer.stone, site.other()).isEmpty();
         if (choice.action == CANCEL) return site.attempt != null && cancel(player);

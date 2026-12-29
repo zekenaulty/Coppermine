@@ -1,5 +1,7 @@
 # Advanced Refinery and benchhands · Coppermine
 
+For measured recovery, heat and collection times against a Tier V metal line, see the [workshop comparison](evidence/784-workshop-progression/README.md).
+
 For automatic diamonds, alloy priorities, shared ingredient requests and the server activity events, see [Workshop recipe preferences](workshop-planning.md). The refinery's coal and carbon route is the default diamond route.
 
 For early gunpowder, alternate tin and gold supply, and the four source routes,

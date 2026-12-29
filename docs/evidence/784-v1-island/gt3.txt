@@ -1,0 +1,39 @@
+Running test batch 'examiner_v1:0' (7 tests)...
+V1_REPLAY recipe create:crafting/materials/andesite_alloy -> 1 create:andesite_alloy
+V1_REPLAY recipe create:crafting/materials/andesite_alloy_from_zinc -> 1 create:andesite_alloy
+V1_REPLAY recipe create:crafting/kinetics/shaft -> 8 create:shaft
+V1_REPLAY recipe create:crafting/kinetics/cogwheel -> 1 create:cogwheel
+V1_REPLAY recipe create:crafting/kinetics/hand_crank -> 1 create:hand_crank
+V1_REPLAY recipe create:crafting/kinetics/millstone -> 1 create:millstone
+V1_REPLAY crusher t=3 drawer=16 barrel=0 kiln=0 hopper=0 charcoalInContainers=8 washerMb=1000 plantWater=1000 plantLava=1000 fullDrawerAt=3 firstBarrelAt=-1 barrel16At=-1 barrel24At=-1
+V1_REPLAY ore t=3 drawer=16 barrel=0 kiln=0 hopper=0 charcoalInContainers=8 washerMb=1000 plantWater=1000 plantLava=1000 fullDrawerAt=3 firstBarrelAt=-1 barrel16At=-1 barrel24At=-1
+V1_REPLAY smeltery t=3 drawer=16 barrel=0 kiln=0 hopper=0 charcoalInContainers=8 washerMb=1000 plantWater=1000 plantLava=1000 fullDrawerAt=3 firstBarrelAt=-1 barrel16At=-1 barrel24At=-1
+V1_REPLAY hand mill input=minecraft:wheat output=create:wheat_flour ticks=77 rpm=-32.0 extracted=1 inputLeft=0
+V1_REPLAY assay t=3 drawer=16 barrel=0 kiln=0 hopper=0 charcoalInContainers=8 washerMb=1000 plantWater=1000 plantLava=1000 fullDrawerAt=3 firstBarrelAt=-1 barrel16At=-1 barrel24At=-1
+V1_REPLAY hand mill input=minecraft:gravel output=coppermine:iron_fines ticks=127 rpm=-32.0 extracted=1 inputLeft=0
+V1_REPLAY crusher t=200 drawer=16 barrel=6 kiln=0 hopper=1 charcoalInContainers=7 washerMb=1000 plantWater=1000 plantLava=1000 fullDrawerAt=3 firstBarrelAt=45 barrel16At=-1 barrel24At=-1
+V1_REPLAY ore t=200 drawer=16 barrel=6 kiln=0 hopper=1 charcoalInContainers=7 washerMb=1000 plantWater=1000 plantLava=1000 fullDrawerAt=3 firstBarrelAt=45 barrel16At=-1 barrel24At=-1
+V1_REPLAY smeltery t=200 drawer=16 barrel=6 kiln=0 hopper=1 charcoalInContainers=7 washerMb=1000 plantWater=1000 plantLava=1000 fullDrawerAt=3 firstBarrelAt=45 barrel16At=-1 barrel24At=-1
+V1_REPLAY assay t=200 drawer=16 barrel=6 kiln=0 hopper=1 charcoalInContainers=7 washerMb=1000 plantWater=1000 plantLava=1000 fullDrawerAt=3 firstBarrelAt=45 barrel16At=-1 barrel24At=-1
+V1_REPLAY crusher t=435 drawer=16 barrel=16 kiln=0 hopper=0 charcoalInContainers=7 washerMb=1000 plantWater=1000 plantLava=1000 fullDrawerAt=3 firstBarrelAt=45 barrel16At=435 barrel24At=-1
+V1_REPLAY ore t=435 drawer=16 barrel=16 kiln=0 hopper=0 charcoalInContainers=7 washerMb=1000 plantWater=1000 plantLava=1000 fullDrawerAt=3 firstBarrelAt=45 barrel16At=435 barrel24At=-1
+V1_REPLAY smeltery t=435 drawer=16 barrel=16 kiln=0 hopper=0 charcoalInContainers=7 washerMb=1000 plantWater=1000 plantLava=1000 fullDrawerAt=3 firstBarrelAt=45 barrel16At=435 barrel24At=-1
+V1_REPLAY assay t=435 drawer=16 barrel=16 kiln=0 hopper=0 charcoalInContainers=7 washerMb=1000 plantWater=1000 plantLava=1000 fullDrawerAt=3 firstBarrelAt=45 barrel16At=435 barrel24At=-1
+V1_REPLAY crusher t=461 drawer=16 barrel=17 kiln=0 hopper=0 charcoalInContainers=7 washerMb=1000 plantWater=1000 plantLava=1000 fullDrawerAt=3 firstBarrelAt=45 barrel16At=435 barrel24At=-1
+V1_REPLAY ore t=461 drawer=16 barrel=17 kiln=0 hopper=0 charcoalInContainers=7 washerMb=1000 plantWater=1000 plantLava=1000 fullDrawerAt=3 firstBarrelAt=45 barrel16At=435 barrel24At=-1
+V1_REPLAY smeltery t=461 drawer=16 barrel=17 kiln=0 hopper=0 charcoalInContainers=7 washerMb=1000 plantWater=1000 plantLava=1000 fullDrawerAt=3 firstBarrelAt=45 barrel16At=435 barrel24At=-1
+V1_REPLAY assay t=461 drawer=16 barrel=17 kiln=0 hopper=0 charcoalInContainers=7 washerMb=1000 plantWater=1000 plantLava=1000 fullDrawerAt=3 firstBarrelAt=45 barrel16At=435 barrel24At=-1
+V1_REPLAY crusher t=634 drawer=16 barrel=23 kiln=1 hopper=0 charcoalInContainers=7 washerMb=1000 plantWater=1000 plantLava=1000 fullDrawerAt=3 firstBarrelAt=45 barrel16At=435 barrel24At=-1
+V1_REPLAY ore t=634 drawer=16 barrel=23 kiln=1 hopper=0 charcoalInContainers=7 washerMb=1000 plantWater=1000 plantLava=1000 fullDrawerAt=3 firstBarrelAt=45 barrel16At=435 barrel24At=-1
+V1_REPLAY crusher t=643 drawer=16 barrel=24 kiln=0 hopper=0 charcoalInContainers=7 washerMb=1000 plantWater=1000 plantLava=1000 fullDrawerAt=3 firstBarrelAt=45 barrel16At=435 barrel24At=643
+V1_REPLAY ore t=643 drawer=16 barrel=24 kiln=0 hopper=0 charcoalInContainers=7 washerMb=1000 plantWater=1000 plantLava=1000 fullDrawerAt=3 firstBarrelAt=45 barrel16At=435 barrel24At=643
+V1_REPLAY smeltery t=634 drawer=16 barrel=23 kiln=1 hopper=0 charcoalInContainers=7 washerMb=1000 plantWater=1000 plantLava=1000 fullDrawerAt=3 firstBarrelAt=45 barrel16At=435 barrel24At=-1
+V1_REPLAY assay t=634 drawer=16 barrel=23 kiln=1 hopper=0 charcoalInContainers=7 washerMb=1000 plantWater=1000 plantLava=1000 fullDrawerAt=3 firstBarrelAt=45 barrel16At=435 barrel24At=-1
+V1_REPLAY smeltery t=643 drawer=16 barrel=24 kiln=0 hopper=0 charcoalInContainers=7 washerMb=1000 plantWater=1000 plantLava=1000 fullDrawerAt=3 firstBarrelAt=45 barrel16At=435 barrel24At=643
+V1_REPLAY assay t=643 drawer=16 barrel=24 kiln=0 hopper=0 charcoalInContainers=7 washerMb=1000 plantWater=1000 plantLava=1000 fullDrawerAt=3 firstBarrelAt=45 barrel16At=435 barrel24At=643
+V1_REPLAY crusher t=700 drawer=16 barrel=24 kiln=0 hopper=0 charcoalInContainers=7 washerMb=1000 plantWater=1000 plantLava=1000 fullDrawerAt=3 firstBarrelAt=45 barrel16At=435 barrel24At=643
+V1_REPLAY ore t=700 drawer=16 barrel=24 kiln=0 hopper=0 charcoalInContainers=7 washerMb=1000 plantWater=1000 plantLava=1000 fullDrawerAt=3 firstBarrelAt=45 barrel16At=435 barrel24At=643
+V1_REPLAY smeltery t=700 drawer=16 barrel=24 kiln=0 hopper=0 charcoalInContainers=7 washerMb=1000 plantWater=1000 plantLava=1000 fullDrawerAt=3 firstBarrelAt=45 barrel16At=435 barrel24At=643
+V1_REPLAY assay t=700 drawer=16 barrel=24 kiln=0 hopper=0 charcoalInContainers=7 washerMb=1000 plantWater=1000 plantLava=1000 fullDrawerAt=3 firstBarrelAt=45 barrel16At=435 barrel24At=643
+All 7 required tests passed :)
+BUILD SUCCESSFUL in 1m 1s

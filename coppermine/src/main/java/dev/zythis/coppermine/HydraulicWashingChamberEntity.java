@@ -14,6 +14,7 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.block.entity.HopperBlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.material.Fluids;
 import net.neoforged.neoforge.items.IItemHandler;
@@ -52,13 +53,50 @@ public final class HydraulicWashingChamberEntity extends FanModuleEntity {
         if(!simulate){head.shrink(n);if(head.isEmpty())discharge.removeFirst();inventoryChanged();}
         return out;
     }
+    /** The live top slot and the chamber agree before either can notify its neighbors. */
+    void drawCharge(HopperBlockEntity hopper, int slot) {
+        var source = hopper.getItem(slot);
+        int count = source.getCount() - enter(source, true).getCount();
+        if (count <= 0) return;
+        var paid = source.split(count);
+        if (intake.isEmpty()) intake = paid;
+        else intake.grow(count);
+        if (!hopper.isOnCustomCooldown()) hopper.setCooldown(HopperBlockEntity.MOVE_ITEM_SPEED);
+        hopper.setChanged();
+        inventoryChanged();
+    }
+
+    /** Both slots change before either block notifies its neighbors. The down-port view
+     * includes any discharge reservation. Only its exact head stack may be taken. */
+    boolean dischargeInto(HopperBlockEntity hopper, int slot) {
+        var sample = outPort.getStackInSlot(0);
+        if (!WorkshopSpecialists.washed(sample)) return false;
+        var old = hopper.getItem(slot);
+        if (!old.isEmpty() && !ItemStack.isSameItemSameComponents(old, sample)) return false;
+        int count = Math.min(sample.getCount(), hopper.getMaxStackSize(sample) - old.getCount());
+        if (count <= 0 || !hopper.canPlaceItem(slot, sample)) return false;
+        var head = discharge.getFirst();
+        head.shrink(count);
+        if (head.isEmpty()) discharge.removeFirst();
+        hopper.setItem(slot, sample.copyWithCount(count + old.getCount()));
+        hopper.setChanged();
+        inventoryChanged();
+        return true;
+    }
+
+    // Downward automation cannot take sorted stock, even when stopped. A player
+    // can still recover the same saved head using an empty hand.
+    private boolean reserved() {
+        return !discharge.isEmpty() && AssayRecovery.holds(this, WorkshopSpecialists.assayLot(this), discharge.peekFirst());
+    }
+
     private final class Port implements IItemHandler {
         final boolean inlet;
         Port(boolean inlet){this.inlet=inlet;}
         public int getSlots(){return 1;}
-        public ItemStack getStackInSlot(int i){return i!=0||!current()?ItemStack.EMPTY:inlet?intake.copy():discharge.isEmpty()?ItemStack.EMPTY:discharge.getFirst().copy();}
+        public ItemStack getStackInSlot(int i){return i!=0||!current()?ItemStack.EMPTY:inlet?intake.copy():discharge.isEmpty()||reserved()?ItemStack.EMPTY:discharge.getFirst().copy();}
         public ItemStack insertItem(int i,ItemStack s,boolean simulate){return inlet&&i==0?enter(s,simulate):s;}
-        public ItemStack extractItem(int i,int n,boolean simulate){return !inlet&&i==0?take(n,simulate):ItemStack.EMPTY;}
+        public ItemStack extractItem(int i,int n,boolean simulate){return !inlet&&i==0&&current()&&!reserved()?take(n,simulate):ItemStack.EMPTY;}
         public int getSlotLimit(int i){return i==0?64:0;}
         public boolean isItemValid(int i,ItemStack s){return inlet&&i==0&&current()&&acceptsManual(s);}
     }
@@ -79,6 +117,14 @@ public final class HydraulicWashingChamberEntity extends FanModuleEntity {
     private static String describe(ItemStack s){return s.isEmpty()?"empty":s.getCount()+" × "+s.getHoverName().getString();}
     @Override public void tick(){
         super.tick();if(level==null||level.isClientSide)return;
+        if (!discharge.isEmpty() && AssayRecovery.collect(this, WorkshopSpecialists.assayLot(this), discharge)) {
+            inventoryChanged();
+            if (!current()) return;
+        }
+        if (batch.isEmpty() && discharge.isEmpty() && workingDrive()) {
+            AssayRecovery.feed(this, WorkshopSpecialists.assayLot(this));
+            if (!current()) return;
+        }
         // A blocked discharge holds the actual finished products and prevents starting another lot.
         if(!workingDrive() || !discharge.isEmpty() || (batch.isEmpty()&&intake.isEmpty())){setActive(false);return;}
         if(batch.isEmpty()){
@@ -86,9 +132,26 @@ public final class HydraulicWashingChamberEntity extends FanModuleEntity {
             if(!acceptsManual(batch)){finish(null);return;} // a datapack removed the previously accepted recipe
             workLeft=requiredExposures(batch.getCount());
         }
-        setActive(true);workLeft=Math.max(0,workLeft-4);
+        // The raised head race accelerates real fan work. No water or no drive still stops it.
+        setActive(true);
+        if (!current() || !workingDrive()) return;
+        boolean specialist = WorkshopSpecialists.active(this);
+        int currents = specialist ? Math.clamp(Math.round(Math.abs(getSpeed()) * 0.625f), 4, 160) : 4;
+        workLeft=Math.max(0,workLeft-currents);
         if(workLeft>0){setChanged();return;}
-        finish(AllFanProcessingTypes.SPLASHING.process(batch,level));
+        var products = AllFanProcessingTypes.SPLASHING.process(batch,level);
+        if (specialist && products != null) {
+            var extra = WorkshopSpecialists.recovery(level, batch, products);
+            if (!extra.isEmpty()) {
+                products = new java.util.ArrayList<>(products);
+                for (var stack : products) if (ItemStack.isSameItemSameComponents(stack, extra)) {
+                    int fit = Math.min(extra.getCount(), stack.getMaxStackSize() - stack.getCount());
+                    if (fit > 0) { stack.grow(fit); extra.shrink(fit); }
+                }
+                if (!extra.isEmpty()) products.add(extra);
+            }
+        }
+        finish(products);
     }
     private void finish(java.util.List<ItemStack> rolled){
         if(rolled==null)discharge.addLast(batch.copy()); // recipe disappeared while processing

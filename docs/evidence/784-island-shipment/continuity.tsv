@@ -1,0 +1,3 @@
+save	tick	mill_family	stage	branch	commissioned	id_builder_and_drive_equal	mill_plot_equal	mill_paid_equal	other_changed_building_keys	village_xp	wheel_rpm	mill_rpm	mill_input_stacks	mill_output_stacks	held_flour	starter_flour	chest_flour
+water	47276	MILL_HOUSE	2	water	1	True	True	True	-	75	-8.0	8.0	0	0	11	0	0
+shipment	99020	MILL_HOUSE	3	automatic	1	True	True	True	-	555	-8.0	8.0	0	0	1	11	2

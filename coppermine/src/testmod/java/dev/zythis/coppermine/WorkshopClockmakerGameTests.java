@@ -1,0 +1,189 @@
+package dev.zythis.coppermine;
+
+import com.simibubi.create.AllBlocks;
+import com.simibubi.create.AllItems;
+import com.simibubi.create.content.kinetics.deployer.DeployerBlockEntity;
+import com.simibubi.create.content.logistics.depot.DepotBlockEntity;
+import java.util.HashSet;
+import java.util.List;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.gametest.framework.GameTest;
+import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.level.ClipContext;
+import net.minecraft.world.level.GameType;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.LeverBlock;
+import net.minecraft.world.phys.HitResult;
+import net.minecraft.world.phys.Vec3;
+import net.neoforged.neoforge.capabilities.Capabilities;
+import net.neoforged.neoforge.gametest.GameTestHolder;
+import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
+
+/** Feed each part to Create's open hand. The tests never write an assembly step or supply a finished mechanism. */
+@GameTestHolder("coppermine")
+@PrefixGameTestTemplate(false)
+public final class WorkshopClockmakerGameTests {
+    private static final VillageBlueprint PRESS = VillageBlueprint.PRESS_HOUSE;
+
+    private record Bench(GameTestHelper h, WorkshopLot lot, ServerPlayer player, DeployerBlockEntity hand,
+                         DepotBlockEntity work, DepotBlockEntity press) {
+        void running() {
+            h.assertTrue(WorkshopClockmaker.ready(h.getLevel(), lot), "waiting for " + lot.forward() + " bench at " + hand.getSpeed());
+            var net = hand.getOrCreateNetwork();
+            h.assertTrue(net.calculateCapacity() == 256 && net.calculateStress() == 128, "expected 128 SU of 256");
+        }
+
+        void pause(boolean pause) {
+            var pos = lot.local(3, 3, 6);
+            var state = h.getLevel().getBlockState(pos);
+            if (state.getValue(LeverBlock.POWERED) != pause)
+                ((LeverBlock) state.getBlock()).pull(state, h.getLevel(), pos, player);
+            h.assertTrue(h.getLevel().hasNeighborSignal(hand.getBlockPos()) == pause, "switch missed the hand");
+        }
+
+        ItemStack held() { return hand.getPlayer().getMainHandItem(); }
+
+        // Ray trace from the marked standing space. Hitting the casing instead of the fingers doesn't load a part.
+        void offer(ItemStack supply, boolean sheet) {
+            var at = sheet ? work.getBlockPos() : hand.getBlockPos();
+            var aim = Vec3.atBottomCenterOf(at).add(0, sheet ? .8 : .04, 0);
+            var hit = h.getLevel().clip(new ClipContext(player.getEyePosition(), aim, ClipContext.Block.OUTLINE,
+                ClipContext.Fluid.NONE, player));
+            h.assertTrue(hit.getType() == HitResult.Type.BLOCK && hit.getBlockPos().equals(at)
+                && hit.getDirection() == (sheet ? Direction.UP : Direction.DOWN), "cannot reach " + at + " from the aisle");
+            player.setItemInHand(InteractionHand.MAIN_HAND, supply);
+            player.gameMode.useItemOn(player, h.getLevel(), supply, InteractionHand.MAIN_HAND, hit);
+            h.assertTrue(player.getMainHandItem().isEmpty(), "part refused or unexpected hand contents at " + at);
+        }
+
+        void moveSheet() {
+            var port = h.getLevel().getCapability(Capabilities.ItemHandler.BLOCK, press.getBlockPos(), Direction.UP);
+            h.assertTrue(port != null, "press Depot is missing");
+            var sheet = port.extractItem(0, 1, false);
+            h.assertTrue(sheet.is(AllItems.GOLDEN_SHEET.get()) && press.getHeldItem().isEmpty(), "lost pressed sheet");
+            offer(sheet, true);
+        }
+    }
+
+    private static Bench build(GameTestHelper h, int x, int z, Direction facing) {
+        var level = h.getLevel();
+        var lot = WorkshopLot.of(PRESS, h.absolutePos(new BlockPos(x, 1, z)), facing);
+        var cells = WorkshopPlan.of(PRESS, 2, "water").plan().oriented(facing);
+        for (var cell : cells) if (!cell.sample().isAir() && !cell.sample().is(Blocks.WATER))
+            level.setBlockAndUpdate(lot.ground().offset(cell.offset()), cell.sample());
+        for (var cell : cells) if (cell.symbol() == 'U')
+            level.setBlockAndUpdate(lot.ground().offset(cell.offset()), cell.sample());
+        for (var cell : WorkshopClockmaker.plan().oriented(facing)) {
+            var at = lot.ground().offset(cell.offset());
+            h.assertTrue(lot.bounds().isInside(at) && level.isEmptyBlock(at), "bench would overwrite " + at);
+            if (!cell.sample().isAir()) level.setBlockAndUpdate(at, cell.sample());
+        }
+        var player = IntegratedKilnGameTests.actor(h, lot.local(4, 1, 6));
+        player.setGameMode(GameType.SURVIVAL);
+        player.setShiftKeyDown(false);
+        player.setPos(Vec3.atBottomCenterOf(lot.local(4, 1, 5)));
+        return new Bench(h, lot, player,
+            (DeployerBlockEntity) level.getBlockEntity(lot.local(4, 3, 6)),
+            (DepotBlockEntity) level.getBlockEntity(lot.local(4, 1, 6)),
+            (DepotBlockEntity) level.getBlockEntity(lot.local(1, 1, 2)));
+    }
+
+    @GameTest(template = "works_lot", batch = "workshop_tiers")
+    public static void clockmakerUsesOnlySpareCellsAtEveryTier(GameTestHelper h) {
+        var tiers = List.of(ConstructionPlan.preset(PRESS.name(), false, false),
+            WorkshopPlan.of(PRESS, 2, "water").plan(), WorkshopPlan.of(PRESS, 3, "automatic").plan(),
+            WorkshopPlan.of(PRESS, 4, "forge").plan(), WorkshopPlan.of(PRESS, 5, "forge").plan());
+        for (var facing : Direction.Plane.HORIZONTAL) {
+            var lot = WorkshopLot.of(PRESS, BlockPos.ZERO, facing);
+            var bench = new HashSet<BlockPos>();
+            for (var cell : WorkshopClockmaker.plan().oriented(facing))
+                h.assertTrue(lot.bounds().isInside(cell.offset()) && bench.add(cell.offset()), "bad bench offset " + cell.offset());
+            for (var tier : tiers) for (var cell : tier.oriented(facing))
+                h.assertFalse(bench.contains(cell.offset()), "bench overlaps " + tier.title() + " at " + cell.offset());
+        }
+        h.succeed();
+    }
+
+    @GameTest(template = "works_lot", batch = "workshop_tiers", timeoutTicks = 2400)
+    public static void pressAndHandFinishFiveRoundsInEveryRotation(GameTestHelper h) {
+        var recipe = SequencedAssemblyHelper.findRecipesForProduct(h.getLevel(), AllItems.PRECISION_MECHANISM.get()).getFirst();
+        h.assertTrue(SequencedAssemblyHelper.totalSteps(recipe.value()) == 15, "check the five-round bill");
+        var shops = List.of(build(h, 7, 2, Direction.SOUTH), build(h, 15, 10, Direction.NORTH),
+            build(h, 1, 16, Direction.EAST), build(h, 21, 20, Direction.WEST));
+        var sequence = h.startSequence()
+            .thenWaitUntil(() -> shops.forEach(Bench::running))
+            .thenExecute(() -> shops.forEach(b -> b.press.setHeldItem(new ItemStack(Items.GOLD_INGOT))))
+            .thenWaitUntil(() -> shops.forEach(b -> h.assertTrue(b.press.getHeldItem().is(AllItems.GOLDEN_SHEET.get()),
+                "original press has not made a sheet")))
+            .thenExecute(() -> shops.forEach(Bench::moveSheet));
+        var order = List.of(AllBlocks.COGWHEEL.asItem(), AllBlocks.LARGE_COGWHEEL.asItem(), Items.IRON_NUGGET);
+        for (int stroke = 1; stroke <= 15; stroke++) {
+            int step = stroke;
+            var part = order.get((step - 1) % 3);
+            sequence.thenExecute(() -> shops.forEach(b -> b.offer(new ItemStack(part), false)))
+                .thenWaitUntil(() -> {
+                    for (var b : shops) {
+                        var piece = b.work.getHeldItem();
+                        // The last stroke can roll salvage. Only a real output of this recipe is acceptable.
+                        boolean done = step < 15 ? SequencedAssemblyHelper.matchingTransitionalStep(piece, recipe) == step
+                            : recipe.value().resultPool.stream().anyMatch(r -> ItemStack.matches(r.getStack(), piece));
+                        h.assertTrue(done && piece.getCount() == 1 && b.held().isEmpty(),
+                            b.lot.forward() + " stroke " + step + " saw " + piece + " and " + b.held());
+                    }
+                });
+        }
+        sequence.thenExecute(() -> shops.forEach(Bench::running)).thenSucceed();
+    }
+
+    @GameTest(template = "works_lot", batch = "workshop_tiers", timeoutTicks = 700)
+    public static void wrongPartPauseAndDisconnectedBranchKeepTheWork(GameTestHelper h) {
+        var b = build(h, 11, 12, Direction.EAST);
+        var level = h.getLevel();
+        var shaft = b.lot.local(6, 2, 4);
+        var original = level.getBlockState(shaft);
+        var recipe = SequencedAssemblyHelper.findRecipesForProduct(level, AllItems.PRECISION_MECHANISM.get()).getFirst();
+        h.startSequence().thenWaitUntil(b::running)
+            .thenExecute(() -> {
+                b.offer(AllItems.GOLDEN_SHEET.asStack(), true);
+                b.offer(new ItemStack(Items.IRON_NUGGET), false);
+            }).thenIdle(85)
+            .thenExecute(() -> {
+                h.assertTrue(b.held().is(Items.IRON_NUGGET) && b.work.getHeldItem().is(AllItems.GOLDEN_SHEET.get()),
+                    "wrong part was spent");
+                b.pause(true);
+                var at = b.hand.getBlockPos();
+                var hit = new net.minecraft.world.phys.BlockHitResult(Vec3.atBottomCenterOf(at), Direction.DOWN, at, false);
+                b.player.gameMode.useItemOn(b.player, level, ItemStack.EMPTY, InteractionHand.MAIN_HAND, hit);
+                h.assertTrue(b.player.getMainHandItem().is(Items.IRON_NUGGET) && b.held().isEmpty(), "could not recover the nugget");
+                b.player.getInventory().setItem(1, b.player.getMainHandItem());
+                b.offer(AllBlocks.COGWHEEL.asStack(), false);
+            }).thenIdle(85)
+            .thenExecute(() -> {
+                h.assertTrue(b.held().is(AllBlocks.COGWHEEL.asItem()) && b.work.getHeldItem().is(AllItems.GOLDEN_SHEET.get()),
+                    "lever failed to pause before the stroke");
+                b.pause(false);
+            })
+            .thenWaitUntil(() -> h.assertTrue(SequencedAssemblyHelper.matchingTransitionalStep(b.work.getHeldItem(), recipe) == 1,
+                "first step did not restart"))
+            .thenIdle(50)
+            .thenExecute(() -> level.removeBlock(shaft, false))
+            .thenWaitUntil(() -> h.assertTrue(!WorkshopClockmaker.ready(level, b.lot) && b.hand.getSpeed() == 0
+                && WorkshopTrial.check(level, b.lot, WorkshopPlan.of(PRESS, 2, "water"), true).isEmpty(),
+                "disconnecting the branch disturbed the press"))
+            .thenExecute(() -> b.offer(AllBlocks.LARGE_COGWHEEL.asStack(), false))
+            .thenIdle(85)
+            .thenExecute(() -> {
+                h.assertTrue(SequencedAssemblyHelper.matchingTransitionalStep(b.work.getHeldItem(), recipe) == 1
+                    && b.held().is(AllBlocks.LARGE_COGWHEEL.asItem()), "stalled hand lost a part or advanced");
+                level.setBlockAndUpdate(shaft, original);
+            })
+            .thenWaitUntil(() -> h.assertTrue(SequencedAssemblyHelper.matchingTransitionalStep(b.work.getHeldItem(), recipe) == 2
+                && b.held().isEmpty() && b.player.getInventory().getItem(1).is(Items.IRON_NUGGET), "restart lost work"))
+            .thenSucceed();
+    }
+}

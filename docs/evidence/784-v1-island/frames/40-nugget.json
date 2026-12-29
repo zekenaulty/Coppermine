@@ -1,0 +1,26 @@
+{
+ "action": "23c178c6b27c",
+ "game_time_after": 18251,
+ "game_time_before": 18246,
+ "image": "40-nugget.png",
+ "screen": {
+  "class": "net.minecraft.client.gui.screens.inventory.FurnaceScreen",
+  "height": 340,
+  "present": true,
+  "title": "Furnace",
+  "width": 540
+ },
+ "step": "frame",
+ "wall": "2026-12-29T02:49:59",
+ "window": {
+  "active": true,
+  "fullscreen": false,
+  "gui_height": 340,
+  "gui_scale": 2.0,
+  "gui_width": 540,
+  "height": 680,
+  "screen_height": 680,
+  "screen_width": 1080,
+  "width": 1080
+ }
+}

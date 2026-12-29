@@ -28,6 +28,16 @@ public final class PrecisionExtractorEntity extends BlockEntity implements MenuP
     public String status(){return status;}
     BlockPos batchTarget(){return lockedTarget;}
     public void releaseRoute(){lockedTarget=null;changed();}
+    boolean enabledForFitting() {
+        boolean signal = level.hasNeighborSignal(worldPosition);
+        return switch (policy.redstone) {
+            case ALWAYS -> true;
+            case WITH_SIGNAL -> signal;
+            case WITHOUT_SIGNAL -> !signal;
+            case ONE_BATCH_PER_PULSE -> pulsePending || !buffer.isEmpty();
+        };
+    }
+
     public int buffered(){return buffer.stream().mapToInt(ItemStack::getCount).sum();}
     public void changed(){setChanged();if(level!=null&&!level.isClientSide)level.sendBlockUpdated(worldPosition,getBlockState(),getBlockState(),Block.UPDATE_CLIENTS);}
     public void tick(){
@@ -81,7 +91,7 @@ public final class PrecisionExtractorEntity extends BlockEntity implements MenuP
                         || receiver instanceof com.simibubi.create.content.kinetics.millstone.MillstoneBlockEntity
                         || receiver instanceof com.simibubi.create.content.kinetics.saw.SawBlockEntity
                         || receiver instanceof com.simibubi.create.content.processing.basin.BasinBlockEntity)
-                        && WorkshopTrial.acceptedInput(this, sample))
+                        && WorkshopTrial.acceptedInput(this, sample, moved))
                     VillageSchematics.produced(this, "intake", moved);
             }
             stack.shrink(moved);if(stack.isEmpty())buffer.remove(entry);

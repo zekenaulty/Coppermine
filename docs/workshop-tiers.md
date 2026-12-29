@@ -6,15 +6,17 @@ Keep the first machine and build around it. Every workshop starts with a hand cr
 | --- | --- | --- | --- | --- | --- |
 | Mill, ore route | Millstone | Rear wheel | Wheat Flour | Ore mill with three milling passes | Ore foundry with washing and smelting |
 | Mill, crusher route | Millstone | Rear wheel | Wheat Flour | Crushing plant with gravel and paired rolls | Roll foundry with mixed metal recovery |
-| Pressing house | Mechanical Press | Side wheel | Copper Sheet | Press shop with Press Golem | Clockworks with Mechanical Assembly Golem |
-| Mixing house | Mechanical Mixer | Geared rear wheel | Dirt | Mixing shop with Mixer Golem | Whisk works with Press Golem |
-| Sawmill | Mechanical Saw | Side wheel | Stripped Oak Log | Timber yard with Gardener and Tree Pot | Forestry hall with Artisan Golem |
+| Pressing house | Mechanical Press | Side wheel | Copper Sheet or Cobbled Deepslate | Press shop with Press Golem | Clockworks with Mechanical Assembly Golem |
+| Mixing house | Mechanical Mixer | Geared rear wheel | Dirt or Brass Ingots | Mixing shop with Mixer Golem | Whisk works with Press Golem |
+| Sawmill | Mechanical Saw | Side wheel | Stripped Oak Log or Oak Planks | Timber yard with Gardener and Tree Pot | Forestry hall with Artisan Golem |
 | Wash house | Encased Fan | Rear wheel | Washed Iron Grain | Wash tower with Hydraulic Washing Chamber | Assay works with kiln below |
 | Blast house | Encased Fan | Rear wheel | Glass | Kiln house with Integrated Kiln | Smeltery with washer above |
 
 [See all seven finished designs on one street](evidence/784-workshop-tiers/README.md), including what happened when the mixer lost its shaft.
 
 ## Start at the door
+
+**First island floor.** For an F square use full planks, cobblestone or stone bricks. Save a fired stone for the Millstone. Plain stone will leave that square unfinished. For the first iron, a hand mill can process gravel even before the inspection. If the forge gives too few nuggets, rinse four cobblestone per batch on a Fiber Mesh. Hold the mesh in your main hand and cobblestone in the other. Aim at flowing water. On Normal, eight batches give eight iron nuggets and eight andesite. Check your Work Belt first if you wear one. [Sky Island trial and separate mesh check](evidence/784-v1-island/README.md).
 
 Complete a [Village Works starter](village-works.md#the-first-three-workshops) and claim its inspection, or finish a personal copy. Try the [sample batch](#iii--ship-a-batch) by hand. Put the ingredients on the Depot for a press or fan, into the Basin for a mixer, or on top of the Millstone or saw. Stand clear of the blade. Hold use on the crank until the batch finishes. The saw sends its log to the back.
 
@@ -26,9 +28,11 @@ Throughout this guide, stand in the street looking into the building. Read coord
 
 ## Take one tier at a time
 
+**Bring a plain book to any of the six workshops.** The written island guide cannot open an upgrade. On [Sky Island 784](evidence/784-island-water-commission/README.md), the starter barrel supplied sugar cane and a cow dropped leather. Turn three cane into three paper and combine them with one leather. You keep both books.
+
 1. **Crouch-use a plain book** in your main hand on the machine in the table. Check the building ID. At a Tier III mill, use the alternative plan button to compare **Ore mill** and **Crushing plant** before starting a guide. Tier V follows your chosen branch.
 2. Use the arrows to change height. **How to** shows instructions. **Supplies** shows the bill. **This layer** narrows the count. Select **Guide all** or **Guide layer** to reserve the upgrade and project the work. Either choice requires the complete building.
-3. Build by hand. Keep matching parts and open spaces marked `=`. Add the missing `+` parts. Recover the `/` crank with a wrench. Check any `!` obstruction and its contents before moving it. The guide never clears a block for you.
+3. Build by hand. Keep matching parts and open spaces marked `=`. Add the missing `+` parts. Recover the `/` crank with a wrench. A stone pick also worked on the mill crank. Check any `!` obstruction and its contents before moving it. The guide never clears a block for you.
 4. **For a mill going from I to II**, selecting a guide starts the trial. Feed fresh wheat once the wheel turns. **For every other upgrade**, reopen the book once the structure and drives are ready. At II and III, clear the processing station, Depot and any funnel buffers first. Choose **Test**, then start a fresh batch.
 5. After production, crouch-use the book on the original machine again and choose **Finish** with the drives still running. The building keeps its lot and identity. The upgrade pays no additional commission.
 
@@ -47,6 +51,10 @@ Right          0            1              2              3         4
 
 Aim at the front lip of the Depot below the slab to load by hand. On the hand drive, crouch with both hands empty while turning the crank. The hot draft can burn creatures. Keep the path clear and stop the fan before removing the grate, slab or stop. Keep those guards when you add the separate kiln. For a village with an older exposed forge, see [making an older blast house safe](village-jobs.md#making-an-older-blast-house-safe).
 
+**Kiln house and Smeltery.** Redstone power at the rear kiln pauses heating. A missing guard or stopped front fan also holds the kiln cold. It keeps fuel credit, stock and progress. Lock the charge hopper separately to stop materials. Stop the front wheel and wait for the fan to halt before opening the hood. Restore the guard, drive and flow before releasing the cutoff.
+
+**Smeltery batches.** Put washed grains in the charge hopper in stacks of 63. Each complete nine in a stack can make an ingot. Remainders go through loose. For nuggets, feed loose grains directly into the kiln. If a hopper transfers a single grain before the line starts, it remains loose. For precise batches, prepack piles. See [fuel, pickup and safety trials](evidence/784-blast/README.md).
+
 The wash house uses the same stop and fan. Close the front and back of the treatment cell with stone bricks at `(2,1,1)` and `(2,1,3)` before filling `(2,1,2)` with water. This source stays separate from the wheel.
 
 ## II · Replace the crank
@@ -60,6 +68,16 @@ Build a two-cell trough under one ordinary Water Wheel. Give both cells a solid 
 | Mixer | `(4,2,7)` | Right | Run a shaft toward the door into a Vertical Gearbox at `(4,2,5)`. Follow the gear train below. |
 | Wash or blast | `(5,2,5)` | Left | Run two shafts toward the door into a horizontal Gearbox at `(5,2,2)`. Fit small cogs at `(4,2,2)` and `(4,1,2)` with axles across the doorway. Leave the corner post standing. |
 
+**Water first on Sky Island.** The [paid hand mill](evidence/784-mill-commission/inventory.tsv) left seven shafts. You need eight. Empty the Millstone and select **Guide all** before removing the crank. Keep the Millstone in place.
+
+* Fire the loose iron fines with one plank. Use the new iron nugget and the saved one with two andesite for one Andesite Alloy. Use four zinc nuggets and four andesite for two more. Stack two pieces of alloy to make eight shafts. Apply the third to a stripped log for the casing.
+* Turn four more logs into 16 planks. Use six shafts and six planks for six small cogs. Put four cogs in the corners around the casing for the Vertical Gearbox. Install one cog under the Millstone and one under the gearbox, both axles upright. Surround the seventh shaft with eight planks for the wheel. The eighth joins the gearbox to the wheel.
+* Fill the saved bucket. Solid ground under both cells meant six stone were enough for the [trough banks](village-works.md#build-from-the-doorway-toward-the-back). Keep the empty bucket. Budget **seven spare shafts** for later. The [inventory](evidence/784-island-water-commission/inventory.tsv) shows eleven, including four whose source is unknown.
+
+**Feed from the floor.** On this island, stand just east of the Millstone, face west and look down about 35°. Jump and drop one wheat about two ticks into the jump. Check it went in. Collect the flour with an empty hand, reopen the book and choose **Finish** when it shows **Proven**.
+
+In the [assisted Survival replay](evidence/784-island-water-commission/README.md#fresh-production-and-persistence), the first three feeds used positioning above the mill. After restart, the original Millstone still ran at 8 RPM. The player harvested and replanted a crop, then fed one wheat from the floor. The four batches yielded two, two, two and one flour. The same builder kept the paid plot, 75 reputation and 30 trust.
+
 **Mixer gearing.** All five cogs have vertical axles. Each diagonal large-to-small pair doubles the speed. The two at right 3 share an axle.
 
 ```text
@@ -72,9 +90,38 @@ Build a two-cell trough under one ordinary Water Wheel. Give both cells a solid 
 
 The other five drives run at 8 RPM. Check that a cut log travels to the rear Depot and both fans blow left through their treatment cell. For the trial, feed the matching batch below directly into the machine, Basin or Depot.
 
+**Press.** Keep one air gap below the press. Empty the Depot before swapping it for a Basin. Make one deepslate batch at a time. Extra stone can turn into bricks. Stonecut the result into tiles or bricks for the roof. Once you finish Tier II, open **Clockmaker** for an [optional side bench](workshop-clockmaker.md) that can make a Precision Mechanism before you own an assembly golem.
+
+**Mixer.** The floor block below the Basin can take a Solar Heat Receiver, Solar Hearth or fueled Blaze Burner. Supply Kindled heat for brass. Keep open fire away from the shop. Both new batches work for the Tier II hand-fed trial too.
+
 ## III · Ship a batch
 
-Keep the flat roof under the new lit gable. Run two rows of bottom stairs up each slope, rising toward the ridge. Fit the two copper grilles in the street face with lights immediately behind them. Solid blocks also work in place of the stair courses. The supply list counts the illustrated design. Hover over a square to see **Also fits** for local materials. For example, oak can replace the spruce posts and dark oak planks. Use glowstone in place of shroomlights, polished andesite and stone bricks for the prismarine roof, and ordinary fired bricks for red nether bricks or waxed cut copper. The plan accepts either material at each marked spot. Machinery, blades, dams and guards have their own requirements.
+Keep the flat roof under the new lit gable. Run two rows of bottom stairs up each slope, rising toward the ridge. Put lights behind the two street-facing grille positions. At a mill you can fill both with solid oak planks or fit iron bars or copper grilles. Solid blocks also work in place of the stair courses. **Island** counts local materials by default. Choose **Style** to see the illustrated design. Switch back and forth without changing the building. Hover over a square to see **Also fits** for local materials. For example, oak can replace the spruce posts and dark oak planks. Use glowstone in place of shroomlights, polished andesite and stone bricks for the prismarine roof, and ordinary fired bricks for red nether bricks or waxed cut copper. The plan accepts either material at each marked spot. Machinery, blades, dams and guards have their own requirements.
+
+At **180 village reputation**, complete the Public receiving depot for your first pair of Precision Funnels. The job pays once for each player in that village. Leave both installed. After you prove the first line, it can [fit the next pair](#fit-the-next-pair).
+
+**Getting to 180.** The [Sky Island mill](evidence/784-mill-commission/README.md) earned 75 reputation. Water power left it at 75, **105 short**. Footpath lanterns add 100, leaving you five short. The Meeting canopy pays 180 on its own. Three different starter workshops also work, at 75 each. Claim the receiving depot in the same village. On [Sky Island 784](evidence/784-island-shipment/README.md#earn-the-public-works), the canopy raised reputation from 75 to 255. Inspecting and claiming the depot raised it to 555 and paid both funnels.
+
+**Planning the canopy and depot on Normal.** Choose one row based on what you have already built. Both rows budget the same two jobs on clear sites. The water-first route was played in assisted Survival. Depot first is an estimate. Neither includes the workshop roof or its own barrels.
+
+| Order | Stock on hand | Gather for the canopy and depot together |
+| --- | --- | --- |
+| Depot first, from the [paid hand mill](evidence/784-mill-commission/inventory.tsv) | 4 cobblestone, 6 logs, 2 planks, 6 andesite, 4 zinc nuggets | **64 cobblestone and 4 logs** |
+| Water first, from the [running wheel](evidence/784-island-water-commission/inventory.tsv) | 4 cobblestone, 1 log, 3 planks, no alloy, andesite or zinc nuggets | **64 cobblestone, 9 logs, 4 andesite and 4 zinc nuggets** |
+
+In both routes, build the canopy first to unlock the depot. The two jobs together use the following materials.
+
+* Use 50 cobblestone for the floors. Turn 18 into walls for 16 posts, leaving two walls.
+* Turn nine logs into 36 planks. Make 48 slabs from 24 planks. Spend 41 slabs on the roofs and four slabs with the other 12 planks on two barrels. Three slabs remain.
+* Craft two Andesite Alloy from four andesite and four zinc nuggets. Apply one alloy to the tenth log after stripping it. Craft the resulting Andesite Casing with the other alloy for the Create Depot.
+
+Leave those barrels and the Create Depot in place. The depot paid for the two funnels only. The water-first builder gathered 66 cobblestone, 11 logs, four andesite and six zinc nuggets. The surplus and three more logs covered the two **new** mill barrels. Allow separately for tools and site work.
+
+**Adding water power after the depot.** For the depot-first route only, budget **up to 24 more cobblestone, five logs and two wheat**, plus the plain book. Refill your bucket. This is a calculation from the hand mill stock and [staged rinses](evidence/784-v1-island/README.md).
+
+* Craft a Fiber Mesh with four sticks in the corners and four wheat between them. Use 16 cobblestone for four rinses in flowing water and up to eight for the trough. The rinses bring the two remaining andesite to six. Fire the loose fines. The saved nugget, the fired one and four from rinsing give six iron nuggets for three Andesite Alloy.
+* Strip one log for the casing. Add 16 planks from four logs to the two saved planks. Spend 14 on the drive, two to make four sticks to go with the three on hand and one on firing. One plank remains.
+* Add two wheat to the three stored in the starter barrel. Spend four on the mesh and keep one for the wheel trial.
 
 Fit two horizontal [Precision Funnels](precision-extraction.md) and two separate barrels. The narrow nozzles point in the direction of travel.
 
@@ -84,24 +131,75 @@ Fit two horizontal [Precision Funnels](precision-extraction.md) and two separate
 | Saw | Front to back at right 1, height 1. Supply at depth 0 → funnel → saw → rear Depot → funnel → collection at depth 5. |
 | Press, mixer, wash, blast | Back to front at right 1, height 1. Supply at depth 4 → funnel → Depot or Basin → funnel → collection at depth 0. |
 
+**Ship before finishing the gable.** On the mill, these four additions already move flour. Set the filter, put one wheat in the inlet and check the collection barrel. A delivery at this point proves the line works. To earn Tier III you still need the other 52 blocks and a fresh trial.
+
+* For the [tested oak gable](evidence/784-island-shipment/README.md#build-around-the-old-roof), bring **32 oak planks** including two in place of the suggested bars, six stripped oak logs, six brick blocks, four glass, two stone bricks and two glowstone. Keep the old roof.
+* The two public floors returned 50 dirt on this island. Mill 48 dirt for 96 Clay Dust. The flour filter leaves it inside. Collect by hand, pack four dust per clay ball, fire all 24 and craft six brick blocks.
+* For both lights, the builder used the old crank and one shaft for a separate press, made a Copper Mesh and rinsed 128 cobblestone in 32 handfuls at the wheel. Turn 32 Luminous Grit into eight glowstone dust, then two glowstone. [The full supply record](evidence/784-island-shipment/README.md#what-the-last-52-blocks-actually-took) includes the press, sheets and fuel. This leaves **six** of the seven budgeted shafts. Keep the extra shafts and cogs of unknown origin out of the bill.
+
 Open the output funnel with an empty hand. Drag **only the finished item** from JEI into a ghost slot. An empty filter can pull raw materials out early. Use **First match**, one item per turn and **Always** on both funnels. Leave the inlet filter empty. Clear old stock before enclosing the Depot. Collect any seeds in the Millstone. If you have already fitted the funnels, empty the supply barrel, temporarily filter the outlet to the stranded item, and restore the product filter after collection. Choose **Test** before putting ingredients in the **supply barrel only**.
 
 | Workshop | One trial batch | Output filter | Expected delivery |
 | --- | --- | --- | --- |
 | Mill | 1 wheat | Wheat Flour | 1–3 flour. Collect any seeds separately. |
-| Press | 1 copper ingot | Copper Sheet | 1 sheet |
+| Press over Depot | 1 copper ingot | Copper Sheet | 1 sheet |
+| Press over unheated Basin | 2 stone and 1 gravel | Cobbled Deepslate | 1 block |
 | Mixer | 1 sand, 1 gravel, 1 clay ball | Dirt | 2 dirt |
-| Saw | 1 oak log | Stripped Oak Log | 1 stripped log |
+| Mixer with Kindled heat | 1 copper ingot and 1 zinc ingot | Brass Ingot | 2 ingots |
+| Saw, first pass | 1 oak log | Stripped Oak Log | 1 stripped log |
+| Saw, second pass | 1 stripped oak log | Oak Planks | 6 boards |
 | Wash | 1 Iron Fines | Washed Iron Grain | 2 grains |
 | Blast | 1 sand | Glass | 1 glass |
 
-Let both funnels work. The trial needs intake, processing and delivery. Leave the collection barrel free to receive the full batch.
+**Sign off the mill.** Clear both barrels, buffers and Millstone before **Test**. Feed one fresh wheat. When the flour arrives, use the book to check **Proven** and select **Finish**. You can leave the flour in the barrel until then. In [three separate deliveries](evidence/784-island-shipment/README.md#test-finish-and-ship-again), the player collected one flour before the gable, one in Test and one after Finish. The 11 earlier flour stayed in storage. A seed remained in the mill after the last batch. Clear byproducts by hand and check the line before leaving it unattended.
+
+For boards from a fresh log, collect it after stripping, change the filter and feed it through again. Choose one pass per trial. Let both funnels work. The trial needs intake, processing and delivery. Leave the collection barrel free to receive the full batch.
+
+### Fit the next pair
+
+Start with whichever job you want. A sawmill can supply a press, and a mill can supply a wash house. Keep the original line on water power with both funnels enabled. Use the finished workshop’s original machine and book. Choose **How to → Fit 2 funnels**. Check the cost and confirm. The builder supplies plain parts from personal inventory or a worn Work Belt. Make room for both results. Canceling or failing a check costs nothing.
+
+| Parts for two Precision Funnels | Workshop fitting | Ordinary crafting |
+| --- | ---: | ---: |
+| Brass Funnels | 2 | 2 |
+| Brass Sheets | 2 | 2 |
+| Comparators | 2 | 2 |
+| Additional Electron Tubes | 0 | 4 |
+
+The installed ports act as templates. Their filters, contents and both barrels stay in place. You can use this option again at IV and V. If redstone pauses a port, enable it first. You can always use the ordinary recipe away from a village.
+
+**Island supplies.** Hand-feed your heated mixer twice for four brass ingots. Press two into sheets. Use one more brass ingot with one Electron Tube and dried kelp for both Brass Funnels. Make the tube from a pressed iron sheet and Polished Rose Quartz. Each comparator takes three redstone torches, one quartz and three stone. Counting the tube’s eight dust, the fitting route costs **14 redstone**. Ordinary crafting needs 46. With quarry grit and quartz chips that works out to 56 grit and 12 chips for the fitting. These are recipe totals before machinery, firing, fuel and extra rolls.
+
+**Save the lamp byproducts.** As an alternative to the tested cobblestone route, sifting 64 sand on Normal for the first two lights leaves 32 Quartz Chips. Budget those chips only if you use sand. Crafting both ports by hand uses 28 chips and leaves four. Fitting the pair uses 12 and leaves 20. That covers the quartz for one more fitting with eight chips to spare. Each pair still needs the other [parts and materials](evidence/mixing-house-784/README.md#the-next-shops-ports).
 
 ## IV and V · Grow into the back lot
 
-Keep the original water line powered and its filters in place. These tests check fresh work in the new section. You can leave the starter supply barrel empty. At V, run the IV machines again alongside the new ones. Each powered addition uses its own [Advanced Compact Water Mill](waterwheel-gearing.md). Start at 64 RPM with the shaft pointing into the machine.
+Keep the original water line powered and its filters in place. These tests check fresh work in the new section. You can leave the starter supply barrel empty. At V, run the IV machines again alongside the new ones. Use a [compact water mill](waterwheel-gearing.md) at each drive socket, or turn a matching Shaft or horizontal Gearbox from a shared compact mill. Keep every source loaded. Check direction and available stress before connecting a second machine. Start at 64 RPM with the shaft pointing into the machine. The original water wheel stays on its own line.
+
+**At Tier V**, open the book on the first machine to see **Working** or **Paused**. Check the layer map for repairs and use **How to** for upkeep. A paused workshop keeps its tier. Restore the original line, rear power and guards to recover the benefit. Moving an individual machine elsewhere leaves its bonus behind.
+
+* **Clockworks, Whisk works and Forestry hall** double the crew’s work per turn when both workers are docked, powered and linked to the same Project Table. If one leaves, the crew bonus pauses until both are back. You still need ingredients, the right order, heat where required and room for the product.
+* **Foundries, Assay works and Smeltery** recover three washed grains per fine or three washed piles per pile on the standard iron, copper, zinc, tin and gold recipes. The washer runs faster with RPM. Fuel heat can fire a batch of matching washed metal at once. Each standard ingot costs 25 ticks of heat. A hot kiln spends heat while waiting. Keep both vertical hoppers unlocked and make space below. See the [small and full-stack comparisons](evidence/784-workshop-progression/README.md).
 
 ### Mill towers
+
+**Choose before starting the Tier IV guide.** Keep your automatic flour line and its two funnels. Crouch-use the plain book on the original Millstone to compare the two plans. Tier V follows your choice.
+
+| Choose | What comes out at IV | What changes in the bill | Rear load at 64 RPM, IV → V |
+| --- | --- | --- | --- |
+| Ore mill → Ore foundry | Iron fines and flint | 112 additions including an ore barrel, eight extra brick blocks and two drives | 1,024 → 1,536 SU |
+| Crushing plant → Roll foundry | Iron, copper and zinc fines plus Clay Dust | 113 additions including the Paired Roll Crusher, eight deepslate tiles and three drives | 2,048 → 2,560 SU |
+
+These [Island bills and component recipes](evidence/mill-routes-784/README.md#additions-at-the-same-ground-corner) assume separate motors. Each Tier V adds 15 parts, including one more motor. Keep the rolls available for deepslate and Redstone Grit before putting them on gravel duty. The mill can keep working while you build a separate Assay Works to sort and rewash other fines or a Smeltery to combine loose washed grains in nines.
+
+**Share one rear drive.** At 64 RPM one Advanced Compact Water Mill supplies 4,096 SU. At depth 5 put it at right 2, height 13, pointing across the shop. Run a vertical shaft down at right 3. Turn toward the machines with Vertical Gearboxes at heights 13 and 11, also 9 for rolls. At V extend down to 5. At each turn use a shaft at right 4. Leave the front wheel independent.
+
+| Shared drive through V | Gearboxes | Loose shafts | Andesite Alloy for drive parts | Ordinary wheels saved |
+| --- | ---: | ---: | ---: | ---: |
+| Ore | 3 | 9 | 49 | 32 |
+| Rolls | 4 | 9 | 50 | 48 |
+
+Gearboxes and loose shafts are in addition to the one motor. The [alloy estimate](evidence/mill-routes-784/README.md#one-shared-drive-tested-at-64-rpm) covers that motor and its branches. Starting with six shafts after the press, craft 17 batches of eight. That leaves five shafts on ore or one on rolls. If you still have seven shafts, the alloy bill stays the same and you keep one more. Budget the machines separately. At 256 RPM the rear needs 6,144 or 10,240 SU. A single 4,096 SU motor will stall.
 
 Build the ladder and service landings early. The banded stone piers on the street side carry a skylight with a narrow line of glass. Fit the grilles between the piers at heights 4, 8 and 12. Leave the headroom above each landing clear. The main stack runs down **right 5, depth 5**. Place each drive one block left of its machine. Face the machines toward the rear and point the vertical hoppers down.
 
@@ -119,6 +217,20 @@ Open the column's [outlet controls](quarry-compaction.md#pick-where-the-gravel-g
 
 At V, keep that barrel in place. Add a downward Precision Chute at height 6, a powered Hydraulic Washing Chamber at 5 and the kiln assembly described below at heights 4 through 1. Fill the washer with one water bucket. Filter the chute to **iron fines only** for the ore route or **iron, copper and zinc fines** for the rolls. Clear retained byproducts as the barrel fills. Let the entire tower run through washing and smelting.
 
+**Choose how to collect metal.** Leave the chute on **First match**, **Always** for automatic nuggets. To save fuel, pause the chute, take nine matching fines from the catch and craft a pile by hand. Feed the pile directly into the top of the washer for ingots. Clear gunpowder from the charge hopper. Keep room for flint or Clay Dust above.
+
+**What arrives first?** In [staged run A](evidence/mill-routes-784/README.md#timed-results), each line admitted 18 cobblestone. The rear drives ran at 256 RPM. The 32× Advanced Refinery used solar heat and a Netherite Mesh. Counts below are iron / copper / zinc where three metals are listed.
+
+| Route | Pickup at tick 256 | Final pickup | Last metal / dry line clear, ticks |
+| --- | --- | --- | --- |
+| Ore, automatic | 30 iron nuggets | 54 iron nuggets | 418 / 418 |
+| Rolls, automatic | 18 / 9 / 9 nuggets | 54 / 54 / 54 nuggets | 692 / 837 |
+| Ore, two hand crafts | Empty | 6 iron ingots | 385 / 422 |
+| Rolls, six hand crafts | Empty | 6 / 6 / 6 ingots | 676 / 797 |
+| Refinery | 4 / 4 / 4 ingots, plus four each of tin and gold | Same | Common metals ready by tick 24 |
+
+The refinery won on speed and variety. Extra mesh drops vary. A repeat produced six gold ingots in the ore comparison. Each mill eventually yielded six ingots’ worth per shared metal against four. Hand packing used one charcoal per run, compared with two for automatic ore and three for automatic rolls. These clocks exclude player travel and menu time. The earlier eight-pile trial began with already packed fines. Neither trial measures sustained island supply.
+
 ### Wash and blast towers
 
 Both grow down the same vertical line at **right 1, depth 6**. The wash house builds the upper half first. The blast house builds the lower half first. Tier V joins them. Leave the original fan and its guards intact.
@@ -127,7 +239,11 @@ Both grow down the same vertical line at **right 1, depth 6**. The wash house bu
 - **Lower half.** Place a downward charge hopper at height 4, Integrated Kiln at 3, downward output hopper at 2 and metal barrel at 1. At IV in a blast house, feed Washed Iron Grain into the charge hopper.
 - **Fuel and collection.** This arrangement also serves both mill towers. One block right of the kiln, point a hopper left into its side and put a charcoal barrel on top. Set the kiln to intake above, fuel on that side and output below. Use **Auto** or fuel heat. At V, feed the washer and let the grains travel to the kiln. Collect nuggets from the bottom barrel.
 
+**Assay Works.** To sort sand and gravel, stand in the street facing the door. Place two ordinary barrels with lids up beside the washing chamber. Put one behind at `(1,5,7)` for flint and clay and one on the right at `(2,5,6)` for iron nuggets and tin or gold fines. Rewash the fines. Leave the front clear to reach the chamber. Either barrel enables sorting. If a destination is missing or full, or the drive stops, take the waiting goods by hand or restore the line. With both sorting barrels in place, the powered chamber can draw a stack of fines, sand or gravel through its existing top hopper. A redstone lock on that hopper stops the feed. With fewer than two sorting barrels the hopper feeds at its ordinary rate. See [recovery and feeder measurements](evidence/wash-house-784/README.md).
+
 ### Press, mixer and saw crews
+
+The [Clockworks trials](evidence/press-clockworks-784/README.md) show what happens if the first mechanism turns into salvage. Keep the original bench and try another kit. A working Tier V crew can complete more attempts in the same time. Each kit still has the same chance of returning a mechanism.
 
 Build a Project Table at `(0,1,6)`. Face the first worker toward it from `(0,1,7)` with its drive at `(0,1,8)`. At V, put the second worker at `(-1,1,6)` facing right into the same table. Its drive goes at `(-2,1,6)`. Supply the table's drawer, leave output space and give each worker a fresh order after **Test**. Drag a target from JEI onto the worker and use the arrows to pick the recipe.
 
@@ -135,8 +251,10 @@ Build a Project Table at `(0,1,6)`. Face the first worker toward it from `(0,1,7
 | --- | --- | --- |
 | Press | Have the Press Golem press a gold ingot into a Golden Sheet. | Set the Mechanical Assembly Golem to Precision Mechanism. Supply the sheet, five small cogs, five large cogs and five iron nuggets for one sequence. Create can return a different result. Keep spare parts for another run. |
 | Mixer | Supply [Kindled heat](advanced-refinery.md#mixer-and-press-golems) below the table. Have the Mixer Golem mix a copper ingot and a zinc ingot into two brass ingots. | Have the Press Golem turn brass ingots into Brass Sheets. For a cold trial, mix dirt and press a copper sheet instead. |
-| Saw | Fit a [Tree Pot](garden.md) at `(1,1,7)` beside the Gardener. Add dirt and an oak sapling. Water speeds growth. Let the Gardener collect the harvest. | Set the [Artisan](advanced-refinery.md#artisan-golem) to Crafting and make oak planks from a harvested log. |
+| Saw | Fit a [Tree Pot](garden.md) at `(1,1,7)` beside the Gardener. Add dirt and an oak sapling. Water speeds growth. Let the Gardener collect the harvest. | Set the [Artisan](advanced-refinery.md#artisan-golem) to Crafting and order oak planks. Choose Continuous for repeat batches. At 256 RPM allow 6,144 SU for the Artisan alone. Use an Industrial Compact drive or a shared mill with room. |
 
 **Whisk works.** For a linked order, remove spare whisks and iron sheets from the table and leave the Press Golem idle. Supply five iron ingots and two Andesite Alloy. Order one Whisk from the Mixer Golem using the crafting recipe. Watch the Press Golem supply the sheets for that order.
 
 Wait for each worker to deliver. If a job stalls, check the shaft, the chosen recipe and the drawer's [stock and reserves](workshop-production.md). Return to the original workshop machine with the book to finish.
+
+For six boards per log, keep using the front saw in two passes. The rear Artisan makes four boards per log unattended. See [the sawmill supply and throughput trials](evidence/sawmill-784/README.md).

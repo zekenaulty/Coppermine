@@ -1,0 +1,118 @@
+Client chat, selected lines in local time (UTC−06)
+[03:46:53] Coppermine  Milling house · -24, 63, 26 facing south · minecraft:overworld\n448 XP · 320 Mining marks · +75 village rep · +30 resident trust · Follow the guide at the marked corner.
+[03:51:28] Coppermine  Structure complete. Return to your requester for inspection and any production checks.
+[03:51:29] Coppermine  Milling house · -24, 63, 26 facing south · minecraft:overworld\n448 XP · 320 Mining marks · +75 village rep · +30 resident trust · Follow the guide at the marked corner.
+[03:51:41] Coppermine  Island village at 0, 63, 0 · Village level 1/8 · 0 village XP · 120 XP to next level · Completed projects 0
+[03:51:41] Coppermine  Village commissions · Village reputation 0 · Tess Way trust 0
+[03:51:52] Coppermine  Workshop established. Its 9×9 expansion lot is reserved against other workshops and commissions.
+[03:51:52] Coppermine  Milling house accepted · 4 × Wheat · +448 XP · +320 Mining marks · +75 village rep · +30 trust.
+[03:51:52] Coppermine  Schematic learned · Milling house. Print another at a Schematic Table with paper and ink.
+[03:51:52] Coppermine  Island village at 0, 63, 0 · Village level 1/8 · 75 village XP · 45 XP to next level · Completed projects 1
+[03:51:52] Coppermine  Village commissions · Village reputation 75 · Tess Way trust 30
+[03:55:02] Coppermine  Island village at 0, 63, 0 · Village level 1/8 · 75 village XP · 45 XP to next level · Completed projects 1
+
+Server observations in UTC. Repeated identical readings within the same second collapsed.
+09:46:06 coppermine difficulty => Industry • normal — Working machines and an XP shop for proven parts
+09:46:52 time query gametime => The time is 19679
+09:46:52 time query gametime => The time is 19687
+09:47:28 time query gametime => The time is 20417
+09:47:47 time query gametime => The time is 20787
+09:47:47 time query gametime => The time is 20791
+09:48:04 time query gametime => The time is 21130
+09:48:04 time query gametime => The time is 21131
+09:48:18 time query gametime => The time is 21422
+09:48:30 time query gametime => The time is 21654
+09:48:43 time query gametime => The time is 21912
+09:49:39 time query gametime => The time is 23041
+09:49:39 time query gametime => The time is 23042
+09:50:22 time query gametime => The time is 23907
+09:50:46 time query gametime => The time is 24385
+09:51:27 time query gametime => The time is 25205
+09:51:29 time query gametime => The time is 25234
+09:51:33 data get block -25 65 28 InputInventory.Items => []
+09:51:33 data get block -25 65 28 OutputInventory.Items => []
+09:51:33 data get block -25 65 28 Speed => 0.0f
+09:51:43 time query gametime => The time is 25520
+09:51:54 time query gametime => The time is 25748
+09:51:55 time query gametime => The time is 25749
+09:52:10 data get block -25 65 28 InputInventory.Items => []
+09:52:10 data get block -25 65 28 OutputInventory.Items => []
+09:52:10 data get block -25 65 28 Speed => 0.0f
+09:52:12 data get block -25 65 28 InputInventory.Items => []
+09:52:12 data get block -25 65 28 OutputInventory.Items => []
+09:52:12 data get block -25 65 28 Speed => 0.0f
+09:52:17 data get block -25 65 28 InputInventory.Items => []
+09:52:17 data get block -25 65 28 OutputInventory.Items => []
+09:52:17 data get block -25 65 28 Speed => 0.0f
+09:52:32 data get block -25 65 28 InputInventory.Items => []
+09:52:32 data get block -25 65 28 OutputInventory.Items => []
+09:52:34 data get block -25 65 28 InputInventory.Items => [{count: 1, Slot: 0, id: "minecraft:wheat"}]
+09:52:35 data get block -25 65 28 OutputInventory.Items => []
+09:52:35 time query gametime => The time is 26567
+09:52:38 data get block -25 65 28 Speed => -32.0f
+09:52:41 time query gametime => The time is 26680
+09:52:41 data get block -25 65 28 InputInventory.Items => []
+09:52:41 data get block -25 65 28 OutputInventory.Items => [{count: 1, Slot: 0, id: "create:wheat_flour"}]
+09:52:41 data get block -25 65 28 Speed => -32.0f
+09:52:41 data get block -25 65 28 OutputInventory.Items => [{count: 1, Slot: 0, id: "create:wheat_flour"}]
+09:52:43 data get block -25 65 28 OutputInventory.Items => []
+09:52:44 time query gametime => The time is 26745
+09:52:48 execute if block 3 64 -2 minecraft:wheat[age=7] => Test passed
+09:53:04 data get block 1 64 6 Items[{id:"minecraft:wheat"}] => {count: 3, Slot: 0b, id: "minecraft:wheat"}
+09:53:04 time query gametime => The time is 27144
+09:53:13 execute if block 3 64 -2 minecraft:wheat[age=7] => Test passed
+09:53:14 time query gametime => The time is 27331
+09:53:30 execute if block 3 64 -2 minecraft:wheat[age=0] => Test passed
+09:53:32 execute if block 3 64 -2 minecraft:wheat[age=4] => Test passed
+09:53:32 execute if block 3 64 -2 minecraft:wheat[age=7] => Test passed
+09:53:35 execute if block 3 64 -2 minecraft:wheat[age=0] => Test passed
+09:53:35 time query gametime => The time is 27767
+09:53:42 data get block -25 65 28 InputInventory.Items => []
+09:53:42 data get block -25 65 28 OutputInventory.Items => []
+09:53:44 data get block -25 65 28 InputInventory.Items => [{count: 1, Slot: 0, id: "minecraft:wheat"}]
+09:53:48 data get block -25 65 28 OutputInventory.Items => []
+09:53:48 time query gametime => The time is 28011
+09:53:50 data get block -25 65 28 Speed => -32.0f
+09:53:54 time query gametime => The time is 28129
+09:53:54 data get block -25 65 28 InputInventory.Items => []
+09:53:54 data get block -25 65 28 OutputInventory.Items => [{count: 1, Slot: 0, id: "create:wheat_flour"}]
+09:53:54 data get block -25 65 28 Speed => -32.0f
+09:53:54 data get block -25 65 28 OutputInventory.Items => [{count: 1, Slot: 0, id: "create:wheat_flour"}]
+09:53:55 data get block -25 65 28 OutputInventory.Items => []
+09:53:57 time query gametime => The time is 28192
+09:53:57 data get block -25 65 28 InputInventory.Items => []
+09:53:57 data get block -25 65 28 OutputInventory.Items => []
+09:53:57 data get block -25 65 28 Speed => 0.0f
+09:54:13 data get block -25 65 28 InputInventory.Items => []
+09:54:13 data get block -25 65 28 OutputInventory.Items => []
+09:54:15 data get block -25 65 28 InputInventory.Items => [{count: 1, Slot: 0, id: "minecraft:wheat"}]
+09:54:16 data get block -25 65 28 OutputInventory.Items => []
+09:54:16 time query gametime => The time is 28576
+09:54:18 data get block -25 65 28 Speed => -32.0f
+09:54:22 time query gametime => The time is 28690
+09:54:22 data get block -25 65 28 InputInventory.Items => []
+09:54:22 data get block -25 65 28 OutputInventory.Items => [{count: 2, Slot: 0, id: "create:wheat_flour"}, {count: 1, Slot: 1, id: "minecraft:wheat_seeds"}]
+09:54:22 data get block -25 65 28 Speed => -32.0f
+09:54:22 data get block -25 65 28 OutputInventory.Items => [{count: 2, Slot: 0, id: "create:wheat_flour"}, {count: 1, Slot: 1, id: "minecraft:wheat_seeds"}]
+09:54:23 data get block -25 65 28 OutputInventory.Items => []
+09:54:25 time query gametime => The time is 28751
+09:54:29 data get block 1 64 6 Items[{id:"minecraft:gravel"}] => {count: 2, Slot: 1b, id: "minecraft:gravel"}
+09:54:36 time query gametime => The time is 28979
+09:54:36 time query gametime => The time is 28980
+09:54:45 data get block -25 65 28 InputInventory.Items => []
+09:54:45 data get block -25 65 28 OutputInventory.Items => []
+09:54:46 data get block -25 65 28 InputInventory.Items => [{count: 1, Slot: 0, id: "minecraft:gravel"}]
+09:54:48 data get block -25 65 28 OutputInventory.Items => []
+09:54:48 time query gametime => The time is 29214
+09:54:50 data get block -25 65 28 Speed => -32.0f
+09:54:56 time query gametime => The time is 29386
+09:54:56 data get block -25 65 28 InputInventory.Items => []
+09:54:56 data get block -25 65 28 OutputInventory.Items => [{count: 1, Slot: 0, id: "coppermine:iron_fines"}, {count: 1, Slot: 1, id: "minecraft:flint"}]
+09:54:56 data get block -25 65 28 Speed => -32.0f
+09:54:56 data get block -25 65 28 OutputInventory.Items => [{count: 1, Slot: 0, id: "coppermine:iron_fines"}, {count: 1, Slot: 1, id: "minecraft:flint"}]
+09:54:58 data get block -25 65 28 OutputInventory.Items => []
+09:55:00 time query gametime => The time is 29450
+09:55:00 data get block -25 65 28 InputInventory.Items => []
+09:55:00 data get block -25 65 28 OutputInventory.Items => []
+09:55:00 data get block -25 65 28 Speed => 0.0f
+09:55:02 time query gametime => The time is 29492

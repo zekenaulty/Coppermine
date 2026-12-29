@@ -132,7 +132,7 @@ public final class VillageSchematics {
         }
         if (!counters.hasUUID("Stamp")) counters.putUUID("Stamp", java.util.UUID.randomUUID());
         counters.putLong(stage, Math.min(Long.MAX_VALUE - units, counters.getLong(stage)) + units);
-        if (data.contains(WorkshopTrial.KEY)) WorkshopTrial.produced(machine, stage, output);
+        if (data.contains(WorkshopTrial.KEY)) WorkshopTrial.produced(machine, stage, output, units);
         machine.setChanged();
     }
 

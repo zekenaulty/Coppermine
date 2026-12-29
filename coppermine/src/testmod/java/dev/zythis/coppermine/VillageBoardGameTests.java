@@ -218,17 +218,18 @@ public final class VillageBoardGameTests {
         });
     }
 
-    @GameTest(template = "test_room", batch = "construction_blueprints")
+    // Adjacent small rooms can put this bell exactly between two registered village centers.
+    @GameTest(template = "works_lot", batch = "construction_blueprints")
     public static void lostSheetExpiresAndPrintingIsPersonal(GameTestHelper helper) {
-        var v = footpath(helper, "PlanPrinter");
+        var v = workshopVillage(helper, "PlanPrinter");
         helper.runAfterDelay(3, () -> {
             var p = v.player;
             var data = VillageCommissions.ledger(p);
             helper.getLevel().setBlock(v.floor, Blocks.GRASS_BLOCK.defaultBlockState(), 3);
             helper.assertTrue(VillageBoard.accept(p, v.board, "walk"), "missing offer");
             var original = Blueprints.find(p, data.getCompound(VillageBoard.PENDING)).copyAndClear();
-            helper.assertTrue(VillageBoard.accept(p, v.board, "walk")
-                && !Blueprints.place(p, original, v.floor, Direction.SOUTH), "lost copy still starts a plot");
+            helper.assertTrue(VillageBoard.accept(p, v.board, "walk"), "board refused to replace the lost sheet");
+            helper.assertFalse(Blueprints.place(p, original, v.floor, Direction.SOUTH), "lost copy still starts a plot");
             var fresh = Blueprints.find(p, data.getCompound(VillageBoard.PENDING));
             var other = viewer(helper.getLevel(), "OtherBuilder");
             other.setPos(p.position());

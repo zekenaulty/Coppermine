@@ -1,0 +1,57 @@
+--- 7385c8e0 with both floor controls ---
+[02:37:06] [Server thread/INFO] [minecraft/GameTestRunner]: Running test batch 'construction_workshops:0' (2 tests)...
+[02:37:07] [Server thread/INFO] [minecraft/GameTestServer]: All 2 required tests passed :)
+
+--- 06d4e669 with #802 sources before correction ---
+[02:34:31] [Server thread/INFO] [minecraft/GameTestRunner]: Running test batch 'construction_workshops:0' (2 tests)...
+[02:34:32] [Server thread/ERROR] [minecraft/LogTestReporter]: coldmixerusesanordinaryplankunderthebasin failed at -3802713, -60, -1903388! missed legal floor under Basin · Construction · 1 left · supply or fit Floor, Solar Heat Receiver, Solar Hearth or fueled Blaze Burner at -3802707, -59, -1903384
+[02:34:32] [Server thread/ERROR] [minecraft/LogTestReporter]: requestedbrickfloorkeepsthecheaperplanks failed at -3802742, -60, -1903388! incorrect masonry bill · Construction · 1 left · supply or fit Floor, Solar Heat Receiver, Solar Hearth or fueled Blaze Burner at -3802736, -59, -1903384
+[02:34:32] [Server thread/INFO] [minecraft/GameTestServer]: 2 required tests failed :(
+
+--- 5a3898a2 before correction ---
+[02:35:27] [Server thread/INFO] [minecraft/GameTestRunner]: Running test batch 'construction_workshops:0' (4 tests)...
+[02:35:28] [Server thread/ERROR] [minecraft/LogTestReporter]: coldmixerusesanordinaryplankunderthebasin failed at 6105067, -60, -9664804! missed legal floor under Basin · Construction · 1 left · supply or fit Floor, Solar Heat Receiver, Solar Hearth or fueled Blaze Burner at 6105073, -59, -9664800
+[02:35:28] [Server thread/ERROR] [minecraft/LogTestReporter]: requestedbrickfloorkeepsthecheaperplanks failed at 6104980, -60, -9664804! incorrect masonry bill · Construction · 1 left · supply or fit Floor, Solar Heat Receiver, Solar Hearth or fueled Blaze Burner at 6104986, -59, -9664800
+[02:35:28] [Server thread/INFO] [minecraft/GameTestServer]: 2 required tests failed :(
+
+--- Seven new cases on corrected 5a3898a2 ---
+[02:39:41] [Server thread/INFO] [minecraft/GameTestRunner]: Running test batch 'construction_workshops:0' (7 tests)...
+[02:39:42] [Server thread/INFO] [de.zy.co.ConstructionWorkshopGameTests/]: Workshop mixer at 32 RPM, ticks from fuel to two brass: 83
+[02:39:43] [Server thread/INFO] [de.zy.co.ConstructionWorkshopGameTests/]: Workshop presses at 8 RPM, ticks from copper to sheet: neighbor 129, selected 129
+[02:39:43] [Server thread/INFO] [minecraft/GameTestServer]: All 7 required tests passed :)
+
+--- Combined selection before isolating the bell on 5a3898a2 ---
+[02:40:33] [Server thread/INFO] [minecraft/GameTestRunner]: Running test batch 'construction_workshops:0' (7 tests)...
+[02:40:34] [Server thread/INFO] [de.zy.co.ConstructionWorkshopGameTests/]: Workshop mixer at 32 RPM, ticks from fuel to two brass: 83
+[02:40:34] [Server thread/INFO] [de.zy.co.ConstructionWorkshopGameTests/]: Workshop presses at 8 RPM, ticks from copper to sheet: neighbor 129, selected 129
+[02:40:35] [Server thread/ERROR] [minecraft/LogTestReporter]: lostsheetexpiresandprintingispersonal failed at 3250828, -60, 6241281! lost copy still starts a plot
+[02:40:42] [Server thread/INFO] [minecraft/GameTestServer]: 1 required tests failed :(
+
+--- Original board batch in isolation ---
+[02:42:22] [Server thread/INFO] [minecraft/GameTestServer]: All 5 required tests passed :)
+
+--- Diagnostic copy of 06d4e669 with #802 and construction correction ---
+[02:43:12] [Server thread/INFO] [minecraft/GameTestRunner]: Running test batch 'construction_workshops:0' (7 tests)...
+[02:43:13] [Server thread/INFO] [de.zy.co.ConstructionWorkshopGameTests/]: Workshop mixer at 32 RPM, ticks from fuel to two brass: 83
+[02:43:13] [Server thread/INFO] [de.zy.co.ConstructionWorkshopGameTests/]: Workshop presses at 8 RPM, ticks from copper to sheet: neighbor 129, selected 129
+V1BUILD lost + reissue=false oldPlaced=false sameVillage=false board=BlockPos{x=-5729454, y=-56, z=-14144301} notes=[Finish or cancel your accepted commission first] status=BUSY origin=BlockPos{x=-5729465, y=-56, z=-14144301} current=BlockPos{x=-5729439, y=-56, z=-14144301} occupied=false free=0 sheets=0
+[02:43:15] [Server thread/ERROR] [minecraft/LogTestReporter]: lostsheetexpiresandprintingispersonal failed at -5729452, -60, -14144298! lost copy still starts a plot
+[02:43:20] [Server thread/INFO] [minecraft/GameTestServer]: 1 required tests failed :(
+
+--- 06d4e669 with #802 and final changes ---
+[02:45:05] [Server thread/INFO] [minecraft/GameTestRunner]: Running test batch 'construction_workshops:0' (7 tests)...
+[02:45:06] [Server thread/INFO] [de.zy.co.ConstructionWorkshopGameTests/]: Workshop mixer at 32 RPM, ticks from fuel to two brass: 83
+[02:45:06] [Server thread/INFO] [de.zy.co.ConstructionWorkshopGameTests/]: Workshop presses at 8 RPM, ticks from copper to sheet: neighbor 129, selected 129
+[02:45:13] [Server thread/INFO] [minecraft/GameTestServer]: All 73 required tests passed :)
+
+--- 6c74855b ---
+[02:47:08] [Server thread/INFO] [minecraft/GameTestRunner]: Running test batch 'construction_workshops:0' (7 tests)...
+[02:47:09] [Server thread/INFO] [de.zy.co.ConstructionWorkshopGameTests/]: Workshop mixer at 32 RPM, ticks from fuel to two brass: 83
+[02:47:09] [Server thread/INFO] [de.zy.co.ConstructionWorkshopGameTests/]: Workshop presses at 8 RPM, ticks from copper to sheet: neighbor 129, selected 129
+[02:47:16] [Server thread/INFO] [minecraft/GameTestServer]: All 77 required tests passed :)
+
+--- 52a437eb with final changes ---
+[02:46:16] [Server thread/INFO] [minecraft/GameTestRunner]: Running test batch 'construction_workshops:0' (7 tests)...
+[02:46:17] [Server thread/INFO] [de.zy.co.ConstructionWorkshopGameTests/]: Workshop mixer at 32 RPM, ticks from fuel to two brass: 83
+[02:46:17] [Server thread/INFO] [de.zy.co.ConstructionWorkshopGameTests/]: Workshop presses at 8 RPM, ticks from copper to sheet: neighbor 129, selected 129
+[02:46:25] [Server thread/INFO] [minecraft/GameTestServer]: All 83 required tests passed :)

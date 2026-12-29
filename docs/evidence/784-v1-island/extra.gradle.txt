@@ -1,0 +1,7 @@
+allprojects { p ->
+    p.afterEvaluate {
+        if (p == p.rootProject && p.hasProperty('copperTests')) {
+            p.sourceSets.main.java.srcDir(new File(System.getenv('P'), 'extra'))
+        }
+    }
+}

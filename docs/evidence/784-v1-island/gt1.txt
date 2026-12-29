@@ -1,0 +1,7 @@
+Running test batch 'workshop_tiers:0' (31 tests)...
+WORKSHOP_RECOVERY branch=assay rpm=256 iron_fines_piles=8 refinery_drive=32 refinery_ingots=16 refinery_wash_ticks=2 refinery_smelt_ticks=3 workshop_ingots=24 workshop_wash_ticks=1 workshop_smelt_ticks=634 workshop_barrel_ticks=643
+WORKSHOP_RECOVERY branch=ore rpm=256 iron_fines_piles=8 refinery_drive=32 refinery_ingots=16 refinery_wash_ticks=2 refinery_smelt_ticks=3 workshop_ingots=24 workshop_wash_ticks=1 workshop_smelt_ticks=634 workshop_barrel_ticks=643
+WORKSHOP_RECOVERY branch=smeltery rpm=256 iron_fines_piles=8 refinery_drive=32 refinery_ingots=16 refinery_wash_ticks=2 refinery_smelt_ticks=3 workshop_ingots=24 workshop_wash_ticks=1 workshop_smelt_ticks=634 workshop_barrel_ticks=643
+WORKSHOP_RECOVERY branch=crusher rpm=256 iron_fines_piles=8 refinery_drive=32 refinery_ingots=16 refinery_wash_ticks=2 refinery_smelt_ticks=3 workshop_ingots=24 workshop_wash_ticks=1 workshop_smelt_ticks=634 workshop_barrel_ticks=643
+All 31 required tests passed :)
+BUILD SUCCESSFUL in 3m 20s

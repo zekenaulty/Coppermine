@@ -1,0 +1,143 @@
+batch	UTC_2026-12-29	observed	value
+beforewheat	14:28:28.524	nearby_tick	69845
+beforewheat	14:28:28.549	source	[]
+beforewheat	14:28:28.550	output	[]
+beforewheat	14:28:28.551	InputInventory.Items	[]
+beforewheat	14:28:28.552	OutputInventory.Items	[]
+beforewheat	14:28:28.552	nearby_tick	69848
+beforewheat	14:28:28.553	source	[]
+beforewheat	14:28:28.554	inlet_buffer	[]
+beforewheat	14:28:28.556	outlet_buffer	[]
+beforewheat	14:28:28.557	output	[]
+beforewheat	14:28:28.558	InputInventory.Items	[]
+beforewheat	14:28:28.559	OutputInventory.Items	[]
+beforewheat	14:28:28.559	Speed	8.0f
+beforewheat	14:28:31.407	nearby_tick	69905
+beforewheat	14:28:33.664	source	[]
+beforewheat	14:28:33.669	InputInventory.Items	"[{count: 1, Slot: 0, id: ""minecraft:wheat""}]"
+beforewheat	14:28:33.670	OutputInventory.Items	[]
+beforewheat	14:28:33.671	Speed	8.0f
+beforewheat	14:28:33.674	nearby_tick	69950
+beforewheat	14:28:33.674	source	[]
+beforewheat	14:28:33.678	inlet_buffer	[]
+beforewheat	14:28:33.680	outlet_buffer	[]
+beforewheat	14:28:33.681	output	[]
+beforewheat	14:28:33.681	InputInventory.Items	"[{count: 1, Slot: 0, id: ""minecraft:wheat""}]"
+beforewheat	14:28:33.681	OutputInventory.Items	[]
+beforewheat	14:28:33.682	Speed	8.0f
+beforewheat	14:28:33.688	output	[]
+beforewheat	14:28:34.393	output	[]
+beforewheat	14:28:35.104	output	[]
+beforewheat	14:28:35.808	output	[]
+beforewheat	14:28:36.512	output	[]
+beforewheat	14:28:37.216	output	[]
+beforewheat	14:28:37.918	output	[]
+beforewheat	14:28:38.620	output	[]
+beforewheat	14:28:39.321	output	[]
+beforewheat	14:28:40.024	output	[]
+beforewheat	14:28:40.729	output	"[{count: 1, Slot: 0b, id: ""create:wheat_flour""}]"
+beforewheat	14:28:40.732	nearby_tick	70091
+beforewheat	14:28:40.732	source	[]
+beforewheat	14:28:40.733	inlet_buffer	[]
+beforewheat	14:28:40.734	outlet_buffer	[]
+beforewheat	14:28:40.735	output	"[{count: 1, Slot: 0b, id: ""create:wheat_flour""}]"
+beforewheat	14:28:40.735	InputInventory.Items	[]
+beforewheat	14:28:40.738	OutputInventory.Items	[]
+beforewheat	14:28:40.742	Speed	8.0f
+beforewheat	14:28:41.011	nearby_tick	70096
+beforewheat	14:28:41.035	output	"[{count: 1, Slot: 0b, id: ""create:wheat_flour""}]"
+beforewheat	14:28:48.878	nearby_tick	70253
+testbefore	14:50:48.120	nearby_tick	96631
+testbefore	14:50:48.330	nearby_tick	96636
+testbefore	14:50:48.344	source	[]
+testbefore	14:50:48.383	inlet_buffer	[]
+testbefore	14:50:48.405	outlet_buffer	[]
+testbefore	14:50:48.420	output	[]
+testbefore	14:50:48.444	InputInventory.Items	[]
+testbefore	14:50:48.479	OutputInventory.Items	[]
+testbefore	14:50:48.510	Speed	8.0f
+testbefore	14:50:52.400	nearby_tick	96725
+testbefore	14:50:55.268	source	[]
+testbefore	14:50:55.270	InputInventory.Items	"[{count: 1, Slot: 0, id: ""minecraft:wheat""}]"
+testbefore	14:50:55.271	OutputInventory.Items	[]
+testbefore	14:50:55.275	Speed	8.0f
+testbefore	14:50:55.277	nearby_tick	96782
+testbefore	14:50:55.278	source	[]
+testbefore	14:50:55.280	inlet_buffer	[]
+testbefore	14:50:55.283	outlet_buffer	[]
+testbefore	14:50:55.285	output	[]
+testbefore	14:50:55.286	InputInventory.Items	"[{count: 1, Slot: 0, id: ""minecraft:wheat""}]"
+testbefore	14:50:55.286	OutputInventory.Items	[]
+testbefore	14:50:55.287	Speed	8.0f
+testbefore	14:50:55.288	output	[]
+testbefore	14:50:55.933	output	[]
+testbefore	14:50:56.577	output	[]
+testbefore	14:50:57.218	output	[]
+testbefore	14:50:57.860	output	[]
+testbefore	14:50:58.505	output	[]
+testbefore	14:50:59.160	output	[]
+testbefore	14:50:59.802	output	[]
+testbefore	14:51:00.460	output	[]
+testbefore	14:51:01.101	output	[]
+testbefore	14:51:01.757	output	"[{count: 1, Slot: 0b, id: ""create:wheat_flour""}]"
+testbefore	14:51:02.829	nearby_tick	96933
+testbefore	14:51:02.830	source	[]
+testbefore	14:51:02.831	inlet_buffer	[]
+testbefore	14:51:02.834	outlet_buffer	[]
+testbefore	14:51:02.852	output	"[{count: 1, Slot: 0b, id: ""create:wheat_flour""}]"
+testbefore	14:51:02.853	InputInventory.Items	[]
+testbefore	14:51:02.854	OutputInventory.Items	[]
+testbefore	14:51:02.854	Speed	8.0f
+testbefore	14:51:03.296	nearby_tick	96939
+testbefore	14:51:21.991	nearby_tick	97317
+testbefore	14:51:29.280	nearby_tick	97460
+repeatbefore	14:52:07.888	nearby_tick	98234
+repeatbefore	14:52:07.911	source	[]
+repeatbefore	14:52:07.913	output	[]
+repeatbefore	14:52:07.913	inlet_buffer	[]
+repeatbefore	14:52:07.914	outlet_buffer	[]
+repeatbefore	14:52:07.914	InputInventory.Items	[]
+repeatbefore	14:52:07.915	OutputInventory.Items	[]
+repeatbefore	14:52:07.915	nearby_tick	98235
+repeatbefore	14:52:07.915	source	[]
+repeatbefore	14:52:07.916	inlet_buffer	[]
+repeatbefore	14:52:07.916	outlet_buffer	[]
+repeatbefore	14:52:07.917	output	[]
+repeatbefore	14:52:07.917	InputInventory.Items	[]
+repeatbefore	14:52:07.918	OutputInventory.Items	[]
+repeatbefore	14:52:07.918	Speed	8.0f
+repeatbefore	14:52:10.631	nearby_tick	98289
+repeatbefore	14:52:12.624	source	[]
+repeatbefore	14:52:12.625	InputInventory.Items	"[{count: 1, Slot: 0, id: ""minecraft:wheat""}]"
+repeatbefore	14:52:12.625	OutputInventory.Items	[]
+repeatbefore	14:52:12.626	Speed	8.0f
+repeatbefore	14:52:12.626	nearby_tick	98329
+repeatbefore	14:52:12.627	source	[]
+repeatbefore	14:52:12.628	inlet_buffer	[]
+repeatbefore	14:52:12.629	outlet_buffer	[]
+repeatbefore	14:52:12.630	output	[]
+repeatbefore	14:52:12.630	InputInventory.Items	"[{count: 1, Slot: 0, id: ""minecraft:wheat""}]"
+repeatbefore	14:52:12.630	OutputInventory.Items	[]
+repeatbefore	14:52:12.631	Speed	8.0f
+repeatbefore	14:52:12.631	output	[]
+repeatbefore	14:52:13.288	output	[]
+repeatbefore	14:52:13.961	output	[]
+repeatbefore	14:52:14.612	output	[]
+repeatbefore	14:52:15.263	output	[]
+repeatbefore	14:52:15.915	output	[]
+repeatbefore	14:52:16.567	output	[]
+repeatbefore	14:52:17.218	output	[]
+repeatbefore	14:52:17.869	output	[]
+repeatbefore	14:52:18.523	output	[]
+repeatbefore	14:52:19.174	output	[]
+repeatbefore	14:52:19.825	output	"[{count: 1, Slot: 0b, id: ""create:wheat_flour""}]"
+repeatbefore	14:52:21.395	nearby_tick	98505
+repeatbefore	14:52:21.396	source	[]
+repeatbefore	14:52:21.397	inlet_buffer	[]
+repeatbefore	14:52:21.400	outlet_buffer	[]
+repeatbefore	14:52:21.401	output	"[{count: 1, Slot: 0b, id: ""create:wheat_flour""}]"
+repeatbefore	14:52:21.404	InputInventory.Items	[]
+repeatbefore	14:52:21.404	OutputInventory.Items	"[{count: 1, Slot: 1, id: ""minecraft:wheat_seeds""}]"
+repeatbefore	14:52:21.405	Speed	8.0f
+repeatbefore	14:52:21.670	nearby_tick	98510
+repeatbefore	14:52:30.437	nearby_tick	98678

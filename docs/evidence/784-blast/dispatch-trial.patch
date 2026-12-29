@@ -1,0 +1,22 @@
+--- a/coppermine/src/main/java/dev/zythis/coppermine/IntegratedKilnEntity.java
++++ b/coppermine/src/main/java/dev/zythis/coppermine/IntegratedKilnEntity.java
+@@ -331,4 +331,11 @@
+     public static void tick(net.minecraft.world.level.Level l,BlockPos pos,BlockState state,IntegratedKilnEntity k){
+         if(!(l instanceof ServerLevel))return;
++        var blast = WorkshopSpecialists.blastLot(k);
++        if (blast != null && BlastHouse.hold((ServerLevel) l, blast)) {
++            k.changed = true;
++            k.fanActive = false;
++            k.light(false);
++            return;
++        }
+         var below=l.getBlockEntity(pos.below());
+         var heater=below instanceof ElectricKilnHeaterEntity h?h:null;
+--- a/coppermine/src/main/java/dev/zythis/coppermine/WorkshopTower.java
++++ b/coppermine/src/main/java/dev/zythis/coppermine/WorkshopTower.java
+@@ -41,4 +41,5 @@
+             }
+         }
++        if (WorkshopSpecialists.blastLot(kiln) != null && BlastHouse.pack(level, hopper, kiln)) return;
+         for (int i = 0; i < hopper.getContainerSize(); i++) {
+             var stack = hopper.getItem(i);

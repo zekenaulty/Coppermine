@@ -19,6 +19,8 @@ import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 /** One cumulative retrofit. Its only coordinate system is the registered starter's lot. */
 record WorkshopPlan(VillageBlueprint family, int stage, String branch, ConstructionPlan plan, List<Proof> proofs) {
     private record Key(VillageBlueprint family, int stage, String branch) {}
+    private record Orientation(Key plan, Direction forward) {}
+    private static final Map<Orientation, List<ConstructionPlan.Cell>> ORIENTED = new ConcurrentHashMap<>();
     private static final Map<Key, WorkshopPlan> PLANS = new ConcurrentHashMap<>();
 
     record Proof(int right, int y, int depth, String activity) {
@@ -65,7 +67,8 @@ record WorkshopPlan(VillageBlueprint family, int stage, String branch, Construct
 
     boolean ready(ServerLevel level, WorkshopLot lot) {
         if (level.dimensionType().ultraWarm()) return false;
-        for (var cell : plan.oriented(lot.forward())) {
+        var key = new Orientation(new Key(family, stage, branch), lot.forward());
+        for (var cell : ORIENTED.computeIfAbsent(key, k -> plan.oriented(k.forward))) {
             var pos = lot.ground().offset(cell.offset());
             if (!level.hasChunkAt(pos) || !cell.matches(level, pos)) return false;
         }
@@ -140,7 +143,14 @@ record WorkshopPlan(VillageBlueprint family, int stage, String branch, Construct
         }
 
         void part(int r, int y, int d, BlockState state, String label, String... properties) {
-            trim(r, y, d, state, label, List.of(), properties);
+            if (state.is(WaterMillContent.ADVANCED_COMPACT.get())) {
+                // The line owns an axle, not its motor. A shared shaft must still carry real power.
+                var options = new ArrayList<net.minecraft.world.level.block.Block>();
+                options.add(AllBlocks.SHAFT.get());
+                options.add(AllBlocks.GEARBOX.get());
+                for (var mill : WaterMillContent.MILLS) if (!state.is(mill.get())) options.add(mill.get());
+                trim(r, y, d, state, label + " or shared axle", options, properties);
+            } else trim(r, y, d, state, label, List.of(), properties);
         }
 
         void trim(int r, int y, int d, BlockState state, String label, List<Block> alternatives,

@@ -1,5 +1,6 @@
 package dev.zythis.coppermine;
 
+import com.simibubi.create.AllBlocks;
 import com.simibubi.create.AllItems;
 import com.simibubi.create.content.kinetics.base.KineticBlockEntity;
 import com.simibubi.create.content.kinetics.millstone.MillstoneBlockEntity;
@@ -24,16 +25,35 @@ final class WorkshopTrial {
     static final String KEY = "WorkshopTrial";
     private static final String SIGNATURE = "WorkshopTestId";
 
-    private static Item product(VillageBlueprint f) {
+    // Older tickets omit this field and retain the original sheet / dirt samples.
+    private static final String ALTERNATE = "ProcessBatch";
+
+    private static Item product(VillageBlueprint f, boolean alternate) {
         return switch (f) {
             case MILL_HOUSE -> AllItems.WHEAT_FLOUR.get();
-            case PRESS_HOUSE -> AllItems.COPPER_SHEET.get();
-            case MIX_HOUSE -> Items.DIRT;
-            case SAWMILL -> Items.STRIPPED_OAK_LOG;
+            case PRESS_HOUSE -> alternate ? Items.COBBLED_DEEPSLATE : AllItems.COPPER_SHEET.get();
+            case MIX_HOUSE -> alternate ? AllItems.BRASS_INGOT.get() : Items.DIRT;
+            case SAWMILL -> SawmillCut.forOrder(alternate).output();
             case WASH_HOUSE -> BuiltInRegistries.ITEM.get(Copperline.id("washed_iron_grain"));
             case BLAST_HOUSE -> Items.GLASS;
             default -> throw new IllegalArgumentException("No sample");
         };
+    }
+
+    /** The exit selects a single job. A mixed filter cannot earn credit for either recipe. */
+    private static Item exitFilter(ServerLevel level, WorkshopLot lot, VillageBlueprint family) {
+        if (!(level.getBlockEntity(WorkshopBays.output(family).at(lot)) instanceof PrecisionExtractorEntity out))
+            return Items.AIR;
+        Item selected = Items.AIR;
+        for (var ghost : out.policy.ghosts) if (!ghost.isEmpty()) {
+            if (selected != Items.AIR && !ghost.is(selected)) return Items.AIR;
+            selected = ghost.getItem();
+        }
+        return selected;
+    }
+
+    private static boolean compacting(ServerLevel level, WorkshopLot lot) {
+        return AllBlocks.BASIN.has(level.getBlockState(lot.local(1, 1, 2)));
     }
 
     private static BlockPos wheel(WorkshopLot lot, VillageBlueprint family) {
@@ -63,6 +83,21 @@ final class WorkshopTrial {
         return f != VillageBlueprint.WASH_HOUSE && f != VillageBlueprint.BLAST_HOUSE || WorkshopFanDrive.safe(level, lot, f);
     }
 
+    /** A golem can also be powered vertically. The designated rear dock must carry this load. */
+    private static boolean annexDrive(ServerLevel level, WorkshopLot lot, WorkshopPlan plan, BlockEntity station) {
+        if (plan.stage() < 4 || plan.family() == VillageBlueprint.MILL_HOUSE) return true;
+        BlockPos socket;
+        if (station instanceof AbstractMechanicalGolemEntity golem)
+            socket = golem.getBlockPos().relative(golem.facing().getOpposite());
+        else if (station instanceof HydraulicWashingChamberEntity) socket = lot.local(0, 5, 6);
+        else return true;
+        var machine = (KineticBlockEntity) station;
+        return socket.equals(machine.source) && level.hasChunkAt(socket)
+            && level.getBlockEntity(socket) instanceof KineticBlockEntity input
+            && HydraulicCommission.running(input) && HydraulicCommission.compactPower(machine)
+            && input.getOrCreateNetwork() == machine.getOrCreateNetwork();
+    }
+
     private static boolean empty(BlockEntity machine) {
         if (machine instanceof MillstoneBlockEntity mill) {
             for (int i = 0; i < mill.outputInv.getSlots(); i++)
@@ -78,20 +113,37 @@ final class WorkshopTrial {
     }
 
     /** All calls follow the full loaded-site check. Never consume a resource to inspect. */
+    static String fittingIssue(ServerLevel level, WorkshopLot lot, VillageBlueprint family) {
+        var plan = WorkshopPlan.of(family, 3, "automatic");
+        if (!plan.ready(level, lot) || !powered(level, lot, family)) return "Restore the original automatic line and water power.";
+        for (var port : java.util.List.of(WorkshopBays.input(family), WorkshopBays.output(family))) {
+            if (!(level.getBlockEntity(port.at(lot)) instanceof PrecisionExtractorEntity funnel)
+                    || !funnel.enabledForFitting()) return "Enable both installed Precision Funnels.";
+        }
+        // The builder has already shipped a trial order. Keep later custom orders and filters intact.
+        return "";
+    }
+
     static String check(ServerLevel level, WorkshopLot lot, WorkshopPlan plan, boolean starting) {
         if (!plan.ready(level, lot)) return "Build the marked parts and check obstructions first.";
         var f = plan.family();
         if (!powered(level, lot, f)) return "Check water flow, wheel-only power, speed and direction.";
         if (plan.stage() == 3) {
-            var pos = WorkshopBays.output(f).at(lot);
-            if (!(level.getBlockEntity(pos) instanceof PrecisionExtractorEntity out)) return "Fit the output funnel.";
-            boolean found = false;
-            for (var ghost : out.policy.ghosts) if (!ghost.isEmpty()) {
-                if (!ghost.is(product(f))) return "Filter only the sample product on the exit funnel.";
-                found = true;
-            }
-            if (!found) return "Filter the exit funnel to the product in How to.";
+            Item selected = exitFilter(level, lot, f);
+            if (f == VillageBlueprint.PRESS_HOUSE) {
+                boolean basin = compacting(level, lot);
+                if (selected != product(f, basin)) return basin
+                    ? "Filter only Cobbled Deepslate for the Basin."
+                    : "Filter only Copper Sheet for the Depot.";
+            } else if (f == VillageBlueprint.SAWMILL) {
+                if (SawmillCut.forFilter(selected) == null) return "Filter only Stripped Oak Log or only Oak Planks.";
+            } else if (f == VillageBlueprint.MIX_HOUSE && selected == AllItems.BRASS_INGOT.get()) {
+                if (!VillageBlueprint.basinHeater(level.getBlockState(lot.local(1, 0, 2))))
+                    return "Fit a heater under the Basin or filter only Dirt.";
+            } else if (selected != product(f, false)) return "Filter the exit to just one product from How to.";
         }
+        if (plan.stage() >= 4 && f == VillageBlueprint.BLAST_HOUSE && BlastHouse.hold(level, lot))
+            return "Check the hood and front drive. Remove the kiln's redstone cutoff to resume.";
         if (plan.stage() >= 4 && f == VillageBlueprint.MILL_HOUSE) {
             String issue = WorkshopMillTower.check(level, lot, plan.branch().equals("crusher"), plan.stage() == 5);
             if (!issue.isEmpty()) return issue;
@@ -100,6 +152,11 @@ final class WorkshopTrial {
             var be = level.getBlockEntity(proof.at(lot));
             if (be == null) return "A machine is missing. Check the marked site.";
             if (be instanceof KineticBlockEntity k && !HydraulicCommission.running(k)) return "Power the " + proof.activity() + " station.";
+            if (!annexDrive(level, lot, plan, be))
+                return "Power the " + proof.activity() + " socket from a loaded water mill.";
+            // A traveling worker leaves a linked dock behind. Both crew members must be here.
+            if (be instanceof AbstractMechanicalGolemEntity worker && worker.mobility.away())
+                return "Wait for the crew to return to their docks.";
             if (be instanceof AbstractMechanicalGolemEntity golem && (!golem.hasLinkedWorkstation()
                     || !lot.local(0, 1, 6).equals(golem.locateCandidateWorkstationPos())))
                 return "Check the crew faces and links to this Project Table.";
@@ -111,9 +168,12 @@ final class WorkshopTrial {
                 return "Set kiln intake above, fuel at right, output below.";
             if (starting && plan.stage() <= 3 && !empty(be)) return "Clear the processing station and both funnel buffers.";
         }
-        if (starting && plan.stage() <= 3 && (f == VillageBlueprint.PRESS_HOUSE || f == VillageBlueprint.SAWMILL)
-                && !empty(level.getBlockEntity(lot.local(1, 1, f == VillageBlueprint.SAWMILL ? 3 : 2))))
-            return "Collect the stock on the Depot before testing.";
+        if (starting && plan.stage() <= 3 && (f == VillageBlueprint.PRESS_HOUSE || f == VillageBlueprint.SAWMILL)) {
+            var surface = level.getBlockEntity(lot.local(1, 1, f == VillageBlueprint.SAWMILL ? 3 : 2));
+            if (!(surface instanceof DepotBlockEntity || surface instanceof BasinBlockEntity))
+                return "Check the work surface before testing.";
+            if (!empty(surface)) return "Empty the Depot or Basin before testing.";
+        }
         return "";
     }
 
@@ -127,6 +187,14 @@ final class WorkshopTrial {
         ticket.putUUID(KEY, id);
         mark(level.getBlockEntity(wheel(lot, plan.family())), id);
         mark(level.getBlockEntity(WorkshopPlan.anchor(lot, plan.family())), id);
+        boolean alternate = false;
+        if (plan.stage() <= 3 && plan.family() == VillageBlueprint.PRESS_HOUSE) {
+            mark(level.getBlockEntity(lot.local(1, 1, 2)), id);
+            alternate = compacting(level, lot);
+        } else if (plan.stage() == 3 && plan.family() == VillageBlueprint.MIX_HOUSE)
+            alternate = exitFilter(level, lot, plan.family()) == AllItems.BRASS_INGOT.get();
+        else if (plan.stage() == 3 && plan.family() == VillageBlueprint.SAWMILL)
+            alternate = exitFilter(level, lot, plan.family()) == Items.OAK_PLANKS;
         for (var proof : plan.proofs()) {
             var be = level.getBlockEntity(proof.at(lot));
             var tag = new CompoundTag();
@@ -138,6 +206,7 @@ final class WorkshopTrial {
             tag.putString("Design", plan.family().name());
             tag.putInt("Target", plan.stage());
             tag.putString("Branch", plan.branch());
+            tag.putBoolean(ALTERNATE, alternate);
             be.getPersistentData().put(KEY, tag);
             level.blockEntityChanged(be.getBlockPos());
         }
@@ -148,8 +217,16 @@ final class WorkshopTrial {
     }
 
     private static boolean sameDrive(ServerLevel level, WorkshopLot lot, WorkshopPlan plan, UUID id) {
-        return marked(level.getBlockEntity(wheel(lot, plan.family())), id)
-            && marked(level.getBlockEntity(WorkshopPlan.anchor(lot, plan.family())), id);
+        var machine = level.getBlockEntity(WorkshopPlan.anchor(lot, plan.family()));
+        if (!marked(machine, id) || !marked(level.getBlockEntity(wheel(lot, plan.family())), id)) return false;
+        if (plan.family() == VillageBlueprint.PRESS_HOUSE && plan.stage() <= 3) {
+            var surface = level.getBlockEntity(lot.local(1, 1, 2));
+            // Older sheet trials predate both ProcessBatch and Basin support.
+            if (!machine.getPersistentData().getCompound(KEY).contains(ALTERNATE))
+                return surface instanceof DepotBlockEntity;
+            return marked(surface, id);
+        }
+        return true;
     }
 
     private static boolean done(BlockEntity be, UUID id) {
@@ -160,6 +237,10 @@ final class WorkshopTrial {
 
     /** Event path only. A replaced wheel or a packed and moved machine cannot borrow a receipt. */
     static void produced(BlockEntity machine, String activity, Item output) {
+        produced(machine, activity, output, 1);
+    }
+
+    static void produced(BlockEntity machine, String activity, Item output, long units) {
         var tag = machine.getPersistentData().getCompound(KEY);
         if (!tag.hasUUID(KEY) || tag.getBoolean("Done") || !activity.equals(tag.getString("Activity"))
                 || !(machine.getLevel() instanceof ServerLevel level)
@@ -168,35 +249,74 @@ final class WorkshopTrial {
         var facing = Direction.byName(tag.getString("Facing"));
         if (plan == null || facing == null || !facing.getAxis().isHorizontal()) return;
         // Workshop starters require the named sample. Annexes commission the activity itself.
-        if (plan.stage() <= 3 && !activity.equals("intake") && output != product(plan.family())) return;
+        boolean brassByHand = plan.stage() == 2 && plan.family() == VillageBlueprint.MIX_HOUSE
+            && output == AllItems.BRASS_INGOT.get();
+        if (plan.stage() <= 3 && !activity.equals("intake") && !brassByHand
+                && output != product(plan.family(), tag.getBoolean(ALTERNATE))) return;
         var lot = WorkshopLot.of(plan.family(), BlockPos.of(tag.getLong("Ground")), facing);
         var id = tag.getUUID(KEY);
-        if (plan.proofs().stream().noneMatch(p -> p.activity().equals(activity) && p.at(lot).equals(machine.getBlockPos()))
-                || !plan.ready(level, lot) || !sameDrive(level, lot, plan, id) || !powered(level, lot, plan.family())) return;
+        if (machine.isRemoved() || level.getBlockEntity(machine.getBlockPos()) != machine
+                || plan.proofs().stream().noneMatch(p -> p.activity().equals(activity) && p.at(lot).equals(machine.getBlockPos()))
+                || !plan.ready(level, lot) || !sameDrive(level, lot, plan, id) || !powered(level, lot, plan.family())
+                || !annexDrive(level, lot, plan, machine)) return;
         if (plan.stage() == 3) {
+            if (exitFilter(level, lot, plan.family()) != product(plan.family(), tag.getBoolean(ALTERNATE))) return;
             // The starter proof is always first in the plan. Require a paid feed, then work, then shipment.
             if (!activity.equals("intake") && !done(level.getBlockEntity(WorkshopBays.input(plan.family()).at(lot)), id)) return;
-            if (activity.equals("delivery") && !done(level.getBlockEntity(plan.proofs().getFirst().at(lot)), id)) return;
+            if (activity.equals("delivery")) {
+                if (!done(level.getBlockEntity(plan.proofs().getFirst().at(lot)), id)) return;
+                int need = switch (plan.family()) {
+                    case MIX_HOUSE, WASH_HOUSE -> 2;
+                    case SAWMILL -> tag.getBoolean(ALTERNATE) ? 6 : 1;
+                    default -> 1;
+                };
+                int shipped = (int) Math.min(need, tag.getInt("Shipped") + Math.min(need, units));
+                tag.putInt("Shipped", shipped);
+                if (shipped < need) {
+                    level.blockEntityChanged(machine.getBlockPos());
+                    return;
+                }
+            }
         }
         tag.putBoolean("Done", true);
         level.blockEntityChanged(machine.getBlockPos());
     }
 
-    static boolean acceptedInput(PrecisionExtractorEntity funnel, Item item) {
+    static boolean acceptedInput(PrecisionExtractorEntity funnel, Item item, int moved) {
         var tag = funnel.getPersistentData().getCompound(KEY);
         if (!tag.hasUUID(KEY) || tag.getBoolean("Done") || !"intake".equals(tag.getString("Activity"))) return false;
         var f = WorkshopLot.family(tag);
-        if (f == null) return false;
+        if (f == null || moved <= 0 || !(funnel.getLevel() instanceof ServerLevel level)
+                || funnel.isRemoved() || level.getBlockEntity(funnel.getBlockPos()) != funnel
+                || !level.dimension().location().toString().equals(tag.getString("Dimension"))) return false;
+        var plan = WorkshopPlan.read(tag);
+        var facing = Direction.byName(tag.getString("Facing"));
+        if (plan == null || plan.stage() != 3 || facing == null || !facing.getAxis().isHorizontal()) return false;
+        var lot = WorkshopLot.of(f, BlockPos.of(tag.getLong("Ground")), facing);
+        // A partial batch must meet the same live requirements as its last ingredient.
+        if (!WorkshopBays.input(f).at(lot).equals(funnel.getBlockPos()) || !plan.ready(level, lot)
+                || !sameDrive(level, lot, plan, tag.getUUID(KEY)) || !powered(level, lot, f)
+                || exitFilter(level, lot, f) != product(f, tag.getBoolean(ALTERNATE))) return false;
+        boolean alternate = tag.getBoolean(ALTERNATE);
+        if (alternate && f == VillageBlueprint.PRESS_HOUSE) {
+            // Two stone can arrive in one transfer or in two successive turns.
+            if (item == Items.STONE) tag.putInt("Stone", Math.min(2, tag.getInt("Stone") + moved));
+            else if (item == Items.GRAVEL) tag.putBoolean("Gravel", true);
+            else return false;
+            return tag.getInt("Stone") == 2 && tag.getBoolean("Gravel");
+        }
         if (f == VillageBlueprint.MIX_HOUSE) {
-            int bit = item == Items.SAND ? 1 : item == Items.GRAVEL ? 2 : item == Items.CLAY_BALL ? 4 : 0;
+            int bit;
+            if (alternate) bit = item == Items.COPPER_INGOT ? 1 : item == AllItems.ZINC_INGOT.get() ? 2 : 0;
+            else bit = item == Items.SAND ? 1 : item == Items.GRAVEL ? 2 : item == Items.CLAY_BALL ? 4 : 0;
             if (bit == 0) return false;
             tag.putInt("Ingredients", tag.getInt("Ingredients") | bit);
-            return tag.getInt("Ingredients") == 7;
+            return tag.getInt("Ingredients") == (alternate ? 3 : 7);
         }
         return switch (f) {
             case MILL_HOUSE -> item == Items.WHEAT;
             case PRESS_HOUSE -> item == Items.COPPER_INGOT;
-            case SAWMILL -> item == Items.OAK_LOG;
+            case SAWMILL -> item == SawmillCut.forOrder(alternate).input();
             case WASH_HOUSE -> BuiltInRegistries.ITEM.getKey(item).equals(Copperline.id("iron_fines"));
             case BLAST_HOUSE -> item == Items.SAND;
             default -> false;
@@ -207,15 +327,22 @@ final class WorkshopTrial {
         var tag = funnel.getPersistentData().getCompound(KEY);
         if (!tag.hasUUID(KEY) || tag.getBoolean("Done") || !"delivery".equals(tag.getString("Activity"))) return false;
         var f = WorkshopLot.family(tag);
-        return f != null && f.workshop() && product(f) == item;
+        return f != null && f.workshop() && product(f, tag.getBoolean(ALTERNATE)) == item;
     }
 
     static String remaining(ServerLevel level, WorkshopLot lot, WorkshopPlan plan, CompoundTag ticket) {
         if (!ticket.hasUUID(KEY)) return "Choose Test before feeding the machines.";
         var id = ticket.getUUID(KEY);
         if (!sameDrive(level, lot, plan, id)) return "Drive changed. Start a new test.";
-        if (plan.stage() == 3 && !done(level.getBlockEntity(WorkshopBays.input(plan.family()).at(lot)), id))
-            return "Feed the supply barrel for a fresh test.";
+        if (plan.stage() == 3) {
+            var feed = level.getBlockEntity(WorkshopBays.input(plan.family()).at(lot));
+            if (feed == null || !feed.getPersistentData().getCompound(KEY).hasUUID(KEY))
+                return "Feed funnel changed. Start a new test.";
+            boolean alternate = feed.getPersistentData().getCompound(KEY).getBoolean(ALTERNATE);
+            if (exitFilter(level, lot, plan.family()) != product(plan.family(), alternate))
+                return "Filter changed. Start a new test.";
+            if (!done(feed, id)) return "Feed the supply barrel for a fresh test.";
+        }
         for (var proof : plan.proofs()) {
             var machine = level.getBlockEntity(proof.at(lot));
             if (done(machine, id)) continue;
@@ -240,13 +367,18 @@ final class WorkshopTrial {
                 level.blockEntityChanged(pos);
             }
         }
-        for (var pos : java.util.List.of(WorkshopPlan.anchor(lot, plan.family()), wheel(lot, plan.family()))) {
-            if (!level.hasChunkAt(pos)) continue;
-            var be = level.getBlockEntity(pos);
-            if (marked(be, id)) {
-                be.getPersistentData().remove(SIGNATURE);
-                level.blockEntityChanged(pos);
-            }
+        clearMark(level, WorkshopPlan.anchor(lot, plan.family()), id);
+        clearMark(level, wheel(lot, plan.family()), id);
+        if (plan.family() == VillageBlueprint.PRESS_HOUSE && plan.stage() <= 3)
+            clearMark(level, lot.local(1, 1, 2), id);
+    }
+
+    private static void clearMark(ServerLevel level, BlockPos pos, UUID id) {
+        if (!level.hasChunkAt(pos)) return;
+        var be = level.getBlockEntity(pos);
+        if (marked(be, id)) {
+            be.getPersistentData().remove(SIGNATURE);
+            level.blockEntityChanged(pos);
         }
     }
 }

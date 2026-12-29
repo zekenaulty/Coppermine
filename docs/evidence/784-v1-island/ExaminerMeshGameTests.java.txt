@@ -1,0 +1,56 @@
+package dev.zythis.coppermine;
+
+import com.mojang.logging.LogUtils;
+import java.util.List;
+import net.minecraft.gametest.framework.GameTest;
+import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.item.crafting.CraftingInput;
+import net.minecraft.world.item.crafting.RecipeType;
+import net.minecraft.world.level.GameType;
+import net.neoforged.neoforge.gametest.GameTestHolder;
+import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
+
+@GameTestHolder("coppermine")
+@PrefixGameTestTemplate(false)
+public final class ExaminerMeshGameTests {
+    private static ItemStack craft(GameTestHelper h, int width, Item... items) {
+        var l = h.getLevel();
+        var grid = CraftingInput.of(width, items.length / width, List.of(items).stream().map(ItemStack::new).toList());
+        var result = l.getRecipeManager().getRecipesFor(RecipeType.CRAFTING, grid, l);
+        h.assertTrue(result.size() == 1, "expected one recipe");
+        return result.getFirst().value().assemble(grid, l.registryAccess());
+    }
+
+    @GameTest(template="test_room", batch="examiner_mesh", timeoutTicks=220)
+    public static void eightPaidHandfulsCoverFourAlloys(GameTestHelper h) {
+        var s = Items.STICK;
+        var w = Items.WHEAT;
+        var mesh = craft(h, 3, s,w,s, w,Items.AIR,w, s,w,s);
+        h.assertTrue(mesh.is(RefinerContent.FIBER_MESH.get()) && mesh.getCount() == 1, "wheat mesh");
+        CumulativeHandSiftingGameTests.river(h, stream -> {
+            var p = CumulativeHandSiftingGameTests.actor(h, stream);
+            p.gameMode.changeGameModeForPlayer(GameType.SURVIVAL);
+            var inv = p.getInventory();
+            var iron = Items.IRON_NUGGET;
+            var stone = Items.ANDESITE;
+            h.assertTrue(inv.countItem(iron) == 0 && inv.countItem(stone) == 0, "stock at start");
+            p.setItemInHand(InteractionHand.MAIN_HAND, mesh.copy());
+            p.setItemInHand(InteractionHand.OFF_HAND, new ItemStack(Items.COBBLESTONE,32));
+            for (int paid = 1; paid <= 8; paid++) {
+                if (paid > 1) CumulativeHandSiftingGameTests.ready(p);
+                CumulativeHandSiftingGameTests.use(p);
+                h.assertTrue(p.getOffhandItem().getCount() == 32 - paid * 4, "wrong charge");
+                h.assertTrue(inv.countItem(iron) >= paid && inv.countItem(stone) >= paid, "short after " + paid);
+                h.assertTrue(ItemStack.matches(mesh, p.getMainHandItem()), "changed mesh");
+                LogUtils.getLogger().info("V1_MESH paid={} cobbleLeft={} iron={} andesite={}",
+                    paid, p.getOffhandItem().getCount(), inv.countItem(iron), inv.countItem(stone));
+            }
+            var alloy = craft(h, 2, iron,stone,stone,iron);
+            h.assertTrue(alloy.is(com.simibubi.create.AllItems.ANDESITE_ALLOY.get()) && alloy.getCount()==1, "alloy");
+        });
+    }
+}

@@ -15,9 +15,9 @@ A resident's offer and a noticeboard job both issue a handheld blueprint. Keep a
 | Blast house | 4 sand | 640 | 448 Building | 75 / 30 |
 | Meeting canopy | Barrel Drawer | 768 | 768 Building | 180 / 75 |
 | Village growing beds | Crop Pot | 1,024 | 1,024 Harvest | 200 / 80 |
-| Public receiving depot | Precision Funnel | 2,048 | 2,048 Building | 300 / 120 |
+| Public receiving depot | 2 Precision Funnels | 2,048 | 2,048 Building | 300 / 120 |
 
-Return to a resident of that village and select **Inspect and claim**. Inspection checks the built blocks and reports the coordinates of mismatches. Make space for the matching supply before claiming. The village and the inspecting resident remember your contribution. The receiving depot becomes available at 180 village reputation.
+Return to a resident of that village and select **Inspect and claim**. Inspection checks the built blocks and reports the coordinates of mismatches. Make space for the matching supply before claiming. The village and the inspecting resident remember your contribution. The receiving depot becomes available at 180 village reputation. Its one-time reward supplies both ports of your first [automatic workshop](workshop-tiers.md#iii--ship-a-batch).
 
 The commission system uses meeting bells in existing vanilla villages and the expedition settlements of Sky Island, Ocean World and Stone Block, including their Hub home dimensions. In an area without residents, build a safe room with an available bed, a Fitter's Vise and a bell nearby. Stand inside with two clear blocks directly in front of you and four emeralds in one stack. Run `/coppermine village recruit` to invite a native Line Fitter. This is also the way to found a settlement in the Nether or End. In ultrawarm worlds the garden uses mature Nether wart on soul sand. From the protected Exchange, take a gate to a home world to build.
 
@@ -33,6 +33,8 @@ Start with any resident. All six tier I workshop jobs are optional. Milling, pre
 | Pressing | Leave one empty block between a Depot and the Mechanical Press above it. Add a Hand Crank to the right end of the horizontal shaft as you face into the doorway. | Put a copper ingot on the Depot and crank until the head presses a sheet. |
 | Mixing | Leave one block between the Basin and Mechanical Mixer. Fit a small Cogwheel beside the mixer, vertical axle, and a Hand Crank underneath the cog. | Put one sand, one gravel and one clay ball in the Basin. Turn the crank to make two dirt. |
 | Sawmill | Lay a Mechanical Saw blade up with the shaft running across the entrance. Put the Hand Crank on its right and a Depot behind the saw. | Drop an oak log onto the blade, stand clear and hold use on the crank. Feed the stripped log back for planks. |
+
+**Building help.** When an Artisan builds a starter, choose the press surface yourself. Use a Depot for sheets or a Basin for compaction. Fit a heater under the mixer first if you want one. Otherwise the Artisan can fill that square with a normal floor block. A matching machine and its contents stay in place. A [mobile builder](construction-supply.md) needs a route to the site. A blocked trip brings the floor material back to the drawer. You can still install the heater yourself. Use the book to guide upgrades by hand. See [the construction checks](evidence/784-construction/README.md).
 
 ### Wash and blast houses
 
@@ -57,6 +59,8 @@ Each completed workshop has its own ID, retained through sheet recovery. The dim
 
 ### Upgrade one mill to water power
 
+The written island guide cannot open the plan. Craft a plain book with three paper from sugar cane and one leather. See the [Sky Island wheel bill and floor feeding instructions](workshop-tiers.md#ii--replace-the-crank).
+
 **Crouch-use a plain book on the millstone** of your inspected milling house or completed personal copy. The eight characters at the top identify this mill. The book stays in your hand. You need Survival building access to the whole existing lot, in a world where water stays. Finish or set aside any other active blueprint first.
 
 The plan looks down from above, entrance at the bottom. Use the arrows for floor through roof. Hover a square for its position and the part it needs. **This layer** narrows the bill. **Guide layer** projects only that level in the world. **Guide all** shows every remaining change. Either guide starts the trial. Back closes the book without canceling.
@@ -65,7 +69,7 @@ The plan looks down from above, entrance at the bottom. Use the arrows for floor
 | --- | --- |
 | = Keep | Leave matching blocks, access spaces and the original millstone in place. |
 | + Add | Supply the missing part. Let the second water cell fill from the first. |
-| / Swap | Recover the downward hand crank with a wrench. Its spot becomes the new coupling. |
+| / Swap | Recover the downward hand crank with a wrench or stone pick. Its spot becomes the new coupling. |
 | ! Blocked | Inspect the obstruction. Preserve contents and connected machines before deciding what to move. The guide never moves or breaks anything. |
 
 #### Build from the doorway toward the back

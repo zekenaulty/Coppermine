@@ -1,0 +1,22 @@
+{
+ "action": "432663e3a5d0",
+ "game_time_after": 65643,
+ "game_time_before": 65641,
+ "image": "13-receiving.png",
+ "screen": {
+  "present": false
+ },
+ "step": "frame",
+ "wall": "2026-12-29T08:24:57",
+ "window": {
+  "active": true,
+  "fullscreen": false,
+  "gui_height": 340,
+  "gui_scale": 2.0,
+  "gui_width": 540,
+  "height": 680,
+  "screen_height": 680,
+  "screen_width": 1080,
+  "width": 1080
+ }
+}

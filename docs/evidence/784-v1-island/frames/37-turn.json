@@ -1,0 +1,22 @@
+{
+ "action": "81c38979834b",
+ "game_time_after": 17513,
+ "game_time_before": 17510,
+ "image": "37-turn.png",
+ "screen": {
+  "present": false
+ },
+ "step": "frame",
+ "wall": "2026-12-29T02:49:22",
+ "window": {
+  "active": true,
+  "fullscreen": false,
+  "gui_height": 340,
+  "gui_scale": 2.0,
+  "gui_width": 540,
+  "height": 680,
+  "screen_height": 680,
+  "screen_width": 1080,
+  "width": 1080
+ }
+}

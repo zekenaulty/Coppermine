@@ -1,0 +1,12 @@
+Running test batch 'defaultBatch:0' (2 tests)...
+Running test batch 'examiner_mesh:0' (1 tests)...
+V1_MESH paid=1 cobbleLeft=28 iron=1 andesite=1
+V1_MESH paid=2 cobbleLeft=24 iron=2 andesite=2
+V1_MESH paid=3 cobbleLeft=20 iron=3 andesite=3
+V1_MESH paid=4 cobbleLeft=16 iron=4 andesite=4
+V1_MESH paid=5 cobbleLeft=12 iron=5 andesite=5
+V1_MESH paid=6 cobbleLeft=8 iron=6 andesite=6
+V1_MESH paid=7 cobbleLeft=4 iron=7 andesite=7
+V1_MESH paid=8 cobbleLeft=0 iron=8 andesite=8
+All 3 required tests passed :)
+BUILD SUCCESSFUL in 1m 5s

@@ -16,8 +16,25 @@ import production_benchmark as benchmark
 # #781 covers the station supply planner and its kiln and Artisan example.
 # #784 adds twenty workshop upgrade and live production checks.
 # #786 and #796 add four ocean floor and four village spacing checks.
+# #784 adds eleven work surface, assembly bench and recovery tests.
+# #784 adds four alternative, shared power and safety checks.
 # #781 adds eight placed construction worker checks.
-MIN_REQUIRED = 2223
+# #775 adds six filtered drawer pickup and queued click checks.
+# #784 adds five heat and hopper cases and a full-stack refinery comparison.
+# #784 adds four payment cases and a two-workshop shipping trial.
+# #784 checks immediate guard loss on washer activation and kiln ignition.
+# #784 adds eleven blast heat and recovery cases plus one isolated fire spread check.
+# #784 adds six sawmill supply and order checks.
+# #784 adds nine wash-house supply, recovery and outlet checks.
+# #784 adds seven assisted construction and independent workshop checks.
+# #784 adds the Assay upper barrel control and redstone interruption.
+# #784 adds eight Mixing House checks including both second-pair bills.
+# #784 checks rack loss between the two legs of an Assay charge.
+# #784 adds four press and Clockworks delivery, cost and interruption checks.
+# #784 adds two mill growth, six recovery comparisons and two interruption checks.
+# #807 adds eleven mobile construction, path and refund checks.
+# #784 checks the mobile mixer socket, blocked refund and player heater.
+MIN_REQUIRED = 2311
 BATCHES = json.loads((Path(__file__).parent / "fixtures/gametest_batches.json").read_text(encoding="utf-8"))
 BATCH = re.compile(r"Running test batch '([^']+)' \((\d+) tests\)\.\.\.")
 MARKERS = (
