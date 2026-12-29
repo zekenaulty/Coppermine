@@ -4,6 +4,22 @@
 
 This document is the maintained integration reference for **Create: Coppermine 0.41.0** (Minecraft Java **1.21.1**, NeoForge **21.1.268**). It records what connects where, which integrations are required or optional by side, which risks apply to saves and progression, and how to verify dependency changes. For the player-facing mod list, see [installed-mods.md](installed-mods.md). For persistence owners, including FTB team transitions and force-loading, see the [player reset investigation](player-reset-boundaries.md).
 
+## Water-powered mill upgrade (#784)
+
+Create 6.0.10 initializes the Millstone's saved `timer` on one tick, decrements it while processing, and calls `process()` on the final decrement. `WorksMillMixin` keeps the existing grinding count and lets [MillTrial](../coppermine/src/main/java/dev/zythis/coppermine/MillTrial.java) observe those boundaries on the server. A fresh wheat batch must consume wheat and add flour in that call. A hopper may collect the output immediately. The mill stores the attempt, lot and wheel identity in persistent block data. A stopped timer pauses progress, including across reload. A batch already underway when the player starts the guide cannot qualify.
+
+On Create upgrades, verify the timer and inventory order, the five physical `source` links, network membership, unloaded generator capacity and water flow at the ordinary wheel. Check that changing drives mid-batch or replacing either machine invalidates that work. Confirm a neighboring hand mill still produces flour independently. The Millwright’s Ledger keeps its separate compact-mill requirement.
+
+## Create fan processing (#784)
+
+Create 6.0.10 reads the block tags `create:fan_transparent` and `create:fan_processing_catalysts/blasting` independently. The Sealed Blast Grate needs both. It is a solid block with no lava fluid. Leave Create in charge of the recipe and the Depot's existing Fanworks witness. On a Create update, check hot-air reach, direction with crouch-use, Depot top-face access, bucket return and the fan marks in `StarterDriveGameTests` and the generated forge in `VillageJobGameTests`. Hot air can still ignite entities. Keep the masonry stop and hood.
+
+## Workbench recipe transfers (#773)
+
+With JEI 19.76.1.484, the optional client mixin `StationJeiPlan` intercepts execution in `BasicRecipeTransferHandler.transferRecipeInternal` at `requireCompleteSets`, after JEI builds the operations. Both Workbench handlers require complete sets. The client sends one `station_recipe` request and uses JEI's pending result when applicable. Client and server need matching Coppermine builds. The JEI-independent payload includes a menu ticket, recipe ID and component-bearing keys, capped at 64 moves and 30 KiB. An oversized plan stays local. The server derives its own slots, checks the live inputs, then calls the existing payment and stow transaction. A missing or unrecognized recipe fails closed.
+
+After a JEI upgrade, check the local operation result, correlation ID, generated recipe IDs, raw Integration Plan selection and the first `getSlots` call in all four legacy, counted and result packet handlers. The optional `StationJeiUnbound` mixin rejects those packets on this menu because they omit the selection. Verify the [two-client replay](evidence/jei-selection-773/README.md), Shift transfer and full-storage rollback. The lower Belt menu still uses JEI's own protocol.
+
 ## Create boiler (#681)
 
 [Boiler controls and upgrade checks](steam-audit.md) · [Native load tests](../coppermine/src/testmod/java/dev/zythis/coppermine/NativeBoilerGameTests.java). Coppermine registers a heater for each compatible block through Create 6.0.10’s `BoilerHeater`. [The adapter](../coppermine/src/main/java/dev/zythis/coppermine/SolarThermalContent.java) maps the receiver and hearth levels to passive heat, one or two active heat units. Only the thermal network pays for receiver heat.

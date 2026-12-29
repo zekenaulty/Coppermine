@@ -13,6 +13,7 @@ import dev.zythis.coppermine.palette.Palettes;
 import java.util.HashMap;
 import java.util.Map;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
@@ -26,6 +27,7 @@ import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.level.ClipContext;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.Rotation;
@@ -38,6 +40,8 @@ import net.minecraft.world.level.levelgen.structure.pools.StructurePoolElement;
 import net.minecraft.world.level.levelgen.structure.pools.StructureTemplatePool;
 import net.minecraft.world.level.levelgen.structure.templatesystem.LiquidSettings;
 import net.minecraft.world.phys.AABB;
+import net.minecraft.world.phys.Vec3;
+import net.minecraft.world.phys.shapes.CollisionContext;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
@@ -118,6 +122,23 @@ public final class VillageJobGameTests {
                 running(h, box, job.house());
                 var be = (EncasedFanBlockEntity) level.getBlockEntity(fan);
                 h.assertTrue(be.getSpeed() != 0 && be.getAirCurrent().getTypeAt(1) == type, job.house() + " fan should run through its catalyst");
+                if (job == VillageJobs.SMELTER) {
+                    var outward = rotation.rotate(Direction.WEST);
+                    var stop = depotPos.relative(outward);
+                    h.assertTrue(find(level, box, BlastGrate.block()).equals(fan.relative(outward))
+                        && count(level, box, Blocks.LAVA) == 0, "seal both former lava cells before running the forge");
+                    h.assertTrue(level.getBlockState(stop).isCollisionShapeFullBlock(level, stop)
+                        && !be.getAirCurrent().bounds.intersects(new AABB(stop)), "blast must stop at the depot");
+                    h.assertFalse(level.getBlockState(depotPos.above()).getCollisionShape(level, depotPos.above()).isEmpty(),
+                        "a low hood must prevent walking onto the hot depot");
+                    // Create requires a click on the top face. Aim over the guard from the porch.
+                    var eye = Vec3.atBottomCenterOf(stop.relative(outward)).add(0, 1.62, 0);
+                    var aim = Vec3.atBottomCenterOf(depotPos).relative(outward.getOpposite(), .3).add(0, .78, 0);
+                    var hit = level.clip(new ClipContext(eye, aim, ClipContext.Block.OUTLINE, ClipContext.Fluid.NONE,
+                        CollisionContext.empty()));
+                    h.assertTrue(hit.getBlockPos().equals(depotPos) && hit.getDirection() == Direction.UP,
+                        "the porch should have a clear sightline over the guard to the top of the depot");
+                }
             })
             .thenExecute(() -> {
                 start[0] = h.getTick();
@@ -141,7 +162,7 @@ public final class VillageJobGameTests {
     }
 
     @GameTest(template = "village_lot", timeoutTicks = 900)
-    public static void blastHouseSmeltsWashedGrainThroughItsForgeLava(GameTestHelper h) {
+    public static void blastHouseSmeltsWashedGrainThroughItsSealedGrate(GameTestHelper h) {
         fanLine(h, VillageJobs.SMELTER, WorldStarts.Kind.SKY, Rotation.COUNTERCLOCKWISE_90,
             AllFanProcessingTypes.BLASTING, "coppermine:washed_iron_grain", "minecraft:iron_nugget", 1);
     }

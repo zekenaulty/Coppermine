@@ -9,8 +9,8 @@
   "quests": [
     {
       "id": "56068FAD0637D1DD",
-      "x": -2,
-      "y": -2,
+      "x": -5,
+      "y": -3,
       "icon": {
         "id": "create:millstone",
         "count": 1
@@ -31,8 +31,8 @@
     },
     {
       "id": "77F5CDD4284B28C0",
-      "x": 0,
-      "y": -2,
+      "x": -3,
+      "y": -3,
       "icon": {
         "id": "create:mechanical_press",
         "count": 1
@@ -53,8 +53,8 @@
     },
     {
       "id": "1E5EA7CDA4562706",
-      "x": 2,
-      "y": -2,
+      "x": -1,
+      "y": -3,
       "icon": {
         "id": "create:mechanical_mixer",
         "count": 1
@@ -70,6 +70,72 @@
           "id": "72D4AAA736EEB97F",
           "type": "advancement",
           "advancement": "coppermine:village/mix_house"
+        }
+      ]
+    },
+    {
+      "id": "5FE904C53A7620C6",
+      "x": 1,
+      "y": -3,
+      "icon": {
+        "id": "create:mechanical_saw",
+        "count": 1
+      },
+      "dependencies": [
+        "3A61DACE27ACD560"
+      ],
+      "hide_until_deps_complete": true,
+      "hide_details_until_startable": true,
+      "optional": true,
+      "tasks": [
+        {
+          "id": "454D8546E5F1AECE",
+          "type": "advancement",
+          "advancement": "coppermine:village/sawmill"
+        }
+      ]
+    },
+    {
+      "id": "2D44BF00B95057F5",
+      "x": 3,
+      "y": -3,
+      "icon": {
+        "id": "create:encased_fan",
+        "count": 1
+      },
+      "dependencies": [
+        "3A61DACE27ACD560"
+      ],
+      "hide_until_deps_complete": true,
+      "hide_details_until_startable": true,
+      "optional": true,
+      "tasks": [
+        {
+          "id": "5FF5A3A54868854F",
+          "type": "advancement",
+          "advancement": "coppermine:village/wash_house"
+        }
+      ]
+    },
+    {
+      "id": "75F099EDEB19B065",
+      "x": 5,
+      "y": -3,
+      "icon": {
+        "id": "coppermine:blast_grate",
+        "count": 1
+      },
+      "dependencies": [
+        "3A61DACE27ACD560"
+      ],
+      "hide_until_deps_complete": true,
+      "hide_details_until_startable": true,
+      "optional": true,
+      "tasks": [
+        {
+          "id": "368F9C2A51B5AAC0",
+          "type": "advancement",
+          "advancement": "coppermine:village/blast_house"
         }
       ]
     },
