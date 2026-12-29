@@ -1,0 +1,7 @@
+2026-12-29T18:58:46.044439+00:00
+
+# First look and setup limit
+
+Prediction sealed separately in before.md (SHA-256 aa6d641645b942b4c3d1bdf1cc039e76d427eb0c29c1b6490b6938a48757c71b). Still guessing local building first. My first attempt to find both jobs and change the winner was to open Production on the source. It needed a Workshop Coordinator. Ordinary use opened the table again. Crouch-use fitted something and I saw “Air fitted.” I could then open Production. I looked in Orders and Trip, then Crew. Orders had Pause, but 0 orders and 0 running. Trip wanted a Keep in stock order. Crew showed no attached workers. I picked up and put back a brick and checked Station and More. Supplies still showed 4 stone and 64 stone bricks. I saw neither job start, no paired job control and no delivery.
+
+I placed two tables and filled one by hand in a clean disposable flat Survival world with QA-given materials, teleport and time/difficulty assistance. I checked the in-game QA command list and used no solution instructions. No ready paired scene here. I need setup information for the jobs, connection and workers to make this a fair test. This is a setup failure only. Nothing about the winner or whether a player can reverse it follows from this attempt. The actual competition will be a separate, assisted observation. No K2 issue, source, previous results or external gameplay hints opened before sealing.
