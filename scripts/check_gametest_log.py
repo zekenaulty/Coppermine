@@ -15,7 +15,7 @@ import production_benchmark as benchmark
 # #784 adds seven claim, conversion and drive checks in mill_upgrade.
 # #781 covers the station supply planner and its kiln and Artisan example.
 # #784 adds twenty workshop upgrade and live production checks.
-MIN_REQUIRED = 2179
+MIN_REQUIRED = 2190
 BATCHES = json.loads((Path(__file__).parent / "fixtures/gametest_batches.json").read_text(encoding="utf-8"))
 BATCH = re.compile(r"Running test batch '([^']+)' \((\d+) tests\)\.\.\.")
 MARKERS = (
