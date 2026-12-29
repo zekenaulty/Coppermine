@@ -21,3 +21,13 @@ A solid catalyst with no fluid or ignition tick removes the source of lava sprea
 ## Saved state
 
 After a clean shutdown the dimension registry held eight distinct manual stage 1 records in one village. The three old mill IDs, press and mixer remained. The new IDs started with `72855fd3`, `1b49ac5f` and `ea913c51`, in table order. Their adjacent X ranges were 137–145, 146–154 and 155–163. All three spanned Y 86–94 and Z 0–8. The ledger held six paid plots and 450 village XP. This is a first-stage neighborhood. Connecting it to district power and proving interrupted upgrades are still on [the roadmap](https://github.com/zekenaulty/Coppermine/issues/784#issuecomment-8170654129).
+
+## Water-powered forge beside the hand-built shop
+
+The same client reopened with all three new outputs still on their Depots. The template command placed `coppermine:village/jobs/blast_house` at 168, 86, 0. The water wheel drove the fan at −8 RPM. From the porch, aim over the stone stop at the far edge of the Depot to use its top face.
+
+- [Fired glass](real-glass.png) carried the blasting mark. Crouch-use with paper recorded the trial.
+- Draining the wheel stopped the fan. [Glass put on a fresh Depot by hand](cold-control.png) left the plate blank.
+- Restoring the water let the forge turn washed iron grain into one nugget. [After another reload](reopened-heat.png) the Depot still held the nugget and the wheel was turning.
+
+For the [fire check](https://github.com/zekenaulty/Coppermine/issues/784#issuecomment-8171114687) we added oak walls and overhangs beside both workshops. A tick function in this test save scanned every block within four blocks horizontally and one below through five above each grate (159, 87, 2 and 174, 88, 1). It counted ticks while enabled with both centers loaded, checking for `#minecraft:fire` and `minecraft:lava` with fire tick on and random tick speed 40. The trial included power interruption, reload and removing and replacing the generated grate by command while stopped. [Final counters](monitor.png) showed 2,940 sampled ticks, zero fire and zero lava. The timber checks passed. Repeat this test for any new tier or change to the guards.
