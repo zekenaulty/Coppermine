@@ -115,6 +115,12 @@ record ConstructionJob(UUID owner, UUID copy, UUID assignment, BlockPos station,
                 && paper.hasUUID("Copy") && copy.equals(paper.getUUID("Copy"));
     }
 
+    boolean assignedTo(ServerPlayer viewer, ProjectTableEntity table, CompoundTag plot) {
+        var data = table.getPersistentData();
+        return owner.equals(viewer.getUUID()) && station.equals(table.getBlockPos()) && current(plot)
+                && data.hasUUID(STATION) && installation.equals(data.getUUID(STATION));
+    }
+
     /** One server-thread transaction. World matches, authority and inventory are always read afresh. */
     String advance(ServerPlayer player, ArtisanGolemEntity worker, GolemWorkstation ws) {
         return advance(player, worker, ws, null);

@@ -1,0 +1,26 @@
+{
+ "action": "41c8be416178",
+ "game_time_after": 102958,
+ "game_time_before": 102951,
+ "image": "02-filter.png",
+ "screen": {
+  "class": "net.minecraft.client.gui.screens.inventory.ContainerScreen",
+  "height": 340,
+  "present": true,
+  "title": "Barrel",
+  "width": 540
+ },
+ "step": "frame",
+ "wall": "2026-12-29T10:43:53",
+ "window": {
+  "active": true,
+  "fullscreen": false,
+  "gui_height": 340,
+  "gui_scale": 2.0,
+  "gui_width": 540,
+  "height": 680,
+  "screen_height": 680,
+  "screen_width": 1080,
+  "width": 1080
+ }
+}

@@ -1,0 +1,52 @@
+crew
+Running test batch 'construction_golem:0' (8 tests)...
+Running test batch 'defaultBatch:0' (4 tests)...
+Running test batch 'crew_accounting:0' (6 tests)...
+K1CREW protected target=64 type=64 plain=64 floor=64 free=0 pending=0 worker=0 lease=0 stone=4 batches=0 status=Stock satisfied
+K1CREW reserved-input target=68 type=64 plain=64 floor=64 free=0 pending=0 worker=0 lease=0 stone=64 batches=0 status=Artisan Golem · Stone Bricks · Supply 4 × Stone to workshop stock · Protected Stone (1 stack)
+K1CREW protected-paid target=68 type=64 plain=64 floor=64 free=0 pending=4 worker=4 lease=4 stone=0 batches=0 status=Artisan Golem · Stone Bricks · Working · Crafting
+K1CREW above-floor target=68 type=68 plain=68 floor=64 free=4 pending=0 worker=0 lease=0 stone=0 batches=1 status=Stock satisfied
+K1CREW full target=2048 type=2048 plain=2048 floor=0 free=2048 pending=0 worker=0 lease=0 stone=8 batches=0 status=Stock satisfied
+K1CREW withdrawn target=2048 type=2044 plain=2044 floor=0 free=2044 pending=0 worker=0 lease=0 stone=8 batches=0 status=Queued
+K1CREW paid target=2048 type=2044 plain=2044 floor=0 free=2044 pending=4 worker=4 lease=4 stone=4 batches=0 status=Artisan Golem · Stone Bricks · Working · Crafting
+K1CREW incompatible target=68 type=68 plain=64 floor=64 free=0 pending=0 worker=0 lease=0 stone=0 batches=0 status=Stock satisfied
+K1CREW incompatible builder=Construction · 4 left · supply Stone or fit a fuel-only Integrated Kiln under the station
+K1CREW await-partner target=68 type=64 plain=64 floor=64 free=0 pending=0 worker=0 lease=0 stone=4 batches=0 status=Artisan Golem · Personal order
+K1CREW partner-paid target=68 type=64 plain=64 floor=64 free=0 pending=4 worker=4 lease=4 stone=0 batches=0 status=Artisan Golem · Stone Bricks · Working · Crafting
+K1CREW input-kept target=68 type=68 plain=68 floor=64 free=4 pending=0 worker=0 lease=0 stone=64 batches=1 status=Stock satisfied
+K1CREW only-floor target=68 type=64 plain=64 floor=64 free=0 pending=0 worker=0 lease=0 stone=0 batches=1 status=Artisan Golem · Stone Bricks · Supply 4 × Stone to workshop stock
+K1CREW plain-paid target=68 type=68 plain=64 floor=64 free=0 pending=4 worker=4 lease=4 stone=0 batches=0 status=Stock satisfied
+K1CREW lone target=68 type=64 plain=64 floor=64 free=0 pending=0 worker=0 lease=0 stone=4 batches=0 status=Artisan Golem · Personal order
+K1CREW builder=Construction · 4 left · existing order for Stone Bricks · attach a production partner or pause that order
+K1CREW site-paid target=68 type=64 plain=64 floor=64 free=0 pending=4 worker=4 lease=4 stone=0 batches=0 status=Paused
+K1CREW reloaded target=2048 type=2044 plain=2044 floor=0 free=2044 pending=4 worker=4 lease=4 stone=4 batches=0 status=Artisan Golem · Stone Bricks · Connect a working shaft
+K1CREW components-kept target=68 type=68 plain=64 floor=64 free=0 pending=0 worker=0 lease=0 stone=0 batches=1 status=Stock satisfied
+K1CREW placed=4 protected=64 personal=true
+K1CREW laid target=68 type=64 plain=64 floor=64 free=0 pending=0 worker=0 lease=0 stone=0 batches=1 status=Paused
+K1CREW placed=4 protected=64 personal=true
+K1CREW partner-laid target=68 type=64 plain=64 floor=64 free=0 pending=0 worker=0 lease=0 stone=0 batches=1 status=Artisan Golem · Stone Bricks · Supply 4 × Stone to workshop stock
+K1CREW placed=4 protected=64 personal=true
+K1CREW delivered target=2048 type=2048 plain=2048 floor=0 free=2048 pending=0 worker=0 lease=0 stone=4 batches=1 status=Stock satisfied
+All 18 required tests passed :)
+ThreadedAnvilChunkStorage: All dimensions are saved
+BUILD SUCCESSFUL in 47s
+
+stop
+Starting Minecraft server on 127.0.0.1:28111
+Preparing level "k1-crew-811"
+K1CREW disk-full target=2048 type=2048 plain=2048 floor=0 free=2048 pending=0 worker=0 lease=0 stone=8 batches=0 status=Stock satisfied
+K1CREW disk-removed target=2048 type=2044 plain=2044 floor=0 free=2044 pending=0 worker=0 lease=0 stone=8 batches=0 status=Queued
+K1CREW disk-paid target=2048 type=2044 plain=2044 floor=0 free=2044 pending=4 worker=4 lease=4 stone=4 batches=0 status=Artisan Golem · Stone Bricks · Working · Crafting
+K1CREW stopping at server tick 43 with 2048.0 work left
+ThreadedAnvilChunkStorage: All dimensions are saved
+BUILD SUCCESSFUL in 40s
+
+resume
+Starting Minecraft server on 127.0.0.1:28111
+Preparing level "k1-crew-811"
+K1CREW disk-restart target=2048 type=2044 plain=2044 floor=0 free=2044 pending=4 worker=4 lease=4 stone=4 batches=0 status=Artisan Golem · Stone Bricks · Working · Crafting
+K1CREW resumed at server tick 1 still owed four
+K1CREW disk-settled target=2048 type=2048 plain=2048 floor=0 free=2048 pending=0 worker=0 lease=0 stone=4 batches=1 status=Stock satisfied
+K1CREW PASS delivery tick 65 plus 100 idle ticks
+ThreadedAnvilChunkStorage: All dimensions are saved
+BUILD SUCCESSFUL in 43s

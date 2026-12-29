@@ -1,0 +1,77 @@
+Corrected candidate 29b1bdab, 2026-12-29, client local time (Central).
+Selected in-game messages. Timestamps and message text retained. Log prefixes omitted.
+In each group the first two drawer reads are home then receiver. At the courier the
+boolean is Enabled, followed by Phase. Each group of four Test passed messages checks
+X 26–29 in order at Y 80 Z 134, air until 11:07:52, stone_bricks after completion.
+At 11:06:47 the west Artisan flag is ConstructionJob.Masonry. At 11:08:04 the home
+flag is Coordinator.Orders[0].Paused. The last two numbers are Batches and DriveCharge.
+
+[11:03:10] Dev has the following entity data: "walk"
+[11:03:16] 41, 80, 129 has the following block data: [{Item: {count: 1, id: "minecraft:stone_bricks"}, Stacks: 1}]
+[11:03:23] 41, 80, 129 has the following block data: [{Type: {count: 1, id: "minecraft:stone_bricks"}, Slot: 0, Quantity: 64}]
+[11:03:23] Found no elements matching TableDrawerGroups
+[11:03:24] 42, 80, 129 has the following block data: 0b
+[11:03:25] 42, 80, 129 has the following block data: "DOCKED"
+[11:04:27] 41, 80, 129 has the following block data: [{Type: {count: 1, id: "minecraft:stone_bricks"}, Slot: 0, Quantity: 64}]
+[11:04:28] Found no elements matching TableDrawerGroups
+[11:04:30] 42, 80, 129 has the following block data: 0b
+[11:04:30] 42, 80, 129 has the following block data: "DOCKED"
+[11:04:31] 41, 80, 129 has the following block data: [{Item: {count: 1, id: "minecraft:stone_bricks"}, Stacks: 1}]
+[11:04:32] Dev has the following entity data: "walk"
+[11:04:33] Test passed
+[11:04:33] Test passed
+[11:04:34] Test passed
+[11:04:34] Test passed
+[11:04:46] 41, 80, 129 has the following block data: [{Type: {count: 1, id: "minecraft:stone_bricks"}, Slot: 0, Quantity: 64}]
+[11:04:55] 41, 80, 129 has the following block data: [{Type: {count: 1, id: "minecraft:stone_bricks"}, Slot: 0, Quantity: 68}]
+[11:04:56] Found no elements matching TableDrawerGroups
+[11:04:57] 42, 80, 129 has the following block data: 0b
+[11:04:57] 42, 80, 129 has the following block data: "DOCKED"
+[11:04:58] 41, 80, 129 has the following block data: [{Item: {count: 1, id: "minecraft:stone_bricks"}, Stacks: 1}]
+[11:04:59] Dev has the following entity data: "walk"
+[11:04:59] Test passed
+[11:05:00] Test passed
+[11:05:00] Test passed
+[11:05:01] Test passed
+[11:05:14] 41, 80, 129 has the following block data: [{Type: {count: 1, id: "minecraft:stone_bricks"}, Slot: 0, Quantity: 68}]
+[11:05:15] Found no elements matching TableDrawerGroups
+[11:05:16] 42, 80, 129 has the following block data: 0b
+[11:05:16] 42, 80, 129 has the following block data: "DOCKED"
+[11:05:52] 41, 80, 129 has the following block data: [{Type: {count: 1, id: "minecraft:stone_bricks"}, Slot: 0, Quantity: 64}]
+[11:05:53] 47, 80, 129 has the following block data: [{Type: {count: 1, id: "minecraft:stone_bricks"}, Slot: 0, Quantity: 4}]
+[11:05:54] 42, 80, 129 has the following block data: 1b
+[11:05:54] 42, 80, 129 has the following block data: "DOCKED"
+[11:05:55] 41, 80, 129 has the following block data: [{Item: {count: 1, id: "minecraft:stone_bricks"}, Stacks: 1}]
+[11:05:55] Dev has the following entity data: "walk"
+[11:05:56] Test passed
+[11:05:56] Test passed
+[11:05:57] Test passed
+[11:05:57] Test passed
+[11:06:45] Coppermine  Station construction assigned at 30, 80, 133 · stone brick paving. Power the Artisan. Use paper again to stop.
+[11:06:47] 40, 80, 129 has the following block data: 1b
+[11:07:08] 41, 80, 129 has the following block data: [{Type: {count: 1, id: "minecraft:stone_bricks"}, Slot: 0, Quantity: 64}, {Type: {count: 1, id: "minecraft:stone"}, Slot: 1, Quantity: 4}]
+[11:07:11] 41, 80, 129 has the following block data: [{Type: {count: 1, id: "minecraft:stone_bricks"}, Slot: 0, Quantity: 64}, {Type: {count: 1, id: "minecraft:stone"}, Slot: 1, Quantity: 4}]
+[11:07:12] 47, 80, 129 has the following block data: [{Type: {count: 1, id: "minecraft:stone_bricks"}, Slot: 0, Quantity: 4}]
+[11:07:13] 42, 80, 129 has the following block data: 0b
+[11:07:14] 42, 80, 129 has the following block data: "DOCKED"
+[11:07:15] 41, 80, 129 has the following block data: [{Item: {count: 1, id: "minecraft:stone_bricks"}, Stacks: 1}]
+[11:07:15] Dev has the following entity data: "walk"
+[11:07:16] Test passed
+[11:07:17] Test passed
+[11:07:17] Test passed
+[11:07:18] Test passed
+[11:07:52] Coppermine  Personal build complete.
+[11:07:59] 41, 80, 129 has the following block data: [{Type: {count: 1, id: "minecraft:stone_bricks"}, Slot: 0, Quantity: 64}]
+[11:08:00] 47, 80, 129 has the following block data: [{Type: {count: 1, id: "minecraft:stone_bricks"}, Slot: 0, Quantity: 4}]
+[11:08:00] 42, 80, 129 has the following block data: 0b
+[11:08:01] 42, 80, 129 has the following block data: "DOCKED"
+[11:08:01] Found no elements matching NeoForgeData.PlayerPersisted.CoppermineCopperline.VillageCommissions.PersonalPlot
+[11:08:02] Test passed
+[11:08:02] Test passed
+[11:08:03] Test passed
+[11:08:03] Test passed
+[11:08:04] 41, 80, 129 has the following block data: [{Item: {count: 1, id: "minecraft:stone_bricks"}, Stacks: 1}]
+[11:08:04] 41, 80, 129 has the following block data: 1b
+[11:08:05] 40, 80, 129 has the following block data: 2L
+[11:08:30] Found no elements matching Mobility.Cargo
+[11:08:31] 42, 80, 129 has the following block data: 23810

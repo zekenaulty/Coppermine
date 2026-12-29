@@ -158,5 +158,9 @@
   "wilds_search_shutdown:0": 1,
   "wilds_search_stale_unload:0": 1,
   "workshop_tiers:0": 49,
-  "world_starts:0": 19
+  "world_starts:0": 19,
+  "crew_accounting:0": 6,
+  "expedition_preview:0": 3,
+  "masonry_choice:0": 3,
+  "courier_returns:0": 16
 }

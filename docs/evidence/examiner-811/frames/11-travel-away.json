@@ -1,0 +1,22 @@
+{
+ "action": "51b6c5764b0b",
+ "game_time_after": 110853,
+ "game_time_before": 110851,
+ "image": "11-travel-away.png",
+ "screen": {
+  "present": false
+ },
+ "step": "frame",
+ "wall": "2026-12-29T10:51:47",
+ "window": {
+  "active": true,
+  "fullscreen": false,
+  "gui_height": 340,
+  "gui_scale": 2.0,
+  "gui_width": 540,
+  "height": 680,
+  "screen_height": 680,
+  "screen_width": 1080,
+  "width": 1080
+ }
+}

@@ -1,0 +1,9 @@
+checkpoint	setting	wheat_in	tick	receiver_flour	receiver_seeds	delta_flour	delta_seeds	seed_left_inside
+01-filter	flour only	8	101370	13	0	13	0	0
+02-filter	flour only	8	102985	24	0	11	0	2
+after-clear	one ghost cleared	0	103385	24	2	0	2	0
+06-loaded	open	8	105872	38	4	14	2	0
+07-loaded	open	8	107320	51	7	13	3	0
+09-restart	restart	8	110155	63	9	12	2	0
+11-travel-done	radius 2	8	112578	75	13	12	4	0
+13-control-done	radius 0 copy	8	116526	86	13	11	0	0

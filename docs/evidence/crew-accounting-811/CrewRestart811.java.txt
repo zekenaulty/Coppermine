@@ -1,0 +1,101 @@
+package dev.zythis.coppermine;
+
+import com.mojang.logging.LogUtils;
+import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.StandardOpenOption;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.server.MinecraftServer;
+import net.minecraft.world.level.storage.LevelResource;
+import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.neoforge.event.tick.ServerTickEvent;
+import org.slf4j.Logger;
+
+/** Opt-in source for two disposable dedicated server launches. Never include in either normal source set. */
+@EventBusSubscriber(modid = "coppermine")
+public final class CrewRestart811 {
+    private static final Logger LOG = LogUtils.getLogger();
+    private static final Path ROOT = Path.of("k1-crew-811").toAbsolutePath().normalize();
+    private static final Path STEP = ROOT.resolveSibling("crew811.phase");
+    private static int ticks;
+    private static int delivered;
+    private static boolean stopping;
+    private static String step;
+    private static CrewAccountingGameTests.Crew crew;
+
+    @SubscribeEvent
+    static void sample(ServerTickEvent.Post e) {
+        var server = e.getServer();
+        if (stopping || !server.isDedicatedServer() || !Files.isRegularFile(STEP)
+            || !ROOT.equals(server.getWorldPath(LevelResource.ROOT).toAbsolutePath().normalize())) return;
+        try {
+            advance(server);
+        } catch (Exception ex) {
+            LOG.error("K1CREW FAILED", ex);
+            stop(server);
+        }
+    }
+
+    private static void advance(MinecraftServer server) throws IOException {
+        var level = server.overworld();
+        if (step == null) step = Files.readString(STEP).strip();
+        if (++ticks > 450 || server.getPlayerCount() != 0) throw new IllegalStateException("timeout or player present");
+        var spawn = level.getSharedSpawnPos();
+        var pos = new BlockPos((spawn.getX() & ~15) + 8, 270, (spawn.getZ() & ~15) + 8);
+        if (!level.hasChunkAt(pos)) return;
+        if (crew == null) {
+            if (step.equals("start")) {
+                for (int i = 0; i < 3; i++) if (!level.isEmptyBlock(pos.south(i)))
+                    throw new IllegalStateException("occupied");
+                level.setBlockAndUpdate(pos, ProjectTableContent.BLOCK.get().defaultBlockState());
+                level.setBlockAndUpdate(pos.south(), ArtisanGolemContent.BLOCK.get().defaultBlockState()
+                    .setValue(AbstractMechanicalGolemBlock.FACING, Direction.NORTH));
+                RollCrusherGameTests.motor(level, pos.south(2), Direction.NORTH, 32);
+            }
+            crew = new CrewAccountingGameTests.Crew((ProjectTableEntity) level.getBlockEntity(pos),
+                (ArtisanGolemEntity) level.getBlockEntity(pos.south()));
+            if (step.equals("start")) {
+                crew.start(2048, 0, 2048, 8);
+            } else {
+                if (!step.equals(identity())) throw new IllegalStateException("different paid job after restart");
+                crew.check("disk-restart", 2048, 2044, 2044, 2044, 4, 4, 0);
+                LOG.info("K1CREW resumed at server tick {} still owed four", ticks);
+            }
+            return;
+        }
+        if (step.equals("start")) {
+            if (ticks == 40) {
+                crew.check("disk-full", 2048, 2048, 2048, 2048, 0, 8, 0);
+                crew.takeFour();
+                crew.check("disk-removed", 2048, 2044, 2044, 2044, 0, 8, 0);
+            }
+            if (crew.paid() == 4) {
+                crew.check("disk-paid", 2048, 2044, 2044, 2044, 4, 4, 0);
+                Files.writeString(STEP, identity(), StandardOpenOption.TRUNCATE_EXISTING);
+                LOG.info("K1CREW stopping at server tick {} with {} work left", ticks, crew.worker.remainingActionWork());
+                stop(server);
+            }
+        } else if (crew.worker.batches() == 1 && ++delivered == 101) {
+            crew.check("disk-settled", 2048, 2048, 2048, 2048, 0, 4, 1);
+            if (!crew.order().status().equals("Stock satisfied")) throw new IllegalStateException("unsettled");
+            Files.writeString(STEP, "done", StandardOpenOption.TRUNCATE_EXISTING);
+            LOG.info("K1CREW PASS delivery tick {} plus 100 idle ticks", ticks - 100);
+            stop(server);
+        }
+    }
+
+    private static String identity() {
+        var job = crew.worker.stationJob();
+        if (job == null || job.orderId() != crew.order().id() || !job.recipe().equals(crew.recipe))
+            throw new IllegalStateException("missing order");
+        return crew.worker.workerId() + "/" + job.station() + "/" + job.orderId() + "/" + job.version();
+    }
+
+    private static void stop(MinecraftServer server) {
+        stopping = true;
+        server.halt(false);
+    }
+}

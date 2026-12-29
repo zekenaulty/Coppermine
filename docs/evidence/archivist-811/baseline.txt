@@ -1,0 +1,8 @@
+[16:44:46] [Server thread/INFO] [minecraft/GameTestRunner]: Running test batch 'courier_returns:0' (14 tests)...
+[16:44:47] [Server thread/ERROR] [minecraft/LogTestReporter]: lockedbarrelreturnsthewholeload failed at 4800795, -60, 7748890! barrel-lock return RETURNING source=64 cargo=0 receiver=4 drive=23878
+[16:44:47] [Server thread/ERROR] [minecraft/LogTestReporter]: replacementstationatsameportcannotinheritpaidcargo failed at 4800808, -60, 7748890! replaced-table return RETURNING source=64 cargo=0 receiver=4 drive=23878
+[16:44:48] [Server thread/ERROR] [minecraft/LogTestReporter]: namedsamplecannotspendplainstock failed at 4800782, -60, 7748890! named-sample blocked DOCKED source=64 cargo=0 receiver=4 drive=23842
+[16:44:48] [Server thread/ERROR] [minecraft/LogTestReporter]: legacycoordinatealoneneedsanexplicitrelink failed at 4800873, -60, 7748890! legacy blocked DOCKED source=64 cargo=0 receiver=4 drive=23842
+[16:44:48] [Server thread/INFO] [minecraft/GameTestServer]: ========= 14 GAME TESTS COMPLETE IN 2.125 s ======================
+[16:44:48] [Server thread/INFO] [minecraft/GameTestServer]: 4 required tests failed :(
+BUILD FAILED in 41s

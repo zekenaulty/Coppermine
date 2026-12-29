@@ -1,0 +1,5 @@
+copy	tick	family	stage	branch	commissioned	building_record_equal	plots_equal	paid_equal	trust_equal	rep_equal	line_and_drive_blocks_equal	mode	xp	mill_rpm	wheel_rpm	ghost_slots	occupied_receiver_slots
+original	99020	MILL_HOUSE	3	automatic	1	True	True	True	True	True	True	0	4145	8.0	-8.0	1	0
+mid	107747	MILL_HOUSE	3	automatic	1	True	True	True	True	True	True	0	4225	8.0	-8.0	0	2
+primary	112997	MILL_HOUSE	3	automatic	1	True	True	True	True	True	True	0	4249	8.0	-8.0	0	3
+diagnostic	116724	MILL_HOUSE	3	automatic	1	True	True	True	True	True	True	0	4249	8.0	-8.0	0	3

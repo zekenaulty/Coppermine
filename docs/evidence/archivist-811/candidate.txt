@@ -1,0 +1,73 @@
+[16:50:36] [Server thread/INFO] [minecraft/GameTestRunner]: Running test batch 'courier_quote_probe:0' (2 tests)...
+[16:50:36] [Server thread/INFO] [de.zy.co.CourierQuoteProbe/]: K1_QUOTE locked port=[Check receiver lock or loot] sending=false source=68 cargo=0 receiver=0 drive=24000
+[16:50:36] [Server thread/INFO] [de.zy.co.CourierQuoteProbe/]: K1_QUOTE viewer-key port=[0 here · Deliver on] sending=true source=68 cargo=0 receiver=0 drive=24000
+[16:50:36] [Server thread/INFO] [de.zy.co.CourierQuoteProbe/]: K1_QUOTE two-spaces port=[62 here · make room for four] sending=false source=68 cargo=0 receiver=62 drive=24000
+[16:50:37] [Server thread/INFO] [de.zy.co.CourierQuoteProbe/]: K1_QUOTE two-spaces-out port=[OUTBOUND · cargo 4 · check dock] sending=false source=64 cargo=4 receiver=62 drive=24000
+[16:50:37] [Server thread/INFO] [de.zy.co.CourierQuoteProbe/]: K1_QUOTE viewer-key-85t port=[0 here · Deliver on] sending=true source=68 cargo=0 receiver=0 drive=24000
+[16:50:37] [Server thread/INFO] [de.zy.co.CourierQuoteProbe/]: K1_QUOTE two-spaces-back port=[RETURNING · cargo 2 · check dock] sending=false source=64 cargo=2 receiver=64 drive=23878
+[16:50:37] [Server thread/INFO] [de.zy.co.CourierQuoteProbe/]: K1_QUOTE two-spaces-home port=[64 here · make room for four] sending=false source=66 cargo=0 receiver=64 drive=23842
+[16:50:37] [Server thread/INFO] [de.zy.co.CourierQuoteProbe/]: K1_QUOTE unlocked-home port=[4 here · Deliver on] sending=true source=64 cargo=0 receiver=4 drive=23842
+[16:50:37] [Server thread/INFO] [minecraft/GameTestRunner]: Running test batch 'courier_returns:0' (14 tests)...
+[16:50:37] [Server thread/INFO] [de.zy.co.CourierReturnsGameTests$Trip/]: COURIER_K1 barrel-lock start DOCKED source=68 cargo=0 receiver=0 drive=24000
+[16:50:37] [Server thread/INFO] [de.zy.co.CourierReturnsGameTests$Trip/]: COURIER_K1 replaced-table start DOCKED source=68 cargo=0 receiver=0 drive=24000
+[16:50:37] [Server thread/INFO] [de.zy.co.CourierReturnsGameTests$Trip/]: COURIER_K1 help start DOCKED source=68 cargo=0 receiver=0 drive=24000
+[16:50:38] [Server thread/INFO] [de.zy.co.CourierReturnsGameTests$Trip/]: COURIER_K1 cancel start DOCKED source=68 cargo=0 receiver=0 drive=24000
+[16:50:38] [Server thread/INFO] [de.zy.co.CourierReturnsGameTests$Trip/]: COURIER_K1 locked start DOCKED source=68 cargo=0 receiver=0 drive=24000
+[16:50:38] [Server thread/INFO] [de.zy.co.CourierReturnsGameTests$Trip/]: COURIER_K1 partial start DOCKED source=68 cargo=0 receiver=0 drive=24000
+[16:50:38] [Server thread/INFO] [de.zy.co.CourierReturnsGameTests$Trip/]: COURIER_K1 control start DOCKED source=68 cargo=0 receiver=0 drive=24000
+[16:50:38] [Server thread/INFO] [de.zy.co.CourierReturnsGameTests$Trip/]: COURIER_K1 cold start DOCKED source=68 cargo=0 receiver=0 drive=24000
+[16:50:38] [Server thread/INFO] [de.zy.co.CourierReturnsGameTests$Trip/]: COURIER_K1 full-both start DOCKED source=68 cargo=0 receiver=0 drive=24000
+[16:50:38] [Server thread/INFO] [de.zy.co.CourierReturnsGameTests$Trip/]: COURIER_K1 replaced-solid start DOCKED source=68 cargo=0 receiver=0 drive=24000
+[16:50:38] [Server thread/INFO] [de.zy.co.CourierReturnsGameTests$Trip/]: COURIER_K1 revoked start DOCKED source=68 cargo=0 receiver=0 drive=24000
+[16:50:38] [Server thread/INFO] [de.zy.co.CourierReturnsGameTests$Trip/]: COURIER_K1 barrel-lock walking OUTBOUND source=64 cargo=4 receiver=0 drive=23902
+[16:50:38] [Server thread/INFO] [de.zy.co.CourierReturnsGameTests$Trip/]: COURIER_K1 replaced-table walking OUTBOUND source=64 cargo=4 receiver=0 drive=23902
+[16:50:38] [Server thread/INFO] [de.zy.co.CourierReturnsGameTests$Trip/]: COURIER_K1 replaced-table new-station OUTBOUND source=64 cargo=4 receiver=0 drive=23902
+[16:50:38] [Server thread/INFO] [de.zy.co.CourierReturnsGameTests$Trip/]: COURIER_K1 help walking OUTBOUND source=64 cargo=4 receiver=0 drive=23902
+[16:50:38] [Server thread/INFO] [de.zy.co.CourierReturnsGameTests$Trip/]: COURIER_K1 help satisfied OUTBOUND source=64 cargo=4 receiver=4 drive=23902
+[16:50:38] [Server thread/INFO] [de.zy.co.CourierReturnsGameTests$Trip/]: COURIER_K1 cancel walking OUTBOUND source=64 cargo=4 receiver=0 drive=23902
+[16:50:38] [Server thread/INFO] [de.zy.co.CourierReturnsGameTests$Trip/]: COURIER_K1 cancel cancelled RETURNING source=64 cargo=4 receiver=0 drive=23902
+[16:50:38] [Server thread/INFO] [de.zy.co.CourierReturnsGameTests$Trip/]: COURIER_K1 locked walking OUTBOUND source=64 cargo=4 receiver=0 drive=23902
+[16:50:38] [Server thread/INFO] [de.zy.co.CourierReturnsGameTests$Trip/]: COURIER_K1 barrel-lock return RETURNING source=64 cargo=4 receiver=0 drive=23900
+[16:50:38] [Server thread/INFO] [de.zy.co.CourierReturnsGameTests$Trip/]: COURIER_K1 replaced-table return RETURNING source=64 cargo=4 receiver=0 drive=23900
+[16:50:38] [Server thread/INFO] [de.zy.co.CourierReturnsGameTests$Trip/]: COURIER_K1 locked return RETURNING source=64 cargo=4 receiver=0 drive=23900
+[16:50:38] [Server thread/INFO] [de.zy.co.CourierReturnsGameTests$Trip/]: COURIER_K1 replaced-table home DOCKED source=68 cargo=0 receiver=0 drive=23890
+[16:50:38] [Server thread/INFO] [de.zy.co.CourierReturnsGameTests$Trip/]: COURIER_K1 barrel-lock home DOCKED source=68 cargo=0 receiver=0 drive=23888
+[16:50:38] [Server thread/INFO] [de.zy.co.CourierReturnsGameTests$Trip/]: COURIER_K1 locked home DOCKED source=68 cargo=0 receiver=0 drive=23888
+[16:50:38] [Server thread/INFO] [de.zy.co.CourierReturnsGameTests$Trip/]: COURIER_K1 help return RETURNING source=64 cargo=0 receiver=8 drive=23878
+[16:50:38] [Server thread/INFO] [de.zy.co.CourierReturnsGameTests$Trip/]: COURIER_K1 partial walking OUTBOUND source=64 cargo=4 receiver=0 drive=23902
+[16:50:38] [Server thread/INFO] [de.zy.co.CourierReturnsGameTests$Trip/]: COURIER_K1 control walking OUTBOUND source=64 cargo=4 receiver=0 drive=23902
+[16:50:38] [Server thread/INFO] [de.zy.co.CourierReturnsGameTests$Trip/]: COURIER_K1 control restored OUTBOUND source=64 cargo=4 receiver=0 drive=23902
+[16:50:38] [Server thread/INFO] [de.zy.co.CourierReturnsGameTests$Trip/]: COURIER_K1 cold walking OUTBOUND source=64 cargo=4 receiver=0 drive=23902
+[16:50:38] [Server thread/INFO] [de.zy.co.CourierReturnsGameTests$Trip/]: COURIER_K1 cold restored OUTBOUND source=64 cargo=4 receiver=0 drive=23902
+[16:50:38] [Server thread/INFO] [de.zy.co.CourierReturnsGameTests$Trip/]: COURIER_K1 full-both walking OUTBOUND source=64 cargo=4 receiver=0 drive=23902
+[16:50:38] [Server thread/INFO] [de.zy.co.CourierReturnsGameTests$Trip/]: COURIER_K1 replaced-solid walking OUTBOUND source=64 cargo=4 receiver=0 drive=23902
+[16:50:38] [Server thread/INFO] [de.zy.co.CourierReturnsGameTests$Trip/]: COURIER_K1 revoked walking OUTBOUND source=64 cargo=4 receiver=0 drive=23902
+[16:50:38] [Server thread/INFO] [de.zy.co.CourierReturnsGameTests$Trip/]: COURIER_K1 cold return RETURNING source=64 cargo=4 receiver=0 drive=23900
+[16:50:38] [Server thread/INFO] [de.zy.co.CourierReturnsGameTests$Trip/]: COURIER_K1 replaced-solid return RETURNING source=64 cargo=4 receiver=0 drive=23900
+[16:50:38] [Server thread/INFO] [de.zy.co.CourierReturnsGameTests$Trip/]: COURIER_K1 revoked return RETURNING source=64 cargo=4 receiver=0 drive=23900
+[16:50:38] [Server thread/INFO] [de.zy.co.CourierReturnsGameTests$Trip/]: COURIER_K1 replaced-solid home DOCKED source=68 cargo=0 receiver=0 drive=23888
+[16:50:38] [Server thread/INFO] [de.zy.co.CourierReturnsGameTests$Trip/]: COURIER_K1 revoked home DOCKED source=68 cargo=0 receiver=0 drive=23888
+[16:50:38] [Server thread/INFO] [de.zy.co.CourierReturnsGameTests$Trip/]: COURIER_K1 help home DOCKED source=64 cargo=0 receiver=8 drive=23842
+[16:50:38] [Server thread/INFO] [de.zy.co.CourierReturnsGameTests$Trip/]: COURIER_K1 partial return RETURNING source=64 cargo=2 receiver=64 drive=23878
+[16:50:38] [Server thread/INFO] [de.zy.co.CourierReturnsGameTests$Trip/]: COURIER_K1 partial restored RETURNING source=64 cargo=2 receiver=64 drive=23878
+[16:50:38] [Server thread/INFO] [de.zy.co.CourierReturnsGameTests$Trip/]: COURIER_K1 control return RETURNING source=64 cargo=0 receiver=4 drive=23878
+[16:50:38] [Server thread/INFO] [de.zy.co.CourierReturnsGameTests$Trip/]: COURIER_K1 full-both return RETURNING source=256 cargo=4 receiver=256 drive=23878
+[16:50:38] [Server thread/INFO] [de.zy.co.CourierReturnsGameTests$Trip/]: COURIER_K1 named-sample blocked DOCKED source=68 cargo=0 receiver=0 drive=24000
+[16:50:38] [Server thread/INFO] [de.zy.co.CourierReturnsGameTests$Trip/]: COURIER_K1 legacy blocked DOCKED source=68 cargo=0 receiver=0 drive=24000
+[16:50:38] [Server thread/INFO] [de.zy.co.CourierReturnsGameTests$Trip/]: COURIER_K1 full-before blocked DOCKED source=68 cargo=0 receiver=256 drive=24000
+[16:50:38] [Server thread/INFO] [de.zy.co.CourierReturnsGameTests$Trip/]: COURIER_K1 partial home DOCKED source=66 cargo=0 receiver=64 drive=23842
+[16:50:38] [Server thread/INFO] [de.zy.co.CourierReturnsGameTests$Trip/]: COURIER_K1 full-before walking OUTBOUND source=64 cargo=4 receiver=252 drive=24000
+[16:50:38] [Server thread/INFO] [de.zy.co.CourierReturnsGameTests$Trip/]: COURIER_K1 cancel settled DOCKED source=68 cargo=0 receiver=0 drive=23892
+[16:50:39] [Server thread/INFO] [de.zy.co.CourierReturnsGameTests$Trip/]: COURIER_K1 full-both held RETURNING source=256 cargo=4 receiver=256 drive=23752
+[16:50:39] [Server thread/INFO] [de.zy.co.CourierReturnsGameTests$Trip/]: COURIER_K1 full-both home DOCKED source=256 cargo=0 receiver=256 drive=23750
+[16:50:39] [Server thread/INFO] [de.zy.co.CourierReturnsGameTests$Trip/]: COURIER_K1 legacy return RETURNING source=64 cargo=0 receiver=4 drive=23878
+[16:50:39] [Server thread/INFO] [de.zy.co.CourierReturnsGameTests$Trip/]: COURIER_K1 cold settled DOCKED source=68 cargo=0 receiver=0 drive=23888
+[16:50:39] [Server thread/INFO] [de.zy.co.CourierReturnsGameTests$Trip/]: COURIER_K1 legacy home DOCKED source=64 cargo=0 receiver=4 drive=23842
+[16:50:39] [Server thread/INFO] [de.zy.co.CourierReturnsGameTests$Trip/]: COURIER_K1 named-sample return RETURNING source=64 cargo=0 receiver=4 drive=23878
+[16:50:39] [Server thread/INFO] [de.zy.co.CourierReturnsGameTests$Trip/]: COURIER_K1 full-before return RETURNING source=64 cargo=0 receiver=256 drive=23878
+[16:50:39] [Server thread/INFO] [de.zy.co.CourierReturnsGameTests$Trip/]: COURIER_K1 control settled DOCKED source=64 cargo=0 receiver=4 drive=23842
+[16:50:39] [Server thread/INFO] [de.zy.co.CourierReturnsGameTests$Trip/]: COURIER_K1 named-sample home DOCKED source=64 cargo=0 receiver=4 drive=23842
+[16:50:39] [Server thread/INFO] [de.zy.co.CourierReturnsGameTests$Trip/]: COURIER_K1 full-before home DOCKED source=64 cargo=0 receiver=256 drive=23842
+[16:50:39] [Server thread/INFO] [minecraft/GameTestServer]: ========= 16 GAME TESTS COMPLETE IN 3.054 s ======================
+[16:50:39] [Server thread/INFO] [minecraft/GameTestServer]: All 16 required tests passed :)
+BUILD SUCCESSFUL in 1m 3s
