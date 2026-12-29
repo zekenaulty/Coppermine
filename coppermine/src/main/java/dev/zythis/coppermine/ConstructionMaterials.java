@@ -7,6 +7,8 @@ import static net.minecraft.world.item.Items.*;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.function.Predicate;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -21,7 +23,8 @@ final class ConstructionMaterials {
         return stack.is(item) && stack.isComponentsPatchEmpty();
     }
 
-    static String supply(ServerPlayer player, ArtisanGolemEntity worker, GolemWorkstation ws, Site site, Item target) {
+    static String supply(ServerPlayer player, ArtisanGolemEntity worker, GolemWorkstation ws, Site site, Item target,
+                         Predicate<Item> finished) {
         var level = player.serverLevel();
         var table = ws.drawer(level);
         var stock = new HashMap<Item, Long>();
@@ -46,11 +49,13 @@ final class ConstructionMaterials {
         }
         // A paid lease remains visible if its worker unloads. Never enqueue a competing final batch.
         boolean fire = stock.getOrDefault(STONE, 0L) < need;
-        if (ProductionSettings.pending(ws, level, new ItemStack(target)) > 0
-                || fire && ProductionSettings.pending(ws, level, stone) > 0) return "waiting for paid stock";
+        for (var lease : ws.activeWorkerLeases())
+            for (var item : lease.pending().keySet())
+                if (finished.test(BuiltInRegistries.ITEM.get(item))) return "waiting for paid stock";
+        if (fire && ProductionSettings.pending(ws, level, stone) > 0) return "waiting for paid Stone";
         for (var order : table.coordinator().orders(ws)) {
             if (order.paused() || order.keepStock() && order.stock() >= order.quantity()) continue;
-            if (order.target().is(target) || fire && order.target().is(STONE)) {
+            if (finished.test(order.target().getItem()) || fire && order.target().is(STONE)) {
                 var crew = table.coordinator().crew(ws).stream().filter(w -> w != worker).toList();
                 var partner = table.coordinator().fitness(level, order.recipe(), ws, crew, 0);
                 return "existing order for " + order.target().getHoverName().getString() + " · "
@@ -83,10 +88,10 @@ final class ConstructionMaterials {
                 return "supply Stone · no cobblestone firing recipe";
             routes.put(STONE, new Route(smelt.id(), Map.of(COBBLESTONE, 1), 1, smelt.value().getCookingTime(), 0, ""));
             burn = k.furnaceData(0);
-            boolean fuel = !k.getItem(1).isEmpty();
+            boolean fuel = k.isCharge(k.getItem(1));
             boolean busy = !k.getItem(0).isEmpty() || !k.getItem(2).isEmpty();
             for (int i = 0; i < k.capacity(); i++) {
-                fuel |= !k.getItem(baySlot(FUEL, i)).isEmpty();
+                fuel |= k.isCharge(k.getItem(baySlot(FUEL, i)));
                 busy |= !k.getItem(baySlot(INTAKE, i)).isEmpty();
             }
             if (busy) {
@@ -95,6 +100,7 @@ final class ConstructionMaterials {
                 return "waiting for the kiln · " + k.furnaceData(2) + "/" + k.furnaceData(3);
             }
             if (k.space(OUTPUT, stone) < shortage) return "clear kiln output";
+            if (!fuel && k.space(FUEL, new ItemStack(COAL)) == 0) return "clear kiln fuel bay";
             if (fuel) burn = Math.max(burn, ticks);
         }
 

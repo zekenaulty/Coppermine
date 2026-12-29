@@ -2,12 +2,15 @@ package dev.zythis.coppermine;
 
 import java.util.ArrayList;
 import java.util.Comparator;
+import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
+import java.util.Map;
 import java.util.UUID;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.tags.BlockTags;
@@ -102,7 +105,7 @@ record ConstructionJob(UUID owner, UUID copy, UUID assignment, BlockPos station,
         if (level.captureBlockSnapshots) return "Construction · waiting for placement";
         var ticket = plot.getCompound(Blueprints.PAPER);
         var cells = Blueprints.cells(player, plot);
-        if (cells.isEmpty() || ticket.getBoolean(MillUpgrade.KEY)) return "Construction · finish this conversion by hand";
+        if (cells.isEmpty()) return "Construction · check the plan at the site";
         var missing = new ArrayList<ConstructionPlan.Cell>();
         var covered = new HashSet<Long>();
         for (var cell : cells) {
@@ -127,44 +130,75 @@ record ConstructionJob(UUID owner, UUID copy, UUID assignment, BlockPos station,
         missing.sort(Comparator.comparingInt((ConstructionPlan.Cell c) -> c.offset().getY())
                 .thenComparingInt(c -> c.symbol() == 0 || c.symbol() == 'T' ? 0 : 1));
         var table = ws.drawer(level);
-        var stock = table.spendableGroups().stream().map(java.util.Map.Entry::getKey)
-                .filter(ItemStack::isComponentsPatchEmpty).toList();
+        // A survey may have 4,096 cells. Index exact materials once, and filter the shelf only
+        // once per kind of flexible fitting, never once per cell.
+        var stock = new java.util.LinkedHashMap<Item, ItemStack>();
+        for (var group : table.spendableGroups()) {
+            var sample = group.getKey();
+            if (sample.isComponentsPatchEmpty() && safe(sample.getItem())) stock.put(sample.getItem(), sample);
+        }
+        var fittings = new HashMap<Character, List<ItemStack>>();
         String progress = "Construction · " + missing.size() + " left · ";
-        Item make = null;
+        ConstructionPlan.Cell demand = null;
         for (var cell : missing) {
             var pos = ground.offset(cell.offset());
-            for (var stack : stock) {
-                if (!allowed(cell, stack.getItem())) continue;
+            for (var stack : candidates(cell, stock, fittings)) {
                 var context = context(player, pos, stack);
                 var state = ((BlockItem)stack.getItem()).getBlock().getStateForPlacement(context);
                 if (state == null || !state.canSurvive(level, pos) || !context.getClickedPos().equals(pos)
-                        || cell.symbol() == 0 && !VillageSchematics.matches(state, cell.sample(), cell.properties())) continue;
+                        || cell.symbol() == 0 && !cell.alternatives().contains(state.getBlock())
+                        && !VillageSchematics.matches(state, cell.sample(), cell.properties())) continue;
                 if (!Blueprints.access(player, pos) || !current(plot) || !level.isEmptyBlock(pos))
                     return progress + "check access at " + pos.toShortString();
                 boolean placed = place(player, table, cell, pos, stack, context);
                 if (placed && missing.size() == 1) Blueprints.refresh(player, plot);
+                if (placed) progress = "Construction · " + (missing.size() - 1) + " left · ";
                 return progress + (placed ? "placed " : "cannot place ") + stack.getHoverName().getString()
                         + " at " + pos.toShortString();
             }
-            if (make == null && allowed(cell, Items.STONE_BRICKS)) make = Items.STONE_BRICKS;
-            if (make == null && allowed(cell, Items.STONE)) make = Items.STONE;
+            if (demand == null && (allowed(cell, Items.STONE_BRICKS) || allowed(cell, Items.STONE))) demand = cell;
         }
-        if (make != null) {
-            var site = new ConstructionSupply.Site(owner, copy, level.dimension().location(), ground, Blueprints.facing(plot));
-            return progress + ConstructionMaterials.supply(player, worker, ws, site, make);
+        if (demand != null) {
+            var id = ticket.hasUUID("BuildingId") ? ticket.getUUID("BuildingId") : copy;
+            var site = new ConstructionSupply.Site(owner, id, level.dimension().location(), ground, Blueprints.facing(plot));
+            var target = allowed(demand, Items.STONE_BRICKS) ? Items.STONE_BRICKS : Items.STONE;
+            var requested = demand;
+            return progress + ConstructionMaterials.supply(player, worker, ws, site, target, item -> allowed(requested, item));
         }
         var first = missing.getFirst();
         return progress + "supply or fit " + first.label(level.dimensionType().ultraWarm())
                 + " at " + ground.offset(first.offset()).toShortString();
     }
 
+    private List<ItemStack> candidates(ConstructionPlan.Cell cell, Map<Item, ItemStack> stock,
+                                       Map<Character, List<ItemStack>> fittings) {
+        if (cell.symbol() != 0 && cell.alternatives().isEmpty())
+            return fittings.computeIfAbsent(cell.symbol(), key -> stock.values().stream()
+                    .filter(stack -> allowed(cell, stack.getItem())).toList());
+        var exact = stock.get(cell.sample().getBlock().asItem());
+        if (cell.alternatives().isEmpty()) return exact == null ? List.of() : List.of(exact);
+        var choices = new ArrayList<ItemStack>();
+        if (exact != null) choices.add(exact);
+        for (var alternative : cell.alternatives()) {
+            var stack = stock.get(alternative.asItem());
+            if (stack != null) choices.add(stack);
+        }
+        return choices;
+    }
+
     // No machinery, multi-block items, block entities, drainage, replacement or automatic excavation.
+    private static boolean safe(Item item) {
+        if (!(item instanceof BlockItem bi) || bi.getClass() != BlockItem.class
+                || !BuiltInRegistries.ITEM.getKey(item).getNamespace().equals("minecraft")) return false;
+        var type = bi.getBlock().getClass();
+        return type == Block.class || type == FenceBlock.class || type == WallBlock.class
+                || type == LanternBlock.class || type == SlabBlock.class;
+    }
+
     private boolean allowed(ConstructionPlan.Cell cell, Item item) {
-        if (!(item instanceof BlockItem bi) || bi.getClass() != BlockItem.class) return false;
-        var block = bi.getBlock();
-        var type = block.getClass();
-        if (type != Block.class && type != FenceBlock.class && type != WallBlock.class
-                && type != LanternBlock.class && type != SlabBlock.class) return false;
+        if (!safe(item)) return false;
+        var block = ((BlockItem)item).getBlock();
+        if (cell.alternatives().contains(block)) return true;
         var state = block.defaultBlockState();
         return switch (cell.symbol()) {
             case 'F' -> block == Blocks.STONE_BRICKS || !masonry && (state.is(BlockTags.PLANKS)

@@ -292,4 +292,39 @@ public final class ConstructionGolemGameTests {
             s.finish(h);
         });
     }
+
+    @GameTest(template = "works_lot", batch = BATCH, timeoutTicks = 125)
+    public static void recoveredWorkshopAtIdenticalLotNeedsFreshAssignmentEvenOnSameCopy(GameTestHelper h) {
+        var level = h.getLevel();
+        var p = VillageBoardGameTests.viewer(level, "MillBuilder");
+        var ground = h.absolutePos(new BlockPos(14, 3, 8));
+        p.setPos(ground.getX() + .5, ground.getY() + 1, ground.getZ() - 1.5);
+        var s = station(h, p, ground);
+        var ticket = new CompoundTag();
+        ticket.putString("Design", "mill_house");
+        var sheet = Blueprints.print(p, ticket, "Mill", false);
+        Copperline.child(VillageCommissions.ledger(p), Blueprints.ISSUED).put(ticket.getUUID("Copy").toString(), ticket);
+        level.setBlockAndUpdate(ground, Blocks.OAK_PLANKS.defaultBlockState());
+        h.assertTrue(Blueprints.place(p, sheet, ground, Direction.SOUTH), "could not place personal mill");
+        var id = ticket.getUUID("BuildingId");
+        put(s.table, "minecraft:stone", 4);
+        p.setItemInHand(net.minecraft.world.InteractionHand.OFF_HAND, new ItemStack(BRICK));
+        s.worker.assignConstruction(p);
+        h.startSequence().thenWaitUntil(() -> h.assertTrue(s.worker.pendingUnits(new ItemStack(STONE_BRICKS)) == 4,
+                "never paid " + s.worker.status())).thenExecute(() -> {
+            h.assertTrue(Blueprints.recover(p) == 1 && Blueprints.place(p, Blueprints.find(p, ticket), ground, Direction.SOUTH),
+                    "could not recover and re-anchor with a batch in flight");
+            var next = s.plot().getCompound(Blueprints.PAPER);
+            h.assertTrue(next.getUUID("BuildingId").equals(id) && next.getUUID("Copy").equals(ticket.getUUID("Copy")),
+                    "recovery changed the lot or sheet identity");
+        }).thenIdle(30).thenExecute(() -> {
+            h.assertTrue(s.count(STONE_BRICKS) == 4 && s.worker.batches() == 1 && !s.worker.hasPersonalOrder()
+                    && level.isEmptyBlock(ground.west()), "old assignment inherited after re-anchoring");
+            s.worker.assignConstruction(p);
+        }).thenIdle(55).thenExecute(() -> {
+            h.assertTrue(s.worker.hasPersonalOrder() && s.count(STONE_BRICKS) == 0 && s.worker.batches() == 1
+                    && level.getBlockState(ground.west()).is(Blocks.STONE_BRICKS), "fresh assignment failed");
+            s.finish(h);
+        });
+    }
 }

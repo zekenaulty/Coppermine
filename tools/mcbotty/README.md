@@ -143,6 +143,8 @@ Read the selected file's opening instructions for arguments and initial state. T
 
 ### Other scenarios
 
+- `scenarios/construction_golem.py` (#781) starts with a fresh marked flat server, seed 781, Normal industry, and the English Survival client Mason781 at 1280×720 and GUI 2. Use `--phase build` to accept the footpath, anchor, assign a single Artisan and withdraw spare coal before shutdown. Restart the server with the same jar and use `--phase resume`. Check the missing fuel frame, 40 site cells, three batches and a single inspection reward. This uses staged stock and a creative motor. It does not test resource acquisition or another player's claim.
+
 - [scenarios/refinery_hall.py](scenarios/refinery_hall.py) (#673) measures one and four compact refineries on a 64 RPM shaft. Use a fresh disposable flat world with seed 673 and a Normal Survival client. Measures staged work and conduit supply separately.
 - [scenarios/tank_admission.py](scenarios/tank_admission.py) (#692) compares a new and a previously fitted 375 mB tank. Join a fresh flat 692 loopback fixture alone in Survival, GUI 2. Inspect the cursor and Shift-click notices. Commands supply both items. [Receipts](../../docs/evidence/tank-admission-692/README.md) cover separate pickup and migration checks.
 

@@ -602,9 +602,9 @@ public final class ArtisanGolemEntity extends AbstractMechanicalGolemEntity {
             construction = null;
             Copperline.say(player, "Construction stopped. Paid work stays in the workshop.");
         } else {
-            if (beltMounted() || mobility.away() || committed || stationJob() != null || hasPersonalOrder()
+            if (beltMounted() || mobility.away() || mobility.enabled() || committed || stationJob() != null || hasPersonalOrder()
                     || !preparing().isEmpty()) {
-                Copperline.say(player, "Use an idle, placed Artisan with no other order.");
+                Copperline.say(player, "Use an idle, placed Artisan with mobility off and no other order.");
                 return;
             }
             construction = ConstructionJob.assign(player, this, resolveWorkstation());
@@ -655,7 +655,8 @@ public final class ArtisanGolemEntity extends AbstractMechanicalGolemEntity {
             practicing(committedDiscipline);
             remaining=Math.max(0,remaining-workSpeed(rpm,committedDiscipline));setChanged();setActiveBlockState(true);
             if(remaining>0){
-                state=committedDiscipline==GolemSkills.Discipline.TOOLMAKING&&!products.isEmpty()
+                state=construction!=null?"Construction · crafting Stone Bricks":
+                    committedDiscipline==GolemSkills.Discipline.TOOLMAKING&&!products.isEmpty()
                     ?"Repairing "+products.getFirst().getHoverName().getString()
                     :"Working · "+mode.label()+(lastBatch>1?" · "+lastBatch+" at once":"");
                 return;
