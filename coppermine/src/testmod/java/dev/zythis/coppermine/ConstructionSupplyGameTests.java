@@ -184,6 +184,12 @@ public final class ConstructionSupplyGameTests {
         var recovered = quote(List.of(read(h, b, plan)), stock, Map.of(), coal());
         h.assertTrue(recovered.unused().equals(Map.of(OAK_PLANKS, 1L))
                 && recovered.ready().equals(Map.of(new Order(b, STONE_BRICKS), 2L)), "Recovery held a reservation");
+        // Both floors prefer brick. Only the first permits the spare plank.
+        var floors = List.of(new Assignment(a, List.of(List.of(STONE_BRICKS, OAK_PLANKS)), Map.of()),
+                new Assignment(b, List.of(List.of(STONE_BRICKS, SMOOTH_STONE)), Map.of()));
+        var swap = quote(floors, Map.of(STONE_BRICKS, 1L, OAK_PLANKS, 1L), Map.of(), coal());
+        h.assertTrue(swap.ready().equals(Map.of(new Order(a, OAK_PLANKS), 1L, new Order(b, STONE_BRICKS), 1L))
+                && swap.blocked().isEmpty() && swap.forecast().isEmpty(), "A flexible choice stranded finished stock");
         h.succeed();
     }
 

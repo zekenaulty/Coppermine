@@ -93,10 +93,12 @@ final class ConstructionSupply {
         ordered.sort(Comparator.comparingInt(d -> d.choices.size()));
         var ready = new LinkedHashMap<Order, Long>();
         var waiting = new LinkedHashMap<Order, Long>();
+        var stockMatch = new StockMatch(book);
         for (var demand : ordered) {
-            long left = allocate(demand, needs.get(demand), book.free, ready);
-            needs.put(demand, allocate(demand, left, book.future, waiting));
+            long wanted = needs.get(demand);
+            needs.put(demand, wanted - stockMatch.match(demand, wanted, new HashSet<>(), 0));
         }
+        stockMatch.apply(book, ready, waiting);
 
         var forecast = new ArrayList<Step>();
         Optional<Step> next = Optional.empty();
@@ -134,6 +136,57 @@ final class ConstructionSupply {
 
         return new Plan(Map.copyOf(ready), Map.copyOf(waiting), List.copyOf(forecast), List.copyOf(blocked),
                 Map.copyOf(book.free), Map.copyOf(book.future), next);
+    }
+
+    /** Move an earlier flexible allocation to a spare alternative before starting production.
+     * Match groups by quantity, so even a large floor takes one transfer per edge, not one per cell. */
+    private static final class StockMatch {
+        final Map<Item, Map<Demand, Long>> held = new LinkedHashMap<>();
+        final Balance spare;
+
+        StockMatch(Balance stock) {
+            spare = new Balance(stock);
+        }
+
+        long match(Demand demand, long wanted, Set<Item> seen, int depth) {
+            long left = wanted;
+            for (var pool : List.of(spare.free, spare.future)) {
+                for (var item : demand.choices) {
+                    if (seen.contains(item)) continue;
+                    long n = take(pool, item, left);
+                    if (n > 0) held.computeIfAbsent(item, i -> new LinkedHashMap<>()).merge(demand, n, Long::sum);
+                    left -= n;
+                    if (left == 0) return wanted;
+                }
+            }
+            if (depth < WorkshopPlanner.MAX_DEPTH) {
+                for (var item : demand.choices) {
+                    var owners = held.get(item);
+                    if (owners == null || !seen.add(item)) continue;
+                    long moved = 0;
+                    for (var entry : owners.entrySet()) {
+                        if (entry.getValue() == 0 || entry.getKey().equals(demand)) continue;
+                        long n = match(entry.getKey(), Math.min(left, entry.getValue()), seen, depth + 1);
+                        entry.setValue(entry.getValue() - n);
+                        moved += n;
+                        left -= n;
+                        if (left == 0) break;
+                    }
+                    if (moved > 0) owners.merge(demand, moved, Long::sum);
+                    if (left == 0) break;
+                }
+            }
+            return wanted - left;
+        }
+
+        void apply(Balance book, Map<Order, Long> ready, Map<Order, Long> waiting) {
+            held.forEach((item, owners) -> owners.forEach((demand, count) -> {
+                var order = new Order(demand.site, item);
+                long now = take(book.free, item, count);
+                if (now > 0) ready.merge(order, now, Long::sum);
+                if (now < count) waiting.merge(order, take(book.future, item, count - now), Long::sum);
+            }));
+        }
     }
 
     private static long allocate(Demand demand, long left, Map<Item, Long> pool, Map<Order, Long> into) {
