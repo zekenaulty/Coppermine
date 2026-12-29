@@ -69,6 +69,7 @@ public final class ArtisanGolemEntity extends AbstractMechanicalGolemEntity {
     private boolean recipePinned, automaticResolved;
     private Collection<RecipeHolder<?>> automaticCatalog;
     private final List<ItemStack> products=new ArrayList<>();
+    private ConstructionJob construction;
     private boolean committed;
     private GolemSkills.Discipline committedDiscipline=GolemSkills.Discipline.CRAFTING;
     private long committedExperience;
@@ -105,7 +106,7 @@ public final class ArtisanGolemEntity extends AbstractMechanicalGolemEntity {
     public Mode mode(){return mode;}
     public ItemStack target(){return target.copy();}
     @Override protected boolean dispatchPaid(){return committed;}
-    @Override protected boolean hasPersonalOrder(){return !target.isEmpty()||mode==Mode.TOOLING;}
+    @Override protected boolean hasPersonalOrder(){return construction!=null||!target.isEmpty()||mode==Mode.TOOLING;}
     @Override String dispatchProcessBlocker(ProcessingRecipe<?,?> r,GolemWorkstation ws){
         if(!r.getRequiredHeat().testBlazeBurner(heatLevel(ws)))return "Needs "+r.getRequiredHeat().getSerializedName()+" heat";
         var buckets=bucketsFor(r.getFluidIngredients());
@@ -208,7 +209,7 @@ public final class ArtisanGolemEntity extends AbstractMechanicalGolemEntity {
     }
     public void cycle(int delta){var list=recipes();if(list.isEmpty())return;clearIngredientPreparation();int i=Math.max(0,list.indexOf(selected()));chosen=list.get(Math.floorMod(i+delta,list.size()));recipePinned=true;setChanged();sendData();}
     public void nextMode(){clearIngredientPreparation();recipePinned=true;mode=Mode.values()[(mode.ordinal()+1)%Mode.values().length];chosen=selected();setChanged();sendData();}
-    public boolean editable(ServerPlayer p){return !isRemoved()&&p.containerMenu instanceof ArtisanGolemMenu m&&m.golem()==this&&(beltMounted()?dockValid(p):p.canInteractWithBlock(worldPosition,0)&&IntegrationContent.mayModify(p,worldPosition,net.minecraft.world.InteractionHand.MAIN_HAND));}
+    public boolean editable(ServerPlayer p){return construction==null&&!isRemoved()&&p.containerMenu instanceof ArtisanGolemMenu m&&m.golem()==this&&(beltMounted()?dockValid(p):p.canInteractWithBlock(worldPosition,0)&&IntegrationContent.mayModify(p,worldPosition,net.minecraft.world.InteractionHand.MAIN_HAND));}
 
     // ---------------- abilities ----------------
     private static final Set<String> TYPES=Set.of("mixing","pressing","compacting","item_application","deploying","cutting");
@@ -574,23 +575,89 @@ public final class ArtisanGolemEntity extends AbstractMechanicalGolemEntity {
         if(executionMode(sl)==Mode.ASSEMBLY){var h=SequencedAssemblyHelper.findById(sl,id);return h==null?List.of():List.of(SequencedAssemblyHelper.rollResultPool(h.value(),sl.random));}
         var p=WorkshopPlanner.producer(sl,id);return p==null?List.of():p.roll(sl);
     }
+    // The assigned Artisan is reserved from shared dispatch. Run its one paid craft here, with
+    // the normal powered work, pending lease, save, delivery and learning paths below.
+    void startMasonry(GolemWorkstation ws, WorkshopPlanner.Producer recipe) {
+        products.add(recipe.outputs().getFirst().copy());
+        lastBatch = 1;
+        committedDiscipline = GolemSkills.Discipline.CRAFTING;
+        committedExperience = 1;
+        total = remaining = recipe.work();
+        committed = true;
+        paidFor(recipe.id());
+        beginStockCharge(ws, true);
+        practicing(committedDiscipline);
+        state = "Construction · making stone bricks";
+        setChanged();
+        sendData();
+        setActiveBlockState(true);
+    }
+
+    void assignConstruction(ServerPlayer player) {
+        if (construction != null) {
+            if (!construction.owner().equals(player.getUUID())) {
+                Copperline.say(player, "Another builder has assigned this Artisan.");
+                return;
+            }
+            construction.cancel(player);
+            construction = null;
+            Copperline.say(player, "Construction stopped. Paid work stays in the workshop.");
+        } else {
+            if (beltMounted() || mobility.away() || mobility.enabled() || committed || stationJob() != null || hasPersonalOrder()
+                    || !preparing().isEmpty()) {
+                Copperline.say(player, "Use an idle, placed Artisan with mobility off and no other order.");
+                return;
+            }
+            construction = ConstructionJob.assign(player, this, resolveWorkstation());
+            if (construction == null) return;
+            commission(player);
+        }
+        setChanged();
+        sendData();
+    }
+
+    private void build(ServerLevel level, GolemWorkstation ws) {
+        if (level.getGameTime() % 10 != 0) return;
+        var player = level.getPlayerByUUID(construction.owner());
+        if (!(player instanceof ServerPlayer owner)) {
+            idle("Construction · waiting for builder");
+            return;
+        }
+        var message = construction.advance(owner, this, ws);
+        if (message == null) {
+            construction = null;
+            setChanged();
+            idle("Construction ended");
+            return;
+        }
+        if (!committed) idle(message);
+        if (level.getGameTime() % 40 == 0) owner.displayClientMessage(Component.literal(message), true);
+    }
+
     @Override public void tick(){
         super.tick();if(level==null||level.isClientSide||isRemoved())return;
         if(mobility.away())return;
         if(level.getGameTime()%10==0)sendData();
         var ws=resolveWorkstation();
+        if (construction != null && level.getGameTime() % 10 == 0
+                && level.getPlayerByUUID(construction.owner()) instanceof ServerPlayer owner
+                && !construction.current(Blueprints.active(VillageCommissions.ledger(owner)))) {
+            construction = null;
+            setChanged();
+        }
         checkStationDispatch(ws);
         if(ws==null){idle(lastLeaseState==GolemWorkstation.LeaseResult.OCCUPIED?"Workshop already claimed":"Place a Project Table or Advanced Refinery in front");return;}
         if(isPausedByRedstone()){idle("Paused by redstone");return;}
         float rpm=Math.abs(workRpm());if(rpm==0||isOverStressed()){idle(isOverStressed()?"Dock overstressed · reduce load or add power":"Connect a working shaft");return;}
         var sl=(ServerLevel)level;
         var mode=executionMode(sl);
-        upkeep(ws);
+        if(construction==null)upkeep(ws);
         if(committed){
             practicing(committedDiscipline);
             remaining=Math.max(0,remaining-workSpeed(rpm,committedDiscipline));setChanged();setActiveBlockState(true);
             if(remaining>0){
-                state=committedDiscipline==GolemSkills.Discipline.TOOLMAKING&&!products.isEmpty()
+                state=construction!=null?"Construction · crafting Stone Bricks":
+                    committedDiscipline==GolemSkills.Discipline.TOOLMAKING&&!products.isEmpty()
                     ?"Repairing "+products.getFirst().getHoverName().getString()
                     :"Working · "+mode.label()+(lastBatch>1?" · "+lastBatch+" at once":"");
                 return;
@@ -601,6 +668,7 @@ public final class ArtisanGolemEntity extends AbstractMechanicalGolemEntity {
             finishLearning(sl);
             finishStationBatch(ws,products);products.clear();committed=false;publishPaid(ws);batches++;state="Batch deposited";setActiveBlockState(false);setChanged();sendData();return;
         }
+        if(construction!=null){build(sl,ws);return;}
         if(mode==Mode.TOOLING){
             var table=ws.drawer(level);
             if(!toolmaking(ws)){idle("Fit a Toolmaking Module to the workstation");return;}
@@ -696,6 +764,16 @@ public final class ArtisanGolemEntity extends AbstractMechanicalGolemEntity {
     @Override public SequencedAssemblyHelper.StepKind currentStepKind(){return mode==Mode.ASSEMBLY?SequencedAssemblyHelper.StepKind.DEPLOYING:SequencedAssemblyHelper.StepKind.PRESSING;}
     @Override public ItemStack activeWorkpiece(){return committed?target.copy():ItemStack.EMPTY;}
     @Override public int completedSteps(){return (int)(batches%8);}
+
+    // The site authority belongs to this installation, never the portable cargo.
+    @Override protected void write(CompoundTag tag, HolderLookup.Provider registries, boolean clientPacket) {
+        super.write(tag, registries, clientPacket);
+        if (!clientPacket && construction != null) tag.put("ConstructionJob", construction.save());
+    }
+    @Override protected void read(CompoundTag tag, HolderLookup.Provider registries, boolean clientPacket) {
+        super.read(tag, registries, clientPacket);
+        if (!clientPacket) construction = ConstructionJob.read(tag.getCompound("ConstructionJob"));
+    }
 
     // ---------------- saving and packing ----------------
     @Override protected boolean hasPackedCargo(){return !target.isEmpty()||committed||!tank.isEmpty()||batches>0||!fittedTool().isEmpty()||!buffer.isFactoryDefault()||mode!=Mode.PROCESS;}

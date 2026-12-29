@@ -125,7 +125,7 @@ Filter the notices by tier, kind and status. Scroll the list, and the chosen not
 Hold the sheet and look at the near corner. Face into the plot and rotate until the footprint fits. Use it on the ground block itself. That block sets Y zero even after you dig it out. The plan stays put as you change tools, leave, or rejoin. Stay within 40 blocks of your contact (48 for industry) or on their village island. All cells must be loaded and within your building access.
 
 - **Blue** shows missing blocks. **Gold** marks replacements. **Red** marks obstructed passages. Small surface squares indicate work below ground. Aim at the column to see the height and accepted materials.
-- Dig and build by hand. Correct cells disappear. An unfinished plan can be moved by crouch-using an empty hand on a block within two blocks of the corner, or choosing **Recover** at the noticeboard. You get the same sheet back. Your construction stays put.
+- Dig by hand. Build directly or [assign a powered Artisan](construction-supply.md) by using plain paper on it. Correct cells disappear. An unfinished plan can be moved by crouch-using an empty hand on a block within two blocks of the corner, or choosing **Recover** at the noticeboard. You get the same sheet back. Your construction stays put.
 - A complete structure uses up its blueprint. Return to the resident and choose **Inspect and claim**, or use **Inspect** at the board within reach of your contact. Specialist jobs still require their production and delivery checks. Disturbing the structure before inspection brings the repair guide back. **Cancel job** requires two clicks and grants no design.
 
 ### Personal blueprints

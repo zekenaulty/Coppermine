@@ -278,6 +278,7 @@ public final class BuilderSkill {
     }
 
     private static void placed(BlockEvent.EntityPlaceEvent e){
+        if(ConstructionJob.automatic(e.getBlockSnapshot()))return;
         if(!(e.getEntity() instanceof ServerPlayer p)||p instanceof FakePlayer||p.isCreative()||p.isSpectator())return;
         var state=e.getPlacedBlock();
         int v=stablePlacement(state);
