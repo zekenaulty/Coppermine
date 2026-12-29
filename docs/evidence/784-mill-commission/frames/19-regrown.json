@@ -1,0 +1,22 @@
+{
+ "action": "ddf8cd8543b9",
+ "game_time_after": 27713,
+ "game_time_before": 27710,
+ "image": "19-regrown.png",
+ "screen": {
+  "present": false
+ },
+ "step": "frame",
+ "wall": "2026-12-29T03:53:32",
+ "window": {
+  "active": true,
+  "fullscreen": false,
+  "gui_height": 340,
+  "gui_scale": 2.0,
+  "gui_width": 540,
+  "height": 680,
+  "screen_height": 680,
+  "screen_width": 1080,
+  "width": 1080
+ }
+}
