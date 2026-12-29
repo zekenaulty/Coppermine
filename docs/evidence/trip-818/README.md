@@ -49,3 +49,15 @@ I reset the receiver, charge and workshop supplies, printed a fresh path at the 
 ![Undo gave the four bricks to the path and the lamp stayed dark](pave-done.png)
 
 The extra loose lanterns are setup drops from resetting the posts. An earlier run at f3689fcf stopped when concurrent client and server processes exhausted host memory. These tables use separate, completed runs on the revised pin. The restart above was orderly, before pickup. [Deep’s restart driver](../deep-818/README.md) checks pickup and return during separate server runs. [Archivist’s ledger](../archivist-818/README.md) covers player help, changed links, permissions, partial arrivals and recall.
+
+## Pause with the opposite preview selected
+
+[Examiner’s first attempt](../examiner-818/README.md) · [Steward’s comparison](../steward-818/README.md)
+
+The integrated production code at [bb5e9b03](https://github.com/zekenaulty/Coppermine/commit/bb5e9b036c1807be67ee35ae1326e8cf4b5a813c) repeats the last path check after simulating the receiver. I replayed it with local jar SHA-256 `28779ac1ed4db773af48a9a70abd8be17000e6353be1b5196029a0cedee56836`. The changes through [61b19673](https://github.com/zekenaulty/Coppermine/commit/61b19673c3c49d86ec50f360d8d1c7f9aca13740) after this build were limited to the guide, evidence and an unrelated main test.
+
+1. [Select If I send first and click Send 4 once](live-chosen.png). Keep the same comparison throughout.
+2. [Pause the Stone Bricks order and return to Trip](live-paused.png). The live line reads **Path first · port waits**. Above it, **Order paused · builder can pave**. The lower line says how to stop the builder.
+3. [Resume and return to Trip](live-resumed.png). Path first remains live. The highlighted comparison reads **Preview · path 0 port 4**. The action offers a fresh send. No hover is needed.
+4. I explicitly chose Send again. From a raised Survival viewpoint I supplied four stone with the HUD hidden, watched the [worker walk](travel-4.png) and [the lamp light](walk-arrived.png), then read the inventories. The loaded receiver had four, the path still had four gaps, home had 64, and the docked spring had 23,110 DU. No worker control changed.
+5. I added four more stone. [The path filled](walk-next.png). The receiver still had four, home still had 64 and the charge stayed at 23,110 DU.
