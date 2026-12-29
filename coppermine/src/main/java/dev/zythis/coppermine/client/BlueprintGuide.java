@@ -97,7 +97,8 @@ public final class BlueprintGuide {
                 }
                 if (cell.matches(mc.level, pos)) continue;
                 var state = mc.level.getBlockState(pos);
-                boolean swap = upgrade && WaterMillPlan.starterCrank(lot, pos, state);
+                boolean swap = upgrade && current.getInt("Target") <= 2
+                    && WaterMillPlan.starterCrank(lot, pos, state, current.getString("Design"));
                 boolean blocked = upgrade && !state.isAir() && !swap;
                 work.add(new Work(cell, pos, upgrade ? swap : !state.isAir() && !state.canBeReplaced(), blocked));
             }
@@ -105,7 +106,7 @@ public final class BlueprintGuide {
         if (upgrade && work.isEmpty()) {
             hint = unloaded ? "Move closer to check the rest of the mill"
                 : current.getInt("Layer") >= 0 ? "Layer clear · Use the book to change layers"
-                : "Mill wheat on water power · Check with book";
+                : "Structure ready · Check production with book";
             return true;
         }
         if (work.isEmpty() && anchored()) return false;
@@ -193,7 +194,7 @@ public final class BlueprintGuide {
             + (anchored() ? work.size() + " left" : "Use to anchor") + "  ·  Y " + corner.getY();
         if (current.getBoolean("MillUpgrade")) {
             int layer = current.getInt("Layer");
-            line = "Water mill  ·  " + (layer < 0 ? "All layers" : "Layer " + layer + " at Y " + (corner.getY() + layer))
+            line = plan.title() + "  ·  " + (layer < 0 ? "All layers" : "Layer " + layer + " at Y " + (corner.getY() + layer))
                 + "  ·  " + work.size() + " left";
         } else if (lot != null) line += "  ·  Violet 9×9 ↑" + lot.height();
         int middle = g.guiWidth() / 2;

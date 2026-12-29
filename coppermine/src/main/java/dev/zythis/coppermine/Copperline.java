@@ -248,7 +248,7 @@ public class Copperline {
         var block=l.getBlockState(at);
         // The Omni-Tool is also a wrench: it inspects only a station or kiln proper, so other barrels and furnaces still turn.
         boolean omni=OmniTool.usable(s);
-        return (s.is(Items.BOOK) && com.simibubi.create.AllBlocks.MILLSTONE.has(block))
+        return (s.is(Items.BOOK) && MillUpgrade.machine(block))
             || (s.is(IntegrationContent.TRANSIT_NODE.get())&&StationEndpoint.isBlock(block))
             || (inspector(s) && (HydraulicCommission.target(block)
             || block.is(Blocks.FURNACE) && (!omni || l instanceof ServerLevel sl && kilnShape(sl,at) || l.isClientSide && l.getBlockState(at.below()).is(Blocks.HOPPER))
@@ -275,7 +275,7 @@ public class Copperline {
         ServerLevel l=p.serverLevel();
         if (!l.hasChunkAt(at) || !canUse(p,at,hand)) {say(p,"You cannot work on that block here.");return;}
         ItemStack s=p.getItemInHand(hand);
-        if (s.is(Items.BOOK) && com.simibubi.create.AllBlocks.MILLSTONE.has(l.getBlockState(at))) {
+        if (s.is(Items.BOOK) && MillUpgrade.machine(l.getBlockState(at))) {
             MillUpgrade.open(p, at);
             return;
         }

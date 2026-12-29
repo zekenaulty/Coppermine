@@ -200,20 +200,25 @@ final class VillageCommissions {
 
         CompoundTag workshop(UUID id) { return workshops.getCompound(id.toString()); }
 
-        /** A mill's coupling stays put when its power source changes. Never guess between copies. */
-        CompoundTag millAt(BlockPos stone) {
-            long drive = stone.below().asLong();
+        /** Inspect the original machine only. The saved crank position stays fixed through every tier. */
+        CompoundTag workshopAt(BlockPos machine, VillageBlueprint family) {
             CompoundTag found = null;
             for (var key : workshops.getAllKeys()) {
                 var record = workshops.getCompound(key);
-                if (!VillageBlueprint.MILL_HOUSE.name().equals(record.getString("Family"))
-                        || !record.contains("Drive", net.minecraft.nbt.Tag.TAG_LONG) || record.getLong("Drive") != drive) continue;
-                if (found != null || !record.hasUUID("BuildingId") || !key.equals(record.getUUID("BuildingId").toString()))
+                if (!family.name().equals(record.getString("Family")) || !record.contains("Ground", 4)) continue;
+                var facing = net.minecraft.core.Direction.byName(record.getString("Facing"));
+                if (facing == null || !facing.getAxis().isHorizontal()) continue;
+                var lot = WorkshopLot.of(family, BlockPos.of(record.getLong("Ground")), facing);
+                if (!WorkshopPlan.anchor(lot, family).equals(machine)) continue;
+                if (found != null || !record.hasUUID("BuildingId") || !key.equals(record.getUUID("BuildingId").toString())
+                        || !record.contains("Drive", 4) || record.getLong("Drive") != lot.drive(family).asLong())
                     return new CompoundTag();
                 found = record;
             }
             return found == null ? new CompoundTag() : found;
         }
+
+        CompoundTag millAt(BlockPos stone) { return workshopAt(stone, VillageBlueprint.MILL_HOUSE); }
 
         void establish(UUID id, CompoundTag data) {
             if (workshops.contains(id.toString())) return;
@@ -229,7 +234,7 @@ final class VillageCommissions {
         boolean overlapsOther(Set<Long> positions, UUID id, WorkshopLot lot) {
             var selected = id == null ? null : workshop(id);
             if (selected != null && (lot == null || !selected.hasUUID("BuildingId") || !id.equals(selected.getUUID("BuildingId"))
-                    || !VillageBlueprint.MILL_HOUSE.name().equals(selected.getString("Family"))
+                    || ConstructionPlan.works(selected.getString("Family")) == null
                     || selected.getLong("Ground") != lot.ground().asLong()
                     || !selected.getString("Facing").equals(lot.forward().getName()))) return true;
             for (var key : workshops.getAllKeys())
@@ -243,17 +248,18 @@ final class VillageCommissions {
                     var cells = plots.getLongArray(key);
                     if (java.util.Arrays.stream(cells).noneMatch(positions::contains)) continue;
                     if (selected == null || skipped || !village.equals(selected.getString("Village"))
-                            || !paidMillPlot(town, key, cells, selected, lot)) return true;
+                            || !paidWorkshopPlot(town, key, cells, selected, lot)) return true;
                     skipped = true;
                 }
             }
             return false;
         }
 
-        private static boolean paidMillPlot(CompoundTag town, String key, long[] cells, CompoundTag mill, WorkshopLot lot) {
+        private static boolean paidWorkshopPlot(CompoundTag town, String key, long[] cells, CompoundTag mill, WorkshopLot lot) {
             // Older saves predate Commissioned. Identity and the exact inspection footprint still have to match.
             if (!mill.hasUUID("Builder") || mill.contains("Commissioned") && !mill.getBoolean("Commissioned")) return false;
-            var plan = VillageBlueprint.MILL_HOUSE;
+            var plan = ConstructionPlan.works(mill.getString("Family"));
+            if (plan == null || !plan.workshop()) return false;
             String name = mill.getUUID("Builder") + "/" + plan.name();
             if (!key.equals(name)) {
                 int split = key.indexOf('/');
