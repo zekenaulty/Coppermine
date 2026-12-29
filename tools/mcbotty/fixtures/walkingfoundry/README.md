@@ -2,6 +2,7 @@
 
 - [Inert deck (#719)](#inert-deck-719) moves just blocks.
 - [One copper sheet (#613)](press.md) adds a single fixed glow frame that travels with the deck. The old controls cannot drive a press job.
+- [Powered bend and interrupted saves (#613)](powered.md) drives the same deck from a Create gantry. A private GameTest checks the bend and both save orders at handoff.
 
 ## Inert deck (#719)
 

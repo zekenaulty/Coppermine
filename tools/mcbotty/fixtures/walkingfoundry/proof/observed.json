@@ -1,0 +1,267 @@
+{
+  "jar_sha256": "3c6bb43b5d1c6689ab2b602db99fee614cd1f85628eefbc84f25104233fea080",
+  "checks": [
+    {
+      "stage": "bend",
+      "pose": 4,
+      "receipt_pose": 4,
+      "phase": "PRESSED",
+      "rpm": -128,
+      "deck": "77334a3cc524bc184a66aa29a7b06b4ee02bebe36741b4889c2a9029579857ed",
+      "ids": "507ac4a750f68c021601558916bcf84d1e88f4bb94f50f6f20ec63dba67c793e",
+      "holders": {
+        "Feed": null,
+        "Straight": null,
+        "Bent": "minecraft:emerald",
+        "Carrier": "create:copper_sheet"
+      },
+      "totals": {
+        "minecraft:copper_ingot": 0,
+        "create:copper_sheet": 1,
+        "minecraft:emerald": 1
+      },
+      "chunks": {
+        "region": 1690,
+        "entities": 2
+      },
+      "players": 1,
+      "trace": [
+        "45 Deck 0/16 | 30 blocks | 0 steps | held: stopped | bend | READY | presses 0 deliveries 0 | 10, 101, 7 | 1 minecraft:copper_ingot / 0 minecraft:air / 0 minecraft:air / 0 minecraft:air",
+        "46 Deck 0/16 | 30 blocks | 0 steps | driving | bend | READY | presses 0 deliveries 0 | 10, 101, 7 | 1 minecraft:copper_ingot / 0 minecraft:air / 0 minecraft:air / 0 minecraft:air",
+        "53 Deck 0/16 | 30 blocks | 0 steps | driving | bend | INGOT | presses 0 deliveries 0 | 10, 101, 7 | 0 minecraft:air / 1 minecraft:copper_ingot / 0 minecraft:air / 0 minecraft:air",
+        "61 Deck 1/16 | 30 blocks | 1 steps | driving | bend | INGOT | presses 0 deliveries 0 | 11, 101, 8 | 0 minecraft:air / 1 minecraft:copper_ingot / 0 minecraft:air / 0 minecraft:air",
+        "73 Deck 1/16 | 30 blocks | 1 steps | held: motor absent | bend | INGOT | presses 0 deliveries 0 | 11, 101, 8 | 0 minecraft:air / 1 minecraft:copper_ingot / 0 minecraft:air / 1 minecraft:emerald",
+        "84 Deck 1/16 | 30 blocks | 1 steps | driving | bend | INGOT | presses 0 deliveries 0 | 11, 101, 8 | 0 minecraft:air / 1 minecraft:copper_ingot / 0 minecraft:air / 1 minecraft:emerald",
+        "87 Deck 2/16 | 30 blocks | 2 steps | driving | bend | INGOT | presses 0 deliveries 0 | 12, 101, 9 | 0 minecraft:air / 1 minecraft:copper_ingot / 0 minecraft:air / 1 minecraft:emerald",
+        "91 Deck 2/16 | 30 blocks | 2 steps | driving | bend | DOWN | presses 1 deliveries 0 | 12, 101, 9 | 0 minecraft:air / 1 create:copper_sheet / 0 minecraft:air / 1 minecraft:emerald",
+        "95 Deck 2/16 | 30 blocks | 2 steps | driving | bend | PRESSED | presses 1 deliveries 0 | 12, 101, 9 | 0 minecraft:air / 1 create:copper_sheet / 0 minecraft:air / 1 minecraft:emerald",
+        "99 Deck 3/16 | 30 blocks | 3 steps | driving | bend | PRESSED | presses 1 deliveries 0 | 14, 101, 9 | 0 minecraft:air / 1 create:copper_sheet / 0 minecraft:air / 1 minecraft:emerald",
+        "103 Deck 4/16 | 30 blocks | 4 steps | driving | bend | PRESSED | presses 1 deliveries 0 | 16, 101, 9 | 0 minecraft:air / 1 create:copper_sheet / 0 minecraft:air / 1 minecraft:emerald"
+      ]
+    },
+    {
+      "stage": "lag",
+      "pose": 4,
+      "receipt_pose": 3,
+      "phase": "PRESSED",
+      "rpm": -128,
+      "deck": "77334a3cc524bc184a66aa29a7b06b4ee02bebe36741b4889c2a9029579857ed",
+      "ids": "507ac4a750f68c021601558916bcf84d1e88f4bb94f50f6f20ec63dba67c793e",
+      "holders": {
+        "Feed": null,
+        "Straight": null,
+        "Bent": "minecraft:emerald",
+        "Carrier": "create:copper_sheet"
+      },
+      "totals": {
+        "minecraft:copper_ingot": 0,
+        "create:copper_sheet": 1,
+        "minecraft:emerald": 1
+      },
+      "chunks": {
+        "region": 2474,
+        "entities": 2
+      },
+      "players": 1,
+      "trace": [
+        "30 Deck 3/16 | 30 blocks | 3 steps | held: stopped | bend | PRESSED | presses 1 deliveries 0 | 16, 101, 9 | 0 minecraft:air / 1 create:copper_sheet / 0 minecraft:air / 1 minecraft:emerald",
+        "refused broken tray path"
+      ]
+    },
+    {
+      "stage": "wait",
+      "pose": 12,
+      "receipt_pose": 12,
+      "phase": "PRESSED",
+      "rpm": -128,
+      "deck": "77334a3cc524bc184a66aa29a7b06b4ee02bebe36741b4889c2a9029579857ed",
+      "ids": "507ac4a750f68c021601558916bcf84d1e88f4bb94f50f6f20ec63dba67c793e",
+      "holders": {
+        "Feed": null,
+        "Straight": null,
+        "Bent": "minecraft:emerald",
+        "Carrier": "create:copper_sheet"
+      },
+      "totals": {
+        "minecraft:copper_ingot": 0,
+        "create:copper_sheet": 1,
+        "minecraft:emerald": 1
+      },
+      "chunks": {
+        "region": 2504,
+        "entities": 2
+      },
+      "players": 1,
+      "trace": [
+        "30 Deck 4/16 | 30 blocks | 4 steps | held: stopped | bend | PRESSED | presses 1 deliveries 0 | 16, 101, 9 | 0 minecraft:air / 1 create:copper_sheet / 0 minecraft:air / 1 minecraft:emerald",
+        "31 Deck 4/16 | 30 blocks | 4 steps | driving | bend | PRESSED | presses 1 deliveries 0 | 16, 101, 9 | 0 minecraft:air / 1 create:copper_sheet / 0 minecraft:air / 1 minecraft:emerald",
+        "34 Deck 5/16 | 30 blocks | 5 steps | driving | bend | PRESSED | presses 1 deliveries 0 | 17, 101, 10 | 0 minecraft:air / 1 create:copper_sheet / 0 minecraft:air / 1 minecraft:emerald",
+        "38 Deck 6/16 | 30 blocks | 6 steps | driving | bend | PRESSED | presses 1 deliveries 0 | 18, 101, 11 | 0 minecraft:air / 1 create:copper_sheet / 0 minecraft:air / 1 minecraft:emerald",
+        "42 Deck 7/16 | 30 blocks | 7 steps | driving | bend | PRESSED | presses 1 deliveries 0 | 19, 101, 11 | 0 minecraft:air / 1 create:copper_sheet / 0 minecraft:air / 1 minecraft:emerald",
+        "46 Deck 8/16 | 30 blocks | 8 steps | driving | bend | PRESSED | presses 1 deliveries 0 | 20, 101, 11 | 0 minecraft:air / 1 create:copper_sheet / 0 minecraft:air / 1 minecraft:emerald",
+        "50 Deck 9/16 | 30 blocks | 9 steps | driving | bend | PRESSED | presses 1 deliveries 0 | 21, 101, 11 | 0 minecraft:air / 1 create:copper_sheet / 0 minecraft:air / 1 minecraft:emerald",
+        "54 Deck 10/16 | 30 blocks | 10 steps | driving | bend | PRESSED | presses 1 deliveries 0 | 22, 101, 11 | 0 minecraft:air / 1 create:copper_sheet / 0 minecraft:air / 1 minecraft:emerald",
+        "58 Deck 11/16 | 30 blocks | 11 steps | driving | bend | PRESSED | presses 1 deliveries 0 | 23, 101, 11 | 0 minecraft:air / 1 create:copper_sheet / 0 minecraft:air / 1 minecraft:emerald",
+        "62 Deck 12/16 | 30 blocks | 12 steps | driving | bend | PRESSED | presses 1 deliveries 0 | 24, 101, 11 | 0 minecraft:air / 1 create:copper_sheet / 0 minecraft:air / 1 minecraft:emerald",
+        "66 Deck 12/16 | 30 blocks | 12 steps | held: receiver full | bend | PRESSED | presses 1 deliveries 0 | 24, 101, 11 | 0 minecraft:air / 1 create:copper_sheet / 0 minecraft:air / 1 minecraft:emerald",
+        "refused receiver full"
+      ]
+    },
+    {
+      "stage": "land",
+      "pose": 12,
+      "receipt_pose": 12,
+      "phase": "DELIVERED",
+      "rpm": -128,
+      "deck": "77334a3cc524bc184a66aa29a7b06b4ee02bebe36741b4889c2a9029579857ed",
+      "ids": "507ac4a750f68c021601558916bcf84d1e88f4bb94f50f6f20ec63dba67c793e",
+      "holders": {
+        "Feed": null,
+        "Straight": null,
+        "Bent": "create:copper_sheet",
+        "Carrier": null
+      },
+      "totals": {
+        "minecraft:copper_ingot": 0,
+        "create:copper_sheet": 1,
+        "minecraft:emerald": 0
+      },
+      "chunks": {
+        "region": 3289,
+        "entities": 2
+      },
+      "players": 1,
+      "trace": [
+        "30 Deck 12/16 | 30 blocks | 12 steps | held: stopped | bend | PRESSED | presses 1 deliveries 0 | 24, 101, 11 | 0 minecraft:air / 1 create:copper_sheet / 0 minecraft:air / 1 minecraft:emerald",
+        "refused receiver full",
+        "38 Deck 12/16 | 30 blocks | 12 steps | held: replaced tray | bend | PRESSED | presses 1 deliveries 0 | 24, 101, 11 | 0 minecraft:air / 1 create:copper_sheet / 0 minecraft:air / 0 minecraft:air",
+        "refused replaced tray",
+        "39 Deck 12/16 | 30 blocks | 12 steps | driving | bend | PRESSED | presses 1 deliveries 0 | 24, 101, 11 | 0 minecraft:air / 1 create:copper_sheet / 0 minecraft:air / 0 minecraft:air",
+        "42 Deck 12/16 | 30 blocks | 12 steps | driving | bend | DELIVERED | presses 1 deliveries 1 | 24, 101, 11 | 0 minecraft:air / 0 minecraft:air / 0 minecraft:air / 1 create:copper_sheet"
+      ]
+    },
+    {
+      "stage": "split",
+      "pose": 12,
+      "receipt_pose": 12,
+      "phase": "DELIVERED",
+      "rpm": -128,
+      "deck": "77334a3cc524bc184a66aa29a7b06b4ee02bebe36741b4889c2a9029579857ed",
+      "ids": "507ac4a750f68c021601558916bcf84d1e88f4bb94f50f6f20ec63dba67c793e",
+      "holders": {
+        "Feed": null,
+        "Straight": null,
+        "Bent": "minecraft:emerald",
+        "Carrier": "create:copper_sheet"
+      },
+      "totals": {
+        "minecraft:copper_ingot": 0,
+        "create:copper_sheet": 1,
+        "minecraft:emerald": 1
+      },
+      "chunks": {
+        "region": 3234,
+        "entities": 2
+      },
+      "players": 1,
+      "trace": [
+        "30 Deck 12/16 | 30 blocks | 12 steps | held: stopped | bend | DELIVERED | presses 1 deliveries 1 | 24, 101, 11 | 0 minecraft:air / 1 create:copper_sheet / 0 minecraft:air / 1 minecraft:emerald",
+        "refused wrong workpiece",
+        "refused wrong workpiece"
+      ]
+    },
+    {
+      "stage": "stale",
+      "pose": 12,
+      "receipt_pose": 12,
+      "phase": "PRESSED",
+      "rpm": -128,
+      "deck": "77334a3cc524bc184a66aa29a7b06b4ee02bebe36741b4889c2a9029579857ed",
+      "ids": "507ac4a750f68c021601558916bcf84d1e88f4bb94f50f6f20ec63dba67c793e",
+      "holders": {
+        "Feed": null,
+        "Straight": null,
+        "Bent": "create:copper_sheet",
+        "Carrier": null
+      },
+      "totals": {
+        "minecraft:copper_ingot": 0,
+        "create:copper_sheet": 1,
+        "minecraft:emerald": 0
+      },
+      "chunks": {
+        "region": 4073,
+        "entities": 2
+      },
+      "players": 1,
+      "trace": [
+        "30 Deck 12/16 | 30 blocks | 12 steps | held: stopped | bend | PRESSED | presses 1 deliveries 0 | 24, 101, 11 | 0 minecraft:air / 0 minecraft:air / 0 minecraft:air / 1 create:copper_sheet",
+        "refused wrong workpiece",
+        "refused wrong workpiece"
+      ]
+    },
+    {
+      "stage": "away",
+      "pose": 16,
+      "receipt_pose": 16,
+      "phase": "DELIVERED",
+      "rpm": -128,
+      "deck": "77334a3cc524bc184a66aa29a7b06b4ee02bebe36741b4889c2a9029579857ed",
+      "ids": "507ac4a750f68c021601558916bcf84d1e88f4bb94f50f6f20ec63dba67c793e",
+      "holders": {
+        "Feed": null,
+        "Straight": null,
+        "Bent": "create:copper_sheet",
+        "Carrier": null
+      },
+      "totals": {
+        "minecraft:copper_ingot": 0,
+        "create:copper_sheet": 1,
+        "minecraft:emerald": 0
+      },
+      "chunks": {
+        "region": 4045,
+        "entities": 2
+      },
+      "players": 1,
+      "trace": [
+        "30 Deck 12/16 | 30 blocks | 12 steps | held: stopped | bend | DELIVERED | presses 1 deliveries 1 | 24, 101, 11 | 0 minecraft:air / 0 minecraft:air / 0 minecraft:air / 1 create:copper_sheet",
+        "31 Deck 12/16 | 30 blocks | 12 steps | driving | bend | DELIVERED | presses 1 deliveries 1 | 24, 101, 11 | 0 minecraft:air / 0 minecraft:air / 0 minecraft:air / 1 create:copper_sheet",
+        "34 Deck 13/16 | 30 blocks | 13 steps | driving | bend | DELIVERED | presses 1 deliveries 1 | 25, 101, 11 | 0 minecraft:air / 0 minecraft:air / 0 minecraft:air / 1 create:copper_sheet",
+        "38 Deck 14/16 | 30 blocks | 14 steps | driving | bend | DELIVERED | presses 1 deliveries 1 | 26, 101, 11 | 0 minecraft:air / 0 minecraft:air / 0 minecraft:air / 1 create:copper_sheet",
+        "42 Deck 15/16 | 30 blocks | 15 steps | driving | bend | DELIVERED | presses 1 deliveries 1 | 27, 101, 11 | 0 minecraft:air / 0 minecraft:air / 0 minecraft:air / 1 create:copper_sheet",
+        "46 Deck 16/16 | 30 blocks | 16 steps | held: delivery complete | bend | DELIVERED | presses 1 deliveries 1 | 28, 101, 11 | 0 minecraft:air / 0 minecraft:air / 0 minecraft:air / 1 create:copper_sheet",
+        "refused delivery complete"
+      ]
+    },
+    {
+      "stage": "retry",
+      "pose": 16,
+      "receipt_pose": 16,
+      "phase": "DELIVERED",
+      "rpm": -128,
+      "deck": "77334a3cc524bc184a66aa29a7b06b4ee02bebe36741b4889c2a9029579857ed",
+      "ids": "507ac4a750f68c021601558916bcf84d1e88f4bb94f50f6f20ec63dba67c793e",
+      "holders": {
+        "Feed": null,
+        "Straight": null,
+        "Bent": "create:copper_sheet",
+        "Carrier": null
+      },
+      "totals": {
+        "minecraft:copper_ingot": 0,
+        "create:copper_sheet": 1,
+        "minecraft:emerald": 0
+      },
+      "chunks": {
+        "region": 4829,
+        "entities": 2
+      },
+      "players": 1,
+      "trace": [
+        "30 Deck 16/16 | 30 blocks | 16 steps | held: stopped | bend | DELIVERED | presses 1 deliveries 1 | 28, 101, 11 | 0 minecraft:air / 0 minecraft:air / 0 minecraft:air / 1 create:copper_sheet",
+        "refused delivery complete"
+      ]
+    }
+  ]
+}
