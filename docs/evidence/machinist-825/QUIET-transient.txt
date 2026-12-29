@@ -1,0 +1,30 @@
+Running test batch 'departure_825:0' (1 tests)...
+QUIET tick=125 dt=-1 ms=377 outside template: [472566, 79731] level=- resident=- block=false entity=false forced=false
+QUIET tick=125 dt=-1 ms=578 LOAD #1
+QUIET tick=219 dt=0 ms=33 choose Trip onHand=64 paid=0 free=0 prefer=true path=4 pavers left · assigned port=0 here · Deliver off reason=Add 4 free stone
+QUIET tick=219 dt=0 ms=53 funded level=31 resident=ENTITY_TICKING block=true entity=true forced=false Stock[raw=8, home=64, floor=64, free=0, pending=0, cargo=0, there=0, cells=...., prefer=true, phase=DOCKED, charge=24000]
+QUIET tick=219 dt=0 ms=54 source level=31 resident=ENTITY_TICKING block=true entity=true forced=false Stock[raw=8, home=64, floor=64, free=0, pending=0, cargo=0, there=0, cells=...., prefer=true, phase=DOCKED, charge=24000] work/1000=0
+QUIET tick=219 dt=0 ms=56 stock Stock[raw=8, home=64, floor=64, free=0, pending=0, cargo=0, there=0, cells=...., prefer=true, phase=DOCKED, charge=24000] work/1000=0
+QUIET tick=220 dt=1 ms=69 stock Stock[raw=4, home=64, floor=64, free=0, pending=4, cargo=0, there=0, cells=...., prefer=true, phase=DOCKED, charge=24000] work/1000=0
+QUIET tick=220 dt=1 ms=71 at-cut Trip onHand=64 paid=4 free=0 prefer=true path=4 pavers left · assigned port=0 here · Deliver off reason=Paid · if plain stock arrives
+QUIET tick=220 dt=1 ms=72 cut level=31 resident=ENTITY_TICKING block=true entity=true forced=false Stock[raw=4, home=64, floor=64, free=0, pending=4, cargo=0, there=0, cells=...., prefer=true, phase=DOCKED, charge=24000] work/1000=0
+QUIET tick=220 dt=1 ms=72 away distance=645
+QUIET tick=291 dt=72 ms=1023 UNLOAD #1
+QUIET tick=620 dt=401 ms=1580 away-end level=- resident=- block=false entity=false forced=false null
+QUIET tick=620 dt=401 ms=1662 LOAD #2
+QUIET tick=620 dt=401 ms=1664 return-move level=33 resident=FULL block=false entity=false forced=false Stock[raw=4, home=64, floor=64, free=0, pending=4, cargo=0, there=0, cells=...., prefer=true, phase=DOCKED, charge=24000] work/1000=0
+QUIET tick=620 dt=401 ms=1665 source level=33 resident=FULL block=false entity=false forced=false Stock[raw=4, home=64, floor=64, free=0, pending=4, cargo=0, there=0, cells=...., prefer=true, phase=DOCKED, charge=24000] work/1000=0
+QUIET tick=620 dt=401 ms=1666 first-map level=33 resident=FULL block=false entity=false forced=false Stock[raw=4, home=64, floor=64, free=0, pending=4, cargo=0, there=0, cells=...., prefer=true, phase=DOCKED, charge=24000] work/1000=0
+QUIET tick=620 dt=401 ms=1666 rebound newTable=true status=Construction · 4 left · waiting for paid stock
+QUIET tick=622 dt=403 ms=1702 UNLOAD #2
+QUIET tick=622 dt=403 ms=1706 source level=45 resident=- block=false entity=false forced=false null
+QUIET tick=623 dt=404 ms=1789 source level=31 resident=- block=false entity=false forced=false null
+QUIET tick=626 dt=407 ms=1879 LOAD #3
+QUIET tick=627 dt=408 ms=1881 source level=31 resident=ENTITY_TICKING block=false entity=false forced=false Stock[raw=4, home=64, floor=64, free=0, pending=4, cargo=0, there=0, cells=...., prefer=true, phase=DOCKED, charge=24000] work/1000=0
+QUIET tick=648 dt=429 ms=1912 source level=31 resident=ENTITY_TICKING block=true entity=false forced=false Stock[raw=4, home=64, floor=64, free=0, pending=4, cargo=0, there=0, cells=...., prefer=true, phase=DOCKED, charge=24000] work/1000=0
+QUIET tick=677 dt=458 ms=1976 source level=31 resident=ENTITY_TICKING block=true entity=true forced=false Stock[raw=4, home=64, floor=64, free=0, pending=4, cargo=0, there=0, cells=...., prefer=true, phase=DOCKED, charge=24000] work/1000=0
+QUIET tick=677 dt=458 ms=1977 first-both-ticking Stock[raw=4, home=64, floor=64, free=0, pending=4, cargo=0, there=0, cells=...., prefer=true, phase=DOCKED, charge=24000] work/1000=0
+departurebeforepickup failed at 7560419, -60, 1275704! open Trip
+1 required tests failed :(
+QUIET tick=677 dt=458 ms=3993 UNLOAD #3
+BUILD FAILED in 1m
