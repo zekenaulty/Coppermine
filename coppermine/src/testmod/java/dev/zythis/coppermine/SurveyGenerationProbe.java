@@ -76,10 +76,11 @@ public final class SurveyGenerationProbe {
         var placement=(RandomSpreadStructurePlacement)set.placement();
         var state=level.getChunkSource().getGeneratorState();
         var sites=new ArrayList<ExplorationSites.Site>();
-        for(int z=-8;z<=8;z++)for(int x=-8;x<=8;x++){
+        int radius=type==ExplorationSites.Type.VILLAGE?32:8;
+        for(int z=-radius;z<=radius;z++)for(int x=-radius;x<=radius;x++){
             var pos=placement.getPotentialStructureChunk(state.getLevelSeed(),x*placement.spacing(),z*placement.spacing());
             var site=structure.describe(environment,level.getSeed(),pos);
-            if(site!=null&&site.type()==type&&site.size()==size && ExplorationSites.spaced(environment,level.getSeed(),pos,placement))sites.add(site);
+            if(site!=null&&site.type()==type&&site.size()==size && VillageSpacing.allowsSurvey(structure,site,level.getSeed(),pos,placement,CopperlineConfig.villageGapChunks()))sites.add(site);
         }
         var site=sites.stream().min(Comparator.comparingDouble(s->s.center().distSqr(BlockPos.ZERO))).orElseThrow();
         var point=site.center();var cp=new ChunkPos(point);

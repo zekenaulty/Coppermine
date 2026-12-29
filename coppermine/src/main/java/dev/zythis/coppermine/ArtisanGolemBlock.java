@@ -27,6 +27,11 @@ public final class ArtisanGolemBlock extends AbstractMechanicalGolemBlock implem
         if(l.isClientSide)return ItemInteractionResult.SUCCESS;
         if(!(p instanceof ServerPlayer sp)||!IntegrationContent.mayModify(sp,pos,hand))return ItemInteractionResult.FAIL;
         var e=getBlockEntity(l,pos);if(e==null)return ItemInteractionResult.FAIL;
+        if(hand==InteractionHand.MAIN_HAND && s.is(net.minecraft.world.item.Items.PAPER) && s.isComponentsPatchEmpty()){
+            if(!sp.canInteractWithBlock(pos,0))return ItemInteractionResult.FAIL;
+            e.assignConstruction(sp);
+            return ItemInteractionResult.CONSUME;
+        }
         if(FluidUtil.interactWithFluidHandler(p,hand,e.tank))return ItemInteractionResult.CONSUME;
         // Use an axe or saw on it to fit it, when the tool slot is free.
         if(ArtisanGolemEntity.isTool(s)&&e.fittedTool().isEmpty()){

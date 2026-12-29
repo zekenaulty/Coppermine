@@ -36,10 +36,10 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 @PrefixGameTestTemplate(false)
 public final class VillageBoardGameTests {
     /** A bell, a noticeboard beside it and a player standing on the plot floor, facing south. */
-    private record Village(ServerPlayer player, BlockPos floor, BlockPos board) {}
+    record Village(ServerPlayer player, BlockPos floor, BlockPos board) {}
 
     /** A test player has no network channel for the open-screen payload, so its menu is built in place. */
-    private static ServerPlayer viewer(ServerLevel level, String name) {
+    static ServerPlayer viewer(ServerLevel level, String name) {
         var profile = new GameProfile(UUID.randomUUID(), name);
         var player = new ServerPlayer(level.getServer(), level, profile, ClientInformation.createDefault()) {
             @Override public OptionalInt openMenu(MenuProvider provider, Consumer<RegistryFriendlyByteBuf> extra) {
@@ -58,7 +58,7 @@ public final class VillageBoardGameTests {
         return village(helper, name, new BlockPos(0, 3, 0));
     }
 
-    private static Village village(GameTestHelper helper, String name, BlockPos at) {
+    static Village village(GameTestHelper helper, String name, BlockPos at) {
         var level = helper.getLevel();
         var floor = helper.absolutePos(at);
         var player = viewer(level, name);
@@ -72,7 +72,7 @@ public final class VillageBoardGameTests {
         return new Village(player, floor, board);
     }
 
-    private static Villager resident(ServerLevel level, BlockPos at, VillagerProfession job) {
+    static Villager resident(ServerLevel level, BlockPos at, VillagerProfession job) {
         var villager = EntityType.VILLAGER.create(level);
         villager.moveTo(at.getX() + .5, at.getY(), at.getZ() + .5, 0, 0);
         villager.setNoAi(true);
@@ -408,15 +408,18 @@ public final class VillageBoardGameTests {
     }
 
     @GameTest(template = "test_room", batch = "starter_workshops")
-    public static void fourBlockWorkshopsTurnWithTheirDrivesAndReserveOnlyTheirLots(GameTestHelper helper) {
+    public static void starterWorkshopsTurnWithTheirDrivesAndReserveOnlyTheirLots(GameTestHelper helper) {
         var level = helper.getLevel();
         var ground = helper.absolutePos(new BlockPos(4, 3, 4));
-        for (var plan : java.util.List.of(VillageBlueprint.MILL_HOUSE, VillageBlueprint.PRESS_HOUSE, VillageBlueprint.MIX_HOUSE)) {
+        for (var plan : VillageBlueprint.values()) {
+            if (!plan.workshop()) continue;
             for (var facing : Direction.Plane.HORIZONTAL) {
                 var cells = plan.cells(ground.above(), facing);
                 var guide = ConstructionPlan.preset(plan.name(), false, false).oriented(facing);
                 var lot = WorkshopLot.of(plan, ground, facing);
                 var area = lot.bounds();
+                int width = plan == VillageBlueprint.WASH_HOUSE || plan == VillageBlueprint.BLAST_HOUSE ? 5 : 4;
+                var shelter = net.minecraft.world.level.levelgen.structure.BoundingBox.fromCorners(ground, lot.local(width - 1, 4, 3));
                 helper.assertTrue(area.getXSpan() == 9 && area.getZSpan() == 9
                     && area.getYSpan() == (plan == VillageBlueprint.MILL_HOUSE ? 16 : 9)
                     && area.isInside(lot.local(-2, 0, 0)) && area.isInside(lot.local(6, lot.height() - 1, 8))
@@ -431,6 +434,7 @@ public final class VillageBoardGameTests {
                     case MILL_HOUSE -> java.util.List.of("ore_mill", "wash_mill", "ore_crusher", "wash_crusher");
                     case PRESS_HOUSE -> java.util.List.of("press_shed");
                     case MIX_HOUSE -> java.util.List.of("mixer_shed");
+                    case SAWMILL, WASH_HOUSE, BLAST_HOUSE -> java.util.List.<String>of();
                     default -> throw new AssertionError(plan);
                 };
                 for (String target : targets) {
@@ -443,12 +447,19 @@ public final class VillageBoardGameTests {
                     var cell = cells.get(i);
                     var state = cell.sample(false);
                     helper.assertTrue(ground.offset(guide.get(i).offset()).equals(cell.pos()) && guide.get(i).sample().equals(state)
-                        && area.isInside(cell.pos()) && Math.abs(ground.getX() - cell.pos().getX()) < 4
-                        && Math.abs(ground.getZ() - cell.pos().getZ()) < 4, "incorrect workshop guide for " + plan);
+                        && area.isInside(cell.pos()) && shelter.isInside(cell.pos()), "incorrect workshop guide for " + plan);
                     if (cell.symbol() == 'X' || cell.symbol() == 'K') {
                         var face = state.getValue(BlockStateProperties.FACING);
                         var shaft = cell.pos().relative(face.getOpposite());
-                        char expected = plan == VillageBlueprint.MILL_HOUSE ? 'M' : plan == VillageBlueprint.PRESS_HOUSE ? 'H' : 'G';
+                        helper.assertTrue(lot.drive(plan).equals(cell.pos()), "wrong recorded coupling");
+                        char expected = switch (plan) {
+                            case MILL_HOUSE -> 'M';
+                            case PRESS_HOUSE -> 'H';
+                            case MIX_HOUSE -> 'G';
+                            case SAWMILL -> 'S';
+                            case WASH_HOUSE, BLAST_HOUSE -> 'N';
+                            default -> throw new AssertionError(plan);
+                        };
                         helper.assertTrue(cells.stream().anyMatch(c -> c.pos().equals(shaft) && c.symbol() == expected),
                             "crank does not reach the drive for " + plan + " " + facing);
                     }
@@ -474,7 +485,7 @@ public final class VillageBoardGameTests {
         var level = helper.getLevel();
         helper.runAfterDelay(3, () -> {
             var offer = VillageBoard.listing(p, v.board);
-            for (String id : java.util.List.of("mill_house", "press_house", "mix_house"))
+            for (String id : java.util.List.of("mill_house", "press_house", "mix_house", "sawmill", "wash_house", "blast_house"))
                 helper.assertTrue(offer.find(id).status() == VillageBoard.Status.AVAILABLE && offer.find(id).tier() == 1,
                     "a starter workshop needed specialist progression");
             var future = v.floor.west(6).south(6).above();

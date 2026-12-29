@@ -78,8 +78,21 @@ def validate_tree(path, original):
         check(not node.is_symlink() and not node.is_mount(), f"unsafe QA path: {node}")
 
 
+def exploration(ledger):
+    # Protected Hub travel earns no credit (#604). Even the first Ocean landing
+    # can precede the first chunk visit recorded by ExplorationSkill.
+    atlas = ledger.get("TravelAtlas", {})
+    return {"charted": atlas.get("Charted", 0), "discoveries": atlas.get("Discoveries", 0)}
+
+
+def arrived(status, dimension):
+    return (status.get("in_world") and status.get("world", {}).get("dimension") == dimension
+            and status.get("screen", {}).get("present") is False)
+
+
 def verify_start(first):
     check(first["pos"] == [.5, 64, 31.5], "expected Hub spawn")
+    check(first["charted"] == first["discoveries"] == 0, "unexpected Hub exploration credit")
     check(first["home"].get("Next", [0] * 4)[:3] == [0, 0, 0], "prior non-Wilds allocation")
     check(first["dimension"] == "minecraft:overworld" and not first["home"].get("Homes")
           and not first["home"].get("StarterMembers"), "expected untouched Hub")
@@ -365,13 +378,12 @@ class Run:
         check(curios and all(not row["StacksHandler"][kind]["Items"]
                              for row in curios for kind in ("Stacks", "Cosmetics")), "unexpected equipped items")
         if step == "login":
-            check(ledger["TravelAtlas"]["Charted"] == 1 and not ledger["TravelAtlas"].get("Discoveries")
-                  and player["XpTotal"] == 0 and not player.get("EnderItems"), "unexpected progress")
+            check(player["XpTotal"] == 0 and not player.get("EnderItems"), "unexpected progress")
         items = {i["Slot"]: [i["id"], i["count"]] for i in player["Inventory"]}
         homes = self.world / "data/coppermine_homes.dat"
         home = world_files.read(homes)["data"] if homes.exists() else {}
         self.report[step] = dict(uuid=str(PLAYER), team=team, items=items, home=home,
-                                 charted=ledger["TravelAtlas"]["Charted"], manual=True, journal=True, kit=False,
+                                 **exploration(ledger), manual=True, journal=True, kit=False,
                                  pos=player["Pos"], dimension=player["Dimension"], xp=player["XpTotal"],
                                  gameTime=self.cmd("time query gametime"))
         return self.report[step]
@@ -403,6 +415,9 @@ class Run:
 
     def reach(self, dimension):
         wait_for(lambda: f'"{dimension}"' in self.cmd(f"data get entity {ACTOR} Dimension"), 300, dimension)
+        # The game clock can advance behind the loading screen. Wait for client
+        # admission before settling or aiming, without replaying any input.
+        self.session.wait_for("arrival", lambda s: arrived(s, dimension), timeout=180, retry_transport=True)
         self.settle("arrival", 50)
 
     def gate(self):

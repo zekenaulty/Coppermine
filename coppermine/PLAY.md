@@ -141,7 +141,7 @@ Fill a 3×3 crafting grid with **nine fines of the same metal**, one per square.
 
 One coal can finish **eight piles** in a continuously fed furnace or kiln. A blast furnace takes five seconds per pile and burns fuel twice as fast. For hands-off production, pin the nine-fine pattern at a Project Table, set **Bottom → Output**, and put a hopper underneath pointing into the top of the furnace or an intake face of the kiln.
 
-For a coal-free line, drive a Create Encased Fan, blow its air through contained lava, and put a depot in the hot airflow beyond the lava. Keep the items out of the lava itself. A second fan blowing through water can wash dry piles upstream. In our workshop test, nine loose iron fines on the depot fired together in about 7.7 seconds and yielded nine nuggets. A dry pile took the same time and yielded an ingot. Collect the finished ingots downstream. Putting a finished ingot back into the hot input line can destroy it. For Ada’s signed furnace receipts, take the result from a furnace, blast furnace or Integrated Kiln yourself.
+For a coal-free line, blow a Create Encased Fan through a [Sealed Blast Grate](../docs/village-works.md#wash-and-blast-houses) onto a guarded Depot. Keep the hot draft away from people. Never pour lava in a workshop. A second fan blowing through water can wash dry piles upstream. In our workshop test, nine loose iron fines on the depot fired together in about 7.7 seconds and yielded nine nuggets. A dry pile took the same time and yielded an ingot. Collect the finished ingots downstream. Putting a finished ingot back into the hot input line can destroy it. For Ada’s signed furnace receipts, take the result from a furnace, blast furnace or Integrated Kiln yourself.
 
 ### Burn compressed fuel
 
@@ -154,7 +154,7 @@ Open **The Fanworks** in the quest book. The two drawings are independent. A dep
 | Drawing | Prove the process | Build at the Project Table |
 | --- | --- | --- |
 | **Hydraulic Washing Chamber** | Run a Create Encased Fan through water and across a depot. Put dry metal fines or a dry pile on the depot. Once the washed grains or piles appear, crouch-use **paper on the depot**. | Four Encased Fans, one depot, one Create fluid tank, one glass block and two fluid pipes. |
-| **Thermal Exchanger** | Use a fan blowing through lava to turn ordinary sand on a depot into glass. Read its plate with paper. Complete the original four-stone kiln trial as well. | One Encased Fan, one Create fluid tank, two copper sheets, two fluid pipes, two brick blocks and one set of iron bars. |
+| **Thermal Exchanger** | Use a fan blowing through a Sealed Blast Grate to turn ordinary sand on a depot into glass. Read its plate with paper. Complete the original four-stone kiln trial as well. | One Encased Fan, one Create fluid tank, two copper sheets, two fluid pipes, two brick blocks and one set of iron bars. |
 
 Paper stays in your hand. The two trial cards each supply two fluid pipes once per crew. If your depot did the job in an older version, run one new sample after updating so it can record the mark. You can leave the old rigs in place. Open JEI on either new block for the shaped fabrication drawing.
 

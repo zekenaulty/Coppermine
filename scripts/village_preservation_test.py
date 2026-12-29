@@ -138,7 +138,7 @@ class Preservation(unittest.TestCase):
     def test_stair_edition_is_atomic_and_current_briefs_use_current_measurements(self):
         paths = {p.stem: p for p in (PARENT/"structure/astra").glob("*.nbt")}
         pins = PARENTS["astra"]
-        self.assertEqual(check_sources(paths, pins, stairs=astra.STAIRS), "stairs")
+        self.assertEqual(check_sources(paths, pins, stairs=astra.STAIRS), "sealed")
         # Even an authentic pre-repair inn mixed into a repaired town is invalid.
         def mixed(path):
             return pins["inn"]["coppermine"] if path.stem == "inn" else payload_digest(path)
@@ -152,6 +152,30 @@ class Preservation(unittest.TestCase):
             self.assertEqual((row["size"], row["cells"], row["materials"]), astra.measurements(raw))
             self.assertEqual(row["sha256"], hashlib.sha256(raw).hexdigest())
             self.assertNotEqual(row["cells"], astra.STAIRS[key]["cells"])
+
+    def test_sealed_forge_is_in_both_current_parents_and_only_current_briefs(self):
+        for parent in (PARENT/"structure/village/jobs", PARENT/"structure/astra"):
+            template = n.load(parent/"blast_house.nbt")
+            names = [template["palette"][int(r["state"])]["Name"] for r in template["blocks"]]
+            self.assertEqual(names.count("coppermine:blast_grate"), 1)
+            self.assertNotIn("minecraft:lava", names)
+        prompt, _ = astra.ordered_request(4)
+        self.assertIn("coppermine:blast_grate", prompt)
+        legacy, _ = astra.ordered_request(4, legacy=True)
+        self.assertNotIn("blast_grate", legacy)
+        revision_prompt, _ = astra.ordered_request(4, REVISIONS, PARENT)
+        forge = json.loads(revision_prompt.splitlines()[-1])["current"]["blast_house"]
+        raw = (PARENT/"structure/astra/blast_house.nbt").read_bytes()
+        self.assertEqual((forge["size"], forge["cells"], forge["materials"]), astra.measurements(raw))
+        self.assertEqual(forge["sha256"], hashlib.sha256(raw).hexdigest())
+        # Even a genuine pre-retrofit estate may not be mixed with the new job.
+        def mixed(path):
+            if path.parent.name == "astra" and path.stem == "blast_house":
+                return PARENTS["astra"]["blast_house"]["coppermine"]
+            return payload_digest(path)
+        with patch("village_parents.payload_digest", side_effect=mixed):
+            with self.assertRaisesRegex(ValueError, "Mixed blast_house"):
+                astra.run(REVISIONS, PARENT)
 
     def test_wrong_revision_parent_is_not_a_candidate(self):
         parent = self.temp/"parent"
@@ -198,11 +222,11 @@ def historical(old):
         pins = PARENTS[group]
         paths = {key: Path("structure") / (f"astra/{key}.nbt" if group == "astra" else key)
                  for key in pins}
-        for root, edition in ((old, "mycraft"), (PARENT, "coppermine")):
+        for root, edition in ((old, "mycraft"), (PARENT, "sealed")):
             stairs = group == "astra" and root == PARENT
             actual = check_sources({k: root/p for k, p in paths.items()}, pins,
                                    stairs=astra.STAIRS if stairs else None)
-            if actual != ("stairs" if stairs else edition):
+            if actual != edition:
                 raise ValueError(f"Wrong {edition} parent")
         for key, path in paths.items():
             raw = pins[key].get("request_gzip")

@@ -2,6 +2,7 @@ package dev.zythis.coppermine.client;
 
 import dev.zythis.coppermine.Blueprints;
 import dev.zythis.coppermine.ConstructionPlan;
+import dev.zythis.coppermine.WaterMillPlan;
 import dev.zythis.coppermine.WorkshopLot;
 import java.util.ArrayList;
 import java.util.List;
@@ -29,7 +30,7 @@ import net.neoforged.neoforge.client.model.data.ModelData;
 /** The world is the progress bar. Read loaded client cells only and never place preview blocks. */
 @EventBusSubscriber(modid = "coppermine", value = Dist.CLIENT)
 public final class BlueprintGuide {
-    private record Work(ConstructionPlan.Cell cell, BlockPos pos, boolean replace) {}
+    private record Work(ConstructionPlan.Cell cell, BlockPos pos, boolean replace, boolean blocked) {}
     private static CompoundTag current;
     private static ConstructionPlan plan;
     private static Direction facing;
@@ -40,7 +41,7 @@ public final class BlueprintGuide {
     private static long scanned;
     private static String hint;
     private static WorkshopLot lot;
-    private static boolean showing;
+    private static boolean showing, unloaded;
 
     private BlueprintGuide() {}
 
@@ -69,13 +70,19 @@ public final class BlueprintGuide {
         var origin = anchored() ? BlockPos.of(current.getLong("Ground")) : hit;
         if (!origin.closerThan(mc.player.blockPosition(), 96) || !mc.level.hasChunkAt(origin)) return false;
         var direction = anchored() ? Direction.byName(current.getString("Facing")) : mc.player.getDirection();
+        boolean upgrade = current.getBoolean("MillUpgrade");
         boolean moved = !origin.equals(corner) || direction != facing;
-        if (direction != facing) cells = plan.oriented(direction);
+        if (direction != facing) {
+            cells = plan.oriented(direction);
+            if (upgrade && current.getInt("Layer") >= 0)
+                cells = cells.stream().filter(c -> c.offset().getY() == current.getInt("Layer")).toList();
+        }
         facing = direction;
         corner = origin;
         long now = mc.level.getGameTime();
         if (moved || now < scanned || now - scanned >= 3) {
             scanned = now;
+            unloaded = false;
             work.clear();
             if (moved) {
                 footprint = new AABB(origin);
@@ -84,16 +91,32 @@ public final class BlueprintGuide {
             for (var cell : cells) {
                 var pos = origin.offset(cell.offset());
                 if (moved) footprint = footprint.minmax(new AABB(pos));
-                if (!mc.level.hasChunkAt(pos) || cell.matches(mc.level, pos)) continue;
+                if (!mc.level.hasChunkAt(pos)) {
+                    unloaded = true;
+                    continue;
+                }
+                if (cell.matches(mc.level, pos)) continue;
                 var state = mc.level.getBlockState(pos);
-                work.add(new Work(cell, pos, !state.isAir() && !state.canBeReplaced()));
+                boolean swap = upgrade && current.getInt("Target") <= 2
+                    && WaterMillPlan.starterCrank(lot, pos, state, current.getString("Design"));
+                boolean blocked = upgrade && !state.isAir() && !swap;
+                work.add(new Work(cell, pos, upgrade ? swap : !state.isAir() && !state.canBeReplaced(), blocked));
             }
+        }
+        if (upgrade && work.isEmpty()) {
+            hint = unloaded ? "Move closer to check the rest of the mill"
+                : current.getInt("Layer") >= 0 ? "Layer clear · Use the book to change layers"
+                : "Structure ready · Check production with book";
+            return true;
         }
         if (work.isEmpty() && anchored()) return false;
         var focus = hit == null ? null : work.stream().filter(w -> w.pos.getX() == hit.getX() && w.pos.getZ() == hit.getZ())
             .min(java.util.Comparator.comparingInt(w -> Math.abs(w.pos.getY() - hit.getY()))).orElse(null);
-        hint = focus == null ? "Blue · add    Gold · replace    Red · clear"
-            : "Y " + focus.pos.getY() + "   " + (focus.cell.clearance() ? "Clear passage"
+        String legend = upgrade ? "Blue · add    Gold · swap crank    Red · check"
+            : "Blue · add    Gold · replace    Red · clear";
+        hint = focus == null ? legend
+            : "Y " + focus.pos.getY() + "   " + (focus.blocked ? "Check obstruction · Review with book"
+                : focus.cell.clearance() ? "Clear passage"
                 : (focus.replace ? "Replace with " : "Add ") + focus.cell.label(mc.level.dimensionType().ultraWarm()));
         if (focus != null && focus.pos.getY() >= corner.getY()) {
             int below = work.stream().filter(w -> w.pos.getX() == focus.pos.getX() && w.pos.getZ() == focus.pos.getZ())
@@ -117,6 +140,7 @@ public final class BlueprintGuide {
         var ghost = new WrenchPreviewClient.FadedVertexConsumer(buffers.getBuffer(type), .55f);
         var renderer = mc.getBlockRenderer();
         for (var w : work) {
+            if (w.blocked) continue;
             var state = w.cell.sample();
             if (state.getRenderShape() != RenderShape.MODEL || !event.getFrustum().isVisible(new AABB(w.pos))) continue;
             pose.pushPose();
@@ -133,7 +157,7 @@ public final class BlueprintGuide {
         for (var w : work) {
             var box = new AABB(w.pos).inflate(.012);
             if (!event.getFrustum().isVisible(box)) continue;
-            boolean clear = w.cell.clearance();
+            boolean clear = w.blocked || w.cell.clearance();
             LevelRenderer.renderLineBox(pose, lines, box, clear || w.replace ? 1 : .16f,
                 clear ? .18f : .78f, clear || w.replace ? .12f : 1f, .78f);
             if (w.pos.getY() < corner.getY()) {
@@ -168,7 +192,11 @@ public final class BlueprintGuide {
         var g = event.getGuiGraphics();
         String line = plan.title() + "  ·  " + facing.getName() + "  ·  "
             + (anchored() ? work.size() + " left" : "Use to anchor") + "  ·  Y " + corner.getY();
-        if (lot != null) line += "  ·  Violet 9×9 ↑" + lot.height();
+        if (current.getBoolean("MillUpgrade")) {
+            int layer = current.getInt("Layer");
+            line = plan.title() + "  ·  " + (layer < 0 ? "All layers" : "Layer " + layer + " at Y " + (corner.getY() + layer))
+                + "  ·  " + work.size() + " left";
+        } else if (lot != null) line += "  ·  Violet 9×9 ↑" + lot.height();
         int middle = g.guiWidth() / 2;
         // Reserve the top centre for the pack's block identification tooltip.
         int top = 44;

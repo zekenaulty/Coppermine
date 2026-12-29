@@ -1,0 +1,10 @@
+// Include the instrumented press only on this explicitly selected test server.
+allprojects {
+    afterEvaluate { p ->
+        if (p == p.rootProject) {
+            if (!p.hasProperty("copperTests") || p.findProperty("gameTests") != "press_load")
+                throw new GradleException("Requires -PcopperTests -PgameTests=press_load")
+            p.sourceSets.main.java.srcDir(p.file('docs/evidence/press-load-681/fixture'))
+        }
+    }
+}

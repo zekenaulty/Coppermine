@@ -16,13 +16,13 @@ For supplies and encounters see [settlements and vaults](expedition-settlements.
 
 For an End expedition, use the [Wilds stronghold route](end-journey.md). Eyes find native strongholds in the Wilds; peaceful home worlds keep their survey settlements and do not generate strongholds.
 
-For a reproducible tour, create a **Coppermine Hub** with seed **672941**. Coordinates give the floor in the corresponding dimension. Each standalone preset with that seed uses its home dimension's placement pattern. Allow for the protected starting area before setting out.
+For a reproducible tour, create a **Coppermine Hub** with seed **672941** and the default village gap. Coordinates give the floor in the corresponding dimension. Each standalone preset with that seed uses its home dimension's placement pattern. Allow for the protected starting area before setting out.
 
 | Expedition | X | Y | Z | What to look for |
 | --- | ---: | ---: | ---: | --- |
-| Sky village | 424 | 83 | -248 | Small fenced settlement, field and Line Fitter's shop |
-| Ocean village | 392 | 66 | 840 | Larger settlement, lit landing and a stone shelf with navigable water underneath |
-| Stone village | -728 | 53 | 488 | Large inhabited cavern, four streets, farms lit from above and side galleries |
+| Sky village | -360 | 83 | 1528 | Small fenced settlement, field and Line Fitter's shop |
+| Ocean village | 1256 | 66 | -248 | Larger settlement, lit landing and a stone shelf with navigable water underneath |
+| Stone village | -1096 | 51 | 4872 | Large inhabited cavern, four streets, farms lit from above and side galleries |
 | Ocean landform | 424 | 66 | -248 | Uninhabited island, with a supported sand beach and exposed stone |
 | Sky dungeon | 72 | 70 | 472 | Installation on a floating island |
 | Ocean dungeon | 888 | 66 | 88 | Approach the dock from open water |
@@ -48,6 +48,23 @@ At **424, 66, 120** in Ocean, the pier meets the village road. At **−360, 66, 
 
 ![Across the Tide Pump gallery, the steps lead into the lit vault room](evidence/expeditions/tide-pump-gallery.webp)
 
+## Village spacing
+
+The default target is **40 clear chunks (640 blocks)** between the edges of two newly generated villages. It applies in standalone Sky, Ocean and Stone, their Hub home dimensions, the Wilds and the ordinary Overworld.
+
+With the world closed, set the following in `config/coppermine-server.toml` or the save's `serverconfig/coppermine-server.toml` override. If the section already exists, edit its entry.
+
+```toml
+[worldgen]
+villageGapChunks = 40
+```
+
+Use a whole number from 0 to 96. Zero restores the previous placement rules. Reopen the world or restart the server to apply the change. Existing villages and empty chunks stay as generated. Old and new villages can be closer across a generation boundary.
+
+The planner allows a 15 × 15 chunk square for an island or a vanilla village and 17 × 17 for a Stone cavern and its galleries. At the default, starts on the same axis must be at least **55 chunks apart** in Sky, Ocean, the Wilds and the Overworld, or **57 chunks apart** in Stone. Diagonal gaps are measured between the nearest edges or corners. The actual terrain, buildings and streets vary in shape. Uninhabited islands and dungeons can still lie between villages.
+
+The generator compares candidate sites by seed before placing blocks. It leaves room around possible home plots for [starter villages](nearby-villages.md). Wilds and Overworld candidates must also pass Minecraft's biome checks, so some journeys can be longer. Changing the gap does not change the 12-chunk starter search or move an established home.
+
 ## Native placement and existing saves
 
 `data/coppermine/worldgen/structure_set/survey_sites.json` uses native random-spread placement. The defaults are one candidate per 23 by 23 chunks, at least 13 chunks of separation, with salt 32041417. Stone rejects candidates within 176 blocks on both axes of any 4,096-block home address. New Sky and Ocean islands use 240 blocks on both axes, protecting standalone spawn and future team plots. If two ordinary Sky or Ocean candidates are less than 19 chunks (304 blocks) apart, a seeded priority selects which one yields. This leaves more open sky or water between islands without moving an existing address. The rule uses only neighboring grid calculations, so it works in either order and never loads a neighboring chunk.
@@ -62,7 +79,7 @@ New presets explicitly include the structure set. Old presets saved an empty lis
 
 A [fresh Last Siding trial](skyblock-trial.md) has a different signature, a single block of air in the plains generator on seed 260712. On that exact Overworld with empty overrides, the loader checks the trial’s world identity or its `data/coppermine_last_siding_v1.txt` marker. Keep that file with the rest of its world. Use only maps built for this release. An unrelated void world with the same seed and layers keeps its original empty generation.
 
-The compass checks the native random-spread placement, sorts matching candidates in seven by seven cells, and consults Minecraft's saved start metadata until it finds a viable bearing. It never calls chunk generation for a predicted location. Arrival requires a native reference and a loaded saved start; the terrain piece checks the visitor's height and horizontal position.
+The compass checks the native grid, sorts matching candidates by distance and checks saved starts before predicting new ones. It searches seven by seven cells for landforms and dungeons. The village search expands with the configured gap, up to 33 by 33 cells. It never calls chunk generation for a predicted location. Arrival requires a native reference and a loaded saved start; the terrain piece checks the visitor's height and horizontal position.
 
 ## Authoring terrain
 
