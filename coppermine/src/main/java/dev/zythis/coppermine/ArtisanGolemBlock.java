@@ -27,6 +27,12 @@ public final class ArtisanGolemBlock extends AbstractMechanicalGolemBlock implem
         if(l.isClientSide)return ItemInteractionResult.SUCCESS;
         if(!(p instanceof ServerPlayer sp)||!IntegrationContent.mayModify(sp,pos,hand))return ItemInteractionResult.FAIL;
         var e=getBlockEntity(l,pos);if(e==null)return ItemInteractionResult.FAIL;
+        if (hand == InteractionHand.MAIN_HAND && (s.is(CompanionContent.ROTOR.get())
+                || e.builder.fitted() && s.is(net.minecraft.world.item.Items.SHEARS))) {
+            if (!sp.canInteractWithBlock(pos, 0)) return ItemInteractionResult.FAIL;
+            e.builder.fit(sp, s);
+            return ItemInteractionResult.CONSUME;
+        }
         if(hand==InteractionHand.MAIN_HAND && s.is(net.minecraft.world.item.Items.PAPER) && s.isComponentsPatchEmpty()){
             if(!sp.canInteractWithBlock(pos,0))return ItemInteractionResult.FAIL;
             e.assignConstruction(sp);

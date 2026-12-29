@@ -33,7 +33,7 @@ import net.neoforged.neoforge.common.util.BlockSnapshot;
 import net.neoforged.neoforge.event.EventHooks;
 
 /** A revocable permission to work on one anchoring. Neither a building ID nor a location is permission. */
-record ConstructionJob(UUID owner, UUID copy, UUID assignment, BlockPos station, UUID installation, boolean masonry) {
+record ConstructionJob(UUID owner, UUID copy, UUID assignment, BlockPos station, UUID installation, boolean masonry, boolean mobile) {
     private static final String TOKEN = "ConstructionAssignment", STATION = "ConstructionStation";
 
     // Post the real owner's event so all claim, hub, gallery and mining listeners still run.
@@ -76,11 +76,13 @@ record ConstructionJob(UUID owner, UUID copy, UUID assignment, BlockPos station,
         var token = UUID.randomUUID();
         plot.putUUID(TOKEN, token); // supersedes any unloaded worker, even on the same copy
         boolean masonry = player.getOffhandItem().is(Items.BRICK);
-        Copperline.say(player, "Construction assigned at " + Blueprints.ground(plot).toShortString()
+        boolean mobile = !worker.mobility.fittings.getStackInSlot(0).isEmpty();
+        Copperline.say(player, (mobile ? "Construction Golem departing for " : "Station construction assigned at ")
+                + Blueprints.ground(plot).toShortString()
                 + (masonry ? " · stone brick paving" : " · hold a brick offhand when assigning for stone brick paving")
                 + ". Power the Artisan. Use paper again to stop.");
         return new ConstructionJob(player.getUUID(), ticket.getUUID("Copy"), token, ws.workstationPos(),
-                data.getUUID(STATION), masonry);
+                data.getUUID(STATION), masonry, mobile);
     }
 
     CompoundTag save() {
@@ -91,6 +93,7 @@ record ConstructionJob(UUID owner, UUID copy, UUID assignment, BlockPos station,
         tag.putLong("Position", station.asLong());
         tag.putUUID(STATION, installation);
         tag.putBoolean("Masonry", masonry);
+        tag.putBoolean("Mobile", mobile);
         return tag;
     }
 
@@ -98,7 +101,7 @@ record ConstructionJob(UUID owner, UUID copy, UUID assignment, BlockPos station,
         if (!tag.hasUUID("Owner") || !tag.hasUUID("Copy") || !tag.hasUUID(TOKEN)
                 || !tag.hasUUID(STATION) || !tag.contains("Position")) return null;
         return new ConstructionJob(tag.getUUID("Owner"), tag.getUUID("Copy"), tag.getUUID(TOKEN),
-                BlockPos.of(tag.getLong("Position")), tag.getUUID(STATION), tag.getBoolean("Masonry"));
+                BlockPos.of(tag.getLong("Position")), tag.getUUID(STATION), tag.getBoolean("Masonry"), tag.getBoolean("Mobile"));
     }
 
     void cancel(ServerPlayer player) {
@@ -114,7 +117,15 @@ record ConstructionJob(UUID owner, UUID copy, UUID assignment, BlockPos station,
 
     /** One server-thread transaction. World matches, authority and inventory are always read afresh. */
     String advance(ServerPlayer player, ArtisanGolemEntity worker, GolemWorkstation ws) {
+        return advance(player, worker, ws, null);
+    }
+
+    String advance(ServerPlayer player, ArtisanGolemEntity worker, GolemWorkstation ws, MobileGolem body) {
         var level = player.serverLevel();
+        var trip = worker.builder;
+        if (mobile && (!equals(worker.buildOrder()) || worker.mobility.away() != (body != null)
+                || body != null && (!worker.mobility.owns(body) || body.dock() != worker
+                || worker.mobility.phase() != GolemMobility.Phase.OUTBOUND))) return null;
         var plot = Blueprints.active(VillageCommissions.ledger(player));
         if (!owner.equals(player.getUUID()) || !current(plot) || !Blueprints.sameWorld(player, plot)) return null;
         if (!(ws instanceof BlockEntity host) || !station.equals(ws.workstationPos())
@@ -151,13 +162,18 @@ record ConstructionJob(UUID owner, UUID copy, UUID assignment, BlockPos station,
             return null;
         }
         // Exact surveyed needs and masonry precede interchangeable trims at the same height.
-        missing.sort(Comparator.comparingInt((ConstructionPlan.Cell c) -> c.offset().getY())
-                .thenComparingInt(c -> c.symbol() == 0 || c.symbol() == 'T' ? 0 : 1));
+        var order = Comparator.comparingInt((ConstructionPlan.Cell c) -> c.offset().getY());
+        if (mobile) order = order.thenComparingInt(c -> trip.priority(ground.offset(c.offset())));
+        missing.sort(order.thenComparingInt(c -> c.symbol() == 0 || c.symbol() == 'T' ? 0 : 1));
         var table = ws.drawer(level);
         // A survey may have 4,096 cells. Index exact materials once, and filter the shelf only
         // once per kind of flexible fitting, never once per cell.
         var stock = new java.util.LinkedHashMap<Item, ItemStack>();
-        for (var group : table.spendableGroups()) {
+        if (table == null) return "Construction · reconnect the drawer";
+        if (body != null) {
+            var load = trip.load();
+            if (!load.isEmpty() && safe(load.getItem())) stock.put(load.getItem(), load);
+        } else for (var group : table.spendableGroups()) {
             var sample = group.getKey();
             if (sample.isComponentsPatchEmpty() && safe(sample.getItem())) stock.put(sample.getItem(), sample);
         }
@@ -165,6 +181,7 @@ record ConstructionJob(UUID owner, UUID copy, UUID assignment, BlockPos station,
         String progress = "Construction · " + missing.size() + " left · ";
         ConstructionPlan.Cell demand = null;
         for (var cell : missing) {
+            if (mobile && demand != null && cell.offset().getY() > demand.offset().getY()) break;
             var pos = ground.offset(cell.offset());
             for (var stack : candidates(cell, stock, fittings)) {
                 var context = context(player, pos, stack);
@@ -174,7 +191,20 @@ record ConstructionJob(UUID owner, UUID copy, UUID assignment, BlockPos station,
                         && !VillageSchematics.matches(state, cell.sample(), cell.properties())) continue;
                 if (!Blueprints.access(player, pos) || !current(plot) || !level.isEmptyBlock(pos))
                     return progress + "check access at " + pos.toShortString();
-                boolean placed = place(player, table, cell, pos, stack, context);
+                if (mobile) {
+                    if (!pos.closerThan(worker.getBlockPos(), CopperlineConfig.mobileRange()))
+                        return progress + "move dock closer to " + pos.toShortString();
+                    if (body == null) {
+                        int count = (int)missing.stream().filter(c -> allowed(c, stack.getItem())).limit(16).count();
+                        return trip.dispatch(table, pos, stack, count);
+                    }
+                    if (!pos.equals(trip.target())) {
+                        trip.aim(pos);
+                        return worker.mobility.status();
+                    }
+                    if (!body.buildMotion.ready(body, pos)) return "Worker out of reach";
+                }
+                boolean placed = place(player, table, cell, pos, stack, context, body == null ? null : trip);
                 if (placed && missing.size() == 1) Blueprints.refresh(player, plot);
                 if (placed) progress = "Construction · " + (missing.size() - 1) + " left · ";
                 return progress + (placed ? "placed " : "cannot place ") + stack.getHoverName().getString()
@@ -182,6 +212,7 @@ record ConstructionJob(UUID owner, UUID copy, UUID assignment, BlockPos station,
             }
             if (demand == null && (allowed(cell, Items.STONE_BRICKS) || allowed(cell, Items.STONE))) demand = cell;
         }
+        if (body != null) return "Returning surplus for the next course";
         if (demand != null) {
             var id = ticket.hasUUID("BuildingId") ? ticket.getUUID("BuildingId") : copy;
             var site = new ConstructionSupply.Site(owner, id, level.dimension().location(), ground, Blueprints.facing(plot));
@@ -243,23 +274,26 @@ record ConstructionJob(UUID owner, UUID copy, UUID assignment, BlockPos station,
     }
 
     private static boolean place(ServerPlayer player, ProjectTableEntity table, ConstructionPlan.Cell cell,
-                                 BlockPos pos, ItemStack sample, BlockPlaceContext context) {
+                                 BlockPos pos, ItemStack sample, BlockPlaceContext context, BuilderTrip trip) {
         var level = player.serverLevel();
-        var paid = table.tryWithdrawMatching(s -> ItemStack.isSameItemSameComponents(s, sample), 1);
+        var paid = trip != null ? sample.copyWithCount(1) : table.tryWithdrawMatching(s -> ItemStack.isSameItemSameComponents(s, sample), 1);
         if (paid.isEmpty()) return false;
         var snapshot = BlockSnapshot.create(level.dimension(), level, pos);
         boolean keep = false;
         try {
             if (!((BlockItem)paid.getItem()).place(context).consumesAction()) return false;
             if (vetoed(player, snapshot) || !cell.matches(level, pos)) return false;
+            if (trip != null) trip.spent(pos);
             keep = true;
             level.sendParticles(ParticleTypes.WAX_ON, pos.getX() + .5, pos.getY() + 1, pos.getZ() + .5, 8, .3, .1, .3, .03);
             return true;
         } finally {
             if (!keep) {
                 if (!level.isEmptyBlock(pos)) snapshot.restore(snapshot.getFlags() | Block.UPDATE_CLIENTS);
-                var refund = table.depositDrawer(-1, paid, false);
-                if (!refund.isEmpty()) player.getInventory().placeItemBackInInventory(refund);
+                if (trip == null) {
+                    var refund = table.depositDrawer(-1, paid, false);
+                    if (!refund.isEmpty()) player.getInventory().placeItemBackInInventory(refund);
+                }
             }
         }
     }

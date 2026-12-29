@@ -70,6 +70,13 @@ public final class ArtisanGolemEntity extends AbstractMechanicalGolemEntity {
     private Collection<RecipeHolder<?>> automaticCatalog;
     private final List<ItemStack> products=new ArrayList<>();
     private ConstructionJob construction;
+    final BuilderTrip builder = new BuilderTrip(this);
+
+    ConstructionJob buildOrder() { return construction; }
+    void endBuild() {
+        construction = null;
+        setChanged();
+    }
     private boolean committed;
     private GolemSkills.Discipline committedDiscipline=GolemSkills.Discipline.CRAFTING;
     private long committedExperience;
@@ -600,16 +607,18 @@ public final class ArtisanGolemEntity extends AbstractMechanicalGolemEntity {
                 return;
             }
             construction.cancel(player);
+            if (builder.active()) mobility.recall();
             construction = null;
             Copperline.say(player, "Construction stopped. Paid work stays in the workshop.");
         } else {
-            if (beltMounted() || mobility.away() || mobility.enabled() || committed || stationJob() != null || hasPersonalOrder()
+            if (beltMounted() || mobility.away() || mobility.enabled() || mobility.villageAssigned() || committed || stationJob() != null || hasPersonalOrder()
                     || !preparing().isEmpty()) {
                 Copperline.say(player, "Use an idle, placed Artisan with mobility off and no other order.");
                 return;
             }
             construction = ConstructionJob.assign(player, this, resolveWorkstation());
             if (construction == null) return;
+            builder.restart();
             commission(player);
         }
         setChanged();
@@ -647,6 +656,7 @@ public final class ArtisanGolemEntity extends AbstractMechanicalGolemEntity {
         }
         checkStationDispatch(ws);
         if(ws==null){idle(lastLeaseState==GolemWorkstation.LeaseResult.OCCUPIED?"Workshop already claimed":"Place a Project Table or Advanced Refinery in front");return;}
+        if (!builder.unload(ws.drawer(level))) { idle("Make room in the drawer for returning supplies"); return; }
         if(isPausedByRedstone()){idle("Paused by redstone");return;}
         float rpm=Math.abs(workRpm());if(rpm==0||isOverStressed()){idle(isOverStressed()?"Dock overstressed · reduce load or add power":"Connect a working shaft");return;}
         var sl=(ServerLevel)level;
@@ -768,16 +778,19 @@ public final class ArtisanGolemEntity extends AbstractMechanicalGolemEntity {
     // The site authority belongs to this installation, never the portable cargo.
     @Override protected void write(CompoundTag tag, HolderLookup.Provider registries, boolean clientPacket) {
         super.write(tag, registries, clientPacket);
+        if (!clientPacket) builder.save(tag);
         if (!clientPacket && construction != null) tag.put("ConstructionJob", construction.save());
     }
     @Override protected void read(CompoundTag tag, HolderLookup.Provider registries, boolean clientPacket) {
         super.read(tag, registries, clientPacket);
+        if (!clientPacket) builder.read(tag);
         if (!clientPacket) construction = ConstructionJob.read(tag.getCompound("ConstructionJob"));
     }
 
     // ---------------- saving and packing ----------------
-    @Override protected boolean hasPackedCargo(){return !target.isEmpty()||committed||!tank.isEmpty()||batches>0||!fittedTool().isEmpty()||!buffer.isFactoryDefault()||mode!=Mode.PROCESS;}
+    @Override protected boolean hasPackedCargo(){return builder.packed()||!target.isEmpty()||committed||!tank.isEmpty()||batches>0||!fittedTool().isEmpty()||!buffer.isFactoryDefault()||mode!=Mode.PROCESS;}
     @Override protected void writeCargo(CompoundTag t,HolderLookup.Provider r){
+        builder.saveCargo(t, r);
         if(!target.isEmpty())t.put("ArtisanTarget",target.save(r));if(chosen!=null)t.putString("ArtisanRecipe",chosen.toString());
         t.putBoolean("RecipePinned",recipePinned);
         t.putString("ArtisanMode",mode.name());
@@ -792,6 +805,7 @@ public final class ArtisanGolemEntity extends AbstractMechanicalGolemEntity {
         var items=new ListTag();for(var s:products)if(!s.isEmpty())items.add(s.save(r));if(!items.isEmpty())t.put("ArtisanProducts",items);
     }
     @Override protected void readCargo(CompoundTag t,HolderLookup.Provider r){
+        builder.readCargo(t, r);
         target=ItemStack.parseOptional(r,t.getCompound("ArtisanTarget"));chosen=ResourceLocation.tryParse(t.getString("ArtisanRecipe"));
         recipePinned=t.getBoolean("RecipePinned");automaticResolved=false;
         try{mode=Mode.valueOf(t.getString("ArtisanMode"));}catch(IllegalArgumentException e){mode=Mode.PROCESS;}

@@ -83,12 +83,16 @@ public final class GolemMobility {
         Copperline.say(player, "Radio fitted. This worker will report the ports it reaches.");
         return true;
     }
+    boolean villageAssigned() { return villageOrder != null; }
+    private boolean building() {
+        return dock instanceof ArtisanGolemEntity a && (a.buildOrder() != null || a.builder.active());
+    }
     void request(List<Ingredient> missing){
         demand=List.copyOf(missing);
-        if(villageOrder==null&&demand.isEmpty()&&sample.isEmpty()&&mode==Mode.FETCH&&phase==Phase.OUTBOUND)returnHome("Order changed · returning to dock");
+        if(!building()&&villageOrder==null&&demand.isEmpty()&&sample.isEmpty()&&mode==Mode.FETCH&&phase==Phase.OUTBOUND)returnHome("Order changed · returning to dock");
     }
     public void sample(ItemStack item){if(!away()){sample=item.copyWithCount(1);touch();}}
-    public void configure(ServerPlayer player){owner(player);enabled=!enabled;if(!enabled&&away())returnHome("Returning · mobility disabled");touch();}
+    public void configure(ServerPlayer player){if(building())return;owner(player);enabled=!enabled;if(!enabled&&away())returnHome("Returning · mobility disabled");touch();}
     public void nextMode(){if(away())return;do{mode=Mode.values()[(mode.ordinal()+1)%Mode.values().length];}while(mode==Mode.GARDEN&&!(dock instanceof GardenerGolemEntity)||mode==Mode.FLUID&&basin()==null);touch();}
     public boolean register(ServerPlayer player,BlockPos pos,Direction face){
         owner(player);
@@ -103,7 +107,7 @@ public final class GolemMobility {
     }
     public void clearPorts(){if(!away()){ports.clear();portDimension="";touch();}}
     boolean assignVillageDelivery(ServerPlayer player, UUID order, Port port) {
-        if (away() || dock.getLevel() != player.level() || dock.dispatchPaid()
+        if (away() || building() || dock.getLevel() != player.level() || dock.dispatchPaid()
                 || owner != null && !owner.equals(player.getUUID())
                 || !port.pos().closerThan(dock.getBlockPos(), CopperlineConfig.mobileRange())
                 || !IntegrationContent.mayModify(player, dock.getBlockPos(), InteractionHand.MAIN_HAND)
@@ -151,7 +155,7 @@ public final class GolemMobility {
         int rate=engine<0?0:8*(engine+1);
         if(!away()&&!dock.isOverStressed()&&Math.abs(dock.getSpeed())>=32)rate+=Math.min(256,(int)(Math.abs(dock.getSpeed())*CopperlineConfig.windingRate()));
         if(!battery.isEmpty()&&rate>0&&DriveBattery.receive(battery,rate)>0){dock.setChanged();if(now%20==0)dock.sendData();}
-        if(away())return;
+        if(away() || building())return;
         if(now<nextCheck)return;nextCheck=now+40;
         var civic = villageDelivery();
         if (villageOrder != null && (civic == null || civic.remaining() == 0)) {
@@ -228,7 +232,30 @@ public final class GolemMobility {
     boolean owns(MobileGolem worker){return away()&&worker.getUUID().equals(mobileId)&&Objects.equals(trip,worker.trip())&&dock.workerId().equals(worker.worker());}
     Vec3 home(){return Vec3.atBottomCenterOf(dock.getBlockPos().relative(dock.facing()));}
     public void recall(){if(away())returnHome("Recall · returning to dock");}
-    private void returnHome(String line){phase=Phase.RETURNING;state(line);touch();}
+    void returnHome(String line){phase=Phase.RETURNING;state(line);touch();}
+    boolean launchBuilder(BlockPos exit) {
+        if (away()) return false;
+        var worker = MobileGolemContent.TYPE.get().create(level());
+        if (worker == null) return false;
+        var token = UUID.randomUUID();
+        worker.bind(dock, token);
+        worker.moveTo(Vec3.atBottomCenterOf(exit), dock.facing().toYRot(), 0);
+        if (!level().noCollision(worker) || !level().addFreshEntity(worker)) return false;
+        mobileId = worker.getUUID();
+        trip = token;
+        phase = Phase.OUTBOUND;
+        startedAt = level().getGameTime();
+        dock.setActiveBlockState(false);
+        touch();
+        return true;
+    }
+    void dockBuilder(MobileGolem worker) {
+        phase = Phase.DOCKED;
+        mobileId = trip = null;
+        worker.discard();
+        state("Docked · winding Spring Cell");
+        touch();
+    }
     void step(MobileGolem worker){
         if(!owns(worker)){worker.discard();return;}
         if(!DriveBattery.spend(fittings.getStackInSlot(0),2)){phase=Phase.STRANDED;worker.getNavigation().stop();state("Stranded · spring empty · fit an engine before departure");return;}
@@ -236,6 +263,11 @@ public final class GolemMobility {
         if(charge()<512&&phase==Phase.OUTBOUND)returnHome("Return reserve low · returning to dock");
         if(phase==Phase.STRANDED){phase=Phase.RETURNING;touch();}
         if(phase==Phase.OUTBOUND&&(worker.tripTicks()>1000||worker.distanceToSqr(home())>Math.pow(CopperlineConfig.mobileRange()+4,2)))returnHome("Return reserve · returning to dock");
+        if (dock instanceof ArtisanGolemEntity artisan && artisan.builder.active()) {
+            artisan.builder.step(worker);
+            if (level().getGameTime() % 20 == 0) dock.sendData();
+            return;
+        }
         if(phase==Phase.OUTBOUND&&destination!=null){
             if (villageOrder != null && villageDelivery() == null) {
                 returnHome("Village order unavailable · returning with cargo safe");
