@@ -4,6 +4,12 @@
 
 This document is the maintained integration reference for **Create: Coppermine 0.41.0** (Minecraft Java **1.21.1**, NeoForge **21.1.268**). It records what connects where, which integrations are required or optional by side, which risks apply to saves and progression, and how to verify dependency changes. For the player-facing mod list, see [installed-mods.md](installed-mods.md). For persistence owners, including FTB team transitions and force-loading, see the [player reset investigation](player-reset-boundaries.md).
 
+## Filtered drawer pickups (#775)
+
+On 1.21.1 with NeoForge 21.1.268, vanilla sends the predicted carried stack in `ServerboundContainerClickPacket`. On a placed Project Table that has used a filtered drawer view, `FilteredDrawerClick` checks ordinary empty-cursor pickups in `ServerGamePacketListenerImpl.handleContainerClick` before `suppressRemoteUpdates`. A changed key or inactive cell stops the click. Vanilla's full menu refresh also sends the counted totals. Only after a refusal, the menu uses the ordered connection and vanilla's 15-bit state counter to discard clicks queued before that refresh.
+
+When updating Minecraft, verify the injection point still follows menu and access validation, that a pickup predicts the group on the cursor and that a full refresh increments the state ID. Replay the [delayed pickup and queued stow](evidence/filtered-selection-775/README.md). Count-only changes must continue through the original server withdrawal.
+
 ## Create boiler (#681)
 
 [Boiler controls and upgrade checks](steam-audit.md) · [Native load tests](../coppermine/src/testmod/java/dev/zythis/coppermine/NativeBoilerGameTests.java). Coppermine registers a heater for each compatible block through Create 6.0.10’s `BoilerHeater`. [The adapter](../coppermine/src/main/java/dev/zythis/coppermine/SolarThermalContent.java) maps the receiver and hearth levels to passive heat, one or two active heat units. Only the thermal network pays for receiver heat.

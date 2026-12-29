@@ -1,0 +1,26 @@
+{
+ "action": "f844cac08a97",
+ "game_time_after": 3490,
+ "game_time_before": 3486,
+ "image": "outside-first.png",
+ "screen": {
+  "class": "dev.zythis.coppermine.client.ProjectTableScreen",
+  "height": 360,
+  "present": true,
+  "title": "Project Table",
+  "width": 480
+ },
+ "step": "outside-first",
+ "wall": "2026-12-28T18:49:45",
+ "window": {
+  "active": true,
+  "fullscreen": false,
+  "gui_height": 360,
+  "gui_scale": 2.0,
+  "gui_width": 480,
+  "height": 720,
+  "screen_height": 720,
+  "screen_width": 960,
+  "width": 960
+ }
+}
