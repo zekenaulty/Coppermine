@@ -8,7 +8,7 @@ Keep the first machine and build around it. Every workshop starts with a hand cr
 | Mill, crusher route | Millstone | Rear wheel | Wheat Flour | Crushing plant with gravel and paired rolls | Roll foundry with mixed metal recovery |
 | Pressing house | Mechanical Press | Side wheel | Copper Sheet or Cobbled Deepslate | Press shop with Press Golem | Clockworks with Mechanical Assembly Golem |
 | Mixing house | Mechanical Mixer | Geared rear wheel | Dirt or Brass Ingots | Mixing shop with Mixer Golem | Whisk works with Press Golem |
-| Sawmill | Mechanical Saw | Side wheel | Stripped Oak Log | Timber yard with Gardener and Tree Pot | Forestry hall with Artisan Golem |
+| Sawmill | Mechanical Saw | Side wheel | Stripped Oak Log or Oak Planks | Timber yard with Gardener and Tree Pot | Forestry hall with Artisan Golem |
 | Wash house | Encased Fan | Rear wheel | Washed Iron Grain | Wash tower with Hydraulic Washing Chamber | Assay works with kiln below |
 | Blast house | Encased Fan | Rear wheel | Glass | Kiln house with Integrated Kiln | Smeltery with washer above |
 
@@ -103,11 +103,12 @@ Open the output funnel with an empty hand. Drag **only the finished item** from 
 | Press over unheated Basin | 2 stone and 1 gravel | Cobbled Deepslate | 1 block |
 | Mixer | 1 sand, 1 gravel, 1 clay ball | Dirt | 2 dirt |
 | Mixer with Kindled heat | 1 copper ingot and 1 zinc ingot | Brass Ingot | 2 ingots |
-| Saw | 1 oak log | Stripped Oak Log | 1 stripped log |
+| Saw, first pass | 1 oak log | Stripped Oak Log | 1 stripped log |
+| Saw, second pass | 1 stripped oak log | Oak Planks | 6 boards |
 | Wash | 1 Iron Fines | Washed Iron Grain | 2 grains |
 | Blast | 1 sand | Glass | 1 glass |
 
-Let both funnels work. The trial needs intake, processing and delivery. Leave the collection barrel free to receive the full batch.
+For boards from a fresh log, collect it after stripping, change the filter and feed it through again. Choose one pass per trial. Let both funnels work. The trial needs intake, processing and delivery. Leave the collection barrel free to receive the full batch.
 
 ### Fit the next pair
 
@@ -167,8 +168,10 @@ Build a Project Table at `(0,1,6)`. Face the first worker toward it from `(0,1,7
 | --- | --- | --- |
 | Press | Have the Press Golem press a gold ingot into a Golden Sheet. | Set the Mechanical Assembly Golem to Precision Mechanism. Supply the sheet, five small cogs, five large cogs and five iron nuggets for one sequence. Create can return a different result. Keep spare parts for another run. |
 | Mixer | Supply [Kindled heat](advanced-refinery.md#mixer-and-press-golems) below the table. Have the Mixer Golem mix a copper ingot and a zinc ingot into two brass ingots. | Have the Press Golem turn brass ingots into Brass Sheets. For a cold trial, mix dirt and press a copper sheet instead. |
-| Saw | Fit a [Tree Pot](garden.md) at `(1,1,7)` beside the Gardener. Add dirt and an oak sapling. Water speeds growth. Let the Gardener collect the harvest. | Set the [Artisan](advanced-refinery.md#artisan-golem) to Crafting and make oak planks from a harvested log. |
+| Saw | Fit a [Tree Pot](garden.md) at `(1,1,7)` beside the Gardener. Add dirt and an oak sapling. Water speeds growth. Let the Gardener collect the harvest. | Set the [Artisan](advanced-refinery.md#artisan-golem) to Crafting and order oak planks. Choose Continuous for repeat batches. At 256 RPM allow 6,144 SU for the Artisan alone. Use an Industrial Compact drive or a shared mill with room. |
 
 **Whisk works.** For a linked order, remove spare whisks and iron sheets from the table and leave the Press Golem idle. Supply five iron ingots and two Andesite Alloy. Order one Whisk from the Mixer Golem using the crafting recipe. Watch the Press Golem supply the sheets for that order.
 
 Wait for each worker to deliver. If a job stalls, check the shaft, the chosen recipe and the drawer's [stock and reserves](workshop-production.md). Return to the original workshop machine with the book to finish.
+
+For six boards per log, keep using the front saw in two passes. The rear Artisan makes four boards per log unattended. See [the sawmill supply and throughput trials](evidence/sawmill-784/README.md).

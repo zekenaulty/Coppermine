@@ -33,7 +33,7 @@ final class WorkshopTrial {
             case MILL_HOUSE -> AllItems.WHEAT_FLOUR.get();
             case PRESS_HOUSE -> alternate ? Items.COBBLED_DEEPSLATE : AllItems.COPPER_SHEET.get();
             case MIX_HOUSE -> alternate ? AllItems.BRASS_INGOT.get() : Items.DIRT;
-            case SAWMILL -> Items.STRIPPED_OAK_LOG;
+            case SAWMILL -> SawmillCut.forOrder(alternate).output();
             case WASH_HOUSE -> BuiltInRegistries.ITEM.get(Copperline.id("washed_iron_grain"));
             case BLAST_HOUSE -> Items.GLASS;
             default -> throw new IllegalArgumentException("No sample");
@@ -135,6 +135,8 @@ final class WorkshopTrial {
                 if (selected != product(f, basin)) return basin
                     ? "Filter only Cobbled Deepslate for the Basin."
                     : "Filter only Copper Sheet for the Depot.";
+            } else if (f == VillageBlueprint.SAWMILL) {
+                if (SawmillCut.forFilter(selected) == null) return "Filter only Stripped Oak Log or only Oak Planks.";
             } else if (f == VillageBlueprint.MIX_HOUSE && selected == AllItems.BRASS_INGOT.get()) {
                 if (!VillageBlueprint.basinHeater(level.getBlockState(lot.local(1, 0, 2))))
                     return "Fit a heater under the Basin or filter only Dirt.";
@@ -188,6 +190,8 @@ final class WorkshopTrial {
             alternate = compacting(level, lot);
         } else if (plan.stage() == 3 && plan.family() == VillageBlueprint.MIX_HOUSE)
             alternate = exitFilter(level, lot, plan.family()) == AllItems.BRASS_INGOT.get();
+        else if (plan.stage() == 3 && plan.family() == VillageBlueprint.SAWMILL)
+            alternate = exitFilter(level, lot, plan.family()) == Items.OAK_PLANKS;
         for (var proof : plan.proofs()) {
             var be = level.getBlockEntity(proof.at(lot));
             var tag = new CompoundTag();
@@ -260,6 +264,7 @@ final class WorkshopTrial {
                 if (!done(level.getBlockEntity(plan.proofs().getFirst().at(lot)), id)) return;
                 int need = switch (plan.family()) {
                     case MIX_HOUSE, WASH_HOUSE -> 2;
+                    case SAWMILL -> tag.getBoolean(ALTERNATE) ? 6 : 1;
                     default -> 1;
                 };
                 int shipped = (int) Math.min(need, tag.getInt("Shipped") + Math.min(need, units));
@@ -308,7 +313,7 @@ final class WorkshopTrial {
         return switch (f) {
             case MILL_HOUSE -> item == Items.WHEAT;
             case PRESS_HOUSE -> item == Items.COPPER_INGOT;
-            case SAWMILL -> item == Items.OAK_LOG;
+            case SAWMILL -> item == SawmillCut.forOrder(alternate).input();
             case WASH_HOUSE -> BuiltInRegistries.ITEM.getKey(item).equals(Copperline.id("iron_fines"));
             case BLAST_HOUSE -> item == Items.SAND;
             default -> false;

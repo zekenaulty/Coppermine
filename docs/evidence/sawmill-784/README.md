@@ -76,23 +76,6 @@ sh gradlew --offline --project-cache-dir .gradle/copper-tests -Pcoppermine -Pcop
 
 **All eight required tests passed** on the branch. [Selected server output](measurements.txt) includes the separate wiring trial. The five new tests in [SawmillStockGameTests](../../../coppermine/src/testmod/java/dev/zythis/coppermine/SawmillStockGameTests.java) run in `sawmill_stock:0`. The other three cover existing rotations, automatic stripping and the crew upgrade. Search for `SAWMILL` in the server log. Funnel timing depends on world position and the eight-tick pulse phase. Harvest rolls vary. Assertions use material balances and delivery order.
 
-### Dispatch's integration seam
+### Integrated orders
 
-The slice supplies [SawmillCut](../../../coppermine/src/main/java/dev/zythis/coppermine/SawmillCut.java). [Dispatch confirmed the wiring](https://github.com/zekenaulty/Coppermine/issues/784#issuecomment-8179452202). The pinned base alone only credits stripping. To reproduce the separate wiring check, compile with the following substitutions for this family and add the sixth test below.
-
-1. In `WorkshopTrial.check` at III allow a single output when `SawmillCut.forFilter(selected) != null`. Keep the existing `exitFilter` handling of mixed or absent selections. In `arm` snapshot `alternate = exitFilter(level, lot, plan.family()) == Items.OAK_PLANKS` for the Tier III saw. Keep the existing per-proof `ProcessBatch` serialization. False or missing continues to mean stripping.
-2. Use `SawmillCut.forOrder(alternate).output()` for the saw in `product` and `item == SawmillCut.forOrder(alternate).input()` in `acceptedInput`. Keep the fresh intake → processing → shipment checks and the current exit filter check.
-3. In `WorksProduction.sawn` pass `SawmillCut.observed(before, saw.inventory.getStackInSlot(1))` as the receipt item. Preserve the count and input-change guard. A missing or unrelated pair yields no receipt item.
-4. Suggested guide text for III is “To saw boards, filter only Oak Planks. Feed one Stripped Oak Log. Leave space for six boards.” For unattended V, specify Continuous. For 256 RPM, specify at least 6,144 SU on the Artisan shaft.
-5. Register the reciprocal invocation in a GameTest holder in the same package with `@PrefixGameTestTemplate(false)`.
-
-```java
-@GameTest(template = "works_lot", batch = "sawmill_stock", timeoutTicks = 600)
-public static void switchingTheExitCannotRewriteBoards(GameTestHelper h) {
-    SawmillStockGameTests.switched(h, SawmillCut.BOARDS);
-}
-```
-
-All six family tests passed in a private compilation using copies of the two shared classes with only those substitutions. The extra invocation requires the wiring. Add five to the required total for this branch or six including that invocation. Keep the combined PR's full CI and review.
-
-In each direction the test rejects a mixed filter, arms one order, changes the filter, ships the other product and reads the exit's saved data back. None of the intake, saw or delivery receipts is satisfied. Restoring the requested filter and feeding the correct material finishes the original order. A mismatched input and rolled output, or an empty stack, also fails recognition.
+The [automatic line](../../workshop-tiers.md#iii--ship-a-batch) now uses [SawmillCut](../../../coppermine/src/main/java/dev/zythis/coppermine/SawmillCut.java) to bind the intake and shipment to one order. Both reciprocal tests run in `sawmill_stock`. Each arms one cut, ships a different one, saves and restores the exit, then completes the original order. A six-board order needs all six boards in delivery receipts. Mixed filters cannot arm an order.

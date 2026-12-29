@@ -475,6 +475,11 @@ public final class SawmillStockGameTests {
         switched(h, SawmillCut.STRIP);
     }
 
+    @GameTest(template = "works_lot", batch = "sawmill_stock", timeoutTicks = 600)
+    public static void switchingTheExitCannotRewriteBoards(GameTestHelper h) {
+        switched(h, SawmillCut.BOARDS);
+    }
+
     static void switched(GameTestHelper h, SawmillCut expected) {
         var yard = new Yard(h);
         yard.install(3);

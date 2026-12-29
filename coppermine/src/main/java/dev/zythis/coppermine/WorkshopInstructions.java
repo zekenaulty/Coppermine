@@ -66,6 +66,8 @@ final class WorkshopInstructions {
         switch (family) {
             case PRESS_HOUSE, MIX_HOUSE, SAWMILL -> {
                 add(out, "Both crew members must face and reach the same Project Table. Check both shafts, even for a single order.");
+                if (family == VillageBlueprint.SAWMILL)
+                    add(out, "Set the Artisan to Continuous for stock. At 256 RPM it needs 6,144 SU. Use an Industrial Compact drive or a shared mill with room.");
                 if (family == VillageBlueprint.PRESS_HOUSE)
                     add(out, "Open Clockmaker for the optional manual bench. It stays independent of crew orders.");
             }
@@ -185,6 +187,10 @@ final class WorkshopInstructions {
         add(out, "Put the supply barrel before the feed funnel and a barrel past the exit funnel.");
         add(out, "Use First match, Always and 1 per turn on both. Keep the feed filter empty.");
         boolean choice = processChoices(out, family);
+        if (family == VillageBlueprint.SAWMILL) {
+            add(out, "For stripping, feed one Oak Log and filter only Stripped Oak Log. For six boards, feed one Stripped Oak Log and filter only Oak Planks.");
+            choice = true;
+        }
         var trial = batch(family);
         String product = choice ? "your chosen product" : trial.product();
         add(out, "Open the exit funnel empty-handed. Drag only " + product + " from JEI into its filter.");
@@ -270,7 +276,7 @@ final class WorkshopInstructions {
             }
             case SAWMILL -> {
                 if (!top) add(out, "Plant an Oak Sapling. Watch the Gardener harvest logs into the table drawer.");
-                else add(out, "Grow another oak harvest. Order Oak Planks from the Artisan in Crafting mode.");
+                else add(out, "Grow another oak harvest. Order Oak Planks in Crafting mode. Choose Continuous for repeat batches.");
                 add(out, "Bone meal speeds growth. Emptying the tray alone won't count as a harvest.");
             }
             default -> throw new IllegalArgumentException("Not a staffed workshop");

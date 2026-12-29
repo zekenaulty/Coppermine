@@ -57,7 +57,7 @@ public final class WorksProduction {
         // Create clears slot zero and writes the first rolled result into slot one.
         if (!before.isEmpty() && !ItemStack.isSameItem(before, after))
             VillageSchematics.produced(saw, "sawing", before.getCount(),
-                before.is(Items.OAK_LOG) ? saw.inventory.getStackInSlot(1).getItem() : null);
+                SawmillCut.observed(before, saw.inventory.getStackInSlot(1)));
     }
 
     /** A millstone used up input. */
