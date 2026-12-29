@@ -101,7 +101,7 @@ public final class ExplorationSites {
         return nearHome(x, z, 176);
     }
 
-    private static boolean nearHome(int x, int z, int radius) {
+    static boolean nearHome(int x, int z, int radius) {
         int dx = Math.abs(Math.floorMod(x + HubContent.SPACING/2, HubContent.SPACING) - HubContent.SPACING/2);
         int dz = Math.abs(Math.floorMod(z + HubContent.SPACING/2, HubContent.SPACING) - HubContent.SPACING/2);
         return dx <= radius && dz <= radius;
