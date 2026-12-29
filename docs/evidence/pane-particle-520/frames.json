@@ -1,0 +1,74 @@
+{
+  "original-item.png": {
+    "action": "1247a4d11b91",
+    "tick_span": [
+      498,
+      504
+    ],
+    "sha256": "ed4c7a1039d59f536cdcade6c0fb0752aa3ebdb691f51c6c55398476a6e83b1c"
+  },
+  "original-wall.png": {
+    "action": "e8ccd54001e7",
+    "tick_span": [
+      416,
+      417
+    ],
+    "sha256": "3d9264219540923d9084e232cbfa63957e30de6ce2bae4a2b8bd05406d89bf83"
+  },
+  "original-gap.png": {
+    "action": "a62b04a486e0",
+    "tick_span": [
+      437,
+      438
+    ],
+    "sha256": "8a468c37aeb40bcfe85afa4dbcfe01d8141a5e52f0159ed7021b573da50fe75e"
+  },
+  "original-restored.png": {
+    "action": "927bbd306b4d",
+    "tick_span": [
+      462,
+      464
+    ],
+    "sha256": "3d9264219540923d9084e232cbfa63957e30de6ce2bae4a2b8bd05406d89bf83"
+  },
+  "patched-item.png": {
+    "action": "219bdff39d38",
+    "tick_span": [
+      401,
+      402
+    ],
+    "sha256": "5b3b796090e2dc25422e7862a1e03518092280134ed158f87a638b6435825d68"
+  },
+  "patched-wall.png": {
+    "action": "fb4224d926f6",
+    "tick_span": [
+      334,
+      335
+    ],
+    "sha256": "3d9264219540923d9084e232cbfa63957e30de6ce2bae4a2b8bd05406d89bf83"
+  },
+  "patched-gap.png": {
+    "action": "ccedd5013ca6",
+    "tick_span": [
+      354,
+      354
+    ],
+    "sha256": "8a468c37aeb40bcfe85afa4dbcfe01d8141a5e52f0159ed7021b573da50fe75e"
+  },
+  "patched-restored.png": {
+    "action": "532952159460",
+    "tick_span": [
+      372,
+      373
+    ],
+    "sha256": "3d9264219540923d9084e232cbfa63957e30de6ce2bae4a2b8bd05406d89bf83"
+  },
+  "patched-reload.png": {
+    "action": "6c1931230974",
+    "tick_span": [
+      426,
+      426
+    ],
+    "sha256": "ab80f8d90d5984c75840cdcd0e6f81bea649f4884482e938d748d52d885a0747"
+  }
+}
