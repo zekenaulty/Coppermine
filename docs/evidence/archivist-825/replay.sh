@@ -34,7 +34,7 @@ max-players=1
 difficulty=peaceful
 PROPS
 export COPPERMINE_OFFLINE=1 JAVA_TOOL_OPTIONS=-XX:ActiveProcessorCount=3
-for phase in seed early late locked; do
+for phase in seed early late locked approach; do
   if [[ $phase != seed ]]; then cp -a "$Q/seed" "$R/k3-paid-825"; fi
   echo "$phase" > "$R/paid825.phase"
   log="$Q/$phase.log"
