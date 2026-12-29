@@ -32,6 +32,10 @@ public final class CoordinatorMenu extends AbstractContainerMenu implements Stat
     private String notice = "";
     private long savedId;
     private int saveReceipt;
+    // The client can request a view only. No destinations, counts or priorities cross back to the server.
+    public static final int TRIP = 1, LEAVE_TRIP = 2;
+    private ExpeditionPreview trip;
+    private long selectedOrder;
     private long nextUpdate;
     public CompoundTag snapshot = new CompoundTag();
 
@@ -69,6 +73,13 @@ public final class CoordinatorMenu extends AbstractContainerMenu implements Stat
     @Override public ItemStack quickMoveStack(Player player, int slot) { return ItemStack.EMPTY; }
     @Override public boolean clickMenuButton(Player player, int button) {
         if(StationNavigationState.handles(button))return navigation.click(player,button);
+        if (button == TRIP || button == LEAVE_TRIP) {
+            if (onBelt || !(player instanceof ServerPlayer sp) || sp.containerMenu != this || !stillValid(sp)
+                    || !(station == sp.level().getBlockEntity(pos)) || !getCarried().isEmpty()) return false;
+            if (button == TRIP && trip == null) trip = new ExpeditionPreview(selectedOrder);
+            if (button == LEAVE_TRIP) trip = null;
+            return true; // regular broadcast cadence bounds even repeated clicks
+        }
         if (button != 0 || !(player instanceof ServerPlayer sp) || sp.containerMenu != this
                 || !stillValid(sp) || !getCarried().isEmpty()) return false;
         if(onBelt)return BeltDockMenu.open(sp,station.docks(),-1);
@@ -76,7 +87,7 @@ public final class CoordinatorMenu extends AbstractContainerMenu implements Stat
         return true;
     }
     void apply(ServerPlayer player, Edit change) {
-        if (player.containerMenu!=this||!stillValid(player)) return;
+        if (player.containerMenu!=this||!stillValid(player)||trip!=null) return;
         var queue = station.coordinator();
         notice = "";
         if (!onBelt && change.action != Action.INSPECT && !IntegrationContent.mayModify(player, pos, InteractionHand.MAIN_HAND)) {
@@ -88,6 +99,7 @@ public final class CoordinatorMenu extends AbstractContainerMenu implements Stat
         }
         switch (change.action) {
             case INSPECT -> {
+                selectedOrder = change.id;
                 inspected = change.target.isEmpty() ? ItemStack.EMPTY : change.target.copyWithCount(1);
                 variants = inspected.isEmpty() ? List.of() : WorkshopCoordinator.variants(player.serverLevel(), inspected);
             }
@@ -102,6 +114,7 @@ public final class CoordinatorMenu extends AbstractContainerMenu implements Stat
                     savedId = queue.edit(player.serverLevel(), change.id, product, change.recipe,
                         change.keep, change.quantity, knowledge,change.once,ProductionMastery.issuer(player)) ? change.id : 0;
                 }
+                if (savedId > 0) selectedOrder = savedId;
                 saveReceipt++;
                 notice = savedId > 0 ? "Order saved" : !full.isEmpty() ? full : "Check recipe or queue";
             }
@@ -126,7 +139,12 @@ public final class CoordinatorMenu extends AbstractContainerMenu implements Stat
         var queue = station.coordinator();
         var data = new CompoundTag();
         var orders = new ListTag();
-        for (var order : queue.orders(ws)) {
+        var views = queue.orders(ws);
+        if (station == ws && !onBelt) {
+            data.putBoolean("CanPreview", true);
+            if (trip != null) data.put("Trip", trip.read(player, station, views));
+        }
+        for (var order : views) {
             var row = new CompoundTag();
             row.putLong("Id", order.id());
             row.put("Target", order.target().save(player.registryAccess()));

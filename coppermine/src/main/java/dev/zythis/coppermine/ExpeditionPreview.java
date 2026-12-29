@@ -1,0 +1,222 @@
+package dev.zythis.coppermine;
+
+import static net.minecraft.world.item.Items.STONE;
+import static net.minecraft.world.item.Items.STONE_BRICKS;
+
+import java.util.Collections;
+import java.util.List;
+import java.util.Map;
+import java.util.UUID;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.block.entity.BarrelBlockEntity;
+import net.neoforged.neoforge.capabilities.Capabilities;
+import net.neoforged.neoforge.items.ItemHandlerHelper;
+
+/**
+ * One viewer, one standing order and one drawer. Compare the next four plain bricks, never
+ * extrapolate a clock rate. Only the player's existing paper and Deliver controls can choose a job.
+ */
+final class ExpeditionPreview {
+    private long selected;
+    private GolemMobility.Port observed;
+    private long observedCount;
+
+    ExpeditionPreview(long selected) { this.selected = selected; }
+
+    record Destination(ConstructionSupply.Site site, int need, boolean active, String detail) {
+        static Destination blocked(String detail) { return new Destination(null, 0, false, detail); }
+        ConstructionSupply.Assignment assignment() {
+            return new ConstructionSupply.Assignment(site, Collections.nCopies(need, List.of(STONE_BRICKS)), Map.of());
+        }
+    }
+
+    CompoundTag read(ServerPlayer viewer, ProjectTableEntity table, List<WorkshopCoordinator.OrderView> orders) {
+        var data = new CompoundTag();
+        if (table.portable() || table.isRemoved() || table.getLevel() != viewer.level()
+                || !Blueprints.access(viewer, table.getBlockPos(), true)
+                || viewer.level().getBlockEntity(table.getBlockPos()) != table
+                || !table.canOpen(viewer) || !table.coordinator().enabled()) {
+            data.putString("Problem", "Check access at a placed Project Table.");
+            return data;
+        }
+        if (selected == 0) selected = orders.stream().filter(o -> o.keepStock() && o.target().is(STONE_BRICKS))
+                .findFirst().or(() -> orders.stream().filter(WorkshopCoordinator.OrderView::keepStock).findFirst())
+                .map(WorkshopCoordinator.OrderView::id).orElse(0L);
+        var order = orders.stream().filter(o -> o.id() == selected).findFirst().orElse(null);
+        if (order == null || !order.keepStock()) {
+            data.putString("Problem", order == null && selected != 0 ? "Order changed. Select it again in Orders."
+                    : "Select a Keep in stock order. For the path, choose Stone Bricks.");
+            return data;
+        }
+        var sample = order.target();
+        long exact = table.physicalSupply(sample);
+        long available = table.availableSupply(sample);
+        long deficit = Math.max(0, order.quantity() - order.stock() - order.pending());
+        data.putLong("Order", order.id());
+        data.putString("Product", sample.getHoverName().getString());
+        data.putLong("OnHand", order.stock());
+        data.putLong("Other", order.stock() - exact);
+        data.putLong("Protected", exact - available);
+        data.putInt("Floor", table.protectedUnits(sample));
+        data.putLong("Free", available);
+        data.putLong("Pending", order.pending());
+        data.putLong("Need", deficit);
+        data.putInt("Target", order.quantity());
+        data.putString("Status", order.status());
+        if (!sample.is(STONE_BRICKS)) {
+            data.putString("Reason", "For two jobs, select Stone Bricks.");
+            return data;
+        }
+        var crew = table.coordinator().crew(table);
+        var path = path(viewer, table, crew);
+        var port = receiver(viewer, table, crew);
+        data.putString("Path", path.detail());
+        data.putString("Port", port.detail());
+        data.putBoolean("Paving", path.active());
+        data.putBoolean("Sending", port.active());
+        long batch = nextBatch(data, table, order, crew, deficit);
+        // Pending is counted by type. It can suppress a second craft but cannot promise a plain stack.
+        long after = Math.max(0L, exact + batch - table.protectedUnits(sample));
+        int pieces = (int) Math.min(4, after);
+        data.putInt("Batch", pieces);
+        if (path.site() != null && port.site() != null) {
+            data.put("Pave", compare(path, port, pieces, true));
+            data.put("Send", compare(path, port, pieces, false));
+        }
+        return data;
+    }
+
+    private static long nextBatch(CompoundTag data, ProjectTableEntity table, WorkshopCoordinator.OrderView order,
+                                  List<AbstractMechanicalGolemEntity> crew, long deficit) {
+        if (order.pending() > 0) {
+            data.putString("Reason", "Paid · if plain stock arrives");
+            return Math.min(4, order.pending());
+        }
+        if (order.paused()) data.putString("Reason", "Paused · resume in Orders");
+        else if (deficit == 0) data.putString("Reason", order.stock() > table.physicalSupply(order.target())
+                ? "Target counts variants · supply plain" : "Target met · raise it for surplus");
+        else {
+            var recipe = WorkshopPlanner.producer((net.minecraft.server.level.ServerLevel)table.getLevel(), order.recipe());
+            if (recipe == null || recipe.kind() != WorkshopPlanner.Kind.CRAFT || recipe.inputs().size() != 4
+                    || recipe.inputs().stream().anyMatch(i -> !i.test(new ItemStack(STONE)))
+                    || recipe.outputs().size() != 1 || !ItemStack.matches(recipe.outputs().getFirst(), new ItemStack(STONE_BRICKS, 4))) {
+                data.putString("Reason", "Select the four-stone craft");
+            } else if (!table.coordinator().canStart(table, order, crew)) {
+                data.putString("Reason", "Check producer · " + order.status());
+            } else {
+                long stone = table.availableSupply(new ItemStack(STONE));
+                if (stone >= 4) {
+                    data.putString("Reason", "Expected · 4 stone → 4 bricks");
+                    return 4;
+                }
+                data.putString("Reason", "Supply " + (4 - stone) + " more unprotected stone");
+            }
+        }
+        return 0;
+    }
+
+    /** Alternatives, never additive. No paid or forecast items go into the real drawer. */
+    static CompoundTag compare(Destination path, Destination port, int pieces, boolean pave) {
+        var needs = pave ? List.of(path.assignment(), port.assignment()) : List.of(port.assignment(), path.assignment());
+        var plan = ConstructionSupply.quote(needs, Map.of(STONE_BRICKS, (long) pieces), Map.of(),
+                new ConstructionSupply.Fuel(net.minecraft.world.item.Items.COAL, 0, 0));
+        var result = new CompoundTag();
+        result.putLong("Path", plan.ready().getOrDefault(new ConstructionSupply.Order(path.site(), STONE_BRICKS), 0L));
+        result.putLong("Port", plan.ready().getOrDefault(new ConstructionSupply.Order(port.site(), STONE_BRICKS), 0L));
+        return result;
+    }
+
+    private static Destination path(ServerPlayer viewer, ProjectTableEntity table, List<AbstractMechanicalGolemEntity> crew) {
+        // Peek rather than creating a new commission ledger when the viewer has never built anything.
+        var ledger = viewer.getPersistentData().getCompound(Player.PERSISTED_NBT_TAG)
+                .getCompound("CoppermineCopperline").getCompound("VillageCommissions");
+        var plot = Blueprints.active(ledger);
+        var paper = plot.getCompound(Blueprints.PAPER);
+        if (!paper.hasUUID("Copy") || plot.getBoolean("Consumed") || paper.contains("Palette")
+                || ConstructionPlan.works(paper.getString("Design")) != VillageBlueprint.WALK)
+            return Destination.blocked("Anchor a personal Footpath lanterns plan");
+        var level = viewer.serverLevel();
+        var ground = Blueprints.ground(plot);
+        if (!Blueprints.sameWorld(viewer, plot) || !level.isLoaded(ground) || !viewer.blockPosition().closerThan(ground, 128))
+            return Destination.blocked("Unknown · return within 128 blocks");
+        if (!VillageCommissions.mayBuild(viewer)) return Destination.blocked("Check Survival building rights");
+        int need = 0;
+        boolean others = false;
+        for (var cell : Blueprints.cells(viewer, plot)) {
+            var at = ground.offset(cell.offset());
+            if (!level.hasChunksAt(at.offset(-1,0,-1), at.offset(1,0,1)) || !Blueprints.access(viewer, at, true))
+                return Destination.blocked("Unknown · load path and check access");
+            if (cell.matches(level, at)) continue;
+            if (cell.clearance() || !level.isEmptyBlock(at)) return Destination.blocked("Clear " + at.toShortString());
+            if (cell.symbol() == 'F') need++;
+            else others = true;
+        }
+        if (need == 0) return Destination.blocked(others ? "Paved · finish fittings" : "Blocks match · check Finish");
+        if (need != 4) return Destination.blocked(need + " pavers left · leave four to compare");
+        boolean assigned = false;
+        for (var worker : crew) {
+            if (!(worker instanceof ArtisanGolemEntity artisan) || artisan.buildOrder() == null
+                    || !artisan.buildOrder().assignedTo(viewer, table, plot)) continue;
+            if (!Blueprints.access(viewer, worker.getBlockPos(), true)) return Destination.blocked("Check builder access");
+            if (!artisan.buildOrder().masonry()) return Destination.blocked("Reassign with clay brick offhand");
+            if (!artisan.builder.load().isEmpty()) return Destination.blocked("Builder carrying " + artisan.builder.load().getCount());
+            if (artisan.isPausedByRedstone() || artisan.workRpm() == 0) return Destination.blocked("Power the builder");
+            assigned = true;
+        }
+        var site = new ConstructionSupply.Site(viewer.getUUID(), paper.getUUID("Copy"), level.dimension().location(),
+                ground, Blueprints.facing(plot));
+        return new Destination(site, need, assigned, "4 pavers · " + (assigned ? "assigned" : "needs paper")
+                + (others ? " · fittings left" : ""));
+    }
+
+    private Destination receiver(ServerPlayer viewer, ProjectTableEntity table, List<AbstractMechanicalGolemEntity> crew) {
+        var couriers = crew.stream().filter(w -> w.mobility.mine(viewer) && w.mobility.mode() == GolemMobility.Mode.DELIVER
+                && !w.mobility.villageAssigned() && w.mobility.sample().is(STONE_BRICKS)).toList();
+        if (couriers.size() != 1) return Destination.blocked("Set one Deliver worker to plain bricks");
+        var worker = couriers.getFirst();
+        var drive = worker.mobility;
+        if (!Blueprints.access(viewer, worker.getBlockPos(), true)) return Destination.blocked("Check courier access");
+        if (!drive.sample().isComponentsPatchEmpty()) return Destination.blocked("Use a plain Stone Bricks sample");
+        if (drive.away() || !drive.cargo().isEmpty())
+            return Destination.blocked(drive.phase() + " · cargo " + drive.cargo().getCount() + " · check dock");
+        if (!drive.localPorts() || drive.ports().size() != 1) return Destination.blocked("Link one local receiver");
+        var port = drive.ports().getFirst();
+        var level = viewer.serverLevel();
+        var pos = port.pos();
+        if (!level.isLoaded(pos)) return Destination.blocked(port.equals(observed)
+                ? "Unknown · last seen " + observedCount + " plain" : "Unknown · load receiver");
+        if (!Blueprints.access(viewer, pos, true)) return Destination.blocked("Check receiver access");
+        if (!port.current(level)) return Destination.blocked("Receiver changed · clear and relink");
+        var store = StationEndpoint.storage(level, pos);
+        if (store == table || !(store instanceof ProjectTableEntity || store instanceof BarrelBlockEntity))
+            return Destination.blocked("Link another table or barrel");
+        if (store instanceof BarrelBlockEntity b && b.getLootTable() != null || !store.canOpen(viewer))
+            return Destination.blocked("Check receiver lock or loot");
+        var sample = new ItemStack(STONE_BRICKS);
+        long held = 0;
+        if (store instanceof ProjectTableEntity other) held = other.physicalSupply(sample);
+        else for (int i = 0; i < store.getContainerSize(); i++) {
+            var stack = store.getItem(i);
+            if (ItemStack.isSameItemSameComponents(stack, sample)) held += stack.getCount();
+        }
+        observed = port;
+        observedCount = held;
+        var handler = level.getCapability(Capabilities.ItemHandler.BLOCK, pos, port.face());
+        if (handler == null || handler.getSlots() == 0) return Destination.blocked("Open the linked input face");
+        if (!ItemHandlerHelper.insertItemStacked(handler, sample.copyWithCount(4), true).isEmpty())
+            return Destination.blocked(held + " here · make room for four");
+        if (!pos.closerThan(worker.getBlockPos(), CopperlineConfig.mobileRange()))
+            return Destination.blocked("Move the dock closer");
+        if (drive.charge() < drive.reserve(pos)) return Destination.blocked("Charge to " + drive.reserve(pos) + " DU");
+        if (worker.dispatchPaid() || worker.isPausedByRedstone())
+            return Destination.blocked("Finish paid work or unpause");
+        var exit = worker.getBlockPos().relative(worker.facing());
+        if (!level.isLoaded(exit) || !level.getBlockState(exit).getCollisionShape(level, exit).isEmpty())
+            return Destination.blocked("Clear courier exit");
+        var site = new ConstructionSupply.Site(viewer.getUUID(), port.receiver(), level.dimension().location(), pos, port.face());
+        return new Destination(site, 4, drive.enabled(), held + " here · Deliver " + (drive.enabled() ? "on" : "off"));
+    }
+}

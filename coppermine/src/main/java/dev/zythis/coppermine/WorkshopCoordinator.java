@@ -401,6 +401,17 @@ public final class WorkshopCoordinator {
                 || active.version!=order.version || !active.recipe.equals(task.id)))return false;
         return requirements(w,task,ws,order.knowledge).isEmpty();
     }
+    /** Same worker, knowledge and recipe checks as dispatch, without claiming a job or moving its cursor. */
+    boolean canStart(GolemWorkstation ws, OrderView order, List<AbstractMechanicalGolemEntity> crew) {
+        int slot = index(order.id());
+        if (slot < 0 || !enabled() || queue.get(slot).paused || !(table.getLevel() instanceof ServerLevel level))
+            return false;
+        var job = queue.get(slot).job;
+        var operation = task(level, job.recipe);
+        return operation != null && job.recipe.equals(order.recipe()) && crew.stream()
+                .anyMatch(w -> !w.mobility.away() && eligible(w, operation, ws, job));
+    }
+
     private boolean best(AbstractMechanicalGolemEntity candidate,Task task,GolemWorkstation ws,List<AbstractMechanicalGolemEntity> crew,Job order) {
         if(!eligible(candidate,task,ws,order))return false;
         int rank=rank(candidate,task);

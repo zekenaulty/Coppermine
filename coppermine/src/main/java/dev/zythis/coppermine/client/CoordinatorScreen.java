@@ -31,6 +31,10 @@ public final class CoordinatorScreen extends StationInventoryScreen<CoordinatorM
     @Override protected StationNavigation navigation() { return rail; }
     private Button ordersTab, crewTab, up, down, pause, remove, save, policy, previousRecipe, nextRecipe;
     private EditBox amount, search;
+    private Button tripTab, pave, send;
+    private final Button[] horizons = new Button[3];
+    private boolean trip, paving = true;
+    private int minutes = 60;
     private CompoundTag indexed;
     private final List<String> names=new ArrayList<>();
     private final List<Integer> matches=new ArrayList<>();
@@ -69,10 +73,19 @@ public final class CoordinatorScreen extends StationInventoryScreen<CoordinatorM
         search.setHint(Component.literal("Find output"));
         search.setValue(query);
         search.setResponder(value->{offset=0;sync();});
-        ordersTab = button("Orders", 6, 17, 54, () -> crew=false);
+        ordersTab = button("Orders", 6, 17, 54, () -> tab(false, false));
         crewTab = button(menu.onBelt?"Docks":"Crew", 62, 17, 48, () -> {
-            if(menu.onBelt)minecraft.gameMode.handleInventoryButtonClick(menu.containerId,0);else crew=true;
+            if(menu.onBelt)minecraft.gameMode.handleInventoryButtonClick(menu.containerId,0);else tab(true, false);
         });
+        tripTab = button("Trip", 112, 17, 58, () -> tab(false, true));
+        tripTab.setTooltip(net.minecraft.client.gui.components.Tooltip.create(Component.literal(
+                "Preview a standing order before leaving. No work starts and nothing is reserved.")));
+        for (int i = 0; i < horizons.length; i++) {
+            int duration = 30 * (i + 1);
+            horizons[i] = button(duration + " min", 6 + 67*i, 66, 36, () -> minutes = duration);
+        }
+        pave = button("If I pave first", 6, 143, 99, () -> paving = true);
+        send = button("If I send first", 107, 143, 99, () -> paving = false);
         up = button("‹", 172, 17, 16, () -> {offset--;sync();});
         down = button("›", 190, 17, 16, () -> {offset++;sync();});
         for (int i=0; i<VISIBLE; i++) {
@@ -104,9 +117,16 @@ public final class CoordinatorScreen extends StationInventoryScreen<CoordinatorM
     }
     public Rect2i targetArea() { return new Rect2i(leftPos+6, topPos+105, 19,19); }
     @Override public List<Rect2i> capabilityAreas(){return rail==null?List.of():rail.areas();}
-    public boolean editingOrders() { return !crew; }
+    private void tab(boolean workers, boolean preview) {
+        if (trip != preview) stationButton(preview ? CoordinatorMenu.TRIP : CoordinatorMenu.LEAVE_TRIP);
+        crew = workers;
+        trip = preview;
+        setFocused(null);
+        sync();
+    }
+    public boolean editingOrders() { return !crew && !trip; }
     public void acceptTarget(ItemStack sample) {
-        if (sample.isEmpty() || crew || saving) return;
+        if (sample.isEmpty() || !editingOrders() || saving) return;
         draft=sample.copyWithCount(1);
         recipe="";
         edit(Action.INSPECT);
@@ -178,15 +198,25 @@ public final class CoordinatorScreen extends StationInventoryScreen<CoordinatorM
             saving=false;
         }
         if(!saving&&selected!=0&&selectedRow().isEmpty())selected=0;
-        search.visible=!crew;
+        tripTab.visible = menu.snapshot.getBoolean("CanPreview");
+        tripTab.active = !saving && menu.getCarried().isEmpty();
+        StationUi.select(tripTab, trip);
+        for (int i = 0; i < horizons.length; i++) {
+            horizons[i].visible = trip;
+            StationUi.select(horizons[i], minutes == 30 * (i + 1));
+        }
+        send.visible = pave.visible = trip && menu.snapshot.getCompound("Trip").contains("Pave");
+        StationUi.select(pave, paving);
+        StationUi.select(send, !paving);
+        search.visible=editingOrders();
         filterOrders();
         int size=matches.size();
         offset=Math.clamp(offset,0,Math.max(0,size-VISIBLE));
-        StationUi.select(ordersTab,!crew); StationUi.select(crewTab,crew);
-        up.visible=down.visible=!crew;
+        StationUi.select(ordersTab,editingOrders()); StationUi.select(crewTab,crew);
+        up.visible=down.visible=editingOrders();
         up.active=offset>0; down.active=offset+VISIBLE<size;
         for (int i=0;i<VISIBLE;i++) {
-            var b=rows[i]; b.visible=!crew && i+offset<size;
+            var b=rows[i]; b.visible=editingOrders() && i+offset<size;
             if (!b.visible) continue;
             var row=order(offset+i);
             String count=row.getBoolean("Once")?row.getInt("Quantity")+" left":row.getBoolean("Keep") ? row.getLong("Stock")+"/"+row.getInt("Quantity") : "Continuous";
@@ -195,8 +225,8 @@ public final class CoordinatorScreen extends StationInventoryScreen<CoordinatorM
             b.setMessage(Component.literal(font.plainSubstrByWidth(name,184-font.width(suffix))+suffix));
             StationUi.select(b,row.getLong("Id")==selected);
         }
-        for (var b:editButtons) b.visible=!crew;
-        amount.visible=!crew && (keep||once);
+        for (var b:editButtons) b.visible=editingOrders();
+        amount.visible=editingOrders() && (keep||once);
         boolean existing=!selectedRow().isEmpty();
         pause.active=remove.active=existing && !saving;
         pause.setMessage(Component.literal(selectedRow().getBoolean("Paused")?"Resume":"Pause"));
@@ -236,20 +266,20 @@ public final class CoordinatorScreen extends StationInventoryScreen<CoordinatorM
         return super.keyPressed(key,scan,mods);
     }
     @Override public boolean mouseClicked(double x,double y,int button) {
-        if (!crew && targetArea().contains((int)x,(int)y) && !menu.getCarried().isEmpty()) {
+        if (editingOrders() && targetArea().contains((int)x,(int)y) && !menu.getCarried().isEmpty()) {
             acceptTarget(menu.getCarried()); return true;
         }
         return super.mouseClicked(x,y,button);
     }
     @Override public boolean mouseScrolled(double mx,double my,double dx,double dy) {
-        if (!crew && mx>=leftPos+6 && mx<leftPos+206 && my>=topPos+35 && my<topPos+83 && dy!=0) {
+        if (editingOrders() && mx>=leftPos+6 && mx<leftPos+206 && my>=topPos+35 && my<topPos+83 && dy!=0) {
             offset+=dy>0?-1:1; sync(); return true;
         }
         return super.mouseScrolled(mx,my,dx,dy);
     }
     @Override protected void renderBg(GuiGraphics g,float dt,int mx,int my) {
         stationFrame(g, crew ? StationArt.CREW : StationArt.COORDINATOR); rail.render(g,font);
-        if (!crew) {
+        if (editingOrders()) {
             StationUi.ghostSlot(g,leftPos+7,topPos+106);
             if (!draft.isEmpty()) g.renderItem(draft,leftPos+7,topPos+106);
         }
@@ -259,6 +289,10 @@ public final class CoordinatorScreen extends StationInventoryScreen<CoordinatorM
         StationUi.line(g,font,Component.literal(text),x,y,w,color);
     }
     @Override protected void renderLabels(GuiGraphics g,int mx,int my) {
+        if (trip) {
+            drawTrip(g, mx - leftPos, my - topPos);
+            return;
+        }
         if (crew || !menu.snapshot.contains("Capacity")) StationUi.line(g,font,title,6,5,126,StationUi.INK);
         else line(g,bookSummary(),6,5,126,menu.snapshot.getInt("Queued")>menu.snapshot.getInt("Capacity")?StationUi.ERROR:StationUi.INK);
         if (crew) {
@@ -272,7 +306,7 @@ public final class CoordinatorScreen extends StationInventoryScreen<CoordinatorM
                 line(g,job+w.getString("Pos"),8,y+21,195,StationUi.MUTED);
             }
         } else {
-            line(g,matches.isEmpty()?"No match":(offset+1)+"–"+Math.min(offset+VISIBLE,matches.size())+"/"+matches.size(),
+            if (!tripTab.visible) line(g,matches.isEmpty()?"No match":(offset+1)+"–"+Math.min(offset+VISIBLE,matches.size())+"/"+matches.size(),
                 114,21,54,StationUi.MUTED);
             line(g,draft.isEmpty()?"Drag an item here from JEI":draft.getHoverName().getString(),30,109,174,StationUi.INK);
             String path=recipe.contains(":")?recipe.substring(recipe.indexOf(':')+1):recipe;
@@ -292,6 +326,10 @@ public final class CoordinatorScreen extends StationInventoryScreen<CoordinatorM
     }
     @Override public void render(GuiGraphics g,int x,int y,float dt) {
         super.render(g,x,y,dt); renderTooltip(g,x,y);
+        if (trip) {
+            if (tripTip != null) tip(g, tripTip, x, y);
+            return;
+        }
         if (crew) {
             int row=Math.floorDiv(y-topPos-39,36);
             var entries=menu.snapshot.getList("Workers",Tag.TAG_COMPOUND);
@@ -306,6 +344,62 @@ public final class CoordinatorScreen extends StationInventoryScreen<CoordinatorM
             tip(g,selectedRow().isEmpty()&&full()?menu.snapshot.getString("Full"):selectedRow().getString("Status"),x,y);
         else if (x>=leftPos+6 && x<leftPos+132 && y>=topPos+3 && y<topPos+15 && menu.snapshot.contains("Capacity")) tip(g,bookDetail(),x,y);
     }
+    private String tripTip;
+    private void drawTrip(GuiGraphics g, int x, int y) {
+        tripTip = null;
+        var d = menu.snapshot.getCompound("Trip");
+        line(g, "Trip preview · loaded only", 7, 5, 199, StationUi.INK);
+        if (d.isEmpty() || d.contains("Problem")) {
+            StationUi.status(g, font, Component.literal(d.isEmpty() ? "Checking this table…" : d.getString("Problem")),
+                    8, 64, 196, 4, StationUi.INK);
+            return;
+        }
+        line(g, minutes + " min · " + (minutes * 1200) + " ticks at 20 TPS", 8, 55, 196, StationUi.MUTED);
+        boolean active = d.getBoolean("Sending"), building = d.getBoolean("Paving");
+        String next = building && active ? "Both on · either may take it" : building ? "Path assigned"
+                : active ? "Deliver on" : "Both waiting";
+        String path = "Path · " + d.getString("Path"), port = "Port · " + d.getString("Port");
+        String[] rows = {
+            "Known · " + d.getString("Product") + "   " + d.getLong("OnHand") + " / " + d.getInt("Target"),
+            "Protected " + d.getLong("Protected") + "    Free " + d.getLong("Free") + "    Paid " + d.getLong("Pending"),
+            "Short " + d.getLong("Need") + " · " + d.getString("Reason"),
+            d.contains("Path") ? path : d.getString("Status"),
+            d.contains("Port") ? port : "Check Crew for worker details",
+            d.contains("Path") ? next + " · " + d.getInt("Batch") + " in quote" : "One local order only"
+        };
+        for (int i = 0; i < rows.length; i++) {
+            int at = 67 + i * 12;
+            line(g, rows[i], 8, at, 196, i == 2 ? StationUi.MUTED : StationUi.INK);
+            if (x < 6 || x >= 206 || y < at - 1 || y >= at + 11) continue;
+            tripTip = switch (i) {
+                case 0 -> rows[i] + ". On hand includes protected stock and " + d.getLong("Other")
+                        + " with other components. The target counts all variants.";
+                case 1 -> rows[i] + ". Reserve floor " + d.getInt("Floor")
+                        + ". Free is matching stock above it. Paid is pending by type, never free before arrival.";
+                case 2 -> rows[i] + ". " + d.getString("Status") + ". Short excludes paid stock.";
+                case 3 -> rows[i] + ". A builder needs you within 128 blocks. Placed blocks and inspection are separate.";
+                case 4 -> rows[i] + ". Port stock is what is there now. Deliver repeats while enabled and can take up to 16.";
+                default -> rows[i] + ". Only the next four plain bricks are compared. No holds. Existing cargo stays with its worker.";
+            };
+        }
+        if (d.contains("Pave")) {
+            var choice = d.getCompound(paving ? "Pave" : "Send");
+            line(g, "Expected · path " + choice.getLong("Path") + "    port " + choice.getLong("Port"), 8, 162, 195, StationUi.INK);
+            String action = paving ? "Deliver off · paper + brick offhand" : "Stop builder with paper · Deliver on";
+            line(g, action, 8, 173, 195, StationUi.MUTED);
+            if (x >= 6 && x < 206 && y >= 143 && y < 184)
+                tripTip = (paving ? "Switch Deliver off before pickup. Assign an idle Artisan with plain paper and a clay brick in your offhand."
+                        : "Use paper on the assigned Artisan to stop it. On the courier, turn Deliver on under Order → Power and routes.")
+                        + " Preview only. Wait for carried stock to settle first.";
+        } else {
+            StationUi.status(g, font, Component.literal(d.contains("Path") ? "Compare four open pavers with one linked receiver. Hover for details."
+                    : "For the comparison, keep Stone Bricks in stock and leave four pavers open."), 8, 147, 196, 3, StationUi.MUTED);
+        }
+        line(g, "Away · unknown output, no ETA", 8, 187, 196, StationUi.INK);
+        if (x >= 6 && x < 206 && (y >= 35 && y < 65 || y >= 185 && y < 198))
+            tripTip = "All three trips use this same demand. Workers need loaded chunks. Building also needs you nearby. No offline production is assumed.";
+    }
+
     private void tip(GuiGraphics g,String value,int x,int y) {
         if (!value.isEmpty()) g.renderTooltip(font,font.split(Component.literal(value),Math.min(230,width-20)),x,y);
     }
