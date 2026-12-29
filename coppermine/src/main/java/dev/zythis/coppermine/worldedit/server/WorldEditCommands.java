@@ -48,8 +48,10 @@ public final class WorldEditCommands {
         WorldEditHelpCommands.register(root);
 
         var rootNode = dispatcher.register(root);
+        // Brigadier follows the redirect for subcommands only. Bare /we needs its own executor.
         dispatcher.register(Commands.literal(WorldEditConstants.COMMAND_ALIAS)
                 .requires(WorldEditAccess::canUse)
+                .executes(rootNode.getCommand())
                 .redirect(rootNode));
     }
 }

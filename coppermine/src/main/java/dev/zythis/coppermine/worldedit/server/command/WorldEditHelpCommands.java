@@ -29,14 +29,20 @@ public final class WorldEditHelpCommands {
                 "/we size, /we count <mask>, /we distr [--top <n>]",
                 "/we stack <n> [dir], /we move <dist> <dir> [--leaveAir], /we smooth [n] [--mask <m>]"));
         TOPICS.put("shapes", List.of(
-                "Direct or under /we shape: /we sphere, /we ellipsoid, /we cyl|cylinder, /we cone, /we pyramid",
-                "Flags: --hollow [thickness] and --at <x y z> in either order",
-                "/we frustum <pat> <radius> <topRadius> <height>, /we torus <pat> <radius> <tubeRadius> [x|y|z] (same flags)",
-                "/we dome <pat> <radius> or <rx> <rz> <height>, /we helix <pat> <radius> <pitch> <height> [cw|ccw] (same flags)",
-                "/we arch <pat> <radius> <height> <depth> [dir] [--thickness <t>] [--at <x y z>]",
                 "/we shape line <pat> <len> [dir] [--thickness <t>] [--at <x y z>]",
                 "/we line <pat> [--thickness <t>] (cuboid diagonal or poly/convex polyline)",
-                "/we curve <pat> [--thickness <t>] [--closed] (3+ poly/convex spline; also /we shape curve)"));
+                "/we curve <pat> [--thickness <t>] [--closed] (3+ poly/convex points, also /we shape curve)",
+                "/we arch <pat> <radius> <height> <depth> [dir] [--thickness <t>] [--at <x y z>]",
+                "Use /we or /we shape for the following. Add --hollow [thickness] and --at <x y z> in either order.",
+                "/we frustum <pat> <radius> <topRadius> <height>",
+                "/we torus <pat> <radius> <tubeRadius> [x|y|z]",
+                "/we dome <pat> <radius> or <rx> <rz> <height>",
+                "/we helix <pat> <radius> <pitch> <height> [cw|ccw]",
+                "/we sphere <pat> <radius>, /we ellipsoid <pat> <rx> <ry> <rz>",
+                "/we cyl <pat> <rx> <rz> <height> (also /we cylinder)",
+                "/we cone <pat> <rx> <rz> <height>",
+                "/we pyramid <pat> <radius> or <rx> <rz> <height>",
+                "Try /we cyl stone_bricks 4 4 6 --hollow"));
         TOPICS.put("terrain", List.of(
                 "/we fill <pat> <radius> [depth] [--at <x y z>] (vertical basin fill)",
                 "/we fillr <pat> <radius> [depth] [--at <x y z>] (recursive 3D overhang fill)",
@@ -64,6 +70,7 @@ public final class WorldEditHelpCommands {
     }
 
     public static LiteralArgumentBuilder<CommandSourceStack> register(LiteralArgumentBuilder<CommandSourceStack> root) {
+        root.executes(c -> showOverview(c.getSource()));
         return root.then(Commands.literal("help")
                 .executes(c -> showOverview(c.getSource()))
                 .then(Commands.argument("topic", StringArgumentType.word())
@@ -75,12 +82,13 @@ public final class WorldEditHelpCommands {
         source.sendSuccess(() -> Component.literal(
                 "WorldEdit topics: " + String.join(", ", TOPICS.keySet()) + " (use /we help <topic>)."), false);
         source.sendSuccess(() -> Component.literal(
-                "Common: /we cyl, /we cone, /we pyramid, /we frustum, /we arch, /we torus, /we dome, /we helix, /we sphere, /we walls, /we line, /we curve, "
-                        + "/we fill, /we drain, /we smooth, /we copy, /we cut, /we paste, /we undo."), false);
+                "Use /we shape for sizes and examples. Try /we cyl, /we cone or /we pyramid."), false);
+        source.sendSuccess(() -> Component.literal(
+                "Select two corners with the wand, then try /we walls stone_bricks. Use /we undo to revert an edit."), false);
         return 1;
     }
 
-    private static int showTopic(CommandSourceStack source, String rawTopic) {
+    static int showTopic(CommandSourceStack source, String rawTopic) {
         String key = rawTopic.trim().toLowerCase(Locale.ROOT);
         List<String> lines = TOPICS.get(key);
         if (lines == null) {
