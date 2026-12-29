@@ -28,9 +28,11 @@ Throughout this guide, stand in the street looking into the building. Read coord
 
 ## Take one tier at a time
 
+**Bring a plain book to any of the six workshops.** The written island guide cannot open an upgrade. On [Sky Island 784](evidence/784-island-water-commission/README.md), the starter barrel supplied sugar cane and a cow dropped leather. Turn three cane into three paper and combine them with one leather. You keep both books.
+
 1. **Crouch-use a plain book** in your main hand on the machine in the table. Check the building ID. At a Tier III mill, use the alternative plan button to compare **Ore mill** and **Crushing plant** before starting a guide. Tier V follows your chosen branch.
 2. Use the arrows to change height. **How to** shows instructions. **Supplies** shows the bill. **This layer** narrows the count. Select **Guide all** or **Guide layer** to reserve the upgrade and project the work. Either choice requires the complete building.
-3. Build by hand. Keep matching parts and open spaces marked `=`. Add the missing `+` parts. Recover the `/` crank with a wrench. Check any `!` obstruction and its contents before moving it. The guide never clears a block for you.
+3. Build by hand. Keep matching parts and open spaces marked `=`. Add the missing `+` parts. Recover the `/` crank with a wrench. A stone pick also worked on the mill crank. Check any `!` obstruction and its contents before moving it. The guide never clears a block for you.
 4. **For a mill going from I to II**, selecting a guide starts the trial. Feed fresh wheat once the wheel turns. **For every other upgrade**, reopen the book once the structure and drives are ready. At II and III, clear the processing station, Depot and any funnel buffers first. Choose **Test**, then start a fresh batch.
 5. After production, crouch-use the book on the original machine again and choose **Finish** with the drives still running. The building keeps its lot and identity. The upgrade pays no additional commission.
 
@@ -66,6 +68,16 @@ Build a two-cell trough under one ordinary Water Wheel. Give both cells a solid 
 | Mixer | `(4,2,7)` | Right | Run a shaft toward the door into a Vertical Gearbox at `(4,2,5)`. Follow the gear train below. |
 | Wash or blast | `(5,2,5)` | Left | Run two shafts toward the door into a horizontal Gearbox at `(5,2,2)`. Fit small cogs at `(4,2,2)` and `(4,1,2)` with axles across the doorway. Leave the corner post standing. |
 
+**Water first on Sky Island.** The [paid hand mill](evidence/784-mill-commission/inventory.tsv) left seven shafts. You need eight. Empty the Millstone and select **Guide all** before removing the crank. Keep the Millstone in place.
+
+* Fire the loose iron fines with one plank. Use the new iron nugget and the saved one with two andesite for one Andesite Alloy. Use four zinc nuggets and four andesite for two more. Stack two pieces of alloy to make eight shafts. Apply the third to a stripped log for the casing.
+* Turn four more logs into 16 planks. Use six shafts and six planks for six small cogs. Put four cogs in the corners around the casing for the Vertical Gearbox. Install one cog under the Millstone and one under the gearbox, both axles upright. Surround the seventh shaft with eight planks for the wheel. The eighth joins the gearbox to the wheel.
+* Fill the saved bucket. Solid ground under both cells meant six stone were enough for the [trough banks](village-works.md#build-from-the-doorway-toward-the-back). Keep the empty bucket. Budget **seven spare shafts** for later. The [inventory](evidence/784-island-water-commission/inventory.tsv) shows eleven, including four whose source is unknown.
+
+**Feed from the floor.** On this island, stand just east of the Millstone, face west and look down about 35°. Jump and drop one wheat about two ticks into the jump. Check it went in. Collect the flour with an empty hand, reopen the book and choose **Finish** when it shows **Proven**.
+
+In the [assisted Survival replay](evidence/784-island-water-commission/README.md#fresh-production-and-persistence), the first three feeds used positioning above the mill. After restart, the original Millstone still ran at 8 RPM. The player harvested and replanted a crop, then fed one wheat from the floor. The four batches yielded two, two, two and one flour. The same builder kept the paid plot, 75 reputation and 30 trust.
+
 **Mixer gearing.** All five cogs have vertical axles. Each diagonal large-to-small pair doubles the speed. The two at right 3 share an axle.
 
 ```text
@@ -88,15 +100,28 @@ Keep the flat roof under the new lit gable. Run two rows of bottom stairs up eac
 
 At **180 village reputation**, complete the Public receiving depot for your first pair of Precision Funnels. The job pays once for each player in that village. Leave both installed. After you prove the first line, it can [fit the next pair](#fit-the-next-pair).
 
-**Getting to 180.** The [Sky Island mill](evidence/784-mill-commission/README.md) earned 75 reputation. Footpath lanterns add 100, leaving you five short. Keep the mill running and build the Meeting canopy next. It pays 180 on its own. Three different starter workshops also work, at 75 each. Claim the receiving depot in the same village.
+**Getting to 180.** The [Sky Island mill](evidence/784-mill-commission/README.md) earned 75 reputation. Water power left it at 75, **105 short**. Footpath lanterns add 100, leaving you five short. The Meeting canopy pays 180 on its own. Three different starter workshops also work, at 75 each. Claim the receiving depot in the same village. The [island replay](evidence/784-island-water-commission/README.md#where-the-first-shipment-stops) reached the Tier III preview with the depot locked. It did not earn the funnels or ship a batch.
 
-**Planning the canopy and depot on Normal.** Starting with [the island’s saved stock](evidence/784-mill-commission/inventory.tsv), gather **64 more cobblestone and four more oak logs**. This is a calculated shopping list for clear sites. The island trial stopped at the working hand mill.
+**Planning the canopy and depot on Normal.** Choose one row based on what you have already built. Both rows estimate the same two jobs on clear sites. Neither includes the workshop roof or its own barrels.
+
+| Order | Stock on hand | Gather for the canopy and depot together |
+| --- | --- | --- |
+| Depot first, from the [paid hand mill](evidence/784-mill-commission/inventory.tsv) | 4 cobblestone, 6 logs, 2 planks, 6 andesite, 4 zinc nuggets | **64 cobblestone and 4 logs** |
+| Water first, from the [running wheel](evidence/784-island-water-commission/inventory.tsv) | 4 cobblestone, 1 log, 3 planks, no alloy, andesite or zinc nuggets | **64 cobblestone, 9 logs, 4 andesite and 4 zinc nuggets** |
+
+In both routes, build the canopy first to unlock the depot. The two jobs together use the following materials.
 
 * Use 50 cobblestone for the floors. Turn 18 into walls for 16 posts, leaving two walls.
 * Turn nine logs into 36 planks. Make 48 slabs from 24 planks. Spend 41 slabs on the roofs and four slabs with the other 12 planks on two barrels. Three slabs remain.
 * Craft two Andesite Alloy from four andesite and four zinc nuggets. Apply one alloy to the tenth log after stripping it. Craft the resulting Andesite Casing with the other alloy for the Create Depot.
 
-Leave those barrels and the Create Depot in place. The reward covers the two funnels only. Budget separately for site work, tools, water power, the workshop roof and the workshop’s own barrels.
+Leave those barrels and the Create Depot in place. The reward covers the two funnels only. Allow separately for tools and site work.
+
+**Adding water power after the depot.** For the depot-first route only, budget **up to 24 more cobblestone, five logs and two wheat**, plus the plain book. Refill your bucket. This is a calculation from the hand mill stock and [staged rinses](evidence/784-v1-island/README.md).
+
+* Craft a Fiber Mesh with four sticks in the corners and four wheat between them. Use 16 cobblestone for four rinses in flowing water and up to eight for the trough. The rinses bring the two remaining andesite to six. Fire the loose fines. The saved nugget, the fired one and four from rinsing give six iron nuggets for three Andesite Alloy.
+* Strip one log for the casing. Add 16 planks from four logs to the two saved planks. Spend 14 on the drive, two to make four sticks to go with the three on hand and one on firing. One plank remains.
+* Add two wheat to the three stored in the starter barrel. Spend four on the mesh and keep one for the wheel trial.
 
 Fit two horizontal [Precision Funnels](precision-extraction.md) and two separate barrels. The narrow nozzles point in the direction of travel.
 

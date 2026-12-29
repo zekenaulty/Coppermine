@@ -59,6 +59,8 @@ Each completed workshop has its own ID, retained through sheet recovery. The dim
 
 ### Upgrade one mill to water power
 
+The written island guide cannot open the plan. Craft a plain book with three paper from sugar cane and one leather. See the [Sky Island wheel bill and floor feeding instructions](workshop-tiers.md#ii--replace-the-crank).
+
 **Crouch-use a plain book on the millstone** of your inspected milling house or completed personal copy. The eight characters at the top identify this mill. The book stays in your hand. You need Survival building access to the whole existing lot, in a world where water stays. Finish or set aside any other active blueprint first.
 
 The plan looks down from above, entrance at the bottom. Use the arrows for floor through roof. Hover a square for its position and the part it needs. **This layer** narrows the bill. **Guide layer** projects only that level in the world. **Guide all** shows every remaining change. Either guide starts the trial. Back closes the book without canceling.
@@ -67,7 +69,7 @@ The plan looks down from above, entrance at the bottom. Use the arrows for floor
 | --- | --- |
 | = Keep | Leave matching blocks, access spaces and the original millstone in place. |
 | + Add | Supply the missing part. Let the second water cell fill from the first. |
-| / Swap | Recover the downward hand crank with a wrench. Its spot becomes the new coupling. |
+| / Swap | Recover the downward hand crank with a wrench or stone pick. Its spot becomes the new coupling. |
 | ! Blocked | Inspect the obstruction. Preserve contents and connected machines before deciding what to move. The guide never moves or breaks anything. |
 
 #### Build from the doorway toward the back
