@@ -1,0 +1,36 @@
+ 1 create:item/track
+ 2 create:item/zinc_ingot
+ 3 create:item/builders_tea
+ 4 minecraft:item/oak_boat
+ 5 minecraft:item/oak_chest_boat
+ 6 minecraft:item/bamboo_raft
+ 7 minecraft:item/bamboo_chest_raft
+ 8 coppermine:item/bronze_ingot
+ 9 coppermine:item/tin_ingot
+10 coppermine:item/steel_ingot
+11 coppermine:item/rose_gold_ingot
+12 minecraft:item/copper_ingot
+13 minecraft:item/iron_ingot
+14 minecraft:item/gold_ingot
+15 minecraft:item/netherite_ingot
+16 create:item/brass_ingot
+17 minecraft:item/wooden_axe
+18 minecraft:item/wooden_hoe
+19 minecraft:item/shears
+20 coppermine:item/piercing_cartridge
+21 coppermine:item/red_alloy_wire
+22 create:item/bar_of_chocolate
+23 minecraft:item/acacia_boat
+24 minecraft:item/acacia_chest_boat
+25 minecraft:item/birch_boat
+26 minecraft:item/birch_chest_boat
+27 minecraft:item/cherry_boat
+28 minecraft:item/cherry_chest_boat
+29 minecraft:item/dark_oak_boat
+30 minecraft:item/dark_oak_chest_boat
+31 minecraft:item/jungle_boat
+32 minecraft:item/jungle_chest_boat
+33 minecraft:item/mangrove_boat
+34 minecraft:item/mangrove_chest_boat
+35 minecraft:item/spruce_boat
+36 minecraft:item/spruce_chest_boat

@@ -1,0 +1,41 @@
+track surfaces ['create:block/axis', 'create:block/axis_top', 'create:block/bogey/belt', 'create:block/bogey/frame', 'create:block/bogey/frame2', 'create:block/bogey/particle', 'create:block/bogey/piston', 'create:block/bogey/top', 'create:block/bogey/wheel', 'create:block/brass_block', 'create:block/palettes/stone_types/polished/andesite_cut_polished', 'create:block/portal_track', 'create:block/portal_track_mip', 'create:block/standard_track', 'create:block/standard_track_crossing', 'create:block/standard_track_mip', 'create:item/track']
+track parents ['create:block/track/ascending', 'create:block/track/cross_d1_xo', 'create:block/track/cross_d1_zo', 'create:block/track/cross_d2_xo', 'create:block/track/cross_d2_zo', 'create:block/track/cross_diag', 'create:block/track/cross_ortho', 'create:block/track/diag', 'create:block/track/diag_2', 'create:block/track/teleport', 'create:block/track/x_ortho', 'create:block/track/z_ortho', 'minecraft:block/air']
+create:item/track create-1.21.1-6.0.10.jar fcb5598bd640
+create:item/zinc_ingot create-1.21.1-6.0.10.jar 05440af4ed87
+create:item/builders_tea create-1.21.1-6.0.10.jar 4f91f18e47bf
+minecraft:item/oak_boat minecraft_1.21.1_client.jar 6f80c4ba265f
+minecraft:item/oak_chest_boat minecraft_1.21.1_client.jar d82d9014a2c1
+minecraft:item/bamboo_raft minecraft_1.21.1_client.jar 50a92decb430
+minecraft:item/bamboo_chest_raft minecraft_1.21.1_client.jar 78e0274a536a
+coppermine:item/bronze_ingot coppermine 05764ae9f002
+coppermine:item/tin_ingot coppermine ed71e7661664
+coppermine:item/steel_ingot coppermine 0bf3a9d5f4cc
+coppermine:item/rose_gold_ingot coppermine 727a2a828254
+minecraft:item/copper_ingot minecraft_1.21.1_client.jar ebccaba00d16
+minecraft:item/iron_ingot minecraft_1.21.1_client.jar 4625aa2c32c7
+minecraft:item/gold_ingot minecraft_1.21.1_client.jar b4e38d8476c3
+minecraft:item/netherite_ingot minecraft_1.21.1_client.jar 21418e66ca43
+create:item/brass_ingot create-1.21.1-6.0.10.jar aa2741766245
+minecraft:item/wooden_axe minecraft_1.21.1_client.jar 37fb06dccb8e
+minecraft:item/wooden_hoe minecraft_1.21.1_client.jar b7ff201d9683
+minecraft:item/shears minecraft_1.21.1_client.jar 63be8d8865a0
+coppermine:item/piercing_cartridge coppermine 44cad814b8e6
+coppermine:item/red_alloy_wire coppermine 54a433830041
+create:item/bar_of_chocolate create-1.21.1-6.0.10.jar 05bc02de9a6f
+minecraft:item/acacia_boat minecraft_1.21.1_client.jar 3525abfa30b5 minecraft:item/oak_boat
+minecraft:item/acacia_chest_boat minecraft_1.21.1_client.jar a6edca2fa5af minecraft:item/oak_chest_boat
+minecraft:item/birch_boat minecraft_1.21.1_client.jar 2dcea361b321 minecraft:item/oak_boat
+minecraft:item/birch_chest_boat minecraft_1.21.1_client.jar 5743b1ed6d86 minecraft:item/oak_chest_boat
+minecraft:item/cherry_boat minecraft_1.21.1_client.jar c6c57418a56f minecraft:item/oak_boat
+minecraft:item/cherry_chest_boat minecraft_1.21.1_client.jar 08d5fba775ad minecraft:item/oak_chest_boat
+minecraft:item/dark_oak_boat minecraft_1.21.1_client.jar 893750e19804 minecraft:item/oak_boat
+minecraft:item/dark_oak_chest_boat minecraft_1.21.1_client.jar 434abaa22c64 minecraft:item/oak_chest_boat
+minecraft:item/jungle_boat minecraft_1.21.1_client.jar 76d52b67b29e minecraft:item/oak_boat
+minecraft:item/jungle_chest_boat minecraft_1.21.1_client.jar ea8b37152d9e minecraft:item/oak_chest_boat
+minecraft:item/mangrove_boat minecraft_1.21.1_client.jar 65638b91d147 minecraft:item/oak_boat
+minecraft:item/mangrove_chest_boat minecraft_1.21.1_client.jar be232a0f8c69 minecraft:item/oak_chest_boat
+minecraft:item/spruce_boat minecraft_1.21.1_client.jar 32e8790f3623 minecraft:item/oak_boat
+minecraft:item/spruce_chest_boat minecraft_1.21.1_client.jar 3c6cf4d532a5 minecraft:item/oak_chest_boat
+16 mismatch []
+32 mismatch []
+64 mismatch []

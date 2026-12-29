@@ -129,7 +129,9 @@ def sprite_alpha(painted, source, size=None, reach=2.0):
     shape = shape.resize(painted.size, Image.NEAREST)
     grow = int(round(reach * painted.width / frame.width))
     if grow > 0:
-        shape = shape.filter(ImageFilter.MaxFilter(2 * grow + 1))
+        # A binary max filter is true exactly where the square contains any ink.
+        # Summed areas avoid sorting e.g. 257 x 257 samples per master pixel.
+        shape = Image.fromarray((_box(np.asarray(shape) != 0, grow) > 0).astype(np.uint8) * 255)
     alpha = np.minimum(np.asarray(painted.getchannel("A")), np.asarray(shape))
     out = painted.copy()
     out.putalpha(Image.fromarray(alpha.astype(np.uint8)))

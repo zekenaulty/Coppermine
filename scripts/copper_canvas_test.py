@@ -1597,6 +1597,16 @@ class PlanTest(unittest.TestCase):
         small = copper_canvas.edition(cog, record, 32, self.sources.image("a:item/cog"))
         self.assertEqual(set(np.unique(np.asarray(small.getchannel("A")))) - {0, 255}, set())
 
+    def test_mixed_backgrounds_never_depend_on_which_cell_is_first(self):
+        first, _, last = self.sheet_entries()
+        for entries in ([first, dict(last, sprite=True)], [dict(last, sprite=True), first]):
+            with self.assertRaisesRegex(ValueError, "one background mode"):
+                copper_canvas.units(entries)
+            with self.assertRaisesRegex(ValueError, "one background mode"):
+                copper_canvas.build_sheet("s1", entries, self.library, self.sources, self.words)
+            with self.assertRaisesRegex(ValueError, "one background mode"):
+                copper_canvas.finish_sheet("s1", entries, b"", [], self.library, self.sources)
+
     def test_a_sprite_alone_asks_for_one_subject_on_a_clear_ground(self):
         self.sources.images["a:block/wheat"] = texture(alpha=True, seed=7)
         entry = {"target": "a:block/wheat", "kind": "silhouette", "brief": "wheat", "sprite": True}
@@ -1606,6 +1616,20 @@ class PlanTest(unittest.TestCase):
         plain, _, _ = copper_canvas.build(dict(entry, sprite=False), self.library, self.sources, self.words)
         self.assertNotIn("background", plain.params())
         self.assertNotEqual(job.name(), plain.name())
+
+    def test_sprite_growth_matches_the_square_max_filter_at_edges_and_holes(self):
+        from PIL import ImageFilter
+        rng = np.random.default_rng(504)
+        for width, height, radius in ((31, 17, 1), (64, 64, 8), (23, 13, 3)):
+            source = Image.new("RGBA", (16, 16))
+            source.putalpha(Image.fromarray((rng.random((16, 16)) > .94).astype(np.uint8) * 255))
+            source.putpixel((0, 15), (30, 50, 70, 255))
+            art = Image.fromarray(rng.integers(0, 256, (height, width, 4), dtype=np.uint8))
+            old = source.getchannel("A").resize(art.size, Image.NEAREST)
+            old = old.filter(ImageFilter.MaxFilter(2 * radius + 1))
+            expected = np.minimum(np.asarray(art.getchannel("A")), np.asarray(old))
+            actual = guides.sprite_alpha(art, source, reach=radius * 16 / width)
+            np.testing.assert_array_equal(actual.getchannel("A"), expected)
 
     def test_sprite_outline_stays_near_the_games_shape(self):
         source = Image.new("RGBA", (16, 16), (0, 0, 0, 0))

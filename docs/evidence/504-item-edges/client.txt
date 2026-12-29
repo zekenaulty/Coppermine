@@ -1,0 +1,119 @@
+[12:01:17] [Render thread/INFO] [Iris/]: Shaders are disabled because no valid shaderpack is selected
+[12:01:29] [Render thread/INFO] [Iris/]: GPU: llvmpipe (LLVM 19.1.7, 256 bits) (Supports OpenGL 4.5 (Core Profile) Mesa 25.0.7-2+deb13u1)
+[12:01:29] Copper-and-Canvas-64x-0031.zip
+[12:01:54] [Render thread/INFO] [minecraft/TextureAtlas]: Created: 8192x4096x4 minecraft:textures/atlas/blocks.png-atlas
+[12:01:56] [Render thread/WARN] [flywheel/]: Flywheel backend fell back from 'colorwheel:indirect' to 'flywheel:indirect'
+[12:02:11] [Render thread/WARN] [flywheel/]: Flywheel backend fell back from 'colorwheel:indirect' to 'flywheel:indirect'
+[12:02:11] [Render thread/INFO] [ChunkBuilder/]: Started 1 worker threads
+[12:02:12] [Render thread/INFO] [flywheel/]: Started 1 worker threads
+[12:04:00] Copper-and-Canvas-64x-0031.zip, CC-0031-edges-64x.zip
+[12:04:23] [Render thread/INFO] [minecraft/TextureAtlas]: Created: 8192x4096x4 minecraft:textures/atlas/blocks.png-atlas
+[12:04:24] [Render thread/WARN] [flywheel/]: Flywheel backend fell back from 'colorwheel:indirect' to 'flywheel:indirect'
+[12:04:24] [Render thread/INFO] [ChunkBuilder/]: Started 1 worker threads
+[12:04:24] [Render thread/WARN] [flywheel/]: Flywheel backend fell back from 'colorwheel:indirect' to 'flywheel:indirect'
+[12:06:15] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] [Debug]: Reloaded resource packs
+[12:06:15] Copper-and-Canvas-64x-0031.zip, CC-0031-edges-64x.zip
+[12:06:39] [Render thread/INFO] [minecraft/TextureAtlas]: Created: 8192x4096x4 minecraft:textures/atlas/blocks.png-atlas
+[12:06:40] [Render thread/WARN] [flywheel/]: Flywheel backend fell back from 'colorwheel:indirect' to 'flywheel:indirect'
+[12:06:40] [Render thread/INFO] [ChunkBuilder/]: Started 1 worker threads
+[12:06:40] [Render thread/WARN] [flywheel/]: Flywheel backend fell back from 'colorwheel:indirect' to 'flywheel:indirect'
+[12:07:15] Copper-and-Canvas-64x-0031.zip
+[12:07:36] [Render thread/INFO] [minecraft/TextureAtlas]: Created: 8192x4096x4 minecraft:textures/atlas/blocks.png-atlas
+[12:07:37] [Render thread/WARN] [flywheel/]: Flywheel backend fell back from 'colorwheel:indirect' to 'flywheel:indirect'
+[12:07:37] [Render thread/INFO] [ChunkBuilder/]: Started 1 worker threads
+[12:07:37] [Render thread/WARN] [flywheel/]: Flywheel backend fell back from 'colorwheel:indirect' to 'flywheel:indirect'
+[12:08:16] Copper-and-Canvas-32x-0031.zip
+[12:08:37] [Render thread/INFO] [minecraft/TextureAtlas]: Created: 8192x4096x4 minecraft:textures/atlas/blocks.png-atlas
+[12:08:37] [Render thread/WARN] [flywheel/]: Flywheel backend fell back from 'colorwheel:indirect' to 'flywheel:indirect'
+[12:08:37] [Render thread/INFO] [ChunkBuilder/]: Started 1 worker threads
+[12:08:37] [Render thread/WARN] [flywheel/]: Flywheel backend fell back from 'colorwheel:indirect' to 'flywheel:indirect'
+[12:09:19] Copper-and-Canvas-32x-0031.zip, CC-0031-edges-32x.zip
+[12:09:41] [Render thread/INFO] [minecraft/TextureAtlas]: Created: 8192x4096x4 minecraft:textures/atlas/blocks.png-atlas
+[12:09:41] [Render thread/WARN] [flywheel/]: Flywheel backend fell back from 'colorwheel:indirect' to 'flywheel:indirect'
+[12:09:41] [Render thread/INFO] [ChunkBuilder/]: Started 1 worker threads
+[12:09:41] [Render thread/WARN] [flywheel/]: Flywheel backend fell back from 'colorwheel:indirect' to 'flywheel:indirect'
+[12:10:22] Copper-and-Canvas-16x-0031.zip
+[12:10:44] [Render thread/INFO] [minecraft/TextureAtlas]: Created: 8192x4096x4 minecraft:textures/atlas/blocks.png-atlas
+[12:10:45] [Render thread/WARN] [flywheel/]: Flywheel backend fell back from 'colorwheel:indirect' to 'flywheel:indirect'
+[12:10:45] [Render thread/INFO] [ChunkBuilder/]: Started 1 worker threads
+[12:10:45] [Render thread/WARN] [flywheel/]: Flywheel backend fell back from 'colorwheel:indirect' to 'flywheel:indirect'
+[12:11:29] Copper-and-Canvas-16x-0031.zip, CC-0031-edges-16x.zip
+[12:11:51] [Render thread/INFO] [minecraft/TextureAtlas]: Created: 8192x4096x4 minecraft:textures/atlas/blocks.png-atlas
+[12:11:51] [Render thread/WARN] [flywheel/]: Flywheel backend fell back from 'colorwheel:indirect' to 'flywheel:indirect'
+[12:11:51] [Render thread/INFO] [ChunkBuilder/]: Started 1 worker threads
+[12:11:51] [Render thread/WARN] [flywheel/]: Flywheel backend fell back from 'colorwheel:indirect' to 'flywheel:indirect'
+[12:12:41] Control-64x.zip
+[12:13:01] [Render thread/INFO] [minecraft/TextureAtlas]: Created: 8192x4096x4 minecraft:textures/atlas/blocks.png-atlas
+[12:13:02] [Render thread/WARN] [flywheel/]: Flywheel backend fell back from 'colorwheel:indirect' to 'flywheel:indirect'
+[12:13:02] [Render thread/INFO] [ChunkBuilder/]: Started 1 worker threads
+[12:13:02] [Render thread/WARN] [flywheel/]: Flywheel backend fell back from 'colorwheel:indirect' to 'flywheel:indirect'
+[12:13:41] Copper-and-Canvas-64x-0031.zip
+[12:14:02] [Render thread/INFO] [minecraft/TextureAtlas]: Created: 8192x4096x4 minecraft:textures/atlas/blocks.png-atlas
+[12:14:02] [Render thread/WARN] [flywheel/]: Flywheel backend fell back from 'colorwheel:indirect' to 'flywheel:indirect'
+[12:14:02] [Render thread/INFO] [ChunkBuilder/]: Started 1 worker threads
+[12:14:02] [Render thread/WARN] [flywheel/]: Flywheel backend fell back from 'colorwheel:indirect' to 'flywheel:indirect'
+
+base64 84 frames incl. UI
+2026-12-29T12:02:30 26429 base64-herobag
+2026-12-29T12:02:35 26531 base64-placed
+2026-12-29T12:02:33 26502 base64-tea
+2026-12-29T12:02:31 26462 base64-track
+2026-12-29T12:02:32 26482 base64-zinc
+fix64 85 frames incl. UI
+2026-12-29T12:04:31 28860 fix64-herobag
+2026-12-29T12:04:36 28957 fix64-placed
+2026-12-29T12:04:35 28932 fix64-tea
+2026-12-29T12:04:33 28894 fix64-track
+2026-12-29T12:04:34 28912 fix64-zinc
+reload64 10 frames incl. UI
+2026-12-29T12:06:44 31512 reload64-herobag
+2026-12-29T12:06:49 31612 reload64-placed
+2026-12-29T12:06:48 31586 reload64-tea
+2026-12-29T12:06:46 31547 reload64-track
+2026-12-29T12:06:47 31567 reload64-zinc
+back64 19 frames incl. UI
+2026-12-29T12:07:44 32715 back64-herobag
+2026-12-29T12:07:49 32812 back64-placed
+2026-12-29T12:07:48 32786 back64-tea
+2026-12-29T12:07:46 32748 back64-track
+2026-12-29T12:07:47 32769 back64-zinc
+base32 19 frames incl. UI
+2026-12-29T12:08:44 33909 base32-herobag
+2026-12-29T12:08:49 34004 base32-placed
+2026-12-29T12:08:47 33979 base32-tea
+2026-12-29T12:08:45 33942 base32-track
+2026-12-29T12:08:46 33960 base32-zinc
+fix32 19 frames incl. UI
+2026-12-29T12:09:48 35190 fix32-herobag
+2026-12-29T12:09:53 35288 fix32-placed
+2026-12-29T12:09:52 35263 fix32-tea
+2026-12-29T12:09:50 35223 fix32-track
+2026-12-29T12:09:51 35244 fix32-zinc
+base16 19 frames incl. UI
+2026-12-29T12:10:53 36486 base16-herobag
+2026-12-29T12:10:57 36578 base16-placed
+2026-12-29T12:10:56 36553 base16-tea
+2026-12-29T12:10:54 36517 base16-track
+2026-12-29T12:10:55 36535 base16-zinc
+fix16 19 frames incl. UI
+2026-12-29T12:11:58 37794 fix16-herobag
+2026-12-29T12:12:03 37889 fix16-placed
+2026-12-29T12:12:02 37865 fix16-tea
+2026-12-29T12:12:00 37826 fix16-track
+2026-12-29T12:12:01 37846 fix16-zinc
+full64 19 frames incl. UI
+2026-12-29T12:13:09 39221 full64-herobag
+2026-12-29T12:13:14 39321 full64-placed
+2026-12-29T12:13:13 39295 full64-tea
+2026-12-29T12:13:11 39255 full64-track
+2026-12-29T12:13:12 39276 full64-zinc
+end64 18 frames incl. UI
+2026-12-29T12:14:09 40418 end64-herobag
+2026-12-29T12:14:14 40516 end64-placed
+2026-12-29T12:14:13 40489 end64-tea
+2026-12-29T12:14:11 40450 end64-track
+2026-12-29T12:14:12 40469 end64-zinc
+
+6463dbbb4d8e71e83944cab8d8d2ba3d10c2ff9de9f5208fd2ecadf56fb7f12f Control-16x.zip
+f8f82586c3a3e60f44bc5b74cadad8962f426f85be4e3518f223561f5042f0c7 Control-32x.zip
+e9b1bbf4ca3da3ababc571e206fdd405023e4c6361859b2ef6be266e5241f7e8 Control-64x.zip

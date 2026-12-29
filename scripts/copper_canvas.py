@@ -579,6 +579,14 @@ def cell_guide(entry, source):
     return Image.new("RGB", (16, 16), (160, 160, 160))
 
 
+def sheet_sprite(name, entries):
+    """The provider has one background for the entire image, including cached responses."""
+    modes = {bool(entry.get("sprite")) for entry in entries}
+    if len(modes) != 1:
+        raise ValueError(f"Sheet {name} needs one background mode. Separate transparent sprites from other cells.")
+    return modes.pop()
+
+
 def build_sheet(name, entries, library, sources, words, art=None):
     """One request that paints up to six textures, each in its own cell of a 3 by 2 sheet.
 
@@ -591,6 +599,7 @@ def build_sheet(name, entries, library, sources, words, art=None):
     capacity = layout["columns"] * layout["rows"]
     if not 1 <= len(entries) <= capacity:
         raise ValueError(f"sheet {name} has {len(entries)} cells; it holds 1 to {capacity}")
+    sprite = sheet_sprite(name, entries)
     guide = Image.new("RGB", (layout["width"], layout["height"]), guides.MAGENTA)
     shared, cells, info = [], [], []
     reference = reference_image(words, library) if entries[0].get("reference", True) else None
@@ -641,7 +650,6 @@ def build_sheet(name, entries, library, sources, words, art=None):
     parts += cells
     if len(entries) < capacity:
         parts.append(words["sheet"]["empty"])
-    sprite = entries[0].get("sprite", False)  # a sheet holds one family and kind, so its cells agree
     if sprite:
         parts.append(SPRITE)
     job = canvas.Job(prompt=" ".join(parts), quality=entries[0].get("quality", "high"), images=images,
@@ -654,7 +662,8 @@ def finish_sheet(name, entries, raw, info, library, sources):
     """Cut a painted sheet into its cells and finish each as its own kind. Returns (master, record, resource,
     entry) per cell; masters keep the cell's painted size (480 by default, less after a tile's seam). Each record
     keeps the canvas size the model returned and the cell's crop, before any resizing."""
-    painted = Image.open(io.BytesIO(raw)).convert("RGBA" if entries[0].get("sprite") else "RGB")
+    mode = "RGBA" if sheet_sprite(name, entries) else "RGB"
+    painted = Image.open(io.BytesIO(raw)).convert(mode)
     layout = sheet_layout(entries[0])
     returned = list(painted.size)
     if painted.size != (layout["width"], layout["height"]):
@@ -849,6 +858,8 @@ def units(entries):
         else:
             sheets[name] = [entry]
             found.append((name, sheets[name]))
+    for name, cells in sheets.items():
+        sheet_sprite(name, cells)
     return found
 
 
