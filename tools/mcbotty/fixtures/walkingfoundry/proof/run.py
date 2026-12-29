@@ -10,7 +10,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[4]
 sys.path.insert(0, str(HERE.parent))
-from verify_press import SHORE, check_stock, check_track, digest, packed, require, world_files  # noqa: E402
+from verify_press import INGOT, PLUG, SHEET, SHORE, check_stock, check_track, digest, packed, require, world_files  # noqa: E402
 
 RECEIPT = "data/walking_pilot_719.dat"
 # Parent image, expected pose, receipt phase, physical owner of the sheet.
@@ -51,6 +51,34 @@ def stopped(world, stage):
         require(data["Speed"] == -128 and data["Network"]["Id"] == packed(8, 100, 5), "wrong network")
     return dict(stage=stage, pose=physical, receipt_pose=pose, phase=phase, rpm=-128,
                 deck=digest(members), ids=digest(ids), **stock)
+
+
+def check_trace(rows):
+    """Check the live frames independently of the declared press and delivery counts."""
+    route = [(10, 7), (10, 8), (10, 9), (11, 9), (12, 9), (12, 10), (12, 11)]
+    actions = []
+    empty, ingot, sheet = "0 minecraft:air", "1 " + INGOT, "1 " + SHEET
+    for row in rows:
+        require(row["trace"], "missing live observations")
+        if row["stage"] in ("lag", "split", "stale"):
+            continue  # These copies intentionally disagree with the receipt.
+        for line in row["trace"]:
+            if line.startswith("refused "):
+                continue
+            start, blocks, steps, _, bend, phase, _, pos, items = line.split(" | ")
+            pose = int(start.split()[-1].split("/")[0])
+            require(0 <= pose <= 16 and steps == f"{pose} steps" and blocks == "30 blocks" and bend == "bend", line)
+            x, z = route[min(pose, len(route) - 1)]
+            require(pos == f"{x+pose}, 101, {z}", line)
+            feed, cargo, old, chosen = items.split(" / ")
+            require(old == empty and feed == (ingot if phase == "READY" else empty), line)
+            require(cargo == dict(READY=empty, INGOT=ingot, DOWN=sheet, PRESSED=sheet, DELIVERED=empty)[phase], line)
+            require(chosen == sheet if phase == "DELIVERED" else chosen in (empty, "1 " + PLUG), line)
+            if not actions or actions[-1] != (pose, phase):
+                actions.append((pose, phase))
+    expected = ([(0, "READY")] + [(i, "INGOT") for i in range(3)] + [(2, "DOWN")]
+                + [(i, "PRESSED") for i in range(2, 13)] + [(i, "DELIVERED") for i in range(12, 17)])
+    require(actions == expected, f"unexpected transitions: {actions}")
 
 
 def launch(stage, previous, jar):
@@ -103,6 +131,7 @@ def main():
                 require(all(row[k] == rows[0][k] for k in ("ids", "deck")), "changed holder or deck")
             rows.append(dict(**row, trace=trace))
             previous[stage] = world
+        check_trace(rows)
         print(json.dumps(dict(jar_sha256=build.split()[0], checks=rows), indent=2))
 
 
