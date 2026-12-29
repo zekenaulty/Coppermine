@@ -11,6 +11,7 @@ from scenarios import expert_hub as proof
 class HubPilotTest(unittest.TestCase):
     def setUp(self):
         self.first = {"pos": [.5, 64, 31.5], "dimension": "minecraft:overworld", "home": {},
+                      "charted": 0, "discoveries": 0,
                       "items": {0: ["minecraft:written_book", 1], 1: ["coppermine:workshop_manual", 1]}}
 
     def test_clock_retry_is_observation_only(self):
@@ -49,6 +50,25 @@ class HubPilotTest(unittest.TestCase):
         proof.check_mounts(private, "1 2 3:4 / /qa/example rw")
         with self.assertRaisesRegex(RuntimeError, "mount"):
             proof.check_mounts(private, r"1 2 3:4 / /qa/example\040run/save rw")
+
+    def test_atlas_can_be_absent_until_travel_earns_credit(self):
+        for ledger in ({}, {"TravelAtlas": {}}, {"TravelAtlas": {"Charted": 0}}):
+            self.assertEqual(proof.exploration(ledger), {"charted": 0, "discoveries": 0})
+        self.assertEqual(proof.exploration({"TravelAtlas": {"Charted": 2, "Discoveries": 1}}),
+                         {"charted": 2, "discoveries": 1})
+
+    def test_protected_login_rejects_exploration_credit(self):
+        for key in ("Charted", "Discoveries"):
+            with self.subTest(key=key), self.assertRaisesRegex(RuntimeError, "exploration credit"):
+                proof.verify_start({**self.first, **proof.exploration({"TravelAtlas": {key: 1}})})
+
+    def test_arrival_requires_destination_without_a_screen(self):
+        status = {"in_world": True, "world": {"dimension": proof.OCEAN, "game_time": 100},
+                  "screen": {"present": False}}
+        self.assertTrue(proof.arrived(status, proof.OCEAN))
+        self.assertFalse(proof.arrived(status, "minecraft:overworld"))
+        for changed in ({"in_world": False}, {"screen": {"present": True}}, {"screen": {}}):
+            self.assertFalse(proof.arrived({**status, **changed}, proof.OCEAN))
 
     def test_unexpected_start(self):
         proof.verify_start(self.first)
