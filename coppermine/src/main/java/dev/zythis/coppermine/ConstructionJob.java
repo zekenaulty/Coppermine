@@ -36,6 +36,25 @@ import net.neoforged.neoforge.event.EventHooks;
 record ConstructionJob(UUID owner, UUID copy, UUID assignment, BlockPos station, UUID installation, boolean masonry) {
     private static final String TOKEN = "ConstructionAssignment", STATION = "ConstructionStation";
 
+    // Post the real owner's event so all claim, hub, gallery and mining listeners still run.
+    // Only this exact snapshot is automatic, even if another listener places something too.
+    private static final ThreadLocal<BlockSnapshot> PLACEMENT = new ThreadLocal<>();
+
+    static boolean automatic(BlockSnapshot snapshot) {
+        return snapshot != null && PLACEMENT.get() == snapshot;
+    }
+
+    private static boolean vetoed(ServerPlayer player, BlockSnapshot snapshot) {
+        var outer = PLACEMENT.get();
+        PLACEMENT.set(snapshot);
+        try {
+            return EventHooks.onBlockPlace(player, snapshot, Direction.UP);
+        } finally {
+            if (outer == null) PLACEMENT.remove();
+            else PLACEMENT.set(outer);
+        }
+    }
+
     static ConstructionJob assign(ServerPlayer player, ArtisanGolemEntity worker, GolemWorkstation ws) {
         var plot = Blueprints.active(VillageCommissions.ledger(player));
         var ticket = plot.getCompound(Blueprints.PAPER);
@@ -80,6 +99,11 @@ record ConstructionJob(UUID owner, UUID copy, UUID assignment, BlockPos station,
                 || !tag.hasUUID(STATION) || !tag.contains("Position")) return null;
         return new ConstructionJob(tag.getUUID("Owner"), tag.getUUID("Copy"), tag.getUUID(TOKEN),
                 BlockPos.of(tag.getLong("Position")), tag.getUUID(STATION), tag.getBoolean("Masonry"));
+    }
+
+    void cancel(ServerPlayer player) {
+        var plot = Blueprints.active(VillageCommissions.ledger(player));
+        if (owner.equals(player.getUUID()) && current(plot)) plot.remove(TOKEN);
     }
 
     boolean current(CompoundTag plot) {
@@ -227,15 +251,13 @@ record ConstructionJob(UUID owner, UUID copy, UUID assignment, BlockPos station,
         boolean keep = false;
         try {
             if (!((BlockItem)paid.getItem()).place(context).consumesAction()) return false;
-            if (EventHooks.onBlockPlace(player, snapshot, Direction.UP) || !cell.matches(level, pos)) {
-                snapshot.restore(snapshot.getFlags() | Block.UPDATE_CLIENTS);
-                return false;
-            }
+            if (vetoed(player, snapshot) || !cell.matches(level, pos)) return false;
             keep = true;
             level.sendParticles(ParticleTypes.WAX_ON, pos.getX() + .5, pos.getY() + 1, pos.getZ() + .5, 8, .3, .1, .3, .03);
             return true;
         } finally {
             if (!keep) {
+                if (!level.isEmptyBlock(pos)) snapshot.restore(snapshot.getFlags() | Block.UPDATE_CLIENTS);
                 var refund = table.depositDrawer(-1, paid, false);
                 if (!refund.isEmpty()) player.getInventory().placeItemBackInInventory(refund);
             }

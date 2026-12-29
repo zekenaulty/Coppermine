@@ -2,7 +2,8 @@
 
 Use a fresh McBotty flat server (seed 781) and one English Survival client Mason781 at 1280x720, GUI 2.
 Start the server and client from the same digest. Run with --phase build, restart the stopped server with
-the same digest and run --phase resume. The only setup writes are terrain, a resident, machinery and supplies.
+the same digest and run --phase resume. Continue with --phase personal in that world. The third phase uses a
+separate FTB server team to protect the site temporarily, then removes its claim.
 """
 import argparse
 import json
@@ -106,9 +107,7 @@ def build(s, cmd):
     s.frame("anchored", 5)
     cmd(f"item replace entity {PLAYER} weapon.mainhand with paper")
     cmd(f"item replace entity {PLAYER} weapon.offhand with brick")
-    aim(cmd, "39.5 -60 130.5", "-90 14")
-    wait_for(lambda: s.state().get("crosshair", {}).get("id") == "coppermine:artisan_golem", "aim at the Artisan", 8)
-    use(s, "assign")
+    worker_click(s, cmd, "assign")
     require("ConstructionAssignment:" in cmd(f"data get block {WORKER} ConstructionJob"), "assignment")
     s.frame("assigned", 2)
     aim(cmd, "36.5 -60 129.5", "0 6")
@@ -156,7 +155,7 @@ def resume(s, cmd):
     s.frame("inspected", 3)
     require("walk: 1b" in cmd(LEDGER + ".Schematics"), "missing completion unlock")
     xp = s.state()["player"]["xp_total"]
-    require(xp - before == 384, "inspection XP")
+    require(before == 0 and xp == 384, "manual XP or unexpected inspection reward")
     require("Found no elements" in cmd(LEDGER + ".ActiveProject"), "commission not retired")
     require("WALK: 1b" in cmd(LEDGER + ".Paid"), "missing payment")
     cmd(f"execute as {PLAYER} at @s run coppermine village inspect")
@@ -166,11 +165,88 @@ def resume(s, cmd):
     print(f"Verified 40 cells, three crafts, one inspection ({before} to {xp} XP). Drawer {left}")
 
 
+def worker_click(s, cmd, step):
+    aim(cmd, "39.5 -60 130.5", "-90 14")
+    wait_for(lambda: s.state().get("crosshair", {}).get("id") == "coppermine:artisan_golem", "aim at the Artisan", 8)
+    use(s, step)
+
+
+def personal(s, cmd, server_dir):
+    from recovery_save import save_records
+    # Print the just-earned design. Preserve the original parcel, paid entry and XP.
+    saved_xp = s.state()["player"]["xp_total"]
+    building = f"data get entity {PLAYER} NeoForgeData.PlayerPersisted.CoppermineCopperline.Building"
+    marks = cmd(building)
+    paid_before = cmd(LEDGER + ".Paid")
+    require("WALK: 1b" in paid_before and "walk: 1b" in cmd(LEDGER + ".Schematics"), "finish the commission first")
+    aim(cmd, "38.5 -60 125.5", "0 20.5")
+    for op in ("setblock 38 -60 128 coppermine:schematic_table", "setblock 30 -60 133 oak_planks",
+               "setblock 28 -60 134 chest", f"give {PLAYER} paper", f"give {PLAYER} ink_sac"):
+        cmd(op)
+    time.sleep(1)
+    use(s, "table")
+    s.click("shelf", "Blueprints")
+    s.frame("learned", 5)
+    s.click("copy", "Print copy")
+    time.sleep(.8)
+    if s.screen_class():
+        s.act("leave-shelf", "raw-key", "key.keyboard.escape", "click")
+    time.sleep(.7)
+    sheet = next(i["slot"] for i in s.state()["player"]["inventory"] if i.get("id") == "coppermine:construction_blueprint")
+    require(sheet < 9, "expected a free hotbar slot for the print")
+    s.act("copy-slot", "key", f"key.hotbar.{sheet + 1}", "click")
+    aim(cmd, "30.5 -60 130.5", "0 20.5")
+    use(s, "anchor-personal")
+    require('Design: "walk"' in cmd(LEDGER + ".PersonalPlot"), "personal anchor")
+    s.act("paper", "key", "key.hotbar.1", "click")
+    wait_for(lambda: "minecraft:paper" in cmd(f"data get entity {PLAYER} SelectedItem"), "keep the assigning paper", 5)
+    for slot, (item, n) in enumerate((("stone_bricks", 14), ("oak_fence", 4), ("lantern", 4), ("cobblestone", 4)), 7):
+        require("Modified block data" in cmd(f"data modify block {TABLE} TableDrawerGroups append value "
+                f'{{Slot:{slot},Type:{{id:"minecraft:{item}",count:1}},Quantity:{n}}}'), "restock")
+    initial = counts(cmd)
+    worker_click(s, cmd, "obstructed")
+    wait_for(lambda: "clear 28, -60, 134" in cmd(f"data get block {WORKER} ArtisanState"), "report obstruction", 8)
+    require("Test passed" in cmd("execute if block 28 -60 134 chest") and initial == counts(cmd), "changed obstruction")
+    worker_click(s, cmd, "cancel")
+    require("Found no elements" in cmd(f"data get block {WORKER} ConstructionJob"), "cancel")
+    cmd("setblock 28 -60 134 air")
+    time.sleep(1)
+    require(counts(cmd) == initial, "continued after cancellation")
+
+    # A separate server team holds the site chunk. The station remains in the neighboring chunk.
+    require("Created new server team" in cmd("ftbteams server create roadqa"), "new team")
+    save_records(cmd)
+    folder = server_dir / "world/ftbteams/server"
+    matches = [p for p in folder.glob("*.snbt") if '"ftbteams:display_name": "roadqa"' in p.read_text(encoding="utf-8")]
+    require(len(matches) == 1, "missing server team")
+    team = "roadqa#" + matches[0].stem[:8]
+    admin = "execute in minecraft:overworld positioned 28 -60 134 run ftbchunks admin "
+    require("Claimed chunks: 1" in cmd(admin + "claim_as " + team), "site claim")
+    try:
+        worker_click(s, cmd, "claimed")
+        wait_for(lambda: "check access" in cmd(f"data get block {WORKER} ArtisanState"), "respect the claim", 10)
+        aim(cmd, "28.5 -60 129.5", "0 6")
+        time.sleep(2)
+        s.frame("claimed", 5)
+        require(counts(cmd) == initial, "spent in protected area")
+    finally:
+        cmd(admin + "unclaim_as " + team)
+    wait_for(lambda: "Found no elements" in cmd(LEDGER + ".PersonalPlot"), "personal completion", 35)
+    time.sleep(1)
+    s.frame("personal", 4)
+    require(counts(cmd) == {k: v for k, v in initial.items() if k in ("coal", "cobblestone")} and paid(cmd) == 0,
+            "unexpected raw use")
+    require(cmd(f"data get block {WORKER} Batches").strip().endswith(" 3L"), "extra batch")
+    require(s.state()["player"]["xp_total"] == saved_xp and paid_before == cmd(LEDGER + ".Paid"), "second reward")
+    require(cmd(building) == marks, "automatic building marks or reserve")
+    print("Personal copy completed from stock. No new batch, XP or commission.")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     for opt in ("game-dir", "server-dir", "evidence"):
         parser.add_argument("--" + opt, required=True, type=Path)
-    parser.add_argument("--phase", choices=["build", "resume"], required=True)
+    parser.add_argument("--phase", choices=["build", "resume", "personal"], required=True)
     args = parser.parse_args()
     s = ui.Session(args.game_dir, args.evidence, PLAYER)
     server = rcon.Rcon.for_server(args.server_dir)
@@ -189,8 +265,10 @@ def main():
     if args.phase == "build":
         setup(s, cmd)
         build(s, cmd)
-    else:
+    elif args.phase == "resume":
         resume(s, cmd)
+    else:
+        personal(s, cmd, args.server_dir)
 
 
 if __name__ == "__main__":

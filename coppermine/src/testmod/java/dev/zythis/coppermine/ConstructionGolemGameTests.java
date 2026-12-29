@@ -174,7 +174,8 @@ public final class ConstructionGolemGameTests {
             var contact = VillageCommissions.contact(p, data, 8);
             h.assertTrue(contact != null && VillageCommissions.mayBuild(p), "contact or survival lost · " + p.position());
             h.assertTrue(VillageCommissions.settlement(level, contact).equals(s.plot().getString("Village")), "settlement changed");
-            int before = p.totalExperience; // workshop production can earn separate experience
+            h.assertTrue(BuilderSkill.marks(p) == 0 && p.totalExperience == 0, "golem placements earned manual rewards");
+            int before = p.totalExperience;
             for (int i = 0; i < 2; i++) level.getServer().getCommands().performPrefixedCommand(p.createCommandSourceStack(), "coppermine village inspect");
             h.assertTrue(!data.contains(VillageCommissions.PROJECT) && p.totalExperience - before == 384
                     && data.getCompound(Blueprints.LEARNED).getBoolean("walk"), "expected a single payment and unlock, got " + (p.totalExperience - before));
@@ -268,6 +269,13 @@ public final class ConstructionGolemGameTests {
                     && level.getBlockState(s.at.below()).is(Blocks.STONE) && table.physicalSupply(new ItemStack(STONE)) == 4
                     && table.physicalSupply(new ItemStack(COBBLESTONE)) == 8 && table.physicalSupply(new ItemStack(STONE_BRICKS)) == 0,
                     "finished stock did not take priority · " + other.status());
+            h.assertTrue(BuilderSkill.marks(s.owner) == 0 && s.owner.totalExperience == 0
+                    && !Copperline.data(s.owner).getCompound("Building").contains("Reserves"), "automatic reserve or XP");
+            var manual = s.at.east();
+            var snapshot = net.neoforged.neoforge.common.util.BlockSnapshot.create(level.dimension(), level, manual);
+            level.setBlockAndUpdate(manual, Blocks.STONE_BRICKS.defaultBlockState());
+            h.assertTrue(!net.neoforged.neoforge.event.EventHooks.onBlockPlace(s.owner, snapshot, Direction.UP)
+                    && BuilderSkill.marks(s.owner) > 0, "normal manual placement credit was suppressed");
             s.finish(h);
         });
     }

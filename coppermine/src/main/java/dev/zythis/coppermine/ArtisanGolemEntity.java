@@ -599,6 +599,7 @@ public final class ArtisanGolemEntity extends AbstractMechanicalGolemEntity {
                 Copperline.say(player, "Another builder has assigned this Artisan.");
                 return;
             }
+            construction.cancel(player);
             construction = null;
             Copperline.say(player, "Construction stopped. Paid work stays in the workshop.");
         } else {
