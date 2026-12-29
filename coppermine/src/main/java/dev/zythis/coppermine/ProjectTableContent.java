@@ -75,6 +75,7 @@ public final class ProjectTableContent {
     static void register(IEventBus bus) {
         bus.addListener((net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent event)->
             event.registrar("1").playToServer(DrawerViewPayload.TYPE,DrawerViewPayload.CODEC,DrawerViewPayload::handle)
+                .playToServer(StationRecipeRequest.TYPE,StationRecipeRequest.CODEC,StationRecipeRequest::handle)
                 // #232 adds a navigation cursor to both directions. Reject incompatible peers before play.
                 .versioned("4")
                 .playToServer(StationExplorer.Request.TYPE,StationExplorer.Request.CODEC,StationExplorer.Request::handle)
