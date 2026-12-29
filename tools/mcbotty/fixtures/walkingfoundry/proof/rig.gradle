@@ -1,0 +1,10 @@
+// Private GameTest launch only. Never reuse the normal test world.
+afterProject { project ->
+    if (project != project.rootProject) return
+    def rig = project.findProperty("bendRig")
+    if (!(rig ==~ /[a-z0-9-]+/) || project.findProperty("gameTests") != "poweredBend613")
+        throw new GradleException("Expected the isolated powered bend check")
+    def dir = project.file("runs/qa-server-" + rig)
+    if (!new File(dir, ".mcbotty-disposable").isFile()) throw new GradleException("Missing fixture")
+    project.neoForge.runs.named("gameTestServer") { gameDirectory = dir }
+}
