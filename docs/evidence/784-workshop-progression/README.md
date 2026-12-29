@@ -37,3 +37,28 @@ The staged street used the #800 QA save, operator placement of the water-drive p
 * The fitting uses two Brass Funnels, two Brass Sheets and two Comparators. The first shop keeps both installed block entities, its outlet policy and its collected log. The staged press nine blocks away uses the resulting two ports. Both shops then deliver to separate barrels. The final counts are two stripped logs and one copper sheet.
 * `WorkshopFittingGameTests` covers the inventory and worn Work Belt. It checks insufficient plain stock, a named part, offhand items, split stacks, a full inventory and exact output capacity.
 * In a disposable McBotty session with jar SHA-256 `ddb04ba98407b2df9806da86ea3f94a060d0e23fd1f66c308fad692250776b57`, the builder opened the [Tier V Smeltery](upkeepguide.png) and declined the [fitting bill](confirm.png), then reopened it and accepted. The game reported two Precision Funnels and none of the three supplied component types remaining. The player held a plain book throughout. No survival gathering time is included.
+
+## Family handoffs in one build
+
+[9c63525a](https://github.com/zekenaulty/Coppermine/commit/9c63525a8fa787be3d12a6b45ed74facb8a9b73a) combines the family changes, the two-line fitting trial, assisted construction and the corrected charge transfer. The [selected server log](integrated.txt) retains the batch counts and measured workshop receipts. We ran the unmerged branches together in a new disposable world to measure output, replay the interrupt and check both port bills. Replay with Java 21 and the normal locked dependencies.
+
+```sh
+bash gradlew --offline --no-daemon --project-cache-dir .gradle/copper-tests -Pcoppermine -PcopperTests runGameTestServer \
+  -PgameTests=workshop_tiers,blast_firing,sawmill_stock,wash_house,construction_workshops,construction_golem,construction_blueprints,construction_supply781,mill_upgrade,starter_workshops,mixing_house,everyHandMeshPaysFour,meshNeedsCorrectHands
+```
+
+All 130 required cases passed. The [independent island observations](../784-v1-island/README.md) use earlier revisions. They end at first iron. The runs below use staged stock and machinery.
+
+* [Smeltery](../784-blast/README.md) processed 1,260 loose washed grains in four charges. At tick 20 it delivered 140 ingots for 3,500 burn ticks. The refinery had 19 and reached 140 at tick 142. A broken guard, redstone pause or stopped fan holds the rear kiln.
+* [Assay Works](../wash-house-784/README.md) delivered 9 iron and 12 copper from 3 and 4 packed piles at tick 3 through the original hopper with two upright sorting barrels. The ordinary hopper took 59. The refinery delivered 6 and 8 at tick 5. The incomplete rack initially kept drawing a stack if a bin turned during the barrel debit. The new test failed on that build. After the fix all eight piles waited in the hopper, then one moved on a normal hopper turn.
+* [Forestry Hall](../sawmill-784/README.md) delivered 64 boards at tick 20 against 39 at the refinery. The Artisan used an Industrial Compact drive. At the guide’s 64 RPM the same hall finished at tick 77. Tree growth is separate.
+* [Whisk Works](../mixing-house-784/README.md) delivered four Whisks at tick 105. The control had two and finished at 189. On a separate supply run the paired rolls reached 56 grit at 551 ticks for fitting and 184 at 1,853 for crafting. The extra grit rolls vary.
+* [Construction](../784-construction/README.md) covers the cold mixer floor, installed heat, manual surfaces and neighboring lots. The test for stale sheet copies uses a bell inside one settlement. A board equally close to two settlements still needs separate investigation.
+
+## Disposable client · Tier III and mesh
+
+The same 9c63525a sources built the local QA jar with SHA-256 `6d4ada0dc0c866d9aabc66d6f2f3ee25e4b6ec094649c2dc3cb6322d3eb0239b`. McBotty used the existing isolated street in Survival with operator positioning, staged building parts, fitting supplies, water channel, mesh and cobblestone. These checks test the controls and receipts. They exclude village reputation, gathering and crafting time.
+
+1. Reopen the Tier II press. Choose Guide all and fit the automatic front with two ports and two barrels. Use the island roof materials, including Deepslate Bricks, Iron Bars and Glowstone. Arm Test and put one copper ingot in the supply barrel. Wait ten seconds. The [proven trial](earned3.png) had 142 kept cells and no additions, swaps or obstructions. Choose Finish and check Tier III completion on the same lot.
+2. Open How to and [confirm the fitting](earnedchoice.png). The outlet barrel held two sheets by this point, including earlier work. With both ports still fitted, put another copper ingot in the supply barrel. Check that the input is empty and the outlet count rises from two to three. Repeat the fitting with two new Brass Funnels, two Brass Sheets and two Comparators. Zero-count inventory queries showed the Precision Funnel count rise from two to four and no loose components left.
+3. Stand on the bank of a flowing stream. With a Fiber Mesh in the main hand and 32 cobblestone in the other, aim at the water and use the mesh. Aiming at the bank consumed nothing. The [first paid rinse](meshcheck.png) left 28 cobblestone. Seven more uses at least three seconds apart consumed the remainder. The equipped Work Belt’s andesite and iron nugget slots each went from one to eight. Ordinary inventory queries missed both products. Inspect the belt before concluding a payout is missing.

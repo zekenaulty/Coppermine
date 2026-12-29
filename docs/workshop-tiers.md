@@ -16,7 +16,7 @@ Keep the first machine and build around it. Every workshop starts with a hand cr
 
 ## Start at the door
 
-**First island floor.** For an F square use full planks, cobblestone or stone bricks. Save a fired stone for the Millstone. Plain stone will leave that square unfinished. For the first iron, a hand mill can process gravel even before the inspection. If the forge gives too few nuggets, rinse four cobblestone per batch on a Fiber Mesh. On Normal, eight batches give eight iron nuggets and eight andesite. [Sky Island trial and separate mesh check](evidence/784-v1-island/README.md).
+**First island floor.** For an F square use full planks, cobblestone or stone bricks. Save a fired stone for the Millstone. Plain stone will leave that square unfinished. For the first iron, a hand mill can process gravel even before the inspection. If the forge gives too few nuggets, rinse four cobblestone per batch on a Fiber Mesh. Hold the mesh in your main hand and cobblestone in the other. Aim at flowing water. On Normal, eight batches give eight iron nuggets and eight andesite. Check your Work Belt first if you wear one. [Sky Island trial and separate mesh check](evidence/784-v1-island/README.md).
 
 Complete a [Village Works starter](village-works.md#the-first-three-workshops) and claim its inspection, or finish a personal copy. Try the [sample batch](#iii--ship-a-batch) by hand. Put the ingredients on the Depot for a press or fan, into the Basin for a mixer, or on top of the Millstone or saw. Stand clear of the blade. Hold use on the crank until the batch finishes. The saw sends its log to the back.
 
