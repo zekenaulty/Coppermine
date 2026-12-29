@@ -50,7 +50,10 @@ class Trial:
     def rotate(self, actor, operation, expected):
         """Change consumer authority outside the four-file rewind."""
         with self._locked(actor, registrar=True) as (db, _), db:
-            access, site = db.execute("SELECT access,terminal FROM site WHERE id=1").fetchone()
+            row = db.execute("SELECT access,terminal FROM site WHERE id=1").fetchone()
+            if not row or any(type(i) is not int or i <= 0 for i in row):
+                raise Sealed()
+            access, site = row
             if type(expected) is not int:
                 raise Refused("invalid generation")
             if operation == "replace" and site == expected:
@@ -79,12 +82,25 @@ class Trial:
             with self._locked(actor) as (db, _):
                 history = consumer.history(db)
                 _, shipment, _, missing = self._prefix(history)
-                if missing or history.pending:
+                if missing or history.pending or (history.revision >= consumer.LIMIT and history.remaining):
                     raise Sealed()
+                balances = shipment.balances()
+                balances["shipping_grant"] = balances.pop("grant")
                 return dict(status="ready", units=history.remaining, revision=history.revision,
-                            access=history.access, terminal=1, **shipment.balances())
-        except Sealed:
+                            access=history.access, terminal=1, **balances)
+        except Refused as error:
+            if not isinstance(error, Sealed) and str(error) != "sealed":
+                raise
             return {"status": "sealed"}
+
+    def demand(self, actor, quantity):
+        view = self.view(actor)
+        if view["status"] != "ready":
+            raise Sealed()
+        if type(quantity) is not int or quantity <= 0:
+            raise Refused("invalid demand")
+        covered = min(quantity, len(view["units"]))
+        return covered, quantity - covered
 
     def quote(self, actor, key, demand):
         view = self.view(actor)
@@ -150,6 +166,17 @@ class Trial:
             self._debit(db, fd, cut)
             stage(cut, "reply")
             return "granted"
+
+    def fence(self, actor, req, cut=None):
+        """Conditionally cancel this attempt. A grant that won the race is never undone."""
+        with self._locked(actor) as (db, _):
+            history = consumer.history(db)
+            consumer.validate(req)
+            self._prefix(history)
+            if history.pending != req or history.access != req.access:
+                raise Refused("no active claim")
+            consumer.finish(db, req, False, cut)
+            return "fenced"
 
     def recover(self, actor, cut=None):
         with self._locked(actor) as (db, fd):

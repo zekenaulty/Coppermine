@@ -68,7 +68,7 @@ def id_only(path):
                 effects=trial.effects())
 
 
-def split(path, apply_effect):
+def split_start(path, apply_effect):
     """Negative control. The observer can see a tile which recovery cannot establish."""
     trial = Trial.create(path)
     a = trial.quote(RECEIVER, "A", 12)
@@ -79,7 +79,13 @@ def split(path, apply_effect):
         if apply_effect:
             with db:
                 db.executemany("INSERT INTO tiles VALUES(?,?,?,?,?)", consumer.placements(a))
-        evidence = db.execute("SELECT seq,name,body,outcome FROM attempts").fetchall()
+        evidence = (db.execute("SELECT * FROM site").fetchall(),
+                    db.execute("SELECT seq,name,body,outcome FROM attempts").fetchall())
+    return trial, a, evidence
+
+
+def split(path, apply_effect):
+    trial, a, evidence = split_start(path, apply_effect)
     return dict(local=snapshot(trial.local), evidence=evidence, effects=trial.effects(),
                 view=trial.view(RECEIVER), replies=[attempt(trial.recover, RECEIVER),
                     attempt(trial.submit, RECEIVER, a), attempt(trial.submit, RECEIVER, replace(a, key="B"))])
@@ -102,8 +108,8 @@ def protected(path):
     repair = reopened.recover(RECEIVER)
     identical = snapshot(t.local) == after
     remainder = reopened.view(RECEIVER)
-    last = t.quote(RECEIVER, "last", 8)
-    overlap = attempt(t.submit, RECEIVER, replace(last, key="overlap", units=(8, 9, 10, 11)))
+    last = t.quote(RECEIVER, "C", 8)
+    overlap = attempt(t.submit, RECEIVER, replace(last, key="D", units=(10, 11, 12, 13)))
     paid = t.submit(RECEIVER, last)
     cached = Trial(path).submit(RECEIVER, last)
     return dict(first=first, rewind=closed, retry=retry, B=b, interrupted=cut, during=while_repairing,
@@ -128,7 +134,7 @@ def replay():
     with TemporaryDirectory() as temp:
         root = Path(temp)
         left, right = (split(root / str(x), x) for x in (False, True))
-        same = all(left.pop(key) == right.pop(key) for key in ("local", "evidence"))
+        same = [left.pop(key) for key in ("local", "evidence")] == [right.pop(key) for key in ("local", "evidence")]
         return dict(id_only=id_only(root / "control"), protected=protected(root / "protected"),
                     non_grant=non_grant(root / "negative"), identical_split_evidence=same,
                     split_before=left, split_after=right)

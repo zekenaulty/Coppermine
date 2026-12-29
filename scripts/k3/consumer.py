@@ -1,5 +1,6 @@
 """One simulated road crew. Only the consumer owns the effect and its outcome."""
 
+from contextlib import closing
 from dataclasses import asdict, dataclass
 import json
 import sqlite3
@@ -37,7 +38,7 @@ def connect(path):
 
 
 def provision(path):
-    with sqlite3.connect(path) as db:
+    with closing(sqlite3.connect(path)) as db:
         db.executescript("""
             CREATE TABLE site(id INTEGER PRIMARY KEY CHECK(id=1), access, terminal, attempts);
             INSERT INTO site VALUES(1, 1, 1, 0);
@@ -45,7 +46,6 @@ def provision(path):
             CREATE TABLE tiles(lot TEXT, unit INTEGER, beneficiary TEXT, terminal INTEGER, name TEXT,
                                PRIMARY KEY(lot, unit));
         """)
-    db.close()
 
 
 def tiles(db):
@@ -75,10 +75,12 @@ def history(db):
     if not row or any(type(i) is not int for i in row):
         raise Sealed()
     access, terminal, count = row
-    if access <= 0 or terminal != 1 or not 0 <= count <= LIMIT:
+    if access <= 0:
         raise Sealed()
     if access % 2 == 0:
         raise Refused("access denied")
+    if terminal != 1 or not 0 <= count <= LIMIT:
+        raise Sealed()
     attempts, grants, expected = {}, [], []
     pending = None
     used = set()
