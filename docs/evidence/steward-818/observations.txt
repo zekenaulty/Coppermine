@@ -1,0 +1,27 @@
+2ba1df09 · selected client chat, Central time
+[13:01:00] Coppermine  Use an idle, placed Artisan with mobility off and no other order.
+[13:01:30] Coppermine  Station construction assigned at 30, 80, 133 · stone brick paving. Power the Artisan. Use paper again to stop.
+[13:02:20] 42, 80, 129 has the following block data: {count: 4, id: "minecraft:stone_bricks"}
+[13:02:21] 42, 80, 129 has the following block data: "OUTBOUND"
+[13:05:45] 40, 80, 129 has the following block data: 1L
+[13:05:46] 41, 80, 130 has the following block data: 6L
+
+f3689fcf · client probes, Central time
+K outbound
+13:11:30 data get block 42 80 129 Mobility.Cargo -> 42, 80, 129 has the following block data: {count: 4, id: "minecraft:stone_bricks"}
+13:11:30 data get block 42 80 129 Mobility.Phase -> 42, 80, 129 has the following block data: "OUTBOUND"
+13:11:30 data get block 42 80 129 Mobility.Enabled -> 42, 80, 129 has the following block data: 0b
+K in transit
+13:11:31 data get block 41 80 129 TableDrawerGroups -> 41, 80, 129 has the following block data: [{Type: {count: 1, id: "minecraft:stone_bricks"}, Slot: 0, Quantity: 64}]
+13:11:31 data get block 47 80 129 TableDrawerGroups -> Found no elements matching TableDrawerGroups
+13:11:31 data get block 41 80 129 SupplyReserves -> 41, 80, 129 has the following block data: [{Item: {count: 1, id: "minecraft:stone_bricks"}, Stacks: 1}]
+
+d51d1e25 · client probes, Central time
+R outbound
+13:19:37 data get block 42 80 129 Mobility.Cargo -> 42, 80, 129 has the following block data: {count: 4, id: "minecraft:stone_bricks"}
+13:19:37 data get block 42 80 129 Mobility.Phase -> 42, 80, 129 has the following block data: "OUTBOUND"
+13:19:38 data get block 42 80 129 Mobility.Enabled -> 42, 80, 129 has the following block data: 0b
+R in transit
+13:19:38 data get block 41 80 129 TableDrawerGroups -> 41, 80, 129 has the following block data: [{Type: {count: 1, id: "minecraft:stone_bricks"}, Slot: 0, Quantity: 64}]
+13:19:39 data get block 47 80 129 TableDrawerGroups -> Found no elements matching TableDrawerGroups
+13:19:39 data get block 41 80 129 SupplyReserves -> 41, 80, 129 has the following block data: [{Item: {count: 1, id: "minecraft:stone_bricks"}, Stacks: 1}]
