@@ -1,0 +1,114 @@
+package dev.zythis.coppermine;
+
+import com.mojang.logging.LogUtils;
+import net.minecraft.core.component.DataComponents;
+import net.minecraft.gametest.framework.AfterBatch;
+import net.minecraft.gametest.framework.GameTest;
+import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.network.chat.Component;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.LockCode;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.neoforged.neoforge.gametest.GameTestHolder;
+import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
+
+/** Disposable model readback for the first Dispatch candidate. Keep outside the normal test source set. */
+@GameTestHolder("coppermine")
+@PrefixGameTestTemplate(false)
+public final class CourierQuoteProbe {
+    @AfterBatch(batch = "courier_quote_probe")
+    public static void release(ServerLevel level) {
+        MobileGolemGameTests.releaseFixtureTickets(level);
+    }
+
+    private static MobileGolemGameTests.Scene setup(GameTestHelper h) {
+        var s = MobileGolemGameTests.scene(h);
+        var t = s.table();
+        var brick = new ItemStack(Items.STONE_BRICKS);
+        h.assertTrue(t.depositDrawer(-1, brick.copyWithCount(64), false).isEmpty()
+                && t.depositDrawer(-1, brick.copyWithCount(4), false).isEmpty()
+                && t.setReserveStacks(brick, 1)
+                && t.installModule(new ItemStack(CoordinatorContent.MODULE.get()))
+                && t.coordinator().add(h.getLevel(), brick, ResourceLocation.withDefaultNamespace("stone_bricks"),
+                        true, 68, 0) > 0, "Keep 68 setup failed");
+        var m = s.worker().mobility;
+        m.sample(brick);
+        m.nextMode();
+        return s;
+    }
+
+    private static net.minecraft.gametest.framework.GameTestSequence ready(GameTestHelper h, MobileGolemGameTests.Scene s) {
+        return h.startSequence().thenWaitUntil(() -> h.assertTrue(
+                s.table().coordinator().crew(s.table()).contains(s.worker()), "waiting for the courier lease"))
+                .thenExecute(() -> s.worker().mobility.configure(s.owner()));
+    }
+
+    private static void read(GameTestHelper h, MobileGolemGameTests.Scene s, String step) {
+        var t = s.table();
+        var m = s.worker().mobility;
+        var quote = new ExpeditionPreview(0);
+        int home = t.countItem(Items.STONE_BRICKS), dest = s.barrel().countItem(Items.STONE_BRICKS);
+        int load = m.cargo().getCount(), drive = m.charge();
+        long rev = t.revision();
+        for (int i = 0; i < 3; i++) {
+            var view = quote.read(s.owner(), t, t.coordinator().orders(t));
+            h.assertTrue(view.contains("Port"), "no receiver quote " + view);
+            if (i == 2) LogUtils.getLogger().info(
+                    "K1_QUOTE {} port=[{}] sending={} source={} cargo={} receiver={} drive={}",
+                    step, view.getString("Port"), view.getBoolean("Sending"), home, load, dest, drive);
+            h.assertTrue(home == t.countItem(Items.STONE_BRICKS) && dest == s.barrel().countItem(Items.STONE_BRICKS)
+                    && load == m.cargo().getCount() && drive == m.charge() && rev == t.revision(),
+                    "read changed physical state or sender revision");
+        }
+    }
+
+    @GameTest(batch = "courier_quote_probe", template = "test_room", timeoutTicks = 500)
+    public static void keyInViewerHand(GameTestHelper h) {
+        var s = setup(h);
+        var barrel = s.barrel();
+        var regs = h.getLevel().registryAccess();
+        var open = barrel.saveCustomOnly(regs);
+        var locked = open.copy();
+        new LockCode("K1 key").addToTag(locked);
+        barrel.loadCustomOnly(locked, regs);
+        h.assertTrue(!barrel.canOpen(s.owner()), "barrel must lock");
+        var m = s.worker().mobility;
+        ready(h, s).thenExecute(() -> {
+            read(h, s, "locked");
+            var key = new ItemStack(Items.STICK);
+            key.set(DataComponents.CUSTOM_NAME, Component.literal("K1 key"));
+            s.owner().setItemInHand(InteractionHand.MAIN_HAND, key);
+            h.assertTrue(barrel.canOpen(s.owner()), "viewer key failed");
+            read(h, s, "viewer-key");
+        }).thenIdle(85).thenExecute(() -> {
+            read(h, s, "viewer-key-85t");
+            h.assertTrue(!m.away() && m.charge() == 24000 && s.table().countItem(Items.STONE_BRICKS) == 68
+                    && barrel.isEmpty(), "worker accessed a locked barrel");
+            barrel.loadCustomOnly(open, regs);
+        }).thenWaitUntil(() -> h.assertTrue(!m.away() && barrel.countItem(Items.STONE_BRICKS) == 4,
+                "waiting for actual delivery after unlocking")).thenExecute(() -> read(h, s, "unlocked-home")).thenSucceed();
+    }
+
+    @GameTest(batch = "courier_quote_probe", template = "test_room", timeoutTicks = 500)
+    public static void twoSpacesBeforeWithdrawal(GameTestHelper h) {
+        var s = setup(h);
+        var m = s.worker().mobility;
+        for (int i = 1; i < s.barrel().getContainerSize(); i++)
+            s.barrel().setItem(i, new ItemStack(Items.COBBLESTONE, 64));
+        s.barrel().setItem(0, new ItemStack(Items.STONE_BRICKS, 62));
+        ready(h, s).thenExecute(() -> read(h, s, "two-spaces"))
+                .thenWaitUntil(() -> h.assertTrue(m.phase() == GolemMobility.Phase.OUTBOUND, "outbound"))
+                .thenExecute(() -> read(h, s, "two-spaces-out"))
+                .thenWaitUntil(() -> h.assertTrue(m.phase() == GolemMobility.Phase.RETURNING, "returning"))
+                .thenExecute(() -> read(h, s, "two-spaces-back"))
+                .thenWaitUntil(() -> h.assertTrue(!m.away(), "dock"))
+                .thenExecute(() -> {
+                    read(h, s, "two-spaces-home");
+                    h.assertTrue(s.table().countItem(Items.STONE_BRICKS) == 66 && m.cargo().isEmpty()
+                            && s.barrel().countItem(Items.STONE_BRICKS) == 64, "partial accounting");
+                }).thenSucceed();
+    }
+}

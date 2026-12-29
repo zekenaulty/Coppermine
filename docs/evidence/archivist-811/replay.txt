@@ -1,0 +1,8 @@
+[16:46:00] [Server thread/INFO] [minecraft/GameTestRunner]: Running test batch 'courier_returns:0' (14 tests)...
+[16:46:02] [Server thread/INFO] [minecraft/GameTestServer]: ========= 14 GAME TESTS COMPLETE IN 2.462 s ======================
+[16:46:02] [Server thread/INFO] [minecraft/GameTestServer]: All 14 required tests passed :)
+BUILD SUCCESSFUL in 1m 5s
+[16:46:48] [Server thread/INFO] [minecraft/GameTestRunner]: Running test batch 'courier_returns:0' (14 tests)...
+[16:46:50] [Server thread/INFO] [minecraft/GameTestServer]: ========= 14 GAME TESTS COMPLETE IN 2.256 s ======================
+[16:46:50] [Server thread/INFO] [minecraft/GameTestServer]: All 14 required tests passed :)
+BUILD SUCCESSFUL in 37s
