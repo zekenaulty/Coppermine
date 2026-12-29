@@ -17,11 +17,13 @@ public record ConstructionPlan(String title, List<Cell> cells) {
     public record Cell(BlockPos offset, char symbol, BlockState sample, Set<String> properties) {
         public boolean clearance() { return symbol == 'A' || sample.isAir(); }
         public boolean matches(Level level, BlockPos pos) {
+            if (Character.isLowerCase(symbol)) return WaterMillPlan.matches(level, pos, symbol, sample);
             if (symbol != 0) return VillageBlueprint.matches(level, pos, symbol, sample);
             return VillageSchematics.matches(level.getBlockState(pos), sample, properties);
         }
 
         public String label(boolean hot) {
+            if (Character.isLowerCase(symbol)) return WaterMillPlan.material(symbol);
             return symbol == 0 ? clearance() ? "Clear space" : sample.getBlock().getName().getString()
                 : VillageBlueprint.material(symbol, hot);
         }
@@ -54,6 +56,7 @@ public record ConstructionPlan(String title, List<Cell> cells) {
     }
 
     public static ConstructionPlan read(Level level, CompoundTag design) {
+        if (design.getBoolean(MillUpgrade.KEY)) return WaterMillPlan.target();
         if (!design.contains("Palette")) return preset(design.getString("Design"),
             level.dimensionType().ultraWarm(), design.getBoolean("Legacy"));
         var states = design.getList("Palette", 10);

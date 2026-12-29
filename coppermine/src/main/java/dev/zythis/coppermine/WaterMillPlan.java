@@ -1,0 +1,144 @@
+package dev.zythis.coppermine;
+
+import com.simibubi.create.AllBlocks;
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Set;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.nbt.ListTag;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.FallingBlock;
+import net.minecraft.world.level.block.LiquidBlockContainer;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.properties.BlockStateProperties;
+
+/** A retrofit of the manual mill. Coordinates are relative to the original door, never a second anchor. */
+public final class WaterMillPlan {
+    private WaterMillPlan() {}
+
+    private static final class Layout {
+        static final ConstructionPlan TARGET = build();
+    }
+
+    static ConstructionPlan target() { return Layout.TARGET; }
+
+    private static ConstructionPlan build() {
+        var cells = new LinkedHashMap<BlockPos, ConstructionPlan.Cell>();
+        for (var cell : ConstructionPlan.preset("MILL_HOUSE", false, false).cells()) cells.put(cell.offset(), cell);
+        // Facing south, local right is west. The crank and the two former rear openings change.
+        var cog = AllBlocks.COGWHEEL.getDefaultState().setValue(BlockStateProperties.AXIS, Direction.Axis.Y);
+        for (int z : List.of(2, 3)) put(cells, 1, 1, z, 'G', cog);
+        put(cells, 1, 2, 3, 'v', AllBlocks.GEARBOX.getDefaultState().setValue(BlockStateProperties.AXIS, Direction.Axis.X));
+        put(cells, 1, 2, 4, 's', AllBlocks.SHAFT.getDefaultState().setValue(BlockStateProperties.AXIS, Direction.Axis.Z));
+        put(cells, 1, 2, 5, 'w', AllBlocks.WATER_WHEEL.getDefaultState().setValue(BlockStateProperties.FACING, Direction.SOUTH));
+
+        // A two-cell trough below the paddles. Removing the wheel never opens a dam.
+        var stone = Blocks.COBBLESTONE.defaultBlockState();
+        for (int x : List.of(1, 2)) {
+            put(cells, x, 0, 5, 'b', stone);
+            for (int z : List.of(4, 6)) put(cells, x, 1, z, 'b', stone);
+        }
+        for (int x : List.of(0, 3)) put(cells, x, 1, 5, 'b', stone);
+        put(cells, 1, 1, 5, 'U', Blocks.WATER.defaultBlockState());
+        put(cells, 2, 1, 5, 'f', Blocks.WATER.defaultBlockState().setValue(BlockStateProperties.LEVEL, 1));
+        for (int x = 0; x <= 2; x++) {
+            if (x != 1) put(cells, x, 2, 5, 'A', Blocks.AIR.defaultBlockState());
+            put(cells, x, 3, 5, 'A', Blocks.AIR.defaultBlockState());
+        }
+        return new ConstructionPlan("Water mill", List.copyOf(cells.values()));
+    }
+
+    private static void put(LinkedHashMap<BlockPos, ConstructionPlan.Cell> cells, int x, int y, int z, char symbol, BlockState state) {
+        var pos = new BlockPos(-x, y, z);
+        cells.put(pos, new ConstructionPlan.Cell(pos, symbol, state, Set.of()));
+    }
+
+    static boolean matches(Level level, BlockPos pos, char symbol, BlockState expected) {
+        var state = level.getBlockState(pos);
+        if (!state.getFluidState().isEmpty() && symbol != 'f') return false;
+        return switch (symbol) {
+            case 's', 'v' -> state.is(expected.getBlock())
+                && state.getValue(BlockStateProperties.AXIS) == expected.getValue(BlockStateProperties.AXIS);
+            case 'w' -> state.is(expected.getBlock()) && state.getValue(BlockStateProperties.FACING).getAxis()
+                == expected.getValue(BlockStateProperties.FACING).getAxis();
+            case 'f' -> state.equals(expected);
+            case 'b' -> !state.hasBlockEntity() && !state.is(Blocks.SPONGE) && !state.is(Blocks.ICE)
+                && !state.is(Blocks.FROSTED_ICE) && !(state.getBlock() instanceof FallingBlock)
+                && !(state.getBlock() instanceof LiquidBlockContainer) && state.isCollisionShapeFullBlock(level, pos)
+                && state.blocksMotion();
+            default -> false;
+        };
+    }
+
+    static String material(char symbol) {
+        return switch (symbol) {
+            case 'v' -> "Vertical gearbox facing the rear";
+            case 's' -> "Shaft toward wheel";
+            case 'w' -> "Water wheel facing mill";
+            case 'b' -> "Full solid block";
+            case 'f' -> "Leave open for flowing water";
+            default -> throw new IllegalArgumentException("Unknown mill symbol " + symbol);
+        };
+    }
+
+    private static String cost(ConstructionPlan.Cell cell, BlockState actual) {
+        // A misaligned part needs a wrench, not another item.
+        if ("Gvsw".indexOf(cell.symbol()) >= 0 && actual.is(cell.sample().getBlock())) return "";
+        return switch (cell.symbol()) {
+            case 'A', 'f' -> "";
+            case 'F' -> "Floor block";
+            case 'P' -> "Post";
+            case 'R' -> "Roof block";
+            case 'G' -> "Cogwheel";
+            case 's' -> "Shaft";
+            case 'w' -> "Water Wheel";
+            case 'M' -> "Millstone";
+            case 'v' -> "Vertical gearbox";
+            case 'U' -> "Water bucket";
+            case 'b' -> "Solid block";
+            default -> cell.sample().getBlock().getName().getString();
+        };
+    }
+
+    static boolean ready(ServerLevel level, WorkshopLot lot) {
+        if (level.dimensionType().ultraWarm()) return false;
+        for (var cell : target().oriented(lot.forward())) {
+            var pos = lot.ground().offset(cell.offset());
+            if (!level.hasChunkAt(pos) || !cell.matches(level, pos)) return false;
+        }
+        return true;
+    }
+
+    /** Protected additions are blockers. The one expected removal is the starter's downward crank. */
+    public static boolean starterCrank(WorkshopLot lot, BlockPos pos, BlockState state) {
+        return lot != null && lot.local(1, 1, 2).equals(pos) && AllBlocks.HAND_CRANK.has(state)
+            && state.getValue(BlockStateProperties.FACING) == Direction.DOWN;
+    }
+
+    static ListTag survey(ServerLevel level, WorkshopLot lot) {
+        var report = new ListTag();
+        var plan = target();
+        var oriented = plan.oriented(lot.forward());
+        for (int i = 0; i < oriented.size(); i++) {
+            var cell = oriented.get(i);
+            var offset = plan.cells().get(i).offset();
+            var pos = lot.ground().offset(cell.offset());
+            var state = level.getBlockState(pos);
+            var row = new CompoundTag();
+            row.putInt("X", -offset.getX());
+            row.putInt("Y", offset.getY());
+            row.putInt("Z", offset.getZ());
+            row.putString("State", cell.matches(level, pos) ? "keep" : state.isAir() ? "add"
+                : starterCrank(lot, pos, state) ? "swap" : "blocked");
+            row.putString("Need", cell.label(false));
+            row.putString("Have", state.getBlock().getDescriptionId());
+            row.putString("Item", cost(cell, state));
+            report.add(row);
+        }
+        return report;
+    }
+}
