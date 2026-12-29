@@ -10,6 +10,9 @@ A resident's offer and a noticeboard job both issue a handheld blueprint. Keep a
 | Milling house | 4 wheat | 448 | 320 Mining | 75 / 30 |
 | Pressing house | 2 copper ingots | 512 | 384 Building | 75 / 30 |
 | Mixing house | 4 clay balls | 640 | 448 Building | 75 / 30 |
+| Sawmill | 2 oak logs | 512 | 384 Building | 75 / 30 |
+| Wash house | 4 gravel | 576 | 384 Mining | 75 / 30 |
+| Blast house | 4 sand | 640 | 448 Building | 75 / 30 |
 | Meeting canopy | Barrel Drawer | 768 | 768 Building | 180 / 75 |
 | Village growing beds | Crop Pot | 1,024 | 1,024 Harvest | 200 / 80 |
 | Public receiving depot | Precision Funnel | 2,048 | 2,048 Building | 300 / 120 |
@@ -22,15 +25,31 @@ Mining, Harvest and Building now run to rank 40. The first ten ranks retain thei
 
 ## The first three workshops
 
-Start with any resident. These three tier I jobs are optional. Each builds a working 4×4 shelter for one machine. Bring 16 floor blocks, 12 fence or wall posts for the four corners, 16 roof blocks and the equipment below. Leave the front open. The normal resident inspection covers the structure and drive alignment. Try the first batch to learn the machine. There is no ongoing production requirement.
+Start with any resident. All six tier I workshop jobs are optional. Milling, pressing, mixing and sawing use a 4×4 shelter. Bring 16 floor blocks, 12 fence or wall posts for the four corners, 16 roof blocks and the equipment below. Leave the front open. The normal resident inspection covers the structure and drive alignment. Try the first batch to learn the machine. There is no ongoing production requirement.
 
 | Workshop | Assemble | Try it |
 | --- | --- | --- |
 | Milling | Mount a Millstone with a one-block gap below it. Attach the Hand Crank underneath. | Drop wheat in the top, hold use on the crank and collect the flour from the mill. Try gravel to begin the first assay. |
 | Pressing | Leave one empty block between a Depot and the Mechanical Press above it. Add a Hand Crank to the right end of the horizontal shaft as you face into the doorway. | Put a copper ingot on the Depot and crank until the head presses a sheet. |
 | Mixing | Leave one block between the Basin and Mechanical Mixer. Fit a small Cogwheel beside the mixer, vertical axle, and a Hand Crank underneath the cog. | Put one sand, one gravel and one clay ball in the Basin. Turn the crank to make two dirt. |
+| Sawmill | Lay a Mechanical Saw blade up with the shaft running across the entrance. Put the Hand Crank on its right and a Depot behind the saw. | Drop an oak log onto the blade, stand clear and hold use on the crank. Feed the stripped log back for planks. |
 
-Face into the front of the workshop. The **violet box** spans two blocks to the left of the clicked corner, six to the right and eight forward. Count the corner itself for a 9×9 lot. Allow 16 layers including the floor for a mill and nine for a press or mixer. Put two parallel workshops nine blocks apart to fit their lots side by side. You need building access across the whole box. Excavate and build only what the small guide shows.
+### Wash and blast houses
+
+Both fan houses take a **5×4** floor and roof, with three posts at each corner. As you look through the front, build the line across the third row, from left to right. Put the crank on last.
+
+| Left end | Loading | Treatment | Air | Right end |
+| --- | --- | --- | --- | --- |
+| Stone bricks | Depot | Water source between two stone brick dams | Encased Fan facing left | Hand Crank |
+| Stone bricks | Depot under a lower stone brick slab | Sealed Blast Grate | Encased Fan facing left | Hand Crank |
+
+- **Wash**. Close the water cell at front and back before pouring. Pick a world where water stays. Place iron fines on the Depot. With both hands empty, crouch and hold use on the crank to blow toward the Depot. Take the washed grain.
+- **Blast**. Leave the full stone stop and the low slab in place. Aim through the slot at the near lip of the Depot to load a grain or sand. Crouch and turn the crank for a nugget or glass. Read a finished fan trial by crouch-using paper on its Depot. A resident inspects the build separately.
+- **Keep the heat sealed**. Craft the grate around a lava bucket, with cobblestone in the corners and copper ingots between. The bucket comes back empty. Never place lava in the house. A pickaxe recovers the grate intact. Stop the drive before removing any guard. Create's hot draft can burn a creature in its path. See [older village forges](village-jobs.md#making-an-older-blast-house-safe).
+
+### Placing any workshop
+
+Face into the front of the workshop. The **violet box** spans two blocks to the left of the clicked corner, six to the right and eight forward. Count the corner itself for a 9×9 lot. Allow 16 layers including the floor for a mill and nine for each other starter. Put two parallel workshops nine blocks apart to fit their lots side by side. You need building access across the whole box. Excavate and build only what the small guide shows.
 
 A resident reserves the lot at inspection. A personal copy reserves its own lot on completion without any village or reward credit. You can recover an unfinished sheet without leaving a claim. Finished lots keep other workshops and commissions out, even if you later remove the blocks by hand. Ordinary building is still allowed. Choose a lasting site. Retirement and in-place upgrades are future work in [#784](https://github.com/zekenaulty/Coppermine/issues/784).
 

@@ -10,6 +10,7 @@
     "coppermine:state_cell",
     "coppermine:signal_sequencer",
     "coppermine:integrated_kiln",
+    "coppermine:blast_grate",
     "coppermine:freight_station",
     "coppermine:compact_water_mill",
     "coppermine:heavy_water_mill",
