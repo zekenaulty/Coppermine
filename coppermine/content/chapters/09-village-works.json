@@ -16,7 +16,7 @@
       "tasks": [
         {
           "type": "checkmark",
-          "title": "Ask a villager by a meeting bell for work, then tick this card"
+          "title": "Check a noticeboard or ask a villager by a meeting bell for work, then tick this card"
         }
       ],
       "text": [
@@ -44,7 +44,7 @@
       ],
       "journal": "I found the village noticeboard, where every job the village offers is pinned up.",
       "text": [
-        "Craft a Village Noticeboard from three paper, three planks and two sticks. Place it within 40 blocks of a village's meeting bell and use it to read every job the village offers: who asks for it, what it pays and what still locks it.",
+        "Look for a board at your Sky or Ocean home. In Stone and the Wilds, visit a village square. If you need a board, make one with three paper, three planks and two sticks. Place it within 40 blocks of the meeting bell.",
         "Accept a notice for a ready-to-use blueprint. Aim at the corner block and face into the plot. Blue shows what to add, gold what to replace and red what to clear. The block you click sets the ground level.",
         "Use the blueprint, then switch to your tools. To move an unfinished plan, crouch and use an empty hand within two blocks of the corner, or choose Recover at the board. Your blocks stay put.",
         "Return to your contact for inspection. A paid job teaches you the design. At a Schematic Table, choose Blueprints to print a personal copy with one paper and one ink sac. Personal builds pay no rewards."
@@ -156,6 +156,99 @@
       "text": [
         "With 180 reputation at one village, build its covered barrel and depot receiving area.",
         "Use the village’s inspection for the posted reward. The book records accepted work."
+      ]
+    },
+    {
+      "id": "mill_house",
+      "title": "Milling house",
+      "icon": "create:millstone",
+      "x": -2,
+      "y": -2,
+      "optional": true,
+      "requires": [
+        "village_works.letter"
+      ],
+      "glance": {
+        "benefit": "Grind wheat into flour or gravel into iron fines."
+      },
+      "tasks": [
+        {
+          "type": "advancement",
+          "value": "coppermine:village/mill_house",
+          "title": "Build the milling house and have a resident inspect it"
+        }
+      ],
+      "facts": [
+        "coppermine:village/mill_house"
+      ],
+      "journal": "A resident inspected my milling house. I can print its blueprint at a Schematic Table.",
+      "text": [
+        "Take this job at the board. Aim at the front left corner. Build the four-by-four shelter inside the blue line. Leave room for the violet nine-by-nine lot, two blocks left of the corner and six right. Only the shelter needs building today.",
+        "Leave the top open. Mount a Millstone one block above the floor, then attach the Hand Crank to its underside. The gap at the front lets you reach the handle.",
+        "Drop wheat into the top and hold use on the crank. Use the mill with an empty hand to collect the flour. Next, try gravel for the first assay.",
+        "Return to your contact for inspection. You can run the machine again whenever you need it."
+      ]
+    },
+    {
+      "id": "press_house",
+      "title": "Pressing house",
+      "icon": "create:mechanical_press",
+      "x": 0,
+      "y": -2,
+      "optional": true,
+      "requires": [
+        "village_works.letter"
+      ],
+      "glance": {
+        "benefit": "Turn a copper ingot into a sheet with a hand crank."
+      },
+      "tasks": [
+        {
+          "type": "advancement",
+          "value": "coppermine:village/press_house",
+          "title": "Build the pressing house and have a resident inspect it"
+        }
+      ],
+      "facts": [
+        "coppermine:village/press_house"
+      ],
+      "journal": "A resident inspected my pressing house. I can print its blueprint at a Schematic Table.",
+      "text": [
+        "Take this job at the board. Aim at the front left corner. Build the four-by-four shelter inside the blue line. Leave room for the violet nine-by-nine lot, two blocks left of the corner and six right. Only the shelter needs building today.",
+        "Put a Depot on the floor and mount a Mechanical Press two blocks above it. Leave one empty block between them. The shaft runs across the doorway. Mount the Hand Crank on the right end as you face in.",
+        "Place a copper ingot on the Depot. Hold use on the crank until the head comes down, then collect the sheet. A steady drive later leaves both hands free.",
+        "Return to your contact for inspection. You can run the machine again whenever you need it."
+      ]
+    },
+    {
+      "id": "mix_house",
+      "title": "Mixing house",
+      "icon": "create:mechanical_mixer",
+      "x": 2,
+      "y": -2,
+      "optional": true,
+      "requires": [
+        "village_works.letter"
+      ],
+      "glance": {
+        "benefit": "Make two dirt from sand, gravel and a clay ball."
+      },
+      "tasks": [
+        {
+          "type": "advancement",
+          "value": "coppermine:village/mix_house",
+          "title": "Build the mixing house and have a resident inspect it"
+        }
+      ],
+      "facts": [
+        "coppermine:village/mix_house"
+      ],
+      "journal": "A resident inspected my mixing house. I can print its blueprint at a Schematic Table.",
+      "text": [
+        "Take this job at the board. Aim at the front left corner. Build the four-by-four shelter inside the blue line. Leave room for the violet nine-by-nine lot, two blocks left of the corner and six right. Only the shelter needs building today.",
+        "Leave one empty block between a Basin and the Mechanical Mixer above it. Fit a small Cogwheel on the right beside the mixer. Its axle runs up and down. Attach the Hand Crank underneath the cog.",
+        "Drop one sand, one gravel and one clay ball into the basin. Hold use on the crank to turn the mixer. Collect two dirt for the next planting bed.",
+        "Return to your contact for inspection. You can run the machine again whenever you need it."
       ]
     }
   ]

@@ -2,6 +2,7 @@ package dev.zythis.coppermine.client;
 
 import dev.zythis.coppermine.Blueprints;
 import dev.zythis.coppermine.ConstructionPlan;
+import dev.zythis.coppermine.WorkshopLot;
 import java.util.ArrayList;
 import java.util.List;
 import net.minecraft.client.Minecraft;
@@ -38,12 +39,14 @@ public final class BlueprintGuide {
     private static AABB footprint;
     private static long scanned;
     private static String hint;
+    private static WorkshopLot lot;
     private static boolean showing;
 
     private BlueprintGuide() {}
 
     public static void receive(CompoundTag ticket) {
         current = ticket;
+        lot = null;
         corner = null;
         facing = null;
         showing = false;
@@ -74,7 +77,10 @@ public final class BlueprintGuide {
         if (moved || now < scanned || now - scanned >= 3) {
             scanned = now;
             work.clear();
-            if (moved) footprint = new AABB(origin);
+            if (moved) {
+                footprint = new AABB(origin);
+                lot = WorkshopLot.preview(current.getString("Design"), origin, direction);
+            }
             for (var cell : cells) {
                 var pos = origin.offset(cell.offset());
                 if (moved) footprint = footprint.minmax(new AABB(pos));
@@ -139,6 +145,13 @@ public final class BlueprintGuide {
         double y = corner.getY() + 1.035;
         LevelRenderer.renderLineBox(pose, lines, new AABB(footprint.minX, y, footprint.minZ, footprint.maxX, y + .025, footprint.maxZ),
             .18f, .91f, .89f, .9f);
+        if (lot != null) {
+            var area = AABB.of(lot.bounds());
+            LevelRenderer.renderLineBox(pose, lines, area, .81f, .48f, .97f, .55f);
+            LevelRenderer.renderLineBox(pose, lines,
+                new AABB(area.minX - .08, y, area.minZ - .08, area.maxX + .08, y + .06, area.maxZ + .08),
+                .91f, .59f, 1f, .95f);
+        }
         LevelRenderer.renderLineBox(pose, lines, new AABB(corner).inflate(.03), 1, .88f, .44f, 1);
         for (int i = 0; i < 4; i++) {
             var arrow = new AABB(corner.above()).deflate(.33 + .04 * i, 0, .33 + .04 * i)
@@ -155,6 +168,7 @@ public final class BlueprintGuide {
         var g = event.getGuiGraphics();
         String line = plan.title() + "  ·  " + facing.getName() + "  ·  "
             + (anchored() ? work.size() + " left" : "Use to anchor") + "  ·  Y " + corner.getY();
+        if (lot != null) line += "  ·  Violet 9×9 ↑" + lot.height();
         int middle = g.guiWidth() / 2;
         // Reserve the top centre for the pack's block identification tooltip.
         int top = 44;

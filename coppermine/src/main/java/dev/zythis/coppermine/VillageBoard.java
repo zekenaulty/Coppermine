@@ -46,6 +46,9 @@ final class VillageBoard {
 
     private static final Map<String, String> OBJECTIVES = Map.ofEntries(
         Map.entry("walk", "Build a lit footpath from the plan on a fresh plot."),
+        Map.entry("mill_house", "Build a 4×4 mill. Fit the crank underneath. Drop wheat in the top, turn, then use the mill to collect flour. A 9×9 plot leaves room to grow."),
+        Map.entry("press_house", "Build a 4×4 press. Leave one gap over the depot. Put copper on it and crank the side shaft for a sheet. Allow a 9×9 plot."),
+        Map.entry("mix_house", "Build a 4×4 mixer. Crank beneath the small upright cog. Mix sand, gravel and a clay ball in the basin for two dirt. Allow a 9×9 plot."),
         Map.entry("canopy", "Raise a roof over an open meeting space from the plan."),
         Map.entry("garden", "Lay out the growing beds from the plan and raise their crops."),
         Map.entry("depot", "Build the covered public receiving depot from the plan."),

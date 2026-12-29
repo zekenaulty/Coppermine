@@ -641,6 +641,30 @@
     "text": "I finished public receiving depot and earned the trust of the village."
   },
   {
+    "id": "village_works.mill_house",
+    "requires": [
+      "coppermine:village/mill_house"
+    ],
+    "title": "Milling house",
+    "text": "A resident inspected my milling house. I can print its blueprint at a Schematic Table."
+  },
+  {
+    "id": "village_works.press_house",
+    "requires": [
+      "coppermine:village/press_house"
+    ],
+    "title": "Pressing house",
+    "text": "A resident inspected my pressing house. I can print its blueprint at a Schematic Table."
+  },
+  {
+    "id": "village_works.mix_house",
+    "requires": [
+      "coppermine:village/mix_house"
+    ],
+    "title": "Mixing house",
+    "text": "A resident inspected my mixing house. I can print its blueprint at a Schematic Table."
+  },
+  {
     "id": "village_industry.ore_mill",
     "requires": [
       "coppermine:village_industry/ore_mill"
