@@ -8,6 +8,12 @@ Use a test save or make a backup first. The move swaps two areas. Reverting repl
 4. Check the claims, home, respawn, stored items and machinery. Online teammates inside the base travel with it. Online teammates who set a respawn there keep it even while visiting another dimension. Offline teammates who stay on the same team have their respawns checked when they log in. A move followed by its undo cancels the pending change. Check the bed manually if a mod blocks the respawn update or more than 64 changes accumulate before login.
 5. To undo the swap run `/coppermine rtp home revert`. It asks first too: click **[Undo move]** or run `/coppermine rtp home revert confirm`, within a minute. Keep the new site's claim pattern as it was after the move and the old site unclaimed. If the claim check fails, the snapshot remains available. Check the map and resolve the conflict before retrying.
 
+### If the terrain check stops a move
+
+Both sites need to support sand, gravel and other falling blocks after the swap and on return. The check includes the block just above the top and follows stacks below the floor for up to 16 blocks. A deeper stack can stop a move even if it rests on stone. Wait for active falls to finish. If the message points to a gap, check the support at the coordinates shown. For a new move, choosing a different depth or clearing can help.
+
+A blocked undo keeps the saved move. If a column is missing material, check for blocks that fell below the floor or were mined after the move. Restore the original material in that column only if you can account for it. Get operator help if you are unsure. The check cannot tell identical replacements apart. After correcting the problem, run the undo command and confirm again. A successful undo still replaces later edits at both sites.
+
 For a multiplayer check, compare both players' maps before and after the move and revert. Try claiming one old column before reverting. The revert should refuse, keep the moved base intact and succeed after the claim is removed. Check again after reconnecting.
 
 ## Check a home before using a gate

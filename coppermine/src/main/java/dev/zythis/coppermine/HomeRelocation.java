@@ -278,7 +278,8 @@ final class HomeRelocation {
         record.source = Region.capture(level, record.min, record.max);
         record.target = Region.capture(level, record.targetMin(), record.targetMax());
         record.home = homestead.pos();
-        var blocked = landingRefusal(level, requester, record, false);
+        var blocked = HomeTerrain.refusal(level, record, false)
+            .or(() -> landingRefusal(level, requester, record, false));
         if (blocked.isPresent()) return blocked;
         record.sourceEntities = save(level, box(record.min, record.max));
         record.targetEntities = save(level, box(record.targetMin(), record.targetMax()));
@@ -354,7 +355,8 @@ final class HomeRelocation {
             return Optional.of("your registered home is no longer at the moved site");
         var refusal = refusal(level, record);
         if (refusal.isPresent()) return refusal;
-        var blocked = landingRefusal(level, requester, record, true);
+        var blocked = HomeTerrain.refusal(level, record, true)
+            .or(() -> landingRefusal(level, requester, record, true));
         if (blocked.isPresent()) return blocked;
         var respawns = OfflineHomeRespawns.prepare(level.getServer(), record, true);
         if (respawns.isEmpty()) return Optional.of("the team's offline respawns could not be checked");
@@ -370,8 +372,8 @@ final class HomeRelocation {
     }
 
     private static boolean loaded(ServerLevel level, Record record) {
-        return chunks(record.min, record.max).stream().allMatch(pos -> level.hasChunk(pos.x, pos.z))
-            && chunks(record.targetMin(), record.targetMax()).stream().allMatch(pos -> level.hasChunk(pos.x, pos.z));
+        return chunks(record.min, record.max).stream().allMatch(pos -> NearbyWildsHomes.ready(level, pos))
+            && chunks(record.targetMin(), record.targetMax()).stream().allMatch(pos -> NearbyWildsHomes.ready(level, pos));
     }
 
     private static void restore(ServerLevel level, Record record) {

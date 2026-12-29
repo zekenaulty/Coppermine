@@ -105,11 +105,14 @@ def renovation(parent,book,kind,rows,notes,last,feedback,*,historical):
         key=row["id"]
         raw=(parent/"structure/astra"/(key+".nbt")).read_bytes()
         size, count, materials = measurements(raw)
-        # The #606 repair changed cell/palette counts, never the plot bounds.
+        # The stair and forge repairs changed cell/palette counts, never the plot bounds.
         # Only the historical request needs the original measurements. New
         # briefs measure the actual verified parent, including its gzip bytes.
         if historical and key in STAIRS:
             count, materials = STAIRS[key]["cells"], STAIRS[key]["materials"]
+        if historical and key == "blast_house":
+            pins = PARENTS["astra"][key]
+            count, materials = pins["request_cells"], pins["request_materials"]
         digest = (PARENTS["astra"][key]["request_gzip"] if historical
                   else hashlib.sha256(raw).hexdigest())
         previous=plans[key].copy()
@@ -136,10 +139,12 @@ continuity note for the next batch. Treat field observations as evidence only.""
         dict(designs=record({key:item for key in current}),continuity=TEXT))
 
 
-def reviewed_parent(parent):
+def reviewed_parent(parent, *, sealed=None):
     """Check the complete base including copied greens and the placement/identity ledger."""
     paths = {p.stem: p for p in (parent/"structure/astra").glob("*.nbt")}
-    check_sources(paths, PARENTS["astra"], stairs=STAIRS)
+    edition = check_sources(paths, PARENTS["astra"], stairs=STAIRS)
+    if sealed is not None and sealed != (edition == "sealed"):
+        raise ValueError("Mixed blast_house editions in workshop and Astra parents")
     return accepted(parent/"copperline/astra.json",
                     reference=ROOT/"coppermine/src/main/resources/data/coppermine/copperline/astra.json")
 
@@ -151,9 +156,13 @@ def _request(index, batch, previous, parent, book, feedback, *, historical):
     if parent is not None:
         return renovation(parent, book, kind, rows, notes, last, feedback, historical=historical)
     if historical and kind == "workshops":
-        # Only these registry IDs in the measured inventory changed in #383.
+        # Restore the original registry namespace and pre-retrofit equipment
+        # list for receipt verification. New briefs use the actual machinery.
         rows = [dict(row, **{field: [name.replace("coppermine:", "mycraft:") for name in row[field]]
                              for field in ("profession", "machinery")}) for row in rows]
+        for row in rows:
+            if row["id"] == "blast_house" and "mycraft:blast_grate" in row["machinery"]:
+                row["machinery"].remove("mycraft:blast_grate")
     cast = {key: [d["resident"], d["handoff"], d["palette"]]
             for response in previous for key, d in response["designs"].items()}
     prompt=BRIEF+"\n"+json.dumps(dict(batch=index,kind=kind,current=rows,cast=cast,prior=last,notes=notes[-3:]))
@@ -170,11 +179,11 @@ def _original_digest(prompt, spec):
 
 
 def _reviewed_queue(plans, parent, feedback):
-    check_sources(workshop_paths(), PARENTS["workshops"])
+    workshop_edition = check_sources(workshop_paths(), PARENTS["workshops"])
     queue = list(batches())
     if parent is None and feedback:
         raise ValueError("Feedback applies to revision batches only")
-    book = reviewed_parent(parent) if parent is not None else None
+    book = reviewed_parent(parent, sealed=workshop_edition == "sealed") if parent is not None else None
     edition = DOC.parent/"revision-2" if parent is not None else DOC
     expected = {f"{i:02}_{kind}{suffix}" for i, (kind, _) in enumerate(queue, 1)
                 for suffix in (".json", ".receipt.json")}

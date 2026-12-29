@@ -1,0 +1,26 @@
+{
+ "action": "b17aa59fb07e",
+ "game_time_after": 8223,
+ "game_time_before": 8219,
+ "image": "fresh-success.png",
+ "screen": {
+  "class": "dev.zythis.coppermine.client.ProjectTableScreen",
+  "height": 360,
+  "present": true,
+  "title": "Refinery",
+  "width": 480
+ },
+ "step": "fresh-success",
+ "wall": "2026-12-28T18:29:21",
+ "window": {
+  "active": true,
+  "fullscreen": false,
+  "gui_height": 360,
+  "gui_scale": 2.0,
+  "gui_width": 480,
+  "height": 720,
+  "screen_height": 720,
+  "screen_width": 960,
+  "width": 960
+ }
+}
