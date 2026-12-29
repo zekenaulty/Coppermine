@@ -55,7 +55,7 @@ public final class MasonryChoiceGameTests {
         final boolean ship;
         long start, orderId, settled = -1;
         int paved;
-        boolean paid, loaded, arrived, released;
+        boolean paid, loaded, arrived;
         String previous = "";
 
         Street(GameTestHelper h, boolean ship) {
@@ -200,7 +200,8 @@ public final class MasonryChoiceGameTests {
             start = h.getTick();
             if (ship) enableDelivery();
             else enableBuilder();
-            LogUtils.getLogger().info("MASONRY_811 {} order={} work={} floor=64 target=68", winner(), recipe.id(), recipe.work());
+            LogUtils.getLogger().info("MASONRY_811 {} order={} work={} floor=64 target=68 builder_paused={} deliver={}",
+                    winner(), recipe.id(), recipe.work(), builder.isPausedByRedstone(), courier.mobility.enabled());
         }
 
         String winner() { return ship ? "receiver" : "path"; }
@@ -221,9 +222,10 @@ public final class MasonryChoiceGameTests {
             h.assertTrue(bodies.size() == 1 && bodies.getFirst().pathAttempts() > 0
                     && bodies.getFirst().position().distanceToSqr(Vec3.atBottomCenterOf(port)) < 2.25,
                     "no matching walker at receiving face");
-            LogUtils.getLogger().info("MASONRY_811 receiver t={} north_port={} walker={} trip_ticks={}",
-                    h.getTick() - start, h.relativePos(port).toShortString(),
-                    h.relativePos(bodies.getFirst().blockPosition()).toShortString(), bodies.getFirst().tripTicks());
+            var origin = home.getBlockPos();
+            LogUtils.getLogger().info("MASONRY_811 receiver t={} approach_offset={} walker_offset={} trip_ticks={}",
+                    h.getTick() - start, port.subtract(origin).toShortString(),
+                    bodies.getFirst().blockPosition().subtract(origin).toShortString(), bodies.getFirst().tripTicks());
         }
 
         void observe() {
@@ -237,8 +239,8 @@ public final class MasonryChoiceGameTests {
             int now = placed();
             var counts = raw + "/" + physical + "/" + order.pending() + "/" + cargo + "/" + there + "/" + now;
             if (!previous.equals(counts) || (settled < 0 && arrived && !route.away())) {
-                LogUtils.getLogger().info("MASONRY_811 {} t={} stone/home/pending/cargo/there/placed={} phase={} DU={}",
-                        winner(), h.getTick() - start, counts, route.phase(), route.charge());
+                LogUtils.getLogger().info("MASONRY_811 {} t={} stone/home/pending/cargo/there/placed={} free={} phase={} DU={}",
+                        winner(), h.getTick() - start, counts, home.availableSupply(bricks), route.phase(), route.charge());
                 previous = counts;
             }
             // For this four-for-four recipe each stone represents one brick until paid.
@@ -257,7 +259,6 @@ public final class MasonryChoiceGameTests {
                 h.assertTrue(paid && route.phase() == GolemMobility.Phase.OUTBOUND && there == 0, "premature arrival");
                 loaded = true;
                 enableBuilder(); // Compete again while paid delivery is still walking.
-                released = true;
             }
             if (ship && !arrived && there == 4) {
                 h.assertTrue(loaded && route.phase() == GolemMobility.Phase.RETURNING && cargo == 0, "unobserved delivery");
@@ -267,28 +268,28 @@ public final class MasonryChoiceGameTests {
             if (!ship && now != paved) {
                 h.assertTrue(paid && now == paved + 1, "expected one station placement");
                 paved = now;
-                if (now == 4) {
-                    enableDelivery();
-                    released = true;
-                }
+                if (now == 4) enableDelivery();
             }
-            if (released && !route.away() && (ship ? arrived : now == 4 && plot().isEmpty())) {
-                if (settled < 0) settled = h.getTick();
-                if (h.getTick() - settled >= 85) {
-                    h.assertTrue(player.getInventory().countItem(PAPER) == 1 && player.getOffhandItem().is(BRICK)
-                            && physical == 64 && raw == 0 && now == (ship ? 0 : 4) && there == (ship ? 4 : 0)
-                            && cargo == 0 && order.pending() == 0 && producer.batches() == 1
-                            && builder.batches() == 0 && courier.batches() == 0 && !builder.isPausedByRedstone()
-                            && route.enabled() && (ship ? route.charge() < 24000 : route.charge() == 24000)
-                            && (ship ? builder.buildOrder() != null && builder.buildOrder().current(plot())
-                                     : builder.buildOrder() == null && plot().isEmpty())
-                            && player.totalExperience == 0 && BuilderSkill.marks(player) == 0, "final accounting " + counts);
-                    LogUtils.getLogger().info("MASONRY_811 {} t={} stable=85 personal_open={} producer={} builder={} courier={}",
-                            winner(), h.getTick() - start, !plot().isEmpty(), order.status(), builder.status(), route.status());
-                    level.removePlayerImmediately(player, Entity.RemovalReason.DISCARDED);
-                    h.succeed();
-                }
-            }
+            if (route.away() || (ship ? !arrived : now != 4 || !plot().isEmpty())) return;
+            if (settled < 0) settled = h.getTick();
+            if (h.getTick() - settled >= 85) finish(order, counts);
+        }
+
+        void finish(WorkshopCoordinator.OrderView order, String counts) {
+            var route = courier.mobility;
+            h.assertTrue(player.getInventory().countItem(PAPER) == 1 && player.getOffhandItem().is(BRICK)
+                    && home.physicalSupply(bricks) == 64 && home.countItem(STONE) == 0
+                    && placed() == (ship ? 0 : 4) && receiver.physicalSupply(bricks) == (ship ? 4 : 0)
+                    && route.cargo().isEmpty() && order.pending() == 0 && producer.batches() == 1
+                    && builder.batches() == 0 && courier.batches() == 0 && !builder.isPausedByRedstone()
+                    && route.enabled() && (ship ? route.charge() < 24000 : route.charge() == 24000)
+                    && (ship ? builder.buildOrder() != null && builder.buildOrder().current(plot())
+                             : builder.buildOrder() == null && plot().isEmpty())
+                    && player.totalExperience == 0 && BuilderSkill.marks(player) == 0, "final accounting " + counts);
+            LogUtils.getLogger().info("MASONRY_811 {} t={} stable=85 personal_open={} producer={} builder={} courier={}",
+                    winner(), h.getTick() - start, !plot().isEmpty(), order.status(), builder.status(), route.status());
+            level.removePlayerImmediately(player, Entity.RemovalReason.DISCARDED);
+            h.succeed();
         }
 
         void run() {
