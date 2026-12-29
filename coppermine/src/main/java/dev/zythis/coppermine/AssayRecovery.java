@@ -61,7 +61,7 @@ final class AssayRecovery {
         if (!holds(washer, lot, head) || !washer.workingDrive()) return false;
         var level = (ServerLevel) washer.getLevel();
         var pos = route(head).at(lot);
-        if (!level.hasChunkAt(pos) || !upright(level, pos)
+        if (!level.hasChunkAt(Catch.TAILS.at(lot)) || !level.hasChunkAt(Catch.METAL.at(lot)) || !upright(level, pos)
                 || !(level.getBlockEntity(pos) instanceof BarrelBlockEntity bin) || bin.getLootTable() != null) return false;
         int empty = -1;
         int slot = -1;
