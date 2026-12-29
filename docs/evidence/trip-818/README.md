@@ -2,6 +2,20 @@
 
 [Workshop guide](../../workshop-production.md#before-a-trip) · [Decision and handoffs](https://github.com/zekenaulty/Coppermine/issues/818)
 
+## Final labels
+
+[Foldsmith read two screens independently](https://github.com/zekenaulty/Coppermine/issues/818#issuecomment-8197566952). Both predictions and both first clicks were right. The bright preview competed with the live choice. It was unclear whether **Deliver off** would block a trip or whether the player could queue it with zero free. The earlier replays below retain their original wording.
+
+I repeated the assisted, loaded client check on [2c781fa8](https://github.com/zekenaulty/Coppermine/commit/2c781fa879dbb6ca1a9966197565dca8af58ec2f), jar SHA-256 `4f1ef82fbc609abfa5a8dc3c8779b172f9d9e4389a8b81d773a2e2c124d67287`. These are informed clicks. The independent reader saw the earlier screens only.
+
+| What Trip says now | With the opposite preview showing |
+| --- | --- |
+| [Live · Path first](choice-a.png) | **Queue 4 once · then pave** works at zero free. |
+| [Live · Port once](choice-b.png) | **Repeat off** stays visible. **Undo send** returns priority to the path. |
+| [Paused](label-paused.png) → [resumed](label-resumed.png) | Pausing production clears the unpaid choice. Resuming leaves the path first. |
+
+I queued a fresh trip and supplied four stone. The spring fell from 23,110 to 22,932 DU, the barrel went from empty to four, the lamp lit and all four gaps remained. A second supply paved all four with the barrel and charge unchanged. At each settled read the dock was empty and all 64 protected bricks were home.
+
 ## What the old controls cost
 
 I knew the K1 implementation. I tried **If I send first** first. With no change to the workers I predicted paving. To send instead, I braked the assigned builder with its lever and enabled Deliver on the courier before supplying four stone. I predicted a repeat if I did nothing on the second batch.
