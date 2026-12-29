@@ -239,6 +239,31 @@ public final class MobileConstructionGameTests {
         });
     }
 
+    @GameTest(template = "works_lot", batch = BATCH, timeoutTicks = 620)
+    public static void rotorClearsTheGableFromJustBelowTheFlightLevel(GameTestHelper h) {
+        var s = setup(h, "Gable", 2, 0,4,0,0, 0,4,1,0);
+        var eave = s.at.above(4);
+        s.dock.builder.fit(s.owner, new ItemStack(CompanionContent.ROTOR.get()));
+        h.getLevel().setBlockAndUpdate(eave.south().west().below(), Blocks.OAK_PLANKS.defaultBlockState());
+        h.getLevel().setBlockAndUpdate(eave.south().below(), Blocks.OAK_PLANKS.defaultBlockState());
+        var blocked = new java.util.ArrayList<String>();
+        h.onEachTick(() -> {
+            if (s.dock.status().contains("No route") && blocked.isEmpty()) blocked.add(s.info());
+        });
+        h.startSequence().thenWaitUntil(() -> h.assertTrue(!s.empty(eave) && s.empty(eave.south())
+                && s.body().builderFlying(), "fly to first eave · " + s.info())).thenExecute(() -> {
+            // Relative position measured at the transition between the two acacia cells at Ridge Cottage.
+            var body = s.body();
+            body.setPos(Vec3.atBottomCenterOf(eave.west()).add(-.000009, -.000464, -.000344));
+            body.setDeltaMovement(Vec3.ZERO);
+        }).thenWaitUntil(() -> h.assertTrue(!s.empty(eave.south()) && !s.dock.mobility.away(),
+                "unfinished gable · " + s.info() + blocked)).thenExecute(() -> {
+            h.assertTrue(blocked.isEmpty() && s.stock() == 0 && s.dock.builder.load().isEmpty(),
+                    "false obstruction · " + blocked);
+            s.finish();
+        });
+    }
+
     @GameTest(template = "works_lot", batch = BATCH, timeoutTicks = 550)
     public static void sealedRouteReturnsTheLoadUntilTheExitOpens(GameTestHelper h) {
         var s = setup(h, "Glazier", 1, 0,0,0,0);

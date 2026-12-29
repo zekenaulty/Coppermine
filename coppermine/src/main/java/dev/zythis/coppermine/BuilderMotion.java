@@ -8,6 +8,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.util.Mth;
 import net.minecraft.world.InteractionHand;
+import net.minecraft.world.entity.MoverType;
 import net.minecraft.world.level.ClipContext;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.AABB;
@@ -18,6 +19,7 @@ import net.minecraft.world.phys.Vec3;
 final class BuilderMotion {
     enum Result { MOVING, BLOCKED, ARRIVED }
     private static final double REACH = 1.8;
+    private static final double FLIGHT_TOLERANCE = .006;
     private static final int STRIKE = 8;
     private final ArrayDeque<BlockPos> steps = new ArrayDeque<>();
     private BlockPos destination;
@@ -96,7 +98,7 @@ final class BuilderMotion {
         var to = Vec3.atBottomCenterOf(steps.getFirst());
         var delta = to.subtract(body.position());
         double distance = delta.length();
-        if (distance < (flying ? .006 : .145)) {
+        if (distance < (flying ? FLIGHT_TOLERANCE : .145)) {
             steps.removeFirst();
             closest = Double.MAX_VALUE;
             stalled = 0;
@@ -137,6 +139,12 @@ final class BuilderMotion {
     // climb vertically and cross unsupported space, with ordinary entity collision throughout.
     private boolean route(MobileGolem body, BlockPos goal, boolean rotor) {
         var level = body.level();
+        // Flight can end a fraction below a waypoint. Tiny velocities are clipped by
+        // living-entity travel. Finish that rise with collision before choosing a course.
+        if (body.builderFlying()) {
+            double rise = Math.ceil(body.getY()) - body.getY();
+            if (rise > 0 && rise < FLIGHT_TOLERANCE) body.move(MoverType.SELF, new Vec3(0, rise, 0));
+        }
         var start = body.blockPosition();
         var queue = new PriorityQueue<>(Comparator.comparingInt(Node::estimate).thenComparingInt(Node::cost));
         var costs = new HashMap<BlockPos, Integer>();
