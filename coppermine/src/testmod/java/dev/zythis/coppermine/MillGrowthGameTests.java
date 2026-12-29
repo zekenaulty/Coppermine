@@ -214,18 +214,19 @@ public final class MillGrowthGameTests {
                 filter = outlet.policy.save(level.registryAccess());
                 savedFlour = goods.countItem(flour);
                 h.assertTrue(savedFlour > 0, "missing actual shipment");
-                // Model a resumed, already selected fork. The alternate offer is sent to a client.
-                var ticket = Copperline.child(VillageCommissions.ledger(player), MillUpgrade.KEY);
-                ticket.putBoolean(MillUpgrade.KEY, true);
-                ticket.putString("Design", MILL.name());
-                ticket.putUUID("BuildingId", record.getUUID("BuildingId"));
-                ticket.putUUID("Copy", UUID.randomUUID());
-                ticket.putLong("Ground", lot.ground().asLong());
-                ticket.putString("Facing", lot.forward().getName());
-                ticket.putString("Dimension", level.dimension().location().toString());
-                ticket.putInt("LayoutVersion", 1);
-                ticket.putInt("Target", 4);
-                ticket.putString("Branch", branch);
+                var first = MillUpgrade.open(player, stone);
+                h.assertTrue(first.getString("Alternative").equals(WorkshopPlan.name(MILL, 4, "crusher"))
+                    && MillUpgrade.choose(player, new MillUpgrade.Choice(first.getUUID("Token"), 22)),
+                    "missing fork choice");
+                // Exercise the same server offer used by the book, without a graphical client.
+                var selected = MillUpgrade.open(player, stone, branch);
+                h.assertTrue(selected.getString("Title").equals(dry.plan().title())
+                    && MillUpgrade.choose(player, new MillUpgrade.Choice(selected.getUUID("Token"), -1)),
+                    "cannot start " + branch);
+                var ticket = VillageCommissions.ledger(player).getCompound(MillUpgrade.KEY);
+                h.assertTrue(ticket.getString("Branch").equals(branch)
+                    && record.getUUID("BuildingId").equals(ticket.getUUID("BuildingId"))
+                    && !choose(22), "selected fork changed during the guide");
                 extend(h, lot, dry);
                 column = (MillingColumnEntity) level.getBlockEntity(lot.local(5, 11, 5));
                 if (branch.equals("crusher")) column.setOrder(MillingColumnEntity.GRAVEL);

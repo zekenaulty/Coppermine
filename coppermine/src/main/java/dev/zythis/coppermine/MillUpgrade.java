@@ -148,7 +148,7 @@ public final class MillUpgrade {
 
     static CompoundTag open(ServerPlayer player, BlockPos stone) { return open(player, stone, ""); }
 
-    private static CompoundTag open(ServerPlayer player, BlockPos stone, String branch) {
+    static CompoundTag open(ServerPlayer player, BlockPos stone, String branch) {
         OFFERS.remove(player);
         var site = resolve(player, stone, branch);
         if (site == null) return new CompoundTag();

@@ -170,10 +170,28 @@ Keep the original water line powered and its filters in place. These tests check
 
 **At Tier V**, open the book on the first machine to see **Working** or **Paused**. Check the layer map for repairs and use **How to** for upkeep. A paused workshop keeps its tier. Restore the original line, rear power and guards to recover the benefit. Moving an individual machine elsewhere leaves its bonus behind.
 
-* **Clockworks, Whisk works and Forestry hall** double the crew’s work per turn when both workers are powered and linked to the same Project Table. You still need ingredients, the right order, heat where required and room for the product.
+* **Clockworks, Whisk works and Forestry hall** double the crew’s work per turn when both workers are docked, powered and linked to the same Project Table. If one leaves, the crew bonus pauses until both are back. You still need ingredients, the right order, heat where required and room for the product.
 * **Foundries, Assay works and Smeltery** recover three washed grains per fine or three washed piles per pile on the standard iron, copper, zinc, tin and gold recipes. The washer runs faster with RPM. Fuel heat can fire a batch of matching washed metal at once. Each standard ingot costs 25 ticks of heat. A hot kiln spends heat while waiting. Keep both vertical hoppers unlocked and make space below. See the [small and full-stack comparisons](evidence/784-workshop-progression/README.md).
 
 ### Mill towers
+
+**Choose before starting the Tier IV guide.** Keep your automatic flour line and its two funnels. Crouch-use the plain book on the original Millstone to compare the two plans. Tier V follows your choice.
+
+| Choose | What comes out at IV | What changes in the bill | Rear load at 64 RPM, IV → V |
+| --- | --- | --- | --- |
+| Ore mill → Ore foundry | Iron fines and flint | 112 additions including an ore barrel, eight extra brick blocks and two drives | 1,024 → 1,536 SU |
+| Crushing plant → Roll foundry | Iron, copper and zinc fines plus Clay Dust | 113 additions including the Paired Roll Crusher, eight deepslate tiles and three drives | 2,048 → 2,560 SU |
+
+These [Island bills and component recipes](evidence/mill-routes-784/README.md#additions-at-the-same-ground-corner) assume separate motors. Each Tier V adds 15 parts, including one more motor. Keep the rolls available for deepslate and Redstone Grit before putting them on gravel duty. The mill can keep working while you build a separate Assay Works to sort and rewash other fines or a Smeltery to combine loose washed grains in nines.
+
+**Share one rear drive.** At 64 RPM one Advanced Compact Water Mill supplies 4,096 SU. At depth 5 put it at right 2, height 13, pointing across the shop. Run a vertical shaft down at right 3. Turn toward the machines with Vertical Gearboxes at heights 13 and 11, also 9 for rolls. At V extend down to 5. At each turn use a shaft at right 4. Leave the front wheel independent.
+
+| Shared drive through V | Gearboxes | Loose shafts | Andesite Alloy for drive parts | Ordinary wheels saved |
+| --- | ---: | ---: | ---: | ---: |
+| Ore | 3 | 9 | 49 | 32 |
+| Rolls | 4 | 9 | 50 | 48 |
+
+Gearboxes and loose shafts are in addition to the one motor. The [alloy estimate](evidence/mill-routes-784/README.md#one-shared-drive-tested-at-64-rpm) covers that motor and its branches, using your seven spare shafts once. Budget the machines separately. At 256 RPM the rear needs 6,144 or 10,240 SU. A single 4,096 SU motor will stall.
 
 Build the ladder and service landings early. The banded stone piers on the street side carry a skylight with a narrow line of glass. Fit the grilles between the piers at heights 4, 8 and 12. Leave the headroom above each landing clear. The main stack runs down **right 5, depth 5**. Place each drive one block left of its machine. Face the machines toward the rear and point the vertical hoppers down.
 
@@ -190,6 +208,20 @@ Build the ladder and service landings early. The banded stone piers on the stree
 Open the column's [outlet controls](quarry-compaction.md#pick-where-the-gravel-goes) with both hands empty. For ore, choose **Pass 3** and **Clear** the bottom sample or set it to Iron Fines. For rolls, choose **Gravel** and check the heading reads **Stop at gravel**. **Pass 2** alone won't qualify. Let the crucible, column and any rolls finish fresh work. Watch for iron fines at height 7.
 
 At V, keep that barrel in place. Add a downward Precision Chute at height 6, a powered Hydraulic Washing Chamber at 5 and the kiln assembly described below at heights 4 through 1. Fill the washer with one water bucket. Filter the chute to **iron fines only** for the ore route or **iron, copper and zinc fines** for the rolls. Clear retained byproducts as the barrel fills. Let the entire tower run through washing and smelting.
+
+**Choose how to collect metal.** Leave the chute on **First match**, **Always** for automatic nuggets. To save fuel, pause the chute, take nine matching fines from the catch and craft a pile by hand. Feed the pile directly into the top of the washer for ingots. Clear gunpowder from the charge hopper. Keep room for flint or Clay Dust above.
+
+**What arrives first?** In [staged run A](evidence/mill-routes-784/README.md#timed-results), each line admitted 18 cobblestone. The rear drives ran at 256 RPM. The 32× Advanced Refinery used solar heat and a Netherite Mesh. Counts below are iron / copper / zinc where three metals are listed.
+
+| Route | Pickup at tick 256 | Final pickup | Last metal / dry line clear, ticks |
+| --- | --- | --- | --- |
+| Ore, automatic | 30 iron nuggets | 54 iron nuggets | 418 / 418 |
+| Rolls, automatic | 18 / 9 / 9 nuggets | 54 / 54 / 54 nuggets | 692 / 837 |
+| Ore, two hand crafts | Empty | 6 iron ingots | 385 / 422 |
+| Rolls, six hand crafts | Empty | 6 / 6 / 6 ingots | 676 / 797 |
+| Refinery | 4 / 4 / 4 ingots, plus four each of tin and gold | Same | Common metals ready by tick 24 |
+
+The refinery won on speed and variety. Each mill eventually yielded six ingots’ worth per shared metal against four. Hand packing used one charcoal per run, compared with two for automatic ore and three for automatic rolls. These clocks exclude player travel and menu time. The earlier eight-pile trial began with already packed fines. Neither trial measures sustained island supply.
 
 ### Wash and blast towers
 

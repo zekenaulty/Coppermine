@@ -12,8 +12,8 @@ final class WorkshopInstructions {
         var family = plan.family();
         boolean crusher = plan.branch().equals("crusher");
         if (family == VillageBlueprint.MILL_HOUSE && plan.stage() == 4)
-            add(out, crusher ? "This route crushes gravel. For iron alone, select Ore mill first."
-                : "This route mills iron. For more metals, select Crushing plant first.");
+            add(out, crusher ? "Crushing plant gives iron, copper, zinc and Clay Dust. Budget a crusher and one more drive socket."
+                : "Ore mill gives iron and flint with three passes and two drive sockets. Choose Crushing plant for copper and zinc.");
         add(out, "Choose Guide all or Guide layer. Build by hand, facing in from the door.");
         if (plan.stage() >= 3) {
             add(out, "Island counts local blocks. Choose Style for the illustrated roof. A solid block fits a stair slot.");
@@ -81,8 +81,10 @@ final class WorkshopInstructions {
                     add(out, "Load washed grains in nines into the charge hopper. A stack of 63 makes 7 ingots. Loose remainders make nuggets.");
                 }
                 if (family == VillageBlueprint.WASH_HOUSE) catches(out);
-                if (family == VillageBlueprint.MILL_HOUSE)
-                    add(out, "Keep the upper mill running and the Precision Chute filtered to this line's fines.");
+                if (family == VillageBlueprint.MILL_HOUSE) {
+                    add(out, "Keep the upper mill running. Filter loose fines through the Precision Chute for automatic nuggets.");
+                    add(out, "For ingots, pause the chute. Craft nine matching fines into a pile and feed it directly into the washer from above.");
+                }
                 add(out, "Fill the chamber with water. Feed fines or packed piles from above. Collect byproducts from the hopper.");
                 add(out, "Use charcoal in the fuel barrel and Auto on the kiln. Check for redstone locks on both drop hoppers and room in the barrel.");
                 add(out, "The kiln can fire a stack of matching washed metal at once. Each ingot costs 25 ticks of burn time. A lit kiln still spends fuel while waiting.");
@@ -101,7 +103,7 @@ final class WorkshopInstructions {
         return switch (family) {
             case MILL_HOUSE, WASH_HOUSE, BLAST_HOUSE ->
                 "Working Tier V towers recover three grains per fine or three washed piles per pile. More RPM speeds up the washer. The kiln can fire washed metal in batches.";
-            default -> "Tier V shares the crew's tools. Both installed workers earn twice the work per turn. Orders still need their ingredients and heat.";
+            default -> "Tier V shares the crew's tools. Both workers must be docked for twice the work per turn. Orders still need their ingredients and heat.";
         };
     }
 
@@ -217,7 +219,9 @@ final class WorkshopInstructions {
             add(out, "Set the Cobble Crucible to cobblestone. Open the Milling Column empty-handed.");
             add(out, crusher ? "Choose Gravel. Fit a Paired Roll Crusher on layer 9."
                 : "Choose Pass 3 and clear the bottom filter. Fit an ore barrel on layer 9.");
-            add(out, "Fit an Advanced Compact Water Mill on each left shaft. Set each to 64 RPM.");
+            add(out, "At 64 RPM one Advanced Compact Water Mill can drive all rear shafts. Keep the front wheel separate.");
+            add(out, crusher ? "Allow 2,048 SU now and 2,560 with the washer."
+                : "Allow 1,024 SU now and 1,536 with the washer.");
         } else {
             add(out, "Keep the upper line running. Point a Precision Chute down under the fines barrel.");
             add(out, crusher ? "Drag just Iron Fines, Copper Fines and Zinc Fines from JEI into the chute filter."
@@ -232,7 +236,7 @@ final class WorkshopInstructions {
 
     private static void chamber(ListTag out, String facing) {
         add(out, "Face the Hydraulic Washing Chamber toward " + facing + " on layer 5. Add one bucket of water.");
-        add(out, "Fit an Advanced Compact Water Mill on its left shaft. Set it to 64 RPM.");
+        add(out, "Drive the left shaft at 64 RPM with an Advanced Compact Water Mill or extend a shared drive.");
     }
 
     private static void kiln(ListTag out) {
