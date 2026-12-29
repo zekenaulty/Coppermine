@@ -1,0 +1,115 @@
+package dev.zythis.coppermine;
+
+import static dev.zythis.coppermine.AdvancedWorksGameTests.item;
+
+import com.simibubi.create.AllBlocks;
+import com.simibubi.create.AllItems;
+import com.simibubi.create.content.equipment.sandPaper.SandPaperPolishingRecipe;
+import com.simibubi.create.content.processing.recipe.StandardProcessingRecipe;
+import java.util.ArrayList;
+import java.util.List;
+import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.item.crafting.CraftingInput;
+import net.minecraft.world.item.crafting.RecipeType;
+import net.minecraft.world.phys.Vec3;
+
+/** Normal-profile recipe replay, separate from elapsed machine time. The lot supplies brass and the rolls supply grit. */
+final class MixingHouseSupplies {
+    private final GameTestHelper h;
+
+    MixingHouseSupplies(GameTestHelper h) { this.h = h; }
+
+    private ItemStack craft(int width, Item expected, ItemStack... grid) {
+        var level = h.getLevel();
+        var input = CraftingInput.of(width, grid.length / width, List.of(grid));
+        var recipe = level.getRecipeManager().getRecipeFor(RecipeType.CRAFTING, input, level).orElseThrow();
+        var result = recipe.value().assemble(input, level.registryAccess());
+        h.assertTrue(result.is(expected), recipe.id() + " gave " + result);
+        return result;
+    }
+
+    private ItemStack four(String stock, Item product) {
+        var part = new ItemStack(item("coppermine:" + stock));
+        var made = craft(2, product, part, part, part, part);
+        h.assertTrue(made.getCount() == 1, "changed four-to-one yield " + product);
+        return made;
+    }
+
+    private ItemStack sheet(String metal, ItemStack ingot) {
+        var id = net.minecraft.resources.ResourceLocation.parse("create:pressing/" + metal + "_ingot");
+        var recipe = (StandardProcessingRecipe<?>) h.getLevel().getRecipeManager().byKey(id).orElseThrow().value();
+        h.assertTrue(recipe.getIngredients().size() == 1 && recipe.getIngredients().getFirst().test(ingot),
+            "wrong press charge " + ingot);
+        var output = recipe.getRollableResults().getFirst();
+        h.assertTrue(output.getChance() == 1 && output.getStack().getCount() == 1, "changed sheet yield");
+        return output.getStack().copy();
+    }
+
+    ItemStack hearth() {
+        var copper = sheet("copper", new ItemStack(Items.COPPER_INGOT));
+        var iron = new ItemStack(Items.IRON_INGOT);
+        var glass = new ItemStack(Items.GLASS);
+        var alloy = AllItems.ANDESITE_ALLOY.asStack();
+        var stone = new ItemStack(Items.SMOOTH_STONE);
+        var dust = four("luminous_grit", Items.GLOWSTONE_DUST);
+        var core = craft(3, item("coppermine:glowstone_core"), copper, dust, copper, dust, glass, dust, copper, dust, copper);
+        var cell = craft(3, item("coppermine:insulated_thermal_cell"),
+            stone, copper, stone, copper, new ItemStack(Items.COPPER_BLOCK), copper, stone, alloy, stone);
+        var receiver = craft(3, SolarThermalContent.SOLAR_RECEIVER.get().asItem(),
+            iron, glass, iron, copper, new ItemStack(Items.FURNACE), copper, stone, copper, stone);
+        var panels = craft(3, item("coppermine:solar_thermal_panel"),
+            glass, glass, glass, copper, AllItems.ZINC_INGOT.asStack(), copper, alloy, iron, alloy);
+        h.assertTrue(panels.getCount() == 3, "two panel crafts must cover one hearth");
+        var p = panels.copyWithCount(1);
+        return craft(3, SolarThermalContent.HEARTH.get().asItem(), p, core, p, p, receiver, p, p, cell, p);
+    }
+
+    int nextPair(ItemStack brass, int grit) {
+        h.assertTrue(brass.is(AllItems.BRASS_INGOT.get()) && brass.getCount() == 3, "three delivered brass required");
+        var level = h.getLevel();
+        var sift = (SiftingRecipe) level.getRecipeManager().byKey(Copperline.id("sifting/fiber_mesh_from_sand"))
+            .orElseThrow().value();
+        int chips = 0;
+        for (int rinse = 0; rinse < 14; rinse++)
+            for (var stack : sift.roll(level.random)) if (stack.is(item("coppermine:quartz_chips"))) chips += stack.getCount();
+        h.assertTrue(chips == 28, "expected 28 chips from 14 paid rinses");
+        var quartz = new ArrayList<ItemStack>();
+        for (int i = 0; i < chips / 4; i++) quartz.add(four("quartz_chips", Items.QUARTZ));
+        var dust = new ArrayList<ItemStack>();
+        for (int i = 0; i < 46; i++) {
+            h.assertTrue(grit >= 4, "insufficient delivered grit");
+            grit -= 4;
+            dust.add(four("redstone_grit", Items.REDSTONE));
+        }
+        var paper = craft(2, AllItems.SAND_PAPER.get(), new ItemStack(Items.PAPER), new ItemStack(Items.SAND));
+        h.assertTrue(paper.getMaxDamage() >= 5, "need another sheet of sandpaper");
+        var tubes = new ArrayList<ItemStack>();
+        for (int i = 0; i < 5; i++) {
+            var grid = new ArrayList<ItemStack>();
+            for (int j = 0; j < 8; j++) grid.add(dust.removeLast());
+            grid.add(quartz.removeLast());
+            var rose = craft(3, AllItems.ROSE_QUARTZ.get(), grid.toArray(ItemStack[]::new));
+            var polished = SandPaperPolishingRecipe.applyPolish(level, Vec3.ZERO, rose, paper);
+            tubes.add(craft(1, AllItems.ELECTRON_TUBE.get(), polished, sheet("iron", new ItemStack(Items.IRON_INGOT))));
+        }
+        var funnels = craft(1, AllBlocks.BRASS_FUNNEL.asItem(), tubes.removeLast(), brass.split(1),
+            new ItemStack(Items.DRIED_KELP));
+        var stone = new ItemStack(Items.STONE);
+        for (int i = 0; i < 2; i++) {
+            var torches = new ArrayList<ItemStack>();
+            for (int j = 0; j < 3; j++)
+                torches.add(craft(1, Items.REDSTONE_TORCH, dust.removeLast(), new ItemStack(Items.STICK)));
+            var comparator = craft(3, Items.COMPARATOR, ItemStack.EMPTY, torches.get(0), ItemStack.EMPTY,
+                torches.get(1), quartz.removeLast(), torches.get(2), stone, stone, stone);
+            var port = craft(3, PrecisionContent.FUNNEL_ITEM.get(), ItemStack.EMPTY, funnels.split(1), ItemStack.EMPTY,
+                tubes.removeLast(), sheet("brass", brass.split(1)), tubes.removeLast(), ItemStack.EMPTY, comparator, ItemStack.EMPTY);
+            h.assertTrue(port.getCount() == 1, "incorrect port yield");
+        }
+        h.assertTrue(dust.isEmpty() && quartz.isEmpty() && tubes.isEmpty() && funnels.isEmpty() && brass.isEmpty(),
+            "second pair did not balance");
+        return grit;
+    }
+}
