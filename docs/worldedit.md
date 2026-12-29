@@ -22,8 +22,9 @@ The server config `serverconfig/coppermine-server.toml` has a `[worldEdit]` sect
 | `exportRoot` | empty | Absolute path to a resources folder for exports. When empty, the first `coppermine/src/main/resources` found above the game directory is used. |
 
 Commands run from the server console or a function need operator level 2. `/we wand` gives a wand holder a spare wand.
-Use `/we help [topic]` (`selection`, `region`, `shapes`, `terrain`, `clipboard`, `brushes`, `templates`) for a quick
-in-game command list.
+Type `/we` or `/worldedit` for the same overview as `/we help`. Use `/we help <topic>` for `selection`, `region`,
+`shapes`, `terrain`, `clipboard`, `brushes` or `templates`. Type `/we shape` for the shape guide, or press Tab after
+`/we shape cy` to see both cylinder names. For walls around a selection, use `/we walls <pattern>`.
 
 To edit the shipped village buildings, use [the Proving Ground](proving-ground.md). It is a flat Creative dimension that shows every building on its own plot, and its `/coppermine qa` commands select, export and publish templates.
 
