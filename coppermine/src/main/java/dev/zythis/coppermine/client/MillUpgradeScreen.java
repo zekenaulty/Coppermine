@@ -85,7 +85,8 @@ public final class MillUpgradeScreen extends Screen {
             var key = row.getString("ItemKey");
             String item = key.isBlank() ? row.getString("Item") : Component.translatable(key).getString();
             String need = row.getString("Need");
-            if (row.contains("AltKey")) need += "\nAlso fits  " + Component.translatable(row.getString("AltKey")).getString();
+            for (var alt : row.getList("Alternatives", Tag.TAG_STRING))
+                need += "\nAlso fits  " + Component.translatable(alt.getAsString()).getString();
             var cell = new Cell(row.getInt("X"), row.getInt("Y"), row.getInt("Z"), mark,
                 item, Component.translatable(row.getString("Have")).getString(), need);
             cells.add(cell);

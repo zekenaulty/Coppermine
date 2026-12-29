@@ -1,5 +1,7 @@
 package dev.zythis.coppermine;
 
+import static dev.zythis.coppermine.WorkshopArchitecture.place;
+
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 
@@ -11,10 +13,6 @@ final class WorkshopAnnexes {
         if (family == VillageBlueprint.BLAST_HOUSE || family == VillageBlueprint.WASH_HOUSE)
             tower(b, family == VillageBlueprint.BLAST_HOUSE, top, trim, ridge);
         else crew(b, family, top, trim, ridge);
-    }
-
-    private static void place(WorkshopPlan.Builder b, int r, int y, int d, Block material, String label) {
-        b.part(r, y, d, material.defaultBlockState(), label);
     }
 
     private static void crew(WorkshopPlan.Builder b, VillageBlueprint family, boolean top, Block trim, Block ridge) {

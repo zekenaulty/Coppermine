@@ -11,6 +11,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
@@ -139,8 +140,13 @@ record WorkshopPlan(VillageBlueprint family, int stage, String branch, Construct
         }
 
         void part(int r, int y, int d, BlockState state, String label, String... properties) {
+            trim(r, y, d, state, label, List.of(), properties);
+        }
+
+        void trim(int r, int y, int d, BlockState state, String label, List<Block> alternatives,
+                  String... properties) {
             var at = offset(r, y, d);
-            cells.put(at, new ConstructionPlan.Cell(at, (char) 0, state, Set.of(properties), label));
+            cells.put(at, new ConstructionPlan.Cell(at, (char) 0, state, Set.of(properties), label, List.copyOf(alternatives)));
         }
 
         void proof(int r, int y, int d, String activity) { proofs.add(new Proof(r, y, d, activity)); }

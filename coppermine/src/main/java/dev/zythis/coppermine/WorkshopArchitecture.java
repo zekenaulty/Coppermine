@@ -1,6 +1,10 @@
 package dev.zythis.coppermine;
 
+import java.util.List;
+import java.util.Map;
+import net.minecraft.core.Direction;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.StairBlock;
 import net.minecraft.world.level.block.Blocks;
 
 /** Street elevations grow around the old shed. The flat starter roof remains the ceiling. */
@@ -9,7 +13,7 @@ final class WorkshopArchitecture {
 
     // A world without this wood, an ocean monument, bees or a Nether must still be buildable.
     // These substitutions apply only to labelled architectural cells, never to a drive or guard.
-    static Block alternative(Block material) {
+    private static Block alternative(Block material) {
         if (material == Blocks.SHROOMLIGHT) return Blocks.GLOWSTONE;
         if (material == Blocks.DARK_OAK_PLANKS || material == Blocks.SPRUCE_PLANKS) return Blocks.OAK_PLANKS;
         if (material == Blocks.STRIPPED_SPRUCE_LOG) return Blocks.STRIPPED_OAK_LOG;
@@ -41,8 +45,26 @@ final class WorkshopArchitecture {
         };
     }
 
-    private static void place(WorkshopPlan.Builder b, int r, int y, int d, Block material, String label) {
-        b.part(r, y, d, material.defaultBlockState(), label);
+    static void place(WorkshopPlan.Builder b, int r, int y, int d, Block material, String label) {
+        Block local = alternative(material);
+        b.trim(r, y, d, material.defaultBlockState(), label, local == null ? List.of() : List.of(local));
+    }
+
+    private static final Map<Block, Block> PITCH = Map.of(
+        Blocks.BRICKS, Blocks.BRICK_STAIRS, Blocks.SPRUCE_PLANKS, Blocks.SPRUCE_STAIRS,
+        Blocks.POLISHED_BLACKSTONE_BRICKS, Blocks.POLISHED_BLACKSTONE_BRICK_STAIRS,
+        Blocks.WAXED_CUT_COPPER, Blocks.WAXED_CUT_COPPER_STAIRS,
+        Blocks.PRISMARINE_BRICKS, Blocks.PRISMARINE_BRICK_STAIRS,
+        Blocks.RED_NETHER_BRICKS, Blocks.RED_NETHER_BRICK_STAIRS,
+        Blocks.DARK_OAK_PLANKS, Blocks.DARK_OAK_STAIRS, Blocks.PRISMARINE, Blocks.PRISMARINE_STAIRS,
+        Blocks.DEEPSLATE_TILES, Blocks.DEEPSLATE_TILE_STAIRS);
+
+    private static void pitch(WorkshopPlan.Builder b, Block material, int r, int y, int d) {
+        Block local = alternative(material);
+        var facing = r <= 0 ? Direction.WEST : Direction.EAST;
+        var stair = PITCH.get(material).defaultBlockState().setValue(StairBlock.FACING, facing);
+        b.trim(r, y, d, stair, "Stair rising toward ridge", local == null ? List.of(material) : List.of(material, local),
+            "facing", "half", "waterlogged");
     }
 
     static void front(WorkshopPlan.Builder b, VillageBlueprint f) {
@@ -52,10 +74,16 @@ final class WorkshopArchitecture {
         for (int d = 0; d <= 3; d++) {
             for (int r = -1; r <= right; r++) {
                 int rise = Math.min(2, Math.min(r + 1, right - r));
-                place(b, r, 5 + rise, d, d == 0 ? trim(f) : ridge(f), "Gable roof");
+                Block material = d == 0 ? trim(f) : ridge(f);
+                if (rise < 2) pitch(b, material, r, 5 + rise, d);
+                else place(b, r, 7, d, material, "Ridge");
                 if (d == 0 || d == 3) {
-                    for (int y = 5; y < 5 + rise; y++)
-                        place(b, r, y, d, rise == 2 && y == 6 ? Blocks.GLASS : ridge(f), "Gable infill");
+                    for (int y = 5; y < 5 + rise; y++) {
+                        if (d == 0 && rise == 1)
+                            b.trim(r, y, d, Blocks.WAXED_COPPER_GRATE.defaultBlockState(), "Lantern grille",
+                                List.of(Blocks.IRON_BARS, ridge(f)));
+                        else place(b, r, y, d, y == 6 ? Blocks.GLASS : ridge(f), "Gable infill");
+                    }
                 }
             }
         }

@@ -69,7 +69,7 @@ final class WorkshopMillTower {
     private static void serviceGallery(WorkshopPlan.Builder b) {
         var ladder = Blocks.LADDER.defaultBlockState().setValue(BlockStateProperties.HORIZONTAL_FACING, Direction.NORTH);
         for (int y = 1; y <= 13; y++) {
-            b.part(4, y, 7, Blocks.STRIPPED_SPRUCE_LOG.defaultBlockState(), "Ladder post");
+            WorkshopArchitecture.place(b, 4, y, 7, Blocks.STRIPPED_SPRUCE_LOG, "Ladder post");
             b.part(4, y, 6, ladder, "Ladder toward door", "facing");
         }
         for (int r = 5; r <= 6; r++) {

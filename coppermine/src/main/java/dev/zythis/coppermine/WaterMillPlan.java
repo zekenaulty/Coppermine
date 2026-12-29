@@ -151,7 +151,12 @@ public final class WaterMillPlan {
                 if (!state.is(cell.sample().getBlock()) && !cell.sample().isAir()) {
                     row.putString("Item", cell.sample().getBlock().getName().getString());
                     row.putString("ItemKey", cell.sample().getBlock().getDescriptionId());
-                    if (cell.alternative() != null) row.putString("AltKey", cell.alternative().getDescriptionId());
+                    if (!cell.alternatives().isEmpty()) {
+                        var options = new ListTag();
+                        for (var block : cell.alternatives())
+                            options.add(net.minecraft.nbt.StringTag.valueOf(block.getDescriptionId()));
+                        row.put("Alternatives", options);
+                    }
                 }
             } else row.putString("Item", cost(cell, state));
             report.add(row);
