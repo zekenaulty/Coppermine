@@ -55,8 +55,12 @@ public final class VillageBoardGameTests {
     }
 
     private static Village village(GameTestHelper helper, String name) {
+        return village(helper, name, new BlockPos(0, 3, 0));
+    }
+
+    private static Village village(GameTestHelper helper, String name, BlockPos at) {
         var level = helper.getLevel();
-        var floor = helper.absolutePos(new BlockPos(0, 3, 0));
+        var floor = helper.absolutePos(at);
         var player = viewer(level, name);
         player.setPos(floor.getX() + .5, floor.getY() + 1, floor.getZ() + .5);
         player.setYRot(0);
@@ -419,6 +423,10 @@ public final class VillageBoardGameTests {
                     && !area.isInside(lot.local(7, 0, 0)) && !area.isInside(lot.local(0, 0, 9))
                     && VillageSchematics.at(lot.industrialOrigin(), new BlockPos(4, 0, 0), VillageSchematics.rotation(facing))
                         .equals(lot.local(2, 0, 0)), "reservation or street entrance drifted for " + plan);
+                var right = facing.getClockWise();
+                helper.assertTrue(area.intersects(WorkshopLot.of(plan, ground.relative(right, 8), facing).bounds())
+                    && !area.intersects(WorkshopLot.of(plan, ground.relative(right, 9), facing).bounds()),
+                    "side-by-side placement boundary changed for " + plan + " " + facing);
                 var targets = switch (plan) {
                     case MILL_HOUSE -> java.util.List.of("ore_mill", "wash_mill", "ore_crusher", "wash_crusher");
                     case PRESS_HOUSE -> java.util.List.of("press_shed");
@@ -450,9 +458,18 @@ public final class VillageBoardGameTests {
         helper.succeed();
     }
 
-    @GameTest(template = "test_room", batch = "starter_workshops")
+    /** Keep the lots, bell, overlap probes and both builders inside the 24×18×28 works_lot. */
+    private static Village workshopVillage(GameTestHelper helper, String name) {
+        var v = village(helper, name, new BlockPos(12, 1, 6));
+        var level = helper.getLevel();
+        level.setBlock(v.floor.north(), Blocks.STONE.defaultBlockState(), 3);
+        resident(level, v.floor.north().above(), VillagerProfession.FARMER);
+        return v;
+    }
+
+    @GameTest(template = "works_lot", batch = "starter_workshops")
     public static void aDrivablePressLeavesTheExpansionSpaceUntouchedAndBlocksOtherCommissions(GameTestHelper helper) {
-        var v = footpath(helper, "FirstPress");
+        var v = workshopVillage(helper, "FirstPress");
         var p = v.player;
         var level = helper.getLevel();
         helper.runAfterDelay(3, () -> {
@@ -482,11 +499,15 @@ public final class VillageBoardGameTests {
             level.getServer().getCommands().performPrefixedCommand(p.createCommandSourceStack(), "coppermine village inspect");
             var registry = VillageCommissions.Villages.in(level);
             var lot = registry.workshop(project.getCompound(Blueprints.PAPER).getUUID("BuildingId"));
+            helper.assertTrue(!ledger.contains(VillageCommissions.PROJECT) && p.totalExperience == 512
+                && ledger.getCompound(Blueprints.LEARNED).getBoolean("press_house"), "failed press payment or learning " + ledger);
             helper.assertTrue(lot.getInt("Stage") == 1 && lot.getLong("Ground") == v.floor.asLong()
-                && lot.getString("Facing").equals("south") && lot.getUUID("Builder").equals(p.getUUID())
-                && registry.overlaps(java.util.Set.of(future.asLong())) && !registry.overlaps(java.util.Set.of(v.floor.west(9).asLong()))
-                && level.getBlockState(future).is(Blocks.GOLD_BLOCK) && ledger.getCompound(Blueprints.LEARNED).getBoolean("press_house"),
-                "lost stage, expansion site or learning");
+                && lot.getString("Facing").equals("south") && lot.getUUID("Builder").equals(p.getUUID()),
+                "lost press identity or stage " + lot + " at " + v.floor);
+            helper.assertTrue(registry.overlaps(java.util.Set.of(future.asLong())), "future wing unreserved " + lot);
+            helper.assertTrue(!registry.overlaps(java.util.Set.of(v.floor.west(7).asLong()))
+                && !registry.overlaps(java.util.Set.of(v.floor.west(9).asLong())), "unexpected claim west " + lot);
+            helper.assertTrue(level.getBlockState(future).is(Blocks.GOLD_BLOCK), "future wing was edited");
             helper.assertTrue(VillageBoard.accept(p, v.board, "mill_house"), "second workshop missing");
             p.setPos(v.floor.getX() - 5.5, v.floor.getY() + 1, v.floor.getZ() + .5);
             helper.assertTrue(VillageBoard.start(p) == 0 && !Blueprints.find(p, ledger.getCompound(VillageBoard.PENDING)).isEmpty(),
@@ -522,21 +543,34 @@ public final class VillageBoardGameTests {
         });
     }
 
-    @GameTest(template = "test_room", batch = "starter_workshops")
+    @GameTest(template = "works_lot", batch = "starter_workshops")
     public static void adjacentPersonalMillsKeepTheirOwnRecoveryIdentityAndBothIndustrialBranchesFit(GameTestHelper helper) {
-        var v = footpath(helper, "TwoMills");
+        var v = workshopVillage(helper, "TwoMills");
         var p = v.player;
         var level = helper.getLevel();
         var table = v.floor.north(2).east(2).above();
         level.setBlock(table, SurveyContent.TABLE.get().defaultBlockState(), 3);
         var registry = VillageCommissions.Villages.in(level);
         var ledger = VillageCommissions.ledger(p);
+        var neighbor = viewer(level, "AnotherMiller");
+        neighbor.setPos(p.getX(), p.getY(), p.getZ());
+        Blueprints.learn(neighbor, "MILL_HOUSE", "Milling House");
+        neighbor.getInventory().add(new ItemStack(Items.PAPER));
+        neighbor.getInventory().add(new ItemStack(Items.INK_SAC));
         Blueprints.learn(p, "MILL_HOUSE", "Milling House");
         p.getInventory().add(new ItemStack(Items.PAPER, 2));
         p.getInventory().add(new ItemStack(Items.INK_SAC, 2));
         helper.runAfterDelay(3, () -> {
             var ids = new UUID[2];
             var family = VillageBlueprint.MILL_HOUSE;
+            level.setBlock(v.floor, Blocks.DIRT.defaultBlockState(), 3);
+            level.setBlock(v.floor.above(12), Blocks.STONE.defaultBlockState(), 3);
+            helper.assertTrue(SchematicShelf.act(neighbor, table, "print", "mill_house").startsWith("Personal blueprint"),
+                "neighbor could not print");
+            var otherSheet = neighbor.getInventory().items.stream().filter(s -> s.is(VillageBoardContent.BLUEPRINT.get())).findFirst().orElseThrow();
+            helper.assertTrue(Blueprints.place(neighbor, otherSheet, v.floor, Direction.SOUTH), "neighbor could not anchor");
+            var other = VillageCommissions.ledger(neighbor).getCompound(Blueprints.PERSONAL);
+            var competing = other.getCompound(Blueprints.PAPER);
             for (int i = 0; i < 2; i++) {
                 p.setPos(v.floor.getX() + .5, v.floor.getY() + 1, v.floor.getZ() + .5);
                 helper.assertTrue(SchematicShelf.act(p, table, "print", "mill_house").startsWith("Personal blueprint"),
@@ -560,6 +594,13 @@ public final class VillageBoardGameTests {
                 helper.assertTrue(!Blueprints.occupied(ledger) && registry.workshop(ids[i]).getLong("Ground") == ground.asLong()
                     && p.totalExperience == 0 && !ledger.contains("Paid"), "identity or personal reward boundary changed");
             }
+            Blueprints.refresh(neighbor, other);
+            helper.assertTrue(other.getBoolean("Conflict") && Blueprints.recover(neighbor) == 1
+                && !Blueprints.find(neighbor, competing).isEmpty() && registry.workshop(competing.getUUID("BuildingId")).isEmpty(),
+                "competing completion stole a claim or consumed the losing sheet");
+            helper.assertTrue(level.getBlockState(v.floor.above(12)).is(Blocks.STONE)
+                && registry.overlaps(java.util.Set.of(v.floor.above(15).asLong()))
+                && !registry.overlaps(java.util.Set.of(v.floor.above(16).asLong())), "ceiling removed or reserved height changed");
             var saved = VillageCommissions.Villages.load(registry.save(new CompoundTag(), level.registryAccess()),
                 level.registryAccess());
             var first = saved.workshop(ids[0]);

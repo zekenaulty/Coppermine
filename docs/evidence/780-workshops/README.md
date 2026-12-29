@@ -43,3 +43,14 @@ This trial covers mills. The subsequent change from six to nine layers for press
 ## An existing specialist design
 
 In Stone, the Line Fitter's [Cobble feed ore mill](ore-full.png) used the same physical projection at 157, 63, 4. Crouch-use with an empty hand [returned the sheet](ore-recovered.png). [The board still showed the accepted contract](ore-status.png). Set aside canceled it. This trial did not attempt industrial payout.
+
+## Three functioning mills and a low ceiling
+
+On `b8afc76b` (JAR SHA-256 `1fe3fd2bcd7b054b377d8d29273fff5be63e1c14b6d84bec551e2c515e51d0c8`), the same disposable Stone world reopened with the first pair in place. McBotty ran in Survival. Commands staged the floor and ceiling, materials, block changes, travel and output queries. The noticeboard, table, sheet and cranks used game inputs.
+
+- The [press](press-placed.png) and [mixer](mix-placed.png) each displayed a nine-layer reservation. After hand cranking, the Depot at 150,87,24 held one copper sheet and the Basin at 159,87,24 held two dirt.
+- After both inspections the table offered [all three designs](three-designs.png). With another mill print, [eight across](mill-side-8-north.png) overlapped and [nine across](mill-side-9-north.png) anchored on all four headings. I recovered the sheet between placements. A floor at Y 98 (+12) and one at [Y 101 (+15)](mill-high-101-3.png) both conflicted with a finished mill. All four facings failed at +15. [Y 102 (+16)](mill-high-102-0.png) worked and the sheet could be recovered.
+- I finished [the third mill](mill-third.png) under an existing stone ceiling twelve blocks above its floor. The test still found stone at 142,98,14. It would need an obstruction check before a taller conversion.
+- [All five workshops](five-works.png) kept distinct stage 1 records in one settlement. The western mill added ID `1418298a` at 142,86,13. Its lot spans X 136–144 and abuts the paid mill. One wheat in each mill produced 2, 1 and 2 flour at X 141, 150 and 159 respectively. After reopening the world, the same output inventories remained and the [board](three-jobs.png) still showed three paid jobs and 225 village reputation.
+
+This exercise used one live player. The competing completion check uses two server test players. Water power, automated conversion, branch choices and claim retirement are tracked in [#784](https://github.com/zekenaulty/Coppermine/issues/784).
