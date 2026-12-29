@@ -14,7 +14,7 @@ class IndependentChecks(unittest.TestCase):
         bad = set(K1) - set(COHERENT)
         self.assertEqual(Counter(map(total, bad)), {48: 2, 64: 2, 80: 6, 96: 2})
         self.assertEqual({i for i in bad if total(i) == 64}, set(BALANCED_HOLDS))
-        # Matching ONLY a peer and the receipt opens both of the wrong doors.
+        # Total alone would release the original lot at one wrong end or the other.
         self.assertEqual({i for i in bad if i.north == 64 and total(i) == 64},
                          {Image(64, "collected", 0)})
         self.assertEqual({i for i in bad if i.west == 16 and total(i) == 64},
@@ -37,12 +37,12 @@ class IndependentChecks(unittest.TestCase):
     def test_rollback_counterexamples(self):
         # Even a coherent local point in time may predate an acknowledged move.
         self.assertEqual(len(set(CUTS)), 16)
+        self.assertIn(frozenset(("witness",)), CUTS)
+        self.assertIn(frozenset(FILES[:-1]), CUTS)
         for edge in EDGES:
             with self.subTest(edge=edge.name):
                 self.assertEqual(total(edge.before), total(edge.after))
                 self.assertNotEqual(EXPECTED[edge.before], EXPECTED[edge.after])
-                self.assertIn(frozenset(("witness",)), CUTS)
-                self.assertIn(frozenset(FILES[:-1]), CUTS)
         # Both endpoint counts are identical. The booking, rights and journal differ.
         self.assertEqual({(i.north, i.west) for i in (PAID, ARRIVED, RECALLED)}, {(48, 0)})
         self.assertEqual({(i.north, i.west) for i in (HOME, RETURNED)}, {(64, 0)})
