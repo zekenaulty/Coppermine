@@ -34,6 +34,8 @@ Start with any resident. All six tier I workshop jobs are optional. Milling, pre
 | Mixing | Leave one block between the Basin and Mechanical Mixer. Fit a small Cogwheel beside the mixer, vertical axle, and a Hand Crank underneath the cog. | Put one sand, one gravel and one clay ball in the Basin. Turn the crank to make two dirt. |
 | Sawmill | Lay a Mechanical Saw blade up with the shaft running across the entrance. Put the Hand Crank on its right and a Depot behind the saw. | Drop an oak log onto the blade, stand clear and hold use on the crank. Feed the stripped log back for planks. |
 
+**Building help.** When an Artisan builds a starter, choose the press surface yourself. Use a Depot for sheets or a Basin for compaction. Fit a heater under the mixer first if you want one. Otherwise the Artisan can fill that square with a normal floor block. A matching machine and its contents stay in place. Use the book to guide upgrades by hand. See [the construction checks](evidence/784-construction/README.md).
+
 ### Wash and blast houses
 
 Both fan houses take a **5×4** floor and roof, with three posts at each corner. As you look through the front, build the line across the third row, from left to right. Put the crank on last.

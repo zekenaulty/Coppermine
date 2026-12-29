@@ -238,18 +238,53 @@ public final class AssayRecoveryGameTests {
 
     @GameTest(template = "works_lot", batch = "wash_house", timeoutTicks = 1450)
     public static void mixedAssayAndFullRefineryAtEqualTime(GameTestHelper h) {
-        compare(h, false);
+        compare(h, false, false);
     }
 
     @GameTest(template = "works_lot", batch = "wash_house", timeoutTicks = 1450)
     public static void mixedAssayWithTheOriginalFeedHopper(GameTestHelper h) {
-        compare(h, true);
+        compare(h, true, false);
     }
 
-    private static void compare(GameTestHelper h, boolean hopper) {
+    @GameTest(template = "works_lot", batch = "wash_house", timeoutTicks = 1450)
+    public static void mixedAssayFromTheUpperBarrelWithBothCatches(GameTestHelper h) {
+        compare(h, true, true);
+    }
+
+    @GameTest(template = "works_lot", batch = "wash_house", timeoutTicks = 400)
+    public static void assayFeedHonorsTheHopperLockAndQueuedStock(GameTestHelper h) {
+        var shop = WorkshopBenchmarkGameTests.shop(h, WASH, "assay");
+        var level = h.getLevel();
+        catchBin(h, shop.lot.local(1, 5, 7));
+        catchBin(h, shop.lot.local(2, 5, 6));
+        var upper = (BarrelBlockEntity) level.getBlockEntity(shop.lot.local(1, 7, 6));
+        var feeder = (HopperBlockEntity) level.getBlockEntity(shop.lot.local(1, 6, 6));
+        var lock = feeder.getBlockPos().relative(shop.lot.forward());
+        var fines = stock("iron_fines_pile");
+        shop.loadFuel();
+        h.startSequence().thenWaitUntil(shop::ready).thenExecute(() -> {
+            h.assertTrue(level.isEmptyBlock(lock), "occupied feed switch");
+            level.setBlockAndUpdate(lock, Blocks.REDSTONE_BLOCK.defaultBlockState());
+            feeder.setItem(0, new ItemStack(fines, 1));
+            upper.setItem(0, new ItemStack(fines, 2));
+        }).thenIdle(16).thenExecute(() -> {
+            h.assertTrue(upper.countItem(fines) == 2 && feeder.countItem(fines) == 1 && shop.output.isEmpty()
+                    && shop.washer.workingStack().isEmpty() && shop.washer.itemPort(Direction.UP).getStackInSlot(0).isEmpty(),
+                "locked feed was bypassed");
+            level.removeBlock(lock, false);
+        }).thenWaitUntil(() -> h.assertTrue(shop.output.countItem(Items.IRON_INGOT) == 9, "missing restarted feed"))
+          .thenIdle(12).thenExecute(() -> h.assertTrue(upper.isEmpty() && feeder.isEmpty()
+                && shop.output.countItem(Items.IRON_INGOT) == 9, "replayed stock after release")).thenSucceed();
+    }
+
+    private static void compare(GameTestHelper h, boolean hopper, boolean rack) {
         var shop = WorkshopBenchmarkGameTests.shop(h, WASH, "assay");
         var upper = (BarrelBlockEntity) h.getLevel().getBlockEntity(shop.lot.local(1, 7, 6));
         var feeder = (HopperBlockEntity) h.getLevel().getBlockEntity(shop.lot.local(1, 6, 6));
+        if (rack) {
+            catchBin(h, shop.lot.local(1, 5, 7));
+            catchBin(h, shop.lot.local(2, 5, 6));
+        }
         var plant = AdvancedWorksGameTests.plant(h, new BlockPos(3, 2, 3), 256);
         plant.cobbleEnabled = plant.deepslateEnabled = plant.andesiteEnabled = false;
         plant.refiningEnabled = true;
@@ -315,8 +350,10 @@ public final class AssayRecoveryGameTests {
                     && lots(h, ingot, barrel.countItem(ingot), rank) == 1 && lots(h, ingot, table.countItem(ingot), rank) == 0,
                     "wrong Presswright saleable stock " + metal);
             }
-            LogUtils.getLogger().info("ASSAY_MIXED hopper={} rpm=256 piles=3Fe+4Cu copper_tick={} solar32_drawer=6+8 t={} tower_at_drawer={}+{} "
-                + "barrel=9+12 t={} charcoal_ticks={} water_mB={} sale_lots=0/2", hopper, run.copperTick, run.plantDone, run.ironAtPlant,
+            if (rack) h.assertTrue(run.shopDone <= run.plantDone && run.ironAtPlant == 9 && run.copperAtPlant == 12,
+                "fully fitted upper feed missed the reference cutoff at " + run.plantDone + " ticks, delivered at " + run.shopDone);
+            LogUtils.getLogger().info("ASSAY_MIXED rack={} hopper={} rpm=256 piles=3Fe+4Cu copper_tick={} solar32_drawer=6+8 t={} tower_at_drawer={}+{} "
+                + "barrel=9+12 t={} charcoal_ticks={} water_mB={} sale_lots=0/2", rack, hopper, run.copperTick, run.plantDone, run.ironAtPlant,
                 run.copperAtPlant, run.shopDone, run.heat, shop.washer.tank().getFluidAmount());
         }).thenSucceed();
     }

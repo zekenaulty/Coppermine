@@ -91,6 +91,7 @@ final class WorkshopInstructions {
 
     private static void catches(ListTag out) {
         add(out, "For gravel or sand, fit two barrels lid up beside the chamber. Flint and clay go behind it. Iron nuggets and tin or gold fines go to its right.");
+        add(out, "Both sorting barrels let the working chamber draw a stack through the top hopper. Power that hopper with redstone to stop the feed.");
         add(out, "Wash the recovered fines again. If either barrel fills, clear it or take the waiting goods from the chamber by hand.");
     }
 

@@ -44,6 +44,44 @@ final class AssayRecovery {
         return state.is(Blocks.BARREL) && state.getValue(BarrelBlock.FACING) == Direction.UP;
     }
 
+    /** A complete sorting rack draws one charge through the original top hopper.
+     * The first occupied slot determines the material. Never reach past a blocked head. */
+    static void feed(HydraulicWashingChamberEntity washer, WorkshopLot lot) {
+        if (lot == null || !(washer.getLevel() instanceof ServerLevel level)) return;
+        var pos = washer.getBlockPos().above();
+        var feeder = WorkshopTower.drop(level, pos);
+        if (feeder == null || !(level.getBlockEntity(pos.above()) instanceof BarrelBlockEntity supply)
+                || supply.getLootTable() != null || feeder.isEmpty() && supply.isEmpty()) return;
+        for (var side : Catch.values()) {
+            var bin = side.at(lot);
+            if (!level.hasChunkAt(bin) || !upright(level, bin)
+                    || !(level.getBlockEntity(bin) instanceof BarrelBlockEntity barrel) || barrel.getLootTable() != null) return;
+        }
+        if (!WorkshopSpecialists.active(washer)) return;
+        int slot = first(feeder);
+        int source = first(supply);
+        if (source >= 0) {
+            var stack = supply.getItem(source);
+            if ((slot < 0 || ItemStack.isSameItemSameComponents(feeder.getItem(slot), stack))
+                    && eligible(stack) && washer.itemPort(Direction.UP).isItemValid(0, stack)
+                    && WorkshopTower.move(supply, source, feeder)) {
+                if (WorkshopTower.drop(level, pos) != feeder || !WorkshopSpecialists.active(washer)) return;
+                slot = first(feeder);
+            }
+        }
+        if (slot >= 0 && eligible(feeder.getItem(slot))) washer.drawCharge(feeder, slot);
+    }
+
+    private static int first(net.minecraft.world.Container from) {
+        for (int i = 0; i < from.getContainerSize(); i++) if (!from.getItem(i).isEmpty()) return i;
+        return -1;
+    }
+
+    private static boolean eligible(ItemStack stack) {
+        return WorkshopSpecialists.fines(stack)
+            || stack.isComponentsPatchEmpty() && (stack.is(Items.GRAVEL) || stack.is(Items.SAND));
+    }
+
     /** Pure guard for both inspection and extraction below. Losing power or one bin must
      * not turn a recoverable fine into furnace feed. The player's hand remains available. */
     static boolean holds(HydraulicWashingChamberEntity washer, WorkshopLot lot, ItemStack head) {

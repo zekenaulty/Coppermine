@@ -134,18 +134,22 @@ final class WorkshopSpecialists {
         return guaranteed == 2;
     }
 
+    static boolean fines(ItemStack stack) {
+        if (stack.isEmpty() || !stack.isComponentsPatchEmpty()) return false;
+        var id = BuiltInRegistries.ITEM.getKey(stack.getItem());
+        if (!id.getNamespace().equals("coppermine")) return false;
+        String path = id.getPath();
+        String suffix = path.endsWith("_pile") ? "_fines_pile" : "_fines";
+        return path.endsWith(suffix) && METALS.contains(path.substring(0, path.length() - suffix.length()));
+    }
+
     /** Recover one extra matching grain per paid fine. Never repeat a roll or multiply byproducts.
      * A changed recipe, including an unexpected yield, keeps its datapack result. */
     static ItemStack recovery(Level level, ItemStack charge, List<ItemStack> products) {
-        if (charge.isEmpty() || !charge.isComponentsPatchEmpty()) return ItemStack.EMPTY;
-        var id = BuiltInRegistries.ITEM.getKey(charge.getItem());
-        if (!id.getNamespace().equals("coppermine")) return ItemStack.EMPTY;
-        String path = id.getPath();
+        if (!fines(charge)) return ItemStack.EMPTY;
+        String path = BuiltInRegistries.ITEM.getKey(charge.getItem()).getPath();
         String suffix = path.endsWith("_pile") ? "_pile" : "";
-        int split = path.indexOf("_fines");
-        if (split < 0 || !path.substring(split).equals("_fines" + suffix)) return ItemStack.EMPTY;
-        String metal = path.substring(0, split);
-        if (!METALS.contains(metal)) return ItemStack.EMPTY;
+        String metal = path.substring(0, path.indexOf("_fines"));
         var product = Copperline.id("washed_" + metal + "_grain" + suffix);
         var selected = AllRecipeTypes.SPLASHING.find(new SingleRecipeInput(charge), level).orElse(null);
         if (selected == null || !selected.id().equals(Copperline.id("splashing/" + path))

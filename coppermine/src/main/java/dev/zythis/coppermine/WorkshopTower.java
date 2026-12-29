@@ -14,7 +14,7 @@ import net.minecraft.world.level.block.entity.HopperBlockEntity;
 final class WorkshopTower {
     private WorkshopTower() {}
 
-    private static HopperBlockEntity drop(ServerLevel level, BlockPos pos) {
+    static HopperBlockEntity drop(ServerLevel level, BlockPos pos) {
         var state = level.getBlockState(pos);
         if (!state.is(Blocks.HOPPER) || !state.getValue(HopperBlock.ENABLED)
                 || state.getValue(HopperBlock.FACING) != Direction.DOWN) return null;
@@ -93,7 +93,7 @@ final class WorkshopTower {
         return first;
     }
 
-    private static boolean move(net.minecraft.world.Container from, int slot, net.minecraft.world.Container to) {
+    static boolean move(net.minecraft.world.Container from, int slot, net.minecraft.world.Container to) {
         var sample = from.getItem(slot);
         int dest = space(to, sample);
         if (dest < 0) return false;

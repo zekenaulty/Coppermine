@@ -2032,7 +2032,7 @@
     "",
     "Take the sawmill notice. Build the four-by-four shelter inside the violet nine-by-nine lot.",
     "Face the blade up and run the shaft across the doorway. Fit the Hand Crank on the right. Set a Depot behind the saw.",
-    "Drop an oak log on the blade. Stand clear and hold use on the crank. Take the stripped log from the Depot and send it through again for planks.",
+    "Drop an oak log on the blade. Stand clear and hold use on the crank. Take the stripped log from the Depot and send it through again for six planks. When you automate the saw, filter its exit to the result of the pass you want.",
     "Return to your contact for inspection."
   ],
   "task.454D8546E5F1AECE.title": "Have a resident inspect the sawmill",
@@ -2121,7 +2121,8 @@
     "",
     "",
     "Earn 180 reputation in one village, then build its covered receiving depot. Three different starter workshops earn 225.",
-    "After inspection, take the pair of Precision Funnels to a water-powered workshop. Crouch-use a plain book on the original machine to plan automatic delivery."
+    "After inspection, take the pair of Precision Funnels to a water-powered workshop. Crouch-use a plain book on the original machine to plan automatic delivery.",
+    "After that line proves itself, return to the book. Choose How to, then Fit 2 funnels for another workshop. Bring two Brass Funnels, two Brass Sheets and two Comparators. Leave the first pair installed."
   ],
   "task.37C9EFEEADE825BA.title": "Build a village’s receiving depot and have it inspected",
   "chapter.1F1536E0DFE5C9E6.title": "The Village on the Clock",

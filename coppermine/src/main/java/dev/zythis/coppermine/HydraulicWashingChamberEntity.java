@@ -53,6 +53,19 @@ public final class HydraulicWashingChamberEntity extends FanModuleEntity {
         if(!simulate){head.shrink(n);if(head.isEmpty())discharge.removeFirst();inventoryChanged();}
         return out;
     }
+    /** The live top slot and the chamber agree before either can notify its neighbors. */
+    void drawCharge(HopperBlockEntity hopper, int slot) {
+        var source = hopper.getItem(slot);
+        int count = source.getCount() - enter(source, true).getCount();
+        if (count <= 0) return;
+        var paid = source.split(count);
+        if (intake.isEmpty()) intake = paid;
+        else intake.grow(count);
+        if (!hopper.isOnCustomCooldown()) hopper.setCooldown(HopperBlockEntity.MOVE_ITEM_SPEED);
+        hopper.setChanged();
+        inventoryChanged();
+    }
+
     /** Both slots change before either block notifies its neighbors. The down-port view
      * includes any discharge reservation. Only its exact head stack may be taken. */
     boolean dischargeInto(HopperBlockEntity hopper, int slot) {
@@ -106,6 +119,10 @@ public final class HydraulicWashingChamberEntity extends FanModuleEntity {
         super.tick();if(level==null||level.isClientSide)return;
         if (!discharge.isEmpty() && AssayRecovery.collect(this, WorkshopSpecialists.assayLot(this), discharge)) {
             inventoryChanged();
+            if (!current()) return;
+        }
+        if (batch.isEmpty() && discharge.isEmpty() && workingDrive()) {
+            AssayRecovery.feed(this, WorkshopSpecialists.assayLot(this));
             if (!current()) return;
         }
         // A blocked discharge holds the actual finished products and prevents starting another lot.

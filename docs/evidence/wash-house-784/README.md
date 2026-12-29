@@ -86,3 +86,9 @@ sha256sum coppermine/src/main/java/dev/zythis/coppermine/HydraulicWashingChamber
 ```
 
 The integrated suite includes [the two outlet checks](../../../coppermine/src/testmod/java/dev/zythis/coppermine/AssayOutletGameTests.java) in the nine wash-house tests. The integrated code removes the paid quantity from the chamber before notifying barrel neighbors. The [new fitting](../../workshop-tiers.md#fit-the-next-pair) is an alternative to the ordinary recipes used in this comparison. Full CI, new fitting, multiplayer, player reach on the ladder and sustained export remain outside this measurement. The hopper result is the reason to keep the port and whole-line claims separate.
+
+### Integrated upper feed
+
+Both upright barrels together let the powered Tier V chamber draw a compatible stack through its existing feed hopper. The hopper, barrel and chamber remain separate inventories. An unavailable, locked or reoriented hopper blocks the transfer. The partial rack keeps the original hopper rate.
+
+In the combined focused comparison, three iron and four copper fines piles yielded nine iron and twelve copper at tick 3 with the rack, spending 525 burn ticks. Direct input also took three ticks. The same top barrel without a rack took 59 ticks and 567 heat. The 32× solar refinery reached six iron and eight copper at tick 5. A separate test locked the top hopper for 16 ticks with one pile inside it and two in the barrel, then recovered exactly nine ingots. The combined run included all eleven wash cases.
