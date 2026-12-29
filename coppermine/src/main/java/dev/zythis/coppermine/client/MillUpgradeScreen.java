@@ -49,6 +49,7 @@ public final class MillUpgradeScreen extends Screen {
             String side = x < 0 ? "Left " + -x : "Right " + x;
             String text = mark.label + "  ·  " + side + "  ·  Depth " + z + "  ·  Y " + (ground + y)
                 + "\nNow  " + have + "\nPlan  " + need;
+            if (mark != Mark.KEEP && !item.isBlank() && !item.equalsIgnoreCase(need)) text += "\nMaterial  " + item;
             if (mark == Mark.BLOCKED) text += "\nCheck this spot. Nothing is cleared automatically.";
             return text;
         }
@@ -83,8 +84,10 @@ public final class MillUpgradeScreen extends Screen {
             };
             var key = row.getString("ItemKey");
             String item = key.isBlank() ? row.getString("Item") : Component.translatable(key).getString();
+            String need = row.getString("Need");
+            if (row.contains("AltKey")) need += "\nAlso fits  " + Component.translatable(row.getString("AltKey")).getString();
             var cell = new Cell(row.getInt("X"), row.getInt("Y"), row.getInt("Z"), mark,
-                item, Component.translatable(row.getString("Have")).getString(), row.getString("Need"));
+                item, Component.translatable(row.getString("Have")).getString(), need);
             cells.add(cell);
             if (mark != Mark.KEEP) first = Math.min(first, cell.y);
         }

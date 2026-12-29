@@ -78,6 +78,12 @@ public final class WorkshopBaysGameTests {
         }
 
         void arm() {
+            if (at(1, 3, 6) instanceof IntegratedKilnEntity kiln) {
+                kiln.configure(MachineItemSides.Face.TOP, MachineItemSides.Mode.DISABLED);
+                h.assertTrue(WorkshopTrial.check(h.getLevel(), lot, plan, true).contains("kiln intake"),
+                    "accepted a disabled charge port");
+                kiln.resetSides();
+            }
             h.assertTrue(plan.proofs().size() == plan.stage() - 3, "wrong number of annex proofs");
             WorkshopTrial.arm(h.getLevel(), lot, plan, ticket);
             h.assertFalse(WorkshopTrial.remaining(h.getLevel(), lot, plan, ticket).isEmpty(), "credited past work");

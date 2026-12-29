@@ -73,15 +73,15 @@ public final class PrecisionExtractorEntity extends BlockEntity implements MenuP
             int moved=accepted-rest.getCount();if(moved<=0)continue;
             var sample=stack.getItem();
             // The reservation can still stall. Only a real insertion into the adjacent receiver counts.
-            if (target.pos().equals(worldPosition.relative(output()))) {
+            if (getPersistentData().contains(WorkshopTrial.KEY) && target.pos().equals(worldPosition.relative(output()))) {
                 var receiver = sl.getBlockEntity(target.pos());
                 if (receiver instanceof net.minecraft.world.level.block.entity.BarrelBlockEntity && WorkshopTrial.acceptedOutput(this, sample))
-                    VillageSchematics.produced(this, "delivery", moved);
-                else if (WorkshopTrial.acceptedInput(this, sample)
-                        && (receiver instanceof com.simibubi.create.content.logistics.depot.DepotBlockEntity
+                    VillageSchematics.produced(this, "delivery", moved, sample);
+                else if ((receiver instanceof com.simibubi.create.content.logistics.depot.DepotBlockEntity
                         || receiver instanceof com.simibubi.create.content.kinetics.millstone.MillstoneBlockEntity
                         || receiver instanceof com.simibubi.create.content.kinetics.saw.SawBlockEntity
-                        || receiver instanceof com.simibubi.create.content.processing.basin.BasinBlockEntity))
+                        || receiver instanceof com.simibubi.create.content.processing.basin.BasinBlockEntity)
+                        && WorkshopTrial.acceptedInput(this, sample))
                     VillageSchematics.produced(this, "intake", moved);
             }
             stack.shrink(moved);if(stack.isEmpty())buffer.remove(entry);

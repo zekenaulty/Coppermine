@@ -16,6 +16,6 @@ public abstract class WorksPressMixin {
     private void coppermine$depot(TransportedItemStack input, List<ItemStack> results, boolean simulate,
                                  CallbackInfoReturnable<Boolean> callback) {
         if (!simulate && callback.getReturnValueZ() && results != null && !results.isEmpty())
-            WorksProduction.pressed((MechanicalPressBlockEntity) (Object) this);
+            WorksProduction.pressed((MechanicalPressBlockEntity) (Object) this, results.getFirst());
     }
 }

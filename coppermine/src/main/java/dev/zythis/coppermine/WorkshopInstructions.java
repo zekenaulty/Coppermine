@@ -15,6 +15,7 @@ final class WorkshopInstructions {
             add(out, crusher ? "This route crushes gravel. For iron alone, select Ore mill first."
                 : "This route mills iron. For more metals, select Crushing plant first.");
         add(out, "Choose Guide all or Guide layer. Build by hand, facing in from the door.");
+        if (plan.stage() >= 3) add(out, "Hover a square for materials. Also fits lists local substitutes for the trim.");
         if (family == VillageBlueprint.BLAST_HOUSE)
             add(out, "Keep the Sealed Blast Grate, hood and stone stop in place. Never pour lava.");
         if (family == VillageBlueprint.WASH_HOUSE)

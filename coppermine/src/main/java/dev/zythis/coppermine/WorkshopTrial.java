@@ -72,7 +72,7 @@ final class WorkshopTrial {
         if (machine instanceof DepotBlockEntity depot) return depot.getHeldItem().isEmpty();
         if (machine instanceof BasinBlockEntity basin)
             return basin.getInputInventory().isEmpty() && basin.getOutputInventory().isEmpty();
-        if (machine instanceof SawBlockEntity saw) return saw.inventory.getStackInSlot(0).isEmpty();
+        if (machine instanceof SawBlockEntity saw) return saw.inventory.isEmpty();
         if (machine instanceof PrecisionExtractorEntity funnel) return funnel.buffered() == 0;
         return true;
     }
@@ -104,6 +104,11 @@ final class WorkshopTrial {
                     || !lot.local(0, 1, 6).equals(golem.locateCandidateWorkstationPos())))
                 return "Check the crew faces and links to this Project Table.";
             if (be instanceof HydraulicWashingChamberEntity washer && !washer.mediumReady()) return "Fill the washing chamber with water.";
+            if (f != VillageBlueprint.MILL_HOUSE && be instanceof IntegratedKilnEntity kiln
+                    && (kiln.sideMode(Direction.UP) != MachineItemSides.Mode.INTAKE
+                        || kiln.sideMode(Direction.DOWN) != MachineItemSides.Mode.OUTPUT
+                        || kiln.sideMode(lot.forward().getClockWise()) != MachineItemSides.Mode.FUEL))
+                return "Set kiln intake above, fuel at right, output below.";
             if (starting && plan.stage() <= 3 && !empty(be)) return "Clear the processing station and both funnel buffers.";
         }
         if (starting && plan.stage() <= 3 && (f == VillageBlueprint.PRESS_HOUSE || f == VillageBlueprint.SAWMILL)
@@ -154,7 +159,7 @@ final class WorkshopTrial {
     }
 
     /** Event path only. A replaced wheel or a packed and moved machine cannot borrow a receipt. */
-    static void produced(BlockEntity machine, String activity) {
+    static void produced(BlockEntity machine, String activity, Item output) {
         var tag = machine.getPersistentData().getCompound(KEY);
         if (!tag.hasUUID(KEY) || tag.getBoolean("Done") || !activity.equals(tag.getString("Activity"))
                 || !(machine.getLevel() instanceof ServerLevel level)
@@ -162,6 +167,8 @@ final class WorkshopTrial {
         var plan = WorkshopPlan.read(tag);
         var facing = Direction.byName(tag.getString("Facing"));
         if (plan == null || facing == null || !facing.getAxis().isHorizontal()) return;
+        // Workshop starters require the named sample. Annexes commission the activity itself.
+        if (plan.stage() <= 3 && !activity.equals("intake") && output != product(plan.family())) return;
         var lot = WorkshopLot.of(plan.family(), BlockPos.of(tag.getLong("Ground")), facing);
         var id = tag.getUUID(KEY);
         if (plan.proofs().stream().noneMatch(p -> p.activity().equals(activity) && p.at(lot).equals(machine.getBlockPos()))
@@ -177,12 +184,13 @@ final class WorkshopTrial {
 
     static boolean acceptedInput(PrecisionExtractorEntity funnel, Item item) {
         var tag = funnel.getPersistentData().getCompound(KEY);
-        if (!tag.hasUUID(KEY) || !"intake".equals(tag.getString("Activity"))) return true;
+        if (!tag.hasUUID(KEY) || tag.getBoolean("Done") || !"intake".equals(tag.getString("Activity"))) return false;
         var f = WorkshopLot.family(tag);
         if (f == null) return false;
         if (f == VillageBlueprint.MIX_HOUSE) {
             int bit = item == Items.SAND ? 1 : item == Items.GRAVEL ? 2 : item == Items.CLAY_BALL ? 4 : 0;
-            if (bit != 0) tag.putInt("Ingredients", tag.getInt("Ingredients") | bit);
+            if (bit == 0) return false;
+            tag.putInt("Ingredients", tag.getInt("Ingredients") | bit);
             return tag.getInt("Ingredients") == 7;
         }
         return switch (f) {
@@ -197,7 +205,7 @@ final class WorkshopTrial {
 
     static boolean acceptedOutput(PrecisionExtractorEntity funnel, Item item) {
         var tag = funnel.getPersistentData().getCompound(KEY);
-        if (!tag.hasUUID(KEY) || !"delivery".equals(tag.getString("Activity"))) return true;
+        if (!tag.hasUUID(KEY) || tag.getBoolean("Done") || !"delivery".equals(tag.getString("Activity"))) return false;
         var f = WorkshopLot.family(tag);
         return f != null && f.workshop() && product(f) == item;
     }

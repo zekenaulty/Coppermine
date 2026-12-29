@@ -9,6 +9,7 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.NbtUtils;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Rotation;
 import net.minecraft.world.level.block.state.BlockState;
 
@@ -37,7 +38,13 @@ public record ConstructionPlan(String title, List<Cell> cells) {
         }
 
         public boolean clearance() { return symbol == 'A' || sample.isAir(); }
+        Block alternative() {
+            return instruction.isEmpty() || !properties.isEmpty() ? null : WorkshopArchitecture.alternative(sample.getBlock());
+        }
+
         public boolean matches(Level level, BlockPos pos) {
+            var substitute = alternative();
+            if (substitute != null && level.getBlockState(pos).is(substitute)) return true;
             if (Character.isLowerCase(symbol)) return WaterMillPlan.matches(level, pos, symbol, sample);
             if (symbol != 0) return VillageBlueprint.matches(level, pos, symbol, sample);
             return VillageSchematics.matches(level.getBlockState(pos), sample, properties);

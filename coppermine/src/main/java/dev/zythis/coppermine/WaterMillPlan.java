@@ -151,6 +151,7 @@ public final class WaterMillPlan {
                 if (!state.is(cell.sample().getBlock()) && !cell.sample().isAir()) {
                     row.putString("Item", cell.sample().getBlock().getName().getString());
                     row.putString("ItemKey", cell.sample().getBlock().getDescriptionId());
+                    if (cell.alternative() != null) row.putString("AltKey", cell.alternative().getDescriptionId());
                 }
             } else row.putString("Item", cost(cell, state));
             report.add(row);

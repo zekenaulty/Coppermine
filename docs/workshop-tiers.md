@@ -72,7 +72,9 @@ The other five drives run at 8 RPM. Check that a cut log travels to the rear Dep
 
 ## III · Ship a batch
 
-Keep the flat roof under the new lit gable. Fit two horizontal [Precision Funnels](precision-extraction.md) and two separate barrels. The narrow nozzles point in the direction of travel.
+Keep the flat roof under the new lit gable. The supply list counts the illustrated design. Hover over a square to see **Also fits** for local materials. For example, oak can replace the spruce posts and dark oak planks. Use glowstone in place of shroomlights, polished andesite and stone bricks for the prismarine roof, and ordinary fired bricks for red nether bricks or waxed cut copper. The plan accepts either material at each marked spot. Machinery, blades, dams and guards have their own requirements.
+
+Fit two horizontal [Precision Funnels](precision-extraction.md) and two separate barrels. The narrow nozzles point in the direction of travel.
 
 | Line | Route through the workshop |
 | --- | --- |
@@ -99,7 +101,7 @@ Keep the original water line powered and its filters in place. These tests check
 
 ### Mill towers
 
-Build the ladder and service landings early. Leave the headroom above each landing clear. The main stack runs down **right 5, depth 5**. Place each drive one block left of its machine. Face the machines toward the rear and point the vertical hoppers down.
+Build the ladder and service landings early. The banded stone piers on the street side carry a skylight with a narrow line of glass. Fit the grilles between the piers at heights 4, 8 and 12. Leave the headroom above each landing clear. The main stack runs down **right 5, depth 5**. Place each drive one block left of its machine. Face the machines toward the rear and point the vertical hoppers down.
 
 | Height | Ore mill | Crushing plant |
 | --- | --- | --- |
@@ -132,5 +134,7 @@ Build a Project Table at `(0,1,6)`. Face the first worker toward it from `(0,1,7
 | Press | Have the Press Golem press a gold ingot into a Golden Sheet. | Set the Mechanical Assembly Golem to Precision Mechanism. Supply the sheet, five small cogs, five large cogs and five iron nuggets for one sequence. Create can return a different result. Keep spare parts for another run. |
 | Mixer | Supply [Kindled heat](advanced-refinery.md#mixer-and-press-golems) below the table. Have the Mixer Golem mix a copper ingot and a zinc ingot into two brass ingots. | Have the Press Golem turn brass ingots into Brass Sheets. For a cold trial, mix dirt and press a copper sheet instead. |
 | Saw | Fit a [Tree Pot](garden.md) at `(1,1,7)` beside the Gardener. Add dirt and an oak sapling. Water speeds growth. Let the Gardener collect the harvest. | Set the [Artisan](advanced-refinery.md#artisan-golem) to Crafting and make oak planks from a harvested log. |
+
+**Whisk works.** For a linked order, remove spare whisks and iron sheets from the table and leave the Press Golem idle. Supply five iron ingots and two Andesite Alloy. Order one Whisk from the Mixer Golem using the crafting recipe. Watch the Press Golem supply the sheets for that order.
 
 Wait for each worker to deliver. If a job stalls, check the shaft, the chosen recipe and the drawer's [stock and reserves](workshop-production.md). Return to the original workshop machine with the book to finish.

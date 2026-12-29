@@ -7,6 +7,21 @@ import net.minecraft.world.level.block.Blocks;
 final class WorkshopArchitecture {
     private WorkshopArchitecture() {}
 
+    // A world without this wood, an ocean monument, bees or a Nether must still be buildable.
+    // These substitutions apply only to labelled architectural cells, never to a drive or guard.
+    static Block alternative(Block material) {
+        if (material == Blocks.SHROOMLIGHT) return Blocks.GLOWSTONE;
+        if (material == Blocks.DARK_OAK_PLANKS || material == Blocks.SPRUCE_PLANKS) return Blocks.OAK_PLANKS;
+        if (material == Blocks.STRIPPED_SPRUCE_LOG) return Blocks.STRIPPED_OAK_LOG;
+        if (material == Blocks.RED_NETHER_BRICKS) return Blocks.BRICKS;
+        if (material == Blocks.PRISMARINE_BRICKS) return Blocks.POLISHED_ANDESITE;
+        if (material == Blocks.PRISMARINE) return Blocks.STONE_BRICKS;
+        if (material == Blocks.POLISHED_BLACKSTONE_BRICKS) return Blocks.DEEPSLATE_BRICKS;
+        if (material == Blocks.WAXED_CUT_COPPER) return Blocks.BRICKS;
+        if (material == Blocks.WAXED_COPPER_GRATE) return Blocks.IRON_BARS;
+        return null;
+    }
+
     private static Block trim(VillageBlueprint f) {
         return switch (f) {
             case MILL_HOUSE -> Blocks.BRICKS;
@@ -63,6 +78,16 @@ final class WorkshopArchitecture {
                     place(b, r, y + 1, 7, Blocks.IRON_BARS, "Gallery rail");
                 }
             }
+            // Carry the canopy from the ladder mast to a pair of piers in front of the stack.
+            // Its middle stays open so players can work on the hopper line from the street.
+            place(b, 4, 14, 7, Blocks.STRIPPED_SPRUCE_LOG, "Ladder post cap");
+            for (int r : new int[]{4, 6}) {
+                for (int y = 1; y <= 14; y++)
+                    place(b, r, y, 4, y % 4 == 0 ? Blocks.BRICKS : Blocks.STONE_BRICKS, "Hoist pier");
+            }
+            for (int y : new int[]{4, 8, 12})
+                place(b, 5, y, 4, Blocks.WAXED_COPPER_GRATE, "Open hoist grille");
+            place(b, 6, 14, 7, Blocks.BRICKS, "Signal tower tie");
             for (int d = 4; d <= 7; d++) for (int r = 4; r <= 6; r++)
                 place(b, r, 15, d, r == 5 ? Blocks.GLASS : branch.equals("crusher")
                     ? Blocks.DEEPSLATE_TILES : Blocks.BRICKS, "Tower skylight and cap");
@@ -71,25 +96,6 @@ final class WorkshopArchitecture {
             if (top) for (int y = 1; y <= 6; y++) {
                 place(b, 3, y, 6, y % 3 == 0 ? Blocks.IRON_BARS : Blocks.BRICKS, "Kiln flue");
             }
-        } else if (family == VillageBlueprint.BLAST_HOUSE || family == VillageBlueprint.WASH_HOUSE) {
-            for (int y = 1; y <= 7; y++) {
-                place(b, 3, y, 7, y == 2 || y == 6 ? Blocks.SHROOMLIGHT : trim(family), "Raised flue");
-                if (top && y > 1) place(b, 3, y, 5, y % 2 == 0 ? Blocks.GLASS : ridge(family), "Inspection window");
-            }
-            for (int r = -1; r <= 3; r++) for (int d = 6; d <= 7; d++)
-                place(b, r, 8, d, r == 1 ? Blocks.GLASS : ridge(family), "High shed roof");
-        } else {
-            for (int r : new int[]{-2, 2}) for (int y = 1; y <= 4; y++)
-                place(b, r, y, 5, y == 4 ? trim(family) : Blocks.STRIPPED_SPRUCE_LOG, "Crew bay post");
-            for (int r = -2; r <= 2; r++) for (int d = 5; d <= 8; d++)
-                place(b, r, 5, d, r == 1 ? Blocks.GLASS : ridge(family), "Crew bay skylight");
-            if (top) {
-                for (int r = -2; r <= 2; r++) {
-                    place(b, r, 6, 5, r == 0 ? Blocks.SHROOMLIGHT : trim(family), "Clock lantern");
-                    if (Math.abs(r) < 2) place(b, r, 7, 5, ridge(family), "Lantern cap");
-                }
-                place(b, 0, 8, 5, Blocks.WAXED_COPPER_GRATE, "Finial");
-            }
-        }
+        } else WorkshopAnnexes.add(b, family, top, trim(family), ridge(family));
     }
 }
