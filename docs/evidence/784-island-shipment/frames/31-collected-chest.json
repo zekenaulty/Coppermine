@@ -1,0 +1,26 @@
+{
+ "action": "93c60818e4e2",
+ "game_time_after": 98577,
+ "game_time_before": 98573,
+ "image": "31-collected-chest.png",
+ "screen": {
+  "class": "net.minecraft.client.gui.screens.inventory.ContainerScreen",
+  "height": 340,
+  "present": true,
+  "title": "Barrel",
+  "width": 540
+ },
+ "step": "frame",
+ "wall": "2026-12-29T08:52:24",
+ "window": {
+  "active": true,
+  "fullscreen": false,
+  "gui_height": 340,
+  "gui_scale": 2.0,
+  "gui_width": 540,
+  "height": 680,
+  "screen_height": 680,
+  "screen_width": 1080,
+  "width": 1080
+ }
+}
