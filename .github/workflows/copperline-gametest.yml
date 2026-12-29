@@ -31,6 +31,12 @@ jobs:
         run: |
           python -m unittest -v scripts.k1.book_test scripts.k1.interruption_test scripts.k1.replay_test
           python -I -B -m unittest discover -s docs/evidence/freight-replay-812 -v
+      - name: Check independent K2 freight saves and recovery
+        run: |
+          python -B -m unittest discover -s scripts/k2 -p '*_test.py' -v
+          python -I -B -m unittest discover -s docs/evidence/freight-recovery-819 -v
+          python -B -m unittest discover -s docs/evidence/freight-recovery-819 -p vault_probe.py -v
+          python -I -B -m unittest discover -s docs/evidence/freight-rights-819 -v
       - name: Check industrial recipes, mesh data, shop pricing and quest integration
         run: |
           python scripts/profile_costs.py --check
