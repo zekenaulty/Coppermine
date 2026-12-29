@@ -119,8 +119,10 @@ public final class MasonryChoiceGameTests {
             player.setItemInHand(InteractionHand.MAIN_HAND, tool);
             link(courier.getBlockPos(), Direction.SOUTH);
             link(receiver.getBlockPos(), Direction.NORTH);
-            h.assertTrue(GolemLink.hasLink(tool) && courier.mobility.ports().equals(
-                    List.of(new GolemMobility.Port(receiver.getBlockPos(), Direction.NORTH))), "link receiving face");
+            var ports = courier.mobility.ports();
+            h.assertTrue(GolemLink.hasLink(tool) && ports.size() == 1 && ports.getFirst().face() == Direction.NORTH
+                    && ports.getFirst().pos().equals(receiver.getBlockPos()) && ports.getFirst().receiver() != null
+                    && ports.getFirst().current(level), "link the receiving face and installation");
             player.setPos(Vec3.atBottomCenterOf(home.getBlockPos().north(2)));
             player.getInventory().selected = 1;
             player.setItemInHand(InteractionHand.MAIN_HAND, bricks.copyWithCount(64));
@@ -197,6 +199,12 @@ public final class MasonryChoiceGameTests {
             h.assertTrue(orders.size() == 1 && orders.getFirst().stock() == 64 && orders.getFirst().pending() == 0,
                     "standing order not accepted");
             orderId = orders.getFirst().id();
+            var preview = new ExpeditionPreview(orderId).read(player, home, orders);
+            h.assertTrue(preview.getInt("Batch") == 4 && preview.getBoolean("Brake")
+                    && preview.getCompound("Pave").getLong("Path") == 4
+                    && preview.getCompound("Send").getLong("Port") == 4
+                    && preview.getLong("Free") == 0 && home.countItem(STONE) == 4,
+                    "expected one unpaid recipe shared by two alternatives " + preview);
             start = h.getTick();
             if (ship) enableDelivery();
             else enableBuilder();
@@ -241,6 +249,12 @@ public final class MasonryChoiceGameTests {
             if (!previous.equals(counts) || (settled < 0 && arrived && !route.away())) {
                 LogUtils.getLogger().info("MASONRY_811 {} t={} stone/home/pending/cargo/there/placed={} free={} phase={} DU={}",
                         winner(), h.getTick() - start, counts, home.availableSupply(bricks), route.phase(), route.charge());
+                var view = new ExpeditionPreview(orderId).read(player, home, orders);
+                h.assertTrue(view.getLong("Pending") == order.pending() && view.getLong("OnHand") == physical
+                        && view.getLong("Free") == physical - 64 && view.getLong("Protected") == 64,
+                        "preview lost a stage " + counts + " " + view);
+                if (cargo > 0) h.assertTrue(!view.contains("Send") && view.getString("Port").contains("cargo 4"),
+                        "offered paid cargo twice " + view);
                 previous = counts;
             }
             // For this four-for-four recipe each stone represents one brick until paid.

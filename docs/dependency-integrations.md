@@ -162,6 +162,10 @@ Check `FTBChunksExpectedImpl.getPlatformSpecificProperties` as well. On NeoForge
 
 In the [two-player comparison](evidence/foldstone-party-396/), leadership changes fired `TeamEvent.OWNERSHIP_TRANSFERRED` while both players remained party members. The previous owner became an officer. Removal and rejoining fired `PLAYER_CHANGED`. On upgrade recheck both events, effective ranks and both block permissions with a second member keeping the original claim active. The test probe explicitly withdraws route consent after removal.
 
+### Project Table expedition preview (#811)
+
+[Trip](workshop-production.md#before-a-trip) uses the existing Coordinator menu and snapshot. On NeoForge upgrades recheck sided ItemHandler simulation for a barrel and a placed table, including disabled faces, unresolved loot tables and replacement while a load is walking. Check block entity persistent data across a real save and replacement. Keep preview permission checks silent through `IntegrationContent.mightModify`. At actual transfer recheck the worker and current owner against FTB Chunks, including a revoked claim. The menu cannot start work. Keep the [paired masonry replay](evidence/machinist-811/README.md) alongside the [paid restart](evidence/crew-accounting-811/README.md).
+
 ## Dependency Integration Matrix
 
 All 22 locked JARs from `coppermine/mods.lock.json`, plus 7 embedded JarInJar libraries (the client renderers' own Fabric API and shader-parsing libraries are not listed):
