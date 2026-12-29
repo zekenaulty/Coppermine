@@ -1,0 +1,191 @@
+{
+  "menu.png": {
+    "instance": "iw520",
+    "action": "b1975497a022",
+    "tick_span": [
+      1115,
+      1115
+    ],
+    "sha256": "c7485c461b60f976d7da4f480fa542bb7b0a16c1c3a038bb94e577d068c2621b"
+  },
+  "restarted.png": {
+    "instance": "iw520",
+    "action": "43dc814fe2b5",
+    "tick_span": [
+      4456,
+      4463
+    ],
+    "sha256": "d7ab2d96cac133e861aa2a230dcb1d4e090d195ce198b9e8293c9435190bd558"
+  },
+  "comp-again.png": {
+    "instance": "iw520",
+    "action": "66cb1971b419",
+    "tick_span": [
+      7303,
+      7303
+    ],
+    "sha256": "bb1eb09d00f056e1954c35c4ad3b882d524a7d0281399e5af9649058e062ed39"
+  },
+  "makeup-off.png": {
+    "instance": "iw520",
+    "action": "081e480f6fa9",
+    "tick_span": [
+      4930,
+      4931
+    ],
+    "sha256": "bc1a9f55d2b5f2276da39e5e6e656d44431041389c6eee5bea15f5c0100c88f9"
+  },
+  "makeup-return.png": {
+    "instance": "iw520",
+    "action": "5ae1052bdbc6",
+    "tick_span": [
+      5299,
+      5312
+    ],
+    "sha256": "556d3cf93f98f14c84f9d9b038958341ef48c0eb4c1d1f118cb47ebdf19c6617"
+  },
+  "comp-off.png": {
+    "instance": "iw520",
+    "action": "79be3cf77c3f",
+    "tick_span": [
+      8120,
+      8122
+    ],
+    "sha256": "4c72ce2667a10252df48480144c686951bbb9b1db1e60d6582312a8a2dd25cf9"
+  },
+  "comp-return.png": {
+    "instance": "iw520",
+    "action": "8652afb21776",
+    "tick_span": [
+      8263,
+      8278
+    ],
+    "sha256": "e89cac98c3bd55733613b35c4ce560569d927158cfce91b4e3d47c94b54b6667"
+  },
+  "all-off.png": {
+    "instance": "iw520",
+    "action": "d42d08fc2515",
+    "tick_span": [
+      8376,
+      8378
+    ],
+    "sha256": "c106436c22cf1ce96617659e6f612a1bf087ce711174d2885d3c367ebf1c7c1e"
+  },
+  "comp-reload.png": {
+    "instance": "iw520",
+    "action": "edf65bd1f7c1",
+    "tick_span": [
+      8752,
+      8764
+    ],
+    "sha256": "2cdc0e3aab28d8a8112be5ef45371ba9578192ea42c4a7b2307af52a5154a01d"
+  },
+  "comp-day.png": {
+    "instance": "iw521",
+    "action": "81f6de031b2f",
+    "tick_span": [
+      649,
+      665
+    ],
+    "sha256": "fcb621f9c690eb9facf7e643995d067f3f8665c0e9ab9b8fd6676f9f6d8e49fd"
+  },
+  "comp-later.png": {
+    "instance": "iw521",
+    "action": "687d09d5abe5",
+    "tick_span": [
+      690,
+      700
+    ],
+    "sha256": "4c084012bc73e7317bedb45210d2122a674157544ee509646b04f92424cfba5f"
+  },
+  "comp-night.png": {
+    "instance": "iw521",
+    "action": "2c660a5b038f",
+    "tick_span": [
+      750,
+      764
+    ],
+    "sha256": "382614338e4266ebef95d89b3cb58818eecc80c4621532d9bfee7afb9d6b5b96"
+  },
+  "fallback-day.png": {
+    "instance": "iw521",
+    "action": "1286bcdade5d",
+    "tick_span": [
+      1175,
+      1176
+    ],
+    "sha256": "c1cc9a2de348ddf35744c770fe26ac0a8be35ef731316af982088cd0f4d1bc39"
+  },
+  "fallback-later.png": {
+    "instance": "iw521",
+    "action": "2b482497d0d2",
+    "tick_span": [
+      1185,
+      1186
+    ],
+    "sha256": "6076aba3083b1160ab13adb4c7a9a49b5d8b22da5f2019105b3382fd59c5ffb2"
+  },
+  "fallback-night.png": {
+    "instance": "iw521",
+    "action": "1dcf9dc02372",
+    "tick_span": [
+      1207,
+      1207
+    ],
+    "sha256": "87c258564b8223c9dcce9f7fbb7c6d4a486c5db0ea8d2cfc7a8b34fe9cc3445e"
+  },
+  "mup-day.png": {
+    "instance": "iw521",
+    "action": "a2b256cf546b",
+    "tick_span": [
+      1608,
+      1615
+    ],
+    "sha256": "a9cdfa1b15e99ba98402ae01f10ddb3f9af329f0cc24fd35ececba7d85a1486d"
+  },
+  "mup-later.png": {
+    "instance": "iw521",
+    "action": "6c319cf2e465",
+    "tick_span": [
+      1634,
+      1642
+    ],
+    "sha256": "c56e59d02aae2cfab405c822d6d7c50b6881260d1c3f2b725019a282c2956e5c"
+  },
+  "mup-night.png": {
+    "instance": "iw521",
+    "action": "cd1aed6c813e",
+    "tick_span": [
+      1682,
+      1695
+    ],
+    "sha256": "b74bde31056dc350ca3be9a7fa67249a2c3951c6c87511ba96e750270ccfe280"
+  },
+  "switch-mup.png": {
+    "instance": "iw521",
+    "action": "50b3c0c66c9d",
+    "tick_span": [
+      1516,
+      1522
+    ],
+    "sha256": "121fe634481419e0a48450c58c499c32112b137c65f67def14b6ba0b00b1a611"
+  },
+  "mup-reload.png": {
+    "instance": "iw521",
+    "action": "fec865b0a360",
+    "tick_span": [
+      2002,
+      2001
+    ],
+    "sha256": "da455b5c90e41b188c057387c1d9d8c2a93f21ee4003bf4f1fa161cb158b073b"
+  },
+  "final-off.png": {
+    "instance": "iw521",
+    "action": "83b3866a5f21",
+    "tick_span": [
+      2097,
+      2098
+    ],
+    "sha256": "b58a343aa12bebda1ba31088592bd60bd23b829b52e8bbb2e8f4c786ee41e28e"
+  }
+}
