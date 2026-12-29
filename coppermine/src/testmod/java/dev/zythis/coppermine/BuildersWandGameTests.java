@@ -366,6 +366,41 @@ public final class BuildersWandGameTests {
         h.setBlock(start.relative(way, n), Blocks.STONE);
     }
 
+    /** Native neighbour updates on the last loaded block must not pull in the next chunk (#222). */
+    @GameTest(template = "test_room", timeoutTicks = 40)
+    public static void aWandLineLeavesTheNextChunkUnloaded(GameTestHelper h) {
+        var level = h.getLevel();
+        // Find the eastern edge of the loaded area, well above any other test structures.
+        var room = h.absolutePos(BlockPos.ZERO);
+        var edge = new BlockPos(room.getX() | 15, level.getMaxBuildHeight() - 24, (room.getZ() & ~15) + 8);
+        for (int i = 0; i < 128 && level.isLoaded(edge.east()); i++) edge = edge.east(16);
+        h.assertTrue(level.isLoaded(edge) && !level.isLoaded(edge.east()), "expected a loaded chunk beside an unloaded one");
+        var start = edge.west(3);
+        for (int i = 0; i <= 3; i++) h.assertTrue(level.isEmptyBlock(start.east(i)), "edge fixture needs clear air");
+        var p = builder(h);
+        p.setPos(Vec3.atCenterOf(start.west(2)));
+        var wand = p.getMainHandItem();
+        BuildersWand.select(wand, new ItemStack(Items.STONE_BRICKS));
+        wand.set(BuildersWandContent.MODE.get(), BuildersWand.Mode.LINE);
+        p.getInventory().add(new ItemStack(Items.STONE_BRICKS, 5));
+        var hand = InteractionHand.MAIN_HAND;
+        try {
+            level.setBlock(start, Blocks.STONE.defaultBlockState(), Block.UPDATE_CLIENTS);
+            var plan = BuildersWand.plan(level, wand, start, Direction.EAST, p);
+            h.assertTrue(plan.equals(java.util.List.of(start.east(), start.east(2))), "unsafe edge plan " + plan);
+            h.assertTrue(BuildersWand.refused(p, hand, java.util.List.of(edge, edge.east())) == 3
+                && !level.isLoaded(edge.east()), "preview allowed an unsafe spot or loaded the neighbour");
+            var hit = new BlockHitResult(Vec3.atCenterOf(start).add(.5, 0, 0), Direction.EAST, start, false);
+            h.assertTrue(BuildersWand.build(p, hand, wand, hit) == 2 && level.isEmptyBlock(edge)
+                && plan.stream().allMatch(at -> level.getBlockState(at).is(Blocks.STONE_BRICKS))
+                && p.getInventory().countItem(Items.STONE_BRICKS) == 3, "placements or payment differed from the plan");
+            h.assertTrue(!level.isLoaded(edge.east()), "placing the line loaded the next chunk");
+        } finally {
+            for (int i = 0; i <= 2; i++) level.setBlock(start.east(i), Blocks.AIR.defaultBlockState(), Block.UPDATE_CLIENTS);
+        }
+        h.succeed();
+    }
+
     /** #222: a Line from a top face runs the way the builder faces, along either axis in either direction. */
     @GameTest(template = "test_room", timeoutTicks = 40)
     public static void aLineFromAboveRunsTheWayTheBuilderFaces(GameTestHelper h) {
