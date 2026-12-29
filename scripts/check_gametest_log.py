@@ -19,6 +19,7 @@ import production_benchmark as benchmark
 # #784 adds eleven work surface, assembly bench and recovery tests.
 # #784 adds four alternative, shared power and safety checks.
 # #781 adds eight placed construction worker checks.
+# #775 adds six filtered drawer pickup and queued click checks.
 # #784 adds five heat and hopper cases and a full-stack refinery comparison.
 # #784 adds four payment cases and a two-workshop shipping trial.
 # #784 checks immediate guard loss on washer activation and kiln ignition.
@@ -29,7 +30,7 @@ import production_benchmark as benchmark
 # #784 adds the Assay upper barrel control and redstone interruption.
 # #784 adds eight Mixing House checks including both second-pair bills.
 # #784 checks rack loss between the two legs of an Assay charge.
-MIN_REQUIRED = 2279
+MIN_REQUIRED = 2285
 BATCHES = json.loads((Path(__file__).parent / "fixtures/gametest_batches.json").read_text(encoding="utf-8"))
 BATCH = re.compile(r"Running test batch '([^']+)' \((\d+) tests\)\.\.\.")
 MARKERS = (
