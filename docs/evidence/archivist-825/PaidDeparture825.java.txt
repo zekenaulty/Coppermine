@@ -1,0 +1,352 @@
+package dev.zythis.coppermine;
+
+import com.mojang.logging.LogUtils;
+import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.StandardOpenOption;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.nbt.NbtAccounter;
+import net.minecraft.nbt.NbtIo;
+import net.minecraft.network.Connection;
+import net.minecraft.network.protocol.PacketFlow;
+import net.minecraft.server.MinecraftServer;
+import net.minecraft.server.level.ClientInformation;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.server.network.CommonListenerCookie;
+import net.minecraft.server.network.ServerGamePacketListenerImpl;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.storage.LevelResource;
+import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.neoforge.event.tick.ServerTickEvent;
+import org.slf4j.Logger;
+
+import java.util.UUID;
+import net.minecraft.world.LockCode;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.item.ItemEntity;
+import net.minecraft.world.level.ChunkPos;
+import net.minecraft.world.phys.AABB;
+import net.minecraft.world.phys.Vec3;
+
+/** QA only. Embedded owner and world cut follow CustodyRestart818. No watcher or chunk hold. */
+@EventBusSubscriber(modid = "coppermine")
+public final class PaidDeparture825 {
+    static final Logger LOG = LogUtils.getLogger();
+    static final Path ROOT = Path.of("k3-paid-825").toAbsolutePath().normalize();
+    static final Path STEP = ROOT.resolveSibling("paid825.phase");
+    static final Path PLAYER = ROOT.resolve("embedded.dat");
+    static final Path CUT = ROOT.resolve("cut.txt");
+    static final String NAME = "Archivist825";
+    static final UUID ID = UUID.nameUUIDFromBytes(NAME.getBytes(java.nio.charset.StandardCharsets.UTF_8));
+    static String phase;
+    static long start, wall;
+    static boolean stopped;
+    static Street street;
+
+    @SubscribeEvent static void before(ServerTickEvent.Pre event) { tick(event.getServer(), true); }
+    @SubscribeEvent static void after(ServerTickEvent.Post event) { tick(event.getServer(), false); }
+
+    static void check(boolean ok, String message) {
+        if (!ok) throw new IllegalStateException(message);
+    }
+
+    static void tick(MinecraftServer server, boolean pre) {
+        if (stopped || !server.isDedicatedServer() || !Files.isRegularFile(STEP)
+                || !ROOT.equals(server.getWorldPath(LevelResource.ROOT).toAbsolutePath().normalize())) return;
+        try {
+            var level = server.overworld();
+            int t = server.getTickCount();
+            check(t < 850 && server.getPlayerCount() == 0, "timeout or client");
+            if (phase == null) {
+                start = System.nanoTime();
+                phase = Files.readString(STEP).strip();
+                check(java.util.Set.of("seed", "early", "late", "locked").contains(phase), "wrong step");
+            }
+            boolean seed = phase.equals("seed");
+            var spawn = level.getSharedSpawnPos();
+            var p = new BlockPos((spawn.getX() & ~15) + 4, 244, (spawn.getZ() & ~15) + 3);
+            if (street == null && seed == pre) return;
+            var chunk = level.getChunkSource().getChunkNow(p.getX() >> 4, p.getZ() >> 4);
+            check(chunk != null && level.hasChunkAt(p), "no resident spawn chunk, state unknown");
+            if (street == null) {
+                street = new Street(level, p, seed);
+                if (seed) {
+                    street.audit("setup");
+                    return;
+                }
+                var cut = Files.readAllLines(CUT);
+                wall = Long.parseLong(cut.get(0));
+                street.audit("cold-pre");
+                check(street.identity().equals(cut.get(1)), "cut changed before first read");
+                street.checkPaid();
+                if (phase.equals("locked")) street.lock(true);
+            }
+            if (pre) {
+                if (!seed && street.owner == null && (phase.equals("early") || t >= 241)) {
+                    street.audit("last-away-pre");
+                    street.join(false);
+                    street.audit("return-pre");
+                    street.view("return-pre", false);
+                }
+            } else street.advance(t, seed);
+        } catch (Exception ex) {
+            LOG.error("K3 FAILED", ex);
+            stopped = true;
+            server.halt(false);
+        }
+    }
+
+    static final class Street {
+        final ServerLevel level;
+        final BlockPos p;
+        final java.util.List<BlockPos> gaps;
+        final CrewAccountingGameTests.Crew c;
+        final ProjectTableEntity receiver;
+        final ArtisanGolemEntity producer, courier;
+        final GolemMobility drive;
+        ServerPlayer owner;
+        UUID paidTrip;
+        String previous = "";
+        int supplied, stable, priorCargo, returned;
+        boolean locked, sawPending, sawBody;
+
+        Street(ServerLevel level, BlockPos p, boolean seed) throws IOException {
+            this.level = level;
+            this.p = p;
+            var ground = p.offset(8, 0, 5);
+            var family = VillageBlueprint.WALK;
+            var cells = family.cells(ground.above(), Direction.SOUTH);
+            gaps = cells.stream().filter(cell -> cell.symbol() == 'F').skip(6).limit(4).map(cell -> cell.pos()).toList();
+            check(gaps.size() == 4 && cells.stream().allMatch(cell -> new ChunkPos(p).equals(new ChunkPos(cell.pos()))), "layout");
+            if (seed) {
+                for (int x = -2; x <= 10; x++) for (int z = -2; z <= 10; z++) {
+                    var at = p.offset(x, -1, z);
+                    check(level.isEmptyBlock(at) && level.isEmptyBlock(at.above()), "occupied");
+                    level.setBlockAndUpdate(at, Blocks.STONE.defaultBlockState());
+                }
+                for (var cell : cells) if (!gaps.contains(cell.pos())) level.setBlockAndUpdate(cell.pos(), cell.sample(false));
+                for (var pos : java.util.List.of(p, p.south(9)))
+                    level.setBlockAndUpdate(pos, ProjectTableContent.BLOCK.get().defaultBlockState());
+                for (var dir : java.util.List.of(Direction.WEST, Direction.EAST, Direction.SOUTH)) {
+                    var facing = dir == Direction.SOUTH ? dir : dir.getOpposite();
+                    level.setBlockAndUpdate(p.relative(dir), ArtisanGolemContent.BLOCK.get().defaultBlockState()
+                            .setValue(AbstractMechanicalGolemBlock.FACING, facing));
+                    if (dir != Direction.SOUTH) RollCrusherGameTests.motor(level, p.relative(dir, 2), facing, 256);
+                }
+            }
+            c = new CrewAccountingGameTests.Crew((ProjectTableEntity) level.getBlockEntity(p),
+                    (ArtisanGolemEntity) level.getBlockEntity(p.west()));
+            receiver = (ProjectTableEntity) level.getBlockEntity(p.south(9));
+            courier = (ArtisanGolemEntity) level.getBlockEntity(p.south());
+            producer = (ArtisanGolemEntity) level.getBlockEntity(p.east());
+            drive = courier.mobility;
+            if (!seed) {
+                supplied = 8;
+                return;
+            }
+            join(true);
+            owner.setPos(Vec3.atBottomCenterOf(ground.above().north(2)));
+            var ticket = new CompoundTag();
+            ticket.putString("Design", family.name());
+            var paper = Blueprints.print(owner, ticket, family.title, false);
+            Copperline.child(VillageCommissions.ledger(owner), Blueprints.ISSUED).put(ticket.getUUID("Copy").toString(), ticket);
+            check(Blueprints.place(owner, paper, ground, Direction.SOUTH), "anchor");
+            owner.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Items.PAPER));
+            owner.setItemInHand(InteractionHand.OFF_HAND, new ItemStack(Items.BRICK));
+            c.worker.assignConstruction(owner);
+            check(c.worker.hasPersonalOrder(), "assignment");
+            owner.setPos(Vec3.atBottomCenterOf(p.north(2)));
+            owner.setShiftKeyDown(false);
+            var cell = new ItemStack(EquipmentContent.CELL.get());
+            DriveBattery.receive(cell, 24000);
+            drive.fittings.setStackInSlot(0, cell);
+            check(drive.register(owner, p.south(9), Direction.NORTH), "port");
+            drive.sample(c.bricks);
+            drive.nextMode();
+            c.start(64, 1, 68, 0);
+            LOG.info("K3 geometry spawn={} home={} receiver={} gaps={}", level.getSharedSpawnPos(), p, receiver.getBlockPos(), gaps);
+        }
+
+        void join(boolean seed) throws IOException {
+            var profile = new com.mojang.authlib.GameProfile(ID, NAME);
+            var server = level.getServer();
+            owner = new ServerPlayer(server, level, profile, ClientInformation.createDefault());
+            owner.connection = new ServerGamePacketListenerImpl(server, new Connection(PacketFlow.SERVERBOUND), owner,
+                    CommonListenerCookie.createInitial(profile, false));
+            if (!seed) owner.load(NbtIo.readCompressed(PLAYER, NbtAccounter.unlimitedHeap()));
+            CommissionRewardGameTests.login(owner);
+            level.addNewPlayer(owner);
+            check(level.getPlayerByUUID(ID) == owner, "owner");
+        }
+
+        void lock(boolean set) {
+            var regs = level.registryAccess();
+            var tag = receiver.saveCustomOnly(regs);
+            if (set) new LockCode("K3 key").addToTag(tag);
+            else tag.remove("Lock");
+            receiver.loadCustomOnly(tag, regs);
+            locked = set;
+            check(drive.ports().getFirst().current(level) && drive.allowed(receiver.getBlockPos()) != set, "access");
+            audit(set ? "lock" : "unlock");
+        }
+
+        void view(String mark, boolean choose) {
+            check(owner != null && c.table.canOpen(owner), "no access");
+            var menu = new CoordinatorMenu(9, owner.getInventory(), p, c.table);
+            owner.containerMenu = menu;
+            check(menu.clickMenuButton(owner, CoordinatorMenu.TRIP), "Trip");
+            menu.broadcastChanges();
+            var view = menu.snapshot.getCompound("Trip").copy();
+            long token = view.getLong("Choice");
+            if (token != 0) view.putLong("Choice", 1); // Presence only. Never replay a menu token.
+            LOG.info("K3 view {} {} {}", phase, mark, view);
+            check(!view.contains("Problem") && view.getInt("Target") == 68, "Trip " + view);
+            if (choose) {
+                check(token != 0 && view.getBoolean("Paving") && view.getInt("Pavers") == 4
+                        && view.contains("Send") && view.getLong("Free") == 0 && view.getLong("AtPort") == 0, "offer");
+                menu.apply(owner, new CoordinatorMenu.Edit(9, CoordinatorMenu.Action.SEND_ONCE, token, ItemStack.EMPTY, null, false, 0));
+                check(c.table.coordinator().preference() != null, "choice rejected");
+            }
+            owner.containerMenu = owner.inventoryMenu;
+        }
+
+        CompoundTag mobility() { return courier.saveCustomOnly(level.registryAccess()).getCompound("Mobility"); }
+
+        String identity() {
+            var m = mobility();
+            return level.getGameTime() + "/" + c.worker.workerId() + "/" + producer.workerId() + "/" + courier.workerId()
+                    + "/" + c.order().id() + "/" + m.getUUID("Trip") + "/" + m.getUUID("Mobile") + "/" + m.getUUID("Owner")
+                    + "/" + m.getCompound("Destination") + "/" + m.getCompound("ReturnTo") + "/" + drive.charge();
+        }
+
+        String mask() {
+            String result = "";
+            for (var gap : gaps) {
+                var state = level.getBlockState(gap);
+                check(state.isAir() || state.is(Blocks.STONE_BRICKS), "unexpected paver");
+                result += state.isAir() ? "0" : "1";
+            }
+            return result;
+        }
+
+        void checkPaid() {
+            var m = mobility();
+            check(drive.phase() == GolemMobility.Phase.OUTBOUND && drive.sendingOnce() && drive.cargo().getCount() == 4
+                    && m.getUUID("Owner").equals(ID) && m.contains("ReturnTo") && m.contains("Destination")
+                    && receiver.physicalSupply(c.bricks) == 0 && mask().equals("0000")
+                    && c.table.physicalSupply(c.bricks) == 64 && c.table.coordinator().preference() == null, "paid cut");
+        }
+
+        void audit(String mark) {
+            var home = c.table;
+            var row = c.order();
+            var m = mobility();
+            var load = drive.cargo();
+            int cargo = load.getCount(), du = drive.charge();
+            long plain = home.physicalSupply(c.bricks), stone = home.physicalSupply(c.stone);
+            long free = home.availableSupply(c.bricks), port = receiver.physicalSupply(c.bricks);
+            long pending = producer.pendingUnits(c.bricks);
+            var bits = mask();
+            int laid = bits.replace("0", "").length();
+            var body = m.hasUUID("Mobile") && level.getEntity(m.getUUID("Mobile")) instanceof MobileGolem g ? g : null;
+            if (body != null) {
+                check(drive.owns(body), "foreign body");
+                sawBody = true;
+            }
+            if (drive.away()) {
+                if (paidTrip == null) paidTrip = m.getUUID("Trip");
+                check(drive.sendingOnce() && paidTrip.equals(m.getUUID("Trip")), "second trip");
+            }
+            if (priorCargo > cargo && port == 0) {
+                check(!drive.away() && plain >= 68, "missing return");
+                returned += priorCargo - cargo;
+            }
+            priorCargo = cargo;
+            var chunk = new ChunkPos(p);
+            long key = chunk.toLong();
+            var src = level.getChunkSource();
+            String flags = src.isPositionTicking(key) + "/" + level.isPositionEntityTicking(p) + "/"
+                    + level.areEntitiesLoaded(key) + "/" + level.getForcedChunks().contains(key);
+            String status = drive.phase() + " " + stone + "/" + plain + "/" + home.protectedUnits(c.bricks)
+                    + "/" + free + "/" + pending + "/" + row.pending() + "/" + cargo + "/" + port + "/" + returned
+                    + "/" + bits + " pref=" + (home.coordinator().preference() != null) + " once=" + drive.sendingOnce()
+                    + " batches=" + producer.batches() + " lock=" + locked + " site=" + flags
+                    + " route=" + (body == null ? "-" : body.pathFailures() + ":" + body.pathBlocker()) + " " + drive.status();
+            int tick = level.getServer().getTickCount();
+            if (!mark.isEmpty() || !status.equals(previous) || drive.away() && tick % 20 == 0)
+                LOG.info("K3 {} {} t={} g={} ms={} cutMs={} owner={} du={} body={} {}", phase, mark.isEmpty() ? "post" : mark,
+                        tick, level.getGameTime(), (System.nanoTime() - start) / 1000000,
+                        wall == 0 ? 0 : System.currentTimeMillis() - wall,
+                        owner == null ? "absent" : owner.position().distanceTo(Vec3.atBottomCenterOf(p)), du,
+                        body == null ? "-" : body.tripTicks() + "@" + body.blockPosition().toShortString(), status);
+            previous = status;
+            check(level.getPlayerByUUID(ID) == owner && !drive.enabled() && drive.ports().getFirst().current(level)
+                    && !level.getForcedChunks().contains(key) && row.keepStock() && row.quantity() == 68
+                    && home.protectedUnits(c.bricks) == 64 && plain >= 64 && plain == free + 64
+                    && home.countItem(Items.STONE_BRICKS) == plain && receiver.countItem(Items.STONE_BRICKS) == port
+                    && (load.isEmpty() || ItemStack.matches(load, c.bricks.copyWithCount(4)))
+                    && (port == 0 || port == 4) && returned + port <= 4
+                    && c.worker.builder.load().isEmpty() && c.worker.pendingUnits(c.bricks) == 0
+                    && stone + plain + pending + cargo + port + laid == 64 + supplied
+                    && (paidTrip == null || home.coordinator().preference() == null)
+                    && (owner != null || laid == 0 && port == 0)
+                    && level.getEntitiesOfClass(ItemEntity.class, new AABB(p).inflate(12),
+                        e -> e.getItem().is(Items.STONE_BRICKS) || e.getItem().is(Items.STONE)).isEmpty(), status);
+            if (pending == 4 && row.pending() == 4) sawPending = true;
+        }
+
+        void advance(int tick, boolean seed) throws IOException {
+            audit("");
+            if (seed) {
+                if (tick == 40) {
+                    view("opening", true);
+                    view("chosen", false);
+                    c.put(c.stone, 8);
+                    supplied = 8;
+                    audit("supply");
+                }
+                if (!drive.away()) return;
+                checkPaid();
+                check(sawPending && sawBody, "missing debit or courier");
+                audit("departure");
+                view("departure", false);
+                NbtIo.writeCompressed(owner.saveWithoutId(new CompoundTag()), PLAYER);
+                level.removePlayerImmediately(owner, Entity.RemovalReason.DISCARDED);
+                owner = null;
+                wall = System.currentTimeMillis();
+                audit("logout");
+                Files.writeString(CUT, wall + "\n" + identity() + "\n", StandardOpenOption.CREATE_NEW);
+                finish();
+                return;
+            }
+            if (locked && !drive.away()) lock(false);
+            if (owner == null || drive.away() || !mask().equals("1111")) return;
+            check(sawBody && !drive.sendingOnce() && drive.cargo().isEmpty() && c.table.coordinator().preference() == null
+                    && c.table.physicalSupply(c.stone) == 0 && c.paid() == 0 && c.order().pending() == 0
+                    && producer.batches() == 2 && returned + receiver.physicalSupply(c.bricks) == 4
+                    && c.table.physicalSupply(c.bricks) == 64 + returned, "unsettled");
+            stable++;
+            if (stable == 1 || stable == 101) {
+                String mark = stable == 1 ? "settled" : "idle";
+                audit(mark);
+                view(mark, false);
+            }
+            if (stable == 101) finish();
+        }
+
+        void finish() throws IOException {
+            Files.writeString(STEP, "done\n", StandardOpenOption.TRUNCATE_EXISTING);
+            LOG.info("K3 PASS {}", phase);
+            stopped = true;
+            level.getServer().halt(false);
+        }
+    }
+}
