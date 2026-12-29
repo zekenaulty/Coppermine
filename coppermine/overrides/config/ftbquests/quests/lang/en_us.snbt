@@ -1986,23 +1986,59 @@
   "chapter.37614413C1700DDD.chapter_subtitle": [
     "Meet residents, build to their plans, and earn a place in the village."
   ],
+  "quest.56068FAD0637D1DD.title": "Milling house",
+  "quest.56068FAD0637D1DD.quest_desc": [
+    "{\"text\": \"\", \"extra\": [{\"text\": \"Do: \", \"color\": \"aqua\", \"bold\": true}, {\"text\": \"Build the milling house and have a resident inspect it.\"}]}",
+    "{\"text\": \"\", \"extra\": [{\"text\": \"Why: \", \"color\": \"dark_aqua\", \"bold\": true}, {\"text\": \"Grind wheat into flour or gravel into iron fines.\"}]}",
+    "",
+    "",
+    "Take this job at the board. Aim at the front left corner. Build the four-by-four shelter inside the blue line. Leave room for the violet nine-by-nine lot, two blocks left of the corner and six right. Only the shelter needs building today.",
+    "Leave the top open. Mount a Millstone one block above the floor, then attach the Hand Crank to its underside. The gap at the front lets you reach the handle.",
+    "Drop wheat into the top and hold use on the crank. Use the mill with an empty hand to collect the flour. Next, try gravel for the first assay.",
+    "Return to your contact for inspection. You can run the machine again whenever you need it."
+  ],
+  "task.03B09E56B8E7A45F.title": "Build the milling house and have a resident inspect it",
+  "quest.77F5CDD4284B28C0.title": "Pressing house",
+  "quest.77F5CDD4284B28C0.quest_desc": [
+    "{\"text\": \"\", \"extra\": [{\"text\": \"Do: \", \"color\": \"aqua\", \"bold\": true}, {\"text\": \"Build the pressing house and have a resident inspect it.\"}]}",
+    "{\"text\": \"\", \"extra\": [{\"text\": \"Why: \", \"color\": \"dark_aqua\", \"bold\": true}, {\"text\": \"Turn a copper ingot into a sheet with a hand crank.\"}]}",
+    "",
+    "",
+    "Take this job at the board. Aim at the front left corner. Build the four-by-four shelter inside the blue line. Leave room for the violet nine-by-nine lot, two blocks left of the corner and six right. Only the shelter needs building today.",
+    "Put a Depot on the floor and mount a Mechanical Press two blocks above it. Leave one empty block between them. The shaft runs across the doorway. Mount the Hand Crank on the right end as you face in.",
+    "Place a copper ingot on the Depot. Hold use on the crank until the head comes down, then collect the sheet. A steady drive later leaves both hands free.",
+    "Return to your contact for inspection. You can run the machine again whenever you need it."
+  ],
+  "task.0296DF9C9CE6AE0E.title": "Build the pressing house and have a resident inspect it",
+  "quest.1E5EA7CDA4562706.title": "Mixing house",
+  "quest.1E5EA7CDA4562706.quest_desc": [
+    "{\"text\": \"\", \"extra\": [{\"text\": \"Do: \", \"color\": \"aqua\", \"bold\": true}, {\"text\": \"Build the mixing house and have a resident inspect it.\"}]}",
+    "{\"text\": \"\", \"extra\": [{\"text\": \"Why: \", \"color\": \"dark_aqua\", \"bold\": true}, {\"text\": \"Make two dirt from sand, gravel and a clay ball.\"}]}",
+    "",
+    "",
+    "Take this job at the board. Aim at the front left corner. Build the four-by-four shelter inside the blue line. Leave room for the violet nine-by-nine lot, two blocks left of the corner and six right. Only the shelter needs building today.",
+    "Leave one empty block between a Basin and the Mechanical Mixer above it. Fit a small Cogwheel on the right beside the mixer. Its axle runs up and down. Attach the Hand Crank underneath the cog.",
+    "Drop one sand, one gravel and one clay ball into the basin. Hold use on the crank to turn the mixer. Collect two dirt for the next planting bed.",
+    "Return to your contact for inspection. You can run the machine again whenever you need it."
+  ],
+  "task.72D4AAA736EEB97F.title": "Build the mixing house and have a resident inspect it",
   "quest.3A61DACE27ACD560.title": "An invitation to build",
   "quest.3A61DACE27ACD560.quest_desc": [
-    "{\"text\": \"\", \"extra\": [{\"text\": \"Do: \", \"color\": \"aqua\", \"bold\": true}, {\"text\": \"Ask a villager by a meeting bell for work, then tick this card.\"}]}",
+    "{\"text\": \"\", \"extra\": [{\"text\": \"Do: \", \"color\": \"aqua\", \"bold\": true}, {\"text\": \"Check a noticeboard or ask a villager by a meeting bell for work, then tick this card.\"}]}",
     "{\"text\": \"\", \"extra\": [{\"text\": \"Why: \", \"color\": \"dark_aqua\", \"bold\": true}, {\"text\": \"Village jobs pay supplies and build your standing there.\"}]}",
     "",
     "",
     "Crouch-use an adult villager near a meeting bell to see their offers, or read the Village Noticeboard. Choosing a job gives you its blueprint. Keep one inventory slot free.",
     "Face into the plot and aim the blueprint at the ground. Use it on the corner when the preview fits. Return to the village for inspection and payment."
   ],
-  "task.40CCEE84CEE938D7.title": "Ask a villager by a meeting bell for work, then tick this card",
+  "task.40CCEE84CEE938D7.title": "Check a noticeboard or ask a villager by a meeting bell for work, then tick this card",
   "quest.62CF0F75203B8376.title": "The village noticeboard",
   "quest.62CF0F75203B8376.quest_desc": [
     "{\"text\": \"\", \"extra\": [{\"text\": \"Do: \", \"color\": \"aqua\", \"bold\": true}, {\"text\": \"Read a Village Noticeboard near a meeting bell.\"}]}",
     "{\"text\": \"\", \"extra\": [{\"text\": \"Why: \", \"color\": \"dark_aqua\", \"bold\": true}, {\"text\": \"One board lists every job, what it pays and what still locks it.\"}]}",
     "",
     "",
-    "Craft a Village Noticeboard from three paper, three planks and two sticks. Place it within 40 blocks of a village's meeting bell and use it to read every job the village offers: who asks for it, what it pays and what still locks it.",
+    "Look for a board at your Sky or Ocean home. In Stone and the Wilds, visit a village square. If you need a board, make one with three paper, three planks and two sticks. Place it within 40 blocks of the meeting bell.",
     "Accept a notice for a ready-to-use blueprint. Aim at the corner block and face into the plot. Blue shows what to add, gold what to replace and red what to clear. The block you click sets the ground level.",
     "Use the blueprint, then switch to your tools. To move an unfinished plan, crouch and use an empty hand within two blocks of the corner, or choose Recover at the board. Your blocks stay put.",
     "Return to your contact for inspection. A paid job teaches you the design. At a Schematic Table, choose Blueprints to print a personal copy with one paper and one ink sac. Personal builds pay no rewards."
