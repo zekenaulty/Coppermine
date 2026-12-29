@@ -193,15 +193,15 @@ These 162 cards guide or record progress. Some activities pay the player directl
 - Beyond the Last Address: Fuel for a bearing
 - Beyond the Last Address: Beyond the first island
 - Beyond the Last Address: Leave a way to repeat it
+- The Village Works: Milling house
+- The Village Works: Pressing house
+- The Village Works: Mixing house
 - The Village Works: An invitation to build
 - The Village Works: The village noticeboard
 - The Village Works: Footpath lanterns
 - The Village Works: Meeting canopy
 - The Village Works: Village growing beds
 - The Village Works: Public receiving depot
-- The Village Works: Milling house
-- The Village Works: Pressing house
-- The Village Works: Mixing house
 - The Village on the Clock: A mill on the village payroll
 - The Village on the Clock: A pair of working rolls
 - The Village on the Clock: Clean iron by the barrel

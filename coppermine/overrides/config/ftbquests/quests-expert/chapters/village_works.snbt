@@ -8,6 +8,72 @@
   },
   "quests": [
     {
+      "id": "56068FAD0637D1DD",
+      "x": -2,
+      "y": -2,
+      "icon": {
+        "id": "create:millstone",
+        "count": 1
+      },
+      "dependencies": [
+        "3A61DACE27ACD560"
+      ],
+      "hide_until_deps_complete": true,
+      "hide_details_until_startable": true,
+      "optional": true,
+      "tasks": [
+        {
+          "id": "03B09E56B8E7A45F",
+          "type": "advancement",
+          "advancement": "coppermine:village/mill_house"
+        }
+      ]
+    },
+    {
+      "id": "77F5CDD4284B28C0",
+      "x": 0,
+      "y": -2,
+      "icon": {
+        "id": "create:mechanical_press",
+        "count": 1
+      },
+      "dependencies": [
+        "3A61DACE27ACD560"
+      ],
+      "hide_until_deps_complete": true,
+      "hide_details_until_startable": true,
+      "optional": true,
+      "tasks": [
+        {
+          "id": "0296DF9C9CE6AE0E",
+          "type": "advancement",
+          "advancement": "coppermine:village/press_house"
+        }
+      ]
+    },
+    {
+      "id": "1E5EA7CDA4562706",
+      "x": 2,
+      "y": -2,
+      "icon": {
+        "id": "create:mechanical_mixer",
+        "count": 1
+      },
+      "dependencies": [
+        "3A61DACE27ACD560"
+      ],
+      "hide_until_deps_complete": true,
+      "hide_details_until_startable": true,
+      "optional": true,
+      "tasks": [
+        {
+          "id": "72D4AAA736EEB97F",
+          "type": "advancement",
+          "advancement": "coppermine:village/mix_house"
+        }
+      ]
+    },
+    {
       "id": "3A61DACE27ACD560",
       "x": 0,
       "y": 0,
@@ -125,72 +191,6 @@
           "id": "37C9EFEEADE825BA",
           "type": "advancement",
           "advancement": "coppermine:village/depot"
-        }
-      ]
-    },
-    {
-      "id": "56068FAD0637D1DD",
-      "x": -2,
-      "y": 4,
-      "icon": {
-        "id": "create:millstone",
-        "count": 1
-      },
-      "dependencies": [
-        "3A61DACE27ACD560"
-      ],
-      "hide_until_deps_complete": true,
-      "hide_details_until_startable": true,
-      "optional": true,
-      "tasks": [
-        {
-          "id": "03B09E56B8E7A45F",
-          "type": "advancement",
-          "advancement": "coppermine:village/mill_house"
-        }
-      ]
-    },
-    {
-      "id": "77F5CDD4284B28C0",
-      "x": 0,
-      "y": 4,
-      "icon": {
-        "id": "create:mechanical_press",
-        "count": 1
-      },
-      "dependencies": [
-        "3A61DACE27ACD560"
-      ],
-      "hide_until_deps_complete": true,
-      "hide_details_until_startable": true,
-      "optional": true,
-      "tasks": [
-        {
-          "id": "0296DF9C9CE6AE0E",
-          "type": "advancement",
-          "advancement": "coppermine:village/press_house"
-        }
-      ]
-    },
-    {
-      "id": "1E5EA7CDA4562706",
-      "x": 2,
-      "y": 4,
-      "icon": {
-        "id": "create:mechanical_mixer",
-        "count": 1
-      },
-      "dependencies": [
-        "3A61DACE27ACD560"
-      ],
-      "hide_until_deps_complete": true,
-      "hide_details_until_startable": true,
-      "optional": true,
-      "tasks": [
-        {
-          "id": "72D4AAA736EEB97F",
-          "type": "advancement",
-          "advancement": "coppermine:village/mix_house"
         }
       ]
     }

@@ -15,7 +15,7 @@ public record WorkshopLot(BlockPos ground, Direction forward, int height) {
     private static final String ID = "BuildingId";
 
     static WorkshopLot of(VillageBlueprint plan, BlockPos ground, Direction forward) {
-        return plan == null || !plan.workshop() ? null : new WorkshopLot(ground, forward, plan == VillageBlueprint.MILL_HOUSE ? 16 : 6);
+        return plan == null || !plan.workshop() ? null : new WorkshopLot(ground, forward, plan == VillageBlueprint.MILL_HOUSE ? 16 : 9);
     }
 
     static VillageBlueprint family(CompoundTag ticket) {

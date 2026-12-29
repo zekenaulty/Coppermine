@@ -414,11 +414,23 @@ public final class VillageBoardGameTests {
                 var lot = WorkshopLot.of(plan, ground, facing);
                 var area = lot.bounds();
                 helper.assertTrue(area.getXSpan() == 9 && area.getZSpan() == 9
-                    && area.getYSpan() == (plan == VillageBlueprint.MILL_HOUSE ? 16 : 6)
+                    && area.getYSpan() == (plan == VillageBlueprint.MILL_HOUSE ? 16 : 9)
                     && area.isInside(lot.local(-2, 0, 0)) && area.isInside(lot.local(6, lot.height() - 1, 8))
                     && !area.isInside(lot.local(7, 0, 0)) && !area.isInside(lot.local(0, 0, 9))
                     && VillageSchematics.at(lot.industrialOrigin(), new BlockPos(4, 0, 0), VillageSchematics.rotation(facing))
                         .equals(lot.local(2, 0, 0)), "reservation or street entrance drifted for " + plan);
+                var targets = switch (plan) {
+                    case MILL_HOUSE -> java.util.List.of("ore_mill", "wash_mill", "ore_crusher", "wash_crusher");
+                    case PRESS_HOUSE -> java.util.List.of("press_shed");
+                    case MIX_HOUSE -> java.util.List.of("mixer_shed");
+                    default -> throw new AssertionError(plan);
+                };
+                for (String target : targets) {
+                    var size = VillageSchematics.get(target).size();
+                    var far = VillageSchematics.at(lot.industrialOrigin(), size.offset(-1, -1, -1), VillageSchematics.rotation(facing));
+                    helper.assertTrue(area.isInside(lot.industrialOrigin()) && area.isInside(far)
+                        && size.getX() / 2 == 4, target + " no longer fits the starter lot or entrance on " + facing);
+                }
                 for (int i = 0; i < cells.size(); i++) {
                     var cell = cells.get(i);
                     var state = cell.sample(false);

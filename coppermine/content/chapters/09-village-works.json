@@ -163,7 +163,7 @@
       "title": "Milling house",
       "icon": "create:millstone",
       "x": -2,
-      "y": 4,
+      "y": -2,
       "optional": true,
       "requires": [
         "village_works.letter"
@@ -194,7 +194,7 @@
       "title": "Pressing house",
       "icon": "create:mechanical_press",
       "x": 0,
-      "y": 4,
+      "y": -2,
       "optional": true,
       "requires": [
         "village_works.letter"
@@ -225,7 +225,7 @@
       "title": "Mixing house",
       "icon": "create:mechanical_mixer",
       "x": 2,
-      "y": 4,
+      "y": -2,
       "optional": true,
       "requires": [
         "village_works.letter"

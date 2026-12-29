@@ -29,6 +29,17 @@ Accepted each job on Ocean's board. Used its blueprint on the ground, staged the
 
 Following [#784](https://github.com/zekenaulty/Coppermine/issues/784), the [final lots](../../village-works.md#the-first-three-workshops) center the entrance and allow 16 layers for the mill. The starter structures and drives are unchanged. The `starter_workshops` GameTests cover all four orientations, paid inspection, two personal copies nine blocks apart, recovery, a save round trip and the fit of each authored mill and crusher layout. The branch independence check changes a detached record only. There is no playable upgrade action yet.
 
+In a second test on `617d69d9` (JAR SHA-256 `52b468a29105c59d8e03b081e361cf57e2958f3fd76547665a0be66dc03433a0`), the Stone [Milling house notice](mill-stone.png) supplied the [first plan](mill-anchored.png). Commands staged a test floor, materials and construction above the village. A visit to the requester paid 448 XP, 320 Mining marks, 75 reputation and 30 trust. The [Schematic Table](mill-printed.png) printed a personal copy. With eight blocks between anchors, the game [rejected the overlapping lot](mill-overlap.png). One step farther, [the same sheet anchored](both-preview.png) with its own violet 9×9×16 outline beside the first mill.
+
+After saving and reopening, [both mills](pair-reloaded.png) remained and the [board](pair-board.png) showed a single completed commission. The saved village had 75 XP and one paid plot, with two distinct manual stage 1 records in the dimension ledger. Both faced south, spanned Y 86–101 and Z 13–21, and belonged to the same village.
+
+| Copy | ID prefix | Ground | Reserved X | Entrance | Hand drive |
+| --- | --- | --- | --- | --- | --- |
+| Commission | `a756e3f3` | 151, 86, 13 | 145–153 | 149, 86, 13 | 150, 87, 15 |
+| Reprint | `0027a989` | 160, 86, 13 | 154–162 | 158, 86, 13 | 159, 87, 15 |
+
+This trial covers mills. The subsequent change from six to nine layers for press and mixer lots follows the declared dimensions of the two crew sheds. GameTests check all six target envelopes and street alignment in each direction.
+
 ## An existing specialist design
 
 In Stone, the Line Fitter's [Cobble feed ore mill](ore-full.png) used the same physical projection at 157, 63, 4. Crouch-use with an empty hand [returned the sheet](ore-recovered.png). [The board still showed the accepted contract](ore-status.png). Set aside canceled it. This trial did not attempt industrial payout.
