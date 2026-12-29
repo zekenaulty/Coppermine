@@ -182,6 +182,7 @@ final class WorkshopInstructions {
             add(out, "Empty the Basin. For 2 Dirt, use 1 Sand, 1 Gravel and 1 Clay Ball.");
             add(out, "For 2 Brass Ingots, use 1 Copper Ingot and 1 Zinc Ingot.");
             add(out, "Brass needs Kindled heat under the Basin. Use a Solar Heat Receiver, Solar Hearth or fueled Blaze Burner. Never use open fire.");
+            add(out, "For a burner, leave a two-block-high path below it. Stand upright to feed the blaze.");
             return true;
         }
         return false;
@@ -269,7 +270,7 @@ final class WorkshopInstructions {
             add(out, "From the door, put a Tree Pot right of the Gardener. Add dirt and water.");
         test(out);
         if (family != VillageBlueprint.SAWMILL || top)
-            add(out, "Drag JEI targets to the order slot. Supply and collect at the table drawer.");
+            add(out, "Drag a JEI item to the golem's target square. Supply and collect at the table drawer.");
         switch (family) {
             case PRESS_HOUSE -> {
                 if (top) {
@@ -281,12 +282,12 @@ final class WorkshopInstructions {
             case MIX_HOUSE -> {
                 if (top) {
                     add(out, "Leave the Press idle. Remove spare sheets and whisks. Stock 5 Iron Ingots and 2 Andesite Alloy.");
-                    add(out, "Order 1 Whisk from the Mixer Golem. Pick crafting. The Press supplies five sheets.");
+                    add(out, "Set the Mixer Golem to Whisk. Choose Order, Craft, 1, then Apply. The Press supplies five sheets.");
                 } else add(out, "Order Dirt from the Mixer Golem. Supply 1 Sand, 1 Gravel and 1 Clay Ball.");
             }
             case SAWMILL -> {
                 if (!top) add(out, "Plant an Oak Sapling. Watch the Gardener harvest logs into the table drawer.");
-                else add(out, "Grow another oak harvest. Order Oak Planks in Crafting mode. Choose Continuous for repeat batches.");
+                else add(out, "Grow another oak harvest. Set the Artisan to Oak Planks. Choose Order, Continuous, then Apply for repeat batches.");
                 add(out, "Bone meal speeds growth. Emptying the tray alone won't count as a harvest.");
             }
             default -> throw new IllegalArgumentException("Not a staffed workshop");

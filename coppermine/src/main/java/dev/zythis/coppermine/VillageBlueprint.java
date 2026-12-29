@@ -131,7 +131,7 @@ enum VillageBlueprint {
     static String material(char symbol, boolean hot) {
         return switch (symbol) {
             case 'A' -> "clear two-way passage";
-            case 'F' -> "full planks or masonry";
+            case 'F' -> "floor, e.g. planks, cobblestone or stone bricks";
             case 'P' -> "fence or wall post";
             case 'L' -> "lantern or soul lantern";
             case 'R' -> "roof plank, slab, or stair";
@@ -250,6 +250,7 @@ enum VillageBlueprint {
                 .append(String.join(" / ", layers.get(y)));
         var symbols = new java.util.TreeSet<Character>();
         for (var layer : layers) for (var row : layer) for (char c : row.toCharArray()) if (c != '.') symbols.add(c);
+        if (this == MILL_HOUSE) result.append("\nUse cobblestone for the floor. Save one fired stone for the Millstone.");
         for (char c : symbols) result.append("\n").append(c).append(" ").append(material(c, hot));
         return result.toString();
     }
