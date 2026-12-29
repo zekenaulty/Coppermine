@@ -1932,8 +1932,9 @@ def layered(resource, image, spec, library, sources, size, variants, cache, laye
                              method=spec["method"], **options)
 
 
-# Faces the game keeps still, made to glow from their painted stills (guides.glow_frames; pack --glow-addon writes them
-# as a trial add-on, #504). Nothing is painted or taken from another pack; the .mcmeta is our own. Trial 3 (owner,
+# Faces the game keeps still, made to glow from their painted stills (guides.glow_frames; pack builds them into
+# the main pack, --glow-addon retains the historical comparison route, #504). Nothing is painted or taken from
+# another pack; the animation timeline is our own. Trial 3 (owner,
 # Dec 25):
 # - Glowstone keeps trial 2's rolling band of its own light (white-gold crests, deep amber between), sped to 0.75 of
 #   its loop: 72 frames of 2 ticks, 7.2 s.
@@ -2632,9 +2633,43 @@ def still_edition(resource, record, path, library, sources, size, variants, quil
     return image
 
 
+def procedural_frames(still, resource, spec):
+    """Build our own motion from the final painted still; Trial 4 is the 64px reference."""
+    if still.width != still.height:
+        raise ValueError(f"Expected a square still for procedural animation of {resource}")
+    options = {k: v for k, v in spec.items() if k not in ("frametime", "sway")}
+    if "min_group" in options:
+        # The reference threshold counts 64px texels, not blocks. At 16px a soul pit
+        # would otherwise be smaller than the cutoff and remain completely static.
+        options["min_group"] = max(1, round(options["min_group"] * (still.width / 64) ** 2))
+    make = guides.sway_frames if spec.get("sway") else guides.glow_frames
+    frames = make(still, resource, **options)
+    if len(frames) != spec["frames"] or any(frame.size != still.size for frame in frames):
+        raise ValueError(f"Unexpected procedural frames for {resource}")
+    alpha = still.convert("RGBA").getchannel("A").tobytes()
+    if any(frame.convert("RGBA").getchannel("A").tobytes() != alpha for frame in frames):
+        raise ValueError(f"Unexpected alpha change in procedural frames for {resource}")
+    return frames
+
+
+def write_procedural_strip(target, still, resource, spec, source_meta=None):
+    """Keep the game's non-animation metadata; own only the new animation timeline."""
+    metadata = json.loads(source_meta) if source_meta is not None else {}
+    if "animation" in metadata:
+        raise ValueError(f"Refusing to replace native animation of {resource}")
+    frames = procedural_frames(still, resource, spec)
+    width, height = still.size
+    strip = Image.new("RGBA", (width, height * len(frames)))
+    for n, frame in enumerate(frames):
+        strip.paste(frame, (0, n * height))
+    metadata["animation"] = {"frametime": spec.get("frametime", 3), "interpolate": True}
+    target.parent.mkdir(parents=True, exist_ok=True)
+    strip.save(target)
+    target.with_suffix(".png.mcmeta").write_text(json.dumps(metadata, indent=2), encoding="utf-8")
+
+
 def write_glow(out, size, library, sources, variants):
-    """The glow trial's textures (GLOW): each still's edition made to glow (guides.glow_frames), stacked as a strip,
-    with an .mcmeta of our own (the game keeps these faces still, so it has none to copy). Returns the count."""
+    """Reproduce the historic glow trial as a standalone comparison pack. Normal packs use the final stills."""
     written, cache = 0, {}
     for resource, spec in GLOW.items():
         path = library.master_path(resource)
@@ -2642,17 +2677,9 @@ def write_glow(out, size, library, sources, variants):
             continue
         record = json.loads(path.with_suffix(".json").read_text(encoding="utf-8"))
         still = still_edition(resource, record, path, library, sources, size, variants, cache=cache)
-        make = guides.sway_frames if spec.get("sway") else guides.glow_frames
-        frames = make(still, resource, **{k: v for k, v in spec.items() if k not in ("frametime", "sway")})
-        width, height = still.size
-        strip = Image.new("RGBA", (width, height * len(frames)))
-        for n, frame in enumerate(frames):
-            strip.paste(frame, (0, n * height))
-        target = out / Sources.entry(resource)
-        target.parent.mkdir(parents=True, exist_ok=True)
-        strip.save(target)
-        meta = {"animation": {"frametime": spec.get("frametime", 3), "interpolate": True}}
-        (out / (Sources.entry(resource) + ".mcmeta")).write_text(json.dumps(meta, indent=2), encoding="utf-8")
+        source_meta = (sources.read(resource, ".mcmeta")
+                       if Sources.entry(resource, suffix=".png.mcmeta") in sources.index else None)
+        write_procedural_strip(out / Sources.entry(resource), still, resource, spec, source_meta)
         written += 1
     return written
 
@@ -2696,6 +2723,7 @@ def pack(args):
     if args.only:  # a changed base changes every face layered on it
         args.only = sorted(layer_dependents(args.only, layers))
     native = {}
+    procedural = set()
     for record, path in masters(library, args.only):
         resource = record["resource"]
         if record["kind"] == approved_items.KIND:
@@ -2728,6 +2756,8 @@ def pack(args):
         target.parent.mkdir(parents=True, exist_ok=True)
         image.save(target)
         copy_meta(resource, sources, out)
+        if resource in GLOW:
+            procedural.add(resource)
         written += 1
     recolored_path, derived_path = library.root / "recolored.json", library.root / "derived.json"
     recolored = json.loads(recolored_path.read_text(encoding="utf-8")) if recolored_path.is_file() else {}
@@ -3027,6 +3057,18 @@ def pack(args):
         target = out / Sources.entry(resource)
         target.parent.mkdir(parents=True, exist_ok=True)
         target.write_bytes(data)
+    # Static consumers and cleanup need the normal one-frame texture. Animate only the
+    # intended stills actually produced by this build, at the very end (including --only).
+    # Never use leftover files in a reused output folder as animation input.
+    for resource in sorted(procedural):
+        target = out / Sources.entry(resource)
+        with Image.open(target) as still:
+            still.load()
+        source_meta = (sources.read(resource, ".mcmeta")
+                       if Sources.entry(resource, suffix=".png.mcmeta") in sources.index else None)
+        write_procedural_strip(target, still, resource, GLOW[resource], source_meta)
+    if procedural:
+        print(f"procedural motion: {len(procedural)} painted stills animated")
     if getattr(args, "zip", None):
         print(f"zipped {zip_pack(out, args.zip)}")
     return 0
