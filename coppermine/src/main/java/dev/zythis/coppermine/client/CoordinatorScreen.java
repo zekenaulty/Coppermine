@@ -365,7 +365,7 @@ public final class CoordinatorScreen extends StationInventoryScreen<CoordinatorM
             "Short " + d.getLong("Need") + " · " + d.getString("Reason"),
             d.contains("Path") ? path : d.getString("Status"),
             d.contains("Port") ? port : "Check Crew for worker details",
-            d.contains("Path") ? next + " · " + d.getInt("Batch") + " in quote" : "One local order only"
+            d.contains("Path") ? next + " · " + d.getInt("Batch") + " of 4 covered" : "One local order only"
         };
         for (int i = 0; i < rows.length; i++) {
             int at = 67 + i * 12;
@@ -375,17 +375,17 @@ public final class CoordinatorScreen extends StationInventoryScreen<CoordinatorM
                 case 0 -> rows[i] + ". On hand includes protected stock and " + d.getLong("Other")
                         + " with other components. The target counts all variants.";
                 case 1 -> rows[i] + ". Reserve floor " + d.getInt("Floor")
-                        + ". Free is matching stock above it. Paid is pending by type, never free before arrival.";
+                        + ". Free is matching stock above it. Paid is pending by type across workers. It belongs to no particular destination.";
                 case 2 -> rows[i] + ". " + d.getString("Status") + ". Short excludes paid stock.";
-                case 3 -> rows[i] + ". A builder needs you within 128 blocks. Placed blocks and inspection are separate.";
-                case 4 -> rows[i] + ". Port stock is what is there now. Deliver repeats while enabled and can take up to 16.";
+                case 3 -> rows[i] + " " + d.getString("Where") + ". A builder needs you within 128 blocks. Placed blocks and inspection are separate.";
+                case 4 -> rows[i] + " " + d.getString("Receiver") + ". Port stock is what is there now. Deliver repeats while enabled and can take up to 16.";
                 default -> rows[i] + ". Only the next four plain bricks are compared. No holds. Existing cargo stays with its worker.";
             };
         }
         if (d.contains("Pave")) {
             var choice = d.getCompound(paving ? "Pave" : "Send");
-            line(g, "Expected · path " + choice.getLong("Path") + "    port " + choice.getLong("Port"), 8, 162, 195, StationUi.INK);
-            String action = paving ? "Deliver off · paper + brick offhand" : "Stop builder with paper · Deliver on";
+            line(g, "If 4 free · path " + choice.getLong("Path") + "    port " + choice.getLong("Port"), 8, 162, 195, StationUi.INK);
+            String action = paving ? "Deliver off · paper + brick offhand" : "Stop builder · turn Deliver on";
             line(g, action, 8, 173, 195, StationUi.MUTED);
             if (x >= 6 && x < 206 && y >= 143 && y < 184)
                 tripTip = (paving ? "Switch Deliver off before pickup. Assign an idle Artisan with plain paper and a clay brick in your offhand."

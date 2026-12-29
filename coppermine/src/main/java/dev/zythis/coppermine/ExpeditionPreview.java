@@ -82,9 +82,11 @@ final class ExpeditionPreview {
         long after = Math.max(0L, exact + batch - table.protectedUnits(sample));
         int pieces = (int) Math.min(4, after);
         data.putInt("Batch", pieces);
-        if (path.site() != null && port.site() != null) {
-            data.put("Pave", compare(path, port, pieces, true));
-            data.put("Send", compare(path, port, pieces, false));
+        data.putString("Where", path.site() == null ? "" : path.site().ground().toShortString());
+        data.putString("Receiver", port.site() == null ? "" : port.site().ground().toShortString());
+        if (path.site() != null && port.site() != null && !path.site().equals(port.site())) {
+            data.put("Pave", compare(path, port, 4, true));
+            data.put("Send", compare(path, port, 4, false));
         }
         return data;
     }
@@ -94,6 +96,10 @@ final class ExpeditionPreview {
         if (order.pending() > 0) {
             data.putString("Reason", "Paid · if plain stock arrives");
             return Math.min(4, order.pending());
+        }
+        if (table.availableSupply(order.target()) >= 4) {
+            data.putString("Reason", "Ready · four plain bricks free");
+            return 0;
         }
         if (order.paused()) data.putString("Reason", "Paused · resume in Orders");
         else if (deficit == 0) data.putString("Reason", order.stock() > table.physicalSupply(order.target())
@@ -105,7 +111,8 @@ final class ExpeditionPreview {
                     || recipe.outputs().size() != 1 || !ItemStack.matches(recipe.outputs().getFirst(), new ItemStack(STONE_BRICKS, 4))) {
                 data.putString("Reason", "Select the four-stone craft");
             } else if (!table.coordinator().canStart(table, order, crew)) {
-                data.putString("Reason", "Check producer · " + order.status());
+                boolean building = crew.stream().anyMatch(w -> w instanceof ArtisanGolemEntity a && a.buildOrder() != null);
+                data.putString("Reason", building ? "Add a producer or pause this order" : "Check producer · " + order.status());
             } else {
                 long stone = table.availableSupply(new ItemStack(STONE));
                 if (stone >= 4) {
@@ -122,7 +129,8 @@ final class ExpeditionPreview {
     static CompoundTag compare(Destination path, Destination port, int pieces, boolean pave) {
         var needs = pave ? List.of(path.assignment(), port.assignment()) : List.of(port.assignment(), path.assignment());
         var plan = ConstructionSupply.quote(needs, Map.of(STONE_BRICKS, (long) pieces), Map.of(),
-                new ConstructionSupply.Fuel(net.minecraft.world.item.Items.COAL, 0, 0));
+                // No route and no fuel in this pool. Fuel requires a positive per-item burn time even when empty.
+                new ConstructionSupply.Fuel(net.minecraft.world.item.Items.COAL, 1, 0));
         var result = new CompoundTag();
         result.putLong("Path", plan.ready().getOrDefault(new ConstructionSupply.Order(path.site(), STONE_BRICKS), 0L));
         result.putLong("Port", plan.ready().getOrDefault(new ConstructionSupply.Order(port.site(), STONE_BRICKS), 0L));
