@@ -25,7 +25,8 @@ import production_benchmark as benchmark
 # #784 adds eleven blast heat and recovery cases plus one isolated fire spread check.
 # #784 adds six sawmill supply and order checks.
 # #784 adds nine wash-house supply, recovery and outlet checks.
-MIN_REQUIRED = 2261
+# #784 adds seven assisted construction and independent workshop checks.
+MIN_REQUIRED = 2268
 BATCHES = json.loads((Path(__file__).parent / "fixtures/gametest_batches.json").read_text(encoding="utf-8"))
 BATCH = re.compile(r"Running test batch '([^']+)' \((\d+) tests\)\.\.\.")
 MARKERS = (
