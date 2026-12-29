@@ -55,7 +55,8 @@ public final class WorldEditShapeCommands {
     }
 
     public static LiteralArgumentBuilder<CommandSourceStack> register(LiteralArgumentBuilder<CommandSourceStack> root) {
-        LiteralArgumentBuilder<CommandSourceStack> shape = Commands.literal("shape");
+        LiteralArgumentBuilder<CommandSourceStack> shape = Commands.literal("shape")
+                .executes(c -> WorldEditHelpCommands.showTopic(c.getSource(), "shapes"));
         shape.then(buildSphere());
         shape.then(buildEllipsoid());
         shape.then(buildColumnShape("cyl", WorldEditShapeCommands::cylinder));

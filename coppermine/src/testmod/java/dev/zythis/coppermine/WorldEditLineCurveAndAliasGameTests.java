@@ -69,6 +69,15 @@ public class WorldEditLineCurveAndAliasGameTests {
         return p.server.getCommands().getDispatcher().execute(command, p.createCommandSourceStack().withPermission(0));
     }
 
+    private static void checkSuggestions(GameTestHelper h, ServerPlayer player, String input, String... expected) {
+        var dispatcher = player.server.getCommands().getDispatcher();
+        var parsed = dispatcher.parse(input, player.createCommandSourceStack().withPermission(0));
+        var suggestions = dispatcher.getCompletionSuggestions(parsed).getNow(null);
+        h.assertTrue(suggestions != null, "expected immediate completions for /" + input);
+        var names = suggestions.getList().stream().map(s -> s.getText()).toList();
+        h.assertTrue(names.containsAll(List.of(expected)), "unexpected completions for /" + input + " " + names);
+    }
+
     private static void clear(GameTestHelper h, BlockPos from, BlockPos to) {
         for (var at : BlockPos.betweenClosed(from, to)) {
             h.setBlock(at, Blocks.AIR);
@@ -150,17 +159,32 @@ public class WorldEditLineCurveAndAliasGameTests {
             .equals(new HashSet<>(WorldEditShapeOps.ellipsoidCells(2, 1, 2, 0))), "/we ellipsoid mismatch");
         h.assertTrue(run(p, "we undo") == 1, "undo /we ellipsoid failed");
 
-        // /we help overview, shapes topic, and unknown topic guard
+        // Exercise the server's real redirect and suggestions with a wand at permission level zero.
+        checkSuggestions(h, p, "we ", "help", "shape", "walls", "cyl", "cylinder", "pyramid");
+        checkSuggestions(h, p, "we shape cy", "cyl", "cylinder");
+        checkSuggestions(h, p, "worldedit shape py", "pyramid");
+        checkSuggestions(h, p, "we help sh", "shapes");
         p.messages.clear();
         h.assertTrue(run(p, "we help") == 1, "/we help failed");
         String overviewText = String.join("\n", p.messages);
-        h.assertTrue(overviewText.contains("shapes") && overviewText.contains("/we cyl"),
+        h.assertTrue(overviewText.contains("shapes") && overviewText.contains("/we cyl") && overviewText.contains("/we walls"),
             "help overview missing shapes summary: " + overviewText);
+        for (String root : List.of("we", "worldedit")) {
+            p.messages.clear();
+            h.assertTrue(run(p, root) == 1 && overviewText.equals(String.join("\n", p.messages)),
+                "/" + root + " should show the help overview");
+        }
         p.messages.clear();
         h.assertTrue(run(p, "we help shapes") == 1, "/we help shapes failed");
         String shapesText = String.join("\n", p.messages);
-        for (var term : List.of("cyl", "cone", "pyramid", "line", "curve")) {
+        for (var term : List.of("/we cyl <pat> <rx> <rz> <height>", "cylinder", "cone",
+                "/we pyramid <pat> <radius>", "line", "curve")) {
             h.assertTrue(shapesText.contains(term), "/we help shapes missing " + term + ": " + shapesText);
+        }
+        for (String command : List.of("we shape", "worldedit shape")) {
+            p.messages.clear();
+            h.assertTrue(run(p, command) == 1 && shapesText.equals(String.join("\n", p.messages)),
+                "/" + command + " should show the shapes topic");
         }
         h.assertTrue(run(p, "we help nonexistent_topic") == 0, "unknown help topic should return 0");
         h.succeed();
@@ -358,7 +382,8 @@ public class WorldEditLineCurveAndAliasGameTests {
         var noWand = CopperlineGameTests.actor(h.getLevel(), new GameProfile(UUID.randomUUID(), "NoWandShape"));
         var stand = h.absolutePos(new BlockPos(0, 1, 0));
         noWand.moveTo(stand.getX() + 0.5, stand.getY(), stand.getZ() + 0.5);
-        for (var cmd : List.of("we cyl stone 2 2 2", "we cone stone 2 2 2", "we pyramid stone 2",
+        for (var cmd : List.of("we", "worldedit", "we shape", "worldedit shape",
+                "we cyl stone 2 2 2", "we cone stone 2 2 2", "we pyramid stone 2",
                 "we sphere stone 2", "we ellipsoid stone 2 2 2", "we line stone", "we curve stone", "we help")) {
             boolean rejected = false;
             try {
