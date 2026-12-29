@@ -1,0 +1,41 @@
+COLD tick=65 dt=-1 ms=572 outside template: [-812847, 342758] level=- resident=- block=false entity=false forced=false
+COLD tick=65 dt=-1 ms=869 LOAD #1
+COLD tick=168 dt=0 ms=45 choose Trip onHand=64 paid=0 free=0 prefer=true path=4 pavers left · assigned port=0 here · Deliver off reason=Add 4 free stone
+COLD tick=168 dt=0 ms=70 funded level=31 resident=ENTITY_TICKING block=true entity=true forced=false Stock[raw=8, home=64, floor=64, free=0, pending=0, cargo=0, there=0, cells=...., prefer=true, phase=DOCKED, charge=24000]
+COLD tick=168 dt=0 ms=71 source level=31 resident=ENTITY_TICKING block=true entity=true forced=false Stock[raw=8, home=64, floor=64, free=0, pending=0, cargo=0, there=0, cells=...., prefer=true, phase=DOCKED, charge=24000] work/1000=0
+COLD tick=168 dt=0 ms=74 stock Stock[raw=8, home=64, floor=64, free=0, pending=0, cargo=0, there=0, cells=...., prefer=true, phase=DOCKED, charge=24000] work/1000=0
+COLD tick=169 dt=1 ms=89 stock Stock[raw=4, home=64, floor=64, free=0, pending=4, cargo=0, there=0, cells=...., prefer=true, phase=DOCKED, charge=24000] work/1000=0
+COLD tick=169 dt=1 ms=92 at-cut Trip onHand=64 paid=4 free=0 prefer=true path=4 pavers left · assigned port=0 here · Deliver off reason=Paid · if plain stock arrives
+COLD tick=169 dt=1 ms=93 cut level=31 resident=ENTITY_TICKING block=true entity=true forced=false Stock[raw=4, home=64, floor=64, free=0, pending=4, cargo=0, there=0, cells=...., prefer=true, phase=DOCKED, charge=24000] work/1000=0
+COLD tick=169 dt=1 ms=94 away distance=647
+COLD tick=170 dt=2 ms=117 source level=31 resident=ENTITY_TICKING block=false entity=false forced=false Stock[raw=4, home=64, floor=64, free=0, pending=4, cargo=0, there=0, cells=...., prefer=true, phase=DOCKED, charge=24000] work/1000=0
+COLD tick=172 dt=4 ms=455 source level=45 resident=- block=false entity=false forced=false null
+COLD tick=241 dt=73 ms=1089 UNLOAD #1 map=Stock[raw=4, home=64, floor=64, free=0, pending=4, cargo=0, there=0, cells=...., prefer=true, phase=DOCKED, charge=24000] work/1000=0
+COLD tick=242 dt=74 ms=1422 source level=- resident=- block=false entity=false forced=false null
+COLD tick=569 dt=401 ms=1826 away-end level=- resident=- block=false entity=false forced=false null
+COLD tick=569 dt=401 ms=1935 LOAD #2 map=Stock[raw=4, home=64, floor=64, free=0, pending=4, cargo=0, there=0, cells=...., prefer=true, phase=DOCKED, charge=24000] work/1000=0
+COLD tick=569 dt=401 ms=1937 return-move level=33 resident=FULL block=false entity=false forced=false Stock[raw=4, home=64, floor=64, free=0, pending=4, cargo=0, there=0, cells=...., prefer=true, phase=DOCKED, charge=24000] work/1000=0
+COLD tick=569 dt=401 ms=1938 source level=33 resident=FULL block=false entity=false forced=false Stock[raw=4, home=64, floor=64, free=0, pending=4, cargo=0, there=0, cells=...., prefer=true, phase=DOCKED, charge=24000] work/1000=0
+COLD tick=569 dt=401 ms=1938 first-map level=33 resident=FULL block=false entity=false forced=false Stock[raw=4, home=64, floor=64, free=0, pending=4, cargo=0, there=0, cells=...., prefer=true, phase=DOCKED, charge=24000] work/1000=0
+COLD tick=569 dt=401 ms=1939 rebound newTable=true status=Construction · 4 left · existing order for Stone Bricks · Artisan Golem · Stone Bricks · Supply 4 × Stone to workshop stock
+COLD tick=571 dt=403 ms=2066 source level=31 resident=ENTITY_TICKING block=false entity=false forced=false Stock[raw=4, home=64, floor=64, free=0, pending=4, cargo=0, there=0, cells=...., prefer=true, phase=DOCKED, charge=24000] work/1000=125
+COLD tick=578 dt=410 ms=2235 stock Stock[raw=4, home=68, floor=64, free=4, pending=0, cargo=0, there=0, cells=...., prefer=true, phase=DOCKED, charge=24000] work/1000=0
+COLD tick=580 dt=412 ms=2324 stock Stock[raw=4, home=64, floor=64, free=0, pending=0, cargo=4, there=0, cells=...., prefer=false, phase=OUTBOUND, charge=24000] work/1000=0
+COLD tick=589 dt=421 ms=2349 stock Stock[raw=0, home=64, floor=64, free=0, pending=4, cargo=4, there=0, cells=...., prefer=false, phase=OUTBOUND, charge=24000] work/1000=0
+COLD tick=595 dt=427 ms=2362 source level=31 resident=ENTITY_TICKING block=true entity=false forced=false Stock[raw=0, home=64, floor=64, free=0, pending=4, cargo=4, there=0, cells=...., prefer=false, phase=OUTBOUND, charge=24000] work/1000=758
+COLD tick=597 dt=429 ms=2367 stock Stock[raw=0, home=68, floor=64, free=4, pending=0, cargo=4, there=0, cells=...., prefer=false, phase=OUTBOUND, charge=24000] work/1000=0
+COLD tick=600 dt=432 ms=2395 stock Stock[raw=0, home=67, floor=64, free=3, pending=0, cargo=4, there=0, cells=...X, prefer=false, phase=OUTBOUND, charge=24000] work/1000=0
+COLD tick=610 dt=442 ms=2435 stock Stock[raw=0, home=66, floor=64, free=2, pending=0, cargo=4, there=0, cells=..XX, prefer=false, phase=OUTBOUND, charge=24000] work/1000=0
+COLD tick=620 dt=452 ms=2462 stock Stock[raw=0, home=65, floor=64, free=1, pending=0, cargo=4, there=0, cells=.XXX, prefer=false, phase=OUTBOUND, charge=24000] work/1000=0
+COLD tick=630 dt=462 ms=2514 stock Stock[raw=0, home=64, floor=64, free=0, pending=0, cargo=4, there=0, cells=XXXX, prefer=false, phase=OUTBOUND, charge=24000] work/1000=0
+COLD tick=639 dt=471 ms=2567 source level=31 resident=ENTITY_TICKING block=true entity=true forced=false Stock[raw=0, home=64, floor=64, free=0, pending=0, cargo=4, there=0, cells=XXXX, prefer=false, phase=OUTBOUND, charge=23998] work/1000=0
+COLD tick=639 dt=471 ms=2568 first-both-ticking Stock[raw=0, home=64, floor=64, free=0, pending=0, cargo=4, there=0, cells=XXXX, prefer=false, phase=OUTBOUND, charge=23998] work/1000=0
+COLD tick=639 dt=471 ms=2571 first-both-ticking Trip onHand=64 paid=0 free=0 prefer=false path=Anchor a personal Footpath lanterns plan port=Once · OUTBOUND · cargo 4 reason=Add 4 free stone
+COLD tick=719 dt=551 ms=3706 stock Stock[raw=0, home=64, floor=64, free=0, pending=0, cargo=0, there=4, cells=XXXX, prefer=false, phase=RETURNING, charge=23838] work/1000=0
+COLD tick=719 dt=551 ms=3707 receipt walkers=1 phase=RETURNING
+COLD tick=757 dt=589 ms=3851 stock Stock[raw=0, home=64, floor=64, free=0, pending=0, cargo=0, there=4, cells=XXXX, prefer=false, phase=DOCKED, charge=23762] work/1000=0
+COLD tick=842 dt=674 ms=4030 settled Trip onHand=64 paid=0 free=0 prefer=false path=Anchor a personal Footpath lanterns plan port=4 here · Deliver off reason=Add 4 free stone
+COLD tick=842 dt=674 ms=4035 end Stock[raw=0, home=64, floor=64, free=0, pending=0, cargo=0, there=4, cells=XXXX, prefer=false, phase=DOCKED, charge=23762] loads=2 unloads=1 absentSamples=397 checks=675 pickups=1
+Running test batch 'departure_825:0' (1 tests)...
+All 1 required tests passed :)
+BUILD SUCCESSFUL in 1m 3s

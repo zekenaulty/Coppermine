@@ -16,7 +16,7 @@ On the Press, select Iron Sheet, open **Order**, choose **Maintain stock**, ente
 
 ## Before a trip
 
-Open **Production → Trip** at a placed Project Table with a Workshop Coordinator. Select a **Keep in stock** row in Orders first. With no selection, Trip prefers Stone Bricks. Switching between 30, 60 and 90 minutes keeps the same orders and stock. The clock shows the ticks each trip would take at 20 TPS. No time estimate is available for the work. The crew needs loaded chunks and a builder needs you online, in the same dimension and within 128 blocks of the site.
+Open **Production → Trip** at a placed Project Table with a Workshop Coordinator. Select a **Keep in stock** row in Orders first. With no selection, Trip prefers Stone Bricks. Switching between 30, 60 and 90 minutes keeps the same orders and stock. The clock shows the ticks each trip would take at 20 TPS. No time estimate is available for the work. The crew needs loaded chunks and a builder needs you online, in the same dimension and less than 128 blocks from the plan anchor.
 
 **Read one drawer.** A target of 2,048 counts 2,044 on hand plus four paid as covered. Those four are still with a worker. They can belong to a different job. They become usable when deposited. Hover over a line for the reserve floor, variants and the crew's reason for waiting. With 64 protected plain bricks and four named bricks you can meet 68 while having zero plain bricks free.
 
@@ -40,6 +40,14 @@ Open **Production → Trip** at a placed Project Table with a Workshop Coordinat
 **Check the trip.** If the path, stock, rights or destination no longer qualify at pickup, normal building continues. Check the path and the receiving inventory. After pickup use **Recall** at the courier. Keep the original sending table accessible until it docks. If someone supplies two plain bricks en route, the courier tops the receiver up to four and brings two back for the path. Named bricks do not meet that need. [Follow a changed receiver and returning cargo](evidence/archivist-818/README.md).
 
 **Ordinary Deliver repeats.** [Manual controls](evidence/expedition-811/README.md) still work. Brake the builder and enable Deliver for repeated loads of up to 16. It can take four for two spaces, leave two and bring two back. Recall alone allows another trip. Turn Deliver off before the next pickup and release the brake to favor paving. Both jobs enabled together can race.
+
+### Leaving the workshop
+
+**Before pickup**, stay less than 128 blocks from the plan anchor. Height counts. The builder needs you nearby to give the courier its turn. Wait for **OUTBOUND · cargo 4** if you want to see the load leave. **Paid 4** means a worker is producing four. You can see both at once when the worker has started a refill.
+
+**After pickup**, a courier can reach the port while you’re farther away. The route needs to keep ticking. At delivery you must be online in that dimension and the courier must still have access. Cargo can come back. Paving needs you near the plan again.
+
+**On return**, let Trip refresh. Check the path and the port before adding stone or sending again. **4 here** counts the plain bricks there now. Work can resume as you approach, so the count cannot tell you when they arrived. With the path paved, four at the port and 64 at home, **Short 4** is the gap to Keep 68. [Compare three returns to the same workshop](evidence/trip-825/README.md).
 
 An unloaded receiver is unknown. Last seen shows a count and game tick from this visit. It cannot fund a job. The [Sky mill travel replay](evidence/examiner-811/README.md) recorded both deliveries and stalls while away.
 
