@@ -1,0 +1,212 @@
+cold t=0 stone/home/pending/cargo/live/path=0/64/0/0/0/0 DOCKED DU=24000
+cold t=35 stone/home/pending/cargo/live/path=4/64/0/0/0/0 DOCKED DU=24000
+cold t=36 stone/home/pending/cargo/live/path=0/64/4/0/0/0 DOCKED DU=24000
+cold t=44 stone/home/pending/cargo/live/path=0/68/0/0/0/0 DOCKED DU=24000
+cold t=49 stone/home/pending/cargo/live/path=0/64/0/4/0/0 OUTBOUND DU=24000
+cold t=99 stone/home/pending/cargo/live/path=0/64/0/4/0/0 RETURNING DU=23900
+cold t=106 stone/home/pending/cargo/live/path=0/68/0/0/0/0 DOCKED DU=23886
+cold t=109 stone/home/pending/cargo/live/path=0/67/0/0/0/1 DOCKED DU=23886
+cold t=119 stone/home/pending/cargo/live/path=0/66/0/0/0/2 DOCKED DU=23886
+cold t=129 stone/home/pending/cargo/live/path=0/65/0/0/0/3 DOCKED DU=23886
+cold t=139 stone/home/pending/cargo/live/path=0/64/0/0/0/4 DOCKED DU=23886
+cold batches=1 stable=85 live=0 path=4 supplied=0 hand=0 free=0 enabled=false named=0
+cold next port=[Unknown · load receiver] enabled=false current=false
+cold t=224 stone/home/pending/cargo/live/path=4/64/0/0/0/4 DOCKED DU=23886
+cold t=225 stone/home/pending/cargo/live/path=0/64/4/0/0/4 DOCKED DU=23886
+cold t=233 stone/home/pending/cargo/live/path=0/68/0/0/0/4 DOCKED DU=23886
+cold batches=2 stable=85 live=0 path=4 supplied=0 hand=0 free=4 enabled=false named=0
+full t=0 stone/home/pending/cargo/live/path=0/64/0/0/0/0 DOCKED DU=24000
+full t=35 stone/home/pending/cargo/live/path=4/64/0/0/0/0 DOCKED DU=24000
+full t=36 stone/home/pending/cargo/live/path=0/64/4/0/0/0 DOCKED DU=24000
+full t=44 stone/home/pending/cargo/live/path=0/68/0/0/0/0 DOCKED DU=24000
+full t=45 stone/home/pending/cargo/live/path=0/64/0/4/0/0 OUTBOUND DU=24000
+full t=95 stone/home/pending/cargo/live/path=0/64/0/4/256/0 OUTBOUND DU=23900
+full t=126 stone/home/pending/cargo/live/path=0/64/0/4/256/0 RETURNING DU=23838
+full t=164 stone/home/pending/cargo/live/path=0/68/0/0/256/0 DOCKED DU=23762
+full t=165 stone/home/pending/cargo/live/path=0/67/0/0/256/1 DOCKED DU=23762
+full t=175 stone/home/pending/cargo/live/path=0/66/0/0/256/2 DOCKED DU=23762
+full t=185 stone/home/pending/cargo/live/path=0/65/0/0/256/3 DOCKED DU=23762
+full t=195 stone/home/pending/cargo/live/path=0/64/0/0/256/4 DOCKED DU=23762
+full batches=1 stable=85 live=256 path=4 supplied=256 hand=0 free=0 enabled=false named=0
+full next port=[256 here · make room for four] enabled=false current=true
+full t=280 stone/home/pending/cargo/live/path=4/64/0/0/256/4 DOCKED DU=23762
+full t=281 stone/home/pending/cargo/live/path=0/64/4/0/256/4 DOCKED DU=23762
+full t=289 stone/home/pending/cargo/live/path=0/68/0/0/256/4 DOCKED DU=23762
+full batches=2 stable=85 live=256 path=4 supplied=256 hand=0 free=4 enabled=false named=0
+help-cancel t=0 stone/home/pending/cargo/live/path=0/64/0/0/0/0 DOCKED DU=24000
+help-cancel t=35 stone/home/pending/cargo/live/path=4/64/0/0/0/0 DOCKED DU=24000
+help-cancel t=36 stone/home/pending/cargo/live/path=0/64/4/0/0/0 DOCKED DU=24000
+help-cancel t=44 stone/home/pending/cargo/live/path=0/68/0/0/0/0 DOCKED DU=24000
+help-cancel t=53 stone/home/pending/cargo/live/path=0/64/0/4/0/0 OUTBOUND DU=24000
+help-cancel t=102 stone/home/pending/cargo/live/path=0/64/0/4/0/1 RETURNING DU=23902
+help-cancel t=108 stone/home/pending/cargo/live/path=0/68/0/0/0/1 DOCKED DU=23890
+help-cancel t=113 stone/home/pending/cargo/live/path=0/67/0/0/0/2 DOCKED DU=23890
+help-cancel t=123 stone/home/pending/cargo/live/path=0/66/0/0/0/3 DOCKED DU=23890
+help-cancel t=133 stone/home/pending/cargo/live/path=0/65/0/0/0/4 DOCKED DU=23890
+help-cancel batches=1 stable=85 live=0 path=4 supplied=0 hand=1 free=1 enabled=false named=0
+help-cancel next port=[0 here · Deliver off] enabled=false current=true
+help-cancel t=218 stone/home/pending/cargo/live/path=4/65/0/0/0/4 DOCKED DU=23890
+help-cancel t=219 stone/home/pending/cargo/live/path=0/65/4/0/0/4 DOCKED DU=23890
+help-cancel t=227 stone/home/pending/cargo/live/path=0/69/0/0/0/4 DOCKED DU=23890
+help-cancel batches=2 stable=85 live=0 path=4 supplied=0 hand=1 free=5 enabled=false named=0
+help-four t=0 stone/home/pending/cargo/live/path=0/64/0/0/0/0 DOCKED DU=24000
+help-four t=35 stone/home/pending/cargo/live/path=4/64/0/0/0/0 DOCKED DU=24000
+help-four t=36 stone/home/pending/cargo/live/path=0/64/4/0/0/0 DOCKED DU=24000
+help-four t=44 stone/home/pending/cargo/live/path=0/68/0/0/0/0 DOCKED DU=24000
+help-four t=52 stone/home/pending/cargo/live/path=0/64/0/4/0/0 OUTBOUND DU=24000
+help-four t=102 stone/home/pending/cargo/live/path=0/64/0/4/4/0 OUTBOUND DU=23900
+help-four t=133 stone/home/pending/cargo/live/path=0/64/0/4/4/0 RETURNING DU=23838
+help-four t=171 stone/home/pending/cargo/live/path=0/68/0/0/4/0 DOCKED DU=23762
+help-four t=172 stone/home/pending/cargo/live/path=0/67/0/0/4/1 DOCKED DU=23762
+help-four t=182 stone/home/pending/cargo/live/path=0/66/0/0/4/2 DOCKED DU=23762
+help-four t=192 stone/home/pending/cargo/live/path=0/65/0/0/4/3 DOCKED DU=23762
+help-four t=202 stone/home/pending/cargo/live/path=0/64/0/0/4/4 DOCKED DU=23762
+help-four batches=1 stable=85 live=4 path=4 supplied=4 hand=0 free=0 enabled=false named=0
+help-four next port=[4 here · Deliver off] enabled=false current=true
+help-four t=287 stone/home/pending/cargo/live/path=4/64/0/0/4/4 DOCKED DU=23762
+help-four t=288 stone/home/pending/cargo/live/path=0/64/4/0/4/4 DOCKED DU=23762
+help-four t=296 stone/home/pending/cargo/live/path=0/68/0/0/4/4 DOCKED DU=23762
+help-four batches=2 stable=85 live=4 path=4 supplied=4 hand=0 free=4 enabled=false named=0
+help-receiver t=0 stone/home/pending/cargo/live/path=0/64/0/0/0/0 DOCKED DU=24000
+help-receiver t=35 stone/home/pending/cargo/live/path=4/64/0/0/0/0 DOCKED DU=24000
+help-receiver t=36 stone/home/pending/cargo/live/path=0/64/4/0/0/0 DOCKED DU=24000
+help-receiver t=44 stone/home/pending/cargo/live/path=0/68/0/0/0/0 DOCKED DU=24000
+help-receiver t=81 stone/home/pending/cargo/live/path=0/64/0/4/0/0 OUTBOUND DU=24000
+help-receiver t=131 stone/home/pending/cargo/live/path=0/64/0/4/4/0 OUTBOUND DU=23900
+help-receiver t=162 stone/home/pending/cargo/live/path=0/64/0/0/8/0 RETURNING DU=23838
+help-receiver t=200 stone/home/pending/cargo/live/path=0/64/0/0/8/0 DOCKED DU=23762
+help-receiver batches=1 stable=85 live=8 path=0 supplied=4 hand=0 free=0 enabled=true named=0
+help-receiver next port=[8 here · Deliver on] enabled=true current=true
+help-receiver t=285 stone/home/pending/cargo/live/path=4/64/0/0/8/0 DOCKED DU=23762
+help-receiver t=286 stone/home/pending/cargo/live/path=0/64/4/0/8/0 DOCKED DU=23762
+help-receiver t=294 stone/home/pending/cargo/live/path=0/68/0/0/8/0 DOCKED DU=23762
+help-receiver t=320 stone/home/pending/cargo/live/path=0/64/0/4/8/0 OUTBOUND DU=23762
+help-receiver t=401 stone/home/pending/cargo/live/path=0/64/0/0/12/0 RETURNING DU=23600
+help-receiver t=439 stone/home/pending/cargo/live/path=0/64/0/0/12/0 DOCKED DU=23524
+help-receiver batches=2 stable=85 live=12 path=0 supplied=4 hand=0 free=0 enabled=true named=0
+help-two t=0 stone/home/pending/cargo/live/path=0/64/0/0/0/0 DOCKED DU=24000
+help-two t=35 stone/home/pending/cargo/live/path=4/64/0/0/0/0 DOCKED DU=24000
+help-two t=36 stone/home/pending/cargo/live/path=0/64/4/0/0/0 DOCKED DU=24000
+help-two t=44 stone/home/pending/cargo/live/path=0/68/0/0/0/0 DOCKED DU=24000
+help-two t=51 stone/home/pending/cargo/live/path=0/64/0/4/0/0 OUTBOUND DU=24000
+help-two t=101 stone/home/pending/cargo/live/path=0/64/0/4/2/0 OUTBOUND DU=23900
+help-two t=132 stone/home/pending/cargo/live/path=0/64/0/2/4/0 RETURNING DU=23838
+help-two t=170 stone/home/pending/cargo/live/path=0/66/0/0/4/0 DOCKED DU=23762
+help-two t=171 stone/home/pending/cargo/live/path=0/65/0/0/4/1 DOCKED DU=23762
+help-two t=181 stone/home/pending/cargo/live/path=0/64/0/0/4/2 DOCKED DU=23762
+help-two batches=1 stable=85 live=4 path=2 supplied=2 hand=0 free=0 enabled=false named=0
+help-two next port=[4 here · Deliver off] enabled=false current=true
+help-two t=266 stone/home/pending/cargo/live/path=4/64/0/0/4/2 DOCKED DU=23762
+help-two t=267 stone/home/pending/cargo/live/path=0/64/4/0/4/2 DOCKED DU=23762
+help-two t=275 stone/home/pending/cargo/live/path=0/68/0/0/4/2 DOCKED DU=23762
+help-two t=281 stone/home/pending/cargo/live/path=0/67/0/0/4/3 DOCKED DU=23762
+help-two t=291 stone/home/pending/cargo/live/path=0/66/0/0/4/4 DOCKED DU=23762
+help-two batches=2 stable=85 live=4 path=4 supplied=2 hand=0 free=2 enabled=false named=0
+late-off t=0 stone/home/pending/cargo/live/path=0/64/0/0/0/0 DOCKED DU=24000
+late-off t=35 stone/home/pending/cargo/live/path=4/64/0/0/0/0 DOCKED DU=24000
+late-off t=36 stone/home/pending/cargo/live/path=0/64/4/0/0/0 DOCKED DU=24000
+late-off t=44 stone/home/pending/cargo/live/path=0/68/0/0/0/0 DOCKED DU=24000
+late-off t=81 stone/home/pending/cargo/live/path=0/64/0/4/0/0 OUTBOUND DU=24000
+late-off t=131 stone/home/pending/cargo/live/path=0/64/0/4/254/0 OUTBOUND DU=23900
+late-off t=162 stone/home/pending/cargo/live/path=0/64/0/2/256/0 RETURNING DU=23838
+late-off t=200 stone/home/pending/cargo/live/path=0/66/0/0/256/0 DOCKED DU=23762
+late-off batches=1 stable=85 live=256 path=0 supplied=254 hand=0 free=2 enabled=false named=0
+late-off paper shared=true paid=false retry=true status=[Supply 4 × Stone to workshop stock]
+late-off reassigned=true resumed=true free=2
+late-off t=295 stone/home/pending/cargo/live/path=0/65/0/0/256/1 DOCKED DU=23762
+late-off t=305 stone/home/pending/cargo/live/path=0/64/0/0/256/2 DOCKED DU=23762
+late-off batches=1 stable=85 live=256 path=2 supplied=254 hand=0 free=0 enabled=false named=0
+late-off next port=[256 here · make room for four] enabled=false current=true
+late-off t=390 stone/home/pending/cargo/live/path=4/64/0/0/256/2 DOCKED DU=23762
+late-off t=391 stone/home/pending/cargo/live/path=0/64/4/0/256/2 DOCKED DU=23762
+late-off t=399 stone/home/pending/cargo/live/path=0/68/0/0/256/2 DOCKED DU=23762
+late-off t=405 stone/home/pending/cargo/live/path=0/67/0/0/256/3 DOCKED DU=23762
+late-off t=415 stone/home/pending/cargo/live/path=0/66/0/0/256/4 DOCKED DU=23762
+late-off batches=2 stable=85 live=256 path=4 supplied=254 hand=0 free=2 enabled=false named=0
+named t=0 stone/home/pending/cargo/live/path=0/64/0/0/0/0 DOCKED DU=24000
+named t=35 stone/home/pending/cargo/live/path=4/64/0/0/0/0 DOCKED DU=24000
+named t=36 stone/home/pending/cargo/live/path=0/64/4/0/0/0 DOCKED DU=24000
+named t=44 stone/home/pending/cargo/live/path=0/68/0/0/0/0 DOCKED DU=24000
+named t=52 stone/home/pending/cargo/live/path=0/64/0/4/0/0 OUTBOUND DU=24000
+named t=133 stone/home/pending/cargo/live/path=0/64/0/0/4/0 RETURNING DU=23838
+named t=171 stone/home/pending/cargo/live/path=0/64/0/0/4/0 DOCKED DU=23762
+named batches=1 stable=85 live=4 path=0 supplied=0 hand=0 free=0 enabled=false named=4
+named next port=[4 here · Deliver off] enabled=false current=true
+named t=256 stone/home/pending/cargo/live/path=4/64/0/0/4/0 DOCKED DU=23762
+named t=257 stone/home/pending/cargo/live/path=0/64/4/0/4/0 DOCKED DU=23762
+named t=265 stone/home/pending/cargo/live/path=0/68/0/0/4/0 DOCKED DU=23762
+named t=272 stone/home/pending/cargo/live/path=0/67/0/0/4/1 DOCKED DU=23762
+named t=282 stone/home/pending/cargo/live/path=0/66/0/0/4/2 DOCKED DU=23762
+named t=292 stone/home/pending/cargo/live/path=0/65/0/0/4/3 DOCKED DU=23762
+named t=302 stone/home/pending/cargo/live/path=0/64/0/0/4/4 DOCKED DU=23762
+named batches=2 stable=85 live=4 path=4 supplied=0 hand=0 free=0 enabled=false named=4
+once t=0 stone/home/pending/cargo/live/path=0/64/0/0/0/0 DOCKED DU=24000
+once t=35 stone/home/pending/cargo/live/path=4/64/0/0/0/0 DOCKED DU=24000
+once t=36 stone/home/pending/cargo/live/path=0/64/4/0/0/0 DOCKED DU=24000
+once t=44 stone/home/pending/cargo/live/path=0/68/0/0/0/0 DOCKED DU=24000
+once t=45 stone/home/pending/cargo/live/path=0/64/0/4/0/0 OUTBOUND DU=24000
+once t=126 stone/home/pending/cargo/live/path=0/64/0/0/4/0 RETURNING DU=23838
+once t=164 stone/home/pending/cargo/live/path=0/64/0/0/4/0 DOCKED DU=23762
+once batches=1 stable=85 live=4 path=0 supplied=0 hand=0 free=0 enabled=false named=0
+once next port=[4 here · Deliver off] enabled=false current=true
+once t=249 stone/home/pending/cargo/live/path=4/64/0/0/4/0 DOCKED DU=23762
+once t=250 stone/home/pending/cargo/live/path=0/64/4/0/4/0 DOCKED DU=23762
+once t=258 stone/home/pending/cargo/live/path=0/68/0/0/4/0 DOCKED DU=23762
+once t=265 stone/home/pending/cargo/live/path=0/67/0/0/4/1 DOCKED DU=23762
+once t=275 stone/home/pending/cargo/live/path=0/66/0/0/4/2 DOCKED DU=23762
+once t=285 stone/home/pending/cargo/live/path=0/65/0/0/4/3 DOCKED DU=23762
+once t=295 stone/home/pending/cargo/live/path=0/64/0/0/4/4 DOCKED DU=23762
+once batches=2 stable=85 live=4 path=4 supplied=0 hand=0 free=0 enabled=false named=0
+recall t=0 stone/home/pending/cargo/live/path=0/64/0/0/0/0 DOCKED DU=24000
+recall t=35 stone/home/pending/cargo/live/path=4/64/0/0/0/0 DOCKED DU=24000
+recall t=36 stone/home/pending/cargo/live/path=0/64/4/0/0/0 DOCKED DU=24000
+recall t=44 stone/home/pending/cargo/live/path=0/68/0/0/0/0 DOCKED DU=24000
+recall t=81 stone/home/pending/cargo/live/path=0/64/0/4/0/0 OUTBOUND DU=24000
+recall t=131 stone/home/pending/cargo/live/path=0/64/0/4/0/0 RETURNING DU=23900
+recall t=136 stone/home/pending/cargo/live/path=0/68/0/0/0/0 DOCKED DU=23890
+recall t=176 stone/home/pending/cargo/live/path=0/64/0/4/0/0 OUTBOUND DU=23890
+recall t=257 stone/home/pending/cargo/live/path=0/64/0/0/4/0 RETURNING DU=23728
+recall t=295 stone/home/pending/cargo/live/path=0/64/0/0/4/0 DOCKED DU=23652
+recall batches=1 stable=85 live=4 path=0 supplied=0 hand=0 free=0 enabled=true named=0
+recall next port=[4 here · Deliver on] enabled=true current=true
+recall t=380 stone/home/pending/cargo/live/path=4/64/0/0/4/0 DOCKED DU=23652
+recall t=381 stone/home/pending/cargo/live/path=0/64/4/0/4/0 DOCKED DU=23652
+recall t=389 stone/home/pending/cargo/live/path=0/68/0/0/4/0 DOCKED DU=23652
+recall t=415 stone/home/pending/cargo/live/path=0/64/0/4/4/0 OUTBOUND DU=23652
+recall t=496 stone/home/pending/cargo/live/path=0/64/0/0/8/0 RETURNING DU=23490
+recall t=534 stone/home/pending/cargo/live/path=0/64/0/0/8/0 DOCKED DU=23414
+recall batches=2 stable=85 live=8 path=0 supplied=0 hand=0 free=0 enabled=true named=0
+replaced t=0 stone/home/pending/cargo/live/path=0/64/0/0/0/0 DOCKED DU=24000
+replaced t=35 stone/home/pending/cargo/live/path=4/64/0/0/0/0 DOCKED DU=24000
+replaced t=36 stone/home/pending/cargo/live/path=0/64/4/0/0/0 DOCKED DU=24000
+replaced t=44 stone/home/pending/cargo/live/path=0/68/0/0/0/0 DOCKED DU=24000
+replaced t=54 stone/home/pending/cargo/live/path=0/64/0/4/0/0 OUTBOUND DU=24000
+replaced t=104 stone/home/pending/cargo/live/path=0/64/0/4/0/0 RETURNING DU=23900
+replaced t=111 stone/home/pending/cargo/live/path=0/68/0/0/0/0 DOCKED DU=23886
+replaced t=114 stone/home/pending/cargo/live/path=0/67/0/0/0/1 DOCKED DU=23886
+replaced t=124 stone/home/pending/cargo/live/path=0/66/0/0/0/2 DOCKED DU=23886
+replaced t=134 stone/home/pending/cargo/live/path=0/65/0/0/0/3 DOCKED DU=23886
+replaced t=144 stone/home/pending/cargo/live/path=0/64/0/0/0/4 DOCKED DU=23886
+replaced batches=1 stable=85 live=0 path=4 supplied=0 hand=0 free=0 enabled=false named=0
+replaced next port=[Receiver changed · clear and relink] enabled=false current=false
+replaced t=229 stone/home/pending/cargo/live/path=4/64/0/0/0/4 DOCKED DU=23886
+replaced t=230 stone/home/pending/cargo/live/path=0/64/4/0/0/4 DOCKED DU=23886
+replaced t=238 stone/home/pending/cargo/live/path=0/68/0/0/0/4 DOCKED DU=23886
+replaced batches=2 stable=85 live=0 path=4 supplied=0 hand=0 free=4 enabled=false named=0
+revoked t=0 stone/home/pending/cargo/live/path=0/64/0/0/0/0 DOCKED DU=24000
+revoked t=35 stone/home/pending/cargo/live/path=4/64/0/0/0/0 DOCKED DU=24000
+revoked t=36 stone/home/pending/cargo/live/path=0/64/4/0/0/0 DOCKED DU=24000
+revoked t=44 stone/home/pending/cargo/live/path=0/68/0/0/0/0 DOCKED DU=24000
+revoked t=45 stone/home/pending/cargo/live/path=0/64/0/4/0/0 OUTBOUND DU=24000
+revoked t=95 stone/home/pending/cargo/live/path=0/64/0/4/0/0 RETURNING DU=23900
+revoked t=102 stone/home/pending/cargo/live/path=0/68/0/0/0/0 DOCKED DU=23886
+revoked t=105 stone/home/pending/cargo/live/path=0/67/0/0/0/1 DOCKED DU=23886
+revoked t=115 stone/home/pending/cargo/live/path=0/66/0/0/0/2 DOCKED DU=23886
+revoked t=125 stone/home/pending/cargo/live/path=0/65/0/0/0/3 DOCKED DU=23886
+revoked t=135 stone/home/pending/cargo/live/path=0/64/0/0/0/4 DOCKED DU=23886
+revoked batches=1 stable=85 live=0 path=4 supplied=0 hand=0 free=0 enabled=false named=0
+revoked next port=[Unlock receiver for courier] enabled=false current=true
+revoked t=220 stone/home/pending/cargo/live/path=4/64/0/0/0/4 DOCKED DU=23886
+revoked t=221 stone/home/pending/cargo/live/path=0/64/4/0/0/4 DOCKED DU=23886
+revoked t=229 stone/home/pending/cargo/live/path=0/68/0/0/0/4 DOCKED DU=23886
+revoked batches=2 stable=85 live=0 path=4 supplied=0 hand=0 free=4 enabled=false named=0

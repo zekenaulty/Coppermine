@@ -304,7 +304,7 @@ public class ProjectTableEntity extends BaseContainerBlockEntity implements Worl
         return plant!=null?new RefineryItemPort(plant,side,automated):new ProjectTableItemPort(this,side,automated);
     }
     /** The pause is read first, so transfers hold at once. The outputs then drive the channels (#162). */
-    void transferTick(){if(level instanceof ServerLevel sl){signals.tick(sl);controls.tick(sl.getGameTime());transfers.tick(sl);channels.tick(sl);}}
+    void transferTick(){if(level instanceof ServerLevel sl){coordinator.checkBuilder(sl);signals.tick(sl);controls.tick(sl.getGameTime());transfers.tick(sl);channels.tick(sl);}}
     /** The 96 redstone channel endpoints, six faces by sixteen colours (#171). */
     final StationChannels channels=new StationChannels(this);
     public StationChannels channels(){return channels;}

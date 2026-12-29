@@ -1,0 +1,26 @@
+{
+ "action": "ed639571c9e8",
+ "game_time_after": 15423,
+ "game_time_before": 15417,
+ "image": "44-C-receiver.png",
+ "screen": {
+  "class": "dev.zythis.coppermine.client.ProjectTableScreen",
+  "height": 340,
+  "present": true,
+  "title": "Project Table",
+  "width": 540
+ },
+ "step": "frame",
+ "wall": "2026-12-29T13:15:29",
+ "window": {
+  "active": true,
+  "fullscreen": false,
+  "gui_height": 340,
+  "gui_scale": 2.0,
+  "gui_width": 540,
+  "height": 680,
+  "screen_height": 680,
+  "screen_width": 1080,
+  "width": 1080
+ }
+}

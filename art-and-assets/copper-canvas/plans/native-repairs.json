@@ -1,0 +1,778 @@
+{
+  "coppermine:item/flintlock/action": {
+    "record": "6d182f36e96f6554fb1f09d1b4d6b8b9715c0d77c20687aee6641bd63909b9b2",
+    "base": {
+      "16": "988458c1e0c767fdb61aca1492f5f06c3f52e456db5df0152df0c96106307b68",
+      "32": "58fab03902d24f96144466530251d6ae5cfade60ef47cac40e5a351c3b752bc6",
+      "64": "92dde03361dc42819098f2368a7943f6150dede5f37bf0bae68cbc0d1de2dc58"
+    }
+  },
+  "coppermine:item/flintlock/atlas": {
+    "record": "34529bca2e87d243fb88e6f915601c5363e9c6bd28db3d47cd12856c3e8f8d67",
+    "base": {
+      "16": "15f19937bba76232beb4df8251a5c2970a62607485e6ebb6ade3d687bb888284",
+      "32": "9de6ecf6c831e4601c230d83ebd8c59bd0c46e15705a26dd33ce2c33c7a6cd6d",
+      "64": "cea7ad62af90a3c496c462fc4ee3d66e128c3a7757be2fae0b716da2e08d68d8"
+    }
+  },
+  "coppermine:item/flintlock/barrel": {
+    "record": "0f0b9827be5ede17553e04fa649efec9edbbfbcf62d71e55d4e75974c6a9f34f",
+    "base": {
+      "16": "7c5ac6616cbfd307468af78aa3586e32590d01d4417e38c559c66172da45deb4",
+      "32": "69dffabb5dd44a26504f15087c7d9458230a0778464c23ecbe153ed3f6969d60",
+      "64": "a6e0534eb18978e5b51c851d5db1a06862e940b01469fc778a23cb9ca2063990"
+    }
+  },
+  "coppermine:item/flintlock/body": {
+    "record": "288c4ccdbb9a72c7b2a7cb6cfbfba412699e0d8d72db13ea29bb14a7fa10a2c8",
+    "base": {
+      "16": "8ef7035b9c128725821d9239a1816a93e7ed7beb1064c8c4423d3e4a6f9fb6de",
+      "32": "7bda9a1db90f26f5585a3b73ded0e276fd74c29eeca748f5bcf5106152acc7be",
+      "64": "9eb6b69fb6b0cd7b61cf9b76f911e41b98c57ef2e3288a86d8ceca1a6cfe6be0"
+    }
+  },
+  "coppermine:item/flintlock/broken": {
+    "record": "ec7995a3954f48a585661b5893d2ab025d83ccb72740da11f11fb9e79ff7a6d9",
+    "base": {
+      "16": "922587032a2e342ee68bb80311b7b5204bebc174b2b86a2ff218f0c908e48c5f",
+      "32": "6d8096541fecf31e50994bd087d9a73cf83388f022aafd0fc2c63b213496b237",
+      "64": "b28bc5fcb17adbf32f1793fbcb2d3258efcbf4a6abcb29137cf8833f18c517ed"
+    }
+  },
+  "coppermine:item/flintlock/cock_down": {
+    "record": "498f0e4a4b0225ed788255fddd332ee4e6f5d0cb85e6a1a71be97082921b955f",
+    "base": {
+      "16": "a8e8c2a5b3206ce80103503109184ff02d68d3254937ec07b4fd146f1ea35dbd",
+      "32": "a65e45f5942a93ad22b6fb708a28328dadb291527567da13e05371d3125cf5d2",
+      "64": "937d01c9ef58790db88068a1cefbb95c71ca45227a7a4cae375917adb9c8630f"
+    }
+  },
+  "coppermine:item/flintlock/cock_up": {
+    "record": "967b521aab6263922414e88b7bce6599bc786c7b0cedcea071f5b92b20dff6c4",
+    "base": {
+      "16": "1a203453f341cd08f99d6df40ba345808796f5932803b58c68a1f19b50e85d53",
+      "32": "1c9da16343693532e11bc61d873a839f0f6209c97c93479bbbe381f9a7208cd1",
+      "64": "4b75dba909785e066ba56b190bc6dc835bb5872319b4e7dab55c315c6334e0ed"
+    }
+  },
+  "coppermine:item/flintlock/core_bronze": {
+    "record": "2f54633e724be27a33e952ae96713e17fbcc6e939096f3e68e284570fa94e54d",
+    "base": {
+      "16": "526f23cda371a7eaae1cfebe12a124959cf3596fecf97a6a6b72026f8cf098cf",
+      "32": "ef5798a736077b2b8590b036ef462d6ff06649a9523021b7ce478192a0b3b970",
+      "64": "f33f3f1009c43c59d7d7c7a1a538854aef2abbdc72f2feb127ef93a14512f4b0"
+    }
+  },
+  "coppermine:item/flintlock/core_diamond": {
+    "record": "93bd135bd89d6f8d14ec84737de9bbc30860e25ade996ac4a3873ca28c937715",
+    "base": {
+      "16": "49ce697d30a36bc7e4181402bc9b3758ae3c9d6e541e319c9619336c2f3db3b5",
+      "32": "7b3ee962cdbdb8efd3f4fdaef82d6e89b83c63e0d0534fa92080287e8c6b14cc",
+      "64": "b84263bc81e29a58049e07b2a001f0c3f3de313af74cd80d7699d9f33fb90765"
+    }
+  },
+  "coppermine:item/flintlock/core_iron": {
+    "record": "a48cdbf9ed3ed96b77c9ee36ffa79313b6b4551fa0aeb1431ea3f1f20e8732bd",
+    "base": {
+      "16": "f8b216a032bbbdb6097567f3f75753580d56d17e035c38151a14f0015241db10",
+      "32": "31698d92a8d885aefc331761f3d65f500e431650dd045e34bb1294d0196afd2a",
+      "64": "7e5413b2ff4fd8e16e92daa7a5cb9b06c94946cfc1a0a97b9c7c5b6f76726f8f"
+    }
+  },
+  "coppermine:item/flintlock/core_netherite": {
+    "record": "eaa8cae847f102402c2b45233bff755fc210d55e72419fddf0e9c21338379d51",
+    "base": {
+      "16": "ae9df7e271cea7737025b975d48cdbc605ad443da2e5a03599fd7719520b9713",
+      "32": "0acd2e228ec89571e314127dac124b79f4439d7c1c5e0e48b3308965b7813c24",
+      "64": "cc2d71446c8f41e5460654fa5222569e18d3f95cd30cd0f6b5438d8ad85e8fa3"
+    }
+  },
+  "coppermine:item/flintlock/core_steel": {
+    "record": "7625e9eea8a1054d2ec09438fc79e0a7c91f8673fef8dc42045bf77d119dcf0a",
+    "base": {
+      "16": "366720659480d6d2b7d4105fb4925298d4bf3d48274b7d42279be2f0d807a759",
+      "32": "0651615dd77d0f85d93475fc1b74674a6fdb71e214edb0242ce18a79e3cdb2f5",
+      "64": "b342ec319fbaaaa0f0d5715306a42bd39d03456559efb5852489f683a4731bfc"
+    }
+  },
+  "coppermine:item/flintlock/gear": {
+    "record": "2d2be4a20b7d27f422d3553e2f3478e4243f763309a3764086129b9b2273e07c",
+    "base": {
+      "16": "0fe93e83d7e77b4fe5c47e92aa2dfffd7ebf785171811077fe03bb460be429fa",
+      "32": "a6150f32ea21d155b7a5d25801624c51da45d236dbfd9281d0d650b08cd393db",
+      "64": "cf8dd29d4f41c70e1daae4ae6dbed965b46ad0dbc7c90b6e9a708aed948dfb0c"
+    }
+  },
+  "coppermine:item/flintlock/laser": {
+    "record": "72a29e9a3a993d22701e23439bd76f12e21702aa8b8eed0cf6e7ad40061dfb28",
+    "base": {
+      "16": "feebbb627a860fa84e6e111d5f0892304dcf92cccf54f55393963b023517123b",
+      "32": "8bc1780a7934d2300154c22e7a97ab82225dc6c97e62554c6cf6263a28e53738",
+      "64": "b0846126f9a69108d7a7641051870cf4eece22f9becdd7cf85a885689457f285"
+    }
+  },
+  "coppermine:item/flintlock/loader": {
+    "record": "134f1c777f1bea8f368653faca9d2b86b2ec9f89bb585d62d35ae8a81ae6239a",
+    "base": {
+      "16": "3aa4442f223bb29411fe49662b12b139d1674b77df767c78ccc3136dcfb54748",
+      "32": "cdaadabddc160186fbedce1bb405a0a0c5258a4b919c76c4f083c6fc94ac9831",
+      "64": "c5139500e261ce23a70379f9c452bba01d405e83ab2fd0d1bcf2685dbd94289c"
+    }
+  },
+  "coppermine:item/flintlock/magazine": {
+    "record": "3630e2b7b23f7fc63cafa52f8a0cf90129060601023358efbf2ec98ec6b44a86",
+    "base": {
+      "16": "148c41f26afff1e206c569457d6f8851f76844080725949d13f846c2e1c93264",
+      "32": "33312b03db364d80e18c3975411dc432e1a5cd1e55bbd8ad5117c803615418a0",
+      "64": "b0451ec596a5da22e5bce1c8c2bfb184a5c112a2f3a30f9806d0e98d0a91f515"
+    }
+  },
+  "coppermine:item/flintlock/mastery_3": {
+    "record": "782a5c0962946710336c2bf0b43897c77e9af18950ea244bbfa5796128e0d01b",
+    "base": {
+      "16": "4d4f258fb978a9cf6aacde94c474c6f8c7757223482d985ea2d5b45da4c81163",
+      "32": "c796fe5ff2164663888bf3ff931ed21220432e9b891ca69c224ed91731fbd48b",
+      "64": "e2e52fc35ed748be296f940022f8f1d573d4a60ed3bb9a0d6c1ee2402d8ed25e"
+    }
+  },
+  "coppermine:item/flintlock/mastery_7": {
+    "record": "4d900cbd2bfaefdb7ddbfc83f7faf68cc9acf301218974a5883aa6bc8f373444",
+    "base": {
+      "16": "66bba112c4346a5287b4e9333fb705dc6e1542283840c52b1929156fcf1c065a",
+      "32": "f90495f0080d5be996a3204534068c16ddab8adaedaa7d82e3d93472aa56b238",
+      "64": "7b9e84f80d27dac6a21c4d92d61810a90e66b2a76fb804606016125062fcc76a"
+    }
+  },
+  "coppermine:item/flintlock/repair": {
+    "record": "0aefc7c670785b18d8bebd48a0e9145347ee607700f40ac889b9393b80f256c6",
+    "base": {
+      "16": "87112924d2838d6553d051e96315cb245bce3cbb60c58f81405cb0e12c6cee32",
+      "32": "9ee4581fefcc75c64fe9a3270b565a0b098a3c20f58d4fd527e03584b6898428",
+      "64": "e5d56d3997773794e01080ae0016b65d03dd90f37c023e3fe60b41037f462a62"
+    }
+  },
+  "coppermine:item/flintlock/sight": {
+    "record": "64923091bfa84375532200bed19bb779bda8231b3e77a420e4f1a1ac58e36523",
+    "base": {
+      "16": "c892a1a5727e6194a38496a60a6b7c9e138e12f71e4197580b3cb0230cd7e0e9",
+      "32": "fc6b9caa4324d1fa1a0d643bee28fad03e75bb808de1adc2948f85f85e5251b1",
+      "64": "b0fefce7717f94eb9d2400a0adb08d9de561965abe09a619c16b9d8c21e0958c"
+    }
+  },
+  "coppermine:item/iron_mesh": {
+    "record": "5c889119bfc6204fa00112098916d780c1faecf3924dfa54f62c4f640b03d276",
+    "base": {
+      "16": "034f7f08c3cd62058936704fcd20452c1777bb2687801402e6bd391e4caeb4c5",
+      "32": "03ba6aa0689e4b8eb48f674f34ffa11276c6c4f77d49ee31261c53f45566439f",
+      "64": "e1c621e77aa2343561750dcd5f7b5fdaf6b57ba2b0130fdfa443ce92c47c0f9b"
+    }
+  },
+  "coppermine:item/omni/base_0_fixed": {
+    "record": "e904945dc821f1c02408f7c5c2c87780151e7fe625cf6bb32ecd64ce3e3d262e",
+    "base": {
+      "16": "f712e946bd61fd8c2ab5ba4a03f714a53ec1d6f24575e44799478a7f2dd8034a",
+      "32": "b63d8c34143478001ee88ca51e64d37d4a60f263d69fa7ed8bd1295616f4e2cd",
+      "64": "2d436a1a5ffbf592fbfea6bc87bdbdbf0d3275c446df52a888709f2577df9777"
+    }
+  },
+  "coppermine:item/omni/base_0_metal": {
+    "record": "e470701182797986fe4e2b4a9f3a793dcc042f88b0d480a1357e9e8650c180a1",
+    "base": {
+      "16": "44de5638c5ad9671e3428428642064bfe292e8147520347e3ed77323da038bc2",
+      "32": "37ab1e70136c8eb129cfd94667202102e15cd2d3d7b380889d2763297511d250",
+      "64": "5644791f11f93927d33e8bee9cae8254739bed79ed9d2de99b4215a86d6be30d"
+    }
+  },
+  "coppermine:item/omni/base_1_fixed": {
+    "record": "ba528097ad30013ddccd4ba9366fcf693bd87476dd7abc3c859b0af6f589e83a",
+    "base": {
+      "16": "1cea8767f6ea7342c1284da07b8cf9cdf650d262b2a24109e035ca56e8c31da5",
+      "32": "c8178b7c72b3610c176cf31c294570668d23f527cbaa4f10357c3095b2996f2e",
+      "64": "ce21d1be0b3802ab970d56cf69c75b238fb22a825d7769e1df6ab9404315d50d"
+    }
+  },
+  "coppermine:item/omni/base_1_metal": {
+    "record": "0e824b968a55e4cd5953760848ad7df6c960c3b37e9a4bc7caedafbf7c54e586",
+    "base": {
+      "16": "92fbd384c504ab7a21585ae3cb0a165a6aa7aed2935b73a6ed4a253000cba5dd",
+      "32": "641b48987881838faa49c1a8a3cacd374304fcbcf235772b178a9c792a561998",
+      "64": "ee97080fe8c16afdf94c45d496ea7d0c1b514ecca783019bf80f4814d6c5543e"
+    }
+  },
+  "coppermine:item/omni/base_2_fixed": {
+    "record": "d28622b98d986284ff02acd2fb3d45da0018a2a61042abcedac0a949ca5fe0c2",
+    "base": {
+      "16": "4a5db3ece78f10bbed206c7412138dc96215dd64bddf328728eba59ff9f8a4e1",
+      "32": "4698d964b2d96d0fcecc71bb19044a48a63dc5a5adb785c55c2013e43acbf0de",
+      "64": "14db14eb488f4374bfde6c339d46c3ad48a185cae105a9ddc9ba923ea26d31b9"
+    }
+  },
+  "coppermine:item/omni/base_2_metal": {
+    "record": "6c0c65a269765ce6b43a3290695d16ecff673804cd94331b71fb38684e5fa3eb",
+    "base": {
+      "16": "25fcde1268a6a78df42e43364e7b8afd99020ecebd9f81c6ad6be9ea743480e6",
+      "32": "f110f13a397de166002877cf41369fdef6c9f10e362b2bd8afdc1576ef5ba96f",
+      "64": "ff1e40905feed95b9a74fe0d35b29e3014aea8e25072f227e77b6051a5e9e234"
+    }
+  },
+  "coppermine:item/omni/base_3_fixed": {
+    "record": "b949dd6695dd4555d7b07ed353a3c1ac24e9666809d0b1847e67d95f9f979b45",
+    "base": {
+      "16": "06bff5b38f3108e87be58f58b8bc6f5bfa56707a26e9f1222dbd58f24cfe54dc",
+      "32": "f235aae15683ee60844cae1fdebaa368f10bcbd05b55547d7f502a540a03dfab",
+      "64": "6dad80a6c7db7b87666886a369d9c50c5531bfe4287e9913d7410fdd1eb6967d"
+    }
+  },
+  "coppermine:item/omni/base_3_metal": {
+    "record": "d316b00a7ce39696b72c07e4db3395df7af24f978f8dea733bbb813bf676ea54",
+    "base": {
+      "16": "c4ff61f47348eb336d49122025ba44000eea3b4cabe06d53a6e53ba90c697638",
+      "32": "be8008c9f09ef916ee504bed09a5fb92d4506f4e54b1dc3715b0afed3e517691",
+      "64": "f02f349532afb3de2a810537a144c030149f3287dec20786c1c4d5343eed509c"
+    }
+  },
+  "coppermine:item/omni/base_4_fixed": {
+    "record": "7ebd9d15c7b840115a9d8c93110beca3df3e91737f1ccff3542eb5ca9f0e9717",
+    "base": {
+      "16": "354443dce9c45591683cbc8d157273032bb618485ec090edf83e3c963b5070f1",
+      "32": "77ddfa859663f8a8cca151fa2366414ea61fe80d6b975111bd5599af5283887b",
+      "64": "1d50b7075a9c9b4e3970fa6b54ee85389f9c3f1979321915fdadaf145d07c27a"
+    }
+  },
+  "coppermine:item/omni/base_4_metal": {
+    "record": "8b52b004ce4051b5c15c97e74d7e0c4c985d9aaa3959e0be2eb5ce5e92352742",
+    "base": {
+      "16": "09a42c9c157b6ab1dea66380b8961a2beac2437a50ff0345ed9ca7bbfd51abf4",
+      "32": "3801ca9147d1a076384bf58223b31e7135573d9323d9defc182f85d77798469f",
+      "64": "84c273725b6ecee9952133c3532b16905b384f281abd811943534b797fdc7e43"
+    }
+  },
+  "coppermine:item/omni/chassis": {
+    "record": "a3b084bed0e9c5b4ae8ace4d2a172e1b49121d77df38fd10312c5f38c23aa9e5",
+    "base": {
+      "16": "2e35e646415a46de6c1b9d48d01c503063bd2dae62df8618b032461552bf2a03",
+      "32": "c4da14662f12eaca0e6e614a74584897f1d7e3e73bda3d96787e915406e8684f",
+      "64": "65b2d9d943be86674bf77c7516a44c3ce7c62578e0daa13c722e778d699d8bd8"
+    }
+  },
+  "coppermine:item/omni/hammer": {
+    "record": "02b3cb225e5a1c8e112f976aaad12fdb1acf2cb95b0c17e9c31a00ff3bb5add0",
+    "base": {
+      "16": "8bd3167c8d4a136c97bbd1ed2d5f0eaf32d7611af3caf530adec8ae2cae7530a",
+      "32": "53b52d383781e41a4eb72d34216b06c557836dddc5fc42f6b371ad3ae5aa5a49",
+      "64": "34bd0e843975a7ae3c90d7ff1f54ce22265dea5ecb6cdf01900c52079ea82cf3"
+    }
+  },
+  "coppermine:item/shotgun/action": {
+    "record": "2b6131e76dadee212eb295d5a93e32728c0b9ccb13c1076d9c26b4ac0601aaa8",
+    "base": {
+      "16": "28528f97283dc3aabb486d2e288f24a9681c5ee4e423dc54e09e9781883d5c46",
+      "32": "eb36e2baa080daedfb1d4158e8feeadf0f1162cb2660845a03f5dd8b02ccb33c",
+      "64": "bbc56f048c5ea26a5e98ec1803b09be197c22c1df3ce9f6ffd47b6c4580c6272"
+    }
+  },
+  "coppermine:item/shotgun/barrel": {
+    "record": "caa618c953aec78bd8c0cc823f4d39f061f62c988a3fca099b3166c732c6fdf8",
+    "base": {
+      "16": "5609af93cbe3d0d94caa21326e16f7fe6d2a9fd17ba9e3c05eb378ef247867af",
+      "32": "4d8590484bcf7b8faf653eb6c92ec07d0cd21aaff4a59a197530125f7e1a0a7c",
+      "64": "a857cde0c7b1c06e046c5f8058b5e6d3df39f2882518a03fce727570759ba47f"
+    }
+  },
+  "coppermine:item/shotgun/body": {
+    "record": "435f42e9e92a2514a7568aff67e6e72e5c6bc99c800d2721e9cd57715b8ed7d1",
+    "base": {
+      "16": "86a81ba84dcd742ec93304ce45154e645b2e34ef597e4d77ab8935cbebb08876",
+      "32": "02c1fb9f9ce670359b9b8920f19a4cc1b703a13191c5cc37ea326a78b1e0d299",
+      "64": "5a09875269407529b20fdd581eb862bb1195ce691a75b599f184101b7ca12462"
+    }
+  },
+  "coppermine:item/shotgun/broken": {
+    "record": "d3e2b054dc4d118b1da04edf08c049ab49d792c675b73b4f0447588f6528252b",
+    "base": {
+      "16": "b724eb6e41cf98ad6093d5f33f0786fdde613271cbbe06c89a5613aee32aee72",
+      "32": "175285dd724e365702a75d3476cf95f4e07bdccb8cba6c9a426e5df9a8f8d45e",
+      "64": "8d25be548de61c20d77ba1081f48fee859592b205e8054c4305cf1b5aa77fd3c"
+    }
+  },
+  "coppermine:item/shotgun/cock_down": {
+    "record": "88029e65a7bf0e0f5534adfa141cc5d3d67bf0c0599ad50a74fdd3777fba8769",
+    "base": {
+      "16": "be748d606ca4da2c9cb45f188fc57a812ffb5da6149683c98805b817bb882976",
+      "32": "8800e61f6c83ba910cb84ab1a3285dde389542d4171ed8cedc1bb0cb420c4d2c",
+      "64": "0aab6d7ffe595417d79185fd6d0a6d0c62f5c12ec69ee28a8a19514df5abd4a9"
+    }
+  },
+  "coppermine:item/shotgun/cock_up": {
+    "record": "188ad1b50626e54fa4a40c17ceefb3eb6511a4911bea7d7a901671e305c9dc1b",
+    "base": {
+      "16": "15925d2e91eccdbea8ebb3f51fe14ace97a69e28d60347c6f2bf99179dae9e61",
+      "32": "adfa95fcf2e31161f2ac861c4986a4e043ae053088c8bf5335db706b023fbd45",
+      "64": "957a4883482bc47bde59ac803f75b9eedb6e59bb0bec2c24d8715ece570fdabc"
+    }
+  },
+  "coppermine:item/shotgun/core_bronze": {
+    "record": "82423c7c366f855ff7ff3dffa9cf3eaa2b6b99346ef577fadbe8c462fec9cc00",
+    "base": {
+      "16": "d298950fd2497d67c0e47374e04f9929de6269415b21f13249d20a9e1f3efee2",
+      "32": "19e28cdcf2b24e04251cbb92598c120bfd25f881095301c7d50592db3fec67bc",
+      "64": "46f6f1f4d66f45ebbe8992f50711e688a3abbecdd5ce7457a41a80b16f610113"
+    }
+  },
+  "coppermine:item/shotgun/core_diamond": {
+    "record": "c8216ee3b069934dd3d640577bce00adea4c0a8d7d43b4c1bcb74f8f2fdb82f8",
+    "base": {
+      "16": "c792afaa63de667ae11d39c41e45fedaf9a90e4ccdd426c999a539752f2af99b",
+      "32": "fe72fe6711cf7f0ec3770b46c9f9f1c52618cfe69ba5ff14352380e09031e4d8",
+      "64": "0a985eb4951d3ae400c3a8bb44fa79d7cab1751c5f965dafd5d8dbb354f8b6d7"
+    }
+  },
+  "coppermine:item/shotgun/core_iron": {
+    "record": "75eaf1b3cb8766c302afeb9d18ed8178e693aeddc9b2d894107373d49e79cb8c",
+    "base": {
+      "16": "208df99dc55d325dbd578133a63be88732d3771df7b5a941c4cb657cb2834bb7",
+      "32": "d9be7f9d53ef41d9c8d756ca4692ca7554cb142e000a6f21d5415d0e9c156aa1",
+      "64": "f1015db3037991066e4b0d9d202fb2795dc8d9d3f72f925893561961dbf2e5ec"
+    }
+  },
+  "coppermine:item/shotgun/core_netherite": {
+    "record": "3d7036a28883129703049ff475541bf4d802979b30af2ee34f67837cd488f42e",
+    "base": {
+      "16": "0da6371c4b49b685a7ff48508fc1eca28e203a4e435f14f3092e0efc3fa278fa",
+      "32": "a58578a93d09aeadf8f45bf298c611b0b80360c0107955c4d5da7a996b46e475",
+      "64": "1c43029225510328ff17f036f0a69d3b36f89f8b262fa6f5aea79f66b5b72bbb"
+    }
+  },
+  "coppermine:item/shotgun/core_steel": {
+    "record": "366036231a6655f44e83788cafe1212c9c5f2163101b74a3898cff35c750f78b",
+    "base": {
+      "16": "28ebb696b44d7ad12639bd1fbf75b3b11dc37edada21a692c2cfc60fe52a549a",
+      "32": "975299cfd6bcf27b998853d0e7058c97ed3eb7b293fa0d19d0c8de3abcc1080d",
+      "64": "ba6d96c9f0f3201173d4b0bb6265c1662c8bb915e1ff62fc06a54627b1b0ab50"
+    }
+  },
+  "coppermine:item/shotgun/double": {
+    "record": "f3134a009e68e10d409160b8378ccf387b39ed6fbb11621a9a09e1f5296a15d9",
+    "base": {
+      "16": "c3d1430a3660fb397de368c1f1f1d24273fb59eab511fbf07cf6d4c16cc03016",
+      "32": "b106d2d6bc0d5356f54b0dc7d0caf9307a148c8ef75694bc274a0cd9a403ba84",
+      "64": "bf06397e7ecb423d87ca350d0959caf9bb62766dba20b3b8904c4a25e41c2287"
+    }
+  },
+  "coppermine:item/shotgun/gear": {
+    "record": "4af882e003700060318b1da4d64f6ae4b90f733071f773ff31bd36e080b88201",
+    "base": {
+      "16": "49d29d1748d3501d7608d1fc579b7a21e2c7355a7f08e2bfde76f42e37fa73f4",
+      "32": "c081c23ed45b1994fcf2ad2f1d1a5ebbd70e13d29399c3b882dd13a748b083b0",
+      "64": "e8c2db9c11a0d73bc39759aae1b36dc68150c7e1d3551b6e06ad5aec31574bfa"
+    }
+  },
+  "coppermine:item/shotgun/loader": {
+    "record": "5a51d4dca717494d4cdefd9203e931b0d8e6c4dbbcc122685af930bd9f8de6b8",
+    "base": {
+      "16": "846e7b88bac3a7dd5503e79d8dc9c35af8498aa48eb08c5a20d6d88bb500a2c2",
+      "32": "a5dad0c7d118dbe787aac9617b8dd7a0a7fad1149e145d1906c3911bc1555b24",
+      "64": "04740c5e316bcab830417f8037f92c71158441cd386730c9680683f400298d7d"
+    }
+  },
+  "coppermine:item/shotgun/mastery_3": {
+    "record": "bc6d6d4f6ac48fa77a7b347265c41df3487bf02a167c478ee198bbf8a650136f",
+    "base": {
+      "16": "08341cf2125f64eeef7c70dd9bcc8b787cb290060b181916a5988dcfa9067608",
+      "32": "e7005974d36e500d9798b5b26f72cf12a6e5e320ef7b17016b4c56f2b998db89",
+      "64": "cfec54c8892979c254dd976b8585dbe57c06b8e010ac58540e099c46ed8d13a8"
+    }
+  },
+  "coppermine:item/shotgun/mastery_7": {
+    "record": "cf41e8d667f08478f40706ea4f85854a455eb0d63e6e1c460703a5d8d8969c2e",
+    "base": {
+      "16": "b75bdd85e1a627da835d4ca0d84e15071775d6b1dad6fa3a2816d67ac65afdf6",
+      "32": "a54ff82caf31e41fa8ebd44efb57836aa0e46559e93c46c9bb963ff59c4305e2",
+      "64": "d9b6b5dd331f48d1b530e47626fe747f51d9e89a4fe811c206f9b1ffbf571f4c"
+    }
+  },
+  "coppermine:item/shotgun/repair": {
+    "record": "3d887fd441a8d2ae1468ad62356421a0a3208d4704c59a4de3154238d74b199e",
+    "base": {
+      "16": "b4f555e0d7c032583178d933cfa78452186dd1c497775dcbf8e6826728758330",
+      "32": "d971f7f58d425c691ed5aff711285bcb6671c498841c1e4a0b9dce2697457e5e",
+      "64": "cfe038dd228d01f559f0ac1e894931bc66744072665728dc269930073edb3756"
+    }
+  },
+  "coppermine:item/shotgun/sight": {
+    "record": "3ef1006cd3bcc06defed213f6dc0f67b4ec1539d96815f87994640a3aa091652",
+    "base": {
+      "16": "b3d7481201870936c82e048630c3301a907e128bbb6a57f47d76a5085b8494e6",
+      "32": "7190b76efd035987b2a53de82e000c29b2d918c70a6f98a84616912507e7552f",
+      "64": "26389a7f418aefca9afb41c2ac228965efa7b50e47c60c8f707b9f9ef53982ce"
+    }
+  },
+  "coppermine:item/shotgun_double_barrel": {
+    "record": "aa61ccd65b7b422ad91740ec031c2a0393c1a0637225400cdf6e5026cd3037cc",
+    "base": {
+      "16": null,
+      "32": null,
+      "64": null
+    }
+  },
+  "create:block/saw_reversed": {
+    "record": "f8223d930689d6e43201c693230cf17ec66172e72b93e860ad133cf0ba43aa3d",
+    "base": {
+      "16": "7bc86d582989cdb5a04a38c85f6cbd02b8a9378ad6cc29c5a872cd6ca7248fb6",
+      "32": "35f167f524824b805c3287c14639149dcd00f83bb9deb160be9f4897c6a15872",
+      "64": "4d74d9fbc78585da3d3f8b17f3dd7d8cd264f1435d2241d6a579e7cbd8fa8ac1"
+    }
+  },
+  "create:block/static_saw": {
+    "record": "ca6365265391580487a21df4b98c1249a123d1268134391b91724a50ff3f2ab3",
+    "base": {
+      "16": "cf7f48e2d7a2dfb7acc3a02534e4562ba72f5ad8fd75c2ddca1da977c9520859",
+      "32": "c0044f2ac8d6d85d9087a43bd3579e057747753f447ad6c6155b56650a6cbdfc",
+      "64": "6dc60c1077614d01c83b9d8a2433682c83c2f75b3613bc881b10c2edbced4ccf"
+    }
+  },
+  "create:item/brass_door": {
+    "record": "5a3079ad60a3f7611089d53fd1d97a929a9a7c40b187598aaa4684370888b1ba",
+    "base": {
+      "16": "950e1f579bbebfdc57c43c82b0417e05b7c0dbb0d9e03e54650fa0e6fd15772d",
+      "32": "678a3715d9555b339091dccf40fbdc77cd658f94d8a3905d42932ebc3a58f70f",
+      "64": "0539a9b8fdb296091908cab9afd14c76e3c9d9d7be32dd97e53ee8914a764d15"
+    }
+  },
+  "create:item/copper_door": {
+    "record": "2bd93d3404985565bb17929ac9ce9b7c1268ceb42d1eee12a1730c92299058ad",
+    "base": {
+      "16": "4e58dcc9e1d0a0a007d0d430a9d026329a55754e435f84d967fcbb15fb3967dc",
+      "32": "5ba4766118012392603e9a6001175c9f2f9fd4948520b0ddccd0495c0694f2fc",
+      "64": "67aacc80ef13f03af958038a32c1fd17e81065a3cc76881f41180ee94cb94144"
+    }
+  },
+  "create:item/train_door": {
+    "record": "6beca419a2bbeb43c0f68a3c396a4b9aa3bd562bc81031547913049a5551de43",
+    "base": {
+      "16": "d2df42a4653f6fa8c1771ec634b350e80931be23157a0be782d0a7241dc06df9",
+      "32": "91a3fffc91ebcc6cbbb8fc154704518946772643f4a6bfb2cfa906d589c644fa",
+      "64": "4bbc24703b927294af5b332c05a39f7ab673461af1b8d0f5618c78f46adf09fa"
+    }
+  },
+  "minecraft:block/grass_block_side_overlay": {
+    "record": "d65ad9856e2614415cbfa87bb0d40bf24f371d5fc54043b07c624fd591a8ea78",
+    "base": {
+      "16": "3df4335ebcdafe6af1dd2c5a5f45f17b447882b89db9764a19f8cca8a40fda3d",
+      "32": "0bd9314073a3c1197c62f619da6bc92a0a6d6211e24dbbe8938280e63c038bec",
+      "64": "94f1fa41d5055c15e42a2a84dadd49c624540e84d78f3157c4344a1669cef4e7"
+    }
+  },
+  "minecraft:block/stonecutter_saw": {
+    "record": "f3eec212853aa088b7213f8fad49e01622ee9bfcf7796ca451286926d39379dc",
+    "base": {
+      "16": "852bbd8ed4ddf9e1795f53f3401cbfb5a35a4dca9fb201976c1adb5010a42a91",
+      "32": "5e8591f9804c8d5193cb59d41f03cb92b45c75e5fd8e61f7971e01b215370725",
+      "64": "ca75def283ade65f7a7ae837b5b56e60852ec427b732889fcce669c2843fffac"
+    }
+  },
+  "minecraft:block/sugar_cane": {
+    "record": "0fb5a7fb7b91eaf49675a153fa0bb804775ec362ffaaa304bbefe97be354845d",
+    "base": {
+      "16": "293038b1e5c3cf380c4c472d9d4858a771ba01eb77cdaaa006a480c40990e127",
+      "32": "9825ca1852beb05069acb0c6aa6dd90965430186c70aef90045116e2a17074a8",
+      "64": "de67cfd77a7c15548f3434f6cf100a1899348c2c161b9201f541a5e23298e97e"
+    }
+  },
+  "minecraft:entity/enderdragon/dragon_fireball": {
+    "record": "07b94e998b5e5dd3369cf44bfc8b37075a31b4848b29ff50a2cbe2e2c847f892",
+    "base": {
+      "16": "2cf977531a1889533b4238bddc12c26d9173e87fbdb52634cf0c58617f7673b2",
+      "32": "380cb4951b38cdf596133db0c69b2c36362afb814b098958100f69a3c9aef5df",
+      "64": "1120e79d63573216d5bee8afee677366f23be3ff5cbb62ce6444ee2fef0a41a7"
+    }
+  },
+  "minecraft:entity/experience_orb": {
+    "record": "e27d281b04d35228744c39ed6dd98f4c3adabffe0afd7a0413766b22c7bf5b6b",
+    "base": {
+      "16": "1d0f62cb8a95377fbf6b4158558ebb60e2f7214f4141bd2b00af185a4ffe80d3",
+      "32": "1924705638a857c99a96fc702eadddf3725132f208d750c88db67657c28f6df2",
+      "64": "b9bbffb66eb326b9343529fe0c0baccf59b6bfb431d4163e53b520bcbaf9c32f"
+    }
+  },
+  "minecraft:entity/fishing_hook": {
+    "record": "9de120f8218260bec0d4f0910c2c4929605ae825b43d89f44b120120b211eb2d",
+    "base": {
+      "16": "d9eea1909997df51c8086e0c99bdcfec913705678a4356cae5d3d4365a40781d",
+      "32": "0081cedbdc180f12fa62369e56d2669cb1dc3a21dd7d713222bb72193e765af2",
+      "64": "0f05afc42777f874c696892f0606f608c7cdc45c2b6119e12ab0adff043287f3"
+    }
+  },
+  "minecraft:entity/horse/donkey": {
+    "record": "0a78b633c40229eb82fd19dd396b0dcfcb81cb4ea0b670f273e3cf3efe2f8c1d",
+    "base": {
+      "16": "bb291b67d572d6cdacacbf50c7cfdb16f9b6f069da811d830c34c2d3967522e7",
+      "32": "8bffc6fc9d9e7d2ecf48b4bfa633ad10f05dee7ae54aee7a366843b3638fbb09",
+      "64": "0f553946a966b1f472fdab30d4df6b95bf8ddd3a99852d352029c0b05956fbd1"
+    }
+  },
+  "minecraft:entity/horse/horse_black": {
+    "record": "3b13c712e2315caa567978e56cf471689a3c6db157f6f6a235b41887b374ef20",
+    "base": {
+      "16": "5d819e7f536ddf1160763ad1bbc6b2f2e932ef38484b309a4430d20350b30072",
+      "32": "4ed458456ee7a4364e74d7c96d67b609a9674490a71abb9b021b8e2e1cd1f144",
+      "64": "144fe6e6bda7f82a9f27f355e2f6d65f7f951ac62f0c74c7c083807c441e9297"
+    }
+  },
+  "minecraft:entity/horse/horse_brown": {
+    "record": "9c92cef080af77bfcfd940cd6274daf6c7a101367e020e84aa77918b4439687a",
+    "base": {
+      "16": "af7af8cc57753c643ea45b12503a5432e48b2104c4d33fb1f2c14e459e0cde1f",
+      "32": "f87dfc88842f89411056af53bddbdd55087d1d70b29b370eb38ffa25e269c0eb",
+      "64": "d6e16553bcb4550a3208db0118b7abd2109563364c4cbfa7b0aa246913ef9cdd"
+    }
+  },
+  "minecraft:entity/horse/horse_chestnut": {
+    "record": "51d4b713345195952d2a84250afd96ad8684fed03a2141753560dac59719b8c8",
+    "base": {
+      "16": "51c2b06e415cb63ab4a2eeb62b330c5033049d57c408826e68d8ee7dfa753e8a",
+      "32": "5d06ffb49781bd8d0f6bc56cf6193fa3fc5699a15b6d8341c65abd9f67126108",
+      "64": "c92a1e076b81dcaf9c0fdb1caa484ad0b17dfb292202cdcc6e5257458d37dabd"
+    }
+  },
+  "minecraft:entity/horse/horse_creamy": {
+    "record": "476f15394c26f14267054731ec76870f6e64b32ee557bb514e53c83a30891de6",
+    "base": {
+      "16": "fcb82c491c926b0211082c4d6830dda33f779f7f25a46df6f3bc181bd765f952",
+      "32": "87f3961074fb86731a23985daa88c4366241cc230fe47dca2ab90b64b380ac9c",
+      "64": "e2f8c0c2b47361d70d91d234ede82060992ef4b519dd1179afedc1aa76690ca4"
+    }
+  },
+  "minecraft:entity/horse/horse_darkbrown": {
+    "record": "4893083ed9a59de96927b370b9783399132b3b4b2928aa6da736408a6d4f1356",
+    "base": {
+      "16": "78b97d8ef5ba39064484feddae538809b22489cbd54b835b4ed927b249a372b3",
+      "32": "b1a0d94f159b63dd2e6bda1a7001a44584db83a1d54b3748b53e8462d53ab2f5",
+      "64": "faf62f441c4169f29f5c95057d663e7af36461b12875c2dd25a19c4b99eb8366"
+    }
+  },
+  "minecraft:entity/horse/horse_gray": {
+    "record": "a09546d980bc51c1621f77971edb824685879e9842da04aec606bb501310967c",
+    "base": {
+      "16": "b4b073370db80c76e64470273cd521664ab9a236d5f2214f238d618cd0424956",
+      "32": "8756cd1cdb9a65b6e5d92f21e4bea530934e16dfb347b6a4b6f5461ad2fd2b97",
+      "64": "f080fe9fd9ed6ffa42295edc12ec588885b187025c660b729b5bc77d65bd2b53"
+    }
+  },
+  "minecraft:entity/horse/horse_white": {
+    "record": "6c9c1f3d1112276fec593ac79bc5aac65d440dbde5189aa668d1d0c2c9f4b20e",
+    "base": {
+      "16": "48f1b65968e088e66affd6522982b9820e02fcd328c8284ef992ab0ed764b876",
+      "32": "d2e4ef5acec8008b4b3848dd11f4a9f9ca0739ea27248fe8491b3eea1eb8d37d",
+      "64": "26e50c8b1e21b2aa350d5f7db45281bcb311d532497ee8d16125e2e3ed31c316"
+    }
+  },
+  "minecraft:entity/horse/horse_zombie": {
+    "record": "f3d20016268c8a9c86c29fbd363f2d383c0bf8ed6cac117b769ac94c68d2ed11",
+    "base": {
+      "16": "fca4bea7d85bd732320254510b1fe4cd758cf2c57b8e2590ce6409ec12850ba1",
+      "32": "e75b9e3fbe81312f31d4e47dd479d300d9c86f598a95a296d44ab281d2b48763",
+      "64": "8a8bad814812e4dda1cf4457cada589a5bed7211388e426fb794d68dda2d9ce0"
+    }
+  },
+  "minecraft:entity/horse/mule": {
+    "record": "f4565d92f8fe512e0284a77a67906889334013fd77aba8c394bd82034cabd169",
+    "base": {
+      "16": "e7b4a104ae589ea047cad346df1b76ea11da8629fdda593da024707a136b1186",
+      "32": "ac8c160a6bd326f8aeb4d50e2320a6e00fef55e81b1fd57ab853268b8f83512b",
+      "64": "f7ceabef83c2468244d35276d81121afbadf70f6d795e3d5a3f5a6926b6d3c5e"
+    }
+  },
+  "minecraft:item/bow": {
+    "record": "8d9470b760312f0f4d9909a73dbd0387bee93e012abe91026c91a9dd735f949a",
+    "base": {
+      "16": "9948f69ffe0b73aa332d477e696aed154b8d80bb3954523eb30886f22eb10b44",
+      "32": "0f1e62ca2f5b66665b8362ff0651b0e1d708594d3f85d55d003b9a539760532c",
+      "64": "cebd3d6e6d14d2c6aff4b251ad80376e7451248b43b0ec2629eaed99de34af48"
+    }
+  },
+  "minecraft:item/bow_pulling_0": {
+    "record": "087910ff91dca9c8756e4b287c9372fc08d9a082cde003ccfa146a93c03f9d8b",
+    "base": {
+      "16": "0f929f15291e4cdd04591c20f00281a6c58b97205304e1f8e182a5b80f66bcf6",
+      "32": "53037c8a2d87a1496078ce8dcf469200eff92224c1f30ce7a2ff8d0f782704f5",
+      "64": "704a8dba2e74eda0cec91311433d34ffe2a89aed06a4dd96a3e989575f6cd78a"
+    }
+  },
+  "minecraft:item/bow_pulling_1": {
+    "record": "e3ccd5ad6e6f6b6fca5891795a59ba2cb69ffef5cdc26b6a412fd8081a92aed5",
+    "base": {
+      "16": "a25b51507a555d2925f69b4980f0a51274e4f761876c50e063ad74bb8741227e",
+      "32": "dbf4730577432922ae08f6cf5694371631f0d8a5c1eb7a866c4b82b0ba1f5498",
+      "64": "63f53b6e43e4146ac34edbd1474219daa9f74fe123c1690e4a9473ec440d3389"
+    }
+  },
+  "minecraft:item/bow_pulling_2": {
+    "record": "0dbfb968dd6fbe08a1c45ffa11e101dab943907b38161128d1444b4dc37307f8",
+    "base": {
+      "16": "c9f48b77b2db41a0628465a76feff00d74ba8d78fb589b0d8ae23d3e20c17552",
+      "32": "821bdad81eadd0b1c736ce8fa8b368ed5d5cebde455a2f3ddcb72ed2121a434f",
+      "64": "961beb84802bf344525a8dc03b7fa7e24696e65d19fea9a33ac5b0f34a586e03"
+    }
+  },
+  "minecraft:item/carrot_on_a_stick": {
+    "record": "15a27ef8c8e5f86e4789be3b981237664dfe13e7954b1881686154eabe4422f2",
+    "base": {
+      "16": "bf2669d198e8014958f4fcd478fa9a96fe8e473f886b9c73b33c7575a18efbad",
+      "32": "be82dc4d343170cf8084ab9f0e3678517cfb2bc676efa2bc8e16d8b6f581268c",
+      "64": "c2812fbf2cc94f7333887c26cca372575c82b217b9ccec1c00d96e175da2f535"
+    }
+  },
+  "minecraft:item/cherry_door": {
+    "record": "f73bbfc7aef9f8d6f1f500d90e63b21c1db278ee32e371a6a47a1f82f9467623",
+    "base": {
+      "16": "eb0e55ec5e2c11873aa5b95e20698f9618732532708769c6e895208c82a8aaae",
+      "32": "936fa52bba2ce934eb43bb91d0ed27750a219bae6de05d8f0d7d88f86647145e",
+      "64": "1a69be4f2ccc2dbc9a100ece6c8090dd2984796096ba1cd266d462d8891d0048"
+    }
+  },
+  "minecraft:item/cod": {
+    "record": "fdc1e9e3001f3c2e1d986d16a6f37105ba0d26d7f7fff5f3529882968ee83194",
+    "base": {
+      "16": "b1c348d7722b2aab3ce3412921af0aef73507c0fa9286c20055b25416e618fac",
+      "32": "62b4a6b975251cbd1ccda37f65b2aa4a8fd493f5eaa012245372fc9311a65793",
+      "64": "081927ee700024f60dce18a5c3b19c0677e6bbe03c808d8491fcb35e22e476ea"
+    }
+  },
+  "minecraft:item/comparator": {
+    "record": "1161f882610f45362db09f18cf494ab062fa1ca2951a051cde91e068b0ec9aa6",
+    "base": {
+      "16": "229eee2f08d01b11186d4f49c244a40091e2b5f8f29958011f3b748cd02755f4",
+      "32": "4993776a3112dc967c0e11f0a4458628be03f5314d3c76127e6cc0602645e076",
+      "64": "f3bc5383618609fdece8c2472303e76be576ad679efcd2724f3a8a9e90123790"
+    }
+  },
+  "minecraft:item/cooked_cod": {
+    "record": "605dfa56826cc73f457dde2b2dae1aaabf57560f1382946babf77ae9bb8c6be4",
+    "base": {
+      "16": "19d3840e9a806b5ae05cae636093b1dbaf64acc4289dd0a61af4e25220ec0d57",
+      "32": "ef8828ba9b0caf2bcd787180799dc93859c10c19f9a185eb41483e21091eb6aa",
+      "64": "52928bbfd14c08738e675168c0a757a498d74b680d57520a2d02c19e55ac7594"
+    }
+  },
+  "minecraft:item/cooked_salmon": {
+    "record": "3b2f192ff9ef58f3b595972e9ae842c8ae483f9f3ba237e95f950eec3f7d0e02",
+    "base": {
+      "16": "128625ad992061994a520646785f4e1c69982e78606fc00b75eaefbd8ccb6ad8",
+      "32": "c1743f8a6f27f74427cc0d64949faa1ace2862233fe4928ac96e178037f61d07",
+      "64": "d0d8c6bf6cfb451473d8f186a572ab57e77e17a911fb9b7e65aa0dcb18bb93cf"
+    }
+  },
+  "minecraft:item/crossbow_arrow": {
+    "record": "9c59beaea9c709d32809d67083195f413cf84cfe001b9b1ed2efcce94727a816",
+    "base": {
+      "16": "c944c6ff11def93fc2cfbe3e3148f19da83316dab30c6db1acdfb75e62a448c7",
+      "32": "48606b923d7374c41a38fa655d1b5fc63418ca8d398dc4ae076de0835eb4718f",
+      "64": "7b1a9d24167049679d3dcd237f95a9190eebbe52f91171c5895a893608d227ad"
+    }
+  },
+  "minecraft:item/crossbow_firework": {
+    "record": "bfe51b5f8d6de907f53e7e395ed77ddbc7a46a585b57bd71c0c00ccbd1075843",
+    "base": {
+      "16": "cdbc75d32c57ace7702a8d0fbb5c6b5d465056d14acb4a4a3bb5b5c9e0956551",
+      "32": "d41ffd21d1bd7eb2f7ba808cd6ae932148531cf52b28d7e0f01fd0dc4d37774e",
+      "64": "237f08405f11e6879bfd096908d678877d4a0a41cfd76214006fac2e5eb3e875"
+    }
+  },
+  "minecraft:item/crossbow_pulling_0": {
+    "record": "a4823816d5f89322dba269749fa37f613a40ce9c5a1452cad31c45fbf697dcae",
+    "base": {
+      "16": "aa1c00761779863b37d6b84b20f17e8af5aa1c54ee404e87993d5f1cf4831d39",
+      "32": "5164407e4646367162ae507f265f2ade248af89ab127bef3ce54a1f2463d1f2b",
+      "64": "e8e3e52d6ab8b56bf42d75921bc9653d95749454ac6534a5a3df36a146a46b1f"
+    }
+  },
+  "minecraft:item/crossbow_pulling_1": {
+    "record": "2428275b8e74bedf14e4f63d4833c15e31be348bf046e5c62789e35841d5249e",
+    "base": {
+      "16": "f145f3586f23e517630bff77e9aa072e3c582a5e7cb02ba16dc15e9ff08000e3",
+      "32": "4977251e11e092917c528a5621e5cf3dd5276d0af0cb3261b75f2c2796004d13",
+      "64": "40a5a47c92e855c7bfe30b9016c6f06e33f548a296028292d143df25e2837ec3"
+    }
+  },
+  "minecraft:item/crossbow_pulling_2": {
+    "record": "edd5be86e00a67e0b8eae644e94b13cc1c38038a7235a8a1a9c0326e7f2bf3c2",
+    "base": {
+      "16": "aa721c1c85a20440c9d3b2653464535157bbb869bc8ca49cffe48a80529d223c",
+      "32": "859638c3f40f0bb693e11e123a6db47b2de11c6e85d976e42071adfcf798a6f0",
+      "64": "3174cf7979f34bb4d15bd501ca48debeefc6fcb5b2ea5649ca0bb040b947e132"
+    }
+  },
+  "minecraft:item/crossbow_standby": {
+    "record": "cf35b88e8eb8201e87f85eb423223a24eaabacb84a7d0c45a44bd387edacfb50",
+    "base": {
+      "16": "3031f250f90fa1ed7f9fd2b7b0f2092eade0ce6da3d1295123d68cd31e541101",
+      "32": "03126527271bd45b863e07a0917202f89b069b920be523d1e871710553d10962",
+      "64": "d45fdf1dafedc3ac8005194c87c57cb9f2c45f811c91f15ca38c0553c3e8b180"
+    }
+  },
+  "minecraft:item/fishing_rod": {
+    "record": "d2142689c14ce1a392fc255b2feb38168e78c63b43554a45b8fb179f3bb27f58",
+    "base": {
+      "16": "94ac93f0788b65ae0f2e5eac3309e95ed8925f985b827c62069484edaaf97ada",
+      "32": "457b8b514232d5b009130a8dcc52cec77fcabbc94103da8f653c16016d7a87a8",
+      "64": "1a95f9ad5d83e67ddf77def0a8b819b919968b2c49524866f685e3cb3f10407b"
+    }
+  },
+  "minecraft:item/fishing_rod_cast": {
+    "record": "4d51dbaa58791deaacfabcb590ce76d8116d518b9a06bd8a8a3ef3eec6d9885e",
+    "base": {
+      "16": "4d30097bd8294d67ec4c6871cd68ff3d65c69ad6522196ccd4b2341aaf70090d",
+      "32": "1048a9192be61f9b765d1f7df0264e7902e1f4b79920df92e45f230662a7fca0",
+      "64": "d1ac47e25bddb5bab1e6ef425021b82ac1143b3f4771c08f6f8b3dbf9b22e7e7"
+    }
+  },
+  "minecraft:item/jungle_door": {
+    "record": "800e5ee81eab83d3aff215661c6ceb6aaa9d79ba37d352337e5cb7bbdc904195",
+    "base": {
+      "16": "2bd06513660ffd1c64d95a0b5ab2ed7a54d701c478c0a1a8c838405bce843b00",
+      "32": "3f43277dc012e95a61c36eff9f3e737e1f8ab2d54aa7b4248fec2dfc391e3300",
+      "64": "0ed176136bb77b3b43206ca6a7cff2ea240423d06c31839e86e87ae2cc1e4a29"
+    }
+  },
+  "minecraft:item/pufferfish": {
+    "record": "18411e10451ab1ed12737cd191e9185f479270b7b8bb784c7431247e7631c06f",
+    "base": {
+      "16": "9b13cafb07e4a5946f9e53772348b06ee0868e3fa3897f22c4ec9d0425b3ad62",
+      "32": "181f3ded270973f88956cb97374556d45355dbe9bd34d6c1a3c3c4fe6863386a",
+      "64": "fd2030f12aa34f827e7f07b958313ad6e3108050dafeeac8865c4c52375b246a"
+    }
+  },
+  "minecraft:item/repeater": {
+    "record": "f36bcbe8fa503711b46a891d41ff5b7901f927e392c9d519ca59ee63ef867f11",
+    "base": {
+      "16": "a9139b6b68cb175dfb82f7cc9b3caefeda6f7442e90aced5f2abc629256f578b",
+      "32": "59a83db87045f884f8cff17bfd10435010db1240e8baa22ae26129421391b149",
+      "64": "45f3e7d7656e5114a00d3814bad6307c4b31c34e35ef8cd815470fe1c27e6ba8"
+    }
+  },
+  "minecraft:item/salmon": {
+    "record": "ddbbd6f4a40c43983b4c5039108466daf021ba035d3a64507c29f8914ddf6153",
+    "base": {
+      "16": "6828bb510b7b7ec793edafe932b5d71b867db3b383f99893f50877a38d93e363",
+      "32": "357d3ab749ddbfd61bbffc39eb3efec94dc0d17f376f2ae4bbb374aa382a5847",
+      "64": "629e3095b2e0a1f42be1aa6dd6091e02b3d14ef006e0469d276474045cae32ea"
+    }
+  },
+  "minecraft:item/tropical_fish": {
+    "record": "983bb6d376850da079e592a38df0dfadc122d9236c31b73eb5b022f0a5dfe637",
+    "base": {
+      "16": "296e896be794467b3c975f834a75f66b705cb71fed93b08c86e4e86c97a2ccf8",
+      "32": "cdac032e6b5e72902a91f294f53e8cd9d8253e3f304693cfd047bd97ed54b80a",
+      "64": "7feb2fce5f6d03d1f3a93d883c1e42d6e8e0553cec52a97a7ffcc8b4273183ce"
+    }
+  },
+  "minecraft:item/warped_fungus_on_a_stick": {
+    "record": "93de436bc73cef3e05adbf47aacc54b5dad967c053852bda07d72929d332031c",
+    "base": {
+      "16": "f849624d6279a7cec8a7d49a65e2321ed8b9971269cb2088122fe55bfb0e4e5f",
+      "32": "7be786742d5f203f0254048790c7e90dff9c3e00f5f592468820c9621a975b56",
+      "64": "592c27614bdbcc0e62944c00ecd17f1dfd26d634ea2613c7dd41b68a1c4d0d40"
+    }
+  }
+}

@@ -1,0 +1,4 @@
+Steward · informed after the lead's pin announcement
+f3689fcfc98e3561829bf488ff439d0ecc83dfaa
+
+Before opening the candidate table, I expect one click on the new Send 4 once control, while the builder runs and Deliver is off, to divert exactly one batch. I expect to see a live commitment and an undo action while stock is short. After pickup I expect the path to be next, without a visit to the courier, a lever flip or an action after delivery. Then I expect a third refill to sit at home. On a reset, cancelling before funding should cost a second click, leave the port empty and let the path take the first refill. I already know the proposed behavior and button names from Dispatch. The questions are whether the UI tells me what is committed and whether those expectations survive a real refill.

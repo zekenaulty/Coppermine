@@ -162,5 +162,9 @@
   "crew_accounting:0": 6,
   "expedition_preview:0": 3,
   "masonry_choice:0": 3,
-  "courier_returns:0": 16
+  "courier_returns:0": 16,
+  "trip_choice:0": 4,
+  "masonry_reversal:0": 9,
+  "courier_pickup:0": 12,
+  "batch_custody:0": 14
 }

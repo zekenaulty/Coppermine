@@ -1,0 +1,33 @@
+trial	Central	client_tick	action_id	kind	input	meaning
+A	12:56:53	2087	83ccb4578669	preview	click 370.5,211	If I send first
+A	12:57:06	2350	d0c523bd2a7a	live	click 273,133	Deliver on
+A	12:57:17	2563	9d33f6e78a59	feed	QA command	supply four stone
+A	12:57:52	3261	ebbf9000b824	preview	click 370.5,211	If I send first
+A	12:57:53	3284	ee806cd3e5fb	preview	click 269.5,211	If I pave first
+A	12:57:57	3365	bd8eef5e7042	feed	QA command	supply four stone
+B	12:59:05	4712	1cab57d59f4c	preview	click 370.5,211	If I send first
+B	12:59:11	4829	19be6deac11a	live	click 273,133	Deliver on
+B	12:59:14	4897	d9b9d5880463	feed	QA command	supply four stone
+B	12:59:48	5586	3e46a85236fa	live	click 273,133	Deliver off
+B	12:59:52	5648	468db73a6d8e	live	use lever	release brake
+B	13:00:00	5813	8da02e42adb9	feed	QA command	supply four stone
+C	13:01:40	7757	c97eb7ccfa9d	preview	click 370.5,211	If I send first
+C	13:01:57	8111	886e2b0ecc3d	live	use lever	apply brake
+C	13:02:03	8227	ba8b018a5570	live	click 273,133	Deliver on
+C	13:02:13	8414	55155268704d	feed	QA command	supply four stone
+C	13:02:41	8976	10210e4744d2	preview	click 269.5,211	If I pave first
+C	13:02:52	9208	39f4d2a40be0	live	click 273,133	Deliver off
+C	13:02:56	9274	320dac8baedd	live	use lever	release brake
+C	13:03:03	9421	94b75d44b120	feed	QA command	supply four stone
+C	13:03:25	9867	bb4fbbd6307a	feed	QA command	supply four stone
+K	13:10:59	1561	201993c6909f	live	click 320,239	Send 4 once
+K	13:11:23	2039	9546b4db53df	feed	QA command	supply four stone
+K	13:12:06	2900	8f26bf15e21c	feed	QA command	supply four stone
+K	13:12:28	3355	c7a5844a19b1	feed	QA command	supply four stone
+U	13:14:14	5400	0a20f89dbbf2	live	click 320,239	Send 4 once
+U	13:14:17	5453	dda15157444b	live	click 320,239	Undo send
+U	13:14:27	5658	9f6eea4944ee	feed	QA command	supply four stone
+R	13:19:18	1354	77a68cc85bb5	live	click 320,239	Send 4 once
+R	13:19:29	1569	9a56f5158ea3	feed	QA command	supply four stone
+R	13:20:02	2229	a796803eac98	feed	QA command	supply four stone
+R	13:20:26	2710	8e7a5d8eeb67	feed	QA command	supply four stone

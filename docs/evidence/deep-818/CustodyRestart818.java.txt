@@ -1,0 +1,292 @@
+package dev.zythis.coppermine;
+
+import com.mojang.logging.LogUtils;
+import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.StandardOpenOption;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.core.component.DataComponents;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.nbt.NbtAccounter;
+import net.minecraft.nbt.NbtIo;
+import net.minecraft.network.Connection;
+import net.minecraft.network.chat.Component;
+import net.minecraft.network.protocol.PacketFlow;
+import net.minecraft.server.MinecraftServer;
+import net.minecraft.server.level.ClientInformation;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.server.network.CommonListenerCookie;
+import net.minecraft.server.network.ServerGamePacketListenerImpl;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.storage.LevelResource;
+import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.neoforge.event.tick.ServerTickEvent;
+import org.slf4j.Logger;
+
+/** Disposable dedicated restart. The marker identifies the four installations and trips, never inventory. */
+@EventBusSubscriber(modid = "coppermine")
+public final class CustodyRestart818 {
+    private static final Logger LOG = LogUtils.getLogger();
+    private static final Path ROOT = Path.of("k2-custody-818").toAbsolutePath().normalize();
+    private static final Path STEP = ROOT.resolveSibling("custody818.phase");
+    private static final Lane[] lanes = new Lane[4];
+    private static int ticks, settled;
+    private static boolean stopping;
+    private static String step;
+
+    @SubscribeEvent
+    static void sample(ServerTickEvent.Post e) {
+        var server = e.getServer();
+        if (stopping || !server.isDedicatedServer() || !Files.isRegularFile(STEP)
+                || !ROOT.equals(server.getWorldPath(LevelResource.ROOT).toAbsolutePath().normalize())) return;
+        try {
+            advance(server);
+        } catch (Exception ex) {
+            LOG.error("K2DISK FAILED", ex);
+            stop(server);
+        }
+    }
+
+    static void require(boolean ok, String detail) {
+        if (!ok) throw new IllegalStateException(detail);
+    }
+
+    // 0 undo after restart, 1 deliver and refill, 2 recall, 3 incompatible stock.
+    static final class Lane {
+        final int index;
+        final CrewAccountingGameTests.Crew c;
+        final GolemMobility drive;
+        final ProjectTableEntity receiver;
+        final ItemStack other;
+        final ArtisanGolemEntity courier;
+        final ServerPlayer owner;
+        final ArtisanGolemEntity builder;
+        final java.util.List<BlockPos> gaps;
+        int added;
+        String last;
+
+        Lane(ServerLevel level, BlockPos p, int index, boolean start) throws IOException {
+            this.index = index;
+            var ground = p.offset(7, 0, 6);
+            var family = VillageBlueprint.WALK;
+            var cells = family.cells(ground.above(), Direction.SOUTH);
+            gaps = cells.stream().filter(cell -> cell.symbol() == 'F').skip(6).limit(4).map(cell -> cell.pos()).toList();
+            if (start) {
+                for (int x = -1; x <= 10; x++) for (int z = -2; z <= 8; z++) {
+                    var at = p.offset(x, -1, z);
+                    require(level.isEmptyBlock(at) && level.isEmptyBlock(at.above()), "occupied");
+                    level.setBlockAndUpdate(at, Blocks.STONE.defaultBlockState());
+                }
+                for (var cell : cells) if (!gaps.contains(cell.pos())) level.setBlockAndUpdate(cell.pos(), cell.sample(false));
+                level.setBlockAndUpdate(p, ProjectTableContent.BLOCK.get().defaultBlockState());
+                level.setBlockAndUpdate(p.east(), ArtisanGolemContent.BLOCK.get().defaultBlockState()
+                        .setValue(AbstractMechanicalGolemBlock.FACING, Direction.EAST));
+                level.setBlockAndUpdate(p.south(), ArtisanGolemContent.BLOCK.get().defaultBlockState()
+                        .setValue(AbstractMechanicalGolemBlock.FACING, Direction.NORTH));
+                RollCrusherGameTests.motor(level, p.south(2), Direction.NORTH, 256);
+                level.setBlockAndUpdate(p.east(9), ProjectTableContent.BLOCK.get().defaultBlockState());
+            }
+            builder = (ArtisanGolemEntity) level.getBlockEntity(p.south());
+            c = new CrewAccountingGameTests.Crew((ProjectTableEntity) level.getBlockEntity(p), builder);
+            receiver = (ProjectTableEntity) level.getBlockEntity(p.east(9));
+            other = c.bricks.copy();
+            other.set(DataComponents.CUSTOM_NAME, Component.literal("Other contract"));
+            courier = (ArtisanGolemEntity) level.getBlockEntity(p.east());
+            drive = courier.mobility;
+            // Embedded players never join PlayerList. Save their normal player tags explicitly in this QA world.
+            String name = "K2Lane" + index;
+            var profile = new com.mojang.authlib.GameProfile(java.util.UUID.nameUUIDFromBytes(
+                    name.getBytes(java.nio.charset.StandardCharsets.UTF_8)), name);
+            var server = level.getServer();
+            owner = new ServerPlayer(server, level, profile, ClientInformation.createDefault());
+            owner.connection = new ServerGamePacketListenerImpl(server, new Connection(PacketFlow.SERVERBOUND), owner,
+                    CommonListenerCookie.createInitial(profile, false));
+            if (!start) owner.load(NbtIo.readCompressed(playerFile(), NbtAccounter.unlimitedHeap()));
+            CommissionRewardGameTests.login(owner);
+            if (start) owner.setPos(ground.getX() + .5, ground.getY() + 1, ground.getZ() - 1.5);
+            level.addNewPlayer(owner);
+            if (!start) {
+                added = index == 0 ? 0 : 4;
+                return;
+            }
+            c.start(64, 1, 68, 0);
+            var ticket = new CompoundTag();
+            ticket.putString("Design", family.name());
+            var paper = Blueprints.print(owner, ticket, family.title, false);
+            Copperline.child(VillageCommissions.ledger(owner), Blueprints.ISSUED).put(ticket.getUUID("Copy").toString(), ticket);
+            require(Blueprints.place(owner, paper, ground, Direction.SOUTH), "anchor");
+            owner.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Items.PAPER));
+            owner.setItemInHand(InteractionHand.OFF_HAND, new ItemStack(Items.BRICK));
+            builder.assignConstruction(owner);
+            require(builder.hasPersonalOrder(), "builder");
+            owner.setPos(p.getX() + .5, p.getY(), p.getZ() - .5);
+            var cell = new ItemStack(EquipmentContent.CELL.get());
+            DriveBattery.receive(cell, 24000);
+            drive.fittings.setStackInSlot(0, cell);
+            drive.sample(c.bricks);
+            drive.nextMode();
+            require(drive.register(owner, p.east(9), Direction.WEST), "link");
+        }
+
+        Path playerFile() { return ROOT.resolve("viewer-" + index + ".dat"); }
+
+        void choose(boolean undo) {
+            var menu = new CoordinatorMenu(9, owner.getInventory(), c.table.getBlockPos(), c.table);
+            owner.containerMenu = menu;
+            require(menu.clickMenuButton(owner, CoordinatorMenu.TRIP), "open");
+            menu.broadcastChanges();
+            var view = menu.snapshot.getCompound("Trip");
+            long receipt = view.getLong("Choice");
+            require(receipt != 0 && view.getBoolean("PreferPort") == undo, "no choice " + view);
+            var action = undo ? CoordinatorMenu.Action.UNDO_SEND : CoordinatorMenu.Action.SEND_ONCE;
+            menu.apply(owner, new CoordinatorMenu.Edit(menu.containerId, action, receipt, ItemStack.EMPTY, null, false, 0));
+            owner.containerMenu = owner.inventoryMenu;
+        }
+
+        void open() {
+            audit("opening");
+            if (index == 1 || index == 2) supply(c.bricks);
+            choose(false);
+            if (index == 3) supply(other);
+            require((c.table.coordinator().preference() != null) == (index == 0 || index == 3), "wrong preference");
+            audit("pickup");
+        }
+
+        void supply(ItemStack item) {
+            c.put(item, 4);
+            added += 4;
+        }
+
+        int placed() {
+            return (int) gaps.stream().filter(p -> c.level.getBlockState(p).is(Blocks.STONE_BRICKS)).count();
+        }
+
+        String identity() {
+            var t = courier.saveCustomOnly(c.level.registryAccess()).getCompound("Mobility");
+            return builder.workerId() + "/" + courier.workerId() + "/" + c.order().id() + "/" + drive.ports().getFirst().receiver()
+                    + "/" + drive.phase() + "/" + drive.sendingOnce() + (drive.away()
+                    ? "/" + t.getUUID("Trip") + "/" + t.getUUID("Mobile") : "");
+        }
+
+        boolean walked() {
+            var t = courier.saveCustomOnly(c.level.registryAccess()).getCompound("Mobility");
+            return t.hasUUID("Mobile") && c.level.getEntity(t.getUUID("Mobile")) instanceof MobileGolem body
+                    && drive.owns(body) && body.position().distanceToSqr(drive.home()) > 6.25;
+        }
+
+        void audit(String mark) {
+            var home = c.table;
+            var row = c.order();
+            var load = drive.cargo();
+            long plain = home.physicalSupply(c.bricks), named = home.physicalSupply(other);
+            long free = home.availableSupply(c.bricks), port = receiver.physicalSupply(c.bricks);
+            long need = new ProductionSettings(ProductionPolicy.KEEP_STOCK, 68).deficit(home, c.level, c.bricks);
+            String ledger = drive.phase()
+                    + " plain/floor/free/other/pending/cargo/port/path/need=" + plain + "/" + home.protectedUnits(c.bricks)
+                    + "/" + free + "/" + named + "/" + row.pending() + "/" + load.getCount() + "/" + port + "/" + placed() + "/" + need
+                    + " preference=" + (home.coordinator().preference() != null);
+            String trace = "t=" + ticks + " lane=" + index + " " + (mark.isEmpty() ? "change" : mark) + " " + ledger;
+            if (!mark.isEmpty() || !ledger.equals(last)) LOG.info("K2DISK {}", trace);
+            last = ledger;
+            require(row.keepStock() && row.quantity() == 68 && row.pending() == 0 && c.paid() == 0
+                    && row.stock() == plain + named && home.protectedUnits(c.bricks) == 64
+                    && plain >= 64 && free == plain - 64 && named == (index == 3 ? added : 0)
+                    && need == Math.max(0, 68 - plain - named) && receiver.physicalSupplyType(c.bricks.getItem()) == port
+                    && (load.isEmpty() || ItemStack.matches(load, c.bricks.copyWithCount(4)))
+                    && !drive.enabled() && plain + named + port + load.getCount() + placed() == 64 + added && (port == 0 || index == 1 && port == 4)
+                    && (index == 1 || index == 2 || !drive.away() && load.isEmpty()), trace);
+            if (free == 0) require(home.tryWithdrawMatching(s -> ItemStack.isSameItemSameComponents(s, c.bricks), 1)
+                    .isEmpty(), "re-spent cargo or reached reserve");
+        }
+
+        void crossing(String where) {
+            audit(where);
+            require((c.table.coordinator().preference() != null) == (index == 0 || index == 3)
+                    && drive.sendingOnce() == (index == 1 || index == 2) && placed() == 0, "unpaid or paid");
+            require(drive.phase() == switch (index) {
+                case 1 -> GolemMobility.Phase.OUTBOUND;
+                case 2 -> GolemMobility.Phase.RETURNING;
+                default -> GolemMobility.Phase.DOCKED;
+            } && drive.cargo().getCount() == (index == 1 || index == 2 ? 4 : 0)
+                    && receiver.physicalSupply(c.bricks) == 0, "lane " + index + " " + drive.status());
+        }
+    }
+
+    static String identity() {
+        var key = new StringBuilder();
+        for (var lane : lanes) key.append(lane.identity()).append("\n");
+        return key.toString().strip();
+    }
+
+    private static void advance(MinecraftServer server) throws IOException {
+        var level = server.overworld();
+        if (step == null) step = Files.readString(STEP).strip();
+        require(++ticks < 500 && server.getPlayerCount() == 0 && !step.equals("done"), "timeout, player or completed");
+        var spawn = level.getSharedSpawnPos();
+        var pos = new BlockPos((spawn.getX() & ~15) + 3, 244, (spawn.getZ() & ~15) + 4);
+        if (!level.hasChunkAt(pos)) return;
+        boolean start = step.equals("start");
+        if (lanes[0] == null) {
+            for (int i = 0; i < 4; i++) lanes[i] = new Lane(level, pos.above(10 * i), i, start);
+            if (!start) {
+                require(step.equals(identity()), "different trip after restart");
+                for (var lane : lanes) lane.crossing("resume");
+                lanes[0].choose(true);
+                require(lanes[0].c.table.coordinator().preference() == null, "undo failed");
+                lanes[0].audit("released");
+                lanes[0].supply(lanes[0].c.bricks);
+            }
+            return;
+        }
+        for (var lane : lanes) lane.audit("");
+        if (start) {
+            if (ticks == 35) for (var lane : lanes) lane.open();
+            if (ticks <= 35 || !lanes[2].walked()) return;
+            lanes[2].drive.recall();
+            for (var lane : lanes) {
+                lane.crossing("save");
+                NbtIo.writeCompressed(lane.owner.saveWithoutId(new CompoundTag()), lane.playerFile());
+            }
+            Files.writeString(STEP, identity(), StandardOpenOption.TRUNCATE_EXISTING);
+            LOG.info("K2DISK stopping with two paid trips");
+            stop(server);
+        } else {
+            if (lanes[1].drive.away() || lanes[2].drive.away()) return;
+            if (settled == 0) {
+                for (var lane : lanes) {
+                    lane.audit("docked");
+                    require(lane.drive.cargo().isEmpty() && !lane.drive.sendingOnce()
+                            && lane.receiver.physicalSupply(lane.c.bricks) == (lane.index == 1 ? 4 : 0), "wrong delivery");
+                }
+                lanes[1].supply(lanes[1].c.bricks);
+                settled++;
+            }
+            for (var lane : lanes) if (lane.placed() != (lane.index == 3 ? 0 : 4)) return;
+            if (++settled == 2 || settled == 102) {
+                for (var lane : lanes) {
+                    lane.audit(settled == 2 ? "settled" : "idle");
+                    require(lane.c.table.physicalSupply(lane.c.bricks) == 64
+                            && (lane.c.table.coordinator().preference() != null) == (lane.index == 3)
+                            && !lane.drive.away() && lane.drive.cargo().isEmpty(), "second spend or missing choice");
+                }
+            }
+            if (settled == 102) {
+                Files.writeString(STEP, "done", StandardOpenOption.TRUNCATE_EXISTING);
+                LOG.info("K2DISK PASS settled at t={} plus 100 ticks", ticks - 100);
+                stop(server);
+            }
+        }
+    }
+
+    private static void stop(MinecraftServer server) {
+        stopping = true;
+        server.halt(false);
+    }
+}
