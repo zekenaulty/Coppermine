@@ -83,6 +83,44 @@ public final class ConstructionWorkshopGameTests {
         }
     }
 
+    @GameTest(template = "works_lot", batch = BATCH, timeoutTicks = 460)
+    public static void blockedTripReturnsTheMixerFloorAndKeepsPlayerHeat(GameTestHelper h) {
+        var s = new Shop(h, MIX_HOUSE);
+        var basin = s.level.getBlockEntity(s.surface);
+        s.level.removeBlock(s.floor, false);
+        put(s.drawer, "minecraft:birch_planks", 1);
+        var cell = new ItemStack(EquipmentContent.CELL.get());
+        DriveBattery.receive(cell, 24000);
+        s.worker.mobility.fittings.setStackInSlot(0, cell);
+
+        // The dock has a usable exit, but no route to the empty Z socket.
+        var center = s.worker.getBlockPos();
+        for (var p : BlockPos.betweenClosed(center.offset(-2, -1, -2), center.offset(2, 3, 2))) {
+            if (p.getY() < center.getY()) s.level.setBlockAndUpdate(p, Blocks.STONE.defaultBlockState());
+            else if (Math.abs(p.getX() - center.getX()) == 2 || Math.abs(p.getZ() - center.getZ()) == 2
+                    || p.getY() == center.getY() + 3) s.level.setBlockAndUpdate(p, Blocks.GLASS.defaultBlockState());
+        }
+        s.click();
+        h.startSequence().thenWaitUntil(() -> {
+            var load = s.worker.builder.load();
+            h.assertTrue(s.worker.mobility.away() && s.worker.status().contains("No route")
+                    && load.is(BIRCH_PLANKS) && load.getCount() == 1 && s.count(BIRCH_PLANKS) == 0
+                    && s.level.isEmptyBlock(s.floor) && s.record().isEmpty(), "failed trip · " + s.worker.status());
+        }).thenWaitUntil(() -> h.assertTrue(!s.worker.mobility.away() && s.worker.builder.load().isEmpty()
+                && s.count(BIRCH_PLANKS) == 1 && s.level.isEmptyBlock(s.floor) && s.record().isEmpty(),
+                "unreachable socket was filled or lost the plank · " + s.worker.status()))
+          .thenExecute(() -> s.level.setBlockAndUpdate(s.floor, SolarThermalContent.HEARTH.get().defaultBlockState()))
+          .thenWaitUntil(() -> h.assertTrue(s.record().getInt("Stage") == 1 && !s.worker.hasPersonalOrder(),
+                  "player heater did not complete the original workshop"))
+          .thenIdle(125).thenExecute(() -> {
+              h.assertTrue(s.level.getBlockState(s.floor).is(SolarThermalContent.HEARTH.get())
+                      && s.level.getBlockEntity(s.surface) == basin && s.count(BIRCH_PLANKS) == 1
+                      && s.worker.builder.load().isEmpty() && !s.worker.mobility.away() && s.worker.batches() == 0,
+                      "retry spent the refund or replaced the installed heater");
+              s.finish();
+          });
+    }
+
     @GameTest(template = "works_lot", batch = BATCH)
     public static void coldMixerUsesAnOrdinaryPlankUnderTheBasin(GameTestHelper h) {
         var s = new Shop(h, MIX_HOUSE);

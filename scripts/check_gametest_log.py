@@ -33,7 +33,8 @@ import production_benchmark as benchmark
 # #784 adds four press and Clockworks delivery, cost and interruption checks.
 # #784 adds two mill growth, six recovery comparisons and two interruption checks.
 # #807 adds eleven mobile construction, path and refund checks.
-MIN_REQUIRED = 2310
+# #784 checks the mobile mixer socket, blocked refund and player heater.
+MIN_REQUIRED = 2311
 BATCHES = json.loads((Path(__file__).parent / "fixtures/gametest_batches.json").read_text(encoding="utf-8"))
 BATCH = re.compile(r"Running test batch '([^']+)' \((\d+) tests\)\.\.\.")
 MARKERS = (

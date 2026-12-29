@@ -154,6 +154,9 @@ final class WorkshopTrial {
             if (be instanceof KineticBlockEntity k && !HydraulicCommission.running(k)) return "Power the " + proof.activity() + " station.";
             if (!annexDrive(level, lot, plan, be))
                 return "Power the " + proof.activity() + " socket from a loaded water mill.";
+            // A traveling worker leaves a linked dock behind. Both crew members must be here.
+            if (be instanceof AbstractMechanicalGolemEntity worker && worker.mobility.away())
+                return "Wait for the crew to return to their docks.";
             if (be instanceof AbstractMechanicalGolemEntity golem && (!golem.hasLinkedWorkstation()
                     || !lot.local(0, 1, 6).equals(golem.locateCandidateWorkstationPos())))
                 return "Check the crew faces and links to this Project Table.";

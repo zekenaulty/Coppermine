@@ -202,6 +202,18 @@ public final class SawmillStockGameTests {
                 h.assertFalse(WorkshopSpecialists.active(artisan), "benefit retained after demotion");
                 record.putInt("Stage", 5);
                 h.assertTrue(WorkshopSpecialists.active(artisan), "hall did not requalify");
+                // The station and powered shafts remain linked while the Artisan travels.
+                var skill = GolemSkills.Discipline.CRAFTING;
+                float paired = artisan.workSpeed(rpm, skill);
+                var exit = artisan.getBlockPos().north();
+                h.assertTrue(artisan.mobility.launchBuilder(exit), "cannot leave the staffed bay");
+                var bodies = yard.level.getEntitiesOfClass(MobileGolem.class, new AABB(exit), artisan.mobility::owns);
+                h.assertTrue(bodies.size() == 1 && artisan.hasLinkedWorkstation()
+                    && !WorkshopSpecialists.active(artisan) && !WorkshopSpecialists.active(gardener)
+                    && paired == 2 * artisan.workSpeed(rpm, skill), "unattended dock shared a specialist bonus");
+                artisan.mobility.dockBuilder(bodies.getFirst());
+                h.assertTrue(WorkshopSpecialists.active(artisan) && WorkshopSpecialists.active(gardener)
+                    && artisan.workSpeed(rpm, skill) == paired, "returning crew lost its bonus");
                 yard.level.removeBlock(WorkshopPlan.anchor(yard.lot, FAMILY), false);
                 h.assertFalse(WorkshopSpecialists.active(artisan), "benefit retained without the saw");
                 record.putInt("Stage", 4);

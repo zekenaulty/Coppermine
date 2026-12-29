@@ -221,7 +221,7 @@ At V, keep that barrel in place. Add a downward Precision Chute at height 6, a p
 | Rolls, six hand crafts | Empty | 6 / 6 / 6 ingots | 676 / 797 |
 | Refinery | 4 / 4 / 4 ingots, plus four each of tin and gold | Same | Common metals ready by tick 24 |
 
-The refinery won on speed and variety. Each mill eventually yielded six ingots’ worth per shared metal against four. Hand packing used one charcoal per run, compared with two for automatic ore and three for automatic rolls. These clocks exclude player travel and menu time. The earlier eight-pile trial began with already packed fines. Neither trial measures sustained island supply.
+The refinery won on speed and variety. Extra mesh drops vary. A repeat produced six gold ingots in the ore comparison. Each mill eventually yielded six ingots’ worth per shared metal against four. Hand packing used one charcoal per run, compared with two for automatic ore and three for automatic rolls. These clocks exclude player travel and menu time. The earlier eight-pile trial began with already packed fines. Neither trial measures sustained island supply.
 
 ### Wash and blast towers
 
