@@ -1,0 +1,12 @@
+--- stage.py
++++ ordinary.py
+@@ -167,8 +167,3 @@
+             "Expected the Project Table at GUI size 640 by 360")
+-    act("mouse", "click", "--x", 385, "--y", 49)
+-    wait(10)
+-    require(s.screen_class().endswith("CoordinatorScreen"), "Workshop menu missing")
+-    s.click("tab", "Trip")
+-    act("mouse", "move", "--x", 90, "--y", 183)
+-    wait(12)
++    wait(240)
+     note("Preflight passed. Check the visible figures before handing over the client.")

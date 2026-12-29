@@ -1,0 +1,199 @@
+utc	sample	query	response
+2026-12-29T21:48:43.725+00:00	event1-before-a	data get block 41 80 129 TableDrawerGroups	41, 80, 129 has the following block data: [{Type: {count: 1, id: "minecraft:stone_bricks"}, Slot: 0, Quantity: 64}]
+2026-12-29T21:48:44.069+00:00	event1-before-a	data get block 41 80 129 SupplyReserves	41, 80, 129 has the following block data: [{Item: {count: 1, id: "minecraft:stone_bricks"}, Stacks: 1}]
+2026-12-29T21:48:44.392+00:00	event1-before-a	data get block 47 80 129 TableDrawerGroups	Found no elements matching TableDrawerGroups
+2026-12-29T21:48:44.724+00:00	event1-before-a	data get block 42 80 129 Mobility.Phase	42, 80, 129 has the following block data: "DOCKED"
+2026-12-29T21:48:45.258+00:00	event1-before-a	data get block 42 80 129 Mobility.Cargo	Found no elements matching Mobility.Cargo
+2026-12-29T21:48:45.578+00:00	event1-before-a	data get block 42 80 129 Mobility.Fittings.Items[0].components."minecraft:custom_data".DriveCharge	42, 80, 129 has the following block data: 24000
+2026-12-29T21:48:45.880+00:00	event1-before-a	data get block 42 80 129 Mobility.Enabled	42, 80, 129 has the following block data: 0b
+2026-12-29T21:48:46.494+00:00	event1-before-a	execute if block 26 80 134 stone_bricks	Test failed
+2026-12-29T21:48:46.861+00:00	event1-before-a	execute if block 26 80 134 air	Test passed
+2026-12-29T21:48:47.161+00:00	event1-before-a	execute if block 27 80 134 stone_bricks	Test failed
+2026-12-29T21:48:47.535+00:00	event1-before-a	execute if block 27 80 134 air	Test passed
+2026-12-29T21:48:48.019+00:00	event1-before-a	execute if block 28 80 134 stone_bricks	Test failed
+2026-12-29T21:48:48.310+00:00	event1-before-a	execute if block 28 80 134 air	Test passed
+2026-12-29T21:48:48.664+00:00	event1-before-a	execute if block 29 80 134 stone_bricks	Test failed
+2026-12-29T21:48:48.959+00:00	event1-before-a	execute if block 29 80 134 air	Test passed
+2026-12-29T21:48:49.226+00:00	event1-before-a	data get block 40 80 129 Batches	40, 80, 129 has the following block data: 0L
+2026-12-29T21:48:49.637+00:00	event1-before-a	data get block 40 80 129 ArtisanCommitted	Found no elements matching ArtisanCommitted
+2026-12-29T21:48:49.974+00:00	event1-before-a	data get block 40 80 129 ArtisanProducts	Found no elements matching ArtisanProducts
+2026-12-29T21:48:50.289+00:00	event1-before-a	data get block 41 80 130 Batches	41, 80, 130 has the following block data: 0L
+2026-12-29T21:48:50.578+00:00	event1-before-a	data get block 41 80 130 ArtisanCommitted	Found no elements matching ArtisanCommitted
+2026-12-29T21:48:50.902+00:00	event1-before-a	data get block 41 80 130 ArtisanProducts	Found no elements matching ArtisanProducts
+2026-12-29T21:48:51.229+00:00	event1-before-a	data get block 42 80 129 Batches	42, 80, 129 has the following block data: 0L
+2026-12-29T21:48:51.563+00:00	event1-before-a	data get block 42 80 129 ArtisanCommitted	Found no elements matching ArtisanCommitted
+2026-12-29T21:48:51.992+00:00	event1-before-a	data get block 42 80 129 ArtisanProducts	Found no elements matching ArtisanProducts
+2026-12-29T21:48:54.590+00:00	event1-before-b	data get block 41 80 129 TableDrawerGroups	41, 80, 129 has the following block data: [{Type: {count: 1, id: "minecraft:stone_bricks"}, Slot: 0, Quantity: 64}]
+2026-12-29T21:48:54.929+00:00	event1-before-b	data get block 41 80 129 SupplyReserves	41, 80, 129 has the following block data: [{Item: {count: 1, id: "minecraft:stone_bricks"}, Stacks: 1}]
+2026-12-29T21:48:55.515+00:00	event1-before-b	data get block 47 80 129 TableDrawerGroups	Found no elements matching TableDrawerGroups
+2026-12-29T21:48:55.964+00:00	event1-before-b	data get block 42 80 129 Mobility.Phase	42, 80, 129 has the following block data: "DOCKED"
+2026-12-29T21:48:56.270+00:00	event1-before-b	data get block 42 80 129 Mobility.Cargo	Found no elements matching Mobility.Cargo
+2026-12-29T21:48:56.512+00:00	event1-before-b	data get block 42 80 129 Mobility.Fittings.Items[0].components."minecraft:custom_data".DriveCharge	42, 80, 129 has the following block data: 24000
+2026-12-29T21:48:56.816+00:00	event1-before-b	data get block 42 80 129 Mobility.Enabled	42, 80, 129 has the following block data: 0b
+2026-12-29T21:48:57.134+00:00	event1-before-b	execute if block 26 80 134 stone_bricks	Test failed
+2026-12-29T21:48:57.500+00:00	event1-before-b	execute if block 26 80 134 air	Test passed
+2026-12-29T21:48:57.864+00:00	event1-before-b	execute if block 27 80 134 stone_bricks	Test failed
+2026-12-29T21:48:58.108+00:00	event1-before-b	execute if block 27 80 134 air	Test passed
+2026-12-29T21:48:58.530+00:00	event1-before-b	execute if block 28 80 134 stone_bricks	Test failed
+2026-12-29T21:48:58.913+00:00	event1-before-b	execute if block 28 80 134 air	Test passed
+2026-12-29T21:48:59.337+00:00	event1-before-b	execute if block 29 80 134 stone_bricks	Test failed
+2026-12-29T21:48:59.641+00:00	event1-before-b	execute if block 29 80 134 air	Test passed
+2026-12-29T21:49:00.141+00:00	event1-before-b	data get block 40 80 129 Batches	40, 80, 129 has the following block data: 0L
+2026-12-29T21:49:00.615+00:00	event1-before-b	data get block 40 80 129 ArtisanCommitted	Found no elements matching ArtisanCommitted
+2026-12-29T21:49:00.881+00:00	event1-before-b	data get block 40 80 129 ArtisanProducts	Found no elements matching ArtisanProducts
+2026-12-29T21:49:01.327+00:00	event1-before-b	data get block 41 80 130 Batches	41, 80, 130 has the following block data: 0L
+2026-12-29T21:49:01.902+00:00	event1-before-b	data get block 41 80 130 ArtisanCommitted	Found no elements matching ArtisanCommitted
+2026-12-29T21:49:02.307+00:00	event1-before-b	data get block 41 80 130 ArtisanProducts	Found no elements matching ArtisanProducts
+2026-12-29T21:49:02.768+00:00	event1-before-b	data get block 42 80 129 Batches	42, 80, 129 has the following block data: 0L
+2026-12-29T21:49:03.314+00:00	event1-before-b	data get block 42 80 129 ArtisanCommitted	Found no elements matching ArtisanCommitted
+2026-12-29T21:49:03.982+00:00	event1-before-b	data get block 42 80 129 ArtisanProducts	Found no elements matching ArtisanProducts
+2026-12-29T21:49:12.828+00:00	event1-during	data get block 42 80 129 Mobility.Cargo	42, 80, 129 has the following block data: {count: 4, id: "minecraft:stone_bricks"}
+2026-12-29T21:49:13.459+00:00	event1-during	data get block 42 80 129 Mobility.Phase	42, 80, 129 has the following block data: "OUTBOUND"
+2026-12-29T21:49:14.037+00:00	event1-during	data get block 42 80 129 Mobility.Enabled	42, 80, 129 has the following block data: 0b
+2026-12-29T21:49:20.950+00:00	event1-after-a	data get block 41 80 129 TableDrawerGroups	41, 80, 129 has the following block data: [{Type: {count: 1, id: "minecraft:stone_bricks"}, Slot: 0, Quantity: 64}]
+2026-12-29T21:49:21.270+00:00	event1-after-a	data get block 41 80 129 SupplyReserves	41, 80, 129 has the following block data: [{Item: {count: 1, id: "minecraft:stone_bricks"}, Stacks: 1}]
+2026-12-29T21:49:21.623+00:00	event1-after-a	data get block 47 80 129 TableDrawerGroups	47, 80, 129 has the following block data: [{Type: {count: 1, id: "minecraft:stone_bricks"}, Slot: 0, Quantity: 4}]
+2026-12-29T21:49:22.145+00:00	event1-after-a	data get block 42 80 129 Mobility.Phase	42, 80, 129 has the following block data: "DOCKED"
+2026-12-29T21:49:22.756+00:00	event1-after-a	data get block 42 80 129 Mobility.Cargo	Found no elements matching Mobility.Cargo
+2026-12-29T21:49:23.012+00:00	event1-after-a	data get block 42 80 129 Mobility.Fittings.Items[0].components."minecraft:custom_data".DriveCharge	42, 80, 129 has the following block data: 23810
+2026-12-29T21:49:23.313+00:00	event1-after-a	data get block 42 80 129 Mobility.Enabled	42, 80, 129 has the following block data: 0b
+2026-12-29T21:49:23.733+00:00	event1-after-a	execute if block 26 80 134 stone_bricks	Test failed
+2026-12-29T21:49:24.158+00:00	event1-after-a	execute if block 26 80 134 air	Test passed
+2026-12-29T21:49:24.592+00:00	event1-after-a	execute if block 27 80 134 stone_bricks	Test failed
+2026-12-29T21:49:24.857+00:00	event1-after-a	execute if block 27 80 134 air	Test passed
+2026-12-29T21:49:25.262+00:00	event1-after-a	execute if block 28 80 134 stone_bricks	Test failed
+2026-12-29T21:49:25.609+00:00	event1-after-a	execute if block 28 80 134 air	Test passed
+2026-12-29T21:49:25.924+00:00	event1-after-a	execute if block 29 80 134 stone_bricks	Test failed
+2026-12-29T21:49:26.370+00:00	event1-after-a	execute if block 29 80 134 air	Test passed
+2026-12-29T21:49:26.733+00:00	event1-after-a	data get block 40 80 129 Batches	40, 80, 129 has the following block data: 0L
+2026-12-29T21:49:27.031+00:00	event1-after-a	data get block 40 80 129 ArtisanCommitted	Found no elements matching ArtisanCommitted
+2026-12-29T21:49:27.346+00:00	event1-after-a	data get block 40 80 129 ArtisanProducts	Found no elements matching ArtisanProducts
+2026-12-29T21:49:27.601+00:00	event1-after-a	data get block 41 80 130 Batches	41, 80, 130 has the following block data: 1L
+2026-12-29T21:49:27.901+00:00	event1-after-a	data get block 41 80 130 ArtisanCommitted	Found no elements matching ArtisanCommitted
+2026-12-29T21:49:28.311+00:00	event1-after-a	data get block 41 80 130 ArtisanProducts	Found no elements matching ArtisanProducts
+2026-12-29T21:49:28.729+00:00	event1-after-a	data get block 42 80 129 Batches	42, 80, 129 has the following block data: 0L
+2026-12-29T21:49:29.043+00:00	event1-after-a	data get block 42 80 129 ArtisanCommitted	Found no elements matching ArtisanCommitted
+2026-12-29T21:49:29.394+00:00	event1-after-a	data get block 42 80 129 ArtisanProducts	Found no elements matching ArtisanProducts
+2026-12-29T21:49:32.225+00:00	event1-after-b	data get block 41 80 129 TableDrawerGroups	41, 80, 129 has the following block data: [{Type: {count: 1, id: "minecraft:stone_bricks"}, Slot: 0, Quantity: 64}]
+2026-12-29T21:49:32.644+00:00	event1-after-b	data get block 41 80 129 SupplyReserves	41, 80, 129 has the following block data: [{Item: {count: 1, id: "minecraft:stone_bricks"}, Stacks: 1}]
+2026-12-29T21:49:33.388+00:00	event1-after-b	data get block 47 80 129 TableDrawerGroups	47, 80, 129 has the following block data: [{Type: {count: 1, id: "minecraft:stone_bricks"}, Slot: 0, Quantity: 4}]
+2026-12-29T21:49:33.814+00:00	event1-after-b	data get block 42 80 129 Mobility.Phase	42, 80, 129 has the following block data: "DOCKED"
+2026-12-29T21:49:34.270+00:00	event1-after-b	data get block 42 80 129 Mobility.Cargo	Found no elements matching Mobility.Cargo
+2026-12-29T21:49:34.567+00:00	event1-after-b	data get block 42 80 129 Mobility.Fittings.Items[0].components."minecraft:custom_data".DriveCharge	42, 80, 129 has the following block data: 23810
+2026-12-29T21:49:34.985+00:00	event1-after-b	data get block 42 80 129 Mobility.Enabled	42, 80, 129 has the following block data: 0b
+2026-12-29T21:49:35.371+00:00	event1-after-b	execute if block 26 80 134 stone_bricks	Test failed
+2026-12-29T21:49:36.018+00:00	event1-after-b	execute if block 26 80 134 air	Test passed
+2026-12-29T21:49:36.353+00:00	event1-after-b	execute if block 27 80 134 stone_bricks	Test failed
+2026-12-29T21:49:36.703+00:00	event1-after-b	execute if block 27 80 134 air	Test passed
+2026-12-29T21:49:37.173+00:00	event1-after-b	execute if block 28 80 134 stone_bricks	Test failed
+2026-12-29T21:49:37.840+00:00	event1-after-b	execute if block 28 80 134 air	Test passed
+2026-12-29T21:49:38.116+00:00	event1-after-b	execute if block 29 80 134 stone_bricks	Test failed
+2026-12-29T21:49:38.409+00:00	event1-after-b	execute if block 29 80 134 air	Test passed
+2026-12-29T21:49:38.758+00:00	event1-after-b	data get block 40 80 129 Batches	40, 80, 129 has the following block data: 0L
+2026-12-29T21:49:39.154+00:00	event1-after-b	data get block 40 80 129 ArtisanCommitted	Found no elements matching ArtisanCommitted
+2026-12-29T21:49:39.658+00:00	event1-after-b	data get block 40 80 129 ArtisanProducts	Found no elements matching ArtisanProducts
+2026-12-29T21:49:40.060+00:00	event1-after-b	data get block 41 80 130 Batches	41, 80, 130 has the following block data: 1L
+2026-12-29T21:49:40.401+00:00	event1-after-b	data get block 41 80 130 ArtisanCommitted	Found no elements matching ArtisanCommitted
+2026-12-29T21:49:40.733+00:00	event1-after-b	data get block 41 80 130 ArtisanProducts	Found no elements matching ArtisanProducts
+2026-12-29T21:49:41.064+00:00	event1-after-b	data get block 42 80 129 Batches	42, 80, 129 has the following block data: 0L
+2026-12-29T21:49:41.327+00:00	event1-after-b	data get block 42 80 129 ArtisanCommitted	Found no elements matching ArtisanCommitted
+2026-12-29T21:49:41.613+00:00	event1-after-b	data get block 42 80 129 ArtisanProducts	Found no elements matching ArtisanProducts
+2026-12-29T21:51:42.205+00:00	event2-before-a	data get block 41 80 129 TableDrawerGroups	41, 80, 129 has the following block data: [{Type: {count: 1, id: "minecraft:stone_bricks"}, Slot: 0, Quantity: 64}]
+2026-12-29T21:51:42.477+00:00	event2-before-a	data get block 41 80 129 SupplyReserves	41, 80, 129 has the following block data: [{Item: {count: 1, id: "minecraft:stone_bricks"}, Stacks: 1}]
+2026-12-29T21:51:42.865+00:00	event2-before-a	data get block 47 80 129 TableDrawerGroups	47, 80, 129 has the following block data: [{Type: {count: 1, id: "minecraft:stone_bricks"}, Slot: 0, Quantity: 4}]
+2026-12-29T21:51:43.267+00:00	event2-before-a	data get block 42 80 129 Mobility.Phase	42, 80, 129 has the following block data: "DOCKED"
+2026-12-29T21:51:43.589+00:00	event2-before-a	data get block 42 80 129 Mobility.Cargo	Found no elements matching Mobility.Cargo
+2026-12-29T21:51:43.895+00:00	event2-before-a	data get block 42 80 129 Mobility.Fittings.Items[0].components."minecraft:custom_data".DriveCharge	42, 80, 129 has the following block data: 23810
+2026-12-29T21:51:44.174+00:00	event2-before-a	data get block 42 80 129 Mobility.Enabled	42, 80, 129 has the following block data: 0b
+2026-12-29T21:51:44.447+00:00	event2-before-a	execute if block 26 80 134 stone_bricks	Test failed
+2026-12-29T21:51:44.729+00:00	event2-before-a	execute if block 26 80 134 air	Test passed
+2026-12-29T21:51:44.992+00:00	event2-before-a	execute if block 27 80 134 stone_bricks	Test failed
+2026-12-29T21:51:45.262+00:00	event2-before-a	execute if block 27 80 134 air	Test passed
+2026-12-29T21:51:45.643+00:00	event2-before-a	execute if block 28 80 134 stone_bricks	Test failed
+2026-12-29T21:51:46.291+00:00	event2-before-a	execute if block 28 80 134 air	Test passed
+2026-12-29T21:51:46.721+00:00	event2-before-a	execute if block 29 80 134 stone_bricks	Test failed
+2026-12-29T21:51:47.112+00:00	event2-before-a	execute if block 29 80 134 air	Test passed
+2026-12-29T21:51:47.519+00:00	event2-before-a	data get block 40 80 129 Batches	40, 80, 129 has the following block data: 0L
+2026-12-29T21:51:47.840+00:00	event2-before-a	data get block 40 80 129 ArtisanCommitted	Found no elements matching ArtisanCommitted
+2026-12-29T21:51:48.138+00:00	event2-before-a	data get block 40 80 129 ArtisanProducts	Found no elements matching ArtisanProducts
+2026-12-29T21:51:48.417+00:00	event2-before-a	data get block 41 80 130 Batches	41, 80, 130 has the following block data: 1L
+2026-12-29T21:51:48.874+00:00	event2-before-a	data get block 41 80 130 ArtisanCommitted	Found no elements matching ArtisanCommitted
+2026-12-29T21:51:49.404+00:00	event2-before-a	data get block 41 80 130 ArtisanProducts	Found no elements matching ArtisanProducts
+2026-12-29T21:51:50.081+00:00	event2-before-a	data get block 42 80 129 Batches	42, 80, 129 has the following block data: 0L
+2026-12-29T21:51:50.605+00:00	event2-before-a	data get block 42 80 129 ArtisanCommitted	Found no elements matching ArtisanCommitted
+2026-12-29T21:51:51.176+00:00	event2-before-a	data get block 42 80 129 ArtisanProducts	Found no elements matching ArtisanProducts
+2026-12-29T21:51:54.381+00:00	event2-before-b	data get block 41 80 129 TableDrawerGroups	41, 80, 129 has the following block data: [{Type: {count: 1, id: "minecraft:stone_bricks"}, Slot: 0, Quantity: 64}]
+2026-12-29T21:51:54.897+00:00	event2-before-b	data get block 41 80 129 SupplyReserves	41, 80, 129 has the following block data: [{Item: {count: 1, id: "minecraft:stone_bricks"}, Stacks: 1}]
+2026-12-29T21:51:55.283+00:00	event2-before-b	data get block 47 80 129 TableDrawerGroups	47, 80, 129 has the following block data: [{Type: {count: 1, id: "minecraft:stone_bricks"}, Slot: 0, Quantity: 4}]
+2026-12-29T21:51:55.782+00:00	event2-before-b	data get block 42 80 129 Mobility.Phase	42, 80, 129 has the following block data: "DOCKED"
+2026-12-29T21:51:56.106+00:00	event2-before-b	data get block 42 80 129 Mobility.Cargo	Found no elements matching Mobility.Cargo
+2026-12-29T21:51:56.421+00:00	event2-before-b	data get block 42 80 129 Mobility.Fittings.Items[0].components."minecraft:custom_data".DriveCharge	42, 80, 129 has the following block data: 23810
+2026-12-29T21:51:56.733+00:00	event2-before-b	data get block 42 80 129 Mobility.Enabled	42, 80, 129 has the following block data: 0b
+2026-12-29T21:51:57.101+00:00	event2-before-b	execute if block 26 80 134 stone_bricks	Test failed
+2026-12-29T21:51:57.382+00:00	event2-before-b	execute if block 26 80 134 air	Test passed
+2026-12-29T21:51:57.787+00:00	event2-before-b	execute if block 27 80 134 stone_bricks	Test failed
+2026-12-29T21:51:58.179+00:00	event2-before-b	execute if block 27 80 134 air	Test passed
+2026-12-29T21:51:58.579+00:00	event2-before-b	execute if block 28 80 134 stone_bricks	Test failed
+2026-12-29T21:51:58.929+00:00	event2-before-b	execute if block 28 80 134 air	Test passed
+2026-12-29T21:51:59.361+00:00	event2-before-b	execute if block 29 80 134 stone_bricks	Test failed
+2026-12-29T21:51:59.657+00:00	event2-before-b	execute if block 29 80 134 air	Test passed
+2026-12-29T21:51:59.956+00:00	event2-before-b	data get block 40 80 129 Batches	40, 80, 129 has the following block data: 0L
+2026-12-29T21:52:00.223+00:00	event2-before-b	data get block 40 80 129 ArtisanCommitted	Found no elements matching ArtisanCommitted
+2026-12-29T21:52:00.471+00:00	event2-before-b	data get block 40 80 129 ArtisanProducts	Found no elements matching ArtisanProducts
+2026-12-29T21:52:00.746+00:00	event2-before-b	data get block 41 80 130 Batches	41, 80, 130 has the following block data: 1L
+2026-12-29T21:52:01.068+00:00	event2-before-b	data get block 41 80 130 ArtisanCommitted	Found no elements matching ArtisanCommitted
+2026-12-29T21:52:01.355+00:00	event2-before-b	data get block 41 80 130 ArtisanProducts	Found no elements matching ArtisanProducts
+2026-12-29T21:52:01.658+00:00	event2-before-b	data get block 42 80 129 Batches	42, 80, 129 has the following block data: 0L
+2026-12-29T21:52:02.009+00:00	event2-before-b	data get block 42 80 129 ArtisanCommitted	Found no elements matching ArtisanCommitted
+2026-12-29T21:52:02.369+00:00	event2-before-b	data get block 42 80 129 ArtisanProducts	Found no elements matching ArtisanProducts
+2026-12-29T21:52:10.065+00:00	event2-during	data get block 42 80 129 Mobility.Cargo	Found no elements matching Mobility.Cargo
+2026-12-29T21:52:10.430+00:00	event2-during	data get block 42 80 129 Mobility.Phase	42, 80, 129 has the following block data: "DOCKED"
+2026-12-29T21:52:10.756+00:00	event2-during	data get block 42 80 129 Mobility.Enabled	42, 80, 129 has the following block data: 0b
+2026-12-29T21:52:17.433+00:00	event2-after-a	data get block 41 80 129 TableDrawerGroups	41, 80, 129 has the following block data: [{Type: {count: 1, id: "minecraft:stone_bricks"}, Slot: 0, Quantity: 64}]
+2026-12-29T21:52:17.722+00:00	event2-after-a	data get block 41 80 129 SupplyReserves	41, 80, 129 has the following block data: [{Item: {count: 1, id: "minecraft:stone_bricks"}, Stacks: 1}]
+2026-12-29T21:52:18.177+00:00	event2-after-a	data get block 47 80 129 TableDrawerGroups	47, 80, 129 has the following block data: [{Type: {count: 1, id: "minecraft:stone_bricks"}, Slot: 0, Quantity: 4}]
+2026-12-29T21:52:18.711+00:00	event2-after-a	data get block 42 80 129 Mobility.Phase	42, 80, 129 has the following block data: "DOCKED"
+2026-12-29T21:52:18.987+00:00	event2-after-a	data get block 42 80 129 Mobility.Cargo	Found no elements matching Mobility.Cargo
+2026-12-29T21:52:19.319+00:00	event2-after-a	data get block 42 80 129 Mobility.Fittings.Items[0].components."minecraft:custom_data".DriveCharge	42, 80, 129 has the following block data: 23810
+2026-12-29T21:52:19.752+00:00	event2-after-a	data get block 42 80 129 Mobility.Enabled	42, 80, 129 has the following block data: 0b
+2026-12-29T21:52:20.161+00:00	event2-after-a	execute if block 26 80 134 stone_bricks	Test passed
+2026-12-29T21:52:20.684+00:00	event2-after-a	execute if block 26 80 134 air	Test failed
+2026-12-29T21:52:21.064+00:00	event2-after-a	execute if block 27 80 134 stone_bricks	Test passed
+2026-12-29T21:52:21.520+00:00	event2-after-a	execute if block 27 80 134 air	Test failed
+2026-12-29T21:52:22.013+00:00	event2-after-a	execute if block 28 80 134 stone_bricks	Test passed
+2026-12-29T21:52:22.405+00:00	event2-after-a	execute if block 28 80 134 air	Test failed
+2026-12-29T21:52:22.726+00:00	event2-after-a	execute if block 29 80 134 stone_bricks	Test passed
+2026-12-29T21:52:23.086+00:00	event2-after-a	execute if block 29 80 134 air	Test failed
+2026-12-29T21:52:23.461+00:00	event2-after-a	data get block 40 80 129 Batches	40, 80, 129 has the following block data: 0L
+2026-12-29T21:52:23.800+00:00	event2-after-a	data get block 40 80 129 ArtisanCommitted	Found no elements matching ArtisanCommitted
+2026-12-29T21:52:24.061+00:00	event2-after-a	data get block 40 80 129 ArtisanProducts	Found no elements matching ArtisanProducts
+2026-12-29T21:52:24.438+00:00	event2-after-a	data get block 41 80 130 Batches	41, 80, 130 has the following block data: 2L
+2026-12-29T21:52:24.763+00:00	event2-after-a	data get block 41 80 130 ArtisanCommitted	Found no elements matching ArtisanCommitted
+2026-12-29T21:52:25.155+00:00	event2-after-a	data get block 41 80 130 ArtisanProducts	Found no elements matching ArtisanProducts
+2026-12-29T21:52:25.477+00:00	event2-after-a	data get block 42 80 129 Batches	42, 80, 129 has the following block data: 0L
+2026-12-29T21:52:25.797+00:00	event2-after-a	data get block 42 80 129 ArtisanCommitted	Found no elements matching ArtisanCommitted
+2026-12-29T21:52:26.150+00:00	event2-after-a	data get block 42 80 129 ArtisanProducts	Found no elements matching ArtisanProducts
+2026-12-29T21:52:28.887+00:00	event2-after-b	data get block 41 80 129 TableDrawerGroups	41, 80, 129 has the following block data: [{Type: {count: 1, id: "minecraft:stone_bricks"}, Slot: 0, Quantity: 64}]
+2026-12-29T21:52:29.269+00:00	event2-after-b	data get block 41 80 129 SupplyReserves	41, 80, 129 has the following block data: [{Item: {count: 1, id: "minecraft:stone_bricks"}, Stacks: 1}]
+2026-12-29T21:52:29.727+00:00	event2-after-b	data get block 47 80 129 TableDrawerGroups	47, 80, 129 has the following block data: [{Type: {count: 1, id: "minecraft:stone_bricks"}, Slot: 0, Quantity: 4}]
+2026-12-29T21:52:30.049+00:00	event2-after-b	data get block 42 80 129 Mobility.Phase	42, 80, 129 has the following block data: "DOCKED"
+2026-12-29T21:52:30.393+00:00	event2-after-b	data get block 42 80 129 Mobility.Cargo	Found no elements matching Mobility.Cargo
+2026-12-29T21:52:30.771+00:00	event2-after-b	data get block 42 80 129 Mobility.Fittings.Items[0].components."minecraft:custom_data".DriveCharge	42, 80, 129 has the following block data: 23810
+2026-12-29T21:52:31.202+00:00	event2-after-b	data get block 42 80 129 Mobility.Enabled	42, 80, 129 has the following block data: 0b
+2026-12-29T21:52:31.628+00:00	event2-after-b	execute if block 26 80 134 stone_bricks	Test passed
+2026-12-29T21:52:31.960+00:00	event2-after-b	execute if block 26 80 134 air	Test failed
+2026-12-29T21:52:32.265+00:00	event2-after-b	execute if block 27 80 134 stone_bricks	Test passed
+2026-12-29T21:52:32.553+00:00	event2-after-b	execute if block 27 80 134 air	Test failed
+2026-12-29T21:52:32.854+00:00	event2-after-b	execute if block 28 80 134 stone_bricks	Test passed
+2026-12-29T21:52:33.110+00:00	event2-after-b	execute if block 28 80 134 air	Test failed
+2026-12-29T21:52:33.416+00:00	event2-after-b	execute if block 29 80 134 stone_bricks	Test passed
+2026-12-29T21:52:33.738+00:00	event2-after-b	execute if block 29 80 134 air	Test failed
+2026-12-29T21:52:34.042+00:00	event2-after-b	data get block 40 80 129 Batches	40, 80, 129 has the following block data: 0L
+2026-12-29T21:52:34.306+00:00	event2-after-b	data get block 40 80 129 ArtisanCommitted	Found no elements matching ArtisanCommitted
+2026-12-29T21:52:34.643+00:00	event2-after-b	data get block 40 80 129 ArtisanProducts	Found no elements matching ArtisanProducts
+2026-12-29T21:52:34.898+00:00	event2-after-b	data get block 41 80 130 Batches	41, 80, 130 has the following block data: 2L
+2026-12-29T21:52:35.153+00:00	event2-after-b	data get block 41 80 130 ArtisanCommitted	Found no elements matching ArtisanCommitted
+2026-12-29T21:52:35.463+00:00	event2-after-b	data get block 41 80 130 ArtisanProducts	Found no elements matching ArtisanProducts
+2026-12-29T21:52:35.816+00:00	event2-after-b	data get block 42 80 129 Batches	42, 80, 129 has the following block data: 0L
+2026-12-29T21:52:36.144+00:00	event2-after-b	data get block 42 80 129 ArtisanCommitted	Found no elements matching ArtisanCommitted
+2026-12-29T21:52:36.498+00:00	event2-after-b	data get block 42 80 129 ArtisanProducts	Found no elements matching ArtisanProducts
