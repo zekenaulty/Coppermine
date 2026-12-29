@@ -602,7 +602,7 @@
     "",
     "The other clerk’s pencilled amount has run in the rain. Ada drew a shallow pan beside it. There are two little marks on its bottom.",
     "Turn an Encased Fan so its air blows through water. Put one iron fine downstream in the washing air, on a depot or as a dropped item. Keep it from drifting out. Pick up the two washed iron grains together. A whole dry pile in the same stream gives two washed piles. Either washed pile counts for the weighing.",
-    "Smelt the grains in a furnace or Integrated Kiln and collect the output yourself. Count it against the dry receipt. One fine yields two whole grains and each fires to one nugget. For a large shipment, pack nine matching grains and fire the pile into an ingot in one furnace cycle. A powered fan blowing through lava can fire workshop stock without coal. Collect from a furnace, blast furnace or kiln by hand when you need a signed receipt. Both clerks kept an honest book."
+    "Smelt the grains in a furnace or Integrated Kiln and collect the output yourself. Count it against the dry receipt. One fine yields two whole grains and each fires to one nugget. For a large shipment, pack nine matching grains and fire the pile into an ingot in one furnace cycle. A powered fan blowing through a Sealed Blast Grate onto a guarded Depot can fire workshop stock without coal. Collect from a furnace, blast furnace or kiln by hand when you need a signed receipt. Both clerks kept an honest book."
   ],
   "task.31AD03EB7B4DEDFD.title": "Handle two washed grains and collect the grain-smelting result",
   "quest.5CD6DAA72FC8191E.title": "Grit in the scale pan",
@@ -879,11 +879,11 @@
     "{\"text\": \"\", \"extra\": [{\"text\": \"Still to supply: \", \"color\": \"red\", \"bold\": true}, {\"text\": \"2 × Bricks, 2 × Copper Sheet, Encased Fan, Fluid Tank, Iron Bars. JEI shows how each is made.\"}]}",
     "{\"text\": \"\", \"extra\": [{\"text\": \"Counts toward: \", \"color\": \"light_purple\", \"bold\": true}, {\"text\": \"Advanced Refinery, Electric Kiln Heater, Thermal Exchanger, which need other lessons as well.\"}]}",
     "{\"text\": \"\", \"extra\": [{\"text\": \"Earned by doing it: \", \"color\": \"yellow\", \"bold\": true}, {\"text\": \"14 builder marks, 10 XP and an engineering dividend, once per player.\"}]}",
-    "{\"text\": \"\", \"extra\": [{\"text\": \"Why: \", \"color\": \"dark_aqua\", \"bold\": true}, {\"text\": \"Lava and a fan smelt without using up coal.\"}]}",
+    "{\"text\": \"\", \"extra\": [{\"text\": \"Why: \", \"color\": \"dark_aqua\", \"bold\": true}, {\"text\": \"A fan and a Sealed Blast Grate smelt without coal.\"}]}",
     "",
     "",
     "The glaze-house ledger lists a new window and no fuel charge. Ada has folded the receipt around a few grains of sand.",
-    "Blow a turning Create Encased Fan through lava across a depot. Place ordinary sand on the depot until it becomes glass. Crouch-use paper on that depot to read the blast mark. The paper is yours to keep. A pane brought from home cannot make the mark.",
+    "Follow the Blast house plan at the village board. Blow an Encased Fan through a Sealed Blast Grate onto a guarded Depot. End the draft with a full stone block. Keep the lava inside the crafted grate. Place ordinary sand on the depot until it becomes glass. Crouch-use paper on that depot to read the blast mark. The paper is yours to keep. A pane brought from home cannot make the mark.",
     "The crew gets two fluid pipes. This mark and the earlier four-stone kiln trial unlock the Thermal Exchanger drawing at the Project Table."
   ],
   "reward.15CEEFD615D37753.title": "Two pipes for the hot coupling",
@@ -2022,6 +2022,40 @@
     "Return to your contact for inspection. You can run the machine again whenever you need it."
   ],
   "task.72D4AAA736EEB97F.title": "Build the mixing house and have a resident inspect it",
+  "quest.5FE904C53A7620C6.title": "Sawmill",
+  "quest.5FE904C53A7620C6.quest_desc": [
+    "{\"text\": \"\", \"extra\": [{\"text\": \"Do: \", \"color\": \"aqua\", \"bold\": true}, {\"text\": \"Have a resident inspect the sawmill.\"}]}",
+    "{\"text\": \"\", \"extra\": [{\"text\": \"Why: \", \"color\": \"dark_aqua\", \"bold\": true}, {\"text\": \"Strip a log and cut it into planks.\"}]}",
+    "",
+    "",
+    "Take the sawmill notice. Build the four-by-four shelter inside the violet nine-by-nine lot.",
+    "Face the blade up and run the shaft across the doorway. Fit the Hand Crank on the right. Set a Depot behind the saw.",
+    "Drop an oak log on the blade. Stand clear and hold use on the crank. Take the stripped log from the Depot and send it through again for planks.",
+    "Return to your contact for inspection."
+  ],
+  "task.454D8546E5F1AECE.title": "Have a resident inspect the sawmill",
+  "quest.2D44BF00B95057F5.title": "Wash house",
+  "quest.2D44BF00B95057F5.quest_desc": [
+    "{\"text\": \"\", \"extra\": [{\"text\": \"Do: \", \"color\": \"aqua\", \"bold\": true}, {\"text\": \"Have a resident inspect the wash house.\"}]}",
+    "{\"text\": \"\", \"extra\": [{\"text\": \"Why: \", \"color\": \"dark_aqua\", \"bold\": true}, {\"text\": \"Wash iron fines into grain for the blast house.\"}]}",
+    "",
+    "",
+    "Take the wash house notice. Build a five-by-four shelter in the violet lot where water can stay in the trough.",
+    "Looking in from the door, line up stone bricks, a Depot, a water space, an Encased Fan facing the Depot and a Hand Crank. Close the water space front and back with stone bricks before adding water.",
+    "Put iron fines on the Depot. Crouch and hold use on the crank with an empty hand. Collect the washed grain and return to your contact for inspection."
+  ],
+  "task.5FF5A3A54868854F.title": "Have a resident inspect the wash house",
+  "quest.75F099EDEB19B065.title": "Blast house",
+  "quest.75F099EDEB19B065.quest_desc": [
+    "{\"text\": \"\", \"extra\": [{\"text\": \"Do: \", \"color\": \"aqua\", \"bold\": true}, {\"text\": \"Have a resident inspect the blast house.\"}]}",
+    "{\"text\": \"\", \"extra\": [{\"text\": \"Why: \", \"color\": \"dark_aqua\", \"bold\": true}, {\"text\": \"Fire sand into glass or washed iron grain into nuggets.\"}]}",
+    "",
+    "",
+    "Take the blast house notice. Build a five-by-four shelter in the violet lot. Never pour lava into the house. Craft a Sealed Blast Grate with a lava bucket in the middle, cobblestone in the corners and copper ingots between.",
+    "From left to right, fit a full stone brick stop, Depot, grate and Encased Fan facing the Depot. Fit a lower stone brick slab over the Depot. Attach the Hand Crank last. Stop the fan before removing any guards.",
+    "Aim through the slot at the top of the Depot. Place sand or washed grain. Crouch and hold use on the crank with an empty hand. Collect the result and return to your contact for inspection."
+  ],
+  "task.368F9C2A51B5AAC0.title": "Have a resident inspect the blast house",
   "quest.3A61DACE27ACD560.title": "An invitation to build",
   "quest.3A61DACE27ACD560.quest_desc": [
     "{\"text\": \"\", \"extra\": [{\"text\": \"Do: \", \"color\": \"aqua\", \"bold\": true}, {\"text\": \"Check a noticeboard or ask a villager by a meeting bell for work, then tick this card.\"}]}",

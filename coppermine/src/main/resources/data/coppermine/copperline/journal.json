@@ -665,6 +665,30 @@
     "text": "A resident inspected my mixing house. I can print its blueprint at a Schematic Table."
   },
   {
+    "id": "village_works.sawmill",
+    "requires": [
+      "coppermine:village/sawmill"
+    ],
+    "title": "Sawmill",
+    "text": "A resident inspected my sawmill. I can print its blueprint at a Schematic Table."
+  },
+  {
+    "id": "village_works.wash_house",
+    "requires": [
+      "coppermine:village/wash_house"
+    ],
+    "title": "Wash house",
+    "text": "A resident inspected my wash house. I can print its blueprint at a Schematic Table."
+  },
+  {
+    "id": "village_works.blast_house",
+    "requires": [
+      "coppermine:village/blast_house"
+    ],
+    "title": "Blast house",
+    "text": "A resident inspected my blast house. I can print its blueprint at a Schematic Table."
+  },
+  {
     "id": "village_industry.ore_mill",
     "requires": [
       "coppermine:village_industry/ore_mill"

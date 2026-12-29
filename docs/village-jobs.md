@@ -9,7 +9,7 @@ These houses belong to Coppermine's settlement layouts; they are not added to ev
 | Sand mill | Mason's house | A stone-lined annex with oak framing, windows and a slate gable encloses the cobblestone generator, drill and millstone. A chute fills the collection barrel with sand. | Miller, Miller's Quern |
 | Crushing house | Armorer's house | A glazed, gabled hall holds two opposing Create crushing wheels, an upper input hopper and a collection barrel beside the guarded aisle. | Crusher, Crusher's Anvil |
 | Washhouse | Tannery | Under the copper-trimmed yard awning, a fan blows through a water basin onto a depot. | Washer, Wash Tub |
-| Blast house | Weaponsmith | A fan in the back wall of the lava forge blows through the lava onto a depot in its front wall. Masonry piers, stone roof trim and a brick flue frame the porch. | Smelter, Casting Bench |
+| Blast house | Weaponsmith | A fan in the back wall blows through a Sealed Blast Grate onto a guarded depot. Masonry piers, stone roof trim and a brick flue frame the porch. | Smelter, Casting Bench |
 | Pressing house | Toolsmith's house | The L-shaped timber home keeps its crossed oak gables. A mechanical press stands over a depot, driven by gearing recessed into the back wall. | Presswright, Presswright's Bench |
 
 ## Using the workshops
@@ -19,10 +19,19 @@ The machines are open to everyone and run while their chunks are ticking. The Mi
 - **Sand mill:** Follow the new side doorway from the mason's home into the annex and collect sand from the barrel nook. The wheel remains visible beneath a raised service porch; its ladder reaches the upper gearing. The masonry enclosure keeps the generator's water and lava contained. The line needs no player-supplied cobblestone or furnace fuel.
 - **Crushing house:** Go through the armorer's rear doorway and the covered passage into the crushing hall. From the customer aisle, put gravel into the high input hopper above the wheels and collect iron, copper and zinc fines plus clay dust from the barrel at the guard rail. The normal recipe's chance byproducts are retained too. Input and collection are reachable from the aisle without standing between the wheels.
 - **Washhouse:** Set iron fines on the depot under the yard awning and take back washed iron grain. The ordinary fan also processes other inputs with matching washing recipes.
-- **Blast house:** Carry washed grain to the depot at the front of the forge and collect the resulting nuggets. The existing lava and fan supply the heat; use the porch to reach the depot.
+- **Blast house:** Carry washed grain to the depot at the front of the forge and collect the resulting nuggets. Stand on the porch and aim over the stone stop at the far half of the depot’s top. The water wheel runs the fan. The sealed grate supplies heat without a lava source.
 - **Pressing house:** Enter the toolsmith's home and use the clear aisle to reach the depot beneath the press. Put a copper or iron ingot on it and collect the sheet after the stroke finishes. Other inputs follow their normal pressing recipes. The entrance sign and shop window identify the working area.
 
 The crusher supplies the fines used by the washhouse and forge. The Presswright supplies early metal sheets for further construction. These are separate jobs with their own machinery and homes. Past the houses, each settlement's [works quarter](works-quarter.md) adds two larger production buildings: a lumber mill and an ore dressing works.
+
+## Making an older blast house safe
+
+Existing chunks keep their original blocks. An old weaponsmith conversion can contain **two lava sources**, even when you see only one in the fan line. Stone trim alone gives no assurance against ignition. Keep wood and other flammable blocks away while working.
+
+1. Stop the wheel or disconnect the drive. Empty the depot. From a safe position collect **both** lava sources with buckets. Check the cell between the fan and depot and the one beside it. Wait for any flows to clear.
+2. Use one lava bucket to craft a [Sealed Blast Grate](village-works.md#wash-and-blast-houses). Put it between the fan and depot. Fill the adjacent former lava cell with stone bricks.
+3. End the draft with a full stone brick block immediately beyond the depot. Fit a **top-half** stone brick slab in the block above the depot so the top face remains reachable over the guard. Keep the porch clear. The smaller hand-built design loads from the side and uses a lower slab.
+4. Reconnect the drive and test with sand. Keep people and animals out of the stream. Stop the drive before opening the guard or removing the grate.
 
 ## Residents and trades
 
