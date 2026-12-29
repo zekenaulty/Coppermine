@@ -124,6 +124,11 @@ public final class ProjectTableMenu extends StationInventoryMenu implements Belt
     private boolean ready, crafting;
     private final BeltSupplyMenu.Store store=new BeltSupplyMenu.Store();
     private final DataSlot portable=DataSlot.standalone();
+    // One ticket per opening and submitted plan. Ordinary inventory broadcasts leave it alone.
+    private static final java.util.concurrent.atomic.AtomicInteger NEXT_PLAN = new java.util.concurrent.atomic.AtomicInteger();
+    private final Wide transferPlan = new Wide();
+    public int transferPlan() { return transferPlan.get(); }
+    void advanceTransferPlan() { transferPlan.set(NEXT_PLAN.updateAndGet(n -> n == -1 ? 1 : n + 1)); }
     public static final int OPEN_COMPANION=15, OPEN_REQUEST=16;
     private DataSlot requestable;
     private DataSlot transfers, neighbours;
@@ -242,6 +247,8 @@ public final class ProjectTableMenu extends StationInventoryMenu implements Belt
             ranks[trade.ordinal()]=readout(()->owner instanceof ServerPlayer sp?Math.min(Short.MAX_VALUE,trade.rank(sp)):0);
         // Leave earlier indices untouched. New fabrication lessons start above the first 16 bits.
         addDataSlot(mastery.hi); addDataSlot(missing.hi);
+        addDataSlot(transferPlan.lo); addDataSlot(transferPlan.hi);
+        if (table != null) advanceTransferPlan();
         ready = true;
         refresh();
     }

@@ -1247,6 +1247,8 @@
   "gui.coppermine.project_table.back_tip": "Return to the supply drawer (Esc).",
   "gui.coppermine.project_table.reset": "Reset",
   "gui.coppermine.project_table.reset_tip": "Restore Storage on all six faces. Contents and pattern stay in place.",
+  "gui.coppermine.project_table.jei_changed": "The recipe or ingredients changed. Check the grid and choose the recipe again.",
+  "gui.coppermine.project_table.jei_unavailable": "This recipe cannot be transferred right now. Check the grid or place the ingredients by hand.",
   "gui.coppermine.project_table.jei_no_room": "Grid unchanged. Make room in your inventory or Supplies for the items already on the grid, then try again.",
   "gui.coppermine.project_table.no_edit": "You need permission to modify this Project Table.",
   "gui.coppermine.project_table.port.storage": "Store",
