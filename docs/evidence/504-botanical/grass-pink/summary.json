@@ -1,0 +1,75 @@
+{
+  "size": [
+    1024,
+    1024
+  ],
+  "mask": "pink",
+  "rounds": 16,
+  "input_rgba_sha256": "32d799adbd2d8420c1c830a7a9aeeaf7620bc389bc45cb0e4944ceef6b144c51",
+  "modes": {
+    "none": {
+      "area": 1048576,
+      "affected": 31,
+      "untouched": 1048545,
+      "unresolved": 0,
+      "filled": 31,
+      "max_depth": 1,
+      "first_fill": {
+        "1": 31
+      },
+      "direct_x": 0,
+      "direct_y": 0,
+      "direct_both": 0,
+      "direct_any": 0,
+      "different_from_production": 1
+    },
+    "x": {
+      "area": 1048576,
+      "affected": 31,
+      "untouched": 1048545,
+      "unresolved": 0,
+      "filled": 31,
+      "max_depth": 1,
+      "first_fill": {
+        "1": 31
+      },
+      "direct_x": 1,
+      "direct_y": 0,
+      "direct_both": 0,
+      "direct_any": 1,
+      "different_from_production": 0
+    },
+    "y": {
+      "area": 1048576,
+      "affected": 31,
+      "untouched": 1048545,
+      "unresolved": 0,
+      "filled": 31,
+      "max_depth": 1,
+      "first_fill": {
+        "1": 31
+      },
+      "direct_x": 0,
+      "direct_y": 0,
+      "direct_both": 0,
+      "direct_any": 0,
+      "different_from_production": 1
+    },
+    "both": {
+      "area": 1048576,
+      "affected": 31,
+      "untouched": 1048545,
+      "unresolved": 0,
+      "filled": 31,
+      "max_depth": 1,
+      "first_fill": {
+        "1": 31
+      },
+      "direct_x": 1,
+      "direct_y": 0,
+      "direct_both": 0,
+      "direct_any": 1,
+      "different_from_production": 0
+    }
+  }
+}

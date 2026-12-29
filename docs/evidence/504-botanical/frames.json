@@ -1,0 +1,176 @@
+{
+  "gbase64": {
+    "jungle": {
+      "game_time": 123926,
+      "sha256": "2549cae020bc0d865f10c51af8099be014121df3ab8669752557dffd66fa4080"
+    },
+    "badlands": {
+      "game_time": 123956,
+      "sha256": "23e5e61a3cfb0afaab15fb0087b825320eebcb0a543b079b95b503f7b42f2de6"
+    },
+    "cane": {
+      "game_time": 124000,
+      "sha256": "17bab7db885415c6b9727df0cb7bf4362566453efbac5f6597259296b957f379"
+    },
+    "angle": {
+      "game_time": 124030,
+      "sha256": "68d426d275cc1c704e54079308fa479fc4314465bfc6527b24d6114b2ac4b455"
+    },
+    "near": {
+      "game_time": 124061,
+      "sha256": "10cefe1e9b8b59966c5d836268061ce0d28860c09a2ca0840202bdf9095ef755"
+    }
+  },
+  "glive64": {
+    "jungle": {
+      "game_time": 126078,
+      "sha256": "caf28ea2affa10747fff88376d2ba6eb49dfda75a044b0da0223af49b89b7230",
+      "delta": 46744
+    },
+    "badlands": {
+      "game_time": 126107,
+      "sha256": "a568deb11f18452ad6df724e93032b6b7b4b329660c011acc35156508d458fad",
+      "delta": 46798
+    },
+    "cane": {
+      "game_time": 126150,
+      "sha256": "9c5d9fc2a49c508a8af8e00f1537c4aa3ade8f3e86672986b0fe62fd43f46e34",
+      "delta": 5631
+    },
+    "angle": {
+      "game_time": 126178,
+      "sha256": "cb786832d113ea446961a89e8f2e5d168efe5bb47f803f2a980e02b0738d3426",
+      "delta": 4042
+    },
+    "near": {
+      "game_time": 126208,
+      "sha256": "2739b4637759ae583900385301c144233e2b768694771a3b4d5ecb2b8f99c208",
+      "delta": 22195
+    }
+  },
+  "gback64": {
+    "jungle": {
+      "game_time": 130995,
+      "sha256": "2549cae020bc0d865f10c51af8099be014121df3ab8669752557dffd66fa4080",
+      "delta": 0
+    },
+    "badlands": {
+      "game_time": 131024,
+      "sha256": "23e5e61a3cfb0afaab15fb0087b825320eebcb0a543b079b95b503f7b42f2de6",
+      "delta": 0
+    },
+    "cane": {
+      "game_time": 131068,
+      "sha256": "17bab7db885415c6b9727df0cb7bf4362566453efbac5f6597259296b957f379",
+      "delta": 0
+    },
+    "angle": {
+      "game_time": 131099,
+      "sha256": "68d426d275cc1c704e54079308fa479fc4314465bfc6527b24d6114b2ac4b455",
+      "delta": 0
+    },
+    "near": {
+      "game_time": 131128,
+      "sha256": "10cefe1e9b8b59966c5d836268061ce0d28860c09a2ca0840202bdf9095ef755",
+      "delta": 0
+    }
+  },
+  "gbase16": {
+    "jungle": {
+      "game_time": 127046,
+      "sha256": "2d2e7c5c469bfaa5fb4dd6ff3aa07d7a5b65d28c76da45aed3cb9e4a4bffc353"
+    },
+    "badlands": {
+      "game_time": 127073,
+      "sha256": "2023a86bf3fe7b7899a2c4d136dc7f1790f3b5274812f8592e4c96972dae12a2"
+    },
+    "cane": {
+      "game_time": 127117,
+      "sha256": "42e2a95cd08ba1deda9f50dc0e9ae1a5c2045165c10978429b0e58ab0645ab27"
+    },
+    "angle": {
+      "game_time": 127146,
+      "sha256": "8a0de6f23ce9edd746c6ec7e8210110f85264e96e1ec7d586f985a85f76ce27b"
+    },
+    "near": {
+      "game_time": 127174,
+      "sha256": "8d9ed98bf2fc1726d35287e16ecc83b725a596ca216972f6c6b86ce10d789090"
+    }
+  },
+  "glive16": {
+    "jungle": {
+      "game_time": 127838,
+      "sha256": "43b841b9b0c4e18f3d860d6f043e14d0d95a0bd2ee43e2bde29f67f685a7521f",
+      "delta": 46958
+    },
+    "badlands": {
+      "game_time": 127865,
+      "sha256": "c3b1a3b06edd5f0ad9c22160d0c3a927d82a0681e7f54e3a91a4bb02a089c343",
+      "delta": 46958
+    },
+    "cane": {
+      "game_time": 127908,
+      "sha256": "d5a10868918d4132c923f70cd0cfcb2d6f3f3c76f70a8fd2f0191036734da03d",
+      "delta": 5819
+    },
+    "angle": {
+      "game_time": 127936,
+      "sha256": "87eb4a4fcf01137a134d49ecb6545e90c2c7b8a0cc0a8ae2e2d89a1cc93d74c1",
+      "delta": 4178
+    },
+    "near": {
+      "game_time": 127965,
+      "sha256": "2b8b96efb7caefe0919fc6e313fdb70dee1aca8dffdfa4b1d8c13ad66f366b57",
+      "delta": 23217
+    }
+  },
+  "gbase32": {
+    "jungle": {
+      "game_time": 128975,
+      "sha256": "17e8452a1662dd38c6ff66497dca8cd203a1eaac7a21f91eb08b5471fb522cd5"
+    },
+    "badlands": {
+      "game_time": 129005,
+      "sha256": "5a7781cbf907558bd8b66bf02f62241bb9e212009d194c1e6b6f91c46c467045"
+    },
+    "cane": {
+      "game_time": 129049,
+      "sha256": "98b654717291ca2dffeda38cc41d5d3ae5627410596234d5f3b51040222bba4b"
+    },
+    "angle": {
+      "game_time": 129078,
+      "sha256": "0d07f81cbc2c0296ded59b5d3b2148bd6817396f47a28a557ea6d4ff813e771d"
+    },
+    "near": {
+      "game_time": 129112,
+      "sha256": "bf9563cbf08da30f5d9cd11d3885bdb33b2293268f3c42ab3811340030ef8462"
+    }
+  },
+  "glive32": {
+    "jungle": {
+      "game_time": 129905,
+      "sha256": "b123b4edccc57e6fb9b2529048848d5b2735d1a01e1449575fb6fac65c6b3eb4",
+      "delta": 47102
+    },
+    "badlands": {
+      "game_time": 129938,
+      "sha256": "24ee685327b62e3462e6880c094fb966bbd70773e3495dafb93d5062ed005ece",
+      "delta": 47102
+    },
+    "cane": {
+      "game_time": 129981,
+      "sha256": "d388103d0912182f9a9601f4624dd38c08df9bd056aa970ed7da02d0849bad46",
+      "delta": 5549
+    },
+    "angle": {
+      "game_time": 130010,
+      "sha256": "f4b84f0122fe63a5a7d61a728f8e37d603d440e183a5ab3bffb26523cae5a4b5",
+      "delta": 3969
+    },
+    "near": {
+      "game_time": 130038,
+      "sha256": "93314ed03fe5ac27780745da88194dc96f488f7d46b1e3a4724b1fe995e438c7",
+      "delta": 21432
+    }
+  }
+}
