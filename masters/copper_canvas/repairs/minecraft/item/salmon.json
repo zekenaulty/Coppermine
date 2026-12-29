@@ -1,0 +1,18 @@
+{
+  "editions": {
+    "16": "008b26f17384e46a5616ff8de1421b6005de4004eb04e95c069b23b1cd8722f8",
+    "32": "f46dd4d07826eb2668470e4f214c43f7f45df5529a2887050cfb16ab74dc69c8",
+    "64": "04b41de89f60fc2ea43c24ce6172538408f78ac5c76e77256903bd693a78649e"
+  },
+  "kind": "native_repair",
+  "layout": "repair-1",
+  "metadata": null,
+  "provider": "f841d55cfd55f26e5508f42753357576d77e70ef10f04e81f1cabaf3c9c39b21",
+  "resource": "copper_canvas:repairs/minecraft/item/salmon",
+  "sha256": "626cf295ec85b40cf9045838b33c54a5ab356eef523b63e63459ed44e967bfa1",
+  "size": [
+    96,
+    64
+  ],
+  "target": "minecraft:item/salmon"
+}

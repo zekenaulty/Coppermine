@@ -1,0 +1,18 @@
+{
+  "editions": {
+    "16": "b859ecad7226b5a33b1fba2cc5eeee17b9c6f47728a9c09525ce22a55d52e055",
+    "32": "834f30c439ceae3fae132ea5e02ca3ba80cf9bf5fe579745acd06d20a7bbccce",
+    "64": "6e222bffe810de7017ee89408fc295462bd4fb30060c7d4c3fa2a26650a5513a"
+  },
+  "kind": "native_repair",
+  "layout": "repair-1",
+  "metadata": null,
+  "provider": "b23ee3ecaf36798fad96a975a55b3c0e771f793771e2887754c9a68a8bcd3a1c",
+  "resource": "copper_canvas:repairs/coppermine/item/shotgun/core_netherite",
+  "sha256": "885aa8269d01e97070a3e97f928e52b6606e2c2bd5bfb6ba8386a7a83765854b",
+  "size": [
+    192,
+    128
+  ],
+  "target": "coppermine:item/shotgun/core_netherite"
+}

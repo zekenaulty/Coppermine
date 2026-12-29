@@ -1,0 +1,18 @@
+{
+  "editions": {
+    "16": "0213a276120e021fc1830d71471433f0f011d0ca65c5b36bed87262d8130edd1",
+    "32": "36b3dbd3544f01f241e89434d4ab17bcf6d0521b1f42d453c55caa5813a6aef8",
+    "64": "56d5aabbbc1285897a78229734d6593f29876f82e907b7e5829816952b224796"
+  },
+  "kind": "native_repair",
+  "layout": "repair-1",
+  "metadata": null,
+  "provider": "3baa2ca59e51795c11c08413a33c2c3174ac6fa91ecad742d92490a3afe6a9bd",
+  "resource": "copper_canvas:repairs/minecraft/item/crossbow_firework",
+  "sha256": "024691a3571c5e4ae6ae25da7f9fb86bf0fca6db24fd723e1aa1fdf4a2de45f9",
+  "size": [
+    96,
+    64
+  ],
+  "target": "minecraft:item/crossbow_firework"
+}

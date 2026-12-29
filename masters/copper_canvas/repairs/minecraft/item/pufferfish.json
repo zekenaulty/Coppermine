@@ -1,0 +1,18 @@
+{
+  "editions": {
+    "16": "2ef785464a101f17222e5887f561f93dd6c9d61b684c319073f7353d6a33c30a",
+    "32": "dee7baa799b32b8f87ce52477a4bba563e010f1e6da4ab8e719ad304c76d6956",
+    "64": "b38fad589dd2dbc9d9bac2baafca1053446fb89ecdcb2f7b1f871192a61d6155"
+  },
+  "kind": "native_repair",
+  "layout": "repair-1",
+  "metadata": null,
+  "provider": "8232f4b384ad5fb1cd2bd14a928664f4d0b5ba0a560c48771b8cf8f24ea03b1a",
+  "resource": "copper_canvas:repairs/minecraft/item/pufferfish",
+  "sha256": "afac101b99d5e5436392fb9ff0a10b001f386ca7165fa9cfda35649e9073ec3e",
+  "size": [
+    96,
+    64
+  ],
+  "target": "minecraft:item/pufferfish"
+}

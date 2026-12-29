@@ -1,0 +1,18 @@
+{
+  "editions": {
+    "16": "72a3ba8b5eba55ada6ce0d7ed3dcb87b2742e1ebc878243512dcda2686b0613d",
+    "32": "ff6add533bff59b460ce345ea998e758acaa1cbe1ed86922d31e827143ba880f",
+    "64": "b9fc7d6cf4e6d4f3a06bb4a06707458532a94cf32bb9f02865134149f91f7dc7"
+  },
+  "kind": "native_repair",
+  "layout": "repair-1",
+  "metadata": null,
+  "provider": "3419d3fc78294aa12dbac73351e45e536fcda7589183b0fb19123c607ae99b4d",
+  "resource": "copper_canvas:repairs/create/item/copper_door",
+  "sha256": "b11b5e3be52aa83006ac126fed9b47e347378122c7cabf9753bc8dbd7b6a881b",
+  "size": [
+    96,
+    64
+  ],
+  "target": "create:item/copper_door"
+}

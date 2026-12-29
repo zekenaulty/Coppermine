@@ -1,0 +1,18 @@
+{
+  "editions": {
+    "16": "09321cba55a1bedeac6f1638e587ce0a17e9044bd9fdc5855d73315443b366f0",
+    "32": "6c0cb5a73d5c48d5439b7e69b802ded8e615e32c4ab108d59220eb3a5b554afc",
+    "64": "3b29b68b33f121772a2303a006c07a6c52efb5d1561b85cde36de02c96e8e80b"
+  },
+  "kind": "native_repair",
+  "layout": "repair-1",
+  "metadata": null,
+  "provider": "5451596b2a880a8e37777c2bd9f7080049c4c15b8fed9dca2e9e1acb87522e76",
+  "resource": "copper_canvas:repairs/minecraft/item/comparator",
+  "sha256": "552d05f92f6d5f8fc4e5374815d7073f40fbe052a597df5d4fd68d3012f5f91a",
+  "size": [
+    96,
+    64
+  ],
+  "target": "minecraft:item/comparator"
+}

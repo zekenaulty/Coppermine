@@ -1,0 +1,18 @@
+{
+  "editions": {
+    "16": "68fb3df4aa1d1a2a8d6e0c37a6d56cc3594d730d710b8005a8744aedae364a00",
+    "32": "3e1d5aa3021c0bf03aa7e70ef0f82fcda1b3bcd5801c2c788ffd227fa642c01e",
+    "64": "82182fb4bd6fd38769158a0ae0c424552578e703a2d7b49fa63521b0a568317d"
+  },
+  "kind": "native_repair",
+  "layout": "repair-1",
+  "metadata": null,
+  "provider": "a1477ac3abf72fdd78f0940d20cf0700e23aaf987960f3cce2f47ceede043fcd",
+  "resource": "copper_canvas:repairs/minecraft/item/carrot_on_a_stick",
+  "sha256": "a9d04919f2a2eca9e12d4f90a7191f86ab5c13a3817c6f13941239a96521fb4e",
+  "size": [
+    96,
+    64
+  ],
+  "target": "minecraft:item/carrot_on_a_stick"
+}

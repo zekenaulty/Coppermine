@@ -1,0 +1,18 @@
+{
+  "editions": {
+    "16": "64da65b9115c5b93c794b911c5899f467c8d0751402f8a5155a99ac79fbf8073",
+    "32": "972f3ff918af72c2e3d943c89369afd54a722396ad5863c81a7ed5b7c01dffa9",
+    "64": "2c81c1b44a947cbb76a22cc1af75416ae14105ab0fa57f1295b8bcde78da1d8d"
+  },
+  "kind": "native_repair",
+  "layout": "repair-1",
+  "metadata": null,
+  "provider": "778090baec36ae4eb2071b0eab425c18f0ded8316b23100842b7c818119d93ea",
+  "resource": "copper_canvas:repairs/minecraft/item/bow_pulling_2",
+  "sha256": "63b387369afe6fff0ecd5e543f8b5078d8d944847097d18401366faacbd16752",
+  "size": [
+    96,
+    64
+  ],
+  "target": "minecraft:item/bow_pulling_2"
+}

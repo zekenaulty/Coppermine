@@ -1,0 +1,18 @@
+{
+  "editions": {
+    "16": "dba14d5a0a9ae16e4d8a55ff41092600e8e1819dd42c50f4a5bb71821dfd1e77",
+    "32": "fbb07683aa69929e07f9d522c7cd2674895f0981cc4c091deb7ae08cc1ecef94",
+    "64": "d76fcb85beb876ca5729c56fc02deef79fe68799032f5b5763922c6205177d17"
+  },
+  "kind": "native_repair",
+  "layout": "repair-1",
+  "metadata": null,
+  "provider": "d01d0a502b995f9d6c09c0e07bcf6eea2c46ddb9797c38420ce2a13d6d38a84b",
+  "resource": "copper_canvas:repairs/coppermine/item/flintlock/barrel",
+  "sha256": "c2a0f88d15ec2e8eb33ce804daa957f74008769057c3fa09d73a80ae042c1f65",
+  "size": [
+    96,
+    64
+  ],
+  "target": "coppermine:item/flintlock/barrel"
+}

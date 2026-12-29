@@ -1,0 +1,18 @@
+{
+  "editions": {
+    "16": "7d6220296adeceb4ed5e1dbd440e0d8eecb390789d2f613c2a7432385e934a30",
+    "32": "d7f3d76c4fc2fb00a150444f545de727d29acfdf70b13b1f6c95b97a1de0bcf3",
+    "64": "49ec6a062e6d89b7427c813275c4f170288d642f40c56b3cec4b0ca429863c36"
+  },
+  "kind": "native_repair",
+  "layout": "repair-1",
+  "metadata": null,
+  "provider": "76549a4fe563ffd58e3bff19d82b59c086d5a360a6b99b3ebf8a471c1d4ce29c",
+  "resource": "copper_canvas:repairs/coppermine/item/shotgun/barrel",
+  "sha256": "3cfff63f417da8ba3ab14fdc6d66a964828b99f76416300405baced3ea14b7e4",
+  "size": [
+    192,
+    128
+  ],
+  "target": "coppermine:item/shotgun/barrel"
+}

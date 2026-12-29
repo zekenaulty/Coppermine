@@ -1,0 +1,18 @@
+{
+  "editions": {
+    "16": "8c5342e6f20faa06e3e14bce1744c4269c5ac0b4fa04b26fb95cab422b34059f",
+    "32": "9f2587e64189919b52febcf32ad38cd34b2cf05e2ae5b2639f94468b91f05dab",
+    "64": "abfbbf65039ed7fc5e4da279daeb2c7e715cf094cdd2130f6544a040f8eaa98c"
+  },
+  "kind": "native_repair",
+  "layout": "repair-1",
+  "metadata": null,
+  "provider": "9a708e3fdb4e74a540e2e7df41111edf591aab9965c4e2e8ff8c943b7e0fb1f3",
+  "resource": "copper_canvas:repairs/minecraft/entity/experience_orb",
+  "sha256": "1b3221c50e558605c4fc783ed065e4b0c23d0e390a1c03d2e9e347bbb2dde136",
+  "size": [
+    384,
+    256
+  ],
+  "target": "minecraft:entity/experience_orb"
+}

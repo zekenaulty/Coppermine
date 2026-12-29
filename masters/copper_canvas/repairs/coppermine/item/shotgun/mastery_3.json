@@ -1,0 +1,18 @@
+{
+  "editions": {
+    "16": "eea9abbadf26e3532df749581110a30eb868166c088daceb6758f38809ecae13",
+    "32": "63e9c7838d503421845d184667c7d7c96186371f8fd28fee37f59b9942f22cd9",
+    "64": "ddabee412ef860981522c7d4754c67a24b91c7a95fdddf0db6856b4b8265485b"
+  },
+  "kind": "native_repair",
+  "layout": "repair-1",
+  "metadata": null,
+  "provider": "96695418ebccd2196c7a97033516b85ddc426c0cd633c258cb75bdfbe6fd1c4a",
+  "resource": "copper_canvas:repairs/coppermine/item/shotgun/mastery_3",
+  "sha256": "f1037afab795b9028a4d2a0404363a87d226f11f15d6637ff116a0096745c215",
+  "size": [
+    192,
+    128
+  ],
+  "target": "coppermine:item/shotgun/mastery_3"
+}

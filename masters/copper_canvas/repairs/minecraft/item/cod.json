@@ -1,0 +1,18 @@
+{
+  "editions": {
+    "16": "15817bcdf8b2016d67f357bfbf8477e38c4a0e1caf3f23c2fa19e46ebf6d2551",
+    "32": "56e482784e2edc964c23671198c66064df043fbdcaa5e0b0d75674f6df6a37b8",
+    "64": "8316a1eec689416dde1657808e9129ed4e9af707e4236f3cd3e9ca6d351c93e1"
+  },
+  "kind": "native_repair",
+  "layout": "repair-1",
+  "metadata": null,
+  "provider": "5a4cddbf3f573fb1d63b0d9cbc3c5166287a07ad8f4cf84ac44c83ce28cf5911",
+  "resource": "copper_canvas:repairs/minecraft/item/cod",
+  "sha256": "7e5785041426dfea3e36e45200b66494be3806b155b6c8d8edaa7929109f7812",
+  "size": [
+    96,
+    64
+  ],
+  "target": "minecraft:item/cod"
+}

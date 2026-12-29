@@ -1,0 +1,18 @@
+{
+  "editions": {
+    "16": "b488753781b973e72b28e46fb0c98994b16fe5b9e67a172b35e763129be8f0f1",
+    "32": "e7cd679a62eed4eba002fea8dd851d0ea1aedfd3702c7b3ef79feace1ff51d40",
+    "64": "4fc8b0864d3b17c5c8ef22bb70c30729808625f16916912df7172b145331501c"
+  },
+  "kind": "native_repair",
+  "layout": "repair-1",
+  "metadata": null,
+  "provider": "dbe6e74aecc817c5c4adb9ad892d27fb783d0286769bd2a0b55790cebb66a1da",
+  "resource": "copper_canvas:repairs/minecraft/item/cooked_salmon",
+  "sha256": "56e3ea3bb59d55630125edf95d4b3981663056ec62dafb064fd329d3db2a8dcf",
+  "size": [
+    96,
+    64
+  ],
+  "target": "minecraft:item/cooked_salmon"
+}

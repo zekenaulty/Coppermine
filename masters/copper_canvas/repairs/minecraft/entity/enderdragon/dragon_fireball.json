@@ -1,0 +1,18 @@
+{
+  "editions": {
+    "16": "3bdc40592619b0f156605a1edaa0edc87691cc49c543a8b91d11fc7a635c9a1d",
+    "32": "68ed6555791120a5caa8f79cb3025e6935fa79a4eb7ae5ab261831f850de8901",
+    "64": "7ec8b74d5141dbf86b033ca92cf436216b75b0f864254a09490777a00300b853"
+  },
+  "kind": "native_repair",
+  "layout": "repair-1",
+  "metadata": null,
+  "provider": "63f62c8932daba31c601eb76669cf6fdf4c0e424c417f9ea87c518b1db9c0892",
+  "resource": "copper_canvas:repairs/minecraft/entity/enderdragon/dragon_fireball",
+  "sha256": "72c61a491751d9c7fee9d2001c8f8238f76444e36618191ee7e0ec6e303aa7a5",
+  "size": [
+    96,
+    64
+  ],
+  "target": "minecraft:entity/enderdragon/dragon_fireball"
+}

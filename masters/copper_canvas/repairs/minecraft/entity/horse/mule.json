@@ -1,0 +1,18 @@
+{
+  "editions": {
+    "16": "3b0f0e11d545027a2bc036d8023ca5ab66f32980b14644381f6b2e110b177935",
+    "32": "955236c16ab33611c894cdaf77a2f0597b4d6f46e031e6fe9467eff9d437dcc6",
+    "64": "e3320c38cbd371bba0fedf7c95d26a3209832e5e026d0d38b6bc14e8b1204cd6"
+  },
+  "kind": "native_repair",
+  "layout": "repair-1",
+  "metadata": null,
+  "provider": "da3558c068899cc03743f8aa33aa31c374048bb0f5618e78b2d180b998b270ee",
+  "resource": "copper_canvas:repairs/minecraft/entity/horse/mule",
+  "sha256": "3f4297a9b3ba41382c7b111938251ec61d082bb348d783103a1b8f152f62bf50",
+  "size": [
+    384,
+    256
+  ],
+  "target": "minecraft:entity/horse/mule"
+}

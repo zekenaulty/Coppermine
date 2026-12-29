@@ -1,0 +1,18 @@
+{
+  "editions": {
+    "16": "a090fa03b6f8a0042ef4042b817a91a77787263906ccdeff27e040c02d573912",
+    "32": "3a32cfb58c6eb8fd0c2f15f452eba4a0bfbb19edd79fd68692ec0b9397c4288e",
+    "64": "aed9b528c9eb82c5475832942d5390dbfca3f7bda2a8f48262bc157159d9a4e2"
+  },
+  "kind": "native_repair",
+  "layout": "repair-1",
+  "metadata": null,
+  "provider": "13afb4d5ae59a5edc5fa88c131fc902e824f9fbe549136c5c2280c73816bf45d",
+  "resource": "copper_canvas:repairs/coppermine/item/flintlock/laser",
+  "sha256": "dfcb731409e9dfc8d68821b885301a00163fed143bdc2da1e5257e760d4581fe",
+  "size": [
+    96,
+    64
+  ],
+  "target": "coppermine:item/flintlock/laser"
+}

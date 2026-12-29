@@ -1,0 +1,18 @@
+{
+  "editions": {
+    "16": "5d5b16aed0648f9a1e480e7429b4fcbbd9984d4f657814587f4b9a3074b6beb6",
+    "32": "678ff483eeb018c9e6e1ccdb83784a376b5db9cf5c8f634c2661cd6a4de457b1",
+    "64": "1eb6ebba149add744725566fb2dadd225244d20eeabe6ec8f71e97d234e69cc4"
+  },
+  "kind": "native_repair",
+  "layout": "repair-1",
+  "metadata": null,
+  "provider": "6f62b5a5eac576af20f1ddd79e69df37b19a036691aa26b7523753f995e3dd8d",
+  "resource": "copper_canvas:repairs/minecraft/item/bow",
+  "sha256": "64da9243052cc0ee37471c02195dbd805ec7369aa7cd4ec8a1cd24f1fb1fce22",
+  "size": [
+    96,
+    64
+  ],
+  "target": "minecraft:item/bow"
+}

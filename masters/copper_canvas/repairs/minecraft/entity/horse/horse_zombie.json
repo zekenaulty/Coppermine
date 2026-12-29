@@ -1,0 +1,18 @@
+{
+  "editions": {
+    "16": "ed7f895c151577e822474ebd402c651e74333fe95174b7a1cefc2d2a9cab2d31",
+    "32": "0a972c7d51516d3c79dcb177e57a1bdefd8ada6fbd1bcb40d23140fc3f09cd2f",
+    "64": "cbe932a9c1e4c9993ef9c4f06ade22f7d42ac64f8b507b4f057eee6efbd20a58"
+  },
+  "kind": "native_repair",
+  "layout": "repair-1",
+  "metadata": null,
+  "provider": "80047f48572639faa015b9a9733eeb2cbe55e592b15ec0609858007c958e97f4",
+  "resource": "copper_canvas:repairs/minecraft/entity/horse/horse_zombie",
+  "sha256": "c33afed2600993d6632758fc65f1c6fe719f43cfe938fd72c1a15314c410cf26",
+  "size": [
+    384,
+    256
+  ],
+  "target": "minecraft:entity/horse/horse_zombie"
+}

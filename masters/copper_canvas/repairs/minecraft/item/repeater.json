@@ -1,0 +1,18 @@
+{
+  "editions": {
+    "16": "dd90917b64e21d6572fdc5b49a61546e704861c5f5da34284a24028a385532cb",
+    "32": "a2f7a0e84d32bdb1d437e2b39aa80135ec404aa3c1f31ae49d32252620e894cb",
+    "64": "5e986c979ee95fa746fd90a6dab567cfb98d08a2c56b43955dd6cd90670dc741"
+  },
+  "kind": "native_repair",
+  "layout": "repair-1",
+  "metadata": null,
+  "provider": "8159510efca23ee914da39cf35d1c3288fa7236a5bed23356358341044675dd7",
+  "resource": "copper_canvas:repairs/minecraft/item/repeater",
+  "sha256": "20fa465b41be44ea0a8b3f9d9c3b57f0ef4ad631eefada47d46b8f2fd2ae3db2",
+  "size": [
+    96,
+    64
+  ],
+  "target": "minecraft:item/repeater"
+}

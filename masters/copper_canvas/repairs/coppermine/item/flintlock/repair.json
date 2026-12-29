@@ -1,0 +1,18 @@
+{
+  "editions": {
+    "16": "0feafbb6bda39e5ab445e8b260ac7c18153f13d1bc8deeb157e59af76dedea11",
+    "32": "ec39b8ba116b0e438c46fbbf9ad505bc97d7d6c9e1f596b06c006ab8eb47d1c2",
+    "64": "dc8751f01fd4431bac18eb870c9fa15a87dc7bc2688a68ff1918873b0871342a"
+  },
+  "kind": "native_repair",
+  "layout": "repair-1",
+  "metadata": null,
+  "provider": "978fd2765bedef71a5ec922324aeeb15096daa218e94cb8a155c330064e44f35",
+  "resource": "copper_canvas:repairs/coppermine/item/flintlock/repair",
+  "sha256": "6db966fc46da7b712129baa12b241be44dbc2141904949fcac03fe249cc67e29",
+  "size": [
+    96,
+    64
+  ],
+  "target": "coppermine:item/flintlock/repair"
+}
