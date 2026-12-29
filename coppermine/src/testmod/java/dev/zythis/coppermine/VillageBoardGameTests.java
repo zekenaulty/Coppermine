@@ -36,10 +36,10 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 @PrefixGameTestTemplate(false)
 public final class VillageBoardGameTests {
     /** A bell, a noticeboard beside it and a player standing on the plot floor, facing south. */
-    private record Village(ServerPlayer player, BlockPos floor, BlockPos board) {}
+    record Village(ServerPlayer player, BlockPos floor, BlockPos board) {}
 
     /** A test player has no network channel for the open-screen payload, so its menu is built in place. */
-    private static ServerPlayer viewer(ServerLevel level, String name) {
+    static ServerPlayer viewer(ServerLevel level, String name) {
         var profile = new GameProfile(UUID.randomUUID(), name);
         var player = new ServerPlayer(level.getServer(), level, profile, ClientInformation.createDefault()) {
             @Override public OptionalInt openMenu(MenuProvider provider, Consumer<RegistryFriendlyByteBuf> extra) {
@@ -58,7 +58,7 @@ public final class VillageBoardGameTests {
         return village(helper, name, new BlockPos(0, 3, 0));
     }
 
-    private static Village village(GameTestHelper helper, String name, BlockPos at) {
+    static Village village(GameTestHelper helper, String name, BlockPos at) {
         var level = helper.getLevel();
         var floor = helper.absolutePos(at);
         var player = viewer(level, name);
@@ -72,7 +72,7 @@ public final class VillageBoardGameTests {
         return new Village(player, floor, board);
     }
 
-    private static Villager resident(ServerLevel level, BlockPos at, VillagerProfession job) {
+    static Villager resident(ServerLevel level, BlockPos at, VillagerProfession job) {
         var villager = EntityType.VILLAGER.create(level);
         villager.moveTo(at.getX() + .5, at.getY(), at.getZ() + .5, 0, 0);
         villager.setNoAi(true);

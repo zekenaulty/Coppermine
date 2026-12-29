@@ -64,6 +64,8 @@ public final class PackedWorkshop {
         var tag = be.saveCustomOnly(level.registryAccess());
         var attached = tag.getCompound("NeoForgeData").copy();
         attached.remove("VillageProduction"); // A coordinate-bound inspection counter isn't workshop cargo.
+        attached.remove(WorkshopTrial.KEY);
+        attached.remove("WorkshopTestId");
         return tag.contains("CustomName") || tag.contains("Lock") || !attached.isEmpty()
                 || !tag.getCompound("neoforge:attachments").isEmpty();
     }

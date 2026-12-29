@@ -1,0 +1,266 @@
+package dev.zythis.coppermine;
+
+import java.util.ArrayList;
+import java.util.Comparator;
+import java.util.HashMap;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Map;
+import java.util.UUID;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.tags.BlockTags;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.item.BlockItem;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.item.context.BlockPlaceContext;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.FenceBlock;
+import net.minecraft.world.level.block.LanternBlock;
+import net.minecraft.world.level.block.SlabBlock;
+import net.minecraft.world.level.block.WallBlock;
+import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.phys.BlockHitResult;
+import net.minecraft.world.phys.Vec3;
+import net.neoforged.neoforge.common.util.BlockSnapshot;
+import net.neoforged.neoforge.event.EventHooks;
+
+/** A revocable permission to work on one anchoring. Neither a building ID nor a location is permission. */
+record ConstructionJob(UUID owner, UUID copy, UUID assignment, BlockPos station, UUID installation, boolean masonry) {
+    private static final String TOKEN = "ConstructionAssignment", STATION = "ConstructionStation";
+
+    // Post the real owner's event so all claim, hub, gallery and mining listeners still run.
+    // Only this exact snapshot is automatic, even if another listener places something too.
+    private static final ThreadLocal<BlockSnapshot> PLACEMENT = new ThreadLocal<>();
+
+    static boolean automatic(BlockSnapshot snapshot) {
+        return snapshot != null && PLACEMENT.get() == snapshot;
+    }
+
+    private static boolean vetoed(ServerPlayer player, BlockSnapshot snapshot) {
+        var outer = PLACEMENT.get();
+        PLACEMENT.set(snapshot);
+        try {
+            return EventHooks.onBlockPlace(player, snapshot, Direction.UP);
+        } finally {
+            if (outer == null) PLACEMENT.remove();
+            else PLACEMENT.set(outer);
+        }
+    }
+
+    static ConstructionJob assign(ServerPlayer player, ArtisanGolemEntity worker, GolemWorkstation ws) {
+        var plot = Blueprints.active(VillageCommissions.ledger(player));
+        var ticket = plot.getCompound(Blueprints.PAPER);
+        if (!VillageCommissions.mayBuild(player) || !ticket.hasUUID("Copy") || plot.getBoolean("Consumed")
+                || !Blueprints.sameWorld(player, plot) || !worker.getBlockPos().closerThan(Blueprints.ground(plot), 64)) {
+            Copperline.say(player, "Anchor your blueprint within 64 blocks of this Artisan in survival first.");
+            return null;
+        }
+        if (!(ws instanceof BlockEntity host) || ws.drawer(player.level()) == null
+                || !Blueprints.access(player, worker.getBlockPos()) || !Blueprints.access(player, ws.workstationPos())) {
+            Copperline.say(player, "Attach the Artisan to an accessible Project Table or Advanced Refinery.");
+            return null;
+        }
+        var data = host.getPersistentData();
+        if (!data.hasUUID(STATION)) {
+            data.putUUID(STATION, UUID.randomUUID());
+            host.setChanged();
+        }
+        var token = UUID.randomUUID();
+        plot.putUUID(TOKEN, token); // supersedes any unloaded worker, even on the same copy
+        boolean masonry = player.getOffhandItem().is(Items.BRICK);
+        Copperline.say(player, "Construction assigned at " + Blueprints.ground(plot).toShortString()
+                + (masonry ? " · stone brick paving" : " · hold a brick offhand when assigning for stone brick paving")
+                + ". Power the Artisan. Use paper again to stop.");
+        return new ConstructionJob(player.getUUID(), ticket.getUUID("Copy"), token, ws.workstationPos(),
+                data.getUUID(STATION), masonry);
+    }
+
+    CompoundTag save() {
+        var tag = new CompoundTag();
+        tag.putUUID("Owner", owner);
+        tag.putUUID("Copy", copy);
+        tag.putUUID(TOKEN, assignment);
+        tag.putLong("Position", station.asLong());
+        tag.putUUID(STATION, installation);
+        tag.putBoolean("Masonry", masonry);
+        return tag;
+    }
+
+    static ConstructionJob read(CompoundTag tag) {
+        if (!tag.hasUUID("Owner") || !tag.hasUUID("Copy") || !tag.hasUUID(TOKEN)
+                || !tag.hasUUID(STATION) || !tag.contains("Position")) return null;
+        return new ConstructionJob(tag.getUUID("Owner"), tag.getUUID("Copy"), tag.getUUID(TOKEN),
+                BlockPos.of(tag.getLong("Position")), tag.getUUID(STATION), tag.getBoolean("Masonry"));
+    }
+
+    void cancel(ServerPlayer player) {
+        var plot = Blueprints.active(VillageCommissions.ledger(player));
+        if (owner.equals(player.getUUID()) && current(plot)) plot.remove(TOKEN);
+    }
+
+    boolean current(CompoundTag plot) {
+        var paper = plot.getCompound(Blueprints.PAPER);
+        return !plot.getBoolean("Consumed") && plot.hasUUID(TOKEN) && assignment.equals(plot.getUUID(TOKEN))
+                && paper.hasUUID("Copy") && copy.equals(paper.getUUID("Copy"));
+    }
+
+    /** One server-thread transaction. World matches, authority and inventory are always read afresh. */
+    String advance(ServerPlayer player, ArtisanGolemEntity worker, GolemWorkstation ws) {
+        var level = player.serverLevel();
+        var plot = Blueprints.active(VillageCommissions.ledger(player));
+        if (!owner.equals(player.getUUID()) || !current(plot) || !Blueprints.sameWorld(player, plot)) return null;
+        if (!(ws instanceof BlockEntity host) || !station.equals(ws.workstationPos())
+                || !host.getPersistentData().hasUUID(STATION) || !installation.equals(host.getPersistentData().getUUID(STATION))) {
+            Copperline.say(player, "Station changed. Reassign construction with paper.");
+            return null;
+        }
+        var ground = Blueprints.ground(plot);
+        if (!player.blockPosition().closerThan(ground, 128) || !level.hasChunkAt(ground)) return "Construction · return to the site";
+        if (!VillageCommissions.mayBuild(player) || !Blueprints.access(player, worker.getBlockPos(), true)
+                || !Blueprints.access(player, station, true)) return "Construction · check station access";
+        if (level.captureBlockSnapshots) return "Construction · waiting for placement";
+        var ticket = plot.getCompound(Blueprints.PAPER);
+        var cells = Blueprints.cells(player, plot);
+        if (cells.isEmpty()) return "Construction · check the plan at the site";
+        var missing = new ArrayList<ConstructionPlan.Cell>();
+        var covered = new HashSet<Long>();
+        for (var cell : cells) {
+            var pos = ground.offset(cell.offset());
+            if (!level.hasChunksAt(pos.offset(-1, 0, -1), pos.offset(1, 0, 1)) || !Blueprints.access(player, pos, true))
+                return "Construction · load and check access at " + pos.toShortString();
+            covered.add(pos.asLong());
+            if (cell.matches(level, pos)) continue;
+            if (cell.clearance() || !level.isEmptyBlock(pos) || level.getBlockEntity(pos) != null)
+                return "Construction · clear " + pos.toShortString() + " by hand";
+            missing.add(cell);
+        }
+        var lot = WorkshopLot.of(WorkshopLot.family(ticket), ground, Blueprints.facing(plot));
+        var area = lot == null ? covered : lot.accessible(player, true);
+        if (area == null || VillageCommissions.Villages.in(level).overlaps(area))
+            return "Construction · check workshop boundaries and access";
+        if (missing.isEmpty()) {
+            Blueprints.refresh(player, plot);
+            return null;
+        }
+        // Exact surveyed needs and masonry precede interchangeable trims at the same height.
+        missing.sort(Comparator.comparingInt((ConstructionPlan.Cell c) -> c.offset().getY())
+                .thenComparingInt(c -> c.symbol() == 0 || c.symbol() == 'T' ? 0 : 1));
+        var table = ws.drawer(level);
+        // A survey may have 4,096 cells. Index exact materials once, and filter the shelf only
+        // once per kind of flexible fitting, never once per cell.
+        var stock = new java.util.LinkedHashMap<Item, ItemStack>();
+        for (var group : table.spendableGroups()) {
+            var sample = group.getKey();
+            if (sample.isComponentsPatchEmpty() && safe(sample.getItem())) stock.put(sample.getItem(), sample);
+        }
+        var fittings = new HashMap<Character, List<ItemStack>>();
+        String progress = "Construction · " + missing.size() + " left · ";
+        ConstructionPlan.Cell demand = null;
+        for (var cell : missing) {
+            var pos = ground.offset(cell.offset());
+            for (var stack : candidates(cell, stock, fittings)) {
+                var context = context(player, pos, stack);
+                var state = ((BlockItem)stack.getItem()).getBlock().getStateForPlacement(context);
+                if (state == null || !state.canSurvive(level, pos) || !context.getClickedPos().equals(pos)
+                        || cell.symbol() == 0 && !cell.alternatives().contains(state.getBlock())
+                        && !VillageSchematics.matches(state, cell.sample(), cell.properties())) continue;
+                if (!Blueprints.access(player, pos) || !current(plot) || !level.isEmptyBlock(pos))
+                    return progress + "check access at " + pos.toShortString();
+                boolean placed = place(player, table, cell, pos, stack, context);
+                if (placed && missing.size() == 1) Blueprints.refresh(player, plot);
+                if (placed) progress = "Construction · " + (missing.size() - 1) + " left · ";
+                return progress + (placed ? "placed " : "cannot place ") + stack.getHoverName().getString()
+                        + " at " + pos.toShortString();
+            }
+            if (demand == null && (allowed(cell, Items.STONE_BRICKS) || allowed(cell, Items.STONE))) demand = cell;
+        }
+        if (demand != null) {
+            var id = ticket.hasUUID("BuildingId") ? ticket.getUUID("BuildingId") : copy;
+            var site = new ConstructionSupply.Site(owner, id, level.dimension().location(), ground, Blueprints.facing(plot));
+            var target = allowed(demand, Items.STONE_BRICKS) ? Items.STONE_BRICKS : Items.STONE;
+            var requested = demand;
+            return progress + ConstructionMaterials.supply(player, worker, ws, site, target, item -> allowed(requested, item));
+        }
+        var first = missing.getFirst();
+        return progress + "supply or fit " + first.label(level.dimensionType().ultraWarm())
+                + " at " + ground.offset(first.offset()).toShortString();
+    }
+
+    private List<ItemStack> candidates(ConstructionPlan.Cell cell, Map<Item, ItemStack> stock,
+                                       Map<Character, List<ItemStack>> fittings) {
+        if (cell.symbol() != 0 && cell.alternatives().isEmpty())
+            return fittings.computeIfAbsent(cell.symbol(), key -> stock.values().stream()
+                    .filter(stack -> allowed(cell, stack.getItem())).toList());
+        var exact = stock.get(cell.sample().getBlock().asItem());
+        if (cell.alternatives().isEmpty()) return exact == null ? List.of() : List.of(exact);
+        var choices = new ArrayList<ItemStack>();
+        if (exact != null) choices.add(exact);
+        for (var alternative : cell.alternatives()) {
+            var stack = stock.get(alternative.asItem());
+            if (stack != null) choices.add(stack);
+        }
+        return choices;
+    }
+
+    // No machinery, multi-block items, block entities, drainage, replacement or automatic excavation.
+    private static boolean safe(Item item) {
+        if (!(item instanceof BlockItem bi) || bi.getClass() != BlockItem.class
+                || !BuiltInRegistries.ITEM.getKey(item).getNamespace().equals("minecraft")) return false;
+        var type = bi.getBlock().getClass();
+        return type == Block.class || type == FenceBlock.class || type == WallBlock.class
+                || type == LanternBlock.class || type == SlabBlock.class;
+    }
+
+    private boolean allowed(ConstructionPlan.Cell cell, Item item) {
+        if (!safe(item)) return false;
+        var block = ((BlockItem)item).getBlock();
+        if (cell.alternatives().contains(block)) return true;
+        var state = block.defaultBlockState();
+        return switch (cell.symbol()) {
+            case 'F' -> block == Blocks.STONE_BRICKS || !masonry && (state.is(BlockTags.PLANKS)
+                    || block == Blocks.COBBLESTONE || block == Blocks.SMOOTH_STONE
+                    || block == Blocks.POLISHED_BLACKSTONE_BRICKS || block == Blocks.END_STONE_BRICKS
+                    || block == Blocks.CUT_SANDSTONE || block == Blocks.TERRACOTTA);
+            case 'P' -> state.is(BlockTags.FENCES) || state.is(BlockTags.WALLS);
+            case 'L' -> block == Blocks.LANTERN || block == Blocks.SOUL_LANTERN;
+            case 'R' -> state.is(BlockTags.PLANKS) || state.is(BlockTags.SLABS);
+            case 0, 'T', 'J' -> cell.sample().is(block);
+            default -> false;
+        };
+    }
+
+    private static BlockPlaceContext context(ServerPlayer player, BlockPos pos, ItemStack sample) {
+        var hit = new BlockHitResult(Vec3.atBottomCenterOf(pos), Direction.UP, pos, false);
+        return new BlockPlaceContext(player.level(), player, InteractionHand.MAIN_HAND, sample.copyWithCount(1), hit);
+    }
+
+    private static boolean place(ServerPlayer player, ProjectTableEntity table, ConstructionPlan.Cell cell,
+                                 BlockPos pos, ItemStack sample, BlockPlaceContext context) {
+        var level = player.serverLevel();
+        var paid = table.tryWithdrawMatching(s -> ItemStack.isSameItemSameComponents(s, sample), 1);
+        if (paid.isEmpty()) return false;
+        var snapshot = BlockSnapshot.create(level.dimension(), level, pos);
+        boolean keep = false;
+        try {
+            if (!((BlockItem)paid.getItem()).place(context).consumesAction()) return false;
+            if (vetoed(player, snapshot) || !cell.matches(level, pos)) return false;
+            keep = true;
+            level.sendParticles(ParticleTypes.WAX_ON, pos.getX() + .5, pos.getY() + 1, pos.getZ() + .5, 8, .3, .1, .3, .03);
+            return true;
+        } finally {
+            if (!keep) {
+                if (!level.isEmptyBlock(pos)) snapshot.restore(snapshot.getFlags() | Block.UPDATE_CLIENTS);
+                var refund = table.depositDrawer(-1, paid, false);
+                if (!refund.isEmpty()) player.getInventory().placeItemBackInInventory(refund);
+            }
+        }
+    }
+}

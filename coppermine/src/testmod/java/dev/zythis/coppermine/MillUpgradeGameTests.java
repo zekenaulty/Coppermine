@@ -129,7 +129,7 @@ public final class MillUpgradeGameTests {
         h.assertTrue(MillUpgrade.choose(player, start) && !MillUpgrade.choose(player, start), "start token was reusable");
         var ledger = VillageCommissions.ledger(player);
         var attempt = ledger.getCompound(MillUpgrade.KEY).getUUID("Copy");
-        h.assertTrue(Blueprints.occupied(ledger) && !MillUpgrade.choose(player, action(player, lot, 6)), "unfinished site signed");
+        h.assertTrue(Blueprints.occupied(ledger) && !MillUpgrade.choose(player, action(player, lot, 21)), "unfinished site signed");
         var first = lot.drive(HAND);
         level.setBlockAndUpdate(first, VillageBlueprint.sample('G', false));
         var stale = action(player, lot, -1);
@@ -193,20 +193,20 @@ public final class MillUpgradeGameTests {
                 "water failed to reach the original millstone"))
             .thenExecute(() -> {
                 h.assertTrue(level.getBlockEntity(stone) == mill && mill.outputInv.getStackInSlot(0).getCount() == 5
-                    && !MillUpgrade.choose(owner, action(owner, lot, 6)), "pre-existing flour credited or lost");
+                    && !MillUpgrade.choose(owner, action(owner, lot, 21)), "pre-existing flour credited or lost");
                 mill.inputInv.setStackInSlot(0, new ItemStack(Items.WHEAT));
             })
             .thenWaitUntil(() -> h.assertTrue(VillageSchematics.completed(hand, "grinding") == 2
                 && VillageSchematics.completed(mill, "grinding") == 1, "both mills must actually finish"))
             .thenExecute(() -> {
-                var finish = action(owner, lot, 6);
+                var finish = action(owner, lot, 21);
                 var wall = lot.local(1, 1, 6);
                 level.removeBlock(wall, false);
                 h.assertFalse(MillUpgrade.choose(owner, finish), "old review ignored damage");
                 level.setBlockAndUpdate(wall, Blocks.STONE_BRICKS.defaultBlockState());
                 neighbor.setPos(owner.position());
                 neighbor.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Items.BOOK));
-                var valid = action(owner, lot, 6);
+                var valid = action(owner, lot, 21);
                 h.assertTrue(MillUpgrade.open(neighbor, stone).isEmpty() && !MillUpgrade.choose(neighbor, valid)
                     && MillUpgrade.choose(owner, valid) && !MillUpgrade.choose(owner, valid), "finish was not owner-only and once");
                 expected.putInt("Stage", 2);
@@ -216,7 +216,7 @@ public final class MillUpgradeGameTests {
                     && AllBlocks.HAND_CRANK.has(level.getBlockState(crank)) && level.getBlockEntity(stone) == mill
                     && mill.outputInv.getStackInSlot(0).getCount() > 5 && hand.outputInv.getStackInSlot(0).is(AllItems.WHEAT_FLOUR.get())
                     && owner.totalExperience == xp && !Blueprints.occupied(VillageCommissions.ledger(owner))
-                    && MillUpgrade.open(owner, stone).isEmpty(), "identity, goods, sibling or payout changed");
+                    && MillUpgrade.open(owner, stone).getInt("Stage") == 3, "identity, goods, sibling or payout changed");
             }).thenSucceed();
     }
 }
