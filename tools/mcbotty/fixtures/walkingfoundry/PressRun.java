@@ -23,7 +23,7 @@ import net.minecraft.world.phys.AABB;
 import static qa.walkingfoundry.WalkingPilot.SPAN;
 import static qa.walkingfoundry.WalkingPilot.require;
 
-/** Single workpiece, manual advances. All four slots are actual vanilla frame stacks. */
+/** Single workpiece. All four slots are actual vanilla frame stacks. */
 record PressRun(UUID feed, UUID carrier, UUID straight, UUID bent, boolean bend, Phase phase) {
     private static final int PAD = 2, ALIGN = 12;
     enum Phase { READY, INGOT, DOWN, PRESSED, DELIVERED }
@@ -161,13 +161,27 @@ record PressRun(UUID feed, UUID carrier, UUID straight, UUID bent, boolean bend,
         };
     }
 
-    void advance(ServerPlayer p, WalkingPilot.Crossing c) {
+    private Slots checkedSlots(ServerPlayer p, WalkingPilot.Crossing c) {
         var level = p.serverLevel();
         var at = c.start.east(c.pose);
         require(survey(level, at) == bend, "route changed");
         var s = slots(p, c.start, anchor(c.start, c.pose));
         check(s);
         require(c.pose < SPAN, "delivery complete");
+        return s;
+    }
+
+    void inspect(ServerPlayer p, WalkingPilot.Crossing c) {
+        var s = checkedSlots(p, c);
+        c.deck.inspect(p, c.start, c.pose, c.pose, s.carrier, phase == Phase.DOWN);
+        if (next(c.pose) == Phase.DELIVERED && phase != Phase.DELIVERED)
+            require(s.exit(bend).getItem().isEmpty(), "receiver full");
+    }
+
+    void advance(ServerPlayer p, WalkingPilot.Crossing c) {
+        var s = checkedSlots(p, c);
+        var level = p.serverLevel();
+        var at = c.start.east(c.pose);
         var next = next(c.pose);
         if (next == phase) {
             c.deck.translate(p, c.start, c.pose, c.pose + 1, s.carrier);

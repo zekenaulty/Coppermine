@@ -48,9 +48,9 @@ public final class WalkingPilot {
                 .then(argument("height", IntegerArgumentType.integer(1, 4))
                 .then(argument("width", IntegerArgumentType.integer(1, 5))
                 .executes(run("bind")))))));
-        for (String op : new String[]{"survey", "line"})
+        for (String op : new String[]{"survey", "line", "gantry"})
             root.then(literal(op).then(argument("origin", BlockPosArgument.blockPos()).executes(run(op))));
-        for (String op : new String[]{"advance", "status", "step", "back", "out", "home", "stop"})
+        for (String op : new String[]{"advance", "drive", "status", "step", "back", "out", "home", "stop"})
             root.then(literal(op).executes(run(op)));
         event.getDispatcher().register(root);
     }
@@ -73,9 +73,13 @@ public final class WalkingPilot {
 
     private void tick(ServerTickEvent.Post event) {
         var server = event.getServer();
-        if (!server.tickRateManager().runsNormally() || server.getTickCount() % 10 != 0) return;
+        if (!server.tickRateManager().runsNormally()) return;
         var data = Crossing.of(server.overworld());
-        if (data.heading == 0) return;
+        if (data.drive != null && data.drive.running()) {
+            data.drive.tick(server.getPlayerList().getPlayer(data.owner), data);
+            return;
+        }
+        if (data.heading == 0 || server.getTickCount() % 10 != 0) return;
         var pilot = server.getPlayerList().getPlayer(data.owner);
         try {
             data.move(pilot, data.heading);
@@ -95,6 +99,7 @@ public final class WalkingPilot {
         BlockPos start;
         Deck deck;
         PressRun press;
+        GantryDrive drive;
         int pose, steps;
         // Not persisted. A reload needs a fresh command.
         int heading;
@@ -116,7 +121,7 @@ public final class WalkingPilot {
             var c = new Crossing();
             c.invalid = true;
             int version = tag.getInt("Version");
-            if ((version != 1 && version != 2) || !tag.hasUUID("Owner") || !tag.contains("Origin", Tag.TAG_LONG)
+            if (version < 1 || version > 3 || !tag.hasUUID("Owner") || !tag.contains("Origin", Tag.TAG_LONG)
                     || !tag.contains("Pose", Tag.TAG_INT) || !tag.contains("Steps", Tag.TAG_INT)) return c;
             c.owner = tag.getUUID("Owner");
             c.start = BlockPos.of(tag.getLong("Origin"));
@@ -126,16 +131,17 @@ public final class WalkingPilot {
                     tag.getList("Members", Tag.TAG_COMPOUND));
             c.invalid = c.pose < 0 || c.pose > SPAN || c.steps < c.pose || (c.steps - c.pose) % 2 != 0
                     || !c.deck.validSize() || c.deck.members().isEmpty();
-            if (version == 2) {
+            if (version >= 2) {
                 c.press = PressRun.load(tag.getCompound("Press"), c.pose);
                 c.invalid |= c.press == null || c.steps != c.pose || c.deck.x() != 5 || c.deck.y() != 4 || c.deck.z() != 5;
+                if (version == 3) c.drive = new GantryDrive();
             } else c.invalid |= tag.contains("Press");
             return c;
         }
 
         @Override public CompoundTag save(CompoundTag tag, HolderLookup.Provider provider) {
             if (invalid || owner == null) return tag;
-            tag.putInt("Version", press == null ? 1 : 2);
+            tag.putInt("Version", drive != null ? 3 : press == null ? 1 : 2);
             if (press != null) tag.put("Press", press.save());
             tag.putUUID("Owner", owner);
             tag.putLong("Origin", start.asLong());
@@ -152,7 +158,7 @@ public final class WalkingPilot {
             if (invalid) return "Untrusted journey";
             if (owner == null) return "Unbound";
             return "Deck " + pose + "/" + SPAN + " | " + deck.members().size() + " blocks | " + steps
-                    + " steps | " + (heading == 0 ? "stopped" : heading > 0 ? "east" : "west")
+                    + " steps | " + (drive != null ? drive.report() : heading == 0 ? "stopped" : heading > 0 ? "east" : "west")
                     + (press == null ? "" : " | " + press.report());
         }
 
@@ -160,7 +166,7 @@ public final class WalkingPilot {
             require(!invalid, "untrusted receipt");
             require(p.serverLevel().dimension() == Level.OVERWORLD, "Overworld only");
             if (op.equals("status")) return;
-            if (op.equals("line") || op.equals("survey")) {
+            if (op.equals("line") || op.equals("survey") || op.equals("gantry")) {
                 require(owner == null, "one installation per world");
                 var at = BlockPosArgument.getBlockPos(ctx, "origin");
                 var layout = new Deck(5, 4, 5, new ListTag());
@@ -171,6 +177,7 @@ public final class WalkingPilot {
                     return;
                 }
                 press = PressRun.bind(p, at, layout);
+                if (op.equals("gantry")) drive = new GantryDrive();
                 start = at;
                 deck = layout;
                 owner = p.getUUID();
@@ -192,8 +199,15 @@ public final class WalkingPilot {
             require(p.getUUID().equals(owner), "only the original pilot");
             if (op.equals("stop")) {
                 heading = 0;
+                if (drive != null) drive.stop("stopped");
                 return;
             }
+            if (drive != null) {
+                require(op.equals("drive"), "powered line only");
+                drive.arm(p, this);
+                return;
+            }
+            require(!op.equals("drive"), "no powered line");
             require(heading == 0, "stop before changing course");
             if (op.equals("advance")) {
                 require(press != null, "no press bound");

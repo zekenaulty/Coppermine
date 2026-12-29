@@ -24,8 +24,9 @@ def packed(x, y, z):
     return (x << 38) | (z << 12) | (y & 4095)
 
 
-def check_track(world, pose, members):
-    states, blocks = world_files.area(world / "region", (9, -60, 6), (29, -54, 12))
+def check_track(world, pose, members, *, dy=0):
+    states, blocks = world_files.area(world / "region", (9, -60+dy, 6), (29, -54+dy, 12))
+    states = {(x, y-dy, z): state for (x, y, z), state in states.items()}
     require(not blocks, "unexpected block entity on track")
     x = 9 + pose
     route = {(1, 0): "green_concrete", (1, 1): "white_concrete", (1, 2): "waxed_copper_block",
@@ -92,14 +93,14 @@ def count_items(tag, totals):
             count_items(value, totals)
 
 
-def check_stock(world, ids, pose, waiting):
+def check_stock(world, ids, pose, waiting, *, dy=0, carrier_z=11):
     players = list((world / "playerdata").glob("*.dat"))
     require(len(players) == 1, "expected one saved player")
     player = world_files.read(players[0])
     require(player["UUID"] == ids["Owner"], "wrong saved player")
     totals = {INGOT: 0, SHEET: 0, PLUG: 0}
     count_items(player, totals)
-    positions = {**SHORE, "Carrier": (12+pose, -57, 11)}
+    positions = {**SHORE, "Carrier": (12+pose, -57, carrier_z)}
     held = {}
     chunks = {"region": 0, "entities": 0}
     for folder, cx, cz, chunk in stored_chunks(world):
@@ -114,6 +115,7 @@ def check_stock(world, ids, pose, waiting):
                 continue
             require(role and role not in held, "unbound or duplicate frame")
             x, y, z = positions[role]
+            y += dy
             require(folder == world / "entities" and (cx, cz) == (x >> 4, z >> 4)
                     and tuple(entity["Tile"+axis] for axis in "XYZ") == (x, y, z)
                     and entity["Pos"] == [x+0.5, y+0.03125, z+0.5], f"wrong {role} location")
