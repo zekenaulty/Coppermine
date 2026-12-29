@@ -40,13 +40,13 @@ For a new dungeon template, keep the entry at the floor plane and provide a walk
 
 ## Reproducible playtest
 
-Use hub world seed `672941`. Centers are in their respective home dimensions.
+Use hub world seed `672941` with the [default village gap](exploration-sites.md#village-spacing). Centers are in their respective home dimensions.
 
 | Site | Position | What to inspect |
 | --- | --- | --- |
-| Small sky village | 424, 83, -248 | Two extended lanes, five job houses, fitter, farm, railings |
-| Ocean village | 392, 66, 840 | About two dozen plots, landing, underwater island shelf |
-| Large stone village | -728, 53, 488 | About forty plots, lantern trellises above the small farms |
+| Small sky village | -360, 83, 1528 | Two extended lanes, five job houses, fitter, farm, railings |
+| Ocean village | 1256, 66, -248 | About two dozen plots, landing, underwater island shelf |
+| Large stone village | -1096, 51, 4872 | About forty plots, lantern trellises above the small farms |
 | Sky dungeon | 72, 70, 472 | Rotated vault ruin |
 | Ocean dungeon | 888, 66, 88 | Ruin visible from the water |
 | Stone dungeon | 472, 51, 472 | Walkable vault in a carved envelope |

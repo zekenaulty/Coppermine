@@ -186,6 +186,14 @@ final class HomeClone {
                 int end=(int)Math.min(baseline.length,(long)offset+layer.getHeight());
                 Arrays.fill(baseline,offset,end,layer.getBlockState());offset=end;if(offset==baseline.length)break;
             }
+            var ocean=OceanFloor.forWorld(flat,level.dimension(),level.getChunkSource().randomState());
+            if(ocean!=null){
+                for(int z=a.getZ()>>4;z<=b.getZ()>>4;z++)for(int x=a.getX()>>4;x<=b.getX()>>4;x++){
+                    var chunk=level.getChunkSource().getChunkNow(x,z);
+                    if(chunk==null || !ocean.pristine(chunk,a,b,baseline))return false;
+                }
+                return true;
+            }
             for(var pos:BlockPos.betweenClosed(a,b))if(!level.getBlockState(pos).equals(baseline[pos.getY()-level.getMinBuildHeight()]))return false;
             return true;
         }

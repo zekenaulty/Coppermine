@@ -276,14 +276,17 @@ public abstract class AbstractMechanicalGolemEntity extends KineticBlockEntity i
         table.rememberPaidOutput(workerId(),amounts,dispatchPaid()?stationJob:null);
     }
     protected final void beginStockCharge(GolemWorkstation station){
+        beginStockCharge(station, false);
+    }
+    protected final void beginStockCharge(GolemWorkstation station, boolean siteBatch){
         mobility.request(java.util.List.of());
         var issuer=productionIssuer();
         paidCredit=issuer!=null && paidRecipe!=null && level instanceof net.minecraft.server.level.ServerLevel server
                 ? ProductionMastery.paid(server,issuer,WorkshopPlanner.producer(server,paidRecipe)) : null;
-        countedBatch=productionSettings().policy()==ProductionPolicy.CRAFT_COUNT;
+        countedBatch=!siteBatch && productionSettings().policy()==ProductionPolicy.CRAFT_COUNT;
         // A paid one-time batch no longer needs kiln inputs, even during the demand renewal grace period.
         if(countedBatch||stationJob!=null&&stationJob.once())station.requestIngredientSmelting(workerId(),java.util.List.of());
-        drawerDelivery=productionSettings().policy()==ProductionPolicy.KEEP_STOCK||stationJob!=null&&stationJob.once();
+        drawerDelivery=siteBatch || productionSettings().policy()==ProductionPolicy.KEEP_STOCK||stationJob!=null&&stationJob.once();
         observedReadiness="Working";
         publishPaid(station);
         activity(WorkshopActivityEvent.Kind.STARTED,"Ingredients paid; "+reportOrder());

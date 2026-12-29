@@ -19,8 +19,7 @@ public final class FanCommission {
     public static void completed(Level level,FanProcessingType type,TransportedItemStackHandlerBehaviour handler,TransportedItemStack input,TransportedResult result){
         if(level.isClientSide || result.doesNothing() || result.getOutputs()==null || result.getOutputs().isEmpty()
                 || !(handler.blockEntity instanceof DepotBlockEntity depot))return;
-        // A works washing bay proves its production on the depot it washes.
-        if(type==AllFanProcessingTypes.SPLASHING)VillageSchematics.produced(depot,"sluicing",input.stack.getCount());
+        var washed = Items.AIR;
         int bit=0;
         var inputId = BuiltInRegistries.ITEM.getKey(input.stack.getItem());
         String path = inputId.getPath();
@@ -28,9 +27,13 @@ public final class FanCommission {
                 && (path.endsWith("_fines") || path.endsWith("_fines_pile"))) {
             String metal = path.substring(0, path.lastIndexOf("_fines"));
             var expected = Copperline.id("washed_" + metal + (path.endsWith("_pile") ? "_grain_pile" : "_grain"));
-            if (result.getOutputs().stream().anyMatch(t -> expected.equals(BuiltInRegistries.ITEM.getKey(t.stack.getItem())))) bit = 1;
+            washed = result.getOutputs().stream().map(t -> t.stack.getItem())
+                .filter(item -> expected.equals(BuiltInRegistries.ITEM.getKey(item))).findFirst().orElse(Items.AIR);
+            if (washed != Items.AIR) bit = 1;
         }
+        if (type == AllFanProcessingTypes.SPLASHING) VillageSchematics.produced(depot, "sluicing", input.stack.getCount(), washed);
         if(type==AllFanProcessingTypes.BLASTING && input.stack.is(Items.SAND) && result.getOutputs().stream().anyMatch(t->t.stack.is(Items.GLASS)))bit=2;
+        if (bit == 2) VillageSchematics.produced(depot, "blasting", 1, Items.GLASS);
         if(bit==0)return;
         var data=depot.getPersistentData();int old=data.getInt(KEY);
         if((old&bit)==0){data.putInt(KEY,old|bit);depot.setChanged();}

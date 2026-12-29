@@ -1,0 +1,104 @@
+package dev.zythis.coppermine;
+
+import java.util.HashMap;
+import java.util.List;
+import java.util.UUID;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.gametest.framework.GameTest;
+import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.level.GameType;
+import net.neoforged.neoforge.gametest.GameTestHolder;
+import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
+
+@GameTestHolder("coppermine")
+@PrefixGameTestTemplate(false)
+public final class WorkshopTierGameTests {
+    @GameTest(template = "works_lot", batch = "workshop_tiers")
+    public static void noTierCanMoveAPaidMachineOrCrossTheStreetLine(GameTestHelper h) {
+        int routes = 0;
+        for (var family : VillageBlueprint.values()) {
+            if (!family.workshop()) continue;
+            for (var face : Direction.Plane.HORIZONTAL) {
+                var lot = WorkshopLot.of(family, BlockPos.ZERO, face);
+                for (var branch : family == VillageBlueprint.MILL_HOUSE ? List.of("ore", "crusher") : List.of(WorkshopPlan.specialty(family))) {
+                    routes++;
+                    var previous = ConstructionPlan.preset(family.name(), false, false);
+                    for (int tier = 2; tier <= 5; tier++) {
+                        var plan = WorkshopPlan.of(family, tier, tier == 2 ? "water" : tier == 3 ? "automatic" : branch);
+                        var cells = new HashMap<BlockPos, ConstructionPlan.Cell>();
+                        String id = family + "/" + tier + "/" + branch + "/" + face;
+                        for (var cell : plan.plan().oriented(face)) {
+                            h.assertTrue(lot.bounds().isInside(cell.offset()) && cells.put(cell.offset(), cell) == null,
+                                "duplicate or escaped cell " + id + cell.offset());
+                            for (var key : cell.properties())
+                                h.assertTrue(cell.sample().getBlock().getStateDefinition().getProperty(key) != null,
+                                    id + " unknown property " + key);
+                        }
+                        for (var old : previous.oriented(face)) {
+                            if (old.clearance() || tier == 2 && old.offset().equals(lot.drive(family))) continue;
+                            h.assertTrue(old.equals(cells.get(old.offset())), "would rebuild " + id + " at " + old.offset());
+                        }
+                        h.assertTrue(!plan.proofs().isEmpty() && !WorkshopInstructions.steps(plan).isEmpty(), "incomplete plan " + id);
+                        for (var proof : plan.proofs())
+                            h.assertTrue(cells.get(proof.at(lot)).sample().hasBlockEntity(), "no proof machine " + proof + " " + id);
+                        for (int y : new int[]{1, 2}) {
+                            var door = cells.get(lot.local(WorkshopLot.ENTRY, y, 0));
+                            h.assertTrue(door == null || door.clearance(), "blocked entrance " + id);
+                        }
+                        previous = plan.plan();
+                    }
+                }
+            }
+        }
+        h.assertTrue(routes == 28, "missing family or branch");
+        h.succeed();
+    }
+
+    @GameTest(template = "works_lot", batch = "workshop_tiers")
+    public static void separateBookOffersBindTheForkAndNeverSwitchAfterSelection(GameTestHelper h) {
+        var family = VillageBlueprint.MILL_HOUSE;
+        var lot = WorkshopLot.of(family, h.absolutePos(new BlockPos(10, 1, 9)), Direction.SOUTH);
+        var player = IntegratedKilnGameTests.actor(h, lot.local(1, 1, 0));
+        player.setGameMode(GameType.SURVIVAL);
+        player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Items.BOOK));
+        var anchor = WorkshopPlan.anchor(lot, family);
+        h.getLevel().setBlockAndUpdate(anchor, VillageBlueprint.sample('M', false));
+        UUID id = UUID.randomUUID();
+        var project = new CompoundTag();
+        Copperline.child(project, Blueprints.PAPER).putUUID("BuildingId", id);
+        lot.record(player, family, project, "");
+        var record = VillageCommissions.Villages.in(h.getLevel()).workshop(id);
+        record.putInt("Stage", 3);
+        record.putString("Branch", "automatic");
+        var first = MillUpgrade.open(player, anchor);
+        h.assertTrue(first.getInt("Stage") == 4 && first.getString("Alternative").equals("Crushing plant"),
+            "automation must open both branches");
+        var stale = new MillUpgrade.Choice(first.getUUID("Token"), -1);
+        h.assertTrue(MillUpgrade.choose(player, new MillUpgrade.Choice(first.getUUID("Token"), 22))
+            && !MillUpgrade.choose(player, stale), "stale branch selection applied");
+        var second = MillUpgrade.open(player, anchor);
+        h.assertTrue(MillUpgrade.choose(player, new MillUpgrade.Choice(second.getUUID("Token"), 15)), "top layer inaccessible");
+        var ticket = VillageCommissions.ledger(player).getCompound(MillUpgrade.KEY);
+        h.assertTrue(ticket.getInt("Layer") == 15 && WorkshopPlan.read(ticket.copy()).branch().equals("ore"), "lost selected branch");
+        var active = MillUpgrade.open(player, anchor);
+        h.assertTrue(active.getString("Alternative").isEmpty() && !MillUpgrade.choose(player,
+            new MillUpgrade.Choice(active.getUUID("Token"), 22)), "changed branch mid-build");
+        h.assertTrue(MillUpgrade.cancel(player) && record.getInt("Stage") == 3, "cancel advanced the site");
+        record.putInt("Stage", 4);
+        record.putString("Branch", "crusher");
+        var next = MillUpgrade.open(player, anchor);
+        h.assertTrue(next.getInt("Stage") == 5 && next.getString("Title").equals("Roll foundry")
+            && next.getString("Alternative").isBlank(), "lost the chosen crusher route");
+        var original = new CompoundTag();
+        original.putBoolean(MillUpgrade.KEY, true);
+        original.putString("Design", "MILL_HOUSE");
+        h.assertTrue(ConstructionPlan.read(h.getLevel(), original).cells().equals(WaterMillPlan.target().cells()),
+            "legacy in-progress mill guide changed");
+        h.succeed();
+    }
+}

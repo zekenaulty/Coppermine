@@ -9,20 +9,50 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.NbtUtils;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Rotation;
 import net.minecraft.world.level.block.state.BlockState;
 
 /** Shared, relative construction rules. No player, plot, contract or progress lives in a design. */
 public record ConstructionPlan(String title, List<Cell> cells) {
-    public record Cell(BlockPos offset, char symbol, BlockState sample, Set<String> properties) {
+    public record Cell(BlockPos offset, char symbol, BlockState sample, Set<String> properties, String instruction,
+                       List<Block> alternatives) {
+        Cell(BlockPos offset, char symbol, BlockState sample, Set<String> properties, String instruction) {
+            this(offset, symbol, sample, properties, instruction, List.of());
+        }
+
+        Cell(BlockPos offset, char symbol, BlockState sample, Set<String> properties) {
+            this(offset, symbol, sample, properties, "");
+        }
+
+        private Cell rotate(Rotation rotation) {
+            var state = sample.rotate(rotation);
+            // Directional ports without a Block.rotate override still need the authored direction.
+            if (!instruction.isEmpty()) {
+                for (var property : java.util.List.of(net.minecraft.world.level.block.state.properties.BlockStateProperties.FACING,
+                        net.minecraft.world.level.block.state.properties.BlockStateProperties.HORIZONTAL_FACING))
+                    if (sample.hasProperty(property))
+                        state = state.setValue(property, rotation.rotate(sample.getValue(property)));
+                for (var property : java.util.List.of(net.minecraft.world.level.block.state.properties.BlockStateProperties.AXIS,
+                        net.minecraft.world.level.block.state.properties.BlockStateProperties.HORIZONTAL_AXIS))
+                    if (sample.hasProperty(property) && sample.getValue(property).isHorizontal())
+                        state = state.setValue(property, rotation.rotate(Direction.fromAxisAndDirection(sample.getValue(property),
+                            Direction.AxisDirection.POSITIVE)).getAxis());
+            }
+            return new Cell(offset.rotate(rotation), symbol, state, properties, instruction, alternatives);
+        }
+
         public boolean clearance() { return symbol == 'A' || sample.isAir(); }
+
         public boolean matches(Level level, BlockPos pos) {
+            if (!alternatives.isEmpty() && alternatives.contains(level.getBlockState(pos).getBlock())) return true;
             if (Character.isLowerCase(symbol)) return WaterMillPlan.matches(level, pos, symbol, sample);
             if (symbol != 0) return VillageBlueprint.matches(level, pos, symbol, sample);
             return VillageSchematics.matches(level.getBlockState(pos), sample, properties);
         }
 
         public String label(boolean hot) {
+            if (!instruction.isEmpty()) return instruction;
             if (Character.isLowerCase(symbol)) return WaterMillPlan.material(symbol);
             return symbol == 0 ? clearance() ? "Clear space" : sample.getBlock().getName().getString()
                 : VillageBlueprint.material(symbol, hot);
@@ -33,8 +63,7 @@ public record ConstructionPlan(String title, List<Cell> cells) {
     public List<Cell> oriented(Direction facing) {
         Rotation rotation = VillageSchematics.rotation(facing);
         if (rotation == Rotation.NONE) return cells;
-        return cells.stream().map(cell -> new Cell(cell.offset.rotate(rotation), cell.symbol,
-            cell.sample.rotate(rotation), cell.properties)).toList();
+        return cells.stream().map(cell -> cell.rotate(rotation)).toList();
     }
 
     static VillageBlueprint works(String key) {
@@ -56,7 +85,10 @@ public record ConstructionPlan(String title, List<Cell> cells) {
     }
 
     public static ConstructionPlan read(Level level, CompoundTag design) {
-        if (design.getBoolean(MillUpgrade.KEY)) return WaterMillPlan.target();
+        if (design.getBoolean(MillUpgrade.KEY)) {
+            var upgrade = WorkshopPlan.read(design);
+            return upgrade == null ? null : upgrade.plan();
+        }
         if (!design.contains("Palette")) return preset(design.getString("Design"),
             level.dimensionType().ultraWarm(), design.getBoolean("Legacy"));
         var states = design.getList("Palette", 10);
