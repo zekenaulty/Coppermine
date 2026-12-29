@@ -59,6 +59,11 @@ public class IslandStartGameTests {
                 assertPlots(h, fixture);
                 assertStarterKit(h, fixture);
                 assertRoutes(h, fixture);
+                var board = fixture.origin.offset(IslandHomestead.BOARD);
+                h.assertTrue(level.getBlockState(board).is(VillageBoardContent.BOARD.get())
+                    && level.isEmptyBlock(board.south()) && level.isEmptyBlock(board.south().above())
+                    && level.getBlockState(board.below()).isFaceSturdy(level, board.below(), Direction.UP),
+                    "first arrival has no accessible noticeboard in " + fixture.kind);
             }
             var skyShape = dryFootprint(h, fixtures[0]);
             var oceanShape = dryFootprint(h, ocean);
