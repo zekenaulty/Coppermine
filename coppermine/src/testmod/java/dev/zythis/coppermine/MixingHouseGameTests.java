@@ -31,6 +31,7 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.entity.BarrelBlockEntity;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
+import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.gametest.GameTestHolder;
@@ -58,9 +59,13 @@ public final class MixingHouseGameTests {
         long start;
 
         Line(GameTestHelper h, Direction facing) {
+            this(h, facing, new BlockPos(12, 4, 12));
+        }
+
+        Line(GameTestHelper h, Direction facing, BlockPos ground) {
             this.h = h;
             level = h.getLevel();
-            lot = WorkshopLot.of(HOUSE, h.absolutePos(new BlockPos(12, 4, 12)), facing);
+            lot = WorkshopLot.of(HOUSE, h.absolutePos(ground), facing);
             heat = lot.local(1, 0, 2);
             var bill = new TreeMap<String, Integer>();
             for (var part : HOUSE.cells(lot.ground().above(), facing)) {
@@ -133,6 +138,21 @@ public final class MixingHouseGameTests {
 
         BarrelBlockEntity barrel(boolean input) {
             return (BarrelBlockEntity) level.getBlockEntity(lot.local(1, 1, input ? 4 : 0));
+        }
+
+        void installPair(List<ItemStack> ports) {
+            var builder = IntegratedKilnGameTests.actor(h, lot.local(0, 1, 1));
+            builder.setGameMode(GameType.SURVIVAL);
+            builder.setYRot(lot.forward().toYRot());
+            for (var feed : List.of(true, false)) {
+                var floor = (feed ? WorkshopBays.input(HOUSE) : WorkshopBays.output(HOUSE)).at(lot).below();
+                var hit = new BlockHitResult(Vec3.atCenterOf(floor).add(0, .5, 0), Direction.UP, floor, false);
+                var port = ports.get(feed ? 0 : 1);
+                builder.setItemInHand(InteractionHand.MAIN_HAND, port);
+                builder.gameMode.useItemOn(builder, level, port, InteractionHand.MAIN_HAND, hit);
+                h.assertTrue(builder.getMainHandItem().isEmpty() && port(feed) != null
+                    && port(feed).output() == lot.forward().getOpposite(), "failed to install crafted funnel");
+            }
         }
 
         void filter() {
@@ -486,6 +506,8 @@ public final class MixingHouseGameTests {
         line.filter();
         var inlet = line.port(true);
         var outlet = line.port(false);
+        var neighbor = new Line(h, Direction.NORTH, new BlockPos(4, 4, 23));
+        neighbor.grow(2);
         var at = h.absolutePos(new BlockPos(3, 3, 4));
         var rolls = RollCrusherGameTests.kit(h, at, Direction.NORTH);
         var stop = at.above(2);
@@ -501,11 +523,15 @@ public final class MixingHouseGameTests {
         var grit = item("coppermine:redstone_grit");
         class Collection {
             int deliveredGrit, gravel, meal;
+            long fittingThreshold;
 
             void receive() {
                 // Meter the actual outlet, including both bonus rolls. At most one stack per tick.
                 var stack = rolls.out().extractItem(0, 64, false);
-                if (stack.is(grit)) deliveredGrit += stack.getCount();
+                if (stack.is(grit)) {
+                    deliveredGrit += stack.getCount();
+                    if (deliveredGrit >= 56 && fittingThreshold == 0) fittingThreshold = h.getTick() - line.start;
+                }
                 else if (stack.is(Items.GRAVEL)) gravel += stack.getCount();
                 else if (stack.is(Items.BONE_MEAL)) meal += stack.getCount();
                 else h.assertTrue(stack.isEmpty(), "unexpected outlet " + stack);
@@ -530,10 +556,29 @@ public final class MixingHouseGameTests {
                 h.getTick() - line.start, goods.deliveredGrit, RPM * source.calculateStressApplied(),
                 RPM * rolls.a().calculateStressApplied());
             line.finish();
-            goods.deliveredGrit = new MixingHouseSupplies(h).nextPair(line.barrel(false).removeItem(0, 3), goods.deliveredGrit);
+            LOGGER.info("MIX784 first_56_grit_ticks={}", goods.fittingThreshold);
+            var paid = new MixingHouseSupplies(h).nextPair(line.barrel(false).removeItem(0, 3), goods.deliveredGrit);
+            goods.deliveredGrit = paid.surplusGrit();
+            neighbor.installPair(paid.ports());
+            neighbor.grow(3);
+            neighbor.port(false).policy.ghosts[0] = new ItemStack(Items.DIRT);
+            neighbor.port(false).changed();
+        }).thenWaitUntil(neighbor::ready).thenExecute(() -> {
+            line.ready();
+            line.arm();
+            neighbor.arm();
             line.stock(1);
+            neighbor.barrel(true).setItem(0, new ItemStack(Items.SAND));
+            neighbor.barrel(true).setItem(1, new ItemStack(Items.GRAVEL));
+            neighbor.barrel(true).setItem(2, new ItemStack(Items.CLAY_BALL));
         }).thenExecuteFor(160, goods::receive).thenExecute(() -> {
             line.ready();
+            neighbor.ready();
+            line.finish();
+            neighbor.finish();
+            h.assertTrue(neighbor.barrel(false).countItem(Items.DIRT) == 2 && neighbor.barrel(true).isEmpty()
+                && neighbor.port(false).policy.ghosts[0].is(Items.DIRT) && outlet.policy.ghosts[0].is(brass),
+                "two copies did not keep their own filters and goods");
             // Each stone returns one gravel, one or two grit and at most one bone meal.
             int totalGrit = goods.deliveredGrit + 184;
             h.assertTrue(source.isPaused() && goods.gravel <= totalGrit && totalGrit <= 2 * goods.gravel
