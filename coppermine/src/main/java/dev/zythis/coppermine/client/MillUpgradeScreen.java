@@ -14,16 +14,19 @@ import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.Tag;
 import net.minecraft.network.chat.Component;
+import net.minecraft.util.FormattedCharSequence;
 import net.neoforged.neoforge.network.PacketDistributor;
 
-/** A snapshot of one inspected mill. Only the server can start a guide or sign off on a batch. */
+/** A builder's field manual. The server owns the surveyed cells, attempt and available actions. */
 public final class MillUpgradeScreen extends Screen {
-    private static final int WIDTH = 308, HEIGHT = 230, STEP = 16, ROWS = 6;
-    private static final int GOLD = 0xffffd597, TEXT = 0xffe8f3f5, MUTED = 0xffb3cfe4;
+    private static final int WIDTH = 312, HEIGHT = 236, GRID_X = 10, GRID_Y = 70, STEP = 12;
+    private static final int RIGHT = 129, BILL_Y = 112, ROWS = 7, LINES = 11;
+    private static final int COPPER = 0xffbe8051, GOLD = 0xffffd597, TEXT = 0xffedf5f8;
+    private static final int MUTED = 0xffb3cfe4, NAVY = 0xff122837, INSET = 0xff0b1d29, RULE = 0xff385361;
 
     private enum Mark {
-        KEEP("Keep", "=", 0xffa3dfcb, 0xff254841),
-        ADD("Add", "+", 0xff9fd7ff, 0xff204c6c),
+        KEEP("Keep", "=", 0xffa3dfcb, 0xff24453f),
+        ADD("Add", "+", 0xffa5deff, 0xff204c6c),
         SWAP("Swap", "/", GOLD, 0xff684429),
         BLOCKED("Blocked", "!", 0xffffac9f, 0xff6f3133);
 
@@ -38,21 +41,38 @@ public final class MillUpgradeScreen extends Screen {
         }
     }
 
-    private record Cell(int x, int y, int z, Mark mark, String item, String have, String need) {}
+    private record Cell(int x, int y, int z, Mark mark, String item, String have, String need) {
+        int left() { return GRID_X + (x + 2) * STEP; }
+        int top() { return GRID_Y + (8 - z) * STEP; }
+
+        String detail(int ground) {
+            String side = x < 0 ? "Left " + -x : "Right " + x;
+            String text = mark.label + "  ·  " + side + "  ·  Depth " + z + "  ·  Y " + (ground + y)
+                + "\nNow  " + have + "\nPlan  " + need;
+            if (mark == Mark.BLOCKED) text += "\nCheck this spot. Nothing is cleared automatically.";
+            return text;
+        }
+    }
+
+    private record Line(int number, FormattedCharSequence text) {}
 
     private final CompoundTag data;
+    private final int layers;
     private final List<Cell> cells = new ArrayList<>();
     private final Map<Mark, Integer> counts = new EnumMap<>(Mark.class);
+    private final List<List<Line>> steps = new ArrayList<>();
     private List<Map.Entry<String, Integer>> bill;
-    private int left, top, layer = 1, page;
+    private List<FormattedCharSequence> status;
+    private int left, top, layer, page;
     private boolean layerOnly, help;
-    private Button lower, higher, scope, tips, more;
+    private Button lower, higher, scope, tips, prev, next;
 
     private MillUpgradeScreen(CompoundTag data) {
-        super(Component.literal("Water mill upgrade"));
+        super(Component.literal(data.getString("Title")));
         this.data = data;
+        layers = data.getInt("Height") == 16 ? 16 : 9;
         var rows = data.getList("Cells", Tag.TAG_COMPOUND);
-        int first = 5;
+        int first = layers;
         for (int i = 0; i < rows.size(); i++) {
             var row = rows.getCompound(i);
             var mark = switch (row.getString("State")) {
@@ -61,12 +81,14 @@ public final class MillUpgradeScreen extends Screen {
                 case "swap" -> Mark.SWAP;
                 default -> Mark.BLOCKED;
             };
+            var key = row.getString("ItemKey");
+            String item = key.isBlank() ? row.getString("Item") : Component.translatable(key).getString();
             var cell = new Cell(row.getInt("X"), row.getInt("Y"), row.getInt("Z"), mark,
-                row.getString("Item"), Component.translatable(row.getString("Have")).getString(), row.getString("Need"));
+                item, Component.translatable(row.getString("Have")).getString(), row.getString("Need"));
             cells.add(cell);
             if (mark != Mark.KEEP) first = Math.min(first, cell.y);
         }
-        if (first < 5) layer = first;
+        layer = first == layers ? 1 : first;
     }
 
     public static void open(CompoundTag data) {
@@ -78,25 +100,36 @@ public final class MillUpgradeScreen extends Screen {
     @Override protected void init() {
         left = (width - WIDTH) / 2;
         top = (height - HEIGHT) / 2;
-        lower = button("<", 10, 48, 19, "Lower layer", () -> show(layer - 1));
-        higher = button(">", 78, 48, 19, "Higher layer", () -> show(layer + 1));
-        scope = button("", 177, 48, 64, "Switch between the whole bill and this layer.", () -> {
+        status = font.split(Component.literal(data.getString("Status")), 292);
+        paginateSteps();
+        lower = button("<", 8, 48, 20, "Lower layer", () -> show(layer - 1));
+        higher = button(">", 100, 48, 20, "Higher layer", () -> show(layer + 1));
+        scope = button("", 183, 48, 65, "Change which layers count toward the bill.", () -> {
             layerOnly = !layerOnly;
             show(layer);
         });
-        tips = button("", 244, 48, 54, "Switch between steps and materials.", () -> {
+        tips = button("", 251, 48, 53, "Switch between instructions and supplies.", () -> {
             help = !help;
+            page = 0;
             show(layer);
         });
-        more = button("More", 246, 180, 52, "Next page of materials", () -> page = (page + 1) % pages());
-
+        prev = button("Prev", RIGHT, 188, 43, "Previous page", () -> turn(page - 1));
+        next = button("Next", 261, 188, 43, "Next page", () -> turn(page + 1));
+        var alternate = data.getString("Alternative");
+        if (!alternate.isBlank())
+            button(fit(alternate, 104), 8, 188, 112, "View the other plan for this site.\n" + alternate, () -> choose(22));
         boolean active = data.getBoolean("Active");
-        button("Guide all", 10, 204, 61, "Show the whole upgrade in the world. Build it by hand.", () -> choose(-1));
-        button("Guide layer", 74, 204, 73, "Show only the selected layer in the world.", () -> choose(layer));
-        button("Cancel", 150, 204, 52, "Cancel this upgrade. Your blocks stay in place.", () -> choose(5)).active = active;
-        button("Finish", 205, 204, 49, "Run a batch on water power, then have the mill checked.", () -> choose(6))
-            .active = active && data.getBoolean("Proven");
-        button("Back", 257, 204, 41, "Close without changing the guide.", this::onClose);
+        boolean trial = !data.getBoolean("OriginalMill");
+        button("Guide all", 8, 211, trial ? 54 : 61, "Project all layers. Build by hand.", () -> choose(-1));
+        button("Guide layer", trial ? 65 : 72, 211, trial ? 68 : 75, "Project just this layer.", () -> choose(layer));
+        button("Cancel", trial ? 136 : 150, 211, trial ? 46 : 52, "Discard the trial. All physical work stays in place.",
+            () -> choose(20)).active = active;
+        if (trial) button("Test", 185, 211, 36, data.getBoolean("Armed")
+            ? "Restart this test with fresh inputs. Earlier trial credit will be lost."
+            : "Complete the guide, then start a production test.", () -> choose(23)).active = data.getBoolean("CanTest");
+        button("Finish", trial ? 224 : 205, 211, trial ? 43 : 49, "Check the live workshop and record this tier.",
+            () -> choose(21)).active = active && data.getBoolean("Proven");
+        button("Back", trial ? 270 : 257, 211, trial ? 34 : 47, "Close without changing your guide.", this::onClose);
         show(layer);
     }
 
@@ -110,13 +143,43 @@ public final class MillUpgradeScreen extends Screen {
         PacketDistributor.sendToServer(new MillUpgrade.Choice(data.getUUID("Token"), action));
     }
 
-    private int pages() { return Math.max(1, (bill.size() + ROWS - 1) / ROWS); }
+    /** Keep each step together when it fits. Long steps can continue across a page break. */
+    private void paginateSteps() {
+        steps.clear();
+        var source = data.getList("Steps", Tag.TAG_STRING);
+        List<Line> lines = new ArrayList<>();
+        for (int i = 0; i < source.size(); i++) {
+            var wrapped = font.split(Component.literal(source.getString(i)), 151);
+            if (!lines.isEmpty() && lines.size() + wrapped.size() > LINES) {
+                steps.add(lines);
+                lines = new ArrayList<>();
+            }
+            for (var text : wrapped) {
+                if (lines.size() == LINES) {
+                    steps.add(lines);
+                    lines = new ArrayList<>();
+                }
+                lines.add(new Line(i + 1, text));
+            }
+        }
+        if (!lines.isEmpty()) steps.add(lines);
+    }
+
+    private int pages() {
+        return Math.max(1, help ? steps.size() : (bill.size() + ROWS - 1) / ROWS);
+    }
+
+    private void turn(int target) {
+        page = Math.clamp(target, 0, pages() - 1);
+        prev.visible = next.visible = pages() > 1;
+        prev.active = page > 0;
+        next.active = page + 1 < pages();
+    }
 
     private void show(int target) {
-        layer = target;
-        page = 0;
+        layer = Math.clamp(target, 0, layers - 1);
         lower.active = layer > 0;
-        higher.active = layer < 4;
+        higher.active = layer + 1 < layers;
         scope.visible = !help;
         scope.setMessage(Component.literal(layerOnly ? "All layers" : "This layer"));
         tips.setMessage(Component.literal(help ? "Supplies" : "How to"));
@@ -125,90 +188,124 @@ public final class MillUpgradeScreen extends Screen {
         for (var cell : cells) {
             if (layerOnly && cell.y != layer) continue;
             counts.merge(cell.mark, 1, Integer::sum);
-            // The server leaves the spill, clearances and other non-item work unpriced.
             if (cell.mark != Mark.KEEP && !cell.item.isBlank()) remaining.merge(cell.item, 1, Integer::sum);
         }
         bill = List.copyOf(remaining.entrySet());
-        more.visible = !help && pages() > 1;
+        turn(help ? page : 0);
+    }
+
+    @Override public boolean mouseScrolled(double x, double y, double dx, double dy) {
+        if (dy == 0 || x < left + 8 || x >= left + 304 || y < top + 48 || y >= top + 206)
+            return super.mouseScrolled(x, y, dx, dy);
+        if (x < left + RIGHT) show(layer + (dy > 0 ? 1 : -1));
+        else turn(page + (dy > 0 ? -1 : 1));
+        return true;
+    }
+
+    private String fit(String value, int limit) {
+        return font.width(value) <= limit ? value : font.plainSubstrByWidth(value, limit - font.width("...")) + "...";
     }
 
     @Override public void renderBackground(GuiGraphics g, int mouseX, int mouseY, float tick) {
         super.renderBackground(g, mouseX, mouseY, tick);
         int x = left, y = top;
-        g.fill(x, y, x + WIDTH, y + HEIGHT, 0xffb17744);
-        g.fill(x + 2, y + 2, x + WIDTH - 2, y + HEIGHT - 2, 0xff132938);
-        g.fill(x + 10, y + 23, x + 298, y + 24, 0xff957351);
-        g.fill(x + 102, y + 49, x + 103, y + 199, 0xff395262);
-        g.drawString(font, "WATER MILL   /   " + data.getString("Mill"), x + 11, y + 9, GOLD);
-        var mode = !data.getBoolean("Active") ? "Preview" : data.getBoolean("Proven") ? "Batch proven" : "In progress";
-        g.drawString(font, mode, x + 297 - font.width(mode), y + 9, Mark.KEEP.ink);
-        int i = 0;
-        for (var line : font.split(Component.literal(data.getString("Status")), 286)) {
-            g.drawString(font, line, x + 11, y + 28 + 10 * i, TEXT);
-            if (++i == 2) break;
-        }
-        g.drawCenteredString(font, "Layer " + layer, x + 53, y + 53, GOLD);
-        g.drawCenteredString(font, "Y " + (data.getInt("GroundY") + layer), x + 53, y + 68, MUTED);
-        g.fill(x + 20, y + 77, x + 85, y + 190, 0xff0b1c26);
-        for (var cell : cells) {
-            if (cell.y != layer) continue;
-            int cx = x + 21 + STEP * cell.x, cy = y + 78 + STEP * (6 - cell.z);
-            g.fill(cx, cy, cx + STEP - 1, cy + STEP - 1, cell.mark.fill);
-            g.drawCenteredString(font, cell.mark.symbol, cx + 7, cy + 4, cell.mark.ink);
-        }
-        g.drawCenteredString(font, "Front", x + 53, y + 192, GOLD);
+        g.fill(x, y, x + WIDTH, y + HEIGHT, COPPER);
+        g.fill(x + 2, y + 2, x + WIDTH - 2, y + HEIGHT - 2, NAVY);
+        g.fill(x + 3, y + 3, x + 309, y + 23, INSET);
+        g.fill(x + 8, y + 6, x + 46, y + 20, 0xff684429);
+        g.drawCenteredString(font, "Tier " + data.getInt("Stage"), x + 27, y + 9, GOLD);
+        g.drawString(font, fit(getTitle().getString(), 129), x + 51, y + 9, TEXT);
+        g.drawString(font, data.getString("Mill"), x + 185, y + 9, MUTED);
+        String mode = data.getBoolean("Proven") ? "Proven" : data.getBoolean("Armed") ? "Testing"
+            : data.getBoolean("Active") ? "Building" : "Preview";
+        g.drawString(font, mode, x + 303 - font.width(mode), y + 9, Mark.KEEP.ink);
+        for (int i = 0; i < Math.min(status.size(), 2); i++)
+            g.drawString(font, status.get(i), x + 10, y + 26 + 10 * i, TEXT);
+        g.fill(x + 124, y + 48, x + 125, y + 206, RULE);
+        g.fill(x + 8, y + 208, x + 304, y + 209, COPPER);
+        diagram(g);
         if (help) instructions(g);
         else materials(g);
+        if (pages() > 1) g.drawCenteredString(font, (page + 1) + " / " + pages(), x + 216, y + 193, GOLD);
+        else g.drawCenteredString(font, "Hover a square for details", x + 216, y + 193, MUTED);
+    }
+
+    private void diagram(GuiGraphics g) {
+        g.drawCenteredString(font, "Layer " + layer, left + 64, top + 48, GOLD);
+        g.drawCenteredString(font, "Y " + (data.getInt("GroundY") + layer), left + 64, top + 58, MUTED);
+        int x = left + GRID_X, y = top + GRID_Y;
+        g.fill(x - 2, y - 2, x + 109, y + 109, INSET);
+        for (int i = 0; i < 9; i++) for (int j = 0; j < 9; j++) {
+            int cx = x + i * STEP + 5, cy = y + j * STEP + 5;
+            g.fill(cx, cy, cx + 1, cy + 1, RULE);
+        }
+        for (var cell : cells) {
+            if (cell.y != layer) continue;
+            int cx = left + cell.left(), cy = top + cell.top();
+            g.fill(cx, cy, cx + STEP - 1, cy + STEP - 1, cell.mark.fill);
+            g.drawCenteredString(font, cell.mark.symbol, cx + 5, cy + 2, cell.mark.ink);
+        }
+        g.drawCenteredString(font, "Front", left + 64, top + 179, GOLD);
+        if (data.getString("Alternative").isBlank())
+            g.drawCenteredString(font, "Scroll for layers", left + 64, top + 193, MUTED);
     }
 
     private void materials(GuiGraphics g) {
-        int x = left + 110;
+        int x = left + RIGHT;
         g.drawString(font, layerOnly ? "Layer " + layer : "All layers", x, top + 53, GOLD);
         for (Mark mark : Mark.values()) {
             int n = mark.ordinal();
             g.drawString(font, mark.symbol + " " + mark.label + " " + counts.getOrDefault(mark, 0),
-                x + 91 * (n % 2), top + 72 + 11 * (n / 2), mark.ink);
+                x + 85 * (n % 2), top + 72 + 11 * (n / 2), mark.ink);
         }
-        g.fill(x, top + 96, left + 298, top + 97, 0xff395262);
+        g.fill(x, top + 96, left + 304, top + 97, RULE);
         g.drawString(font, "Still needed", x, top + 101, GOLD);
-        if (bill.isEmpty()) g.drawString(font, "No materials missing", x, top + 113, MUTED);
+        if (bill.isEmpty()) g.drawString(font, "No materials missing", x, top + BILL_Y + 1, MUTED);
         for (int i = 0; i < ROWS && page * ROWS + i < bill.size(); i++) {
             var entry = bill.get(page * ROWS + i);
-            g.drawString(font, font.plainSubstrByWidth(entry.getValue() + " × " + entry.getKey(), 185),
-                x, top + 113 + 11 * i, TEXT);
+            int y = top + BILL_Y + 10 * i;
+            if (i % 2 == 0) g.fill(x, y, left + 304, y + 10, INSET);
+            String qty = String.valueOf(entry.getValue());
+            g.drawString(font, qty, x + 24 - font.width(qty), y + 1, GOLD);
+            g.drawString(font, fit(entry.getKey(), 143), x + 30, y + 1, TEXT);
         }
-        g.drawString(font, more.visible ? "Page " + (page + 1) + " / " + pages() : "Hover a cell for details.",
-            x, top + 185, MUTED);
     }
 
     private void instructions(GuiGraphics g) {
-        g.drawString(font, "Fitting the wheel", left + 110, top + 53, GOLD);
-        int y = top + 72;
-        for (var step : List.of(
-            "1. Start a guide. Remove only the crank. Keep the millstone.",
-            "2. Crouch-place cogs on the floor. Face the mill and fit a Vertical Gearbox on the rear cog.",
-            "3. Extend the shaft. Seal the trough. Pour under the wheel site. Let it flow. Fit the wheel.",
-            "4. Mill wheat. Crouch-use a book on the millstone to finish.")) {
-            for (var line : font.split(Component.literal(step), 187)) {
-                g.drawString(font, line, left + 110, y, TEXT);
-                y += 10;
+        g.drawString(font, "Build steps", left + RIGHT, top + 53, GOLD);
+        if (steps.isEmpty()) return;
+        int y = top + 73, previous = 0;
+        for (var line : steps.get(page)) {
+            if (line.number != previous) {
+                g.drawString(font, Integer.toString(line.number), left + RIGHT, y, GOLD);
+                previous = line.number;
             }
-            y += 3;
+            g.drawString(font, line.text, left + RIGHT + 19, y, TEXT);
+            y += 10;
         }
     }
 
     @Override public void render(GuiGraphics g, int mouseX, int mouseY, float tick) {
         super.render(g, mouseX, mouseY, tick);
-        for (var cell : cells) {
-            if (cell.y != layer) continue;
-            int x = left + 21 + STEP * cell.x, y = top + 78 + STEP * (6 - cell.z);
-            if (mouseX < x || mouseX >= x + STEP || mouseY < y || mouseY >= y + STEP) continue;
-            g.renderOutline(x, y, STEP - 1, STEP - 1, TEXT);
-            var detail = cell.mark.label + "  ·  Right " + cell.x + "  ·  Depth " + cell.z
-                + "\nNow  " + cell.have + "\nPlan  " + cell.need;
-            if (cell.mark == Mark.BLOCKED) detail += "\nReview this spot. Nothing is cleared automatically.";
-            g.renderTooltip(font, font.split(Component.literal(detail), 184), mouseX, mouseY);
-            break;
+        int x = mouseX - left, y = mouseY - top;
+        String tip = null;
+        if (x >= GRID_X && x < GRID_X + 9 * STEP && y >= GRID_Y && y < GRID_Y + 9 * STEP) {
+            for (var cell : cells) {
+                if (cell.y != layer || x < cell.left() || x >= cell.left() + STEP
+                    || y < cell.top() || y >= cell.top() + STEP) continue;
+                g.renderOutline(left + cell.left(), top + cell.top(), STEP - 1, STEP - 1, TEXT);
+                tip = cell.detail(data.getInt("GroundY"));
+                break;
+            }
+        } else if (!help && x >= RIGHT && x < 304 && y >= BILL_Y && y < BILL_Y + ROWS * 10) {
+            int i = page * ROWS + (y - BILL_Y) / 10;
+            if (i < bill.size() && font.width(bill.get(i).getKey()) > 143)
+                tip = bill.get(i).getValue() + " × " + bill.get(i).getKey();
+        } else if (x >= 8 && x < 304 && y >= 6 && y < 46 && (font.width(getTitle()) > 129 || status.size() > 2)) {
+            tip = getTitle().getString() + "\n" + data.getString("Status");
         }
+        if (tip != null)
+            g.renderTooltip(font, font.split(Component.literal(tip), Math.min(208, Math.max(mouseX, width - mouseX) - 23)),
+                mouseX, mouseY);
     }
 }

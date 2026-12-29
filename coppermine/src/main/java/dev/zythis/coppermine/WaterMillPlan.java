@@ -115,13 +115,24 @@ public final class WaterMillPlan {
 
     /** Protected additions are blockers. The one expected removal is the starter's downward crank. */
     public static boolean starterCrank(WorkshopLot lot, BlockPos pos, BlockState state) {
-        return lot != null && lot.local(1, 1, 2).equals(pos) && AllBlocks.HAND_CRANK.has(state)
-            && state.getValue(BlockStateProperties.FACING) == Direction.DOWN;
+        return starterCrank(lot, pos, state, VillageBlueprint.MILL_HOUSE.name());
+    }
+
+    public static boolean starterCrank(WorkshopLot lot, BlockPos pos, BlockState state, String design) {
+        var family = ConstructionPlan.works(design);
+        if (lot == null || family == null || !family.workshop() || !AllBlocks.HAND_CRANK.has(state)) return false;
+        boolean down = family == VillageBlueprint.MILL_HOUSE || family == VillageBlueprint.MIX_HOUSE;
+        return lot.drive(family).equals(pos) && state.getValue(BlockStateProperties.FACING)
+            == (down ? Direction.DOWN : lot.forward().getClockWise());
     }
 
     static ListTag survey(ServerLevel level, WorkshopLot lot) {
+        return survey(level, lot, WorkshopPlan.of(VillageBlueprint.MILL_HOUSE, 2, "water"));
+    }
+
+    static ListTag survey(ServerLevel level, WorkshopLot lot, WorkshopPlan upgrade) {
         var report = new ListTag();
-        var plan = target();
+        var plan = upgrade.plan();
         var oriented = plan.oriented(lot.forward());
         for (int i = 0; i < oriented.size(); i++) {
             var cell = oriented.get(i);
@@ -133,10 +144,15 @@ public final class WaterMillPlan {
             row.putInt("Y", offset.getY());
             row.putInt("Z", offset.getZ());
             row.putString("State", cell.matches(level, pos) ? "keep" : state.isAir() ? "add"
-                : starterCrank(lot, pos, state) ? "swap" : "blocked");
+                : upgrade.stage() == 2 && starterCrank(lot, pos, state, upgrade.family().name()) ? "swap" : "blocked");
             row.putString("Need", cell.label(false));
             row.putString("Have", state.getBlock().getDescriptionId());
-            row.putString("Item", cost(cell, state));
+            if (cell.symbol() == 0) {
+                if (!state.is(cell.sample().getBlock()) && !cell.sample().isAir()) {
+                    row.putString("Item", cell.sample().getBlock().getName().getString());
+                    row.putString("ItemKey", cell.sample().getBlock().getDescriptionId());
+                }
+            } else row.putString("Item", cost(cell, state));
             report.add(row);
         }
         return report;

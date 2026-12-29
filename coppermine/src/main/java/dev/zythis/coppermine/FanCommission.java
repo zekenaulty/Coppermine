@@ -31,6 +31,7 @@ public final class FanCommission {
             if (result.getOutputs().stream().anyMatch(t -> expected.equals(BuiltInRegistries.ITEM.getKey(t.stack.getItem())))) bit = 1;
         }
         if(type==AllFanProcessingTypes.BLASTING && input.stack.is(Items.SAND) && result.getOutputs().stream().anyMatch(t->t.stack.is(Items.GLASS)))bit=2;
+        if (bit == 2) VillageSchematics.produced(depot, "blasting", 1);
         if(bit==0)return;
         var data=depot.getPersistentData();int old=data.getInt(KEY);
         if((old&bit)==0){data.putInt(KEY,old|bit);depot.setChanged();}

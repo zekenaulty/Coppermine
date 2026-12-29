@@ -1,0 +1,136 @@
+# Growing a village workshop
+
+Keep the first machine and build around it. Every workshop starts with a hand crank, gains a water wheel, then learns to take materials from one barrel and deliver goods to another. The last two tiers use the space beside or behind that line. Your original machine remains the place to open the building guide.
+
+| Workshop | I · Use the book on | II · Water power | III · Automatic output | IV · New work | V · Finished workshop |
+| --- | --- | --- | --- | --- | --- |
+| Mill, ore route | Millstone | Rear wheel | Wheat Flour | Ore mill with three milling passes | Ore foundry with washing and smelting |
+| Mill, crusher route | Millstone | Rear wheel | Wheat Flour | Crushing plant with gravel and paired rolls | Roll foundry with mixed metal recovery |
+| Pressing house | Mechanical Press | Side wheel | Copper Sheet | Press shop with Press Golem | Clockworks with Mechanical Assembly Golem |
+| Mixing house | Mechanical Mixer | Geared rear wheel | Dirt | Mixing shop with Mixer Golem | Whisk works with Press Golem |
+| Sawmill | Mechanical Saw | Side wheel | Stripped Oak Log | Timber yard with Gardener and Tree Pot | Forestry hall with Artisan Golem |
+| Wash house | Encased Fan | Rear wheel | Washed Iron Grain | Wash tower with Hydraulic Washing Chamber | Assay works with kiln below |
+| Blast house | Encased Fan | Rear wheel | Glass | Kiln house with Integrated Kiln | Smeltery with washer above |
+
+## Start at the door
+
+Complete a [Village Works starter](village-works.md#the-first-three-workshops) and claim its inspection, or finish a personal copy. Try the [sample batch](#iii--ship-a-batch) by hand. Put the ingredients on the Depot for a press or fan, into the Basin for a mixer, or on top of the Millstone or saw. Stand clear of the blade. Hold use on the crank until the batch finishes. The saw sends its log to the back.
+
+The builder needs Survival access to the whole lot and a world where water stays. Finish or set aside any other active blueprint first.
+
+The violet lot measures **9 × 9**. Two workshops facing the same way can stand nine blocks apart, measured from the same corner on each. Leave 16 layers including the floor for a mill and nine for any other workshop.
+
+Throughout this guide, stand in the street looking into the building. Read coordinates as **(right, height, depth)** from the original clicked floor block. The corner is `(0,0,0)`. Negative right means left. The lot runs from two left to six right and from the street row to eight blocks back. The book shows the entrance at the bottom and gives the world Y when you hover a square.
+
+## Take one tier at a time
+
+1. **Crouch-use a plain book** in your main hand on the machine in the table. Check the building ID. At a Tier III mill, use the alternative plan button to compare **Ore mill** and **Crushing plant** before starting a guide. Tier V follows your chosen branch.
+2. Use the arrows to change height. **How to** shows instructions. **Supplies** shows the bill. **This layer** narrows the count. Select **Guide all** or **Guide layer** to reserve the upgrade and project the work. Either choice requires the complete building.
+3. Build by hand. Keep matching parts and open spaces marked `=`. Add the missing `+` parts. Recover the `/` crank with a wrench. Check any `!` obstruction and its contents before moving it. The guide never clears a block for you.
+4. **For a mill going from I to II**, selecting a guide starts the trial. Feed fresh wheat once the wheel turns. **For every other upgrade**, reopen the book once the structure and drives are ready. At II and III, clear the processing station, Depot and any funnel buffers first. Choose **Test**, then start a fresh batch.
+5. After production, crouch-use the book on the original machine again and choose **Finish** with the drives still running. The building keeps its lot and identity. The upgrade pays no additional commission.
+
+**Back** closes the screen and keeps your guide. **Test** during a trial starts the count over. **Cancel** discards the trial and leaves the building, stock and lot in place. If you replace a trial machine or the wheel, start a fresh trial. Placing finished goods in storage earns no production credit.
+
+## Keep the blast house safe at every tier
+
+**Never pour lava or light a fire in the building.** Craft a Sealed Blast Grate with a lava bucket in the center, cobblestone in the corners and copper ingots between. The bucket comes back empty. Fit the full stop and hood before connecting power.
+
+```text
+Front view, depth 2
+Height 2                  lower stone brick slab
+Height 1   stone bricks   Depot   ←   sealed grate   ←   fan   ←   drive
+Right          0            1              2              3         4
+```
+
+Aim at the front lip of the Depot below the slab to load by hand. On the hand drive, crouch with both hands empty while turning the crank. The hot draft can burn creatures. Keep the path clear and stop the fan before removing the grate, slab or stop. Keep those guards when you add the separate kiln. For a village with an older exposed forge, see [making an older blast house safe](village-jobs.md#making-an-older-blast-house-safe).
+
+The wash house uses the same stop and fan. Close the front and back of the treatment cell with stone bricks at `(2,1,1)` and `(2,1,3)` before filling `(2,1,2)` with water. This source stays separate from the wheel.
+
+## II · Replace the crank
+
+Build a two-cell trough under one ordinary Water Wheel. Give both cells a solid floor and close all six exposed sides with full blocks such as cobblestone. Pour **one bucket** directly under the hub and let the other cell fill by itself. Keep the paddle spaces clear. Collect the source before opening any bank. Use the local wheel alone for the trial.
+
+| Workshop | Wheel hub | Water flows toward | Follow the drive |
+| --- | --- | --- | --- |
+| Mill | `(1,2,5)` | Right | Rear shaft to a Vertical Gearbox above the rear cog. Two small upright axles drive the Millstone from below. See the [trough drawing](village-works.md#build-from-the-doorway-toward-the-back). |
+| Press or saw | `(5,2,2)` | Door | Run a shaft left to the small cog at `(3,2,2)`. Fit a second cog directly above for the press or below for the saw. Extend left into the old crank socket. All axles run across the doorway. |
+| Mixer | `(4,2,7)` | Right | Run a shaft toward the door into a Vertical Gearbox at `(4,2,5)`. Follow the gear train below. |
+| Wash or blast | `(5,2,5)` | Left | Run two shafts toward the door into a horizontal Gearbox at `(5,2,2)`. Fit small cogs at `(4,2,2)` and `(4,1,2)` with axles across the doorway. Leave the corner post standing. |
+
+**Mixer gearing.** All five cogs have vertical axles. Each diagonal large-to-small pair doubles the speed. The two at right 3 share an axle.
+
+```text
+ 8 RPM   Large (4,3,5) → small (3,3,4)    16 RPM
+                              ↓ same axle
+16 RPM   Large (3,2,4) → small (2,2,3)    32 RPM
+                              ↓ toward the door
+                         small (2,2,2) → mixer
+```
+
+The other five drives run at 8 RPM. Check that a cut log travels to the rear Depot and both fans blow left through their treatment cell. For the trial, feed the matching batch below directly into the machine, Basin or Depot.
+
+## III · Ship a batch
+
+Keep the flat roof under the new lit gable. Fit two horizontal [Precision Funnels](precision-extraction.md) and two separate barrels. The narrow nozzles point in the direction of travel.
+
+| Line | Route through the workshop |
+| --- | --- |
+| Mill | Left to right at height 2, depth 2. Supply at right −1 → funnel → Millstone → funnel → collection at right 3. |
+| Saw | Front to back at right 1, height 1. Supply at depth 0 → funnel → saw → rear Depot → funnel → collection at depth 5. |
+| Press, mixer, wash, blast | Back to front at right 1, height 1. Supply at depth 4 → funnel → Depot or Basin → funnel → collection at depth 0. |
+
+Open the output funnel with an empty hand. Drag **only the finished item** from JEI into a ghost slot. An empty filter can pull raw materials out early. Use **First match**, one item per turn and **Always** on both funnels. Leave the inlet filter empty. Clear old stock, including any seeds in the Millstone. Choose **Test** before putting ingredients in the **supply barrel only**.
+
+| Workshop | One trial batch | Output filter | Expected delivery |
+| --- | --- | --- | --- |
+| Mill | 1 wheat | Wheat Flour | 1–3 flour. Collect any seeds separately. |
+| Press | 1 copper ingot | Copper Sheet | 1 sheet |
+| Mixer | 1 sand, 1 gravel, 1 clay ball | Dirt | 2 dirt |
+| Saw | 1 oak log | Stripped Oak Log | 1 stripped log |
+| Wash | 1 Iron Fines | Washed Iron Grain | 2 grains |
+| Blast | 1 sand | Glass | 1 glass |
+
+Let both funnels work. The trial needs intake, processing and delivery. Leave the collection barrel free to receive the full batch.
+
+## IV and V · Grow into the back lot
+
+Keep the original water line powered and its filters in place. These tests check fresh work in the new section. You can leave the starter supply barrel empty. At V, run the IV machines again alongside the new ones. Each powered addition uses its own [Advanced Compact Water Mill](waterwheel-gearing.md). Start at 64 RPM with the shaft pointing into the machine.
+
+### Mill towers
+
+Build the ladder and service landings early. Leave the headroom above each landing clear. The main stack runs down **right 5, depth 5**. Place each drive one block left of its machine. Face the machines toward the rear and point the vertical hoppers down.
+
+| Height | Ore mill | Crushing plant |
+| --- | --- | --- |
+| 13 | Cobble Crucible running on cobblestone | Same |
+| 12 | Hopper | Same |
+| 11 | Milling Column on **Pass 3** | Milling Column on **Gravel** |
+| 10 | Hopper | Same |
+| 9 | Ore barrel | Powered Paired Roll Crusher |
+| 8 | Hopper | Same |
+| 7 | Fines barrel | Same |
+
+Open the column's [outlet controls](quarry-compaction.md#pick-where-the-gravel-goes) with both hands empty. For ore, choose **Pass 3** and **Clear** the bottom sample or set it to Iron Fines. For rolls, choose **Gravel** and check the heading reads **Stop at gravel**. **Pass 2** alone won't qualify. Let the crucible, column and any rolls finish fresh work. Watch for iron fines at height 7.
+
+At V, keep that barrel in place. Add a downward Precision Chute at height 6, a powered Hydraulic Washing Chamber at 5 and the kiln assembly described below at heights 4 through 1. Fill the washer with one water bucket. Filter the chute to **iron fines only** for the ore route or **iron, copper and zinc fines** for the rolls. Clear retained byproducts as the barrel fills. Let the entire tower run through washing and smelting.
+
+### Wash and blast towers
+
+Both grow down the same vertical line at **right 1, depth 6**. The wash house builds the upper half first. The blast house builds the lower half first. Tier V joins them. Leave the original fan and its guards intact.
+
+- **Upper half.** Place a fines barrel at height 7, downward hopper at 6 and Hydraulic Washing Chamber facing the door at 5. Power it from the left. Fill the chamber with one water bucket. Feed Iron Fines from the top. At IV you can collect washed grains from the chamber with an empty hand.
+- **Lower half.** Place a downward charge hopper at height 4, Integrated Kiln at 3, downward output hopper at 2 and metal barrel at 1. At IV in a blast house, feed Washed Iron Grain into the charge hopper.
+- **Fuel and collection.** This arrangement also serves both mill towers. One block right of the kiln, point a hopper left into its side and put a charcoal barrel on top. Set the kiln to intake above, fuel on that side and output below. Use **Auto** or fuel heat. At V, feed the washer and let the grains travel to the kiln. Collect nuggets from the bottom barrel.
+
+### Press, mixer and saw crews
+
+Build a Project Table at `(0,1,6)`. Face the first worker toward it from `(0,1,7)` with its drive at `(0,1,8)`. At V, put the second worker at `(-1,1,6)` facing right into the same table. Its drive goes at `(-2,1,6)`. Supply the table's drawer, leave output space and give each worker a fresh order after **Test**. Drag a target from JEI onto the worker and use the arrows to pick the recipe.
+
+| Workshop | IV · Try this job | V · Repeat it and add this job |
+| --- | --- | --- |
+| Press | Have the Press Golem press a gold ingot into a Golden Sheet. | Set the Mechanical Assembly Golem to Precision Mechanism. Supply the sheet, five small cogs, five large cogs and five iron nuggets for one sequence. Create can return a different result. Keep spare parts for another run. |
+| Mixer | Supply [Kindled heat](advanced-refinery.md#mixer-and-press-golems) below the table. Have the Mixer Golem mix a copper ingot and a zinc ingot into two brass ingots. | Have the Press Golem turn brass ingots into Brass Sheets. For a cold trial, mix dirt and press a copper sheet instead. |
+| Saw | Fit a [Tree Pot](garden.md) at `(1,1,7)` beside the Gardener. Add dirt and an oak sapling. Water speeds growth. Let the Gardener collect the harvest. | Set the [Artisan](advanced-refinery.md#artisan-golem) to Crafting and make oak planks from a harvested log. |
+
+Wait for each worker to deliver. If a job stalls, check the shaft, the chosen recipe and the drawer's [stock and reserves](workshop-production.md). Return to the original workshop machine with the book to finish.

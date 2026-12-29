@@ -1,0 +1,201 @@
+package dev.zythis.coppermine;
+
+import net.minecraft.nbt.ListTag;
+import net.minecraft.nbt.StringTag;
+
+/** The guide shows where the blocks go. These steps cover placement order, settings and the first batch. */
+final class WorkshopInstructions {
+    private WorkshopInstructions() {}
+
+    static ListTag steps(WorkshopPlan plan) {
+        var out = new ListTag();
+        var family = plan.family();
+        boolean crusher = plan.branch().equals("crusher");
+        if (family == VillageBlueprint.MILL_HOUSE && plan.stage() == 4)
+            add(out, crusher ? "This route crushes gravel. For iron alone, select Ore mill first."
+                : "This route mills iron. For more metals, select Crushing plant first.");
+        add(out, "Choose Guide all or Guide layer. Build by hand, facing in from the door.");
+        if (family == VillageBlueprint.BLAST_HOUSE)
+            add(out, "Keep the Sealed Blast Grate, hood and stone stop in place. Never pour lava.");
+        if (family == VillageBlueprint.WASH_HOUSE)
+            add(out, "Keep the wash water, both dams and the stone stop in place.");
+        switch (plan.stage()) {
+            case 2 -> water(out, family);
+            case 3 -> shipping(out, family);
+            case 4, 5 -> {
+                boolean top = plan.stage() == 5;
+                switch (family) {
+                    case MILL_HOUSE -> tower(out, crusher, top);
+                    case WASH_HOUSE, BLAST_HOUSE -> refinery(out, family, top);
+                    default -> crew(out, family, top);
+                }
+            }
+            default -> throw new IllegalArgumentException("Unknown workshop upgrade");
+        }
+        add(out, "Keep the wheel running. Crouch-use the book on the machine and choose Finish.");
+        return out;
+    }
+
+    private static void add(ListTag out, String text) {
+        out.add(StringTag.valueOf(text));
+    }
+
+    private static void test(ListTag out) {
+        add(out, "Crouch-use a book on the starter machine. Choose Test for a fresh run.");
+    }
+
+    private record Batch(String ingredients, String where, String product) {}
+
+    private static Batch batch(VillageBlueprint family) {
+        return switch (family) {
+            case MILL_HOUSE -> new Batch("1 Wheat", "into the Millstone", "Wheat Flour");
+            case PRESS_HOUSE -> new Batch("1 Copper Ingot", "on the Depot", "Copper Sheet");
+            case MIX_HOUSE -> new Batch("1 Sand, 1 Gravel and 1 Clay Ball", "in the Basin", "Dirt");
+            case SAWMILL -> new Batch("1 Oak Log", "on the upward blade", "Stripped Oak Log");
+            case WASH_HOUSE -> new Batch("1 Iron Fines", "on the Depot", "Washed Iron Grain");
+            case BLAST_HOUSE -> new Batch("1 Sand", "on the guarded Depot", "Glass");
+            default -> throw new IllegalArgumentException("Not a workshop");
+        };
+    }
+
+    private static void water(ListTag out, VillageBlueprint family) {
+        add(out, "Crouch-use a Create wrench to take off just the Hand Crank.");
+        String flow = switch (family) {
+            case MILL_HOUSE -> {
+                add(out, "Fit two small cogs with vertical axles, one under the Millstone and one behind it.");
+                add(out, "Put a Vertical Gearbox on the rear cog. Extend a Shaft toward the rear.");
+                yield "right";
+            }
+            case PRESS_HOUSE, SAWMILL -> {
+                add(out, "Replace the crank with a Shaft. Fit a small cog on its right end.");
+                String side = family == VillageBlueprint.PRESS_HOUSE ? "below" : "above";
+                add(out, "Mesh a small cog " + side + " it. Extend a Shaft right. All axles cross the doorway.");
+                yield "toward the door";
+            }
+            case MIX_HOUSE -> {
+                add(out, "Keep the top cog. Fit small cogs under it and one block behind. Use vertical axles.");
+                add(out, "Mesh a large cog diagonally back and right of the rear cog. Stack a small cog on top.");
+                add(out, "Repeat the diagonal with a large cog on a Vertical Gearbox. Run a Shaft back.");
+                yield "right";
+            }
+            case WASH_HOUSE, BLAST_HOUSE -> {
+                add(out, "Fit small cogs in the crank spot and just above it. Both axles cross the doorway.");
+                add(out, "Fit a horizontal Gearbox right of the top cog. Run two Shafts toward the rear.");
+                yield "left";
+            }
+            default -> throw new IllegalArgumentException("Not a workshop");
+        };
+        add(out, "Close the trough floor and all six banks first.");
+        add(out, "Pour under the future hub. Water flows " + flow + ". Fit the Water Wheel on the Shaft last.");
+        if (family == VillageBlueprint.MILL_HOUSE)
+            add(out, "The guide counts fresh milling automatically. Leave room for flour and seeds.");
+        else {
+            add(out, family == VillageBlueprint.MIX_HOUSE ? "Check the Mixer reaches 32 RPM. Empty the Basin."
+                : "Clear all workpieces from the machine and Depots.");
+            test(out);
+        }
+        var trial = batch(family);
+        add(out, "Put " + trial.ingredients() + " " + trial.where() + ". Wait for " + trial.product() + ".");
+    }
+
+    private static void shipping(ListTag out, VillageBlueprint family) {
+        String direction = switch (family) {
+            case MILL_HOUSE -> "from left to right";
+            case SAWMILL -> "from the door toward the rear Depot";
+            default -> "from the rear toward the door";
+        };
+        add(out, "Keep the flat roof under the gable. Aim both Precision Funnels " + direction + ".");
+        add(out, "Put the supply barrel before the feed funnel and a barrel past the exit funnel.");
+        add(out, "Use First match, Always and 1 per turn on both. Keep the feed filter empty.");
+        var trial = batch(family);
+        add(out, "Open the output funnel empty-handed. Drag only " + trial.product() + " from JEI into its filter.");
+        add(out, "Empty the supply barrel. Clear the funnels, starter machine and any Depots.");
+        test(out);
+        add(out, "Put " + trial.ingredients() + " in the supply barrel. Let both funnels do the work.");
+        add(out, "Watch for " + trial.product() + " in the goods barrel.");
+    }
+
+    private static void tower(ListTag out, boolean crusher, boolean top) {
+        if (!top) {
+            add(out, "Raise the ladder and landings. Face machines rearward and hoppers down.");
+            add(out, "Set the Cobble Crucible to cobblestone. Open the Milling Column empty-handed.");
+            add(out, crusher ? "Choose Gravel. Fit a Paired Roll Crusher on layer 9."
+                : "Choose Pass 3 and clear the bottom filter. Fit an ore barrel on layer 9.");
+            add(out, "Fit an Advanced Compact Water Mill on each left shaft. Set each to 64 RPM.");
+        } else {
+            add(out, "Keep the upper line running. Point a Precision Chute down under the fines barrel.");
+            add(out, crusher ? "Drag just Iron Fines, Copper Fines and Zinc Fines from JEI into the chute filter."
+                : "Drag only Iron Fines from JEI into the chute filter.");
+            chamber(out, "the rear");
+            kiln(out);
+        }
+        test(out);
+        add(out, top ? "Feed charcoal from the right barrel. Watch a fresh run from cobblestone to nuggets."
+            : "Let the tower process fresh cobblestone. Watch for fines in the barrel on layer 7.");
+    }
+
+    private static void chamber(ListTag out, String facing) {
+        add(out, "Face the Hydraulic Washing Chamber toward " + facing + " on layer 5. Add one bucket of water.");
+        add(out, "Fit an Advanced Compact Water Mill on its left shaft. Set it to 64 RPM.");
+    }
+
+    private static void kiln(ListTag out) {
+        add(out, "Set the Integrated Kiln to Auto. Intake above, fuel right, output below.");
+        add(out, "Point the fuel hopper left into the kiln. Point the charge and output hoppers down.");
+    }
+
+    private static void refinery(ListTag out, VillageBlueprint family, boolean top) {
+        boolean washer = top || family == VillageBlueprint.WASH_HOUSE;
+        boolean smelter = top || family == VillageBlueprint.BLAST_HOUSE;
+        if (!top) add(out, "Fit the ladder on the front of the stone pier behind the starter.");
+        if (washer) {
+            add(out, "Put the fines barrel on layer 7 with a hopper pointing down.");
+            chamber(out, "the door");
+        }
+        if (smelter) kiln(out);
+        test(out);
+        if (smelter) add(out, "Put charcoal in the fuel barrel on the right.");
+        add(out, washer ? "Put Iron Fines in the top barrel. Wait for fresh Washed Iron Grain."
+            : "Put Washed Iron Grain in the hopper above the kiln.");
+        if (smelter) add(out, "Check the bottom barrel for fresh iron nuggets.");
+    }
+
+    private static void crew(ListTag out, VillageBlueprint family, boolean top) {
+        String golem = switch (family) {
+            case PRESS_HOUSE -> top ? "Mechanical Assembly" : "Press";
+            case MIX_HOUSE -> top ? "Press" : "Mixer";
+            case SAWMILL -> top ? "Artisan" : "Gardener";
+            default -> throw new IllegalArgumentException("Not a staffed workshop");
+        };
+        if (top) add(out, "Place the " + golem + " Golem left of the same Project Table, facing right.");
+        else add(out, "Set a Project Table in the rear bay. Place the " + golem + " Golem behind it facing the table.");
+        add(out, "Fit an Advanced Compact Water Mill to the new golem's rear shaft. Set 64 RPM.");
+        if (family == VillageBlueprint.SAWMILL && !top)
+            add(out, "From the door, put a Tree Pot right of the Gardener. Add dirt and water.");
+        test(out);
+        if (family != VillageBlueprint.SAWMILL || top)
+            add(out, "Drag JEI targets to the order slot. Supply and collect at the table drawer.");
+        switch (family) {
+            case PRESS_HOUSE -> {
+                if (top) {
+                    add(out, "Order a fresh Golden Sheet from the Press Golem. Stock one Gold Ingot.");
+                    add(out, "Add 5 each of Cogwheels, Large Cogwheels and Iron Nuggets.");
+                    add(out, "Order a Precision Mechanism from Assembly. The sequence can return salvage.");
+                } else add(out, "Order a Golden Sheet from the Press Golem and stock one Gold Ingot.");
+            }
+            case MIX_HOUSE -> {
+                if (top) {
+                    add(out, "Leave the Press idle. Remove spare sheets and whisks. Stock 5 Iron Ingots and 2 Andesite Alloy.");
+                    add(out, "Order 1 Whisk from the Mixer Golem. Pick crafting. The Press supplies five sheets.");
+                } else add(out, "Order Dirt from the Mixer Golem. Supply 1 Sand, 1 Gravel and 1 Clay Ball.");
+            }
+            case SAWMILL -> {
+                if (!top) add(out, "Plant an Oak Sapling. Watch the Gardener harvest logs into the table drawer.");
+                else add(out, "Grow another oak harvest. Order Oak Planks from the Artisan in Crafting mode.");
+                add(out, "Bone meal speeds growth. Emptying the tray alone won't count as a harvest.");
+            }
+            default -> throw new IllegalArgumentException("Not a staffed workshop");
+        }
+        if (top) add(out, "Wait for both golems to deliver fresh work to the table.");
+    }
+}
