@@ -30,7 +30,8 @@ import production_benchmark as benchmark
 # #784 adds the Assay upper barrel control and redstone interruption.
 # #784 adds eight Mixing House checks including both second-pair bills.
 # #784 checks rack loss between the two legs of an Assay charge.
-MIN_REQUIRED = 2285
+# #784 adds four press and Clockworks delivery, cost and interruption checks.
+MIN_REQUIRED = 2289
 BATCHES = json.loads((Path(__file__).parent / "fixtures/gametest_batches.json").read_text(encoding="utf-8"))
 BATCH = re.compile(r"Running test batch '([^']+)' \((\d+) tests\)\.\.\.")
 MARKERS = (
