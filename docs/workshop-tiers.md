@@ -88,6 +88,16 @@ Keep the flat roof under the new lit gable. Run two rows of bottom stairs up eac
 
 At **180 village reputation**, complete the Public receiving depot for your first pair of Precision Funnels. The job pays once for each player in that village. Leave both installed. After you prove the first line, it can [fit the next pair](#fit-the-next-pair).
 
+**Getting to 180.** The [Sky Island mill](evidence/784-mill-commission/README.md) earned 75 reputation. Footpath lanterns add 100, leaving you five short. Keep the mill running and build the Meeting canopy next. It pays 180 on its own. Three different starter workshops also work, at 75 each. Claim the receiving depot in the same village.
+
+**Planning the canopy and depot on Normal.** Starting with [the island’s saved stock](evidence/784-mill-commission/inventory.tsv), gather **64 more cobblestone and four more oak logs**. This is a calculated shopping list for clear sites. The island trial stopped at the working hand mill.
+
+* Use 50 cobblestone for the floors. Turn 18 into walls for 16 posts, leaving two walls.
+* Turn nine logs into 36 planks. Make 48 slabs from 24 planks. Spend 41 slabs on the roofs and four slabs with the other 12 planks on two barrels. Three slabs remain.
+* Craft two Andesite Alloy from four andesite and four zinc nuggets. Apply one alloy to the tenth log after stripping it. Craft the resulting Andesite Casing with the other alloy for the Create Depot.
+
+Leave those barrels and the Create Depot in place. The reward covers the two funnels only. Budget separately for site work, tools, water power, the workshop roof and the workshop’s own barrels.
+
 Fit two horizontal [Precision Funnels](precision-extraction.md) and two separate barrels. The narrow nozzles point in the direction of travel.
 
 | Line | Route through the workshop |
@@ -127,6 +137,8 @@ The installed ports act as templates. Their filters, contents and both barrels s
 
 **Island supplies.** Hand-feed your heated mixer twice for four brass ingots. Press two into sheets. Use one more brass ingot with one Electron Tube and dried kelp for both Brass Funnels. Make the tube from a pressed iron sheet and Polished Rose Quartz. Each comparator takes three redstone torches, one quartz and three stone. Counting the tube’s eight dust, the fitting route costs **14 redstone**. Ordinary crafting needs 46. With quarry grit and quartz chips that works out to 56 grit and 12 chips for the fitting. These are recipe totals before machinery, firing, fuel and extra rolls.
 
+**Save the lamp byproducts.** On Normal, sifting 64 sand for the first two lights leaves 32 Quartz Chips. Crafting both ports by hand uses 28 chips and leaves four. Fitting the pair uses 12 and leaves 20. That covers the quartz for one more fitting with eight chips to spare. Each pair still needs the other [parts and materials](evidence/mixing-house-784/README.md#the-next-shops-ports).
+
 ## IV and V · Grow into the back lot
 
 Keep the original water line powered and its filters in place. These tests check fresh work in the new section. You can leave the starter supply barrel empty. At V, run the IV machines again alongside the new ones. Use a [compact water mill](waterwheel-gearing.md) at each drive socket, or turn a matching Shaft or horizontal Gearbox from a shared compact mill. Keep every source loaded. Check direction and available stress before connecting a second machine. Start at 64 RPM with the shaft pointing into the machine. The original water wheel stays on its own line.
@@ -165,6 +177,8 @@ Both grow down the same vertical line at **right 1, depth 6**. The wash house bu
 **Assay Works.** To sort sand and gravel, stand in the street facing the door. Place two ordinary barrels with lids up beside the washing chamber. Put one behind at `(1,5,7)` for flint and clay and one on the right at `(2,5,6)` for iron nuggets and tin or gold fines. Rewash the fines. Leave the front clear to reach the chamber. Either barrel enables sorting. If a destination is missing or full, or the drive stops, take the waiting goods by hand or restore the line. With both sorting barrels in place, the powered chamber can draw a stack of fines, sand or gravel through its existing top hopper. A redstone lock on that hopper stops the feed. With fewer than two sorting barrels the hopper feeds at its ordinary rate. See [recovery and feeder measurements](evidence/wash-house-784/README.md).
 
 ### Press, mixer and saw crews
+
+The [Clockworks trials](evidence/press-clockworks-784/README.md) show what happens if the first mechanism turns into salvage. Keep the original bench and try another kit. A working Tier V crew can complete more attempts in the same time. Each kit still has the same chance of returning a mechanism.
 
 Build a Project Table at `(0,1,6)`. Face the first worker toward it from `(0,1,7)` with its drive at `(0,1,8)`. At V, put the second worker at `(-1,1,6)` facing right into the same table. Its drive goes at `(-2,1,6)`. Supply the table's drawer, leave output space and give each worker a fresh order after **Test**. Drag a target from JEI onto the worker and use the arrows to pick the recipe.
 
