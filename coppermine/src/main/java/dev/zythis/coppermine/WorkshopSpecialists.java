@@ -28,6 +28,12 @@ final class WorkshopSpecialists {
         var facing = Direction.byName(record.getString("Facing"));
         if (family == null || !family.workshop() || facing == null || !facing.getAxis().isHorizontal()) return;
         var lot = WorkshopLot.of(family, BlockPos.of(record.getLong("Ground")), facing);
+        var bounds = lot.bounds();
+        if (!record.hasUUID("Builder") || !record.contains("Drive", Tag.TAG_LONG)
+                || record.getLong("Drive") != lot.drive(family).asLong()
+                || record.getLong("Entrance") != lot.local(WorkshopLot.ENTRY, 0, 0).asLong()
+                || record.getLong("Min") != BlockPos.asLong(bounds.minX(), bounds.minY(), bounds.minZ())
+                || record.getLong("Max") != BlockPos.asLong(bounds.maxX(), bounds.maxY(), bounds.maxZ())) return;
         var site = new Site(record, lot, family);
         switch (family) {
             case MILL_HOUSE -> { socket(site, 5, 5, 5); socket(site, 5, 3, 5); }
@@ -54,12 +60,50 @@ final class WorkshopSpecialists {
             && METALS.contains(name.substring(7, name.length() - suffix.length()));
     }
 
+    static boolean metal(ItemStack stack) {
+        if (stack.isEmpty() || !stack.isComponentsPatchEmpty()) return false;
+        return switch (BuiltInRegistries.ITEM.getKey(stack.getItem()).toString()) {
+            case "minecraft:iron_ingot", "minecraft:iron_nugget", "minecraft:gold_ingot", "minecraft:gold_nugget",
+                "minecraft:copper_ingot", "create:copper_nugget", "create:zinc_ingot", "create:zinc_nugget",
+                "coppermine:tin_ingot", "coppermine:tin_nugget" -> true;
+            default -> false;
+        };
+    }
+
     static boolean active(BlockEntity part) {
-        if (!(part.getLevel() instanceof ServerLevel level) || part.isRemoved()) return false;
-        var site = VillageCommissions.Villages.in(level).specialists.sockets.get(part.getBlockPos().asLong());
-        if (site == null || site.record.getInt("Stage") != 5
-                || !site.record.getString("Dimension").equals(level.dimension().location().toString())
-                || !level.hasChunkAt(part.getBlockPos()) || level.getBlockEntity(part.getBlockPos()) != part) return false;
+        return active(part, true);
+    }
+
+    private static Site installed(BlockEntity part) {
+        if (!(part.getLevel() instanceof ServerLevel level) || part.isRemoved()) return null;
+        var pos = part.getBlockPos();
+        var site = VillageCommissions.Villages.in(level).specialists.sockets.get(pos.asLong());
+        if (site == null || !site.record.getString("Dimension").equals(level.dimension().location().toString())
+                || !level.hasChunkAt(pos) || level.getBlockEntity(pos) != part) return null;
+        return site;
+    }
+
+    // A failed specialist check must never bypass a registered Blast House interlock.
+    static WorkshopLot blastLot(IntegratedKilnEntity kiln) {
+        var site = installed(kiln);
+        if (site == null || site.family != VillageBlueprint.BLAST_HOUSE
+                || !kiln.getBlockPos().equals(site.lot.local(1, 3, 6))) return null;
+        int stage = site.record.getInt("Stage");
+        return stage == 4 || stage == 5 ? site.lot : null;
+    }
+
+    static WorkshopLot assayLot(HydraulicWashingChamberEntity washer) {
+        var site = installed(washer);
+        return site != null && site.family == VillageBlueprint.WASH_HOUSE && site.record.getInt("Stage") == 5
+            && WorkshopPlan.valid(site.family, 5, site.record.getString("Branch"))
+            && washer.getBlockPos().equals(site.lot.local(1, 5, 6)) ? site.lot : null;
+    }
+
+    static boolean active(BlockEntity part, boolean changed) {
+        var site = installed(part);
+        if (site == null || site.record.getInt("Stage") != 5) return false;
+        var level = (ServerLevel) part.getLevel();
+        if (!changed && part instanceof IntegratedKilnEntity kiln && !WorkshopTower.hasWork(level, kiln)) return false;
         var branch = site.record.getString("Branch");
         if (!WorkshopPlan.valid(site.family, 5, branch)) return false;
         // Includes unloaded cells, blast guards, actual shaft, water and crew links.
@@ -69,6 +113,7 @@ final class WorkshopSpecialists {
     /** Recover one extra matching grain per paid fine. Never repeat a roll or multiply byproducts.
      * A changed recipe, including an unexpected yield, keeps its datapack result. */
     static ItemStack recovery(ItemStack charge, List<ItemStack> products) {
+        if (charge.isEmpty() || !charge.isComponentsPatchEmpty()) return ItemStack.EMPTY;
         var id = BuiltInRegistries.ITEM.getKey(charge.getItem());
         if (!id.getNamespace().equals("coppermine")) return ItemStack.EMPTY;
         String path = id.getPath();

@@ -49,6 +49,10 @@ final class VillageCommissions {
 
     private VillageCommissions() {}
 
+    static String parcelLabel(ItemStack parcel) {
+        return (parcel.getCount() == 1 ? "" : parcel.getCount() + " × ") + parcel.getHoverName().getString();
+    }
+
     static void register() {
         NeoForge.EVENT_BUS.addListener(VillageCommissions::commands);
         NeoForge.EVENT_BUS.addListener(VillageCommissions::loaded);
@@ -447,7 +451,7 @@ final class VillageCommissions {
             if (paid(data, id, plan) || plan.needsCoolerWorld(player.level())) continue;
             if (plan == VillageBlueprint.DEPOT && reputation < 180) continue;
             action(player, "[" + plan.title + " · " + plan.xp + " XP · " + plan.marks + " " + plan.skill
-                + " · " + plan.reward.get().getHoverName().getString() + "]", "board take " + plan.name().toLowerCase(Locale.ROOT));
+                + " · " + parcelLabel(plan.reward.get()) + "]", "board take " + plan.name().toLowerCase(Locale.ROOT));
         }
         Copperline.say(player, "Choose a commission for a handheld blueprint. Face into your plot and use it on the ground corner.");
         Copperline.say(player, "A village noticeboard lists every job here, with what each needs and pays.");
@@ -615,8 +619,9 @@ final class VillageCommissions {
         // The player file owns the complete reward bundle, including vanilla XP and equipped belt/inventory.
         // Leave the commission active when the parcel cannot be delivered.
         var parcel = plan.reward.get();
+        String receipt = parcelLabel(parcel);
         if (!RewardDelivery.giveToBackpack(player, parcel)) {
-            Copperline.say(player, "Make belt or backpack room for " + parcel.getHoverName().getString() + " and ask me again.");
+            Copperline.say(player, "Make belt or backpack room for " + receipt + " and ask me again.");
             return 0;
         }
         Copperline.child(Copperline.child(data, "Paid"), id).putBoolean(plan.name(), true);
@@ -631,7 +636,7 @@ final class VillageCommissions {
         var lot = WorkshopLot.of(plan, Blueprints.ground(project), Blueprints.facing(project));
         if (lot != null) lot.record(player, plan, project, id);
         registry.setDirty();
-        Copperline.say(player, plan.title + " accepted · " + parcel.getHoverName().getString() + " · +" + plan.xp
+        Copperline.say(player, plan.title + " accepted · " + receipt + " · +" + plan.xp
             + " XP · +" + project.getInt("Marks") + " " + plan.skill + " marks · +" + plan.reputation + " village rep · +" + plan.trust + " trust.");
         Blueprints.learn(player, plan.name(), plan.title);
         data.remove(PROJECT);

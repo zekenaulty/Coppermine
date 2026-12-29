@@ -336,7 +336,7 @@ public final class IntegratedKilnEntity extends AbstractFurnaceBlockEntity imple
         boolean supplied=heater!=null?heater.availableSteps()>0:source!=null&&source.suppliesHeat();
         boolean drive=k.heatMode!=HeatMode.FUEL_ONLY&&supplied;
         boolean permitFuel=k.heatMode!=HeatMode.MECHANICAL_ONLY;
-        boolean tower = permitFuel && !drive && k.batch.isEmpty() && WorkshopSpecialists.active(k);
+        boolean tower = permitFuel && !drive && k.batch.isEmpty() && WorkshopSpecialists.active(k, k.changed);
         if (tower) WorkshopTower.charge((ServerLevel) l, k);
         boolean recheck=k.changed||drive!=k.lastDrive||((l.getGameTime()+pos.asLong())&127)==0||k.dataAccess.get(0)==1;
         k.lastDrive=drive;
@@ -404,7 +404,8 @@ public final class IntegratedKilnEntity extends AbstractFurnaceBlockEntity imple
         if (recipe == null || !recipe.id().equals(Copperline.id("smelting/" +
                 net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(first.getItem()).getPath()))) return false;
         var job = KilnFanHeat.find(level, first);
-        if (job == null || !job.recipe().equals(recipe.id()) || job.output().getCount() != 1) return false;
+        if (job == null || !job.recipe().equals(recipe.id()) || job.output().getCount() != 1
+                || !WorkshopSpecialists.metal(job.output())) return false;
         int cost = Math.max(1, Math.ceilDiv(recipe.value().getCookingTime(), 8));
         int burn = dataAccess.get(0);
         int spent = previousHeat > 1 && burn == previousHeat - 1 ? 1 : 0;

@@ -202,7 +202,7 @@ public final class MillUpgradeScreen extends Screen {
         lower.active = layer > 0;
         higher.active = layer + 1 < layers;
         palette.visible = !help && cells.stream().anyMatch(c -> !c.item.equals(c.local));
-        palette.setMessage(Component.literal(island ? "Island" : "Style"));
+        palette.setMessage(Component.literal(island ? "Style" : "Island"));
         scope.visible = !help;
         scope.setMessage(Component.literal(layerOnly ? "All layers" : "This layer"));
         tips.setMessage(Component.literal(help ? "Supplies" : "How to"));
@@ -283,7 +283,8 @@ public final class MillUpgradeScreen extends Screen {
                 x + 85 * (n % 2), top + 72 + 11 * (n / 2), mark.ink);
         }
         g.fill(x, top + 96, left + 304, top + 97, RULE);
-        g.drawString(font, layerOnly ? "Needed on layer " + layer : "Needed on all layers", x, top + 101, GOLD);
+        String billName = palette.visible ? island ? "Island" : "Style" : "Needed";
+        g.drawString(font, billName + (layerOnly ? " · Layer " + layer : " · All layers"), x, top + 101, GOLD);
         if (bill.isEmpty()) g.drawString(font, "No materials missing", x, top + BILL_Y + 1, MUTED);
         for (int i = 0; i < ROWS && page * ROWS + i < bill.size(); i++) {
             var entry = bill.get(page * ROWS + i);
@@ -296,7 +297,7 @@ public final class MillUpgradeScreen extends Screen {
     }
 
     private void instructions(GuiGraphics g) {
-        g.drawString(font, "Build steps", left + RIGHT, top + 53, GOLD);
+        g.drawString(font, data.getBoolean("ReadOnly") && parent == null ? "Upkeep" : "Build steps", left + RIGHT, top + 53, GOLD);
         if (steps.isEmpty()) return;
         int y = top + 73, previous = 0;
         for (var line : steps.get(page)) {

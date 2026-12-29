@@ -18,16 +18,18 @@ final class WorkshopInstructions {
         if (plan.stage() >= 3) {
             add(out, "Island counts local blocks. Choose Style for the illustrated roof. A solid block fits a stair slot.");
             if (plan.stage() == 3) {
-                add(out, "At 180 village reputation, finish the Public receiving depot for both Precision Funnels. Or craft them in JEI.");
+                add(out, "At 180 village reputation, finish the Public receiving depot for both Precision Funnels. See JEI for the crafting route.");
                 add(out, "Rinse 64 sand by hand with a Copper Mesh. Four Luminous Grit make one dust. Four dust make Glowstone. You have enough for both lights.");
                 if (family == VillageBlueprint.PRESS_HOUSE || family == VillageBlueprint.BLAST_HOUSE)
                     add(out, "Press two stone and one gravel in an unheated Basin. Stonecut the Cobbled Deepslate into bricks or tiles. Ada sells it at Mining 3.");
             }
         }
         if (plan.stage() >= 4) {
-            add(out, "Choose a sealed mill or fit a Shaft on the same axis and supply it from a shared compact mill. Count the load before connecting.");
+            add(out, "Use a sealed mill, or connect a shared compact mill with a Shaft or horizontal Gearbox. Count the load before connecting.");
             add(out, "To learn compact drives, turn a gauge at 256 RPM with four water wheels. Crouch-use copper on the gauge.");
         }
+        if (family == VillageBlueprint.PRESS_HOUSE && plan.stage() >= 3)
+            add(out, "Choose Clockmaker to build a side bench for the first Precision Mechanism. The Assembly Golem needs one for its arm.");
         if (plan.stage() == 5) add(out, benefit(family));
         if (family == VillageBlueprint.BLAST_HOUSE)
             add(out, "Keep the Sealed Blast Grate, hood and stone stop in place. Never pour lava.");
@@ -50,10 +52,36 @@ final class WorkshopInstructions {
         return out;
     }
 
+    static ListTag maintenance(WorkshopPlan plan) {
+        var out = new ListTag();
+        var family = plan.family();
+        add(out, benefit(family));
+        add(out, "Keep the original water wheel and machine running. A stopped or incomplete workshop keeps its tier. Restore the line to regain the benefit.");
+        add(out, "Check the layer map for missing parts. The repair list credits both local materials and the illustrated design.");
+        add(out, "For shared power, fit a Shaft or horizontal Gearbox in a rear drive socket. Connect to a turning compact mill. Leave headroom for the load.");
+        switch (family) {
+            case PRESS_HOUSE, MIX_HOUSE, SAWMILL -> {
+                add(out, "Both crew members must face and reach the same Project Table. Check both shafts, even for a single order.");
+                if (family == VillageBlueprint.PRESS_HOUSE)
+                    add(out, "Open Clockmaker for the optional manual bench. It stays independent of crew orders.");
+            }
+            default -> {
+                if (family == VillageBlueprint.BLAST_HOUSE)
+                    add(out, "Keep the grate, stone stop and slab. Stop the hot fan before opening the guard.");
+                if (family == VillageBlueprint.MILL_HOUSE)
+                    add(out, "Keep the upper mill running and the Precision Chute filtered to this line's fines.");
+                add(out, "Fill the chamber with water. Feed fines or packed piles from above. Collect byproducts from the hopper.");
+                add(out, "Use charcoal in the fuel barrel and Auto on the kiln. Check for redstone locks on both drop hoppers and room in the barrel.");
+                add(out, "The kiln can fire a stack of matching washed metal at once. Each ingot costs 25 ticks of burn time. A lit kiln still spends fuel while waiting.");
+            }
+        }
+        return out;
+    }
+
     static String benefit(VillageBlueprint family) {
         return switch (family) {
             case MILL_HOUSE, WASH_HOUSE, BLAST_HOUSE ->
-                "Working Tier V towers recover three grains per fine or three washed piles per pile. More RPM speeds up the washer. Fuel cooks in about an eighth of the time.";
+                "Working Tier V towers recover three grains per fine or three washed piles per pile. More RPM speeds up the washer. The kiln can fire washed metal in batches.";
             default -> "Tier V shares the crew's tools. Both installed workers earn twice the work per turn. Orders still need their ingredients and heat.";
         };
     }

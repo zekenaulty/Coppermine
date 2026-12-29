@@ -168,7 +168,7 @@ public final class MillUpgrade {
         data.putInt("Stage", target.stage());
         data.putBoolean("OriginalMill", target.originalMill());
         if (site.alternate()) data.putString("Alternative", WorkshopPlan.name(target.family(), 4, site.other()));
-        data.put("Steps", WorkshopInstructions.steps(target));
+        data.put("Steps", complete ? WorkshopInstructions.maintenance(target) : WorkshopInstructions.steps(target));
         data.putInt("GroundY", site.lot.ground().getY());
         data.put("Cells", WaterMillPlan.survey(level, site.lot, target));
         if (target.family() == VillageBlueprint.PRESS_HOUSE && site.record.getInt("Stage") >= 2) {
@@ -193,7 +193,7 @@ public final class MillUpgrade {
         String status;
         if (complete) {
             String problem = WorkshopTrial.check(level, site.lot, target, false);
-            status = problem.isEmpty() ? "Specialist active. " + WorkshopInstructions.benefit(target.family())
+            status = problem.isEmpty() ? "Specialist active. Open How to for output, power and upkeep."
                 : "Specialist paused. " + problem;
             data.putBoolean("Working", problem.isEmpty());
         } else if (target.originalMill()) {

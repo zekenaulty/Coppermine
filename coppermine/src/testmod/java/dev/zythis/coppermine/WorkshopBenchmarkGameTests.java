@@ -28,8 +28,8 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 @GameTestHolder("coppermine")
 @PrefixGameTestTemplate(false)
 public final class WorkshopBenchmarkGameTests {
-    private static final int RPM = 256, PILES = 8;
-    private static final int PLANT_YIELD = 2 * PILES, SHOP_YIELD = 3 * PILES;
+    private static final int RPM = 256;
+
 
     @GameTest(template = "works_lot", batch = "workshop_tiers", timeoutTicks = 1500)
     public static void oreFoundryRecoveryAgainstFullDrive(GameTestHelper h) {
@@ -49,6 +49,11 @@ public final class WorkshopBenchmarkGameTests {
     @GameTest(template = "works_lot", batch = "workshop_tiers", timeoutTicks = 1500)
     public static void smelteryRecoveryAgainstFullDrive(GameTestHelper h) {
         compare(h, shop(h, VillageBlueprint.BLAST_HOUSE, "smeltery"));
+    }
+
+    @GameTest(template = "works_lot", batch = "workshop_tiers", timeoutTicks = 1500)
+    public static void fullStackRecoveryAgainstFullDrive(GameTestHelper h) {
+        compare(h, shop(h, VillageBlueprint.WASH_HOUSE, "assay"), 64);
     }
 
     private static ItemStack stock(String name, int count) {
@@ -151,6 +156,11 @@ public final class WorkshopBenchmarkGameTests {
     }
 
     private static void compare(GameTestHelper h, Shop shop) {
+        compare(h, shop, 8);
+    }
+
+    private static void compare(GameTestHelper h, Shop shop, int piles) {
+        int plantTarget = 2 * piles, shopTarget = 3 * piles;
         var plant = AdvancedWorksGameTests.plant(h, new BlockPos(3, 2, 3), RPM);
         plant.cobbleEnabled = plant.deepslateEnabled = plant.andesiteEnabled = false;
         plant.refiningEnabled = true;
@@ -159,7 +169,7 @@ public final class WorkshopBenchmarkGameTests {
         h.assertTrue(plant.driveMultiplier() == 32, "incomplete refinery drive");
         shop.loadFuel();
         var table = plant.table();
-        var raw = stock("iron_fines_pile", PILES);
+        var raw = stock("iron_fines_pile", piles);
         var washed = stock("washed_iron_grain_pile", 1).getItem();
         int charcoalTicks = new ItemStack(Items.CHARCOAL).getBurnTime(RecipeType.SMELTING);
         // Each observation runs once per world tick. Neither machine is manually stepped.
@@ -171,8 +181,8 @@ public final class WorkshopBenchmarkGameTests {
 
             Run(boolean warm) {
                 this.warm = warm;
-                plantBase = warm ? PLANT_YIELD : 0;
-                shopBase = warm ? SHOP_YIELD : 0;
+                plantBase = warm ? plantTarget : 0;
+                shopBase = warm ? shopTarget : 0;
             }
 
             void ready() {
@@ -194,7 +204,7 @@ public final class WorkshopBenchmarkGameTests {
                 h.assertTrue(table.countItem(Items.IRON_INGOT) == plantBase
                         && shop.output.countItem(Items.IRON_INGOT) == shopBase, "unexpected starting metal");
                 h.assertTrue(table.depositDrawer(-1, raw.copy(), false).isEmpty(), "refinery rejected ore");
-                shop.feed(PILES);
+                shop.feed(piles);
                 start = h.getTick();
             }
 
@@ -203,19 +213,19 @@ public final class WorkshopBenchmarkGameTests {
                 int ingots = table.countItem(Items.IRON_INGOT) - plantBase;
                 int stored = shop.output.countItem(Items.IRON_INGOT) - shopBase;
                 // At full drive the washed piles can enter the hot bay on the very tick they leave the wash.
-                if (plantWash == 0 && ingots + plant.kilnItems() + table.countItem(washed) == PLANT_YIELD)
+                if (plantWash == 0 && ingots + plant.kilnItems() + table.countItem(washed) == plantTarget)
                     plantWash = elapsed;
-                if (plantSmelt == 0 && ingots == PLANT_YIELD) {
+                if (plantSmelt == 0 && ingots == plantTarget) {
                     plantSmelt = elapsed;
                     atPlantFinish = stored;
                 }
-                if (shopWash == 0 && VillageSchematics.completed(shop.washer, "washing") - shopBase == SHOP_YIELD
+                if (shopWash == 0 && VillageSchematics.completed(shop.washer, "washing") - shopBase == shopTarget
                         && shop.washer.workingStack().isEmpty() && shop.washer.itemPort(Direction.UP).getStackInSlot(0).isEmpty())
                     shopWash = elapsed;
                 int fired = stored + shop.collection.countItem(Items.IRON_INGOT) + shop.kiln.countItem(Items.IRON_INGOT);
-                if (shopSmelt == 0 && fired == SHOP_YIELD) shopSmelt = elapsed;
-                if (matched == 0 && stored >= PLANT_YIELD) matched = elapsed;
-                if (delivered == 0 && stored == SHOP_YIELD) {
+                if (shopSmelt == 0 && fired == shopTarget) shopSmelt = elapsed;
+                if (matched == 0 && stored >= plantTarget) matched = elapsed;
+                if (delivered == 0 && stored == shopTarget) {
                     delivered = elapsed;
                     fuelLeft = shop.charcoal();
                     burnLeft = shop.kiln.furnaceData(0);
@@ -231,15 +241,15 @@ public final class WorkshopBenchmarkGameTests {
                 h.assertTrue(plantWash > 0 && shopWash > 0 && plantSmelt >= plantWash && shopSmelt >= shopWash
                         && matched >= shopWash && matched <= delivered && shopSmelt <= delivered,
                     "missed an intermediate wash or firing");
-                h.assertTrue(plantYield == PLANT_YIELD && shopYield == SHOP_YIELD, "incorrect recovery from identical ore");
+                h.assertTrue(plantYield == plantTarget && shopYield == shopTarget, "incorrect recovery from identical ore");
                 // Count consumed fuel and deduct credit still in the furnace at delivery. The vanilla
                 // ignition tick can cook before decrementing the timer. No other unpaid work is allowed.
                 int spent = (fuelStart - fuelLeft) * charcoalTicks + burnStart - burnLeft;
-                h.assertTrue(fuelStart >= fuelLeft && spent >= 25 * SHOP_YIELD - (burnStart == 0 ? 1 : 0)
-                        && spent <= 25 * SHOP_YIELD + delivered, "unexpected burn cost " + spent);
+                h.assertTrue(fuelStart >= fuelLeft && spent >= 25 * shopTarget - (burnStart == 0 ? 1 : 0)
+                        && spent <= 25 * shopTarget + delivered, "unexpected burn cost " + spent);
                 h.assertTrue(plant.sourceCharges() == 0 && plant.kilnItems() == 0
                     && table.countItem(raw.getItem()) == 0 && table.countItem(washed) == 0, "unfinished refinery charge");
-                h.assertTrue(VillageSchematics.completed(shop.washer, "washing") - shopBase == SHOP_YIELD
+                h.assertTrue(VillageSchematics.completed(shop.washer, "washing") - shopBase == shopTarget
                     && shop.washer.itemPort(Direction.DOWN).getStackInSlot(0).isEmpty()
                     && shop.charge.isEmpty() && shop.collection.isEmpty() && shop.kiln.countItem(washed) == 0
                     && shop.kiln.countItem(Items.IRON_INGOT) == 0, "uncollected workshop stock");
@@ -249,13 +259,18 @@ public final class WorkshopBenchmarkGameTests {
                         + "warm={} workshop_match_ticks={} workshop_stored_at_refinery_finish={} "
                         + "refinery_su={} refinery_heat_cycle_ticks={} refinery_heat=solar_hearth "
                         + "workshop_su={} charcoal_consumed={} burn_start={} burn_left={} burn_spent={}",
-                    shop.plan.branch(), RPM, PILES, plant.driveMultiplier(), plantYield, plantWash, plantSmelt,
+                    shop.plan.branch(), RPM, piles, plant.driveMultiplier(), plantYield, plantWash, plantSmelt,
                     shopYield, shopWash, shopSmelt, delivered, warm, matched, atPlantFinish,
                     Math.round(plant.networkLoad()), plant.heatTicks(), shop.stress(), fuelStart - fuelLeft,
                     burnStart, burnLeft, spent);
             }
         }
         var cold = new Run(false);
+        if (piles == 64) {
+            h.startSequence().thenWaitUntil(cold::ready).thenExecute(cold::start).thenWaitUntil(cold::observe)
+                .thenIdle(16).thenExecute(cold::verify).thenSucceed();
+            return;
+        }
         var warm = new Run(true);
         // Leave all goods in place, keep the furnace hot, and restart both clocks together.
         h.startSequence().thenWaitUntil(cold::ready).thenExecute(cold::start).thenWaitUntil(cold::observe)

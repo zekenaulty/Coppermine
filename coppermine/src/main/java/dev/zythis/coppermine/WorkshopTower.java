@@ -21,6 +21,19 @@ final class WorkshopTower {
         return level.getBlockEntity(pos) instanceof HopperBlockEntity h && h.getLootTable() == null ? h : null;
     }
 
+    // The three positions share the kiln's chunk. Avoid a whole-building survey every
+    // tick while idle. Revisit stranded output periodically, even after a reload.
+    static boolean hasWork(ServerLevel level, IntegratedKilnEntity kiln) {
+        var pos = kiln.getBlockPos();
+        if (!kiln.getItem(0).isEmpty() || ((level.getGameTime() + pos.asLong()) & 15) == 0) return true;
+        if (level.getBlockEntity(pos.above(2)) instanceof HydraulicWashingChamberEntity washer
+                && !washer.itemPort(Direction.DOWN).getStackInSlot(0).isEmpty()) return true;
+        var feed = drop(level, pos.above());
+        if (feed != null && !feed.isEmpty()) return true;
+        var out = drop(level, pos.below());
+        return out != null && !out.isEmpty();
+    }
+
     /** Only the head discharge and real furnace products can use the extra handling.
      * The hopper remains the buffer if the next container is full. */
     static void charge(ServerLevel level, IntegratedKilnEntity kiln) {
@@ -33,7 +46,7 @@ final class WorkshopTower {
             int dest = space(hopper, sample);
             if (dest >= 0) {
                 var old = hopper.getItem(dest);
-                var paid = out.extractItem(0, sample.getMaxStackSize() - old.getCount(), false);
+                var paid = out.extractItem(0, hopper.getMaxStackSize(sample) - old.getCount(), false);
                 if (!paid.isEmpty()) {
                     hopper.setItem(dest, paid.copyWithCount(paid.getCount() + old.getCount()));
                     hopper.setChanged();
@@ -44,8 +57,10 @@ final class WorkshopTower {
             var stack = hopper.getItem(i);
             if (!WorkshopSpecialists.washed(stack) || !kiln.canPlaceItemThroughFace(
                     IntegratedKilnEntity.baySlot(IntegratedKilnEntity.INTAKE, 0), stack, Direction.UP)) continue;
-            if (kiln.deposit(IntegratedKilnEntity.INTAKE, stack) > 0) hopper.setChanged();
-            break;
+            if (kiln.deposit(IntegratedKilnEntity.INTAKE, stack) > 0) {
+                hopper.setChanged();
+                break;
+            }
         }
     }
 
@@ -58,13 +73,10 @@ final class WorkshopTower {
             int slot = IntegratedKilnEntity.baySlot(IntegratedKilnEntity.OUTPUT, i);
             var product = kiln.getItem(slot);
             if (product.isEmpty() || !kiln.canTakeItemThroughFace(slot, product, Direction.DOWN)) continue;
-            move(kiln, slot, hopper);
-            break;
+            if (WorkshopSpecialists.metal(product) && move(kiln, slot, hopper)) break;
         }
         for (int i = 0; i < hopper.getContainerSize(); i++) {
-            if (hopper.getItem(i).isEmpty()) continue;
-            move(hopper, i, barrel);
-            break;
+            if (WorkshopSpecialists.metal(hopper.getItem(i)) && move(hopper, i, barrel)) break;
         }
     }
 
@@ -81,15 +93,16 @@ final class WorkshopTower {
         return first;
     }
 
-    private static void move(net.minecraft.world.Container from, int slot, net.minecraft.world.Container to) {
+    private static boolean move(net.minecraft.world.Container from, int slot, net.minecraft.world.Container to) {
         var sample = from.getItem(slot);
         int dest = space(to, sample);
-        if (dest < 0) return;
+        if (dest < 0) return false;
         int count = to.getItem(dest).getCount();
         var paid = from.removeItem(slot, to.getMaxStackSize(sample) - count);
-        if (paid.isEmpty()) return;
+        if (paid.isEmpty()) return false;
         to.setItem(dest, paid.copyWithCount(count + paid.getCount()));
         from.setChanged();
         to.setChanged();
+        return true;
     }
 }

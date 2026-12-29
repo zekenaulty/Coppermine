@@ -55,6 +55,7 @@ public final class WorkshopSpecialistGameTests {
             && counts.getOrDefault(Blocks.GLOWSTONE.getDescriptionId(), 0) == 2
             && counts.getOrDefault(Blocks.IRON_BARS.getDescriptionId(), 0) == 2, "island gable bill " + counts);
         var pair = VillageBlueprint.DEPOT.reward.get();
+        h.assertTrue(VillageCommissions.parcelLabel(pair).startsWith("2 × "), "offer hides second funnel");
         h.assertTrue(pair.is(PrecisionContent.FUNNEL_ITEM.get()) && pair.getCount() == 2, "depot must supply a complete pair");
         var bench = first.getCompound("Bench");
         h.assertTrue(bench.getBoolean("ReadOnly") && !bench.hasUUID("Token")
@@ -99,6 +100,7 @@ public final class WorkshopSpecialistGameTests {
             level.setBlockAndUpdate(socket, shaft.setValue(BlockStateProperties.AXIS, Direction.Axis.Z));
             h.assertFalse(shop.plan.ready(level, shop.lot), "sideways shaft accepted");
             level.setBlockAndUpdate(socket, shaft.setValue(BlockStateProperties.AXIS, Direction.Axis.X));
+            h.assertTrue(WorkshopSpecialists.blastLot(shop.kiln) != null, "lost the safety socket with power off");
         }).thenIdle(8).thenExecute(() -> {
             h.assertTrue(shop.plan.ready(level, shop.lot) && !WorkshopSpecialists.active(shop.kiln),
                 "an idle shaft counted as a mill or the plan rejected the coupling");
