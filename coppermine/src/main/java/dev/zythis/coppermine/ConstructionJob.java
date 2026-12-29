@@ -225,7 +225,7 @@ record ConstructionJob(UUID owner, UUID copy, UUID assignment, BlockPos station,
         if (cell.alternatives().contains(block)) return true;
         var state = block.defaultBlockState();
         return switch (cell.symbol()) {
-            case 'F' -> block == Blocks.STONE_BRICKS || !masonry && (state.is(BlockTags.PLANKS)
+            case 'F', 'Z' -> block == Blocks.STONE_BRICKS || !masonry && (state.is(BlockTags.PLANKS)
                     || block == Blocks.COBBLESTONE || block == Blocks.SMOOTH_STONE
                     || block == Blocks.POLISHED_BLACKSTONE_BRICKS || block == Blocks.END_STONE_BRICKS
                     || block == Blocks.CUT_SANDSTONE || block == Blocks.TERRACOTTA);
