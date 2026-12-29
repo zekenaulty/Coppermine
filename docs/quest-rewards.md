@@ -63,7 +63,7 @@ Two Easy surpluses are intentional (#432): the second-kiln parts include a chest
 
 ## Cards with no claimable reward
 
-These 159 cards guide or record progress. Some activities pay the player directly. For example, Ada sends four copper nuggets on the player's first personal Foldstone find.
+These 162 cards guide or record progress. Some activities pay the player directly. For example, Ada sends four copper nuggets on the player's first personal Foldstone find.
 
 - The Homestead: Break it down
 - The Homestead: Finer still
@@ -193,6 +193,9 @@ These 159 cards guide or record progress. Some activities pay the player directl
 - Beyond the Last Address: Fuel for a bearing
 - Beyond the Last Address: Beyond the first island
 - Beyond the Last Address: Leave a way to repeat it
+- The Village Works: Milling house
+- The Village Works: Pressing house
+- The Village Works: Mixing house
 - The Village Works: An invitation to build
 - The Village Works: The village noticeboard
 - The Village Works: Footpath lanterns

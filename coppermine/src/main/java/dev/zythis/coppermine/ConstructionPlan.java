@@ -17,7 +17,7 @@ public record ConstructionPlan(String title, List<Cell> cells) {
     public record Cell(BlockPos offset, char symbol, BlockState sample, Set<String> properties) {
         public boolean clearance() { return symbol == 'A' || sample.isAir(); }
         public boolean matches(Level level, BlockPos pos) {
-            if (symbol != 0) return VillageBlueprint.matches(level, new VillageBlueprint.Cell(pos, symbol));
+            if (symbol != 0) return VillageBlueprint.matches(level, pos, symbol, sample);
             return VillageSchematics.matches(level.getBlockState(pos), sample, properties);
         }
 
@@ -45,7 +45,7 @@ public record ConstructionPlan(String title, List<Cell> cells) {
         if (works != null) {
             // Public works' historic Anchor is the player's feet, one block above ground.
             return new ConstructionPlan(works.title, works.cells(BlockPos.ZERO.above(), Direction.SOUTH).stream()
-                .map(c -> new Cell(c.pos(), c.symbol(), VillageBlueprint.sample(c.symbol(), hot), Set.of())).toList());
+                .map(c -> new Cell(c.pos(), c.symbol(), c.sample(hot), Set.of())).toList());
         }
         var plan = legacy ? VillageSchematics.legacy(key) : VillageSchematics.get(key);
         if (plan == null) return null;
