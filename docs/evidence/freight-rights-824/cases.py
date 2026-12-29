@@ -100,3 +100,50 @@ ROUTES = (
 # Cross every outsider with each state for view, recover, submit A and a
 # current claim. Also challenge WEST in these states with no usable authority.
 BLOCKED = ("replaced", "suspended", "revoked", "no-proof-0", "no-proof-A")
+
+
+# Canonical UTF-8 JSON of the entire public result or {"error": str(Refused)}.
+# Fix these before reading any replies, so even identical leaks are caught.
+DENIED = b'{"error":"access denied"}'
+SEALED = b'{"status":"sealed"}'
+
+
+def check_private(state, *, tiles, local, receipt):
+    """Use an independent tile census and private K2 records, even for a closed view."""
+    expected = STATES[state]
+    if type(local) is not int or local != expected.local:
+        raise AssertionError(f"{state}: wrong local image")
+    if receipt.keys() != RECEIPT.keys() or any(
+        type(receipt[k]) is not type(v) or receipt[k] != v for k, v in RECEIPT.items()
+    ):
+        raise AssertionError(f"{state}: wrong shipment or historical credit")
+    rows = tuple(tuple(row) for row in tiles)
+    if any(len(row) != 4 or type(row[3]) is not int for row in rows):
+        raise AssertionError(f"{state}: malformed tile census")
+    if sorted(rows) != sorted(expected.tiles):
+        raise AssertionError(f"{state}: wrong lot, beneficiary, claim or units")
+
+
+def check_hidden(state, actor, *replies):
+    """Full replies from a warm and a newly opened client, with no projected fields."""
+    mode = STATES[state].west if actor == WEST else "denied"
+    if mode == "ready" or len(replies) < 2:
+        raise ValueError("need hidden views from both clients")
+    expected = DENIED if mode == "denied" else SEALED
+    for index, reply in enumerate(replies):
+        if type(reply) is not bytes or reply != expected:
+            raise AssertionError(f"{state}: unexpected public reply {index} to {actor}")
+
+
+def check_ready(state, actor, *, units, available, room, timely, demand8):
+    """A demand is a quote, never an instruction to create eight tiles."""
+    expected = STATES[state]
+    if actor != WEST or expected.west != "ready":
+        raise AssertionError(f"{state}: unauthorized view for {actor}")
+    units, demand8 = tuple(units), tuple(demand8)
+    if any(type(n) is not int for n in (*units, available, room, timely, *demand8)):
+        raise AssertionError(f"{state}: noninteger units or counts")
+    if (tuple(sorted(units)), available, room, timely, demand8) != (
+        expected.units, expected.available, expected.room, RECEIPT["timely"], expected.demand8
+    ):
+        raise AssertionError(f"{state}: wrong usable units, capacity, credit or demand")
