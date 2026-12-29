@@ -1,0 +1,15 @@
+{
+  "crossing": {
+    "pass":    {"receipts": [[5, 16], [20, 16], [25, 16]], "home": 16, "held": 0,  "spent": 4},
+    "wait":    {"receipts": [[5, 16], [25, 16]],           "home": 32, "held": 0,  "spent": 2},
+    "three":   {"receipts": [[5, 16], [20, 16]],           "home": 32, "held": 0,  "spent": 3},
+    "room24":  {"receipts": [[5, 16], [20, 8]],            "home": 40, "held": 0,  "spent": 3},
+    "recall":  {"receipts": [[5, 16]],                     "home": 32, "held": 16, "spent": 3}
+  },
+  "deadlines": {
+    "continuous": {"receipts": [[22, 16], [52, 16], [82, 16]], "at_deadlines": [16, 32, 48], "stone": 0, "bricks": 0,  "spent": 6, "shifts": 12},
+    "late":       {"receipts": [[90, 16], [90, 16], [90, 16]], "at_deadlines": [0, 0, 0],    "stone": 0, "bricks": 0,  "spent": 6, "shifts": 12},
+    "ten_shifts": {"receipts": [[22, 16], [52, 16]],           "at_deadlines": [16, 32, 32], "stone": 8, "bricks": 8,  "spent": 5, "shifts": 10},
+    "five_fees":  {"receipts": [[22, 16], [52, 16]],           "at_deadlines": [16, 32, 32], "stone": 0, "bricks": 16, "spent": 5, "shifts": 12}
+  }
+}
