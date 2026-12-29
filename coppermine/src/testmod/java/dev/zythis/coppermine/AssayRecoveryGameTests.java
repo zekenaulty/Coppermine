@@ -14,6 +14,7 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.npc.VillagerTrades;
+import net.minecraft.world.item.BucketItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
@@ -105,7 +106,25 @@ public final class AssayRecoveryGameTests {
                 level.setBlockAndUpdate(p.relative(side), Blocks.STONE.defaultBlockState());
         }
         for (int x : new int[]{-2, 2}) level.setBlockAndUpdate(center.offset(x, 0, 0), Blocks.STONE.defaultBlockState());
-        for (int x : new int[]{-1, 1}) level.setBlockAndUpdate(center.offset(x, 0, 0), Blocks.WATER.defaultBlockState());
+        var store = center.north(3);
+        var spring = center.south(3);
+        level.setBlockAndUpdate(store, Blocks.BARREL.defaultBlockState());
+        h.assertTrue(StartBuilder.stock(level, store.subtract(StartBuilder.BARREL), false), "missing homestead stock");
+        var chest = (BarrelBlockEntity) level.getBlockEntity(store);
+        for (int i = 0; i < chest.getContainerSize(); i++) {
+            if (chest.getItem(i).is(Items.BUCKET)) user.setItemInHand(InteractionHand.MAIN_HAND, chest.removeItem(i, 1));
+            if (chest.getItem(i).is(StartContent.SPRING_ITEM.get())) {
+                chest.removeItem(i, 1);
+                level.setBlockAndUpdate(spring, StartContent.SPRING.get().defaultBlockState());
+            }
+        }
+        for (int x : new int[]{-1, 1}) {
+            FanWorksGameTests.click(user, spring, Direction.UP, false);
+            h.assertTrue(user.getMainHandItem().is(Items.WATER_BUCKET)
+                && ((BucketItem) Items.WATER_BUCKET).emptyContents(user, level, center.offset(x, 0, 0), null),
+                "starter Spring failed to supply a trough end");
+            user.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Items.BUCKET));
+        }
         washer.tank().drain(1000, FluidAction.EXECUTE); // remove the benchmark's fixture water
         var drive = (CompactWaterMillEntity) level.getBlockEntity(shop.lot.local(0, 5, 6));
         h.assertTrue(drive.setSelectedRpm(16), "16 RPM unavailable");
@@ -219,7 +238,18 @@ public final class AssayRecoveryGameTests {
 
     @GameTest(template = "works_lot", batch = "wash_house", timeoutTicks = 1450)
     public static void mixedAssayAndFullRefineryAtEqualTime(GameTestHelper h) {
+        compare(h, false);
+    }
+
+    @GameTest(template = "works_lot", batch = "wash_house", timeoutTicks = 1450)
+    public static void mixedAssayWithTheOriginalFeedHopper(GameTestHelper h) {
+        compare(h, true);
+    }
+
+    private static void compare(GameTestHelper h, boolean hopper) {
         var shop = WorkshopBenchmarkGameTests.shop(h, WASH, "assay");
+        var upper = (BarrelBlockEntity) h.getLevel().getBlockEntity(shop.lot.local(1, 7, 6));
+        var feeder = (HopperBlockEntity) h.getLevel().getBlockEntity(shop.lot.local(1, 6, 6));
         var plant = AdvancedWorksGameTests.plant(h, new BlockPos(3, 2, 3), 256);
         plant.cobbleEnabled = plant.deepslateEnabled = plant.andesiteEnabled = false;
         plant.refiningEnabled = true;
@@ -232,8 +262,10 @@ public final class AssayRecoveryGameTests {
             int heat, ironAtPlant, copperAtPlant;
             void feed(String name, int count) {
                 var paid = new ItemStack(stock(name + "_fines_pile"), count);
-                h.assertTrue(table.depositDrawer(-1, paid.copy(), false).isEmpty()
-                    && shop.washer.itemPort(Direction.UP).insertItem(0, paid, false).isEmpty(), "rejected " + name);
+                h.assertTrue(table.depositDrawer(-1, paid.copy(), false).isEmpty(), "refinery rejected " + name);
+                if (hopper) upper.setItem(name.equals("iron") ? 0 : 1, paid);
+                else h.assertTrue(shop.washer.itemPort(Direction.UP).insertItem(0, paid, false).isEmpty(),
+                    "washer rejected " + name);
             }
             void observe() {
                 int iron = barrel.countItem(Items.IRON_INGOT), copper = barrel.countItem(Items.COPPER_INGOT);
@@ -267,7 +299,8 @@ public final class AssayRecoveryGameTests {
             run.feed("copper", 4);
         }).thenWaitUntil(run::observe).thenIdle(20).thenExecute(() -> {
             shop.ready();
-            h.assertTrue(shop.charge.isEmpty() && shop.collection.isEmpty() && shop.washer.workingStack().isEmpty()
+            h.assertTrue(upper.isEmpty() && feeder.isEmpty() && shop.charge.isEmpty() && shop.collection.isEmpty()
+                && shop.washer.workingStack().isEmpty()
                 && shop.washer.itemPort(Direction.DOWN).getStackInSlot(0).isEmpty()
                 && shop.washer.itemPort(Direction.UP).getStackInSlot(0).isEmpty() && plant.sourceCharges() == 0
                 && plant.kilnItems() == 0 && run.heat > 0, "unsettled charges");
@@ -282,8 +315,8 @@ public final class AssayRecoveryGameTests {
                     && lots(h, ingot, barrel.countItem(ingot), rank) == 1 && lots(h, ingot, table.countItem(ingot), rank) == 0,
                     "wrong Presswright saleable stock " + metal);
             }
-            LogUtils.getLogger().info("ASSAY_MIXED rpm=256 piles=3Fe+4Cu copper_tick={} solar32_drawer=6+8 t={} tower_at_drawer={}+{} "
-                + "barrel=9+12 t={} charcoal_ticks={} water_mB={} sale_lots=0/2", run.copperTick, run.plantDone, run.ironAtPlant,
+            LogUtils.getLogger().info("ASSAY_MIXED hopper={} rpm=256 piles=3Fe+4Cu copper_tick={} solar32_drawer=6+8 t={} tower_at_drawer={}+{} "
+                + "barrel=9+12 t={} charcoal_ticks={} water_mB={} sale_lots=0/2", hopper, run.copperTick, run.plantDone, run.ironAtPlant,
                 run.copperAtPlant, run.shopDone, run.heat, shop.washer.tank().getFluidAmount());
         }).thenSucceed();
     }
