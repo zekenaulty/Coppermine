@@ -146,8 +146,7 @@ final class ExpeditionPreview {
             data.put("Pave", compare(path, port, 4, true));
             data.put("Send", compare(path, port, 4, false));
             var job = table.coordinator().standing(order.id());
-            if (job != null && path.active() && builder != null && !builder.builder.active()
-                    && !builder.mobility.away() && !builder.isOverStressed() && courier != null && !port.active()
+            if (job != null && path.active() && builderReady() && courier != null && !port.active()
                     && data.getLong("AtPort") == 0 && (available == 0 || available >= NextBatch.SIZE)
                     && sample.isComponentsPatchEmpty() && table.hasModule(StationModule.COORDINATOR)) {
                 offer = new NextBatch(job.station(), job.orderId(), job.version(), table.protectedUnits(sample),
@@ -202,6 +201,17 @@ final class ExpeditionPreview {
         result.putLong("Path", plan.ready().getOrDefault(new ConstructionSupply.Order(path.site(), STONE_BRICKS), 0L));
         result.putLong("Port", plan.ready().getOrDefault(new ConstructionSupply.Order(port.site(), STONE_BRICKS), 0L));
         return result;
+    }
+
+    static boolean readyPath(ServerPlayer viewer, ProjectTableEntity table, NextBatch next) {
+        var check = new ExpeditionPreview(next.order());
+        var path = check.path(viewer, table, table.coordinator().crew(table), new CompoundTag());
+        return path.site() != null && path.active() && check.builderReady()
+                && next.builder().equals(check.builder.getBlockPos()) && next.path().equals(check.builder.buildOrder());
+    }
+
+    private boolean builderReady() {
+        return builder != null && !builder.builder.active() && !builder.mobility.away() && !builder.isOverStressed();
     }
 
     private Destination path(ServerPlayer viewer, ProjectTableEntity table, List<AbstractMechanicalGolemEntity> crew, CompoundTag data) {

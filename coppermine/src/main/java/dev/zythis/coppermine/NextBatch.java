@@ -62,17 +62,9 @@ record NextBatch(UUID station, long order, long version, int floor, Construction
         var job = table.coordinator().standing(order);
         if (job == null || !job.station().equals(station) || job.version() != version
                 || !table.hasModule(StationModule.COORDINATOR) || !assigned(owner.serverLevel())) return false;
-        var plot = Blueprints.active(VillageCommissions.ledger(owner));
-        if (!path.assignedTo(owner, table, plot) || !Blueprints.sameWorld(owner, plot)
-                || !VillageCommissions.mayBuild(owner) || !Blueprints.access(owner, builder)) return false;
-        var ground = Blueprints.ground(plot);
-        int need = 0;
-        for (var cell : Blueprints.cells(owner, plot)) {
-            var at = ground.offset(cell.offset());
-            if (!Blueprints.access(owner, at, true)) return false;
-            if (cell.symbol() == 'F' && owner.serverLevel().isEmptyBlock(at)) need++;
-        }
-        return need == SIZE;
+        // A fit callback can change a paver or brake the builder without touching either drawer.
+        // Recheck just the path here. Simulating the receiver again would re-enter that callback.
+        return Blueprints.access(owner, builder) && ExpeditionPreview.readyPath(owner, table, this);
     }
 
     /** Rebuild the same comparison from the loaded world. A failed offer never blocks construction. */

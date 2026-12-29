@@ -378,4 +378,23 @@ public final class BatchCustodyGameTests {
             p.check("three gaps", 68, 0, 0, 0, 1);
         });
     }
+
+    @GameTest(template = "works_lot", batch = BATCH)
+    public static void lostBuildingRightsDuringFinalFit(GameTestHelper h) {
+        run(h, p -> {
+            p.compete(() -> p.path.owner.setGameMode(net.minecraft.world.level.GameType.ADVENTURE));
+            h.assertFalse(p.path.owner.mayBuild(), "owner still has building rights");
+            p.check("lost rights", 68, 0, 0, 0, 0);
+        });
+    }
+
+    @GameTest(template = "works_lot", batch = BATCH)
+    public static void builderBrakeDuringFinalFit(GameTestHelper h) {
+        run(h, p -> {
+            p.compete(() -> p.crew.level.setBlockAndUpdate(p.crew.worker.getBlockPos().above(),
+                    Blocks.REDSTONE_BLOCK.defaultBlockState()));
+            h.assertTrue(p.crew.worker.isPausedByRedstone(), "builder not braked");
+            p.check("braked", 68, 0, 0, 0, 0);
+        });
+    }
 }

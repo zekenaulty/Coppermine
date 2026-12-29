@@ -314,6 +314,14 @@ public final class GolemMobility {
         return false;
     }
 
+    private boolean readyForOneTrip(ServerPlayer player, NextBatch next) {
+        return mine(player) && dock.workerId().equals(next.worker()) && !dock.isRemoved() && !dock.dispatchPaid()
+                && !dock.isPausedByRedstone() && !building() && !away() && !enabled && !villageAssigned()
+                && mode == Mode.DELIVER && ports.size() == 1 && mayDeliver(next.port())
+                && cargo.isEmpty() && fluid.isEmpty() && harvestCargo.isEmpty()
+                && ItemStack.isSameItemSameComponents(sample, NextBatch.bricks()) && charge() >= reserve(next.port().pos());
+    }
+
     /** Pay only after both live endpoints agree. No other trip, sample or user can supply this instruction. */
     boolean sendOnce(ServerPlayer player, ProjectTableEntity home, NextBatch next) {
         var port = next.port();
@@ -333,17 +341,12 @@ public final class GolemMobility {
         long target = store instanceof ProjectTableEntity other ? other.revision() : 0;
         var left = store instanceof ProjectTableEntity other ? other.depositDrawer(-1, offer.copy(), true)
                 : net.neoforged.neoforge.items.ItemHandlerHelper.insertItemStacked(handler, offer.copy(), true);
-        if (!left.isEmpty() || !permitted(home.getBlockPos()) || !next.stillNeeded(player, home) || !mayDeliver(port)
-                || !Blueprints.access(player, home.getBlockPos()) || !Blueprints.access(player, pos)
-                || !Blueprints.access(player, dock.getBlockPos()) || !home.canOpen(player)
-                || !next.assigned(level) || !mine(player) || !dock.workerId().equals(next.worker())
-                || dock.isRemoved() || dock.dispatchPaid() || dock.isPausedByRedstone() || building()
-                || away() || enabled || villageAssigned() || mode != Mode.DELIVER || !cargo.isEmpty()
-                || !fluid.isEmpty() || !harvestCargo.isEmpty() || !ItemStack.isSameItemSameComponents(sample, offer)
-                || ports.size() != 1 || !port.current(level) || level.getBlockEntity(pos) != store
-                || store instanceof ProjectTableEntity other && (other.revision() != target || other.getSlotsForFace(port.face()).length == 0)
-                || NextBatch.plainCount(store) != 0 || charge() < reserve(pos) || table() != home
-                || home.protectedUnits(offer) != next.floor() || source != home.revision()) return false;
+        if (!left.isEmpty() || !next.stillNeeded(player, home) || !readyForOneTrip(player, next)) return false;
+        if (!permitted(home.getBlockPos()) || !Blueprints.access(player, home.getBlockPos())
+                || !Blueprints.access(player, pos) || !Blueprints.access(player, dock.getBlockPos())
+                || !home.canOpen(player) || table() != home || home.protectedUnits(offer) != next.floor()) return false;
+        if (!port.current(level) || level.getBlockEntity(pos) != store || NextBatch.plainCount(store) != 0
+                || store instanceof ProjectTableEntity other && other.getSlotsForFace(port.face()).length == 0) return false;
         for (int slot = ProjectTableEntity.GRID; slot < home.getContainerSize(); slot++) {
             if (!ItemStack.matches(offer, home.withdrawAutomated(slot, NextBatch.SIZE, true))) continue;
             if (home.revision() != source || !port.current(level) || level.getBlockEntity(pos) != store
