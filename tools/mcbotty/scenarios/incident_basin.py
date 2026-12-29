@@ -30,7 +30,7 @@ MARK = "key.coppermine.mark_incident"
 STOCK = {QUARTZ: 6, SEAL: 1, "minecraft:clay_ball": 3}
 SINGLE = "coppermine:industry/ceramic_seal"
 # Initial load, filter, expected result including leftovers, expected selection, existing server coverage.
-# The uneven case has a legal competing conversion. Its GameTest only requires conservation.
+# The uneven GameTest checks conservation and requires one quartz with one dust left in both load orders (#648).
 CASES = {
     "exact": ({CHIPS: 2, DUST: 1}, None, {SEAL: 1}, SINGLE,
               "aCrankedPressMakesOneSealFromTwoChipsAndOneClayDustInEitherOrder"),
