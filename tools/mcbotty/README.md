@@ -143,6 +143,7 @@ Read the selected file's opening instructions for arguments and initial state. T
 
 ### Other scenarios
 
+- `scenarios/mobile_builder.py` (#807) uses a fresh flat server, seed 807, Normal industry, and one English Survival client Ridge807 at 1280×720, GUI 2. It surveys and prints a 110-block cabin, fits the cell and rotor, freezes the paid worker, seals the route, then observes construction and checks all 343 cells. See [the fixed camera run](../../docs/evidence/mobile-builder-807/).
 - `scenarios/construction_golem.py` (#781) starts with a fresh marked flat server, seed 781, Normal industry, and the English Survival client Mason781 at 1280×720 and GUI 2. Use `--phase build` to accept the footpath, anchor, assign a single Artisan and withdraw spare coal before shutdown. Restart the server with the same jar and use `--phase resume`. Check the missing fuel frame, 40 site cells, three batches and a single inspection reward. Run `--phase personal` in the same world to print the unlocked design, check cancellation at a chest and test a separate team's FTB claim. This uses staged stock and a creative motor. It does not test resource acquisition.
 
 - [scenarios/refinery_hall.py](scenarios/refinery_hall.py) (#673) measures one and four compact refineries on a 64 RPM shaft. Use a fresh disposable flat world with seed 673 and a Normal Survival client. Measures staged work and conduit supply separately.

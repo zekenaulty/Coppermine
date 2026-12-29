@@ -238,4 +238,69 @@ public final class MobileConstructionGameTests {
             s.finish();
         });
     }
+
+    @GameTest(template = "works_lot", batch = BATCH, timeoutTicks = 550)
+    public static void sealedRouteReturnsTheLoadUntilTheExitOpens(GameTestHelper h) {
+        var s = setup(h, "Glazier", 1, 0,0,0,0);
+        s.dock.builder.fit(s.owner, new ItemStack(CompanionContent.ROTOR.get()));
+        var center = s.dock.getBlockPos();
+        var level = h.getLevel();
+        for (var p : BlockPos.betweenClosed(center.offset(-2,0,-2), center.offset(2,3,2))) {
+            if (Math.abs(p.getX() - center.getX()) == 2 || Math.abs(p.getZ() - center.getZ()) == 2
+                    || p.getY() == center.getY() + 3) level.setBlockAndUpdate(p, Blocks.GLASS.defaultBlockState());
+        }
+        h.startSequence().thenWaitUntil(() -> h.assertTrue(s.dock.status().contains("No route") && !s.body().isNoAi()
+                && s.empty(s.at) && s.dock.builder.load().getCount() == 1 && s.stock() == 0,
+                "no physical blockage · " + s.info()))
+            .thenIdle(55).thenExecute(() -> {
+                h.assertTrue(s.empty(s.at) && s.bodies().isEmpty() && s.stock() == 1 && s.dock.builder.load().isEmpty(),
+                        "edited through glass or lost shipment · " + s.info());
+                level.removeBlock(center.east(2), false);
+            }).thenWaitUntil(() -> h.assertTrue(level.getBlockState(s.at).is(Blocks.STONE_BRICKS)
+                    && s.stock() == 0 && s.dock.builder.load().isEmpty() && s.bodies().isEmpty()
+                    && !s.dock.hasPersonalOrder() && s.dock.batches() == 0, "exit reopened · " + s.info()))
+            .thenExecute(s::finish);
+    }
+
+    @GameTest(template = "works_lot", batch = BATCH, timeoutTicks = 1850)
+    public static void mobileFootpathFinishesSupportsAndPaysOneInspection(GameTestHelper h) {
+        var level = h.getLevel();
+        for (var p : BlockPos.betweenClosed(new BlockPos(1, 2, 1), new BlockPos(20, 2, 16)))
+            h.setBlock(p, Blocks.STONE);
+        var village = VillageBoardGameTests.village(h, "RidgeMason", new BlockPos(14, 3, 10));
+        var at = village.floor();
+        level.setBlockAndUpdate(at.north(), Blocks.STONE.defaultBlockState());
+        VillageBoardGameTests.resident(level, at.north().above(), net.minecraft.world.entity.npc.VillagerProfession.FARMER);
+        var owner = village.player();
+        CommissionRewardGameTests.login(owner);
+        level.addNewPlayer(owner);
+        var table = WorkshopPlanningGameTests.table(h, BENCH);
+        var dock = ArtisanGolemGameTests.artisan(h, table, Direction.NORTH);
+        var s = new Site(h, owner, at, table, dock);
+        var data = VillageCommissions.ledger(owner);
+        var cell = new ItemStack(EquipmentContent.CELL.get());
+        DriveBattery.receive(cell, 24000);
+        dock.mobility.fittings.setStackInSlot(0, cell);
+        dock.builder.fit(owner, new ItemStack(CompanionContent.ROTOR.get()));
+        put(table, "minecraft:stone_bricks", 15);
+        put(table, "minecraft:oak_fence", 4);
+        put(table, "minecraft:lantern", 4);
+        h.startSequence().thenIdle(4).thenExecute(() -> {
+            h.assertTrue(VillageBoard.accept(owner, village.board(), "walk") && VillageBoard.start(owner) == 1, "commission");
+            owner.setPos(at.getX() + 2.5, at.getY() + 1, at.getZ() - 1.5);
+            dock.assignConstruction(owner);
+        }).thenWaitUntil(() -> h.assertTrue(s.body().tripTicks() > 2, s.info()))
+        .thenWaitUntil(() -> h.assertTrue(Blueprints.active(data).getBoolean("Consumed") && !dock.mobility.away(),
+                "unfinished commission · " + s.info())).thenExecute(() -> {
+            h.assertTrue(s.stock() == 0 && s.bodies().isEmpty() && dock.builder.load().isEmpty()
+                    && table.physicalSupply(new ItemStack(Items.LANTERN)) == 0
+                    && table.physicalSupply(new ItemStack(Items.OAK_FENCE)) == 0
+                    && BuilderSkill.marks(owner) == 0 && owner.totalExperience == 0, "wrong debit or manual reward");
+            for (int i = 0; i < 2; i++) level.getServer().getCommands().performPrefixedCommand(
+                    owner.createCommandSourceStack(), "coppermine village inspect");
+            h.assertTrue(!data.contains(VillageCommissions.PROJECT) && owner.totalExperience == 384
+                    && data.getCompound(Blueprints.LEARNED).getBoolean("walk"), "inspection · " + owner.totalExperience);
+            s.finish();
+        });
+    }
 }
