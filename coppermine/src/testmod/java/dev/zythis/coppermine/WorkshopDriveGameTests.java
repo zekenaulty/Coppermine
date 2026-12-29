@@ -10,6 +10,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.phys.Vec3;
@@ -22,7 +23,24 @@ import net.neoforged.neoforge.items.ItemHandlerHelper;
 @GameTestHolder("coppermine")
 @PrefixGameTestTemplate(false)
 public final class WorkshopDriveGameTests {
-    private record Shop(WorkshopLot lot, KineticBlockEntity machine) {}
+    private record Shop(WorkshopLot lot, KineticBlockEntity machine, CompoundTag ticket) {
+        void start(GameTestHelper h, VillageBlueprint family) {
+            var level = h.getLevel();
+            var plan = WorkshopPlan.of(family, 2, "water");
+            var error = WorkshopTrial.check(level, lot, plan, true);
+            h.assertTrue(error.isEmpty(), family + " cannot test " + error);
+            WorkshopTrial.arm(level, lot, plan, ticket);
+            var receipt = plan.proofs().getFirst();
+            WorkshopTrial.produced(level.getBlockEntity(receipt.at(lot)), receipt.activity(), Items.FLINT);
+            h.assertFalse(WorkshopTrial.remaining(level, lot, plan, ticket).isEmpty(), "unrelated recipe counted");
+        }
+
+        void verify(GameTestHelper h, VillageBlueprint family) {
+            var plan = WorkshopPlan.of(family, 2, "water");
+            var wait = WorkshopTrial.remaining(h.getLevel(), lot, plan, ticket);
+            h.assertTrue(wait.isEmpty(), family + " missing sample " + wait);
+        }
+    }
 
     private static Shop build(GameTestHelper h, VillageBlueprint family, int x, int z, Direction facing) {
         var level = h.getLevel();
@@ -43,7 +61,7 @@ public final class WorkshopDriveGameTests {
         // Only supply the bucket. The wheel has to turn on its own current.
         for (var cell : cells) if (cell.symbol() == 'U')
             level.setBlockAndUpdate(lot.ground().offset(cell.offset()), cell.sample());
-        return new Shop(lot, machine);
+        return new Shop(lot, machine, new CompoundTag());
     }
 
     private static List<Shop> fourShops(GameTestHelper h, VillageBlueprint family) {
@@ -78,11 +96,13 @@ public final class WorkshopDriveGameTests {
         h.startSequence().thenWaitUntil(() -> running(h, shops, family, 8, 64))
             .thenExecute(() -> {
                 for (var shop : shops) {
+                    shop.start(h, family);
                     var depot = (DepotBlockEntity) h.getLevel().getBlockEntity(shop.lot().local(1, 1, 2));
                     depot.setHeldItem(new ItemStack(Items.COPPER_INGOT));
                 }
             }).thenWaitUntil(() -> {
                 for (var shop : shops) {
+                    shop.verify(h, family);
                     var depot = (DepotBlockEntity) h.getLevel().getBlockEntity(shop.lot().local(1, 1, 2));
                     var result = depot.getHeldItem();
                     h.assertTrue(result.is(CopperlineGameTests.sheet()) && result.getCount() == 1,
@@ -98,6 +118,7 @@ public final class WorkshopDriveGameTests {
         h.startSequence().thenWaitUntil(() -> running(h, shops, family, 32, 128))
             .thenExecute(() -> {
                 for (var shop : shops) {
+                    shop.start(h, family);
                     var basin = (BasinBlockEntity) h.getLevel().getBlockEntity(shop.lot().local(1, 1, 2));
                     for (var item : List.of(Items.SAND, Items.GRAVEL, Items.CLAY_BALL))
                         h.assertTrue(ItemHandlerHelper.insertItemStacked(basin.getInputInventory(), new ItemStack(item), false)
@@ -105,6 +126,7 @@ public final class WorkshopDriveGameTests {
                 }
             }).thenWaitUntil(() -> {
                 for (var shop : shops) {
+                    shop.verify(h, family);
                     var basin = (BasinBlockEntity) h.getLevel().getBlockEntity(shop.lot().local(1, 1, 2));
                     h.assertTrue(OreAssayMachineGameTests.count(basin.getOutputInventory(), Items.DIRT) == 2,
                         "waiting for two dirt facing " + shop.lot().forward());
@@ -119,6 +141,7 @@ public final class WorkshopDriveGameTests {
         h.startSequence().thenWaitUntil(() -> running(h, shops, family, 8, 32))
             .thenExecute(() -> {
                 for (var shop : shops) {
+                    shop.start(h, family);
                     var saw = (SawBlockEntity) shop.machine();
                     h.assertTrue(saw.getItemMovementVec().dot(Vec3.atLowerCornerOf(shop.lot().forward().getNormal())) > 0,
                         "saw ejects toward the entrance facing " + shop.lot().forward());
@@ -128,6 +151,7 @@ public final class WorkshopDriveGameTests {
                 }
             }).thenWaitUntil(() -> {
                 for (var shop : shops) {
+                    shop.verify(h, family);
                     var depot = (DepotBlockEntity) h.getLevel().getBlockEntity(shop.lot().local(1, 1, 3));
                     var result = depot.getHeldItem();
                     h.assertTrue(result.is(Items.STRIPPED_OAK_LOG) && result.getCount() == 1

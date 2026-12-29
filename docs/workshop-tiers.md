@@ -12,6 +12,8 @@ Keep the first machine and build around it. Every workshop starts with a hand cr
 | Wash house | Encased Fan | Rear wheel | Washed Iron Grain | Wash tower with Hydraulic Washing Chamber | Assay works with kiln below |
 | Blast house | Encased Fan | Rear wheel | Glass | Kiln house with Integrated Kiln | Smeltery with washer above |
 
+[See all seven finished designs on one street](evidence/784-workshop-tiers/README.md), including what happened when the mixer lost its shaft.
+
 ## Start at the door
 
 Complete a [Village Works starter](village-works.md#the-first-three-workshops) and claim its inspection, or finish a personal copy. Try the [sample batch](#iii--ship-a-batch) by hand. Put the ingredients on the Depot for a press or fan, into the Basin for a mixer, or on top of the Millstone or saw. Stand clear of the blade. Hold use on the crank until the batch finishes. The saw sends its log to the back.
@@ -72,7 +74,7 @@ The other five drives run at 8 RPM. Check that a cut log travels to the rear Dep
 
 ## III · Ship a batch
 
-Keep the flat roof under the new lit gable. The supply list counts the illustrated design. Hover over a square to see **Also fits** for local materials. For example, oak can replace the spruce posts and dark oak planks. Use glowstone in place of shroomlights, polished andesite and stone bricks for the prismarine roof, and ordinary fired bricks for red nether bricks or waxed cut copper. The plan accepts either material at each marked spot. Machinery, blades, dams and guards have their own requirements.
+Keep the flat roof under the new lit gable. Run two rows of bottom stairs up each slope, rising toward the ridge. Fit the two copper grilles in the street face with lights immediately behind them. Solid blocks also work in place of the stair courses. The supply list counts the illustrated design. Hover over a square to see **Also fits** for local materials. For example, oak can replace the spruce posts and dark oak planks. Use glowstone in place of shroomlights, polished andesite and stone bricks for the prismarine roof, and ordinary fired bricks for red nether bricks or waxed cut copper. The plan accepts either material at each marked spot. Machinery, blades, dams and guards have their own requirements.
 
 Fit two horizontal [Precision Funnels](precision-extraction.md) and two separate barrels. The narrow nozzles point in the direction of travel.
 
@@ -82,7 +84,7 @@ Fit two horizontal [Precision Funnels](precision-extraction.md) and two separate
 | Saw | Front to back at right 1, height 1. Supply at depth 0 → funnel → saw → rear Depot → funnel → collection at depth 5. |
 | Press, mixer, wash, blast | Back to front at right 1, height 1. Supply at depth 4 → funnel → Depot or Basin → funnel → collection at depth 0. |
 
-Open the output funnel with an empty hand. Drag **only the finished item** from JEI into a ghost slot. An empty filter can pull raw materials out early. Use **First match**, one item per turn and **Always** on both funnels. Leave the inlet filter empty. Clear old stock, including any seeds in the Millstone. Choose **Test** before putting ingredients in the **supply barrel only**.
+Open the output funnel with an empty hand. Drag **only the finished item** from JEI into a ghost slot. An empty filter can pull raw materials out early. Use **First match**, one item per turn and **Always** on both funnels. Leave the inlet filter empty. Clear old stock before enclosing the Depot. Collect any seeds in the Millstone. If you have already fitted the funnels, empty the supply barrel, temporarily filter the outlet to the stranded item, and restore the product filter after collection. Choose **Test** before putting ingredients in the **supply barrel only**.
 
 | Workshop | One trial batch | Output filter | Expected delivery |
 | --- | --- | --- | --- |

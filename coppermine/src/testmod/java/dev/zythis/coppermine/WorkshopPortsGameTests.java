@@ -123,6 +123,16 @@ public final class WorkshopPortsGameTests {
                     h.assertTrue(VillageSchematics.completed(level.getBlockEntity(proof.at(lot)), proof.activity()) > 0,
                         family + " missing " + proof.activity() + " receipt at " + proof.at(lot));
                 h.assertTrue(plan.ready(level, lot), "operation altered the automatic layout");
+                var eave = lot.local(-1, 5, 0);
+                var stair = level.getBlockState(eave);
+                var pitch = net.minecraft.world.level.block.StairBlock.FACING;
+                h.assertTrue(stair.getValue(pitch) == facing.getClockWise(), "roof rises away from the ridge");
+                level.setBlockAndUpdate(eave, stair.setValue(pitch, facing.getCounterClockWise()));
+                h.assertFalse(plan.ready(level, lot), "reversed stair accepted");
+                var edge = cells.stream().filter(cell -> lot.ground().offset(cell.offset()).equals(eave)).findFirst().orElseThrow();
+                level.setBlockAndUpdate(eave, edge.alternatives().getFirst().defaultBlockState());
+                level.setBlockAndUpdate(lot.local(0, 5, 1), Blocks.GLOWSTONE.defaultBlockState());
+                h.assertTrue(plan.ready(level, lot), "solid roof or local light refused");
                 if (family == VillageBlueprint.BLAST_HOUSE) {
                     h.assertTrue(WorkshopFanDrive.safe(level, lot, family), "unprotected exhaust after delivery");
                     for (var pos : BlockPos.betweenClosed(lot.local(-2, 0, 0), lot.local(6, 8, 8))) {

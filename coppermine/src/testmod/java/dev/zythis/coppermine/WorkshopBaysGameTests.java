@@ -13,6 +13,8 @@ import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.tags.BlockTags;
+import net.minecraft.tags.FluidTags;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.entity.BarrelBlockEntity;
@@ -77,7 +79,17 @@ public final class WorkshopBaysGameTests {
             h.assertTrue(issue.isEmpty(), family + " tier " + plan.stage() + " · " + issue);
         }
 
+        void checkEnclosure() {
+            if (family != VillageBlueprint.BLAST_HOUSE) return;
+            for (var at : BlockPos.betweenClosed(lot.local(-2, 0, 0), lot.local(6, 8, 8))) {
+                if (h.getLevel().getFluidState(at).is(FluidTags.LAVA)
+                        || h.getLevel().getBlockState(at).is(BlockTags.FIRE))
+                    h.fail("exposed heat in tier " + plan.stage() + " at " + at);
+            }
+        }
+
         void arm() {
+            checkEnclosure();
             if (at(1, 3, 6) instanceof IntegratedKilnEntity kiln) {
                 kiln.configure(MachineItemSides.Face.TOP, MachineItemSides.Mode.DISABLED);
                 h.assertTrue(WorkshopTrial.check(h.getLevel(), lot, plan, true).contains("kiln intake"),
@@ -216,6 +228,7 @@ public final class WorkshopBaysGameTests {
                 ((HopperBlockEntity) bay.at(1, 4, 6)).setItem(0, new ItemStack(grain));
             }
         }, () -> {
+            bay.checkEnclosure();
             h.assertTrue(WorkshopFanDrive.safe(h.getLevel(), bay.lot, family), "starter fan lost its guarded current");
             if (washFirst) {
                 var washer = (HydraulicWashingChamberEntity) bay.at(1, 5, 6);
@@ -229,6 +242,7 @@ public final class WorkshopBaysGameTests {
             if (washFirst) fuel(bay);
             wash(bay);
         }, () -> {
+            bay.checkEnclosure();
             h.assertTrue(WorkshopFanDrive.safe(h.getLevel(), bay.lot, family), "extension defeated the starter guards");
             var barrel = (BarrelBlockEntity) bay.at(1, 1, 6);
             h.assertTrue(barrel.countItem(Items.IRON_NUGGET) == (washFirst ? 4 : 3), "missing washed and fired metal");
