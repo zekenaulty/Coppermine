@@ -30,14 +30,15 @@ public final class BatchCustodyGameTests {
     private static final String BATCH = "batch_custody";
 
     // Keep the actual sided capability, capacity calculation and insertion. Run one other
-    // operation just after the first successful fit check, before payment at the sender.
+    // operation just after the last successful fit check, before payment at the sender.
     private static final class Receiver extends ProjectTableEntity {
         Runnable afterFit;
+        int checksLeft;
         Receiver(BlockPos pos) { super(pos, ProjectTableContent.BLOCK.get().defaultBlockState()); }
 
         @Override public ItemStack depositDrawer(int slot, ItemStack stack, boolean simulate) {
             var left = super.depositDrawer(slot, stack, simulate);
-            if (simulate && afterFit != null && left.isEmpty() && stack.is(STONE_BRICKS)) {
+            if (simulate && afterFit != null && left.isEmpty() && stack.is(STONE_BRICKS) && --checksLeft == 0) {
                 var action = afterFit;
                 afterFit = null;
                 action.run();
@@ -83,22 +84,37 @@ public final class BatchCustodyGameTests {
             level.setBlockEntity(port);
         }
 
-        void ready() {
+        CoordinatorMenu menu;
+
+        void ready(boolean funded) {
             h.assertTrue(route.register(path.owner, port.getBlockPos(), Direction.WEST), "link receiver");
-            route.configure(path.owner);
-            crew.put(plain, 4);
+            if (funded) crew.put(plain, 4);
             var player = path.owner;
             player.setPos(Vec3.atBottomCenterOf(home.getBlockPos().north(2)));
-            var menu = new CoordinatorMenu(8, player.getInventory(), home.getBlockPos(), home);
+            menu = new CoordinatorMenu(8, player.getInventory(), home.getBlockPos(), home);
             player.containerMenu = menu;
             h.assertTrue(menu.clickMenuButton(player, CoordinatorMenu.TRIP), "open Trip");
             menu.broadcastChanges();
             var view = menu.snapshot.getCompound("Trip");
-            h.assertTrue(view.getLong("Order") == order && view.getLong("Free") == 4
-                    && view.getBoolean("Sending") && view.getBoolean("Paving")
+            h.assertTrue(view.getLong("Order") == order && view.getLong("Free") == (funded ? 4 : 0)
+                    && view.getLong("Choice") != 0 && !view.getBoolean("Sending") && view.getBoolean("Paving")
                     && view.getCompound("Send").getLong("Port") == 4
                     && view.getCompound("Pave").getLong("Path") == 4, "competing jobs " + view);
-            check("ready", 68, 0, 0, 0, 0);
+            check("ready", funded ? 68 : 64, 0, 0, 0, 0);
+        }
+
+        void choose(boolean undo) {
+            var view = menu.snapshot.getCompound("Trip");
+            long receipt = view.getLong("Choice");
+            h.assertTrue(receipt != 0 && view.getBoolean("PreferPort") == undo, "missing choice " + view);
+            var action = undo ? CoordinatorMenu.Action.UNDO_SEND : CoordinatorMenu.Action.SEND_ONCE;
+            menu.apply(path.owner, new CoordinatorMenu.Edit(menu.containerId, action, receipt, ItemStack.EMPTY, null, false, 0));
+            h.assertTrue(!route.enabled(), "one click enabled repeat delivery");
+        }
+
+        void released() {
+            h.assertTrue(home.coordinator().preference() == null && !route.away() && !route.sendingOnce()
+                    && !route.enabled() && route.charge() == 24000, "outstanding preference, charge or trip");
         }
 
         void check(String step, int stock, int other, int cargo, int delivered, int placed) {
@@ -126,9 +142,13 @@ public final class BatchCustodyGameTests {
         }
 
         void compete(Runnable action) {
+            // An immediate click checks the menu again, reconstructs the offer at pickup,
+            // then simulates the four at the live receiver before paying.
+            port.checksLeft = 3;
             port.afterFit = action;
-            route.tick();
+            choose(false);
             h.assertTrue(port.afterFit == null, "missed the simulated insertion");
+            released();
         }
 
         ItemStack request(int count) {
@@ -142,10 +162,14 @@ public final class BatchCustodyGameTests {
     }
 
     private static void run(GameTestHelper h, Consumer<Pair> test) {
+        run(h, true, test);
+    }
+
+    private static void run(GameTestHelper h, boolean funded, Consumer<Pair> test) {
         var pair = new Pair(h);
         h.runAtTickTime(35, () -> {
             try {
-                pair.ready();
+                pair.ready(funded);
                 test.accept(pair);
             } finally {
                 pair.crew.level.removePlayerImmediately(pair.path.owner, Entity.RemovalReason.DISCARDED);
@@ -164,14 +188,18 @@ public final class BatchCustodyGameTests {
                 }
             });
             p.check("stale fit", 64, 0, 0, 0, 4);
-            h.assertTrue(!p.route.away() && p.route.charge() == 24000, "spent drive after losing the batch");
         });
     }
 
     @GameTest(template = "works_lot", batch = BATCH)
-    public static void releaseDuringFitCostsNothing(GameTestHelper h) {
-        run(h, p -> {
-            p.compete(() -> p.route.configure(p.path.owner));
+    public static void releaseBeforePickupCostsNothing(GameTestHelper h) {
+        run(h, false, p -> {
+            p.choose(false);
+            p.check("unpaid", 64, 0, 0, 0, 0);
+            h.assertTrue(p.home.coordinator().preference() != null, "choice lost");
+            p.crew.put(p.plain, 4);
+            p.choose(true);
+            p.released();
             p.check("released", 68, 0, 0, 0, 0);
             h.assertTrue(!p.route.enabled() && !p.route.away(), "released route paid");
             for (int i = 0; i < 4; i++) p.pave();
@@ -227,9 +255,10 @@ public final class BatchCustodyGameTests {
             }
             h.assertTrue(seen[0] == 1, "missing or repeated placement veto");
             p.check("placement refunded", 68, 0, 0, 0, 0);
-            p.route.tick();
+            p.choose(false);
             p.check("courier paid", 64, 0, 4, 0, 0);
-            h.assertTrue(p.route.phase() == GolemMobility.Phase.OUTBOUND && p.request(1).isEmpty(),
+            h.assertTrue(p.route.phase() == GolemMobility.Phase.OUTBOUND && p.route.sendingOnce()
+                    && p.home.coordinator().preference() == null && p.request(1).isEmpty(),
                     "cargo was spendable a second time");
         });
     }
@@ -248,14 +277,62 @@ public final class BatchCustodyGameTests {
             };
             NeoForge.EVENT_BUS.addListener(EventPriority.HIGHEST, veto);
             try {
-                p.route.tick();
+                p.choose(false);
             } finally {
                 NeoForge.EVENT_BUS.unregister(veto);
             }
+            p.released();
             h.assertTrue(seen[0] == 1 && !p.route.away(), "missing veto or departed");
             p.check("departure refunded", 68, 0, 0, 0, 0);
             for (int i = 0; i < 4; i++) p.pave();
             p.check("after refund", 64, 0, 0, 0, 4);
+        });
+    }
+
+    @GameTest(template = "works_lot", batch = BATCH)
+    public static void helpDuringFitClosesReceiverDemandBeforePayment(GameTestHelper h) {
+        run(h, p -> {
+            p.compete(() -> {
+                h.assertTrue(p.port.depositDrawer(-1, p.plain.copyWithCount(4), false).isEmpty(), "other shipment");
+                p.check("help arrived", 68, 0, 0, 4, 0);
+            });
+            p.check("already served", 68, 0, 0, 4, 0);
+            for (int i = 0; i < 4; i++) p.pave();
+            p.check("after help", 64, 0, 0, 4, 4);
+        });
+    }
+
+    @GameTest(template = "works_lot", batch = BATCH)
+    public static void preferenceDoesNotHoldASecondPayment(GameTestHelper h) {
+        run(h, false, p -> {
+            p.choose(false);
+            p.crew.put(p.plain, 4);
+            var sold = p.request(4);
+            h.assertTrue(ItemStack.matches(sold, p.plain.copyWithCount(4)), "speculative reservation");
+            p.path.owner.getInventory().add(sold);
+            p.crew.worker.buildOrder().advance(p.path.owner, p.crew.worker, p.home);
+            p.check("other job paid", 64, 0, 0, 0, 0);
+            h.assertTrue(p.home.coordinator().preference() != null, "empty turn spent choice");
+            p.crew.put(p.plain, 4);
+            p.crew.worker.buildOrder().advance(p.path.owner, p.crew.worker, p.home);
+            p.check("paid once", 64, 0, 4, 0, 0);
+            h.assertTrue(p.route.sendingOnce() && !p.route.enabled() && p.request(4).isEmpty()
+                    && p.home.coordinator().preference() == null, "second claim on cargo");
+            p.route.recall();
+            p.check("recall is not a refund", 64, 0, 4, 0, 0);
+            h.assertTrue(p.route.phase() == GolemMobility.Phase.RETURNING && p.request(1).isEmpty(), "early refund");
+            p.crew.put(p.plain, 4);
+            for (int i = 0; i < 4; i++) p.pave();
+            p.check("following load", 64, 0, 4, 0, 4);
+            h.assertTrue(p.path.owner.getInventory().countItem(STONE_BRICKS) == 4, "other receipt missing");
+        });
+    }
+
+    @GameTest(template = "works_lot", batch = BATCH)
+    public static void pausedOrderDuringFit(GameTestHelper h) {
+        run(h, p -> {
+            p.compete(() -> h.assertTrue(p.home.coordinator().pause(p.order, true), "pause"));
+            p.check("paused", 68, 0, 0, 0, 0);
         });
     }
 }
