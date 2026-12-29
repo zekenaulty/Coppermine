@@ -70,12 +70,13 @@ public class WorldStartGameTests {
         h.succeed();
     }
 
-    /** A start is about 25 blocks across: build it high above the test grid, in its own batch. */
+    /** Base position above the test grid for the shared world_starts batch. */
     static BlockPos high(GameTestHelper h,int dx){return h.absolutePos(new BlockPos(4,2,4)).offset(dx,90,0);}
 
     @GameTest(template="test_room",batch="world_starts",timeoutTicks=400)
     public static void theSkyStartIsStockedFireproofAndReadyToMine(GameTestHelper h){
-        var l=h.getLevel();var o=high(h,0);
+        // Four 13-block columns almost cancel Stone Start's +60 X offset. Keep Sky above its 31-wide fill.
+        var l=h.getLevel();var o=high(h,0).above(64);
         var spawn=WorldStarts.build(l,o,WorldStarts.Kind.SKY);
         var spot=o.offset(StartBuilder.GEN_SPOT);
         var forgeTrace=new SkyForgeTrace(l,spot,h.getTick());

@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "id": "fence-delayed-consumer",
+  "scope": "coppermine",
+  "kind": "practice",
+  "status": "accepted",
+  "recorded_on": "2026-12-29",
+  "title": "Exclude late execution before reusing a consumer claim",
+  "trigger": "Lost consumer reply, freight rollback, conditional cancellation, reused units, independent effect",
+  "guidance": "Count the actual consumer effect independently of the reply. Try the delayed original callback on both sides of cancellation, including before a competing request. Zero effects can describe either a pending attempt or a terminal refusal. Require a committed cancellation that excludes that callback before reusing the units. Check exact unit identities and beneficiary as well as totals. If the outcome can be written separately from the effect, test the two indistinguishable interruption states and keep both sealed.",
+  "evidence": [
+    {
+      "kind": "offline_test",
+      "reference": "docs/evidence/consumer-cuts-824/probe_trial.py",
+      "revision": "3c443835",
+      "note": "Before the cancellation commit the delayed grant succeeded. After commit it failed, with identical local files and zero initial effects."
+    },
+    {
+      "kind": "offline_test",
+      "reference": "scripts/k3/replay.py",
+      "revision": "f46fa01b",
+      "note": "A split placement left the same local files and visible outcome with zero or twelve tiles."
+    }
+  ],
+  "recheck": "Repeat across changes to activation, identity, access or rollback domains. K3 models one transactional consumer only. Verify the actual sink and every access path separately before drawing any physical conclusion.",
+  "tags": ["freight", "consumer", "cancellation", "rollback", "receipt"]
+}

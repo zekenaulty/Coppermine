@@ -37,6 +37,13 @@ jobs:
           python -I -B -m unittest discover -s docs/evidence/freight-recovery-819 -v
           python -B -m unittest discover -s docs/evidence/freight-recovery-819 -p vault_probe.py -v
           python -I -B -m unittest discover -s docs/evidence/freight-rights-819 -v
+      - name: Check K3 consumer effects across freight rollback
+        run: |
+          python -B -m unittest discover -s scripts/k3 -p '*_test.py' -v
+          python -B -m unittest discover -s docs/evidence/consumer-cuts-824 -v
+          python -B -m unittest discover -s docs/evidence/consumer-cuts-824 -p probe_trial.py -v
+          python -I -B -m unittest discover -s docs/evidence/freight-rights-824 -v
+          python -B -m unittest discover -s docs/evidence/freight-rights-824 -p trial_probe.py -v
       - name: Check industrial recipes, mesh data, shop pricing and quest integration
         run: |
           python scripts/profile_costs.py --check

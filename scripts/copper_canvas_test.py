@@ -3514,3 +3514,78 @@ class ApprovedPackTest(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "approved item"):
             self.library.save_master(self.hammer, texture(), {})
         self.assertFalse((self.library.root / "history").exists())
+
+
+class ProceduralMotionPackTest(unittest.TestCase):
+    soul = "minecraft:block/soul_sand"
+    grass = "minecraft:block/grass_block_top"
+
+    def pit(self, size):
+        # One one-texel dark pit at 16px; its area is sixteen texels at 64px.
+        rng = np.random.default_rng(7)
+        pixels = rng.integers(125, 185, (size, size, 3), dtype=np.uint8)
+        k = size // 16
+        pixels[4*k:5*k, 4*k:5*k] = 20
+        return Image.fromarray(pixels)
+
+    def test_regenerate_motion_at_edition_area_not_reference_pixel_count(self):
+        spec = copper_canvas.GLOW[self.soul]
+        for size in (16, 32, 64):
+            with self.subTest(size=size):
+                image = self.pit(size)
+                frames = copper_canvas.procedural_frames(image, self.soul, spec)
+                self.assertEqual(len(frames), 48)
+                self.assertGreater(len({frame.tobytes() for frame in frames}), 1)
+                self.assertTrue(all(frame.size == image.size for frame in frames))
+                self.assertTrue(all(frame.convert("RGBA").getchannel("A").getextrema() == (255, 255) for frame in frames))
+                if size == 64:
+                    original = guides.glow_frames(image, self.soul,
+                        **{k: v for k, v in spec.items() if k != "frametime"})
+                    self.assertEqual([f.tobytes() for f in frames], [f.tobytes() for f in original])
+
+    def test_strip_preserves_source_metadata_and_refuses_native_animation(self):
+        with tempfile.TemporaryDirectory() as directory:
+            target = Path(directory) / "soul.png"
+            still = self.pit(16)
+            spec = copper_canvas.GLOW[self.soul]
+            copper_canvas.write_procedural_strip(target, still, self.soul, spec, b'{"texture":{"blur":true}}')
+            with Image.open(target) as image:
+                self.assertEqual(image.size, (16, 16 * 48))
+            self.assertEqual(json.loads(target.with_suffix(".png.mcmeta").read_text()),
+                             {"texture": {"blur": True}, "animation": {"frametime": 3, "interpolate": True}})
+            old = target.read_bytes()
+            with self.assertRaisesRegex(ValueError, "native animation"):
+                copper_canvas.write_procedural_strip(target, still, self.soul, spec, b'{"animation": {}}')
+            self.assertEqual(target.read_bytes(), old)
+
+    def test_normal_selective_pack_animates_only_its_fresh_still(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            library = canvas.Library(root / "art")
+            source = self.pit(16)
+            path = library.master_path(self.soul)
+            path.parent.mkdir(parents=True, exist_ok=True)
+            source.save(path)
+            path.with_suffix(".json").write_text(json.dumps({"resource": self.soul, "kind": "face"}))
+            (root / "dummy.jar").touch()
+            sources = FakeSources({self.soul: source, self.grass: source})
+            out = root / "pack"
+            stale = out / copper_canvas.Sources.entry(self.grass)
+            stale.parent.mkdir(parents=True)
+            source.save(stale)
+            old = stale.read_bytes()
+            args = argparse.Namespace(only=[self.soul], out=out, size=16, no_font=True, name="test",
+                                      no_variants=True, zip=root / "out.zip")
+            with mock.patch.object(copper_canvas, "MOD_CACHE", root), \
+                    mock.patch.object(canvas, "Library", return_value=library), \
+                    mock.patch.object(copper_canvas, "Sources", wraps=copper_canvas.Sources, return_value=sources), \
+                    mock.patch.object(copper_canvas, "still_edition", return_value=source), \
+                    contextlib.redirect_stdout(io.StringIO()):
+                self.assertEqual(copper_canvas.pack(args), 0)
+            name = copper_canvas.Sources.entry(self.soul)
+            with copper_canvas.zipfile.ZipFile(args.zip) as archive:
+                self.assertEqual(Image.open(io.BytesIO(archive.read(name))).size, (16, 16*48))
+                self.assertEqual(json.loads(archive.read(name + ".mcmeta")),
+                                 {"animation": {"frametime": 3, "interpolate": True}})
+                self.assertEqual(archive.read(copper_canvas.Sources.entry(self.grass)), old)
+                self.assertNotIn(copper_canvas.Sources.entry(self.grass) + ".mcmeta", archive.namelist())

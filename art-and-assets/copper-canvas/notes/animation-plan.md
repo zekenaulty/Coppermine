@@ -360,3 +360,49 @@ texture, not one per block.
 - **Coppermine:**
   - lit machine windows, the glow core, electric lamps and generator bands;
   - active machine faces, for a working hum without block entities.
+
+## Main-pack procedural motion (December 29, #504)
+
+The owner's four Glow Trial overlays established the artistic direction. Trial 4
+contains nine 64px animations: glowstone (72 frames, two ticks each), redstone
+block (32, two), four ores (24, three), grass top (32, three), soul sand and soul
+soil (48, three). All interpolate. Trial 4 revised the four ore paintings from
+Trial 3, not the animation timelines. These are our own motion fields; they are
+not traced from a reference pack.
+
+On the verified Test 0031 static 64px pack (pipeline
+`0387cd9e04275cf75e48077e687cdd5249bae510`, artwork Snapshot 5
+`7c5d328565189b6b8c62407f813ae8d83e7b906d`), the surviving generator at
+`cb4e2654f1f496367db7a62a9ec5cce737e889fa` reproduces every pixel of every
+Trial 4 frame. The original 64px minimum connected-component area nevertheless
+eliminates all motion from both soul blocks at 16px. Scale that area by
+`(edition / 64) ** 2`, with a minimum of one texel. Do not downsample the
+64px strip or change the historic 64px behavior.
+
+Animate the final packed still *after* static consumers and finishing passes.
+Only a still freshly produced for an intended target in the current run can
+become a strip. This includes affected targets in a selective build, not
+leftovers in an output folder. Preserve source non-animation metadata and
+never replace a native animation through this route. Refuse wrong frame
+dimensions, counts or alpha. `--glow-addon` is retained for historical or A/B
+comparison, not required by the main pack.
+
+Qualification checklist:
+
+- Pin the artwork, pipeline, providers and actual packed base. Compare the
+  nine PNGs and nine matching metadata files, preserve all unrelated paths,
+  and verify the edition's own geometry and frame times. Native animation
+  and pack-patch checks remain applicable.
+- Measure per-frame alpha and the change across the loop, including the last
+  to first transition; confirm the motion did not vanish in a smaller edition.
+  Check material seams through the animation, not only the first frame.
+- Review single blocks and tiled surfaces near and at play distance under
+  matched lighting. Verify actual loaded pack and client logs. A sequence of
+  still frames is not an independent normal-speed playback verdict. For
+  grass, preserve gray biome tint and stable broad shading; for glowstone,
+  keep the rolling light vivid without an artificial seam. These are
+  artistic judgments in addition to deterministic checks.
+- The local 0031-based previews at 16, 32 and 64px changed exactly nine PNGs
+  and added nine metadata entries each, with no removals. All nine move at
+  each size after area scaling; the 64px output matches Trial 4. Higher
+  editions and the clean producer rebuild/real client need their own evidence.
