@@ -263,7 +263,7 @@ public final class WorkshopCoordinator {
         clear();
         var data=tag.getCompound("Coordinator");
         if (!data.hasUUID("Id")) return;
-        preference=NextBatch.read(data.getCompound("NextBatch"));
+        if (data.contains("NextBatch")) preference = NextBatch.read(data.getCompound("NextBatch"));
         stationId=data.getUUID("Id"); nextId=Math.max(1,data.getLong("Next")); cursor=Math.max(0,data.getInt("Cursor"));
         for (var t:data.getList("Orders",Tag.TAG_COMPOUND)) {
             if (queue.size() >= LIMIT) break;

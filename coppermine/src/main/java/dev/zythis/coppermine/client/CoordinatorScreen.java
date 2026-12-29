@@ -217,7 +217,7 @@ public final class CoordinatorScreen extends StationInventoryScreen<CoordinatorM
         onceButton.active = onceButton.visible && menu.getCarried().isEmpty();
         if (onceButton.visible) {
             boolean undo = view.getBoolean("PreferPort");
-            onceButton.setMessage(Component.literal(undo ? "Undo send · path first"
+            onceButton.setMessage(Component.literal(undo ? view.getBoolean("Changed") ? "Cancel one send" : "Undo send · path first"
                     : view.getLong("Free") >= 4 ? "Send 4 now · once" : "Send 4 once · then pave"));
             onceButton.setTooltip(net.minecraft.client.gui.components.Tooltip.create(Component.literal(undo
                     ? "Cancel before pickup. Nothing is reserved. After pickup use Recall at the courier."
@@ -247,6 +247,9 @@ public final class CoordinatorScreen extends StationInventoryScreen<CoordinatorM
         boolean existing=!selectedRow().isEmpty();
         pause.active=remove.active=existing && !saving;
         pause.setMessage(Component.literal(selectedRow().getBoolean("Paused")?"Resume":"Pause"));
+        pause.setTooltip(!menu.onBelt && !selectedRow().getBoolean("Paused")
+                ? net.minecraft.client.gui.components.Tooltip.create(Component.literal(
+                "Pause this order and cancel its unpaid send. Assigned builders can still craft and pave. Paid work continues.")) : null);
         var ids=variants();
         if (!ids.isEmpty() && !ids.contains(recipe)) recipe=ids.getFirst();
         nextRecipe.active=previousRecipe.active=ids.size()>1 && !saving;
@@ -374,13 +377,16 @@ public final class CoordinatorScreen extends StationInventoryScreen<CoordinatorM
         line(g, minutes + " min · " + (minutes * 1200) + " ticks at 20 TPS", 8, 55, 196, StationUi.MUTED);
         boolean active = d.getBoolean("Sending"), building = d.getBoolean("Paving");
         boolean once = d.getBoolean("PreferPort");
-        String next = once ? "Port once · path waits for 4 more" : building && active ? "Race · Deliver repeats"
-                : active ? "Port first · Deliver repeats" : building ? "Path first · port waits" : "No active pick";
+        String next = once ? d.getBoolean("Changed") ? "Trip changed · check before pickup" : "Port once · path waits for 4 more"
+                : building && active ? "Race · Deliver repeats"
+                : active ? "Port first · Deliver repeats" : !building ? "No active pick"
+                : d.getLong("AtPort") >= 4 ? "Port supplied · path next" : "Path first · port waits";
         String path = "Path · " + d.getString("Path"), port = "Port · " + d.getString("Port");
         String[] rows = {
             "Known · " + d.getString("Product") + "   " + d.getLong("OnHand") + " / " + d.getInt("Target"),
             "Protected " + d.getLong("Protected") + "    Free " + d.getLong("Free") + "    Paid " + d.getLong("Pending"),
-            "Short " + d.getLong("Need") + " · " + d.getString("Reason"),
+            d.getBoolean("Paused") && building ? "Order paused · builder can pave"
+                    : "Short " + d.getLong("Need") + " · " + d.getString("Reason"),
             d.contains("Path") ? path : d.getString("Status"),
             d.contains("Port") ? port : "Check Crew for worker details",
             once || d.contains("Pave") ? next
@@ -395,7 +401,9 @@ public final class CoordinatorScreen extends StationInventoryScreen<CoordinatorM
                         + " with other components. The target counts all variants.";
                 case 1 -> rows[i] + ". Reserve floor " + d.getInt("Floor")
                         + ". Free is matching stock above it. Paid is pending by type across workers. It belongs to no particular destination.";
-                case 2 -> rows[i] + ". " + d.getString("Status") + ". Short excludes paid stock.";
+                case 2 -> d.getBoolean("Paused") && building
+                        ? "Pausing cancels an unpaid send. The builder can still craft with stone and pave. Brake the builder to stop it."
+                        : rows[i] + ". " + d.getString("Status") + ". Short excludes paid stock.";
                 case 3 -> rows[i] + " " + d.getString("Where") + ". A builder needs you within 128 blocks. Placed blocks and inspection are separate.";
                 case 4 -> rows[i] + " " + d.getString("Receiver") + ". Port stock is what is there now. Deliver repeats while enabled and can take up to 16.";
                 default -> rows[i] + ". One batch of four plain bricks. Other workers can still take stock. Existing cargo stays with its worker.";
@@ -403,13 +411,14 @@ public final class CoordinatorScreen extends StationInventoryScreen<CoordinatorM
         }
         if (d.contains("Pave")) {
             var choice = d.getCompound(paving ? "Pave" : "Send");
-            line(g, "If 4 free · path " + choice.getLong("Path") + "    port " + choice.getLong("Port"), 8, 162, 195, StationUi.INK);
+            line(g, "Preview · path " + choice.getLong("Path") + "    port " + choice.getLong("Port"), 8, 161, 195, StationUi.MUTED);
             String action = paving ? (d.getBoolean("Brake") ? "Deliver off · release builder brake"
                     : building ? "Leave Deliver off until paved" : "Deliver off · paper + brick offhand")
                     : building ? "Stop builder · turn Deliver on" : active ? "Keep builder off until pickup" : "Hold builder · turn Deliver on";
-            if (!onceButton.visible) line(g, action, 8, 173, 195, StationUi.MUTED);
+            if (!onceButton.visible) line(g, d.getBoolean("Paused") && building
+                    ? "Brake builder to stop paving" : action, 8, 173, 195, StationUi.MUTED);
             if (x >= 6 && x < 206 && y >= 143 && y < 171)
-                tripTip = onceButton.visible ? "What if only. Use the action below to change the live choice." : (paving ? "Switch Deliver off before pickup. Assign an idle Artisan with plain paper and a clay brick in your offhand."
+                tripTip = onceButton.visible ? "Preview only, assuming four free bricks. Use the action below to change the live choice." : (paving ? "Switch Deliver off before pickup. Assign an idle Artisan with plain paper and a clay brick in your offhand."
                         : "Use paper on the assigned Artisan to stop it. On the courier, turn Deliver on under Order → Power and routes.")
                         + " Preview only. Wait for carried stock to settle first.";
         } else if (once) {
@@ -424,7 +433,7 @@ public final class CoordinatorScreen extends StationInventoryScreen<CoordinatorM
                     : d.contains("Path") ? "Check the path and receiver above. Hover for details."
                     : "For the comparison, keep Stone Bricks in stock and leave four pavers open."), 8, 147, 196, 3, StationUi.MUTED);
         }
-        line(g, "Away · unknown output, no ETA", 8, 187, 196, StationUi.INK);
+        line(g, "Away · unknown output, no ETA", 8, 189, 196, StationUi.INK);
         if (x >= 6 && x < 206 && (y >= 35 && y < 65 || y >= 185 && y < 198))
             tripTip = "All three trips use this same demand. Workers need loaded chunks. Building also needs you nearby. No offline production is assumed.";
     }
