@@ -74,8 +74,9 @@ The search uses normal vanilla village candidates near the team's reserved plot
 area. It confirms a loaded native village, living adult residents, actual beds
 and a surviving bell before selecting a home within 192 horizontal blocks of
 that bell. The starter stays outside the village's bounding box and its
-12-block margin. No village is pasted into noise terrain and vanilla village
-placement settings are unchanged.
+12-block margin. The search uses the same [village gap](exploration-sites.md#village-spacing) as
+terrain generation. It looks farther for candidates as the gap grows and still
+checks at most 25 candidates per plot. The game never pastes a village into noise terrain.
 
 Only newly generated terrain is eligible for the new starter. Its complete
 25 by 18 by 25 possible-write envelope must still match the captured terrain,
@@ -162,14 +163,14 @@ chunk tickets while checking and placing it. Those tickets are released when
 the job finishes, blocks, fails or the server stops. The feature does not keep a
 village permanently loaded.
 
-## Ordinary generation is unchanged
+## How starter villages relate to ordinary generation
 
 Sky, Ocean and Stone can receive a bounded addition around the entry anchor;
 the Wilds instead selects an existing native village and a nearby home site. The normal
 survey configuration keeps spacing **23 chunks**, separation **13 chunks**, and
 salt **32041417**. Its village percentage remains **43**, dungeon percentage
-**26**, and large-site percentage **13**. The existing site weights and terrain
-profiles continue to control exploration elsewhere.
+**26**, and large-site percentage **13**. These are the initial rolls. The village gap
+then filters ordinary village candidates while preserving other types of sites.
 
 ## Verification
 

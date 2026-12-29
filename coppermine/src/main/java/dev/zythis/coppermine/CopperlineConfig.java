@@ -25,6 +25,7 @@ public final class CopperlineConfig {
     static final ModConfigSpec.IntValue TILLING_RANK,SHEARING_RANK,ENGINEERING_RANK,LEVELS_PER_SLOT;
     static final ModConfigSpec.IntValue SPRING_CAPACITY,FLIGHT_COST;
     static final ModConfigSpec.IntValue MOBILE_RANGE;
+    static final ModConfigSpec.IntValue VILLAGE_GAP_CHUNKS;
     static final ModConfigSpec.IntValue WILDS_MAX_SEARCHES;
     static final ModConfigSpec.IntValue WILDS_RESERVE_SIZE;
     static final ModConfigSpec.DoubleValue WINDING_RATE,FLIGHT_SCALE,GEAR_ARMOR_CAP;
@@ -128,9 +129,14 @@ public final class CopperlineConfig {
                 "so a new team can be given one at once. Each is checked again before use; 0 turns this off.")
                 .defineInRange("reserveSize",2,0,8);
         b.pop();
+        VILLAGE_GAP_CHUNKS=b.comment("Target clear chunks between the edges of new villages in all worlds.",
+                "Allows for island shores, caves and streets. Actual gaps vary with layout and terrain.",
+                "0 keeps the original placement rules. Reopen the world to apply. Existing villages stay put.")
+                .worldRestart().defineInRange("worldgen.villageGapChunks",40,0,96);
         ProgressionConfig.define(b);
         SPEC=b.build();
     }
+    static int villageGapChunks(){return get(VILLAGE_GAP_CHUNKS);}
     static int wildsReserveSize(){return SPEC.isLoaded()?WILDS_RESERVE_SIZE.get():WILDS_RESERVE_SIZE.getDefault();}
     static int wildsMaxSearches(){return SPEC.isLoaded()?WILDS_MAX_SEARCHES.get():WILDS_MAX_SEARCHES.getDefault();}
     static int batchMax(){return SPEC.isLoaded()?BATCH_MAX.get():BATCH_MAX.getDefault();}
