@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "id": "check-freight-winner",
+  "scope": "coppermine",
+  "kind": "practice",
+  "status": "accepted",
+  "recorded_on": "2026-12-29",
+  "title": "Count successful callers when racing one withdrawal",
+  "trigger": "Competing withdrawals, stale freight quotes, duplicate receipts, independent save rollback, sealed inventory recovery",
+  "guidance": "Let two clients quote the same last lot before either commits. Count successful replies and check each effect and the reopened files. Two serialized writes based on a cached observation can acknowledge both clients and leave exactly one debit on disk. Revalidate custody and the expected revision inside the writer lock. Repeat with a handle opened before recovery. Roll local files back with and without the retained acknowledgment to expose the recovery assumption.",
+  "evidence": [
+    {
+      "kind": "offline_test",
+      "reference": "docs/evidence/freight-recovery-819/test_cuts.py",
+      "revision": "f22422ed",
+      "note": "The independent negative control observed two replies over a single final image."
+    },
+    {
+      "kind": "offline_test",
+      "reference": "scripts/k2/matrix_test.py",
+      "revision": "f22422ed",
+      "note": "A pre-opened client could not repeat the repaired withdrawal or spend in the one-lot model."
+    }
+  ],
+  "recheck": "Repeat on changes to access paths, quote binding, locking, receipt ownership or rollback boundaries. The fixture supplies no evidence about live inventory access or power loss.",
+  "tags": ["freight", "receipt", "concurrency", "rollback", "recovery"]
+}
