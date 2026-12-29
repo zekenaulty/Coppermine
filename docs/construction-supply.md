@@ -2,8 +2,21 @@
 
 Use a **placed Artisan Golem** as the construction worker. Attach it to a Project Table or Advanced Refinery, give its shaft power and leave its production target empty. The Artisan can both craft and build. It does not pick a commission for you.
 
+## Make the worker mobile
+
+1. Craft an Artisan Golem and a [Spring Cell](mobile-golems.md#fit-power). Place the Artisan next to the station, leave an open exit on solid ground and connect a shaft running at **32 RPM or faster** to wind the cell.
+2. Open the Artisan, choose **Order → Power and routes** and put the cell in **Battery**. Leave ordinary courier routes off. Stock the station drawer. Keep each target within the travel range of the dock, 32 blocks by default.
+3. For high work, use a [Companion Rotor](companion.md) on the docked Artisan. Use shears on the dock to get it back. A rotor can be fitted while the builder is waiting for a path.
+4. Assign with plain paper as below. The Spring Cell selects mobile construction when you assign. An unfitted Artisan keeps the original station behavior. An existing assignment stays in its original mode until you stop it and assign again.
+
+The Construction Golem takes up to 16 identical blocks for one layer. It follows neighboring cells, continues around corners and crosses gaps to the next run. Watch it turn and swing within 1.8 blocks of the work. It can set a block over open air. Unsupported lanterns still need a mounting surface. Gaps in a surveyed doorway stay open. Use **F1** to hide the guide with the HUD. [Watch a builder finish a cabin from the hillside](evidence/mobile-builder-807/).
+
+Walking and rotor travel use [the existing travel reserve and drive cost](mobile-golems.md#fit-power), two drive units per active tick. No new fuel or port registration is needed. If the worker reports a blocked route, clear an approach to the target or fit a rotor at home. It returns unused supplies and retries. A lost worker can be canceled with paper. If the return path itself is blocked, clear the exit or mine and re-place the dock next to the station. Leave drawer space for the refund and reassign with paper.
+
+## Give it a blueprint
+
 1. Accept **Footpath lanterns** at a village noticeboard or print a personal blueprint. Face into the site and use your own sheet on the ground corner in Survival. The clicked block is the paving height. You can supply one correct floor block as the corner.
-2. Anchor within 64 blocks of the Artisan. Put plain blocks in the station drawer. For the footpath, budget 15 paving cells, four posts and four lanterns, less what is already built. Leave the marked passages open. Use **plain paper in your main hand** on the idle Artisan. The paper stays in your hand.
+2. Anchor within 64 blocks of the Artisan and within the equipment range for a mobile worker. Put plain blocks in the station drawer. For the footpath, budget 15 paving cells, four posts and four lanterns, less what is already built. Leave the marked passages open. Use **plain paper in your main hand** on the idle Artisan. The paper stays in your hand.
 3. Hold a **clay brick in your offhand** when assigning to ask for stone brick paving. Otherwise cobblestone and planks are usable floor stock. Already matching floors always count, even under the brick instruction.
 4. Read the action bar for the remaining count, missing input or blocked coordinate. Keep the site loaded and stay within 128 blocks. Move out of the path. Clear unwanted terrain yourself, including below the datum. For unsupported fittings or a specific block state, match the projection by hand.
 5. Use plain paper on the same Artisan again to stop. Use it on another idle Artisan to reassign. To pick up an unfinished plan, crouch-use an empty hand within two blocks of the corner. Paid materials stay at the workshop. Placed blocks stay in the world.
@@ -13,7 +26,7 @@ Use a **placed Artisan Golem** as the construction worker. Attach it to a Projec
 
 | What the station can use | What happens |
 | --- | --- |
-| Spendable finished blocks | The worker places one matching block per half second while powered. Reserved stacks and stacks with custom components stay in storage. |
+| Spendable finished blocks | The station pilot places one matching block per half second. Travel, turning, windup and resupply determine the mobile worker’s pace. Reserved stacks and stacks with custom components stay in storage. |
 | Four stone | The assigned Artisan pays for one crafting-table recipe and delivers four stone bricks. Current work is 2,048 units. Limited crafting blocks this route. |
 | Cobblestone and coal | Place a fuel-only Integrated Kiln directly under the station. Its fuel lane smelts one cobble into one stone in 200 ticks. One coal burns for 1,600 ticks. Time spent crafting, building or waiting uses up residual heat. |
 | A worker already supplying the item | Paid stock is counted before a new batch. The builder waits for an existing active order. Give that order another capable worker or pause it so the assigned Artisan can do its own craft. |
