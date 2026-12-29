@@ -1,0 +1,26 @@
+{
+ "action": "cd8cf7d090c9",
+ "game_time_after": 6937,
+ "game_time_before": 6931,
+ "image": "swap-press.png",
+ "screen": {
+  "class": "mezz.jei.gui.recipes.RecipesGui",
+  "height": 360,
+  "present": true,
+  "title": "Recipes",
+  "width": 480
+ },
+ "step": "swap-press",
+ "wall": "2026-12-28T18:28:17",
+ "window": {
+  "active": true,
+  "fullscreen": false,
+  "gui_height": 360,
+  "gui_scale": 2.0,
+  "gui_width": 480,
+  "height": 720,
+  "screen_height": 720,
+  "screen_width": 960,
+  "width": 960
+ }
+}

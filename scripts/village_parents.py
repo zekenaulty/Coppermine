@@ -1,4 +1,4 @@
-"""Read the independently reviewed pre- and post-#383 village parents for offline replays."""
+"""Read the pinned village parents for offline replays."""
 import gzip
 import hashlib
 from pathlib import Path
@@ -27,11 +27,20 @@ def check_sources(paths, expected, *, stairs=None):
         editions.add("stairs")
         expected = {key: dict(pins, stairs=stairs[key]["payload"] if key in stairs else pins["coppermine"])
                     for key, pins in expected.items()}
+    # The sealed forge replaces a single workshop and its embedded copy.
+    # Every other lot must still match the most recent complete edition.
+    if any("sealed" in pins for pins in expected.values()):
+        editions.add("sealed")
+        previous = "stairs" if stairs is not None else "coppermine"
+        expected = {key: dict(pins, sealed=pins.get("sealed", pins[previous]))
+                    for key, pins in expected.items()}
     for key, path in paths.items():
         actual = payload_digest(path)
         editions = {edition for edition in editions if expected[key][edition] == actual}
         if not editions:
             raise ValueError(f"Changed or mixed parent. Recheck protected cells for {key}")
+    if "sealed" in editions:
+        return "sealed"
     if "stairs" in editions:
         return "stairs"
     return "coppermine" if "coppermine" in editions else "mycraft"

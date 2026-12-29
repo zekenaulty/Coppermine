@@ -162,8 +162,8 @@
       "id": "mill_house",
       "title": "Milling house",
       "icon": "create:millstone",
-      "x": -2,
-      "y": -2,
+      "x": -5,
+      "y": -3,
       "optional": true,
       "requires": [
         "village_works.letter"
@@ -193,8 +193,8 @@
       "id": "press_house",
       "title": "Pressing house",
       "icon": "create:mechanical_press",
-      "x": 0,
-      "y": -2,
+      "x": -3,
+      "y": -3,
       "optional": true,
       "requires": [
         "village_works.letter"
@@ -224,8 +224,8 @@
       "id": "mix_house",
       "title": "Mixing house",
       "icon": "create:mechanical_mixer",
-      "x": 2,
-      "y": -2,
+      "x": -1,
+      "y": -3,
       "optional": true,
       "requires": [
         "village_works.letter"
@@ -249,6 +249,97 @@
         "Leave one empty block between a Basin and the Mechanical Mixer above it. Fit a small Cogwheel on the right beside the mixer. Its axle runs up and down. Attach the Hand Crank underneath the cog.",
         "Drop one sand, one gravel and one clay ball into the basin. Hold use on the crank to turn the mixer. Collect two dirt for the next planting bed.",
         "Return to your contact for inspection. You can run the machine again whenever you need it."
+      ]
+    },
+    {
+      "id": "sawmill",
+      "title": "Sawmill",
+      "icon": "create:mechanical_saw",
+      "x": 1,
+      "y": -3,
+      "optional": true,
+      "requires": [
+        "village_works.letter"
+      ],
+      "glance": {
+        "benefit": "Strip a log and cut it into planks."
+      },
+      "tasks": [
+        {
+          "type": "advancement",
+          "value": "coppermine:village/sawmill",
+          "title": "Have a resident inspect the sawmill"
+        }
+      ],
+      "facts": [
+        "coppermine:village/sawmill"
+      ],
+      "journal": "A resident inspected my sawmill. I can print its blueprint at a Schematic Table.",
+      "text": [
+        "Take the sawmill notice. Build the four-by-four shelter inside the violet nine-by-nine lot.",
+        "Face the blade up and run the shaft across the doorway. Fit the Hand Crank on the right. Set a Depot behind the saw.",
+        "Drop an oak log on the blade. Stand clear and hold use on the crank. Take the stripped log from the Depot and send it through again for planks.",
+        "Return to your contact for inspection."
+      ]
+    },
+    {
+      "id": "wash_house",
+      "title": "Wash house",
+      "icon": "create:encased_fan",
+      "x": 3,
+      "y": -3,
+      "optional": true,
+      "requires": [
+        "village_works.letter"
+      ],
+      "glance": {
+        "benefit": "Wash iron fines into grain for the blast house."
+      },
+      "tasks": [
+        {
+          "type": "advancement",
+          "value": "coppermine:village/wash_house",
+          "title": "Have a resident inspect the wash house"
+        }
+      ],
+      "facts": [
+        "coppermine:village/wash_house"
+      ],
+      "journal": "A resident inspected my wash house. I can print its blueprint at a Schematic Table.",
+      "text": [
+        "Take the wash house notice. Build a five-by-four shelter in the violet lot where water can stay in the trough.",
+        "Looking in from the door, line up stone bricks, a Depot, a water space, an Encased Fan facing the Depot and a Hand Crank. Close the water space front and back with stone bricks before adding water.",
+        "Put iron fines on the Depot. Crouch and hold use on the crank with an empty hand. Collect the washed grain and return to your contact for inspection."
+      ]
+    },
+    {
+      "id": "blast_house",
+      "title": "Blast house",
+      "icon": "coppermine:blast_grate",
+      "x": 5,
+      "y": -3,
+      "optional": true,
+      "requires": [
+        "village_works.letter"
+      ],
+      "glance": {
+        "benefit": "Fire sand into glass or washed iron grain into nuggets."
+      },
+      "tasks": [
+        {
+          "type": "advancement",
+          "value": "coppermine:village/blast_house",
+          "title": "Have a resident inspect the blast house"
+        }
+      ],
+      "facts": [
+        "coppermine:village/blast_house"
+      ],
+      "journal": "A resident inspected my blast house. I can print its blueprint at a Schematic Table.",
+      "text": [
+        "Take the blast house notice. Build a five-by-four shelter in the violet lot. Never pour lava into the house. Craft a Sealed Blast Grate with a lava bucket in the middle, cobblestone in the corners and copper ingots between.",
+        "From left to right, fit a full stone brick stop, Depot, grate and Encased Fan facing the Depot. Fit a lower stone brick slab over the Depot. Attach the Hand Crank last. Stop the fan before removing any guards.",
+        "Aim through the slot at the top of the Depot. Place sand or washed grain. Crouch and hold use on the crank with an empty hand. Collect the result and return to your contact for inspection."
       ]
     }
   ]
