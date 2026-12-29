@@ -135,3 +135,29 @@ does not exercise a full 128× atlas. There are no approved cutouts above 128×.
 art uses the single 128× cell. Keep ordinary paint plans away from these records. For a revision,
 review all four cutouts, preserve the prior checkpoint and submit the approved replacements through
 the artwork branch. A local overlay or a successful extraction never changes an approval.
+
+## Native repairs for separate layers, UVs and animation strips
+
+For the 97 repairs reviewed in [the workshop](https://github.com/zekenaulty/Coppermine/issues/504#issuecomment-8198711992)
+and [plant trials](https://github.com/zekenaulty/Coppermine/issues/504#issuecomment-8199030203), retain the original
+paintings. The artwork checkpoint adds a PNG and record per target under
+`masters/copper_canvas/repairs/<namespace>/<path>`. These sheets are inputs to the
+[repair reader](../scripts/art/approved_repairs.py) only. Each cell preserves the provider's full geometry at
+16×, 32× or 64×. This includes the long held-material atlas, tint planes, whole horse UVs and two complete saw
+strips. The existing 128× painter remains available. A fitting without a painting at that size falls through to
+the original game asset in a full pack.
+
+Use a complete verified artwork checkout. A library without the repair directory retains legacy behavior.
+The [plan](../art-and-assets/copper-canvas/plans/native-repairs.json) pins the exact 97 records and each
+underlying edition's dimensions and RGBA. Only the double-barrel fitting expects an absent base. A changed
+provider, timing file, painting or sheet requires review. An isolated `--only` build checks the whole set of
+records and sheet digests before extracting selected cells. The packer checks geometry, binary alpha, hidden RGB,
+clear padding, cell digests and output timing before writing the native art after ordinary cleanup. This preserves
+the reviewed purple highlights in the dragon fireball and avoids applying the source cutout again.
+
+To check a replacement, use a new folder and the [release environment](canvas-releases.md). Select
+`--only coppermine:item/flintlock/atlas coppermine:item/shotgun_double_barrel create:block/saw_reversed`.
+At 64× this should produce a static 64×256 atlas, an independent 128×128 fitting and a 64×192 saw with its
+three-frame animation. Compare against a full build and the reviewed PNGs. Check the firing mechanism's
+material bands in hand, the fitting in inventory, and the saw stopped and turning both ways in a disposable client.
+Submit new accepted cells through the artwork branch, then pin its reviewed snapshot in the release recipe.

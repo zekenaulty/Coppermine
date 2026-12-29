@@ -35,7 +35,7 @@ import numpy as np
 from PIL import Image, ImageDraw, ImageFilter
 
 from art import banner_cloth, boat_planks, canvas, chest_interior, creature_materials, material_entities, fire_family, campfire_logs, sheet_patches, potion_fluid, canvas_font, canvas_guides as guides, canvas_hud, canvas_mods, canvas_sprites, canvas_station, canvas_text, entity_uv, facesheet, pack_audit, repair as repairs, tiling, variety
-from art import approved_items, item_contours
+from art import approved_items, approved_repairs, item_contours
 from art.descriptions import Art, sha
 import canvas_portal
 
@@ -1807,6 +1807,8 @@ def copy_meta(resource, sources, out):
 def masters(library, only=None):
     records = {}
     for record_path in sorted((library.root / "masters").glob("*/**/*.json")):
+        if record_path.is_relative_to(library.root / approved_repairs.DIRECTORY):
+            continue  # These plates supplement the painting. They are never painting inputs.
         record = json.loads(record_path.read_text(encoding="utf-8"))
         resource = record["resource"]
         if library.master_path(resource).with_suffix(".json") != record_path:
@@ -2722,6 +2724,9 @@ def pack(args):
     layers, cache = layer_graph(), {}
     if args.only:  # a changed base changes every face layered on it
         args.only = sorted(layer_dependents(args.only, layers))
+    # Load the approved set before filtering ordinary masters. A new fitting can
+    # be a valid native-only selection with no earlier painting of its own.
+    plates = approved_repairs.selected(library, sources, args.size, args.only)
     native = {}
     procedural = set()
     for record, path in masters(library, args.only):
@@ -3014,8 +3019,10 @@ def pack(args):
             target.parent.mkdir(parents=True, exist_ok=True)
             guides.frame(base, frames, n, width).save(target)
             composed += 1
-    if native:  # An item-only run may have no other textures to create the folder.
+    if native or plates:  # A native-only selection may have no other textures to create the folder.
         out.mkdir(parents=True, exist_ok=True)
+    elif args.only and not out.is_dir():
+        raise ValueError(f"No texture produced for the selection at {args.size}px")
     description = f"Copper & Canvas {args.name} ({args.size}x)"
     (out / "pack.mcmeta").write_text(json.dumps({"pack": {"pack_format": PACK_FORMAT, "description": description}},
                                                 indent=2), encoding="utf-8")
@@ -3053,6 +3060,13 @@ def pack(args):
             print(f"font notices: {', '.join(sorted(p.name for p in FONT_LICENCES.iterdir()))} in licenses/")
     # The accepted cutouts already passed alpha, guide and digest checks. An additional cleanup
     # can recolor legitimate dark edges. Install only the validated, selected files at the end.
+    for resource, (data, expected) in plates.items():
+        if resource in native:
+            raise ValueError(f"Conflicting native item and repair for {resource}")
+        approved_repairs.check_base(out, sources, resource, expected)
+        native[resource] = data
+    if plates:
+        print(f"{len(plates)} native repairs verified at {args.size}px")
     for resource, data in native.items():
         target = out / Sources.entry(resource)
         target.parent.mkdir(parents=True, exist_ok=True)
