@@ -1,0 +1,116 @@
+[
+  {
+    "layout": "shared",
+    "table_worker_X_gap": [
+      "-3002887, -35, 13604605",
+      "-3002887, -35, 13604606",
+      "-3002888, -36, 13604596",
+      "-3002889, -36, 13604596"
+    ],
+    "paid": 1,
+    "capture_tick": 66,
+    "capture_time": 66,
+    "sha256": {
+      "table_before": "8e22a2d165bc7ebc6ddad9766c96ec7f07bccaf2f2a3557ab118c108b7f434be",
+      "table_after": "d73cd33122ef62c8f33ad2189cf614b7d6fd4ecd9b3aa347c0a2d90c04c72bcd"
+    },
+    "rows": [
+      {
+        "inputs": {
+          "table": "before"
+        },
+        "cell": "block.minecraft.air",
+        "columns": 1,
+        "free": 4,
+        "gameTime": 53,
+        "gap": "block.minecraft.air",
+        "quantity": 68,
+        "serverTick": 53
+      },
+      {
+        "inputs": {
+          "table": "after"
+        },
+        "cell": "block.minecraft.stone_bricks",
+        "columns": 1,
+        "free": 3,
+        "gameTime": 50,
+        "gap": "block.minecraft.air",
+        "quantity": 67,
+        "serverTick": 50
+      }
+    ]
+  },
+  {
+    "layout": "adjacent",
+    "table_worker_X_gap": [
+      "-5783687, -35, 2294589",
+      "-5783687, -35, 2294590",
+      "-5783704, -36, 2294580",
+      "-5783705, -36, 2294580"
+    ],
+    "paid": 1,
+    "capture_tick": 106,
+    "capture_time": 106,
+    "sha256": {
+      "table_before": "877a8d5765da97bd7c73a7f4e88b421905b8d5967aa51addaf5a0ed9eb4bba72",
+      "table_after": "a55058400f65b93b19b863ffe8d2ee23f4260e927c4bfb36c98df7d2eeae8117",
+      "floor_before": "b36d50232976a135b30e3e807ee5711fa12ac6f9cf247aa8bef1514c1e9a1065",
+      "floor_after": "081564598ce671714c455e7ba663607444d6ec639a717443fa89263c6117444b"
+    },
+    "rows": [
+      {
+        "inputs": {
+          "table": "before",
+          "floor": "before"
+        },
+        "cell": "block.minecraft.air",
+        "columns": 2,
+        "free": 4,
+        "gameTime": 51,
+        "gap": "block.minecraft.air",
+        "quantity": 68,
+        "serverTick": 51
+      },
+      {
+        "inputs": {
+          "table": "after",
+          "floor": "after"
+        },
+        "cell": "block.minecraft.stone_bricks",
+        "columns": 2,
+        "free": 3,
+        "gameTime": 62,
+        "gap": "block.minecraft.air",
+        "quantity": 67,
+        "serverTick": 62
+      },
+      {
+        "inputs": {
+          "table": "before",
+          "floor": "after"
+        },
+        "cell": "block.minecraft.stone_bricks",
+        "columns": 2,
+        "free": 4,
+        "gameTime": 151,
+        "gap": "block.minecraft.air",
+        "quantity": 68,
+        "serverTick": 151
+      },
+      {
+        "inputs": {
+          "table": "after",
+          "floor": "before"
+        },
+        "cell": "block.minecraft.air",
+        "columns": 2,
+        "free": 3,
+        "gameTime": 57,
+        "gap": "block.minecraft.air",
+        "quantity": 67,
+        "serverTick": 57
+      }
+    ]
+  }
+]

@@ -1,0 +1,20 @@
+// Explicit, single GameTest in a new game directory. Never add to a normal build.
+gradle.projectsEvaluated {
+    def p = gradle.rootProject
+    def folder = p.findProperty('pavingScratch')
+    if (!p.shippingGame || !p.hasProperty('copperTests') || !folder)
+        throw new GradleException('Use replay.py in a disposable worktree')
+    def scratch = p.file(folder)
+    def game = new File(scratch, 'game')
+    if (!scratch.isDirectory() || game.exists() || !new File(scratch, 'mode').isFile())
+        throw new GradleException('Expected a fresh paving fixture')
+    p.sourceSets.main.java.srcDir('docs/evidence/paving-records-810/java')
+    p.layout.buildDirectory = p.file('build/paving-810')
+    p.tasks.named('compileCopperlineQuests').configure { enabled = false }
+    p.neoForge.runs.named('gameTestServer') {
+        gameDirectory = game
+        systemProperty 'coppermine.gameTests', 'paving_records_810'
+        systemProperty 'coppermine.paving810', scratch.absolutePath
+        jvmArgument '-Xmx2400m'
+    }
+}
