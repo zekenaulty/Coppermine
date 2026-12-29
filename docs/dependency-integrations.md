@@ -4,6 +4,10 @@
 
 This document is the maintained integration reference for **Create: Coppermine 0.41.0** (Minecraft Java **1.21.1**, NeoForge **21.1.268**). It records what connects where, which integrations are required or optional by side, which risks apply to saves and progression, and how to verify dependency changes. For the player-facing mod list, see [installed-mods.md](installed-mods.md). For persistence owners, including FTB team transitions and force-loading, see the [player reset investigation](player-reset-boundaries.md).
 
+## Create fan processing (#784)
+
+Create 6.0.10 reads the block tags `create:fan_transparent` and `create:fan_processing_catalysts/blasting` independently. The Sealed Blast Grate needs both. It is a solid block with no lava fluid. Leave Create in charge of the recipe and the Depot's existing Fanworks witness. On a Create update, check hot-air reach, direction with crouch-use, Depot top-face access, bucket return and the fan marks in `StarterDriveGameTests` and the generated forge in `VillageJobGameTests`. Hot air can still ignite entities. Keep the masonry stop and hood.
+
 ## Create boiler (#681)
 
 [Boiler controls and upgrade checks](steam-audit.md) · [Native load tests](../coppermine/src/testmod/java/dev/zythis/coppermine/NativeBoilerGameTests.java). Coppermine registers a heater for each compatible block through Create 6.0.10’s `BoilerHeater`. [The adapter](../coppermine/src/main/java/dev/zythis/coppermine/SolarThermalContent.java) maps the receiver and hearth levels to passive heat, one or two active heat units. Only the thermal network pays for receiver heat.

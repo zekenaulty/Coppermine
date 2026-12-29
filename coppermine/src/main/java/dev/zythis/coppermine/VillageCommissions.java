@@ -387,7 +387,7 @@ final class VillageCommissions {
             return;
         }
         for (var plan : VillageBlueprint.values()) {
-            if (paid(data, id, plan)) continue;
+            if (paid(data, id, plan) || plan.needsCoolerWorld(player.level())) continue;
             if (plan == VillageBlueprint.DEPOT && reputation < 180) continue;
             action(player, "[" + plan.title + " · " + plan.xp + " XP · " + plan.marks + " " + plan.skill
                 + " · " + plan.reward.get().getHoverName().getString() + "]", "board take " + plan.name().toLowerCase(Locale.ROOT));
@@ -440,6 +440,10 @@ final class VillageCommissions {
         var id = settlement(level, villager);
         if (id.isEmpty()) return 0;
         adoptRecords(data, Villages.in(level).site(id), id);
+        if (plan.needsCoolerWorld(level)) {
+            Copperline.say(player, VillageBlueprint.WATER_WARNING);
+            return 0;
+        }
         if (paid(data, id, plan)) return 0;
         if (plan == VillageBlueprint.DEPOT && data.getCompound("Reputation").getInt(id) < 180) {
             Copperline.say(player, "The receiving depot calls for 180 village reputation.");
