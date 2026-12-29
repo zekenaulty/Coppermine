@@ -1,0 +1,49 @@
+Java 21.0.13.1 / fc36bb53319be6392efb10a13246e912d22ab2d2
+Selected local GameTest server lines in order, without logger prefixes. One fresh world per run.
+
+-PgameTests=masonry_choice
+Running test batch 'masonry_choice:0' (2 tests)...
+MASONRY_811 path order=minecraft:stone_bricks work=2048.0 floor=64 target=68 builder_paused=false deliver=false
+MASONRY_811 path t=0 stone/home/pending/cargo/there/placed=4/64/0/0/0/0 free=0 phase=DOCKED DU=24000
+MASONRY_811 path t=2 stone/home/pending/cargo/there/placed=0/64/4/0/0/0 free=0 phase=DOCKED DU=24000
+MASONRY_811 path t=10 stone/home/pending/cargo/there/placed=0/68/0/0/0/0 free=4 phase=DOCKED DU=24000
+MASONRY_811 receiver order=minecraft:stone_bricks work=2048.0 floor=64 target=68 builder_paused=true deliver=true
+MASONRY_811 receiver t=0 stone/home/pending/cargo/there/placed=4/64/0/0/0/0 free=0 phase=DOCKED DU=24000
+MASONRY_811 receiver t=2 stone/home/pending/cargo/there/placed=0/64/4/0/0/0 free=0 phase=DOCKED DU=24000
+MASONRY_811 path t=15 stone/home/pending/cargo/there/placed=0/67/0/0/0/1 free=3 phase=DOCKED DU=24000
+MASONRY_811 receiver t=10 stone/home/pending/cargo/there/placed=0/68/0/0/0/0 free=4 phase=DOCKED DU=24000
+MASONRY_811 path t=25 stone/home/pending/cargo/there/placed=0/66/0/0/0/2 free=2 phase=DOCKED DU=24000
+MASONRY_811 receiver t=21 stone/home/pending/cargo/there/placed=0/64/0/4/0/0 free=0 phase=OUTBOUND DU=24000
+MASONRY_811 path t=35 stone/home/pending/cargo/there/placed=0/65/0/0/0/3 free=1 phase=DOCKED DU=24000
+MASONRY_811 path t=45 stone/home/pending/cargo/there/placed=0/64/0/0/0/4 free=0 phase=DOCKED DU=24000
+MASONRY_811 receiver t=102 stone/home/pending/cargo/there/placed=0/64/0/0/4/0 free=0 phase=RETURNING DU=23838
+MASONRY_811 receiver t=102 approach_offset=0, 0, 8 walker_offset=0, 0, 7 trip_ticks=81
+MASONRY_811 path t=130 stable=85 personal_open=false producer=Artisan Golem · Stone Bricks · Supply 4 × Stone to workshop stock builder=Supply 4 × Stone to workshop stock courier=Waiting · no registered port has the requested supply or space
+MASONRY_811 receiver t=140 stone/home/pending/cargo/there/placed=0/64/0/0/4/0 free=0 phase=DOCKED DU=23762
+MASONRY_811 receiver t=225 stable=85 personal_open=true producer=Artisan Golem · Stone Bricks · Supply 4 × Stone to workshop stock builder=Construction · 4 left · existing order for Stone Bricks · Artisan Golem · Stone Bricks · Supply 4 × Stone to workshop stock courier=Waiting · no registered port has the requested supply or space
+All 2 required tests passed :)
+BUILD SUCCESSFUL in 1m 8s
+
+-PgameTests=masonry_choice,construction_golem
+Running test batch 'construction_golem:0' (8 tests)...
+Running test batch 'masonry_choice:0' (2 tests)...
+MASONRY_811 receiver order=minecraft:stone_bricks work=2048.0 floor=64 target=68 builder_paused=true deliver=true
+MASONRY_811 receiver t=0 stone/home/pending/cargo/there/placed=4/64/0/0/0/0 free=0 phase=DOCKED DU=24000
+MASONRY_811 path order=minecraft:stone_bricks work=2048.0 floor=64 target=68 builder_paused=false deliver=false
+MASONRY_811 path t=0 stone/home/pending/cargo/there/placed=4/64/0/0/0/0 free=0 phase=DOCKED DU=24000
+MASONRY_811 receiver t=2 stone/home/pending/cargo/there/placed=0/64/4/0/0/0 free=0 phase=DOCKED DU=24000
+MASONRY_811 path t=2 stone/home/pending/cargo/there/placed=0/64/4/0/0/0 free=0 phase=DOCKED DU=24000
+MASONRY_811 receiver t=10 stone/home/pending/cargo/there/placed=0/68/0/0/0/0 free=4 phase=DOCKED DU=24000
+MASONRY_811 path t=10 stone/home/pending/cargo/there/placed=0/68/0/0/0/0 free=4 phase=DOCKED DU=24000
+MASONRY_811 path t=12 stone/home/pending/cargo/there/placed=0/67/0/0/0/1 free=3 phase=DOCKED DU=24000
+MASONRY_811 receiver t=21 stone/home/pending/cargo/there/placed=0/64/0/4/0/0 free=0 phase=OUTBOUND DU=24000
+MASONRY_811 path t=22 stone/home/pending/cargo/there/placed=0/66/0/0/0/2 free=2 phase=DOCKED DU=24000
+MASONRY_811 path t=32 stone/home/pending/cargo/there/placed=0/65/0/0/0/3 free=1 phase=DOCKED DU=24000
+MASONRY_811 path t=42 stone/home/pending/cargo/there/placed=0/64/0/0/0/4 free=0 phase=DOCKED DU=24000
+MASONRY_811 receiver t=102 stone/home/pending/cargo/there/placed=0/64/0/0/4/0 free=0 phase=RETURNING DU=23838
+MASONRY_811 receiver t=102 approach_offset=0, 0, 8 walker_offset=0, 0, 7 trip_ticks=81
+MASONRY_811 path t=127 stable=85 personal_open=false producer=Artisan Golem · Stone Bricks · Supply 4 × Stone to workshop stock builder=Supply 4 × Stone to workshop stock courier=Waiting · no registered port has the requested supply or space
+MASONRY_811 receiver t=140 stone/home/pending/cargo/there/placed=0/64/0/0/4/0 free=0 phase=DOCKED DU=23762
+MASONRY_811 receiver t=225 stable=85 personal_open=true producer=Artisan Golem · Stone Bricks · Supply 4 × Stone to workshop stock builder=Construction · 4 left · existing order for Stone Bricks · Artisan Golem · Stone Bricks · Supply 4 × Stone to workshop stock courier=Waiting · no registered port has the requested supply or space
+All 10 required tests passed :)
+BUILD SUCCESSFUL in 1m 8s
