@@ -200,6 +200,7 @@ public final class MasonryReversalGameTests {
                     && preview.getCompound("Send").getLong("Port") == 4, "missing alternatives " + preview);
             h.assertTrue(read().equals(new Reading(4, 64, 64, 0, 0, 0, 0, 0, GolemMobility.Phase.DOCKED)),
                     "different initial state");
+            trace(read());
             controls(initial);
             if (change == Change.WHILE_PAID) {
                 h.runAfterDelay(20, () -> reverse(Choice.HOLD));
@@ -219,6 +220,7 @@ public final class MasonryReversalGameTests {
             h.assertTrue(before.equals(read()), "changing controls moved stock");
         }
 
+        // Manual baseline. Keep the same physical readback when exercising a candidate decision.
         void controls(Choice choice) {
             h.assertFalse(drive.away(), "never seize a paid load");
             boolean brake = choice != Choice.PAVE && builder.buildOrder() != null;
@@ -268,8 +270,8 @@ public final class MasonryReversalGameTests {
                 LogUtils.getLogger().info("K2_STREET {} t={} batch={} {} DU={}", name, h.getTick() - start,
                         batch, r, drive.charge());
                 if (last != null && r.cargo == 4 && last.cargo == 0) {
-                    h.assertTrue(paid && r.phase == GolemMobility.Phase.OUTBOUND && r.receiver == last.receiver,
-                            "pickup counted as arrival");
+                    h.assertTrue(paid && r.phase == GolemMobility.Phase.OUTBOUND && r.receiver == last.receiver
+                            && r.home == last.home + last.pending - 4, "unexplained pickup");
                     pickups++;
                 }
                 if (last != null && r.receiver != last.receiver) {
@@ -290,6 +292,7 @@ public final class MasonryReversalGameTests {
 
         void observe() {
             var r = read();
+            h.assertTrue(settled < 0 || r.equals(last), "stock moved after settling " + r);
             trace(r);
             h.assertTrue(r.floor == 64 && r.home >= 64 && r.free == r.home - 64
                     && r.stone + r.home + r.pending + r.cargo + r.receiver + r.placed == 64 + batch * 4
@@ -312,14 +315,13 @@ public final class MasonryReversalGameTests {
                     controls(Choice.PAVE);
                 });
             }
-            if (!paid || r.pending != 0 || drive.away() || r.cargo != 0) return;
-
             // One of each if the player switched. Otherwise the finished path cannot spend twice.
             boolean switched = batch == 2 && change == Change.BEFORE_REFILL;
             int deliveries = switched ? 1 : first == Choice.SEND ? batch : 0;
             int paving = first == Choice.PAVE || switched ? 4 : 0;
             h.assertTrue(r.placed <= paving && r.receiver + r.cargo <= 4 * deliveries, "wrong winner " + r);
-            if (r.placed != paving || r.receiver != 4 * deliveries || plot().isEmpty() != (paving == 4)) return;
+            if (!paid || r.pending != 0 || drive.away() || r.cargo != 0
+                    || r.placed != paving || r.receiver != 4 * deliveries || plot().isEmpty() != (paving == 4)) return;
             if (settled < 0) settled = h.getTick();
             if (h.getTick() - settled < 85) return;
             checkSettlement(r, deliveries, paving);
@@ -331,6 +333,7 @@ public final class MasonryReversalGameTests {
                     && producer.batches() + builder.batches() == batch && courier.batches() == 0
                     && (paving == 4 ? builder.buildOrder() == null
                                     : builder.buildOrder() != null && builder.buildOrder().current(plot()))
+                    && player.getInventory().countItem(STONE_BRICKS) == 0 && player.getInventory().countItem(STONE) == 0
                     && player.totalExperience == 0 && BuilderSkill.marks(player) == 0
                     && player.getInventory().countItem(PAPER) == 1 && player.getOffhandItem().is(BRICK),
                     "completion or payment " + r);
