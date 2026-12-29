@@ -35,7 +35,7 @@ import numpy as np
 from PIL import Image, ImageDraw, ImageFilter
 
 from art import banner_cloth, boat_planks, canvas, chest_interior, creature_materials, material_entities, fire_family, campfire_logs, sheet_patches, potion_fluid, canvas_font, canvas_guides as guides, canvas_hud, canvas_mods, canvas_sprites, canvas_station, canvas_text, entity_uv, facesheet, pack_audit, repair as repairs, tiling, variety
-from art import approved_items
+from art import approved_items, item_contours
 from art.descriptions import Art, sha
 import canvas_portal
 
@@ -2715,6 +2715,13 @@ def pack(args):
             # Only textures the game draws, and only still ones: an animated texture keeps the game's own frames.
             skipped.append(resource)
             continue
+        if item_contours.selected(resource, record, args.size):
+            with Image.open(path) as master:
+                data = item_contours.edition(resource, master, sources.image(resource), args.size)
+            if data is not None:
+                native[resource] = data
+                written += 1
+                continue
         image = still_edition(resource, record, path, library, sources, args.size, variants, cache=cache,
                               layers=layers)
         target = out / Sources.entry(resource)
@@ -2746,6 +2753,12 @@ def pack(args):
         if found is None:
             continue
         target_source = sources.image(target_name)
+        if item_contours.selected(target_name, found[1], args.size):
+            data = item_contours.edition(target_name, found[0], target_source, args.size)
+            if data is not None:
+                native[target_name] = data
+                written += 1
+                continue
         image = edition(found[0], found[1], target_source.width * args.size // 16, target_source)
         target = out / Sources.entry(target_name)
         target.parent.mkdir(parents=True, exist_ok=True)
