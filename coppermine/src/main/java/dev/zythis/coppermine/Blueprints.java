@@ -190,7 +190,7 @@ public final class Blueprints {
         project.put(PAPER, ticket);
         project.put("OriginalSheet", sheet.save(player.registryAccess()));
         sheet.shrink(1);
-        Copperline.say(player, "Plan anchored. Crouch-use an empty hand within two blocks of the corner to recover it.");
+        Copperline.say(player, "Plan anchored. Use paper on an idle Artisan to build. Crouch-use an empty hand within two blocks of the corner to recover it.");
     }
 
     static BlockPos ground(CompoundTag project) {
@@ -204,7 +204,7 @@ public final class Blueprints {
             : Direction.byName(project.getString("Facing"));
     }
 
-    private static CompoundTag active(CompoundTag ledger) {
+    static CompoundTag active(CompoundTag ledger) {
         for (String key : PROJECTS) {
             var project = ledger.getCompound(key);
             if (project.contains(PAPER)) return project;
@@ -251,7 +251,7 @@ public final class Blueprints {
         return 1;
     }
 
-    private static boolean sameWorld(ServerPlayer player, CompoundTag plot) {
+    static boolean sameWorld(ServerPlayer player, CompoundTag plot) {
         return player.level().dimension().location().toString().equals(plot.getString("Dimension"));
     }
 
@@ -266,11 +266,8 @@ public final class Blueprints {
     private record Geometry(UUID id, Direction facing, boolean legacy, List<ConstructionPlan.Cell> cells) {}
     private static final Map<ServerPlayer, Geometry> SHAPES = new WeakHashMap<>();
 
-    static void refresh(ServerPlayer player, CompoundTag plot) {
-        if (!plot.contains(PAPER) || !sameWorld(player, plot) || !VillageCommissions.mayBuild(player)) return;
+    static List<ConstructionPlan.Cell> cells(ServerPlayer player, CompoundTag plot) {
         var level = player.serverLevel();
-        BlockPos anchor = ground(plot);
-        if (!level.hasChunkAt(anchor) || !player.blockPosition().closerThan(anchor, 128)) return;
         var ticket = plot.getCompound(PAPER);
         var id = ticket.getUUID("Copy");
         var direction = facing(plot);
@@ -280,11 +277,23 @@ public final class Blueprints {
             var spec = design(ticket).copy();
             spec.putBoolean("Legacy", legacy);
             var plan = ConstructionPlan.read(level, spec);
-            if (plan == null) return;
+            if (plan == null) return List.of();
             geometry = new Geometry(id, direction, legacy, plan.oriented(direction));
             SHAPES.put(player, geometry);
         }
-        for (var cell : geometry.cells) {
+        return geometry.cells;
+    }
+
+    static void refresh(ServerPlayer player, CompoundTag plot) {
+        if (!plot.contains(PAPER) || !sameWorld(player, plot) || !VillageCommissions.mayBuild(player)) return;
+        var level = player.serverLevel();
+        BlockPos anchor = ground(plot);
+        if (!level.hasChunkAt(anchor) || !player.blockPosition().closerThan(anchor, 128)) return;
+        var ticket = plot.getCompound(PAPER);
+        var direction = facing(plot);
+        var cells = cells(player, plot);
+        if (cells.isEmpty()) return;
+        for (var cell : cells) {
             var pos = anchor.offset(cell.offset());
             if (!level.hasChunkAt(pos)) return;
             if (!cell.matches(level, pos)) {
@@ -293,7 +302,7 @@ public final class Blueprints {
             }
         }
         if (plot.getBoolean("Built")) return;
-        for (var cell : geometry.cells) {
+        for (var cell : cells) {
             var pos = anchor.offset(cell.offset());
             if (!level.getWorldBorder().isWithinBounds(pos) || !IntegrationContent.mightModify(player, pos, InteractionHand.MAIN_HAND)) return;
         }

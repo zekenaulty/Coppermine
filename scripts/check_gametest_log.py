@@ -18,7 +18,8 @@ import production_benchmark as benchmark
 # #786 and #796 add four ocean floor and four village spacing checks.
 # #784 adds eleven work surface, assembly bench and recovery tests.
 # #784 adds four alternative, shared power and safety checks.
-MIN_REQUIRED = 2213
+# #781 adds eight placed construction worker checks.
+MIN_REQUIRED = 2221
 BATCHES = json.loads((Path(__file__).parent / "fixtures/gametest_batches.json").read_text(encoding="utf-8"))
 BATCH = re.compile(r"Running test batch '([^']+)' \((\d+) tests\)\.\.\.")
 MARKERS = (
