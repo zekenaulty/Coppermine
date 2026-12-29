@@ -51,9 +51,55 @@ Both fan houses take a **5×4** floor and roof, with three posts at each corner.
 
 Face into the front of the workshop. The **violet box** spans two blocks to the left of the clicked corner, six to the right and eight forward. Count the corner itself for a 9×9 lot. Allow 16 layers including the floor for a mill and nine for each other starter. Put two parallel workshops nine blocks apart to fit their lots side by side. You need building access across the whole box. Excavate and build only what the small guide shows.
 
-A resident reserves the lot at inspection. A personal copy reserves its own lot on completion without any village or reward credit. You can recover an unfinished sheet without leaving a claim. Finished lots keep other workshops and commissions out, even if you later remove the blocks by hand. Ordinary building is still allowed. Choose a lasting site. Retirement and in-place upgrades are future work in [#784](https://github.com/zekenaulty/Coppermine/issues/784).
+A resident reserves the lot at inspection. A personal copy reserves its own lot on completion without any village or reward credit. You can recover an unfinished sheet without leaving a claim. Finished lots keep other workshops and commissions out, even if you later remove the blocks by hand. Ordinary building is still allowed. Choose a lasting site. Retirement and later branches are future work in [#784](https://github.com/zekenaulty/Coppermine/issues/784).
 
-Each completed workshop has its own ID, retained through sheet recovery. The dimension's commission ledger tracks the builder, settlement if present, ground, facing, entrance, crank, bounds, stage, branch and layout version. The door stays two blocks right of the ground anchor. A future industrial template starts six blocks right and runs left, putting its central connector at that door. Both advanced mill branches fit within the lot. Moving or reusing live machines safely is a separate step.
+Each completed workshop has its own ID, retained through sheet recovery. The dimension's commission ledger tracks the builder, settlement if present, ground, facing, entrance, drive coupling, bounds, stage, branch and layout version. The door stays two blocks right of the ground anchor. A future industrial template starts six blocks right and runs left, putting its central connector at that door. Both advanced mill branches fit within the lot. Moving or reusing live machines safely is a separate step.
+
+### Upgrade one mill to water power
+
+**Crouch-use a plain book on the millstone** of your inspected milling house or completed personal copy. The eight characters at the top identify this mill. The book stays in your hand. You need Survival building access to the whole existing lot, in a world where water stays. Finish or set aside any other active blueprint first.
+
+The plan looks down from above, entrance at the bottom. Use the arrows for floor through roof. Hover a square for its position and the part it needs. **This layer** narrows the bill. **Guide layer** projects only that level in the world. **Guide all** shows every remaining change. Either guide starts the trial. Back closes the book without canceling.
+
+| Mark | What to do |
+| --- | --- |
+| = Keep | Leave matching blocks, access spaces and the original millstone in place. |
+| + Add | Supply the missing part. Let the second water cell fill from the first. |
+| / Swap | Recover the downward hand crank with a wrench. Its spot becomes the new coupling. |
+| ! Blocked | Inspect the obstruction. Preserve contents and connected machines before deciding what to move. The guide never moves or breaks anything. |
+
+#### Build from the doorway toward the back
+
+Start with two small Cogwheels, a Vertical Gearbox, a Shaft, one ordinary Water Wheel, one water bucket, wheat and up to eight full blocks such as cobblestone. Two form the trough bottom, so a sound existing floor saves two. Avoid ice, sponge, gravity blocks, waterloggable parts and containers. The guide flags a misaligned drive part so you can reorient it and reuse it.
+
+1. Leave the millstone where it is, including goods inside. Recover the crank. Crouch-place one small cog on the floor under the stone and one on the next floor block toward the rear. Both axles point up.
+2. Stand behind the shelter facing the millstone. Fit a **Vertical Gearbox** on top of the rear cog. A shaft should face the back. Extend it one block away from the building.
+3. Build the two-cell trough past the shaft. Follow the diagram looking into the building from the front. Each row runs left to right. The bottom of each water cell needs a full block. Build all six banks before pouring.
+4. Pour one bucket into the cell in line with the shaft. Let it flow to the right. Mount the wheel on the end of the shaft above the source. Both open sides of the wheel need clearance. If you need to take down a bank, collect the water first.
+
+```text
+               Rear
+          ·   #   #   ·
+          #   S → ~   #
+          ·   #   #   ·
+          P   C   ·   P
+          ·   C   ·   ·
+          ·   ·   ·   ·
+          P   ·   ·   P
+               Door
+
+Layer 1   # bank   S source   ~ flow   C cog   P post
+```
+
+A fresh set of drive parts takes eight shafts, fourteen planks and one Andesite Casing with Create’s standard recipes. Craft six cogs and use four around the casing in the corners for the Vertical Gearbox. Surround another shaft with eight planks for the wheel. The last shaft connects the two.
+
+#### Prove the new drive
+
+Start a **fresh wheat batch** after selecting a guide. Use the single local wheel for the trial. Extra generators, unloaded power sources and an overloaded line cannot qualify. Stockpiled flour and wheat already turning when you started the guide do not count. If you replace the wheel, run another batch. You can collect finished flour immediately.
+
+Crouch-use the book again. When **Batch proven** appears, choose **Finish** while the drive is still running. Only this mill advances to stage II. The building ID, lot, entrance, drive position and commission history stay attached. No new job reward is paid. The Millwright's Ledger still has its own requirements for compact mills.
+
+You can save mid-build. Reopen the book to see what remains. **Cancel** leaves every block and item in place and discards the trial. If you cannot reach the millstone, use `/coppermine village board recover`. Restart with the book and a fresh wheat batch. A canceled guide never releases the workshop's lot.
 
 ## The village noticeboard
 

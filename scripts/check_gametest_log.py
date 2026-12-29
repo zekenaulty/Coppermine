@@ -12,8 +12,9 @@ import production_benchmark as benchmark
 # #285 adds the requester move and undo check in home_move_requester.
 # #745 adds three checks for suspended terrain and retained undo in home_terrain.
 # #784 adds three processing trials and the sealed grate check.
+# #784 adds seven claim, conversion and drive checks in mill_upgrade.
 # #781 covers the station supply planner and its kiln and Artisan example.
-MIN_REQUIRED = 2152
+MIN_REQUIRED = 2159
 BATCHES = json.loads((Path(__file__).parent / "fixtures/gametest_batches.json").read_text(encoding="utf-8"))
 BATCH = re.compile(r"Running test batch '([^']+)' \((\d+) tests\)\.\.\.")
 MARKERS = (
