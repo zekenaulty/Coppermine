@@ -1,0 +1,7 @@
+Steward · K2 · informed baseline at 2ba1df09112f5c9a61ac6e2975e1defc776345f7
+I played the K1 prototype. I know Deliver repeats and a worked example is not a reservation. I have not played the landed table. I want exactly four bricks delivered, then four pavers, with no third trip.
+
+Prediction before this run
+Start with the personal builder assigned but braked, a producer available and a linked Deliver courier switched off. Protect 64 and keep 68. With no loose bricks my first choice on Trip will be the send alternative. I expect no delivery until I enable the route at the worker. If I pick paving in Trip after the first delivery and leave the controls alone, I expect the next load to go to the receiver again. I would switch delivery off while docked, then release the builder before any refill. I expect three world-changing decisions in total, two after the first delivery. I do not know whether the current screen will tell me when I can safely stop attending it.
+
+Count one intervention per deliberate control change affecting the recipient. List separate visits, previews, supply inputs, setup, observation and retries separately. Keep four-stone refills under fixture control to give me a definite interval before pickup. The supply gap itself counts as help, not a guarantee for continuous production. Check the receiver drawer, four floor cells, home reserve, paid or carried stock and what the next refill does.

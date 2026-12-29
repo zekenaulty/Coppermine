@@ -1,0 +1,47 @@
+mark,plain,floor,free,other,pending,cargo,port,path,need
+ready,68,64,4,0,0,0,0,0,0
+higher floor,68,128,0,0,0,0,0,0,0
+restored floor,68,64,4,0,0,0,0,0,0
+ready,68,64,4,0,0,0,0,0,0
+help arrived,68,64,4,0,0,0,4,0,0
+already served,68,64,4,0,0,0,4,0,0
+after help,64,64,0,0,0,0,4,4,4
+ready,68,64,4,0,0,0,0,0,0
+withdrawn,64,64,0,0,0,0,0,0,4
+named instead,64,64,0,4,0,0,0,0,0
+no plain pavers,64,64,0,4,0,0,0,0,0
+ready,64,64,0,0,0,0,0,0,4
+only three,67,64,3,0,0,0,0,0,1
+three pavers,64,64,0,0,0,0,0,3,4
+final paver,67,64,3,0,0,0,0,4,1
+ready,68,64,4,0,0,0,0,0,0
+paid before spawn,64,64,0,0,0,4,0,0,4
+departure refunded,68,64,4,0,0,0,0,0,0
+after refund,64,64,0,0,0,0,0,4,4
+ready,68,64,4,0,0,0,0,0,0
+provisional paver,67,64,3,0,0,0,0,1,1
+placement refunded,68,64,4,0,0,0,0,0,0
+courier paid,64,64,0,0,0,4,0,0,4
+ready,64,64,0,0,0,0,0,0,4
+unpaid,64,64,0,0,0,0,0,0,4
+released,68,64,4,0,0,0,0,0,0
+after release,64,64,0,0,0,0,0,4,4
+ready,68,64,4,0,0,0,0,0,0
+full before pay,68,64,4,0,0,0,256,0,0
+no room,68,64,4,0,0,0,256,0,0
+ready,64,64,0,0,0,0,0,0,4
+other job paid,64,64,0,0,0,0,0,0,4
+paid once,64,64,0,0,0,4,0,0,4
+recall is not a refund,64,64,0,0,0,4,0,0,4
+following load,64,64,0,0,0,4,0,4,4
+ready,68,64,4,0,0,0,0,0,0
+path-first,67,64,3,0,0,0,0,1,1
+path-first,66,64,2,0,0,0,0,2,2
+path-first,65,64,1,0,0,0,0,3,3
+path-first,64,64,0,0,0,0,0,4,4
+stale fit,64,64,0,0,0,0,0,4,4
+ready,68,64,4,0,0,0,0,0,0
+paused,68,64,4,0,0,0,0,0,0
+ready,68,64,4,0,0,0,0,0,0
+help on path,68,64,4,0,0,0,0,1,0
+three gaps,68,64,4,0,0,0,0,1,0

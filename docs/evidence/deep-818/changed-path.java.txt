@@ -1,0 +1,14 @@
+
+    @GameTest(template = "works_lot", batch = BATCH)
+    public static void changedPathDuringFit(GameTestHelper h) {
+        run(h, p -> {
+            p.port.checksLeft = 3;
+            p.port.afterFit = () -> {
+                p.crew.level.setBlockAndUpdate(p.path.missing.getFirst(), Blocks.STONE_BRICKS.defaultBlockState());
+                p.check("help on path", 68, 0, 0, 0, 1);
+            };
+            p.choose(false);
+            h.assertTrue(p.port.afterFit == null, "missed the fit");
+            p.check("three gaps", 68, 0, 0, 0, 1);
+        });
+    }
