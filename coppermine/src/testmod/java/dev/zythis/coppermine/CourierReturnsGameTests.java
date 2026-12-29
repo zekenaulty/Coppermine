@@ -207,6 +207,24 @@ public final class CourierReturnsGameTests {
     }
 
     @GameTest(batch = BATCH, template = "test_room", timeoutTicks = 500)
+    public static void revokedHomeAccessKeepsLoadUntilRestored(GameTestHelper h) {
+        var t = new Trip(h, "locked-home", true);
+        var registry = t.level.registryAccess();
+        t.walking().thenExecute(() -> {
+            t.route.configure(t.scene.owner());
+            var saved = t.source.saveCustomOnly(registry);
+            new LockCode("K1 key").addToTag(saved);
+            t.source.loadCustomOnly(saved, registry);
+        }).thenWaitUntil(() -> h.assertTrue(t.route.status().contains("restore original"), "blocked refund"))
+                .thenExecute(t::reload).thenIdle(45).thenExecute(() -> {
+                    t.check("held", 64, 4, 0);
+                    var saved = t.source.saveCustomOnly(registry);
+                    saved.remove("Lock");
+                    t.source.loadCustomOnly(saved, registry);
+                }).thenWaitUntil(t::docked).thenExecute(() -> t.check("home", 68, 0, 0)).thenSucceed();
+    }
+
+    @GameTest(batch = BATCH, template = "test_room", timeoutTicks = 500)
     public static void twoFreeBarrelSpacesReturnOnlyTheRemainder(GameTestHelper h) {
         var t = new Trip(h, "partial", false);
         t.walking().thenExecute(() -> {

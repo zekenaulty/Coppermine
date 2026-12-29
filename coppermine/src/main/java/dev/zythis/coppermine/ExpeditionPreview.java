@@ -98,12 +98,12 @@ final class ExpeditionPreview {
             return Math.min(4, order.pending());
         }
         if (table.availableSupply(order.target()) >= 4) {
-            data.putString("Reason", "Ready · four plain bricks free");
+            data.putString("Reason", "Ready · four free");
             return 0;
         }
         if (order.paused()) data.putString("Reason", "Paused · resume in Orders");
         else if (deficit == 0) data.putString("Reason", order.stock() > table.physicalSupply(order.target())
-                ? "Target counts variants · supply plain" : "Target met · raise it for surplus");
+                ? "Supply plain bricks" : "Raise target for surplus");
         else {
             var recipe = WorkshopPlanner.producer((net.minecraft.server.level.ServerLevel)table.getLevel(), order.recipe());
             if (recipe == null || recipe.kind() != WorkshopPlanner.Kind.CRAFT || recipe.inputs().size() != 4
@@ -112,14 +112,14 @@ final class ExpeditionPreview {
                 data.putString("Reason", "Select the four-stone craft");
             } else if (!table.coordinator().canStart(table, order, crew)) {
                 boolean building = crew.stream().anyMatch(w -> w instanceof ArtisanGolemEntity a && a.buildOrder() != null);
-                data.putString("Reason", building ? "Add a producer or pause this order" : "Check producer · " + order.status());
+                data.putString("Reason", building ? "Add producer or pause order" : "Check producer · " + order.status());
             } else {
                 long stone = table.availableSupply(new ItemStack(STONE));
                 if (stone >= 4) {
-                    data.putString("Reason", "Expected · 4 stone → 4 bricks");
+                    data.putString("Reason", "Expected 4 stone → 4 bricks");
                     return 4;
                 }
-                data.putString("Reason", "Supply " + (4 - stone) + " more unprotected stone");
+                data.putString("Reason", "Add " + (4 - stone) + " free stone");
             }
         }
         return 0;
@@ -141,9 +141,9 @@ final class ExpeditionPreview {
         // Peek rather than creating a new commission ledger when the viewer has never built anything.
         var ledger = viewer.getPersistentData().getCompound(Player.PERSISTED_NBT_TAG)
                 .getCompound("CoppermineCopperline").getCompound("VillageCommissions");
-        var plot = Blueprints.active(ledger);
+        var plot = ledger.getCompound(Blueprints.PERSONAL);
         var paper = plot.getCompound(Blueprints.PAPER);
-        if (!paper.hasUUID("Copy") || plot.getBoolean("Consumed") || paper.contains("Palette")
+        if (!paper.hasUUID("Copy") || Blueprints.active(ledger) != plot || plot.getBoolean("Consumed") || paper.contains("Palette")
                 || ConstructionPlan.works(paper.getString("Design")) != VillageBlueprint.WALK)
             return Destination.blocked("Anchor a personal Footpath lanterns plan");
         var level = viewer.serverLevel();
@@ -178,6 +178,9 @@ final class ExpeditionPreview {
             if (artisan.workRpm() == 0) return Destination.blocked("Power the builder");
             assigned = true;
         }
+        if (!assigned && !data.getBoolean("Brake") && crew.stream().noneMatch(w -> w instanceof ArtisanGolemEntity
+                && w.getBlockPos().closerThan(ground, 64)))
+            return Destination.blocked("Attach Artisan within 64 of path");
         var site = new ConstructionSupply.Site(viewer.getUUID(), paper.getUUID("Copy"), level.dimension().location(),
                 ground, Blueprints.facing(plot));
         return new Destination(site, need, assigned, "4 pavers · " + (assigned ? "assigned" : data.getBoolean("Brake") ? "braked" : "needs paper")
