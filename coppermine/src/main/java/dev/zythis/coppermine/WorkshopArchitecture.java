@@ -70,6 +70,9 @@ final class WorkshopArchitecture {
     static void front(WorkshopPlan.Builder b, VillageBlueprint f) {
         boolean fans = f == VillageBlueprint.WASH_HOUSE || f == VillageBlueprint.BLAST_HOUSE;
         int right = fans ? 5 : 4;
+        // Preserve both solid variants of the old gable infill behind a new grille option.
+        Block local = alternative(ridge(f));
+        var grille = local == null ? List.of(Blocks.IRON_BARS, ridge(f)) : List.of(Blocks.IRON_BARS, ridge(f), local);
         // Stepped gable with a high window. Long eaves shade the loading slot and the old hand posts.
         for (int d = 0; d <= 3; d++) {
             for (int r = -1; r <= right; r++) {
@@ -80,8 +83,7 @@ final class WorkshopArchitecture {
                 if (d == 0 || d == 3) {
                     for (int y = 5; y < 5 + rise; y++) {
                         if (d == 0 && rise == 1)
-                            b.trim(r, y, d, Blocks.WAXED_COPPER_GRATE.defaultBlockState(), "Lantern grille",
-                                List.of(Blocks.IRON_BARS, ridge(f)));
+                            b.trim(r, y, d, Blocks.WAXED_COPPER_GRATE.defaultBlockState(), "Lantern grille", grille);
                         else place(b, r, y, d, y == 6 ? Blocks.GLASS : ridge(f), "Gable infill");
                     }
                 }

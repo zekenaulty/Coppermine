@@ -132,7 +132,13 @@ public final class WorkshopPortsGameTests {
                 var edge = cells.stream().filter(cell -> lot.ground().offset(cell.offset()).equals(eave)).findFirst().orElseThrow();
                 level.setBlockAndUpdate(eave, edge.alternatives().getFirst().defaultBlockState());
                 level.setBlockAndUpdate(lot.local(0, 5, 1), Blocks.GLOWSTONE.defaultBlockState());
-                h.assertTrue(plan.ready(level, lot), "solid roof or local light refused");
+                var infill = switch (family) {
+                    case MIX_HOUSE, WASH_HOUSE -> Blocks.STONE_BRICKS;
+                    case MILL_HOUSE, SAWMILL -> Blocks.OAK_PLANKS;
+                    default -> Blocks.DEEPSLATE_TILES;
+                };
+                level.setBlockAndUpdate(lot.local(0, 5, 0), infill.defaultBlockState());
+                h.assertTrue(plan.ready(level, lot), "solid roof, local infill or light refused");
                 if (family == VillageBlueprint.BLAST_HOUSE) {
                     h.assertTrue(WorkshopFanDrive.safe(level, lot, family), "unprotected exhaust after delivery");
                     for (var pos : BlockPos.betweenClosed(lot.local(-2, 0, 0), lot.local(6, 8, 8))) {
