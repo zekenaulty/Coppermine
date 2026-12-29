@@ -195,7 +195,8 @@ record ConstructionJob(UUID owner, UUID copy, UUID assignment, BlockPos station,
                     if (!pos.closerThan(worker.getBlockPos(), CopperlineConfig.mobileRange()))
                         return progress + "move dock closer to " + pos.toShortString();
                     if (body == null) {
-                        int count = (int)missing.stream().filter(c -> allowed(c, stack.getItem())).limit(16).count();
+                        int count = (int)missing.stream().filter(c -> c.offset().getY() == cell.offset().getY()
+                                && allowed(c, stack.getItem())).limit(16).count();
                         return trip.dispatch(table, pos, stack, count);
                     }
                     if (!pos.equals(trip.target())) {

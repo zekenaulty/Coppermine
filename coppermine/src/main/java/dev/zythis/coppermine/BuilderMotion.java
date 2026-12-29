@@ -96,7 +96,7 @@ final class BuilderMotion {
         var to = Vec3.atBottomCenterOf(steps.getFirst());
         var delta = to.subtract(body.position());
         double distance = delta.length();
-        if (distance < (flying ? .065 : .145)) {
+        if (distance < (flying ? .006 : .145)) {
             steps.removeFirst();
             closest = Double.MAX_VALUE;
             stalled = 0;
@@ -147,7 +147,12 @@ final class BuilderMotion {
             var p = node.pos();
             if (node.cost() > costs.get(p)) continue;
             var eyes = Vec3.atBottomCenterOf(p).add(0, body.getEyeHeight(), 0);
-            if (building ? !p.equals(goal) && p.getY() >= goal.getY() - (high(body, goal) ? 0 : 1) && visible(body, eyes, goal) : p.equals(goal)) {
+            // A diagonal line through the exact edge of the preceding block can be clear
+            // from the cell centre but occluded from the real approach. Choose a face instead.
+            boolean adjacent = p.getX() == goal.getX() || p.getZ() == goal.getZ();
+            boolean approach = adjacent && !p.equals(goal) && p.getY() >= goal.getY() - (high(body, goal) ? 0 : 1)
+                    && visible(body, eyes, goal);
+            if (building ? approach : p.equals(goal)) {
                 flying = rotor && body.builderFlying();
                 for (var n = node; n.previous() != null; n = n.previous()) {
                     steps.addFirst(n.pos());

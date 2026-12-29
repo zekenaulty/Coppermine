@@ -214,4 +214,28 @@ public final class MobileConstructionGameTests {
                     && kiln.countItem(Items.COBBLESTONE) == 0 && kiln.countItem(Items.STONE) == 0
                     && s.bodies().isEmpty(), "raw processing · " + s.info())).thenExecute(s::finish);
     }
+
+    @GameTest(template = "works_lot", batch = BATCH, timeoutTicks = 1650)
+    public static void continuousUpperCoursesDoNotReportPhantomObstructions(GameTestHelper h) {
+        var pattern = new java.util.ArrayList<Integer>();
+        for (int y = 0; y < 3; y++) {
+            for (int x = 0; x < 5; x++)
+                if (x != 2 || y == 2) pattern.addAll(List.of(x,y,0,0));
+            for (int z = 1; z < 5; z++) pattern.addAll(List.of(0,y,z,0));
+        }
+        for (int z = -1; z < 6; z++) pattern.addAll(List.of(-1,3,z,0));
+        var s = setup(h, "Roofer", pattern.size() / 4, pattern.stream().mapToInt(i -> i).toArray());
+        s.owner.setPos(Vec3.atBottomCenterOf(s.at.east(6)));
+        s.dock.builder.fit(s.owner, new ItemStack(CompanionContent.ROTOR.get()));
+        var blocked = new java.util.ArrayList<String>();
+        h.onEachTick(() -> {
+            if (s.dock.status().contains("No route") && blocked.isEmpty()) blocked.add(s.info());
+        });
+        h.startSequence().thenWaitUntil(() -> h.assertTrue(!s.dock.hasPersonalOrder() && !s.dock.mobility.away(),
+                "roof incomplete · " + s.info() + blocked)).thenExecute(() -> {
+            h.assertTrue(s.stock() == 0 && blocked.isEmpty() && s.empty(s.at.east(2))
+                    && !s.empty(s.at.west().above(3).north()), "corner or overhang · " + blocked);
+            s.finish();
+        });
+    }
 }

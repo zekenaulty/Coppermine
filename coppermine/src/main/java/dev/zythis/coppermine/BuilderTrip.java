@@ -170,7 +170,8 @@ final class BuilderTrip {
                     dock.endBuild();
                     drive.returnHome("Construction ended · returning");
                 } else if (load.isEmpty()) drive.returnHome("Returning for supplies");
-                else if (goal.equals(target) || target == null) pause(result);
+                else if (target == null) drive.returnHome(result);
+                else if (goal.equals(target)) pause(result);
             }
         }
     }
