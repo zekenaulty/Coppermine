@@ -138,7 +138,6 @@ public final class MasonryReversalGameTests {
                     "delivery setup");
             h.assertTrue(home.depositDrawer(-1, bricks.copyWithCount(64), false).isEmpty()
                     && home.setReserveStacks(bricks, 1), "protected stack");
-            feed();
             player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(PAPER));
             player.setItemInHand(InteractionHand.OFF_HAND, new ItemStack(BRICK));
             use(builder.getBlockPos());
@@ -148,7 +147,7 @@ public final class MasonryReversalGameTests {
 
             h.runAfterDelay(20, () -> begin(initial));
             h.onEachTick(() -> {
-                if (orderId > 0) observe();
+                if (last != null) observe();
             });
         }
 
@@ -186,22 +185,32 @@ public final class MasonryReversalGameTests {
             player.containerMenu = menu;
             menu.apply(player, new CoordinatorMenu.Edit(4, CoordinatorMenu.Action.SAVE, 0, bricks,
                     ResourceLocation.withDefaultNamespace("stone_bricks"), true, 68));
+            player.containerMenu = player.inventoryMenu;
+            var orders = home.coordinator().orders(home);
+            h.assertTrue(orders.size() == 1, "one Keep 68");
+            orderId = orders.getFirst().id();
+            use(lever); // Give the active builder a full cycle before choosing, with no raw stock yet.
+            h.runAfterDelay(20, () -> chooseAndSupply(initial));
+        }
+
+        void chooseAndSupply(Choice initial) {
+            start = h.getTick();
             var trip = new CoordinatorMenu(5, player.getInventory(), home.getBlockPos(), home);
             player.containerMenu = trip;
             h.assertTrue(trip.clickMenuButton(player, CoordinatorMenu.TRIP), "open Trip");
             trip.broadcastChanges();
             player.containerMenu = player.inventoryMenu;
-            var orders = home.coordinator().orders(home);
-            h.assertTrue(orders.size() == 1, "one Keep 68");
-            orderId = orders.getFirst().id();
-            start = h.getTick();
             var preview = trip.snapshot.getCompound("Trip");
-            h.assertTrue(preview.getInt("Batch") == 4 && preview.getCompound("Pave").getLong("Path") == 4
-                    && preview.getCompound("Send").getLong("Port") == 4, "missing alternatives " + preview);
-            h.assertTrue(read().equals(new Reading(4, 64, 64, 0, 0, 0, 0, 0, GolemMobility.Phase.DOCKED)),
-                    "different initial state");
-            trace(read());
+            h.assertTrue(preview.getBoolean("Paving") && !preview.getBoolean("Sending")
+                    && preview.getInt("Pavers") == 4 && !builder.isPausedByRedstone() && !drive.enabled(),
+                    "expected assigned running builder and idle courier " + preview);
+            var empty = new Reading(0, 64, 64, 0, 0, 0, 0, 0, GolemMobility.Phase.DOCKED);
+            h.assertTrue(read().equals(empty), "different opening state");
+            trace(empty);
             controls(initial);
+            h.assertTrue(read().equals(empty), "choice moved stock");
+            feed();
+            trace(read());
             if (change == Change.WHILE_PAID) {
                 h.runAfterDelay(20, () -> reverse(Choice.HOLD));
                 h.runAfterDelay(40, () -> reverse(first));
