@@ -1,0 +1,87 @@
+package dev.zythis.coppermine;
+
+import java.util.Deque;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.level.block.BarrelBlock;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.entity.BarrelBlockEntity;
+
+/** Optional lid-up catches beside the Assay Works. The washer's saved FIFO is the only buffer.
+ * The caller supplies the registered Tier V wash socket, even while the site is stopped. */
+final class AssayRecovery {
+    private AssayRecovery() {}
+
+    private enum Catch {
+        TAILS(1, 7), METAL(2, 6);
+
+        final int right, depth;
+
+        Catch(int right, int depth) {
+            this.right = right;
+            this.depth = depth;
+        }
+
+        BlockPos at(WorkshopLot lot) {
+            return lot.local(right, 5, depth);
+        }
+    }
+
+    private static Catch route(ItemStack head) {
+        if (head == null || head.isEmpty() || !head.isComponentsPatchEmpty()) return null;
+        if (head.is(Items.FLINT) || head.is(Items.CLAY_BALL)) return Catch.TAILS;
+        if (head.is(Items.IRON_NUGGET)) return Catch.METAL;
+        var id = BuiltInRegistries.ITEM.getKey(head.getItem());
+        return id.equals(Copperline.id("gold_fines")) || id.equals(Copperline.id("tin_fines")) ? Catch.METAL : null;
+    }
+
+    private static boolean upright(ServerLevel level, BlockPos pos) {
+        var state = level.getBlockState(pos);
+        return state.is(Blocks.BARREL) && state.getValue(BarrelBlock.FACING) == Direction.UP;
+    }
+
+    /** Pure guard for both inspection and extraction below. Losing power or one bin must
+     * not turn a recoverable fine into furnace feed. The player's hand remains available. */
+    static boolean holds(HydraulicWashingChamberEntity washer, WorkshopLot lot, ItemStack head) {
+        if (lot == null || route(head) == null || !(washer.getLevel() instanceof ServerLevel level)
+                || !washer.getBlockPos().equals(lot.local(1, 5, 6))) return false;
+        var tails = Catch.TAILS.at(lot);
+        var metal = Catch.METAL.at(lot);
+        return !level.hasChunkAt(tails) || !level.hasChunkAt(metal) || upright(level, tails) || upright(level, metal);
+    }
+
+    /** Called once at the start of a server tick. Move at most one head to one vanilla
+     * barrel slot. Report a real change so the chamber saves even a partial withdrawal. */
+    static boolean collect(HydraulicWashingChamberEntity washer, WorkshopLot lot, Deque<ItemStack> discharge) {
+        var head = discharge.peekFirst();
+        if (!holds(washer, lot, head) || !washer.workingDrive()) return false;
+        var level = (ServerLevel) washer.getLevel();
+        var pos = route(head).at(lot);
+        if (!level.hasChunkAt(pos) || !upright(level, pos)
+                || !(level.getBlockEntity(pos) instanceof BarrelBlockEntity bin) || bin.getLootTable() != null) return false;
+        int empty = -1;
+        int slot = -1;
+        for (int i = 0; i < bin.getContainerSize(); i++) {
+            var old = bin.getItem(i);
+            if (old.isEmpty()) {
+                if (empty < 0) empty = i;
+            } else if (ItemStack.isSameItemSameComponents(head, old) && old.getCount() < bin.getMaxStackSize(head)) {
+                slot = i;
+                break;
+            }
+        }
+        if (slot < 0) slot = empty;
+        if (slot < 0 || !WorkshopSpecialists.active(washer)) return false;
+        int stored = bin.getItem(slot).getCount();
+        int moved = Math.min(head.getCount(), bin.getMaxStackSize(head) - stored);
+        bin.setItem(slot, head.copyWithCount(stored + moved));
+        head.shrink(moved);
+        if (head.isEmpty()) discharge.removeFirst();
+        bin.setChanged();
+        return true;
+    }
+}
