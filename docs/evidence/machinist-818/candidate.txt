@@ -1,0 +1,69 @@
+Java 21.0.13.1 / Dispatch f3689fcfc98e3561829bf488ff439d0ecc83dfaa
+Fixture fa31b55a82fb0261b901b698d0927411ee7a45e7 with candidate.patch / Java blob d4a6d7cff55f5aea5546e3844a353ea2361591e6
+-PgameTests=masonry_reversal,masonry_choice
+Selected server lines by case in tick order, logger prefixes removed. Seven manual repeats show settlements only.
+
+Running test batch 'masonry_choice:0' (3 tests)...
+Running test batch 'masonry_reversal:0' (9 tests)...
+
+K2_STREET Once t=0 batch=1 Reading[stone=0, home=64, floor=64, free=0, pending=0, cargo=0, receiver=0, placed=0, phase=DOCKED] DU=24000
+K2_STREET Once t=0 preferPort=true Reading[stone=0, home=64, floor=64, free=0, pending=0, cargo=0, receiver=0, placed=0, phase=DOCKED]
+K2_STREET Once t=0 batch=1 Reading[stone=4, home=64, floor=64, free=0, pending=0, cargo=0, receiver=0, placed=0, phase=DOCKED] DU=24000
+K2_STREET Once t=1 batch=1 Reading[stone=0, home=64, floor=64, free=0, pending=4, cargo=0, receiver=0, placed=0, phase=DOCKED] DU=24000
+K2_STREET Once t=1 batch=1 paid_by=east rpm=16.0
+K2_STREET Once t=129 batch=1 Reading[stone=0, home=68, floor=64, free=4, pending=0, cargo=0, receiver=0, placed=0, phase=DOCKED] DU=24000
+K2_STREET Once t=135 batch=1 Reading[stone=0, home=64, floor=64, free=0, pending=0, cargo=4, receiver=0, placed=0, phase=OUTBOUND] DU=24000
+K2_STREET Once t=216 batch=1 Reading[stone=0, home=64, floor=64, free=0, pending=0, cargo=0, receiver=4, placed=0, phase=RETURNING] DU=23838
+K2_STREET Once t=254 batch=1 Reading[stone=0, home=64, floor=64, free=0, pending=0, cargo=0, receiver=4, placed=0, phase=DOCKED] DU=23762
+K2_STREET Once t=339 settled=1 brake=false Deliver=false trips=1 Reading[stone=0, home=64, floor=64, free=0, pending=0, cargo=0, receiver=4, placed=0, phase=DOCKED] DU=23762
+K2_STREET Once t=339 batch=2 Reading[stone=4, home=64, floor=64, free=0, pending=0, cargo=0, receiver=4, placed=0, phase=DOCKED] DU=23762
+K2_STREET Once t=340 batch=2 Reading[stone=0, home=64, floor=64, free=0, pending=4, cargo=0, receiver=4, placed=0, phase=DOCKED] DU=23762
+K2_STREET Once t=340 batch=2 paid_by=east rpm=16.0
+K2_STREET Once t=467 batch=2 Reading[stone=0, home=68, floor=64, free=4, pending=0, cargo=0, receiver=4, placed=0, phase=DOCKED] DU=23762
+K2_STREET Once t=475 batch=2 Reading[stone=0, home=67, floor=64, free=3, pending=0, cargo=0, receiver=4, placed=1, phase=DOCKED] DU=23762
+K2_STREET Once t=485 batch=2 Reading[stone=0, home=66, floor=64, free=2, pending=0, cargo=0, receiver=4, placed=2, phase=DOCKED] DU=23762
+K2_STREET Once t=495 batch=2 Reading[stone=0, home=65, floor=64, free=1, pending=0, cargo=0, receiver=4, placed=3, phase=DOCKED] DU=23762
+K2_STREET Once t=505 batch=2 Reading[stone=0, home=64, floor=64, free=0, pending=0, cargo=0, receiver=4, placed=4, phase=DOCKED] DU=23762
+K2_STREET Once t=590 settled=2 brake=false Deliver=false trips=1 Reading[stone=0, home=64, floor=64, free=0, pending=0, cargo=0, receiver=4, placed=4, phase=DOCKED] DU=23762
+
+K2_STREET Undo t=0 batch=1 Reading[stone=0, home=64, floor=64, free=0, pending=0, cargo=0, receiver=0, placed=0, phase=DOCKED] DU=24000
+K2_STREET Undo t=0 preferPort=true Reading[stone=0, home=64, floor=64, free=0, pending=0, cargo=0, receiver=0, placed=0, phase=DOCKED]
+K2_STREET Undo t=0 batch=1 Reading[stone=4, home=64, floor=64, free=0, pending=0, cargo=0, receiver=0, placed=0, phase=DOCKED] DU=24000
+K2_STREET Undo t=1 batch=1 Reading[stone=0, home=64, floor=64, free=0, pending=4, cargo=0, receiver=0, placed=0, phase=DOCKED] DU=24000
+K2_STREET Undo t=1 batch=1 paid_by=east rpm=16.0
+K2_STREET Undo t=20 preferPort=false Reading[stone=0, home=64, floor=64, free=0, pending=4, cargo=0, receiver=0, placed=0, phase=DOCKED]
+K2_STREET Undo t=129 batch=1 Reading[stone=0, home=68, floor=64, free=4, pending=0, cargo=0, receiver=0, placed=0, phase=DOCKED] DU=24000
+K2_STREET Undo t=138 batch=1 Reading[stone=0, home=67, floor=64, free=3, pending=0, cargo=0, receiver=0, placed=1, phase=DOCKED] DU=24000
+K2_STREET Undo t=148 batch=1 Reading[stone=0, home=66, floor=64, free=2, pending=0, cargo=0, receiver=0, placed=2, phase=DOCKED] DU=24000
+K2_STREET Undo t=158 batch=1 Reading[stone=0, home=65, floor=64, free=1, pending=0, cargo=0, receiver=0, placed=3, phase=DOCKED] DU=24000
+K2_STREET Undo t=168 batch=1 Reading[stone=0, home=64, floor=64, free=0, pending=0, cargo=0, receiver=0, placed=4, phase=DOCKED] DU=24000
+K2_STREET Undo t=253 settled=1 brake=false Deliver=false trips=0 Reading[stone=0, home=64, floor=64, free=0, pending=0, cargo=0, receiver=0, placed=4, phase=DOCKED] DU=24000
+K2_STREET Undo t=253 batch=2 Reading[stone=4, home=64, floor=64, free=0, pending=0, cargo=0, receiver=0, placed=4, phase=DOCKED] DU=24000
+K2_STREET Undo t=254 batch=2 Reading[stone=0, home=64, floor=64, free=0, pending=4, cargo=0, receiver=0, placed=4, phase=DOCKED] DU=24000
+K2_STREET Undo t=254 batch=2 paid_by=west rpm=256.0
+K2_STREET Undo t=262 batch=2 Reading[stone=0, home=68, floor=64, free=4, pending=0, cargo=0, receiver=0, placed=4, phase=DOCKED] DU=24000
+K2_STREET Undo t=347 settled=2 brake=false Deliver=false trips=0 Reading[stone=0, home=68, floor=64, free=4, pending=0, cargo=0, receiver=0, placed=4, phase=DOCKED] DU=24000
+
+K2_STREET Pave t=244 settled=1 brake=false Deliver=false trips=0 Reading[stone=0, home=64, floor=64, free=0, pending=0, cargo=0, receiver=0, placed=4, phase=DOCKED] DU=24000
+K2_STREET Pave t=338 settled=2 brake=false Deliver=false trips=0 Reading[stone=0, home=68, floor=64, free=4, pending=0, cargo=0, receiver=0, placed=4, phase=DOCKED] DU=24000
+
+K2_STREET Send t=365 settled=1 brake=true Deliver=true trips=1 Reading[stone=0, home=64, floor=64, free=0, pending=0, cargo=0, receiver=4, placed=0, phase=DOCKED] DU=23762
+K2_STREET Send t=724 settled=2 brake=true Deliver=true trips=2 Reading[stone=0, home=64, floor=64, free=0, pending=0, cargo=0, receiver=8, placed=0, phase=DOCKED] DU=23524
+
+K2_STREET ToPave t=244 settled=1 brake=false Deliver=false trips=0 Reading[stone=0, home=64, floor=64, free=0, pending=0, cargo=0, receiver=0, placed=4, phase=DOCKED] DU=24000
+K2_STREET ToPave t=338 settled=2 brake=false Deliver=false trips=0 Reading[stone=0, home=68, floor=64, free=4, pending=0, cargo=0, receiver=0, placed=4, phase=DOCKED] DU=24000
+
+K2_STREET ToSend t=365 settled=1 brake=true Deliver=true trips=1 Reading[stone=0, home=64, floor=64, free=0, pending=0, cargo=0, receiver=4, placed=0, phase=DOCKED] DU=23762
+K2_STREET ToSend t=724 settled=2 brake=true Deliver=true trips=2 Reading[stone=0, home=64, floor=64, free=0, pending=0, cargo=0, receiver=8, placed=0, phase=DOCKED] DU=23524
+
+K2_STREET FourFree t=270 settled=1 brake=false Deliver=false trips=0 Reading[stone=0, home=64, floor=64, free=0, pending=0, cargo=0, receiver=0, placed=4, phase=DOCKED] DU=24000
+K2_STREET FourFree t=364 settled=2 brake=false Deliver=false trips=0 Reading[stone=0, home=68, floor=64, free=4, pending=0, cargo=0, receiver=0, placed=4, phase=DOCKED] DU=24000
+
+K2_STREET PaveSend t=249 settled=1 brake=false Deliver=false trips=0 Reading[stone=0, home=64, floor=64, free=0, pending=0, cargo=0, receiver=0, placed=4, phase=DOCKED] DU=24000
+K2_STREET PaveSend t=485 settled=2 brake=false Deliver=true trips=1 Reading[stone=0, home=64, floor=64, free=0, pending=0, cargo=0, receiver=4, placed=4, phase=DOCKED] DU=23762
+
+K2_STREET SendPave t=365 settled=1 brake=true Deliver=true trips=1 Reading[stone=0, home=64, floor=64, free=0, pending=0, cargo=0, receiver=4, placed=0, phase=DOCKED] DU=23762
+K2_STREET SendPave t=610 settled=2 brake=false Deliver=false trips=1 Reading[stone=0, home=64, floor=64, free=0, pending=0, cargo=0, receiver=4, placed=4, phase=DOCKED] DU=23762
+
+All 12 required tests passed :)
+BUILD SUCCESSFUL in 54s
