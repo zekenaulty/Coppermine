@@ -140,6 +140,8 @@ final class WorkshopTrial {
                     return "Fit a heater under the Basin or filter only Dirt.";
             } else if (selected != product(f, false)) return "Filter the exit to just one product from How to.";
         }
+        if (plan.stage() >= 4 && f == VillageBlueprint.BLAST_HOUSE && BlastHouse.hold(level, lot))
+            return "Check the hood and front drive. Remove the kiln's redstone cutoff to resume.";
         if (plan.stage() >= 4 && f == VillageBlueprint.MILL_HOUSE) {
             String issue = WorkshopMillTower.check(level, lot, plan.branch().equals("crusher"), plan.stage() == 5);
             if (!issue.isEmpty()) return issue;

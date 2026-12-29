@@ -2,6 +2,8 @@
   "arena_protection:0": 8,
   "armor_investment:0": 16,
   "benchmark:0": 30,
+  "blast_firing:0": 11,
+  "blast_firing_safety:0": 1,
   "block_connections:0": 3,
   "cobbleforge:0": 7,
   "companion_claims:0": 1,

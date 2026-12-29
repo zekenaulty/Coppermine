@@ -51,10 +51,14 @@ final class BlastHouse {
             var pile = pile(level, grain, id.getPath() + "_pile");
             if (pile.isEmpty()) return false;
             int slot = IntegratedKilnEntity.baySlot(IntegratedKilnEntity.INTAKE, 0);
-            if (!kiln.canPlaceItemThroughFace(slot, pile, Direction.UP) || kiln.cooked(pile).isEmpty()) return false;
-            int made = kiln.deposit(IntegratedKilnEntity.INTAKE, pile.copyWithCount(grain.getCount() / 9));
+            if (!kiln.canPlaceItemThroughFace(slot, pile, Direction.UP)
+                    || !WorkshopSpecialists.matchesSmelt(pile, kiln.cooked(pile))) return false;
+            int made = Math.min(grain.getCount() / 9, kiln.space(IntegratedKilnEntity.INTAKE, pile));
             if (made > 0) {
+                // Both stacks are native storage. Reserve exact room before notifying the kiln.
+                var paid = pile.copyWithCount(made);
                 grain.shrink(9 * made);
+                kiln.deposit(IntegratedKilnEntity.INTAKE, paid);
                 // This turn already used the drop. Do not let vanilla peel one grain off the next stack.
                 if (!hopper.isOnCustomCooldown()) hopper.setCooldown(HopperBlockEntity.MOVE_ITEM_SPEED);
                 hopper.setChanged();

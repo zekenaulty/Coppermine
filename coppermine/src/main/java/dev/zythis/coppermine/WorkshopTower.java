@@ -47,6 +47,8 @@ final class WorkshopTower {
             if (dest >= 0 && washer.dischargeInto(hopper, dest)
                     && (drop(level, pos) != hopper || !WorkshopSpecialists.active(kiln))) return;
         }
+        var blast = WorkshopSpecialists.blastLot(kiln);
+        if (blast != null && (BlastHouse.hold(level, blast) || BlastHouse.pack(level, hopper, kiln))) return;
         for (int i = 0; i < hopper.getContainerSize(); i++) {
             var stack = hopper.getItem(i);
             if (!WorkshopSpecialists.washed(stack) || !kiln.canPlaceItemThroughFace(

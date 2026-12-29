@@ -47,6 +47,10 @@ Right          0            1              2              3         4
 
 Aim at the front lip of the Depot below the slab to load by hand. On the hand drive, crouch with both hands empty while turning the crank. The hot draft can burn creatures. Keep the path clear and stop the fan before removing the grate, slab or stop. Keep those guards when you add the separate kiln. For a village with an older exposed forge, see [making an older blast house safe](village-jobs.md#making-an-older-blast-house-safe).
 
+**Kiln house and Smeltery.** Redstone power at the rear kiln pauses heating. A missing guard or stopped front fan also holds the kiln cold. It keeps fuel credit, stock and progress. Lock the charge hopper separately to stop materials. Stop the front wheel and wait for the fan to halt before opening the hood. Restore the guard, drive and flow before releasing the cutoff.
+
+**Smeltery batches.** Put washed grains in the charge hopper in stacks of 63. Each complete nine in a stack can make an ingot. Remainders go through loose. For nuggets, feed loose grains directly into the kiln. If a hopper transfers a single grain before the line starts, it remains loose. For precise batches, prepack piles. See [fuel, pickup and safety trials](evidence/784-blast/README.md).
+
 The wash house uses the same stop and fan. Close the front and back of the treatment cell with stone bricks at `(2,1,1)` and `(2,1,3)` before filling `(2,1,2)` with water. This source stays separate from the wheel.
 
 ## II · Replace the crank

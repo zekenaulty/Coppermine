@@ -34,6 +34,8 @@ final class WorkshopInstructions {
         if (plan.stage() == 5) add(out, benefit(family));
         if (family == VillageBlueprint.BLAST_HOUSE)
             add(out, "Keep the Sealed Blast Grate, hood and stone stop in place. Never pour lava.");
+        if (family == VillageBlueprint.BLAST_HOUSE && plan.stage() >= 4)
+            add(out, "The kiln needs a guarded, turning fan. A redstone signal on the kiln pauses heat. Lock the charge hopper separately.");
         if (family == VillageBlueprint.WASH_HOUSE)
             add(out, "Keep the wash water, both dams and the stone stop in place.");
         switch (plan.stage()) {
@@ -68,8 +70,11 @@ final class WorkshopInstructions {
                     add(out, "Open Clockmaker for the optional manual bench. It stays independent of crew orders.");
             }
             default -> {
-                if (family == VillageBlueprint.BLAST_HOUSE)
+                if (family == VillageBlueprint.BLAST_HOUSE) {
                     add(out, "Keep the grate, stone stop and slab. Stop the hot fan before opening the guard.");
+                    add(out, "Power the kiln with redstone to pause firing. Lock the hopper separately to stop feed. A broken guard or stopped fan holds the kiln cold.");
+                    add(out, "Load washed grains in nines into the charge hopper. A stack of 63 makes 7 ingots. Loose remainders make nuggets.");
+                }
                 if (family == VillageBlueprint.MILL_HOUSE)
                     add(out, "Keep the upper mill running and the Precision Chute filtered to this line's fines.");
                 add(out, "Fill the chamber with water. Feed fines or packed piles from above. Collect byproducts from the hopper.");

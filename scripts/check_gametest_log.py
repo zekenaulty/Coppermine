@@ -22,7 +22,8 @@ import production_benchmark as benchmark
 # #784 adds five heat and hopper cases and a full-stack refinery comparison.
 # #784 adds four payment cases and a two-workshop shipping trial.
 # #784 checks immediate guard loss on washer activation and kiln ignition.
-MIN_REQUIRED = 2234
+# #784 adds eleven blast heat and recovery cases plus one isolated fire spread check.
+MIN_REQUIRED = 2246
 BATCHES = json.loads((Path(__file__).parent / "fixtures/gametest_batches.json").read_text(encoding="utf-8"))
 BATCH = re.compile(r"Running test batch '([^']+)' \((\d+) tests\)\.\.\.")
 MARKERS = (

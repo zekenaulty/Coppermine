@@ -331,8 +331,19 @@ public final class IntegratedKilnEntity extends AbstractFurnaceBlockEntity imple
     enum ElectricState { ABSENT, FUEL_ONLY, INHIBITED, LOW, EMPTY, BLOCKED, HEATING, READY }
     private ElectricState electricState=ElectricState.ABSENT;
     ElectricState electricState(){return electricState;}
+    /** Keep already-paid heat, progress and reserved stock until a safe restart. */
+    private boolean holdBlast(ServerLevel level, WorkshopLot lot) {
+        if (lot == null || !BlastHouse.hold(level, lot)) return false;
+        changed = true;
+        fanActive = false;
+        light(false);
+        return true;
+    }
+
     public static void tick(net.minecraft.world.level.Level l,BlockPos pos,BlockState state,IntegratedKilnEntity k){
-        if(!(l instanceof ServerLevel))return;
+        if(!(l instanceof ServerLevel server))return;
+        var blast = WorkshopSpecialists.blastLot(k);
+        if (k.holdBlast(server, blast)) return;
         var below=l.getBlockEntity(pos.below());
         var heater=below instanceof ElectricKilnHeaterEntity h?h:null;
         var source=below instanceof KilnHeatProvider heat?heat:null;
@@ -342,7 +353,7 @@ public final class IntegratedKilnEntity extends AbstractFurnaceBlockEntity imple
         boolean tower = permitFuel && !drive && k.batch.isEmpty() && WorkshopSpecialists.active(k, k.changed);
         if (tower) {
             WorkshopTower.charge((ServerLevel) l, k);
-            if (k.isRemoved() || l.getBlockEntity(pos) != k) return;
+            if (k.isRemoved() || l.getBlockEntity(pos) != k || k.holdBlast(server, blast)) return;
         }
         boolean recheck=k.changed||drive!=k.lastDrive||((l.getGameTime()+pos.asLong())&127)==0||k.dataAccess.get(0)==1;
         k.lastDrive=drive;
@@ -382,6 +393,11 @@ public final class IntegratedKilnEntity extends AbstractFurnaceBlockEntity imple
         // Only a real, successful fuel tick can light the tower. Never advance an idle,
         // jammed, inhibited or borrowed fan charge. Vanilla owns fuel and its container.
         if (k.isRemoved() || l.getBlockEntity(pos) != k) return;
+        if (k.holdBlast(server, blast)) {
+            if (k.getItem(2).getCount() > previousOutput)
+                VillageSchematics.produced(k, "smelting", k.getItem(2).getCount() - previousOutput);
+            return;
+        }
         int cooked = k.dataAccess.get(2);
         if (tower && cooked > previousCook && cooked + 1 < k.dataAccess.get(3) && WorkshopSpecialists.active(k)
                 && !k.fireTowerCharge(heat, previousCook)) {
@@ -397,7 +413,7 @@ public final class IntegratedKilnEntity extends AbstractFurnaceBlockEntity imple
         if(!k.getItem(1).isEmpty()&&!k.isCharge(k.getItem(1))&&!k.holdSpongeBucket()
                 &&(heat==0||hadInput&&k.getItem(0).isEmpty()))k.retire(1,FUEL);
         if((heat>0 && k.dataAccess.get(0)==0) || (hadInput&&k.getItem(0).isEmpty()))k.changed=true;
-        if (tower && WorkshopSpecialists.active(k)) WorkshopTower.collect((ServerLevel) l, k);
+        if (tower && WorkshopSpecialists.active(k) && !k.holdBlast(server, blast)) WorkshopTower.collect(server, k);
     }
 
     /** Admit at most one stack of the same washed metal. Charge the entire work against
