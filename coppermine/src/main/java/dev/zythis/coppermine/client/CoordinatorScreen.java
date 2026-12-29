@@ -82,7 +82,7 @@ public final class CoordinatorScreen extends StationInventoryScreen<CoordinatorM
                 "Preview a standing order before leaving. No work starts and nothing is reserved.")));
         for (int i = 0; i < horizons.length; i++) {
             int duration = 30 * (i + 1);
-            horizons[i] = button(duration + " min", 6 + 67*i, 66, 36, () -> minutes = duration);
+            horizons[i] = button(duration + " min", 6 + 67*i, 36, 66, () -> minutes = duration);
         }
         pave = button("If I pave first", 6, 143, 99, () -> paving = true);
         send = button("If I send first", 107, 143, 99, () -> paving = false);
@@ -356,8 +356,8 @@ public final class CoordinatorScreen extends StationInventoryScreen<CoordinatorM
         }
         line(g, minutes + " min · " + (minutes * 1200) + " ticks at 20 TPS", 8, 55, 196, StationUi.MUTED);
         boolean active = d.getBoolean("Sending"), building = d.getBoolean("Paving");
-        String next = building && active ? "Both on · either may take it" : building ? "Path assigned"
-                : active ? "Deliver on" : "Both waiting";
+        String next = building && active ? "Race" : building ? "Path first"
+                : active ? "Port first" : "Both waiting";
         String path = "Path · " + d.getString("Path"), port = "Port · " + d.getString("Port");
         String[] rows = {
             "Known · " + d.getString("Product") + "   " + d.getLong("OnHand") + " / " + d.getInt("Target"),
@@ -365,7 +365,7 @@ public final class CoordinatorScreen extends StationInventoryScreen<CoordinatorM
             "Short " + d.getLong("Need") + " · " + d.getString("Reason"),
             d.contains("Path") ? path : d.getString("Status"),
             d.contains("Port") ? port : "Check Crew for worker details",
-            d.contains("Path") ? next + " · " + d.getInt("Batch") + " of 4 covered" : "One local order only"
+            d.contains("Path") ? next + " · " + d.getInt("Batch") + "/4 covered" : "One local order only"
         };
         for (int i = 0; i < rows.length; i++) {
             int at = 67 + i * 12;
@@ -385,7 +385,9 @@ public final class CoordinatorScreen extends StationInventoryScreen<CoordinatorM
         if (d.contains("Pave")) {
             var choice = d.getCompound(paving ? "Pave" : "Send");
             line(g, "If 4 free · path " + choice.getLong("Path") + "    port " + choice.getLong("Port"), 8, 162, 195, StationUi.INK);
-            String action = paving ? "Deliver off · paper + brick offhand" : "Stop builder · turn Deliver on";
+            String action = paving ? (d.getBoolean("Brake") ? "Deliver off · release builder brake"
+                    : building ? "Leave Deliver off until paved" : "Deliver off · paper + brick offhand")
+                    : building ? "Stop builder · turn Deliver on" : "Hold builder · turn Deliver on";
             line(g, action, 8, 173, 195, StationUi.MUTED);
             if (x >= 6 && x < 206 && y >= 143 && y < 184)
                 tripTip = (paving ? "Switch Deliver off before pickup. Assign an idle Artisan with plain paper and a clay brick in your offhand."

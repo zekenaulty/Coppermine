@@ -71,7 +71,7 @@ final class ExpeditionPreview {
             return data;
         }
         var crew = table.coordinator().crew(table);
-        var path = path(viewer, table, crew);
+        var path = path(viewer, table, crew, data);
         var port = receiver(viewer, table, crew);
         data.putString("Path", path.detail());
         data.putString("Port", port.detail());
@@ -137,7 +137,7 @@ final class ExpeditionPreview {
         return result;
     }
 
-    private static Destination path(ServerPlayer viewer, ProjectTableEntity table, List<AbstractMechanicalGolemEntity> crew) {
+    private static Destination path(ServerPlayer viewer, ProjectTableEntity table, List<AbstractMechanicalGolemEntity> crew, CompoundTag data) {
         // Peek rather than creating a new commission ledger when the viewer has never built anything.
         var ledger = viewer.getPersistentData().getCompound(Player.PERSISTED_NBT_TAG)
                 .getCompound("CoppermineCopperline").getCompound("VillageCommissions");
@@ -171,12 +171,16 @@ final class ExpeditionPreview {
             if (!Blueprints.access(viewer, worker.getBlockPos(), true)) return Destination.blocked("Check builder access");
             if (!artisan.buildOrder().masonry()) return Destination.blocked("Reassign with clay brick offhand");
             if (!artisan.builder.load().isEmpty()) return Destination.blocked("Builder carrying " + artisan.builder.load().getCount());
-            if (artisan.isPausedByRedstone() || artisan.workRpm() == 0) return Destination.blocked("Power the builder");
+            if (artisan.isPausedByRedstone()) {
+                data.putBoolean("Brake", true);
+                break;
+            }
+            if (artisan.workRpm() == 0) return Destination.blocked("Power the builder");
             assigned = true;
         }
         var site = new ConstructionSupply.Site(viewer.getUUID(), paper.getUUID("Copy"), level.dimension().location(),
                 ground, Blueprints.facing(plot));
-        return new Destination(site, need, assigned, "4 pavers · " + (assigned ? "assigned" : "needs paper")
+        return new Destination(site, need, assigned, "4 pavers · " + (assigned ? "assigned" : data.getBoolean("Brake") ? "braked" : "needs paper")
                 + (others ? " · fittings left" : ""));
     }
 

@@ -67,7 +67,7 @@ public final class CoordinatorMenu extends AbstractContainerMenu implements Stat
     @Override public boolean stillValid(Player player) {
         if(onBelt&&station!=null)return player==viewer&&station.docks()!=null&&station.docks().valid(player);
         return player == viewer && (station == null ? player.level().isClientSide :
-            ProjectTableEntity.at(player.level(), pos) == station && station.hasModule(StationModule.COORDINATOR)
+            player.level().isLoaded(pos) && ProjectTableEntity.at(player.level(), pos) == station && station.hasModule(StationModule.COORDINATOR)
                 && player.canInteractWithBlock(pos, 0) && station.canOpen(player));
     }
     @Override public ItemStack quickMoveStack(Player player, int slot) { return ItemStack.EMPTY; }
@@ -75,7 +75,7 @@ public final class CoordinatorMenu extends AbstractContainerMenu implements Stat
         if(StationNavigationState.handles(button))return navigation.click(player,button);
         if (button == TRIP || button == LEAVE_TRIP) {
             if (onBelt || !(player instanceof ServerPlayer sp) || sp.containerMenu != this || !stillValid(sp)
-                    || !(station == sp.level().getBlockEntity(pos)) || !getCarried().isEmpty()) return false;
+                    || station != sp.level().getBlockEntity(pos) || button == TRIP && !getCarried().isEmpty()) return false;
             if (button == TRIP && trip == null) trip = new ExpeditionPreview(selectedOrder);
             if (button == LEAVE_TRIP) trip = null;
             return true; // regular broadcast cadence bounds even repeated clicks

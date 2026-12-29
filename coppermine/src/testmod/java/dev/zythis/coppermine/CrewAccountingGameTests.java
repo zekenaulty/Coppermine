@@ -184,7 +184,7 @@ public final class CrewAccountingGameTests {
           }).thenSucceed();
     }
 
-    private static final class Path {
+    static final class Path {
         final Crew crew;
         final ServerPlayer owner;
         final List<BlockPos> missing;
