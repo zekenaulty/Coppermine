@@ -118,7 +118,10 @@ public final class GolemMobility {
         if(!building()&&villageOrder==null&&demand.isEmpty()&&sample.isEmpty()&&mode==Mode.FETCH&&phase==Phase.OUTBOUND)returnHome("Order changed · returning to dock");
     }
     public void sample(ItemStack item){if(!away()){sample=item.copyWithCount(1);touch();}}
-    public void configure(ServerPlayer player){if(building())return;owner(player);enabled=!enabled;if(!enabled&&away())returnHome("Returning · mobility disabled");touch();}
+    public void configure(ServerPlayer player){
+        if (building() || singleDelivery) return;
+        owner(player);enabled=!enabled;if(!enabled&&away())returnHome("Returning · mobility disabled");touch();
+    }
     public void nextMode(){if(away())return;do{mode=Mode.values()[(mode.ordinal()+1)%Mode.values().length];}while(mode==Mode.GARDEN&&!(dock instanceof GardenerGolemEntity)||mode==Mode.FLUID&&basin()==null);touch();}
     boolean mine(ServerPlayer viewer) { return viewer.getUUID().equals(owner); }
     boolean localPorts() { return portDimension.equals(level().dimension().location().toString()); }
@@ -330,9 +333,9 @@ public final class GolemMobility {
         long target = store instanceof ProjectTableEntity other ? other.revision() : 0;
         var left = store instanceof ProjectTableEntity other ? other.depositDrawer(-1, offer.copy(), true)
                 : net.neoforged.neoforge.items.ItemHandlerHelper.insertItemStacked(handler, offer.copy(), true);
-        if (!left.isEmpty() || !permitted(home.getBlockPos()) || !mayDeliver(port)
-                || !Blueprints.access(player, home.getBlockPos(), true) || !Blueprints.access(player, pos, true)
-                || !Blueprints.access(player, dock.getBlockPos(), true) || !home.canOpen(player)
+        if (!left.isEmpty() || !permitted(home.getBlockPos()) || !next.stillNeeded(player, home) || !mayDeliver(port)
+                || !Blueprints.access(player, home.getBlockPos()) || !Blueprints.access(player, pos)
+                || !Blueprints.access(player, dock.getBlockPos()) || !home.canOpen(player)
                 || !next.assigned(level) || !mine(player) || !dock.workerId().equals(next.worker())
                 || dock.isRemoved() || dock.dispatchPaid() || dock.isPausedByRedstone() || building()
                 || away() || enabled || villageAssigned() || mode != Mode.DELIVER || !cargo.isEmpty()
@@ -343,6 +346,8 @@ public final class GolemMobility {
                 || home.protectedUnits(offer) != next.floor() || source != home.revision()) return false;
         for (int slot = ProjectTableEntity.GRID; slot < home.getContainerSize(); slot++) {
             if (!ItemStack.matches(offer, home.withdrawAutomated(slot, NextBatch.SIZE, true))) continue;
+            if (home.revision() != source || !port.current(level) || level.getBlockEntity(pos) != store
+                    || store instanceof ProjectTableEntity other && other.revision() != target) return false;
             cargo = home.withdrawAutomated(slot, NextBatch.SIZE, false);
             if (cargo.isEmpty()) return false;
             returnTo = Port.link(level, home.getBlockPos(), dock.facing());
@@ -486,7 +491,9 @@ public final class GolemMobility {
                     var player = level().getPlayerByUUID(owner);
                     var store = StationEndpoint.storage(level(), destination.pos());
                     if (!(player instanceof ServerPlayer operator) || store == null || store != level().getBlockEntity(destination.pos())
-                            || !Blueprints.access(operator, destination.pos(), true) || !Blueprints.access(operator, dock.getBlockPos(), true)
+                            || !Blueprints.access(operator, destination.pos()) || !Blueprints.access(operator, dock.getBlockPos())
+                            || returnTo == null || !returnTo.current(level()) || !Blueprints.access(operator, returnTo.pos())
+                            || !permitted(returnTo.pos()) || !permitted(dock.getBlockPos())
                             || !ItemStack.isSameItemSameComponents(cargo, NextBatch.bricks())) return;
                     int missing = NextBatch.SIZE - (int) Math.min(NextBatch.SIZE, NextBatch.plainCount(store));
                     if (missing <= 0) return;

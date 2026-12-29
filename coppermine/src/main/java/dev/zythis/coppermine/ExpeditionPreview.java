@@ -76,6 +76,7 @@ final class ExpeditionPreview {
         var pending = queue.preference();
         if (!data.contains("Problem") && pending != null && pending.order() == selected) {
             data.putBoolean("PreferPort", true);
+            data.putBoolean("Changed", !pending.equals(offer));
             if (pending.path().owner().equals(viewer.getUUID()))
                 choice = new Choice(pending, queue.choiceVersion(), true, false);
         } else if (pending == null && offer != null) {
@@ -112,6 +113,7 @@ final class ExpeditionPreview {
         long available = table.availableSupply(sample);
         long deficit = Math.max(0, order.quantity() - order.stock() - order.pending());
         data.putLong("Order", order.id());
+        data.putBoolean("Paused", order.paused());
         data.putString("Product", sample.getHoverName().getString());
         data.putLong("OnHand", order.stock());
         data.putLong("Other", order.stock() - exact);
