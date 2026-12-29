@@ -1,0 +1,26 @@
+{
+ "action": "f215fce2a63f",
+ "game_time_after": 25547,
+ "game_time_before": 25544,
+ "image": "13-board.png",
+ "screen": {
+  "class": "net.minecraft.client.gui.screens.ChatScreen",
+  "height": 340,
+  "present": true,
+  "title": "Chat screen",
+  "width": 540
+ },
+ "step": "frame",
+ "wall": "2026-12-29T03:51:44",
+ "window": {
+  "active": true,
+  "fullscreen": false,
+  "gui_height": 340,
+  "gui_scale": 2.0,
+  "gui_width": 540,
+  "height": 680,
+  "screen_height": 680,
+  "screen_width": 1080,
+  "width": 1080
+ }
+}
