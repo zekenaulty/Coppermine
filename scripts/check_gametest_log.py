@@ -37,7 +37,8 @@ import production_benchmark as benchmark
 # #813 checks packet registration guards and FTB login and preview encoding.
 # #811 adds 6 accounting, 3 preview, 3 masonry and 16 courier checks.
 # #784 adds five floor mill, legacy sheet and mixed-layout checks.
-MIN_REQUIRED = 2385
+# #784 adds one fitting shortage check across loose and worn supplies.
+MIN_REQUIRED = 2386
 BATCHES = json.loads((Path(__file__).parent / "fixtures/gametest_batches.json").read_text(encoding="utf-8"))
 BATCH = re.compile(r"Running test batch '([^']+)' \((\d+) tests\)\.\.\.")
 MARKERS = (

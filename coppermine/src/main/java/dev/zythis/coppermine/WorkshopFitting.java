@@ -2,6 +2,7 @@ package dev.zythis.coppermine;
 
 import com.simibubi.create.AllBlocks;
 import com.simibubi.create.AllItems;
+import java.util.StringJoiner;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -15,9 +16,13 @@ final class WorkshopFitting {
 
     static boolean pay(ServerPlayer player) {
         var plan = new ProjectPlayerIngredients(player);
-        if (!take(plan, AllBlocks.BRASS_FUNNEL.get().asItem(), 2) || !take(plan, AllItems.BRASS_SHEET.get(), 2)
-                || !take(plan, Items.COMPARATOR, 2)) {
-            Copperline.say(player, "Bring " + BILL + " in your inventory or worn Work Belt. Use plain parts.");
+        // Record each distinct part's shortfall as we go. Recounting the depleted plan would overstate it.
+        var missing = new StringJoiner(", ");
+        take(plan, AllBlocks.BRASS_FUNNEL.get().asItem(), 2, "Brass Funnel", missing);
+        take(plan, AllItems.BRASS_SHEET.get(), 2, "Brass Sheet", missing);
+        take(plan, Items.COMPARATOR, 2, "Comparator", missing);
+        if (missing.length() > 0) {
+            Copperline.say(player, "Missing " + missing + ". Carry plain parts in your inventory or worn Work Belt.");
             return false;
         }
         if (!plan.give(new ItemStack(PrecisionContent.FUNNEL_ITEM.get(), 2))) {
@@ -32,7 +37,7 @@ final class WorkshopFitting {
         return true;
     }
 
-    private static boolean take(ProjectPlayerIngredients plan, Item item, int needed) {
+    private static void take(ProjectPlayerIngredients plan, Item item, int needed, String name, StringJoiner missing) {
         var plain = new ItemStack(item);
         // Empty small stacks first so a full pack can reuse the slots it just paid from.
         for (int pass = 0; pass < 2; pass++) {
@@ -40,9 +45,9 @@ final class WorkshopFitting {
                 int count = plan.count(slot);
                 if (count == 0 || pass == 0 && count > needed) continue;
                 if (!plan.item(slot).isComponentsPatchEmpty()) continue;
-                while (plan.take(slot, plain)) if (--needed == 0) return true;
+                while (plan.take(slot, plain)) if (--needed == 0) return;
             }
         }
-        return false;
+        missing.add(needed + " " + name + (needed == 1 ? "" : "s"));
     }
 }

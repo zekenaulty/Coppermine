@@ -2,7 +2,9 @@ package dev.zythis.coppermine;
 
 import com.simibubi.create.AllBlocks;
 import com.simibubi.create.AllItems;
-import net.minecraft.core.BlockPos;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.function.Consumer;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.server.level.ServerPlayer;
@@ -16,16 +18,52 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 @GameTestHolder("coppermine")
 @PrefixGameTestTemplate(false)
 public final class WorkshopFittingGameTests {
-    private static ServerPlayer builder(GameTestHelper h, boolean full) {
-        var p = IntegratedKilnGameTests.actor(h, h.absolutePos(new BlockPos(3, 2, 3)));
+    private static ServerPlayer builder(GameTestHelper h, boolean full, Consumer<String> chat) {
+        var p = VillageBoardGameTests.viewer(h.getLevel(), "Fitter", chat);
         if (full) for (int i = 0; i < 36; i++) p.getInventory().setItem(i, new ItemStack(Items.STONE, 64));
         p.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Items.BOOK));
         return p;
     }
 
+    private static void shortage(GameTestHelper h, List<String> chat, String missing) {
+        h.assertTrue(chat.equals(List.of("Coppermine  Missing " + missing
+                + ". Carry plain parts in your inventory or worn Work Belt.")), "wrong fitting feedback " + chat);
+    }
+
+    @GameTest(template = "test_room", batch = "workshop_tiers")
+    public static void fittingReportsEveryShortageFromTheOriginalSupplies(GameTestHelper h) {
+        var chat = new ArrayList<String>();
+        var p = builder(h, false, chat::add);
+        var inv = p.getInventory();
+        inv.setItem(9, new ItemStack(AllBlocks.BRASS_FUNNEL.get()));
+        inv.setItem(10, ProjectTableGameTests.marked(AllItems.BRASS_SHEET.get(), "Keep", 2));
+        var belt = new ItemStack(BeltContent.BELT.get());
+        var data = BeltContent.read(belt);
+        data.putInt("Pages", 1);
+        var stock = BeltContent.storage(data, p.registryAccess());
+        h.assertTrue(stock.deposit(0, new ItemStack(Items.COMPARATOR), false).isEmpty(), "belt rejected comparator");
+        BeltContent.saveStorage(belt, data, stock, p.registryAccess());
+        p.setItemSlot(EquipmentSlot.CHEST, belt);
+
+        var before = new ProjectPlayerIngredients(p);
+        h.assertTrue(!WorkshopFitting.pay(p) && before.matches(), "multiple shortages changed supplies");
+        shortage(h, chat, "1 Brass Funnel, 2 Brass Sheets, 1 Comparator");
+
+        chat.clear();
+        inv.setItem(11, new ItemStack(Items.COMPARATOR));
+        inv.setItem(12, new ItemStack(AllItems.BRASS_SHEET.get()));
+        h.assertTrue(stock.deposit(1, new ItemStack(AllItems.BRASS_SHEET.get()), false).isEmpty(), "belt rejected sheet");
+        BeltContent.saveStorage(belt, data, stock, p.registryAccess());
+        before = new ProjectPlayerIngredients(p);
+        h.assertTrue(!WorkshopFitting.pay(p) && before.matches(), "split supplies charged on refusal");
+        shortage(h, chat, "1 Brass Funnel");
+        h.succeed();
+    }
+
     @GameTest(template = "test_room", batch = "workshop_tiers")
     public static void aNamedPartAndAnOffhandSpareCannotCoverTheSecondComparator(GameTestHelper h) {
-        var p = builder(h, false);
+        var chat = new ArrayList<String>();
+        var p = builder(h, false, chat::add);
         var inv = p.getInventory();
         inv.setItem(9, new ItemStack(AllBlocks.BRASS_FUNNEL.get(), 2));
         inv.setItem(10, new ItemStack(AllItems.BRASS_SHEET.get(), 2));
@@ -35,12 +73,13 @@ public final class WorkshopFittingGameTests {
         var before = new ProjectPlayerIngredients(p);
         h.assertFalse(WorkshopFitting.pay(p), "used a named part or reached into the offhand");
         h.assertTrue(before.matches() && p.getOffhandItem().is(Items.COMPARATOR), "missing part changed stock");
+        shortage(h, chat, "1 Comparator");
         h.succeed();
     }
 
     @GameTest(template = "test_room", batch = "workshop_tiers")
     public static void aFullPackCanReuseSlotsFreedBySplitPayment(GameTestHelper h) {
-        var p = builder(h, true);
+        var p = builder(h, true, ignored -> {});
         var inv = p.getInventory();
         var book = p.getMainHandItem();
         var tool = new ItemStack(Items.IRON_PICKAXE);
@@ -63,7 +102,8 @@ public final class WorkshopFittingGameTests {
 
     @GameTest(template = "test_room", batch = "workshop_tiers")
     public static void roomForOnlyOneFunnelRefusesTheWholeExchange(GameTestHelper h) {
-        var p = builder(h, true);
+        var chat = new ArrayList<String>();
+        var p = builder(h, true, chat::add);
         var inv = p.getInventory();
         inv.setItem(9, new ItemStack(AllBlocks.BRASS_FUNNEL.get(), 3));
         inv.setItem(10, new ItemStack(AllItems.BRASS_SHEET.get(), 3));
@@ -72,6 +112,8 @@ public final class WorkshopFittingGameTests {
         var before = new ProjectPlayerIngredients(p);
         h.assertFalse(WorkshopFitting.pay(p), "paid with room for only half the result");
         h.assertTrue(before.matches() && p.getOffhandItem().isEmpty(), "failed fitting changed inventory");
+        h.assertTrue(chat.equals(List.of("Coppermine  Make room for two Precision Funnels in your inventory or worn Work Belt.")),
+                "space refusal was lost " + chat);
         inv.getItem(13).shrink(1);
         h.assertTrue(WorkshopFitting.pay(p) && inv.getItem(13).getCount() == 64, "could not retry into a partial stack");
         for (int i = 9; i <= 11; i++) h.assertTrue(inv.getItem(i).getCount() == 1, "overpaid from slot " + i);
@@ -80,7 +122,8 @@ public final class WorkshopFittingGameTests {
 
     @GameTest(template = "test_room", batch = "workshop_tiers")
     public static void fittingUsesWornCountedStockWithoutChangingBeltControls(GameTestHelper h) {
-        var p = builder(h, true);
+        var chat = new ArrayList<String>();
+        var p = builder(h, true, chat::add);
         p.getInventory().setItem(9, new ItemStack(AllBlocks.BRASS_FUNNEL.get(), 3));
         var belt = new ItemStack(BeltContent.BELT.get());
         var id = BeltContent.identify(belt);
@@ -99,6 +142,7 @@ public final class WorkshopFittingGameTests {
         p.setItemSlot(EquipmentSlot.CHEST, belt);
         var before = new ProjectPlayerIngredients(p);
         h.assertTrue(!WorkshopFitting.pay(p) && before.matches(), "missing second comparator deducted counted stock");
+        shortage(h, chat, "1 Comparator");
         stock.deposit(30, new ItemStack(Items.COMPARATOR), false);
         BeltContent.saveStorage(belt, data, stock, p.registryAccess());
         h.assertTrue(WorkshopFitting.pay(p), "could not use the worn belt for parts and output");
