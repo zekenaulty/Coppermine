@@ -150,7 +150,8 @@ public class WorldStartGameTests {
 
     @GameTest(template="test_room",batch="world_starts",timeoutTicks=80)
     public static void theStoneStartIsACompactConnectedCaveWithAnEarlyKit(GameTestHelper h){
-        var l=h.getLevel();var o=high(h,60);
+        // Keep the entire fill at grid Y +40..+62, below Dungeon Hold and the hub homestead.
+        var l=h.getLevel();var o=high(h,60).below(48);
         fillStone(l,o);
         var spawn=WorldStarts.build(l,o,WorldStarts.Kind.STONE);
         h.assertTrue(spawn.equals(o)&&standingRoom(l,o),"stone spawn has no safe floor and headroom");
