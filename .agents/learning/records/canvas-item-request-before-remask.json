@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "id": "canvas-item-request-before-remask",
+  "scope": "coppermine",
+  "kind": "technical",
+  "status": "accepted",
+  "title": "An opaque item request can defeat a correct final contour check",
+  "trigger": "item request remask paint dry-run sprite false paid job silhouette RGB transparent belt source master",
+  "guidance": "A dry-run builds the request before any returned pixels exist. The old belt job still accepted an opaque background. Its finisher could stamp the original mask onto an RGB answer and leave no sprite marker for the final check. Verify the effective model and declared item policy before building the job. For independent drawings keep the original transparent cell through replay and compare the packed file to that cell. Reject unresolved renderers. A reviewed legacy master pair can remain valid without authorizing an opaque replacement. Keep UV surfaces, layers, animations, map and HUD contracts separate.",
+  "evidence": [
+    {"kind":"user_instruction","reference":"https://github.com/zekenaulty/Coppermine/issues/504#issuecomment-8140197896","note":"Natural contours for new transparent item art, verified in game."},
+    {"kind":"report","reference":"https://github.com/zekenaulty/Coppermine/issues/504#issuecomment-8194456244","note":"Conductor traced incorrect item coverage in the whisk and propeller."},
+    {"kind":"user_instruction","reference":"https://github.com/zekenaulty/Coppermine/issues/504#issuecomment-8196811865","note":"Keep and retrieve unchanged original art privately."},
+    {"kind":"offline_test","reference":"docs/evidence/838-connector/README.md#request-path-regression","note":"Prior request accepted a flattened belt. The center became opaque in three editions."},
+    {"kind":"offline_test","reference":"scripts/canvas_connector_study_test.py","note":"Test both dry and enabled plan modes with submission mocked to fail, then exercise cached finishing and packed outputs."}
+  ],
+  "recheck":"Revisit if the provider, item renderer, job builder, master format, native importer, replay or pack paths change.",
+  "tags":["copper-canvas","item","request","remask","transparency","dry-run"],
+  "recorded_on":"2026-12-30"
+}

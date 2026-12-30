@@ -38,7 +38,13 @@ For procedural animation of a normally static material, follow the [motion plan]
 
 Reference images go out as labelled layout guides or style anchors, never as a base to retouch. Third-party packs are never sent.
 
-For a flat Copper & Canvas item, [try a transparent sheet offline](../../../docs/canvas-items.md).
+Before drawing or importing an item, record the effective model parent, layer consumers and
+alpha policy. For a new independent static generated or handheld cutout, [use the transparent
+item workflow](../../../docs/canvas-items.md) even for a private preview. Before a request,
+[preflight the policy](../../../docs/canvas-items.md#preflight-an-independent-item) with
+zero allowed requests. An unresolved renderer blocks the job. Verify every final PNG
+against its untouched cell. Never fill its gaps, flatten to RGB or impose the old provider mask.
+Check passages open to the exterior separately from enclosed holes. Stop on any discrepancy.
 Start from a fresh illustration and keep its outline at the destination resolution. Give each item
 its own brief, source hash and cell. Inspect the inventory, grip and dropped model. Keep block
 seams, animated textures and layered models on their own paths. A sheet experiment is a private

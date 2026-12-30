@@ -1,0 +1,35 @@
+{
+  "captures": {
+    "belt838-16-study/inventory.png": "081302d6a3c312912c282e6c6581908c40fa4277c8fbf14c38339119c7fc13fc",
+    "belt838-16-study/repeat.png": "7c5c943c1b68005010708d044a8c09926fbbf3da2ca9c331776934feab17c9ff",
+    "belt838-32-study/inventory.png": "67a86de3d616a11ab2f3230502a22f84c74370956277481eb72c0d1ffe529d4c",
+    "belt838-32-study/repeat.png": "b804073a1c750e3db167c08b1d01332a49669f693bfa3cf3c127f5f86a84bc4b",
+    "belt838-64-study/inventory.png": "9dae1bdcff2ddfa5b317a4acf651e8273314b1350b8d01c64e51580edf970281",
+    "belt838-64-study/repeat.png": "976c80a9914fbbec9c82d2187671db9a91a1ff284ed939417e6fed6e6f6e25eb",
+    "belt838-plain-provider/inventory.png": "9aeeabee3ea6ded7d425a3e3f94deabf5966419ac194a46aa723c8200d959fff",
+    "belt838-plain-provider/repeat.png": "74889f6f6e30eb9dc379e072c10c734400f7b26a7f9a33216edf7d408db39d85",
+    "belt838-16-study/dark.png": "78cae87475453e02c62e7b2805465ed813d85ab61d482e3f7e3aa2a8b9d31de3",
+    "belt838-32-study/dark.png": "675b41794c64ba2b02d18a9ff1f838a532970820425f9ca6ba7301ed8b53058f",
+    "belt838-64-study/dark.png": "d78708a7565820a2accd1492e4caf0986337945fc6f9699067394dadb0ea299a"
+  },
+  "editions": {
+    "16": {
+      "base": "72d31320dcee7d2075d58521e8bd507a808985bb3309b4aa661ebc85cb9f47ea",
+      "qa": "33fd98c2d8daf699d82b0c1e7cd073ce47a8dbff01787d5022e52c5b735cc43a",
+      "before": "56b8af8876940fbc7239de16ad36256e959d4a0d48eb48c01961060793ced690",
+      "trial": "55f0b65860c33ff8b622fba502497ddd74bb2d772bdae1a035658f87eece367c"
+    },
+    "32": {
+      "base": "56587e70b55edfe018a74382ed79e9a205b60ecaadf8863117712dacefc665b5",
+      "qa": "55283cdc65255024e1ca34b19e3228ac44bddc5fcd81796599f07ee4f2fa3af7",
+      "before": "68ca5a37508828fe773a57951b68d0b89517620639b7343c593bf9be56d4d8d1",
+      "trial": "4d75531dd6c7a35784830243bceed8b3d587fe76420d153401ca261ef05bfecc"
+    },
+    "64": {
+      "base": "43a02898e448ca0d261209f0672a062e14917a73fa5360835ebfcefab85a4a66",
+      "qa": "020477f5570feca59d089b80b5a3c8468a2e97e6bff3d17c239326ea6c17ef8b",
+      "before": "d1b327510003d64d98c302bfdf80f3d98a2d2af29c9a52aebd63fe740cd58b2b",
+      "trial": "53d17b00708d3786620b04295fe41642066ff4d688aad4c8748483f3059494cb"
+    }
+  }
+}
