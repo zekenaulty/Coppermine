@@ -2,6 +2,23 @@
 
 Routes from a symptom to the decision or diagnosis behind it, for the Copper & Canvas pack in [copperline-retexture](../SKILL.md) ([#504](https://github.com/zekenaulty/Coppermine/issues/504), [#583](https://github.com/zekenaulty/Coppermine/issues/583)). Each route says how to tell whether it applies, the next check or tool, the evidence and when to stop. A route is a lead, not an answer: confirm it still applies before acting on it.
 
+## Item transparency, wrong silhouette, filled opening or stair steps
+
+If a dry-run offers to paint an opaque belt, stop. Check the [request policy](../../../../docs/canvas-items.md#preflight-an-independent-item)
+and search work learning for `item request remask`. A valid final contour check can still
+compare two copies of a damaged master when the request dropped transparency upstream.
+
+Trace the effective model and all layer consumers first. For a new single-layer flat drawing,
+[check the painted contour](../../../../docs/canvas-items.md) at every size. If an opening fills,
+compare the original alpha to the encoded PNG before judging color. Check RGB conversion and
+`edition` → `apply_alpha`. A nearest-scaled game mask can pass a provider-equality test and
+still destroy the illustration. A U can fill without changing the hole count. Reject that preview.
+See [owner direction](https://github.com/zekenaulty/Coppermine/issues/504#issuecomment-8140197896),
+[whisk and propeller](https://github.com/zekenaulty/Coppermine/issues/504#issuecomment-8194456244),
+[second batch](https://github.com/zekenaulty/Coppermine/issues/504#issuecomment-8195350293)
+and [belt regression](../../../../docs/evidence/838-connector/). Leave model-bound masks and
+approved native repairs on their own routes.
+
 ## Where the evidence lives
 
 **New checkout, no handoff, stale edition or missing files** · Search for *canvas cache inputs* and [check the published checkpoint](copper-canvas-checkpoint.md) first. Establish which asset, consumer and loaded edition the report covers. Keep unrelated work moving while a newer input is unavailable.

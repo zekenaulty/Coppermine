@@ -3,34 +3,31 @@
   "name": "Mechanical Belt",
   "family": "machinery.create",
   "materials": [
-    "andesite_alloy",
-    "iron",
-    "brass"
+    "leather"
   ],
-  "identity": "A compact mechanical belt connector: a dark rectangular blocky fitting with a slightly raised center and uneven stepped edges, seen as a single inventory icon. Its silhouette is squat and compact with no visible openings, handle, or moving armature.",
+  "identity": "One broad flexible transmission belt made from six dried kelp. The free ends rise on either side of an open U.",
   "art_direction": {
-    "composition": "Build it as a solid, heavy connector body with a darker outer shell and a slightly more worn, lighter center mass. Keep the form blocky and industrial, with subtle stepped facets and crisp contact edges rather than anything tubular or hollow.",
-    "palette": "Mostly soot-brown and graphite with muted olive-grey undertones, lifted by a few pale worn highlights on the edges. Use restrained contrast and small warm metallic touches only where the surface would polish from use.",
-    "details": "The sprite reads as a chunky joined fitting made of interlocking plates, with darker recesses under the overhangs and a few small bright wear nicks on corners. Keep the surface plain and utilitarian, with the deepest shadows concentrated in the center seams and along the lower edge.",
-    "character": "Sturdy, utilitarian, and slightly grimy from constant motion in a clockwork workshop. It should feel engineered rather than decorative, with mass and friction more important than shine.",
-    "shape_language": "Emphasize a low, compressed profile with a modest raised ridge near the top center and uneven stepped shoulders.",
-    "surface_treatment": "Use matte metal planes with subtle rubbed edges and a few dark oil-stained patches, but no bolts, slots, or added hardware."
+    "composition": "Center a broad curved strap with blunt ends and clear margins. Show the thickness of both ends from just above.",
+    "palette": "Dark umber with tan cut edges, ochre wear and charcoal outlines.",
+    "details": "Two fine parallel rim highlights follow the bend. Keep the gap transparent.",
+    "character": "A flexible, well-used workshop belt.",
+    "shape_language": "Squat, wide, asymmetric U with an open top.",
+    "surface_treatment": "Matte kelp belting with leather-like grain and restrained directional brush strokes."
   },
   "preserve": [
-    "Single 16x16 icon with transparent background.",
-    "Overall dark compact connector silhouette.",
-    "Raised central mass and asymmetrical stepped contour.",
-    "No openings, pipes, handles, or separate attachments visible."
+    "Transparent passage from the top down between the ends.",
+    "Higher right tip and lower left tip.",
+    "Continuous curved band below the opening."
   ],
   "avoid": [
-    "Do not turn it into a wheel, pulley, or hollow socket.",
-    "Do not add labels, seams that imply a box lid, or bright copper ornament.",
-    "Do not introduce perspective or a background field."
+    "Solid backing or painted shadow in the opening.",
+    "Metal plates, buckles, pulleys, box shapes or lettering.",
+    "Copying the old stepped 16 px silhouette."
   ],
   "faces": {
     "create:item/belt_connector": {
-      "part": "connector body",
-      "direction": "A squat dark central mass with irregular stepped plates, a slightly lighter worn top ridge, and deeper shadow pockets around the lower middle; paint it as solid hammered metal with no apertures."
+      "part": "belt",
+      "direction": "Keep the strap connected below a clear U-shaped opening. Light the tan rims and layered ends."
     }
   },
   "shared": [],

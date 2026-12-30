@@ -1,6 +1,7 @@
 {
   "about": "Technical profiles: what each job kind sends and requires. Shared by every style.",
   "kinds": {
+    "painted_item": "Draw one independent, centered, complete object with clear margins on a transparent background. Leave all openings transparent. No backing, ground or cast shadow.",
     "tile": "One square texture of a single material, filling the whole canvas edge to edge and repeating seamlessly on every side like wallpaper; no single shape stands out when it repeats, and nothing suggests the canvas edge.",
     "face": "One square block face filling the whole canvas edge to edge. It is placed beside identical copies of itself, so its four edges meet a copy of itself cleanly.",
     "layout": "Image 1 is a layout guide in flat greys: the dark lines are joints and each lighter shape is one piece. Keep every joint and every piece exactly where it is and the same size, and paint the material into each piece with its own small variations. The layout repeats on every side, so a piece cut by one edge continues on the opposite edge.",

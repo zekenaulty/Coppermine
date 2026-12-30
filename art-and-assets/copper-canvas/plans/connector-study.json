@@ -1,0 +1,46 @@
+{
+  "resource": "create:item/belt_connector",
+  "status": "review only",
+  "prompt": "Create a single original, highly readable inventory illustration of a thick, broad flexible dark brown leather industrial transmission belt bent into a loose U shape, seen front-on slightly from above, isolated on transparent background. The unmistakable shape of one continuous broad thick curved strap. Squat wide composition, width 1.25 times height. A transparent U-shaped opening between two raised ends, clear all the way to the top. Never paint a backing across the gap. The belt's blunt free end at the left comes up slightly lower than the blunt free end at the right. Both end faces show the layered thickness of the strap. The lower half is a broad uninterrupted curved band sweeping from the left down and around to the right, smoothly rounded, with two parallel fine lighter tan cut edges curving around it to visibly describe how the leather bends. Face of belt is dark umber, rough matte with restrained ochre edge wear, a few broad angular brush-cut highlights and directional strokes. Deep charcoal ink contour. Copper and canvas adventure comic ink and gouache style. Few chunky forms for a tiny icon. No buckle, no hardware, no metal, no straight rectangular block, no extra pieces, no lettering, no cast shadow. One object centered, fills square frame with small clear margin.",
+  "provider": {
+    "jar": "ef87fe5709f1ba1f5b8bb20a2925b5afb4669e178fd6d8bf10c167759eefe37a",
+    "model": "f81c762f897a86cccc88a533806b76c31aa1b88bfc1d878b099b297b3bc1972a",
+    "sprite": "c6ee941707f0da0602568821fc9aa3f53ffd751a56c655a50ee2772069680488"
+  },
+  "material": {
+    "sha256": "a37743b87a74bf5a1dcc151b1089266834175336bf534db134adfec857d16504",
+    "padding": 110
+  },
+  "retain": [
+    "Raised right tip",
+    "Lower left tip",
+    "Clear passage between ends",
+    "Layered tan leather edges"
+  ],
+  "avoid": [
+    "Brass",
+    "Rectangular metal face",
+    "Filled bend or borrowed silhouette"
+  ],
+  "rgba": {
+    "16": "61a60c542f7ad582ad80b7c0cc32c6a94e73420e1e80c2074772b553ac0b5ef5",
+    "32": "a276c640d5366e6d6eacd2feb137eec3ecca8aad15dbe329a0668e2ba3c3b6ef",
+    "64": "53b03a6d5020c06df5def2fa25ee015fa433434ec7fbb9f012a0888d52ba6d79"
+  },
+  "description": {
+    "name": "Mechanical Belt",
+    "family": "machinery.create",
+    "ingredients": {
+      "minecraft:dried_kelp": 6
+    },
+    "surface": "Flexible dark umber belting with a leather-like matte grain and thin tan laminated edges.",
+    "composition": "Lower left end, higher right end, transparent space between them open to the top, continuous curved strap below.",
+    "scale": "Retain the two tips and a curved rim at 16 px. Let the larger sizes carry the brush texture."
+  },
+  "policy": {
+    "parent": "minecraft:item/generated",
+    "layer0": "create:item/belt_connector",
+    "alpha_policy": "painted-cutout"
+  },
+  "original_prompt": "Create a single original, highly readable inventory illustration of a thick, broad flexible dark brown leather industrial transmission belt bent into a loose U shape, seen front-on slightly from above, isolated on transparent background. The unmistakable shape of one continuous broad thick curved strap. Squat wide composition, width 1.25 times height. A very prominent dark hollow U bend inside, open upward. The belt's blunt free end at the left comes up slightly lower than the blunt free end at the right. Both end faces show the layered thickness of the strap. The lower half is a broad uninterrupted curved band sweeping from the left down and around to the right, smoothly rounded, with two parallel fine lighter tan cut edges curving around it to visibly describe how the leather bends. Face of belt is dark umber, rough matte with restrained ochre edge wear, a few broad angular brush-cut highlights and directional strokes. Deep charcoal ink contour. Copper and canvas adventure comic ink and gouache style. Few chunky forms for a tiny icon. No buckle, no hardware, no metal, no straight rectangular block, no extra pieces, no lettering, no cast shadow. One object centered, fills square frame with small clear margin."
+}
