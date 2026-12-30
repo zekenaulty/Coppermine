@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "id": "canvas-check-scroll-window-against-atlas",
+  "scope": "coppermine",
+  "kind": "technical",
+  "status": "accepted",
+  "title": "Create scrolls a full face inside a tall, static Mechanical Belt sprite",
+  "trigger": "Copper Canvas Create Ponder Mechanical Belt flashes another material while moving, dyed incline or Flywheel",
+  "guidance": "Check the final ZIP and stitched source and target rectangles before changing the painting. A strip without animation metadata can still move. In Create 6.0.10 the source spans a square, and the target is twice as tall. A square target lets the translated window reach the next atlas row. Compare matched scene ticks and record the animation clock independently. Check both ordinary and dyed output since the pack writes recolours separately.",
+  "evidence": [
+    {
+      "kind": "live_test",
+      "reference": "https://github.com/zekenaulty/Coppermine/issues/838#issuecomment-8208139651"
+    },
+    {
+      "kind": "offline_test",
+      "reference": "scripts/canvas_belt_scroll_test.py",
+      "revision": "c76f8eea434a16b090ecbd936c5f44e8ce2218a8"
+    }
+  ],
+  "recheck": "On Create, Flywheel, atlas or provider changes, verify the model UV extent, target geometry and wrap distance on both renderer paths. Atlas neighbors vary between packs.",
+  "tags": ["canvas", "belt", "create", "uv", "atlas", "ponder", "flywheel"],
+  "recorded_on": "2026-12-29"
+}

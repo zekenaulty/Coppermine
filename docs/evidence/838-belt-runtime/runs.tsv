@@ -1,0 +1,24 @@
+run	scene	captures	first_tick	last_tick	rpm	atlas_match
+p64	create:belt_connector/640	155	8	640	4, 1, 2@32.0;	p64
+pstock	create:belt_connector/640	247	1	640	4, 1, 2@32.0;	pstock
+pfix	create:belt_connector/640	199	1	640	4, 1, 2@32.0;	pfix
+pback	create:belt_connector/640	92	1	318	4, 1, 2@32.0;	pback
+p16orig	create:belt_connector/640	101	2	277	4, 1, 2@32.0;	p16orig
+p16fx	create:belt_connector/640	109	0	275	4, 1, 2@32.0;	p16fx
+p32orig	create:belt_connector/640	90	1	275	4, 1, 2@32.0;	p32orig
+p32fx	create:belt_connector/640	93	0	275	4, 1, 2@32.0;	p32fx
+w64	placed	82	3382	3521	2@32.0;	p64
+wprovider	placed	82	5020	5109	2@32.0;	pstock
+wslopestock	placed	82	6474	6562	0@-32.0;2@32.0;	pstock
+wslope64	placed	82	6768	6901	0@-32.0;2@32.0;	p64
+wslopefix	placed	82	7994	8136	0@-32.0;2@32.0;	pfix
+wrev64	placed	82	7443	7582	0@32.0;2@-32.0;	p64
+wrevfix	placed	82	8640	8780	0@32.0;2@-32.0;	pfix
+wstop64	placed	38	7137	7196	0@0.0;2@0.0;	p64
+wstopfix	placed	35	8364	8422	0@0.0;2@0.0;	pfix
+wredfix	placed	82	15061	15189	0@-32.0;2@32.0;	pfix
+wred64	placed	82	15338	15469	0@-32.0;2@32.0;	p64
+w16orig	placed	82	15795	15887	0@-32.0;2@32.0;	p16orig
+w16fx	placed	82	16163	16251	0@-32.0;2@32.0;	p16fx
+w32orig	placed	82	16530	16631	0@-32.0;2@32.0;	p32orig
+w32fx	placed	82	16891	16996	0@-32.0;2@32.0;	p32fx
