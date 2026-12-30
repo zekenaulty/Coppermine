@@ -95,10 +95,10 @@ public final class VillageBoardGameTests {
         return villager;
     }
 
-    private static int status(CompoundTag snapshot, String id) {
+    private static CompoundTag notice(CompoundTag snapshot, String id) {
         var jobs = snapshot.getList("Jobs", Tag.TAG_COMPOUND);
-        for (int i = 0; i < jobs.size(); i++) if (jobs.getCompound(i).getString("Id").equals(id)) return jobs.getCompound(i).getInt("Status");
-        return -1;
+        for (int i = 0; i < jobs.size(); i++) if (jobs.getCompound(i).getString("Id").equals(id)) return jobs.getCompound(i);
+        throw new AssertionError("Missing notice " + id);
     }
 
     @GameTest(template = "test_room")
@@ -163,7 +163,8 @@ public final class VillageBoardGameTests {
                 "the board refused the Mason's open contract");
             helper.assertTrue(ledger.getCompound(VillageBoard.PENDING).getString("Job").equals("watch_store")
                     && ledger.getUUID("Contact").equals(mason.getUUID()) && !VillageIndustry.active(player)
-                    && status(menu.snapshot, "watch_store") == VillageBoard.Status.ACCEPTED.ordinal(),
+                    && notice(menu.snapshot, "watch_store").getInt("Status") == VillageBoard.Status.ACCEPTED.ordinal()
+                    && !notice(menu.snapshot, "watch_store").contains("Placement"),
                 "accepting at the board should make the Mason the contact and start nothing yet");
 
             // Speaking to someone else in between doesn't change who issues the job.
@@ -264,8 +265,30 @@ public final class VillageBoardGameTests {
             var data = VillageCommissions.ledger(p);
             helper.getLevel().setBlock(v.floor, Blocks.GRASS_BLOCK.defaultBlockState(), 3);
             helper.assertTrue(VillageBoard.accept(p, v.board, "walk"), "missing offer");
-            var original = Blueprints.find(p, data.getCompound(VillageBoard.PENDING)).copyAndClear();
+            var pending = data.getCompound(VillageBoard.PENDING);
+            var requester = pending.getUUID("Requester");
+            var farmer = (Villager) helper.getLevel().getEntity(requester);
+            var mason = resident(helper.getLevel(), v.board.east(), VillagerProfession.MASON);
+            data.putUUID("Contact", mason.getUUID()); // Spoke to a nearer resident after accepting.
+            var accepted = notice(VillageBoard.snapshot(p, v.board), "walk");
+            helper.assertTrue(accepted.getString("Placement").contains(farmer.getName().getString()) && !accepted.contains("Contact")
+                    && data.getUUID("Contact").equals(mason.getUUID()) && pending.getUUID("Requester").equals(requester),
+                "the notice must distinguish placement from the current contact without switching either");
+
+            pending.putUUID("Requester", UUID.randomUUID()); // Not among the board's residents.
+            var unavailable = notice(VillageBoard.snapshot(p, v.board), "walk");
+            helper.assertTrue(unavailable.getString("Placement").contains("unavailable") && !unavailable.contains("Contact"),
+                "an unavailable requester must not send the builder to a replacement issuer");
+            pending.remove("Requester");
+            helper.assertTrue(unavailable.equals(notice(VillageBoard.snapshot(p, v.board), "walk")),
+                "a missing requester id needs the same fallback");
+            pending.putUUID("Requester", requester);
+            var original = Blueprints.find(p, pending).copyAndClear();
             helper.assertTrue(VillageBoard.accept(p, v.board, "walk"), "board refused to replace the lost sheet");
+            var reissued = notice(VillageBoard.snapshot(p, v.board), "walk").getString("Placement");
+            helper.assertTrue(data.getCompound(VillageBoard.PENDING).getUUID("Requester").equals(mason.getUUID())
+                    && reissued.contains(mason.getName().getString()) && reissued.contains("1 block from this board"),
+                "Replace lost must still use the nearer issuer and show the new sheet's requester");
             helper.assertFalse(Blueprints.place(p, original, v.floor, Direction.SOUTH), "lost copy still starts a plot");
             var fresh = Blueprints.find(p, data.getCompound(VillageBoard.PENDING));
             var other = viewer(helper.getLevel(), "OtherBuilder");

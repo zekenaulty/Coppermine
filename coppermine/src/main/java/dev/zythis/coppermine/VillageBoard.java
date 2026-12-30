@@ -35,9 +35,9 @@ final class VillageBoard {
     /** A job's standing for this player, in the order the client reads them. */
     enum Status { AVAILABLE, LOCKED, BUSY, ACCEPTED, ACTIVE, DONE }
 
-    /** One listing. {@code contact} is the resident who would issue it, or null. */
+    /** {@code contact} issues or replaces the sheet. Only the saved requester guides placement. */
     record Job(String id, String title, String type, int tier, String requester, Villager contact, String objective,
-               ItemStack parcel, List<String> rewards, Status status, List<String> notes, String progress) {}
+               ItemStack parcel, List<String> rewards, Status status, List<String> notes, String progress, String placement) {}
 
     /** A board's whole view: its settlement, or why it has none, and the jobs. */
     record Listing(String village, String label, String standing, int reputation, List<Job> jobs, String problem) {
@@ -102,6 +102,13 @@ final class VillageBoard {
         return villager.getName().getString() + ", " + Math.round(Math.sqrt(distance(villager, board))) + " blocks away";
     }
 
+    private static String placementHint(Villager requester, BlockPos board) {
+        if (requester == null) return "Blueprint contact unavailable here.";
+        long blocks = Math.round(Math.sqrt(distance(requester, board)));
+        return "Place near " + requester.getName().getString() + " (" + blocks
+            + (blocks == 1 ? " block" : " blocks") + " from this board).";
+    }
+
     private static int marks(ServerPlayer player, String skill, int base) {
         return base + TradeRanks.commissionBonus(switch (skill) {
             case "Mining" -> MiningSkill.rank(player);
@@ -139,11 +146,21 @@ final class VillageBoard {
         String standing = VillageIndustry.progress(site);
 
         var residents = issuer == null ? residents(level, board, village) : List.of(issuer);
-        var anyone = residents.stream().min(Comparator.comparingDouble(villager -> distance(villager, board))).orElse(null);
         var worksProject = ledger.getCompound(VillageCommissions.PROJECT);
         var industryProject = ledger.getCompound(VillageIndustry.ACTIVE);
         var pending = ledger.getCompound(PENDING);
         String dimension = level.dimension().location().toString();
+        var requester = pending.hasUUID("Requester") ? pending.getUUID("Requester") : null;
+        Villager anyone = null, placement = null;
+        double nearest = Double.POSITIVE_INFINITY;
+        for (var resident : residents) {
+            double d = distance(resident, board);
+            if (anyone == null || Double.compare(d, nearest) < 0) {
+                anyone = resident;
+                nearest = d;
+            }
+            if (requester != null && requester.equals(resident.getUUID())) placement = resident;
+        }
         // One commission at a time across both systems, as their own accept paths require.
         String busy = !worksProject.isEmpty() ? VillageBlueprint.valueOf(worksProject.getString("Plan")).title
             : !industryProject.isEmpty() && VillageIndustry.contract(industryProject.getString("Plan")) != null
@@ -178,9 +195,11 @@ final class VillageBoard {
             var rewards = List.of(parcel.getCount() + " × " + parcel.getHoverName().getString(), "+" + plan.xp + " XP",
                 "+" + marks(player, plan.skill, plan.marks) + " " + plan.skill + " marks",
                 "+" + plan.reputation + " village reputation", "+" + plan.trust + " trust with your contact");
+            // ACCEPTED already matches this job, village and dimension. Never substitute a nearer issuer.
+            String hint = status == Status.ACCEPTED ? placementHint(placement, board) : "";
             jobs.add(new Job(id, plan.title, "Public works", plan == VillageBlueprint.DEPOT ? 2 : 1, "Any resident",
                 status == Status.ACTIVE || status == Status.DONE ? null : anyone, OBJECTIVES.get(id), parcel, rewards,
-                status, notes, progress));
+                status, notes, progress, hint));
         }
         var villageXp = site.getInt("VillageXp");
         int villageLevel = VillageIndustry.rank(villageXp, VillageIndustry.VILLAGE_XP);
@@ -223,7 +242,7 @@ final class VillageBoard {
             jobs.add(new Job(id, plan == null ? id : plan.title(), title(plan == null ? "" : plan.district()),
                 contract.villageRank(), contract.role().title,
                 status == Status.ACTIVE || status == Status.DONE ? null : giver, OBJECTIVES.getOrDefault(id, ""), parcel,
-                rewards, status, notes, progress));
+                rewards, status, notes, progress, ""));
         }
         return new Listing(village, label, standing, reputation, jobs, "");
     }
@@ -277,7 +296,8 @@ final class VillageBoard {
             entry.putString("Type", job.type());
             entry.putInt("Tier", job.tier());
             entry.putString("Requester", job.requester());
-            entry.putString("Contact", job.contact() == null ? "" : where(job.contact(), board));
+            if (!job.placement().isEmpty()) entry.putString("Placement", job.placement());
+            else entry.putString("Contact", job.contact() == null ? "" : where(job.contact(), board));
             entry.putString("Objective", job.objective());
             if (!job.parcel().isEmpty()) entry.put("Icon", job.parcel().save(player.registryAccess()));
             entry.put("Rewards", strings(job.rewards()));

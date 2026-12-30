@@ -39,7 +39,7 @@ public final class VillageBoardScreen extends AbstractContainerScreen<VillageBoa
     private static final String[] STATUS_FILTERS = {"All", "Open", "Locked", "Active", "Done"};
     private static final int AVAILABLE = 0, LOCKED = 1, BUSY = 2, ACCEPTED = 3, ACTIVE = 4, DONE = 5;
 
-    private record Job(int index, String id, String title, String type, int tier, String requester, String contact,
+    private record Job(int index, String id, String title, String type, int tier, String requester, String contact, String placement,
                        String objective, ItemStack icon, List<String> rewards, int status, List<String> notes, String progress) {}
 
     private int tierFilter, typeFilter, statusFilter, scroll, noteScroll;
@@ -98,7 +98,7 @@ public final class VillageBoardScreen extends AbstractContainerScreen<VillageBoa
         for (int i = 0; i < list.size(); i++) {
             CompoundTag tag = list.getCompound(i);
             out.add(new Job(i, tag.getString("Id"), tag.getString("Title"), tag.getString("Type"), tag.getInt("Tier"),
-                tag.getString("Requester"), tag.getString("Contact"), tag.getString("Objective"),
+                tag.getString("Requester"), tag.getString("Contact"), tag.getString("Placement"), tag.getString("Objective"),
                 tag.contains("Icon") ? ItemStack.parseOptional(minecraft.level.registryAccess(), tag.getCompound("Icon")) : ItemStack.EMPTY,
                 strings(tag.getList("Rewards", Tag.TAG_STRING)), tag.getInt("Status"), strings(tag.getList("Notes", Tag.TAG_STRING)),
                 tag.getString("Progress")));
@@ -276,8 +276,11 @@ public final class VillageBoardScreen extends AbstractContainerScreen<VillageBoa
         add(out, Component.literal(job.title()).withStyle(ChatFormatting.BOLD), width - 18, StationUi.INK);
         add(out, Component.literal("Tier " + TIERS[Math.min(job.tier(), TIERS.length - 1)] + " · " + job.type() + " · "
             + STATUS[Math.clamp(job.status(), 0, STATUS.length - 1)]), width - 18, STATUS_COLOR[Math.clamp(job.status(), 0, STATUS_COLOR.length - 1)]);
-        add(out, Component.literal("Requested by: " + job.requester()), width, StationUi.MUTED);
-        if (!job.contact().isEmpty()) add(out, Component.literal("Contact: " + job.contact()), width, StationUi.MUTED);
+        if (!job.placement().isEmpty()) add(out, Component.literal(job.placement()), width, STATUS_COLOR[ACCEPTED]);
+        else {
+            add(out, Component.literal("Requested by: " + job.requester()), width, StationUi.MUTED);
+            if (!job.contact().isEmpty()) add(out, Component.literal("Contact: " + job.contact()), width, StationUi.MUTED);
+        }
         boolean ready = job.status() == ACTIVE && menu.snapshot.getBoolean("Ready");
         if (ready) add(out, Component.literal(job.progress()), width, STATUS_COLOR[ACTIVE]);
         add(out, Component.literal(job.objective()), width, StationUi.INK);
@@ -286,7 +289,9 @@ public final class VillageBoardScreen extends AbstractContainerScreen<VillageBoa
             for (var note : job.notes()) add(out, Component.literal("• " + note), width, STATUS_COLOR[job.status() == BUSY ? BUSY : LOCKED]);
         }
         if (job.status() == ACCEPTED)
-            add(out, Component.literal("Hold your blueprint and face into the plot. Use it on the ground corner near your contact."), width, STATUS_COLOR[ACCEPTED]);
+            add(out, Component.literal(job.placement().isEmpty()
+                ? "Hold your blueprint and face into the plot. Use it on the ground corner near your contact."
+                : "Face into the plot. Use your blueprint on the ground corner."), width, STATUS_COLOR[ACCEPTED]);
         if (!ready && !job.progress().isEmpty()) add(out, Component.literal(job.progress()), width, STATUS_COLOR[ACTIVE]);
         add(out, Component.literal(job.status() == DONE ? "Paid:" : "Pays:"), width, StationUi.MUTED);
         for (var reward : job.rewards()) add(out, Component.literal("• " + reward), width, StationUi.INK);
