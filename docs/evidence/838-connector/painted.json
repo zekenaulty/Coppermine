@@ -1,0 +1,22 @@
+{
+  "base_sha256": "56587e70b55edfe018a74382ed79e9a205b60ecaadf8863117712dacefc665b5",
+  "png_sha256": {
+    "16": "2b02c56bc3cc2f49e3148fe3aaa1cd1c4d9192630f578dfbd11e11bccbc3f78e",
+    "32": "87f90177c799aec56344689a35121a78f7ebf94c2e7a1c61613e00676d9d5d38",
+    "64": "1a349b08997f6293e8cc3e5ef5cb2c0e7477c4c94fa14c069ccf17d2537ad923"
+  },
+  "private_sha256": {
+    "study32.zip": "3a5c7c41566f1a46f1784eff8b8ad860b6bb469f355df93d4990bc80df644bc3",
+    "pack16.zip": "2e7546e46a8ddc61e695e8ce8da0d5c219523a4cb6c9f5d31f7dc42f7f67dc2e",
+    "pack32.zip": "9d564bdabba1ff6447472b327695ec1fa6757f0ba4789c6571e0539055259edf",
+    "pack64.zip": "77be499dcd5cc00ff4925a26e0f3b8e7b3aad3a5fda8d51d04e24780e6c54eb0",
+    "outline-32-study/inventory.png": "2a81e193bab3c498294a1850209664ed71e1351502138413a08559c99663ba42",
+    "outline-32-study/repeat.png": "1d22863b965e439ceb0741fa822c51a4f4fc4a7c57d27ab7c9b02c7b30bbb130",
+    "outline-32-study/hand.png": "4fa76b556de7c2192e91a3aa7cae1441a1ce6ae9eba28d009eac8a251b7a8182",
+    "outline-32-study/drop0.png": "e0fccff91dc77b166fbe1686cb1e4ab977947b8f45585e5cf69527e375d953e9",
+    "outline-32-study/drop1.png": "31ec10fd419349bdf5c49a8373bef1d85ad3b520d4bf14b771e4e83f8d472ff7",
+    "outline-32-study/drop2.png": "150d1ac015b8bf36eabc2f4acc4ebcc2c8514094f7c77ae432ec87392163bb67",
+    "outline-32-study/drop3.png": "003b932e2b39902e0f63bfe6d523ee3bbc8ee8b3b12423e6e2bc1e5ea24603f1",
+    "outline-32-study/drop4.png": "f9bdd1d3105643a4f3443a60c0d01fd96e5c176b606e50c91c45e1a9b51a5577"
+  }
+}

@@ -136,6 +136,22 @@ def sprite_alpha(painted, source, size=None, reach=2.0):
     return out
 
 
+def check_painted_alpha(cell, result, size, item):
+    """Compare against the untouched cell, independently of RGB, masks and cleanup."""
+    if (cell.mode != "RGBA" or cell.width != cell.height or result.mode != "RGBA"
+            or result.size != (size, size)):
+        raise ValueError(f"Expected square RGBA painted cutout for {item} at {size}px")
+    alpha = cell.getchannel("A").resize((size, size), Image.Resampling.LANCZOS, reducing_gap=3.0)
+    expected = np.asarray(alpha) >= 128
+    actual = np.asarray(result.getchannel("A"))
+    filled = int(((actual != 0) & ~expected).sum())
+    lost = int(((actual != 255) & expected).sum())
+    if filled or lost or expected.all() or not expected.any():
+        raise ValueError(f"Painted contour mismatch for {item} at {size}px: "
+                         f"{filled} clear pixels filled, {lost} solid pixels lost. "
+                         "Use the transparent drawing, never the provider mask.")
+
+
 def sprite_edition(image, size, sharpen=True):
     """A sprite master at an edition size: resized with its alpha (premultiplied, so the clear ground's colour
     never bleeds into the edges), then cut at half alpha as the game's cut-out layer does."""

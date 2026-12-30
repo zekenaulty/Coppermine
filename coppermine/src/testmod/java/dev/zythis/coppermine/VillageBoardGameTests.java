@@ -47,7 +47,7 @@ public final class VillageBoardGameTests {
         return viewer(level, name, ignored -> {});
     }
 
-    private static ServerPlayer viewer(ServerLevel level, String name, Consumer<String> chat) {
+    static ServerPlayer viewer(ServerLevel level, String name, Consumer<String> chat) {
         var profile = new GameProfile(UUID.randomUUID(), name);
         var player = new ServerPlayer(level.getServer(), level, profile, ClientInformation.createDefault()) {
             @Override public void sendSystemMessage(Component message) {
