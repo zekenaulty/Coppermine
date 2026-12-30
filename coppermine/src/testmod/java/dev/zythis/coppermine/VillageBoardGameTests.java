@@ -1,6 +1,8 @@
 package dev.zythis.coppermine;
 
 import com.mojang.authlib.GameProfile;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.OptionalInt;
 import java.util.UUID;
 import java.util.function.Consumer;
@@ -12,6 +14,7 @@ import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.Tag;
 import net.minecraft.network.Connection;
 import net.minecraft.network.RegistryFriendlyByteBuf;
+import net.minecraft.network.chat.Component;
 import net.minecraft.network.protocol.PacketFlow;
 import net.minecraft.server.level.ClientInformation;
 import net.minecraft.server.level.ServerLevel;
@@ -24,6 +27,7 @@ import net.minecraft.world.entity.npc.Villager;
 import net.minecraft.world.entity.npc.VillagerProfession;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.Level;
 import net.minecraft.world.level.levelgen.structure.BoundingBox;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
@@ -36,12 +40,21 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 @PrefixGameTestTemplate(false)
 public final class VillageBoardGameTests {
     /** A bell, a noticeboard beside it and a player standing on the plot floor, facing south. */
-    record Village(ServerPlayer player, BlockPos floor, BlockPos board) {}
+    record Village(ServerPlayer player, BlockPos floor, BlockPos board, List<String> chat) {}
 
     /** A test player has no network channel for the open-screen payload, so its menu is built in place. */
     static ServerPlayer viewer(ServerLevel level, String name) {
+        return viewer(level, name, ignored -> {});
+    }
+
+    private static ServerPlayer viewer(ServerLevel level, String name, Consumer<String> chat) {
         var profile = new GameProfile(UUID.randomUUID(), name);
         var player = new ServerPlayer(level.getServer(), level, profile, ClientInformation.createDefault()) {
+            @Override public void sendSystemMessage(Component message) {
+                chat.accept(message.getString());
+                super.sendSystemMessage(message);
+            }
+
             @Override public OptionalInt openMenu(MenuProvider provider, Consumer<RegistryFriendlyByteBuf> extra) {
                 containerMenu = provider.createMenu(1, getInventory(), this);
                 return OptionalInt.of(1);
@@ -61,7 +74,8 @@ public final class VillageBoardGameTests {
     static Village village(GameTestHelper helper, String name, BlockPos at) {
         var level = helper.getLevel();
         var floor = helper.absolutePos(at);
-        var player = viewer(level, name);
+        var chat = new ArrayList<String>();
+        var player = viewer(level, name, chat::add);
         player.setPos(floor.getX() + .5, floor.getY() + 1, floor.getZ() + .5);
         player.setYRot(0);
         var bell = floor.north(3).above();
@@ -69,7 +83,7 @@ public final class VillageBoardGameTests {
         level.setBlock(bell, Blocks.BELL.defaultBlockState(), 3);
         var board = floor.north(3).west(2).above();
         level.setBlock(board, VillageBoardContent.BOARD.get().defaultBlockState(), 3);
-        return new Village(player, floor, board);
+        return new Village(player, floor, board, chat);
     }
 
     static Villager resident(ServerLevel level, BlockPos at, VillagerProfession job) {
@@ -165,6 +179,27 @@ public final class VillageBoardGameTests {
                     && !VillageBoard.accept(player, village.board(), "walk"), "a second commission opened beside the active one");
 
             VillageIndustryGameTests.place(helper, VillageSchematics.get("watch_store"), floor, Rotation.NONE);
+            var project = ledger.getCompound(VillageIndustry.ACTIVE);
+            Blueprints.refresh(player, project);
+            String claim = "[Inspect and claim industrial work]";
+            String progress = VillageBoard.listing(player, village.board()).find("watch_store").progress();
+            helper.assertTrue(village.chat.stream().anyMatch(s -> s.contains("Structure complete") && s.contains(claim)
+                    && s.contains("empty main hand") && s.contains("crouch-use the original Mason"))
+                    && progress.contains(claim) && progress.contains("8 blocks") && !progress.contains("any adult resident"),
+                "specialist completion lost the original inspector or board condition: " + progress);
+            // The Mason is still here when the builder checks the plan from another dimension.
+            player.setServerLevel(level.getServer().getLevel(Level.NETHER));
+            level.getServer().getCommands().performPrefixedCommand(player.createCommandSourceStack(), "coppermine village industry plan");
+            player.setServerLevel(level);
+            String away = village.chat.getLast();
+            helper.assertTrue(level.getEntity(mason.getUUID()) == mason && away.contains("Return to the village in minecraft:overworld")
+                    && away.contains("original Mason") && away.contains("If they died or aren't loaded, use another Mason")
+                    && away.contains(claim), "remote plan guessed who is present at the village: " + away);
+            ledger.putUUID("Contact", farmer.getUUID());
+            menu.clickMenuButton(player, VillageBoardMenu.PLAN);
+            helper.assertTrue(player.totalExperience == 0 && village.chat.getLast().contains("Mason")
+                    && village.chat.getLast().contains("current contact"), "wrong specialist did not explain how to return");
+            ledger.putUUID("Contact", mason.getUUID());
             var commands = level.getServer().getCommands();
             commands.performPrefixedCommand(player.createCommandSourceStack(), "coppermine village industry inspect");
             commands.performPrefixedCommand(player.createCommandSourceStack(), "coppermine village industry inspect");
@@ -173,6 +208,8 @@ public final class VillageBoardGameTests {
             helper.assertTrue(VillageBoard.listing(player, village.board()).find("watch_store").status() == VillageBoard.Status.DONE,
                 "the finished job was not marked done");
             mason.discard();
+            helper.assertTrue(VillageCommissions.inspectionHint(project).contains("another Mason in that village"),
+                "missing specialist still sent the player to the original giver");
             farmer.discard();
             helper.succeed();
         });
@@ -281,6 +318,15 @@ public final class VillageBoardGameTests {
             Blueprints.refresh(p, project);
             helper.assertTrue(project.getBoolean("Built") && !project.contains("OriginalSheet") && Blueprints.recover(p) == 0
                 && data.getCompound(Blueprints.LEARNED).isEmpty(), "structure check skipped inspection or refunded paper");
+            String route = "crouch-use any adult resident of the same village";
+            String claim = "[Inspect and claim]";
+            helper.assertTrue(v.chat.stream().anyMatch(s -> s.contains("Structure complete") && s.contains(route)
+                    && s.contains("empty main hand") && s.contains(claim)), "public completion sent player to the requester");
+            level.getServer().getCommands().performPrefixedCommand(p.createCommandSourceStack(), "coppermine village plan");
+            String progress = VillageBoard.listing(p, v.board).find("walk").progress();
+            helper.assertTrue(v.chat.getLast().contains(route) && !v.chat.getLast().contains("Follow the guide")
+                    && progress.contains(route) && progress.contains(claim) && progress.contains("8 blocks")
+                    && progress.contains("current contact"), "built commission lost its return route: " + progress);
             level.setBlock(passage, Blocks.STONE.defaultBlockState(), 3);
             Blueprints.refresh(p, project);
             helper.assertTrue(!project.getBoolean("Built") && Blueprints.recover(p) == 0, "repair failed to resume or duplicated paper");
@@ -313,7 +359,10 @@ public final class VillageBoardGameTests {
                 var sheet = p.getInventory().items.stream().filter(s -> s.is(VillageBoardContent.BLUEPRINT.get())).findFirst().orElseThrow();
                 helper.assertTrue(Blueprints.place(p, sheet, target, Direction.NORTH), "personal placement failed");
                 pave(level, target, Direction.NORTH, false);
+                v.chat.clear();
                 Blueprints.refresh(p, restored.getCompound(Blueprints.PERSONAL));
+                helper.assertTrue(v.chat.size() == 1 && v.chat.getFirst().endsWith("Personal build complete."),
+                    "personal build advertised a village claim");
                 helper.assertTrue(!Blueprints.occupied(restored) && restored.getCompound(Blueprints.ISSUED).isEmpty()
                     && p.totalExperience == 384 && p.getInventory().countItem(VillageBoardContent.BLUEPRINT.get()) == 0,
                     "personal build denied alternatives or granted credit");

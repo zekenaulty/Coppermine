@@ -47,7 +47,21 @@ final class VillageCommissions {
     private static final String RESIDENT = "CopperlineSettlement";
     static final String PROJECT = "ActiveProject";
 
+    private static final String CLAIM = "[Inspect and claim]";
+
     private VillageCommissions() {}
+
+    static String inspectionHint(CompoundTag project) {
+        String start = "With an empty main hand, crouch-use ";
+        if (!project.contains("Origin"))
+            return start + "any adult resident of the same village. In chat, choose " + CLAIM + ".";
+
+        // A player can read the plan away from the job. Only inspection can decide who is available then.
+        var contract = VillageIndustry.contract(project.getString("Plan"));
+        String role = contract == null ? "specialist" : contract.role().title;
+        return start + "the original " + role + ". If they died or aren't loaded, use another " + role
+            + " in that village. In chat, choose " + VillageIndustry.CLAIM + ".";
+    }
 
     static String parcelLabel(ItemStack parcel) {
         return (parcel.getCount() == 1 ? "" : parcel.getCount() + " × ") + parcel.getHoverName().getString();
@@ -435,7 +449,7 @@ final class VillageCommissions {
         Copperline.say(player, "Village commissions · Village reputation " + reputation + " · " + villager.getName().getString() + " trust " + trust);
         if (data.contains(PROJECT)) {
             action(player, "[Plan and coordinates]", "plan");
-            action(player, "[Inspect and claim]", "inspect");
+            action(player, CLAIM, "inspect");
             action(player, "[Cancel commission]", "cancel");
             return;
         }
@@ -576,7 +590,8 @@ final class VillageCommissions {
         Copperline.say(player, plan.title + " · " + anchor.toShortString() + " facing " + project.getString("Facing")
             + " · " + project.getString("Dimension") + "\n" + plan.xp + " XP · " + project.getInt("Marks") + " "
             + plan.skill + " marks · +" + plan.reputation + " village rep · +" + plan.trust + " resident trust"
-            + (project.contains(Blueprints.PAPER) ? " · Follow the guide at the marked corner."
+            + (project.getBoolean("Built") ? "\n" + inspectionHint(project)
+                : project.contains(Blueprints.PAPER) ? " · Follow the guide at the marked corner."
                 : plan.plan(player.level().dimensionType().ultraWarm())));
         if (project.getString("Dimension").equals(player.level().dimension().location().toString())
                 && player.serverLevel().hasChunkAt(anchor))
@@ -596,7 +611,7 @@ final class VillageCommissions {
         if (!current.isEmpty()) adoptRecords(data, Villages.in(level).site(current), current);
         var id = project.getString("Village");
         if (current.isEmpty() || !current.equals(id)) {
-            Copperline.say(player, "Return to a resident of this village and show the finished plan.");
+            Copperline.say(player, inspectionHint(project) + " " + VillageBoardMenu.INSPECT_HINT);
             return 0;
         }
         var plan = plan(project);

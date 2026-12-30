@@ -17,7 +17,7 @@ A resident's offer and a noticeboard job both issue a handheld blueprint. Keep a
 | Village growing beds | Crop Pot | 1,024 | 1,024 Harvest | 200 / 80 |
 | Public receiving depot | 2 Precision Funnels | 2,048 | 2,048 Building | 300 / 120 |
 
-Return to a resident of that village and select **Inspect and claim**. Inspection checks the built blocks and reports the coordinates of mismatches. Make space for the matching supply before claiming. The village and the inspecting resident remember your contribution. The receiving depot becomes available at 180 village reputation. Its one-time reward supplies both ports of your first [automatic workshop](workshop-tiers.md#iii--ship-a-batch).
+For public works, crouch-use **any adult resident of the same village** with an empty main hand. Choose **Inspect and claim** in chat. You can use a different resident from the one who offered the job. Inspection checks the built blocks and reports the coordinates of mismatches. Make space for the matching supply before claiming. The village and the inspecting resident remember your contribution. The receiving depot becomes available at 180 village reputation. Its one-time reward supplies both ports of your first [automatic workshop](workshop-tiers.md#iii--ship-a-batch).
 
 The commission system uses meeting bells in existing vanilla villages and the expedition settlements of Sky Island, Ocean World and Stone Block, including their Hub home dimensions. In an area without residents, build a safe room with an available bed, a Fitter's Vise and a bell nearby. Stand inside with two clear blocks directly in front of you and four emeralds in one stack. Run `/coppermine village recruit` to invite a native Line Fitter. This is also the way to found a settlement in the Nether or End. In ultrawarm worlds the garden uses mature Nether wart on soul sand. From the protected Exchange, take a gate to a home world to build.
 
@@ -135,7 +135,12 @@ Hold the sheet and look at the near corner. Face into the plot and rotate until 
 
 - **Blue** shows missing blocks. **Gold** marks replacements. **Red** marks obstructed passages. Small surface squares indicate work below ground. Aim at the column to see the height and accepted materials.
 - Dig by hand. Build directly or [assign a powered Artisan](construction-supply.md) by using plain paper on it. Correct cells disappear. An unfinished plan can be moved by crouch-using an empty hand on a block within two blocks of the corner, or choosing **Recover** at the noticeboard. You get the same sheet back. Your construction stays put.
-- A complete structure uses up its blueprint. Return to the resident and choose **Inspect and claim**, or use **Inspect** at the board within reach of your contact. Specialist jobs still require their production and delivery checks. Disturbing the structure before inspection brings the repair guide back. **Cancel job** requires two clicks and grants no design.
+
+### Inspection
+
+- A complete structure uses up its blueprint. For public works, crouch-use any adult resident of the same village with an empty main hand and choose **Inspect and claim** in chat.
+- For specialist contracts, finish the required production and deliveries. Crouch-use the specialist who gave you the job with an empty main hand and choose **Inspect and claim industrial work** in chat. While the original specialist is alive and loaded, only they can inspect. Otherwise another adult of that profession in the same village can inspect.
+- **Inspect** at the noticeboard uses your current contact. Stay within eight blocks of that resident when you press it. Crouch-use an eligible resident with an empty main hand to change contacts. Disturbing the structure before inspection brings the repair guide back. **Cancel job** requires two clicks and grants no design.
 
 ### Personal blueprints
 

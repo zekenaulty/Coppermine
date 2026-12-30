@@ -231,7 +231,9 @@ public final class Blueprints {
         refresh(player, plot);
         if (!plot.contains(PAPER)) return 0;
         if (plot.getBoolean("Consumed")) {
-            Copperline.say(player, "The blueprint has been used. Finish repairs and return to your contact for inspection.");
+            Copperline.say(player, "The blueprint has been used. "
+                + (plot.getBoolean("Built") ? "" : "Finish repairs first. ")
+                + VillageCommissions.inspectionHint(plot));
             return 0;
         }
         var ticket = plot.getCompound(PAPER);
@@ -329,7 +331,9 @@ public final class Blueprints {
             plot.putBoolean("Built", true);
             plot.putBoolean("Consumed", true);
             plot.remove("OriginalSheet");
-            Copperline.say(player, "Structure complete. Return to your requester for inspection and any production checks.");
+            Copperline.say(player, "Structure complete. "
+                + (plot.contains("Origin") ? "Finish any required production or deliveries. " : "")
+                + VillageCommissions.inspectionHint(plot));
         }
     }
 
