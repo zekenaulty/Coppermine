@@ -28,8 +28,12 @@ PROJECT = {"b6ad98": "466565", "ae9e83": "375657", "b4b29b": "4f7070", "ada58f":
            "d5c6a6": "e5c795", "d1bfa0": "e2bf89", "455d52": "214749", "526b5c": "305e5b"}
 
 
-# These are the two reviewed portraits with a strip of neighboring artwork. A replacement
-# illustration must not silently inherit the old crop.
+# The current portraits already include their recovered headers and finished trim.
+FINISHED_PORTRAITS = {
+    "gui/station/drawer": "82b9a731e71107fd6fda021439b115281979fefbfa8babe080e5a1965eab8126",
+    "gui/station/table": "022ad0f5325eaf03309a9cd8c2da210c14e16ad7efc2a85322cade2e8fb80b29",
+}
+# Only these historical inputs still need the footer treatment.
 PORTRAITS = {
     "gui/station/drawer": ("b17a02ea07f98837113900d11b4e14264adebd4c503af5249de68edf176923f2", 170),
     "gui/station/table": ("1a2e0c9876b177d90b2041ccd7019b28d97cf640aa2ccc7af5220fb0f387c11c", 181),
@@ -229,6 +233,14 @@ def render(row, data, meta, swatches):
         if image.is_animated or image.size != (int(row["Width"]), int(row["Height"])):
             return None, "Unverified GUI dimensions"
         source = image.convert("RGBA")
+    if ns == "coppermine" and name in PORTRAITS:
+        actual = digest(data)
+        if meta is not None or row.get("SHA-256", actual) != actual:
+            return None, "Changed station portrait or metadata"
+        if actual == FINISHED_PORTRAITS[name]:
+            return dict.fromkeys((16, 32, 64), data), "native station painting"
+        if actual != PORTRAITS[name][0]:
+            return None, "Changed portrait needs a new crop review"
     box = source.getbbox()
     if not box:
         return None, "Empty or unregistered GUI bounds"
@@ -247,8 +259,6 @@ def render(row, data, meta, swatches):
                "tab": {"000000": "132b30", "ffffff": "ffda91"}}.get(style, PLATE)
     inks = original[:, :, :3].copy()
     if style == "station":
-        if name in PORTRAITS and digest(data) != PORTRAITS[name][0]:
-            return None, "Changed portrait needs a new crop review"
         if source.getchannel("A").getextrema() != (255, 255):
             return None, "Unverified station overlay"
         _station(inks, name)

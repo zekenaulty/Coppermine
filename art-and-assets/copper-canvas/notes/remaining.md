@@ -16,7 +16,7 @@ Recorded in `coverage/keeps.json` ([#504](https://github.com/zekenaulty/Coppermi
 the coverage audit counts these 122 as kept, apart from replacements and outstanding work. The title logo's
 `gui/title/realms.png` and the in-game `misc/vignette.png` are not among them.
 
-- **Coppermine's 27 station plates** (`gui/station`): already finished 192 px illustrations, drawn by the mod.
+- **Coppermine's 27 station plates** (`gui/station`): finished illustrations supplied by the mod. Ports and Watch are 214×214 and the other 25 are 192×192.
 - **51 paintings:** they're pictures; repainting changes what they show.
 - **18 default player skins:** Skin Lab skins are reference only.
 - **The grass and foliage colour maps:** changing them recolours every biome.
