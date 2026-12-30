@@ -12,6 +12,20 @@ from .texture_sheets import digest, png
 
 STATIONS = """artisan assembly chute column coordinator crew engine funnel furnace garden gardener
               grid kiln mixer navigation orders plant ports press quarry smelt tooling watch watermill""".split()
+# The recovered plates are final at every tier. Ports and watch regained 22
+# rows apiece and use square side margins to keep the wheel and dial round.
+FINISHED = {
+    "coordinator": "e9ce621aa58f0314e41f4c36c23d0570388d054a7b5587e0c034ac6007910b94",
+    "grid": "07678c26fc0a4a5bf428ec8622df2a522bf901117e3b8c5369c1ce24e3d1b044",
+    "navigation": "49de21fb13533b7dec9f97f44625b282735dcaf1813ba75a1f7b95f04fc82dd5",
+    "ports": "cda91fcba3b327d9aaf7d9c2b464348bdb6b4b353f0d8d914acf1ad088a4d2fc",
+    "tooling": "0a8164eace93c41906255376289dae37740ecdce29dda2973a295bc2bd4fab8e",
+    "watch": "cfe7c4daef31fdea8dda592f7a7850134077c662c7e1d1d98c51570a2a2b54fb",
+}
+ORIGINAL_192 = {
+    "ports": "bc980d3f2c5723039d3ea4a9e43a6eba82114af52fe64376bfa7642324d0c7fc",
+    "watch": "9ad4bdada29eef33717e0ef47efb7d04d7f910e5ba58492dc4334da2413ad69d",
+}
 # First row of the neighbouring illustration. Only these exact plates have reviewed crops.
 REPAIRS = {
     "coordinator": (170, "70e7a68b4aaede2e0b1eeea77b3067da7718ee17cf3f338fc21d19d3195a7186"),
@@ -19,7 +33,8 @@ REPAIRS = {
     "navigation": (170, "ca5bdc8ec3d5ded2fd56a42137942b3670f570427d26c406ca6dd9fb5a5a0768"),
     "tooling": (180, "72173d91ea9977a758ec8f9a7cdcb6fef90591c4532f21bb2daa31e0b615b8d1"),
 }
-SIZES = {("coppermine", "gui/station/" + name): (192, 192) for name in STATIONS}
+SIZES = {("coppermine", "gui/station/" + name): (214, 214) if name in ORIGINAL_192 else (192, 192)
+         for name in STATIONS}
 
 
 def _sprites(size, names):
@@ -208,19 +223,25 @@ def render(row, data, meta, swatches):
         return None, "Unregistered GUI or dynamic overlay"
     if digest(data) != row["SHA-256"]:
         return None, "Changed GUI source"
+    size = SIZES[key]
+    if key[0] == "coppermine":
+        plate = key[1].split("/")[-1]
+        if plate in ORIGINAL_192 and row["SHA-256"] != FINISHED[plate]:
+            if row["SHA-256"] != ORIGINAL_192[plate]:
+                return None, "Changed station painting needs review"
+            size = (192, 192)
     try:
         with Image.open(BytesIO(data), formats=["PNG"]) as image:
-            if image.is_animated or image.size != SIZES[key] or image.size != (int(row["Width"]), int(row["Height"])):
+            if image.is_animated or image.size != size or image.size != (int(row["Width"]), int(row["Height"])):
                 return None, "Changed sprite dimensions"
             source = image.convert("RGBA")
     except (ValueError, OSError):
         return None, "Unverified GUI pixels"
     if key[0] == "coppermine":
-        plate = key[1].split("/")[-1]
         if source.getchannel("A").getextrema() != (255, 255):
             return None, "Changed station opacity"
         method = "native station painting"
-        if plate in REPAIRS:
+        if plate in REPAIRS and row["SHA-256"] != FINISHED[plate]:
             start, expected = REPAIRS[plate]
             if row["SHA-256"] != expected:
                 return None, "Station crop needs review"
