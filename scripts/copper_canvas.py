@@ -38,6 +38,7 @@ from PIL import Image, ImageDraw, ImageFilter
 from art import banner_cloth, boat_planks, canvas, chest_interior, creature_materials, material_entities, fire_family, campfire_logs, sheet_patches, potion_fluid, canvas_font, canvas_guides as guides, canvas_hud, canvas_mods, canvas_sprites, canvas_station, canvas_text, entity_uv, facesheet, pack_audit, repair as repairs, tiling, variety
 from art import approved_icons, approved_items, approved_repairs, item_contours
 from art.descriptions import Art, sha
+from art import melon
 import canvas_portal
 import canvas_item_sheet as items
 
@@ -2987,6 +2988,8 @@ def pack(args):
                 continue
         image = still_edition(resource, record, path, library, sources, args.size, variants, cache=cache,
                               layers=layers)
+        if resource == "minecraft:block/melon_side":
+            image = melon.accepted_melon(image, args.size, path.read_bytes())
         write_still(resource, image, sources, out, args.size)
         if record.get("sprite") and ":item/" in resource:
             painted_items[resource] = path, sources.image(resource).width * args.size // 16

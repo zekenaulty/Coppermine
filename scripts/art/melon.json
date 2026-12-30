@@ -1,0 +1,59 @@
+{
+  "melon_side": {
+    "intent": "Keep the stepped vertical rind, intact corners and horizontal shading. Lift only the dim terminal rows.",
+    "16": {
+      "source": "805b40a61e8d0a705e4bd0255b1b4141f6438972ee8d482149295b89c365d58e",
+      "trial": "23ade6adf16c62e6658b85476a0042fc374ed74b564b2a8ea5eb9024788b8307",
+      "bottom": [
+        10,
+        10,
+        1
+      ],
+      "top": [
+        7,
+        6,
+        0
+      ],
+      "radius": 0,
+      "transfer": 0,
+      "before": "5651b03bc6aec0db51fdde4959ec754234f07c6be252b7a4ae78cc4a23c87509",
+      "after": "07ae90c8ab7df64fff21dabf7d2ef6765e53e3f48d9547f98fcdc8e11e0b7512"
+    },
+    "32": {
+      "source": "d9eca61c3858e8bd7a566187c4386557660dbdcffaee829c02c11e428957038f",
+      "trial": "aa1b8b4d41af882aae4560e5a159b73e0f8694975c348afe099c514f7c4f479e",
+      "bottom": [
+        16,
+        16,
+        1
+      ],
+      "top": [
+        11,
+        11,
+        0
+      ],
+      "radius": 1,
+      "transfer": 0.26,
+      "before": "fd083094fb095878a8f2cd7b264be4c1a8ba5795c407797dbf7a3cd7be7a61f7",
+      "after": "abbb17ad0ceeaf1d8a8566bfd59f14fe8303bf488c7be2e5c99a060c49bcc708"
+    },
+    "64": {
+      "source": "c4ddea6efb415554ec2936c776f42d8108c99403d62062f740eaa9756060f666",
+      "trial": "786b0113b737528492010f66622b7304fce815dd0fde4fe7486af12f6e9352f0",
+      "bottom": [
+        31,
+        30,
+        2
+      ],
+      "top": [
+        39,
+        38,
+        0
+      ],
+      "radius": 2,
+      "transfer": 0.26,
+      "before": "633fc619a42140e5fddf2d71f6257b4d310d0089307bb48c64a4f0092c379fc1",
+      "after": "8fbd5377f39d50b2f0e26bacde671666600a44f8a710c9c0f8eaf3b22680690d"
+    }
+  }
+}
