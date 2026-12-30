@@ -1,0 +1,46 @@
+{
+  "material": "bbef78e326819be7b24ec69d9346b7f3f3c4cb5f65e1c0a34b82fdb6375bcd33",
+  "recipe": "9a4b390e96ae206291a80105e1091911a169a85bf96955209eb6fab08b1812e5",
+  "records": {
+    "minecraft:map/decorations/lime_banner": {
+      "cell": 1,
+      "source": "cf21e7daec58d90b035ad4a7cbfcfcfb3333450a8e63baaacab6b2c465aaeb1f",
+      "sizes": {
+        "16": "514e7501917d89f2088b8504ccdff4cc5cfdb8b34b7a0d6f81bbe930d125595a",
+        "32": "77afd413af8f1c43bd1cbdec7409ed082f785ea7bb96e27d6e2067de4a243724",
+        "64": "4dbfb353f64f9ca59e4006c4a0f9ed6bb232f200ffa28674e951b82a5910c85a"
+      },
+      "plate": "7310c588fa0cceb64a68f0ab3abcf412d9ddf122103847a37446a40f92d9fcdc"
+    },
+    "minecraft:map/decorations/yellow_banner": {
+      "cell": 2,
+      "source": "35fbdf2cc91225798508acd8e89d6d6eac35fa6cfd3fb3bc3a0e4c0dfe760bc8",
+      "sizes": {
+        "16": "e712f88abfbfdec7fc6244516c38d4e8592ab33c483726bac6cf5f9892e68834",
+        "32": "d78633089ffdcebeccb74c5de5bcb8f7d8f99633f87a5108c5bccf51df69846f",
+        "64": "96d7bfd934185f9ea1a72d6ceeca10b2e751ececaad47a1b6d9bb9bbd82e118d"
+      },
+      "plate": "e4a84d9c06b2227488cf896bd0611ac600c56e26eeb3c6729d6977d1ff090fa3"
+    },
+    "minecraft:map/decorations/orange_banner": {
+      "cell": 3,
+      "source": "09320e04f5f61369be0b107be6db752ccc26f8eac8715e78f33e62a5dc3300fb",
+      "sizes": {
+        "16": "82d68c85f959df2a4941b39c874a70d707b15c585780f43cafd89fadb3336eb0",
+        "32": "7c942a6c9449a294b338ed3238c908ba9dc73e22140af9055bc227b707af9838",
+        "64": "694130e09106a00468d3ed4dc42f4386f1e73167c1c6bbb5542806d31b28ce7c"
+      },
+      "plate": "b27a62720e445f352d70b525eda44a96f757df2c3366b72376177227d7693c55"
+    },
+    "minecraft:map/decorations/cyan_banner": {
+      "cell": 5,
+      "source": "0db7cc638857ec7439feb38402c7efeb926425fc9737d2fa913189aa5e513d42",
+      "sizes": {
+        "16": "a981cfe5fdfba7bbcecd897c3fe93dc675aef2b633ca04e808225406746806e6",
+        "32": "ae3dbd861330e94f5bd01caf6604e53ca6a94d78f63fd9d0e0278931a9a51a1d",
+        "64": "f0865fc24183ab3bc7e3560c2228ee1e1e129d942a43374b7d44d9ded1036e83"
+      },
+      "plate": "9743e3f180abeeb9ba2fdfa9634d9eddbe2f729f378d5f3ff5c684741e6edf41"
+    }
+  }
+}
