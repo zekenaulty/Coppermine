@@ -57,7 +57,7 @@ final class WorkshopInstructions {
             }
             default -> throw new IllegalArgumentException("Unknown workshop upgrade");
         }
-        add(out, "Keep the wheel running. Crouch-use the book on the machine and choose Finish.");
+        add(out, "Keep the wheel running. Shift + right-click the original machine with your Omni-Tool and choose Finish.");
         if (family == VillageBlueprint.MIX_HOUSE) MixingHouseOrders.append(out, plan.stage());
         return out;
     }
@@ -117,7 +117,7 @@ final class WorkshopInstructions {
     }
 
     private static void test(ListTag out) {
-        add(out, "Crouch-use a book on the starter machine. Choose Test for a fresh run.");
+        add(out, "Shift + right-click the original machine with your Omni-Tool. Choose Test for a fresh run.");
     }
 
     private record Batch(String ingredients, String where, String product) {}

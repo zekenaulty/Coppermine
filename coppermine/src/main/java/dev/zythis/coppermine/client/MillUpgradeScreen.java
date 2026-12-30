@@ -138,7 +138,7 @@ public final class MillUpgradeScreen extends Screen {
                 minecraft.setScreen(new MillUpgradeScreen(data.getCompound("Bench"), this)));
         if (data.getBoolean("ReadOnly")) {
             if (parent != null) button("Workshop", 8, 211, 82, "Return to the workshop.", () -> minecraft.setScreen(parent));
-            button("Back", 250, 211, 54, "Close the book.", this::onClose);
+            button("Back", 250, 211, 54, "Close the upgrade guide.", this::onClose);
             show(layer);
             return;
         }

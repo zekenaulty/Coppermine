@@ -306,11 +306,19 @@ final class CommissionPanel {
     private List<NoteLine> noteLines(Job job) {
         var out = new ArrayList<NoteLine>();
         int width = NOTE_W - 10;
+        String feedback = job.id().equals(session.snapshot().getString("FeedbackJob"))
+            ? session.snapshot().getString("Feedback") : "";
+        // A workshop receipt already names the job and the earned tier. Give the reward those extra rows.
+        int heading = feedback.indexOf('\n');
+        if (job.status() == DONE && heading > 0) {
+            add(out, Component.literal(feedback.substring(0, heading)).withStyle(ChatFormatting.BOLD), width - 18, StationUi.INK);
+            add(out, Component.literal(feedback.substring(heading + 1)), width, STATUS_COLOR[AVAILABLE]);
+            return out;
+        }
         add(out, Component.literal(job.title()).withStyle(ChatFormatting.BOLD), width - 18, StationUi.INK);
         add(out, Component.literal("Tier " + TIERS[Math.min(job.tier(), TIERS.length - 1)] + " · " + job.type() + " · "
             + STATUS[Math.clamp(job.status(), 0, STATUS.length - 1)]), width - 18, STATUS_COLOR[Math.clamp(job.status(), 0, STATUS_COLOR.length - 1)]);
-        String feedback = session.snapshot().getString("Feedback");
-        if (!feedback.isEmpty() && job.id().equals(session.snapshot().getString("FeedbackJob"))) {
+        if (!feedback.isEmpty()) {
             add(out, Component.literal(feedback), width, job.status() == DONE ? STATUS_COLOR[AVAILABLE] : STATUS_COLOR[LOCKED]);
             if (job.status() == DONE) return out;
         }

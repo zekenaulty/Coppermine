@@ -2,7 +2,7 @@
 
 Make your first **Precision Mechanism** in a [Tier II pressing house](workshop-tiers.md). The water wheel can run the original press and a single Deployer at the same time. You supply the parts by hand. Later, the Mechanical Assembly Golem can take over this job.
 
-Crouch-use a plain book on the original Mechanical Press and choose **Clockmaker**. Check each layer and open **How to** for the working sequence. **Workshop** returns to the main plan. This optional page leaves your tier and any current guide in place. You can keep the bench through Tier V or skip it entirely.
+Shift + right-click the original Mechanical Press with your Omni-Tool in Smart mode and choose **Clockmaker**. Check each layer and open **How to** for the working sequence. **Workshop** returns to the main plan. This optional page leaves your tier and any current guide in place. You can keep the bench through Tier V or skip it entirely.
 
 ## Gather two sets of parts
 
@@ -46,7 +46,7 @@ Depth      Right 4       Right 5        Right 6
 4. Fit the small cog at `(5,3,6)` and the large cog at `(5,2,5)`. Their axles run left to right. The small cog is one block higher and one farther back. Leave the other seven spaces clear at right 5, heights 1–3, depths 4–6.
 5. Put a horizontal Gearbox beside the large cog at `(6,2,5)`. Run two Shafts toward the street. Connect the last horizontal Gearbox at `(6,2,2)` to the outer hub of the wheel.
 
-Reopen the book to check for **Bench powered**. Expect 8 RPM at the press and 16 RPM at the hand. With just those two machines the drive uses 128 of the wheel’s 256 SU. The lever pauses new strokes while the axle keeps spinning.
+Reopen the guide to check for **Bench powered**. Expect 8 RPM at the press and 16 RPM at the hand. With just those two machines the drive uses 128 of the wheel’s 256 SU. The lever pauses new strokes while the axle keeps spinning.
 
 ## Five rounds on one sheet
 

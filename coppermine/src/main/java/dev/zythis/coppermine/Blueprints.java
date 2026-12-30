@@ -323,7 +323,7 @@ public final class Blueprints {
                     plot.putBoolean("Conflict", true);
                     return;
                 }
-                lot.record(player, family, plot, VillageCommissions.settlementAt(level, anchor));
+                Copperline.say(player, lot.record(player, family, plot, VillageCommissions.settlementAt(level, anchor)));
             }
             ledger.remove(PERSONAL);
             plot.remove(PAPER);

@@ -619,6 +619,9 @@ public final class VillageBoardGameTests {
             var lot = registry.workshop(project.getCompound(Blueprints.PAPER).getUUID("BuildingId"));
             helper.assertTrue(!ledger.contains(VillageCommissions.PROJECT) && p.totalExperience == 512
                 && ledger.getCompound(Blueprints.LEARNED).getBoolean("press_house"), "failed press payment or learning " + ledger);
+            helper.assertTrue(v.chat.stream().anyMatch(line -> line.contains("Tier I complete") && line.contains("Tier II")
+                && line.contains("Water power") && line.contains("Mechanical Press") && line.contains("Omni-Tool")
+                && line.contains("512 XP")), "missing upgrade instructions or reward receipt " + v.chat);
             helper.assertTrue(lot.getInt("Stage") == 1 && lot.getLong("Ground") == v.floor.asLong()
                 && lot.getString("Facing").equals("south") && lot.getUUID("Builder").equals(p.getUUID()),
                 "lost press identity or stage " + lot + " at " + v.floor);

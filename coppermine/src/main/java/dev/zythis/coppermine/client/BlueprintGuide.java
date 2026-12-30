@@ -104,9 +104,9 @@ public final class BlueprintGuide {
             }
         }
         if (upgrade && work.isEmpty()) {
-            hint = unloaded ? "Move closer to check the rest of the mill"
-                : current.getInt("Layer") >= 0 ? "Layer clear · Use the book to change layers"
-                : "Structure ready · Check production with book";
+            hint = unloaded ? "Move closer to check the rest of the workshop"
+                : current.getInt("Layer") >= 0 ? "Layer clear · Change layers with Omni-Tool on original machine"
+                : "Structure ready · Check production with Omni-Tool on original machine";
             return true;
         }
         if (work.isEmpty() && anchored()) return false;
@@ -115,7 +115,7 @@ public final class BlueprintGuide {
         String legend = upgrade ? "Blue · add    Gold · swap crank    Red · check"
             : "Blue · add    Gold · replace    Red · clear";
         hint = focus == null ? legend
-            : "Y " + focus.pos.getY() + "   " + (focus.blocked ? "Check obstruction · Review with book"
+            : "Y " + focus.pos.getY() + "   " + (focus.blocked ? "Check obstruction · Review with Omni-Tool"
                 : focus.cell.clearance() ? "Clear passage"
                 : (focus.replace ? "Replace with " : "Add ") + focus.cell.label(mc.level.dimensionType().ultraWarm()));
         if (focus != null && focus.pos.getY() >= corner.getY()) {
