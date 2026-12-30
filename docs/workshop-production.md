@@ -25,7 +25,9 @@ Use the [connected Mixing and Pressing Houses](workshop-tiers.md#supply-the-pres
 
 **Save two Brass Sheets for [the next pair of funnels](workshop-tiers.md#fit-the-next-pair).** If you’ve taken the ledger and the Artisan needs both sheets, pause **before feeding the mixer**. In **Production → Orders**, select the Order Ledger row and click **Pause**. Wait for **Paused** on its own with **0 pending**. Run one batch and shift-click both sheets out of the press’s front barrel. Run another batch, then click **Resume** on the same row to refill the ledger.
 
-If you pause with **1 pending**, the crew has already spent that pair. The ledger still finishes. Leave the order paused to take the next two sheets.
+If you pause with **1 pending** in this single-order setup, the Artisan has already spent that pair. The ledger still finishes. Leave the order paused to take the next two sheets.
+
+Hover over a row or its pending count. All orders for the same item show the same station total. **Paused · finishing paid work** applies to this order, even with **0 pending** if a worker is still making parts.
 
 ## Before a trip
 
