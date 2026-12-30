@@ -131,7 +131,7 @@ Filter the notices by tier, kind and status. Scroll the list, and the chosen not
 
 **Accept** gives you one blueprint. The board remembers the requester. **Replace lost** invalidates the previous sheet. **Set aside** cancels the accepted job. You may have one anchored plan at a time.
 
-To read the board again, **select an empty hotbar slot** first. Using a blueprint on the board can anchor the plan there. If that happens, open the board empty-handed, choose **Recover** on the active job and close the board to see the sheet.
+To read the board again, **select an empty hotbar slot** first. Using a blueprint on the board can anchor the plan there. If that happens, leave one inventory slot free, open the board empty-handed and choose **Recover** on the active job. The same sheet returns to your inventory while the board stays open.
 
 Hold the sheet and look at the near corner. Face into the plot and rotate until the footprint fits. Use it on the ground block itself. That block sets Y zero even after you dig it out. The plan stays put as you change tools, leave, or rejoin. Stay within 40 blocks of your contact (48 for industry) or on their village island. All cells must be loaded and within your building access.
 
