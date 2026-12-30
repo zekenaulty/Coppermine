@@ -1,0 +1,10 @@
+from pathlib import Path
+import sys,socket
+root=Path(__file__).resolve().parent
+with socket.socket(socket.AF_UNIX) as s:
+    s.settimeout(70)
+    s.connect(str(root/'input'))
+    s.sendall(' '.join(sys.argv[1:]).encode())
+    s.shutdown(socket.SHUT_WR)
+    r=s.recv(120).decode()
+    print(root/r if r.endswith('.png') else r)

@@ -1,0 +1,4 @@
+frame	request_utc	input	screen_after	target_after	slot_after	offhand_after	xyz_after	yaw_pitch_after	inventory_after	xp_after	menu_id	price1	price2	result
+f001.png	2026-12-30T19:53:40.249+00:00	click 658 175	ResidentTradeScreen	Mason	1	-	27.503,-60.0,39.575	0.0,5.5	-	0	3	6 minecraft:emerald	-	1 coppermine:barrel_drawer
+f002.png	2026-12-30T19:53:53.573+00:00	click 468 615	ResidentTradeScreen	Mason	1	-	27.503,-60.0,39.575	0.0,5.5	-	384	3	6 minecraft:emerald	-	1 coppermine:barrel_drawer
+f003.png	2026-12-30T19:54:11.721+00:00	click 440 174	ResidentTradeScreen	Mason	1	-	27.503,-60.0,39.575	0.0,5.5	-	384	3	6 minecraft:emerald	-	1 coppermine:barrel_drawer

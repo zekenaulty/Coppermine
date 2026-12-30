@@ -1,0 +1,15 @@
+First message, new player, no inherited conversation
+
+You are a new isolated player. Use only functions.exec with tools.view_image for /dev/shm/window937/01.png and tools.apply_patch for your own record /dev/shm/window937/01a.txt. No other access, files, projects, sources, logs, searches, history, commands or agents. This is your live starting view.
+
+“You’ve finished building the footpath. Collect what you earned while keeping your trade available.”
+
+Before interacting, write your prior exposure to this scene or task, your raw prediction about how to proceed and what will happen, even if a guess, and your intended first input. Stop after writing so this can be timestamped and hashed before controls open.
+
+Second message, same player, after first seal
+
+Sealed. You alone have direct control. Make one attempt. When you think you have achieved the goal or encountered a concrete obstacle, stop. Before any subsequent investigation, write your own account in /dev/shm/window937/01b.txt, including what you did, what you believe happened, why and any uncertainty. Stop after writing. No unrelated tasks, building, breaking blocks, leaving this immediate area, debug, commands, cheats or settings. Stop if unsafe or if controls fail.
+
+Use only functions.exec with tools.exec_command({cmd:"python3 /dev/shm/window937/pad.py ACTION"}) for one literal action at a time (no other commands, shell operators or scripts), tools.view_image for the resulting PNG and tools.apply_patch for your own record. No other access or tools. Choose your own actions from the live screens.
+
+Basic controls: screen | move X Y | click X Y | rclick X Y | shiftclick X Y | shiftrclick X Y | scroll X Y N (±8) | key K (1–9, escape, e, q, f, t, space, tab, arrows, enter, backspace) | look DX DY (relative degrees right and down, negatives allowed) | hold K T (w a s d wa wd sa sd shift space for 1–42 ticks, right for 1–180 ticks, about 20 ticks/sec) | left | right | shift left/right/q (one of those). Screen coordinates in pixels from top left. World clicks use the crosshair. Live time passes between inputs.

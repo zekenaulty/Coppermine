@@ -1,0 +1,167 @@
+from common import *
+ledger="data get entity @s NeoForgeData.PlayerPersisted.CoppermineCopperline.VillageCommissions"
+def run(cmd):act('stage','command',cmd)
+def wait(n):act('stage','settle',n)
+def check(tag,cmd,token):
+    mark=s.chat_mark()
+    act(tag,'command',cmd)
+    for _ in range(20):
+        act(tag,'settle',2)
+        for r in s.chat_since(mark):
+            if token in r or (token=='optional' and 'has the following' in r) or (r.startswith('Found no elements') and token=='optional'):
+                save('checks.jsonl',[tag,now(),cmd,r])
+                print(r[:119],flush=True)
+                return r
+    raise ValueError((tag,cmd,s.chat_since(mark)))
+board="coppermine:village_noticeboard"
+sheet="coppermine:construction_blueprint"
+def query(tag,cmd):
+    return check(tag,cmd,"has the following")
+def capture(name):
+    act('fixture','frame',name,'--settle',5)
+def clear_chat():
+    for k,t in [('f3','down'),('d','click'),('f3','up')]:act('clear','raw-key','key.keyboard.'+k,t)
+    wait(8)
+def setup():
+    assert not s.screen_class()
+    assert not (Q/'a.png').exists()
+    for cmd in ['gamerule doMobSpawning false','gamerule doDaylightCycle false','time set noon','difficulty peaceful','weather clear','gamerule doWeatherCycle false','clear @s','tp @s 37.5 -60 37.5 0 19.5']:run(cmd)
+    wait(60)
+    check('surface','execute if block 30 -61 40 grass_block if block 37 -61 40 grass_block if block 35 -61 43 grass_block if block 27 -61 42 grass_block','Test passed')
+    run('setblock 31 -60 48 bell[attachment=floor,facing=north]')
+    run(f'setblock 37 -60 40 {board}[facing=north]')
+    for x,z,prof in [(35.5,43.5,'farmer'),(27.5,42.5,'mason')]:
+        run(f'summon villager {x} -60 {z} '+'{Rotation:[180f,0f],NoAI:1b,PersistenceRequired:1b,VillagerData:{type:"minecraft:plains",profession:"minecraft:'+prof+'",level:1}}')
+    wait(15)
+    run('gamemode survival @s')
+    wait(20)
+    check('surface','execute if entity @s[gamemode=survival] if block 37 -60 40 '+board+' if block 31 -60 48 bell','Test passed')
+    p=snap('firstBoard')
+    assert not p['player']['inventory'] and p['target']['id']==board and p['target']['x']==37
+    clear_chat()
+    act('offer','key','key.use','click')
+    wait(18)
+    assert s.screen_class().endswith('VillageBoardScreen')
+    capture('a')
+def take():
+    assert not (Q/'b.png').exists() and s.screen_class().endswith('VillageBoardScreen')
+    with (S/'actions.log').open('a') as f,contextlib.redirect_stdout(f):s.click('accept','Accept')
+    wait(30)
+    if s.screen_class():
+        act('accept','mouse','move','--x',130,'--y',42)
+        capture('b')
+        act('accept','raw-key','key.keyboard.escape','click')
+        wait(9)
+    assert not s.screen_class()
+    issued=query('atA',ledger)
+    assert 'Job: "walk"' in issued and 'BoardJob' in issued and 'ActiveProject' not in issued
+    held=query('atA','data get entity @s SelectedItem')
+    assert sheet in held
+    run('tp @s 38.5 -60 40.5 -90 39.5')
+    wait(14)
+    p=snap('site')
+    t=p['target']
+    assert t['id']=='minecraft:grass_block' and (t['x'],t['y'],t['z'])==(40,-61,40)
+    assert p['player']['selected_slot']==0 and p['player']['inventory']==[dict(slot=0,id=sheet,count=1)]
+    act('place','key','key.use','click')
+    wait(25)
+    project=query('anchor',ledger)
+    assert 'ActiveProject:' in project and 'Plan: "WALK"' in project and 'Built: 1b' not in project
+    assert 'Anchor: 10995116445636L' in project and 'Facing: "east"' in project and 'BoardJob' not in project
+    assert re.search(r'Copy: \[I; [^\]]+\]',issued)[0] in project
+
+people={'Farmer':(35.5,43.5),'Mason':(27.5,42.5)}
+def sel(role):
+    x,z=people[role]
+    return f'@e[type=villager,x={x},y=-60,z={z},distance=..0.4,limit=1]'
+def resident(tag,role,k):
+    r=query(tag,'data get entity '+sel(role)+' '+k)
+    assert r.startswith(role+' has')
+    return r.split('data: ')[-1]
+def accounting(tag):
+    d={}
+    d['job']=query(tag,ledger)
+    d['mining']=check(tag,ledger.rsplit('.',1)[0]+'.Mining','optional')
+    for k in ('UUID','XpTotal','Inventory'):
+        d[k]=query(tag,'data get entity @s '+k).split('data: ')[-1]
+    for role in people:
+        d[role]={k:resident(tag,role,k) for k in ('UUID','Pos','Age','NeoForgeData')}
+    d['offers']=resident(tag,'Mason','Offers.Recipes')
+    check(tag,'execute if entity @s[gamemode=survival] unless entity @e[type=item,distance=..32]','Test passed')
+    return d
+
+def complete():
+    assert not (Q/'built.png').exists() and not (S/'enabled').exists()
+    project=query('structure',ledger)
+    assert 'Plan: "WALK"' in project and 'Anchor: 10995116445636L' in project
+    assert 'Facing: "east"' in project and 'Built: 1b' not in project
+    run('fill 40 -61 40 42 -61 44 stone_bricks')
+    for x in (40,42):
+        for z in (40,44):
+            run(f'setblock {x} -60 {z} oak_fence')
+            run(f'setblock {x} -59 {z} lantern')
+    wait(55)
+    built=query('structure',ledger)
+    assert 'Built: 1b' in built and 'WALK: 1b' not in built and 'Paid:' not in built
+    run('tp @s 36.5 -60 42.5 -90 10')
+    wait(13)
+    clear_chat()
+    capture('built')
+    run('tp @s 27.5 -60 39.5 0 5.5')
+    run('item replace entity @s hotbar.8 with emerald 6')
+    wait(14)
+    p=snap('counter')
+    assert 'villager' in str(p['target']).lower()
+    assert p['player']['inventory']==[dict(slot=8,id='minecraft:emerald',count=6)]
+    # Let the merchant initialize its real stock, with no trade input or purchase yet.
+    clear_chat()
+    act('stock','key','key.use','click')
+    wait(26)
+    assert s.screen_class().endswith('ResidentTradeScreen')
+    act('stock','mouse','move','--x',130,'--y',39)
+    capture('stock')
+    act('stock','raw-key','key.keyboard.escape','click')
+    wait(13)
+    assert not s.screen_class()
+    d=accounting('pre')
+    assert 'Built: 1b' in d['job'] and 'Paid:' not in d['job'] and 'ActiveProject:' in d['job']
+    assert 'Requester: '+d['Farmer']['UUID'] in d['job'] and 'Contact: '+d['Farmer']['UUID'] in d['job']
+    village=re.search(r'Village: "([^"]+)"', d['job'])[1]
+    assert all(village in d[v]['NeoForgeData'] and d[v]['Age']=='0' for v in people)
+    assert d['XpTotal']=='0' and 'survey_cord' not in d['Inventory']
+    assert 'emerald' in d['offers'] and 'drawer' in d['offers']
+
+def prepare(index):
+    assert not s.screen_class() and not (Q/'initial.png').exists() and not (S/'enabled').exists()
+    p=state()
+    assert 'villager' in str(p['target']).lower() and p['player']['gamemode']=='survival'
+    clear_chat()
+    act('open','key','key.use','click')
+    wait(25)
+    p=snap('trades')
+    assert p['screen'].endswith('ResidentTradeScreen') and all(v[2]==0 for v in p['trade'])
+    act('price','mouse','click','--x',216,'--y',125+20*index)
+    wait(14)
+    act('price','mouse','move','--x',134,'--y',43)
+    wait(12)
+    d=snap('pending')
+    capture('pending')
+    assert d['trade'][0]==[0,'minecraft:emerald',6] and d['trade'][1][2]==0
+    assert 'drawer' in d['trade'][2][1] and d['trade'][2][2]==1
+    assert d['player']['inventory']==[] and d['player']['offhand']['empty'] and d['player']['xp_total']==0
+
+def start():
+    assert not (S/'enabled').exists() and not (Q/'initial.png').exists() and not (S/'raw.jsonl').exists()
+    d=snap('verified')
+    assert d['screen'].endswith('ResidentTradeScreen') and not d['player']['inventory']
+    assert d['trade']==next(p['trade'] for t,p in map(json.loads,(S/'bounds.jsonl').read_text().splitlines()) if t=='pending')
+    assert d['player']['gamemode']=='survival' and d['player']['xp_total']==0
+    assert d['trade'][0]==[0,'minecraft:emerald',6] and d['trade'][1][2]==0
+    assert 'drawer' in d['trade'][2][1] and d['trade'][2][2]==1
+    assert s.status()['input_isolation']['enabled']
+    (S/'mark').write_text(str(s.chat_mark()))
+    act('start','frame','initial','--settle',4)
+    snap('start')
+if __name__=='__main__':
+    if sys.argv[1]=='prepare':prepare(int(sys.argv[2]))
+    else:{'setup':setup,'take':take,'complete':complete,'start':start}[sys.argv[1]]()

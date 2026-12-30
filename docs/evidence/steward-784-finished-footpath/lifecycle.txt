@@ -1,0 +1,12 @@
+Verified create 6.0.10 SHA-256
+		NeoForge 21.1.268 (neoforge)
+[13:47:30] [Render thread/ERROR] [minecraft/SoundEngine]: Error starting SoundSystem. Turning off sounds & music
+[13:55:15] [Render thread/INFO] [minecraft/Minecraft]: Stopping!
+[13:55:20] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage: All dimensions are saved
+[13:55:26] [MineClient-Bridge-Shutdown/WARN] [MineClient Bridge/]: Failed to release held input while stopping bridge
+BUILD SUCCESSFUL in 13m 24s
+{"action": "1cbd09134675", "cmd": "mouse", "game_time_before": null, "reply": {"error": "minecraft_thread_timeout", "message": "Minecraft did not complete the operation within the configured timeout", "ok": false}, "request": {"action": "click", "button": 0, "x": 320.0, "y": 132.0}, "status": 504, "step": "world", "wall": "2026-12-30T13:47:33"}
+{"action": "c8933054b069", "cmd": "mouse", "game_time_before": null, "reply": {"error": "minecraft_thread_timeout", "message": "Minecraft did not complete the operation within the configured timeout", "ok": false}, "request": {"action": "click", "button": 0, "x": 240.0, "y": 166.0}, "status": 504, "step": "world", "wall": "2026-12-30T13:47:54"}
+{"action": "98ba266b5aa4", "cmd": "close", "game_time_before": 8292, "reply": {"closing": true, "ok": true, "raw_keys_released": 0, "released": true}, "request": {}, "status": 200, "step": "shutdown", "wall": "2026-12-30T13:55:14"}
+[13:42:55] [Render thread/INFO] [mojang/GlDebug]: OpenGL debug message: id=1, source=SHADER COMPILER, type=ERROR, severity=HIGH, message='0:1(10): error: GLSL 4.60 is not supported. Supported versions are: 1.10, 1.20, 1.30, 1.40, 1.50, 3.30, 4.00, 4.10, 4.20, 4.30, 4.40, 4.50, 1.00 ES, 3.00 ES, 3.10 ES, and 3.20 ES'
+[13:42:59] [Yggdrasil Key Fetcher/ERROR] [mojang/YggdrasilServicesKeyInfo]: Failed to request yggdrasil public key

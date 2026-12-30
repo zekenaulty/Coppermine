@@ -1,0 +1,12 @@
+e42e5fecd3c1e824e8d419f23637e8e58b3a17db
+fc5996e478748b28af0adfedde0b19e2389eb3fc
+cdd283847b5899b8741574d1b912aead1fa6a0bf
+f5471920b0da966e0d1f497399e15f839dfdd786
+e42e5fecd3c1e824e8d419f23637e8e58b3a17db
+fc5996e478748b28af0adfedde0b19e2389eb3fc
+coppermine-0.41.0.jar: Coppermine 0.41.0, sha256 566ccc4f466febe88708b90acd30dd2edb39c2931feda9a668aa19affad7f1a5
+566ccc4f466febe88708b90acd30dd2edb39c2931feda9a668aa19affad7f1a5  .local/play-runtime/566ccc4f466febe88708b90acd30dd2edb39c2931feda9a668aa19affad7f1a5/coppermine-0.41.0.jar
+566ccc4f466febe88708b90acd30dd2edb39c2931feda9a668aa19affad7f1a5  .local/mcbotty/build-tree/build/copper-release/libs/coppermine-0.41.0.jar
+fe8f3b3a0a7a829c2b8c157d8f44b192c27be51660317b68f19770364e34aa6a  mineclient-bridge-neoforge-1.21.1-1.1.8+drag1.jar
+143 files, 0 awaiting README entries, 0 missing
+566ccc4f466febe88708b90acd30dd2edb39c2931feda9a668aa19affad7f1a5  open game JAR

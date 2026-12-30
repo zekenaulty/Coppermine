@@ -1,0 +1,14 @@
+from stage import *
+assert (S/'done').exists() and (S/'locked').exists() and (E/'01b.txt').exists() and not (O/'input').exists()
+last=json.loads((S/'bounds.jsonl').read_text().splitlines()[-1])
+p=state()
+assert last[0]=='afterReads' and p['screen'].endswith('ResidentTradeScreen')
+assert p['trade']==last[1]['trade']==[[0,'minecraft:emerald',6],[1,'',0],[2,'coppermine:barrel_drawer',1]]
+assert p['container']==last[1]['container']==3
+# Only after the player's complete return, sealed account, session close and private reads.
+act('teardown','raw-key','key.keyboard.escape','click')
+act('teardown','settle',12)
+d=snap('teardown')
+assert not d['screen']
+query('teardown','data get entity @s Inventory')
+check('teardown','execute if entity @s[gamemode=survival] unless entity @e[type=item,distance=..32]','Test passed')

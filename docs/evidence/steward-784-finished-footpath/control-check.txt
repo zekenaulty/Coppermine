@@ -1,0 +1,28 @@
+screen []
+click 5 5 [('mouse', 'click', '--x', 2.5, '--y', 2.5, '--button', 0)]
+move 2 0 [('mouse', 'move', '--x', 1.0, '--y', 0.0, '--button', 0)]
+rclick 200 1 [('mouse', 'click', '--x', 100.0, '--y', 0.5, '--button', 1)]
+shiftclick 301 404 [('raw-key', 'key.keyboard.left.shift', 'down'), ('mouse', 'click', '--x', 150.5, '--y', 202.0, '--button', 0), ('raw-key', 'key.keyboard.left.shift', 'up')]
+shiftrclick 11 34 [('raw-key', 'key.keyboard.left.shift', 'down'), ('mouse', 'click', '--x', 5.5, '--y', 17.0, '--button', 1), ('raw-key', 'key.keyboard.left.shift', 'up')]
+scroll 100 100 2 [('mouse', 'scroll', '--x', 50.0, '--y', 50.0, '--button', 0, '--scroll', 2)]
+key escape [('raw-key', 'key.keyboard.escape', 'click')]
+hold w 10 [('key', 'key.forward', 'down'), ('settle', 10), ('key', 'key.forward', 'up')]
+hold a 11 [('key', 'key.left', 'down'), ('settle', 11), ('key', 'key.left', 'up')]
+hold sd 8 [('key', 'key.back', 'down'), ('key', 'key.right', 'down'), ('settle', 8), ('key', 'key.right', 'up'), ('key', 'key.back', 'up')]
+key 9 [('raw-key', 'key.keyboard.9', 'click')]
+shift right [('key', 'key.sneak', 'down'), ('settle', 3), ('key', 'key.use', 'click'), ('settle', 3), ('key', 'key.sneak', 'up')]
+right [('key', 'key.use', 'click')]
+left [('key', 'key.attack', 'click')]
+look -3.2 10 [('look', -3.2, 10.0, '--relative')]
+refused text ping
+refused command test
+refused key /
+refused key f3
+refused move 1280 1
+refused click 0 -1
+refused hold a 52
+refused look nan 7
+refused shiftclick 45 720
+refused right, left
+refused scroll 0 0 9
+refused key enter x

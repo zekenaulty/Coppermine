@@ -1,0 +1,122 @@
+{
+  "player": {
+    "beltStock": [
+      {
+        "Quantity": 1,
+        "Slot": 0,
+        "Type": {
+          "count": 1,
+          "id": "coppermine:survey_cord"
+        }
+      }
+    ],
+    "itemEntries": [
+      {
+        "count": 1,
+        "id": "coppermine:work_belt",
+        "path": "/neoforge:attachments/curios:inventory/Curios/2/StacksHandler/Stacks/Items/0"
+      },
+      {
+        "count": 1,
+        "id": "coppermine:survey_cord",
+        "path": "/neoforge:attachments/curios:inventory/Curios/2/StacksHandler/Stacks/Items/0/components/minecraft:custom_data/Stock/0/Type"
+      },
+      {
+        "count": 6,
+        "id": "minecraft:emerald",
+        "path": "/Inventory/0"
+      }
+    ],
+    "ledger": {
+      "Contact": [
+        192583597,
+        234307999,
+        -1989627837,
+        -98868000
+      ],
+      "ContactDimension": "minecraft:overworld",
+      "Paid": {
+        "cf167282-b953-43c1-b3ec-fa4931545a35": {
+          "WALK": 1
+        }
+      },
+      "Reputation": {
+        "cf167282-b953-43c1-b3ec-fa4931545a35": 100
+      },
+      "Schematics": {
+        "walk": 1
+      },
+      "Trust": {
+        "5d1d431c-6f52-410a-bd7f-4eef5a47c24d": 40
+      }
+    },
+    "marks": 256,
+    "position": [
+      27.503093110737733,
+      -60.0,
+      39.574852252747796
+    ],
+    "survival": true,
+    "uuid": [
+      940439953,
+      -167562164,
+      -1601161573,
+      -1389718966
+    ],
+    "xp": 384
+  },
+  "playerRecordsMatch": true,
+  "towns": {
+    "cf167282-b953-43c1-b3ec-fa4931545a35": {
+      "Center": 8521215315908,
+      "DistrictXp": {
+        "civic": 100
+      },
+      "Plots": {
+        "380df991-f603-344c-a090-369bad2a924a/WALK": [
+          10995116445635,
+          10995116449731,
+          10995116453827,
+          10995116457923,
+          10995116462019,
+          11269994352579,
+          11269994356675,
+          11269994360771,
+          11269994364867,
+          11269994368963,
+          11544872259523,
+          11544872263619,
+          11544872267715,
+          11544872271811,
+          11544872275907,
+          10995116445636,
+          10995116449732,
+          10995116453828,
+          10995116457924,
+          10995116462020,
+          11269994356676,
+          11269994360772,
+          11269994364868,
+          11544872259524,
+          11544872263620,
+          11544872267716,
+          11544872271812,
+          11544872275908,
+          10995116445637,
+          10995116449733,
+          10995116457925,
+          10995116462021,
+          11269994356677,
+          11269994360773,
+          11269994364869,
+          11544872259525,
+          11544872263621,
+          11544872267717,
+          11544872271813,
+          11544872275909
+        ]
+      },
+      "VillageXp": 100
+    }
+  }
+}

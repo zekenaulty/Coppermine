@@ -1,0 +1,34 @@
+"""Private read-only extraction after a clean stop of the one marked, disposable world."""
+import json, os
+from pathlib import Path
+from world_files import read
+G,S,E=(Path(os.environ[k]) for k in ('G','S','E'))
+assert G.name=='qa-client-greenqa937' and (G/'.mcbotty-disposable').is_file()
+assert 'All dimensions are saved' in (S/'lifecycle.txt').read_text()
+assert 'BUILD SUCCESSFUL' in (S/'lifecycle.txt').read_text() and (S/'done').exists()
+level,=(G/'saves').glob('*/level.dat')
+playerfile,=(level.parent/'playerdata').glob('*.dat')
+def report(p):
+    data=p['NeoForgeData']['PlayerPersisted']['CoppermineCopperline']
+    items=[]
+    stock=[]
+    def visit(x,path):
+        if isinstance(x,dict):
+            name=x.get('id')
+            if isinstance(name,str) and any(i in name for i in ('survey_cord','emerald','drawer','work_belt')):
+                items.append({'path':path,'id':name,'count':x.get('count')})
+            if name=='coppermine:work_belt':
+                stock.extend(x['components']['minecraft:custom_data']['Stock'])
+            for k,v in x.items():
+                visit(v,path+'/'+k)
+        elif isinstance(x,list):
+            for n,v in enumerate(x):visit(v,path+'/'+str(n))
+    visit(p,'')
+    return dict(uuid=p['UUID'],position=p['Pos'],survival=p['playerGameType']==0,xp=p['XpTotal'],
+                ledger=data['VillageCommissions'],marks=data.get('Mining',{}).get('Marks',0),itemEntries=items,beltStock=stock)
+a=report(read(playerfile))
+b=report(read(level)['Data']['Player'])
+assert a==b
+villages=read(level.parent/'data/coppermine_village_commissions.dat')['data']['Villages']
+towns={key:{k:v for k,v in town.items() if k in ('VillageXp','DistrictXp','Center','Plots')} for key,town in villages.items()}
+(E/'saved.json').write_text(json.dumps(dict(player=a,playerRecordsMatch=True,towns=towns),ensure_ascii=False,sort_keys=True,indent=2)+'\n')

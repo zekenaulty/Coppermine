@@ -1,0 +1,10 @@
+from stage import *
+assert (S/'done').exists() and not (S/'enabled').exists()
+assert (S/'locked').exists() and (E/'01b.txt').exists() and not (O/'input').exists()
+snap('end')
+(S/'messages.jsonl').touch(exist_ok=False)
+for msg in s.chat_since(int((S/'mark').read_text())):
+    save('messages.jsonl',msg)
+    print(msg[:174])
+d=accounting('post')
+snap('afterReads')

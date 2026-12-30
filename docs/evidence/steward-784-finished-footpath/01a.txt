@@ -1,0 +1,3 @@
+Prior exposure: This is my first look at this scene and task. I recognize the Minecraft trading layout. I haven't used this commissions tab before.
+Raw prediction: “Built” sounds like the path is done. I think if I click “Commissions · Built” I'll see the footpath and a button to collect payment, probably emeralds. I'd expect that tab to leave my six emeralds and the selected trade alone so I can come back to Trades and still get the item. I wouldn't click the item on the right because I think that would spend the emeralds.
+Intended first input: One left click on “Commissions · Built” at (658, 175).

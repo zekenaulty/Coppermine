@@ -1,0 +1,163 @@
+"""Local audit of the sealed records. Python 3.11+ with assertions enabled."""
+from pathlib import Path
+import csv, json, re, uuid, struct
+from hashlib import sha256
+
+if not __debug__:
+    raise SystemExit("Run with assertions enabled.")
+root = Path(__file__).resolve().parent
+
+def lines(name):
+    return (root / name).read_text().splitlines()
+
+def records(name):
+    return [json.loads(row) for row in lines(name + '.jsonl')]
+
+def digest(name):
+    return sha256((root / name).read_bytes()).hexdigest()
+
+head, tree, parent, base, source, built, package, runtime, release, bridge, index, jar = lines('build.txt')
+assert head == source == 'e42e5fecd3c1e824e8d419f23637e8e58b3a17db'
+assert tree == built == 'fc5996e478748b28af0adfedde0b19e2389eb3fc'
+assert base == 'f5471920b0da966e0d1f497399e15f839dfdd786'
+assert parent == 'cdd283847b5899b8741574d1b912aead1fa6a0bf'
+assert package.split()[-1] == runtime.split()[0] == release.split()[0] == jar.split()[0]
+isolation = records('isolation')[0]['input_isolation']
+assert isolation['enabled'] and isolation['mode']=='process_local_virtual'
+seals = list(csv.DictReader(lines('seals.tsv'),delimiter='\t'))
+first, account = seals[:2]
+for item in seals:
+    assert item['sha256'] == digest(item['record']+'.txt')
+    assert item['frame_sha256'] == digest(item['last_frame'])
+    assert item['file_utc'] <= item['sealed_utc']
+assert first['inputs']=='0' and first['last_frame']=='initial.png'
+windows = records('windows')
+(_, opened), (_, closed) = windows[:2]
+assert windows[:2]==[['open',opened],['locked',closed]]
+assert all(t < first['file_utc'] and cmd=='screen' for t,cmd in records('unavailable'))
+raw, data, events = records('raw'), records('input'), records('events')
+assert first['sealed_utc'] < opened < raw[0][0] < account['file_utc'] <= closed <= account['sealed_utc']
+assert len(raw)==len(data)==int(seals[-1]['inputs'])
+assert data[-1]['frame']==seals[-1]['last_frame']
+bounds=dict(records('bounds'))
+assert bounds['start']['screen'].endswith('ResidentTradeScreen')
+assert bounds['start']['player']==data[0]['before']['player']
+assert seals[-1]['sealed_utc'] < bounds['end']['time']
+start = next(i for i,e in enumerate(events) if e['step']=='start')
+post = next(i for i,e in enumerate(events) if e['step']=='post')
+play = events[start+1:post]
+assert all(re.fullmatch('f[0-9]{3}',e['step']) and e['status'] in (None,200) for e in play)
+assert all(e['cmd'] in {'frame','mouse','key','raw-key','look','settle'} for e in play)
+assert [e['image'] for e in play if e['cmd']=='frame']==[d['frame'] for d in data]
+assert all(e['step'] in ('post','teardown','shutdown') for e in events[post:])
+assert events[-1]['cmd']=='close' and events[-1]['status']==200
+t=opened
+for i, ((stamp,cmd),d) in enumerate(zip(raw,data,strict=True),1):
+    seal=next(r for r in seals if int(r['inputs'])>=i)
+    assert t < stamp <= d['before']['time'] < d['after']['time'] < seal['file_utc']
+    assert d['frame']==f'f{i:03}.png' and d['line']==cmd
+    t=d['after']['time']
+    assert d['before']['player']['gamemode']==d['after']['player']['gamemode']=='survival'
+    seq=[e for e in play if e['step']==f'f{i:03}']
+    assert seq[-1]['image']==d['frame']
+    op,*args=cmd.split()
+    if op in ('click','move','rclick','shiftclick','shiftrclick','scroll'):
+        mouse, = [e['request'] for e in seq if e['cmd']=='mouse']
+        assert mouse['x']==int(args[0])/2 and mouse['y']==int(args[1])/2
+        assert mouse['action']==(op if op in ('move','scroll') else 'click')
+        assert mouse['button']==int('rclick' in op)
+print('Verified build records, seals, input window and',len(raw),'direct requests.')
+
+checks=records('checks')
+assert all(stamp>seals[-1]['sealed_utc'] for tag,stamp,_,_ in checks if tag=='post')
+def read(tag, suffix, who='Dev'):
+    return [msg.split('data: ')[1] for step,_,cmd,msg in checks
+            if step==tag and cmd.endswith(suffix) and msg.startswith(who+' has')]
+
+def uid(value):
+    return str(uuid.UUID(bytes=struct.pack('>4i',*map(int,value[4:-1].split(',')))))
+
+ledger='CoppermineCopperline.VillageCommissions'
+issued,=read('atA',ledger)
+anchor,=read('anchor',ledger)
+job,=read('pre',ledger)
+after,=read('post',ledger)
+assert 'BoardJob:' in issued and 'ActiveProject:' not in issued and 'Job: "walk"' in issued
+assert 'ActiveProject:' in anchor and 'Built: 1b' not in anchor and 'BoardJob:' not in anchor
+assert 'Plan: "WALK"' in job and 'Built: 1b' in job and 'Paid:' not in job and 'ActiveProject:' in job
+copy=re.search(r'Copy: \[I; [^\]]+\]',issued)[0]
+assert copy in read('atA','SelectedItem')[0] and anchor.count(copy)==2 and job.count(copy)==1
+assert "OriginalSheet" not in job and "Consumed: 1b" in job
+village=re.search(r'Village: "([^"]+)"',job)[1]
+ids={}
+for name in ('Farmer','Mason'):
+    value,=read('pre','UUID',name)
+    ids[name]=uid(value)
+    assert read('post','UUID',name)==[value]
+    assert read('pre','Age',name)==['0']
+    assert village in read('pre','NeoForgeData',name)[0]
+    assert ('Requester: '+value in job)==('Contact: '+value in job)==(name=='Farmer')
+assert ids['Farmer']!=ids['Mason']
+print('Verified the issued sheet, anchor, completed unpaid site and two distinct adults in one village.')
+
+
+assert len(seals)==len(windows)==2
+assert [step['step'] for step in events if step['status'] not in (200,None)]==['world','world']
+assert [e['cmd'] for e in play]==['mouse','frame']*3
+assert [r[1] for r in raw]==['click 658 175','click 468 615','click 440 174']
+assert '(658, 175)' in (root/'01a.txt').read_text()
+assert [d['after']['player']['xp_total'] for d in data]==[0,384,384]
+assert [d['before']['player']['xp_total'] for d in data]==[0,0,384]
+assert [e['request'] for e in events[post:] if e['cmd'] not in ('command','settle','close')]==[
+    {'action':'click','key':'key.keyboard.escape'}]
+assert all(e['request']['command'].startswith(('data get entity ', 'execute if entity '))
+           for e in events[post:] if e['cmd']=='command')
+assert bounds['afterReads']['time'] < next(e['utc'] for e in events if e['step']=='teardown')
+assert bounds['trades']['trade']==[[i,'',0] for i in range(3)]
+for point in ([bounds[k] for k in ('pending','verified','start','end','afterReads')]
+              + [d[k] for d in data for k in ('before','after')]):
+    assert point['container']==3 and point['screen'].endswith('ResidentTradeScreen')
+    assert point['trade']==[[0,'minecraft:emerald',6],[1,'',0],[2,'coppermine:barrel_drawer',1]]
+    assert point['target']['uuid']==ids['Mason']
+    assert point['player']['inventory']==[] and point['player']['offhand']['empty']
+offers, = read('pre','Offers.Recipes','Mason')
+assert read('post','Offers.Recipes','Mason')==[offers]
+assert 'sell: {count: 1, id: "coppermine:barrel_drawer"}, buy: {count: 6, id: "minecraft:emerald"}' in offers
+assert bounds['counter']['player']['inventory']==[{'count':6,'id':'minecraft:emerald','slot':8}]
+assert bounds['teardown']['player']['inventory']==[{'count':6,'id':'minecraft:emerald','slot':0}]
+for tag in ('pre','post','teardown'):
+    inv,=read(tag,'Inventory')
+    assert 'coppermine:work_belt' in inv and 'barrel_drawer' not in inv
+    assert ('minecraft:emerald' in inv)==(tag!='post')
+    assert ('coppermine:survey_cord' in inv)==(tag!='pre')
+    if tag!='pre':
+        assert 'Stock: [{Type: {count: 1, id: "coppermine:survey_cord"}, Slot: 0, Quantity: 1}]' in inv
+    assert any(s==tag and 'unless entity @e[type=item,distance=..32]' in c and m=='Test passed'
+               for s,_,c,m in checks)
+print('Verified all three clicks, the same menu, unchanged inputs, output and offers, then teardown refund.')
+
+assert 'ActiveProject' not in after and 'BoardJob' not in after
+assert 'Paid: {'+village+': {WALK: 1b}}' in after and 'Schematics: {walk: 1b}' in after
+assert 'Reputation: {'+village+': 100}' in after and 'Trust: {'+ids['Mason']+': 40}' in after
+assert read('pre','XpTotal')==['0'] and read('post','XpTotal')==['384']
+assert read('pre','.Mining')==['{}'] and read('post','.Mining')==['{Marks: 256L}']
+assert read('pre','NeoForgeData','Farmer')==read('post','NeoForgeData','Farmer')
+assert 'VillageJobXp' not in read('pre','NeoForgeData','Mason')[0]
+assert 'VillageJobXp: {"minecraft:mason": 40}' in read('post','NeoForgeData','Mason')[0]
+assert sum('Footpath lanterns accepted' in m for m in records('messages'))==1
+saved=json.loads((root/'saved.json').read_text())
+p=saved['player']
+assert saved['playerRecordsMatch'] and p['survival'] and (p['xp'],p['marks'])==(384,256)
+assert p['uuid']==list(map(int,read('pre','UUID')[0][4:-1].split(',')))
+l=p['ledger']
+assert l['Paid']=={village:{'WALK':1}} and l['Trust']=={ids['Mason']:40}
+assert l['Reputation']=={village:100} and l['Schematics']=={'walk':1} and 'ActiveProject' not in l
+assert str(uuid.UUID(bytes=struct.pack('>4i',*l['Contact'])))==ids['Farmer']
+assert p['beltStock']==[{'Quantity':1,'Slot':0,'Type':{'count':1,'id':'coppermine:survey_cord'}}]
+assert sorted((i['id'],i['count']) for i in p['itemEntries'])==[
+    ('coppermine:survey_cord',1),('coppermine:work_belt',1),('minecraft:emerald',6)]
+town=saved['towns'][village]
+assert town['VillageXp']==100 and town['DistrictXp']=={'civic':100}
+player=uid(read('pre','UUID')[0])
+assert list(town['Plots'])==[player+'/WALK'] and len(set(town['Plots'][player+'/WALK']))==40
+print('Verified the payout, belt stock, credited resident and completed plot against saved records.')
