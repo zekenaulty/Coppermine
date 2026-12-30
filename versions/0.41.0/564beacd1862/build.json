@@ -1,0 +1,41 @@
+{
+  "name": "Create: Coppermine",
+  "version": "0.41.0",
+  "commit": "564beacd18627e313029bb2ccf0649883b27e07b",
+  "committed": "2026-12-29T20:24:01-06:00",
+  "sha256": "562db01bbd7846a42bbd99e21fd140ad63c08e353ee2f2f5b8a3816e46f2eb63",
+  "size": 12441926,
+  "minecraft": "1.21.1",
+  "neoforge": "21.1.268",
+  "java": 21,
+  "requires": [
+    {
+      "id": "neoforge",
+      "range": "[21.1.268,21.2)",
+      "side": "BOTH"
+    },
+    {
+      "id": "minecraft",
+      "range": "[1.21.1]",
+      "side": "BOTH"
+    },
+    {
+      "id": "create",
+      "range": "[6.0.10,6.1)",
+      "side": "BOTH",
+      "pinned": "6.0.10"
+    },
+    {
+      "id": "ftbchunks",
+      "range": "[2101.1.24,2102)",
+      "side": "BOTH",
+      "pinned": "2101.1.24"
+    },
+    {
+      "id": "invtweaks",
+      "range": "[1.21.1-1.4.0]",
+      "side": "CLIENT",
+      "pinned": "1.21.1-1.4.0"
+    }
+  ]
+}
